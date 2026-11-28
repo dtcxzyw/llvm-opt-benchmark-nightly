@@ -205,7 +205,6 @@ bb.q:                                             ; preds = %bb.l
 ; Function Attrs: mustprogress uwtable
 define void @_ZN6duckdb13JoinHashTable13ScanStructure13NextInnerJoinERNS_9DataChunkES3_S3_(ptr noundef nonnull align 8 dereferenceable(376) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, ptr noundef nonnull align 8 dereferenceable(72) %2, ptr noundef nonnull align 8 dereferenceable(72) %3) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 !guid !1718 {
 bb.a:
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 16 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 6 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !823
   %.not94 = icmp eq i64 %i.b, 0
@@ -219,6 +218,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 360 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 368 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 12 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 320
@@ -621,7 +621,8 @@ _ZN6duckdb13JoinHashTable13ScanStructure15AdvancePointersEv.exit78: ; preds = %_
 bb.bb:                                            ; preds = %.loopexit83
   %i.lb = getelementptr inbounds nuw i8, ptr %0, i64 320
   tail call void @_ZN6duckdb9DataChunk5SliceERKS0_RKNS_15SelectionVectorEmm(ptr noundef nonnull align 8 dereferenceable(72) %3, ptr noundef nonnull align 8 dereferenceable(72) %2, ptr noundef nonnull align 8 dereferenceable(24) %i.lb, i64 noundef %.089, i64 noundef 0)
-  %i.lc = load ptr, ptr %4, align 8, !tbaa !829, !nonnull !288, !align !521
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 4 uses
+  %i.lc = load ptr, ptr %5, align 8, !tbaa !829, !nonnull !288, !align !521
   %i.ld = getelementptr inbounds nuw i8, ptr %i.lc, i64 104
   %i.le = load ptr, ptr %i.ld, align 8, !tbaa !830, !nonnull !288, !align !521 ; 2 uses
   %i.lf = getelementptr inbounds nuw i8, ptr %i.le, i64 8
@@ -645,19 +646,19 @@ bb.bc:                                            ; preds = %.lr.ph101, %bb.bc
   %i.lp = sdiv exact i64 %i.lo, 104
   %i.lq = add i64 %i.lp, %.04199
   %i.lr = tail call noundef nonnull align 8 dereferenceable(104) ptr @_ZN6duckdb6vectorINS_6VectorELb1ESaIS1_EEixEm(ptr noundef nonnull align 8 dereferenceable(24) %3, i64 noundef %i.lq)
-  %i.ls = load ptr, ptr %4, align 8, !tbaa !829, !nonnull !288, !align !521
+  %i.ls = load ptr, ptr %5, align 8, !tbaa !829, !nonnull !288, !align !521
   %i.lt = getelementptr inbounds nuw i8, ptr %i.ls, i64 104
   %i.lu = load ptr, ptr %i.lt, align 8, !tbaa !830, !nonnull !288, !align !521
   %i.lv = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNK6duckdb6vectorImLb1ESaImEEixEm(ptr noundef nonnull align 8 dereferenceable(24) %i.lu, i64 noundef %.04199)
   %i.lw = load i64, ptr %i.lv, align 8, !tbaa !263
-  %i.lx = load ptr, ptr %4, align 8, !tbaa !829, !nonnull !288, !align !521
+  %i.lx = load ptr, ptr %5, align 8, !tbaa !829, !nonnull !288, !align !521
   %i.ly = getelementptr inbounds nuw i8, ptr %i.lx, i64 856
   %i.lz = tail call noundef ptr @_ZNK6duckdb10unique_ptrINS_19TupleDataCollectionESt14default_deleteIS1_ELb1EEptEv(ptr noundef nonnull align 8 dereferenceable(8) %i.ly)
   %i.ma = tail call noundef ptr @_ZN6duckdb10FlatVector26IncrementalSelectionVectorEv()
   %i.mb = tail call noundef ptr @_ZN6duckdb10FlatVector26IncrementalSelectionVectorEv()
   tail call void @_ZNK6duckdb19TupleDataCollection6GatherERNS_6VectorERKNS_15SelectionVectorEmmS2_S5_NS_12optional_ptrIS1_Lb1EEE(ptr noundef nonnull align 8 dereferenceable(192) %i.lz, ptr noundef nonnull align 8 dereferenceable(104) %i.lj, ptr noundef nonnull align 8 dereferenceable(24) %i.ma, i64 noundef %.089, i64 noundef %i.lw, ptr noundef nonnull align 8 dereferenceable(104) %i.lr, ptr noundef nonnull align 8 dereferenceable(24) %i.mb, i64 0)
   %i.mc = add nuw i64 %.04199, 1                  ; 2 uses
-  %i.md = load ptr, ptr %4, align 8, !tbaa !829, !nonnull !288, !align !521
+  %i.md = load ptr, ptr %5, align 8, !tbaa !829, !nonnull !288, !align !521
   %i.me = getelementptr inbounds nuw i8, ptr %i.md, i64 104
   %i.mf = load ptr, ptr %i.me, align 8, !tbaa !830, !nonnull !288, !align !521 ; 2 uses
   %i.mg = getelementptr inbounds nuw i8, ptr %i.mf, i64 8

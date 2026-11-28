@@ -205,7 +205,6 @@ bb.cy:                                            ; preds = %bb.cx, %._crit_edge
 
 bb.cz:                                            ; preds = %bb.cy
   %i.np = load i32, ptr %0, align 8, !tbaa !507   ; 2 uses
-  %2 = icmp eq i32 %.0184.lcssa, 2                ; 2 uses
   %i.nq = and i32 %i.np, 2
   %i.nr = icmp ne i32 %i.nq, 0                    ; 2 uses
   %i.ns = icmp eq i32 %.0184.lcssa, 1
@@ -390,6 +389,7 @@ bb.dp:                                            ; preds = %bb.do
   br label %.thread314
 
 bb.dq:                                            ; preds = %bb.cz
+  %2 = icmp eq i32 %.0184.lcssa, 2                ; 2 uses
   %or.cond5 = select i1 %i.nr, i1 %2, i1 false
   br i1 %or.cond5, label %bb.dr, label %.thread314
 
@@ -493,11 +493,12 @@ bb.dx:                                            ; preds = %bb.dw
   call void (i32, ptr, ptr, ptr, ...) @sentinelEvent(i32 noundef 2, ptr noundef nonnull @.str.182, ptr noundef nonnull %0, ptr noundef nonnull @.str.54)
   br label %.thread314
 
-.thread314:                                       ; preds = %bb.dt, %bb.du, %bb.dl, %bb.dm, %bb.db, %bb.dc, %sentinelCallClientReconfScript.exit, %bb.do, %bb.dp, %sentinelRedisInstanceNoDownFor.exit.thread, %sentinelRedisInstanceNoDownFor.exit, %sentinelMasterLooksSane.exit, %sentinelMasterLooksSane.exit286, %sentinelRedisInstanceNoDownFor.exit288, %sentinelRedisInstanceNoDownFor.exit288.thread, %bb.dx, %bb.dw, %bb.ds, %bb.dq
+.thread314:                                       ; preds = %bb.dl, %bb.dm, %bb.db, %bb.dc, %sentinelCallClientReconfScript.exit, %bb.do, %bb.dp, %sentinelRedisInstanceNoDownFor.exit.thread, %sentinelRedisInstanceNoDownFor.exit, %sentinelMasterLooksSane.exit, %bb.dt, %bb.du, %sentinelMasterLooksSane.exit286, %sentinelRedisInstanceNoDownFor.exit288, %sentinelRedisInstanceNoDownFor.exit288.thread, %bb.dx, %bb.dw, %bb.ds, %bb.dq
+  %3 = phi i1 [ true, %bb.dt ], [ true, %sentinelMasterLooksSane.exit286 ], [ true, %sentinelRedisInstanceNoDownFor.exit288 ], [ true, %sentinelRedisInstanceNoDownFor.exit288.thread ], [ true, %bb.dx ], [ true, %bb.dw ], [ true, %bb.ds ], [ %2, %bb.dq ], [ true, %bb.du ], [ false, %sentinelMasterLooksSane.exit ], [ false, %sentinelRedisInstanceNoDownFor.exit ], [ false, %sentinelRedisInstanceNoDownFor.exit.thread ], [ false, %bb.dp ], [ false, %bb.do ], [ false, %sentinelCallClientReconfScript.exit ], [ false, %bb.dc ], [ false, %bb.db ], [ false, %bb.dm ], [ false, %bb.dl ]
   %i.ta = load i32, ptr %0, align 8, !tbaa !507   ; 3 uses
   %i.tb = and i32 %i.ta, 2
   %i.tc = icmp ne i32 %i.tb, 0
-  %or.cond7 = select i1 %i.tc, i1 %2, i1 false
+  %or.cond7 = select i1 %i.tc, i1 %3, i1 false
   %i.td = and i32 %i.ta, 768
   %.not209 = icmp ne i32 %i.td, 0
   %or.cond.not = and i1 %.not209, %or.cond7

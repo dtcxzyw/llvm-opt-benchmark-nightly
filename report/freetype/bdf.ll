@@ -205,19 +205,21 @@ bb.n:                                             ; preds = %bdf_readstream_.exi
 bb.o:                                             ; preds = %bb.n
   %i.bb = and i64 %.pre.i, 4096
   %.not63.i.a = icmp eq i64 %i.bb, 0
-  br i1 %.not63.i.a, label %bb.aa, label %bb.p
+  br i1 %.not63.i.a, label %bb.aa, label %7
 
-bb.p:                                             ; preds = %bb.o
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.ba, i64 112
-  %7 = load i64, ptr %i.bc, align 8, !tbaa !52
+7:                                                ; preds = %bb.o
   %8 = getelementptr inbounds nuw i8, ptr %i.ba, i64 88
-  %i.bd = load i64, ptr %8, align 8, !tbaa !53
-  %.not64.i = icmp eq i64 %i.bd, 0
-  %.not65.i.a = icmp eq i64 %7, 0
-  %or.cond74.i = select i1 %.not64.i, i1 %.not65.i.a, i1 false
-  br i1 %or.cond74.i, label %bb.aa, label %bb.q
+  %9 = load i64, ptr %8, align 8, !tbaa !52
+  %.not61.i = icmp eq i64 %9, 0
+  br i1 %.not61.i, label %bb.p, label %bb.q
 
-bb.q:                                             ; preds = %bb.p
+bb.p:                                             ; preds = %7
+  %i.bc = getelementptr inbounds nuw i8, ptr %i.ba, i64 112
+  %i.bd = load i64, ptr %i.bc, align 8, !tbaa !53
+  %.not65.i.a = icmp eq i64 %i.bd, 0
+  br i1 %.not65.i.a, label %bb.aa, label %bb.q
+
+bb.q:                                             ; preds = %bb.p, %7
   %i.be = getelementptr inbounds nuw i8, ptr %i.i, i64 28
   %i.bf = load i16, ptr %i.be, align 4, !tbaa !136
   %i.bg = sext i16 %i.bf to i32
@@ -620,8 +622,8 @@ bb.f:                                             ; preds = %bb.e
   br label %bdf_get_font_property.exit.thread
 
 bb.g:                                             ; preds = %bb.e
-  %3 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   store i32 2, ptr %2, align 8, !tbaa !184
+  %3 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   %i.v = load i64, ptr %3, align 8, !tbaa !43
   %i.w = trunc i64 %i.v to i32
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -629,8 +631,8 @@ bb.g:                                             ; preds = %bb.e
   br label %bdf_get_font_property.exit.thread
 
 bb.h:                                             ; preds = %bb.e
-  %4 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   store i32 3, ptr %2, align 8, !tbaa !184
+  %4 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   %i.y = load i64, ptr %4, align 8, !tbaa !43
   %i.z = trunc i64 %i.y to i32
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -777,7 +779,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   store ptr null, ptr %i.aa, align 8, !tbaa !66
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
-  %i.ae = load i64, ptr %i.ad, align 8, !tbaa !53
+  %i.ae = load i64, ptr %i.ad, align 8, !tbaa !52
   %.not89 = icmp eq i64 %i.ae, 0
   br i1 %.not89, label %._crit_edge77, label %.lr.ph76.preheader
 
@@ -797,14 +799,14 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   store ptr null, ptr %i.ah, align 8, !tbaa !107
   %i.aj = add nuw i64 %.16873, 1                  ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %.074, i64 56
-  %i.al = load i64, ptr %i.ad, align 8, !tbaa !53
+  %i.al = load i64, ptr %i.ad, align 8, !tbaa !52
   %i.am = icmp ult i64 %i.aj, %i.al
   br i1 %i.am, label %.lr.ph76, label %._crit_edge77, !llvm.loop !186
 
 ._crit_edge77:                                    ; preds = %.lr.ph76, %._crit_edge
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
-  %i.ap = load i64, ptr %i.ao, align 8, !tbaa !52
+  %i.ap = load i64, ptr %i.ao, align 8, !tbaa !53
   %.not90 = icmp eq i64 %i.ap, 0
   br i1 %.not90, label %._crit_edge82, label %.lr.ph81.preheader
 
@@ -824,7 +826,7 @@ bb.g:                                             ; preds = %bb.e, %bb.f
   store ptr null, ptr %i.as, align 8, !tbaa !107
   %i.au = add nuw i64 %.278, 1                    ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %.179, i64 56
-  %i.aw = load i64, ptr %i.ao, align 8, !tbaa !52
+  %i.aw = load i64, ptr %i.ao, align 8, !tbaa !53
   %i.ax = icmp ult i64 %i.au, %i.aw
   br i1 %i.ax, label %.lr.ph81, label %._crit_edge82, !llvm.loop !187
 
@@ -1227,7 +1229,7 @@ bb.h:                                             ; preds = %bb.g
   %i.af = getelementptr inbounds nuw i8, ptr %i.d, i64 96
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !81
   %i.ah = getelementptr inbounds nuw i8, ptr %i.d, i64 88
-  %i.ai = load i64, ptr %i.ah, align 8, !tbaa !53
+  %i.ai = load i64, ptr %i.ah, align 8, !tbaa !52
   tail call void @qsort(ptr noundef %i.ag, i64 noundef %i.ai, i64 noundef 56, ptr noundef nonnull @by_encoding) #18
   %i.aj = load i64, ptr %3, align 8, !tbaa !38
   %i.ak = and i64 %i.aj, 4294967294
@@ -1463,7 +1465,7 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ab
   %i.dj = getelementptr inbounds nuw i8, ptr %i.d, i64 88 ; 3 uses
-  %i.dk = load i64, ptr %i.dj, align 8, !tbaa !53 ; 4 uses
+  %i.dk = load i64, ptr %i.dj, align 8, !tbaa !52 ; 4 uses
   %i.dl = getelementptr inbounds nuw i8, ptr %i.d, i64 80 ; 3 uses
   %i.dm = load i64, ptr %i.dl, align 8, !tbaa !73
   %i.dn = icmp eq i64 %i.dk, %i.dm
@@ -1488,7 +1490,7 @@ bb.ae:                                            ; preds = %bb.ad
   %i.dt = load i64, ptr %i.dl, align 8, !tbaa !73
   %i.du = add i64 %i.dt, 64
   store i64 %i.du, ptr %i.dl, align 8, !tbaa !73
-  %.pre302 = load i64, ptr %i.dj, align 8, !tbaa !53
+  %.pre302 = load i64, ptr %i.dj, align 8, !tbaa !52
   %.pre303 = load i64, ptr %i.cx, align 8, !tbaa !196
   br label %bb.af
 
@@ -1497,7 +1499,7 @@ bb.af:                                            ; preds = %._crit_edge, %bb.ae
   %i.dw = phi i64 [ %i.dk, %._crit_edge ], [ %.pre302, %bb.ae ] ; 2 uses
   %i.dx = phi ptr [ %.pre301, %._crit_edge ], [ %i.dr, %bb.ae ]
   %i.dy = add i64 %i.dw, 1
-  store i64 %i.dy, ptr %i.dj, align 8, !tbaa !53
+  store i64 %i.dy, ptr %i.dj, align 8, !tbaa !52
   %i.dz = getelementptr inbounds nuw [56 x i8], ptr %i.dx, i64 %i.dw ; 3 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.eb = load ptr, ptr %i.ea, align 8, !tbaa !60
@@ -1514,7 +1516,7 @@ bb.ag:                                            ; preds = %.thread, %bb.ab
 
 bb.ah:                                            ; preds = %bb.ag
   %i.ef = getelementptr inbounds nuw i8, ptr %i.d, i64 112 ; 3 uses
-  %i.eg = load i64, ptr %i.ef, align 8, !tbaa !52 ; 4 uses
+  %i.eg = load i64, ptr %i.ef, align 8, !tbaa !53 ; 4 uses
   %i.eh = getelementptr inbounds nuw i8, ptr %i.d, i64 104 ; 3 uses
   %i.ei = load i64, ptr %i.eh, align 8, !tbaa !197
   %i.ej = icmp eq i64 %i.eg, %i.ei
@@ -1539,7 +1541,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.ep = load i64, ptr %i.eh, align 8, !tbaa !197
   %i.eq = add i64 %i.ep, 4
   store i64 %i.eq, ptr %i.eh, align 8, !tbaa !197
-  %.pre307 = load i64, ptr %i.ef, align 8, !tbaa !52
+  %.pre307 = load i64, ptr %i.ef, align 8, !tbaa !53
   br label %bb.ak
 
 bb.ak:                                            ; preds = %._crit_edge304, %bb.aj
@@ -1550,7 +1552,7 @@ bb.ak:                                            ; preds = %._crit_edge304, %bb
   %i.ev = load ptr, ptr %i.eu, align 8, !tbaa !60
   store ptr %i.ev, ptr %i.et, align 8, !tbaa !106
   %i.ew = add i64 %i.er, 1
-  store i64 %i.ew, ptr %i.ef, align 8, !tbaa !52
+  store i64 %i.ew, ptr %i.ef, align 8, !tbaa !53
   %i.ex = getelementptr inbounds nuw i8, ptr %i.et, i64 8
   store i64 %i.er, ptr %i.ex, align 8, !tbaa !85
   br label %bb.am
@@ -1953,7 +1955,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 264
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !63
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 88
-  %i.e = load i64, ptr %i.d, align 8, !tbaa !53
+  %i.e = load i64, ptr %i.d, align 8, !tbaa !52
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.e, ptr %i.f, align 8, !tbaa !121
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 272
@@ -2215,8 +2217,8 @@ attributes #19 = { nounwind willreturn memory(read) }
 !49 = !{!"p2 _ZTS15FT_HashnodeRec_", !18, i64 0}
 !50 = !{!"FT_HashRec_", !11, i64 0, !11, i64 4, !11, i64 8, !15, i64 16, !15, i64 24, !49, i64 32}
 !51 = !{!"bdf_font_t_", !16, i64 0, !46, i64 8, !14, i64 24, !14, i64 32, !14, i64 40, !11, i64 48, !14, i64 56, !14, i64 64, !14, i64 72, !14, i64 80, !14, i64 88, !35, i64 96, !14, i64 104, !14, i64 112, !35, i64 120, !14, i64 128, !14, i64 136, !47, i64 144, !16, i64 152, !14, i64 160, !48, i64 168, !22, i64 176, !27, i64 184, !47, i64 192, !14, i64 200, !50, i64 208}
-!52 = !{!51, !14, i64 112}
-!53 = !{!51, !14, i64 88}
+!52 = !{!51, !14, i64 88}
+!53 = !{!51, !14, i64 112}
 !54 = !{!51, !22, i64 8}
 !55 = !{!51, !22, i64 12}
 !56 = !{!51, !22, i64 16}

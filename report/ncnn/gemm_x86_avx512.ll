@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.s, %bb.t, %bb.h,
   %i.cw = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 10 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %7, i64 32 ; 15 uses
   %i.cy = getelementptr inbounds nuw i8, ptr %7, i64 40 ; 7 uses
-  %i.cz = getelementptr inbounds nuw i8, ptr %7, i64 44
+  %i.cz = getelementptr inbounds nuw i8, ptr %7, i64 44 ; 2 uses
   %i.da = getelementptr inbounds nuw i8, ptr %7, i64 48 ; 2 uses
   %i.db = getelementptr inbounds nuw i8, ptr %7, i64 56 ; 8 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %7, i64 64 ; 9 uses
@@ -608,10 +608,10 @@ _ZNK4ncnn3Mat5emptyEv.exit305:                    ; preds = %_ZN4ncnn3MatD2Ev.ex
 bb.cz:                                            ; preds = %_ZNK4ncnn3Mat5emptyEv.exit305
   %i.la = load i32, ptr %i.cy, align 8, !tbaa !76 ; 2 uses
   %i.lb = icmp eq i32 %i.la, 1
-  %9 = load i32, ptr %i.cz, align 4               ; 3 uses
   br i1 %i.lb, label %.thread730, label %bb.da
 
 .thread730:                                       ; preds = %bb.cz
+  %9 = load i32, ptr %i.cz, align 4, !tbaa !77
   %i.lc = load i32, ptr %i.cw, align 8, !tbaa !64
   %i.ld = mul nsw i32 %i.lc, %9                   ; 2 uses
   %i.le = icmp eq i32 %i.ld, %.0156
@@ -621,9 +621,10 @@ bb.cz:                                            ; preds = %_ZNK4ncnn3Mat5empty
   br label %bb.de
 
 bb.da:                                            ; preds = %bb.cz
-  %i.lg = icmp eq i32 %9, 1
-  %i.lh = icmp eq i32 %i.la, 2                    ; 2 uses
-  %or.cond7 = select i1 %i.lh, i1 %i.lg, i1 false
+  %i.lg = icmp eq i32 %i.la, 2                    ; 2 uses
+  %10 = load i32, ptr %i.cz, align 4              ; 2 uses
+  %i.lh = icmp eq i32 %10, 1
+  %or.cond7 = select i1 %i.lg, i1 %i.lh, i1 false
   br i1 %or.cond7, label %bb.db, label %bb.dc
 
 bb.db:                                            ; preds = %bb.da
@@ -635,9 +636,10 @@ bb.db:                                            ; preds = %bb.da
   br label %bb.dc
 
 bb.dc:                                            ; preds = %bb.db, %bb.da
-  %i.lm = phi i1 [ %i.lh, %bb.da ], [ true, %bb.db ]
+  %11 = phi i32 [ %10, %bb.da ], [ 1, %bb.db ]
+  %i.lm = phi i1 [ %i.lg, %bb.da ], [ true, %bb.db ]
   %.3151 = phi i32 [ 0, %bb.da ], [ %spec.select211, %bb.db ] ; 2 uses
-  %i.ln = icmp eq i32 %9, %.0155
+  %i.ln = icmp eq i32 %11, %.0155
   %or.cond213 = select i1 %i.lm, i1 %i.ln, i1 false
   br i1 %or.cond213, label %bb.dd, label %bb.de
 
@@ -1040,7 +1042,7 @@ bb.r:                                             ; preds = %bb.p, %bb.q, %bb.e,
   %i.dd = getelementptr inbounds nuw i8, ptr %24, i64 24 ; 8 uses
   %i.de = getelementptr inbounds nuw i8, ptr %24, i64 32 ; 13 uses
   %i.df = getelementptr inbounds nuw i8, ptr %24, i64 40 ; 6 uses
-  %i.dg = getelementptr inbounds nuw i8, ptr %24, i64 44
+  %i.dg = getelementptr inbounds nuw i8, ptr %24, i64 44 ; 2 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %24, i64 48 ; 2 uses
   %i.di = getelementptr inbounds nuw i8, ptr %24, i64 56 ; 6 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %24, i64 64 ; 7 uses
@@ -1443,10 +1445,10 @@ _ZNK4ncnn3Mat5emptyEv.exit247:                    ; preds = %_ZN4ncnn3MatD2Ev.ex
 bb.cw:                                            ; preds = %_ZNK4ncnn3Mat5emptyEv.exit247
   %i.lk = load i32, ptr %i.df, align 8, !tbaa !76 ; 2 uses
   %i.ll = icmp eq i32 %i.lk, 1
-  %25 = load i32, ptr %i.dg, align 4              ; 3 uses
   br i1 %i.ll, label %.thread775, label %bb.cx
 
 .thread775:                                       ; preds = %bb.cw
+  %25 = load i32, ptr %i.dg, align 4, !tbaa !77
   %i.lm = load i32, ptr %i.dd, align 8, !tbaa !64
   %i.ln = mul nsw i32 %i.lm, %25                  ; 2 uses
   %i.lo = icmp eq i32 %i.ln, %.0128
@@ -1456,9 +1458,10 @@ bb.cw:                                            ; preds = %_ZNK4ncnn3Mat5empty
   br label %_ZNK4ncnn3Mat5emptyEv.exit247.thread
 
 bb.cx:                                            ; preds = %bb.cw
-  %i.lq = icmp eq i32 %25, 1
-  %i.lr = icmp eq i32 %i.lk, 2                    ; 2 uses
-  %or.cond5 = select i1 %i.lr, i1 %i.lq, i1 false
+  %i.lq = icmp eq i32 %i.lk, 2                    ; 2 uses
+  %26 = load i32, ptr %i.dg, align 4              ; 2 uses
+  %i.lr = icmp eq i32 %26, 1
+  %or.cond5 = select i1 %i.lq, i1 %i.lr, i1 false
   br i1 %or.cond5, label %bb.cy, label %bb.cz
 
 bb.cy:                                            ; preds = %bb.cx
@@ -1470,9 +1473,10 @@ bb.cy:                                            ; preds = %bb.cx
   br label %bb.cz
 
 bb.cz:                                            ; preds = %bb.cy, %bb.cx
-  %i.lw = phi i1 [ %i.lr, %bb.cx ], [ true, %bb.cy ]
+  %27 = phi i32 [ %26, %bb.cx ], [ 1, %bb.cy ]
+  %i.lw = phi i1 [ %i.lq, %bb.cx ], [ true, %bb.cy ]
   %.3124 = phi i32 [ 0, %bb.cx ], [ %spec.select175, %bb.cy ] ; 2 uses
-  %i.lx = icmp eq i32 %25, %.0127
+  %i.lx = icmp eq i32 %27, %.0127
   %or.cond177 = select i1 %i.lw, i1 %i.lx, i1 false
   br i1 %or.cond177, label %bb.da, label %_ZNK4ncnn3Mat5emptyEv.exit247.thread
 
@@ -1875,7 +1879,7 @@ bb.r:                                             ; preds = %bb.p, %bb.q, %bb.e,
   %i.du = getelementptr inbounds nuw i8, ptr %14, i64 24 ; 9 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %14, i64 32 ; 15 uses
   %i.dw = getelementptr inbounds nuw i8, ptr %14, i64 40 ; 7 uses
-  %i.dx = getelementptr inbounds nuw i8, ptr %14, i64 44
+  %i.dx = getelementptr inbounds nuw i8, ptr %14, i64 44 ; 2 uses
   %i.dy = getelementptr inbounds nuw i8, ptr %14, i64 48 ; 2 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %14, i64 56 ; 7 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %14, i64 64 ; 8 uses
@@ -2278,10 +2282,10 @@ _ZNK4ncnn3Mat5emptyEv.exit276:                    ; preds = %_ZN4ncnn3MatD2Ev.ex
 bb.cw:                                            ; preds = %_ZNK4ncnn3Mat5emptyEv.exit276
   %i.mb = load i32, ptr %i.dw, align 8, !tbaa !76 ; 2 uses
   %i.mc = icmp eq i32 %i.mb, 1
-  %17 = load i32, ptr %i.dx, align 4              ; 3 uses
   br i1 %i.mc, label %.thread740, label %bb.cx
 
 .thread740:                                       ; preds = %bb.cw
+  %17 = load i32, ptr %i.dx, align 4, !tbaa !77
   %i.md = load i32, ptr %i.du, align 8, !tbaa !64
   %i.me = mul nsw i32 %i.md, %17                  ; 2 uses
   %i.mf = icmp eq i32 %i.me, %.0133
@@ -2291,9 +2295,10 @@ bb.cw:                                            ; preds = %_ZNK4ncnn3Mat5empty
   br label %bb.db
 
 bb.cx:                                            ; preds = %bb.cw
-  %i.mh = icmp eq i32 %17, 1
-  %i.mi = icmp eq i32 %i.mb, 2                    ; 2 uses
-  %or.cond5 = select i1 %i.mi, i1 %i.mh, i1 false
+  %i.mh = icmp eq i32 %i.mb, 2                    ; 2 uses
+  %18 = load i32, ptr %i.dx, align 4              ; 2 uses
+  %i.mi = icmp eq i32 %18, 1
+  %or.cond5 = select i1 %i.mh, i1 %i.mi, i1 false
   br i1 %or.cond5, label %bb.cy, label %bb.cz
 
 bb.cy:                                            ; preds = %bb.cx
@@ -2305,9 +2310,10 @@ bb.cy:                                            ; preds = %bb.cx
   br label %bb.cz
 
 bb.cz:                                            ; preds = %bb.cy, %bb.cx
-  %i.mn = phi i1 [ %i.mi, %bb.cx ], [ true, %bb.cy ]
+  %19 = phi i32 [ %18, %bb.cx ], [ 1, %bb.cy ]
+  %i.mn = phi i1 [ %i.mh, %bb.cx ], [ true, %bb.cy ]
   %.3128 = phi i32 [ 0, %bb.cx ], [ %spec.select182, %bb.cy ] ; 2 uses
-  %i.mo = icmp eq i32 %17, %.0132
+  %i.mo = icmp eq i32 %19, %.0132
   %or.cond184 = select i1 %i.mn, i1 %i.mo, i1 false
   br i1 %or.cond184, label %bb.da, label %bb.db
 

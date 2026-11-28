@@ -204,7 +204,6 @@ bb.j:                                             ; preds = %bb.i
   br label %reply_schedule_callback.exit
 
 bb.k:                                             ; preds = %bb.i
-  %2 = getelementptr inbounds nuw i8, ptr %i.m, i64 208
   %i.o = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   %i.p = load i8, ptr %i.o, align 8
   %i.q = getelementptr inbounds nuw i8, ptr %i.n, i64 48
@@ -237,6 +236,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %i.ae = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   %i.af = load ptr, ptr %i.ae, align 8
   tail call void @event_deferred_cb_init_(ptr noundef nonnull %i.n, i8 noundef zeroext %i.ad, ptr noundef nonnull @reply_run_callback, ptr noundef %i.af) #19
+  %2 = getelementptr inbounds nuw i8, ptr %i.m, i64 208
   %i.ag = load ptr, ptr %2, align 8
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 32
   %i.ai = load ptr, ptr %i.ah, align 8
@@ -639,7 +639,6 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.a
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load i8, ptr %i.b, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 48
@@ -683,6 +682,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.u = load ptr, ptr %i.t, align 8
   tail call void @event_deferred_cb_init_(ptr noundef nonnull %i.a, i8 noundef zeroext %i.s, ptr noundef nonnull @reply_run_callback, ptr noundef %i.u) #19
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.v = load ptr, ptr %4, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 32
   %i.x = load ptr, ptr %i.w, align 8
@@ -1085,7 +1085,6 @@ bb.b:                                             ; preds = %.lr.ph.split
   br label %reply_schedule_callback.exit
 
 bb.c:                                             ; preds = %.lr.ph.split
-  %2 = getelementptr inbounds nuw i8, ptr %i.ag, i64 208
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.aj = load i8, ptr %i.ai, align 8
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ah, i64 48
@@ -1118,6 +1117,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ag, i64 24
   %i.az = load ptr, ptr %i.ay, align 8
   tail call void @event_deferred_cb_init_(ptr noundef nonnull %i.ah, i8 noundef zeroext %i.ax, ptr noundef nonnull @reply_run_callback, ptr noundef %i.az) #19
+  %2 = getelementptr inbounds nuw i8, ptr %i.ag, i64 208
   %i.ba = load ptr, ptr %2, align 8
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 32
   %i.bc = load ptr, ptr %i.bb, align 8
@@ -1151,7 +1151,6 @@ bb.f:                                             ; preds = %.lr.ph82
   br label %reply_schedule_callback.exit77
 
 bb.g:                                             ; preds = %.lr.ph82
-  %3 = getelementptr inbounds nuw i8, ptr %i.bk, i64 208
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bk, i64 8
   %i.bn = load i8, ptr %i.bm, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bl, i64 48
@@ -1184,6 +1183,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.cc = getelementptr inbounds nuw i8, ptr %i.bk, i64 24
   %i.cd = load ptr, ptr %i.cc, align 8
   tail call void @event_deferred_cb_init_(ptr noundef nonnull %i.bl, i8 noundef zeroext %i.cb, ptr noundef nonnull @reply_run_callback, ptr noundef %i.cd) #19
+  %3 = getelementptr inbounds nuw i8, ptr %i.bk, i64 208
   %i.ce = load ptr, ptr %3, align 8
   %i.cf = getelementptr inbounds nuw i8, ptr %i.ce, i64 32
   %i.cg = load ptr, ptr %i.cf, align 8
@@ -1586,7 +1586,6 @@ declare void @event_debug_unassign(ptr noundef) local_unnamed_addr #5
 define internal fastcc void @evdns_request_transmit(ptr noundef %0) unnamed_addr #3 {
 bb.a:
   %i.a = alloca [128 x i8], align 16              ; 3 uses
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 194 ; 4 uses
   %i.c = load i8, ptr %i.b, align 2
   %i.d = or i8 %i.c, 2
@@ -1609,6 +1608,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.k, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 208
   %i.l = load ptr, ptr %1, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 312
   %i.n = load i32, ptr %i.m, align 8
@@ -1665,10 +1665,10 @@ evdns_request_transmit_to.exit.thread:            ; preds = %evdns_request_trans
   br i1 %i.am, label %nameserver_write_waiting.exit, label %bb.h
 
 bb.h:                                             ; preds = %evdns_request_transmit_to.exit.thread
-  %2 = getelementptr inbounds nuw i8, ptr %i.aj, i64 440
   store i8 1, ptr %i.ak, align 2
   %i.an = getelementptr inbounds nuw i8, ptr %i.aj, i64 152 ; 3 uses
   %i.ao = tail call i32 @event_del(ptr noundef nonnull %i.an) #19, !inline_history !8 ; 0 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.aj, i64 440
   %i.ap = load ptr, ptr %2, align 8
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 32
   %i.ar = load ptr, ptr %i.aq, align 8
@@ -1690,7 +1690,8 @@ bb.j:                                             ; preds = %evdns_request_trans
   %i.ay = load ptr, ptr %i.e, align 8
   tail call void (i32, ptr, ...) @evdns_log_(i32 noundef 0, ptr noundef nonnull @.str.29, ptr noundef nonnull %0, ptr noundef %i.ay)
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 64
-  %i.ba = load ptr, ptr %1, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 208
+  %i.ba = load ptr, ptr %3, align 8
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 56
   %i.bc = tail call i32 @event_add(ptr noundef nonnull %i.az, ptr noundef nonnull %i.bb) #19
   %i.bd = icmp slt i32 %i.bc, 0
@@ -2020,7 +2021,6 @@ bb.a:
   store i32 128, ptr %i.e, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #19
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 440
   %i.h = load i32, ptr %0, align 8
   %i.i = call i64 @recvfrom(i32 noundef %i.h, ptr noundef nonnull %i.f, i64 noundef 1500, i32 noundef 0, ptr nonnull %2, ptr noundef nonnull %i.e) #19
   %i.j = trunc i64 %i.i to i32                    ; 2 uses
@@ -2030,6 +2030,7 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 144
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 440
   %i.n = getelementptr inbounds nuw i8, ptr %i.f, i64 2
   %i.o = getelementptr inbounds nuw i8, ptr %i.f, i64 4
   %i.p = getelementptr inbounds nuw i8, ptr %i.f, i64 6
@@ -2432,7 +2433,6 @@ bb.a:
   %i.c = alloca [128 x i8], align 16              ; 3 uses
   %i.d = alloca [64 x i8], align 16               ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 5 uses
   %i.e = zext i16 %1 to i32                       ; 3 uses
   %i.f = and i32 %i.e, 527
   %i.g = icmp eq i32 %i.f, 0
@@ -2488,6 +2488,7 @@ bb.i:                                             ; preds = %bb.e
 bb.j:                                             ; preds = %bb.i, %bb.i
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.w = load i32, ptr %i.v, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 2 uses
   %i.x = load ptr, ptr %4, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 72
   %i.z = load i32, ptr %i.y, align 8
@@ -2612,9 +2613,8 @@ bb.q:                                             ; preds = %.thread
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %.thread
-  %i.bt = phi ptr [ %.pre74, %bb.q ], [ %i.bp, %.thread ] ; 7 uses
+  %i.bt = phi ptr [ %.pre74, %bb.q ], [ %i.bp, %.thread ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
-  %5 = getelementptr inbounds nuw i8, ptr %i.bt, i64 440 ; 2 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 432 ; 2 uses
   %i.bv = load i8, ptr %i.bu, align 8
   %.not.i = icmp eq i8 %i.bv, 0
@@ -2632,6 +2632,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %.not13.i, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
+  %5 = getelementptr inbounds nuw i8, ptr %i.bt, i64 440
   %i.cc = load ptr, ptr %5, align 8
   call void @evdns_cancel_request(ptr noundef %i.cc, ptr noundef nonnull %i.cb), !inline_history !9
   store ptr null, ptr %i.ca, align 8
@@ -2643,7 +2644,8 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   store i32 0, ptr %i.cd, align 4
   %i.ce = getelementptr inbounds nuw i8, ptr %i.bt, i64 144
   store i32 0, ptr %i.ce, align 8
-  %i.cf = load ptr, ptr %5, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.bt, i64 440
+  %i.cf = load ptr, ptr %6, align 8
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 40 ; 2 uses
   %i.ch = load i32, ptr %i.cg, align 8
   %i.ci = add nsw i32 %i.ch, 1
@@ -2985,14 +2987,16 @@ bb.as:                                            ; preds = %bb.ar, %bb.aq
   %i.hu = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.hv = load ptr, ptr %i.hu, align 8
   call void @event_deferred_cb_init_(ptr noundef nonnull %i.he, i8 noundef zeroext %i.ht, ptr noundef nonnull @reply_run_callback, ptr noundef %i.hv) #19
-  %i.hw = load ptr, ptr %4, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 208
+  %i.hw = load ptr, ptr %7, align 8
   %i.hx = getelementptr inbounds nuw i8, ptr %i.hw, i64 32
   %i.hy = load ptr, ptr %i.hx, align 8
   %i.hz = call i32 @event_deferred_cb_schedule_(ptr noundef %i.hy, ptr noundef nonnull %i.he) #19 ; 0 uses
   br label %reply_schedule_callback.exit
 
 reply_schedule_callback.exit:                     ; preds = %bb.ap, %bb.as
-  %i.ia = load ptr, ptr %4, align 8               ; 2 uses
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 208
+  %i.ia = load ptr, ptr %8, align 8               ; 2 uses
   %i.ib = load ptr, ptr %i.ia, align 8
   %i.ic = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.id = load i16, ptr %i.ic, align 8
@@ -3022,9 +3026,8 @@ bb.au:                                            ; preds = %bb.at
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.au, %bb.at
-  %i.ir = phi ptr [ %.pre, %bb.au ], [ %i.in, %bb.at ] ; 7 uses
+  %i.ir = phi ptr [ %.pre, %bb.au ], [ %i.in, %bb.at ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
-  %6 = getelementptr inbounds nuw i8, ptr %i.ir, i64 440 ; 2 uses
   %i.is = getelementptr inbounds nuw i8, ptr %i.ir, i64 432 ; 2 uses
   %i.it = load i8, ptr %i.is, align 8
   %.not.i62 = icmp eq i8 %i.it, 0
@@ -3042,7 +3045,8 @@ bb.aw:                                            ; preds = %bb.av
   br i1 %.not13.i63, label %bb.ay, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw
-  %i.ja = load ptr, ptr %6, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %i.ir, i64 440
+  %i.ja = load ptr, ptr %9, align 8
   call void @evdns_cancel_request(ptr noundef %i.ja, ptr noundef nonnull %i.iz), !inline_history !9
   store ptr null, ptr %i.iy, align 8
   br label %bb.ay
@@ -3053,7 +3057,8 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   store i32 0, ptr %i.jb, align 4
   %i.jc = getelementptr inbounds nuw i8, ptr %i.ir, i64 144
   store i32 0, ptr %i.jc, align 8
-  %i.jd = load ptr, ptr %6, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %i.ir, i64 440
+  %i.jd = load ptr, ptr %10, align 8
   %i.je = getelementptr inbounds nuw i8, ptr %i.jd, i64 40 ; 2 uses
   %i.jf = load i32, ptr %i.je, align 8
   %i.jg = add nsw i32 %i.jf, 1
@@ -3062,7 +3067,8 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
 
 nameserver_up.exit64:                             ; preds = %bb.av, %bb.ay
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #19
-  %i.jh = load ptr, ptr %4, align 8               ; 2 uses
+  %11 = getelementptr inbounds nuw i8, ptr %0, i64 208
+  %i.jh = load ptr, ptr %11, align 8              ; 2 uses
   %i.ji = load ptr, ptr %i.jh, align 8
   %i.jj = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.jk = load i16, ptr %i.jj, align 8

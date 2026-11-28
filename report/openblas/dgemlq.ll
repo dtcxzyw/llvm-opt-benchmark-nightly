@@ -32,18 +32,27 @@ bb.a:
   %i.n = load double, ptr %i.m, align 8, !tbaa !10
   %i.o = fptosi double %i.n to i32                ; 3 uses
   store i32 %i.o, ptr %i.c, align 4, !tbaa !8
-  %14 = icmp ne i32 %i.h, 0                       ; 4 uses
-  %.160 = select i1 %14, ptr %2, ptr %3
-  %.161 = select i1 %14, ptr %3, ptr %2
-  %.pn = load i32, ptr %.161, align 4, !tbaa !8
-  %.0 = mul nsw i32 %.pn, %i.l                    ; 2 uses
-  %.0124 = load i32, ptr %.160, align 4, !tbaa !8
-  store i32 0, ptr %13, align 4, !tbaa !8
-  %15 = icmp ne i32 %i.i, 0                       ; 2 uses
-  %or.cond = select i1 %14, i1 true, i1 %15
-  br i1 %or.cond, label %bb.b, label %.thread.a
+  %.not172 = icmp eq i32 %i.h, 0                  ; 2 uses
+  %.not173 = icmp eq i32 %i.i, 0                  ; 2 uses
+  br i1 %.not172, label %15, label %.thread
 
-bb.b:                                             ; preds = %bb.a
+.thread:                                          ; preds = %bb.a
+  %14 = load i32, ptr %3, align 4, !tbaa !8
+  %.0124154 = load i32, ptr %2, align 4, !tbaa !8
+  store i32 0, ptr %13, align 4, !tbaa !8
+  br label %bb.b
+
+15:                                               ; preds = %bb.a
+  %16 = load i32, ptr %2, align 4, !tbaa !8
+  %.0124 = load i32, ptr %3, align 4, !tbaa !8
+  store i32 0, ptr %13, align 4, !tbaa !8
+  br i1 %.not173, label %.thread.a, label %bb.b
+
+bb.b:                                             ; preds = %.thread, %15
+  %.not169 = phi i1 [ %.not173, %.thread ], [ false, %15 ]
+  %.0124158 = phi i32 [ %.0124154, %.thread ], [ %.0124, %15 ]
+  %.pn = phi i32 [ %14, %.thread ], [ %16, %15 ]
+  %.0157 = mul nsw i32 %.pn, %i.l                 ; 2 uses
   %i.p = icmp ne i32 %i.g, 0
   %i.q = icmp ne i32 %i.f, 0
   %or.cond3 = select i1 %i.p, i1 true, i1 %i.q
@@ -62,7 +71,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %i.v = load i32, ptr %4, align 4, !tbaa !8      ; 7 uses
   %i.w = icmp slt i32 %i.v, 0
-  %i.x = icmp sgt i32 %i.v, %.0124
+  %i.x = icmp sgt i32 %i.v, %.0124158
   %or.cond148 = select i1 %i.w, i1 true, i1 %i.x
   br i1 %or.cond148, label %.thread.a, label %bb.f
 
@@ -85,21 +94,21 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.ae = load i32, ptr %12, align 4, !tbaa !8
-  %i.af = tail call i32 @llvm.smax.i32(i32 %.0, i32 1)
+  %i.af = tail call i32 @llvm.smax.i32(i32 %.0157, i32 1)
   %i.ag = icmp sge i32 %i.ae, %i.af
   %or.cond5 = select i1 %i.ag, i1 true, i1 %i.e
   br i1 %or.cond5, label %bb.j, label %.thread.a
 
-.thread.a:                                        ; preds = %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %bb.a
-  %.sink = phi i32 [ -1, %bb.a ], [ -2, %bb.b ], [ -4, %bb.d ], [ -7, %bb.f ], [ -11, %bb.h ], [ -9, %bb.g ], [ -5, %bb.e ], [ -3, %bb.c ], [ -13, %bb.i ]
-  %.ph154.neg = phi i32 [ 1, %bb.a ], [ 2, %bb.b ], [ 4, %bb.d ], [ 7, %bb.f ], [ 11, %bb.h ], [ 9, %bb.g ], [ 5, %bb.e ], [ 3, %bb.c ], [ 13, %bb.i ]
+.thread.a:                                        ; preds = %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b, %15
+  %.sink = phi i32 [ -1, %15 ], [ -2, %bb.b ], [ -4, %bb.d ], [ -7, %bb.f ], [ -11, %bb.h ], [ -9, %bb.g ], [ -5, %bb.e ], [ -3, %bb.c ], [ -13, %bb.i ]
+  %.ph154.neg = phi i32 [ 1, %15 ], [ 2, %bb.b ], [ 4, %bb.d ], [ 7, %bb.f ], [ 11, %bb.h ], [ 9, %bb.g ], [ 5, %bb.e ], [ 3, %bb.c ], [ 13, %bb.i ]
   store i32 %.sink, ptr %13, align 4, !tbaa !8
   store i32 %.ph154.neg, ptr %i.a, align 4, !tbaa !8
   %i.ah = call i32 @xerbla_(ptr noundef nonnull @.str.4, ptr noundef nonnull %i.a, i32 noundef 6) #4 ; 0 uses
   br label %bb.q
 
 bb.j:                                             ; preds = %bb.i
-  %i.ai = sitofp i32 %.0 to double                ; 2 uses
+  %i.ai = sitofp i32 %.0157 to double             ; 2 uses
   store double %i.ai, ptr %11, align 8, !tbaa !10
   br i1 %i.e, label %bb.q, label %bb.k
 
@@ -110,15 +119,14 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.al, label %bb.q, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %.not142 = icmp samesign ule i32 %i.r, %i.v
-  %or.cond156.not = and i1 %14, %.not142
-  br i1 %or.cond156.not, label %bb.n, label %bb.m
+  %.not142 = icmp samesign ugt i32 %i.r, %i.v
+  %or.cond = or i1 %.not172, %.not142
+  br i1 %or.cond, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
   %i.am = tail call i32 @llvm.umax.i32(i32 %i.r, i32 %i.t)
-  %.not157 = xor i1 %15, true
   %.not143 = icmp samesign ugt i32 %i.t, %i.v
-  %or.cond158 = or i1 %.not143, %.not157
+  %or.cond158 = or i1 %.not169, %.not143
   %.not144 = icmp slt i32 %i.v, %i.o
   %.not146 = icmp sgt i32 %i.am, %i.o
   %i.an = and i1 %.not144, %.not146

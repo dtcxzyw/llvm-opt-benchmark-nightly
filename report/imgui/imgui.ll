@@ -205,11 +205,11 @@ bb.p:                                             ; preds = %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store ptr %i.dy, ptr %i.a, align 8, !tbaa !456
   %i.ea = load ptr, ptr @GImGui, align 8, !tbaa !227 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.ea, i64 4536
   %i.eb = getelementptr inbounds nuw i8, ptr %i.dy, i64 724 ; 2 uses
   %i.ec = load i32, ptr %i.eb, align 4, !tbaa !468
   %i.ed = add nsw i32 %i.ec, 1
   store i32 %i.ed, ptr %i.eb, align 4, !tbaa !468
+  %2 = getelementptr inbounds nuw i8, ptr %i.ea, i64 4536
   call void @_ZN8ImVectorIP11ImFontAtlasE9push_backERKS1_(ptr noundef nonnull align 8 dereferenceable(16) %2, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
   %i.ee = load ptr, ptr %i.a, align 8, !tbaa !456
   %i.ef = getelementptr inbounds nuw i8, ptr %i.ea, i64 4592
@@ -612,11 +612,11 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   store ptr %0, ptr %i.a, align 8, !tbaa !456
   %i.b = load ptr, ptr @GImGui, align 8, !tbaa !227 ; 2 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 4536
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 724 ; 2 uses
   %i.d = load i32, ptr %i.c, align 4, !tbaa !468
   %i.e = add nsw i32 %i.d, 1
   store i32 %i.e, ptr %i.c, align 4, !tbaa !468
+  %1 = getelementptr inbounds nuw i8, ptr %i.b, i64 4536
   call void @_ZN8ImVectorIP11ImFontAtlasE9push_backERKS1_(ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
   %i.f = load ptr, ptr %i.a, align 8, !tbaa !456
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 4592
@@ -1019,8 +1019,7 @@ bb.a:
   %i.b = and i32 %1, 15360
   %i.c = icmp eq i32 %i.b, 0
   %i.d = or i32 %1, 53248
-  %spec.select = select i1 %i.c, i32 %i.d, i32 %1 ; 12 uses
-  %4 = and i32 %spec.select, 32768                ; 3 uses
+  %spec.select = select i1 %i.c, i32 %i.d, i32 %1 ; 14 uses
   %i.e = and i32 %0, -61441                       ; 2 uses
   %i.f = add i32 %i.e, -527
   %i.g = icmp ult i32 %i.f, 8
@@ -1154,6 +1153,7 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.az
 
 _ZL30IsKeyChordPotentiallyCharInputi.exit.thread: ; preds = %bb.m, %bb.o, %bb.n, %_ZL30IsKeyChordPotentiallyCharInputi.exit, %bb.l
+  %4 = and i32 %spec.select, 32768
   %i.ba = icmp eq i32 %4, 0
   br i1 %i.ba, label %bb.r, label %bb.u
 
@@ -1244,7 +1244,8 @@ bb.aa:                                            ; preds = %bb.ae, %.lr.ph.i
 
 bb.ab:                                            ; preds = %bb.aa
   %i.cg = trunc nuw nsw i64 %indvars.iv.i to i32  ; 2 uses
-  %.not37.i = icmp eq i32 %4, 0
+  %5 = and i32 %spec.select, 32768
+  %.not37.i = icmp eq i32 %5, 0
   br i1 %.not37.i, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
@@ -1284,7 +1285,8 @@ bb.aj:                                            ; preds = %bb.af
   br i1 %.not31.i, label %_ZL16CalcRoutingScorejji.exit, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
-  %.not32.i = icmp eq i32 %4, 0
+  %6 = and i32 %spec.select, 32768
+  %.not32.i = icmp eq i32 %6, 0
   br i1 %.not32.i, label %bb.al, label %_ZL16CalcRoutingScorejji.exit
 
 bb.al:                                            ; preds = %bb.ak

@@ -127,7 +127,7 @@ bb.i:                                             ; preds = %.lr.ph139, %findwrd
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.k, %.lr.ph.i
-  %i.aq = phi i8 [ %i.ao, %.lr.ph.i ], [ %i.az, %bb.k ]
+  %i.aq = phi i8 [ %i.ao, %.lr.ph.i ], [ %i.az, %bb.k ] ; 2 uses
   %.02939.i = phi ptr [ %i.an, %.lr.ph.i ], [ %i.ay, %bb.k ] ; 6 uses
   %i.ar = load ptr, ptr %i.ap, align 8
   %i.as = zext i8 %i.aq to i64
@@ -135,7 +135,7 @@ bb.j:                                             ; preds = %bb.k, %.lr.ph.i
   %i.au = load i16, ptr %i.at, align 2
   %i.av = and i16 %i.au, 8192
   %.not32.i = icmp eq i16 %i.av, 0
-  br i1 %.not32.i, label %.critedge.i, label %bb.k
+  br i1 %.not32.i, label %.lr.ph43.i, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.aw = call i32 @pg_mblen_cstr(ptr noundef nonnull %.02939.i) #7
@@ -145,27 +145,28 @@ bb.k:                                             ; preds = %bb.j
   %.not.i = icmp eq i8 %i.az, 0
   br i1 %.not.i, label %findwrd.exit.thread, label %bb.j, !llvm.loop !5
 
-.lr.ph43.i:                                       ; preds = %.critedge.i
+.lr.ph43.i:                                       ; preds = %bb.j, %.critedge.i
+  %2 = phi i8 [ %i.bi, %.critedge.i ], [ %i.aq, %bb.j ]
+  %.141.i = phi ptr [ %i.bh, %.critedge.i ], [ %.02939.i, %bb.j ] ; 4 uses
   %i.ba = load ptr, ptr %i.ap, align 8
-  %i.bb = zext i8 %i.bi to i64
+  %i.bb = zext i8 %2 to i64
   %i.bc = getelementptr inbounds nuw [2 x i8], ptr %i.ba, i64 %i.bb
   %i.bd = load i16, ptr %i.bc, align 2
   %i.be = and i16 %i.bd, 8192
   %.not34.i = icmp eq i16 %i.be, 0
-  br i1 %.not34.i, label %.critedge.i, label %.critedge2.i, !llvm.loop !6
+  br i1 %.not34.i, label %.critedge.i, label %.critedge2.i
 
-.critedge.i:                                      ; preds = %bb.j, %.lr.ph43.i
-  %.141.i126 = phi ptr [ %i.bh, %.lr.ph43.i ], [ %.02939.i, %bb.j ] ; 2 uses
-  %i.bf = call i32 @pg_mblen_cstr(ptr noundef nonnull %.141.i126) #7
+.critedge.i:                                      ; preds = %.lr.ph43.i
+  %i.bf = call i32 @pg_mblen_cstr(ptr noundef nonnull %.141.i) #7
   %i.bg = sext i32 %i.bf to i64
-  %i.bh = getelementptr inbounds i8, ptr %.141.i126, i64 %i.bg ; 4 uses
+  %i.bh = getelementptr inbounds i8, ptr %.141.i, i64 %i.bg ; 2 uses
   %i.bi = load i8, ptr %i.bh, align 1             ; 2 uses
   %.not33.i = icmp eq i8 %i.bi, 0
   br i1 %.not33.i, label %findwrd.exit.thread, label %.lr.ph43.i, !llvm.loop !6
 
 .critedge2.i:                                     ; preds = %.lr.ph43.i
-  store i8 0, ptr %i.bh, align 1
-  %i.bj = getelementptr inbounds nuw i8, ptr %i.bh, i64 1 ; 2 uses
+  store i8 0, ptr %.141.i, align 1
+  %i.bj = getelementptr inbounds nuw i8, ptr %.141.i, i64 1 ; 2 uses
   %i.bk = load i8, ptr %i.bj, align 1             ; 2 uses
   %.not38.i71 = icmp eq i8 %i.bk, 0
   br i1 %.not38.i71, label %findwrd.exit.thread, label %.lr.ph.i72

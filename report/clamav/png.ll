@@ -202,23 +202,24 @@ bb.am:                                            ; preds = %bb.al
   %i.dy = load i8, ptr %i.dx, align 1
   %i.dz = zext i8 %i.dy to i32
   %i.ea = or i32 %i.dw, %i.dz
-  %i.eb = icmp ne i32 %i.ea, 0                    ; 2 uses
-  %i.ec = zext i1 %i.eb to i32                    ; 0 uses
-  %.not139 = icmp eq i32 %.0..0..0., 150994944
-  %or.cond150 = or i1 %.not139, %i.eb
-  br i1 %or.cond150, label %bb.ao, label %bb.an
+  %i.eb = icmp ne i32 %i.ea, 0
+  %i.ec = zext i1 %i.eb to i32
+  %.not139 = icmp eq i32 %i.ec, 0
+  %1 = icmp ne i32 %.0..0..0., 150994944
+  %or.cond13 = and i1 %1, %.not139
+  br i1 %or.cond13, label %bb.an, label %bb.ao
 
 bb.an:                                            ; preds = %bb.am
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.30) #6
   br label %bb.ao
 
-bb.ao:                                            ; preds = %bb.am, %bb.al, %bb.ah, %bb.an, %bb.ak, %bb.ab
-  %.1171 = phi i64 [ %i.ap, %bb.ab ], [ %.1172, %bb.ah ], [ %.1172, %bb.ak ], [ %.1172, %bb.al ], [ %.1172, %bb.an ], [ %.1172, %bb.am ] ; 6 uses
-  %.1121.a = phi i1 [ false, %bb.ab ], [ false, %bb.ah ], [ false, %bb.ak ], [ true, %bb.al ], [ false, %bb.an ], [ false, %bb.am ]
-  %.1119 = phi i1 [ %.0118, %bb.ab ], [ true, %bb.ah ], [ %.0118, %bb.ak ], [ %.0118, %bb.al ], [ %.0118, %bb.an ], [ %.0118, %bb.am ]
-  %.1116 = phi i32 [ %i.ch, %bb.ab ], [ %.0115, %bb.ah ], [ 0, %bb.ak ], [ %.0115, %bb.al ], [ %.0115, %bb.an ], [ %.0115, %bb.am ]
-  %.2114 = phi i64 [ %.0112.a, %bb.ab ], [ %.1113.a, %bb.ah ], [ %.0112.a, %bb.ak ], [ %.0112.a, %bb.al ], [ %.0112.a, %bb.an ], [ %.0112.a, %bb.am ]
-  %.1111 = phi i32 [ %i.by, %bb.ab ], [ %spec.store.select, %bb.ah ], [ %.0110, %bb.ak ], [ %.0110, %bb.al ], [ %.0110, %bb.an ], [ %.0110, %bb.am ]
+bb.ao:                                            ; preds = %bb.al, %bb.am, %bb.ah, %bb.an, %bb.ak, %bb.ab
+  %.1171 = phi i64 [ %i.ap, %bb.ab ], [ %.1172, %bb.ah ], [ %.1172, %bb.ak ], [ %.1172, %bb.am ], [ %.1172, %bb.an ], [ %.1172, %bb.al ] ; 6 uses
+  %.1121.a = phi i1 [ false, %bb.ab ], [ false, %bb.ah ], [ false, %bb.ak ], [ false, %bb.am ], [ false, %bb.an ], [ true, %bb.al ]
+  %.1119 = phi i1 [ %.0118, %bb.ab ], [ true, %bb.ah ], [ %.0118, %bb.ak ], [ %.0118, %bb.am ], [ %.0118, %bb.an ], [ %.0118, %bb.al ]
+  %.1116 = phi i32 [ %i.ch, %bb.ab ], [ %.0115, %bb.ah ], [ 0, %bb.ak ], [ %.0115, %bb.am ], [ %.0115, %bb.an ], [ %.0115, %bb.al ]
+  %.2114 = phi i64 [ %.0112.a, %bb.ab ], [ %.1113.a, %bb.ah ], [ %.0112.a, %bb.ak ], [ %.0112.a, %bb.am ], [ %.0112.a, %bb.an ], [ %.0112.a, %bb.al ]
+  %.1111 = phi i32 [ %i.by, %bb.ab ], [ %spec.store.select, %bb.ah ], [ %.0110, %bb.ak ], [ %.0110, %bb.am ], [ %.0110, %bb.an ], [ %.0110, %bb.al ]
   %i.ed = load i64, ptr %i.g, align 8, !tbaa !29  ; 2 uses
   %or.cond195.not = icmp ult i64 %.1171, %i.ed
   br i1 %or.cond195.not, label %bb.ap, label %fmap_readn.exit160.thread

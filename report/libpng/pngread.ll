@@ -205,8 +205,6 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.ac = phi i64 [ %i.x, %bb.e ], [ %i.ab, %bb.f ]
   %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   store i64 %i.ac, ptr %i.ad, align 8, !tbaa !104
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 540 ; 2 uses
-  %5 = load i32, ptr %4, align 4, !tbaa !105      ; 9 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 620 ; 2 uses
   %i.af = load i8, ptr %i.ae, align 4, !tbaa !30
   %.not = icmp eq i8 %i.af, 0
@@ -221,7 +219,9 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 621
-  %i.ak = load i8, ptr %i.aj, align 1, !tbaa !106
+  %i.ak = load i8, ptr %i.aj, align 1, !tbaa !105
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 540
+  %5 = load i32, ptr %4, align 4, !tbaa !106      ; 9 uses
   switch i8 %i.ak, label %bb.ak [
     i8 0, label %bb.j
     i8 1, label %bb.n
@@ -280,7 +280,7 @@ bb.t:                                             ; preds = %bb.s
   %.not115.a = icmp eq ptr %2, null
   %i.ar = and i32 %5, 4
   %.not116 = icmp eq i32 %i.ar, 0
-  %or.cond = select i1 %.not115.a, i1 true, i1 %.not116
+  %or.cond = or i1 %.not115.a, %.not116
   br i1 %or.cond, label %bb.v, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
@@ -323,8 +323,8 @@ bb.ac:                                            ; preds = %bb.ab
   %.not110.a = icmp eq ptr %2, null
   %i.ax = and i32 %5, 2
   %.not111 = icmp eq i32 %i.ax, 0
-  %or.cond132 = select i1 %.not110.a, i1 true, i1 %.not111
-  br i1 %or.cond132, label %bb.ae, label %bb.ad
+  %or.cond131 = or i1 %.not110.a, %.not111
+  br i1 %or.cond131, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
   tail call void @png_combine_row(ptr noundef nonnull %0, ptr noundef nonnull %2, i32 noundef 1) #13
@@ -625,7 +625,7 @@ bb.bk:                                            ; preds = %bb.bj
 
 bb.bl:                                            ; preds = %bb.bk
   %i.ey = getelementptr inbounds nuw i8, ptr %0, i64 621
-  %i.ez = load i8, ptr %i.ey, align 1, !tbaa !106 ; 2 uses
+  %i.ez = load i8, ptr %i.ey, align 1, !tbaa !105 ; 2 uses
   %i.fa = icmp ult i8 %i.ez, 6
   br i1 %i.fa, label %bb.bm, label %bb.bn
 
@@ -676,9 +676,10 @@ bb.bv:                                            ; preds = %bb.bt, %bb.bu, %bb.
   br i1 %.not131, label %bb.bx, label %bb.bw
 
 bb.bw:                                            ; preds = %bb.bv
-  %i.fg = load i32, ptr %4, align 4, !tbaa !105
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 540
+  %i.fg = load i32, ptr %6, align 4, !tbaa !106
   %i.fh = getelementptr inbounds nuw i8, ptr %0, i64 621
-  %i.fi = load i8, ptr %i.fh, align 1, !tbaa !106
+  %i.fi = load i8, ptr %i.fh, align 1, !tbaa !105
   %i.fj = zext i8 %i.fi to i32
   call void %i.ff(ptr noundef nonnull %0, i32 noundef %i.fg, i32 noundef %i.fj) #13
   br label %bb.bx
@@ -1081,8 +1082,8 @@ attributes #15 = { nounwind willreturn memory(none) }
 !102 = !{!23, !4, i64 626}
 !103 = !{!96, !4, i64 19}
 !104 = !{!96, !10, i64 8}
-!105 = !{!23, !5, i64 540}
-!106 = !{!23, !4, i64 621}
+!105 = !{!23, !4, i64 621}
+!106 = !{!23, !5, i64 540}
 !107 = !{!23, !5, i64 508}
 !108 = !{!23, !11, i64 560}
 !109 = !{!23, !11, i64 552}

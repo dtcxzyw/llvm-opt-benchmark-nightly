@@ -204,7 +204,6 @@ var_push.exit:                                    ; preds = %bb.d, %bb.e
 
 bb.f:                                             ; preds = %var_push.exit, %bb.b
   %.pr = load i8, ptr %i.c, align 1, !tbaa !52    ; 2 uses
-  %8 = ptrtoint ptr %2 to i64                     ; 6 uses
   switch i8 %.pr, label %zend_string_release_ex.exit [
     i8 67, label %bb.g
     i8 79, label %bb.g
@@ -607,6 +606,7 @@ bb.di:                                            ; preds = %bb.bv
   br i1 %or.cond.i726, label %.lr.ph.i723, label %parse_uiv.exit727
 
 parse_uiv.exit727:                                ; preds = %.lr.ph.i723
+  %8 = ptrtoint ptr %2 to i64                     ; 2 uses
   %i.ko = ptrtoint ptr %i.ke to i64
   %i.kp = sub i64 %8, %i.ko
   %i.kq = add i64 %i.kk, -1
@@ -1009,8 +1009,9 @@ bb.gw:                                            ; preds = %bb.bw
   br i1 %or.cond.i735, label %.lr.ph.i732, label %parse_uiv.exit736
 
 parse_uiv.exit736:                                ; preds = %.lr.ph.i732
+  %9 = ptrtoint ptr %2 to i64
   %i.ut = ptrtoint ptr %i.uk to i64               ; 2 uses
-  %i.uu = sub i64 %8, %i.ut
+  %i.uu = sub i64 %9, %i.ut
   %i.uv = add i64 %i.up, -1
   %or.cond7.not = icmp ult i64 %i.uv, %i.uu
   br i1 %or.cond7.not, label %bb.gy, label %bb.gx
@@ -1289,8 +1290,9 @@ bb.ie:                                            ; preds = %bb.ch
   br i1 %or.cond.i742, label %.lr.ph.i739, label %parse_uiv.exit743
 
 parse_uiv.exit743:                                ; preds = %.lr.ph.i739
+  %10 = ptrtoint ptr %2 to i64
   %i.yp = ptrtoint ptr %i.yg to i64
-  %i.yq = sub i64 %8, %i.yp                       ; 2 uses
+  %i.yq = sub i64 %10, %i.yp                      ; 2 uses
   %i.yr = icmp ult i64 %i.yq, %i.yl
   br i1 %i.yr, label %bb.if, label %bb.ig
 
@@ -1348,8 +1350,9 @@ bb.im:                                            ; preds = %bb.ci
   br i1 %or.cond648, label %zend_string_release_ex.exit, label %bb.in
 
 bb.in:                                            ; preds = %bb.im
+  %11 = ptrtoint ptr %2 to i64
   %i.zg = ptrtoint ptr %i.ze to i64
-  %i.zh = sub i64 %8, %i.zg
+  %i.zh = sub i64 %11, %i.zg
   %i.zi = sdiv i64 %i.zh, 2
   %i.zj = icmp sgt i64 %i.zf, %i.zi
   br i1 %i.zj, label %zend_string_release_ex.exit, label %bb.io
@@ -1650,8 +1653,9 @@ bb.js:                                            ; preds = %bb.dh
   br i1 %or.cond.i755, label %.lr.ph.i752, label %parse_uiv.exit756
 
 parse_uiv.exit756:                                ; preds = %.lr.ph.i752
+  %12 = ptrtoint ptr %2 to i64
   %i.acw = ptrtoint ptr %i.acn to i64
-  %i.acx = sub i64 %8, %i.acw
+  %i.acx = sub i64 %12, %i.acw
   %i.acy = icmp ult i64 %i.acx, %i.acs
   br i1 %i.acy, label %bb.jt, label %parse_uiv.exit756.thread
 

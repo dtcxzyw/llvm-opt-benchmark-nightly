@@ -205,13 +205,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.b = load i8, ptr %i.a, align 8, !range !53, !noundef !10 ; 3 uses
   %i.c = icmp eq i8 %i.b, -3
-  %2 = load i64, ptr %1, align 8, !range !42, !noundef !10 ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   br i1 %i.c, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load ptr, ptr %3, align 8                ; 4 uses
-  switch i64 %2, label %default.unreachable [
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %3 = load i64, ptr %1, align 8, !range !42, !noundef !10 ; 2 uses
+  %i.d = load ptr, ptr %2, align 8                ; 4 uses
+  switch i64 %3, label %default.unreachable [
     i64 0, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_IB19_zzEzEB1S_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_IB19_uuEuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4u_IB19_IB4u_IB19_IB4u_IB19_IB4u_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4u_NtNtB5F_6denied13DeniedUpgradeEEEB5v_EEIB4u_IB19_B5A_B5A_EEEEIB4u_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEEIB4u_INtNtNtCsfoiTdJnOWBy_23libp2p_request_response7handler8protocol8ProtocolB6A_EEEE9transposes_0zECs2Bxje7pdMIr_13libp2p_server.exit
     i64 1, label %bb.c
     i64 2, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_IB19_zzEzEB1S_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_IB19_uuEuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4u_IB19_IB4u_IB19_IB4u_IB19_IB4u_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4u_NtNtB5F_6denied13DeniedUpgradeEEEB5v_EEIB4u_IB19_B5A_B5A_EEEEIB4u_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEEIB4u_INtNtNtCsfoiTdJnOWBy_23libp2p_request_response7handler8protocol8ProtocolB6A_EEEE9transposes_0zECs2Bxje7pdMIr_13libp2p_server.exit
@@ -233,15 +233,17 @@ bb.d:                                             ; preds = %bb.b
 _RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_IB19_zzEzEB1S_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_IB19_uuEuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4u_IB19_IB4u_IB19_IB4u_IB19_IB4u_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4u_NtNtB5F_6denied13DeniedUpgradeEEEB5v_EEIB4u_IB19_B5A_B5A_EEEEIB4u_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEEIB4u_INtNtNtCsfoiTdJnOWBy_23libp2p_request_response7handler8protocol8ProtocolB6A_EEEE9transposes_0zECs2Bxje7pdMIr_13libp2p_server.exit: ; preds = %bb.b, %bb.b, %bb.d
   %.sroa.4.0.i = phi ptr [ %i.d, %bb.d ], [ undef, %bb.b ], [ undef, %bb.b ]
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %2, ptr %i.e, align 8
+  store i64 %3, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.4.0.i, ptr %i.f, align 8
   store i64 -1, ptr %0, align 8
   br label %bb.g
 
 bb.e:                                             ; preds = %bb.a
-  %i.g = icmp eq i64 %2, 1
-  %i.h = load ptr, ptr %3, align 8                ; 2 uses
+  %4 = load i64, ptr %1, align 8, !range !42, !noundef !10 ; 3 uses
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.g = icmp eq i64 %4, 1
+  %i.h = load ptr, ptr %5, align 8                ; 2 uses
   br i1 %i.g, label %bb.f, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_IB19_zzEzEB1S_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_IB19_uuEuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4u_IB19_IB4u_IB19_IB4u_IB19_IB4u_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4u_NtNtB5F_6denied13DeniedUpgradeEEEB5v_EEIB4u_IB19_B5A_B5A_EEEEIB4u_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEEIB4u_INtNtNtCsfoiTdJnOWBy_23libp2p_request_response7handler8protocol8ProtocolB6A_EEEE9transpose0B1D_ECs2Bxje7pdMIr_13libp2p_server.exit
 
 bb.f:                                             ; preds = %bb.e
@@ -253,9 +255,9 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 _RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_IB19_zzEzEB1S_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_IB19_uuEuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4u_IB19_IB4u_IB19_IB4u_IB19_IB4u_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4u_NtNtB5F_6denied13DeniedUpgradeEEEB5v_EEIB4u_IB19_B5A_B5A_EEEEIB4u_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEEIB4u_INtNtNtCsfoiTdJnOWBy_23libp2p_request_response7handler8protocol8ProtocolB6A_EEEE9transpose0B1D_ECs2Bxje7pdMIr_13libp2p_server.exit: ; preds = %bb.e
-  %i.i = icmp eq i64 %2, 3
+  %i.i = icmp eq i64 %4, 3
   %spec.select = select i1 %i.i, ptr %i.h, ptr undef
-  store i64 %2, ptr %0, align 8
+  store i64 %4, ptr %0, align 8
   %.sroa.42.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %spec.select, ptr %.sroa.42.0..sroa_idx, align 8
   %.sroa.53.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -272,18 +274,20 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.b = load i8, ptr %i.a, align 8, !range !17, !noundef !10 ; 2 uses
   %i.c = icmp eq i8 %i.b, -2
-  %2 = load i64, ptr %1, align 8, !range !42, !noundef !10 ; 5 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   br i1 %i.c, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
+  %2 = load i64, ptr %1, align 8, !range !42, !noundef !10 ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.d = icmp eq i64 %2, 1
   %i.e = load ptr, ptr %3, align 8                ; 2 uses
   br i1 %i.d, label %bb.g, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_zzEzEB1N_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_uuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4g_IB19_IB4g_IB19_IB4g_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4g_NtNtB5h_6denied13DeniedUpgradeEEEB57_EEIB4g_IB19_B5c_B5c_EEEEIB4g_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEE9transposes_0B22_ECs2Bxje7pdMIr_13libp2p_server.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.f = load ptr, ptr %3, align 8                ; 4 uses
-  switch i64 %2, label %default.unreachable [
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %5 = load i64, ptr %1, align 8, !range !42, !noundef !10 ; 2 uses
+  %i.f = load ptr, ptr %4, align 8                ; 4 uses
+  switch i64 %5, label %default.unreachable [
     i64 0, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_zzEzEB1N_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_uuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4g_IB19_IB4g_IB19_IB4g_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4g_NtNtB5h_6denied13DeniedUpgradeEEEB57_EEIB4g_IB19_B5c_B5c_EEEEIB4g_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEE9transpose0B1D_ECs2Bxje7pdMIr_13libp2p_server.exit
     i64 1, label %bb.d
     i64 2, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_zzEzEB1N_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_uuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4g_IB19_IB4g_IB19_IB4g_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4g_NtNtB5h_6denied13DeniedUpgradeEEEB57_EEIB4g_IB19_B5c_B5c_EEEEIB4g_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEE9transpose0B1D_ECs2Bxje7pdMIr_13libp2p_server.exit
@@ -304,7 +308,7 @@ bb.e:                                             ; preds = %bb.c
 
 _RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherIB19_IB19_IB19_zzEzEB1N_ENtNtNtCskKLDkoKarTP_4core2io5error5ErrorEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_IB19_IB19_IB19_uuEuEuEuEIB19_INtNtB8_7upgrade11SendWrapperIB19_IB4g_IB19_IB4g_IB19_IB4g_INtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade5ready12ReadyUpgradeNtNtB8_15stream_protocol14StreamProtocolEEIB4g_NtNtB5h_6denied13DeniedUpgradeEEEB57_EEIB4g_IB19_B5c_B5c_EEEEIB4g_NtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEEE9transpose0B1D_ECs2Bxje7pdMIr_13libp2p_server.exit: ; preds = %bb.c, %bb.c, %bb.e
   %.sroa.4.0.i = phi ptr [ %i.f, %bb.e ], [ undef, %bb.c ], [ undef, %bb.c ]
-  store i64 %2, ptr %0, align 8
+  store i64 %5, ptr %0, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.4.0.i, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16

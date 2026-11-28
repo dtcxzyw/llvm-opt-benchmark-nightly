@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RNvXs4_NtCs5FdkxsZ6Z9m_8arrayvec8arrayvecINtB5_8ArrayVecReKj8_EINtNtCs4NRVxsYgnAr_4core7convert7TryFromRSBS_E8try_fromCsEhZmuQNqkz_11ruff_linter(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([144 x i8]) align 8 captures(none) dereferenceable(144) %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %1, i64 noundef range(i64 0, 576460752303423488) %2) unnamed_addr #1 personality ptr @rust_eh_personality !guid !2815 {
 bb.a:
-  %i.a = alloca [16 x i8], align 8                ; 5 uses
+  %i.a = alloca [16 x i8], align 8                ; 6 uses
   %i.b = alloca [136 x i8], align 8               ; 5 uses
   %i.c = icmp samesign ugt i64 %2, 8
   br i1 %i.c, label %bb.e, label %bb.b
@@ -216,37 +216,46 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %2
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2817)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2818
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   store ptr %1, ptr %i.a, align 8, !noalias !2818
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr %i.d, ptr %i.e, align 8, !noalias !2818
-  br label %bb.c
+  %3 = call { ptr, i64 } @_RNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterReEENtNtNtB8_6traits8iterator8Iterator4nextCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.a), !noalias !2819 ; 2 uses
+  %4 = extractvalue { ptr, i64 } %3, 0            ; 2 uses
+  %.not.i.i5 = icmp eq ptr %4, null
+  br i1 %.not.i.i5, label %bb.f, label %bb.c
 
-bb.c:                                             ; preds = %bb.d, %bb.b
-  %.sroa.5.0.i.i = phi i64 [ 0, %bb.b ], [ %i.i, %bb.d ] ; 2 uses
-  %.sroa.0.0.i.i = phi ptr [ %3, %bb.b ], [ %i.h, %bb.d ] ; 3 uses
-  %4 = call { ptr, i64 } @_RNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterReEENtNtNtB8_6traits8iterator8Iterator4nextCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.a), !noalias !2819 ; 2 uses
-  %5 = extractvalue { ptr, i64 } %4, 0            ; 2 uses
-  %.not.i.i = icmp eq ptr %5, null
-  br i1 %.not.i.i, label %bb.f, label %bb.d
+bb.c:                                             ; preds = %bb.b
+  %5 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  br label %bb.d
 
-bb.d:                                             ; preds = %bb.c
-  %i.f = extractvalue { ptr, i64 } %4, 1
-  store ptr %5, ptr %.sroa.0.0.i.i, align 8, !alias.scope !2819
-  %i.g = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 8
+bb.d:                                             ; preds = %bb.c, %bb.d
+  %6 = phi ptr [ %4, %bb.c ], [ %9, %bb.d ]
+  %7 = phi { ptr, i64 } [ %3, %bb.c ], [ %8, %bb.d ]
+  %.sroa.0.0.i.i7 = phi ptr [ %5, %bb.c ], [ %i.h, %bb.d ] ; 3 uses
+  %.sroa.5.0.i.i6 = phi i64 [ 0, %bb.c ], [ %i.i, %bb.d ]
+  %i.f = extractvalue { ptr, i64 } %7, 1
+  store ptr %6, ptr %.sroa.0.0.i.i7, align 8, !alias.scope !2819
+  %i.g = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i7, i64 8
   store i64 %i.f, ptr %i.g, align 8, !alias.scope !2819
-  %i.h = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 16
-  %i.i = add i64 %.sroa.5.0.i.i, 1
-  br label %bb.c
+  %i.h = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i7, i64 16
+  %i.i = add i64 %.sroa.5.0.i.i6, 1               ; 2 uses
+  %8 = call { ptr, i64 } @_RNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters6clonedINtB4_6ClonedINtNtNtBa_5slice4iter4IterReEENtNtNtB8_6traits8iterator8Iterator4nextCsEhZmuQNqkz_11ruff_linter(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.a), !noalias !2819 ; 2 uses
+  %9 = extractvalue { ptr, i64 } %8, 0            ; 2 uses
+  %.not.i.i = icmp eq ptr %9, null
+  br i1 %.not.i.i, label %._crit_edge, label %bb.d
 
 bb.e:                                             ; preds = %bb.a
   store i64 1, ptr %0, align 8
   br label %bb.g
 
-bb.f:                                             ; preds = %bb.c
+._crit_edge:                                      ; preds = %bb.d
+  %10 = trunc i64 %i.i to i32
+  br label %bb.f
+
+bb.f:                                             ; preds = %._crit_edge, %bb.b
+  %.sroa.5.0.i.i.lcssa = phi i32 [ %10, %._crit_edge ], [ 0, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2818
-  %6 = trunc i64 %.sroa.5.0.i.i to i32
-  store i32 %6, ptr %i.b, align 8, !alias.scope !2819
+  store i32 %.sroa.5.0.i.i.lcssa, ptr %i.b, align 8, !alias.scope !2819
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(136) %i.j, ptr noundef nonnull align 8 dereferenceable(136) %i.b, i64 136, i1 false)
   store i64 0, ptr %0, align 8

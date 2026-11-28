@@ -202,30 +202,31 @@ bb.bq:                                            ; preds = %.thread, %bb.bo, %b
 define dso_local range(i32 -1, 1) i32 @assoc_mgr_fill_in_user(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef writeonly captures(address_is_null) %3, i1 noundef zeroext %4) local_unnamed_addr #0 {
 bb.a:
   %.not = icmp eq ptr %3, null                    ; 2 uses
-  br i1 %.not, label %5, label %bb.b
+  br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   store ptr null, ptr %3, align 8
-  br label %5
+  br label %bb.c
 
-5:                                                ; preds = %bb.b, %bb.a
-  br i1 %4, label %.critedge, label %bb.c
-
-bb.c:                                             ; preds = %5
+bb.c:                                             ; preds = %bb.b, %bb.a
   %i.a = load ptr, ptr @assoc_mgr_user_list, align 8
-  %.not45 = icmp eq ptr %i.a, null
-  br i1 %.not45, label %bb.d, label %bb.e
+  %5 = icmp ne ptr %i.a, null
+  %or.cond = select i1 %4, i1 true, i1 %5
+  br i1 %or.cond, label %6, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.b = tail call fastcc i32 @_get_assoc_mgr_user_list(ptr noundef %0, i32 noundef %2)
   %i.c = icmp eq i32 %i.b, -1
-  br i1 %i.c, label %bb.ah, label %bb.e
+  br i1 %i.c, label %bb.ah, label %6
 
-bb.e:                                             ; preds = %bb.d, %bb.c
+6:                                                ; preds = %bb.c, %bb.d
+  br i1 %4, label %.critedge, label %bb.e
+
+bb.e:                                             ; preds = %6
   tail call void @assoc_mgr_lock(ptr noundef nonnull @__const._get_admin_level_internal.locks)
   br label %.critedge
 
-.critedge:                                        ; preds = %5, %bb.e
+.critedge:                                        ; preds = %bb.e, %6
   %i.d = load ptr, ptr @assoc_mgr_user_list, align 8 ; 2 uses
   %.not46 = icmp eq ptr %i.d, null
   br i1 %.not46, label %bb.g, label %bb.f
