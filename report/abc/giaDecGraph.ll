@@ -205,8 +205,9 @@ scalar.ph192:                                     ; preds = %scalar.ph192.prehea
 
 bb.e:                                             ; preds = %bb.c
   %i.cz = add nsw i32 %spec.select, -5            ; 2 uses
-  %i.da = shl nuw i32 1, %i.cz                    ; 2 uses
-  %i.db = sdiv i32 %i.da, 2                       ; 3 uses
+  %i.da = shl nuw i32 1, %i.cz
+  %.fr235 = freeze i32 %i.da                      ; 2 uses
+  %i.db = sdiv i32 %.fr235, 2                     ; 3 uses
   %i.dc = add nsw i32 %spec.select131, -5
   %i.dd = shl nuw i32 1, %i.dc                    ; 2 uses
   %i.de = sdiv i32 %i.dd, 2                       ; 3 uses
@@ -215,8 +216,8 @@ bb.e:                                             ; preds = %bb.c
 
 .preheader134.lr.ph:                              ; preds = %bb.e
   %i.dg = icmp slt i32 %i.dd, 2
-  %i.dh = icmp slt i32 %i.da, 2
-  %brmerge = select i1 %i.dg, i1 true, i1 %i.dh
+  %i.dh = icmp slt i32 %.fr235, 2
+  %brmerge = or i1 %i.dg, %i.dh
   br i1 %brmerge, label %.loopexit, label %.preheader134.preheader
 
 .preheader134.preheader:                          ; preds = %.preheader134.lr.ph

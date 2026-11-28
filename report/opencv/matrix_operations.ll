@@ -205,7 +205,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !908, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr234 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr234, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -608,7 +609,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !949, !nonnull !200, !align !201 ; 5 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !51
-  %i.d = lshr i32 %i.c, 5                         ; 6 uses
+  %.fr241 = freeze i32 %i.c
+  %i.d = lshr i32 %.fr241, 5                      ; 6 uses
   %i.e = and i32 %i.d, 127                        ; 7 uses
   %i.f = add nuw nsw i32 %i.e, 1                  ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 72
@@ -1011,7 +1013,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !990, !nonnull !200, !align !201 ; 5 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !51
-  %i.d = lshr i32 %i.c, 5                         ; 6 uses
+  %.fr241 = freeze i32 %i.c
+  %i.d = lshr i32 %.fr241, 5                      ; 6 uses
   %i.e = and i32 %i.d, 127                        ; 7 uses
   %i.f = add nuw nsw i32 %i.e, 1                  ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 72
@@ -1414,7 +1417,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1103, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr234 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr234, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -1817,7 +1821,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1155, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr234 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr234, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -2220,7 +2225,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1202, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr311 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr311, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 13 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -2623,7 +2629,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1234, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr311 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr311, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 13 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -3026,7 +3033,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1266, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr234 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr234, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -3429,7 +3437,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1298, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr234 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr234, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -3832,7 +3841,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1345, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr311 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr311, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 13 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -4235,7 +4245,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1377, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr311 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr311, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 13 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -4638,7 +4649,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1409, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr234 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr234, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -5041,7 +5053,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1441, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr234 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr234, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -5444,7 +5457,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1479, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr226 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr226, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -5847,7 +5861,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !1519, !nonnull !200, !align !201 ; 5 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !51
-  %i.d = lshr i32 %i.c, 5                         ; 6 uses
+  %.fr233 = freeze i32 %i.c
+  %i.d = lshr i32 %.fr233, 5                      ; 6 uses
   %i.e = and i32 %i.d, 127                        ; 7 uses
   %i.f = add nuw nsw i32 %i.e, 1                  ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 72
@@ -6250,7 +6265,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !1559, !nonnull !200, !align !201 ; 5 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !51
-  %i.d = lshr i32 %i.c, 5                         ; 6 uses
+  %.fr233 = freeze i32 %i.c
+  %i.d = lshr i32 %.fr233, 5                      ; 6 uses
   %i.e = and i32 %i.d, 127                        ; 7 uses
   %i.f = add nuw nsw i32 %i.e, 1                  ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 72
@@ -6653,7 +6669,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1671, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr226 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr226, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72
@@ -7056,7 +7073,8 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !1722, !nonnull !200, !align !201 ; 5 uses
   %i.d = load i32, ptr %i.c, align 8, !tbaa !51
-  %i.e = lshr i32 %i.d, 5                         ; 6 uses
+  %.fr226 = freeze i32 %i.d
+  %i.e = lshr i32 %.fr226, 5                      ; 6 uses
   %i.f = and i32 %i.e, 127                        ; 7 uses
   %i.g = add nuw nsw i32 %i.f, 1                  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 72

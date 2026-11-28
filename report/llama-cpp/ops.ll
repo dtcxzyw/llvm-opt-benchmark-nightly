@@ -205,7 +205,8 @@ bb.d:                                             ; preds = %bb.b
 
 .lr.ph.preheader.i:                               ; preds = %.lr.ph3.i
   %i.ab = sext i32 %.val to i64                   ; 5 uses
-  %i.ac = sext i32 %.val6 to i64                  ; 6 uses
+  %.val6.fr = freeze i32 %.val6
+  %i.ac = sext i32 %.val6.fr to i64               ; 6 uses
   %sext.i = shl i64 %i.g, 32
   %i.ad = ashr exact i64 %sext.i, 32              ; 3 uses
   %wide.trip.count.i = and i64 %i.j, 2147483647   ; 7 uses
@@ -223,6 +224,7 @@ bb.d:                                             ; preds = %bb.b
   %i.am = mul i64 %i.q, %i.ab
   %scevgep49 = getelementptr i8, ptr %i.x, i64 %i.am
   %min.iters.check51 = icmp samesign ult i64 %wide.trip.count.i, 4
+  %2 = tail call i64 @llvm.umax.i64(i64 %i.ac, i64 1)
   %invariant.gep87 = getelementptr i8, ptr %i.x, i64 %i.ah
   %invariant.gep89 = getelementptr i8, ptr %i.z, i64 %i.ah
   %i.an = or i64 %i.ae, %i.af
@@ -259,7 +261,7 @@ iter.check:                                       ; preds = %._crit_edge.i, %.lr
   br i1 %min.iters.check51, label %vec.epilog.scalar.ph.preheader, label %vector.memcheck52
 
 vector.memcheck52:                                ; preds = %iter.check
-  %i.au = udiv i64 %i.al, %i.ac
+  %i.au = udiv i64 %i.al, %2
   %i.av = add i64 %i.au, %umin48
   %i.aw = mul i64 %i.av, %i.ac
   %i.ax = add i64 %i.aw, %i.ab                    ; 2 uses
@@ -459,7 +461,8 @@ bb.h:                                             ; preds = %bb.f
 
 .lr.ph.preheader.i12:                             ; preds = %.lr.ph3.i11
   %i.eh = sext i32 %.val7 to i64                  ; 5 uses
-  %i.ei = sext i32 %.val8 to i64                  ; 6 uses
+  %.val8.fr = freeze i32 %.val8
+  %i.ei = sext i32 %.val8.fr to i64               ; 6 uses
   %sext.i13 = shl i64 %i.dm, 32
   %i.ej = ashr exact i64 %sext.i13, 32            ; 3 uses
   %wide.trip.count.i14 = and i64 %i.dp, 2147483647 ; 4 uses
@@ -477,6 +480,7 @@ bb.h:                                             ; preds = %bb.f
   %i.es = mul i64 %i.dw, %i.eh
   %scevgep30 = getelementptr i8, ptr %i.ed, i64 %i.es
   %min.iters.check = icmp samesign ult i64 %wide.trip.count.i14, 16
+  %3 = tail call i64 @llvm.umax.i64(i64 %i.ei, i64 1)
   %invariant.gep = getelementptr i8, ptr %i.ed, i64 %i.en
   %invariant.gep85 = getelementptr i8, ptr %i.ef, i64 %i.en
   %i.et = or i64 %i.ek, %i.el
@@ -502,7 +506,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i15
-  %i.ez = udiv i64 %i.er, %i.ei
+  %i.ez = udiv i64 %i.er, %3
   %i.fa = add i64 %i.ez, %umin
   %i.fb = mul i64 %i.fa, %i.ei
   %i.fc = add i64 %i.fb, %i.eh                    ; 2 uses
@@ -905,7 +909,8 @@ bb.e:                                             ; preds = %bb.c
   %i.aw = icmp sgt i32 %i.av, 0                   ; 3 uses
   %wide.trip.count.i = and i64 %i.ai, 2147483647  ; 21 uses
   %.not96100 = icmp slt i32 %i.j, 1               ; 2 uses
-  %i.ax = sext i32 %i.ak to i64                   ; 19 uses
+  %.fr = freeze i32 %i.ak
+  %i.ax = sext i32 %.fr to i64                    ; 19 uses
   %brmerge = select i1 %i.am, i1 true, i1 %i.ao
   br i1 %brmerge, label %._crit_edge126.split, label %.preheader97.lr.ph.split.split
 
@@ -937,6 +942,7 @@ bb.e:                                             ; preds = %bb.c
   %i.bp = getelementptr i8, ptr %i.ba, i64 %i.aq
   %i.bq = getelementptr i8, ptr %i.bp, i64 %i.bl
   %min.iters.check = icmp samesign ult i64 %wide.trip.count.i, 4
+  %2 = tail call i64 @llvm.umax.i64(i64 %i.ax, i64 1)
   %invariant.gep337 = getelementptr i8, ptr %i.ba, i64 %i.aq
   %invariant.gep339 = getelementptr i8, ptr %invariant.gep337, i64 %i.bg
   %invariant.gep345 = getelementptr i8, ptr %i.bb, i64 %i.bg
@@ -984,6 +990,7 @@ bb.e:                                             ; preds = %bb.c
   %i.cg = getelementptr i8, ptr %i.ba, i64 %i.aq
   %i.ch = getelementptr i8, ptr %i.cg, i64 %i.ce
   %min.iters.check273 = icmp samesign ult i64 %wide.trip.count.i, 4
+  %3 = tail call i64 @llvm.umax.i64(i64 %i.ax, i64 1)
   %invariant.gep365 = getelementptr i8, ptr %i.ba, i64 %i.aq
   %invariant.gep367 = getelementptr i8, ptr %invariant.gep365, i64 %i.bz
   %invariant.gep373 = getelementptr i8, ptr %i.bb, i64 %i.bz
@@ -1035,7 +1042,7 @@ iter.check293:                                    ; preds = %_ZL16ggml_vec_cpy_f
   br i1 %min.iters.check273, label %.lr.ph.i.us.us.us.us.us.us.preheader, label %vector.memcheck274
 
 vector.memcheck274:                               ; preds = %iter.check293
-  %i.da = udiv i64 %i.cd, %i.ax
+  %i.da = udiv i64 %i.cd, %3
   %i.db = add i64 %i.da, %umin271
   %i.dc = mul i64 %i.db, %i.ax
   %i.dd = add i64 %i.dc, %i.an                    ; 2 uses
@@ -1202,6 +1209,7 @@ _ZL16ggml_vec_cpy_f32iPfPKf.exit.loopexit.us.us.us.us.us.us: ; preds = %.lr.ph.i
   %i.fm = getelementptr i8, ptr %i.ba, i64 %i.aq
   %i.fn = getelementptr i8, ptr %i.fm, i64 %i.fj
   %min.iters.check223 = icmp samesign ult i64 %wide.trip.count.i, 4
+  %4 = tail call i64 @llvm.umax.i64(i64 %i.ax, i64 1)
   %invariant.gep351 = getelementptr i8, ptr %i.ba, i64 %i.aq
   %invariant.gep353 = getelementptr i8, ptr %invariant.gep351, i64 %i.fe
   %invariant.gep359 = getelementptr i8, ptr %i.bb, i64 %i.fe
@@ -1259,7 +1267,7 @@ iter.check243:                                    ; preds = %._crit_edge.us.us.u
   br i1 %min.iters.check223, label %.lr.ph.i.us.us112.us.us.us.us.preheader, label %vector.memcheck224
 
 vector.memcheck224:                               ; preds = %iter.check243
-  %i.gl = udiv i64 %i.fi, %i.ax
+  %i.gl = udiv i64 %i.fi, %4
   %i.gm = add i64 %i.gl, %umin221
   %i.gn = mul i64 %i.gm, %i.ax
   %i.go = add i64 %i.gn, %i.an                    ; 2 uses
@@ -1662,7 +1670,7 @@ iter.check:                                       ; preds = %bb.g
   br i1 %min.iters.check, label %.lr.ph.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check
-  %i.na = udiv i64 %i.bk, %i.ax
+  %i.na = udiv i64 %i.bk, %2
   %i.nb = add i64 %i.na, %umin
   %i.nc = mul i64 %i.nb, %i.ax
   %i.nd = add i64 %i.nc, %i.an                    ; 2 uses

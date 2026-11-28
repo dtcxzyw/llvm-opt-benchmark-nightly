@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.am = trunc nuw i8 %.0140 to i1
   %i.an = icmp slt i32 %9, 1
   %i.ao = icmp sgt i32 %.0147.fr, 0
-  %i.ap = zext i32 %.0147.fr to i64               ; 14 uses
+  %i.ap = zext i32 %.0147.fr to i64               ; 15 uses
   %i.aq = shl nuw nsw i64 %i.ap, 2
   %i.ar = icmp sgt i32 %3, 0                      ; 12 uses
   %i.as = and i64 %8, 512
@@ -240,6 +240,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %smax = tail call i32 @llvm.smax.i32(i32 %9, i32 1)
   %i.bi = zext nneg i32 %smax to i64
   %i.bj = shl nuw nsw i64 %i.bi, 2
+  %27 = add nsw i64 %i.ap, -1                     ; 2 uses
   %scevgep1384 = getelementptr i8, ptr %i.ai, i64 4 ; 2 uses
   %smax1430 = tail call i32 @llvm.smax.i32(i32 %9, i32 1)
   %i.bk = zext nneg i32 %smax1430 to i64
@@ -642,17 +643,18 @@ bb.bt:                                            ; preds = %bb.bs
 
 .lr.ph137.us.us.us.i:                             ; preds = %.critedge.us.us.us.i, %.lr.ph137.us.us.us.preheader.i
   %indvar = phi i64 [ %indvar.next, %.critedge.us.us.us.i ], [ 0, %.lr.ph137.us.us.us.preheader.i ] ; 2 uses
-  %indvars.iv287 = phi i64 [ %indvars.iv.next288, %.critedge.us.us.us.i ], [ %i.az, %.lr.ph137.us.us.us.preheader.i ] ; 3 uses
+  %indvars.iv287 = phi i64 [ %indvars.iv.next288, %.critedge.us.us.us.i ], [ %i.az, %.lr.ph137.us.us.us.preheader.i ] ; 4 uses
   %indvars.iv208.i = phi i64 [ %indvars.iv.next209.i, %.critedge.us.us.us.i ], [ 0, %.lr.ph137.us.us.us.preheader.i ] ; 3 uses
   %i.bnz = getelementptr [4 x i8], ptr %i.ek, i64 %indvars.iv208.i ; 3 uses
   %invariant.gep368 = getelementptr inbounds nuw [4 x i8], ptr %i.ek, i64 %indvars.iv208.i ; 2 uses
-  %i.boa = call i64 @llvm.umin.i64(i64 %i.bn, i64 %indvars.iv287) ; 2 uses
+  %i.boa = call i64 @llvm.umin.i64(i64 %i.bn, i64 %indvars.iv287)
   %i.bob = add nsw i64 %i.boa, 1                  ; 3 uses
   %min.iters.check1386 = icmp ult i64 %i.bob, 33
   br i1 %min.iters.check1386, label %scalar.ph1385.preheader, label %vector.memcheck1387
 
 vector.memcheck1387:                              ; preds = %.lr.ph137.us.us.us.i
-  %i.boc = shl i64 %i.boa, 2                      ; 2 uses
+  %28 = call i64 @llvm.umin.i64(i64 %27, i64 %indvars.iv287)
+  %i.boc = shl i64 %28, 2                         ; 2 uses
   %i.bod = getelementptr i8, ptr %scevgep1384, i64 %i.boc ; 2 uses
   %i.boe = mul i64 %indvar, %i.bj
   %i.bof = getelementptr i8, ptr %i.ek, i64 %i.boe
@@ -778,17 +780,18 @@ bb.bw:                                            ; preds = %bb.bv
 
 .lr.ph137.us.i:                                   ; preds = %.critedge.us.i, %.lr.ph137.us.preheader.i
   %indvar1427 = phi i64 [ %indvar.next1428, %.critedge.us.i ], [ 0, %.lr.ph137.us.preheader.i ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.critedge.us.i ], [ %i.az, %.lr.ph137.us.preheader.i ] ; 3 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next, %.critedge.us.i ], [ %i.az, %.lr.ph137.us.preheader.i ] ; 4 uses
   %indvars.iv192.i = phi i64 [ %indvars.iv.next193.i, %.critedge.us.i ], [ 0, %.lr.ph137.us.preheader.i ] ; 3 uses
   %i.bpy = getelementptr [4 x i8], ptr %i.ek, i64 %indvars.iv192.i ; 3 uses
   %invariant.gep = getelementptr inbounds nuw [4 x i8], ptr %i.ek, i64 %indvars.iv192.i ; 2 uses
-  %i.bpz = call i64 @llvm.umin.i64(i64 %i.bm, i64 %indvars.iv) ; 2 uses
+  %i.bpz = call i64 @llvm.umin.i64(i64 %i.bm, i64 %indvars.iv)
   %i.bqa = add nsw i64 %i.bpz, 1                  ; 3 uses
   %min.iters.check1432 = icmp ult i64 %i.bqa, 33
   br i1 %min.iters.check1432, label %scalar.ph1431.preheader, label %vector.memcheck1433
 
 vector.memcheck1433:                              ; preds = %.lr.ph137.us.i
-  %i.bqb = shl i64 %i.bpz, 2                      ; 2 uses
+  %29 = call i64 @llvm.umin.i64(i64 %27, i64 %indvars.iv)
+  %i.bqb = shl i64 %29, 2                         ; 2 uses
   %i.bqc = getelementptr i8, ptr %scevgep1384, i64 %i.bqb ; 2 uses
   %i.bqd = mul i64 %indvar1427, %i.bl
   %i.bqe = getelementptr i8, ptr %i.ek, i64 %i.bqd

@@ -205,8 +205,8 @@ bb.i:                                             ; preds = %_ZN7simdutf21conver
   %.0.lcssa = phi i64 [ %1, %bb.a ], [ %i.aa, %bb.i ] ; 4 uses
   %.033.lcssa = phi ptr [ %0, %bb.a ], [ %i.z, %bb.i ] ; 6 uses
   %.030.lcssa = phi ptr [ %2, %bb.a ], [ %i.x, %bb.i ] ; 9 uses
-  %.028.lcssa = phi i64 [ %3, %bb.a ], [ %i.y, %bb.i ] ; 5 uses
-  %.030.lcssa128 = ptrtoaddr ptr %.030.lcssa to i64
+  %.028.lcssa = phi i64 [ %3, %bb.a ], [ %i.y, %bb.i ] ; 6 uses
+  %.030.lcssa128 = ptrtoaddr ptr %.030.lcssa to i64 ; 2 uses
   %i.ad = icmp eq i64 %.028.lcssa, 0
   br i1 %i.ad, label %.loopexit, label %bb.j
 
@@ -218,13 +218,14 @@ bb.j:                                             ; preds = %._crit_edge
 .lr.ph.i:                                         ; preds = %bb.j
   %i.af = ptrtoint ptr %i.ae to i64
   %scevgep = getelementptr i8, ptr %.033.lcssa, i64 2
+  %4 = add i64 %.028.lcssa, %.030.lcssa128
   %i.ag = add i64 %.028.lcssa, %.030.lcssa128
   br label %bb.k
 
 bb.k:                                             ; preds = %.backedge.i, %.lr.ph.i
   %.0169.i = phi ptr [ %.030.lcssa, %.lr.ph.i ], [ %.0.be.i, %.backedge.i ] ; 19 uses
   %.0107168.i = phi i64 [ 0, %.lr.ph.i ], [ %.0107.be.i, %.backedge.i ] ; 15 uses
-  %.0169.i129 = ptrtoaddr ptr %.0169.i to i64
+  %.0169.i129 = ptrtoaddr ptr %.0169.i to i64     ; 2 uses
   %i.ah = add i64 %.0107168.i, 4                  ; 2 uses
   %.not.i = icmp ugt i64 %i.ah, %.0.lcssa
   %.phi.trans.insert.i = getelementptr inbounds nuw [2 x i8], ptr %.033.lcssa, i64 %.0107168.i ; 2 uses
@@ -246,17 +247,22 @@ bb.l:                                             ; preds = %bb.k
   %i.al = xor i64 %.0169.i129, -1
   %i.am = add i64 %i.ag, %i.al
   %i.an = freeze i64 %i.am
-  %i.ao = sub i64 %umax.i, %.0107168.i
-  %i.ap = tail call i64 @llvm.umin.i64(i64 %i.an, i64 %i.ao) ; 2 uses
-  %i.aq = add i64 %i.ap, 1                        ; 4 uses
+  %i.ao = sub i64 %umax.i, %.0107168.i            ; 2 uses
+  %i.ap = tail call i64 @llvm.umin.i64(i64 %i.an, i64 %i.ao)
+  %i.aq = add i64 %i.ap, 1                        ; 3 uses
   %min.iters.check = icmp ult i64 %i.aq, 17
   br i1 %min.iters.check, label %.preheader.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.preheader.preheader.i
-  %i.ar = getelementptr i8, ptr %.0169.i, i64 %i.aq
+  %5 = xor i64 %.0169.i129, -1
+  %6 = add i64 %4, %5
+  %7 = freeze i64 %6
+  %8 = tail call i64 @llvm.umin.i64(i64 %7, i64 %i.ao) ; 2 uses
+  %9 = getelementptr i8, ptr %.0169.i, i64 %8
+  %i.ar = getelementptr i8, ptr %9, i64 1
   %i.as = shl i64 %.0107168.i, 1
   %i.at = getelementptr i8, ptr %.033.lcssa, i64 %i.as
-  %i.au = add i64 %.0107168.i, %i.ap
+  %i.au = add i64 %.0107168.i, %8
   %i.av = shl i64 %i.au, 1
   %i.aw = getelementptr i8, ptr %scevgep, i64 %i.av
   %bound0 = icmp ult ptr %.0169.i, %i.aw
