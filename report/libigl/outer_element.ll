@@ -202,7 +202,7 @@ bb.o:                                             ; preds = %bb.n
   %or.cond56 = select i1 %i.cb, i1 %i.cc, i1 false
   br i1 %or.cond56, label %.critedge, label %_ZNSt6vectorIlSaIlEE9push_backERKl.exit
 
-.critedge:                                        ; preds = %bb.j, %bb.o, %bb.l, %bb.n, %bb.k
+.critedge:                                        ; preds = %bb.j, %bb.o, %bb.l, %bb.k, %bb.n
   store i64 %1, ptr %i.c, align 8, !tbaa !21
   store double %i.bg, ptr %.pre, align 8, !tbaa !23
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -605,7 +605,7 @@ bb.o:                                             ; preds = %bb.n
   %or.cond55 = select i1 %i.ca, i1 %i.cb, i1 false
   br i1 %or.cond55, label %.critedge, label %_ZNSt6vectorIlSaIlEE9push_backERKl.exit
 
-.critedge:                                        ; preds = %bb.j, %bb.o, %bb.l, %bb.n, %bb.k
+.critedge:                                        ; preds = %bb.j, %bb.o, %bb.l, %bb.k, %bb.n
   store i64 %1, ptr %i.c, align 8, !tbaa !21
   store double %i.bf, ptr %.pre, align 8, !tbaa !23
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -1008,7 +1008,7 @@ bb.o:                                             ; preds = %bb.n
   %or.cond55 = select i1 %i.cb, i1 %i.cc, i1 false
   br i1 %or.cond55, label %.critedge, label %_ZNSt6vectorIlSaIlEE9push_backERKl.exit
 
-.critedge:                                        ; preds = %bb.j, %bb.o, %bb.l, %bb.n, %bb.k
+.critedge:                                        ; preds = %bb.j, %bb.o, %bb.l, %bb.k, %bb.n
   store i64 %1, ptr %i.c, align 8, !tbaa !21
   store double %i.bg, ptr %.pre, align 8, !tbaa !23
   %i.cd = getelementptr inbounds nuw i8, ptr %0, i64 56

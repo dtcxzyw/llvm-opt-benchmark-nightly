@@ -62,10 +62,10 @@ bb.b:                                             ; preds = %bb.a
   %i.h = tail call i32 @llvm.umax.i32(i32 %i.g, i32 %i.e) ; 2 uses
   store i32 %i.h, ptr %i.f, align 8, !tbaa !77
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 12
-  %3 = load i32, ptr %i.i, align 4, !tbaa !78
-  %4 = zext i32 %i.h to i64
-  %i.j = zext i32 %3 to i64
-  %i.k = mul nuw i64 %i.j, %4                     ; 2 uses
+  %3 = zext i32 %i.h to i64
+  %4 = load i32, ptr %i.i, align 4, !tbaa !78
+  %i.j = zext i32 %4 to i64
+  %i.k = mul nuw i64 %i.j, %3                     ; 2 uses
   %i.l = icmp ugt i64 %i.k, 1073741824
   br i1 %i.l, label %_ZN11hb_vector_tIhLb0EE12resize_dirtyEi.exit.thread, label %bb.c
 

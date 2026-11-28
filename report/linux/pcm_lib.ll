@@ -205,7 +205,7 @@ bb.ae:                                            ; preds = %bb.aa
   %i.dm = add i64 %spec.select173, %i.bf
   br label %.loopexit
 
-.loopexit:                                        ; preds = %bb.ac, %..loopexit_crit_edge, %bb.ae, %bb.ab
+.loopexit:                                        ; preds = %bb.ac, %..loopexit_crit_edge, %bb.ab, %bb.ae
   %.3142 = phi i64 [ %.0139, %bb.ae ], [ %.0139, %bb.ab ], [ %i.dm, %..loopexit_crit_edge ], [ %.0139, %bb.ac ] ; 4 uses
   %.6138 = phi i64 [ %.2134, %bb.ae ], [ %.2134, %bb.ab ], [ %spec.select173, %..loopexit_crit_edge ], [ %.2134, %bb.ac ]
   %.6 = phi i32 [ %.2.shrunk, %bb.ae ], [ %.2.shrunk, %bb.ab ], [ %spec.select174, %..loopexit_crit_edge ], [ %.2.shrunk, %bb.ac ]

@@ -84,7 +84,7 @@ bb.b:                                             ; preds = %bb.a
   store i8 1, ptr @H5C_init_g, align 1, !tbaa !9
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 524736
   %i.g = load i8, ptr %i.f, align 8, !tbaa !27, !range !10, !noundef !11
   %i.h = trunc nuw i8 %i.g to i1
@@ -105,7 +105,7 @@ bb.b:                                             ; preds = %bb.a
   store i8 1, ptr @H5C_init_g, align 1, !tbaa !9
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 524740
   %i.g = load i32, ptr %i.f, align 4, !tbaa !112
   ret i32 %i.g

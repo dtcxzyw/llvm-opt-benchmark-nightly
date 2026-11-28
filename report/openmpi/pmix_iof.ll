@@ -203,7 +203,7 @@ bb.ar:                                            ; preds = %bb.aq
   %i.ew = tail call i32 @PMIx_Info_true(ptr noundef %i.r) #18 ; 0 uses
   br label %pmix_iof_stdin_check.exit
 
-pmix_iof_stdin_check.exit:                        ; preds = %bb.y, %bb.ar, %bb.d, %bb.ao, %bb.ap, %bb.z, %bb.aa, %bb.aq
+pmix_iof_stdin_check.exit:                        ; preds = %bb.y, %bb.ao, %bb.ap, %bb.z, %bb.aa, %bb.ar, %bb.d, %bb.aq
   %i.ex = add nuw i64 %.0265447, 1                ; 2 uses
   %i.ey = icmp ult i64 %i.ex, %i.q
   br i1 %i.ey, label %bb.c, label %pmix_obj_new_tma.exit358, !llvm.loop !207

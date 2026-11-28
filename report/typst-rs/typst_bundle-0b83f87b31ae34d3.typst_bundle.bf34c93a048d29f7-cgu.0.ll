@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCsf1gSX8u3EQ2_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCsa3eaf3mS27M_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtCsgpMJJHpo27b_12typst_bundle5ChildEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTINtNtB4_6result6ResultNtB4M_4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB7F_6engine4SinkEENCINvMB8z_NtB8z_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB4K_EINtNtB9w_9into_iter8IntoIterB4K_EB4K_B6v_NCNCNvB4M_11bundle_impl00E0EE0NCB34_s_0INtB5O_13CollectResultB6u_EBbn_E0TBbn_Bbn_EE0BbU_EEB4M_.exit: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCsf1gSX8u3EQ2_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCsa3eaf3mS27M_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtCsgpMJJHpo27b_12typst_bundle5ChildEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTINtNtB4_6result6ResultNtB4Q_4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB7J_6engine4SinkEENCINvMB8D_NtB8D_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB4O_EINtNtB9A_9into_iter8IntoIterB4O_EB4O_B6z_NCNCNvB4Q_11bundle_impl00E0EE0NCB38_s_0INtB5S_13CollectResultB6y_EBbr_E0TBbr_Bbr_EE0EEEB4Q_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !244, !noundef !18
@@ -608,7 +608,7 @@ default.unreachable1.i.i:                         ; preds = %.loopexit
 
 bb.n:                                             ; preds = %.loopexit
   invoke void @_RNvNtCs3oUPovFnLWP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @39, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @138) #45
-          to label %.noexc.i unwind label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCsf1gSX8u3EQ2_10rayon_core4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4Y_6engine4SinkEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtB3O_5ChildEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvMB5S_NtB5S_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7x_EINtNtB9g_9into_iter8IntoIterB7x_EB7x_B3q_NCNCNvB3O_11bundle_impl00E0EEs_0E0EEEB3O_.exit.i, !noalias !9533
+          to label %.noexc.i unwind label %4, !noalias !9533
 
 .noexc.i:                                         ; preds = %bb.n
   unreachable
@@ -616,16 +616,10 @@ bb.n:                                             ; preds = %.loopexit
 bb.o:                                             ; preds = %.loopexit
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.484.0.copyload), "nonnull"(ptr %.sroa.585.0.copyload) ]
   invoke void @_RNvNtCsf1gSX8u3EQ2_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.484.0.copyload, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.585.0.copyload) #46
-          to label %.noexc1.i unwind label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCsf1gSX8u3EQ2_10rayon_core4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4Y_6engine4SinkEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtB3O_5ChildEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvMB5S_NtB5S_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7x_EINtNtB9g_9into_iter8IntoIterB7x_EB7x_B3q_NCNCNvB3O_11bundle_impl00E0EEs_0E0EEEB3O_.exit.i, !noalias !9533
+          to label %.noexc1.i unwind label %4, !noalias !9533
 
 .noexc1.i:                                        ; preds = %bb.o
   unreachable
-
-_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCsf1gSX8u3EQ2_10rayon_core4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4Y_6engine4SinkEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtB3O_5ChildEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvMB5S_NtB5S_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7x_EINtNtB9g_9into_iter8IntoIterB7x_EB7x_B3q_NCNCNvB3O_11bundle_impl00E0EEs_0E0EEEB3O_.exit.i: ; preds = %bb.o, %bb.n
-  %4 = landingpad { ptr, i32 }
-          cleanup
-  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueSTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB2b_6engine4SinkEEB11_(ptr noalias nofree noundef nonnull align 16 %.sroa.0113.0.copyload, i64 noundef %.sroa.5115.0.copyload)
-          to label %.thread165 unwind label %bb.ai
 
 bb.p:                                             ; preds = %bb.m
   %i.bn = extractvalue { ptr, ptr } %i.bm, 0      ; 3 uses
@@ -778,6 +772,12 @@ bb.ah:                                            ; preds = %bb.ag
   invoke void @_RNvMs8_NtCsf1gSX8u3EQ2_10rayon_core8registryNtB5_12WorkerThread15wait_until_cold(ptr noundef nonnull align 128 %2, ptr noundef nonnull align 8 %.sroa.4.0..sroa_idx)
           to label %.loopexit unwind label %.loopexit.split-lp
 
+4:                                                ; preds = %bb.o, %bb.n
+  %5 = landingpad { ptr, i32 }
+          cleanup
+  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueSTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB2b_6engine4SinkEEB11_(ptr noalias nofree noundef nonnull align 16 %.sroa.0113.0.copyload, i64 noundef %.sroa.5115.0.copyload)
+          to label %.thread165 unwind label %bb.ai
+
 _RNvMs1_NtCsf1gSX8u3EQ2_10rayon_core3jobINtB5_8StackJobNtNtB7_5latch9SpinLatchNCINvNvNtB7_4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtCs3oUPovFnLWP_4core6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4I_6engine4SinkEENCINvNvNtB1W_8plumbing24bridge_producer_consumer6helperINtNtB1Y_3vec13DrainProducerNtB3y_5ChildEINtNtB1W_3map11MapConsumerINtB1S_15CollectConsumerB2T_ENCINvMB5C_NtB5C_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7h_EINtNtB90_9into_iter8IntoIterB7h_EB7h_B2U_NCNCNvB3y_11bundle_impl00E0EEs_0E0B1P_E11into_resultB3y_.exit: ; preds = %.loopexit
   %.sroa.686.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 88
   %.sroa.686.0.copyload = load i64, ptr %.sroa.686.0..sroa_idx, align 8
@@ -794,7 +794,7 @@ _RNvMs1_NtCsf1gSX8u3EQ2_10rayon_core3jobINtB5_8StackJobNtNtB7_5latch9SpinLatchNC
   store i64 %.sroa.686.0.copyload, ptr %.sroa.582.0..sroa_idx, align 8
   br label %bb.af
 
-bb.ai:                                            ; preds = %.thread155, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCsf1gSX8u3EQ2_10rayon_core4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4Y_6engine4SinkEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtB3O_5ChildEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvMB5S_NtB5S_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7x_EINtNtB9g_9into_iter8IntoIterB7x_EB7x_B3q_NCNCNvB3O_11bundle_impl00E0EEs_0E0EEEB3O_.exit.i, %bb.ak
+bb.ai:                                            ; preds = %.thread155, %4, %bb.ak
   %i.cx = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
   call void @_RNvNtCs3oUPovFnLWP_4core9panicking16panic_in_cleanup() #47
@@ -817,8 +817,8 @@ bb.ak:                                            ; preds = %_RINvNtCs3oUPovFnLW
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCsf1gSX8u3EQ2_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvNvNtBG_4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4V_6engine4SinkEENCINvNvNtB2p_8plumbing24bridge_producer_consumer6helperINtNtB2r_3vec13DrainProducerNtB3L_5ChildEINtNtB2p_3map11MapConsumerINtB2l_15CollectConsumerB3m_ENCINvMB5P_NtB5P_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7u_EINtNtB9d_9into_iter8IntoIterB7u_EB7u_B3n_NCNCNvB3L_11bundle_impl00E0EEs_0E0B2i_EEB3L_(ptr noalias nofree noundef align 8 dereferenceable(128) %i.e) #49
           to label %.thread165 unwind label %bb.ai
 
-.thread165:                                       ; preds = %bb.ak, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCsf1gSX8u3EQ2_10rayon_core4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4Y_6engine4SinkEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtB3O_5ChildEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvMB5S_NtB5S_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7x_EINtNtB9g_9into_iter8IntoIterB7x_EB7x_B3q_NCNCNvB3O_11bundle_impl00E0EEs_0E0EEEB3O_.exit.i, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB3e_6engine4SinkEEEB24_.exit59
-  %.pn46137168 = phi { ptr, i32 } [ %eh.lpad-body56, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB3e_6engine4SinkEEEB24_.exit59 ], [ %4, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCsf1gSX8u3EQ2_10rayon_core4join12join_context6call_bINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB4Y_6engine4SinkEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtB3O_5ChildEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvMB5S_NtB5S_6Engine11parallelizeINtNtCs1xwejQucwHj_5alloc3vec3VecB7x_EINtNtB9g_9into_iter8IntoIterB7x_EB7x_B3q_NCNCNvB3O_11bundle_impl00E0EEs_0E0EEEB3O_.exit.i ], [ %.pn46138, %bb.ak ]
+.thread165:                                       ; preds = %bb.ak, %4, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB3e_6engine4SinkEEEB24_.exit59
+  %.pn46137168 = phi { ptr, i32 } [ %eh.lpad-body56, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtNtNtCsa3eaf3mS27M_5rayon4iter7collect8consumer13CollectResultTINtNtB4_6result6ResultNtCsgpMJJHpo27b_12typst_bundle4ItemINtNtCsakL8LGkl72C_4ecow3vec6EcoVecNtNtCsdaEETE4DqmE_13typst_library4diag16SourceDiagnosticEENtNtB3e_6engine4SinkEEEB24_.exit59 ], [ %5, %4 ], [ %.pn46138, %bb.ak ]
   resume { ptr, i32 } %.pn46137168
 }
 

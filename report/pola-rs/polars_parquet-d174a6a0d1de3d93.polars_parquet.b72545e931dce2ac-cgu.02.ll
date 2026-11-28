@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %.noexc265
 
 .lr.ph648:                                        ; preds = %bb.l, %bb.m
   %.sroa.0204.0646 = phi i64 [ %i.aq, %bb.m ], [ 0, %bb.l ]
-  %i.aq = add nuw i64 %.sroa.0204.0646, 1, !dbg !35050 ; 2 uses
+  %i.aq = add i64 %.sroa.0204.0646, 1, !dbg !35050 ; 2 uses
   %.val.i = load ptr, ptr %2, align 8, !dbg !35051, !noalias !34842, !nonnull !1339, !align !1383, !noundef !1339 ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !34843), !dbg !35052
   %i.ar = getelementptr inbounds nuw i8, ptr %.val.i, i64 32, !dbg !35053 ; 6 uses
@@ -383,7 +383,7 @@ bb.x:                                             ; preds = %.noexc284
 
 .lr.ph644:                                        ; preds = %bb.w, %bb.x
   %.sroa.0206.0642 = phi i64 [ %i.cz, %bb.x ], [ 0, %bb.w ]
-  %i.cz = add nuw i64 %.sroa.0206.0642, 1, !dbg !35092 ; 2 uses
+  %i.cz = add i64 %.sroa.0206.0642, 1, !dbg !35092 ; 2 uses
   %.val.i271 = load ptr, ptr %2, align 8, !dbg !35093, !noalias !34868, !nonnull !1339, !align !1383, !noundef !1339 ; 7 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !34869), !dbg !35094
   %i.da = getelementptr inbounds nuw i8, ptr %.val.i271, i64 32, !dbg !35095 ; 6 uses
@@ -577,7 +577,7 @@ bb.al:                                            ; preds = %.noexc309
 
 .lr.ph641:                                        ; preds = %.preheader631, %bb.al
   %.sroa.0208.0640 = phi i64 [ %i.fa, %bb.al ], [ 0, %.preheader631 ]
-  %i.fa = add nuw i64 %.sroa.0208.0640, 1, !dbg !35141 ; 2 uses
+  %i.fa = add i64 %.sroa.0208.0640, 1, !dbg !35141 ; 2 uses
   %.val.i296 = load ptr, ptr %2, align 8, !dbg !35142, !noalias !34893, !nonnull !1339, !align !1383, !noundef !1339 ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !34894), !dbg !35143
   %i.fb = getelementptr inbounds nuw i8, ptr %.val.i296, i64 32, !dbg !35144 ; 6 uses
@@ -743,7 +743,7 @@ bb.at:                                            ; preds = %.noexc328
 
 .lr.ph.a:                                         ; preds = %bb.as, %bb.at
   %.sroa.0210.0639 = phi i64 [ %i.hb, %bb.at ], [ 0, %bb.as ]
-  %i.hb = add nuw i64 %.sroa.0210.0639, 1, !dbg !35177 ; 2 uses
+  %i.hb = add i64 %.sroa.0210.0639, 1, !dbg !35177 ; 2 uses
   %.val.i315 = load ptr, ptr %2, align 8, !dbg !35178, !noalias !34919, !nonnull !1339, !align !1383, !noundef !1339 ; 7 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !34920), !dbg !35179
   %i.hc = getelementptr inbounds nuw i8, ptr %.val.i315, i64 32, !dbg !35180 ; 6 uses
@@ -1146,7 +1146,7 @@ bb.db:                                            ; preds = %.noexc421
 
 .lr.ph684:                                        ; preds = %.preheader, %bb.db
   %.sroa.0216.0683 = phi i64 [ %i.sm, %bb.db ], [ 0, %.preheader ]
-  %i.sm = add nuw i64 %.sroa.0216.0683, 1, !dbg !35407 ; 2 uses
+  %i.sm = add i64 %.sroa.0216.0683, 1, !dbg !35407 ; 2 uses
   %.val.i408 = load ptr, ptr %2, align 8, !dbg !35408, !noalias !34991, !nonnull !1339, !align !1383, !noundef !1339 ; 7 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !34992), !dbg !35409
   %i.sn = getelementptr inbounds nuw i8, ptr %.val.i408, i64 32, !dbg !35410 ; 6 uses

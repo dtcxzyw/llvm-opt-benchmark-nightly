@@ -205,36 +205,36 @@ bb.a:
   %indvars.iv = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next, %bb.g ] ; 3 uses
   %.0122158 = phi ptr [ %i.k, %.lr.ph.preheader ], [ %i.aj, %bb.g ] ; 4 uses
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %indvars.iv
-  %4 = load i64, ptr %i.u, align 8, !tbaa !185    ; 6 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.0122158, i64 24
-  %i.v = load i64, ptr %5, align 8, !tbaa !334    ; 2 uses
+  %i.v = load i64, ptr %i.u, align 8, !tbaa !185  ; 6 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.0122158, i64 16
   %i.x = load i64, ptr %i.w, align 8, !tbaa !336  ; 6 uses
-  %i.y = icmp sgt i64 %4, %i.x
+  %i.y = icmp sgt i64 %i.v, %i.x
   br i1 %i.y, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %.lr.ph
-  %.not145 = icmp slt i64 %4, %i.v
+  %4 = getelementptr inbounds nuw i8, ptr %.0122158, i64 24
+  %5 = load i64, ptr %4, align 8, !tbaa !334      ; 2 uses
+  %.not145 = icmp slt i64 %i.v, %5
   br i1 %.not145, label %bb.c, label %bb.g
 
 bb.c:                                             ; preds = %bb.b
-  %i.z = sub i64 %4, %i.x
-  %i.aa = sub i64 %i.v, %i.x
+  %i.z = sub i64 %i.v, %i.x
+  %i.aa = sub i64 %5, %i.x
   %i.ab = tail call i64 @FT_DivFix(i64 noundef %i.z, i64 noundef %i.aa) #21
   br label %bb.g
 
 bb.d:                                             ; preds = %.lr.ph
-  %i.ac = icmp slt i64 %4, %i.x
+  %i.ac = icmp slt i64 %i.v, %i.x
   br i1 %i.ac, label %bb.e, label %bb.g
 
 bb.e:                                             ; preds = %bb.d
   %i.ad = getelementptr inbounds nuw i8, ptr %.0122158, i64 8
   %i.ae = load i64, ptr %i.ad, align 8, !tbaa !335 ; 2 uses
-  %.not144 = icmp sgt i64 %4, %i.ae
+  %.not144 = icmp sgt i64 %i.v, %i.ae
   br i1 %.not144, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.af = sub i64 %4, %i.x
+  %i.af = sub i64 %i.v, %i.x
   %i.ag = sub i64 %i.x, %i.ae
   %i.ah = tail call i64 @FT_DivFix(i64 noundef %i.af, i64 noundef %i.ag) #21
   br label %bb.g

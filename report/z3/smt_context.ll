@@ -205,9 +205,9 @@ bb.k:                                             ; preds = %.sink.split, %_ZNK3
 define hidden void @_ZN3smt7context20get_guessed_literalsER10ref_vectorI4expr11ast_managerE(ptr noundef nonnull align 8 dereferenceable(10728) %0, ptr noundef nonnull align 8 dereferenceable(16) %1) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 _ZNK6vectorIN3smt7context5scopeELb0EjE4sizeEv.exit:
   %2 = alloca %class.obj_ref, align 8             ; 8 uses
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 9616
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 9624
-  %i.c = load i32, ptr %i.a, align 8, !tbaa !682  ; 2 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 9624
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 9616
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !682  ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 9608 ; 2 uses
   %i.e = load i32, ptr %i.d, align 8, !tbaa !680
   %i.f = icmp ult i32 %i.c, %i.e
@@ -226,7 +226,7 @@ _ZNK6vectorIN3smt7context5scopeELb0EjE4sizeEv.exit:
 
 bb.a:                                             ; preds = %.lr.ph, %_ZN7obj_refI4expr11ast_managerED2Ev.exit
   %indvars.iv = phi i64 [ %i.k, %.lr.ph ], [ %indvars.iv.next, %_ZN7obj_refI4expr11ast_managerED2Ev.exit ] ; 2 uses
-  %i.l = load ptr, ptr %i.b, align 8, !tbaa !768
+  %i.l = load ptr, ptr %i.a, align 8, !tbaa !768
   %i.m = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %indvars.iv
   %i.n = load i32, ptr %i.m, align 4, !tbaa !922
   %i.o = load ptr, ptr %i.g, align 8, !tbaa !648

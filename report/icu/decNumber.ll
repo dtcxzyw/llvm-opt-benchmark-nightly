@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.p
   %i.bc = tail call ptr @uprv_decContextSetStatus_78(ptr noundef nonnull %3, i32 noundef 128) ; 0 uses
   br label %bb.s
 
-.critedge:                                        ; preds = %bb.p, %bb.o
+.critedge:                                        ; preds = %bb.o, %bb.p
   %i.bd = getelementptr inbounds nuw i8, ptr %.080112, i64 1
   %i.be = getelementptr inbounds nuw i8, ptr %.079113, i64 1
   %i.bf = getelementptr inbounds nuw i8, ptr %.078114, i64 1 ; 3 uses
@@ -608,7 +608,7 @@ bb.s:                                             ; preds = %bb.r
   %i.bd = tail call ptr @uprv_decContextSetStatus_78(ptr noundef nonnull %3, i32 noundef 128) ; 0 uses
   br label %bb.u
 
-.critedge:                                        ; preds = %bb.r, %bb.o
+.critedge:                                        ; preds = %bb.o, %bb.r
   %i.be = getelementptr inbounds nuw i8, ptr %.079111, i64 1
   %i.bf = getelementptr inbounds nuw i8, ptr %.078112, i64 1
   %i.bg = getelementptr inbounds nuw i8, ptr %.077113, i64 1 ; 3 uses
@@ -1011,7 +1011,7 @@ bb.s:                                             ; preds = %bb.r
   %i.be = tail call ptr @uprv_decContextSetStatus_78(ptr noundef nonnull %3, i32 noundef 128) ; 0 uses
   br label %bb.u
 
-.critedge:                                        ; preds = %bb.r, %bb.o
+.critedge:                                        ; preds = %bb.o, %bb.r
   %i.bf = getelementptr inbounds nuw i8, ptr %.079111, i64 1
   %i.bg = getelementptr inbounds nuw i8, ptr %.078112, i64 1
   %i.bh = getelementptr inbounds nuw i8, ptr %.077113, i64 1 ; 3 uses

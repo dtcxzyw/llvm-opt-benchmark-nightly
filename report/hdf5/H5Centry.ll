@@ -202,7 +202,7 @@ bb.y:                                             ; preds = %bb.x
   %i.cx = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str, ptr noundef nonnull @__func__.H5C__flush_single_entry, i32 noundef 612, i64 noundef %i.cv, i64 noundef %i.cw, ptr noundef nonnull @.str.5) #8 ; 0 uses
   br label %bb.do
 
-bb.z:                                             ; preds = %.thread, %bb.x, %bb.p
+bb.z:                                             ; preds = %bb.p, %bb.x, %.thread
   br i1 %.not289, label %bb.bj, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z

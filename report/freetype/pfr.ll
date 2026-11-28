@@ -205,7 +205,7 @@ pfr_slot_load_bitmap.exit.thread103:              ; preds = %bb.ad, %bb.ae
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   br label %pfr_slot_load_bitmap.exit.thread
 
-pfr_slot_load_bitmap.exit.thread107:              ; preds = %bb.af, %.split145.i, %bb.al, %bb.ah, %bb.ai, %.split.i, %bb.aj, %bb.ag
+pfr_slot_load_bitmap.exit.thread107:              ; preds = %bb.af, %bb.ah, %.split145.i, %bb.al, %bb.ai, %.split.i, %bb.aj, %bb.ag
   tail call void @FT_Stream_ExitFrame(ptr noundef nonnull %i.o) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #12

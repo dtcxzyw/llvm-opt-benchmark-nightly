@@ -205,7 +205,7 @@ bb.a:
     i8 4, label %bb.o
   ]
 
-common.ret:                                       ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCskTBvlRM5ILY_4moka6common5entry5EntryNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB1m_16CachedReaderDataEECsc93vp1BCDlY_26lance_namespace_datafusion.exit, %bb.p, %bb.m, %bb.b, %bb.a
+common.ret:                                       ; preds = %bb.m, %bb.b, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCskTBvlRM5ILY_4moka6common5entry5EntryNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB1m_16CachedReaderDataEECsc93vp1BCDlY_26lance_namespace_datafusion.exit, %bb.p, %bb.a
   ret void
 
 bb.b:                                             ; preds = %bb.a
@@ -608,7 +608,7 @@ bb.h:                                             ; preds = %bb.g
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i7.i, i64 noundef %i.m, i64 noundef range(i64 1, -9223372036854775807) 1) #44, !noalias !9257
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECsc93vp1BCDlY_26lance_namespace_datafusion.exit
 
-_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECsc93vp1BCDlY_26lance_namespace_datafusion.exit14: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECsc93vp1BCDlY_26lance_namespace_datafusion.exit, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEECsc93vp1BCDlY_26lance_namespace_datafusion.exit4.i12, %bb.n, %bb.o, %bb.a
+_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECsc93vp1BCDlY_26lance_namespace_datafusion.exit14: ; preds = %bb.o, %bb.n, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEECsc93vp1BCDlY_26lance_namespace_datafusion.exit4.i12, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECsc93vp1BCDlY_26lance_namespace_datafusion.exit, %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 266
   store i8 0, ptr %i.q, align 2
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 264 ; 2 uses
@@ -1011,8 +1011,8 @@ bb.ac:                                            ; preds = %.noexc22
   invoke void @_RNvMsd_Cs9vXXyjKaXf3_6blake3NtB5_6Hasher8finalize(ptr noalias noundef nonnull sret([32 x i8]) align 1 captures(address) dereferenceable(32) %i.a, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1920) %i.b)
           to label %bb.ad unwind label %bb.ap, !noalias !26319
 
-.body:                                            ; preds = %bb.t, %bb.m, %bb.ap, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i, %bb.ao, %bb.aj, %bb.af
-  %.pn = phi { ptr, i32 } [ %i.gn, %bb.af ], [ %i.gp, %bb.aj ], [ %i.dw, %bb.t ], [ %i.cl, %bb.m ], [ %i.hb, %bb.ao ], [ %i.hh, %bb.ap ], [ %i.hb, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i ]
+.body:                                            ; preds = %bb.t, %bb.m, %bb.ao, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i, %bb.ap, %bb.aj, %bb.af
+  %.pn = phi { ptr, i32 } [ %i.gn, %bb.af ], [ %i.gp, %bb.aj ], [ %i.dw, %bb.t ], [ %i.cl, %bb.m ], [ %i.hh, %bb.ap ], [ %i.hb, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i ], [ %i.hb, %bb.ao ]
   %i.fu = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.fv = load i8, ptr %i.fu, align 8, !range !117, !noundef !113
   %i.fw = trunc nuw i8 %i.fv to i1
@@ -1146,7 +1146,7 @@ _RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9All
   call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef %i.hd, i64 noundef range(i64 1, -9223372036854775807) %i.hg) #44
   br label %.body
 
-bb.ap:                                            ; preds = %.noexc22, %bb.ac, %bb.ab, %bb.z, %bb.x, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std4sync6poison6rwlock16RwLockWriteGuardINtNtNtNtBK_11collections4hash3map7HashMapNtNtB4_3any6TypeIdFG0_RL1_INtNtCs40k4W9msRzi_5alloc4sync3ArcDNtB2l_3AnyNtNtB4_6marker4SyncNtB3u_4SendEL_EQL0_NtNtCs63DIHKhvmTb_10lance_core8deepsize7ContextEINtNtB4_6option6OptionjEEEECsc93vp1BCDlY_26lance_namespace_datafusion.exit.i, %bb.l, %bb.k, %bb.i, %bb.d
+bb.ap:                                            ; preds = %bb.ac, %.noexc22, %bb.ab, %bb.z, %bb.x, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std4sync6poison6rwlock16RwLockWriteGuardINtNtNtNtBK_11collections4hash3map7HashMapNtNtB4_3any6TypeIdFG0_RL1_INtNtCs40k4W9msRzi_5alloc4sync3ArcDNtB2l_3AnyNtNtB4_6marker4SyncNtB3u_4SendEL_EQL0_NtNtCs63DIHKhvmTb_10lance_core8deepsize7ContextEINtNtB4_6option6OptionjEEEECsc93vp1BCDlY_26lance_namespace_datafusion.exit.i, %bb.l, %bb.k, %bb.i, %bb.d
   %i.hh = landingpad { ptr, i32 }
           cleanup
   br label %.body
@@ -1549,8 +1549,8 @@ bb.ad:                                            ; preds = %.noexc22
   invoke void @_RNvMsd_Cs9vXXyjKaXf3_6blake3NtB5_6Hasher8finalize(ptr noalias noundef nonnull sret([32 x i8]) align 1 captures(address) dereferenceable(32) %i.a, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(1920) %i.b)
           to label %bb.ae unwind label %bb.aq, !noalias !26418
 
-.body:                                            ; preds = %bb.u, %bb.m, %bb.aq, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i, %bb.ap, %bb.ak, %bb.ag
-  %.pn = phi { ptr, i32 } [ %i.gb, %bb.ag ], [ %i.gd, %bb.ak ], [ %i.dm, %bb.u ], [ %i.cb, %bb.m ], [ %i.gp, %bb.ap ], [ %i.gv, %bb.aq ], [ %i.gp, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i ]
+.body:                                            ; preds = %bb.u, %bb.m, %bb.ap, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i, %bb.aq, %bb.ak, %bb.ag
+  %.pn = phi { ptr, i32 } [ %i.gb, %bb.ag ], [ %i.gd, %bb.ak ], [ %i.dm, %bb.u ], [ %i.cb, %bb.m ], [ %i.gv, %bb.aq ], [ %i.gp, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i ], [ %i.gp, %bb.ap ]
   %i.fi = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.fj = load i8, ptr %i.fi, align 8, !range !117, !noundef !113
   %i.fk = trunc nuw i8 %i.fj to i1
@@ -1676,7 +1676,7 @@ _RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9All
   call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.val, i64 noundef %i.gr, i64 noundef range(i64 1, -9223372036854775807) %i.gu) #44
   br label %.body
 
-bb.aq:                                            ; preds = %.noexc22, %bb.ad, %bb.ac, %bb.aa, %bb.y, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std4sync6poison6rwlock16RwLockWriteGuardINtNtNtNtBK_11collections4hash3map7HashMapNtNtB4_3any6TypeIdFG0_RL1_INtNtCs40k4W9msRzi_5alloc4sync3ArcDNtB2l_3AnyNtNtB4_6marker4SyncNtB3u_4SendEL_EQL0_NtNtCs63DIHKhvmTb_10lance_core8deepsize7ContextEINtNtB4_6option6OptionjEEEECsc93vp1BCDlY_26lance_namespace_datafusion.exit.i, %bb.l, %bb.k, %bb.i, %bb.d
+bb.aq:                                            ; preds = %bb.ad, %.noexc22, %bb.ac, %bb.aa, %bb.y, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std4sync6poison6rwlock16RwLockWriteGuardINtNtNtNtBK_11collections4hash3map7HashMapNtNtB4_3any6TypeIdFG0_RL1_INtNtCs40k4W9msRzi_5alloc4sync3ArcDNtB2l_3AnyNtNtB4_6marker4SyncNtB3u_4SendEL_EQL0_NtNtCs63DIHKhvmTb_10lance_core8deepsize7ContextEINtNtB4_6option6OptionjEEEECsc93vp1BCDlY_26lance_namespace_datafusion.exit.i, %bb.l, %bb.k, %bb.i, %bb.d
   %i.gv = landingpad { ptr, i32 }
           cleanup
   br label %.body
@@ -2079,9 +2079,9 @@ bb.x:                                             ; preds = %.noexc.i21
           to label %bb.z unwind label %bb.ax, !noalias !30972
 
 .body.i:                                          ; preds = %bb.ax, %.body39.i, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ai, %bb.ad, %bb.y
-  %i.ci = phi ptr [ %i.dc, %.body39.i ], [ %i.by, %bb.y ], [ %i.dc, %bb.ad ], [ %i.dc, %bb.ai ], [ %i.by, %bb.ax ], [ %i.dc, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ]
-  %i.cj = phi ptr [ %i.dd, %.body39.i ], [ %i.bz, %bb.y ], [ %i.dd, %bb.ad ], [ %i.dd, %bb.ai ], [ %i.bz, %bb.ax ], [ %i.dd, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ]
-  %.pn17.pn.i = phi { ptr, i32 } [ %.pn17.i, %.body39.i ], [ %i.ck, %bb.y ], [ %i.db, %bb.ad ], [ %i.du, %bb.ai ], [ %i.fo, %bb.ax ], [ %i.du, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ]
+  %i.ci = phi ptr [ %i.dc, %.body39.i ], [ %i.by, %bb.y ], [ %i.dc, %bb.ad ], [ %i.by, %bb.ax ], [ %i.dc, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.dc, %bb.ai ]
+  %i.cj = phi ptr [ %i.dd, %.body39.i ], [ %i.bz, %bb.y ], [ %i.dd, %bb.ad ], [ %i.bz, %bb.ax ], [ %i.dd, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.dd, %bb.ai ]
+  %.pn17.pn.i = phi { ptr, i32 } [ %.pn17.i, %.body39.i ], [ %i.ck, %bb.y ], [ %i.db, %bb.ad ], [ %i.fo, %bb.ax ], [ %i.du, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.du, %bb.ai ]
   store i8 2, ptr %i.ci, align 8, !noalias !30965
   br label %.body22
 
@@ -2484,9 +2484,9 @@ bb.cw:                                            ; preds = %.noexc22.i
           to label %bb.cx unwind label %bb.dj, !noalias !31024
 
 .body.i43:                                        ; preds = %bb.dj, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i46, %bb.di, %bb.dd, %bb.cz, %bb.cn, %bb.cf
-  %i.ni = phi ptr [ %i.hh, %bb.cz ], [ %i.og, %bb.dd ], [ %i.hh, %bb.cn ], [ %i.hh, %bb.cf ], [ %i.og, %bb.di ], [ %i.hh, %bb.dj ], [ %i.og, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i46 ]
-  %i.nj = phi ptr [ %i.hi, %bb.cz ], [ %i.oh, %bb.dd ], [ %i.hi, %bb.cn ], [ %i.hi, %bb.cf ], [ %i.oh, %bb.di ], [ %i.hi, %bb.dj ], [ %i.oh, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i46 ]
-  %.pn.i = phi { ptr, i32 } [ %i.od, %bb.cz ], [ %i.of, %bb.dd ], [ %i.lm, %bb.cn ], [ %i.kb, %bb.cf ], [ %i.ot, %bb.di ], [ %i.oz, %bb.dj ], [ %i.ot, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i46 ]
+  %i.ni = phi ptr [ %i.hh, %bb.cz ], [ %i.og, %bb.dd ], [ %i.hh, %bb.cn ], [ %i.hh, %bb.cf ], [ %i.hh, %bb.dj ], [ %i.og, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i46 ], [ %i.og, %bb.di ]
+  %i.nj = phi ptr [ %i.hi, %bb.cz ], [ %i.oh, %bb.dd ], [ %i.hi, %bb.cn ], [ %i.hi, %bb.cf ], [ %i.hi, %bb.dj ], [ %i.oh, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i46 ], [ %i.oh, %bb.di ]
+  %.pn.i = phi { ptr, i32 } [ %i.od, %bb.cz ], [ %i.of, %bb.dd ], [ %i.lm, %bb.cn ], [ %i.kb, %bb.cf ], [ %i.oz, %bb.dj ], [ %i.ot, %_RNvXs_NtCs40k4W9msRzi_5alloc5allocNtB4_6GlobalNtNtCscI6d9CVNmLh_4core5alloc9Allocator10deallocate.exit.i4.i.i.i46 ], [ %i.ot, %bb.di ]
   %i.nk = getelementptr inbounds nuw i8, ptr %1, i64 224 ; 2 uses
   %i.nl = load i8, ptr %i.nk, align 16, !range !117, !noalias !30993, !noundef !113
   %i.nm = trunc nuw i8 %i.nl to i1

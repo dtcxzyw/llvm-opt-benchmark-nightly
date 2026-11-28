@@ -200,19 +200,19 @@ bb.b:                                             ; preds = %.lr.ph4, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit12visit_safetyNtNtCshVzvyy7iigg_12salsa_macros12tracked_impl13UsedLifetimesEBQ_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !63 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit12visit_safetyNtNtCshVzvyy7iigg_12salsa_macros12tracked_impl13UsedLifetimesEBQ_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !63 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit12visit_safetyNtNtCshVzvyy7iigg_12salsa_macros5xform14LifetimeFinderEBQ_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !64 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit12visit_safetyNtNtCshVzvyy7iigg_12salsa_macros5xform14LifetimeFinderEBQ_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !64 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit12visit_safetyNtNvNtCshVzvyy7iigg_12salsa_macros11salsa_value20type_uses_type_param13UsesTypeParamEBS_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !65 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit12visit_safetyNtNvNtCshVzvyy7iigg_12salsa_macros11salsa_value20type_uses_type_param13UsesTypeParamEBS_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !65 {
 bb.a:
   ret void
 }
@@ -615,19 +615,19 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit16visit_attr_styleNtNtCshVzvyy7iigg_12salsa_macros12tracked_impl13UsedLifetimesEBU_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !208 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit16visit_attr_styleNtNtCshVzvyy7iigg_12salsa_macros12tracked_impl13UsedLifetimesEBU_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !208 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit16visit_attr_styleNtNtCshVzvyy7iigg_12salsa_macros5xform14LifetimeFinderEBU_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !209 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit16visit_attr_styleNtNtCshVzvyy7iigg_12salsa_macros5xform14LifetimeFinderEBU_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !209 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit16visit_attr_styleNtNvNtCshVzvyy7iigg_12salsa_macros11salsa_value20type_uses_type_param13UsesTypeParamEBW_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !210 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit16visit_attr_styleNtNvNtCshVzvyy7iigg_12salsa_macros11salsa_value20type_uses_type_param13UsesTypeParamEBW_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !210 {
 bb.a:
   ret void
 }

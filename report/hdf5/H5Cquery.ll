@@ -200,7 +200,7 @@ bb.b:                                             ; preds = %bb.a
   store i8 1, ptr @H5C_init_g, align 1, !tbaa !9
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.b, %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !91
   ret ptr %i.g

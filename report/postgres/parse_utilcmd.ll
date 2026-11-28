@@ -204,9 +204,9 @@ bb.bl:                                            ; preds = %.critedge478.thread
   unreachable
 
 .critedge478.thread.i:                            ; preds = %bb.ay, %.critedge478.thread516.i, %.thread504.i, %._crit_edge571.split.us.i, %bb.bb, %.split580.i, %.lr.ph577.i, %bb.ax, %bb.av, %.split.i
-  %i.on = phi i1 [ true, %.thread504.i ], [ false, %.critedge478.thread516.i ], [ true, %bb.bb ], [ true, %.split.i ], [ true, %._crit_edge571.split.us.i ], [ true, %bb.av ], [ true, %.split580.i ], [ true, %bb.ax ], [ true, %.lr.ph577.i ], [ true, %bb.ay ]
-  %.5385512.i = phi i32 [ %i.nu, %.thread504.i ], [ 0, %.critedge478.thread516.i ], [ 0, %bb.bb ], [ 0, %.split.i ], [ 0, %._crit_edge571.split.us.i ], [ 0, %bb.av ], [ 0, %.split580.i ], [ 0, %bb.ax ], [ 0, %.lr.ph577.i ], [ 0, %bb.ay ]
-  %spec.select476497510.i = phi ptr [ null, %.thread504.i ], [ null, %.critedge478.thread516.i ], [ %i.la, %bb.bb ], [ %i.la, %.split.i ], [ null, %._crit_edge571.split.us.i ], [ %i.la, %bb.av ], [ %i.la, %.split580.i ], [ %i.la, %bb.ax ], [ %i.la, %.lr.ph577.i ], [ %i.la, %bb.ay ] ; 2 uses
+  %i.on = phi i1 [ true, %.thread504.i ], [ false, %.critedge478.thread516.i ], [ true, %bb.av ], [ true, %bb.bb ], [ true, %.split.i ], [ true, %._crit_edge571.split.us.i ], [ true, %.split580.i ], [ true, %bb.ax ], [ true, %.lr.ph577.i ], [ true, %bb.ay ]
+  %.5385512.i = phi i32 [ %i.nu, %.thread504.i ], [ 0, %.critedge478.thread516.i ], [ 0, %bb.av ], [ 0, %bb.bb ], [ 0, %.split.i ], [ 0, %._crit_edge571.split.us.i ], [ 0, %.split580.i ], [ 0, %bb.ax ], [ 0, %.lr.ph577.i ], [ 0, %bb.ay ]
+  %spec.select476497510.i = phi ptr [ null, %.thread504.i ], [ null, %.critedge478.thread516.i ], [ %i.la, %bb.av ], [ %i.la, %bb.bb ], [ %i.la, %.split.i ], [ null, %._crit_edge571.split.us.i ], [ %i.la, %.split580.i ], [ %i.la, %bb.ax ], [ %i.la, %.lr.ph577.i ], [ %i.la, %bb.ay ] ; 2 uses
   %i.oo = load ptr, ptr %i.bq, align 8            ; 3 uses
   %.not452.i = icmp eq ptr %i.oo, null
   br i1 %.not452.i, label %.critedge480.i, label %.lr.ph592.i

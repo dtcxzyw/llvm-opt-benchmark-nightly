@@ -204,10 +204,6 @@ bb.h:                                             ; preds = %.noexc5
   %i.ac = icmp eq i64 %i.z, %i.ab
   br i1 %i.ac, label %_RNvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB5_3MapIBN_INtNtB7_7flatten7FlatMapINtNtB7_10filter_map9FilterMapINtB13_7FlattenINtNtBb_6option8IntoIterRINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsaGmGRvprAGn_5plist5value5ValueEEENCNvNtCs2zvA5OmMqFb_10ufo2fontir6source25parse_meta_scriptlangtags0EINtNtNtBb_3str4iter5SplitcENCB3I_s_0ENvMB4R_e4trimENvYReINtNtBb_7convert4IntoNtCs9NoVXegZYB5_8smol_str7SmolStrE4intoENtNtNtB9_6traits8iterator8Iterator9size_hintB3M_.exit.i.i, label %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecNtCs9NoVXegZYB5_8smol_str7SmolStrE7reserveCs2zvA5OmMqFb_10ufo2fontir.exit.i.i
 
-_RNvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB5_3MapIBN_INtNtB7_7flatten7FlatMapINtNtB7_10filter_map9FilterMapINtB13_7FlattenINtNtBb_6option8IntoIterRINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsaGmGRvprAGn_5plist5value5ValueEEENCNvNtCs2zvA5OmMqFb_10ufo2fontir6source25parse_meta_scriptlangtags0EINtNtNtBb_3str4iter5SplitcENCB3I_s_0ENvMB4R_e4trimENvYReINtNtBb_7convert4IntoNtCs9NoVXegZYB5_8smol_str7SmolStrE4intoENtNtNtB9_6traits8iterator8Iterator9size_hintB3M_.exit.i.i: ; preds = %.lr.ph.i.i
-  invoke void @_RINvNvMs2_NtCsgCecv3eZDcN_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs2zvA5OmMqFb_10ufo2fontir(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.z, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 24)
-          to label %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecNtCs9NoVXegZYB5_8smol_str7SmolStrE7reserveCs2zvA5OmMqFb_10ufo2fontir.exit.i.i unwind label %bb.i
-
 _RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecNtCs9NoVXegZYB5_8smol_str7SmolStrE7reserveCs2zvA5OmMqFb_10ufo2fontir.exit.i.i: ; preds = %_RNvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB5_3MapIBN_INtNtB7_7flatten7FlatMapINtNtB7_10filter_map9FilterMapINtB13_7FlattenINtNtBb_6option8IntoIterRINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsaGmGRvprAGn_5plist5value5ValueEEENCNvNtCs2zvA5OmMqFb_10ufo2fontir6source25parse_meta_scriptlangtags0EINtNtNtBb_3str4iter5SplitcENCB3I_s_0ENvMB4R_e4trimENvYReINtNtBb_7convert4IntoNtCs9NoVXegZYB5_8smol_str7SmolStrE4intoENtNtNtB9_6traits8iterator8Iterator9size_hintB3M_.exit.i.i, %.lr.ph.i.i
   %i.ad = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !1608, !nonnull !7, !noundef !7
   %i.ae = getelementptr inbounds nuw [24 x i8], ptr %i.ad, i64 %i.z
@@ -247,6 +243,10 @@ bb.k:                                             ; preds = %bb.j
   fence acquire
   invoke void @_RNvMsn_NtCsgCecv3eZDcN_5alloc4syncINtB5_3ArceE9drop_slowCs3v5ql5U6hxj_6fontir(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.aj) #19
           to label %.body unwind label %bb.l
+
+_RNvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB5_3MapIBN_INtNtB7_7flatten7FlatMapINtNtB7_10filter_map9FilterMapINtB13_7FlattenINtNtBb_6option8IntoIterRINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtCsaGmGRvprAGn_5plist5value5ValueEEENCNvNtCs2zvA5OmMqFb_10ufo2fontir6source25parse_meta_scriptlangtags0EINtNtNtBb_3str4iter5SplitcENCB3I_s_0ENvMB4R_e4trimENvYReINtNtBb_7convert4IntoNtCs9NoVXegZYB5_8smol_str7SmolStrE4intoENtNtNtB9_6traits8iterator8Iterator9size_hintB3M_.exit.i.i: ; preds = %.lr.ph.i.i
+  invoke void @_RINvNvMs2_NtCsgCecv3eZDcN_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs2zvA5OmMqFb_10ufo2fontir(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.z, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 24)
+          to label %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecNtCs9NoVXegZYB5_8smol_str7SmolStrE7reserveCs2zvA5OmMqFb_10ufo2fontir.exit.i.i unwind label %bb.i
 
 bb.l:                                             ; preds = %bb.k
   %i.an = landingpad { ptr, i32 }

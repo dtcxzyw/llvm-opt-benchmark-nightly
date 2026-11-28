@@ -205,10 +205,6 @@ bb.l:                                             ; preds = %bb.k
   %i.z = icmp eq i64 %i.w, %i.y
   br i1 %i.z, label %_RNvXs1_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters7flattenINtB5_7FlatMapINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterNtNtCs4lawaffTVVK_9sqlparser3ast11FunctionArgEINtNtBb_6result6ResultNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorENCNvMs_NtCsjHlmExTLNuX_14datafusion_sql8relationINtNtB4P_7planner8SqlToRelNtNtNtCs14kWLkQVSKO_14deltalake_core16delta_datafusion4expr20DeltaContextProviderE23create_default_relation0ENtNtNtB9_6traits8iterator8Iterator9size_hintB5Y_.exit.i.i.i, label %_RNvMs_NtCs6Po7BT7Nknu_5alloc3vecINtB4_3VecNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprE7reserveCs14kWLkQVSKO_14deltalake_core.exit.i.i.i
 
-_RNvXs1_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters7flattenINtB5_7FlatMapINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterNtNtCs4lawaffTVVK_9sqlparser3ast11FunctionArgEINtNtBb_6result6ResultNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorENCNvMs_NtCsjHlmExTLNuX_14datafusion_sql8relationINtNtB4P_7planner8SqlToRelNtNtNtCs14kWLkQVSKO_14deltalake_core16delta_datafusion4expr20DeltaContextProviderE23create_default_relation0ENtNtNtB9_6traits8iterator8Iterator9size_hintB5Y_.exit.i.i.i: ; preds = %bb.l
-  invoke void @_RINvNvMs2_NtCs6Po7BT7Nknu_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.w, i64 noundef 1, i64 noundef 16, i64 noundef 112)
-          to label %_RNvMs_NtCs6Po7BT7Nknu_5alloc3vecINtB4_3VecNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprE7reserveCs14kWLkQVSKO_14deltalake_core.exit.i.i.i unwind label %bb.m, !noalias !21934
-
 _RNvMs_NtCs6Po7BT7Nknu_5alloc3vecINtB4_3VecNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprE7reserveCs14kWLkQVSKO_14deltalake_core.exit.i.i.i: ; preds = %_RNvXs1_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters7flattenINtB5_7FlatMapINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterNtNtCs4lawaffTVVK_9sqlparser3ast11FunctionArgEINtNtBb_6result6ResultNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorENCNvMs_NtCsjHlmExTLNuX_14datafusion_sql8relationINtNtB4P_7planner8SqlToRelNtNtNtCs14kWLkQVSKO_14deltalake_core16delta_datafusion4expr20DeltaContextProviderE23create_default_relation0ENtNtNtB9_6traits8iterator8Iterator9size_hintB5Y_.exit.i.i.i, %bb.l
   %i.aa = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !21933, !noalias !21929, !nonnull !109, !noundef !109
   %i.ab = getelementptr inbounds nuw [112 x i8], ptr %i.aa, i64 %i.w
@@ -224,6 +220,10 @@ bb.m:                                             ; preds = %_RNvXs1_NtNtNtCsbvk
           cleanup
   invoke fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef align 16 dereferenceable(112) %i.a) #29
           to label %bb.i unwind label %bb.n, !noalias !21934
+
+_RNvXs1_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters7flattenINtB5_7FlatMapINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterNtNtCs4lawaffTVVK_9sqlparser3ast11FunctionArgEINtNtBb_6result6ResultNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprNtNtCsjhHCjzi9uUI_17datafusion_common5error15DataFusionErrorENCNvMs_NtCsjHlmExTLNuX_14datafusion_sql8relationINtNtB4P_7planner8SqlToRelNtNtNtCs14kWLkQVSKO_14deltalake_core16delta_datafusion4expr20DeltaContextProviderE23create_default_relation0ENtNtNtB9_6traits8iterator8Iterator9size_hintB5Y_.exit.i.i.i: ; preds = %bb.l
+  invoke void @_RINvNvMs2_NtCs6Po7BT7Nknu_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.w, i64 noundef 1, i64 noundef 16, i64 noundef 112)
+          to label %_RNvMs_NtCs6Po7BT7Nknu_5alloc3vecINtB4_3VecNtNtCs8VI8w5SIoU4_15datafusion_expr4expr4ExprE7reserveCs14kWLkQVSKO_14deltalake_core.exit.i.i.i unwind label %bb.m, !noalias !21934
 
 bb.n:                                             ; preds = %bb.m, %bb.i
   %i.ae = landingpad { ptr, i32 }

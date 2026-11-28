@@ -202,7 +202,7 @@ bb.v:                                             ; preds = %bb.u
   tail call fastcc void @_ZN4absl12lts_2026052618container_internal12_GLOBAL__N_121ReserveAllocatedTableERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull readonly align 8 dereferenceable(72) %1, i64 noundef %i.b)
   br label %_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm.exit57
 
-_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm.exit57: ; preds = %bb.s, %bb.v, %bb.u
+_ZN4absl12lts_2026052618container_internal24ReserveTableToFitNewSizeERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm.exit57: ; preds = %bb.s, %bb.u, %bb.v
   %i.bm = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.bn = load ptr, ptr %i.bm, align 8, !tbaa !31
   %i.bo = tail call noundef ptr %i.bn(ptr noundef nonnull align 8 dereferenceable(24) %0) ; 2 uses

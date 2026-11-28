@@ -202,7 +202,6 @@ bb.a:
 ; Function Attrs: inlinehint nounwind uwtable
 define hidden ptr @_mi_page_malloc_zero(ptr noundef %0, ptr nofree noundef captures(none) %1, i64 noundef %2, i1 noundef zeroext %3) local_unnamed_addr #5 !guid !50 {
 bb.a:
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !33   ; 8 uses
   %i.c = icmp eq ptr %i.b, null
@@ -233,6 +232,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.l = load i64, ptr %4, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.b, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.b, i8 0, i64 %i.l, i1 false)
@@ -275,7 +275,6 @@ _mi_page_malloc_zero.exit:                        ; preds = %bb.b, %bb.c
 ; Function Attrs: nounwind uwtable
 define hidden ptr @_mi_page_malloc_zeroed(ptr noundef %0, ptr nofree noundef captures(none) %1, i64 noundef %2) local_unnamed_addr #2 !guid !52 {
 bb.a:
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !33   ; 7 uses
   %i.c = icmp eq ptr %i.b, null
@@ -303,6 +302,7 @@ bb.d:                                             ; preds = %bb.c
   br label %_mi_page_malloc_zero.exit
 
 bb.e:                                             ; preds = %bb.c
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 40
   %i.l = load i64, ptr %3, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.b, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.b, i8 0, i64 %i.l, i1 false)
@@ -391,7 +391,6 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.e = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.c
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !31   ; 4 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !33   ; 8 uses
   %i.i = icmp eq ptr %i.h, null
@@ -422,6 +421,7 @@ bb.f:                                             ; preds = %bb.e
   br label %mi_heap_malloc_small_zero.exit
 
 bb.g:                                             ; preds = %bb.e
+  %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
   %i.r = load i64, ptr %4, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.h, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.h, i8 0, i64 %i.r, i1 false)
@@ -448,7 +448,6 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.e = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.c
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !31   ; 4 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !33   ; 8 uses
   %i.i = icmp eq ptr %i.h, null
@@ -479,6 +478,7 @@ bb.f:                                             ; preds = %bb.e
   br label %_mi_heap_malloc_zero_ex.exit
 
 bb.g:                                             ; preds = %bb.e
+  %3 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
   %i.r = load i64, ptr %3, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.h, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.h, i8 0, i64 %i.r, i1 false)
@@ -585,7 +585,6 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 232
   %i.f = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.d
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !31   ; 4 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.g, i64 40
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !33   ; 7 uses
   %i.j = icmp eq ptr %i.i, null
@@ -613,6 +612,7 @@ bb.d:                                             ; preds = %bb.c
   br label %mi_heap_malloc_small_zero.exit
 
 bb.e:                                             ; preds = %bb.c
+  %1 = getelementptr inbounds nuw i8, ptr %i.g, i64 40
   %i.s = load i64, ptr %1, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.i, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.i, i8 0, i64 %i.s, i1 false)
@@ -635,7 +635,6 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.e = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.c
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !31   ; 4 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !33   ; 7 uses
   %i.i = icmp eq ptr %i.h, null
@@ -663,6 +662,7 @@ bb.e:                                             ; preds = %bb.d
   br label %_mi_heap_malloc_zero.exit
 
 bb.f:                                             ; preds = %bb.d
+  %2 = getelementptr inbounds nuw i8, ptr %i.f, i64 40
   %i.r = load i64, ptr %2, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.h, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.h, i8 0, i64 %i.r, i1 false)
@@ -691,7 +691,6 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 232
   %i.g = getelementptr inbounds nuw [8 x i8], ptr %i.f, i64 %i.e
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !31   ; 4 uses
-  %1 = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8 ; 2 uses
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !33   ; 7 uses
   %i.k = icmp eq ptr %i.j, null
@@ -719,6 +718,7 @@ bb.e:                                             ; preds = %bb.d
   br label %mi_heap_zalloc.exit
 
 bb.f:                                             ; preds = %bb.d
+  %1 = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   %i.t = load i64, ptr %1, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.j, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.j, i8 0, i64 %i.t, i1 false)
@@ -756,7 +756,6 @@ bb.d:                                             ; preds = %bb.c
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.h = getelementptr inbounds nuw [8 x i8], ptr %i.g, i64 %i.f
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !31   ; 4 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 2 uses
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !33   ; 7 uses
   %i.l = icmp eq ptr %i.k, null
@@ -784,6 +783,7 @@ bb.g:                                             ; preds = %bb.f
   br label %mi_count_size_overflow.exit
 
 bb.h:                                             ; preds = %bb.f
+  %3 = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.u = load i64, ptr %3, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.k, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.k, i8 0, i64 %i.u, i1 false)
@@ -823,7 +823,6 @@ bb.d:                                             ; preds = %bb.c
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 232
   %i.j = getelementptr inbounds nuw [8 x i8], ptr %i.i, i64 %i.h
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !31   ; 4 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.k, i64 40
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8 ; 2 uses
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !33   ; 7 uses
   %i.n = icmp eq ptr %i.m, null
@@ -851,6 +850,7 @@ bb.g:                                             ; preds = %bb.f
   br label %mi_heap_calloc.exit
 
 bb.h:                                             ; preds = %bb.f
+  %2 = getelementptr inbounds nuw i8, ptr %i.k, i64 40
   %i.w = load i64, ptr %2, align 8, !tbaa !24
   call void @llvm.assume(i1 true) [ "align"(ptr %i.m, i64 8) ]
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.m, i8 0, i64 %i.w, i1 false)

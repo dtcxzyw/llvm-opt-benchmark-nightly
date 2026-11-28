@@ -204,7 +204,7 @@ _ZNK4Luau7CodeGen10IrFunction19findRestoreLocationEjb.exit36.thread: ; preds = %
   store i32 -1, ptr %i.at, align 4, !tbaa !50
   br label %.critedge
 
-.critedge:                                        ; preds = %_ZNK4Luau7CodeGen10IrFunction19findRestoreLocationEjb.exit.thread, %_ZNK4Luau7CodeGen10IrFunction19findRestoreLocationEjb.exit36.thread, %bb.a, %bb.d, %bb.d, %bb.d, %bb.d, %bb.b
+.critedge:                                        ; preds = %_ZNK4Luau7CodeGen10IrFunction19findRestoreLocationEjb.exit.thread, %_ZNK4Luau7CodeGen10IrFunction19findRestoreLocationEjb.exit36.thread, %bb.d, %bb.d, %bb.d, %bb.d, %bb.b, %bb.a
   ret void
 }
 

@@ -204,7 +204,7 @@ bb.m:                                             ; preds = %bb.j
   %.pre = load i8, ptr %i.d, align 1
   br label %bb.n
 
-bb.n:                                             ; preds = %bb.k, %bb.l, %bb.m, %bb.j, %bb.j, %bb.i, %.lr.ph
+bb.n:                                             ; preds = %bb.j, %bb.j, %bb.k, %bb.l, %bb.m, %bb.i, %.lr.ph
   %i.bj = phi i8 [ %i.g, %.lr.ph ], [ %i.g, %bb.i ], [ %.pre, %bb.m ], [ %i.g, %bb.l ], [ %i.g, %bb.k ], [ %i.g, %bb.j ], [ %i.g, %bb.j ] ; 2 uses
   %.240 = phi i32 [ %.03852, %.lr.ph ], [ %i.bc, %bb.i ], [ %.03852, %bb.m ], [ %i.bh, %bb.l ], [ 4, %bb.k ], [ 2, %bb.j ], [ 2, %bb.j ] ; 2 uses
   %.4 = phi i16 [ %.03753, %.lr.ph ], [ %.3, %bb.i ], [ %.3, %bb.m ], [ %.3, %bb.l ], [ %.3, %bb.k ], [ %.3, %bb.j ], [ %.3, %bb.j ]

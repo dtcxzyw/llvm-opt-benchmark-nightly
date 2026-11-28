@@ -205,23 +205,23 @@ begin_hunk_0
 @4382 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @1309, [16 x i8] c"\16\00\00\00\00\00\00\00\85\00\00\00'\00\00\00" }>, align 8
 @4383 = private unnamed_addr constant [115 x i8] c"/home/opt-bench/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/clone.rs\00", align 1
 @4384 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @4383, [16 x i8] c"r\00\00\00\00\00\00\00\EC\00\00\00\05\00\00\00" }>, align 8
-@switch.table._RINvMsj_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB6_7GraphML10write_keysINtNtNtNtCs87CvPiUlf0m_5alloc2io8buffered9bufwriter9BufWriterNtNtCscQOBX8uaZYv_3std2fs4FileEEB8_.11439 = private unnamed_addr constant [6 x ptr] [ptr @129, ptr @130, ptr @131, ptr @132, ptr @133, ptr @134], align 8
+@switch.table._RINvMsj_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB6_7GraphML10write_keysINtNtNtNtCs87CvPiUlf0m_5alloc2io8buffered9bufwriter9BufWriterNtNtCscQOBX8uaZYv_3std2fs4FileEEB8_.11438 = private unnamed_addr constant [6 x ptr] [ptr @129, ptr @130, ptr @131, ptr @132, ptr @133, ptr @134], align 8
 @switch.table._RINvMsj_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB6_7GraphML22read_graph_from_readerINtNtNtNtCs87CvPiUlf0m_5alloc2io8buffered9bufreader9BufReaderNtNtCscQOBX8uaZYv_3std2fs4FileEEB8_ = private unnamed_addr constant [3 x i8] c"\04\02\03", align 8
 @switch.table._RNvMs3_NtCskcxRuJ53GpR_9rustworkx8coloringNtB5_16ColoringStrategy39___pymethod___default___pyo3__repr______ = private unnamed_addr constant [3 x ptr] [ptr @1712, ptr @1713, ptr @1714], align 8
 @switch.table._RNvMsC_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4Type39___pymethod___default___pyo3__repr______ = private unnamed_addr constant [6 x i8] c"\13\0F\11\12\12\10", align 8
-@switch.table._RNvMsC_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4Type39___pymethod___default___pyo3__repr______.11440 = private unnamed_addr constant [6 x ptr] [ptr @1811, ptr @1812, ptr @1813, ptr @1814, ptr @1815, ptr @1816], align 8
+@switch.table._RNvMsC_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4Type39___pymethod___default___pyo3__repr______.11439 = private unnamed_addr constant [6 x ptr] [ptr @1811, ptr @1812, ptr @1813, ptr @1814, ptr @1815, ptr @1816], align 8
 @switch.table._RNvMsp_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_6Domain39___pymethod___default___pyo3__repr______ = private unnamed_addr constant [4 x i8] c"\12\12\13\11", align 8
-@switch.table._RNvMsp_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_6Domain39___pymethod___default___pyo3__repr______.11441 = private unnamed_addr constant [4 x ptr] [ptr @2333, ptr @2334, ptr @2335, ptr @2336], align 8
+@switch.table._RNvMsp_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_6Domain39___pymethod___default___pyo3__repr______.11440 = private unnamed_addr constant [4 x ptr] [ptr @2333, ptr @2334, ptr @2335, ptr @2336], align 8
 @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtCsiQEdADXr2Fa_15nalgebra_sparse21SparseFormatErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx = private unnamed_addr constant [3 x i8] c"\10\0E\10", align 8
-@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtCsiQEdADXr2Fa_15nalgebra_sparse21SparseFormatErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11442 = private unnamed_addr constant [3 x ptr] [ptr @4177, ptr @4178, ptr @4179], align 8
+@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtCsiQEdADXr2Fa_15nalgebra_sparse21SparseFormatErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11441 = private unnamed_addr constant [3 x ptr] [ptr @4177, ptr @4178, ptr @4179], align 8
 @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtCskcxRuJ53GpR_9rustworkx10dot_parser4RuleNtB6_5Debug3fmtBA_ = private unnamed_addr constant [24 x i8] c"\03\0A\07\07\0A\06\0A\02\06\0A\09\07\09\04\09\09\07\0A\09\09\06\0A\08\07", align 8
-@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtCskcxRuJ53GpR_9rustworkx10dot_parser4RuleNtB6_5Debug3fmtBA_.11443 = private unnamed_addr constant [24 x ptr] [ptr @4181, ptr @4182, ptr @4183, ptr @4184, ptr @4185, ptr @1435, ptr @4186, ptr @116, ptr @4187, ptr @4188, ptr @4189, ptr @4190, ptr @4191, ptr @4192, ptr @4193, ptr @4194, ptr @4195, ptr @4196, ptr @4197, ptr @4198, ptr @4199, ptr @4200, ptr @1308, ptr @4201], align 8
+@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtCskcxRuJ53GpR_9rustworkx10dot_parser4RuleNtB6_5Debug3fmtBA_.11442 = private unnamed_addr constant [24 x ptr] [ptr @4181, ptr @4182, ptr @4183, ptr @4184, ptr @4185, ptr @1435, ptr @4186, ptr @116, ptr @4187, ptr @4188, ptr @4189, ptr @4190, ptr @4191, ptr @4192, ptr @4193, ptr @4194, ptr @4195, ptr @4196, ptr @4197, ptr @4198, ptr @4199, ptr @4200, ptr @1308, ptr @4201], align 8
 @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtB8_2io5error9ErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx = private unnamed_addr constant [44 x i8] c"\08\10\11\0F\0F\12\11\0C\09\10\0B\0A\0D\0A\0D\0C\11\12\0E\16\0C\0B\08\09\0B\0B\0D\0C\0C\12\08\0E\0C\0F\13\0B\0B\0D\0B\0A\10\10\05\0D", align 8
-@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtB8_2io5error9ErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11445 = private unnamed_addr constant [44 x ptr] [ptr @4319, ptr @4320, ptr @4321, ptr @4322, ptr @4323, ptr @4324, ptr @4325, ptr @4326, ptr @4327, ptr @4328, ptr @4329, ptr @4330, ptr @4331, ptr @4332, ptr @4333, ptr @4334, ptr @4335, ptr @4336, ptr @4337, ptr @4338, ptr @4339, ptr @4340, ptr @4341, ptr @4342, ptr @4343, ptr @4344, ptr @4345, ptr @4346, ptr @4347, ptr @4348, ptr @4349, ptr @4350, ptr @4351, ptr @4352, ptr @4353, ptr @4354, ptr @4355, ptr @4356, ptr @4357, ptr @4358, ptr @4359, ptr @4360, ptr @4361, ptr @4362], align 8
+@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtB8_2io5error9ErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11444 = private unnamed_addr constant [44 x ptr] [ptr @4319, ptr @4320, ptr @4321, ptr @4322, ptr @4323, ptr @4324, ptr @4325, ptr @4326, ptr @4327, ptr @4328, ptr @4329, ptr @4330, ptr @4331, ptr @4332, ptr @4333, ptr @4334, ptr @4335, ptr @4336, ptr @4337, ptr @4338, ptr @4339, ptr @4340, ptr @4341, ptr @4342, ptr @4343, ptr @4344, ptr @4345, ptr @4346, ptr @4347, ptr @4348, ptr @4349, ptr @4350, ptr @4351, ptr @4352, ptr @4353, ptr @4354, ptr @4355, ptr @4356, ptr @4357, ptr @4358, ptr @4359, ptr @4360, ptr @4361, ptr @4362], align 8
 @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtCsiQEdADXr2Fa_15nalgebra_sparse2io13matrix_market4RuleNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx = private unnamed_addr constant [22 x i8] c"\0A\08\08\0D\06\08\09\0B\0A\05\04\03\06\04\0A\0D\0D\09\0C\05\03\08", align 8
-@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtCsiQEdADXr2Fa_15nalgebra_sparse2io13matrix_market4RuleNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11446 = private unnamed_addr constant [22 x ptr] [ptr @4182, ptr @4250, ptr @4251, ptr @4252, ptr @4253, ptr @4254, ptr @4255, ptr @4256, ptr @4257, ptr @4258, ptr @4259, ptr @4260, ptr @4261, ptr @4262, ptr @4263, ptr @4264, ptr @4265, ptr @4266, ptr @4267, ptr @4268, ptr @4269, ptr @4270], align 8
+@switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtCsiQEdADXr2Fa_15nalgebra_sparse2io13matrix_market4RuleNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11445 = private unnamed_addr constant [22 x ptr] [ptr @4182, ptr @4250, ptr @4251, ptr @4252, ptr @4253, ptr @4254, ptr @4255, ptr @4256, ptr @4257, ptr @4258, ptr @4259, ptr @4260, ptr @4261, ptr @4262, ptr @4263, ptr @4264, ptr @4265, ptr @4266, ptr @4267, ptr @4268, ptr @4269, ptr @4270], align 8
 @switch.table._RNvXsI_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4TypeNtNtCslwFuT2d6ECx_4core3fmt5Debug3fmt = private unnamed_addr constant [6 x i8] c"\07\03\05\06\06\04", align 8
-@switch.table._RNvXsI_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4TypeNtNtCslwFuT2d6ECx_4core3fmt5Debug3fmt.11447 = private unnamed_addr constant [6 x ptr] [ptr @4236, ptr @4237, ptr @4238, ptr @4239, ptr @4240, ptr @4241], align 8
+@switch.table._RNvXsI_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4TypeNtNtCslwFuT2d6ECx_4core3fmt5Debug3fmt.11446 = private unnamed_addr constant [6 x ptr] [ptr @4236, ptr @4237, ptr @4238, ptr @4239, ptr @4240, ptr @4241], align 8
 
 ; Function Attrs: nounwind nonlazybind uwtable
 define noundef ptr @PyInit_generators() unnamed_addr #0 personality ptr @rust_eh_personality {
@@ -624,7 +624,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.g
   resume { ptr, i32 } %i.l
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerINtNtB4_6option6OptionNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerIB4L_dEENCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality20closeness_centralityRINtNtB58_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB91_5types3any5PyAnyEB8W_EEs0_0EE0NCB34_s_0INtB6o_13CollectResultB74_EBaj_E0TBaj_Baj_EE0BaQ_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(208) %i.a) #63
@@ -706,7 +706,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.g
   resume { ptr, i32 } %i.l
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerINtNtB4_6option6OptionNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerIB4L_dEENCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality20closeness_centralityRINtNtB58_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB91_5types3any5PyAnyEB8W_NtB5a_10UndirectedEEs0_0EE0NCB34_s_0INtB6o_13CollectResultB74_EBaB_E0TBaB_BaB_EE0Bb8_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(208) %i.a) #63
@@ -788,7 +788,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.g
   resume { ptr, i32 } %i.l
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerINtNtB4_6option6OptionNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerIB4L_dEENCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality36newman_weighted_closeness_centralityRINtNtB58_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB9h_5types3any5PyAnyEB9c_ENCNvNtCskcxRuJ53GpR_9rustworkx10centrality44digraph_newman_weighted_closeness_centrality0Es0_0EE0NCB34_s_0INtB6o_13CollectResultB74_EBc0_E0TBc0_Bc0_EE0Bcx_EEBao_(ptr noalias nofree noundef align 8 dereferenceable(208) %i.a) #63
@@ -870,7 +870,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.g
   resume { ptr, i32 } %i.l
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerINtNtB4_6option6OptionNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerIB4L_dEENCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality36newman_weighted_closeness_centralityRINtNtB58_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB9h_5types3any5PyAnyEB9c_NtB5a_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx10centrality42graph_newman_weighted_closeness_centrality0Es0_0EE0NCB34_s_0INtB6o_13CollectResultB74_EBcg_E0TBcg_Bcg_EE0BcN_EEBaG_(ptr noalias nofree noundef align 8 dereferenceable(208) %i.a) #63
@@ -944,7 +944,7 @@ _RNvMs1_NtCslLviULm4Laq_10rayon_core3jobINtB5_8StackJobNtNtB7_5latch9SpinLatchNC
 bb.e:                                             ; preds = %bb.f
   resume { ptr, i32 } %i.i
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.i = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtB3b_8for_each15ForEachConsumerNCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality22betweenness_centralityRINtNtB4M_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB8o_5types3any5PyAnyEB8j_EEs_0ENCB6z_0EE0NCB34_s_0uuE0TuuEE0B9R_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(160) %i.a) #63
@@ -1018,7 +1018,7 @@ _RNvMs1_NtCslLviULm4Laq_10rayon_core3jobINtB5_8StackJobNtNtB7_5latch9SpinLatchNC
 bb.e:                                             ; preds = %bb.f
   resume { ptr, i32 } %i.i
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.i = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtB3b_8for_each15ForEachConsumerNCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality22betweenness_centralityRINtNtB4M_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB8o_5types3any5PyAnyEB8j_NtB4O_10UndirectedEEs_0ENCB6z_0EE0NCB34_s_0uuE0TuuEE0Ba9_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(160) %i.a) #63
@@ -1092,7 +1092,7 @@ _RNvMs1_NtCslLviULm4Laq_10rayon_core3jobINtB5_8StackJobNtNtB7_5latch9SpinLatchNC
 bb.e:                                             ; preds = %bb.f
   resume { ptr, i32 } %i.i
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.i = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtB3b_8for_each15ForEachConsumerNCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality27edge_betweenness_centralityRINtNtB4M_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB8t_5types3any5PyAnyEB8o_EEs_0ENCB6z_0EE0NCB34_s_0uuE0TuuEE0B9W_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(160) %i.a) #63
@@ -1166,7 +1166,7 @@ _RNvMs1_NtCslLviULm4Laq_10rayon_core3jobINtB5_8StackJobNtNtB7_5latch9SpinLatchNC
 bb.e:                                             ; preds = %bb.f
   resume { ptr, i32 } %i.i
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.i = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtB3b_8for_each15ForEachConsumerNCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality27edge_betweenness_centralityRINtNtB4M_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB8t_5types3any5PyAnyEB8o_NtB4O_10UndirectedEEs_0ENCB6z_0EE0NCB34_s_0uuE0TuuEE0Bae_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(160) %i.a) #63
@@ -1248,7 +1248,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6N_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB4O_10UndirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9u_E0TB9u_B9u_EE0Ba1_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6R_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB4S_10UndirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9y_E0TB9y_B9y_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3695, !noundef !58
@@ -1346,7 +1346,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6N_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB4O_8DirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9r_E0TB9r_B9r_EE0B9Y_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6R_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB4S_8DirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9v_E0TB9v_B9v_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3731, !noundef !58
@@ -1444,7 +1444,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6N_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB4O_10UndirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9C_E0TB9C_B9C_EE0Ba9_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6R_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB4S_10UndirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9G_E0TB9G_B9G_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3767, !noundef !58
@@ -1542,7 +1542,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6N_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB4O_8DirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9z_E0TB9z_B9z_EE0Ba6_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNtNtB6R_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB4S_8DirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9D_E0TB9D_B9D_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3803, !noundef !58
@@ -1640,7 +1640,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6N_13shortest_path18all_pairs_dijkstra31all_pairs_dijkstra_path_lengthsNtB4O_10UndirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9y_E0TB9y_B9y_EE0Ba5_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6R_13shortest_path18all_pairs_dijkstra31all_pairs_dijkstra_path_lengthsNtB4S_10UndirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9C_E0TB9C_B9C_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3839, !noundef !58
@@ -1738,7 +1738,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6N_13shortest_path18all_pairs_dijkstra31all_pairs_dijkstra_path_lengthsNtB4O_8DirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9v_E0TB9v_B9v_EE0Ba2_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6R_13shortest_path18all_pairs_dijkstra31all_pairs_dijkstra_path_lengthsNtB4S_8DirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9z_E0TB9z_B9z_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3875, !noundef !58
@@ -1836,7 +1836,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6N_13shortest_path22all_pairs_bellman_ford35all_pairs_bellman_ford_path_lengthsNtB4O_10UndirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9G_E0TB9G_B9G_EE0Bad_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6R_13shortest_path22all_pairs_bellman_ford35all_pairs_bellman_ford_path_lengthsNtB4S_10UndirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9K_E0TB9K_B9K_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3911, !noundef !58
@@ -1934,7 +1934,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6N_13shortest_path22all_pairs_bellman_ford35all_pairs_bellman_ford_path_lengthsNtB4O_8DirectedEs0_0EE0NCB34_s_0INtB61_13CollectResultB6H_EB9D_E0TB9D_B9D_EE0Baa_EEB6N_.exit: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerTjNtNtCskcxRuJ53GpR_9rustworkx9iterators17PathLengthMappingEENCINvNtNtB6R_13shortest_path22all_pairs_bellman_ford35all_pairs_bellman_ford_path_lengthsNtB4S_8DirectedEs0_0EE0NCB38_s_0INtB65_13CollectResultB6L_EB9H_E0TB9H_B9H_EE0EEEB6R_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !3947, !noundef !58
@@ -2030,7 +2030,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.g
   resume { ptr, i32 } %i.o
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.o = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerjEINtNtB3b_10filter_map17FilterMapConsumerINtNtB3b_3sum11SumConsumerdENCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality28group_betweenness_centralityRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB8m_5types3any5PyAnyEB8h_EEs_0EE0NCB34_s_0ddE0TddEE0B9H_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(144) %i.a) #63
@@ -2110,7 +2110,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.g
   resume { ptr, i32 } %i.o
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.o = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerjEINtNtB3b_10filter_map17FilterMapConsumerINtNtB3b_3sum11SumConsumerdENCINvNtCsbNMRYq9Xj9a_14rustworkx_core10centrality28group_betweenness_centralityRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB8m_5types3any5PyAnyEB8h_NtB7h_10UndirectedEEs_0EE0NCB34_s_0ddE0TddEE0B9Z_EECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(144) %i.a) #63
@@ -2192,7 +2192,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.g
   resume { ptr, i32 } %i.l
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerjEINtNtB3b_3map11MapConsumerINtNtB3b_4fold12FoldConsumerIB4N_INtNtB3b_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB4P_3MapINtB4l_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBaA_5types3any5PyAnyEBav_NtB9v_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBaA_3err5PyErrEs1_0EEs0_0NvMs5_NtNtCs87CvPiUlf0m_5alloc11collections11linked_listINtBdr_10LinkedListINtNtBdv_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIBez_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIBeT_jdBfF_EEEEE3newENCB6h_s_0ENvMBeB_Bey_3newNCB6h_0EB7Z_EE0NCB34_s_0Bef_Bef_E0TBef_Bef_EE0BhH_EEBbZ_(ptr noalias nofree noundef align 8 dereferenceable(256) %i.a) #63
@@ -2281,7 +2281,7 @@ bb.f:                                             ; preds = %bb.d
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProduceryEINtNtB3b_3map11MapConsumerIB4N_INtNtB3b_4fold12FoldConsumerINtNtB3b_6reduce14ReduceConsumerNCINvNvNtB3b_16ParallelIterator11reduce_with10opt_reduceTINtNtB4_6result6ResultjNtNtCsbNMRYq9Xj9a_14rustworkx_core13token_swapper14MapNotPossibleEIB7b_INtNtCs87CvPiUlf0m_5alloc3vec3VecTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexB9e_EEB7x_EERINvNvB6m_10min_by_key7min_keyB8B_B7a_EE0NvYINtNtB4_6option6OptionB79_ENtNtB4_7default7Default7defaultEBaS_NCINvB6k_8opt_foldB79_Bad_E0ENCINvBah_3keyB8B_B7a_NCNvMs0_B7z_INtB7z_12TokenSwapperRINtNtB9g_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBdX_5types3any5PyAnyEBdS_NtB9i_10UndirectedEE3maps1_0E0ENCBcM_s0_0EE0NCB34_s_0BaV_BaV_E0TBaV_BaV_EE0BfY_EECskcxRuJ53GpR: ; preds = %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCslLviULm4Laq_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProduceryEINtNtB3f_3map11MapConsumerIB4R_INtNtB3f_4fold12FoldConsumerINtNtB3f_6reduce14ReduceConsumerNCINvNvNtB3f_16ParallelIterator11reduce_with10opt_reduceTINtNtB4_6result6ResultjNtNtCsbNMRYq9Xj9a_14rustworkx_core13token_swapper14MapNotPossibleEIB7f_INtNtCs87CvPiUlf0m_5alloc3vec3VecTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexB9i_EEB7B_EERINvNvB6q_10min_by_key7min_keyB8F_B7e_EE0NvYIB11_B7d_ENtNtB4_7default7Default7defaultEBaW_NCINvB6o_8opt_foldB7d_Bah_E0ENCINvBal_3keyB8F_B7e_NCNvMs0_B7D_INtB7D_12TokenSwapperRINtNtB9k_12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBdK_5types3any5PyAnyEBdF_NtB9m_10UndirectedEE3maps1_0E0ENCBcz_s0_0EE0NCB38_s_0BaZ_BaZ_E0TBaZ_BaZ_EE0EEECskcxRuJ53GpR_9rustworkx.ex12
   resume { ptr, i32 } %i.p
 
-bb.g:                                             ; preds = %bb.a, %bb.c
+bb.g:                                             ; preds = %bb.c, %bb.a
   %i.p = landingpad { ptr, i32 }
           cleanup
   %i.q = load ptr, ptr %i.f, align 8, !alias.scope !4004, !noundef !58
@@ -2684,7 +2684,7 @@ switch.lookup:                                    ; preds = %bb.d
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.at = zext nneg i8 %i.ar to i64
-  %switch.gep199 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RINvMsj_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB6_7GraphML10write_keysINtNtNtNtCs87CvPiUlf0m_5alloc2io8buffered9bufwriter9BufWriterNtNtCscQOBX8uaZYv_3std2fs4FileEEB8_.11439, i64 %i.at
+  %switch.gep199 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RINvMsj_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB6_7GraphML10write_keysINtNtNtNtCs87CvPiUlf0m_5alloc2io8buffered9bufwriter9BufWriterNtNtCscQOBX8uaZYv_3std2fs4FileEEB8_.11438, i64 %i.at
   %switch.load200 = load ptr, ptr %switch.gep199, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   store ptr @135, ptr %i.h, align 8
@@ -3087,7 +3087,7 @@ switch.lookup:                                    ; preds = %bb.d
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.at = zext nneg i8 %i.ar to i64
-  %switch.gep199 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RINvMsj_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB6_7GraphML10write_keysINtNtNtNtCs87CvPiUlf0m_5alloc2io8buffered9bufwriter9BufWriterNtNtCscQOBX8uaZYv_3std2fs4FileEEB8_.11439, i64 %i.at
+  %switch.gep199 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RINvMsj_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB6_7GraphML10write_keysINtNtNtNtCs87CvPiUlf0m_5alloc2io8buffered9bufwriter9BufWriterNtNtCscQOBX8uaZYv_3std2fs4FileEEB8_.11438, i64 %i.at
   %switch.load200 = load ptr, ptr %switch.gep199, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   store ptr @135, ptr %i.h, align 8
@@ -3490,7 +3490,7 @@ bb.ag:                                            ; preds = %bb.k
   unreachable
 
 .thread139:                                       ; preds = %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.t, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.z
-  %.pn42123142 = phi { ptr, i32 } [ %i.cm, %bb.z ], [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn42123142 = phi { ptr, i32 } [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.cm, %bb.z ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn42123142
 }
 
@@ -3848,7 +3848,7 @@ bb.ag:                                            ; preds = %bb.k
   unreachable
 
 .thread139:                                       ; preds = %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.t, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.z
-  %.pn42123142 = phi { ptr, i32 } [ %i.cm, %bb.z ], [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn42123142 = phi { ptr, i32 } [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.cm, %bb.z ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn42123142
 }
 
@@ -4206,7 +4206,7 @@ bb.ag:                                            ; preds = %bb.k
   unreachable
 
 .thread139:                                       ; preds = %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.t, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.z
-  %.pn42123142 = phi { ptr, i32 } [ %i.cm, %bb.z ], [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn42123142 = phi { ptr, i32 } [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.cm, %bb.z ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn42123142
 }
 
@@ -4564,7 +4564,7 @@ bb.ag:                                            ; preds = %bb.k
   unreachable
 
 .thread139:                                       ; preds = %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.t, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.z
-  %.pn42123142 = phi { ptr, i32 } [ %i.cm, %bb.z ], [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+  %.pn42123142 = phi { ptr, i32 } [ %i.ca, %bb.t ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.cm, %bb.z ], [ %lpad.loopexit.split-lp150, %.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn42123142
 }
 
@@ -4886,8 +4886,8 @@ bb.ab:                                            ; preds = %.thread94.loopexit.
   call void @_RNvNtCslwFuT2d6ECx_4core9panicking16panic_in_cleanup() #58
   unreachable
 
-.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.r, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  %.pn85104 = phi { ptr, i32 } [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ce, %bb.w ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.r, %bb.w, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
+  %.pn85104 = phi { ptr, i32 } [ %i.ce, %bb.w ], [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn85104
 }
 
@@ -5209,8 +5209,8 @@ bb.ab:                                            ; preds = %.thread94.loopexit.
   call void @_RNvNtCslwFuT2d6ECx_4core9panicking16panic_in_cleanup() #58
   unreachable
 
-.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.r, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  %.pn85104 = phi { ptr, i32 } [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ce, %bb.w ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.r, %bb.w, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
+  %.pn85104 = phi { ptr, i32 } [ %i.ce, %bb.w ], [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn85104
 }
 
@@ -5532,8 +5532,8 @@ bb.ab:                                            ; preds = %.thread94.loopexit.
   call void @_RNvNtCslwFuT2d6ECx_4core9panicking16panic_in_cleanup() #58
   unreachable
 
-.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.r, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  %.pn85104 = phi { ptr, i32 } [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ce, %bb.w ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.r, %bb.w, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
+  %.pn85104 = phi { ptr, i32 } [ %i.ce, %bb.w ], [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn85104
 }
 
@@ -5855,8 +5855,8 @@ bb.ab:                                            ; preds = %.thread94.loopexit.
   call void @_RNvNtCslwFuT2d6ECx_4core9panicking16panic_in_cleanup() #58
   unreachable
 
-.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.r, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  %.pn85104 = phi { ptr, i32 } [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ce, %bb.w ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.thread91.thread:                                 ; preds = %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.r, %bb.w, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
+  %.pn85104 = phi { ptr, i32 } [ %i.ce, %bb.w ], [ %i.ce, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.bs, %bb.r ], [ %lpad.loopexit.split-lp112, %.thread94.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn85104
 }
 
@@ -5901,6 +5901,11 @@ bb.a:
   %i.z = sub i64 %i.u, %i.w
   %.not.i = icmp slt i64 %i.z, %i.y
   br i1 %.not.i, label %bb.c, label %bb.b, !prof !68
+
+4:                                                ; preds = %bb.o, %bb.n
+  %5 = landingpad { ptr, i32 }
+          cleanup
+  br label %.thread158.sink.split
 
 .thread:                                          ; preds = %bb.k, %bb.b, %.sink.split.i
   %i.aa = landingpad { ptr, i32 }
@@ -6041,7 +6046,7 @@ default.unreachable1.i.i:                         ; preds = %.loopexit
 
 bb.n:                                             ; preds = %.loopexit
   invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @89, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1797) #60
-          to label %.noexc.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !52891
+          to label %.noexc.i unwind label %4, !noalias !52891
 
 .noexc.i:                                         ; preds = %bb.n
   unreachable
@@ -6049,15 +6054,10 @@ bb.n:                                             ; preds = %.loopexit
 bb.o:                                             ; preds = %.loopexit
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.476.0.copyload), "nonnull"(ptr %.sroa.577.0.copyload) ]
   invoke void @_RNvNtCslLviULm4Laq_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.476.0.copyload, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.577.0.copyload) #61
-          to label %.noexc1.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !52891
+          to label %.noexc1.i unwind label %4, !noalias !52891
 
 .noexc1.i:                                        ; preds = %bb.o
   unreachable
-
-_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i: ; preds = %bb.o, %bb.n
-  %4 = landingpad { ptr, i32 }
-          cleanup
-  br label %.thread158.sink.split
 
 bb.p:                                             ; preds = %bb.m
   %i.bn = extractvalue { ptr, ptr } %i.bm, 0      ; 3 uses
@@ -6246,8 +6246,8 @@ bb.ak:                                            ; preds = %.split.loopexit.spl
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvNvNtBG_4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2p_8plumbing24bridge_producer_consumer6helperINtNtB2r_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2p_3map11MapConsumerINtB2l_15CollectConsumerB3m_ENCINvNtNtB3s_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5E_10UndirectedEs0_0EEs_0E0B2i_EEB3s_(ptr noalias nofree noundef align 8 dereferenceable(128) %i.e) #63
           to label %.thread158 unwind label %bb.ai
 
-.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i
-  %.pn42126161.ph = phi { ptr, i32 } [ %4, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
+.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %4
+  %.pn42126161.ph = phi { ptr, i32 } [ %5, %4 ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
   call fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueSTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEEBI_(ptr noalias nofree noundef nonnull readonly align 8 %.sroa.0102.0.copyload, i64 noundef %.sroa.5104.0.copyload)
   br label %.thread158
 
@@ -6297,6 +6297,11 @@ bb.a:
   %i.z = sub i64 %i.u, %i.w
   %.not.i = icmp slt i64 %i.z, %i.y
   br i1 %.not.i, label %bb.c, label %bb.b, !prof !68
+
+4:                                                ; preds = %bb.o, %bb.n
+  %5 = landingpad { ptr, i32 }
+          cleanup
+  br label %.thread158.sink.split
 
 .thread:                                          ; preds = %bb.k, %bb.b, %.sink.split.i
   %i.aa = landingpad { ptr, i32 }
@@ -6437,7 +6442,7 @@ default.unreachable1.i.i:                         ; preds = %.loopexit
 
 bb.n:                                             ; preds = %.loopexit
   invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @89, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1797) #60
-          to label %.noexc.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !52930
+          to label %.noexc.i unwind label %4, !noalias !52930
 
 .noexc.i:                                         ; preds = %bb.n
   unreachable
@@ -6445,15 +6450,10 @@ bb.n:                                             ; preds = %.loopexit
 bb.o:                                             ; preds = %.loopexit
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.476.0.copyload), "nonnull"(ptr %.sroa.577.0.copyload) ]
   invoke void @_RNvNtCslLviULm4Laq_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.476.0.copyload, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.577.0.copyload) #61
-          to label %.noexc1.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !52930
+          to label %.noexc1.i unwind label %4, !noalias !52930
 
 .noexc1.i:                                        ; preds = %bb.o
   unreachable
-
-_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i: ; preds = %bb.o, %bb.n
-  %4 = landingpad { ptr, i32 }
-          cleanup
-  br label %.thread158.sink.split
 
 bb.p:                                             ; preds = %bb.m
   %i.bn = extractvalue { ptr, ptr } %i.bm, 0      ; 3 uses
@@ -6642,8 +6642,8 @@ bb.ak:                                            ; preds = %.split.loopexit.spl
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvNvNtBG_4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2p_8plumbing24bridge_producer_consumer6helperINtNtB2r_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2p_3map11MapConsumerINtB2l_15CollectConsumerB3m_ENCINvNtNtB3s_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5E_8DirectedEs0_0EEs_0E0B2i_EEB3s_(ptr noalias nofree noundef align 8 dereferenceable(128) %i.e) #63
           to label %.thread158 unwind label %bb.ai
 
-.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i
-  %.pn42126161.ph = phi { ptr, i32 } [ %4, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path18all_pairs_dijkstra33all_pairs_dijkstra_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
+.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %4
+  %.pn42126161.ph = phi { ptr, i32 } [ %5, %4 ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
   call fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueSTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEEBI_(ptr noalias nofree noundef nonnull readonly align 8 %.sroa.0102.0.copyload, i64 noundef %.sroa.5104.0.copyload)
   br label %.thread158
 
@@ -6693,6 +6693,11 @@ bb.a:
   %i.z = sub i64 %i.u, %i.w
   %.not.i = icmp slt i64 %i.z, %i.y
   br i1 %.not.i, label %bb.c, label %bb.b, !prof !68
+
+4:                                                ; preds = %bb.o, %bb.n
+  %5 = landingpad { ptr, i32 }
+          cleanup
+  br label %.thread158.sink.split
 
 .thread:                                          ; preds = %bb.k, %bb.b, %.sink.split.i
   %i.aa = landingpad { ptr, i32 }
@@ -6833,7 +6838,7 @@ default.unreachable1.i.i:                         ; preds = %.loopexit
 
 bb.n:                                             ; preds = %.loopexit
   invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @89, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1797) #60
-          to label %.noexc.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !52969
+          to label %.noexc.i unwind label %4, !noalias !52969
 
 .noexc.i:                                         ; preds = %bb.n
   unreachable
@@ -6841,15 +6846,10 @@ bb.n:                                             ; preds = %.loopexit
 bb.o:                                             ; preds = %.loopexit
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.476.0.copyload), "nonnull"(ptr %.sroa.577.0.copyload) ]
   invoke void @_RNvNtCslLviULm4Laq_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.476.0.copyload, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.577.0.copyload) #61
-          to label %.noexc1.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !52969
+          to label %.noexc1.i unwind label %4, !noalias !52969
 
 .noexc1.i:                                        ; preds = %bb.o
   unreachable
-
-_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i: ; preds = %bb.o, %bb.n
-  %4 = landingpad { ptr, i32 }
-          cleanup
-  br label %.thread158.sink.split
 
 bb.p:                                             ; preds = %bb.m
   %i.bn = extractvalue { ptr, ptr } %i.bm, 0      ; 3 uses
@@ -7038,8 +7038,8 @@ bb.ak:                                            ; preds = %.split.loopexit.spl
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvNvNtBG_4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2p_8plumbing24bridge_producer_consumer6helperINtNtB2r_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2p_3map11MapConsumerINtB2l_15CollectConsumerB3m_ENCINvNtNtB3s_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5E_10UndirectedEs0_0EEs_0E0B2i_EEB3s_(ptr noalias nofree noundef align 8 dereferenceable(128) %i.e) #63
           to label %.thread158 unwind label %bb.ai
 
-.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i
-  %.pn42126161.ph = phi { ptr, i32 } [ %4, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_10UndirectedEs0_0EEs_0E0EEEB3v_.exit.i ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
+.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %4
+  %.pn42126161.ph = phi { ptr, i32 } [ %5, %4 ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
   call fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueSTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEEBI_(ptr noalias nofree noundef nonnull readonly align 8 %.sroa.0102.0.copyload, i64 noundef %.sroa.5104.0.copyload)
   br label %.thread158
 
@@ -7089,6 +7089,11 @@ bb.a:
   %i.z = sub i64 %i.u, %i.w
   %.not.i = icmp slt i64 %i.z, %i.y
   br i1 %.not.i, label %bb.c, label %bb.b, !prof !68
+
+4:                                                ; preds = %bb.o, %bb.n
+  %5 = landingpad { ptr, i32 }
+          cleanup
+  br label %.thread158.sink.split
 
 .thread:                                          ; preds = %bb.k, %bb.b, %.sink.split.i
   %i.aa = landingpad { ptr, i32 }
@@ -7229,7 +7234,7 @@ default.unreachable1.i.i:                         ; preds = %.loopexit
 
 bb.n:                                             ; preds = %.loopexit
   invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @89, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1797) #60
-          to label %.noexc.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !53008
+          to label %.noexc.i unwind label %4, !noalias !53008
 
 .noexc.i:                                         ; preds = %bb.n
   unreachable
@@ -7237,15 +7242,10 @@ bb.n:                                             ; preds = %.loopexit
 bb.o:                                             ; preds = %.loopexit
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.476.0.copyload), "nonnull"(ptr %.sroa.577.0.copyload) ]
   invoke void @_RNvNtCslLviULm4Laq_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.476.0.copyload, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.577.0.copyload) #61
-          to label %.noexc1.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i, !noalias !53008
+          to label %.noexc1.i unwind label %4, !noalias !53008
 
 .noexc1.i:                                        ; preds = %bb.o
   unreachable
-
-_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i: ; preds = %bb.o, %bb.n
-  %4 = landingpad { ptr, i32 }
-          cleanup
-  br label %.thread158.sink.split
 
 bb.p:                                             ; preds = %bb.m
   %i.bn = extractvalue { ptr, ptr } %i.bm, 0      ; 3 uses
@@ -7434,8 +7434,8 @@ bb.ak:                                            ; preds = %.split.loopexit.spl
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvNvNtBG_4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2p_8plumbing24bridge_producer_consumer6helperINtNtB2r_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2p_3map11MapConsumerINtB2l_15CollectConsumerB3m_ENCINvNtNtB3s_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5E_8DirectedEs0_0EEs_0E0B2i_EEB3s_(ptr noalias nofree noundef align 8 dereferenceable(128) %i.e) #63
           to label %.thread158 unwind label %bb.ai
 
-.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i
-  %.pn42126161.ph = phi { ptr, i32 } [ %4, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtNtCs1JJT1bG4y5L_5rayon4iter7collect8consumer13CollectResultTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEENCINvNvNtB2s_8plumbing24bridge_producer_consumer6helperINtNtB2u_3vec13DrainProducerNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexEINtNtB2s_3map11MapConsumerINtB2o_15CollectConsumerB3p_ENCINvNtNtB3v_13shortest_path22all_pairs_bellman_ford37all_pairs_bellman_ford_shortest_pathsNtB5H_8DirectedEs0_0EEs_0E0EEEB3v_.exit.i ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
+.thread158.sink.split:                            ; preds = %bb.v, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.ab, %4
+  %.pn42126161.ph = phi { ptr, i32 } [ %5, %4 ], [ %i.by, %bb.v ], [ %i.ck, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ck, %bb.ab ]
   call fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueSTjNtNtCskcxRuJ53GpR_9rustworkx9iterators11PathMappingEEBI_(ptr noalias nofree noundef nonnull readonly align 8 %.sroa.0102.0.copyload, i64 noundef %.sroa.5104.0.copyload)
   br label %.thread158
 
@@ -7838,8 +7838,8 @@ bb.ad:                                            ; preds = %.thread93.loopexit.
   call void @_RNvNtCslwFuT2d6ECx_4core9panicking16panic_in_cleanup() #58
   unreachable
 
-.thread90.thread:                                 ; preds = %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.r, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  %.pn84103 = phi { ptr, i32 } [ %i.ci, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ci, %bb.w ], [ %i.bw, %bb.r ], [ %lpad.loopexit.split-lp111, %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.thread90.thread:                                 ; preds = %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.r, %bb.w, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
+  %.pn84103 = phi { ptr, i32 } [ %i.ci, %bb.w ], [ %i.ci, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.bw, %bb.r ], [ %lpad.loopexit.split-lp111, %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn84103
 }
 
@@ -8166,8 +8166,8 @@ bb.ad:                                            ; preds = %.thread93.loopexit.
   call void @_RNvNtCslwFuT2d6ECx_4core9panicking16panic_in_cleanup() #58
   unreachable
 
-.thread90.thread:                                 ; preds = %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.r, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
-  %.pn84103 = phi { ptr, i32 } [ %i.ci, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.ci, %bb.w ], [ %i.bw, %bb.r ], [ %lpad.loopexit.split-lp111, %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.thread90.thread:                                 ; preds = %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.r, %bb.w, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i
+  %.pn84103 = phi { ptr, i32 } [ %i.ci, %bb.w ], [ %i.ci, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ], [ %i.bw, %bb.r ], [ %lpad.loopexit.split-lp111, %.thread93.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   resume { ptr, i32 } %.pn84103
 }
 
@@ -8365,7 +8365,7 @@ default.unreachable1.i.i:                         ; preds = %.loopexit
 
 bb.n:                                             ; preds = %.loopexit
   invoke void @_RNvNtCslwFuT2d6ECx_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @89, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1797) #60
-          to label %.noexc.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB2s_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB3p_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3J_jdB4v_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5G_3vec13DrainProducerjEINtNtB5E_3map11MapConsumerINtNtB5E_4fold12FoldConsumerIB7g_INtNtB5E_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB7i_3MapINtB6O_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBd3_5types3any5PyAnyEBcY_NtBbY_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBd3_3err5PyErrEs1_0EEs0_0NvMs5_B2o_B2l_3newENCB8K_s_0ENvMB3r_B3o_3, !noalias !53359
+          to label %.noexc.i unwind label %4, !noalias !53359
 
 .noexc.i:                                         ; preds = %bb.n
   unreachable
@@ -8373,15 +8373,10 @@ bb.n:                                             ; preds = %.loopexit
 bb.o:                                             ; preds = %.loopexit
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.461.0.copyload), "nonnull"(ptr %.sroa.562.0.copyload) ]
   invoke void @_RNvNtCslLviULm4Laq_10rayon_core6unwind16resume_unwinding(ptr noundef nonnull %.sroa.461.0.copyload, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %.sroa.562.0.copyload) #61
-          to label %.noexc1.i unwind label %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB2s_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB3p_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3J_jdB4v_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5G_3vec13DrainProducerjEINtNtB5E_3map11MapConsumerINtNtB5E_4fold12FoldConsumerIB7g_INtNtB5E_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB7i_3MapINtB6O_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBd3_5types3any5PyAnyEBcY_NtBbY_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBd3_3err5PyErrEs1_0EEs0_0NvMs5_B2o_B2l_3newENCB8K_s_0ENvMB3r_B3o_3, !noalias !53359
+          to label %.noexc1.i unwind label %4, !noalias !53359
 
 .noexc1.i:                                        ; preds = %bb.o
   unreachable
-
-_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB2s_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB3p_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3J_jdB4v_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5G_3vec13DrainProducerjEINtNtB5E_3map11MapConsumerINtNtB5E_4fold12FoldConsumerIB7g_INtNtB5E_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB7i_3MapINtB6O_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBd3_5types3any5PyAnyEBcY_NtBbY_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBd3_3err5PyErrEs1_0EEs0_0NvMs5_B2o_B2l_3newENCB8K_s_0ENvMB3r_B3o_3: ; preds = %bb.o, %bb.n
-  %4 = landingpad { ptr, i32 }
-          cleanup
-  br label %.thread123.sink.split
 
 bb.p:                                             ; preds = %bb.m
   %i.bq = extractvalue { ptr, ptr } %i.bp, 0      ; 3 uses
@@ -8527,6 +8522,11 @@ bb.ah:                                            ; preds = %bb.ag
   invoke void @_RNvMs8_NtCslLviULm4Laq_10rayon_core8registryNtB5_12WorkerThread15wait_until_cold(ptr noundef nonnull align 128 %2, ptr noundef nonnull align 8 %.sroa.4.0..sroa_idx)
           to label %.loopexit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
+4:                                                ; preds = %bb.o, %bb.n
+  %5 = landingpad { ptr, i32 }
+          cleanup
+  br label %.thread123.sink.split
+
 _RNvMs1_NtCslLviULm4Laq_10rayon_core3jobINtB5_8StackJobNtNtB7_5latch9SpinLatchNCINvNvNtB7_4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB1W_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB2T_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3d_jdB3Z_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5a_3vec13DrainProducerjEINtNtB58_3map11MapConsumerINtNtB58_4fold12FoldConsumerIB6K_INtNtB58_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB6M_3MapINtB6i_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBcx_5types3any5PyAnyEBcs_NtBbs_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBcx_3err5PyErrEs1_0EEs0_0NvMs5_B1S_B1P_3newENCB8e_s_0ENvMB2V_B2S_3newNCB8e_0EB9W_EEs_0E0B1P_E11int: ; preds = %.loopexit
   %.sroa.6.0..sroa_idx63 = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx63, align 8
@@ -8554,9 +8554,9 @@ bb.ak:                                            ; preds = %.loopexit.split-lp.
   invoke fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtCslLviULm4Laq_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvNvNtBG_4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB2p_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB3m_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3G_jdB4s_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5D_3vec13DrainProducerjEINtNtB5B_3map11MapConsumerINtNtB5B_4fold12FoldConsumerIB7d_INtNtB5B_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB7f_3MapINtB6L_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBd0_5types3any5PyAnyEBcV_NtBbV_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBd0_3err5PyErrEs1_0EEs0_0NvMs5_B2l_B2i_3newENCB8H_s_0ENvMB3o_B3l_3newNCB8H_0EBap_EEs_0E0B2i_EEBep_(ptr noalias nofree noundef align 8 dereferenceable(152) %i.g) #63
           to label %.thread123 unwind label %bb.ai
 
-.thread123.sink.split:                            ; preds = %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.v, %bb.ab, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB2s_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB3p_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3J_jdB4v_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5G_3vec13DrainProducerjEINtNtB5E_3map11MapConsumerINtNtB5E_4fold12FoldConsumerIB7g_INtNtB5E_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB7i_3MapINtB6O_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBd3_5types3any5PyAnyEBcY_NtBbY_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBd3_3err5PyErrEs1_0EEs0_0NvMs5_B2o_B2l_3newENCB8K_s_0ENvMB3r_B3o_3
-  %.sink = phi ptr [ %i.c, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB2s_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB3p_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3J_jdB4v_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5G_3vec13DrainProducerjEINtNtB5E_3map11MapConsumerINtNtB5E_4fold12FoldConsumerIB7g_INtNtB5E_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB7i_3MapINtB6O_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBd3_5types3any5PyAnyEBcY_NtBbY_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBd3_3err5PyErrEs1_0EEs0_0NvMs5_B2o_B2l_3newENCB8K_s_0ENvMB3r_B3o_3 ], [ %i.f, %bb.ab ], [ %i.f, %bb.v ], [ %i.f, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ]
-  %.pn42109126.ph = phi { ptr, i32 } [ %4, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvNvNtCslLviULm4Laq_10rayon_core4join12join_context6call_bINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtB2s_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB3p_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB3J_jdB4v_EEEEENCINvNvNtNtCs1JJT1bG4y5L_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB5G_3vec13DrainProducerjEINtNtB5E_3map11MapConsumerINtNtB5E_4fold12FoldConsumerIB7g_INtNtB5E_6reduce14ReduceConsumerNCINvNtNtNtCs3sCKvcUjPpt_9hashbrown20external_trait_impls5rayon7helpers7collectINtB7i_3MapINtB6O_8IntoIterjENCINvNtCsbNMRYq9Xj9a_14rustworkx_core12steiner_tree33all_pairs_dijkstra_shortest_pathsRINtNtNtCs68Jln09rRqb_8petgraph10graph_impl12stable_graph11StableGraphINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtBd3_5types3any5PyAnyEBcY_NtBbY_10UndirectedENCNvNtCskcxRuJ53GpR_9rustworkx12steiner_tree14metric_closure0NtNtBd3_3err5PyErrEs1_0EEs0_0NvMs5_B2o_B2l_3newENCB8K_s_0ENvMB3r_B3o_3 ], [ %i.cm, %bb.ab ], [ %i.cc, %bb.v ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ]
+.thread123.sink.split:                            ; preds = %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i, %bb.v, %bb.ab, %4
+  %.sink = phi ptr [ %i.c, %4 ], [ %i.f, %bb.ab ], [ %i.f, %bb.v ], [ %i.f, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ]
+  %.pn42109126.ph = phi { ptr, i32 } [ %5, %4 ], [ %i.cm, %bb.ab ], [ %i.cc, %bb.v ], [ %i.cm, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i4.i.i.i ]
   call fastcc void @_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtNtCs87CvPiUlf0m_5alloc11collections11linked_list10LinkedListINtNtBI_3vec3VecTjTINtNtCsfztDQZkQYYe_8indexmap3map8IndexMapjIB1F_jENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateEIB1Y_jdB2K_EEEEEECskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef align 8 dereferenceable(24) %.sink) #63
   br label %.thread123
 
@@ -8954,7 +8954,7 @@ bb.aj:                                            ; preds = %bb.ai
   invoke void @_RNvMs8_NtCslLviULm4Laq_10rayon_core8registryNtB5_12WorkerThread15wait_until_cold(ptr noundef nonnull align 128 %2, ptr noundef nonnull align 8 %.sroa.4.0..sroa_idx)
           to label %.loopexit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
-.body:                                            ; preds = %bb.o, %bb.p
+.body:                                            ; preds = %bb.p, %bb.o
   %i.dk = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.dl = icmp ne i64 %.sroa.0144.0.copyload, 2
@@ -9357,7 +9357,7 @@ switch.lookup:                                    ; preds = %.noexc
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.k = zext nneg i8 %i.i to i64
-  %switch.gep28 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMsC_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4Type39___pymethod___default___pyo3__repr______.11440, i64 %i.k
+  %switch.gep28 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMsC_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4Type39___pymethod___default___pyo3__repr______.11439, i64 %i.k
   %switch.load29 = load ptr, ptr %switch.gep28, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !72342)
   %i.l = invoke noundef nonnull ptr @_RNvMNtNtCsi0YPOvDEjiZ_4pyo35types6stringNtB2_8PyString3new(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load29, i64 noundef range(i64 15, 32) %switch.ext)
@@ -9760,11 +9760,6 @@ bb.f:                                             ; preds = %_RNvXsb_NtCshByAT0B
 _RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRuJ53GpR_9rustworkx.exit.i.i.i: ; preds = %bb.f
   br i1 %.not.i, label %bb.g, label %.lr.ph15.split.i.i.i.i.i
 
-2:                                                ; preds = %bb.f, %_RNvXsb_NtCshByAT0BfsDP_7ndarray9iteratorsINtB5_4IterdINtNtNtB7_9dimension3dim3DimAjj1_EENtNtNtNtCslwFuT2d6ECx_4core4iter6traits8iterator8Iterator9size_hintCskcxRuJ53GpR_9rustworkx.exit.i.i.i
-  %.sroa.49.0.ph.i.i.i = phi i64 [ 8, %bb.f ], [ 0, %_RNvXsb_NtCshByAT0BfsDP_7ndarray9iteratorsINtB5_4IterdINtNtNtB7_9dimension3dim3DimAjj1_EENtNtNtNtCslwFuT2d6ECx_4core4iter6traits8iterator8Iterator9size_hintCskcxRuJ53GpR_9rustworkx.exit.i.i.i ]
-  tail call void @_RNvNtCs87CvPiUlf0m_5alloc7raw_vec12handle_error(i64 noundef %.sroa.49.0.ph.i.i.i, i64 %i.q) #61, !noalias !73153
-  unreachable
-
 .lr.ph15.split.i.i.i.i.i:                         ; preds = %_RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRuJ53GpR_9rustworkx.exit.i.i.i
   %i.u = add nsw i64 %.val3.i, -1
   %xtraiter = and i64 %.val3.i, 3                 ; 3 uses
@@ -9774,6 +9769,11 @@ _RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRu
 .lr.ph15.split.i.i.i.i.i.new:                     ; preds = %.lr.ph15.split.i.i.i.i.i
   %unroll_iter = and i64 %.val3.i, 2305843009213693948
   br label %.lr.ph.i.i.i.i.i
+
+2:                                                ; preds = %bb.f, %_RNvXsb_NtCshByAT0BfsDP_7ndarray9iteratorsINtB5_4IterdINtNtNtB7_9dimension3dim3DimAjj1_EENtNtNtNtCslwFuT2d6ECx_4core4iter6traits8iterator8Iterator9size_hintCskcxRuJ53GpR_9rustworkx.exit.i.i.i
+  %.sroa.49.0.ph.i.i.i = phi i64 [ 8, %bb.f ], [ 0, %_RNvXsb_NtCshByAT0BfsDP_7ndarray9iteratorsINtB5_4IterdINtNtNtB7_9dimension3dim3DimAjj1_EENtNtNtNtCslwFuT2d6ECx_4core4iter6traits8iterator8Iterator9size_hintCskcxRuJ53GpR_9rustworkx.exit.i.i.i ]
+  tail call void @_RNvNtCs87CvPiUlf0m_5alloc7raw_vec12handle_error(i64 noundef %.sroa.49.0.ph.i.i.i, i64 %i.q) #61, !noalias !73153
+  unreachable
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %.lr.ph.i.i.i.i.i, %.lr.ph15.split.i.i.i.i.i.new
   %.sroa.013.0.i.i.i = phi ptr [ %i.s, %.lr.ph15.split.i.i.i.i.i.new ], [ %i.al, %.lr.ph.i.i.i.i.i ] ; 5 uses
@@ -10177,7 +10177,7 @@ switch.lookup:                                    ; preds = %.noexc
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.k = zext nneg i8 %i.i to i64
-  %switch.gep29 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMsp_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_6Domain39___pymethod___default___pyo3__repr______.11441, i64 %i.k
+  %switch.gep29 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvMsp_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_6Domain39___pymethod___default___pyo3__repr______.11440, i64 %i.k
   %switch.load30 = load ptr, ptr %switch.gep29, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !95513)
   %i.l = invoke noundef nonnull ptr @_RNvMNtNtCsi0YPOvDEjiZ_4pyo35types6stringNtB2_8PyString3new(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load30, i64 noundef range(i64 15, 32) %switch.ext)
@@ -10580,7 +10580,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtCsiQEdADXr2Fa_15nalgebra_sparse21SparseFormatErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11442, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtCsiQEdADXr2Fa_15nalgebra_sparse21SparseFormatErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11441, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCslwFuT2d6ECx_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -10646,7 +10646,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtCskcxRuJ53GpR_9rustworkx10dot_parser4RuleNtB6_5Debug3fmtBA_.11443, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtCskcxRuJ53GpR_9rustworkx10dot_parser4RuleNtB6_5Debug3fmtBA_.11442, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCslwFuT2d6ECx_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -10663,7 +10663,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.d = zext nneg i8 %i.b to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsI_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4TypeNtNtCslwFuT2d6ECx_4core3fmt5Debug3fmt.11447, i64 %i.d
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsI_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4TypeNtNtCslwFuT2d6ECx_4core3fmt5Debug3fmt.11446, i64 %i.d
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.e = tail call noundef zeroext i1 @_RNvMsa_NtCslwFuT2d6ECx_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext), !noalias !163801
   ret i1 %i.e
@@ -10679,7 +10679,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtB8_2io5error9ErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11445, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtB8_2io5error9ErrorKindNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11444, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCslwFuT2d6ECx_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -10741,7 +10741,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.c = zext nneg i8 %.val to i64
-  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtCsiQEdADXr2Fa_15nalgebra_sparse2io13matrix_market4RuleNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11446, i64 %i.c
+  %switch.gep1 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXs1g_NtCslwFuT2d6ECx_4core3fmtRNtNtNtCsiQEdADXr2Fa_15nalgebra_sparse2io13matrix_market4RuleNtB6_5Debug3fmtCskcxRuJ53GpR_9rustworkx.11445, i64 %i.c
   %switch.load2 = load ptr, ptr %switch.gep1, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCslwFuT2d6ECx_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load2, i64 noundef %switch.ext)
   ret i1 %i.d
@@ -11144,7 +11144,7 @@ switch.lookup:
   %switch.load = load i8, ptr %switch.gep, align 1
   %switch.ext = zext i8 %switch.load to i64
   %i.c = zext nneg i8 %i.a to i64
-  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsI_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4TypeNtNtCslwFuT2d6ECx_4core3fmt5Debug3fmt.11447, i64 %i.c
+  %switch.gep2 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._RNvXsI_NtCskcxRuJ53GpR_9rustworkx7graphmlNtB5_4TypeNtNtCslwFuT2d6ECx_4core3fmt5Debug3fmt.11446, i64 %i.c
   %switch.load3 = load ptr, ptr %switch.gep2, align 8
   %i.d = tail call noundef zeroext i1 @_RNvMsa_NtCslwFuT2d6ECx_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %switch.load3, i64 noundef %switch.ext)
   ret i1 %i.d

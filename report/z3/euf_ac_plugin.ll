@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %_ZNK3euf9ac_plugin1
   %.not3.not.i.not.i = icmp ugt i32 %.0.i.sroa.speculated.i.i.i.i, %.0.i.sroa.speculated.i4.i.i.i
   br i1 %.not3.not.i.not.i, label %_ZN3euf9ac_plugin10set_statusEjNS0_9eq_statusE.exit, label %bb.i
 
-.loopexit:                                        ; preds = %bb.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %bb.h, %.lr.ph.i.i
+.loopexit:                                        ; preds = %bb.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %.lr.ph.i.i, %bb.h
   %i.cn = load i32, ptr %i.bc, align 4, !tbaa !234
   %i.co = load ptr, ptr %i.ay, align 8, !tbaa !128
   %i.cp = zext i32 %i.cn to i64
@@ -608,7 +608,7 @@ bb.k:                                             ; preds = %_ZNK3euf9ac_plugin1
   %.not3.not.i.not.i = icmp ugt i32 %.0.i.sroa.speculated.i.i.i.i, %.0.i.sroa.speculated.i4.i.i.i
   br i1 %.not3.not.i.not.i, label %_ZN3euf9ac_plugin11is_supersetERKNS0_10ref_countsERS1_RKNS0_10monomial_tE.exit, label %bb.i
 
-.loopexit122:                                     ; preds = %bb.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %bb.h, %.lr.ph.i.i
+.loopexit122:                                     ; preds = %bb.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %.lr.ph.i.i, %bb.h
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 432
   %i.ch = getelementptr inbounds nuw i8, ptr %0, i64 448 ; 4 uses
   %i.ci = load i32, ptr %i.u, align 4, !tbaa !234
@@ -699,7 +699,7 @@ bb.n:                                             ; preds = %_ZNK3euf9ac_plugin1
   %.not3.not.i.not.i63 = icmp ugt i32 %.0.i.sroa.speculated.i.i.i.i59, %.0.i.sroa.speculated.i4.i.i.i62
   br i1 %.not3.not.i.not.i63, label %_ZN3euf9ac_plugin11is_supersetERKNS0_10ref_countsERS1_RKNS0_10monomial_tE.exit, label %bb.l
 
-.loopexit:                                        ; preds = %bb.l, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i71, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i49, %.loopexit122, %.lr.ph.i.i51
+.loopexit:                                        ; preds = %bb.l, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i71, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i49, %.lr.ph.i.i51, %.loopexit122
   %i.dm = load i32, ptr %i.d, align 8, !tbaa !233
   %i.dn = load ptr, ptr %i.h, align 8, !tbaa !128 ; 3 uses
   %i.do = zext i32 %i.dm to i64
@@ -1102,7 +1102,7 @@ bb.u:                                             ; preds = %_ZNK3euf9ac_plugin1
   %.not3.not.i.not.i = icmp ugt i32 %.0.i.sroa.speculated.i.i.i.i, %.0.i.sroa.speculated.i4.i.i.i
   br i1 %.not3.not.i.not.i, label %_ZNK3euf9ac_plugin20is_equation_orientedERKNS0_2eqE.exit.thread, label %bb.s
 
-.loopexit:                                        ; preds = %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %bb.r, %.lr.ph.i.i72, %bb.s, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i
+.loopexit:                                        ; preds = %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %.lr.ph.i.i72, %bb.r, %bb.s, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i
   %i.ig = getelementptr inbounds nuw i8, ptr %i.aj, i64 4
   %i.ih = load ptr, ptr %1, align 8, !tbaa !120   ; 4 uses
   %i.ii = icmp eq ptr %i.ih, null
@@ -1505,7 +1505,7 @@ bb.k:                                             ; preds = %_ZNK3euf9ac_plugin1
   %.not3.not.i.not.i = icmp ugt i32 %.0.i.sroa.speculated.i.i.i.i, %.0.i.sroa.speculated.i4.i.i.i
   br i1 %.not3.not.i.not.i, label %_ZN3euf9ac_plugin9is_subsetERKNS0_10ref_countsERS1_RKNS0_10monomial_tE.exit, label %bb.i
 
-.loopexit117:                                     ; preds = %bb.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %bb.h, %.lr.ph.i.i
+.loopexit117:                                     ; preds = %bb.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i, %.lr.ph.i.i, %bb.h
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 432 ; 5 uses
   %i.cg = load i32, ptr %i.p, align 4, !tbaa !234
   %i.ch = load ptr, ptr %i.h, align 8, !tbaa !128
@@ -1595,7 +1595,7 @@ bb.n:                                             ; preds = %_ZNK3euf9ac_plugin1
   %.not3.not.i.not.i60 = icmp ugt i32 %.0.i.sroa.speculated.i.i.i.i56, %.0.i.sroa.speculated.i4.i.i.i59
   br i1 %.not3.not.i.not.i60, label %_ZN3euf9ac_plugin9is_subsetERKNS0_10ref_countsERS1_RKNS0_10monomial_tE.exit, label %bb.l
 
-.loopexit113:                                     ; preds = %bb.l, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i68, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i46, %.loopexit117, %.lr.ph.i.i48
+.loopexit113:                                     ; preds = %bb.l, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i.i68, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i.i46, %.lr.ph.i.i48, %.loopexit117
   %i.dk = load i32, ptr %i.f, align 8, !tbaa !233
   %i.dl = load ptr, ptr %i.h, align 8, !tbaa !128 ; 3 uses
   %i.dm = zext i32 %i.dk to i64
@@ -1998,7 +1998,7 @@ bb.c:                                             ; preds = %_ZNK3euf9ac_plugin1
   br i1 %or.cond.not, label %_ZNK6vectorIjLb0EjE4sizeEv.exit.i.i.i.i, label %"_Z6all_ofIN3euf9ac_plugin10ref_countsEZNS1_9is_subsetERKS2_RS2_RKNS1_10monomial_tEE3$_0EbRKT_RKT0_.exit"
 
 "_Z6all_ofIN3euf9ac_plugin10ref_countsEZNS1_9is_subsetERKS2_RS2_RKNS1_10monomial_tEE3$_0EbRKT_RKT0_.exit": ; preds = %"_ZZN3euf9ac_plugin9is_subsetERKNS0_10ref_countsERS1_RKNS0_10monomial_tEENK3$_0clEj.exit.i", %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i, %bb.a, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i, %.lr.ph.i
-  %.not.lcssa.i = phi i1 [ true, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i ], [ true, %bb.a ], [ true, %.lr.ph.i ], [ false, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.i ], [ true, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i ], [ %.not3.not.i.not, %"_ZZN3euf9ac_plugin9is_subsetERKNS0_10ref_countsERS1_RKNS0_10monomial_tEENK3$_0clEj.exit.i" ]
+  %.not.lcssa.i = phi i1 [ true, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i ], [ true, %.lr.ph.i ], [ true, %bb.a ], [ false, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.i ], [ true, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i ], [ %.not3.not.i.not, %"_ZZN3euf9ac_plugin9is_subsetERKNS0_10ref_countsERS1_RKNS0_10monomial_tEENK3$_0clEj.exit.i" ]
   ret i1 %.not.lcssa.i
 }
 
@@ -2401,7 +2401,7 @@ bb.c:                                             ; preds = %_ZNK3euf9ac_plugin1
   br i1 %or.cond.not, label %_ZNK6vectorIjLb0EjE4sizeEv.exit.i.i.i.i, label %"_Z6all_ofIN3euf9ac_plugin10ref_countsEZNS1_11is_supersetERKS2_RS2_RKNS1_10monomial_tEE3$_0EbRKT_RKT0_.exit"
 
 "_Z6all_ofIN3euf9ac_plugin10ref_countsEZNS1_11is_supersetERKS2_RS2_RKNS1_10monomial_tEE3$_0EbRKT_RKT0_.exit": ; preds = %"_ZZN3euf9ac_plugin11is_supersetERKNS0_10ref_countsERS1_RKNS0_10monomial_tEENK3$_0clEj.exit.i", %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.i, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i, %bb.a, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i, %.lr.ph.i
-  %.not.lcssa.i = phi i1 [ true, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i ], [ true, %bb.a ], [ true, %.lr.ph.i ], [ false, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.i ], [ true, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i ], [ %.not3.not.i.not, %"_ZZN3euf9ac_plugin11is_supersetERKNS0_10ref_countsERS1_RKNS0_10monomial_tEENK3$_0clEj.exit.i" ]
+  %.not.lcssa.i = phi i1 [ true, %_ZNK3euf9ac_plugin10ref_counts3endEv.exit.i ], [ true, %.lr.ph.i ], [ true, %bb.a ], [ false, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.i ], [ true, %_ZNK3euf9ac_plugin10ref_countsixEj.exit.i.us11.thread.i ], [ %.not3.not.i.not, %"_ZZN3euf9ac_plugin11is_supersetERKNS0_10ref_countsERS1_RKNS0_10monomial_tEENK3$_0clEj.exit.i" ]
   ret i1 %.not.lcssa.i
 }
 

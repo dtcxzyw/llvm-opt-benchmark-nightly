@@ -205,7 +205,6 @@ ma_decoder__preinit.exit:                         ; preds = %bb.i, %bb.g
   br i1 %or.cond, label %ma_decoder__preinit.exit.thread, label %bb.j
 
 bb.j:                                             ; preds = %ma_decoder__preinit.exit
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 112
   %i.al = getelementptr inbounds nuw i8, ptr %6, i64 120
   %i.am = load ptr, ptr %i.al, align 8            ; 3 uses
   %i.an = icmp eq ptr %i.am, null                 ; 2 uses
@@ -262,6 +261,7 @@ ma_decoder_init_from_memory__internal.exit.thread.i: ; preds = %bb.m, %bb.l
   br i1 %exitcond.not, label %ma_decoder_init_custom_from_memory__internal.exit, label %bb.k
 
 ma_decoder_init_custom_from_memory__internal.exit: ; preds = %.critedge.i, %bb.j, %.preheader.i
+  %8 = getelementptr inbounds nuw i8, ptr %6, i64 112
   %i.bd = load i32, ptr %8, align 8
   %.not = icmp eq i32 %i.bd, 0
   br i1 %.not, label %bb.o, label %ma_decoder__preinit.exit.thread
@@ -664,7 +664,6 @@ bb.j:                                             ; preds = %ma_decoder__preinit
   br i1 %i.af, label %ma_decoder__preinit_file.exit.thread, label %ma_decoder__preinit_file.exit
 
 ma_decoder__preinit_file.exit:                    ; preds = %bb.j
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 112
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 120
   %i.ah = load ptr, ptr %i.ag, align 8            ; 2 uses
   %i.ai = icmp eq ptr %i.ah, null
@@ -721,6 +720,7 @@ ma_decoder_init_from_file__internal.exit.thread.i: ; preds = %bb.m, %bb.l
   br i1 %exitcond.not, label %ma_decoder_init_custom_from_file__internal.exit, label %bb.k
 
 ma_decoder_init_custom_from_file__internal.exit:  ; preds = %.critedge.i, %ma_decoder__preinit_file.exit, %.preheader.i
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 112
   %i.ay = load i32, ptr %5, align 8
   %.not = icmp eq i32 %i.ay, 0
   br i1 %.not, label %bb.o, label %ma_decoder__preinit_file.exit.thread
@@ -849,7 +849,6 @@ bb.j:                                             ; preds = %ma_decoder__preinit
   br i1 %i.af, label %ma_decoder__preinit_file_w.exit.thread, label %ma_decoder__preinit_file_w.exit
 
 ma_decoder__preinit_file_w.exit:                  ; preds = %bb.j
-  %5 = getelementptr inbounds nuw i8, ptr %4, i64 112
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 120
   %i.ah = load ptr, ptr %i.ag, align 8            ; 2 uses
   %i.ai = icmp eq ptr %i.ah, null
@@ -906,6 +905,7 @@ ma_decoder_init_from_file_w__internal.exit.thread.i: ; preds = %bb.m, %bb.l
   br i1 %exitcond.not, label %ma_decoder_init_custom_from_file_w__internal.exit, label %bb.k
 
 ma_decoder_init_custom_from_file_w__internal.exit: ; preds = %.critedge.i, %ma_decoder__preinit_file_w.exit, %.preheader.i
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 112
   %i.ay = load i32, ptr %5, align 8
   %.not = icmp eq i32 %i.ay, 0
   br i1 %.not, label %bb.o, label %ma_decoder__preinit_file_w.exit.thread

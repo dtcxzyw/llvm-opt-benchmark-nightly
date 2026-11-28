@@ -205,10 +205,6 @@ bb.ai:                                            ; preds = %.thread.i.i
   %i.hj = icmp eq i64 %i.hg, %i.hi
   br i1 %i.hj, label %"_ZN4core6option15Option$LT$T$GT$6map_or17h07c73b5df7641bdaE.exit.i.i.i.i", label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h6cb10302c6110de1E.exit.i.i"
 
-"_ZN4core6option15Option$LT$T$GT$6map_or17h07c73b5df7641bdaE.exit.i.i.i.i": ; preds = %._crit_edge.i.i.i.i
-  invoke void @"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$7reserve21do_reserve_and_handle17hfa7e2c2ea4f912a3E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.q, i64 noundef %i.hg, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 40)
-          to label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h6cb10302c6110de1E.exit.i.i" unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
-
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h6cb10302c6110de1E.exit.i.i": ; preds = %"_ZN4core6option15Option$LT$T$GT$6map_or17h07c73b5df7641bdaE.exit.i.i.i.i", %._crit_edge.i.i.i.i
   %i.hk = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !5003, !nonnull !13, !noundef !13
   %i.hl = getelementptr inbounds nuw [40 x i8], ptr %i.hk, i64 %i.hg ; 5 uses
@@ -224,6 +220,10 @@ bb.ai:                                            ; preds = %.thread.i.i
   %i.hm = add nuw nsw i64 %i.hg, 1
   store i64 %i.hm, ptr %.sroa.6.0..sroa_idx, align 8, !alias.scope !5003
   br label %.noexc.i.i
+
+"_ZN4core6option15Option$LT$T$GT$6map_or17h07c73b5df7641bdaE.exit.i.i.i.i": ; preds = %._crit_edge.i.i.i.i
+  invoke void @"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$7reserve21do_reserve_and_handle17hfa7e2c2ea4f912a3E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.q, i64 noundef %i.hg, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 40)
+          to label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h6cb10302c6110de1E.exit.i.i" unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .loopexit:                                        ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i
   %lpad.loopexit = landingpad { ptr, i32 }

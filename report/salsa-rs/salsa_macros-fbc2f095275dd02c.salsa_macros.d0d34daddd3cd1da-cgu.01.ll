@@ -200,19 +200,19 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut16visit_safety_mutNtNtCshVzvyy7iigg_12salsa_macros5xform14ChangeSelfPathEBY_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !75 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut16visit_safety_mutNtNtCshVzvyy7iigg_12salsa_macros5xform14ChangeSelfPathEBY_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !75 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut16visit_safety_mutNtNtCshVzvyy7iigg_12salsa_macros5xform8ChangeLtEBY_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !76 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut16visit_safety_mutNtNtCshVzvyy7iigg_12salsa_macros5xform8ChangeLtEBY_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !76 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut16visit_safety_mutNtNvNtCshVzvyy7iigg_12salsa_macros9supertype29replace_lifetimes_with_static16LifetimeReplacerEB10_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !77 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut16visit_safety_mutNtNvNtCshVzvyy7iigg_12salsa_macros9supertype29replace_lifetimes_with_static16LifetimeReplacerEB10_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !77 {
 bb.a:
   ret void
 }
@@ -615,19 +615,19 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut20visit_attr_style_mutNtNtCshVzvyy7iigg_12salsa_macros5xform14ChangeSelfPathEB12_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !220 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut20visit_attr_style_mutNtNtCshVzvyy7iigg_12salsa_macros5xform14ChangeSelfPathEB12_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !220 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut20visit_attr_style_mutNtNtCshVzvyy7iigg_12salsa_macros5xform8ChangeLtEB12_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !221 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut20visit_attr_style_mutNtNtCshVzvyy7iigg_12salsa_macros5xform8ChangeLtEB12_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !221 {
 bb.a:
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut20visit_attr_style_mutNtNvNtCshVzvyy7iigg_12salsa_macros9supertype29replace_lifetimes_with_static16LifetimeReplacerEB14_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readonly align 4 captures(none) %1) unnamed_addr #1 !guid !222 {
+define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen9visit_mut20visit_attr_style_mutNtNvNtCshVzvyy7iigg_12salsa_macros9supertype29replace_lifetimes_with_static16LifetimeReplacerEB14_(ptr nofree readnone align 8 captures(none) %0, ptr nofree readnone align 4 captures(none) %1) unnamed_addr #1 !guid !222 {
 bb.a:
   ret void
 }

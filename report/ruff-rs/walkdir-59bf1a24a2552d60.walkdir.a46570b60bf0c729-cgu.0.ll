@@ -205,7 +205,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs2AWtUsOyxgP_3std4path7PathBufECse7
   call void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVechENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsjd0ZH04R2Z3_5gimli(ptr nonnull align 8 %i.o)
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.ah, %bb.aj, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs2AWtUsOyxgP_3std4path7PathBufECse74NttPwnqL_7walkdir.exit, %bb.m, %bb.k, %bb.am, %bb.ak, %bb.r
+bb.p:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs2AWtUsOyxgP_3std4path7PathBufECse74NttPwnqL_7walkdir.exit, %bb.m, %bb.k, %bb.ah, %bb.aj, %bb.am, %bb.ak, %bb.r
   ret void
 
 .thread55:                                        ; preds = %bb.g, %.thread59

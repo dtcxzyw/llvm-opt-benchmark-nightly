@@ -205,9 +205,9 @@ bb.hz:                                            ; preds = %bb.hy
 
 bb.ia:                                            ; preds = %bb.hs
   switch i8 %i.anm, label %.outer.backedge [
-    i8 1, label %.sink.split.i2381
-    i8 2, label %bb.ib
-    i8 4, label %bb.ic
+    i8 1, label %bb.ib
+    i8 2, label %bb.ic
+    i8 4, label %.sink.split.i2381
   ]
 
 bb.ib:                                            ; preds = %bb.ia
@@ -217,7 +217,7 @@ bb.ic:                                            ; preds = %bb.ia
   br label %.sink.split.i2381
 
 .sink.split.i2381:                                ; preds = %bb.ia, %bb.ic, %bb.ib
-  %.sink.i2383 = phi i64 [ 4, %bb.ic ], [ 2, %bb.ib ], [ 1, %bb.ia ]
+  %.sink.i2383 = phi i64 [ 1, %bb.ib ], [ 2, %bb.ic ], [ 4, %bb.ia ]
   %i.aoi = getelementptr inbounds nuw i8, ptr %i.ani, i64 %.sink.i2383
   br label %.outer.backedge
 

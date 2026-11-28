@@ -204,10 +204,6 @@ bb.h:                                             ; preds = %bb.f
   invoke void @_RNvXse_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterINtNtCskKLDkoKarTP_4core6result6ResultNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultNtB1A_15CollectionErrorEENtNtNtB11_3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.ab)
           to label %_RNvXNtNtCsexYYUdYSQU6_5alloc3vec11spec_extendINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultEINtB2_10SpecExtendBR_INtNtNtNtCskKLDkoKarTP_4core4iter8adapters7flatten7FlattenINtNtB4_9into_iter8IntoIterINtNtB2n_6result6ResultBR_NtBT_15CollectionErrorEEEE11spec_extendCsl8OoimOLbh_6qdrant.exit.i unwind label %bb.j, !noalias !16745
 
-_RNvXs9_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtB5_7FlattenINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterINtNtBb_6result6ResultNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultNtB2g_15CollectionErrorEEENtNtNtB9_6traits8iterator8Iterator9size_hintCsl8OoimOLbh_6qdrant.exit.i.i.i: ; preds = %bb.h
-  invoke void @_RINvNvMs2_NtCsexYYUdYSQU6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.al, i64 noundef 1, i64 noundef 8, i64 noundef 56)
-          to label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultE7reserveCsl8OoimOLbh_6qdrant.exit.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i, !noalias !16772
-
 _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultE7reserveCsl8OoimOLbh_6qdrant.exit.i.i.i: ; preds = %_RNvXs9_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtB5_7FlattenINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterINtNtBb_6result6ResultNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultNtB2g_15CollectionErrorEEENtNtNtB9_6traits8iterator8Iterator9size_hintCsl8OoimOLbh_6qdrant.exit.i.i.i, %bb.h
   %i.ap = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !16773, !noalias !16745, !nonnull !40, !noundef !40
   %i.aq = getelementptr inbounds nuw [56 x i8], ptr %i.ap, i64 %i.al ; 2 uses
@@ -235,6 +231,10 @@ _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection10oper
   %lpad.phi.i = phi { ptr, i32 } [ %lpad.loopexit.i, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.i ], [ %lpad.loopexit.split-lp.i, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i ]
   invoke void @_RNvXse_NtNtCsexYYUdYSQU6_5alloc3vec9into_iterINtB5_8IntoIterINtNtCskKLDkoKarTP_4core6result6ResultNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultNtB1A_15CollectionErrorEENtNtNtB11_3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.ab)
           to label %.body.i unwind label %bb.i, !noalias !16745
+
+_RNvXs9_NtNtNtCskKLDkoKarTP_4core4iter8adapters7flattenINtB5_7FlattenINtNtNtCsexYYUdYSQU6_5alloc3vec9into_iter8IntoIterINtNtBb_6result6ResultNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultNtB2g_15CollectionErrorEEENtNtNtB9_6traits8iterator8Iterator9size_hintCsl8OoimOLbh_6qdrant.exit.i.i.i: ; preds = %bb.h
+  invoke void @_RINvNvMs2_NtCsexYYUdYSQU6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.al, i64 noundef 1, i64 noundef 8, i64 noundef 56)
+          to label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCsPYQCUnoTxQ_10collection10operations5types12UpdateResultE7reserveCsl8OoimOLbh_6qdrant.exit.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i, !noalias !16772
 
 bb.i:                                             ; preds = %.loopexit.split-lp.loopexit.split-lp.i.i
   %i.at = landingpad { ptr, i32 }

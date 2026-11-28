@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   %i.u = add i64 %.0252.lcssa, -1
   br label %bb.g
 
-bb.g:                                             ; preds = %bb.f, %bb.d, %._crit_edge, %bb.b
+bb.g:                                             ; preds = %._crit_edge, %bb.f, %bb.d, %bb.b
   %.1253 = phi i64 [ %1, %bb.b ], [ %.0252.lcssa, %._crit_edge ], [ %i.s, %bb.d ], [ %i.u, %bb.f ] ; 28 uses
   %.not287 = phi i64 [ 8192, %bb.b ], [ 8192, %._crit_edge ], [ 8192, %bb.d ], [ 0, %bb.f ]
   %.not212 = phi i1 [ false, %bb.b ], [ false, %._crit_edge ], [ false, %bb.d ], [ true, %bb.f ]

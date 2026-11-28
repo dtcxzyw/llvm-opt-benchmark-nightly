@@ -205,7 +205,6 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit34: ; pr
 
 bb.f:                                             ; preds = %bb.a
   %i.ad = call noundef i32 @_ZN9BitReader10get_bits32Ei(ptr noundef nonnull align 8 dereferenceable(44) %3, i32 noundef 32)
-  %9 = zext i32 %i.ad to i64
   %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 16
   %i.af = load i64, ptr %i.ae, align 8, !tbaa !241
   %i.ag = load i64, ptr %i.g, align 8, !tbaa !239
@@ -214,6 +213,7 @@ bb.f:                                             ; preds = %bb.a
   %.neg1.i = sext i32 %.neg3.i to i64
   %.neg2.i = sub i64 %i.af, %i.ag
   %i.ai = add i64 %.neg2.i, %.neg1.i              ; 3 uses
+  %9 = zext i32 %i.ad to i64
   %i.aj = icmp ult i64 %i.ai, %9
   br i1 %i.aj, label %bb.g, label %bb.y
 

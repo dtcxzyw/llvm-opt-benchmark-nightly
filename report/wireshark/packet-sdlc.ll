@@ -114,9 +114,9 @@ bb.a:
   %i.q = load i32, ptr @hf_sdlc_control, align 4
   %i.r = load i32, ptr @ett_sdlc_control, align 4
   %i.s = tail call i32 @dissect_xdlc_control(ptr noundef %0, i32 noundef 1, ptr noundef %1, ptr noundef %i.m, i32 noundef %i.q, i32 noundef %i.r, ptr noundef @sdlc_cf_items, ptr noundef null, ptr noundef null, ptr noundef null, i1 noundef zeroext %i.g, i1 noundef zeroext false, i1 noundef zeroext false) ; 2 uses
-  %4 = and i32 %i.s, 65535
   tail call void @proto_item_set_len(ptr noundef %i.k, i32 noundef 2)
   %i.t = tail call ptr @tvb_new_subset_remaining(ptr noundef %0, i32 noundef 2) ; 2 uses
+  %4 = and i32 %i.s, 65535
   %i.u = and i32 %i.s, 1
   %i.v = icmp eq i32 %i.u, 0
   %i.w = icmp eq i32 %4, 3

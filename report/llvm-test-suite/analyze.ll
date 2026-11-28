@@ -202,18 +202,18 @@ bb.ae:                                            ; preds = %bb.ad
   %.b43 = load i1, ptr @ana_PEQUATIONS, align 4
   %.b46 = load i1, ptr @ana_NEQUATIONS, align 4
   %or.cond9 = select i1 %.b43, i1 true, i1 %.b46  ; 2 uses
-  %2 = load i32, ptr @ana_MONADIC, align 4
-  %3 = icmp eq i32 %2, 0
-  %i.av = load i32, ptr @ana_NONMONADIC, align 4
+  %2 = zext i1 %or.cond9 to i32
+  store i32 %2, ptr @ana_EQUATIONS, align 4
+  %i.av = load i32, ptr @ana_MONADIC, align 4
   %i.aw = icmp eq i32 %i.av, 0
-  %4 = load i32, ptr @ana_PROP, align 4
-  %5 = icmp ne i32 %4, 0
-  %6 = zext i1 %or.cond9 to i32
-  store i32 %6, ptr @ana_EQUATIONS, align 4
-  %not.or.cond9 = xor i1 %or.cond9, true
-  %or.cond19 = select i1 %not.or.cond9, i1 %3, i1 false
-  %or.cond21 = select i1 %or.cond19, i1 %i.aw, i1 false
-  %narrow = select i1 %or.cond21, i1 %5, i1 false
+  %not. = xor i1 %or.cond9, true
+  %or.cond19 = select i1 %not., i1 %i.aw, i1 false
+  %3 = load i32, ptr @ana_NONMONADIC, align 4
+  %4 = icmp eq i32 %3, 0
+  %or.cond21 = select i1 %or.cond19, i1 %4, i1 false
+  %5 = load i32, ptr @ana_PROP, align 4
+  %6 = icmp ne i32 %5, 0
+  %narrow = select i1 %or.cond21, i1 %6, i1 false
   %i.ax = zext i1 %narrow to i32
   store i32 %i.ax, ptr @ana_PUREPROPOSITIONAL, align 4
   br label %bb.af

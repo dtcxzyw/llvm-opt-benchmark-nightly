@@ -205,8 +205,8 @@ bb.ai:                                            ; preds = %slub_debug_orig_siz
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %.0, i8 0, i64 %i.fa, i1 false)
   br label %kmem_cache_debug.exit.thread
 
-kmem_cache_debug.exit.thread:                     ; preds = %bb.y, %kmem_cache_debug.exit, %bb.f, %slub_debug_orig_size.exit.thread, %bb.ai, %.preheader, %bb.a
-  %.026 = phi ptr [ %.0, %slub_debug_orig_size.exit.thread ], [ inttoptr (i64 16 to ptr), %bb.a ], [ null, %.preheader ], [ %.0, %bb.ai ], [ null, %bb.f ], [ null, %kmem_cache_debug.exit ], [ null, %bb.y ]
+kmem_cache_debug.exit.thread:                     ; preds = %bb.y, %kmem_cache_debug.exit, %bb.f, %.preheader, %slub_debug_orig_size.exit.thread, %bb.ai, %bb.a
+  %.026 = phi ptr [ %.0, %slub_debug_orig_size.exit.thread ], [ inttoptr (i64 16 to ptr), %bb.a ], [ %.0, %bb.ai ], [ null, %.preheader ], [ null, %bb.f ], [ null, %kmem_cache_debug.exit ], [ null, %bb.y ]
   ret ptr %.026
 }
 

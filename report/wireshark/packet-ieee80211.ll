@@ -205,7 +205,7 @@ bb.jo:                                            ; preds = %bb.jn
   %i.ahv = call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_uint_format_value(ptr noundef %.3145299, i32 noundef %i.ahr, ptr noundef %0, i32 noundef %i.ahs, i32 noundef 4, i32 noundef %i.aht, ptr noundef @.str.10134, i32 noundef %i.ahu) ; 0 uses
   br label %bb.jp
 
-bb.jp:                                            ; preds = %bb.jn, %bb.jo
+bb.jp:                                            ; preds = %bb.jo, %bb.jn
   %i.ahw = and i32 %3, 2
   %i.ahx = icmp eq i32 %i.ahw, 0
   %i.ahy = load i32, ptr @wlan_ignore_prot, align 4

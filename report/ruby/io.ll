@@ -206,16 +206,21 @@ bb.ac:                                            ; preds = %bb.ab
   %i.dg = load i32, ptr %i.w, align 8, !tbaa !465 ; 3 uses
   %i.dh = add i32 %i.dg, %i.df                    ; 2 uses
   %i.di = icmp sgt i32 %i.dh, 8
-  br i1 %i.di, label %.thread115, label %.preheader.a
+  br i1 %i.di, label %.thread115, label %.preheader
 
-.preheader.a:                                     ; preds = %bb.ac
-  %i.dj = icmp slt i32 %i.dg, 1
+.preheader:                                       ; preds = %bb.ac
+  %1 = icmp slt i32 %i.dg, 1
+  br i1 %1, label %.critedge, label %read_buffered_data.exit
+
+.preheader.a:                                     ; preds = %bb.ae
+  %.pr = load i32, ptr %i.w, align 8, !tbaa !465  ; 2 uses
+  %i.dj = icmp slt i32 %.pr, 1
   br i1 %i.dj, label %.critedge, label %read_buffered_data.exit
 
-read_buffered_data.exit:                          ; preds = %.preheader.a, %1
-  %.0135 = phi i32 [ %i.dx, %1 ], [ %i.dh, %.preheader.a ] ; 3 uses
-  %.086134 = phi ptr [ %i.dw, %1 ], [ %i.a, %.preheader.a ] ; 3 uses
-  %i.dk = phi i32 [ %2, %1 ], [ %i.dg, %.preheader.a ]
+read_buffered_data.exit:                          ; preds = %.preheader, %.preheader.a
+  %.0135 = phi i32 [ %i.dx, %.preheader.a ], [ %i.dh, %.preheader ] ; 3 uses
+  %.086134 = phi ptr [ %i.dw, %.preheader.a ], [ %i.a, %.preheader ] ; 3 uses
+  %i.dk = phi i32 [ %.pr, %.preheader.a ], [ %i.dg, %.preheader ]
   %i.dl = sext i32 %.0135 to i64
   %i.dm = zext nneg i32 %i.dk to i64
   %spec.select17.i = call i64 @llvm.smin.i64(i64 %i.dl, i64 %i.dm) ; 3 uses
@@ -243,15 +248,10 @@ bb.ad:                                            ; preds = %read_buffered_data.
 bb.ae:                                            ; preds = %bb.ad
   %i.dz = call fastcc i32 @io_fillbuf(ptr noundef nonnull %i.p)
   %i.ea = icmp slt i32 %i.dz, 0
-  br i1 %i.ea, label %.thread115, label %1
+  br i1 %i.ea, label %.thread115, label %.preheader.a, !llvm.loop !914
 
-1:                                                ; preds = %bb.ae
-  %2 = load i32, ptr %i.w, align 8, !tbaa !465    ; 2 uses
-  %3 = icmp slt i32 %2, 1
-  br i1 %3, label %.critedge, label %read_buffered_data.exit, !llvm.loop !914
-
-.critedge:                                        ; preds = %bb.ad, %read_buffered_data.exit, %1, %.preheader.a
-  %.1 = phi ptr [ %i.a, %.preheader.a ], [ %.086134, %read_buffered_data.exit ], [ %i.dw, %1 ], [ %i.dw, %bb.ad ] ; 2 uses
+.critedge:                                        ; preds = %bb.ad, %read_buffered_data.exit, %.preheader.a, %.preheader
+  %.1 = phi ptr [ %i.a, %.preheader ], [ %.086134, %read_buffered_data.exit ], [ %i.dw, %.preheader.a ], [ %i.dw, %bb.ad ] ; 2 uses
   %i.eb = call i32 @rb_enc_precise_mbclen(ptr noundef nonnull %i.a, ptr noundef %.1, ptr noundef %.0.i) #28
   %i.ec = icmp sgt i32 %i.eb, 0
   br i1 %i.ec, label %bb.af, label %.thread115

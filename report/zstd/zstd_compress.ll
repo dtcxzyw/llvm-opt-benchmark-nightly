@@ -205,10 +205,10 @@ bb.d:                                             ; preds = %.thread284
 
 bb.e:                                             ; preds = %bb.d, %.thread284
   %.1228 = phi ptr [ %.0227, %bb.d ], [ %i.i, %.thread284 ]
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 368 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 3640 ; 6 uses
   %i.ae = icmp eq i32 %3, 2                       ; 3 uses
   %i.af = ptrtoint ptr %i.h to i64                ; 4 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 368 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 3592 ; 8 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 776 ; 5 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 3672 ; 2 uses

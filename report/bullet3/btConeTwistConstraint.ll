@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
   store float %sqrt, ptr %4, align 4, !tbaa !28
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
+bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
   ret void
 }
 
