@@ -205,7 +205,7 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca i32, align 4                      ; 5 uses
   %1 = alloca %"class.OpenImageIO::v3_1::basic_string_view", align 8 ; 3 uses
-  %i.c = alloca i32, align 4                      ; 8 uses
+  %i.c = alloca i32, align 4                      ; 6 uses
   %i.d = alloca i32, align 4                      ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 7 uses
@@ -281,10 +281,10 @@ _ZSt4fillIN9__gnu_cxx17__normal_iteratorIPhSt6vectorIhSaIhEEEEiEvT_S7_RKT0_.exit
 .lr.ph83:                                         ; preds = %_ZSt4fillIN9__gnu_cxx17__normal_iteratorIPhSt6vectorIhSaIhEEEEiEvT_S7_RKT0_.exit
   %.not126 = icmp eq i32 %.fr125, 1               ; 2 uses
   %i.al = add nuw nsw i32 %.fr125, 1
-  %i.am = lshr i32 %i.al, 1                       ; 3 uses
-  %.not27.i = icmp eq i32 %.fr125, 2              ; 2 uses
+  %i.am = lshr i32 %i.al, 1                       ; 2 uses
+  %.not27.i = icmp eq i32 %.fr125, 2
   %i.an = add nuw nsw i32 %.fr125, 3
-  %i.ao = lshr i32 %i.an, 2                       ; 3 uses
+  %i.ao = lshr i32 %i.an, 2                       ; 2 uses
   %i.ap = icmp samesign ult i32 %.fr125, 5
   %i.aq = add nuw nsw i32 %.fr125, 7
   %i.ar = lshr i32 %i.aq, 3                       ; 2 uses
@@ -468,7 +468,7 @@ _ZN11OpenImageIO4v3_18GIFInput18decode_line_numberEii.exit.us94: ; preds = %bb.v
   br i1 %.not126, label %.lr.ph83.split.split.split, label %.lr.ph83.split.split.split.us
 
 .lr.ph83.split.split.split.us:                    ; preds = %.lr.ph83.split.split, %_ZN11OpenImageIO4v3_18GIFInput18decode_line_numberEii.exit.us110
-  %.03281.us105 = phi i32 [ %i.dl, %_ZN11OpenImageIO4v3_18GIFInput18decode_line_numberEii.exit.us110 ], [ 0, %.lr.ph83.split.split ] ; 3 uses
+  %.03281.us105 = phi i32 [ %i.dl, %_ZN11OpenImageIO4v3_18GIFInput18decode_line_numberEii.exit.us110 ], [ 0, %.lr.ph83.split.split ]
   %i.di = load ptr, ptr %i.e, align 8, !tbaa !169
   %i.dj = invoke i32 @DGifGetLine(ptr noundef %i.di, ptr noundef nonnull %i.ak, i32 noundef %.fr124)
           to label %bb.w unwind label %.loopexit.split.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -478,14 +478,6 @@ bb.w:                                             ; preds = %.lr.ph83.split.spli
   br i1 %i.dk, label %.split.us, label %_ZN11OpenImageIO4v3_18GIFInput18decode_line_numberEii.exit.us110
 
 _ZN11OpenImageIO4v3_18GIFInput18decode_line_numberEii.exit.us110: ; preds = %bb.w
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #28
-  %.not.i.us106 = icmp samesign ugt i32 %i.am, %.03281.us105
-  %.not.i.us106.not = xor i1 %.not.i.us106, true
-  %brmerge = or i1 %.not.i.us106.not, %.not27.i
-  %brmerge.not = xor i1 %brmerge, true
-  %.not24.i.us107 = icmp samesign ugt i32 %i.ao, %.03281.us105
-  %or.cond197 = select i1 %brmerge.not, i1 %.not24.i.us107, i1 false ; 0 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #28
   %i.dl = add nuw nsw i32 %.03281.us105, 1        ; 2 uses
   %exitcond.not = icmp eq i32 %i.dl, %.fr125
   br i1 %exitcond.not, label %_ZNSt10unique_ptrIA_hSt14default_deleteIS0_EED2Ev.exit63, label %.lr.ph83.split.split.split.us, !llvm.loop !393

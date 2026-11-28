@@ -205,7 +205,6 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.l = tail call noundef i32 @_ZN11ImGuiWindow5GetIDEPKcS1_(ptr noundef nonnull align 8 dereferenceable(1077) %i.e, ptr noundef %0, ptr noundef null) #36 ; 4 uses
-  %11 = and i32 %2, 128
   %i.m = and i32 %2, 32
   %.not86.a = icmp eq i32 %i.m, 0                 ; 3 uses
   br i1 %.not86.a, label %bb.c, label %bb.d
@@ -217,6 +216,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b, %bb.c
   %i.o = phi float [ %i.n, %bb.c ], [ 0.000000e+00, %bb.b ] ; 5 uses
   %i.p = tail call <2 x float> @_ZN5ImGui12CalcTextSizeEPKcS1_bf(ptr noundef %0, ptr noundef null, i1 noundef zeroext true, float noundef -1.000000e+00) #36 ; 2 uses
+  %11 = and i32 %2, 128
   %i.q = icmp ne i32 %11, 0                       ; 2 uses
   %i.r = icmp ne ptr %1, null                     ; 2 uses
   %or.cond = and i1 %i.r, %i.q
@@ -619,7 +619,7 @@ bb.ce:                                            ; preds = %.epil.preheader559
   %i.sq = load ptr, ptr %i.py, align 8, !tbaa !577
   %i.sr = add nsw i32 %i.ch, -1
   %i.ss = sext i32 %i.sp to i64
-  %i.st = zext nneg i32 %i.sr to i64              ; 3 uses
+  %i.st = zext nneg i32 %i.sr to i64              ; 2 uses
   %wide.trip.count.2 = zext nneg i32 %i.ch to i64 ; 2 uses
   %invariant.gep527 = getelementptr [44 x i8], ptr %i.sq, i64 %i.ss ; 3 uses
   %xtraiter567 = and i64 %wide.trip.count.2, 1
@@ -681,7 +681,7 @@ bb.cj:                                            ; preds = %bb.ci, %bb.ch
   br i1 %lcmp.mod568.not, label %._crit_edge418.2, label %.epil.preheader566
 
 .epil.preheader566:                               ; preds = %._crit_edge418.2.loopexit.unr-lcssa, %.lr.ph417.2
-  %indvars.iv446.2.epil.init = phi i64 [ 0, %.lr.ph417.2 ], [ %indvars.iv.next447.2.1, %._crit_edge418.2.loopexit.unr-lcssa ] ; 2 uses
+  %indvars.iv446.2.epil.init = phi i64 [ 0, %.lr.ph417.2 ], [ %indvars.iv.next447.2.1, %._crit_edge418.2.loopexit.unr-lcssa ]
   %.2414.2.epil.init = phi float [ %i.so, %.lr.ph417.2 ], [ %i.tm, %._crit_edge418.2.loopexit.unr-lcssa ]
   %lcmp.mod569 = trunc i32 %i.ch to i1
   call void @llvm.assume(i1 %lcmp.mod569)
@@ -690,7 +690,6 @@ bb.cj:                                            ; preds = %bb.ci, %bb.ch
   store float %.2414.2.epil.init, ptr %i.tn, align 4, !tbaa !595
   %i.to = getelementptr inbounds nuw i8, ptr %gep528.epil, i64 32
   store i32 -1, ptr %i.to, align 4, !tbaa !589
-  %9 = icmp samesign ult i64 %indvars.iv446.2.epil.init, %i.st ; 0 uses
   br label %._crit_edge418.2
 
 ._crit_edge418.2:                                 ; preds = %.epil.preheader566, %._crit_edge418.2.loopexit.unr-lcssa, %.loopexit

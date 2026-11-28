@@ -205,7 +205,7 @@ _ZN10tuple_likeD2Ev.exit26:                       ; preds = %bb.o, %_ZNKSt7__cxx
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN26ranges_test_format_to_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.fmt::v12::detail::iterator_buffer", align 8 ; 11 uses
+  %1 = alloca %"class.fmt::v12::detail::iterator_buffer", align 8 ; 10 uses
   %2 = alloca %"struct.fmt::v12::detail::format_arg_store", align 16 ; 5 uses
   %i.a = alloca [10 x i8], align 1                ; 6 uses
   %3 = alloca %"class.std::vector", align 8       ; 9 uses
@@ -253,7 +253,7 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   store ptr %i.a, ptr %i.m, align 8, !tbaa !150
   invoke void @_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE(ptr noundef nonnull align 8 dereferenceable(32) %i.i, ptr nonnull @.str.5, i64 2, i64 15, ptr nonnull %2, ptr null)
-          to label %bb.c unwind label %_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit13.i
+          to label %bb.c unwind label %7
 
 bb.c:                                             ; preds = %.noexc
   %i.n = load i64, ptr %i.j, align 8, !tbaa !124  ; 2 uses
@@ -269,14 +269,6 @@ bb.d:                                             ; preds = %bb.c
   %i.t = call noundef i64 @llvm.umin.i64(i64 %i.n, i64 %spec.select.i.i.i.i)
   %i.u = getelementptr inbounds nuw i8, ptr %i.q, i64 %i.t
   br label %bb.e
-
-_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit13.i: ; preds = %.noexc
-  %7 = landingpad { ptr, i32 }
-          cleanup                                 ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #28
-  %8 = load ptr, ptr %3, align 8, !tbaa !81       ; 3 uses
-  %.not.i.i.i16 = icmp eq ptr %8, null
-  br i1 %.not.i.i.i16, label %.body, label %bb.h
 
 bb.e:                                             ; preds = %bb.c, %bb.d
   %i.v = phi ptr [ %i.q, %bb.c ], [ %i.u, %bb.d ]
@@ -312,16 +304,23 @@ _ZNK3fmt3v1216format_to_resultcvPcEv.exit:        ; preds = %_ZNSt6vectorIiSaIiE
   %i.ae = trunc nuw i8 %i.ad to i1
   br i1 %i.ae, label %bb.r, label %bb.i
 
-bb.h:                                             ; preds = %_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit13.i
+7:                                                ; preds = %.noexc
+  %8 = landingpad { ptr, i32 }
+          cleanup                                 ; 2 uses
+  %9 = load ptr, ptr %3, align 8, !tbaa !81       ; 3 uses
+  %.not.i.i.i15 = icmp eq ptr %9, null
+  br i1 %.not.i.i.i15, label %.body, label %bb.h
+
+bb.h:                                             ; preds = %7
   %i.af = load ptr, ptr %i.e, align 8, !tbaa !82
   %i.ag = ptrtoint ptr %i.af to i64
-  %i.ah = ptrtoint ptr %8 to i64
+  %i.ah = ptrtoint ptr %9 to i64
   %i.ai = sub i64 %i.ag, %i.ah
-  call void @_ZdlPvm(ptr noundef nonnull %8, i64 noundef %i.ai) #29
+  call void @_ZdlPvm(ptr noundef nonnull %9, i64 noundef %i.ai) #29
   br label %.body
 
-.body:                                            ; preds = %bb.b, %bb.h, %_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit13.i
-  %.pn = phi { ptr, i32 } [ %i.c, %bb.b ], [ %7, %bb.h ], [ %7, %_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit13.i ]
+.body:                                            ; preds = %bb.b, %bb.h, %7
+  %.pn = phi { ptr, i32 } [ %i.c, %bb.b ], [ %8, %bb.h ], [ %8, %7 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #28
   br label %bb.t
 

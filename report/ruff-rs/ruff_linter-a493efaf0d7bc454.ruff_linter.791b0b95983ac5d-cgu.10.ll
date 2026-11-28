@@ -206,7 +206,7 @@ bb.aiy:                                           ; preds = %bb.aix, %bb.aiw
 bb.aiz:                                           ; preds = %bb.aiy
   %i.dxl = getelementptr inbounds nuw i8, ptr %.sroa.01.0.i.i10.i, i64 16 ; 4 uses
   %i.dxm = getelementptr inbounds nuw i8, ptr %.sroa.01.0.i.i10.i, i64 24
-  %i.dxn = load i64, ptr %i.dxm, align 8, !noalias !6709, !noundef !13 ; 3 uses
+  %i.dxn = load i64, ptr %i.dxm, align 8, !noalias !6709, !noundef !13 ; 2 uses
   %i.dxo = icmp eq i64 %i.dxn, 4
   br i1 %i.dxo, label %bb.aja, label %.thread.i.i.i
 
@@ -269,12 +269,11 @@ bb.aje:                                           ; preds = %.thread.i.i.i
   %i.dyz = icmp eq i32 %i.dyy, 0
   br i1 %i.dyz, label %bb.ajf, label %.thread57.i.i.i
 
-.thread57.i.i.i:                                  ; preds = %bb.aje, %.thread.i.i.i
-  %2 = icmp eq i64 %i.dxn, 13
-  br i1 %2, label %.thread57.thread.i.i.i, label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i
+.thread57.i.i.i:                                  ; preds = %bb.aji, %bb.ajh, %bb.ajg, %bb.ajf, %bb.aje, %.thread.i.i.i
+  br label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i
 
 bb.ajf:                                           ; preds = %bb.aje
-  switch i64 %i.dxn, label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i [
+  switch i64 %i.dxn, label %.thread57.i.i.i [
     i64 13, label %bb.ajg
     i64 18, label %bb.ajh
     i64 20, label %bb.aji
@@ -291,7 +290,7 @@ bb.ajg:                                           ; preds = %bb.ajf
   %i.dzh = icmp ne i64 %i.dzg, 0
   %i.dzi = zext i1 %i.dzh to i32
   %i.dzj = icmp eq i32 %i.dzi, 0
-  br i1 %i.dzj, label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i, label %.thread57.thread.i.i.i
+  br i1 %i.dzj, label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i, label %.thread57.i.i.i
 
 bb.ajh:                                           ; preds = %bb.ajf
   %i.dzk = load ptr, ptr %i.dxl, align 8, !noalias !6709, !nonnull !13, !noundef !13 ; 2 uses
@@ -302,9 +301,10 @@ bb.ajh:                                           ; preds = %bb.ajf
   %i.dzp = zext i16 %i.dzo to i128
   %i.dzq = xor i128 %i.dzp, 25964
   %i.dzr = or i128 %i.dzm, %i.dzq
-  %i.dzs = icmp ne i128 %i.dzr, 0                 ; 2 uses
-  %i.dzt = zext i1 %i.dzs to i32                  ; 0 uses
-  br label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i
+  %i.dzs = icmp ne i128 %i.dzr, 0
+  %i.dzt = zext i1 %i.dzs to i32
+  %2 = icmp eq i32 %i.dzt, 0
+  br i1 %2, label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i, label %.thread57.i.i.i
 
 bb.aji:                                           ; preds = %bb.ajf
   %i.dzu = load ptr, ptr %i.dxl, align 8, !noalias !6709, !nonnull !13, !noundef !13 ; 2 uses
@@ -315,12 +315,10 @@ bb.aji:                                           ; preds = %bb.ajf
   %i.dzz = zext i32 %i.dzy to i128
   %i.eaa = xor i128 %i.dzz, 1701603654
   %i.eab = or i128 %i.dzw, %i.eaa
-  %i.eac = icmp ne i128 %i.eab, 0                 ; 2 uses
-  %i.ead = zext i1 %i.eac to i32                  ; 0 uses
-  br label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i
-
-.thread57.thread.i.i.i:                           ; preds = %bb.ajg, %.thread57.i.i.i
-  br label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i
+  %i.eac = icmp ne i128 %i.eab, 0
+  %i.ead = zext i1 %i.eac to i32
+  %3 = icmp eq i32 %i.ead, 0
+  br i1 %3, label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i, label %.thread57.i.i.i
 
 bb.ajj:                                           ; preds = %bb.aiv
   %i.eae = load ptr, ptr %.sroa.4.0..sroa_idx.i922, align 8, !alias.scope !6712, !nonnull !13, !noundef !13
@@ -331,15 +329,14 @@ bb.ajj:                                           ; preds = %bb.aiv
   br label %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.thread.i.i
 
 _RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.thread.i.i: ; preds = %bb.ajj, %bb.aiv
-  %.sroa.0.1.i.ph.i.i = phi i8 [ 1, %bb.aiv ], [ %i.eai, %bb.ajj ]
+  %.sroa.0.1.i.ph.i.i = phi i8 [ %i.eai, %bb.ajj ], [ 1, %bb.aiv ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.032.i, ptr noundef nonnull align 8 dereferenceable(24) %i.cp, i64 24, i1 false), !noalias !6706
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cp)
   br label %_RNCNvNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encoding20unspecified_encodings_0Bb_.exit.i
 
-_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i: ; preds = %.thread57.thread.i.i.i, %bb.aji, %bb.ajh, %bb.ajg, %bb.ajf, %.thread57.i.i.i, %bb.ajd, %bb.ajc, %bb.ajb, %bb.aiy
-  %.sroa.0.1.i.i.i = phi i1 [ %i.eac, %bb.aji ], [ true, %bb.ajf ], [ true, %bb.aiy ], [ false, %bb.ajc ], [ false, %bb.ajg ], [ %i.dzs, %bb.ajh ], [ true, %.thread57.i.i.i ], [ true, %.thread57.thread.i.i.i ], [ false, %bb.ajb ], [ false, %bb.ajd ]
+_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i: ; preds = %bb.aji, %bb.ajh, %bb.ajg, %.thread57.i.i.i, %bb.ajd, %bb.ajc, %bb.ajb, %bb.aiy
+  %.sroa.0.1.i.i.i = phi i8 [ 0, %bb.ajb ], [ 0, %bb.ajh ], [ 1, %bb.aiy ], [ 0, %bb.ajc ], [ 0, %bb.ajg ], [ 0, %bb.ajd ], [ 1, %.thread57.i.i.i ], [ 0, %bb.aji ] ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.032.i, ptr noundef nonnull align 8 dereferenceable(24) %i.cp, i64 24, i1 false), !noalias !6706
-  %3 = zext i1 %.sroa.0.1.i.i.i to i8             ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cp)
   switch i64 %i.dwz, label %bb.ajl [
     i64 2, label %_RNCNvNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encoding20unspecified_encodings_0Bb_.exit.i
@@ -377,7 +374,7 @@ bb.ajo:                                           ; preds = %.body.i.i924
   unreachable
 
 _RNCNvNtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encoding20unspecified_encodings_0Bb_.exit.i: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecReEECsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i12.i, %bb.ajk, %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i, %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.thread.i.i
-  %.sroa.5.0.i = phi i8 [ %3, %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i ], [ %3, %bb.ajk ], [ %3, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecReEECsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i12.i ], [ %.sroa.0.1.i.ph.i.i, %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.thread.i.i ]
+  %.sroa.5.0.i = phi i8 [ %.sroa.0.1.i.i.i, %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.i.i ], [ %.sroa.0.1.i.i.i, %bb.ajk ], [ %.sroa.0.1.i.i.i, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecReEECsEhZmuQNqkz_11ruff_linter.exit.i.i.i.i12.i ], [ %.sroa.0.1.i.ph.i.i, %_RNvMs_NtNtNtNtCsEhZmuQNqkz_11ruff_linter5rules6pylint5rules20unspecified_encodingNtB4_6Callee13mode_argument.exit.thread.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cu)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cw)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.cw, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.032.i, i64 24, i1 false)

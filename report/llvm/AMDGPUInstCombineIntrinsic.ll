@@ -204,7 +204,6 @@ bb.a:
   %2 = alloca %"class.llvm::Twine", align 8       ; 4 uses
   %3 = alloca %"class.llvm::Twine", align 8       ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %4 = load ptr, ptr %i.a, align 8, !tbaa !23     ; 3 uses
   %i.b = load i8, ptr %0, align 8, !tbaa !22
   switch i8 %i.b, label %_ZN4llvm3isaIJNS_9FPExtInstENS_8SExtInstENS_8ZExtInstEEPNS_5ValueEEEbRKT0_.exit [
     i8 77, label %bb.b
@@ -237,14 +236,15 @@ _ZNK4llvm4User10getOperandEj.exit:                ; preds = %bb.c, %bb.d
   br label %bb.f
 
 _ZN4llvm3isaIJNS_9FPExtInstENS_8SExtInstENS_8ZExtInstEEPNS_5ValueEEEbRKT0_.exit: ; preds = %bb.a
+  %4 = load ptr, ptr %i.a, align 8, !tbaa !23     ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.o = load i32, ptr %i.n, align 8
   %i.p = and i32 %i.o, 255
   %i.q = icmp eq i32 %i.p, 12
+  %5 = load ptr, ptr %4, align 8, !tbaa !181, !nonnull !137, !align !138 ; 2 uses
   br i1 %i.q, label %bb.e, label %_ZNK4llvm4Type17isFloatingPointTyEv.exit
 
 bb.e:                                             ; preds = %_ZN4llvm3isaIJNS_9FPExtInstENS_8SExtInstENS_8ZExtInstEEPNS_5ValueEEEbRKT0_.exit
-  %5 = load ptr, ptr %4, align 8, !tbaa !181, !nonnull !137, !align !138
   %i.r = tail call noundef ptr @_ZN4llvm4Type10getInt16TyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %5) #21 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 32
@@ -259,8 +259,7 @@ bb.e:                                             ; preds = %_ZN4llvm3isaIJNS_9F
   br label %bb.f
 
 _ZNK4llvm4Type17isFloatingPointTyEv.exit:         ; preds = %_ZN4llvm3isaIJNS_9FPExtInstENS_8SExtInstENS_8ZExtInstEEPNS_5ValueEEEbRKT0_.exit
-  %6 = load ptr, ptr %4, align 8, !tbaa !181, !nonnull !137, !align !138
-  %i.z = tail call noundef ptr @_ZN4llvm4Type9getHalfTyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %6) #21 ; 2 uses
+  %i.z = tail call noundef ptr @_ZN4llvm4Type9getHalfTyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %5) #21 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #21
   %i.aa = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i16 257, ptr %i.aa, align 8

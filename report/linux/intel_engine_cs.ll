@@ -204,11 +204,11 @@ bb.bd:                                            ; preds = %bb.bc, %bb.er
   %i.jb = icmp eq i32 %.0101221, 1
   %or.cond.i = and i1 %i.jb, %i.ja
   %.pre25.i.i = load i32, ptr %i.ge, align 4
-  %i.jc = zext i32 %.pre25.i.i to i64             ; 30 uses
+  %i.jc = zext i32 %.pre25.i.i to i64             ; 29 uses
   br i1 %or.cond.i, label %.preheader.i.i, label %.preheader.i14.i
 
 .preheader.i.i:                                   ; preds = %bb.bd, %.preheader.i.i.1
-  %indvars.iv.i.i168 = phi i64 [ %indvars.iv.next.i.i170.1, %.preheader.i.i.1 ], [ 0, %bb.bd ] ; 5 uses
+  %indvars.iv.i.i168 = phi i64 [ %indvars.iv.next.i.i170.1, %.preheader.i.i.1 ], [ 0, %bb.bd ] ; 4 uses
   %i.jd = shl nuw i64 1, %indvars.iv.i.i168       ; 2 uses
   %i.je = and i64 %i.jd, %i.jc
   %.not.i.i169 = icmp eq i64 %i.je, 0
@@ -231,9 +231,6 @@ bb.bg:                                            ; preds = %bb.be, %.preheader.
   br i1 %exitcond.not.i.i171, label %.loopexit.i.i, label %.preheader.i.i.1
 
 .preheader.i.i.1:                                 ; preds = %bb.bg
-  %1 = shl nuw i64 2, %indvars.iv.i.i168
-  %2 = and i64 %1, %i.jc
-  %.not.i.i169.1 = icmp eq i64 %2, 0              ; 0 uses
   %indvars.iv.next.i.i170.1 = add nuw nsw i64 %indvars.iv.i.i168, 2
   br label %.preheader.i.i
 

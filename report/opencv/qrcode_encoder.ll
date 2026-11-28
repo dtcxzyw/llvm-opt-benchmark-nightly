@@ -205,7 +205,7 @@ bb.a:
   store i32 9, ptr %.sroa.5254.0..sroa_idx, align 4, !tbaa !28
   %.sroa.6255.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 12
   store i32 9, ptr %.sroa.6255.0..sroa_idx, align 4, !tbaa !28
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 28 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 27 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !73   ; 6 uses
   %i.d = add i32 %i.c, -8                         ; 3 uses
   %i.e = tail call i32 @llvm.smin.i32(i32 %i.c, i32 %i.d) ; 3 uses
@@ -253,7 +253,7 @@ bb.b:                                             ; preds = %.loopexit281.1, %bb
 
 .preheader280:                                    ; preds = %bb.b, %.split
   %.0129286 = phi i32 [ -5, %bb.b ], [ %i.ah, %.split ] ; 5 uses
-  %i.x = add nsw i32 %.0129286, %i.v              ; 13 uses
+  %i.x = add nsw i32 %.0129286, %i.v              ; 12 uses
   %i.y = icmp slt i32 %i.x, 0
   %i.z = add nsw i32 %.0129286, 2
   %i.aa = icmp ult i32 %i.z, 5                    ; 2 uses
@@ -275,8 +275,6 @@ bb.b:                                             ; preds = %.loopexit281.1, %bb
   br i1 %exitcond310.not, label %.loopexit281, label %.preheader280, !llvm.loop !219
 
 .preheader280.split.split:                        ; preds = %.preheader280.split
-  %1 = load i32, ptr %i.b, align 8, !tbaa !73
-  %.not163 = icmp slt i32 %i.x, %1                ; 0 uses
   %i.ai = load i32, ptr %i.b, align 8, !tbaa !73  ; 2 uses
   %.not163.1449 = icmp slt i32 %i.x, %i.ai
   %.not164.1451 = icmp sgt i32 %i.ai, 0

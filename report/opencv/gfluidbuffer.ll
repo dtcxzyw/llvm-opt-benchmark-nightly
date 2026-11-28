@@ -205,13 +205,12 @@ bb.a:
 
 .preheader.preheader:                             ; preds = %bb.a
   %i.g = shl nuw nsw i32 %3, 1
-  %i.h = zext nneg i32 %2 to i64                  ; 3 uses
+  %i.h = zext nneg i32 %2 to i64                  ; 5 uses
   %i.i = zext nneg i32 %i.g to i64
   %wide.trip.count37 = zext nneg i32 %3 to i64
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 1
+  %xtraiter = and i64 %i.h, 1
   %i.j = icmp eq i32 %2, 1
-  %unroll_iter = and i64 %wide.trip.count, 2147483646
+  %unroll_iter = and i64 %i.h, 2147483646
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod92 = trunc i32 %2 to i1
   br label %iter.check
@@ -294,13 +293,12 @@ bb.a:
 
 .preheader.preheader:                             ; preds = %bb.a
   %i.g = shl nuw nsw i32 %3, 1
-  %i.h = zext nneg i32 %2 to i64                  ; 3 uses
+  %i.h = zext nneg i32 %2 to i64                  ; 5 uses
   %i.i = zext nneg i32 %i.g to i64
   %wide.trip.count37 = zext nneg i32 %3 to i64
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 1
+  %xtraiter = and i64 %i.h, 1
   %i.j = icmp eq i32 %2, 1
-  %unroll_iter = and i64 %wide.trip.count, 2147483646
+  %unroll_iter = and i64 %i.h, 2147483646
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod92 = trunc i32 %2 to i1
   br label %iter.check
@@ -364,7 +362,7 @@ iter.check.new:                                   ; preds = %iter.check, %iter.c
   %i.ad = getelementptr inbounds nuw [2 x i8], ptr %i.d, i64 %i.aa
   store i16 %i.ac, ptr %i.ad, align 2, !tbaa !172
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
-  %niter.next.1 = add i64 %niter, 2               ; 2 uses
+  %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %._crit_edge.unr-lcssa, label %iter.check.new, !llvm.loop !281
 }
@@ -383,13 +381,12 @@ bb.a:
 
 .preheader.preheader:                             ; preds = %bb.a
   %i.g = shl nuw nsw i32 %3, 1
-  %i.h = zext nneg i32 %2 to i64                  ; 3 uses
+  %i.h = zext nneg i32 %2 to i64                  ; 5 uses
   %i.i = zext nneg i32 %i.g to i64
   %wide.trip.count37 = zext nneg i32 %3 to i64
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 1
+  %xtraiter = and i64 %i.h, 1
   %i.j = icmp eq i32 %2, 1
-  %unroll_iter = and i64 %wide.trip.count, 2147483646
+  %unroll_iter = and i64 %i.h, 2147483646
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod92 = trunc i32 %2 to i1
   br label %iter.check
@@ -453,7 +450,7 @@ iter.check.new:                                   ; preds = %iter.check, %iter.c
   %i.ad = getelementptr inbounds nuw [2 x i8], ptr %i.d, i64 %i.aa
   store i16 %i.ac, ptr %i.ad, align 2, !tbaa !172
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
-  %niter.next.1 = add i64 %niter, 2               ; 2 uses
+  %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %._crit_edge.unr-lcssa, label %iter.check.new, !llvm.loop !283
 }
@@ -472,13 +469,12 @@ bb.a:
 
 .preheader.preheader:                             ; preds = %bb.a
   %i.g = shl nuw nsw i32 %3, 1
-  %i.h = zext nneg i32 %2 to i64                  ; 3 uses
+  %i.h = zext nneg i32 %2 to i64                  ; 5 uses
   %i.i = zext nneg i32 %i.g to i64
   %wide.trip.count37 = zext nneg i32 %3 to i64
-  %wide.trip.count = zext nneg i32 %2 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 1
+  %xtraiter = and i64 %i.h, 1
   %i.j = icmp eq i32 %2, 1
-  %unroll_iter = and i64 %wide.trip.count, 2147483646
+  %unroll_iter = and i64 %i.h, 2147483646
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   %lcmp.mod85 = trunc i32 %2 to i1
   br label %.preheader

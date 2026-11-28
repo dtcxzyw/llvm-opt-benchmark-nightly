@@ -205,10 +205,8 @@ bb.a:
   %i.b = load ptr, ptr %i.a, align 8              ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.d = load i16, ptr %i.c, align 8              ; 2 uses
-  switch i16 %i.d, label %_ZN2v88internal8compiler19SkipValueIdentitiesEPNS1_4NodeE.exit.i.i.i [
-    i16 541, label %_ZN2v88internal8compiler13CodeAssembler16TryToSmiConstantENS0_5TNodeINS0_9IntegralTEEEPNS0_6TaggedINS0_3SmiEEE.exit
-    i16 59, label %.lr.ph.i.i.i.i
-  ]
+  %cond = icmp eq i16 %i.d, 59
+  br i1 %cond, label %.lr.ph.i.i.i.i, label %_ZN2v88internal8compiler19SkipValueIdentitiesEPNS1_4NodeE.exit.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %bb.a, %_ZN2v88internal8compiler14NodeProperties15IsValueIdentityEPNS1_4NodeEPS4_.exit.i.i.i.i
   %i.e = phi ptr [ %i.t, %_ZN2v88internal8compiler14NodeProperties15IsValueIdentityEPNS1_4NodeEPS4_.exit.i.i.i.i ], [ %i.b, %bb.a ]
@@ -281,8 +279,8 @@ bb.h:                                             ; preds = %_ZNK2v88internal8co
   store i64 %.sroa.3.0.ph.i, ptr %2, align 8
   br label %_ZN2v88internal8compiler13CodeAssembler16TryToSmiConstantENS0_5TNodeINS0_9IntegralTEEEPNS0_6TaggedINS0_3SmiEEE.exit
 
-_ZN2v88internal8compiler13CodeAssembler16TryToSmiConstantENS0_5TNodeINS0_9IntegralTEEEPNS0_6TaggedINS0_3SmiEEE.exit: ; preds = %bb.a, %_ZN2v88internal8compiler19SkipValueIdentitiesEPNS1_4NodeE.exit.i.i.i, %bb.h
-  %3 = phi i1 [ true, %bb.h ], [ false, %_ZN2v88internal8compiler19SkipValueIdentitiesEPNS1_4NodeE.exit.i.i.i ], [ false, %bb.a ]
+_ZN2v88internal8compiler13CodeAssembler16TryToSmiConstantENS0_5TNodeINS0_9IntegralTEEEPNS0_6TaggedINS0_3SmiEEE.exit: ; preds = %_ZN2v88internal8compiler19SkipValueIdentitiesEPNS1_4NodeE.exit.i.i.i, %bb.h
+  %3 = phi i1 [ true, %bb.h ], [ false, %_ZN2v88internal8compiler19SkipValueIdentitiesEPNS1_4NodeE.exit.i.i.i ]
   ret i1 %3
 }
 

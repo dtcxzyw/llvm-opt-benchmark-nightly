@@ -205,7 +205,7 @@ bb.by:                                            ; preds = %.epil.preheader522
   %i.rn = load ptr, ptr %i.oz, align 8, !tbaa !366
   %i.ro = add nsw i32 %i.cf, -1
   %i.rp = sext i32 %i.rm to i64
-  %i.rq = zext nneg i32 %i.ro to i64              ; 3 uses
+  %i.rq = zext nneg i32 %i.ro to i64              ; 2 uses
   %wide.trip.count.2 = zext nneg i32 %i.cf to i64 ; 2 uses
   %invariant.gep491 = getelementptr [40 x i8], ptr %i.rn, i64 %i.rp ; 3 uses
   %xtraiter530 = and i64 %wide.trip.count.2, 1
@@ -263,14 +263,13 @@ bb.cd:                                            ; preds = %bb.cc, %bb.cb
   br i1 %lcmp.mod531.not, label %._crit_edge388.2, label %.epil.preheader529
 
 .epil.preheader529:                               ; preds = %._crit_edge388.2.loopexit.unr-lcssa, %.lr.ph387.2
-  %indvars.iv416.2.epil.init = phi i64 [ 0, %.lr.ph387.2 ], [ %indvars.iv.next417.2.1, %._crit_edge388.2.loopexit.unr-lcssa ] ; 2 uses
+  %indvars.iv416.2.epil.init = phi i64 [ 0, %.lr.ph387.2 ], [ %indvars.iv.next417.2.1, %._crit_edge388.2.loopexit.unr-lcssa ]
   %.2384.2.epil.init = phi float [ %i.rl, %.lr.ph387.2 ], [ %i.sh, %._crit_edge388.2.loopexit.unr-lcssa ]
   %lcmp.mod532 = trunc i32 %i.cf to i1
   call void @llvm.assume(i1 %lcmp.mod532)
   %gep492.epil = getelementptr [40 x i8], ptr %invariant.gep491, i64 %indvars.iv416.2.epil.init
   %i.si = getelementptr inbounds nuw i8, ptr %gep492.epil, i64 16
   store float %.2384.2.epil.init, ptr %i.si, align 4, !tbaa !382
-  %9 = icmp samesign ult i64 %indvars.iv416.2.epil.init, %i.rq ; 0 uses
   br label %._crit_edge388.2
 
 ._crit_edge388.2:                                 ; preds = %.epil.preheader529, %._crit_edge388.2.loopexit.unr-lcssa, %.loopexit

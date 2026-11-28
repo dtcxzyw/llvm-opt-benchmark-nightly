@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %_ZNSt7__cxx1112basi
   br label %bb.bj
 
 bb.k:                                             ; preds = %.lr.ph, %bb.bg
-  %.sroa.0197.0315 = phi ptr [ %i.au, %.lr.ph ], [ %i.lr, %bb.bg ] ; 8 uses
+  %.sroa.0197.0315 = phi ptr [ %i.au, %.lr.ph ], [ %i.lr, %bb.bg ] ; 7 uses
   %i.ck = load ptr, ptr %.sroa.0197.0315, align 8, !tbaa !16
   %i.cl = load i8, ptr %i.ck, align 1, !tbaa !19
   %i.cm = icmp eq i8 %i.cl, 46
@@ -212,6 +212,7 @@ bb.l:                                             ; preds = %bb.k
   %i.cn = getelementptr inbounds nuw i8, ptr %.sroa.0197.0315, i64 32
   %i.co = load i8, ptr %i.cn, align 8, !tbaa !93, !range !94, !noundef !95
   %i.cp = trunc nuw i8 %i.co to i1
+  %14 = getelementptr inbounds nuw i8, ptr %.sroa.0197.0315, i64 8 ; 3 uses
   br i1 %i.cp, label %bb.m, label %_ZSt7replaceIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEcEvT_SA_RKT0_SD_.exit
 
 bb.m:                                             ; preds = %bb.l
@@ -220,7 +221,6 @@ bb.m:                                             ; preds = %bb.l
   %i.cq = load ptr, ptr %3, align 8, !tbaa !16, !noalias !96
   %i.cr = load i64, ptr %i.x, align 8, !tbaa !17, !noalias !96 ; 3 uses
   %i.cs = load ptr, ptr %.sroa.0197.0315, align 8, !tbaa !16, !noalias !96
-  %14 = getelementptr inbounds nuw i8, ptr %.sroa.0197.0315, i64 8
   %i.ct = load i64, ptr %14, align 8, !tbaa !17, !noalias !96 ; 3 uses
   store ptr %i.bk, ptr %8, align 8, !tbaa !18, !alias.scope !97
   store i64 0, ptr %i.bl, align 8, !tbaa !17, !alias.scope !97
@@ -383,8 +383,7 @@ _ZSt7replaceIN9__gnu_cxx17__normal_iteratorIPcNSt7__cxx1112basic_stringIcSt11cha
   %i.ej = load ptr, ptr %4, align 8, !tbaa !16, !noalias !99
   %i.ek = load i64, ptr %i.ap, align 8, !tbaa !17, !noalias !99 ; 3 uses
   %i.el = load ptr, ptr %.sroa.0197.0315, align 8, !tbaa !16, !noalias !99
-  %15 = getelementptr inbounds nuw i8, ptr %.sroa.0197.0315, i64 8 ; 2 uses
-  %i.em = load i64, ptr %15, align 8, !tbaa !17, !noalias !99 ; 3 uses
+  %i.em = load i64, ptr %14, align 8, !tbaa !17, !noalias !99 ; 3 uses
   store ptr %i.ax, ptr %9, align 8, !tbaa !18, !alias.scope !100
   store i64 0, ptr %i.ay, align 8, !tbaa !17, !alias.scope !100
   store i8 0, ptr %i.ax, align 8, !tbaa !19, !alias.scope !100
@@ -525,7 +524,7 @@ bb.x:                                             ; preds = %_ZNKSt7__cxx1112bas
   store i64 0, ptr %i.fz, align 8, !tbaa !17
   store i8 0, ptr %i.fr, align 8, !tbaa !19
   call void @llvm.experimental.noalias.scope.decl(metadata !104)
-  %i.ga = load i64, ptr %15, align 8, !tbaa !17, !noalias !104 ; 2 uses
+  %i.ga = load i64, ptr %14, align 8, !tbaa !17, !noalias !104 ; 2 uses
   %i.gb = load i64, ptr %i.bd, align 8, !tbaa !17, !noalias !104
   %i.gc = sub i64 4611686018427387903, %i.gb
   %i.gd = icmp ult i64 %i.gc, %i.ga

@@ -204,26 +204,22 @@ session_call_on_frame_send.exit.thread:           ; preds = %bb.j, %session_deta
   %i.au = load i8, ptr %i.at, align 1, !tbaa !83
   %i.av = and i8 %i.au, 1
   %.not146 = icmp eq i8 %i.av, 0
-  br i1 %.not146, label %.critedge149, label %bb.k
+  br i1 %.not146, label %2, label %bb.k
 
 bb.k:                                             ; preds = %session_call_on_frame_send.exit.thread
-  %1 = getelementptr inbounds nuw i8, ptr %i.g, i64 117
   tail call void @nghttp2_stream_shutdown(ptr noundef nonnull %i.g, i8 noundef zeroext 2) #15
+  %1 = getelementptr inbounds nuw i8, ptr %i.g, i64 117
   %i.aw = load i8, ptr %1, align 1, !tbaa !105
   %i.ax = and i8 %i.aw, 3
   %i.ay = icmp eq i8 %i.ax, 3
-  br i1 %i.ay, label %nghttp2_session_close_stream_if_shut_rdwr.exit, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread
+  br i1 %i.ay, label %nghttp2_session_close_stream_if_shut_rdwr.exit, label %2
 
 nghttp2_session_close_stream_if_shut_rdwr.exit:   ; preds = %bb.k
   %i.az = getelementptr inbounds nuw i8, ptr %i.g, i64 80
   %i.ba = load i32, ptr %i.az, align 8, !tbaa !104
-  %i.bb = tail call i32 @nghttp2_session_close_stream(ptr noundef nonnull %0, i32 noundef %i.ba, i32 noundef 0)
-  %.fr = freeze i32 %i.bb                         ; 2 uses
-  %i.bc = icmp sgt i32 %.fr, -901
-  br i1 %i.bc, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread, label %.critedge149
-
-nghttp2_session_close_stream_if_shut_rdwr.exit.thread: ; preds = %nghttp2_session_close_stream_if_shut_rdwr.exit168.thread, %bb.ac, %nghttp2_session_close_stream_if_shut_rdwr.exit166.thread, %bb.w, %bb.af, %._crit_edge, %bb.k, %nghttp2_session_close_stream_if_shut_rdwr.exit
-  br label %.critedge149
+  %i.bb = tail call i32 @nghttp2_session_close_stream(ptr noundef nonnull %0, i32 noundef %i.ba, i32 noundef 0) ; 2 uses
+  %i.bc = icmp sgt i32 %i.bb, -901
+  br i1 %i.bc, label %2, label %.critedge149
 
 .critedge:                                        ; preds = %nghttp2_session_get_stream.exit.thread, %bb.e
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 2208
@@ -326,13 +322,13 @@ nghttp2_session_close_stream_if_shut_rdwr.exit166.thread: ; preds = %bb.v, %nght
   %i.cm = getelementptr inbounds nuw i8, ptr %i.b, i64 96 ; 2 uses
   %i.cn = tail call i32 @nghttp2_data_provider_wrap_contains_read_callback(ptr noundef nonnull %i.cm) #15
   %.not138 = icmp eq i32 %i.cn, 0
-  br i1 %.not138, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread, label %bb.w
+  br i1 %.not138, label %2, label %bb.w
 
 bb.w:                                             ; preds = %nghttp2_session_close_stream_if_shut_rdwr.exit166.thread
   %i.co = load i32, ptr %i.bq, align 8, !tbaa !83
   %i.cp = tail call i32 @nghttp2_submit_data_shared(ptr noundef nonnull %0, i8 noundef zeroext 1, i32 noundef %i.co, ptr noundef nonnull %i.cm) #15 ; 2 uses
   %i.cq = icmp sgt i32 %i.cp, -901
-  br i1 %i.cq, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread, label %.critedge149
+  br i1 %i.cq, label %2, label %.critedge149
 
 bb.x:                                             ; preds = %nghttp2_session_get_stream.exit164
   %i.cr = and i8 %i.bv, -4
@@ -376,13 +372,13 @@ nghttp2_session_close_stream_if_shut_rdwr.exit168.thread: ; preds = %bb.ab, %ngh
   %i.dg = getelementptr inbounds nuw i8, ptr %i.b, i64 96 ; 2 uses
   %i.dh = tail call i32 @nghttp2_data_provider_wrap_contains_read_callback(ptr noundef nonnull %i.dg) #15
   %.not134 = icmp eq i32 %i.dh, 0
-  br i1 %.not134, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread, label %bb.ac
+  br i1 %.not134, label %2, label %bb.ac
 
 bb.ac:                                            ; preds = %nghttp2_session_close_stream_if_shut_rdwr.exit168.thread
   %i.di = load i32, ptr %i.bq, align 8, !tbaa !83
   %i.dj = tail call i32 @nghttp2_submit_data_shared(ptr noundef nonnull %0, i8 noundef zeroext 1, i32 noundef %i.di, ptr noundef nonnull %i.dg) #15 ; 2 uses
   %i.dk = icmp sgt i32 %i.dj, -901
-  br i1 %i.dk, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread, label %.critedge149
+  br i1 %i.dk, label %2, label %.critedge149
 
 bb.ad:                                            ; preds = %nghttp2_session_get_stream.exit164
   tail call void @__assert_fail(ptr noundef nonnull @.str.66, ptr noundef nonnull @.str.1, i32 noundef 2642, ptr noundef nonnull @__PRETTY_FUNCTION__.session_after_frame_sent1) #16
@@ -403,7 +399,7 @@ bb.af:                                            ; preds = %bb.p
   %i.ds = load i8, ptr %i.dr, align 4, !tbaa !117 ; 2 uses
   %i.dt = and i8 %i.ds, 2
   %i.du = icmp eq i8 %i.dt, 0
-  br i1 %i.du, label %._crit_edge, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread
+  br i1 %i.du, label %._crit_edge, label %2
 
 ._crit_edge:                                      ; preds = %bb.af
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 2740
@@ -418,7 +414,10 @@ bb.af:                                            ; preds = %bb.p
   %i.eb = load i32, ptr %i.ea, align 8, !tbaa !83
   %i.ec = tail call fastcc i32 @session_close_stream_on_goaway(ptr noundef nonnull %0, i32 noundef %i.eb, i32 noundef 1) ; 2 uses
   %i.ed = icmp sgt i32 %i.ec, -901
-  br i1 %i.ed, label %nghttp2_session_close_stream_if_shut_rdwr.exit.thread, label %.critedge149
+  br i1 %i.ed, label %2, label %.critedge149
+
+2:                                                ; preds = %session_call_on_frame_send.exit.thread, %nghttp2_session_close_stream_if_shut_rdwr.exit, %bb.k, %nghttp2_session_close_stream_if_shut_rdwr.exit168.thread, %bb.ac, %nghttp2_session_close_stream_if_shut_rdwr.exit166.thread, %bb.w, %._crit_edge, %bb.af
+  br label %.critedge149
 
 bb.ag:                                            ; preds = %bb.p
   %i.ee = getelementptr inbounds nuw i8, ptr %i.b, i64 8
@@ -506,8 +505,8 @@ bb.ar:                                            ; preds = %bb.aq, %bb.ap
   %..1 = select i1 %i.fo, i32 0, i32 %.1
   br label %.critedge149
 
-.critedge149:                                     ; preds = %nghttp2_session_close_stream_if_shut_rdwr.exit.thread, %nghttp2_session_close_stream_if_shut_rdwr.exit, %bb.o, %bb.j, %bb.l, %bb.an, %bb.am, %bb.al, %bb.s, %bb.r, %bb.q, %.critedge, %session_call_on_frame_send.exit.thread, %bb.p, %bb.ar, %nghttp2_session_get_stream.exit172, %bb.ak, %._crit_edge, %bb.ae, %nghttp2_session_close_stream_if_shut_rdwr.exit166, %bb.w, %nghttp2_session_close_stream_if_shut_rdwr.exit168, %bb.ac, %bb.m
-  %.4 = phi i32 [ 0, %bb.al ], [ -902, %bb.o ], [ 0, %bb.m ], [ %i.cp, %bb.w ], [ -902, %bb.j ], [ %i.dj, %bb.ac ], [ %., %bb.ae ], [ 0, %nghttp2_session_close_stream_if_shut_rdwr.exit.thread ], [ %i.de, %nghttp2_session_close_stream_if_shut_rdwr.exit168 ], [ %..0112, %bb.ak ], [ %i.ec, %._crit_edge ], [ 0, %bb.s ], [ %..1, %bb.ar ], [ 0, %nghttp2_session_get_stream.exit172 ], [ 0, %session_call_on_frame_send.exit.thread ], [ %.fr, %nghttp2_session_close_stream_if_shut_rdwr.exit ], [ 0, %bb.p ], [ 0, %bb.an ], [ 0, %bb.am ], [ %spec.select191, %bb.l ], [ %i.ck, %nghttp2_session_close_stream_if_shut_rdwr.exit166 ], [ 0, %.critedge ], [ 0, %bb.q ], [ 0, %bb.r ]
+.critedge149:                                     ; preds = %bb.o, %bb.j, %bb.l, %bb.an, %bb.am, %bb.al, %bb.s, %bb.r, %bb.q, %.critedge, %bb.p, %bb.ar, %nghttp2_session_get_stream.exit172, %bb.ak, %2, %._crit_edge, %bb.ae, %nghttp2_session_close_stream_if_shut_rdwr.exit166, %bb.w, %nghttp2_session_close_stream_if_shut_rdwr.exit168, %bb.ac, %bb.m, %nghttp2_session_close_stream_if_shut_rdwr.exit
+  %.4 = phi i32 [ 0, %2 ], [ %i.bb, %nghttp2_session_close_stream_if_shut_rdwr.exit ], [ 0, %bb.m ], [ %i.cp, %bb.w ], [ -902, %bb.j ], [ %i.dj, %bb.ac ], [ %., %bb.ae ], [ 0, %bb.r ], [ %i.de, %nghttp2_session_close_stream_if_shut_rdwr.exit168 ], [ %..0112, %bb.ak ], [ %i.ec, %._crit_edge ], [ 0, %bb.s ], [ %..1, %bb.ar ], [ 0, %nghttp2_session_get_stream.exit172 ], [ 0, %bb.al ], [ -902, %bb.o ], [ 0, %bb.p ], [ 0, %bb.an ], [ 0, %bb.am ], [ %spec.select191, %bb.l ], [ %i.ck, %nghttp2_session_close_stream_if_shut_rdwr.exit166 ], [ 0, %.critedge ], [ 0, %bb.q ]
   ret i32 %.4
 }
 

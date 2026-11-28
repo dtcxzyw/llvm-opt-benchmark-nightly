@@ -71,23 +71,21 @@ declare ptr @lv_obj_add_event_cb(ptr noundef, ptr noundef, i32 noundef, ptr noun
 ; Function Attrs: nounwind uwtable
 define internal void @ta_event_cb(ptr noundef %0) #0 {
 bb.a:
-  %i.a = tail call i32 @lv_event_get_code(ptr noundef %0) #2
+  %i.a = tail call i32 @lv_event_get_code(ptr noundef %0) #2 ; 2 uses
   %i.b = tail call ptr @lv_event_get_target_obj(ptr noundef %0) #2
-  switch i32 %i.a, label %bb.c [
-    i32 19, label %1
-    i32 10, label %1
-  ]
+  %1 = icmp eq i32 %i.a, 10
+  %2 = icmp eq i32 %i.a, 19
+  %or.cond = or i1 %1, %2
+  %3 = load ptr, ptr @kb, align 8                 ; 2 uses
+  %4 = icmp ne ptr %3, null
+  %or.cond3 = select i1 %or.cond, i1 %4, i1 false
+  br i1 %or.cond3, label %bb.b, label %bb.c
 
-1:                                                ; preds = %bb.a, %bb.a
-  %2 = load ptr, ptr @kb, align 8, !tbaa !10      ; 2 uses
-  %.not = icmp eq ptr %2, null
-  br i1 %.not, label %bb.c, label %bb.b
-
-bb.b:                                             ; preds = %1
-  tail call void @lv_keyboard_set_textarea(ptr noundef nonnull %2, ptr noundef %i.b) #2
+bb.b:                                             ; preds = %bb.a
+  tail call void @lv_keyboard_set_textarea(ptr noundef nonnull %3, ptr noundef %i.b) #2
   br label %bb.c
 
-bb.c:                                             ; preds = %bb.a, %1, %bb.b
+bb.c:                                             ; preds = %bb.a, %bb.b
   ret void
 }
 

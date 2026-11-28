@@ -19,7 +19,7 @@ $_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEE4growERNS1_6b
 ; Function Attrs: mustprogress uwtable
 define hidden i32 @fmt_vformat(ptr noundef %0, i64 noundef %1, ptr noundef %2, ptr nofree noundef readonly captures(none) %3, i64 noundef %4) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %5 = alloca %"class.fmt::v12::detail::iterator_buffer", align 8 ; 11 uses
+  %5 = alloca %"class.fmt::v12::detail::iterator_buffer", align 8 ; 10 uses
   %6 = alloca [16 x %"class.fmt::v12::basic_format_arg"], align 16 ; 29 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
   %i.a = getelementptr inbounds nuw i8, ptr %6, i64 16
@@ -180,7 +180,6 @@ bb.l:                                             ; preds = %.loopexit
 _ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit13.i: ; preds = %.loopexit
   %i.bi = landingpad { ptr, i32 }
           catch ptr null
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #5
   %i.bj = extractvalue { ptr, i32 } %i.bi, 0
   %i.bk = call ptr @__cxa_begin_catch(ptr %i.bj) #5 ; 0 uses
   call void @__cxa_end_catch()

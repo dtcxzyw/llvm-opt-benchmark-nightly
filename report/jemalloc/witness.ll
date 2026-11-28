@@ -114,11 +114,11 @@ bb.a:
   br i1 %.not22, label %witness_print_witness.exit21, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %witness_print_witness.exit
-  %.025 = phi i32 [ %.1, %witness_print_witness.exit ], [ 0, %bb.a ] ; 3 uses
+  %.025 = phi i32 [ %1, %witness_print_witness.exit ], [ 0, %bb.a ] ; 4 uses
   %.01524 = phi ptr [ %.01623, %witness_print_witness.exit ], [ null, %bb.a ] ; 3 uses
   %.01623 = phi ptr [ %i.j, %witness_print_witness.exit ], [ %i.a, %bb.a ] ; 5 uses
   %.not19.a = icmp eq ptr %.01524, null
-  br i1 %.not19.a, label %1, label %bb.b
+  br i1 %.not19.a, label %witness_print_witness.exit, label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph
   %i.b = getelementptr inbounds nuw i8, ptr %.01623, i64 8
@@ -126,7 +126,7 @@ bb.b:                                             ; preds = %.lr.ph
   %i.d = getelementptr inbounds nuw i8, ptr %.01524, i64 8
   %i.e = load i32, ptr %i.d, align 8, !tbaa !18   ; 3 uses
   %i.f = icmp ugt i32 %i.c, %i.e
-  br i1 %i.f, label %bb.c, label %1
+  br i1 %i.f, label %bb.c, label %witness_print_witness.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.g = icmp eq i32 %.025, 1
@@ -141,12 +141,9 @@ bb.e:                                             ; preds = %bb.c
   tail call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.3, ptr noundef %i.h, i32 noundef %i.e, i32 noundef %.025) #6
   br label %witness_print_witness.exit
 
-1:                                                ; preds = %bb.b, %.lr.ph
-  %2 = add i32 %.025, 1
-  br label %witness_print_witness.exit
-
-witness_print_witness.exit:                       ; preds = %bb.e, %bb.d, %1
-  %.1 = phi i32 [ %2, %1 ], [ 1, %bb.d ], [ 1, %bb.e ] ; 3 uses
+witness_print_witness.exit:                       ; preds = %bb.e, %bb.d, %.lr.ph, %bb.b
+  %.1 = phi i32 [ %.025, %.lr.ph ], [ %.025, %bb.b ], [ 0, %bb.d ], [ 0, %bb.e ] ; 2 uses
+  %1 = add i32 %.1, 1                             ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.01623, i64 32
   %i.j = load ptr, ptr %i.i, align 8, !tbaa !23   ; 3 uses
   %i.k = load ptr, ptr %0, align 8, !tbaa !22
@@ -156,7 +153,7 @@ witness_print_witness.exit:                       ; preds = %bb.e, %bb.d, %1
   br i1 %.not, label %select.unfold._crit_edge, label %.lr.ph
 
 select.unfold._crit_edge:                         ; preds = %witness_print_witness.exit
-  %i.l = icmp eq i32 %.1, 1
+  %i.l = icmp eq i32 %.1, 0
   %i.m = load ptr, ptr %.01623, align 8, !tbaa !17 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.01623, i64 8
   %i.o = load i32, ptr %i.n, align 8, !tbaa !18   ; 2 uses
@@ -167,7 +164,7 @@ bb.f:                                             ; preds = %select.unfold._crit
   br label %witness_print_witness.exit21
 
 bb.g:                                             ; preds = %select.unfold._crit_edge
-  tail call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.3, ptr noundef %i.m, i32 noundef %i.o, i32 noundef %.1) #6
+  tail call void (ptr, ...) @je_malloc_printf(ptr noundef nonnull @.str.3, ptr noundef %i.m, i32 noundef %i.o, i32 noundef %1) #6
   br label %witness_print_witness.exit21
 
 witness_print_witness.exit21:                     ; preds = %bb.a, %bb.g, %bb.f

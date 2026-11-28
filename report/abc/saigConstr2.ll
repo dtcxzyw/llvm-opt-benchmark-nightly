@@ -205,7 +205,7 @@ Abc_UtilStrsav.exit183:                           ; preds = %Abc_UtilStrsav.exit
   %i.ad = getelementptr i8, ptr %i.ac, i64 16
   store ptr %.val164, ptr %i.ad, align 8, !tbaa !49
   %i.ae = getelementptr i8, ptr %0, i64 136       ; 6 uses
-  %i.af = getelementptr i8, ptr %0, i64 104       ; 7 uses
+  %i.af = getelementptr i8, ptr %0, i64 104       ; 6 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 7 uses
   %.val176196 = load i32, ptr %i.ae, align 8, !tbaa !13 ; 2 uses
   %.val154197 = load i32, ptr %i.af, align 8, !tbaa !28 ; 2 uses
@@ -608,8 +608,6 @@ bb.t:                                             ; preds = %Aig_ObjChild1Frames
   br i1 %i.kw, label %.lr.ph205.2, label %.critedge4.preheader.2, !llvm.loop !219
 
 .critedge4.preheader.2:                           ; preds = %bb.t, %.critedge2.1
-  %.val.2 = load i32, ptr %i.af, align 8, !tbaa !28
-  %2 = icmp sgt i32 %.val.2, 0                    ; 0 uses
   %i.kx = getelementptr i8, ptr %1, i64 4         ; 2 uses
   %.val180214 = load i32, ptr %i.kx, align 4, !tbaa !51 ; 2 uses
   %i.ky = icmp sgt i32 %.val180214, 0

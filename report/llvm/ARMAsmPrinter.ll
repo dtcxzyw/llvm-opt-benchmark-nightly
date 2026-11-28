@@ -205,15 +205,13 @@ bb.k:                                             ; preds = %_ZN4llvm13MCInstBui
 _ZN4llvm13MCInstBuilderD2Ev.exit98:               ; preds = %_ZN4llvm13MCInstBuilder6addRegENS_10MCRegisterE.exit97, %bb.k
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #17
   %i.db = trunc i64 %2 to i32
-  %i.dc = and i32 %i.db, 65280                    ; 8 uses
+  %i.dc = and i32 %i.db, 65280                    ; 6 uses
   %i.dd = icmp eq i32 %i.dc, 0
   br i1 %i.dd, label %_ZN4llvm13MCInstBuilder6addRegENS_10MCRegisterE.exit93.1, label %_ZN4llvm6ARM_AM17getSOImmValRotateEj.exit.i.1
 
 _ZN4llvm6ARM_AM17getSOImmValRotateEj.exit.i.1:    ; preds = %_ZN4llvm13MCInstBuilderD2Ev.exit98
   %i.de = call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %i.dc, i1 true)
-  %i.df = and i32 %i.de, 30                       ; 4 uses
-  %12 = call noundef i32 @llvm.fshr.i32(i32 %i.dc, i32 %i.dc, i32 %i.df)
-  %13 = icmp ult i32 %12, 256                     ; 0 uses
+  %i.df = and i32 %i.de, 30                       ; 3 uses
   %i.dg = call i32 @llvm.fshl.i32(i32 -256, i32 -256, i32 %i.df)
   %i.dh = and i32 %i.dg, %i.dc
   %.not.i.1 = icmp eq i32 %i.dh, 0
@@ -282,15 +280,13 @@ bb.o:                                             ; preds = %_ZN4llvm13MCInstBui
 _ZN4llvm13MCInstBuilderD2Ev.exit98.1:             ; preds = %bb.o, %_ZN4llvm13MCInstBuilder6addRegENS_10MCRegisterE.exit97.1
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #17
   %i.dw = trunc i64 %2 to i32
-  %i.dx = and i32 %i.dw, 16711680                 ; 8 uses
+  %i.dx = and i32 %i.dw, 16711680                 ; 6 uses
   %i.dy = icmp eq i32 %i.dx, 0
   br i1 %i.dy, label %_ZN4llvm13MCInstBuilder6addRegENS_10MCRegisterE.exit93.2, label %_ZN4llvm6ARM_AM17getSOImmValRotateEj.exit.i.2
 
 _ZN4llvm6ARM_AM17getSOImmValRotateEj.exit.i.2:    ; preds = %_ZN4llvm13MCInstBuilderD2Ev.exit98.1
   %i.dz = call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %i.dx, i1 true)
-  %i.ea = and i32 %i.dz, 30                       ; 4 uses
-  %14 = call noundef i32 @llvm.fshr.i32(i32 %i.dx, i32 %i.dx, i32 %i.ea)
-  %15 = icmp ult i32 %14, 256                     ; 0 uses
+  %i.ea = and i32 %i.dz, 30                       ; 3 uses
   %i.eb = call i32 @llvm.fshl.i32(i32 -256, i32 -256, i32 %i.ea)
   %i.ec = and i32 %i.eb, %i.dx
   %.not.i.2 = icmp eq i32 %i.ec, 0

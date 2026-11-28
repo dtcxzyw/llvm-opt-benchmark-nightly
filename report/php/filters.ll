@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.lr.ph, %php_dechun
   %i.i = add i64 %i.h, %.028                      ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !21   ; 18 uses
-  %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.h ; 12 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 %i.h ; 11 uses
   %.not190.i = icmp eq i64 %i.h, 0
   br i1 %.not190.i, label %php_dechunk.exit, label %.lr.ph185.i
 
@@ -426,14 +426,13 @@ bb.r:                                             ; preds = %thread-pre-split136
   br i1 %i.bn, label %bb.s, label %.backedge.jt9.i
 
 bb.s:                                             ; preds = %bb.r
-  %i.bo = getelementptr inbounds nuw i8, ptr %.5.i, i64 1 ; 3 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %.5.i, i64 1 ; 2 uses
   %i.bp = load i64, ptr %i.b, align 8, !tbaa !72  ; 2 uses
   %i.bq = icmp eq i64 %i.bp, 0
   br i1 %i.bq, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
   store i32 8, ptr %i.d, align 8, !tbaa !71
-  %6 = icmp ult ptr %i.bo, %i.l                   ; 0 uses
   br label %php_dechunk.exit
 
 .backedge.jt0.i:                                  ; preds = %bb.ag

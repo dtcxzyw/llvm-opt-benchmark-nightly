@@ -76,7 +76,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  tail call void @_RNvNtCsj6eKBz9Db1c_4core9panicking9panic_fmt(ptr noundef nonnull @6, ptr noundef nonnull inttoptr (i64 221 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @8) #13
+  tail call void @_RNvNtCsj6eKBz9Db1c_4core9panicking9panic_fmt(ptr noundef nonnull @6, ptr noundef nonnull inttoptr (i64 221 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @8) #12
   unreachable
 
 bb.d:                                             ; preds = %bb.a, %bb.b
@@ -356,7 +356,7 @@ bb.a:
   %.sroa.0.0.i = select i1 %i.b, ptr %i.c, ptr @_RNvNvCs2NtN8whqY98_3log6logger3NOP
   %i.e = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 32
   %i.f = load ptr, ptr %i.e, align 8, !invariant.load !4, !nonnull !4
-  tail call void %i.f(ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %1) #14
+  tail call void %i.f(ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(96) %1) #13
   ret void
 }
 
@@ -371,7 +371,7 @@ bb.a:
   %.sroa.0.0.i = select i1 %i.b, ptr %i.c, ptr @_RNvNvCs2NtN8whqY98_3log6logger3NOP
   %i.e = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 40
   %i.f = load ptr, ptr %i.e, align 8, !invariant.load !4, !nonnull !4
-  tail call void %i.f(ptr noundef nonnull %.sroa.0.0.i) #14
+  tail call void %i.f(ptr noundef nonnull %.sroa.0.0.i) #13
   ret void
 }
 
@@ -386,7 +386,7 @@ bb.a:
   %.sroa.0.0.i = select i1 %i.b, ptr %i.c, ptr @_RNvNvCs2NtN8whqY98_3log6logger3NOP
   %i.e = getelementptr inbounds nuw i8, ptr %.sroa.3.0.i, i64 24
   %i.f = load ptr, ptr %i.e, align 8, !invariant.load !4, !nonnull !4
-  %i.g = tail call noundef zeroext i1 %i.f(ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %1) #14
+  %i.g = tail call noundef zeroext i1 %i.f(ptr noundef nonnull %.sroa.0.0.i, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %1) #13
   ret i1 %i.g
 }
 
@@ -694,20 +694,19 @@ bb.a:
   ret i1 %i.f
 }
 
-; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, target_mem: none) uwtable
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
 define noundef range(i8 -1, 2) i8 @_RNvXsc_Cs2NtN8whqY98_3logNtB5_14MaybeStaticStrNtNtCsj6eKBz9Db1c_4core3cmp10PartialOrd11partial_cmp(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #5 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.val = load ptr, ptr %i.a, align 8, !nonnull !4, !noundef !4
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.val1 = load i64, ptr %i.b, align 8, !noundef !4 ; 2 uses
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !47)
   %.sroa.01.0.in.i = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.01.0.i = load ptr, ptr %.sroa.01.0.in.i, align 8, !alias.scope !47, !nonnull !4, !noundef !4
+  %.sroa.01.0.i = load ptr, ptr %.sroa.01.0.in.i, align 8, !nonnull !4, !noundef !4
   %.sroa.32.0.in.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.sroa.32.0.i = load i64, ptr %.sroa.32.0.in.i, align 8, !alias.scope !47, !noundef !4 ; 2 uses
+  %.sroa.32.0.i = load i64, ptr %.sroa.32.0.in.i, align 8, !noundef !4 ; 2 uses
   %spec.store.select.i = tail call i64 @llvm.umin.i64(i64 %.val1, i64 %.sroa.32.0.i)
-  %i.c = tail call i32 @memcmp(ptr nonnull readonly %.val, ptr nonnull %.sroa.01.0.i, i64 %spec.store.select.i), !noalias !47 ; 2 uses
+  %i.c = tail call i32 @memcmp(ptr nonnull readonly %.val, ptr nonnull readonly %.sroa.01.0.i, i64 %spec.store.select.i) ; 2 uses
   %i.d = sext i32 %i.c to i64
   %i.e = icmp eq i32 %i.c, 0
   %i.f = sub i64 %.val1, %.sroa.32.0.i
@@ -772,24 +771,20 @@ declare noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter9wri
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #11
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #12
-
 attributes #0 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #2 = { mustprogress norecurse nounwind nonlazybind willreturn uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #3 = { nofree norecurse nosync nounwind nonlazybind memory(argmem: read, inaccessiblemem: readwrite) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #4 = { nofree norecurse nosync nounwind nonlazybind memory(argmem: read, inaccessiblemem: read) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #5 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, target_mem: none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #5 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #6 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #7 = { nonlazybind "target-cpu"="x86-64" }
 attributes #8 = { nounwind }
 attributes #9 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #10 = { mustprogress nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read) }
 attributes #11 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #12 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #13 = { noinline noreturn }
-attributes #14 = { inlinehint }
+attributes #12 = { noinline noreturn }
+attributes #13 = { inlinehint }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -839,7 +834,4 @@ attributes #14 = { inlinehint }
 !42 = !{!35}
 !43 = !{!37}
 !44 = !{i64 0, i64 6}
-!45 = distinct !{!45, i1 true, !"_RNvXsb_Cs2NtN8whqY98_3logNtB5_14MaybeStaticStrNtNtCsj6eKBz9Db1c_4core3cmp3Ord3cmp"}
-!46 = distinct !{!46, !45, !"_RNvXsb_Cs2NtN8whqY98_3logNtB5_14MaybeStaticStrNtNtCsj6eKBz9Db1c_4core3cmp3Ord3cmp: argument 0"}
-!47 = !{!46}
 end_hunk_0

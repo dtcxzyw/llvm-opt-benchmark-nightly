@@ -202,9 +202,9 @@ bb.h:                                             ; preds = %bb.g
   %.not = icmp eq i64 %i.ah, 0
   br i1 %.not, label %float64_gen2.exit, label %f64_is_zon2.exit.thread
 
-f64_is_zon2.exit.thread:                          ; preds = %bb.e, %.critedge.i, %bb.d, %bb.h, %f64_is_zon2.exit, %bb.a
-  %.sroa.014.0.i = phi i64 [ %.sroa.014.2.i, %bb.h ], [ %.sroa.014.2.i, %f64_is_zon2.exit ], [ %0, %bb.a ], [ %.sroa.014.2.i, %bb.d ], [ %.sroa.014.2.i, %.critedge.i ], [ %.sroa.014.2.i, %bb.e ]
-  %.sroa.0.0.i = phi i64 [ %.sroa.0.1.i, %bb.h ], [ %.sroa.0.1.i, %f64_is_zon2.exit ], [ %1, %bb.a ], [ %.sroa.0.1.i, %bb.d ], [ %.sroa.0.1.i, %.critedge.i ], [ %.sroa.0.1.i, %bb.e ]
+f64_is_zon2.exit.thread:                          ; preds = %bb.e, %bb.d, %.critedge.i, %bb.h, %f64_is_zon2.exit, %bb.a
+  %.sroa.014.0.i = phi i64 [ %.sroa.014.2.i, %bb.h ], [ %.sroa.014.2.i, %f64_is_zon2.exit ], [ %0, %bb.a ], [ %.sroa.014.2.i, %.critedge.i ], [ %.sroa.014.2.i, %bb.d ], [ %.sroa.014.2.i, %bb.e ]
+  %.sroa.0.0.i = phi i64 [ %.sroa.0.1.i, %bb.h ], [ %.sroa.0.1.i, %f64_is_zon2.exit ], [ %1, %bb.a ], [ %.sroa.0.1.i, %.critedge.i ], [ %.sroa.0.1.i, %bb.d ], [ %.sroa.0.1.i, %bb.e ]
   %i.ai = tail call fastcc i64 @soft_f64_addsub(i64 noundef %.sroa.014.0.i, i64 noundef %.sroa.0.0.i, ptr noundef nonnull %2, i1 noundef zeroext false)
   br label %float64_gen2.exit
 
@@ -318,9 +318,9 @@ bb.h:                                             ; preds = %bb.g
   %.not = icmp eq i64 %i.ah, 0
   br i1 %.not, label %float64_gen2.exit, label %f64_is_zon2.exit.thread
 
-f64_is_zon2.exit.thread:                          ; preds = %bb.e, %.critedge.i, %bb.d, %bb.h, %f64_is_zon2.exit, %bb.a
-  %.sroa.014.0.i = phi i64 [ %.sroa.014.2.i, %bb.h ], [ %.sroa.014.2.i, %f64_is_zon2.exit ], [ %0, %bb.a ], [ %.sroa.014.2.i, %bb.d ], [ %.sroa.014.2.i, %.critedge.i ], [ %.sroa.014.2.i, %bb.e ]
-  %.sroa.0.0.i = phi i64 [ %.sroa.0.1.i, %bb.h ], [ %.sroa.0.1.i, %f64_is_zon2.exit ], [ %1, %bb.a ], [ %.sroa.0.1.i, %bb.d ], [ %.sroa.0.1.i, %.critedge.i ], [ %.sroa.0.1.i, %bb.e ]
+f64_is_zon2.exit.thread:                          ; preds = %bb.e, %bb.d, %.critedge.i, %bb.h, %f64_is_zon2.exit, %bb.a
+  %.sroa.014.0.i = phi i64 [ %.sroa.014.2.i, %bb.h ], [ %.sroa.014.2.i, %f64_is_zon2.exit ], [ %0, %bb.a ], [ %.sroa.014.2.i, %.critedge.i ], [ %.sroa.014.2.i, %bb.d ], [ %.sroa.014.2.i, %bb.e ]
+  %.sroa.0.0.i = phi i64 [ %.sroa.0.1.i, %bb.h ], [ %.sroa.0.1.i, %f64_is_zon2.exit ], [ %1, %bb.a ], [ %.sroa.0.1.i, %.critedge.i ], [ %.sroa.0.1.i, %bb.d ], [ %.sroa.0.1.i, %bb.e ]
   %i.ai = tail call fastcc i64 @soft_f64_addsub(i64 noundef %.sroa.014.0.i, i64 noundef %.sroa.0.0.i, ptr noundef nonnull %2, i1 noundef zeroext true)
   br label %float64_gen2.exit
 
@@ -723,9 +723,9 @@ bb.k:                                             ; preds = %bb.j
   %.not = icmp eq i64 %i.ad, 0
   br i1 %.not, label %float64_gen2.exit, label %f64_is_zon2.exit.thread
 
-f64_is_zon2.exit.thread:                          ; preds = %bb.h, %.critedge.i, %bb.g, %bb.k, %f64_is_zon2.exit, %bb.a
-  %.sroa.05.0 = phi i64 [ %.sroa.05.2, %bb.k ], [ %.sroa.05.2, %f64_is_zon2.exit ], [ %0, %bb.a ], [ %.sroa.05.2, %bb.g ], [ %.sroa.05.2, %.critedge.i ], [ %.sroa.05.2, %bb.h ]
-  %.sroa.0.0 = phi i64 [ %.sroa.0.1, %bb.k ], [ %.sroa.0.1, %f64_is_zon2.exit ], [ %1, %bb.a ], [ %.sroa.0.1, %bb.g ], [ %.sroa.0.1, %.critedge.i ], [ %.sroa.0.1, %bb.h ]
+f64_is_zon2.exit.thread:                          ; preds = %bb.h, %bb.g, %.critedge.i, %bb.k, %f64_is_zon2.exit, %bb.a
+  %.sroa.05.0 = phi i64 [ %.sroa.05.2, %bb.k ], [ %.sroa.05.2, %f64_is_zon2.exit ], [ %0, %bb.a ], [ %.sroa.05.2, %.critedge.i ], [ %.sroa.05.2, %bb.g ], [ %.sroa.05.2, %bb.h ]
+  %.sroa.0.0 = phi i64 [ %.sroa.0.1, %bb.k ], [ %.sroa.0.1, %f64_is_zon2.exit ], [ %1, %bb.a ], [ %.sroa.0.1, %.critedge.i ], [ %.sroa.0.1, %bb.g ], [ %.sroa.0.1, %bb.h ]
   %i.ae = tail call fastcc i64 @soft_f64_mul(i64 noundef %.sroa.05.0, i64 noundef %.sroa.0.0, ptr noundef nonnull %2) #16, !callees !3, !inline_history !4
   br label %float64_gen2.exit
 
@@ -1128,11 +1128,11 @@ float64_input_flush3.exit:                        ; preds = %bb.g, %float64_inpu
 
 .critedge.i:                                      ; preds = %float64_input_flush3.exit
   %i.ab = fcmp oeq double %i.aa, 0.000000e+00
-  br i1 %i.ab, label %.critedge17.i, label %can_use_fpu.exit.thread
+  br i1 %i.ab, label %.critedge17.i, label %can_use_fpu.exit.thread, !prof !24
 
 bb.h:                                             ; preds = %float64_input_flush3.exit
   %or.cond33.i = tail call i1 @llvm.is.fpclass.f64(double %i.aa, /* (norm) */ i32 264)
-  br i1 %or.cond33.i, label %.critedge17.i, label %can_use_fpu.exit.thread
+  br i1 %or.cond33.i, label %.critedge17.i, label %can_use_fpu.exit.thread, !prof !24
 
 .critedge17.i:                                    ; preds = %bb.h, %.critedge.i
   %i.ac = bitcast i64 %.sroa.038.1 to double      ; 4 uses
@@ -1141,11 +1141,11 @@ bb.h:                                             ; preds = %float64_input_flush
 
 .critedge21.i:                                    ; preds = %.critedge17.i
   %i.ad = fcmp oeq double %i.ac, 0.000000e+00
-  br i1 %i.ad, label %.critedge24.i, label %can_use_fpu.exit.thread
+  br i1 %i.ad, label %.critedge24.i, label %can_use_fpu.exit.thread, !prof !24
 
 bb.i:                                             ; preds = %.critedge17.i
   %or.cond34.i = tail call i1 @llvm.is.fpclass.f64(double %i.ac, /* (norm) */ i32 264)
-  br i1 %or.cond34.i, label %.critedge24.i, label %can_use_fpu.exit.thread
+  br i1 %or.cond34.i, label %.critedge24.i, label %can_use_fpu.exit.thread, !prof !24
 
 .critedge24.i:                                    ; preds = %bb.i, %.critedge21.i
   %i.ae = bitcast i64 %.sroa.0.4 to double        ; 7 uses
@@ -1215,10 +1215,10 @@ bb.n:                                             ; preds = %bb.l
   %spec.select = bitcast double %spec.select.v to i64
   br label %bb.o
 
-can_use_fpu.exit.thread:                          ; preds = %.critedge21.i, %bb.i, %.critedge.i, %bb.h, %bb.j, %bb.a, %bb.n, %f64_is_zon3.exit
-  %.sroa.043.2 = phi i64 [ %0, %bb.a ], [ %.sroa.043.3, %f64_is_zon3.exit ], [ %.sroa.043.3, %bb.j ], [ %.sroa.043.3, %bb.n ], [ %.sroa.043.3, %.critedge.i ], [ %.sroa.043.3, %bb.h ], [ %.sroa.043.3, %bb.i ], [ %.sroa.043.3, %.critedge21.i ]
-  %.sroa.038.0 = phi i64 [ %1, %bb.a ], [ %.sroa.038.1, %f64_is_zon3.exit ], [ %.sroa.038.1, %bb.j ], [ %.sroa.038.1, %bb.n ], [ %.sroa.038.1, %.critedge.i ], [ %.sroa.038.1, %bb.h ], [ %.sroa.038.1, %bb.i ], [ %.sroa.038.1, %.critedge21.i ]
-  %.sroa.0.3 = phi i64 [ %2, %bb.a ], [ %.sroa.0.4, %f64_is_zon3.exit ], [ %.sroa.0.4, %bb.j ], [ %.sroa.0.4, %bb.n ], [ %.sroa.0.4, %.critedge.i ], [ %.sroa.0.4, %bb.h ], [ %.sroa.0.4, %bb.i ], [ %.sroa.0.4, %.critedge21.i ]
+can_use_fpu.exit.thread:                          ; preds = %bb.j, %bb.i, %bb.h, %.critedge21.i, %.critedge.i, %bb.a, %bb.n, %f64_is_zon3.exit
+  %.sroa.043.2 = phi i64 [ %0, %bb.a ], [ %.sroa.043.3, %f64_is_zon3.exit ], [ %.sroa.043.3, %bb.j ], [ %.sroa.043.3, %bb.n ], [ %.sroa.043.3, %.critedge.i ], [ %.sroa.043.3, %.critedge21.i ], [ %.sroa.043.3, %bb.h ], [ %.sroa.043.3, %bb.i ]
+  %.sroa.038.0 = phi i64 [ %1, %bb.a ], [ %.sroa.038.1, %f64_is_zon3.exit ], [ %.sroa.038.1, %bb.j ], [ %.sroa.038.1, %bb.n ], [ %.sroa.038.1, %.critedge.i ], [ %.sroa.038.1, %.critedge21.i ], [ %.sroa.038.1, %bb.h ], [ %.sroa.038.1, %bb.i ]
+  %.sroa.0.3 = phi i64 [ %2, %bb.a ], [ %.sroa.0.4, %f64_is_zon3.exit ], [ %.sroa.0.4, %bb.j ], [ %.sroa.0.4, %bb.n ], [ %.sroa.0.4, %.critedge.i ], [ %.sroa.0.4, %.critedge21.i ], [ %.sroa.0.4, %bb.h ], [ %.sroa.0.4, %bb.i ]
   %i.bh = tail call i64 @float64_muladd_scalbn(i64 noundef %.sroa.043.2, i64 noundef %.sroa.038.0, i64 noundef %.sroa.0.3, i32 noundef 0, i32 noundef %3, ptr noundef nonnull %4)
   br label %bb.o
 
@@ -1621,31 +1621,29 @@ bb.d:                                             ; preds = %bb.c
   br label %float64_input_flush1.exit
 
 float64_input_flush1.exit:                        ; preds = %bb.d, %bb.c, %bb.b
-  %.sroa.0.1 = phi i64 [ %0, %bb.b ], [ %.lobit.i, %bb.d ], [ %0, %bb.c ] ; 5 uses
+  %.sroa.0.1 = phi i64 [ %0, %bb.b ], [ %.lobit.i, %bb.d ], [ %0, %bb.c ] ; 4 uses
   %i.j = bitcast i64 %.sroa.0.1 to double         ; 4 uses
-  %2 = fcmp oeq double %i.j, 0.000000e+00         ; 2 uses
   %or.cond = fcmp ueq double %i.j, 0.000000e+00
+  %.old15 = icmp slt i64 %.sroa.0.1, 0            ; 2 uses
   br i1 %or.cond, label %.critedge, label %bb.e
 
 .critedge:                                        ; preds = %float64_input_flush1.exit
-  %.old15.old = icmp sgt i64 %.sroa.0.1, -1
-  %or.cond26.not = and i1 %.old15.old, %2
-  br i1 %or.cond26.not, label %bb.f, label %.critedge11, !prof !227
+  %2 = fcmp une double %i.j, 0.000000e+00
+  %or.cond25 = or i1 %.old15, %2
+  br i1 %or.cond25, label %.critedge11, label %bb.f, !prof !227
 
 bb.e:                                             ; preds = %float64_input_flush1.exit
-  %or.cond14 = tail call i1 @llvm.is.fpclass.f64(double %i.j, /* (norm) */ i32 264)
-  %brmerge = or i1 %or.cond14, %2
-  %.old15 = icmp sgt i64 %.sroa.0.1, -1
-  %or.cond24.not = and i1 %.old15, %brmerge
-  br i1 %or.cond24.not, label %bb.f, label %.critedge11, !prof !227
+  %or.cond14 = tail call i1 @llvm.is.fpclass.f64(double %i.j, /* (inf sub) */ i32 660)
+  %brmerge = or i1 %.old15, %or.cond14
+  br i1 %brmerge, label %.critedge11, label %bb.f, !prof !227
 
-bb.f:                                             ; preds = %.critedge, %bb.e
+bb.f:                                             ; preds = %bb.e, %.critedge
   %i.k = tail call double @sqrt(double noundef %i.j) #19
   %i.l = bitcast double %i.k to i64
   br label %bb.g
 
-.critedge11:                                      ; preds = %.critedge, %bb.e, %bb.a
-  %.sroa.0.0 = phi i64 [ %.sroa.0.1, %.critedge ], [ %0, %bb.a ], [ %.sroa.0.1, %bb.e ]
+.critedge11:                                      ; preds = %bb.a, %bb.e, %.critedge
+  %.sroa.0.0 = phi i64 [ %0, %bb.a ], [ %.sroa.0.1, %.critedge ], [ %.sroa.0.1, %bb.e ]
   %i.m = tail call fastcc i64 @soft_f64_sqrt(i64 noundef %.sroa.0.0, ptr noundef nonnull %1)
   br label %bb.g
 
@@ -2048,7 +2046,7 @@ begin_hunk_4_@llvm.umulh.i64
 !224 = distinct !{!224, !223, !"float128_unpack_raw: argument 0"}
 !225 = !{!224, !222}
 !226 = !{!"branch_weights", i32 4891956, i32 -103458101}
-!227 = !{!"branch_weights", i32 2000, i32 2002}
+!227 = !{!"branch_weights", i32 2002, i32 2000}
 !228 = distinct !{!228, i1 true, !"float128_unpack_raw"}
 !229 = distinct !{!229, !228, !"float128_unpack_raw: argument 0"}
 !230 = !{!229}

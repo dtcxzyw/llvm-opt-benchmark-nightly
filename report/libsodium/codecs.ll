@@ -204,17 +204,11 @@ bb.x:                                             ; preds = %ip_hex_digit.exit.i
 
 .peel.next.i.3:                                   ; preds = %bb.x
   %i.ca = getelementptr i8, ptr %.178.ph114157.i.lcssa, i64 4 ; 2 uses
-  %i.cb = load i8, ptr %i.ca, align 1             ; 2 uses
-  switch i8 %i.cb, label %ip_hex_digit.exit.i.3 [
+  %i.cb = load i8, ptr %i.ca, align 1
+  switch i8 %i.cb, label %parse_ipv6.exit [
     i8 58, label %.loopexit.i
     i8 46, label %.loopexit212.i
   ]
-
-ip_hex_digit.exit.i.3:                            ; preds = %.peel.next.i.3
-  %3 = sext i8 %i.cb to i32
-  %4 = add nsw i32 %3, -48
-  %or.cond.i.i.3 = icmp ult i32 %4, 10            ; 0 uses
-  br label %parse_ipv6.exit
 
 .outer111._crit_edge.i:                           ; preds = %ip_hex_digit.exit.peel.i.thread57, %bb.r, %bb.u, %bb.x
   %.076.lcssa.i = phi i32 [ %i.bf, %bb.r ], [ %i.bz, %bb.x ], [ %i.bp, %bb.u ], [ %.0.i.peel.i59, %ip_hex_digit.exit.peel.i.thread57 ] ; 2 uses
@@ -262,8 +256,8 @@ bb.ab:                                            ; preds = %bb.aa, %.thread108.
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %0, ptr noundef nonnull align 16 dereferenceable(16) %i.a, i64 noundef 16, i1 noundef false) #16
   br label %parse_ipv6.exit
 
-parse_ipv6.exit:                                  ; preds = %bb.m, %.loopexit.i, %bb.n, %.lr.ph.i, %bb.k, %ip_hex_digit.exit.i.3, %ip_hex_digit.exit.i, %ip_hex_digit.exit.i.1, %ip_hex_digit.exit.i.2, %bb.f, %bb.h, %bb.i, %.loopexit212.i, %bb.o, %.outer111._crit_edge.i, %bb.z, %bb.aa, %bb.ab
-  %.186.i = phi i32 [ -1, %.loopexit212.i ], [ -1, %bb.f ], [ -1, %bb.z ], [ -1, %bb.i ], [ -1, %bb.h ], [ -1, %bb.o ], [ -1, %.outer111._crit_edge.i ], [ -1, %bb.aa ], [ 0, %bb.ab ], [ -1, %ip_hex_digit.exit.i.3 ], [ -1, %ip_hex_digit.exit.i.2 ], [ -1, %ip_hex_digit.exit.i.1 ], [ -1, %ip_hex_digit.exit.i ], [ -1, %bb.k ], [ -1, %.lr.ph.i ], [ -1, %bb.n ], [ -1, %.loopexit.i ], [ -1, %bb.m ]
+parse_ipv6.exit:                                  ; preds = %.peel.next.i.3, %bb.m, %.loopexit.i, %bb.n, %.lr.ph.i, %bb.k, %ip_hex_digit.exit.i, %ip_hex_digit.exit.i.1, %ip_hex_digit.exit.i.2, %bb.f, %bb.h, %bb.i, %.loopexit212.i, %bb.o, %.outer111._crit_edge.i, %bb.z, %bb.aa, %bb.ab
+  %.186.i = phi i32 [ -1, %.loopexit212.i ], [ -1, %bb.f ], [ -1, %bb.z ], [ -1, %bb.i ], [ -1, %bb.h ], [ -1, %bb.o ], [ -1, %.outer111._crit_edge.i ], [ -1, %bb.aa ], [ 0, %bb.ab ], [ -1, %bb.m ], [ -1, %ip_hex_digit.exit.i.2 ], [ -1, %ip_hex_digit.exit.i.1 ], [ -1, %ip_hex_digit.exit.i ], [ -1, %bb.k ], [ -1, %.lr.ph.i ], [ -1, %bb.n ], [ -1, %.loopexit.i ], [ -1, %.peel.next.i.3 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
   br label %.loopexit
 

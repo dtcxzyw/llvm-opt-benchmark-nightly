@@ -206,7 +206,7 @@ bb.a:
   %i.m = mul nsw i64 %i.e, %i.l
   %i.n = sdiv i64 %i.m, %i.h
   %i.o = trunc i64 %i.n to i32                    ; 4 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 64 ; 4 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 64 ; 2 uses
   %i.q = icmp slt i32 %i.j, %i.o
   %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 52 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 64 ; 2 uses
@@ -218,8 +218,6 @@ bb.a:
   br i1 %i.q, label %.split.us, label %.split40.us
 
 .split.us:                                        ; preds = %bb.a
-  %4 = load i32, ptr %i.p, align 8, !tbaa !57
-  %.not.us = icmp eq i32 %4, 0                    ; 0 uses
   %.pre43 = load ptr, ptr %1, align 8, !tbaa !51
   %.pre45 = load i32, ptr %i.s, align 8, !tbaa !54
   %.pre46 = load i32, ptr %i.t, align 8, !tbaa !61
@@ -418,14 +416,9 @@ bb.f:                                             ; preds = %._crit_edge.us.2, %
   %i.dq = phi ptr [ %.pre.2, %._crit_edge.us.loopexit.2 ], [ %i.cr, %bb.f ]
   %i.dr = add nsw i32 %.03236.us.2, 1             ; 2 uses
   %exitcond.not.2 = icmp eq i32 %i.dr, %i.o
-  br i1 %exitcond.not.2, label %._crit_edge38.us.2, label %bb.f, !llvm.loop !89
+  br i1 %exitcond.not.2, label %.split40.us, label %bb.f, !llvm.loop !89
 
-._crit_edge38.us.2:                               ; preds = %._crit_edge.us.2
-  %5 = load i32, ptr %i.p, align 8, !tbaa !57
-  %.not.us.3 = icmp eq i32 %5, 0                  ; 0 uses
-  br label %.split40.us
-
-.split40.us:                                      ; preds = %bb.c, %bb.e, %._crit_edge38.us.2, %._crit_edge38.us, %._crit_edge38.us.1, %bb.a
+.split40.us:                                      ; preds = %._crit_edge.us.2, %bb.c, %bb.e, %._crit_edge38.us, %._crit_edge38.us.1, %bb.a
   ret i32 0
 }
 

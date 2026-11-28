@@ -204,14 +204,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit369: ; preds = %_Z
   br label %.critedge7
 
 .critedge7:                                       ; preds = %bb.k, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit348.thread, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit346, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit369
-  %.pre-phi = phi i32 [ %.pre853.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit369 ], [ %i.h, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit346 ], [ %i.h, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit348.thread ], [ %i.h, %bb.k ] ; 11 uses
+  %.pre-phi = phi i32 [ %.pre853.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit369 ], [ %i.h, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit346 ], [ %i.h, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit348.thread ], [ %i.h, %bb.k ] ; 10 uses
   %i.em = icmp ult i32 %.pre-phi, 133
-  br i1 %i.em, label %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit382, label %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371
+  %brmerge797 = or i1 %6, %i.em
+  br i1 %brmerge797, label %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread, label %bb.ag
 
-_ZN4llvmgeERKNS_12VersionTupleES2_.exit371:       ; preds = %.critedge7
-  br i1 %6, label %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread, label %bb.ag
-
-bb.ag:                                            ; preds = %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371
+bb.ag:                                            ; preds = %.critedge7
   %i.en = getelementptr inbounds nuw i8, ptr %i.f, i64 96
   %i.eo = load ptr, ptr %i.en, align 8, !tbaa !90
   %i.ep = getelementptr inbounds nuw i8, ptr %i.f, i64 104
@@ -359,7 +357,7 @@ _ZN4llvm11SmallVectorIcLj128EED2Ev.exit:          ; preds = %_ZN4llvm23SmallVect
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #24
   br label %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread
 
-_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread: ; preds = %_ZN4llvm11SmallVectorIcLj128EED2Ev.exit, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371
+_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread: ; preds = %.critedge7, %_ZN4llvm11SmallVectorIcLj128EED2Ev.exit
   %i.gm = icmp ult i32 %.pre-phi, 262
   br i1 %i.gm, label %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit382, label %bb.an
 
@@ -421,8 +419,8 @@ bb.as:                                            ; preds = %.critedge
   store i32 %i.he, ptr %i.gw, align 8, !tbaa !69
   br label %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit382
 
-_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit382: ; preds = %bb.aq, %_ZN4llvm9StringRefC2EPKc.exit.i, %bb.j, %.critedge7, %_ZN4llvm12StringSwitchIbbE4CaseENS_13StringLiteralEb.exit.i, %bb.ap, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread, %bb.as, %bb.ar, %_ZL20shouldLinkerNotDedupbRKN4llvm3opt7ArgListE.exit
-  %.pre-phi997999 = phi i32 [ %.pre-phi, %_ZN4llvm12StringSwitchIbbE4CaseENS_13StringLiteralEb.exit.i ], [ %.pre-phi, %bb.ap ], [ %.pre-phi, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread ], [ %.pre-phi, %bb.as ], [ %.pre-phi, %bb.ar ], [ %.pre-phi, %_ZL20shouldLinkerNotDedupbRKN4llvm3opt7ArgListE.exit ], [ %.pre-phi, %.critedge7 ], [ %i.h, %bb.j ], [ %.pre-phi, %_ZN4llvm9StringRefC2EPKc.exit.i ], [ %.pre-phi, %bb.aq ] ; 2 uses
+_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit382: ; preds = %bb.aq, %_ZN4llvm9StringRefC2EPKc.exit.i, %bb.j, %_ZN4llvm12StringSwitchIbbE4CaseENS_13StringLiteralEb.exit.i, %bb.ap, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread, %bb.as, %bb.ar, %_ZL20shouldLinkerNotDedupbRKN4llvm3opt7ArgListE.exit
+  %.pre-phi9991001 = phi i32 [ %.pre-phi, %_ZN4llvm12StringSwitchIbbE4CaseENS_13StringLiteralEb.exit.i ], [ %.pre-phi, %bb.ap ], [ %.pre-phi, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit371.thread ], [ %.pre-phi, %bb.as ], [ %.pre-phi, %bb.ar ], [ %.pre-phi, %_ZL20shouldLinkerNotDedupbRKN4llvm3opt7ArgListE.exit ], [ %i.h, %bb.j ], [ %.pre-phi, %_ZN4llvm9StringRefC2EPKc.exit.i ], [ %.pre-phi, %bb.aq ] ; 2 uses
   call void @_ZNK4llvm3opt7ArgList10AddAllArgsERNS_11SmallVectorIPKcLj16EEENS0_12OptSpecifierE(ptr noundef nonnull align 8 dereferenceable(176) %2, ptr noundef nonnull align 8 dereferenceable(144) %3, i32 3512) #24
   %i.hf = call noundef ptr @_ZNK4llvm3opt7ArgList10getLastArgIJN5clang7options2IDEEEEPNS0_3ArgEDpT_(ptr noundef nonnull align 8 dereferenceable(176) %2, i32 noundef 3512)
   %.not786 = icmp eq ptr %i.hf, null
@@ -748,7 +746,7 @@ _ZNK4llvm3opt7ArgList10AddLastArgIJN5clang7options2IDEEEEvRNS_11SmallVectorIPKcL
   call void @_ZNK4llvm3opt7ArgList10AddAllArgsERNS_11SmallVectorIPKcLj16EEENS0_12OptSpecifierE(ptr noundef nonnull align 8 dereferenceable(176) %2, ptr noundef nonnull align 8 dereferenceable(144) %3, i32 2276) #24
   call void @_ZNK4llvm3opt7ArgList10AddAllArgsERNS_11SmallVectorIPKcLj16EEENS0_12OptSpecifierE(ptr noundef nonnull align 8 dereferenceable(176) %2, ptr noundef nonnull align 8 dereferenceable(144) %3, i32 2312) #24
   call void @_ZNK4llvm3opt7ArgList10AddAllArgsERNS_11SmallVectorIPKcLj16EEENS0_12OptSpecifierE(ptr noundef nonnull align 8 dereferenceable(176) %2, ptr noundef nonnull align 8 dereferenceable(144) %3, i32 2334) #24
-  %i.kq = icmp ugt i32 %.pre-phi997999, 519
+  %i.kq = icmp ugt i32 %.pre-phi9991001, 519
   %i.kr = or i1 %7, %i.kq
   %or.cond = or i1 %i.kr, %6
   %i.ks = load ptr, ptr %i.d, align 8, !tbaa !84
@@ -882,7 +880,7 @@ _ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit433: ; preds = %bb.
   %i.mk = getelementptr inbounds nuw i8, ptr %i.mj, i64 24
   %i.ml = load i32, ptr %i.mk, align 8, !tbaa !509
   %i.mm = icmp ne i32 %i.ml, 1
-  %i.mn = icmp ult i32 %.pre-phi997999, 278
+  %i.mn = icmp ult i32 %.pre-phi9991001, 278
   %or.cond781 = or i1 %i.mn, %i.mm
   br i1 %or.cond781, label %_ZN4llvmgeERKNS_12VersionTupleES2_.exit435, label %bb.cl
 

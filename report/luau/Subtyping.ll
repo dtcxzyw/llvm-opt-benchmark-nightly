@@ -205,15 +205,15 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.g = load i8, ptr %i.f, align 1, !tbaa !149, !range !76, !noundef !77
-  %i.h = trunc nuw i8 %i.g to i1
-  br i1 %i.h, label %bb.c, label %._crit_edge
+  %8 = load i8, ptr %i.f, align 1, !tbaa !149, !range !76, !noundef !77
+  %9 = trunc nuw i8 %8 to i1
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 2
+  %i.g = load i8, ptr %10, align 2, !tbaa !150, !range !76, !noundef !77
+  %i.h = trunc nuw i8 %i.g to i1                  ; 2 uses
+  br i1 %9, label %bb.c, label %._crit_edge
 
 bb.c:                                             ; preds = %bb.b
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %9 = load i8, ptr %8, align 2, !tbaa !150, !range !76, !noundef !77
-  %10 = trunc nuw i8 %9 to i1
-  br i1 %10, label %bb.d, label %bb.k
+  br i1 %i.h, label %bb.d, label %bb.k
 
 bb.d:                                             ; preds = %bb.c
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 208
@@ -266,10 +266,7 @@ bb.g:                                             ; preds = %.noexc17, %.noexc16
   br label %bb.l
 
 ._crit_edge:                                      ; preds = %bb.b
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %12 = load i8, ptr %11, align 2, !tbaa !150, !range !76, !noundef !77
-  %13 = trunc nuw i8 %12 to i1
-  br i1 %13, label %bb.h, label %bb.k
+  br i1 %i.h, label %bb.h, label %bb.k
 
 bb.h:                                             ; preds = %._crit_edge
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 208

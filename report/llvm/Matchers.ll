@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
 
 _ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16: ; preds = %bb.r, %bb.u
   %.sroa.17.1 = phi ptr [ %.sroa.31.0, %bb.r ], [ %i.du, %bb.u ]
-  %.sroa.12.1 = phi ptr [ %.sroa.22.0, %bb.r ], [ %i.dw, %bb.u ] ; 2 uses
+  %.sroa.12.1 = phi ptr [ %.sroa.22.0, %bb.r ], [ %i.dw, %bb.u ]
   %storemerge.i.i15 = phi ptr [ %i.dq, %bb.r ], [ %i.dz, %bb.u ] ; 2 uses
   %i.ea = icmp sgt i64 %i.dh, 0
   br i1 %i.ea, label %.lr.ph121.preheader, label %._crit_edge122
@@ -225,42 +225,32 @@ _ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt
   br i1 %lcmp.mod155.not, label %._crit_edge122, label %.lr.ph121.epil.preheader
 
 .lr.ph121.epil.preheader:                         ; preds = %._crit_edge122.loopexit.unr-lcssa, %.lr.ph121.preheader
-  %.sroa.31.1119.epil.init = phi ptr [ %.sroa.31.0, %.lr.ph121.preheader ], [ %.sroa.31.4.1, %._crit_edge122.loopexit.unr-lcssa ] ; 2 uses
-  %.sroa.22.1118.epil.init.a = phi ptr [ %.sroa.22.0, %.lr.ph121.preheader ], [ %.sroa.22.4.1, %._crit_edge122.loopexit.unr-lcssa ] ; 2 uses
-  %.sroa.044.0117.epil.init.a = phi ptr [ %storemerge.i.i15, %.lr.ph121.preheader ], [ %.sroa.044.1.1, %._crit_edge122.loopexit.unr-lcssa ] ; 3 uses
-  %.sroa.12.0116.epil.init = phi ptr [ %.sroa.12.1, %.lr.ph121.preheader ], [ %.sroa.12.2.1, %._crit_edge122.loopexit.unr-lcssa ]
+  %.sroa.22.1118.epil.init.a = phi ptr [ %.sroa.31.0, %.lr.ph121.preheader ], [ %.sroa.31.4.1, %._crit_edge122.loopexit.unr-lcssa ] ; 2 uses
+  %.sroa.044.0117.epil.init.a = phi ptr [ %.sroa.22.0, %.lr.ph121.preheader ], [ %.sroa.22.4.1, %._crit_edge122.loopexit.unr-lcssa ] ; 2 uses
+  %.sroa.12.0116.epil.init = phi ptr [ %storemerge.i.i15, %.lr.ph121.preheader ], [ %.sroa.044.1.1, %._crit_edge122.loopexit.unr-lcssa ] ; 2 uses
   %.sroa.049.1114.epil.init = phi ptr [ %.sroa.049.0, %.lr.ph121.preheader ], [ %.sroa.049.4.1, %._crit_edge122.loopexit.unr-lcssa ] ; 3 uses
   %.sroa.13.1113.epil.init = phi ptr [ %.sroa.13.0, %.lr.ph121.preheader ], [ %.sroa.13.4.1, %._crit_edge122.loopexit.unr-lcssa ]
   %lcmp.mod160 = trunc i64 %i.dh to i1
   tail call void @llvm.assume(i1 %lcmp.mod160)
   %i.ec = load ptr, ptr %.sroa.049.1114.epil.init, align 8, !tbaa !299
-  %i.ed = load ptr, ptr %.sroa.044.0117.epil.init.a, align 8, !tbaa !299
+  %i.ed = load ptr, ptr %.sroa.12.0116.epil.init, align 8, !tbaa !299
   store ptr %i.ed, ptr %.sroa.049.1114.epil.init, align 8, !tbaa !299
-  store ptr %i.ec, ptr %.sroa.044.0117.epil.init.a, align 8, !tbaa !299
+  store ptr %i.ec, ptr %.sroa.12.0116.epil.init, align 8, !tbaa !299
   %i.ee = getelementptr inbounds nuw i8, ptr %.sroa.049.1114.epil.init, i64 8 ; 2 uses
-  %i.ef = icmp eq ptr %i.ee, %.sroa.22.1118.epil.init.a
-  br i1 %i.ef, label %bb.v, label %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil
+  %i.ef = icmp eq ptr %i.ee, %.sroa.044.0117.epil.init.a
+  br i1 %i.ef, label %bb.v, label %._crit_edge122
 
 bb.v:                                             ; preds = %.lr.ph121.epil.preheader
-  %i.eg = getelementptr inbounds nuw i8, ptr %.sroa.31.1119.epil.init, i64 8 ; 2 uses
+  %i.eg = getelementptr inbounds nuw i8, ptr %.sroa.22.1118.epil.init.a, i64 8 ; 2 uses
   %i.eh = load ptr, ptr %i.eg, align 8, !tbaa !300 ; 3 uses
   %i.ei = getelementptr inbounds nuw i8, ptr %i.eh, i64 512
-  br label %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil
-
-_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil: ; preds = %bb.v, %.lr.ph121.epil.preheader
-  %.sroa.13.4.epil = phi ptr [ %i.eh, %bb.v ], [ %.sroa.13.1113.epil.init, %.lr.ph121.epil.preheader ]
-  %.sroa.049.4.epil = phi ptr [ %i.eh, %bb.v ], [ %i.ee, %.lr.ph121.epil.preheader ]
-  %.sroa.22.4.epil = phi ptr [ %i.ei, %bb.v ], [ %.sroa.22.1118.epil.init.a, %.lr.ph121.epil.preheader ]
-  %.sroa.31.4.epil = phi ptr [ %i.eg, %bb.v ], [ %.sroa.31.1119.epil.init, %.lr.ph121.epil.preheader ]
-  %4 = getelementptr inbounds nuw i8, ptr %.sroa.044.0117.epil.init.a, i64 8
-  %5 = icmp eq ptr %4, %.sroa.12.0116.epil.init   ; 0 uses
   br label %._crit_edge122
 
-._crit_edge122:                                   ; preds = %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil, %._crit_edge122.loopexit.unr-lcssa, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16
-  %.sroa.13.1.lcssa = phi ptr [ %.sroa.13.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.13.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %.sroa.13.4.epil, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil ]
-  %.sroa.049.1.lcssa = phi ptr [ %.sroa.049.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.049.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %.sroa.049.4.epil, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil ]
-  %.sroa.22.1.lcssa = phi ptr [ %.sroa.22.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.22.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %.sroa.22.4.epil, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil ]
-  %.sroa.31.1.lcssa = phi ptr [ %.sroa.31.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.31.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %.sroa.31.4.epil, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.epil ]
+._crit_edge122:                                   ; preds = %.lr.ph121.epil.preheader, %bb.v, %._crit_edge122.loopexit.unr-lcssa, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16
+  %.sroa.13.1.lcssa = phi ptr [ %.sroa.13.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.13.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %i.eh, %bb.v ], [ %.sroa.13.1113.epil.init, %.lr.ph121.epil.preheader ]
+  %.sroa.049.1.lcssa = phi ptr [ %.sroa.049.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.049.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %i.eh, %bb.v ], [ %i.ee, %.lr.ph121.epil.preheader ]
+  %.sroa.22.1.lcssa = phi ptr [ %.sroa.22.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.22.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %i.ei, %bb.v ], [ %.sroa.044.0117.epil.init.a, %.lr.ph121.epil.preheader ]
+  %.sroa.31.1.lcssa = phi ptr [ %.sroa.31.0, %_ZStplRKSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_El.exit16 ], [ %.sroa.31.4.1, %._crit_edge122.loopexit.unr-lcssa ], [ %i.eg, %bb.v ], [ %.sroa.22.1118.epil.init.a, %.lr.ph121.epil.preheader ]
   %i.ej = srem i64 %.099, %.0100                  ; 2 uses
   %.not10 = icmp eq i64 %i.ej, 0
   br i1 %.not10, label %.critedge, label %bb.aa
@@ -338,7 +328,7 @@ bb.z:                                             ; preds = %_ZNSt15_Deque_itera
 
 _ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit17.1: ; preds = %bb.z, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.1
   %.sroa.17.2.1 = phi ptr [ %i.ff, %bb.z ], [ %.sroa.17.2, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.1 ]
-  %.sroa.12.2.1 = phi ptr [ %i.fh, %bb.z ], [ %.sroa.12.2, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.1 ] ; 2 uses
+  %.sroa.12.2.1 = phi ptr [ %i.fh, %bb.z ], [ %.sroa.12.2, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.1 ]
   %.sroa.044.1.1 = phi ptr [ %i.fg, %bb.z ], [ %i.fd, %_ZNSt15_Deque_iteratorISt10unique_ptrIN4llvm2gi23OperandPredicateMatcherESt14default_deleteIS3_EERS6_PS6_EppEv.exit.1 ] ; 2 uses
   %niter162.next.1 = add i64 %niter162, 2         ; 2 uses
   %niter162.ncmp.1 = icmp eq i64 %niter162.next.1, %unroll_iter161

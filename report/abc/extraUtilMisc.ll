@@ -205,7 +205,7 @@ Extra_TruthPolarize.exit.loopexit.us:             ; preds = %.lr.ph.i.us.epil.pr
 ; Function Attrs: nofree norecurse nosync nounwind memory(none) uwtable
 define i32 @Extra_TruthCanonNN(i32 noundef %0, i32 noundef %1) local_unnamed_addr #3 {
 bb.a:
-  %i.a = shl nuw i32 1, %1                        ; 4 uses
+  %i.a = shl nuw i32 1, %1                        ; 3 uses
   %i.b = xor i32 %0, -1
   %i.c = sub nsw i32 32, %i.a
   %i.d = lshr i32 -1, %i.c
@@ -425,7 +425,6 @@ Extra_TruthPolarize.exit32.loopexit.us:           ; preds = %.lr.ph.i25.us.epil.
 
 Extra_TruthPolarize.exit.thread:                  ; preds = %Extra_TruthPolarize.exit.thread.preheader
   %.2 = tail call i32 @llvm.umin.i32(i32 %0, i32 %i.e)
-  %exitcond.not = icmp slt i32 %i.a, 2            ; 0 uses
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %Extra_TruthPolarize.exit32.loopexit.us, %Extra_TruthPolarize.exit.thread, %middle.block, %bb.a

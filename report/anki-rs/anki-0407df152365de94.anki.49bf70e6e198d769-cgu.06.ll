@@ -205,17 +205,15 @@ bb.c:                                             ; preds = %bb.b
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %.sroa.05.0.copyload = load i32, ptr %i.n, align 4, !noalias !13441 ; 5 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13441 ; 4 uses
+  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13441 ; 3 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 12 ; 2 uses
   %i.o = load <2 x i32>, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13441
   %.sroa.7.0.copyload = load i32, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13441
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !13439
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !13439
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  switch i32 %.sroa.05.0.copyload, label %bb.d [
-    i32 0, label %.thread
-    i32 -2147475430, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.thread.i"
-  ]
+  %.not.i = icmp eq i32 %.sroa.05.0.copyload, 0
+  br i1 %.not.i, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.p = icmp sgt i32 %.sroa.05.0.copyload, -2147475431
@@ -239,7 +237,7 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.0.0.i.i = phi i1 [ %i.r, %bb.e ], [ %i.t, %bb.f ]
   br i1 %.sroa.0.0.i.i, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.thread.i", label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.thread11.i"
 
-.thread:                                          ; preds = %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_second28_$u7b$$u7b$closure$u7d$$u7d$17h0537d019b46e4833E.exit", %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_second28_$u7b$$u7b$closure$u7d$$u7d$17h0537d019b46e4833E.exit.thread", %bb.c, %.thread22
+.thread:                                          ; preds = %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_second28_$u7b$$u7b$closure$u7d$$u7d$17h0537d019b46e4833E.exit", %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_second28_$u7b$$u7b$closure$u7d$$u7d$17h0537d019b46e4833E.exit.thread", %.thread22, %bb.c
   store i32 0, ptr %0, align 4, !alias.scope !13442
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17he8b148f5f41b80eeE.exit"
 
@@ -247,8 +245,8 @@ bb.f:                                             ; preds = %bb.e
   store i32 0, ptr %0, align 4, !alias.scope !13442
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17he8b148f5f41b80eeE.exit"
 
-"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.thread.i": ; preds = %bb.c, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.i", %.split.i
-  %.sroa.6.129 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.i" ], [ 86399, %.split.i ], [ %.sroa.6.0.copyload, %bb.c ]
+"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.thread.i": ; preds = %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.i", %.split.i
+  %.sroa.6.129 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hbbf35fadb69cb764E.exit.i" ], [ 86399, %.split.i ]
   store i32 %.sroa.05.0.copyload, ptr %0, align 4, !alias.scope !13442
   %.sroa.4.0..sroa_idx.i3 = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %.sroa.6.129, ptr %.sroa.4.0..sroa_idx.i3, align 4, !alias.scope !13442
@@ -321,17 +319,15 @@ bb.c:                                             ; preds = %bb.b
   %i.n = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %.sroa.05.0.copyload = load i32, ptr %i.n, align 4, !noalias !13455 ; 5 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13455 ; 4 uses
+  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13455 ; 3 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 12 ; 2 uses
   %i.o = load <2 x i32>, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13455
   %.sroa.7.0.copyload = load i32, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13455
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !13453
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !13453
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  switch i32 %.sroa.05.0.copyload, label %bb.d [
-    i32 0, label %.thread
-    i32 -2147475430, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.thread.i"
-  ]
+  %.not.i = icmp eq i32 %.sroa.05.0.copyload, 0
+  br i1 %.not.i, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.p = icmp sgt i32 %.sroa.05.0.copyload, -2147475431
@@ -355,7 +351,7 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.0.0.i.i = phi i1 [ %i.r, %bb.e ], [ %i.t, %bb.f ]
   br i1 %.sroa.0.0.i.i, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.thread.i", label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.thread11.i"
 
-.thread:                                          ; preds = %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$9with_hour28_$u7b$$u7b$closure$u7d$$u7d$17h080f046c805b8ba6E.exit", %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$9with_hour28_$u7b$$u7b$closure$u7d$$u7d$17h080f046c805b8ba6E.exit.thread", %bb.c, %.thread22
+.thread:                                          ; preds = %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$9with_hour28_$u7b$$u7b$closure$u7d$$u7d$17h080f046c805b8ba6E.exit", %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$9with_hour28_$u7b$$u7b$closure$u7d$$u7d$17h080f046c805b8ba6E.exit.thread", %.thread22, %bb.c
   store i32 0, ptr %0, align 4, !alias.scope !13456
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17haba2f2ffc9265ffcE.exit"
 
@@ -363,8 +359,8 @@ bb.f:                                             ; preds = %bb.e
   store i32 0, ptr %0, align 4, !alias.scope !13456
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17haba2f2ffc9265ffcE.exit"
 
-"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.thread.i": ; preds = %bb.c, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.i", %.split.i
-  %.sroa.6.129 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.i" ], [ 86399, %.split.i ], [ %.sroa.6.0.copyload, %bb.c ]
+"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.thread.i": ; preds = %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.i", %.split.i
+  %.sroa.6.129 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17he63386089ac58c82E.exit.i" ], [ 86399, %.split.i ]
   store i32 %.sroa.05.0.copyload, ptr %0, align 4, !alias.scope !13456
   %.sroa.4.0..sroa_idx.i3 = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %.sroa.6.129, ptr %.sroa.4.0..sroa_idx.i3, align 4, !alias.scope !13456
@@ -423,17 +419,15 @@ bb.c:                                             ; preds = %bb.b
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %.sroa.07.0.copyload = load i32, ptr %i.l, align 4, !noalias !13468 ; 5 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13468 ; 4 uses
+  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13468 ; 3 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 12 ; 2 uses
   %i.m = load <2 x i32>, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13468
   %.sroa.7.0.copyload = load i32, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13468
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !13466
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !13466
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  switch i32 %.sroa.07.0.copyload, label %bb.d [
-    i32 0, label %.thread
-    i32 -2147475430, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.thread.i"
-  ]
+  %.not.i = icmp eq i32 %.sroa.07.0.copyload, 0
+  br i1 %.not.i, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.n = icmp sgt i32 %.sroa.07.0.copyload, -2147475431
@@ -457,7 +451,7 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.0.0.i.i = phi i1 [ %i.p, %bb.e ], [ %i.r, %bb.f ]
   br i1 %.sroa.0.0.i.i, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.thread.i", label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.thread11.i"
 
-.thread:                                          ; preds = %bb.a, %bb.c, %.thread23
+.thread:                                          ; preds = %bb.a, %.thread23, %bb.c
   store i32 0, ptr %0, align 4, !alias.scope !13469
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17he8e3769f0a3c723cE.exit"
 
@@ -465,8 +459,8 @@ bb.f:                                             ; preds = %bb.e
   store i32 0, ptr %0, align 4, !alias.scope !13469
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17he8e3769f0a3c723cE.exit"
 
-"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.thread.i": ; preds = %bb.c, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.i", %.split.i
-  %.sroa.6.130 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.i" ], [ 86399, %.split.i ], [ %.sroa.6.0.copyload, %bb.c ]
+"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.thread.i": ; preds = %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.i", %.split.i
+  %.sroa.6.130 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17h7713f32a699830d3E.exit.i" ], [ 86399, %.split.i ]
   store i32 %.sroa.07.0.copyload, ptr %0, align 4, !alias.scope !13469
   %.sroa.4.0..sroa_idx.i5 = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %.sroa.6.130, ptr %.sroa.4.0..sroa_idx.i5, align 4, !alias.scope !13469
@@ -542,17 +536,15 @@ bb.c:                                             ; preds = %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %.sroa.05.0.copyload = load i32, ptr %i.q, align 4, !noalias !13482 ; 5 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13482 ; 4 uses
+  %.sroa.6.0.copyload = load i32, ptr %.sroa.6.0..sroa_idx, align 4, !noalias !13482 ; 3 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 12 ; 2 uses
   %i.r = load <2 x i32>, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13482
   %.sroa.7.0.copyload = load i32, ptr %.sroa.7.0..sroa_idx, align 4, !noalias !13482
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !13480
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !13480
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  switch i32 %.sroa.05.0.copyload, label %bb.d [
-    i32 0, label %.thread
-    i32 -2147475430, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.thread.i"
-  ]
+  %.not.i = icmp eq i32 %.sroa.05.0.copyload, 0
+  br i1 %.not.i, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.s = icmp sgt i32 %.sroa.05.0.copyload, -2147475431
@@ -576,7 +568,7 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.0.0.i.i = phi i1 [ %i.u, %bb.e ], [ %i.w, %bb.f ]
   br i1 %.sroa.0.0.i.i, label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.thread.i", label %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.thread11.i"
 
-.thread:                                          ; preds = %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_minute28_$u7b$$u7b$closure$u7d$$u7d$17h8d86263dd47c1956E.exit", %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_minute28_$u7b$$u7b$closure$u7d$$u7d$17h8d86263dd47c1956E.exit.thread", %bb.c, %.thread22
+.thread:                                          ; preds = %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_minute28_$u7b$$u7b$closure$u7d$$u7d$17h8d86263dd47c1956E.exit", %"_ZN81_$LT$chrono..datetime..DateTime$LT$Tz$GT$$u20$as$u20$chrono..traits..Timelike$GT$11with_minute28_$u7b$$u7b$closure$u7d$$u7d$17h8d86263dd47c1956E.exit.thread", %.thread22, %bb.c
   store i32 0, ptr %0, align 4, !alias.scope !13483
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17h8d2d126238a4dc03E.exit"
 
@@ -584,8 +576,8 @@ bb.f:                                             ; preds = %bb.e
   store i32 0, ptr %0, align 4, !alias.scope !13483
   br label %"_ZN4core6option15Option$LT$T$GT$6filter17h8d2d126238a4dc03E.exit"
 
-"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.thread.i": ; preds = %bb.c, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.i", %.split.i
-  %.sroa.6.129 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.i" ], [ 86399, %.split.i ], [ %.sroa.6.0.copyload, %bb.c ]
+"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.thread.i": ; preds = %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.i", %.split.i
+  %.sroa.6.129 = phi i32 [ %.sroa.6.0.copyload, %"_ZN6chrono8datetime9map_local28_$u7b$$u7b$closure$u7d$$u7d$17hd036342c37d4fe92E.exit.i" ], [ 86399, %.split.i ]
   store i32 %.sroa.05.0.copyload, ptr %0, align 4, !alias.scope !13483
   %.sroa.4.0..sroa_idx.i3 = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %.sroa.6.129, ptr %.sroa.4.0..sroa_idx.i3, align 4, !alias.scope !13483
