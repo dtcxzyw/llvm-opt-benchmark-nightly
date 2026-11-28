@@ -205,18 +205,19 @@ bb.k:                                             ; preds = %bb.i
   %i.cu = trunc i64 %indvars.iv to i32
   %i.cv = add i32 %i.cu, -6
   %i.cw = shl nuw i32 1, %i.cv
-  %i.cx = select i1 %i.ct, i32 1, i32 %i.cw       ; 7 uses
+  %i.cx = select i1 %i.ct, i32 1, i32 %i.cw
+  %.fr301 = freeze i32 %i.cx                      ; 5 uses
   br i1 %i.o, label %Abc_TtSwapAdjacent.exit, label %.preheader.lr.ph.i
 
 .preheader.lr.ph.i:                               ; preds = %bb.k
-  %i.cy = icmp sgt i32 %i.cx, 0
-  %i.cz = shl i32 %i.cx, 2                        ; 2 uses
+  %i.cy = icmp sgt i32 %.fr301, 0
+  %i.cz = shl i32 %.fr301, 2                      ; 2 uses
   %i.da = sext i32 %i.cz to i64                   ; 3 uses
   br i1 %i.cy, label %.preheader.us.preheader.i, label %Abc_TtSwapAdjacent.exit
 
 .preheader.us.preheader.i:                        ; preds = %.preheader.lr.ph.i
-  %i.db = shl nuw nsw i32 %i.cx, 1
-  %i.dc = zext nneg i32 %i.cx to i64              ; 6 uses
+  %i.db = shl nuw nsw i32 %.fr301, 1
+  %i.dc = zext nneg i32 %.fr301 to i64            ; 8 uses
   %i.dd = zext nneg i32 %i.db to i64              ; 2 uses
   %i.de = shl nsw i64 %i.da, 3                    ; 4 uses
   %i.df = shl nuw nsw i64 %i.dd, 3                ; 2 uses
@@ -232,17 +233,16 @@ bb.k:                                             ; preds = %bb.i
   %i.dl = or disjoint i64 %i.de, %umin277
   %i.dm = sub i64 %i.dj, %i.dl
   %scevgep278 = getelementptr i8, ptr %0, i64 %i.dg
-  %min.iters.check280 = icmp ult i32 %i.cx, 4
+  %min.iters.check280 = icmp ult i32 %.fr301, 4
   %invariant.gep = getelementptr i8, ptr %0, i64 %i.dh
   %invariant.gep318 = getelementptr i8, ptr %0, i64 %i.dg
   %invariant.gep320 = getelementptr i8, ptr %invariant.gep318, i64 %i.df
   %stride.check285 = icmp slt i32 %i.cz, 0
-  %n.vec287 = and i64 %i.dc, 2147483644
-  %xtraiter307 = and i64 %i.dc, 1
-  %i.dn = icmp eq i32 %i.cx, 1
-  %unroll_iter = and i64 %i.dc, 2147483646
-  %lcmp.mod308.not = icmp eq i64 %xtraiter307, 0
-  %lcmp.mod309 = trunc i32 %i.cx to i1
+  %xtraiter307 = and i64 %i.dc, 2147483644        ; 3 uses
+  %i.dn = icmp eq i64 %xtraiter307, %i.dc
+  %unroll_iter = and i64 %i.dc, 1
+  %lcmp.mod308.not = icmp eq i64 %unroll_iter, 0
+  %5 = add nsw i64 %i.dc, -1
   br label %.preheader.us.i
 
 .preheader.us.i:                                  ; preds = %._crit_edge.us.i, %.preheader.us.preheader.i
@@ -250,9 +250,6 @@ bb.k:                                             ; preds = %bb.i
   %invariant.gep.i = getelementptr inbounds nuw [8 x i8], ptr %.061.us.i, i64 %i.dc ; 4 uses
   %invariant.gep80.i = getelementptr inbounds nuw [8 x i8], ptr %.061.us.i, i64 %i.dd ; 4 uses
   br i1 %min.iters.check280, label %scalar.ph279.preheader, label %vector.memcheck281
-
-scalar.ph279.preheader:                           ; preds = %vector.memcheck281, %.preheader.us.i
-  br i1 %i.dn, label %scalar.ph279.epil.preheader, label %scalar.ph279.a
 
 vector.memcheck281:                               ; preds = %.preheader.us.i
   %i.do = udiv i64 %i.dm, %umax275
@@ -282,45 +279,51 @@ vector.body288:                                   ; preds = %vector.memcheck281,
   store <2 x i64> %wide.load290, ptr %i.dv, align 8, !tbaa !53, !alias.scope !112
   store <2 x i64> %wide.load291, ptr %i.dw, align 8, !tbaa !53, !alias.scope !112
   %index.next294 = add nuw i64 %index289, 4       ; 2 uses
-  %i.dx = icmp eq i64 %index.next294, %n.vec287
-  br i1 %i.dx, label %._crit_edge.us.i, label %vector.body288, !llvm.loop !93
+  %i.dx = icmp eq i64 %index.next294, %xtraiter307
+  br i1 %i.dx, label %middle.block295, label %vector.body288, !llvm.loop !93
 
-scalar.ph279.a:                                   ; preds = %scalar.ph279.preheader, %scalar.ph279.a
-  %indvars.iv.i40 = phi i64 [ %indvars.iv.next.i41.1, %scalar.ph279.a ], [ 0, %scalar.ph279.preheader ] ; 4 uses
-  %niter = phi i64 [ %niter.next.1, %scalar.ph279.a ], [ 0, %scalar.ph279.preheader ]
-  %gep.i.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i, i64 %indvars.iv.i40 ; 2 uses
+middle.block295:                                  ; preds = %vector.body288
+  br i1 %i.dn, label %._crit_edge.us.i, label %scalar.ph279.preheader
+
+scalar.ph279.preheader:                           ; preds = %vector.memcheck281, %.preheader.us.i, %middle.block295
+  %indvars.iv.i40.ph = phi i64 [ 0, %vector.memcheck281 ], [ 0, %.preheader.us.i ], [ %xtraiter307, %middle.block295 ] ; 5 uses
+  br i1 %lcmp.mod308.not, label %._crit_edge.us.i.loopexit.unr-lcssa, label %scalar.ph279.a
+
+scalar.ph279.a:                                   ; preds = %scalar.ph279.preheader
+  %gep.i.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i, i64 %indvars.iv.i40.ph ; 2 uses
   %i.dy = load i64, ptr %gep.i.a, align 8, !tbaa !53
-  %gep81.i.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i, i64 %indvars.iv.i40 ; 2 uses
+  %gep81.i.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i, i64 %indvars.iv.i40.ph ; 2 uses
   %i.dz = load i64, ptr %gep81.i.a, align 8, !tbaa !53
   store i64 %i.dz, ptr %gep.i.a, align 8, !tbaa !53
   store i64 %i.dy, ptr %gep81.i.a, align 8, !tbaa !53
-  %indvars.iv.next.i41.a = or disjoint i64 %indvars.iv.i40, 1 ; 2 uses
-  %gep.i.1 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i, i64 %indvars.iv.next.i41.a ; 2 uses
-  %5 = load i64, ptr %gep.i.1, align 8, !tbaa !53
-  %gep81.i.1 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i, i64 %indvars.iv.next.i41.a ; 2 uses
-  %6 = load i64, ptr %gep81.i.1, align 8, !tbaa !53
-  store i64 %6, ptr %gep.i.1, align 8, !tbaa !53
-  store i64 %5, ptr %gep81.i.1, align 8, !tbaa !53
-  %indvars.iv.next.i41.1 = add nuw nsw i64 %indvars.iv.i40, 2 ; 2 uses
-  %niter.next.1 = add i64 %niter, 2               ; 2 uses
-  %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.us.i.loopexit.unr-lcssa, label %scalar.ph279.a, !llvm.loop !94
+  %indvars.iv.next.i41.a = or disjoint i64 %indvars.iv.i40.ph, 1
+  br label %._crit_edge.us.i.loopexit.unr-lcssa
 
-._crit_edge.us.i.loopexit.unr-lcssa:              ; preds = %scalar.ph279.a
-  br i1 %lcmp.mod308.not, label %._crit_edge.us.i, label %scalar.ph279.epil.preheader
+._crit_edge.us.i.loopexit.unr-lcssa:              ; preds = %scalar.ph279.a, %scalar.ph279.preheader
+  %indvars.iv.i40.unr = phi i64 [ %indvars.iv.i40.ph, %scalar.ph279.preheader ], [ %indvars.iv.next.i41.a, %scalar.ph279.a ]
+  %6 = icmp eq i64 %indvars.iv.i40.ph, %5
+  br i1 %6, label %._crit_edge.us.i, label %scalar.ph279.epil.preheader
 
-scalar.ph279.epil.preheader:                      ; preds = %._crit_edge.us.i.loopexit.unr-lcssa, %scalar.ph279.preheader
-  %indvars.iv.i40.epil.init = phi i64 [ 0, %scalar.ph279.preheader ], [ %indvars.iv.next.i41.1, %._crit_edge.us.i.loopexit.unr-lcssa ] ; 2 uses
-  tail call void @llvm.assume(i1 %lcmp.mod309)
-  %gep.i.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i, i64 %indvars.iv.i40.epil.init ; 2 uses
+scalar.ph279.epil.preheader:                      ; preds = %._crit_edge.us.i.loopexit.unr-lcssa, %scalar.ph279.epil.preheader
+  %indvars.iv.i40.epil.init = phi i64 [ %indvars.iv.next.i41.1, %scalar.ph279.epil.preheader ], [ %indvars.iv.i40.unr, %._crit_edge.us.i.loopexit.unr-lcssa ] ; 4 uses
+  %gep.i = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i, i64 %indvars.iv.i40.epil.init ; 2 uses
+  %7 = load i64, ptr %gep.i, align 8, !tbaa !53
+  %gep81.i = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i, i64 %indvars.iv.i40.epil.init ; 2 uses
+  %8 = load i64, ptr %gep81.i, align 8, !tbaa !53
+  store i64 %8, ptr %gep.i, align 8, !tbaa !53
+  store i64 %7, ptr %gep81.i, align 8, !tbaa !53
+  %indvars.iv.next.i41 = add nuw nsw i64 %indvars.iv.i40.epil.init, 1 ; 2 uses
+  %gep.i.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i, i64 %indvars.iv.next.i41 ; 2 uses
   %i.ea = load i64, ptr %gep.i.epil, align 8, !tbaa !53
-  %gep81.i.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i, i64 %indvars.iv.i40.epil.init ; 2 uses
+  %gep81.i.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i, i64 %indvars.iv.next.i41 ; 2 uses
   %i.eb = load i64, ptr %gep81.i.epil, align 8, !tbaa !53
   store i64 %i.eb, ptr %gep.i.epil, align 8, !tbaa !53
   store i64 %i.ea, ptr %gep81.i.epil, align 8, !tbaa !53
-  br label %._crit_edge.us.i
+  %indvars.iv.next.i41.1 = add nuw nsw i64 %indvars.iv.i40.epil.init, 2 ; 2 uses
+  %exitcond.not.i42.1 = icmp eq i64 %indvars.iv.next.i41.1, %i.dc
+  br i1 %exitcond.not.i42.1, label %._crit_edge.us.i, label %scalar.ph279.epil.preheader, !llvm.loop !94
 
-._crit_edge.us.i:                                 ; preds = %vector.body288, %scalar.ph279.epil.preheader, %._crit_edge.us.i.loopexit.unr-lcssa
+._crit_edge.us.i:                                 ; preds = %._crit_edge.us.i.loopexit.unr-lcssa, %scalar.ph279.epil.preheader, %middle.block295
   %i.ec = getelementptr inbounds nuw [8 x i8], ptr %.061.us.i, i64 %i.da ; 2 uses
   %i.ed = icmp ult ptr %i.ec, %i.ao
   br i1 %i.ed, label %.preheader.us.i, label %Abc_TtSwapAdjacent.exit, !llvm.loop !7
@@ -430,18 +433,19 @@ bb.p:                                             ; preds = %bb.n
   %i.fw = trunc i64 %indvars.iv to i32
   %i.fx = add i32 %i.fw, -5
   %i.fy = shl nuw i32 1, %i.fx
-  %i.fz = select i1 %i.fv, i32 1, i32 %i.fy       ; 7 uses
+  %i.fz = select i1 %i.fv, i32 1, i32 %i.fy
+  %.fr305 = freeze i32 %i.fz                      ; 5 uses
   br i1 %i.o, label %.thread137, label %.preheader.lr.ph.i45
 
 .preheader.lr.ph.i45:                             ; preds = %bb.p
-  %i.ga = icmp sgt i32 %i.fz, 0
-  %i.gb = shl i32 %i.fz, 2                        ; 2 uses
+  %i.ga = icmp sgt i32 %.fr305, 0
+  %i.gb = shl i32 %.fr305, 2                      ; 2 uses
   %i.gc = sext i32 %i.gb to i64                   ; 3 uses
   br i1 %i.ga, label %.preheader.us.preheader.i46, label %.thread137
 
 .preheader.us.preheader.i46:                      ; preds = %.preheader.lr.ph.i45
-  %i.gd = shl nuw nsw i32 %i.fz, 1
-  %i.ge = zext nneg i32 %i.fz to i64              ; 6 uses
+  %i.gd = shl nuw nsw i32 %.fr305, 1
+  %i.ge = zext nneg i32 %.fr305 to i64            ; 8 uses
   %i.gf = zext nneg i32 %i.gd to i64              ; 2 uses
   %i.gg = shl nsw i64 %i.gc, 3                    ; 4 uses
   %i.gh = shl nuw nsw i64 %i.gf, 3                ; 2 uses
@@ -457,17 +461,16 @@ bb.p:                                             ; preds = %bb.n
   %i.gn = or disjoint i64 %i.gg, %umin
   %i.go = sub i64 %i.gl, %i.gn
   %scevgep226 = getelementptr i8, ptr %0, i64 %i.gi
-  %min.iters.check228 = icmp ult i32 %i.fz, 4
+  %min.iters.check228 = icmp ult i32 %.fr305, 4
   %invariant.gep322 = getelementptr i8, ptr %0, i64 %i.gj
   %invariant.gep324 = getelementptr i8, ptr %0, i64 %i.gi
   %invariant.gep326 = getelementptr i8, ptr %invariant.gep324, i64 %i.gh
   %stride.check = icmp slt i32 %i.gb, 0
-  %n.vec231 = and i64 %i.ge, 2147483644
-  %xtraiter310 = and i64 %i.ge, 1
-  %i.gp = icmp eq i32 %i.fz, 1
-  %unroll_iter313 = and i64 %i.ge, 2147483646
-  %lcmp.mod311.not = icmp eq i64 %xtraiter310, 0
-  %lcmp.mod312 = trunc i32 %i.fz to i1
+  %xtraiter310 = and i64 %i.ge, 2147483644        ; 3 uses
+  %i.gp = icmp eq i64 %xtraiter310, %i.ge
+  %unroll_iter313 = and i64 %i.ge, 1
+  %lcmp.mod311.not = icmp eq i64 %unroll_iter313, 0
+  %9 = add nsw i64 %i.ge, -1
   br label %.preheader.us.i47
 
 .preheader.us.i47:                                ; preds = %._crit_edge.us.i56, %.preheader.us.preheader.i46
@@ -475,9 +478,6 @@ bb.p:                                             ; preds = %bb.n
   %invariant.gep.i49 = getelementptr inbounds nuw [8 x i8], ptr %.061.us.i48, i64 %i.ge ; 4 uses
   %invariant.gep80.i50 = getelementptr inbounds nuw [8 x i8], ptr %.061.us.i48, i64 %i.gf ; 4 uses
   br i1 %min.iters.check228, label %scalar.ph227.preheader, label %vector.memcheck229
-
-scalar.ph227.preheader:                           ; preds = %vector.memcheck229, %.preheader.us.i47
-  br i1 %i.gp, label %scalar.ph227.epil.preheader, label %scalar.ph227.a
 
 vector.memcheck229:                               ; preds = %.preheader.us.i47
   %i.gq = udiv i64 %i.go, %umax
@@ -507,45 +507,51 @@ vector.body232:                                   ; preds = %vector.memcheck229,
   store <2 x i64> %wide.load234, ptr %i.gx, align 8, !tbaa !53, !alias.scope !114
   store <2 x i64> %wide.load235, ptr %i.gy, align 8, !tbaa !53, !alias.scope !114
   %index.next238 = add nuw i64 %index233, 4       ; 2 uses
-  %i.gz = icmp eq i64 %index.next238, %n.vec231
-  br i1 %i.gz, label %._crit_edge.us.i56, label %vector.body232, !llvm.loop !100
+  %i.gz = icmp eq i64 %index.next238, %xtraiter310
+  br i1 %i.gz, label %middle.block239, label %vector.body232, !llvm.loop !100
 
-scalar.ph227.a:                                   ; preds = %scalar.ph227.preheader, %scalar.ph227.a
-  %indvars.iv.i51 = phi i64 [ %indvars.iv.next.i54.1, %scalar.ph227.a ], [ 0, %scalar.ph227.preheader ] ; 4 uses
-  %niter314 = phi i64 [ %niter314.next.1, %scalar.ph227.a ], [ 0, %scalar.ph227.preheader ]
-  %gep.i52.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i49, i64 %indvars.iv.i51 ; 2 uses
+middle.block239:                                  ; preds = %vector.body232
+  br i1 %i.gp, label %._crit_edge.us.i56, label %scalar.ph227.preheader
+
+scalar.ph227.preheader:                           ; preds = %vector.memcheck229, %.preheader.us.i47, %middle.block239
+  %indvars.iv.i51.ph = phi i64 [ 0, %vector.memcheck229 ], [ 0, %.preheader.us.i47 ], [ %xtraiter310, %middle.block239 ] ; 5 uses
+  br i1 %lcmp.mod311.not, label %._crit_edge.us.i56.loopexit.unr-lcssa, label %scalar.ph227.a
+
+scalar.ph227.a:                                   ; preds = %scalar.ph227.preheader
+  %gep.i52.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i49, i64 %indvars.iv.i51.ph ; 2 uses
   %i.ha = load i64, ptr %gep.i52.a, align 8, !tbaa !53
-  %gep81.i53.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i50, i64 %indvars.iv.i51 ; 2 uses
+  %gep81.i53.a = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i50, i64 %indvars.iv.i51.ph ; 2 uses
   %i.hb = load i64, ptr %gep81.i53.a, align 8, !tbaa !53
   store i64 %i.hb, ptr %gep.i52.a, align 8, !tbaa !53
   store i64 %i.ha, ptr %gep81.i53.a, align 8, !tbaa !53
-  %indvars.iv.next.i54.a = or disjoint i64 %indvars.iv.i51, 1 ; 2 uses
-  %gep.i52.1 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i49, i64 %indvars.iv.next.i54.a ; 2 uses
-  %7 = load i64, ptr %gep.i52.1, align 8, !tbaa !53
-  %gep81.i53.1 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i50, i64 %indvars.iv.next.i54.a ; 2 uses
-  %8 = load i64, ptr %gep81.i53.1, align 8, !tbaa !53
-  store i64 %8, ptr %gep.i52.1, align 8, !tbaa !53
-  store i64 %7, ptr %gep81.i53.1, align 8, !tbaa !53
-  %indvars.iv.next.i54.1 = add nuw nsw i64 %indvars.iv.i51, 2 ; 2 uses
-  %niter314.next.1 = add i64 %niter314, 2         ; 2 uses
-  %niter314.ncmp.1 = icmp eq i64 %niter314.next.1, %unroll_iter313
-  br i1 %niter314.ncmp.1, label %._crit_edge.us.i56.loopexit.unr-lcssa, label %scalar.ph227.a, !llvm.loop !101
+  %indvars.iv.next.i54.a = or disjoint i64 %indvars.iv.i51.ph, 1
+  br label %._crit_edge.us.i56.loopexit.unr-lcssa
 
-._crit_edge.us.i56.loopexit.unr-lcssa:            ; preds = %scalar.ph227.a
-  br i1 %lcmp.mod311.not, label %._crit_edge.us.i56, label %scalar.ph227.epil.preheader
+._crit_edge.us.i56.loopexit.unr-lcssa:            ; preds = %scalar.ph227.a, %scalar.ph227.preheader
+  %indvars.iv.i51.unr = phi i64 [ %indvars.iv.i51.ph, %scalar.ph227.preheader ], [ %indvars.iv.next.i54.a, %scalar.ph227.a ]
+  %10 = icmp eq i64 %indvars.iv.i51.ph, %9
+  br i1 %10, label %._crit_edge.us.i56, label %scalar.ph227.epil.preheader
 
-scalar.ph227.epil.preheader:                      ; preds = %._crit_edge.us.i56.loopexit.unr-lcssa, %scalar.ph227.preheader
-  %indvars.iv.i51.epil.init = phi i64 [ 0, %scalar.ph227.preheader ], [ %indvars.iv.next.i54.1, %._crit_edge.us.i56.loopexit.unr-lcssa ] ; 2 uses
-  tail call void @llvm.assume(i1 %lcmp.mod312)
-  %gep.i52.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i49, i64 %indvars.iv.i51.epil.init ; 2 uses
+scalar.ph227.epil.preheader:                      ; preds = %._crit_edge.us.i56.loopexit.unr-lcssa, %scalar.ph227.epil.preheader
+  %indvars.iv.i51.epil.init = phi i64 [ %indvars.iv.next.i54.1, %scalar.ph227.epil.preheader ], [ %indvars.iv.i51.unr, %._crit_edge.us.i56.loopexit.unr-lcssa ] ; 4 uses
+  %gep.i52 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i49, i64 %indvars.iv.i51.epil.init ; 2 uses
+  %11 = load i64, ptr %gep.i52, align 8, !tbaa !53
+  %gep81.i53 = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i50, i64 %indvars.iv.i51.epil.init ; 2 uses
+  %12 = load i64, ptr %gep81.i53, align 8, !tbaa !53
+  store i64 %12, ptr %gep.i52, align 8, !tbaa !53
+  store i64 %11, ptr %gep81.i53, align 8, !tbaa !53
+  %indvars.iv.next.i54 = add nuw nsw i64 %indvars.iv.i51.epil.init, 1 ; 2 uses
+  %gep.i52.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep.i49, i64 %indvars.iv.next.i54 ; 2 uses
   %i.hc = load i64, ptr %gep.i52.epil, align 8, !tbaa !53
-  %gep81.i53.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i50, i64 %indvars.iv.i51.epil.init ; 2 uses
+  %gep81.i53.epil = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep80.i50, i64 %indvars.iv.next.i54 ; 2 uses
   %i.hd = load i64, ptr %gep81.i53.epil, align 8, !tbaa !53
   store i64 %i.hd, ptr %gep.i52.epil, align 8, !tbaa !53
   store i64 %i.hc, ptr %gep81.i53.epil, align 8, !tbaa !53
-  br label %._crit_edge.us.i56
+  %indvars.iv.next.i54.1 = add nuw nsw i64 %indvars.iv.i51.epil.init, 2 ; 2 uses
+  %exitcond.not.i55.1 = icmp eq i64 %indvars.iv.next.i54.1, %i.ge
+  br i1 %exitcond.not.i55.1, label %._crit_edge.us.i56, label %scalar.ph227.epil.preheader, !llvm.loop !101
 
-._crit_edge.us.i56:                               ; preds = %vector.body232, %scalar.ph227.epil.preheader, %._crit_edge.us.i56.loopexit.unr-lcssa
+._crit_edge.us.i56:                               ; preds = %._crit_edge.us.i56.loopexit.unr-lcssa, %scalar.ph227.epil.preheader, %middle.block239
   %i.he = getelementptr inbounds nuw [8 x i8], ptr %.061.us.i48, i64 %i.gc ; 2 uses
   %i.hf = icmp ult ptr %i.he, %i.ao
   br i1 %i.hf, label %.preheader.us.i47, label %Abc_TtSwapAdjacent.exit65, !llvm.loop !7

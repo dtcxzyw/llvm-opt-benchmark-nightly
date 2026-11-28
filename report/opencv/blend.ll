@@ -202,7 +202,8 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !33   ; 4 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !42
-  %i.d = lshr i32 %i.c, 5                         ; 2 uses
+  %.fr = freeze i32 %i.c
+  %i.d = lshr i32 %.fr, 5                         ; 2 uses
   %i.e = and i32 %i.d, 127
   %i.f = add nuw nsw i32 %i.e, 1                  ; 6 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 12

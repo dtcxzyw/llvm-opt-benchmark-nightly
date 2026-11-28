@@ -204,7 +204,7 @@ scalar.ph1278:                                    ; preds = %vector.body1280
   br i1 %i.bt, label %thread-pre-split.us, label %.split680.us, !llvm.loop !32
 
 .split680.us:                                     ; preds = %scalar.ph1278, %scalar.ph1272
-  %.us-phi799 = phi i32 [ %.2323.val.us.us789, %scalar.ph1272 ], [ %.3332.val.pr.us, %scalar.ph1278 ] ; 7 uses
+  %.us-phi799 = phi i32 [ %.2323.val.us.us789, %scalar.ph1272 ], [ %.3332.val.pr.us, %scalar.ph1278 ] ; 8 uses
   %.us-phi800 = phi i64 [ %i.ax, %scalar.ph1272 ], [ %i.bl, %scalar.ph1278 ] ; 11 uses
   %.us-phi801 = phi ptr [ %i.ay, %scalar.ph1272 ], [ %i.bm, %scalar.ph1278 ] ; 12 uses
   %.us-phi802 = phi ptr [ %.0325, %scalar.ph1272 ], [ %i.bm, %scalar.ph1278 ]
@@ -228,7 +228,7 @@ bb.e:                                             ; preds = %.split
   br i1 %i.bw, label %lzma_4862e0.exit.thread, label %thread-pre-split.us.us
 
 bb.f:                                             ; preds = %.loopexit614, %.split680.us
-  %.0365 = phi i32 [ 0, %.split680.us ], [ %storemerge, %.loopexit614 ] ; 26 uses
+  %.0365 = phi i32 [ 0, %.split680.us ], [ %storemerge, %.loopexit614 ] ; 27 uses
   %.0357 = phi i32 [ 1, %.split680.us ], [ %.5362, %.loopexit614 ] ; 7 uses
   %.0352 = phi i32 [ 1, %.split680.us ], [ %.4356, %.loopexit614 ] ; 6 uses
   %.0347 = phi i32 [ 0, %.split680.us ], [ %.4351, %.loopexit614 ]
@@ -631,11 +631,11 @@ bb.dg:                                            ; preds = %bb.df
   br i1 %or.cond, label %lzma_4862e0.exit.thread, label %.preheader613.preheader
 
 .preheader613.preheader:                          ; preds = %bb.dg
-  %i.tv = add i32 %.0365, 1
+  %i.tv = add i32 %.0365, 1                       ; 2 uses
   %i.tw = call i32 @llvm.umax.i32(i32 %.us-phi799, i32 %i.tv)
   %i.tx = xor i32 %.0365, -1
   %i.ty = add i32 %i.tw, %i.tx
-  %i.tz = freeze i32 %i.ty                        ; 2 uses
+  %i.tz = freeze i32 %i.ty
   %i.ua = add i32 %.0363, 1                       ; 2 uses
   %i.ub = call i32 @llvm.umin.i32(i32 %i.tz, i32 %i.ua)
   %i.uc = add i32 %i.ub, 1                        ; 3 uses
@@ -659,7 +659,11 @@ vector.scevcheck:                                 ; preds = %.preheader613.prehe
 
 vector.memcheck:                                  ; preds = %vector.scevcheck
   %i.un = getelementptr i8, ptr %.us-phi801, i64 %i.tr ; 2 uses
-  %i.uo = call i32 @llvm.umin.i32(i32 %i.tz, i32 %i.ua)
+  %6 = call i32 @llvm.umax.i32(i32 %.us-phi799, i32 %i.tv)
+  %7 = xor i32 %.0365, -1
+  %8 = add i32 %6, %7
+  %.fr = freeze i32 %8
+  %i.uo = call i32 @llvm.umin.i32(i32 %.fr, i32 %i.ua)
   %i.up = zext i32 %i.uo to i64                   ; 2 uses
   %i.uq = getelementptr i8, ptr %scevgep1261, i64 %i.up
   %i.ur = getelementptr i8, ptr %i.uq, i64 %i.tr  ; 2 uses

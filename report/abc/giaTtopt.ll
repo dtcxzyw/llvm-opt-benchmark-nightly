@@ -205,12 +205,13 @@ bb.r:                                             ; preds = %_ZSt4findIN9__gnu_c
   br i1 %or.cond, label %.loopexit, label %.preheader.lr.ph.split
 
 .preheader.lr.ph.split:                           ; preds = %bb.r
-  %i.bx = shl i32 4, %i.bs                        ; 2 uses
+  %i.bx = shl i32 4, %i.bs
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bz = load ptr, ptr %i.by, align 8, !tbaa !82 ; 5 uses
   %smax = tail call i32 @llvm.smax.i32(i32 %i.bt, i32 1) ; 2 uses
   %i.ca = sext i32 %i.bt to i64                   ; 5 uses
-  %i.cb = sext i32 %i.bx to i64                   ; 4 uses
+  %.fr = freeze i32 %i.bx                         ; 2 uses
+  %i.cb = sext i32 %.fr to i64                    ; 4 uses
   %i.cc = sext i32 %i.bv to i64                   ; 3 uses
   %wide.trip.count119 = zext nneg i32 %smax to i64 ; 5 uses
   %invariant.gep150 = getelementptr [8 x i8], ptr %i.bz, i64 %i.ca ; 2 uses
@@ -223,9 +224,10 @@ bb.r:                                             ; preds = %_ZSt4findIN9__gnu_c
   %i.cg = add nsw i64 %i.ce, %umin
   %i.ch = sub i64 %smax168, %i.cg
   %min.iters.check170 = icmp slt i32 %i.bt, 46
+  %2 = tail call i64 @llvm.umax.i64(i64 %i.cb, i64 1)
   %invariant.op = add i64 %i.ca, %wide.trip.count119
   %invariant.gep208 = getelementptr i8, ptr %i.bz, i64 %i.cd
-  %stride.check = icmp slt i32 %i.bx, 0
+  %stride.check = icmp slt i32 %.fr, 0
   %n.vec172 = and i64 %wide.trip.count119, 2147483644
   %xtraiter195 = and i64 %wide.trip.count119, 1
   %i.ci = icmp slt i32 %i.bt, 2
@@ -244,8 +246,8 @@ scalar.ph169.preheader:                           ; preds = %vector.memcheck, %.
   br i1 %i.ci, label %scalar.ph169.epil.preheader, label %scalar.ph169
 
 vector.memcheck:                                  ; preds = %.preheader
-  %i.cj = udiv i64 %i.ch, %i.cb
-  %i.ck = add nuw nsw i64 %i.cj, %umin
+  %i.cj = udiv i64 %i.ch, %2
+  %i.ck = add i64 %i.cj, %umin
   %i.cl = mul i64 %i.ck, %i.cb                    ; 2 uses
   %.reass = add i64 %i.cl, %invariant.op
   %i.cm = shl i64 %.reass, 3
@@ -648,12 +650,13 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond, label %.critedge2, label %.preheader.lr.ph.split
 
 .preheader.lr.ph.split:                           ; preds = %bb.b
-  %i.j = shl i32 4, %i.e                          ; 2 uses
+  %i.j = shl i32 4, %i.e
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 264
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !82   ; 5 uses
   %smax70 = tail call i32 @llvm.smax.i32(i32 %i.f, i32 1) ; 2 uses
   %i.m = sext i32 %i.f to i64                     ; 5 uses
-  %i.n = sext i32 %i.j to i64                     ; 4 uses
+  %.fr = freeze i32 %i.j                          ; 2 uses
+  %i.n = sext i32 %.fr to i64                     ; 4 uses
   %i.o = sext i32 %i.h to i64                     ; 3 uses
   %wide.trip.count71 = zext nneg i32 %smax70 to i64 ; 5 uses
   %invariant.gep82 = getelementptr [8 x i8], ptr %i.l, i64 %i.m ; 2 uses
@@ -666,9 +669,10 @@ bb.b:                                             ; preds = %bb.a
   %i.s = add nsw i64 %i.q, %umin
   %i.t = sub i64 %smax, %i.s
   %min.iters.check92 = icmp slt i32 %i.f, 46
+  %2 = tail call i64 @llvm.umax.i64(i64 %i.n, i64 1)
   %invariant.op = add i64 %i.m, %wide.trip.count71
   %invariant.gep114 = getelementptr i8, ptr %i.l, i64 %i.p
-  %stride.check = icmp slt i32 %i.j, 0
+  %stride.check = icmp slt i32 %.fr, 0
   %n.vec94 = and i64 %wide.trip.count71, 2147483644
   %xtraiter109 = and i64 %wide.trip.count71, 1
   %i.u = icmp slt i32 %i.f, 2
@@ -687,8 +691,8 @@ scalar.ph91.preheader:                            ; preds = %vector.memcheck, %.
   br i1 %i.u, label %scalar.ph91.epil.preheader, label %scalar.ph91
 
 vector.memcheck:                                  ; preds = %.preheader
-  %i.v = udiv i64 %i.t, %i.n
-  %i.w = add nuw nsw i64 %i.v, %umin
+  %i.v = udiv i64 %i.t, %2
+  %i.w = add i64 %i.v, %umin
   %i.x = mul i64 %i.w, %i.n                       ; 2 uses
   %.reass = add i64 %i.x, %invariant.op
   %i.y = shl i64 %.reass, 3

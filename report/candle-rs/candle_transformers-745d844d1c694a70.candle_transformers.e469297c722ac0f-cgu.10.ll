@@ -205,7 +205,7 @@ bb.a:
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.sroa.2.0.copyload = load ptr, ptr %.sroa.2.0..sroa_idx, align 8, !nonnull !5, !noundef !5 ; 4 uses
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.sroa.3.0.copyload = load i64, ptr %.sroa.3.0..sroa_idx, align 8 ; 3 uses
+  %.sroa.3.0.copyload = load i64, ptr %.sroa.3.0..sroa_idx, align 8 ; 4 uses
   %i.a = load ptr, ptr %0, align 8, !nonnull !5, !align !18, !noundef !5 ; 8 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !38018)
   %i.b = load ptr, ptr %i.a, align 8, !alias.scope !38018, !nonnull !5, !align !18, !noundef !5
@@ -215,7 +215,7 @@ bb.a:
   %i.f = load ptr, ptr %i.e, align 8, !alias.scope !38018, !nonnull !5, !align !18, !noundef !5 ; 2 uses
   %i.g = load i64, ptr %i.f, align 8, !noalias !38019, !noundef !5 ; 4 uses
   %i.h = mul i64 %i.g, %i.d
-  %i.i = mul i64 %i.g, %.sroa.0.0.copyload        ; 3 uses
+  %i.i = mul i64 %i.g, %.sroa.0.0.copyload        ; 4 uses
   %.not.i = icmp eq i64 %i.c, 0
   br i1 %.not.i, label %_RNCNvXs0_NtNtNtCs1dZk1kIfPhr_19candle_transformers6models16segment_anything13image_encoderNtB7_4Add3NtNtCsltEA4u8Pgfu_11candle_core9custom_op9CustomOp37cpu_fwd0Bd_.exit, label %.lr.ph71.i
 
@@ -229,7 +229,7 @@ bb.a:
   %i.p = load ptr, ptr %i.o, align 8, !alias.scope !38018, !nonnull !5, !align !26 ; 4 uses
   %i.q = load ptr, ptr %i.n, align 8, !alias.scope !38018, !nonnull !5, !align !26 ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  %i.s = load i64, ptr %i.r, align 8, !alias.scope !38018 ; 3 uses
+  %i.s = load i64, ptr %i.r, align 8, !alias.scope !38018 ; 4 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.a, i64 48
   %i.u = load ptr, ptr %i.t, align 8, !alias.scope !38018, !nonnull !5, !align !26 ; 4 uses
   %.not72.i = icmp eq i64 %i.g, 0
@@ -249,9 +249,11 @@ bb.a:
   %i.ac = shl i64 %i.ab, 2
   %scevgep110 = getelementptr i8, ptr %i.q, i64 %i.ac
   %scevgep111 = getelementptr i8, ptr %i.p, i64 4
+  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.s, i64 %i.i)
   %scevgep112 = getelementptr i8, ptr %.sroa.2.0.copyload, i64 4
   %i.ad = tail call i64 @llvm.usub.sat.i64(i64 %i.s, i64 %i.i)
-  %i.ae = freeze i64 %i.ad                        ; 2 uses
+  %3 = freeze i64 %i.ad
+  %i.ae = freeze i64 %2
   %invariant.gep163 = getelementptr [4 x i8], ptr %i.u, i64 %i.i
   br label %.lr.ph71.split.i
 
@@ -263,7 +265,7 @@ bb.a:
   %.sroa.03.070.i = phi i64 [ %i.af, %.loopexit.i ], [ 0, %.lr.ph71.split.i.preheader ] ; 6 uses
   %i.af = add nuw i64 %.sroa.03.070.i, 1          ; 2 uses
   %i.ag = load i64, ptr %i.f, align 8, !noalias !38019, !noundef !5 ; 7 uses
-  %i.ah = mul i64 %i.ag, %.sroa.03.070.i          ; 4 uses
+  %i.ah = mul i64 %i.ag, %.sroa.03.070.i          ; 5 uses
   %i.ai = add i64 %i.ah, %i.h                     ; 7 uses
   %.not73.i = icmp eq i64 %i.ag, 0
   br i1 %.not73.i, label %.loopexit.i, label %.lr.ph.i
@@ -276,14 +278,14 @@ bb.a:
   br i1 %.fr.i, label %.lr.ph.split.us.i.preheader, label %.lr.ph.split.i
 
 .lr.ph.split.us.i.preheader:                      ; preds = %.lr.ph.i
-  %i.am = tail call i64 @llvm.umax.i64(i64 %.sroa.3.0.copyload, i64 %i.ah) ; 2 uses
+  %i.am = tail call i64 @llvm.umax.i64(i64 %.sroa.3.0.copyload, i64 %i.ah)
   %i.an = mul i64 %.sroa.03.070.i, %i.ag
   %i.ao = sub i64 %i.am, %i.an
   %i.ap = add i64 %i.ag, -1                       ; 2 uses
   %.fr = freeze i64 %i.ao
   %i.aq = tail call i64 @llvm.umin.i64(i64 %.fr, i64 %i.ap)
   %i.ar = tail call i64 @llvm.usub.sat.i64(i64 %i.k, i64 %i.ai)
-  %i.as = tail call i64 @llvm.umin.i64(i64 %i.aq, i64 %i.ae)
+  %i.as = tail call i64 @llvm.umin.i64(i64 %i.aq, i64 %3)
   %i.at = tail call i64 @llvm.umin.i64(i64 %i.as, i64 %i.ar)
   %i.au = add i64 %i.at, 1                        ; 3 uses
   %min.iters.check = icmp ult i64 %i.au, 13
@@ -293,8 +295,9 @@ vector.memcheck:                                  ; preds = %.lr.ph.split.us.i.p
   %i.av = shl i64 %.sroa.03.070.i, 2
   %i.aw = mul i64 %i.ag, %i.av                    ; 2 uses
   %i.ax = getelementptr i8, ptr %.sroa.2.0.copyload, i64 %i.aw ; 3 uses
+  %4 = tail call i64 @llvm.umax.i64(i64 %.sroa.3.0.copyload, i64 %i.ah)
   %i.ay = mul i64 %.sroa.03.070.i, %i.ag
-  %i.az = sub i64 %i.am, %i.ay
+  %i.az = sub i64 %4, %i.ay
   %.fr123 = freeze i64 %i.az
   %i.ba = tail call i64 @llvm.umin.i64(i64 %.fr123, i64 %i.ap)
   %i.bb = tail call i64 @llvm.usub.sat.i64(i64 %i.k, i64 %i.ai)

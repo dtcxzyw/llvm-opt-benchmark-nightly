@@ -205,6 +205,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.fc = shl i64 %i.fb, 1                        ; 2 uses
   %i.fd = getelementptr i8, ptr %i.ad, i64 %i.fc
   %i.fe = getelementptr i8, ptr %i.fd, i64 %i.ev  ; 5 uses
+  %4 = tail call i64 @llvm.umax.i64(i64 %i.es, i64 1)
   %i.ff = getelementptr i8, ptr %i.ad, i64 %i.fc
   %invariant.gep721 = getelementptr i8, ptr %i.ff, i64 %i.eu
   %invariant.gep723 = getelementptr i8, ptr %i.b, i64 %i.eu
@@ -239,7 +240,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph231
-  %i.fw = udiv i64 %i.ey, %i.es
+  %i.fw = udiv i64 %i.ey, %4
   %i.fx = add i64 %i.fw, %umin
   %i.fy = shl i64 %i.fx, 1
   %i.fz = add i64 %i.fy, 2
@@ -517,6 +518,7 @@ vec.epilog.middle.block568:                       ; preds = %vec.epilog.vector.b
   %i.kh = shl i64 %i.kg, 1                        ; 2 uses
   %i.ki = getelementptr i8, ptr %i.ad, i64 %i.kh
   %i.kj = getelementptr i8, ptr %i.ki, i64 %i.kc  ; 4 uses
+  %5 = tail call i64 @llvm.umax.i64(i64 %i.jz, i64 1)
   %i.kk = getelementptr i8, ptr %i.ad, i64 %i.kh
   %invariant.gep717 = getelementptr i8, ptr %i.kk, i64 %i.kb
   %invariant.gep719 = getelementptr i8, ptr %i.b, i64 %i.kb
@@ -546,7 +548,7 @@ vec.epilog.middle.block568:                       ; preds = %vec.epilog.vector.b
   br i1 %min.iters.check485, label %scalar.ph484.preheader, label %vector.memcheck486
 
 vector.memcheck486:                               ; preds = %.lr.ph220
-  %i.kv = udiv i64 %i.kf, %i.jz
+  %i.kv = udiv i64 %i.kf, %5
   %i.kw = add i64 %i.kv, %umin483
   %i.kx = shl i64 %i.kw, 1
   %i.ky = add i64 %i.kx, 2
@@ -949,8 +951,6 @@ _ZNK2cv10BufferSGBM8initCBufEs.exit.i:            ; preds = %vec.epilog.scalar.p
   %i.pd = or disjoint i64 %i.pa, %umin480
   %i.pe = sub i64 %smax479, %i.pd
   %umax = call i64 @llvm.umax.i64(i64 %i.md, i64 1)
-  %31 = udiv i64 %i.pe, %umax
-  %32 = add i64 %31, %umin480
   %i.pf = mul nsw i64 %i.md, -2
   %i.pg = ashr exact i64 %sext.i75, 31            ; 4 uses
   %umax496 = call i64 @llvm.umax.i64(i64 %i.md, i64 1) ; 2 uses
@@ -975,10 +975,6 @@ _ZNK2cv10BufferSGBM8initCBufEs.exit.i:            ; preds = %vec.epilog.scalar.p
   %invariant.op = add i64 %umin498, 1
   %i.pp = icmp slt i64 %i.pa, 0                   ; 2 uses
   %i.pq = select i1 %i.pp, i64 %i.pf, i64 %i.pa
-  %mul = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %i.pq, i64 %32) ; 2 uses
-  %mul.result = extractvalue { i64, i1 } %mul, 0  ; 2 uses
-  %mul.overflow = extractvalue { i64, i1 } %mul, 1
-  %33 = sub i64 0, %mul.result
   %i.pr = ashr exact i64 %sext.i75, 30
   %i.ps = ashr exact i64 %sext.i75, 29
   %i.pt = ashr exact i64 %sext.i75, 28
@@ -1009,6 +1005,7 @@ _ZNK2cv10BufferSGBM8initCBufEs.exit.i:            ; preds = %vec.epilog.scalar.p
   %lcmp.mod631.not = icmp eq i64 %xtraiter630, 0
   %i.py = add nsw i64 %wide.trip.count1100.i, -1
   %min.iters.check285 = icmp ult i32 %i.kk, 32
+  %31 = call i64 @llvm.umax.i64(i64 %i.md, i64 1)
   %stride.check = icmp slt i64 %i.ov, 0
   %n.vec312 = and i64 %wide.trip.count1100.i, 2147483640 ; 3 uses
   %cmp.n322 = icmp eq i64 %n.vec312, %wide.trip.count1100.i
@@ -1304,8 +1301,14 @@ iter.check515:                                    ; preds = %bb.bw
   br i1 %min.iters.check500, label %.lr.ph1008.i.preheader, label %vector.scevcheck
 
 vector.scevcheck:                                 ; preds = %iter.check515
+  %32 = udiv i64 %i.pe, %umax
+  %33 = add i64 %32, %umin480
+  %mul = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %i.pq, i64 %33) ; 2 uses
+  %mul.result = extractvalue { i64, i1 } %mul, 0  ; 2 uses
+  %mul.overflow = extractvalue { i64, i1 } %mul, 1
+  %34 = sub i64 0, %mul.result
   %i.vh = getelementptr i8, ptr %scevgep481, i64 %mul.result
-  %i.vi = getelementptr i8, ptr %scevgep481, i64 %33
+  %i.vi = getelementptr i8, ptr %scevgep481, i64 %34
   %i.vj = icmp ult ptr %i.vh, %scevgep481
   %i.vk = icmp ugt ptr %i.vi, %scevgep481
   %i.vl = select i1 %i.pp, i1 %i.vk, i1 %i.vj
@@ -1708,10 +1711,10 @@ vec.epilog.scalar.ph357:                          ; preds = %vec.epilog.scalar.p
   br i1 %min.iters.check285, label %scalar.ph.preheader, label %vector.memcheck286
 
 vector.memcheck286:                               ; preds = %.lr.ph1026.i
-  %i.aig = udiv i64 %i.oy, %i.md
-  %i.aih = add nuw nsw i64 %i.aig, %umin
-  %i.aii = shl nuw nsw i64 %i.aih, 1
-  %i.aij = add nuw i64 %i.aii, 2
+  %i.aig = udiv i64 %i.oy, %31
+  %i.aih = add i64 %i.aig, %umin
+  %i.aii = shl i64 %i.aih, 1
+  %i.aij = add i64 %i.aii, 2
   %i.aik = mul i64 %i.aij, %i.md                  ; 2 uses
   %gep659 = getelementptr i8, ptr %invariant.gep658, i64 %i.aik
   %gep661 = getelementptr i8, ptr %invariant.gep660, i64 %i.aik ; 4 uses
@@ -2114,6 +2117,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   %i.pq = shl i64 %i.pp, 1                        ; 2 uses
   %i.pr = getelementptr i8, ptr %i.cm, i64 %i.pq
   %i.ps = getelementptr i8, ptr %i.pr, i64 %i.pj
+  %5 = call i64 @llvm.umax.i64(i64 %i.pg, i64 1)
   %i.pt = getelementptr i8, ptr %i.cm, i64 %i.pq
   %invariant.gep843 = getelementptr i8, ptr %i.pt, i64 %i.pj
   %invariant.gep845 = getelementptr i8, ptr %invariant.gep843, i64 %i.pi
@@ -2147,7 +2151,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph399
-  %i.qg = udiv i64 %i.pn, %i.pg
+  %i.qg = udiv i64 %i.pn, %5
   %i.qh = add i64 %i.qg, %umin
   %i.qi = mul i64 %i.qh, %i.pg
   %i.qj = shl i64 %i.qi, 1                        ; 2 uses
@@ -2550,6 +2554,9 @@ declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_add
 declare i64 @llvm.smax.i64(i64, i64) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.umax.i64(i64, i64) #19
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.vector.reduce.add.v8i16(<8 x i16>) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
@@ -2569,9 +2576,6 @@ declare <8 x i16> @llvm.smin.v8i16(<8 x i16>, <8 x i16>) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.vector.reduce.smin.v8i16(<8 x i16>) #19
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare { i64, i1 } @llvm.umul.with.overflow.i64(i64, i64) #19
