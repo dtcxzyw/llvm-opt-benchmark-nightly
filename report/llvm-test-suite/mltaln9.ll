@@ -205,9 +205,9 @@ bb.m:                                             ; preds = %.thread127.us
   br label %.thread136.us
 
 .thread136.us:                                    ; preds = %bb.k, %.thread118.us, %bb.f, %.thread122.us, %bb.m, %bb.l, %bb.h, %bb.g
-  %i.aj = phi i8 [ %i.ag, %bb.m ], [ %i.ad, %bb.h ], [ %i.ad, %bb.g ], [ %i.ad, %bb.f ], [ %i.ag, %bb.l ], [ %i.ad, %.thread122.us ], [ %i.ag, %.thread118.us ], [ %i.ag, %bb.k ] ; 2 uses
-  %i.ak = phi i8 [ 45, %bb.m ], [ 45, %bb.h ], [ %.pre162, %bb.g ], [ %.pre162, %bb.f ], [ %.pre163, %bb.l ], [ 45, %.thread122.us ], [ 45, %.thread118.us ], [ %.pre163, %bb.k ] ; 2 uses
-  %.13.us = phi i32 [ %spec.select113.us, %bb.m ], [ %spec.select116.us, %bb.h ], [ %spec.select115.us, %bb.g ], [ %spec.select110.us, %bb.f ], [ %spec.select112.us, %bb.l ], [ %spec.select109.us.a, %.thread122.us ], [ %spec.select107.us, %.thread118.us ], [ %spec.select108.us.a, %bb.k ]
+  %i.aj = phi i8 [ %i.ag, %bb.m ], [ %i.ad, %bb.h ], [ %i.ad, %bb.g ], [ %i.ad, %.thread122.us ], [ %i.ag, %bb.l ], [ %i.ad, %bb.f ], [ %i.ag, %bb.k ], [ %i.ag, %.thread118.us ] ; 2 uses
+  %i.ak = phi i8 [ 45, %bb.m ], [ 45, %bb.h ], [ %.pre162, %bb.g ], [ 45, %.thread122.us ], [ %.pre163, %bb.l ], [ %.pre162, %bb.f ], [ %.pre163, %bb.k ], [ 45, %.thread118.us ] ; 2 uses
+  %.13.us = phi i32 [ %spec.select113.us, %bb.m ], [ %spec.select116.us, %bb.h ], [ %spec.select115.us, %bb.g ], [ %spec.select109.us.a, %.thread122.us ], [ %spec.select112.us, %bb.l ], [ %spec.select110.us, %bb.f ], [ %spec.select108.us.a, %bb.k ], [ %spec.select107.us, %.thread118.us ]
   %i.al = sext i8 %i.ak to i64
   %i.am = getelementptr inbounds [512 x i8], ptr @amino_dis, i64 %i.al
   %i.an = sext i8 %i.aj to i64
@@ -392,9 +392,9 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %.thread110.us, %.thread123.us._crit_edge, %.split.us, %.thread118.us, %bb.g, %bb.f
-  %i.am = phi i8 [ %.pre152.pre, %.split.us ], [ %.pre153, %bb.g ], [ %.pre153, %bb.f ], [ %.pre151, %.thread123.us._crit_edge ], [ %.pre152.pre, %.thread118.us ], [ %i.al, %.thread110.us ], [ %i.al, %bb.j ] ; 2 uses
-  %i.an = phi i8 [ %.pre149, %.split.us ], [ %.pre150, %bb.g ], [ 45, %bb.f ], [ %.pre150, %.thread123.us._crit_edge ], [ 45, %.thread118.us ], [ 45, %.thread110.us ], [ %.pre149, %bb.j ] ; 2 uses
-  %.6.us = phi i32 [ %spec.select103.us, %.split.us ], [ %spec.select104.us, %bb.g ], [ 0, %bb.f ], [ 0, %.thread123.us._crit_edge ], [ 0, %.thread118.us ], [ %spec.select101.us, %.thread110.us ], [ %spec.select102.us, %bb.j ]
+  %i.am = phi i8 [ %.pre152.pre, %.split.us ], [ %.pre153, %bb.g ], [ %.pre153, %bb.f ], [ %.pre151, %.thread123.us._crit_edge ], [ %.pre152.pre, %.thread118.us ], [ %i.al, %bb.j ], [ %i.al, %.thread110.us ] ; 2 uses
+  %i.an = phi i8 [ %.pre149, %.split.us ], [ %.pre150, %bb.g ], [ 45, %bb.f ], [ %.pre150, %.thread123.us._crit_edge ], [ 45, %.thread118.us ], [ %.pre149, %bb.j ], [ 45, %.thread110.us ] ; 2 uses
+  %.6.us = phi i32 [ %spec.select103.us, %.split.us ], [ %spec.select104.us, %bb.g ], [ 0, %bb.f ], [ 0, %.thread123.us._crit_edge ], [ 0, %.thread118.us ], [ %spec.select102.us, %bb.j ], [ %spec.select101.us, %.thread110.us ]
   %i.ao = sext i8 %i.an to i64
   %i.ap = getelementptr inbounds [512 x i8], ptr @amino_dis, i64 %i.ao
   %i.aq = sext i8 %i.am to i64

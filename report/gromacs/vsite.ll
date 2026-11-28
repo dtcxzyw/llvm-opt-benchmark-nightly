@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h, %bb.d
   %i.dw = phi i32 [ %i.k, %bb.d ], [ %4, %bb.h ]
   %.pn86 = phi i32 [ %i.du, %bb.d ], [ %i.dv, %bb.h ]
   %.pn = add i32 %.pn86, %i.g
-  %storemerge = sdiv i32 %.pn, %i.g               ; 5 uses
+  %storemerge = sdiv i32 %.pn, %i.g               ; 4 uses
   store i32 %storemerge, ptr %i.d, align 4, !tbaa !90
   %i.dx = load ptr, ptr @debug, align 8, !tbaa !350 ; 2 uses
   %.not69 = icmp eq ptr %i.dx, null
@@ -268,8 +268,8 @@ _ZNSt6vectorIiSaIiEE6resizeEm.exit:               ; preds = %bb.l, %bb.m, %bb.n,
   br i1 %lcmp.mod.not, label %._crit_edge, label %.epil.preheader
 
 .epil.preheader:                                  ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph117
-  %indvars.iv140.epil.init = phi i64 [ 0, %.lr.ph117 ], [ %indvars.iv.next141.1, %._crit_edge.loopexit.unr-lcssa ] ; 3 uses
-  %.057115.epil.init = phi i32 [ 0, %.lr.ph117 ], [ %.1.1, %._crit_edge.loopexit.unr-lcssa ] ; 2 uses
+  %indvars.iv140.epil.init = phi i64 [ 0, %.lr.ph117 ], [ %indvars.iv.next141.1, %._crit_edge.loopexit.unr-lcssa ] ; 2 uses
+  %.057115.epil.init = phi i32 [ 0, %.lr.ph117 ], [ %.1.1, %._crit_edge.loopexit.unr-lcssa ]
   %lcmp.mod283 = trunc i32 %4 to i1
   tail call void @llvm.assume(i1 %lcmp.mod283)
   %i.er = getelementptr inbounds nuw [4 x i8], ptr %i.eo, i64 %indvars.iv140.epil.init
@@ -279,10 +279,6 @@ _ZNSt6vectorIiSaIiEE6resizeEm.exit:               ; preds = %bb.l, %bb.m, %bb.n,
   %i.ev = getelementptr inbounds nuw [4 x i8], ptr %i.eu, i64 %indvars.iv140.epil.init
   %..057115.epil = select i1 %i.et, i32 -1, i32 %.057115.epil.init
   store i32 %..057115.epil, ptr %i.ev, align 4, !tbaa !90
-  %9 = add nsw i32 %.057115.epil.init, 1
-  %10 = mul nsw i32 %storemerge, %9
-  %11 = zext i32 %10 to i64
-  %12 = icmp eq i64 %indvars.iv140.epil.init, %11 ; 0 uses
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.epil.preheader, %._crit_edge.loopexit.unr-lcssa, %_ZNSt6vectorIiSaIiEE6resizeEm.exit

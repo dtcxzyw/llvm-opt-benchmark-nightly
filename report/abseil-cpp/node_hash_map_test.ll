@@ -205,27 +205,21 @@ bb.al:                                            ; preds = %bb.ak
   call void @llvm.assume(i1 %lcmp.mod470)
   %i.ih = getelementptr inbounds nuw i8, ptr %.sroa.0.0276.epil.init, i64 1 ; 2 uses
   %i.ii = getelementptr inbounds nuw i8, ptr %.sroa.8.0275.epil.init, i64 8 ; 2 uses
-  %i.ij = load i8, ptr %i.ih, align 1, !tbaa !170 ; 2 uses
+  %i.ij = load i8, ptr %i.ih, align 1, !tbaa !170
   %i.ik = icmp slt i8 %i.ij, -1
-  br i1 %i.ik, label %.lr.ph.i.i.i116.epil, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17NodeHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEJEE8iterator21skip_empty_or_deletedEv.exit.i.i115.epil
+  br i1 %i.ik, label %.lr.ph.i.i.i116.epil, label %._crit_edge280
 
 .lr.ph.i.i.i116.epil:                             ; preds = %.lr.ph279.epil.preheader, %.lr.ph.i.i.i116.epil
   %i.il = phi ptr [ %i.io, %.lr.ph.i.i.i116.epil ], [ %i.ii, %.lr.ph279.epil.preheader ]
   %i.im = phi ptr [ %i.in, %.lr.ph.i.i.i116.epil ], [ %i.ih, %.lr.ph279.epil.preheader ]
   %i.in = getelementptr inbounds nuw i8, ptr %i.im, i64 1 ; 2 uses
   %i.io = getelementptr inbounds nuw i8, ptr %i.il, i64 8 ; 2 uses
-  %i.ip = load i8, ptr %i.in, align 1, !tbaa !170 ; 2 uses
+  %i.ip = load i8, ptr %i.in, align 1, !tbaa !170
   %i.iq = icmp slt i8 %i.ip, -1
-  br i1 %i.iq, label %.lr.ph.i.i.i116.epil, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17NodeHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEJEE8iterator21skip_empty_or_deletedEv.exit.i.i115.epil, !llvm.loop !30
+  br i1 %i.iq, label %.lr.ph.i.i.i116.epil, label %._crit_edge280, !llvm.loop !30
 
-_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17NodeHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEJEE8iterator21skip_empty_or_deletedEv.exit.i.i115.epil: ; preds = %.lr.ph.i.i.i116.epil, %.lr.ph279.epil.preheader
-  %.sroa.8.1.epil = phi ptr [ %i.ii, %.lr.ph279.epil.preheader ], [ %i.io, %.lr.ph.i.i.i116.epil ]
-  %14 = phi i8 [ %i.ij, %.lr.ph279.epil.preheader ], [ %i.ip, %.lr.ph.i.i.i116.epil ]
-  %15 = icmp eq i8 %14, -1                        ; 0 uses
-  br label %._crit_edge280
-
-._crit_edge280:                                   ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17NodeHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEJEE8iterator21skip_empty_or_deletedEv.exit.i.i115.epil, %._crit_edge280.loopexit.unr-lcssa, %.loopexit
-  %.sroa.8.0.lcssa = phi ptr [ %.sroa.6.0.i.i107, %.loopexit ], [ %.sroa.8.1.1, %._crit_edge280.loopexit.unr-lcssa ], [ %.sroa.8.1.epil, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_17NodeHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_EEJEE8iterator21skip_empty_or_deletedEv.exit.i.i115.epil ]
+._crit_edge280:                                   ; preds = %.lr.ph279.epil.preheader, %.lr.ph.i.i.i116.epil, %._crit_edge280.loopexit.unr-lcssa, %.loopexit
+  %.sroa.8.0.lcssa = phi ptr [ %.sroa.6.0.i.i107, %.loopexit ], [ %.sroa.8.1.1, %._crit_edge280.loopexit.unr-lcssa ], [ %i.ii, %.lr.ph279.epil.preheader ], [ %i.io, %.lr.ph.i.i.i116.epil ]
   %i.ir = load ptr, ptr %i.a, align 8, !tbaa !244 ; 2 uses
   %.not.i113 = icmp eq ptr %i.ir, null
   br i1 %.not.i113, label %_ZN7testing19MatchResultListenerlsImEERS0_RKT_.exit.thread, label %bb.am

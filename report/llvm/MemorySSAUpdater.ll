@@ -205,12 +205,12 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 _ZN4llvm3Use14removeFromListEv.exit.i.i.i.i:      ; preds = %bb.i, %_ZN4llvm15SmallVectorImplINS_6WeakVHEE5clearEv.exit
   store ptr %i.y, ptr %.1.i.i.i, align 8, !tbaa !185
   %.not.i.i.i.i = icmp eq ptr %i.y, null
-  br i1 %.not.i.i.i.i, label %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a, label %bb.j
+  br i1 %.not.i.i.i.i, label %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit, label %bb.j
 
 bb.j:                                             ; preds = %_ZN4llvm3Use14removeFromListEv.exit.i.i.i.i
   %i.ag = load i8, ptr %i.y, align 8, !tbaa !190
   %i.ah = icmp ugt i8 %i.ag, 10
-  br i1 %i.ah, label %bb.k, label %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a
+  br i1 %i.ah, label %bb.k, label %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit
 
 bb.k:                                             ; preds = %bb.j
   %i.ai = getelementptr inbounds nuw i8, ptr %i.y, i64 16 ; 3 uses
@@ -228,13 +228,15 @@ bb.l:                                             ; preds = %bb.k
 _ZN4llvm3Use9addToListEPPS0_.exit.i.i.i.i.i:      ; preds = %bb.l, %bb.k
   store ptr %i.ai, ptr %i.ab, align 8, !tbaa !189
   store ptr %.1.i.i.i, ptr %i.ai, align 8, !tbaa !164
-  br label %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a
+  br label %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit
 
-_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a: ; preds = %_ZN4llvm3Use14removeFromListEv.exit.i.i.i.i, %bb.j, %_ZN4llvm3Use9addToListEPPS0_.exit.i.i.i.i.i
+_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit: ; preds = %_ZN4llvm3Use14removeFromListEv.exit.i.i.i.i, %bb.j, %_ZN4llvm3Use9addToListEPPS0_.exit.i.i.i.i.i
+  br i1 %2, label %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a, label %_ZNK4llvm9MemorySSA12getBlockDefsEPKNS_10BasicBlockE.exit.thread
+
+_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a: ; preds = %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit
   %i.am = load i32, ptr %i.r, align 8, !tbaa !147 ; 3 uses
-  %.not = icmp ne i32 %i.am, 0
-  %brmerge.not = select i1 %2, i1 %.not, i1 false
-  br i1 %brmerge.not, label %bb.m, label %_ZNK4llvm9MemorySSA12getBlockDefsEPKNS_10BasicBlockE.exit.thread
+  %.not = icmp eq i32 %i.am, 0
+  br i1 %.not, label %_ZNK4llvm9MemorySSA12getBlockDefsEPKNS_10BasicBlockE.exit.thread, label %bb.m
 
 bb.m:                                             ; preds = %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
@@ -418,7 +420,7 @@ bb.w:                                             ; preds = %_ZN4llvm9MemorySSA1
   %.not29 = icmp eq ptr %i.eb, %i.de
   br i1 %.not29, label %._crit_edge, label %.lr.ph
 
-_ZNK4llvm9MemorySSA12getBlockDefsEPKNS_10BasicBlockE.exit.thread: ; preds = %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit
+_ZNK4llvm9MemorySSA12getBlockDefsEPKNS_10BasicBlockE.exit.thread: ; preds = %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit, %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, %_ZN4llvm14MemoryUseOrDef17setDefiningAccessEPNS_12MemoryAccessEb.exit.a
   ret void
 }
 

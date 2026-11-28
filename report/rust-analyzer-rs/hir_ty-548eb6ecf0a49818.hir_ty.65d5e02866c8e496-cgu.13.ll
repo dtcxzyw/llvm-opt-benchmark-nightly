@@ -205,7 +205,7 @@ bb.a:
   br label %bb.r
 
 bb.b:                                             ; preds = %bb.a
-  %i.v = add i64 %i.t, %i.o                       ; 3 uses
+  %i.v = add i64 %i.o, %i.t                       ; 3 uses
   %i.w = icmp ult i64 %i.v, %i.t
   br i1 %i.w, label %.thread37, label %bb.c, !prof !8
 

@@ -81,7 +81,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   br label %arm_current_el.exit
 
 arm_current_el.exit:                              ; preds = %bb.b, %bb.c, %bb.e, %bb.f, %bb.g, %bb.h, %bb.j, %bb.k
-  %.0.i = phi i32 [ 3, %bb.h ], [ %i.s, %bb.e ], [ 1, %bb.k ], [ 0, %bb.f ], [ %i.l, %bb.c ], [ 2, %bb.g ], [ 1, %bb.b ], [ 3, %bb.j ] ; 19 uses
+  %.0.i = phi i32 [ 3, %bb.h ], [ %i.s, %bb.e ], [ 1, %bb.k ], [ 0, %bb.f ], [ %i.l, %bb.c ], [ 2, %bb.g ], [ 1, %bb.b ], [ 3, %bb.j ] ; 20 uses
   %i.aa = tail call i32 @arm_security_space(ptr noundef nonnull %i.a) #3
   %i.ab = and i32 %i.aa, -3
   %i.ac = icmp eq i32 %i.ab, 0                    ; 5 uses
@@ -484,7 +484,7 @@ arm_excp_unmasked.exit159:                        ; preds = %bb.az
 arm_excp_unmasked.exit159.thread208:              ; preds = %bb.at, %.split211, %.split210, %arm_excp_unmasked.exit159, %arm_excp_unmasked.exit140.thread203
   %i.es = and i32 %.2, 64
   %.not102 = icmp eq i32 %i.es, 0
-  %i.et = icmp samesign ugt i32 %.0.i, 1          ; 3 uses
+  %i.et = icmp samesign ugt i32 %.0.i, 1          ; 2 uses
   %or.cond216 = select i1 %.not102, i1 true, i1 %i.et
   br i1 %or.cond216, label %arm_excp_unmasked.exit168.thread, label %bb.bd
 
@@ -588,12 +588,13 @@ arm_excp_unmasked.exit177:                        ; preds = %bb.bo
 
 arm_excp_unmasked.exit177.thread:                 ; preds = %bb.bo, %arm_excp_unmasked.exit177, %arm_excp_unmasked.exit168.thread
   %i.gb = and i32 %.2, 256
-  %.not104 = icmp eq i32 %i.gb, 0
-  %or.cond218 = select i1 %.not104, i1 true, i1 %i.et
+  %.not104 = icmp ne i32 %i.gb, 0
+  %2 = icmp samesign ult i32 %.0.i, 2
+  %or.cond218 = select i1 %.not104, i1 %2, i1 false
   %i.gc = and i64 %i.ad, 134217760
-  %or.cond95.i = icmp ne i64 %i.gc, 32
-  %or.cond236.not = select i1 %or.cond218, i1 true, i1 %or.cond95.i
-  br i1 %or.cond236.not, label %arm_excp_unmasked.exit186.thread, label %arm_excp_unmasked.exit186
+  %or.cond95.i = icmp eq i64 %i.gc, 32
+  %or.cond236.not = select i1 %or.cond218, i1 %or.cond95.i, i1 false
+  br i1 %or.cond236.not, label %arm_excp_unmasked.exit186, label %arm_excp_unmasked.exit186.thread
 
 arm_excp_unmasked.exit186:                        ; preds = %arm_excp_unmasked.exit177.thread
   %i.gd = getelementptr inbounds nuw i8, ptr %0, i64 17064

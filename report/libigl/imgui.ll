@@ -205,7 +205,7 @@ bb.a:
   %i.d = alloca i8, align 1                       ; 5 uses
   %21 = alloca %struct.ImRect, align 8            ; 5 uses
   %i.e = alloca ptr, align 8                      ; 5 uses
-  %.sroa.4856 = alloca %struct.ImGuiLastItemData, align 8 ; 4 uses
+  %.sroa.4855 = alloca %struct.ImGuiLastItemData, align 8 ; 4 uses
   %22 = alloca %struct.ImRect, align 8            ; 5 uses
   %23 = alloca %struct.ImRect, align 16           ; 8 uses
   %24 = alloca %struct.ImRect, align 8            ; 6 uses
@@ -608,9 +608,9 @@ bb.ba:                                            ; preds = %_ZN8ImVectorIjE9pus
   %i.kq = phi i32 [ %.pre, %_ZN8ImVectorIjE9push_backERKj.exit ], [ %i.iv, %bb.at ] ; 6 uses
   %i.kr = getelementptr inbounds nuw i8, ptr %i.g, i64 7184 ; 2 uses
   store ptr %.01058, ptr %i.kr, align 8, !tbaa !214
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4856)
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4855)
   %i.ks = getelementptr inbounds nuw i8, ptr %i.g, i64 7368 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856, ptr noundef nonnull align 8 dereferenceable(60) %i.ks, i64 60, i1 false), !tbaa.struct !621
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4855, ptr noundef nonnull align 8 dereferenceable(60) %i.ks, i64 60, i1 false), !tbaa.struct !621
   %i.kt = load ptr, ptr @GImGui, align 8, !tbaa !99 ; 10 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.kt, i64 7184
   %i.kv = load ptr, ptr %i.ku, align 8, !tbaa !214
@@ -717,7 +717,7 @@ _ZN8ImVectorI20ImGuiWindowStackDataE9push_backERKS0_.exit: ; preds = %._ZN8ImVec
   %i.nb = getelementptr inbounds [88 x i8], ptr %i.mz, i64 %i.na ; 11 uses
   store ptr %.01058, ptr %i.nb, align 8
   %.sroa.4856.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.nb, i64 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856, i64 60, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4856.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(60) %.sroa.4855, i64 60, i1 false)
   %.sroa.6857.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.nb, i64 68
   store i16 %i.ky, ptr %.sroa.6857.0..sroa_idx, align 4
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.nb, i64 70
@@ -1120,7 +1120,7 @@ bb.qy:                                            ; preds = %_ZN11ImGuiWindow5Ge
   %i.dlk = phi i8 [ %.pre1146, %_ZN11ImGuiWindow5GetIDEPKcS1_.exit._crit_edge ], [ %.0, %bb.qx ]
   %i.dll = trunc nuw i8 %i.dlk to i1
   %i.dlm = xor i1 %i.dll, true
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4856)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4855)
   ret i1 %i.dlm
 }
 
@@ -1523,7 +1523,6 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.i, label %_ZL16SetCurrentWindowP11ImGuiWindow.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
-  %0 = getelementptr inbounds nuw i8, ptr %i.c, i64 12 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 376
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !271
   %.not = icmp eq ptr %i.k, null
@@ -1554,6 +1553,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.x = getelementptr inbounds nuw i8, ptr %i.l, i64 520
   %i.y = load <4 x float>, ptr %i.w, align 4, !tbaa !75
   store <4 x float> %i.y, ptr %i.x, align 8, !tbaa !75
+  %0 = getelementptr inbounds nuw i8, ptr %i.c, i64 12 ; 2 uses
   %i.z = load i32, ptr %0, align 4, !tbaa !392
   %i.aa = and i32 %i.z, 16777216
   %.not14.a = icmp eq i32 %i.aa, 0

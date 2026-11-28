@@ -205,15 +205,15 @@ _ZN3AAT22hb_aat_apply_context_tD2Ev.exit:         ; preds = %_ZNK16hb_lazy_loade
 define linkonce_odr hidden noundef zeroext i1 @_ZNK3AAT4trak5applyEPNS_22hb_aat_apply_context_tEf(ptr noundef nonnull align 1 dereferenceable(12) %0, ptr noundef %1, float noundef %2) local_unnamed_addr #0 comdat align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %3 = load ptr, ptr %i.a, align 8, !tbaa !490    ; 3 uses
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 112
-  %5 = load float, ptr %4, align 8, !tbaa !611    ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !492  ; 8 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 56
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !612
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !611
   %i.f = and i32 %i.e, -2
   %i.g = icmp eq i32 %i.f, 4
+  %3 = load ptr, ptr %i.a, align 8, !tbaa !490    ; 3 uses
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 112
+  %5 = load float, ptr %4, align 8, !tbaa !612    ; 2 uses
   %i.h = fcmp ogt float %5, 0.000000e+00
   %i.i = select i1 %i.h, float %5, float 1.200000e+01 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 96 ; 2 uses
@@ -616,7 +616,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph.i:                                         ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.l = load i32, ptr %i.k, align 8, !tbaa !612
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !611
   %i.m = and i32 %i.l, -3
   %i.n = icmp ne i32 %i.m, 4
   %wide.trip.count.i = zext i32 %i.h to i64
@@ -766,7 +766,7 @@ hb_buffer_set_flags.exit35:                       ; preds = %hb_buffer_create_si
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 112
   %i.br = load ptr, ptr %i.bq, align 8, !tbaa !587 ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.bt = load i32, ptr %i.bs, align 8, !tbaa !612
+  %i.bt = load i32, ptr %i.bs, align 8, !tbaa !611
   %i.bu = and i32 %i.bt, -3
   %i.bv = icmp ne i32 %i.bu, 4                    ; 6 uses
   %i.bw = add i32 %i.bm, 1                        ; 2 uses
@@ -1169,7 +1169,7 @@ hb_buffer_set_segment_properties.exit:            ; preds = %hb_buffer_set_segme
   %i.ij = load i32, ptr %i.ii, align 8, !tbaa !605 ; 4 uses
   %i.ik = getelementptr inbounds nuw i8, ptr %1, i64 112
   %i.il = load ptr, ptr %i.ik, align 8, !tbaa !587
-  %i.im = load i32, ptr %i.hu, align 8, !tbaa !612
+  %i.im = load i32, ptr %i.hu, align 8, !tbaa !611
   %i.in = and i32 %i.im, -3
   %i.io = icmp eq i32 %i.in, 4                    ; 3 uses
   br i1 %i.io, label %hb_buffer_reverse.exit, label %bb.ay
@@ -1572,7 +1572,7 @@ switch.edge:                                      ; preds = %bb.b
   br i1 %i.t, label %bb.b, label %.loopexit, !llvm.loop !2299
 
 .loopexit:                                        ; preds = %.critedge, %.preheader, %switch.edge, %bb.a
-  %i.u = load i32, ptr %i.a, align 8, !tbaa !612
+  %i.u = load i32, ptr %i.a, align 8, !tbaa !611
   %i.v = icmp eq i32 %i.u, 0
   br i1 %i.v, label %bb.c, label %bb.d
 
@@ -1581,7 +1581,7 @@ bb.c:                                             ; preds = %.loopexit
   %i.x = tail call i32 @hb_script_get_horizontal_direction(i32 noundef %i.w) ; 2 uses
   %i.y = icmp eq i32 %i.x, 0
   %spec.store.select = select i1 %i.y, i32 4, i32 %i.x
-  store i32 %spec.store.select, ptr %i.a, align 8, !tbaa !612
+  store i32 %spec.store.select, ptr %i.a, align 8, !tbaa !611
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %.loopexit
@@ -1984,7 +1984,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 56
-  store i32 %1, ptr %i.d, align 8, !tbaa !612
+  store i32 %1, ptr %i.d, align 8, !tbaa !611
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -1995,7 +1995,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 define i32 @hb_buffer_get_direction(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #8 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !612
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !611
   ret i32 %i.b
 }
 
@@ -2398,7 +2398,7 @@ bb.a:
   %3 = alloca %struct.hb_glyph_info_t, align 4    ; 4 uses
   %4 = alloca %struct.hb_glyph_position_t, align 4 ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !612
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !611
   %i.c = and i32 %i.b, -3
   %i.d = icmp eq i32 %i.c, 5
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
@@ -2801,7 +2801,7 @@ _ZN11hb_buffer_t15clear_positionsEv.exit:         ; preds = %_ZN9hb_font_t17get_
   %i.ab = phi ptr [ %i.t, %_ZN9hb_font_t17get_nominal_glyphEjPjj.exit ], [ %.pre51, %bb.c ] ; 2 uses
   %i.ac = phi i32 [ %i.w, %_ZN9hb_font_t17get_nominal_glyphEjPjj.exit ], [ %.pre, %bb.c ] ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.ae = load i32, ptr %i.ad, align 8, !tbaa !612 ; 3 uses
+  %i.ae = load i32, ptr %i.ad, align 8, !tbaa !611 ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 128 ; 2 uses
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !609 ; 2 uses
   %.not49 = icmp eq i32 %i.ac, 0
@@ -3204,9 +3204,9 @@ hb_font_reference.exit:                           ; preds = %bb.j, %bb.k
   %i.av = load <2 x i32>, ptr %i.at, align 8, !tbaa !322
   store <2 x i32> %i.av, ptr %i.au, align 8, !tbaa !322
   %i.aw = getelementptr inbounds nuw i8, ptr %.0, i64 112
-  %i.ax = load float, ptr %i.aw, align 8, !tbaa !611
+  %i.ax = load float, ptr %i.aw, align 8, !tbaa !612
   %i.ay = getelementptr inbounds nuw i8, ptr %.019.i, i64 112
-  store float %i.ax, ptr %i.ay, align 8, !tbaa !611
+  store float %i.ax, ptr %i.ay, align 8, !tbaa !612
   %i.az = getelementptr inbounds nuw i8, ptr %.0, i64 124
   %i.ba = load i32, ptr %i.az, align 4, !tbaa !308 ; 3 uses
   %.not50 = icmp eq i32 %i.ba, 0
@@ -3609,12 +3609,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
-  %i.e = load float, ptr %i.d, align 8, !tbaa !611
+  %i.e = load float, ptr %i.d, align 8, !tbaa !612
   %i.f = fcmp oeq float %i.e, %1
   br i1 %i.f, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  store float %1, ptr %i.d, align 8, !tbaa !611
+  store float %1, ptr %i.d, align 8, !tbaa !612
   tail call void @_ZN9hb_font_t7changedEv(ptr noundef nonnull align 8 dereferenceable(192) %0)
   br label %bb.d
 
@@ -3626,7 +3626,7 @@ bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
 define float @hb_font_get_ptem(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #8 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %i.b = load float, ptr %i.a, align 8, !tbaa !611
+  %i.b = load float, ptr %i.a, align 8, !tbaa !612
   ret float %i.b
 }
 
@@ -4029,7 +4029,7 @@ _ZN11hb_buffer_t15clear_positionsEv.exit.i:       ; preds = %bb.d, %bb.c, %bb.a
 hb_buffer_get_glyph_positions.exit:               ; preds = %bb.b, %_ZN11hb_buffer_t15clear_positionsEv.exit.i
   %.0.i = phi ptr [ %i.r, %_ZN11hb_buffer_t15clear_positionsEv.exit.i ], [ null, %bb.b ]
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %i.t = load i32, ptr %i.s, align 8, !tbaa !612  ; 4 uses
+  %i.t = load i32, ptr %i.s, align 8, !tbaa !611  ; 4 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 216
   %i.v = load i32, ptr %i.u, align 8, !tbaa !604
   %i.w = and i32 %i.v, 8
@@ -4432,7 +4432,7 @@ bb.a:
   %7 = alloca %struct.hb_ot_shape_fallback_kern_driver_t, align 8 ; 9 uses
   %8 = alloca %"struct.OT::hb_kern_machine_t", align 8 ; 9 uses
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 3 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !612
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !611
   %i.c = and i32 %i.b, -2
   %i.d = icmp eq i32 %i.c, 4
   br i1 %i.d, label %bb.b, label %bb.d
@@ -4484,7 +4484,7 @@ _ZN9hb_font_t24has_glyph_h_kerning_funcEv.exit.thread: ; preds = %tailrecurse.i.
   br i1 %i.s, label %bb.f, label %_ZN9hb_font_t24has_glyph_h_kerning_funcEv.exit
 
 bb.f:                                             ; preds = %_ZN9hb_font_t24has_glyph_h_kerning_funcEv.exit.thread
-  %i.t = load i32, ptr %i.a, align 8, !tbaa !612  ; 2 uses
+  %i.t = load i32, ptr %i.a, align 8, !tbaa !611  ; 2 uses
   %i.u = and i32 %i.t, -3
   %i.v = icmp eq i32 %i.u, 5
   br i1 %i.v, label %bb.g, label %.critedge
@@ -4557,7 +4557,7 @@ _ZN11hb_buffer_t7reverseEv.exit:                  ; preds = %.lr.ph.i8.i.i, %_ZN
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #59
   store ptr %1, ptr %7, align 8, !tbaa !1355
   %i.as = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %i.at = load i32, ptr %i.a, align 8, !tbaa !612
+  %i.at = load i32, ptr %i.a, align 8, !tbaa !611
   store i32 %i.at, ptr %i.as, align 8, !tbaa !1356
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #59
   store ptr %7, ptr %8, align 8, !tbaa !2750
@@ -4806,7 +4806,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !612
+  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !611
   %i.bw = and i32 %i.bv, -2
   %i.bx = icmp eq i32 %i.bw, 4
   %i.by = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -5040,7 +5040,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %2, i64 128
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !609  ; 10 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !612
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !611
   %i.h = and i32 %i.g, -2
   %i.i = icmp eq i32 %i.h, 4                      ; 6 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -5443,7 +5443,7 @@ bb.a:
   %7 = alloca %struct.hb_glyph_info_t, align 4    ; 7 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 8 uses
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 56 ; 10 uses
-  %i.g = load i32, ptr %i.f, align 8, !tbaa !612  ; 3 uses
+  %i.g = load i32, ptr %i.f, align 8, !tbaa !611  ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 208 ; 10 uses
   %i.i = load i8, ptr %i.h, align 8, !tbaa !652
   %i.j = or i8 %i.i, 48
@@ -5846,7 +5846,7 @@ _ZNK11hb_buffer_t9group_endIFbRK15hb_glyph_info_tS3_EEEjjRKT_.exit14.i.i: ; pred
   br i1 %i.hh, label %bb.ak, label %_ZL16hb_form_clustersP11hb_buffer_t.exit.i, !llvm.loop !2908
 
 _ZL16hb_form_clustersP11hb_buffer_t.exit.i:       ; preds = %_ZNK11hb_buffer_t9group_endIFbRK15hb_glyph_info_tS3_EEEjjRKT_.exit14.i.i, %bb.ah, %_ZL23hb_insert_dotted_circleP11hb_buffer_tP9hb_font_t.exit.i
-  %i.hi = load i32, ptr %i.f, align 8, !tbaa !612 ; 4 uses
+  %i.hi = load i32, ptr %i.f, align 8, !tbaa !611 ; 4 uses
   %i.hj = getelementptr inbounds nuw i8, ptr %2, i64 60
   %i.hk = load i32, ptr %i.hj, align 4, !tbaa !693
   %i.hl = call i32 @hb_script_get_horizontal_direction(i32 noundef %i.hk) ; 2 uses
@@ -5929,9 +5929,9 @@ bb.ax:                                            ; preds = %bb.aw, %._crit_edge
   %i.im = load i32, ptr %i.il, align 4, !tbaa !607
   %i.in = icmp eq i32 %i.im, 1
   call void @_ZN11hb_buffer_t14reverse_groupsIFbRK15hb_glyph_info_tS3_EEEvRKT_b(ptr noundef nonnull align 8 dereferenceable(276) %2, ptr noundef nonnull @_ZL23_hb_grapheme_group_funcRK15hb_glyph_info_tS1_, i1 noundef zeroext %i.in)
-  %i.io = load i32, ptr %i.f, align 8, !tbaa !612
+  %i.io = load i32, ptr %i.f, align 8, !tbaa !611
   %i.ip = xor i32 %i.io, 1
-  store i32 %i.ip, ptr %i.f, align 8, !tbaa !612
+  store i32 %i.ip, ptr %i.f, align 8, !tbaa !611
   br label %_ZL26hb_ensure_native_directionP11hb_buffer_t.exit.i
 
 _ZL26hb_ensure_native_directionP11hb_buffer_t.exit.i: ; preds = %bb.ax, %bb.aw
@@ -6109,7 +6109,7 @@ bb.bm:                                            ; preds = %_ZL18hb_ot_rotate_c
   br i1 %.not74.i.i.i.i.i, label %_ZL32hb_ot_shape_setup_masks_fractionPK21hb_ot_shape_context_t.exit.i.i.i.i, label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bm
-  %i.li = load i32, ptr %i.f, align 8, !tbaa !612
+  %i.li = load i32, ptr %i.f, align 8, !tbaa !611
   %i.lj = and i32 %i.li, -3
   %i.lk = icmp eq i32 %i.lj, 4
   br i1 %i.lk, label %bb.bo, label %bb.bp
@@ -6512,7 +6512,7 @@ bb.de:                                            ; preds = %_ZL20hb_ot_substitu
 _ZN11hb_buffer_t15clear_positionsEv.exit.i.i:     ; preds = %bb.de, %_ZL20hb_ot_substitute_prePK21hb_ot_shape_context_t.exit.i
   %i.yi = phi ptr [ %i.yb, %_ZL20hb_ot_substitute_prePK21hb_ot_shape_context_t.exit.i ], [ %.pre32.i47.i, %bb.de ] ; 2 uses
   %i.yj = phi i32 [ %i.yd, %_ZL20hb_ot_substitute_prePK21hb_ot_shape_context_t.exit.i ], [ %.pre30.i.i, %bb.de ] ; 10 uses
-  %i.yk = load i32, ptr %i.f, align 8, !tbaa !612
+  %i.yk = load i32, ptr %i.f, align 8, !tbaa !611
   %i.yl = getelementptr inbounds nuw i8, ptr %2, i64 128 ; 19 uses
   %i.ym = load ptr, ptr %i.yl, align 8, !tbaa !609 ; 4 uses
   %i.yn = and i32 %i.yk, -2
@@ -6793,7 +6793,7 @@ _ZL22hb_ot_position_defaultPK21hb_ot_shape_context_t.exit.i.i: ; preds = %bb.dr,
   br i1 %.not.i7.i49.i, label %bb.dt, label %bb.ds
 
 bb.ds:                                            ; preds = %_ZL22hb_ot_position_defaultPK21hb_ot_shape_context_t.exit.i.i
-  %i.aco = load i32, ptr %i.f, align 8, !tbaa !612
+  %i.aco = load i32, ptr %i.f, align 8, !tbaa !611
   %i.acp = and i32 %i.aco, -3
   %i.acq = icmp eq i32 %i.acp, 4
   br label %bb.dt
@@ -7194,7 +7194,7 @@ _ZL35_hb_glyph_info_is_default_ignorablePK15hb_glyph_info_t.exit.thread.sink.spl
   %i.ahi = getelementptr inbounds nuw i8, ptr %i.ahh, i64 4
   store i32 0, ptr %i.ahi, align 4, !tbaa !617
   store i32 0, ptr %i.ahh, align 4, !tbaa !615
-  %i.ahj = load i32, ptr %i.f, align 8, !tbaa !612
+  %i.ahj = load i32, ptr %i.f, align 8, !tbaa !611
   %i.ahk = and i32 %i.ahj, -2
   %i.ahl = icmp eq i32 %i.ahk, 4
   %..i.i.i.i = select i1 %i.ahl, i64 8, i64 12
@@ -7265,7 +7265,7 @@ bb.es:                                            ; preds = %_ZN9hb_font_t24has_
   br label %_ZL19hb_ot_position_planPK21hb_ot_shape_context_t.exit.i.i
 
 _ZL19hb_ot_position_planPK21hb_ot_shape_context_t.exit.i.i: ; preds = %bb.es, %_ZN9hb_font_t24has_glyph_h_origins_funcEv.exit79.i.i.i
-  %i.aid = load i32, ptr %i.f, align 8, !tbaa !612
+  %i.aid = load i32, ptr %i.f, align 8, !tbaa !611
   %i.aie = and i32 %i.aid, -3
   %i.aif = icmp eq i32 %i.aie, 5
   br i1 %i.aif, label %bb.et, label %_ZL14hb_ot_positionPK21hb_ot_shape_context_t.exit.i
@@ -7668,7 +7668,7 @@ _ZL20hb_ot_shape_internalP21hb_ot_shape_context_t.exit: ; preds = %_ZNK11hb_buff
   %i.atm = load i8, ptr %i.h, align 8, !tbaa !652
   %i.atn = and i8 %i.atm, -49
   store i8 %i.atn, ptr %i.h, align 8, !tbaa !652
-  store i32 %i.g, ptr %i.f, align 8, !tbaa !612
+  store i32 %i.g, ptr %i.f, align 8, !tbaa !611
   ret i32 1
 }
 
@@ -8071,7 +8071,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %i.e = load i32, ptr %i.d, align 8, !tbaa !612
+  %i.e = load i32, ptr %i.d, align 8, !tbaa !611
   %i.f = icmp eq i32 %i.e, 5                      ; 3 uses
   br i1 %i.f, label %bb.d, label %bb.c
 
@@ -8474,7 +8474,7 @@ _ZNK16hb_lazy_loader_tIN2OT4STATE22hb_table_lazy_loader_tIS1_Lj9ELb1EE9hb_face_t
 
 bb.l:                                             ; preds = %bb.g
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %i.al = load float, ptr %i.ak, align 8, !tbaa !611 ; 2 uses
+  %i.al = load float, ptr %i.ak, align 8, !tbaa !612 ; 2 uses
   %i.am = fcmp une float %i.al, 0.000000e+00
   br i1 %i.am, label %common.ret, label %.split30
 
@@ -8877,7 +8877,7 @@ bb.g:                                             ; preds = %.lr.ph109, %bb.x
   %i.bv = load i8, ptr %i.bu, align 1, !tbaa !301
   %i.bw = load ptr, ptr %i.a, align 8, !tbaa !492 ; 4 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 56
-  %i.by = load i32, ptr %i.bx, align 8, !tbaa !612
+  %i.by = load i32, ptr %i.bx, align 8, !tbaa !611
   %i.bz = and i32 %i.by, -2
   %i.ca = trunc i8 %i.bv to i1
   %i.cb = icmp ne i32 %i.bz, 4
@@ -9023,7 +9023,7 @@ _ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit.thread: ; pre
 _ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit.thread96: ; preds = %_ZNK12hb_bit_set_t3hasEj.exit, %_ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit
   %i.ek = phi ptr [ %.pre122, %_ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit ], [ %.pre124, %_ZNK12hb_bit_set_t3hasEj.exit ] ; 2 uses
   %i.el = getelementptr inbounds nuw i8, ptr %i.ek, i64 56
-  %i.em = load i32, ptr %i.el, align 8, !tbaa !612
+  %i.em = load i32, ptr %i.el, align 8, !tbaa !611
   %i.en = and i32 %i.em, -3
   %i.eo = icmp eq i32 %i.en, 5
   %i.ep = load ptr, ptr %i.bg, align 8, !tbaa !490
@@ -9068,7 +9068,7 @@ bb.p:                                             ; preds = %bb.o
   store i8 2, ptr %i.fc, align 2, !tbaa !278
   %i.fd = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fe = getelementptr inbounds nuw i8, ptr %i.fd, i64 56
-  %i.ff = load i32, ptr %i.fe, align 8, !tbaa !612
+  %i.ff = load i32, ptr %i.fe, align 8, !tbaa !611
   %i.fg = and i32 %i.ff, -3
   %i.fh = icmp eq i32 %i.fg, 4
   %i.fi = select i1 %i.fh, i16 -1, i16 1
@@ -9079,7 +9079,7 @@ bb.p:                                             ; preds = %bb.o
   store i8 2, ptr %i.fl, align 2, !tbaa !278
   %i.fm = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 56
-  %i.fo = load i32, ptr %i.fn, align 8, !tbaa !612
+  %i.fo = load i32, ptr %i.fn, align 8, !tbaa !611
   %i.fp = and i32 %i.fo, -3
   %i.fq = icmp eq i32 %i.fp, 4
   %i.fr = select i1 %i.fq, i16 -1, i16 1
@@ -9103,7 +9103,7 @@ bb.p:                                             ; preds = %bb.o
   store i8 2, ptr %i.fu, align 2, !tbaa !278
   %i.fv = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fw = getelementptr inbounds nuw i8, ptr %i.fv, i64 56
-  %i.fx = load i32, ptr %i.fw, align 8, !tbaa !612
+  %i.fx = load i32, ptr %i.fw, align 8, !tbaa !611
   %i.fy = and i32 %i.fx, -3
   %i.fz = icmp eq i32 %i.fy, 4
   %i.ga = select i1 %i.fz, i16 -1, i16 1
@@ -9506,7 +9506,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
 
 .lr.ph:                                           ; preds = %_ZN11hb_buffer_t16unsafe_to_concatEjj.exit
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !612
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !611
   %.fr = freeze i32 %i.cb
   %i.cc = and i32 %.fr, -2
   %i.cd = icmp eq i32 %i.cc, 4
@@ -9909,7 +9909,7 @@ _ZNK2OT4GDEF13get_var_storeEv.exit:               ; preds = %_ZNK16hb_lazy_loade
   store ptr %5, ptr %i.cb, align 8, !tbaa !1713
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 280
   %i.cd = getelementptr inbounds nuw i8, ptr %3, i64 56
-  %i.ce = load i32, ptr %i.cd, align 8, !tbaa !612
+  %i.ce = load i32, ptr %i.cd, align 8, !tbaa !611
   store i32 %i.ce, ptr %i.cc, align 8, !tbaa !1714
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 284 ; 2 uses
   store <4 x i32> <i32 1, i32 -1, i32 0, i32 64>, ptr %i.cf, align 4, !tbaa !322
@@ -10312,7 +10312,7 @@ bb.k:                                             ; preds = %.lr.ph
   %i.bx = load ptr, ptr %i.bg, align 8, !tbaa !609
   %i.by = zext i32 %i.bq to i64                   ; 3 uses
   %i.bz = getelementptr inbounds nuw [20 x i8], ptr %i.bx, i64 %i.by ; 15 uses
-  %i.ca = load i32, ptr %i.bh, align 8, !tbaa !612
+  %i.ca = load i32, ptr %i.bh, align 8, !tbaa !611
   %i.cb = and i32 %i.ca, -2
   %i.cc = icmp eq i32 %i.cb, 4
   %i.cd = load i8, ptr %i.bi, align 4, !tbaa !1694, !range !378, !noundef !291
@@ -10640,7 +10640,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
 
 .lr.ph:                                           ; preds = %_ZN11hb_buffer_t16unsafe_to_concatEjj.exit
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !612
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !611
   %.fr = freeze i32 %i.cb
   %i.cc = and i32 %.fr, -2
   %i.cd = icmp eq i32 %i.cc, 4
@@ -11043,7 +11043,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !612
+  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !611
   %i.bw = and i32 %i.bv, -2
   %i.bx = icmp eq i32 %i.bw, 4
   %i.by = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -11446,7 +11446,7 @@ bb.g:                                             ; preds = %.lr.ph112, %bb.y
 bb.h:                                             ; preds = %bb.g
   %i.bw = load ptr, ptr %i.a, align 8, !tbaa !492 ; 4 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 56
-  %i.by = load i32, ptr %i.bx, align 8, !tbaa !612
+  %i.by = load i32, ptr %i.bx, align 8, !tbaa !611
   %i.bz = and i32 %i.by, -2
   %.not.i67 = icmp sgt i8 %i.bu, -1
   %i.ca = icmp ne i32 %i.bz, 4
@@ -11592,7 +11592,7 @@ _ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit.thread: ; pre
 _ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit.thread98: ; preds = %_ZNK12hb_bit_set_t3hasEj.exit, %_ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit
   %i.ej = phi ptr [ %.pre125, %_ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit ], [ %.pre127, %_ZNK12hb_bit_set_t3hasEj.exit ] ; 2 uses
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ej, i64 56
-  %i.el = load i32, ptr %i.ek, align 8, !tbaa !612
+  %i.el = load i32, ptr %i.ek, align 8, !tbaa !611
   %i.em = and i32 %i.el, -3
   %i.en = icmp eq i32 %i.em, 5
   %i.eo = load ptr, ptr %i.bf, align 8, !tbaa !490
@@ -11637,7 +11637,7 @@ bb.q:                                             ; preds = %bb.p
   store i8 2, ptr %i.fb, align 2, !tbaa !278
   %i.fc = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fd = getelementptr inbounds nuw i8, ptr %i.fc, i64 56
-  %i.fe = load i32, ptr %i.fd, align 8, !tbaa !612
+  %i.fe = load i32, ptr %i.fd, align 8, !tbaa !611
   %i.ff = and i32 %i.fe, -3
   %i.fg = icmp eq i32 %i.ff, 4
   %i.fh = select i1 %i.fg, i16 -1, i16 1
@@ -11648,7 +11648,7 @@ bb.q:                                             ; preds = %bb.p
   store i8 2, ptr %i.fk, align 2, !tbaa !278
   %i.fl = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fm = getelementptr inbounds nuw i8, ptr %i.fl, i64 56
-  %i.fn = load i32, ptr %i.fm, align 8, !tbaa !612
+  %i.fn = load i32, ptr %i.fm, align 8, !tbaa !611
   %i.fo = and i32 %i.fn, -3
   %i.fp = icmp eq i32 %i.fo, 4
   %i.fq = select i1 %i.fp, i16 -1, i16 1
@@ -11672,7 +11672,7 @@ bb.q:                                             ; preds = %bb.p
   store i8 2, ptr %i.ft, align 2, !tbaa !278
   %i.fu = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fv = getelementptr inbounds nuw i8, ptr %i.fu, i64 56
-  %i.fw = load i32, ptr %i.fv, align 8, !tbaa !612
+  %i.fw = load i32, ptr %i.fv, align 8, !tbaa !611
   %i.fx = and i32 %i.fw, -3
   %i.fy = icmp eq i32 %i.fx, 4
   %i.fz = select i1 %i.fy, i16 -1, i16 1
@@ -12075,7 +12075,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
 
 .lr.ph:                                           ; preds = %_ZN11hb_buffer_t16unsafe_to_concatEjj.exit
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !612
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !611
   %.fr = freeze i32 %i.cb
   %i.cc = and i32 %.fr, -2
   %i.cd = icmp eq i32 %i.cc, 4
@@ -12478,7 +12478,7 @@ bb.k:                                             ; preds = %.lr.ph
   %i.bx = load ptr, ptr %i.bg, align 8, !tbaa !609
   %i.by = zext i32 %i.bq to i64                   ; 3 uses
   %i.bz = getelementptr inbounds nuw [20 x i8], ptr %i.bx, i64 %i.by ; 15 uses
-  %i.ca = load i32, ptr %i.bh, align 8, !tbaa !612
+  %i.ca = load i32, ptr %i.bh, align 8, !tbaa !611
   %i.cb = and i32 %i.ca, -2
   %i.cc = icmp eq i32 %i.cb, 4
   %i.cd = load i8, ptr %i.bi, align 4, !tbaa !1741, !range !378, !noundef !291
@@ -12806,7 +12806,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
 
 .lr.ph:                                           ; preds = %_ZN11hb_buffer_t16unsafe_to_concatEjj.exit
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !612
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !611
   %.fr = freeze i32 %i.cb
   %i.cc = and i32 %.fr, -2
   %i.cd = icmp eq i32 %i.cc, 4
@@ -13209,7 +13209,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !612
+  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !611
   %i.bw = and i32 %i.bv, -2
   %i.bx = icmp eq i32 %i.bw, 4
   %i.by = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -13612,7 +13612,7 @@ _ZN9hb_font_t19get_glyph_h_advanceEjb.exit.i:     ; preds = %bb.r, %bb.q, %bb.p
   %i.dw = and i8 %.val139.i, 15
   %i.dx = zext nneg i8 %i.dw to i32
   %.0.i143.i = select i1 %or.cond168.i, i32 1, i32 %i.dx ; 6 uses
-  %i.dy = load i32, ptr %i.m, align 8, !tbaa !612
+  %i.dy = load i32, ptr %i.m, align 8, !tbaa !611
   %i.dz = and i32 %i.dy, -3
   %i.ea = icmp eq i32 %i.dz, 4
   br i1 %i.ea, label %bb.s, label %bb.t
@@ -13764,7 +13764,7 @@ bb.ae:                                            ; preds = %bb.ad
   ]
 
 bb.af:                                            ; preds = %bb.ae, %bb.ae
-  %i.fp = load i32, ptr %i.m, align 8, !tbaa !612
+  %i.fp = load i32, ptr %i.m, align 8, !tbaa !611
   switch i32 %i.fp, label %bb.ai [
     i32 4, label %bb.ag
     i32 5, label %bb.ah
@@ -13895,7 +13895,7 @@ _ZL13position_markPK18hb_ot_shape_plan_tP9hb_font_tP11hb_buffer_tR18hb_glyph_ext
   br label %bb.au
 
 bb.ar:                                            ; preds = %bb.u
-  %i.hq = load i32, ptr %i.m, align 8, !tbaa !612
+  %i.hq = load i32, ptr %i.m, align 8, !tbaa !611
   %i.hr = and i32 %i.hq, -3
   %i.hs = icmp eq i32 %i.hr, 4
   %i.ht = load ptr, ptr %i.e, align 8, !tbaa !609
@@ -14298,7 +14298,7 @@ _ZNR9hb_iter_tI13hb_map_iter_tI17hb_sorted_array_tIKN12hb_aat_map_t13range_flags
 bb.b:                                             ; preds = %"_ZNK4$_54clI13hb_map_iter_tI17hb_sorted_array_tIKN12hb_aat_map_t13range_flags_tEEZNK3AAT5ChainINS7_13ExtendedTypesEE5applyEPNS7_22hb_aat_apply_context_tEPKNS7_33hb_aat_layout_chain_accelerator_tEEUlS4_E_L24hb_function_sortedness_t0ELPv0EERK3$_8SM_TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELSI_0EEEbOSO_OT0_OT1_.exit"
   %i.al = load ptr, ptr %i.l, align 8, !tbaa !492
   %i.am = getelementptr inbounds nuw i8, ptr %i.al, i64 56
-  %i.an = load i32, ptr %i.am, align 8, !tbaa !612
+  %i.an = load i32, ptr %i.am, align 8, !tbaa !611
   %i.ao = and i32 %i.an, -2
   %i.ap = icmp eq i32 %i.ao, 6
   %i.aq = and i32 %i.ab, 128
@@ -14458,7 +14458,7 @@ bb.i:                                             ; preds = %_ZNK3AAT22hb_aat_ap
 bb.j:                                             ; preds = %_ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit.thread88
   %i.dh = load ptr, ptr %i.l, align 8, !tbaa !492 ; 2 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.dh, i64 56
-  %i.dj = load i32, ptr %i.di, align 8, !tbaa !612
+  %i.dj = load i32, ptr %i.di, align 8, !tbaa !611
   %i.dk = and i32 %i.dj, -3
   %i.dl = icmp eq i32 %i.dk, 5
   %i.dm = and i32 %i.ab, 64
@@ -14861,7 +14861,7 @@ _ZNR9hb_iter_tI13hb_map_iter_tI17hb_sorted_array_tIKN12hb_aat_map_t13range_flags
 bb.b:                                             ; preds = %"_ZNK4$_54clI13hb_map_iter_tI17hb_sorted_array_tIKN12hb_aat_map_t13range_flags_tEEZNK3AAT5ChainINS7_13ObsoleteTypesEE5applyEPNS7_22hb_aat_apply_context_tEPKNS7_33hb_aat_layout_chain_accelerator_tEEUlS4_E_L24hb_function_sortedness_t0ELPv0EERK3$_8SM_TnPN12hb_enable_ifIXsr14hb_is_iterableIT_EE5valueEvE4typeELSI_0EEEbOSO_OT0_OT1_.exit"
   %i.ao = load ptr, ptr %i.m, align 8, !tbaa !492
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 56
-  %i.aq = load i32, ptr %i.ap, align 8, !tbaa !612
+  %i.aq = load i32, ptr %i.ap, align 8, !tbaa !611
   %i.ar = and i32 %i.aq, -2
   %i.as = icmp eq i32 %i.ar, 6
   %i.at = icmp samesign ult i16 %i.ad, 128
@@ -15020,7 +15020,7 @@ bb.i:                                             ; preds = %_ZNK3AAT22hb_aat_ap
 bb.j:                                             ; preds = %_ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit.thread88
   %i.dj = load ptr, ptr %i.m, align 8, !tbaa !492 ; 2 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %i.dj, i64 56
-  %i.dl = load i32, ptr %i.dk, align 8, !tbaa !612
+  %i.dl = load i32, ptr %i.dk, align 8, !tbaa !611
   %i.dm = and i32 %i.dl, -3
   %i.dn = icmp eq i32 %i.dm, 5
   %i.do = and i32 %i.ae, 64
@@ -15423,7 +15423,7 @@ bb.g:                                             ; preds = %.lr.ph110, %bb.x
   %.0.i = select i1 %.not.i64, ptr %i.bs, ptr @_hb_NullPool, !prof !266 ; 4 uses
   %i.bt = load ptr, ptr %i.a, align 8, !tbaa !492 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 56
-  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !612
+  %i.bv = load i32, ptr %i.bu, align 8, !tbaa !611
   %i.bw = and i32 %i.bv, -2
   %i.bx = getelementptr inbounds nuw i8, ptr %.057107, i64 4 ; 3 uses
   %i.by = load i32, ptr %i.bx, align 1, !tbaa !276
@@ -15573,7 +15573,7 @@ _ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit.thread96: ; p
   %i.ei = phi ptr [ %.pre123, %_ZNK3AAT22hb_aat_apply_context_t25buffer_intersects_machineEv.exit ], [ %.pre125, %_ZNK12hb_bit_set_t3hasEj.exit ] ; 2 uses
   %i.ej = load i32, ptr %i.bx, align 1, !tbaa !276
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ei, i64 56
-  %i.el = load i32, ptr %i.ek, align 8, !tbaa !612
+  %i.el = load i32, ptr %i.ek, align 8, !tbaa !611
   %i.em = and i32 %i.el, -3
   %i.en = icmp eq i32 %i.em, 5
   %i.eo = and i32 %i.ej, 16
@@ -15621,7 +15621,7 @@ bb.p:                                             ; preds = %bb.o
   store i8 2, ptr %i.fe, align 2, !tbaa !278
   %i.ff = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fg = getelementptr inbounds nuw i8, ptr %i.ff, i64 56
-  %i.fh = load i32, ptr %i.fg, align 8, !tbaa !612
+  %i.fh = load i32, ptr %i.fg, align 8, !tbaa !611
   %i.fi = and i32 %i.fh, -3
   %i.fj = icmp eq i32 %i.fi, 4
   %i.fk = select i1 %i.fj, i16 -1, i16 1
@@ -15632,7 +15632,7 @@ bb.p:                                             ; preds = %bb.o
   store i8 2, ptr %i.fn, align 2, !tbaa !278
   %i.fo = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fp = getelementptr inbounds nuw i8, ptr %i.fo, i64 56
-  %i.fq = load i32, ptr %i.fp, align 8, !tbaa !612
+  %i.fq = load i32, ptr %i.fp, align 8, !tbaa !611
   %i.fr = and i32 %i.fq, -3
   %i.fs = icmp eq i32 %i.fr, 4
   %i.ft = select i1 %i.fs, i16 -1, i16 1
@@ -15656,7 +15656,7 @@ bb.p:                                             ; preds = %bb.o
   store i8 2, ptr %i.fw, align 2, !tbaa !278
   %i.fx = load ptr, ptr %i.a, align 8, !tbaa !492
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 56
-  %i.fz = load i32, ptr %i.fy, align 8, !tbaa !612
+  %i.fz = load i32, ptr %i.fy, align 8, !tbaa !611
   %i.ga = and i32 %i.fz, -3
   %i.gb = icmp eq i32 %i.ga, 4
   %i.gc = select i1 %i.gb, i16 -1, i16 1
@@ -16059,7 +16059,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
 
 .lr.ph:                                           ; preds = %_ZN11hb_buffer_t16unsafe_to_concatEjj.exit
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !612
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !611
   %.fr = freeze i32 %i.cb
   %i.cc = and i32 %.fr, -2
   %i.cd = icmp eq i32 %i.cc, 4
@@ -16462,7 +16462,7 @@ bb.n:                                             ; preds = %.lr.ph
   %i.bz = load ptr, ptr %i.bi, align 8, !tbaa !609
   %i.ca = zext i32 %i.bs to i64                   ; 3 uses
   %i.cb = getelementptr inbounds nuw [20 x i8], ptr %i.bz, i64 %i.ca ; 15 uses
-  %i.cc = load i32, ptr %i.bj, align 8, !tbaa !612
+  %i.cc = load i32, ptr %i.bj, align 8, !tbaa !611
   %i.cd = and i32 %i.cc, -2
   %i.ce = icmp eq i32 %i.cd, 4
   %i.cf = load i8, ptr %i.bk, align 4, !tbaa !2018, !range !378, !noundef !291
@@ -16790,7 +16790,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
 
 .lr.ph:                                           ; preds = %_ZN11hb_buffer_t16unsafe_to_concatEjj.exit
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !612
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !611
   %.fr = freeze i32 %i.cb
   %i.cc = and i32 %.fr, -2
   %i.cd = icmp eq i32 %i.cc, 4
@@ -17193,7 +17193,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
 
 .lr.ph:                                           ; preds = %_ZN11hb_buffer_t16unsafe_to_concatEjj.exit
   %i.ca = getelementptr inbounds nuw i8, ptr %2, i64 56
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !612
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !611
   %.fr = freeze i32 %i.cb
   %i.cc = and i32 %.fr, -2
   %i.cd = icmp eq i32 %i.cc, 4
@@ -17596,7 +17596,7 @@ _ZN11hb_buffer_t15unsafe_to_breakEjj.exit:        ; preds = %bb.e, %bb.f, %bb.g
   %i.bx = getelementptr inbounds nuw i8, ptr %i.f, i64 96
   %i.by = load i32, ptr %i.bx, align 8, !tbaa !605
   %i.bz = getelementptr inbounds nuw i8, ptr %i.f, i64 56 ; 2 uses
-  %i.ca = load i32, ptr %i.bz, align 8, !tbaa !612
+  %i.ca = load i32, ptr %i.bz, align 8, !tbaa !611
   %i.cb = and i32 %i.ca, -2
   %i.cc = icmp eq i32 %i.cb, 4
   %i.cd = getelementptr inbounds nuw [20 x i8], ptr %i.bw, i64 %i.bs ; 2 uses
@@ -17680,7 +17680,7 @@ bb.l:                                             ; preds = %_ZN2OT6Layout9GPOS_
   %i.dr = fptosi float %i.dq to i32               ; 2 uses
   %i.ds = getelementptr inbounds nuw i8, ptr %i.cx, i64 12 ; 2 uses
   store i32 %i.dr, ptr %i.ds, align 4, !tbaa !643
-  %i.dt = load i32, ptr %i.bz, align 8, !tbaa !612
+  %i.dt = load i32, ptr %i.bz, align 8, !tbaa !611
   %i.du = and i32 %i.dt, -2
   %i.dv = icmp eq i32 %i.du, 4
   br i1 %i.dv, label %bb.m, label %bb.n
@@ -18083,7 +18083,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #59
   %i.n = getelementptr inbounds nuw i8, ptr %7, i64 56
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(280) %7, i8 0, i64 280, i1 false)
-  store i32 %i.e, ptr %i.n, align 8, !tbaa !612
+  store i32 %i.e, ptr %i.n, align 8, !tbaa !611
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #59
   call void @_ZN2OT21hb_ot_apply_context_tC2EjP9hb_font_tP11hb_buffer_tP9hb_blob_tPNS_17hb_scalar_cache_tE(ptr noundef nonnull align 8 dereferenceable(384) %8, i32 noundef 1, ptr noundef %i.c, ptr noundef nonnull %7, ptr noundef %i.d, ptr noundef null)
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 4
@@ -18136,7 +18136,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #59
   %i.m = getelementptr inbounds nuw i8, ptr %6, i64 56
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(280) %6, i8 0, i64 280, i1 false)
-  store i32 %3, ptr %i.m, align 8, !tbaa !612
+  store i32 %3, ptr %i.m, align 8, !tbaa !611
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #59
   call void @_ZN2OT21hb_ot_apply_context_tC2EjP9hb_font_tP11hb_buffer_tP9hb_blob_tPNS_17hb_scalar_cache_tE(ptr noundef nonnull align 8 dereferenceable(384) %7, i32 noundef 1, ptr noundef %1, ptr noundef nonnull %6, ptr noundef %2, ptr noundef null)
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
@@ -18539,8 +18539,8 @@ begin_hunk_35_@llvm.vector.reduce.smax.v4i32
 !608 = !{i64 0, i64 4, !322, i64 4, i64 4, !322, i64 8, i64 4, !322, i64 12, i64 4, !278, i64 16, i64 4, !278}
 !609 = !{!582, !579, i64 128}
 !610 = !{i64 0, i64 4, !322, i64 4, i64 4, !322, i64 8, i64 4, !322, i64 12, i64 4, !322, i64 16, i64 4, !278}
-!611 = !{!261, !248, i64 112}
-!612 = !{!582, !513, i64 56}
+!611 = !{!582, !513, i64 56}
+!612 = !{!261, !248, i64 112}
 !613 = !{!261, !248, i64 80}
 !614 = !{!"_ZTS19hb_glyph_position_t", !222, i64 0, !222, i64 4, !222, i64 8, !222, i64 12, !221, i64 16}
 !615 = !{!614, !222, i64 0}

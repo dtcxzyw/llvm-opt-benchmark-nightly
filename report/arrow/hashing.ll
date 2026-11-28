@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %bb.s
   br label %_ZN5arrow8internal12BitmapReader4NextEv.exit.i.i.6
 
 _ZN5arrow8internal12BitmapReader4NextEv.exit.i.i.6: ; preds = %bb.t, %bb.s, %.lr.ph.i.i.6
-  %.sroa.16.1.i.i.6 = phi i64 [ 0, %bb.t ], [ 0, %bb.s ], [ %i.fj, %.lr.ph.i.i.6 ] ; 2 uses
+  %.sroa.16.1.i.i.6 = phi i64 [ 0, %bb.t ], [ 0, %bb.s ], [ %i.fj, %.lr.ph.i.i.6 ]
   %.sroa.9.2.i.i.6 = phi i8 [ %i.fo, %bb.t ], [ %.sroa.9.2.i.i.5, %bb.s ], [ %.sroa.9.2.i.i.5, %.lr.ph.i.i.6 ]
   %exitcond.not.i.i.6 = icmp eq i32 %.sroa.15.0.i, 7
   br i1 %exitcond.not.i.i.6, label %._crit_edge.loopexit.i.i, label %.lr.ph.i.i.7
@@ -219,7 +219,6 @@ _ZN5arrow8internal12BitmapReader4NextEv.exit.i.i.6: ; preds = %bb.t, %bb.s, %.lr
   %.not21.i.i.7 = icmp eq i32 %i.ft, 0
   %i.fu = or disjoint i8 %i.fp, -128
   %spec.select.i32.i.7 = select i1 %.not21.i.i.7, i8 %i.fp, i8 %i.fu
-  %4 = icmp eq i64 %.sroa.16.1.i.i.6, 7           ; 0 uses
   br label %._crit_edge.loopexit.i.i
 
 bb.u:                                             ; preds = %.preheader.split.i

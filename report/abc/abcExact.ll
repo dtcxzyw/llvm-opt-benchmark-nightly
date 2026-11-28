@@ -136,7 +136,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br i1 %i.e, label %.lr.ph.preheader.i, label %Ses_StoreTableHash.exit.thread
 
 .lr.ph.preheader.i:                               ; preds = %bb.c
-  %wide.trip.count.i = zext nneg i32 %i.d to i64  ; 3 uses
+  %wide.trip.count.i = zext nneg i32 %i.d to i64  ; 2 uses
   %i.f = add nsw i32 %i.d, -17
   %or.cond = icmp ult i32 %i.f, -11
   br i1 %or.cond, label %.lr.ph.i.preheader, label %vector.ph
@@ -151,7 +151,6 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   br label %.lr.ph.i
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
-  %n.vec = and i64 %wide.trip.count.i, 28         ; 0 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16
   %wide.load = load <2 x i64>, ptr %1, align 8, !tbaa !14
   %wide.load165 = load <2 x i64>, ptr %i.h, align 8, !tbaa !14
@@ -554,7 +553,7 @@ bb.a:
   br i1 %i.e, label %.lr.ph.preheader.i, label %Ses_StoreTableHash.exit.thread
 
 .lr.ph.preheader.i:                               ; preds = %bb.a
-  %wide.trip.count.i = zext nneg i32 %i.d to i64  ; 3 uses
+  %wide.trip.count.i = zext nneg i32 %i.d to i64  ; 2 uses
   %i.f = add nsw i32 %i.d, -17
   %or.cond = icmp ult i32 %i.f, -11
   br i1 %or.cond, label %.lr.ph.i.preheader, label %vector.ph
@@ -569,7 +568,6 @@ bb.a:
   br label %.lr.ph.i
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
-  %n.vec = and i64 %wide.trip.count.i, 28         ; 0 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16
   %wide.load = load <2 x i64>, ptr %1, align 8, !tbaa !14
   %wide.load89 = load <2 x i64>, ptr %i.h, align 8, !tbaa !14
@@ -774,7 +772,7 @@ bb.a:
   br i1 %i.f, label %.lr.ph.preheader.i, label %Ses_StoreTableHash.exit.thread
 
 .lr.ph.preheader.i:                               ; preds = %bb.a
-  %wide.trip.count.i = zext nneg i32 %i.e to i64  ; 3 uses
+  %wide.trip.count.i = zext nneg i32 %i.e to i64  ; 2 uses
   %i.g = add nsw i32 %i.e, -17
   %or.cond = icmp ult i32 %i.g, -11
   br i1 %or.cond, label %.lr.ph.i.preheader, label %vector.ph
@@ -789,7 +787,6 @@ bb.a:
   br label %.lr.ph.i
 
 vector.ph:                                        ; preds = %.lr.ph.preheader.i
-  %n.vec = and i64 %wide.trip.count.i, 28         ; 0 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %wide.load = load <2 x i64>, ptr %1, align 8, !tbaa !14
   %wide.load123 = load <2 x i64>, ptr %i.i, align 8, !tbaa !14

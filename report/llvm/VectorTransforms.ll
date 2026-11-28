@@ -205,7 +205,7 @@ _ZN4llvm15SmallVectorImplIlE7reserveEm.exit.i.i..lr.ph.preheader.i.i_crit_edge.i
   br label %_ZN4llvm11SmallVectorIlLj6EEC2Em.exit
 
 _ZN4llvm11SmallVectorIlLj6EEC2Em.exit:            ; preds = %_ZN4llvm9to_vectorINS_6detail5zippyINS1_9zip_firstEJNS_8ArrayRefIlEENS4_IbEEEEEEENS_11SmallVectorINSt12remove_constINSt16remove_referenceIDTdecl9adl_beginclsr3stdE7declvalIRT_EEEEE4typeEE4typeEXsr42CalculateSmallVectorDefaultInlinedElementsISH_EE5valueEEEOSB_.exit, %.sink.split.i.i.i
-  %i.dq = load ptr, ptr %6, align 8, !tbaa !105, !noalias !775 ; 2 uses
+  %i.dq = load ptr, ptr %6, align 8, !tbaa !105, !noalias !775
   %i.dr = load i32, ptr %i.q, align 8, !tbaa !52, !noalias !776 ; 2 uses
   %.not6566 = icmp eq i32 %i.dr, 0
   br i1 %.not6566, label %._crit_edge, label %.lr.ph
@@ -231,15 +231,10 @@ _ZN4llvm11SmallVectorIlLj6EEC2Em.exit:            ; preds = %_ZN4llvm9to_vectorI
 .epil.preheader:                                  ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph
   %.069.epil.init = phi i64 [ 0, %.lr.ph ], [ %i.fc, %._crit_edge.loopexit.unr-lcssa ]
   %.sroa.7.068.epil.init = phi i64 [ 0, %.lr.ph ], [ %i.fd, %._crit_edge.loopexit.unr-lcssa ]
-  %.sroa.055.067.epil.init = phi ptr [ %i.dq, %.lr.ph ], [ %i.fe, %._crit_edge.loopexit.unr-lcssa ]
   %lcmp.mod105 = trunc i64 %i.dw to i1
   call void @llvm.assume(i1 %lcmp.mod105)
   %i.dz = getelementptr inbounds nuw [8 x i8], ptr %i.dt, i64 %.sroa.7.068.epil.init
   store i64 %.069.epil.init, ptr %i.dz, align 8, !tbaa !49
-  %9 = getelementptr inbounds nuw i8, ptr %.sroa.055.067.epil.init, i64 8
-  %10 = load ptr, ptr %9, align 8, !tbaa !778, !nonnull !131, !align !132
-  %11 = load i64, ptr %10, align 8, !tbaa !49
-  %12 = icmp eq i64 %11, 1                        ; 0 uses
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.epil.preheader, %._crit_edge.loopexit.unr-lcssa, %_ZN4llvm11SmallVectorIlLj6EEC2Em.exit
@@ -302,7 +297,7 @@ _ZSteqIJRKlRKbEJibEEbRKSt5tupleIJDpT_EERKS4_IJDpT0_EE.exit.1: ; preds = %_ZSteqI
 _ZSteqIJRKlRKbEJibEEbRKSt5tupleIJDpT_EERKS4_IJDpT0_EE.exit.thread.1: ; preds = %_ZSteqIJRKlRKbEJibEEbRKSt5tupleIJDpT_EERKS4_IJDpT0_EE.exit.1, %_ZSteqIJRKlRKbEJibEEbRKSt5tupleIJDpT_EERKS4_IJDpT0_EE.exit.thread
   %i.fc = phi i64 [ %i.eq, %_ZSteqIJRKlRKbEJibEEbRKSt5tupleIJDpT_EERKS4_IJDpT0_EE.exit.thread ], [ %spec.select.1, %_ZSteqIJRKlRKbEJibEEbRKSt5tupleIJDpT_EERKS4_IJDpT0_EE.exit.1 ] ; 2 uses
   %i.fd = add nuw nsw i64 %.sroa.7.068, 2         ; 2 uses
-  %i.fe = getelementptr inbounds nuw i8, ptr %.sroa.055.067, i64 32 ; 2 uses
+  %i.fe = getelementptr inbounds nuw i8, ptr %.sroa.055.067, i64 32
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
   br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %bb.f

@@ -205,7 +205,7 @@ bb.a:
   %3 = alloca %"class.std::vector.8", align 8     ; 17 uses
   %4 = alloca %"class.std::optional.475", align 8 ; 9 uses
   %5 = alloca %"class.std::optional.481", align 8 ; 6 uses
-  %6 = alloca %"class.std::optional.481", align 8 ; 12 uses
+  %6 = alloca %"class.std::optional.481", align 8 ; 13 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca ptr, align 8                      ; 4 uses
@@ -522,11 +522,11 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   store i8 0, ptr %i.ef, align 8
   %i.eh = load i8, ptr %i.dg, align 8, !range !296, !noundef !298
   %i.ei = trunc nuw i8 %i.eh to i1
-  %10 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   br i1 %i.ei, label %_ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS6_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS5_ESA_IS5_NSt5decayISD_E4typeEEEEESt16is_constructibleIS5_JSD_EESt13is_assignableIRS5_SD_EEERS6_E4typeEOSD_.exit, label %_ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS6_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS5_ESA_IS5_NSt5decayISD_E4typeEEEEESt16is_constructibleIS5_JSD_EESt13is_assignableIRS5_SD_EEERS6_E4typeEOSD_.exit.thread
 
 _ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS6_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS5_ESA_IS5_NSt5decayISD_E4typeEEEEESt16is_constructibleIS5_JSD_EESt13is_assignableIRS5_SD_EEERS6_E4typeEOSD_.exit: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit54.thread
   %i.ej = load ptr, ptr %6, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %6, i64 8
   store i64 0, ptr %10, align 8
   store i8 0, ptr %i.ej, align 1
   %.pre.i.i = load ptr, ptr %7, align 8
@@ -540,7 +540,8 @@ _ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9
   %i.el = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
   store ptr %i.el, ptr %6, align 8
   store i8 0, ptr %i.el, align 8
-  store i64 0, ptr %10, align 8
+  %11 = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i64 0, ptr %11, align 8
   store i64 0, ptr %i.eg, align 8
   store i8 1, ptr %i.dg, align 8
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit

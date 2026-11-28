@@ -204,7 +204,7 @@ bb.an:                                            ; preds = %wrmsr.exit94
   store volatile i32 1, ptr @therm_throt_en, align 4
   br label %intel_thermal_supported.exit.thread
 
-intel_thermal_supported.exit.thread:              ; preds = %bb.f, %bb.a, %bb.b, %intel_thermal_supported.exit, %.critedge
+intel_thermal_supported.exit.thread:              ; preds = %bb.a, %bb.b, %bb.f, %intel_thermal_supported.exit, %.critedge
   ret void
 }
 

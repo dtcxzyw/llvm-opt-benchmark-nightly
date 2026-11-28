@@ -1,0 +1,249 @@
+diff --git a/llvm/include/llvm/Transforms/Utils/BasicBlockUtils.h b/llvm/include/llvm/Transforms/Utils/BasicBlockUtils.h
+index 72dc2890ed27cb..7c23a10aa71602 100644
+--- a/llvm/include/llvm/Transforms/Utils/BasicBlockUtils.h
++++ b/llvm/include/llvm/Transforms/Utils/BasicBlockUtils.h
+@@ -96,6 +96,10 @@ DeleteDeadPHIs(BasicBlock *BB, const TargetLibraryInfo *TLI = nullptr,
+                MemorySSAUpdater *MSSAU = nullptr,
+                SmallPtrSetImpl<PHINode *> *KnownNonDeadPHIs = nullptr);
+ 
++/// Erase Terminator and DCE condition if the terminator have any.
++LLVM_ABI void eraseTerminatorAndDCECond(Instruction *TI,
++                                        MemorySSAUpdater *MSSAU = nullptr);
++
+ /// Attempts to merge a block into its predecessor, if possible. The return
+ /// value indicates success or failure.
+ /// By default do not merge blocks if BB's predecessor has multiple successors.
+diff --git a/llvm/lib/Transforms/Utils/BasicBlockUtils.cpp b/llvm/lib/Transforms/Utils/BasicBlockUtils.cpp
+index 20a7191df853fd..1ac79874058a88 100644
+--- a/llvm/lib/Transforms/Utils/BasicBlockUtils.cpp
++++ b/llvm/lib/Transforms/Utils/BasicBlockUtils.cpp
+@@ -233,6 +233,21 @@ bool llvm::DeleteDeadPHIs(BasicBlock *BB, const TargetLibraryInfo *TLI,
+   return Changed;
+ }
+ 
++void llvm::eraseTerminatorAndDCECond(Instruction *TI, MemorySSAUpdater *MSSAU) {
++  Instruction *Cond = nullptr;
++  if (SwitchInst *SI = dyn_cast<SwitchInst>(TI)) {
++    Cond = dyn_cast<Instruction>(SI->getCondition());
++  } else if (CondBrInst *BI = dyn_cast<CondBrInst>(TI)) {
++    Cond = dyn_cast<Instruction>(BI->getCondition());
++  } else if (IndirectBrInst *IBI = dyn_cast<IndirectBrInst>(TI)) {
++    Cond = dyn_cast<Instruction>(IBI->getAddress());
++  }
++
++  TI->eraseFromParent();
++  if (Cond)
++    RecursivelyDeleteTriviallyDeadInstructions(Cond, nullptr, MSSAU);
++}
++
+ bool llvm::MergeBlockIntoPredecessor(BasicBlock *BB, DomTreeUpdater *DTU,
+                                      LoopInfo *LI, MemorySSAUpdater *MSSAU,
+                                      MemoryDependenceResults *MemDep,
+@@ -361,8 +376,8 @@ bool llvm::MergeBlockIntoPredecessor(BasicBlock *BB, DomTreeUpdater *DTU,
+     // Update branch in the predecessor.
+     PredBB_BI->setSuccessor(FallThruPath, NewSucc);
+   } else {
+-    // Delete the unconditional branch from the predecessor.
+-    PredBB->back().eraseFromParent();
++    // Delete the terminator from the predecessor.
++    eraseTerminatorAndDCECond(PredBB->getTerminator(), MSSAU);
+ 
+     // Move terminator instruction.
+     BB->back().moveBeforePreserving(*PredBB, PredBB->end());
+diff --git a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+index 51cfe4b6532432..d87b17aec3217f 100644
+--- a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
++++ b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+@@ -850,22 +850,6 @@ struct ConstantComparesGatherer {
+ 
+ } // end anonymous namespace
+ 
+-static void eraseTerminatorAndDCECond(Instruction *TI,
+-                                      MemorySSAUpdater *MSSAU = nullptr) {
+-  Instruction *Cond = nullptr;
+-  if (SwitchInst *SI = dyn_cast<SwitchInst>(TI)) {
+-    Cond = dyn_cast<Instruction>(SI->getCondition());
+-  } else if (CondBrInst *BI = dyn_cast<CondBrInst>(TI)) {
+-    Cond = dyn_cast<Instruction>(BI->getCondition());
+-  } else if (IndirectBrInst *IBI = dyn_cast<IndirectBrInst>(TI)) {
+-    Cond = dyn_cast<Instruction>(IBI->getAddress());
+-  }
+-
+-  TI->eraseFromParent();
+-  if (Cond)
+-    RecursivelyDeleteTriviallyDeadInstructions(Cond, nullptr, MSSAU);
+-}
+-
+ /// If the terminator is an integer value check, return the value being checked.
+ Value *SimplifyCFGOpt::isValueEqualityComparison(Instruction *TI) {
+   Value *CV = nullptr;
+diff --git a/llvm/test/Transforms/Coroutines/coro-lifetime-end.ll b/llvm/test/Transforms/Coroutines/coro-lifetime-end.ll
+index ea044daa755330..867af3257ee70e 100644
+--- a/llvm/test/Transforms/Coroutines/coro-lifetime-end.ll
++++ b/llvm/test/Transforms/Coroutines/coro-lifetime-end.ll
+@@ -96,7 +96,6 @@ define void @BranchWithoutLifetimeEnd() presplitcoroutine {
+ ; CHECK-NEXT:    store ptr @BranchWithoutLifetimeEnd.destroy, ptr [[DESTROY_ADDR]], align 8
+ ; CHECK-NEXT:    [[TESTVAL:%.*]] = getelementptr inbounds i8, ptr [[VFRAME]], i64 16
+ ; CHECK-NEXT:    call void @consume.i8.array(ptr [[TESTVAL]])
+-; CHECK-NEXT:    [[TMP0:%.*]] = load i8, ptr @testbool, align 1
+ ; CHECK-NEXT:    [[INDEX_ADDR1:%.*]] = getelementptr inbounds i8, ptr [[VFRAME]], i64 116
+ ; CHECK-NEXT:    store i1 false, ptr [[INDEX_ADDR1]], align 1
+ ; CHECK-NEXT:    ret void
+diff --git a/llvm/test/Transforms/LoopDeletion/simplify-then-delete.ll b/llvm/test/Transforms/LoopDeletion/simplify-then-delete.ll
+index 529ee8919bdb38..8764b017c3050a 100644
+--- a/llvm/test/Transforms/LoopDeletion/simplify-then-delete.ll
++++ b/llvm/test/Transforms/LoopDeletion/simplify-then-delete.ll
+@@ -10,7 +10,6 @@ target datalayout = "e-p:64:64:64"
+ define i32 @pmat(i32 %m, i32 %n, ptr %y, i1 %arg) nounwind {
+ ; CHECK-LABEL: @pmat(
+ ; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[CMP4:%.*]] = icmp sgt i32 [[M:%.*]], 0
+ ; CHECK-NEXT:    ret i32 0
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/PGOProfile/chr.ll b/llvm/test/Transforms/PGOProfile/chr.ll
+index 12829512b34747..8c8bd3bac51418 100644
+--- a/llvm/test/Transforms/PGOProfile/chr.ll
++++ b/llvm/test/Transforms/PGOProfile/chr.ll
+@@ -2360,9 +2360,6 @@ bb0:
+ define i64 @test_chr_23(i64 %v0) !prof !14 {
+ ; CHECK-LABEL: @test_chr_23(
+ ; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[V0_FR:%.*]] = freeze i64 [[V0:%.*]]
+-; CHECK-NEXT:    [[TMP0:%.*]] = mul i64 [[V0_FR]], 50
+-; CHECK-NEXT:    [[V10_NOT:%.*]] = icmp eq i64 [[TMP0]], -50
+ ; CHECK-NEXT:    ret i64 99
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/SimplifyCFG/basictest.ll b/llvm/test/Transforms/SimplifyCFG/basictest.ll
+index 0e7fc0a4efa250..e3f51e6d0fe0f0 100644
+--- a/llvm/test/Transforms/SimplifyCFG/basictest.ll
++++ b/llvm/test/Transforms/SimplifyCFG/basictest.ll
+@@ -61,7 +61,6 @@ untaken:
+ define void @test4_no_fold(i32 %a, i32 %b) {
+ ; CHECK-LABEL: @test4_no_fold(
+ ; CHECK-NEXT:  untaken:
+-; CHECK-NEXT:    [[CMP1:%.*]] = icmp eq i32 [[A:%.*]], [[B:%.*]]
+ ; CHECK-NEXT:    ret void
+ ;
+   %cmp1 = icmp eq i32 %a, %b
+diff --git a/llvm/test/Transforms/SimplifyCFG/branch-cond-dont-merge.ll b/llvm/test/Transforms/SimplifyCFG/branch-cond-dont-merge.ll
+index 0f540007b242e2..1de49a4fd138e6 100644
+--- a/llvm/test/Transforms/SimplifyCFG/branch-cond-dont-merge.ll
++++ b/llvm/test/Transforms/SimplifyCFG/branch-cond-dont-merge.ll
+@@ -59,8 +59,8 @@ define void @merge_cbranches(i32 %V) {
+ ; CHECK-NEXT:    [[DIVERGENT_COND:%.*]] = icmp ne i32 [[V:%.*]], 0
+ ; CHECK-NEXT:    [[UNIFORM_COND:%.*]] = call i1 @uniform_result(i1 [[DIVERGENT_COND]])
+ ; CHECK-NEXT:    [[DIVERGENT_COND_NOT:%.*]] = xor i1 [[DIVERGENT_COND]], true
+-; CHECK-NEXT:    [[BRMERGE:%.*]] = select i1 [[UNIFORM_COND]], i1 true, i1 [[DIVERGENT_COND_NOT]]
+-; CHECK-NEXT:    br i1 [[BRMERGE]], label [[EXIT:%.*]], label [[BB3:%.*]], !prof [[PROF2:![0-9]+]]
++; CHECK-NEXT:    [[BRMERGE:%.*]] = select i1 [[UNIFORM_COND]], i1 true, i1 [[DIVERGENT_COND_NOT]], !prof [[PROF2:![0-9]+]]
++; CHECK-NEXT:    br i1 [[BRMERGE]], label [[EXIT:%.*]], label [[BB3:%.*]], !prof [[PROF3:![0-9]+]]
+ ; CHECK:       bb3:
+ ; CHECK-NEXT:    call void @bar()
+ ; CHECK-NEXT:    br label [[EXIT]]
+@@ -82,7 +82,6 @@ exit:
+ define void @uint32_overflow_test(i1 %arg, i1 %arg1) {
+ ; CHECK-LABEL: @uint32_overflow_test(
+ ; CHECK-NEXT:  bb:
+-; CHECK-NEXT:    [[BRMERGE:%.*]] = select i1 [[ARG:%.*]], i1 true, i1 [[ARG1:%.*]]
+ ; CHECK-NEXT:    ret void
+ ;
+ bb:
+diff --git a/llvm/test/Transforms/SimplifyCFG/branch-cond-prop.ll b/llvm/test/Transforms/SimplifyCFG/branch-cond-prop.ll
+index 1dc45a04461f97..e214d669f688b6 100644
+--- a/llvm/test/Transforms/SimplifyCFG/branch-cond-prop.ll
++++ b/llvm/test/Transforms/SimplifyCFG/branch-cond-prop.ll
+@@ -6,7 +6,6 @@ declare void @bar()
+ define void @test(i32 %X, i32 %Y) {
+ ; CHECK-LABEL: @test(
+ ; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[TMP_2:%.*]] = icmp slt i32 [[X:%.*]], [[Y:%.*]]
+ ; CHECK-NEXT:    ret void
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/SimplifyCFG/branch-nested.ll b/llvm/test/Transforms/SimplifyCFG/branch-nested.ll
+index 6c34a1cbda2ac1..9a9d925513a6e1 100644
+--- a/llvm/test/Transforms/SimplifyCFG/branch-nested.ll
++++ b/llvm/test/Transforms/SimplifyCFG/branch-nested.ll
+@@ -343,8 +343,6 @@ define void @fold_nested_branch_same_dest(i1 %cond1, i1 %cond2, i1 %cond3) {
+ ; CHECK-LABEL: define void @fold_nested_branch_same_dest(
+ ; CHECK-SAME: i1 [[COND1:%.*]], i1 [[COND2:%.*]], i1 [[COND3:%.*]]) {
+ ; CHECK-NEXT:  [[ENTRY:.*:]]
+-; CHECK-NEXT:    [[COND2_NOT:%.*]] = xor i1 [[COND2]], true
+-; CHECK-NEXT:    [[BRMERGE:%.*]] = select i1 [[COND1]], i1 true, i1 [[COND2_NOT]]
+ ; CHECK-NEXT:    ret void
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/SimplifyCFG/switch_create-custom-dl.ll b/llvm/test/Transforms/SimplifyCFG/switch_create-custom-dl.ll
+index 45cdea08f1ab10..ffa8f629dd22ff 100644
+--- a/llvm/test/Transforms/SimplifyCFG/switch_create-custom-dl.ll
++++ b/llvm/test/Transforms/SimplifyCFG/switch_create-custom-dl.ll
+@@ -659,7 +659,6 @@ if.end:                                           ; preds = %if.then, %lor.lhs.f
+ define void @test15(i128 %x) nounwind {
+ ; CHECK-LABEL: @test15(
+ ; CHECK-NEXT:  if.end:
+-; CHECK-NEXT:    [[CMP:%.*]] = icmp ugt i128 [[X:%.*]], 2
+ ; CHECK-NEXT:    ret void
+ ;
+   %cmp = icmp ugt i128 %x, 2
+diff --git a/llvm/test/Transforms/SimplifyCFG/switch_create.ll b/llvm/test/Transforms/SimplifyCFG/switch_create.ll
+index d1fc03f4c9d279..1e51f3eb41bcaf 100644
+--- a/llvm/test/Transforms/SimplifyCFG/switch_create.ll
++++ b/llvm/test/Transforms/SimplifyCFG/switch_create.ll
+@@ -755,7 +755,6 @@ if.end:                                           ; preds = %if.then, %lor.lhs.f
+ define void @test15(i128 %x) nounwind {
+ ; CHECK-LABEL: @test15(
+ ; CHECK-NEXT:  if.end:
+-; CHECK-NEXT:    [[CMP:%.*]] = icmp ugt i128 [[X:%.*]], 2
+ ; CHECK-NEXT:    ret void
+ ;
+   %cmp = icmp ugt i128 %x, 2
+diff --git a/llvm/test/Transforms/SimplifyCFG/switch_mask.ll b/llvm/test/Transforms/SimplifyCFG/switch_mask.ll
+index 3ea09f00723c98..24c68d1ab58980 100644
+--- a/llvm/test/Transforms/SimplifyCFG/switch_mask.ll
++++ b/llvm/test/Transforms/SimplifyCFG/switch_mask.ll
+@@ -220,9 +220,6 @@ lor.end:                                          ; preds = %default, %for.end,
+ define i1 @pr88607() {
+ ; CHECK-LABEL: @pr88607(
+ ; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[COND:%.*]] = select i1 false, i32 4, i32 1
+-; CHECK-NEXT:    [[SPEC_SELECT:%.*]] = select i1 false, i32 2, i32 [[COND]]
+-; CHECK-NEXT:    [[COND1:%.*]] = icmp eq i32 [[SPEC_SELECT]], 1
+ ; CHECK-NEXT:    ret i1 false
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/StructurizeCFG/AMDGPU/hoist-zerocost-multiple-rejections.ll b/llvm/test/Transforms/StructurizeCFG/AMDGPU/hoist-zerocost-multiple-rejections.ll
+index 5f7d408219aad8..8f07a1fafbaba1 100644
+--- a/llvm/test/Transforms/StructurizeCFG/AMDGPU/hoist-zerocost-multiple-rejections.ll
++++ b/llvm/test/Transforms/StructurizeCFG/AMDGPU/hoist-zerocost-multiple-rejections.ll
+@@ -42,7 +42,6 @@ define i64 @two_else_predecessors(i1 %r0, i1 %r1, i32 %a, i64 %b) {
+ ; FOLD-NEXT:    [[MODIFIED:%.*]] = add i64 [[B]], 1
+ ; FOLD-NEXT:    [[SPEC_SELECT:%.*]] = select i1 [[R1]], i64 [[UNCHANGED]], i64 [[MODIFIED]]
+ ; FOLD-NEXT:    [[TMP0:%.*]] = select i1 [[R0]], i64 [[UNCHANGED]], i64 [[SPEC_SELECT]]
+-; FOLD-NEXT:    [[TMP1:%.*]] = select i1 [[R0]], i1 true, i1 [[R1]]
+ ; FOLD-NEXT:    ret i64 [[TMP0]]
+ ;
+ entry:
+@@ -109,7 +108,6 @@ define i64 @three_else_predecessors(i1 %r0, i1 %r1, i1 %r2, i32 %a, i64 %b) {
+ ; FOLD-NEXT:    [[MODIFIED:%.*]] = add i64 [[B]], 1
+ ; FOLD-NEXT:    [[SPEC_SELECT:%.*]] = select i1 [[R2]], i64 poison, i64 [[MODIFIED]]
+ ; FOLD-NEXT:    [[TMP0:%.*]] = select i1 [[BRMERGE]], i64 [[UNCHANGED]], i64 [[SPEC_SELECT]]
+-; FOLD-NEXT:    [[TMP1:%.*]] = select i1 [[BRMERGE]], i1 true, i1 [[R2]]
+ ; FOLD-NEXT:    ret i64 [[TMP0]]
+ ;
+ entry:
+@@ -187,13 +185,11 @@ define i64 @store_index(i1 %active, i1 %zero_xy, i1 %range_xy, i1 %above_hi, i1
+ ; FOLD-LABEL: define i64 @store_index(
+ ; FOLD-SAME: i1 [[ACTIVE:%.*]], i1 [[ZERO_XY:%.*]], i1 [[RANGE_XY:%.*]], i1 [[ABOVE_HI:%.*]], i1 [[BELOW_LO:%.*]], i32 [[LINEAR:%.*]]) {
+ ; FOLD-NEXT:  [[ENTRY:.*]]:
+-; FOLD-NEXT:    [[RANGE_XY_INV:%.*]] = xor i1 [[RANGE_XY]], true
+ ; FOLD-NEXT:    br i1 [[ACTIVE]], label %[[START:.*]], label %[[EXIT:.*]]
+ ; FOLD:       [[START]]:
+ ; FOLD-NEXT:    [[ZERO_INDEX:%.*]] = zext i32 [[LINEAR]] to i64
+ ; FOLD-NEXT:    [[RANGE_XY_NOT:%.*]] = xor i1 [[RANGE_XY]], true
+ ; FOLD-NEXT:    [[BRMERGE:%.*]] = select i1 [[ZERO_XY]], i1 true, i1 [[RANGE_XY_NOT]]
+-; FOLD-NEXT:    [[DOTMUX:%.*]] = select i1 [[ZERO_XY]], i1 true, i1 [[RANGE_XY_INV]]
+ ; FOLD-NEXT:    [[BRMERGE5:%.*]] = select i1 [[BRMERGE]], i1 true, i1 [[ABOVE_HI]]
+ ; FOLD-NEXT:    [[ZERO_INDEX_MUX:%.*]] = select i1 [[BRMERGE]], i64 [[ZERO_INDEX]], i64 poison
+ ; FOLD-NEXT:    br i1 [[BRMERGE5]], label %[[EXIT]], label %[[CHECK_LO:.*]]

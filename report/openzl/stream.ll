@@ -205,7 +205,6 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   %i.b = tail call ptr @ZL_NULL_getOperationContext(ptr noundef null) #18 ; 2 uses
   store ptr %i.b, ptr %3, align 8, !tbaa !33
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 4 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !43   ; 2 uses
   %i.e = add i64 %i.d, %1                         ; 3 uses
@@ -274,6 +273,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ah = load i64, ptr %i.ag, align 8, !tbaa !44
   %i.ai = add i64 %i.ah, %i.w
   store i64 %i.ai, ptr %i.ag, align 8, !tbaa !44
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 96
   store i32 1, ptr %4, align 8, !tbaa !41
   br label %STREAM_commitStrings.exit
 
@@ -294,7 +294,8 @@ bb.e:                                             ; preds = %STREAM_invalidateCo
   %i.ao = load i64, ptr %i.an, align 8, !tbaa !44
   %i.ap = add i64 %i.ao, %i.am
   store i64 %i.ap, ptr %i.an, align 8, !tbaa !44
-  store i32 1, ptr %4, align 8, !tbaa !41
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store i32 1, ptr %5, align 8, !tbaa !41
   br label %bb.f
 
 bb.f:                                             ; preds = %.thread, %bb.e, %STREAM_commitStrings.exit

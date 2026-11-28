@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCshMFl0SviwmK_3syn3gen9visit_mut20visit_attr_style_mutNtNtCsluMP4ekZjHw_14diesel_derives10insertable17LifetimeCollectorEB12_(ptr noalias nofree noundef readnone align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readonly align 4 captures(none) dereferenceable(8) %1) unnamed_addr #2 !guid !1900 {
+define hidden void @_RINvNtNtCshMFl0SviwmK_3syn3gen9visit_mut20visit_attr_style_mutNtNtCsluMP4ekZjHw_14diesel_derives10insertable17LifetimeCollectorEB12_(ptr noalias nofree noundef readnone align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readnone align 4 captures(none) dereferenceable(8) %1) unnamed_addr #2 !guid !1900 {
 bb.a:
   ret void
 }
@@ -605,7 +605,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden void @_RINvNtNtCshMFl0SviwmK_3syn3gen9visit_mut30visit_trait_bound_modifier_mutNtNtCsluMP4ekZjHw_14diesel_derives10insertable17LifetimeCollectorEB1c_(ptr noalias nofree noundef readnone align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readonly align 4 captures(none) dereferenceable(8) %1) unnamed_addr #2 !guid !2007 {
+define hidden void @_RINvNtNtCshMFl0SviwmK_3syn3gen9visit_mut30visit_trait_bound_modifier_mutNtNtCsluMP4ekZjHw_14diesel_derives10insertable17LifetimeCollectorEB1c_(ptr noalias nofree noundef readnone align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readnone align 4 captures(none) dereferenceable(8) %1) unnamed_addr #2 !guid !2007 {
 bb.a:
   ret void
 }

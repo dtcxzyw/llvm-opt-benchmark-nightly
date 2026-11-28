@@ -205,8 +205,8 @@ bb.k:                                             ; preds = %.lr.ph126
   %.not3.i63.us = icmp eq i8 %i.ar, 2
   br i1 %.not3.i63.us, label %_RNvXs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos5olecfNtB5_5OlecfNtNtCsg2CeFYmfPbl_8protobuf7message7Message14is_initialized.exit.thread, label %bb.j
 
-_RNvXs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos5olecfNtB5_5OlecfNtNtCsg2CeFYmfPbl_8protobuf7message7Message14is_initialized.exit.thread: ; preds = %bb.i, %bb.h, %.lr.ph, %bb.j, %.lr.ph126, %bb.k, %.lr.ph82.split.us, %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %.lr.ph.split.us, %.critedge
-  %.sroa.0.0 = phi i1 [ false, %bb.k ], [ false, %bb.c ], [ false, %.lr.ph.split.us ], [ false, %bb.a ], [ false, %bb.e ], [ true, %.critedge ], [ false, %bb.d ], [ false, %bb.b ], [ true, %.lr.ph82.split.us ], [ false, %.lr.ph126 ], [ true, %bb.j ], [ false, %.lr.ph ], [ false, %bb.h ], [ false, %bb.i ]
+_RNvXs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules6protos5olecfNtB5_5OlecfNtNtCsg2CeFYmfPbl_8protobuf7message7Message14is_initialized.exit.thread: ; preds = %bb.i, %bb.h, %.lr.ph, %.lr.ph126, %bb.k, %bb.j, %.lr.ph82.split.us, %bb.a, %bb.b, %bb.c, %bb.d, %bb.e, %.lr.ph.split.us, %.critedge
+  %.sroa.0.0 = phi i1 [ true, %bb.j ], [ false, %bb.c ], [ false, %.lr.ph.split.us ], [ false, %bb.a ], [ false, %bb.e ], [ false, %bb.b ], [ false, %bb.d ], [ true, %.critedge ], [ true, %.lr.ph82.split.us ], [ false, %bb.k ], [ false, %.lr.ph126 ], [ false, %.lr.ph ], [ false, %bb.h ], [ false, %bb.i ]
   ret i1 %.sroa.0.0
 }
 

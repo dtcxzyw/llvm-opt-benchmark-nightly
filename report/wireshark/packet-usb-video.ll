@@ -204,9 +204,9 @@ bb.aj:                                            ; preds = %bb.w
   br label %dissect_usb_video_processing_unit.exit.i
 
 dissect_usb_video_processing_unit.exit.i:         ; preds = %bb.aj, %dissect_usb_video_extension_unit.exit.i, %dissect_usb_video_selector_unit.exit.i, %bb.z, %dissect_bmControl.exit.i.i, %bb.w, %dissect_usb_video_camera_terminal.exit.i, %bb.t, %bb.p
-  %.0138.i = phi i8 [ 0, %bb.p ], [ %i.cq, %bb.aj ], [ %i.cq, %bb.w ], [ %i.bi, %bb.t ], [ %i.cq, %dissect_usb_video_selector_unit.exit.i ], [ %i.cq, %dissect_usb_video_extension_unit.exit.i ], [ %i.bi, %dissect_usb_video_camera_terminal.exit.i ], [ %i.cq, %dissect_bmControl.exit.i.i ], [ %i.cq, %bb.z ] ; 3 uses
-  %.0137.i = phi i16 [ 0, %bb.p ], [ 0, %bb.aj ], [ 0, %bb.w ], [ %i.bj, %bb.t ], [ 0, %dissect_usb_video_selector_unit.exit.i ], [ 0, %dissect_usb_video_extension_unit.exit.i ], [ 513, %dissect_usb_video_camera_terminal.exit.i ], [ 0, %dissect_bmControl.exit.i.i ], [ 0, %bb.z ]
-  %.2.i = phi i32 [ %i.be, %bb.p ], [ 4, %bb.aj ], [ 4, %bb.w ], [ %i.bu, %bb.t ], [ %i.ea, %dissect_usb_video_selector_unit.exit.i ], [ %i.fg, %dissect_usb_video_extension_unit.exit.i ], [ %.0.i.i.i, %dissect_usb_video_camera_terminal.exit.i ], [ %i.dj, %dissect_bmControl.exit.i.i ], [ %i.do, %bb.z ] ; 3 uses
+  %.0138.i = phi i8 [ 0, %bb.p ], [ %i.bi, %dissect_usb_video_camera_terminal.exit.i ], [ %i.bi, %bb.t ], [ %i.cq, %bb.aj ], [ %i.cq, %dissect_usb_video_selector_unit.exit.i ], [ %i.cq, %dissect_usb_video_extension_unit.exit.i ], [ %i.cq, %bb.w ], [ %i.cq, %dissect_bmControl.exit.i.i ], [ %i.cq, %bb.z ] ; 3 uses
+  %.0137.i = phi i16 [ 0, %bb.p ], [ 513, %dissect_usb_video_camera_terminal.exit.i ], [ %i.bj, %bb.t ], [ 0, %bb.aj ], [ 0, %dissect_usb_video_selector_unit.exit.i ], [ 0, %dissect_usb_video_extension_unit.exit.i ], [ 0, %bb.w ], [ 0, %dissect_bmControl.exit.i.i ], [ 0, %bb.z ]
+  %.2.i = phi i32 [ %i.be, %bb.p ], [ %.0.i.i.i, %dissect_usb_video_camera_terminal.exit.i ], [ %i.bu, %bb.t ], [ 4, %bb.aj ], [ %i.ea, %dissect_usb_video_selector_unit.exit.i ], [ %i.fg, %dissect_usb_video_extension_unit.exit.i ], [ 4, %bb.w ], [ %i.dj, %dissect_bmControl.exit.i.i ], [ %i.do, %bb.z ] ; 3 uses
   %i.fi = icmp samesign ult i32 %.2.i, %i.k
   br i1 %i.fi, label %bb.ak, label %bb.al
 
@@ -609,8 +609,8 @@ bb.o:                                             ; preds = %get_control_selecto
   %i.ba = add i32 %i.az, 5
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.a, %bb.o, %bb.n, %bb.m, %bb.l, %bb.b
-  %.2 = phi i32 [ 2, %bb.b ], [ %i.aw, %bb.n ], [ %i.ba, %bb.o ], [ 6, %bb.l ], [ 6, %bb.m ], [ -2, %bb.a ]
+bb.p:                                             ; preds = %bb.a, %bb.b, %bb.o, %bb.n, %bb.m, %bb.l
+  %.2 = phi i32 [ %i.aw, %bb.n ], [ 2, %bb.b ], [ %i.ba, %bb.o ], [ 6, %bb.l ], [ 6, %bb.m ], [ -2, %bb.a ]
   ret i32 %.2
 }
 

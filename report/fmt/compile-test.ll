@@ -205,7 +205,7 @@ define hidden void @_ZN41compile_test_unknown_format_fallback_Test8TestBodyEv(pt
 _ZN3fmt3v126detail14init_named_argIcNS1_9named_argIicEETnNSt9enable_ifIXsr12is_named_argIT0_EE5valueEiE4typeELi0EEEvPNS1_14named_arg_infoIT_EERiSD_RKS6_.exit:
   %i.a = alloca [10 x i8], align 2                ; 5 uses
   %1 = alloca %"struct.fmt::v12::detail::format_arg_store.253", align 16 ; 7 uses
-  %2 = alloca %"class.fmt::v12::detail::iterator_buffer.431", align 8 ; 11 uses
+  %2 = alloca %"class.fmt::v12::detail::iterator_buffer.431", align 8 ; 10 uses
   %3 = alloca %"class.fmt::v12::detail::iterator_buffer", align 8 ; 6 uses
   %4 = alloca %"struct.fmt::v12::detail::format_arg_store.253", align 16 ; 7 uses
   %5 = alloca %"struct.fmt::v12::detail::format_arg_store.253", align 16 ; 7 uses
@@ -608,7 +608,7 @@ bb.aw:                                            ; preds = %bb.au, %_ZNKSt14def
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 40
   store i32 0, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !tbaa !99
   invoke void @_ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE(ptr noundef nonnull align 8 dereferenceable(32) %i.eb, ptr nonnull @.str.224, i64 9, i64 4611686018427387905, ptr nonnull %i.ei, ptr null)
-          to label %bb.ax unwind label %_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit9.i
+          to label %bb.ax unwind label %31
 
 bb.ax:                                            ; preds = %bb.aw
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #28
@@ -625,12 +625,6 @@ bb.ay:                                            ; preds = %bb.ax
   %i.ep = call noundef i64 @llvm.umin.i64(i64 %i.ej, i64 %spec.select.i.i.i.i)
   %i.eq = getelementptr inbounds nuw i8, ptr %i.em, i64 %i.ep
   br label %bb.az
-
-_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit9.i: ; preds = %bb.aw
-  %31 = landingpad { ptr, i32 }
-          cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #28
-  br label %bb.cw
 
 bb.az:                                            ; preds = %bb.ay, %bb.ax
   %i.er = phi ptr [ %i.em, %bb.ax ], [ %i.eq, %bb.ay ]
@@ -663,6 +657,11 @@ bb.bc:                                            ; preds = %_ZN7testing7Message
   %.pn42.pn.pn = phi { ptr, i32 } [ %.pn42.pn, %_ZN7testing7MessageD2Ev.exit111 ], [ %i.dd, %bb.ak ]
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #28
   br label %bb.cx
+
+31:                                               ; preds = %bb.aw
+  %32 = landingpad { ptr, i32 }
+          cleanup
+  br label %bb.cw
 
 bb.bd:                                            ; preds = %bb.bb, %bb.ba
   %i.ex = landingpad { ptr, i32 }
@@ -1066,8 +1065,8 @@ bb.cv:                                            ; preds = %_ZN7testing7Message
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #28
   br label %bb.cw
 
-bb.cw:                                            ; preds = %_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit9.i, %bb.cv, %bb.cg, %bb.br
-  %.pn56.pn.pn.pn = phi { ptr, i32 } [ %.pn56.pn.pn, %bb.cv ], [ %.pn52.pn.pn, %bb.cg ], [ %.pn48.pn.pn, %bb.br ], [ %31, %_ZN3fmt3v126detail15iterator_bufferIPccNS1_19fixed_buffer_traitsEED2Ev.exit9.i ]
+bb.cw:                                            ; preds = %31, %bb.cv, %bb.cg, %bb.br
+  %.pn56.pn.pn.pn = phi { ptr, i32 } [ %.pn56.pn.pn, %bb.cv ], [ %.pn52.pn.pn, %bb.cg ], [ %.pn48.pn.pn, %bb.br ], [ %32, %31 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #28
   br label %bb.cx

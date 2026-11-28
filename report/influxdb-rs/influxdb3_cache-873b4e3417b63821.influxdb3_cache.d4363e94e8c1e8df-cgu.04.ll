@@ -204,10 +204,6 @@ bb.k:                                             ; preds = %._crit_edge
   %i.ac = icmp eq i64 %i.z, %i.ab
   br i1 %i.ac, label %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_7flatten7FlattenINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterINtNtBb_6option6OptionINtNtNtCs6ePPILGZvJ2_11arrow_array7builder26generic_bytes_view_builder22GenericByteViewBuilderNtNtB2A_5types14StringViewTypeEEEENCNvMNtNtCsidB8gjke19X_15influxdb3_cache14distinct_cache5cacheNtB4C_13DistinctCache15to_record_batchs1_0ENtNtNtB9_6traits8iterator8Iterator9size_hintB4G_.exit.i.i, label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecINtNtB6_4sync3ArcDNtNtCs6ePPILGZvJ2_11arrow_array5array5ArrayEL_EE7reserveCsidB8gjke19X_15influxdb3_cache.exit.i.i
 
-_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_7flatten7FlattenINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterINtNtBb_6option6OptionINtNtNtCs6ePPILGZvJ2_11arrow_array7builder26generic_bytes_view_builder22GenericByteViewBuilderNtNtB2A_5types14StringViewTypeEEEENCNvMNtNtCsidB8gjke19X_15influxdb3_cache14distinct_cache5cacheNtB4C_13DistinctCache15to_record_batchs1_0ENtNtNtB9_6traits8iterator8Iterator9size_hintB4G_.exit.i.i: ; preds = %bb.k
-  invoke void @_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsidB8gjke19X_15influxdb3_cache(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.z, i64 noundef 1, i64 noundef 8, i64 noundef 16)
-          to label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecINtNtB6_4sync3ArcDNtNtCs6ePPILGZvJ2_11arrow_array5array5ArrayEL_EE7reserveCsidB8gjke19X_15influxdb3_cache.exit.i.i unwind label %bb.l, !noalias !1455
-
 _RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecINtNtB6_4sync3ArcDNtNtCs6ePPILGZvJ2_11arrow_array5array5ArrayEL_EE7reserveCsidB8gjke19X_15influxdb3_cache.exit.i.i: ; preds = %_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_7flatten7FlattenINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterINtNtBb_6option6OptionINtNtNtCs6ePPILGZvJ2_11arrow_array7builder26generic_bytes_view_builder22GenericByteViewBuilderNtNtB2A_5types14StringViewTypeEEEENCNvMNtNtCsidB8gjke19X_15influxdb3_cache14distinct_cache5cacheNtB4C_13DistinctCache15to_record_batchs1_0ENtNtNtB9_6traits8iterator8Iterator9size_hintB4G_.exit.i.i, %bb.k
   %i.ad = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !1454, !nonnull !5, !noundef !5
   %i.ae = getelementptr inbounds nuw [16 x i8], ptr %i.ad, i64 %i.z ; 2 uses
@@ -230,6 +226,10 @@ bb.m:                                             ; preds = %bb.l
   fence acquire
   invoke void @_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcDNtNtCs6ePPILGZvJ2_11arrow_array5array5ArrayEL_E9drop_slowBK_(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.a)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc4sync3ArcDNtNtCs6ePPILGZvJ2_11arrow_array5array5ArrayEL_EECsidB8gjke19X_15influxdb3_cache.exit.i.i unwind label %bb.n, !noalias !1455
+
+_RNvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB5_3MapINtNtB7_7flatten7FlattenINtNtNtCscdodAO9FK5_5alloc3vec9into_iter8IntoIterINtNtBb_6option6OptionINtNtNtCs6ePPILGZvJ2_11arrow_array7builder26generic_bytes_view_builder22GenericByteViewBuilderNtNtB2A_5types14StringViewTypeEEEENCNvMNtNtCsidB8gjke19X_15influxdb3_cache14distinct_cache5cacheNtB4C_13DistinctCache15to_record_batchs1_0ENtNtNtB9_6traits8iterator8Iterator9size_hintB4G_.exit.i.i: ; preds = %bb.k
+  invoke void @_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsidB8gjke19X_15influxdb3_cache(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.z, i64 noundef 1, i64 noundef 8, i64 noundef 16)
+          to label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecINtNtB6_4sync3ArcDNtNtCs6ePPILGZvJ2_11arrow_array5array5ArrayEL_EE7reserveCsidB8gjke19X_15influxdb3_cache.exit.i.i unwind label %bb.l, !noalias !1455
 
 bb.n:                                             ; preds = %bb.m, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc4sync3ArcDNtNtCs6ePPILGZvJ2_11arrow_array5array5ArrayEL_EECsidB8gjke19X_15influxdb3_cache.exit.i.i
   %i.ak = landingpad { ptr, i32 }

@@ -204,13 +204,13 @@ bb.h:                                             ; preds = %bb.a, %_ZN6icu_788m
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local noundef signext range(i8 0, 2) i8 @_ZNK6icu_788message215FunctionOptions17wasSetFromLiteralERKNS_13UnicodeStringE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(20) %0, ptr noundef nonnull align 8 dereferenceable(64) %1) local_unnamed_addr #0 align 2 !guid !63 {
 bb.a:
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.b = load i32, ptr %i.a, align 8              ; 2 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.lr.ph, label %.loopexit
 
 .lr.ph:                                           ; preds = %bb.a
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 12
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 10
@@ -293,15 +293,18 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #4
 define dso_local noundef signext range(i8 0, 2) i8 @_ZNK6icu_788message215FunctionOptions17getFunctionOptionESt17basic_string_viewIDsSt11char_traitsIDsEERNS0_11FormattableE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(20) %0, i64 %1, ptr %2, ptr noundef nonnull align 8 dereferenceable(192) %3) local_unnamed_addr #0 align 2 !guid !64 {
 bb.a:
   %4 = alloca %"class.icu_78::message2::Formattable", align 8 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.b = load i32, ptr %i.a, align 8              ; 2 uses
   %i.c = icmp sgt i32 %i.b, 0
-  br i1 %i.c, label %.lr.ph.a, label %.loopexit
+  br i1 %i.c, label %.lr.ph, label %.loopexit
 
-.lr.ph.a:                                         ; preds = %bb.a, %.critedge
-  %i.d = phi i32 [ %i.t, %.critedge ], [ %i.b, %bb.a ] ; 2 uses
-  %indvars.iv = phi i64 [ %indvars.iv.next, %.critedge ], [ 0, %bb.a ] ; 2 uses
+.lr.ph:                                           ; preds = %bb.a
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
+  br label %.lr.ph.a
+
+.lr.ph.a:                                         ; preds = %.lr.ph, %.critedge
+  %i.d = phi i32 [ %i.b, %.lr.ph ], [ %i.t, %.critedge ] ; 2 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %.critedge ] ; 2 uses
   %i.e = load ptr, ptr %5, align 8
   %i.f = getelementptr inbounds nuw [272 x i8], ptr %i.e, i64 %indvars.iv ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.f, i64 8
@@ -366,15 +369,18 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %5, i64 136
   store i16 2, ptr %i.d, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.f = load i32, ptr %i.e, align 8              ; 2 uses
   %i.g = icmp sgt i32 %i.f, 0
-  br i1 %i.g, label %.lr.ph.i.a, label %_ZNK6icu_788message215FunctionOptions17getFunctionOptionESt17basic_string_viewIDsSt11char_traitsIDsEERNS0_11FormattableE.exit.thread
+  br i1 %i.g, label %.lr.ph.i, label %_ZNK6icu_788message215FunctionOptions17getFunctionOptionESt17basic_string_viewIDsSt11char_traitsIDsEERNS0_11FormattableE.exit.thread
 
-.lr.ph.i.a:                                       ; preds = %bb.a, %.critedge.i
-  %i.h = phi i32 [ %i.x, %.critedge.i ], [ %i.f, %bb.a ] ; 2 uses
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.critedge.i ], [ 0, %bb.a ] ; 2 uses
+.lr.ph.i:                                         ; preds = %bb.a
+  %6 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  br label %.lr.ph.i.a
+
+.lr.ph.i.a:                                       ; preds = %.critedge.i, %.lr.ph.i
+  %i.h = phi i32 [ %i.f, %.lr.ph.i ], [ %i.x, %.critedge.i ] ; 2 uses
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %.critedge.i ] ; 2 uses
   %i.i = load ptr, ptr %6, align 8
   %i.j = getelementptr inbounds nuw [272 x i8], ptr %i.i, i64 %indvars.iv.i ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 8
@@ -777,15 +783,18 @@ _ZNK6icu_7813UnicodeStringcvSt17basic_string_viewIDsSt11char_traitsIDsEEEv.exit:
   %i.bv = select i1 %i.bq, i32 %i.bu, i32 %i.bs
   %i.bw = sext i32 %i.bv to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %1)
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 424 ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 432 ; 4 uses
   %i.by = load i32, ptr %i.bx, align 8            ; 2 uses
   %i.bz = icmp sgt i32 %i.by, 0
-  br i1 %i.bz, label %.lr.ph.i.a, label %_ZNK6icu_788message215FunctionOptions17getFunctionOptionESt17basic_string_viewIDsSt11char_traitsIDsEERNS0_11FormattableE.exit.thread
+  br i1 %i.bz, label %.lr.ph.i, label %_ZNK6icu_788message215FunctionOptions17getFunctionOptionESt17basic_string_viewIDsSt11char_traitsIDsEERNS0_11FormattableE.exit.thread
 
-.lr.ph.i.a:                                       ; preds = %_ZNK6icu_7813UnicodeStringcvSt17basic_string_viewIDsSt11char_traitsIDsEEEv.exit, %.critedge.i
-  %i.ca = phi i32 [ %i.cq, %.critedge.i ], [ %i.by, %_ZNK6icu_7813UnicodeStringcvSt17basic_string_viewIDsSt11char_traitsIDsEEEv.exit ] ; 2 uses
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %.critedge.i ], [ 0, %_ZNK6icu_7813UnicodeStringcvSt17basic_string_viewIDsSt11char_traitsIDsEEEv.exit ] ; 2 uses
+.lr.ph.i:                                         ; preds = %_ZNK6icu_7813UnicodeStringcvSt17basic_string_viewIDsSt11char_traitsIDsEEEv.exit
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 424 ; 2 uses
+  br label %.lr.ph.i.a
+
+.lr.ph.i.a:                                       ; preds = %.critedge.i, %.lr.ph.i
+  %i.ca = phi i32 [ %i.by, %.lr.ph.i ], [ %i.cq, %.critedge.i ] ; 2 uses
+  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %.critedge.i ] ; 2 uses
   %i.cb = load ptr, ptr %7, align 8
   %i.cc = getelementptr inbounds nuw [272 x i8], ptr %i.cb, i64 %indvars.iv.i ; 4 uses
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 8

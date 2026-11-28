@@ -205,8 +205,8 @@ bb.ah:                                            ; preds = %GM_getMultiInputGra
 ; Function Attrs: nounwind uwtable
 define void @GM_getGraphMetadata(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.GM_GraphMetadata) align 8 captures(none) initializes((0, 8)) %0, ptr nofree noundef readonly captures(none) %1, i32 %2) local_unnamed_addr #0 {
 bb.a:
-  %.sroa.14 = alloca %struct.ZL_Name, align 8     ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.14)
+  %.sroa.11 = alloca %struct.ZL_Name, align 8     ; 5 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.11)
   %i.a = tail call i32 @GR_isStandardGraph(i32 %2) #19
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %bb.c, label %bb.b
@@ -389,7 +389,7 @@ bb.o:                                             ; preds = %GM_getMultiInputGra
 
 bb.p:                                             ; preds = %bb.o
   %i.ch = load ptr, ptr %.1.i, align 8, !tbaa !75
-  call void @ZS2_Name_wrapStandard(ptr dead_on_unwind nonnull writable sret(%struct.ZL_Name) align 8 %.sroa.14, ptr noundef %i.ch) #19
+  call void @ZS2_Name_wrapStandard(ptr dead_on_unwind nonnull writable sret(%struct.ZL_Name) align 8 %.sroa.11, ptr noundef %i.ch) #19
   br label %bb.r
 
 bb.q:                                             ; preds = %bb.o
@@ -399,7 +399,7 @@ bb.q:                                             ; preds = %bb.o
   %i.cl = zext i32 %i.ci to i64
   %i.cm = getelementptr inbounds nuw [312 x i8], ptr %i.ck, i64 %i.cl
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 256
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.14, ptr noundef nonnull align 8 dereferenceable(40) %i.cn, i64 40, i1 false), !tbaa.struct !91
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11, ptr noundef nonnull align 8 dereferenceable(40) %i.cn, i64 40, i1 false), !tbaa.struct !91
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %bb.p
@@ -433,7 +433,7 @@ bb.t:                                             ; preds = %bb.r, %bb.s
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %.sroa.12.0, ptr %.sroa.12.0..sroa_idx, align 4, !tbaa !27
   %.sroa.14.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.14.0..sroa_idx.a, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.14, i64 40, i1 false), !tbaa.struct !177
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.14.0..sroa_idx.a, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11, i64 40, i1 false), !tbaa.struct !177
   %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
   store ptr %i.cp, ptr %.sroa.16.0..sroa_idx, align 8, !tbaa !41
   %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
@@ -453,7 +453,7 @@ bb.t:                                             ; preds = %bb.r, %bb.s
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %GM_getSegmenterMetadata.exit
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.14)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11)
   ret void
 }
 

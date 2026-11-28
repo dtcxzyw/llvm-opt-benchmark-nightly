@@ -205,21 +205,18 @@ bb.g:                                             ; preds = %bb.f
   %.sroa.0.0.i.i.i = add nsw i32 %.lobit.i.i.i, %i.ah
   %i.aj = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.ak = call fastcc i48 @_ZN4jiff6shared4util5itime5IDate16checked_add_days17h881065ec0ca4a71dE(ptr noalias noundef readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.aj, i32 noundef %.sroa.0.0.i.i.i) ; 2 uses
-  %i.al = trunc i48 %i.ak to i1
-  br i1 %i.al, label %bb.h, label %3
-
-3:                                                ; preds = %bb.g
   %.sroa.050.2.extract.shift.i.i = lshr i48 %i.ak, 16
   %.sroa.050.2.extract.trunc.i.i = trunc i48 %.sroa.050.2.extract.shift.i.i to i16
-  br label %_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit
+  %i.al = trunc i48 %i.ak to i1
+  br i1 %i.al, label %bb.h, label %_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit
 
 bb.h:                                             ; preds = %bb.g, %bb.f
   %i.am = icmp slt i32 %i.e, 0
   %spec.select = select i1 %i.am, i16 -9999, i16 9999
   br label %_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit
 
-_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit: ; preds = %bb.h, %3
-  %.sroa.6.0 = phi i16 [ %spec.select, %bb.h ], [ %.sroa.050.2.extract.trunc.i.i, %3 ]
+_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit: ; preds = %bb.g, %bb.h
+  %.sroa.6.0 = phi i16 [ %spec.select, %bb.h ], [ %.sroa.050.2.extract.trunc.i.i, %bb.g ]
   %.not24 = icmp eq i16 %2, %.sroa.6.0
   br i1 %.not24, label %bb.e, label %bb.i
 
@@ -307,21 +304,18 @@ bb.g:                                             ; preds = %bb.f
   %.sroa.0.0.i.i.i = add nsw i32 %.lobit.i.i.i, %i.ah
   %i.aj = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.ak = call fastcc i48 @_ZN4jiff6shared4util5itime5IDate16checked_add_days17h881065ec0ca4a71dE(ptr noalias noundef readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.aj, i32 noundef %.sroa.0.0.i.i.i) ; 2 uses
-  %i.al = trunc i48 %i.ak to i1
-  br i1 %i.al, label %bb.h, label %3
-
-3:                                                ; preds = %bb.g
   %.sroa.050.2.extract.shift.i.i = lshr i48 %i.ak, 16
   %.sroa.050.2.extract.trunc.i.i = trunc i48 %.sroa.050.2.extract.shift.i.i to i16
-  br label %_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit
+  %i.al = trunc i48 %i.ak to i1
+  br i1 %i.al, label %bb.h, label %_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit
 
 bb.h:                                             ; preds = %bb.g, %bb.f
   %i.am = icmp slt i32 %i.e, 0
   %spec.select = select i1 %i.am, i16 -9999, i16 9999
   br label %_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit
 
-_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit: ; preds = %bb.h, %3
-  %.sroa.6.0 = phi i16 [ %spec.select, %bb.h ], [ %.sroa.050.2.extract.trunc.i.i, %3 ]
+_ZN4jiff6shared4util5itime9IDateTime22saturating_add_seconds17h83f9692b0c68099eE.exit: ; preds = %bb.g, %bb.h
+  %.sroa.6.0 = phi i16 [ %spec.select, %bb.h ], [ %.sroa.050.2.extract.trunc.i.i, %bb.g ]
   %.not24 = icmp eq i16 %2, %.sroa.6.0
   br i1 %.not24, label %bb.e, label %bb.i
 

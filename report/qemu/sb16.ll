@@ -203,11 +203,11 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(argmem: read) uwtable
 define internal range(i32 0, 256) i32 @mixer_read(ptr nofree noundef readonly captures(none) %0, i32 %1) #5 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 664
-  %2 = load i32, ptr %i.a, align 8
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 668
-  %i.b = sext i32 %2 to i64
-  %i.c = getelementptr inbounds i8, ptr %3, i64 %i.b
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 668
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 664
+  %3 = load i32, ptr %2, align 8
+  %i.b = sext i32 %3 to i64
+  %i.c = getelementptr inbounds i8, ptr %i.a, i64 %i.b
   %i.d = load i8, ptr %i.c, align 1
   %i.e = zext i8 %i.d to i32
   ret i32 %i.e
@@ -319,7 +319,7 @@ bb.k:                                             ; preds = %bb.j
   tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.13, i32 noundef %2) #9
   br label %bb.l
 
-irq_of_magic.exit:                                ; preds = %bb.e, %bb.d, %bb.a, %bb.g, %bb.i, %bb.h, %switch.lookup, %bb.b
+irq_of_magic.exit:                                ; preds = %bb.e, %bb.d, %bb.g, %bb.i, %bb.h, %switch.lookup, %bb.a, %bb.b
   %i.aj = trunc i32 %2 to i8
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 668
   %i.al = load i32, ptr %i.a, align 8

@@ -205,7 +205,7 @@ bb.a:
     i8 4, label %bb.o
   ]
 
-common.ret:                                       ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCskTBvlRM5ILY_4moka6common5entry5EntryNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB1m_16CachedReaderDataEECs9KQ7US1M400_11lance_table.exit, %bb.p, %bb.m, %bb.b, %bb.a
+common.ret:                                       ; preds = %bb.m, %bb.b, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCskTBvlRM5ILY_4moka6common5entry5EntryNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB1m_16CachedReaderDataEECs9KQ7US1M400_11lance_table.exit, %bb.p, %bb.a
   ret void
 
 bb.b:                                             ; preds = %bb.a
@@ -608,7 +608,7 @@ bb.f:                                             ; preds = %_RINvNtCscI6d9CVNmL
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc14___rust_dealloc(ptr noundef nonnull %.val2.i, i64 noundef %.val.i, i64 noundef range(i64 1, -9223372036854775807) 1) #76, !noalias !13615
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECs9KQ7US1M400_11lance_table.exit
 
-_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECs9KQ7US1M400_11lance_table.exit16: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECs9KQ7US1M400_11lance_table.exit, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEECs9KQ7US1M400_11lance_table.exit11.i12, %bb.j, %bb.a
+_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECs9KQ7US1M400_11lance_table.exit16: ; preds = %bb.j, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEECs9KQ7US1M400_11lance_table.exit11.i12, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs3PfUT229lOd_12object_store10ObjectMetaECs9KQ7US1M400_11lance_table.exit, %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 266
   store i8 0, ptr %i.t, align 2
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 264 ; 2 uses

@@ -202,7 +202,7 @@ bb.a:
   %i.e = load ptr, ptr %i.d, align 8
   %i.f = tail call noundef ptr %i.e(ptr noundef nonnull align 8 dereferenceable(519600) %i.b) #29 ; 3 uses
   %i.g = select i1 %6, i16 8, i16 0               ; 8 uses
-  %i.h = lshr i32 %5, 3                           ; 16 uses
+  %i.h = lshr i32 %5, 3                           ; 15 uses
   %i.i = load i16, ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm29HexagonMCRegisterClassStorageE, i64 210), align 2, !tbaa !362
   %i.j = zext i16 %i.i to i32                     ; 3 uses
   %.not.i.i = icmp samesign uge i32 %i.h, %i.j    ; 4 uses
@@ -605,9 +605,6 @@ bb.s:                                             ; preds = %bb.r
   br label %bb.t
 
 _ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit194.thread: ; preds = %bb.r
-  %36 = load i16, ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm29HexagonMCRegisterClassStorageE, i64 1490), align 2, !tbaa !362
-  %37 = zext i16 %36 to i32
-  %.not.i192 = icmp samesign ult i32 %i.h, %37    ; 0 uses
   %i.nj = tail call noundef zeroext i1 @_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE(ptr noundef nonnull align 8 dereferenceable(62) getelementptr inbounds nuw (i8, ptr @_ZN4llvm29HexagonMCRegisterClassStorageE, i64 1472), i32 %4) ; 0 uses
   %i.nk = tail call noundef zeroext i1 @_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE(ptr noundef nonnull align 8 dereferenceable(62) getelementptr inbounds nuw (i8, ptr @_ZN4llvm29HexagonMCRegisterClassStorageE, i64 1536), i32 %5) ; 0 uses
   unreachable

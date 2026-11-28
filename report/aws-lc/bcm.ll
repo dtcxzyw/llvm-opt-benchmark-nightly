@@ -205,14 +205,13 @@ vector.body:                                      ; preds = %vector.main.loop.it
   br label %._crit_edge
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check
-  %n.vec142 = and i64 %wide.trip.count, 24        ; 3 uses
+  %n.vec142 = and i64 %wide.trip.count, 24        ; 2 uses
   %broadcast.splatinsert143 = insertelement <8 x i64> poison, i64 %7, i64 0
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.aa = shufflevector <8 x i64> %broadcast.splatinsert143, <8 x i64> poison, <8 x i32> zeroinitializer
   %i.ab = lshr <8 x i64> %i.aa, <i64 56, i64 48, i64 40, i64 32, i64 24, i64 16, i64 8, i64 0>
   %reverse149 = trunc <8 x i64> %i.ab to <8 x i8>
   store <8 x i8> %reverse149, ptr %i.z, align 8, !tbaa !78
-  %8 = icmp eq i64 %n.vec142, 8                   ; 0 uses
   %cmp.n152 = icmp eq i64 %n.vec142, %wide.trip.count
   br i1 %cmp.n152, label %._crit_edge, label %.lr.ph.preheader
 
@@ -615,14 +614,13 @@ vector.body:                                      ; preds = %vector.main.loop.it
   br label %._crit_edge.i
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check
-  %n.vec174 = and i64 %wide.trip.count.i, 24      ; 3 uses
+  %n.vec174 = and i64 %wide.trip.count.i, 24      ; 2 uses
   %broadcast.splatinsert175 = insertelement <8 x i64> poison, i64 %i.ay, i64 0
   %i.bv = getelementptr inbounds nuw i8, ptr %i.k, i64 280
   %i.bw = shufflevector <8 x i64> %broadcast.splatinsert175, <8 x i64> poison, <8 x i32> zeroinitializer
   %i.bx = lshr <8 x i64> %i.bw, <i64 56, i64 48, i64 40, i64 32, i64 24, i64 16, i64 8, i64 0>
   %reverse181 = trunc <8 x i64> %i.bx to <8 x i8>
   store <8 x i8> %reverse181, ptr %i.bv, align 8, !tbaa !78
-  %4 = icmp eq i64 %n.vec174, 8                   ; 0 uses
   %cmp.n184 = icmp eq i64 %n.vec174, %wide.trip.count.i
   br i1 %cmp.n184, label %._crit_edge.i, label %.lr.ph.i.preheader
 

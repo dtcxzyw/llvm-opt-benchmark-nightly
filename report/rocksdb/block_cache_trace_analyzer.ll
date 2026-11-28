@@ -205,8 +205,6 @@ bb.a:
   %9 = alloca %"struct.rocksdb::ParsedInternalKey", align 8 ; 7 uses
   %10 = alloca %"class.rocksdb::Status", align 8  ; 4 uses
   %11 = alloca %"class.rocksdb::Slice", align 8   ; 5 uses
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.c = load i64, ptr %i.b, align 8, !tbaa !309
   %i.d = icmp eq i64 %i.c, 0
@@ -229,6 +227,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   store i64 %i.j, ptr %i.k, align 8, !tbaa !311
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.m = load i64, ptr %i.l, align 8, !tbaa !858
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   store i64 %i.m, ptr %12, align 8, !tbaa !304
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 176
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 112 ; 10 uses
@@ -631,6 +630,7 @@ _ZNSt6vectorImSaImEE9push_backERKm.exit73:        ; preds = %bb.y, %_ZNSt6vector
 bb.ad:                                            ; preds = %_ZNSt6vectorImSaImEE9push_backERKm.exit73
   %i.ft = getelementptr inbounds nuw i8, ptr %1, i64 176
   %i.fu = load i64, ptr %i.ft, align 8, !tbaa !859
+  %13 = getelementptr inbounds nuw i8, ptr %0, i64 56
   store i64 %i.fu, ptr %13, align 8, !tbaa !313
   %i.fv = getelementptr inbounds nuw i8, ptr %1, i64 184
   %i.fw = load i8, ptr %i.fv, align 8, !tbaa !860, !range !269, !noundef !270

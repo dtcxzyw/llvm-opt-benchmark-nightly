@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %_ZNK4llvm4Pass11get
 
 bb.e:                                             ; preds = %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i, %.lr.ph411.i
   %.sroa.0359.0408.i = phi ptr [ %.sroa.0359.0405.i, %.lr.ph411.i ], [ %.sroa.0359.0.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i ] ; 16 uses
-  %.0407.i = phi i1 [ false, %.lr.ph411.i ], [ %.7.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i ] ; 22 uses
+  %.0407.i = phi i1 [ false, %.lr.ph411.i ], [ %.7.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i ] ; 23 uses
   %i.as = getelementptr inbounds nuw i8, ptr %.sroa.0359.0408.i, i64 52
   %i.at = load i32, ptr %i.as, align 4, !tbaa !422
   %i.au = tail call noundef i32 @_ZN4llvm3PPC18getAltVSXFMAOpcodeEj(i32 noundef %i.at) #15 ; 2 uses
@@ -605,11 +605,11 @@ _ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i: ; preds
 .critedge158.i:                                   ; preds = %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i.i
   %i.ip = load ptr, ptr %i.dg, align 8, !tbaa !474 ; 3 uses
   %i.iq = getelementptr inbounds nuw i8, ptr %i.ip, i64 4
-  %i.ir = load i32, ptr %i.iq, align 4, !tbaa !473 ; 6 uses
+  %i.ir = load i32, ptr %i.iq, align 4, !tbaa !473 ; 8 uses
   %i.is = getelementptr inbounds nuw i8, ptr %i.ip, i64 68
-  %i.it = load i32, ptr %i.is, align 4, !tbaa !473 ; 3 uses
+  %i.it = load i32, ptr %i.is, align 4, !tbaa !473 ; 4 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %i.ip, i64 100
-  %i.iv = load i32, ptr %i.iu, align 4, !tbaa !473 ; 3 uses
+  %i.iv = load i32, ptr %i.iu, align 4, !tbaa !473 ; 4 uses
   %i.iw = load ptr, ptr %i.s, align 8, !tbaa !358 ; 5 uses
   %i.ix = and i32 %i.it, 2147483647               ; 5 uses
   %i.iy = getelementptr inbounds nuw i8, ptr %i.iw, i64 144 ; 3 uses
@@ -678,12 +678,12 @@ _ZN4llvm13LiveIntervals31createAndComputeVirtRegIntervalENS_8RegisterE.exit.i182
 
 _ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit187.i: ; preds = %_ZN4llvm13LiveIntervals31createAndComputeVirtRegIntervalENS_8RegisterE.exit.i182.i, %_ZNK4llvm13LiveIntervals11hasIntervalENS_8RegisterE.exit.i185.i
   %.0.i184.i = phi ptr [ %i.jx, %_ZN4llvm13LiveIntervals31createAndComputeVirtRegIntervalENS_8RegisterE.exit.i182.i ], [ %i.jf, %_ZNK4llvm13LiveIntervals11hasIntervalENS_8RegisterE.exit.i185.i ] ; 3 uses
-  %i.jz = tail call noundef ptr @_ZN4llvm9LiveRange4findENS_9SlotIndexE(ptr noundef nonnull align 8 dereferenceable(104) %.0.i184.i, i64 %i.em) #15, !noalias !492 ; 3 uses
+  %i.jz = tail call noundef ptr @_ZN4llvm9LiveRange4findENS_9SlotIndexE(ptr noundef nonnull align 8 dereferenceable(104) %.0.i184.i, i64 %i.em) #15, !noalias !492 ; 4 uses
   %i.ka = load ptr, ptr %.0.i184.i, align 8, !tbaa !16, !noalias !492
   %i.kb = getelementptr inbounds nuw i8, ptr %.0.i184.i, i64 8
   %i.kc = load i32, ptr %i.kb, align 8, !tbaa !30, !noalias !492
   %i.kd = zext i32 %i.kc to i64
-  %i.ke = getelementptr inbounds nuw [24 x i8], ptr %i.ka, i64 %i.kd
+  %i.ke = getelementptr inbounds nuw [24 x i8], ptr %i.ka, i64 %i.kd ; 2 uses
   %i.kf = icmp eq ptr %i.jz, %i.ke
   br i1 %i.kf, label %.critedge.i, label %bb.x
 
@@ -705,12 +705,22 @@ bb.y:                                             ; preds = %bb.x
   %i.kp = getelementptr inbounds nuw i8, ptr %i.jz, i64 8
   %i.kq = load i64, ptr %i.kp, align 8, !tbaa !473, !noalias !492
   %i.kr = xor i64 %i.kq, %.sroa.010.0.copyload.i.i.i
-  %2 = icmp ugt i64 %i.kr, 7
-  %.old.not.i.a = icmp eq i32 %i.it, %i.ir
-  %or.cond = select i1 %2, i1 true, i1 %.old.not.i.a
-  br i1 %or.cond, label %.critedge.i, label %bb.ad
+  %2 = icmp ult i64 %i.kr, 8                      ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.jz, i64 24
+  %.old.not.i.a = icmp eq ptr %3, %i.ke
+  %or.cond = select i1 %2, i1 %.old.not.i.a, i1 false
+  br i1 %or.cond, label %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.thread.i, label %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.i
 
-.critedge.i:                                      ; preds = %bb.y, %bb.x, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit187.i
+_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.i: ; preds = %bb.y
+  %4 = icmp ne i32 %i.it, %i.ir
+  %or.cond.i = select i1 %2, i1 %4, i1 false
+  br i1 %or.cond.i, label %bb.ad, label %.critedge.i
+
+_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.thread.i: ; preds = %bb.y
+  %.old.not.i = icmp eq i32 %i.it, %i.ir
+  br i1 %.old.not.i, label %.critedge.i, label %bb.ad
+
+.critedge.i:                                      ; preds = %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.thread.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.i, %bb.x, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit187.i
   %i.ks = load ptr, ptr %i.s, align 8, !tbaa !358 ; 5 uses
   %i.kt = and i32 %i.iv, 2147483647               ; 5 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.ks, i64 144 ; 3 uses
@@ -779,12 +789,12 @@ _ZN4llvm13LiveIntervals31createAndComputeVirtRegIntervalENS_8RegisterE.exit.i217
 
 _ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit222.i: ; preds = %_ZN4llvm13LiveIntervals31createAndComputeVirtRegIntervalENS_8RegisterE.exit.i217.i, %_ZNK4llvm13LiveIntervals11hasIntervalENS_8RegisterE.exit.i220.i
   %.0.i219.i = phi ptr [ %i.lt, %_ZN4llvm13LiveIntervals31createAndComputeVirtRegIntervalENS_8RegisterE.exit.i217.i ], [ %i.lb, %_ZNK4llvm13LiveIntervals11hasIntervalENS_8RegisterE.exit.i220.i ] ; 3 uses
-  %i.lv = tail call noundef ptr @_ZN4llvm9LiveRange4findENS_9SlotIndexE(ptr noundef nonnull align 8 dereferenceable(104) %.0.i219.i, i64 %i.em) #15, !noalias !493 ; 3 uses
+  %i.lv = tail call noundef ptr @_ZN4llvm9LiveRange4findENS_9SlotIndexE(ptr noundef nonnull align 8 dereferenceable(104) %.0.i219.i, i64 %i.em) #15, !noalias !493 ; 4 uses
   %i.lw = load ptr, ptr %.0.i219.i, align 8, !tbaa !16, !noalias !493
   %i.lx = getelementptr inbounds nuw i8, ptr %.0.i219.i, i64 8
   %i.ly = load i32, ptr %i.lx, align 8, !tbaa !30, !noalias !493
   %i.lz = zext i32 %i.ly to i64
-  %i.ma = getelementptr inbounds nuw [24 x i8], ptr %i.lw, i64 %i.lz
+  %i.ma = getelementptr inbounds nuw [24 x i8], ptr %i.lw, i64 %i.lz ; 2 uses
   %i.mb = icmp eq ptr %i.lv, %i.ma
   br i1 %i.mb, label %.critedge160.i, label %bb.ab
 
@@ -806,14 +816,24 @@ bb.ac:                                            ; preds = %bb.ab
   %i.ml = getelementptr inbounds nuw i8, ptr %i.lv, i64 8
   %i.mm = load i64, ptr %i.ml, align 8, !tbaa !473, !noalias !493
   %i.mn = xor i64 %i.mm, %.sroa.010.0.copyload.i.i.i
-  %3 = icmp ugt i64 %i.mn, 7
-  %.old371.not.i.a = icmp eq i32 %i.iv, %i.ir
-  %or.cond96 = select i1 %3, i1 true, i1 %.old371.not.i.a
-  br i1 %or.cond96, label %.critedge160.i, label %bb.ad
+  %5 = icmp ult i64 %i.mn, 8                      ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.lv, i64 24
+  %.old371.not.i.a = icmp eq ptr %6, %i.ma
+  %or.cond96 = select i1 %5, i1 %.old371.not.i.a, i1 false
+  br i1 %or.cond96, label %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.thread.i, label %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.i
 
-bb.ad:                                            ; preds = %bb.ac, %bb.y
-  %.0148.i = phi i64 [ 2, %bb.ac ], [ 3, %bb.y ]
-  %.0147.i = phi i64 [ 3, %bb.ac ], [ 2, %bb.y ]
+_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.i: ; preds = %bb.ac
+  %7 = icmp ne i32 %i.iv, %i.ir
+  %or.cond372.i = select i1 %5, i1 %7, i1 false
+  br i1 %or.cond372.i, label %bb.ad, label %.critedge160.i
+
+_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.thread.i: ; preds = %bb.ac
+  %.old371.not.i = icmp eq i32 %i.iv, %i.ir
+  br i1 %.old371.not.i, label %.critedge160.i, label %bb.ad
+
+bb.ad:                                            ; preds = %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.thread.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.thread.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.i
+  %.0148.i = phi i64 [ 3, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.thread.i ], [ 2, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.thread.i ], [ 3, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.i ], [ 2, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.i ]
+  %.0147.i = phi i64 [ 2, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.thread.i ], [ 3, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.thread.i ], [ 2, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit205.i ], [ 3, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.i ]
   br i1 %i.gj, label %bb.ae, label %bb.ah
 
 bb.ae:                                            ; preds = %bb.ad
@@ -1216,8 +1236,8 @@ _ZN4llvm13LiveIntervals10getRegUnitENS_9MCRegUnitE.exit.i: ; preds = %_ZN4llvm9L
   %i.yh = tail call ptr @_ZN4llvm12MachineInstr15eraseFromParentEv(ptr noundef nonnull align 8 dereferenceable(80) %i.fs) #15 ; 0 uses
   br label %.critedge160.i
 
-.critedge160.i:                                   ; preds = %bb.t, %bb.s, %.lr.ph.i, %.loopexit.i, %bb.ah, %_ZNK4llvm9LiveRange6liveAtENS_9SlotIndexE.exit.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit257.i, %bb.ac, %bb.ab, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit222.i, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit.i, %bb.r, %bb.q, %_ZNK4llvm12MachineInstr10isFullCopyEv.exit.i, %bb.o, %bb.n, %bb.m, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.thread459.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.i, %._crit_edge.i.i, %bb.k, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit.i, %bb.e
-  %.7.i = phi i1 [ %.0407.i, %bb.e ], [ %.0407.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.i ], [ %.0407.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.thread459.i ], [ %.0407.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit.i ], [ %.0407.i, %bb.m ], [ %.0407.i, %_ZNK4llvm12MachineInstr10isFullCopyEv.exit.i ], [ %.0407.i, %bb.ah ], [ %.0407.i, %bb.q ], [ %.0407.i, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit.i ], [ true, %.loopexit.i ], [ %.0407.i, %bb.n ], [ %.0407.i, %bb.o ], [ %.0407.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit257.i ], [ %.0407.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit222.i ], [ %.0407.i, %_ZNK4llvm9LiveRange6liveAtENS_9SlotIndexE.exit.i ], [ %.0407.i, %bb.ac ], [ %.0407.i, %bb.r ], [ %.0407.i, %bb.ab ], [ %.0407.i, %._crit_edge.i.i ], [ %.0407.i, %bb.k ], [ %.0407.i, %.lr.ph.i ], [ %.0407.i, %bb.s ], [ %.0407.i, %bb.t ] ; 2 uses
+.critedge160.i:                                   ; preds = %bb.t, %bb.s, %.lr.ph.i, %.loopexit.i, %bb.ah, %_ZNK4llvm9LiveRange6liveAtENS_9SlotIndexE.exit.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit257.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.thread.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.i, %bb.ab, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit222.i, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit.i, %bb.r, %bb.q, %_ZNK4llvm12MachineInstr10isFullCopyEv.exit.i, %bb.o, %bb.n, %bb.m, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.thread459.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.i, %._crit_edge.i.i, %bb.k, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit.i, %bb.e
+  %.7.i = phi i1 [ %.0407.i, %bb.e ], [ %.0407.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.i ], [ %.0407.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit.thread459.i ], [ %.0407.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit.i ], [ %.0407.i, %bb.m ], [ %.0407.i, %_ZNK4llvm12MachineInstr10isFullCopyEv.exit.i ], [ %.0407.i, %bb.ah ], [ %.0407.i, %bb.q ], [ %.0407.i, %_ZNK4llvm15MCRegisterClass8containsENS_10MCRegisterE.exit.i ], [ true, %.loopexit.i ], [ %.0407.i, %bb.n ], [ %.0407.i, %bb.o ], [ %.0407.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit257.i ], [ %.0407.i, %_ZN4llvm13LiveIntervals11getIntervalENS_8RegisterE.exit222.i ], [ %.0407.i, %_ZNK4llvm9LiveRange6liveAtENS_9SlotIndexE.exit.i ], [ %.0407.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.thread.i ], [ %.0407.i, %bb.r ], [ %.0407.i, %_ZNK4llvm9LiveRange5QueryENS_9SlotIndexE.exit240.i ], [ %.0407.i, %._crit_edge.i.i ], [ %.0407.i, %bb.ab ], [ %.0407.i, %bb.k ], [ %.0407.i, %.lr.ph.i ], [ %.0407.i, %bb.s ], [ %.0407.i, %bb.t ] ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0359.0408.i) ]
   %.0.copyload.i.i.i.i.i.i.i.i.i294.i = load i64, ptr %.sroa.0359.0408.i, align 8
   %i.yi = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i294.i, 4

@@ -202,7 +202,7 @@ bb.af:                                            ; preds = %bb.ae
   %.not.i.i91.not = icmp eq ptr %.pre185, null
   br i1 %.not.i.i91.not, label %.loopexit287, label %bb.ah
 
-.loopexit287:                                     ; preds = %.noexc.i, %_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit36.i, %bb.g
+.loopexit287:                                     ; preds = %_ZNSt7__cxx1112basic_stringIwSt11char_traitsIwESaIwEED2Ev.exit36.i, %.noexc.i, %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #17, !noalias !120
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %16, i8 0, i64 24, i1 false), !alias.scope !118
   %i.fk = load ptr, ptr %i.au, align 8, !tbaa !30, !noalias !118
@@ -605,7 +605,7 @@ bb.ae:                                            ; preds = %bb.ad
   %.not.i.i61.not = icmp eq ptr %.pre103, null
   br i1 %.not.i.i61.not, label %.loopexit156, label %bb.ah
 
-.loopexit156:                                     ; preds = %.noexc, %.noexc72, %bb.g
+.loopexit156:                                     ; preds = %.noexc72, %.noexc, %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #17, !noalias !154
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %0, i8 0, i64 24, i1 false)
   %i.ed = load ptr, ptr %i.aa, align 8, !tbaa !30

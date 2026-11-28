@@ -204,7 +204,7 @@ bb.dq:                                            ; preds = %bb.dp
   %i.nt = zext i1 %i.ns to i8
   br label %bb.dr
 
-bb.dr:                                            ; preds = %bb.dq, %bb.dp
+bb.dr:                                            ; preds = %bb.dp, %bb.dq
   %i.nu = phi i8 [ %i.nt, %bb.dq ], [ 0, %bb.dp ]
   store i8 %i.nu, ptr %21, align 8, !tbaa !473
   %i.nv = getelementptr inbounds nuw i8, ptr %21, i64 8

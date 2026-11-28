@@ -202,7 +202,7 @@ bb.ai:                                            ; preds = %bb.ah
 
 trace_npcm_gmac_debug_desc_data.exit108:          ; preds = %gmac_write_rx_desc.exit, %bb.ag, %bb.ah, %bb.ai
   %i.em = phi i32 [ %i.ee, %gmac_write_rx_desc.exit ], [ %i.ee, %bb.ag ], [ %i.ee, %bb.ah ], [ %.pre177, %bb.ai ]
-  br i1 %.1143.in, label %.thread194.loopexit, label %bb.aj
+  br i1 %.1143.in, label %.thread194, label %bb.aj
 
 bb.aj:                                            ; preds = %trace_npcm_gmac_debug_desc_data.exit108
   %i.en = load i32, ptr %i.be, align 4
@@ -293,18 +293,15 @@ bb.av:                                            ; preds = %gmac_read_rx_desc.e
   store i32 0, ptr %5, align 16
   br label %gmac_rx_transfer_frame_to_buffer.exit, !llvm.loop !11
 
-.thread194.loopexit:                              ; preds = %trace_npcm_gmac_debug_desc_data.exit108
-  %6 = or i32 %i.em, 256
-  br label %.thread194
-
-.thread194:                                       ; preds = %gmac_read_rx_desc.exit116, %.thread194.loopexit
-  %.2197 = phi i32 [ %.067175, %.thread194.loopexit ], [ %.1, %gmac_read_rx_desc.exit116 ] ; 2 uses
-  %i.fj = phi i32 [ %6, %.thread194.loopexit ], [ 256, %gmac_read_rx_desc.exit116 ]
+.thread194:                                       ; preds = %gmac_read_rx_desc.exit116, %trace_npcm_gmac_debug_desc_data.exit108
+  %.2197 = phi i32 [ %.067175, %trace_npcm_gmac_debug_desc_data.exit108 ], [ %.1, %gmac_read_rx_desc.exit116 ] ; 2 uses
+  %i.fj = phi i32 [ %i.em, %trace_npcm_gmac_debug_desc_data.exit108 ], [ 0, %gmac_read_rx_desc.exit116 ]
   %i.fk = load i32, ptr %i.ab, align 4
   %i.fl = and i32 %i.fk, -917505                  ; 2 uses
   %i.fm = or disjoint i32 %i.fl, 655360
   store i32 %i.fm, ptr %i.ab, align 4
-  store i32 %i.fj, ptr %5, align 16
+  %6 = or i32 %i.fj, 256
+  store i32 %6, ptr %5, align 16
   %i.fn = load i32, ptr %i.be, align 4
   %.not71 = icmp sgt i32 %i.fn, -1
   br i1 %.not71, label %bb.aw, label %bb.ax

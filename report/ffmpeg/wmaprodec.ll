@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u
   %i.co = tail call fastcc i32 @decode_frame(ptr noundef nonnull %1, ptr noundef %2, ptr noundef nonnull %3) ; 0 uses
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.r, %bb.u, %bb.v
+bb.w:                                             ; preds = %bb.u, %bb.v, %bb.r
   %i.cp = getelementptr inbounds nuw i8, ptr %1, i64 68252 ; 2 uses
   %i.cq = load i8, ptr %i.cp, align 4, !tbaa !43
   %.not209.a = icmp eq i8 %i.cq, 0

@@ -204,7 +204,7 @@ bb.cn:                                            ; preds = %bb.bb, %bb.ax, %bb.
 bb.co:                                            ; preds = %bb.cn
   %i.rb = load i16, ptr %i.t, align 4, !tbaa !26  ; 2 uses
   %i.rc = icmp eq i16 %i.rb, 256                  ; 3 uses
-  %.pre986 = load i32, ptr %i.w, align 4, !tbaa !34 ; 7 uses
+  %.pre986 = load i32, ptr %i.w, align 4, !tbaa !34 ; 5 uses
   %i.rd = add i32 %.pre986, -2560
   %or.cond.i = icmp ult i32 %i.rd, 80
   %or.cond1137.not = select i1 %i.rc, i1 %or.cond.i, i1 false
@@ -242,7 +242,6 @@ bb.cr:                                            ; preds = %bb.cq
   %i.rs = getelementptr inbounds nuw i8, ptr %i.rr, i64 4
   store ptr %i.rs, ptr %i.x, align 8, !tbaa !59
   store i32 %i.ro, ptr %i.rr, align 4, !tbaa !43
-  %.pre985 = load i32, ptr %i.w, align 4, !tbaa !34
   br label %bb.ct
 
 bb.cs:                                            ; preds = %bb.cp
@@ -257,13 +256,13 @@ bb.cs:                                            ; preds = %bb.cp
 
 bb.ct:                                            ; preds = %bb.cs, %bb.cr, %bb.cq
   %i.rx = phi i32 [ %i.gx, %bb.cr ], [ %i.gx, %bb.cq ], [ 15, %bb.cs ] ; 2 uses
-  %2 = phi i32 [ %.pre985, %bb.cr ], [ %.pre986, %bb.cq ], [ %.pre986, %bb.cs ]
   %i.ry = phi ptr [ %i.bt, %bb.cr ], [ %i.bt, %bb.cq ], [ %i.h, %bb.cs ] ; 2 uses
   %i.rz = phi ptr [ %i.bv, %bb.cr ], [ %i.bv, %bb.cq ], [ %i.h, %bb.cs ] ; 2 uses
   %i.sa = phi ptr [ %i.bx, %bb.cr ], [ %i.bx, %bb.cq ], [ %i.h, %bb.cs ] ; 2 uses
   %i.sb = phi ptr [ %i.ha, %bb.cr ], [ %i.ha, %bb.cq ], [ %i.h, %bb.cs ] ; 2 uses
   %.20 = phi ptr [ %i.rq, %bb.cr ], [ %i.rq, %bb.cq ], [ %.7614, %bb.cs ] ; 4 uses
   %i.sc = icmp ult ptr %.20, %i.f
+  %2 = load i32, ptr %i.w, align 4, !tbaa !34
   %i.sd = trunc i32 %2 to i16                     ; 2 uses
   br i1 %i.sc, label %bb.cu, label %bb.cw
 

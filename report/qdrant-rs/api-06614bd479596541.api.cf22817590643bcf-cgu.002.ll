@@ -204,10 +204,6 @@ bb.e:                                             ; preds = %.noexc.i
   %i.x = icmp eq i64 %i.u, %i.w
   br i1 %i.x, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtB5_5slice4iter4IterNtNtNtCshMzyYDJGtjv_3api4rest6schema6VectorEE6map_orTjIBw_jEENvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintEB1f_.exit.i.i.i.i.i.i, label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtCs1cB7FFWPEsq_9validator5types16ValidationErrorsE7reserveCshMzyYDJGtjv_3api.exit.i.i.i
 
-_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtB5_5slice4iter4IterNtNtNtCshMzyYDJGtjv_3api4rest6schema6VectorEE6map_orTjIBw_jEENvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintEB1f_.exit.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i
-  invoke void @_RINvNvMs2_NtCsexYYUdYSQU6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECshMzyYDJGtjv_3api(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.u, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 48)
-          to label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtCs1cB7FFWPEsq_9validator5types16ValidationErrorsE7reserveCshMzyYDJGtjv_3api.exit.i.i.i unwind label %bb.f, !noalias !2354
-
 _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtCs1cB7FFWPEsq_9validator5types16ValidationErrorsE7reserveCshMzyYDJGtjv_3api.exit.i.i.i: ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtB5_5slice4iter4IterNtNtNtCshMzyYDJGtjv_3api4rest6schema6VectorEE6map_orTjIBw_jEENvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintEB1f_.exit.i.i.i.i.i.i, %.lr.ph.i.i.i
   %i.y = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !2360, !noalias !2355, !nonnull !20, !noundef !20
   %i.z = getelementptr inbounds nuw [48 x i8], ptr %i.y, i64 %i.u
@@ -230,6 +226,10 @@ bb.f:                                             ; preds = %_RINvMNtCskKLDkoKar
           cleanup
   invoke void @_RNvXsg_NtCsjqcU1oJFKXj_9hashbrown3rawINtB5_8RawTableTINtNtCsexYYUdYSQU6_5alloc6borrow3CoweENtNtCs1cB7FFWPEsq_9validator5types20ValidationErrorsKindEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCshMzyYDJGtjv_3api(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.a)
           to label %.body.i unwind label %bb.g, !noalias !2354
+
+_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtB5_5slice4iter4IterNtNtNtCshMzyYDJGtjv_3api4rest6schema6VectorEE6map_orTjIBw_jEENvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintEB1f_.exit.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i
+  invoke void @_RINvNvMs2_NtCsexYYUdYSQU6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECshMzyYDJGtjv_3api(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.g, i64 noundef %i.u, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 48)
+          to label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtCs1cB7FFWPEsq_9validator5types16ValidationErrorsE7reserveCshMzyYDJGtjv_3api.exit.i.i.i unwind label %bb.f, !noalias !2354
 
 bb.g:                                             ; preds = %bb.f
   %i.ad = landingpad { ptr, i32 }

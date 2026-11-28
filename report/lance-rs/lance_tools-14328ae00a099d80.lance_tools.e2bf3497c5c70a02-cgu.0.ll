@@ -205,7 +205,7 @@ bb.a:
     i8 4, label %bb.o
   ]
 
-common.ret:                                       ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCskTBvlRM5ILY_4moka6common5entry5EntryNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB1m_16CachedReaderDataEECsjsY2yM364a4_11lance_tools.exit, %bb.p, %bb.m, %bb.b, %bb.a
+common.ret:                                       ; preds = %bb.m, %bb.b, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtCskTBvlRM5ILY_4moka6common5entry5EntryNtNtNtCsjjbR6Jfsbqw_8lance_io5uring6reader8CacheKeyNtB1m_16CachedReaderDataEECsjsY2yM364a4_11lance_tools.exit, %bb.p, %bb.a
   ret void
 
 bb.b:                                             ; preds = %bb.a

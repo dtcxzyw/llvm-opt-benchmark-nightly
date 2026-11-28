@@ -1,6 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/rocksdb/original/transaction_log_impl?download=true
-inline.NumInlined: 1006
-inline.NumDeleted: 532
+inline.NumInlined: 1005
+inline.NumDeleted: 531
 loop-unroll.NumCompletelyUnrolled: 5
 loop-unroll.NumUnrolled: 5
 begin_hunk_0_@_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_:bb.a
@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %_ZN7rocksdb20Sequen
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal void @"_ZNSt17_Function_handlerIFvvEZN7rocksdb26TransactionLogIteratorImpl19SeekToStartSequenceEmbE3$_0E9_M_invokeERKSt9_Any_data"(ptr nofree nonnull readonly align 8 captures(none) %0) #18 align 2 {
+define internal void @"_ZNSt17_Function_handlerIFvvEZN7rocksdb26TransactionLogIteratorImpl19SeekToStartSequenceEmbE3$_0E9_M_invokeERKSt9_Any_data"(ptr nofree nonnull readnone align 8 captures(none) %0) #18 align 2 {
 bb.a:
   ret void
 }

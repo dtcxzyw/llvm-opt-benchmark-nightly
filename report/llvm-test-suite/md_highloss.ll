@@ -202,13 +202,12 @@ bb.bb:                                            ; preds = %bb.ba
   %.0254 = phi i32 [ %i.je, %bb.bb ], [ 0, %bb.ba ], [ 0, %bb.az ] ; 2 uses
   %.0253 = phi i32 [ %i.je, %bb.bb ], [ 3, %bb.ba ], [ 0, %bb.az ]
   store i32 %.0254, ptr %i.bm, align 8, !tbaa !184
-  %.pre391 = load ptr, ptr @img, align 8, !tbaa !151 ; 2 uses
+  %.pre391 = load ptr, ptr @img, align 8, !tbaa !151
   %.pre395.pre.pre.pre = load ptr, ptr @input, align 8, !tbaa !151
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit
-  %.pre395.pre.pre = phi ptr [ %.pre395.pre.pre410, %.loopexit ], [ %.pre395.pre.pre.pre, %.lr.ph.preheader ] ; 8 uses
-  %.pre394.a = phi ptr [ %.pre394402, %.loopexit ], [ %.pre391, %.lr.ph.preheader ] ; 7 uses
+  %.pre394.a = phi ptr [ %.pre394402, %.loopexit ], [ %.pre395.pre.pre.pre, %.lr.ph.preheader ] ; 8 uses
   %i.jf = phi ptr [ %i.rx, %.loopexit ], [ %.pre391, %.lr.ph.preheader ] ; 5 uses
   %storemerge354 = phi i32 [ %i.ry, %.loopexit ], [ %.0254, %.lr.ph.preheader ] ; 5 uses
   %i.jg = getelementptr inbounds nuw i8, ptr %i.jf, i64 15536
@@ -220,13 +219,13 @@ bb.bc:                                            ; preds = %.lr.ph
   br i1 %i.bo, label %bb.be, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %i.ji = getelementptr inbounds nuw i8, ptr %.pre395.pre.pre, i64 4048
+  %i.ji = getelementptr inbounds nuw i8, ptr %.pre394.a, i64 4048
   %i.jj = load i32, ptr %i.ji, align 8, !tbaa !202
   %.not309 = icmp eq i32 %i.jj, 0
   br i1 %.not309, label %bb.be, label %bb.bg
 
 bb.be:                                            ; preds = %bb.bd, %bb.bc
-  %i.jk = getelementptr inbounds nuw i8, ptr %.pre395.pre.pre, i64 4072
+  %i.jk = getelementptr inbounds nuw i8, ptr %.pre394.a, i64 4072
   %i.jl = load i32, ptr %i.jk, align 8, !tbaa !203
   %i.jm = icmp eq i32 %i.jl, 1
   br i1 %i.jm, label %bb.bf, label %bb.bg
@@ -264,11 +263,8 @@ bb.bj:                                            ; preds = %bb.bi
   br label %.thread328
 
 .thread328:                                       ; preds = %.thread328.preheader, %.critedge324.thread
-  %.pre395.pre.pre413 = phi ptr [ %.pre395.pre.pre411, %.critedge324.thread ], [ %.pre395.pre.pre, %.thread328.preheader ] ; 5 uses
-  %.pre395 = phi ptr [ %.pre395407, %.critedge324.thread ], [ %.pre395.pre.pre, %.thread328.preheader ] ; 8 uses
-  %.pre394405 = phi ptr [ %.pre394403, %.critedge324.thread ], [ %.pre394.a, %.thread328.preheader ] ; 5 uses
   %i.jw = phi ptr [ %.pre390.a, %.critedge324.thread ], [ %.pre394.a, %.thread328.preheader ] ; 5 uses
-  %i.jx = phi ptr [ %i.rt, %.critedge324.thread ], [ %.pre394.a, %.thread328.preheader ] ; 7 uses
+  %i.jx = phi ptr [ %i.rt, %.critedge324.thread ], [ %.pre394.a, %.thread328.preheader ] ; 8 uses
   %.0264352 = phi i32 [ %.2266, %.critedge324.thread ], [ 0, %.thread328.preheader ] ; 4 uses
   %.0268351 = phi i32 [ %i.ru, %.critedge324.thread ], [ 0, %.thread328.preheader ] ; 3 uses
   %i.jy = sext i32 %.0268351 to i64
@@ -280,7 +276,7 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %.thread328
   %i.kc = trunc i32 %.0264352 to i8
-  %i.kd = getelementptr inbounds nuw i8, ptr %.pre395, i64 2120
+  %i.kd = getelementptr inbounds nuw i8, ptr %i.jx, i64 2120
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(4) getelementptr inbounds nuw (i8, ptr @best8x8pdir, i64 4), i8 %i.kc, i64 4, i1 false)
   %i.ke = load i32, ptr %i.kd, align 8, !tbaa !186
   %i.kf = icmp ne i32 %i.ke, 0
@@ -289,7 +285,8 @@ bb.bk:                                            ; preds = %.thread328
   br i1 %or.cond16, label %bb.bl, label %bb.bm
 
 bb.bl:                                            ; preds = %bb.bk
-  %i.kh = getelementptr inbounds nuw i8, ptr %i.jx, i64 14410
+  %1 = load ptr, ptr @img, align 8, !tbaa !151
+  %i.kh = getelementptr inbounds nuw i8, ptr %1, i64 14410
   %i.ki = load i16, ptr %i.kh, align 2, !tbaa !179
   %i.kj = icmp slt i16 %i.ki, 2
   %spec.select321 = select i1 %i.kj, i32 1, i32 2
@@ -306,7 +303,7 @@ bb.bm:                                            ; preds = %bb.bl, %bb.bk
 bb.bn:                                            ; preds = %bb.bm, %.thread328
   %.2270 = phi i32 [ %spec.select322, %bb.bm ], [ %.0268351, %.thread328 ] ; 2 uses
   %.2266 = phi i32 [ %i.km, %bb.bm ], [ %.0264352, %.thread328 ] ; 3 uses
-  %i.kn = getelementptr inbounds nuw i8, ptr %.pre395, i64 2960
+  %i.kn = getelementptr inbounds nuw i8, ptr %i.jx, i64 2960
   %i.ko = load i32, ptr %i.kn, align 8, !tbaa !204
   %i.kp = icmp ne i32 %i.ko, 0
   %i.kq = icmp sgt i32 %i.ka, 9
@@ -560,7 +557,7 @@ bb.cc:                                            ; preds = %bb.cb
   br i1 %or.cond29.3.2, label %.loopexit379, label %.critedge324
 
 .loopexit379:                                     ; preds = %.preheader, %bb.bs, %bb.bt, %.preheader.1, %bb.bv, %bb.bw, %.preheader.2, %bb.by, %bb.bz, %.preheader.3, %bb.cb, %bb.cc
-  %i.qu = getelementptr inbounds nuw i8, ptr %.pre395, i64 2120
+  %i.qu = getelementptr inbounds nuw i8, ptr %i.jx, i64 2120
   %i.qv = load i32, ptr %i.qu, align 8, !tbaa !186
   %i.qw = icmp ne i32 %i.qv, 0
   %i.qx = icmp eq i32 %.2266, 2
@@ -568,7 +565,8 @@ bb.cc:                                            ; preds = %bb.cb
   br i1 %or.cond31, label %bb.cd, label %.critedge324.thread
 
 bb.cd:                                            ; preds = %.loopexit379
-  %i.qy = getelementptr inbounds nuw i8, ptr %i.jx, i64 14408
+  %2 = load ptr, ptr @img, align 8, !tbaa !151
+  %i.qy = getelementptr inbounds nuw i8, ptr %2, i64 14408
   %i.qz = getelementptr inbounds [2 x i8], ptr %i.qy, i64 %i.lb ; 2 uses
   %i.ra = load i16, ptr %i.qz, align 2, !tbaa !179 ; 2 uses
   %i.rb = icmp slt i16 %i.ra, 2
@@ -589,17 +587,13 @@ bb.ce:                                            ; preds = %bb.cd
 
 bb.cf:                                            ; preds = %.critedge324
   call void @compute_mode_RD_cost(i32 noundef %i.ka, ptr noundef %i.as, ptr noundef nonnull byval(%struct.RD_PARAMS) align 8 %0, ptr noundef nonnull %i.b, ptr noundef nonnull %i.k, i32 noundef 0, i16 noundef signext %i.t, ptr noundef nonnull %i.j) #5
-  %.pre393 = load ptr, ptr @img, align 8, !tbaa !151 ; 3 uses
   %.pre396 = load ptr, ptr @input, align 8, !tbaa !151 ; 2 uses
   br label %bb.cg
 
 bb.cg:                                            ; preds = %bb.cf, %.critedge324
-  %.pre395.pre.pre412 = phi ptr [ %.pre396, %bb.cf ], [ %.pre395.pre.pre413, %.critedge324 ] ; 3 uses
-  %.pre395408 = phi ptr [ %.pre396, %bb.cf ], [ %.pre395, %.critedge324 ] ; 4 uses
-  %.pre394404 = phi ptr [ %.pre393, %bb.cf ], [ %.pre394405, %.critedge324 ] ; 3 uses
-  %i.rg = phi ptr [ %.pre393, %bb.cf ], [ %i.jw, %.critedge324 ] ; 6 uses
-  %i.rh = phi ptr [ %.pre393, %bb.cf ], [ %i.jx, %.critedge324 ]
-  %i.ri = getelementptr inbounds nuw i8, ptr %.pre395408, i64 2120
+  %i.rg = phi ptr [ %.pre396, %bb.cf ], [ %i.jw, %.critedge324 ] ; 3 uses
+  %i.rh = phi ptr [ %.pre396, %bb.cf ], [ %i.jx, %.critedge324 ] ; 4 uses
+  %i.ri = getelementptr inbounds nuw i8, ptr %i.rh, i64 2120
   %i.rj = load i32, ptr %i.ri, align 8, !tbaa !186
   %i.rk = icmp ne i32 %i.rj, 0
   %or.cond36 = and i1 %i.s, %i.rk
@@ -608,7 +602,8 @@ bb.cg:                                            ; preds = %bb.cf, %.critedge32
   br i1 %or.cond38, label %bb.ch, label %.critedge324.thread
 
 bb.ch:                                            ; preds = %bb.cg
-  %i.rm = getelementptr inbounds nuw i8, ptr %i.rg, i64 14408
+  %3 = load ptr, ptr @img, align 8, !tbaa !151
+  %i.rm = getelementptr inbounds nuw i8, ptr %3, i64 14408
   %i.rn = getelementptr inbounds [2 x i8], ptr %i.rm, i64 %i.rd ; 2 uses
   %i.ro = load i16, ptr %i.rn, align 2, !tbaa !179 ; 2 uses
   %i.rp = icmp slt i16 %i.ro, 2
@@ -624,24 +619,21 @@ bb.ci:                                            ; preds = %bb.ch
   br label %.critedge324.thread
 
 .critedge324.thread:                              ; preds = %bb.cd, %bb.ce, %.loopexit379, %bb.cg, %bb.ch, %bb.ci, %bb.bo
-  %.pre395.pre.pre411 = phi ptr [ %.pre395.pre.pre413, %bb.cd ], [ %.pre395.pre.pre413, %bb.ce ], [ %.pre395.pre.pre413, %.loopexit379 ], [ %.pre395.pre.pre412, %bb.cg ], [ %.pre395.pre.pre412, %bb.ch ], [ %.pre395.pre.pre412, %bb.ci ], [ %.pre395.pre.pre413, %bb.bo ] ; 2 uses
-  %.pre395407 = phi ptr [ %.pre395, %bb.cd ], [ %.pre395, %bb.ce ], [ %.pre395, %.loopexit379 ], [ %.pre395408, %bb.cg ], [ %.pre395408, %bb.ch ], [ %.pre395408, %bb.ci ], [ %.pre395, %bb.bo ]
-  %.pre394403 = phi ptr [ %.pre394405, %bb.cd ], [ %.pre394405, %bb.ce ], [ %.pre394405, %.loopexit379 ], [ %.pre394404, %bb.cg ], [ %.pre394404, %bb.ch ], [ %.pre394404, %bb.ci ], [ %.pre394405, %bb.bo ] ; 2 uses
   %.pre390.a = phi ptr [ %i.jw, %bb.cd ], [ %i.jw, %bb.ce ], [ %i.jw, %.loopexit379 ], [ %i.rg, %bb.cg ], [ %i.rg, %bb.ch ], [ %i.rg, %bb.ci ], [ %i.jw, %bb.bo ] ; 2 uses
-  %i.rt = phi ptr [ %i.jx, %bb.cd ], [ %i.jx, %bb.ce ], [ %i.jx, %.loopexit379 ], [ %i.rh, %bb.cg ], [ %i.rg, %bb.ch ], [ %i.rg, %bb.ci ], [ %i.jx, %bb.bo ]
+  %i.rt = phi ptr [ %i.jx, %bb.cd ], [ %i.jx, %bb.ce ], [ %i.jx, %.loopexit379 ], [ %i.rh, %bb.cg ], [ %i.rh, %bb.ch ], [ %i.rh, %bb.ci ], [ %i.jx, %bb.bo ]
   %i.ru = add nsw i32 %.2270, 1
   %i.rv = icmp slt i32 %.2270, 8
   br i1 %i.rv, label %.thread328, label %.loopexit.loopexit, !llvm.loop !144
 
 .loopexit.loopexit:                               ; preds = %.critedge324.thread
+  %.pre390 = load ptr, ptr @img, align 8, !tbaa !151
   %.pre397 = load i32, ptr %i.bm, align 8, !tbaa !184
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %bb.bf, %bb.bj, %bb.bg, %bb.bh
-  %.pre395.pre.pre410 = phi ptr [ %.pre395.pre.pre411, %.loopexit.loopexit ], [ %.pre395.pre.pre, %bb.bf ], [ %.pre395.pre.pre, %bb.bj ], [ %.pre395.pre.pre, %bb.bg ], [ %.pre395.pre.pre, %bb.bh ]
-  %.pre394402 = phi ptr [ %.pre394403, %.loopexit.loopexit ], [ %.pre394.a, %bb.bf ], [ %.pre394.a, %bb.bj ], [ %.pre394.a, %bb.bg ], [ %.pre394.a, %bb.bh ]
+  %.pre394402 = phi ptr [ %.pre390.a, %.loopexit.loopexit ], [ %.pre394.a, %bb.bf ], [ %.pre394.a, %bb.bj ], [ %.pre394.a, %bb.bg ], [ %.pre394.a, %bb.bh ]
   %i.rw = phi i32 [ %.pre397, %.loopexit.loopexit ], [ %storemerge354, %bb.bf ], [ 3, %bb.bj ], [ 2, %bb.bg ], [ 1, %bb.bh ] ; 2 uses
-  %i.rx = phi ptr [ %.pre390.a, %.loopexit.loopexit ], [ %i.jf, %bb.bf ], [ %i.jf, %bb.bj ], [ %i.jf, %bb.bg ], [ %i.jf, %bb.bh ]
+  %i.rx = phi ptr [ %.pre390, %.loopexit.loopexit ], [ %i.jf, %bb.bf ], [ %i.jf, %bb.bj ], [ %i.jf, %bb.bg ], [ %i.jf, %bb.bh ]
   %i.ry = add nsw i32 %i.rw, 1                    ; 2 uses
   store i32 %i.ry, ptr %i.bm, align 8, !tbaa !184
   %.not307.not = icmp slt i32 %i.rw, %.0253

@@ -205,14 +205,13 @@ vector.body:                                      ; preds = %vector.main.loop.it
   br label %._crit_edge
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check
-  %n.vec141 = and i64 %wide.trip.count, 24        ; 3 uses
+  %n.vec141 = and i64 %wide.trip.count, 24        ; 2 uses
   %broadcast.splatinsert142 = insertelement <8 x i64> poison, i64 %7, i64 0
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.aa = shufflevector <8 x i64> %broadcast.splatinsert142, <8 x i64> poison, <8 x i32> zeroinitializer
   %i.ab = lshr <8 x i64> %i.aa, <i64 56, i64 48, i64 40, i64 32, i64 24, i64 16, i64 8, i64 0>
   %reverse148 = trunc <8 x i64> %i.ab to <8 x i8>
   store <8 x i8> %reverse148, ptr %i.z, align 8, !tbaa !82
-  %8 = icmp eq i64 %n.vec141, 8                   ; 0 uses
   %cmp.n151 = icmp eq i64 %n.vec141, %wide.trip.count
   br i1 %cmp.n151, label %._crit_edge, label %.lr.ph.preheader
 

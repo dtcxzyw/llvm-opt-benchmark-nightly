@@ -205,8 +205,8 @@ _ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i: ; preds = %bb.l
   %.not37.i = icmp eq i32 %i.co, %i.cp
   br i1 %.not37.i, label %.critedge.thread, label %_ZN5boost9container4test23test_expected_containerINS0_5dequeINS1_10EmplaceIntEvvEEEENS_11move_detail11enable_if_cIXntsr5boost9container3dtl7is_pairINT_10value_typeEEE5valueEbE4typeERKS8_PKS4_jj.exit197
 
-.critedge.thread:                                 ; preds = %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i, %.preheader38.i, %..critedge.thread_crit_edge
-  %.pre-phi = phi i64 [ %i.bn, %.preheader38.i ], [ %.pre294, %..critedge.thread_crit_edge ], [ %i.bn, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i ] ; 2 uses
+.critedge.thread:                                 ; preds = %.preheader38.i, %..critedge.thread_crit_edge, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i
+  %.pre-phi = phi i64 [ %i.bn, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i ], [ %.pre294, %..critedge.thread_crit_edge ], [ %i.bn, %.preheader38.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #22
   store i32 1, ptr %i.a, align 4, !tbaa !370
   %.not11.i.i24 = icmp eq i64 %.pre-phi, 31
@@ -374,8 +374,8 @@ bb.w:                                             ; preds = %_ZNK5boost9containe
           cleanup
   br label %bb.dr
 
-.critedge22.thread:                               ; preds = %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i45.1, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i47, %.preheader38.i36, %_ZN5boost9container10deque_implINS0_4test10EmplaceIntEvLb0EvE12emplace_backIJiEEERS3_DpOT_.exit..critedge22.thread_crit_edge
-  %.pre-phi293 = phi i64 [ %i.dl, %.preheader38.i36 ], [ %.pre295, %_ZN5boost9container10deque_implINS0_4test10EmplaceIntEvLb0EvE12emplace_backIJiEEERS3_DpOT_.exit..critedge22.thread_crit_edge ], [ %i.dl, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i47 ], [ %i.dl, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i45.1 ] ; 2 uses
+.critedge22.thread:                               ; preds = %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i47, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i45.1, %.preheader38.i36, %_ZN5boost9container10deque_implINS0_4test10EmplaceIntEvLb0EvE12emplace_backIJiEEERS3_DpOT_.exit..critedge22.thread_crit_edge
+  %.pre-phi293 = phi i64 [ %i.dl, %.preheader38.i36 ], [ %.pre295, %_ZN5boost9container10deque_implINS0_4test10EmplaceIntEvLb0EvE12emplace_backIJiEEERS3_DpOT_.exit..critedge22.thread_crit_edge ], [ %i.dl, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i45.1 ], [ %i.dl, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i47 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #22
   store i32 1, ptr %i.b, align 4, !tbaa !370
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #22
@@ -598,7 +598,7 @@ bb.al:                                            ; preds = %_ZNK5boost9containe
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #22
   br label %bb.dr
 
-_ZN5boost9container4test23test_expected_containerINS0_5dequeINS1_10EmplaceIntEvvEEEENS_11move_detail11enable_if_cIXntsr5boost9container3dtl7is_pairINT_10value_typeEEE5valueEbE4typeERKS8_PKS4_jj.exit92.thread225: ; preds = %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i80.2, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i82, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i82.1, %.preheader38.i71
+_ZN5boost9container4test23test_expected_containerINS0_5dequeINS1_10EmplaceIntEvvEEEENS_11move_detail11enable_if_cIXntsr5boost9container3dtl7is_pairINT_10value_typeEEE5valueEbE4typeERKS8_PKS4_jj.exit92.thread225: ; preds = %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i82, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i82.1, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i80.2, %.preheader38.i71
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #22
   store i32 1, ptr %i.d, align 4, !tbaa !370
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #22
@@ -880,7 +880,7 @@ bb.bg:                                            ; preds = %_ZNK5boost9containe
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #22
   br label %bb.dr
 
-_ZN5boost9container4test23test_expected_containerINS0_5dequeINS1_10EmplaceIntEvvEEEENS_11move_detail11enable_if_cIXntsr5boost9container3dtl7is_pairINT_10value_typeEEE5valueEbE4typeERKS8_PKS4_jj.exit127.thread238: ; preds = %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i115.3, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i117, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i117.1, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i117.2, %.preheader38.i106
+_ZN5boost9container4test23test_expected_containerINS0_5dequeINS1_10EmplaceIntEvvEEEENS_11move_detail11enable_if_cIXntsr5boost9container3dtl7is_pairINT_10value_typeEEE5valueEbE4typeERKS8_PKS4_jj.exit127.thread238: ; preds = %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i117, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i117.1, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i117.2, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i115.3, %.preheader38.i106
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #22
   store i32 1, ptr %i.g, align 4, !tbaa !370
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #22
@@ -1222,7 +1222,7 @@ bb.cg:                                            ; preds = %_ZNK5boost9containe
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #22
   br label %bb.dr
 
-_ZN5boost9container4test23test_expected_containerINS0_5dequeINS1_10EmplaceIntEvvEEEENS_11move_detail11enable_if_cIXntsr5boost9container3dtl7is_pairINT_10value_typeEEE5valueEbE4typeERKS8_PKS4_jj.exit162.thread251: ; preds = %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i150.4, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152.1, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152.2, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152.3, %.preheader38.i141
+_ZN5boost9container4test23test_expected_containerINS0_5dequeINS1_10EmplaceIntEvvEEEENS_11move_detail11enable_if_cIXntsr5boost9container3dtl7is_pairINT_10value_typeEEE5valueEbE4typeERKS8_PKS4_jj.exit162.thread251: ; preds = %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152.1, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152.2, %_ZN5boost9container14deque_iteratorIPNS0_4test10EmplaceIntELb1ELj0ELj0EmEppEv.exit24.i152.3, %_ZN5boost9container4testneERKNS1_10EmplaceIntES4_.exit.i150.4, %.preheader38.i141
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #22
   store i32 1, ptr %i.k, align 4, !tbaa !370
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #22

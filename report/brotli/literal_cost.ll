@@ -61,10 +61,10 @@ UTF8Position.exit.i.i:                            ; preds = %bb.d, %bb.c, %.lr.p
   br i1 %exitcond.not.i.i, label %.lr.ph.preheader.i, label %.lr.ph.i.i, !llvm.loop !8
 
 .lr.ph.preheader.i:                               ; preds = %UTF8Position.exit.i.i
-  %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %.pre.i.i = load i64, ptr %.phi.trans.insert.i.i, align 16, !tbaa !15
-  %.phi.trans.insert14.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %.pre15.i.i = load i64, ptr %.phi.trans.insert14.i.i, align 8, !tbaa !15
+  %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %.pre.i.i = load i64, ptr %.phi.trans.insert.i.i, align 8, !tbaa !15
+  %.phi.trans.insert14.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %.pre15.i.i = load i64, ptr %.phi.trans.insert14.i.i, align 16, !tbaa !15
   %i.p = add i64 %.pre15.i.i, %.pre.i.i
   %i.q = icmp ugt i64 %i.p, 24
   %i.r = zext i1 %i.q to i64                      ; 12 uses

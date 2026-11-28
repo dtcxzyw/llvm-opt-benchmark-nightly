@@ -204,7 +204,7 @@ bb.dg:                                            ; preds = %bb.df
   store i64 %i.qy, ptr %i.g, align 8, !tbaa !85
   br label %register_CE.exit
 
-register_CE.exit:                                 ; preds = %._crit_edge.i, %bb.v, %bb.y, %bb.x, %bb.f, %parse_rockridge_NM1.exit, %bb.z, %bb.an, %.thread155.a, %bb.al, %bb.am, %bb.av, %bb.bq, %bb.ax, %parse_rockridge_SL1.exit, %parse_rockridge_TF1.exit, %bb.bs, %bb.dd, %bb.d, %bb.e, %bb.au, %bb.de, %bb.df, %bb.dg
+register_CE.exit:                                 ; preds = %._crit_edge.i, %bb.v, %bb.y, %bb.x, %bb.f, %parse_rockridge_NM1.exit, %bb.z, %bb.an, %.thread155.a, %bb.al, %bb.am, %bb.av, %bb.bq, %bb.ax, %parse_rockridge_SL1.exit, %parse_rockridge_TF1.exit, %bb.bs, %bb.dd, %bb.d, %bb.au, %bb.e, %bb.de, %bb.df, %bb.dg
   %i.qz = load i8, ptr %i.bk, align 1, !tbaa !47
   %i.ra = zext i8 %i.qz to i64
   %i.rb = getelementptr inbounds nuw i8, ptr %.0126169221, i64 %i.ra ; 3 uses

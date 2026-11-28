@@ -205,10 +205,8 @@ bb.k:                                             ; preds = %bb.h
   br i1 %.not63, label %.loopexit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.k, %.lr.ph
-  %.065 = phi ptr [ %i.aw, %.lr.ph ], [ %i.as, %bb.k ] ; 2 uses
+  %.065 = phi ptr [ %i.aw, %.lr.ph ], [ %i.as, %bb.k ]
   %.sroa.049.064 = phi i64 [ %i.av, %.lr.ph ], [ %0, %bb.k ]
-  %2 = load i8, ptr %.065, align 1, !tbaa !319
-  %.not.i.i35 = icmp ult i8 %2, 16                ; 0 uses
   %i.av = add i64 %.sroa.049.064, 4               ; 2 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %.065, i64 1 ; 2 uses
   %.not = icmp eq ptr %i.aw, %i.au

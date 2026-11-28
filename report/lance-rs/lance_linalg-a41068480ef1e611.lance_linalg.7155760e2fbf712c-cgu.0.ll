@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCseYO0BYRUZk5_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs8b6P7Nzverp_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerTjjEEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerNtNtNtCs9JgWGBoX3PY_12lance_linalg8distance7hamming14PairwiseResultENCNvB60_34pairwise_hamming_distance_parallel0EE0NCB34_s_0INtB5i_13CollectResultB5Y_EB7Z_E0TB7Z_B7Z_EE0B8w_EEB64_.exit: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCseYO0BYRUZk5_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs8b6P7Nzverp_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerTjjEEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerNtNtNtCs9JgWGBoX3PY_12lance_linalg8distance7hamming14PairwiseResultENCNvB64_34pairwise_hamming_distance_parallel0EE0NCB38_s_0INtB5m_13CollectResultB62_EB83_E0TB83_B83_EE0EEEB68_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !203, !noundef !27
@@ -303,7 +303,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCseYO0BYRUZk5_10rayon_core3job8StackJobNtNtBG_5latch9SpinLatchNCINvMs4_NtBG_8registryNtB1P_8Registry15in_worker_crossNCINvNtBG_4join12join_contextNCINvNvNtNtCs8b6P7Nzverp_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3d_3vec13DrainProducerTjjEEINtNtB3b_3map11MapConsumerINtNtNtB3b_7collect8consumer15CollectConsumerNtNtNtCs9JgWGBoX3PY_12lance_linalg8distance7hamming14PairwiseResultENCNvB60_41pairwise_hamming_distance_binary_parallel0EE0NCB34_s_0INtB5i_13CollectResultB5Y_EB86_E0TB86_B86_EE0B8D_EEB64_.exit: ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_4cell10UnsafeCellINtNtB4_6option6OptionNCINvMs4_NtCseYO0BYRUZk5_10rayon_core8registryNtB1v_8Registry15in_worker_crossNCINvNtB1x_4join12join_contextNCINvNvNtNtCs8b6P7Nzverp_5rayon4iter8plumbing24bridge_producer_consumer6helperINtNtB3h_3vec13DrainProducerTjjEEINtNtB3f_3map11MapConsumerINtNtNtB3f_7collect8consumer15CollectConsumerNtNtNtCs9JgWGBoX3PY_12lance_linalg8distance7hamming14PairwiseResultENCNvB64_41pairwise_hamming_distance_binary_parallel0EE0NCB38_s_0INtB5m_13CollectResultB62_EB8a_E0TB8a_B8a_EE0EEEB68_.exit.i11
   resume { ptr, i32 } %i.l
 
-bb.f:                                             ; preds = %bb.a, %bb.c
+bb.f:                                             ; preds = %bb.c, %bb.a
   %i.l = landingpad { ptr, i32 }
           cleanup
   %i.m = load ptr, ptr %i.a, align 8, !alias.scope !240, !noundef !27

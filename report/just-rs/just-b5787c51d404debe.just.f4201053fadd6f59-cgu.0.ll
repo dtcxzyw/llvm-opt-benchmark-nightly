@@ -205,20 +205,12 @@ _RNvXNtNtCs4wP2HXfJTCR_5alloc3vec14spec_from_iterINtB4_3VecINtNtNtCsdftwklc2oBO_
   %i.bh = icmp eq i64 %i.bc, %i.bg
   br i1 %i.bh, label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i, label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i
 
-_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i
-  invoke fastcc void @_RINvNvMs2_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECskXtk6F4WjxZ_4just(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.bc, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 16)
-          to label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i unwind label %.body.i.i, !noalias !20168
-
-_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i: ; preds = %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i
-  %.pre.i.i39 = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !20167, !noalias !20161
-  br label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i
-
 _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i: ; preds = %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i, %.lr.ph.i.i.i.i
   %i.bi = phi ptr [ %.pre.i.i39, %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i ], [ %i.bb, %.lr.ph.i.i.i.i ] ; 2 uses
   %i.bj = getelementptr inbounds nuw [16 x i8], ptr %i.bi, i64 %i.bc ; 2 uses
-  store ptr %i.bd, ptr %i.bj, align 8, !noalias !20169
+  store ptr %i.bd, ptr %i.bj, align 8, !noalias !20168
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 8
-  store i64 %i.be, ptr %i.bk, align 8, !noalias !20169
+  store i64 %i.be, ptr %i.bk, align 8, !noalias !20168
   %i.bl = add nuw nsw i64 %i.bc, 1                ; 6 uses
   store i64 %i.bl, ptr %.sroa.64.0..sroa_idx.i.i, align 8, !alias.scope !20167, !noalias !20161
   %i.bm = call fastcc { ptr, i64 } @_RNvXs0_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_7flatten7FlatMapINtNtNtNtCsaKJjC64KgbL_3std11collections4hash3map8IntoIteryINtNtCs4wP2HXfJTCR_5alloc3vec3VecTjINtNtBb_6option6OptionjEEEEINtNtB2O_9into_iter8IntoIterB3i_ENCINvNtNtCsdftwklc2oBO_7similar10algorithms5utils6uniqueINtB4n_12OffsetLookupmEE0ENCB4k_s_0ENCB4k_s0_0ENtNtNtB9_6traits8iterator8Iterator4nextCskXtk6F4WjxZ_4just(ptr noalias nofree noundef nonnull align 8 dereferenceable(136) %i.d), !noalias !20166 ; 2 uses
@@ -233,6 +225,14 @@ _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algori
   %.val.i.i = load i64, ptr %i.e, align 8, !noalias !20161 ; 2 uses
   %i.bp = icmp eq i64 %.val.i.i, 0
   br i1 %i.bp, label %.thread, label %bb.f
+
+_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i
+  invoke fastcc void @_RINvNvMs2_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECskXtk6F4WjxZ_4just(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.bc, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 16)
+          to label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i unwind label %.body.i.i, !noalias !20169
+
+_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i: ; preds = %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i
+  %.pre.i.i39 = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !20167, !noalias !20161
+  br label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtBH_12OffsetLookupmEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i
 
 bb.f:                                             ; preds = %.body.i.i
   %.val8.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !20161, !nonnull !27, !noundef !27
@@ -636,20 +636,12 @@ _RNvXNtNtCs4wP2HXfJTCR_5alloc3vec14spec_from_iterINtB4_3VecINtNtNtCsdftwklc2oBO_
   %i.bm = icmp eq i64 %i.bh, %i.bl
   br i1 %i.bm, label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i, label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i
 
-_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i
-  invoke fastcc void @_RINvNvMs2_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECskXtk6F4WjxZ_4just(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.bh, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 16)
-          to label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i unwind label %.body.i.i, !noalias !20300
-
-_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i: ; preds = %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i
-  %.pre.i.i32 = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !20299, !noalias !20293
-  br label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i
-
 _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i: ; preds = %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i, %.lr.ph.i.i.i.i
   %i.bn = phi ptr [ %.pre.i.i32, %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i ], [ %i.bg, %.lr.ph.i.i.i.i ] ; 2 uses
   %i.bo = getelementptr inbounds nuw [16 x i8], ptr %i.bn, i64 %i.bh ; 2 uses
-  store ptr %i.bi, ptr %i.bo, align 8, !noalias !20301
+  store ptr %i.bi, ptr %i.bo, align 8, !noalias !20300
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
-  store i64 %i.bj, ptr %i.bp, align 8, !noalias !20301
+  store i64 %i.bj, ptr %i.bp, align 8, !noalias !20300
   %i.bq = add nuw nsw i64 %i.bh, 1                ; 6 uses
   store i64 %i.bq, ptr %.sroa.64.0..sroa_idx.i.i, align 8, !alias.scope !20299, !noalias !20293
   %i.br = call fastcc { ptr, i64 } @_RNvXs0_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters3mapINtB5_3MapINtNtB7_10filter_map9FilterMapINtNtB7_7flatten7FlatMapINtNtNtNtCsaKJjC64KgbL_3std11collections4hash3map8IntoIteryINtNtCs4wP2HXfJTCR_5alloc3vec3VecTjINtNtBb_6option6OptionjEEEEINtNtB2O_9into_iter8IntoIterB3i_ENCINvNtNtCsdftwklc2oBO_7similar10algorithms5utils6uniqueINtNtB4r_4text12TextDiffSideeEE0ENCB4k_s_0ENCB4k_s0_0ENtNtNtB9_6traits8iterator8Iterator4nextCskXtk6F4WjxZ_4just(ptr noalias nofree noundef nonnull align 8 dereferenceable(136) %i.d), !noalias !20298 ; 2 uses
@@ -664,6 +656,14 @@ _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algori
   %.val.i.i = load i64, ptr %i.e, align 8, !noalias !20293 ; 2 uses
   %i.bu = icmp eq i64 %.val.i.i, 0
   br i1 %i.bu, label %.thread, label %bb.j
+
+_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i
+  invoke fastcc void @_RINvNvMs2_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECskXtk6F4WjxZ_4just(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e, i64 noundef %i.bh, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 16)
+          to label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i unwind label %.body.i.i, !noalias !20301
+
+_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i._RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i_crit_edge.i.i: ; preds = %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRINtNtNtCs4wP2HXfJTCR_5alloc3vec9into_iter8IntoIterTjIBw_jEEEE6map_orB1x_NvYBJ_NtNtNtNtB5_4iter6traits8iterator8Iterator9size_hintECskXtk6F4WjxZ_4just.exit.i.i.i.i.i.i.i.i
+  %.pre.i.i32 = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !20299, !noalias !20293
+  br label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecINtNtNtCsdftwklc2oBO_7similar10algorithms5utils10UniqueItemINtNtBL_4text12TextDiffSideeEEE7reserveCskXtk6F4WjxZ_4just.exit.i.i.i.i
 
 bb.j:                                             ; preds = %.body.i.i
   %.val8.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !20293, !nonnull !27, !noundef !27
@@ -1067,8 +1067,8 @@ bb.v:                                             ; preds = %bb.u
   tail call void @_RNvNtCsj6eKBz9Db1c_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @2869) #74, !noalias !82972
   unreachable
 
-_RINvYINtNtNtNtCs4wP2HXfJTCR_5alloc11collections5btree3map4IterNtNtCskXtk6F4WjxZ_4just6signal6SignalNtNtB8_7set_val9SetValZSTENtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator6cmp_byB3_NCINvYB3_B1Z_3cmpB3_E0EB12_.exit: ; preds = %.loopexit114.us.us.i, %_RNvMsc_NtNtNtCs4wP2HXfJTCR_5alloc11collections5btree8navigateINtB5_13LazyLeafRangeNtNtNtB7_4node6marker5ImmutNtNtCskXtk6F4WjxZ_4just6signal6SignalNtNtB7_7set_val9SetValZSTE10init_frontB1N_.exit.i.i, %bb.t, %.split152.us.i, %_RNCINvNvNtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator12try_for_each4callTRNtNtCskXtk6F4WjxZ_4just6signal6SignalRNtNtNtNtCs4wP2HXfJTCR_5alloc11collections5btree7set_val9SetValZSTEINtNtNtBe_3ops12control_flow11ControlFlowIB33_NtNtBe_3cmp8OrderingB3M_EENCINvNvB8_12iter_compare7compareINtNtB22_3map4IterB1m_B1Y_EB1k_B3M_NCINvNvB6_6cmp_by7compareB1k_B1k_NCINvYB4I_B6_3cmpB4I_E0E0E0E0B1q_.exit.i.i.i.us.i, %.loopexit114.us.i, %.split.loop.exit.i.i.i.i
-  %.sroa.3.0.i.i = phi i8 [ 0, %_RNCINvNvNtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator12try_for_each4callTRNtNtCskXtk6F4WjxZ_4just6signal6SignalRNtNtNtNtCs4wP2HXfJTCR_5alloc11collections5btree7set_val9SetValZSTEINtNtNtBe_3ops12control_flow11ControlFlowIB33_NtNtBe_3cmp8OrderingB3M_EENCINvNvB8_12iter_compare7compareINtNtB22_3map4IterB1m_B1Y_EB1k_B3M_NCINvNvB6_6cmp_by7compareB1k_B1k_NCINvYB4I_B6_3cmpB4I_E0E0E0E0B1q_.exit.i.i.i.us.i ], [ %i.eh, %.split.loop.exit.i.i.i.i ], [ 1, %.loopexit114.us.i ], [ 0, %.split152.us.i ], [ -1, %_RNvMsc_NtNtNtCs4wP2HXfJTCR_5alloc11collections5btree8navigateINtB5_13LazyLeafRangeNtNtNtB7_4node6marker5ImmutNtNtCskXtk6F4WjxZ_4just6signal6SignalNtNtB7_7set_val9SetValZSTE10init_frontB1N_.exit.i.i ], [ -1, %bb.t ], [ 1, %.loopexit114.us.us.i ]
+_RINvYINtNtNtNtCs4wP2HXfJTCR_5alloc11collections5btree3map4IterNtNtCskXtk6F4WjxZ_4just6signal6SignalNtNtB8_7set_val9SetValZSTENtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator6cmp_byB3_NCINvYB3_B1Z_3cmpB3_E0EB12_.exit: ; preds = %.loopexit114.us.us.i, %bb.t, %_RNvMsc_NtNtNtCs4wP2HXfJTCR_5alloc11collections5btree8navigateINtB5_13LazyLeafRangeNtNtNtB7_4node6marker5ImmutNtNtCskXtk6F4WjxZ_4just6signal6SignalNtNtB7_7set_val9SetValZSTE10init_frontB1N_.exit.i.i, %.split152.us.i, %_RNCINvNvNtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator12try_for_each4callTRNtNtCskXtk6F4WjxZ_4just6signal6SignalRNtNtNtNtCs4wP2HXfJTCR_5alloc11collections5btree7set_val9SetValZSTEINtNtNtBe_3ops12control_flow11ControlFlowIB33_NtNtBe_3cmp8OrderingB3M_EENCINvNvB8_12iter_compare7compareINtNtB22_3map4IterB1m_B1Y_EB1k_B3M_NCINvNvB6_6cmp_by7compareB1k_B1k_NCINvYB4I_B6_3cmpB4I_E0E0E0E0B1q_.exit.i.i.i.us.i, %.loopexit114.us.i, %.split.loop.exit.i.i.i.i
+  %.sroa.3.0.i.i = phi i8 [ 0, %_RNCINvNvNtNtNtNtCsj6eKBz9Db1c_4core4iter6traits8iterator8Iterator12try_for_each4callTRNtNtCskXtk6F4WjxZ_4just6signal6SignalRNtNtNtNtCs4wP2HXfJTCR_5alloc11collections5btree7set_val9SetValZSTEINtNtNtBe_3ops12control_flow11ControlFlowIB33_NtNtBe_3cmp8OrderingB3M_EENCINvNvB8_12iter_compare7compareINtNtB22_3map4IterB1m_B1Y_EB1k_B3M_NCINvNvB6_6cmp_by7compareB1k_B1k_NCINvYB4I_B6_3cmpB4I_E0E0E0E0B1q_.exit.i.i.i.us.i ], [ %i.eh, %.split.loop.exit.i.i.i.i ], [ 1, %.loopexit114.us.i ], [ 0, %.split152.us.i ], [ -1, %bb.t ], [ -1, %_RNvMsc_NtNtNtCs4wP2HXfJTCR_5alloc11collections5btree8navigateINtB5_13LazyLeafRangeNtNtNtB7_4node6marker5ImmutNtNtCskXtk6F4WjxZ_4just6signal6SignalNtNtB7_7set_val9SetValZSTE10init_frontB1N_.exit.i.i ], [ 1, %.loopexit114.us.us.i ]
   ret i8 %.sroa.3.0.i.i
 }
 
@@ -1471,8 +1471,8 @@ begin_hunk_3_@llvm.vector.reduce.add.v2i64
 !20165 = !{!20115}
 !20166 = !{!20115, !20113, !20109, !20108, !20106, !20105}
 !20167 = !{!20115, !20113}
-!20168 = !{!20117, !20116, !20109, !20108, !20106, !20105}
-!20169 = !{!20115, !20117, !20113, !20116, !20109, !20108, !20106, !20105}
+!20168 = !{!20115, !20117, !20113, !20116, !20109, !20108, !20106, !20105}
+!20169 = !{!20117, !20116, !20109, !20108, !20106, !20105}
 !20170 = !{!20108, !20105}
 !20171 = !{!20119}
 !20172 = !{!20121}
@@ -1603,8 +1603,8 @@ begin_hunk_3_@llvm.vector.reduce.add.v2i64
 !20297 = !{!20226}
 !20298 = !{!20226, !20224, !20220, !20219, !20217, !20216}
 !20299 = !{!20226, !20224}
-!20300 = !{!20228, !20227, !20220, !20219, !20217, !20216}
-!20301 = !{!20226, !20228, !20224, !20227, !20220, !20219, !20217, !20216}
+!20300 = !{!20226, !20228, !20224, !20227, !20220, !20219, !20217, !20216}
+!20301 = !{!20228, !20227, !20220, !20219, !20217, !20216}
 !20302 = !{!20219, !20216}
 !20303 = !{!20230}
 !20304 = !{!20232}

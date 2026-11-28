@@ -205,8 +205,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes10Int128TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !43563
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !43564, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !43565
   call void @llvm.assume(i1 %i.dh), !dbg !43566
@@ -609,8 +609,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes10UInt16TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !43915
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !43916, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !43917
   call void @llvm.assume(i1 %i.dh), !dbg !43918
@@ -1013,8 +1013,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes10UInt32TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !44267
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !44268, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !44269
   call void @llvm.assume(i1 %i.dh), !dbg !44270
@@ -1417,8 +1417,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes10UInt64TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !44619
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !44620, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !44621
   call void @llvm.assume(i1 %i.dh), !dbg !44622
@@ -1821,8 +1821,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes11Float16TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !44971
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !44972, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !44973
   call void @llvm.assume(i1 %i.dh), !dbg !44974
@@ -2225,8 +2225,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes11Float32TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !45323
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !45324, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !45325
   call void @llvm.assume(i1 %i.dh), !dbg !45326
@@ -2629,8 +2629,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes11Float64TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !45675
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !45676, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !45677
   call void @llvm.assume(i1 %i.dh), !dbg !45678
@@ -3033,8 +3033,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes11UInt128TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !46027
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !46028, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !46029
   call void @llvm.assume(i1 %i.dh), !dbg !46030
@@ -3437,8 +3437,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes8Int8TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !46379
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !46380, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !46381
   call void @llvm.assume(i1 %i.dh), !dbg !46382
@@ -3841,8 +3841,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes9Int16TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !46731
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !46732, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !46733
   call void @llvm.assume(i1 %i.dh), !dbg !46734
@@ -4245,8 +4245,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes9Int32TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !47083
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !47084, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !47085
   call void @llvm.assume(i1 %i.dh), !dbg !47086
@@ -4649,8 +4649,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes9Int64TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !47435
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !47436, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !47437
   call void @llvm.assume(i1 %i.dh), !dbg !47438
@@ -5053,8 +5053,8 @@ bb.v:                                             ; preds = %.split.i.i, %bb.ao,
   invoke void @_RNvXse_NtNtCsgZ49sUHp3tW_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCskY9G75ZWc4U_11polars_expr(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.h)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtNtNtB4_4iter8adapters3map3MapINtNtNtCsgZ49sUHp3tW_5alloc3vec9into_iter8IntoIterNtNtCslFlrwjHoTci_14polars_compute6moment8VarStateENCNvXs_NtNtCskY9G75ZWc4U_11polars_expr6reduce7var_stdINtB2Y_13VarStdReducerNtNtCs1LHh8CLbVkQ_11polars_core9datatypes9UInt8TypeENtB30_7Reducer6finish0EEB32_.exit.thread unwind label %bb.aj, !dbg !47787
 
-bb.w:                                             ; preds = %bb.o, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.h
-  %spec.select = phi i16 [ 0, %bb.h ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ %spec.select9.i.i.i, %bb.o ]
+bb.w:                                             ; preds = %bb.h, %bb.u, %bb.k, %bb.n, %bb.r, %bb.t, %bb.o
+  %spec.select = phi i16 [ %spec.select9.i.i.i, %bb.o ], [ %i.dc, %bb.t ], [ %i.cv, %bb.r ], [ %i.ca, %bb.n ], [ %i.bu, %bb.k ], [ %i.de, %bb.u ], [ 0, %bb.h ]
   %i.dg = load i64, ptr %i.aa, align 8, !dbg !47788, !noundef !3148 ; 3 uses
   %i.dh = icmp ult i64 %i.dg, 4611686018427387904, !dbg !47789
   call void @llvm.assume(i1 %i.dh), !dbg !47790

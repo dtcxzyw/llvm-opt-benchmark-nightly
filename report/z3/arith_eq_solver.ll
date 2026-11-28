@@ -204,7 +204,7 @@ _ZN8rationalD2Ev.exit287:                         ; preds = %.noexc.i286, %.spli
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #17
   br label %.loopexit.split-lp367
 
-.critedge:                                        ; preds = %_ZNK6vectorIjLb0EjE5emptyEv.exit.us, %bb.g, %._crit_edge.us, %_ZNK6vectorI8rationalLb1EjE4sizeEv.exit, %.critedge172, %_ZN8rationalD2Ev.exit285.us.jt1, %bb.a, %bb.f, %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit
+.critedge:                                        ; preds = %_ZNK6vectorIjLb0EjE5emptyEv.exit.us, %bb.g, %._crit_edge.us, %_ZN8rationalD2Ev.exit285.us.jt1, %.critedge172, %_ZNK6vectorI8rationalLb1EjE4sizeEv.exit, %bb.a, %bb.f, %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit
   %.sroa.0.9 = phi ptr [ null, %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit ], [ null, %bb.a ], [ null, %bb.f ], [ null, %_ZNK6vectorI8rationalLb1EjE4sizeEv.exit ], [ %.sroa.0.2541.us1148, %_ZN8rationalD2Ev.exit285.us.jt1 ], [ null, %.critedge172 ], [ %.sroa.0.0.us1304, %_ZNK6vectorIjLb0EjE5emptyEv.exit.us ], [ %.sroa.0.0.us1304, %bb.g ], [ %.sroa.0.2.lcssa.us874951, %._crit_edge.us ] ; 2 uses
   %.12139 = phi i1 [ true, %_ZNK6vectorIS_I8rationalLb1EjELb1EjE5emptyEv.exit ], [ true, %bb.a ], [ false, %bb.f ], [ true, %_ZNK6vectorI8rationalLb1EjE4sizeEv.exit ], [ false, %_ZN8rationalD2Ev.exit285.us.jt1 ], [ true, %.critedge172 ], [ true, %._crit_edge.us ], [ true, %bb.g ], [ true, %_ZNK6vectorIjLb0EjE5emptyEv.exit.us ]
   %i.adf = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !50 ; 2 uses

@@ -202,8 +202,8 @@ bb.o:                                             ; preds = %bb.n
   store <2 x float> %i.iy, ptr %i.iw, align 4, !tbaa !21
   br label %bb.p
 
-bb.p:                                             ; preds = %bb.m, %bb.o, %bb.n, %bb.c, %bb.b
-  %.1117 = phi i1 [ false, %bb.b ], [ false, %bb.c ], [ true, %bb.n ], [ true, %bb.o ], [ true, %bb.m ]
+bb.p:                                             ; preds = %bb.n, %bb.o, %bb.m, %bb.c, %bb.b
+  %.1117 = phi i1 [ false, %bb.b ], [ false, %bb.c ], [ true, %bb.m ], [ true, %bb.o ], [ true, %bb.n ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #8
   ret i1 %.1117
 }

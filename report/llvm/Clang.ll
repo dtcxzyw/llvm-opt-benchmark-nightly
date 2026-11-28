@@ -205,7 +205,7 @@ _ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057: ; preds = %bb
     i32 1, label %_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i
     i32 4, label %_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i
     i32 5, label %bb.cha
-    i32 0, label %_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i.i
+    i32 0, label %bb.chi
     i32 2, label %_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i
     i32 3, label %_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i
     i32 6, label %_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i
@@ -272,15 +272,11 @@ bb.chh:                                           ; preds = %bb.chg
   %i.myk = icmp eq i64 %i.myj, 0
   br label %_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i
 
-_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i.i: ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057
+bb.chi:                                           ; preds = %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057
   %520 = getelementptr inbounds nuw i8, ptr %460, i64 4
   %521 = load i64, ptr %520, align 4, !noalias !1628 ; 2 uses
-  %522 = trunc i64 %521 to i32                    ; 2 uses
-  %523 = icmp ult i32 %522, 10
-  br i1 %523, label %_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i, label %bb.chi
-
-bb.chi:                                           ; preds = %_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i.i
-  %.not.i.i5078 = icmp ne i32 %522, 10
+  %522 = and i64 %521, 4294967295
+  %.not.i.i5078 = icmp ne i64 %522, 10
   %i.myl = and i64 %521, 9223372028264841216
   %i.mym = icmp samesign ugt i64 %i.myl, 25769803775
   %or.cond.not.i.i = select i1 %.not.i.i5078, i1 true, i1 %i.mym
@@ -288,8 +284,8 @@ bb.chi:                                           ; preds = %_ZNK5clang11ObjCRun
   %spec.select26.i.i = or i1 %i.myn, %or.cond.not.i.i
   br label %_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i
 
-_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i: ; preds = %bb.chi, %_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i.i, %bb.chh, %bb.chg, %bb.chf, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit4.fold.split.i.i, %bb.che, %bb.chd, %bb.chc, %bb.chb, %bb.cha, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057
-  %.0.i76.i = phi i1 [ true, %bb.cha ], [ false, %bb.chg ], [ true, %bb.chf ], [ false, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit4.fold.split.i.i ], [ true, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057 ], [ true, %bb.chd ], [ true, %_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i.i ], [ %i.mye, %bb.che ], [ %spec.select26.i.i, %bb.chi ], [ true, %bb.chb ], [ %i.myk, %bb.chh ], [ %i.mxz, %bb.chc ], [ true, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057 ], [ true, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057 ]
+_ZN5clang11ObjCRuntime30isLegacyDispatchDefaultForArchEN4llvm6Triple8ArchTypeE.exit.i: ; preds = %bb.chi, %bb.chh, %bb.chg, %bb.chf, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit4.fold.split.i.i, %bb.che, %bb.chd, %bb.chc, %bb.chb, %bb.cha, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057
+  %.0.i76.i = phi i1 [ true, %bb.cha ], [ true, %bb.chf ], [ false, %_ZN4llvmgeERKNS_12VersionTupleES2_.exit4.fold.split.i.i ], [ true, %bb.chd ], [ true, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057 ], [ %i.myk, %bb.chh ], [ %spec.select26.i.i, %bb.chi ], [ %i.mye, %bb.che ], [ false, %bb.chg ], [ true, %bb.chb ], [ %i.mxz, %bb.chc ], [ true, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057 ], [ true, %_ZN4llvm23SmallVectorTemplateBaseIPKcLb1EE9push_backES2_.exit5057 ]
   %i.myo = call noundef zeroext i1 @_ZNK4llvm3opt7ArgList7hasFlagENS0_12OptSpecifierES2_b(ptr noundef nonnull align 8 dereferenceable(176) %5, i32 1653, i32 1359, i1 noundef zeroext %.0.i76.i) #21
   br i1 %i.myo, label %_ZNK5clang11ObjCRuntime12isNonFragileEv.exit.i, label %bb.chj
 

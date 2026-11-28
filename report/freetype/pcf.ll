@@ -204,27 +204,26 @@ bb.a:
   br i1 %or.cond.i, label %.lr.ph.i, label %.critedge.i, !llvm.loop !0
 
 .critedge.i:                                      ; preds = %.lr.ph.i
-  %3 = getelementptr inbounds nuw [24 x i8], ptr %i.b, i64 %indvars.iv.next.i ; 3 uses
   br i1 %.not14.i, label %pcf_find_property.exit.thread, label %pcf_find_property.exit
 
 pcf_find_property.exit:                           ; preds = %.critedge.i
+  %3 = getelementptr inbounds nuw [24 x i8], ptr %i.b, i64 %indvars.iv.next.i ; 2 uses
   %i.k = getelementptr inbounds i8, ptr %3, i64 -16
   %i.l = load i8, ptr %i.k, align 8, !tbaa !52
   %.not13 = icmp eq i8 %i.l, 0
+  %4 = getelementptr inbounds i8, ptr %3, i64 -8  ; 2 uses
   br i1 %.not13, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %pcf_find_property.exit
   store i32 1, ptr %2, align 8, !tbaa !150
-  %4 = getelementptr inbounds i8, ptr %3, i64 -8
   %i.m = load ptr, ptr %4, align 8, !tbaa !43
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 8
   store ptr %i.m, ptr %i.n, align 8, !tbaa !43
   br label %pcf_find_property.exit.thread
 
 bb.c:                                             ; preds = %pcf_find_property.exit
-  %5 = getelementptr inbounds i8, ptr %3, i64 -8
   store i32 2, ptr %2, align 8, !tbaa !150
-  %i.o = load i64, ptr %5, align 8, !tbaa !43
+  %i.o = load i64, ptr %4, align 8, !tbaa !43
   %i.p = trunc i64 %i.o to i32
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i32 %i.p, ptr %i.q, align 8, !tbaa !43

@@ -202,7 +202,6 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !23   ; 3 uses
   %i.e = sub i64 %i.b, %i.d                       ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.f = icmp ugt i64 %2, %i.e
   br i1 %i.f, label %bb.b, label %bb.d
 
@@ -213,6 +212,7 @@ bb.b:                                             ; preds = %bb.a
   %i.j = lshr i64 %i.i, 1
   %.sroa.speculated.i = tail call i64 @llvm.umax.i64(i64 %i.h, i64 %i.j) ; 2 uses
   %i.k = tail call noalias noundef nonnull ptr @_Znam(i64 noundef %.sroa.speculated.i) #18 ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.l = load ptr, ptr %3, align 8, !tbaa !22     ; 3 uses
   %i.m = load i64, ptr %i.c, align 8, !tbaa !23   ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.k, ptr align 1 %i.l, i64 %i.m, i1 false)
@@ -235,7 +235,8 @@ bb.d:                                             ; preds = %bb.a
   br i1 %.not, label %bb.g, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.d
-  %.pre = load ptr, ptr %3, align 8, !tbaa !22
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !22
   br label %bb.e
 
 bb.e:                                             ; preds = %._crit_edge, %.thread

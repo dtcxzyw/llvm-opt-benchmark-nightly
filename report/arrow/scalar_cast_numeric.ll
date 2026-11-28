@@ -205,11 +205,10 @@ _ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int16TypeENS_11BooleanTy
 
 .epil.preheader:                                  ; preds = %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa, %.lr.ph.i.i
   %.epil.init = phi i8 [ %.sroa.10.0.i, %.lr.ph.i.i ], [ %i.az, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
-  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.ba, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ] ; 2 uses
+  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.ba, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %.056.i.i.epil.init = phi ptr [ %i.y, %.lr.ph.i.i ], [ %i.bg, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %lcmp.mod9 = trunc i64 %i.s to i1
   tail call void @llvm.assume(i1 %lcmp.mod9)
-  %4 = icmp eq i64 %.epil.init8, 7                ; 0 uses
   %i.bh = trunc nsw i64 %.epil.init8 to i32
   %i.bi = zext i8 %.epil.init to i32
   %i.bj = lshr i32 %i.bi, %i.bh
@@ -612,11 +611,10 @@ _ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int32TypeENS_11BooleanTy
 
 .epil.preheader:                                  ; preds = %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa, %.lr.ph.i.i
   %.epil.init = phi i8 [ %.sroa.10.0.i, %.lr.ph.i.i ], [ %i.ay, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
-  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.az, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ] ; 2 uses
+  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.az, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %.056.i.i.epil.init = phi ptr [ %i.y, %.lr.ph.i.i ], [ %i.be, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_9Int32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %lcmp.mod9 = trunc i64 %i.s to i1
   tail call void @llvm.assume(i1 %lcmp.mod9)
-  %4 = icmp eq i64 %.epil.init8, 7                ; 0 uses
   %i.bf = trunc nsw i64 %.epil.init8 to i32
   %i.bg = zext i8 %.epil.init to i32
   %i.bh = lshr i32 %i.bg, %i.bf
@@ -1019,11 +1017,10 @@ _ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt16TypeENS_11Boolean
 
 .epil.preheader:                                  ; preds = %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa, %.lr.ph.i.i
   %.epil.init = phi i8 [ %.sroa.10.0.i, %.lr.ph.i.i ], [ %i.az, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
-  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.ba, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ] ; 2 uses
+  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.ba, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %.056.i.i.epil.init = phi ptr [ %i.y, %.lr.ph.i.i ], [ %i.bg, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt16TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %lcmp.mod9 = trunc i64 %i.s to i1
   tail call void @llvm.assume(i1 %lcmp.mod9)
-  %4 = icmp eq i64 %.epil.init8, 7                ; 0 uses
   %i.bh = trunc nsw i64 %.epil.init8 to i32
   %i.bi = zext i8 %.epil.init to i32
   %i.bj = lshr i32 %i.bi, %i.bh
@@ -1426,11 +1423,10 @@ _ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt32TypeENS_11Boolean
 
 .epil.preheader:                                  ; preds = %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa, %.lr.ph.i.i
   %.epil.init = phi i8 [ %.sroa.10.0.i, %.lr.ph.i.i ], [ %i.ay, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
-  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.az, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ] ; 2 uses
+  %.epil.init8 = phi i64 [ %i.j, %.lr.ph.i.i ], [ %i.az, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %.056.i.i.epil.init = phi ptr [ %i.y, %.lr.ph.i.i ], [ %i.be, %_ZN5arrow7compute8internal10applicator11ScalarUnaryINS_10UInt32TypeENS_11BooleanTypeENS1_15BooleanToNumberEE4ExecEPNS0_13KernelContextERKNS0_8ExecSpanEPNS0_10ExecResultE.exit.loopexit.unr-lcssa ]
   %lcmp.mod9 = trunc i64 %i.s to i1
   tail call void @llvm.assume(i1 %lcmp.mod9)
-  %4 = icmp eq i64 %.epil.init8, 7                ; 0 uses
   %i.bf = trunc nsw i64 %.epil.init8 to i32
   %i.bg = zext i8 %.epil.init to i32
   %i.bh = lshr i32 %i.bg, %i.bf

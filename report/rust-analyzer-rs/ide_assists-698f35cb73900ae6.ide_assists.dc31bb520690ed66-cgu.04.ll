@@ -204,7 +204,6 @@ _RNvXs0_NtNtNtCshzWfHUSfYae_4core4iter8adapters3mapINtB5_3MapINtNtB7_9enumerate9
   %i.a = alloca [32 x i8], align 8                ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !1288)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   invoke void @_RINvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB6_8RawTableTNtNtCsbSS6DM8SDEO_5alloc6string6StringjEE7reserveNCINvNtB8_3map11make_hasherBQ_jNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherE0ECsiU5vK8fN4ZC_11ide_assists(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.a, i64 noundef 0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.b)
           to label %_RINvYINtNtNtNtCshzWfHUSfYae_4core4iter8adapters3map3MapINtNtB8_9enumerate9EnumerateINtNtB8_7flatten7FlatMapINtNtNtBc_5slice4iter4IterNtCs8Xq8PKFYOms_3hir9AssocItemEINtNtBc_6option6OptionNtNtCs33K2ylI4knu_10hir_expand4name4NameENCNvNtNtCsiU5vK8fN4ZC_11ide_assists8handlers18reorder_impl_items18compute_item_ranks0EENCB3F_s_0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvXs1i_NtCsfjX3T6UU9IB_9hashbrown3mapINtB63_7HashMapNtNtCsbSS6DM8SDEO_5alloc6string6StringjNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherEINtNtB5g_7collect6ExtendTB6M_jEE6extendB3_E0EB3L_.exit.i unwind label %bb.a, !noalias !1288

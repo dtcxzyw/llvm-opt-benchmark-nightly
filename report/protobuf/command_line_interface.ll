@@ -205,12 +205,12 @@ _ZNSt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_ED2Ev.exit: ;
   br i1 %i.o, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %_ZNSt4pairIKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_ED2Ev.exit
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %4 = load ptr, ptr %1, align 8, !tbaa !366
-  %i.p = load i32, ptr %3, align 8, !tbaa !367
+  %3 = load ptr, ptr %1, align 8, !tbaa !366
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.p = load i32, ptr %4, align 8, !tbaa !367
   %i.q = and i32 %i.p, 255
   %i.r = zext nneg i32 %i.q to i64
-  %i.s = getelementptr inbounds nuw [64 x i8], ptr %4, i64 %i.r ; 2 uses
+  %i.s = getelementptr inbounds nuw [64 x i8], ptr %3, i64 %i.r ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 48
   %i.u = getelementptr inbounds nuw i8, ptr %i.s, i64 56
   %i.v = load i64, ptr %i.u, align 8, !tbaa !331
@@ -613,12 +613,12 @@ bb.v:                                             ; preds = %bb.u
 bb.w:                                             ; preds = %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #37, !noalias !718
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #37, !noalias !718
-  %18 = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %19 = load ptr, ptr %11, align 8, !tbaa !366
-  %i.cx = load i32, ptr %18, align 8, !tbaa !367
+  %18 = load ptr, ptr %11, align 8, !tbaa !366
+  %19 = getelementptr inbounds nuw i8, ptr %11, i64 8
+  %i.cx = load i32, ptr %19, align 8, !tbaa !367
   %i.cy = and i32 %i.cx, 255
   %i.cz = zext nneg i32 %i.cy to i64
-  %i.da = getelementptr inbounds nuw [64 x i8], ptr %19, i64 %i.cz
+  %i.da = getelementptr inbounds nuw [64 x i8], ptr %18, i64 %i.cz
   %i.db = getelementptr inbounds nuw i8, ptr %i.da, i64 48
   %i.dc = load ptr, ptr %12, align 8, !tbaa !332  ; 2 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 2 uses
@@ -1021,12 +1021,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit6: ; preds = %
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit6
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #37, !noalias !753
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #37, !noalias !753
-  %8 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %9 = load ptr, ptr %6, align 8, !tbaa !452
-  %i.k = load i32, ptr %8, align 8, !tbaa !453
+  %8 = load ptr, ptr %6, align 8, !tbaa !452
+  %9 = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.k = load i32, ptr %9, align 8, !tbaa !453
   %i.l = and i32 %i.k, 255
   %i.m = zext nneg i32 %i.l to i64
-  %i.n = getelementptr inbounds nuw [136 x i8], ptr %9, i64 %i.m ; 4 uses
+  %i.n = getelementptr inbounds nuw [136 x i8], ptr %8, i64 %i.m ; 4 uses
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 48
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #37
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(104) %i.o, ptr noundef nonnull align 8 dereferenceable(104) %7)
@@ -1186,12 +1186,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit9: ; preds = %
 bb.b:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit9
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #37, !noalias !767
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #37, !noalias !767
-  %10 = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %11 = load ptr, ptr %8, align 8, !tbaa !452
-  %i.l = load i32, ptr %10, align 8, !tbaa !453
+  %10 = load ptr, ptr %8, align 8, !tbaa !452
+  %11 = getelementptr inbounds nuw i8, ptr %8, i64 8
+  %i.l = load i32, ptr %11, align 8, !tbaa !453
   %i.m = and i32 %i.l, 255
   %i.n = zext nneg i32 %i.m to i64
-  %i.o = getelementptr inbounds nuw [136 x i8], ptr %11, i64 %i.n ; 4 uses
+  %i.o = getelementptr inbounds nuw [136 x i8], ptr %10, i64 %i.n ; 4 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 48
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #37
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(104) %i.p, ptr noundef nonnull align 8 dereferenceable(104) %9)

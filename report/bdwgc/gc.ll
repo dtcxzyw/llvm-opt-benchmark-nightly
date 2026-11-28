@@ -205,13 +205,13 @@ bb.aj:                                            ; preds = %bb.ai
   %i.fs = ptrtoint ptr %i.fr to i64
   %i.ft = sub i64 %i.fs, %i.bz
   %.022.i.i = select i1 %i.fq, i64 %i.cb, i64 %i.ft ; 2 uses
-  %1 = lshr i64 %i.bz, 4
   %i.fu = load volatile ptr, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 160), align 8 ; 2 uses
   %.not2628.i.i = icmp ult i64 %.022.i.i, %i.cb
   br i1 %.not2628.i.i, label %GC_push_unconditionally.exit.sink.split.i, label %.lr.ph.i38.i
 
 .lr.ph.i38.i:                                     ; preds = %bb.aj
   %i.fv = getelementptr inbounds nuw i8, ptr %.1.i, i64 64
+  %1 = lshr i64 %i.bz, 4
   br label %bb.ak
 
 bb.ak:                                            ; preds = %GC_push_obj.exit.i46.i, %.lr.ph.i38.i
@@ -446,13 +446,13 @@ bb.bi:                                            ; preds = %bb.bh
   %i.ix = ptrtoint ptr %i.iw to i64
   %i.iy = sub i64 %i.ix, %i.il
   %.022.i.i32 = select i1 %i.iu, i64 %i.iv, i64 %i.iy ; 2 uses
-  %2 = lshr i64 %i.il, 4
   %i.iz = load volatile ptr, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 160), align 8 ; 2 uses
   %.not2628.i.i33 = icmp ult i64 %.022.i.i32, %i.iv
   br i1 %.not2628.i.i33, label %GC_push_marked.exit.sink.split.i, label %.lr.ph.i.i34
 
 .lr.ph.i.i34:                                     ; preds = %bb.bi
   %i.ja = getelementptr inbounds nuw i8, ptr %.1.i24, i64 64
+  %2 = lshr i64 %i.il, 4
   br label %bb.bj
 
 bb.bj:                                            ; preds = %GC_push_obj.exit.i.i46, %.lr.ph.i.i34
@@ -855,13 +855,13 @@ bb.dp:                                            ; preds = %bb.do
   %i.pg = ptrtoint ptr %i.pf to i64
   %i.ph = sub i64 %i.pg, %i.ou
   %.022.i.i57 = select i1 %i.pd, i64 %i.pe, i64 %i.ph ; 2 uses
-  %3 = lshr i64 %i.ou, 4
   %i.pi = load volatile ptr, ptr getelementptr inbounds nuw (i8, ptr @GC_arrays, i64 160), align 8 ; 2 uses
   %.not2628.i.i58 = icmp ult i64 %.022.i.i57, %i.pe
   br i1 %.not2628.i.i58, label %._crit_edge.i.i, label %.lr.ph.i.i59
 
 .lr.ph.i.i59:                                     ; preds = %bb.dp
   %i.pj = getelementptr inbounds nuw i8, ptr %.0.i55, i64 64
+  %3 = lshr i64 %i.ou, 4
   br label %bb.dq
 
 bb.dq:                                            ; preds = %GC_push_obj.exit.i.i71, %.lr.ph.i.i59

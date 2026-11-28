@@ -205,12 +205,14 @@ _ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_mu
   br i1 %.not256, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.fu
 
 bb.fu:                                            ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit
-  %i.sy = load i64, ptr %71, align 8, !tbaa !2888
+  %i.sy = load i64, ptr %73, align 8, !tbaa !2888
   %cond910 = icmp eq i64 %i.sy, 0
   br i1 %cond910, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.fv
 
 .backedge:                                        ; preds = %bb.fv, %bb.fw
-  br label %.lr.ph
+  %70 = load i64, ptr %i.tt, align 8, !tbaa !1761
+  %.not262 = icmp eq i64 %70, 0
+  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gj
 
 bb.fv:                                            ; preds = %bb.fu
   %i.sz = load i64, ptr %i.tt, align 8, !tbaa !1761
@@ -218,7 +220,7 @@ bb.fv:                                            ; preds = %bb.fu
   br i1 %i.ta, label %bb.fw, label %.backedge
 
 bb.fw:                                            ; preds = %bb.fv
-  %i.tb = load i8, ptr %70, align 2, !tbaa !12566, !range !1292, !noundef !1293
+  %i.tb = load i8, ptr %72, align 2, !tbaa !12566, !range !1292, !noundef !1293
   %i.tc = trunc nuw i8 %i.tb to i1
   br i1 %i.tc, label %.backedge, label %bb.fx
 
@@ -268,7 +270,7 @@ bb.gd:                                            ; preds = %bb.gc
   %i.tn = load i8, ptr %i.tm, align 1
   %i.to = and i8 %i.tn, 2
   %.not260 = icmp eq i8 %i.to, 0
-  br i1 %.not260, label %bb.gi, label %bb.ge
+  br i1 %.not260, label %71, label %bb.ge
 
 bb.ge:                                            ; preds = %bb.gd
   call void @llvm.lifetime.start.p0(ptr nonnull %62) #36
@@ -287,7 +289,7 @@ bb.gf:                                            ; preds = %bb.ge
 bb.gg:                                            ; preds = %bb.gf
   call void @llvm.lifetime.end.p0(ptr nonnull %63) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
-  br label %bb.gi
+  br label %71
 
 bb.gh:                                            ; preds = %bb.gf, %bb.ge
   %i.ts = landingpad { ptr, i32 }
@@ -296,11 +298,16 @@ bb.gh:                                            ; preds = %bb.gf, %bb.ge
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
   br label %.body.thread669
 
-bb.gi:                                            ; preds = %bb.gg, %bb.gd
-  %70 = getelementptr inbounds nuw i8, ptr %0, i64 482 ; 2 uses
-  store i8 1, ptr %70, align 2, !tbaa !12566
-  %71 = getelementptr inbounds nuw i8, ptr %i.m, i64 368 ; 2 uses
-  %i.tt = getelementptr inbounds nuw i8, ptr %i.m, i64 624 ; 3 uses
+71:                                               ; preds = %bb.gg, %bb.gd
+  %72 = getelementptr inbounds nuw i8, ptr %0, i64 482 ; 2 uses
+  store i8 1, ptr %72, align 2, !tbaa !12566
+  %73 = getelementptr inbounds nuw i8, ptr %i.m, i64 368 ; 2 uses
+  %74 = load i64, ptr %73, align 8, !tbaa !2888
+  %.not261742 = icmp eq i64 %74, 0
+  br i1 %.not261742, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.gi
+
+bb.gi:                                            ; preds = %71
+  %i.tt = getelementptr inbounds nuw i8, ptr %i.m, i64 624 ; 4 uses
   %i.tu = getelementptr inbounds nuw i8, ptr %i.m, i64 352
   %i.tv = getelementptr inbounds nuw i8, ptr %i.m, i64 360
   %i.tw = getelementptr inbounds nuw i8, ptr %0, i64 384
@@ -308,23 +315,18 @@ bb.gi:                                            ; preds = %bb.gg, %bb.gd
   %i.ty = getelementptr inbounds nuw i8, ptr %0, i64 432
   %i.tz = getelementptr inbounds nuw i8, ptr %0, i64 400
   %i.ua = getelementptr inbounds nuw i8, ptr %0, i64 440
-  %.pre = load i64, ptr %71, align 8, !tbaa !2888
+  %.pre = load i64, ptr %i.tt, align 8, !tbaa !1761
   %.not261909 = icmp eq i64 %.pre, 0
-  br i1 %.not261909, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %.lr.ph
+  br i1 %.not261909, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gj
 
-.lr.ph:                                           ; preds = %bb.gi, %.backedge
-  %72 = load i64, ptr %i.tt, align 8, !tbaa !1761
-  %.not262 = icmp eq i64 %72, 0
-  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gj
-
-bb.gj:                                            ; preds = %.lr.ph
+bb.gj:                                            ; preds = %bb.gi, %.backedge
   call void @llvm.lifetime.start.p0(ptr nonnull %64) #36
   call void @_ZN5boost5beast18static_buffer_base4dataEv(ptr dead_on_unwind nonnull writable sret(%"class.boost::beast::detail::buffers_pair") align 8 %64, ptr noundef nonnull align 8 dereferenceable(40) %i.tl) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #36
   %i.ub = call noundef zeroext i1 @_ZN5boost5beast9websocket6streamINS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type14check_stop_nowERNS_6system10error_codeE(ptr noundef nonnull align 8 dereferenceable(2432) %i.m, ptr noundef nonnull align 8 dereferenceable(24) %1)
   br i1 %i.ub, label %_ZN5boost5beast9websocket6streamINS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type5closeEv.exit, label %bb.gm
 
-_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fu, %bb.gi
+_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fu, %71
   %i.uc = load i8, ptr %i.tm, align 1
   %i.ud = trunc i8 %i.uc to i1
   br i1 %i.ud, label %bb.gk, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
@@ -381,7 +383,7 @@ bb.gq:                                            ; preds = %bb.gn, %bb.gm
   %.not3.i.us19.i.i.i = select i1 %i.us, i1 true, i1 %i.ut
   br i1 %.not3.i.us19.i.i.i, label %_ZNK5boost5beast14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEE14const_iteratorneERKS8_.exit.thread.us.lr.ph.i.i.i, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
 
-_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %.lr.ph, %bb.gq, %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gl
+_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %bb.gq, %.backedge, %bb.gi, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gl
   %i.uu = getelementptr inbounds nuw i8, ptr %i.m, i64 2184
   %i.uv = load i8, ptr %i.uu, align 8, !tbaa !2874
   %i.uw = icmp eq i8 %i.uv, 1
@@ -784,12 +786,14 @@ _ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_mu
   br i1 %.not256, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.fs
 
 bb.fs:                                            ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit
-  %i.sw = load i64, ptr %71, align 8, !tbaa !2888
+  %i.sw = load i64, ptr %73, align 8, !tbaa !2888
   %cond894 = icmp eq i64 %i.sw, 0
   br i1 %cond894, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.ft
 
 .backedge:                                        ; preds = %bb.ft, %bb.fu
-  br label %.lr.ph
+  %70 = load i64, ptr %i.tr, align 8, !tbaa !1761
+  %.not262 = icmp eq i64 %70, 0
+  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
 
 bb.ft:                                            ; preds = %bb.fs
   %i.sx = load i64, ptr %i.tr, align 8, !tbaa !1761
@@ -797,7 +801,7 @@ bb.ft:                                            ; preds = %bb.fs
   br i1 %i.sy, label %bb.fu, label %.backedge
 
 bb.fu:                                            ; preds = %bb.ft
-  %i.sz = load i8, ptr %70, align 2, !tbaa !15544, !range !1292, !noundef !1293
+  %i.sz = load i8, ptr %72, align 2, !tbaa !15544, !range !1292, !noundef !1293
   %i.ta = trunc nuw i8 %i.sz to i1
   br i1 %i.ta, label %.backedge, label %bb.fv
 
@@ -847,7 +851,7 @@ bb.gb:                                            ; preds = %bb.ga
   %i.tl = load i8, ptr %i.tk, align 1
   %i.tm = and i8 %i.tl, 2
   %.not260 = icmp eq i8 %i.tm, 0
-  br i1 %.not260, label %bb.gg, label %bb.gc
+  br i1 %.not260, label %71, label %bb.gc
 
 bb.gc:                                            ; preds = %bb.gb
   call void @llvm.lifetime.start.p0(ptr nonnull %62) #36
@@ -866,7 +870,7 @@ bb.gd:                                            ; preds = %bb.gc
 bb.ge:                                            ; preds = %bb.gd
   call void @llvm.lifetime.end.p0(ptr nonnull %63) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
-  br label %bb.gg
+  br label %71
 
 bb.gf:                                            ; preds = %bb.gd, %bb.gc
   %i.tq = landingpad { ptr, i32 }
@@ -875,11 +879,16 @@ bb.gf:                                            ; preds = %bb.gd, %bb.gc
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
   br label %.thread653
 
-bb.gg:                                            ; preds = %bb.ge, %bb.gb
-  %70 = getelementptr inbounds nuw i8, ptr %0, i64 498 ; 2 uses
-  store i8 1, ptr %70, align 2, !tbaa !15544
-  %71 = getelementptr inbounds nuw i8, ptr %i.m, i64 368 ; 2 uses
-  %i.tr = getelementptr inbounds nuw i8, ptr %i.m, i64 624 ; 3 uses
+71:                                               ; preds = %bb.ge, %bb.gb
+  %72 = getelementptr inbounds nuw i8, ptr %0, i64 498 ; 2 uses
+  store i8 1, ptr %72, align 2, !tbaa !15544
+  %73 = getelementptr inbounds nuw i8, ptr %i.m, i64 368 ; 2 uses
+  %74 = load i64, ptr %73, align 8, !tbaa !2888
+  %.not261726 = icmp eq i64 %74, 0
+  br i1 %.not261726, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.gg
+
+bb.gg:                                            ; preds = %71
+  %i.tr = getelementptr inbounds nuw i8, ptr %i.m, i64 624 ; 4 uses
   %i.ts = getelementptr inbounds nuw i8, ptr %i.m, i64 352
   %i.tt = getelementptr inbounds nuw i8, ptr %i.m, i64 360
   %i.tu = getelementptr inbounds nuw i8, ptr %0, i64 400
@@ -887,23 +896,18 @@ bb.gg:                                            ; preds = %bb.ge, %bb.gb
   %i.tw = getelementptr inbounds nuw i8, ptr %0, i64 448
   %i.tx = getelementptr inbounds nuw i8, ptr %0, i64 416
   %i.ty = getelementptr inbounds nuw i8, ptr %0, i64 456
-  %.pre = load i64, ptr %71, align 8, !tbaa !2888
+  %.pre = load i64, ptr %i.tr, align 8, !tbaa !1761
   %.not261893 = icmp eq i64 %.pre, 0
-  br i1 %.not261893, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %.lr.ph
+  br i1 %.not261893, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
 
-.lr.ph:                                           ; preds = %bb.gg, %.backedge
-  %72 = load i64, ptr %i.tr, align 8, !tbaa !1761
-  %.not262 = icmp eq i64 %72, 0
-  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
-
-bb.gh:                                            ; preds = %.lr.ph
+bb.gh:                                            ; preds = %bb.gg, %.backedge
   call void @llvm.lifetime.start.p0(ptr nonnull %64) #36
   call void @_ZN5boost5beast18static_buffer_base4dataEv(ptr dead_on_unwind nonnull writable sret(%"class.boost::beast::detail::buffers_pair") align 8 %64, ptr noundef nonnull align 8 dereferenceable(40) %i.tj) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #36
   %i.tz = call noundef zeroext i1 @_ZN5boost5beast9websocket6streamINS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type14check_stop_nowERNS_6system10error_codeE(ptr noundef nonnull align 8 dereferenceable(2432) %i.m, ptr noundef nonnull align 8 dereferenceable(24) %1)
   br i1 %i.tz, label %_ZN5boost5beast9websocket6streamINS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type5closeEv.exit, label %bb.gk
 
-_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fs, %bb.gg
+_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fs, %71
   %i.ua = load i8, ptr %i.tk, align 1
   %i.ub = trunc i8 %i.ua to i1
   br i1 %i.ub, label %bb.gi, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
@@ -960,7 +964,7 @@ bb.go:                                            ; preds = %bb.gl, %bb.gk
   %.not3.i.us19.i.i.i = select i1 %i.uq, i1 true, i1 %i.ur
   br i1 %.not3.i.us19.i.i.i, label %_ZNK5boost5beast14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEE14const_iteratorneERKS8_.exit.thread.us.lr.ph.i.i.i, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
 
-_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %.lr.ph, %bb.go, %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gj
+_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %bb.go, %.backedge, %bb.gg, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gj
   %i.us = getelementptr inbounds nuw i8, ptr %i.m, i64 2184
   %i.ut = load i8, ptr %i.us, align 8, !tbaa !2874
   %i.uu = icmp eq i8 %i.ut, 1
@@ -1363,12 +1367,14 @@ _ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_mu
   br i1 %.not256, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.fs
 
 bb.fs:                                            ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit
-  %i.ta = load i64, ptr %71, align 8, !tbaa !2957
+  %i.ta = load i64, ptr %73, align 8, !tbaa !2957
   %cond894 = icmp eq i64 %i.ta, 0
   br i1 %cond894, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.ft
 
 .backedge:                                        ; preds = %bb.ft, %bb.fu
-  br label %.lr.ph
+  %70 = load i64, ptr %i.tw, align 8, !tbaa !1761
+  %.not262 = icmp eq i64 %70, 0
+  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
 
 bb.ft:                                            ; preds = %bb.fs
   %i.tb = load i64, ptr %i.tw, align 8, !tbaa !1761
@@ -1376,7 +1382,7 @@ bb.ft:                                            ; preds = %bb.fs
   br i1 %i.tc, label %bb.fu, label %.backedge
 
 bb.fu:                                            ; preds = %bb.ft
-  %i.td = load i8, ptr %70, align 2, !tbaa !16405, !range !1292, !noundef !1293
+  %i.td = load i8, ptr %72, align 2, !tbaa !16405, !range !1292, !noundef !1293
   %i.te = trunc nuw i8 %i.td to i1
   br i1 %i.te, label %.backedge, label %bb.fv
 
@@ -1427,7 +1433,7 @@ bb.gb:                                            ; preds = %bb.ga
   %i.tq = load i8, ptr %i.tp, align 1
   %i.tr = and i8 %i.tq, 2
   %.not260 = icmp eq i8 %i.tr, 0
-  br i1 %.not260, label %bb.gg, label %bb.gc
+  br i1 %.not260, label %71, label %bb.gc
 
 bb.gc:                                            ; preds = %bb.gb
   call void @llvm.lifetime.start.p0(ptr nonnull %62) #36
@@ -1446,7 +1452,7 @@ bb.gd:                                            ; preds = %bb.gc
 bb.ge:                                            ; preds = %bb.gd
   call void @llvm.lifetime.end.p0(ptr nonnull %63) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
-  br label %bb.gg
+  br label %71
 
 bb.gf:                                            ; preds = %bb.gd, %bb.gc
   %i.tv = landingpad { ptr, i32 }
@@ -1455,11 +1461,16 @@ bb.gf:                                            ; preds = %bb.gd, %bb.gc
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
   br label %.thread653
 
-bb.gg:                                            ; preds = %bb.ge, %bb.gb
-  %70 = getelementptr inbounds nuw i8, ptr %0, i64 498 ; 2 uses
-  store i8 1, ptr %70, align 2, !tbaa !16405
-  %71 = getelementptr inbounds nuw i8, ptr %i.m, i64 344 ; 2 uses
-  %i.tw = getelementptr inbounds nuw i8, ptr %i.m, i64 600 ; 3 uses
+71:                                               ; preds = %bb.ge, %bb.gb
+  %72 = getelementptr inbounds nuw i8, ptr %0, i64 498 ; 2 uses
+  store i8 1, ptr %72, align 2, !tbaa !16405
+  %73 = getelementptr inbounds nuw i8, ptr %i.m, i64 344 ; 2 uses
+  %74 = load i64, ptr %73, align 8, !tbaa !2957
+  %.not261726 = icmp eq i64 %74, 0
+  br i1 %.not261726, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.gg
+
+bb.gg:                                            ; preds = %71
+  %i.tw = getelementptr inbounds nuw i8, ptr %i.m, i64 600 ; 4 uses
   %i.tx = getelementptr inbounds nuw i8, ptr %i.m, i64 328
   %i.ty = getelementptr inbounds nuw i8, ptr %i.m, i64 336
   %i.tz = getelementptr inbounds nuw i8, ptr %0, i64 400
@@ -1467,23 +1478,18 @@ bb.gg:                                            ; preds = %bb.ge, %bb.gb
   %i.ub = getelementptr inbounds nuw i8, ptr %0, i64 448
   %i.uc = getelementptr inbounds nuw i8, ptr %0, i64 416
   %i.ud = getelementptr inbounds nuw i8, ptr %0, i64 456
-  %.pre = load i64, ptr %71, align 8, !tbaa !2957
+  %.pre = load i64, ptr %i.tw, align 8, !tbaa !1761
   %.not261893 = icmp eq i64 %.pre, 0
-  br i1 %.not261893, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %.lr.ph
+  br i1 %.not261893, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
 
-.lr.ph:                                           ; preds = %bb.gg, %.backedge
-  %72 = load i64, ptr %i.tw, align 8, !tbaa !1761
-  %.not262 = icmp eq i64 %72, 0
-  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
-
-bb.gh:                                            ; preds = %.lr.ph
+bb.gh:                                            ; preds = %bb.gg, %.backedge
   call void @llvm.lifetime.start.p0(ptr nonnull %64) #36
   call void @_ZN5boost5beast18static_buffer_base4dataEv(ptr dead_on_unwind nonnull writable sret(%"class.boost::beast::detail::buffers_pair") align 8 %64, ptr noundef nonnull align 8 dereferenceable(40) %i.to) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #36
   %i.ue = call noundef zeroext i1 @_ZN5boost5beast9websocket6streamIRNS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type14check_stop_nowERNS_6system10error_codeE(ptr noundef nonnull align 8 dereferenceable(2408) %i.m, ptr noundef nonnull align 8 dereferenceable(24) %1)
   br i1 %i.ue, label %_ZN5boost5beast9websocket6streamIRNS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type5closeEv.exit, label %bb.gk
 
-_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fs, %bb.gg
+_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fs, %71
   %i.uf = load i8, ptr %i.tp, align 1
   %i.ug = trunc i8 %i.uf to i1
   br i1 %i.ug, label %bb.gi, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
@@ -1540,7 +1546,7 @@ bb.go:                                            ; preds = %bb.gl, %bb.gk
   %.not3.i.us19.i.i.i = select i1 %i.uv, i1 true, i1 %i.uw
   br i1 %.not3.i.us19.i.i.i, label %_ZNK5boost5beast14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEE14const_iteratorneERKS8_.exit.thread.us.lr.ph.i.i.i, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
 
-_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %.lr.ph, %bb.go, %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gj
+_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %bb.go, %.backedge, %bb.gg, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gj
   %i.ux = getelementptr inbounds nuw i8, ptr %i.m, i64 2160
   %i.uy = load i8, ptr %i.ux, align 8, !tbaa !2945
   %i.uz = icmp eq i8 %i.uy, 1
@@ -1943,12 +1949,14 @@ _ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_mu
   br i1 %.not256, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.fu
 
 bb.fu:                                            ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit
-  %i.sy = load i64, ptr %71, align 8, !tbaa !2888
+  %i.sy = load i64, ptr %73, align 8, !tbaa !2888
   %cond910 = icmp eq i64 %i.sy, 0
   br i1 %cond910, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.fv
 
 .backedge:                                        ; preds = %bb.fv, %bb.fw
-  br label %.lr.ph
+  %70 = load i64, ptr %i.tt, align 8, !tbaa !1761
+  %.not262 = icmp eq i64 %70, 0
+  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gj
 
 bb.fv:                                            ; preds = %bb.fu
   %i.sz = load i64, ptr %i.tt, align 8, !tbaa !1761
@@ -1956,7 +1964,7 @@ bb.fv:                                            ; preds = %bb.fu
   br i1 %i.ta, label %bb.fw, label %.backedge
 
 bb.fw:                                            ; preds = %bb.fv
-  %i.tb = load i8, ptr %70, align 2, !tbaa !19184, !range !1292, !noundef !1293
+  %i.tb = load i8, ptr %72, align 2, !tbaa !19184, !range !1292, !noundef !1293
   %i.tc = trunc nuw i8 %i.tb to i1
   br i1 %i.tc, label %.backedge, label %bb.fx
 
@@ -2006,7 +2014,7 @@ bb.gd:                                            ; preds = %bb.gc
   %i.tn = load i8, ptr %i.tm, align 1
   %i.to = and i8 %i.tn, 2
   %.not260 = icmp eq i8 %i.to, 0
-  br i1 %.not260, label %bb.gi, label %bb.ge
+  br i1 %.not260, label %71, label %bb.ge
 
 bb.ge:                                            ; preds = %bb.gd
   call void @llvm.lifetime.start.p0(ptr nonnull %62) #36
@@ -2025,7 +2033,7 @@ bb.gf:                                            ; preds = %bb.ge
 bb.gg:                                            ; preds = %bb.gf
   call void @llvm.lifetime.end.p0(ptr nonnull %63) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
-  br label %bb.gi
+  br label %71
 
 bb.gh:                                            ; preds = %bb.gf, %bb.ge
   %i.ts = landingpad { ptr, i32 }
@@ -2034,11 +2042,16 @@ bb.gh:                                            ; preds = %bb.gf, %bb.ge
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #36
   br label %.body.thread669
 
-bb.gi:                                            ; preds = %bb.gg, %bb.gd
-  %70 = getelementptr inbounds nuw i8, ptr %0, i64 482 ; 2 uses
-  store i8 1, ptr %70, align 2, !tbaa !19184
-  %71 = getelementptr inbounds nuw i8, ptr %i.m, i64 368 ; 2 uses
-  %i.tt = getelementptr inbounds nuw i8, ptr %i.m, i64 624 ; 3 uses
+71:                                               ; preds = %bb.gg, %bb.gd
+  %72 = getelementptr inbounds nuw i8, ptr %0, i64 482 ; 2 uses
+  store i8 1, ptr %72, align 2, !tbaa !19184
+  %73 = getelementptr inbounds nuw i8, ptr %i.m, i64 368 ; 2 uses
+  %74 = load i64, ptr %73, align 8, !tbaa !2888
+  %.not261742 = icmp eq i64 %74, 0
+  br i1 %.not261742, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.gi
+
+bb.gi:                                            ; preds = %71
+  %i.tt = getelementptr inbounds nuw i8, ptr %i.m, i64 624 ; 4 uses
   %i.tu = getelementptr inbounds nuw i8, ptr %i.m, i64 352
   %i.tv = getelementptr inbounds nuw i8, ptr %i.m, i64 360
   %i.tw = getelementptr inbounds nuw i8, ptr %0, i64 384
@@ -2046,23 +2059,18 @@ bb.gi:                                            ; preds = %bb.gg, %bb.gd
   %i.ty = getelementptr inbounds nuw i8, ptr %0, i64 432
   %i.tz = getelementptr inbounds nuw i8, ptr %0, i64 400
   %i.ua = getelementptr inbounds nuw i8, ptr %0, i64 440
-  %.pre = load i64, ptr %71, align 8, !tbaa !2888
+  %.pre = load i64, ptr %i.tt, align 8, !tbaa !1761
   %.not261909 = icmp eq i64 %.pre, 0
-  br i1 %.not261909, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %.lr.ph
+  br i1 %.not261909, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gj
 
-.lr.ph:                                           ; preds = %bb.gi, %.backedge
-  %72 = load i64, ptr %i.tt, align 8, !tbaa !1761
-  %.not262 = icmp eq i64 %72, 0
-  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gj
-
-bb.gj:                                            ; preds = %.lr.ph
+bb.gj:                                            ; preds = %bb.gi, %.backedge
   call void @llvm.lifetime.start.p0(ptr nonnull %64) #36
   call void @_ZN5boost5beast18static_buffer_base4dataEv(ptr dead_on_unwind nonnull writable sret(%"class.boost::beast::detail::buffers_pair") align 8 %64, ptr noundef nonnull align 8 dereferenceable(40) %i.tl) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %64) #36
   %i.ub = call noundef zeroext i1 @_ZN5boost5beast9websocket6streamINS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type14check_stop_nowERNS_6system10error_codeE(ptr noundef nonnull align 8 dereferenceable(2432) %i.m, ptr noundef nonnull align 8 dereferenceable(24) %1)
   br i1 %i.ub, label %_ZN5boost5beast9websocket6streamINS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type5closeEv.exit, label %bb.gm
 
-_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fu, %bb.gi
+_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fu, %71
   %i.uc = load i8, ptr %i.tm, align 1
   %i.ud = trunc i8 %i.uc to i1
   br i1 %i.ud, label %bb.gk, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
@@ -2119,7 +2127,7 @@ bb.gq:                                            ; preds = %bb.gn, %bb.gm
   %.not3.i.us19.i.i.i = select i1 %i.us, i1 true, i1 %i.ut
   br i1 %.not3.i.us19.i.i.i, label %_ZNK5boost5beast14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEE14const_iteratorneERKS8_.exit.thread.us.lr.ph.i.i.i, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
 
-_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %.lr.ph, %bb.gq, %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gl
+_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %bb.gq, %.backedge, %bb.gi, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gl
   %i.uu = getelementptr inbounds nuw i8, ptr %i.m, i64 2184
   %i.uv = load i8, ptr %i.uu, align 8, !tbaa !2874
   %i.uw = icmp eq i8 %i.uv, 1
@@ -2522,12 +2530,14 @@ _ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_mu
   br i1 %.not256, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.fs
 
 bb.fs:                                            ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit
-  %i.sy = load i64, ptr %68, align 8, !tbaa !2957
+  %i.sy = load i64, ptr %70, align 8, !tbaa !2957
   %cond894 = icmp eq i64 %i.sy, 0
   br i1 %cond894, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.ft
 
 .backedge:                                        ; preds = %bb.ft, %bb.fu
-  br label %.lr.ph
+  %67 = load i64, ptr %i.tu, align 8, !tbaa !1761
+  %.not262 = icmp eq i64 %67, 0
+  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
 
 bb.ft:                                            ; preds = %bb.fs
   %i.sz = load i64, ptr %i.tu, align 8, !tbaa !1761
@@ -2535,7 +2545,7 @@ bb.ft:                                            ; preds = %bb.fs
   br i1 %i.ta, label %bb.fu, label %.backedge
 
 bb.fu:                                            ; preds = %bb.ft
-  %i.tb = load i8, ptr %67, align 2, !tbaa !19960, !range !1292, !noundef !1293
+  %i.tb = load i8, ptr %69, align 2, !tbaa !19960, !range !1292, !noundef !1293
   %i.tc = trunc nuw i8 %i.tb to i1
   br i1 %i.tc, label %.backedge, label %bb.fv
 
@@ -2586,7 +2596,7 @@ bb.gb:                                            ; preds = %bb.ga
   %i.to = load i8, ptr %i.tn, align 1
   %i.tp = and i8 %i.to, 2
   %.not260 = icmp eq i8 %i.tp, 0
-  br i1 %.not260, label %bb.gg, label %bb.gc
+  br i1 %.not260, label %68, label %bb.gc
 
 bb.gc:                                            ; preds = %bb.gb
   call void @llvm.lifetime.start.p0(ptr nonnull %59) #36
@@ -2605,7 +2615,7 @@ bb.gd:                                            ; preds = %bb.gc
 bb.ge:                                            ; preds = %bb.gd
   call void @llvm.lifetime.end.p0(ptr nonnull %60) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %59) #36
-  br label %bb.gg
+  br label %68
 
 bb.gf:                                            ; preds = %bb.gd, %bb.gc
   %i.tt = landingpad { ptr, i32 }
@@ -2614,11 +2624,16 @@ bb.gf:                                            ; preds = %bb.gd, %bb.gc
   call void @llvm.lifetime.end.p0(ptr nonnull %59) #36
   br label %.thread653
 
-bb.gg:                                            ; preds = %bb.ge, %bb.gb
-  %67 = getelementptr inbounds nuw i8, ptr %0, i64 314 ; 2 uses
-  store i8 1, ptr %67, align 2, !tbaa !19960
-  %68 = getelementptr inbounds nuw i8, ptr %i.m, i64 344 ; 2 uses
-  %i.tu = getelementptr inbounds nuw i8, ptr %i.m, i64 600 ; 3 uses
+68:                                               ; preds = %bb.ge, %bb.gb
+  %69 = getelementptr inbounds nuw i8, ptr %0, i64 314 ; 2 uses
+  store i8 1, ptr %69, align 2, !tbaa !19960
+  %70 = getelementptr inbounds nuw i8, ptr %i.m, i64 344 ; 2 uses
+  %71 = load i64, ptr %70, align 8, !tbaa !2957
+  %.not261726 = icmp eq i64 %71, 0
+  br i1 %.not261726, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %bb.gg
+
+bb.gg:                                            ; preds = %68
+  %i.tu = getelementptr inbounds nuw i8, ptr %i.m, i64 600 ; 4 uses
   %i.tv = getelementptr inbounds nuw i8, ptr %i.m, i64 328
   %i.tw = getelementptr inbounds nuw i8, ptr %i.m, i64 336
   %i.tx = getelementptr inbounds nuw i8, ptr %0, i64 216
@@ -2626,23 +2641,18 @@ bb.gg:                                            ; preds = %bb.ge, %bb.gb
   %i.tz = getelementptr inbounds nuw i8, ptr %0, i64 264
   %i.ua = getelementptr inbounds nuw i8, ptr %0, i64 232
   %i.ub = getelementptr inbounds nuw i8, ptr %0, i64 272
-  %.pre = load i64, ptr %68, align 8, !tbaa !2957
+  %.pre = load i64, ptr %i.tu, align 8, !tbaa !1761
   %.not261893 = icmp eq i64 %.pre, 0
-  br i1 %.not261893, label %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, label %.lr.ph
+  br i1 %.not261893, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
 
-.lr.ph:                                           ; preds = %bb.gg, %.backedge
-  %69 = load i64, ptr %i.tu, align 8, !tbaa !1761
-  %.not262 = icmp eq i64 %69, 0
-  br i1 %.not262, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread, label %bb.gh
-
-bb.gh:                                            ; preds = %.lr.ph
+bb.gh:                                            ; preds = %bb.gg, %.backedge
   call void @llvm.lifetime.start.p0(ptr nonnull %61) #36
   call void @_ZN5boost5beast18static_buffer_base4dataEv(ptr dead_on_unwind nonnull writable sret(%"class.boost::beast::detail::buffers_pair") align 8 %61, ptr noundef nonnull align 8 dereferenceable(40) %i.tm) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %61) #36
   %i.uc = call noundef zeroext i1 @_ZN5boost5beast9websocket6streamIRNS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type14check_stop_nowERNS_6system10error_codeE(ptr noundef nonnull align 8 dereferenceable(2408) %i.m, ptr noundef nonnull align 8 dereferenceable(24) %1)
   br i1 %i.uc, label %_ZN5boost5beast9websocket6streamIRNS0_4test12basic_streamINS_4asio15any_io_executorEEELb0EE9impl_type5closeEv.exit, label %bb.gk
 
-_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fs, %bb.gg
+_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge: ; preds = %bb.fs, %68
   %i.ud = load i8, ptr %i.tn, align 1
   %i.ue = trunc i8 %i.ud to i1
   br i1 %i.ue, label %bb.gi, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
@@ -2699,7 +2709,7 @@ bb.go:                                            ; preds = %bb.gl, %bb.gk
   %.not3.i.us19.i.i.i = select i1 %i.ut, i1 true, i1 %i.uu
   br i1 %.not3.i.us19.i.i.i, label %_ZNK5boost5beast14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEE14const_iteratorneERKS8_.exit.thread.us.lr.ph.i.i.i, label %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread
 
-_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %.lr.ph, %bb.go, %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gj
+_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit.thread: ; preds = %_ZNK5boost5beast6detail17buffer_bytes_implclINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEvEEmRKT_.exit, %bb.go, %.backedge, %bb.gg, %_ZN5boost5beast13buffers_frontINS0_14buffers_suffixINS0_18basic_multi_bufferISaIcEE8subrangeILb1EEEEEEENSt11conditionalIXsr26is_mutable_buffer_sequenceIT_EE5valueENS_4asio14mutable_bufferENSB_12const_bufferEE4typeERKSA_.exit._crit_edge, %bb.gj
   %i.uv = getelementptr inbounds nuw i8, ptr %i.m, i64 2160
   %i.uw = load i8, ptr %i.uv, align 8, !tbaa !2945
   %i.ux = icmp eq i8 %i.uw, 1

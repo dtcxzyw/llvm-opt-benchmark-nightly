@@ -204,7 +204,6 @@ declare void @bufferevent_incref(ptr noundef) local_unnamed_addr #4
 ; Function Attrs: nounwind uwtable
 define hidden void @evbuffer_decref_and_unlock_(ptr noundef %0) local_unnamed_addr #1 {
 bb.a:
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.b = load i32, ptr %i.a, align 8              ; 2 uses
   %i.c = add nsw i32 %i.b, -1
@@ -213,6 +212,7 @@ bb.a:
   br i1 %i.d, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.e = load ptr, ptr %1, align 8                ; 2 uses
   %.not30 = icmp eq ptr %i.e, null
   br i1 %.not30, label %bb.m, label %bb.c
@@ -277,7 +277,8 @@ bb.f:                                             ; preds = %evbuffer_remove_all
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %evbuffer_remove_all_callbacks.exit
-  %i.w = load ptr, ptr %1, align 8                ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
+  %i.w = load ptr, ptr %2, align 8                ; 2 uses
   %.not28 = icmp eq ptr %i.w, null
   br i1 %.not28, label %bb.i, label %bb.h
 
@@ -293,7 +294,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   br i1 %.not29, label %bb.l, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.ab = load ptr, ptr %1, align 8               ; 2 uses
+  %i.ab = load ptr, ptr %2, align 8               ; 2 uses
   %i.ac = icmp ne ptr %i.ab, null
   %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @evthread_lock_fns_, i64 16), align 8 ; 2 uses
   %i.ae = icmp ne ptr %i.ad, null

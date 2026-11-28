@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.i, %bb.g
   br label %bb.k
 
 bb.k:                                             ; preds = %.lr.ph450, %.loopexit379
-  %indvars.iv526 = phi i64 [ 0, %.lr.ph450 ], [ %indvars.iv.next527, %.loopexit379 ] ; 6 uses
+  %indvars.iv526 = phi i64 [ 0, %.lr.ph450 ], [ %indvars.iv.next527, %.loopexit379 ] ; 5 uses
   %.0270448 = phi i32 [ 0, %.lr.ph450 ], [ %.1271.lcssa, %.loopexit379 ] ; 3 uses
   %.0275447 = phi i32 [ 0, %.lr.ph450 ], [ %.1276.lcssa, %.loopexit379 ] ; 3 uses
   %i.bw = load ptr, ptr %i.bb, align 8, !tbaa !47
@@ -284,7 +284,7 @@ bb.n:                                             ; preds = %ff_mjpeg_should_res
   br label %.thread332.peel
 
 .thread332.peel:                                  ; preds = %.preheader377.peel, %bb.m, %ff_mjpeg_should_restart.exit.i.peel
-  %.2277.peel = phi i32 [ %.0275447, %ff_mjpeg_should_restart.exit.i.peel ], [ %.0275447, %bb.m ], [ %i.cm, %.preheader377.peel ] ; 3 uses
+  %.2277.peel = phi i32 [ %.0275447, %ff_mjpeg_should_restart.exit.i.peel ], [ %.0275447, %bb.m ], [ %i.cm, %.preheader377.peel ] ; 2 uses
   %.2272.peel = phi i32 [ %.0270448, %ff_mjpeg_should_restart.exit.i.peel ], [ %.0270448, %bb.m ], [ 0, %.preheader377.peel ] ; 2 uses
   %.val.peel = load i32, ptr %i.bh, align 8, !tbaa !120 ; 2 uses
   %.val325.peel = load i32, ptr %i.bi, align 4, !tbaa !126
@@ -292,8 +292,6 @@ bb.n:                                             ; preds = %ff_mjpeg_should_res
   br i1 %.not368.peel, label %bb.o, label %.loopexit651
 
 bb.o:                                             ; preds = %.thread332.peel
-  %1 = zext i32 %.2277.peel to i64
-  %2 = icmp eq i64 %indvars.iv526, %1             ; 0 uses
   br i1 %i.bj, label %bb.p, label %ff_mjpeg_handle_restart.exit.peel
 
 bb.p:                                             ; preds = %bb.o

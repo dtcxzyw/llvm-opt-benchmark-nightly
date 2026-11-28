@@ -202,7 +202,7 @@ bb.x:                                             ; preds = %bb.a
   tail call fastcc void @SnapBuildSerialize(ptr noundef nonnull %0, i64 noundef %1)
   br label %SnapBuildFindSnapshot.exit.thread
 
-SnapBuildFindSnapshot.exit.thread:                ; preds = %bb.v, %bb.w, %bb.u, %bb.m, %bb.t, %bb.p, %bb.q, %bb.e, %bb.x
+SnapBuildFindSnapshot.exit.thread:                ; preds = %bb.q, %bb.v, %bb.w, %bb.m, %bb.u, %bb.t, %bb.p, %bb.e, %bb.x
   %i.cr = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
   %i.cs = load i32, ptr %i.cr, align 4            ; 2 uses
   %i.ct = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 7 uses

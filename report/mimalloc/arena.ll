@@ -205,7 +205,6 @@ bb.ac:                                            ; preds = %.split132, %mi_aren
 bb.ad:                                            ; preds = %_mi_memzero_aligned.exit, %.critedge
   %.194 = phi i64 [ 0, %_mi_memzero_aligned.exit ], [ %spec.select108, %.critedge ]
   %i.dp = getelementptr inbounds nuw i8, ptr %5, i64 22
-  %6 = load i8, ptr %i.dp, align 2, !tbaa !81, !range !26, !noundef !27
   br i1 %i.c, label %bb.af, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
@@ -228,6 +227,7 @@ bb.af:                                            ; preds = %bb.ad, %bb.ae
   store i64 %2, ptr %i.ea, align 8, !tbaa !63
   %i.eb = getelementptr inbounds nuw i8, ptr %i.cj, i64 104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.eb, ptr noundef nonnull align 8 dereferenceable(24) %5, i64 24, i1 false), !tbaa.struct !149
+  %6 = load i8, ptr %i.dp, align 2, !tbaa !81, !range !26, !noundef !27
   %i.ec = getelementptr inbounds nuw i8, ptr %i.cj, i64 63
   store i8 %6, ptr %i.ec, align 1, !tbaa !150
   %i.ed = call i64 @_mi_os_page_size() #16

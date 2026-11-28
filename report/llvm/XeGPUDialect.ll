@@ -205,7 +205,7 @@ _ZN4llvm11SmallVectorIlLj6EEC2Em.exit:            ; preds = %bb.ag, %.sink.split
   %i.gq = load ptr, ptr %19, align 8, !tbaa !99   ; 3 uses
   %i.gr = load ptr, ptr %16, align 8, !tbaa !99   ; 3 uses
   %i.gs = load ptr, ptr %20, align 8, !tbaa !99   ; 3 uses
-  %i.gt = add nsw i64 %i.gp, -1                   ; 4 uses
+  %i.gt = add nsw i64 %i.gp, -1                   ; 3 uses
   %xtraiter90 = and i64 %i.gp, 1
   %i.gu = icmp eq i64 %i.gt, 0
   br i1 %i.gu, label %.epil.preheader, label %.lr.ph.new
@@ -220,7 +220,7 @@ _ZN4llvm11SmallVectorIlLj6EEC2Em.exit:            ; preds = %bb.ag, %.sink.split
 
 .epil.preheader:                                  ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph
   %.01362.epil.init = phi i64 [ %.0, %.lr.ph ], [ %.1.1, %._crit_edge.loopexit.unr-lcssa ]
-  %.01461.epil.init = phi i64 [ 0, %.lr.ph ], [ %i.iu, %._crit_edge.loopexit.unr-lcssa ] ; 2 uses
+  %.01461.epil.init = phi i64 [ 0, %.lr.ph ], [ %i.iu, %._crit_edge.loopexit.unr-lcssa ]
   %lcmp.mod92 = trunc i32 %i.go to i1
   call void @llvm.assume(i1 %lcmp.mod92)
   %i.gv = getelementptr inbounds nuw [8 x i8], ptr %i.gq, i64 %.01461.epil.init
@@ -230,7 +230,6 @@ _ZN4llvm11SmallVectorIlLj6EEC2Em.exit:            ; preds = %bb.ag, %.sink.split
   %i.gz = srem i64 %.01362.epil.init, %i.gy
   %i.ha = getelementptr inbounds nuw [8 x i8], ptr %i.gs, i64 %i.gw
   store i64 %i.gz, ptr %i.ha, align 8, !tbaa !94
-  %23 = icmp samesign ult i64 %.01461.epil.init, %i.gt ; 0 uses
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %.epil.preheader, %._crit_edge.loopexit.unr-lcssa, %_ZN4llvm11SmallVectorIlLj6EEC2Em.exit

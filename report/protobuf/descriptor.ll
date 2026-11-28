@@ -205,12 +205,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 392 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %5 = load ptr, ptr %2, align 8, !tbaa !850
-  %i.k = load i32, ptr %4, align 8, !tbaa !851
+  %4 = load ptr, ptr %2, align 8, !tbaa !850
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.k = load i32, ptr %5, align 8, !tbaa !851
   %i.l = and i32 %i.k, 255
   %i.m = zext nneg i32 %i.l to i64
-  %i.n = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %i.n = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.o = getelementptr inbounds nuw [24 x i8], ptr %i.n, i64 %i.m ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 400 ; 4 uses
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !657  ; 5 uses

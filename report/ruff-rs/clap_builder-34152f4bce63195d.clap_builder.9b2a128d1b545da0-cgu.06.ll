@@ -205,33 +205,33 @@ bb.a:
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(read, inaccessiblemem: readwrite, target_mem: none) uwtable
-define hidden noundef zeroext i1 @_RNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB5_13SliceContains14slice_containsBI_(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef nonnull readonly align 8 captures(address) %1, i64 noundef range(i64 0, 384307168202282326) %2) unnamed_addr #8 personality ptr @rust_eh_personality !guid !412 {
+define hidden noundef zeroext i1 @_RNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB5_13SliceContains14slice_containsBI_(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef nonnull readonly align 8 captures(address) %1, i64 noundef range(i64 0, 384307168202282326) %2) unnamed_addr #8 personality ptr @rust_eh_personality !guid !408 {
 bb.a:
   %.idx = mul nuw nsw i64 %2, 24
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 %.idx
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !413)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !409)
   %.not.i = icmp eq i64 %2, 0
   br i1 %.not.i, label %_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2r_13SliceContains14slice_contains0EBW_.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %.val3.i.i = load i64, ptr %i.b, align 8, !alias.scope !414, !noundef !5 ; 2 uses
+  %.val3.i.i = load i64, ptr %i.b, align 8, !alias.scope !409, !noundef !5 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.val2.i.i = load ptr, ptr %i.c, align 8, !alias.scope !413, !nonnull !5
+  %.val2.i.i = load ptr, ptr %i.c, align 8, !alias.scope !409, !nonnull !5
   br label %bb.b
 
 bb.b:                                             ; preds = %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BK_.exit.backedge.i, %.lr.ph.i
   %i.d = phi ptr [ %1, %.lr.ph.i ], [ %i.e, %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BK_.exit.backedge.i ] ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 24 ; 2 uses
   %i.f = getelementptr i8, ptr %i.d, i64 16
-  %.val4.i = load i64, ptr %i.f, align 8, !noalias !415, !noundef !5
+  %.val4.i = load i64, ptr %i.f, align 8, !noalias !410, !noundef !5
   %i.g = icmp eq i64 %.val4.i, %.val3.i.i
   br i1 %i.g, label %.split.i, label %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BK_.exit.backedge.i
 
 .split.i:                                         ; preds = %bb.b
   %i.h = getelementptr i8, ptr %i.d, i64 8
-  %.val3.i = load ptr, ptr %i.h, align 8, !noalias !415, !nonnull !5, !noundef !5
-  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull readonly %.val3.i, ptr nonnull readonly %.val2.i.i, i64 %.val3.i.i), !noalias !416
+  %.val3.i = load ptr, ptr %i.h, align 8, !noalias !410, !nonnull !5, !noundef !5
+  %bcmp.i.i.i.i = tail call i32 @bcmp(ptr nonnull readonly %.val3.i, ptr nonnull readonly %.val2.i.i, i64 %.val3.i.i), !noalias !410
   %i.i = icmp eq i32 %bcmp.i.i.i.i, 0
   br i1 %i.i, label %_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2r_13SliceContains14slice_contains0EBW_.exit, label %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BK_.exit.backedge.i
 
@@ -245,35 +245,35 @@ _RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtNtCsdjW2DEjcQy2_12cla
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(read, inaccessiblemem: readwrite, target_mem: none) uwtable
-define hidden noundef zeroext i1 @_RNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB5_13SliceContains14slice_containsBJ_(ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias noundef nonnull readonly align 8 captures(address) %1, i64 noundef range(i64 0, 1152921504606846976) %2) unnamed_addr #8 personality ptr @rust_eh_personality !guid !424 {
+define hidden noundef zeroext i1 @_RNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB5_13SliceContains14slice_containsBJ_(ptr noalias noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias noundef nonnull readonly align 8 captures(address) %1, i64 noundef range(i64 0, 1152921504606846976) %2) unnamed_addr #8 personality ptr @rust_eh_personality !guid !414 {
 bb.a:
   %.idx = shl nuw nsw i64 %2, 3
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 %.idx
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !425)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !415)
   %.not.i = icmp eq i64 %2, 0
   br i1 %.not.i, label %_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %.val1.i.i = load ptr, ptr %0, align 8, !alias.scope !425, !nonnull !5, !align !10, !noundef !5 ; 2 uses
+  %.val1.i.i = load ptr, ptr %0, align 8, !alias.scope !415, !nonnull !5, !align !10, !noundef !5 ; 2 uses
   %i.b = getelementptr i8, ptr %.val1.i.i, i64 16
-  %.val3.i.i.i = load i64, ptr %i.b, align 8, !alias.scope !426, !noalias !427, !noundef !5 ; 2 uses
+  %.val3.i.i.i = load i64, ptr %i.b, align 8, !noalias !416, !noundef !5 ; 2 uses
   %i.c = getelementptr i8, ptr %.val1.i.i, i64 8
   br label %bb.b
 
 bb.b:                                             ; preds = %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BL_.exit.backedge.i, %.lr.ph.i
   %i.d = phi ptr [ %1, %.lr.ph.i ], [ %i.e, %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BL_.exit.backedge.i ] ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 2 uses
-  %.val3.i = load ptr, ptr %i.d, align 8, !noalias !427, !nonnull !5, !align !10, !noundef !5 ; 2 uses
+  %.val3.i = load ptr, ptr %i.d, align 8, !noalias !416, !nonnull !5, !align !10, !noundef !5 ; 2 uses
   %i.f = getelementptr i8, ptr %.val3.i, i64 16
-  %.val1.i.i.i = load i64, ptr %i.f, align 8, !noalias !427, !noundef !5
+  %.val1.i.i.i = load i64, ptr %i.f, align 8, !noalias !416, !noundef !5
   %i.g = icmp eq i64 %.val1.i.i.i, %.val3.i.i.i
   br i1 %i.g, label %.split.i, label %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BL_.exit.backedge.i
 
 .split.i:                                         ; preds = %bb.b
-  %.val2.i.i.i = load ptr, ptr %i.c, align 8, !noalias !427, !nonnull !5, !noundef !5
+  %.val2.i.i.i = load ptr, ptr %i.c, align 8, !noalias !416, !nonnull !5, !noundef !5
   %i.h = getelementptr i8, ptr %.val3.i, i64 8
-  %.val.i.i.i = load ptr, ptr %i.h, align 8, !noalias !427, !nonnull !5, !noundef !5
-  %bcmp.i.i.i.i.i = tail call i32 @bcmp(ptr nonnull readonly %.val.i.i.i, ptr nonnull readonly %.val2.i.i.i, i64 %.val3.i.i.i), !noalias !428
+  %.val.i.i.i = load ptr, ptr %i.h, align 8, !noalias !416, !nonnull !5, !noundef !5
+  %bcmp.i.i.i.i.i = tail call i32 @bcmp(ptr nonnull readonly %.val.i.i.i, ptr nonnull readonly %.val2.i.i.i, i64 %.val3.i.i.i), !noalias !416
   %i.i = icmp eq i32 %bcmp.i.i.i.i.i, 0
   br i1 %i.i, label %_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_.exit, label %_RNCNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB7_13SliceContains14slice_contains0BL_.exit.backedge.i
 
@@ -287,7 +287,7 @@ _RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12cl
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB5_5Debug3fmtBB_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 384307168202282326) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !429 {
+define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtB5_5Debug3fmtBB_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 384307168202282326) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !417 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -300,7 +300,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrNtB5_5Debug3fmtBB_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 384307168202282326) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !430 {
+define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrNtB5_5Debug3fmtBB_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 384307168202282326) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !418 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -313,7 +313,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtCsdjW2DEjcQy2_12clap_builder7builder6os_str5OsStrNtB5_5Debug3fmtBB_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 384307168202282326) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !431 {
+define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSNtNtNtCsdjW2DEjcQy2_12clap_builder7builder6os_str5OsStrNtB5_5Debug3fmtBB_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 384307168202282326) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !419 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -326,7 +326,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSTNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtNtNtBC_7builder13arg_predicate12ArgPredicateINtNtB7_6option6OptionINtNtCscdodAO9FK5_5alloc3vec3VecNtNtB1j_6os_str5OsStrEEENtB5_5Debug3fmtBC_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 128102389400760776) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !432 {
+define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSTNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtNtNtBC_7builder13arg_predicate12ArgPredicateINtNtB7_6option6OptionINtNtCscdodAO9FK5_5alloc3vec3VecNtNtB1j_6os_str5OsStrEEENtB5_5Debug3fmtBC_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 128102389400760776) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !420 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -339,7 +339,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSTNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtNtNtBC_7builder6os_str5OsStrENtB5_5Debug3fmtBC_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 192153584101141163) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !433 {
+define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSTNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdNtNtNtBC_7builder6os_str5OsStrENtB5_5Debug3fmtBC_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 192153584101141163) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !421 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -352,7 +352,7 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSTNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrbENtB5_5Debug3fmtBC_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 288230376151711744) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !434 {
+define hidden noundef zeroext i1 @_RNvXsr_NtCs4NRVxsYgnAr_4core3fmtSTNtNtNtCsdjW2DEjcQy2_12clap_builder7builder3str3StrbENtB5_5Debug3fmtBC_(ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) %0, i64 noundef range(i64 0, 288230376151711744) %1, ptr noalias noundef align 8 dereferenceable(24) %2) unnamed_addr #0 !guid !422 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
@@ -755,32 +755,20 @@ begin_hunk_1_@llvm.memset.p0.i64
 !404 = !{i64 -315617638304985114}
 !405 = distinct !{!405, i1 true, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2r_13SliceContains14slice_contains0EBW_"}
 !406 = distinct !{!406, !405, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2r_13SliceContains14slice_contains0EBW_: argument 1"}
-!407 = distinct !{!407, i1 true, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq"}
-!408 = distinct !{!408, !407, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 0"}
-!409 = distinct !{!409, !405, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2r_13SliceContains14slice_contains0EBW_: argument 0"}
-!410 = distinct !{!410, i1 true, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq"}
-!411 = distinct !{!411, !410, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 0"}
-!412 = !{i64 -126400165666003550}
-!413 = !{!406}
-!414 = !{!408, !406}
-!415 = !{!409, !406}
-!416 = !{!411, !409, !406}
-!417 = distinct !{!417, i1 true, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_"}
-!418 = distinct !{!418, !417, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_: argument 1"}
-!419 = distinct !{!419, i1 true, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq"}
-!420 = distinct !{!420, !419, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 0"}
-!421 = distinct !{!421, !417, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_: argument 0"}
-!422 = distinct !{!422, i1 true, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq"}
-!423 = distinct !{!423, !422, !"_RNvXss_NtNtCsdjW2DEjcQy2_12clap_builder7builder3strNtNtB5_5inner5InnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 0"}
-!424 = !{i64 -1635641060997200611}
-!425 = !{!418}
-!426 = !{!420}
-!427 = !{!421, !418}
-!428 = !{!423, !421, !418}
-!429 = !{i64 4754738408971630671}
-!430 = !{i64 2864858251773792142}
-!431 = !{i64 -973529331204550547}
-!432 = !{i64 -968838223088617383}
-!433 = !{i64 -1010589080872647491}
-!434 = !{i64 -3622508576488184426}
+!407 = distinct !{!407, !405, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2r_13SliceContains14slice_contains0EBW_: argument 0"}
+!408 = !{i64 -126400165666003550}
+!409 = !{!406}
+!410 = !{!407, !406}
+!411 = distinct !{!411, i1 true, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_"}
+!412 = distinct !{!412, !411, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_: argument 1"}
+!413 = distinct !{!413, !411, !"_RINvXs2J_NtNtCs4NRVxsYgnAr_4core5slice4iterINtB7_4IterRNtNtNtCsdjW2DEjcQy2_12clap_builder4util2id2IdENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvXsf_NtB9_3cmpBQ_NtB2s_13SliceContains14slice_contains0EBX_: argument 0"}
+!414 = !{i64 -1635641060997200611}
+!415 = !{!412}
+!416 = !{!413, !412}
+!417 = !{i64 4754738408971630671}
+!418 = !{i64 2864858251773792142}
+!419 = !{i64 -973529331204550547}
+!420 = !{i64 -968838223088617383}
+!421 = !{i64 -1010589080872647491}
+!422 = !{i64 -3622508576488184426}
 end_hunk_1

@@ -204,7 +204,7 @@ bb.a:
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %5 = alloca %"struct.std::pair.24", align 8     ; 24 uses
-  %6 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 30 uses
+  %6 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 29 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %9 = alloca %"struct.std::pair.24", align 8     ; 24 uses
@@ -216,7 +216,7 @@ bb.a:
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %17 = alloca %"struct.std::pair.24", align 8    ; 24 uses
-  %18 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 30 uses
+  %18 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 29 uses
   %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %21 = alloca %"struct.std::pair.24", align 8    ; 24 uses
@@ -228,11 +228,11 @@ bb.a:
   %27 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %28 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %29 = alloca %"struct.std::pair.24", align 8    ; 24 uses
-  %30 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 30 uses
+  %30 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 29 uses
   %31 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %32 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
   %33 = alloca %"struct.std::pair.24", align 8    ; 24 uses
-  %34 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 27 uses
+  %34 = alloca %"class.cmSarif::RuleBuilder", align 8 ; 25 uses
   %35 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %36 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %0, i8 0, i64 24, i1 false)
@@ -635,13 +635,13 @@ bb.ae:                                            ; preds = %_ZN7cmSarif11RuleBu
   %i.he = getelementptr inbounds nuw i8, ptr %6, i64 32 ; 4 uses
   %i.hf = load i8, ptr %i.gw, align 8, !tbaa !33, !range !36, !noundef !37
   %i.hg = trunc nuw i8 %i.hf to i1
+  %37 = getelementptr inbounds nuw i8, ptr %6, i64 40 ; 2 uses
   br i1 %i.hg, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i652, label %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJS5_EEEvDpOT_.exit.i648
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i652: ; preds = %bb.ae
   %i.hh = load ptr, ptr %i.he, align 8, !tbaa !35
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %i.hh, ptr noundef nonnull align 1 dereferenceable(13) @.str.5, i64 13, i1 false)
   %i.hi = load i64, ptr %i.hc, align 8, !tbaa !29 ; 2 uses
-  %37 = getelementptr inbounds nuw i8, ptr %6, i64 40
   store i64 %i.hi, ptr %37, align 8, !tbaa !29
   %i.hj = load ptr, ptr %i.he, align 8, !tbaa !35
   %i.hk = getelementptr inbounds nuw i8, ptr %i.hj, i64 %i.hi
@@ -655,8 +655,7 @@ _ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES
   %i.hl = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 2 uses
   store ptr %i.hl, ptr %i.he, align 8, !tbaa !27
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.hl, ptr noundef nonnull align 8 dereferenceable(14) %i.hb, i64 14, i1 false)
-  %38 = getelementptr inbounds nuw i8, ptr %6, i64 40
-  store i64 13, ptr %38, align 8, !tbaa !29
+  store i64 13, ptr %37, align 8, !tbaa !29
   store i64 0, ptr %i.hc, align 8, !tbaa !29
   store i8 0, ptr %i.hb, align 8, !tbaa !30
   store i8 1, ptr %i.gw, align 8, !tbaa !33
@@ -1059,14 +1058,14 @@ bb.dc:                                            ; preds = %_ZN7cmSarif11RuleBu
   %i.zp = getelementptr inbounds nuw i8, ptr %18, i64 32 ; 4 uses
   %i.zq = load i8, ptr %i.zh, align 8, !tbaa !33, !range !36, !noundef !37
   %i.zr = trunc nuw i8 %i.zq to i1
+  %38 = getelementptr inbounds nuw i8, ptr %18, i64 40 ; 2 uses
   br i1 %i.zr, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i718, label %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJS5_EEEvDpOT_.exit.i714
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i718: ; preds = %bb.dc
   %i.zs = load ptr, ptr %i.zp, align 8, !tbaa !35
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(11) %i.zs, ptr noundef nonnull align 1 dereferenceable(11) @.str.14, i64 11, i1 false)
   %i.zt = load i64, ptr %i.zn, align 8, !tbaa !29 ; 2 uses
-  %39 = getelementptr inbounds nuw i8, ptr %18, i64 40
-  store i64 %i.zt, ptr %39, align 8, !tbaa !29
+  store i64 %i.zt, ptr %38, align 8, !tbaa !29
   %i.zu = load ptr, ptr %i.zp, align 8, !tbaa !35
   %i.zv = getelementptr inbounds nuw i8, ptr %i.zu, i64 %i.zt
   store i8 0, ptr %i.zv, align 1, !tbaa !30
@@ -1079,8 +1078,7 @@ _ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES
   %i.zw = getelementptr inbounds nuw i8, ptr %18, i64 48 ; 2 uses
   store ptr %i.zw, ptr %i.zp, align 8, !tbaa !27
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %i.zw, ptr noundef nonnull align 8 dereferenceable(12) %i.zm, i64 12, i1 false)
-  %40 = getelementptr inbounds nuw i8, ptr %18, i64 40
-  store i64 11, ptr %40, align 8, !tbaa !29
+  store i64 11, ptr %38, align 8, !tbaa !29
   store i64 0, ptr %i.zn, align 8, !tbaa !29
   store i8 0, ptr %i.zm, align 8, !tbaa !30
   store i8 1, ptr %i.zh, align 8, !tbaa !33
@@ -1483,14 +1481,14 @@ bb.ga:                                            ; preds = %_ZN7cmSarif11RuleBu
   %i.arz = getelementptr inbounds nuw i8, ptr %30, i64 32 ; 4 uses
   %i.asa = load i8, ptr %i.arr, align 8, !tbaa !33, !range !36, !noundef !37
   %i.asb = trunc nuw i8 %i.asa to i1
+  %39 = getelementptr inbounds nuw i8, ptr %30, i64 40 ; 2 uses
   br i1 %i.asb, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i784, label %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJS5_EEEvDpOT_.exit.i780
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i784: ; preds = %bb.ga
   %i.asc = load ptr, ptr %i.arz, align 8, !tbaa !35
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %i.asc, ptr noundef nonnull align 1 dereferenceable(13) @.str.23, i64 13, i1 false)
   %i.asd = load i64, ptr %i.arx, align 8, !tbaa !29 ; 2 uses
-  %41 = getelementptr inbounds nuw i8, ptr %30, i64 40
-  store i64 %i.asd, ptr %41, align 8, !tbaa !29
+  store i64 %i.asd, ptr %39, align 8, !tbaa !29
   %i.ase = load ptr, ptr %i.arz, align 8, !tbaa !35
   %i.asf = getelementptr inbounds nuw i8, ptr %i.ase, i64 %i.asd
   store i8 0, ptr %i.asf, align 1, !tbaa !30
@@ -1503,8 +1501,7 @@ _ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES
   %i.asg = getelementptr inbounds nuw i8, ptr %30, i64 48 ; 2 uses
   store ptr %i.asg, ptr %i.arz, align 8, !tbaa !27
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.asg, ptr noundef nonnull align 8 dereferenceable(14) %i.arw, i64 14, i1 false)
-  %42 = getelementptr inbounds nuw i8, ptr %30, i64 40
-  store i64 13, ptr %42, align 8, !tbaa !29
+  store i64 13, ptr %39, align 8, !tbaa !29
   store i64 0, ptr %i.arx, align 8, !tbaa !29
   store i8 0, ptr %i.arw, align 8, !tbaa !30
   store i8 1, ptr %i.arr, align 8, !tbaa !33
@@ -1907,14 +1904,14 @@ bb.gu:                                            ; preds = %_ZN7cmSarif11RuleBu
   %i.axm = getelementptr inbounds nuw i8, ptr %34, i64 32 ; 4 uses
   %i.axn = load i8, ptr %i.axe, align 8, !tbaa !33, !range !36, !noundef !37
   %i.axo = trunc nuw i8 %i.axn to i1
+  %40 = getelementptr inbounds nuw i8, ptr %34, i64 40 ; 2 uses
   br i1 %i.axo, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i806, label %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJS5_EEEvDpOT_.exit.i802
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i806: ; preds = %bb.gu
   %i.axp = load ptr, ptr %i.axm, align 8, !tbaa !35
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(9) %i.axp, ptr noundef nonnull align 1 dereferenceable(9) @.str.26, i64 9, i1 false)
   %i.axq = load i64, ptr %i.axk, align 8, !tbaa !29 ; 2 uses
-  %43 = getelementptr inbounds nuw i8, ptr %34, i64 40
-  store i64 %i.axq, ptr %43, align 8, !tbaa !29
+  store i64 %i.axq, ptr %40, align 8, !tbaa !29
   %i.axr = load ptr, ptr %i.axm, align 8, !tbaa !35
   %i.axs = getelementptr inbounds nuw i8, ptr %i.axr, i64 %i.axq
   store i8 0, ptr %i.axs, align 1, !tbaa !30
@@ -1927,8 +1924,7 @@ _ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES
   %i.axt = getelementptr inbounds nuw i8, ptr %34, i64 48 ; 2 uses
   store ptr %i.axt, ptr %i.axm, align 8, !tbaa !27
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.axt, ptr noundef nonnull align 8 dereferenceable(10) %i.axj, i64 10, i1 false)
-  %44 = getelementptr inbounds nuw i8, ptr %34, i64 40
-  store i64 9, ptr %44, align 8, !tbaa !29
+  store i64 9, ptr %40, align 8, !tbaa !29
   store i64 0, ptr %i.axk, align 8, !tbaa !29
   store i8 0, ptr %i.axj, align 8, !tbaa !30
   store i8 1, ptr %i.axe, align 8, !tbaa !33
@@ -1945,14 +1941,14 @@ bb.gv:                                            ; preds = %_ZNSt7__cxx1112basi
   %i.axx = getelementptr inbounds nuw i8, ptr %34, i64 112 ; 4 uses
   %i.axy = load i8, ptr %i.axg, align 8, !tbaa !33, !range !36, !noundef !37
   %i.axz = trunc nuw i8 %i.axy to i1
+  %41 = getelementptr inbounds nuw i8, ptr %34, i64 120 ; 2 uses
   br i1 %i.axz, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i817, label %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJS5_EEEvDpOT_.exit.i813
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i817: ; preds = %bb.gv
   %i.aya = load ptr, ptr %i.axx, align 8, !tbaa !35
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(14) %i.aya, ptr noundef nonnull align 1 dereferenceable(14) @.str.27, i64 14, i1 false)
   %i.ayb = load i64, ptr %i.axv, align 8, !tbaa !29 ; 2 uses
-  %45 = getelementptr inbounds nuw i8, ptr %34, i64 120
-  store i64 %i.ayb, ptr %45, align 8, !tbaa !29
+  store i64 %i.ayb, ptr %41, align 8, !tbaa !29
   %i.ayc = load ptr, ptr %i.axx, align 8, !tbaa !35
   %i.ayd = getelementptr inbounds nuw i8, ptr %i.ayc, i64 %i.ayb
   store i8 0, ptr %i.ayd, align 1, !tbaa !30
@@ -1965,8 +1961,7 @@ _ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES
   %i.aye = getelementptr inbounds nuw i8, ptr %34, i64 128 ; 2 uses
   store ptr %i.aye, ptr %i.axx, align 8, !tbaa !27
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(15) %i.aye, ptr noundef nonnull align 8 dereferenceable(15) %i.axu, i64 15, i1 false)
-  %46 = getelementptr inbounds nuw i8, ptr %34, i64 120
-  store i64 14, ptr %46, align 8, !tbaa !29
+  store i64 14, ptr %41, align 8, !tbaa !29
   store i64 0, ptr %i.axv, align 8, !tbaa !29
   store i8 0, ptr %i.axu, align 8, !tbaa !30
   store i8 1, ptr %i.axg, align 8, !tbaa !33

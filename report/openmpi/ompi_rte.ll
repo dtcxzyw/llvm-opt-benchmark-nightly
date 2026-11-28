@@ -204,24 +204,26 @@ bb.eq:                                            ; preds = %bb.ep
   call void @PMIx_Info_destruct(ptr noundef nonnull %46) #19
   %i.qw = load ptr, ptr %i.au, align 8, !tbaa !36 ; 3 uses
   %i.qx = icmp eq ptr %i.qw, null
-  br i1 %i.qx, label %.thread524, label %bb.er
+  br i1 %i.qx, label %.thread524, label %47
 
-.thread524:                                       ; preds = %.thread510
+47:                                               ; preds = %.thread510
+  %48 = load i16, ptr %i.qw, align 8, !tbaa !38
+  %.not287 = icmp eq i16 %48, 1
+  call void @PMIx_Value_free(ptr noundef nonnull %i.qw, i64 noundef 1) #19
+  br i1 %.not287, label %bb.er, label %.thread524
+
+.thread524:                                       ; preds = %47, %.thread510
   call void @llvm.lifetime.end.p0(ptr nonnull %46) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.au) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %45) #19
   br label %bb.ev
 
-bb.er:                                            ; preds = %.thread510
-  %47 = load i16, ptr %i.qw, align 8, !tbaa !38
-  %.not288 = icmp eq i16 %47, 1
-  %48 = icmp eq i32 %i.qv, 0
-  %spec.select = select i1 %.not288, i1 %48, i1 false
-  call void @PMIx_Value_free(ptr noundef nonnull %i.qw, i64 noundef 1) #19
+bb.er:                                            ; preds = %47
   call void @llvm.lifetime.end.p0(ptr nonnull %46) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.au) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %45) #19
-  br i1 %spec.select, label %bb.es, label %bb.ev
+  %49 = icmp eq i32 %i.qv, 0
+  br i1 %49, label %bb.es, label %bb.ev
 
 bb.es:                                            ; preds = %bb.er
   store i8 1, ptr @ompi_mpi_oversubscribed, align 1, !tbaa !50
@@ -624,24 +626,26 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
   call void @PMIx_Info_destruct(ptr noundef nonnull %4) #19
   %i.j = load ptr, ptr %i.b, align 8, !tbaa !36   ; 3 uses
   %i.k = icmp eq ptr %i.j, null
-  br i1 %i.k, label %.thread17, label %bb.e
+  br i1 %i.k, label %.thread17, label %5
 
-.thread17:                                        ; preds = %bb.d
+5:                                                ; preds = %bb.d
+  %6 = load i16, ptr %i.j, align 8, !tbaa !38
+  %.not11 = icmp eq i16 %6, 1
+  call void @PMIx_Value_free(ptr noundef nonnull %i.j, i64 noundef 1) #19
+  br i1 %.not11, label %bb.e, label %.thread17
+
+.thread17:                                        ; preds = %5, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   br label %bb.g
 
-bb.e:                                             ; preds = %bb.d
-  %5 = load i16, ptr %i.j, align 8, !tbaa !38
-  %.not12 = icmp eq i16 %5, 1
-  %6 = icmp eq i32 %i.i, 0
-  %spec.select = select i1 %.not12, i1 %6, i1 false
-  call void @PMIx_Value_free(ptr noundef nonnull %i.j, i64 noundef 1) #19
+bb.e:                                             ; preds = %5
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
-  br i1 %spec.select, label %bb.f, label %bb.g
+  %.not13 = icmp eq i32 %i.i, 0
+  br i1 %.not13, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.l = call i32 @PMIx_Info_load(ptr noundef nonnull %1, ptr noundef nonnull @.str.58, ptr noundef nonnull @.str.59, i16 noundef zeroext 3) #19 ; 0 uses

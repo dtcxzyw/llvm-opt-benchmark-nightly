@@ -202,13 +202,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.b = load i8, ptr %i.a, align 8, !range !33, !noundef !7
   %i.c = trunc nuw i8 %i.b to i1
-  %2 = load i64, ptr %1, align 8, !range !23, !noundef !7 ; 7 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   br i1 %i.c, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = load ptr, ptr %3, align 8                ; 4 uses
-  switch i64 %2, label %default.unreachable [
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %3 = load i64, ptr %1, align 8, !range !23, !noundef !7 ; 4 uses
+  %i.d = load ptr, ptr %2, align 8                ; 4 uses
+  switch i64 %3, label %default.unreachable [
     i64 0, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transposes_0zECs4jvuubEK18G_35distributed_key_value_store_example.exit
     i64 1, label %bb.c
     i64 2, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transposes_0zECs4jvuubEK18G_35distributed_key_value_store_example.exit
@@ -228,17 +228,19 @@ bb.d:                                             ; preds = %bb.b
   br label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transposes_0zECs4jvuubEK18G_35distributed_key_value_store_example.exit
 
 bb.e:                                             ; preds = %bb.a
-  %i.e = icmp eq i64 %2, 1
-  %i.f = load ptr, ptr %3, align 8                ; 2 uses
+  %4 = load i64, ptr %1, align 8, !range !23, !noundef !7 ; 3 uses
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.e = icmp eq i64 %4, 1
+  %i.f = load ptr, ptr %5, align 8                ; 2 uses
   br i1 %i.e, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transposes_0zECs4jvuubEK18G_35distributed_key_value_store_example.exit, label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transpose0B1D_ECs4jvuubEK18G_35distributed_key_value_store_example.exit
 
 _RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transpose0B1D_ECs4jvuubEK18G_35distributed_key_value_store_example.exit: ; preds = %bb.e
-  %i.g = icmp eq i64 %2, 3
+  %i.g = icmp eq i64 %4, 3
   %spec.select = select i1 %i.g, ptr %i.f, ptr undef
   br label %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transposes_0zECs4jvuubEK18G_35distributed_key_value_store_example.exit
 
 _RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transposes_0zECs4jvuubEK18G_35distributed_key_value_store_example.exit: ; preds = %bb.e, %bb.d, %bb.b, %bb.b, %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transpose0B1D_ECs4jvuubEK18G_35distributed_key_value_store_example.exit
-  %.sink5 = phi i64 [ %2, %bb.d ], [ %2, %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transpose0B1D_ECs4jvuubEK18G_35distributed_key_value_store_example.exit ], [ %2, %bb.b ], [ %2, %bb.b ], [ 1, %bb.e ]
+  %.sink5 = phi i64 [ %3, %bb.d ], [ %4, %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transpose0B1D_ECs4jvuubEK18G_35distributed_key_value_store_example.exit ], [ %3, %bb.b ], [ %3, %bb.b ], [ 1, %bb.e ]
   %.sink3 = phi ptr [ %i.d, %bb.d ], [ %spec.select, %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transpose0B1D_ECs4jvuubEK18G_35distributed_key_value_store_example.exit ], [ undef, %bb.b ], [ undef, %bb.b ], [ %i.f, %bb.e ]
   %.sink = phi i64 [ 1, %bb.d ], [ 0, %_RINvMs5_NtCs6b9j1MKPRPC_12libp2p_swarm7handlerINtB6_18StreamUpgradeErrorINtCscu2bAJ62uie_6either6EitherNtNtNtCskKLDkoKarTP_4core2io5error5ErrorzEE15map_upgrade_errNCNvMs1_NtB6_6selectINtB6_16DialUpgradeErrorIB19_uuEIB19_INtNtB8_7upgrade11SendWrapperNtNtCskC4O4hr3vz7_10libp2p_kad8protocol14ProtocolConfigEIB3x_NtNtNtCsdTHTBGblh3Z_11libp2p_core7upgrade6denied13DeniedUpgradeEEE9transpose0B1D_ECs4jvuubEK18G_35distributed_key_value_store_example.exit ], [ 1, %bb.b ], [ 1, %bb.b ], [ 0, %bb.e ]
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8

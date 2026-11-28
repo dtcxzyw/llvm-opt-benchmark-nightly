@@ -202,8 +202,8 @@ bb.q:                                             ; preds = %.thread539
   %i.eb = call i32 @fflush(ptr noundef %i.ea)     ; 0 uses
   br label %.thread565
 
-.thread565:                                       ; preds = %.thread503.thread, %.thread539, %bb.p, %.thread542, %bb.q
-  %.21 = phi i32 [ 0, %.thread542 ], [ 0, %bb.q ], [ 0, %bb.p ], [ 1, %.thread539 ], [ 0, %.thread503.thread ]
+.thread565:                                       ; preds = %.thread503.thread, %.thread539, %bb.p, %bb.q, %.thread542
+  %.21 = phi i32 [ 0, %.thread542 ], [ 0, %bb.p ], [ 1, %.thread539 ], [ 0, %bb.q ], [ 0, %.thread503.thread ]
   %i.ec = load ptr, ptr %i.a, align 8, !tbaa !21
   call void @wc_rng_free(ptr noundef %i.ec) #8
   call void @wc_rng_free(ptr noundef null) #8

@@ -205,10 +205,10 @@ bb.d:                                             ; preds = %bb.c
   br label %trace_usb_xhci_reset.exit
 
 trace_usb_xhci_reset.exit:                        ; preds = %bb.a, %bb.b, %bb.c, %bb.d
-  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 1788
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 1784 ; 2 uses
-  store i32 0, ptr %1, align 8
-  store i32 1, ptr %i.f, align 4
+  %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 1784 ; 2 uses
+  store i32 0, ptr %i.f, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 1788
+  store i32 1, ptr %1, align 4
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 1792
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 1740 ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.g, i8 0, i64 24, i1 false)
@@ -316,7 +316,7 @@ bb.f:                                             ; preds = %bb.f, %.lr.ph51.new
   %i.as = tail call i64 @qemu_clock_get_ns(i32 noundef 1) #17
   %i.at = getelementptr inbounds nuw i8, ptr %i.a, i64 29912 ; 2 uses
   store i64 %i.as, ptr %i.at, align 8
-  %i.au = load i32, ptr %1, align 8
+  %i.au = load i32, ptr %i.f, align 8
   %i.av = and i32 %i.au, 1025
   %i.aw = icmp eq i32 %i.av, 1025
   br i1 %i.aw, label %bb.g, label %bb.h

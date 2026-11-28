@@ -205,7 +205,7 @@ bb.ag:                                            ; preds = %bb.x
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) getelementptr inbounds nuw (i8, ptr @GESTURES, i64 144), i8 0, i64 16, i1 false)
   br label %bb.ah
 
-bb.ah:                                            ; preds = %bb.a, %bb.x, %bb.b, %bb.af, %bb.ag, %bb.y, %bb.h, %bb.w, %bb.q
+bb.ah:                                            ; preds = %bb.x, %bb.a, %bb.b, %bb.af, %bb.ag, %bb.y, %bb.h, %bb.w, %bb.q
   ret void
 }
 

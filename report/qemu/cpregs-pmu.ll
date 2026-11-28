@@ -204,7 +204,7 @@ switch.lookup:                                    ; preds = %bb.f
   br label %arm_current_el.exit
 
 arm_current_el.exit:                              ; preds = %bb.f, %switch.lookup, %bb.b, %bb.c, %bb.e
-  %.0.i = phi i32 [ %switch.ext, %switch.lookup ], [ %i.r, %bb.e ], [ %i.k, %bb.c ], [ 1, %bb.b ], [ 1, %bb.f ] ; 3 uses
+  %.0.i = phi i32 [ %switch.ext, %switch.lookup ], [ %i.r, %bb.e ], [ %i.k, %bb.c ], [ 1, %bb.b ], [ 1, %bb.f ]
   %i.x = and i64 %.val.i, 2147483648
   %.not83 = icmp eq i64 %i.x, 0
   br i1 %.not83, label %event_supported.exit.thread, label %bb.g
@@ -214,11 +214,7 @@ bb.g:                                             ; preds = %arm_current_el.exit
   %.not84 = icmp eq i64 %i.y, 0                   ; 3 uses
   %i.z = icmp eq i8 %1, 31                        ; 3 uses
   %or.cond = or i1 %i.z, %.not84
-  br i1 %or.cond, label %bb.h, label %.critedge.thread
-
-.critedge.thread:                                 ; preds = %bb.g
-  %2 = icmp eq i32 %.0.i, 2
-  br label %.critedge94
+  br i1 %or.cond, label %bb.h, label %.critedge94
 
 bb.h:                                             ; preds = %bb.g
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 1240
@@ -238,23 +234,20 @@ bb.i:                                             ; preds = %bb.h
 
 .critedge:                                        ; preds = %bb.i, %bb.h
   %.not = phi i1 [ false, %bb.h ], [ %i.aj, %bb.i ] ; 2 uses
-  %3 = icmp eq i32 %.0.i, 2                       ; 2 uses
   br i1 %i.z, label %isar_feature_any_pmuv3p5.exit, label %.critedge94
 
 isar_feature_any_pmuv3p5.exit:                    ; preds = %.critedge
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 3016
   br label %bb.j
 
-.critedge94:                                      ; preds = %.critedge.thread, %.critedge
-  %4 = phi i1 [ %2, %.critedge.thread ], [ %3, %.critedge ]
-  %.not105 = phi i1 [ false, %.critedge.thread ], [ %.not, %.critedge ]
+.critedge94:                                      ; preds = %bb.g, %.critedge
+  %.not105 = phi i1 [ %.not, %.critedge ], [ false, %bb.g ]
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 2768
   %i.am = zext nneg i8 %1 to i64
   %i.an = getelementptr inbounds nuw [8 x i8], ptr %i.al, i64 %i.am
   br label %bb.j
 
 bb.j:                                             ; preds = %.critedge94, %isar_feature_any_pmuv3p5.exit
-  %5 = phi i1 [ %3, %isar_feature_any_pmuv3p5.exit ], [ %4, %.critedge94 ]
   %.not104 = phi i1 [ %.not, %isar_feature_any_pmuv3p5.exit ], [ %.not105, %.critedge94 ]
   %.077.in = phi ptr [ %i.ak, %isar_feature_any_pmuv3p5.exit ], [ %i.an, %.critedge94 ]
   %.077 = load i64, ptr %.077.in, align 8         ; 8 uses
@@ -322,9 +315,10 @@ bb.n:                                             ; preds = %.split, %.split109,
 
 arm_el_is_aa64.exit.thread107:                    ; preds = %bb.j, %bb.m, %.split109, %.split, %bb.n, %arm_el_is_aa64.exit.thread
   %i.bo = phi i32 [ 0, %arm_el_is_aa64.exit.thread ], [ 0, %bb.j ], [ %i.bn, %bb.n ], [ 0, %.split109 ], [ 0, %.split ], [ 0, %bb.m ]
-  switch i32 %.0.i, label %6 [
+  switch i32 %.0.i, label %bb.q [
     i32 0, label %bb.o
     i32 1, label %bb.p
+    i32 2, label %bb.r
   ]
 
 bb.o:                                             ; preds = %arm_el_is_aa64.exit.thread107
@@ -337,16 +331,13 @@ bb.p:                                             ; preds = %arm_el_is_aa64.exit
   %i.bs = xor i1 %i.ap, %i.aw
   br label %bb.r
 
-6:                                                ; preds = %arm_el_is_aa64.exit.thread107
-  br i1 %5, label %bb.r, label %bb.q
-
-bb.q:                                             ; preds = %6
+bb.q:                                             ; preds = %arm_el_is_aa64.exit.thread107
   %i.bt = zext i1 %i.ap to i32
   %i.bu = icmp ne i32 %i.bo, %i.bt
   br label %bb.r
 
-bb.r:                                             ; preds = %6, %bb.p, %bb.q, %bb.o
-  %.079.in = phi i1 [ %i.br, %bb.o ], [ %i.bs, %bb.p ], [ %i.bu, %bb.q ], [ %.not88, %6 ]
+bb.r:                                             ; preds = %arm_el_is_aa64.exit.thread107, %bb.p, %bb.q, %bb.o
+  %.079.in = phi i1 [ %i.br, %bb.o ], [ %i.bs, %bb.p ], [ %i.bu, %bb.q ], [ %.not88, %arm_el_is_aa64.exit.thread107 ]
   br i1 %i.z, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r

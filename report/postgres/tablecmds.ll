@@ -205,8 +205,8 @@ bb.x:                                             ; preds = %bb.w
   tail call void @errfinish(ptr noundef nonnull @.str.2, i32 noundef 12783, ptr noundef nonnull @__func__.ATExecAlterCheckConstrEnforceability) #15
   unreachable
 
-.lr.ph:                                           ; preds = %bb.x, %bb.v, %.lr.ph.split.us.split.us128, %.split124.split
-  %.4183 = phi ptr [ %.3.us.us129, %bb.v ], [ %.0, %.lr.ph.split.us.split.us128 ], [ %.0, %.split124.split ], [ %.0, %bb.x ]
+.lr.ph:                                           ; preds = %bb.x, %bb.v, %.split124.split, %.lr.ph.split.us.split.us128
+  %.4183 = phi ptr [ %.3.us.us129, %bb.v ], [ %.0, %.split124.split ], [ %.0, %.lr.ph.split.us.split.us128 ], [ %.0, %bb.x ]
   %i.cl = getelementptr inbounds nuw i8, ptr %i.bd, i64 4 ; 2 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %i.bd, i64 16
   %i.cn = getelementptr inbounds nuw i8, ptr %i.k, i64 72

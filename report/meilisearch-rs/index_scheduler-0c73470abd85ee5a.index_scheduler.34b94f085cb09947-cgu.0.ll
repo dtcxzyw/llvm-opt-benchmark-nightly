@@ -206,22 +206,14 @@ bb.t:                                             ; preds = %bb.s
   %i.cq = icmp eq i64 %.sroa.13.0.copyload.i.i, %i.cp
   br i1 %i.cq, label %"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i.i.i.i.i.i.i.i", label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i.i.i.i.i.i.i.i"
 
-"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i.i.i.i.i.i.i.i": ; preds = %bb.t
-  invoke fastcc void @"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$7reserve21do_reserve_and_handle17h57a1a48961a3f6a0E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.v, i64 noundef %.sroa.13.0.copyload.i.i, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 40)
-          to label %"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i_crit_edge.i.i.i.i.i.i.i" unwind label %bb.u, !noalias !98329
-
-"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i_crit_edge.i.i.i.i.i.i.i": ; preds = %"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i.i.i.i.i.i.i.i"
-  %.pre.i.i.i.i.i.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i, align 8, !alias.scope !98328, !noalias !98317
-  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i.i.i.i.i.i.i.i"
-
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i.i.i.i.i.i.i.i": ; preds = %"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i_crit_edge.i.i.i.i.i.i.i", %bb.t
   %i.cr = phi ptr [ %.pre.i.i.i.i.i.i.i, %"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i_crit_edge.i.i.i.i.i.i.i" ], [ %i.cl, %bb.t ] ; 2 uses
   %i.cs = getelementptr inbounds nuw [40 x i8], ptr %i.cr, i64 %.sroa.13.0.copyload.i.i ; 3 uses
   %.sroa.59.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.cs, i64 16
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.59.0..sroa_idx.i.i.i.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6.0..sroa_idx.i.i.i.i.i.i.i.i.i, i64 24, i1 false), !noalias !98330
-  store i64 %i.cn, ptr %i.cs, align 8, !noalias !98330
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.59.0..sroa_idx.i.i.i.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6.0..sroa_idx.i.i.i.i.i.i.i.i.i, i64 24, i1 false), !noalias !98329
+  store i64 %i.cn, ptr %i.cs, align 8, !noalias !98329
   %.sroa.48.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.cs, i64 8
-  store ptr %.sroa.5.0.copyload.i.i.i.i.i.i.i.i.i, ptr %.sroa.48.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 8, !noalias !98330
+  store ptr %.sroa.5.0.copyload.i.i.i.i.i.i.i.i.i, ptr %.sroa.48.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 8, !noalias !98329
   %i.ct = add nuw nsw i64 %.sroa.13.0.copyload.i.i, 1 ; 2 uses
   store i64 %i.ct, ptr %.sroa.6.0..sroa_idx.i.i.i.i.i.i.i, align 8, !alias.scope !98328, !noalias !98317
   br label %bb.q
@@ -234,8 +226,16 @@ bb.u:                                             ; preds = %"_ZN114_$LT$core..i
 
 bb.v:                                             ; preds = %bb.u
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0.copyload.i.i.i.i.i.i.i.i.i) ]
-  tail call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.5.0.copyload.i.i.i.i.i.i.i.i.i, i64 noundef %i.cn, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !98331
+  tail call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.5.0.copyload.i.i.i.i.i.i.i.i.i, i64 noundef %i.cn, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !98330
   br label %"_ZN4core3ptr162drop_in_place$LT$$LP$$RF$meilisearch_types..index_uid_pattern..IndexUidPattern$C$alloc..string..String$C$$RF$meilisearch_types..tasks..ExportIndexSettings$RP$$GT$17hc803a309732bd695E.exit.i.i.i.i.i.i.i.i.i"
+
+"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i.i.i.i.i.i.i.i": ; preds = %bb.t
+  invoke fastcc void @"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$7reserve21do_reserve_and_handle17h57a1a48961a3f6a0E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.v, i64 noundef %.sroa.13.0.copyload.i.i, i64 noundef range(i64 1, 0) 1, i64 noundef 8, i64 noundef 40)
+          to label %"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i_crit_edge.i.i.i.i.i.i.i" unwind label %bb.u, !noalias !98331
+
+"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i_crit_edge.i.i.i.i.i.i.i": ; preds = %"_ZN114_$LT$core..iter..adapters..flatten..FlatMap$LT$I$C$U$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$9size_hint17h33254be28ba29e6dE.exit.i.i.i.i.i.i.i.i.i"
+  %.pre.i.i.i.i.i.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i, align 8, !alias.scope !98328, !noalias !98317
+  br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h32cada8e8a439755E.exit.i.i.i.i.i.i.i.i.i"
 
 bb.w:                                             ; preds = %bb.s
   call fastcc void @"_ZN4core3ptr439drop_in_place$LT$core..iter..adapters..flatten..FlatMap$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$C$core..option..Option$LT$$LP$$RF$meilisearch_types..index_uid_pattern..IndexUidPattern$C$alloc..string..String$C$$RF$meilisearch_types..tasks..ExportIndexSettings$RP$$GT$$C$index_scheduler..scheduler..process_export..$LT$impl$u20$index_scheduler..IndexScheduler$GT$..process_export..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$17h929c288ce2d3872eE"(ptr noalias noundef nonnull align 8 dereferenceable(120) %i.t), !noalias !98326
@@ -639,9 +639,9 @@ begin_hunk_1_@llvm.vector.reduce.fadd.v2f64
 !98326 = !{!98007, !98005, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97967, !97966, !97964, !97963}
 !98327 = !{!98007, !98009, !98005, !98008, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97969, !97973, !97972, !97971, !97970, !97967, !97966, !97964, !97963}
 !98328 = !{!98007, !98005}
-!98329 = !{!98009, !98008, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97967, !97966, !97964, !97963}
-!98330 = !{!98007, !98009, !98005, !98008, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97967, !97966, !97964, !97963}
-!98331 = !{!98013, !98011, !98007, !98009, !98005, !98008, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97967, !97966, !97964, !97963}
+!98329 = !{!98007, !98009, !98005, !98008, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97967, !97966, !97964, !97963}
+!98330 = !{!98013, !98011, !98007, !98009, !98005, !98008, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97967, !97966, !97964, !97963}
+!98331 = !{!98009, !98008, !97995, !97994, !97992, !97991, !97986, !97985, !97983, !97982, !97974, !97967, !97966, !97964, !97963}
 !98332 = !{!97994, !97991, !97985, !97982, !97974, !97969, !97973, !97972, !97971, !97970, !97967, !97966, !97964, !97963}
 !98333 = !{!98015}
 !98334 = !{!97974}
