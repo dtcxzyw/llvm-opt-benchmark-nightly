@@ -204,8 +204,8 @@ bb.a:
   %i.h = alloca [16 x i8], align 8                ; 6 uses
   %i.i = alloca [32 x i8], align 8                ; 2 uses
   %i.j = alloca [40 x i8], align 8                ; 6 uses
-  %i.k = alloca [40 x i8], align 8                ; 8 uses
-  %i.l = alloca [40 x i8], align 8                ; 8 uses
+  %i.k = alloca [40 x i8], align 8                ; 9 uses
+  %i.l = alloca [40 x i8], align 8                ; 9 uses
   %i.m = alloca [40 x i8], align 8                ; 4 uses
   %.sroa.7.sroa.0 = alloca [16 x i8], align 8     ; 6 uses
   %i.n = alloca [24 x i8], align 8                ; 11 uses
@@ -381,8 +381,8 @@ bb.m:                                             ; preds = %.loopexit.i.i
   br i1 %i.bb, label %_RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i, label %bb.l
 
 _RNvXs_NtNtCskKLDkoKarTP_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i: ; preds = %bb.k, %.noexc, %.preheader.i.i.i, %bb.l, %bb.m
-  %.promoted657.a = phi i64 [ %i.ax, %bb.m ], [ %.pre2.i485, %bb.k ], [ %.pre2.i485, %.preheader.i.i.i ], [ %.pre2.i485, %.noexc ], [ %i.ax, %bb.l ] ; 2 uses
-  %.pre.i2.i450 = phi i64 [ %i.ax, %bb.m ], [ 0, %bb.l ], [ 0, %.preheader.i.i.i ], [ 0, %.noexc ], [ 0, %bb.k ] ; 8 uses
+  %.promoted657.a = phi i64 [ %i.ax, %bb.m ], [ 0, %bb.l ], [ 0, %.preheader.i.i.i ], [ 0, %.noexc ], [ 0, %bb.k ] ; 8 uses
+  %.pre.i2.i450 = phi i64 [ %i.ax, %bb.m ], [ %.pre2.i485, %bb.k ], [ %.pre2.i485, %.preheader.i.i.i ], [ %.pre2.i485, %.noexc ], [ %i.ax, %bb.l ] ; 2 uses
   %i.bc = phi i1 [ false, %bb.m ], [ true, %bb.l ], [ true, %.preheader.i.i.i ], [ true, %.noexc ], [ true, %bb.k ]
   %.sroa.4.1.i = phi i64 [ %i.az, %bb.m ], [ %.pre2.i485, %bb.l ], [ %.pre2.i485, %.preheader.i.i.i ], [ %.pre2.i485, %.noexc ], [ %.pre2.i485, %bb.k ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
@@ -415,11 +415,11 @@ bb.q:                                             ; preds = %_RNvXs_NtNtCskKLDko
   br i1 %i.bc, label %bb.w, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.bf = icmp ult i64 %.pre2.i485, %.promoted657.a
+  %i.bf = icmp ult i64 %.pre2.i485, %.pre.i2.i450
   br i1 %i.bf, label %_RNvMsf_NtNtCskKLDkoKarTP_4core3str4iterINtB5_13SplitInternalcE7get_endCsiAynQAjgDuT_10xet_client.exit.i449, label %.lr.ph.split.i.i447
 
 .lr.ph.split.i.i447:                              ; preds = %bb.v, %bb.r, %bb.u
-  %i.bg = phi i64 [ %i.bu, %bb.u ], [ %.promoted657.a, %bb.r ], [ %i.bu, %bb.v ] ; 6 uses
+  %i.bg = phi i64 [ %i.bu, %bb.u ], [ %.pre.i2.i450, %bb.r ], [ %i.bu, %bb.v ] ; 6 uses
   %i.bh = sub nuw i64 %.pre2.i485, %i.bg          ; 4 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %i.ai, i64 %i.bg ; 2 uses
   %i.bj = icmp samesign ult i64 %i.bh, 16
@@ -471,33 +471,34 @@ bb.v:                                             ; preds = %.loopexit.i.i459
   %lhsc854 = load i8, ptr %i.bx, align 1
   %i.by = icmp eq i8 %lhsc854, 58                 ; 4 uses
   %brmerge = or i1 %i.by, %.not12.i.i462
-  %.mux = select i1 %i.by, i64 %i.bu, i64 %.pre.i2.i450
+  %.mux = select i1 %i.by, i64 %i.bu, i64 %.promoted657.a
   %.mux1051 = select i1 %i.by, i1 false, i1 true
   %.mux1052 = select i1 %i.by, i64 %i.bw, i64 %.pre2.i485
   br i1 %brmerge, label %_RNvMsf_NtNtCskKLDkoKarTP_4core3str4iterINtB5_13SplitInternalcE7get_endCsiAynQAjgDuT_10xet_client.exit.i449, label %.lr.ph.split.i.i447
 
 bb.w:                                             ; preds = %bb.q
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
-  %.sroa.4283.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 8
-  %.sroa.4283.0.copyload = load ptr, ptr %.sroa.4283.0..sroa_idx, align 8
-  %.sroa.5284.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 16
-  %.sroa.5284.0.copyload = load i64, ptr %.sroa.5284.0..sroa_idx, align 8
+  store i64 24, ptr %i.l, align 8
+  %.sroa.4283.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 16
+  %.sroa.5284.0.copyload.pre = load i64, ptr %.sroa.4283.0..sroa_idx, align 8
+  %.sroa.5284.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 8
+  %.sroa.4283.0.copyload.pre = load ptr, ptr %.sroa.5284.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   store i64 24, ptr %0, align 8
   %.sroa.4295.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.4283.0.copyload, ptr %.sroa.4295.0..sroa_idx, align 8
+  store ptr %.sroa.4283.0.copyload.pre, ptr %.sroa.4295.0..sroa_idx, align 8
   %.sroa.5296.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.sroa.5284.0.copyload, ptr %.sroa.5296.0..sroa_idx, align 8
+  store i64 %.sroa.5284.0.copyload.pre, ptr %.sroa.5296.0..sroa_idx, align 8
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 -1, ptr %i.bz, align 8
   br label %bb.n
 
 _RNvMsf_NtNtCskKLDkoKarTP_4core3str4iterINtB5_13SplitInternalcE7get_endCsiAynQAjgDuT_10xet_client.exit.i449: ; preds = %bb.v, %bb.t, %.noexc471, %.preheader.i.i.i466, %bb.u, %bb.r
-  %.pre.i483.ph = phi i64 [ %.pre.i2.i450, %bb.r ], [ %.mux, %bb.v ], [ %.pre.i2.i450, %bb.u ], [ %.pre.i2.i450, %.preheader.i.i.i466 ], [ %.pre.i2.i450, %.noexc471 ], [ %.pre.i2.i450, %bb.t ] ; 2 uses
+  %.pre.i483.ph = phi i64 [ %.promoted657.a, %bb.r ], [ %.mux, %bb.v ], [ %.promoted657.a, %bb.u ], [ %.promoted657.a, %.preheader.i.i.i466 ], [ %.promoted657.a, %.noexc471 ], [ %.promoted657.a, %bb.t ] ; 2 uses
   %.ph = phi i1 [ true, %bb.r ], [ %.mux1051, %bb.v ], [ true, %bb.u ], [ true, %.preheader.i.i.i466 ], [ true, %.noexc471 ], [ true, %bb.t ]
   %.pn = phi i64 [ %.pre2.i485, %bb.r ], [ %.mux1052, %bb.v ], [ %.pre2.i485, %bb.u ], [ %.pre2.i485, %.preheader.i.i.i466 ], [ %.pre2.i485, %.noexc471 ], [ %.pre2.i485, %bb.t ]
-  %.sroa.3.0.i478.pn.ph = sub nuw i64 %.pn, %.pre.i2.i450
-  %.sroa.0.0.i479.pn.ph = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.pre.i2.i450
+  %.sroa.3.0.i478.pn.ph = sub nuw i64 %.pn, %.promoted657.a
+  %.sroa.0.0.i479.pn.ph = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.promoted657.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i64 24, ptr %i.l, align 8
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsiAynQAjgDuT_10xet_client5error11ClientErrorEBF_(ptr noalias nofree noundef align 8 dereferenceable(40) %i.l)
@@ -509,16 +510,17 @@ bb.x:                                             ; preds = %_RNvMsf_NtNtCskKLDk
 
 bb.y:                                             ; preds = %bb.x
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
-  %.sroa.4299.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  %.sroa.4299.0.copyload = load ptr, ptr %.sroa.4299.0..sroa_idx, align 8
-  %.sroa.5300.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  %.sroa.5300.0.copyload = load i64, ptr %.sroa.5300.0..sroa_idx, align 8
+  store i64 24, ptr %i.k, align 8
+  %.sroa.4299.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 16
+  %.sroa.5300.0.copyload.pre = load i64, ptr %.sroa.4299.0..sroa_idx, align 8
+  %.sroa.5300.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 8
+  %.sroa.4299.0.copyload.pre = load ptr, ptr %.sroa.5300.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
   store i64 24, ptr %0, align 8
   %.sroa.4311.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %.sroa.4299.0.copyload, ptr %.sroa.4311.0..sroa_idx, align 8
+  store ptr %.sroa.4299.0.copyload.pre, ptr %.sroa.4311.0..sroa_idx, align 8
   %.sroa.5312.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.sroa.5300.0.copyload, ptr %.sroa.5312.0..sroa_idx, align 8
+  store i64 %.sroa.5300.0.copyload.pre, ptr %.sroa.5312.0..sroa_idx, align 8
   %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 48
   store i64 -1, ptr %i.ca, align 8
   br label %bb.n

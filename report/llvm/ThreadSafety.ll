@@ -204,6 +204,7 @@ _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.v, %bb.u
   br i1 %i.cc, label %bb.w, label %_ZN4llvm11raw_ostreamlsEPKc.exit._crit_edge
 
 _ZN4llvm11raw_ostreamlsEPKc.exit._crit_edge:      ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
+  %.pre39 = load ptr, ptr %i.a, align 8, !tbaa !537
   %.pre39.a = load ptr, ptr %i.b, align 8, !tbaa !538
   br label %bb.aa
 
@@ -211,12 +212,12 @@ bb.w:                                             ; preds = %_ZN4llvm11raw_ostre
   %i.cd = getelementptr inbounds nuw i8, ptr %i.ca, i64 2
   %i.ce = load i16, ptr %i.cd, align 2, !tbaa !88
   %i.cf = icmp eq i16 %i.ce, 2
+  %.pre40 = load ptr, ptr %i.a, align 8, !tbaa !537 ; 2 uses
   %.pre40.a = load ptr, ptr %i.b, align 8, !tbaa !538 ; 3 uses
   br i1 %i.cf, label %bb.x, label %bb.aa
 
 bb.x:                                             ; preds = %bb.w
-  %4 = load ptr, ptr %i.a, align 8, !tbaa !537
-  %i.cg = ptrtoint ptr %4 to i64
+  %i.cg = ptrtoint ptr %.pre40 to i64
   %i.ch = ptrtoint ptr %.pre40.a to i64
   %i.ci = sub i64 %i.cg, %i.ch
   %i.cj = icmp ult i64 %i.ci, 4
@@ -235,12 +236,12 @@ bb.z:                                             ; preds = %bb.x
 
 bb.aa:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit._crit_edge, %bb.w
   %i.cn = phi ptr [ %.pre39.a, %_ZN4llvm11raw_ostreamlsEPKc.exit._crit_edge ], [ %.pre40.a, %bb.w ] ; 2 uses
+  %4 = phi ptr [ %.pre39, %_ZN4llvm11raw_ostreamlsEPKc.exit._crit_edge ], [ %.pre40, %bb.w ]
   %i.co = getelementptr inbounds nuw i8, ptr %i.ca, i64 16
   %.sroa.0.0.copyload.i.i = load ptr, ptr %i.co, align 8, !tbaa !337 ; 2 uses
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ca, i64 24
   %.sroa.2.0.copyload.i.i = load i64, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !232 ; 5 uses
-  %5 = load ptr, ptr %i.a, align 8, !tbaa !537
-  %i.cp = ptrtoint ptr %5 to i64
+  %i.cp = ptrtoint ptr %4 to i64
   %i.cq = ptrtoint ptr %i.cn to i64
   %i.cr = sub i64 %i.cp, %i.cq
   %i.cs = icmp ugt i64 %.sroa.2.0.copyload.i.i, %i.cr

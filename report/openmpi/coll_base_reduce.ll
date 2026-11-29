@@ -204,11 +204,11 @@ bb.s:                                             ; preds = %bb.r, %.lr.ph397
 bb.t:                                             ; preds = %bb.s
   %i.dd = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.da
   %i.de = load ptr, ptr %i.dd, align 8, !tbaa !86 ; 4 uses
+  %.pre451 = load i32, ptr %i.o, align 4, !tbaa !10 ; 2 uses
   br i1 %.not286, label %.thread329.peel, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %11 = load i32, ptr %i.o, align 4, !tbaa !10
-  %i.df = icmp slt i32 %11, 2
+  %i.df = icmp slt i32 %.pre451, 2
   br i1 %i.df, label %bb.v, label %bb.z
 
 bb.v:                                             ; preds = %bb.u
@@ -243,11 +243,15 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %.not288.peel, label %bb.ab, label %.thread332.loopexit
 
 bb.ab:                                            ; preds = %bb.aa, %bb.z
-  br i1 %i.cn, label %._crit_edge398, label %.thread329.peel
+  br i1 %i.cn, label %._crit_edge398, label %..thread329.peel_crit_edge
 
-.thread329.peel:                                  ; preds = %bb.ab, %bb.t
-  %12 = load i32, ptr %i.o, align 4, !tbaa !10
-  %i.dn = icmp sgt i32 %12, 1
+..thread329.peel_crit_edge:                       ; preds = %bb.ab
+  %.pre = load i32, ptr %i.o, align 4, !tbaa !10
+  br label %.thread329.peel
+
+.thread329.peel:                                  ; preds = %..thread329.peel_crit_edge, %bb.t
+  %11 = phi i32 [ %.pre, %..thread329.peel_crit_edge ], [ %.pre451, %bb.t ]
+  %i.dn = icmp sgt i32 %11, 1
   br i1 %i.dn, label %.peel.next, label %._crit_edge398
 
 .peel.next:                                       ; preds = %.thread329.peel, %.thread329

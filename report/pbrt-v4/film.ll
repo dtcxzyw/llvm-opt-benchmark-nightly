@@ -205,11 +205,14 @@ _ZN4pbrt3RGBixEi.exit.2:
   %i.bj = shufflevector <4 x float> %i.bi, <4 x float> poison, <2 x i32> <i32 0, i32 3>
   %i.bk = load <4 x float>, ptr %i.bh, align 8    ; 2 uses
   %i.bl = shufflevector <4 x float> %i.bi, <4 x float> %i.bk, <2 x i32> <i32 1, i32 4>
+  %3 = shufflevector <4 x float> %i.bi, <4 x float> %i.bk, <2 x i32> <i32 2, i32 5>
   %i.bm = insertelement <2 x float> poison, float %i.bf, i64 0
   %i.bn = shufflevector <2 x float> %i.bm, <2 x float> poison, <2 x i32> zeroinitializer
-  %3 = shufflevector <4 x float> %i.bi, <4 x float> %i.bk, <2 x i32> <i32 2, i32 5>
-  %4 = fmul <2 x float> %i.bn, %3
-  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 168
+  %4 = fmul <2 x float> %3, %i.bn
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 168
+  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 176
+  %6 = load float, ptr %i.bo, align 8, !tbaa !55
+  %7 = fmul float %6, %i.bf
   %i.bp = shufflevector <2 x float> %i.av, <2 x float> poison, <2 x i32> zeroinitializer
   %i.bq = fmul <2 x float> %i.bp, %i.bj
   %i.br = fadd <2 x float> %i.bq, zeroinitializer
@@ -217,15 +220,12 @@ _ZN4pbrt3RGBixEi.exit.2:
   %i.bt = fmul <2 x float> %i.bs, %i.bl
   %i.bu = fadd <2 x float> %i.br, %i.bt
   %i.bv = fadd <2 x float> %i.bu, %4
-  %i.bw = load <2 x float>, ptr %i.bo, align 8, !tbaa !55
+  %i.bw = load <2 x float>, ptr %5, align 8, !tbaa !55
   %i.bx = fmul <2 x float> %i.bw, %i.av           ; 2 uses
   %i.by = extractelement <2 x float> %i.bx, i64 0
   %i.bz = fadd float %i.by, 0.000000e+00
   %i.ca = extractelement <2 x float> %i.bx, i64 1
   %i.cb = fadd float %i.ca, %i.bz
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 176
-  %6 = load float, ptr %5, align 8, !tbaa !55
-  %7 = fmul float %6, %i.bf
   %i.cc = fadd float %7, %i.cb
   %.fca.0.insert.i.i = insertvalue { <2 x float>, float } poison, <2 x float> %i.bv, 0
   %.fca.1.insert.i.i = insertvalue { <2 x float>, float } %.fca.0.insert.i.i, float %i.cc, 1
@@ -628,32 +628,32 @@ _ZN4pbrt3XYZ7FromxyYENS_6Point2IfEEf.exit25:      ; preds = %_ZN4pbrt3XYZ7Fromxy
   %i.r = load float, ptr getelementptr inbounds nuw (i8, ptr @_ZN4pbrtL10LMSFromXYZE, i64 32), align 16, !tbaa !55
   %i.s = load <3 x float>, ptr getelementptr inbounds nuw (i8, ptr @_ZN4pbrtL10LMSFromXYZE, i64 24), align 8, !tbaa !55 ; 4 uses
   %i.t = shufflevector <3 x float> %i.s, <3 x float> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 0, i32 1, i32 2, i32 0, i32 1>
-  %3 = shufflevector <2 x float> %.sroa.0.0.i, <2 x float> poison, <3 x i32> zeroinitializer
-  %4 = shufflevector <3 x float> %i.s, <3 x float> %i.p, <3 x i32> <i32 0, i32 3, i32 poison>
-  %5 = shufflevector <3 x float> %4, <3 x float> %i.m, <3 x i32> <i32 0, i32 1, i32 3> ; 2 uses
-  %6 = fmul <3 x float> %3, %5
-  %7 = fadd <3 x float> %6, zeroinitializer
+  %3 = insertelement <3 x float> poison, float %.sroa.5.0.i, i64 0
+  %4 = shufflevector <3 x float> %3, <3 x float> poison, <3 x i32> zeroinitializer
+  %5 = shufflevector <3 x float> %i.s, <3 x float> %i.p, <3 x i32> <i32 2, i32 5, i32 poison>
+  %6 = shufflevector <3 x float> %5, <3 x float> %i.m, <3 x i32> <i32 0, i32 1, i32 5> ; 2 uses
+  %7 = fmul <3 x float> %4, %6
   %i.u = shufflevector <2 x float> %.sroa.0.0.i, <2 x float> poison, <3 x i32> <i32 1, i32 1, i32 1>
   %i.v = shufflevector <3 x float> %i.s, <3 x float> %i.p, <3 x i32> <i32 1, i32 4, i32 poison>
   %i.w = shufflevector <3 x float> %i.v, <3 x float> %i.m, <3 x i32> <i32 0, i32 1, i32 4> ; 2 uses
   %i.x = fmul <3 x float> %i.u, %i.w
-  %8 = fadd <3 x float> %7, %i.x
-  %9 = insertelement <3 x float> poison, float %.sroa.5.0.i, i64 0
-  %10 = shufflevector <3 x float> %9, <3 x float> poison, <3 x i32> zeroinitializer
-  %11 = shufflevector <3 x float> %i.s, <3 x float> %i.p, <3 x i32> <i32 2, i32 5, i32 poison>
-  %12 = shufflevector <3 x float> %11, <3 x float> %i.m, <3 x i32> <i32 0, i32 1, i32 5> ; 2 uses
-  %13 = fmul <3 x float> %10, %12
-  %i.y = fadd <3 x float> %8, %13
-  %14 = shufflevector <2 x float> %.sroa.0.0.i22, <2 x float> poison, <3 x i32> zeroinitializer
-  %15 = fmul <3 x float> %5, %14
-  %16 = fadd <3 x float> %15, zeroinitializer
+  %8 = shufflevector <2 x float> %.sroa.0.0.i, <2 x float> poison, <3 x i32> zeroinitializer
+  %9 = shufflevector <3 x float> %i.s, <3 x float> %i.p, <3 x i32> <i32 0, i32 3, i32 poison>
+  %10 = shufflevector <3 x float> %9, <3 x float> %i.m, <3 x i32> <i32 0, i32 1, i32 3> ; 2 uses
+  %11 = fmul <3 x float> %8, %10
+  %12 = fadd <3 x float> %11, zeroinitializer
+  %13 = fadd <3 x float> %12, %i.x
+  %i.y = fadd <3 x float> %13, %7
+  %14 = insertelement <3 x float> poison, float %.sroa.5.0.i21, i64 0
+  %15 = shufflevector <3 x float> %14, <3 x float> poison, <3 x i32> zeroinitializer
+  %16 = fmul <3 x float> %15, %6
   %i.z = shufflevector <2 x float> %.sroa.0.0.i22, <2 x float> poison, <3 x i32> <i32 1, i32 1, i32 1>
   %i.aa = fmul <3 x float> %i.z, %i.w
-  %17 = fadd <3 x float> %16, %i.aa
-  %18 = insertelement <3 x float> poison, float %.sroa.5.0.i21, i64 0
-  %19 = shufflevector <3 x float> %18, <3 x float> poison, <3 x i32> zeroinitializer
-  %20 = fmul <3 x float> %19, %12
-  %i.ab = fadd <3 x float> %17, %20
+  %17 = shufflevector <2 x float> %.sroa.0.0.i22, <2 x float> poison, <3 x i32> zeroinitializer
+  %18 = fmul <3 x float> %10, %17
+  %19 = fadd <3 x float> %18, zeroinitializer
+  %20 = fadd <3 x float> %19, %i.aa
+  %i.ab = fadd <3 x float> %20, %16
   %i.ac = fdiv <3 x float> %i.ab, %i.y            ; 3 uses
   %i.ad = load <4 x float>, ptr @_ZN4pbrtL10XYZFromLMSE, align 16, !tbaa !55, !noalias !1056
   %i.ae = load <4 x float>, ptr getelementptr inbounds nuw (i8, ptr @_ZN4pbrtL10XYZFromLMSE, i64 4), align 4, !tbaa !55, !noalias !1056
@@ -1056,11 +1056,14 @@ _ZN4pbrt3RGBixEi.exit.2:
   %i.bj = shufflevector <4 x float> %i.bi, <4 x float> poison, <2 x i32> <i32 0, i32 3>
   %i.bk = load <4 x float>, ptr %i.bh, align 4    ; 2 uses
   %i.bl = shufflevector <4 x float> %i.bi, <4 x float> %i.bk, <2 x i32> <i32 1, i32 4>
+  %3 = shufflevector <4 x float> %i.bi, <4 x float> %i.bk, <2 x i32> <i32 2, i32 5>
   %i.bm = insertelement <2 x float> poison, float %i.bf, i64 0
   %i.bn = shufflevector <2 x float> %i.bm, <2 x float> poison, <2 x i32> zeroinitializer
-  %3 = shufflevector <4 x float> %i.bi, <4 x float> %i.bk, <2 x i32> <i32 2, i32 5>
-  %4 = fmul <2 x float> %i.bn, %3
-  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 124
+  %4 = fmul <2 x float> %3, %i.bn
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 124
+  %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 132
+  %6 = load float, ptr %i.bo, align 4, !tbaa !55
+  %7 = fmul float %6, %i.bf
   %i.bp = shufflevector <2 x float> %i.av, <2 x float> poison, <2 x i32> zeroinitializer
   %i.bq = fmul <2 x float> %i.bp, %i.bj
   %i.br = fadd <2 x float> %i.bq, zeroinitializer
@@ -1068,15 +1071,12 @@ _ZN4pbrt3RGBixEi.exit.2:
   %i.bt = fmul <2 x float> %i.bs, %i.bl
   %i.bu = fadd <2 x float> %i.br, %i.bt
   %i.bv = fadd <2 x float> %i.bu, %4
-  %i.bw = load <2 x float>, ptr %i.bo, align 4, !tbaa !55
+  %i.bw = load <2 x float>, ptr %5, align 4, !tbaa !55
   %i.bx = fmul <2 x float> %i.bw, %i.av           ; 2 uses
   %i.by = extractelement <2 x float> %i.bx, i64 0
   %i.bz = fadd float %i.by, 0.000000e+00
   %i.ca = extractelement <2 x float> %i.bx, i64 1
   %i.cb = fadd float %i.ca, %i.bz
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 132
-  %6 = load float, ptr %5, align 4, !tbaa !55
-  %7 = fmul float %6, %i.bf
   %i.cc = fadd float %7, %i.cb
   %.fca.0.insert.i.i = insertvalue { <2 x float>, float } poison, <2 x float> %i.bv, 0
   %.fca.1.insert.i.i = insertvalue { <2 x float>, float } %.fca.0.insert.i.i, float %i.cc, 1
@@ -1479,16 +1479,16 @@ _ZN4pbrt3RGBixEi.exit.2.i.i.i:                    ; preds = %bb.d, %bb.c
   %i.dn = fadd <2 x float> %i.di, %i.dm           ; 6 uses
   %i.do = getelementptr inbounds nuw i8, ptr %i.j, i64 860
   %i.dp = load float, ptr %i.do, align 4, !tbaa !55
-  %2 = extractelement <3 x float> %i.cy, i64 0
-  %3 = fmul float %i.dp, %2
-  %4 = fadd float %3, 0.000000e+00
-  %5 = getelementptr inbounds nuw i8, ptr %i.j, i64 864
-  %6 = load <2 x float>, ptr %5, align 8, !tbaa !55
-  %7 = shufflevector <3 x float> %i.cy, <3 x float> poison, <2 x i32> <i32 1, i32 2>
-  %8 = fmul <2 x float> %6, %7                    ; 2 uses
-  %i.dq = extractelement <2 x float> %8, i64 0
-  %i.dr = fadd float %i.dq, %4
-  %i.ds = extractelement <2 x float> %8, i64 1
+  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 864
+  %3 = load <2 x float>, ptr %2, align 8, !tbaa !55
+  %4 = shufflevector <3 x float> %i.cy, <3 x float> poison, <2 x i32> <i32 1, i32 2>
+  %5 = fmul <2 x float> %3, %4                    ; 2 uses
+  %6 = extractelement <3 x float> %i.cy, i64 0
+  %7 = fmul float %i.dp, %6
+  %8 = fadd float %7, 0.000000e+00
+  %i.dq = extractelement <2 x float> %5, i64 0
+  %i.dr = fadd float %i.dq, %8
+  %i.ds = extractelement <2 x float> %5, i64 1
   %i.dt = fadd float %i.ds, %i.dr                 ; 6 uses
   %i.du = getelementptr inbounds nuw i8, ptr %i.j, i64 828
   %i.dv = load i8, ptr %i.du, align 4, !tbaa !170, !range !46, !noundef !47
@@ -1891,7 +1891,7 @@ _ZNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE
 ; Function Attrs: mustprogress uwtable
 define internal void @"_ZNSt17_Function_handlerIFvN4pbrt6Point2IiEEEZNS0_12SpectralFilm8GetImageEPNS0_13ImageMetadataEfE3$_0E9_M_invokeERKSt9_Any_dataOS2_"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 4 captures(none) dereferenceable(8) %1) #1 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = alloca [3 x float], align 8              ; 5 uses
+  %i.a = alloca [3 x float], align 4              ; 6 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !127   ; 5 uses
   %.val2 = load i64, ptr %1, align 4              ; 3 uses
   %.sroa.024.0.extract.trunc.i.i.i = trunc i64 %.val2 to i32 ; 2 uses
@@ -1917,39 +1917,37 @@ bb.a:
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !1320, !nonnull !47, !align !248
   %i.t = load float, ptr %i.s, align 4, !tbaa !55
   %i.u = tail call { <2 x float>, float } @_ZNK4pbrt12SpectralFilm11GetPixelRGBENS_6Point2IiEEf(ptr noundef nonnull align 8 dereferenceable(180) %i.b, i64 %.val2, float noundef %i.t) ; 2 uses
-  %.fca.0.extract.i.i.i = extractvalue { <2 x float>, float } %i.u, 0 ; 5 uses
+  %.fca.0.extract.i.i.i = extractvalue { <2 x float>, float } %i.u, 0 ; 2 uses
   %.fca.1.extract.i.i.i = extractvalue { <2 x float>, float } %i.u, 1 ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.b, i64 104 ; 2 uses
   %i.w = load i8, ptr %i.v, align 8, !tbaa !189, !range !46, !noundef !47
   %i.x = trunc nuw i8 %i.w to i1
-  %i.y = extractelement <2 x float> %.fca.0.extract.i.i.i, i64 1
+  %2 = extractelement <2 x float> %.fca.0.extract.i.i.i, i64 0 ; 3 uses
+  %i.y = extractelement <2 x float> %.fca.0.extract.i.i.i, i64 1 ; 3 uses
   br i1 %i.x, label %_ZN4pbrt3RGBixEi.exit.i.i.i, label %.loopexit.i.i.i
 
 _ZN4pbrt3RGBixEi.exit.i.i.i:                      ; preds = %bb.a
-  %2 = extractelement <2 x float> %.fca.0.extract.i.i.i, i64 0
   %i.z = getelementptr inbounds nuw i8, ptr %.val, i64 16 ; 3 uses
   %i.aa = fcmp ogt float %2, 6.550400e+04
   br i1 %i.aa, label %_ZN4pbrt3RGBixEi.exit36.i.i.i, label %_ZN4pbrt3RGBixEi.exit.1.i.i.i
 
 _ZN4pbrt3RGBixEi.exit36.i.i.i:                    ; preds = %_ZN4pbrt3RGBixEi.exit.i.i.i
-  %.sroa.048.i.0.vec.insert.i.i = insertelement <2 x float> %.fca.0.extract.i.i.i, float 6.550400e+04, i64 0
   %i.ab = load ptr, ptr %i.z, align 8, !tbaa !1321, !nonnull !47, !align !248
   %i.ac = atomicrmw add ptr %i.ab, i32 1 seq_cst, align 4 ; 0 uses
   br label %_ZN4pbrt3RGBixEi.exit.1.i.i.i
 
 _ZN4pbrt3RGBixEi.exit.1.i.i.i:                    ; preds = %_ZN4pbrt3RGBixEi.exit36.i.i.i, %_ZN4pbrt3RGBixEi.exit.i.i.i
-  %.sroa.048.i.0.i.i = phi <2 x float> [ %.sroa.048.i.0.vec.insert.i.i, %_ZN4pbrt3RGBixEi.exit36.i.i.i ], [ %.fca.0.extract.i.i.i, %_ZN4pbrt3RGBixEi.exit.i.i.i ] ; 2 uses
+  %.sroa.048.0..sroa.048.0..sroa.048.0.64.i.i.i = phi float [ %2, %_ZN4pbrt3RGBixEi.exit.i.i.i ], [ 6.550400e+04, %_ZN4pbrt3RGBixEi.exit36.i.i.i ] ; 2 uses
   %i.ad = fcmp ogt float %i.y, 6.550400e+04
   br i1 %i.ad, label %_ZN4pbrt3RGBixEi.exit36.1.i.i.i, label %_ZN4pbrt3RGBixEi.exit.2.i.i.i
 
 _ZN4pbrt3RGBixEi.exit36.1.i.i.i:                  ; preds = %_ZN4pbrt3RGBixEi.exit.1.i.i.i
-  %.sroa.048.i.4.vec.insert.i.i = insertelement <2 x float> %.sroa.048.i.0.i.i, float 6.550400e+04, i64 1
   %i.ae = load ptr, ptr %i.z, align 8, !tbaa !1321, !nonnull !47, !align !248
   %i.af = atomicrmw add ptr %i.ae, i32 1 seq_cst, align 4 ; 0 uses
   br label %_ZN4pbrt3RGBixEi.exit.2.i.i.i
 
 _ZN4pbrt3RGBixEi.exit.2.i.i.i:                    ; preds = %_ZN4pbrt3RGBixEi.exit36.1.i.i.i, %_ZN4pbrt3RGBixEi.exit.1.i.i.i
-  %.sroa.048.i.1.i.i = phi <2 x float> [ %.sroa.048.i.4.vec.insert.i.i, %_ZN4pbrt3RGBixEi.exit36.1.i.i.i ], [ %.sroa.048.i.0.i.i, %_ZN4pbrt3RGBixEi.exit.1.i.i.i ] ; 2 uses
+  %.sroa.048.4..sroa.048.4..sroa.048.4.66.i.i.i = phi float [ 6.550400e+04, %_ZN4pbrt3RGBixEi.exit36.1.i.i.i ], [ %i.y, %_ZN4pbrt3RGBixEi.exit.1.i.i.i ] ; 2 uses
   %i.ag = fcmp ogt float %.fca.1.extract.i.i.i, 6.550400e+04
   br i1 %i.ag, label %_ZN4pbrt3RGBixEi.exit36.2.i.i.i, label %.loopexit.i.i.i
 
@@ -1958,9 +1956,10 @@ _ZN4pbrt3RGBixEi.exit36.2.i.i.i:                  ; preds = %_ZN4pbrt3RGBixEi.ex
   %i.ai = atomicrmw add ptr %i.ah, i32 1 seq_cst, align 4 ; 0 uses
   br label %.loopexit.i.i.i
 
-.loopexit.i.i.i:                                  ; preds = %_ZN4pbrt3RGBixEi.exit.2.i.i.i, %_ZN4pbrt3RGBixEi.exit36.2.i.i.i, %bb.a
+.loopexit.i.i.i:                                  ; preds = %_ZN4pbrt3RGBixEi.exit36.2.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i, %bb.a
   %.sroa.9.0..sroa.9.0..sroa.9.8..i.i.i = phi float [ %.fca.1.extract.i.i.i, %bb.a ], [ 6.550400e+04, %_ZN4pbrt3RGBixEi.exit36.2.i.i.i ], [ %.fca.1.extract.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ]
-  %3 = phi <2 x float> [ %.fca.0.extract.i.i.i, %bb.a ], [ %.sroa.048.i.1.i.i, %_ZN4pbrt3RGBixEi.exit36.2.i.i.i ], [ %.sroa.048.i.1.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ]
+  %.sroa.048.4..sroa.048.4..sroa.048.4..i.i.i = phi float [ %i.y, %bb.a ], [ %.sroa.048.4..sroa.048.4..sroa.048.4.66.i.i.i, %_ZN4pbrt3RGBixEi.exit36.2.i.i.i ], [ %.sroa.048.4..sroa.048.4..sroa.048.4.66.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ]
+  %.sroa.048.0..sroa.048.0..sroa.048.0..i.i.i = phi float [ %2, %bb.a ], [ %.sroa.048.0..sroa.048.0..sroa.048.0.64.i.i.i, %_ZN4pbrt3RGBixEi.exit36.2.i.i.i ], [ %.sroa.048.0..sroa.048.0..sroa.048.0.64.i.i.i, %_ZN4pbrt3RGBixEi.exit.2.i.i.i ]
   %i.aj = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.ak = load i32, ptr %i.aj, align 8, !tbaa !107
   %i.al = sub nsw i32 %.sroa.024.0.extract.trunc.i.i.i, %i.ak
@@ -1974,9 +1973,11 @@ _ZN4pbrt3RGBixEi.exit36.2.i.i.i:                  ; preds = %_ZN4pbrt3RGBixEi.ex
   %.sroa.040.0.insert.ext41.i.i.i = zext i32 %i.al to i64
   %.sroa.040.0.insert.insert43.i.i.i = or disjoint i64 %.sroa.5.0.insert.shift45.i.i.i, %.sroa.040.0.insert.ext41.i.i.i ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
-  store <2 x float> %3, ptr %i.a, align 8, !tbaa !55
+  store float %.sroa.048.0..sroa.048.0..sroa.048.0..i.i.i, ptr %i.a, align 4, !tbaa !55
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  store float %.sroa.048.4..sroa.048.4..sroa.048.4..i.i.i, ptr %3, align 4, !tbaa !55
   %i.ar = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store float %.sroa.9.0..sroa.9.0..sroa.9.8..i.i.i, ptr %i.ar, align 8, !tbaa !55
+  store float %.sroa.9.0..sroa.9.0..sroa.9.8..i.i.i, ptr %i.ar, align 4, !tbaa !55
   call void @_ZN4pbrt5Image11SetChannelsENS_6Point2IiEEN4pstd4spanIKfEE(ptr noundef nonnull align 8 dereferenceable(152) %i.aq, i64 %.sroa.040.0.insert.insert43.i.i.i, ptr nonnull %i.a, i64 3)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #30
   %i.as = getelementptr inbounds nuw i8, ptr %i.b, i64 96 ; 2 uses
