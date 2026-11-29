@@ -204,8 +204,8 @@ bb.a:
   store i8 0, ptr %i.j, align 1, !tbaa !19
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 4 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 8 uses
-  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 131092 ; 8 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 6 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 131092 ; 6 uses
   %i.o = sext i32 %i.i to i64                     ; 7 uses
   %i.p = sext i32 %i.h to i64                     ; 6 uses
   %i.q = icmp slt i32 %1, -1
@@ -230,38 +230,36 @@ bb.d:                                             ; preds = %bb.c
   %i.w = trunc nsw i64 %i.v to i32
   %i.x = ashr i32 %i.w, 3
   %i.y = sext i32 %i.x to i64
-  %invariant.gep = getelementptr i8, ptr %i.m, i64 %i.y
   %i.z = add nsw i64 %i.p, 32                     ; 2 uses
   %i.aa = trunc nsw i64 %i.z to i32
   %i.ab = ashr exact i32 %i.aa, 3
   %i.ac = sext i32 %i.ab to i64
-  %invariant.gep167 = getelementptr i8, ptr %i.m, i64 %i.ac
-  %invariant.gep169 = getelementptr [2 x i8], ptr %i.n, i64 %i.v
-  %invariant.gep171 = getelementptr [2 x i8], ptr %i.n, i64 %i.z
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.i
   %indvars.iv = phi i64 [ 0, %bb.d ], [ %indvars.iv.next, %bb.i ] ; 2 uses
   %.1129 = phi i32 [ 0, %bb.d ], [ %.3, %bb.i ]   ; 4 uses
   %.0106128 = phi i32 [ 0, %bb.d ], [ %i.bb, %bb.i ]
-  %i.ad = add nuw nsw i64 %indvars.iv, %i.o       ; 4 uses
-  %gep = getelementptr [128 x i8], ptr %invariant.gep, i64 %i.ad
-  %i.ae = load i8, ptr %gep, align 1, !tbaa !11
+  %i.ad = add nuw nsw i64 %indvars.iv, %i.o       ; 2 uses
+  %gep = getelementptr inbounds nuw [128 x i8], ptr %i.m, i64 %i.ad ; 2 uses
+  %3 = getelementptr inbounds i8, ptr %gep, i64 %i.y
+  %i.ae = load i8, ptr %3, align 1, !tbaa !11
   %.not123 = icmp sgt i8 %i.ae, -1
   br i1 %.not123, label %bb.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %gep168 = getelementptr [128 x i8], ptr %invariant.gep167, i64 %i.ad
-  %i.af = load i8, ptr %gep168, align 1, !tbaa !11
+  %4 = getelementptr inbounds i8, ptr %gep, i64 %i.ac
+  %i.af = load i8, ptr %4, align 1, !tbaa !11
   %i.ag = and i8 %i.af, 1
   %.not124 = icmp eq i8 %i.ag, 0
   br i1 %.not124, label %bb.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %gep170 = getelementptr [2048 x i8], ptr %invariant.gep169, i64 %i.ad
-  %i.ah = load i16, ptr %gep170, align 2, !tbaa !10
-  %gep172 = getelementptr [2048 x i8], ptr %invariant.gep171, i64 %i.ad
-  %i.ai = load i16, ptr %gep172, align 2, !tbaa !10
+  %gep170 = getelementptr inbounds nuw [2048 x i8], ptr %i.n, i64 %i.ad ; 2 uses
+  %5 = getelementptr inbounds [2 x i8], ptr %gep170, i64 %i.v
+  %i.ah = load i16, ptr %5, align 2, !tbaa !10
+  %6 = getelementptr inbounds [2 x i8], ptr %gep170, i64 %i.z
+  %i.ai = load i16, ptr %6, align 2, !tbaa !10
   %i.aj = zext i16 %i.ah to i64                   ; 2 uses
   %i.ak = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.aj
   %i.al = zext i16 %i.ai to i32                   ; 2 uses
@@ -315,38 +313,36 @@ bb.l:                                             ; preds = %bb.k
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(512) %i.a, i8 0, i64 512, i1 false)
   %i.bg = lshr exact i32 %i.h, 3
   %i.bh = zext nneg i32 %i.bg to i64
-  %invariant.gep173 = getelementptr i8, ptr %i.m, i64 %i.bh
   %i.bi = add nsw i64 %i.p, -1                    ; 2 uses
   %i.bj = trunc nsw i64 %i.bi to i32
   %i.bk = ashr i32 %i.bj, 3
   %i.bl = sext i32 %i.bk to i64
-  %invariant.gep175 = getelementptr i8, ptr %i.m, i64 %i.bl
-  %invariant.gep177 = getelementptr [2 x i8], ptr %i.n, i64 %i.p
-  %invariant.gep179 = getelementptr [2 x i8], ptr %i.n, i64 %i.bi
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.q, %bb.l
   %indvars.iv.1 = phi i64 [ 0, %bb.l ], [ %indvars.iv.next.1, %bb.q ] ; 2 uses
   %.1129.1 = phi i32 [ %.4, %bb.l ], [ %.3.1, %bb.q ] ; 4 uses
   %.0106128.1 = phi i32 [ 0, %bb.l ], [ %i.ck, %bb.q ]
-  %i.bm = add nuw nsw i64 %indvars.iv.1, %i.o     ; 4 uses
-  %gep174 = getelementptr [128 x i8], ptr %invariant.gep173, i64 %i.bm
-  %i.bn = load i8, ptr %gep174, align 1, !tbaa !11
+  %i.bm = add nuw nsw i64 %indvars.iv.1, %i.o     ; 2 uses
+  %gep174 = getelementptr inbounds nuw [128 x i8], ptr %i.m, i64 %i.bm ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %gep174, i64 %i.bh
+  %i.bn = load i8, ptr %7, align 1, !tbaa !11
   %i.bo = and i8 %i.bn, 1
   %.not123.1 = icmp eq i8 %i.bo, 0
   br i1 %.not123.1, label %bb.q, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %gep176 = getelementptr [128 x i8], ptr %invariant.gep175, i64 %i.bm
-  %i.bp = load i8, ptr %gep176, align 1, !tbaa !11
+  %8 = getelementptr inbounds i8, ptr %gep174, i64 %i.bl
+  %i.bp = load i8, ptr %8, align 1, !tbaa !11
   %.not124.1 = icmp sgt i8 %i.bp, -1
   br i1 %.not124.1, label %bb.q, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %gep178 = getelementptr [2048 x i8], ptr %invariant.gep177, i64 %i.bm
-  %i.bq = load i16, ptr %gep178, align 2, !tbaa !10
-  %gep180 = getelementptr [2048 x i8], ptr %invariant.gep179, i64 %i.bm
-  %i.br = load i16, ptr %gep180, align 2, !tbaa !10
+  %gep178 = getelementptr inbounds nuw [2048 x i8], ptr %i.n, i64 %i.bm ; 2 uses
+  %9 = getelementptr inbounds nuw [2 x i8], ptr %gep178, i64 %i.p
+  %i.bq = load i16, ptr %9, align 2, !tbaa !10
+  %10 = getelementptr inbounds [2 x i8], ptr %gep178, i64 %i.bi
+  %i.br = load i16, ptr %10, align 2, !tbaa !10
   %i.bs = zext i16 %i.bq to i64                   ; 2 uses
   %i.bt = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.bs
   %i.bu = zext i16 %i.br to i32                   ; 2 uses
@@ -410,10 +406,10 @@ bb.t:                                             ; preds = %bb.x, %bb.s
   %indvars.iv135.2 = phi i64 [ 0, %bb.s ], [ %indvars.iv.next136.2, %bb.x ] ; 3 uses
   %.1129.2 = phi i32 [ %.4.1159, %bb.s ], [ %.3.2, %bb.x ] ; 4 uses
   %.0106128.2 = phi i32 [ 0, %bb.s ], [ %i.eh, %bb.x ]
-  %i.cu = add nuw nsw i64 %indvars.iv135.2, %i.p  ; 4 uses
-  %i.cv = trunc nsw i64 %i.cu to i32
+  %i.cu = add nuw nsw i64 %indvars.iv135.2, %i.p  ; 3 uses
+  %i.cv = trunc nsw i64 %i.cu to i32              ; 2 uses
   %i.cw = ashr i32 %i.cv, 3
-  %i.cx = sext i32 %i.cw to i64
+  %i.cx = sext i32 %i.cw to i64                   ; 2 uses
   %i.cy = getelementptr inbounds i8, ptr %i.cp, i64 %i.cx
   %i.cz = load i8, ptr %i.cy, align 1, !tbaa !11
   %i.da = zext i8 %i.cz to i32
@@ -425,13 +421,10 @@ bb.t:                                             ; preds = %bb.x, %bb.s
   br i1 %.not123.2, label %bb.x, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %3 = trunc nsw i64 %i.cu to i32                 ; 2 uses
-  %4 = ashr i32 %3, 3
-  %5 = sext i32 %4 to i64
-  %i.df = getelementptr inbounds i8, ptr %i.cr, i64 %5
+  %i.df = getelementptr inbounds i8, ptr %i.cr, i64 %i.cx
   %i.dg = load i8, ptr %i.df, align 1, !tbaa !11
   %i.dh = zext i8 %i.dg to i32
-  %i.di = and i32 %3, 7
+  %i.di = and i32 %i.cv, 7
   %i.dj = shl nuw nsw i32 1, %i.di
   %i.dk = and i32 %i.dj, %i.dh
   %.not124.2 = icmp eq i32 %i.dk, 0
@@ -468,18 +461,14 @@ bb.w:                                             ; preds = %bb.v
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.v, %bb.u, %bb.t
-  %.3.2 = phi i32 [ %.1129.2, %bb.t ], [ %.1129.2, %bb.u ], [ %i.eg, %bb.w ], [ %.1129.2, %bb.v ] ; 3 uses
+  %.3.2 = phi i32 [ %.1129.2, %bb.t ], [ %.1129.2, %bb.u ], [ %i.eg, %bb.w ], [ %.1129.2, %bb.v ] ; 2 uses
   %indvars.iv.next136.2 = add nuw nsw i64 %indvars.iv135.2, 1
   %i.eh = add nuw nsw i32 %.0106128.2, 1          ; 2 uses
   %exitcond.2.not = icmp eq i32 %i.eh, 32
-  br i1 %exitcond.2.not, label %.loopexit.2, label %bb.t, !llvm.loop !39
+  br i1 %exitcond.2.not, label %.loopexit.2.thread, label %bb.t, !llvm.loop !39
 
-.loopexit.2:                                      ; preds = %bb.x
-  %6 = icmp slt i32 %1, 0
-  br i1 %6, label %.loopexit.3, label %.loopexit.2.thread
-
-.loopexit.2.thread:                               ; preds = %.loopexit.1.thread, %bb.r, %.loopexit.2
-  %.4.2163 = phi i32 [ %.3.2, %.loopexit.2 ], [ %.4.1159, %bb.r ], [ %.4.1159, %.loopexit.1.thread ] ; 3 uses
+.loopexit.2.thread:                               ; preds = %bb.x, %.loopexit.1.thread, %bb.r
+  %.4.2163 = phi i32 [ %.4.1159, %bb.r ], [ %.4.1159, %.loopexit.1.thread ], [ %.3.2, %bb.x ] ; 3 uses
   %i.ei = load i32, ptr %i.k, align 4, !tbaa !21
   %.not.3 = icmp sge i32 %1, %i.ei
   %i.ej = icmp slt i32 %2, -1
@@ -506,10 +495,10 @@ bb.aa:                                            ; preds = %bb.ae, %bb.z
   %indvars.iv135.3 = phi i64 [ 0, %bb.z ], [ %indvars.iv.next136.3, %bb.ae ] ; 3 uses
   %.1129.3 = phi i32 [ %.4.2163, %bb.z ], [ %.3.3, %bb.ae ] ; 4 uses
   %.0106128.3 = phi i32 [ 0, %bb.z ], [ %i.gf, %bb.ae ]
-  %i.es = add nuw nsw i64 %indvars.iv135.3, %i.p  ; 4 uses
-  %i.et = trunc nsw i64 %i.es to i32
+  %i.es = add nuw nsw i64 %indvars.iv135.3, %i.p  ; 3 uses
+  %i.et = trunc nsw i64 %i.es to i32              ; 2 uses
   %i.eu = ashr i32 %i.et, 3
-  %i.ev = sext i32 %i.eu to i64
+  %i.ev = sext i32 %i.eu to i64                   ; 2 uses
   %i.ew = getelementptr inbounds i8, ptr %i.en, i64 %i.ev
   %i.ex = load i8, ptr %i.ew, align 1, !tbaa !11
   %i.ey = zext i8 %i.ex to i32
@@ -521,13 +510,10 @@ bb.aa:                                            ; preds = %bb.ae, %bb.z
   br i1 %.not123.3, label %bb.ae, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %7 = trunc nsw i64 %i.es to i32                 ; 2 uses
-  %8 = ashr i32 %7, 3
-  %9 = sext i32 %8 to i64
-  %i.fd = getelementptr inbounds i8, ptr %i.ep, i64 %9
+  %i.fd = getelementptr inbounds i8, ptr %i.ep, i64 %i.ev
   %i.fe = load i8, ptr %i.fd, align 1, !tbaa !11
   %i.ff = zext i8 %i.fe to i32
-  %i.fg = and i32 %7, 7
+  %i.fg = and i32 %i.et, 7
   %i.fh = shl nuw nsw i32 1, %i.fg
   %i.fi = and i32 %i.fh, %i.ff
   %.not124.3 = icmp eq i32 %i.fi, 0
@@ -570,8 +556,8 @@ bb.ae:                                            ; preds = %bb.ad, %bb.ac, %bb.
   %exitcond.3.not = icmp eq i32 %i.gf, 32
   br i1 %exitcond.3.not, label %.loopexit.3, label %bb.aa, !llvm.loop !39
 
-.loopexit.3:                                      ; preds = %bb.ae, %bb.a, %.loopexit.1, %bb.y, %.loopexit.2.thread, %.loopexit.2
-  %.4.3 = phi i32 [ %.3.2, %.loopexit.2 ], [ %.4.2163, %.loopexit.2.thread ], [ %.4.1, %.loopexit.1 ], [ %.4.2163, %bb.y ], [ 0, %bb.a ], [ %.3.3, %bb.ae ] ; 3 uses
+.loopexit.3:                                      ; preds = %bb.ae, %.loopexit.1, %bb.a, %bb.y, %.loopexit.2.thread
+  %.4.3 = phi i32 [ %.4.1, %.loopexit.1 ], [ %.4.2163, %.loopexit.2.thread ], [ 0, %bb.a ], [ %.4.2163, %bb.y ], [ %.3.3, %bb.ae ] ; 3 uses
   %i.gg = getelementptr inbounds nuw i8, ptr %i.g, i64 2
   %i.gh = load i8, ptr %i.gg, align 2, !tbaa !13  ; 5 uses
   %i.gi = zext i8 %i.gh to i32                    ; 3 uses

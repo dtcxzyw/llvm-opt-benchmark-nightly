@@ -205,12 +205,12 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %psh_g
   %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 2376
   %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 1600
   %i.cm = getelementptr inbounds nuw i8, ptr %0, i64 3152
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 832 ; 2 uses
   %i.cn = load i32, ptr %i.bs, align 8, !tbaa !80 ; 3 uses
   %.not8790.i = icmp eq i32 %i.cn, 0              ; 2 uses
   br i1 %.not8790.i, label %._crit_edge.i, label %.lr.ph.preheader.i37
 
 .lr.ph.preheader.i37:                             ; preds = %bb.j
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 832
   %invariant.op.i = add i64 %4, 32
   br label %.lr.ph.i38
 
@@ -266,12 +266,12 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %psh_g
   br i1 %.not87.i, label %._crit_edge.i, label %.lr.ph.i38, !llvm.loop !170
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i38, %bb.j
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 1608 ; 2 uses
   %i.ec = load i32, ptr %i.cl, align 8, !tbaa !80 ; 3 uses
   %.not8790.1.i = icmp eq i32 %i.ec, 0            ; 2 uses
   br i1 %.not8790.1.i, label %._crit_edge.1.i, label %.lr.ph.preheader.1.i
 
 .lr.ph.preheader.1.i:                             ; preds = %._crit_edge.i
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 1608
   %invariant.op122.i = add i64 %4, 32
   br label %.lr.ph.1.i
 
@@ -327,12 +327,12 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %psh_g
   br i1 %.not87.1.i, label %._crit_edge.1.i, label %.lr.ph.1.i, !llvm.loop !170
 
 ._crit_edge.1.i:                                  ; preds = %.lr.ph.1.i, %._crit_edge.i
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 2384 ; 2 uses
   %i.fr = load i32, ptr %i.ck, align 8, !tbaa !80 ; 3 uses
   %.not8790.2.i = icmp eq i32 %i.fr, 0            ; 2 uses
   br i1 %.not8790.2.i, label %._crit_edge.2.i, label %.lr.ph.preheader.2.i
 
 .lr.ph.preheader.2.i:                             ; preds = %._crit_edge.1.i
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 2384
   %invariant.op124.i = add i64 %4, 32
   br label %.lr.ph.2.i
 
@@ -388,12 +388,12 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %psh_g
   br i1 %.not87.2.i, label %._crit_edge.2.i, label %.lr.ph.2.i, !llvm.loop !170
 
 ._crit_edge.2.i:                                  ; preds = %.lr.ph.2.i, %._crit_edge.1.i
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 3160 ; 2 uses
   %i.hg = load i32, ptr %i.cm, align 8, !tbaa !80 ; 3 uses
   %.not8790.3.i = icmp eq i32 %i.hg, 0            ; 2 uses
-  br i1 %.not8790.3.i, label %._crit_edge.3.i, label %.lr.ph.preheader.3.i
+  br i1 %.not8790.3.i, label %.lr.ph103.i, label %.lr.ph.preheader.3.i
 
 .lr.ph.preheader.3.i:                             ; preds = %._crit_edge.2.i
-  %8 = getelementptr inbounds nuw i8, ptr %0, i64 3160
   %invariant.op126.i = add i64 %4, 32
   br label %.lr.ph.3.i
 
@@ -446,28 +446,21 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %psh_g
   %i.it = add i32 %.08191.3.i, -1                 ; 2 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %.07792.3.i, i64 48
   %.not87.3.i = icmp eq i32 %i.it, 0
-  br i1 %.not87.3.i, label %._crit_edge.3.i, label %.lr.ph.3.i, !llvm.loop !170
+  br i1 %.not87.3.i, label %.lr.ph103.i, label %.lr.ph.3.i, !llvm.loop !170
 
-._crit_edge.3.i:                                  ; preds = %.lr.ph.3.i, %._crit_edge.2.i
-  br i1 %.not8790.i, label %._crit_edge104.i, label %.lr.ph103.i
+.lr.ph103.i:                                      ; preds = %.lr.ph.3.i, %._crit_edge.2.i
+  %brmerge.i = or i1 %.not8790.i, %.not8790.2.i
+  br i1 %brmerge.i, label %.lr.ph103.1.i, label %.lr.ph98.i
 
-.lr.ph103.i:                                      ; preds = %._crit_edge.3.i
-  %9 = getelementptr inbounds nuw i8, ptr %0, i64 2384
-  br i1 %.not8790.2.i, label %._crit_edge104.i, label %.lr.ph98.preheader.i
-
-.lr.ph98.preheader.i:                             ; preds = %.lr.ph103.i
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 832
-  br label %.lr.ph98.i
-
-.lr.ph98.i:                                       ; preds = %..loopexit_crit_edge.i, %.lr.ph98.preheader.i
-  %.074101.i = phi i32 [ %i.jm, %..loopexit_crit_edge.i ], [ %i.cn, %.lr.ph98.preheader.i ]
-  %.076100.i = phi ptr [ %i.jn, %..loopexit_crit_edge.i ], [ %10, %.lr.ph98.preheader.i ] ; 4 uses
+.lr.ph98.i:                                       ; preds = %.lr.ph103.i, %..loopexit_crit_edge.i
+  %.074101.i = phi i32 [ %i.jm, %..loopexit_crit_edge.i ], [ %i.cn, %.lr.ph103.i ]
+  %.076100.i = phi ptr [ %i.jn, %..loopexit_crit_edge.i ], [ %5, %.lr.ph103.i ] ; 4 uses
   %i.iv = load i32, ptr %.076100.i, align 8, !tbaa !47
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.m, %.lr.ph98.i
   %.07396.i = phi i32 [ %i.fr, %.lr.ph98.i ], [ %i.jk, %bb.m ]
-  %.07595.i = phi ptr [ %9, %.lr.ph98.i ], [ %i.jl, %bb.m ] ; 4 uses
+  %.07595.i = phi ptr [ %7, %.lr.ph98.i ], [ %i.jl, %bb.m ] ; 4 uses
   %i.iw = load i32, ptr %.07595.i, align 8, !tbaa !47
   %i.ix = sub nsw i32 %i.iv, %i.iw
   %i.iy = tail call i32 @llvm.abs.i32(i32 %i.ix, i1 false)
@@ -500,28 +493,21 @@ bb.m:                                             ; preds = %bb.k
   %i.jm = add i32 %.074101.i, -1                  ; 2 uses
   %i.jn = getelementptr inbounds nuw i8, ptr %.076100.i, i64 48
   %.not.i39 = icmp eq i32 %i.jm, 0
-  br i1 %.not.i39, label %._crit_edge104.i, label %.lr.ph98.i, !llvm.loop !172
+  br i1 %.not.i39, label %.lr.ph103.1.i, label %.lr.ph98.i, !llvm.loop !172
 
-._crit_edge104.i:                                 ; preds = %..loopexit_crit_edge.i, %.lr.ph103.i, %._crit_edge.3.i
-  br i1 %.not8790.1.i, label %psh_blues_scale_zones.exit, label %.lr.ph103.1.i
+.lr.ph103.1.i:                                    ; preds = %..loopexit_crit_edge.i, %.lr.ph103.i
+  %brmerge128.i = or i1 %.not8790.1.i, %.not8790.3.i
+  br i1 %brmerge128.i, label %psh_blues_scale_zones.exit, label %.lr.ph98.1.i
 
-.lr.ph103.1.i:                                    ; preds = %._crit_edge104.i
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 3160
-  br i1 %.not8790.3.i, label %psh_blues_scale_zones.exit, label %.lr.ph98.preheader.1.i
-
-.lr.ph98.preheader.1.i:                           ; preds = %.lr.ph103.1.i
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 1608
-  br label %.lr.ph98.1.i
-
-.lr.ph98.1.i:                                     ; preds = %..loopexit_crit_edge.1.i, %.lr.ph98.preheader.1.i
-  %.074101.1.i = phi i32 [ %i.kf, %..loopexit_crit_edge.1.i ], [ %i.ec, %.lr.ph98.preheader.1.i ]
-  %.076100.1.i = phi ptr [ %i.kg, %..loopexit_crit_edge.1.i ], [ %12, %.lr.ph98.preheader.1.i ] ; 4 uses
+.lr.ph98.1.i:                                     ; preds = %.lr.ph103.1.i, %..loopexit_crit_edge.1.i
+  %.074101.1.i = phi i32 [ %i.kf, %..loopexit_crit_edge.1.i ], [ %i.ec, %.lr.ph103.1.i ]
+  %.076100.1.i = phi ptr [ %i.kg, %..loopexit_crit_edge.1.i ], [ %6, %.lr.ph103.1.i ] ; 4 uses
   %i.jo = load i32, ptr %.076100.1.i, align 8, !tbaa !47
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.o, %.lr.ph98.1.i
   %.07396.1.i = phi i32 [ %i.hg, %.lr.ph98.1.i ], [ %i.jx, %bb.o ]
-  %.07595.1.i = phi ptr [ %11, %.lr.ph98.1.i ], [ %i.jy, %bb.o ] ; 4 uses
+  %.07595.1.i = phi ptr [ %8, %.lr.ph98.1.i ], [ %i.jy, %bb.o ] ; 4 uses
   %i.jp = load i32, ptr %.07595.1.i, align 8, !tbaa !47
   %i.jq = sub nsw i32 %i.jo, %i.jp
   %i.jr = tail call i32 @llvm.abs.i32(i32 %i.jq, i1 false)
@@ -556,7 +542,7 @@ bb.p:                                             ; preds = %bb.n
   %.not.1.i = icmp eq i32 %i.kf, 0
   br i1 %.not.1.i, label %psh_blues_scale_zones.exit, label %.lr.ph98.1.i, !llvm.loop !172
 
-psh_blues_scale_zones.exit:                       ; preds = %..loopexit_crit_edge.1.i, %.lr.ph103.1.i, %._crit_edge104.i, %bb.e
+psh_blues_scale_zones.exit:                       ; preds = %..loopexit_crit_edge.1.i, %.lr.ph103.1.i, %bb.e
   ret void
 }
 

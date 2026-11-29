@@ -206,7 +206,7 @@ bb.bb:                                            ; preds = %bb.ba, %bb.r
 "_ZN4core3ptr106drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..locales..Locale$GT$$GT$$GT$17hb653ae272111b8edE.exit.i.i.i.i.i.i.i.i.i.i.i.i.outer": ; preds = %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i", %bb.bb
   %.sroa.11180.0.copyload608.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %.sroa.11180.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i" ], [ undef, %bb.bb ] ; 20 uses
   %.sroa.7.0.copyload589.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi ptr [ %.sroa.7.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i" ], [ undef, %bb.bb ] ; 20 uses
-  %.ph = phi i64 [ %i.ik, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i" ], [ -9223372036854775808, %bb.bb ] ; 32 uses
+  %.ph = phi i64 [ %i.ik, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i" ], [ -9223372036854775808, %bb.bb ] ; 38 uses
   %.sroa.19.0.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %.sroa.19.0.i.i.i.i.i.i.i.i.i.i.i.i.ph911, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i" ], [ undef, %bb.bb ]
   %.sroa.13.0.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi ptr [ %.sroa.13.0.i.i.i.i.i.i.i.i.i.i.i.i.ph912, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i" ], [ undef, %bb.bb ]
   %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.ph913, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i" ], [ -9223372036854775808, %bb.bb ]
@@ -359,10 +359,10 @@ bb.bm:                                            ; preds = %.noexc137.i.i.i.i.i
   br label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i
 
 .loopexit.i.i.i.i.i.i.i.i.i.i.i.i:                ; preds = %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit.split-lp, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.split-lp
-  %.lcssa.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.split-lp ], [ %.ph, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit.split-lp ], [ %.ph, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit ] ; 2 uses
+  %.lcssa.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.split-lp ], [ %.ph, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit.split-lp ], [ %.ph, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit ]
   %.sroa.0.0.lcssa.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.ph913, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.split-lp ], [ %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.ph913, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit ], [ -9223372036854775808, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit.split-lp ]
   %lpad.phi = phi { ptr, i32 } [ %lpad.loopexit.split-lp909, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.split-lp ], [ %lpad.loopexit914, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit ], [ %lpad.loopexit.split-lp915, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.loopexit.loopexit.split-lp ]
-  store i64 %.lcssa.i.i.i.i.i.i.i.i.i.i.i, ptr %i.n, align 8, !noalias !215023
+  store i64 %.ph, ptr %i.n, align 8, !noalias !215023
   store ptr %.sroa.7.0.copyload589.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.622.0..sroa_idx23.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   store i64 %.sroa.11180.0.copyload608.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.7.0..sroa_idx25.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   br label %bb.bn
@@ -375,7 +375,7 @@ bb.bm:                                            ; preds = %.noexc137.i.i.i.i.i
   br label %bb.bn
 
 bb.bn:                                            ; preds = %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i
-  %i.hl = phi i64 [ %.lcssa.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.hk, %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i ]
+  %i.hl = phi i64 [ %.lcssa.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.hk, %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
   %.sroa.0.0381.i.i.i.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.lcssa.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0382.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
   %lpad.phi.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %lpad.phi, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
   switch i64 %.sroa.0.0381.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.cp [
@@ -505,7 +505,7 @@ bb.bx:                                            ; preds = %bb.bw, %bb.bw, %bb.
   br i1 %exitcond.not.i.i.i.i144.i.i.i.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i142.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.bw
 
 .loopexit.i.i.i142.i.i.i.i.i.i.i.i.i.i.i.i:       ; preds = %bb.bv, %bb.bx
-  store i64 -9223372036854775808, ptr %i.n, align 8, !noalias !215023
+  store i64 %.ph, ptr %i.n, align 8, !noalias !215023
   store ptr %.sroa.7.0.copyload589.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.622.0..sroa_idx23.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   store i64 %.sroa.11180.0.copyload608.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.7.0..sroa_idx25.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !215056
@@ -518,7 +518,7 @@ bb.bx:                                            ; preds = %bb.bw, %bb.bw, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.by:                                            ; preds = %bb.bw
-  store i64 -9223372036854775808, ptr %i.n, align 8, !noalias !215023
+  store i64 %.ph, ptr %i.n, align 8, !noalias !215023
   store ptr %.sroa.7.0.copyload589.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.622.0..sroa_idx23.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   store i64 %.sroa.11180.0.copyload608.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.7.0..sroa_idx25.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !215056
@@ -543,7 +543,7 @@ bb.bz:                                            ; preds = %bb.bw
   br i1 %i.il, label %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread209.i.i.i.i.i.i.i.i.i.i.i.i, label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$milli..attribute_patterns..AttributePatterns$GT$$GT$17hedd4ef39dab79d43E.exit.i.i.i.i.i.i.i.i.i.i.i.i"
 
 _ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread209.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %.noexc147.i.i.i.i.i.i.i.i.i.i.i.i
-  store i64 -9223372036854775808, ptr %i.n, align 8, !noalias !215023
+  store i64 %.ph, ptr %i.n, align 8, !noalias !215023
   store ptr %.sroa.7.0.copyload589.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.622.0..sroa_idx23.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   store i64 %.sroa.11180.0.copyload608.i.i.i.i.i.i.i.i.i.i.i.i.ph, ptr %.sroa.7.0..sroa_idx25.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215023
   %i.im = load ptr, ptr %.sroa.7.0..sroa_idx179.i.i.i.i.i.i.i.i.i.i.i.i, align 8, !noalias !215058, !nonnull !175, !align !179, !noundef !175
@@ -709,20 +709,20 @@ bb.cl:                                            ; preds = %.lr.ph.i.i.i.i158.i
   br i1 %i.jk, label %"_ZN211_$LT$meilisearch_types..locales.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$meilisearch_types..locales..LocalizedAttributesRuleView$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h60cc1f751eb934a8E.exit.i.i.i.i.i.i.i.i.i.i.i", label %"_ZN211_$LT$meilisearch_types..locales.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$meilisearch_types..locales..LocalizedAttributesRuleView$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h60cc1f751eb934a8E.exit.sink.split.i.i.i.i.i.i.i.i.i.i.i"
 
 _ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.ch, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread209.i.i.i.i.i.i.i.i.i.i.i.i, %.noexc146.i.i.i.i.i.i.i.i.i.i.i.i, %.noexc145.i.i.i.i.i.i.i.i.i.i.i.i, %bb.bu, %.noexc139.i.i.i.i.i.i.i.i.i.i.i.i, %.noexc138.i.i.i.i.i.i.i.i.i.i.i.i, %bb.bm, %bb.bc
-  %2 = phi i64 [ %.ph, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %.noexc145.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %bb.bu ], [ %.ph, %bb.bc ], [ %.ph, %bb.bm ], [ -9223372036854775808, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread209.i.i.i.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %.noexc146.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %.noexc139.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %.noexc138.i.i.i.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %bb.ch ] ; 2 uses
   %.sroa.14.1.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.hx, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ih, %.noexc145.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.hy, %bb.bu ], [ %i.fl, %bb.bc ], [ %i.fw, %bb.bm ], [ %i.im, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread209.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.ii, %.noexc146.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.hv, %.noexc139.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.hu, %.noexc138.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.jb, %bb.ch ] ; 2 uses
+  %2 = phi i64 [ %.ph, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %.noexc145.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %bb.bu ], [ %.ph, %bb.bc ], [ %.ph, %bb.bm ], [ -9223372036854775808, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread209.i.i.i.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %.noexc146.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %.noexc139.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %.noexc138.i.i.i.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %bb.ch ] ; 2 uses
   %.not124.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.ph913, -9223372036854775808
   br i1 %.not124.i.i.i.i.i.i.i.i.i.i.i.i, label %"_ZN4core3ptr78drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..locales..Locale$GT$$GT$17h41b5176cda66717eE.exit.i.i.i.i.i.i.i.i.i.i.i.i", label %.thread216.i.i.i.i.i.i.i.i.i.i.i.i
 
 "_ZN4core3ptr78drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..locales..Locale$GT$$GT$17h41b5176cda66717eE.exit.i.i.i.i.i.i.i.i.i.i.i.i": ; preds = %bb.cm, %.thread216.i.i.i.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i, %.thread459.i.i.i.i.i.i.i.i.i.i.i.i
-  %3 = phi i64 [ %2, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %4, %.thread216.i.i.i.i.i.i.i.i.i.i.i.i ], [ %4, %bb.cm ], [ %.ph, %.thread459.i.i.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %.sroa.14.2.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.14.1.i.i.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.14.3.i.i.i.i.i.i.i.i.i.i.i, %.thread216.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.sroa.14.3.i.i.i.i.i.i.i.i.i.i.i, %bb.cm ], [ %i.ja, %.thread459.i.i.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
+  %3 = phi i64 [ %2, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %4, %.thread216.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %bb.cm ], [ %.ph, %.thread459.i.i.i.i.i.i.i.i.i.i.i.i ] ; 3 uses
   %.not632.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %3, -9223372036854775808
   br i1 %.not632.i.i.i.i.i.i.i.i.i.i.i, label %"_ZN211_$LT$meilisearch_types..locales.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$meilisearch_types..locales..LocalizedAttributesRuleView$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h60cc1f751eb934a8E.exit.i.i.i.i.i.i.i.i.i.i.i", label %bb.cn
 
 .thread216.i.i.i.i.i.i.i.i.i.i.i.i:               ; preds = %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i, %bb.ca
-  %4 = phi i64 [ %2, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %bb.ca ] ; 2 uses
   %.sroa.14.3.i.i.i.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.14.1.i.i.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.in, %bb.ca ] ; 2 uses
+  %4 = phi i64 [ %2, %_ZN10serde_core2de9MapAccess10next_value17h68fb40f1eff0b60cE.exit.thread.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.ph, %bb.ca ]
   %i.jl = icmp eq i64 %.sroa.0.0.i.i.i.i.i.i.i.i.i.i.i.i.ph913, 0
   br i1 %i.jl, label %"_ZN4core3ptr78drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..locales..Locale$GT$$GT$17h41b5176cda66717eE.exit.i.i.i.i.i.i.i.i.i.i.i.i", label %bb.cm
 
@@ -732,7 +732,8 @@ bb.cm:                                            ; preds = %.thread216.i.i.i.i.
   br label %"_ZN4core3ptr78drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..locales..Locale$GT$$GT$17h41b5176cda66717eE.exit.i.i.i.i.i.i.i.i.i.i.i.i"
 
 .thread.i.i.i.i.i.i.i.i.i.i.i.i:                  ; preds = %bb.cp, %bb.bn, %bb.bn
-  %.not.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %i.hl, -9223372036854775808
+  %5 = phi i64 [ %i.hl, %bb.bn ], [ %i.hl, %bb.bn ], [ %.ph, %bb.cp ]
+  %.not.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i64 %5, -9223372036854775808
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i, label %.body.i.i.i.i.i.i, label %.thread.thread.sink.split.i.i.i.i.i.i.i.i.i.i.i.i
 
 bb.cn:                                            ; preds = %"_ZN4core3ptr78drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..locales..Locale$GT$$GT$17h41b5176cda66717eE.exit.i.i.i.i.i.i.i.i.i.i.i.i"
@@ -1135,7 +1136,7 @@ bb.a:
   %i.ab = alloca [24 x i8], align 8               ; 8 uses
   %i.ac = alloca [24 x i8], align 8               ; 7 uses
   %i.ad = alloca [24 x i8], align 8               ; 7 uses
-  %.sroa.031.i49.i.i.i.i.i.i.i.i = alloca [7 x i8], align 8 ; 6 uses
+  %.sroa.031.i49.i.i.i.i.i.i.i.i = alloca [7 x i8], align 8 ; 5 uses
   %i.ae = alloca [16 x i8], align 8               ; 6 uses
   %i.af = alloca [16 x i8], align 8               ; 7 uses
   %i.ag = alloca [16 x i8], align 8               ; 7 uses
@@ -1538,16 +1539,17 @@ bb.cm:                                            ; preds = %bb.cl, %bb.p
 "_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i": ; preds = %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge", %bb.cm
   %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.7124.0..sroa_idx125.promoted.i.i.i.i.i.i.i.i.i, %bb.cm ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 40 uses
   %i.jb = phi ptr [ %.sroa.6121.0..sroa_idx122.promoted.i.i.i.i.i.i.i.i.i, %bb.cm ], [ %.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 40 uses
-  %.pr5343850.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr5343850.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 69 uses
+  %.pr5343898.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr5343898.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 63 uses
+  %.pr5343850.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr5343850.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 10 uses
   %.sroa.19431.0.i.i.i.i.i.i.i.i.i = phi i64 [ undef, %bb.cm ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 9 uses
   %.sroa.14430.0.i.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.cm ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 17 uses
-  %.sroa.0426.0.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 64 uses
+  %.sroa.0426.0.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 65 uses
   %.sroa.19425.0.i.i.i.i.i.i.i.i.i = phi i64 [ undef, %bb.cm ], [ %.sroa.19425.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 9 uses
   %.sroa.14424.0.i.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.cm ], [ %.sroa.14424.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 13 uses
-  %.sroa.0417.0.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775807, %bb.cm ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 61 uses
+  %.sroa.0417.0.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775807, %bb.cm ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 62 uses
   %.sroa.19.0.i.i.i.i.i.i.i.i.i = phi i64 [ undef, %bb.cm ], [ %.sroa.19.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 9 uses
   %.sroa.14.0.i.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.cm ], [ %.sroa.14.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 13 uses
-  %.sroa.0.0495.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775807, %bb.cm ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 62 uses
+  %.sroa.0.0495.i.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775807, %bb.cm ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 63 uses
   %.sroa.7.sroa.6.0.i.i.i.i.i.i.i.i.i = phi i8 [ undef, %bb.cm ], [ %.sroa.7.sroa.6.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 9 uses
   %.sroa.7.sroa.5.0.i.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.cm ], [ %.sroa.7.sroa.5.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 9 uses
   %.sroa.836.0.i.i.i.i.i.i.i.i.i = phi i64 [ undef, %bb.cm ], [ %.sroa.836.0.i.i.i.i.i.i.i.i.i.be, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge" ] ; 9 uses
@@ -1569,7 +1571,7 @@ bb.cm:                                            ; preds = %bb.cl, %bb.p
   br i1 %i.jd, label %bb.cn, label %bb.co
 
 bb.cn:                                            ; preds = %.noexc.i52.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %i.je = load ptr, ptr %i.ct, align 8, !noalias !223509, !nonnull !175, !align !179, !noundef !175
@@ -1711,7 +1713,7 @@ bb.cy:                                            ; preds = %bb.cx
   br i1 %i.mi, label %bb.di, label %bb.dj
 
 bb.cz:                                            ; preds = %.noexc306.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !noalias !223519
@@ -1732,13 +1734,12 @@ bb.cz:                                            ; preds = %.noexc306.i.i.i.i.i
   br i1 %or.cond9.i.i.i.i.i.i.i.i.i, label %bb.gm, label %bb.gi
 
 .loopexit.loopexit.i.i.i.i.i.i.i.i.i:             ; preds = %bb.ff, %bb.ez, %bb.et, %bb.eo, %bb.ej, %bb.ed, %bb.dy, %bb.ds, %bb.dn, %bb.cp, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i"
-  %.pr5343850.i.lcssa.i.i.i.i.i.i.i.i = phi i64 [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.ff ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.ez ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.et ], [ -9223372036854775808, %bb.eo ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.ej ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.ed ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.dy ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.ds ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.dn ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.cp ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i" ]
   %.sroa.0426.0.lcssa.ph.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.ff ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.ez ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.et ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.eo ], [ -9223372036854775808, %bb.ej ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.ed ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.dy ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.ds ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.dn ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.cp ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i" ]
   %.sroa.0417.0.lcssa.ph.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.ff ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.ez ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.et ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.eo ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.ej ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.ed ], [ -9223372036854775807, %bb.dy ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.ds ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.dn ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.cp ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i" ]
   %.sroa.0.0495.lcssa.ph.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.ff ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.ez ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.et ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.eo ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.ej ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.ed ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.dy ], [ -9223372036854775807, %bb.ds ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.dn ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.cp ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i" ]
   %lpad.loopexit2713.i.i.i.i.i.i.i.i.i = landingpad { ptr, i32 }
           cleanup
-  store i64 %.pr5343850.i.lcssa.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   br label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit393.i.i.i.i.i.i.i.i.i"
@@ -1757,7 +1758,7 @@ bb.cz:                                            ; preds = %.noexc306.i.i.i.i.i
   br label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit393.i.i.i.i.i.i.i.i.i"
 
 bb.da:                                            ; preds = %bb.co
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %.not267.i.i.i.i.i.i.i.i.i = icmp eq i64 %.sroa.0.0495.i.i.i.i.i.i.i.i.i, -9223372036854775807
@@ -1837,7 +1838,7 @@ bb.dl:                                            ; preds = %bb.dk, %bb.dk, %bb.
   br i1 %exitcond.not.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.dk
 
 .loopexit.i.i.i.i.i.i.i.i.i.i.i.i:                ; preds = %bb.dj, %bb.dl
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !noalias !223529
@@ -1850,7 +1851,7 @@ bb.dl:                                            ; preds = %bb.dk, %bb.dk, %bb.
   br label %.loopexit587.i.i.i.i.i.i.i.i.i
 
 bb.dm:                                            ; preds = %bb.dk
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v), !noalias !223529
@@ -1902,7 +1903,7 @@ bb.dq:                                            ; preds = %bb.dp, %bb.dp, %bb.
   br i1 %exitcond.not.i.i.i.i313.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i311.i.i.i.i.i.i.i.i.i, label %bb.dp
 
 .loopexit.i.i.i311.i.i.i.i.i.i.i.i.i:             ; preds = %bb.do, %bb.dq
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !223539
@@ -1915,7 +1916,7 @@ bb.dq:                                            ; preds = %bb.dp, %bb.dp, %bb.
   br label %.loopexit589.i.i.i.i.i.i.i.i.i
 
 bb.dr:                                            ; preds = %bb.dp
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !223539
@@ -1939,7 +1940,7 @@ _ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit.i.i.i.i.i.i.i.
   br i1 %i.nj, label %.loopexit589.loopexit.i.i.i.i.i.i.i.i.i, label %bb.dt
 
 .loopexit589.loopexit.i.i.i.i.i.i.i.i.i:          ; preds = %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %.pre2691.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.5228.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
@@ -1990,7 +1991,7 @@ bb.dw:                                            ; preds = %bb.dv, %bb.dv, %bb.
   br i1 %exitcond.not.i.i.i.i321.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i318.i.i.i.i.i.i.i.i.i, label %bb.dv
 
 .loopexit.i.i.i318.i.i.i.i.i.i.i.i.i:             ; preds = %bb.du, %bb.dw
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !223549
@@ -2003,7 +2004,7 @@ bb.dw:                                            ; preds = %bb.dv, %bb.dv, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i
 
 bb.dx:                                            ; preds = %bb.dv
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !223549
@@ -2035,7 +2036,7 @@ _ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i
   br i1 %i.nw, label %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i, label %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge"
 
 .loopexit587.loopexit.i.i.i.i.i.i.i.i.i:          ; preds = %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   br label %.loopexit587.i.i.i.i.i.i.i.i.i
@@ -2074,7 +2075,7 @@ bb.eb:                                            ; preds = %bb.ea, %bb.ea, %bb.
   br i1 %exitcond.not.i.i.i.i332.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i329.i.i.i.i.i.i.i.i.i, label %bb.ea
 
 .loopexit.i.i.i329.i.i.i.i.i.i.i.i.i:             ; preds = %bb.dz, %bb.eb
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !223559
@@ -2087,7 +2088,7 @@ bb.eb:                                            ; preds = %bb.ea, %bb.ea, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i
 
 bb.ec:                                            ; preds = %bb.ea
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !223559
@@ -2111,7 +2112,7 @@ _ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.i.i.i.i.i.i.i.
   br i1 %i.oj, label %.loopexit2721.i.i.i.i.i.i.i.i.i, label %bb.ee
 
 .loopexit2721.i.i.i.i.i.i.i.i.i:                  ; preds = %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %.pre.i.i.i.i.i.i.i.i = load ptr, ptr %i.cq, align 8, !noalias !223506
@@ -2163,7 +2164,7 @@ bb.eh:                                            ; preds = %bb.eg, %bb.eg, %bb.
   br i1 %exitcond.not.i.i.i.i340.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i337.i.i.i.i.i.i.i.i.i, label %bb.eg
 
 .loopexit.i.i.i337.i.i.i.i.i.i.i.i.i:             ; preds = %bb.ef, %bb.eh
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !223569
@@ -2176,7 +2177,7 @@ bb.eh:                                            ; preds = %bb.eg, %bb.eg, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i
 
 bb.ei:                                            ; preds = %bb.eg
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !223569
@@ -2208,7 +2209,7 @@ _ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.
   br i1 %i.ow, label %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i, label %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge"
 
 .loopexit585.loopexit.i.i.i.i.i.i.i.i.i:          ; preds = %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   br label %.loopexit587.i.i.i.i.i.i.i.i.i
@@ -2247,7 +2248,7 @@ bb.em:                                            ; preds = %bb.el, %bb.el, %bb.
   br i1 %exitcond.not.i.i.i.i348.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i345.i.i.i.i.i.i.i.i.i, label %bb.el
 
 .loopexit.i.i.i345.i.i.i.i.i.i.i.i.i:             ; preds = %bb.ek, %bb.em
-  store i64 -9223372036854775808, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !223579
@@ -2260,7 +2261,7 @@ bb.em:                                            ; preds = %bb.el, %bb.el, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i
 
 bb.en:                                            ; preds = %bb.el
-  store i64 -9223372036854775808, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !223579
@@ -2275,7 +2276,7 @@ bb.en:                                            ; preds = %bb.el
 _ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i: ; preds = %.noexc350.i.i.i.i.i.i.i.i.i, %.noexc349.i.i.i.i.i.i.i.i.i
   %.sroa.0.0.i.ph.i.i346.i.i.i.i.i.i.i.i.i = phi ptr [ %i.pg, %.noexc349.i.i.i.i.i.i.i.i.i ], [ %i.ph, %.noexc350.i.i.i.i.i.i.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !223506
-  br label %.loopexit587.i.thread.i.i.i.i.i.i.i.i
+  br label %.loopexit587.i.i.i.i.i.i.i.i.i
 
 bb.eo:                                            ; preds = %bb.el
   %i.pi = add nuw i64 %i.pc, 1
@@ -2284,7 +2285,7 @@ bb.eo:                                            ; preds = %bb.el
           to label %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i unwind label %.loopexit.loopexit.i.i.i.i.i.i.i.i.i, !noalias !223524
 
 _ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i: ; preds = %bb.eo
-  %.pr534.i.i.i.i.i.i.i.i.i = load i64, ptr %i.z, align 8, !noalias !223506 ; 2 uses
+  %.pr534.i.i.i.i.i.i.i.i.i = load i64, ptr %i.z, align 8, !noalias !223506 ; 3 uses
   %i.pj = icmp eq i64 %.pr534.i.i.i.i.i.i.i.i.i, -9223372036854775808
   %i.pk = load ptr, ptr %i.co, align 8, !noalias !223506 ; 2 uses
   %.sroa.5241.0.copyload.i.i.i.i.i.i.i.i.i = load i64, ptr %.sroa.5241.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
@@ -2292,10 +2293,10 @@ _ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.
   br i1 %i.pj, label %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i, label %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge"
 
 .loopexit583.loopexit.i.i.i.i.i.i.i.i.i:          ; preds = %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i
-  store i64 -9223372036854775808, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
-  br label %.loopexit587.i.thread.i.i.i.i.i.i.i.i
+  br label %.loopexit587.i.i.i.i.i.i.i.i.i
 
 bb.ep:                                            ; preds = %bb.dg
   call void @llvm.experimental.noalias.scope.decl(metadata !223581)
@@ -2330,7 +2331,7 @@ bb.er:                                            ; preds = %bb.eq, %bb.eq, %bb.
   br i1 %exitcond.not.i.i.i.i356.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i354.i.i.i.i.i.i.i.i.i, label %bb.eq
 
 .loopexit.i.i.i354.i.i.i.i.i.i.i.i.i:             ; preds = %bb.ep, %bb.er
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !223589
@@ -2343,7 +2344,7 @@ bb.er:                                            ; preds = %bb.eq, %bb.eq, %bb.
   br label %.loopexit587.i.i.i.i.i.i.i.i.i
 
 bb.es:                                            ; preds = %bb.eq
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !223589
@@ -2368,7 +2369,7 @@ bb.et:                                            ; preds = %bb.eq
   br i1 %i.px, label %.thread542.i.i.i.i.i.i.i.i.i, label %bb.eu
 
 .thread542.i.i.i.i.i.i.i.i.i:                     ; preds = %.noexc359.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %.sroa.611.0.copyload.i.i.i.i544.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.611.0..sroa_idx.i.i.i.i.i50.i.i.i.i.i.i.i.i, align 8, !noalias !223591
@@ -2415,7 +2416,7 @@ bb.ex:                                            ; preds = %bb.ew, %bb.ew, %bb.
   br i1 %exitcond.not.i.i.i.i366.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i361.i.i.i.i.i.i.i.i.i, label %bb.ew
 
 .loopexit.i.i.i361.i.i.i.i.i.i.i.i.i:             ; preds = %bb.ev, %bb.ex
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !223601
@@ -2428,7 +2429,7 @@ bb.ex:                                            ; preds = %bb.ew, %bb.ew, %bb.
   br label %.loopexit587.i.i.i.i.i.i.i.i.i
 
 bb.ey:                                            ; preds = %bb.ew
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !223601
@@ -2453,7 +2454,7 @@ bb.ez:                                            ; preds = %bb.ew
   br i1 %i.ql, label %.thread550.i.i.i.i.i.i.i.i.i, label %bb.fa
 
 .thread550.i.i.i.i.i.i.i.i.i:                     ; preds = %.noexc369.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %.sroa.611.0.copyload.i.i.i.i365553.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.611.0..sroa_idx.i.i.i.i364.i.i.i.i.i.i.i.i.i, align 8, !noalias !223603
@@ -2469,7 +2470,7 @@ bb.fa:                                            ; preds = %.noexc369.i.i.i.i.i
 
 .invoke:                                          ; preds = %bb.di, %bb.dh, %bb.dg, %bb.df, %bb.de, %bb.dd, %bb.dc, %bb.db
   %i.qn = phi ptr [ @554, %bb.dh ], [ @1231, %bb.dg ], [ @690, %bb.df ], [ @217, %bb.de ], [ @822, %bb.dd ], [ @44, %bb.dc ], [ @213, %bb.db ], [ @555, %bb.di ]
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %i.qo = invoke fastcc noundef nonnull align 8 ptr @_ZN10serde_core2de5Error15duplicate_field17h70a3ad7d1a67bdeeE(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.qn, i64 noundef %.sroa.4.0.copyload.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i)
@@ -2508,7 +2509,7 @@ bb.fd:                                            ; preds = %bb.fc, %bb.fc, %bb.
   br i1 %exitcond.not.i.i.i.i378.i.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i371.i.i.i.i.i.i.i.i.i, label %bb.fc
 
 .loopexit.i.i.i371.i.i.i.i.i.i.i.i.i:             ; preds = %bb.fb, %bb.fd
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !223613
@@ -2521,7 +2522,7 @@ bb.fd:                                            ; preds = %bb.fc, %bb.fc, %bb.
   br label %.loopexit587.i.i.i.i.i.i.i.i.i
 
 bb.fe:                                            ; preds = %bb.fc
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !223613
@@ -2546,7 +2547,7 @@ bb.ff:                                            ; preds = %bb.fc
   br i1 %i.rb, label %.thread559.i.i.i.i.i.i.i.i.i, label %bb.fg
 
 .thread559.i.i.i.i.i.i.i.i.i:                     ; preds = %.noexc381.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   %.sroa.611.0.copyload.i.i.i.i377562.i.i.i.i.i.i.i.i.i = load ptr, ptr %.sroa.611.0..sroa_idx.i.i.i.i376.i.i.i.i.i.i.i.i.i, align 8, !noalias !223615
@@ -2567,6 +2568,7 @@ _ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.
 "_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i.backedge": ; preds = %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i, %bb.fg, %bb.fa, %bb.eu, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i, %bb.ee, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i, %bb.dt
   %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i.be = phi i64 [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %bb.dt ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %bb.ee ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %bb.eu ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %bb.fa ], [ %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, %bb.fg ], [ %.sroa.5241.0.copyload.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i ]
   %.be = phi ptr [ %i.jb, %bb.dt ], [ %i.jb, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i ], [ %i.jb, %bb.ee ], [ %i.jb, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i ], [ %i.jb, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i ], [ %i.jb, %bb.eu ], [ %i.jb, %bb.fa ], [ %i.jb, %bb.fg ], [ %i.pk, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i ]
+  %.pr5343898.i.i.i.i.i.i.i.i.i.be = phi i64 [ %.pr5343898.i.i.i.i.i.i.i.i.i, %bb.dt ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %bb.ee ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %bb.eu ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %bb.fa ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %bb.fg ], [ %.pr534.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i ]
   %.pr5343850.i.i.i.i.i.i.i.i.i.be = phi i64 [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.dt ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.ee ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.eu ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.fa ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.fg ], [ %.pr534.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i ]
   %.sroa.19431.0.i.i.i.i.i.i.i.i.i.be = phi i64 [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %bb.dt ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %bb.ee ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i ], [ %.sroa.5238.0.copyload.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %bb.eu ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %bb.fa ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %bb.fg ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i ]
   %.sroa.14430.0.i.i.i.i.i.i.i.i.i.be = phi ptr [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %bb.dt ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.i.i.i.i.i.i.i.i.i ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %bb.ee ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i ], [ %i.ox, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.i.i.i.i.i.i.i.i.i ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %bb.eu ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %bb.fa ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %bb.fg ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.i.i.i.i.i.i.i.i.i ]
@@ -2589,7 +2591,7 @@ _ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.
   br label %"_ZN4core3ptr103drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$$GT$17hd4e967e518405d81E.exit.i.i.i.i.i.i.i.i.i"
 
 _ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i: ; preds = %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i.i.i.i.i.i
-  store i64 %.pr5343850.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
+  store i64 %.pr5343898.i.i.i.i.i.i.i.i.i, ptr %i.y, align 8, !noalias !223506
   store ptr %i.jb, ptr %.sroa.6121.0..sroa_idx122.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   store i64 %.sroa.5241.0.copyload3947.i.i.i.i.i.i.i.i.i, ptr %.sroa.7124.0..sroa_idx125.i.i.i.i.i.i.i.i.i, align 8, !noalias !223506
   br label %.loopexit587.i.i.i.i.i.i.i.i.i
@@ -2757,37 +2759,25 @@ bb.ge:                                            ; preds = %"_ZN4core3ptr70drop
   call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.8448.0.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.0445.0.i.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !223625
   br label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit393.i.i.i.i.i.i.i.i.i"
 
-.loopexit587.i.thread.i.i.i.i.i.i.i.i:            ; preds = %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i
-  %.sroa.284.2.ph.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.0.0.i.ph.i.i346.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ %i.pk, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.031.i49.i.i.i.i.i.i.i.i)
-  br label %"_ZN4core3ptr97drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..index_uid_pattern..IndexUidPattern$GT$$GT$17hdf6ed9728b221e62E.exit.i54.i.i.i.i.i.i.i.i"
-
-.loopexit587.i.i.i.i.i.i.i.i.i:                   ; preds = %.invoke, %bb.fj, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i, %bb.cz, %bb.cn
-  %2 = phi i64 [ %.pre2493.i.i.i.i.i.i.i.i, %bb.fj ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %bb.cz ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.pr5343850.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.284.2.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.284.0.i.i.i.i.i.i.i.i, %bb.fj ], [ %i.qx, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %i.nk, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %i.je, %bb.cn ], [ %i.pu, %.noexc358.i.i.i.i.i.i.i.i.i ], [ %.sroa.611.0.copyload.i.i.i.i544.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %i.nx, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %i.ok, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %i.qi, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.611.0.copyload.i.i.i.i365553.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.sroa.611.0.copyload.i.i.i.i377562.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %i.ox, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %i.qy, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %i.mu, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %i.pt, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %i.mv, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %i.qh, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %i.qo, %.invoke ], [ %i.jp, %bb.cz ], [ %.sroa.0.0.i.ph.i.i319.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0.i.ph.i.i338.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %i.mx, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0426.02504.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.fj ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.cz ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0417.02320.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.fj ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ -9223372036854775807, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.cz ], [ -9223372036854775807, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0.04952136.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.fj ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ -9223372036854775807, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.cz ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0219.15.i.i.i.i.i.i.i.i.i = phi i1 [ %.sroa.0219.8.i.i.i.i.i.i.i.i.i, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ]
-  %.sroa.0221.12.i.i.i.i.i.i.i.i.i = phi i1 [ %.sroa.0221.8.i.i.i.i.i.i.i.i.i, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0223.7.i.i.i.i.i.i.i.i.i = phi i1 [ %i.rd, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0225.6.i.i.i.i.i.i.i.i.i = phi i1 [ %i.re, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ] ; 3 uses
+.loopexit587.i.i.i.i.i.i.i.i.i:                   ; preds = %.invoke, %bb.fj, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i, %bb.cz, %bb.cn
+  %2 = phi i64 [ %.pre2493.i.i.i.i.i.i.i.i, %bb.fj ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %bb.cz ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %.pr5343898.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ] ; 3 uses
+  %.sroa.284.2.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.284.0.i.i.i.i.i.i.i.i, %bb.fj ], [ %i.qx, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %i.nk, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %i.je, %bb.cn ], [ %i.qi, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.611.0.copyload.i.i.i.i365553.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %i.nx, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %i.ok, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %i.qy, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.sroa.611.0.copyload.i.i.i.i377562.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %i.mv, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %i.ox, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %i.mu, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %i.pk, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ %i.pt, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %i.mx, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ %i.qh, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %i.qo, %.invoke ], [ %i.jp, %bb.cz ], [ %.sroa.0.0.i.ph.i.i319.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0.i.ph.i.i338.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0.i.ph.i.i346.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.611.0.copyload.i.i.i.i544.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %i.pu, %.noexc358.i.i.i.i.i.i.i.i.i ] ; 4 uses
+  %.sroa.0426.02504.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.fj ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.cz ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.0417.02320.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.fj ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ -9223372036854775807, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %bb.cz ], [ -9223372036854775807, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ] ; 3 uses
+  %.sroa.0.04952136.i.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.fj ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc379.i.i.i.i.i.i.i.i.i ], [ -9223372036854775807, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.cn ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc368.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.thread550.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc380.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.thread559.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc308.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc307.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc357.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc367.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.invoke ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %bb.cz ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.thread542.i.i.i.i.i.i.i.i.i ], [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.noexc358.i.i.i.i.i.i.i.i.i ] ; 3 uses
+  %.sroa.0219.15.i.i.i.i.i.i.i.i.i = phi i1 [ %.sroa.0219.8.i.i.i.i.i.i.i.i.i, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ]
+  %.sroa.0221.12.i.i.i.i.i.i.i.i.i = phi i1 [ %.sroa.0221.8.i.i.i.i.i.i.i.i.i, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ]
+  %.sroa.0223.7.i.i.i.i.i.i.i.i.i = phi i1 [ %i.rd, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ]
+  %.sroa.0225.6.i.i.i.i.i.i.i.i.i = phi i1 [ %i.re, %bb.fj ], [ true, %.noexc379.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit589.i.i.i.i.i.i.i.i.i ], [ true, %bb.cn ], [ true, %.noexc368.i.i.i.i.i.i.i.i.i ], [ true, %.thread550.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit587.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17haa1ea2f576a15015E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.noexc380.i.i.i.i.i.i.i.i.i ], [ true, %.thread559.i.i.i.i.i.i.i.i.i ], [ true, %.noexc308.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit585.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc307.i.i.i.i.i.i.i.i.i ], [ true, %.loopexit583.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc357.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i.i.i.i.i.i ], [ true, %.noexc367.i.i.i.i.i.i.i.i.i ], [ true, %.invoke ], [ true, %bb.cz ], [ true, %_ZN10serde_core2de9MapAccess10next_value17hb844fa68b87f7ed9E.exit325.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17h7b1e14fb355c74b2E.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %_ZN10serde_core2de9MapAccess10next_value17ha4e2c36baafd1e6bE.exit.thread.i.i.i.i.i.i.i.i.i ], [ true, %.thread542.i.i.i.i.i.i.i.i.i ], [ true, %.noexc358.i.i.i.i.i.i.i.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.031.i49.i.i.i.i.i.i.i.i)
   %i.rt = icmp ne i64 %2, -9223372036854775808
   %or.cond.i.i.i.i.i.i.i.i.i = and i1 %i.rt, %.sroa.0219.15.i.i.i.i.i.i.i.i.i
   br i1 %or.cond.i.i.i.i.i.i.i.i.i, label %bb.gf, label %"_ZN4core3ptr97drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..index_uid_pattern..IndexUidPattern$GT$$GT$17hdf6ed9728b221e62E.exit.i54.i.i.i.i.i.i.i.i"
 
-"_ZN4core3ptr97drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..index_uid_pattern..IndexUidPattern$GT$$GT$17hdf6ed9728b221e62E.exit.i54.i.i.i.i.i.i.i.i": ; preds = %bb.gh, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i", %.loopexit587.i.i.i.i.i.i.i.i.i, %.loopexit587.i.thread.i.i.i.i.i.i.i.i
-  %.sroa.0225.6.i2545.i.i.i.i.i.i.i.i = phi i1 [ true, %.loopexit587.i.thread.i.i.i.i.i.i.i.i ], [ %.sroa.0225.6.i.i.i.i.i.i.i.i.i, %bb.gh ], [ %.sroa.0225.6.i.i.i.i.i.i.i.i.i, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i" ], [ %.sroa.0225.6.i.i.i.i.i.i.i.i.i, %.loopexit587.i.i.i.i.i.i.i.i.i ]
-  %.sroa.0223.7.i2544.i.i.i.i.i.i.i.i = phi i1 [ true, %.loopexit587.i.thread.i.i.i.i.i.i.i.i ], [ %.sroa.0223.7.i.i.i.i.i.i.i.i.i, %bb.gh ], [ %.sroa.0223.7.i.i.i.i.i.i.i.i.i, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i" ], [ %.sroa.0223.7.i.i.i.i.i.i.i.i.i, %.loopexit587.i.i.i.i.i.i.i.i.i ]
-  %.sroa.0221.12.i2543.i.i.i.i.i.i.i.i = phi i1 [ true, %.loopexit587.i.thread.i.i.i.i.i.i.i.i ], [ %.sroa.0221.12.i.i.i.i.i.i.i.i.i, %bb.gh ], [ %.sroa.0221.12.i.i.i.i.i.i.i.i.i, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i" ], [ %.sroa.0221.12.i.i.i.i.i.i.i.i.i, %.loopexit587.i.i.i.i.i.i.i.i.i ]
-  %.sroa.0.04952136.i2542.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0.0495.i.i.i.i.i.i.i.i.i, %.loopexit587.i.thread.i.i.i.i.i.i.i.i ], [ %.sroa.0.04952136.i.i.i.i.i.i.i.i.i, %bb.gh ], [ %.sroa.0.04952136.i.i.i.i.i.i.i.i.i, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i" ], [ %.sroa.0.04952136.i.i.i.i.i.i.i.i.i, %.loopexit587.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0417.02320.i2541.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0417.0.i.i.i.i.i.i.i.i.i, %.loopexit587.i.thread.i.i.i.i.i.i.i.i ], [ %.sroa.0417.02320.i.i.i.i.i.i.i.i.i, %bb.gh ], [ %.sroa.0417.02320.i.i.i.i.i.i.i.i.i, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i" ], [ %.sroa.0417.02320.i.i.i.i.i.i.i.i.i, %.loopexit587.i.i.i.i.i.i.i.i.i ] ; 3 uses
-  %.sroa.0426.02504.i2540.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %.loopexit587.i.thread.i.i.i.i.i.i.i.i ], [ %.sroa.0426.02504.i.i.i.i.i.i.i.i.i, %bb.gh ], [ %.sroa.0426.02504.i.i.i.i.i.i.i.i.i, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i" ], [ %.sroa.0426.02504.i.i.i.i.i.i.i.i.i, %.loopexit587.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  %.sroa.284.22539.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.284.2.ph.i.i.i.i.i.i.i.i, %.loopexit587.i.thread.i.i.i.i.i.i.i.i ], [ %.sroa.284.2.i.i.i.i.i.i.i.i, %bb.gh ], [ %.sroa.284.2.i.i.i.i.i.i.i.i, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i" ], [ %.sroa.284.2.i.i.i.i.i.i.i.i, %.loopexit587.i.i.i.i.i.i.i.i.i ] ; 4 uses
-  %i.ru = and i64 %.sroa.0426.02504.i2540.i.i.i.i.i.i.i.i, 9223372036854775807
+"_ZN4core3ptr97drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..index_uid_pattern..IndexUidPattern$GT$$GT$17hdf6ed9728b221e62E.exit.i54.i.i.i.i.i.i.i.i": ; preds = %bb.gh, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h95d4594276fddf80E.exit.i.i60.i.i.i.i.i.i.i.i", %.loopexit587.i.i.i.i.i.i.i.i.i
+  %i.ru = and i64 %.sroa.0426.02504.i.i.i.i.i.i.i.i.i, 9223372036854775807
   %i.rv = icmp ne i64 %i.ru, 0
-  %or.cond566.not.i.i.i.i.i.i.i.i.i = and i1 %.sroa.0221.12.i2543.i.i.i.i.i.i.i.i, %i.rv
+  %or.cond566.not.i.i.i.i.i.i.i.i.i = and i1 %i.rv, %.sroa.0221.12.i.i.i.i.i.i.i.i.i
   br i1 %or.cond566.not.i.i.i.i.i.i.i.i.i, label %bb.gj, label %"_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit398.i.i.i.i.i.i.i.i.i"
 
 bb.gf:                                            ; preds = %.loopexit587.i.i.i.i.i.i.i.i.i
@@ -2831,20 +2821,20 @@ bb.gi:                                            ; preds = %bb.gm, %"_ZN4core3p
   br i1 %or.cond571.not.i.i.i.i.i.i.i.i.i, label %bb.gn, label %"_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit405.i.i.i.i.i.i.i.i.i"
 
 "_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit398.i.i.i.i.i.i.i.i.i": ; preds = %bb.gj, %"_ZN4core3ptr97drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..index_uid_pattern..IndexUidPattern$GT$$GT$17hdf6ed9728b221e62E.exit.i54.i.i.i.i.i.i.i.i"
-  %i.sg = icmp ne i64 %.sroa.0417.02320.i2541.i.i.i.i.i.i.i.i, -9223372036854775807
-  %or.cond5.i.i.i.i.i.i.i.i.i = select i1 %i.sg, i1 %.sroa.0223.7.i2544.i.i.i.i.i.i.i.i, i1 false
+  %i.sg = icmp ne i64 %.sroa.0417.02320.i.i.i.i.i.i.i.i.i, -9223372036854775807
+  %or.cond5.i.i.i.i.i.i.i.i.i = select i1 %i.sg, i1 %.sroa.0223.7.i.i.i.i.i.i.i.i.i, i1 false
   %or.cond5.fr.i.i.i.i.i.i.i.i.i = freeze i1 %or.cond5.i.i.i.i.i.i.i.i.i
   br i1 %or.cond5.fr.i.i.i.i.i.i.i.i.i, label %switch.early.test.i.i.i.i.i.i.i.i.i, label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i"
 
 switch.early.test.i.i.i.i.i.i.i.i.i:              ; preds = %"_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit398.i.i.i.i.i.i.i.i.i"
-  switch i64 %.sroa.0417.02320.i2541.i.i.i.i.i.i.i.i, label %bb.gk [
+  switch i64 %.sroa.0417.02320.i.i.i.i.i.i.i.i.i, label %bb.gk [
     i64 -9223372036854775808, label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i"
     i64 0, label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i"
   ]
 
 bb.gj:                                            ; preds = %"_ZN4core3ptr97drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..index_uid_pattern..IndexUidPattern$GT$$GT$17hdf6ed9728b221e62E.exit.i54.i.i.i.i.i.i.i.i"
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.14430.0.i.i.i.i.i.i.i.i.i) ]
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.14430.0.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.0426.02504.i2540.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !223630
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.14430.0.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.0426.02504.i.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !223630
   br label %"_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit398.i.i.i.i.i.i.i.i.i"
 
 "_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit405.i.i.i.i.i.i.i.i.i": ; preds = %bb.gn, %bb.gi
@@ -2861,20 +2851,20 @@ switch.early.test576.i.i.i.i.i.i.i.i.i:           ; preds = %"_ZN4core3ptr75drop
   ]
 
 "_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i": ; preds = %bb.gk, %switch.early.test.i.i.i.i.i.i.i.i.i, %switch.early.test.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit398.i.i.i.i.i.i.i.i.i"
-  %i.sj = icmp ne i64 %.sroa.0.04952136.i2542.i.i.i.i.i.i.i.i, -9223372036854775807
-  %or.cond7.i.i.i.i.i.i.i.i.i = select i1 %i.sj, i1 %.sroa.0225.6.i2545.i.i.i.i.i.i.i.i, i1 false
+  %i.sj = icmp ne i64 %.sroa.0.04952136.i.i.i.i.i.i.i.i.i, -9223372036854775807
+  %or.cond7.i.i.i.i.i.i.i.i.i = select i1 %i.sj, i1 %.sroa.0225.6.i.i.i.i.i.i.i.i.i, i1 false
   %or.cond7.fr.i.i.i.i.i.i.i.i.i = freeze i1 %or.cond7.i.i.i.i.i.i.i.i.i
   br i1 %or.cond7.fr.i.i.i.i.i.i.i.i.i, label %switch.early.test577.i.i.i.i.i.i.i.i.i, label %"_ZN181_$LT$meilisearch_types..keys.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$meilisearch_types..keys..Key$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h109ba91de1c5e490E.exit.i.i.i.i.i.i.i.i"
 
 switch.early.test577.i.i.i.i.i.i.i.i.i:           ; preds = %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i"
-  switch i64 %.sroa.0.04952136.i2542.i.i.i.i.i.i.i.i, label %bb.gl [
+  switch i64 %.sroa.0.04952136.i.i.i.i.i.i.i.i.i, label %bb.gl [
     i64 -9223372036854775808, label %"_ZN181_$LT$meilisearch_types..keys.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$meilisearch_types..keys..Key$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h109ba91de1c5e490E.exit.i.i.i.i.i.i.i.i"
     i64 0, label %"_ZN181_$LT$meilisearch_types..keys.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$meilisearch_types..keys..Key$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h109ba91de1c5e490E.exit.i.i.i.i.i.i.i.i"
   ]
 
 bb.gk:                                            ; preds = %switch.early.test.i.i.i.i.i.i.i.i.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.14424.0.i.i.i.i.i.i.i.i.i) ]
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.14424.0.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.0417.02320.i2541.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !223631
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.14424.0.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.0417.02320.i.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !223631
   br label %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i"
 
 "_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit407.i.i.i.i.i.i.i.i.i": ; preds = %bb.go, %switch.early.test576.i.i.i.i.i.i.i.i.i, %switch.early.test576.i.i.i.i.i.i.i.i.i, %"_ZN4core3ptr75drop_in_place$LT$alloc..vec..Vec$LT$meilisearch_types..keys..Action$GT$$GT$17hfe3d3caa10dced00E.exit405.i.i.i.i.i.i.i.i.i"
@@ -2892,7 +2882,7 @@ switch.early.test578.i.i.i.i.i.i.i.i.i:           ; preds = %"_ZN4core3ptr70drop
 
 bb.gl:                                            ; preds = %switch.early.test577.i.i.i.i.i.i.i.i.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.14.0.i.i.i.i.i.i.i.i.i) ]
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.14.0.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.0.04952136.i2542.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !223632
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.14.0.i.i.i.i.i.i.i.i.i, i64 noundef %.sroa.0.04952136.i.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #77, !noalias !223632
   br label %"_ZN181_$LT$meilisearch_types..keys.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$meilisearch_types..keys..Key$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h109ba91de1c5e490E.exit.i.i.i.i.i.i.i.i"
 
 bb.gm:                                            ; preds = %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit393.i.i.i.i.i.i.i.i.i"
@@ -2926,7 +2916,7 @@ bb.gp:                                            ; preds = %switch.early.test57
   %.sroa.54.0.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.gl ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i" ], [ %.sroa.8448.0.i.i.i.i.i.i.i.i.i, %bb.gd ]
   %.sroa.53.0.i.i.i.i.i.i.i.i = phi i64 [ undef, %bb.gl ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i" ], [ %.sroa.0445.0.i.i.i.i.i.i.i.i.i, %bb.gd ]
   %.sroa.51.0.i.i.i.i.i.i.i.i = phi i64 [ undef, %bb.gl ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i" ], [ %.sroa.19431.0.i.i.i.i.i.i.i.i.i, %bb.gd ]
-  %.sroa.284.3.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.284.22539.i.i.i.i.i.i.i.i, %bb.gl ], [ %.sroa.284.22539.i.i.i.i.i.i.i.i, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ %.sroa.284.22539.i.i.i.i.i.i.i.i, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ %.sroa.284.22539.i.i.i.i.i.i.i.i, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i" ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %bb.gd ]
+  %.sroa.284.3.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.284.2.i.i.i.i.i.i.i.i, %bb.gl ], [ %.sroa.284.2.i.i.i.i.i.i.i.i, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ %.sroa.284.2.i.i.i.i.i.i.i.i, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ %.sroa.284.2.i.i.i.i.i.i.i.i, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i" ], [ %.sroa.14430.0.i.i.i.i.i.i.i.i.i, %bb.gd ]
   %.sroa.03.3.i.i.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %bb.gl ], [ -9223372036854775808, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ -9223372036854775808, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i" ], [ %.sroa.0426.0.i.i.i.i.i.i.i.i.i, %bb.gd ]
   %.sroa.70.0.i.i.i.i.i.i.i.i = phi i8 [ undef, %bb.gl ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %switch.early.test577.i.i.i.i.i.i.i.i.i ], [ undef, %"_ZN4core3ptr70drop_in_place$LT$core..option..Option$LT$alloc..string..String$GT$$GT$17hd9220220a7cf1ae9E.exit400.i.i.i.i.i.i.i.i.i" ], [ %.sroa.7.sroa.6.0.i.i.i.i.i.i.i.i.i, %bb.gd ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.023.i.i.i.i.i.i.i.i.i)
@@ -3329,9 +3319,11 @@ bb.bu:                                            ; preds = %"_ZN10serde_json2de
 
 "_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i": ; preds = %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge", %bb.bu
   %.sroa.4210.0.copyload3390.i.i.i.i = phi ptr [ %.sroa.655.0..sroa_idx56.promoted.i.i.i.i, %bb.bu ], [ %.sroa.4210.0.copyload3390.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 42 uses
-  %.pr3341.i.i.i.i = phi i64 [ 2, %bb.bu ], [ %.pr3341.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 50 uses
+  %.pr3341.i.i.i.i = phi i64 [ 2, %bb.bu ], [ %.pr3341.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 42 uses
   %.sroa.4213.0.copyload3291.i.i.i.i = phi ptr [ %.sroa.672.0..sroa_idx73.promoted.i.i.i.i, %bb.bu ], [ %.sroa.4213.0.copyload3291.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 41 uses
-  %.pr4563242.i.i.i.i = phi i64 [ -9223372036854775808, %bb.bu ], [ %.pr4563242.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 49 uses
+  %.pr4563338.i.i.i.i = phi i64 [ -9223372036854775808, %bb.bu ], [ %.pr4563338.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 41 uses
+  %3 = phi i64 [ 2, %bb.bu ], [ %.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 10 uses
+  %.pr4563242.i.i.i.i = phi i64 [ -9223372036854775808, %bb.bu ], [ %.pr4563242.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 10 uses
   %.sroa.19.sroa.7.0.i.i.i.i = phi i64 [ undef, %bb.bu ], [ %.sroa.19.sroa.7.0.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 9 uses
   %.sroa.18.0.i.i.i.i = phi i64 [ undef, %bb.bu ], [ %.sroa.18.0.i.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 9 uses
   %.sroa.13.0.i51.i.i.i = phi ptr [ undef, %bb.bu ], [ %.sroa.13.0.i51.i.i.i.be, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge" ] ; 13 uses
@@ -3359,7 +3351,7 @@ bb.bu:                                            ; preds = %"_ZN10serde_json2de
   br i1 %i.gs, label %bb.bv, label %bb.bw
 
 bb.bv:                                            ; preds = %.noexc.i52.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3511,7 +3503,7 @@ bb.cg:                                            ; preds = %bb.cf
   br i1 %i.kf, label %bb.cq, label %bb.cr
 
 bb.ch:                                            ; preds = %.noexc289.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3531,15 +3523,13 @@ bb.ch:                                            ; preds = %.noexc289.i.i.i.i
   ]
 
 .loopexit.loopexit.i.i.i.i:                       ; preds = %bb.eq, %bb.ej, %bb.ed, %bb.dx, %bb.dr, %bb.dl, %bb.df, %bb.da, %bb.cv, %bb.bx, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i"
-  %.pr3341.i.lcssa.i.i.i = phi i64 [ %.pr3341.i.i.i.i, %bb.eq ], [ %.pr3341.i.i.i.i, %bb.ej ], [ %.pr3341.i.i.i.i, %bb.ed ], [ %.pr3341.i.i.i.i, %bb.dx ], [ %.pr3341.i.i.i.i, %bb.dr ], [ %.pr3341.i.i.i.i, %bb.dl ], [ 2, %bb.df ], [ %.pr3341.i.i.i.i, %bb.da ], [ %.pr3341.i.i.i.i, %bb.cv ], [ %.pr3341.i.i.i.i, %bb.bx ], [ %.pr3341.i.i.i.i, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i" ]
-  %.pr4563242.i.lcssa.i.i.i = phi i64 [ %.pr4563242.i.i.i.i, %bb.eq ], [ %.pr4563242.i.i.i.i, %bb.ej ], [ %.pr4563242.i.i.i.i, %bb.ed ], [ %.pr4563242.i.i.i.i, %bb.dx ], [ %.pr4563242.i.i.i.i, %bb.dr ], [ -9223372036854775808, %bb.dl ], [ %.pr4563242.i.i.i.i, %bb.df ], [ %.pr4563242.i.i.i.i, %bb.da ], [ %.pr4563242.i.i.i.i, %bb.cv ], [ %.pr4563242.i.i.i.i, %bb.bx ], [ %.pr4563242.i.i.i.i, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i" ]
   %.sroa.0371.0.lcssa.ph.i.i.i.i = phi i64 [ -9223372036854775808, %bb.eq ], [ %.sroa.0371.0.i.i.i.i, %bb.ej ], [ %.sroa.0371.0.i.i.i.i, %bb.ed ], [ %.sroa.0371.0.i.i.i.i, %bb.dx ], [ %.sroa.0371.0.i.i.i.i, %bb.dr ], [ %.sroa.0371.0.i.i.i.i, %bb.dl ], [ %.sroa.0371.0.i.i.i.i, %bb.df ], [ %.sroa.0371.0.i.i.i.i, %bb.da ], [ %.sroa.0371.0.i.i.i.i, %bb.cv ], [ %.sroa.0371.0.i.i.i.i, %bb.bx ], [ %.sroa.0371.0.i.i.i.i, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i" ]
   %.sroa.0.0426.lcssa.ph.i.i.i.i = phi i64 [ %.sroa.0.0426.i.i.i.i, %bb.eq ], [ %.sroa.0.0426.i.i.i.i, %bb.ej ], [ %.sroa.0.0426.i.i.i.i, %bb.ed ], [ %.sroa.0.0426.i.i.i.i, %bb.dx ], [ -9223372036854775807, %bb.dr ], [ %.sroa.0.0426.i.i.i.i, %bb.dl ], [ %.sroa.0.0426.i.i.i.i, %bb.df ], [ %.sroa.0.0426.i.i.i.i, %bb.da ], [ %.sroa.0.0426.i.i.i.i, %bb.cv ], [ %.sroa.0.0426.i.i.i.i, %bb.bx ], [ %.sroa.0.0426.i.i.i.i, %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i" ]
   %lpad.loopexit2254.i.i.i.i = landingpad { ptr, i32 }
           cleanup
-  store i64 %.pr4563242.i.lcssa.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
-  store i64 %.pr3341.i.lcssa.i.i.i, ptr %i.ai, align 8, !noalias !225859
+  store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
   br label %.loopexit.i.i.i.i
 
@@ -3559,7 +3549,7 @@ bb.ch:                                            ; preds = %.noexc289.i.i.i.i
   br label %.loopexit.i.i.i.i
 
 bb.ci:                                            ; preds = %bb.bw
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3573,7 +3563,7 @@ bb.cj:                                            ; preds = %bb.bz
 
 bb.ck:                                            ; preds = %bb.ca
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !noalias !225872
-  %.not259.i.i.i.i = icmp eq i64 %.pr3341.i.i.i.i, 2
+  %.not259.i.i.i.i = icmp eq i64 %3, 2
   br i1 %.not259.i.i.i.i, label %bb.db, label %.invoke, !prof !176
 
 bb.cl:                                            ; preds = %bb.cb
@@ -3640,7 +3630,7 @@ bb.ct:                                            ; preds = %bb.cs, %bb.cs, %bb.
   br i1 %exitcond.not.i.i.i.i.i.i.i.i, label %.loopexit.i.i.i.i.i.i.i, label %bb.cs
 
 .loopexit.i.i.i.i.i.i.i:                          ; preds = %bb.cr, %bb.ct
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3654,7 +3644,7 @@ bb.ct:                                            ; preds = %bb.cs, %bb.cs, %bb.
   br label %.thread469.i.i.i.i
 
 bb.cu:                                            ; preds = %bb.cs
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3707,7 +3697,7 @@ bb.cy:                                            ; preds = %bb.cx, %bb.cx, %bb.
   br i1 %exitcond.not.i.i.i.i296.i.i.i.i, label %.loopexit.i.i.i294.i.i.i.i, label %bb.cx
 
 .loopexit.i.i.i294.i.i.i.i:                       ; preds = %bb.cw, %bb.cy
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3721,7 +3711,7 @@ bb.cy:                                            ; preds = %bb.cx, %bb.cx, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.thread.i.i.i.i
 
 bb.cz:                                            ; preds = %bb.cx
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3754,7 +3744,7 @@ _ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i: ; pre
   br i1 %i.le, label %.loopexit2265.i.i.i.i, label %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge"
 
 .loopexit2265.i.i.i.i:                            ; preds = %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3794,9 +3784,9 @@ bb.dd:                                            ; preds = %bb.dc, %bb.dc, %bb.
   br i1 %exitcond.not.i.i.i.i304.i.i.i.i, label %.loopexit.i.i.i301.i.i.i.i, label %bb.dc
 
 .loopexit.i.i.i301.i.i.i.i:                       ; preds = %bb.db, %bb.dd
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
-  store i64 2, ptr %i.ai, align 8, !noalias !225859
+  store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !noalias !225902
   store i64 3, ptr %i.q, align 8, !noalias !225902
@@ -3808,9 +3798,9 @@ bb.dd:                                            ; preds = %bb.dc, %bb.dc, %bb.
   br label %.loopexit530.i.i.i.i
 
 bb.de:                                            ; preds = %bb.dc
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
-  store i64 2, ptr %i.ai, align 8, !noalias !225859
+  store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !225902
   store i64 6, ptr %i.r, align 8, !noalias !225902
@@ -3828,14 +3818,14 @@ bb.df:                                            ; preds = %bb.dc
           to label %_ZN10serde_core2de9MapAccess10next_value17h22c27972fda6f9faE.exit.i.i.i.i unwind label %.loopexit.loopexit.i.i.i.i, !noalias !225877
 
 _ZN10serde_core2de9MapAccess10next_value17h22c27972fda6f9faE.exit.i.i.i.i: ; preds = %bb.df
-  %.pr.i.i.i.i = load i64, ptr %i.af, align 8, !noalias !225859 ; 2 uses
+  %.pr.i.i.i.i = load i64, ptr %i.af, align 8, !noalias !225859 ; 3 uses
   %i.lr = icmp eq i64 %.pr.i.i.i.i, 2
   br i1 %i.lr, label %.loopexit530.loopexit.i.i.i.i, label %bb.dg
 
 .loopexit530.loopexit.i.i.i.i:                    ; preds = %_ZN10serde_core2de9MapAccess10next_value17h22c27972fda6f9faE.exit.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
-  store i64 2, ptr %i.ai, align 8, !noalias !225859
+  store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
   %.pre2226.i.i.i.i = load ptr, ptr %.sroa.4210.0..sroa_idx.i.i.i.i, align 8, !noalias !225859
   br label %.loopexit530.i.i.i.i
@@ -3885,7 +3875,7 @@ bb.dj:                                            ; preds = %bb.di, %bb.di, %bb.
   br i1 %exitcond.not.i.i.i.i313.i.i.i.i, label %.loopexit.i.i.i310.i.i.i.i, label %bb.di
 
 .loopexit.i.i.i310.i.i.i.i:                       ; preds = %bb.dh, %bb.dj
-  store i64 -9223372036854775808, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3899,7 +3889,7 @@ bb.dj:                                            ; preds = %bb.di, %bb.di, %bb.
   br label %.loopexit528.i.i.i.i
 
 bb.dk:                                            ; preds = %bb.di
-  store i64 -9223372036854775808, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3919,12 +3909,12 @@ bb.dl:                                            ; preds = %bb.di
           to label %_ZN10serde_core2de9MapAccess10next_value17heba4368559ed0f31E.exit.i.i.i.i unwind label %.loopexit.loopexit.i.i.i.i, !noalias !225877
 
 _ZN10serde_core2de9MapAccess10next_value17heba4368559ed0f31E.exit.i.i.i.i: ; preds = %bb.dl
-  %.pr456.i.i.i.i = load i64, ptr %i.ae, align 8, !noalias !225859 ; 2 uses
+  %.pr456.i.i.i.i = load i64, ptr %i.ae, align 8, !noalias !225859 ; 3 uses
   %i.me = icmp eq i64 %.pr456.i.i.i.i, -9223372036854775808
   br i1 %i.me, label %.loopexit528.loopexit.i.i.i.i, label %bb.dm
 
 .loopexit528.loopexit.i.i.i.i:                    ; preds = %_ZN10serde_core2de9MapAccess10next_value17heba4368559ed0f31E.exit.i.i.i.i
-  store i64 -9223372036854775808, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3976,7 +3966,7 @@ bb.dp:                                            ; preds = %bb.do, %bb.do, %bb.
   br i1 %exitcond.not.i.i.i.i322.i.i.i.i, label %.loopexit.i.i.i319.i.i.i.i, label %bb.do
 
 .loopexit.i.i.i319.i.i.i.i:                       ; preds = %bb.dn, %bb.dp
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -3990,7 +3980,7 @@ bb.dp:                                            ; preds = %bb.do, %bb.do, %bb.
   br label %.loopexit526.i.i.i.i
 
 bb.dq:                                            ; preds = %bb.do
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4015,7 +4005,7 @@ _ZN10serde_core2de9MapAccess10next_value17h40c720126bcda275E.exit.i.i.i.i: ; pre
   br i1 %i.mr, label %.loopexit526.loopexit.i.i.i.i, label %bb.ds
 
 .loopexit526.loopexit.i.i.i.i:                    ; preds = %_ZN10serde_core2de9MapAccess10next_value17h40c720126bcda275E.exit.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4067,7 +4057,7 @@ bb.dv:                                            ; preds = %bb.du, %bb.du, %bb.
   br i1 %exitcond.not.i.i.i.i329.i.i.i.i, label %.loopexit.i.i.i327.i.i.i.i, label %bb.du
 
 .loopexit.i.i.i327.i.i.i.i:                       ; preds = %bb.dt, %bb.dv
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4081,7 +4071,7 @@ bb.dv:                                            ; preds = %bb.du, %bb.du, %bb.
   br label %.thread469.i.i.i.i
 
 bb.dw:                                            ; preds = %bb.du
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4107,7 +4097,7 @@ bb.dx:                                            ; preds = %bb.du
   br i1 %i.ng, label %.thread473.i.i.i.i, label %bb.dy
 
 .thread473.i.i.i.i:                               ; preds = %.noexc332.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4155,7 +4145,7 @@ bb.eb:                                            ; preds = %bb.ea, %bb.ea, %bb.
   br i1 %exitcond.not.i.i.i.i339.i.i.i.i, label %.loopexit.i.i.i334.i.i.i.i, label %bb.ea
 
 .loopexit.i.i.i334.i.i.i.i:                       ; preds = %bb.dz, %bb.eb
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4169,7 +4159,7 @@ bb.eb:                                            ; preds = %bb.ea, %bb.ea, %bb.
   br label %.thread469.i.i.i.i
 
 bb.ec:                                            ; preds = %bb.ea
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4195,7 +4185,7 @@ bb.ed:                                            ; preds = %bb.ea
   br i1 %i.nu, label %.thread482.i.i.i.i, label %bb.ee
 
 .thread482.i.i.i.i:                               ; preds = %.noexc342.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4212,7 +4202,7 @@ bb.ee:                                            ; preds = %.noexc342.i.i.i.i
 
 .invoke:                                          ; preds = %bb.cp, %bb.co, %bb.cn, %bb.cm, %bb.cl, %bb.ck, %bb.cj
   %i.nw = phi ptr [ @1331, %bb.co ], [ @1330, %bb.cn ], [ @1460, %bb.cm ], [ @1442, %bb.cl ], [ @1333, %bb.ck ], [ @822, %bb.cj ], [ @1329, %bb.cp ]
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4253,7 +4243,7 @@ bb.eh:                                            ; preds = %bb.eg, %bb.eg, %bb.
   br i1 %exitcond.not.i.i.i.i347.i.i.i.i, label %.loopexit.i.i.i344.i.i.i.i, label %bb.eg
 
 .loopexit.i.i.i344.i.i.i.i:                       ; preds = %bb.ef, %bb.eh
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4267,7 +4257,7 @@ bb.eh:                                            ; preds = %bb.eg, %bb.eg, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h6448121f67fcf916E.exit.thread.i.i.i.i
 
 bb.ei:                                            ; preds = %bb.eg
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4292,7 +4282,7 @@ _ZN10serde_core2de9MapAccess10next_value17h6448121f67fcf916E.exit.i.i.i.i: ; pre
   br i1 %i.oj, label %.loopexit2258.i.i.i.i, label %bb.ek
 
 .loopexit2258.i.i.i.i:                            ; preds = %_ZN10serde_core2de9MapAccess10next_value17h6448121f67fcf916E.exit.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4312,7 +4302,7 @@ bb.ek:                                            ; preds = %_ZN10serde_core2de9
   br label %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge"
 
 bb.el:                                            ; preds = %bb.cq
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4353,7 +4343,7 @@ bb.eo:                                            ; preds = %bb.en, %bb.en, %bb.
   br i1 %exitcond.not.i.i.i.i355.i.i.i.i, label %.loopexit.i.i.i352.i.i.i.i, label %bb.en
 
 .loopexit.i.i.i352.i.i.i.i:                       ; preds = %bb.em, %bb.eo
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4367,7 +4357,7 @@ bb.eo:                                            ; preds = %bb.en, %bb.en, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.thread.i.i.i.i
 
 bb.ep:                                            ; preds = %bb.en
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4400,7 +4390,7 @@ _ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i: ; pre
   br i1 %i.ox, label %.thread.loopexit.i.i.i.i, label %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i.backedge"
 
 .thread.loopexit.i.i.i.i:                         ; preds = %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4414,6 +4404,8 @@ _ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i: ; pre
   %.sroa.4210.0.copyload3390.i.i.i.i.be = phi ptr [ %.sroa.4210.0.copyload3390.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.sroa.4210.0.copyload.i.i.i.i, %bb.dg ], [ %.sroa.4210.0.copyload3390.i.i.i.i, %bb.dm ], [ %.sroa.4210.0.copyload3390.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %.sroa.4210.0.copyload3390.i.i.i.i, %bb.dy ], [ %.sroa.4210.0.copyload3390.i.i.i.i, %bb.ee ], [ %.sroa.4210.0.copyload3390.i.i.i.i, %bb.ek ], [ %.sroa.4210.0.copyload3390.i.i.i.i, %bb.ds ], [ %.sroa.4210.0.copyload3390.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
   %.pr3341.i.i.i.i.be = phi i64 [ %.pr3341.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.pr.i.i.i.i, %bb.dg ], [ %.pr3341.i.i.i.i, %bb.dm ], [ %.pr3341.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %.pr3341.i.i.i.i, %bb.dy ], [ %.pr3341.i.i.i.i, %bb.ee ], [ %.pr3341.i.i.i.i, %bb.ek ], [ %.pr3341.i.i.i.i, %bb.ds ], [ %.pr3341.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
   %.sroa.4213.0.copyload3291.i.i.i.i.be = phi ptr [ %.sroa.4213.0.copyload3291.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.sroa.4213.0.copyload3291.i.i.i.i, %bb.dg ], [ %.sroa.4213.0.copyload.i.i.i.i, %bb.dm ], [ %.sroa.4213.0.copyload3291.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %.sroa.4213.0.copyload3291.i.i.i.i, %bb.dy ], [ %.sroa.4213.0.copyload3291.i.i.i.i, %bb.ee ], [ %.sroa.4213.0.copyload3291.i.i.i.i, %bb.ek ], [ %.sroa.4213.0.copyload3291.i.i.i.i, %bb.ds ], [ %.sroa.4213.0.copyload3291.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
+  %.pr4563338.i.i.i.i.be = phi i64 [ %.pr4563338.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.pr4563338.i.i.i.i, %bb.dg ], [ %.pr456.i.i.i.i, %bb.dm ], [ %.pr4563338.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %.pr4563338.i.i.i.i, %bb.dy ], [ %.pr4563338.i.i.i.i, %bb.ee ], [ %.pr4563338.i.i.i.i, %bb.ek ], [ %.pr4563338.i.i.i.i, %bb.ds ], [ %.pr4563338.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
+  %.be = phi i64 [ %3, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.pr.i.i.i.i, %bb.dg ], [ %3, %bb.dm ], [ %3, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %3, %bb.dy ], [ %3, %bb.ee ], [ %3, %bb.ek ], [ %3, %bb.ds ], [ %3, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
   %.pr4563242.i.i.i.i.be = phi i64 [ %.pr4563242.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.pr4563242.i.i.i.i, %bb.dg ], [ %.pr456.i.i.i.i, %bb.dm ], [ %.pr4563242.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %.pr4563242.i.i.i.i, %bb.dy ], [ %.pr4563242.i.i.i.i, %bb.ee ], [ %.pr4563242.i.i.i.i, %bb.ek ], [ %.pr4563242.i.i.i.i, %bb.ds ], [ %.pr4563242.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
   %.sroa.19.sroa.7.0.i.i.i.i.be = phi i64 [ %.sroa.19.sroa.7.0.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.sroa.19.sroa.7.0.i.i.i.i, %bb.dg ], [ %.sroa.19.sroa.7.0.i.i.i.i, %bb.dm ], [ %.sroa.19.sroa.7.0.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %.sroa.19.sroa.7.0.i.i.i.i, %bb.dy ], [ %.sroa.19.sroa.7.0.i.i.i.i, %bb.ee ], [ %.sroa.19.sroa.7.0.i.i.i.i, %bb.ek ], [ %.sroa.5217.sroa.5.0.copyload.i.i.i.i, %bb.ds ], [ %.sroa.19.sroa.7.0.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
   %.sroa.18.0.i.i.i.i.be = phi i64 [ %.sroa.18.0.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h6fa58f6a04b27984E.exit.i.i.i.i ], [ %.sroa.18.0.i.i.i.i, %bb.dg ], [ %.sroa.18.0.i.i.i.i, %bb.dm ], [ %.sroa.18.0.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i ], [ %.sroa.18.0.i.i.i.i, %bb.dy ], [ %.sroa.18.0.i.i.i.i, %bb.ee ], [ %.sroa.18.0.i.i.i.i, %bb.ek ], [ %.sroa.18.0.i.i.i.i, %bb.ds ], [ %.sroa.5224.0.copyload.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h47f81ee7f9086beeE.exit.i.i.i.i ]
@@ -4433,7 +4425,7 @@ _ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i: ; pre
   br label %"_ZN4core3ptr94drop_in_place$LT$core..option..Option$LT$meilisearch_types..batches..EmbedderStatsView$GT$$GT$17h6e7d4245db8a26f1E.exit.i.i.i.i"
 
 _ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.thread.loopexit.i.i.i.i: ; preds = %_ZN10serde_core2de9MapAccess10next_value17h8862486ea2380915E.exit.i.i.i.i
-  store i64 %.pr4563242.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
+  store i64 %.pr4563338.i.i.i.i, ptr %i.ah, align 8, !noalias !225859
   store ptr %.sroa.4213.0.copyload3291.i.i.i.i, ptr %.sroa.672.0..sroa_idx73.i.i.i.i, align 8, !noalias !225859
   store i64 %.pr3341.i.i.i.i, ptr %i.ai, align 8, !noalias !225859
   store ptr %.sroa.4210.0.copyload3390.i.i.i.i, ptr %.sroa.655.0..sroa_idx56.i.i.i.i, align 8, !noalias !225859
@@ -4445,7 +4437,7 @@ bb.er:                                            ; preds = %bb.ci
 
 bb.es:                                            ; preds = %bb.ci
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa), !noalias !225859
-  %.not243.i.i.i.i = icmp eq i64 %.pr3341.i.i.i.i, 2
+  %.not243.i.i.i.i = icmp eq i64 %3, 2
   br i1 %.not243.i.i.i.i, label %bb.et, label %bb.eu
 
 bb.et:                                            ; preds = %bb.es

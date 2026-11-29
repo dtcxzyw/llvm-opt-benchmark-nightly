@@ -202,11 +202,11 @@ bb.al:                                            ; preds = %bb.am, %bb.aj, %bb.
 .body39:                                          ; preds = %bb.ae
   %i.ao = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !1238)
+  %.pre = load ptr, ptr %i.f, align 8, !alias.scope !1238
   call void @llvm.experimental.noalias.scope.decl(metadata !1239)
   call void @llvm.experimental.noalias.scope.decl(metadata !1240)
-  %3 = load ptr, ptr %i.f, align 8, !alias.scope !1241, !nonnull !6, !noundef !6
-  %i.ap = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !1241
+  call void @llvm.experimental.noalias.scope.decl(metadata !1241)
+  %i.ap = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !1238
   %i.aq = icmp eq i64 %i.ap, 1
   br i1 %i.aq, label %bb.am, label %common.resume
 
@@ -609,11 +609,11 @@ bb.am:                                            ; preds = %bb.al
 bb.an:                                            ; preds = %bb.ae
   %i.ap = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !1538)
+  %.pre = load ptr, ptr %i.g, align 8, !alias.scope !1538
   call void @llvm.experimental.noalias.scope.decl(metadata !1539)
   call void @llvm.experimental.noalias.scope.decl(metadata !1540)
-  %3 = load ptr, ptr %i.g, align 8, !alias.scope !1541, !nonnull !6, !noundef !6
-  %i.aq = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !1541
+  call void @llvm.experimental.noalias.scope.decl(metadata !1541)
+  %i.aq = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !1538
   %i.ar = icmp eq i64 %i.aq, 1
   br i1 %i.ar, label %bb.ao, label %common.resume
 
@@ -989,11 +989,11 @@ bb.am:                                            ; preds = %bb.al
 bb.an:                                            ; preds = %bb.ae
   %i.ap = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !1634)
+  %.pre = load ptr, ptr %i.g, align 8, !alias.scope !1634
   call void @llvm.experimental.noalias.scope.decl(metadata !1635)
   call void @llvm.experimental.noalias.scope.decl(metadata !1636)
-  %3 = load ptr, ptr %i.g, align 8, !alias.scope !1637, !nonnull !6, !noundef !6
-  %i.aq = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !1637
+  call void @llvm.experimental.noalias.scope.decl(metadata !1637)
+  %i.aq = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !1634
   %i.ar = icmp eq i64 %i.aq, 1
   br i1 %i.ar, label %bb.ao, label %common.resume
 
@@ -1335,11 +1335,11 @@ bb.am:                                            ; preds = %bb.an, %bb.ak, %bb.
 .body42:                                          ; preds = %bb.af
   %i.ap = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !1722)
+  %.pre = load ptr, ptr %i.f, align 8, !alias.scope !1722
   call void @llvm.experimental.noalias.scope.decl(metadata !1723)
   call void @llvm.experimental.noalias.scope.decl(metadata !1724)
-  %3 = load ptr, ptr %i.f, align 8, !alias.scope !1725, !nonnull !6, !noundef !6
-  %i.aq = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !1725
+  call void @llvm.experimental.noalias.scope.decl(metadata !1725)
+  %i.aq = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !1722
   %i.ar = icmp eq i64 %i.aq, 1
   br i1 %i.ar, label %bb.an, label %common.resume
 
@@ -1742,11 +1742,11 @@ bb.al:                                            ; preds = %_RINvNtCskKLDkoKarT
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsl8OoimOLbh_6qdrant5actix4auth9ActixAuthEBH_.exit: ; preds = %bb.ae
   %i.ap = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !1920)
+  %.pre = load ptr, ptr %i.g, align 8, !alias.scope !1920
   call void @llvm.experimental.noalias.scope.decl(metadata !1921)
   call void @llvm.experimental.noalias.scope.decl(metadata !1922)
-  %3 = load ptr, ptr %i.g, align 8, !alias.scope !1923, !nonnull !6, !noundef !6
-  %i.aq = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !1923
+  call void @llvm.experimental.noalias.scope.decl(metadata !1923)
+  %i.aq = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !1920
   %i.ar = icmp eq i64 %i.aq, 1
   br i1 %i.ar, label %bb.am, label %common.resume
 
@@ -2149,11 +2149,11 @@ bb.ay:                                            ; preds = %_RINvNtCskKLDkoKarT
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsl8OoimOLbh_6qdrant8settings13ServiceConfigEEB1i_.exit: ; preds = %bb.aq
   %i.be = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !2319)
+  %.pre = load ptr, ptr %i.i, align 8, !alias.scope !2319
   call void @llvm.experimental.noalias.scope.decl(metadata !2320)
   call void @llvm.experimental.noalias.scope.decl(metadata !2321)
-  %3 = load ptr, ptr %i.i, align 8, !alias.scope !2322, !nonnull !6, !noundef !6
-  %i.bf = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !2322
+  call void @llvm.experimental.noalias.scope.decl(metadata !2322)
+  %i.bf = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !2319
   %i.bg = icmp eq i64 %i.bf, 1
   br i1 %i.bg, label %bb.az, label %common.resume
 
@@ -2556,11 +2556,11 @@ bb.ay:                                            ; preds = %bb.bb, %bb.az, %bb.
 .body63:                                          ; preds = %bb.ar
   %i.bb = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !3744)
+  %.pre = load ptr, ptr %i.h, align 8, !alias.scope !3744
   call void @llvm.experimental.noalias.scope.decl(metadata !3745)
   call void @llvm.experimental.noalias.scope.decl(metadata !3746)
-  %3 = load ptr, ptr %i.h, align 8, !alias.scope !3747, !nonnull !6, !noundef !6
-  %i.bc = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !3747
+  call void @llvm.experimental.noalias.scope.decl(metadata !3747)
+  %i.bc = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !3744
   %i.bd = icmp eq i64 %i.bc, 1
   br i1 %i.bd, label %bb.az, label %common.resume
 
@@ -2601,7 +2601,7 @@ bb.a:
   %i.f = alloca [8 x i8], align 8                 ; 4 uses
   %i.g = alloca [8 x i8], align 8                 ; 4 uses
   %i.h = alloca [128 x i8], align 8               ; 8 uses
-  %i.i = alloca [8 x i8], align 8                 ; 12 uses
+  %i.i = alloca [8 x i8], align 8                 ; 11 uses
   %i.j = alloca [24 x i8], align 8                ; 4 uses
   %.sroa.6107 = alloca [120 x i8], align 8        ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 136 ; 10 uses
@@ -2890,7 +2890,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 bb.ak:                                            ; preds = %bb.ah
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 144
-  %i.ao = load ptr, ptr %i.an, align 8, !alias.scope !3833, !nonnull !6, !noundef !6
+  %i.ao = load ptr, ptr %i.an, align 8, !alias.scope !3833, !nonnull !6, !noundef !6 ; 2 uses
   store i64 3, ptr %i.k, align 8, !alias.scope !3835
   store ptr %i.ao, ptr %i.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
@@ -3007,12 +3007,11 @@ bb.at:                                            ; preds = %bb.ap
   br i1 %i.bf, label %bb.au, label %bb.av, !prof !26
 
 bb.au:                                            ; preds = %bb.at
-  %3 = load ptr, ptr %i.i, align 8, !nonnull !6, !noundef !6
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(128) %0, ptr noundef nonnull align 8 dereferenceable(128) %i.h, i64 128, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   %.sroa.422.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 128
-  store ptr %3, ptr %.sroa.422.0..sroa_idx, align 8
+  store ptr %i.ao, ptr %.sroa.422.0..sroa_idx, align 8
   %.sroa.523.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 136
   store i8 %i.bc, ptr %.sroa.523.0..sroa_idx, align 8
   %.sroa.624.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 137
@@ -3415,10 +3414,10 @@ begin_hunk_5_@llvm.experimental.noalias.scope.decl
 !1235 = !{!1186}
 !1236 = !{!1188}
 !1237 = !{!1188, !1186, !1184}
-!1238 = !{!1190}
-!1239 = !{!1192}
-!1240 = !{!1194}
-!1241 = !{!1194, !1192, !1190}
+!1238 = !{!1194, !1192, !1190}
+!1239 = !{!1190}
+!1240 = !{!1192}
+!1241 = !{!1194}
 !1242 = distinct !{!1242, i1 true, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant"}
 !1243 = distinct !{!1243, !1242, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 0"}
 !1244 = distinct !{!1244, !1242, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 1"}
@@ -3715,10 +3714,10 @@ begin_hunk_5_@llvm.experimental.noalias.scope.decl
 !1535 = !{!1486}
 !1536 = !{!1488}
 !1537 = !{!1488, !1486, !1484}
-!1538 = !{!1490}
-!1539 = !{!1492}
-!1540 = !{!1494}
-!1541 = !{!1494, !1492, !1490}
+!1538 = !{!1494, !1492, !1490}
+!1539 = !{!1490}
+!1540 = !{!1492}
+!1541 = !{!1494}
 !1542 = distinct !{!1542, i1 true, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant"}
 !1543 = distinct !{!1543, !1542, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 0"}
 !1544 = distinct !{!1544, !1542, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 1"}
@@ -3811,10 +3810,10 @@ begin_hunk_5_@llvm.experimental.noalias.scope.decl
 !1631 = !{!1582}
 !1632 = !{!1584}
 !1633 = !{!1584, !1582, !1580}
-!1634 = !{!1586}
-!1635 = !{!1588}
-!1636 = !{!1590}
-!1637 = !{!1590, !1588, !1586}
+!1634 = !{!1590, !1588, !1586}
+!1635 = !{!1586}
+!1636 = !{!1588}
+!1637 = !{!1590}
 !1638 = distinct !{!1638, i1 true, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant"}
 !1639 = distinct !{!1639, !1638, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 0"}
 !1640 = distinct !{!1640, !1638, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 1"}
@@ -3899,10 +3898,10 @@ begin_hunk_5_@llvm.experimental.noalias.scope.decl
 !1719 = !{!1676}
 !1720 = !{!1678}
 !1721 = !{!1678, !1676, !1674}
-!1722 = !{!1680}
-!1723 = !{!1682}
-!1724 = !{!1684}
-!1725 = !{!1684, !1682, !1680}
+!1722 = !{!1684, !1682, !1680}
+!1723 = !{!1680}
+!1724 = !{!1682}
+!1725 = !{!1684}
 !1726 = distinct !{!1726, i1 true, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant"}
 !1727 = distinct !{!1727, !1726, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 0"}
 !1728 = distinct !{!1728, !1726, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 1"}
@@ -4097,10 +4096,10 @@ begin_hunk_5_@llvm.experimental.noalias.scope.decl
 !1917 = !{!1868}
 !1918 = !{!1870}
 !1919 = !{!1870, !1868, !1866}
-!1920 = !{!1872}
-!1921 = !{!1874}
-!1922 = !{!1876}
-!1923 = !{!1876, !1874, !1872}
+!1920 = !{!1876, !1874, !1872}
+!1921 = !{!1872}
+!1922 = !{!1874}
+!1923 = !{!1876}
 !1924 = distinct !{!1924, i1 true, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant"}
 !1925 = distinct !{!1925, !1924, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 0"}
 !1926 = distinct !{!1926, !1924, !"_RNvXs0_NtNtCs2tOeTMwhwEo_11actix_utils6future5readyINtB5_5ReadyINtNtCskKLDkoKarTP_4core6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1G_5error5error5ErrorEENtNtNtB14_6future6future6Future4pollCsl8OoimOLbh_6qdrant: argument 1"}
@@ -4496,10 +4495,10 @@ begin_hunk_5_@llvm.experimental.noalias.scope.decl
 !2316 = !{!2248}
 !2317 = !{!2250}
 !2318 = !{!2250, !2248, !2246}
-!2319 = !{!2252}
-!2320 = !{!2254}
-!2321 = !{!2256}
-!2322 = !{!2256, !2254, !2252}
+!2319 = !{!2256, !2254, !2252}
+!2320 = !{!2252}
+!2321 = !{!2254}
+!2322 = !{!2256}
 !2323 = !{!2258}
 !2324 = !{!2260}
 !2325 = !{!2262}
@@ -4902,10 +4901,10 @@ begin_hunk_6_@llvm.experimental.noalias.scope.decl
 !3741 = !{!3677}
 !3742 = !{!3679}
 !3743 = !{!3679, !3677, !3675}
-!3744 = !{!3681}
-!3745 = !{!3683}
-!3746 = !{!3685}
-!3747 = !{!3685, !3683, !3681}
+!3744 = !{!3685, !3683, !3681}
+!3745 = !{!3681}
+!3746 = !{!3683}
+!3747 = !{!3685}
 !3748 = !{!3687}
 !3749 = !{!3689}
 !3750 = !{!3691}

@@ -206,7 +206,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph, %switch.lookup
-  %.sroa.0.031 = phi ptr [ %i.h, %.lr.ph ], [ %i.v, %switch.lookup ] ; 10 uses
+  %.sroa.0.031 = phi ptr [ %i.h, %.lr.ph ], [ %i.v, %switch.lookup ] ; 9 uses
   %.sroa.04.030 = phi i32 [ %i.o, %.lr.ph ], [ %.sroa.34.0.i, %switch.lookup ]
   %i.v = getelementptr inbounds nuw i8, ptr %.sroa.0.031, i64 144 ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.sroa.0.031, i64 72
@@ -239,7 +239,7 @@ bb.c:                                             ; preds = %bb.b
 
 _RNvXs12_NtCskLngH8kgpZI_15ruff_python_ast9generatedNtB6_4ExprNtNtCs2MoD74u7shA_14ruff_text_size6traits6Ranged5range.exit13: ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
-  %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.0.031, i64 32
+  %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.0.031, i64 32 ; 2 uses
   %i.af = getelementptr inbounds nuw i8, ptr %.sroa.0.031, i64 36
   %.sroa.0.0.i10 = load i32, ptr %i.ae, align 8, !noundef !6
   %.sroa.34.0.i11 = load i32, ptr %i.af, align 4, !noundef !6
@@ -304,8 +304,7 @@ switch.lookup74:                                  ; preds = %.noexc14
   br label %bb.h
 
 bb.g:                                             ; preds = %.noexc14
-  %2 = getelementptr inbounds nuw i8, ptr %.sroa.0.031, i64 32
-  %i.bd = load i32, ptr %2, align 8, !noalias !6532, !noundef !6
+  %i.bd = load i32, ptr %i.ae, align 8, !noalias !6532, !noundef !6
   %i.be = add i32 %i.bd, 1
   br label %bb.h
 

@@ -204,107 +204,78 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.d = getelementptr i8, ptr %0, i64 152
   %.val.i = load i32, ptr %i.d, align 8
   switch i32 %.val.i, label %intel_encoder_is_dig_port.exit.thread.fold.split.i [
-    i32 10, label %enc_to_dig_port.exit.a
-    i32 7, label %enc_to_dig_port.exit.a
-    i32 8, label %enc_to_dig_port.exit.a
-    i32 6, label %enc_to_dig_port.exit.a
+    i32 10, label %enc_to_dig_port.exit
+    i32 7, label %enc_to_dig_port.exit
+    i32 8, label %enc_to_dig_port.exit
+    i32 6, label %enc_to_dig_port.exit
     i32 11, label %bb.d
   ]
 
 bb.d:                                             ; preds = %bb.c
   %i.e = getelementptr i8, ptr %0, i64 512
   %i.f = load ptr, ptr %i.e, align 8
-  br label %enc_to_dig_port.exit.a
+  br label %enc_to_dig_port.exit
 
 intel_encoder_is_dig_port.exit.thread.fold.split.i: ; preds = %bb.c
-  br label %enc_to_dig_port.exit.a
+  br label %enc_to_dig_port.exit
 
-enc_to_dig_port.exit.a:                           ; preds = %bb.c, %bb.c, %bb.c, %bb.c, %bb.d, %intel_encoder_is_dig_port.exit.thread.fold.split.i
+enc_to_dig_port.exit:                             ; preds = %bb.c, %bb.c, %bb.c, %bb.c, %bb.d, %intel_encoder_is_dig_port.exit.thread.fold.split.i
   %.0.i = phi ptr [ %0, %bb.c ], [ %i.f, %bb.d ], [ %0, %bb.c ], [ %0, %bb.c ], [ %0, %bb.c ], [ null, %intel_encoder_is_dig_port.exit.thread.fold.split.i ]
   %2 = getelementptr i8, ptr %.0.i, i64 4304
   %3 = load ptr, ptr %2, align 8
-  %4 = tail call i32 %3(ptr noundef %0, ptr noundef %1) #13 ; 8 uses
-  %5 = getelementptr i8, ptr %i.c, i64 1160       ; 8 uses
+  %4 = tail call i32 %3(ptr noundef %0, ptr noundef %1) #13 ; 11 uses
+  %5 = getelementptr i8, ptr %i.c, i64 1160
   %6 = load ptr, ptr %5, align 8
   %7 = getelementptr i8, ptr %6, i64 46
   %8 = load i16, ptr %7, align 2
   %9 = and i16 %8, 8
   %.not21 = icmp eq i16 %9, 0
-  %. = select i1 %.not21, i32 33554432, i32 65536
-  %10 = and i32 %4, %.
-  %.not22 = icmp ne i32 %10, 0
-  %spec.select29 = zext i1 %.not22 to i32         ; 2 uses
-  %11 = load ptr, ptr %5, align 8
-  %12 = getelementptr i8, ptr %11, i64 46
-  %13 = load i16, ptr %12, align 2
-  %14 = and i16 %13, 8
-  %.not21.1 = icmp eq i16 %14, 0
-  %.sink41 = select i1 %.not21.1, i32 8388608, i32 16
-  %15 = and i32 %4, %.sink41
-  %.not22.1 = icmp eq i32 %15, 0
-  %16 = or disjoint i32 %spec.select29, 2
-  %spec.select31 = select i1 %.not22.1, i32 %spec.select29, i32 %16 ; 2 uses
-  %17 = load ptr, ptr %5, align 8
-  %18 = getelementptr i8, ptr %17, i64 46
-  %19 = load i16, ptr %18, align 2
-  %20 = and i16 %19, 8
-  %.not21.2 = icmp eq i16 %20, 0
-  %i.g = and i32 %4, 1048576
-  %.not23.2 = icmp eq i32 %i.g, 0
-  %or.cond = select i1 %.not21.2, i1 true, i1 %.not23.2
-  %21 = or disjoint i32 %spec.select31, 4
-  %.1.2 = select i1 %or.cond, i32 %spec.select31, i32 %21 ; 2 uses
-  %22 = load ptr, ptr %5, align 8
-  %23 = getelementptr i8, ptr %22, i64 46
-  %24 = load i16, ptr %23, align 2
-  %25 = and i16 %24, 8
-  %.not21.3 = icmp eq i16 %25, 0
-  %i.h = and i32 %4, 8388608
-  %.not23.3 = icmp eq i32 %i.h, 0
-  %or.cond32 = select i1 %.not21.3, i1 true, i1 %.not23.3
-  %i.i = or disjoint i32 %.1.2, 8
-  %.1.3 = select i1 %or.cond32, i32 %.1.2, i32 %i.i ; 2 uses
-  %26 = load ptr, ptr %5, align 8
-  %27 = getelementptr i8, ptr %26, i64 46
-  %28 = load i16, ptr %27, align 2
-  %29 = and i16 %28, 8
-  %.not21.4 = icmp eq i16 %29, 0
-  %.sink42 = select i1 %.not21.4, i32 2097152, i32 4096
-  %i.j = and i32 %4, %.sink42
-  %.not22.4 = icmp eq i32 %i.j, 0
-  %i.k = or i32 %.1.3, 16
-  %spec.select34 = select i1 %.not22.4, i32 %.1.3, i32 %i.k ; 2 uses
-  %30 = load ptr, ptr %5, align 8
-  %31 = getelementptr i8, ptr %30, i64 46
-  %32 = load i16, ptr %31, align 2
-  %33 = and i16 %32, 8
-  %.not21.5 = icmp eq i16 %33, 0
-  %.sink43 = select i1 %.not21.5, i32 16777216, i32 1
-  %i.l = and i32 %4, %.sink43
-  %.not22.5 = icmp eq i32 %i.l, 0
-  %i.m = or i32 %spec.select34, 32
-  %spec.select36 = select i1 %.not22.5, i32 %spec.select34, i32 %i.m ; 2 uses
-  %34 = load ptr, ptr %5, align 8
-  %35 = getelementptr i8, ptr %34, i64 46
-  %36 = load i16, ptr %35, align 2
-  %37 = and i16 %36, 8
-  %.not21.6 = icmp eq i16 %37, 0
-  %.sink44 = select i1 %.not21.6, i32 4194304, i32 256
-  %i.n = and i32 %4, %.sink44
-  %.not22.6 = icmp eq i32 %i.n, 0
-  %i.o = or i32 %spec.select36, 64
-  %spec.select38 = select i1 %.not22.6, i32 %spec.select36, i32 %i.o ; 2 uses
-  %38 = load ptr, ptr %5, align 8
-  %39 = getelementptr i8, ptr %38, i64 46
-  %40 = load i16, ptr %39, align 2
-  %41 = and i16 %40, 8
-  %.not21.7 = icmp eq i16 %41, 0
-  %i.p = and i32 %4, 268435456
-  %.not23.7 = icmp eq i32 %i.p, 0
-  %or.cond39 = select i1 %.not21.7, i1 true, i1 %.not23.7
-  %i.q = or i32 %spec.select38, 128
-  %.1.7 = select i1 %or.cond39, i32 %spec.select38, i32 %i.q
-  ret i32 %.1.7
+  br i1 %.not21, label %g4x_infoframe_enable.exit, label %enc_to_dig_port.exit.a
+
+enc_to_dig_port.exit.a:                           ; preds = %enc_to_dig_port.exit
+  %10 = lshr i32 %4, 16
+  %i.g = and i32 %10, 1
+  %11 = lshr i32 %4, 3
+  %i.h = and i32 %11, 2
+  %i.i = or disjoint i32 %i.g, %i.h
+  %12 = lshr i32 %4, 18
+  %i.j = and i32 %12, 4
+  %i.k = or disjoint i32 %i.i, %i.j
+  %13 = lshr i32 %4, 20
+  %i.l = and i32 %13, 8
+  %i.m = or disjoint i32 %i.k, %i.l
+  %14 = lshr i32 %4, 8
+  %i.n = and i32 %14, 16
+  %i.o = or disjoint i32 %i.m, %i.n
+  %15 = shl i32 %4, 5
+  %i.p = and i32 %15, 32
+  %i.q = or disjoint i32 %i.o, %i.p
+  br label %g4x_infoframe_enable.exit.7
+
+g4x_infoframe_enable.exit:                        ; preds = %enc_to_dig_port.exit
+  %16 = lshr i32 %4, 25
+  %.lobit54 = and i32 %16, 1
+  %17 = lshr i32 %4, 22
+  %18 = and i32 %17, 2
+  %.1.3.ph = or disjoint i32 %.lobit54, %18
+  %19 = lshr i32 %4, 17
+  %20 = and i32 %19, 16
+  %.1.4.ph = or disjoint i32 %.1.3.ph, %20
+  br label %g4x_infoframe_enable.exit.7
+
+g4x_infoframe_enable.exit.7:                      ; preds = %g4x_infoframe_enable.exit, %enc_to_dig_port.exit.a
+  %.sink60 = phi i32 [ 19, %g4x_infoframe_enable.exit ], [ 2, %enc_to_dig_port.exit.a ]
+  %.sink59 = phi i32 [ 32, %g4x_infoframe_enable.exit ], [ 64, %enc_to_dig_port.exit.a ]
+  %.1.4.ph.sink = phi i32 [ %.1.4.ph, %g4x_infoframe_enable.exit ], [ %i.q, %enc_to_dig_port.exit.a ]
+  %.sink = phi i32 [ 16, %g4x_infoframe_enable.exit ], [ 21, %enc_to_dig_port.exit.a ]
+  %.sink56 = phi i32 [ 64, %g4x_infoframe_enable.exit ], [ 128, %enc_to_dig_port.exit.a ]
+  %21 = lshr i32 %4, %.sink60
+  %22 = and i32 %21, %.sink59
+  %.1.5.ph = or i32 %.1.4.ph.sink, %22
+  %23 = lshr i32 %4, %.sink
+  %24 = and i32 %23, %.sink56
+  %spec.select53 = or i32 %.1.5.ph, %24
+  ret i32 %spec.select53
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong

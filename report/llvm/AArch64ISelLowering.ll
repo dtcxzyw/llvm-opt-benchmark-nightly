@@ -205,23 +205,21 @@ _ZN4llvm15SmallVectorImplINS_15MachineFunction10ArgRegPairEE12assignRemoteEOS3_.
 
 bb.e:                                             ; preds = %bb.d
   %.not = icmp eq i32 %i.ay, 1
-  br i1 %.not, label %_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i, label %2
+  br i1 %.not, label %bb.f, label %_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i
 
-2:                                                ; preds = %bb.e
-  %3 = zext i32 %i.ay to i64
-  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(121) %i.at, ptr noundef nonnull %i.au, i64 noundef %3, i64 noundef 8) #35
-  br label %_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i
-
-_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i: ; preds = %bb.e, %2
+_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i: ; preds = %bb.e
+  %2 = zext i32 %i.ay to i64
+  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(121) %i.at, ptr noundef nonnull %i.au, i64 noundef %2, i64 noundef 8) #35
   %i.bg = load i32, ptr %i.ax, align 8, !tbaa !413 ; 2 uses
+  %.pre39 = zext i32 %i.bg to i64
   %.not.i.i.i15 = icmp eq i32 %i.bg, 0
   br i1 %.not.i.i.i15, label %_ZN4llvm23SmallVectorTemplateBaseINS_15MachineFunction10ArgRegPairELb1EE18uninitialized_moveIPS2_S5_EEvT_S6_T0_.exit.i, label %bb.f
 
-bb.f:                                             ; preds = %_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i
-  %4 = zext i32 %i.bg to i64
+bb.f:                                             ; preds = %bb.e, %_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i
+  %.pre-phi4057 = phi i64 [ %.pre39, %_ZSt4moveIPN4llvm15MachineFunction10ArgRegPairES3_ET0_T_S5_S4_.exit34.i ], [ 1, %bb.e ]
   %i.bh = load ptr, ptr %i.az, align 8, !tbaa !62
   %i.bi = load ptr, ptr %i.at, align 8, !tbaa !62
-  %gepdiff.i17 = shl nuw nsw i64 %4, 3
+  %gepdiff.i17 = shl nuw nsw i64 %.pre-phi4057, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bi, ptr align 4 %i.bh, i64 %gepdiff.i17, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_15MachineFunction10ArgRegPairELb1EE18uninitialized_moveIPS2_S5_EEvT_S6_T0_.exit.i
 
