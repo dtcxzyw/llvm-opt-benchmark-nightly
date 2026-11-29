@@ -206,11 +206,15 @@ bb.ae:                                            ; preds = %bb.ad
 bb.af:                                            ; preds = %bb.ad
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.em, ptr noundef nonnull align 8 dereferenceable(64) %i.ai, i64 64, i1 false), !noalias !45091
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai), !noalias !45090
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.ed, i64 1)
-  switch i64 %4, label %bb.ag [
+  switch i64 %i.ed, label %default.unreachable [
+    i64 1, label %bb.ai
+    i64 2, label %bb.aj
     i64 0, label %bb.ai
-    i64 1, label %bb.aj
+    i64 3, label %bb.ag
   ]
+
+default.unreachable:                              ; preds = %bb.af
+  unreachable
 
 bb.ag:                                            ; preds = %bb.af
   %i.ep = icmp eq i64 %.sroa.6.i.sroa.0.0.copyload.i, 0
@@ -220,7 +224,7 @@ bb.ah:                                            ; preds = %bb.ag
   call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.6.i.sroa.7.0.copyload.i, i64 noundef %.sroa.6.i.sroa.0.0.copyload.i, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !45094
   br label %.thread532.i
 
-bb.ai:                                            ; preds = %bb.af
+bb.ai:                                            ; preds = %bb.af, %bb.af
   call fastcc void @"_ZN4core3ptr55drop_in_place$LT$gix_credentials..protocol..Context$GT$17h60dd232bcdeb8216E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(192) %i.al), !noalias !45091
   br label %.thread532.i
 
@@ -623,17 +627,18 @@ bb.a:
   %i.d = load ptr, ptr %0, align 8, !nonnull !47, !align !48, !noundef !47 ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !47450)
   %i.e = load i64, ptr %i.d, align 8, !range !107, !alias.scope !47450, !noundef !47
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.e, i64 2)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.e, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %bb.c
+    i64 4, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !47451
   store ptr %i.d, ptr %i.c, align 8, !noalias !47451
   %i.f = call noundef zeroext i1 @_ZN4core3fmt9Formatter25debug_tuple_field1_finish17h8f1f32fd9454ecadE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @1572, i64 noundef 13, ptr noundef nonnull align 1 %i.c, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @1571)
@@ -1036,10 +1041,13 @@ bb.bu:                                            ; preds = %bb.a
   %i.gg = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !58875)
   %i.gh = load i64, ptr %i.gg, align 8, !range !109, !alias.scope !58875, !noundef !47 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.gh, i64 4)
-  switch i64 %1, label %bb.bv [
+  switch i64 %i.gh, label %bb.bv [
+    i64 4, label %bb.bx
+    i64 5, label %bb.dm
     i64 0, label %bb.bx
-    i64 1, label %bb.dm
+    i64 1, label %bb.bx
+    i64 2, label %bb.bx
+    i64 3, label %bb.bx
   ]
 
 bb.bv:                                            ; preds = %bb.bu
@@ -1053,7 +1061,7 @@ bb.bw:                                            ; preds = %bb.bv
   tail call void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17hc4d6b9640ccaa233E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(8) %i.gl)
   br label %"_ZN4core3ptr43drop_in_place$LT$gix_diff..index..Error$GT$17h7b91a00043d2f95cE.exit"
 
-bb.bx:                                            ; preds = %bb.bu
+bb.bx:                                            ; preds = %bb.bu, %bb.bu, %bb.bu, %bb.bu, %bb.bu
   tail call void @llvm.experimental.noalias.scope.decl(metadata !58877)
   %i.gm = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses
   switch i64 %i.gh, label %bb.by [
@@ -1456,11 +1464,15 @@ bb.k:                                             ; preds = %"_ZN4core3ptr93drop
 define internal fastcc void @"_ZN4core3ptr52drop_in_place$LT$gix_credentials..helper..Action$GT$17hc17e0d647ba4effdE"(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(192) %0) unnamed_addr #6 personality ptr @rust_eh_personality !guid !59290 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !88, !noundef !47
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.d
+    i64 2, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1476,7 +1488,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i, i64 noundef %.val.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !59293
   br label %"_ZN4core3ptr43drop_in_place$LT$bstr..bstring..BString$GT$17h58cadbacf66edebfE.exit"
 
-bb.d:                                             ; preds = %bb.a
+bb.d:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @"_ZN4core3ptr55drop_in_place$LT$gix_credentials..protocol..Context$GT$17h60dd232bcdeb8216E"(ptr noalias noundef align 8 dereferenceable(192) %0)
   br label %"_ZN4core3ptr43drop_in_place$LT$bstr..bstring..BString$GT$17h58cadbacf66edebfE.exit"
 
@@ -1879,10 +1891,11 @@ bb.r:                                             ; preds = %bb.c
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !62019)
   %i.an = load i64, ptr %i.am, align 8, !range !107, !alias.scope !62020, !noundef !47 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.an, i64 2)
-  switch i64 %1, label %bb.s [
+  switch i64 %i.an, label %bb.s [
+    i64 2, label %bb.t
+    i64 3, label %bb.z
     i64 0, label %bb.t
-    i64 1, label %bb.z
+    i64 1, label %bb.t
   ]
 
 bb.s:                                             ; preds = %bb.r
@@ -1890,7 +1903,7 @@ bb.s:                                             ; preds = %bb.r
   tail call void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17hc4d6b9640ccaa233E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(8) %i.ao)
   br label %"_ZN4core3ptr53drop_in_place$LT$gix_credentials..protocol..Error$GT$17hd64288ea48a9c23cE.exit"
 
-bb.t:                                             ; preds = %bb.r
+bb.t:                                             ; preds = %bb.r, %bb.r, %bb.r
   tail call void @llvm.experimental.noalias.scope.decl(metadata !62021)
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   switch i64 %i.an, label %bb.u [
@@ -2293,15 +2306,18 @@ bb.c:                                             ; preds = %bb.b
 define internal void @"_ZN4core3ptr70drop_in_place$LT$gix_odb..store_impls..dynamic..find..error..Error$GT$17h943a29bea9bc2d3cE"(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(56) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !65359 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !155, !noundef !47 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 4, label %bb.d
+    i64 5, label %bb.r
+    i64 6, label %bb.t
+    i64 7, label %bb.u
+    i64 8, label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
+    i64 9, label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
+    i64 10, label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
     i64 0, label %bb.d
-    i64 1, label %bb.r
-    i64 2, label %bb.t
-    i64 3, label %bb.u
-    i64 4, label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
-    i64 5, label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
-    i64 6, label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
+    i64 1, label %bb.d
+    i64 2, label %bb.d
+    i64 3, label %bb.d
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -2325,7 +2341,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.c, i64 noundef 56, i64 noundef 8) #67, !noalias !65360
   br label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
 
-bb.d:                                             ; preds = %bb.a
+bb.d:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !65362)
   switch i64 %i.a, label %bb.e [
     i64 0, label %bb.f
@@ -2472,7 +2488,7 @@ bb.u:                                             ; preds = %bb.a
   tail call void @"_ZN4core3ptr42drop_in_place$LT$std..io..error..Error$GT$17hc4d6b9640ccaa233E"(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.aq)
   br label %"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit"
 
-"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit": ; preds = %bb.s, %bb.r, %bb.q, %bb.p, %bb.n, %"_ZN4core3ptr55drop_in_place$LT$gix_features..zlib..inflate..Error$GT$17h392de42652cd4a4aE.exit.i", %"_ZN4core3ptr44drop_in_place$LT$gix_object..kind..Error$GT$17hf9498c08984d125eE.exit.sink.split.i.i", %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.d, %bb.u, %bb.t, %"_ZN4core3ptr95drop_in_place$LT$alloc..boxed..Box$LT$gix_odb..store_impls..dynamic..find..error..Error$GT$$GT$17h378381440f7f700bE.exit", %bb.a, %bb.a, %bb.a
+"_ZN4core3ptr61drop_in_place$LT$gix_odb..store_impls..loose..find..Error$GT$17h82ea71223101f7f4E.exit": ; preds = %bb.s, %bb.r, %bb.q, %bb.p, %bb.n, %"_ZN4core3ptr55drop_in_place$LT$gix_features..zlib..inflate..Error$GT$17h392de42652cd4a4aE.exit.i", %"_ZN4core3ptr44drop_in_place$LT$gix_object..kind..Error$GT$17hf9498c08984d125eE.exit.sink.split.i.i", %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.d, %bb.a, %bb.a, %bb.a, %bb.u, %bb.t, %"_ZN4core3ptr95drop_in_place$LT$alloc..boxed..Box$LT$gix_odb..store_impls..dynamic..find..error..Error$GT$$GT$17h378381440f7f700bE.exit"
   ret void
 }
 
@@ -2875,22 +2891,25 @@ bb.a:
   %i.g = alloca [8 x i8], align 8                 ; 4 uses
   %i.h = alloca [8 x i8], align 8                 ; 4 uses
   %i.i = load i64, ptr %0, align 8, !range !155, !noundef !47
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.i, i64 4)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.i, label %default.unreachable [
+    i64 4, label %bb.b
+    i64 5, label %bb.c
+    i64 6, label %bb.d
+    i64 7, label %bb.e
+    i64 8, label %bb.f
+    i64 9, label %bb.g
+    i64 10, label %bb.h
+    i64 11, label %bb.i
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.e
-    i64 4, label %bb.f
-    i64 5, label %bb.g
-    i64 6, label %bb.h
-    i64 7, label %bb.i
+    i64 1, label %bb.b
+    i64 2, label %bb.b
+    i64 3, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   store ptr %0, ptr %i.h, align 8
   %i.j = call noundef zeroext i1 @_ZN4core3fmt9Formatter25debug_tuple_field1_finish17h8f1f32fd9454ecadE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @2506, i64 noundef 5, ptr noundef nonnull align 1 %i.h, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @2505)

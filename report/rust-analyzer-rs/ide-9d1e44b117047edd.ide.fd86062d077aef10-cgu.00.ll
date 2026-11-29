@@ -205,10 +205,13 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtCscAsMj0W7j8b_3std11collections
 define internal fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide11annotations10AnnotationEBF_(ptr noalias nofree noundef nonnull align 8 dereferenceable(160) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !1899 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !1900, !alias.scope !1901, !noundef !8
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 4, label %bb.d
+    i64 5, label %bb.m
     i64 0, label %bb.d
-    i64 1, label %bb.m
+    i64 1, label %bb.d
+    i64 2, label %bb.d
+    i64 3, label %bb.d
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -221,7 +224,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvXs1_NtCsbSS6DM8SDEO_5alloc7raw_vecINtB5_6RawVecINtNtCs33K2ylI4knu_10hir_expand5files16FileRangeWrapperNtCs4sl5YdnrCxp_3vfs6FileIdEENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCslLuZgPVt6hg_3ide(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.b)
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide11annotations14AnnotationKindEBF_.exit
 
-bb.d:                                             ; preds = %bb.a
+bb.d:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 64
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide17navigation_target16NavigationTargetEBF_(ptr noalias nofree noundef align 8 dereferenceable(80) %i.e)
           to label %bb.f unwind label %bb.e
@@ -624,12 +627,15 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringEC
 define internal fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide5hover11HoverActionEBF_(ptr noalias nofree noundef nonnull align 8 dereferenceable(152) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !2007 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !38, !noundef !8
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4)
-  switch i64 %1, label %default.unreachable [
+  switch i64 %i.a, label %default.unreachable [
+    i64 4, label %bb.c
+    i64 5, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
+    i64 6, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
     i64 0, label %bb.c
-    i64 1, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
-    i64 2, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
-    i64 3, label %bb.b
+    i64 1, label %bb.c
+    i64 2, label %bb.c
+    i64 3, label %bb.c
+    i64 7, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
@@ -640,7 +646,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataEEB1c_(ptr noalias nofree noundef align 8 dereferenceable(24) %i.b)
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 64
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide17navigation_target16NavigationTargetEBF_(ptr noalias nofree noundef align 8 dereferenceable(80) %i.c)
           to label %bb.e unwind label %bb.d
@@ -1043,18 +1049,21 @@ bb.d:                                             ; preds = %bb.c
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7044)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i.i.i)
   %i.an = load i64, ptr %.sroa.014.086.i, align 8, !range !38, !alias.scope !7045, !noundef !8 ; 4 uses
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.an, i64 4)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.an, label %default.unreachable [
+    i64 4, label %bb.e
+    i64 5, label %bb.ab
+    i64 6, label %bb.ac
+    i64 7, label %bb.ad
     i64 0, label %bb.e
-    i64 1, label %bb.ab
-    i64 2, label %bb.ac
-    i64 3, label %bb.ad
+    i64 1, label %bb.e
+    i64 2, label %bb.e
+    i64 3, label %bb.e
   ]
 
 default.unreachable:                              ; preds = %bb.d
   unreachable
 
-bb.e:                                             ; preds = %bb.d
+bb.e:                                             ; preds = %bb.d, %bb.d, %bb.d, %bb.d, %bb.d
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7046)
   %i.ao = getelementptr inbounds nuw i8, ptr %.sroa.014.086.i, i64 144
   %i.ap = load i8, ptr %i.ao, align 8, !range !21, !alias.scope !7047, !noundef !8
@@ -1335,10 +1344,10 @@ _RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverG
   br label %bb.al
 
 bb.al:                                            ; preds = %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i, %bb.ac, %bb.ab, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i
-  %.sroa.15.0.i = phi i8 [ %i.ap, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ], [ undef, %bb.ab ], [ undef, %bb.ac ], [ undef, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ]
-  %.sroa.1224.0.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ], [ undef, %bb.ab ], [ undef, %bb.ac ], [ undef, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ]
-  %.sroa.015.0.i = phi i64 [ %i.an, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ], [ 5, %bb.ab ], [ 6, %bb.ac ], [ 7, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ]
-  %i.cq = phi <2 x i32> [ %i.bq, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ], [ %i.bs, %bb.ab ], [ %i.bu, %bb.ac ], [ %i.cp, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ]
+  %.sroa.15.0.i = phi i8 [ undef, %bb.ab ], [ undef, %bb.ac ], [ undef, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ], [ %i.ap, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ]
+  %.sroa.1224.0.i = phi i64 [ undef, %bb.ab ], [ undef, %bb.ac ], [ undef, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ], [ %.sroa.0.0.i.i.i, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ]
+  %.sroa.015.0.i = phi i64 [ 5, %bb.ab ], [ 6, %bb.ac ], [ 7, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ], [ %i.an, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ]
+  %i.cq = phi <2 x i32> [ %i.bs, %bb.ab ], [ %i.bu, %bb.ac ], [ %i.cp, %_RNvXsb_NtCsbSS6DM8SDEO_5alloc3vecINtB5_3VecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtCshzWfHUSfYae_4core5clone5Clone5cloneBJ_.exit.i.i ], [ %i.bq, %_RNvXs3_NtCslLuZgPVt6hg_3ide9runnablesNtB5_8RunnableNtNtCshzWfHUSfYae_4core5clone5Clone5clone.exit.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.i.i.i)
   %i.cr = getelementptr inbounds nuw [152 x i8], ptr %i.x, i64 %.sroa.7.083.i ; 8 uses
   %.sroa.644.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.cr, i64 16

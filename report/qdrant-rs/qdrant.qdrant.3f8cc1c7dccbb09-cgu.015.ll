@@ -204,22 +204,23 @@ _RINvXs2J_NtNtCskKLDkoKarTP_4core5slice4iterINtB7_4IterNtNtNtCsPYQCUnoTxQ_10coll
 define internal fastcc noundef i64 @_RNvMs1_NtNtNtCshMzyYDJGtjv_3api4grpc6qdrant9conditionNtB5_14ConditionOneOf11encoded_len(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(416) %0) unnamed_addr #3 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !54, !noundef !11 ; 3 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %default.unreachable [
+  switch i64 %i.a, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %bb.aq
+    i64 4, label %bb.as
+    i64 5, label %bb.av
+    i64 6, label %bb.bc
+    i64 7, label %bb.be
+    i64 8, label %bb.bo
+    i64 9, label %bb.bq
     i64 0, label %bb.b
-    i64 1, label %bb.aq
-    i64 2, label %bb.as
-    i64 3, label %bb.av
-    i64 4, label %bb.bc
-    i64 5, label %bb.be
-    i64 6, label %bb.bo
-    i64 7, label %bb.bq
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.f, %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !9069)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !9070)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 320

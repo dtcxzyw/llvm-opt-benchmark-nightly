@@ -204,10 +204,12 @@ bb.bt:                                            ; preds = %bb.bp
 define internal fastcc void @_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core8frontend10checker_io10WorkerNoteECs2bY0lTlZCcA_7con_ron(ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !1491, !noundef !16
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 3)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 3, label %bb.e
+    i64 4, label %bb.g
     i64 0, label %bb.e
-    i64 1, label %bb.g
+    i64 1, label %bb.e
+    i64 2, label %bb.e
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -227,7 +229,7 @@ bb.d:                                             ; preds = %bb.c
   tail call void @_RNvMsn_NtNtCs8bmpqCyVStp_5alloc3rcs3arcINtB5_3ArcNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4name8NameNodeE9drop_slowBR_(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.b)
   br label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs14oev6PcGN6_12con_ron_core6kernel4name4NameEECs2bY0lTlZCcA_7con_ron.exit
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1494)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1495)

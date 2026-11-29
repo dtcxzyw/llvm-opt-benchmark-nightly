@@ -205,12 +205,15 @@ bb.v:                                             ; preds = %.body
 define internal fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide5hover11HoverActionEBF_(ptr noalias nofree noundef nonnull align 8 dereferenceable(152) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !1232 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !51, !noundef !23
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4)
-  switch i64 %1, label %default.unreachable [
+  switch i64 %i.a, label %default.unreachable [
+    i64 4, label %bb.e
+    i64 5, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
+    i64 6, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
     i64 0, label %bb.e
-    i64 1, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
-    i64 2, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
-    i64 3, label %bb.b
+    i64 1, label %bb.e
+    i64 2, label %bb.e
+    i64 3, label %bb.e
+    i64 7, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
@@ -241,7 +244,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtCsl
   tail call void @_RNvXs1_NtCsbSS6DM8SDEO_5alloc7raw_vecINtB5_6RawVecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.b)
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableEBF_.exit
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 64
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide17navigation_target16NavigationTargetEBF_(ptr noalias nofree noundef align 8 dereferenceable(80) %i.e)
           to label %bb.g unwind label %bb.f
@@ -644,23 +647,27 @@ bb.b:                                             ; preds = %_RINvXsr_NtCslLuZgP
   %.sroa.0.034.i.i.i = phi ptr [ %i.ag, %.lr.ph.i.i.i ], [ %i.an, %_RINvXsr_NtCslLuZgPVt6hg_3ide5hoverNtB6_11HoverActionNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtNtNtCscAsMj0W7j8b_3std4hash6random13DefaultHasherEB8_.exit.i.i.i ] ; 28 uses
   %i.an = getelementptr inbounds nuw i8, ptr %.sroa.0.034.i.i.i, i64 152 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !2342)
-  %i.ao = load i64, ptr %.sroa.0.034.i.i.i, align 8, !range !51, !alias.scope !2343, !noalias !2335, !noundef !23 ; 3 uses
-  %i.ap = call i64 @llvm.usub.sat.i64(i64 %i.ao, i64 4) ; 2 uses
+  %i.ao = load i64, ptr %.sroa.0.034.i.i.i, align 8, !range !51, !alias.scope !2343, !noalias !2335, !noundef !23 ; 4 uses
+  %i.ap = call i64 @llvm.usub.sat.i64(i64 %i.ao, i64 4)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !2344
   store i64 %i.ap, ptr %i.s, align 8, !noalias !2344
   call fastcc void @_RNvXs3_NtNtCshzWfHUSfYae_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCslLuZgPVt6hg_3ide(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.v, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.s, i64 noundef 8) #54, !noalias !2345
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !2344
-  switch i64 %i.ap, label %default.unreachable [
+  switch i64 %i.ao, label %default.unreachable [
+    i64 4, label %bb.c
+    i64 5, label %bb.o
+    i64 6, label %bb.p
+    i64 7, label %bb.q
     i64 0, label %bb.c
-    i64 1, label %bb.o
-    i64 2, label %bb.p
-    i64 3, label %bb.q
+    i64 1, label %bb.c
+    i64 2, label %bb.c
+    i64 3, label %bb.c
   ]
 
 default.unreachable:                              ; preds = %bb.b
   unreachable
 
-bb.c:                                             ; preds = %bb.b
+bb.c:                                             ; preds = %bb.b, %bb.b, %bb.b, %bb.b, %bb.b
   call void @llvm.experimental.noalias.scope.decl(metadata !2346)
   %i.aq = getelementptr inbounds nuw i8, ptr %.sroa.0.034.i.i.i, i64 144
   %i.ar = load i8, ptr %i.aq, align 8, !range !47, !alias.scope !2347, !noalias !2335, !noundef !23
@@ -1063,20 +1070,20 @@ _RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3
   invoke void @_RNvXse_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropB10_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.n)
           to label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtCsbSS6DM8SDEO_5alloc3vec9into_iter8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionEEB1t_.exit.thread.i.i unwind label %bb.pd, !noalias !4321
 
-bb.nq:                                            ; preds = %10
+bb.nq:                                            ; preds = %bb.pb
   %i.ads = landingpad { ptr, i32 }
           cleanup
   br label %.body19.thread.i.i
 
 _RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.i.i: ; preds = %bb.op, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.lr.ph.i.i
   %i.adt = phi ptr [ %i.ado, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.lr.ph.i.i ], [ %i.aey, %bb.op ] ; 3 uses
-  %.sroa.0.064.i.i = phi i1 [ false, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.lr.ph.i.i ], [ %.sroa.0.1.i.i, %bb.op ] ; 5 uses
-  %.sroa.01.063.i.i = phi i1 [ false, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.lr.ph.i.i ], [ %.sroa.01.1.i.i, %bb.op ] ; 5 uses
+  %.sroa.0.064.i.i = phi i1 [ false, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.lr.ph.i.i ], [ %.sroa.0.1.i.i, %bb.op ] ; 7 uses
+  %.sroa.01.063.i.i = phi i1 [ false, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.lr.ph.i.i ], [ %.sroa.01.1.i.i, %bb.op ] ; 7 uses
   %.sroa.02.062.i.i = phi i1 [ false, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.lr.ph.i.i ], [ %.sroa.02.1.i.i, %bb.op ] ; 5 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !4322)
   %i.adu = getelementptr inbounds nuw i8, ptr %i.adt, i64 152
   store ptr %i.adu, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !4322, !noalias !4321
-  %.sroa.0.0.copyload30.i.i = load i64, ptr %i.adt, align 8, !noalias !4323 ; 6 uses
+  %.sroa.0.0.copyload30.i.i = load i64, ptr %i.adt, align 8, !noalias !4323 ; 3 uses
   %.sroa.7.0..sroa_idx31.i.i = getelementptr inbounds nuw i8, ptr %i.adt, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(144) %.sroa.7.0..sroa_idx31.i.i, i64 144, i1 false), !noalias !4323
   %.not.i.i281 = icmp eq i64 %.sroa.0.0.copyload30.i.i, -1
@@ -1086,12 +1093,15 @@ bb.nr:                                            ; preds = %_RNvXs4_NtNtCsbSS6D
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !4321
   store i64 %.sroa.0.0.copyload30.i.i, ptr %i.m, align 8, !noalias !4321
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %.sroa.7.0..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(144) %.sroa.7.i.i, i64 144, i1 false), !noalias !4321
-  %8 = call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0.copyload30.i.i, i64 4)
-  switch i64 %8, label %bb.of [
+  switch i64 %.sroa.0.0.copyload30.i.i, label %bb.of [
+    i64 4, label %bb.og
+    i64 5, label %bb.oh
+    i64 6, label %bb.oi
+    i64 7, label %bb.oj
     i64 0, label %bb.og
-    i64 1, label %bb.oh
-    i64 2, label %bb.oi
-    i64 3, label %bb.oj
+    i64 1, label %bb.og
+    i64 2, label %bb.og
+    i64 3, label %bb.og
   ]
 
 _RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.thread.i.i: ; preds = %bb.op, %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.i.i, %bb.np
@@ -1214,20 +1224,20 @@ bb.oe:                                            ; preds = %bb.ob, %bb.oa
 bb.of:                                            ; preds = %bb.nr
   unreachable
 
-bb.og:                                            ; preds = %bb.nr
-  br i1 %.sroa.02.062.i.i, label %bb.oq, label %bb.ok
+bb.og:                                            ; preds = %bb.nr, %bb.nr, %bb.nr, %bb.nr, %bb.nr
+  br i1 %.sroa.02.062.i.i, label %bb.pb, label %bb.ok
 
 bb.oh:                                            ; preds = %bb.nr
-  br i1 %.sroa.0.064.i.i, label %bb.oq, label %bb.or
+  br i1 %.sroa.0.064.i.i, label %bb.pb, label %bb.or
 
 bb.oi:                                            ; preds = %bb.nr
-  br i1 %.sroa.01.063.i.i, label %bb.oq, label %bb.ow
+  br i1 %.sroa.01.063.i.i, label %bb.pb, label %bb.ow
 
 bb.oj:                                            ; preds = %bb.nr
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !4321
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.l, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.i.i, i64 24, i1 false), !noalias !4321
   invoke void @_RINvXs8_NtCs3gqD4ldeioo_8indexmap3setINtB6_8IndexSetNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataNtCsh04pLiDBs3j_10rustc_hash13FxBuildHasherEINtNtNtNtCshzWfHUSfYae_4core4iter6traits7collect6ExtendBO_E6extendINtNtCsbSS6DM8SDEO_5alloc3vec3VecBO_EEBS_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.o, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.l)
-          to label %bb.pb unwind label %.body19.i.i, !noalias !4321
+          to label %bb.oq unwind label %.body19.i.i, !noalias !4321
 
 bb.ok:                                            ; preds = %bb.og
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !4321
@@ -1269,10 +1279,10 @@ bb.oo:                                            ; preds = %bb.ol, %bb.ok
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !4321
   br label %bb.op
 
-bb.op:                                            ; preds = %10, %bb.pa, %bb.ov, %bb.oq, %bb.oo
-  %.sroa.02.1.i.i = phi i1 [ %.sroa.02.062.i.i, %bb.oq ], [ %.sroa.02.062.i.i, %10 ], [ true, %bb.oo ], [ %.sroa.02.062.i.i, %bb.ov ], [ %.sroa.02.062.i.i, %bb.pa ]
-  %.sroa.01.1.i.i = phi i1 [ %.sroa.01.063.i.i, %bb.oq ], [ %.sroa.01.063.i.i, %10 ], [ %.sroa.01.063.i.i, %bb.oo ], [ %.sroa.01.063.i.i, %bb.ov ], [ true, %bb.pa ]
-  %.sroa.0.1.i.i = phi i1 [ %.sroa.0.064.i.i, %bb.oq ], [ %.sroa.0.064.i.i, %10 ], [ %.sroa.0.064.i.i, %bb.oo ], [ true, %bb.ov ], [ %.sroa.0.064.i.i, %bb.pa ]
+bb.op:                                            ; preds = %bb.pb, %bb.pa, %bb.ov, %bb.oq, %bb.oo
+  %.sroa.02.1.i.i = phi i1 [ %.sroa.02.062.i.i, %bb.oq ], [ %.sroa.02.062.i.i, %bb.pb ], [ true, %bb.oo ], [ %.sroa.02.062.i.i, %bb.ov ], [ %.sroa.02.062.i.i, %bb.pa ]
+  %.sroa.01.1.i.i = phi i1 [ %.sroa.01.063.i.i, %bb.oq ], [ %.sroa.01.067.i.i, %bb.pb ], [ %.sroa.01.063.i.i, %bb.oo ], [ %.sroa.01.063.i.i, %bb.ov ], [ true, %bb.pa ]
+  %.sroa.0.1.i.i = phi i1 [ %.sroa.0.064.i.i, %bb.oq ], [ %.sroa.0.069.i.i, %bb.pb ], [ %.sroa.0.064.i.i, %bb.oo ], [ true, %bb.ov ], [ %.sroa.0.064.i.i, %bb.pa ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !4321
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.i.i)
@@ -1281,10 +1291,11 @@ bb.op:                                            ; preds = %10, %bb.pa, %bb.ov,
   %i.aez = icmp eq ptr %i.aey, %i.aex
   br i1 %i.aez, label %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.thread.i.i, label %_RNvXs4_NtNtCsbSS6DM8SDEO_5alloc3vec9into_iterINtB5_8IntoIterNtNtCslLuZgPVt6hg_3ide5hover11HoverActionENtNtNtNtCshzWfHUSfYae_4core4iter6traits8iterator8Iterator4nextB10_.exit.i.i
 
-bb.oq:                                            ; preds = %bb.pb, %bb.oi, %bb.oh, %bb.og
-  %9 = phi i64 [ %.sroa.0.0.copyload30.i.i, %bb.oi ], [ %.sroa.0.0.copyload30.i.i, %bb.oh ], [ %.sroa.0.0.copyload30.i.i, %bb.og ], [ %.pre.i.i, %bb.pb ]
-  %i.afa = icmp eq i64 %9, 7
-  br i1 %i.afa, label %bb.op, label %10
+bb.oq:                                            ; preds = %bb.oj
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4321
+  %.pr.pre.i.i = load i64, ptr %i.m, align 8, !noalias !4321
+  %i.afa = icmp eq i64 %.pr.pre.i.i, 7
+  br i1 %i.afa, label %bb.op, label %bb.pb
 
 bb.or:                                            ; preds = %bb.oh
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !4321
@@ -1352,12 +1363,9 @@ bb.pa:                                            ; preds = %bb.ox, %bb.ow
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !4321
   br label %bb.op
 
-bb.pb:                                            ; preds = %bb.oj
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !4321
-  %.pre.i.i = load i64, ptr %i.m, align 8, !range !51, !noalias !4321
-  br label %bb.oq
-
-10:                                               ; preds = %bb.oq
+bb.pb:                                            ; preds = %bb.oq, %bb.oi, %bb.oh, %bb.og
+  %.sroa.0.069.i.i = phi i1 [ true, %bb.oh ], [ %.sroa.0.064.i.i, %bb.oi ], [ %.sroa.0.064.i.i, %bb.oq ], [ %.sroa.0.064.i.i, %bb.og ]
+  %.sroa.01.067.i.i = phi i1 [ %.sroa.01.063.i.i, %bb.oh ], [ true, %bb.oi ], [ %.sroa.01.063.i.i, %bb.oq ], [ %.sroa.01.063.i.i, %bb.og ]
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide5hover11HoverActionEBF_(ptr noalias nofree noundef align 8 dereferenceable(152) %i.m)
           to label %bb.op unwind label %bb.nq, !noalias !4321
 
@@ -1760,18 +1768,21 @@ bb.a:
   %.sroa.13 = alloca [136 x i8], align 8          ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.13)
   %i.f = load i64, ptr %1, align 8, !range !51, !noundef !23
-  %5 = tail call i64 @llvm.usub.sat.i64(i64 %i.f, i64 4)
-  switch i64 %5, label %default.unreachable [
+  switch i64 %i.f, label %default.unreachable [
+    i64 4, label %bb.b
+    i64 5, label %bb.c
+    i64 6, label %bb.d
+    i64 7, label %bb.e
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.e
+    i64 1, label %bb.b
+    i64 2, label %bb.b
+    i64 3, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @_RNvXNvNtCslLuZgPVt6hg_3ide9runnables1__NtB4_8RunnableNtNtCs6oosyzwIepl_6ide_db10ra_fixture18UpmapFromRaFixture21upmap_from_ra_fixture(ptr noalias nofree noundef nonnull sret([152 x i8]) align 8 captures(none) dereferenceable(152) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(152) %1, ptr noundef nonnull align 8 %2, i32 noundef %3, i32 noundef %4)
   %i.g = load i64, ptr %i.e, align 8, !range !40, !noundef !23 ; 2 uses

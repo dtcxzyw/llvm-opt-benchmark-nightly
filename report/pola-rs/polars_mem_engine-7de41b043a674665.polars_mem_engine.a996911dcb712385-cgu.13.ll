@@ -205,11 +205,14 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.g, %bb.e
   %i.bl = getelementptr inbounds nuw i8, ptr %i.aw, i64 16, !dbg !26319
   %i.bm = load i64, ptr %i.bl, align 16, !dbg !26319, !range !26188, !noalias !26179, !noundef !844
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.bm, i64 4), !dbg !26319
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.bm, label %default.unreachable [
+    i64 4, label %bb.h
+    i64 5, label %bb.i
+    i64 6, label %bb.j
     i64 0, label %bb.h
-    i64 1, label %bb.i
-    i64 2, label %bb.j
+    i64 1, label %bb.h
+    i64 2, label %bb.h
+    i64 3, label %bb.h
   ], !dbg !26320
 
 .thread.i.i:                                      ; preds = %bb.ea, %.body269.i.i, %.thread323.i.i, %bb.w
@@ -225,7 +228,7 @@ bb.g:                                             ; preds = %bb.d
 default.unreachable:                              ; preds = %bb.f
   unreachable
 
-bb.h:                                             ; preds = %bb.f
+bb.h:                                             ; preds = %bb.f, %bb.f, %bb.f, %bb.f, %bb.f
   %i.bn = getelementptr inbounds nuw i8, ptr %i.aw, i64 136, !dbg !26325
   %i.bo = load i8, ptr %i.bn, align 8, !dbg !26325, !range !933, !noalias !26179, !noundef !844
   %i.bp = trunc nuw i8 %i.bo to i1, !dbg !26325

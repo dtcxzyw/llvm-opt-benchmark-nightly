@@ -202,12 +202,12 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn4data6FieldsEBF_.e
 define void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn4item11ForeignItemEBF_(ptr align 8 %0) unnamed_addr #1 !guid !559 {
 bb.a:
   %i.a = load i64, ptr %0, align 8
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs1K5DUQUZc67_11proc_macro211TokenStreamECslCbDOIcU2Dw_5quote(ptr nonnull align 8 %i.b)
   br label %bb.g
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   tail call void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn4item13ForeignItemFnEBF_(ptr nonnull align 8 %0)
   br label %bb.g
 
@@ -618,10 +618,11 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn4data6FieldsEBF_.e
 define void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn6derive4DataEBF_(ptr align 8 %0) unnamed_addr #1 !guid !642 {
 bb.a:
   %i.a = load i64, ptr %0, align 8                ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.c
+    i64 3, label %bb.d
     i64 0, label %bb.c
-    i64 1, label %bb.d
+    i64 1, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -629,8 +630,8 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsgFSQ9XOTBNe_3syn10punctuated10PunctuatedNtNtBG_4data5FieldNtNtBG_5token5CommaEEBG_(ptr nonnull align 8 %i.b)
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn6derive10DataStructEBF_.exit
 
-bb.c:                                             ; preds = %bb.a
-  %switch.i.i = icmp ult i64 %i.a, 2
+bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a
+  %switch.i.i = icmp samesign ult i64 %i.a, 2
   br i1 %switch.i.i, label %.sink.split.i.i, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn6derive10DataStructEBF_.exit
 
 .sink.split.i.i:                                  ; preds = %bb.c
@@ -1033,12 +1034,12 @@ bb.a:
   %i.b = getelementptr inbounds nuw [352 x i8], ptr %0, i64 %.sroa.0.011 ; 6 uses
   %i.c = add nuw i64 %.sroa.0.011, 1              ; 4 uses
   %i.d = load i64, ptr %i.b, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.d, i64 1)
-  switch i64 %2, label %bb.b [
+  switch i64 %i.d, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
   ]
 
 bb.b:                                             ; preds = %.lr.ph
@@ -1046,7 +1047,7 @@ bb.b:                                             ; preds = %.lr.ph
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtCs1K5DUQUZc67_11proc_macro211TokenStreamECslCbDOIcU2Dw_5quote(ptr nonnull align 8 %i.e)
           to label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn4item11ForeignItemEBF_.exit unwind label %bb.h
 
-bb.c:                                             ; preds = %.lr.ph
+bb.c:                                             ; preds = %.lr.ph, %.lr.ph
   invoke void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn4item13ForeignItemFnEBF_(ptr nonnull align 8 %i.b)
           to label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsgFSQ9XOTBNe_3syn4item11ForeignItemEBF_.exit unwind label %bb.h
 

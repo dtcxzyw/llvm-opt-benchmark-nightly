@@ -205,18 +205,22 @@ bb.n:                                             ; preds = %.body9, %.body6, %.
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir13PatternInRuleEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(192) %0) unnamed_addr #1 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !34, !alias.scope !1277, !noundef !10
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
     i64 0, label %bb.c
-    i64 1, label %bb.d
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir13RegexpPatternEBH_(ptr noalias nofree noundef align 8 dereferenceable(136) %i.b)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternEBH_.exit
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir14LiteralPatternEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(152) %0)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternEBH_.exit
 
@@ -619,7 +623,6 @@ bb.ff:                                            ; preds = %.lr.ph1996, %_RINvM
   %.sroa.029.01995 = phi ptr [ %i.aan, %.lr.ph1996 ], [ %i.abd, %_RINvMsC_NtCs7gfv9tzbXmh_6yara_x8compilerNtB6_8Warnings3addNCNvMs5_B6_NtB6_8Compiler6c_rules3_0EB8_.exit ] ; 12 uses
   %i.abd = getelementptr inbounds nuw i8, ptr %.sroa.029.01995, i64 192 ; 2 uses
   %i.abe = load i64, ptr %.sroa.029.01995, align 8, !range !34, !alias.scope !4611, !noundef !10 ; 4 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.abe, i64 1)
   %i.abf = icmp samesign ult i64 %i.abe, 2
   br i1 %i.abf, label %bb.fg, label %.sink.split
 
@@ -635,7 +638,7 @@ bb.ff:                                            ; preds = %.lr.ph1996, %_RINvM
   br label %bb.fg
 
 bb.fg:                                            ; preds = %bb.ff, %.sink.split
-  %.sroa.0.0.i.i394 = phi i64 [ %i.abe, %bb.ff ], [ %i.abj, %.sink.split ]
+  %.sroa.0.0.i.i394 = phi i64 [ %i.abj, %.sink.split ], [ %i.abe, %bb.ff ]
   %.not185.not = icmp eq i64 %.sroa.0.0.i.i394, 0
   br i1 %.not185.not, label %bb.fh, label %_RINvMsC_NtCs7gfv9tzbXmh_6yara_x8compilerNtB6_8Warnings3addNCNvMs5_B6_NtB6_8Compiler6c_rules3_0EB8_.exit
 
@@ -654,13 +657,14 @@ bb.fh:                                            ; preds = %bb.fg
 
 bb.fi:                                            ; preds = %bb.fh
   %i.abo = getelementptr inbounds nuw i8, ptr %.sroa.029.01995, i64 56 ; 3 uses
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.abe, label %default.unreachable [
+    i64 1, label %bb.fj
+    i64 2, label %bb.fk
+    i64 3, label %bb.fl
     i64 0, label %bb.fj
-    i64 1, label %bb.fk
-    i64 2, label %bb.fl
   ]
 
-bb.fj:                                            ; preds = %bb.fi
+bb.fj:                                            ; preds = %bb.fi, %bb.fi
   %i.abp = getelementptr inbounds nuw i8, ptr %.sroa.029.01995, i64 64
   br label %select.unfold2631
 
@@ -1063,14 +1067,14 @@ bb.jj:                                            ; preds = %bb.ji
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.65.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.610.i.i)
   %i.ano = load i64, ptr %.sroa.048.01998, align 8, !range !34, !alias.scope !4649, !noundef !10 ; 3 uses
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.ano, i64 1)
-  switch i64 %3, label %default.unreachable [
+  switch i64 %i.ano, label %default.unreachable [
+    i64 1, label %bb.jk
+    i64 2, label %bb.kd
+    i64 3, label %bb.kk
     i64 0, label %bb.jk
-    i64 1, label %bb.kd
-    i64 2, label %bb.kk
   ]
 
-bb.jk:                                            ; preds = %bb.jj
+bb.jk:                                            ; preds = %bb.jj, %bb.jj
   call void @llvm.experimental.noalias.scope.decl(metadata !4650)
   %i.anp = getelementptr inbounds nuw i8, ptr %.sroa.048.01998, i64 144
   %i.anq = load i16, ptr %i.anp, align 8, !alias.scope !4651, !noundef !10
@@ -1429,11 +1433,10 @@ _RNvMs0_NtCscjxkGEBy879_6bitvec5sliceNtB5_8BitSlice7replaceCs7gfv9tzbXmh_6yara_x
 
 switch.lookup3628:                                ; preds = %bb.kt, %_RNvMs0_NtCscjxkGEBy879_6bitvec5sliceNtB5_8BitSlice7replaceCs7gfv9tzbXmh_6yara_x.exit
   %i.arc = load i64, ptr %.sroa.048.01998, align 8, !range !34, !noundef !10
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.arc, i64 1)
-  %switch.cast = trunc nuw i64 %4 to i24
-  %switch.shiftamt = shl nuw nsw i24 %switch.cast, 3
-  %switch.downshift = lshr i24 66048, %switch.shiftamt
-  %switch.masked = trunc i24 %switch.downshift to i8
+  %switch.cast = trunc nuw i64 %i.arc to i32
+  %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
+  %switch.downshift = lshr i32 16908288, %switch.shiftamt
+  %switch.masked = trunc i32 %switch.downshift to i8
   %i.ard = getelementptr inbounds nuw i8, ptr %.sroa.048.01998, i64 152
   %i.are = load ptr, ptr %i.ard, align 8, !nonnull !10, !noundef !10 ; 2 uses
   %i.arf = getelementptr inbounds nuw i8, ptr %.sroa.048.01998, i64 160

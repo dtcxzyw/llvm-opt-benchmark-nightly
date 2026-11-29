@@ -202,10 +202,11 @@ bb.n:                                             ; preds = %.body11
 define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6derive4DataECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(72) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1474 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !40, !noundef !15
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.h
+    i64 3, label %bb.i
     i64 0, label %bb.h
-    i64 1, label %bb.i
+    i64 1, label %bb.h
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -257,7 +258,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6derive9DataUnionE
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs40k4W9msRzi_5alloc5boxed3BoxNtNtCshMFl0SviwmK_3syn4data5FieldEEECsluMP4ekZjHw_14diesel_derives(ptr %.val.i.i.i)
   br label %bb.o
 
-bb.h:                                             ; preds = %bb.a
+bb.h:                                             ; preds = %bb.a, %bb.a, %bb.a
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn4data6FieldsECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(72) %0)
   br label %bb.o
 
@@ -660,19 +661,19 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 define hidden void @_RINvNtNtCshMFl0SviwmK_3syn3gen9visit_mut22visit_foreign_item_mutNtNtCsluMP4ekZjHw_14diesel_derives10insertable17LifetimeCollectorEB14_(ptr noalias noundef align 8 dereferenceable(24) %0, ptr noalias noundef align 8 dereferenceable(352) %1) unnamed_addr #0 !guid !1955 {
 bb.a:
   %i.a = load i64, ptr %1, align 8, !range !1956, !noundef !15
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
+    i64 3, label %bb.d
+    i64 4, label %bb.e
+    i64 5, label %bb.f
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.e
-    i64 4, label %bb.f
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call void @_RNvYNtNtCsluMP4ekZjHw_14diesel_derives10insertable17LifetimeCollectorNtNtNtCshMFl0SviwmK_3syn3gen9visit_mut8VisitMut25visit_foreign_item_fn_mutB6_(ptr noalias noundef nonnull align 8 dereferenceable(24) %0, ptr noalias noundef nonnull align 8 dereferenceable(352) %1)
   br label %bb.g
 

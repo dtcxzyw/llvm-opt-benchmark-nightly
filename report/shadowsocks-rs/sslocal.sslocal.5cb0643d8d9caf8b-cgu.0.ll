@@ -205,11 +205,11 @@ bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   %i.b = alloca [16 x i8], align 8                ; 4 uses
   %i.c = load i64, ptr %0, align 8, !range !181, !noundef !145
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.c, label %bb.b [
+    i64 1, label %bb.e
+    i64 2, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtNtCsgCecv3eZDcN_5alloc5boxed3BoxNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net8outbound6stream19OutboundProxyStreamEEECs7XnEB7DeNXr_7sslocal.exit
+    i64 3, label %bb.h
     i64 0, label %bb.e
-    i64 1, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtNtCsgCecv3eZDcN_5alloc5boxed3BoxNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net8outbound6stream19OutboundProxyStreamEEECs7XnEB7DeNXr_7sslocal.exit
-    i64 2, label %bb.h
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -253,7 +253,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !9133
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtNtCsgCecv3eZDcN_5alloc5boxed3BoxNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net8outbound6stream19OutboundProxyStreamEEECs7XnEB7DeNXr_7sslocal.exit
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !9135)
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 1088
   %.val4.i = load ptr, ptr %i.m, align 8, !alias.scope !9135, !nonnull !145, !noundef !145
@@ -284,7 +284,7 @@ bb.g:                                             ; preds = %_RINvNtCsf3Ta7LF998
   tail call void %i.t(ptr noundef %.val1.i) #52, !inline_history !9128
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtNtCsgCecv3eZDcN_5alloc5boxed3BoxNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net8outbound6stream19OutboundProxyStreamEEECs7XnEB7DeNXr_7sslocal.exit
 
-_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtNtCsgCecv3eZDcN_5alloc5boxed3BoxNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net8outbound6stream19OutboundProxyStreamEEECs7XnEB7DeNXr_7sslocal.exit: ; preds = %bb.g, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs3Ol6WPi9G6e_12tokio_rustls6common8TlsStateECs7XnEB7DeNXr_7sslocal.exit.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit5, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit, %bb.a
+_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtNtCsgCecv3eZDcN_5alloc5boxed3BoxNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net8outbound6stream19OutboundProxyStreamEEECs7XnEB7DeNXr_7sslocal.exit: ; preds = %bb.g, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs3Ol6WPi9G6e_12tokio_rustls6common8TlsStateECs7XnEB7DeNXr_7sslocal.exit.i, %bb.a, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit5, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit
   ret void
 
 bb.h:                                             ; preds = %bb.a
@@ -334,11 +334,11 @@ bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   %i.b = alloca [16 x i8], align 8                ; 4 uses
   %i.c = load i64, ptr %0, align 8, !range !181, !noundef !145
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.c, label %bb.b [
+    i64 1, label %bb.j
+    i64 2, label %bb.k
+    i64 3, label %bb.l
     i64 0, label %bb.j
-    i64 1, label %bb.k
-    i64 2, label %bb.l
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -425,11 +425,11 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !9184
   br label %bb.k
 
-bb.j:                                             ; preds = %bb.a
+bb.j:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamINtNtNtCsi1FNhPBS7PW_11hickory_net7runtime8iocompat17AsyncIoStdAsTokioINtB1s_17AsyncIoTokioAsStdNtNtNtCslxdWNweD0x2_11shadowsocks3net3tcp9TcpStreamEEEECs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 dereferenceable(1176) %0) #52
   br label %bb.k
 
-bb.k:                                             ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit7, %bb.j, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit, %bb.a
+bb.k:                                             ; preds = %bb.a, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit7, %bb.j, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit
   ret void
 
 bb.l:                                             ; preds = %bb.a
@@ -522,11 +522,11 @@ bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   %i.b = alloca [16 x i8], align 8                ; 4 uses
   %i.c = load i64, ptr %0, align 16, !range !181, !noundef !145
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.c, label %bb.b [
+    i64 1, label %bb.e
+    i64 2, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEECs7XnEB7DeNXr_7sslocal.exit
+    i64 3, label %bb.h
     i64 0, label %bb.e
-    i64 1, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEECs7XnEB7DeNXr_7sslocal.exit
-    i64 2, label %bb.h
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -569,7 +569,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !9210
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEECs7XnEB7DeNXr_7sslocal.exit
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 1056
   tail call fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamECs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 16 dereferenceable(3520) %i.m) #52
   tail call void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsb28OZjLZAOu_6rustls4conn16ConnectionCommonNtNtNtBG_6client11client_conn20ClientConnectionDataEECs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef nonnull align 16 dereferenceable(4640) %0) #52
@@ -598,7 +598,7 @@ bb.g:                                             ; preds = %_RINvNtCsf3Ta7LF998
   tail call void %i.t(ptr noundef %.val1.i) #52, !inline_history !9205
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEECs7XnEB7DeNXr_7sslocal.exit
 
-_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEECs7XnEB7DeNXr_7sslocal.exit: ; preds = %bb.g, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs3Ol6WPi9G6e_12tokio_rustls6common8TlsStateECs7XnEB7DeNXr_7sslocal.exit.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit4, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit, %bb.a
+_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3Ol6WPi9G6e_12tokio_rustls6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEECs7XnEB7DeNXr_7sslocal.exit: ; preds = %bb.g, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs3Ol6WPi9G6e_12tokio_rustls6common8TlsStateECs7XnEB7DeNXr_7sslocal.exit.i, %bb.a, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit4, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs7XnEB7DeNXr_7sslocal.exit
   ret void
 
 bb.h:                                             ; preds = %bb.a
@@ -1001,11 +1001,12 @@ bb.m:                                             ; preds = %bb.j
   %i.ax = getelementptr inbounds nuw [56 x i8], ptr %i.aw, i64 %i.au ; 10 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !21590)
   %i.ay = load i64, ptr %i.ax, align 8, !range !230, !alias.scope !21590, !noalias !21589, !noundef !145 ; 2 uses
-  %1 = call i64 @llvm.usub.sat.i64(i64 %i.ay, i64 2)
-  switch i64 %1, label %bb.n [
+  switch i64 %i.ay, label %bb.n [
+    i64 2, label %bb.ba
+    i64 3, label %bb.bc
+    i64 4, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs5cGWJDriNjd_6notify7inotify12EventLoopMsgECs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i.i.i
     i64 0, label %bb.ba
-    i64 1, label %bb.bc
-    i64 2, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs5cGWJDriNjd_6notify7inotify12EventLoopMsgECs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i.i.i
+    i64 1, label %bb.ba
   ]
 
 bb.n:                                             ; preds = %bb.m
@@ -1408,7 +1409,7 @@ bb.az:                                            ; preds = %_RNCNvXs4_NtNtCs5Xr
   call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val5.i.i.i.i.i.i.i.i.i, i64 noundef 136, i64 noundef 8) #52, !noalias !21591
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs5cGWJDriNjd_6notify7inotify12EventLoopMsgECs7XnEB7DeNXr_7sslocal.exit.i.i.i.i.i.i.i.i
 
-bb.ba:                                            ; preds = %bb.m
+bb.ba:                                            ; preds = %bb.m, %bb.m, %bb.m
   %i.gw = getelementptr inbounds nuw i8, ptr %i.ax, i64 16
   %.val2.i.i.i.i.i.i.i.i.i = load i64, ptr %i.gw, align 8, !alias.scope !21627, !noalias !21589 ; 2 uses
   %i.gx = icmp eq i64 %.val2.i.i.i.i.i.i.i.i.i, 0
@@ -1811,18 +1812,18 @@ bb.l:                                             ; preds = %_RINvMNtCs3Ol6WPi9G
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 7120
   %.sroa.10.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 7128 ; 3 uses
   store i64 2, ptr %i.bc, align 16, !alias.scope !48552
-  %3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0.copyload.i.i, i64 1)
-  switch i64 %3, label %bb.m [
+  switch i64 %.sroa.0.0.copyload.i.i, label %bb.m [
+    i64 1, label %bb.n
+    i64 3, label %bb.o
+    i64 4, label %_RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB6_6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.thread.i
+    i64 2, label %bb.p
     i64 0, label %bb.n
-    i64 2, label %bb.o
-    i64 3, label %_RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB6_6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.thread.i
-    i64 1, label %bb.p
-  ], !prof !283
+  ]
 
 bb.m:                                             ; preds = %bb.l
   unreachable
 
-bb.n:                                             ; preds = %bb.l
+bb.n:                                             ; preds = %bb.l, %bb.l
   %.sroa.11.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 7184
   %.sroa.411.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3528) %.sroa.411.0..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(3528) %.sroa.6.0..sroa_idx.i.i, i64 3528, i1 false), !noalias !48564
@@ -2225,12 +2226,12 @@ bb.as:                                            ; preds = %bb.ar, %_RINvNtCsf3
   br label %_RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB6_6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i
 
 _RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB6_6client9TlsStreamNtNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3tcp17auto_proxy_stream21AutoProxyClientStreamEENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i: ; preds = %bb.as, %bb.aa, %bb.z
-  %.sroa.435.i.i.sroa.11.4 = phi i64 [ %.sroa.435.i.i.sroa.11.0.copyload99, %bb.z ], [ %.sroa.435.i.i.sroa.11.0, %bb.aa ], [ %.sroa.435.i.i.sroa.11.3, %bb.as ] ; 2 uses
-  %.sroa.435.i.i.sroa.12.4 = phi ptr [ %.sroa.435.i.i.sroa.12.0.copyload107, %bb.z ], [ %.sroa.435.i.i.sroa.12.0, %bb.aa ], [ %.sroa.435.i.i.sroa.12.3, %bb.as ] ; 2 uses
-  %.sroa.435.i.i.sroa.13.4 = phi i64 [ %.sroa.435.i.i.sroa.13.0.copyload115, %bb.z ], [ %.sroa.435.i.i.sroa.13.0, %bb.aa ], [ %.sroa.435.i.i.sroa.13.3, %bb.as ] ; 2 uses
-  %.sroa.135.5.i = phi ptr [ %.sroa.135.0.copyload7.i, %bb.z ], [ %.sroa.135.4.i.a, %bb.aa ], [ %.sroa.135.2.i, %bb.as ] ; 2 uses
-  %.sroa.13.0.i = phi ptr [ %i.ce, %bb.z ], [ undef, %bb.aa ], [ undef, %bb.as ]
-  %.sroa.0.5.i = phi i64 [ %.sroa.0.0.copyload2.i, %bb.z ], [ %.sroa.0.4.i.a, %bb.aa ], [ %.sroa.0.2.i, %bb.as ] ; 2 uses
+  %.sroa.435.i.i.sroa.11.4 = phi i64 [ %.sroa.435.i.i.sroa.11.3, %bb.as ], [ %.sroa.435.i.i.sroa.11.0.copyload99, %bb.z ], [ %.sroa.435.i.i.sroa.11.0, %bb.aa ] ; 2 uses
+  %.sroa.435.i.i.sroa.12.4 = phi ptr [ %.sroa.435.i.i.sroa.12.3, %bb.as ], [ %.sroa.435.i.i.sroa.12.0.copyload107, %bb.z ], [ %.sroa.435.i.i.sroa.12.0, %bb.aa ] ; 2 uses
+  %.sroa.435.i.i.sroa.13.4 = phi i64 [ %.sroa.435.i.i.sroa.13.3, %bb.as ], [ %.sroa.435.i.i.sroa.13.0.copyload115, %bb.z ], [ %.sroa.435.i.i.sroa.13.0, %bb.aa ] ; 2 uses
+  %.sroa.135.5.i = phi ptr [ %.sroa.135.2.i, %bb.as ], [ %.sroa.135.0.copyload7.i, %bb.z ], [ %.sroa.135.4.i.a, %bb.aa ] ; 2 uses
+  %.sroa.13.0.i = phi ptr [ undef, %bb.as ], [ %i.ce, %bb.z ], [ undef, %bb.aa ]
+  %.sroa.0.5.i = phi i64 [ %.sroa.0.2.i, %bb.as ], [ %.sroa.0.0.copyload2.i, %bb.z ], [ %.sroa.0.4.i.a, %bb.aa ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !48563
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.422.i.i.sroa.0)
   switch i64 %.sroa.0.5.i, label %bb.au [
@@ -2633,7 +2634,7 @@ bb.aw:                                            ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !48939)
   %i.ex = getelementptr inbounds nuw i8, ptr %1, i64 4488
   %.not.i = icmp eq ptr %.pre231, null
-  br i1 %.not.i, label %bb.ay, label %bb.ax, !prof !284
+  br i1 %.not.i, label %bb.ay, label %bb.ax, !prof !283
 
 bb.ax:                                            ; preds = %.thread, %bb.aw
   %i.ey = phi ptr [ %i.em, %.thread ], [ %i.ex, %bb.aw ] ; 4 uses
@@ -2668,7 +2669,7 @@ bb.ba:                                            ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !48942)
   %i.fi = getelementptr inbounds nuw i8, ptr %1, i64 4488
   %.not.i18 = icmp eq ptr %.pre237, null
-  br i1 %.not.i18, label %bb.bc, label %bb.bb, !prof !284
+  br i1 %.not.i18, label %bb.bc, label %bb.bb, !prof !283
 
 bb.bb:                                            ; preds = %.thread258, %bb.ba
   %i.fj = phi ptr [ %i.em, %.thread258 ], [ %i.fi, %bb.ba ] ; 4 uses
@@ -3071,7 +3072,7 @@ bb.aw:                                            ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !49019)
   %i.ex = getelementptr inbounds nuw i8, ptr %1, i64 4488
   %.not.i = icmp eq ptr %.pre231, null
-  br i1 %.not.i, label %bb.ay, label %bb.ax, !prof !284
+  br i1 %.not.i, label %bb.ay, label %bb.ax, !prof !283
 
 bb.ax:                                            ; preds = %.thread, %bb.aw
   %i.ey = phi ptr [ %i.em, %.thread ], [ %i.ex, %bb.aw ] ; 4 uses
@@ -3106,7 +3107,7 @@ bb.ba:                                            ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !49022)
   %i.fi = getelementptr inbounds nuw i8, ptr %1, i64 4488
   %.not.i18 = icmp eq ptr %.pre237, null
-  br i1 %.not.i18, label %bb.bc, label %bb.bb, !prof !284
+  br i1 %.not.i18, label %bb.bc, label %bb.bb, !prof !283
 
 bb.bb:                                            ; preds = %.thread258, %bb.ba
   %i.fj = phi ptr [ %i.em, %.thread258 ], [ %i.fi, %bb.ba ] ; 4 uses
@@ -3509,7 +3510,7 @@ bb.eq:                                            ; preds = %.loopexit23.i.i.i.i
   %i.su = getelementptr inbounds nuw i8, ptr %i.rg, i64 1152
   %i.sv = getelementptr inbounds nuw i8, ptr %i.rg, i64 2272
   call fastcc void @_RINvMs0_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioNtB6_15EncryptedWriter20poll_write_encryptedINtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net10mon_stream14MonProxyStreamNtNtNtBc_3net3tcp9TcpStreamEECs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.n, ptr noalias nofree noundef align 16 dereferenceable(1120) %i.su, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2, ptr noalias nofree noundef align 8 dereferenceable(72) %i.sv, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ss, i64 noundef %i.st) #60, !noalias !49951
-  %i.sw = load i8, ptr %i.n, align 8, !range !286, !noalias !49973, !noundef !145 ; 2 uses
+  %i.sw = load i8, ptr %i.n, align 8, !range !285, !noalias !49973, !noundef !145 ; 2 uses
   switch i8 %i.sw, label %bb.es [
     i8 -2, label %bb.fd
     i8 -1, label %bb.et
@@ -3519,7 +3520,7 @@ bb.er:                                            ; preds = %.peel.begin.i.i.i.i
   %i.sx = getelementptr inbounds nuw i8, ptr %i.rg, i64 1152
   %i.sy = getelementptr inbounds nuw i8, ptr %i.rg, i64 2272
   call fastcc void @_RINvMs0_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioNtB6_15EncryptedWriter20poll_write_encryptedINtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net10mon_stream14MonProxyStreamNtNtNtBc_3net3tcp9TcpStreamEECs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.l, ptr noalias nofree noundef align 16 dereferenceable(1120) %i.sx, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2, ptr noalias nofree noundef align 8 dereferenceable(72) %i.sy, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.rf, i64 noundef range(i64 1, -9223372036854775808) %i.rd) #60, !noalias !49951
-  %i.sz = load i8, ptr %i.l, align 8, !range !286, !noalias !49973, !noundef !145
+  %i.sz = load i8, ptr %i.l, align 8, !range !285, !noalias !49973, !noundef !145
   switch i8 %i.sz, label %bb.ey [
     i8 -2, label %bb.fd
     i8 -1, label %bb.ez
@@ -3922,7 +3923,7 @@ bb.lx:                                            ; preds = %bb.kr
   %i.axr = and i64 %i.axq, 4294967295
   %.not30 = icmp ne i64 %i.axr, 2
   %i.axs = getelementptr inbounds nuw i8, ptr %i.cg, i64 64
-  %i.axt = load i16, ptr %i.axs, align 8, !range !287
+  %i.axt = load i16, ptr %i.axs, align 8, !range !286
   %i.axu = icmp eq i16 %i.axt, 3
   %or.cond = select i1 %.not30, i1 %i.axu, i1 false
   br i1 %or.cond, label %bb.mb, label %bb.lt
@@ -4325,7 +4326,7 @@ bb.am:                                            ; preds = %bb.aw, %_RINvMs2_Nt
     i32 2, label %bb.ap
     i32 3, label %bb.aq
     i32 4, label %bb.ar
-  ], !prof !288
+  ], !prof !287
 
 bb.an:                                            ; preds = %bb.am
   %i.kq = and i8 %i.kp, 1
@@ -4728,7 +4729,7 @@ _RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5
     i32 0, label %bb.z
     i32 1, label %bb.aa
     i32 2, label %bb.ab
-  ], !prof !289
+  ], !prof !288
 
 bb.z:                                             ; preds = %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvBW_6budgetbNCNvNtNtB10_4task4coop20has_budget_remaining0E0bECs7XnEB7DeNXr_7sslocal.exit.thread.i.i
   %i.eh = and i8 %i.eg, 1
@@ -4800,7 +4801,7 @@ bb.ah:                                            ; preds = %bb.bg, %bb.bd, %_RN
     i32 0, label %bb.ao
     i32 1, label %bb.al
     i32 2, label %bb.ai
-  ], !prof !289
+  ], !prof !288
 
 bb.ai:                                            ; preds = %bb.ah
   %i.ev = and i8 %i.eu, 4
@@ -4877,7 +4878,7 @@ bb.ar:                                            ; preds = %_RNCNvMs0_NtNtCsczh
     i32 0, label %bb.ay
     i32 1, label %bb.av
     i32 2, label %bb.as
-  ], !prof !289
+  ], !prof !288
 
 bb.as:                                            ; preds = %bb.ar
   %i.fk = and i8 %i.fj, 4
@@ -5280,7 +5281,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueTNCNvMs0_NtNtCsczhfDQ1qNkX_5tokio4time8i
     i32 1, label %bb.fy
     i32 2, label %bb.ga
     i32 3, label %bb.gb
-  ], !prof !283
+  ], !prof !289
 
 .thread:                                          ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueTNCNvMs0_NtNtCsczhfDQ1qNkX_5tokio4time8intervalNtBK_8Interval4tick0NCNvMNtNtNtBO_4sync4mpsc7boundedINtB1L_8ReceiverNtNtNtB4_3net11socket_addr10SocketAddrE4recv0NCNvMNtNtBO_3net3udpNtB3g_9UdpSocket9recv_from0EECs7XnEB7DeNXr_7sslocal.exit
   %i.adg = getelementptr inbounds nuw i8, ptr %0, i64 192
@@ -5683,7 +5684,7 @@ _RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5
     i32 0, label %bb.t
     i32 1, label %bb.u
     i32 2, label %bb.v
-  ], !prof !289
+  ], !prof !288
 
 bb.t:                                             ; preds = %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvBW_6budgetbNCNvNtNtB10_4task4coop20has_budget_remaining0E0bECs7XnEB7DeNXr_7sslocal.exit.thread.i.i
   %i.du = and i8 %i.dt, 1
@@ -5755,7 +5756,7 @@ bb.ab:                                            ; preds = %bb.ba, %bb.ax, %_RN
     i32 0, label %bb.ai
     i32 1, label %bb.af
     i32 2, label %bb.ac
-  ], !prof !289
+  ], !prof !288
 
 bb.ac:                                            ; preds = %bb.ab
   %i.ei = and i8 %i.eh, 4
@@ -5832,7 +5833,7 @@ bb.al:                                            ; preds = %_RNCNvMs0_NtNtCsczh
     i32 0, label %bb.as
     i32 1, label %bb.ap
     i32 2, label %bb.am
-  ], !prof !289
+  ], !prof !288
 
 bb.am:                                            ; preds = %bb.al
   %i.ex = and i8 %i.ew, 4
@@ -6235,7 +6236,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueTNCNvMs0_NtNtCsczhfDQ1qNkX_5tokio4time8i
     i32 1, label %bb.hd
     i32 2, label %bb.hf
     i32 3, label %bb.hg
-  ], !prof !283
+  ], !prof !289
 
 .thread:                                          ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueTNCNvMs0_NtNtCsczhfDQ1qNkX_5tokio4time8intervalNtBK_8Interval4tick0NCNvMNtNtNtBO_4sync4mpsc7boundedINtB1L_8ReceiverNtNtNtB4_3net11socket_addr10SocketAddrE4recv0NCNvMNtNtBO_3net3udpNtB3g_9UdpSocket9recv_from0EECs7XnEB7DeNXr_7sslocal.exit
   %i.ahn = getelementptr inbounds nuw i8, ptr %0, i64 112
@@ -6638,7 +6639,7 @@ _RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5
     i32 0, label %bb.r
     i32 1, label %bb.s
     i32 2, label %bb.t
-  ], !prof !289
+  ], !prof !288
 
 bb.r:                                             ; preds = %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvBW_6budgetbNCNvNtNtB10_4task4coop20has_budget_remaining0E0bECs7XnEB7DeNXr_7sslocal.exit.thread.i.i
   %i.dt = and i8 %i.ds, 1
@@ -6704,7 +6705,7 @@ bb.z:                                             ; preds = %bb.ay, %bb.av, %_RN
     i32 0, label %bb.ag
     i32 1, label %bb.ad
     i32 2, label %bb.aa
-  ], !prof !289
+  ], !prof !288
 
 bb.aa:                                            ; preds = %bb.z
   %i.ef = and i8 %i.ee, 4
@@ -6784,7 +6785,7 @@ bb.aj:                                            ; preds = %_RNCNvMs0_NtNtCsczh
     i32 0, label %bb.aq
     i32 1, label %bb.an
     i32 2, label %bb.ak
-  ], !prof !289
+  ], !prof !288
 
 bb.ak:                                            ; preds = %bb.aj
   %i.ex = and i8 %i.ew, 4
@@ -7187,7 +7188,7 @@ _RNvXs0_NtNtCsf3Ta7LF998c_4core6future7poll_fnINtB5_6PollFnNCNCNvMs2_NtNtNtCs8UF
     i16 1, label %bb.fi
     i16 2, label %bb.fk
     i16 3, label %bb.fl
-  ], !prof !283
+  ], !prof !289
 
 .thread:                                          ; preds = %_RNvXs0_NtNtCsf3Ta7LF998c_4core6future7poll_fnINtB5_6PollFnNCNCNvMs2_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local5redir8udprelayNtB14_14RedirUdpServer3run00ENtNtB7_6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.thread
   %i.acx = getelementptr inbounds nuw i8, ptr %0, i64 208
@@ -7590,7 +7591,7 @@ bb.k:                                             ; preds = %bb.s, %_RINvMs2_NtN
     i32 2, label %bb.n
     i32 3, label %bb.o
     i32 4, label %bb.p
-  ], !prof !288
+  ], !prof !287
 
 bb.l:                                             ; preds = %bb.k
   %i.dz = and i8 %i.dy, 1
@@ -7993,7 +7994,7 @@ bb.k:                                             ; preds = %bb.s, %_RINvMs2_NtN
     i32 2, label %bb.n
     i32 3, label %bb.o
     i32 4, label %bb.p
-  ], !prof !288
+  ], !prof !287
 
 bb.l:                                             ; preds = %bb.k
   %i.dz = and i8 %i.dy, 1
@@ -8396,7 +8397,7 @@ bb.k:                                             ; preds = %bb.s, %_RINvMs2_NtN
     i32 2, label %bb.n
     i32 3, label %bb.o
     i32 4, label %bb.p
-  ], !prof !288
+  ], !prof !287
 
 bb.l:                                             ; preds = %bb.k
   %i.dz = and i8 %i.dy, 1
@@ -8799,7 +8800,7 @@ bb.k:                                             ; preds = %bb.s, %_RINvMs2_NtN
     i32 2, label %bb.n
     i32 3, label %bb.o
     i32 4, label %bb.p
-  ], !prof !288
+  ], !prof !287
 
 bb.l:                                             ; preds = %bb.k
   %i.dz = and i8 %i.dy, 1
@@ -9202,7 +9203,7 @@ bb.ce:                                            ; preds = %.loopexit22.i.i.i.i
   %i.oo = getelementptr inbounds nuw i8, ptr %i.na, i64 1152
   %i.op = getelementptr inbounds nuw i8, ptr %i.na, i64 2272
   call fastcc void @_RINvMs0_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioNtB6_15EncryptedWriter20poll_write_encryptedNtNtNtBc_3net3tcp9TcpStreamECs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.ab, ptr noalias nofree noundef align 16 dereferenceable(1120) %i.oo, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1, ptr noalias nofree noundef align 8 dereferenceable(64) %i.op, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.om, i64 noundef %i.on) #60, !noalias !62777
-  %i.oq = load i8, ptr %i.ab, align 8, !range !286, !noalias !62841, !noundef !145 ; 2 uses
+  %i.oq = load i8, ptr %i.ab, align 8, !range !285, !noalias !62841, !noundef !145 ; 2 uses
   switch i8 %i.oq, label %bb.cg [
     i8 -2, label %bb.cs
     i8 -1, label %bb.ch
@@ -9212,7 +9213,7 @@ bb.cf:                                            ; preds = %.peel.begin.i.i.i.i
   %i.or = getelementptr inbounds nuw i8, ptr %i.na, i64 1152
   %i.os = getelementptr inbounds nuw i8, ptr %i.na, i64 2272
   call fastcc void @_RINvMs0_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioNtB6_15EncryptedWriter20poll_write_encryptedNtNtNtBc_3net3tcp9TcpStreamECs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.z, ptr noalias nofree noundef align 16 dereferenceable(1120) %i.or, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1, ptr noalias nofree noundef align 8 dereferenceable(64) %i.os, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.mz, i64 noundef range(i64 1, -9223372036854775808) %i.mx) #60, !noalias !62777
-  %i.ot = load i8, ptr %i.z, align 8, !range !286, !noalias !62841, !noundef !145
+  %i.ot = load i8, ptr %i.z, align 8, !range !285, !noalias !62841, !noundef !145
   switch i8 %i.ot, label %bb.cm [
     i8 -2, label %bb.cs
     i8 -1, label %bb.cn
@@ -9428,7 +9429,7 @@ bb.cx:                                            ; preds = %bb.cw
 
 bb.cy:                                            ; preds = %bb.cx
   call fastcc void @_RNvXs4_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioINtB5_12CryptoStreamNtNtNtBb_3net3tcp9TcpStreamENtB5_10CryptoRead19poll_read_decryptedCs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.t, ptr noalias nofree noundef nonnull align 16 dereferenceable(2464) %i.qe, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 %i.ra, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.v) #60, !noalias !62877
-  %i.rb = load i8, ptr %i.t, align 8, !range !286, !noalias !62878, !noundef !145
+  %i.rb = load i8, ptr %i.t, align 8, !range !285, !noalias !62878, !noundef !145
   switch i8 %i.rb, label %bb.dk [
     i8 -2, label %bb.dv
     i8 -1, label %bb.dm
@@ -9436,7 +9437,7 @@ bb.cy:                                            ; preds = %bb.cx
 
 bb.cz:                                            ; preds = %bb.cx
   call fastcc void @_RNvXs4_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioINtB5_12CryptoStreamNtNtNtBb_3net3tcp9TcpStreamENtB5_10CryptoRead19poll_read_decryptedCs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.u, ptr noalias nofree noundef nonnull align 16 dereferenceable(2464) %i.qe, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 %i.ra, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.v) #60, !noalias !62877
-  %i.rc = load i8, ptr %i.u, align 8, !range !286, !noalias !62878, !noundef !145 ; 2 uses
+  %i.rc = load i8, ptr %i.u, align 8, !range !285, !noalias !62878, !noundef !145 ; 2 uses
   switch i8 %i.rc, label %bb.da [
     i8 -2, label %bb.dv
     i8 -1, label %bb.db
@@ -9839,18 +9840,18 @@ bb.v:                                             ; preds = %_RINvMNtCs3Ol6WPi9G
   %.sroa.10.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 3616 ; 2 uses
   %.sroa.10.0.copyload.i.i.i.i = load ptr, ptr %.sroa.10.0..sroa_idx.i.i.i.i, align 8, !alias.scope !66802, !noalias !66798 ; 4 uses
   store i64 2, ptr %i.cr, align 8, !alias.scope !66802, !noalias !66798
-  %3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0.copyload.i.i.i.i, i64 1)
-  switch i64 %3, label %bb.w [
+  switch i64 %.sroa.0.0.copyload.i.i.i.i, label %bb.w [
+    i64 1, label %bb.x
+    i64 3, label %bb.y
+    i64 4, label %bb.z
+    i64 2, label %bb.aa
     i64 0, label %bb.x
-    i64 2, label %bb.y
-    i64 3, label %bb.z
-    i64 1, label %bb.aa
-  ], !prof !283
+  ]
 
 bb.w:                                             ; preds = %bb.v
   unreachable
 
-bb.x:                                             ; preds = %bb.v
+bb.x:                                             ; preds = %bb.v, %bb.v
   %.sroa.11.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 3624
   %.sroa.616.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.v, i64 24 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.616.0..sroa_idx.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.9.0..sroa_idx.i.i.i.i, i64 40, i1 false), !noalias !66822
@@ -10253,12 +10254,12 @@ _RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB
   br label %bb.dk
 
 _RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB6_6client9TlsStreamINtNtCsgCecv3eZDcN_5alloc5boxed3BoxNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net8outbound6stream19OutboundProxyStreamEEENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.i.i.i: ; preds = %bb.cw, %bb.cg
-  %.sroa.25.i.sroa.5.0.i.i = phi i64 [ %.sroa.25.i.sroa.5.0.copyload.i.i, %bb.cg ], [ undef, %bb.cw ] ; 2 uses
-  %.sroa.25.i.sroa.6.0.i.i = phi ptr [ %.sroa.25.i.sroa.6.0.copyload.i.i, %bb.cg ], [ undef, %bb.cw ] ; 3 uses
-  %.sroa.25.i.sroa.7.0.i.i = phi i64 [ %.sroa.25.i.sroa.7.0.copyload.i.i, %bb.cg ], [ undef, %bb.cw ] ; 2 uses
-  %.sroa.19.3.i.i.i = phi ptr [ %.sroa.19.0.copyload6.i.i.i, %bb.cg ], [ %.sroa.19.2.i.i.i, %bb.cw ] ; 2 uses
-  %.sroa.13.3.i.i.i = phi ptr [ %.sroa.13.0.copyload4.i.i.i, %bb.cg ], [ %.sroa.13.2.i.i.i, %bb.cw ] ; 2 uses
-  %.sroa.0.3.i.i.i = phi i64 [ %.sroa.0.0.copyload2.i.i.i, %bb.cg ], [ %.sroa.0.2.i.i.i, %bb.cw ] ; 2 uses
+  %.sroa.25.i.sroa.5.0.i.i = phi i64 [ undef, %bb.cw ], [ %.sroa.25.i.sroa.5.0.copyload.i.i, %bb.cg ] ; 2 uses
+  %.sroa.25.i.sroa.6.0.i.i = phi ptr [ undef, %bb.cw ], [ %.sroa.25.i.sroa.6.0.copyload.i.i, %bb.cg ] ; 3 uses
+  %.sroa.25.i.sroa.7.0.i.i = phi i64 [ undef, %bb.cw ], [ %.sroa.25.i.sroa.7.0.copyload.i.i, %bb.cg ] ; 2 uses
+  %.sroa.19.3.i.i.i = phi ptr [ %.sroa.19.2.i.i.i, %bb.cw ], [ %.sroa.19.0.copyload6.i.i.i, %bb.cg ] ; 2 uses
+  %.sroa.13.3.i.i.i = phi ptr [ %.sroa.13.2.i.i.i, %bb.cw ], [ %.sroa.13.0.copyload4.i.i.i, %bb.cg ] ; 2 uses
+  %.sroa.0.3.i.i.i = phi i64 [ %.sroa.0.2.i.i.i, %bb.cw ], [ %.sroa.0.0.copyload2.i.i.i, %bb.cg ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !66821
   switch i64 %.sroa.0.3.i.i.i, label %bb.da [
     i64 -1, label %bb.dk
@@ -10661,7 +10662,7 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d
   call fastcc void @_RNvXs4_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioINtB5_12CryptoStreamINtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net10mon_stream14MonProxyStreamNtNtNtBb_3net3tcp9TcpStreamEENtB5_10CryptoRead19poll_read_decryptedCs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.b, ptr noalias nofree noundef nonnull align 16 dereferenceable(2416) %i.l, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 %i.r, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.d) #60
-  %i.s = load i8, ptr %i.b, align 8, !range !286, !noalias !83975, !noundef !145
+  %i.s = load i8, ptr %i.b, align 8, !range !285, !noalias !83975, !noundef !145
   switch i8 %i.s, label %bb.q [
     i8 -2, label %_RNvXs0_NtNtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay12proxy_stream6clientINtB5_17ProxyClientStreamINtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net10mon_stream14MonProxyStreamNtNtNtBd_3net3tcp9TcpStreamEENtNtNtCsczhfDQ1qNkX_5tokio2io10async_read9AsyncRead9poll_readCs7XnEB7DeNXr_7sslocal.exit
     i8 -1, label %bb.t
@@ -10669,7 +10670,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d
   call fastcc void @_RNvXs4_NtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay9crypto_ioINtB5_12CryptoStreamINtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net10mon_stream14MonProxyStreamNtNtNtBb_3net3tcp9TcpStreamEENtB5_10CryptoRead19poll_read_decryptedCs7XnEB7DeNXr_7sslocal(ptr noalias nofree noundef align 8 captures(none) dereferenceable(40) %i.c, ptr noalias nofree noundef nonnull align 16 dereferenceable(2416) %i.l, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1, ptr noundef nonnull align 8 %i.r, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.d) #60
-  %i.t = load i8, ptr %i.c, align 8, !range !286, !noalias !83975, !noundef !145 ; 2 uses
+  %i.t = load i8, ptr %i.c, align 8, !range !285, !noalias !83975, !noundef !145 ; 2 uses
   switch i8 %i.t, label %bb.g [
     i8 -2, label %_RNvXs0_NtNtNtNtCslxdWNweD0x2_11shadowsocks5relay8tcprelay12proxy_stream6clientINtB5_17ProxyClientStreamINtNtNtCs8UFHSMUhzWe_19shadowsocks_service3net10mon_stream14MonProxyStreamNtNtNtBd_3net3tcp9TcpStreamEENtNtNtCsczhfDQ1qNkX_5tokio2io10async_read9AsyncRead9poll_readCs7XnEB7DeNXr_7sslocal.exit
     i8 -1, label %bb.h
@@ -11072,7 +11073,7 @@ bb.a:
 define internal noundef zeroext i1 @_RNvXs2_NtNtCs2Z77Vc7pSLS_13hickory_proto2op13response_codeNtB5_12ResponseCodeNtNtCsf3Ta7LF998c_4core3fmt5Debug3fmt(ptr noalias nofree noundef readonly align 2 captures(address, read_provenance) dereferenceable(4) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #2 {
 bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
-  %i.b = load i16, ptr %0, align 2, !range !287, !noundef !145
+  %i.b = load i16, ptr %0, align 2, !range !286, !noundef !145
   switch i16 %i.b, label %default.unreachable1 [
     i16 0, label %bb.b
     i16 1, label %bb.c
@@ -11475,18 +11476,18 @@ _RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5
   %.sroa.106.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 240 ; 2 uses
   %.sroa.106.0.copyload.i.i = load ptr, ptr %.sroa.106.0..sroa_idx.i.i, align 8, !alias.scope !90053 ; 5 uses
   store i64 2, ptr %i.p, align 8, !alias.scope !90053
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0.copyload.i.i, i64 1)
-  switch i64 %3, label %bb.d [
+  switch i64 %.sroa.0.0.copyload.i.i, label %bb.d [
+    i64 1, label %bb.e
+    i64 3, label %bb.f
+    i64 4, label %_RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB6_6client9TlsStreamINtNtNtCsi1FNhPBS7PW_11hickory_net7runtime8iocompat17AsyncIoStdAsTokioINtB1B_17AsyncIoTokioAsStdNtNtNtCslxdWNweD0x2_11shadowsocks3net3tcp9TcpStreamEEEENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.thread.i
+    i64 2, label %bb.g
     i64 0, label %bb.e
-    i64 2, label %bb.f
-    i64 3, label %_RNvXNtNtCs3Ol6WPi9G6e_12tokio_rustls6common9handshakeINtB2_12MidHandshakeINtNtB6_6client9TlsStreamINtNtNtCsi1FNhPBS7PW_11hickory_net7runtime8iocompat17AsyncIoStdAsTokioINtB1B_17AsyncIoTokioAsStdNtNtNtCslxdWNweD0x2_11shadowsocks3net3tcp9TcpStreamEEEENtNtNtCsf3Ta7LF998c_4core6future6future6Future4pollCs7XnEB7DeNXr_7sslocal.exit.thread.i
-    i64 1, label %bb.g
-  ], !prof !283
+  ]
 
 bb.d:                                             ; preds = %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvBW_6budgetbNCNvNtNtB10_4task4coop20has_budget_remaining0E0bECs7XnEB7DeNXr_7sslocal.exit
   unreachable
 
-bb.e:                                             ; preds = %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvBW_6budgetbNCNvNtNtB10_4task4coop20has_budget_remaining0E0bECs7XnEB7DeNXr_7sslocal.exit
+bb.e:                                             ; preds = %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvBW_6budgetbNCNvNtNtB10_4task4coop20has_budget_remaining0E0bECs7XnEB7DeNXr_7sslocal.exit, %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvBW_6budgetbNCNvNtNtB10_4task4coop20has_budget_remaining0E0bECs7XnEB7DeNXr_7sslocal.exit
   %.sroa.11.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 248
   %.sroa.412.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.412.0..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(56) %.sroa.6.0..sroa_idx.i.i, i64 56, i1 false), !noalias !90054
@@ -11889,7 +11890,7 @@ attributes #62 = { noinline noreturn nounwind }
 !109 = distinct !{null, null, null, null, null, null, null, null}
 !110 = distinct !{null, null, null, null, null, null, null, null}
 !111 = distinct !{null, null, null, null, null, null, null, null}
-!112 = distinct !{!112, !285}
+!112 = distinct !{!112, !284}
 !113 = distinct !{null, null, null, null, null, null, null}
 !114 = distinct !{null, null, null}
 !115 = distinct !{null, null, null, null, null}
@@ -12060,13 +12061,13 @@ attributes #62 = { noinline noreturn nounwind }
 !280 = !{i32 0, i32 5}
 !281 = !{i64 0, i64 -9223372036854775795}
 !282 = !{i64 -1, i64 -9223372036854775795}
-!283 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 2000, i32 1}
-!284 = !{!"branch_weights", !"expected", i32 1206797, i32 2146276851}
-!285 = !{!"llvm.loop.unswitch.partial.disable"}
-!286 = !{i8 -2, i8 12}
-!287 = !{i16 0, i16 21}
-!288 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 2000, i32 2000, i32 2000}
-!289 = !{!"branch_weights", i32 0, i32 2000, i32 2000, i32 2000}
+!283 = !{!"branch_weights", !"expected", i32 1206797, i32 2146276851}
+!284 = !{!"llvm.loop.unswitch.partial.disable"}
+!285 = !{i8 -2, i8 12}
+!286 = !{i16 0, i16 21}
+!287 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 2000, i32 2000, i32 2000}
+!288 = !{!"branch_weights", i32 0, i32 2000, i32 2000, i32 2000}
+!289 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 2000, i32 1}
 !290 = !{!"branch_weights", i32 1, i32 4001, i32 2000, i32 2000}
 !291 = !{!"branch_weights", i32 2, i32 0, i32 1073741824, i32 1073741823}
 !292 = !{!"branch_weights", i32 2000, i32 2, i32 2000}
@@ -12469,7 +12470,7 @@ begin_hunk_27_@llvm.ucmp.i32.i32
 !52578 = distinct !{!52578, !52577, !"_RNCNKNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG0s_0Cs7XnEB7DeNXr_7sslocal: argument 0"}
 !52579 = distinct !{!52579, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal"}
 !52580 = distinct !{!52580, !52579, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal: argument 0"}
-!52581 = distinct !{!52581, !285}
+!52581 = distinct !{!52581, !284}
 !52582 = distinct !{!52582, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtBV_3tun3udp19UdpTunInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}
 !52583 = distinct !{!52583, !52582, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtBV_3tun3udp19UdpTunInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal: argument 0"}
 !52584 = distinct !{!52584, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn11spawn_innerNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBW_21UdpAssociationContextNtNtNtB12_3tun3udp19UdpTunInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}
@@ -12872,7 +12873,7 @@ begin_hunk_28_@llvm.ucmp.i32.i32
 !53410 = distinct !{!53410, !53409, !"_RNCNKNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG0s_0Cs7XnEB7DeNXr_7sslocal: argument 0"}
 !53411 = distinct !{!53411, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal"}
 !53412 = distinct !{!53412, !53411, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal: argument 0"}
-!53413 = distinct !{!53413, !285}
+!53413 = distinct !{!53413, !284}
 !53414 = distinct !{!53414, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtBV_6tunnel8udprelay22TunnelUdpInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}
 !53415 = distinct !{!53415, !53414, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtBV_6tunnel8udprelay22TunnelUdpInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal: argument 0"}
 !53416 = distinct !{!53416, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn11spawn_innerNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBW_21UdpAssociationContextNtNtNtB12_6tunnel8udprelay22TunnelUdpInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}
@@ -13275,7 +13276,7 @@ begin_hunk_29_@llvm.ucmp.i32.i32
 !53971 = distinct !{!53971, !53970, !"_RNCNKNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG0s_0Cs7XnEB7DeNXr_7sslocal: argument 0"}
 !53972 = distinct !{!53972, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal"}
 !53973 = distinct !{!53973, !53972, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal: argument 0"}
-!53974 = distinct !{!53974, !285}
+!53974 = distinct !{!53974, !284}
 !53975 = distinct !{!53975, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtNtNtBV_5socks6server6socks58udprelay22Socks5UdpInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}
 !53976 = distinct !{!53976, !53975, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtNtNtBV_5socks6server6socks58udprelay22Socks5UdpInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal: argument 0"}
 !53977 = distinct !{!53977, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn11spawn_innerNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBW_21UdpAssociationContextNtNtNtNtNtB12_5socks6server6socks58udprelay22Socks5UdpInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}
@@ -13678,7 +13679,7 @@ begin_hunk_30_@llvm.ucmp.i32.i32
 !55720 = distinct !{!55720, !55719, !"_RNCNKNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG0s_0Cs7XnEB7DeNXr_7sslocal: argument 0"}
 !55721 = distinct !{!55721, i1 true, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal"}
 !55722 = distinct !{!55722, !55721, !"_RINvMs0_NtNtNtNtCs5Xr050g3D4S_3std3sys12thread_local6native4lazyINtB6_7StorageINtNtCsf3Ta7LF998c_4core4cell7RefCellNtNtNtCs1jR6m42rQJO_4rand4rngs5small8SmallRngEzE11get_or_initNvNvNtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11association18CLIENT_SESSION_RNG27___rust_std_internal_init_fnECs7XnEB7DeNXr_7sslocal: argument 0"}
-!55723 = distinct !{!55723, !285}
+!55723 = distinct !{!55723, !284}
 !55724 = distinct !{!55724, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtBV_5redir8udprelay21UdpRedirInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}
 !55725 = distinct !{!55725, !55724, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn5spawnNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBP_21UdpAssociationContextNtNtNtBV_5redir8udprelay21UdpRedirInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal: argument 0"}
 !55726 = distinct !{!55726, i1 true, !"_RINvNtNtCsczhfDQ1qNkX_5tokio4task5spawn11spawn_innerNCNvMs5_NtNtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local3net3udp11associationINtBW_21UdpAssociationContextNtNtNtB12_5redir8udprelay21UdpRedirInboundWriterE6create0ECs7XnEB7DeNXr_7sslocal"}

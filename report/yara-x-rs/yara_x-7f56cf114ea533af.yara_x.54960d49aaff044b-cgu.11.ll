@@ -205,18 +205,19 @@ bb.i:                                             ; preds = %_RINvNtCskKLDkoKarT
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i64, ptr %i.a, align 8, !range !835, !alias.scope !836, !noundef !4 ; 2 uses
-  %1 = icmp eq i64 %i.b, -1
-  br i1 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECs7gfv9tzbXmh_6yara_x.exit, label %bb.b
-
-bb.b:                                             ; preds = %bb.a
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.b, i64 1)
-  switch i64 %2, label %bb.c [
+  %i.b = load i64, ptr %i.a, align 8, !range !835, !alias.scope !836, !noundef !4
+  switch i64 %i.b, label %bb.b [
+    i64 -1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECs7gfv9tzbXmh_6yara_x.exit
+    i64 1, label %bb.f
+    i64 2, label %bb.i
     i64 0, label %bb.f
-    i64 1, label %bb.i
+    i64 3, label %bb.c
   ]
 
-bb.c:                                             ; preds = %bb.b
+bb.b:                                             ; preds = %bb.a
+  unreachable
+
+bb.c:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecINtNtCskKLDkoKarTP_4core6option6OptionNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm15stack_switching9VMContObjEENtNtNtBK_3ops4drop4Drop4dropCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.c)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table16DynamicContTableECs7gfv9tzbXmh_6yara_x.exit.i.i unwind label %bb.d
@@ -241,7 +242,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm15stack_switching9VMContObjEENtNtNtBR_3ops4drop4Drop4dropCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.c)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECs7gfv9tzbXmh_6yara_x.exit
 
-bb.f:                                             ; preds = %bb.b
+bb.f:                                             ; preds = %bb.a, %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecINtNtCskKLDkoKarTP_4core6option6OptionINtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm13send_sync_ptr11SendSyncPtrNtNtB1m_9vmcontext9VMFuncRefEEENtNtNtBK_3ops4drop4Drop4dropCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.f)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table16DynamicFuncTableECs7gfv9tzbXmh_6yara_x.exit.i.i unwind label %bb.g
@@ -262,7 +263,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionINtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm13send_sync_ptr11SendSyncPtrNtNtB1t_9vmcontext9VMFuncRefEEENtNtNtBR_3ops4drop4Drop4dropCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.f)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECs7gfv9tzbXmh_6yara_x.exit
 
-bb.i:                                             ; preds = %bb.b
+bb.i:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecINtNtCskKLDkoKarTP_4core6option6OptionNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm2gc6gc_ref7VMGcRefEENtNtNtBK_3ops4drop4Drop4dropCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.i)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table17DynamicGcRefTableECs7gfv9tzbXmh_6yara_x.exit.i.i unwind label %bb.j

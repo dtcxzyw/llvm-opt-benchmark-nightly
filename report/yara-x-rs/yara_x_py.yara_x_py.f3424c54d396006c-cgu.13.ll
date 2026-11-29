@@ -205,18 +205,22 @@ _RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_
   %i.v = add i64 %.sroa.107.036.i.i, -1           ; 2 uses
   %i.w = getelementptr inbounds i8, ptr %i.u, i64 -160
   %i.x = load i64, ptr %i.w, align 8, !range !745, !alias.scope !746, !noalias !742, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.x, i64 1)
-  switch i64 %1, label %bb.e [
+  switch i64 %i.x, label %default.unreachable [
+    i64 1, label %bb.f
+    i64 2, label %bb.v
     i64 0, label %bb.f
-    i64 1, label %bb.v
+    i64 3, label %bb.e
   ]
+
+default.unreachable:                              ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECskSRqRFwaW70_9yara_x_py.exit.i.i
+  unreachable
 
 bb.e:                                             ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECskSRqRFwaW70_9yara_x_py.exit.i.i
   %i.y = getelementptr inbounds i8, ptr %i.u, i64 -152
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir13RegexpPatternECskSRqRFwaW70_9yara_x_py(ptr noalias nofree noundef align 8 dereferenceable(136) %i.y), !noalias !742
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBG_9PatternIdEECskSRqRFwaW70_9yara_x_py.exit.i.i
 
-bb.f:                                             ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECskSRqRFwaW70_9yara_x_py.exit.i.i
+bb.f:                                             ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECskSRqRFwaW70_9yara_x_py.exit.i.i, %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECskSRqRFwaW70_9yara_x_py.exit.i.i
   %i.z = getelementptr inbounds i8, ptr %i.u, i64 -112 ; 3 uses
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCskSRqRFwaW70_9yara_x_py(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.z)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECskSRqRFwaW70_9yara_x_py.exit.i.i.i.i.i.i unwind label %bb.g, !noalias !742
@@ -618,9 +622,6 @@ declare void @_RNvMsn_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcSNtNtB7_6string6Strin
 
 ; Function Attrs: noinline nonlazybind uwtable
 declare void @_RNvMsn_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcShE9drop_slowCs6i8zKcEiGNL_14regex_automata(ptr noalias nofree noundef align 8 dereferenceable(16)) unnamed_addr #21
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #19
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #22

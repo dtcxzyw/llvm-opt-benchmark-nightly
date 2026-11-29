@@ -205,16 +205,15 @@ bb.a:
   %i.b = alloca [16 x i8], align 8                ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
   %i.d = alloca [8 x i8], align 8                 ; 5 uses
-  %i.e = load i64, ptr %1, align 8, !range !4003, !noundef !7 ; 2 uses
-  %.not = icmp eq i64 %i.e, -1
-  br i1 %.not, label %bb.b, label %2
-
-2:                                                ; preds = %bb.a
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %i.e, i64 3)
-  switch i64 %3, label %default.unreachable [
+  %i.e = load i64, ptr %1, align 8, !range !4003, !noundef !7
+  switch i64 %i.e, label %default.unreachable [
+    i64 -1, label %bb.b
+    i64 3, label %bb.d
+    i64 4, label %.split
+    i64 5, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %.split
-    i64 2, label %bb.e
+    i64 1, label %bb.d
+    i64 2, label %bb.d
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -224,14 +223,14 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.g, %.split, %bb.d, %bb.b
   ret void
 
-default.unreachable:                              ; preds = %2
+default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.d:                                             ; preds = %2
+bb.d:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull align 8 dereferenceable(40) %1, i64 40, i1 false)
   br label %bb.c
 
-.split:                                           ; preds = %2
+.split:                                           ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.g = load i64, ptr %i.f, align 8, !noundef !7
@@ -251,7 +250,7 @@ bb.d:                                             ; preds = %2
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   br label %bb.c
 
-bb.e:                                             ; preds = %2
+bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   tail call void @_RNvCs7Pmzcgb9ET7_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #41, !noalias !4004
   %i.i = tail call noundef dereferenceable_or_null(28) ptr @_RNvCs7Pmzcgb9ET7_7___rustc12___rust_alloc(i64 noundef 28, i64 noundef range(i64 1, -9223372036854775807) 1) #41, !noalias !4004 ; 3 uses
@@ -654,17 +653,19 @@ bb.a:
   %i.j = alloca [24 x i8], align 8                ; 8 uses
   %i.k = alloca [24 x i8], align 8                ; 8 uses
   %i.l = load i64, ptr %1, align 8, !range !5538, !noundef !7
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.l, i64 3)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.l, label %default.unreachable [
+    i64 3, label %bb.b
+    i64 4, label %bb.g
+    i64 5, label %bb.h
     i64 0, label %bb.b
-    i64 1, label %bb.g
-    i64 2, label %bb.h
+    i64 1, label %bb.b
+    i64 2, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !5539

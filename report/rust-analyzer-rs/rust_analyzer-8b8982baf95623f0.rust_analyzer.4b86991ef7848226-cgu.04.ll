@@ -205,10 +205,11 @@ _RNvXs3_NtCs39E2wp1vf7X_6intern6symbolNtB5_6SymbolNtNtNtCshzWfHUSfYae_4core3ops4
 define internal fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs4sl5YdnrCxp_3vfs6loader7MessageECs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1211 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !115, !noundef !81
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.e
+    i64 3, label %bb.i
     i64 0, label %bb.e
-    i64 1, label %bb.i
+    i64 1, label %bb.e
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -236,7 +237,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecTNtCs9R
   tail call void @_RNvXs1_NtCsbSS6DM8SDEO_5alloc7raw_vecINtB5_6RawVecTNtCs9R0CJ7nmiec_5paths10AbsPathBufINtNtCshzWfHUSfYae_4core6option6OptionINtNtB7_3vec3VechEEEENtNtNtB1q_3ops4drop4Drop4dropCs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.b)
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtCs9R0CJ7nmiec_5paths10AbsPathBufEECs6u1mgJOKDyY_13rust_analyzer.exit
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.f = load i64, ptr %i.e, align 8, !range !90, !alias.scope !1212, !noundef !81
   %i.g = icmp eq i64 %i.f, -1

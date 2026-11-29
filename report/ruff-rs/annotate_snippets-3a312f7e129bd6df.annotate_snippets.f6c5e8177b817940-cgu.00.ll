@@ -204,11 +204,15 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCs
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayLineEBH_(ptr noalias noundef nonnull align 8 dereferenceable(104) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !33 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !4, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.f
+    i64 2, label %bb.j
     i64 0, label %bb.f
-    i64 1, label %bb.j
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
@@ -240,7 +244,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCslbzaBBLIgs6_17annotate_snippets8
   tail call void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list19DisplayTextFragmentENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBR_(ptr noalias noundef nonnull align 8 dereferenceable(56) %i.b)
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list14DisplayRawLineEBH_.exit
 
-bb.f:                                             ; preds = %bb.a
+bb.f:                                             ; preds = %bb.a, %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayMarkENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBK_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.g)
           to label %bb.h unwind label %bb.g
@@ -643,14 +647,14 @@ bb.j:                                             ; preds = %_RNvMs2_NtNtCslbzaB
   %i.hf = icmp ult i64 %i.he, 384307168202282326
   call void @llvm.assume(i1 %i.hf)
   %i.hg = load i64, ptr %.sroa.01.0212.i, align 8, !range !4, !alias.scope !613, !noundef !5 ; 3 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.hg, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.hg, label %default.unreachable [
+    i64 1, label %bb.k
+    i64 2, label %bb.l
+    i64 3, label %bb.m
     i64 0, label %bb.k
-    i64 1, label %bb.l
-    i64 2, label %bb.m
   ]
 
-bb.k:                                             ; preds = %bb.j
+bb.k:                                             ; preds = %bb.j, %bb.j
   %i.hh = getelementptr inbounds nuw i8, ptr %.sroa.01.0212.i, i64 40
   %i.hi = icmp eq i64 %i.hg, 1
   %or.cond.i.i = and i1 %i.hi, %i.eo
@@ -1053,17 +1057,17 @@ bb.a:
   %i.d = load ptr, ptr %0, align 8, !nonnull !5, !align !15, !noundef !5 ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !701)
   %i.e = load i64, ptr %i.d, align 8, !range !4, !alias.scope !701, !noundef !5
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.e, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.e, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
+    i64 3, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !702

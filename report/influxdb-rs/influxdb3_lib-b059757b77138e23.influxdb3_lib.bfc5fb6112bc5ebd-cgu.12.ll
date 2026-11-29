@@ -204,11 +204,15 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCs6VdLngu4RVT_10hyper_util7servic
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCs8rTCm43AEA0_12tokio_rustls6common9handshake12MidHandshakeINtNtBI_6server9TlsStreamNtNtNtNtCseCDlJsl44RV_5tokio3net3tcp6stream9TcpStreamEEECsgsNUVCRJO2f_13influxdb3_lib(ptr noalias noundef nonnull align 8 dereferenceable(1136) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !3368 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !82, !noundef !30
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.h
+    i64 2, label %bb.i
     i64 0, label %bb.h
-    i64 1, label %bb.i
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
@@ -251,11 +255,11 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCseCDlJsl44RV_5tokio2io12poll_eve
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCseCDlJsl44RV_5tokio7runtime2io12registration12RegistrationECsgsNUVCRJO2f_13influxdb3_lib(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.b)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCseCDlJsl44RV_5tokio3net3tcp6stream9TcpStreamECsgsNUVCRJO2f_13influxdb3_lib.exit unwind label %bb.j
 
-bb.h:                                             ; preds = %bb.a
+bb.h:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCs8rTCm43AEA0_12tokio_rustls6server9TlsStreamNtNtNtNtCseCDlJsl44RV_5tokio3net3tcp6stream9TcpStreamEECsgsNUVCRJO2f_13influxdb3_lib(ptr noalias noundef align 8 dereferenceable(1136) %0)
   br label %bb.i
 
-bb.i:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCseCDlJsl44RV_5tokio3net3tcp6stream9TcpStreamECsgsNUVCRJO2f_13influxdb3_lib.exit, %bb.h, %bb.a
+bb.i:                                             ; preds = %bb.a, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCseCDlJsl44RV_5tokio3net3tcp6stream9TcpStreamECsgsNUVCRJO2f_13influxdb3_lib.exit, %bb.h
   ret void
 
 bb.j:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCseCDlJsl44RV_5tokio2io12poll_evented11PollEventedNtNtNtNtCsiemWB1Nj7Oh_3mio3net3tcp6stream9TcpStreamEECsgsNUVCRJO2f_13influxdb3_lib.exit.i
@@ -658,12 +662,12 @@ bb.a:
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 40
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 3 uses
   store i64 2, ptr %1, align 8
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0.copyload, i64 1)
-  switch i64 %3, label %bb.b [
+  switch i64 %.sroa.0.0.copyload, label %bb.b [
+    i64 1, label %bb.e
+    i64 3, label %bb.c
+    i64 2, label %bb.d
     i64 0, label %bb.e
-    i64 2, label %bb.c
-    i64 1, label %bb.d
-  ], !prof !109
+  ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
@@ -681,7 +685,7 @@ bb.d:                                             ; preds = %bb.a
   tail call void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr noundef nonnull @226, ptr noundef nonnull inttoptr (i64 69 to ptr), ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @228) #36
   unreachable
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 48
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.48.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.6.0..sroa_idx, i64 32, i1 false)
@@ -1084,7 +1088,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %.not = icmp ult i64 %2, %i.d
-  br i1 %.not, label %bb.d, label %bb.c, !prof !110
+  br i1 %.not, label %bb.d, label %bb.c, !prof !109
 
 bb.c:                                             ; preds = %bb.b
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 192
@@ -1487,7 +1491,7 @@ bb.a:
   %i.b = alloca [96 x i8], align 8                ; 5 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   call void @_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtCs1LivM9IBWqb_12object_store10ObjectMetaNtB2q_5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsgsNUVCRJO2f_13influxdb3_lib(ptr noalias noundef nonnull sret([96 x i8]) align 8 captures(address) dereferenceable(96) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(16) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
-  %i.d = load i64, ptr %i.b, align 8, !range !111, !noundef !30 ; 2 uses
+  %i.d = load i64, ptr %i.b, align 8, !range !110, !noundef !30 ; 2 uses
   %i.e = icmp eq i64 %i.d, -3
   br i1 %i.e, label %._crit_edge, label %.lr.ph
 
@@ -1512,7 +1516,7 @@ bb.c:                                             ; preds = %bb.b
   call void @_RNvXs_NtNtCscdodAO9FK5_5alloc3vec11spec_extendINtB6_3VecINtNtCs4NRVxsYgnAr_4core6result6ResultNtCs1LivM9IBWqb_12object_store10ObjectMetaNtB1w_5ErrorEEINtB4_10SpecExtendBS_INtNtBX_6option8IntoIterBS_EE11spec_extendCsgsNUVCRJO2f_13influxdb3_lib(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull align 8 captures(address) dereferenceable(96) %i.a), !noalias !21649
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !21646
   call void @_RNvXs_NtCsi0Uwx9p0WRp_12futures_core6streamINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB4_6Streamp4ItemINtNtBK_6result6ResultNtCs1LivM9IBWqb_12object_store10ObjectMetaNtB2q_5ErrorENtNtBK_6marker4SendEL_EEB1K_9poll_nextCsgsNUVCRJO2f_13influxdb3_lib(ptr noalias noundef nonnull sret([96 x i8]) align 8 captures(address) dereferenceable(96) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(16) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
-  %i.g = load i64, ptr %i.b, align 8, !range !111, !noundef !30 ; 2 uses
+  %i.g = load i64, ptr %i.b, align 8, !range !110, !noundef !30 ; 2 uses
   %i.h = icmp eq i64 %i.g, -3
   br i1 %i.h, label %._crit_edge, label %bb.b
 
@@ -1915,7 +1919,7 @@ bb.bj:                                            ; preds = %bb.bh
 
 bb.bk:                                            ; preds = %bb.bb
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !21686
-  %i.ft = load i8, ptr %i.j, align 8, !range !112, !noalias !21686, !noundef !30 ; 2 uses
+  %i.ft = load i8, ptr %i.j, align 8, !range !111, !noalias !21686, !noundef !30 ; 2 uses
   switch i8 %i.ft, label %bb.bo [
     i8 -2, label %bb.bl
     i8 -1, label %bb.bm
@@ -2318,7 +2322,7 @@ bb.bj:                                            ; preds = %bb.bh
 
 bb.bk:                                            ; preds = %bb.bb
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !21719
-  %i.ft = load i8, ptr %i.j, align 8, !range !112, !noalias !21719, !noundef !30 ; 2 uses
+  %i.ft = load i8, ptr %i.j, align 8, !range !111, !noalias !21719, !noundef !30 ; 2 uses
   switch i8 %i.ft, label %bb.bo [
     i8 -2, label %bb.bl
     i8 -1, label %bb.bm
@@ -2721,7 +2725,7 @@ define hidden noundef zeroext i1 @_RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtNtNtCsi8U
 switch.lookup:
   %i.a = load ptr, ptr %0, align 8, !nonnull !30, !noundef !30
   tail call void @llvm.experimental.noalias.scope.decl(metadata !21827)
-  %i.b = load i8, ptr %i.a, align 1, !range !113, !alias.scope !21827, !noundef !30 ; 2 uses
+  %i.b = load i8, ptr %i.a, align 1, !range !112, !alias.scope !21827, !noundef !30 ; 2 uses
   %i.c = zext nneg i8 %i.b to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs5_NtNtCsi8UQarL1hXO_2h25codec5errorNtB5_9UserErrorNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt, i64 %i.c
   %switch.load = load i8, ptr %switch.gep, align 1
@@ -3124,7 +3128,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   store i64 -3, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %i.p = load i64, ptr %i.c, align 8, !range !111, !alias.scope !22038, !noundef !30
+  %i.p = load i64, ptr %i.c, align 8, !range !110, !alias.scope !22038, !noundef !30
   %.not.i = icmp eq i64 %i.p, -3
   br i1 %.not.i, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result6ResultIB11_NtNtCs9h7Hq22ZyhR_15influxdb3_types4http26SchedulePluginTestResponseNtNtCsh4GC5dvIChH_27influxdb3_processing_engine7plugins11PluginErrorENtNtNtNtCseCDlJsl44RV_5tokio7runtime4task5error9JoinErrorEEECsgsNUVCRJO2f_13influxdb3_lib.exit, label %bb.i
 
@@ -3154,7 +3158,7 @@ bb.j:                                             ; preds = %.thread31
           to label %.thread unwind label %bb.m
 
 bb.k:                                             ; preds = %.thread31
-  %i.y = load i64, ptr %i.c, align 8, !range !111, !noundef !30
+  %i.y = load i64, ptr %i.c, align 8, !range !110, !noundef !30
   %.not = icmp eq i64 %i.y, -3
   br i1 %.not, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4task4coop16RestoreOnPendingECsgsNUVCRJO2f_13influxdb3_lib.exit20, label %bb.l
 
@@ -3183,7 +3187,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result
 
 .thread:                                          ; preds = %bb.j, %.thread28
   %.pn27 = phi { ptr, i32 } [ %lpad.thr_comm, %.thread28 ], [ %i.x, %bb.j ]
-  %i.aa = load i64, ptr %i.c, align 8, !range !111, !alias.scope !22039, !noundef !30
+  %i.aa = load i64, ptr %i.c, align 8, !range !110, !alias.scope !22039, !noundef !30
   %.not.i21 = icmp eq i64 %i.aa, -3
   br i1 %.not.i21, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result6ResultIB11_NtNtCs9h7Hq22ZyhR_15influxdb3_types4http26SchedulePluginTestResponseNtNtCsh4GC5dvIChH_27influxdb3_processing_engine7plugins11PluginErrorENtNtNtNtCseCDlJsl44RV_5tokio7runtime4task5error9JoinErrorEEECsgsNUVCRJO2f_13influxdb3_lib.exit23, label %bb.n
 
@@ -3412,7 +3416,7 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %bb.g
   store i64 -3, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %i.p = load i64, ptr %i.c, align 8, !range !114, !alias.scope !22068, !noundef !30
+  %i.p = load i64, ptr %i.c, align 8, !range !113, !alias.scope !22068, !noundef !30
   %.not.i = icmp eq i64 %i.p, -3
   br i1 %.not.i, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result6ResultIB11_NtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtNtNtCseCDlJsl44RV_5tokio7runtime4task5error9JoinErrorEEECsgsNUVCRJO2f_13influxdb3_lib.exit, label %bb.i
 
@@ -3442,7 +3446,7 @@ bb.j:                                             ; preds = %.thread31
           to label %.thread unwind label %bb.m
 
 bb.k:                                             ; preds = %.thread31
-  %i.y = load i64, ptr %i.c, align 8, !range !114, !noundef !30
+  %i.y = load i64, ptr %i.c, align 8, !range !113, !noundef !30
   %.not = icmp eq i64 %i.y, -3
   br i1 %.not, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCseCDlJsl44RV_5tokio4task4coop16RestoreOnPendingECsgsNUVCRJO2f_13influxdb3_lib.exit20, label %bb.l
 
@@ -3471,7 +3475,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result
 
 .thread:                                          ; preds = %bb.j, %.thread28
   %.pn27 = phi { ptr, i32 } [ %lpad.thr_comm, %.thread28 ], [ %i.x, %bb.j ]
-  %i.aa = load i64, ptr %i.c, align 8, !range !114, !alias.scope !22069, !noundef !30
+  %i.aa = load i64, ptr %i.c, align 8, !range !113, !alias.scope !22069, !noundef !30
   %.not.i21 = icmp eq i64 %i.aa, -3
   br i1 %.not.i21, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtB4_4task4poll4PollINtNtB4_6result6ResultIB11_NtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtCs1LivM9IBWqb_12object_store5ErrorENtNtNtNtCseCDlJsl44RV_5tokio7runtime4task5error9JoinErrorEEECsgsNUVCRJO2f_13influxdb3_lib.exit23, label %bb.n
 
@@ -3874,7 +3878,7 @@ bb.w:                                             ; preds = %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.cn = add i64 %.sroa.08.0.ph, 1               ; 2 uses
-  %i.co = load i64, ptr %i.c, align 8, !range !114, !noundef !30
+  %i.co = load i64, ptr %i.c, align 8, !range !113, !noundef !30
   %i.cp = icmp eq i64 %i.co, -3
   br i1 %i.cp, label %bb.x, label %bb.y
 
@@ -4277,7 +4281,7 @@ _RNvMs5_NtCs4NRVxsYgnAr_4core3pinINtB5_3PinQINtNtB7_6option6OptionINtNtNtCseCDlJ
 ; Function Attrs: inlinehint nonlazybind uwtable
 define internal noundef zeroext i1 @_RNvXs5_NtNtCsi8UQarL1hXO_2h25codec5errorNtB5_9UserErrorNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt(ptr noalias noundef readonly captures(none) dereferenceable(1) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #2 !guid !22696 {
 switch.lookup:
-  %i.a = load i8, ptr %0, align 1, !range !113, !noundef !30 ; 2 uses
+  %i.a = load i8, ptr %0, align 1, !range !112, !noundef !30 ; 2 uses
   %i.b = zext nneg i8 %i.a to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs5_NtNtCsi8UQarL1hXO_2h25codec5errorNtB5_9UserErrorNtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmt, i64 %i.b
   %switch.load = load i8, ptr %switch.gep, align 1
@@ -4680,7 +4684,7 @@ bb.m:                                             ; preds = %bb.k
   %i.x = load i64, ptr %i.o, align 8, !noundef !30 ; 2 uses
   %i.y = load i64, ptr %i.p, align 8, !noundef !30 ; 6 uses
   %.not103 = icmp ugt i64 %i.y, %i.x
-  br i1 %.not103, label %bb.o, label %bb.n, !prof !110
+  br i1 %.not103, label %bb.o, label %bb.n, !prof !109
 
 bb.n:                                             ; preds = %bb.m
   %i.z = icmp eq i64 %i.y, 0
@@ -4998,7 +5002,7 @@ bb.m:                                             ; preds = %bb.k
   %i.x = load i64, ptr %i.o, align 8, !noundef !30 ; 2 uses
   %i.y = load i64, ptr %i.p, align 8, !noundef !30 ; 6 uses
   %.not103 = icmp ugt i64 %i.y, %i.x
-  br i1 %.not103, label %bb.o, label %bb.n, !prof !110
+  br i1 %.not103, label %bb.o, label %bb.n, !prof !109
 
 bb.n:                                             ; preds = %bb.m
   %i.z = icmp eq i64 %i.y, 0
@@ -5401,7 +5405,7 @@ bb.ab:                                            ; preds = %bb.bt, %bb.s
     i64 0, label %bb.ac
     i64 1, label %bb.ad
     i64 2, label %bb.ae
-  ], !prof !109
+  ], !prof !114
 
 bb.ac:                                            ; preds = %bb.ab
   call void @llvm.lifetime.start.p0(ptr nonnull %i.at)
@@ -5804,7 +5808,7 @@ bb.ab:                                            ; preds = %bb.bt, %bb.s
     i64 0, label %bb.ac
     i64 1, label %bb.ad
     i64 2, label %bb.ae
-  ], !prof !109
+  ], !prof !114
 
 bb.ac:                                            ; preds = %bb.ab
   call void @llvm.lifetime.start.p0(ptr nonnull %i.at)
@@ -6207,7 +6211,7 @@ bb.c:                                             ; preds = %bb.a
   br label %.loopexit.split-lp
 
 bb.d:                                             ; preds = %.lr.ph
-  %i.o = load i64, ptr %i.c, align 8, !range !114, !noundef !30
+  %i.o = load i64, ptr %i.c, align 8, !range !113, !noundef !30
   switch i64 %i.o, label %bb.g [
     i64 -3, label %bb.e
     i64 -2, label %bb.i
@@ -6610,12 +6614,12 @@ attributes #37 = { "function-inline-cost-multiplier"="2" }
 !106 = !{i8 -2, i8 3}
 !107 = !{i64 -3, i64 23}
 !108 = !{i64 -3, i64 5}
-!109 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 1}
-!110 = !{!"branch_weights", i32 4001, i32 4000000}
-!111 = !{i64 -3, i64 -9223372036854775808}
-!112 = !{i8 -2, i8 9}
-!113 = !{i8 0, i8 13}
-!114 = !{i64 -3, i64 -9223372036854775790}
+!109 = !{!"branch_weights", i32 4001, i32 4000000}
+!110 = !{i64 -3, i64 -9223372036854775808}
+!111 = !{i8 -2, i8 9}
+!112 = !{i8 0, i8 13}
+!113 = !{i64 -3, i64 -9223372036854775790}
+!114 = !{!"branch_weights", i32 1, i32 2000, i32 2000, i32 1}
 !115 = !{i32 0, i32 1000000000}
 !116 = !{i64 1389694053141062499}
 !117 = distinct !{!117, i1 true, !"_RINvMs4_NtNtNtCseCDlJsl44RV_5tokio7runtime8blocking4poolNtB6_7Spawner14spawn_blockingNCNCNvMs0_Cs1LivM9IBWqb_12object_storeNtB1v_9GetResult5bytes00INtNtCs4NRVxsYgnAr_4core6result6ResultNtNtCsuxFxh2mtOX_5bytes5bytes5BytesNtB1v_5ErrorEECsgsNUVCRJO2f_13influxdb3_lib"}

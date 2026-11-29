@@ -202,19 +202,19 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.g = load i64, ptr %0, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.g, i64 1)
-  switch i64 %2, label %bb.d [
+  switch i64 %i.g, label %bb.d [
+    i64 1, label %bb.e
+    i64 2, label %bb.f
+    i64 3, label %bb.g
+    i64 4, label %bb.h
+    i64 5, label %bb.i
     i64 0, label %bb.e
-    i64 1, label %bb.f
-    i64 2, label %bb.g
-    i64 3, label %bb.h
-    i64 4, label %bb.i
   ]
 
 bb.d:                                             ; preds = %bb.c
   unreachable
 
-bb.e:                                             ; preds = %bb.c
+bb.e:                                             ; preds = %bb.c, %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter12debug_struct(ptr nonnull sret([16 x i8]) align 8 %i.b, ptr align 8 %1, ptr nonnull @128, i64 2)
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 288
@@ -617,19 +617,19 @@ bb.a:
   %i.e = alloca [120 x i8], align 8               ; 2 uses
   %i.f = alloca [360 x i8], align 8               ; 2 uses
   %i.g = load i64, ptr %1, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.g, i64 1)
-  switch i64 %2, label %bb.b [
+  switch i64 %i.g, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
+    i64 5, label %bb.m
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
-    i64 4, label %bb.m
   ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   call void @_RNvXs1b_NtNtCsfq6Q4Do6HaX_3syn3gen5cloneNtNtBa_4item13ForeignItemFnNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone(ptr nonnull sret([360 x i8]) align 8 %i.f, ptr nonnull align 8 %1)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(360) %0, ptr noundef nonnull align 8 dereferenceable(360) %i.f, i64 360, i1 false)
   br label %bb.n
@@ -1032,20 +1032,20 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 2 uses
   %i.b = alloca [8 x i8], align 8                 ; 2 uses
   %i.c = load i64, ptr %0, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 1)
   %i.d = load i64, ptr %1, align 8                ; 5 uses
-  switch i64 %2, label %bb.b [
+  switch i64 %i.c, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
+    i64 5, label %bb.g
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
-    i64 4, label %bb.g
   ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   %i.e = icmp ult i64 %i.d, 2
   br i1 %i.e, label %bb.h, label %_RNvXs7_NtNtCs4NRVxsYgnAr_4core3cmp5implsRNtNtCsfq6Q4Do6HaX_3syn4item13ForeignItemFnNtB7_9PartialEq2eqBH_.exit
 
@@ -1448,17 +1448,18 @@ bb.a:
   %.sroa.01.sroa.5 = alloca [32 x i8], align 8    ; 2 uses
   %.sroa.01.sroa.6 = alloca [24 x i8], align 8    ; 2 uses
   %i.a = load i64, ptr %1, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %2, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.c
+    i64 3, label %bb.d
+    i64 4, label %bb.e
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
+    i64 1, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.01.sroa.0, ptr noundef nonnull align 8 dereferenceable(56) %1, i64 56, i1 false)
   %.sroa.0.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56
   %.sroa.0.sroa.2.0.copyload = load i64, ptr %.sroa.0.sroa.2.0..sroa_idx, align 8
@@ -1861,8 +1862,8 @@ bb.a:
   %i.cc = load i64, ptr %i.bx, align 8
   %i.cd = trunc nuw i64 %i.cc to i1
   %i.ce = getelementptr inbounds nuw i8, ptr %i.bx, i64 8 ; 2 uses
-  %.sink156.sroa.gep = getelementptr inbounds nuw i8, ptr %i.bq, i64 8
-  %.sink156.sroa.gep158 = getelementptr inbounds nuw i8, ptr %i.bq, i64 288
+  %.sink156.sroa.gep = getelementptr inbounds nuw i8, ptr %i.bq, i64 288 ; 2 uses
+  %.sink156.sroa.gep158 = getelementptr inbounds nuw i8, ptr %i.bq, i64 8
   %.sink155.sroa.gep = getelementptr inbounds nuw i8, ptr %i.au, i64 8
   %.sink155.sroa.gep159 = getelementptr inbounds nuw i8, ptr %i.bm, i64 8
   br i1 %i.cd, label %bb.b, label %bb.c
@@ -2265,13 +2266,13 @@ bb.eh:                                            ; preds = %bb.eg
 bb.ei:                                            ; preds = %bb.eg
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(360) %i.bq, ptr noundef nonnull align 8 dereferenceable(360) %i.bp, i64 360, i1 false)
   %i.fr = load i64, ptr %i.bq, align 8
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.fr, i64 1)
-  switch i64 %2, label %bb.ej [
-    i64 0, label %bb.em
-    i64 1, label %bb.ek
+  switch i64 %i.fr, label %bb.ej [
+    i64 1, label %bb.em
     i64 2, label %bb.ek
     i64 3, label %bb.ek
-    i64 4, label %bb.el
+    i64 4, label %bb.ek
+    i64 5, label %bb.el
+    i64 0, label %bb.em
   ]
 
 bb.ej:                                            ; preds = %bb.ei
@@ -2284,8 +2285,8 @@ bb.el:                                            ; preds = %bb.ei
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(360) %0, ptr noundef nonnull align 8 dereferenceable(360) %i.bp, i64 360, i1 false)
   br label %bb.da
 
-bb.em:                                            ; preds = %bb.ei, %bb.ek
-  %.sink156.sroa.phi = phi ptr [ %.sink156.sroa.gep, %bb.ek ], [ %.sink156.sroa.gep158, %bb.ei ] ; 4 uses
+bb.em:                                            ; preds = %bb.ei, %bb.ei, %bb.ek
+  %.sink156.sroa.phi = phi ptr [ %.sink156.sroa.gep, %bb.ei ], [ %.sink156.sroa.gep, %bb.ei ], [ %.sink156.sroa.gep158, %bb.ek ] ; 4 uses
   invoke void @_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtCsfq6Q4Do6HaX_3syn4attr9AttributeE6appendBH_(ptr nonnull align 8 %i.by, ptr nonnull align 8 %.sink156.sroa.phi)
           to label %bb.ep unwind label %bb.eo
 
@@ -2688,19 +2689,19 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 4 uses
   %i.d = load i64, ptr %0, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.d, i64 1)
-  switch i64 %2, label %bb.b [
+  switch i64 %i.d, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
+    i64 5, label %bb.g
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
-    i64 4, label %bb.g
   ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 288
   %i.f = tail call { ptr, i64 } @_RNvXs7_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCsfq6Q4Do6HaX_3syn4attr9AttributeENtNtNtCs4NRVxsYgnAr_4core3ops5deref5Deref5derefBI_(ptr nonnull align 8 %i.e) ; 2 uses

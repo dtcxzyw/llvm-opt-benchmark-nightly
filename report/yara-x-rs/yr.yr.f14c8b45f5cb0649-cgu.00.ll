@@ -204,28 +204,29 @@ bb.d:                                             ; preds = %bb.b
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECskIqAKC4t9Ft_2yr(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i64, ptr %i.a, align 8, !range !49, !alias.scope !2795, !noundef !9 ; 2 uses
-  %1 = icmp eq i64 %i.b, -1
-  br i1 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECskIqAKC4t9Ft_2yr.exit, label %bb.b
-
-bb.b:                                             ; preds = %bb.a
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.b, i64 1)
-  switch i64 %2, label %bb.c [
+  %i.b = load i64, ptr %i.a, align 8, !range !49, !alias.scope !2795, !noundef !9
+  switch i64 %i.b, label %bb.b [
+    i64 -1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECskIqAKC4t9Ft_2yr.exit
+    i64 1, label %bb.d
+    i64 2, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 3, label %bb.c
   ]
 
-bb.c:                                             ; preds = %bb.b
+bb.b:                                             ; preds = %bb.a
+  unreachable
+
+bb.c:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm15stack_switching9VMContObjEENtNtNtBR_3ops4drop4Drop4dropCskIqAKC4t9Ft_2yr(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.c)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECskIqAKC4t9Ft_2yr.exit
 
-bb.d:                                             ; preds = %bb.b
+bb.d:                                             ; preds = %bb.a, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionINtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm13send_sync_ptr11SendSyncPtrNtNtB1t_9vmcontext9VMFuncRefEEENtNtNtBR_3ops4drop4Drop4dropCskIqAKC4t9Ft_2yr(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.d)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECskIqAKC4t9Ft_2yr.exit
 
-bb.e:                                             ; preds = %bb.b
+bb.e:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm2gc6gc_ref7VMGcRefEENtNtNtBR_3ops4drop4Drop4dropCskIqAKC4t9Ft_2yr(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm5table5TableECskIqAKC4t9Ft_2yr.exit
@@ -628,28 +629,29 @@ bb.a:
   %i.f = getelementptr inbounds nuw [56 x i8], ptr %i.b, i64 %.sroa.0.09.i ; 4 uses
   %i.g = add nuw nsw i64 %.sroa.0.09.i, 1         ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %i.i = load i64, ptr %i.h, align 8, !range !49, !alias.scope !5194, !noundef !9 ; 2 uses
-  %1 = icmp eq i64 %i.i, -1
-  br i1 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECskIqAKC4t9Ft_2yr.exit.i, label %bb.b
-
-bb.b:                                             ; preds = %.lr.ph.i
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.i, i64 1)
-  switch i64 %2, label %bb.c [
+  %i.i = load i64, ptr %i.h, align 8, !range !49, !alias.scope !5194, !noundef !9
+  switch i64 %i.i, label %bb.b [
+    i64 -1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECskIqAKC4t9Ft_2yr.exit.i
+    i64 1, label %bb.d
+    i64 2, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 3, label %bb.c
   ]
 
-bb.c:                                             ; preds = %bb.b
+bb.b:                                             ; preds = %.lr.ph.i
+  unreachable
+
+bb.c:                                             ; preds = %.lr.ph.i
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm15stack_switching9VMContObjEENtNtNtBR_3ops4drop4Drop4dropCskIqAKC4t9Ft_2yr(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.j)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECskIqAKC4t9Ft_2yr.exit.i unwind label %bb.g
 
-bb.d:                                             ; preds = %bb.b
+bb.d:                                             ; preds = %.lr.ph.i, %.lr.ph.i
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionINtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm13send_sync_ptr11SendSyncPtrNtNtB1t_9vmcontext9VMFuncRefEEENtNtNtBR_3ops4drop4Drop4dropCskIqAKC4t9Ft_2yr(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.k)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECskIqAKC4t9Ft_2yr.exit.i unwind label %bb.g
 
-bb.e:                                             ; preds = %bb.b
+bb.e:                                             ; preds = %.lr.ph.i
   %i.l = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecINtNtCskKLDkoKarTP_4core6option6OptionNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm2gc6gc_ref7VMGcRefEENtNtNtBR_3ops4drop4Drop4dropCskIqAKC4t9Ft_2yr(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.l)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtNtNtCsiOkGTpNE17y_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECskIqAKC4t9Ft_2yr.exit.i unwind label %bb.g

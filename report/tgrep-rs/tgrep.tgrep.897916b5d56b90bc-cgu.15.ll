@@ -205,11 +205,12 @@ bb.e:                                             ; preds = %.lr.ph
   %i.l = getelementptr inbounds nuw i8, ptr %.sroa.06.026, i64 8
   %i.m = getelementptr inbounds nuw [56 x i8], ptr %i.l, i64 %i.j ; 8 uses
   %i.n = load i64, ptr %i.m, align 8, !range !16, !alias.scope !1108, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.n, i64 2)
-  switch i64 %1, label %bb.f [
+  switch i64 %i.n, label %bb.f [
+    i64 2, label %bb.g
+    i64 3, label %bb.j
+    i64 4, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsaNF60lbdjjq_6notify7inotify12EventLoopMsgECsbNLsQi0JuJ4_5tgrep.exit
     i64 0, label %bb.g
-    i64 1, label %bb.j
-    i64 2, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsaNF60lbdjjq_6notify7inotify12EventLoopMsgECsbNLsQi0JuJ4_5tgrep.exit
+    i64 1, label %bb.g
   ]
 
 bb.f:                                             ; preds = %bb.e
@@ -217,7 +218,7 @@ bb.f:                                             ; preds = %bb.e
   tail call void @_RNvXs4_NtNtCs5Xr050g3D4S_3std4sync4mpmcINtB5_6SenderINtNtCsf3Ta7LF998c_4core6result6ResultbNtNtCsaNF60lbdjjq_6notify5error5ErrorEENtNtNtBT_3ops4drop4Drop4dropCsbNLsQi0JuJ4_5tgrep(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.o)
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsaNF60lbdjjq_6notify7inotify12EventLoopMsgECsbNLsQi0JuJ4_5tgrep.exit
 
-bb.g:                                             ; preds = %bb.e
+bb.g:                                             ; preds = %bb.e, %bb.e, %bb.e
   %i.p = getelementptr inbounds nuw i8, ptr %i.m, i64 16 ; 3 uses
   invoke void @_RNvXsp_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VechENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCsbNLsQi0JuJ4_5tgrep(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.p)
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs5Xr050g3D4S_3std3ffi6os_str8OsStringECsbNLsQi0JuJ4_5tgrep.exit.i.i unwind label %bb.h
