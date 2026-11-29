@@ -204,6 +204,7 @@ bb.e:                                             ; preds = %bb.g
   %.sroa.6.sroa.6.sroa.7.0..sroa.6.sroa.6.0..sroa.6.0..sroa_idx4.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.6.sroa.7.0..sroa.6.sroa.6.0..sroa.6.0..sroa_idx4.sroa_idx.sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.0..sroa_idx32, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
+  %.pre50.pre = load i64, ptr %i.c, align 8, !range !20 ; 3 uses
   store i64 -9223372036854775807, ptr %i.d, align 8
   store i64 -1, ptr %.sroa.4.0..sroa_idx, align 8
   %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx4.sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 88
@@ -211,14 +212,13 @@ bb.e:                                             ; preds = %bb.g
   %.sroa.6.sroa.6.sroa.6.0..sroa.6.sroa.6.0..sroa.6.0..sroa_idx4.sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 96
   store ptr %i.s, ptr %.sroa.6.sroa.6.sroa.6.0..sroa.6.sroa.6.0..sroa.6.0..sroa_idx4.sroa_idx.sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  %.pre = load i64, ptr %i.c, align 8, !range !20 ; 3 uses
-  %i.l = icmp eq i64 %.pre, -9223372036854775807
+  %i.l = icmp eq i64 %.pre50.pre, -9223372036854775807
   br i1 %i.l, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs8yNfvVM1dno_3zip5write16GenericZipWriterINtNtNtNtCsbSS6DM8SDEO_5alloc2io8buffered9bufwriter9BufWriterNtNtCscAsMj0W7j8b_3std2fs4FileEEECslkzCjlEuW1f_5xtask.exit47, label %bb.i
 
 bb.f:                                             ; preds = %bb.c, %bb.d
   %i.m = landingpad { ptr, i32 }
           cleanup
-  %i.n = load i64, ptr %i.c, align 8, !range !20, !noundef !8
+  %i.n = load i64, ptr %i.c, align 8, !range !20
   %i.o = icmp eq i64 %i.n, -9223372036854775807
   br i1 %i.o, label %bb.q, label %bb.r
 
@@ -245,8 +245,8 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs8yNfvVM1dno_3zip5write16GenericZi
   br label %bb.l
 
 bb.i:                                             ; preds = %bb.e
-  %i.v = xor i64 %.pre, -9223372036854775808
-  %i.w = icmp slt i64 %.pre, 0
+  %i.v = xor i64 %.pre50.pre, -9223372036854775808
+  %i.w = icmp slt i64 %.pre50.pre, 0
   %i.x = select i1 %i.w, i64 %i.v, i64 2
   switch i64 %i.x, label %bb.j [
     i64 0, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCs8yNfvVM1dno_3zip5write16GenericZipWriterINtNtNtNtCsbSS6DM8SDEO_5alloc2io8buffered9bufwriter9BufWriterNtNtCscAsMj0W7j8b_3std2fs4FileEEECslkzCjlEuW1f_5xtask.exit47

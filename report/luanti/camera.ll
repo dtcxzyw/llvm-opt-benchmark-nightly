@@ -205,9 +205,9 @@ bb.s:                                             ; preds = %.noexc.i
   %i.dw = load i64, ptr %i.a, align 8, !tbaa !101 ; 3 uses
   store i64 %i.dw, ptr %i.ds, align 8, !tbaa !66
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(19) %i.dv, ptr noundef nonnull align 1 dereferenceable(19) @.str, i64 19, i1 false)
+  %.pre = load ptr, ptr %9, align 8, !tbaa !94
   store i64 %i.dw, ptr %i.dt, align 8, !tbaa !65
-  %10 = load ptr, ptr %9, align 8, !tbaa !94
-  %i.dx = getelementptr inbounds nuw i8, ptr %10, i64 %i.dw
+  %i.dx = getelementptr inbounds nuw i8, ptr %.pre, i64 %i.dw
   store i8 0, ptr %i.dx, align 1, !tbaa !66
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   invoke void @_ZN8Settings23registerChangedCallbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFvS7_PvES8_(ptr noundef nonnull align 8 dereferenceable(236) %i.du, ptr noundef nonnull align 8 dereferenceable(32) %9, ptr noundef nonnull @_ZN6Camera22settingChangedCallbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPv, ptr noundef nonnull %0)
@@ -289,9 +289,9 @@ bb.w:                                             ; preds = %.noexc.i.3
   %i.eq = load i64, ptr %i.a, align 8, !tbaa !101 ; 3 uses
   store i64 %i.eq, ptr %i.ds, align 8, !tbaa !66
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %i.ep, ptr noundef nonnull align 1 dereferenceable(24) @.str.3, i64 24, i1 false)
+  %.pre33 = load ptr, ptr %9, align 8, !tbaa !94
   store i64 %i.eq, ptr %i.dt, align 8, !tbaa !65
-  %11 = load ptr, ptr %9, align 8, !tbaa !94
-  %i.er = getelementptr inbounds nuw i8, ptr %11, i64 %i.eq
+  %i.er = getelementptr inbounds nuw i8, ptr %.pre33, i64 %i.eq
   store i8 0, ptr %i.er, align 1, !tbaa !66
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   invoke void @_ZN8Settings23registerChangedCallbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFvS7_PvES8_(ptr noundef nonnull align 8 dereferenceable(236) %i.eo, ptr noundef nonnull align 8 dereferenceable(32) %9, ptr noundef nonnull @_ZN6Camera22settingChangedCallbackERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPv, ptr noundef nonnull %0)

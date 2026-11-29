@@ -205,10 +205,10 @@ bb.at:                                            ; preds = %bb.ap
   %i.ew = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.ex = load ptr, ptr %i.ew, align 8, !noalias !31355, !nonnull !64, !align !65, !noundef !64 ; 2 uses
   %i.ey = getelementptr inbounds nuw i8, ptr %6, i64 4
+  %.sroa.4.0.i.pre.i = load i16, ptr %i.ey, align 4, !alias.scope !31354
   %.sroa.01.0.i.i = getelementptr inbounds nuw i8, ptr %6, i64 2
-  %.sroa.0.0.i121.i = load i16, ptr %.sroa.01.0.i.i, align 2, !alias.scope !31354, !noundef !64
-  %.sroa.4.0.i.i = load i16, ptr %i.ey, align 4, !alias.scope !31354, !noundef !64
-  %i.ez = call noundef nonnull align 8 ptr @_ZN4rhai5types5error13EvalAltResult13fill_position17h75101b1c5096b6b4E(ptr noalias noundef nonnull align 8 %i.ex, i16 noundef %.sroa.0.0.i121.i, i16 noundef %.sroa.4.0.i.i), !noalias !31351 ; 0 uses
+  %.sroa.4.0.i.i = load i16, ptr %.sroa.01.0.i.i, align 2, !alias.scope !31354
+  %i.ez = call noundef nonnull align 8 ptr @_ZN4rhai5types5error13EvalAltResult13fill_position17h75101b1c5096b6b4E(ptr noalias noundef nonnull align 8 %i.ex, i16 noundef %.sroa.4.0.i.i, i16 noundef %.sroa.4.0.i.pre.i), !noalias !31351 ; 0 uses
   %i.fa = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.ex, ptr %i.fa, align 8, !alias.scope !31351
   store i8 8, ptr %0, align 8, !alias.scope !31351

@@ -204,11 +204,11 @@ bb.ah:                                            ; preds = %bb.ag
   %i.di = mul i64 %spec.store.select, %i.dh       ; 3 uses
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.14, i32 noundef %.8..8..8..8..i, i32 noundef %.12..12..12..12..i, i64 noundef %i.dg, i64 noundef %i.di) #5
   switch i8 %.4..4..4..4.111.i, label %bb.ai [
-    i8 0, label %bb.ak
-    i8 5, label %bb.al
+    i8 0, label %bb.am
+    i8 5, label %bb.ak
   ]
 
-split127.i:                                       ; preds = %bb.al
+split127.i:                                       ; preds = %bb.ak
   tail call void (ptr, ...) @cli_warnmsg(ptr noundef nonnull @.str.17) #5
   br label %mbr_scanextprtn.exit.thread
 
@@ -227,7 +227,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.dn = load ptr, ptr %i.a, align 8, !tbaa !28
   %i.do = tail call i32 @cli_magic_scan_nested_fmap_type(ptr noundef %i.dn, i64 noundef %i.dk, i64 noundef %i.di, ptr noundef nonnull %0, i32 noundef 558, ptr noundef null, i32 noundef 0) #5 ; 2 uses
   %.not72.i = icmp eq i32 %i.do, 0
-  br i1 %.not72.i, label %bb.am, label %mbr_scanextprtn.exit.thread
+  br i1 %.not72.i, label %bb.al, label %mbr_scanextprtn.exit.thread
 
 split.i:                                          ; preds = %bb.ar, %bb.aq
   %.096.lcssa.wide.ph.ph.i = phi i32 [ 2, %bb.aq ], [ 3, %bb.ar ]
@@ -238,76 +238,76 @@ bb.ak:                                            ; preds = %bb.ah
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.13, i32 noundef 1) #5
   %i.dp = zext i8 %.16..16..16..16..i to i32
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.5, i32 noundef %i.dp) #5
-  %.20..20..20..20.115.jt3.i.a = load i8, ptr %.20..20..20..20..sroa_idx184, align 1, !tbaa !33 ; 2 uses
+  %.20..20..20..20.115.jt3.i.a = load i8, ptr %.20..20..20..20..sroa_idx, align 1, !tbaa !33 ; 2 uses
   %i.dq = zext i8 %.20..20..20..20.115.jt3.i.a to i32
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.6, i32 noundef %i.dq) #5
-  %.24..24..24..24..jt3.i.a = load i32, ptr %.24..24..24..24..sroa_idx186, align 1, !tbaa !35 ; 2 uses
-  %.28..28..28..28..jt3.i.a = load i32, ptr %.28..28..28..28..sroa_idx188, align 1, !tbaa !36 ; 2 uses
-  %i.dr = zext i32 %.24..24..24..24..jt3.i.a to i64 ; 3 uses
+  %.24..24..24..24..jt3.i.a = load i32, ptr %.24..24..24..24..sroa_idx, align 1, !tbaa !35 ; 2 uses
+  %.28..28..28..28..jt3.i.a = load i32, ptr %.28..28..28..28..sroa_idx, align 1, !tbaa !36 ; 2 uses
+  %i.dr = zext i32 %.24..24..24..24..jt3.i.a to i64 ; 2 uses
   %i.ds = mul i64 %spec.store.select, %i.dr
   %i.dt = zext i32 %.28..28..28..28..jt3.i.a to i64
   %i.du = mul i64 %spec.store.select, %i.dt       ; 2 uses
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.14, i32 noundef %.24..24..24..24..jt3.i.a, i32 noundef %.28..28..28..28..jt3.i.a, i64 noundef %i.ds, i64 noundef %i.du) #5
   switch i8 %.20..20..20..20.115.jt3.i.a, label %bb.ao [
     i8 0, label %.thread.i
-    i8 5, label %bb.an
+    i8 5, label %split127.i
   ]
 
-bb.al:                                            ; preds = %bb.ah
+bb.al:                                            ; preds = %bb.aj
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.13, i32 noundef 1) #5
   %i.dv = zext i8 %.16..16..16..16..i to i32
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.5, i32 noundef %i.dv) #5
-  %.20..20..20..20.115.jt2.i = load i8, ptr %.20..20..20..20..sroa_idx, align 1, !tbaa !33 ; 2 uses
+  %.20..20..20..20.115.jt2.i = load i8, ptr %.20..20..20..20..sroa_idx185, align 1, !tbaa !33 ; 2 uses
   %i.dw = zext i8 %.20..20..20..20.115.jt2.i to i32
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.6, i32 noundef %i.dw) #5
-  %.24..24..24..24..jt2.i = load i32, ptr %.24..24..24..24..sroa_idx, align 1, !tbaa !35 ; 2 uses
-  %.28..28..28..28..jt2.i = load i32, ptr %.28..28..28..28..sroa_idx, align 1, !tbaa !36 ; 2 uses
-  %i.dx = zext i32 %.24..24..24..24..jt2.i to i64 ; 2 uses
+  %.24..24..24..24..jt2.i = load i32, ptr %.24..24..24..24..sroa_idx187, align 1, !tbaa !35 ; 2 uses
+  %.28..28..28..28..jt2.i = load i32, ptr %.28..28..28..28..sroa_idx189, align 1, !tbaa !36 ; 2 uses
+  %i.dx = zext i32 %.24..24..24..24..jt2.i to i64 ; 3 uses
   %i.dy = mul i64 %spec.store.select, %i.dx
   %i.dz = zext i32 %.28..28..28..28..jt2.i to i64
   %i.ea = mul i64 %spec.store.select, %i.dz       ; 2 uses
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.14, i32 noundef %.24..24..24..24..jt2.i, i32 noundef %.28..28..28..28..jt2.i, i64 noundef %i.dy, i64 noundef %i.ea) #5
   switch i8 %.20..20..20..20.115.jt2.i, label %bb.ao [
-    i8 0, label %.thread.i
-    i8 5, label %split127.i
+    i8 0, label %.thread146.i
+    i8 5, label %bb.aq
   ]
 
-bb.am:                                            ; preds = %bb.aj
+.thread146.i:                                     ; preds = %bb.al
+  br label %bb.aq
+
+bb.am:                                            ; preds = %bb.ah
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.13, i32 noundef 1) #5
   %i.eb = zext i8 %.16..16..16..16..i to i32
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.5, i32 noundef %i.eb) #5
-  %.20..20..20..20.115.jt1.i = load i8, ptr %.20..20..20..20..sroa_idx185, align 1, !tbaa !33 ; 2 uses
+  %.20..20..20..20.115.jt1.i = load i8, ptr %.20..20..20..20..sroa_idx184, align 1, !tbaa !33 ; 2 uses
   %i.ec = zext i8 %.20..20..20..20.115.jt1.i to i32
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.6, i32 noundef %i.ec) #5
-  %.24..24..24..24..jt1.i = load i32, ptr %.24..24..24..24..sroa_idx187, align 1, !tbaa !35 ; 2 uses
-  %.28..28..28..28..jt1.i = load i32, ptr %.28..28..28..28..sroa_idx189, align 1, !tbaa !36 ; 2 uses
+  %.24..24..24..24..jt1.i = load i32, ptr %.24..24..24..24..sroa_idx186, align 1, !tbaa !35 ; 2 uses
+  %.28..28..28..28..jt1.i = load i32, ptr %.28..28..28..28..sroa_idx188, align 1, !tbaa !36 ; 2 uses
   %i.ed = zext i32 %.24..24..24..24..jt1.i to i64 ; 3 uses
   %i.ee = mul i64 %spec.store.select, %i.ed
   %i.ef = zext i32 %.28..28..28..28..jt1.i to i64
   %i.eg = mul i64 %spec.store.select, %i.ef       ; 2 uses
   tail call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.14, i32 noundef %.24..24..24..24..jt1.i, i32 noundef %.28..28..28..28..jt1.i, i64 noundef %i.ee, i64 noundef %i.eg) #5
   switch i8 %.20..20..20..20.115.jt1.i, label %bb.ao [
-    i8 0, label %.thread144.i
-    i8 5, label %bb.aq
+    i8 0, label %.thread.i
+    i8 5, label %bb.an
   ]
 
-.thread144.i:                                     ; preds = %bb.am
-  br label %bb.aq
-
-bb.an:                                            ; preds = %bb.ak
+bb.an:                                            ; preds = %bb.am
   tail call void (ptr, ...) @cli_warnmsg(ptr noundef nonnull @.str.15) #5
   br label %bb.aq
 
-.thread.i:                                        ; preds = %bb.al, %bb.ak
-  %.2.1.i = phi i64 [ 0, %bb.ak ], [ %i.df, %bb.al ]
+.thread.i:                                        ; preds = %bb.am, %bb.ak
+  %.2.1.i = phi i64 [ 0, %bb.am ], [ %i.df, %bb.ak ]
   tail call void (ptr, ...) @cli_warnmsg(ptr noundef nonnull @.str.15) #5
   br label %bb.aq
 
 bb.ao:                                            ; preds = %bb.am, %bb.al, %bb.ak
-  %.str.18.sink.i = phi ptr [ @.str.19, %bb.al ], [ @.str.20, %bb.ak ], [ @.str.18, %bb.am ]
-  %i.eh = phi i64 [ %i.dx, %bb.al ], [ %i.dr, %bb.ak ], [ %i.ed, %bb.am ]
-  %i.ei = phi i64 [ %i.ea, %bb.al ], [ %i.du, %bb.ak ], [ %i.eg, %bb.am ] ; 2 uses
-  %.3.1.i = phi i64 [ %i.df, %bb.al ], [ 0, %bb.ak ], [ 0, %bb.am ] ; 2 uses
+  %.str.18.sink.i = phi ptr [ @.str.19, %bb.ak ], [ @.str.20, %bb.am ], [ @.str.18, %bb.al ]
+  %i.eh = phi i64 [ %i.dr, %bb.ak ], [ %i.ed, %bb.am ], [ %i.dx, %bb.al ]
+  %i.ei = phi i64 [ %i.du, %bb.ak ], [ %i.eg, %bb.am ], [ %i.ea, %bb.al ] ; 2 uses
+  %.3.1.i = phi i64 [ %i.df, %bb.ak ], [ 0, %bb.am ], [ 0, %bb.al ] ; 2 uses
   tail call void (ptr, ...) @cli_warnmsg(ptr noundef nonnull %.str.18.sink.i) #5
   %i.ej = add nuw nsw i64 %i.eh, %i.ck
   %i.ek = add nuw nsw i64 %i.ej, %.3.1.i
@@ -322,8 +322,8 @@ bb.ap:                                            ; preds = %bb.ao
   %.not72.1.i = icmp eq i32 %i.ep, 0
   br i1 %.not72.1.i, label %bb.aq, label %mbr_scanextprtn.exit.thread
 
-bb.aq:                                            ; preds = %bb.ap, %.thread.i, %bb.an, %.thread144.i, %bb.am
-  %.4.1.i = phi i64 [ %i.dr, %bb.an ], [ %i.ed, %bb.am ], [ %.2.1.i, %.thread.i ], [ 0, %.thread144.i ], [ %.3.1.i, %bb.ap ] ; 2 uses
+bb.aq:                                            ; preds = %bb.ap, %.thread.i, %bb.an, %.thread146.i, %bb.al
+  %.4.1.i = phi i64 [ %i.ed, %bb.an ], [ %i.dx, %bb.al ], [ %.2.1.i, %.thread.i ], [ 0, %.thread146.i ], [ %.3.1.i, %bb.ap ] ; 2 uses
   %.36..36..36..36..i = load i8, ptr %.36..36..36..36..sroa_idx, align 1, !tbaa !33
   %.not71.2.i = icmp eq i8 %.36..36..36..36..i, 0
   br i1 %.not71.2.i, label %bb.ar, label %split.i

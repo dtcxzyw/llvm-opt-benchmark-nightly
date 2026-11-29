@@ -205,13 +205,13 @@ bb.o:                                             ; preds = %bb.j
   br i1 %i.ll, label %.lr.ph368, label %.critedge.thread, !llvm.loop !74
 
 bb.p:                                             ; preds = %bb.k
-  %6 = load ptr, ptr %2, align 8, !tbaa !39       ; 8 uses
+  %.pre582 = load i32, ptr %i.kj, align 4, !tbaa !33
   %i.lm = getelementptr inbounds nuw i8, ptr %i.kj, i64 4
   %i.ln = load i32, ptr %i.lm, align 4, !tbaa !33
-  %7 = load i32, ptr %i.kj, align 4, !tbaa !33
+  %6 = load ptr, ptr %2, align 8, !tbaa !39       ; 8 uses
   %i.lo = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.lp = load ptr, ptr %i.lo, align 8, !tbaa !90
-  invoke void @_ZN4ncnn3Mat6createEiimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %6, i32 noundef %i.ln, i32 noundef %7, i64 noundef %i.c, ptr noundef %i.lp)
+  invoke void @_ZN4ncnn3Mat6createEiimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %6, i32 noundef %i.ln, i32 noundef %.pre582, i64 noundef %i.c, ptr noundef %i.lp)
           to label %bb.q unwind label %bb.y
 
 bb.q:                                             ; preds = %bb.p

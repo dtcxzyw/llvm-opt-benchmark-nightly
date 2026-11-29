@@ -205,22 +205,22 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.012.sroa.0.i.i.i.i.sroa.4.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.l, i64 24
   %.sroa.012.sroa.0.i.i.i.i.sroa.5.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.l, i64 32
   %.sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 56
-  %.sroa.026.sroa.0.i.i.i.i.sroa.4.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.j, i64 24
-  %.sroa.026.sroa.0.i.i.i.i.sroa.5.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.j, i64 32
-  %.sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 56
-  %.sroa.020.i.i.i.i.i.sroa.4.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.m, i64 56
-  %.sroa.020.i.i.i.i.i.sroa.5.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.m, i64 64
-  %.sroa.020.i.i.i.i.i.sroa.6.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.m, i64 72
-  %.sroa.020.i.i.i.i.i.sroa.7.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.m, i64 80
-  %.sroa.46.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 64
-  %.sroa.57.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 72
-  %.sroa.412.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 64
-  %.sroa.513.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 72
-  %.sroa.0.sroa.0.i.i.i.i.i.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 24
-  %.sroa.0.sroa.0.i.i.i.i.i.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 32
-  %.sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 56
-  %.sroa.4.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 64
-  %.sroa.5.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 72
+  %.sroa.026.sroa.0.i.i.i.i.sroa.4.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.l, i64 64
+  %.sroa.026.sroa.0.i.i.i.i.sroa.5.0..sroa_idx.i.i.i.a = getelementptr inbounds nuw i8, ptr %i.l, i64 72
+  %.sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 24
+  %.sroa.020.i.i.i.i.i.sroa.4.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.j, i64 32
+  %.sroa.020.i.i.i.i.i.sroa.5.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.j, i64 56
+  %.sroa.020.i.i.i.i.i.sroa.6.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.j, i64 64
+  %.sroa.020.i.i.i.i.i.sroa.7.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %i.j, i64 72
+  %.sroa.46.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 24
+  %.sroa.57.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 32
+  %.sroa.412.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 56
+  %.sroa.513.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 64
+  %.sroa.0.sroa.0.i.i.i.i.i.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 72
+  %.sroa.0.sroa.0.i.i.i.i.i.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 56
+  %.sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 64
+  %.sroa.4.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 72
+  %.sroa.5.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.m, i64 80
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.de, %bb.b
@@ -384,7 +384,7 @@ bb.m:                                             ; preds = %bb.l
   unreachable
 
 .body108.i.i.i.i.i.i.i:                           ; preds = %.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, %bb.dc, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit216.i.i.i.i.i.i.i, %bb.db, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit212.i.i.i.i.i.i.i, %bb.cy, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit206.i.i.i.i.i.i.i, %bb.ch, %bb.bc, %bb.av, %bb.ar, %bb.s, %bb.l
-  %.pn101.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.hk, %bb.ch ], [ %.pn98.i.i.i.i.i.i.i, %bb.cy ], [ %lpad.loopexit.split-lp871, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit216.i.i.i.i.i.i.i ], [ %i.fr, %bb.bc ], [ %i.dt, %bb.s ], [ %i.dm, %bb.l ], [ %i.fg, %bb.av ], [ %i.fb, %bb.ar ], [ %lpad.loopexit.split-lp871, %bb.dc ], [ %.pn95.i.i.i.i.i.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit212.i.i.i.i.i.i.i ], [ %.pn98.i.i.i.i.i.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit206.i.i.i.i.i.i.i ], [ %.pn95.i.i.i.i.i.i.i, %bb.db ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
+  %.pn101.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.hk, %bb.ch ], [ %.pn95.i.i.i.i.i.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit212.i.i.i.i.i.i.i ], [ %lpad.loopexit.split-lp871, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit216.i.i.i.i.i.i.i ], [ %i.fr, %bb.bc ], [ %i.dt, %bb.s ], [ %i.dm, %bb.l ], [ %i.fg, %bb.av ], [ %i.fb, %bb.ar ], [ %.pn98.i.i.i.i.i.i.i, %bb.cy ], [ %.pn98.i.i.i.i.i.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit206.i.i.i.i.i.i.i ], [ %lpad.loopexit.split-lp871, %bb.dc ], [ %.pn95.i.i.i.i.i.i.i, %bb.db ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp ]
   invoke void @_RNvXsp_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecNtNtNtCs9OLX912zl7o_3yew11virtual_dom5vnode5VNodeENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCsfh9HxMbthk9_27candle_wasm_example_whisper(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ag)
           to label %bb.o unwind label %bb.n, !noalias !662
 
@@ -586,16 +586,16 @@ bb.ak:                                            ; preds = %bb.ag
 
 bb.al:                                            ; preds = %bb.ak
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !661
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.020.i.i.i.i.i.sroa.7.0..sroa_idx.i.i.a, ptr noundef nonnull align 8 dereferenceable(32) %i.v, i64 32, i1 false), !noalias !661
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.5.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(32) %i.v, i64 32, i1 false), !noalias !661
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.bp, ptr noundef nonnull align 8 dereferenceable(40) %i.z, i64 40, i1 false), !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa), !noalias !661
   store i64 1, ptr %i.m, align 8, !noalias !661
   store i64 1, ptr %i.bo, align 8, !noalias !661
-  store i64 0, ptr %.sroa.020.i.i.i.i.i.sroa.4.0..sroa_idx.i.i.a, align 8, !noalias !661
-  store ptr @81, ptr %.sroa.020.i.i.i.i.i.sroa.5.0..sroa_idx.i.i.a, align 8, !noalias !661
-  store i64 5, ptr %.sroa.020.i.i.i.i.i.sroa.6.0..sroa_idx.i.i.a, align 8, !noalias !661
+  store i64 0, ptr %.sroa.0.sroa.0.i.i.i.i.i.sroa.5.0..sroa_idx.i.i, align 8, !noalias !661
+  store ptr @81, ptr %.sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.i, align 8, !noalias !661
+  store i64 5, ptr %.sroa.4.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i, align 8, !noalias !661
   store ptr %i.ea, ptr %.sroa.521.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr null, ptr %.sroa.622.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr null, ptr %.sroa.824.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
@@ -626,16 +626,16 @@ bb.ao:                                            ; preds = %bb.an
 bb.ap:                                            ; preds = %bb.al
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(152) %i.ev, ptr noundef nonnull align 8 dereferenceable(152) %i.m, i64 152, i1 false), !noalias !662
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !661
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !661
-  store i64 0, ptr %.sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.i.i, align 8, !noalias !661
-  store ptr @80, ptr %.sroa.46.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
-  store i64 2, ptr %.sroa.57.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab), !noalias !661
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !661
   store i64 1, ptr %i.l, align 8, !noalias !661
   store i64 1, ptr %i.bq, align 8, !noalias !661
   store i64 0, ptr %i.br, align 8, !noalias !661
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.012.sroa.0.i.i.i.i.sroa.4.0..sroa_idx.i.i.i.a, align 8, !noalias !661
   store i64 0, ptr %.sroa.012.sroa.0.i.i.i.i.sroa.5.0..sroa_idx.i.i.i.a, align 8, !noalias !661
+  store i64 0, ptr %.sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.i.i, align 8, !noalias !661
+  store ptr @80, ptr %.sroa.026.sroa.0.i.i.i.i.sroa.4.0..sroa_idx.i.i.i.a, align 8, !noalias !661
+  store i64 2, ptr %.sroa.026.sroa.0.i.i.i.i.sroa.5.0..sroa_idx.i.i.i.a, align 8, !noalias !661
   store i32 0, ptr %.sroa.012.sroa.5.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr %i.ev, ptr %.sroa.012.sroa.7.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr %i.dy, ptr %.sroa.513.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
@@ -1002,16 +1002,16 @@ bb.cf:                                            ; preds = %bb.cb
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(152) %i.he, ptr noundef nonnull align 8 dereferenceable(152) %i.k, i64 152, i1 false), !noalias !662
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.036.sroa.0.i.i.i.i.i.i.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !661
-  store i64 0, ptr %.sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.i.i, align 8, !noalias !661
-  store ptr @80, ptr %.sroa.412.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
-  store i64 2, ptr %.sroa.513.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !661
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !661
   store i64 1, ptr %i.j, align 8, !noalias !661
   store i64 1, ptr %i.cf, align 8, !noalias !661
   store i64 0, ptr %i.cg, align 8, !noalias !661
-  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.026.sroa.0.i.i.i.i.sroa.4.0..sroa_idx.i.i.i.a, align 8, !noalias !661
-  store i64 0, ptr %.sroa.026.sroa.0.i.i.i.i.sroa.5.0..sroa_idx.i.i.i.a, align 8, !noalias !661
+  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.i.i, align 8, !noalias !661
+  store i64 0, ptr %.sroa.020.i.i.i.i.i.sroa.4.0..sroa_idx.i.i.a, align 8, !noalias !661
+  store i64 0, ptr %.sroa.020.i.i.i.i.i.sroa.5.0..sroa_idx.i.i.a, align 8, !noalias !661
+  store ptr @80, ptr %.sroa.020.i.i.i.i.i.sroa.6.0..sroa_idx.i.i.a, align 8, !noalias !661
+  store i64 2, ptr %.sroa.020.i.i.i.i.i.sroa.7.0..sroa_idx.i.i.a, align 8, !noalias !661
   store i32 0, ptr %.sroa.026.sroa.5.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr %i.he, ptr %.sroa.026.sroa.7.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr %i.fn, ptr %.sroa.527.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
@@ -1111,16 +1111,16 @@ bb.cs:                                            ; preds = %bb.co
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ho, ptr noundef nonnull align 8 dereferenceable(48) %i.g, i64 48, i1 false), !noalias !662
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !661
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !661
-  store i64 0, ptr %.sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.i, align 8, !noalias !661
-  store ptr @79, ptr %.sroa.4.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i, align 8, !noalias !661
-  store i64 2, ptr %.sroa.5.0..sroa.0.sroa.0.i.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i, align 8, !noalias !661
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai), !noalias !661
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !661
   store i64 1, ptr %i.f, align 8, !noalias !661
   store i64 1, ptr %i.co, align 8, !noalias !661
   store i64 0, ptr %i.cp, align 8, !noalias !661
-  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.0.sroa.0.i.i.i.i.i.sroa.4.0..sroa_idx.i.i, align 8, !noalias !661
-  store i64 0, ptr %.sroa.0.sroa.0.i.i.i.i.i.sroa.5.0..sroa_idx.i.i, align 8, !noalias !661
+  store ptr inttoptr (i64 8 to ptr), ptr %.sroa.46.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
+  store i64 0, ptr %.sroa.57.0..sroa.012.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
+  store i64 0, ptr %.sroa.412.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
+  store ptr @79, ptr %.sroa.513.0..sroa.026.sroa.0.i.i.i.i.sroa.7.0..sroa_idx.i.sroa_idx.i.i, align 8, !noalias !661
+  store i64 2, ptr %.sroa.0.sroa.0.i.i.i.i.i.sroa.4.0..sroa_idx.i.i, align 8, !noalias !661
   store i32 3, ptr %.sroa.0.sroa.5.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr %i.ho, ptr %.sroa.0.sroa.7.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
   store ptr %i.cw, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !661
@@ -1176,7 +1176,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs9OLX912zl7o_3yew4html7NodeRefECsfh
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit206.i.i.i.i.i.i.i: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs9OLX912zl7o_3yew4html7NodeRefECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i.i.i.i.i.i.i, %bb.cd, %bb.bg
   %.pn98.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.fv, %bb.bg ], [ %eh.lpad-body.i.i.i.i.i.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs9OLX912zl7o_3yew4html7NodeRefECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i.i.i.i.i.i.i ], [ %i.hg, %bb.cd ] ; 2 uses
-  %i.ia = load i64, ptr %i.fn, align 8, !noalias !705, !noundef !5
+  %i.ia = load i64, ptr %i.fn, align 8, !noalias !705
   %i.ib = add i64 %i.ia, -1                       ; 2 uses
   store i64 %i.ib, ptr %i.fn, align 8, !noalias !705
   %i.ic = icmp eq i64 %i.ib, 0
@@ -1206,7 +1206,7 @@ bb.da:                                            ; preds = %_RINvNtCsf3Ta7LF998
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit212.i.i.i.i.i.i.i: ; preds = %bb.da, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i.i.i.i.i.i.i, %bb.an, %bb.x
   %.pn95.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.ex, %bb.an ], [ %i.ec, %bb.x ], [ %.pn92.i.i.i.i.i.i.i, %bb.da ], [ %.pn92.i.i.i.i.i.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit.i.i.i.i.i.i.i ] ; 2 uses
-  %i.ih = load i64, ptr %i.dy, align 8, !noalias !707, !noundef !5
+  %i.ih = load i64, ptr %i.dy, align 8, !noalias !707
   %i.ii = add i64 %i.ih, -1                       ; 2 uses
   store i64 %i.ii, ptr %i.dy, align 8, !noalias !707
   %i.ij = icmp eq i64 %i.ii, 0
@@ -1234,8 +1234,8 @@ bb.dc:                                            ; preds = %_RINvNtCsf3Ta7LF998
           to label %.body108.i.i.i.i.i.i.i unwind label %bb.cw, !noalias !662
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9OLX912zl7o_3yew11virtual_dom3key3KeyEECsfh9HxMbthk9_27candle_wasm_example_whisper.exit220.i.i.i.i.i.i.i: ; preds = %bb.cq, %bb.cm, %bb.o
-  %.pn103.i.i.i642.i.i.i.i = phi { ptr, i32 } [ %i.hn, %bb.cm ], [ %i.hq, %bb.cq ], [ %.pn101.i.i.i.i.i.i.i, %bb.o ] ; 2 uses
-  %i.in = load i64, ptr %i.cw, align 8, !noalias !709, !noundef !5
+  %.pn103.i.i.i642.i.i.i.i = phi { ptr, i32 } [ %i.hq, %bb.cq ], [ %i.hn, %bb.cm ], [ %.pn101.i.i.i.i.i.i.i, %bb.o ] ; 2 uses
+  %i.in = load i64, ptr %i.cw, align 8, !noalias !709
   %i.io = add i64 %i.in, -1                       ; 2 uses
   store i64 %i.io, ptr %i.cw, align 8, !noalias !709
   %i.ip = icmp eq i64 %i.io, 0

@@ -205,7 +205,7 @@ _ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1E
   br label %_ZN10aiVector3tIfEixEj.exit118
 
 _ZN10aiVector3tIfEixEj.exit118:                   ; preds = %bb.ae, %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit
-  %.sroa.0136.0 = phi float [ 0.000000e+00, %bb.ae ], [ %storemerge.i, %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit ]
+  %.sroa.0136.0 = phi float [ %storemerge.i, %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit ], [ 0.000000e+00, %bb.ae ]
   %i.ma = load float, ptr %i.jt, align 1
   %i.mb = fadd float %i.ma, %.sroa.0136.0
   %i.mc = load i16, ptr %.2161, align 1           ; 2 uses
@@ -317,7 +317,7 @@ _ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1E
   br label %_ZN10aiVector3tIfEixEj.exit118.1
 
 _ZN10aiVector3tIfEixEj.exit118.1:                 ; preds = %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit.1, %_ZN10aiVector3tIfEixEj.exit134
-  %.sroa.6137.0 = phi float [ 0.000000e+00, %_ZN10aiVector3tIfEixEj.exit134 ], [ %storemerge.i.1, %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit.1 ]
+  %.sroa.6137.0 = phi float [ %storemerge.i.1, %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit.1 ], [ 0.000000e+00, %_ZN10aiVector3tIfEixEj.exit134 ]
   %i.of = load float, ptr %i.jw, align 1
   %i.og = fadd float %i.of, %.sroa.6137.0
   %i.oh = load i16, ptr %i.jx, align 1            ; 2 uses
@@ -429,7 +429,7 @@ _ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1E
   br label %_ZN10aiVector3tIfEixEj.exit118.2
 
 _ZN10aiVector3tIfEixEj.exit118.2:                 ; preds = %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit.2, %_ZN10aiVector3tIfEixEj.exit134.1
-  %.sroa.10.0 = phi float [ 0.000000e+00, %_ZN10aiVector3tIfEixEj.exit134.1 ], [ %storemerge.i.2, %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit.2 ]
+  %.sroa.10.0 = phi float [ %storemerge.i.2, %_ZN6Assimp3MDL8HalfLife12HL1MDLLoader18extract_anim_valueEPKNS1_13AnimValue_HL1EifRf.exit.2 ], [ 0.000000e+00, %_ZN10aiVector3tIfEixEj.exit134.1 ]
   %i.qk = load float, ptr %i.kc, align 1
   %i.ql = fadd float %i.qk, %.sroa.10.0
   %i.qm = load i16, ptr %i.kd, align 1            ; 2 uses

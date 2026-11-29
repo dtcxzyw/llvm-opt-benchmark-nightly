@@ -205,8 +205,8 @@ bb.d:                                             ; preds = %_ZN4core5slice6memc
   br i1 %i.w, label %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i", label %bb.c
 
 "_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i": ; preds = %bb.b, %_ZN4core5slice6memchr6memchr17h42eb1bd28cc17905E.exit.i.i, %.preheader.i.i.i, %bb.c, %bb.d
-  %.promoted198.a = phi i64 [ %i.s, %bb.d ], [ %2, %bb.b ], [ %2, %.preheader.i.i.i ], [ %2, %_ZN4core5slice6memchr6memchr17h42eb1bd28cc17905E.exit.i.i ], [ %i.s, %bb.c ] ; 2 uses
-  %.pre.i2.i100 = phi i64 [ %i.s, %bb.d ], [ 0, %bb.c ], [ 0, %.preheader.i.i.i ], [ 0, %_ZN4core5slice6memchr6memchr17h42eb1bd28cc17905E.exit.i.i ], [ 0, %bb.b ] ; 9 uses
+  %.promoted198.a = phi i64 [ %i.s, %bb.d ], [ 0, %bb.c ], [ 0, %.preheader.i.i.i ], [ 0, %_ZN4core5slice6memchr6memchr17h42eb1bd28cc17905E.exit.i.i ], [ 0, %bb.b ] ; 9 uses
+  %.pre.i2.i100 = phi i64 [ %i.s, %bb.d ], [ %2, %bb.b ], [ %2, %.preheader.i.i.i ], [ %2, %_ZN4core5slice6memchr6memchr17h42eb1bd28cc17905E.exit.i.i ], [ %i.s, %bb.c ] ; 2 uses
   %i.x = phi i1 [ false, %bb.d ], [ true, %bb.c ], [ true, %.preheader.i.i.i ], [ true, %_ZN4core5slice6memchr6memchr17h42eb1bd28cc17905E.exit.i.i ], [ true, %bb.b ]
   %.sroa.4.1.i = phi i64 [ %i.u, %bb.d ], [ %2, %bb.c ], [ %2, %.preheader.i.i.i ], [ %2, %_ZN4core5slice6memchr6memchr17h42eb1bd28cc17905E.exit.i.i ], [ %2, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
@@ -291,11 +291,11 @@ bb.k:                                             ; preds = %"_ZN81_$LT$core..st
   br i1 %i.x, label %"_ZN4core3str4iter22SplitInternal$LT$P$GT$4next17h72d0ed09d19e36aaE.exit121", label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.as = icmp ult i64 %2, %.promoted198.a
+  %i.as = icmp ult i64 %2, %.pre.i2.i100
   br i1 %i.as, label %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115", label %.backedge
 
 .backedge:                                        ; preds = %bb.l, %.backedge.backedge
-  %i.at = phi i64 [ %i.bg, %.backedge.backedge ], [ %.promoted198.a, %bb.l ] ; 6 uses
+  %i.at = phi i64 [ %i.bg, %.backedge.backedge ], [ %.pre.i2.i100, %bb.l ] ; 6 uses
   %i.au = sub nuw i64 %2, %i.at                   ; 3 uses
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 %i.at ; 2 uses
   %i.aw = icmp ult i64 %i.au, 16
@@ -376,20 +376,20 @@ bb.p:                                             ; preds = %"_ZN4core3ptr75drop
 
 "_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115.loopexit274.split.loop.exit296": ; preds = %bb.o
   %.mux.le = select i1 %i.bk, i64 %i.bi, i64 %2
-  %.mux264.le = select i1 %i.bk, i64 %i.bg, i64 %.pre.i2.i100
+  %.mux264.le = select i1 %i.bk, i64 %i.bg, i64 %.promoted198.a
   %not..le = xor i1 %i.bk, true
   br label %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115"
 
 "_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115": ; preds = %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115.loopexit274.split.loop.exit296", %bb.n, %.preheader.i.i.i116, %.noexc, %bb.m, %bb.l
   %.sink = phi i64 [ %2, %bb.l ], [ %2, %bb.m ], [ %2, %.preheader.i.i.i116 ], [ %.mux.le, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115.loopexit274.split.loop.exit296" ], [ %2, %bb.n ], [ %2, %.noexc ] ; 2 uses
-  %.pre.i132.ph = phi i64 [ %.pre.i2.i100, %bb.l ], [ %.pre.i2.i100, %bb.m ], [ %.pre.i2.i100, %.preheader.i.i.i116 ], [ %.mux264.le, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115.loopexit274.split.loop.exit296" ], [ %.pre.i2.i100, %bb.n ], [ %.pre.i2.i100, %.noexc ]
+  %.pre.i132.ph = phi i64 [ %.promoted198.a, %bb.l ], [ %.promoted198.a, %bb.m ], [ %.promoted198.a, %.preheader.i.i.i116 ], [ %.mux264.le, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115.loopexit274.split.loop.exit296" ], [ %.promoted198.a, %bb.n ], [ %.promoted198.a, %.noexc ]
   %.ph = phi i1 [ true, %bb.l ], [ true, %bb.m ], [ true, %.preheader.i.i.i116 ], [ %not..le, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115.loopexit274.split.loop.exit296" ], [ true, %bb.n ], [ true, %.noexc ]
-  %.not75 = icmp eq i64 %.sink, %.pre.i2.i100
+  %.not75 = icmp eq i64 %.sink, %.promoted198.a
   br i1 %.not75, label %bb.u, label %bb.q
 
 bb.q:                                             ; preds = %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i115"
-  %i.bn = sub nuw i64 %.sink, %.pre.i2.i100
-  %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 %.pre.i2.i100
+  %i.bn = sub nuw i64 %.sink, %.promoted198.a
+  %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 %.promoted198.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   invoke void @_ZN13language_tags11LanguageTag5parse17h4d5a3345711b559eE(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %i.d, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bo, i64 noundef %i.bn)
           to label %bb.r unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

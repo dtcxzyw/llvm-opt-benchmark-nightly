@@ -204,16 +204,16 @@ bb.l:                                             ; preds = %bb.k, %bb.i
   br i1 %.not76.2, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
+  %.pre114 = add nuw nsw i32 %.3.1, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #13
   store i32 %i.bb, ptr %i.d, align 4
   %i.bc = call i32 @nla_put(ptr noundef %0, i32 noundef range(i32 -2147483647, 8) 3, i32 noundef 4, ptr noundef nonnull %i.d) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #13
   %i.bd = icmp slt i32 %i.bc, 0
-  %3 = add nuw nsw i32 %.3.1, 1
   br i1 %i.bd, label %.thread86, label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.l
-  %.3.2 = phi i32 [ %.3.1, %bb.l ], [ %3, %bb.m ]
+  %.3.2 = phi i32 [ %.3.1, %bb.l ], [ %.pre114, %bb.m ]
   %i.be = getelementptr i8, ptr %1, i64 80
   %i.bf = load volatile i32, ptr %i.be, align 8   ; 2 uses
   %.not76.3 = icmp eq i32 %i.bf, 0

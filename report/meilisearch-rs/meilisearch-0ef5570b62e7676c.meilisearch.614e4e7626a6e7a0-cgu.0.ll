@@ -205,7 +205,7 @@ bb.fm:                                            ; preds = %bb.ad, %"_ZN3std6th
   br label %.body.i.i
 
 .body.i.i:                                        ; preds = %bb.fm, %bb.fh, %bb.fg, %common.ret.sink.split.i.i.i, %.body.i4.i.i, %.body.i.i.i
-  %eh.lpad-body.i.i = phi { ptr, i32 } [ %eh.lpad-body.i5.i.i, %.body.i4.i.i ], [ %eh.lpad-body.i.i.i, %.body.i.i.i ], [ %eh.lpad-body.i5.i.i, %common.ret.sink.split.i.i.i ], [ %eh.lpad-body.i5.i.i, %bb.fg ], [ %eh.lpad-body.i5.i.i, %bb.fh ], [ %i.ls, %bb.fm ] ; 5 uses
+  %eh.lpad-body.i.i = phi { ptr, i32 } [ %eh.lpad-body.i5.i.i, %bb.fg ], [ %eh.lpad-body.i.i.i, %.body.i.i.i ], [ %eh.lpad-body.i5.i.i, %.body.i4.i.i ], [ %eh.lpad-body.i5.i.i, %common.ret.sink.split.i.i.i ], [ %eh.lpad-body.i5.i.i, %bb.fh ], [ %i.ls, %bb.fm ] ; 5 uses
   invoke void @"_ZN91_$LT$tokio..runtime..context..current..SetCurrentGuard$u20$as$u20$core..ops..drop..Drop$GT$4drop17h24ae0e542f3bdeeeE"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.ad)
           to label %bb.fo unwind label %bb.fn, !noalias !6986
 
