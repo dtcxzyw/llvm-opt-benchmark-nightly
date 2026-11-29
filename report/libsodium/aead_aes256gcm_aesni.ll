@@ -204,24 +204,17 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %11 = add i64 %6, 15
-  %12 = lshr i64 %11, 4
   %i.c = icmp ugt i64 %6, -225
-  %i.d = icmp ugt i64 %4, -225
-  %or.cond.i = or i1 %i.d, %i.c
-  %13 = icmp ult i64 %6, %12
-  %or.cond19.i = or i1 %or.cond.i, %13
-  br i1 %or.cond19.i, label %required_blocks.exit.thread, label %bb.d
+  %i.d = icmp ugt i64 %4, 68719476688
+  %or.cond19.i = or i1 %i.d, %i.c
+  br i1 %or.cond19.i, label %bb.d, label %required_blocks.exit
 
 bb.d:                                             ; preds = %bb.c
-  %14 = add nuw i64 %4, 15
-  %15 = lshr i64 %14, 4
-  %16 = icmp ult i64 %4, %15
-  %17 = icmp ugt i64 %4, 68719476688
-  %or.cond3.i = or i1 %17, %16
-  br i1 %or.cond3.i, label %required_blocks.exit.thread, label %required_blocks.exit
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %1, i8 noundef -48, i64 noundef 16, i1 noundef false) #13
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 %0, i8 noundef 0, i64 noundef %4, i1 noundef false) #13
+  br label %bb.m
 
-required_blocks.exit:                             ; preds = %bb.d
+required_blocks.exit:                             ; preds = %bb.c
   store <2 x i64> zeroinitializer, ptr %10, align 16
   %.sroa.0.0.copyload = load <12 x i8>, ptr %8, align 1
   %.sroa.0.0.vec.expand = shufflevector <12 x i8> %.sroa.0.0.copyload, <12 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses
@@ -231,11 +224,6 @@ required_blocks.exit:                             ; preds = %bb.d
   %i.f = icmp ne i64 %6, 0
   %or.cond.i25 = and i1 %i.e, %i.f
   br i1 %or.cond.i25, label %bb.e, label %bb.g
-
-required_blocks.exit.thread:                      ; preds = %bb.c, %bb.d
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %1, i8 noundef -48, i64 noundef 16, i1 noundef false) #13
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 %0, i8 noundef 0, i64 noundef %4, i1 noundef false) #13
-  br label %bb.m
 
 bb.e:                                             ; preds = %required_blocks.exit
   %i.g = and i64 %6, -16
@@ -639,8 +627,8 @@ bb.l:                                             ; preds = %aes_gcm_encrypt_gen
   store i64 16, ptr %2, align 8
   br label %bb.m
 
-bb.m:                                             ; preds = %aes_gcm_encrypt_generic.exit, %bb.l, %required_blocks.exit.thread
-  %.0 = phi i32 [ -1, %required_blocks.exit.thread ], [ 0, %bb.l ], [ 0, %aes_gcm_encrypt_generic.exit ]
+bb.m:                                             ; preds = %aes_gcm_encrypt_generic.exit, %bb.l, %bb.d
+  %.0 = phi i32 [ -1, %bb.d ], [ 0, %bb.l ], [ 0, %aes_gcm_encrypt_generic.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #13
   ret i32 %.0
 }
@@ -730,24 +718,12 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #13
-  %11 = add i64 %6, 15
-  %12 = lshr i64 %11, 4
   %i.i = icmp ugt i64 %6, -225
-  %i.j = icmp ugt i64 %3, -225
-  %or.cond.i.i = or i1 %i.j, %i.i
-  %13 = icmp ult i64 %6, %12
-  %or.cond19.i.i = or i1 %or.cond.i.i, %13
-  br i1 %or.cond19.i.i, label %crypto_aead_aes256gcm_verify_mac.exit, label %14
+  %i.j = icmp ugt i64 %3, 68719476688
+  %or.cond19.i.i = or i1 %i.j, %i.i
+  br i1 %or.cond19.i.i, label %crypto_aead_aes256gcm_verify_mac.exit, label %required_blocks.exit.i
 
-14:                                               ; preds = %bb.b
-  %15 = add nuw i64 %3, 15
-  %16 = lshr i64 %15, 4
-  %17 = icmp ult i64 %3, %16
-  %18 = icmp ugt i64 %3, 68719476688
-  %or.cond3.i.i = or i1 %18, %17
-  br i1 %or.cond3.i.i, label %crypto_aead_aes256gcm_verify_mac.exit, label %required_blocks.exit.i
-
-required_blocks.exit.i:                           ; preds = %14
+required_blocks.exit.i:                           ; preds = %bb.b
   store <2 x i64> zeroinitializer, ptr %9, align 16
   %.sroa.0.0.copyload.i = load <12 x i8>, ptr %7, align 1
   %.sroa.0.0.vec.expand.i = shufflevector <12 x i8> %.sroa.0.0.copyload.i, <12 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison>
@@ -849,32 +825,20 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   call void @sodium_memzero(ptr noundef nonnull %i.c, i64 noundef 16) #13
   br label %crypto_aead_aes256gcm_verify_mac.exit
 
-crypto_aead_aes256gcm_verify_mac.exit:            ; preds = %bb.b, %14, %bb.f
-  %.0.i = phi i32 [ %i.by, %bb.f ], [ -1, %bb.b ], [ -1, %14 ]
+crypto_aead_aes256gcm_verify_mac.exit:            ; preds = %bb.b, %bb.f
+  %.0.i = phi i32 [ %i.by, %bb.f ], [ -1, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #13
   br label %required_blocks.exit.thread
 
 bb.g:                                             ; preds = %bb.a
-  %19 = add i64 %6, 15
-  %20 = lshr i64 %19, 4
   %i.bz = icmp ugt i64 %6, -225
-  %i.ca = icmp ugt i64 %3, -225
-  %or.cond.i = or i1 %i.ca, %i.bz
-  %21 = icmp ult i64 %6, %20
-  %or.cond19.i = or i1 %or.cond.i, %21
-  br i1 %or.cond19.i, label %required_blocks.exit.thread, label %22
+  %i.ca = icmp ugt i64 %3, 68719476688
+  %or.cond19.i = or i1 %i.ca, %i.bz
+  br i1 %or.cond19.i, label %required_blocks.exit.thread, label %required_blocks.exit
 
-22:                                               ; preds = %bb.g
-  %23 = add nuw i64 %3, 15
-  %24 = lshr i64 %23, 4
-  %25 = icmp ult i64 %3, %24
-  %26 = icmp ugt i64 %3, 68719476688
-  %or.cond3.i = or i1 %26, %25
-  br i1 %or.cond3.i, label %required_blocks.exit.thread, label %required_blocks.exit
-
-required_blocks.exit:                             ; preds = %22
+required_blocks.exit:                             ; preds = %bb.g
   store <2 x i64> zeroinitializer, ptr %10, align 16
   %.sroa.0.0.copyload = load <12 x i8>, ptr %7, align 1
   %.sroa.0.0.vec.expand = shufflevector <12 x i8> %.sroa.0.0.copyload, <12 x i8> poison, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses
@@ -1277,8 +1241,8 @@ bb.n:                                             ; preds = %aes_gcm_decrypt_gen
   fence acquire
   br label %required_blocks.exit.thread
 
-required_blocks.exit.thread:                      ; preds = %bb.g, %22, %bb.n, %bb.m, %crypto_aead_aes256gcm_verify_mac.exit
-  %.0 = phi i32 [ %.0.i, %crypto_aead_aes256gcm_verify_mac.exit ], [ 0, %bb.n ], [ -1, %bb.m ], [ -1, %bb.g ], [ -1, %22 ]
+required_blocks.exit.thread:                      ; preds = %bb.g, %bb.n, %bb.m, %crypto_aead_aes256gcm_verify_mac.exit
+  %.0 = phi i32 [ %.0.i, %crypto_aead_aes256gcm_verify_mac.exit ], [ 0, %bb.n ], [ -1, %bb.m ], [ -1, %bb.g ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #13
   ret i32 %.0

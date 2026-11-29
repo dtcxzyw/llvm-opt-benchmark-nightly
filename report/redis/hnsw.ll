@@ -205,7 +205,7 @@ bb.a:
   %4 = alloca %struct.hnswNode, align 8           ; 5 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 312 ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 320
-  %i.c = load i32, ptr %i.b, align 8, !tbaa !101  ; 5 uses
+  %i.c = load i32, ptr %i.b, align 8, !tbaa !101  ; 4 uses
   %i.d = icmp ult i32 %i.c, 4
   br i1 %i.d, label %bb.s, label %bb.b
 
@@ -239,16 +239,15 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %hnsw_distance.exit
   tail call void @qsort(ptr noundef nonnull %i.h, i64 noundef %i.f, i64 noundef 4, ptr noundef nonnull @compare_floats) #34
-  %i.p = add i32 %i.c, 3
-  %i.q = lshr i32 %i.p, 2                         ; 2 uses
-  %spec.select = tail call i32 @llvm.umin.i32(i32 %i.q, i32 %i.c) ; 3 uses
+  %i.p = add i32 %i.c, 3                          ; 2 uses
+  %i.q = lshr i32 %i.p, 2                         ; 3 uses
   %.not63 = icmp eq i32 %i.q, 0
   br i1 %.not63, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %bb.e
-  %wide.trip.count68 = zext nneg i32 %spec.select to i64 ; 2 uses
+  %wide.trip.count68 = zext nneg i32 %i.q to i64  ; 2 uses
   %xtraiter = and i64 %wide.trip.count68, 7       ; 3 uses
-  %i.r = icmp samesign ult i32 %spec.select, 8
+  %i.r = icmp ult i32 %i.p, 32
   br i1 %i.r, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
@@ -335,7 +334,7 @@ hnsw_distance.exit:                               ; preds = %bb.g, %bb.h, %bb.i
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit.unr-lcssa, %.lr.ph.epil, %bb.e
   %.046.lcssa = phi float [ 0.000000e+00, %bb.e ], [ %i.cf, %._crit_edge.loopexit.unr-lcssa ], [ %i.at, %.lr.ph.epil ]
-  %i.au = uitofp nneg i32 %spec.select to float
+  %i.au = uitofp nneg i32 %i.q to float
   %i.av = fdiv float %.046.lcssa, %i.au
   %i.aw = load ptr, ptr @hfree, align 8, !tbaa !67
   tail call void %i.aw(ptr noundef nonnull %i.h) #34
