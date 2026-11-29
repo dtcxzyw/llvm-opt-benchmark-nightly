@@ -205,14 +205,14 @@ _ZN4llvm23SmallVectorTemplateBaseISt4pairINS_7SDValueENS_11SmallVectorIiLj16EEEE
   %i.nk = getelementptr inbounds nuw [96 x i8], ptr %i.nh, i64 %i.nj ; 6 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.nk, ptr noundef nonnull align 8 dereferenceable(96) %.016.i.i.i170.i, i64 16, i1 false), !tbaa.struct !185
   %i.nl = getelementptr inbounds nuw i8, ptr %i.nk, i64 16 ; 4 uses
-  %i.nm = getelementptr inbounds nuw i8, ptr %i.nk, i64 32 ; 2 uses
+  %i.nm = getelementptr inbounds nuw i8, ptr %i.nk, i64 32 ; 3 uses
   store ptr %i.nm, ptr %i.nl, align 8, !tbaa !179
   %i.nn = getelementptr inbounds nuw i8, ptr %i.nk, i64 24 ; 3 uses
   store i32 0, ptr %i.nn, align 8, !tbaa !180
   %i.no = getelementptr inbounds nuw i8, ptr %i.nk, i64 28 ; 2 uses
   store i32 16, ptr %i.no, align 4, !tbaa !181
   %i.np = getelementptr inbounds nuw i8, ptr %.016.i.i.i170.i, i64 24 ; 3 uses
-  %i.nq = load i32, ptr %i.np, align 8, !tbaa !180 ; 6 uses
+  %i.nq = load i32, ptr %i.np, align 8, !tbaa !180 ; 5 uses
   %.not.i.i.i.i171.i = icmp eq i32 %i.nq, 0
   br i1 %.not.i.i.i.i171.i, label %_ZN4llvm23SmallVectorTemplateBaseISt4pairINS_7SDValueENS_11SmallVectorIiLj16EEEELb0EE9push_backEOS5_.exit172.i, label %bb.bl
 
@@ -222,7 +222,7 @@ bb.bl:                                            ; preds = %_ZN4llvm23SmallVect
   br i1 %i.ns, label %_ZN4llvm23SmallVectorTemplateBaseISt4pairINS_7SDValueENS_11SmallVectorIiLj16EEEELb0EE9push_backEOS5_.exit172.i, label %bb.bm
 
 bb.bm:                                            ; preds = %bb.bl
-  %i.nt = load ptr, ptr %i.nr, align 8, !tbaa !179 ; 2 uses
+  %i.nt = load ptr, ptr %i.nr, align 8, !tbaa !179 ; 3 uses
   %i.nu = getelementptr inbounds nuw i8, ptr %.016.i.i.i170.i, i64 32 ; 2 uses
   %i.nv = icmp eq ptr %i.nt, %i.nu
   br i1 %i.nv, label %bb.bn, label %_ZN4llvm15SmallVectorImplIiE12assignRemoteEOS1_.exit.i258.i
@@ -238,23 +238,28 @@ _ZN4llvm15SmallVectorImplIiE12assignRemoteEOS1_.exit.i258.i: ; preds = %bb.bm
   br label %_ZN4llvm23SmallVectorTemplateBaseISt4pairINS_7SDValueENS_11SmallVectorIiLj16EEEELb0EE9push_backEOS5_.exit172.sink.split.i
 
 bb.bn:                                            ; preds = %bb.bm
+  %32 = zext i32 %i.nq to i64                     ; 2 uses
   %i.ny = icmp ugt i32 %i.nq, 16
   br i1 %i.ny, label %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i, label %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i.thread
 
 _ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i:        ; preds = %bb.bn
-  %32 = zext i32 %i.nq to i64
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(80) %i.nl, ptr noundef nonnull %i.nm, i64 noundef %32, i64 noundef 4) #18
   %.pre283.a = load i32, ptr %i.np, align 8, !tbaa !180 ; 2 uses
   %.not.i.i.i267.i = icmp eq i32 %.pre283.a, 0
-  br i1 %.not.i.i.i267.i, label %_ZN4llvm23SmallVectorTemplateBaseIiLb1EE18uninitialized_moveIPiS3_EEvT_S4_T0_.exit.i270.i, label %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i.thread
+  br i1 %.not.i.i.i267.i, label %_ZN4llvm23SmallVectorTemplateBaseIiLb1EE18uninitialized_moveIPiS3_EEvT_S4_T0_.exit.i270.i, label %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i._ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.thread.i_crit_edge
 
-_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i.thread: ; preds = %bb.bn, %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i
-  %33 = phi i32 [ %.pre283.a, %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i ], [ %i.nq, %bb.bn ]
-  %34 = zext i32 %33 to i64
-  %35 = load ptr, ptr %i.nr, align 8, !tbaa !179
-  %36 = load ptr, ptr %i.nl, align 8, !tbaa !179
-  %gepdiff.i269.i = shl nuw nsw i64 %34, 2
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %36, ptr align 4 %35, i64 %gepdiff.i269.i, i1 false)
+_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i._ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.thread.i_crit_edge: ; preds = %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i
+  %.pre367.i = zext i32 %.pre283.a to i64
+  %.pre283 = load ptr, ptr %i.nr, align 8, !tbaa !179
+  %.pre284 = load ptr, ptr %i.nl, align 8, !tbaa !179
+  br label %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i.thread
+
+_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i.thread: ; preds = %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i._ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.thread.i_crit_edge, %bb.bn
+  %33 = phi ptr [ %.pre284, %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i._ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.thread.i_crit_edge ], [ %i.nm, %bb.bn ]
+  %34 = phi ptr [ %.pre283, %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i._ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.thread.i_crit_edge ], [ %i.nt, %bb.bn ]
+  %.pre-phi429.i = phi i64 [ %.pre367.i, %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i._ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.thread.i_crit_edge ], [ %32, %bb.bn ]
+  %gepdiff.i269.i = shl nuw nsw i64 %.pre-phi429.i, 2
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %33, ptr align 4 %34, i64 %gepdiff.i269.i, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseIiLb1EE18uninitialized_moveIPiS3_EEvT_S4_T0_.exit.i270.i
 
 _ZN4llvm23SmallVectorTemplateBaseIiLb1EE18uninitialized_moveIPiS3_EEvT_S4_T0_.exit.i270.i: ; preds = %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i.thread, %_ZSt4moveIPiS0_ET0_T_S2_S1_.exit34.i265.i

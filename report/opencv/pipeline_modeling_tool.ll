@@ -205,16 +205,18 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.t = atomicrmw volatile add ptr %i.p, i32 1 acq_rel, align 4 ; 0 uses
+  %.pre = load i32, ptr %i.j, align 8, !tbaa !236
+  %.pre12.pre = load i64, ptr %2, align 8, !tbaa !212
   br label %_ZSt10_ConstructIN2cv4util7variantIJPNS0_4UMatEPNS0_3MatEPNS0_4RMatEPNS0_7Scalar_IdEEPNS0_10MediaFrameENS0_6detail9VectorRefENSE_9OpaqueRefEEEEJRKSH_EEvPT_DpOT0_.exit.i.i.i.i.i.i
 
 _ZSt10_ConstructIN2cv4util7variantIJPNS0_4UMatEPNS0_3MatEPNS0_4RMatEPNS0_7Scalar_IdEEPNS0_10MediaFrameENS0_6detail9VectorRefENSE_9OpaqueRefEEEEJRKSH_EEvPT_DpOT0_.exit.i.i.i.i.i.i: ; preds = %call.6.i.i.i.i.i.i.i, %bb.c, %bb.d
-  %4 = getelementptr inbounds nuw i8, ptr %i.k, i64 24
-  %5 = load i32, ptr %i.j, align 8, !tbaa !236
-  store i32 %5, ptr %4, align 8, !tbaa !236
-  %.pre = load i64, ptr %2, align 8, !tbaa !212
+  %.pre12 = phi i64 [ 6, %call.6.i.i.i.i.i.i.i ], [ %.pre12.pre, %bb.d ], [ 6, %bb.c ]
+  %4 = phi i32 [ 3, %call.6.i.i.i.i.i.i.i ], [ %.pre, %bb.d ], [ 3, %bb.c ]
+  %5 = getelementptr inbounds nuw i8, ptr %i.k, i64 24
+  store i32 %4, ptr %5, align 8, !tbaa !236
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.l, ptr %i.u, align 8, !tbaa !210
-  %i.v = getelementptr inbounds nuw [8 x i8], ptr @constinit.110, i64 %.pre
+  %i.v = getelementptr inbounds nuw [8 x i8], ptr @constinit.110, i64 %.pre12
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !131
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 8
   invoke void %i.w(ptr noundef nonnull %i.x)

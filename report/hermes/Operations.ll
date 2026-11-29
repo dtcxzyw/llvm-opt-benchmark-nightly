@@ -204,7 +204,7 @@ _ZNK6hermes2vm10StringView13castToCharPtrEv.exit.i.i: ; preds = %bb.j, %bb.i, %b
   %.0.i.sink.i.i.i = phi ptr [ %i.u, %bb.d ], [ %i.ad, %bb.f ], [ %i.ae, %bb.h ], [ %i.af, %bb.i ], [ %i.ak, %bb.j ]
   %.sroa.5.12.extract.shift48 = lshr i64 %i.v, 32 ; 2 uses
   %i.al = icmp eq i64 %.sroa.5.12.extract.shift48, 0
-  br i1 %i.al, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit29, label %bb.k
+  br i1 %i.al, label %_ZNK6hermes2vm10StringViewcvNS0_11TwineChar16EEv.exit, label %bb.k
 
 bb.k:                                             ; preds = %_ZNK6hermes2vm10StringView13castToCharPtrEv.exit.i.i
   %i.am = and i64 %i.v, 1073741823
@@ -259,31 +259,34 @@ _ZNK6hermes2vm10StringView15castToChar16PtrEv.exit.i.i: ; preds = %bb.r, %bb.q, 
   %.sroa.5.12.extract.shift = lshr i64 %i.v, 32
   br label %_ZN6hermes2vm11TwineChar16C2EPKc.exit29.thread
 
-_ZN6hermes2vm11TwineChar16C2EPKc.exit29.thread:   ; preds = %bb.k, %_ZNK6hermes2vm10StringView15castToChar16PtrEv.exit.i.i
+_ZNK6hermes2vm10StringViewcvNS0_11TwineChar16EEv.exit: ; preds = %_ZNK6hermes2vm10StringView13castToCharPtrEv.exit.i.i
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %7, ptr noundef nonnull align 8 dereferenceable(48) %8, i64 48, i1 false), !tbaa.struct !224
+  br label %_ZN6hermes2vm11TwineChar16C2EPKc.exit29
+
+_ZN6hermes2vm11TwineChar16C2EPKc.exit29.thread:   ; preds = %_ZNK6hermes2vm10StringView15castToChar16PtrEv.exit.i.i, %bb.k
   %.sroa.03.0.copyload.i.i24.ph = phi ptr [ %i.an, %bb.k ], [ %i.bc, %_ZNK6hermes2vm10StringView15castToChar16PtrEv.exit.i.i ]
   %.ph = phi i64 [ %.sroa.5.12.extract.shift48, %bb.k ], [ %.sroa.5.12.extract.shift, %_ZNK6hermes2vm10StringView15castToChar16PtrEv.exit.i.i ]
   %.ph87 = phi i32 [ 3, %bb.k ], [ 4, %_ZNK6hermes2vm10StringView15castToChar16PtrEv.exit.i.i ]
   %i.bd = add i64 %i.m, 11
-  store ptr %8, ptr %7, align 8, !tbaa !80, !alias.scope !224
+  store ptr %8, ptr %7, align 8, !tbaa !80, !alias.scope !225
   %i.be = getelementptr inbounds nuw i8, ptr %7, i64 8
-  store i32 2, ptr %i.be, align 8, !tbaa !81, !alias.scope !224
+  store i32 2, ptr %i.be, align 8, !tbaa !81, !alias.scope !225
   %i.bf = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store ptr %.sroa.03.0.copyload.i.i24.ph, ptr %i.bf, align 8, !tbaa !80, !alias.scope !224
+  store ptr %.sroa.03.0.copyload.i.i24.ph, ptr %i.bf, align 8, !tbaa !80, !alias.scope !225
   %i.bg = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store i32 %.ph87, ptr %i.bg, align 8, !tbaa !77, !alias.scope !224
+  store i32 %.ph87, ptr %i.bg, align 8, !tbaa !77, !alias.scope !225
   %i.bh = getelementptr inbounds nuw i8, ptr %7, i64 32
-  store i64 %i.bd, ptr %i.bh, align 8, !tbaa !78, !alias.scope !224
+  store i64 %i.bd, ptr %i.bh, align 8, !tbaa !78, !alias.scope !225
   %i.bi = getelementptr inbounds nuw i8, ptr %7, i64 40
-  store i64 %.ph, ptr %i.bi, align 8, !tbaa !79, !alias.scope !224
-  br label %_ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit36
+  store i64 %.ph, ptr %i.bi, align 8, !tbaa !79, !alias.scope !225
+  br label %_ZN6hermes2vm11TwineChar16C2EPKc.exit29
 
-_ZN6hermes2vm11TwineChar16C2EPKc.exit29:          ; preds = %_ZNK6hermes2vm10StringView13castToCharPtrEv.exit.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %7, ptr noundef nonnull align 8 dereferenceable(48) %8, i64 48, i1 false), !tbaa.struct !225
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !81, !noalias !226 ; 2 uses
+_ZN6hermes2vm11TwineChar16C2EPKc.exit29:          ; preds = %_ZNK6hermes2vm10StringViewcvNS0_11TwineChar16EEv.exit, %_ZN6hermes2vm11TwineChar16C2EPKc.exit29.thread
+  call void @llvm.experimental.noalias.scope.decl(metadata !226)
   call void @llvm.experimental.noalias.scope.decl(metadata !227)
-  call void @llvm.experimental.noalias.scope.decl(metadata !228)
-  switch i32 %.pre, label %_ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit36 [
+  %10 = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %11 = load i32, ptr %10, align 8, !tbaa !81, !noalias !228 ; 2 uses
+  switch i32 %11, label %_ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit36 [
     i32 0, label %_ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit36.thread92
     i32 1, label %bb.s
   ]
@@ -303,30 +306,29 @@ _ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit36.thread92: ; preds = %_ZN6hermes2v
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.bo, i8 0, i64 16, i1 false), !alias.scope !230
   br label %_ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit45
 
-_ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit36:   ; preds = %_ZN6hermes2vm11TwineChar16C2EPKc.exit29, %_ZN6hermes2vm11TwineChar16C2EPKc.exit29.thread
-  %10 = phi i32 [ 2, %_ZN6hermes2vm11TwineChar16C2EPKc.exit29.thread ], [ %.pre, %_ZN6hermes2vm11TwineChar16C2EPKc.exit29 ]
+_ZN6hermes2vmplERKNS0_11TwineChar16ES3_.exit36:   ; preds = %_ZN6hermes2vm11TwineChar16C2EPKc.exit29
   %i.bp = getelementptr inbounds nuw i8, ptr %7, i64 32
-  %i.bq = load i64, ptr %i.bp, align 8, !tbaa !78, !noalias !226
+  %i.bq = load i64, ptr %i.bp, align 8, !tbaa !78, !noalias !228
   %i.br = getelementptr inbounds nuw i8, ptr %7, i64 40
-  %i.bs = load i64, ptr %i.br, align 8, !tbaa !79, !noalias !226
+  %i.bs = load i64, ptr %i.br, align 8, !tbaa !79, !noalias !228
   %i.bt = add i64 %i.bs, %i.bq                    ; 2 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %7, i64 24
-  %i.bv = load i32, ptr %i.bu, align 8, !noalias !226
+  %i.bv = load i32, ptr %i.bu, align 8, !noalias !228
   %i.bw = icmp eq i32 %i.bv, 1                    ; 2 uses
-  %.sroa.06.0.copyload.i.i30 = load ptr, ptr %7, align 8, !noalias !226
-  %spec.select.i.i31 = select i1 %i.bw, i32 %10, i32 2
+  %.sroa.06.0.copyload.i.i30 = load ptr, ptr %7, align 8, !noalias !228
+  %spec.select.i.i31 = select i1 %i.bw, i32 %11, i32 2
   %spec.select17.i.i32 = select i1 %i.bw, ptr %.sroa.06.0.copyload.i.i30, ptr %7
-  store ptr %spec.select17.i.i32, ptr %6, align 8, !tbaa !80, !alias.scope !226
+  store ptr %spec.select17.i.i32, ptr %6, align 8, !tbaa !80, !alias.scope !228
   %i.bx = getelementptr inbounds nuw i8, ptr %6, i64 8
-  store i32 %spec.select.i.i31, ptr %i.bx, align 8, !tbaa !81, !alias.scope !226
+  store i32 %spec.select.i.i31, ptr %i.bx, align 8, !tbaa !81, !alias.scope !228
   %i.by = getelementptr inbounds nuw i8, ptr %6, i64 16
-  store ptr @.str.13, ptr %i.by, align 8, !tbaa !80, !alias.scope !226
+  store ptr @.str.13, ptr %i.by, align 8, !tbaa !80, !alias.scope !228
   %i.bz = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i32 3, ptr %i.bz, align 8, !tbaa !77, !alias.scope !226
+  store i32 3, ptr %i.bz, align 8, !tbaa !77, !alias.scope !228
   %i.ca = getelementptr inbounds nuw i8, ptr %6, i64 32
-  store i64 %i.bt, ptr %i.ca, align 8, !tbaa !78, !alias.scope !226
+  store i64 %i.bt, ptr %i.ca, align 8, !tbaa !78, !alias.scope !228
   %i.cb = getelementptr inbounds nuw i8, ptr %6, i64 40
-  store i64 5, ptr %i.cb, align 8, !tbaa !79, !alias.scope !226
+  store i64 5, ptr %i.cb, align 8, !tbaa !79, !alias.scope !228
   %i.cc = add i64 %i.bt, 5
   br label %bb.t
 
@@ -729,11 +731,11 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !221 = !{!194, !192}
 !222 = !{!198, !196}
 !223 = !{!202, !200}
-!224 = !{!206, !204}
-!225 = !{i64 0, i64 8, !80, i64 8, i64 4, !220, i64 16, i64 8, !80, i64 24, i64 4, !220, i64 32, i64 8, !57, i64 40, i64 8, !57}
-!226 = !{!210, !208}
-!227 = !{!208}
-!228 = !{!210}
+!224 = !{i64 0, i64 8, !80, i64 8, i64 4, !220, i64 16, i64 8, !80, i64 24, i64 4, !220, i64 32, i64 8, !57, i64 40, i64 8, !57}
+!225 = !{!206, !204}
+!226 = !{!208}
+!227 = !{!210}
+!228 = !{!210, !208}
 !229 = !{!212, !210, !208}
 !230 = !{!218, !216, !214}
 !231 = !{!216, !214}

@@ -205,15 +205,17 @@ bb.c:                                             ; preds = %bb.a
   %i.m = extractvalue { i32, i32 } %i.k, 0
   %i.n = extractvalue { i32, i32 } %i.k, 1
   %i.o = invoke { i32, i32 } @_RINvMs9_NvNtCs2O29vuvTAEJ_14ty_python_core12program_file1__NtB8_11ProgramFile7programDNtNtCsoTR8nlGN3X_18ty_python_semantic2db2DbEL_EB1q_(i32 noundef %i.e, i32 noundef %i.g, ptr noundef nonnull %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.j)
-          to label %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit unwind label %bb.b ; 2 uses
+          to label %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit unwind label %bb.b ; 4 uses
 
 _RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit: ; preds = %bb.c
-  %.sroa.0.1.i = extractvalue { i32, i32 } %i.o, 0 ; 2 uses
-  %.sroa.6.1.i = extractvalue { i32, i32 } %i.o, 1 ; 2 uses
+  %.sroa.0.1.i = extractvalue { i32, i32 } %i.o, 0
+  %.sroa.6.1.i = extractvalue { i32, i32 } %i.o, 1
   store i32 0, ptr %i.b, align 4, !noalias !17692
   store i32 %.sroa.0.1.i, ptr %.sroa.45.0..sroa_idx, align 4, !noalias !17692
   store i32 %.sroa.6.1.i, ptr %.sroa.56.0..sroa_idx, align 4, !noalias !17692
-  %i.p = invoke { i32, i32 } @_RINvMs9_NvNtCs2O29vuvTAEJ_14ty_python_core7program1__NtB8_7Program20resolver_environmentDNtNtCsoTR8nlGN3X_18ty_python_semantic2db2DbEL_EB1t_(i32 noundef %.sroa.0.1.i, i32 noundef %.sroa.6.1.i, ptr noundef nonnull %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.j)
+  %6 = extractvalue { i32, i32 } %i.o, 0
+  %7 = extractvalue { i32, i32 } %i.o, 1
+  %i.p = invoke { i32, i32 } @_RINvMs9_NvNtCs2O29vuvTAEJ_14ty_python_core7program1__NtB8_7Program20resolver_environmentDNtNtCsoTR8nlGN3X_18ty_python_semantic2db2DbEL_EB1t_(i32 noundef %6, i32 noundef %7, ptr noundef nonnull %i.h, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %i.j)
           to label %bb.d unwind label %bb.b       ; 2 uses
 
 bb.d:                                             ; preds = %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit

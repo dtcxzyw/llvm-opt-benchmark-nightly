@@ -204,13 +204,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 13
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 23
   %i.c = load i16, ptr %i.b, align 1
-  %.fr84 = freeze i16 %i.c                        ; 3 uses
-  %i.d = and i16 %.fr84, 7                        ; 5 uses
+  %.fr84 = freeze i16 %i.c                        ; 8 uses
+  %i.d = and i16 %.fr84, 7                        ; 3 uses
   %.not.i.i = icmp eq i16 %i.d, 0                 ; 3 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 21
   %i.f = load i16, ptr %i.e, align 1
-  %.fr85 = freeze i16 %i.f                        ; 2 uses
-  %i.g = and i16 %.fr85, 7                        ; 7 uses
+  %.fr85 = freeze i16 %i.f                        ; 7 uses
+  %i.g = and i16 %.fr85, 7                        ; 2 uses
   %.not14.i.i = icmp eq i16 %i.g, 0               ; 7 uses
   %i.h = load i16, ptr %i.a, align 1
   %.fr83 = freeze i16 %i.h                        ; 4 uses
@@ -223,63 +223,69 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 29
   %.val.i.i = load i16, ptr %i.m, align 1
   %.sroa.0.0.pre.i.i = select i1 %.not16.i.i, i16 %.val.i.i, i16 %i.k ; 6 uses
-  %i.n = and i16 %.fr84, 7                        ; 4 uses
+  %i.n = and i16 %.fr84, 7
   %.not14.i11.i = icmp eq i16 %i.n, 0             ; 5 uses
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 17
   %i.p = load i16, ptr %i.o, align 1
-  %.fr82 = freeze i16 %i.p                        ; 3 uses
-  %i.q = and i16 %.fr82, 7                        ; 6 uses
+  %.fr82 = freeze i16 %i.p                        ; 7 uses
+  %i.q = and i16 %.fr82, 7                        ; 2 uses
   %.not15.i7.i = icmp eq i16 %i.q, 0
-  br i1 %.not15.i7.i, label %.split.us.preheader, label %.split.a
+  br i1 %.not15.i7.i, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a, label %.split
 
-.split.us.1:                                      ; preds = %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us
+.split.us.1:                                      ; preds = %.split.us.preheader
   %spec.select.1 = select i1 %.not15.i.i, i16 %.sroa.0.0.pre.i.i, i16 %.fr83
-  %.pre109 = and i16 %spec.select.1, 7
-  %.pre-phi110 = select i1 %.not.i.i, i16 %.pre109, i16 %i.d
-  %i.r = icmp eq i16 %.pre-phi110, 4
-  br i1 %i.r, label %.thread, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a
+  %spec.select133 = select i1 %.not.i.i, i16 %spec.select.1, i16 %.fr84
+  %1 = and i16 %spec.select133, 7
+  %i.r = icmp eq i16 %1, 4
+  br i1 %i.r, label %.thread, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1
 
-_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a: ; preds = %.split.us.1
-  %.pre111 = and i16 %.sroa.0.0.pre.i.i, 7
-  %spec.select143.a = select i1 %.not14.i.i, i16 %.pre111, i16 %i.g
-  %i.s = icmp eq i16 %spec.select143.a, 4
-  br i1 %i.s, label %.thread, label %.split24.us
+_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1: ; preds = %.split.us.1
+  %spec.select134 = select i1 %.not14.i.i, i16 %.sroa.0.0.pre.i.i, i16 %.fr85
+  %2 = and i16 %spec.select134, 7
+  %3 = icmp eq i16 %2, 4
+  br i1 %3, label %.thread, label %.split24.us
 
-.split.us.preheader:                              ; preds = %bb.a
-  %spec.select.a = select i1 %.not15.i.i, i16 %.sroa.0.0.pre.i.i, i16 %.fr83
+_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a: ; preds = %bb.a
+  %spec.select = select i1 %.not15.i.i, i16 %.sroa.0.0.pre.i.i, i16 %.fr83
+  %spec.select143.a = select i1 %.not14.i.i, i16 %spec.select, i16 %.fr85
+  %4 = and i16 %spec.select143.a, 7
+  %i.s = icmp eq i16 %4, 4
+  br i1 %i.s, label %.thread, label %.split.us.preheader
+
+.split.us.preheader:                              ; preds = %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a
+  %spec.select.a = select i1 %.not14.i11.i, i16 %.sroa.0.0.pre.i.i, i16 %.fr84
   %.pre = and i16 %spec.select.a, 7
-  %.pre-phi = select i1 %.not14.i.i, i16 %.pre, i16 %i.g
-  %i.t = icmp eq i16 %.pre-phi, 4
-  br i1 %i.t, label %.thread, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us
+  %i.t = icmp eq i16 %.pre, 4
+  br i1 %i.t, label %.thread, label %.split.us.1
 
-_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us: ; preds = %.split.us.preheader
-  %.pre107 = and i16 %.sroa.0.0.pre.i.i, 7
-  %spec.select144 = select i1 %.not14.i11.i, i16 %.pre107, i16 %i.n
-  %i.u = icmp eq i16 %spec.select144, 4
-  br i1 %i.u, label %.thread, label %.split.us.1
+.split:                                           ; preds = %bb.a
+  br i1 %.not15.i.i, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us, label %.split.split
 
-.split.a:                                         ; preds = %bb.a
-  br i1 %.not15.i.i, label %.split.split.us.preheader, label %.split.split
+_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us: ; preds = %.split
+  %spec.select137 = select i1 %.not14.i.i, i16 %.sroa.0.0.pre.i.i, i16 %.fr85
+  %5 = and i16 %spec.select137, 7
+  %i.u = icmp eq i16 %5, 4
+  br i1 %i.u, label %.thread, label %.split.a
+
+.split.a:                                         ; preds = %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us
+  %spec.select138 = select i1 %.not14.i11.i, i16 %.fr82, i16 %.fr84
+  %6 = and i16 %spec.select138, 7
+  %7 = icmp eq i16 %6, 4
+  br i1 %7, label %.thread, label %.split.split.us.preheader
 
 .split.split.us.preheader:                        ; preds = %.split.a
-  %.pre113 = and i16 %.sroa.0.0.pre.i.i, 7
-  %spec.select145 = select i1 %.not14.i.i, i16 %.pre113, i16 %i.g
-  %1 = icmp eq i16 %spec.select145, 4
-  %spec.select146 = select i1 %.not14.i11.i, i16 %i.q, i16 %i.n
-  %i.v = icmp eq i16 %spec.select146, 4
-  %or.cond157 = or i1 %1, %i.v
-  br i1 %or.cond157, label %.thread, label %.split.split.us.1
+  %spec.select145 = select i1 %.not.i.i, i16 %.sroa.0.0.pre.i.i, i16 %.fr84
+  %8 = and i16 %spec.select145, 7
+  %i.v = icmp eq i16 %8, 4
+  br i1 %i.v, label %.thread, label %.split.split.us.1
 
 .split.split.us.1:                                ; preds = %.split.split.us.preheader
-  %.pre116 = and i16 %.sroa.0.0.pre.i.i, 7
-  %spec.select147.a = select i1 %.not.i.i, i16 %.pre116, i16 %i.d
-  %2 = icmp eq i16 %spec.select147.a, 4
-  %spec.select148 = select i1 %.not14.i.i, i16 %i.q, i16 %i.g
-  %i.w = icmp eq i16 %spec.select148, 4
-  %or.cond158 = or i1 %2, %i.w
-  br i1 %or.cond158, label %.thread, label %.split24.us
+  %spec.select147.a = select i1 %.not14.i.i, i16 %.fr82, i16 %.fr85
+  %9 = and i16 %spec.select147.a, 7
+  %i.w = icmp eq i16 %9, 4
+  br i1 %i.w, label %.thread, label %.split24.us
 
-.split.split:                                     ; preds = %.split.a
+.split.split:                                     ; preds = %.split
   br i1 %.not.i.i, label %.split.split.split.us.preheader, label %.split.split.split
 
 .split.split.split.us.preheader:                  ; preds = %.split.split
@@ -289,14 +295,18 @@ _ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit1
   br i1 %i.y, label %.thread, label %bb.b
 
 bb.b:                                             ; preds = %.split.split.split.us.preheader
-  %3 = icmp eq i16 %i.q, 4
-  %or.cond = and i1 %.not14.i11.i, %3
-  %i.z = icmp eq i16 %i.i, 4
-  %or.cond149 = or i1 %or.cond, %i.z
-  %spec.select150 = select i1 %.not14.i.i, i16 %i.q, i16 %i.g
-  %i.aa = icmp eq i16 %spec.select150, 4
-  %or.cond159 = or i1 %or.cond149, %i.aa
-  br i1 %or.cond159, label %.thread, label %.split24.us
+  %10 = and i16 %.fr82, 7
+  %i.z = icmp eq i16 %10, 4
+  %11 = and i1 %.not14.i11.i, %i.z
+  %i.aa = icmp eq i16 %i.i, 4
+  %or.cond159 = or i1 %11, %i.aa
+  br i1 %or.cond159, label %.thread, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us44.1
+
+_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us44.1: ; preds = %bb.b
+  %spec.select142 = select i1 %.not14.i.i, i16 %.fr82, i16 %.fr85
+  %12 = and i16 %spec.select142, 7
+  %13 = icmp eq i16 %12, 4
+  br i1 %13, label %.thread, label %.split24.us
 
 .split.split.split:                               ; preds = %.split.split
   br i1 %.not14.i.i, label %.split.split.split.split.us.preheader, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit
@@ -311,8 +321,7 @@ _ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit1
   %i.ad = icmp eq i16 %i.ac, 4
   %i.ae = icmp eq i16 %i.d, 4
   %or.cond152 = or i1 %i.ad, %i.ae
-  %4 = and i16 %.fr82, 7
-  %i.af = icmp eq i16 %4, 4
+  %i.af = icmp eq i16 %i.q, 4
   %or.cond154 = or i1 %or.cond152, %i.af
   br i1 %or.cond154, label %.thread, label %.split24.us
 
@@ -321,17 +330,18 @@ _ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit:
   br i1 %i.ag, label %.thread, label %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16
 
 _ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16: ; preds = %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit
-  %spec.select156 = select i1 %.not14.i11.i, i16 %i.q, i16 %i.n
-  %i.ah = icmp eq i16 %spec.select156, 4
+  %spec.select156 = select i1 %.not14.i11.i, i16 %.fr82, i16 %.fr84
+  %14 = and i16 %spec.select156, 7
+  %i.ah = icmp eq i16 %14, 4
   %i.ai = icmp eq i16 %i.d, 4
   %or.cond155 = or i1 %i.ah, %i.ai
   br i1 %or.cond155, label %.thread, label %.split24.us
 
-.split24.us:                                      ; preds = %bb.b, %.split.split.us.1, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us57, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a
+.split24.us:                                      ; preds = %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us57, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us44.1, %.split.split.us.1, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1
   br label %.thread
 
-.thread:                                          ; preds = %bb.b, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a, %.split.us.1, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us, %.split.us.preheader, %.split.split.us.1, %.split.split.us.preheader, %.split.split.split.us.preheader, %.split.split.split.split.us.preheader, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us57, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16, %.split24.us
-  %.not20 = phi i1 [ false, %.split24.us ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16 ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit ], [ true, %.split.us.preheader ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us57 ], [ true, %.split.split.split.split.us.preheader ], [ true, %.split.us.1 ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us ], [ true, %.split.split.split.us.preheader ], [ true, %bb.b ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a ], [ true, %.split.split.us.preheader ], [ true, %.split.split.us.1 ]
+.thread:                                          ; preds = %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1, %.split.us.1, %.split.us.preheader, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a, %.split.split.us.1, %.split.split.us.preheader, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us, %.split.a, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us44.1, %bb.b, %.split.split.split.us.preheader, %.split.split.split.split.us.preheader, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us57, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16, %.split24.us
+  %.not20 = phi i1 [ false, %.split24.us ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16 ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1.a ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us57 ], [ true, %.split.split.split.split.us.preheader ], [ true, %.split.us.1 ], [ true, %.split.us.preheader ], [ true, %.split.split.split.us.preheader ], [ true, %bb.b ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us.1 ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us44.1 ], [ true, %.split.a ], [ true, %_ZNK8facebook4yoga5Style13computeMarginENS0_12PhysicalEdgeENS0_9DirectionE.exit16.us ], [ true, %.split.split.us.preheader ], [ true, %.split.split.us.1 ]
   ret i1 %.not20
 }
 

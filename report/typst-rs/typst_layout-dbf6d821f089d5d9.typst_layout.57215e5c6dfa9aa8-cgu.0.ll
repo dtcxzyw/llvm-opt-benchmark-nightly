@@ -205,7 +205,7 @@ bb.a:
   %i.ah = alloca [24 x i8], align 8               ; 7 uses
   %i.ai = alloca [80 x i8], align 8               ; 6 uses
   %i.aj = alloca [24 x i8], align 8               ; 8 uses
-  %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 19 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 80 ; 18 uses
   %i.al = invoke fastcc noundef zeroext i1 @_RNvXsf_NtCs3oUPovFnLWP_4core6optionINtB5_6OptionNtNtNtCsdaEETE4DqmE_13typst_library9visualize6stroke11FixedStrokeENtNtB7_3cmp9PartialEq2eqCs7tN9tvpkfrg_12typst_layout(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(320) %5, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(80) %i.ak) #58
           to label %.noexc unwind label %.thread47.loopexit.split-lp
 
@@ -260,7 +260,7 @@ _RNCNvNtCs7tN9tvpkfrg_12typst_layout6shapes14segmented_rect0B5_.exit.i.i: ; pred
   %.sroa.3.0.i.i.i = phi double [ %spec.store.select.i.i.i, %bb.d ], [ undef, %_RNvMNtNtCsdaEETE4DqmE_13typst_library6layout5sidesINtB2_5SidesINtNtCs3oUPovFnLWP_4core6option6OptionNtNtNtB6_9visualize6stroke11FixedStrokeEE10is_uniformCs7tN9tvpkfrg_12typst_layout.exit.thread ]
   %.sroa.0.0.i.i.i = phi i64 [ 1, %bb.d ], [ 0, %_RNvMNtNtCsdaEETE4DqmE_13typst_library6layout5sidesINtB2_5SidesINtNtCs3oUPovFnLWP_4core6option6OptionNtNtNtB6_9visualize6stroke11FixedStrokeEE10is_uniformCs7tN9tvpkfrg_12typst_layout.exit.thread ]
   %.val6.i.i = load i64, ptr %i.ak, align 8, !range !63, !alias.scope !38296, !noalias !38299, !noundef !44
-  %.not.i10.i.i = icmp eq i64 %.val6.i.i, -2      ; 2 uses
+  %.not.i10.i.i = icmp eq i64 %.val6.i.i, -2      ; 3 uses
   br i1 %.not.i10.i.i, label %_RNCNvNtCs7tN9tvpkfrg_12typst_layout6shapes14segmented_rect0B5_.exit15.i.i, label %bb.e
 
 bb.e:                                             ; preds = %_RNCNvNtCs7tN9tvpkfrg_12typst_layout6shapes14segmented_rect0B5_.exit.i.i
@@ -663,7 +663,7 @@ _RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterS
   %i.gc = add nuw nsw i64 %i.gb, 1                ; 2 uses
   %i.gd = getelementptr inbounds nuw i8, ptr %.sroa.578.0..sroa_idx.i, i64 %i.gb
   %i.ge = load i8, ptr %i.gd, align 1, !range !119, !alias.scope !38317, !noalias !38297, !noundef !44
-  switch i8 %i.ge, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
+  switch i8 %i.ge, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault [
     i8 3, label %bb.ai
     i8 0, label %bb.aj
     i8 1, label %bb.ag
@@ -709,10 +709,13 @@ bb.af:                                            ; preds = %bb.ae
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab), !noalias !38297
   br label %bb.r
 
-_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a: ; preds = %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i
+_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault: ; preds = %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i
   unreachable
 
-default.unreachable:                              ; preds = %bb.by, %bb.br, %bb.bl, %.lr.ph.i, %bb.cj, %bb.ci, %bb.ch, %bb.cg
+_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a: ; preds = %bb.by, %bb.br, %bb.bl, %bb.cj, %bb.ci, %bb.ch, %bb.cg
+  unreachable
+
+default.unreachable:                              ; preds = %.lr.ph.i
   unreachable
 
 bb.ag:                                            ; preds = %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i
@@ -920,8 +923,6 @@ bb.bc:                                            ; preds = %bb.u, %bb.t, %bb.s,
   %i.io = getelementptr inbounds nuw i8, ptr %i.ac, i64 120
   %i.ip = getelementptr inbounds nuw i8, ptr %i.ac, i64 184
   %i.iq = getelementptr inbounds nuw i8, ptr %i.ac, i64 248
-  %6 = load i64, ptr %i.ak, align 8, !range !63
-  %.not116.jt1.i.peel = icmp eq i64 %6, -2
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.outer.i, %bb.bc
@@ -948,7 +949,7 @@ bb.bc:                                            ; preds = %bb.u, %bb.t, %bb.s,
   ]
 
 bb.bd:                                            ; preds = %.lr.ph.i
-  %brmerge = select i1 %i.iu, i1 true, i1 %.not116.jt1.i.peel
+  %brmerge = or i1 %.not.i10.i.i, %i.iu
   %not. = xor i8 %i.it, 1
   br i1 %brmerge, label %bb.be, label %.thread298.i
 
@@ -989,7 +990,7 @@ bb.bk:                                            ; preds = %bb.bj, %.lr.ph.i
   br i1 %i.iy, label %bb.bp, label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk
-  switch i8 %.sroa.024.0234282.i.peel, label %default.unreachable [
+  switch i8 %.sroa.024.0234282.i.peel, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
     i8 0, label %bb.bo
     i8 1, label %bb.bn
     i8 2, label %bb.bm
@@ -1023,7 +1024,7 @@ bb.bq:                                            ; preds = %bb.bp
   br i1 %i.ja, label %bb.bw, label %bb.br
 
 bb.br:                                            ; preds = %.thread199.i.peel
-  switch i8 %.sroa.024.0234281.i.peel, label %default.unreachable [
+  switch i8 %.sroa.024.0234281.i.peel, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
     i8 0, label %bb.bv
     i8 1, label %bb.bu
     i8 2, label %bb.bt
@@ -1055,7 +1056,7 @@ bb.bx:                                            ; preds = %bb.bw
   br i1 %i.iu, label %bb.cd, label %bb.by
 
 bb.by:                                            ; preds = %bb.bx
-  switch i8 %.sroa.024.1.jt0.i.peel, label %default.unreachable [
+  switch i8 %.sroa.024.1.jt0.i.peel, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
     i8 0, label %bb.cc
     i8 1, label %bb.cb
     i8 2, label %bb.ca
@@ -1101,7 +1102,7 @@ bb.cf:                                            ; preds = %bb.ds
   br i1 %i.iy, label %bb.du, label %bb.cj
 
 bb.cg:                                            ; preds = %bb.ce
-  switch i8 %.sroa.024.1.jt0.i, label %default.unreachable [
+  switch i8 %.sroa.024.1.jt0.i, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
     i8 0, label %bb.cw
     i8 1, label %bb.ck
     i8 2, label %bb.co
@@ -1109,7 +1110,7 @@ bb.cg:                                            ; preds = %bb.ce
   ]
 
 bb.ch:                                            ; preds = %.peel.next
-  switch i8 %.sroa.024.0234.i, label %default.unreachable [
+  switch i8 %.sroa.024.0234.i, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
     i8 0, label %bb.cx
     i8 1, label %bb.cl
     i8 2, label %bb.cp
@@ -1117,7 +1118,7 @@ bb.ch:                                            ; preds = %.peel.next
   ]
 
 bb.ci:                                            ; preds = %.thread199.i
-  switch i8 %.sroa.024.1.jt3.i, label %default.unreachable [
+  switch i8 %.sroa.024.1.jt3.i, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
     i8 0, label %bb.cy
     i8 1, label %bb.cm
     i8 2, label %bb.cq
@@ -1125,7 +1126,7 @@ bb.ci:                                            ; preds = %.thread199.i
   ]
 
 bb.cj:                                            ; preds = %bb.cf
-  switch i8 %.sroa.024.1.jt2.i, label %default.unreachable [
+  switch i8 %.sroa.024.1.jt2.i, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtNtCsdaEETE4DqmE_13typst_library6layout7corners6CornerEE4nextCs7tN9tvpkfrg_12typst_layout.exit.i.unreachabledefault.a [
     i8 0, label %bb.cz
     i8 1, label %bb.cn
     i8 2, label %bb.cr
@@ -1193,12 +1194,12 @@ bb.cz:                                            ; preds = %bb.cv, %bb.cr, %bb.
   br i1 %.not116.jt3.i, label %bb.du, label %.thread298.i
 
 .thread298.i:                                     ; preds = %bb.cz, %bb.cy, %bb.cx, %bb.cw, %bb.bd, %bb.cc, %bb.bv, %bb.bo, %bb.bh
-  %.sroa.025.0.jt0.lcssa.sink.i = phi ptr [ %i.ak, %bb.bd ], [ %spec.select, %bb.bh ], [ %.sroa.025.0.jt3.i.peel, %bb.bo ], [ %.sroa.025.0.jt0.i.peel, %bb.bv ], [ %.sroa.025.0.i.peel, %bb.cc ], [ %.sroa.025.0.jt2.i, %bb.cx ], [ %.sroa.025.0.jt0.i, %bb.cy ], [ %.sroa.025.0.i, %bb.cw ], [ %.sroa.025.0.jt3.i, %bb.cz ] ; 2 uses
-  %.sroa.018.1201275297.i = phi i8 [ 1, %bb.bd ], [ 2, %bb.bh ], [ 3, %bb.bo ], [ 0, %bb.bv ], [ 1, %bb.cc ], [ 2, %bb.cx ], [ 0, %bb.cy ], [ 1, %bb.cw ], [ 3, %bb.cz ] ; 2 uses
-  %.sroa.0110.0236276295.i = phi i32 [ %.sroa.0110.0.ph239.i, %bb.bd ], [ %.sroa.0110.0236279.i.peel, %bb.bh ], [ %.sroa.0110.0236278.i.peel, %bb.bo ], [ %.sroa.0110.0236277.i.peel, %bb.bv ], [ %i.jk, %bb.cc ], [ %.sroa.0110.0236.i, %bb.cx ], [ %i.jr, %bb.cy ], [ %i.jq, %bb.cw ], [ %i.jp, %bb.cz ]
-  %.sroa.024.0234280293.i = phi i8 [ 0, %bb.bd ], [ %.sroa.024.0234283.i.peel, %bb.bh ], [ %.sroa.024.0234282.i.peel, %bb.bo ], [ %.sroa.024.0234281.i.peel, %bb.bv ], [ %.sroa.024.1.jt0.i.peel, %bb.cc ], [ %.sroa.024.0234.i, %bb.cx ], [ %.sroa.024.1.jt3.i, %bb.cy ], [ %.sroa.024.1.jt0.i, %bb.cw ], [ %.sroa.024.1.jt2.i, %bb.cz ]
-  %i.jw = phi i32 [ %i.jb, %bb.bd ], [ %i.jd, %bb.bh ], [ %i.jh, %bb.bo ], [ %i.jk, %bb.bv ], [ %i.jm, %bb.cc ], [ %i.jp, %bb.cx ], [ %i.jq, %bb.cy ], [ %i.jo, %bb.cw ], [ %i.jr, %bb.cz ]
-  %.sroa.028.0.i = phi ptr [ %i.ak, %bb.bd ], [ %i.as, %bb.bh ], [ %i.at, %bb.bo ], [ %5, %bb.bv ], [ %i.ak, %bb.cc ], [ %i.as, %bb.cx ], [ %5, %bb.cy ], [ %i.ak, %bb.cw ], [ %i.at, %bb.cz ] ; 2 uses
+  %.sroa.025.0.jt0.lcssa.sink.i = phi ptr [ %i.ak, %bb.bd ], [ %spec.select, %bb.bh ], [ %.sroa.025.0.jt3.i.peel, %bb.bo ], [ %.sroa.025.0.jt0.i.peel, %bb.bv ], [ %.sroa.025.0.i.peel, %bb.cc ], [ %.sroa.025.0.jt3.i, %bb.cz ], [ %.sroa.025.0.i, %bb.cw ], [ %.sroa.025.0.jt2.i, %bb.cx ], [ %.sroa.025.0.jt0.i, %bb.cy ] ; 2 uses
+  %.sroa.018.1201275297.i = phi i8 [ 1, %bb.bd ], [ 2, %bb.bh ], [ 3, %bb.bo ], [ 0, %bb.bv ], [ 1, %bb.cc ], [ 3, %bb.cz ], [ 1, %bb.cw ], [ 2, %bb.cx ], [ 0, %bb.cy ] ; 2 uses
+  %.sroa.0110.0236276295.i = phi i32 [ %.sroa.0110.0.ph239.i, %bb.bd ], [ %.sroa.0110.0236279.i.peel, %bb.bh ], [ %.sroa.0110.0236278.i.peel, %bb.bo ], [ %.sroa.0110.0236277.i.peel, %bb.bv ], [ %i.jk, %bb.cc ], [ %i.jp, %bb.cz ], [ %i.jq, %bb.cw ], [ %.sroa.0110.0236.i, %bb.cx ], [ %i.jr, %bb.cy ]
+  %.sroa.024.0234280293.i = phi i8 [ 0, %bb.bd ], [ %.sroa.024.0234283.i.peel, %bb.bh ], [ %.sroa.024.0234282.i.peel, %bb.bo ], [ %.sroa.024.0234281.i.peel, %bb.bv ], [ %.sroa.024.1.jt0.i.peel, %bb.cc ], [ %.sroa.024.1.jt2.i, %bb.cz ], [ %.sroa.024.1.jt0.i, %bb.cw ], [ %.sroa.024.0234.i, %bb.cx ], [ %.sroa.024.1.jt3.i, %bb.cy ]
+  %i.jw = phi i32 [ %i.jb, %bb.bd ], [ %i.jd, %bb.bh ], [ %i.jh, %bb.bo ], [ %i.jk, %bb.bv ], [ %i.jm, %bb.cc ], [ %i.jr, %bb.cz ], [ %i.jo, %bb.cw ], [ %i.jp, %bb.cx ], [ %i.jq, %bb.cy ]
+  %.sroa.028.0.i = phi ptr [ %i.ak, %bb.bd ], [ %i.as, %bb.bh ], [ %i.at, %bb.bo ], [ %5, %bb.bv ], [ %i.ak, %bb.cc ], [ %i.at, %bb.cz ], [ %i.ak, %bb.cw ], [ %i.as, %bb.cx ], [ %5, %bb.cy ] ; 2 uses
   %i.jx = getelementptr inbounds nuw i8, ptr %.sroa.025.0.jt0.lcssa.sink.i, i64 72
   %i.jy = load i8, ptr %i.jx, align 8, !range !51, !alias.scope !38296, !noundef !44 ; 2 uses
   %i.jz = load i64, ptr %.sroa.028.0.i, align 8, !range !63, !alias.scope !38296, !noundef !44
