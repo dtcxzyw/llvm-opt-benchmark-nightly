@@ -139,7 +139,7 @@ bb.d:                                             ; preds = %bb.c
   br label %Dar_CutTruthSwapPolarity.exit
 
 Dar_CutTruthSwapPolarity.exit:                    ; preds = %bb.d, %bb.b, %bb.c
-  %i.j = phi i32 [ 1073741823, %bb.b ], [ %i.a, %bb.c ], [ %i.d, %bb.d ]
+  %i.j = phi i32 [ 1073741823, %bb.b ], [ %i.a, %bb.c ], [ %i.d, %bb.d ] ; 2 uses
   %.145 = phi i32 [ %0, %bb.b ], [ %0, %bb.c ], [ %i.i, %bb.d ] ; 4 uses
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 6 uses
   %i.l = load i32, ptr %i.k, align 4, !tbaa !9    ; 4 uses
@@ -166,7 +166,7 @@ bb.g:                                             ; preds = %Dar_CutTruthSwapPol
   br label %Dar_CutTruthSwapPolarity.exit.1
 
 Dar_CutTruthSwapPolarity.exit.1:                  ; preds = %bb.g, %bb.f, %bb.e
-  %i.u = phi i32 [ 1073741823, %bb.g ], [ %i.l, %bb.e ], [ %i.o, %bb.f ]
+  %i.u = phi i32 [ 1073741823, %bb.g ], [ %i.l, %bb.e ], [ %i.o, %bb.f ] ; 2 uses
   %.145.1 = phi i32 [ %.145, %bb.g ], [ %.145, %bb.e ], [ %i.t, %bb.f ] ; 4 uses
   %i.v = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 6 uses
   %i.w = load i32, ptr %i.v, align 4, !tbaa !9    ; 4 uses
@@ -193,7 +193,7 @@ bb.j:                                             ; preds = %Dar_CutTruthSwapPol
   br label %Dar_CutTruthSwapPolarity.exit.2
 
 Dar_CutTruthSwapPolarity.exit.2:                  ; preds = %bb.j, %bb.i, %bb.h
-  %i.af = phi i32 [ 1073741823, %bb.j ], [ %i.w, %bb.h ], [ %i.z, %bb.i ]
+  %i.af = phi i32 [ 1073741823, %bb.j ], [ %i.w, %bb.h ], [ %i.z, %bb.i ] ; 2 uses
   %.145.2 = phi i32 [ %.145.1, %bb.j ], [ %.145.1, %bb.h ], [ %i.ae, %bb.i ] ; 3 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 5 uses
   %i.ah = load i32, ptr %i.ag, align 4, !tbaa !9  ; 4 uses
@@ -218,15 +218,19 @@ bb.m:                                             ; preds = %Dar_CutTruthSwapPol
   br label %.preheader54.preheader
 
 .preheader54.preheader:                           ; preds = %bb.m, %bb.l, %bb.k
-  %.ph = phi i32 [ %i.ak, %bb.l ], [ %i.ah, %bb.k ], [ 1073741823, %bb.m ]
+  %.ph = phi i32 [ %i.ak, %bb.l ], [ %i.ah, %bb.k ], [ 1073741823, %bb.m ] ; 2 uses
   %.246.ph = phi i32 [ %i.al, %bb.l ], [ %.145.2, %bb.k ], [ %.145.2, %bb.m ]
   br label %.preheader54
 
 .preheader54:                                     ; preds = %.preheader54.preheader, %Dar_CutTruthSwapAdjacentVars.exit.2
-  %i.am = phi i32 [ %i.bp, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %.ph, %.preheader54.preheader ] ; 4 uses
-  %i.an = phi i32 [ %i.bq, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.af, %.preheader54.preheader ] ; 4 uses
-  %i.ao = phi i32 [ %i.bh, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.u, %.preheader54.preheader ] ; 4 uses
-  %i.ap = phi i32 [ %i.ay, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.j, %.preheader54.preheader ] ; 4 uses
+  %2 = phi i32 [ %10, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %.ph, %.preheader54.preheader ]
+  %3 = phi i32 [ %11, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.af, %.preheader54.preheader ]
+  %4 = phi i32 [ %9, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.u, %.preheader54.preheader ]
+  %5 = phi i32 [ %7, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.j, %.preheader54.preheader ]
+  %i.am = phi i32 [ %i.bp, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %.ph, %.preheader54.preheader ] ; 5 uses
+  %i.an = phi i32 [ %i.bq, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.af, %.preheader54.preheader ] ; 5 uses
+  %i.ao = phi i32 [ %i.bh, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.u, %.preheader54.preheader ] ; 5 uses
+  %i.ap = phi i32 [ %i.ay, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %i.j, %.preheader54.preheader ] ; 5 uses
   %.246 = phi i32 [ %.4.2, %Dar_CutTruthSwapAdjacentVars.exit.2 ], [ %.246.ph, %.preheader54.preheader ] ; 4 uses
   %.not50 = icmp sgt i32 %i.ap, %i.ao
   br i1 %.not50, label %bb.n, label %Dar_CutTruthSwapAdjacentVars.exit
@@ -244,8 +248,10 @@ bb.n:                                             ; preds = %.preheader54
   br label %Dar_CutTruthSwapAdjacentVars.exit
 
 Dar_CutTruthSwapAdjacentVars.exit:                ; preds = %bb.n, %.preheader54
-  %i.ax = phi i32 [ %i.ao, %.preheader54 ], [ %i.ap, %bb.n ] ; 4 uses
-  %i.ay = phi i32 [ %i.ap, %.preheader54 ], [ %i.ao, %bb.n ] ; 2 uses
+  %6 = phi i32 [ %4, %.preheader54 ], [ %i.ap, %bb.n ]
+  %7 = phi i32 [ %5, %.preheader54 ], [ %i.ao, %bb.n ] ; 2 uses
+  %i.ax = phi i32 [ %i.ao, %.preheader54 ], [ %i.ap, %bb.n ] ; 5 uses
+  %i.ay = phi i32 [ %i.ap, %.preheader54 ], [ %i.ao, %bb.n ]
   %.4 = phi i32 [ %.246, %.preheader54 ], [ %i.aw, %bb.n ] ; 4 uses
   %.140 = phi i32 [ 0, %.preheader54 ], [ 1, %bb.n ]
   %.not50.1 = icmp sgt i32 %i.ax, %i.an
@@ -264,8 +270,10 @@ bb.o:                                             ; preds = %Dar_CutTruthSwapAdj
   br label %Dar_CutTruthSwapAdjacentVars.exit.1
 
 Dar_CutTruthSwapAdjacentVars.exit.1:              ; preds = %bb.o, %Dar_CutTruthSwapAdjacentVars.exit
-  %i.bg = phi i32 [ %i.an, %Dar_CutTruthSwapAdjacentVars.exit ], [ %i.ax, %bb.o ] ; 4 uses
-  %i.bh = phi i32 [ %i.ax, %Dar_CutTruthSwapAdjacentVars.exit ], [ %i.an, %bb.o ] ; 2 uses
+  %8 = phi i32 [ %3, %Dar_CutTruthSwapAdjacentVars.exit ], [ %i.ax, %bb.o ]
+  %9 = phi i32 [ %6, %Dar_CutTruthSwapAdjacentVars.exit ], [ %i.an, %bb.o ] ; 2 uses
+  %i.bg = phi i32 [ %i.an, %Dar_CutTruthSwapAdjacentVars.exit ], [ %i.ax, %bb.o ] ; 5 uses
+  %i.bh = phi i32 [ %i.ax, %Dar_CutTruthSwapAdjacentVars.exit ], [ %i.an, %bb.o ]
   %.4.1 = phi i32 [ %.4, %Dar_CutTruthSwapAdjacentVars.exit ], [ %i.bf, %bb.o ] ; 4 uses
   %.140.1 = phi i32 [ %.140, %Dar_CutTruthSwapAdjacentVars.exit ], [ 1, %bb.o ]
   %.not50.2 = icmp sgt i32 %i.bg, %i.am
@@ -284,15 +292,17 @@ bb.p:                                             ; preds = %Dar_CutTruthSwapAdj
   br label %Dar_CutTruthSwapAdjacentVars.exit.2
 
 Dar_CutTruthSwapAdjacentVars.exit.2:              ; preds = %bb.p, %Dar_CutTruthSwapAdjacentVars.exit.1
-  %i.bp = phi i32 [ %i.am, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ %i.bg, %bb.p ] ; 2 uses
-  %i.bq = phi i32 [ %i.bg, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ %i.am, %bb.p ] ; 2 uses
+  %10 = phi i32 [ %2, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ %i.bg, %bb.p ] ; 2 uses
+  %11 = phi i32 [ %8, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ %i.am, %bb.p ] ; 2 uses
+  %i.bp = phi i32 [ %i.am, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ %i.bg, %bb.p ]
+  %i.bq = phi i32 [ %i.bg, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ %i.am, %bb.p ]
   %.4.2 = phi i32 [ %.4.1, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ %i.bo, %bb.p ] ; 2 uses
   %.140.2 = phi i32 [ %.140.1, %Dar_CutTruthSwapAdjacentVars.exit.1 ], [ 1, %bb.p ]
   %.not = icmp eq i32 %.140.2, 0
   br i1 %.not, label %.preheader, label %.preheader54, !llvm.loop !43
 
 .preheader:                                       ; preds = %Dar_CutTruthSwapAdjacentVars.exit.2
-  %i.br = icmp eq i32 %i.ay, 1073741823
+  %i.br = icmp eq i32 %7, 1073741823
   br i1 %i.br, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %.preheader
@@ -300,7 +310,7 @@ bb.q:                                             ; preds = %.preheader
   br label %bb.r
 
 bb.r:                                             ; preds = %.preheader, %bb.q
-  %i.bs = icmp eq i32 %i.bh, 1073741823
+  %i.bs = icmp eq i32 %9, 1073741823
   br i1 %i.bs, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r
@@ -308,7 +318,7 @@ bb.s:                                             ; preds = %bb.r
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.s, %bb.r
-  %i.bt = icmp eq i32 %i.bq, 1073741823
+  %i.bt = icmp eq i32 %11, 1073741823
   br i1 %i.bt, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
@@ -316,7 +326,7 @@ bb.u:                                             ; preds = %bb.t
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %bb.t
-  %i.bu = icmp eq i32 %i.bp, 1073741823
+  %i.bu = icmp eq i32 %10, 1073741823
   br i1 %i.bu, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v

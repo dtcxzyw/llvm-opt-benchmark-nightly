@@ -205,8 +205,8 @@ bb.s:                                             ; preds = %_ZN4core5slice6memc
 
 select.unfold.i.i.i:                              ; preds = %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i", %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i"
   %i.bx = phi i8 [ 0, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i" ], [ 1, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i" ]
-  %.promoted478.i.i.i.a = phi i64 [ %i.bt, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i" ], [ %.promoted.i.i166591.i.i.i, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i" ] ; 2 uses
-  %.pre.i2.i174.i.i.i = phi i64 [ %i.bt, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i" ], [ 0, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i" ] ; 2 uses
+  %.promoted478.i.i.i.a = phi i64 [ %i.bt, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i" ], [ 0, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i" ] ; 2 uses
+  %.pre.i2.i174.i.i.i = phi i64 [ %i.bt, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i" ], [ %.promoted.i.i166591.i.i.i, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i" ] ; 2 uses
   %i.by = phi i1 [ false, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i" ], [ true, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i" ]
   %.sroa.4.1.i.i.i.i = phi i64 [ %i.bu, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i.i.i.i" ], [ %.sroa.4.0.copyload.i.i.i, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i.i.i.i" ] ; 7 uses
   store ptr %.sroa.3.0.copyload.i.i.i, ptr %i.w, align 8, !noalias !19327
@@ -345,11 +345,11 @@ bb.aa:                                            ; preds = %"_ZN4core3num21_$LT
   br i1 %i.by, label %.thread354.i.i.i, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.db = icmp ult i64 %.sroa.4.0.copyload.i.i.i, %.promoted478.i.i.i.a
+  %i.db = icmp ult i64 %.sroa.4.0.copyload.i.i.i, %.pre.i2.i174.i.i.i
   br i1 %i.db, label %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i173.i.i.i", label %.lr.ph.split.i.i169.i.i.i
 
 .lr.ph.split.i.i169.i.i.i:                        ; preds = %bb.ab, %bb.ad
-  %i.dc = phi i64 [ %i.dp, %bb.ad ], [ %.promoted478.i.i.i.a, %bb.ab ] ; 5 uses
+  %i.dc = phi i64 [ %i.dp, %bb.ad ], [ %.pre.i2.i174.i.i.i, %bb.ab ] ; 5 uses
   %i.dd = sub nuw i64 %.sroa.4.0.copyload.i.i.i, %i.dc ; 3 uses
   %i.de = getelementptr inbounds nuw i8, ptr %.sroa.3.0.copyload.i.i.i, i64 %i.dc ; 2 uses
   %i.df = icmp ult i64 %i.dd, 16
@@ -416,8 +416,8 @@ bb.ae:                                            ; preds = %_ZN4core5slice6memc
 bb.af:                                            ; preds = %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i173.i.i.i", %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i189.i.i.i"
   %i.dt = phi i8 [ 1, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i173.i.i.i" ], [ %i.bx, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i189.i.i.i" ]
   %.sroa.4.0.copyload.pn.i.i.i = phi i64 [ %.sroa.4.0.copyload.i.i.i, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17hd1201be24e0d9131E.exit.i173.i.i.i" ], [ %i.dq, %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17h8927af93fe787fa7E.exit.i189.i.i.i" ]
-  %.sroa.048.0.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.3.0.copyload.i.i.i, i64 %.pre.i2.i174.i.i.i
-  %.sroa.750.0.i.i.i = sub nuw i64 %.sroa.4.0.copyload.pn.i.i.i, %.pre.i2.i174.i.i.i ; 3 uses
+  %.sroa.048.0.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.3.0.copyload.i.i.i, i64 %.promoted478.i.i.i.a
+  %.sroa.750.0.i.i.i = sub nuw i64 %.sroa.4.0.copyload.pn.i.i.i, %.promoted478.i.i.i.a ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !19369
   store i64 0, ptr %i.h, align 8, !alias.scope !19370, !noalias !19371
   store i64 %.sroa.750.0.i.i.i, ptr %.sroa.5302.0..sroa_idx.i.i.i, align 8, !alias.scope !19370, !noalias !19371

@@ -204,11 +204,11 @@ _ZN2v88internal6torque17LocationReference9TemporaryENS1_11VisitResultENSt7__cxx1
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i: ; preds = %_ZN2v88internal6torque17LocationReference9TemporaryENS1_11VisitResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
   %i.cp = load ptr, ptr %i.co, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(14) %i.cp, ptr noundef nonnull align 1 dereferenceable(14) @.str.51, i64 14, i1 false)
+  %.pre167 = load ptr, ptr %i.co, align 8
   %i.cq = load i64, ptr %i.bg, align 8            ; 2 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %10, i64 168
   store i64 %i.cq, ptr %i.cr, align 8
-  %26 = load ptr, ptr %i.co, align 8
-  %i.cs = getelementptr inbounds nuw i8, ptr %26, i64 %i.cq
+  %i.cs = getelementptr inbounds nuw i8, ptr %.pre167, i64 %i.cq
   store i8 0, ptr %i.cs, align 1
   %.pre.i.i153 = load ptr, ptr %12, align 8
   store i64 0, ptr %i.bg, align 8
@@ -611,10 +611,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i: ;
   %i.ar = load ptr, ptr %i.ad, align 8
   %i.as = load i32, ptr %i.ao, align 8
   store i32 %i.as, ptr %i.ar, align 1
+  %.pre821 = load ptr, ptr %i.ad, align 8
   %i.at = load i64, ptr %i.ap, align 8            ; 2 uses
   store i64 %i.at, ptr %i.af, align 8
-  %49 = load ptr, ptr %i.ad, align 8
-  %i.au = getelementptr inbounds nuw i8, ptr %49, i64 %i.at
+  %i.au = getelementptr inbounds nuw i8, ptr %.pre821, i64 %i.at
   store i8 0, ptr %i.au, align 1
   %.pre.i.i = load ptr, ptr %18, align 8
   br label %_ZN2v88internal6torque3cpp8Function13SetReturnTypeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
@@ -1017,11 +1017,11 @@ _ZN2v88internal6torque17LocationReference9TemporaryENS1_11VisitResultENSt7__cxx1
 _ZNSt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEaSIS5_EENSt9enable_ifIX7__and_vISt6__not_ISt7is_sameIS6_NSt9remove_cvINSt16remove_referenceIT_E4typeEE4typeEEES9_ISt6__and_IJSt9is_scalarIS5_ESA_IS5_NSt5decayISD_E4typeEEEEESt16is_constructibleIS5_JSD_EESt13is_assignableIRS5_SD_EEERS6_E4typeEOSD_.exit: ; preds = %_ZN2v88internal6torque17LocationReference9TemporaryENS1_11VisitResultENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
   %i.dx = load ptr, ptr %i.dw, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(14) %i.dx, ptr noundef nonnull align 1 dereferenceable(14) @.str.222, i64 14, i1 false)
+  %.pre100 = load ptr, ptr %i.dw, align 8
   %i.dy = load i64, ptr %i.co, align 8            ; 2 uses
   %i.dz = getelementptr inbounds nuw i8, ptr %8, i64 168
   store i64 %i.dy, ptr %i.dz, align 8
-  %15 = load ptr, ptr %i.dw, align 8
-  %i.ea = getelementptr inbounds nuw i8, ptr %15, i64 %i.dy
+  %i.ea = getelementptr inbounds nuw i8, ptr %.pre100, i64 %i.dy
   store i8 0, ptr %i.ea, align 1
   %.pre.i.i = load ptr, ptr %10, align 8
   store i64 0, ptr %i.co, align 8
@@ -1424,10 +1424,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   store i8 0, ptr %i.es, align 4
   %i.et = load ptr, ptr %i.bo, align 8
   store i32 1819242338, ptr %i.et, align 1
-  %67 = load i64, ptr %i.er, align 8              ; 2 uses
-  store i64 %67, ptr %i.bq, align 8
-  %68 = load ptr, ptr %i.bo, align 8
-  %i.eu = getelementptr inbounds nuw i8, ptr %68, i64 %67
+  %.pre1021 = load ptr, ptr %i.bo, align 8
+  %.pre1020 = load i64, ptr %i.er, align 8        ; 2 uses
+  store i64 %.pre1020, ptr %i.bq, align 8
+  %i.eu = getelementptr inbounds nuw i8, ptr %.pre1021, i64 %.pre1020
   store i8 0, ptr %i.eu, align 1
   %.pre.i.i193 = load ptr, ptr %20, align 8
   store i64 0, ptr %i.er, align 8

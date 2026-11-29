@@ -160,8 +160,8 @@ bb.a:
   %i.i = zext nneg i32 %i.h to i64
   %i.j = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.i
   %i.k = load i8, ptr %i.j, align 1, !tbaa !10
-  store i8 %i.k, ptr %i.g, align 1, !tbaa !10
   %2 = getelementptr inbounds nuw i8, ptr %1, i64 2
+  store i8 %i.k, ptr %i.g, align 1, !tbaa !10
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 1
   %i.m = load i8, ptr %i.l, align 1, !tbaa !10
   %i.n = zext i8 %i.m to i32                      ; 2 uses
@@ -175,8 +175,8 @@ bb.a:
   %i.u = zext nneg i32 %i.t to i64
   %i.v = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.u
   %i.w = load i8, ptr %i.v, align 1, !tbaa !10
-  store i8 %i.w, ptr %i.s, align 1, !tbaa !10
   %3 = getelementptr inbounds nuw i8, ptr %1, i64 4
+  store i8 %i.w, ptr %i.s, align 1, !tbaa !10
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 2
   %i.y = load i8, ptr %i.x, align 1, !tbaa !10
   %i.z = zext i8 %i.y to i32                      ; 2 uses
@@ -190,8 +190,8 @@ bb.a:
   %i.ag = zext nneg i32 %i.af to i64
   %i.ah = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.ag
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !10
-  store i8 %i.ai, ptr %i.ae, align 1, !tbaa !10
   %4 = getelementptr inbounds nuw i8, ptr %1, i64 6
+  store i8 %i.ai, ptr %i.ae, align 1, !tbaa !10
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 3
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !10
   %i.al = zext i8 %i.ak to i32                    ; 2 uses
@@ -222,8 +222,8 @@ bb.a:
   %i.bg = zext nneg i32 %i.bf to i64
   %i.bh = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.bg
   %i.bi = load i8, ptr %i.bh, align 1, !tbaa !10
-  store i8 %i.bi, ptr %i.be, align 1, !tbaa !10
   %5 = getelementptr inbounds nuw i8, ptr %1, i64 11
+  store i8 %i.bi, ptr %i.be, align 1, !tbaa !10
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 5
   %i.bk = load i8, ptr %i.bj, align 1, !tbaa !10
   %i.bl = zext i8 %i.bk to i32                    ; 2 uses
@@ -254,8 +254,8 @@ bb.a:
   %i.cg = zext nneg i32 %i.cf to i64
   %i.ch = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.cg
   %i.ci = load i8, ptr %i.ch, align 1, !tbaa !10
-  store i8 %i.ci, ptr %i.ce, align 1, !tbaa !10
   %6 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i8 %i.ci, ptr %i.ce, align 1, !tbaa !10
   %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 7
   %i.ck = load i8, ptr %i.cj, align 1, !tbaa !10
   %i.cl = zext i8 %i.ck to i32                    ; 2 uses
@@ -286,8 +286,8 @@ bb.a:
   %i.dg = zext nneg i32 %i.df to i64
   %i.dh = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.dg
   %i.di = load i8, ptr %i.dh, align 1, !tbaa !10
-  store i8 %i.di, ptr %i.de, align 1, !tbaa !10
   %7 = getelementptr inbounds nuw i8, ptr %1, i64 21
+  store i8 %i.di, ptr %i.de, align 1, !tbaa !10
   %i.dj = getelementptr inbounds nuw i8, ptr %0, i64 9
   %i.dk = load i8, ptr %i.dj, align 1, !tbaa !10
   %i.dl = zext i8 %i.dk to i32                    ; 2 uses
@@ -318,8 +318,8 @@ bb.a:
   %i.eg = zext nneg i32 %i.ef to i64
   %i.eh = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.eg
   %i.ei = load i8, ptr %i.eh, align 1, !tbaa !10
-  store i8 %i.ei, ptr %i.ee, align 1, !tbaa !10
   %8 = getelementptr inbounds nuw i8, ptr %1, i64 26
+  store i8 %i.ei, ptr %i.ee, align 1, !tbaa !10
   %i.ej = getelementptr inbounds nuw i8, ptr %0, i64 11
   %i.ek = load i8, ptr %i.ej, align 1, !tbaa !10
   %i.el = zext i8 %i.ek to i32                    ; 2 uses
@@ -333,8 +333,8 @@ bb.a:
   %i.es = zext nneg i32 %i.er to i64
   %i.et = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.es
   %i.eu = load i8, ptr %i.et, align 1, !tbaa !10
-  store i8 %i.eu, ptr %i.eq, align 1, !tbaa !10
   %9 = getelementptr inbounds nuw i8, ptr %1, i64 28
+  store i8 %i.eu, ptr %i.eq, align 1, !tbaa !10
   %i.ev = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.ew = load i8, ptr %i.ev, align 1, !tbaa !10
   %i.ex = zext i8 %i.ew to i32                    ; 2 uses
@@ -348,8 +348,8 @@ bb.a:
   %i.fe = zext nneg i32 %i.fd to i64
   %i.ff = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.fe
   %i.fg = load i8, ptr %i.ff, align 1, !tbaa !10
-  store i8 %i.fg, ptr %i.fc, align 1, !tbaa !10
   %10 = getelementptr inbounds nuw i8, ptr %1, i64 30
+  store i8 %i.fg, ptr %i.fc, align 1, !tbaa !10
   %i.fh = getelementptr inbounds nuw i8, ptr %0, i64 13
   %i.fi = load i8, ptr %i.fh, align 1, !tbaa !10
   %i.fj = zext i8 %i.fi to i32                    ; 2 uses
@@ -363,8 +363,8 @@ bb.a:
   %i.fq = zext nneg i32 %i.fp to i64
   %i.fr = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.fq
   %i.fs = load i8, ptr %i.fr, align 1, !tbaa !10
-  store i8 %i.fs, ptr %i.fo, align 1, !tbaa !10
   %11 = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store i8 %i.fs, ptr %i.fo, align 1, !tbaa !10
   %i.ft = getelementptr inbounds nuw i8, ptr %0, i64 14
   %i.fu = load i8, ptr %i.ft, align 1, !tbaa !10
   %i.fv = zext i8 %i.fu to i32                    ; 2 uses
@@ -379,16 +379,16 @@ bb.a:
   %i.gd = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.gc
   %i.ge = load i8, ptr %i.gd, align 1, !tbaa !10
   store i8 %i.ge, ptr %i.ga, align 1, !tbaa !10
-  %i.gf = getelementptr inbounds nuw i8, ptr %1, i64 34
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 15
-  %13 = load i8, ptr %12, align 1, !tbaa !10
-  %i.gg = zext i8 %13 to i32                      ; 2 uses
+  %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 15
+  %.pre58 = load i8, ptr %i.gf, align 1, !tbaa !10
+  %12 = getelementptr inbounds nuw i8, ptr %1, i64 34
+  %i.gg = zext i8 %.pre58 to i32                  ; 2 uses
   %i.gh = lshr i32 %i.gg, 4
   %i.gi = zext nneg i32 %i.gh to i64
   %i.gj = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.gi
   %i.gk = load i8, ptr %i.gj, align 1, !tbaa !10
   %i.gl = getelementptr inbounds nuw i8, ptr %1, i64 35
-  store i8 %i.gk, ptr %i.gf, align 1, !tbaa !10
+  store i8 %i.gk, ptr %12, align 1, !tbaa !10
   %i.gm = and i32 %i.gg, 15
   %i.gn = zext nneg i32 %i.gm to i64
   %i.go = getelementptr inbounds nuw i8, ptr @hexdigits_lower, i64 %i.gn

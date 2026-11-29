@@ -205,23 +205,21 @@ _ZN4llvm15SmallVectorImplIN5clang8SemaCUDA18FunctionDeclAndLocEE12assignRemoteEO
 
 bb.e:                                             ; preds = %bb.d
   %.not = icmp eq i32 %i.ay, 1
-  br i1 %.not, label %_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i, label %2
+  br i1 %.not, label %bb.f, label %_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i
 
-2:                                                ; preds = %bb.e
-  %3 = zext i32 %i.ay to i64
-  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(32) %i.at, ptr noundef nonnull %i.au, i64 noundef %3, i64 noundef 16) #27
-  br label %_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i
-
-_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i: ; preds = %bb.e, %2
+_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i: ; preds = %bb.e
+  %2 = zext i32 %i.ay to i64
+  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(32) %i.at, ptr noundef nonnull %i.au, i64 noundef %2, i64 noundef 16) #27
   %i.bg = load i32, ptr %i.ax, align 8, !tbaa !971 ; 2 uses
+  %.pre25 = zext i32 %i.bg to i64
   %.not.i.i.i9 = icmp eq i32 %i.bg, 0
   br i1 %.not.i.i.i9, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang8SemaCUDA18FunctionDeclAndLocELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i, label %bb.f
 
-bb.f:                                             ; preds = %_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i
-  %4 = zext i32 %i.bg to i64
+bb.f:                                             ; preds = %bb.e, %_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i
+  %.pre-phi36 = phi i64 [ %.pre25, %_ZSt4moveIPN5clang8SemaCUDA18FunctionDeclAndLocES3_ET0_T_S5_S4_.exit34.i ], [ 1, %bb.e ]
   %i.bh = load ptr, ptr %i.az, align 8, !tbaa !970
   %i.bi = load ptr, ptr %i.at, align 8, !tbaa !970
-  %gepdiff.i = shl nuw nsw i64 %4, 4
+  %gepdiff.i = shl nuw nsw i64 %.pre-phi36, 4
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bi, ptr align 8 %i.bh, i64 %gepdiff.i, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseIN5clang8SemaCUDA18FunctionDeclAndLocELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i
 

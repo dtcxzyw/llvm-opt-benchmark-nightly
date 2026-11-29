@@ -205,7 +205,7 @@ bb.a:
   %17 = alloca %"class.std::vector.100", align 8  ; 13 uses
   %18 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %20 = alloca %struct.ggml_tensor, align 8       ; 20 uses
+  %20 = alloca %struct.ggml_tensor, align 8       ; 23 uses
   %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   store ptr %2, ptr %i.a, align 8, !tbaa !232
   store ptr %3, ptr %i.b, align 8, !tbaa !232
@@ -385,7 +385,7 @@ bb.l:                                             ; preds = %bb.k, %.thread.1
   br i1 %.not128.1, label %bb.w, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.br = load i64, ptr %i.da, align 8, !tbaa !782
+  %i.br = load i64, ptr %i.da, align 8, !tbaa !782 ; 2 uses
   %i.bs = icmp ugt i64 %i.br, 2
   br i1 %i.bs, label %bb.n, label %.thread.2
 
@@ -412,8 +412,7 @@ bb.o:                                             ; preds = %bb.n, %.thread.2
   br i1 %.not128.2, label %bb.w, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %22 = load i64, ptr %i.da, align 8, !tbaa !782
-  %i.cc = icmp ugt i64 %22, 3
+  %i.cc = icmp ugt i64 %i.br, 3
   br i1 %i.cc, label %bb.q, label %.thread.3
 
 .thread.3:                                        ; preds = %bb.p
@@ -470,7 +469,7 @@ bb.u:                                             ; preds = %bb.q, %bb.n, %bb.k,
 bb.v:                                             ; preds = %.thread, %bb.t
   %i.cy = phi ptr [ %i.cn, %.thread ], [ %i.cr, %bb.t ]
   %i.cz = phi ptr [ %i.co, %.thread ], [ %i.cs, %bb.t ]
-  %i.da = phi ptr [ %i.cq, %.thread ], [ %i.cu, %bb.t ] ; 3 uses
+  %i.da = phi ptr [ %i.cq, %.thread ], [ %i.cu, %bb.t ] ; 2 uses
   %i.db = phi i64 [ 1, %.thread ], [ %i.cw, %bb.t ]
   %i.dc = call i64 @ggml_type_size(i32 noundef %.0104) ; 2 uses
   store i64 %i.dc, ptr %i.cy, align 8, !tbaa !135
@@ -595,7 +594,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit148: ; preds = %bb
   call void @_ZNK11LLM_TN_IMPL3strB5cxx11Ev(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %16, ptr noundef nonnull align 8 dereferenceable(24) %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #33
   %.sroa.0.0.copyload = load ptr, ptr %7, align 8, !tbaa !244 ; 2 uses
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 5 uses
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 4 uses
   %.sroa.2.0.copyload = load i64, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !135 ; 3 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %17, i8 0, i64 24, i1 false)
   %.idx.i = shl nuw nsw i64 %.sroa.2.0.copyload, 3 ; 4 uses
@@ -886,33 +885,38 @@ bb.bc:                                            ; preds = %bb.bb
   br label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc, %bb.bb
-  %i.ib = phi i64 [ %i.ia, %bb.bc ], [ 1, %bb.bb ] ; 2 uses
+  %i.ib = phi i64 [ %i.ia, %bb.bc ], [ 1, %bb.bb ] ; 3 uses
   %i.ic = getelementptr inbounds nuw i8, ptr %20, i64 24
   store i64 %i.ib, ptr %i.ic, align 8, !tbaa !135
   %i.id = call i64 @ggml_row_size(i32 noundef %i.ho, i64 noundef %i.hu)
   store i64 %i.id, ptr %i.hp, align 8, !tbaa !135
-  %i.ie = load i64, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !782
+  %i.ie = load i64, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !782 ; 2 uses
   %i.if = icmp ugt i64 %i.ie, 2
-  br i1 %i.if, label %bb.be, label %bb.bf
+  br i1 %i.if, label %bb.bf, label %bb.be
 
 bb.be:                                            ; preds = %bb.bd
-  %23 = load ptr, ptr %7, align 8, !tbaa !783
-  %i.ig = getelementptr inbounds nuw i8, ptr %23, i64 16
+  %22 = getelementptr inbounds nuw i8, ptr %20, i64 32
+  store i64 1, ptr %22, align 8, !tbaa !135
+  %i.ig = getelementptr inbounds nuw i8, ptr %20, i64 56
   %i.ih = load i64, ptr %i.ig, align 8, !tbaa !135
-  br label %bb.bf
+  %23 = mul i64 %i.ih, %i.ib
+  %24 = getelementptr inbounds nuw i8, ptr %20, i64 64
+  store i64 %23, ptr %24, align 8, !tbaa !135
+  br label %.loopexit186.loopexit
 
-bb.bf:                                            ; preds = %bb.be, %bb.bd
-  %24 = phi i64 [ %i.ih, %bb.be ], [ 1, %bb.bd ]  ; 2 uses
+bb.bf:                                            ; preds = %bb.bd
+  %25 = load ptr, ptr %7, align 8, !tbaa !783
+  %26 = getelementptr inbounds nuw i8, ptr %25, i64 16
+  %27 = load i64, ptr %26, align 8, !tbaa !135    ; 3 uses
   %i.ii = getelementptr inbounds nuw i8, ptr %20, i64 32
-  store i64 %24, ptr %i.ii, align 8, !tbaa !135
+  store i64 %27, ptr %i.ii, align 8, !tbaa !135
   %i.ij = getelementptr inbounds nuw i8, ptr %20, i64 56
   %i.ik = load i64, ptr %i.ij, align 8, !tbaa !135
   %i.il = mul i64 %i.ik, %i.ib
   %i.im = getelementptr inbounds nuw i8, ptr %20, i64 64
   store i64 %i.il, ptr %i.im, align 8, !tbaa !135
-  %25 = load i64, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !782
-  %26 = icmp ugt i64 %25, 3
-  br i1 %26, label %bb.bg, label %.loopexit186.loopexit
+  %.not247 = icmp eq i64 %i.ie, 3
+  br i1 %.not247, label %.loopexit186.loopexit, label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bf
   %i.in = load ptr, ptr %7, align 8, !tbaa !783
@@ -920,13 +924,14 @@ bb.bg:                                            ; preds = %bb.bf
   %i.ip = load i64, ptr %i.io, align 8, !tbaa !135
   br label %.loopexit186.loopexit
 
-.loopexit186.loopexit:                            ; preds = %bb.bg, %bb.bf
-  %27 = phi i64 [ %i.ip, %bb.bg ], [ 1, %bb.bf ]
+.loopexit186.loopexit:                            ; preds = %bb.be, %bb.bg, %bb.bf
+  %28 = phi i64 [ %27, %bb.bg ], [ %27, %bb.bf ], [ 1, %bb.be ]
+  %29 = phi i64 [ %i.ip, %bb.bg ], [ 1, %bb.bf ], [ 1, %bb.be ]
   %i.iq = getelementptr inbounds nuw i8, ptr %20, i64 40
-  store i64 %27, ptr %i.iq, align 8, !tbaa !135
+  store i64 %29, ptr %i.iq, align 8, !tbaa !135
   %i.ir = getelementptr inbounds nuw i8, ptr %20, i64 64
   %i.is = load i64, ptr %i.ir, align 8, !tbaa !135
-  %i.it = mul i64 %i.is, %24
+  %i.it = mul i64 %i.is, %28
   %i.iu = getelementptr inbounds nuw i8, ptr %20, i64 72
   store i64 %i.it, ptr %i.iu, align 8, !tbaa !135
   br label %.loopexit186

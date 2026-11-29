@@ -205,58 +205,58 @@ bb.r:                                             ; preds = %bb.q, %.noexc20
           cleanup
   br label %.body
 
-bb.s:                                             ; preds = %bb.g, %_ZNKSt3__19basic_iosIcNS_11char_traitsIcEEE5widenB8ne180100Ec.exit.i.i
+bb.s:                                             ; preds = %_ZNKSt3__19basic_iosIcNS_11char_traitsIcEEE5widenB8ne180100Ec.exit.i.i, %bb.g
   store i32 48, ptr %i.af, align 8, !tbaa !49
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 16 uses
+  %.pre27 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.br = load ptr, ptr %3, align 8, !tbaa !28
   %i.bs = getelementptr i8, ptr %i.br, i64 -24
   %i.bt = load i64, ptr %i.bs, align 8
   %i.bu = getelementptr inbounds i8, ptr %3, i64 %i.bt
   %i.bv = getelementptr inbounds nuw i8, ptr %i.bu, i64 24
   store i64 2, ptr %i.bv, align 8, !tbaa !63
-  %4 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.bw = load i8, ptr %4, align 1, !tbaa !41
+  %i.bw = load i8, ptr %.pre27, align 1, !tbaa !41
   %i.bx = zext i8 %i.bw to i32
   %i.by = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.bx)
           to label %bb.t unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.t:                                             ; preds = %bb.s
+  %.pre32 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.bz = load ptr, ptr %3, align 8, !tbaa !28
   %i.ca = getelementptr i8, ptr %i.bz, i64 -24
   %i.cb = load i64, ptr %i.ca, align 8
   %i.cc = getelementptr inbounds i8, ptr %3, i64 %i.cb
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 24
   store i64 2, ptr %i.cd, align 8, !tbaa !63
-  %5 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.ce = getelementptr inbounds nuw i8, ptr %5, i64 1
+  %i.ce = getelementptr inbounds nuw i8, ptr %.pre32, i64 1
   %i.cf = load i8, ptr %i.ce, align 1, !tbaa !41
   %i.cg = zext i8 %i.cf to i32
   %i.ch = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.cg)
           to label %bb.u unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.u:                                             ; preds = %bb.t
+  %.pre37 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.ci = load ptr, ptr %3, align 8, !tbaa !28
   %i.cj = getelementptr i8, ptr %i.ci, i64 -24
   %i.ck = load i64, ptr %i.cj, align 8
   %i.cl = getelementptr inbounds i8, ptr %3, i64 %i.ck
   %i.cm = getelementptr inbounds nuw i8, ptr %i.cl, i64 24
   store i64 2, ptr %i.cm, align 8, !tbaa !63
-  %6 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.cn = getelementptr inbounds nuw i8, ptr %6, i64 2
+  %i.cn = getelementptr inbounds nuw i8, ptr %.pre37, i64 2
   %i.co = load i8, ptr %i.cn, align 1, !tbaa !41
   %i.cp = zext i8 %i.co to i32
   %i.cq = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.cp)
           to label %bb.v unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.v:                                             ; preds = %bb.u
+  %.pre42 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.cr = load ptr, ptr %3, align 8, !tbaa !28
   %i.cs = getelementptr i8, ptr %i.cr, i64 -24
   %i.ct = load i64, ptr %i.cs, align 8
   %i.cu = getelementptr inbounds i8, ptr %3, i64 %i.ct
   %i.cv = getelementptr inbounds nuw i8, ptr %i.cu, i64 24
   store i64 2, ptr %i.cv, align 8, !tbaa !63
-  %7 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.cw = getelementptr inbounds nuw i8, ptr %7, i64 3
+  %i.cw = getelementptr inbounds nuw i8, ptr %.pre42, i64 3
   %i.cx = load i8, ptr %i.cw, align 1, !tbaa !41
   %i.cy = zext i8 %i.cx to i32
   %i.cz = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.cy)
@@ -284,14 +284,14 @@ bb.x:                                             ; preds = %bb.w
           to label %bb.y unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.y:                                             ; preds = %bb.x
+  %.pre48 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.dl = load ptr, ptr %3, align 8, !tbaa !28
   %i.dm = getelementptr i8, ptr %i.dl, i64 -24
   %i.dn = load i64, ptr %i.dm, align 8
   %i.do = getelementptr inbounds i8, ptr %3, i64 %i.dn
   %i.dp = getelementptr inbounds nuw i8, ptr %i.do, i64 24
   store i64 2, ptr %i.dp, align 8, !tbaa !63
-  %8 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.dq = getelementptr inbounds nuw i8, ptr %8, i64 5
+  %i.dq = getelementptr inbounds nuw i8, ptr %.pre48, i64 5
   %i.dr = load i8, ptr %i.dq, align 1, !tbaa !41
   %i.ds = zext i8 %i.dr to i32
   %i.dt = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.ds)
@@ -319,14 +319,14 @@ bb.aa:                                            ; preds = %bb.z
           to label %bb.ab unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.ab:                                            ; preds = %bb.aa
+  %.pre54 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.ef = load ptr, ptr %3, align 8, !tbaa !28
   %i.eg = getelementptr i8, ptr %i.ef, i64 -24
   %i.eh = load i64, ptr %i.eg, align 8
   %i.ei = getelementptr inbounds i8, ptr %3, i64 %i.eh
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ei, i64 24
   store i64 2, ptr %i.ej, align 8, !tbaa !63
-  %9 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.ek = getelementptr inbounds nuw i8, ptr %9, i64 7
+  %i.ek = getelementptr inbounds nuw i8, ptr %.pre54, i64 7
   %i.el = load i8, ptr %i.ek, align 1, !tbaa !41
   %i.em = zext i8 %i.el to i32
   %i.en = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.em)
@@ -354,14 +354,14 @@ bb.ad:                                            ; preds = %bb.ac
           to label %bb.ae unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.ae:                                            ; preds = %bb.ad
+  %.pre60 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.ez = load ptr, ptr %3, align 8, !tbaa !28
   %i.fa = getelementptr i8, ptr %i.ez, i64 -24
   %i.fb = load i64, ptr %i.fa, align 8
   %i.fc = getelementptr inbounds i8, ptr %3, i64 %i.fb
   %i.fd = getelementptr inbounds nuw i8, ptr %i.fc, i64 24
   store i64 2, ptr %i.fd, align 8, !tbaa !63
-  %10 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.fe = getelementptr inbounds nuw i8, ptr %10, i64 9
+  %i.fe = getelementptr inbounds nuw i8, ptr %.pre60, i64 9
   %i.ff = load i8, ptr %i.fe, align 1, !tbaa !41
   %i.fg = zext i8 %i.ff to i32
   %i.fh = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.fg)
@@ -389,70 +389,70 @@ bb.ag:                                            ; preds = %bb.af
           to label %bb.ah unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.ah:                                            ; preds = %bb.ag
+  %.pre66 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.ft = load ptr, ptr %3, align 8, !tbaa !28
   %i.fu = getelementptr i8, ptr %i.ft, i64 -24
   %i.fv = load i64, ptr %i.fu, align 8
   %i.fw = getelementptr inbounds i8, ptr %3, i64 %i.fv
   %i.fx = getelementptr inbounds nuw i8, ptr %i.fw, i64 24
   store i64 2, ptr %i.fx, align 8, !tbaa !63
-  %11 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.fy = getelementptr inbounds nuw i8, ptr %11, i64 11
+  %i.fy = getelementptr inbounds nuw i8, ptr %.pre66, i64 11
   %i.fz = load i8, ptr %i.fy, align 1, !tbaa !41
   %i.ga = zext i8 %i.fz to i32
   %i.gb = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.ga)
           to label %bb.ai unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.ai:                                            ; preds = %bb.ah
+  %.pre71 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.gc = load ptr, ptr %3, align 8, !tbaa !28
   %i.gd = getelementptr i8, ptr %i.gc, i64 -24
   %i.ge = load i64, ptr %i.gd, align 8
   %i.gf = getelementptr inbounds i8, ptr %3, i64 %i.ge
   %i.gg = getelementptr inbounds nuw i8, ptr %i.gf, i64 24
   store i64 2, ptr %i.gg, align 8, !tbaa !63
-  %12 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.gh = getelementptr inbounds nuw i8, ptr %12, i64 12
+  %i.gh = getelementptr inbounds nuw i8, ptr %.pre71, i64 12
   %i.gi = load i8, ptr %i.gh, align 1, !tbaa !41
   %i.gj = zext i8 %i.gi to i32
   %i.gk = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.gj)
           to label %bb.aj unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.aj:                                            ; preds = %bb.ai
+  %.pre76 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.gl = load ptr, ptr %3, align 8, !tbaa !28
   %i.gm = getelementptr i8, ptr %i.gl, i64 -24
   %i.gn = load i64, ptr %i.gm, align 8
   %i.go = getelementptr inbounds i8, ptr %3, i64 %i.gn
   %i.gp = getelementptr inbounds nuw i8, ptr %i.go, i64 24
   store i64 2, ptr %i.gp, align 8, !tbaa !63
-  %13 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.gq = getelementptr inbounds nuw i8, ptr %13, i64 13
+  %i.gq = getelementptr inbounds nuw i8, ptr %.pre76, i64 13
   %i.gr = load i8, ptr %i.gq, align 1, !tbaa !41
   %i.gs = zext i8 %i.gr to i32
   %i.gt = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.gs)
           to label %bb.ak unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.ak:                                            ; preds = %bb.aj
+  %.pre81 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.gu = load ptr, ptr %3, align 8, !tbaa !28
   %i.gv = getelementptr i8, ptr %i.gu, i64 -24
   %i.gw = load i64, ptr %i.gv, align 8
   %i.gx = getelementptr inbounds i8, ptr %3, i64 %i.gw
   %i.gy = getelementptr inbounds nuw i8, ptr %i.gx, i64 24
   store i64 2, ptr %i.gy, align 8, !tbaa !63
-  %14 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.gz = getelementptr inbounds nuw i8, ptr %14, i64 14
+  %i.gz = getelementptr inbounds nuw i8, ptr %.pre81, i64 14
   %i.ha = load i8, ptr %i.gz, align 1, !tbaa !41
   %i.hb = zext i8 %i.ha to i32
   %i.hc = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.hb)
           to label %bb.al unwind label %.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.al:                                            ; preds = %bb.ak
+  %.pre86 = load ptr, ptr %i.bq, align 8, !tbaa !38
   %i.hd = load ptr, ptr %3, align 8, !tbaa !28
   %i.he = getelementptr i8, ptr %i.hd, i64 -24
   %i.hf = load i64, ptr %i.he, align 8
   %i.hg = getelementptr inbounds i8, ptr %3, i64 %i.hf
   %i.hh = getelementptr inbounds nuw i8, ptr %i.hg, i64 24
   store i64 2, ptr %i.hh, align 8, !tbaa !63
-  %15 = load ptr, ptr %i.bq, align 8, !tbaa !38
-  %i.hi = getelementptr inbounds nuw i8, ptr %15, i64 15
+  %i.hi = getelementptr inbounds nuw i8, ptr %.pre86, i64 15
   %i.hj = load i8, ptr %i.hi, align 1, !tbaa !41
   %i.hk = zext i8 %i.hj to i32
   %i.hl = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %3, i32 noundef %i.hk)

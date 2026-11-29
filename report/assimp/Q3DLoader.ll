@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit572: ; preds = %bb
   %i.bg = load i8, ptr %i.bf, align 1
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bc, i64 10 ; 3 uses
   store ptr %i.bh, ptr %i.x, align 8
-  %i.bi = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 48 uses
+  %i.bi = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 45 uses
   %i.bj = load ptr, ptr %i.bi, align 8            ; 4 uses
   %i.bk = icmp ugt ptr %i.bh, %i.bj
   br i1 %i.bk, label %bb.s, label %_ZN6Assimp12StreamReaderILb0ELb0EE6IncPtrEl.exit
@@ -453,7 +453,7 @@ bb.az:                                            ; preds = %bb.ax
 bb.ba:                                            ; preds = %.lr.ph1162, %_ZN6Assimp12StreamReaderILb0ELb0EE6IncPtrEl.exit843
   %i.dz = phi ptr [ %i.di, %.lr.ph1162 ], [ %i.agz, %_ZN6Assimp12StreamReaderILb0ELb0EE6IncPtrEl.exit843 ] ; 20 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 1 ; 3 uses
-  %i.eb = load ptr, ptr %i.bi, align 8            ; 5 uses
+  %i.eb = load ptr, ptr %i.bi, align 8            ; 9 uses
   %i.ec = icmp ugt ptr %i.ea, %i.eb
   br i1 %i.ec, label %bb.bb, label %bb.bd
 
@@ -856,8 +856,7 @@ _ZN12aiMatrix4x4tIfEixEj.exit.1:                  ; preds = %_ZN12aiMatrix4x4tIf
   %i.zi = getelementptr inbounds nuw i8, ptr %i.zh, i64 1032
   store float %i.zg, ptr %i.zi, align 4
   %i.zj = getelementptr inbounds nuw i8, ptr %i.dz, i64 25 ; 3 uses
-  %10 = load ptr, ptr %i.bi, align 8
-  %i.zk = icmp ugt ptr %i.zj, %10
+  %i.zk = icmp ugt ptr %i.zj, %i.eb
   br i1 %i.zk, label %bb.hn, label %_ZN12aiMatrix4x4tIfEixEj.exit.2
 
 _ZN12aiMatrix4x4tIfEixEj.exit.2:                  ; preds = %_ZN12aiMatrix4x4tIfEixEj.exit.1
@@ -867,8 +866,7 @@ _ZN12aiMatrix4x4tIfEixEj.exit.2:                  ; preds = %_ZN12aiMatrix4x4tIf
   %i.zn = getelementptr inbounds nuw i8, ptr %i.zm, i64 1036
   store float %i.zl, ptr %i.zn, align 4
   %i.zo = getelementptr inbounds nuw i8, ptr %i.dz, i64 29 ; 3 uses
-  %11 = load ptr, ptr %i.bi, align 8
-  %i.zp = icmp ugt ptr %i.zo, %11
+  %i.zp = icmp ugt ptr %i.zo, %i.eb
   br i1 %i.zp, label %bb.hn, label %_ZN12aiMatrix4x4tIfEixEj.exit.3
 
 _ZN12aiMatrix4x4tIfEixEj.exit.3:                  ; preds = %_ZN12aiMatrix4x4tIfEixEj.exit.2
@@ -878,8 +876,7 @@ _ZN12aiMatrix4x4tIfEixEj.exit.3:                  ; preds = %_ZN12aiMatrix4x4tIf
   %i.zs = getelementptr inbounds nuw i8, ptr %i.zr, i64 1040
   store float %i.zq, ptr %i.zs, align 4
   %i.zt = getelementptr inbounds nuw i8, ptr %i.dz, i64 33 ; 3 uses
-  %12 = load ptr, ptr %i.bi, align 8              ; 2 uses
-  %i.zu = icmp ugt ptr %i.zt, %12
+  %i.zu = icmp ugt ptr %i.zt, %i.eb
   br i1 %i.zu, label %bb.hn, label %_ZN12aiMatrix4x4tIfEixEj.exit.11419
 
 _ZN12aiMatrix4x4tIfEixEj.exit.11419:              ; preds = %_ZN12aiMatrix4x4tIfEixEj.exit.3
@@ -889,7 +886,7 @@ _ZN12aiMatrix4x4tIfEixEj.exit.11419:              ; preds = %_ZN12aiMatrix4x4tIf
   %i.zx = getelementptr inbounds nuw i8, ptr %i.zw, i64 1044
   store float %i.zv, ptr %i.zx, align 4
   %i.zy = getelementptr inbounds nuw i8, ptr %i.dz, i64 37 ; 3 uses
-  %i.zz = icmp ugt ptr %i.zy, %12
+  %i.zz = icmp ugt ptr %i.zy, %i.eb
   br i1 %i.zz, label %bb.hn, label %_ZN12aiMatrix4x4tIfEixEj.exit.1.1
 
 _ZN12aiMatrix4x4tIfEixEj.exit.1.1:                ; preds = %_ZN12aiMatrix4x4tIfEixEj.exit.11419
