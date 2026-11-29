@@ -204,9 +204,9 @@ bb.h:                                             ; preds = %.noexc.i.i.i
   %i.bb = load i64, ptr %i.j, align 8, !tbaa !284 ; 3 uses
   store i64 %i.bb, ptr %i.av, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.ba, ptr noundef nonnull align 1 dereferenceable(21) @.str.167, i64 21, i1 false)
+  %.pre = load ptr, ptr %19, align 8, !tbaa !285
   store i64 %i.bb, ptr %i.aw, align 8, !tbaa !260
-  %24 = load ptr, ptr %19, align 8, !tbaa !285
-  %i.bc = getelementptr inbounds nuw i8, ptr %24, i64 %i.bb
+  %i.bc = getelementptr inbounds nuw i8, ptr %.pre, i64 %i.bb
   store i8 0, ptr %i.bc, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #26
   %i.bd = invoke ptr @_ZNK10cmMakefile13GetDefinitionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.az, ptr noundef nonnull align 8 dereferenceable(32) %19)
@@ -226,9 +226,9 @@ bb.i:                                             ; preds = %.noexc.i.i.i84
   %i.bg = load i64, ptr %i.i, align 8, !tbaa !284 ; 3 uses
   store i64 %i.bg, ptr %i.ax, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.bf, ptr noundef nonnull align 1 dereferenceable(21) @.str.168, i64 21, i1 false)
+  %.pre246 = load ptr, ptr %20, align 8, !tbaa !285
   store i64 %i.bg, ptr %i.ay, align 8, !tbaa !260
-  %25 = load ptr, ptr %20, align 8, !tbaa !285
-  %i.bh = getelementptr inbounds nuw i8, ptr %25, i64 %i.bg
+  %i.bh = getelementptr inbounds nuw i8, ptr %.pre246, i64 %i.bg
   store i8 0, ptr %i.bh, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #26
   %i.bi = invoke ptr @_ZNK10cmMakefile13GetDefinitionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.be, ptr noundef nonnull align 8 dereferenceable(32) %20)
@@ -276,9 +276,9 @@ bb.l:                                             ; preds = %.noexc.i.i.i.1
   %i.bt = load i64, ptr %i.j, align 8, !tbaa !284 ; 3 uses
   store i64 %i.bt, ptr %i.av, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.bs, ptr noundef nonnull align 1 dereferenceable(21) @.str.169, i64 21, i1 false)
+  %.pre247 = load ptr, ptr %19, align 8, !tbaa !285
   store i64 %i.bt, ptr %i.aw, align 8, !tbaa !260
-  %26 = load ptr, ptr %19, align 8, !tbaa !285
-  %i.bu = getelementptr inbounds nuw i8, ptr %26, i64 %i.bt
+  %i.bu = getelementptr inbounds nuw i8, ptr %.pre247, i64 %i.bt
   store i8 0, ptr %i.bu, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #26
   %i.bv = invoke ptr @_ZNK10cmMakefile13GetDefinitionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.br, ptr noundef nonnull align 8 dereferenceable(32) %19)
@@ -298,9 +298,9 @@ bb.m:                                             ; preds = %.noexc.i.i.i84.1
   %i.by = load i64, ptr %i.i, align 8, !tbaa !284 ; 3 uses
   store i64 %i.by, ptr %i.ax, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.bx, ptr noundef nonnull align 1 dereferenceable(21) @.str.170, i64 21, i1 false)
+  %.pre249 = load ptr, ptr %20, align 8, !tbaa !285
   store i64 %i.by, ptr %i.ay, align 8, !tbaa !260
-  %27 = load ptr, ptr %20, align 8, !tbaa !285
-  %i.bz = getelementptr inbounds nuw i8, ptr %27, i64 %i.by
+  %i.bz = getelementptr inbounds nuw i8, ptr %.pre249, i64 %i.by
   store i8 0, ptr %i.bz, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #26
   %i.ca = invoke ptr @_ZNK10cmMakefile13GetDefinitionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.bw, ptr noundef nonnull align 8 dereferenceable(32) %20)
@@ -348,9 +348,9 @@ bb.p:                                             ; preds = %.noexc.i.i.i.2
   %i.cl = load i64, ptr %i.j, align 8, !tbaa !284 ; 3 uses
   store i64 %i.cl, ptr %i.av, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.ck, ptr noundef nonnull align 1 dereferenceable(16) @.str.117, i64 16, i1 false)
+  %.pre250 = load ptr, ptr %19, align 8, !tbaa !285
   store i64 %i.cl, ptr %i.aw, align 8, !tbaa !260
-  %28 = load ptr, ptr %19, align 8, !tbaa !285
-  %i.cm = getelementptr inbounds nuw i8, ptr %28, i64 %i.cl
+  %i.cm = getelementptr inbounds nuw i8, ptr %.pre250, i64 %i.cl
   store i8 0, ptr %i.cm, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #26
   %i.cn = invoke ptr @_ZNK10cmMakefile13GetDefinitionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.cj, ptr noundef nonnull align 8 dereferenceable(32) %19)
@@ -370,9 +370,9 @@ bb.q:                                             ; preds = %.noexc.i.i.i84.2
   %i.cq = load i64, ptr %i.i, align 8, !tbaa !284 ; 3 uses
   store i64 %i.cq, ptr %i.ax, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.cp, ptr noundef nonnull align 1 dereferenceable(16) @.str.118, i64 16, i1 false)
+  %.pre252 = load ptr, ptr %20, align 8, !tbaa !285
   store i64 %i.cq, ptr %i.ay, align 8, !tbaa !260
-  %29 = load ptr, ptr %20, align 8, !tbaa !285
-  %i.cr = getelementptr inbounds nuw i8, ptr %29, i64 %i.cq
+  %i.cr = getelementptr inbounds nuw i8, ptr %.pre252, i64 %i.cq
   store i8 0, ptr %i.cr, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #26
   %i.cs = invoke ptr @_ZNK10cmMakefile13GetDefinitionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.co, ptr noundef nonnull align 8 dereferenceable(32) %20)
@@ -474,9 +474,9 @@ bb.w:                                             ; preds = %.noexc.i.i.i105
   %i.dr = load i64, ptr %i.h, align 8, !tbaa !284 ; 3 uses
   store i64 %i.dr, ptr %i.dl, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.dq, ptr noundef nonnull align 1 dereferenceable(21) @.str.167, i64 21, i1 false)
+  %.pre253 = load ptr, ptr %21, align 8, !tbaa !285
   store i64 %i.dr, ptr %i.dm, align 8, !tbaa !260
-  %30 = load ptr, ptr %21, align 8, !tbaa !285
-  %i.ds = getelementptr inbounds nuw i8, ptr %30, i64 %i.dr
+  %i.ds = getelementptr inbounds nuw i8, ptr %.pre253, i64 %i.dr
   store i8 0, ptr %i.ds, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #26
   %i.dt = invoke ptr @_ZNK10cmMakefile11GetPropertyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.dp, ptr noundef nonnull align 8 dereferenceable(32) %21)
@@ -496,9 +496,9 @@ bb.x:                                             ; preds = %.noexc.i.i.i114
   %i.dw = load i64, ptr %i.g, align 8, !tbaa !284 ; 3 uses
   store i64 %i.dw, ptr %i.dn, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.dv, ptr noundef nonnull align 1 dereferenceable(21) @.str.168, i64 21, i1 false)
+  %.pre255 = load ptr, ptr %22, align 8, !tbaa !285
   store i64 %i.dw, ptr %i.do, align 8, !tbaa !260
-  %31 = load ptr, ptr %22, align 8, !tbaa !285
-  %i.dx = getelementptr inbounds nuw i8, ptr %31, i64 %i.dw
+  %i.dx = getelementptr inbounds nuw i8, ptr %.pre255, i64 %i.dw
   store i8 0, ptr %i.dx, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #26
   %i.dy = invoke ptr @_ZNK10cmMakefile11GetPropertyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.du, ptr noundef nonnull align 8 dereferenceable(32) %22)
@@ -546,9 +546,9 @@ bb.aa:                                            ; preds = %.noexc.i.i.i105.1
   %i.ej = load i64, ptr %i.h, align 8, !tbaa !284 ; 3 uses
   store i64 %i.ej, ptr %i.dl, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.ei, ptr noundef nonnull align 1 dereferenceable(21) @.str.169, i64 21, i1 false)
+  %.pre256 = load ptr, ptr %21, align 8, !tbaa !285
   store i64 %i.ej, ptr %i.dm, align 8, !tbaa !260
-  %32 = load ptr, ptr %21, align 8, !tbaa !285
-  %i.ek = getelementptr inbounds nuw i8, ptr %32, i64 %i.ej
+  %i.ek = getelementptr inbounds nuw i8, ptr %.pre256, i64 %i.ej
   store i8 0, ptr %i.ek, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #26
   %i.el = invoke ptr @_ZNK10cmMakefile11GetPropertyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.eh, ptr noundef nonnull align 8 dereferenceable(32) %21)
@@ -568,9 +568,9 @@ bb.ab:                                            ; preds = %.noexc.i.i.i114.1
   %i.eo = load i64, ptr %i.g, align 8, !tbaa !284 ; 3 uses
   store i64 %i.eo, ptr %i.dn, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(21) %i.en, ptr noundef nonnull align 1 dereferenceable(21) @.str.170, i64 21, i1 false)
+  %.pre258 = load ptr, ptr %22, align 8, !tbaa !285
   store i64 %i.eo, ptr %i.do, align 8, !tbaa !260
-  %33 = load ptr, ptr %22, align 8, !tbaa !285
-  %i.ep = getelementptr inbounds nuw i8, ptr %33, i64 %i.eo
+  %i.ep = getelementptr inbounds nuw i8, ptr %.pre258, i64 %i.eo
   store i8 0, ptr %i.ep, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #26
   %i.eq = invoke ptr @_ZNK10cmMakefile11GetPropertyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.em, ptr noundef nonnull align 8 dereferenceable(32) %22)
@@ -618,9 +618,9 @@ bb.ae:                                            ; preds = %.noexc.i.i.i105.2
   %i.fb = load i64, ptr %i.h, align 8, !tbaa !284 ; 3 uses
   store i64 %i.fb, ptr %i.dl, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.fa, ptr noundef nonnull align 1 dereferenceable(16) @.str.117, i64 16, i1 false)
+  %.pre259 = load ptr, ptr %21, align 8, !tbaa !285
   store i64 %i.fb, ptr %i.dm, align 8, !tbaa !260
-  %34 = load ptr, ptr %21, align 8, !tbaa !285
-  %i.fc = getelementptr inbounds nuw i8, ptr %34, i64 %i.fb
+  %i.fc = getelementptr inbounds nuw i8, ptr %.pre259, i64 %i.fb
   store i8 0, ptr %i.fc, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #26
   %i.fd = invoke ptr @_ZNK10cmMakefile11GetPropertyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.ez, ptr noundef nonnull align 8 dereferenceable(32) %21)
@@ -640,9 +640,9 @@ bb.af:                                            ; preds = %.noexc.i.i.i114.2
   %i.fg = load i64, ptr %i.g, align 8, !tbaa !284 ; 3 uses
   store i64 %i.fg, ptr %i.dn, align 8, !tbaa !261
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.ff, ptr noundef nonnull align 1 dereferenceable(16) @.str.118, i64 16, i1 false)
+  %.pre261 = load ptr, ptr %22, align 8, !tbaa !285
   store i64 %i.fg, ptr %i.do, align 8, !tbaa !260
-  %35 = load ptr, ptr %22, align 8, !tbaa !285
-  %i.fh = getelementptr inbounds nuw i8, ptr %35, i64 %i.fg
+  %i.fh = getelementptr inbounds nuw i8, ptr %.pre261, i64 %i.fg
   store i8 0, ptr %i.fh, align 1, !tbaa !261
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #26
   %i.fi = invoke ptr @_ZNK10cmMakefile11GetPropertyERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(2952) %i.fe, ptr noundef nonnull align 8 dereferenceable(32) %22)

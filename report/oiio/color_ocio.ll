@@ -205,8 +205,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit137: ; preds = %bb
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #38
   br label %bb.bj
 
-_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread.thread: ; preds = %bb.bb, %bb.az, %bb.ax, %bb.aq, %.critedge, %bb.ba, %bb.aw, %bb.ay, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread.thread395, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.bd, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread
-  %.0109394 = phi i1 [ false, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread.thread395 ], [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ true, %bb.bd ], [ true, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread ], [ false, %bb.ay ], [ true, %bb.bb ], [ false, %bb.ba ], [ false, %bb.aw ], [ true, %bb.az ], [ false, %bb.aq ], [ true, %bb.ax ], [ false, %.critedge ]
+_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread.thread: ; preds = %bb.bb, %bb.az, %bb.ax, %bb.aq, %.critedge, %bb.aw, %bb.ba, %bb.ay, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread.thread395, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.bd, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread
+  %.0109394 = phi i1 [ false, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread.thread395 ], [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ true, %bb.bd ], [ true, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit134.thread ], [ false, %bb.ay ], [ true, %bb.bb ], [ false, %bb.aw ], [ false, %bb.aq ], [ true, %bb.az ], [ false, %bb.ba ], [ true, %bb.ax ], [ false, %.critedge ]
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %11) #38
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #38
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %10) #38

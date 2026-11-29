@@ -204,7 +204,7 @@ bb.js:                                            ; preds = %bb.jr, %bb.jq
   br label %bb.k
 
 _RNvMNtNtCscI6d9CVNmLh_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit239._crit_edge: ; preds = %bb.a
-  %.pre378 = load i8, ptr %1, align 1, !alias.scope !2055 ; 2 uses
+  %.pre378 = load i8, ptr %1, align 1, !alias.scope !2055, !noundef !7 ; 2 uses
   %.pre387 = add i8 %.pre378, -65
   %i.axg = icmp ult i8 %.pre387, 26
   %i.axh = select i1 %i.axg, i8 32, i8 0

@@ -202,7 +202,7 @@ bb.yn:                                            ; preds = %bb.yl
   br i1 %i.axs, label %bb.yr, label %bb.yo
 
 bb.yo:                                            ; preds = %.loopexit2382
-  %i.axt = load i8, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 84), align 4, !tbaa !48, !range !49, !noundef !50
+  %i.axt = load i8, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 84), align 4, !tbaa !48, !range !49
   %i.axu = trunc nuw i8 %i.axt to i1
   br i1 %i.axu, label %bb.yp, label %bb.yq
 
@@ -515,7 +515,7 @@ bb.aau:                                           ; preds = %bb.aas
   br i1 %i.baq, label %bb.aay, label %bb.aav
 
 bb.aav:                                           ; preds = %.loopexit2371
-  %i.bar = load i8, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 84), align 4, !tbaa !48, !range !49, !noundef !50
+  %i.bar = load i8, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 84), align 4, !tbaa !48, !range !49
   %i.bas = trunc nuw i8 %i.bar to i1
   br i1 %i.bas, label %bb.aaw, label %bb.aax
 
@@ -918,7 +918,7 @@ bb.aha:                                           ; preds = %bb.agy
   br i1 %i.bjk, label %bb.ahe, label %bb.ahb
 
 bb.ahb:                                           ; preds = %.loopexit2386
-  %i.bjl = load i8, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 84), align 4, !tbaa !48, !range !49, !noundef !50
+  %i.bjl = load i8, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 84), align 4, !tbaa !48, !range !49
   %i.bjm = trunc nuw i8 %i.bjl to i1
   br i1 %i.bjm, label %bb.ahc, label %bb.ahd
 

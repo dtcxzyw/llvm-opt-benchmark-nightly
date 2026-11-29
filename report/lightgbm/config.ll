@@ -205,10 +205,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %_Z
   store i8 0, ptr %i.ve, align 4, !tbaa !36
   %i.vf = load ptr, ptr %i.up, align 8, !tbaa !33
   store i32 1952735847, ptr %i.vf, align 1
-  %33 = load i64, ptr %i.vd, align 8, !tbaa !34   ; 2 uses
-  store i64 %33, ptr %i.ut, align 8, !tbaa !34
-  %34 = load ptr, ptr %i.up, align 8, !tbaa !33
-  %i.vg = getelementptr inbounds nuw i8, ptr %34, i64 %33
+  %.pre674 = load ptr, ptr %i.up, align 8, !tbaa !33
+  %.pre673 = load i64, ptr %i.vd, align 8, !tbaa !34 ; 2 uses
+  store i64 %.pre673, ptr %i.ut, align 8, !tbaa !34
+  %i.vg = getelementptr inbounds nuw i8, ptr %.pre674, i64 %.pre673
   store i8 0, ptr %i.vg, align 1, !tbaa !36
   %.pre.i = load ptr, ptr %30, align 8, !tbaa !33
   store i64 0, ptr %i.vd, align 8, !tbaa !34
@@ -237,11 +237,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   %i.vp = load ptr, ptr %i.vo, align 8, !tbaa !33
   %i.vq = load i32, ptr %i.vl, align 8
   store i32 %i.vq, ptr %i.vp, align 1
+  %.pre676 = load ptr, ptr %i.vo, align 8, !tbaa !33
   %i.vr = load i64, ptr %i.vm, align 8, !tbaa !34 ; 2 uses
   %i.vs = getelementptr inbounds nuw i8, ptr %0, i64 112
   store i64 %i.vr, ptr %i.vs, align 8, !tbaa !34
-  %35 = load ptr, ptr %i.vo, align 8, !tbaa !33
-  %i.vt = getelementptr inbounds nuw i8, ptr %35, i64 %i.vr
+  %i.vt = getelementptr inbounds nuw i8, ptr %.pre676, i64 %i.vr
   store i8 0, ptr %i.vt, align 1, !tbaa !36
   %.pre.i569 = load ptr, ptr %31, align 8, !tbaa !33
   store i64 0, ptr %i.vm, align 8, !tbaa !34
