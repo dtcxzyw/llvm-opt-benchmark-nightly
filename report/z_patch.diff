@@ -1,0 +1,178 @@
+diff --git a/llvm/lib/Analysis/InstructionSimplify.cpp b/llvm/lib/Analysis/InstructionSimplify.cpp
+index 1c7381e638ad1f..b1209ff10ffcc8 100644
+--- a/llvm/lib/Analysis/InstructionSimplify.cpp
++++ b/llvm/lib/Analysis/InstructionSimplify.cpp
+@@ -3320,6 +3320,29 @@ static Value *simplifyICmpWithBinOpOnLHS(CmpPredicate Pred, BinaryOperator *LBO,
+     }
+   }
+ 
++  // (x+C1)/C2 <= x for C1 < C2.
++  // This holds even if the addition overflows. Assume arithmetic modulo
++  // M, then when overflow occurs the numerator is `x+C1-M` or equivalently
++  // `C1-(M-x)`. Because `x < M`, we have that `C1-(M-x) < C1 < C2`. Hence the
++  // result of the division on overflow is always 0, and `0 <= x`.
++  //
++  // If the addition does not overflow, the unrounded result of the division
++  // is the sum of x/C2 (at most x) and C1/C2 (less than one because C1<C2).
++  // Their sum is therefore strictly less than x+1, and rounding down to
++  // an integer gives a value of at most x.
++  //
++  // Additionally, the division might be represented as a shift.
++  const APInt *C1, *C2;
++  if ((match(LBO, m_UDiv(m_Add(m_Specific(RHS), m_APInt(C1)), m_APInt(C2))) &&
++       C1->ult(*C2)) ||
++      (match(LBO, m_LShr(m_Add(m_Specific(RHS), m_APInt(C1)), m_APInt(C2))) &&
++       C1->ult(APInt(C2->getBitWidth(), 1) << *C2))) {
++    if (Pred == ICmpInst::ICMP_UGT)
++      return getFalse(ITy);
++    if (Pred == ICmpInst::ICMP_ULE)
++      return getTrue(ITy);
++  }
++
+   // (x*C1)/C2 <= x for C1 <= C2.
+   // This holds even if the multiplication overflows: Assume that x != 0 and
+   // arithmetic is modulo M. For overflow to occur we must have C1 >= M/x and
+@@ -3329,7 +3352,6 @@ static Value *simplifyICmpWithBinOpOnLHS(CmpPredicate Pred, BinaryOperator *LBO,
+   // as shifts:
+   // (x*C1)>>C2 <= x for C1 < 2**C2.
+   // (x<<C1)/C2 <= x for 2**C1 < C2.
+-  const APInt *C1, *C2;
+   if ((match(LBO, m_UDiv(m_Mul(m_Specific(RHS), m_APInt(C1)), m_APInt(C2))) &&
+        C1->ule(*C2)) ||
+       (match(LBO, m_LShr(m_Mul(m_Specific(RHS), m_APInt(C1)), m_APInt(C2))) &&
+diff --git a/llvm/test/Transforms/InstSimplify/icmp.ll b/llvm/test/Transforms/InstSimplify/icmp.ll
+index 2f2e0d32669d79..b74cb679def449 100644
+--- a/llvm/test/Transforms/InstSimplify/icmp.ll
++++ b/llvm/test/Transforms/InstSimplify/icmp.ll
+@@ -186,6 +186,131 @@ define i1 @shl_div_cmp_greater(i8 %x) {
+   ret i1 %cmp
+ }
+ 
++define i1 @add_div_cmp_smaller(i8 %x) {
++; CHECK-LABEL: @add_div_cmp_smaller(
++; CHECK-NEXT:    ret i1 true
++;
++  %add = add i8 %x, 3
++  %div = udiv i8 %add, 4
++  %cmp = icmp ule i8 %div, %x
++  ret i1 %cmp
++}
++
++; Negative test: 3>=3
++define i1 @add_div_cmp_equal(i8 %x) {
++; CHECK-LABEL: @add_div_cmp_equal(
++; CHECK-NEXT:    [[ADD:%.*]] = add i8 [[X:%.*]], 3
++; CHECK-NEXT:    [[DIV:%.*]] = udiv i8 [[ADD]], 3
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ule i8 [[DIV]], [[X]]
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %add = add i8 %x, 3
++  %div = udiv i8 %add, 3
++  %cmp = icmp ule i8 %div, %x
++  ret i1 %cmp
++}
++
++; Negative test: 3>2
++define i1 @add_div_cmp_greater(i8 %x) {
++; CHECK-LABEL: @add_div_cmp_greater(
++; CHECK-NEXT:    [[ADD:%.*]] = add i8 [[X:%.*]], 3
++; CHECK-NEXT:    [[DIV:%.*]] = udiv i8 [[ADD]], 2
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ule i8 [[DIV]], [[X]]
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %add = add i8 %x, 3
++  %div = udiv i8 %add, 2
++  %cmp = icmp ule i8 %div, %x
++  ret i1 %cmp
++}
++define i1 @add_div_cmp_ugt(i8 %x) {
++; CHECK-LABEL: @add_div_cmp_ugt(
++; CHECK-NEXT:    ret i1 false
++;
++  %add = add i8 %x, 3
++  %div = udiv i8 %add, 4
++  %cmp = icmp ugt i8 %div, %x
++  ret i1 %cmp
++}
++
++; Negative test: Wrong predicate
++define i1 @add_div_cmp_uge(i8 %x) {
++; CHECK-LABEL: @add_div_cmp_uge(
++; CHECK-NEXT:    [[ADD:%.*]] = add i8 [[X:%.*]], 3
++; CHECK-NEXT:    [[DIV:%.*]] = udiv i8 [[ADD]], 4
++; CHECK-NEXT:    [[CMP:%.*]] = icmp uge i8 [[DIV]], [[X]]
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %add = add i8 %x, 3
++  %div = udiv i8 %add, 4
++  %cmp = icmp uge i8 %div, %x
++  ret i1 %cmp
++}
++
++; Negative test: Wrong predicate
++define i1 @add_div_cmp_ult(i8 %x) {
++; CHECK-LABEL: @add_div_cmp_ult(
++; CHECK-NEXT:    [[ADD:%.*]] = add i8 [[X:%.*]], 3
++; CHECK-NEXT:    [[DIV:%.*]] = udiv i8 [[ADD]], 4
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i8 [[DIV]], [[X]]
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %add = add i8 %x, 3
++  %div = udiv i8 %add, 4
++  %cmp = icmp ult i8 %div, %x
++  ret i1 %cmp
++}
++
++; Negative test: Wrong icmp operand
++define i1 @add_div_cmp_wrong_operand(i8 %x, i8 %y) {
++; CHECK-LABEL: @add_div_cmp_wrong_operand(
++; CHECK-NEXT:    [[ADD:%.*]] = add i8 [[X:%.*]], 3
++; CHECK-NEXT:    [[DIV:%.*]] = udiv i8 [[ADD]], 4
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ule i8 [[DIV]], [[Y:%.*]]
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %add = add i8 %x, 3
++  %div = udiv i8 %add, 4
++  %cmp = icmp ule i8 %div, %y
++  ret i1 %cmp
++}
++
++define i1 @add_lshr_cmp_smaller(i8 %x) {
++; CHECK-LABEL: @add_lshr_cmp_smaller(
++; CHECK-NEXT:    ret i1 true
++;
++  %add = add i8 %x, 3
++  %div = lshr i8 %add, 2
++  %cmp = icmp ule i8 %div, %x
++  ret i1 %cmp
++}
++
++define i1 @add_lshr_cmp_equal(i8 %x) {
++; CHECK-LABEL: @add_lshr_cmp_equal(
++; CHECK-NEXT:    [[ADD:%.*]] = add i8 [[X:%.*]], 4
++; CHECK-NEXT:    [[DIV:%.*]] = lshr i8 [[ADD]], 2
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ule i8 [[DIV]], [[X]]
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %add = add i8 %x, 4
++  %div = lshr i8 %add, 2
++  %cmp = icmp ule i8 %div, %x
++  ret i1 %cmp
++}
++
++define i1 @add_lshr_cmp_greater(i8 %x) {
++; CHECK-LABEL: @add_lshr_cmp_greater(
++; CHECK-NEXT:    [[ADD:%.*]] = add i8 [[X:%.*]], 5
++; CHECK-NEXT:    [[DIV:%.*]] = lshr i8 [[ADD]], 2
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ule i8 [[DIV]], [[X]]
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %add = add i8 %x, 5
++  %div = lshr i8 %add, 2
++  %cmp = icmp ule i8 %div, %x
++  ret i1 %cmp
++}
++
+ ; Don't crash matching recurrences/invertible ops.
+ 
+ define void @PR50191(i32 %x) {
