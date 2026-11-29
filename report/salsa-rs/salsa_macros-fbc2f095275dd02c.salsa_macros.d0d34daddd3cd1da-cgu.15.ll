@@ -202,17 +202,18 @@ bb.x:                                             ; preds = %bb.v
 
 bb.y:                                             ; preds = %bb.w
   %i.dh = load i64, ptr %1, align 8
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.dh, i64 2)
-  switch i64 %2, label %bb.z [
+  switch i64 %i.dh, label %bb.z [
+    i64 2, label %bb.aa
+    i64 3, label %bb.ab
+    i64 4, label %bb.ac
     i64 0, label %bb.aa
-    i64 1, label %bb.ab
-    i64 2, label %bb.ac
+    i64 1, label %bb.aa
   ]
 
 bb.z:                                             ; preds = %bb.y
   unreachable
 
-bb.aa:                                            ; preds = %bb.y
+bb.aa:                                            ; preds = %bb.y, %bb.y, %bb.y
   invoke fastcc void @_RNvNtCshVzvyy7iigg_12salsa_macros11salsa_value27collect_checked_field_types(ptr noalias align 8 %i.br, ptr nonnull align 8 %1, ptr align 8 %i.bt)
           to label %bb.af unwind label %bb.ae
 
@@ -614,9 +615,6 @@ declare hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit9visit_litNtNvNtCshVzv
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit9visit_patNtNvNtCshVzvyy7iigg_12salsa_macros11salsa_value20type_uses_type_param13UsesTypeParamEBO_(ptr align 8, ptr align 8) unnamed_addr #1
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #11
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #15

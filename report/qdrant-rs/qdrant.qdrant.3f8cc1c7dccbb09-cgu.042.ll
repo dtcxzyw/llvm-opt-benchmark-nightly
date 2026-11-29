@@ -202,19 +202,20 @@ bb.a:
   %i.b = alloca [16 x i8], align 8                ; 4 uses
   %i.c = alloca [16 x i8], align 8                ; 4 uses
   %i.d = load i64, ptr %0, align 8, !range !542, !noundef !15
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.d, i64 2)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsl8OoimOLbh_6qdrant.exit [
+  switch i64 %i.d, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsl8OoimOLbh_6qdrant.exit [
+    i64 2, label %bb.b
+    i64 3, label %bb.q
+    i64 5, label %bb.w
+    i64 6, label %bb.z
+    i64 7, label %bb.ad
     i64 0, label %bb.b
-    i64 1, label %bb.q
-    i64 3, label %bb.w
-    i64 4, label %bb.z
-    i64 5, label %bb.ad
+    i64 1, label %bb.b
   ]
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.ah, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant.exit.i.i, %bb.ad, %bb.ad, %bb.ad, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant.exit.i, %bb.z, %bb.t, %bb.s, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs6EFb6a2W5dE_10actix_http9responses8response8ResponseNtNtNtBI_4body5boxed7BoxBodyEECsl8OoimOLbh_6qdrant.exit, %bb.a
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB4_5error5ErrorEL_EECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.ah, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant.exit.i.i, %bb.ad, %bb.ad, %bb.ad, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant.exit.i, %bb.z, %bb.t, %bb.s, %bb.a, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsl8OoimOLbh_6qdrant.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs6EFb6a2W5dE_10actix_http9responses8response8ResponseNtNtNtBI_4body5boxed7BoxBodyEECsl8OoimOLbh_6qdrant.exit
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   invoke void @_RNvXs2_NtNtCs6EFb6a2W5dE_10actix_http9responses4headNtB5_17BoxedResponseHeadNtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4drop(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.e)
           to label %bb.d unwind label %bb.c
@@ -615,9 +616,6 @@ declare void @_RNvMs6_NtCsexYYUdYSQU6_5alloc2rcINtB5_2RcNtNtCsgoPClq0H8JF_9actix
 
 ; Function Attrs: noinline nonlazybind uwtable
 declare void @_RNvMs6_NtCsexYYUdYSQU6_5alloc2rcINtB5_2RcNtNtNtCs6EFb6a2W5dE_10actix_http8requests4head11RequestHeadE9drop_slowBJ_(ptr noalias nofree noundef align 8 dereferenceable(8)) unnamed_addr #14
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #19

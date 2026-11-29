@@ -202,11 +202,12 @@ bb.d:                                             ; preds = %bb.b
 define internal void @"_ZN4core3ptr84drop_in_place$LT$std..sync..mpsc..SendError$LT$notify..inotify..EventLoopMsg$GT$$GT$17h393e51e0a04779efE"(ptr noalias noundef align 8 dereferenceable(48) %0) unnamed_addr #2 personality ptr @rust_eh_personality !guid !115 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !13, !alias.scope !116, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.c
+    i64 3, label %bb.f
+    i64 4, label %"_ZN4core3ptr50drop_in_place$LT$notify..inotify..EventLoopMsg$GT$17hf0430558be6e4c4fE.exit"
     i64 0, label %bb.c
-    i64 1, label %bb.f
-    i64 2, label %"_ZN4core3ptr50drop_in_place$LT$notify..inotify..EventLoopMsg$GT$17hf0430558be6e4c4fE.exit"
+    i64 1, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -214,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   tail call void @"_ZN74_$LT$std..sync..mpmc..Sender$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h9949d3c55f0c9c43E"(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.b)
   br label %"_ZN4core3ptr50drop_in_place$LT$notify..inotify..EventLoopMsg$GT$17hf0430558be6e4c4fE.exit"
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   invoke void @"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h5c21584daaa5c4f0E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
           to label %"_ZN4core3ptr47drop_in_place$LT$std..ffi..os_str..OsString$GT$17hf476f683d1c8f0d3E.exit.i.i" unwind label %bb.d
@@ -617,18 +618,19 @@ bb.j:                                             ; preds = %.lr.ph
   %.sroa.6.0.copyload.i.i = load i64, ptr %.sroa.6.0..sroa_idx.i.i, align 8, !noalias !689 ; 3 uses
   %.sroa.9.0.copyload.i.i = load ptr, ptr %.sroa.9.0..sroa_idx.i.i, align 8, !noalias !689 ; 3 uses
   %.sroa.14.0.copyload.i.i = load i8, ptr %.sroa.14.0..sroa_idx.i.i, align 8, !noalias !689 ; 2 uses
-  %1 = call i64 @llvm.usub.sat.i64(i64 %i.hk, i64 2)
-  switch i64 %1, label %default.unreachable [
+  switch i64 %i.hk, label %default.unreachable [
+    i64 2, label %bb.k
+    i64 3, label %bb.l
+    i64 4, label %bb.m
+    i64 5, label %bb.ak
     i64 0, label %bb.k
-    i64 1, label %bb.l
-    i64 2, label %bb.m
-    i64 3, label %bb.ak
+    i64 1, label %bb.k
   ]
 
 default.unreachable:                              ; preds = %bb.mq, %bb.oe, %bb.nm, %bb.bw, %bb.ba, %.lr.ph.i.i
   unreachable
 
-bb.k:                                             ; preds = %.lr.ph.i.i
+bb.k:                                             ; preds = %.lr.ph.i.i, %.lr.ph.i.i, %.lr.ph.i.i
   store ptr %.sroa.9.0.copyload.i.i, ptr %i.dl, align 8, !noalias !689
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.12.16..sroa_idx.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.12.0..sroa_idx.i.i, i64 16, i1 false), !noalias !689
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dk), !noalias !689
@@ -1031,14 +1033,11 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #4
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #4
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #16
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #17
+declare void @llvm.experimental.noalias.scope.decl(metadata) #16
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #16
+declare i32 @llvm.umin.i32(i32, i32) #17
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly captures(none), i64, i1 immarg) #4
@@ -1059,8 +1058,8 @@ attributes #12 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned")
 attributes #13 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #14 = { cold noreturn nounwind memory(inaccessiblemem: write) }
 attributes #15 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #16 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #17 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #16 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #17 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #18 = { nounwind }
 attributes #19 = { cold }
 attributes #20 = { cold noreturn nounwind }

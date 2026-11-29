@@ -202,10 +202,9 @@ bb.jz:                                            ; preds = %bb.ju
 
 bb.ka:                                            ; preds = %bb.jz
   call void @llvm.experimental.noalias.scope.decl(metadata !4312)
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.afl, i64 20)
-  switch i64 %3, label %_RNvMs0_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientError6status.exit.thread.i.i [
-    i64 11, label %bb.kb
-    i64 12, label %bb.kc
+  switch i64 %i.afl, label %_RNvMs0_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientError6status.exit.thread.i.i [
+    i64 31, label %bb.kb
+    i64 32, label %bb.kc
   ]
 
 bb.kb:                                            ; preds = %bb.ka
@@ -608,10 +607,9 @@ bb.gk:                                            ; preds = %_RINvNtCskKLDkoKarT
 
 bb.gl:                                            ; preds = %bb.gk
   call void @llvm.experimental.noalias.scope.decl(metadata !4647)
-  %3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.0189.0.copyload.i, i64 20)
-  switch i64 %3, label %_RNvMs0_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientError6status.exit.thread.i [
-    i64 11, label %bb.gm
-    i64 12, label %bb.gn
+  switch i64 %.sroa.0189.0.copyload.i, label %_RNvMs0_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientError6status.exit.thread.i [
+    i64 31, label %bb.gm
+    i64 32, label %bb.gn
   ]
 
 bb.gm:                                            ; preds = %bb.gl
@@ -1014,10 +1012,9 @@ bb.en:                                            ; preds = %bb.em
   call void @llvm.experimental.noalias.scope.decl(metadata !5198)
   call void @llvm.experimental.noalias.scope.decl(metadata !5199)
   %i.po = load i64, ptr %.sroa.4180.0..sroa_idx.i, align 8, !range !30, !alias.scope !5200, !noalias !5158, !noundef !13
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.po, i64 20)
-  switch i64 %3, label %.noexc71.i [
-    i64 11, label %bb.eo
-    i64 12, label %bb.ep
+  switch i64 %i.po, label %.noexc71.i [
+    i64 31, label %bb.eo
+    i64 32, label %bb.ep
   ]
 
 bb.eo:                                            ; preds = %bb.en
@@ -1420,10 +1417,9 @@ bb.a:
 define internal fastcc noundef i16 @_RNvMs0_NtCsiAynQAjgDuT_10xet_client5errorNtB5_11ClientError6status(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(40) %0) unnamed_addr #2 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !30, !noundef !13
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 20)
-  switch i64 %1, label %bb.e [
-    i64 11, label %bb.b
-    i64 12, label %bb.c
+  switch i64 %i.a, label %bb.e [
+    i64 31, label %bb.b
+    i64 32, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a

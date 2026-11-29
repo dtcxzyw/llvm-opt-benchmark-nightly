@@ -202,11 +202,12 @@ _RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtCs6i54tJFfzR_5alloc4sync3ArcDNtNtNt
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtNtCs5XgW7KoffLW_12opendal_core5types5write11buffer_sink5StateEBJ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !704 {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !range !21, !noundef !8 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
-    i64 0, label %2
-    i64 1, label %bb.i
+  %i.a = load i64, ptr %0, align 8, !range !21, !noundef !8
+  switch i64 %i.a, label %bb.b [
+    i64 3, label %bb.i
+    i64 2, label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCs6i54tJFfzR_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputTINtNtNtNtCs5XgW7KoffLW_12opendal_core5types7context5write14WriteGeneratorIBS_DNtNtNtNtNtB2c_3raw3oio5write3api8WriteDynEL_EEINtNtB4_6result6ResultNtNtB2a_8metadata8MetadataNtNtB2a_5error5ErrorEENtNtB4_6marker4SendEL_EEEB2c_.exit
+    i64 0, label %bb.h
+    i64 1, label %bb.h
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -254,11 +255,7 @@ common.resume:                                    ; preds = %bb.m, %bb.n, %bb.f,
   %common.resume.op = phi { ptr, i32 } [ %i.j, %bb.f ], [ %i.j, %bb.g ], [ %i.x, %bb.n ], [ %i.x, %bb.m ]
   resume { ptr, i32 } %common.resume.op
 
-2:                                                ; preds = %bb.a
-  %3 = icmp eq i64 %i.a, 2
-  br i1 %3, label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCs6i54tJFfzR_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputTINtNtNtNtCs5XgW7KoffLW_12opendal_core5types7context5write14WriteGeneratorIBS_DNtNtNtNtNtB2c_3raw3oio5write3api8WriteDynEL_EEINtNtB4_6result6ResultNtNtB2a_8metadata8MetadataNtNtB2a_5error5ErrorEENtNtB4_6marker4SendEL_EEEB2c_.exit, label %bb.h
-
-bb.h:                                             ; preds = %2
+bb.h:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtNtNtCs5XgW7KoffLW_12opendal_core5types7context5write14WriteGeneratorINtNtCs6i54tJFfzR_5alloc5boxed3BoxDNtNtNtNtNtBK_3raw3oio5write3api8WriteDynEL_EEEBK_(ptr noalias nofree noundef nonnull align 8 dereferenceable(80) %0)
   br label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCs6i54tJFfzR_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputTINtNtNtNtCs5XgW7KoffLW_12opendal_core5types7context5write14WriteGeneratorIBS_DNtNtNtNtNtB2c_3raw3oio5write3api8WriteDynEL_EEINtNtB4_6result6ResultNtNtB2a_8metadata8MetadataNtNtB2a_5error5ErrorEENtNtB4_6marker4SendEL_EEEB2c_.exit
 
@@ -303,7 +300,7 @@ bb.n:                                             ; preds = %bb.m
   tail call void @_RNvCs1njKG4L9aB3_7___rustc14___rust_dealloc(ptr noundef nonnull %.val2, i64 noundef range(i64 1, -9223372036854775808) %i.z, i64 noundef range(i64 1, 536870913) %i.ac) #24
   br label %common.resume
 
-_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCs6i54tJFfzR_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputTINtNtNtNtCs5XgW7KoffLW_12opendal_core5types7context5write14WriteGeneratorIBS_DNtNtNtNtNtB2c_3raw3oio5write3api8WriteDynEL_EEINtNtB4_6result6ResultNtNtB2a_8metadata8MetadataNtNtB2a_5error5ErrorEENtNtB4_6marker4SendEL_EEEB2c_.exit: ; preds = %bb.l, %bb.k, %bb.h, %2, %bb.e, %bb.d
+_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_3pin3PinINtNtCs6i54tJFfzR_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputTINtNtNtNtCs5XgW7KoffLW_12opendal_core5types7context5write14WriteGeneratorIBS_DNtNtNtNtNtB2c_3raw3oio5write3api8WriteDynEL_EEINtNtB4_6result6ResultNtNtB2a_8metadata8MetadataNtNtB2a_5error5ErrorEENtNtB4_6marker4SendEL_EEEB2c_.exit: ; preds = %bb.a, %bb.l, %bb.k, %bb.h, %bb.e, %bb.d
   ret void
 }
 
@@ -706,17 +703,18 @@ bb.a:
 
 .backedge:                                        ; preds = %.backedge.backedge, %bb.a
   %i.y = load i64, ptr %1, align 8, !range !21, !noundef !8 ; 3 uses
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.y, i64 2)
-  switch i64 %3, label %default.unreachable [
+  switch i64 %i.y, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %bb.c
+    i64 4, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %.backedge
   unreachable
 
-bb.b:                                             ; preds = %.backedge
+bb.b:                                             ; preds = %.backedge, %.backedge, %.backedge
   store i64 2, ptr %1, align 8
   %.not40 = icmp eq i64 %i.y, 2
   br i1 %.not40, label %bb.f, label %bb.e
@@ -1081,17 +1079,18 @@ bb.a:
 
 .backedge:                                        ; preds = %.backedge.backedge, %bb.a
   %i.t = load i64, ptr %1, align 8, !range !21, !noundef !8 ; 3 uses
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.t, i64 2)
-  switch i64 %3, label %default.unreachable [
+  switch i64 %i.t, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %bb.c
+    i64 4, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %.backedge
   unreachable
 
-bb.b:                                             ; preds = %.backedge
+bb.b:                                             ; preds = %.backedge, %.backedge, %.backedge
   %i.u = load ptr, ptr %i.k, align 8, !noundef !8 ; 2 uses
   %.not19 = icmp eq ptr %i.u, null                ; 2 uses
   %.sroa.013.0.in.v = select i1 %.not19, i64 104, i64 96
@@ -1493,9 +1492,6 @@ declare noundef zeroext i1 @_RNvMsa_NtCsgxBkk5gSRhY_4core3fmtNtB5_9Formatter3pad
 
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvMsa_NtCsgxBkk5gSRhY_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias nofree noundef align 8 dereferenceable(24), ptr noalias nofree noundef nonnull readonly captures(address, read_provenance), i64 noundef, ptr noundef nonnull, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32)) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #14
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #20

@@ -204,10 +204,11 @@ define internal fastcc void @_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtNtCs5
 bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !390)
   %i.a = load i64, ptr %0, align 8, !range !391, !alias.scope !390, !noundef !7 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.h
+    i64 3, label %bb.w
     i64 0, label %bb.h
-    i64 1, label %bb.w
+    i64 1, label %bb.h
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -251,7 +252,7 @@ bb.g:                                             ; preds = %bb.f
   tail call void @_RNvCs1njKG4L9aB3_7___rustc14___rust_dealloc(ptr noundef nonnull %.val.i, i64 noundef range(i64 1, -9223372036854775808) %i.l, i64 noundef range(i64 1, 536870913) %i.o) #29, !noalias !390
   br label %.body
 
-bb.h:                                             ; preds = %bb.a
+bb.h:                                             ; preds = %bb.a, %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !392)
   %i.p = icmp eq i64 %i.a, 2
   br i1 %i.p, label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtNtCs5XgW7KoffLW_12opendal_core5types5write11buffer_sink5StateEBJ_.exit, label %bb.i
@@ -653,9 +654,6 @@ declare void @_RNvMsn_NtCs6i54tJFfzR_5alloc4syncINtB5_3ArceE9drop_slowCs4CtJ3uPH
 
 ; Function Attrs: nounwind nonlazybind allockind("free") uwtable
 declare void @_RNvCs1njKG4L9aB3_7___rustc14___rust_dealloc(ptr allocptr noundef nonnull captures(address), i64 noundef, i64 noundef range(i64 1, -9223372036854775807)) unnamed_addr #22
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #14
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #23

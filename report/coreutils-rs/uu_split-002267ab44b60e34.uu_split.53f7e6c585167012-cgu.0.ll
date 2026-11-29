@@ -205,20 +205,22 @@ bb.a:
   %i.z = alloca [16 x i8], align 8                ; 5 uses
   %i.aa = alloca [8 x i8], align 8                ; 4 uses
   %i.ab = load i64, ptr %0, align 8, !range !29, !noundef !8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.ab, i64 3)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.ab, label %default.unreachable [
+    i64 3, label %bb.b
+    i64 4, label %bb.c
+    i64 5, label %bb.d
+    i64 6, label %bb.s
+    i64 7, label %bb.u
+    i64 8, label %bb.w
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.s
-    i64 4, label %bb.u
-    i64 5, label %bb.w
+    i64 1, label %bb.b
+    i64 2, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa)
   store ptr %0, ptr %i.aa, align 8, !captures !21
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
@@ -620,9 +622,6 @@ declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_add
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #17
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #24

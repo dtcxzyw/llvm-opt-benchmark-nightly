@@ -205,9 +205,8 @@ bb.a:
   %i.a = load ptr, ptr %1, align 8, !nonnull !245, !align !246, !noundef !245
   %.val = load ptr, ptr %i.a, align 8             ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13741)
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0.copyload, i64 8)
-  %i.b = and i64 %3, 6
-  %switch.i = icmp eq i64 %i.b, 2
+  %i.b = and i64 %.sroa.0.0.copyload, 14
+  %switch.i = icmp eq i64 %i.b, 10
   br i1 %switch.i, label %bb.b, label %_RNCNvMNtNtCs8K4cjrcxBsw_6hir_ty5infer8fallbackNtB6_16InferenceContext21create_coercion_graphs_0B8_.exit
 
 bb.b:                                             ; preds = %bb.a

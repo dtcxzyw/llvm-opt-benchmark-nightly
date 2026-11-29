@@ -202,7 +202,7 @@ bb.a:
   %i.g = alloca [184 x i8], align 8               ; 6 uses
   call void @"_ZN88_$LT$std..process..ChildStdout$u20$as$u20$std..sys..pal..unix..kernel_copy..CopyRead$GT$10properties17h3c68cbef53843105E"(ptr nonnull sret([184 x i8]) align 8 %i.g, ptr align 4 %0)
   call void @"_ZN77_$LT$std..fs..File$u20$as$u20$std..sys..pal..unix..kernel_copy..CopyWrite$GT$10properties17h7d9741a1a031f249E"(ptr nonnull sret([184 x i8]) align 8 %i.f, ptr align 4 %1)
-  %.sroa.025.0.copyload = load i64, ptr %i.g, align 8 ; 2 uses
+  %.sroa.025.0.copyload = load i64, ptr %i.g, align 8 ; 3 uses
   %.sroa.329.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 56
   %.sroa.329.0.copyload = load i32, ptr %.sroa.329.0..sroa_idx, align 8 ; 4 uses
   %.sroa.534.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 80
@@ -223,8 +223,8 @@ bb.a:
   %or.cond58 = select i1 %i.n, i1 %i.q, i1 false
   br i1 %or.cond58, label %bb.b, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread111
 
-_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread111: ; preds = %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78, %bb.z, %bb.ae, %.thread, %bb.w, %bb.a
-  %.sroa.06.0 = phi i64 [ %.sroa.06.4106110, %bb.ae ], [ %.sroa.06.4105, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78 ], [ %.sroa.06.3, %bb.w ], [ %.sroa.06.3, %.thread ], [ 0, %bb.a ], [ %.sroa.06.4105, %bb.z ], [ %.sroa.06.4105, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78 ]
+_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread111: ; preds = %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78, %bb.z, %.thread, %bb.ae, %bb.w, %bb.a
+  %.sroa.06.0 = phi i64 [ %.sroa.06.4, %bb.ae ], [ %.sroa.06.4, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78 ], [ %.sroa.06.3, %bb.w ], [ %.sroa.06.3, %.thread ], [ 0, %bb.a ], [ %.sroa.06.4, %bb.z ], [ %.sroa.06.4, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78 ]
   %i.r = call { i64, ptr } @_ZN3std2io4copy12generic_copy17h3aa9b1ef037f3206E(ptr align 4 %0, ptr align 4 %1) ; 2 uses
   %i.s = extractvalue { i64, ptr } %i.r, 0        ; 2 uses
   %i.t = extractvalue { i64, ptr } %i.r, 1        ; 2 uses
@@ -272,12 +272,12 @@ bb.d:                                             ; preds = %bb.c
 
 _ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread: ; preds = %bb.d, %bb.c, %bb.k
   %.sroa.06.1 = phi i64 [ %i.aw, %bb.k ], [ %i.ad, %bb.d ], [ %i.ad, %bb.c ] ; 10 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %.sroa.025.0.copyload, i64 1) ; 2 uses
-  switch i64 %2, label %bb.f [
-    i64 0, label %bb.l
-    i64 1, label %.thread
-    i64 2, label %bb.x
+  switch i64 %.sroa.025.0.copyload, label %bb.f [
+    i64 1, label %bb.l
+    i64 2, label %.thread
     i64 3, label %bb.x
+    i64 4, label %bb.x
+    i64 0, label %bb.l
   ]
 
 bb.e:                                             ; preds = %bb.d
@@ -287,7 +287,7 @@ bb.e:                                             ; preds = %bb.d
   invoke void @_ZN3std3sys3pal4unix11kernel_copy8CopyRead5taken17hd61f021fc058f522E(ptr align 4 %0, i64 %i.al)
           to label %bb.h unwind label %bb.g
 
-bb.f:                                             ; preds = %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread, %bb.ab, %.thread, %bb.p, %bb.h
+bb.f:                                             ; preds = %.thread, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread, %bb.ab, %bb.p, %bb.h
   unreachable
 
 bb.g:                                             ; preds = %bb.e
@@ -322,7 +322,7 @@ bb.k:                                             ; preds = %bb.h
   %i.aw = add i64 %i.av, %i.ad
   br label %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread
 
-bb.l:                                             ; preds = %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread
+bb.l:                                             ; preds = %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread
   %i.ax = and i32 %.sroa.329.0.copyload, 61440    ; 3 uses
   %i.ay = icmp eq i32 %i.ax, 32768
   %i.az = icmp ne i64 %.sroa.534.0.copyload, 0
@@ -399,37 +399,37 @@ bb.u:                                             ; preds = %bb.ah, %bb.aa, %bb.
 
 bb.v:                                             ; preds = %bb.l
   %i.br = icmp eq i32 %i.ax, 4096
-  br i1 %i.br, label %.thread103, label %.thread
+  br i1 %i.br, label %bb.x, label %.thread
 
 .thread:                                          ; preds = %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit, %bb.n, %bb.s, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread, %bb.v
   %.sroa.06.3 = phi i64 [ %.sroa.06.1, %bb.v ], [ %.sroa.06.1, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread ], [ %i.bp, %bb.s ], [ %.sroa.06.1, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit ], [ %.sroa.06.1, %bb.n ], [ %.sroa.06.1, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit ] ; 5 uses
-  %3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.041.0.copyload, i64 1)
-  switch i64 %3, label %bb.f [
-    i64 0, label %bb.w
-    i64 1, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread111
-    i64 2, label %bb.x
+  switch i64 %.sroa.041.0.copyload, label %bb.f [
+    i64 1, label %bb.w
+    i64 2, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread111
     i64 3, label %bb.x
+    i64 4, label %bb.x
+    i64 0, label %bb.w
   ]
 
-bb.w:                                             ; preds = %.thread
+bb.w:                                             ; preds = %.thread, %.thread
   %i.bs = and i32 %.sroa.345.0.copyload, 61440
   %i.bt = icmp eq i32 %i.bs, 4096
   br i1 %i.bt, label %bb.x, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread111
 
-bb.x:                                             ; preds = %bb.w, %.thread, %.thread, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread
-  %.sroa.06.4 = phi i64 [ %.sroa.06.1, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread ], [ %.sroa.06.3, %bb.w ], [ %.sroa.06.3, %.thread ], [ %.sroa.06.3, %.thread ], [ %.sroa.06.1, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread ] ; 4 uses
-  switch i64 %2, label %bb.y [
-    i64 0, label %.thread103
-    i64 1, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread
+bb.x:                                             ; preds = %.thread, %.thread, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread, %bb.w, %bb.v
+  %.sroa.06.4 = phi i64 [ %.sroa.06.1, %bb.v ], [ %.sroa.06.3, %bb.w ], [ %.sroa.06.3, %.thread ], [ %.sroa.06.3, %.thread ], [ %.sroa.06.1, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread ], [ %.sroa.06.1, %_ZN3std3sys3pal4unix11kernel_copy6FdMeta25copy_file_range_candidate17h481cfe5abe60bc42E.exit.thread ] ; 5 uses
+  switch i64 %.sroa.025.0.copyload, label %bb.y [
+    i64 1, label %.thread103
     i64 2, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread
-    i64 3, label %bb.z
+    i64 3, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread
+    i64 4, label %bb.z
+    i64 0, label %.thread103
   ]
 
 bb.y:                                             ; preds = %bb.x
   unreachable
 
-.thread103:                                       ; preds = %bb.v, %bb.x
-  %.sroa.06.4107 = phi i64 [ %.sroa.06.4, %bb.x ], [ %.sroa.06.1, %bb.v ] ; 3 uses
+.thread103:                                       ; preds = %bb.x, %bb.x
   %i.bu = trunc i32 %.sroa.329.0.copyload to i16
   %trunc.i77 = and i16 %i.bu, -4096
   switch i16 %trunc.i77, label %bb.z [
@@ -438,7 +438,6 @@ bb.y:                                             ; preds = %bb.x
   ]
 
 bb.z:                                             ; preds = %.thread103, %bb.x
-  %.sroa.06.4105 = phi i64 [ %.sroa.06.4107, %.thread103 ], [ %.sroa.06.4, %bb.x ] ; 4 uses
   %i.bv = icmp ult i64 %.sroa.041.0.copyload, 2
   br i1 %i.bv, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78, label %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread111
 
@@ -451,7 +450,6 @@ _ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78: 
   ]
 
 _ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78.thread: ; preds = %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78, %.thread103, %.thread103, %bb.x, %bb.x
-  %.sroa.06.4106110 = phi i64 [ %.sroa.06.4105, %_ZN3std3sys3pal4unix11kernel_copy16safe_kernel_copy17had130e78b01e71ceE.exit78 ], [ %.sroa.06.4107, %.thread103 ], [ %.sroa.06.4, %bb.x ], [ %.sroa.06.4107, %.thread103 ], [ %.sroa.06.4, %bb.x ] ; 2 uses
   call void @_ZN3std3sys3pal4unix11kernel_copy15sendfile_splice17h4a235cc7910725b3E(ptr nonnull sret([24 x i8]) align 8 %i.c, i1 zeroext true, i32 %i.k, i32 %i.m, i64 %i.ae)
   %i.bx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.by = load i64, ptr %i.bx, align 8
@@ -476,7 +474,7 @@ bb.ab:                                            ; preds = %_ZN3std3sys3pal4uni
 bb.ac:                                            ; preds = %bb.ab
   %i.cd = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.ce = load i64, ptr %i.cd, align 8
-  %i.cf = add i64 %i.ce, %.sroa.06.4106110
+  %i.cf = add i64 %i.ce, %.sroa.06.4
   br label %bb.ai
 
 bb.ad:                                            ; preds = %bb.ab

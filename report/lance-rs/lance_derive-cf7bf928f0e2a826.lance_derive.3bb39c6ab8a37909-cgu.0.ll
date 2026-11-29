@@ -202,17 +202,18 @@ bb.ae:                                            ; preds = %bb.ad
   %i.ge = load ptr, ptr %i.gd, align 8, !noalias !86
   store ptr %i.ge, ptr %i.bz, align 8, !noalias !86
   %i.gf = load i64, ptr %i.cj, align 8, !noalias !86 ; 2 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.gf, i64 2)
-  switch i64 %2, label %bb.af [
+  switch i64 %i.gf, label %bb.af [
+    i64 2, label %bb.ag
+    i64 3, label %bb.cl
+    i64 4, label %bb.cn
     i64 0, label %bb.ag
-    i64 1, label %bb.cl
-    i64 2, label %bb.cn
+    i64 1, label %bb.ag
   ]
 
 bb.af:                                            ; preds = %bb.ae
   unreachable
 
-bb.ag:                                            ; preds = %bb.ae
+bb.ag:                                            ; preds = %bb.ae, %bb.ae, %bb.ae
   call void @llvm.lifetime.start.p0(ptr nonnull %i.as), !noalias !86
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.441.i.i.i.i.i.i.i.i.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.at), !noalias !86
@@ -613,9 +614,6 @@ declare void @_RNvXNtNtCsb2PI9uRnNxu_3syn6derive7parsingNtB4_11DeriveInputNtNtB6
 
 ; Function Attrs: nonlazybind uwtable
 declare void @_RNvXs1_Cs7xemmV0rX3c_11proc_macro2NtB5_11TokenStreamINtNtCscI6d9CVNmLh_4core7convert4FromNtCs50gxqRnCXtk_10proc_macro11TokenStreamE4from(ptr sret([32 x i8]) align 8, i32) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #6
