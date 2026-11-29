@@ -205,7 +205,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 720
   %i.e = call noundef nonnull align 8 dereferenceable(8) ptr @_ZN10chashtableIP3ast12obj_ptr_hashIS0_E11ast_eq_procE19insert_if_not_thereERKS1_(ptr noundef nonnull align 8 dereferenceable(64) %i.d, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !86   ; 5 uses
-  %i.g = load ptr, ptr %i.a, align 8, !tbaa !86   ; 29 uses
+  %i.g = load ptr, ptr %i.a, align 8, !tbaa !86   ; 34 uses
   %.not = icmp eq ptr %i.f, %i.g
   br i1 %.not, label %bb.p, label %bb.b
 
@@ -465,7 +465,7 @@ _ZN6id_gen2mkEv.exit:                             ; preds = %_ZN6vectorIjLb0EjE4
   store i32 %i.dc, ptr %i.g, align 4, !tbaa !131
   %i.dd = load i32, ptr %i.bx, align 4
   %trunc = trunc i32 %i.dd to i16
-  switch i16 %trunc, label %_ZN9decl_info7init_ehER11ast_manager.exit [
+  switch i16 %trunc, label %bb.bj [
     i16 3, label %bb.s
     i16 4, label %bb.v
     i16 0, label %bb.ac
@@ -477,11 +477,11 @@ bb.s:                                             ; preds = %_ZN6id_gen2mkEv.exi
   %i.de = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.df = load ptr, ptr %i.de, align 8, !tbaa !164
   %.not56 = icmp eq ptr %i.df, null
-  br i1 %.not56, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %bb.t
+  br i1 %.not56, label %bb.bj, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
   %i.dg = call noalias noundef ptr @_ZN6memory8allocateEm(i64 noundef 40) ; 5 uses
-  %i.dh = load ptr, ptr %i.a, align 8, !tbaa !86
+  %i.dh = load ptr, ptr %i.a, align 8, !tbaa !86  ; 4 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.dh, i64 24 ; 2 uses
   %i.dj = load ptr, ptr %i.di, align 8, !tbaa !164 ; 4 uses
   %i.dk = load i64, ptr %i.dj, align 8
@@ -500,7 +500,7 @@ bb.t:                                             ; preds = %bb.s
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.dr, ptr noundef nonnull align 8 dereferenceable(16) %i.ds, i64 16, i1 false), !tbaa.struct !364
   store ptr %i.dg, ptr %i.di, align 8, !tbaa !164
   %i.dt = icmp eq ptr %i.dn, null
-  br i1 %i.dt, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %_ZN6vectorI9parameterLb1EjE3endEv.exit.i
+  br i1 %i.dt, label %bb.bj, label %_ZN6vectorI9parameterLb1EjE3endEv.exit.i
 
 _ZN6vectorI9parameterLb1EjE3endEv.exit.i:         ; preds = %bb.t
   %i.du = getelementptr inbounds i8, ptr %i.dn, i64 -4
@@ -509,7 +509,7 @@ _ZN6vectorI9parameterLb1EjE3endEv.exit.i:         ; preds = %bb.t
   %i.dx = mul nuw nsw i64 %i.dw, 40
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dn, i64 %i.dx
   %.not9.i = icmp eq i32 %i.dv, 0
-  br i1 %.not9.i, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %.lr.ph.i
+  br i1 %.not9.i, label %bb.bj, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %_ZN6vectorI9parameterLb1EjE3endEv.exit.i, %_ZN9parameter7init_ehER11ast_manager.exit.i
   %.010.i = phi ptr [ %i.eg, %_ZN9parameter7init_ehER11ast_manager.exit.i ], [ %i.dn, %_ZN6vectorI9parameterLb1EjE3endEv.exit.i ] ; 3 uses
@@ -533,7 +533,7 @@ bb.u:                                             ; preds = %_ZNK9parameter7get_
 _ZN9parameter7init_ehER11ast_manager.exit.i:      ; preds = %bb.u, %_ZNK9parameter7get_astEv.exit.i.i, %.lr.ph.i
   %i.eg = getelementptr inbounds nuw i8, ptr %.010.i, i64 40 ; 2 uses
   %.not.i = icmp eq ptr %i.eg, %i.dy
-  br i1 %.not.i, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %.lr.ph.i
+  br i1 %.not.i, label %bb.bj, label %.lr.ph.i
 
 bb.v:                                             ; preds = %_ZN6id_gen2mkEv.exit
   %i.eh = getelementptr inbounds nuw i8, ptr %i.g, i64 24
@@ -599,7 +599,7 @@ _ZN9parameter7init_ehER11ast_manager.exit.i73:    ; preds = %bb.x, %_ZNK9paramet
   br i1 %.not.i74, label %_ZN9decl_info7init_ehER11ast_manager.exit77, label %.lr.ph.i71
 
 _ZN9decl_info7init_ehER11ast_manager.exit77:      ; preds = %_ZN9parameter7init_ehER11ast_manager.exit.i73, %_ZN6vectorI9parameterLb1EjE3endEv.exit.i69, %bb.w, %bb.v
-  %i.fl = phi ptr [ %i.g, %bb.v ], [ %i.ek, %_ZN6vectorI9parameterLb1EjE3endEv.exit.i69 ], [ %i.ek, %bb.w ], [ %i.ek, %_ZN9parameter7init_ehER11ast_manager.exit.i73 ] ; 4 uses
+  %i.fl = phi ptr [ %i.g, %bb.v ], [ %i.ek, %_ZN6vectorI9parameterLb1EjE3endEv.exit.i69 ], [ %i.ek, %bb.w ], [ %i.ek, %_ZN9parameter7init_ehER11ast_manager.exit.i73 ] ; 6 uses
   %i.fm = getelementptr inbounds nuw i8, ptr %i.fl, i64 32
   %i.fn = load i32, ptr %i.fm, align 8, !tbaa !167 ; 2 uses
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fl, i64 48 ; 3 uses
@@ -671,14 +671,14 @@ _ZN11ast_manager13inc_array_refI4sortEEvjPKPT_.exit: ; preds = %.lr.ph.i.i.prol.
   %i.gl = getelementptr inbounds nuw i8, ptr %i.fl, i64 40
   %i.gm = load ptr, ptr %i.gl, align 8, !tbaa !168 ; 2 uses
   %.not.i79 = icmp eq ptr %i.gm, null
-  br i1 %.not.i79, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %bb.ab
+  br i1 %.not.i79, label %bb.bj, label %bb.ab
 
 bb.ab:                                            ; preds = %_ZN11ast_manager13inc_array_refI4sortEEvjPKPT_.exit
   %i.gn = getelementptr inbounds nuw i8, ptr %i.gm, i64 8 ; 2 uses
   %i.go = load i32, ptr %i.gn, align 4, !tbaa !88
   %i.gp = add i32 %i.go, 1
   store i32 %i.gp, ptr %i.gn, align 4, !tbaa !88
-  br label %_ZN9decl_info7init_ehER11ast_manager.exit
+  br label %bb.bj
 
 bb.ac:                                            ; preds = %_ZN6id_gen2mkEv.exit
   %i.gq = getelementptr inbounds nuw i8, ptr %i.g, i64 16
@@ -697,7 +697,7 @@ _ZN11ast_manager7inc_refEP3ast.exit81:            ; preds = %bb.ac, %bb.ad
   %i.gv = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.gw = load i32, ptr %i.gv, align 8, !tbaa !174 ; 2 uses
   %.not54 = icmp eq i32 %i.gw, 0
-  br i1 %.not54, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %bb.ae
+  br i1 %.not54, label %bb.bj, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZN11ast_manager7inc_refEP3ast.exit81
   %i.gx = getelementptr inbounds nuw i8, ptr %i.g, i64 28
@@ -739,7 +739,8 @@ bb.ah:                                            ; preds = %bb.at
   %spec.store.select = call i32 @llvm.umin.i32(i32 %i.ho, i32 65535)
   %i.hp = trunc nuw i32 %spec.store.select to i16
   store i16 %i.hp, ptr %i.gx, align 4
-  br label %_ZN9decl_info7init_ehER11ast_manager.exit
+  %.pre144 = load ptr, ptr %i.a, align 8, !tbaa !86
+  br label %bb.bj
 
 bb.ai:                                            ; preds = %_ZNK11ast_manager8is_labelEPK4expr.exit.thread, %bb.at
   %indvars.iv = phi i64 [ 0, %_ZNK11ast_manager8is_labelEPK4expr.exit.thread ], [ %indvars.iv.next, %bb.at ] ; 2 uses
@@ -838,14 +839,14 @@ _ZNK4expr8get_sortEv.exit:                        ; preds = %_ZN6id_gen2mkEv.exi
   %i.iu = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %.0.i85 = load ptr, ptr %i.iu, align 8, !tbaa !192 ; 2 uses
   %.not.i86 = icmp eq ptr %.0.i85, null
-  br i1 %.not.i86, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %bb.au
+  br i1 %.not.i86, label %bb.bj, label %bb.au
 
 bb.au:                                            ; preds = %_ZNK4expr8get_sortEv.exit
   %i.iv = getelementptr inbounds nuw i8, ptr %.0.i85, i64 8 ; 2 uses
   %i.iw = load i32, ptr %i.iv, align 4, !tbaa !88
   %i.ix = add i32 %i.iw, 1
   store i32 %i.ix, ptr %i.iv, align 4, !tbaa !88
-  br label %_ZN9decl_info7init_ehER11ast_manager.exit
+  br label %bb.bj
 
 bb.av:                                            ; preds = %_ZN6id_gen2mkEv.exit
   %i.iy = getelementptr inbounds nuw i8, ptr %i.g, i64 20
@@ -975,7 +976,7 @@ bb.bc:                                            ; preds = %_ZNK4expr8get_sortE
 
 _ZN11ast_manager7inc_refEP3ast.exit100:           ; preds = %_ZNK4expr8get_sortEv.exit98.thread, %_ZNK4expr8get_sortEv.exit98, %bb.bc
   %i.kq = phi i32 [ %.pre141, %_ZNK4expr8get_sortEv.exit98.thread ], [ %i.km, %_ZNK4expr8get_sortEv.exit98 ], [ %i.km, %bb.bc ]
-  %i.kr = phi ptr [ %.pre139, %_ZNK4expr8get_sortEv.exit98.thread ], [ %i.g, %_ZNK4expr8get_sortEv.exit98 ], [ %i.g, %bb.bc ] ; 3 uses
+  %i.kr = phi ptr [ %.pre139, %_ZNK4expr8get_sortEv.exit98.thread ], [ %i.g, %_ZNK4expr8get_sortEv.exit98 ], [ %i.g, %bb.bc ] ; 6 uses
   %i.ks = getelementptr inbounds nuw i8, ptr %i.kr, i64 72
   %i.kt = load i32, ptr %i.ks, align 8, !tbaa !187 ; 2 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %i.kr, i64 80
@@ -1053,7 +1054,7 @@ _ZN11ast_manager13inc_array_refI4exprEEvjPKPT_.exit: ; preds = %.lr.ph.i.i102.pr
   %.idx.i.i106 = shl nuw nsw i64 %i.lw, 3         ; 2 uses
   %i.lx = getelementptr inbounds nuw i8, ptr %i.kx, i64 %.idx.i.i106
   %i.ly = icmp eq i32 %i.lv, 0
-  br i1 %i.ly, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %.lr.ph.i.i107.preheader
+  br i1 %i.ly, label %bb.bj, label %.lr.ph.i.i107.preheader
 
 .lr.ph.i.i107.preheader:                          ; preds = %_ZN11ast_manager13inc_array_refI4exprEEvjPKPT_.exit
   %i.lz = add nsw i64 %.idx.i.i106, -8            ; 2 uses
@@ -1080,7 +1081,7 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i110.prol:  ; preds = %bb.bg, %.lr.ph.i.i1
 .lr.ph.i.i107.prol.loopexit:                      ; preds = %_ZN11ast_manager7inc_refEP3ast.exit.i.i110.prol, %.lr.ph.i.i107.preheader
   %.sroa.04.09.i.i108.unr = phi ptr [ %i.kx, %.lr.ph.i.i107.preheader ], [ %i.mf, %_ZN11ast_manager7inc_refEP3ast.exit.i.i110.prol ]
   %i.mg = icmp eq i64 %i.lz, 0
-  br i1 %i.mg, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %.lr.ph.i.i107
+  br i1 %i.mg, label %bb.bj, label %.lr.ph.i.i107
 
 .lr.ph.i.i107:                                    ; preds = %.lr.ph.i.i107.prol.loopexit, %_ZN11ast_manager7inc_refEP3ast.exit.i.i110.1
   %.sroa.04.09.i.i108 = phi ptr [ %i.mq, %_ZN11ast_manager7inc_refEP3ast.exit.i.i110.1 ], [ %.sroa.04.09.i.i108.unr, %.lr.ph.i.i107.prol.loopexit ] ; 3 uses
@@ -1111,14 +1112,10 @@ bb.bi:                                            ; preds = %_ZN11ast_manager7in
 _ZN11ast_manager7inc_refEP3ast.exit.i.i110.1:     ; preds = %bb.bi, %_ZN11ast_manager7inc_refEP3ast.exit.i.i110
   %i.mq = getelementptr inbounds nuw i8, ptr %.sroa.04.09.i.i108, i64 16 ; 2 uses
   %i.mr = icmp eq ptr %i.mq, %i.lx
-  br i1 %i.mr, label %_ZN9decl_info7init_ehER11ast_manager.exit, label %.lr.ph.i.i107
+  br i1 %i.mr, label %bb.bj, label %.lr.ph.i.i107
 
-_ZN9decl_info7init_ehER11ast_manager.exit:        ; preds = %.lr.ph.i.i107.prol.loopexit, %_ZN11ast_manager7inc_refEP3ast.exit.i.i110.1, %_ZN9parameter7init_ehER11ast_manager.exit.i, %_ZN11ast_manager13inc_array_refI4exprEEvjPKPT_.exit, %bb.au, %_ZNK4expr8get_sortEv.exit, %bb.ab, %_ZN11ast_manager13inc_array_refI4sortEEvjPKPT_.exit, %_ZN6vectorI9parameterLb1EjE3endEv.exit.i, %bb.t, %_ZN11ast_manager7inc_refEP3ast.exit81, %bb.ah, %_ZN6id_gen2mkEv.exit, %bb.s
-  %5 = load ptr, ptr %i.a, align 8, !tbaa !86
-  br label %bb.bj
-
-bb.bj:                                            ; preds = %_ZN9decl_info7init_ehER11ast_manager.exit, %_Z13get_node_sizePK3ast.exit
-  %.050 = phi ptr [ %i.f, %_Z13get_node_sizePK3ast.exit ], [ %5, %_ZN9decl_info7init_ehER11ast_manager.exit ]
+bb.bj:                                            ; preds = %.lr.ph.i.i107.prol.loopexit, %_ZN11ast_manager7inc_refEP3ast.exit.i.i110.1, %_ZN9parameter7init_ehER11ast_manager.exit.i, %bb.s, %_ZN6id_gen2mkEv.exit, %bb.ah, %_ZN11ast_manager7inc_refEP3ast.exit81, %bb.t, %_ZN6vectorI9parameterLb1EjE3endEv.exit.i, %_ZN11ast_manager13inc_array_refI4sortEEvjPKPT_.exit, %bb.ab, %_ZNK4expr8get_sortEv.exit, %bb.au, %_ZN11ast_manager13inc_array_refI4exprEEvjPKPT_.exit, %_Z13get_node_sizePK3ast.exit
+  %.050 = phi ptr [ %i.f, %_Z13get_node_sizePK3ast.exit ], [ %i.dh, %_ZN9parameter7init_ehER11ast_manager.exit.i ], [ %i.g, %_ZN6id_gen2mkEv.exit ], [ %i.kr, %_ZN11ast_manager13inc_array_refI4exprEEvjPKPT_.exit ], [ %i.g, %bb.au ], [ %i.g, %_ZNK4expr8get_sortEv.exit ], [ %i.g, %bb.s ], [ %i.fl, %bb.ab ], [ %i.fl, %_ZN11ast_manager13inc_array_refI4sortEEvjPKPT_.exit ], [ %i.dh, %_ZN6vectorI9parameterLb1EjE3endEv.exit.i ], [ %i.dh, %bb.t ], [ %i.g, %_ZN11ast_manager7inc_refEP3ast.exit81 ], [ %.pre144, %bb.ah ], [ %i.kr, %_ZN11ast_manager7inc_refEP3ast.exit.i.i110.1 ], [ %i.kr, %.lr.ph.i.i107.prol.loopexit ]
   ret ptr %.050
 
 bb.bk:                                            ; preds = %bb.h

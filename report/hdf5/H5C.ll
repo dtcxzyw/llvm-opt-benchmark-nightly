@@ -203,15 +203,15 @@ bb.o:                                             ; preds = %bb.n
   br i1 %i.ap, label %bb.r, label %.loopexit
 
 bb.p:                                             ; preds = %bb.h
-  %i.aq = load i64, ptr @H5E_CACHE_g, align 8, !tbaa !15
-  %i.ar = load i64, ptr @H5E_CANTFLUSH_g, align 8, !tbaa !15
-  %i.as = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.H5C_flush_cache, i32 noundef 690, i64 noundef %i.aq, i64 noundef %i.ar, ptr noundef nonnull @.str.13) #7 ; 0 uses
+  %i.aq = load i64, ptr @H5E_CANTFLUSH_g, align 8, !tbaa !15
+  %i.ar = load i64, ptr @H5E_CACHE_g, align 8, !tbaa !15
+  %i.as = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.H5C_flush_cache, i32 noundef 690, i64 noundef %i.ar, i64 noundef %i.aq, ptr noundef nonnull @.str.13) #7 ; 0 uses
   br label %.loopexit
 
 bb.q:                                             ; preds = %bb.l
-  %i.at = load i64, ptr @H5E_CACHE_g, align 8, !tbaa !15
-  %i.au = load i64, ptr @H5E_CANTFLUSH_g, align 8, !tbaa !15
-  %i.av = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.H5C_flush_cache, i32 noundef 697, i64 noundef %i.at, i64 noundef %i.au, ptr noundef nonnull @.str.14) #7 ; 0 uses
+  %i.at = load i64, ptr @H5E_CANTFLUSH_g, align 8, !tbaa !15
+  %i.au = load i64, ptr @H5E_CACHE_g, align 8, !tbaa !15
+  %i.av = tail call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.H5C_flush_cache, i32 noundef 697, i64 noundef %i.au, i64 noundef %i.at, ptr noundef nonnull @.str.14) #7 ; 0 uses
   br label %.loopexit
 
 bb.r:                                             ; preds = %bb.o, %bb.n, %bb.m, %bb.i, %.preheader

@@ -205,10 +205,10 @@ _ZNSt8__detail14__to_chars_lenImEEjT_i.exit.i:    ; preds = %_ZNKSt14default_del
   %i.lh = load i64, ptr %i.a, align 8, !tbaa !152, !noalias !5920 ; 3 uses
   store i64 %i.lh, ptr %i.lf, align 8, !tbaa !140, !alias.scope !5920
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(19) %i.lg, ptr noundef nonnull align 2 dereferenceable(19) %i.ld, i64 19, i1 false)
+  %.pre305 = load ptr, ptr %40, align 8, !tbaa !137, !alias.scope !5920
   %45 = getelementptr inbounds nuw i8, ptr %40, i64 8 ; 2 uses
   store i64 %i.lh, ptr %45, align 8, !tbaa !159, !alias.scope !5920
-  %46 = load ptr, ptr %40, align 8, !tbaa !137, !alias.scope !5920
-  %i.li = getelementptr inbounds nuw i8, ptr %46, i64 %i.lh
+  %i.li = getelementptr inbounds nuw i8, ptr %.pre305, i64 %i.lh
   store i8 0, ptr %i.li, align 1, !tbaa !140
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #36, !noalias !5920
   call void @llvm.lifetime.start.p0(ptr nonnull %42) #36

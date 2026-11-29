@@ -204,7 +204,7 @@ bb.ae:                                            ; preds = %bb.ad
   %.not2.i257.us = icmp eq i32 %i.cn, 0
   br i1 %.not2.i257.us, label %.split.us.thread, label %trace_usb_dwc2_packet_error.exit.us
 
-.split.us.thread:                                 ; preds = %trace_usb_dwc2_packet_status.exit.split.us.peel.next, %bb.ad, %bb.ae
+.split.us.thread:                                 ; preds = %bb.ad, %bb.ae, %trace_usb_dwc2_packet_status.exit.split.us.peel.next
   %i.co = getelementptr inbounds nuw [4 x i8], ptr @pintr, i64 %i.bs
   %i.cp = load i32, ptr %i.co, align 4
   br label %.thread

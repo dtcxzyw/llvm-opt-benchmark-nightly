@@ -204,7 +204,7 @@ bb.fo:                                            ; preds = %bb.ho, %bb.hk, %bb.
   br i1 %i.aey, label %.loopexit1108.loopexit.i, label %bb.fd
 
 bb.fp:                                            ; preds = %bb.fd
-  %.pre203.i.i = load i8, ptr %.pre207.pre.i.i, align 1, !alias.scope !207, !noalias !203 ; 2 uses
+  %.pre203.i.i = load i8, ptr %.pre207.pre.i.i, align 1, !alias.scope !207, !noalias !203, !noundef !5 ; 2 uses
   %.pre210.i.i = add i8 %.pre203.i.i, -65
   %i.aez = icmp ult i8 %.pre210.i.i, 26
   %i.afa = select i1 %i.aez, i8 32, i8 0
@@ -490,7 +490,7 @@ bb.gq:                                            ; preds = %bb.gp, %bb.go, %.no
   br label %bb.hz
 
 bb.gr:                                            ; preds = %bb.fd
-  %.pre206.i.i = load i8, ptr %.pre207.pre.i.i, align 1, !alias.scope !215, !noalias !203 ; 2 uses
+  %.pre206.i.i = load i8, ptr %.pre207.pre.i.i, align 1, !alias.scope !215, !noalias !203, !noundef !5 ; 2 uses
   %.pre211.i.i = add i8 %.pre206.i.i, -65
   %i.akm = icmp ult i8 %.pre211.i.i, 26
   %i.akn = select i1 %i.akm, i8 32, i8 0
@@ -893,12 +893,11 @@ bb.a:
   %.sroa.0.0204 = phi i8 [ %.sroa.0.1, %bb.af ], [ 2, %bb.a ] ; 6 uses
   %.sroa.3.0203 = phi i8 [ %.sroa.3.1, %bb.af ], [ 2, %bb.a ] ; 6 uses
   %.sroa.5.0202 = phi i8 [ %.sroa.5.1, %bb.af ], [ -1, %bb.a ] ; 4 uses
-  %.sroa.01.0201 = phi ptr [ %i.k, %bb.af ], [ %1, %bb.a ] ; 13 uses
+  %.sroa.01.0201 = phi ptr [ %i.k, %bb.af ], [ %1, %bb.a ] ; 16 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.01.0201, i64 48 ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %.sroa.01.0201, i64 8
   %i.m = load i64, ptr %i.l, align 8, !noundef !5 ; 2 uses
-  %.pre241.pre = load ptr, ptr %.sroa.01.0201, align 8 ; 30 uses
-  switch i64 %i.m, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115 [
+  switch i64 %i.m, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208 [
     i64 4, label %bb.b
     i64 11, label %bb.ag
     i64 14, label %bb.bg
@@ -918,43 +917,44 @@ bb.a:
   br label %bb.co
 
 bb.b:                                             ; preds = %.lr.ph
-  %i.o = load i8, ptr %.pre241.pre, align 1, !alias.scope !364, !noundef !5 ; 2 uses
+  %3 = load ptr, ptr %.sroa.01.0201, align 8, !nonnull !5, !noundef !5 ; 4 uses
+  %i.o = load i8, ptr %3, align 1, !alias.scope !364, !noundef !5 ; 2 uses
   %i.p = add i8 %i.o, -65
   %i.q = icmp ult i8 %i.p, 26
   %i.r = select i1 %i.q, i8 32, i8 0
   %.sroa.012.0.i = or i8 %i.r, %i.o
   %i.s = icmp eq i8 %.sroa.012.0.i, 114
-  br i1 %i.s, label %bb.c, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.s, label %bb.c, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.c:                                             ; preds = %bb.b
-  %i.t = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 1
+  %i.t = getelementptr inbounds nuw i8, ptr %3, i64 1
   %i.u = load i8, ptr %i.t, align 1, !alias.scope !364, !noundef !5 ; 2 uses
   %i.v = add i8 %i.u, -65
   %i.w = icmp ult i8 %i.v, 26
   %i.x = select i1 %i.w, i8 32, i8 0
   %.sroa.012.0.i.1 = or i8 %i.x, %i.u
   %i.y = icmp eq i8 %.sroa.012.0.i.1, 101
-  br i1 %i.y, label %bb.d, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.y, label %bb.d, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.d:                                             ; preds = %bb.c
-  %i.z = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 2
+  %i.z = getelementptr inbounds nuw i8, ptr %3, i64 2
   %i.aa = load i8, ptr %i.z, align 1, !alias.scope !364, !noundef !5 ; 2 uses
   %i.ab = add i8 %i.aa, -65
   %i.ac = icmp ult i8 %i.ab, 26
   %i.ad = select i1 %i.ac, i8 32, i8 0
   %.sroa.012.0.i.2 = or i8 %i.ad, %i.aa
   %i.ae = icmp eq i8 %.sroa.012.0.i.2, 112
-  br i1 %i.ae, label %bb.e, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.ae, label %bb.e, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.e:                                             ; preds = %bb.d
-  %i.af = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 3
+  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 3
   %i.ag = load i8, ptr %i.af, align 1, !alias.scope !364, !noundef !5 ; 2 uses
   %i.ah = add i8 %i.ag, -65
   %i.ai = icmp ult i8 %i.ah, 26
   %i.aj = select i1 %i.ai, i8 32, i8 0
   %.sroa.012.0.i.3 = or i8 %i.aj, %i.ag
   %i.ak = icmp eq i8 %.sroa.012.0.i.3, 114
-  br i1 %i.ak, label %bb.f, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.ak, label %bb.f, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.f:                                             ; preds = %bb.e
   %i.al = getelementptr inbounds nuw i8, ptr %.sroa.01.0201, i64 24
@@ -1235,113 +1235,114 @@ bb.af:                                            ; preds = %bb.cd, %bb.bz, %bb.
   br i1 %i.fl, label %._crit_edge, label %.lr.ph
 
 bb.ag:                                            ; preds = %.lr.ph
-  %.pre237 = load i8, ptr %.pre241.pre, align 1, !alias.scope !371 ; 2 uses
+  %4 = load ptr, ptr %.sroa.01.0201, align 8, !nonnull !5, !noundef !5 ; 11 uses
+  %.pre237 = load i8, ptr %4, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %.pre244 = add i8 %.pre237, -65
   %i.fm = icmp ult i8 %.pre244, 26
   %i.fn = select i1 %i.fm, i8 32, i8 0
   %.sroa.012.0.i97 = or i8 %i.fn, %.pre237
   %i.fo = icmp eq i8 %.sroa.012.0.i97, 111
-  br i1 %i.fo, label %bb.ah, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.fo, label %bb.ah, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.ah:                                            ; preds = %bb.ag
-  %i.fp = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 1
+  %i.fp = getelementptr inbounds nuw i8, ptr %4, i64 1
   %i.fq = load i8, ptr %i.fp, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.fr = add i8 %i.fq, -65
   %i.fs = icmp ult i8 %i.fr, 26
   %i.ft = select i1 %i.fs, i8 32, i8 0
   %.sroa.012.0.i97.1 = or i8 %i.ft, %i.fq
   %i.fu = icmp eq i8 %.sroa.012.0.i97.1, 110
-  br i1 %i.fu, label %bb.ai, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.fu, label %bb.ai, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.fv = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 2
+  %i.fv = getelementptr inbounds nuw i8, ptr %4, i64 2
   %i.fw = load i8, ptr %i.fv, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.fx = add i8 %i.fw, -65
   %i.fy = icmp ult i8 %i.fx, 26
   %i.fz = select i1 %i.fy, i8 32, i8 0
   %.sroa.012.0.i97.2 = or i8 %i.fz, %i.fw
   %i.ga = icmp eq i8 %.sroa.012.0.i97.2, 101
-  br i1 %i.ga, label %bb.aj, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.ga, label %bb.aj, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.aj:                                            ; preds = %bb.ai
-  %i.gb = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 3
+  %i.gb = getelementptr inbounds nuw i8, ptr %4, i64 3
   %i.gc = load i8, ptr %i.gb, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.gd = add i8 %i.gc, -65
   %i.ge = icmp ult i8 %i.gd, 26
   %i.gf = select i1 %i.ge, i8 32, i8 0
   %.sroa.012.0.i97.3 = or i8 %i.gf, %i.gc
   %i.gg = icmp eq i8 %.sroa.012.0.i97.3, 95
-  br i1 %i.gg, label %bb.ak, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.gg, label %bb.ak, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.ak:                                            ; preds = %bb.aj
-  %i.gh = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 4
+  %i.gh = getelementptr inbounds nuw i8, ptr %4, i64 4
   %i.gi = load i8, ptr %i.gh, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.gj = add i8 %i.gi, -65
   %i.gk = icmp ult i8 %i.gj, 26
   %i.gl = select i1 %i.gk, i8 32, i8 0
   %.sroa.012.0.i97.4 = or i8 %i.gl, %i.gi
   %i.gm = icmp eq i8 %.sroa.012.0.i97.4, 105
-  br i1 %i.gm, label %bb.al, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.gm, label %bb.al, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.al:                                            ; preds = %bb.ak
-  %i.gn = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 5
+  %i.gn = getelementptr inbounds nuw i8, ptr %4, i64 5
   %i.go = load i8, ptr %i.gn, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.gp = add i8 %i.go, -65
   %i.gq = icmp ult i8 %i.gp, 26
   %i.gr = select i1 %i.gq, i8 32, i8 0
   %.sroa.012.0.i97.5 = or i8 %i.gr, %i.go
   %i.gs = icmp eq i8 %.sroa.012.0.i97.5, 110
-  br i1 %i.gs, label %bb.am, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.gs, label %bb.am, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.am:                                            ; preds = %bb.al
-  %i.gt = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 6
+  %i.gt = getelementptr inbounds nuw i8, ptr %4, i64 6
   %i.gu = load i8, ptr %i.gt, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.gv = add i8 %i.gu, -65
   %i.gw = icmp ult i8 %i.gv, 26
   %i.gx = select i1 %i.gw, i8 32, i8 0
   %.sroa.012.0.i97.6 = or i8 %i.gx, %i.gu
   %i.gy = icmp eq i8 %.sroa.012.0.i97.6, 100
-  br i1 %i.gy, label %bb.an, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.gy, label %bb.an, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.an:                                            ; preds = %bb.am
-  %i.gz = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 7
+  %i.gz = getelementptr inbounds nuw i8, ptr %4, i64 7
   %i.ha = load i8, ptr %i.gz, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.hb = add i8 %i.ha, -65
   %i.hc = icmp ult i8 %i.hb, 26
   %i.hd = select i1 %i.hc, i8 32, i8 0
   %.sroa.012.0.i97.7 = or i8 %i.hd, %i.ha
   %i.he = icmp eq i8 %.sroa.012.0.i97.7, 101
-  br i1 %i.he, label %bb.ao, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.he, label %bb.ao, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.ao:                                            ; preds = %bb.an
-  %i.hf = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 8
+  %i.hf = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.hg = load i8, ptr %i.hf, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.hh = add i8 %i.hg, -65
   %i.hi = icmp ult i8 %i.hh, 26
   %i.hj = select i1 %i.hi, i8 32, i8 0
   %.sroa.012.0.i97.8 = or i8 %i.hj, %i.hg
   %i.hk = icmp eq i8 %.sroa.012.0.i97.8, 120
-  br i1 %i.hk, label %bb.ap, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.hk, label %bb.ap, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.ap:                                            ; preds = %bb.ao
-  %i.hl = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 9
+  %i.hl = getelementptr inbounds nuw i8, ptr %4, i64 9
   %i.hm = load i8, ptr %i.hl, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.hn = add i8 %i.hm, -65
   %i.ho = icmp ult i8 %i.hn, 26
   %i.hp = select i1 %i.ho, i8 32, i8 0
   %.sroa.012.0.i97.9 = or i8 %i.hp, %i.hm
   %i.hq = icmp eq i8 %.sroa.012.0.i97.9, 101
-  br i1 %i.hq, label %bb.aq, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.hq, label %bb.aq, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.aq:                                            ; preds = %bb.ap
-  %i.hr = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 10
+  %i.hr = getelementptr inbounds nuw i8, ptr %4, i64 10
   %i.hs = load i8, ptr %i.hr, align 1, !alias.scope !371, !noundef !5 ; 2 uses
   %i.ht = add i8 %i.hs, -65
   %i.hu = icmp ult i8 %i.ht, 26
   %i.hv = select i1 %i.hu, i8 32, i8 0
   %.sroa.012.0.i97.10 = or i8 %i.hv, %i.hs
   %i.hw = icmp eq i8 %.sroa.012.0.i97.10, 100
-  br i1 %i.hw, label %bb.ar, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+  br i1 %i.hw, label %bb.ar, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
 
 bb.ar:                                            ; preds = %bb.aq
   %i.hx = getelementptr inbounds nuw i8, ptr %.sroa.01.0201, i64 24
@@ -1504,7 +1505,8 @@ bb.bf:                                            ; preds = %bb.be, %bb.bd, %_RN
   br label %bb.co
 
 bb.bg:                                            ; preds = %.lr.ph
-  %.pre240 = load i8, ptr %.pre241.pre, align 1, !alias.scope !376 ; 2 uses
+  %5 = load ptr, ptr %.sroa.01.0201, align 8, !nonnull !5, !noundef !5 ; 28 uses
+  %.pre240 = load i8, ptr %5, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %.pre245 = add i8 %.pre240, -65
   %i.kq = icmp ult i8 %.pre245, 26
   %i.kr = select i1 %i.kq, i8 32, i8 0
@@ -1513,7 +1515,7 @@ bb.bg:                                            ; preds = %.lr.ph
   br i1 %i.ks, label %bb.bh, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bh:                                            ; preds = %bb.bg
-  %i.kt = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 1
+  %i.kt = getelementptr inbounds nuw i8, ptr %5, i64 1
   %i.ku = load i8, ptr %i.kt, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.kv = add i8 %i.ku, -65
   %i.kw = icmp ult i8 %i.kv, 26
@@ -1523,7 +1525,7 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %i.ky, label %bb.bi, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.kz = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 2
+  %i.kz = getelementptr inbounds nuw i8, ptr %5, i64 2
   %i.la = load i8, ptr %i.kz, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.lb = add i8 %i.la, -65
   %i.lc = icmp ult i8 %i.lb, 26
@@ -1533,7 +1535,7 @@ bb.bi:                                            ; preds = %bb.bh
   br i1 %i.le, label %bb.bj, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.lf = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 3
+  %i.lf = getelementptr inbounds nuw i8, ptr %5, i64 3
   %i.lg = load i8, ptr %i.lf, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.lh = add i8 %i.lg, -65
   %i.li = icmp ult i8 %i.lh, 26
@@ -1543,7 +1545,7 @@ bb.bj:                                            ; preds = %bb.bi
   br i1 %i.lk, label %bb.bk, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bk:                                            ; preds = %bb.bj
-  %i.ll = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 4
+  %i.ll = getelementptr inbounds nuw i8, ptr %5, i64 4
   %i.lm = load i8, ptr %i.ll, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.ln = add i8 %i.lm, -65
   %i.lo = icmp ult i8 %i.ln, 26
@@ -1553,7 +1555,7 @@ bb.bk:                                            ; preds = %bb.bj
   br i1 %i.lq, label %bb.bl, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bl:                                            ; preds = %bb.bk
-  %i.lr = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 5
+  %i.lr = getelementptr inbounds nuw i8, ptr %5, i64 5
   %i.ls = load i8, ptr %i.lr, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.lt = add i8 %i.ls, -65
   %i.lu = icmp ult i8 %i.lt, 26
@@ -1563,7 +1565,7 @@ bb.bl:                                            ; preds = %bb.bk
   br i1 %i.lw, label %bb.bm, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bm:                                            ; preds = %bb.bl
-  %i.lx = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 6
+  %i.lx = getelementptr inbounds nuw i8, ptr %5, i64 6
   %i.ly = load i8, ptr %i.lx, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.lz = add i8 %i.ly, -65
   %i.ma = icmp ult i8 %i.lz, 26
@@ -1573,7 +1575,7 @@ bb.bm:                                            ; preds = %bb.bl
   br i1 %i.mc, label %bb.bn, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bn:                                            ; preds = %bb.bm
-  %i.md = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 7
+  %i.md = getelementptr inbounds nuw i8, ptr %5, i64 7
   %i.me = load i8, ptr %i.md, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.mf = add i8 %i.me, -65
   %i.mg = icmp ult i8 %i.mf, 26
@@ -1583,7 +1585,7 @@ bb.bn:                                            ; preds = %bb.bm
   br i1 %i.mi, label %bb.bo, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bo:                                            ; preds = %bb.bn
-  %i.mj = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 8
+  %i.mj = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.mk = load i8, ptr %i.mj, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.ml = add i8 %i.mk, -65
   %i.mm = icmp ult i8 %i.ml, 26
@@ -1593,7 +1595,7 @@ bb.bo:                                            ; preds = %bb.bn
   br i1 %i.mo, label %bb.bp, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bp:                                            ; preds = %bb.bo
-  %i.mp = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 9
+  %i.mp = getelementptr inbounds nuw i8, ptr %5, i64 9
   %i.mq = load i8, ptr %i.mp, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.mr = add i8 %i.mq, -65
   %i.ms = icmp ult i8 %i.mr, 26
@@ -1603,7 +1605,7 @@ bb.bp:                                            ; preds = %bb.bo
   br i1 %i.mu, label %bb.bq, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bq:                                            ; preds = %bb.bp
-  %i.mv = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 10
+  %i.mv = getelementptr inbounds nuw i8, ptr %5, i64 10
   %i.mw = load i8, ptr %i.mv, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.mx = add i8 %i.mw, -65
   %i.my = icmp ult i8 %i.mx, 26
@@ -1613,7 +1615,7 @@ bb.bq:                                            ; preds = %bb.bp
   br i1 %i.na, label %bb.br, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.br:                                            ; preds = %bb.bq
-  %i.nb = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 11
+  %i.nb = getelementptr inbounds nuw i8, ptr %5, i64 11
   %i.nc = load i8, ptr %i.nb, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.nd = add i8 %i.nc, -65
   %i.ne = icmp ult i8 %i.nd, 26
@@ -1623,7 +1625,7 @@ bb.br:                                            ; preds = %bb.bq
   br i1 %i.ng, label %bb.bs, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bs:                                            ; preds = %bb.br
-  %i.nh = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 12
+  %i.nh = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.ni = load i8, ptr %i.nh, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.nj = add i8 %i.ni, -65
   %i.nk = icmp ult i8 %i.nj, 26
@@ -1633,7 +1635,7 @@ bb.bs:                                            ; preds = %bb.br
   br i1 %i.nm, label %bb.bt, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
 bb.bt:                                            ; preds = %bb.bs
-  %i.nn = getelementptr inbounds nuw i8, ptr %.pre241.pre, i64 13
+  %i.nn = getelementptr inbounds nuw i8, ptr %5, i64 13
   %i.no = load i8, ptr %i.nn, align 1, !alias.scope !376, !noundef !5 ; 2 uses
   %i.np = add i8 %i.no, -65
   %i.nq = icmp ult i8 %i.np, 26
@@ -1642,9 +1644,16 @@ bb.bt:                                            ; preds = %bb.bs
   %i.ns = icmp eq i8 %.sroa.012.0.i113.13, 101
   br i1 %i.ns, label %bb.bu, label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
 
-_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115: ; preds = %bb.ag, %bb.ah, %bb.ai, %bb.aj, %bb.ak, %bb.al, %bb.am, %bb.an, %bb.ao, %bb.ap, %bb.aq, %bb.b, %bb.c, %bb.d, %bb.e, %bb.bg, %bb.bh, %bb.bi, %bb.bj, %bb.bk, %bb.bl, %bb.bm, %bb.bn, %bb.bo, %bb.bp, %bb.bq, %bb.br, %bb.bs, %bb.bt, %.lr.ph
+_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208: ; preds = %bb.ag, %bb.ah, %bb.ai, %bb.aj, %bb.ak, %bb.al, %bb.am, %bb.an, %bb.ao, %bb.ap, %bb.aq, %bb.b, %bb.c, %bb.d, %bb.e, %.lr.ph
+  %.lcssa211 = phi i64 [ 4, %bb.b ], [ %i.m, %.lr.ph ], [ 4, %bb.e ], [ 4, %bb.d ], [ 4, %bb.c ], [ 11, %bb.aq ], [ 11, %bb.ap ], [ 11, %bb.ao ], [ 11, %bb.an ], [ 11, %bb.am ], [ 11, %bb.al ], [ 11, %bb.ak ], [ 11, %bb.aj ], [ 11, %bb.ai ], [ 11, %bb.ah ], [ 11, %bb.ag ]
+  %.pre = load ptr, ptr %.sroa.01.0201, align 8
+  br label %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115
+
+_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115: ; preds = %bb.bg, %bb.bh, %bb.bi, %bb.bj, %bb.bk, %bb.bl, %bb.bm, %bb.bn, %bb.bo, %bb.bp, %bb.bq, %bb.br, %bb.bs, %bb.bt, %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208
+  %6 = phi ptr [ %.pre, %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208 ], [ %5, %bb.bt ], [ %5, %bb.bs ], [ %5, %bb.br ], [ %5, %bb.bq ], [ %5, %bb.bp ], [ %5, %bb.bo ], [ %5, %bb.bn ], [ %5, %bb.bm ], [ %5, %bb.bl ], [ %5, %bb.bk ], [ %5, %bb.bj ], [ %5, %bb.bi ], [ %5, %bb.bh ], [ %5, %bb.bg ]
+  %7 = phi i64 [ %.lcssa211, %_RNvMNtNtCshzWfHUSfYae_4core5slice5asciiSh27eq_ignore_ascii_case_simple.exit115.loopexit208 ], [ 14, %bb.bt ], [ 14, %bb.bs ], [ 14, %bb.br ], [ 14, %bb.bq ], [ 14, %bb.bp ], [ 14, %bb.bo ], [ 14, %bb.bn ], [ 14, %bb.bm ], [ 14, %bb.bl ], [ 14, %bb.bk ], [ 14, %bb.bj ], [ 14, %bb.bi ], [ 14, %bb.bh ], [ 14, %bb.bg ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
-  call void @_RNvMNtCsbSS6DM8SDEO_5alloc6stringNtB2_6String15from_utf8_lossy(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.h, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.pre241.pre, i64 noundef %i.m)
+  call void @_RNvMNtCsbSS6DM8SDEO_5alloc6stringNtB2_6String15from_utf8_lossy(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.h, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %7)
   %i.nt = load i64, ptr %i.h, align 8, !range !6, !noundef !5 ; 2 uses
   %.not86 = icmp eq i64 %i.nt, -1
   %i.nu = getelementptr inbounds nuw i8, ptr %i.h, i64 8

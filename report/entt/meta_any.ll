@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/entt/original/meta_any?download=true
-inline.NumInlined: 12266
+inline.NumInlined: 12270
 inline.NumDeleted: 2072
 loop-unroll.NumCompletelyUnrolled: 49
 loop-unroll.NumRuntimeUnrolled: 1
@@ -205,28 +205,15 @@ _ZN4entt8meta_anyD2Ev.exit89:                     ; preds = %bb.a, %bb.b
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN32MetaAny_NoSBOMoveInvalidate_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.entt::meta_any", align 8    ; 12 uses
-  %2 = alloca %"class.entt::meta_any", align 8    ; 11 uses
-  %3 = alloca %"class.entt::meta_any", align 8    ; 11 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
-  %i.a = load ptr, ptr @_ZN4entt7locatorINS_8meta_ctxEE7serviceE, align 8, !tbaa !73 ; 2 uses
+  %i.a = load ptr, ptr @_ZN4entt7locatorINS_8meta_ctxEE7serviceE, align 8, !tbaa !73
   %.not.i.i = icmp eq ptr %i.a, null
   br i1 %.not.i.i, label %bb.b, label %_ZN4entt7locatorINS_8meta_ctxEE8value_orITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_.exit.i
 
 bb.b:                                             ; preds = %bb.a
   %i.b = invoke noundef nonnull align 8 dereferenceable(56) ptr @_ZN4entt7locatorINS_8meta_ctxEE7emplaceITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_()
-          to label %_ZN4entt7locatorINS_8meta_ctxEE8value_orITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_.exit.i unwind label %_ZN4entt8meta_anyD2Ev.exit98
+          to label %_ZN4entt7locatorINS_8meta_ctxEE8value_orITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_.exit.i unwind label %_ZN4entt8meta_anyD2Ev.exit98 ; 0 uses
 
 _ZN4entt7locatorINS_8meta_ctxEE8value_orITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_.exit.i: ; preds = %bb.b, %bb.a
-  %4 = phi ptr [ %i.a, %bb.a ], [ %i.b, %bb.b ]   ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 36
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEN7MetaAny3fatEEEPKvNS_8internal11any_requestERKS1_S6_, ptr %5, align 8, !tbaa !66
-  store i32 -1038740683, ptr %7, align 8, !tbaa !67
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE13basic_deleterITkNS_17cvref_unqualifiedEN7MetaAny3fatEEEvRKS1_, ptr %6, align 8, !tbaa !77
-  store i8 1, ptr %8, align 4, !tbaa !78
   %i.c = invoke noalias noundef nonnull dereferenceable(40) ptr @_Znwm(i64 noundef 40) #29
           to label %bb.c unwind label %_ZN4entt8meta_anyD2Ev.exit98, !inline_history !8 ; 4 uses
 
@@ -236,105 +223,18 @@ bb.c:                                             ; preds = %_ZN4entt7locatorINS
   store <2 x double> <double 1.000000e-01, double 2.000000e-01>, ptr %i.d, align 8, !tbaa !68
   %.sroa.7.8..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   store <2 x double> <double 3.000000e-01, double 4.000000e-01>, ptr %.sroa.7.8..sroa_idx, align 8, !tbaa !68
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store ptr %4, ptr %9, align 8, !tbaa !76
-  %10 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %11 = getelementptr inbounds nuw i8, ptr %1, i64 56
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #26
-  %12 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEN7MetaAny3fatEEEPKvNS_8internal11any_requestERKS1_S6_, ptr %12, align 8, !tbaa !66
-  %13 = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE13basic_deleterITkNS_17cvref_unqualifiedEN7MetaAny3fatEEEvRKS1_, ptr %13, align 8, !tbaa !77
-  %14 = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i32 -1038740683, ptr %14, align 8, !tbaa !67
-  %15 = getelementptr inbounds nuw i8, ptr %2, i64 36
-  store i8 1, ptr %15, align 4, !tbaa !78
-  store ptr null, ptr %1, align 8, !tbaa !99
-  %16 = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %4, ptr %16, align 8, !tbaa !76
-  %17 = getelementptr inbounds nuw i8, ptr %2, i64 48
-  store ptr null, ptr %10, align 8, !tbaa !124
-  %18 = getelementptr inbounds nuw i8, ptr %2, i64 56
-  store ptr null, ptr %11, align 8, !tbaa !99
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
-  %19 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEN7MetaAny3fatEEEPKvNS_8internal11any_requestERKS1_S6_, ptr %19, align 8, !tbaa !66
-  %20 = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE13basic_deleterITkNS_17cvref_unqualifiedEN7MetaAny3fatEEEvRKS1_, ptr %20, align 8, !tbaa !77
-  %21 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i32 -1038740683, ptr %21, align 8, !tbaa !67
-  %22 = getelementptr inbounds nuw i8, ptr %3, i64 36
-  store i8 1, ptr %22, align 4, !tbaa !78
-  store ptr null, ptr %2, align 8, !tbaa !99
-  store ptr %i.c, ptr %3, align 8, !tbaa !68
-  %23 = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store ptr %4, ptr %23, align 8, !tbaa !76
-  %24 = getelementptr inbounds nuw i8, ptr %3, i64 48
-  store ptr null, ptr %17, align 8, !tbaa !124
-  store ptr null, ptr %24, align 8, !tbaa !91
-  %25 = getelementptr inbounds nuw i8, ptr %3, i64 56
-  store ptr null, ptr %18, align 8, !tbaa !99
-  store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEN7MetaAny3fatEEEvNS_8internal11meta_traitsERKS0_Pv, ptr %25, align 8, !tbaa !90
-  %26 = load ptr, ptr %20, align 8, !tbaa !77     ; 2 uses
-  %.not.i.i.i = icmp eq ptr %26, null
-  br i1 %.not.i.i.i, label %_ZN4entt8meta_anyD2Ev.exit, label %27
-
-27:                                               ; preds = %bb.c
-  invoke void %26(ptr noundef nonnull align 8 dereferenceable(64) %3)
-          to label %_ZN4entt8meta_anyD2Ev.exit unwind label %28, !inline_history !0
-
-28:                                               ; preds = %27
-  %29 = landingpad { ptr, i32 }
-          catch ptr null
-  %30 = extractvalue { ptr, i32 } %29, 0
-  call void @__clang_call_terminate(ptr %30) #27
-  unreachable
-
-_ZN4entt8meta_anyD2Ev.exit:                       ; preds = %bb.c, %27
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
-  %31 = load ptr, ptr %13, align 8, !tbaa !77     ; 2 uses
-  %.not.i.i.i89 = icmp eq ptr %31, null
-  br i1 %.not.i.i.i89, label %_ZN4entt8meta_anyD2Ev.exit90, label %32
-
-32:                                               ; preds = %_ZN4entt8meta_anyD2Ev.exit
-  invoke void %31(ptr noundef nonnull align 8 dereferenceable(64) %2)
-          to label %_ZN4entt8meta_anyD2Ev.exit90 unwind label %33, !inline_history !0
-
-33:                                               ; preds = %32
-  %34 = landingpad { ptr, i32 }
-          catch ptr null
-  %35 = extractvalue { ptr, i32 } %34, 0
-  call void @__clang_call_terminate(ptr %35) #27
-  unreachable
-
-_ZN4entt8meta_anyD2Ev.exit90:                     ; preds = %_ZN4entt8meta_anyD2Ev.exit, %32
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #26
-  %36 = load ptr, ptr %6, align 8, !tbaa !77      ; 2 uses
-  %.not.i.i.i91 = icmp eq ptr %36, null
-  br i1 %.not.i.i.i91, label %_ZN4entt8meta_anyD2Ev.exit92, label %37
-
-37:                                               ; preds = %_ZN4entt8meta_anyD2Ev.exit90
-  invoke void %36(ptr noundef nonnull align 8 dereferenceable(64) %1)
-          to label %_ZN4entt8meta_anyD2Ev.exit92 unwind label %38, !inline_history !0
-
-38:                                               ; preds = %37
-  %39 = landingpad { ptr, i32 }
-          catch ptr null
-  %40 = extractvalue { ptr, i32 } %39, 0
-  call void @__clang_call_terminate(ptr %40) #27
-  unreachable
-
-_ZN4entt8meta_anyD2Ev.exit92:                     ; preds = %_ZN4entt8meta_anyD2Ev.exit90, %37
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #26
-  %41 = load i32, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
-  %42 = add nsw i32 %41, 1
-  store i32 %42, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
+  %1 = load i32, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
+  %2 = add nsw i32 %1, 1
+  store i32 %2, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
+  tail call void @_ZdlPvm(ptr noundef nonnull align 8 dereferenceable(40) %i.c, i64 noundef 40) #28
+  %.pre136 = load i32, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
+  %3 = add nsw i32 %.pre136, 1
+  store i32 %3, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
   ret void
 
 _ZN4entt8meta_anyD2Ev.exit98:                     ; preds = %bb.b, %_ZN4entt7locatorINS_8meta_ctxEE8value_orITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_.exit.i
   %i.e = landingpad { ptr, i32 }
           cleanup
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #26
   %i.f = load i32, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
   %i.g = add nsw i32 %i.f, 1
   store i32 %i.g, ptr @_ZN7MetaAny5empty7counterE, align 4, !tbaa !128
@@ -344,118 +244,15 @@ _ZN4entt8meta_anyD2Ev.exit98:                     ; preds = %bb.b, %_ZN4entt7loc
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN31MetaAny_VoidMoveInvalidate_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.entt::meta_any", align 8    ; 11 uses
-  %2 = alloca %"class.entt::meta_any", align 8    ; 11 uses
-  %3 = alloca %"class.entt::meta_any", align 8    ; 11 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %1) #26
-  %i.a = load ptr, ptr @_ZN4entt7locatorINS_8meta_ctxEE7serviceE, align 8, !tbaa !73 ; 2 uses
+  %i.a = load ptr, ptr @_ZN4entt7locatorINS_8meta_ctxEE7serviceE, align 8, !tbaa !73
   %.not.i.i = icmp eq ptr %i.a, null
-  br i1 %.not.i.i, label %bb.b, label %4
+  br i1 %.not.i.i, label %bb.b, label %_ZN4entt8meta_anyD2Ev.exit89
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = tail call noundef nonnull align 8 dereferenceable(56) ptr @_ZN4entt7locatorINS_8meta_ctxEE7emplaceITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_()
-  br label %4
+  %i.b = tail call noundef nonnull align 8 dereferenceable(56) ptr @_ZN4entt7locatorINS_8meta_ctxEE7emplaceITkSt12derived_fromIT_ES1_JEQsr3stlE18constructible_fromITL0__DpTL0_0_EEERS1_DpOT0_() ; 0 uses
+  br label %_ZN4entt8meta_anyD2Ev.exit89
 
-4:                                                ; preds = %bb.a, %bb.b
-  %5 = phi ptr [ %i.b, %bb.b ], [ %i.a, %bb.a ]   ; 3 uses
-  %6 = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %7 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %9 = getelementptr inbounds nuw i8, ptr %1, i64 36
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEvEEPKvNS_8internal11any_requestERKS1_S4_, ptr %6, align 8, !tbaa !66
-  store i32 1219850847, ptr %8, align 8, !tbaa !67
-  store ptr null, ptr %7, align 8, !tbaa !77
-  store i8 0, ptr %9, align 4, !tbaa !78
-  store ptr null, ptr %1, align 8, !tbaa !68
-  %10 = getelementptr inbounds nuw i8, ptr %1, i64 40
-  store ptr %5, ptr %10, align 8, !tbaa !76
-  %11 = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %12 = getelementptr inbounds nuw i8, ptr %1, i64 56
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #26
-  store ptr null, ptr %2, align 8, !tbaa !68
-  %13 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEvEEPKvNS_8internal11any_requestERKS1_S4_, ptr %13, align 8, !tbaa !66
-  %14 = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
-  store ptr null, ptr %14, align 8, !tbaa !77
-  %15 = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i32 1219850847, ptr %15, align 8, !tbaa !67
-  %16 = getelementptr inbounds nuw i8, ptr %2, i64 36
-  store i8 0, ptr %16, align 4, !tbaa !78
-  %17 = getelementptr inbounds nuw i8, ptr %2, i64 40
-  store ptr %5, ptr %17, align 8, !tbaa !76
-  %18 = getelementptr inbounds nuw i8, ptr %2, i64 48
-  store ptr null, ptr %11, align 8, !tbaa !124
-  %19 = getelementptr inbounds nuw i8, ptr %2, i64 56
-  store ptr null, ptr %12, align 8, !tbaa !99
-  call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
-  store ptr null, ptr %3, align 8, !tbaa !68
-  %20 = getelementptr inbounds nuw i8, ptr %3, i64 16
-  store ptr @_ZN4entt9basic_anyILm16ELm8EE12basic_vtableITkNS_17cvref_unqualifiedEvEEPKvNS_8internal11any_requestERKS1_S4_, ptr %20, align 8, !tbaa !66
-  %21 = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  store ptr null, ptr %21, align 8, !tbaa !77
-  %22 = getelementptr inbounds nuw i8, ptr %3, i64 32
-  store i32 1219850847, ptr %22, align 8, !tbaa !67
-  %23 = getelementptr inbounds nuw i8, ptr %3, i64 36
-  store i8 0, ptr %23, align 4, !tbaa !78
-  %24 = getelementptr inbounds nuw i8, ptr %3, i64 40
-  store ptr %5, ptr %24, align 8, !tbaa !76
-  %25 = getelementptr inbounds nuw i8, ptr %3, i64 48
-  store ptr null, ptr %18, align 8, !tbaa !124
-  store ptr null, ptr %25, align 8, !tbaa !91
-  %26 = getelementptr inbounds nuw i8, ptr %3, i64 56
-  store ptr null, ptr %19, align 8, !tbaa !99
-  store ptr @_ZN4entt8meta_any12basic_vtableITkNS_17cvref_unqualifiedEvEEvNS_8internal11meta_traitsERKS0_Pv, ptr %26, align 8, !tbaa !90
-  %27 = load ptr, ptr %21, align 8, !tbaa !77     ; 2 uses
-  %.not.i.i.i = icmp eq ptr %27, null
-  br i1 %.not.i.i.i, label %_ZN4entt8meta_anyD2Ev.exit, label %28
-
-28:                                               ; preds = %4
-  invoke void %27(ptr noundef nonnull align 8 dereferenceable(64) %3)
-          to label %_ZN4entt8meta_anyD2Ev.exit unwind label %29, !inline_history !0
-
-29:                                               ; preds = %28
-  %30 = landingpad { ptr, i32 }
-          catch ptr null
-  %31 = extractvalue { ptr, i32 } %30, 0
-  call void @__clang_call_terminate(ptr %31) #27
-  unreachable
-
-_ZN4entt8meta_anyD2Ev.exit:                       ; preds = %4, %28
-  call void @llvm.lifetime.end.p0(ptr nonnull %3) #26
-  %32 = load ptr, ptr %14, align 8, !tbaa !77     ; 2 uses
-  %.not.i.i.i86 = icmp eq ptr %32, null
-  br i1 %.not.i.i.i86, label %_ZN4entt8meta_anyD2Ev.exit87, label %33
-
-33:                                               ; preds = %_ZN4entt8meta_anyD2Ev.exit
-  invoke void %32(ptr noundef nonnull align 8 dereferenceable(64) %2)
-          to label %_ZN4entt8meta_anyD2Ev.exit87 unwind label %34, !inline_history !0
-
-34:                                               ; preds = %33
-  %35 = landingpad { ptr, i32 }
-          catch ptr null
-  %36 = extractvalue { ptr, i32 } %35, 0
-  call void @__clang_call_terminate(ptr %36) #27
-  unreachable
-
-_ZN4entt8meta_anyD2Ev.exit87:                     ; preds = %_ZN4entt8meta_anyD2Ev.exit, %33
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #26
-  %37 = load ptr, ptr %7, align 8, !tbaa !77      ; 2 uses
-  %.not.i.i.i88 = icmp eq ptr %37, null
-  br i1 %.not.i.i.i88, label %_ZN4entt8meta_anyD2Ev.exit89, label %38
-
-38:                                               ; preds = %_ZN4entt8meta_anyD2Ev.exit87
-  invoke void %37(ptr noundef nonnull align 8 dereferenceable(64) %1)
-          to label %_ZN4entt8meta_anyD2Ev.exit89 unwind label %39, !inline_history !0
-
-39:                                               ; preds = %38
-  %40 = landingpad { ptr, i32 }
-          catch ptr null
-  %41 = extractvalue { ptr, i32 } %40, 0
-  call void @__clang_call_terminate(ptr %41) #27
-  unreachable
-
-_ZN4entt8meta_anyD2Ev.exit89:                     ; preds = %_ZN4entt8meta_anyD2Ev.exit87, %38
-  call void @llvm.lifetime.end.p0(ptr nonnull %1) #26
+_ZN4entt8meta_anyD2Ev.exit89:                     ; preds = %bb.b, %bb.a
   ret void
 }
 

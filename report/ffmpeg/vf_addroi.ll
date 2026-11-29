@@ -203,8 +203,8 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 44 ; 2 uses
   %i.h = load <2 x i32>, ptr %i.f, align 8, !tbaa !32
-  %i.i = load i32, ptr %i.f, align 8, !tbaa !56   ; 3 uses
-  %i.j = sitofp nsz <2 x i32> %i.h to <2 x double>
+  %i.i = load i32, ptr %i.f, align 8, !tbaa !56   ; 2 uses
+  %i.j = sitofp nsz <2 x i32> %i.h to <2 x double> ; 2 uses
   store <2 x double> %i.j, ptr %i.a, align 16, !tbaa !58
   %i.k = getelementptr inbounds nuw i8, ptr %i.e, i64 76
   %i.l = getelementptr inbounds nuw i8, ptr %i.e, i64 72 ; 2 uses
@@ -219,7 +219,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  %1 = sitofp nsz i32 %i.i to double              ; 2 uses
+  %1 = extractelement <2 x double> %i.j, i64 0    ; 2 uses
   %i.q = fcmp nsz ogt double %i.o, %1
   br i1 %i.q, label %bb.d, label %bb.e
 

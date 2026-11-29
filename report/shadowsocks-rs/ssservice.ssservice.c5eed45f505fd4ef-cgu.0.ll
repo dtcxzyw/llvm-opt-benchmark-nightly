@@ -205,7 +205,7 @@ bb.fr:                                            ; preds = %bb.fp
 
 common.ret.sink.split.i.i.i6.i.i.i.i.i:           ; preds = %_RNvYNCNKNvNtNtCsczhfDQ1qNkX_5tokio7runtime7context7CONTEXT00INtNtNtCsf3Ta7LF998c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCsgZAIVb0XKpv_9ssservice.exit.i.i.i.i.i
   %i.acw = getelementptr inbounds nuw i8, ptr %i.x, i64 224
-  %.val1.i.i.i2.i.i.i8.i.i.i.i.i.a = load ptr, ptr %i.acw, align 8, !alias.scope !65786, !noalias !65785, !nonnull !177, !noundef !177
+  %.val1.i.i.i2.i.i.i8.i.i.i.i.i.a = load ptr, ptr %i.acw, align 8, !alias.scope !65786, !noalias !65785
   call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i2.i.i.i8.i.i.i.i.i.a, i64 noundef %.val.i.i.i.i.i.i9.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #52, !noalias !65810
   br label %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvNtBW_7current12with_currentNCINvNtNtB10_4task5spawn11spawn_innerNCNCNvMs5_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local4http11http_clientINtB39_14HttpConnectionNtNtCsgCecv3eZDcN_5alloc6string6StringE13connect_https00E0INtNtNtBY_4task4join10JoinHandleuEE0INtNtCsf3Ta7LF998c_4core6option6OptionB5v_EECsgZAIVb0XKpv_9ssservice.exit.thread.i.i.i.i
 
@@ -608,7 +608,7 @@ bb.fr:                                            ; preds = %bb.fp
 
 common.ret.sink.split.i.i.i6.i.i.i.i.i:           ; preds = %_RNvYNCNKNvNtNtCsczhfDQ1qNkX_5tokio7runtime7context7CONTEXT00INtNtNtCsf3Ta7LF998c_4core3ops8function6FnOnceTINtNtB13_6option6OptionQIB1I_NtB8_7ContextEEEE9call_onceCsgZAIVb0XKpv_9ssservice.exit.i.i.i.i.i
   %i.acv = getelementptr inbounds nuw i8, ptr %i.x, i64 240
-  %.val1.i.i.i2.i.i.i8.i.i.i.i.i.a = load ptr, ptr %i.acv, align 8, !alias.scope !66788, !noalias !66787, !nonnull !177, !noundef !177
+  %.val1.i.i.i2.i.i.i8.i.i.i.i.i.a = load ptr, ptr %i.acv, align 8, !alias.scope !66788, !noalias !66787
   call void @_RNvCsh0WfaQiVYm0_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i2.i.i.i8.i.i.i.i.i.a, i64 noundef %.val.i.i.i.i.i.i9.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #52, !noalias !66812
   br label %_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyNtNtNtCsczhfDQ1qNkX_5tokio7runtime7context7ContextE8try_withNCINvNtBW_7current12with_currentNCINvNtNtB10_4task5spawn11spawn_innerNCNCNvMs5_NtNtNtCs8UFHSMUhzWe_19shadowsocks_service5local4http11http_clientINtB39_14HttpConnectionNtNtNtCsaI3lGUjttVO_5hyper4body8incoming8IncomingE13connect_https00E0INtNtNtBY_4task4join10JoinHandleuEE0INtNtCsf3Ta7LF998c_4core6option6OptionB5G_EECsgZAIVb0XKpv_9ssservice.exit.thread.i.i.i.i
 

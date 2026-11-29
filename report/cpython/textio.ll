@@ -204,14 +204,14 @@ bb.b:                                             ; preds = %bb.a
 
 .split.us24.us.i:                                 ; preds = %bb.b, %bb.d
   %.018.us40.i = phi ptr [ %i.n, %bb.d ], [ %4, %bb.b ] ; 3 uses
-  %i.f = load i16, ptr %.018.us40.i, align 2      ; 2 uses
+  %i.f = load i16, ptr %.018.us40.i, align 2, !tbaa !214 ; 2 uses
   %i.g = icmp ugt i16 %i.f, 10
   br i1 %i.g, label %PyUnicode_READ.exit.us26.us.i, label %PyUnicode_READ.exit21.us44.i
 
 PyUnicode_READ.exit.us26.us.i:                    ; preds = %.split.us24.us.i, %PyUnicode_READ.exit.us26.us.i
   %.1.us2534.us.i = phi ptr [ %i.h, %PyUnicode_READ.exit.us26.us.i ], [ %.018.us40.i, %.split.us24.us.i ]
   %i.h = getelementptr i8, ptr %.1.us2534.us.i, i64 %i.d ; 3 uses
-  %i.i = load i16, ptr %i.h, align 2              ; 2 uses
+  %i.i = load i16, ptr %i.h, align 2, !tbaa !214  ; 2 uses
   %i.j = icmp ugt i16 %i.i, 10
   br i1 %i.j, label %PyUnicode_READ.exit.us26.us.i, label %PyUnicode_READ.exit21.us44.i, !llvm.loop !297
 
@@ -446,14 +446,14 @@ bb.w:                                             ; preds = %_PyUnicode_DATA.exi
 
 .split.us24.us.i138:                              ; preds = %bb.y, %.split.us24.us.preheader.i137
   %.018.us40.i139 = phi ptr [ %i.cf, %bb.y ], [ %4, %.split.us24.us.preheader.i137 ] ; 3 uses
-  %i.bx = load i16, ptr %.018.us40.i139, align 2  ; 2 uses
+  %i.bx = load i16, ptr %.018.us40.i139, align 2, !tbaa !214 ; 2 uses
   %i.by = icmp ugt i16 %i.bx, %i.bw
   br i1 %i.by, label %PyUnicode_READ.exit.us26.us.i142, label %PyUnicode_READ.exit21.us44.i140
 
 PyUnicode_READ.exit.us26.us.i142:                 ; preds = %.split.us24.us.i138, %PyUnicode_READ.exit.us26.us.i142
   %.1.us2534.us.i143 = phi ptr [ %i.bz, %PyUnicode_READ.exit.us26.us.i142 ], [ %.018.us40.i139, %.split.us24.us.i138 ]
   %i.bz = getelementptr i8, ptr %.1.us2534.us.i143, i64 %i.d ; 3 uses
-  %i.ca = load i16, ptr %i.bz, align 2            ; 2 uses
+  %i.ca = load i16, ptr %i.bz, align 2, !tbaa !214 ; 2 uses
   %i.cb = icmp ugt i16 %i.ca, %i.bw
   br i1 %i.cb, label %PyUnicode_READ.exit.us26.us.i142, label %PyUnicode_READ.exit21.us44.i140, !llvm.loop !297
 
@@ -545,14 +545,14 @@ bb.ae:                                            ; preds = %.lr.ph268, %bb.an
 
 .split.us24.us.i155:                              ; preds = %bb.ae, %bb.ag
   %.018.us40.i156 = phi ptr [ %i.dk, %bb.ag ], [ %.099266, %bb.ae ] ; 3 uses
-  %i.dc = load i16, ptr %.018.us40.i156, align 2  ; 2 uses
+  %i.dc = load i16, ptr %.018.us40.i156, align 2, !tbaa !214 ; 2 uses
   %i.dd = icmp ugt i16 %i.dc, %i.cz
   br i1 %i.dd, label %PyUnicode_READ.exit.us26.us.i159, label %PyUnicode_READ.exit21.us44.i157
 
 PyUnicode_READ.exit.us26.us.i159:                 ; preds = %.split.us24.us.i155, %PyUnicode_READ.exit.us26.us.i159
   %.1.us2534.us.i160 = phi ptr [ %i.de, %PyUnicode_READ.exit.us26.us.i159 ], [ %.018.us40.i156, %.split.us24.us.i155 ]
   %i.de = getelementptr i8, ptr %.1.us2534.us.i160, i64 %i.d ; 3 uses
-  %i.df = load i16, ptr %i.de, align 2            ; 2 uses
+  %i.df = load i16, ptr %i.de, align 2, !tbaa !214 ; 2 uses
   %i.dg = icmp ugt i16 %i.df, %i.cz
   br i1 %i.dg, label %PyUnicode_READ.exit.us26.us.i159, label %PyUnicode_READ.exit21.us44.i157, !llvm.loop !297
 
@@ -692,14 +692,14 @@ bb.an:                                            ; preds = %PyUnicode_READ.exit
 
 .split.us24.us.i174:                              ; preds = %bb.ap, %.split.us24.us.preheader.i173
   %.018.us40.i175 = phi ptr [ %i.ff, %bb.ap ], [ %spec.select, %.split.us24.us.preheader.i173 ] ; 3 uses
-  %i.ex = load i16, ptr %.018.us40.i175, align 2  ; 2 uses
+  %i.ex = load i16, ptr %.018.us40.i175, align 2, !tbaa !214 ; 2 uses
   %i.ey = icmp ugt i16 %i.ex, %i.ew
   br i1 %i.ey, label %PyUnicode_READ.exit.us26.us.i178, label %PyUnicode_READ.exit21.us44.i176
 
 PyUnicode_READ.exit.us26.us.i178:                 ; preds = %.split.us24.us.i174, %PyUnicode_READ.exit.us26.us.i178
   %.1.us2534.us.i179 = phi ptr [ %i.ez, %PyUnicode_READ.exit.us26.us.i178 ], [ %.018.us40.i175, %.split.us24.us.i174 ]
   %i.ez = getelementptr i8, ptr %.1.us2534.us.i179, i64 %i.d ; 3 uses
-  %i.fa = load i16, ptr %i.ez, align 2            ; 2 uses
+  %i.fa = load i16, ptr %i.ez, align 2, !tbaa !214 ; 2 uses
   %i.fb = icmp ugt i16 %i.fa, %i.ew
   br i1 %i.fb, label %PyUnicode_READ.exit.us26.us.i178, label %PyUnicode_READ.exit21.us44.i176, !llvm.loop !297
 

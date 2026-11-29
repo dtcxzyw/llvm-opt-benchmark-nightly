@@ -205,7 +205,7 @@ define hidden void @_Z4ReadI12aiMatrix4x4tIfEET_PN6Assimp8IOStreamE(ptr dead_on_
 .preheader:
   %i.a = alloca float, align 4                    ; 65 uses
   store float 1.000000e+00, ptr %0, align 4
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 20
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
   store float 1.000000e+00, ptr %i.c, align 4
@@ -259,8 +259,7 @@ _ZN12aiMatrix4x4tIfEixEj.exit:                    ; preds = %.preheader
 _ZN12aiMatrix4x4tIfEixEj.exit.1:                  ; preds = %_ZN12aiMatrix4x4tIfEixEj.exit
   %i.v = load float, ptr %i.a, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store float %i.v, ptr %2, align 4
+  store float %i.v, ptr %i.b, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #15
   %i.w = load ptr, ptr %1, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 16

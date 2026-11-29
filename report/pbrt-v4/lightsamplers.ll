@@ -205,19 +205,19 @@ _ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42:        ; preds = %_ZN4pbrt18CompactLi
   %i.ce = and i32 %i.bz, -1073741825
   %i.cf = or disjoint i32 %i.cd, %i.ce
   store i32 %i.cf, ptr %i.bb, align 4
-  %i.cg = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
-  %i.ch = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
-  %i.ci = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
+  %i.cg = getelementptr inbounds nuw i8, ptr %2, i64 4
+  %i.ch = getelementptr inbounds nuw i8, ptr %2, i64 12
+  %i.ci = getelementptr inbounds nuw i8, ptr %2, i64 16
   %.sroa.22.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.cj = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %i.ck = getelementptr inbounds nuw i8, ptr %2, i64 20 ; 2 uses
-  %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.cm = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %.sroa.22.0..sroa_idx.i46 = getelementptr inbounds nuw i8, ptr %1, i64 20
+  %i.cj = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %i.ck = getelementptr inbounds nuw i8, ptr %2, i64 20
+  %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
+  %i.cm = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
+  %.sroa.22.0..sroa_idx.i46 = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 18
   %.sroa.063.0.vec.extract = load float, ptr %1, align 4 ; 3 uses
-  %.0.i3977 = load float, ptr %2, align 4, !tbaa !38 ; 4 uses
-  %.0.i41 = load float, ptr %i.ch, align 4, !tbaa !38 ; 3 uses
+  %.0.i3977 = load float, ptr %2, align 4, !tbaa !38 ; 8 uses
+  %.0.i41 = load float, ptr %i.ch, align 4, !tbaa !38 ; 6 uses
   %i.co = fcmp ult float %.sroa.063.0.vec.extract, %.0.i3977
   %i.cp = fcmp ugt float %.sroa.063.0.vec.extract, %.0.i41
   %or.cond.i43 = or i1 %i.co, %i.cp
@@ -229,43 +229,41 @@ bb.f:                                             ; preds = %_ZNK4pbrt6Tuple3INS
 
 bb.g:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42
   %i.cq = fcmp oeq float %.0.i3977, %.0.i41
-  br i1 %i.cq, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57, label %bb.h
+  br i1 %i.cq, label %bb.h, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57
 
 bb.h:                                             ; preds = %bb.g
-  %3 = fsub float %.sroa.063.0.vec.extract, %.0.i3977
-  %4 = fsub float %.0.i41, %.0.i3977
-  %5 = fdiv float %3, %4                          ; 3 uses
-  %6 = fcmp olt float %5, 0.000000e+00
-  %7 = fcmp ogt float %5, 1.000000e+00
-  %..i.i = select i1 %7, float 1.000000e+00, float %5
-  %8 = fmul float %..i.i, 6.553500e+04
-  %9 = tail call float @llvm.floor.f32(float %8)
-  %10 = select i1 %6, float 0.000000e+00, float %9
-  %11 = fptoui float %10 to i16
-  br label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57
+  store i16 0, ptr %i.cl, align 4, !tbaa !35
+  %.sroa.0.0.vec.extract = load float, ptr %i.cm, align 4 ; 2 uses
+  %3 = fcmp ult float %.sroa.0.0.vec.extract, %.0.i3977
+  %4 = fcmp ugt float %.sroa.0.0.vec.extract, %.0.i41
+  %or.cond.i58 = or i1 %3, %4
+  br i1 %or.cond.i58, label %bb.i, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.1
 
-_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57:        ; preds = %bb.g, %bb.h
-  %.0.i44 = phi i16 [ %11, %bb.h ], [ 0, %bb.g ]
-  store i16 %.0.i44, ptr %i.cl, align 4, !tbaa !35
-  %.sroa.0.0.vec.extract = load float, ptr %i.cm, align 4 ; 3 uses
-  %.0.i5393 = load float, ptr %2, align 4, !tbaa !38 ; 4 uses
-  %.0.i56 = load float, ptr %i.ch, align 4, !tbaa !38 ; 3 uses
-  %i.cr = fcmp ult float %.sroa.0.0.vec.extract, %.0.i5393
-  %i.cs = fcmp ugt float %.sroa.0.0.vec.extract, %.0.i56
+_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57:        ; preds = %bb.g
+  %5 = fsub float %.sroa.063.0.vec.extract, %.0.i3977
+  %6 = fsub float %.0.i41, %.0.i3977
+  %7 = fdiv float %5, %6                          ; 3 uses
+  %8 = fcmp olt float %7, 0.000000e+00
+  %9 = fcmp ogt float %7, 1.000000e+00
+  %..i.i = select i1 %9, float 1.000000e+00, float %7
+  %10 = fmul float %..i.i, 6.553500e+04
+  %11 = tail call float @llvm.floor.f32(float %10)
+  %12 = select i1 %8, float 0.000000e+00, float %11
+  %13 = fptoui float %12 to i16
+  store i16 %13, ptr %i.cl, align 4, !tbaa !35
+  %.0.i56 = load float, ptr %i.cm, align 4        ; 3 uses
+  %i.cr = fcmp ult float %.0.i56, %.0.i3977
+  %i.cs = fcmp ugt float %.0.i56, %.0.i41
   %or.cond.i58.a = or i1 %i.cr, %i.cs
-  br i1 %or.cond.i58.a, label %bb.i, label %12
+  br i1 %or.cond.i58.a, label %bb.i, label %bb.j
 
-bb.i:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2, %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1, %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57
+bb.i:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2, %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1, %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57, %bb.o, %bb.l, %bb.h
   tail call void @_ZN4pbrt8LogFatalIJRA21_KcEEEvNS_8LogLevelEPS1_iS5_DpOT_(i32 noundef 2, ptr noundef nonnull @.str.37, i32 noundef 213, ptr noundef nonnull @.str.26, ptr noundef nonnull align 1 dereferenceable(21) @.str.39) #27
   unreachable
 
-12:                                               ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57
-  %13 = fcmp oeq float %.0.i5393, %.0.i56
-  br i1 %13, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.1, label %bb.j
-
-bb.j:                                             ; preds = %12
-  %i.ct = fsub float %.sroa.0.0.vec.extract, %.0.i5393
-  %i.cu = fsub float %.0.i56, %.0.i5393
+bb.j:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57
+  %i.ct = fsub float %.0.i56, %.0.i3977
+  %i.cu = fsub float %.0.i41, %.0.i3977
   %i.cv = fdiv float %i.ct, %i.cu                 ; 3 uses
   %i.cw = fcmp olt float %i.cv, 0.000000e+00
   %i.cx = fcmp ogt float %i.cv, 1.000000e+00
@@ -276,13 +274,13 @@ bb.j:                                             ; preds = %12
   %i.db = fptoui float %i.da to i16
   br label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.1
 
-_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.1:      ; preds = %12, %bb.j
-  %.0.i60 = phi i16 [ %i.db, %bb.j ], [ 0, %12 ]
+_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.1:      ; preds = %bb.h, %bb.j
+  %.0.i60 = phi i16 [ %i.db, %bb.j ], [ 0, %bb.h ]
   store i16 %.0.i60, ptr %i.cn, align 2, !tbaa !35
   %i.dc = getelementptr inbounds nuw i8, ptr %1, i64 4
   %.sroa.063.4.vec.extract.1 = load float, ptr %i.dc, align 4 ; 3 uses
-  %.0.i3977.1 = load float, ptr %i.cg, align 4, !tbaa !38 ; 4 uses
-  %.0.i41.1 = load float, ptr %i.ci, align 4, !tbaa !38 ; 3 uses
+  %.0.i3977.1 = load float, ptr %i.cg, align 4, !tbaa !38 ; 8 uses
+  %.0.i41.1 = load float, ptr %i.ci, align 4, !tbaa !38 ; 6 uses
   %i.dd = fcmp ult float %.sroa.063.4.vec.extract.1, %.0.i3977.1
   %i.de = fcmp ugt float %.sroa.063.4.vec.extract.1, %.0.i41.1
   %or.cond.i43.1 = or i1 %i.dd, %i.de
@@ -290,41 +288,41 @@ _ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.1:      ; preds = %12, %bb.j
 
 bb.k:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.1
   %i.df = fcmp oeq float %.0.i3977.1, %.0.i41.1
-  br i1 %i.df, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1, label %bb.l
+  br i1 %i.df, label %bb.l, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1
 
 bb.l:                                             ; preds = %bb.k
-  %14 = fsub float %.sroa.063.4.vec.extract.1, %.0.i3977.1
-  %15 = fsub float %.0.i41.1, %.0.i3977.1
-  %16 = fdiv float %14, %15                       ; 3 uses
-  %17 = fcmp olt float %16, 0.000000e+00
-  %18 = fcmp ogt float %16, 1.000000e+00
-  %..i.i.1 = select i1 %18, float 1.000000e+00, float %16
-  %19 = fmul float %..i.i.1, 6.553500e+04
-  %20 = tail call float @llvm.floor.f32(float %19)
-  %21 = select i1 %17, float 0.000000e+00, float %20
-  %22 = fptoui float %21 to i16
-  br label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1
+  %14 = getelementptr inbounds nuw i8, ptr %0, i64 14
+  store i16 0, ptr %14, align 2, !tbaa !35
+  %15 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %.sroa.0.4.vec.extract.1 = load float, ptr %15, align 4 ; 2 uses
+  %16 = fcmp ult float %.sroa.0.4.vec.extract.1, %.0.i3977.1
+  %17 = fcmp ugt float %.sroa.0.4.vec.extract.1, %.0.i41.1
+  %or.cond.i58.1 = or i1 %16, %17
+  br i1 %or.cond.i58.1, label %bb.i, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.2
 
-_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1:      ; preds = %bb.l, %bb.k
-  %.0.i44.1 = phi i16 [ %22, %bb.l ], [ 0, %bb.k ]
-  %23 = getelementptr inbounds nuw i8, ptr %0, i64 14
-  store i16 %.0.i44.1, ptr %23, align 2, !tbaa !35
-  %i.dg = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.sroa.0.4.vec.extract.1 = load float, ptr %i.dg, align 4 ; 3 uses
-  %.0.i5393.1 = load float, ptr %i.cg, align 4, !tbaa !38 ; 4 uses
-  %.0.i56.1 = load float, ptr %i.ci, align 4, !tbaa !38 ; 3 uses
-  %i.dh = fcmp ult float %.sroa.0.4.vec.extract.1, %.0.i5393.1
-  %i.di = fcmp ugt float %.sroa.0.4.vec.extract.1, %.0.i56.1
+_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1:      ; preds = %bb.k
+  %18 = fsub float %.sroa.063.4.vec.extract.1, %.0.i3977.1
+  %19 = fsub float %.0.i41.1, %.0.i3977.1
+  %20 = fdiv float %18, %19                       ; 3 uses
+  %21 = fcmp olt float %20, 0.000000e+00
+  %22 = fcmp ogt float %20, 1.000000e+00
+  %..i.i.1 = select i1 %22, float 1.000000e+00, float %20
+  %23 = fmul float %..i.i.1, 6.553500e+04
+  %24 = tail call float @llvm.floor.f32(float %23)
+  %25 = select i1 %21, float 0.000000e+00, float %24
+  %26 = fptoui float %25 to i16
+  %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 14
+  store i16 %26, ptr %i.dg, align 2, !tbaa !35
+  %27 = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %.0.i56.1 = load float, ptr %27, align 4        ; 3 uses
+  %i.dh = fcmp ult float %.0.i56.1, %.0.i3977.1
+  %i.di = fcmp ugt float %.0.i56.1, %.0.i41.1
   %or.cond.i58.1.a = or i1 %i.dh, %i.di
-  br i1 %or.cond.i58.1.a, label %bb.i, label %24
+  br i1 %or.cond.i58.1.a, label %bb.i, label %bb.m
 
-24:                                               ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1
-  %25 = fcmp oeq float %.0.i5393.1, %.0.i56.1
-  br i1 %25, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.2, label %bb.m
-
-bb.m:                                             ; preds = %24
-  %i.dj = fsub float %.sroa.0.4.vec.extract.1, %.0.i5393.1
-  %i.dk = fsub float %.0.i56.1, %.0.i5393.1
+bb.m:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.1
+  %i.dj = fsub float %.0.i56.1, %.0.i3977.1
+  %i.dk = fsub float %.0.i41.1, %.0.i3977.1
   %i.dl = fdiv float %i.dj, %i.dk                 ; 3 uses
   %i.dm = fcmp olt float %i.dl, 0.000000e+00
   %i.dn = fcmp ogt float %i.dl, 1.000000e+00
@@ -335,13 +333,13 @@ bb.m:                                             ; preds = %24
   %i.dr = fptoui float %i.dq to i16
   br label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.2
 
-_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.2:      ; preds = %bb.m, %24
-  %.0.i60.1 = phi i16 [ %i.dr, %bb.m ], [ 0, %24 ]
+_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.2:      ; preds = %bb.l, %bb.m
+  %.0.i60.1 = phi i16 [ %i.dr, %bb.m ], [ 0, %bb.l ]
   %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i16 %.0.i60.1, ptr %i.ds, align 4, !tbaa !35
   %.sroa.22.0.copyload.i.2 = load float, ptr %.sroa.22.0..sroa_idx.i, align 4 ; 3 uses
-  %.0.i3977.2 = load float, ptr %i.cj, align 4, !tbaa !38 ; 4 uses
-  %.0.i41.2 = load float, ptr %i.ck, align 4, !tbaa !38 ; 3 uses
+  %.0.i3977.2 = load float, ptr %i.cj, align 4, !tbaa !38 ; 8 uses
+  %.0.i41.2 = load float, ptr %i.ck, align 4, !tbaa !38 ; 6 uses
   %i.dt = fcmp ult float %.sroa.22.0.copyload.i.2, %.0.i3977.2
   %i.du = fcmp ugt float %.sroa.22.0.copyload.i.2, %.0.i41.2
   %or.cond.i43.2 = or i1 %i.dt, %i.du
@@ -349,40 +347,39 @@ _ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.2:      ; preds = %bb.m, %24
 
 bb.n:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit42.2
   %i.dv = fcmp oeq float %.0.i3977.2, %.0.i41.2
-  br i1 %i.dv, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2, label %bb.o
+  br i1 %i.dv, label %bb.o, label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2
 
 bb.o:                                             ; preds = %bb.n
-  %26 = fsub float %.sroa.22.0.copyload.i.2, %.0.i3977.2
-  %27 = fsub float %.0.i41.2, %.0.i3977.2
-  %28 = fdiv float %26, %27                       ; 3 uses
-  %29 = fcmp olt float %28, 0.000000e+00
-  %30 = fcmp ogt float %28, 1.000000e+00
-  %..i.i.2 = select i1 %30, float 1.000000e+00, float %28
-  %31 = fmul float %..i.i.2, 6.553500e+04
-  %32 = tail call float @llvm.floor.f32(float %31)
-  %33 = select i1 %29, float 0.000000e+00, float %32
-  %34 = fptoui float %33 to i16
-  br label %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2
+  %28 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i16 0, ptr %28, align 4, !tbaa !35
+  %.sroa.22.0.copyload.i47.2 = load float, ptr %.sroa.22.0..sroa_idx.i46, align 4 ; 2 uses
+  %29 = fcmp ult float %.sroa.22.0.copyload.i47.2, %.0.i3977.2
+  %30 = fcmp ugt float %.sroa.22.0.copyload.i47.2, %.0.i41.2
+  %or.cond.i58.2 = or i1 %29, %30
+  br i1 %or.cond.i58.2, label %bb.i, label %_ZN4pbrt18CompactLightBounds14QuantizeBoundsEfff.exit61.2
 
-_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2:      ; preds = %bb.o, %bb.n
-  %.0.i44.2 = phi i16 [ %34, %bb.o ], [ 0, %bb.n ]
-  %35 = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i16 %.0.i44.2, ptr %35, align 4, !tbaa !35
-  %.sroa.22.0.copyload.i47.2 = load float, ptr %.sroa.22.0..sroa_idx.i46, align 4 ; 3 uses
-  %.0.i5393.2 = load float, ptr %i.cj, align 4, !tbaa !38 ; 4 uses
-  %.0.i56.2 = load float, ptr %i.ck, align 4, !tbaa !38 ; 3 uses
-  %i.dw = fcmp ult float %.sroa.22.0.copyload.i47.2, %.0.i5393.2
-  %i.dx = fcmp ugt float %.sroa.22.0.copyload.i47.2, %.0.i56.2
+_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2:      ; preds = %bb.n
+  %31 = fsub float %.sroa.22.0.copyload.i.2, %.0.i3977.2
+  %32 = fsub float %.0.i41.2, %.0.i3977.2
+  %33 = fdiv float %31, %32                       ; 3 uses
+  %34 = fcmp olt float %33, 0.000000e+00
+  %35 = fcmp ogt float %33, 1.000000e+00
+  %..i.i.2 = select i1 %35, float 1.000000e+00, float %33
+  %36 = fmul float %..i.i.2, 6.553500e+04
+  %37 = tail call float @llvm.floor.f32(float %36)
+  %38 = select i1 %34, float 0.000000e+00, float %37
+  %39 = fptoui float %38 to i16
+  %40 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i16 %39, ptr %40, align 4, !tbaa !35
+  %.0.i56.2 = load float, ptr %.sroa.22.0..sroa_idx.i46, align 4 ; 3 uses
+  %i.dw = fcmp ult float %.0.i56.2, %.0.i3977.2
+  %i.dx = fcmp ugt float %.0.i56.2, %.0.i41.2
   %or.cond.i58.2.a = or i1 %i.dw, %i.dx
-  br i1 %or.cond.i58.2.a, label %bb.i, label %36
+  br i1 %or.cond.i58.2.a, label %bb.i, label %bb.p
 
-36:                                               ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2
-  %37 = fcmp oeq float %.0.i5393.2, %.0.i56.2
-  br i1 %37, label %_ZN4pbrt18CompactLightBounds14QuantizeBoundsEfff.exit61.2, label %bb.p
-
-bb.p:                                             ; preds = %36
-  %i.dy = fsub float %.sroa.22.0.copyload.i47.2, %.0.i5393.2
-  %i.dz = fsub float %.0.i56.2, %.0.i5393.2
+bb.p:                                             ; preds = %_ZNK4pbrt6Tuple3INS_6Point3EfEixEi.exit57.2
+  %i.dy = fsub float %.0.i56.2, %.0.i3977.2
+  %i.dz = fsub float %.0.i41.2, %.0.i3977.2
   %i.ea = fdiv float %i.dy, %i.dz                 ; 3 uses
   %i.eb = fcmp olt float %i.ea, 0.000000e+00
   %i.ec = fcmp ogt float %i.ea, 1.000000e+00
@@ -393,8 +390,8 @@ bb.p:                                             ; preds = %36
   %i.eg = fptoui float %i.ef to i16
   br label %_ZN4pbrt18CompactLightBounds14QuantizeBoundsEfff.exit61.2
 
-_ZN4pbrt18CompactLightBounds14QuantizeBoundsEfff.exit61.2: ; preds = %bb.p, %36
-  %.0.i60.2 = phi i16 [ %i.eg, %bb.p ], [ 0, %36 ]
+_ZN4pbrt18CompactLightBounds14QuantizeBoundsEfff.exit61.2: ; preds = %bb.o, %bb.p
+  %.0.i60.2 = phi i16 [ %i.eg, %bb.p ], [ 0, %bb.o ]
   %i.eh = getelementptr inbounds nuw i8, ptr %0, i64 22
   store i16 %.0.i60.2, ptr %i.eh, align 2, !tbaa !35
   ret void

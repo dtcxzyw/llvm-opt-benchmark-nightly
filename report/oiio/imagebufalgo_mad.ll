@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit553: ; preds = %bb
   br label %bb.bn
 
 .thread1173:                                      ; preds = %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit550, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit549, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit548, %bb.az, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, %bb.bh, %bb.be
-  %.04391177 = phi i8 [ %.0439, %bb.be ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ 1, %bb.bh ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit548 ], [ 0, %bb.az ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit549 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit550 ]
+  %.04391177 = phi i8 [ %.0439, %bb.be ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ], [ 1, %bb.bh ], [ 0, %bb.az ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit549 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit548 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit550 ]
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %13) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #28
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %12) #28
@@ -608,7 +608,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit571: ; preds = %bb
   br label %bb.cw
 
 .thread1247:                                      ; preds = %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit565, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit564, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit563, %bb.ci, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit568, %bb.cq, %bb.cn
-  %.14401251 = phi i8 [ %.1440, %bb.cn ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit568 ], [ 1, %bb.cq ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit563 ], [ 0, %bb.ci ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit564 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit565 ]
+  %.14401251 = phi i8 [ %.1440, %bb.cn ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit568 ], [ 1, %bb.cq ], [ 0, %bb.ci ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit564 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit563 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit565 ]
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %16) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #28
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %15) #28
@@ -1011,7 +1011,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit594: ; preds = %bb
   br label %bb.eg
 
 .thread1321:                                      ; preds = %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit588, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit587, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit586, %bb.ds, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit591, %bb.ea, %bb.dx
-  %.24411325 = phi i8 [ %.2441, %bb.dx ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit591 ], [ 1, %bb.ea ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit586 ], [ 0, %bb.ds ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit587 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit588 ]
+  %.24411325 = phi i8 [ %.2441, %bb.dx ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit591 ], [ 1, %bb.ea ], [ 0, %bb.ds ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit587 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit586 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit588 ]
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %19) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #28
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %18) #28
@@ -1414,7 +1414,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit617: ; preds = %bb
   br label %bb.fq
 
 .thread1395:                                      ; preds = %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit611, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit610, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit609, %bb.fc, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit614, %bb.fk, %bb.fh
-  %.34421399 = phi i8 [ %.3442, %bb.fh ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit614 ], [ 1, %bb.fk ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit609 ], [ 0, %bb.fc ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit610 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit611 ]
+  %.34421399 = phi i8 [ %.3442, %bb.fh ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit614 ], [ 1, %bb.fk ], [ 0, %bb.fc ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit610 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit609 ], [ 1, %_ZNK11OpenImageIO4v3_18TypeDesceqERKS1_.exit611 ]
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %22) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #28
   call void @_ZN11OpenImageIO4v3_18ImageBufD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %21) #28

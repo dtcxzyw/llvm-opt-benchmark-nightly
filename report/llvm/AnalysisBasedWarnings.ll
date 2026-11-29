@@ -205,7 +205,7 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.n = getelementptr inbounds nuw i8, ptr %8, i64 28
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 9 uses
-  %i.p = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 5 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 6 uses
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 9 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 28 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 11
@@ -491,7 +491,7 @@ bb.s:                                             ; preds = %bb.r
   store i32 0, ptr %i.q, align 8, !tbaa !761
   store i32 2, ptr %i.r, align 4, !tbaa !838
   %i.fb = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.i.i.i.i, i64 24 ; 3 uses
-  %i.fc = load i32, ptr %i.fb, align 8, !tbaa !761 ; 6 uses
+  %i.fc = load i32, ptr %i.fb, align 8, !tbaa !761 ; 5 uses
   %.not.i.i.i.i57.i = icmp eq i32 %i.fc, 0
   br i1 %.not.i.i.i.i57.i, label %_ZN5clang9UninitUseC2EOS0_.exit.i.i.preheader, label %bb.t
 
@@ -501,7 +501,7 @@ bb.t:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.fe, label %_ZN5clang9UninitUseC2EOS0_.exit.i.i.preheader, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.ff = load ptr, ptr %i.fd, align 8, !tbaa !760 ; 2 uses
+  %i.ff = load ptr, ptr %i.fd, align 8, !tbaa !760 ; 3 uses
   %i.fg = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.i.i.i.i, i64 32 ; 2 uses
   %i.fh = icmp eq ptr %i.ff, %i.fg
   br i1 %i.fh, label %bb.v, label %_ZN4llvm15SmallVectorImplIN5clang9UninitUse6BranchEE12assignRemoteEOS4_.exit.i80.i
@@ -517,23 +517,28 @@ _ZN4llvm15SmallVectorImplIN5clang9UninitUse6BranchEE12assignRemoteEOS4_.exit.i80
   br label %_ZN5clang9UninitUseC2EOS0_.exit.i.sink.split.i
 
 bb.v:                                             ; preds = %bb.u
+  %10 = zext i32 %i.fc to i64                     ; 2 uses
   %i.fk = icmp ugt i32 %i.fc, 2
   br i1 %i.fk, label %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i, label %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i.thread
 
 _ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i: ; preds = %bb.v
-  %10 = zext i32 %i.fc to i64
   call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(48) %i.o, ptr noundef nonnull %i.p, i64 noundef %10, i64 noundef 16) #23
   %.pre.a = load i32, ptr %i.fb, align 8, !tbaa !761 ; 2 uses
   %.not.i.i.i89.i = icmp eq i32 %.pre.a, 0
-  br i1 %.not.i.i.i89.i, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang9UninitUse6BranchELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i92.i, label %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i.thread
+  br i1 %.not.i.i.i89.i, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang9UninitUse6BranchELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i92.i, label %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i._ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.thread.i_crit_edge
 
-_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i.thread: ; preds = %bb.v, %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i
-  %11 = phi i32 [ %.pre.a, %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i ], [ %i.fc, %bb.v ]
-  %12 = zext i32 %11 to i64
-  %13 = load ptr, ptr %i.fd, align 8, !tbaa !760
-  %14 = load ptr, ptr %i.o, align 8, !tbaa !760
-  %gepdiff.i91.i = shl nuw nsw i64 %12, 4
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %14, ptr align 8 %13, i64 %gepdiff.i91.i, i1 false)
+_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i._ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.thread.i_crit_edge: ; preds = %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i
+  %.pre114.i = zext i32 %.pre.a to i64
+  %.pre = load ptr, ptr %i.fd, align 8, !tbaa !760
+  %.pre9 = load ptr, ptr %i.o, align 8, !tbaa !760
+  br label %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i.thread
+
+_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i.thread: ; preds = %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i._ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.thread.i_crit_edge, %bb.v
+  %11 = phi ptr [ %.pre9, %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i._ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.thread.i_crit_edge ], [ %i.p, %bb.v ]
+  %12 = phi ptr [ %.pre, %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i._ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.thread.i_crit_edge ], [ %i.ff, %bb.v ]
+  %.pre-phi164.i = phi i64 [ %.pre114.i, %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i._ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.thread.i_crit_edge ], [ %10, %bb.v ]
+  %gepdiff.i91.i = shl nuw nsw i64 %.pre-phi164.i, 4
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %11, ptr align 8 %12, i64 %gepdiff.i91.i, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseIN5clang9UninitUse6BranchELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i92.i
 
 _ZN4llvm23SmallVectorTemplateBaseIN5clang9UninitUse6BranchELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i92.i: ; preds = %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i.thread, %_ZSt4moveIPN5clang9UninitUse6BranchES3_ET0_T_S5_S4_.exit34.i87.i

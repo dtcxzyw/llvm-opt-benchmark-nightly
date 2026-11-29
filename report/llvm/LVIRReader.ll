@@ -204,23 +204,21 @@ _ZN4llvm15SmallVectorImplINS_13DbgRangeEntryEE12assignRemoteEOS2_.exit.i: ; pred
 
 bb.h:                                             ; preds = %bb.g
   %.not = icmp eq i32 %i.ay, 1
-  br i1 %.not, label %_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i, label %3
+  br i1 %.not, label %bb.i, label %_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i
 
-3:                                                ; preds = %bb.h
-  %4 = zext i32 %i.ay to i64
-  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(80) %i.at, ptr noundef nonnull %i.au, i64 noundef %4, i64 noundef 64) #27
-  br label %_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i
-
-_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i: ; preds = %bb.h, %3
+_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i: ; preds = %bb.h
+  %3 = zext i32 %i.ay to i64
+  call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(80) %i.at, ptr noundef nonnull %i.au, i64 noundef %3, i64 noundef 64) #27
   %i.bg = load i32, ptr %i.ax, align 8, !tbaa !445 ; 2 uses
+  %.pre33 = zext i32 %i.bg to i64
   %.not.i.i.i10 = icmp eq i32 %i.bg, 0
   br i1 %.not.i.i.i10, label %_ZN4llvm23SmallVectorTemplateBaseINS_13DbgRangeEntryELb1EE18uninitialized_moveIPS1_S4_EEvT_S5_T0_.exit.i, label %bb.i
 
-bb.i:                                             ; preds = %_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i
-  %5 = zext i32 %i.bg to i64
+bb.i:                                             ; preds = %bb.h, %_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i
+  %.pre-phi44 = phi i64 [ %.pre33, %_ZSt4moveIPN4llvm13DbgRangeEntryES2_ET0_T_S4_S3_.exit34.i ], [ 1, %bb.h ]
   %i.bh = load ptr, ptr %i.az, align 8, !tbaa !49
   %i.bi = load ptr, ptr %i.at, align 8, !tbaa !49
-  %gepdiff.i = shl nuw nsw i64 %5, 6
+  %gepdiff.i = shl nuw nsw i64 %.pre-phi44, 6
   call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bi, ptr align 8 %i.bh, i64 %gepdiff.i, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseINS_13DbgRangeEntryELb1EE18uninitialized_moveIPS1_S4_EEvT_S5_T0_.exit.i
 
