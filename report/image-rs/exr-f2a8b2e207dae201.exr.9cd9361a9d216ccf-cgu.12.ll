@@ -202,24 +202,22 @@ bb.e:                                             ; preds = %_RINvNtCsj6eKBz9Db1
 define internal void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute14AttributeValueEBH_(ptr noalias nofree noundef align 8 dereferenceable(352) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !7, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
-    i64 0, label %bb.c
-    i64 1, label %bb.d
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
     i64 2, label %bb.d
     i64 3, label %bb.d
     i64 4, label %bb.d
     i64 5, label %bb.d
     i64 6, label %bb.d
     i64 7, label %bb.d
-    i64 8, label %bb.e
-    i64 9, label %bb.d
+    i64 8, label %bb.d
+    i64 9, label %bb.e
     i64 10, label %bb.d
-    i64 11, label %bb.h
-    i64 12, label %bb.d
+    i64 11, label %bb.d
+    i64 12, label %bb.h
     i64 13, label %bb.d
-    i64 14, label %bb.k
-    i64 15, label %bb.d
+    i64 14, label %bb.d
+    i64 15, label %bb.k
     i64 16, label %bb.d
     i64 17, label %bb.d
     i64 18, label %bb.d
@@ -228,7 +226,9 @@ bb.a:
     i64 21, label %bb.d
     i64 22, label %bb.d
     i64 23, label %bb.d
-    i64 24, label %bb.l
+    i64 24, label %bb.d
+    i64 25, label %bb.l
+    i64 0, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -236,11 +236,11 @@ bb.b:                                             ; preds = %bb.a
   invoke void @_RNvXsv_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecAhj18_ENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropCsdsTQD3x2eOp_3exr(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.b)
           to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEBH_.exit unwind label %bb.o
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   tail call void @_RNvXsv_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecANtNtNtCsdsTQD3x2eOp_3exr4meta9attribute18ChannelDescriptionj5_ENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropBO_(ptr noalias nofree noundef nonnull align 8 dereferenceable(352) %0)
   br label %bb.d
 
-bb.d:                                             ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEBH_.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEBH_.exit2, %bb.k, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEEB1e_.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute7PreviewEBH_.exit, %bb.c, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
+bb.d:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEBH_.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEBH_.exit2, %bb.k, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEEB1e_.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute7PreviewEBH_.exit, %bb.c
   ret void
 
 bb.e:                                             ; preds = %bb.a
@@ -643,40 +643,40 @@ bb.a:
   %i.y = alloca [8 x i8], align 8                 ; 4 uses
   %i.z = alloca [8 x i8], align 8                 ; 4 uses
   %i.aa = load i64, ptr %0, align 8, !range !7, !noundef !5
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.aa, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.aa, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
+    i64 3, label %bb.d
+    i64 4, label %bb.e
+    i64 5, label %bb.f
+    i64 6, label %bb.g
+    i64 7, label %bb.h
+    i64 8, label %bb.i
+    i64 9, label %bb.j
+    i64 10, label %bb.k
+    i64 11, label %bb.l
+    i64 12, label %bb.m
+    i64 13, label %bb.n
+    i64 14, label %bb.o
+    i64 15, label %bb.p
+    i64 16, label %bb.q
+    i64 17, label %bb.r
+    i64 18, label %bb.s
+    i64 19, label %bb.t
+    i64 20, label %bb.u
+    i64 21, label %bb.v
+    i64 22, label %bb.w
+    i64 23, label %bb.x
+    i64 24, label %bb.y
+    i64 25, label %bb.z
+    i64 26, label %bb.aa
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.e
-    i64 4, label %bb.f
-    i64 5, label %bb.g
-    i64 6, label %bb.h
-    i64 7, label %bb.i
-    i64 8, label %bb.j
-    i64 9, label %bb.k
-    i64 10, label %bb.l
-    i64 11, label %bb.m
-    i64 12, label %bb.n
-    i64 13, label %bb.o
-    i64 14, label %bb.p
-    i64 15, label %bb.q
-    i64 16, label %bb.r
-    i64 17, label %bb.s
-    i64 18, label %bb.t
-    i64 19, label %bb.u
-    i64 20, label %bb.v
-    i64 21, label %bb.w
-    i64 22, label %bb.x
-    i64 23, label %bb.y
-    i64 24, label %bb.z
-    i64 25, label %bb.aa
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
   store ptr %0, ptr %i.z, align 8
   %i.ab = call noundef zeroext i1 @_RNvMsa_NtCsj6eKBz9Db1c_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @153, i64 noundef 11, ptr noundef nonnull %i.z, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @152)

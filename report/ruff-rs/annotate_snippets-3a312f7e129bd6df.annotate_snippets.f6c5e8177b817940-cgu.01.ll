@@ -204,11 +204,15 @@ bb.h:                                             ; preds = %.body
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayLineEBH_(ptr noalias noundef nonnull align 8 dereferenceable(104) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !75 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !9, !noundef !4
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.d
+    i64 2, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -220,7 +224,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list19DisplayTextFragmentENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBR_(ptr noalias noundef nonnull align 8 dereferenceable(56) %i.b)
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list14DisplayRawLineEBH_.exit
 
-bb.d:                                             ; preds = %bb.a
+bb.d:                                             ; preds = %bb.a, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayMarkENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBR_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.e)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayMarkEEB1d_.exit unwind label %bb.f
@@ -623,11 +627,15 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCslbzaBBLIgs6_17annotate_snippets8
   %i.n = getelementptr inbounds nuw [104 x i8], ptr %i.j, i64 %.sroa.0.0.i.i.i.i39.i ; 8 uses
   %i.o = add nuw nsw i64 %.sroa.0.0.i.i.i.i39.i, 1 ; 4 uses
   %i.p = load i64, ptr %i.n, align 8, !range !9, !alias.scope !317, !noalias !318, !noundef !4
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.p, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.p, label %default.unreachable [
+    i64 1, label %bb.d
+    i64 2, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %.lr.ph.i
+  unreachable
 
 bb.b:                                             ; preds = %.lr.ph.i
   %i.q = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 2 uses
@@ -639,7 +647,7 @@ bb.c:                                             ; preds = %bb.b
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list19DisplayTextFragmentENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBR_(ptr noalias noundef nonnull align 8 dereferenceable(56) %i.q)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayLineEBH_.exit.i unwind label %bb.l, !noalias !318
 
-bb.d:                                             ; preds = %.lr.ph.i
+bb.d:                                             ; preds = %.lr.ph.i, %.lr.ph.i
   %i.t = getelementptr inbounds nuw i8, ptr %i.n, i64 16
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayMarkENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropBR_(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.t)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCslbzaBBLIgs6_17annotate_snippets8renderer12display_list11DisplayMarkEEB1d_.exit.i.i unwind label %bb.f, !noalias !318

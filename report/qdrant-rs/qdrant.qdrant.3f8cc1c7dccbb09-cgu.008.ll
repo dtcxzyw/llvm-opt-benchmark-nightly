@@ -204,11 +204,15 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsG258MDvU3F_3std3ffi6os_str8OsStr
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler12UpdateSignalECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !55, !noundef !32 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.j
+    i64 2, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit
     i64 0, label %bb.j
-    i64 1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
@@ -259,7 +263,7 @@ common.resume:                                    ; preds = %.body2.i, %bb.c, %b
   %common.resume.op = phi { ptr, i32 } [ %i.c, %bb.c ], [ %i.c, %bb.e ], [ %i.c, %bb.d ], [ %.pn.i, %.body2.i ]
   resume { ptr, i32 } %common.resume.op
 
-bb.j:                                             ; preds = %bb.a
+bb.j:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7780)
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56
   %.val.i = load ptr, ptr %i.m, align 8, !alias.scope !7780, !align !31, !noundef !32 ; 4 uses
@@ -352,7 +356,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_ha
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCslmvYCXbQjWR_6common7counter20hardware_accumulator16HwMeasurementAccECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef align 8 dereferenceable(32) %i.ae)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.h, %bb.g, %bb.f, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler13OperationDataECsl8OoimOLbh_6qdrant.exit, %bb.a
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.h, %bb.g, %bb.f, %bb.a, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler13OperationDataECsl8OoimOLbh_6qdrant.exit
   ret void
 }
 
@@ -755,7 +759,7 @@ bb.a:
     i8 5, label %bb.ar
   ]
 
-default.unreachable173:                           ; preds = %_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtNtCsPYQCUnoTxQ_10collection6shards11replica_set17replica_set_state12ReplicaStateE3getyECsl8OoimOLbh_6qdrant.exit, %5, %3, %bb.ar, %bb.j, %bb.f, %bb.a
+default.unreachable173:                           ; preds = %_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtNtCsPYQCUnoTxQ_10collection6shards11replica_set17replica_set_state12ReplicaStateE3getyECsl8OoimOLbh_6qdrant.exit, %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i, %bb.cx, %bb.ar, %bb.j, %bb.f, %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
@@ -1158,7 +1162,7 @@ bb.cs:                                            ; preds = %bb.cp
   unreachable
 
 bb.ct:                                            ; preds = %bb.cr, %bb.cq, %bb.cm, %bb.cl
-  %.val51.i = load ptr, ptr %i.ix, align 8, !noalias !13221, !noundef !32 ; 74 uses
+  %.val51.i = load ptr, ptr %i.ix, align 8, !noalias !13221, !noundef !32 ; 80 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !13233)
   call void @llvm.experimental.noalias.scope.decl(metadata !13234)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.530.i.i.i)
@@ -1197,22 +1201,19 @@ bb.cw:                                            ; preds = %bb.cv
 
 bb.cx:                                            ; preds = %bb.cw, %bb.cv
   %i.jy = getelementptr inbounds nuw i8, ptr %.val51.i, i64 144
-  %i.jz = load i32, ptr %i.jy, align 8, !range !13243, !alias.scope !13241, !noalias !13222, !noundef !32 ; 3 uses
-  %.not29.i.i.i.i = icmp eq i32 %i.jz, -1
-  br i1 %.not29.i.i.i.i, label %_RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i.i, label %3
-
-3:                                                ; preds = %bb.cx
-  %narrow33.i.i.i.i = call i32 @llvm.usub.sat.i32(i32 %i.jz, i32 1)
-  %4 = getelementptr inbounds nuw i8, ptr %.val51.i, i64 148 ; 4 uses
-  switch i32 %narrow33.i.i.i.i, label %default.unreachable173 [
+  %i.jz = load i32, ptr %i.jy, align 8, !range !13243, !alias.scope !13241, !noalias !13222, !noundef !32 ; 2 uses
+  switch i32 %i.jz, label %default.unreachable173 [
+    i32 -1, label %_RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i.i
+    i32 1, label %bb.cy
+    i32 2, label %bb.cz
+    i32 3, label %bb.da
+    i32 4, label %bb.db
     i32 0, label %bb.cy
-    i32 1, label %bb.cz
-    i32 2, label %bb.da
-    i32 3, label %bb.db
   ]
 
-bb.cy:                                            ; preds = %3
-  %i.ka = load i32, ptr %4, align 4, !alias.scope !13241, !noalias !13222
+bb.cy:                                            ; preds = %bb.cx, %bb.cx
+  %3 = getelementptr inbounds nuw i8, ptr %.val51.i, i64 148
+  %i.ka = load i32, ptr %3, align 4, !alias.scope !13241, !noalias !13222
   %i.kb = getelementptr inbounds nuw i8, ptr %.val51.i, i64 152
   %i.kc = load i16, ptr %i.kb, align 8, !alias.scope !13241, !noalias !13222
   %i.kd = zext i16 %i.kc to i64
@@ -1221,16 +1222,19 @@ bb.cy:                                            ; preds = %3
   %.sroa.424.sroa.0.0.insert.insert.i.i.i.i = or disjoint i64 %i.ke, %.sroa.424.sroa.0.0.insert.ext.i.i.i.i
   br label %_RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i.i
 
-bb.cz:                                            ; preds = %3
-  %.sroa.7.0.copyload18.i.i.i.i = load i64, ptr %4, align 4, !alias.scope !13241, !noalias !13222
+bb.cz:                                            ; preds = %bb.cx
+  %.sroa.7.0..sroa_idx17.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val51.i, i64 148
+  %.sroa.7.0.copyload18.i.i.i.i = load i64, ptr %.sroa.7.0..sroa_idx17.i.i.i.i, align 4, !alias.scope !13241, !noalias !13222
   br label %_RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i.i
 
-bb.da:                                            ; preds = %3
-  %.sroa.7.0.copyload20.i.i.i.i = load i64, ptr %4, align 4, !alias.scope !13241, !noalias !13222
+bb.da:                                            ; preds = %bb.cx
+  %.sroa.7.0..sroa_idx19.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val51.i, i64 148
+  %.sroa.7.0.copyload20.i.i.i.i = load i64, ptr %.sroa.7.0..sroa_idx19.i.i.i.i, align 4, !alias.scope !13241, !noalias !13222
   br label %_RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i.i
 
-bb.db:                                            ; preds = %3
-  %.sroa.7.0.copyload22.i.i.i.i = load i64, ptr %4, align 4, !alias.scope !13241, !noalias !13222
+bb.db:                                            ; preds = %bb.cx
+  %.sroa.7.0..sroa_idx21.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val51.i, i64 148
+  %.sroa.7.0.copyload22.i.i.i.i = load i64, ptr %.sroa.7.0..sroa_idx21.i.i.i.i, align 4, !alias.scope !13241, !noalias !13222
   br label %_RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i.i
 
 _RNvXs3L_NtNtCsPYQCUnoTxQ_10collection10operations5typesNtB6_12VectorParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i.i: ; preds = %bb.db, %bb.da, %bb.cz, %bb.cy, %bb.cx
@@ -1370,18 +1374,14 @@ _RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKar
   %i.mo = getelementptr inbounds nuw i8, ptr %.val51.i, i64 720
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, ptr noundef nonnull readonly align 8 dereferenceable(24) %i.mo, i64 24, i1 false), !noalias !13245
   %i.mp = getelementptr inbounds nuw i8, ptr %.val51.i, i64 744
-  %i.mq = load i32, ptr %i.mp, align 8, !range !13243, !alias.scope !13234, !noalias !13222, !noundef !32 ; 3 uses
-  %.not.i88.i = icmp eq i32 %i.mq, -1
-  br i1 %.not.i88.i, label %bb.di, label %5
-
-5:                                                ; preds = %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i
-  %narrow54.i.i = call i32 @llvm.usub.sat.i32(i32 %i.mq, i32 1)
-  %6 = getelementptr inbounds nuw i8, ptr %.val51.i, i64 748 ; 4 uses
-  switch i32 %narrow54.i.i, label %default.unreachable173 [
+  %i.mq = load i32, ptr %i.mp, align 8, !range !13243, !alias.scope !13234, !noalias !13222, !noundef !32 ; 2 uses
+  switch i32 %i.mq, label %default.unreachable173 [
+    i32 -1, label %bb.di
+    i32 1, label %bb.dj
+    i32 2, label %bb.dk
+    i32 3, label %bb.dl
+    i32 4, label %bb.dm
     i32 0, label %bb.dj
-    i32 1, label %bb.dk
-    i32 2, label %bb.dl
-    i32 3, label %bb.dm
   ]
 
 bb.di:                                            ; preds = %bb.dm, %bb.dl, %bb.dk, %bb.dj, %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i
@@ -1392,8 +1392,9 @@ bb.di:                                            ; preds = %bb.dm, %bb.dl, %bb.
   %.not37.i.i = icmp eq i64 %i.ms, 2
   br i1 %.not37.i.i, label %bb.du, label %bb.dn
 
-bb.dj:                                            ; preds = %5
-  %i.mt = load i32, ptr %6, align 4, !alias.scope !13234, !noalias !13222
+bb.dj:                                            ; preds = %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i, %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i
+  %4 = getelementptr inbounds nuw i8, ptr %.val51.i, i64 748
+  %i.mt = load i32, ptr %4, align 4, !alias.scope !13234, !noalias !13222
   %i.mu = getelementptr inbounds nuw i8, ptr %.val51.i, i64 752
   %i.mv = load i16, ptr %i.mu, align 8, !alias.scope !13234, !noalias !13222
   %i.mw = zext i16 %i.mv to i64
@@ -1402,16 +1403,19 @@ bb.dj:                                            ; preds = %5
   %.sroa.424.sroa.0.0.insert.insert.i.i = or disjoint i64 %i.mx, %.sroa.424.sroa.0.0.insert.ext.i.i
   br label %bb.di
 
-bb.dk:                                            ; preds = %5
-  %.sroa.716.0.copyload18.i.i = load i64, ptr %6, align 4, !alias.scope !13234, !noalias !13222
+bb.dk:                                            ; preds = %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i
+  %.sroa.716.0..sroa_idx17.i.i = getelementptr inbounds nuw i8, ptr %.val51.i, i64 748
+  %.sroa.716.0.copyload18.i.i = load i64, ptr %.sroa.716.0..sroa_idx17.i.i, align 4, !alias.scope !13234, !noalias !13222
   br label %bb.di
 
-bb.dl:                                            ; preds = %5
-  %.sroa.716.0.copyload20.i.i = load i64, ptr %6, align 4, !alias.scope !13234, !noalias !13222
+bb.dl:                                            ; preds = %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i
+  %.sroa.716.0..sroa_idx19.i.i = getelementptr inbounds nuw i8, ptr %.val51.i, i64 748
+  %.sroa.716.0.copyload20.i.i = load i64, ptr %.sroa.716.0..sroa_idx19.i.i, align 4, !alias.scope !13234, !noalias !13222
   br label %bb.di
 
-bb.dm:                                            ; preds = %5
-  %.sroa.716.0.copyload22.i.i = load i64, ptr %6, align 4, !alias.scope !13234, !noalias !13222
+bb.dm:                                            ; preds = %_RNvXsq_NtCsPYQCUnoTxQ_10collection6configNtB5_16CollectionParamsNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i.i
+  %.sroa.716.0..sroa_idx21.i.i = getelementptr inbounds nuw i8, ptr %.val51.i, i64 748
+  %.sroa.716.0.copyload22.i.i = load i64, ptr %.sroa.716.0..sroa_idx21.i.i, align 4, !alias.scope !13234, !noalias !13222
   br label %bb.di
 
 bb.dn:                                            ; preds = %bb.di
@@ -1813,9 +1817,6 @@ declare i64 @llvm.umax.i64(i64, i64) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #13
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.usub.sat.i32(i32, i32) #13
 
 attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }

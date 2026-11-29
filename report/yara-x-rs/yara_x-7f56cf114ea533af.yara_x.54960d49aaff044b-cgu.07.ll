@@ -205,18 +205,22 @@ bb.j:                                             ; preds = %.body
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(152) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !36, !noundef !8
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.c
+    i64 2, label %bb.s
     i64 0, label %bb.c
-    i64 1, label %bb.s
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir13RegexpPatternEBH_(ptr noalias nofree noundef align 8 dereferenceable(136) %i.b)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir14LiteralPatternEBH_.exit
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.c)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs7gfv9tzbXmh_6yara_x.exit.i.i unwind label %bb.d
@@ -619,10 +623,9 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs92Y28wVgKBa_7asn1_rs10asn1_types
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCs7gfv9tzbXmh_6yara_x7modules5utils6crypto14PublicKeyErrorEBJ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !52, !noundef !8
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 7)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs92Y28wVgKBa_7asn1_rs5error5ErrorECs7gfv9tzbXmh_6yara_x.exit [
-    i64 2, label %bb.b
-    i64 3, label %bb.f
+  switch i64 %i.a, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs92Y28wVgKBa_7asn1_rs5error5ErrorECs7gfv9tzbXmh_6yara_x.exit [
+    i64 9, label %bb.b
+    i64 10, label %bb.f
   ]
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs92Y28wVgKBa_7asn1_rs5error5ErrorECs7gfv9tzbXmh_6yara_x.exit: ; preds = %_RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i.i.i.i, %bb.i, %bb.f, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs7gfv9tzbXmh_6yara_x.exit.i, %bb.b, %bb.a

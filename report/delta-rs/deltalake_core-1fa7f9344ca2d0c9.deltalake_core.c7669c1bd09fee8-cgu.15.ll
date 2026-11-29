@@ -205,20 +205,21 @@ bb.e:                                             ; preds = %bb.b
 define internal fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtCs4lawaffTVVK_9sqlparser3ast5query11TableFactorECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(616) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !4306 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !130, !noundef !54
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.e
+    i64 3, label %bb.h
+    i64 4, label %bb.i
+    i64 5, label %bb.j
+    i64 6, label %bb.m
+    i64 7, label %bb.n
+    i64 8, label %bb.o
+    i64 9, label %bb.p
+    i64 10, label %bb.w
+    i64 11, label %bb.x
+    i64 12, label %bb.y
+    i64 13, label %bb.z
     i64 0, label %bb.e
-    i64 1, label %bb.h
-    i64 2, label %bb.i
-    i64 3, label %bb.j
-    i64 4, label %bb.m
-    i64 5, label %bb.n
-    i64 6, label %bb.o
-    i64 7, label %bb.p
-    i64 8, label %bb.w
-    i64 9, label %bb.x
-    i64 10, label %bb.y
-    i64 11, label %bb.z
+    i64 1, label %bb.e
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -242,7 +243,7 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNt
   invoke void @_RNvXs1_NtCs6Po7BT7Nknu_5alloc7raw_vecINtB5_6RawVecNtNtCs4lawaffTVVK_9sqlparser3ast14ObjectNamePartENtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4dropCs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.b)
           to label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs4lawaffTVVK_9sqlparser3ast10ObjectNameECs14kWLkQVSKO_14deltalake_core.exit unwind label %bb.fe
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 352 ; 3 uses
   invoke void @_RNvXso_NtCs6Po7BT7Nknu_5alloc3vecINtB5_3VecNtNtCs4lawaffTVVK_9sqlparser3ast14ObjectNamePartENtNtNtCsbvkFyIu7lgC_4core3ops4drop4Drop4dropCs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.e)
           to label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtCs4lawaffTVVK_9sqlparser3ast14ObjectNamePartEECs14kWLkQVSKO_14deltalake_core.exit.i68 unwind label %bb.f

@@ -205,16 +205,16 @@ bb.af:                                            ; preds = %bb.x, %bb.p, %bb.i
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types9ConditionECsPYQCUnoTxQ_10collection(ptr noalias nofree noundef nonnull align 8 dereferenceable(376) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !90, !noundef !35
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.d
+    i64 2, label %bb.e
+    i64 3, label %bb.h
+    i64 4, label %bb.k
+    i64 5, label %bb.o
+    i64 6, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15CustomIdCheckerECsPYQCUnoTxQ_10collection.exit
+    i64 7, label %bb.p
+    i64 8, label %bb.u
     i64 0, label %bb.d
-    i64 1, label %bb.e
-    i64 2, label %bb.h
-    i64 3, label %bb.k
-    i64 4, label %bb.o
-    i64 5, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15CustomIdCheckerECsPYQCUnoTxQ_10collection.exit
-    i64 6, label %bb.p
-    i64 7, label %bb.u
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -232,7 +232,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvMsn_NtCsexYYUdYSQU6_5alloc4syncINtB5_3ArcDNtNtCs607s0NAIaWN_7segment5types24CustomIdCheckerConditionNtNtCskKLDkoKarTP_4core6marker4SendNtB1F_4SyncEL_E9drop_slowBL_(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.b) #28
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15CustomIdCheckerECsPYQCUnoTxQ_10collection.exit
 
-bb.d:                                             ; preds = %bb.a
+bb.d:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types14FieldConditionECsPYQCUnoTxQ_10collection(ptr noalias nofree noundef align 8 dereferenceable(376) %0)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15CustomIdCheckerECsPYQCUnoTxQ_10collection.exit
 
@@ -317,7 +317,7 @@ bb.o:                                             ; preds = %bb.a
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsPYQCUnoTxQ_10collection(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.v)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15CustomIdCheckerECsPYQCUnoTxQ_10collection.exit
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15CustomIdCheckerECsPYQCUnoTxQ_10collection.exit: ; preds = %bb.n, %bb.m, %bb.l, %bb.c, %bb.b, %bb.u, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types6NestedECsPYQCUnoTxQ_10collection.exit, %bb.o, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15IsNullConditionECsPYQCUnoTxQ_10collection.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types16IsEmptyConditionECsPYQCUnoTxQ_10collection.exit, %bb.d, %bb.a
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15CustomIdCheckerECsPYQCUnoTxQ_10collection.exit: ; preds = %bb.n, %bb.m, %bb.l, %bb.c, %bb.b, %bb.a, %bb.u, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types6NestedECsPYQCUnoTxQ_10collection.exit, %bb.o, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types15IsNullConditionECsPYQCUnoTxQ_10collection.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs607s0NAIaWN_7segment5types16IsEmptyConditionECsPYQCUnoTxQ_10collection.exit, %bb.d
   ret void
 
 bb.p:                                             ; preds = %bb.a
@@ -720,11 +720,15 @@ bb.h:                                             ; preds = %bb.c
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler12UpdateSignalEBF_(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !82, !noundef !35 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.j
+    i64 2, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsPYQCUnoTxQ_10collection.exit
     i64 0, label %bb.j
-    i64 1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsPYQCUnoTxQ_10collection.exit
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
@@ -775,7 +779,7 @@ common.resume:                                    ; preds = %.body2.i, %bb.c, %b
   %common.resume.op = phi { ptr, i32 } [ %i.c, %bb.c ], [ %i.c, %bb.e ], [ %i.c, %bb.d ], [ %.pn.i, %.body2.i ]
   resume { ptr, i32 } %common.resume.op
 
-bb.j:                                             ; preds = %bb.a
+bb.j:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !6335)
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56
   %.val.i = load ptr, ptr %i.m, align 8, !alias.scope !6335, !align !36, !noundef !35 ; 4 uses
@@ -868,7 +872,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_ha
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCslmvYCXbQjWR_6common7counter20hardware_accumulator16HwMeasurementAccECsPYQCUnoTxQ_10collection(ptr noalias nofree noundef align 8 dereferenceable(32) %i.ae)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsPYQCUnoTxQ_10collection.exit
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsPYQCUnoTxQ_10collection.exit: ; preds = %bb.h, %bb.g, %bb.f, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler13OperationDataEBF_.exit, %bb.a
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsPYQCUnoTxQ_10collection.exit: ; preds = %bb.h, %bb.g, %bb.f, %bb.a, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler13OperationDataEBF_.exit
   ret void
 }
 
@@ -1271,21 +1275,22 @@ bb.g:                                             ; preds = %bb.a
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant9condition14ConditionOneOfECsPYQCUnoTxQ_10collection(ptr noalias nofree noundef nonnull align 8 dereferenceable(416) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !90, !noundef !35
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant6FilterEECsPYQCUnoTxQ_10collection.exit [
+  switch i64 %i.a, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant6FilterEECsPYQCUnoTxQ_10collection.exit [
+    i64 2, label %bb.b
+    i64 3, label %bb.g
+    i64 4, label %bb.h
+    i64 5, label %bb.i
+    i64 6, label %bb.j
+    i64 7, label %bb.k
+    i64 8, label %bb.p
     i64 0, label %bb.b
-    i64 1, label %bb.g
-    i64 2, label %bb.h
-    i64 3, label %bb.i
-    i64 4, label %bb.j
-    i64 5, label %bb.k
-    i64 6, label %bb.p
+    i64 1, label %bb.b
   ]
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant6FilterEECsPYQCUnoTxQ_10collection.exit: ; preds = %bb.o, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant15NestedConditionECsPYQCUnoTxQ_10collection.exit, %bb.p, %bb.j, %bb.i, %bb.h, %bb.g, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant14FieldConditionECsPYQCUnoTxQ_10collection.exit, %bb.a
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant6FilterEECsPYQCUnoTxQ_10collection.exit: ; preds = %bb.o, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant15NestedConditionECsPYQCUnoTxQ_10collection.exit, %bb.a, %bb.p, %bb.j, %bb.i, %bb.h, %bb.g, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCshMzyYDJGtjv_3api4grpc6qdrant14FieldConditionECsPYQCUnoTxQ_10collection.exit
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 304
   invoke void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsPYQCUnoTxQ_10collection(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.b)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsPYQCUnoTxQ_10collection.exit.i unwind label %bb.c
@@ -1688,22 +1693,23 @@ bb.a:
   %i.k = alloca [32 x i8], align 8                ; 6 uses
   %i.l = alloca [24 x i8], align 8                ; 5 uses
   %i.m = load i64, ptr %1, align 8, !range !90, !noundef !35 ; 3 uses
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.m, i64 2)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.m, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %bb.ar
+    i64 4, label %bb.as
+    i64 5, label %bb.at
+    i64 6, label %bb.au
+    i64 7, label %bb.av
+    i64 8, label %bb.ba
+    i64 9, label %bb.bb
     i64 0, label %bb.b
-    i64 1, label %bb.ar
-    i64 2, label %bb.as
-    i64 3, label %bb.at
-    i64 4, label %bb.au
-    i64 5, label %bb.av
-    i64 6, label %bb.ba
-    i64 7, label %bb.bb
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.e, %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !14633)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !14634
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 304
@@ -2106,23 +2112,23 @@ bb.d:                                             ; preds = %bb.c
   %i.bc = add nuw nsw i64 %.sroa.7.0220, 1
   tail call void @llvm.experimental.noalias.scope.decl(metadata !19020)
   %i.bd = load i64, ptr %.sroa.012.0225, align 8, !range !90, !alias.scope !19020, !noalias !19021, !noundef !35
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.bd, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.bd, label %default.unreachable [
+    i64 1, label %bb.e
+    i64 2, label %bb.as
+    i64 3, label %bb.av
+    i64 4, label %bb.ay
+    i64 5, label %bb.az
+    i64 6, label %bb.ba
+    i64 7, label %bb.bb
+    i64 8, label %bb.bg
+    i64 9, label %bb.bh
     i64 0, label %bb.e
-    i64 1, label %bb.as
-    i64 2, label %bb.av
-    i64 3, label %bb.ay
-    i64 4, label %bb.az
-    i64 5, label %bb.ba
-    i64 6, label %bb.bb
-    i64 7, label %bb.bg
-    i64 8, label %bb.bh
   ]
 
 default.unreachable:                              ; preds = %bb.h, %bb.d
   unreachable
 
-bb.e:                                             ; preds = %bb.d
+bb.e:                                             ; preds = %bb.d, %bb.d
   tail call void @llvm.experimental.noalias.scope.decl(metadata !19022), !noalias !19021
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i35.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !19023
@@ -2525,17 +2531,17 @@ bb.bj:                                            ; preds = %bb.bh
   unreachable
 
 _RNvXsdf_NtCs607s0NAIaWN_7segment5typesNtB6_9ConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit: ; preds = %bb.bi, %.noexc6, %.noexc5, %bb.ba, %.noexc4, %.noexc3, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i
-  %.sroa.22.sroa.0.sroa.0.0 = phi i64 [ %.sroa.54.i.i.sroa.5.0, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %.sroa.5132.0.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %.sroa.5120.0.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %.sroa.583.sroa.0.0.copyload, %.noexc3 ], [ %.sroa.589.0.copyload, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.5138.0.copyload, %.noexc5 ], [ %.sroa.22.sroa.0.sroa.0.0.copyload90, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.22.sroa.11.sroa.0.0 = phi i64 [ %.sroa.56.i.i.sroa.0.0, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %.sroa.9135.24.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %.sroa.9123.24.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %.sroa.785.0.copyload, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.8141.0.copyload, %.noexc5 ], [ %.sroa.22.sroa.11.sroa.0.0.copyload71, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.22.sroa.23.0 = phi i8 [ %i.ef, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.22.sroa.22.0 = phi i8 [ %i.ed, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.22.sroa.20.0 = phi i64 [ %.sroa.59.sroa.4.0.i.i, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.22.sroa.18.0 = phi i64 [ %.sroa.07.0.i.i, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.22.sroa.14.0 = phi i64 [ %i.ca, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.13145.48.copyload, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.22.sroa.12.0 = phi i64 [ %i.ea, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.11143.48.copyload, %.noexc5 ], [ %.sroa.22.sroa.12.0.copyload65, %.noexc6 ], [ undef, %bb.bi ]
-  %.sroa.013.0 = phi i64 [ %.sroa.03.0.i.i, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ 2, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ 3, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ 4, %.noexc3 ], [ 5, %.noexc4 ], [ 6, %bb.ba ], [ 7, %.noexc5 ], [ 8, %.noexc6 ], [ 9, %bb.bi ]
-  %i.fu = phi <2 x i64> [ %i.eh, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %i.en, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %i.et, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %i.ew, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %i.fl, %.noexc5 ], [ %i.fo, %.noexc6 ], [ undef, %bb.bi ]
-  %i.fv = phi <2 x ptr> [ %i.cg, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %i.em, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %i.es, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %i.ev, %.noexc3 ], [ %i.ey, %.noexc4 ], [ %i.fc, %bb.ba ], [ %i.fk, %.noexc5 ], [ %i.fn, %.noexc6 ], [ %i.ft, %bb.bi ]
+  %.sroa.22.sroa.0.sroa.0.0 = phi i64 [ %.sroa.5132.0.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %.sroa.5120.0.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %.sroa.583.sroa.0.0.copyload, %.noexc3 ], [ %.sroa.589.0.copyload, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.5138.0.copyload, %.noexc5 ], [ %.sroa.22.sroa.0.sroa.0.0.copyload90, %.noexc6 ], [ undef, %bb.bi ], [ %.sroa.54.i.i.sroa.5.0, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.22.sroa.11.sroa.0.0 = phi i64 [ %.sroa.9135.24.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %.sroa.9123.24.copyload, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %.sroa.785.0.copyload, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.8141.0.copyload, %.noexc5 ], [ %.sroa.22.sroa.11.sroa.0.0.copyload71, %.noexc6 ], [ undef, %bb.bi ], [ %.sroa.56.i.i.sroa.0.0, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.22.sroa.23.0 = phi i8 [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ], [ %i.ef, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.22.sroa.22.0 = phi i8 [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ], [ %i.ed, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.22.sroa.20.0 = phi i64 [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ], [ %.sroa.59.sroa.4.0.i.i, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.22.sroa.18.0 = phi i64 [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ undef, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ], [ %.sroa.07.0.i.i, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.22.sroa.14.0 = phi i64 [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.13145.48.copyload, %.noexc5 ], [ undef, %.noexc6 ], [ undef, %bb.bi ], [ %i.ca, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.22.sroa.12.0 = phi i64 [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ undef, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ undef, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %.sroa.11143.48.copyload, %.noexc5 ], [ %.sroa.22.sroa.12.0.copyload65, %.noexc6 ], [ undef, %bb.bi ], [ %i.ea, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %.sroa.013.0 = phi i64 [ 2, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ 3, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ 4, %.noexc3 ], [ 5, %.noexc4 ], [ 6, %bb.ba ], [ 7, %.noexc5 ], [ 8, %.noexc6 ], [ 9, %bb.bi ], [ %.sroa.03.0.i.i, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %i.fu = phi <2 x i64> [ %i.en, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %i.et, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %i.ew, %.noexc3 ], [ undef, %.noexc4 ], [ undef, %bb.ba ], [ %i.fl, %.noexc5 ], [ %i.fo, %.noexc6 ], [ undef, %bb.bi ], [ %i.eh, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
+  %i.fv = phi <2 x ptr> [ %i.em, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ], [ %i.es, %_RNvXs5_NtCs607s0NAIaWN_7segment9json_pathNtB5_8JsonPathNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit2.i ], [ %i.ev, %.noexc3 ], [ %i.ey, %.noexc4 ], [ %i.fc, %bb.ba ], [ %i.fk, %.noexc5 ], [ %i.fn, %.noexc6 ], [ %i.ft, %bb.bi ], [ %i.cg, %_RNvXsc9_NtCs607s0NAIaWN_7segment5typesNtB6_14FieldConditionNtNtCskKLDkoKarTP_4core5clone5Clone5clone.exit.i ]
   %i.fw = getelementptr inbounds nuw [376 x i8], ptr %i.ai, i64 %.sroa.7.0220 ; 18 uses
   store i64 %.sroa.013.0, ptr %i.fw, align 8, !noalias !19021
   %.sroa.448.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fw, i64 8

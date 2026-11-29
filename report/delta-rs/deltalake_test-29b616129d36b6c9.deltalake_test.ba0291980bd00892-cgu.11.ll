@@ -202,16 +202,20 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc7raw_vec6R
 define internal fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs4tdlwR1I4n2_7parquet5arrow12async_reader12RequestStateNtNtBJ_5store19ParquetObjectReaderEECsfY7SmN0bPrO_14deltalake_test(ptr noalias noundef nonnull align 8 dereferenceable(96) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !72 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !9, !noundef !4
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_3pin3PinINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultTNtNtNtNtCs4tdlwR1I4n2_7parquet5arrow12async_reader5store19ParquetObjectReaderINtNtB11_3vec3VecNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesEENtNtB2D_6errors12ParquetErrorENtNtB4_6marker4SendEL_EEECsfY7SmN0bPrO_14deltalake_test.exit [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
     i64 0, label %bb.b
-    i64 1, label %bb.c
+    i64 3, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_3pin3PinINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultTNtNtNtNtCs4tdlwR1I4n2_7parquet5arrow12async_reader5store19ParquetObjectReaderINtNtB11_3vec3VecNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesEENtNtB2D_6errors12ParquetErrorENtNtB4_6marker4SendEL_EEECsfY7SmN0bPrO_14deltalake_test.exit
   ]
 
-_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_3pin3PinINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultTNtNtNtNtCs4tdlwR1I4n2_7parquet5arrow12async_reader5store19ParquetObjectReaderINtNtB11_3vec3VecNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesEENtNtB2D_6errors12ParquetErrorENtNtB4_6marker4SendEL_EEECsfY7SmN0bPrO_14deltalake_test.exit: ; preds = %_RNvXs_NtCs6Po7BT7Nknu_5alloc5allocNtB4_6GlobalNtNtCsbvkFyIu7lgC_4core5alloc9Allocator10deallocate.exit.i.i.i, %bb.i, %bb.b, %bb.a
+default.unreachable:                              ; preds = %bb.a
+  unreachable
+
+_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_3pin3PinINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultTNtNtNtNtCs4tdlwR1I4n2_7parquet5arrow12async_reader5store19ParquetObjectReaderINtNtB11_3vec3VecNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesEENtNtB2D_6errors12ParquetErrorENtNtB4_6marker4SendEL_EEECsfY7SmN0bPrO_14deltalake_test.exit: ; preds = %_RNvXs_NtCs6Po7BT7Nknu_5alloc5allocNtB4_6GlobalNtNtCsbvkFyIu7lgC_4core5alloc9Allocator10deallocate.exit.i.i.i, %bb.i, %bb.a, %bb.b
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtNtCs4tdlwR1I4n2_7parquet5arrow12async_reader5store19ParquetObjectReaderECsfY7SmN0bPrO_14deltalake_test(ptr noalias noundef align 8 dereferenceable(96) %0)
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_3pin3PinINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxDNtNtNtB4_6future6future6Futurep6OutputINtNtB4_6result6ResultTNtNtNtNtCs4tdlwR1I4n2_7parquet5arrow12async_reader5store19ParquetObjectReaderINtNtB11_3vec3VecNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesEENtNtB2D_6errors12ParquetErrorENtNtB4_6marker4SendEL_EEECsfY7SmN0bPrO_14deltalake_test.exit
 
@@ -614,17 +618,17 @@ bb.b:                                             ; preds = %.backedge, %bb.a
   %.sroa.7.0.copyload.i.i = load ptr, ptr %.sroa.7.0..sroa_idx.i.i, align 8, !alias.scope !870 ; 3 uses
   %.sroa.8.0.copyload.i.i = load ptr, ptr %.sroa.8.0..sroa_idx.i.i, align 8, !alias.scope !870 ; 3 uses
   store i64 3, ptr %i.r, align 8, !alias.scope !870
-  %3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.0.0.copyload.i.i, i64 1)
-  switch i64 %3, label %bb.c [
+  switch i64 %.sroa.0.0.copyload.i.i, label %bb.c [
+    i64 1, label %bb.d
+    i64 2, label %bb.e
+    i64 3, label %bb.f
     i64 0, label %bb.d
-    i64 1, label %bb.e
-    i64 2, label %bb.f
   ]
 
 bb.c:                                             ; preds = %bb.i, %bb.b
   unreachable
 
-bb.d:                                             ; preds = %bb.b
+bb.d:                                             ; preds = %bb.b, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !871
   store i64 %.sroa.0.0.copyload.i.i, ptr %i.p, align 8, !noalias !871
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6.0..sroa_idx2.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6.0..sroa_idx.i.i, i64 24, i1 false), !noalias !872
@@ -1027,7 +1031,7 @@ bb.bf:                                            ; preds = %bb.f
   br label %_RNCNvXs8_NtNtCs4tdlwR1I4n2_7parquet5arrow12async_readerINtB7_24ParquetRecordBatchStreamNtNtB7_5store19ParquetObjectReaderENtNtCs7cL0Iqqqcdm_12futures_core6stream6Stream9poll_next0CsfY7SmN0bPrO_14deltalake_test.exit.i
 
 _RNvMs9_NtNtCs4tdlwR1I4n2_7parquet5arrow12async_readerINtB5_24ParquetRecordBatchStreamNtNtB5_5store19ParquetObjectReaderE15poll_next_innerCsfY7SmN0bPrO_14deltalake_test.exit.i: ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecINtNtNtB4_3ops5range5RangeyEEECsfY7SmN0bPrO_14deltalake_test.exit.i.i, %bb.z
-  %.sroa.0.3.i = phi i64 [ %.sroa.0.2.i.a, %bb.z ], [ %.sroa.0.0.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecINtNtNtB4_3ops5range5RangeyEEECsfY7SmN0bPrO_14deltalake_test.exit.i.i ] ; 3 uses
+  %.sroa.0.3.i = phi i64 [ %.sroa.0.0.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecINtNtNtB4_3ops5range5RangeyEEECsfY7SmN0bPrO_14deltalake_test.exit.i.i ], [ %.sroa.0.2.i.a, %bb.z ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !869
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !869
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !869
@@ -1429,9 +1433,6 @@ declare noundef zeroext i1 @_RNvMs5_NtNtCsbvkFyIu7lgC_4core3fmt8buildersNtB5_9De
 
 ; Function Attrs: nonlazybind uwtable
 declare { i64, ptr } @_RNvXs3_NtNtNtCs2pqxYH9ZEk8_3std3sys5stdio4unixNtB5_6StderrNtNtBb_2io5Write5write(ptr noalias noundef nonnull, ptr noalias noundef nonnull readonly captures(address, read_provenance), i64 noundef range(i64 0, -9223372036854775808)) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #23
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #26

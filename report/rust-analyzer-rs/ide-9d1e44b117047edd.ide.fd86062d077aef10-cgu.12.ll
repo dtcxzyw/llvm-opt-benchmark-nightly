@@ -204,21 +204,25 @@ bb.a:
   %i.j = mul i64 %i.i, -1065810590584100411
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1637)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1638)
-  %i.k = load i64, ptr %1, align 8, !range !1639, !alias.scope !1640, !noalias !1634, !noundef !17
-  %i.l = tail call i64 @llvm.usub.sat.i64(i64 %i.k, i64 4) ; 2 uses
+  %i.k = load i64, ptr %1, align 8, !range !1639, !alias.scope !1640, !noalias !1634, !noundef !17 ; 2 uses
+  %i.l = tail call i64 @llvm.usub.sat.i64(i64 %i.k, i64 4)
   %i.m = add i64 %i.l, %i.j
   %i.n = mul i64 %i.m, -1065810590584100411       ; 3 uses
   store i64 %i.n, ptr %i.a, align 8, !alias.scope !1641
-  switch i64 %i.l, label %default.unreachable [
+  switch i64 %i.k, label %default.unreachable [
+    i64 4, label %bb.b
+    i64 5, label %bb.c
+    i64 6, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
+    i64 1, label %bb.b
+    i64 2, label %bb.b
+    i64 3, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   call fastcc void @_RINvXs4_NtCslLuZgPVt6hg_3ide9runnablesNtB6_8RunnableNtNtCshzWfHUSfYae_4core4hash4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherEB8_(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(160) %1, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.a) #50
   br label %_RINvXs3_NtNtCshzWfHUSfYae_4core4hash5implsRNtNtCslLuZgPVt6hg_3ide11annotations10AnnotationNtB8_4Hash4hashNtCsh04pLiDBs3j_10rustc_hash8FxHasherEBJ_.exit
 

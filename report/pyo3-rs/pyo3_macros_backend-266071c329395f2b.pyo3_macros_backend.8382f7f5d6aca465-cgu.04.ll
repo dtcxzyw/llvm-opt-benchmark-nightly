@@ -202,17 +202,18 @@ bb.aw:                                            ; preds = %bb.au
 
 bb.ax:                                            ; preds = %bb.aw
   %i.df = load i64, ptr %1, align 8
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.df, i64 2)
-  switch i64 %2, label %bb.ay [
+  switch i64 %i.df, label %bb.ay [
+    i64 2, label %bb.az
+    i64 3, label %bb.ba
+    i64 4, label %bb.bb
     i64 0, label %bb.az
-    i64 1, label %bb.ba
-    i64 2, label %bb.bb
+    i64 1, label %bb.az
   ]
 
 bb.ay:                                            ; preds = %bb.ax
   unreachable
 
-bb.az:                                            ; preds = %bb.ax
+bb.az:                                            ; preds = %bb.ax, %bb.ax, %bb.ax
   %i.dg = getelementptr inbounds nuw i8, ptr %i.bn, i64 96 ; 3 uses
   %i.dh = load ptr, ptr %i.dg, align 8
   %.not11 = icmp eq ptr %i.dh, null
@@ -614,9 +615,6 @@ declare void @_RNvXsp_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtCs3FigHW6Y7TR_1
 
 ; Function Attrs: inlinehint nonlazybind uwtable
 declare void @_RNvXsq_NtCskKLDkoKarTP_4core6resultINtB5_6ResultNtCs3FigHW6Y7TR_11proc_macro25IdentNtNtCs1QQTzni0HOp_3syn5error5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_zNtBM_8LexErrorEE13from_residualCsbi23obv45GP_19pyo3_macros_backend(ptr sret([32 x i8]) align 8, ptr align 8, ptr align 8) unnamed_addr #1
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #16
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.start.p0(ptr captures(none)) #10

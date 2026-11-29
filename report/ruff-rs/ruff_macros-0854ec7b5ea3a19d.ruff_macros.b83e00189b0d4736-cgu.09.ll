@@ -202,10 +202,11 @@ bb.o:                                             ; preds = %.body11
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfq6Q4Do6HaX_3syn6derive4DataECsfOIrz68VyyU_11ruff_macros(ptr noalias noundef nonnull align 8 dereferenceable(72) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !1451 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !1452, !noundef !14
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.h
+    i64 3, label %bb.i
     i64 0, label %bb.h
-    i64 1, label %bb.i
+    i64 1, label %bb.h
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -257,7 +258,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfq6Q4Do6HaX_3syn6derive9DataUnionE
   tail call fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc5boxed3BoxNtNtCsfq6Q4Do6HaX_3syn4data5FieldEEECsfOIrz68VyyU_11ruff_macros(ptr %.val.i.i.i)
   br label %bb.o
 
-bb.h:                                             ; preds = %bb.a
+bb.h:                                             ; preds = %bb.a, %bb.a, %bb.a
   tail call fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfq6Q4Do6HaX_3syn4data6FieldsECsfOIrz68VyyU_11ruff_macros(ptr noalias noundef nonnull align 8 dereferenceable(72) %0)
   br label %bb.o
 
@@ -660,19 +661,19 @@ _RINvXsS_NtCs4NRVxsYgnAr_4core6optionINtB6_6OptionNtNtCsfq6Q4Do6HaX_3syn5token6U
   call void @llvm.experimental.noalias.scope.decl(metadata !2688)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cp), !noalias !2689
   %i.fj = load i64, ptr %.sroa.0.03.i.i.i, align 8, !range !2690, !alias.scope !2691, !noalias !2692, !noundef !14
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.fj, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.fj, label %default.unreachable [
+    i64 1, label %bb.l
+    i64 2, label %bb.n
+    i64 3, label %bb.t
+    i64 4, label %bb.v
+    i64 5, label %bb.x
     i64 0, label %bb.l
-    i64 1, label %bb.n
-    i64 2, label %bb.t
-    i64 3, label %bb.v
-    i64 4, label %bb.x
   ]
 
 default.unreachable:                              ; preds = %.lr.ph.i.i.i41, %.lr.ph.i.i.i15, %bb.n, %.lr.ph.i.i.i
   unreachable
 
-bb.l:                                             ; preds = %.lr.ph.i.i.i
+bb.l:                                             ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.co), !noalias !2693
   store i8 0, ptr %i.co, align 1, !noalias !2693
   call fastcc void @_RNvXs3_NtNtCs4NRVxsYgnAr_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsfOIrz68VyyU_11ruff_macros(ptr noalias noundef nonnull align 8 dereferenceable(72) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.co, i64 noundef 1), !noalias !2688

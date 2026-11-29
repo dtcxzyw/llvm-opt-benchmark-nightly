@@ -204,18 +204,22 @@ _RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_
   %i.v = add i64 %.sroa.107.027.i.i, -1           ; 2 uses
   %i.w = getelementptr inbounds i8, ptr %i.u, i64 -160
   %i.x = load i64, ptr %i.w, align 8, !range !2929, !alias.scope !2930, !noalias !2926, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.x, i64 1)
-  switch i64 %1, label %bb.e [
+  switch i64 %i.x, label %default.unreachable [
+    i64 1, label %bb.f
+    i64 2, label %bb.aa
     i64 0, label %bb.f
-    i64 1, label %bb.aa
+    i64 3, label %bb.e
   ]
+
+default.unreachable:                              ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECs4KzxGwe94yc_9yara_x_ls.exit.i.i
+  unreachable
 
 bb.e:                                             ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECs4KzxGwe94yc_9yara_x_ls.exit.i.i
   %i.y = getelementptr inbounds i8, ptr %i.u, i64 -152
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir13RegexpPatternECs4KzxGwe94yc_9yara_x_ls(ptr noalias nofree noundef align 8 dereferenceable(136) %i.y), !noalias !2926
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBG_9PatternIdEECs4KzxGwe94yc_9yara_x_ls.exit.i.i
 
-bb.f:                                             ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECs4KzxGwe94yc_9yara_x_ls.exit.i.i
+bb.f:                                             ; preds = %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECs4KzxGwe94yc_9yara_x_ls.exit.i.i, %_RINvMsi_NtCsjqcU1oJFKXj_9hashbrown3rawINtB6_12RawIterRangeTNtNtNtCs7gfv9tzbXmh_6yara_x8compiler2ir7PatternNtBZ_9PatternIdEE9next_implKb0_ECs4KzxGwe94yc_9yara_x_ls.exit.i.i
   %i.z = getelementptr inbounds i8, ptr %i.u, i64 -112 ; 3 uses
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs4KzxGwe94yc_9yara_x_ls(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.z)
           to label %bb.i unwind label %bb.g, !noalias !2926
@@ -617,9 +621,6 @@ declare hidden void @_RNvXNtNtCsexYYUdYSQU6_5alloc5boxed4iterINtB4_3BoxDNtNtNtNt
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden noundef nonnull align 8 ptr @_RNvMs4_NtNtCsexYYUdYSQU6_5alloc11collections9vec_dequeINtB5_8VecDequeNtNtCsbRBQYsxaRdD_10yara_x_fmt6tokens5TokenE13push_back_mutCs4KzxGwe94yc_9yara_x_ls(ptr noalias nofree noundef align 8 dereferenceable(32), ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(32)) unnamed_addr #2
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #26
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #34

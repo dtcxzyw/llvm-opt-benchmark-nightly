@@ -200,19 +200,19 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit18visit_foreign_itemNtNtCshVzvyy7iigg_12salsa_macros12tracked_impl13UsedLifetimesEBW_(ptr align 8 %0, ptr align 8 %1) unnamed_addr #0 !guid !372 {
 bb.a:
   %i.a = load i64, ptr %1, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %2, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
+    i64 5, label %bb.g
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
-    i64 4, label %bb.g
   ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   tail call void @_RNvYNtNtCshVzvyy7iigg_12salsa_macros12tracked_impl13UsedLifetimesNtNtNtCs3Eghgi3KVFH_3syn3gen5visit5Visit21visit_foreign_item_fnB6_(ptr align 8 %0, ptr nonnull align 8 %1)
   br label %bb.h
 
@@ -244,19 +244,19 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e,
 define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit18visit_foreign_itemNtNtCshVzvyy7iigg_12salsa_macros5xform14LifetimeFinderEBW_(ptr align 8 %0, ptr align 8 %1) unnamed_addr #0 !guid !373 {
 bb.a:
   %i.a = load i64, ptr %1, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %2, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
+    i64 5, label %bb.g
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
-    i64 4, label %bb.g
   ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   tail call void @_RNvYNtNtCshVzvyy7iigg_12salsa_macros5xform14LifetimeFinderNtNtNtCs3Eghgi3KVFH_3syn3gen5visit5Visit21visit_foreign_item_fnB6_(ptr align 8 %0, ptr nonnull align 8 %1)
   br label %bb.h
 
@@ -288,19 +288,19 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.e,
 define hidden void @_RINvNtNtCs3Eghgi3KVFH_3syn3gen5visit18visit_foreign_itemNtNvNtCshVzvyy7iigg_12salsa_macros11salsa_value20type_uses_type_param13UsesTypeParamEBY_(ptr align 8 %0, ptr align 8 %1) unnamed_addr #0 !guid !374 {
 bb.a:
   %i.a = load i64, ptr %1, align 8
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %2, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.e
+    i64 4, label %bb.f
+    i64 5, label %bb.g
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.e
-    i64 3, label %bb.f
-    i64 4, label %bb.g
   ]
 
 bb.b:                                             ; preds = %bb.a
   unreachable
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   tail call void @_RNvYNtNvNtCshVzvyy7iigg_12salsa_macros11salsa_value20type_uses_type_param13UsesTypeParamNtNtNtCs3Eghgi3KVFH_3syn3gen5visit5Visit21visit_foreign_item_fnB8_(ptr align 8 %0, ptr nonnull align 8 %1)
   br label %bb.h
 

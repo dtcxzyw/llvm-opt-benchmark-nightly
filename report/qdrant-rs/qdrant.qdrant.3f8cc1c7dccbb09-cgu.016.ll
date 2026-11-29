@@ -202,11 +202,11 @@ bb.a:
   %i.b = alloca [16 x i8], align 8                ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1027)
   %i.c = load i64, ptr %0, align 8, !range !39, !alias.scope !1027, !noundef !33
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.c, label %bb.b [
+    i64 1, label %bb.h
+    i64 2, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs38lzWNSsbR5_12tokio_rustls6common9handshake12MidHandshakeINtNtBI_6server9TlsStreamNtNtNtNtCsjZG7hsAZr3B_5tokio3net3tcp6stream9TcpStreamEEECsl8OoimOLbh_6qdrant.exit
+    i64 3, label %bb.i
     i64 0, label %bb.h
-    i64 1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs38lzWNSsbR5_12tokio_rustls6common9handshake12MidHandshakeINtNtBI_6server9TlsStreamNtNtNtNtCsjZG7hsAZr3B_5tokio3net3tcp6stream9TcpStreamEEECsl8OoimOLbh_6qdrant.exit
-    i64 2, label %bb.i
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -250,7 +250,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio2io12poll_eve
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsjZG7hsAZr3B_5tokio7runtime2io12registration12RegistrationECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.d)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtNtCsjZG7hsAZr3B_5tokio3net3tcp6stream9TcpStreamECsl8OoimOLbh_6qdrant.exit.i unwind label %bb.w
 
-bb.h:                                             ; preds = %bb.a
+bb.h:                                             ; preds = %bb.a, %bb.a
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs38lzWNSsbR5_12tokio_rustls6server9TlsStreamNtNtNtNtCsjZG7hsAZr3B_5tokio3net3tcp6stream9TcpStreamEECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(1208) %0)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs38lzWNSsbR5_12tokio_rustls6common9handshake12MidHandshakeINtNtBI_6server9TlsStreamNtNtNtNtCsjZG7hsAZr3B_5tokio3net3tcp6stream9TcpStreamEEECsl8OoimOLbh_6qdrant.exit
 
@@ -653,11 +653,15 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc4sync3ArcNtNtCs
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler12UpdateSignalECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !56, !noundef !33 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.j
+    i64 2, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit
     i64 0, label %bb.j
-    i64 1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
@@ -708,7 +712,7 @@ common.resume:                                    ; preds = %.body2.i, %bb.c, %b
   %common.resume.op = phi { ptr, i32 } [ %i.c, %bb.c ], [ %i.c, %bb.e ], [ %i.c, %bb.d ], [ %.pn.i, %.body2.i ]
   resume { ptr, i32 } %common.resume.op
 
-bb.j:                                             ; preds = %bb.a
+bb.j:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !12523)
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56
   %.val.i = load ptr, ptr %i.m, align 8, !alias.scope !12523, !align !32, !noundef !33 ; 4 uses
@@ -801,7 +805,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_ha
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCslmvYCXbQjWR_6common7counter20hardware_accumulator16HwMeasurementAccECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef align 8 dereferenceable(32) %i.ae)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.h, %bb.g, %bb.f, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler13OperationDataECsl8OoimOLbh_6qdrant.exit, %bb.a
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsjZG7hsAZr3B_5tokio4sync7oneshot6SenderuEECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.h, %bb.g, %bb.f, %bb.a, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsPYQCUnoTxQ_10collection14update_handler13OperationDataECsl8OoimOLbh_6qdrant.exit
   ret void
 }
 
@@ -1204,27 +1208,27 @@ bb.h:                                             ; preds = %bb.g
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops24CollectionMetaOperationsECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(896) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !13755, !noundef !33
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops25CreateCollectionOperationECsl8OoimOLbh_6qdrant.exit [
+  switch i64 %i.a, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops25CreateCollectionOperationECsl8OoimOLbh_6qdrant.exit [
+    i64 1, label %bb.b
+    i64 2, label %bb.m
+    i64 3, label %bb.n
+    i64 4, label %bb.q
+    i64 5, label %bb.t
+    i64 6, label %bb.w
+    i64 7, label %bb.z
+    i64 8, label %bb.ac
+    i64 9, label %bb.ad
+    i64 10, label %bb.ae
+    i64 11, label %bb.af
+    i64 12, label %bb.ak
+    i64 13, label %bb.al
     i64 0, label %bb.b
-    i64 1, label %bb.m
-    i64 2, label %bb.n
-    i64 3, label %bb.q
-    i64 4, label %bb.t
-    i64 5, label %bb.w
-    i64 6, label %bb.z
-    i64 7, label %bb.ac
-    i64 8, label %bb.ad
-    i64 9, label %bb.ae
-    i64 10, label %bb.af
-    i64 11, label %bb.ak
-    i64 12, label %bb.al
   ]
 
-_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops25CreateCollectionOperationECsl8OoimOLbh_6qdrant.exit: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsPYQCUnoTxQ_10collection6shards10resharding10ReshardKeyECsl8OoimOLbh_6qdrant.exit.sink.split.i, %bb.aw, %bb.av, %bb.au, %bb.at, %bb.as, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager18shard_distribution25ShardDistributionProposalECsl8OoimOLbh_6qdrant.exit.i.i, %bb.h, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsl8OoimOLbh_6qdrant.exit7, %bb.al, %bb.ak, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops16DropPayloadIndexECsl8OoimOLbh_6qdrant.exit, %bb.ae, %bb.ad, %bb.ac, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops20SetShardReplicaStateECsl8OoimOLbh_6qdrant.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops22ChangeAliasesOperationECsl8OoimOLbh_6qdrant.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops25DeleteCollectionOperationECsl8OoimOLbh_6qdrant.exit, %bb.m, %bb.a
+_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops25CreateCollectionOperationECsl8OoimOLbh_6qdrant.exit: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsPYQCUnoTxQ_10collection6shards10resharding10ReshardKeyECsl8OoimOLbh_6qdrant.exit.sink.split.i, %bb.aw, %bb.av, %bb.au, %bb.at, %bb.as, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager18shard_distribution25ShardDistributionProposalECsl8OoimOLbh_6qdrant.exit.i.i, %bb.h, %bb.a, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECsl8OoimOLbh_6qdrant.exit7, %bb.al, %bb.ak, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops16DropPayloadIndexECsl8OoimOLbh_6qdrant.exit, %bb.ae, %bb.ad, %bb.ac, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops20SetShardReplicaStateECsl8OoimOLbh_6qdrant.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops22ChangeAliasesOperationECsl8OoimOLbh_6qdrant.exit, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtCsgGgPqgSfnMH_7storage15content_manager19collection_meta_ops25DeleteCollectionOperationECsl8OoimOLbh_6qdrant.exit, %bb.m
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 848 ; 3 uses
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.b)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECsl8OoimOLbh_6qdrant.exit.i.i unwind label %bb.c
@@ -1625,9 +1629,6 @@ declare hidden noundef ptr @_RNvXNtCsTDF2gVAVRz_8arc_swap7ref_cntINtNtCsexYYUdYS
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden void @_RINvMsa_NtCsjpNT60X9mgn_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tablejNtNtNtB8_5alloc5inner6GlobalECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef align 8 dereferenceable(32), ptr noalias nofree noundef nonnull readonly captures(address, read_provenance), i64 noundef, i64 noundef) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #12
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #12

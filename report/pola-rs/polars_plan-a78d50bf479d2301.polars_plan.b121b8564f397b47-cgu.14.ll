@@ -205,13 +205,16 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sU
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !32347 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !32110), !dbg !32347
   %i.ar = load i64, ptr %i.aq, align 16, !dbg !32388, !range !2762, !alias.scope !32111, !noundef !2317
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.ar, i64 4), !dbg !32388
-  switch i64 %1, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python6source13PythonOptionsEBO_.exit [
+  switch i64 %i.ar, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python6source13PythonOptionsEBO_.exit [
+    i64 4, label %bb.t
+    i64 5, label %bb.z
     i64 0, label %bb.t
-    i64 1, label %bb.z
+    i64 1, label %bb.t
+    i64 2, label %bb.t
+    i64 3, label %bb.t
   ], !dbg !32388
 
-bb.t:                                             ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync3ArcSNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECsfcROwRM8ZtH_11polars_plan.exit14.i
+bb.t:                                             ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync3ArcSNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECsfcROwRM8ZtH_11polars_plan.exit14.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync3ArcSNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECsfcROwRM8ZtH_11polars_plan.exit14.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync3ArcSNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECsfcROwRM8ZtH_11polars_plan.exit14.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync3ArcSNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECsfcROwRM8ZtH_11polars_plan.exit14.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync3ArcSNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrEEECsfcROwRM8ZtH_11polars_plan.exit14.i
   tail call void @llvm.experimental.noalias.scope.decl(metadata !32112), !dbg !32388
   invoke fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtCsfcROwRM8ZtH_11polars_plan5plans7expr_ir6ExprIREBM_(ptr noalias noundef nonnull align 16 dereferenceable(128) %i.aq)
           to label %bb.v unwind label %bb.u, !dbg !32389
@@ -614,16 +617,19 @@ bb.bn:                                            ; preds = %bb.ag
 define internal fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python6source15PythonPredicateEBO_(ptr noalias noundef nonnull align 16 dereferenceable(128) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !1071 !guid !34664 {
 bb.a:
   %i.a = load i64, ptr %0, align 16, !dbg !34666, !range !2762, !noundef !2317
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4), !dbg !34666
-  switch i64 %1, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateEBO_.exit [
+  switch i64 %i.a, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateEBO_.exit [
+    i64 4, label %bb.b
+    i64 5, label %bb.i
     i64 0, label %bb.b
-    i64 1, label %bb.i
+    i64 1, label %bb.b
+    i64 2, label %bb.b
+    i64 3, label %bb.b
   ], !dbg !34666
 
-_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateEBO_.exit: ; preds = %bb.f, %bb.e, %bb.i, %bb.a
+_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateEBO_.exit: ; preds = %bb.f, %bb.e, %bb.a, %bb.i
   ret void, !dbg !34666
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !34665), !dbg !34666
   invoke fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtCsfcROwRM8ZtH_11polars_plan5plans7expr_ir6ExprIREBM_(ptr noalias noundef nonnull align 16 dereferenceable(128) %0)
           to label %bb.d unwind label %bb.c, !dbg !34667

@@ -205,11 +205,12 @@ bb.m:                                             ; preds = %bb.j
   %i.ax = getelementptr inbounds nuw [56 x i8], ptr %i.aw, i64 %i.au ; 10 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !990)
   %i.ay = load i64, ptr %i.ax, align 8, !range !27, !alias.scope !990, !noalias !989, !noundef !9 ; 2 uses
-  %1 = call i64 @llvm.usub.sat.i64(i64 %i.ay, i64 2)
-  switch i64 %1, label %bb.n [
+  switch i64 %i.ay, label %bb.n [
+    i64 2, label %bb.ba
+    i64 3, label %bb.bc
+    i64 4, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs6mPptk5f3AV_6notify7inotify12EventLoopMsgECsgZlHlzpN0xi_7uu_tail.exit.i.i.i.i.i.i.i.i
     i64 0, label %bb.ba
-    i64 1, label %bb.bc
-    i64 2, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs6mPptk5f3AV_6notify7inotify12EventLoopMsgECsgZlHlzpN0xi_7uu_tail.exit.i.i.i.i.i.i.i.i
+    i64 1, label %bb.ba
   ]
 
 bb.n:                                             ; preds = %bb.m
@@ -612,7 +613,7 @@ bb.az:                                            ; preds = %_RNCNvXs4_NtNtCs2vK
   call void @_RNvCsjSVV5GABoor_7___rustc14___rust_dealloc(ptr noundef nonnull %.val5.i.i.i.i.i.i.i.i.i, i64 noundef 136, i64 noundef 8) #33, !noalias !991
   br label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueNtNtCs6mPptk5f3AV_6notify7inotify12EventLoopMsgECsgZlHlzpN0xi_7uu_tail.exit.i.i.i.i.i.i.i.i
 
-bb.ba:                                            ; preds = %bb.m
+bb.ba:                                            ; preds = %bb.m, %bb.m, %bb.m
   %i.ha = getelementptr inbounds nuw i8, ptr %i.ax, i64 16
   %.val2.i.i.i.i.i.i.i.i.i = load i64, ptr %i.ha, align 8, !range !10, !alias.scope !990, !noalias !989, !noundef !9 ; 2 uses
   %i.hb = icmp eq i64 %.val2.i.i.i.i.i.i.i.i.i, 0
@@ -1015,15 +1016,15 @@ _RINvXs_NtNtNtCs7tKScEop1B6_5alloc2io4copy14specializationINtNtNtB9_8buffered9bu
   br label %bb.bk
 
 bb.d:                                             ; preds = %_RNCNvXsc_NtNtNtNtCs2vKOLqTMYjT_3std3sys2io11kernel_copy5linuxINtB7_6CopierINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufreader9BufReaderNtNtBf_2fs4FileEINtNtB1f_9bufwriter9BufWriterNtNtNtBf_2io5stdio10StdoutLockEENtB7_8SpecCopy4copy0CsgZlHlzpN0xi_7uu_tail.exit.i.i.i.i
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %.sroa.017.0.copyload.i.i.i.i, i64 1)
-  switch i64 %2, label %bb.g [
+  switch i64 %.sroa.017.0.copyload.i.i.i.i, label %bb.g [
+    i64 1, label %bb.e
+    i64 2, label %bb.u
+    i64 3, label %bb.y
+    i64 4, label %bb.x
     i64 0, label %bb.e
-    i64 1, label %bb.u
-    i64 2, label %bb.y
-    i64 3, label %bb.x
   ]
 
-bb.e:                                             ; preds = %bb.d
+bb.e:                                             ; preds = %bb.d, %bb.d
   %i.av = and i32 %.sroa.320.0.copyload.i.i.i.i, 61440 ; 3 uses
   %i.aw = icmp eq i32 %i.av, 32768
   %i.ax = icmp ne i64 %.sroa.828.0.copyload.i.i.i.i, 0 ; 2 uses
@@ -1141,19 +1142,19 @@ bb.t:                                             ; preds = %bb.r, %bb.o, %bb.o,
 
 bb.u:                                             ; preds = %bb.t, %bb.d
   %.sroa.0.3.i.i.i.i = phi i64 [ %.sroa.0.2.i.i.i.i, %bb.t ], [ %i.at, %bb.d ] ; 4 uses
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %.sroa.038.0.copyload.i.i.i.i, i64 1)
-  switch i64 %3, label %bb.g [
-    i64 0, label %bb.w
-    i64 1, label %.thread
-    i64 2, label %bb.v
+  switch i64 %.sroa.038.0.copyload.i.i.i.i, label %bb.g [
+    i64 1, label %bb.w
+    i64 2, label %.thread
     i64 3, label %bb.v
+    i64 4, label %bb.v
+    i64 0, label %bb.w
   ]
 
 bb.v:                                             ; preds = %bb.w, %bb.u, %bb.u
-  %i.by = icmp ult i64 %.sroa.017.0.copyload.i.i.i.i, 2
+  %i.by = icmp samesign ult i64 %.sroa.017.0.copyload.i.i.i.i, 2
   br i1 %i.by, label %.thread95.i.i.i.i, label %bb.y
 
-bb.w:                                             ; preds = %bb.u
+bb.w:                                             ; preds = %bb.u, %bb.u
   %i.bz = and i32 %.sroa.645.0.copyload.i.i.i.i, 61440
   %i.ca = icmp eq i32 %i.bz, 4096
   br i1 %i.ca, label %bb.v, label %.thread
@@ -1238,8 +1239,8 @@ bb.af:                                            ; preds = %bb.ac
   br i1 %or.cond.i, label %bb.aw, label %bb.ag
 
 _RINvXs_NtNtNtCs7tKScEop1B6_5alloc2io4copy14specializationINtNtNtB9_8buffered9bufreader9BufReaderNtNtCs2vKOLqTMYjT_3std2fs4FileENtB5_13SpecCopyInner4copyINtNtBY_9bufwriter9BufWriterNtNtNtB1A_2io5stdio10StdoutLockEECsgZlHlzpN0xi_7uu_tail.exit: ; preds = %bb.j, %bb.s, %bb.ad
-  %.sroa.12.3 = phi i64 [ %.sroa.12.2, %bb.j ], [ %.sroa.12.1, %bb.s ], [ %.sroa.12.0, %bb.ad ]
-  %.sroa.0.3 = phi i64 [ %.sroa.0.2, %bb.j ], [ %.sroa.0.112, %bb.s ], [ %.sroa.0.011, %bb.ad ]
+  %.sroa.12.3 = phi i64 [ %.sroa.12.1, %bb.s ], [ %.sroa.12.0, %bb.ad ], [ %.sroa.12.2, %bb.j ]
+  %.sroa.0.3 = phi i64 [ %.sroa.0.112, %bb.s ], [ %.sroa.0.011, %bb.ad ], [ %.sroa.0.2, %bb.j ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !1305
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !1305
   %i.cr = icmp eq i64 %.sroa.0.3, 2
@@ -1642,15 +1643,15 @@ _RINvNtNtCs7tKScEop1B6_5alloc2io4copy4copyNtNtCs2vKOLqTMYjT_3std2fs4FileNtNtNtBH
   br label %bb.bp
 
 bb.bt:                                            ; preds = %bb.bs
-  %2 = call i64 @llvm.usub.sat.i64(i64 %.sroa.017.0.copyload.i.i.i.i.i, i64 1)
-  switch i64 %2, label %bb.bw [
+  switch i64 %.sroa.017.0.copyload.i.i.i.i.i, label %bb.bw [
+    i64 1, label %bb.bu
+    i64 2, label %bb.ck
+    i64 3, label %bb.co
+    i64 4, label %bb.cn
     i64 0, label %bb.bu
-    i64 1, label %bb.ck
-    i64 2, label %bb.co
-    i64 3, label %bb.cn
   ]
 
-bb.bu:                                            ; preds = %bb.bt
+bb.bu:                                            ; preds = %bb.bt, %bb.bt
   %i.md = and i32 %.sroa.320.0.copyload.i.i.i.i.i, 61440 ; 3 uses
   %i.me = icmp eq i32 %i.md, 32768
   %i.mf = icmp ne i64 %.sroa.828.0.copyload.i.i.i.i.i, 0 ; 2 uses
@@ -1763,19 +1764,19 @@ bb.cj:                                            ; preds = %bb.ch, %bb.ce, %bb.
 
 bb.ck:                                            ; preds = %bb.cj, %bb.bt
   %.sroa.0.3.i.i.i.i.i = phi i64 [ %.sroa.0.2.i.i.i.i.i, %bb.cj ], [ %i.mc, %bb.bt ] ; 2 uses
-  %3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.038.0.copyload.i.i.i.i.i, i64 1)
-  switch i64 %3, label %bb.bw [
-    i64 0, label %bb.cm
-    i64 1, label %.thread.i.i
-    i64 2, label %bb.cl
+  switch i64 %.sroa.038.0.copyload.i.i.i.i.i, label %bb.bw [
+    i64 1, label %bb.cm
+    i64 2, label %.thread.i.i
     i64 3, label %bb.cl
+    i64 4, label %bb.cl
+    i64 0, label %bb.cm
   ]
 
 bb.cl:                                            ; preds = %bb.cm, %bb.ck, %bb.ck
-  %i.ne = icmp ult i64 %.sroa.017.0.copyload.i.i.i.i.i, 2
+  %i.ne = icmp samesign ult i64 %.sroa.017.0.copyload.i.i.i.i.i, 2
   br i1 %i.ne, label %.thread86.i.i.i.i.i, label %bb.co
 
-bb.cm:                                            ; preds = %bb.ck
+bb.cm:                                            ; preds = %bb.ck, %bb.ck
   %i.nf = and i32 %.sroa.645.0.copyload.i.i.i.i.i, 61440
   %i.ng = icmp eq i32 %i.nf, 4096
   br i1 %i.ng, label %bb.cl, label %.thread.i.i
@@ -1861,8 +1862,8 @@ bb.cv:                                            ; preds = %bb.cs
   br label %.outer.i.i.i.i.i
 
 _RINvXs_NtNtNtCs7tKScEop1B6_5alloc2io4copy14specializationNtNtCs2vKOLqTMYjT_3std2fs4FileNtB5_13SpecCopyInner4copyNtNtNtBX_2io5stdio10StdoutLockECsgZlHlzpN0xi_7uu_tail.exit.i.i: ; preds = %bb.ct, %bb.ci, %bb.bz
-  %.sroa.12.3.i.i = phi i64 [ %.sroa.12.2.i.i, %bb.bz ], [ %.sroa.12.1.i.i, %bb.ci ], [ %.sroa.12.0.i.i, %bb.ct ]
-  %.sroa.0.3.i46.i = phi i64 [ %.sroa.0.2.i.i, %bb.bz ], [ %.sroa.0.113.i.i, %bb.ci ], [ %.sroa.0.012.i.i, %bb.ct ]
+  %.sroa.12.3.i.i = phi i64 [ %.sroa.12.1.i.i, %bb.ci ], [ %.sroa.12.0.i.i, %bb.ct ], [ %.sroa.12.2.i.i, %bb.bz ]
+  %.sroa.0.3.i46.i = phi i64 [ %.sroa.0.113.i.i, %bb.ci ], [ %.sroa.0.012.i.i, %bb.ct ], [ %.sroa.0.2.i.i, %bb.bz ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !2600
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !2600
   %i.ny = icmp eq i64 %.sroa.0.3.i46.i, 2

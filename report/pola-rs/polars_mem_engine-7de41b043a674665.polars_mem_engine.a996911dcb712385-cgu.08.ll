@@ -204,16 +204,19 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechE
 define internal void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python6source15PythonPredicateECseyIfFeUOWMb_17polars_mem_engine(ptr noalias noundef align 16 dereferenceable(128) %0) unnamed_addr #2 personality ptr @rust_eh_personality !dbg !6319 !guid !6337 {
 bb.a:
   %i.a = load i64, ptr %0, align 16, !dbg !6341, !range !1491, !noundef !1336
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4), !dbg !6341
-  switch i64 %1, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateECseyIfFeUOWMb_17polars_mem_engine.exit [
+  switch i64 %i.a, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateECseyIfFeUOWMb_17polars_mem_engine.exit [
+    i64 4, label %bb.b
+    i64 5, label %bb.i
     i64 0, label %bb.b
-    i64 1, label %bb.i
+    i64 1, label %bb.b
+    i64 2, label %bb.b
+    i64 3, label %bb.b
   ], !dbg !6341
 
-_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateECseyIfFeUOWMb_17polars_mem_engine.exit: ; preds = %bb.f, %bb.e, %bb.i, %bb.a
+_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans6python15arrow_predicate14ArrowPredicateECseyIfFeUOWMb_17polars_mem_engine.exit: ; preds = %bb.f, %bb.e, %bb.a, %bb.i
   ret void, !dbg !6341
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !6338), !dbg !6341
   invoke void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtNtCsfcROwRM8ZtH_11polars_plan5plans7expr_ir6ExprIRECseyIfFeUOWMb_17polars_mem_engine(ptr noalias noundef nonnull align 16 dereferenceable(128) %0)
           to label %bb.d unwind label %bb.c, !dbg !6342
@@ -616,17 +619,20 @@ bb.a:
   %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = alloca [8 x i8], align 8                 ; 4 uses
   %i.c = load i64, ptr %0, align 16, !dbg !34462, !range !1491, !noundef !1336
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 4), !dbg !34462
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.c, label %default.unreachable [
+    i64 4, label %bb.b
+    i64 5, label %bb.c
+    i64 6, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
+    i64 1, label %bb.b
+    i64 2, label %bb.b
+    i64 3, label %bb.b
   ], !dbg !34462
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !34463
   store ptr %0, ptr %i.b, align 8, !dbg !34463
   %i.d = call noundef zeroext i1 @_RNvMsa_NtCscgRAwXFJnXP_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) @366, i64 noundef 7, ptr noundef nonnull %i.b, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @365), !dbg !34464

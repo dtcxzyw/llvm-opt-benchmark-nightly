@@ -205,11 +205,11 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.01.i)
   store i64 0, ptr %.sroa.01.i, align 8, !noalias !552
   %i.h = extractelement <4 x i64> %i.f, i64 0
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %i.h, i64 1)
-  switch i64 %3, label %bb.b [
+  switch i64 %i.h, label %bb.b [
+    i64 1, label %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i
+    i64 2, label %_RNvXsh_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj2_EINtNtNtCslwFuT2d6ECx_4core3ops5index5IndexjE5index.exit.i.i.i
+    i64 3, label %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i
     i64 0, label %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i
-    i64 1, label %_RNvXsh_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj2_EINtNtNtCslwFuT2d6ECx_4core3ops5index5IndexjE5index.exit.i.i.i
-    i64 2, label %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i
   ]
 
 bb.b:                                             ; preds = %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i, %bb.a
@@ -223,7 +223,7 @@ bb.d:                                             ; preds = %_RNvXsh_NtNtCshByAT
   call void @_RNvNtCslwFuT2d6ECx_4core9panicking18panic_bounds_check(i64 noundef %.sroa.01.i.0..sroa.01.i.0..sroa.01.i.0..sroa.01.0..sroa.01.0..sroa.01.0.3.1.i, i64 noundef 1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @1170) #60, !noalias !554
   unreachable
 
-_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i: ; preds = %bb.a
+_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i: ; preds = %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !555
   store <4 x i64> %i.f, ptr %i.a, align 8, !noalias !555
   tail call void @llvm.experimental.noalias.scope.decl(metadata !556)
@@ -269,17 +269,17 @@ _RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EE
   br label %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i
 
 _RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i: ; preds = %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i, %bb.a
-  %i.u = phi ptr [ %i.k, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ %i.t, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ %i.c, %bb.a ] ; 2 uses
-  %.sroa.05.1.i = phi i64 [ %i.l, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ 0, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ 1, %bb.a ]
-  %.sroa.0.1.i = phi i64 [ %i.m, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ 0, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ 0, %bb.a ]
-  %.sink.i.i.i = phi ptr [ %.sroa.01.i, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ %.sroa.06.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ %.sroa.01.i, %bb.a ]
+  %i.u = phi ptr [ %i.t, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ %i.k, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ %i.c, %bb.a ] ; 2 uses
+  %.sroa.05.1.i = phi i64 [ 0, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ %i.l, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ 1, %bb.a ]
+  %.sroa.0.1.i = phi i64 [ 0, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ %i.m, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ 0, %bb.a ]
+  %.sink.i.i.i = phi ptr [ %.sroa.06.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.i ], [ %.sroa.01.i, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.i ], [ %.sroa.01.i, %bb.a ]
   store i64 1, ptr %.sink.i.i.i, align 8, !noalias !555
   %i.v = extractelement <4 x i64> %i.g, i64 0
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.v, i64 1)
-  switch i64 %4, label %bb.b [
+  switch i64 %i.v, label %bb.b [
+    i64 1, label %bb.j
+    i64 2, label %bb.i
+    i64 3, label %bb.h
     i64 0, label %bb.j
-    i64 1, label %bb.i
-    i64 2, label %bb.h
   ]
 
 bb.h:                                             ; preds = %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i
@@ -310,7 +310,7 @@ _RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EE
   %i.ah = add nuw nsw i64 %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0..1.i.a, 1
   br label %_RINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtB8_9ArrayBaseINtB8_8ViewReprRdEINtNtNtB8_9dimension3dim3DimAjj2_EdE10slice_moveINtNtB8_5slice9SliceInfoANtB25_13SliceInfoElemB1K_B1g_IB1h_Ajj1_EEECskcxRuJ53GpR_9rustworkx.exit
 
-bb.j:                                             ; preds = %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i
+bb.j:                                             ; preds = %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i, %_RNCINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtBa_9ArrayBaseINtBa_8ViewReprRdEINtNtNtBa_9dimension3dim3DimAjj2_EdE10slice_moveINtNtBa_5slice9SliceInfoANtB27_13SliceInfoElemB1M_B1i_IB1j_Ajj1_EEE0CskcxRuJ53GpR_9rustworkx.exit.i.i
   %.sroa.06.i.0..sroa.06.i.0..sroa.06.i.0..sroa.06.0..sroa.06.0..sroa.06.0.7.1.i = load i64, ptr %.sroa.06.i, align 8, !noalias !567, !noundef !58 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !567
   store <4 x i64> %i.g, ptr %i.a, align 8, !noalias !567
@@ -335,11 +335,11 @@ _RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EIN
   br label %_RINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtB8_9ArrayBaseINtB8_8ViewReprRdEINtNtNtB8_9dimension3dim3DimAjj2_EdE10slice_moveINtNtB8_5slice9SliceInfoANtB25_13SliceInfoElemB1K_B1g_IB1h_Ajj1_EEECskcxRuJ53GpR_9rustworkx.exit
 
 _RINvMs2_NtCshByAT0BfsDP_7ndarray12impl_methodsINtB8_9ArrayBaseINtB8_8ViewReprRdEINtNtNtB8_9dimension3dim3DimAjj2_EdE10slice_moveINtNtB8_5slice9SliceInfoANtB25_13SliceInfoElemB1K_B1g_IB1h_Ajj1_EEECskcxRuJ53GpR_9rustworkx.exit: ; preds = %bb.h, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i
-  %.sroa.0.0.copyload.i = phi ptr [ %i.an, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ %i.ag, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ %i.u, %bb.h ]
-  %i.ar = phi i64 [ 1, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ %i.ah, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ 1, %bb.h ]
-  %.sroa.05.1.1.i = phi i64 [ %i.ap, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ %.sroa.05.1.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ 1, %bb.h ]
-  %.sroa.0.1.1.i = phi i64 [ %i.aq, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ %.sroa.0.1.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ 0, %bb.h ]
-  %.sink.i.i.1.i = phi ptr [ %.sroa.01.i, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ %.sroa.06.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ %.sroa.01.i, %bb.h ]
+  %.sroa.0.0.copyload.i = phi ptr [ %i.ag, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ %i.an, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ %i.u, %bb.h ]
+  %i.ar = phi i64 [ %i.ah, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ 1, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ 1, %bb.h ]
+  %.sroa.05.1.1.i = phi i64 [ %.sroa.05.1.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ %i.ap, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ 1, %bb.h ]
+  %.sroa.0.1.1.i = phi i64 [ %.sroa.0.1.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ %i.aq, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ 0, %bb.h ]
+  %.sink.i.i.1.i = phi ptr [ %.sroa.06.i, %_RINvNtCshByAT0BfsDP_7ndarray9dimension16do_collapse_axisINtNtB2_3dim3DimAjj2_EECskcxRuJ53GpR_9rustworkx.exit.i.i.1.i ], [ %.sroa.01.i, %_RNvXsc_NtNtCshByAT0BfsDP_7ndarray9dimension10conversionINtNtB7_3dim3DimAjj1_EINtNtNtCslwFuT2d6ECx_4core3ops5index8IndexMutjE9index_mut.exit5.i.i.1.i ], [ %.sroa.01.i, %bb.h ]
   store i64 %i.ar, ptr %.sink.i.i.1.i, align 8, !noalias !567
   store ptr %.sroa.0.0.copyload.i, ptr %0, align 8, !alias.scope !550
   %.sroa.49.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8

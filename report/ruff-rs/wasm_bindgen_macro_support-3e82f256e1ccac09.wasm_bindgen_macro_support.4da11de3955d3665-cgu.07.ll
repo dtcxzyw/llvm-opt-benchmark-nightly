@@ -204,16 +204,16 @@ bb.a:
   %i.bq = alloca [120 x i8], align 8              ; 5 uses
   %i.br = alloca [24 x i8], align 8               ; 14 uses
   %i.bs = load i64, ptr %1, align 8
-  %4 = tail call i64 @llvm.usub.sat.i64(i64 %i.bs, i64 1)
-  switch i64 %4, label %bb.b [
-    i64 0, label %bb.f
-    i64 1, label %bb.c
+  switch i64 %i.bs, label %bb.b [
+    i64 1, label %bb.f
     i64 2, label %bb.c
-    i64 4, label %bb.d
-    i64 3, label %bb.e
+    i64 3, label %bb.c
+    i64 5, label %bb.d
+    i64 4, label %bb.e
+    i64 0, label %bb.f
   ]
 
-bb.b:                                             ; preds = %.critedge47, %bb.bl, %bb.a
+bb.b:                                             ; preds = %.critedge47, %bb.a, %bb.bl
   unreachable
 
 bb.c:                                             ; preds = %bb.a, %bb.a
@@ -229,8 +229,8 @@ bb.e:                                             ; preds = %bb.a
   %i.bv = invoke { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCs6FdAT97jJ0T_26wasm_bindgen_macro_support(ptr nonnull @177, i64 44)
           to label %bb.ei unwind label %bb.h      ; 2 uses
 
-bb.f:                                             ; preds = %bb.a, %bb.c
-  %.sink = phi i64 [ 288, %bb.a ], [ 8, %bb.c ]
+bb.f:                                             ; preds = %bb.a, %bb.a, %bb.c
+  %.sink = phi i64 [ 288, %bb.a ], [ 8, %bb.c ], [ 288, %bb.a ]
   %i.bw = getelementptr inbounds nuw i8, ptr %1, i64 %.sink
   invoke void @_RNvMNtCs6FdAT97jJ0T_26wasm_bindgen_macro_support6parserNtB2_12BindgenAttrs4find(ptr nonnull sret([40 x i8]) align 8 %i.be, ptr nonnull align 8 %i.bw)
           to label %bb.i unwind label %bb.h
@@ -339,21 +339,25 @@ bb.t:                                             ; preds = %bb.r
           to label %bb.u unwind label %bb.s
 
 bb.u:                                             ; preds = %bb.t
-  %i.ci = load i64, ptr %1, align 8
+  %i.ci = load i64, ptr %1, align 8               ; 2 uses
   %i.cj = icmp ult i64 %i.ci, 2
-  br i1 %i.cj, label %bb.v, label %.critedge.a
+  br i1 %i.cj, label %bb.v, label %.critedge
 
 bb.v:                                             ; preds = %bb.u
   %i.ck = invoke align 4 ptr @_RNvMNtCs6FdAT97jJ0T_26wasm_bindgen_macro_support6parserNtB2_12BindgenAttrs6method(ptr nonnull align 8 %i.br)
           to label %bb.x unwind label %bb.w
 
-.critedge.a:                                      ; preds = %bb.y, %bb.ah, %bb.ae, %bb.ab, %bb.aq, %bb.ao, %bb.am, %bb.ak, %bb.u
+.critedge.a:                                      ; preds = %bb.ak, %bb.am, %bb.ao, %bb.aq, %bb.ab, %bb.ae, %bb.ah, %bb.y
   %i.cl = load i64, ptr %1, align 8
-  %5 = call i64 @llvm.usub.sat.i64(i64 %i.cl, i64 1)
-  switch i64 %5, label %bb.au [
+  br label %.critedge
+
+.critedge:                                        ; preds = %.critedge.a, %bb.u
+  %4 = phi i64 [ %i.cl, %.critedge.a ], [ %i.ci, %bb.u ]
+  switch i64 %4, label %bb.au [
+    i64 1, label %bb.av
+    i64 2, label %bb.aw
+    i64 3, label %bb.ax
     i64 0, label %bb.av
-    i64 1, label %bb.aw
-    i64 2, label %bb.ax
   ]
 
 bb.w:                                             ; preds = %bb.cw, %bb.bx, %bb.bh, %bb.bf, %bb.be, %bb.bc, %bb.ba, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.au, %bb.ar, %bb.ap, %bb.an, %bb.al, %bb.aj, %bb.ai, %bb.ag, %bb.af, %bb.ad, %bb.ac, %bb.aa, %bb.z, %bb.x, %bb.v
@@ -464,11 +468,11 @@ bb.at:                                            ; preds = %bb.bx, %bb.ba, %bb.
   invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionIBC_NtNtCscdodAO9FK5_5alloc6string6StringEEECs6FdAT97jJ0T_26wasm_bindgen_macro_support(ptr nonnull align 8 %i.ax)
           to label %bb.cr unwind label %bb.s
 
-bb.au:                                            ; preds = %.critedge.a
+bb.au:                                            ; preds = %.critedge
   %i.dd = invoke { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCs6FdAT97jJ0T_26wasm_bindgen_macro_support(ptr nonnull @177, i64 44)
           to label %bb.cw unwind label %bb.w      ; 2 uses
 
-bb.av:                                            ; preds = %.critedge.a
+bb.av:                                            ; preds = %.critedge, %.critedge
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(352) %i.m, ptr noundef nonnull align 8 dereferenceable(352) %1, i64 352, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.am, ptr noundef nonnull align 8 dereferenceable(24) %i.br, i64 24, i1 false)
   %i.de = getelementptr inbounds nuw i8, ptr %i.am, i64 24
@@ -480,7 +484,7 @@ bb.av:                                            ; preds = %.critedge.a
   invoke void @_RNvXs4_NtCs6FdAT97jJ0T_26wasm_bindgen_macro_support6parserNtNtCslNEiUQgeYIG_3syn4item13ForeignItemFnINtB5_12ConvertToAstTRNtNtB7_3ast7ProgramNtB5_12BindgenAttrsRINtNtCs4NRVxsYgnAr_4core6option6OptionNtB1Y_12ImportModuleEbEE7convert(ptr nonnull sret([1216 x i8]) align 8 %i.an, ptr nonnull align 8 %i.m, ptr nonnull align 8 %i.am)
           to label %bb.ay unwind label %bb.w
 
-bb.aw:                                            ; preds = %.critedge.a
+bb.aw:                                            ; preds = %.critedge
   %i.dh = getelementptr inbounds nuw i8, ptr %1, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(112) %i.k, ptr noundef nonnull align 8 dereferenceable(112) %i.dh, i64 112, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, ptr noundef nonnull align 8 dereferenceable(24) %i.br, i64 24, i1 false)
@@ -491,7 +495,7 @@ bb.aw:                                            ; preds = %.critedge.a
   invoke void @_RNvXs6_NtCs6FdAT97jJ0T_26wasm_bindgen_macro_support6parserNtNtCslNEiUQgeYIG_3syn4item17ForeignItemStaticINtB5_12ConvertToAstTRNtNtB7_3ast7ProgramNtB5_12BindgenAttrsRINtNtCs4NRVxsYgnAr_4core6option6OptionNtB22_12ImportModuleEEE7convert(ptr nonnull sret([1216 x i8]) align 8 %i.ah, ptr nonnull align 8 %i.k, ptr nonnull align 8 %i.ag)
           to label %bb.bc unwind label %bb.w
 
-bb.ax:                                            ; preds = %.critedge.a
+bb.ax:                                            ; preds = %.critedge
   %i.dk = getelementptr inbounds nuw i8, ptr %1, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(176) %i.i, ptr noundef nonnull align 8 dereferenceable(176) %i.dk, i64 176, i1 false)
   %i.dl = getelementptr inbounds nuw i8, ptr %i.aj, i64 8
@@ -751,7 +755,7 @@ bb.cm:                                            ; preds = %.critedge45
   %i.fs = icmp eq i64 %i.fr, 4
   br i1 %i.fs, label %bb.co, label %bb.cn
 
-bb.cn:                                            ; preds = %bb.cm, %bb.eg, %bb.ef, %bb.ee, %bb.ed, %bb.ec, %bb.eb, %bb.ea, %.critedge47, %bb.co
+bb.cn:                                            ; preds = %bb.cm, %.critedge47, %bb.eg, %bb.ef, %bb.ee, %bb.ed, %bb.ec, %bb.eb, %bb.ea, %bb.co
   ret void
 
 bb.co:                                            ; preds = %bb.cm
@@ -964,13 +968,13 @@ bb.dw:                                            ; preds = %.thread159
   %.sroa.020.12129 = phi i8 [ %.sroa.020.8, %bb.cv ], [ 1, %bb.dx ], [ %.sroa.020.8, %bb.cu ]
   %.sroa.022.12127 = phi i8 [ %.sroa.022.8, %bb.cv ], [ 1, %bb.dx ], [ %.sroa.022.8, %bb.cu ]
   %i.gs = load i64, ptr %1, align 8
-  %6 = call i64 @llvm.usub.sat.i64(i64 %i.gs, i64 1)
-  switch i64 %6, label %bb.b [
+  switch i64 %i.gs, label %bb.b [
+    i64 1, label %bb.ea
+    i64 2, label %bb.eb
+    i64 3, label %bb.ec
+    i64 5, label %bb.cn
+    i64 4, label %bb.ed
     i64 0, label %bb.ea
-    i64 1, label %bb.eb
-    i64 2, label %bb.ec
-    i64 4, label %bb.cn
-    i64 3, label %bb.ed
   ]
 
 bb.dx:                                            ; preds = %.thread159
@@ -984,12 +988,12 @@ bb.dy:                                            ; preds = %.thread177, %bb.el,
   %.sroa.030.8 = phi ptr [ %i.gv, %bb.dz ], [ %i.gr, %bb.dw ], [ %.sroa.030.072, %bb.ej ], [ %.sroa.030.072, %bb.el ], [ %.sroa.030.0176, %.thread177 ]
   %.sroa.13.8 = phi i32 [ %i.gw, %bb.dz ], [ %i.gq, %bb.dw ], [ %.sroa.13.070, %bb.ej ], [ %.sroa.13.070, %bb.el ], [ %.sroa.13.0175, %.thread177 ]
   %i.gt = load i64, ptr %1, align 8
-  %7 = call i64 @llvm.usub.sat.i64(i64 %i.gt, i64 1)
-  switch i64 %7, label %bb.em [
+  switch i64 %i.gt, label %bb.em [
+    i64 1, label %bb.en
+    i64 2, label %bb.eo
+    i64 3, label %bb.ep
+    i64 5, label %bb.eq
     i64 0, label %bb.en
-    i64 1, label %bb.eo
-    i64 2, label %bb.ep
-    i64 4, label %bb.eq
   ]
 
 bb.dz:                                            ; preds = %bb.dx
@@ -999,7 +1003,7 @@ bb.dz:                                            ; preds = %bb.dx
   %i.gw = extractvalue { ptr, i32 } %i.gu, 1
   br label %bb.dy
 
-bb.ea:                                            ; preds = %.critedge47
+bb.ea:                                            ; preds = %.critedge47, %.critedge47
   %i.gx = trunc nuw i8 %.sroa.018.12131 to i1
   br i1 %i.gx, label %bb.ee, label %bb.cn
 
@@ -1069,7 +1073,7 @@ bb.em:                                            ; preds = %bb.dy
   invoke void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCslNEiUQgeYIG_3syn4item11ForeignItemEBF_(ptr nonnull align 8 %1) #21
           to label %bb.eq unwind label %bb.cq
 
-bb.en:                                            ; preds = %bb.dy
+bb.en:                                            ; preds = %bb.dy, %bb.dy
   %i.hg = trunc nuw i8 %.sroa.018.13 to i1
   br i1 %i.hg, label %bb.er, label %bb.eq
 
@@ -1081,7 +1085,7 @@ bb.ep:                                            ; preds = %bb.dy
   %i.hi = trunc nuw i8 %.sroa.020.13 to i1
   br i1 %i.hi, label %bb.et, label %bb.eq
 
-bb.eq:                                            ; preds = %bb.et, %bb.es, %bb.er, %bb.ep, %bb.eo, %bb.en, %bb.em, %bb.dy
+bb.eq:                                            ; preds = %bb.dy, %bb.et, %bb.es, %bb.er, %bb.ep, %bb.eo, %bb.en, %bb.em
   %i.hj = insertvalue { ptr, i32 } poison, ptr %.sroa.030.8, 0
   %i.hk = insertvalue { ptr, i32 } %i.hj, i32 %.sroa.13.8, 1
   resume { ptr, i32 } %i.hk
@@ -1482,9 +1486,6 @@ declare void @_RNvXs7h_NtCslNEiUQgeYIG_3syn5tokenNtB6_9SelfValueNtNtCsdQT5ZjIgVr
 
 ; Function Attrs: nonlazybind uwtable
 declare void @_RNvXNtCsdQT5ZjIgVrW_5quote9to_tokensRNtNtCslNEiUQgeYIG_3syn4item8ImplItemNtB2_8ToTokens9to_tokensBD_(ptr align 8, ptr align 8) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #17

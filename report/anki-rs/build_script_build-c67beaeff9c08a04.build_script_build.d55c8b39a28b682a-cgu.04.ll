@@ -202,36 +202,31 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.f = load i64, ptr %i.e, align 8              ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.f, i64 3)
-  switch i64 %1, label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h6e7dfd29af606e78E.exit" [
-    i64 0, label %2
-    i64 1, label %bb.m
-  ]
-
-2:                                                ; preds = %bb.b
-  switch i64 %i.f, label %bb.c [
+  %i.f = load i64, ptr %i.e, align 8
+  switch i64 %i.f, label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h6e7dfd29af606e78E.exit" [
+    i64 4, label %bb.m
     i64 0, label %bb.d
     i64 1, label %bb.e
     i64 2, label %bb.f
+    i64 3, label %bb.c
   ]
 
-bb.c:                                             ; preds = %2
+bb.c:                                             ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h1515553a37999eb3E"(ptr nonnull align 8 %i.g)
   br label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h6e7dfd29af606e78E.exit"
 
-bb.d:                                             ; preds = %2
+bb.d:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h1515553a37999eb3E"(ptr nonnull align 8 %i.h)
   br label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h6e7dfd29af606e78E.exit"
 
-bb.e:                                             ; preds = %2
+bb.e:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 40
   invoke void @"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h1515553a37999eb3E"(ptr nonnull align 8 %i.i)
           to label %bb.h unwind label %bb.g
 
-bb.f:                                             ; preds = %2
+bb.f:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40
   invoke void @"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h1515553a37999eb3E"(ptr nonnull align 8 %i.j)
           to label %bb.l unwind label %bb.k
@@ -633,9 +628,6 @@ declare void @_ZN4core9panicking14panic_nounwind17hf9ccb380dea47efeE(ptr align 1
 
 ; Function Attrs: cold noinline noreturn nounwind nonlazybind uwtable
 declare void @_ZN4core9panicking18panic_nounwind_fmt17h12c54097655c17dbE(ptr align 8, i1 zeroext, ptr align 8) unnamed_addr #14
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #12
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #15

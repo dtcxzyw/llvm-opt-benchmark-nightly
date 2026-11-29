@@ -205,15 +205,15 @@ _RINvXs_NtNtNtCsgCecv3eZDcN_5alloc2io4copy14specializationNtNtCs5Xr050g3D4S_3std
   br label %bb.af
 
 bb.c:                                             ; preds = %bb.b
-  %2 = call i64 @llvm.usub.sat.i64(i64 %.sroa.017.0.copyload.i.i.i, i64 1)
-  switch i64 %2, label %bb.f [
+  switch i64 %.sroa.017.0.copyload.i.i.i, label %bb.f [
+    i64 1, label %bb.d
+    i64 2, label %bb.t
+    i64 3, label %bb.x
+    i64 4, label %bb.w
     i64 0, label %bb.d
-    i64 1, label %bb.t
-    i64 2, label %bb.x
-    i64 3, label %bb.w
   ]
 
-bb.d:                                             ; preds = %bb.c
+bb.d:                                             ; preds = %bb.c, %bb.c
   %i.r = and i32 %.sroa.320.0.copyload.i.i.i, 61440 ; 3 uses
   %i.s = icmp eq i32 %i.r, 32768
   %i.t = icmp ne i64 %.sroa.828.0.copyload.i.i.i, 0 ; 2 uses
@@ -329,19 +329,19 @@ bb.s:                                             ; preds = %bb.q, %bb.n, %bb.n,
 
 bb.t:                                             ; preds = %bb.s, %bb.c
   %.sroa.0.3.i.i.i = phi i64 [ %.sroa.0.2.i.i.i, %bb.s ], [ %i.q, %bb.c ] ; 4 uses
-  %3 = call i64 @llvm.usub.sat.i64(i64 %.sroa.038.0.copyload.i.i.i, i64 1)
-  switch i64 %3, label %bb.f [
-    i64 0, label %bb.v
-    i64 1, label %.thread
-    i64 2, label %bb.u
+  switch i64 %.sroa.038.0.copyload.i.i.i, label %bb.f [
+    i64 1, label %bb.v
+    i64 2, label %.thread
     i64 3, label %bb.u
+    i64 4, label %bb.u
+    i64 0, label %bb.v
   ]
 
 bb.u:                                             ; preds = %bb.v, %bb.t, %bb.t
-  %i.as = icmp ult i64 %.sroa.017.0.copyload.i.i.i, 2
+  %i.as = icmp samesign ult i64 %.sroa.017.0.copyload.i.i.i, 2
   br i1 %i.as, label %.thread94.i.i.i, label %bb.x
 
-bb.v:                                             ; preds = %bb.t
+bb.v:                                             ; preds = %bb.t, %bb.t
   %i.at = and i32 %.sroa.645.0.copyload.i.i.i, 61440
   %i.au = icmp eq i32 %i.at, 4096
   br i1 %i.au, label %bb.u, label %.thread
@@ -425,8 +425,8 @@ bb.ae:                                            ; preds = %bb.ab
   br label %bb.af
 
 _RINvXs_NtNtNtCsgCecv3eZDcN_5alloc2io4copy14specializationNtNtCs5Xr050g3D4S_3std2fs4FileNtB5_13SpecCopyInner4copyINtNtNtB9_8buffered9bufwriter9BufWriterBT_EECsbzNSmZPCnTx_10tgrep_core.exit: ; preds = %bb.i, %bb.r, %bb.ac
-  %.sroa.12.3 = phi i64 [ %.sroa.12.2, %bb.i ], [ %.sroa.12.1, %bb.r ], [ %.sroa.12.0, %bb.ac ]
-  %.sroa.0.3 = phi i64 [ %.sroa.0.2, %bb.i ], [ %.sroa.0.111, %bb.r ], [ %.sroa.0.010, %bb.ac ]
+  %.sroa.12.3 = phi i64 [ %.sroa.12.1, %bb.r ], [ %.sroa.12.0, %bb.ac ], [ %.sroa.12.2, %bb.i ]
+  %.sroa.0.3 = phi i64 [ %.sroa.0.111, %bb.r ], [ %.sroa.0.010, %bb.ac ], [ %.sroa.0.2, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !310
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !310
   %i.bo = icmp eq i64 %.sroa.0.3, 2
@@ -828,9 +828,6 @@ declare { i64, ptr } @_RNvXsb_NtCs5Xr050g3D4S_3std2fsNtB5_4FileNtNtNtCsf3Ta7LF99
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
 declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #29
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #21
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #30

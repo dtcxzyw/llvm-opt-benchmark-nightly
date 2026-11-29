@@ -202,11 +202,15 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtNtCs2AWtUsOyxgP_3std11collections
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs8w9c0syp1Hj_13ruff_notebook6schema4CellECshFZivb7RUAJ_8ruff_dev(ptr noalias noundef nonnull align 8 dereferenceable(168) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1468 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !36, !noundef !11
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.m
+    i64 2, label %bb.aa
     i64 0, label %bb.m
-    i64 1, label %bb.aa
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -300,7 +304,7 @@ common.resume:                                    ; preds = %.body.i8, %.body6.i
   %common.resume.op = phi { ptr, i32 } [ %.pn2.i3, %.body6.i ], [ %.pn2.i, %.body.i ], [ %.pn2.i9, %.body.i8 ]
   resume { ptr, i32 } %common.resume.op
 
-bb.m:                                             ; preds = %bb.a
+bb.m:                                             ; preds = %bb.a, %bb.a
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.y = load i64, ptr %i.x, align 8, !range !13, !alias.scope !1474, !noundef !11
   %i.z = icmp eq i64 %i.y, -1
@@ -703,16 +707,17 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsarohYtwVpE2_13libcst_native5node
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsarohYtwVpE2_13libcst_native5nodes9statement17CompoundStatementECshFZivb7RUAJ_8ruff_dev(ptr noalias noundef nonnull align 8 dereferenceable(2328) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !4796 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !4797, !noundef !11
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.m
+    i64 3, label %bb.ao
+    i64 4, label %bb.ap
+    i64 5, label %bb.bg
+    i64 6, label %bb.br
+    i64 7, label %bb.cz
+    i64 8, label %bb.dr
+    i64 9, label %bb.ej
     i64 0, label %bb.m
-    i64 1, label %bb.ao
-    i64 2, label %bb.ap
-    i64 3, label %bb.bg
-    i64 4, label %bb.br
-    i64 5, label %bb.cz
-    i64 6, label %bb.dr
-    i64 7, label %bb.ej
+    i64 1, label %bb.m
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -828,7 +833,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsarohYtwVpE2_13libcst_native5node
   tail call void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtNtCsarohYtwVpE2_13libcst_native5nodes10whitespace9EmptyLineENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCshFZivb7RUAJ_8ruff_dev(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.aa)
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsarohYtwVpE2_13libcst_native5nodes10whitespace25ParenthesizableWhitespaceECshFZivb7RUAJ_8ruff_dev.exit
 
-bb.m:                                             ; preds = %bb.a
+bb.m:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 1568
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsarohYtwVpE2_13libcst_native5nodes10expression9LeftParenEECshFZivb7RUAJ_8ruff_dev(ptr noalias noundef nonnull align 8 dereferenceable(64) %i.ab)
           to label %bb.o unwind label %bb.n

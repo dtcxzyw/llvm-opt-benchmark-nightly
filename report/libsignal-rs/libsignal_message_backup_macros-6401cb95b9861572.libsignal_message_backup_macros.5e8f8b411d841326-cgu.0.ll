@@ -202,17 +202,18 @@ bb.ap:                                            ; preds = %bb.ao
 
 _RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtCsaW2qW6gcVQ1_3syn8generics11ConstParamsECs87lmcIEqiMc_31libsignal_message_backup_macros.exit.i.i.i.i.i.i.i.i.i.i: ; preds = %bb.an, %bb.am
   %i.hz = load i64, ptr %i.ci, align 8, !noalias !99
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.hz, i64 2)
-  switch i64 %2, label %bb.aq [
+  switch i64 %i.hz, label %bb.aq [
+    i64 2, label %bb.ar
+    i64 3, label %bb.cx
+    i64 4, label %bb.hy
     i64 0, label %bb.ar
-    i64 1, label %bb.cx
-    i64 2, label %bb.hy
+    i64 1, label %bb.ar
   ]
 
 bb.aq:                                            ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtCsaW2qW6gcVQ1_3syn8generics11ConstParamsECs87lmcIEqiMc_31libsignal_message_backup_macros.exit.i.i.i.i.i.i.i.i.i.i
   unreachable
 
-bb.ar:                                            ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtCsaW2qW6gcVQ1_3syn8generics11ConstParamsECs87lmcIEqiMc_31libsignal_message_backup_macros.exit.i.i.i.i.i.i.i.i.i.i
+bb.ar:                                            ; preds = %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtCsaW2qW6gcVQ1_3syn8generics11ConstParamsECs87lmcIEqiMc_31libsignal_message_backup_macros.exit.i.i.i.i.i.i.i.i.i.i, %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtCsaW2qW6gcVQ1_3syn8generics11ConstParamsECs87lmcIEqiMc_31libsignal_message_backup_macros.exit.i.i.i.i.i.i.i.i.i.i, %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtCsaW2qW6gcVQ1_3syn8generics11ConstParamsECs87lmcIEqiMc_31libsignal_message_backup_macros.exit.i.i.i.i.i.i.i.i.i.i
   %i.ia = getelementptr inbounds nuw i8, ptr %i.ci, i64 216
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bp, ptr noundef nonnull align 8 dereferenceable(24) %i.ia, i64 24, i1 false), !noalias !99
   call void @llvm.lifetime.start.p0(ptr nonnull %i.az), !noalias !99
@@ -615,10 +616,11 @@ bb.jn:                                            ; preds = %bb.jl
 
 bb.jo:                                            ; preds = %bb.jp, %bb.jm
   %i.pb = load i64, ptr %i.ci, align 8, !noalias !99
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.pb, i64 2)
-  switch i64 %3, label %bb.jq [
+  switch i64 %i.pb, label %bb.jq [
+    i64 2, label %bb.jr
+    i64 3, label %bb.js
     i64 0, label %bb.jr
-    i64 1, label %bb.js
+    i64 1, label %bb.jr
   ]
 
 bb.jp:                                            ; preds = %bb.jm
@@ -628,7 +630,7 @@ bb.jp:                                            ; preds = %bb.jm
 bb.jq:                                            ; preds = %bb.jo
   br i1 %.sroa.03.0.i.i.i.i.i.i.i.i.i.i, label %bb.jv, label %.body.i.i.i.i.i.i
 
-bb.jr:                                            ; preds = %bb.jo
+bb.jr:                                            ; preds = %bb.jo, %bb.jo, %bb.jo
   br i1 %.sroa.05.0.i.i.i.i.i.i.i.i.i.i, label %bb.jt, label %.body.i.i.i.i.i.i
 
 bb.js:                                            ; preds = %bb.jo
@@ -1029,9 +1031,6 @@ declare void @_RNvXNtNtCsaW2qW6gcVQ1_3syn6derive7parsingNtB4_11DeriveInputNtNtB6
 
 ; Function Attrs: nonlazybind uwtable
 declare void @_RNvXs1_Cs7T8VmuLB4gT_11proc_macro2NtB5_11TokenStreamINtNtCsgxBkk5gSRhY_4core7convert4FromNtCsjOW1RlS57dv_10proc_macro11TokenStreamE4from(ptr sret([32 x i8]) align 8, i32) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #13
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #13

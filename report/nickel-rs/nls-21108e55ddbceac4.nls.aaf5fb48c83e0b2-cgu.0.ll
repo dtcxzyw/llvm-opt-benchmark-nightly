@@ -205,11 +205,12 @@ bb.t:                                             ; preds = %.lr.ph.i.i.i.i.i.i.
   %i.bf = getelementptr inbounds nuw [56 x i8], ptr %i.be, i64 %i.bc ; 9 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !87679)
   %i.bg = load i64, ptr %i.bf, align 8, !range !92, !alias.scope !87679, !noalias !87678, !noundef !53 ; 3 uses
-  %0 = tail call i64 @llvm.usub.sat.i64(i64 %i.bg, i64 2)
-  switch i64 %0, label %bb.u [
+  switch i64 %i.bg, label %bb.u [
+    i64 2, label %bb.bp
+    i64 3, label %bb.br
+    i64 4, label %"_ZN4core3ptr50drop_in_place$LT$notify..inotify..EventLoopMsg$GT$17h2067cbefe7ac2170E.exit.i.i.i.i.i.i.i"
     i64 0, label %bb.bp
-    i64 1, label %bb.br
-    i64 2, label %"_ZN4core3ptr50drop_in_place$LT$notify..inotify..EventLoopMsg$GT$17h2067cbefe7ac2170E.exit.i.i.i.i.i.i.i"
+    i64 1, label %bb.bp
   ]
 
 bb.u:                                             ; preds = %bb.t
@@ -612,7 +613,7 @@ bb.bo:                                            ; preds = %bb.bn
   tail call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.val6.i.i.i.i.i.i.i.i, i64 noundef 136, i64 noundef 8) #66, !noalias !87680
   br label %"_ZN4core3ptr50drop_in_place$LT$notify..inotify..EventLoopMsg$GT$17h2067cbefe7ac2170E.exit.i.i.i.i.i.i.i"
 
-bb.bp:                                            ; preds = %bb.t
+bb.bp:                                            ; preds = %bb.t, %bb.t, %bb.t
   %i.gl = getelementptr inbounds nuw i8, ptr %i.bf, i64 16
   %.val3.i.i.i.i.i.i.i.i = load i64, ptr %i.gl, align 8, !range !83, !alias.scope !87703, !noalias !87678, !noundef !53 ; 2 uses
   %i.gm = icmp eq i64 %.val3.i.i.i.i.i.i.i.i, 0

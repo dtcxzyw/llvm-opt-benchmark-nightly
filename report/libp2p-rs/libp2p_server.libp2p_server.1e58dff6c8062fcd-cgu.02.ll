@@ -205,13 +205,17 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select1
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select10negotiated10NegotiatedNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEECs2Bxje7pdMIr_13libp2p_server(ptr noalias nofree noundef nonnull align 8 dereferenceable(144) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !21, !alias.scope !749, !noundef !7
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select10negotiated5StateNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEECs2Bxje7pdMIr_13libp2p_server.exit [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
     i64 0, label %bb.b
-    i64 1, label %bb.c
+    i64 3, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select10negotiated5StateNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEECs2Bxje7pdMIr_13libp2p_server.exit
   ]
 
-bb.b:                                             ; preds = %bb.a
+default.unreachable:                              ; preds = %bb.a
+  unreachable
+
+bb.b:                                             ; preds = %bb.a, %bb.a
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select16length_delimited15LengthDelimitedNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEECs2Bxje7pdMIr_13libp2p_server(ptr noalias nofree noundef nonnull align 8 dereferenceable(144) %0)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsbVDXp34Q3tF_18multistream_select8protocol13MessageReaderNtNtNtCs62FBUrD8956_10libp2p_tcp8provider5tokio9TcpStreamEECs2Bxje7pdMIr_13libp2p_server.exit.i unwind label %bb.i
 

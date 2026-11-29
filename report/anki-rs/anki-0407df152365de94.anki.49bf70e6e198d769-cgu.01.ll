@@ -205,19 +205,21 @@ bb.a:
   %i.c = load ptr, ptr %0, align 8, !nonnull !15, !align !18, !noundef !15 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !829)
   %i.d = load i64, ptr %i.c, align 8, !range !830, !alias.scope !829, !noundef !15
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.d, i64 3)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.d, label %default.unreachable [
+    i64 3, label %bb.b
+    i64 4, label %bb.c
+    i64 5, label %bb.d
+    i64 6, label %bb.e
+    i64 7, label %bb.f
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.e
-    i64 4, label %bb.f
+    i64 1, label %bb.b
+    i64 2, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !831
   store ptr %i.c, ptr %i.b, align 8, !noalias !831
   %i.e = call noundef zeroext i1 @_ZN4core3fmt9Formatter25debug_tuple_field1_finish17hc313809d8640491eE(ptr noalias noundef nonnull align 8 dereferenceable(24) %1, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @305, i64 noundef 9, ptr noundef nonnull align 1 %i.b, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @304)

@@ -205,10 +205,13 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtNtCscAsMj0W7j8b_3std11collections
 define internal fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide11annotations10AnnotationECs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef nonnull align 8 dereferenceable(160) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !4129 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !4130, !alias.scope !4131, !noundef !9
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 4, label %bb.h
+    i64 5, label %bb.q
     i64 0, label %bb.h
-    i64 1, label %bb.q
+    i64 1, label %bb.h
+    i64 2, label %bb.h
+    i64 3, label %bb.h
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -251,7 +254,7 @@ common.resume.i:                                  ; preds = %bb.t, %bb.s, %bb.l,
   %common.resume.op.i = phi { ptr, i32 } [ %.pn.i.i, %bb.k ], [ %i.e, %bb.d ], [ %i.e, %bb.e ], [ %.pn.i.i, %bb.l ], [ %i.y, %bb.t ], [ %i.y, %bb.s ]
   resume { ptr, i32 } %common.resume.op.i
 
-bb.h:                                             ; preds = %bb.a
+bb.h:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 64
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide17navigation_target16NavigationTargetECs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef align 8 dereferenceable(80) %i.l)
           to label %bb.j unwind label %bb.i

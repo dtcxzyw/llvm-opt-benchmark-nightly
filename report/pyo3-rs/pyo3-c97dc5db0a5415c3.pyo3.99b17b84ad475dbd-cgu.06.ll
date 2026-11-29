@@ -204,20 +204,21 @@ bb.ab:                                            ; preds = %bb.u, %bb.t
   call void @llvm.experimental.noalias.scope.decl(metadata !295)
   call void @llvm.experimental.noalias.scope.decl(metadata !296)
   %i.gg = load i64, ptr %.sroa.03.020.i, align 8, !range !297, !alias.scope !296, !noalias !292, !noundef !4
-  %22 = call i64 @llvm.usub.sat.i64(i64 %i.gg, i64 2)
-  switch i64 %22, label %default.unreachable [
+  switch i64 %i.gg, label %default.unreachable [
+    i64 2, label %bb.ac
+    i64 3, label %_RNvMNtNtCsdc6yCHiM2ZJ_4pyo37pyclass18create_type_objectNtB2_13PyTypeBuilder12pymethod_def.exit.i
+    i64 4, label %bb.ad
+    i64 5, label %bb.ae
+    i64 6, label %bb.af
+    i64 7, label %bb.ag
     i64 0, label %bb.ac
-    i64 1, label %_RNvMNtNtCsdc6yCHiM2ZJ_4pyo37pyclass18create_type_objectNtB2_13PyTypeBuilder12pymethod_def.exit.i
-    i64 2, label %bb.ad
-    i64 3, label %bb.ae
-    i64 4, label %bb.af
-    i64 5, label %bb.ag
+    i64 1, label %bb.ac
   ]
 
 default.unreachable:                              ; preds = %.lr.ph22.i
   unreachable
 
-bb.ac:                                            ; preds = %.lr.ph22.i
+bb.ac:                                            ; preds = %.lr.ph22.i, %.lr.ph22.i, %.lr.ph22.i
   %i.gh = getelementptr inbounds nuw i8, ptr %.sroa.03.020.i, i64 8
   %i.gi = load <2 x ptr>, ptr %i.gh, align 8, !alias.scope !296, !noalias !292
   %i.gj = getelementptr inbounds nuw i8, ptr %.sroa.03.020.i, i64 48
@@ -620,17 +621,14 @@ declare hidden noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtNtB8_3
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvMsa_NtCskKLDkoKarTP_4core3fmtNtB5_9Formatter25debug_tuple_field1_finish(ptr noalias nofree noundef align 8 dereferenceable(24), ptr noalias nofree noundef nonnull readonly captures(address, read_provenance), i64 noundef, ptr noundef nonnull, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32)) unnamed_addr #0
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #18
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #19
+declare void @llvm.experimental.noalias.scope.decl(metadata) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #18
+declare i64 @llvm.umin.i64(i64, i64) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #18
+declare i64 @llvm.umax.i64(i64, i64) #19
 
 attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { inlinehint nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
@@ -650,8 +648,8 @@ attributes #14 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned")
 attributes #15 = { noinline nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #16 = { cold minsize noinline noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #17 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #18 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #19 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #18 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #19 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #20 = { noinline noreturn }
 attributes #21 = { nounwind }
 attributes #22 = { cold noreturn nounwind }

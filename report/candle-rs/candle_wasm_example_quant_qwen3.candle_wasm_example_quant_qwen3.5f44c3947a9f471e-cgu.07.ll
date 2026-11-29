@@ -202,22 +202,19 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCshBhMCGs0DAb_10tokenizers14pre_to
 ; Function Attrs: nonlazybind uwtable
 define internal fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCshBhMCGs0DAb_10tokenizers6models12ModelWrapperEECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(376) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = load i64, ptr %0, align 8, !range !536, !noundef !4 ; 2 uses
-  %1 = icmp eq i64 %i.a, -1
-  br i1 %1, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshBhMCGs0DAb_10tokenizers6models12ModelWrapperECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit, label %2
-
-_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshBhMCGs0DAb_10tokenizers6models12ModelWrapperECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit: ; preds = %bb.av, %bb.au, %bb.ao, %bb.an, %bb.ad, %bb.ac, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit21.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtNtCshBhMCGs0DAb_10tokenizers6models7unigram5model7UnigramECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit.i, %bb.a
-  ret void
-
-2:                                                ; preds = %bb.a
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %3, label %bb.b [
+  %i.a = load i64, ptr %0, align 8, !range !536, !noundef !4
+  switch i64 %i.a, label %bb.b [
+    i64 -1, label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshBhMCGs0DAb_10tokenizers6models12ModelWrapperECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit
+    i64 1, label %bb.j
+    i64 2, label %bb.af
+    i64 3, label %bb.aq
     i64 0, label %bb.j
-    i64 1, label %bb.af
-    i64 2, label %bb.aq
   ]
 
-bb.b:                                             ; preds = %2
+_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshBhMCGs0DAb_10tokenizers6models12ModelWrapperECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit: ; preds = %bb.a, %bb.av, %bb.au, %bb.ao, %bb.an, %bb.ad, %bb.ac, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgCecv3eZDcN_5alloc6string6StringEECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit21.i.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtNtCshBhMCGs0DAb_10tokenizers6models7unigram5model7UnigramECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit.i
+  ret void
+
+bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 120
   invoke void @_RNvXsg_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringmEENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.b)
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgdREh4IfnNf_5ahash8hash_map8AHashMapNtNtCsgCecv3eZDcN_5alloc6string6StringmEECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit.i.i unwind label %bb.c
@@ -306,7 +303,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtNtCshBhMCGs0DAb_10tokenizers6model
   tail call void @_RNvXsg_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableThINtNtNtNtCshBhMCGs0DAb_10tokenizers6models7unigram4trie4NodehEEENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.s)
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshBhMCGs0DAb_10tokenizers6models12ModelWrapperECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit
 
-bb.j:                                             ; preds = %2
+bb.j:                                             ; preds = %bb.a, %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 176
   invoke void @_RNvXsg_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringmEENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.t)
           to label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgdREh4IfnNf_5ahash8hash_map8AHashMapNtNtCsgCecv3eZDcN_5alloc6string6StringmEECs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3.exit.i4.i unwind label %bb.k
@@ -490,7 +487,7 @@ bb.ae:                                            ; preds = %.body19.i.i, %.body
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking16panic_in_cleanup() #22
   unreachable
 
-bb.af:                                            ; preds = %2
+bb.af:                                            ; preds = %bb.a
   %i.bj = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 56
   invoke void @_RNvXsg_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringmEENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.bk)
@@ -581,7 +578,7 @@ bb.ap:                                            ; preds = %.body.i7.i, %_RINvN
   tail call void @_RNvNtCsf3Ta7LF998c_4core9panicking16panic_in_cleanup() #22
   unreachable
 
-bb.aq:                                            ; preds = %2
+bb.aq:                                            ; preds = %bb.a
   %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 32
   invoke void @_RNvXsg_NtCsbDKHzkXHCUM_9hashbrown3rawINtB5_8RawTableTNtNtCsgCecv3eZDcN_5alloc6string6StringmEENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropCs8b6YJ2cVbcg_31candle_wasm_example_quant_qwen3(ptr noalias nofree noundef nonnull align 8 dereferenceable(64) %i.cc)
@@ -983,9 +980,6 @@ declare noundef zeroext i1 @_RNvXs0_NvXNvNtNtCshBhMCGs0DAb_10tokenizers8decoders
 
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvXNvXNvNtNtCshBhMCGs0DAb_10tokenizers9tokenizer10normalizers_1__NtB7_22SplitDelimiterBehaviorNtNtCseZbltJ5Yqe_10serde_core2de11Deserialize11deserializeNtB2_14___FieldVisitorNtB1x_7Visitor9expecting(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance), ptr noalias nofree noundef align 8 dereferenceable(24)) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #20

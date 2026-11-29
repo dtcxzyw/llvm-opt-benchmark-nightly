@@ -205,10 +205,9 @@ bb.an:                                            ; preds = %bb.am
 bb.ao:                                            ; preds = %bb.an
   %.sroa.410.0.copyload = load ptr, ptr %.sroa.410.0..sroa_idx, align 8 ; 3 uses
   %.sroa.511.0.copyload = load i64, ptr %.sroa.511.0..sroa_idx, align 8 ; 2 uses
-  %narrow79 = call i8 @llvm.usub.sat.i8(i8 %i.dt, i8 5)
-  switch i8 %narrow79, label %bb.bo [
-    i8 3, label %bb.bi
-    i8 4, label %bb.bj
+  switch i8 %i.dt, label %bb.bo [
+    i8 8, label %bb.bi
+    i8 9, label %bb.bj
   ]
 
 bb.ap:                                            ; preds = %bb.an
@@ -611,26 +610,27 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2173)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2174)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2175)
-  %i.b = load i64, ptr %1, align 8, !range !2176, !alias.scope !2174, !noalias !2173, !noundef !4 ; 3 uses
-  %i.c = tail call i64 @llvm.usub.sat.i64(i64 %i.b, i64 1) ; 2 uses
+  %i.b = load i64, ptr %1, align 8, !range !2176, !alias.scope !2174, !noalias !2173, !noundef !4 ; 4 uses
+  %i.c = tail call i64 @llvm.usub.sat.i64(i64 %i.b, i64 1)
   %i.d = mul nsw i64 %i.c, -1065810590584100411   ; 2 uses
   store i64 %i.d, ptr %i.a, align 8, !alias.scope !2177
-  switch i64 %i.c, label %default.unreachable [
+  switch i64 %i.b, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.y
+    i64 3, label %bb.z
     i64 0, label %bb.b
-    i64 1, label %bb.y
-    i64 2, label %bb.z
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2178)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2179)
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 144
   %i.f = load i16, ptr %i.e, align 8, !alias.scope !2180, !noalias !2173, !noundef !4
   %i.g = zext i16 %i.f to i64
-  %i.h = add nuw nsw i64 %i.d, %i.g
+  %i.h = add nsw i64 %i.d, %i.g
   %i.i = mul i64 %i.h, -1065810590584100411
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 56
   %i.k = load ptr, ptr %i.j, align 8, !alias.scope !2180, !noalias !2173, !nonnull !4, !noundef !4 ; 10 uses
@@ -1031,9 +1031,6 @@ declare i64 @llvm.umax.i64(i64, i64) #36
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #42
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.usub.sat.i8(i8, i8) #36
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.or.v4i64(<4 x i64>) #36

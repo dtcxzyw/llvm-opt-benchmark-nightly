@@ -202,31 +202,21 @@ bb.c:                                             ; preds = %_RINvXs2J_NtNtCsj6e
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 184
   call void @_RNvXNtNtCsgbWeKYPjk8w_3syn11restriction8printingNtB4_10VisibilityNtNtCs6p3UlaoheVH_5quote9to_tokens8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %i.s, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
   %i.t = load i64, ptr %0, align 8, !range !26, !noundef !5 ; 2 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.t, i64 2)
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 216 ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 3 uses
-  switch i64 %2, label %default.unreachable [
-    i64 0, label %3
-    i64 1, label %bb.e
-    i64 2, label %bb.f
+  switch i64 %i.t, label %default.unreachable [
+    i64 2, label %2
+    i64 3, label %bb.e
+    i64 4, label %bb.f
+    i64 0, label %2
+    i64 1, label %2
   ]
 
 default.unreachable:                              ; preds = %.loopexit
   unreachable
 
-bb.d:                                             ; preds = %3
+bb.d:                                             ; preds = %2
   unreachable
-
-3:                                                ; preds = %.loopexit
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 64
-  call void @_RNvXs52_NtCsgbWeKYPjk8w_3syn5tokenNtB6_6StructNtNtCs6p3UlaoheVH_5quote9to_tokens8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(4) %4, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
-  call void @_RNvXsq_NtCs6p3UlaoheVH_5quote9to_tokensNtCs6et67aoV1xO_11proc_macro25IdentNtB5_8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.u, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
-  call void @_RNvXNtNtCsgbWeKYPjk8w_3syn8generics8printingNtB4_8GenericsNtNtCs6p3UlaoheVH_5quote9to_tokens8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %i.v, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
-  switch i64 %i.t, label %bb.d [
-    i64 0, label %bb.g
-    i64 1, label %bb.h
-    i64 2, label %bb.i
-  ]
 
 bb.e:                                             ; preds = %.loopexit
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 40
@@ -249,14 +239,25 @@ bb.f:                                             ; preds = %.loopexit
   %.not2 = icmp eq i64 %i.ac, -1
   br i1 %.not2, label %bb.t, label %bb.s
 
-bb.g:                                             ; preds = %3
+2:                                                ; preds = %.loopexit, %.loopexit, %.loopexit
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 64
+  call void @_RNvXs52_NtCsgbWeKYPjk8w_3syn5tokenNtB6_6StructNtNtCs6p3UlaoheVH_5quote9to_tokens8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(4) %3, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
+  call void @_RNvXsq_NtCs6p3UlaoheVH_5quote9to_tokensNtCs6et67aoV1xO_11proc_macro25IdentNtB5_8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.u, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
+  call void @_RNvXNtNtCsgbWeKYPjk8w_3syn8generics8printingNtB4_8GenericsNtNtCs6p3UlaoheVH_5quote9to_tokens8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(88) %i.v, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
+  switch i64 %i.t, label %bb.d [
+    i64 2, label %bb.i
+    i64 1, label %bb.h
+    i64 0, label %bb.g
+  ]
+
+bb.g:                                             ; preds = %2
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
   %i.af = load i64, ptr %i.ae, align 8, !range !13, !noundef !5
   %.not6 = icmp eq i64 %i.af, -1
   br i1 %.not6, label %bb.k, label %bb.j
 
-bb.h:                                             ; preds = %3
+bb.h:                                             ; preds = %2
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @_RNvXs0_NtNtCsgbWeKYPjk8w_3syn4data8printingNtB7_13FieldsUnnamedNtNtCs6p3UlaoheVH_5quote9to_tokens8ToTokens9to_tokens(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(48) %i.ag, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %1)
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
@@ -264,7 +265,7 @@ bb.h:                                             ; preds = %3
   %.not5 = icmp eq i64 %i.ai, -1
   br i1 %.not5, label %bb.n, label %bb.m
 
-bb.i:                                             ; preds = %3
+bb.i:                                             ; preds = %2
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
   %i.ak = load i64, ptr %i.aj, align 8, !range !13, !noundef !5
   %.not4 = icmp eq i64 %i.ak, -1
@@ -566,17 +567,18 @@ bb.a:
   %i.b = alloca [48 x i8], align 8                ; 6 uses
   %i.c = alloca [72 x i8], align 8                ; 7 uses
   %i.d = load i64, ptr %1, align 8, !range !26, !noundef !5
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.d, i64 2)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.d, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %bb.c
+    i64 4, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1406)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1407)
@@ -777,17 +779,18 @@ bb.m:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6)
   call void @llvm.experimental.noalias.scope.decl(metadata !1433)
   %i.x = load i64, ptr %1, align 8, !range !26, !alias.scope !1433, !noundef !5
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.x, i64 2)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.x, label %default.unreachable [
+    i64 2, label %bb.n
+    i64 3, label %bb.o
+    i64 4, label %bb.p
     i64 0, label %bb.n
-    i64 1, label %bb.o
-    i64 2, label %bb.p
+    i64 1, label %bb.n
   ]
 
 default.unreachable:                              ; preds = %bb.m
   unreachable
 
-bb.n:                                             ; preds = %bb.m
+bb.n:                                             ; preds = %bb.m, %bb.m, %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !1434
   call void @llvm.experimental.noalias.scope.decl(metadata !1435)
   call void @llvm.experimental.noalias.scope.decl(metadata !1436)
@@ -860,8 +863,8 @@ bb.q:                                             ; preds = %bb.p, %bb.o, %bb.n
           to label %bb.j unwind label %bb.r
 
 _RNvXsa_NtNtCsgbWeKYPjk8w_3syn3gen5cloneNtNtB9_6derive4DataNtNtCsj6eKBz9Db1c_4core5clone5Clone5clone.exit: ; preds = %.noexc17, %.noexc16, %.noexc
-  %.sroa.8.0 = phi i64 [ %.sroa.8.0.copyload24, %.noexc ], [ undef, %.noexc16 ], [ undef, %.noexc17 ]
-  %.sroa.020.0 = phi i64 [ %.sroa.020.0.copyload21, %.noexc ], [ 3, %.noexc16 ], [ 4, %.noexc17 ]
+  %.sroa.8.0 = phi i64 [ undef, %.noexc16 ], [ undef, %.noexc17 ], [ %.sroa.8.0.copyload24, %.noexc ]
+  %.sroa.020.0 = phi i64 [ 3, %.noexc16 ], [ 4, %.noexc17 ], [ %.sroa.020.0.copyload21, %.noexc ]
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 72
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ao, ptr noundef nonnull align 8 dereferenceable(24) %i.f, i64 24, i1 false)
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 184
@@ -1263,9 +1266,6 @@ declare void @_RNvMCs6et67aoV1xO_11proc_macro2NtB2_11TokenStream3new(ptr dead_on
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #10
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #10
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #11

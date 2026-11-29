@@ -202,12 +202,12 @@ bb.h:                                             ; preds = %.body
 define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn4item11ForeignItemECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(352) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1533 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !36, !noundef !13
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.k
+    i64 3, label %bb.v
+    i64 4, label %bb.ah
     i64 0, label %bb.c
-    i64 1, label %bb.k
-    i64 2, label %bb.v
-    i64 3, label %bb.ah
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCsf5uYjtxkodL_11proc_macro211TokenStreamECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef align 8 dereferenceable(32) %i.b)
   br label %bb.an
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 288 ; 3 uses
   invoke void @_RNvXso_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecNtNtCshMFl0SviwmK_3syn4attr9AttributeENtNtNtCscI6d9CVNmLh_4core3ops4drop4Drop4dropCsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
           to label %bb.e unwind label %bb.d
@@ -618,10 +618,11 @@ bb.o:                                             ; preds = %.body11
 define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6derive4DataECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(72) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !2076 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !39, !noundef !13 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.c
+    i64 3, label %bb.d
     i64 0, label %bb.c
-    i64 1, label %bb.d
+    i64 1, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -629,7 +630,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCshMFl0SviwmK_3syn10punctuated10PunctuatedNtNtBG_4data5FieldNtNtBG_5token5CommaEECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(56) %i.b)
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6derive10DataStructECsluMP4ekZjHw_14diesel_derives.exit
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a
   %switch.i.i = icmp samesign ult i64 %i.a, 2
   br i1 %switch.i.i, label %.sink.split.i.i, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn6derive10DataStructECsluMP4ekZjHw_14diesel_derives.exit
 
@@ -1032,19 +1033,19 @@ _RINvXsS_NtCscI6d9CVNmLh_4core6optionINtB6_6OptionNtNtCshMFl0SviwmK_3syn5token6U
   call void @llvm.experimental.noalias.scope.decl(metadata !2991)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cg), !noalias !2992
   %i.eo = load i64, ptr %.sroa.0.03.i.i.i, align 8, !range !36, !alias.scope !2993, !noalias !2994, !noundef !13
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.eo, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.eo, label %default.unreachable [
+    i64 1, label %bb.j
+    i64 2, label %bb.k
+    i64 3, label %bb.n
+    i64 4, label %bb.o
+    i64 5, label %bb.q
     i64 0, label %bb.j
-    i64 1, label %bb.k
-    i64 2, label %bb.n
-    i64 3, label %bb.o
-    i64 4, label %bb.q
   ]
 
 default.unreachable:                              ; preds = %.lr.ph.i.i.i41, %.lr.ph.i.i.i15, %.lr.ph.i.i.i
   unreachable
 
-bb.j:                                             ; preds = %.lr.ph.i.i.i
+bb.j:                                             ; preds = %.lr.ph.i.i.i, %.lr.ph.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cf), !noalias !2995
   store i8 0, ptr %i.cf, align 1, !noalias !2995
   call fastcc void @_RNvXs2_NtNtCsgczF5crJ4sT_3std4hash6randomNtB5_13DefaultHasherNtNtCscI6d9CVNmLh_4core4hash6Hasher5write(ptr noalias noundef nonnull align 8 dereferenceable(72) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.cf, i64 noundef 1), !noalias !2991

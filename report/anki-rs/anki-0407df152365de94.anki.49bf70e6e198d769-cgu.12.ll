@@ -205,38 +205,29 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.g = load i64, ptr %i.f, align 8, !range !8356, !alias.scope !8357, !noundef !13 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.g, i64 3)
-  switch i64 %1, label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h224502c0fc116d02E.exit" [
-    i64 0, label %2
-    i64 1, label %bb.l
-  ]
-
-2:                                                ; preds = %bb.b
-  switch i64 %i.g, label %default.unreachable7.i.i [
+  %i.g = load i64, ptr %i.f, align 8, !range !8356, !alias.scope !8357, !noundef !13
+  switch i64 %i.g, label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h224502c0fc116d02E.exit" [
+    i64 4, label %bb.l
     i64 0, label %bb.d
     i64 1, label %bb.e
     i64 2, label %bb.f
     i64 3, label %bb.c
   ]
 
-default.unreachable7.i.i:                         ; preds = %2
-  unreachable
-
-bb.c:                                             ; preds = %2
+bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 16
   br label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h224502c0fc116d02E.exit.sink.split"
 
-bb.d:                                             ; preds = %2
+bb.d:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   br label %"_ZN4core3ptr67drop_in_place$LT$fluent_bundle..resolver..errors..ResolverError$GT$17h224502c0fc116d02E.exit.sink.split"
 
-bb.e:                                             ; preds = %2
+bb.e:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 40
   invoke void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hd53fd36962195c26E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.j)
           to label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit.i.i" unwind label %bb.g
 
-bb.f:                                             ; preds = %2
+bb.f:                                             ; preds = %bb.b
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40
   invoke void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hd53fd36962195c26E"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.k)
           to label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h155aa8008e550a6bE.exit2.i.i" unwind label %bb.j

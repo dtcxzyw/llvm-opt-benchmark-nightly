@@ -205,12 +205,15 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbSS6DM8SDEO_5alloc6string6StringEC
 define internal fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide5hover11HoverActionECs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef nonnull align 8 dereferenceable(152) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !3226 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !3227, !noundef !11
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 4)
-  switch i64 %1, label %default.unreachable [
+  switch i64 %i.a, label %default.unreachable [
+    i64 4, label %bb.i
+    i64 5, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableECs6u1mgJOKDyY_13rust_analyzer.exit
+    i64 6, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableECs6u1mgJOKDyY_13rust_analyzer.exit
     i64 0, label %bb.i
-    i64 1, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableECs6u1mgJOKDyY_13rust_analyzer.exit
-    i64 2, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableECs6u1mgJOKDyY_13rust_analyzer.exit
-    i64 3, label %bb.b
+    i64 1, label %bb.i
+    i64 2, label %bb.i
+    i64 3, label %bb.i
+    i64 7, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
@@ -300,7 +303,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtCsbSS6DM8SDEO_5alloc3vec3VecNtNtCsl
   tail call void @_RNvXs1_NtCsbSS6DM8SDEO_5alloc7raw_vecINtB5_6RawVecNtNtCslLuZgPVt6hg_3ide5hover17HoverGotoTypeDataENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.b)
   br label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide9runnables8RunnableECs6u1mgJOKDyY_13rust_analyzer.exit
 
-bb.i:                                             ; preds = %bb.a
+bb.i:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 64
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCslLuZgPVt6hg_3ide17navigation_target16NavigationTargetECs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef align 8 dereferenceable(80) %i.t)
           to label %bb.k unwind label %bb.j

@@ -202,16 +202,20 @@ bb.c:                                             ; preds = %bb.a
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsgoPClq0H8JF_9actix_web7extract14tuple_from_req13ExtractFutureINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtBI_4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtBI_5error5error5ErrorEEB2W_EECsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !20, !noundef !9 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1T_5error5error5ErrorEEECsl8OoimOLbh_6qdrant.exit [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.l
     i64 0, label %bb.b
-    i64 1, label %bb.l
+    i64 3, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1T_5error5error5ErrorEEECsl8OoimOLbh_6qdrant.exit
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtCsgGgPqgSfnMH_7storage10dispatcher10DispatcherENtNtNtB1T_5error5error5ErrorEEECsl8OoimOLbh_6qdrant.exit: ; preds = %bb.m, %bb.l, %bb.i, %bb.h, %bb.e, %bb.d, %bb.b, %bb.a
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !431)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !432)
   %i.b = icmp eq i64 %i.a, 0
@@ -298,16 +302,20 @@ bb.m:                                             ; preds = %bb.l
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsgoPClq0H8JF_9actix_web7extract14tuple_from_req13ExtractFutureINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtBI_4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common11http_client10HttpClientENtNtNtBI_5error5error5ErrorEEB2W_EEB3k_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !20, !noundef !9 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common11http_client10HttpClientENtNtNtB1T_5error5error5ErrorEEEB2x_.exit [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.l
     i64 0, label %bb.b
-    i64 1, label %bb.l
+    i64 3, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common11http_client10HttpClientENtNtNtB1T_5error5error5ErrorEEEB2x_.exit
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common11http_client10HttpClientENtNtNtB1T_5error5error5ErrorEEEB2x_.exit: ; preds = %bb.m, %bb.l, %bb.i, %bb.h, %bb.e, %bb.d, %bb.b, %bb.a
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !461)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !462)
   %i.b = icmp eq i64 %i.a, 0
@@ -394,16 +402,20 @@ bb.m:                                             ; preds = %bb.l
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsgoPClq0H8JF_9actix_web7extract14tuple_from_req13ExtractFutureINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtBI_4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common8debugger13DebuggerStateENtNtNtBI_5error5error5ErrorEEB2W_EEB3k_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !20, !noundef !9 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common8debugger13DebuggerStateENtNtNtB1T_5error5error5ErrorEEEB2x_.exit [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.l
     i64 0, label %bb.b
-    i64 1, label %bb.l
+    i64 3, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common8debugger13DebuggerStateENtNtNtB1T_5error5error5ErrorEEEB2x_.exit
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant6common8debugger13DebuggerStateENtNtNtB1T_5error5error5ErrorEEEB2x_.exit: ; preds = %bb.m, %bb.l, %bb.i, %bb.h, %bb.e, %bb.d, %bb.b, %bb.a
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !491)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !492)
   %i.b = icmp eq i64 %i.a, 0
@@ -490,16 +502,20 @@ bb.m:                                             ; preds = %bb.l
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsgoPClq0H8JF_9actix_web7extract14tuple_from_req13ExtractFutureINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtBI_4data4DataNtNtNtCsl8OoimOLbh_6qdrant7tracing6handle12LoggerHandleENtNtNtBI_5error5error5ErrorEEB2W_EEB3k_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !20, !noundef !9 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant7tracing6handle12LoggerHandleENtNtNtB1T_5error5error5ErrorEEEB2x_.exit [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.l
     i64 0, label %bb.b
-    i64 1, label %bb.l
+    i64 3, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant7tracing6handle12LoggerHandleENtNtNtB1T_5error5error5ErrorEEEB2x_.exit
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCs2tOeTMwhwEo_11actix_utils6future5ready5ReadyINtNtB4_6result6ResultINtNtCsgoPClq0H8JF_9actix_web4data4DataNtNtNtCsl8OoimOLbh_6qdrant7tracing6handle12LoggerHandleENtNtNtB1T_5error5error5ErrorEEEB2x_.exit: ; preds = %bb.m, %bb.l, %bb.i, %bb.h, %bb.e, %bb.d, %bb.b, %bb.a
   ret void
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !521)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !522)
   %i.b = icmp eq i64 %i.a, 0
@@ -900,9 +916,6 @@ declare void @_RNvMs6_NtCsexYYUdYSQU6_5alloc2rcINtB5_2RcINtNtCskKLDkoKarTP_4core
 
 ; Function Attrs: noinline nonlazybind uwtable
 declare void @_RNvMs6_NtCsexYYUdYSQU6_5alloc2rcINtB5_2RcNtNtCsgoPClq0H8JF_9actix_web7request16HttpRequestInnerE9drop_slowBH_(ptr noalias nofree noundef align 8 dereferenceable(8)) unnamed_addr #14
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #11

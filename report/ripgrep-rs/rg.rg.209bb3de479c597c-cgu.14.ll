@@ -115,7 +115,7 @@ target triple = "x86_64-unknown-linux-gnu"
 @100 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtCsc0anycpf6TS_6ignore5ErrorNtB6_5Debug3fmtCs2NzvFoTxuAy_2rg }>, align 8
 @101 = private unnamed_addr constant [3 x i8] c"Err", align 1
 @__rustc_debug_gdb_scripts_section__ = linkonce_odr unnamed_addr constant [34 x i8] c"\01gdb_load_rust_pretty_printers.py\00", section ".debug_gdb_scripts", align 1
-@switch.table._RNvCs2NzvFoTxuAy_2rg3run = private unnamed_addr constant [3 x i8] c"\C0\10\08", align 8
+@switch.table._RNvCs2NzvFoTxuAy_2rg3run = private unnamed_addr constant [4 x i8] c"\C0\C0\10\08", align 8
 
 ; Function Attrs: nonlazybind uwtable
 define hidden { i64, i64 } @_RINvMs2_NtNtCsG258MDvU3F_3std6thread5localINtB6_8LocalKeyINtNtCskKLDkoKarTP_4core4cell4CellTyyEEE4withNCNvMNtNtBa_4hash6randomNtB1H_11RandomState3new0B20_ECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !989 {
@@ -518,11 +518,15 @@ bb.n:                                             ; preds = %bb.j
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs2NzvFoTxuAy_2rg6search7PrinterNtCs6Ur84ob3I15_9termcolor6BufferEEBG_(ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !2768 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !dbg !3059, !range !701, !noundef !572
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1), !dbg !3059
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.p
+    i64 2, label %bb.ad
     i64 0, label %bb.p
-    i64 1, label %bb.ad
+    i64 3, label %bb.b
   ], !dbg !3059
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !3059 ; 2 uses
@@ -647,7 +651,7 @@ bb.o:                                             ; preds = %.body.i, %bb.d
   tail call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #34, !dbg !3060
   unreachable, !dbg !3060
 
-bb.p:                                             ; preds = %bb.a
+bb.p:                                             ; preds = %bb.a, %bb.a
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCshhHc5tDBDRu_12grep_printer8standard6ConfigECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %0)
           to label %bb.r unwind label %bb.q, !dbg !3084
 
@@ -887,11 +891,15 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCshhHc5tDBDRu_12grep_printer4json4J
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs2NzvFoTxuAy_2rg6search7PrinterNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamEEBG_(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !3131 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !dbg !3291, !range !701, !noundef !572
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1), !dbg !3291
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.j
+    i64 2, label %bb.r
     i64 0, label %bb.j
-    i64 1, label %bb.r
+    i64 3, label %bb.b
   ], !dbg !3291
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3266), !dbg !3291
@@ -976,7 +984,7 @@ bb.i:                                             ; preds = %_RINvNtCskKLDkoKarT
   tail call void @_RNvNtCskKLDkoKarTP_4core9panicking16panic_in_cleanup() #34, !dbg !3292
   unreachable, !dbg !3292
 
-bb.j:                                             ; preds = %bb.a
+bb.j:                                             ; preds = %bb.a, %bb.a
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCshhHc5tDBDRu_12grep_printer8standard6ConfigECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0)
           to label %bb.l unwind label %bb.k, !dbg !3308
 
@@ -1379,8 +1387,7 @@ switch.lookup:                                    ; preds = %bb.a
   store atomic i8 1, ptr %i.ae seq_cst, align 1, !dbg !9982
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 264, !dbg !9983 ; 4 uses
   %i.ag = load i64, ptr %i.af, align 8, !dbg !9984, !range !701, !alias.scope !9933, !noundef !572
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.ag, i64 1), !dbg !9984
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvCs2NzvFoTxuAy_2rg3run, i64 %2, !dbg !9985
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvCs2NzvFoTxuAy_2rg3run, i64 %i.ag, !dbg !9985
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !9985
   %switch.ext = zext i8 %switch.load to i64, !dbg !9985
   %i.ah = getelementptr inbounds nuw i8, ptr %i.af, i64 %switch.ext, !dbg !9986
@@ -1537,8 +1544,7 @@ switch.lookup111:                                 ; preds = %bb.h, %_RNvMNtNtCsG
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 848, !dbg !10033
   %i.bx = load ptr, ptr %i.bw, align 8, !dbg !10033, !nonnull !572, !align !702, !noundef !572
   %i.by = load i64, ptr %i.af, align 8, !dbg !10034, !range !701, !alias.scope !9945, !noundef !572
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.by, i64 1), !dbg !10034
-  %switch.gep112 = getelementptr inbounds nuw i8, ptr @switch.table._RNvCs2NzvFoTxuAy_2rg3run, i64 %3, !dbg !10035
+  %switch.gep112 = getelementptr inbounds nuw i8, ptr @switch.table._RNvCs2NzvFoTxuAy_2rg3run, i64 %i.by, !dbg !10035
   %switch.load113 = load i8, ptr %switch.gep112, align 1, !dbg !10035
   %switch.ext114 = zext i8 %switch.load113 to i64, !dbg !10035
   %i.bz = getelementptr inbounds nuw i8, ptr %i.af, i64 %switch.ext114, !dbg !10036
@@ -1941,7 +1947,7 @@ begin_hunk_3_@_RNvCs2NzvFoTxuAy_2rg3run:bb.a
   %i.hi = select i1 %i.hh, i64 %i.hg, i64 1, !dbg !13045
   %.sink121.i66.sroa.gep = getelementptr inbounds nuw i8, ptr %i.de, i64 272, !dbg !13046
   %.sink121.i66.sroa.gep221 = getelementptr inbounds nuw i8, ptr %i.de, i64 280, !dbg !13046
-  %.sink121.i66.sroa.gep222 = getelementptr inbounds nuw i8, ptr %i.de, i64 456, !dbg !13046
+  %.sink121.i66.sroa.gep222 = getelementptr inbounds nuw i8, ptr %i.de, i64 456, !dbg !13046 ; 2 uses
   switch i64 %i.hi, label %bb.b [
     i64 0, label %bb.c
     i64 1, label %bb.x
@@ -2344,8 +2350,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultuNtNtNtB4_2io5erro
 switch.lookup:                                    ; preds = %bb.eo
   %i.rq = getelementptr inbounds nuw i8, ptr %i.gl, i64 264, !dbg !13374 ; 2 uses
   %i.rr = load i64, ptr %i.rq, align 8, !dbg !13375, !range !701, !alias.scope !12553, !noalias !12528, !noundef !572
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.rr, i64 1), !dbg !13375
-  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvCs2NzvFoTxuAy_2rg3run, i64 %2, !dbg !13376
+  %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvCs2NzvFoTxuAy_2rg3run, i64 %i.rr, !dbg !13376
   %switch.load = load i8, ptr %switch.gep, align 1, !dbg !13376
   %switch.ext = zext i8 %switch.load to i64, !dbg !13376
   %i.rs = getelementptr inbounds nuw i8, ptr %i.rq, i64 %switch.ext, !dbg !13377 ; 3 uses
@@ -2748,11 +2753,11 @@ bb.jf:                                            ; preds = %bb.ja
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cs), !dbg !13693, !noalias !12755
   %i.aaf = getelementptr inbounds nuw i8, ptr %i.de, i64 264, !dbg !13694
   %i.aag = load i64, ptr %i.aaf, align 8, !dbg !13694, !range !701, !noalias !12755, !noundef !572
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.aag, i64 1), !dbg !13694
-  switch i64 %3, label %default.unreachable584 [
+  switch i64 %i.aag, label %default.unreachable584 [
+    i64 1, label %bb.ji
+    i64 2, label %bb.jg
+    i64 3, label %bb.jh
     i64 0, label %bb.ji
-    i64 1, label %bb.jg
-    i64 2, label %bb.jh
   ], !dbg !13695
 
 bb.jg:                                            ; preds = %bb.jf
@@ -2761,8 +2766,8 @@ bb.jg:                                            ; preds = %bb.jf
 bb.jh:                                            ; preds = %bb.jf
   br label %bb.ji, !dbg !13697
 
-bb.ji:                                            ; preds = %bb.jh, %bb.jg, %bb.jf
-  %.sink121.i66.sroa.phi = phi ptr [ %.sink121.i66.sroa.gep, %bb.jh ], [ %.sink121.i66.sroa.gep221, %bb.jg ], [ %.sink121.i66.sroa.gep222, %bb.jf ]
+bb.ji:                                            ; preds = %bb.jh, %bb.jg, %bb.jf, %bb.jf
+  %.sink121.i66.sroa.phi = phi ptr [ %.sink121.i66.sroa.gep, %bb.jh ], [ %.sink121.i66.sroa.gep221, %bb.jg ], [ %.sink121.i66.sroa.gep222, %bb.jf ], [ %.sink121.i66.sroa.gep222, %bb.jf ]
   store ptr %.sink121.i66.sroa.phi, ptr %i.cs, align 8, !dbg !13698, !noalias !12755
   %i.aah = getelementptr inbounds nuw i8, ptr %i.aab, i64 8, !dbg !13699 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !12766), !dbg !13700
@@ -3165,17 +3170,17 @@ bb.am:                                            ; preds = %_RNvMst_NtCskKLDkoK
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !dbg !22061, !noalias !21851
   %i.fw = getelementptr inbounds nuw i8, ptr %i.al, i64 264, !dbg !22093
   %i.fx = load i64, ptr %i.fw, align 8, !dbg !22094, !range !701, !noalias !21872, !noundef !572 ; 4 uses
-  %1 = call i64 @llvm.usub.sat.i64(i64 %i.fx, i64 1), !dbg !22094
-  switch i64 %1, label %default.unreachable [
+  switch i64 %i.fx, label %default.unreachable [
+    i64 1, label %bb.an
+    i64 2, label %bb.bf
+    i64 3, label %bb.bn
     i64 0, label %bb.an
-    i64 1, label %bb.bf
-    i64 2, label %bb.bn
   ], !dbg !22094
 
 default.unreachable:                              ; preds = %bb.am
   unreachable
 
-bb.an:                                            ; preds = %bb.am
+bb.an:                                            ; preds = %bb.am, %bb.am
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !dbg !22095, !noalias !21874
   call void @llvm.experimental.noalias.scope.decl(metadata !21878), !dbg !22095
   call void @llvm.experimental.noalias.scope.decl(metadata !21879), !dbg !22095
@@ -3578,10 +3583,9 @@ bb.bw:                                            ; preds = %.body41.i.i, %.body
   unreachable, !dbg !22224
 
 _RNvXsf_NtCs2NzvFoTxuAy_2rg6searchINtB5_12SearchWorkerNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneB7_.exit.i: ; preds = %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i
-  %.sroa.10.0.i.i = phi i64 [ %i.ij, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %i.lc, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %.sroa.671.48.copyload.i.i, %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], !dbg !22094
-  %.sroa.9.0.i.i.a = phi i64 [ %i.ii, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %i.la, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %i.lz, %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], !dbg !22094
-  %.sroa.6.0.i.i.a = phi i64 [ %.sroa.5.0.i.i.i39.i.i, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ 0, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %.sroa.068.0.copyload.i.i, %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], !dbg !22094
-  %.sroa.043.0.i.i = phi i64 [ %i.fx, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ 2, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ 3, %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], !dbg !22094
+  %.sroa.9.0.i.i.a = phi i64 [ %i.lc, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %.sroa.671.48.copyload.i.i, %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %i.ij, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], !dbg !22094
+  %.sroa.6.0.i.i.a = phi i64 [ %i.la, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %i.lz, %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %i.ii, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], !dbg !22094
+  %.sroa.043.0.i.i = phi i64 [ 0, %_RNvXsi_NtCshhHc5tDBDRu_12grep_printer7summaryINtB5_7SummaryNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %.sroa.068.0.copyload.i.i, %_RNvXs9_NtCshhHc5tDBDRu_12grep_printer4jsonINtB5_4JSONNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], [ %.sroa.5.0.i.i.i39.i.i, %_RNvXsc_NtCshhHc5tDBDRu_12grep_printer8standardINtB5_8StandardNtCs6Ur84ob3I15_9termcolor6BufferENtNtCskKLDkoKarTP_4core5clone5Clone5cloneCs2NzvFoTxuAy_2rg.exit.i.i.i ], !dbg !22094
   %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 504, !dbg !22225
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac), !dbg !22225, !noalias !21795
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(136) %.sroa.11.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(136) %i.ab, i64 136, i1 false), !dbg !22224, !noalias !21795
@@ -3600,15 +3604,15 @@ _RNvXsf_NtCs2NzvFoTxuAy_2rg6searchINtB5_12SearchWorkerNtCs6Ur84ob3I15_9termcolor
   %i.mi = shufflevector <2 x ptr> %i.aj, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>, !dbg !22225
   store <2 x ptr> %i.mi, ptr %i.mh, align 8, !dbg !22225, !noalias !21795
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 264, !dbg !22225
-  store i64 %.sroa.043.0.i.i, ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
+  store i64 %i.fx, ptr %.sroa.4.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 272, !dbg !22225
-  store i64 %.sroa.6.0.i.i.a, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
+  store i64 %.sroa.043.0.i.i, ptr %.sroa.5.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 280, !dbg !22225
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.6.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.8.i.i, i64 32, i1 false), !dbg !22225, !noalias !21795
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 312, !dbg !22225
-  store i64 %.sroa.9.0.i.i.a, ptr %.sroa.7.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
+  store i64 %.sroa.6.0.i.i.a, ptr %.sroa.7.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 320, !dbg !22225
-  store i64 %.sroa.10.0.i.i, ptr %.sroa.8.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
+  store i64 %.sroa.9.0.i.i.a, ptr %.sroa.8.0..sroa_idx.i, align 8, !dbg !22225, !noalias !21795
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 328, !dbg !22225
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(104) %.sroa.9.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(104) %.sroa.867.i.i, i64 104, i1 false), !dbg !22225, !noalias !21795
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ac, i64 432, !dbg !22225
@@ -4009,9 +4013,6 @@ bb.a:
 
 ; Function Attrs: nonlazybind uwtable
 declare hidden noundef i64 @_RINvNtCsG258MDvU3F_3std2rt10lang_startNtNtB4_7process8ExitCodeECs2NzvFoTxuAy_2rg(ptr noundef nonnull, i64 noundef, ptr noundef, i8 noundef) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #21
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #21

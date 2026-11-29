@@ -205,10 +205,11 @@ bb.h:                                             ; preds = %bb.d
 define internal fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs1dZk1kIfPhr_19candle_transformers6models9qwen3_moe16Qwen3FeedForwardEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(184) %0) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !8, !noundef !4
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.q
+    i64 3, label %bb.w
     i64 0, label %bb.q
-    i64 1, label %bb.w
+    i64 1, label %bb.q
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -352,7 +353,7 @@ common.resume:                                    ; preds = %bb.x, %bb.z, %bb.t,
   %common.resume.op = phi { ptr, i32 } [ %.pn.i1, %bb.t ], [ %.pn.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i ], [ %.pn.i, %bb.m ], [ %i.av, %bb.z ], [ %i.as, %bb.x ]
   resume { ptr, i32 } %common.resume.op
 
-bb.q:                                             ; preds = %bb.a
+bb.q:                                             ; preds = %bb.a, %bb.a, %bb.a
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs1dZk1kIfPhr_19candle_transformers6models12with_tracing6LinearEBH_(ptr noalias nofree noundef nonnull align 8 dereferenceable(184) %0)
           to label %bb.s unwind label %bb.r
 
@@ -755,17 +756,18 @@ bb.am:                                            ; preds = %bb.ak
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !35539
   %i.co = getelementptr inbounds nuw i8, ptr %.sroa.029.0124, i64 584 ; 2 uses
   %i.cp = load i64, ptr %i.co, align 8, !range !8, !alias.scope !35547, !noalias !35538, !noundef !4
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.cp, i64 2)
-  switch i64 %4, label %default.unreachable [
+  switch i64 %i.cp, label %default.unreachable [
+    i64 2, label %bb.an
+    i64 3, label %bb.ao
+    i64 4, label %bb.ap
     i64 0, label %bb.an
-    i64 1, label %bb.ao
-    i64 2, label %bb.ap
+    i64 1, label %bb.an
   ]
 
 default.unreachable:                              ; preds = %bb.am
   unreachable
 
-bb.an:                                            ; preds = %bb.am
+bb.an:                                            ; preds = %bb.am, %bb.am, %bb.am
   invoke void @_RNvXs0_NtNtCs1dZk1kIfPhr_19candle_transformers6models5qwen3NtB5_8Qwen3MLPNtCsltEA4u8Pgfu_11candle_core6Module7forward(ptr noalias nofree noundef nonnull sret([80 x i8]) align 8 captures(address) dereferenceable(80) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(184) %i.co, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.c)
           to label %_RNvMs3_NtNtCs1dZk1kIfPhr_19candle_transformers6models9qwen3_moeNtB5_16Qwen3FeedForward7forward.exit unwind label %bb.aq, !noalias !35538
 

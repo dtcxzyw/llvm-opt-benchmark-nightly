@@ -202,12 +202,12 @@ bb.q:                                             ; preds = %bb.f, %bb.i, %_RINv
 define internal fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs6bAnw1I7Lci_3syn4item11ForeignItemECs7fhJ7v7hOxk_18foundations_macros(ptr noalias nofree noundef nonnull align 8 dereferenceable(352) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !548 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !dbg !8991, !range !719, !noundef !638
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1), !dbg !8991
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.l
+    i64 3, label %bb.m
+    i64 4, label %bb.n
     i64 0, label %bb.c
-    i64 1, label %bb.l
-    i64 2, label %bb.m
-    i64 3, label %bb.n
   ], !dbg !8991
 
 bb.b:                                             ; preds = %bb.a
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtCse4VeaA6Ikg_11proc_macro211TokenStreamECs7fhJ7v7hOxk_18foundations_macros(ptr noalias nofree noundef align 8 dereferenceable(32) %i.b), !dbg !8991
   br label %bb.aa, !dbg !8991
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 288, !dbg !8992 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8980), !dbg !8992
   tail call void @llvm.experimental.noalias.scope.decl(metadata !8981), !dbg !8993
@@ -618,15 +618,15 @@ bb.a:
   %i.b = getelementptr inbounds nuw [352 x i8], ptr %0, i64 %.sroa.0.070, !dbg !13641 ; 18 uses
   %i.c = add nuw nsw i64 %.sroa.0.070, 1, !dbg !13641 ; 4 uses
   %i.d = load i64, ptr %i.b, align 8, !dbg !13642, !range !719, !alias.scope !13632, !noundef !638
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.d, i64 1), !dbg !13642
-  switch i64 %2, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs6bAnw1I7Lci_3syn3mac5MacroECs7fhJ7v7hOxk_18foundations_macros.exit.i.invoke [
+  switch i64 %i.d, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCs6bAnw1I7Lci_3syn3mac5MacroECs7fhJ7v7hOxk_18foundations_macros.exit.i.invoke [
+    i64 1, label %bb.b
+    i64 2, label %bb.k
+    i64 3, label %bb.l
+    i64 4, label %bb.m
     i64 0, label %bb.b
-    i64 1, label %bb.k
-    i64 2, label %bb.l
-    i64 3, label %bb.m
   ], !dbg !13642
 
-bb.b:                                             ; preds = %.lr.ph
+bb.b:                                             ; preds = %.lr.ph, %.lr.ph
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 288, !dbg !13643 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !13633), !dbg !13644
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 296, !dbg !13645

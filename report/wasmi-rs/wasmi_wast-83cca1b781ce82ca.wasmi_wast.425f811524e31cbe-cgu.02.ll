@@ -204,10 +204,11 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.g = load i64, ptr %i.f, align 8, !range !8, !alias.scope !128, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.g, i64 2)
-  switch i64 %1, label %bb.c [
+  switch i64 %i.g, label %bb.c [
+    i64 2, label %bb.d
+    i64 3, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 1, label %bb.d
   ]
 
 bb.c:                                             ; preds = %bb.b
@@ -215,7 +216,7 @@ bb.c:                                             ; preds = %bb.b
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecTNtNtCs8VXqOAwmH9S_4wast5token4SpanRShEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.h)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
-bb.d:                                             ; preds = %bb.b
+bb.d:                                             ; preds = %bb.b, %bb.b, %bb.b
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast3wat3WatECs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.f)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
@@ -227,10 +228,11 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.k = load i64, ptr %i.j, align 8, !range !8, !alias.scope !129, !noundef !5
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.k, i64 2)
-  switch i64 %2, label %bb.g [
+  switch i64 %i.k, label %bb.g [
+    i64 2, label %bb.h
+    i64 3, label %bb.i
     i64 0, label %bb.h
-    i64 1, label %bb.i
+    i64 1, label %bb.h
   ]
 
 bb.g:                                             ; preds = %bb.f
@@ -238,7 +240,7 @@ bb.g:                                             ; preds = %bb.f
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecTNtNtCs8VXqOAwmH9S_4wast5token4SpanRShEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.l)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
-bb.h:                                             ; preds = %bb.f
+bb.h:                                             ; preds = %bb.f, %bb.f, %bb.f
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast3wat3WatECs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.j)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
@@ -250,10 +252,11 @@ bb.i:                                             ; preds = %bb.f
 bb.j:                                             ; preds = %bb.a
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.o = load i64, ptr %i.n, align 8, !range !8, !alias.scope !130, !noundef !5
-  %3 = tail call i64 @llvm.usub.sat.i64(i64 %i.o, i64 2)
-  switch i64 %3, label %bb.k [
+  switch i64 %i.o, label %bb.k [
+    i64 2, label %bb.l
+    i64 3, label %bb.m
     i64 0, label %bb.l
-    i64 1, label %bb.m
+    i64 1, label %bb.l
   ]
 
 bb.k:                                             ; preds = %bb.j
@@ -261,7 +264,7 @@ bb.k:                                             ; preds = %bb.j
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecTNtNtCs8VXqOAwmH9S_4wast5token4SpanRShEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.p)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
-bb.l:                                             ; preds = %bb.j
+bb.l:                                             ; preds = %bb.j, %bb.j, %bb.j
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast3wat3WatECs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.n)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
@@ -273,10 +276,11 @@ bb.m:                                             ; preds = %bb.j
 bb.n:                                             ; preds = %bb.a
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.s = load i64, ptr %i.r, align 8, !range !8, !alias.scope !131, !noundef !5
-  %4 = tail call i64 @llvm.usub.sat.i64(i64 %i.s, i64 2)
-  switch i64 %4, label %bb.o [
+  switch i64 %i.s, label %bb.o [
+    i64 2, label %bb.p
+    i64 3, label %bb.q
     i64 0, label %bb.p
-    i64 1, label %bb.q
+    i64 1, label %bb.p
   ]
 
 bb.o:                                             ; preds = %bb.n
@@ -284,7 +288,7 @@ bb.o:                                             ; preds = %bb.n
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecTNtNtCs8VXqOAwmH9S_4wast5token4SpanRShEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.t)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
-bb.p:                                             ; preds = %bb.n
+bb.p:                                             ; preds = %bb.n, %bb.n, %bb.n
   tail call fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast3wat3WatECs5HiJSMzJl2A_10wasmi_wast(ptr noalias nofree noundef nonnull align 8 dereferenceable(88) %i.r)
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCs8VXqOAwmH9S_4wast4wast8QuoteWatECs5HiJSMzJl2A_10wasmi_wast.exit
 
@@ -686,9 +690,6 @@ declare hidden noundef nonnull align 8 ptr @_RINvMs6_NtNtCskKLDkoKarTP_4core3fmt
 
 ; Function Attrs: nonlazybind uwtable
 declare noundef zeroext i1 @_RNvMs6_NtNtCskKLDkoKarTP_4core3fmt8buildersNtB5_9DebugList6finish(ptr noalias nofree noundef align 8 dereferenceable(16)) unnamed_addr #0
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #12

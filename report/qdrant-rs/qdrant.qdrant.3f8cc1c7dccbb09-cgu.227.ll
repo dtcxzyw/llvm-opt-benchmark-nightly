@@ -205,33 +205,34 @@ bb.c:                                             ; preds = %bb.a
   %i.fv = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.fw = load ptr, ptr %i.fv, align 8, !alias.scope !2211, !noalias !2213, !nonnull !12, !noundef !12 ; 151 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2215)
-  %i.fx = load i64, ptr %i.fw, align 8, !range !2216, !alias.scope !2215, !noalias !2211, !noundef !12 ; 3 uses
-  %i.fy = tail call i64 @llvm.usub.sat.i64(i64 %i.fx, i64 1) ; 2 uses
+  %i.fx = load i64, ptr %i.fw, align 8, !range !2216, !alias.scope !2215, !noalias !2211, !noundef !12 ; 4 uses
+  %i.fy = tail call i64 @llvm.usub.sat.i64(i64 %i.fx, i64 1)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fi), !noalias !2217
   store i64 %i.fy, ptr %i.fi, align 8, !noalias !2217
   call fastcc void @_RNvXs3_NtNtCskKLDkoKarTP_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsl8OoimOLbh_6qdrant(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %i.fk, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.fi, i64 noundef 8) #28, !noalias !2211
   call void @llvm.lifetime.end.p0(ptr nonnull %i.fi), !noalias !2217
-  switch i64 %i.fy, label %default.unreachable [
+  switch i64 %i.fx, label %default.unreachable [
+    i64 1, label %bb.d
+    i64 2, label %bb.aw
+    i64 3, label %bb.cf
+    i64 4, label %bb.cg
+    i64 5, label %bb.ch
+    i64 6, label %bb.cl
+    i64 7, label %bb.cw
+    i64 8, label %bb.cy
+    i64 9, label %bb.dc
+    i64 10, label %bb.df
+    i64 11, label %bb.dg
+    i64 12, label %bb.dh
+    i64 13, label %bb.do
+    i64 14, label %bb.dp
     i64 0, label %bb.d
-    i64 1, label %bb.aw
-    i64 2, label %bb.cf
-    i64 3, label %bb.cg
-    i64 4, label %bb.ch
-    i64 5, label %bb.cl
-    i64 6, label %bb.cw
-    i64 7, label %bb.cy
-    i64 8, label %bb.dc
-    i64 9, label %bb.df
-    i64 10, label %bb.dg
-    i64 11, label %bb.dh
-    i64 12, label %bb.do
-    i64 13, label %bb.dp
   ]
 
 default.unreachable:                              ; preds = %bb.cl, %bb.c
   unreachable
 
-bb.d:                                             ; preds = %bb.c
+bb.d:                                             ; preds = %bb.c, %bb.c
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2218)
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fw, i64 856
   %i.ga = load ptr, ptr %i.fz, align 8, !alias.scope !2219, !noalias !2211, !nonnull !12, !noundef !12

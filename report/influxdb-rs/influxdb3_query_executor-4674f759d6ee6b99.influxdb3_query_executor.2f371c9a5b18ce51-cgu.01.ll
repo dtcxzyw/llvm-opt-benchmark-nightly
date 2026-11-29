@@ -205,20 +205,21 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCs
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsaNmiEuYuYZf_9sqlparser3ast5query11TableFactorECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(616) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !7393 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !230, !noundef !98
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.e
+    i64 3, label %bb.h
+    i64 4, label %bb.i
+    i64 5, label %bb.j
+    i64 6, label %bb.m
+    i64 7, label %bb.s
+    i64 8, label %bb.t
+    i64 9, label %bb.u
+    i64 10, label %bb.v
+    i64 11, label %bb.w
+    i64 12, label %bb.x
+    i64 13, label %bb.y
     i64 0, label %bb.e
-    i64 1, label %bb.h
-    i64 2, label %bb.i
-    i64 3, label %bb.j
-    i64 4, label %bb.m
-    i64 5, label %bb.s
-    i64 6, label %bb.t
-    i64 7, label %bb.u
-    i64 8, label %bb.v
-    i64 9, label %bb.w
-    i64 10, label %bb.x
-    i64 11, label %bb.y
+    i64 1, label %bb.e
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -248,7 +249,7 @@ bb.d:                                             ; preds = %bb.c
   tail call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #22, !inline_history !7398
   unreachable
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 352 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7399)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7400)
@@ -651,28 +652,29 @@ bb.d:                                             ; preds = %bb.b
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(56) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !8925 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i64, ptr %i.a, align 8, !range !206, !alias.scope !8926, !noundef !98 ; 2 uses
-  %1 = icmp eq i64 %i.b, -1
-  br i1 %1, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm5table5TableECs43kcu4yvms7_24influxdb3_query_executor.exit, label %bb.b
-
-bb.b:                                             ; preds = %bb.a
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.b, i64 1)
-  switch i64 %2, label %bb.c [
+  %i.b = load i64, ptr %i.a, align 8, !range !206, !alias.scope !8926, !noundef !98
+  switch i64 %i.b, label %bb.b [
+    i64 -1, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm5table5TableECs43kcu4yvms7_24influxdb3_query_executor.exit
+    i64 1, label %bb.d
+    i64 2, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 3, label %bb.c
   ]
 
-bb.c:                                             ; preds = %bb.b
+bb.b:                                             ; preds = %bb.a
+  unreachable
+
+bb.c:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32
   tail call void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecINtNtCs4NRVxsYgnAr_4core6option6OptionNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm15stack_switching9VMContObjEENtNtNtBQ_3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm5table5TableECs43kcu4yvms7_24influxdb3_query_executor.exit
 
-bb.d:                                             ; preds = %bb.b
+bb.d:                                             ; preds = %bb.a, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
   tail call void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecINtNtCs4NRVxsYgnAr_4core6option6OptionINtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm13send_sync_ptr11SendSyncPtrNtNtB1s_9vmcontext9VMFuncRefEEENtNtNtBQ_3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.d)
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm5table5TableECs43kcu4yvms7_24influxdb3_query_executor.exit
 
-bb.e:                                             ; preds = %bb.b
+bb.e:                                             ; preds = %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   tail call void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecINtNtCs4NRVxsYgnAr_4core6option6OptionNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm2gc6gc_ref7VMGcRefEENtNtNtBQ_3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.e)
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm5table5TableECs43kcu4yvms7_24influxdb3_query_executor.exit
@@ -1075,27 +1077,28 @@ bb.a:
   %i.de = alloca [88 x i8], align 8               ; 7 uses
   %i.df = alloca [24 x i8], align 8               ; 5 uses
   %i.dg = load i64, ptr %1, align 8, !range !230, !noundef !98 ; 3 uses
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.dg, i64 2)
-  switch i64 %2, label %default.unreachable426 [
+  switch i64 %i.dg, label %default.unreachable426 [
+    i64 2, label %bb.b
+    i64 3, label %bb.c
+    i64 4, label %bb.e
+    i64 5, label %bb.f
+    i64 6, label %bb.g
+    i64 7, label %bb.h
+    i64 8, label %bb.i
+    i64 9, label %bb.j
+    i64 10, label %bb.o
+    i64 11, label %bb.q
+    i64 12, label %bb.s
+    i64 13, label %bb.z
+    i64 14, label %bb.aa
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.e
-    i64 3, label %bb.f
-    i64 4, label %bb.g
-    i64 5, label %bb.h
-    i64 6, label %bb.i
-    i64 7, label %bb.j
-    i64 8, label %bb.o
-    i64 9, label %bb.q
-    i64 10, label %bb.s
-    i64 11, label %bb.z
-    i64 12, label %bb.aa
+    i64 1, label %bb.b
   ]
 
 default.unreachable426:                           ; preds = %bb.gi, %_RNvXsa_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCsaNmiEuYuYZf_9sqlparser3ast4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCs43kcu4yvms7_24influxdb3_query_executor.exit177, %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.dh = getelementptr inbounds nuw i8, ptr %1, i64 400
   %i.di = getelementptr inbounds nuw i8, ptr %1, i64 424
   call void @llvm.lifetime.start.p0(ptr nonnull %i.df)
@@ -1498,28 +1501,29 @@ bb.a:
   %i.f = getelementptr inbounds nuw [56 x i8], ptr %i.b, i64 %.sroa.0.09.i ; 4 uses
   %i.g = add nuw nsw i64 %.sroa.0.09.i, 1         ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %i.i = load i64, ptr %i.h, align 8, !range !206, !alias.scope !21383, !noundef !98 ; 2 uses
-  %1 = icmp eq i64 %i.i, -1
-  br i1 %1, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECs43kcu4yvms7_24influxdb3_query_executor.exit.i, label %bb.b
-
-bb.b:                                             ; preds = %.lr.ph.i
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.i, i64 1)
-  switch i64 %2, label %bb.c [
+  %i.i = load i64, ptr %i.h, align 8, !range !206, !alias.scope !21383, !noundef !98
+  switch i64 %i.i, label %bb.b [
+    i64 -1, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECs43kcu4yvms7_24influxdb3_query_executor.exit.i
+    i64 1, label %bb.d
+    i64 2, label %bb.e
     i64 0, label %bb.d
-    i64 1, label %bb.e
+    i64 3, label %bb.c
   ]
 
-bb.c:                                             ; preds = %bb.b
+bb.b:                                             ; preds = %.lr.ph.i
+  unreachable
+
+bb.c:                                             ; preds = %.lr.ph.i
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecINtNtCs4NRVxsYgnAr_4core6option6OptionNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm15stack_switching9VMContObjEENtNtNtBQ_3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.j)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECs43kcu4yvms7_24influxdb3_query_executor.exit.i unwind label %bb.g
 
-bb.d:                                             ; preds = %bb.b
+bb.d:                                             ; preds = %.lr.ph.i, %.lr.ph.i
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 24
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecINtNtCs4NRVxsYgnAr_4core6option6OptionINtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm13send_sync_ptr11SendSyncPtrNtNtB1s_9vmcontext9VMFuncRefEEENtNtNtBQ_3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.k)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECs43kcu4yvms7_24influxdb3_query_executor.exit.i unwind label %bb.g
 
-bb.e:                                             ; preds = %bb.b
+bb.e:                                             ; preds = %.lr.ph.i
   %i.l = getelementptr inbounds nuw i8, ptr %i.f, i64 32
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecINtNtCs4NRVxsYgnAr_4core6option6OptionNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm2gc6gc_ref7VMGcRefEENtNtNtBQ_3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.l)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueTNtNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime2vm8instance9allocator20TableAllocationIndexNtNtBI_5table5TableEECs43kcu4yvms7_24influxdb3_query_executor.exit.i unwind label %bb.g

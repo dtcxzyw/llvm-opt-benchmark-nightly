@@ -205,17 +205,17 @@ bb.a:
   %i.g = alloca [16 x i8], align 8                ; 5 uses
   %i.h = alloca [8 x i8], align 8                 ; 4 uses
   %i.i = load i64, ptr %0, align 8, !range !14, !noundef !5 ; 2 uses
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.i, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.i, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
+    i64 3, label %bb.m
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.m
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.k = load i64, ptr %i.j, align 8, !noundef !5 ; 2 uses
@@ -617,9 +617,6 @@ declare void @_RNvNtNtCs5Xr050g3D4S_3std2io5stdio7__eprint(ptr noundef nonnull, 
 
 ; Function Attrs: cold noreturn nonlazybind uwtable
 declare void @_RNvNtCs5Xr050g3D4S_3std7process5abort() unnamed_addr #10
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.usub.sat.i64(i64, i64) #21
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
 declare void @llvm.experimental.noalias.scope.decl(metadata) #23

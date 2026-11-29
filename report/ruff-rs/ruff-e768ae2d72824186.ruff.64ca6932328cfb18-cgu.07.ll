@@ -202,11 +202,15 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtNtCscdodAO9FK5_5alloc11collection
 define internal fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs8w9c0syp1Hj_13ruff_notebook6schema4CellECs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull align 8 dereferenceable(168) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1244 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !18, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.m
+    i64 2, label %bb.aa
     i64 0, label %bb.m
-    i64 1, label %bb.aa
+    i64 3, label %bb.b
   ]
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -300,7 +304,7 @@ common.resume:                                    ; preds = %.body.i8, %.body6.i
   %common.resume.op = phi { ptr, i32 } [ %.pn2.i3, %.body6.i ], [ %.pn2.i, %.body.i ], [ %.pn2.i9, %.body.i8 ]
   resume { ptr, i32 } %common.resume.op
 
-bb.m:                                             ; preds = %bb.a
+bb.m:                                             ; preds = %bb.a, %bb.a
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
   %i.y = load i64, ptr %i.x, align 8, !range !15, !alias.scope !1249, !noundef !5
   %i.z = icmp eq i64 %i.y, -1
@@ -703,17 +707,17 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i1.i.sroa.5.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i.i.i)
   %i.ba = load i64, ptr %.sroa.018.074.i, align 8, !range !18, !alias.scope !5028, !noundef !5 ; 2 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.ba, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.ba, label %default.unreachable [
+    i64 1, label %bb.e
+    i64 2, label %bb.y
+    i64 3, label %bb.bc
     i64 0, label %bb.e
-    i64 1, label %bb.y
-    i64 2, label %bb.bc
   ]
 
 default.unreachable:                              ; preds = %bb.bd, %bb.z, %bb.d
   unreachable
 
-bb.e:                                             ; preds = %bb.d
+bb.e:                                             ; preds = %bb.d, %bb.d
   call void @llvm.experimental.noalias.scope.decl(metadata !5029)
   %i.bb = getelementptr inbounds nuw i8, ptr %.sroa.018.074.i, i64 8
   %i.bc = load i64, ptr %i.bb, align 8, !alias.scope !5030
@@ -1116,20 +1120,19 @@ _RNvXs6_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_7RawCellNtNtCs4NRVxsYgnAr_4co
   br label %bb.cg
 
 bb.cg:                                            ; preds = %_RNvXs6_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_7RawCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i, %_RNvXsa_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_12MarkdownCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i, %_RNvXse_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_8CodeCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i
-  %.sroa.9.0.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvXse_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_8CodeCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %.sroa.5.i1.i.sroa.0.0.i, %_RNvXsa_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_12MarkdownCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %.sroa.5.i11.i.sroa.0.0.i, %_RNvXs6_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_7RawCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ]
-  %.sroa.6.0.i.a = phi i64 [ %i.bc, %_RNvXse_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_8CodeCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %.sroa.0.0.i9.i.i, %_RNvXsa_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_12MarkdownCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %.sroa.0.0.i22.i.i, %_RNvXs6_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_7RawCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ]
-  %.sroa.019.0.i = phi i64 [ %i.ba, %_RNvXse_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_8CodeCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ 2, %_RNvXsa_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_12MarkdownCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ 3, %_RNvXs6_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_7RawCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ]
+  %.sroa.6.0.i.a = phi i64 [ %.sroa.5.i1.i.sroa.0.0.i, %_RNvXsa_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_12MarkdownCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %.sroa.5.i11.i.sroa.0.0.i, %_RNvXs6_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_7RawCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %.sroa.0.0.i.i.i, %_RNvXse_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_8CodeCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ]
+  %.sroa.019.0.i = phi i64 [ %.sroa.0.0.i9.i.i, %_RNvXsa_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_12MarkdownCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %.sroa.0.0.i22.i.i, %_RNvXs6_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_7RawCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ], [ %i.bc, %_RNvXse_NtCs8w9c0syp1Hj_13ruff_notebook6schemaNtB5_8CodeCellNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit.i.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.i11.i.sroa.5.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.i1.i.sroa.5.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.i.i.i)
   %i.dx = getelementptr inbounds nuw [168 x i8], ptr %i.al, i64 %.sroa.7.072.i ; 4 uses
   %.sroa.635.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.dx, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(144) %.sroa.635.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(144) %.sroa.12.i, i64 144, i1 false), !noalias !5026
-  store i64 %.sroa.019.0.i, ptr %i.dx, align 8, !noalias !5026
+  store i64 %i.ba, ptr %i.dx, align 8, !noalias !5026
   %.sroa.433.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.dx, i64 8
-  store i64 %.sroa.6.0.i.a, ptr %.sroa.433.0..sroa_idx.i, align 8, !noalias !5026
+  store i64 %.sroa.019.0.i, ptr %.sroa.433.0..sroa_idx.i, align 8, !noalias !5026
   %.sroa.534.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.dx, i64 16
-  store i64 %.sroa.9.0.i, ptr %.sroa.534.0..sroa_idx.i, align 8, !noalias !5026
+  store i64 %.sroa.6.0.i.a, ptr %.sroa.534.0..sroa_idx.i, align 8, !noalias !5026
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i)
   %i.dy = icmp eq i64 %i.aw, 0
   br i1 %i.dy, label %_RINvXNvMNtCscdodAO9FK5_5alloc5sliceSp9to_vec_inNtNtCs8w9c0syp1Hj_13ruff_notebook6schema4CellNtB3_10ConvertVec6to_vecNtNtB8_5alloc6GlobalECs8EvorvD8vmS_4ruff.exit, label %bb.c

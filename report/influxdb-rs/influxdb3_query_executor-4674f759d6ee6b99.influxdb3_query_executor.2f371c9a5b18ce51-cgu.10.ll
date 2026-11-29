@@ -202,20 +202,21 @@ bb.m:                                             ; preds = %bb.c
 define internal void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCsaNmiEuYuYZf_9sqlparser3ast5query11TableFactorECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef align 8 dereferenceable(616) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !2535 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !83, !noundef !19
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.e
+    i64 3, label %bb.h
+    i64 4, label %bb.i
+    i64 5, label %bb.j
+    i64 6, label %bb.m
+    i64 7, label %bb.n
+    i64 8, label %bb.o
+    i64 9, label %bb.p
+    i64 10, label %bb.w
+    i64 11, label %bb.x
+    i64 12, label %bb.y
+    i64 13, label %bb.z
     i64 0, label %bb.e
-    i64 1, label %bb.h
-    i64 2, label %bb.i
-    i64 3, label %bb.j
-    i64 4, label %bb.m
-    i64 5, label %bb.n
-    i64 6, label %bb.o
-    i64 7, label %bb.p
-    i64 8, label %bb.w
-    i64 9, label %bb.x
-    i64 10, label %bb.y
-    i64 11, label %bb.z
+    i64 1, label %bb.e
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -239,7 +240,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCsaN
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtCsaNmiEuYuYZf_9sqlparser3ast14ObjectNamePartENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.b)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsaNmiEuYuYZf_9sqlparser3ast10ObjectNameECs43kcu4yvms7_24influxdb3_query_executor.exit unwind label %bb.fe
 
-bb.e:                                             ; preds = %bb.a
+bb.e:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 352 ; 3 uses
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCsaNmiEuYuYZf_9sqlparser3ast14ObjectNamePartENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.e)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCsaNmiEuYuYZf_9sqlparser3ast14ObjectNamePartEECs43kcu4yvms7_24influxdb3_query_executor.exit.i68 unwind label %bb.f
@@ -642,27 +643,28 @@ bb.a:
   %i.q = alloca [160 x i8], align 8               ; 23 uses
   %i.r = alloca [8 x i8], align 8                 ; 4 uses
   %i.s = load i64, ptr %0, align 8, !range !83, !noundef !19
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.s, i64 2)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.s, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %bb.c
+    i64 4, label %bb.d
+    i64 5, label %bb.e
+    i64 6, label %bb.f
+    i64 7, label %bb.g
+    i64 8, label %bb.h
+    i64 9, label %bb.i
+    i64 10, label %bb.j
+    i64 11, label %bb.k
+    i64 12, label %bb.l
+    i64 13, label %bb.m
+    i64 14, label %bb.n
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.e
-    i64 4, label %bb.f
-    i64 5, label %bb.g
-    i64 6, label %bb.h
-    i64 7, label %bb.i
-    i64 8, label %bb.j
-    i64 9, label %bb.k
-    i64 10, label %bb.l
-    i64 11, label %bb.m
-    i64 12, label %bb.n
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 352
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 448
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 536

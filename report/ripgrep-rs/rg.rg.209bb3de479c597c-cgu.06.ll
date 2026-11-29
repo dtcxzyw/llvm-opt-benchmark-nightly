@@ -204,11 +204,15 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECs2NzvFoTxuAy_2
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs2NzvFoTxuAy_2rg6search7PrinterNtCs6Ur84ob3I15_9termcolor6BufferEEBG_(ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !2472 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !dbg !2623, !range !560, !noundef !387
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1), !dbg !2623
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.o
+    i64 2, label %bb.ab
     i64 0, label %bb.o
-    i64 1, label %bb.ab
+    i64 3, label %bb.b
   ], !dbg !2623
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !2623 ; 2 uses
@@ -317,7 +321,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCshhHc5tDBDRu_12grep_printer4json4J
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtCs7LWxN68iDgu_12grep_matcher5MatchENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.q), !dbg !2639
   br label %bb.ap, !dbg !2623
 
-bb.o:                                             ; preds = %bb.a
+bb.o:                                             ; preds = %bb.a, %bb.a
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCshhHc5tDBDRu_12grep_printer8standard6ConfigECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %0)
           to label %bb.q unwind label %bb.p, !dbg !2640
 
@@ -530,11 +534,15 @@ bb.ap:                                            ; preds = %_RINvNtCskKLDkoKarT
 define internal fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCs2NzvFoTxuAy_2rg6search7PrinterNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamEEBG_(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !2677 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !dbg !2776, !range !560, !noundef !387
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1), !dbg !2776
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.k
+    i64 2, label %bb.r
     i64 0, label %bb.k
-    i64 1, label %bb.r
+    i64 3, label %bb.b
   ], !dbg !2776
+
+default.unreachable:                              ; preds = %bb.a
+  unreachable
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !2776 ; 2 uses
@@ -605,7 +613,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCshhHc5tDBDRu_12grep_printer4json4J
   tail call void @_RNvXs1_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtCs7LWxN68iDgu_12grep_matcher5MatchENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.j), !dbg !2787
   br label %bb.z, !dbg !2776
 
-bb.k:                                             ; preds = %bb.a
+bb.k:                                             ; preds = %bb.a, %bb.a
   invoke fastcc void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCshhHc5tDBDRu_12grep_printer8standard6ConfigECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %0)
           to label %bb.m unwind label %bb.l, !dbg !2788
 
@@ -1008,17 +1016,17 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   store ptr %i.f, ptr %i.d, align 8, !noalias !9996
   %i.g = load i64, ptr %i.e, align 8, !dbg !10009, !range !560, !alias.scope !9995, !noundef !387
-  %4 = tail call i64 @llvm.usub.sat.i64(i64 %i.g, i64 1), !dbg !10009
-  switch i64 %4, label %default.unreachable [
+  switch i64 %i.g, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
+    i64 3, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
   ], !dbg !10010
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !dbg !10011, !noalias !9996
   call void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtCs6Ur84ob3I15_9termcolor6BufferE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.d, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %3), !dbg !10012, !noalias !9997
   %i.h = invoke noundef ptr @_RINvMs6_NtCshqpdr3wwzuw_13grep_searcher8searcherNtB6_8Searcher11search_pathRNtNtCsG258MDvU3F_3std4path4PathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherQINtNtCshhHc5tDBDRu_12grep_printer8standard12StandardSinkB1H_NtCs6Ur84ob3I15_9termcolor6BufferEECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(264) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.d, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %3, ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %i.c)
@@ -1421,17 +1429,17 @@ bb.f:                                             ; preds = %bb.c
   store ptr %i.bu, ptr %i.af, align 8, !noalias !10575
   store ptr %i.ah, ptr %i.ae, align 8, !noalias !10575
   %i.bv = load i64, ptr %i.bt, align 8, !dbg !10686, !range !560, !alias.scope !10576, !noundef !387
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.bv, i64 1), !dbg !10686
-  switch i64 %3, label %default.unreachable [
+  switch i64 %i.bv, label %default.unreachable [
+    i64 1, label %bb.g
+    i64 2, label %bb.h
+    i64 3, label %bb.i
     i64 0, label %bb.g
-    i64 1, label %bb.h
-    i64 2, label %bb.i
   ], !dbg !10687
 
 default.unreachable:                              ; preds = %bb.fi, %bb.du, %bb.df, %bb.cv, %bb.bi, %bb.bb, %bb.f
   unreachable
 
-bb.g:                                             ; preds = %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad), !dbg !10688, !noalias !10575
   invoke void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtCs6Ur84ob3I15_9termcolor6BufferE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.ad, ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %i.bt, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.af, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ar, i64 noundef %i.as)
           to label %.noexc unwind label %bb.fv, !dbg !10689, !noalias !10577
@@ -1834,14 +1842,14 @@ bb.bi:                                            ; preds = %bb.ax
   store ptr %i.fr, ptr %i.s, align 8, !noalias !10606
   store ptr %i.y, ptr %i.r, align 8, !noalias !10606
   %i.fs = load i64, ptr %i.fq, align 8, !dbg !10812, !range !560, !alias.scope !10607, !noundef !387
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.fs, i64 1), !dbg !10812
-  switch i64 %4, label %default.unreachable [
+  switch i64 %i.fs, label %default.unreachable [
+    i64 1, label %bb.bj
+    i64 2, label %bb.bk
+    i64 3, label %bb.bl
     i64 0, label %bb.bj
-    i64 1, label %bb.bk
-    i64 2, label %bb.bl
   ], !dbg !10813
 
-bb.bj:                                            ; preds = %bb.bi
+bb.bj:                                            ; preds = %bb.bi, %bb.bi
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !dbg !10814, !noalias !10606
   invoke void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtCs6Ur84ob3I15_9termcolor6BufferE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.q, ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %i.fq, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.s, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ar, i64 noundef %i.as)
           to label %.noexc69.i unwind label %bb.dc, !dbg !10815, !noalias !10608
@@ -2137,7 +2145,7 @@ bb.cr:                                            ; preds = %bb.cp
           to label %.body.i unwind label %bb.do, !dbg !10872, !noalias !10589
 
 .thread.i:                                        ; preds = %.noexc78.i, %.noexc76.i, %.noexc74.i
-  %.sroa.090.0.ph.i = phi ptr [ %i.fx, %.noexc78.i ], [ %i.fv, %.noexc76.i ], [ %i.ft, %.noexc74.i ]
+  %.sroa.090.0.ph.i = phi ptr [ %i.ft, %.noexc74.i ], [ %i.fx, %.noexc78.i ], [ %i.fv, %.noexc76.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.017.i.i.sroa.4.i), !dbg !10873
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.04.i.i.sroa.4.i), !dbg !10873
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !dbg !10873, !noalias !10605
@@ -2145,10 +2153,10 @@ bb.cr:                                            ; preds = %bb.cp
   br label %bb.ct, !dbg !10874
 
 .thread104.i:                                     ; preds = %.noexc77.i, %.noexc75.i
-  %.sroa.21.0.ph.in.i = phi i1 [ %.sroa.016.0.in.i.i.i, %.noexc77.i ], [ %i.gj, %.noexc75.i ]
-  %.sroa.18.0.ph.i = phi i32 [ %.sroa.520.0.i.i.i, %.noexc77.i ], [ %.sroa.57.0.i.i.i, %.noexc75.i ]
-  %.sroa.1193.0.ph.i = phi i32 [ %i.hl, %.noexc77.i ], [ %i.gl, %.noexc75.i ]
-  %.sroa.090.0.ph103.i = phi ptr [ %.sroa.017.i.i.sroa.0.0.i, %.noexc77.i ], [ %.sroa.04.i.i.sroa.0.0.i, %.noexc75.i ]
+  %.sroa.21.0.ph.in.i = phi i1 [ %i.gj, %.noexc75.i ], [ %.sroa.016.0.in.i.i.i, %.noexc77.i ]
+  %.sroa.18.0.ph.i = phi i32 [ %.sroa.57.0.i.i.i, %.noexc75.i ], [ %.sroa.520.0.i.i.i, %.noexc77.i ]
+  %.sroa.1193.0.ph.i = phi i32 [ %i.gl, %.noexc75.i ], [ %i.hl, %.noexc77.i ]
+  %.sroa.090.0.ph103.i = phi ptr [ %.sroa.04.i.i.sroa.0.0.i, %.noexc75.i ], [ %.sroa.017.i.i.sroa.0.0.i, %.noexc77.i ]
   %.sroa.21.0.ph.i = zext i1 %.sroa.21.0.ph.in.i to i8, !dbg !10875
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.017.i.i.sroa.4.i), !dbg !10873
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.04.i.i.sroa.4.i), !dbg !10873
@@ -2423,14 +2431,14 @@ bb.du:                                            ; preds = %bb.dr
   store ptr %i.jk, ptr %i.f, align 8, !noalias !10632
   store ptr %i.i, ptr %i.e, align 8, !noalias !10632
   %i.jl = load i64, ptr %i.jj, align 8, !dbg !10958, !range !560, !alias.scope !10633, !noundef !387
-  %5 = call i64 @llvm.usub.sat.i64(i64 %i.jl, i64 1), !dbg !10958
-  switch i64 %5, label %default.unreachable [
+  switch i64 %i.jl, label %default.unreachable [
+    i64 1, label %bb.dv
+    i64 2, label %bb.dw
+    i64 3, label %bb.dx
     i64 0, label %bb.dv
-    i64 1, label %bb.dw
-    i64 2, label %bb.dx
   ], !dbg !10959
 
-bb.dv:                                            ; preds = %bb.du
+bb.dv:                                            ; preds = %bb.du, %bb.du
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !dbg !10960, !noalias !10632
   invoke void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtCs6Ur84ob3I15_9termcolor6BufferE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.d, ptr noalias nofree noundef nonnull align 8 dereferenceable(240) %i.jj, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.f, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ar, i64 noundef %i.as)
           to label %.noexc.i unwind label %bb.ff, !dbg !10961, !noalias !10634
@@ -2733,10 +2741,10 @@ bb.fd:                                            ; preds = %bb.fb
           to label %common.resume unwind label %bb.ft, !dbg !11020, !noalias !10624
 
 bb.fe:                                            ; preds = %.noexc49.i, %.noexc48.i, %.noexc47.i, %.noexc46.i, %.noexc45.i, %.noexc44.i
-  %.sroa.22.0.i = phi i8 [ %i.kg, %.noexc45.i ], [ undef, %.noexc44.i ], [ %.sroa.016.0.i.i.i, %.noexc47.i ], [ undef, %.noexc46.i ], [ %i.lu, %.noexc49.i ], [ undef, %.noexc48.i ], !dbg !11021
-  %.sroa.19.0.i = phi i32 [ %.sroa.57.0.i.i.i60, %.noexc45.i ], [ undef, %.noexc44.i ], [ %.sroa.520.0.i.i.i48, %.noexc47.i ], [ undef, %.noexc46.i ], [ %.sroa.19.0.copyload.i, %.noexc49.i ], [ undef, %.noexc48.i ], !dbg !11021
-  %.sroa.12.0.i = phi i32 [ %i.ke, %.noexc45.i ], [ -2, %.noexc44.i ], [ %i.lf, %.noexc47.i ], [ -2, %.noexc46.i ], [ %.sroa.12.0.copyload.i, %.noexc49.i ], [ -2, %.noexc48.i ], !dbg !11022 ; 3 uses
-  %.sroa.0.0.i33 = phi ptr [ %.sroa.04.i.i.sroa.0.0.i59, %.noexc45.i ], [ %i.jm, %.noexc44.i ], [ %.sroa.017.i.i.sroa.0.0.i47, %.noexc47.i ], [ %i.jo, %.noexc46.i ], [ %.sroa.0.0.copyload.i, %.noexc49.i ], [ %i.jq, %.noexc48.i ], !dbg !11022 ; 4 uses
+  %.sroa.22.0.i = phi i8 [ %.sroa.016.0.i.i.i, %.noexc47.i ], [ undef, %.noexc46.i ], [ %i.lu, %.noexc49.i ], [ undef, %.noexc48.i ], [ %i.kg, %.noexc45.i ], [ undef, %.noexc44.i ], !dbg !11021
+  %.sroa.19.0.i = phi i32 [ %.sroa.520.0.i.i.i48, %.noexc47.i ], [ undef, %.noexc46.i ], [ %.sroa.19.0.copyload.i, %.noexc49.i ], [ undef, %.noexc48.i ], [ %.sroa.57.0.i.i.i60, %.noexc45.i ], [ undef, %.noexc44.i ], !dbg !11021
+  %.sroa.12.0.i = phi i32 [ %i.lf, %.noexc47.i ], [ -2, %.noexc46.i ], [ %.sroa.12.0.copyload.i, %.noexc49.i ], [ -2, %.noexc48.i ], [ %i.ke, %.noexc45.i ], [ -2, %.noexc44.i ], !dbg !11022 ; 3 uses
+  %.sroa.0.0.i33 = phi ptr [ %.sroa.017.i.i.sroa.0.0.i47, %.noexc47.i ], [ %i.jo, %.noexc46.i ], [ %.sroa.0.0.copyload.i, %.noexc49.i ], [ %i.jq, %.noexc48.i ], [ %.sroa.04.i.i.sroa.0.0.i59, %.noexc45.i ], [ %i.jm, %.noexc44.i ], !dbg !11022 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.017.i.i.sroa.4.i26), !dbg !11023
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !dbg !11023, !noalias !10631
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !dbg !11023, !noalias !10631
@@ -2948,17 +2956,17 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   store ptr %i.f, ptr %i.d, align 8, !noalias !11151
   %i.g = load i64, ptr %i.e, align 8, !dbg !11164, !range !560, !alias.scope !11150, !noundef !387
-  %4 = tail call i64 @llvm.usub.sat.i64(i64 %i.g, i64 1), !dbg !11164
-  switch i64 %4, label %default.unreachable [
+  switch i64 %i.g, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
+    i64 3, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
   ], !dbg !11165
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !dbg !11166, !noalias !11151
   call void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.d, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %3), !dbg !11167, !noalias !11152
   %i.h = invoke noundef ptr @_RINvMs6_NtCshqpdr3wwzuw_13grep_searcher8searcherNtB6_8Searcher11search_pathRNtNtCsG258MDvU3F_3std4path4PathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherQINtNtCshhHc5tDBDRu_12grep_printer8standard12StandardSinkB1H_NtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamEECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(264) %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.d, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %3, ptr noalias nofree noundef nonnull align 8 dereferenceable(304) %i.c)
@@ -3361,17 +3369,17 @@ bb.f:                                             ; preds = %bb.c
   store ptr %i.bu, ptr %i.af, align 8, !noalias !11730
   store ptr %i.ah, ptr %i.ae, align 8, !noalias !11730
   %i.bv = load i64, ptr %i.bt, align 8, !dbg !11841, !range !560, !alias.scope !11731, !noundef !387
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.bv, i64 1), !dbg !11841
-  switch i64 %3, label %default.unreachable [
+  switch i64 %i.bv, label %default.unreachable [
+    i64 1, label %bb.g
+    i64 2, label %bb.h
+    i64 3, label %bb.i
     i64 0, label %bb.g
-    i64 1, label %bb.h
-    i64 2, label %bb.i
   ], !dbg !11842
 
 default.unreachable:                              ; preds = %bb.fi, %bb.du, %bb.df, %bb.cv, %bb.bi, %bb.bb, %bb.f
   unreachable
 
-bb.g:                                             ; preds = %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad), !dbg !11843, !noalias !11730
   invoke void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.ad, ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.bt, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.af, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ar, i64 noundef %i.as)
           to label %.noexc unwind label %bb.fv, !dbg !11844, !noalias !11732
@@ -3774,14 +3782,14 @@ bb.bi:                                            ; preds = %bb.ax
   store ptr %i.fr, ptr %i.s, align 8, !noalias !11761
   store ptr %i.y, ptr %i.r, align 8, !noalias !11761
   %i.fs = load i64, ptr %i.fq, align 8, !dbg !11967, !range !560, !alias.scope !11762, !noundef !387
-  %4 = call i64 @llvm.usub.sat.i64(i64 %i.fs, i64 1), !dbg !11967
-  switch i64 %4, label %default.unreachable [
+  switch i64 %i.fs, label %default.unreachable [
+    i64 1, label %bb.bj
+    i64 2, label %bb.bk
+    i64 3, label %bb.bl
     i64 0, label %bb.bj
-    i64 1, label %bb.bk
-    i64 2, label %bb.bl
   ], !dbg !11968
 
-bb.bj:                                            ; preds = %bb.bi
+bb.bj:                                            ; preds = %bb.bi, %bb.bi
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q), !dbg !11969, !noalias !11761
   invoke void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.q, ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.fq, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.s, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ar, i64 noundef %i.as)
           to label %.noexc69.i unwind label %bb.dc, !dbg !11970, !noalias !11763
@@ -4077,7 +4085,7 @@ bb.cr:                                            ; preds = %bb.cp
           to label %.body.i unwind label %bb.do, !dbg !12027, !noalias !11744
 
 .thread.i:                                        ; preds = %.noexc78.i, %.noexc76.i, %.noexc74.i
-  %.sroa.090.0.ph.i = phi ptr [ %i.fx, %.noexc78.i ], [ %i.fv, %.noexc76.i ], [ %i.ft, %.noexc74.i ]
+  %.sroa.090.0.ph.i = phi ptr [ %i.ft, %.noexc74.i ], [ %i.fx, %.noexc78.i ], [ %i.fv, %.noexc76.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.017.i.i.sroa.4.i), !dbg !12028
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.04.i.i.sroa.4.i), !dbg !12028
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !dbg !12028, !noalias !11760
@@ -4085,10 +4093,10 @@ bb.cr:                                            ; preds = %bb.cp
   br label %bb.ct, !dbg !12029
 
 .thread104.i:                                     ; preds = %.noexc77.i, %.noexc75.i
-  %.sroa.21.0.ph.in.i = phi i1 [ %.sroa.016.0.in.i.i.i, %.noexc77.i ], [ %i.gj, %.noexc75.i ]
-  %.sroa.18.0.ph.i = phi i32 [ %.sroa.520.0.i.i.i, %.noexc77.i ], [ %.sroa.57.0.i.i.i, %.noexc75.i ]
-  %.sroa.1193.0.ph.i = phi i32 [ %i.hl, %.noexc77.i ], [ %i.gl, %.noexc75.i ]
-  %.sroa.090.0.ph103.i = phi ptr [ %.sroa.017.i.i.sroa.0.0.i, %.noexc77.i ], [ %.sroa.04.i.i.sroa.0.0.i, %.noexc75.i ]
+  %.sroa.21.0.ph.in.i = phi i1 [ %i.gj, %.noexc75.i ], [ %.sroa.016.0.in.i.i.i, %.noexc77.i ]
+  %.sroa.18.0.ph.i = phi i32 [ %.sroa.57.0.i.i.i, %.noexc75.i ], [ %.sroa.520.0.i.i.i, %.noexc77.i ]
+  %.sroa.1193.0.ph.i = phi i32 [ %i.gl, %.noexc75.i ], [ %i.hl, %.noexc77.i ]
+  %.sroa.090.0.ph103.i = phi ptr [ %.sroa.04.i.i.sroa.0.0.i, %.noexc75.i ], [ %.sroa.017.i.i.sroa.0.0.i, %.noexc77.i ]
   %.sroa.21.0.ph.i = zext i1 %.sroa.21.0.ph.in.i to i8, !dbg !12030
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.017.i.i.sroa.4.i), !dbg !12028
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.04.i.i.sroa.4.i), !dbg !12028
@@ -4363,14 +4371,14 @@ bb.du:                                            ; preds = %bb.dr
   store ptr %i.jk, ptr %i.f, align 8, !noalias !11787
   store ptr %i.i, ptr %i.e, align 8, !noalias !11787
   %i.jl = load i64, ptr %i.jj, align 8, !dbg !12113, !range !560, !alias.scope !11788, !noundef !387
-  %5 = call i64 @llvm.usub.sat.i64(i64 %i.jl, i64 1), !dbg !12113
-  switch i64 %5, label %default.unreachable [
+  switch i64 %i.jl, label %default.unreachable [
+    i64 1, label %bb.dv
+    i64 2, label %bb.dw
+    i64 3, label %bb.dx
     i64 0, label %bb.dv
-    i64 1, label %bb.dw
-    i64 2, label %bb.dx
   ], !dbg !12114
 
-bb.dv:                                            ; preds = %bb.du
+bb.dv:                                            ; preds = %bb.du, %bb.du
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !dbg !12115, !noalias !11787
   invoke void @_RINvMs2_NtCshhHc5tDBDRu_12grep_printer8standardINtB6_8StandardNtNtCsgwyS1EwTFAS_8grep_cli3wtr14StandardStreamE14sink_with_pathRRNtNtCsdq8xsXUia3c_10grep_regex7matcher12RegexMatcherNtNtCsG258MDvU3F_3std4path4PathECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull sret([304 x i8]) align 8 captures(address) dereferenceable(304) %i.d, ptr noalias nofree noundef nonnull align 8 dereferenceable(272) %i.jj, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.f, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ar, i64 noundef %i.as)
           to label %.noexc.i unwind label %bb.ff, !dbg !12116, !noalias !11789
@@ -4673,10 +4681,10 @@ bb.fd:                                            ; preds = %bb.fb
           to label %common.resume unwind label %bb.ft, !dbg !12175, !noalias !11779
 
 bb.fe:                                            ; preds = %.noexc49.i, %.noexc48.i, %.noexc47.i, %.noexc46.i, %.noexc45.i, %.noexc44.i
-  %.sroa.22.0.i = phi i8 [ %i.kg, %.noexc45.i ], [ undef, %.noexc44.i ], [ %.sroa.016.0.i.i.i, %.noexc47.i ], [ undef, %.noexc46.i ], [ %i.lu, %.noexc49.i ], [ undef, %.noexc48.i ], !dbg !12176
-  %.sroa.19.0.i = phi i32 [ %.sroa.57.0.i.i.i60, %.noexc45.i ], [ undef, %.noexc44.i ], [ %.sroa.520.0.i.i.i48, %.noexc47.i ], [ undef, %.noexc46.i ], [ %.sroa.19.0.copyload.i, %.noexc49.i ], [ undef, %.noexc48.i ], !dbg !12176
-  %.sroa.12.0.i = phi i32 [ %i.ke, %.noexc45.i ], [ -2, %.noexc44.i ], [ %i.lf, %.noexc47.i ], [ -2, %.noexc46.i ], [ %.sroa.12.0.copyload.i, %.noexc49.i ], [ -2, %.noexc48.i ], !dbg !12177 ; 3 uses
-  %.sroa.0.0.i33 = phi ptr [ %.sroa.04.i.i.sroa.0.0.i59, %.noexc45.i ], [ %i.jm, %.noexc44.i ], [ %.sroa.017.i.i.sroa.0.0.i47, %.noexc47.i ], [ %i.jo, %.noexc46.i ], [ %.sroa.0.0.copyload.i, %.noexc49.i ], [ %i.jq, %.noexc48.i ], !dbg !12177 ; 4 uses
+  %.sroa.22.0.i = phi i8 [ %.sroa.016.0.i.i.i, %.noexc47.i ], [ undef, %.noexc46.i ], [ %i.lu, %.noexc49.i ], [ undef, %.noexc48.i ], [ %i.kg, %.noexc45.i ], [ undef, %.noexc44.i ], !dbg !12176
+  %.sroa.19.0.i = phi i32 [ %.sroa.520.0.i.i.i48, %.noexc47.i ], [ undef, %.noexc46.i ], [ %.sroa.19.0.copyload.i, %.noexc49.i ], [ undef, %.noexc48.i ], [ %.sroa.57.0.i.i.i60, %.noexc45.i ], [ undef, %.noexc44.i ], !dbg !12176
+  %.sroa.12.0.i = phi i32 [ %i.lf, %.noexc47.i ], [ -2, %.noexc46.i ], [ %.sroa.12.0.copyload.i, %.noexc49.i ], [ -2, %.noexc48.i ], [ %i.ke, %.noexc45.i ], [ -2, %.noexc44.i ], !dbg !12177 ; 3 uses
+  %.sroa.0.0.i33 = phi ptr [ %.sroa.017.i.i.sroa.0.0.i47, %.noexc47.i ], [ %i.jo, %.noexc46.i ], [ %.sroa.0.0.copyload.i, %.noexc49.i ], [ %i.jq, %.noexc48.i ], [ %.sroa.04.i.i.sroa.0.0.i59, %.noexc45.i ], [ %i.jm, %.noexc44.i ], !dbg !12177 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.017.i.i.sroa.4.i26), !dbg !12178
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !dbg !12178, !noalias !11786
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !dbg !12178, !noalias !11786

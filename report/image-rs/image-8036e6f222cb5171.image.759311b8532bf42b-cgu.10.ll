@@ -205,24 +205,22 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc5boxed3BoxNtNtC
 define internal fastcc void @_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute14AttributeValueECsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull align 8 dereferenceable(352) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !19, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
-    i64 0, label %bb.c
-    i64 1, label %bb.d
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
     i64 2, label %bb.d
     i64 3, label %bb.d
     i64 4, label %bb.d
     i64 5, label %bb.d
     i64 6, label %bb.d
     i64 7, label %bb.d
-    i64 8, label %bb.e
-    i64 9, label %bb.d
+    i64 8, label %bb.d
+    i64 9, label %bb.e
     i64 10, label %bb.d
-    i64 11, label %bb.h
-    i64 12, label %bb.d
+    i64 11, label %bb.d
+    i64 12, label %bb.h
     i64 13, label %bb.d
-    i64 14, label %bb.k
-    i64 15, label %bb.d
+    i64 14, label %bb.d
+    i64 15, label %bb.k
     i64 16, label %bb.d
     i64 17, label %bb.d
     i64 18, label %bb.d
@@ -231,7 +229,9 @@ bb.a:
     i64 21, label %bb.d
     i64 22, label %bb.d
     i64 23, label %bb.d
-    i64 24, label %bb.l
+    i64 24, label %bb.d
+    i64 25, label %bb.l
+    i64 0, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -239,11 +239,11 @@ bb.b:                                             ; preds = %bb.a
   invoke void @_RNvXsv_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecAhj18_ENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.b)
           to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextECsa5QsYiPB8Gl_5image.exit unwind label %bb.o
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   tail call void @_RNvXsv_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecANtNtNtCsdsTQD3x2eOp_3exr4meta9attribute18ChannelDescriptionj5_ENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropCsa5QsYiPB8Gl_5image(ptr noalias nofree noundef nonnull align 8 dereferenceable(352) %0)
   br label %bb.d
 
-bb.d:                                             ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextECsa5QsYiPB8Gl_5image.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextECsa5QsYiPB8Gl_5image.exit2, %bb.k, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEECsa5QsYiPB8Gl_5image.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute7PreviewECsa5QsYiPB8Gl_5image.exit, %bb.c, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a
+bb.d:                                             ; preds = %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %bb.a, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextECsa5QsYiPB8Gl_5image.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextECsa5QsYiPB8Gl_5image.exit2, %bb.k, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute4TextEECsa5QsYiPB8Gl_5image.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCsdsTQD3x2eOp_3exr4meta9attribute7PreviewECsa5QsYiPB8Gl_5image.exit, %bb.c
   ret void
 
 bb.e:                                             ; preds = %bb.a
@@ -646,40 +646,40 @@ _RNvXst_NtNtCsdsTQD3x2eOp_3exr4meta9attributeNtB5_4TextNtNtCsj6eKBz9Db1c_4core5c
   call void @llvm.experimental.noalias.scope.decl(metadata !1695)
   call void @llvm.experimental.noalias.scope.decl(metadata !1696)
   %i.bx = load i64, ptr %i.bw, align 8, !range !19, !alias.scope !1697, !noalias !1684, !noundef !5 ; 3 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.bx, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.bx, label %default.unreachable [
+    i64 1, label %bb.m
+    i64 2, label %bb.r
+    i64 3, label %bb.s
+    i64 4, label %bb.t
+    i64 5, label %bb.u
+    i64 6, label %bb.v
+    i64 7, label %bb.w
+    i64 8, label %bb.x
+    i64 9, label %bb.y
+    i64 10, label %bb.z
+    i64 11, label %bb.aa
+    i64 12, label %bb.ab
+    i64 13, label %bb.ac
+    i64 14, label %bb.ad
+    i64 15, label %bb.ae
+    i64 16, label %bb.aj
+    i64 17, label %bb.ak
+    i64 18, label %bb.al
+    i64 19, label %bb.am
+    i64 20, label %bb.an
+    i64 21, label %bb.ao
+    i64 22, label %bb.ap
+    i64 23, label %bb.aq
+    i64 24, label %bb.ar
+    i64 25, label %bb.as
+    i64 26, label %bb.bb
     i64 0, label %bb.m
-    i64 1, label %bb.r
-    i64 2, label %bb.s
-    i64 3, label %bb.t
-    i64 4, label %bb.u
-    i64 5, label %bb.v
-    i64 6, label %bb.w
-    i64 7, label %bb.x
-    i64 8, label %bb.y
-    i64 9, label %bb.z
-    i64 10, label %bb.aa
-    i64 11, label %bb.ab
-    i64 12, label %bb.ac
-    i64 13, label %bb.ad
-    i64 14, label %bb.ae
-    i64 15, label %bb.aj
-    i64 16, label %bb.ak
-    i64 17, label %bb.al
-    i64 18, label %bb.am
-    i64 19, label %bb.an
-    i64 20, label %bb.ao
-    i64 21, label %bb.ap
-    i64 22, label %bb.aq
-    i64 23, label %bb.ar
-    i64 24, label %bb.as
-    i64 25, label %bb.bb
   ]
 
 default.unreachable:                              ; preds = %_RNvXst_NtNtCsdsTQD3x2eOp_3exr4meta9attributeNtB5_4TextNtNtCsj6eKBz9Db1c_4core5clone5Clone5clone.exit.i.i.i
   unreachable
 
-bb.m:                                             ; preds = %_RNvXst_NtNtCsdsTQD3x2eOp_3exr4meta9attributeNtB5_4TextNtNtCsj6eKBz9Db1c_4core5clone5Clone5clone.exit.i.i.i
+bb.m:                                             ; preds = %_RNvXst_NtNtCsdsTQD3x2eOp_3exr4meta9attributeNtB5_4TextNtNtCsj6eKBz9Db1c_4core5clone5Clone5clone.exit.i.i.i, %_RNvXst_NtNtCsdsTQD3x2eOp_3exr4meta9attributeNtB5_4TextNtNtCsj6eKBz9Db1c_4core5clone5Clone5clone.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1698)
   %i.by = getelementptr inbounds i8, ptr %i.bj, i64 -24
   %i.bz = load i64, ptr %i.by, align 8, !alias.scope !1699, !noalias !1684, !noundef !5 ; 2 uses

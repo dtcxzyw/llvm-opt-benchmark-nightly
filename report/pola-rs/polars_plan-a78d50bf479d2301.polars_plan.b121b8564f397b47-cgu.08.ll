@@ -205,7 +205,7 @@ _RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash
   br i1 %i.emx, label %.thread445, label %.thread444, !dbg !65276
 
 .thread444:                                       ; preds = %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit163.thread
-  %i.emy = load i64, ptr %i.ay, align 16, !dbg !65289, !range !3345, !noalias !61982, !noundef !2281
+  %i.emy = load i64, ptr %i.ay, align 16, !dbg !65289, !range !3345, !noalias !61982, !noundef !2281 ; 2 uses
   %i.emz = tail call i64 @llvm.usub.sat.i64(i64 %i.emy, i64 4), !dbg !65289
   br label %bb.fn, !dbg !65290
 
@@ -244,7 +244,7 @@ bb.fm:                                            ; preds = %_RNvYNtNtCsk79RHlfm
   store i128 %i.enw, ptr %1, align 16, !dbg !65295, !alias.scope !61985
   store i8 64, ptr %i.r, align 16, !dbg !65295, !alias.scope !61985
   tail call void @llvm.experimental.noalias.scope.decl(metadata !61988), !dbg !65310
-  %i.enx = load i64, ptr %i.ay, align 16, !dbg !65289, !range !3345, !noalias !61989, !noundef !2281
+  %i.enx = load i64, ptr %i.ay, align 16, !dbg !65289, !range !3345, !noalias !61989, !noundef !2281 ; 2 uses
   %i.eny = tail call i64 @llvm.usub.sat.i64(i64 %i.enx, i64 4), !dbg !65289
   tail call void @llvm.experimental.noalias.scope.decl(metadata !61990), !dbg !65311
   tail call void @llvm.experimental.noalias.scope.decl(metadata !61991), !dbg !65312
@@ -252,7 +252,8 @@ bb.fm:                                            ; preds = %_RNvYNtNtCsk79RHlfm
   br label %bb.fn, !dbg !65290
 
 bb.fn:                                            ; preds = %bb.fm, %.thread444
-  %i.enz = phi i64 [ %i.emz, %.thread444 ], [ %i.eny, %bb.fm ] ; 2 uses
+  %i.enz = phi i64 [ %i.emz, %.thread444 ], [ %i.eny, %bb.fm ]
+  %2 = phi i64 [ %i.emy, %.thread444 ], [ %i.enx, %bb.fm ]
   %i.eoa = phi i128 [ %i.emv, %.thread444 ], [ %i.enw, %bb.fm ]
   %.in453 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !65314
   %i.eob = load ptr, ptr %.in453, align 8, !dbg !65314, !nonnull !2281, !align !2402, !noundef !2281
@@ -263,8 +264,8 @@ bb.fn:                                            ; preds = %bb.fm, %.thread444
 
 .thread443:                                       ; preds = %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit163, %.thread445
   %i.eof = phi i128 [ %i.ene, %.thread445 ], [ %i.emd, %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit163 ] ; 2 uses
-  %i.eog = load i64, ptr %i.ay, align 16, !dbg !65289, !range !3345, !noalias !2281, !noundef !2281
-  %i.eoh = tail call i64 @llvm.usub.sat.i64(i64 %i.eog, i64 4), !dbg !65289 ; 2 uses
+  %i.eog = load i64, ptr %i.ay, align 16, !dbg !65289, !range !3345, !noalias !2281, !noundef !2281 ; 2 uses
+  %i.eoh = tail call i64 @llvm.usub.sat.i64(i64 %i.eog, i64 4), !dbg !65289
   %.in452 = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !65314
   %i.eoi = load ptr, ptr %.in452, align 8, !dbg !65314, !nonnull !2281, !align !2402, !noundef !2281
   %i.eoj = trunc i128 %i.eof to i64, !dbg !65319
@@ -287,7 +288,7 @@ bb.fn:                                            ; preds = %bb.fm, %.thread444
   br label %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164, !dbg !65318
 
 _RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164: ; preds = %.thread443, %bb.fn
-  %i.eoz = phi i64 [ %i.eoh, %.thread443 ], [ %i.enz, %bb.fn ]
+  %i.eoz = phi i64 [ %i.eog, %.thread443 ], [ %2, %bb.fn ]
   %i.epa = phi ptr [ %i.eoi, %.thread443 ], [ %i.eob, %bb.fn ]
   %i.epb = phi i1 [ true, %.thread443 ], [ false, %bb.fn ]
   %i.epc = phi i128 [ %i.eoy, %.thread443 ], [ %i.eoe, %bb.fn ], !dbg !65331 ; 4 uses
@@ -295,12 +296,16 @@ _RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash
   store i128 %i.epc, ptr %1, align 16, !dbg !65331, !alias.scope !61993
   store i8 %i.epd, ptr %i.r, align 16, !dbg !65331, !alias.scope !61993
   switch i64 %i.eoz, label %default.unreachable439 [
+    i64 4, label %.split.i165
+    i64 5, label %bb.fv
+    i64 6, label %_RINvNtNtNtCsfcROwRM8ZtH_11polars_plan5plans7visitor4hash21hash_python_predicateNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherEB8_.exit
     i64 0, label %.split.i165
-    i64 1, label %bb.fv
-    i64 2, label %_RINvNtNtNtCsfcROwRM8ZtH_11polars_plan5plans7visitor4hash21hash_python_predicateNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherEB8_.exit
+    i64 1, label %.split.i165
+    i64 2, label %.split.i165
+    i64 3, label %.split.i165
   ], !dbg !65332
 
-.split.i165:                                      ; preds = %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164
+.split.i165:                                      ; preds = %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164, %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164, %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164, %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164, %_RNvYNtNtCsk79RHlfmHDk_8foldhash7quality10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher11write_isizeCsfcROwRM8ZtH_11polars_plan.exit.i164
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !dbg !65333, !noalias !61989
   store ptr %i.ay, ptr %i.c, align 8, !dbg !65333, !noalias !61989
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !65334, !noalias !61989
@@ -703,14 +708,17 @@ bb.do:                                            ; preds = %bb.dn, %_RINvYNtNtC
   call void @_RNvXs_NtNtNtNtCsfcROwRM8ZtH_11polars_plan5plans9optimizer3cse4cspeNtB4_12Blake3HasherNtNtCscgRAwXFJnXP_4core4hash6Hasher5write(ptr noalias noundef nonnull align 8 dereferenceable(1920) %1, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.bb, i64 noundef 8), !dbg !70291, !noalias !69011
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bb), !dbg !70292, !noalias !69010
   %i.agf = load i64, ptr %i.ib, align 16, !dbg !70293, !range !3345, !noalias !69009, !noundef !2281
-  %2 = call i64 @llvm.usub.sat.i64(i64 %i.agf, i64 4), !dbg !70293
-  switch i64 %2, label %default.unreachable132 [
+  switch i64 %i.agf, label %default.unreachable132 [
+    i64 4, label %.split.i
+    i64 5, label %bb.dp
+    i64 6, label %_RINvNtNtNtCsfcROwRM8ZtH_11polars_plan5plans7visitor4hash21hash_python_predicateNtNtNtNtB6_9optimizer3cse4cspe12Blake3HasherEB8_.exit
     i64 0, label %.split.i
-    i64 1, label %bb.dp
-    i64 2, label %_RINvNtNtNtCsfcROwRM8ZtH_11polars_plan5plans7visitor4hash21hash_python_predicateNtNtNtNtB6_9optimizer3cse4cspe12Blake3HasherEB8_.exit
+    i64 1, label %.split.i
+    i64 2, label %.split.i
+    i64 3, label %.split.i
   ], !dbg !70294
 
-.split.i:                                         ; preds = %bb.do
+.split.i:                                         ; preds = %bb.do, %bb.do, %bb.do, %bb.do, %bb.do
   call void @llvm.lifetime.start.p0(ptr nonnull %i.be), !dbg !70295, !noalias !69009
   store ptr %i.ib, ptr %i.be, align 8, !dbg !70295, !noalias !69009
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bd), !dbg !70296, !noalias !69009

@@ -202,12 +202,12 @@ bb.r:                                             ; preds = %bb.f, %bb.i, %_RINv
 define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn4item11ForeignItemECscQ9YKgepC2A_12lance_derive(ptr noalias noundef nonnull align 8 dereferenceable(352) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1794 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !74, !noundef !44
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.l
+    i64 3, label %bb.m
+    i64 4, label %bb.n
     i64 0, label %bb.c
-    i64 1, label %bb.l
-    i64 2, label %bb.m
-    i64 3, label %bb.n
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs7xemmV0rX3c_11proc_macro211TokenStreamECscQ9YKgepC2A_12lance_derive(ptr noalias noundef align 8 dereferenceable(32) %i.b)
   br label %bb.u
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 288
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecNtNtCsb2PI9uRnNxu_3syn4attr9AttributeEECscQ9YKgepC2A_12lance_derive(ptr noalias noundef align 8 dereferenceable(24) %i.c)
           to label %bb.f unwind label %bb.d, !inline_history !1781
@@ -618,10 +618,11 @@ bb.k:                                             ; preds = %_RINvNtCscI6d9CVNmL
 
 bb.l:                                             ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtCs7xemmV0rX3c_11proc_macro25IdentECscQ9YKgepC2A_12lance_derive.exit
   %i.x = load i64, ptr %0, align 8, !range !82, !alias.scope !2875, !noundef !44 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.x, i64 2)
-  switch i64 %1, label %bb.m [
+  switch i64 %i.x, label %bb.m [
+    i64 2, label %bb.n
+    i64 3, label %bb.o
     i64 0, label %bb.n
-    i64 1, label %bb.o
+    i64 1, label %bb.n
   ]
 
 bb.m:                                             ; preds = %bb.l
@@ -629,7 +630,7 @@ bb.m:                                             ; preds = %bb.l
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn4data11FieldsNamedECscQ9YKgepC2A_12lance_derive(ptr noalias noundef nonnull readonly align 8 dereferenceable(56) %i.y)
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn6derive4DataECscQ9YKgepC2A_12lance_derive.exit
 
-bb.n:                                             ; preds = %bb.l
+bb.n:                                             ; preds = %bb.l, %bb.l, %bb.l
   %switch.i.i.i = icmp samesign ult i64 %i.x, 2
   br i1 %switch.i.i.i, label %.sink.split.i.i.i, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn6derive4DataECscQ9YKgepC2A_12lance_derive.exit
 
@@ -660,10 +661,11 @@ bb.q:                                             ; preds = %bb.j
 define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn6derive4DataECscQ9YKgepC2A_12lance_derive(ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(72) %0) unnamed_addr #0 !guid !2876 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !82, !noundef !44 ; 2 uses
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 2)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 2, label %bb.c
+    i64 3, label %bb.d
     i64 0, label %bb.c
-    i64 1, label %bb.d
+    i64 1, label %bb.c
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -671,7 +673,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn4data11FieldsNamedECscQ9YKgepC2A_12lance_derive(ptr noalias noundef nonnull readonly align 8 dereferenceable(56) %i.b)
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn6derive10DataStructECscQ9YKgepC2A_12lance_derive.exit
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a
   %switch.i.i = icmp samesign ult i64 %i.a, 2
   br i1 %switch.i.i, label %.sink.split.i.i, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn6derive10DataStructECscQ9YKgepC2A_12lance_derive.exit
 
@@ -1074,15 +1076,15 @@ bb.a:
   %i.b = getelementptr inbounds nuw [352 x i8], ptr %0, i64 %.sroa.0.059 ; 18 uses
   %i.c = add nuw nsw i64 %.sroa.0.059, 1          ; 4 uses
   %i.d = load i64, ptr %i.b, align 8, !range !74, !alias.scope !3147, !noundef !44
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.d, i64 1)
-  switch i64 %2, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn3mac5MacroECscQ9YKgepC2A_12lance_derive.exit.i.invoke [
+  switch i64 %i.d, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsb2PI9uRnNxu_3syn3mac5MacroECscQ9YKgepC2A_12lance_derive.exit.i.invoke [
+    i64 1, label %bb.b
+    i64 2, label %bb.k
+    i64 3, label %bb.l
+    i64 4, label %bb.m
     i64 0, label %bb.b
-    i64 1, label %bb.k
-    i64 2, label %bb.l
-    i64 3, label %bb.m
   ]
 
-bb.b:                                             ; preds = %.lr.ph
+bb.b:                                             ; preds = %.lr.ph, %.lr.ph
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3148)
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 288 ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !3149)
@@ -1485,17 +1487,18 @@ bb.ay:                                            ; preds = %bb.ax
   store ptr %i.ha, ptr %i.bm, align 8, !noalias !3784
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bl), !noalias !3784
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bk), !noalias !3784
-  %2 = call i64 @llvm.usub.sat.i64(i64 %.sroa.0.3.i.i.i.i.i.i.i.i, i64 2)
-  switch i64 %2, label %default.unreachable169 [
+  switch i64 %.sroa.0.3.i.i.i.i.i.i.i.i, label %default.unreachable169 [
+    i64 2, label %bb.az
+    i64 3, label %bb.di
+    i64 4, label %bb.dj
     i64 0, label %bb.az
-    i64 1, label %bb.di
-    i64 2, label %bb.dj
+    i64 1, label %bb.az
   ]
 
 default.unreachable169:                           ; preds = %bb.ay
   unreachable
 
-bb.az:                                            ; preds = %bb.ay
+bb.az:                                            ; preds = %bb.ay, %bb.ay, %bb.ay
   call void @llvm.experimental.noalias.scope.decl(metadata !3824)
   switch i64 %.sroa.0.3.i.i.i.i.i.i.i.i, label %default.unreachable.i.i.i.i.i.i.i.i.i [
     i64 0, label %bb.ba
