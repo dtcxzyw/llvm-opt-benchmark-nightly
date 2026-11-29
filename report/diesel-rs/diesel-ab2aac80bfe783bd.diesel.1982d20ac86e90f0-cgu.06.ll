@@ -202,19 +202,19 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 define hidden void @_RINvNtNtCs91tTATF2stA_3syn3gen5visit18visit_foreign_itemNtNtNtCs2bNgeUs5Jlc_6diesel10migrations11diff_schema15SchemaCollectorEBY_(ptr noalias noundef align 8 dereferenceable(48) %0, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(352) %1) unnamed_addr #0 !guid !1640 {
 bb.a:
   %i.a = load i64, ptr %1, align 8, !range !1641, !noundef !14
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.c
+    i64 3, label %bb.d
+    i64 4, label %bb.e
+    i64 5, label %bb.f
     i64 0, label %bb.b
-    i64 1, label %bb.c
-    i64 2, label %bb.d
-    i64 3, label %bb.e
-    i64 4, label %bb.f
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   tail call void @_RNvYNtNtNtCs2bNgeUs5Jlc_6diesel10migrations11diff_schema15SchemaCollectorNtNtNtCs91tTATF2stA_3syn3gen5visit5Visit21visit_foreign_item_fnB8_(ptr noalias noundef nonnull align 8 dereferenceable(48) %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(352) %1)
   br label %bb.f
 

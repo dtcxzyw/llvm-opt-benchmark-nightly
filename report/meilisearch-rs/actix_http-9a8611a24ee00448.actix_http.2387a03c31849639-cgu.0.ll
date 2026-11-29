@@ -205,7 +205,7 @@ bb.eq:                                            ; preds = %"_ZN4core3ptr53drop
 bb.er:                                            ; preds = %"_ZN291_$LT$actix_http..requests..request..Request$LT$core..pin..Pin$LT$alloc..boxed..Box$LT$dyn$u20$futures_core..stream..Stream$u2b$Item$u20$$u3d$$u20$core..result..Result$LT$bytes..bytes..Bytes$C$actix_http..error..PayloadError$GT$$GT$$GT$$GT$$u20$as$u20$actix_http..h1..decoder..MessageType$GT$10set_expect17hf1b7ba21f3cac2feE.exit.i", %bb.aj, %.thread457.i
   %.sroa.21430.1.ph = phi i64 [ %.mux541.mux, %bb.aj ], [ %.mux.mux, %"_ZN291_$LT$actix_http..requests..request..Request$LT$core..pin..Pin$LT$alloc..boxed..Box$LT$dyn$u20$futures_core..stream..Stream$u2b$Item$u20$$u3d$$u20$core..result..Result$LT$bytes..bytes..Bytes$C$actix_http..error..PayloadError$GT$$GT$$GT$$GT$$u20$as$u20$actix_http..h1..decoder..MessageType$GT$10set_expect17hf1b7ba21f3cac2feE.exit.i" ], [ undef, %.thread457.i ] ; 2 uses
   %.sroa.14.0.ph = phi i8 [ %.mux542.mux, %bb.aj ], [ %.mux538.mux, %"_ZN291_$LT$actix_http..requests..request..Request$LT$core..pin..Pin$LT$alloc..boxed..Box$LT$dyn$u20$futures_core..stream..Stream$u2b$Item$u20$$u3d$$u20$core..result..Result$LT$bytes..bytes..Bytes$C$actix_http..error..PayloadError$GT$$GT$$GT$$GT$$u20$as$u20$actix_http..h1..decoder..MessageType$GT$10set_expect17hf1b7ba21f3cac2feE.exit.i" ], [ undef, %.thread457.i ] ; 2 uses
-  %.sroa.0427.1.ph = phi i64 [ %.mux543.mux, %bb.aj ], [ %.mux539.mux, %"_ZN291_$LT$actix_http..requests..request..Request$LT$core..pin..Pin$LT$alloc..boxed..Box$LT$dyn$u20$futures_core..stream..Stream$u2b$Item$u20$$u3d$$u20$core..result..Result$LT$bytes..bytes..Bytes$C$actix_http..error..PayloadError$GT$$GT$$GT$$GT$$u20$as$u20$actix_http..h1..decoder..MessageType$GT$10set_expect17hf1b7ba21f3cac2feE.exit.i" ], [ 4, %.thread457.i ] ; 3 uses
+  %.sroa.0427.1.ph = phi i64 [ %.mux543.mux, %bb.aj ], [ %.mux539.mux, %"_ZN291_$LT$actix_http..requests..request..Request$LT$core..pin..Pin$LT$alloc..boxed..Box$LT$dyn$u20$futures_core..stream..Stream$u2b$Item$u20$$u3d$$u20$core..result..Result$LT$bytes..bytes..Bytes$C$actix_http..error..PayloadError$GT$$GT$$GT$$GT$$u20$as$u20$actix_http..h1..decoder..MessageType$GT$10set_expect17hf1b7ba21f3cac2feE.exit.i" ], [ 4, %.thread457.i ] ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag)
@@ -608,12 +608,11 @@ bb.gi:                                            ; preds = %bb.ez
   %or.cond5 = and i1 %i.amd, %i.amc
   %i.ame = icmp eq i64 %.sroa.21430.1.ph, 0
   %or.cond375 = select i1 %or.cond5, i1 %i.ame, i1 false
-  %.sroa.057.0 = select i1 %or.cond375, i64 4, i64 %.sroa.0427.1.ph ; 2 uses
-  %2 = call i64 @llvm.usub.sat.i64(i64 %.sroa.057.0, i64 2)
-  switch i64 %2, label %default.unreachable [
-    i64 0, label %bb.gy
-    i64 1, label %bb.ha
-    i64 2, label %bb.gz
+  %.sroa.057.0 = select i1 %or.cond375, i64 4, i64 %.sroa.0427.1.ph
+  switch i64 %.sroa.057.0, label %default.unreachable [
+    i64 1, label %bb.gy
+    i64 3, label %bb.ha
+    i64 4, label %bb.gz
   ]
 
 bb.gj:                                            ; preds = %bb.gi
@@ -776,7 +775,7 @@ bb.gz:                                            ; preds = %.critedge368
 bb.ha:                                            ; preds = %bb.gz, %.critedge368, %bb.gy
   %.sroa.7166.sroa.7.0 = phi i64 [ %.sroa.21430.1.ph, %bb.gy ], [ undef, %bb.gz ], [ undef, %.critedge368 ]
   %.sroa.7166.sroa.0.0 = phi i8 [ %.sroa.14.0.ph, %bb.gy ], [ 2, %bb.gz ], [ 2, %.critedge368 ]
-  %.sroa.0164.0 = phi i64 [ %.sroa.057.0, %bb.gy ], [ %.370, %bb.gz ], [ 2, %.critedge368 ]
+  %.sroa.0164.0 = phi i64 [ %.sroa.0427.1.ph, %bb.gy ], [ %.370, %bb.gz ], [ 2, %.critedge368 ]
   %.val = load ptr, ptr %i.gk, align 8, !nonnull !138, !noundef !138 ; 5 uses
   %i.ant = getelementptr inbounds nuw i8, ptr %.val, i64 8
   %i.anu = load i64, ptr %i.ant, align 8, !noundef !138
@@ -1179,24 +1178,25 @@ bb.a:
   %i.h = alloca [16 x i8], align 8                ; 5 uses
   %i.i = alloca [8 x i8], align 8                 ; 4 uses
   %i.j = load i64, ptr %0, align 8, !range !13298, !noundef !138
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.j, i64 2)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.j, label %default.unreachable [
+    i64 2, label %bb.b
+    i64 3, label %_ZN4core3fmt9Formatter9write_fmt17h45449738a32a15a2E.exit33
+    i64 4, label %bb.c
+    i64 5, label %_ZN4core3fmt9Formatter9write_fmt17h45449738a32a15a2E.exit43
+    i64 6, label %_ZN4core3fmt9Formatter9write_fmt17h45449738a32a15a2E.exit48
+    i64 7, label %bb.d
+    i64 8, label %bb.e
+    i64 9, label %bb.f
+    i64 10, label %bb.g
+    i64 11, label %bb.h
     i64 0, label %bb.b
-    i64 1, label %_ZN4core3fmt9Formatter9write_fmt17h45449738a32a15a2E.exit33
-    i64 2, label %bb.c
-    i64 3, label %_ZN4core3fmt9Formatter9write_fmt17h45449738a32a15a2E.exit43
-    i64 4, label %_ZN4core3fmt9Formatter9write_fmt17h45449738a32a15a2E.exit48
-    i64 5, label %bb.d
-    i64 6, label %bb.e
-    i64 7, label %bb.f
-    i64 8, label %bb.g
-    i64 9, label %bb.h
+    i64 1, label %bb.b
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a, %bb.a
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.val28 = load ptr, ptr %i.k, align 8, !nonnull !138, !noundef !138
   %.val27 = load ptr, ptr %1, align 8, !nonnull !138, !noundef !138

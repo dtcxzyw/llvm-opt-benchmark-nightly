@@ -205,11 +205,11 @@ bb.b:                                             ; preds = %bb.a
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ag = load i64, ptr %i.af, align 8, !noundef !8 ; 4 uses
   %i.ah = load i64, ptr %0, align 8, !range !805, !noundef !8 ; 2 uses
-  %4 = tail call i64 @llvm.usub.sat.i64(i64 %i.ah, i64 1)
-  switch i64 %4, label %default.unreachable [
+  switch i64 %i.ah, label %default.unreachable [
+    i64 1, label %bb.d
+    i64 2, label %bb.e
+    i64 3, label %bb.f
     i64 0, label %bb.d
-    i64 1, label %bb.e
-    i64 2, label %bb.f
   ]
 
 bb.c:                                             ; preds = %bb.a
@@ -219,7 +219,7 @@ bb.c:                                             ; preds = %bb.a
 default.unreachable:                              ; preds = %bb.b
   unreachable
 
-bb.d:                                             ; preds = %bb.b
+bb.d:                                             ; preds = %bb.b, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac)
   %i.ai = trunc nuw i64 %i.ah to i1

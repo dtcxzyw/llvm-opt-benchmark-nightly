@@ -202,12 +202,12 @@ bb.h:                                             ; preds = %.body
 define internal fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCshMFl0SviwmK_3syn4item11ForeignItemECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(352) %0) unnamed_addr #0 personality ptr @rust_eh_personality !guid !1353 {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !1354, !noundef !16
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %bb.b [
+  switch i64 %i.a, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.k
+    i64 3, label %bb.v
+    i64 4, label %bb.ah
     i64 0, label %bb.c
-    i64 1, label %bb.k
-    i64 2, label %bb.v
-    i64 3, label %bb.ah
   ]
 
 bb.b:                                             ; preds = %bb.a
@@ -215,7 +215,7 @@ bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCsf5uYjtxkodL_11proc_macro23imp11TokenStreamECsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.b)
   br label %bb.an
 
-bb.c:                                             ; preds = %bb.a
+bb.c:                                             ; preds = %bb.a, %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 288 ; 3 uses
   invoke void @_RNvXso_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecNtNtCshMFl0SviwmK_3syn4attr9AttributeENtNtNtCscI6d9CVNmLh_4core3ops4drop4Drop4dropCsluMP4ekZjHw_14diesel_derives(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
           to label %bb.e unwind label %bb.d

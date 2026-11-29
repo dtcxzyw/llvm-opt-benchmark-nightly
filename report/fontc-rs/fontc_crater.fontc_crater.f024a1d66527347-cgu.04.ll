@@ -204,11 +204,11 @@ bb.a:
 define hidden noundef align 8 ptr @_RNvXsM_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree3setINtB5_10DifferenceRNtNtCs1hTjP0dFAwJ_12fontc_crater6target6TargetENtNtNtNtCsf3Ta7LF998c_4core4iter6traits8iterator8Iterator4nextB1f_(ptr noalias nofree noundef align 8 dereferenceable(160) %0) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = load i64, ptr %0, align 8, !range !15, !noundef !5
-  %1 = tail call i64 @llvm.usub.sat.i64(i64 %i.a, i64 1)
-  switch i64 %1, label %default.unreachable [
+  switch i64 %i.a, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %.preheader
+    i64 3, label %bb.d
     i64 0, label %bb.b
-    i64 1, label %.preheader
-    i64 2, label %bb.d
   ]
 
 .preheader:                                       ; preds = %bb.a
@@ -219,7 +219,7 @@ bb.a:
 default.unreachable:                              ; preds = %_RINvMNtCsf3Ta7LF998c_4core6optionINtB3_6OptionRRRNtNtCs1hTjP0dFAwJ_12fontc_crater6target6TargetE6map_orNtNtB5_3cmp8OrderingNCNvXsM_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree3setINtB25_10DifferenceBK_ENtNtNtNtB5_4iter6traits8iterator8Iterator4next0EBP_.exit, %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   %i.d = tail call { ptr, ptr } @_RNvXsk_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree3mapINtB5_4IterRNtNtCs1hTjP0dFAwJ_12fontc_crater6target6TargetNtNtB7_7set_val9SetValZSTENtNtNtNtCsf3Ta7LF998c_4core4iter6traits8iterator8Iterator4nextB18_(ptr noalias nofree noundef nonnull align 8 dereferenceable(72) %0)
   %i.e = extractvalue { ptr, ptr } %i.d, 0        ; 2 uses
   %.not41 = icmp eq ptr %i.e, null
@@ -328,17 +328,17 @@ bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
   %i.c = load i64, ptr %1, align 8, !range !15, !noundef !5
-  %2 = tail call i64 @llvm.usub.sat.i64(i64 %i.c, i64 1)
-  switch i64 %2, label %default.unreachable [
+  switch i64 %i.c, label %default.unreachable [
+    i64 1, label %bb.b
+    i64 2, label %bb.e
+    i64 3, label %bb.f
     i64 0, label %bb.b
-    i64 1, label %bb.e
-    i64 2, label %bb.f
   ]
 
 default.unreachable:                              ; preds = %bb.a
   unreachable
 
-bb.b:                                             ; preds = %bb.a
+bb.b:                                             ; preds = %bb.a, %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.e = load i64, ptr %i.d, align 8, !noundef !5
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 144

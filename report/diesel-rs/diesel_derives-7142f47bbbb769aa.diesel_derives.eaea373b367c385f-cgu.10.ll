@@ -202,19 +202,19 @@ bb.a:
   %i.k = getelementptr inbounds nuw i8, ptr %.sroa.0.03, i64 352 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   %i.l = load i64, ptr %.sroa.0.03, align 8
-  %3 = call i64 @llvm.usub.sat.i64(i64 %i.l, i64 1)
-  switch i64 %3, label %bb.b [
+  switch i64 %i.l, label %bb.b [
+    i64 1, label %bb.c
+    i64 2, label %bb.d
+    i64 3, label %bb.g
+    i64 4, label %bb.h
+    i64 5, label %bb.i
     i64 0, label %bb.c
-    i64 1, label %bb.d
-    i64 2, label %bb.g
-    i64 3, label %bb.h
-    i64 4, label %bb.i
   ]
 
 bb.b:                                             ; preds = %.lr.ph
   unreachable
 
-bb.c:                                             ; preds = %.lr.ph
+bb.c:                                             ; preds = %.lr.ph, %.lr.ph
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   store i8 0, ptr %i.g, align 1
   call void @_RNvXs3_NtNtCscI6d9CVNmLh_4core4hash3sipINtB5_6HasherNtB5_11Sip13RoundsENtB7_6Hasher5writeCsdfcQ11shQaG_6strsim(ptr align 8 %2, ptr nonnull %i.g, i64 1)
