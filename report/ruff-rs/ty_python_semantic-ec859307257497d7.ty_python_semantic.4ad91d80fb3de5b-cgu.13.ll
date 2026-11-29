@@ -205,14 +205,14 @@ define hidden { i32, i32 } @_RNvNtCsoTR8nlGN3X_18ty_python_semantic5place17core_
 bb.a:
   %i.a = alloca [12 x i8], align 4                ; 2 uses
   %i.b = alloca [24 x i8], align 8                ; 14 uses
-  %i.c = alloca [12 x i8], align 4                ; 7 uses
+  %i.c = alloca [12 x i8], align 4                ; 6 uses
   %.sroa.03.0.copyload.i = load i32, ptr %2, align 4, !noalias !17014
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 2 uses
-  %.sroa.5.0.copyload.i = load i32, ptr %.sroa.5.0..sroa_idx.i, align 4, !noalias !17014 ; 5 uses
+  %.sroa.5.0.copyload.i = load i32, ptr %.sroa.5.0..sroa_idx.i, align 4, !noalias !17014 ; 4 uses
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
-  %.sroa.9.0.copyload.i = load i32, ptr %.sroa.9.0..sroa_idx.i, align 4, !noalias !17014 ; 5 uses
+  %.sroa.9.0.copyload.i = load i32, ptr %.sroa.9.0..sroa_idx.i, align 4, !noalias !17014 ; 4 uses
   switch i32 %.sroa.03.0.copyload.i, label %bb.b [
-    i32 0, label %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit
+    i32 0, label %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit18
     i32 1, label %bb.c
     i32 2, label %bb.d
     i32 3, label %bb.e
@@ -234,28 +234,19 @@ bb.e:                                             ; preds = %bb.a
   br label %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread
 
 _RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread: ; preds = %bb.c, %bb.d, %bb.e
-  %.pn.i = phi { i32, i32 } [ %i.d, %bb.c ], [ %i.e, %bb.d ], [ %i.f, %bb.e ] ; 3 uses
+  %.pn.i = phi { i32, i32 } [ %i.d, %bb.c ], [ %i.e, %bb.d ], [ %i.f, %bb.e ] ; 2 uses
   %.sroa.0.1.i = extractvalue { i32, i32 } %.pn.i, 0 ; 2 uses
   %.sroa.6.1.i = extractvalue { i32, i32 } %.pn.i, 1 ; 2 uses
   store i32 0, ptr %2, align 4, !noalias !17014
   store i32 %.sroa.0.1.i, ptr %.sroa.5.0..sroa_idx.i, align 4, !noalias !17014
   store i32 %.sroa.6.1.i, ptr %.sroa.9.0..sroa_idx.i, align 4, !noalias !17014
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   br label %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit18
 
-_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit: ; preds = %bb.a
+_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit18: ; preds = %bb.a, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread
+  %.sroa.9.0.copyload.i1326 = phi i32 [ %.sroa.6.1.i, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread ], [ %.sroa.9.0.copyload.i, %bb.a ] ; 2 uses
+  %.sroa.5.0.copyload.i1125 = phi i32 [ %.sroa.0.1.i, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread ], [ %.sroa.5.0.copyload.i, %bb.a ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  %4 = insertvalue { i32, i32 } poison, i32 %.sroa.5.0.copyload.i, 0
-  %5 = insertvalue { i32, i32 } %4, i32 %.sroa.9.0.copyload.i, 1
-  br label %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit18
-
-_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit18: ; preds = %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit
-  %.sroa.9.0.copyload.i1326 = phi i32 [ %.sroa.6.1.i, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread ], [ %.sroa.9.0.copyload.i, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit ]
-  %.sroa.5.0.copyload.i1125 = phi i32 [ %.sroa.0.1.i, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread ], [ %.sroa.5.0.copyload.i, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit ]
-  %.merged = phi { i32, i32 } [ %.pn.i, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit.thread ], [ %5, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types7contextNtB2_18ProgramEnvironment7program.exit ] ; 2 uses
-  %.pre27 = extractvalue { i32, i32 } %.merged, 1
-  %.pre = extractvalue { i32, i32 } %.merged, 0
-  %i.g = tail call { i32, i32 } @_RINvMs9_NvNtCs2O29vuvTAEJ_14ty_python_core7program1__NtB8_7Program20resolver_environmentDNtNtCsoTR8nlGN3X_18ty_python_semantic2db2DbEL_EB1t_(i32 noundef %.pre, i32 noundef %.pre27, ptr noundef nonnull %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %1) ; 2 uses
+  %i.g = tail call { i32, i32 } @_RINvMs9_NvNtCs2O29vuvTAEJ_14ty_python_core7program1__NtB8_7Program20resolver_environmentDNtNtCsoTR8nlGN3X_18ty_python_semantic2db2DbEL_EB1t_(i32 noundef %.sroa.5.0.copyload.i1125, i32 noundef %.sroa.9.0.copyload.i1326, ptr noundef nonnull %0, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %1) ; 2 uses
   %i.h = extractvalue { i32, i32 } %i.g, 0
   %i.i = extractvalue { i32, i32 } %i.g, 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)

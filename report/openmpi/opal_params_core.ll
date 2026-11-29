@@ -95,7 +95,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define range(i32 -2147483648, 1) i32 @opal_register_util_params() local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca ptr, align 8                      ; 21 uses
+  %i.a = alloca ptr, align 8                      ; 18 uses
   %i.b = alloca ptr, align 8                      ; 11 uses
   %i.c = alloca ptr, align 8                      ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
@@ -116,34 +116,31 @@ bb.c:                                             ; preds = %bb.b
   %i.g = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.1, ptr noundef %i.f, i32 noundef 7) #8
   %i.h = load ptr, ptr %i.a, align 8, !tbaa !10
   call void @free(ptr noundef %i.h) #8
-  %i.i = load ptr, ptr %i.b, align 8, !tbaa !10
+  %i.i = load ptr, ptr %i.b, align 8, !tbaa !10   ; 2 uses
   store ptr %i.i, ptr %i.a, align 8, !tbaa !10
   %i.j = icmp slt i32 %i.g, 0
   br i1 %i.j, label %.thread, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %0 = load ptr, ptr %i.a, align 8, !tbaa !10
-  %i.k = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.1, ptr noundef %0, i32 noundef 8) #8
+  %i.k = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.1, ptr noundef %i.i, i32 noundef 8) #8
   %i.l = load ptr, ptr %i.a, align 8, !tbaa !10
   call void @free(ptr noundef %i.l) #8
-  %i.m = load ptr, ptr %i.b, align 8, !tbaa !10
+  %i.m = load ptr, ptr %i.b, align 8, !tbaa !10   ; 2 uses
   store ptr %i.m, ptr %i.a, align 8, !tbaa !10
   %i.n = icmp slt i32 %i.k, 0
   br i1 %i.n, label %.thread, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %1 = load ptr, ptr %i.a, align 8, !tbaa !10
-  %i.o = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.1, ptr noundef %1, i32 noundef 11) #8
+  %i.o = call i32 (ptr, ptr, ...) @opal_asprintf(ptr noundef nonnull %i.b, ptr noundef nonnull @.str.1, ptr noundef %i.m, i32 noundef 11) #8
   %i.p = load ptr, ptr %i.a, align 8, !tbaa !10
   call void @free(ptr noundef %i.p) #8
-  %i.q = load ptr, ptr %i.b, align 8, !tbaa !10
+  %i.q = load ptr, ptr %i.b, align 8, !tbaa !10   ; 2 uses
   store ptr %i.q, ptr %i.a, align 8, !tbaa !10
   %i.r = icmp slt i32 %i.o, 0
   br i1 %i.r, label %.thread, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %2 = load ptr, ptr %i.a, align 8, !tbaa !10
-  store ptr %2, ptr @opal_signal_string, align 8, !tbaa !10
+  store ptr %i.q, ptr @opal_signal_string, align 8, !tbaa !10
   %i.s = call i32 @mca_base_var_register(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.2, ptr noundef null, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.4, i32 noundef 5, ptr noundef null, i32 noundef 0, i32 noundef 4, i32 noundef 2, i32 noundef 2, ptr noundef nonnull @opal_signal_string) #8 ; 2 uses
   %i.t = load ptr, ptr %i.a, align 8, !tbaa !10
   call void @free(ptr noundef %i.t) #8

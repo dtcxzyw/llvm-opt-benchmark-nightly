@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e, %bb.f
 
 bb.g:                                             ; preds = %.loopexit, %_ZN7testing15AssertionResultD2Ev.exit128
   %.034.idx139 = phi i64 [ 0, %.loopexit ], [ %.034.add, %_ZN7testing15AssertionResultD2Ev.exit128 ] ; 2 uses
-  %.034.ptr = getelementptr inbounds nuw i8, ptr %1, i64 %.034.idx139 ; 12 uses
+  %.034.ptr = getelementptr inbounds nuw i8, ptr %1, i64 %.034.idx139 ; 13 uses
   %i.mj = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 72
   %i.mk = load float, ptr %i.mj, align 8, !tbaa !28
   %i.ml = fadd float %i.mk, 0.000000e+00
@@ -223,14 +223,14 @@ bb.g:                                             ; preds = %.loopexit, %_ZN7tes
   %i.mx = fadd float %i.mw, 0.000000e+00
   %i.my = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 112
   %i.mz = load <4 x float>, ptr %i.ms, align 4, !tbaa !28 ; 3 uses
-  %11 = shufflevector <4 x float> %i.mz, <4 x float> poison, <2 x i32> <i32 0, i32 3>
-  %12 = fadd <2 x float> %11, zeroinitializer
-  %13 = load <2 x float>, ptr %i.mt, align 4, !tbaa !28
-  %i.na = shufflevector <2 x float> %13, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
+  %11 = load <2 x float>, ptr %i.mt, align 4, !tbaa !28
+  %12 = shufflevector <4 x float> %i.mz, <4 x float> poison, <2 x i32> <i32 0, i32 3>
+  %13 = fadd <2 x float> %12, zeroinitializer
+  %i.na = shufflevector <2 x float> %11, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 2 uses
   %i.nb = shufflevector <4 x float> %i.mz, <4 x float> %i.na, <2 x i32> <i32 1, i32 4>
-  %i.nc = fadd <2 x float> %i.nb, %12
+  %i.nc = fadd <2 x float> %i.nb, %13
   %i.nd = shufflevector <4 x float> %i.mz, <4 x float> %i.na, <2 x i32> <i32 2, i32 5>
-  %i.ne = fadd <2 x float> %i.nd, %i.nc           ; 4 uses
+  %i.ne = fadd <2 x float> %i.nd, %i.nc           ; 3 uses
   %i.nf = load <2 x float>, ptr %i.my, align 8, !tbaa !28
   %i.ng = fmul <2 x float> %i.ne, %i.nf           ; 2 uses
   %i.nh = extractelement <2 x float> %i.ng, i64 0
@@ -243,25 +243,26 @@ bb.g:                                             ; preds = %.loopexit, %_ZN7tes
   %i.no = fadd float %i.nn, 0.000000e+00
   %i.np = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 124
   %i.nq = load float, ptr %i.np, align 4, !tbaa !28
-  %i.nr = extractelement <2 x float> %i.ne, i64 0
+  %i.nr = extractelement <2 x float> %i.ne, i64 0 ; 2 uses
   %i.ns = fmul float %i.nr, %i.nq
   %i.nt = fadd float %i.ns, %i.no
   %i.nu = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 128
   %i.nv = load float, ptr %i.nu, align 8, !tbaa !28
-  %i.nw = extractelement <2 x float> %i.ne, i64 1
+  %i.nw = extractelement <2 x float> %i.ne, i64 1 ; 2 uses
   %i.nx = fmul float %i.nw, %i.nv
   %i.ny = fadd float %i.nx, %i.nt
   %i.nz = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 132
   %i.oa = load float, ptr %i.nz, align 4, !tbaa !28
-  %14 = fmul float %i.mr, %i.oa
-  %15 = fadd float %14, 0.000000e+00
-  %i.ob = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 136
-  %16 = load <2 x float>, ptr %i.ob, align 8, !tbaa !28
-  %17 = fmul <2 x float> %i.ne, %16               ; 2 uses
-  %18 = extractelement <2 x float> %17, i64 0
-  %i.oc = fadd float %18, %15
-  %19 = extractelement <2 x float> %17, i64 1
-  %i.od = fadd float %19, %i.oc
+  %14 = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 136
+  %15 = load float, ptr %14, align 8, !tbaa !28
+  %i.ob = getelementptr inbounds nuw i8, ptr %.034.ptr, i64 140
+  %16 = load float, ptr %i.ob, align 4, !tbaa !28
+  %17 = fmul float %i.nw, %16
+  %18 = fmul float %i.nr, %15
+  %19 = fmul float %i.mr, %i.oa
+  %i.oc = fadd float %19, 0.000000e+00
+  %20 = fadd float %18, %i.oc
+  %i.od = fadd float %17, %20
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #20
   %i.oe = fsub float 1.000000e+00, %i.nk
@@ -664,14 +665,13 @@ bb.a:
   %i.ab = fadd float %i.v, %i.aa
   %i.ac = extractelement <2 x float> %i.z, i64 1
   %i.ad = fadd float %i.ac, %i.ab
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.s, i64 120 ; 2 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.s, i64 120 ; 3 uses
   %i.af = load float, ptr %i.ae, align 4, !tbaa !28
   %i.ag = fadd float %i.af, 0.000000e+00
   %i.ah = getelementptr inbounds nuw i8, ptr %i.s, i64 124 ; 2 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.s, i64 128
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.s, i64 132
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.s, i64 128 ; 2 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %i.s, i64 132 ; 2 uses
   %i.ak = load float, ptr %i.aj, align 4, !tbaa !28
-  %28 = fadd float %i.ak, 0.000000e+00
   %i.al = getelementptr inbounds nuw i8, ptr %i.s, i64 136
   %i.am = getelementptr inbounds nuw i8, ptr %i.s, i64 140 ; 2 uses
   %i.an = tail call <5 x float> @llvm.masked.load.v5f32.p0(ptr nonnull align 4 %i.ah, <5 x i1> <i1 true, i1 true, i1 false, i1 true, i1 true>, <5 x float> poison), !tbaa !28
@@ -680,9 +680,10 @@ bb.a:
   %i.aq = extractelement <4 x float> %i.ap, i64 0
   %i.ar = fadd float %i.ag, %i.aq
   %i.as = extractelement <4 x float> %i.ap, i64 1
-  %i.at = fadd float %i.as, %i.ar
+  %28 = fadd float %i.as, %i.ar
+  %i.at = fadd float %i.ak, 0.000000e+00
   %i.au = extractelement <4 x float> %i.ap, i64 2
-  %i.av = fadd float %28, %i.au
+  %i.av = fadd float %i.at, %i.au
   %i.aw = extractelement <4 x float> %i.ap, i64 3
   %i.ax = fadd float %i.aw, %i.av
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #20
@@ -836,7 +837,7 @@ _ZN7testing15AssertionResultD2Ev.exit:            ; preds = %bb.p, %.noexc.i.i68
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #20
-  %i.cf = fpext float %i.at to double
+  %i.cf = fpext float %28 to double
   %i.cg = fsub double f0xBFEF013A92A30553, %i.cf
   %i.ch = call noundef double @llvm.fabs.f64(double %i.cg)
   store double %i.ch, ptr %i.c, align 8, !tbaa !36
@@ -1132,32 +1133,33 @@ bb.bf:                                            ; preds = %bb.bc
 
 _ZN7testing15AssertionResultD2Ev.exit90:          ; preds = %bb.bb, %.noexc.i.i86, %bb.bd, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i.i88
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #20
-  %i.et = load float, ptr %i.w, align 4, !tbaa !28
-  %29 = load float, ptr %i.x, align 4, !tbaa !28
-  %30 = fmul float %29, 0.000000e+00
-  %i.eu = load float, ptr %i.ah, align 4, !tbaa !28
-  %31 = call <7 x float> @llvm.masked.load.v7f32.p0(ptr nonnull align 4 %i.t, <7 x i1> <i1 true, i1 false, i1 false, i1 true, i1 false, i1 true, i1 true>, <7 x float> poison), !tbaa !28
-  %32 = shufflevector <7 x float> %31, <7 x float> poison, <4 x i32> <i32 0, i32 3, i32 5, i32 6>
-  %33 = fmul <4 x float> %32, zeroinitializer     ; 4 uses
-  %34 = extractelement <4 x float> %33, i64 0
-  %35 = fadd float %34, 0.000000e+00
-  %36 = fadd float %i.et, %35
-  %i.ev = fadd float %30, %36
-  %37 = extractelement <4 x float> %33, i64 1
-  %i.ew = fadd float %37, 0.000000e+00
-  %38 = fadd float %i.eu, %i.ew
-  %39 = extractelement <4 x float> %33, i64 2
-  %i.ex = fadd float %39, %38
-  %40 = extractelement <4 x float> %33, i64 3
-  %41 = fadd float %40, 0.000000e+00
-  %i.ey = load float, ptr %i.al, align 4, !tbaa !28
-  %42 = fadd float %i.ey, %41
-  %43 = load float, ptr %i.am, align 4, !tbaa !28
-  %44 = fmul float %43, 0.000000e+00
-  %i.ez = fadd float %44, %42
+  %i.et = load float, ptr %i.t, align 4, !tbaa !28
+  %29 = fmul float %i.et, 0.000000e+00
+  %30 = fadd float %29, 0.000000e+00
+  %i.eu = load float, ptr %i.w, align 4, !tbaa !28
+  %31 = fadd float %i.eu, %30
+  %32 = load float, ptr %i.x, align 4, !tbaa !28
+  %33 = fmul float %32, 0.000000e+00
+  %34 = fadd float %33, %31
+  %35 = load float, ptr %i.ae, align 4, !tbaa !28
+  %36 = fmul float %35, 0.000000e+00
+  %i.ev = fadd float %36, 0.000000e+00
+  %37 = load float, ptr %i.ah, align 4, !tbaa !28
+  %i.ew = fadd float %37, %i.ev
+  %38 = load float, ptr %i.ai, align 4, !tbaa !28
+  %39 = fmul float %38, 0.000000e+00
+  %i.ex = fadd float %39, %i.ew
+  %40 = load float, ptr %i.aj, align 4, !tbaa !28
+  %41 = load float, ptr %i.al, align 4, !tbaa !28
+  %i.ey = load float, ptr %i.am, align 4, !tbaa !28
+  %42 = fmul float %i.ey, 0.000000e+00
+  %43 = fmul float %40, 0.000000e+00
+  %44 = fadd float %43, 0.000000e+00
+  %45 = fadd float %41, %44
+  %i.ez = fadd float %42, %45
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #20
-  %i.fa = fpext float %i.ev to double
+  %i.fa = fpext float %34 to double
   %i.fb = fsub double -1.537200e+00, %i.fa
   %i.fc = call noundef double @llvm.fabs.f64(double %i.fb)
   store double %i.fc, ptr %i.g, align 8, !tbaa !36
@@ -1560,6 +1562,7 @@ _ZN7testing15AssertionResultD2Ev.exit129:         ; preds = %bb.dg, %.noexc.i.i1
   %i.jb = load float, ptr %i.x, align 4, !tbaa !28
   %i.jc = fadd float %i.jb, %i.ja
   %i.jd = load float, ptr %i.ai, align 4, !tbaa !28
+  %46 = load float, ptr %i.am, align 4, !tbaa !28
   %i.je = call <5 x float> @llvm.masked.load.v5f32.p0(ptr nonnull align 4 %i.ae, <5 x i1> <i1 true, i1 true, i1 false, i1 true, i1 true>, <5 x float> poison), !tbaa !28
   %i.jf = shufflevector <5 x float> %i.je, <5 x float> poison, <4 x i32> <i32 0, i32 1, i32 3, i32 4>
   %i.jg = fmul <4 x float> %i.jf, zeroinitializer ; 4 uses
@@ -1572,8 +1575,7 @@ _ZN7testing15AssertionResultD2Ev.exit129:         ; preds = %bb.dg, %.noexc.i.i1
   %i.jn = fadd float %i.jm, 0.000000e+00
   %i.jo = extractelement <4 x float> %i.jg, i64 3
   %i.jp = fadd float %i.jo, %i.jn
-  %45 = load float, ptr %i.am, align 4, !tbaa !28
-  %i.jq = fadd float %45, %i.jp
+  %i.jq = fadd float %46, %i.jp
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #20
   %i.jr = fpext float %i.jc to double
@@ -1976,16 +1978,16 @@ bb.a:
   %i.ac = fmul <2 x float> %i.aa, %i.ab
   %i.ad = fadd <2 x float> %i.ac, %i.y
   %i.ae = getelementptr inbounds nuw i8, ptr %i.l, i64 132
-  %21 = load <2 x float>, ptr %i.ae, align 4, !tbaa !28
-  %22 = fmul <2 x float> %.fca.0.extract5, %21    ; 2 uses
-  %23 = extractelement <2 x float> %22, i64 0
-  %24 = fadd float %23, 0.000000e+00
-  %25 = extractelement <2 x float> %22, i64 1
-  %26 = fadd float %25, %24
-  %27 = getelementptr inbounds nuw i8, ptr %i.l, i64 140
-  %28 = load float, ptr %27, align 4, !tbaa !28
-  %29 = fmul float %.fca.1.extract6, %28
-  %i.af = fadd float %29, %26
+  %21 = getelementptr inbounds nuw i8, ptr %i.l, i64 140
+  %22 = load float, ptr %21, align 4, !tbaa !28
+  %23 = fmul float %.fca.1.extract6, %22
+  %24 = load <2 x float>, ptr %i.ae, align 4, !tbaa !28
+  %25 = fmul <2 x float> %.fca.0.extract5, %24    ; 2 uses
+  %26 = extractelement <2 x float> %25, i64 0
+  %27 = fadd float %26, 0.000000e+00
+  %28 = extractelement <2 x float> %25, i64 1
+  %29 = fadd float %28, %27
+  %i.af = fadd float %23, %29
   store <2 x float> %i.ad, ptr %2, align 8
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   store float %i.af, ptr %.sroa.2.0..sroa_idx, align 8
@@ -2388,16 +2390,16 @@ bb.a:
   %i.ac = fmul <2 x float> %i.aa, %i.ab
   %i.ad = fadd <2 x float> %i.ac, %i.y
   %i.ae = getelementptr inbounds nuw i8, ptr %i.l, i64 132
-  %21 = load <2 x float>, ptr %i.ae, align 4, !tbaa !28
-  %22 = fmul <2 x float> %.fca.0.extract5, %21    ; 2 uses
-  %23 = extractelement <2 x float> %22, i64 0
-  %24 = fadd float %23, 0.000000e+00
-  %25 = extractelement <2 x float> %22, i64 1
-  %26 = fadd float %25, %24
-  %27 = getelementptr inbounds nuw i8, ptr %i.l, i64 140
-  %28 = load float, ptr %27, align 4, !tbaa !28
-  %29 = fmul float %.fca.1.extract6, %28
-  %i.af = fadd float %29, %26
+  %21 = getelementptr inbounds nuw i8, ptr %i.l, i64 140
+  %22 = load float, ptr %21, align 4, !tbaa !28
+  %23 = fmul float %.fca.1.extract6, %22
+  %24 = load <2 x float>, ptr %i.ae, align 4, !tbaa !28
+  %25 = fmul <2 x float> %.fca.0.extract5, %24    ; 2 uses
+  %26 = extractelement <2 x float> %25, i64 0
+  %27 = fadd float %26, 0.000000e+00
+  %28 = extractelement <2 x float> %25, i64 1
+  %29 = fadd float %28, %27
+  %i.af = fadd float %23, %29
   store <2 x float> %i.ad, ptr %2, align 8
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   store float %i.af, ptr %.sroa.2.0..sroa_idx, align 8
@@ -2800,16 +2802,16 @@ bb.a:
   %i.ac = fmul <2 x float> %i.aa, %i.ab
   %i.ad = fadd <2 x float> %i.ac, %i.y
   %i.ae = getelementptr inbounds nuw i8, ptr %i.l, i64 132
-  %21 = load <2 x float>, ptr %i.ae, align 4, !tbaa !28
-  %22 = fmul <2 x float> %.fca.0.extract5, %21    ; 2 uses
-  %23 = extractelement <2 x float> %22, i64 0
-  %24 = fadd float %23, 0.000000e+00
-  %25 = extractelement <2 x float> %22, i64 1
-  %26 = fadd float %25, %24
-  %27 = getelementptr inbounds nuw i8, ptr %i.l, i64 140
-  %28 = load float, ptr %27, align 4, !tbaa !28
-  %29 = fmul float %.fca.1.extract6, %28
-  %i.af = fadd float %29, %26
+  %21 = getelementptr inbounds nuw i8, ptr %i.l, i64 140
+  %22 = load float, ptr %21, align 4, !tbaa !28
+  %23 = fmul float %.fca.1.extract6, %22
+  %24 = load <2 x float>, ptr %i.ae, align 4, !tbaa !28
+  %25 = fmul <2 x float> %.fca.0.extract5, %24    ; 2 uses
+  %26 = extractelement <2 x float> %25, i64 0
+  %27 = fadd float %26, 0.000000e+00
+  %28 = extractelement <2 x float> %25, i64 1
+  %29 = fadd float %28, %27
+  %i.af = fadd float %23, %29
   store <2 x float> %i.ad, ptr %2, align 8
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   store float %i.af, ptr %.sroa.2.0..sroa_idx, align 8
@@ -3212,14 +3214,14 @@ bb.k:                                             ; preds = %bb.j
   %i.dn = shufflevector <4 x float> %i.da, <4 x float> %i.dh, <2 x i32> <i32 2, i32 5>
   %i.do = fmul <2 x float> %i.dm, %i.dn
   %i.dp = fadd <2 x float> %i.do, %i.dk           ; 2 uses
+  %21 = load float, ptr %i.w, align 4, !tbaa !28
+  %22 = fmul float %.fca.1.extract6, %21
   %i.dq = load <2 x float>, ptr %i.v, align 4, !tbaa !28
   %i.dr = fmul <2 x float> %.fca.0.extract5, %i.dq ; 2 uses
   %i.ds = extractelement <2 x float> %i.dr, i64 0
   %i.dt = fadd float %i.ds, 0.000000e+00
   %i.du = extractelement <2 x float> %i.dr, i64 1
   %i.dv = fadd float %i.du, %i.dt
-  %21 = load float, ptr %i.w, align 4, !tbaa !28
-  %22 = fmul float %.fca.1.extract6, %21
   %i.dw = fadd float %22, %i.dv
   store <2 x float> %i.dp, ptr %11, align 8
   store float %i.dw, ptr %.sroa.2.0..sroa_idx, align 8
@@ -3622,14 +3624,14 @@ bb.k:                                             ; preds = %bb.j
   %i.eb = shufflevector <4 x float> %i.do, <4 x float> %i.dv, <2 x i32> <i32 2, i32 5>
   %i.ec = fmul <2 x float> %i.ea, %i.eb
   %i.ed = fadd <2 x float> %i.ec, %i.dy           ; 2 uses
+  %25 = load float, ptr %i.w, align 4, !tbaa !28
+  %26 = fmul float %.fca.1.extract6, %25
   %i.ee = load <2 x float>, ptr %i.v, align 4, !tbaa !28
   %i.ef = fmul <2 x float> %.fca.0.extract5, %i.ee ; 2 uses
   %i.eg = extractelement <2 x float> %i.ef, i64 0
   %i.eh = fadd float %i.eg, 0.000000e+00
   %i.ei = extractelement <2 x float> %i.ef, i64 1
   %i.ej = fadd float %i.ei, %i.eh
-  %25 = load float, ptr %i.w, align 4, !tbaa !28
-  %26 = fmul float %.fca.1.extract6, %25
   %i.ek = fadd float %26, %i.ej
   store <2 x float> %i.ed, ptr %15, align 8
   store float %i.ek, ptr %.sroa.2.0..sroa_idx, align 8
@@ -4032,14 +4034,14 @@ bb.k:                                             ; preds = %bb.j
   %i.eb = shufflevector <4 x float> %i.do, <4 x float> %i.dv, <2 x i32> <i32 2, i32 5>
   %i.ec = fmul <2 x float> %i.ea, %i.eb
   %i.ed = fadd <2 x float> %i.ec, %i.dy           ; 2 uses
+  %25 = load float, ptr %i.w, align 4, !tbaa !28
+  %26 = fmul float %.fca.1.extract6, %25
   %i.ee = load <2 x float>, ptr %i.v, align 4, !tbaa !28
   %i.ef = fmul <2 x float> %.fca.0.extract5, %i.ee ; 2 uses
   %i.eg = extractelement <2 x float> %i.ef, i64 0
   %i.eh = fadd float %i.eg, 0.000000e+00
   %i.ei = extractelement <2 x float> %i.ef, i64 1
   %i.ej = fadd float %i.ei, %i.eh
-  %25 = load float, ptr %i.w, align 4, !tbaa !28
-  %26 = fmul float %.fca.1.extract6, %25
   %i.ek = fadd float %26, %i.ej
   store <2 x float> %i.ed, ptr %15, align 8
   store float %i.ek, ptr %.sroa.2.0..sroa_idx, align 8
@@ -4442,14 +4444,14 @@ bb.i:                                             ; preds = %.loopexit
   %i.dt = shufflevector <4 x float> %i.dg, <4 x float> %i.dn, <2 x i32> <i32 2, i32 5>
   %i.du = fmul <2 x float> %i.ds, %i.dt
   %i.dv = fadd <2 x float> %i.du, %i.dq           ; 2 uses
+  %21 = load float, ptr %i.v, align 4, !tbaa !28
+  %22 = fmul float %.fca.1.extract6, %21
   %i.dw = load <2 x float>, ptr %i.u, align 4, !tbaa !28
   %i.dx = fmul <2 x float> %.fca.0.extract5, %i.dw ; 2 uses
   %i.dy = extractelement <2 x float> %i.dx, i64 0
   %i.dz = fadd float %i.dy, 0.000000e+00
   %i.ea = extractelement <2 x float> %i.dx, i64 1
   %i.eb = fadd float %i.ea, %i.dz
-  %21 = load float, ptr %i.v, align 4, !tbaa !28
-  %22 = fmul float %.fca.1.extract6, %21
   %i.ec = fadd float %22, %i.eb
   store <2 x float> %i.dv, ptr %11, align 8
   store float %i.ec, ptr %.sroa.2.0..sroa_idx, align 8
@@ -4852,14 +4854,14 @@ bb.i:                                             ; preds = %.loopexit
   %i.eh = shufflevector <4 x float> %i.du, <4 x float> %i.eb, <2 x i32> <i32 2, i32 5>
   %i.ei = fmul <2 x float> %i.eg, %i.eh
   %i.ej = fadd <2 x float> %i.ei, %i.ee           ; 2 uses
+  %25 = load float, ptr %i.v, align 4, !tbaa !28
+  %26 = fmul float %.fca.1.extract6, %25
   %i.ek = load <2 x float>, ptr %i.u, align 4, !tbaa !28
   %i.el = fmul <2 x float> %.fca.0.extract5, %i.ek ; 2 uses
   %i.em = extractelement <2 x float> %i.el, i64 0
   %i.en = fadd float %i.em, 0.000000e+00
   %i.eo = extractelement <2 x float> %i.el, i64 1
   %i.ep = fadd float %i.eo, %i.en
-  %25 = load float, ptr %i.v, align 4, !tbaa !28
-  %26 = fmul float %.fca.1.extract6, %25
   %i.eq = fadd float %26, %i.ep
   store <2 x float> %i.ej, ptr %15, align 8
   store float %i.eq, ptr %.sroa.2.0..sroa_idx, align 8
@@ -5262,14 +5264,14 @@ bb.i:                                             ; preds = %.loopexit
   %i.eh = shufflevector <4 x float> %i.du, <4 x float> %i.eb, <2 x i32> <i32 2, i32 5>
   %i.ei = fmul <2 x float> %i.eg, %i.eh
   %i.ej = fadd <2 x float> %i.ei, %i.ee           ; 2 uses
+  %25 = load float, ptr %i.v, align 4, !tbaa !28
+  %26 = fmul float %.fca.1.extract6, %25
   %i.ek = load <2 x float>, ptr %i.u, align 4, !tbaa !28
   %i.el = fmul <2 x float> %.fca.0.extract5, %i.ek ; 2 uses
   %i.em = extractelement <2 x float> %i.el, i64 0
   %i.en = fadd float %i.em, 0.000000e+00
   %i.eo = extractelement <2 x float> %i.el, i64 1
   %i.ep = fadd float %i.eo, %i.en
-  %25 = load float, ptr %i.v, align 4, !tbaa !28
-  %26 = fmul float %.fca.1.extract6, %25
   %i.eq = fadd float %26, %i.ep
   store <2 x float> %i.ej, ptr %15, align 8
   store float %i.eq, ptr %.sroa.2.0..sroa_idx, align 8
@@ -5671,9 +5673,6 @@ declare float @llvm.sqrt.f32(float) #9
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare <5 x float> @llvm.masked.load.v5f32.p0(ptr captures(none), <5 x i1>, <5 x float>) #19
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
-declare <7 x float> @llvm.masked.load.v7f32.p0(ptr captures(none), <7 x i1>, <7 x float>) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i32> @llvm.fshr.v2i32(<2 x i32>, <2 x i32>, <2 x i32>) #9
