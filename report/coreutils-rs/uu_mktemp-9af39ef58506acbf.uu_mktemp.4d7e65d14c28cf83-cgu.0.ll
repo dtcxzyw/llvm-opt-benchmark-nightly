@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %_RNvMs5_NtCs7tKScEo
   br label %bb.i
 
 bb.s:                                             ; preds = %._crit_edge, %_RNvMNtCs6JMX4GRUq9U_4core5sliceSh9ends_withCs6EuPS8vUgp3_9uu_mktemp.exit
-  %i.bb = phi i64 [ %.pre392, %._crit_edge ], [ %i.bu, %_RNvMNtCs6JMX4GRUq9U_4core5sliceSh9ends_withCs6EuPS8vUgp3_9uu_mktemp.exit ] ; 12 uses
+  %i.bb = phi i64 [ %.pre392, %._crit_edge ], [ %i.bu, %_RNvMNtCs6JMX4GRUq9U_4core5sliceSh9ends_withCs6EuPS8vUgp3_9uu_mktemp.exit ] ; 11 uses
   %i.bc = phi ptr [ %.pre, %._crit_edge ], [ %i.bw, %_RNvMNtCs6JMX4GRUq9U_4core5sliceSh9ends_withCs6EuPS8vUgp3_9uu_mktemp.exit ] ; 19 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 4 uses
   %i.be = getelementptr inbounds nuw i8, ptr %i.n, i64 16
@@ -608,8 +608,7 @@ bb.ch:                                            ; preds = %.loopexit
 _RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters4takeINtB4_4TakeNtNtNtBa_3str4iter5CharsENtNtNtB8_6traits8iterator8Iterator9size_hintCs6EuPS8vUgp3_9uu_mktemp.exit.i.i: ; preds = %bb.ch
   %i.hc = add nuw i64 %i.bb, 3
   %.sroa.0.0.i.i.i.i = lshr i64 %i.hc, 2
-  %..i.i.i.i = tail call noundef i64 @llvm.umin.i64(i64 %i.bb, i64 %.sroa.0.0.i.i.i.i)
-  call fastcc void @_RINvNvMs2_NtCs7tKScEop1B6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs6EuPS8vUgp3_9uu_mktemp(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef 0, i64 noundef %..i.i.i.i, i64 noundef 1, i64 noundef 1) #23
+  call fastcc void @_RINvNvMs2_NtCs7tKScEop1B6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs6EuPS8vUgp3_9uu_mktemp(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef 0, i64 noundef %.sroa.0.0.i.i.i.i, i64 noundef 1, i64 noundef 1) #23
   br label %bb.ci
 
 bb.ci:                                            ; preds = %_RNCINvNvXs7_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters4takeINtBa_4TakepENtBa_8SpecTake13spec_for_each5checkcNCINvXsd_NtCs7tKScEop1B6_5alloc6stringNtB1O_6StringINtNtNtBe_6traits7collect6ExtendcE6extendIBT_NtNtNtBg_3str4iter5CharsEE0E0Cs6EuPS8vUgp3_9uu_mktemp.exit.i.i.i.i.i, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters4takeINtB4_4TakeNtNtNtBa_3str4iter5CharsENtNtNtB8_6traits8iterator8Iterator9size_hintCs6EuPS8vUgp3_9uu_mktemp.exit.i.i
