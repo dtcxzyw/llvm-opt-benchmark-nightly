@@ -204,16 +204,13 @@ bb.a:
   %i.c = ptrtoaddr ptr %i.b to i64
   %.sroa.12 = alloca [28 x i8], align 4           ; 4 uses
   %.sroa.31 = alloca { i64, ptr, ptr, i32, i32, ptr }, align 8 ; 4 uses
-  %.sroa.41 = alloca [3 x i8], align 1            ; 4 uses
   %i.d = alloca i64, align 8                      ; 5 uses
   %i.e = alloca [256 x i8], align 16              ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.12)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.31)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.41)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %.sroa.12, i8 0, i64 28, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.31, i8 0, i64 40, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.41, i8 0, i64 3, i1 false)
   %.not = icmp eq ptr %7, null                    ; 24 uses
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -616,7 +613,7 @@ zend_hash_update_mem.exit:                        ; preds = %bb.fj, %bb.fk
   %.sroa.36.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aae, i64 136
   store i8 %.sroa.36.0640644, ptr %.sroa.36.0..sroa_idx, align 1
   %.sroa.41.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aae, i64 137
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.41.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.41, i64 3, i1 false)
+  store i24 0, ptr %.sroa.41.0..sroa_idx, align 1
   %.sroa.41614.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aae, i64 140
   store i32 %.sroa.41614.0.ph, ptr %.sroa.41614.0..sroa_idx, align 1
   %.sroa.43.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aae, i64 144
@@ -1019,7 +1016,6 @@ bb.ip:                                            ; preds = %bb.io
   %.5 = phi i32 [ -1, %bb.f ], [ -1, %bb.ct ], [ -1, %bb.hv ], [ -1, %bb.hi ], [ -1, %.critedge496 ], [ -1, %.critedge498 ], [ -1, %bb.hj ], [ 0, %bb.ip ], [ 0, %bb.io ], [ -1, %zend_string_release_ex.exit511 ], [ -1, %bb.fx ], [ -1, %bb.gz ], [ -1, %bb.he ], [ -1, %bb.gc ], [ -1, %bb.gm ], [ -1, %bb.gt ], [ -1, %zend_string_release_ex.exit ], [ -1, %bb.bw ], [ -1, %bb.cf ], [ -1, %bb.cm ], [ -1, %bb.hg ]
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.31)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.41)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #15
   ret i32 %.5
 }
@@ -1422,7 +1418,7 @@ phar_tar_checksum.exit:                           ; preds = %vector.body
   br i1 %i.hg, label %phar_tar_octal.exit162, label %bb.q
 
 bb.q:                                             ; preds = %phar_tar_checksum.exit
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.fm, i8 55, i64 range(i64 0, 12) 7, i1 false), !tbaa !12
+  store i56 15541834008180535, ptr %i.fm, align 1, !tbaa !12
   %i.hh = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.hi = load ptr, ptr %i.hh, align 8, !tbaa !61 ; 2 uses
   %.not135 = icmp eq ptr %i.hi, null

@@ -205,7 +205,7 @@ declare double @llvm.minnum.f64(double, double) #19
 declare double @llvm.maxnum.f64(double, double) #19
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define void @GetRayCollisionMesh(ptr dead_on_unwind noalias nofree writable writeonly sret(%struct.RayCollision) align 4 captures(none) initializes((0, 32)) %0, ptr nofree noundef readonly byval(%struct.Ray) align 8 captures(none) %1, ptr nofree noundef readonly byval(%struct.Mesh) align 8 captures(none) %2, ptr nofree noundef readonly byval(%struct.Matrix) align 8 captures(none) %3) local_unnamed_addr #35 {
+define void @GetRayCollisionMesh(ptr dead_on_unwind noalias nofree writable sret(%struct.RayCollision) align 4 captures(none) initializes((0, 32)) %0, ptr nofree noundef readonly byval(%struct.Ray) align 8 captures(none) %1, ptr nofree noundef readonly byval(%struct.Mesh) align 8 captures(none) %2, ptr nofree noundef readonly byval(%struct.Matrix) align 8 captures(none) %3) local_unnamed_addr #35 {
 bb.a:
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(32) %0, i8 0, i64 32, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -234,12 +234,13 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.011.4.vec.extract.i.i = extractelement <2 x float> %.sroa.5107.0.copyload, i64 1 ; 3 uses
   %.sroa.011.0.vec.extract.i.i = extractelement <2 x float> %.sroa.5107.0.copyload, i64 0 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
   %.sroa.8.0..sroa_idx71 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 28
   %wide.trip.count = zext nneg i32 %i.d to i64
+  %.sroa.6.0..sroa_idx.promoted = load i24, ptr %.sroa.6.0..sroa_idx, align 1
   %i.j = shufflevector <12 x float> %i.h, <12 x float> poison, <2 x i32> <i32 7, i32 11> ; 3 uses
   %i.k = shufflevector <12 x float> %i.h, <12 x float> poison, <2 x i32> <i32 6, i32 10> ; 3 uses
   %i.l = shufflevector <12 x float> %i.h, <12 x float> poison, <2 x i32> <i32 4, i32 8> ; 3 uses
@@ -252,6 +253,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %GetRayCollisionTriangle.exit.thread
+  %4 = phi i24 [ %.sroa.6.0..sroa_idx.promoted, %.lr.ph ], [ %5, %GetRayCollisionTriangle.exit.thread ] ; 5 uses
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %GetRayCollisionTriangle.exit.thread ] ; 3 uses
   %.sroa.617.0.i.i128 = phi float [ 0.000000e+00, %.lr.ph ], [ %.sroa.617.0.i.i129, %GetRayCollisionTriangle.exit.thread ] ; 5 uses
   %.sroa.013.0.i.i126 = phi <2 x float> [ zeroinitializer, %.lr.ph ], [ %.sroa.013.0.i.i127, %GetRayCollisionTriangle.exit.thread ] ; 5 uses
@@ -448,10 +450,10 @@ bb.m:                                             ; preds = %bb.l
   %i.ep = shufflevector <2 x float> %i.eo, <2 x float> poison, <2 x i32> zeroinitializer
   %i.eq = fmul <2 x float> %.sroa.5107.0.copyload, %i.ep
   %i.er = fadd <2 x float> %.sroa.0105.0.copyload, %i.eq
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.6.0..sroa_idx, i8 0, i64 3, i1 false)
   br label %GetRayCollisionTriangle.exit.thread
 
 GetRayCollisionTriangle.exit.thread:              ; preds = %bb.l, %bb.i, %bb.h, %bb.g, %bb.f, %bb.m
+  %5 = phi i24 [ %4, %bb.l ], [ %4, %bb.i ], [ %4, %bb.h ], [ %4, %bb.g ], [ %4, %bb.f ], [ 0, %bb.m ] ; 2 uses
   %.sroa.617.0.i.i129 = phi float [ %.sroa.617.0.i.i128, %bb.l ], [ %.sroa.617.0.i.i128, %bb.i ], [ %.sroa.617.0.i.i128, %bb.h ], [ %.sroa.617.0.i.i128, %bb.g ], [ %.sroa.617.0.i.i128, %bb.f ], [ %.sroa.617.0.i.i, %bb.m ] ; 2 uses
   %.sroa.013.0.i.i127 = phi <2 x float> [ %.sroa.013.0.i.i126, %bb.l ], [ %.sroa.013.0.i.i126, %bb.i ], [ %.sroa.013.0.i.i126, %bb.h ], [ %.sroa.013.0.i.i126, %bb.g ], [ %.sroa.013.0.i.i126, %bb.f ], [ %.sroa.013.0.i.i, %bb.m ] ; 2 uses
   %i.es = phi float [ %i.r, %bb.l ], [ %i.r, %bb.i ], [ %i.r, %bb.h ], [ %i.r, %bb.g ], [ %i.r, %bb.f ], [ %i.en, %bb.m ] ; 2 uses
@@ -463,6 +465,7 @@ GetRayCollisionTriangle.exit.thread:              ; preds = %bb.l, %bb.i, %bb.h,
   br i1 %exitcond.not, label %..loopexit_crit_edge, label %bb.c
 
 ..loopexit_crit_edge:                             ; preds = %GetRayCollisionTriangle.exit.thread
+  store i24 %5, ptr %.sroa.6.0..sroa_idx, align 1
   store float %i.et, ptr %i.i, align 4
   store <2 x float> %.sroa.08.4.vec.insert.i204.i124, ptr %.sroa.8.0..sroa_idx71, align 4
   store float %i.es, ptr %.sroa.9.0..sroa_idx, align 4
@@ -751,8 +754,8 @@ GetRayCollisionTriangle.exit:                     ; preds = %bb.a, %bb.b, %bb.c,
   %.sroa.866.0 = phi <2 x float> [ zeroinitializer, %bb.a ], [ zeroinitializer, %bb.b ], [ zeroinitializer, %bb.c ], [ %.sroa.013.0.i.i, %Vector3Normalize.exit.i ], [ zeroinitializer, %bb.d ]
   %.sroa.664.0 = phi <2 x float> [ zeroinitializer, %bb.a ], [ zeroinitializer, %bb.b ], [ zeroinitializer, %bb.c ], [ %i.cb, %Vector3Normalize.exit.i ], [ zeroinitializer, %bb.d ]
   store i8 %.sroa.061.0, ptr %0, align 4
-  %.sroa.562.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.562.0..sroa_idx, i8 0, i64 3, i1 false)
+  %.sroa.562.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
+  store i24 0, ptr %.sroa.562.0..sroa_idx, align 1
   %.sroa.563.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   store float %.sroa.563.0, ptr %.sroa.563.0..sroa_idx, align 4
   %.sroa.664.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -886,7 +889,6 @@ GetRayCollisionTriangle.exit59:                   ; preds = %bb.g, %bb.h, %bb.i,
   %.sroa.8.0 = phi <2 x float> [ zeroinitializer, %bb.g ], [ zeroinitializer, %bb.h ], [ zeroinitializer, %bb.i ], [ %.sroa.013.0.i.i50, %Vector3Normalize.exit.i49 ], [ zeroinitializer, %bb.j ]
   %.sroa.6.0 = phi <2 x float> [ zeroinitializer, %bb.g ], [ zeroinitializer, %bb.h ], [ zeroinitializer, %bb.i ], [ %i.fe, %Vector3Normalize.exit.i49 ], [ zeroinitializer, %bb.j ]
   store i8 %.sroa.0.0, ptr %0, align 4
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.562.0..sroa_idx, i8 0, i64 3, i1 false)
   store float %.sroa.560.0, ptr %.sroa.563.0..sroa_idx, align 4
   store <2 x float> %.sroa.6.0, ptr %.sroa.664.0..sroa_idx, align 4
   store float %.sroa.7.0, ptr %.sroa.765.0..sroa_idx, align 4

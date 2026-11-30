@@ -205,8 +205,11 @@ bb.df:                                            ; preds = %bb.de, %bb.dd, %bb.
 
 bb.dg:                                            ; preds = %bb.df
   %i.bec = getelementptr inbounds nuw i8, ptr %i.b, i64 78
-  %4 = trunc nsw i32 %.0811.peel to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(8) %i.bec, i8 %4, i64 8, i1 false)
+  %4 = and i32 %.0811.peel, 255
+  %narrow1575.peel = mul nuw i32 %4, 16843009
+  %5 = zext i32 %narrow1575.peel to i64
+  %6 = mul nuw i64 %5, 4294967297
+  store i64 %6, ptr %i.bec, align 2
   br label %.loopexit1420.peel
 
 .loopexit1420.peel:                               ; preds = %bb.dg, %.loopexit1420.loopexit.peel
@@ -382,8 +385,11 @@ bb.do:                                            ; preds = %bb.dk, %bb.dm, %bb.
 
 bb.dp:                                            ; preds = %bb.do
   %i.bim = getelementptr inbounds nuw i8, ptr %i.bfe, i64 18
-  %5 = trunc nsw i32 %.0811 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(8) %i.bim, i8 %5, i64 8, i1 false)
+  %7 = and i32 %.0811, 255
+  %narrow1575 = mul nuw i32 %7, 16843009
+  %8 = zext i32 %narrow1575 to i64
+  %9 = mul nuw i64 %8, 4294967297
+  store i64 %9, ptr %i.bim, align 2
   br label %.loopexit1420
 
 .loopexit1420:                                    ; preds = %.loopexit1420.loopexit, %bb.dp

@@ -204,14 +204,14 @@ bb.k:                                             ; preds = %decode4x4.exit.i, %
   %i.is = lshr i32 %i.ir, 24
   %i.it = add nuw i32 %i.ik, 8
   %i.iu = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.it)
-  %4 = trunc nuw i32 %i.is to i8                  ; 4 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ia, i8 %4, i64 4, i1 false)
+  %4 = mul nuw i32 %i.is, 16843009                ; 4 uses
+  store i32 %4, ptr %i.ia, align 1
   %i.iv = getelementptr inbounds i8, ptr %i.ia, i64 %i.bm
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.iv, i8 %4, i64 4, i1 false)
+  store i32 %4, ptr %i.iv, align 1
   %i.iw = getelementptr inbounds i8, ptr %i.ia, i64 %i.bn
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.iw, i8 %4, i64 4, i1 false)
+  store i32 %4, ptr %i.iw, align 1
   %i.ix = getelementptr inbounds i8, ptr %i.ia, i64 %i.bo
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ix, i8 %4, i64 4, i1 false)
+  store i32 %4, ptr %i.ix, align 1
   br label %decode4x4.exit.i
 
 .preheader38.i.i:                                 ; preds = %bb.k
@@ -614,10 +614,11 @@ begin_hunk_1_@decode_frame:bb.a
   %i.wc = lshr i32 %i.wb, 24
   %i.wd = add nuw i32 %i.tz, 8
   %i.we = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.wd)
-  %5 = trunc nuw i32 %i.wc to i8                  ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.tp, i8 %5, i64 2, i1 false)
+  %5 = trunc nuw nsw i32 %i.wc to i16
+  %6 = mul nuw i16 %5, 257                        ; 2 uses
+  store i16 %6, ptr %i.tp, align 1
   %i.wf = getelementptr inbounds i8, ptr %i.tp, i64 %i.bm
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.wf, i8 %5, i64 2, i1 false)
+  store i16 %6, ptr %i.wf, align 1
   br label %decode2x2.exit.i.i
 
 .preheader.i.i.i:                                 ; preds = %.preheader40.i.i
@@ -900,10 +901,11 @@ decode2x2.exit.i.i:                               ; preds = %.preheader.i.i.i, %
   %i.afd = lshr i32 %i.afc, 24
   %i.afe = add nuw i32 %i.zv, 8
   %i.aff = tail call i32 @llvm.umin.i32(i32 %i.x, i32 %i.afe)
-  %6 = trunc nuw i32 %i.afd to i8                 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.zl, i8 %6, i64 2, i1 false)
+  %7 = trunc nuw nsw i32 %i.afd to i16
+  %8 = mul nuw i16 %7, 257                        ; 2 uses
+  store i16 %8, ptr %i.zl, align 1
   %i.afg = getelementptr inbounds i8, ptr %i.zl, i64 %i.bm
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.afg, i8 %6, i64 2, i1 false)
+  store i16 %8, ptr %i.afg, align 1
   br label %decode2x2.exit.i.i.1
 
 decode2x2.exit.i.i.1:                             ; preds = %.loopexit.loopexit.i.i.i.1, %.preheader.i.i.i.1, %.preheader29.preheader.i.i.i.1, %decode2x2.exit.i.i

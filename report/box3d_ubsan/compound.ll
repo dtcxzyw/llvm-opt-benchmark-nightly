@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %bb.g
 ; Function Attrs: nounwind uwtable
 define zeroext i1 @b3OverlapCompound(ptr noundef %0, ptr nofree noundef readonly byval(%struct.b3Transform) align 8 captures(none) %1, ptr noundef %2) local_unnamed_addr #5 !func_sanitize !209 {
 bb.a:
-  %3 = alloca %struct.b3CompoundOverlapContext, align 8 ; 8 uses
+  %3 = alloca %struct.b3CompoundOverlapContext, align 8 ; 9 uses
   %4 = alloca %struct.b3AABB, align 8             ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #13
   store ptr %0, ptr %3, align 8, !tbaa !88
@@ -226,8 +226,10 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %3, i64 40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.h, ptr noundef nonnull align 8 dereferenceable(16) %2, i64 16, i1 false), !tbaa.struct !210
-  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
-  store i64 0, ptr %i.i, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 56 ; 2 uses
+  store i8 0, ptr %5, align 8, !tbaa !90
+  %i.i = getelementptr inbounds nuw i8, ptr %3, i64 57
+  store i56 0, ptr %i.i, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
   %i.j = load ptr, ptr %2, align 8, !tbaa !211    ; 5 uses
   %i.k = icmp ne ptr %i.j, null, !nosanitize !9
@@ -323,7 +325,7 @@ bb.f:                                             ; preds = %.split.us
 bb.g:                                             ; preds = %.split.us
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.at = call i64 @b3DynamicTree_Query(ptr noundef nonnull %i.as, ptr noundef nonnull byval(%struct.b3AABB) align 8 %4, i64 noundef -1, i1 noundef zeroext false, ptr noundef nonnull @b3CompoundOverlapCallback, ptr noundef nonnull %3) #13 ; 0 uses
-  %i.au = load i8, ptr %i.i, align 8, !tbaa !90   ; 3 uses
+  %i.au = load i8, ptr %5, align 8, !tbaa !90     ; 3 uses
   %i.av = icmp ult i8 %i.au, 2
   br i1 %i.av, label %bb.i, label %bb.h, !prof !10, !nosanitize !9
 
@@ -527,7 +529,6 @@ define internal float @b3CompoundRayCastCallback(ptr noundef %0, i32 %1, i64 nou
 bb.a:
   %4 = alloca %struct.b3ChildShape, align 8       ; 16 uses
   %5 = alloca %struct.b3RayCastInput, align 8     ; 11 uses
-  %.sroa.24 = alloca [3 x i8], align 1            ; 7 uses
   %6 = alloca %struct.b3CastOutput, align 8       ; 10 uses
   %7 = alloca %struct.b3CastOutput, align 8       ; 10 uses
   %8 = alloca %struct.b3CastOutput, align 8       ; 11 uses
@@ -638,7 +639,6 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.419.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 20
   %i.bu = extractelement <2 x float> %i.bs, i64 1
   store float %i.bu, ptr %.sroa.419.0..sroa_idx, align 4, !tbaa !23
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.24)
   %i.bv = getelementptr inbounds nuw i8, ptr %4, i64 76
   %i.bw = load i32, ptr %i.bv, align 4, !tbaa !52
   switch i32 %i.bw, label %.thread152 [
@@ -663,7 +663,7 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.23.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 44
   %.sroa.23.0.copyload = load i8, ptr %.sroa.23.0..sroa_idx, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload = load i24, ptr %.sroa.24.0..sroa_idx, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #13
   %i.bz = getelementptr inbounds nuw i8, ptr %4, i64 60
   %i.ca = load i32, ptr %i.bz, align 4, !tbaa !24
@@ -685,7 +685,7 @@ bb.g:                                             ; preds = %bb.e
   %.sroa.23.0..sroa_idx123 = getelementptr inbounds nuw i8, ptr %7, i64 44
   %.sroa.23.0.copyload124 = load i8, ptr %.sroa.23.0..sroa_idx123, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx131 = getelementptr inbounds nuw i8, ptr %7, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx131, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload160 = load i24, ptr %.sroa.24.0..sroa_idx131, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #13
   %i.ce = getelementptr inbounds nuw i8, ptr %4, i64 60
   %i.cf = load i32, ptr %i.ce, align 4, !tbaa !24
@@ -708,7 +708,7 @@ bb.h:                                             ; preds = %bb.e
   %.sroa.23.0..sroa_idx125 = getelementptr inbounds nuw i8, ptr %8, i64 44
   %.sroa.23.0.copyload126 = load i8, ptr %.sroa.23.0..sroa_idx125, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx132 = getelementptr inbounds nuw i8, ptr %8, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx132, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload161 = load i24, ptr %.sroa.24.0..sroa_idx132, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #13
   %i.ci = call range(i32 -2147483648, 129) i32 @llvm.smin.i32(i32 %.sroa.18.0.copyload118, i32 3) ; 2 uses
   %i.cj = sext i32 %i.ci to i64, !nosanitize !9   ; 3 uses
@@ -751,7 +751,7 @@ bb.m:                                             ; preds = %bb.e
   %.sroa.23.0..sroa_idx127 = getelementptr inbounds nuw i8, ptr %9, i64 44
   %.sroa.23.0.copyload128 = load i8, ptr %.sroa.23.0..sroa_idx127, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx133 = getelementptr inbounds nuw i8, ptr %9, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx133, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload162 = load i24, ptr %.sroa.24.0..sroa_idx133, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #13
   %i.ct = getelementptr inbounds nuw i8, ptr %4, i64 60
   %i.cu = load i32, ptr %i.ct, align 4, !tbaa !24
@@ -759,6 +759,7 @@ bb.m:                                             ; preds = %bb.e
 
 bb.n:                                             ; preds = %bb.f, %bb.g, %bb.l, %bb.m
   %.sroa.17.sroa.0.0 = phi i64 [ %i.by, %bb.f ], [ %i.cd, %bb.g ], [ %i.ch, %bb.l ], [ %i.cs, %bb.m ]
+  %.sroa.24.sroa.0.0 = phi i24 [ %.sroa.24.sroa.0.0.copyload, %bb.f ], [ %.sroa.24.sroa.0.0.copyload160, %bb.g ], [ %.sroa.24.sroa.0.0.copyload161, %bb.l ], [ %.sroa.24.sroa.0.0.copyload162, %bb.m ]
   %.sroa.10.0 = phi float [ %.sroa.10.0.copyload, %bb.f ], [ %.sroa.10.0.copyload71, %bb.g ], [ %.sroa.10.0.copyload73, %bb.l ], [ %.sroa.10.0.copyload75, %bb.m ] ; 4 uses
   %.sroa.18.0 = phi i32 [ %i.ca, %bb.f ], [ %i.cf, %bb.g ], [ %i.cq, %bb.l ], [ %i.cu, %bb.m ]
   %.sroa.23.0 = phi i8 [ %.sroa.23.0.copyload, %bb.f ], [ %.sroa.23.0.copyload124, %bb.g ], [ %.sroa.23.0.copyload126, %bb.l ], [ %.sroa.23.0.copyload128, %bb.m ] ; 3 uses
@@ -876,7 +877,7 @@ bb.s:                                             ; preds = %bb.q
   %.sroa.23.0..sroa_idx129 = getelementptr inbounds nuw i8, ptr %i.da, i64 44
   store i8 1, ptr %.sroa.23.0..sroa_idx129, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx134 = getelementptr inbounds nuw i8, ptr %i.da, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx134, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, i64 3, i1 false), !tbaa.struct !9
+  store i24 %.sroa.24.sroa.0.0, ptr %.sroa.24.0..sroa_idx134, align 1
   br label %bb.t
 
 .thread152:                                       ; preds = %bb.p, %bb.e
@@ -886,7 +887,6 @@ bb.s:                                             ; preds = %bb.q
 
 bb.t:                                             ; preds = %.thread152, %bb.s
   %.0 = phi float [ %i.fc, %bb.s ], [ %i.fe, %.thread152 ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.24)
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #13
   ret float %.0
@@ -1035,7 +1035,6 @@ bb.a:
   %4 = alloca %struct.b3ChildShape, align 8       ; 16 uses
   %5 = alloca %struct.b3ShapeCastInput, align 8   ; 12 uses
   %6 = alloca [128 x %struct.b3Vec3], align 16    ; 5 uses
-  %.sroa.24 = alloca [3 x i8], align 1            ; 7 uses
   %7 = alloca %struct.b3CastOutput, align 8       ; 10 uses
   %8 = alloca %struct.b3CastOutput, align 8       ; 10 uses
   %9 = alloca %struct.b3CastOutput, align 8       ; 11 uses
@@ -1264,7 +1263,6 @@ bb.l:                                             ; preds = %bb.j
   store <2 x float> %i.dy, ptr %i.dl, align 8, !tbaa !23
   %.sroa.419.0..sroa_idx = getelementptr inbounds nuw i8, ptr %5, i64 24
   store float %i.ea, ptr %.sroa.419.0..sroa_idx, align 8, !tbaa !23
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.24)
   %i.eb = getelementptr inbounds nuw i8, ptr %4, i64 76
   %i.ec = load i32, ptr %i.eb, align 4, !tbaa !52
   switch i32 %i.ec, label %.thread208 [
@@ -1289,7 +1287,7 @@ bb.m:                                             ; preds = %._crit_edge
   %.sroa.23.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 44
   %.sroa.23.0.copyload = load i8, ptr %.sroa.23.0..sroa_idx, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload = load i24, ptr %.sroa.24.0..sroa_idx, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #13
   %i.ef = getelementptr inbounds nuw i8, ptr %4, i64 60
   %i.eg = load i32, ptr %i.ef, align 4, !tbaa !24
@@ -1311,7 +1309,7 @@ bb.n:                                             ; preds = %._crit_edge
   %.sroa.23.0..sroa_idx155 = getelementptr inbounds nuw i8, ptr %8, i64 44
   %.sroa.23.0.copyload156 = load i8, ptr %.sroa.23.0..sroa_idx155, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx163 = getelementptr inbounds nuw i8, ptr %8, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx163, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload239 = load i24, ptr %.sroa.24.0..sroa_idx163, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #13
   %i.ek = getelementptr inbounds nuw i8, ptr %4, i64 60
   %i.el = load i32, ptr %i.ek, align 4, !tbaa !24
@@ -1334,7 +1332,7 @@ bb.o:                                             ; preds = %._crit_edge
   %.sroa.23.0..sroa_idx157 = getelementptr inbounds nuw i8, ptr %9, i64 44
   %.sroa.23.0.copyload158 = load i8, ptr %.sroa.23.0..sroa_idx157, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx164 = getelementptr inbounds nuw i8, ptr %9, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx164, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload240 = load i24, ptr %.sroa.24.0..sroa_idx164, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #13
   %i.eo = call range(i32 -2147483648, 129) i32 @llvm.smin.i32(i32 %.sroa.18.0.copyload150, i32 3) ; 2 uses
   %i.ep = sext i32 %i.eo to i64, !nosanitize !9   ; 3 uses
@@ -1377,7 +1375,7 @@ bb.t:                                             ; preds = %._crit_edge
   %.sroa.23.0..sroa_idx159 = getelementptr inbounds nuw i8, ptr %10, i64 44
   %.sroa.23.0.copyload160 = load i8, ptr %.sroa.23.0..sroa_idx159, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx165 = getelementptr inbounds nuw i8, ptr %10, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx165, i64 3, i1 false), !tbaa.struct !9
+  %.sroa.24.sroa.0.0.copyload241 = load i24, ptr %.sroa.24.0..sroa_idx165, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #13
   %i.ez = getelementptr inbounds nuw i8, ptr %4, i64 60
   %i.fa = load i32, ptr %i.ez, align 4, !tbaa !24
@@ -1385,6 +1383,7 @@ bb.t:                                             ; preds = %._crit_edge
 
 bb.u:                                             ; preds = %bb.m, %bb.n, %bb.s, %bb.t
   %.sroa.17.sroa.0.0 = phi i64 [ %i.ee, %bb.m ], [ %i.ej, %bb.n ], [ %i.en, %bb.s ], [ %i.ey, %bb.t ]
+  %.sroa.24.sroa.0.0 = phi i24 [ %.sroa.24.sroa.0.0.copyload, %bb.m ], [ %.sroa.24.sroa.0.0.copyload239, %bb.n ], [ %.sroa.24.sroa.0.0.copyload240, %bb.s ], [ %.sroa.24.sroa.0.0.copyload241, %bb.t ]
   %.sroa.10.0 = phi float [ %.sroa.10.0.copyload, %bb.m ], [ %.sroa.10.0.copyload103, %bb.n ], [ %.sroa.10.0.copyload105, %bb.s ], [ %.sroa.10.0.copyload107, %bb.t ] ; 4 uses
   %.sroa.18.0 = phi i32 [ %i.eg, %bb.m ], [ %i.el, %bb.n ], [ %i.ew, %bb.s ], [ %i.fa, %bb.t ]
   %.sroa.23.0 = phi i8 [ %.sroa.23.0.copyload, %bb.m ], [ %.sroa.23.0.copyload156, %bb.n ], [ %.sroa.23.0.copyload158, %bb.s ], [ %.sroa.23.0.copyload160, %bb.t ] ; 3 uses
@@ -1506,12 +1505,11 @@ bb.z:                                             ; preds = %bb.x
   %.sroa.23.0..sroa_idx161 = getelementptr inbounds nuw i8, ptr %i.fg, i64 44
   store i8 1, ptr %.sroa.23.0..sroa_idx161, align 4, !tbaa !98
   %.sroa.24.0..sroa_idx166 = getelementptr inbounds nuw i8, ptr %i.fg, i64 45
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24.0..sroa_idx166, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.24, i64 3, i1 false), !tbaa.struct !9
+  store i24 %.sroa.24.sroa.0.0, ptr %.sroa.24.0..sroa_idx166, align 1
   br label %.thread208
 
 .thread208:                                       ; preds = %._crit_edge, %..thread208_crit_edge, %bb.z
   %.0 = phi float [ %i.hi, %bb.z ], [ %.pre, %..thread208_crit_edge ], [ %i.v, %._crit_edge ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.24)
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #13

@@ -204,18 +204,16 @@ bb.ok:                                            ; preds = %._crit_edge.i, %.th
   %i.amu = phi ptr [ %.sroa.12.0..sroa_idx.i.i, %.thread24.i.i ], [ %.phi.trans.insert.i.i301, %._crit_edge.i ] ; 5 uses
   %.sroa.0.050.i.i = phi ptr [ %i.alr, %.thread24.i.i ], [ undef, %._crit_edge.i ] ; 5 uses
   %.sroa.8.038.i.i = phi ptr [ %i.alq, %.thread24.i.i ], [ undef, %._crit_edge.i ] ; 5 uses
-  %i.amv = getelementptr inbounds nuw i8, ptr %1, i64 1796 ; 2 uses
-  %i.amw = getelementptr inbounds nuw i8, ptr %1, i64 1795 ; 2 uses
+  %i.amv = getelementptr inbounds nuw i8, ptr %1, i64 1796
+  %i.amw = getelementptr inbounds nuw i8, ptr %1, i64 1795
   %i.amx = getelementptr inbounds nuw i8, ptr %1, i64 1794
   %i.amy = getelementptr inbounds nuw i8, ptr %1, i64 1793
   %i.amz = getelementptr inbounds nuw i8, ptr %1, i64 1792 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(5) %i.amz, i8 0, i64 5, i1 false), !noalias !11012
+  store i40 4311744512, ptr %i.amz, align 16, !noalias !11012
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !11012
-  store i8 1, ptr %i.amv, align 4, !noalias !11012
   store ptr %i.amt, ptr %i.p, align 8, !noalias !11012
   %i.ana = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   store ptr %i.ams, ptr %i.ana, align 8, !noalias !11012
-  store i8 1, ptr %i.amw, align 1, !noalias !11012
   store ptr %i.amr, ptr %i.amp, align 8, !noalias !11012
   %i.anb = getelementptr inbounds nuw i8, ptr %1, i64 1392 ; 2 uses
   store ptr %i.amq, ptr %i.anb, align 16, !noalias !11012

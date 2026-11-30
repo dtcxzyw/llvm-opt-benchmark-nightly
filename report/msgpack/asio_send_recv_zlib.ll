@@ -204,16 +204,18 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #41
   %i.s = invoke noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #44
-          to label %bb.e unwind label %bb.db      ; 3 uses
+          to label %bb.e unwind label %bb.db      ; 4 uses
 
 bb.e:                                             ; preds = %bb.d
   store ptr %i.s, ptr %20, align 8, !tbaa !119
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 4 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 3 uses
   store ptr %i.t, ptr %i.u, align 8, !tbaa !545
-  %i.v = getelementptr inbounds nuw i8, ptr %20, i64 8
-  store i32 0, ptr %i.s, align 1
-  store ptr %i.t, ptr %i.v, align 8, !tbaa !120
+  store i8 0, ptr %i.s, align 1, !tbaa !77
+  %i.v = getelementptr inbounds nuw i8, ptr %i.s, i64 1
+  store i24 0, ptr %i.v, align 1
+  %31 = getelementptr inbounds nuw i8, ptr %20, i64 8
+  store ptr %i.t, ptr %31, align 8, !tbaa !120
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #41
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #41
   store <4 x i64> splat (i64 4294967295), ptr %22, align 8, !tbaa !121
@@ -616,7 +618,7 @@ _ZN5boost4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS2_.exit.i: ;
   %i.ae = getelementptr inbounds nuw i8, ptr %i.y, i64 163
   store i8 0, ptr %i.ae, align 1, !tbaa !323
   %i.af = getelementptr inbounds nuw i8, ptr %i.y, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.af, i8 1, i64 3, i1 false), !tbaa !421
+  store i24 65793, ptr %i.af, align 8, !tbaa !421
   br label %_ZN5boost4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
 
 bb.i:                                             ; preds = %.noexc
@@ -630,7 +632,7 @@ bb.i:                                             ; preds = %.noexc
   %i.ak = getelementptr inbounds nuw i8, ptr %.pre.i, i64 163
   store i8 0, ptr %i.ak, align 1, !tbaa !323
   %i.al = getelementptr inbounds nuw i8, ptr %.pre.i, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.al, i8 1, i64 3, i1 false), !tbaa !421
+  store i24 65793, ptr %i.al, align 8, !tbaa !421
   %i.am = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.ag) #41 ; 0 uses
   %.pre20.i = load ptr, ptr %i.x, align 8, !tbaa !317
   br label %_ZN5boost4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
@@ -1033,7 +1035,7 @@ _ZN5boost4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS2_.exit.i: ;
   %i.r = getelementptr inbounds nuw i8, ptr %i.l, i64 163
   store i8 0, ptr %i.r, align 1, !tbaa !323
   %i.s = getelementptr inbounds nuw i8, ptr %i.l, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.s, i8 1, i64 3, i1 false), !tbaa !421
+  store i24 65793, ptr %i.s, align 8, !tbaa !421
   br label %_ZN5boost4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
 
 bb.e:                                             ; preds = %bb.d
@@ -1047,7 +1049,7 @@ bb.e:                                             ; preds = %bb.d
   %i.x = getelementptr inbounds nuw i8, ptr %.pre.i, i64 163
   store i8 0, ptr %i.x, align 1, !tbaa !323
   %i.y = getelementptr inbounds nuw i8, ptr %.pre.i, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.y, i8 1, i64 3, i1 false), !tbaa !421
+  store i24 65793, ptr %i.y, align 8, !tbaa !421
   %i.z = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.t) #41 ; 0 uses
   %.pre20.i = load ptr, ptr %i.k, align 8, !tbaa !317
   br label %_ZN5boost4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i

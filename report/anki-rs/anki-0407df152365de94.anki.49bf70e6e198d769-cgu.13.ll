@@ -205,7 +205,7 @@ define internal fastcc noundef zeroext i1 @_ZN21pulldown_cmark_escape11escape_hr
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 3 uses
   %i.b = alloca [24 x i8], align 8                ; 6 uses
-  %i.c = alloca [3 x i8], align 1                 ; 7 uses
+  %i.c = alloca [3 x i8], align 4                 ; 6 uses
   %.not = icmp eq i64 %2, 0
   br i1 %.not, label %._crit_edge.thread, label %.lr.ph
 
@@ -214,7 +214,6 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 2
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 1
   br label %bb.d
 
 ._crit_edge:                                      ; preds = %bb.h
@@ -309,8 +308,7 @@ bb.n:                                             ; preds = %bb.k, %bb.j
 
 bb.o:                                             ; preds = %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
-  store i16 0, ptr %3, align 1
-  store i8 37, ptr %i.c, align 1
+  store i24 37, ptr %i.c, align 4
   %i.ag = load ptr, ptr @_ZN21pulldown_cmark_escape9HEX_CHARS17h855614f0c1d146f9E, align 8, !nonnull !23, !align !32, !noundef !23 ; 2 uses
   %i.ah = zext i8 %i.o to i64                     ; 2 uses
   %i.ai = lshr i64 %i.ah, 4
@@ -320,7 +318,7 @@ bb.o:                                             ; preds = %bb.l
   %i.al = and i64 %i.ah, 15
   %i.am = getelementptr inbounds nuw i8, ptr %i.ag, i64 %i.al
   %i.an = load i8, ptr %i.am, align 1, !noundef !23
-  store i8 %i.an, ptr %i.e, align 1
+  store i8 %i.an, ptr %i.e, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @_ZN4core3str8converts9from_utf817h9c5b52cb88650bd2E(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.b, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.c, i64 noundef 3)
   call void @llvm.experimental.noalias.scope.decl(metadata !1400)
@@ -723,7 +721,7 @@ bb.g:                                             ; preds = %.lr.ph.i5
   store i32 0, ptr %i.as, align 8, !alias.scope !2181
   %i.at = xor i32 %.sroa.09.0.i.i, 1
   %spec.select.i = add i32 %i.at, %.sroa.0.02.i6
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(5) %i.ap, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.ap, align 2
   store i64 %i.aa, ptr %i.z, align 8
   %i.au = icmp eq ptr %i.y, %i.w
   br i1 %i.au, label %_ZN4anki13import_export6gather12ExchangeData11reset_cards17h006a81da8e779c75E.exit, label %.lr.ph.i5

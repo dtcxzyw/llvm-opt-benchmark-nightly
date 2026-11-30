@@ -205,7 +205,6 @@ _RNvMNtCsj6eKBz9Db1c_4core5sliceSh16chunks_exact_mutCsksn9slvsHfS_10image_webp.e
   %i.ct = sub nuw nsw i64 %1, %i.cs               ; 5 uses
   %.not = icmp ult i64 %i.bh, %2
   %i.cu = sub nuw i64 %2, %i.bi                   ; 2 uses
-  %7 = trunc nuw i16 %i.cr to i8                  ; 4 uses
   br i1 %.not, label %_RNvMNtCsj6eKBz9Db1c_4core5sliceSh16chunks_exact_mutCsksn9slvsHfS_10image_webp.exit.split.i, label %_RNvMNtCsj6eKBz9Db1c_4core5sliceSh16chunks_exact_mutCsksn9slvsHfS_10image_webp.exit.split.us.i, !prof !6
 
 _RNvMNtCsj6eKBz9Db1c_4core5sliceSh16chunks_exact_mutCsksn9slvsHfS_10image_webp.exit.split.us.i: ; preds = %_RNvMNtCsj6eKBz9Db1c_4core5sliceSh16chunks_exact_mutCsksn9slvsHfS_10image_webp.exit.i
@@ -235,28 +234,31 @@ bb.l:                                             ; preds = %_RNvMNtCsj6eKBz9Db1
 
 bb.m:                                             ; preds = %bb.l
   %i.cz = getelementptr inbounds nuw i8, ptr %i.be, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.cz, i8 %7, i64 4, i1 false), !alias.scope !88
+  %narrow823 = mul nuw i16 %i.cr, 257
+  %7 = zext i16 %narrow823 to i32
+  %8 = mul nuw i32 %7, 65537                      ; 4 uses
+  store i32 %8, ptr %i.cz, align 1, !alias.scope !88
   %.sroa.11.1.us61.i = sub nuw nsw i64 %i.cy, %2  ; 2 uses
   %.not23.us58.1.i = icmp samesign ugt i64 %2, %.sroa.11.1.us61.i
   br i1 %.not23.us58.1.i, label %_RNvNtCsksn9slvsHfS_10image_webp3vp815predict_bdcpred.exit, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.da = getelementptr inbounds nuw i8, ptr %.sroa.430.1.us62.i, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.da, i8 %7, i64 4, i1 false), !alias.scope !88
+  store i32 %8, ptr %i.da, align 1, !alias.scope !88
   %.sroa.11.1.us61.1.i = sub nuw nsw i64 %.sroa.11.1.us61.i, %2 ; 2 uses
   %.not23.us58.2.i = icmp samesign ugt i64 %2, %.sroa.11.1.us61.1.i
   br i1 %.not23.us58.2.i, label %_RNvNtCsksn9slvsHfS_10image_webp3vp815predict_bdcpred.exit, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.db = getelementptr inbounds nuw i8, ptr %.sroa.430.1.us62.1.i, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.db, i8 %7, i64 4, i1 false), !alias.scope !88
+  store i32 %8, ptr %i.db, align 1, !alias.scope !88
   %.sroa.11.1.us61.2.i = sub nuw nsw i64 %.sroa.11.1.us61.1.i, %2
   %.not23.us58.3.i = icmp samesign ugt i64 %2, %.sroa.11.1.us61.2.i
   br i1 %.not23.us58.3.i, label %_RNvNtCsksn9slvsHfS_10image_webp3vp815predict_bdcpred.exit, label %.loopexit.us.3.i
 
 .loopexit.us.3.i:                                 ; preds = %bb.o
   %i.dc = getelementptr inbounds nuw i8, ptr %.sroa.430.1.us62.2.i, i64 %i.bi
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.dc, i8 %7, i64 4, i1 false), !alias.scope !88
+  store i32 %8, ptr %i.dc, align 1, !alias.scope !88
   br label %_RNvNtCsksn9slvsHfS_10image_webp3vp815predict_bdcpred.exit
 
 _RNvMNtCsj6eKBz9Db1c_4core5sliceSh16chunks_exact_mutCsksn9slvsHfS_10image_webp.exit.split.split.i: ; preds = %_RNvMNtCsj6eKBz9Db1c_4core5sliceSh16chunks_exact_mutCsksn9slvsHfS_10image_webp.exit.split.i
@@ -447,19 +449,16 @@ bb.aa:                                            ; preds = %bb.z
   %i.fz = add nuw nsw i16 %i.fy, %i.fv
   %i.ga = add nuw nsw i16 %i.fz, %i.fx
   %i.gb = lshr i16 %i.ga, 2
-  %8 = trunc nuw i16 %i.gb to i8
   %i.gc = shl nuw nsw i16 %i.fu, 1
   %i.gd = and i16 %.sroa.544.0.extract.trunc.i, 255 ; 3 uses
   %i.ge = add nuw nsw i16 %i.gd, 2
   %i.gf = add nuw nsw i16 %i.ge, %i.fw
   %i.gg = add nuw nsw i16 %i.gf, %i.gc
   %i.gh = lshr i16 %i.gg, 2
-  %9 = trunc nuw i16 %i.gh to i8
   %i.gi = shl nuw nsw i16 %i.gd, 1
   %i.gj = add nuw nsw i16 %i.fy, %.sroa.645.0.extract.trunc.i
   %i.gk = add nuw nsw i16 %i.gj, %i.gi
   %i.gl = lshr i16 %i.gk, 2
-  %10 = trunc nuw i16 %i.gl to i8
   %i.gm = add i64 %i.bi, %i.au                    ; 6 uses
   %i.gn = add i64 %i.gm, 3                        ; 2 uses
   %i.go = icmp ult i64 %i.gn, %1
@@ -486,7 +485,10 @@ bb.ac:                                            ; preds = %bb.aa
 
 bb.ad:                                            ; preds = %bb.ac
   %i.gr = getelementptr inbounds nuw i8, ptr %0, i64 %i.gm
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.gr, i8 %8, i64 4, i1 false), !alias.scope !95
+  %narrow = mul nuw i16 %i.gb, 257
+  %9 = zext i16 %narrow to i32
+  %10 = mul nuw i32 %9, 65537
+  store i32 %10, ptr %i.gr, align 1, !alias.scope !95
   %i.gs = add i64 %i.gm, %2                       ; 6 uses
   %i.gt = add i64 %i.gs, 3                        ; 2 uses
   %i.gu = icmp ult i64 %i.gt, %1
@@ -498,7 +500,10 @@ bb.ae:                                            ; preds = %bb.ad
 
 bb.af:                                            ; preds = %bb.ae
   %i.gw = getelementptr inbounds nuw i8, ptr %0, i64 %i.gs
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.gw, i8 %9, i64 4, i1 false), !alias.scope !95
+  %narrow820 = mul nuw i16 %i.gh, 257
+  %11 = zext i16 %narrow820 to i32
+  %12 = mul nuw i32 %11, 65537
+  store i32 %12, ptr %i.gw, align 1, !alias.scope !95
   %i.gx = add i64 %i.gs, %2                       ; 6 uses
   %i.gy = add i64 %i.gx, 3                        ; 2 uses
   %i.gz = icmp ult i64 %i.gy, %1
@@ -510,7 +515,10 @@ bb.ag:                                            ; preds = %bb.af
 
 bb.ah:                                            ; preds = %bb.ag
   %i.hb = getelementptr inbounds nuw i8, ptr %0, i64 %i.gx
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.hb, i8 %10, i64 4, i1 false), !alias.scope !95
+  %narrow821 = mul nuw i16 %i.gl, 257
+  %13 = zext i16 %narrow821 to i32
+  %14 = mul nuw i32 %13, 65537
+  store i32 %14, ptr %i.hb, align 1, !alias.scope !95
   %i.hc = add i64 %i.gx, %2                       ; 5 uses
   %i.hd = add i64 %i.hc, 3                        ; 2 uses
   %i.he = icmp ult i64 %i.hd, %1
@@ -526,9 +534,11 @@ _RNvNtCsksn9slvsHfS_10image_webp3vp815predict_bhepred.exit: ; preds = %bb.ai
   %i.hi = add nuw nsw i16 %i.hg, %i.hh
   %i.hj = add nuw nsw i16 %i.hi, %i.gd
   %i.hk = lshr i16 %i.hj, 2
-  %11 = trunc nuw i16 %i.hk to i8
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 %i.hc
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %12, i8 %11, i64 4, i1 false), !alias.scope !95
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 %i.hc
+  %narrow822 = mul nuw i16 %i.hk, 257
+  %16 = zext i16 %narrow822 to i32
+  %17 = mul nuw i32 %16, 65537
+  store i32 %17, ptr %15, align 1, !alias.scope !95
   br label %_RNvNtCsksn9slvsHfS_10image_webp3vp815predict_bdcpred.exit
 
 bb.aj:                                            ; preds = %bb.e

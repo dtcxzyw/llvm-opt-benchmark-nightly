@@ -202,8 +202,8 @@ bb.a:
   %1 = alloca %struct.b3Sphere, align 8           ; 5 uses
   %2 = alloca %struct.b3Sphere, align 8           ; 5 uses
   %3 = alloca %struct.b3RecArgs_Step, align 4     ; 6 uses
-  %4 = alloca %struct.b3RecArgs_WorldEnableSleeping, align 4 ; 6 uses
-  %5 = alloca %struct.b3RecArgs_WorldEnableContinuous, align 4 ; 6 uses
+  %4 = alloca %struct.b3RecArgs_WorldEnableSleeping, align 8 ; 6 uses
+  %5 = alloca %struct.b3RecArgs_WorldEnableContinuous, align 8 ; 6 uses
   %6 = alloca %struct.b3RecArgs_WorldSetRestitutionThreshold, align 4 ; 5 uses
   %7 = alloca %struct.b3RecArgs_WorldSetHitEventThreshold, align 4 ; 5 uses
   %8 = alloca %struct.b3RecArgs_WorldSetGravity, align 4 ; 6 uses
@@ -211,8 +211,8 @@ bb.a:
   %10 = alloca %struct.b3RecArgs_WorldSetContactTuning, align 4 ; 7 uses
   %11 = alloca %struct.b3RecArgs_WorldSetContactRecycleDistance, align 4 ; 5 uses
   %12 = alloca %struct.b3RecArgs_WorldSetMaximumLinearSpeed, align 4 ; 5 uses
-  %13 = alloca %struct.b3RecArgs_WorldEnableWarmStarting, align 4 ; 6 uses
-  %14 = alloca %struct.b3RecArgs_WorldEnableSpeculative, align 4 ; 6 uses
+  %13 = alloca %struct.b3RecArgs_WorldEnableWarmStarting, align 8 ; 6 uses
+  %14 = alloca %struct.b3RecArgs_WorldEnableSpeculative, align 8 ; 6 uses
   %15 = alloca %struct.b3RecArgs_CreateBody, align 8 ; 6 uses
   %16 = alloca %struct.b3RecArgs_DestroyBody, align 8 ; 4 uses
   %17 = alloca %struct.b3RecArgs_BodySetTransform, align 8 ; 8 uses
@@ -615,11 +615,10 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 
 bb.r:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #13
-  %169 = getelementptr inbounds nuw i8, ptr %4, i64 4
-  store i16 0, ptr %169, align 4
+  store i48 0, ptr %4, align 8
   %i.ah = tail call i32 @b3RecR_U32(ptr noundef nonnull %0) ; 2 uses
   %.sroa.0.0.insert.insert.i.i1391 = tail call noundef i32 @llvm.fshl.i32(i32 %i.ah, i32 %i.ah, i32 16)
-  store i32 %.sroa.0.0.insert.insert.i.i1391, ptr %4, align 4, !tbaa !95
+  store i32 %.sroa.0.0.insert.insert.i.i1391, ptr %4, align 8, !tbaa !95
   %i.ai = tail call zeroext i8 @b3RecR_U8(ptr noundef nonnull %0)
   %i.aj = icmp ne i8 %i.ai, 0
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 4
@@ -648,11 +647,10 @@ bb.v:                                             ; preds = %bb.u, %bb.t
 
 bb.w:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
-  %170 = getelementptr inbounds nuw i8, ptr %5, i64 4
-  store i16 0, ptr %170, align 4
+  store i48 0, ptr %5, align 8
   %i.aq = tail call i32 @b3RecR_U32(ptr noundef nonnull %0) ; 2 uses
   %.sroa.0.0.insert.insert.i.i1392 = tail call noundef i32 @llvm.fshl.i32(i32 %i.aq, i32 %i.aq, i32 16)
-  store i32 %.sroa.0.0.insert.insert.i.i1392, ptr %5, align 4, !tbaa !95
+  store i32 %.sroa.0.0.insert.insert.i.i1392, ptr %5, align 8, !tbaa !95
   %i.ar = tail call zeroext i8 @b3RecR_U8(ptr noundef nonnull %0)
   %i.as = icmp ne i8 %i.ar, 0
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 4
@@ -894,11 +892,10 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh
 
 bb.bk:                                            ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #13
-  %171 = getelementptr inbounds nuw i8, ptr %13, i64 4
-  store i16 0, ptr %171, align 4
+  store i48 0, ptr %13, align 8
   %i.cz = tail call i32 @b3RecR_U32(ptr noundef nonnull %0) ; 2 uses
   %.sroa.0.0.insert.insert.i.i1400 = tail call noundef i32 @llvm.fshl.i32(i32 %i.cz, i32 %i.cz, i32 16)
-  store i32 %.sroa.0.0.insert.insert.i.i1400, ptr %13, align 4, !tbaa !95
+  store i32 %.sroa.0.0.insert.insert.i.i1400, ptr %13, align 8, !tbaa !95
   %i.da = tail call zeroext i8 @b3RecR_U8(ptr noundef nonnull %0)
   %i.db = icmp ne i8 %i.da, 0
   %i.dc = getelementptr inbounds nuw i8, ptr %13, i64 4
@@ -946,11 +943,10 @@ bb.bs:                                            ; preds = %bb.br
 
 bb.bt:                                            ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #13
-  %172 = getelementptr inbounds nuw i8, ptr %14, i64 4
-  store i16 0, ptr %172, align 4
+  store i48 0, ptr %14, align 8
   %i.dn = tail call i32 @b3RecR_U32(ptr noundef nonnull %0) ; 2 uses
   %.sroa.0.0.insert.insert.i.i1402 = tail call noundef i32 @llvm.fshl.i32(i32 %i.dn, i32 %i.dn, i32 16)
-  store i32 %.sroa.0.0.insert.insert.i.i1402, ptr %14, align 4, !tbaa !95
+  store i32 %.sroa.0.0.insert.insert.i.i1402, ptr %14, align 8, !tbaa !95
   %i.do = tail call zeroext i8 @b3RecR_U8(ptr noundef nonnull %0)
   %i.dp = icmp ne i8 %i.do, 0
   %i.dq = getelementptr inbounds nuw i8, ptr %14, i64 4

@@ -205,11 +205,11 @@ define linkonce_odr dso_local noundef zeroext i1 @_ZN3igl9serializeIN5Eigen6Matr
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   store i8 4, ptr %i.b, align 1, !tbaa !88
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.c, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.c, align 1
   store i8 1, ptr %i.d, align 1, !tbaa !88
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 9
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.e, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.e, align 1
   %i.g = load <16 x i8>, ptr %0, align 16, !tbaa !88
   store <16 x i8> %i.g, ptr %i.f, align 1, !tbaa !88
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
@@ -612,11 +612,11 @@ define linkonce_odr dso_local noundef zeroext i1 @_ZN3igl9serializeIN5Eigen6Matr
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   store i8 3, ptr %i.b, align 1, !tbaa !88
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.c, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.c, align 1
   store i8 1, ptr %i.d, align 1, !tbaa !88
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 9
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.e, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.e, align 1
   %i.g = load <8 x i8>, ptr %0, align 4, !tbaa !88
   store <8 x i8> %i.g, ptr %i.f, align 1, !tbaa !88
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1019,11 +1019,11 @@ define linkonce_odr dso_local noundef zeroext i1 @_ZN3igl9serializeIN5Eigen6Matr
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   store i8 4, ptr %i.b, align 1, !tbaa !88
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.c, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.c, align 1
   store i8 1, ptr %i.d, align 1, !tbaa !88
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 9
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.e, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.e, align 1
   %i.g = load <16 x i8>, ptr %0, align 4, !tbaa !88
   store <16 x i8> %i.g, ptr %i.f, align 1, !tbaa !88
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
@@ -1426,14 +1426,16 @@ bb.a:
   %4 = alloca %"class.__gnu_cxx::__normal_iterator.246", align 8 ; 5 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
-  %i.b = tail call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #36 ; 4 uses
+  %i.b = tail call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #36 ; 5 uses
   store ptr %i.b, ptr %3, align 8, !tbaa !192
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   store ptr %i.c, ptr %i.d, align 8, !tbaa !193
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
-  store i64 0, ptr %i.b, align 1
-  store ptr %i.c, ptr %i.e, align 8, !tbaa !194
+  store i8 0, ptr %i.b, align 1, !tbaa !88
+  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 1
+  store i56 0, ptr %i.e, align 1
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
+  store ptr %i.c, ptr %6, align 8, !tbaa !194
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   store ptr %i.b, ptr %4, align 8
   invoke void @_ZN3igl13serialization9serializeINS_6opengl10ViewerCoreEEENSt9enable_ifIXntsr15is_serializableIT_EE5valueEvE4typeERKS5_RSt6vectorIcSaIcEERN9__gnu_cxx17__normal_iteratorIPcSC_EE(ptr noundef nonnull align 16 dereferenceable(544) %0, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(8) %4)
@@ -1459,7 +1461,7 @@ bb.b:                                             ; preds = %.noexc.i
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.h
   store i8 0, ptr %i.k, align 1, !tbaa !88
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #30
-  %i.l = load ptr, ptr %i.e, align 8, !tbaa !194
+  %i.l = load ptr, ptr %6, align 8, !tbaa !194
   %i.m = load ptr, ptr %3, align 8, !tbaa !192
   %i.n = ptrtoint ptr %i.l to i64
   %i.o = ptrtoint ptr %i.m to i64
@@ -1800,7 +1802,7 @@ vec.epilog.middle.block108:                       ; preds = %vec.epilog.vector.b
   store i64 %i.p, ptr %.sroa.044.1, align 1
   %i.ed = getelementptr inbounds nuw i8, ptr %.sroa.044.1, i64 8 ; 2 uses
   %i.ee = load ptr, ptr %3, align 8, !tbaa !211   ; 4 uses
-  %i.ef = load ptr, ptr %i.e, align 8, !tbaa !211
+  %i.ef = load ptr, ptr %6, align 8, !tbaa !211
   %i.eg = ptrtoint ptr %i.ef to i64
   %i.eh = ptrtoint ptr %i.ee to i64
   %i.ei = sub i64 %i.eg, %i.eh                    ; 3 uses
@@ -2045,14 +2047,16 @@ bb.a:
   %4 = alloca %"class.__gnu_cxx::__normal_iterator.246", align 8 ; 5 uses
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #30
-  %i.b = tail call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #36 ; 4 uses
+  %i.b = tail call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #36 ; 5 uses
   store ptr %i.b, ptr %3, align 8, !tbaa !192
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   store ptr %i.c, ptr %i.d, align 8, !tbaa !193
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
-  store i64 0, ptr %i.b, align 1
-  store ptr %i.c, ptr %i.e, align 8, !tbaa !194
+  store i8 0, ptr %i.b, align 1, !tbaa !88
+  %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 1
+  store i56 0, ptr %i.e, align 1
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
+  store ptr %i.c, ptr %6, align 8, !tbaa !194
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   store ptr %i.b, ptr %4, align 8
   invoke void @_ZN3igl13serialization9serializeINS_6opengl10ViewerDataEEENSt9enable_ifIXntsr15is_serializableIT_EE5valueEvE4typeERKS5_RSt6vectorIcSaIcEERN9__gnu_cxx17__normal_iteratorIPcSC_EE(ptr noundef nonnull align 8 dereferenceable(1488) %0, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(8) %4)
@@ -2078,7 +2082,7 @@ bb.b:                                             ; preds = %.noexc.i
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 %i.h
   store i8 0, ptr %i.k, align 1, !tbaa !88
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #30
-  %i.l = load ptr, ptr %i.e, align 8, !tbaa !194
+  %i.l = load ptr, ptr %6, align 8, !tbaa !194
   %i.m = load ptr, ptr %3, align 8, !tbaa !192
   %i.n = ptrtoint ptr %i.l to i64
   %i.o = ptrtoint ptr %i.m to i64
@@ -2419,7 +2423,7 @@ vec.epilog.middle.block108:                       ; preds = %vec.epilog.vector.b
   store i64 %i.p, ptr %.sroa.044.1, align 1
   %i.ed = getelementptr inbounds nuw i8, ptr %.sroa.044.1, i64 8 ; 2 uses
   %i.ee = load ptr, ptr %3, align 8, !tbaa !211   ; 4 uses
-  %i.ef = load ptr, ptr %i.e, align 8, !tbaa !211
+  %i.ef = load ptr, ptr %6, align 8, !tbaa !211
   %i.eg = ptrtoint ptr %i.ef to i64
   %i.eh = ptrtoint ptr %i.ee to i64
   %i.ei = sub i64 %i.eg, %i.eh                    ; 3 uses

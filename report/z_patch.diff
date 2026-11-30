@@ -1,0 +1,213 @@
+diff --git a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+index c21bcae79b7f9a..1239ab1b97d938 100644
+--- a/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
++++ b/llvm/lib/Transforms/AggressiveInstCombine/AggressiveInstCombine.cpp
+@@ -25,6 +25,7 @@
+ #include "llvm/Analysis/TargetTransformInfo.h"
+ #include "llvm/Analysis/ValueTracking.h"
+ #include "llvm/IR/DataLayout.h"
++#include "llvm/IR/DebugInfo.h"
+ #include "llvm/IR/Dominators.h"
+ #include "llvm/IR/Function.h"
+ #include "llvm/IR/IRBuilder.h"
+@@ -39,6 +40,7 @@
+ #include "llvm/Transforms/Utils/BasicBlockUtils.h"
+ #include "llvm/Transforms/Utils/BuildLibCalls.h"
+ #include "llvm/Transforms/Utils/Local.h"
++#include "llvm/Transforms/Utils/VNCoercion.h"
+ 
+ using namespace llvm;
+ using namespace PatternMatch;
+@@ -2585,38 +2587,63 @@ static bool foldMulHigh(Instruction &I) {
+   return false;
+ }
+ 
+-/// Guard a memset whose nonconstant length is known to be in [0, 1].
+-/// Inserts a conditional branch around the memset and specialises the
+-/// executed path to a one-byte store.
+-static bool foldMemSetZeroOrOneLength(Instruction &I, const DataLayout &DL,
+-                                      TargetLibraryInfo &TLI,
+-                                      AssumptionCache &AC, DominatorTree &DT,
+-                                      bool &MadeCFGChange) {
++/// Fold small constant-length memsets to integer stores in the same block.
++/// For a nonconstant length known to be zero or a fixed size of one or two
++/// bytes, execute a store of that size only when the length is nonzero.
++static bool foldMemSet(Instruction &I, const DataLayout &DL,
++                       TargetLibraryInfo &TLI, AssumptionCache &AC,
++                       DominatorTree &DT, bool &MadeCFGChange) {
+   auto *MI = dyn_cast<MemSetInst>(&I);
+-  if (!MI || isa<ConstantInt>(MI->getLength()))
++  if (!MI)
+     return false;
+ 
++  if (const auto *Length = dyn_cast<ConstantInt>(MI->getLength())) {
++    // Use InstCombine's eight-byte limit. Include non-power-of-two widths
++    // to expose the exact write range to subsequent store optimizations.
++    uint64_t Size = Length->getLimitedValue();
++    if (MI->isVolatile() || Size == 0 || Size > 8)
++      return false;
++
++    IRBuilder<> B(MI);
++    Type *Ty = B.getIntNTy(Size * 8);
++    Value *Fill =
++        VNCoercion::getMemInstValueForLoad(MI, /*Offset=*/0, Ty, MI, DL);
++    StoreInst *Store = B.CreateAlignedStore(Fill, MI->getRawDest(),
++                                            MI->getDestAlign().valueOrOne());
++    Store->setAAMetadata(MI->getAAMetadata());
++    Store->copyMetadata(
++        *MI, {LLVMContext::MD_DIAssignID, LLVMContext::MD_access_group});
++    for (DbgVariableRecord *Assign : at::getDVRAssignmentMarkers(Store))
++      if (llvm::is_contained(Assign->location_ops(), MI->getValue()))
++        Assign->replaceVariableLocationOp(MI->getValue(), Fill);
++    MI->eraseFromParent();
++    return true;
++  }
++
+   SimplifyQuery SQ(DL, &TLI, &DT, &AC, MI);
+-  KnownBits KnownLen = computeKnownBits(MI->getLength(), SQ);
+-  if (!KnownLen.getMaxValue().isOne())
++  APInt MaxLen = computeKnownBits(MI->getLength(), SQ).getMaxValue();
++  // A power-of-two maximum leaves only one bit that can be set.
++  if (!MaxLen.isPowerOf2() || MaxLen.ugt(2) ||
++      (MI->isVolatile() && !MaxLen.isOne()))
+     return false;
++  unsigned StoreSize = MaxLen.getZExtValue();
+ 
+   uint64_t TotalCount;
+   SmallVector<InstrProfValueData> MemsetVPMetadata = getValueProfDataFromInst(
+       I, InstrProfValueKind::IPVK_MemOPSize, 2, TotalCount);
+   std::optional<uint64_t> ZeroCount = std::nullopt;
+-  std::optional<uint64_t> OneCount = std::nullopt;
++  std::optional<uint64_t> NonZeroCount = std::nullopt;
+   for (const auto [MemOpSize, SizeFrequency] : MemsetVPMetadata) {
+     if (MemOpSize == 0)
+       ZeroCount = SizeFrequency;
+-    else if (MemOpSize == 1)
+-      OneCount = SizeFrequency;
++    else if (MemOpSize == StoreSize)
++      NonZeroCount = SizeFrequency;
+   }
+   // If we only have one value in the profile, we assume that the other is zero.
+   if (MemsetVPMetadata.size() == 1) {
+     if (ZeroCount.has_value())
+-      OneCount = 0;
+-    else if (OneCount.has_value())
++      NonZeroCount = 0;
++    else if (NonZeroCount.has_value())
+       ZeroCount = 0;
+   }
+ 
+@@ -2629,15 +2656,26 @@ static bool foldMemSetZeroOrOneLength(Instruction &I, const DataLayout &DL,
+       /*BranchWeights=*/nullptr, &DTU);
+ 
+   Instruction &IsNonZeroBranch = *HeadBlock->getTerminator();
+-  if (!ProfcheckDisableMetadataFixes && OneCount.has_value() &&
+-      ZeroCount.has_value() && (*OneCount + *ZeroCount > 0))
+-    setFittedBranchWeights(IsNonZeroBranch, {*OneCount, *ZeroCount}, false);
++  if (!ProfcheckDisableMetadataFixes && NonZeroCount.has_value() &&
++      ZeroCount.has_value() && (*NonZeroCount + *ZeroCount > 0))
++    setFittedBranchWeights(IsNonZeroBranch, {*NonZeroCount, *ZeroCount}, false);
+   else
+     setExplicitlyUnknownBranchWeightsIfProfiled(IsNonZeroBranch, DEBUG_TYPE);
+ 
+   IRBuilder<> StoreBuilder(ThenTerm);
+-  StoreInst *Store = StoreBuilder.CreateAlignedStore(
+-      MI->getValue(), MI->getDest(), MI->getDestAlign(), MI->isVolatile());
++  StoreInst *Store;
++  if (StoreSize == 1) {
++    Store = StoreBuilder.CreateAlignedStore(
++        MI->getValue(), MI->getDest(), MI->getDestAlign(), MI->isVolatile());
++  } else {
++    Type *Ty = StoreBuilder.getIntNTy(StoreSize * 8);
++    Value *Fill =
++        VNCoercion::getMemInstValueForLoad(MI, /*Offset=*/0, Ty, ThenTerm, DL);
++    Store = StoreBuilder.CreateAlignedStore(Fill, MI->getRawDest(),
++                                            MI->getDestAlign().valueOrOne());
++    Store->setAAMetadata(MI->getAAMetadata());
++    Store->copyMetadata(*MI, LLVMContext::MD_access_group);
++  }
+   Store->copyMetadata(*MI, LLVMContext::MD_DIAssignID);
+   MI->eraseFromParent();
+   ++NumMemSetsGuarded;
+@@ -2705,7 +2743,7 @@ static bool foldUnusualPatterns(Function &F, DominatorTree &DT,
+           MadeChange = true;
+           break;
+         }
+-        if (foldMemSetZeroOrOneLength(I, DL, TLI, AC, DT, MadeCFGChange))
++        if (foldMemSet(I, DL, TLI, AC, DT, MadeCFGChange))
+           MadeChange = true;
+         break;
+       default:;
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/memset-constant.ll b/llvm/test/Transforms/AggressiveInstCombine/memset-constant.ll
+index 2cd4176f2a8e8c..f7b051c165e65b 100644
+--- a/llvm/test/Transforms/AggressiveInstCombine/memset-constant.ll
++++ b/llvm/test/Transforms/AggressiveInstCombine/memset-constant.ll
+@@ -9,7 +9,7 @@ declare void @llvm.memset.inline.p0.i64(ptr, i8, i64 immarg, i1 immarg)
+ define void @one_byte_inline(ptr %p, i8 %value) {
+ ; CHECK-LABEL: define void @one_byte_inline(
+ ; CHECK-SAME: ptr [[P:%.*]], i8 [[VALUE:%.*]]) {
+-; CHECK-NEXT:    call void @llvm.memset.inline.p0.i64(ptr align 2 [[P]], i8 [[VALUE]], i64 1, i1 false)
++; CHECK-NEXT:    store i8 [[VALUE]], ptr [[P]], align 2
+ ; CHECK-NEXT:    ret void
+ ;
+   call void @llvm.memset.inline.p0.i64(ptr align 2 %p, i8 %value, i64 1, i1 false)
+@@ -22,7 +22,7 @@ define void @two_bytes_between_stores(ptr align 4 %p, i8 %first, i8 %last) {
+ ; CHECK-NEXT:    [[MIDDLE:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
+ ; CHECK-NEXT:    [[END:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 3
+ ; CHECK-NEXT:    store i8 [[FIRST]], ptr [[P]], align 4
+-; CHECK-NEXT:    call void @llvm.memset.p0.i64(ptr [[MIDDLE]], i8 -91, i64 2, i1 false)
++; CHECK-NEXT:    store i16 -23131, ptr [[MIDDLE]], align 1
+ ; CHECK-NEXT:    store i8 [[LAST]], ptr [[END]], align 1
+ ; CHECK-NEXT:    ret void
+ ;
+@@ -40,7 +40,12 @@ define void @three_bytes_between_stores(ptr align 8 %p, i8 %first, i8 %value, i3
+ ; CHECK-NEXT:    [[MIDDLE:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 1
+ ; CHECK-NEXT:    [[END:%.*]] = getelementptr inbounds i8, ptr [[P]], i64 4
+ ; CHECK-NEXT:    store i8 [[FIRST]], ptr [[P]], align 8
+-; CHECK-NEXT:    call void @llvm.memset.p0.i64(ptr align 1 [[MIDDLE]], i8 [[VALUE]], i64 3, i1 false)
++; CHECK-NEXT:    [[TMP1:%.*]] = zext i8 [[VALUE]] to i24
++; CHECK-NEXT:    [[TMP2:%.*]] = shl i24 [[TMP1]], 8
++; CHECK-NEXT:    [[TMP3:%.*]] = or i24 [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = shl i24 [[TMP3]], 8
++; CHECK-NEXT:    [[TMP5:%.*]] = or i24 [[TMP1]], [[TMP4]]
++; CHECK-NEXT:    store i24 [[TMP5]], ptr [[MIDDLE]], align 1
+ ; CHECK-NEXT:    store i32 [[LAST]], ptr [[END]], align 4
+ ; CHECK-NEXT:    ret void
+ ;
+@@ -55,7 +60,7 @@ define void @three_bytes_between_stores(ptr align 8 %p, i8 %first, i8 %value, i3
+ define void @eight_bytes_addrspace(ptr addrspace(1) %p) {
+ ; CHECK-LABEL: define void @eight_bytes_addrspace(
+ ; CHECK-SAME: ptr addrspace(1) [[P:%.*]]) {
+-; CHECK-NEXT:    call void @llvm.memset.p1.i64(ptr addrspace(1) align 4 [[P]], i8 90, i64 8, i1 false), !alias.scope [[META0:![0-9]+]], !noalias [[META3:![0-9]+]], !llvm.access.group [[ACC_GRP6:![0-9]+]]
++; CHECK-NEXT:    store i64 6510615555426900570, ptr addrspace(1) [[P]], align 4, !alias.scope [[META0:![0-9]+]], !noalias [[META3:![0-9]+]], !llvm.access.group [[ACC_GRP6:![0-9]+]]
+ ; CHECK-NEXT:    ret void
+ ;
+   call void @llvm.memset.p1.i64(ptr addrspace(1) align 4 %p, i8 90, i64 8, i1 false), !alias.scope !0, !noalias !3, !llvm.access.group !6
+diff --git a/llvm/test/Transforms/AggressiveInstCombine/memset.ll b/llvm/test/Transforms/AggressiveInstCombine/memset.ll
+index 653073e2701d70..1adf9e91a3f77c 100644
+--- a/llvm/test/Transforms/AggressiveInstCombine/memset.ll
++++ b/llvm/test/Transforms/AggressiveInstCombine/memset.ll
+@@ -191,7 +191,15 @@ define void @length_0_or_2(ptr %dst, i8 %value, i64 %n) !prof !0 {
+ ; CHECK-SAME: ptr [[DST:%.*]], i8 [[VALUE:%.*]], i64 [[N:%.*]]) !prof [[PROF0]] {
+ ; CHECK-NEXT:  [[ENTRY:.*:]]
+ ; CHECK-NEXT:    [[LEN:%.*]] = and i64 [[N]], 2
+-; CHECK-NEXT:    call void @llvm.memset.p0.i64(ptr [[DST]], i8 [[VALUE]], i64 [[LEN]], i1 false), !prof [[PROF4:![0-9]+]]
++; CHECK-NEXT:    [[MEMSET_NOTZERO:%.*]] = icmp ne i64 [[LEN]], 0
++; CHECK-NEXT:    br i1 [[MEMSET_NOTZERO]], label %[[BB0:.*]], label %[[BB4:.*]], !prof [[PROF4:![0-9]+]]
++; CHECK:       [[BB0]]:
++; CHECK-NEXT:    [[TMP1:%.*]] = zext i8 [[VALUE]] to i16
++; CHECK-NEXT:    [[TMP2:%.*]] = shl i16 [[TMP1]], 8
++; CHECK-NEXT:    [[TMP3:%.*]] = or i16 [[TMP1]], [[TMP2]]
++; CHECK-NEXT:    store i16 [[TMP3]], ptr [[DST]], align 1
++; CHECK-NEXT:    br label %[[BB4]]
++; CHECK:       [[BB4]]:
+ ; CHECK-NEXT:    ret void
+ ;
+ entry:
+@@ -254,5 +262,5 @@ entry:
+ ; CHECK: [[PROF1]] = !{!"unknown", !"aggressive-instcombine"}
+ ; CHECK: [[PROF2]] = !{!"branch_weights", i32 3, i32 2}
+ ; CHECK: [[PROF3]] = !{!"branch_weights", i32 5, i32 0}
+-; CHECK: [[PROF4]] = !{!"VP", i32 1, i64 10, i64 0, i64 4, i64 2, i64 6}
++; CHECK: [[PROF4]] = !{!"branch_weights", i32 6, i32 4}
+ ;.

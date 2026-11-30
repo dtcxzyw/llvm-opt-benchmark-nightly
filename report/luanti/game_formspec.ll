@@ -202,12 +202,11 @@ _ZNSt10unique_ptrI18PauseMenuScriptingSt14default_deleteIS0_EED2Ev.exit: ; preds
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 32 ; 6 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.l, i8 0, i64 6, i1 false)
   store ptr %i.n, ptr %i.m, align 8, !tbaa !35
   store i8 0, ptr %i.n, align 8, !tbaa !36
   %i.o = load ptr, ptr @g_gamecallback, align 8, !tbaa !38 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.p, i8 0, i64 6, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.p, ptr noundef nonnull align 8 dereferenceable(6) %i.l, i64 6, i1 false)
   %i.q = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.q, ptr noundef nonnull align 8 dereferenceable(32) %i.m)
           to label %_ZN16MainGameCallbackaSERKS_.exit unwind label %bb.c

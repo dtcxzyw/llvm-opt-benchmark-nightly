@@ -205,7 +205,7 @@ bb.a:
   %2 = alloca %struct.XIEventMask, align 8        ; 6 uses
   %i.a = alloca [1 x i8], align 1                 ; 4 uses
   %3 = alloca %struct.XIEventMask, align 8        ; 6 uses
-  %i.b = alloca [3 x i8], align 2                 ; 5 uses
+  %i.b = alloca [3 x i8], align 4                 ; 4 uses
   %i.c = load i32, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 142568), align 8, !tbaa !283
   %.not = icmp ne i32 %i.c, 0
   %i.d = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 140912), align 8
@@ -220,14 +220,12 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
-  store i16 0, ptr %i.b, align 2
+  store i24 131072, ptr %i.b, align 4
   store i32 1, ptr %3, align 8, !tbaa !246
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 3, ptr %4, align 4, !tbaa !247
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store ptr %i.b, ptr %i.e, align 8, !tbaa !248
-  %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 2
-  store i8 2, ptr %i.f, align 2, !tbaa !118
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 4
+  store i32 3, ptr %i.e, align 4, !tbaa !247
+  %i.f = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store ptr %i.b, ptr %i.f, align 8, !tbaa !248
   %i.g = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 142616), align 8, !tbaa !249
   %i.h = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137840), align 8, !tbaa !106
   %i.i = load i64, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137856), align 8, !tbaa !189
@@ -630,7 +628,7 @@ bb.a:
   %2 = alloca %struct.XIEventMask, align 8        ; 6 uses
   %i.a = alloca [1 x i8], align 1                 ; 4 uses
   %3 = alloca %struct.XIEventMask, align 8        ; 6 uses
-  %i.b = alloca [3 x i8], align 2                 ; 5 uses
+  %i.b = alloca [3 x i8], align 4                 ; 4 uses
   %i.c = alloca i64, align 8                      ; 3 uses
   %i.d = alloca i64, align 8                      ; 3 uses
   %i.e = alloca i32, align 4                      ; 3 uses
@@ -690,14 +688,12 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
-  store i16 0, ptr %i.b, align 2
+  store i24 131072, ptr %i.b, align 4
   store i32 1, ptr %3, align 8, !tbaa !246
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4
-  store i32 3, ptr %4, align 4, !tbaa !247
-  %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 8
-  store ptr %i.b, ptr %i.ab, align 8, !tbaa !248
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 2
-  store i8 2, ptr %i.ac, align 2, !tbaa !118
+  %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 4
+  store i32 3, ptr %i.ab, align 4, !tbaa !247
+  %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store ptr %i.b, ptr %i.ac, align 8, !tbaa !248
   %i.ad = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 142616), align 8, !tbaa !249
   %i.ae = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137840), align 8, !tbaa !106
   %i.af = load i64, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137856), align 8, !tbaa !189
@@ -1100,7 +1096,7 @@ bb.a:
   %i.f = alloca i32, align 4                      ; 4 uses
   %i.g = alloca i32, align 4                      ; 3 uses
   %1 = alloca %struct.XIEventMask, align 8        ; 6 uses
-  %i.h = alloca [3 x i8], align 2                 ; 5 uses
+  %i.h = alloca [3 x i8], align 4                 ; 4 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 520
   %i.j = load i32, ptr %i.i, align 8, !tbaa !244
   %.not = icmp eq i32 %i.j, 0
@@ -1109,14 +1105,12 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #17
-  store i16 0, ptr %i.h, align 2
+  store i24 131072, ptr %i.h, align 4
   store i32 1, ptr %1, align 8, !tbaa !246
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4
-  store i32 3, ptr %2, align 4, !tbaa !247
-  %i.k = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %i.h, ptr %i.k, align 8, !tbaa !248
-  %i.l = getelementptr inbounds nuw i8, ptr %i.h, i64 2
-  store i8 2, ptr %i.l, align 2, !tbaa !118
+  %i.k = getelementptr inbounds nuw i8, ptr %1, i64 4
+  store i32 3, ptr %i.k, align 4, !tbaa !247
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store ptr %i.h, ptr %i.l, align 8, !tbaa !248
   %i.m = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 142616), align 8, !tbaa !249
   %i.n = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137840), align 8, !tbaa !106
   %i.o = load i64, ptr getelementptr inbounds nuw (i8, ptr @_glfw, i64 137856), align 8, !tbaa !189

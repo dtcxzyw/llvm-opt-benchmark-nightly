@@ -202,19 +202,15 @@ bb.hn:                                            ; preds = %._crit_edge317.i, %
   %i.abq = phi ptr [ %i.aaa, %.thread151.i.i ], [ %.pre319.i, %._crit_edge317.i ] ; 2 uses
   %i.abr = phi ptr [ %.sroa.10.0..sroa_idx.i.i, %.thread151.i.i ], [ %.phi.trans.insert.i103.i, %._crit_edge317.i ]
   %i.abs = phi ptr [ %i.abj, %.thread151.i.i ], [ %i.abk, %._crit_edge317.i ] ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 2437
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 2436
   %i.abt = getelementptr inbounds nuw i8, ptr %1, i64 2435
   %i.abu = getelementptr inbounds nuw i8, ptr %1, i64 2080
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.abt, i8 0, i64 6, i1 false), !noalias !6077
+  store i48 65792, ptr %i.abt, align 1, !noalias !6077
   store ptr %i.abq, ptr %i.abu, align 8, !noalias !6077
   %i.abv = getelementptr inbounds nuw i8, ptr %1, i64 2434
   store i8 %i.abp, ptr %i.abv, align 2, !noalias !6077
-  store i8 1, ptr %3, align 1, !noalias !6077
   %i.abw = getelementptr inbounds nuw i8, ptr %1, i64 2088
   %i.abx = getelementptr inbounds nuw i8, ptr %1, i64 2040
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.abw, ptr noundef nonnull align 8 dereferenceable(32) %i.abx, i64 32, i1 false), !noalias !6077
-  store i8 1, ptr %4, align 4, !noalias !6077
   %i.aby = getelementptr inbounds nuw i8, ptr %1, i64 2120
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(256) %i.aby, ptr noundef nonnull align 8 dereferenceable(256) %i.abs, i64 256, i1 false), !noalias !6077
   %i.abz = getelementptr inbounds nuw i8, ptr %1, i64 2376
@@ -617,7 +613,7 @@ bb.ng:                                            ; preds = %_RNvXsV_NtCsG258MDv
   call void @llvm.lifetime.end.p0(ptr nonnull %i.do), !noalias !6709
   call void @llvm.experimental.noalias.scope.decl(metadata !6767)
   call void @llvm.experimental.noalias.scope.decl(metadata !6768)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(5) %i.anh, i8 0, i64 5, i1 false), !noalias !6709
+  store i40 0, ptr %i.anh, align 2, !noalias !6709
   %i.aoi = load i64, ptr %i.aix, align 8, !range !25, !alias.scope !6769, !noalias !6709, !noundef !22
   %i.aoj = icmp eq i64 %i.aoi, 0
   br i1 %i.aoj, label %bb.nh, label %bb.nj

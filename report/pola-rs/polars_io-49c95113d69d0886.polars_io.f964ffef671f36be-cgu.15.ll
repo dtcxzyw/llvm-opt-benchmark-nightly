@@ -204,16 +204,14 @@ bb.ep:                                            ; preds = %._crit_edge178, %.t
   %i.oo = phi ptr [ %.pre182, %._crit_edge178 ], [ %.val43.i, %.thread293.i ], !dbg !23645
   %i.op = phi ptr [ %.pre180, %._crit_edge178 ], [ %.sroa.02.0.i208.i, %.thread293.i ], !dbg !23644 ; 2 uses
   %i.oq = phi ptr [ %.phi.trans.insert.i41, %._crit_edge178 ], [ %.sroa.13127.0..sroa_idx.i, %.thread293.i ] ; 31 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 2013, !dbg !23644
   %i.or = getelementptr inbounds nuw i8, ptr %1, i64 2009, !dbg !23644
   %i.os = getelementptr inbounds nuw i8, ptr %1, i64 2011, !dbg !23644 ; 9 uses
   %i.ot = getelementptr inbounds nuw i8, ptr %1, i64 2008, !dbg !23644 ; 2 uses
   %i.ou = getelementptr inbounds nuw i8, ptr %1, i64 2010, !dbg !23644
   %i.ov = getelementptr inbounds nuw i8, ptr %1, i64 2012, !dbg !23644
   %i.ow = getelementptr inbounds nuw i8, ptr %1, i64 1784, !dbg !23644 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.ot, i8 0, i64 6, i1 false), !dbg !23644, !noalias !23114
+  store i48 1099511627776, ptr %i.ot, align 8, !dbg !23644, !noalias !23114
   store ptr %i.op, ptr %i.ow, align 8, !dbg !23644, !noalias !23114
-  store i8 1, ptr %3, align 1, !dbg !23645, !noalias !23114
   %i.ox = getelementptr inbounds nuw i8, ptr %1, i64 1752, !dbg !23645 ; 3 uses
   store ptr %i.oo, ptr %i.ox, align 8, !dbg !23645, !noalias !23114
   %i.oy = getelementptr i8, ptr %1, i64 1760, !dbg !23645 ; 3 uses

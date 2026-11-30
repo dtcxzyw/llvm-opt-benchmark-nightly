@@ -205,7 +205,7 @@ _RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtCslxWRlZ2j4ks_17iceoryx2_bb_po
   call void @_RNvMs5_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix7barrierNtB5_7Barrier4wait(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %.sroa.4.0.copyload) #12, !noalias !1767
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !1767
   call void @_RNvCsicpYtSlSgpD_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #12, !noalias !1767
-  %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i = call dereferenceable_or_null(6) ptr @_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed(i64 6, i64 1), !noalias !1767 ; 3 uses
+  %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i = call noundef dereferenceable_or_null(6) ptr @_RNvCsicpYtSlSgpD_7___rustc12___rust_alloc(i64 noundef 6, i64 noundef 1) #12, !noalias !1767 ; 4 uses
   %i.ag = icmp eq ptr %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i, null
   br i1 %i.ag, label %bb.e, label %_RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i, !prof !7
 
@@ -214,6 +214,7 @@ bb.e:                                             ; preds = %_RNvMNtCs8Chj7Szqq0
   unreachable
 
 _RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i: ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix20unix_datagram_socket20UnixDatagramReceiverNtBJ_33UnixDatagramReceiverCreationErrorE6unwrapCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common.exit.i
+  store i48 0, ptr %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i, align 1, !noalias !1767
   store i64 6, ptr %i.m, align 8, !noalias !1767
   %i.ah = getelementptr inbounds nuw i8, ptr %i.m, i64 8
   store ptr %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i, ptr %i.ah, align 8, !noalias !1767
@@ -402,7 +403,7 @@ _RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtCslxWRlZ2j4ks_17iceoryx2_bb_po
   call void @_RNvMs5_NtCslxWRlZ2j4ks_17iceoryx2_bb_posix7barrierNtB5_7Barrier4wait(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %.sroa.5.0.copyload) #12, !noalias !1781
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !1781
   call void @_RNvCsicpYtSlSgpD_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #12, !noalias !1781
-  %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i = call dereferenceable_or_null(6) ptr @_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed(i64 6, i64 1), !noalias !1781 ; 3 uses
+  %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i = call noundef dereferenceable_or_null(6) ptr @_RNvCsicpYtSlSgpD_7___rustc12___rust_alloc(i64 noundef 6, i64 noundef 1) #12, !noalias !1781 ; 4 uses
   %i.w = icmp eq ptr %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i, null
   br i1 %i.w, label %bb.e, label %_RNCNCNvNtCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common26unix_datagram_socket_tests41timed_receive_blocks_at_least_for_timeout00B7_.exit, !prof !7
 
@@ -411,6 +412,7 @@ bb.e:                                             ; preds = %_RNvMNtCs8Chj7Szqq0
   unreachable
 
 _RNCNCNvNtCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common26unix_datagram_socket_tests41timed_receive_blocks_at_least_for_timeout00B7_.exit: ; preds = %_RNvMNtCs8Chj7Szqq0n_4core6resultINtB2_6ResultNtNtCslxWRlZ2j4ks_17iceoryx2_bb_posix20unix_datagram_socket20UnixDatagramReceiverNtBJ_33UnixDatagramReceiverCreationErrorE6unwrapCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common.exit.i
+  store i48 0, ptr %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i, align 1, !noalias !1781
   store i64 6, ptr %i.c, align 8, !noalias !1781
   %i.x = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr %_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed.i, ptr %i.x, align 8, !noalias !1781
@@ -813,11 +815,14 @@ declare void @_RNvNtCs8Chj7Szqq0n_4core6result13unwrap_failed(ptr noalias nofree
 ; Function Attrs: nounwind nonlazybind uwtable
 declare void @_RNvCsicpYtSlSgpD_7___rustc35___rust_no_alloc_shim_is_unstable_v2() unnamed_addr #0
 
-; Function Attrs: noinline nounwind nonlazybind uwtable
-declare void @_RNvMs4_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVecINtNtB7_3vec3VecoEE8grow_oneCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common(ptr noalias nofree noundef align 8 dereferenceable(16)) unnamed_addr #8
+; Function Attrs: nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable
+declare noalias noundef ptr @_RNvCsicpYtSlSgpD_7___rustc12___rust_alloc(i64 noundef, i64 allocalign noundef range(i64 1, -9223372036854775807)) unnamed_addr #8
 
 ; Function Attrs: noinline nounwind nonlazybind uwtable
-declare void @_RNvMs4_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVecoE8grow_oneCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common(ptr noalias nofree noundef align 8 dereferenceable(16)) unnamed_addr #8
+declare void @_RNvMs4_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVecINtNtB7_3vec3VecoEE8grow_oneCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common(ptr noalias nofree noundef align 8 dereferenceable(16)) unnamed_addr #9
+
+; Function Attrs: noinline nounwind nonlazybind uwtable
+declare void @_RNvMs4_NtCsbqH9stoieM8_5alloc7raw_vecINtB5_6RawVecoE8grow_oneCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common(ptr noalias nofree noundef align 8 dereferenceable(16)) unnamed_addr #9
 
 ; Function Attrs: cold minsize noreturn nounwind nonlazybind optsize uwtable
 declare void @_RNvNtCsbqH9stoieM8_5alloc5alloc18handle_alloc_error(i64 noundef range(i64 1, -9223372036854775807), i64 noundef) unnamed_addr #7
@@ -931,13 +936,10 @@ declare noundef zeroext i1 @_RNvXsg_NtCs8Chj7Szqq0n_4core3fmtbNtB5_7Display3fmt(
 declare hidden noundef zeroext i1 @_RNvXs1g_NtCs8Chj7Szqq0n_4core3fmtRNtNtB8_4time8DurationNtB6_5Debug3fmtCsiulSbLFg4oq_30iceoryx2_bb_posix_tests_common(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8), ptr noalias nofree noundef align 8 dereferenceable(24)) unnamed_addr #0
 
 ; Function Attrs: nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read)
-declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #9
+declare i32 @bcmp(ptr captures(none), ptr captures(none), i64) local_unnamed_addr #10
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #10
-
-; Function Attrs: nounwind nonlazybind allockind("alloc,zeroed,aligned") allocsize(0) uwtable
-declare noalias noundef ptr @_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed(i64 noundef, i64 allocalign noundef range(i64 1, -9223372036854775807)) local_unnamed_addr #11
+declare void @llvm.experimental.noalias.scope.decl(metadata) #11
 
 attributes #0 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { inlinehint nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
@@ -947,10 +949,10 @@ attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: wr
 attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #6 = { cold noinline noreturn nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #7 = { cold minsize noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #8 = { noinline nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #9 = { nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read) }
-attributes #10 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #11 = { nounwind nonlazybind allockind("alloc,zeroed,aligned") allocsize(0) uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #8 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable "alloc-family"="__rust_alloc" "alloc-variant-zeroed"="_RNvCsicpYtSlSgpD_7___rustc19___rust_alloc_zeroed" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #9 = { noinline nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #10 = { nocallback nofree nosync nounwind nonlazybind willreturn memory(argmem: read) }
+attributes #11 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
 attributes #12 = { nounwind }
 attributes #13 = { noinline noreturn nounwind }
 attributes #14 = { noreturn nounwind }

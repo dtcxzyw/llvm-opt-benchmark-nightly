@@ -204,7 +204,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   store i8 0, ptr %i.f, align 8, !tbaa !126
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 28 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) %i.d, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.d, align 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(13) %i.g, i8 0, i64 13, i1 false)
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 448 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 416 ; 2 uses
@@ -607,7 +607,7 @@ bb.b:                                             ; preds = %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   store i8 0, ptr %i.h, align 8, !tbaa !126
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 28 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) %i.f, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.f, align 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(13) %i.i, i8 0, i64 13, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #22
   br i1 %i.d, label %bb.c, label %bb.g
@@ -1010,7 +1010,7 @@ bb.a:
   %5 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %6 = alloca %"class.YAML::StreamCharSource", align 8 ; 5 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
-  %8 = alloca %"struct.YAML::ScanScalarParams", align 8 ; 15 uses
+  %8 = alloca %"struct.YAML::ScanScalarParams", align 8 ; 14 uses
   %9 = alloca %"struct.YAML::Mark", align 8       ; 7 uses
   %10 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
   %11 = alloca %"class.std::allocator", align 1   ; 5 uses
@@ -1033,14 +1033,11 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %8, i64 12 ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %8, i64 24 ; 2 uses
   store i8 0, ptr %i.e, align 8, !tbaa !126
-  %18 = getelementptr inbounds nuw i8, ptr %8, i64 28 ; 3 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %8, i64 16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.f, i8 0, i64 3, i1 false)
+  %i.f = getelementptr inbounds nuw i8, ptr %8, i64 28 ; 3 uses
+  store i56 4294967297, ptr %i.d, align 4
   %i.g = getelementptr inbounds nuw i8, ptr %8, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(9) %i.g, i8 0, i64 9, i1 false)
-  store i32 1, ptr %i.d, align 4, !tbaa !127
-  %i.h = getelementptr inbounds nuw i8, ptr %8, i64 16 ; 2 uses
-  store i8 1, ptr %i.h, align 8, !tbaa !194
+  %i.h = getelementptr inbounds nuw i8, ptr %8, i64 16
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %.sroa.01.0.copyload.i = load i64, ptr %i.i, align 8, !tbaa !74
   %.sroa.22.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
@@ -1053,7 +1050,7 @@ bb.b:                                             ; preds = %bb.a
   %i.l = icmp eq i8 %i.j, 62
   %i.m = zext i1 %i.l to i32
   store i32 %i.m, ptr %i.k, align 4, !tbaa !125
-  store i32 0, ptr %18, align 4, !tbaa !129
+  store i32 0, ptr %i.f, align 4, !tbaa !129
   %i.n = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN4YAML3Exp5ChompEv()
           to label %bb.c unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -1093,7 +1090,7 @@ bb.e:                                             ; preds = %bb.d
   ]
 
 bb.f:                                             ; preds = %bb.e
-  store i32 1, ptr %18, align 4, !tbaa !129
+  store i32 1, ptr %i.f, align 4, !tbaa !129
   br label %bb.v
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ae, %_ZN4YAML3Exp5BlankEv.exit, %bb.at, %bb.aq, %bb.ao, %bb.ar, %bb.d, %bb.ay, %bb.c, %bb.b, %.critedge, %bb.ax, %bb.bf, %bb.bh, %bb.a
@@ -1102,7 +1099,7 @@ bb.f:                                             ; preds = %bb.e
   br label %.body
 
 bb.g:                                             ; preds = %bb.e
-  store i32 -1, ptr %18, align 4, !tbaa !129
+  store i32 -1, ptr %i.f, align 4, !tbaa !129
   br label %bb.v
 
 bb.h:                                             ; preds = %bb.e

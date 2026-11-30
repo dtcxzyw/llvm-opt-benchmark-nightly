@@ -204,15 +204,14 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 11 uses
   %i.b = alloca ptr, align 8                      ; 8 uses
   %i.c = alloca [65 x i8], align 16               ; 6 uses
-  %i.d = alloca [3 x i8], align 1                 ; 7 uses
+  %i.d = alloca [3 x i8], align 4                 ; 7 uses
   %2 = alloca %struct.cli_stats_sections, align 8 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   store ptr null, ptr %i.a, align 8, !tbaa !11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #12
-  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 1
-  store i16 0, ptr %3, align 1
+  store i24 0, ptr %i.d, align 4
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 76 ; 4 uses
   %i.f = load i32, ptr %i.e, align 4, !tbaa !71   ; 2 uses
   %i.g = icmp sgt i32 %i.f, -1
@@ -257,7 +256,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ah = phi i8 [ 1, %bb.b ], [ %i.ag, %bb.c ]   ; 2 uses
-  store i8 %i.ah, ptr %i.d, align 1, !tbaa !92
+  store i8 %i.ah, ptr %i.d, align 4, !tbaa !92
   %i.ai = load ptr, ptr %i.i, align 8, !tbaa !26
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 136
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !91
@@ -314,7 +313,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %bb.h, %bb.g
   %i.bp = phi i8 [ 1, %bb.i ], [ 1, %bb.h ], [ 1, %bb.g ], [ %i.bo, %bb.j ] ; 2 uses
-  store i8 %i.bp, ptr %i.k, align 1, !tbaa !92
+  store i8 %i.bp, ptr %i.k, align 2, !tbaa !92
   %i.bq = trunc nuw i8 %i.ah to i1
   br i1 %i.bq, label %bb.l, label %bb.n
 
@@ -717,9 +716,9 @@ bb.bj:                                            ; preds = %bb.bi
 
 .loopexit357:                                     ; preds = %.thread333.1, %bb.bi, %..thread333.2_crit_edge, %bb.ap
   %i.fj = phi ptr [ %.pre447, %bb.ap ], [ %.pre446.pre448, %bb.bi ], [ %.pre446.pre, %..thread333.2_crit_edge ], [ %.pre446.pre448, %.thread333.1 ]
-  %.sroa.0428.0.a = phi i1 [ false, %bb.ap ], [ %i.dq, %bb.bi ], [ %i.dq, %..thread333.2_crit_edge ], [ %i.dq, %.thread333.1 ] ; 3 uses
+  %.sroa.0428.0.a = phi i1 [ false, %bb.ap ], [ true, %bb.bi ], [ true, %..thread333.2_crit_edge ], [ false, %.thread333.1 ] ; 3 uses
   %.sroa.8432.0 = phi i1 [ false, %bb.ap ], [ %i.ed, %bb.bi ], [ %i.ed, %..thread333.2_crit_edge ], [ %i.ed, %.thread333.1 ] ; 3 uses
-  %.sroa.13436.0 = phi i1 [ false, %bb.ap ], [ true, %bb.bi ], [ true, %..thread333.2_crit_edge ], [ false, %.thread333.1 ] ; 3 uses
+  %.sroa.13436.0 = phi i1 [ false, %bb.ap ], [ %i.dq, %bb.bi ], [ %i.dq, %..thread333.2_crit_edge ], [ %i.dq, %.thread333.1 ] ; 3 uses
   %.sroa.0.2 = phi ptr [ null, %bb.ap ], [ %.sroa.0.1, %bb.bi ], [ %.sroa.0.1, %..thread333.2_crit_edge ], [ %.sroa.0.1, %.thread333.1 ] ; 10 uses
   %.sroa.8.1 = phi ptr [ null, %bb.ap ], [ %.sroa.8.4, %bb.bi ], [ %.sroa.8.4, %..thread333.2_crit_edge ], [ %.sroa.8.4, %.thread333.1 ] ; 10 uses
   %.sroa.13.1 = phi ptr [ null, %bb.ap ], [ null, %bb.bi ], [ %i.fh, %..thread333.2_crit_edge ], [ null, %.thread333.1 ] ; 10 uses
@@ -823,7 +822,7 @@ bb.bv:                                            ; preds = %bb.bu
   %i.go = getelementptr inbounds nuw i8, ptr %i.gb, i64 %i.gn ; 3 uses
   %i.gp = sub nuw nsw i32 %spec.select, %i.gl
   %i.gq = zext nneg i32 %i.gp to i64              ; 3 uses
-  br i1 %.sroa.0428.0.a, label %bb.bw, label %bb.by
+  br i1 %.sroa.13436.0, label %bb.bw, label %bb.by
 
 bb.bw:                                            ; preds = %bb.bv
   %i.gr = load ptr, ptr %i.bo, align 8, !tbaa !67
@@ -853,7 +852,7 @@ bb.ca:                                            ; preds = %bb.bz
   br i1 %.not316.1, label %bb.cb, label %bb.ce
 
 bb.cb:                                            ; preds = %bb.ca, %bb.bz, %bb.by
-  br i1 %.sroa.13436.0, label %bb.cc, label %.thread336
+  br i1 %.sroa.0428.0.a, label %bb.cc, label %.thread336
 
 bb.cc:                                            ; preds = %bb.cb
   %i.hb = load ptr, ptr %i.bo, align 8, !tbaa !67
@@ -903,7 +902,7 @@ bb.cg:                                            ; preds = %bb.cf
   br i1 %or.cond5.not, label %.loopexit, label %.preheader355.preheader
 
 .preheader355.preheader:                          ; preds = %._crit_edge
-  br i1 %.sroa.0428.0.a, label %bb.ch, label %.preheader355.1
+  br i1 %.sroa.13436.0, label %bb.ch, label %.preheader355.1
 
 bb.ch:                                            ; preds = %.preheader355.preheader
   %i.hn = load ptr, ptr %i.bo, align 8, !tbaa !67
@@ -938,7 +937,7 @@ bb.ck:                                            ; preds = %bb.cj
 
 .preheader355.2:                                  ; preds = %bb.ck, %bb.cj, %.preheader355.1
   %.sroa.8.5 = phi ptr [ %.sroa.8.1, %bb.cj ], [ null, %bb.ck ], [ %.sroa.8.1, %.preheader355.1 ] ; 2 uses
-  br i1 %.sroa.13436.0, label %bb.cl, label %.preheader.preheader
+  br i1 %.sroa.0428.0.a, label %bb.cl, label %.preheader.preheader
 
 bb.cl:                                            ; preds = %.preheader355.2
   %i.ic = load ptr, ptr %i.bo, align 8, !tbaa !67
@@ -962,7 +961,7 @@ bb.cm:                                            ; preds = %bb.cl
   store ptr null, ptr %i.e, align 8, !tbaa !11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #12
   store ptr null, ptr %i.f, align 8, !tbaa !11
-  br i1 %.sroa.0428.0.a, label %bb.cn, label %select.unfold345
+  br i1 %.sroa.13436.0, label %bb.cn, label %select.unfold345
 
 bb.cn:                                            ; preds = %.preheader.preheader
   %i.ik = load ptr, ptr %i.bo, align 8, !tbaa !67
@@ -1069,7 +1068,7 @@ select.unfold345.1:                               ; preds = %bb.cx, %bb.cw, %sel
   store ptr null, ptr %i.e, align 8, !tbaa !11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #12
   store ptr null, ptr %i.f, align 8, !tbaa !11
-  br i1 %.sroa.13436.0, label %bb.cy, label %select.unfold345.2
+  br i1 %.sroa.0428.0.a, label %bb.cy, label %select.unfold345.2
 
 bb.cy:                                            ; preds = %select.unfold345.1
   %i.jq = load ptr, ptr %i.bo, align 8, !tbaa !67

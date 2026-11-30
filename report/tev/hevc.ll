@@ -202,11 +202,10 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !noalias !243
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVNSt3__120__shared_ptr_emplaceI12Encoder_HEVCNS_9allocatorIS1_EEEE, i64 16), ptr %i.c, align 8, !tbaa !13, !noalias !243
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.f, i8 0, i64 120, i1 false), !noalias !243
   store ptr getelementptr inbounds nuw inrange(-16, 72) (i8, ptr @_ZTV12Encoder_HEVC, i64 16), ptr %i.e, align 8, !tbaa !13, !noalias !243
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.f, i8 0, i64 5, i1 false), !noalias !243
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.g, i8 0, i64 17, i1 false), !noalias !243
   store ptr %i.e, ptr %i.b, align 8, !tbaa !16
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 952 ; 2 uses
@@ -609,11 +608,10 @@ bb.b:                                             ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.d, i8 0, i64 16, i1 false), !noalias !266
   store ptr getelementptr inbounds nuw inrange(-16, 40) (i8, ptr @_ZTVNSt3__120__shared_ptr_emplaceI12Encoder_HEVCNS_9allocatorIS1_EEEE, i64 16), ptr %i.c, align 8, !tbaa !13, !noalias !266
   %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 2 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.f, i8 0, i64 120, i1 false), !noalias !266
   store ptr getelementptr inbounds nuw inrange(-16, 72) (i8, ptr @_ZTV12Encoder_HEVC, i64 16), ptr %i.e, align 8, !tbaa !13, !noalias !266
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.f, i8 0, i64 5, i1 false), !noalias !266
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.g, i8 0, i64 17, i1 false), !noalias !266
   store ptr %i.e, ptr %i.b, align 8, !tbaa !16
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 952 ; 2 uses

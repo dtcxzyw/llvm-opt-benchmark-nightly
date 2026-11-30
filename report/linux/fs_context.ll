@@ -204,10 +204,11 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   store i8 1, ptr %i.b, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 9
-  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
+  store i56 0, ptr %i.c, align 1
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
+  store i64 0, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
   %.not = icmp eq ptr %2, null
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %i.c, i8 0, i64 15, i1 false)
   br i1 %.not, label %.critedge, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -314,7 +315,7 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #12
   store i64 0, ptr %i.e, align 8, !annotation !11
   store ptr %i.i, ptr %3, align 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %i.f, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.f, align 1
   %i.o = and i64 %i.n, 4294967295                 ; 2 uses
   store i64 %i.o, ptr %i.d, align 8
   %i.p = call ptr @kmemdup_nul(ptr noundef nonnull %i.m, i64 noundef %i.o, i32 noundef 3264) #10 ; 2 uses
@@ -419,7 +420,7 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
   store i64 0, ptr %i.e, align 8, !annotation !11
   store ptr %i.i, ptr %2, align 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %i.f, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.f, align 1
   %i.o = and i64 %i.n, 4294967295                 ; 2 uses
   store i64 %i.o, ptr %i.d, align 8
   %i.p = call ptr @kmemdup_nul(ptr noundef nonnull %i.m, i64 noundef %i.o, i32 noundef 3264) #10 ; 2 uses

@@ -38,7 +38,7 @@ target triple = "x86_64-unknown-linux-gnu"
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define dso_local void @ieee80211_ap_rx_queued_frame(ptr noundef %0, ptr nofree noundef readonly captures(none) %1) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
-  %2 = alloca %struct.ieee80211_elems_parse_params, align 8 ; 11 uses
+  %2 = alloca %struct.ieee80211_elems_parse_params, align 8 ; 12 uses
   %3 = alloca %struct.ieee80211_eml_params, align 2 ; 8 uses
   %i.a = getelementptr i8, ptr %1, i64 208
   %i.b = load ptr, ptr %i.a, align 8              ; 13 uses
@@ -310,8 +310,10 @@ bb.ad:                                            ; preds = %bb.ac
   %i.cy = getelementptr inbounds nuw i8, ptr %2, i64 56
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %i.cx, i8 0, i64 31, i1 false)
   store i32 -1, ptr %i.cy, align 8
-  %i.cz = getelementptr inbounds nuw i8, ptr %2, i64 60
-  store i32 0, ptr %i.cz, align 4
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 60
+  store i8 0, ptr %4, align 4
+  %i.cz = getelementptr inbounds nuw i8, ptr %2, i64 61
+  store i24 0, ptr %i.cz, align 1
   %i.da = call ptr @ieee802_11_parse_elems_full(ptr noundef nonnull %2) #7 ; 5 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #6
   %.not84.i = icmp eq ptr %i.da, null

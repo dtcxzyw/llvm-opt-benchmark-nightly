@@ -205,8 +205,6 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
 define void @_RNvMs0_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_17ArithmeticDecoder3new(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([48 x i8]) align 8 captures(none) dereferenceable(48) initializes((0, 44)) %0) unnamed_addr #11 personality ptr @rust_eh_personality {
 bb.a:
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %1, i8 0, i64 3, i1 false)
   store ptr inttoptr (i64 1 to ptr), ptr %0, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -214,6 +212,8 @@ bb.a:
   store i32 255, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 36
   store i32 -8, ptr %.sroa.6.0..sroa_idx, align 4
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  store i24 0, ptr %1, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 43
   store i8 -14, ptr %i.b, align 1
   ret void
@@ -222,10 +222,11 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define void @_RNvMs0_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_17ArithmeticDecoder4init(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef align 8 captures(none) dereferenceable(48) %1, ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(24) %2, i64 noundef %3) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %4 = alloca [3 x i8], align 8                   ; 3 uses
   %i.a = alloca [24 x i8], align 8                ; 4 uses
   %.sroa.0 = alloca i32, align 4                  ; 4 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %4, i8 0, i64 3, i1 false)
+  %.sroa.044 = alloca i24, align 4                ; 6 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.044)
+  store i24 0, ptr %.sroa.044, align 4
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.c = load i64, ptr %i.b, align 8, !noundef !4 ; 4 uses
   %i.d = icmp ult i64 %i.c, 2305843009213693952
@@ -240,6 +241,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   store i8 18, ptr %0, align 8
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.044)
   invoke void @_RNvXsp_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecAhj4_ENtNtNtCsj6eKBz9Db1c_4core3ops4drop4Drop4dropCsksn9slvsHfS_10image_webp(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %2)
           to label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecAhj4_EECsksn9slvsHfS_10image_webp.exit unwind label %bb.d
 
@@ -266,7 +268,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecAhj4_EE
 bb.f:                                             ; preds = %bb.b
   %i.j = add nsw i64 %i.c, -1                     ; 4 uses
   store i64 %i.j, ptr %i.b, align 8
-  %i.k = load i64, ptr %2, align 8, !range !200, !noundef !4
+  %i.k = load i64, ptr %2, align 8, !range !203, !noundef !4
   %i.l = icmp samesign ult i64 %i.j, %i.k
   tail call void @llvm.assume(i1 %i.l)
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -278,7 +280,7 @@ bb.f:                                             ; preds = %bb.b
   %i.p = shl nuw nsw i64 %i.j, 2
   %i.q = sub i64 %3, %i.p                         ; 4 uses
   %i.r = icmp ult i64 %i.q, 4
-  br i1 %i.r, label %bb.i, label %bb.h, !prof !201
+  br i1 %i.r, label %bb.i, label %bb.h, !prof !204
 
 bb.g:                                             ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoder17ArithmeticDecoderEBF_.exit, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecAhj4_EECsksn9slvsHfS_10image_webp.exit
   ret void
@@ -288,15 +290,17 @@ bb.h:                                             ; preds = %bb.f
           to label %bb.j unwind label %bb.m
 
 bb.i:                                             ; preds = %bb.f
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %4, ptr nonnull readonly align 4 %.sroa.0, i64 range(i64 0, -9223372036854775808) %i.q, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 4 %.sroa.044, ptr nonnull readonly align 4 %.sroa.0, i64 range(i64 0, -9223372036854775808) %i.q, i1 false), !alias.scope !205
   %i.s = trunc nuw nsw i64 %i.q to i8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
+  %.sroa.044.0..sroa.044.0..sroa.044.0.copyload.pre = load i24, ptr %.sroa.044, align 4
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.h
   unreachable
 
 bb.k:                                             ; preds = %bb.a, %bb.i
+  %.sroa.044.0..sroa.044.0.copyload = phi i24 [ %.sroa.044.0..sroa.044.0..sroa.044.0.copyload.pre, %bb.i ], [ 0, %bb.a ]
   %.sroa.0.0 = phi i8 [ %i.s, %bb.i ], [ 0, %bb.a ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false)
@@ -325,10 +329,11 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCsksn9slvsHfS_10image_webp22vp8_arit
   %.sroa.9.0..sroa_idx21 = getelementptr inbounds nuw i8, ptr %1, i64 36
   store i32 -8, ptr %.sroa.9.0..sroa_idx21, align 4
   %.sroa.10.0..sroa_idx23 = getelementptr inbounds nuw i8, ptr %1, i64 40
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %.sroa.10.0..sroa_idx23, ptr noundef nonnull align 8 dereferenceable(3) %4, i64 3, i1 false)
+  store i24 %.sroa.044.0..sroa.044.0.copyload, ptr %.sroa.10.0..sroa_idx23, align 8
   %.sroa.11.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 43
   store i8 %.sroa.0.0, ptr %.sroa.11.0..sroa_idx24, align 1
   store i8 -1, ptr %0, align 8
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.044)
   br label %bb.g
 
 bb.m:                                             ; preds = %bb.h
@@ -366,12 +371,12 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = tail call noundef i32 @_RNvXs11_NtCsj6eKBz9Db1c_4core5arrayAhj4_NtNtB8_7default7Default7defaultCsksn9slvsHfS_10image_webp(), !noalias !206
+  %i.g = tail call noundef i32 @_RNvXs11_NtCsj6eKBz9Db1c_4core5arrayAhj4_NtNtB8_7default7Default7defaultCsksn9slvsHfS_10image_webp(), !noalias !210
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.sroa.03.0.copyload
-  %.sroa.024.0.copyload.i.i = load i32, ptr %i.h, align 1, !noalias !206
+  %.sroa.024.0.copyload.i.i = load i32, ptr %i.h, align 1, !noalias !210
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -410,7 +415,7 @@ _RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9r
   %i.ac = shl i32 %.sroa.04.0.i.i, %i.aa
   %i.ad = select i1 %i.x, i64 %i.w, i64 0
   %.sroa.019.1.i.i = sub nuw i64 %.sroa.019.0.i.i, %i.ad
-  store i64 %.sroa.01.0.i.i, ptr %i.d, align 8, !noalias !207
+  store i64 %.sroa.01.0.i.i, ptr %i.d, align 8, !noalias !211
   store i64 %.sroa.019.1.i.i, ptr %.sroa.44.0..sroa_idx, align 8
   store i32 %i.ac, ptr %.sroa.5.0..sroa_idx, align 8
   store i32 %i.ab, ptr %.sroa.65.0..sroa_idx, align 4
@@ -447,12 +452,12 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = tail call noundef i32 @_RNvXs11_NtCsj6eKBz9Db1c_4core5arrayAhj4_NtNtB8_7default7Default7defaultCsksn9slvsHfS_10image_webp(), !noalias !212
+  %i.g = tail call noundef i32 @_RNvXs11_NtCsj6eKBz9Db1c_4core5arrayAhj4_NtNtB8_7default7Default7defaultCsksn9slvsHfS_10image_webp(), !noalias !216
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.sroa.03.0.copyload
-  %.sroa.024.0.copyload.i.i = load i32, ptr %i.h, align 1, !noalias !212
+  %.sroa.024.0.copyload.i.i = load i32, ptr %i.h, align 1, !noalias !216
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -487,7 +492,7 @@ _RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9r
   %i.y = shl i32 %.sroa.04.0.i.i, %i.w
   %i.z = select i1 %i.u, i64 %i.t, i64 0
   %.sroa.019.1.i.i = sub nuw i64 %.sroa.019.0.i.i, %i.z
-  store i64 %.sroa.01.0.i.i, ptr %i.d, align 8, !noalias !213
+  store i64 %.sroa.01.0.i.i, ptr %i.d, align 8, !noalias !217
   store i64 %.sroa.019.1.i.i, ptr %.sroa.44.0..sroa_idx, align 8
   store i32 %i.y, ptr %.sroa.5.0..sroa_idx, align 8
   store i32 %i.x, ptr %.sroa.65.0..sroa_idx, align 4
@@ -561,7 +566,7 @@ _RNvNtCsksn9slvsHfS_10image_webp14alpha_blending22blend_pixel_nonpremult.exit: ;
 define hidden noundef zeroext i1 @_RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsksn9slvsHfS_10image_webp(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #0 {
 switch.lookup:
   %i.a = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4
-  %.val = load i8, ptr %i.a, align 1, !range !214, !noundef !4 ; 2 uses
+  %.val = load i8, ptr %i.a, align 1, !range !218, !noundef !4 ; 2 uses
   %i.b = zext nneg i8 %.val to i64
   %switch.gep = getelementptr inbounds nuw i8, ptr @switch.table._RNvXs1g_NtCsj6eKBz9Db1c_4core3fmtRNtNtNtB8_3num5error12IntErrorKindNtB6_5Debug3fmtCsksn9slvsHfS_10image_webp, i64 %i.b
   %switch.load = load i8, ptr %switch.gep, align 1
@@ -576,7 +581,7 @@ switch.lookup:
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef zeroext i1 @_RNvXs1i_NtCsj6eKBz9Db1c_4core3fmtRNtNtCs4wP2HXfJTCR_5alloc6string6StringNtB6_7Display3fmtCsksn9slvsHfS_10image_webp(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !align !215, !noundef !4 ; 2 uses
+  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !align !219, !noundef !4 ; 2 uses
   %i.b = getelementptr i8, ptr %i.a, i64 8
   %.val = load ptr, ptr %i.b, align 8, !nonnull !4, !noundef !4
   %i.c = getelementptr i8, ptr %i.a, i64 16
@@ -979,20 +984,24 @@ begin_hunk_1_@llvm.usub.sat.i64
 !197 = !{!189, !187}
 !198 = !{!190, !187}
 !199 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!200 = !{i64 0, i64 -9223372036854775808}
-!201 = !{!"branch_weights", i32 4000000, i32 4001}
-!202 = distinct !{!202, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_bool"}
-!203 = distinct !{!203, !202, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_bool: argument 0"}
-!204 = distinct !{!204, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder13fast_read_bit"}
-!205 = distinct !{!205, !204, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder13fast_read_bit: argument 0"}
-!206 = !{!205, !203}
-!207 = !{!203}
-!208 = distinct !{!208, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_flag"}
-!209 = distinct !{!209, !208, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_flag: argument 0"}
-!210 = distinct !{!210, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder14fast_read_flag"}
-!211 = distinct !{!211, !210, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder14fast_read_flag: argument 0"}
-!212 = !{!211, !209}
-!213 = !{!209}
-!214 = !{i8 0, i8 6}
-!215 = !{i64 8}
+!200 = distinct !{!200, i1 true, !"_RINvNtCsj6eKBz9Db1c_4core5slice20copy_from_slice_implhECsksn9slvsHfS_10image_webp"}
+!201 = distinct !{!201, !200, !"_RINvNtCsj6eKBz9Db1c_4core5slice20copy_from_slice_implhECsksn9slvsHfS_10image_webp: argument 1"}
+!202 = distinct !{!202, !200, !"_RINvNtCsj6eKBz9Db1c_4core5slice20copy_from_slice_implhECsksn9slvsHfS_10image_webp: argument 0"}
+!203 = !{i64 0, i64 -9223372036854775808}
+!204 = !{!"branch_weights", i32 4000000, i32 4001}
+!205 = !{!202, !201}
+!206 = distinct !{!206, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_bool"}
+!207 = distinct !{!207, !206, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_bool: argument 0"}
+!208 = distinct !{!208, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder13fast_read_bit"}
+!209 = distinct !{!209, !208, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder13fast_read_bit: argument 0"}
+!210 = !{!209, !207}
+!211 = !{!207}
+!212 = distinct !{!212, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_flag"}
+!213 = distinct !{!213, !212, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder9read_flag: argument 0"}
+!214 = distinct !{!214, i1 true, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder14fast_read_flag"}
+!215 = distinct !{!215, !214, !"_RNvMs1_NtCsksn9slvsHfS_10image_webp22vp8_arithmetic_decoderNtB5_11FastDecoder14fast_read_flag: argument 0"}
+!216 = !{!215, !213}
+!217 = !{!213}
+!218 = !{i8 0, i8 6}
+!219 = !{i64 8}
 end_hunk_1

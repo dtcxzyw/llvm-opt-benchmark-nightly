@@ -205,7 +205,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit16:         ; preds = %bb.l, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i15
   %i.cd = load ptr, ptr %i.a, align 8, !tbaa !106 ; 5 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %i.cd, i64 8 ; 4 uses
-  %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !108 ; 5 uses
+  %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !108 ; 6 uses
   %i.cg = load ptr, ptr %i.cd, align 8, !tbaa !110 ; 8 uses
   %i.ch = ptrtoint ptr %i.cf to i64               ; 2 uses
   %i.ci = ptrtoint ptr %i.cg to i64               ; 2 uses
@@ -227,8 +227,10 @@ bb.q:                                             ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
+  store i8 0, ptr %i.cf, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.cf, i64 1
   %i.cs = getelementptr i8, ptr %i.cf, i64 8
-  store i64 0, ptr %i.cf, align 1
+  store i56 0, ptr %3, align 1
   store ptr %i.cs, ptr %i.ce, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %i.cd, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -246,9 +248,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.s
   %i.cu = add nuw i64 %.sroa.speculated.i.i, %i.cj
   %i.cv = tail call i64 @llvm.umin.i64(i64 %i.cu, i64 9223372036854775807) ; 2 uses
   %i.cw = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cv) #37 ; 5 uses
-  %i.cx = getelementptr inbounds nuw i8, ptr %i.cw, i64 %i.cj ; 2 uses
+  %i.cx = getelementptr inbounds nuw i8, ptr %i.cw, i64 %i.cj ; 3 uses
+  store i8 0, ptr %i.cx, align 1, !tbaa !54
+  %4 = getelementptr inbounds nuw i8, ptr %i.cx, i64 1
+  store i56 0, ptr %4, align 1
   %.not35.i = icmp eq ptr %i.cf, %i.cg
-  store i64 0, ptr %i.cx, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.u
 
 bb.u:                                             ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -651,7 +655,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit46:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45
   %i.dd = phi ptr [ %.pre63, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !72
@@ -679,8 +683,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -698,9 +704,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -1103,7 +1111,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit46:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45
   %i.dd = phi ptr [ %.pre63, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !85
@@ -1131,8 +1139,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -1150,9 +1160,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -1555,7 +1567,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit46:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45
   %i.dd = phi ptr [ %.pre63, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i45 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !99
@@ -1583,8 +1595,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -1602,9 +1616,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -2007,7 +2023,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
   br label %_ZNSt6vectorIcSaIcEE9push_backEOc.exit
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit:           ; preds = %bb.b, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i
-  %i.x = phi ptr [ %i.f, %bb.b ], [ %i.s, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i ] ; 5 uses
+  %i.x = phi ptr [ %i.f, %bb.b ], [ %i.s, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i ] ; 6 uses
   %i.y = phi ptr [ %.pr, %bb.b ], [ %i.p, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i ] ; 8 uses
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.aa = load i64, ptr %i.z, align 8, !tbaa !129
@@ -2030,8 +2046,10 @@ bb.g:                                             ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
+  store i8 0, ptr %i.x, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.x, i64 1
   %i.al = getelementptr i8, ptr %i.x, i64 8
-  store i64 0, ptr %i.x, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.al, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %0, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -2049,9 +2067,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.i
   %i.an = add nuw i64 %.sroa.speculated.i.i, %i.ad
   %i.ao = tail call i64 @llvm.umin.i64(i64 %i.an, i64 9223372036854775807) ; 2 uses
   %i.ap = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ao) #37 ; 5 uses
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 %i.ad ; 2 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.ap, i64 %i.ad ; 3 uses
+  store i8 0, ptr %i.aq, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.aq, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.x, %i.y
-  store i64 0, ptr %i.aq, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.k
 
 bb.k:                                             ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -2203,7 +2223,7 @@ _ZNSt6vectorIcSaIcEE9push_backEOc.exit:           ; preds = %bb.b, %_ZNSt6vector
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !36
   %i.ab = load ptr, ptr %i.a, align 8, !tbaa !106 ; 5 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 8 ; 4 uses
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !108 ; 5 uses
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !108 ; 6 uses
   %i.ae = load ptr, ptr %i.ab, align 8, !tbaa !110 ; 8 uses
   %i.af = ptrtoint ptr %i.ad to i64               ; 2 uses
   %i.ag = ptrtoint ptr %i.ae to i64               ; 2 uses
@@ -2225,8 +2245,10 @@ bb.g:                                             ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
+  store i8 0, ptr %i.ad, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.ad, i64 1
   %i.aq = getelementptr i8, ptr %i.ad, i64 4
-  store i32 0, ptr %i.ad, align 1
+  store i24 0, ptr %2, align 1
   store ptr %i.aq, ptr %i.ac, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %i.ab, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIfEEvT_PSt6vectorIcSaIcEE.exit
@@ -2244,9 +2266,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.i
   %i.as = add nuw i64 %.sroa.speculated.i.i, %i.ah
   %i.at = tail call i64 @llvm.umin.i64(i64 %i.as, i64 9223372036854775807) ; 2 uses
   %i.au = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.at) #37 ; 5 uses
-  %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.ah ; 2 uses
+  %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.ah ; 3 uses
+  store i8 0, ptr %i.av, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.av, i64 1
+  store i24 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.ad, %i.ae
-  store i32 0, ptr %i.av, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.k
 
 bb.k:                                             ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -2649,7 +2673,7 @@ _ZNSt6vectorIcSaIcEE9push_backEOc.exit28:         ; preds = %bb.ae, %_ZNSt6vecto
   %i.el = trunc nsw i64 %i.b to i32
   %i.em = load ptr, ptr %i.dm, align 8, !tbaa !106 ; 5 uses
   %i.en = getelementptr inbounds nuw i8, ptr %i.em, i64 8 ; 4 uses
-  %i.eo = load ptr, ptr %i.en, align 8, !tbaa !108 ; 5 uses
+  %i.eo = load ptr, ptr %i.en, align 8, !tbaa !108 ; 6 uses
   %i.ep = load ptr, ptr %i.em, align 8, !tbaa !110 ; 8 uses
   %i.eq = ptrtoint ptr %i.eo to i64               ; 2 uses
   %i.er = ptrtoint ptr %i.ep to i64               ; 2 uses
@@ -2671,8 +2695,10 @@ bb.aj:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i51, label %bb.al, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
+  store i8 0, ptr %i.eo, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.eo, i64 1
   %i.fb = getelementptr i8, ptr %i.eo, i64 4
-  store i32 0, ptr %i.eo, align 1
+  store i24 0, ptr %2, align 1
   store ptr %i.fb, ptr %i.en, align 8, !tbaa !108
   %.pre.i31.pre = load ptr, ptr %i.em, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIiEEvT_PSt6vectorIcSaIcEE.exit
@@ -2690,9 +2716,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i52: ; preds = %bb.al
   %i.fd = add nuw i64 %.sroa.speculated.i.i53, %i.es
   %i.fe = tail call i64 @llvm.umin.i64(i64 %i.fd, i64 9223372036854775807) ; 2 uses
   %i.ff = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.fe) #37 ; 5 uses
-  %i.fg = getelementptr inbounds nuw i8, ptr %i.ff, i64 %i.es ; 2 uses
+  %i.fg = getelementptr inbounds nuw i8, ptr %i.ff, i64 %i.es ; 3 uses
+  store i8 0, ptr %i.fg, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.fg, i64 1
+  store i24 0, ptr %3, align 1
   %.not35.i54 = icmp eq ptr %i.eo, %i.ep
-  store i32 0, ptr %i.fg, align 1
   br i1 %.not35.i54, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i55, label %bb.an
 
 bb.an:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i52
@@ -2804,7 +2832,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit39:         ; preds = %bb.ar, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i38
   %i.gq = load ptr, ptr %i.fr, align 8, !tbaa !106 ; 5 uses
   %i.gr = getelementptr inbounds nuw i8, ptr %i.gq, i64 8 ; 4 uses
-  %i.gs = load ptr, ptr %i.gr, align 8, !tbaa !108 ; 5 uses
+  %i.gs = load ptr, ptr %i.gr, align 8, !tbaa !108 ; 6 uses
   %i.gt = load ptr, ptr %i.gq, align 8, !tbaa !110 ; 8 uses
   %i.gu = ptrtoint ptr %i.gs to i64               ; 2 uses
   %i.gv = ptrtoint ptr %i.gt to i64               ; 2 uses
@@ -2826,8 +2854,10 @@ bb.aw:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i59, label %bb.ay, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw
+  store i8 0, ptr %i.gs, align 1, !tbaa !54
+  %4 = getelementptr inbounds nuw i8, ptr %i.gs, i64 1
   %i.hf = getelementptr i8, ptr %i.gs, i64 8
-  store i64 0, ptr %i.gs, align 1
+  store i56 0, ptr %4, align 1
   store ptr %i.hf, ptr %i.gr, align 8, !tbaa !108
   %.pre.i42.pre = load ptr, ptr %i.gq, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -2845,9 +2875,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i60: ; preds = %bb.ay
   %i.hh = add nuw i64 %.sroa.speculated.i.i61, %i.gw
   %i.hi = tail call i64 @llvm.umin.i64(i64 %i.hh, i64 9223372036854775807) ; 2 uses
   %i.hj = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.hi) #37 ; 5 uses
-  %i.hk = getelementptr inbounds nuw i8, ptr %i.hj, i64 %i.gw ; 2 uses
+  %i.hk = getelementptr inbounds nuw i8, ptr %i.hj, i64 %i.gw ; 3 uses
+  store i8 0, ptr %i.hk, align 1, !tbaa !54
+  %5 = getelementptr inbounds nuw i8, ptr %i.hk, i64 1
+  store i56 0, ptr %5, align 1
   %.not35.i62 = icmp eq ptr %i.gs, %i.gt
-  store i64 0, ptr %i.hk, align 1
   br i1 %.not35.i62, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i63, label %bb.ba
 
 bb.ba:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i60
@@ -3250,7 +3282,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit45:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44
   %i.dd = phi ptr [ %.pre62, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !34
@@ -3278,8 +3310,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -3297,9 +3331,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -3702,7 +3738,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit45:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44
   %i.dd = phi ptr [ %.pre62, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !43
@@ -3730,8 +3766,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -3749,9 +3787,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -4154,7 +4194,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit45:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44
   %i.dd = phi ptr [ %.pre62, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !52
@@ -4181,8 +4221,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dw = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dw, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -4200,9 +4242,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dy = add nuw i64 %.sroa.speculated.i.i, %i.do
   %i.dz = tail call i64 @llvm.umin.i64(i64 %i.dy, i64 9223372036854775807) ; 2 uses
   %i.ea = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.dz) #37 ; 5 uses
-  %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.do ; 2 uses
+  %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.do ; 3 uses
+  store i8 0, ptr %i.eb, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.eb, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.eb, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -4605,7 +4649,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit45:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44
   %i.dd = phi ptr [ %.pre62, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !58
@@ -4632,8 +4676,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dw = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dw, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -4651,9 +4697,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dy = add nuw i64 %.sroa.speculated.i.i, %i.do
   %i.dz = tail call i64 @llvm.umin.i64(i64 %i.dy, i64 9223372036854775807) ; 2 uses
   %i.ea = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.dz) #37 ; 5 uses
-  %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.do ; 2 uses
+  %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.do ; 3 uses
+  store i8 0, ptr %i.eb, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.eb, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.eb, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -5056,7 +5104,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit45:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44
   %i.dd = phi ptr [ %.pre62, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !65
@@ -5084,8 +5132,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -5103,9 +5153,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -5508,7 +5560,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit45:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44
   %i.dd = phi ptr [ %.pre62, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !79
@@ -5536,8 +5588,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -5555,9 +5609,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i
@@ -5960,7 +6016,7 @@ _ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS
 
 _ZNSt6vectorIcSaIcEE9push_backEOc.exit45:         ; preds = %bb.v, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44
   %i.dd = phi ptr [ %.pre62, %bb.v ], [ %i.cv, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 8 uses
-  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 5 uses
+  %i.de = phi ptr [ %i.cl, %bb.v ], [ %i.cy, %_ZNSt6vectorIcSaIcEE17_M_realloc_insertIJcEEEvN9__gnu_cxx17__normal_iteratorIPcS1_EEDpOT_.exit.i.i44 ] ; 6 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
   %i.dh = load ptr, ptr %i.dg, align 8, !tbaa !92
@@ -5988,8 +6044,10 @@ bb.aa:                                            ; preds = %_ZNSt6vectorIcSaIcE
   br i1 %.not28.i, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
+  store i8 0, ptr %i.de, align 1, !tbaa !54
+  %2 = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dx = getelementptr i8, ptr %i.de, i64 8
-  store i64 0, ptr %i.de, align 1
+  store i56 0, ptr %2, align 1
   store ptr %i.dx, ptr %i.a, align 8, !tbaa !108
   %.pre.i.pre = load ptr, ptr %1, align 8, !tbaa !110
   br label %_ZN7xgboost12_GLOBAL__N_114WritePrimitiveIlEEvT_PSt6vectorIcSaIcEE.exit
@@ -6007,9 +6065,11 @@ _ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.ac
   %i.dz = add nuw i64 %.sroa.speculated.i.i, %i.dp
   %i.ea = tail call i64 @llvm.umin.i64(i64 %i.dz, i64 9223372036854775807) ; 2 uses
   %i.eb = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.ea) #37 ; 5 uses
-  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 2 uses
+  %i.ec = getelementptr inbounds nuw i8, ptr %i.eb, i64 %i.dp ; 3 uses
+  store i8 0, ptr %i.ec, align 1, !tbaa !54
+  %3 = getelementptr inbounds nuw i8, ptr %i.ec, i64 1
+  store i56 0, ptr %3, align 1
   %.not35.i = icmp eq ptr %i.de, %i.dd
-  store i64 0, ptr %i.ec, align 1
   br i1 %.not35.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i, label %bb.ae
 
 bb.ae:                                            ; preds = %_ZNKSt6vectorIcSaIcEE12_M_check_lenEmPKc.exit.i

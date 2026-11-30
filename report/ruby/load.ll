@@ -204,9 +204,9 @@ declare i64 @rb_ary_clear(i64 noundef) local_unnamed_addr #1
 define internal fastcc void @features_index_add(ptr noundef %0, i64 noundef %1, i64 noundef range(i64 1, 0) %2) unnamed_addr #0 !guid !213 {
 bb.a:
   %3 = alloca %struct.features_index_add_single_args, align 8 ; 7 uses
-  %4 = alloca %struct.features_index_add_single_args, align 8 ; 6 uses
+  %4 = alloca %struct.features_index_add_single_args, align 8 ; 7 uses
   %5 = alloca %struct.features_index_add_single_args, align 8 ; 7 uses
-  %6 = alloca %struct.features_index_add_single_args, align 8 ; 9 uses
+  %6 = alloca %struct.features_index_add_single_args, align 8 ; 10 uses
   %i.a = alloca i64, align 8                      ; 3 uses
   store i64 %1, ptr %i.a, align 8, !tbaa !49
   %i.b = call ptr @rb_string_value_ptr(ptr noundef nonnull %i.a) #7 ; 10 uses
@@ -254,8 +254,9 @@ bb.d:                                             ; preds = %.loopexit, %bb.c
   %i.q = trunc i64 %2 to i1                       ; 2 uses
   %i.r = ptrtoint ptr %i.g to i64                 ; 2 uses
   %i.s = getelementptr i8, ptr %0, i64 88         ; 5 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %6, i64 17 ; 2 uses
   %i.v = ptrtoint ptr %6 to i64                   ; 2 uses
   %i.w = ptrtoint ptr %.144 to i64                ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 8
@@ -293,8 +294,9 @@ bb.e:                                             ; preds = %.split.us.split.us
   %.val.i.us.us = load ptr, ptr %i.s, align 8, !tbaa !145
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #7
   store ptr %0, ptr %6, align 8, !tbaa !148
-  store i64 %2, ptr %i.t, align 8, !tbaa !149
-  store i64 0, ptr %i.u, align 8
+  store i64 %2, ptr %7, align 8, !tbaa !149
+  store i8 0, ptr %i.t, align 8, !tbaa !150
+  store i56 0, ptr %i.u, align 1
   %i.ah = call i32 @rb_st_update(ptr noundef %.val.i.us.us, i64 noundef %i.ag, ptr noundef nonnull @features_index_add_single_callback, i64 noundef %i.v) #7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #7
   br label %.split.us.split.us.backedge
@@ -321,8 +323,9 @@ bb.f:                                             ; preds = %.split.us.split
   %.val.i.us = load ptr, ptr %i.s, align 8, !tbaa !145
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #7
   store ptr %0, ptr %6, align 8, !tbaa !148
-  store i64 %2, ptr %i.t, align 8, !tbaa !149
-  store i64 0, ptr %i.u, align 8
+  store i64 %2, ptr %7, align 8, !tbaa !149
+  store i8 0, ptr %i.t, align 8, !tbaa !150
+  store i56 0, ptr %i.u, align 1
   %i.an = call i32 @rb_st_update(ptr noundef %.val.i.us, i64 noundef %i.am, ptr noundef nonnull @features_index_add_single_callback, i64 noundef %i.v) #7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #7
   %i.ao = add i64 %i.ak, %i.w
@@ -332,7 +335,7 @@ bb.f:                                             ; preds = %.split.us.split
   store ptr %0, ptr %5, align 8, !tbaa !148
   store i64 %2, ptr %i.x, align 8, !tbaa !149
   store i8 %.0, ptr %i.y, align 8, !tbaa !150
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.z, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.z, align 1
   %i.aq = call i32 @rb_st_update(ptr noundef %.val.i51.us, i64 noundef %i.ap, ptr noundef nonnull @features_index_add_single_callback, i64 noundef %i.aa) #7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #7
   br label %.split.us.split.backedge
@@ -367,9 +370,11 @@ features_index_add_single.exit55:                 ; preds = %.split65.us
   %i.at = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 %2, ptr %i.at, align 8, !tbaa !149
   %i.au = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %7 = ptrtoint ptr %4 to i64
-  store i64 0, ptr %i.au, align 8
-  %i.av = call i32 @rb_st_update(ptr noundef %.val.i54, i64 noundef %i.as, ptr noundef nonnull @features_index_add_single_callback, i64 noundef %7) #7 ; 0 uses
+  store i8 0, ptr %i.au, align 8, !tbaa !150
+  %8 = getelementptr inbounds nuw i8, ptr %4, i64 17
+  store i56 0, ptr %8, align 1
+  %9 = ptrtoint ptr %4 to i64
+  %i.av = call i32 @rb_st_update(ptr noundef %.val.i54, i64 noundef %i.as, ptr noundef nonnull @features_index_add_single_callback, i64 noundef %9) #7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #7
   br i1 %.not47, label %bb.h, label %features_index_add_single.exit58
 
@@ -385,7 +390,7 @@ features_index_add_single.exit58:                 ; preds = %features_index_add_
   %i.ba = getelementptr inbounds nuw i8, ptr %3, i64 16
   store i8 %.0, ptr %i.ba, align 8, !tbaa !150
   %i.bb = getelementptr inbounds nuw i8, ptr %3, i64 17
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.bb, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.bb, align 1
   %i.bc = ptrtoint ptr %3 to i64
   %i.bd = call i32 @rb_st_update(ptr noundef %.val.i57, i64 noundef %i.ay, ptr noundef nonnull @features_index_add_single_callback, i64 noundef %i.bc) #7 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #7

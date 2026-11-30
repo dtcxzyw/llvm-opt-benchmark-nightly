@@ -202,8 +202,8 @@ declare ptr @proto_tree_add_bitmask_value_with_flags(ptr noundef, ptr noundef, i
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define internal fastcc void @dissect_dcerpc_cn_auth(ptr noundef %0, i32 noundef %1, ptr noundef %2, ptr noundef %3, ptr noundef %4, ptr noundef initializes((0, 3), (4, 9), (12, 56)) %5) unnamed_addr #0 {
 bb.a:
-  %6 = alloca %struct._dcerpc_auth_context, align 8 ; 13 uses
-  %7 = alloca %struct._dcerpc_connection, align 8 ; 8 uses
+  %6 = alloca %struct._dcerpc_auth_context, align 8 ; 14 uses
+  %7 = alloca %struct._dcerpc_connection, align 8 ; 9 uses
   %i.a = alloca i32, align 4                      ; 18 uses
   %i.b = alloca ptr, align 8                      ; 14 uses
   %i.c = alloca i32, align 4                      ; 13 uses
@@ -500,10 +500,12 @@ bb.aa:                                            ; preds = %dcerpc_get_decode_d
 dcerpc_get_transport_salt.exit.i:                 ; preds = %bb.aa, %dcerpc_get_decode_data.exit.i.i
   %.0.i.i = phi i64 [ %i.dp, %bb.aa ], [ 0, %dcerpc_get_decode_data.exit.i.i ]
   store i64 %.0.i.i, ptr %i.dc, align 8
-  %i.dq = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store i32 -1, ptr %i.dq, align 8
-  %i.dr = getelementptr inbounds nuw i8, ptr %7, i64 20
-  store i32 0, ptr %i.dr, align 4
+  %10 = getelementptr inbounds nuw i8, ptr %7, i64 16
+  store i32 -1, ptr %10, align 8
+  %i.dq = getelementptr inbounds nuw i8, ptr %7, i64 20
+  store i8 0, ptr %i.dq, align 4
+  %i.dr = getelementptr inbounds nuw i8, ptr %7, i64 21
+  store i24 0, ptr %i.dr, align 1
   %i.ds = load ptr, ptr @dcerpc_connections, align 8
   %i.dt = call ptr @wmem_map_lookup(ptr noundef %i.ds, ptr noundef nonnull %7) ; 2 uses
   %.not.i143 = icmp eq ptr %i.dt, null
@@ -584,10 +586,12 @@ dcerpc_get_transport_salt.exit.i147:              ; preds = %bb.ag, %dcerpc_get_
   %i.ez = getelementptr inbounds nuw i8, ptr %6, i64 20
   %i.fa = load i32, ptr %i.f, align 4
   store i32 %i.fa, ptr %i.ez, align 4
-  %i.fb = getelementptr inbounds nuw i8, ptr %6, i64 24
-  store i32 -1, ptr %i.fb, align 8
-  %i.fc = getelementptr inbounds nuw i8, ptr %6, i64 28
-  store i32 0, ptr %i.fc, align 4
+  %11 = getelementptr inbounds nuw i8, ptr %6, i64 24
+  store i32 -1, ptr %11, align 8
+  %i.fb = getelementptr inbounds nuw i8, ptr %6, i64 28
+  store i8 0, ptr %i.fb, align 4
+  %i.fc = getelementptr inbounds nuw i8, ptr %6, i64 29
+  store i24 0, ptr %i.fc, align 1
   %i.fd = load ptr, ptr @dcerpc_auths, align 8
   %i.fe = call ptr @wmem_map_lookup(ptr noundef %i.fd, ptr noundef nonnull %6) ; 2 uses
   %.not.i149 = icmp eq ptr %i.fe, null

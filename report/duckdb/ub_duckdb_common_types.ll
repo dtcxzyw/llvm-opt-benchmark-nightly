@@ -205,7 +205,7 @@ bb.ha:                                            ; preds = %_ZN6duckdb12_GLOBAL
 
 bb.hb:                                            ; preds = %_ZN6duckdb12_GLOBAL__N_110TextReader8TryMatchEc.exit475, %bb.ha
   %.sroa.4541.0 = phi i32 [ 0, %bb.ha ], [ %i.auq, %_ZN6duckdb12_GLOBAL__N_110TextReader8TryMatchEc.exit475 ]
-  %i.aoq = load ptr, ptr %i.vn, align 8, !tbaa !1439 ; 5 uses
+  %i.aoq = load ptr, ptr %i.vn, align 8, !tbaa !1439 ; 6 uses
   %i.aor = load ptr, ptr %1, align 8, !tbaa !1438 ; 6 uses
   %i.aos = ptrtoint ptr %i.aoq to i64             ; 2 uses
   %i.aot = ptrtoint ptr %i.aor to i64
@@ -227,8 +227,10 @@ bb.hc:                                            ; preds = %bb.hb
   br i1 %.not28.i.i, label %bb.hd, label %_ZSt27__uninitialized_default_n_aIPcmcET_S1_T0_RSaIT1_E.exit.i.i
 
 _ZSt27__uninitialized_default_n_aIPcmcET_S1_T0_RSaIT1_E.exit.i.i: ; preds = %bb.hc
+  store i8 0, ptr %i.aoq, align 1, !tbaa !878
+  %24 = getelementptr inbounds nuw i8, ptr %i.aoq, i64 1
   %i.apd = getelementptr i8, ptr %i.aoq, i64 4
-  store i32 0, ptr %i.aoq, align 1
+  store i24 0, ptr %24, align 1
   store ptr %i.apd, ptr %i.vn, align 8, !tbaa !1439
   br label %_ZNSt6vectorIcSaIcEE6resizeEm.exit
 
@@ -245,9 +247,11 @@ _ZSt27__uninitialized_default_n_aIPcmcET_S1_T0_RSaIT1_E.exit31.i.i: ; preds = %b
   %i.apf = add nuw i64 %.sroa.speculated.i.i.i, %i.aou
   %i.apg = call i64 @llvm.umin.i64(i64 %i.apf, i64 9223372036854775807) ; 2 uses
   %i.aph = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.apg) #48 ; 5 uses
-  %i.api = getelementptr inbounds nuw i8, ptr %i.aph, i64 %i.aou
+  %i.api = getelementptr inbounds nuw i8, ptr %i.aph, i64 %i.aou ; 2 uses
+  store i8 0, ptr %i.api, align 1, !tbaa !878
+  %25 = getelementptr inbounds nuw i8, ptr %i.api, i64 1
+  store i24 0, ptr %25, align 1
   %.not35.i.i = icmp eq ptr %i.aoq, %i.aor
-  store i32 0, ptr %i.api, align 1
   br i1 %.not35.i.i, label %_ZNSt6vectorIcSaIcEE11_S_relocateEPcS2_S2_RS0_.exit.i.i, label %bb.hf
 
 bb.hf:                                            ; preds = %_ZSt27__uninitialized_default_n_aIPcmcET_S1_T0_RSaIT1_E.exit31.i.i
@@ -650,16 +654,16 @@ bb.a:
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(3) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date23MONTH_NAMES_ABBREVIATEDE, i64 180), ptr noundef nonnull align 1 dereferenceable(3) @.str.46, i64 3, i1 false)
   %i.a = tail call ptr @llvm.invariant.start.p0(i64 192, ptr nonnull @_ZN6duckdb4Date23MONTH_NAMES_ABBREVIATEDE) ; 0 uses
   store i32 7, ptr @_ZN6duckdb4Date11MONTH_NAMESE, align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 11), i8 0, i64 5, i1 false)
+  store i40 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 11), align 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 4), ptr noundef nonnull align 1 dereferenceable(7) @.str.48, i64 7, i1 false)
   store i32 8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 16), align 16, !tbaa !878
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 28), align 4
   store i64 8751164182992414022, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 20), align 4
   store i32 5, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 32), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 41), i8 0, i64 7, i1 false)
+  store i56 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 41), align 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 36), ptr noundef nonnull align 1 dereferenceable(5) @.str.50, i64 5, i1 false)
   store i32 5, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 48), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 57), i8 0, i64 7, i1 false)
+  store i56 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 57), align 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 52), ptr noundef nonnull align 1 dereferenceable(5) @.str.51, i64 5, i1 false)
   store i32 3, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 64), align 16, !tbaa !878
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(9) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 71), i8 0, i64 9, i1 false)
@@ -671,13 +675,13 @@ bb.a:
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 104), align 8
   store i32 2037151050, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 100), align 4
   store i32 6, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 112), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 122), i8 0, i64 6, i1 false)
+  store i48 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 122), align 2
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 116), ptr noundef nonnull align 1 dereferenceable(6) @.str.54, i64 6, i1 false)
   store i32 9, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 128), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 141), i8 0, i64 3, i1 false)
+  store i24 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 141), align 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(9) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 132), ptr noundef nonnull align 1 dereferenceable(9) @.str.55, i64 9, i1 false)
   store i32 7, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 144), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 155), i8 0, i64 5, i1 false)
+  store i40 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 155), align 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 148), ptr noundef nonnull align 1 dereferenceable(7) @.str.56, i64 7, i1 false)
   store i32 8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 160), align 16, !tbaa !878
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 172), align 4
@@ -687,22 +691,22 @@ bb.a:
   store i64 8243102914963531076, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date11MONTH_NAMESE, i64 180), align 4
   %i.b = tail call ptr @llvm.invariant.start.p0(i64 192, ptr nonnull @_ZN6duckdb4Date11MONTH_NAMESE) ; 0 uses
   store i32 6, ptr @_ZN6duckdb4Date9DAY_NAMESE, align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 10), i8 0, i64 6, i1 false)
+  store i48 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 10), align 2
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 4), ptr noundef nonnull align 1 dereferenceable(6) @.str.60, i64 6, i1 false)
   store i32 6, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 16), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 26), i8 0, i64 6, i1 false)
+  store i48 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 26), align 2
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 20), ptr noundef nonnull align 1 dereferenceable(6) @.str.61, i64 6, i1 false)
   store i32 7, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 32), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 43), i8 0, i64 5, i1 false)
+  store i40 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 43), align 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 36), ptr noundef nonnull align 1 dereferenceable(7) @.str.62, i64 7, i1 false)
   store i32 9, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 48), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 61), i8 0, i64 3, i1 false)
+  store i24 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 61), align 1
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(9) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 52), ptr noundef nonnull align 1 dereferenceable(9) @.str.63, i64 9, i1 false)
   store i32 8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 64), align 16, !tbaa !878
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 76), align 4
   store i64 8746382398334527572, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 68), align 4
   store i32 6, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 80), align 16, !tbaa !878
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 90), i8 0, i64 6, i1 false)
+  store i48 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 90), align 2
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 84), ptr noundef nonnull align 1 dereferenceable(6) @.str.65, i64 6, i1 false)
   store i32 8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 96), align 16, !tbaa !878
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_ZN6duckdb4Date9DAY_NAMESE, i64 108), align 4

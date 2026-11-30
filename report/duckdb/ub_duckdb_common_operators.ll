@@ -205,8 +205,8 @@ define linkonce_odr { i64, ptr } @_ZN6duckdb12StringAsTimeILb1EEENS_8string_tENS
 bb.a:
   %2 = alloca %"struct.duckdb::string_t", align 8 ; 13 uses
   %i.a = alloca [4 x i32], align 16               ; 7 uses
-  %i.b = alloca [10 x i8], align 1                ; 6 uses
-  %i.c = alloca [6 x i8], align 1                 ; 5 uses
+  %i.b = alloca [10 x i8], align 8                ; 7 uses
+  %i.c = alloca [6 x i8], align 8                 ; 5 uses
   %i.d = srem i64 %0, 1000                        ; 2 uses
   %i.e = trunc nsw i64 %i.d to i32
   %i.f = mul nsw i32 %i.e, 1000
@@ -217,9 +217,9 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 12 ; 3 uses
   call void @_ZN6duckdb4Time7ConvertENS_7dtime_tERiS2_S2_S2_(i64 %i.g, ptr noundef nonnull align 4 dereferenceable(4) %i.a, ptr noundef nonnull align 4 dereferenceable(4) %i.h, ptr noundef nonnull align 4 dereferenceable(4) %i.i, ptr noundef nonnull align 4 dereferenceable(4) %i.j)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.b, i8 0, i64 10, i1 false)
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(10) %i.b, i8 0, i64 10, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #28
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.c, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.c, align 8
   %i.k = load i32, ptr %i.j, align 4, !tbaa !89   ; 2 uses
   %i.l = icmp eq i32 %i.k, 0
   br i1 %i.l, label %_ZN6duckdb16TimeToStringCast6LengthEPiPc.exit, label %bb.b
@@ -241,7 +241,9 @@ bb.c:                                             ; preds = %_ZN6duckdb16TimeToS
   br i1 %.not19, label %.preheader.i, label %_ZN6duckdb16TimeToStringCast12FormatMicrosEiPc.exit
 
 .preheader.i:                                     ; preds = %bb.c
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.b, i8 48, i64 6, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 5
+  store i8 48, ptr %3, align 1, !tbaa !201
+  store i40 206966894640, ptr %i.b, align 8, !tbaa !201
   br label %_ZN6duckdb16TimeToStringCast12FormatMicrosEiPc.exit
 
 _ZN6duckdb16TimeToStringCast12FormatMicrosEiPc.exit: ; preds = %.preheader.i, %bb.c
@@ -367,12 +369,12 @@ bb.k:                                             ; preds = %_ZN6duckdb16TimeToS
   %.sroa.gep43 = getelementptr inbounds nuw i8, ptr %i.x, i64 9
   %.sroa.sel44 = select i1 %i.z, ptr %.sroa.gep42, ptr %.sroa.gep43
   %i.bh = add i64 %.0, -9
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.sroa.sel44, ptr nonnull align 1 %i.b, i64 %i.bh, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %.sroa.sel44, ptr nonnull align 8 %i.b, i64 %i.bh, i1 false)
   br label %_ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit
 
 _ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit: ; preds = %_ZN6duckdb16TimeToStringCast15FormatTwoDigitsEPci.exit15.i.i, %bb.k
   %i.bi = getelementptr inbounds nuw i8, ptr %i.ab, i64 %.0
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bi, ptr nonnull align 1 %i.c, i64 %.016, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bi, ptr nonnull align 8 %i.c, i64 %.016, i1 false)
   %i.bj = load i32, ptr %2, align 8, !tbaa !201   ; 2 uses
   %i.bk = icmp ult i32 %i.bj, 13
   br i1 %i.bk, label %bb.l, label %bb.m
@@ -410,7 +412,7 @@ bb.a:
   %4 = alloca %"struct.duckdb::dtime_t", align 8  ; 4 uses
   %i.a = alloca [3 x i32], align 4                ; 8 uses
   %i.b = alloca [4 x i32], align 16               ; 7 uses
-  %i.c = alloca [6 x i8], align 1                 ; 5 uses
+  %i.c = alloca [6 x i8], align 8                 ; 5 uses
   switch i64 %0, label %bb.d [
     i64 9223372036854775807, label %bb.b
     i64 -9223372036854775807, label %bb.c
@@ -442,7 +444,7 @@ bb.d:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 12 ; 2 uses
   call void @_ZN6duckdb4Time7ConvertENS_7dtime_tERiS2_S2_S2_(i64 %.sroa.0.0.copyload, ptr noundef nonnull align 4 dereferenceable(4) %i.b, ptr noundef nonnull align 4 dereferenceable(4) %i.j, ptr noundef nonnull align 4 dereferenceable(4) %i.k, ptr noundef nonnull align 4 dereferenceable(4) %i.l)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #28
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.c, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.c, align 8
   %i.m = load i32, ptr %i.a, align 4, !tbaa !89   ; 3 uses
   %i.n = icmp slt i32 %i.m, 1                     ; 2 uses
   br i1 %i.n, label %bb.e, label %_ZN6duckdb16DateToStringCast6LengthEPiRmRb.exit
@@ -584,7 +586,7 @@ bb.m:                                             ; preds = %_ZN6duckdb16TimeToS
   store i8 46, ptr %i.ci, align 1, !tbaa !201
   %i.cj = getelementptr inbounds nuw i8, ptr %i.au, i64 10
   %i.ck = add i64 %.0.i.i23, -9
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.cj, ptr nonnull align 1 %i.c, i64 %i.ck, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.cj, ptr nonnull align 8 %i.c, i64 %i.ck, i1 false)
   br label %_ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit
 
 _ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit: ; preds = %_ZN6duckdb16TimeToStringCast15FormatTwoDigitsEPci.exit15.i.i, %bb.m
@@ -632,8 +634,8 @@ bb.a:
   %i.a = alloca i32, align 4                      ; 7 uses
   %i.b = alloca [3 x i32], align 4                ; 8 uses
   %i.c = alloca [4 x i32], align 16               ; 7 uses
-  %i.d = alloca [6 x i8], align 1                 ; 6 uses
-  %i.e = alloca [6 x i8], align 1                 ; 5 uses
+  %i.d = alloca [6 x i8], align 8                 ; 7 uses
+  %i.e = alloca [6 x i8], align 8                 ; 5 uses
   switch i64 %0, label %bb.d [
     i64 9223372036854775807, label %bb.b
     i64 -9223372036854775807, label %bb.c
@@ -670,9 +672,9 @@ bb.d:                                             ; preds = %bb.a
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 12 ; 3 uses
   call void @_ZN6duckdb4Time7ConvertENS_7dtime_tERiS2_S2_S2_(i64 %.sroa.0.0.copyload, ptr noundef nonnull align 4 dereferenceable(4) %i.c, ptr noundef nonnull align 4 dereferenceable(4) %i.n, ptr noundef nonnull align 4 dereferenceable(4) %i.o, ptr noundef nonnull align 4 dereferenceable(4) %i.p)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #28
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.d, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.d, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #28
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.e, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.e, align 8
   %i.q = load i32, ptr %i.b, align 4, !tbaa !89   ; 3 uses
   %i.r = icmp slt i32 %i.q, 1                     ; 2 uses
   br i1 %i.r, label %bb.e, label %_ZN6duckdb16DateToStringCast6LengthEPiRmRb.exit
@@ -719,7 +721,9 @@ bb.g:                                             ; preds = %_ZN6duckdb16TimeToS
   br i1 %.not22, label %.preheader.i, label %_ZN6duckdb16TimeToStringCast12FormatMicrosEiPc.exit
 
 .preheader.i:                                     ; preds = %bb.g
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.d, i8 48, i64 6, i1 false)
+  %5 = getelementptr inbounds nuw i8, ptr %i.d, i64 5
+  store i8 48, ptr %5, align 1, !tbaa !201
+  store i40 206966894640, ptr %i.d, align 8, !tbaa !201
   br label %_ZN6duckdb16TimeToStringCast12FormatMicrosEiPc.exit
 
 _ZN6duckdb16TimeToStringCast12FormatMicrosEiPc.exit: ; preds = %.preheader.i, %bb.g
@@ -837,12 +841,12 @@ bb.o:                                             ; preds = %_ZN6duckdb16TimeToS
   store i8 46, ptr %i.cs, align 1, !tbaa !201
   %i.ct = getelementptr inbounds nuw i8, ptr %i.be, i64 10
   %i.cu = add i64 %.0, -9
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ct, ptr nonnull align 1 %i.d, i64 %i.cu, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ct, ptr nonnull align 8 %i.d, i64 %i.cu, i1 false)
   br label %_ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit
 
 _ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit: ; preds = %_ZN6duckdb16TimeToStringCast15FormatTwoDigitsEPci.exit15.i.i, %bb.o
   %i.cv = getelementptr inbounds nuw i8, ptr %i.bf, i64 %.0
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.cv, ptr nonnull align 1 %i.e, i64 %.020, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.cv, ptr nonnull align 8 %i.e, i64 %.020, i1 false)
   %i.cw = load i32, ptr %2, align 8, !tbaa !201   ; 2 uses
   %i.cx = icmp ult i32 %i.cw, 13
   br i1 %i.cx, label %bb.p, label %bb.q
@@ -1245,7 +1249,7 @@ bb.a:
   %4 = alloca %"struct.duckdb::dtime_t", align 8  ; 4 uses
   %i.a = alloca [3 x i32], align 4                ; 8 uses
   %i.b = alloca [4 x i32], align 16               ; 7 uses
-  %i.c = alloca [6 x i8], align 1                 ; 5 uses
+  %i.c = alloca [6 x i8], align 8                 ; 5 uses
   switch i64 %0, label %bb.d [
     i64 9223372036854775807, label %bb.b
     i64 -9223372036854775807, label %bb.c
@@ -1277,7 +1281,7 @@ bb.d:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 12 ; 2 uses
   call void @_ZN6duckdb4Time7ConvertENS_7dtime_tERiS2_S2_S2_(i64 %.sroa.0.0.copyload, ptr noundef nonnull align 4 dereferenceable(4) %i.b, ptr noundef nonnull align 4 dereferenceable(4) %i.j, ptr noundef nonnull align 4 dereferenceable(4) %i.k, ptr noundef nonnull align 4 dereferenceable(4) %i.l)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #28
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.c, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.c, align 8
   %i.m = load i32, ptr %i.a, align 4, !tbaa !89   ; 3 uses
   %i.n = icmp slt i32 %i.m, 1                     ; 2 uses
   br i1 %i.n, label %bb.e, label %_ZN6duckdb16DateToStringCast6LengthEPiRmRb.exit
@@ -1420,7 +1424,7 @@ bb.m:                                             ; preds = %_ZN6duckdb16TimeToS
   store i8 46, ptr %i.cj, align 1, !tbaa !201
   %i.ck = getelementptr inbounds nuw i8, ptr %i.aw, i64 9
   %i.cl = add i64 %.0.i.i24, -9
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ck, ptr nonnull align 1 %i.c, i64 %i.cl, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ck, ptr nonnull align 8 %i.c, i64 %i.cl, i1 false)
   br label %_ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit
 
 _ZN6duckdb16TimeToStringCast6FormatEPcmPiS1_.exit: ; preds = %_ZN6duckdb16TimeToStringCast15FormatTwoDigitsEPci.exit15.i.i, %bb.m

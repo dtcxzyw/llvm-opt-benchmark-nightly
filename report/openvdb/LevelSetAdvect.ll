@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.g
   %i.p = zext i32 %2 to i64                       ; 2 uses
   %i.q = mul nuw nsw i64 %i.p, 6                  ; 6 uses
   %i.r = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.q) #29 ; 10 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.r, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.r, align 2
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 6 ; 3 uses
   %i.t = add nsw i64 %i.p, -1                     ; 2 uses
   %i.u = icmp eq i64 %i.t, 0

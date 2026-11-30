@@ -205,27 +205,28 @@ define hidden void @VP8SetIntra16Mode(ptr nofree noundef readonly captures(none)
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !36   ; 2 uses
-  %2 = trunc i32 %1 to i8                         ; 4 uses
+  %2 = and i32 %1, 255
+  %3 = mul nuw i32 %2, 16843009                   ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.b, i8 %2, i64 4, i1 false)
+  store i32 %3, ptr %i.b, align 1
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !16
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 56
   %i.f = load i32, ptr %i.e, align 8, !tbaa !35
   %i.g = sext i32 %i.f to i64
   %i.h = getelementptr inbounds i8, ptr %i.b, i64 %i.g ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.h, i8 %2, i64 4, i1 false)
+  store i32 %3, ptr %i.h, align 1
   %i.i = load ptr, ptr %i.c, align 8, !tbaa !16
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 56
   %i.k = load i32, ptr %i.j, align 8, !tbaa !35
   %i.l = sext i32 %i.k to i64
   %i.m = getelementptr inbounds i8, ptr %i.h, i64 %i.l ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.m, i8 %2, i64 4, i1 false)
+  store i32 %3, ptr %i.m, align 1
   %i.n = load ptr, ptr %i.c, align 8, !tbaa !16
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 56
   %i.p = load i32, ptr %i.o, align 8, !tbaa !35
   %i.q = sext i32 %i.p to i64
   %i.r = getelementptr inbounds i8, ptr %i.m, i64 %i.q
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.r, i8 %2, i64 4, i1 false)
+  store i32 %3, ptr %i.r, align 1
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !41   ; 2 uses
   %i.u = load i8, ptr %i.t, align 4

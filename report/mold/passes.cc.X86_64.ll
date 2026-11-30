@@ -205,14 +205,12 @@ bb.k:                                             ; preds = %bb.j
 
 _ZNSt6vectorIN4mold6ElfSymINS0_6X86_64EEESaIS3_EE6resizeEm.exit: ; preds = %bb.h, %bb.i, %bb.j, %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
-  %i.cm = tail call noundef ptr @_ZN4mold13ArenaResource8allocateEmm(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i64 noundef 40, i64 noundef 8) #16 ; 6 uses
+  %i.cm = tail call noundef ptr @_ZN4mold13ArenaResource8allocateEmm(ptr noundef nonnull align 8 dereferenceable(16) %i.c, i64 noundef 40, i64 noundef 8) #16 ; 5 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %i.cm, i64 20
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.cm, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.cn, align 4, !tbaa !568
   %i.co = getelementptr inbounds nuw i8, ptr %i.cm, i64 28
   store i16 -1, ptr %i.co, align 4, !tbaa !569
-  %2 = getelementptr inbounds nuw i8, ptr %i.cm, i64 30
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %2, i8 0, i64 6, i1 false)
   store ptr %i.cm, ptr %i.b, align 8, !tbaa !570
   %i.cp = getelementptr inbounds nuw i8, ptr %i.az, i64 64 ; 2 uses
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !571 ; 5 uses
@@ -615,7 +613,7 @@ bb.ar:                                            ; preds = %_ZN4mold10ShardedMa
   %i.hk = getelementptr inbounds nuw i8, ptr %i.hh, i64 28
   store i16 -1, ptr %i.hk, align 4, !tbaa !569
   %i.hl = getelementptr inbounds nuw i8, ptr %i.hh, i64 30
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.hl, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.hl, align 2
   %i.hm = getelementptr inbounds nuw i8, ptr %i.hh, i64 40
   store i64 %.sroa.01.0.copyload.i.i.i.i.fr.i.i.i, ptr %i.hm, align 8, !tbaa !594
   %.sroa.2.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.hh, i64 48

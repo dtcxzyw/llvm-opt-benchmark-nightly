@@ -205,7 +205,7 @@ _ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i: ; preds
   store ptr %i.aa, ptr %i.as, align 8, !tbaa !501
   %i.au = load ptr, ptr %i.z, align 8, !tbaa !491 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.av, i8 1, i64 3, i1 false), !tbaa !717
+  store i24 65793, ptr %i.av, align 1, !tbaa !717
   br i1 %i.ak, label %bb.j, label %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
 
 bb.j:                                             ; preds = %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i
@@ -516,7 +516,7 @@ _ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i: ; preds
   store ptr %i.ai, ptr %i.ba, align 8, !tbaa !501
   %i.bc = load ptr, ptr %i.ah, align 8, !tbaa !491 ; 2 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bc, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.bd, i8 1, i64 3, i1 false), !tbaa !717
+  store i24 65793, ptr %i.bd, align 1, !tbaa !717
   br i1 %i.as, label %bb.k, label %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
 
 bb.k:                                             ; preds = %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i
@@ -637,7 +637,7 @@ _ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i32: ; pre
   store ptr %i.cc, ptr %i.cu, align 8, !tbaa !501
   %i.cw = load ptr, ptr %i.cb, align 8, !tbaa !491 ; 2 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cw, i64 160
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.cx, i8 1, i64 3, i1 false), !tbaa !717
+  store i24 65793, ptr %i.cx, align 1, !tbaa !717
   br i1 %i.cm, label %bb.s, label %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i35
 
 bb.s:                                             ; preds = %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i32
@@ -1040,7 +1040,7 @@ _ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i: ; preds
   %i.x = getelementptr inbounds nuw i8, ptr %i.r, i64 163
   store i8 0, ptr %i.x, align 1, !tbaa !495
   %i.y = getelementptr inbounds nuw i8, ptr %i.r, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.y, i8 1, i64 3, i1 false), !tbaa !717
+  store i24 65793, ptr %i.y, align 8, !tbaa !717
   br label %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
 
 bb.j:                                             ; preds = %.noexc
@@ -1054,7 +1054,7 @@ bb.j:                                             ; preds = %.noexc
   %i.ad = getelementptr inbounds nuw i8, ptr %.pre.i, i64 163
   store i8 0, ptr %i.ad, align 1, !tbaa !495
   %i.ae = getelementptr inbounds nuw i8, ptr %.pre.i, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.ae, i8 1, i64 3, i1 false), !tbaa !717
+  store i24 65793, ptr %i.ae, align 8, !tbaa !717
   %i.af = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.z) #40 ; 0 uses
   %.pre20.i = load ptr, ptr %i.q, align 8, !tbaa !491
   br label %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
@@ -1457,7 +1457,7 @@ _ZN4asio6detail27conditionally_enabled_mutex11scoped_lockC2ERS1_.exit.i: ; preds
   %i.o = getelementptr inbounds nuw i8, ptr %i.i, i64 163
   store i8 0, ptr %i.o, align 1, !tbaa !495
   %i.p = getelementptr inbounds nuw i8, ptr %i.i, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.p, i8 1, i64 3, i1 false), !tbaa !717
+  store i24 65793, ptr %i.p, align 8, !tbaa !717
   br label %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i
 
 bb.f:                                             ; preds = %bb.e
@@ -1471,7 +1471,7 @@ bb.f:                                             ; preds = %bb.e
   %i.u = getelementptr inbounds nuw i8, ptr %.pre.i, i64 163
   store i8 0, ptr %i.u, align 1, !tbaa !495
   %i.v = getelementptr inbounds nuw i8, ptr %.pre.i, i64 160
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.v, i8 1, i64 3, i1 false), !tbaa !717
+  store i24 65793, ptr %i.v, align 8, !tbaa !717
   %i.w = tail call i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.q) #40 ; 0 uses
   %.pre20.i = load ptr, ptr %i.h, align 8, !tbaa !491
   br label %_ZN4asio6detail27conditionally_enabled_mutex11scoped_lockD2Ev.exit.i

@@ -206,9 +206,8 @@ bb.a:
   store ptr %i.l, ptr %i.l, align 8, !tbaa !273
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 160
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 168
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 4 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, i8 0, i64 32, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.p, i8 0, i64 24, i1 false)
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 3 uses
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.n, i8 0, i64 56, i1 false)
   %i.q = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #43
           to label %bb.d unwind label %bb.b       ; 3 uses
 

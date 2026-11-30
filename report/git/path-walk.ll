@@ -66,7 +66,7 @@ prepare_filters.exit:
 define dso_local i32 @walk_objects_by_path(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %1 = alloca %struct.hashmap_iter, align 8       ; 5 uses
-  %2 = alloca %struct.path_walk_context, align 8  ; 25 uses
+  %2 = alloca %struct.path_walk_context, align 8  ; 26 uses
   %3 = alloca %struct.hashmap_iter, align 8       ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
   %i.a = load ptr, ptr %0, align 8, !tbaa !17     ; 2 uses
@@ -97,12 +97,14 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 144
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %i.m, i8 0, i64 88, i1 false)
   store ptr @cmp_strmap_entry, ptr %i.p, align 8, !tbaa !112
-  %i.q = getelementptr inbounds nuw i8, ptr %2, i64 176
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 176
+  store i8 1, ptr %4, align 8
+  %i.q = getelementptr inbounds nuw i8, ptr %2, i64 192
   store i8 1, ptr %i.q, align 8
-  %i.r = getelementptr inbounds nuw i8, ptr %2, i64 192
-  store i8 1, ptr %i.r, align 8
-  %i.s = getelementptr inbounds nuw i8, ptr %2, i64 200 ; 3 uses
-  store i64 0, ptr %i.s, align 8
+  %i.r = getelementptr inbounds nuw i8, ptr %2, i64 200 ; 3 uses
+  store i8 0, ptr %i.r, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %2, i64 201
+  store i56 0, ptr %i.s, align 1
   call void (ptr, i32, ptr, ptr, ptr, ...) @trace2_region_enter_fl(ptr noundef nonnull @.str, i32 noundef 716, ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.2, ptr noundef %i.c) #12
   %i.t = load ptr, ptr %0, align 8, !tbaa !17
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 112 ; 2 uses
@@ -148,9 +150,9 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not87, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %i.al = load i8, ptr %i.s, align 8
+  %i.al = load i8, ptr %i.r, align 8
   %i.am = or i8 %i.al, 1
-  store i8 %i.am, ptr %i.s, align 8
+  store i8 %i.am, ptr %i.r, align 8
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.e, %bb.f, %bb.g, %bb.d

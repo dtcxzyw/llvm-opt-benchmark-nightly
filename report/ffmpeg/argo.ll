@@ -205,26 +205,28 @@ bb.s:                                             ; preds = %bb.q
   %i.fd = getelementptr inbounds nuw i8, ptr %i.ey, i64 1
   store ptr %i.fd, ptr %i.dc, align 8, !tbaa !88
   %i.fe = load i8, ptr %i.ey, align 1, !tbaa !89
+  %4 = zext i8 %i.fe to i64
+  %5 = mul nuw i64 %4, 72340172838076673
   br label %bytestream2_get_byte.exit374.i
 
 bytestream2_get_byte.exit374.i:                   ; preds = %bb.s, %bb.r
-  %.0.i373.i = phi i8 [ 0, %bb.r ], [ %i.fe, %bb.s ] ; 8 uses
+  %.0.i373.i = phi i64 [ 0, %bb.r ], [ %5, %bb.s ] ; 8 uses
   %i.ff = getelementptr inbounds nuw i8, ptr %.0270517.i, i64 %indvars.iv566.i ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.ff, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.ff, align 1
   %i.fg = getelementptr inbounds i8, ptr %i.ff, i64 %i.dr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.fg, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.fg, align 1
   %i.fh = getelementptr inbounds i8, ptr %i.fg, i64 %i.dr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.fh, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.fh, align 1
   %i.fi = getelementptr inbounds i8, ptr %i.fh, i64 %i.dr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.fi, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.fi, align 1
   %i.fj = getelementptr inbounds i8, ptr %i.fi, i64 %i.dr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.fj, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.fj, align 1
   %i.fk = getelementptr inbounds i8, ptr %i.fj, i64 %i.dr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.fk, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.fk, align 1
   %i.fl = getelementptr inbounds i8, ptr %i.fk, i64 %i.dr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.fl, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.fl, align 1
   %i.fm = getelementptr inbounds i8, ptr %i.fl, i64 %i.dr
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.fm, i8 %.0.i373.i, i64 8, i1 false)
+  store i64 %.0.i373.i, ptr %i.fm, align 1
   %indvars.iv.next567.i = add nuw nsw i64 %indvars.iv566.i, 8 ; 2 uses
   %i.fn = icmp slt i64 %indvars.iv.next567.i, %i.ef
   br i1 %i.fn, label %bb.q, label %._crit_edge516.i, !llvm.loop !48

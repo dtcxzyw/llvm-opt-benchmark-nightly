@@ -205,14 +205,12 @@ _ZN3tbb6detail2d117concurrent_vectorISt10unique_ptrIN4mold10ObjectFileINS4_6X86_
   %i.bl = getelementptr inbounds nuw i8, ptr %i.p, i64 88
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %i.bl, ptr noundef nonnull align 8 dereferenceable(32) %1)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #20
-  %i.bm = call noundef ptr @_ZN4mold13ArenaResource8allocateEmm(ptr noundef nonnull align 8 dereferenceable(16) %i.o, i64 noundef 40, i64 noundef 8) #20 ; 6 uses
+  %i.bm = call noundef ptr @_ZN4mold13ArenaResource8allocateEmm(ptr noundef nonnull align 8 dereferenceable(16) %i.o, i64 noundef 40, i64 noundef 8) #20 ; 5 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bm, i64 20
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.bm, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.bn, align 4, !tbaa !577
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bm, i64 28
   store i16 -1, ptr %i.bo, align 4, !tbaa !578
-  %11 = getelementptr inbounds nuw i8, ptr %i.bm, i64 30
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %11, i8 0, i64 6, i1 false)
   store ptr %i.bm, ptr %i.a, align 8, !tbaa !161
   %i.bp = getelementptr inbounds nuw i8, ptr %i.p, i64 64 ; 2 uses
   %i.bq = load ptr, ptr %i.bp, align 8, !tbaa !162 ; 5 uses

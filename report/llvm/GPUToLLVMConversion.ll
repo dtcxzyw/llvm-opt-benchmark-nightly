@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %"class.mlir::OperationName", align 8 ; 4 uses
   %5 = alloca %"class.llvm::SmallVector.437", align 8 ; 8 uses
   %i.a = alloca i8, align 1                       ; 3 uses
-  %6 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 13 uses
+  %6 = alloca %"class.mlir::GreedyRewriteConfig", align 8 ; 15 uses
   %7 = alloca %"class.mlir::RewritePatternSet", align 8 ; 22 uses
   %8 = alloca %"class.mlir::PatternBenefit", align 2 ; 2 uses
   %9 = alloca %"class.mlir::PatternBenefit", align 2 ; 2 uses
@@ -258,11 +258,13 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #25
   call void @_ZN4mlir23FrozenRewritePatternSetC1EONS_17RewritePatternSetEN4llvm8ArrayRefINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESB_(ptr noundef nonnull align 8 dereferenceable(16) %10, ptr noundef nonnull align 8 dereferenceable(176) %7, ptr null, i64 0, ptr null, i64 0) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
-  %.sroa.12.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 51
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %.sroa.12.0..sroa_idx.a, i8 0, i64 5, i1 false)
-  %.sroa.456.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12) %6, i8 0, i64 12, i1 false)
-  store i32 2, ptr %.sroa.456.0..sroa_idx.a, align 4
+  store ptr null, ptr %6, align 8
+  %.sroa.12.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 8
+  store i8 0, ptr %.sroa.12.0..sroa_idx.a, align 8
+  %.sroa.456.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 9
+  store i24 0, ptr %.sroa.456.0..sroa_idx.a, align 1
+  %.sroa.456.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 12
+  store i32 2, ptr %.sroa.456.0..sroa_idx, align 4
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 16
   store i64 10, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 24
@@ -271,10 +273,12 @@ bb.a:
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 48
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
   store i8 1, ptr %.sroa.9.0..sroa_idx, align 8
-  %.sroa.10.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 49
-  store i8 1, ptr %.sroa.10.0..sroa_idx.a, align 1
-  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 50
-  store i8 0, ptr %.sroa.11.0..sroa_idx, align 2
+  %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 49
+  store i8 1, ptr %.sroa.10.0..sroa_idx, align 1
+  %.sroa.10.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %6, i64 50
+  store i8 0, ptr %.sroa.10.0..sroa_idx.a, align 2
+  %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 51
+  store i40 0, ptr %.sroa.11.0..sroa_idx, align 1
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 44
   %i.y = load i32, ptr %i.x, align 4              ; 3 uses
   %i.z = and i32 %i.y, 8388607                    ; 2 uses

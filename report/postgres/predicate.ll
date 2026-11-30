@@ -114,7 +114,7 @@ bb.a:
   %4 = alloca %struct.ShmemHashOpts, align 8      ; 10 uses
   %5 = alloca %struct.ShmemStructOpts, align 8    ; 5 uses
   %6 = alloca %struct.ShmemStructOpts, align 8    ; 5 uses
-  %7 = alloca %struct.SlruOpts, align 8           ; 14 uses
+  %7 = alloca %struct.SlruOpts, align 8           ; 15 uses
   %8 = alloca %struct.ShmemStructOpts, align 8    ; 5 uses
   %i.a = load i32, ptr @max_predicate_locks_per_xact, align 4
   %i.b = sext i32 %i.a to i64
@@ -239,9 +239,11 @@ bb.a:
   %i.bm = getelementptr inbounds nuw i8, ptr %7, i64 64
   store ptr @.str.23, ptr %i.bm, align 8
   %i.bn = getelementptr inbounds nuw i8, ptr %7, i64 72
-  %i.bo = getelementptr inbounds nuw i8, ptr %7, i64 80
-  store i64 0, ptr %i.bn, align 8
-  store ptr @SerialPagePrecedesLogically, ptr %i.bo, align 8
+  store i8 0, ptr %i.bn, align 8
+  %i.bo = getelementptr inbounds nuw i8, ptr %7, i64 73
+  store i56 0, ptr %i.bo, align 1
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 80
+  store ptr @SerialPagePrecedesLogically, ptr %9, align 8
   %i.bp = getelementptr inbounds nuw i8, ptr %7, i64 88
   store ptr @serial_errdetail_for_io_error, ptr %i.bp, align 8
   %i.bq = getelementptr inbounds nuw i8, ptr %7, i64 96

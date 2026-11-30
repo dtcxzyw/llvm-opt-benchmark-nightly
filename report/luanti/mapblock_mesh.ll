@@ -205,7 +205,7 @@ bb.as:                                            ; preds = %_ZN13PreMeshBuffera
   %i.ol = phi i64 [ %.pr, %.lr.ph75.ithread-pre-split ], [ 0, %.lr.ph75.i.preheader ]
   %i.om = phi ptr [ %i.wo, %.lr.ph75.ithread-pre-split ], [ %i.ip, %.lr.ph75.i.preheader ]
   %.073.i = phi i64 [ %i.wm, %.lr.ph75.ithread-pre-split ], [ 0, %.lr.ph75.i.preheader ] ; 4 uses
-  %i.on = getelementptr inbounds nuw [96 x i8], ptr %i.om, i64 %.073.i ; 32 uses
+  %i.on = getelementptr inbounds nuw [96 x i8], ptr %i.om, i64 %.073.i ; 31 uses
   %.not.not.i = icmp eq i64 %i.ol, 0
   br i1 %.not.not.i, label %bb.at, label %bb.az
 
@@ -541,22 +541,20 @@ bb.bo:                                            ; preds = %_ZNSt13unordered_ma
   br i1 %i.vy, label %bb.bp, label %bb.bs
 
 bb.bp:                                            ; preds = %bb.bo
-  %.sroa.12.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 26
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.12.0..sroa_idx.i, i8 0, i64 6, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(18) %i.on, i8 0, i64 18, i1 false)
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 18
   store i16 1, ptr %.sroa.6.0..sroa_idx.i, align 2, !tbaa !42
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 20
   store i16 0, ptr %.sroa.7.0..sroa_idx.i, align 4, !tbaa !42
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 22
-  store <4 x i8> <i8 0, i8 97, i8 1, i8 0>, ptr %.sroa.8.0..sroa_idx.i, align 2, !tbaa !49
-  %.sroa.1243.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 32
-  store ptr null, ptr %.sroa.1243.0..sroa_idx.i, align 8, !tbaa !244
-  %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 40
-  store i32 0, ptr %.sroa.13.0..sroa_idx.i, align 8, !tbaa !46
-  %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 44
-  store i8 0, ptr %.sroa.14.0..sroa_idx.i, align 4, !tbaa !59
+  store i8 0, ptr %.sroa.8.0..sroa_idx.i, align 2, !tbaa !243
+  %.sroa.1243.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 23
+  store i8 97, ptr %.sroa.1243.0..sroa_idx.i, align 1, !tbaa !49
+  %.sroa.13.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 24
+  store i8 1, ptr %.sroa.13.0..sroa_idx.i, align 8, !tbaa !49
+  %.sroa.14.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.on, i64 25
   %11 = getelementptr inbounds nuw i8, ptr %i.on, i64 48 ; 2 uses
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(20) %.sroa.14.0..sroa_idx.i, i8 0, i64 20, i1 false)
   %i.vz = load ptr, ptr %11, align 8, !tbaa !246  ; 3 uses
   %i.wa = getelementptr inbounds nuw i8, ptr %i.on, i64 64
   %i.wb = load ptr, ptr %i.wa, align 8, !tbaa !247
@@ -591,7 +589,7 @@ bb.bs:                                            ; preds = %bb.bo
   store i64 %.073.i, ptr %i.vu, align 8, !tbaa !422
   br label %_ZN13PreMeshBufferD2Ev.exit.i
 
-_ZN13PreMeshBufferD2Ev.exit.i:                    ; preds = %_ZNSt6vectorItSaItEEaSEOS1_.exit.i.i, %bb.br, %bb.bs, %_ZNSt13unordered_mapI9TileLayermSt4hashIS0_ESt8equal_toIS0_ESaISt4pairIKS0_mEEEixERS6_.exit.i
+_ZN13PreMeshBufferD2Ev.exit.i:                    ; preds = %bb.bs, %bb.br, %_ZNSt6vectorItSaItEEaSEOS1_.exit.i.i, %_ZNSt13unordered_mapI9TileLayermSt4hashIS0_ESt8equal_toIS0_ESaISt4pairIKS0_mEEEixERS6_.exit.i
   %i.wm = add nuw i64 %.073.i, 1                  ; 2 uses
   %i.wn = load ptr, ptr %i.iq, align 8, !tbaa !257 ; 6 uses
   %i.wo = load ptr, ptr %indvars.iv.sroa.phi, align 8, !tbaa !256 ; 5 uses

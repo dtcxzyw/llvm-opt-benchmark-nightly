@@ -204,7 +204,7 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 4 uses
   %i.b = alloca [56 x i8], align 8                ; 4 uses
   %i.c = alloca [24 x i8], align 8                ; 7 uses
-  %i.d = alloca [32 x i8], align 8                ; 9 uses
+  %i.d = alloca [32 x i8], align 8                ; 8 uses
   %i.e = alloca [2344 x i8], align 8              ; 7 uses
   %.sroa.66.i = alloca [48 x i8], align 8         ; 8 uses
   %.sroa.88.i = alloca [2288 x i8], align 8       ; 5 uses
@@ -425,7 +425,6 @@ bb.x:                                             ; preds = %bb.v
   %.sroa.514.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %.sroa.615.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 17
   %i.bn = getelementptr inbounds nuw i8, ptr %i.d, i64 24
-  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 26
   %.sroa.417.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 2 uses
   %.sroa.518.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 56
   %.sroa.6.i.sroa.7.0..sroa.66.i.sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.66.i, i64 1 ; 2 uses
@@ -607,8 +606,7 @@ bb.ak:                                            ; preds = %bb.z
   store ptr null, ptr %i.d, align 8, !noalias !1877
   store i8 0, ptr %.sroa.514.0..sroa_idx.i, align 8, !noalias !1877
   store i8 0, ptr %.sroa.615.0..sroa_idx.i, align 1, !noalias !1877
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.bn, i8 0, i64 6, i1 false), !noalias !1877
-  store i8 1, ptr %3, align 2, !noalias !1877
+  store i48 65536, ptr %i.bn, align 8, !noalias !1877
   invoke void @_RINvMs_NtCshMXdXt2UU3C_5norad4fontNtB5_4Font19load_requested_dataRNtNtCs5Xr050g3D4S_3std4path7PathBufECs2zvA5OmMqFb_10ufo2fontir(ptr noalias nofree noundef nonnull sret([2344 x i8]) align 8 captures(address) dereferenceable(2344) %i.e, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.g, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.d)
           to label %bb.al unwind label %bb.bx, !noalias !1878
 

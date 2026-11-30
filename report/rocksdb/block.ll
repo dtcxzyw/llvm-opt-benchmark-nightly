@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   store ptr null, ptr %i.m, align 8, !tbaa !201
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false)
+  store i48 0, ptr %0, align 8
   %.not.i.i = icmp eq ptr %0, %6
   br i1 %.not.i.i, label %_ZN7rocksdb6StatusC2EOS0_.exit, label %bb.e
 
@@ -607,7 +607,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = tail call noalias noundef nonnull dereferenceable(720) ptr @_Znwm(i64 noundef 720) #23 ; 61 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(720) ptr @_Znwm(i64 noundef 720) #23 ; 62 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(720) %i.a, i8 0, i64 632, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   invoke void @_ZN7rocksdb9CleanableC2Ev(ptr noundef nonnull align 8 dereferenceable(32) %i.b)
@@ -699,11 +699,13 @@ _ZN7rocksdb13DataBlockIterC2Ev.exit:              ; preds = %bb.b
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 528
   store ptr @.str.6, ptr %i.al, align 8, !tbaa !33
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 536
+  store i64 0, ptr %i.am, align 8, !tbaa !34
+  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 544
   %i.an = getelementptr inbounds nuw i8, ptr %i.a, i64 552
   store ptr null, ptr %i.an, align 8, !tbaa !201
-  %9 = getelementptr inbounds nuw i8, ptr %i.a, i64 560
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.am, i8 0, i64 14, i1 false)
-  store ptr @.str.6, ptr %9, align 8, !tbaa !33
+  store i48 0, ptr %9, align 8
+  %10 = getelementptr inbounds nuw i8, ptr %i.a, i64 560
+  store ptr @.str.6, ptr %10, align 8, !tbaa !33
   %i.ao = getelementptr inbounds nuw i8, ptr %i.a, i64 568
   store i64 0, ptr %i.ao, align 8, !tbaa !34
   %i.ap = getelementptr inbounds nuw i8, ptr %i.a, i64 584
@@ -803,7 +805,7 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #22
   %i.br = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 3 uses
   store ptr null, ptr %i.br, align 8, !tbaa !201, !alias.scope !313
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %8, i8 0, i64 6, i1 false), !alias.scope !313
+  store i48 0, ptr %8, align 8, !alias.scope !313
   invoke void @_ZN7rocksdb9BlockIterINS_5SliceEE10InvalidateERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(720) %.018, ptr noundef nonnull align 8 dereferenceable(16) %8)
           to label %.noexc29 unwind label %bb.k
 
@@ -1206,7 +1208,7 @@ bb.a:
   br i1 %.not, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
-  %i.a = tail call noalias noundef nonnull dereferenceable(728) ptr @_Znwm(i64 noundef 728) #23 ; 62 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(728) ptr @_Znwm(i64 noundef 728) #23 ; 63 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(728) %i.a, i8 0, i64 632, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   invoke void @_ZN7rocksdb9CleanableC2Ev(ptr noundef nonnull align 8 dereferenceable(32) %i.b)
@@ -1298,11 +1300,13 @@ _ZN7rocksdb14IndexBlockIterC2Ev.exit:             ; preds = %bb.b
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 528
   store ptr @.str.6, ptr %i.al, align 8, !tbaa !33
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 536
+  store i64 0, ptr %i.am, align 8, !tbaa !34
+  %15 = getelementptr inbounds nuw i8, ptr %i.a, i64 544
   %i.an = getelementptr inbounds nuw i8, ptr %i.a, i64 552
   store ptr null, ptr %i.an, align 8, !tbaa !201
-  %15 = getelementptr inbounds nuw i8, ptr %i.a, i64 560
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.am, i8 0, i64 14, i1 false)
-  store ptr @.str.6, ptr %15, align 8, !tbaa !33
+  store i48 0, ptr %15, align 8
+  %16 = getelementptr inbounds nuw i8, ptr %i.a, i64 560
+  store ptr @.str.6, ptr %16, align 8, !tbaa !33
   %i.ao = getelementptr inbounds nuw i8, ptr %i.a, i64 568
   store i64 0, ptr %i.ao, align 8, !tbaa !34
   %i.ap = getelementptr inbounds nuw i8, ptr %i.a, i64 584
@@ -1385,7 +1389,7 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #22
   %i.bk = getelementptr inbounds nuw i8, ptr %14, i64 8 ; 3 uses
   store ptr null, ptr %i.bk, align 8, !tbaa !201, !alias.scope !335
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %14, i8 0, i64 6, i1 false), !alias.scope !335
+  store i48 0, ptr %14, align 8, !alias.scope !335
   invoke void @_ZN7rocksdb9BlockIterINS_10IndexValueEE10InvalidateERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(632) %.027, ptr noundef nonnull align 8 dereferenceable(16) %14)
           to label %bb.j unwind label %bb.k
 
@@ -1788,7 +1792,7 @@ define noundef nonnull ptr @_ZN7rocksdb5Block15NewMetaIteratorEb(ptr nofree noun
 bb.a:
   %2 = alloca %"class.rocksdb::Status", align 8   ; 7 uses
   %3 = alloca %"class.rocksdb::Status", align 8   ; 6 uses
-  %i.a = tail call noalias noundef nonnull dereferenceable(632) ptr @_Znwm(i64 noundef 632) #23 ; 70 uses
+  %i.a = tail call noalias noundef nonnull dereferenceable(632) ptr @_Znwm(i64 noundef 632) #23 ; 71 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(632) %i.a, i8 0, i64 632, i1 false)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   invoke void @_ZN7rocksdb9CleanableC2Ev(ptr noundef nonnull align 8 dereferenceable(32) %i.b)
@@ -1879,11 +1883,13 @@ bb.b:                                             ; preds = %bb.a
   %i.al = getelementptr inbounds nuw i8, ptr %i.a, i64 528
   store ptr @.str.6, ptr %i.al, align 8, !tbaa !33
   %i.am = getelementptr inbounds nuw i8, ptr %i.a, i64 536
+  store i64 0, ptr %i.am, align 8, !tbaa !34
+  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 544
   %i.an = getelementptr inbounds nuw i8, ptr %i.a, i64 552
   store ptr null, ptr %i.an, align 8, !tbaa !201
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 560
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.am, i8 0, i64 14, i1 false)
-  store ptr @.str.6, ptr %4, align 8, !tbaa !33
+  store i48 0, ptr %4, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 560
+  store ptr @.str.6, ptr %5, align 8, !tbaa !33
   %i.ao = getelementptr inbounds nuw i8, ptr %i.a, i64 568
   store i64 0, ptr %i.ao, align 8, !tbaa !34
   %i.ap = getelementptr inbounds nuw i8, ptr %i.a, i64 584 ; 2 uses
@@ -1947,7 +1953,7 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #22
   %i.bc = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   store ptr null, ptr %i.bc, align 8, !tbaa !201, !alias.scope !351
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 6, i1 false), !alias.scope !351
+  store i48 0, ptr %3, align 8, !alias.scope !351
   invoke void @_ZN7rocksdb9BlockIterINS_5SliceEE10InvalidateERKNS_6StatusE(ptr noundef nonnull align 8 dereferenceable(632) %i.a, ptr noundef nonnull align 8 dereferenceable(16) %3)
           to label %bb.i unwind label %bb.j
 

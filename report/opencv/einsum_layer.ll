@@ -205,12 +205,15 @@ bb.b:                                             ; preds = %bb.a
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 952
   store i32 0, ptr %i.u, align 8, !tbaa !138
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 960
-  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 968
-  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 976
+  store i64 0, ptr %i.v, align 8, !tbaa !145
+  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 968 ; 2 uses
+  store i40 0, ptr %i.w, align 8
+  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 973
+  store i8 0, ptr %i.x, align 1, !tbaa !164
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 976
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(25) %i.p, i8 0, i64 25, i1 false)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(96) %i.q, i8 0, i64 96, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.v, i8 0, i64 14, i1 false)
-  invoke void @_ZN2cv8MatShapeC1Ev(ptr noundef nonnull align 4 dereferenceable(52) %i.x)
+  invoke void @_ZN2cv8MatShapeC1Ev(ptr noundef nonnull align 4 dereferenceable(52) %5)
           to label %bb.c unwind label %bb.u
 
 bb.c:                                             ; preds = %bb.b
@@ -613,7 +616,7 @@ _ZNSt6vectorIN2cv3MatESaIS1_EED2Ev.exit104:       ; preds = %_ZSt8_DestroyIPN2cv
 
 bb.bw:                                            ; preds = %bb.k, %_ZNSt6vectorIN2cv3MatESaIS1_EED2Ev.exit104
   %i.fu = getelementptr inbounds nuw i8, ptr %4, i64 8
-  %i.fv = load i32, ptr %i.fu, align 8, !tbaa !166
+  %i.fv = load i32, ptr %i.fu, align 8, !tbaa !167
   %.not.i105 = icmp eq i32 %i.fv, 0
   br i1 %.not.i105, label %_ZN2cv5utils5trace7details6RegionD2Ev.exit, label %bb.bx
 
@@ -754,7 +757,7 @@ bb.b:                                             ; preds = %.lr.ph
 
 .loopexit.sink.split:                             ; preds = %.lr.ph, %bb.a
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 973
-  store i8 0, ptr %i.u, align 1, !tbaa !167
+  store i8 0, ptr %i.u, align 1, !tbaa !164
   br label %.loopexit
 
 .loopexit:                                        ; preds = %bb.b, %.loopexit.sink.split, %.preheader
@@ -1157,7 +1160,7 @@ declare void @_ZNK2cv3Mat6copyToERKNS_12_OutputArrayE(ptr noundef nonnull align 
 define linkonce_odr hidden void @_ZN2cv5utils5trace7details6RegionD2Ev(ptr noundef nonnull align 8 dead_on_return(12) dereferenceable(12) %0) unnamed_addr #7 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !166
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !167
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -1184,7 +1187,7 @@ bb.a:
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %3 = alloca %"class.std::allocator.0", align 1  ; 3 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 973 ; 2 uses
-  %i.b = load i8, ptr %i.a, align 1, !tbaa !167, !range !146, !noundef !147
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !164, !range !146, !noundef !147
   %i.c = trunc nuw i8 %i.b to i1
   br i1 %i.c, label %bb.g, label %bb.b
 
@@ -1240,7 +1243,7 @@ _ZN2cv3dnn15LayerEinsumImpl23validateOutputSubscriptEv.exit: ; preds = %bb.b, %b
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 256
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 976
   %i.t = tail call noundef nonnull align 4 dereferenceable(52) ptr @_ZN2cv8MatShapeaSERKS0_(ptr noundef nonnull align 4 dereferenceable(52) %i.s, ptr noundef nonnull align 4 dereferenceable(52) %i.r) ; 0 uses
-  store i8 1, ptr %i.a, align 1, !tbaa !167
+  store i8 1, ptr %i.a, align 1, !tbaa !164
   br label %bb.g
 
 bb.g:                                             ; preds = %_ZN2cv3dnn15LayerEinsumImpl23validateOutputSubscriptEv.exit, %bb.a
@@ -1643,10 +1646,10 @@ attributes #26 = { nounwind willreturn memory(read) }
 !161 = !{!160, !159, i64 8}
 !162 = !{!71, !29, i64 32}
 !163 = !{!122, !101, i64 0}
-!164 = !{!"p1 _ZTSN2cv5utils5trace7details6Region4ImplE", !22, i64 0}
-!165 = !{!"_ZTSN2cv5utils5trace7details6RegionE", !164, i64 0, !19, i64 8}
-!166 = !{!165, !19, i64 8}
-!167 = !{!137, !126, i64 973}
+!164 = !{!137, !126, i64 973}
+!165 = !{!"p1 _ZTSN2cv5utils5trace7details6Region4ImplE", !22, i64 0}
+!166 = !{!"_ZTSN2cv5utils5trace7details6RegionE", !165, i64 0, !19, i64 8}
+!167 = !{!166, !19, i64 8}
 !168 = distinct !{!168, !34, !51, !52}
 !169 = distinct !{!169, !34, !52, !51}
 !170 = distinct !{!170, i1 false, !"LVerDomain"}
@@ -1855,7 +1858,7 @@ attributes #26 = { nounwind willreturn memory(read) }
 !373 = distinct !{!373, !34, !52, !51}
 !374 = distinct !{!374, !34, !51, !52}
 !375 = distinct !{!375, !34, !52, !51}
-!376 = !{!165, !164, i64 0}
+!376 = !{!166, !165, i64 0}
 !377 = distinct !{!377, !34}
 !378 = distinct !{!378, !34, !51, !52}
 !379 = distinct !{!379, !34, !52, !51}

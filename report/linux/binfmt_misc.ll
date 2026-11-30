@@ -202,7 +202,14 @@ bb.b:                                             ; preds = %copy_from_user.exit
 bb.c:                                             ; preds = %switch.hole_check, %bb.b
   %i.l = getelementptr i8, ptr %i.f, i64 89       ; 2 uses
   %i.m = getelementptr i8, ptr %i.g, i64 %2       ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef align 1 dereferenceable(8) %i.m, i8 %i.i, i64 8, i1 false)
+  %4 = zext i8 %i.i to i64                        ; 2 uses
+  %5 = shl nuw nsw i64 %4, 8
+  %6 = or disjoint i64 %5, %4                     ; 2 uses
+  %7 = shl nuw nsw i64 %6, 16
+  %8 = or disjoint i64 %7, %6                     ; 2 uses
+  %9 = shl nuw i64 %8, 32
+  %10 = or disjoint i64 %9, %8
+  store i64 %10, ptr %i.m, align 1
   %i.n = getelementptr i8, ptr %i.f, i64 56       ; 2 uses
   store ptr %i.l, ptr %i.n, align 8
   %i.o = tail call ptr @strchr(ptr noundef %i.l, i32 noundef %i.j) #14 ; 5 uses

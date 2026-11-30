@@ -205,7 +205,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %3, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.d, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.d, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.e, i8 0, i64 48, i1 false)
   store ptr @_ZN5folly6detail8function14FunctionTraitsIKFbRKNS_7dynamicES5_EE10uninitCallES5_S5_RNS1_4DataE, ptr %i.f, align 16, !tbaa !101
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 3 uses
@@ -608,7 +608,7 @@ _ZN5folly4json12_GLOBAL__N_15InputINS1_14DefaultOptsPtrEEppEv.exit170: ; preds =
   %i.cu = getelementptr inbounds nuw i8, ptr %20, i64 8
   %i.cv = getelementptr inbounds nuw i8, ptr %20, i64 16 ; 3 uses
   %i.cw = getelementptr inbounds nuw i8, ptr %20, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.cu, i8 0, i64 5, i1 false), !alias.scope !1251, !noalias !1250
+  store i40 0, ptr %i.cu, align 8, !alias.scope !1251, !noalias !1250
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.cv, i8 0, i64 48, i1 false), !alias.scope !1251, !noalias !1250
   store ptr @_ZN5folly6detail8function14FunctionTraitsIKFbRKNS_7dynamicES5_EE10uninitCallES5_S5_RNS1_4DataE, ptr %i.cw, align 16, !tbaa !101, !alias.scope !1251, !noalias !1250
   %i.cx = getelementptr inbounds nuw i8, ptr %20, i64 72 ; 3 uses
@@ -1011,7 +1011,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.b, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.b, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.c, i8 0, i64 48, i1 false)
   store ptr @_ZN5folly6detail8function14FunctionTraitsIKFbRKNS_7dynamicES5_EE10uninitCallES5_S5_RNS1_4DataE, ptr %i.d, align 16, !tbaa !101
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 72 ; 3 uses
@@ -1176,15 +1176,13 @@ _ZN5folly12_GLOBAL__N_113parseJsonImplIPKNS_4json18serialization_optsEEENS_7dyna
 define void @_ZN5folly6toJsonB5cxx11ERKNS_7dynamicE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(40) %1) local_unnamed_addr #3 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.folly::json::(anonymous namespace)::PrinterImpl.4", align 8 ; 7 uses
-  %3 = alloca %"struct.folly::json::serialization_opts", align 16 ; 14 uses
+  %3 = alloca %"struct.folly::json::serialization_opts", align 16 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #34
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(128) %3, i8 0, i64 128, i1 false)
   store i32 2, ptr %i.a, align 4, !tbaa !141
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %4, i8 0, i64 5, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.b, i8 0, i64 48, i1 false)
   store ptr @_ZN5folly6detail8function14FunctionTraitsIKFbRKNS_7dynamicES5_EE10uninitCallES5_S5_RNS1_4DataE, ptr %i.c, align 16, !tbaa !101
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 2 uses
@@ -1257,7 +1255,7 @@ _ZN5folly4json18serialization_optsD2Ev.exit3:     ; preds = %.body, %bb.d
 define void @_ZN5folly12toPrettyJsonB5cxx11ERKNS_7dynamicE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(40) %1) local_unnamed_addr #3 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.folly::json::(anonymous namespace)::PrinterImpl", align 8 ; 7 uses
-  %3 = alloca %"struct.folly::json::serialization_opts", align 16 ; 16 uses
+  %3 = alloca %"struct.folly::json::serialization_opts", align 16 ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #34
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i32 16777216, ptr %3, align 16
@@ -1265,7 +1263,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.b, i8 0, i64 5, i1 false)
+  store i40 4294967296, ptr %i.b, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.c, i8 0, i64 48, i1 false)
   store ptr @_ZN5folly6detail8function14FunctionTraitsIKFbRKNS_7dynamicES5_EE10uninitCallES5_S5_RNS1_4DataE, ptr %i.d, align 16, !tbaa !101
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 3 uses
@@ -1280,8 +1278,6 @@ bb.a:
   store i32 100, ptr %i.i, align 16, !tbaa !143
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 104
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.j, i8 0, i64 17, i1 false)
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i8 1, ptr %4, align 4, !tbaa !90
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1477)
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   store ptr %i.k, ptr %0, align 8, !tbaa !47, !alias.scope !1477
@@ -1352,7 +1348,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.b, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.b, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.c, i8 0, i64 48, i1 false)
   store ptr @_ZN5folly6detail8function14FunctionTraitsIKFbRKNS_7dynamicES5_EE10uninitCallES5_S5_RNS1_4DataE, ptr %i.d, align 16, !tbaa !101
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 3 uses
@@ -1458,7 +1454,7 @@ _ZN5folly4json18serialization_optsD2Ev.exit9:     ; preds = %.body, %bb.e
 define void @_ZN5folly7PrintToERKNS_7dynamicEPSo(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef %1) local_unnamed_addr #3 personality ptr @__gxx_personality_v0 {
 bb.a:
   %2 = alloca %"struct.folly::json::(anonymous namespace)::PrinterImpl", align 8 ; 7 uses
-  %3 = alloca %"struct.folly::json::serialization_opts", align 16 ; 16 uses
+  %3 = alloca %"struct.folly::json::serialization_opts", align 16 ; 15 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #34
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 4
@@ -1467,7 +1463,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 64
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.b, i8 0, i64 5, i1 false)
+  store i40 4294967296, ptr %i.b, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %i.c, i8 0, i64 48, i1 false)
   store ptr @_ZN5folly6detail8function14FunctionTraitsIKFbRKNS_7dynamicES5_EE10uninitCallES5_S5_RNS1_4DataE, ptr %i.d, align 16, !tbaa !101
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 72 ; 3 uses
@@ -1482,8 +1478,6 @@ bb.a:
   %i.j = getelementptr inbounds nuw i8, ptr %3, i64 104
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(17) %i.j, i8 0, i64 17, i1 false)
   store i8 1, ptr %i.g, align 1, !tbaa !71
-  %5 = getelementptr inbounds nuw i8, ptr %3, i64 12
-  store i8 1, ptr %5, align 4, !tbaa !90
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #34
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1483)
   %i.k = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 7 uses

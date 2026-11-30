@@ -146,7 +146,7 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: nounwind sspstrong uwtable
 define dso_local ptr @vtd_find_hiod_iommufd(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
 bb.a:
-  %1 = alloca %struct.vtd_as_key, align 8         ; 6 uses
+  %1 = alloca %struct.vtd_as_key, align 8         ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 1552
   %i.b = load ptr, ptr %i.a, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #10
@@ -157,9 +157,11 @@ bb.a:
   %i.f = load i8, ptr %i.e, align 8
   store i8 %i.f, ptr %i.d, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 9
-  %i.h = getelementptr inbounds nuw i8, ptr %i.b, i64 6304
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.g, i8 0, i64 7, i1 false)
-  %i.i = load ptr, ptr %i.h, align 16
+  store i24 0, ptr %i.g, align 1
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 12
+  store i32 0, ptr %i.h, align 4
+  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 6304
+  %i.i = load ptr, ptr %2, align 16
   %i.j = call ptr @g_hash_table_lookup(ptr noundef %i.i, ptr noundef nonnull %1) #10 ; 3 uses
   %.not = icmp eq ptr %i.j, null
   br i1 %.not, label %bb.d, label %bb.b

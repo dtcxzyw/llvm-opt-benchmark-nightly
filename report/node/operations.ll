@@ -204,7 +204,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit: ; p
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6assignEmc.exit.i: ; preds = %_ZNKSt5ctypeIcE5widenEc.exit7, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i
   %i.am = phi ptr [ %i.ai, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm.exit ], [ %i.ac, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i.i.i ], [ %i.ac, %_ZNKSt5ctypeIcE5widenEc.exit7 ]
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.am, i8 %.0.i24, i64 8, i1 false)
+  %4 = zext i8 %.0.i24 to i64
+  %5 = mul nuw i64 %4, 72340172838076673
+  store i64 %5, ptr %i.am, align 1
   store i64 8, ptr %i.b, align 8
   %i.an = load ptr, ptr %2, align 8               ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 8

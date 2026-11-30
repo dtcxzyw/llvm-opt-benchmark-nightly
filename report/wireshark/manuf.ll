@@ -202,12 +202,13 @@ bb.a:
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define ptr @ws_manuf_lookup_oui24(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef writeonly captures(address_is_null) %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [6 x i8], align 1                 ; 9 uses
+  %i.a = alloca [6 x i8], align 8                 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.a, ptr noundef align 1 dereferenceable(3) %0, i64 noundef 3, i1 noundef false) #9
-  %i.b = load i8, ptr %i.a, align 1
+  store i48 0, ptr %i.a, align 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.a, ptr noundef align 1 dereferenceable(3) %0, i64 noundef 3, i1 noundef false) #9
+  %i.b = load i8, ptr %i.a, align 8
   %i.c = and i8 %i.b, -2
-  store i8 %i.c, ptr %i.a, align 1
+  store i8 %i.c, ptr %i.a, align 8
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %bb.d, %bb.a
@@ -217,7 +218,7 @@ bb.a:
   %i.e = lshr i64 %i.d, 1                         ; 3 uses
   %i.f = shl i64 %i.e, 2
   %i.g = getelementptr i8, ptr @ieee_registry_table, i64 %i.f ; 4 uses
-  %i.h = load i16, ptr %i.a, align 1
+  %i.h = load i16, ptr %i.a, align 8
   %i.i = load i16, ptr %i.g, align 1
   %i.j = tail call i16 @llvm.bswap.i16(i16 %i.h)  ; 2 uses
   %i.k = tail call i16 @llvm.bswap.i16(i16 %i.i)  ; 2 uses
@@ -232,7 +233,7 @@ res_block:                                        ; preds = %.lr.ph.i.i
 loadbb46:                                         ; preds = %.lr.ph.i.i
   %i.o = getelementptr i8, ptr %i.a, i64 2
   %i.p = getelementptr i8, ptr %i.g, i64 2
-  %i.q = load i8, ptr %i.o, align 1
+  %i.q = load i8, ptr %i.o, align 2
   %i.r = load i8, ptr %i.p, align 1
   %i.s = zext i8 %i.q to i32
   %i.t = zext i8 %i.r to i32
@@ -281,7 +282,7 @@ select_registry.exit:                             ; preds = %bsearch.exit.i
   %i.ab = lshr i64 %i.aa, 1                       ; 3 uses
   %i.ac = mul i64 %i.ab, 24
   %i.ad = getelementptr i8, ptr @global_manuf_oui24_table, i64 %i.ac ; 5 uses
-  %i.ae = load i16, ptr %i.a, align 1
+  %i.ae = load i16, ptr %i.a, align 8
   %i.af = load i16, ptr %i.ad, align 1
   %i.ag = tail call i16 @llvm.bswap.i16(i16 %i.ae) ; 2 uses
   %i.ah = tail call i16 @llvm.bswap.i16(i16 %i.af) ; 2 uses
@@ -296,7 +297,7 @@ res_block49:                                      ; preds = %.lr.ph.i.i13
 loadbb53:                                         ; preds = %.lr.ph.i.i13
   %i.al = getelementptr i8, ptr %i.a, i64 2
   %i.am = getelementptr i8, ptr %i.ad, i64 2
-  %i.an = load i8, ptr %i.al, align 1
+  %i.an = load i8, ptr %i.al, align 2
   %i.ao = load i8, ptr %i.am, align 1
   %i.ap = zext i8 %i.an to i32
   %i.aq = zext i8 %i.ao to i32

@@ -205,7 +205,6 @@ bb.cn:                                            ; preds = %bb.a
 
 bb.co:                                            ; preds = %.thread282, %bb.cn
   %i.in = phi ptr [ %i.ef, %.thread282 ], [ %i.im, %bb.cn ] ; 31 uses
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 1765, !dbg !262968
   %i.io = getelementptr inbounds nuw i8, ptr %1, i64 1761, !dbg !262968
   %i.ip = getelementptr inbounds nuw i8, ptr %1, i64 1763, !dbg !262968 ; 9 uses
   %i.iq = getelementptr inbounds nuw i8, ptr %1, i64 1760, !dbg !262968 ; 2 uses
@@ -213,10 +212,9 @@ bb.co:                                            ; preds = %.thread282, %bb.cn
   %i.is = getelementptr inbounds nuw i8, ptr %1, i64 1764, !dbg !262968
   %i.it = getelementptr inbounds nuw i8, ptr %1, i64 1536, !dbg !262968 ; 2 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %1, i64 1752, !dbg !262968
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.iq, i8 0, i64 6, i1 false), !dbg !262968, !noalias !262557
+  store i48 1099511627776, ptr %i.iq, align 8, !dbg !262968, !noalias !262557
   %i.iv = load ptr, ptr %i.iu, align 8, !dbg !262968, !noalias !262557, !nonnull !4920, !align !5094, !noundef !4920 ; 2 uses
   store ptr %i.iv, ptr %i.it, align 8, !dbg !262968, !noalias !262557
-  store i8 1, ptr %3, align 1, !dbg !262969, !noalias !262557
   %i.iw = getelementptr inbounds nuw i8, ptr %1, i64 1504, !dbg !262969 ; 3 uses
   %i.ix = getelementptr inbounds nuw i8, ptr %1, i64 1520, !dbg !262969
   %i.iy = load ptr, ptr %i.ix, align 8, !dbg !262969, !noalias !262557, !nonnull !4920, !noundef !4920
@@ -619,7 +617,7 @@ bb.ah:                                            ; preds = %.thread, %bb.ag
   %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 428, !dbg !272899
   %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 425, !dbg !272899 ; 4 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 427, !dbg !272899
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.cr, i8 0, i64 3, i1 false), !dbg !272899, !noalias !272687
+  store i24 0, ptr %i.cr, align 1, !dbg !272899, !noalias !272687
   store i8 1, ptr %i.cq, align 4, !dbg !272899, !noalias !272687
   %i.ct = getelementptr inbounds nuw i8, ptr %1, i64 184, !dbg !272899 ; 7 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(184) %i.ct, ptr noundef nonnull align 8 dereferenceable(184) %1, i64 184, i1 false), !dbg !272899, !noalias !272687

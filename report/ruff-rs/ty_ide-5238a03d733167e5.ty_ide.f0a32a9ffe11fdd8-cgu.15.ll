@@ -204,7 +204,6 @@ bb.a:
   %i.d = alloca [8 x i8], align 8                 ; 5 uses
   %i.e = alloca [8 x i8], align 8                 ; 5 uses
   %i.f = alloca [24 x i8], align 8                ; 5 uses
-  %.sroa.4 = alloca [7 x i8], align 8             ; 4 uses
   %i.g = alloca [24 x i8], align 8                ; 4 uses
   %i.h = alloca [16 x i8], align 8                ; 7 uses
   %i.i = alloca [24 x i8], align 8                ; 4 uses
@@ -607,8 +606,6 @@ bb.ba:                                            ; preds = %bb.ap, %bb.az
   %i.es = load i32, ptr %i.er, align 8, !noundef !18
   %i.et = add i32 %i.es, 6
   %spec.select = select i1 %.not17.not, i32 %i.et, i32 %.sroa.5.0 ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %.sroa.4, i8 0, i64 7, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   call void @_RNvNtCskEUeM34gmJU_6ty_ide14call_hierarchy13module_detail(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.f, ptr noundef nonnull %i.s, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(296) %i.u, i32 noundef %i.w, i32 noundef %i.x)
   %i.eu = load i32, ptr %i.er, align 8, !noundef !18 ; 3 uses
@@ -625,7 +622,7 @@ bb.bc:                                            ; preds = %bb.ba
   %i.ex = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 2981774802200652840, ptr %i.ex, align 8
   %.sroa.4.0..sroa_idx127 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %.sroa.4.0..sroa_idx127, ptr noundef nonnull align 8 dereferenceable(7) %.sroa.4, i64 7, i1 false)
+  store i56 0, ptr %.sroa.4.0..sroa_idx127, align 8
   %.sroa.5.0..sroa_idx128 = getelementptr inbounds nuw i8, ptr %0, i64 39
   store i8 -56, ptr %.sroa.5.0..sroa_idx128, align 1
   %i.ey = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -644,7 +641,6 @@ bb.bc:                                            ; preds = %bb.ba
   %i.fe = getelementptr inbounds nuw i8, ptr %0, i64 60
   store i32 %spec.select, ptr %i.fe, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4)
   br label %bb.r
 
 bb.bd:                                            ; preds = %bb.bb

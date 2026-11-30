@@ -204,8 +204,10 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 _RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i: ; preds = %bb.c
-  %0 = trunc nuw nsw i64 %indvars.iv.next.i to i8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ab, i8 %0, i64 4, i1 false)
+  %0 = trunc nuw nsw i64 %indvars.iv.next.i to i32
+  %1 = and i32 %0, 255
+  %2 = mul nuw i32 %1, 16843009
+  store i32 %2, ptr %i.ab, align 1
   store i64 4, ptr %i.r, align 8
   store ptr %i.ab, ptr %i.x, align 8
   store i64 4, ptr %i.y, align 8
@@ -608,7 +610,7 @@ _RNvXNtNtCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common12string_tests7generi
 
 bb.c:                                             ; preds = %bb.n, %_RNvXNtNtCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common12string_tests7genericNtB2_19StaticStringFactoryNtB2_17StringTestFactory10create_sut.exit.i
   %indvars.iv.i = phi i64 [ 0, %_RNvXNtNtCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common12string_tests7genericNtB2_19StaticStringFactoryNtB2_17StringTestFactory10create_sut.exit.i ], [ %indvars.iv.next.i, %bb.n ] ; 2 uses
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 3 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   call void @_RNvCsicpYtSlSgpD_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #15
   %i.ab = call noundef dereferenceable_or_null(4) ptr @_RNvCsicpYtSlSgpD_7___rustc12___rust_alloc(i64 noundef range(i64 4, 391) 4, i64 noundef range(i64 1, 9) 1) #15 ; 4 uses
@@ -620,8 +622,11 @@ bb.d:                                             ; preds = %bb.c
   unreachable
 
 _RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i: ; preds = %bb.c
-  %i.ad = trunc nuw nsw i64 %indvars.iv.next.i to i8 ; 5 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ab, i8 %i.ad, i64 4, i1 false)
+  %i.ad = trunc nuw nsw i64 %indvars.iv.next.i to i8 ; 4 uses
+  %0 = trunc i64 %indvars.iv.next.i to i32
+  %1 = and i32 %0, 255
+  %2 = mul nuw i32 %1, 16843009
+  store i32 %2, ptr %i.ab, align 1
   store i64 4, ptr %i.r, align 8
   store ptr %i.ab, ptr %i.x, align 8
   store i64 4, ptr %i.y, align 8
@@ -1024,8 +1029,10 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 _RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i: ; preds = %bb.e
-  %0 = trunc nuw nsw i64 %indvars.iv.next.i to i8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.af, i8 %0, i64 4, i1 false)
+  %0 = trunc nuw nsw i64 %indvars.iv.next.i to i32
+  %1 = and i32 %0, 255
+  %2 = mul nuw i32 %1, 16843009
+  store i32 %2, ptr %i.af, align 1
   store i64 4, ptr %i.r, align 8
   store ptr %i.af, ptr %i.z, align 8
   store i64 4, ptr %i.aa, align 8
@@ -1288,8 +1295,10 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 _RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i: ; preds = %bb.e
-  %0 = trunc nuw nsw i64 %indvars.iv.next.i to i8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.af, i8 %0, i64 4, i1 false)
+  %0 = trunc nuw nsw i64 %indvars.iv.next.i to i32
+  %1 = and i32 %0, 255
+  %2 = mul nuw i32 %1, 16843009
+  store i32 %2, ptr %i.af, align 1
   store i64 4, ptr %i.r, align 8
   store ptr %i.af, ptr %i.z, align 8
   store i64 4, ptr %i.aa, align 8
@@ -1692,7 +1701,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.p, %_RNvXs2_NtNtCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common12string_tests7genericNtB5_24PolymorphicStringFactoryNtB5_17StringTestFactory3new.exit.i
   %indvars.iv.i = phi i64 [ 0, %_RNvXs2_NtNtCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common12string_tests7genericNtB5_24PolymorphicStringFactoryNtB5_17StringTestFactory3new.exit.i ], [ %indvars.iv.next.i, %bb.p ] ; 2 uses
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 3 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   call void @_RNvCsicpYtSlSgpD_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #15
   %i.af = call noundef dereferenceable_or_null(4) ptr @_RNvCsicpYtSlSgpD_7___rustc12___rust_alloc(i64 noundef range(i64 4, 391) 4, i64 noundef range(i64 1, 9) 1) #15 ; 4 uses
@@ -1704,8 +1713,11 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 _RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i: ; preds = %bb.e
-  %i.ah = trunc nuw nsw i64 %indvars.iv.next.i to i8 ; 5 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.af, i8 %i.ah, i64 4, i1 false)
+  %i.ah = trunc nuw nsw i64 %indvars.iv.next.i to i8 ; 4 uses
+  %0 = trunc i64 %indvars.iv.next.i to i32
+  %1 = and i32 %0, 255
+  %2 = mul nuw i32 %1, 16843009
+  store i32 %2, ptr %i.af, align 1
   store i64 4, ptr %i.r, align 8
   store ptr %i.af, ptr %i.z, align 8
   store i64 4, ptr %i.aa, align 8
@@ -2005,7 +2017,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.p, %_RNvXs0_NtNtCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common12string_tests7genericNtB5_24RelocatableStringFactoryNtB5_17StringTestFactory3new.exit.i
   %indvars.iv.i = phi i64 [ 0, %_RNvXs0_NtNtCsjgu3Zj9OQAQ_34iceoryx2_bb_container_tests_common12string_tests7genericNtB5_24RelocatableStringFactoryNtB5_17StringTestFactory3new.exit.i ], [ %indvars.iv.next.i, %bb.p ] ; 2 uses
-  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 3 uses
+  %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   call void @_RNvCsicpYtSlSgpD_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #15
   %i.af = call noundef dereferenceable_or_null(4) ptr @_RNvCsicpYtSlSgpD_7___rustc12___rust_alloc(i64 noundef range(i64 4, 391) 4, i64 noundef range(i64 1, 9) 1) #15 ; 4 uses
@@ -2017,8 +2029,11 @@ bb.f:                                             ; preds = %bb.e
   unreachable
 
 _RNvNtCsbqH9stoieM8_5alloc5boxed14box_new_uninit.exit.i: ; preds = %bb.e
-  %i.ah = trunc nuw nsw i64 %indvars.iv.next.i to i8 ; 5 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.af, i8 %i.ah, i64 4, i1 false)
+  %i.ah = trunc nuw nsw i64 %indvars.iv.next.i to i8 ; 4 uses
+  %0 = trunc i64 %indvars.iv.next.i to i32
+  %1 = and i32 %0, 255
+  %2 = mul nuw i32 %1, 16843009
+  store i32 %2, ptr %i.af, align 1
   store i64 4, ptr %i.r, align 8
   store ptr %i.af, ptr %i.z, align 8
   store i64 4, ptr %i.aa, align 8

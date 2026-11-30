@@ -204,7 +204,7 @@ bb.a:
   %i.ao = alloca [24 x i8], align 8               ; 2 uses
   %i.ap = alloca [24 x i8], align 8               ; 2 uses
   %i.aq = alloca [16 x i8], align 4               ; 2 uses
-  %i.ar = alloca [24 x i8], align 8               ; 4 uses
+  %i.ar = alloca [24 x i8], align 8               ; 3 uses
   %i.as = alloca [16 x i8], align 4               ; 4 uses
   %i.at = alloca [20 x i8], align 4               ; 3 uses
   %i.au = alloca [16 x i8], align 4               ; 2 uses
@@ -257,7 +257,6 @@ _RNvMNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB2_9RangeTri
   %i.bd = getelementptr inbounds nuw i8, ptr %i.as, i64 12
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 8 ; 2 uses
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 11
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 14
   %i.be = getelementptr inbounds nuw i8, ptr %i.am, i64 8
   %i.bf = getelementptr inbounds nuw i8, ptr %i.am, i64 12
   %i.bg = getelementptr inbounds nuw i8, ptr %i.f, i64 4
@@ -660,10 +659,10 @@ bb.ap:                                            ; preds = %bb.an
 _RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit: ; preds = %.noexc143, %.noexc136, %.noexc130, %.noexc124, %.noexc118, %.noexc112, %.noexc106
   %.sroa.12.sroa.14.2 = phi i16 [ %.sroa.12.sroa.14.0.extract.trunc, %.noexc143 ], [ %.sroa.12.sroa.14.0.extract.trunc287, %.noexc124 ], [ %.sroa.12.sroa.14.0.extract.trunc285, %.noexc130 ], [ %.sroa.12.sroa.14.0.extract.trunc283, %.noexc136 ], [ %.sroa.12.sroa.14.0.extract.trunc289, %.noexc118 ], [ %.sroa.12.sroa.14.0.extract.trunc293, %.noexc106 ], [ %.sroa.12.sroa.14.0.extract.trunc291, %.noexc112 ]
   %.sroa.12.sroa.0.0 = phi i8 [ %.sroa.12.sroa.0.0.extract.trunc, %.noexc143 ], [ %.sroa.12.sroa.0.0.extract.trunc274, %.noexc124 ], [ %.sroa.12.sroa.0.0.extract.trunc273, %.noexc130 ], [ %.sroa.12.sroa.0.0.extract.trunc272, %.noexc136 ], [ %.sroa.12.sroa.0.0.extract.trunc275, %.noexc118 ], [ %.sroa.12.sroa.0.0.extract.trunc277, %.noexc106 ], [ %.sroa.12.sroa.0.0.extract.trunc276, %.noexc112 ] ; 2 uses
-  %.sroa.25.2 = phi i24 [ %i.hf, %.noexc143 ], [ %i.gl, %.noexc124 ], [ %i.gr, %.noexc130 ], [ %i.gx, %.noexc136 ], [ %i.gd, %.noexc118 ], [ %i.fp, %.noexc106 ], [ %i.fu, %.noexc112 ]
-  %.sroa.36.sroa.0.2 = phi i8 [ %.sroa.36.sroa.0.0.extract.trunc, %.noexc143 ], [ %.sroa.36.sroa.0.0.extract.trunc249, %.noexc124 ], [ %.sroa.36.sroa.0.0.extract.trunc248, %.noexc130 ], [ %.sroa.36.sroa.0.0.extract.trunc247, %.noexc136 ], [ %.sroa.36.sroa.0.0.extract.trunc250, %.noexc118 ], [ 0, %.noexc106 ], [ %.sroa.36.sroa.0.0.extract.trunc251, %.noexc112 ]
-  %.sroa.36.sroa.12.2 = phi i8 [ %.sroa.36.sroa.12.0.extract.trunc, %.noexc143 ], [ %.sroa.36.sroa.12.0.extract.trunc257, %.noexc124 ], [ %.sroa.36.sroa.12.0.extract.trunc255, %.noexc130 ], [ %.sroa.36.sroa.12.0.extract.trunc253, %.noexc136 ], [ %.sroa.36.sroa.12.0.extract.trunc259, %.noexc118 ], [ 0, %.noexc106 ], [ %.sroa.36.sroa.12.0.extract.trunc261, %.noexc112 ]
-  %.sroa.36.sroa.16.2 = phi i8 [ %.sroa.36.sroa.16.0.extract.trunc, %.noexc143 ], [ %.sroa.36.sroa.16.0.extract.trunc267, %.noexc124 ], [ %.sroa.36.sroa.16.0.extract.trunc265, %.noexc130 ], [ %.sroa.36.sroa.16.0.extract.trunc263, %.noexc136 ], [ %.sroa.36.sroa.16.0.extract.trunc269, %.noexc118 ], [ 0, %.noexc106 ], [ %.sroa.36.sroa.16.0.extract.trunc271, %.noexc112 ]
+  %.sroa.25.sroa.12.sroa.16.2 = phi i8 [ %.sroa.36.sroa.16.0.extract.trunc, %.noexc143 ], [ %.sroa.36.sroa.16.0.extract.trunc267, %.noexc124 ], [ %.sroa.36.sroa.16.0.extract.trunc265, %.noexc130 ], [ %.sroa.36.sroa.16.0.extract.trunc263, %.noexc136 ], [ %.sroa.36.sroa.16.0.extract.trunc269, %.noexc118 ], [ 0, %.noexc106 ], [ %.sroa.36.sroa.16.0.extract.trunc271, %.noexc112 ]
+  %.sroa.36.sroa.0.2 = phi i8 [ %.sroa.36.sroa.12.0.extract.trunc, %.noexc143 ], [ %.sroa.36.sroa.12.0.extract.trunc257, %.noexc124 ], [ %.sroa.36.sroa.12.0.extract.trunc255, %.noexc130 ], [ %.sroa.36.sroa.12.0.extract.trunc253, %.noexc136 ], [ %.sroa.36.sroa.12.0.extract.trunc259, %.noexc118 ], [ 0, %.noexc106 ], [ %.sroa.36.sroa.12.0.extract.trunc261, %.noexc112 ]
+  %.sroa.36.sroa.12.2 = phi i8 [ %.sroa.36.sroa.0.0.extract.trunc, %.noexc143 ], [ %.sroa.36.sroa.0.0.extract.trunc249, %.noexc124 ], [ %.sroa.36.sroa.0.0.extract.trunc248, %.noexc130 ], [ %.sroa.36.sroa.0.0.extract.trunc247, %.noexc136 ], [ %.sroa.36.sroa.0.0.extract.trunc250, %.noexc118 ], [ 0, %.noexc106 ], [ %.sroa.36.sroa.0.0.extract.trunc251, %.noexc112 ]
+  %.sroa.25.sroa.0.2 = phi i24 [ %i.hf, %.noexc143 ], [ %i.gl, %.noexc124 ], [ %i.gr, %.noexc130 ], [ %i.gx, %.noexc136 ], [ %i.gd, %.noexc118 ], [ %i.fp, %.noexc106 ], [ %i.fu, %.noexc112 ]
   %.sroa.0.2 = phi i64 [ 3, %.noexc143 ], [ 3, %.noexc124 ], [ 3, %.noexc130 ], [ 3, %.noexc136 ], [ 3, %.noexc118 ], [ 2, %.noexc106 ], [ 3, %.noexc112 ]
   %.not62 = icmp eq i8 %.sroa.12.sroa.0.0, -1
   br i1 %.not62, label %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit.thread328, label %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit.thread
@@ -702,27 +701,30 @@ bb.ar:                                            ; preds = %.noexc146, %.noexc1
 
 _RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit.thread: ; preds = %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit, %.noexc102, %.noexc96, %.noexc90, %.noexc84
   %.sroa.0.2327 = phi i64 [ 1, %.noexc84 ], [ 2, %.noexc102 ], [ 2, %.noexc96 ], [ 2, %.noexc90 ], [ %.sroa.0.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ] ; 4 uses
-  %.sroa.36.sroa.16.2326 = phi i8 [ 0, %.noexc84 ], [ 0, %.noexc102 ], [ 0, %.noexc96 ], [ 0, %.noexc90 ], [ %.sroa.36.sroa.16.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
+  %.sroa.25.sroa.0.2341 = phi i24 [ 0, %.noexc84 ], [ %.sroa.2.0.insert.insert.i242.i, %.noexc102 ], [ %.sroa.02.0.insert.insert.i227.i, %.noexc96 ], [ %.sroa.02.0.insert.insert.i215.i, %.noexc90 ], [ %.sroa.25.sroa.0.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
   %.sroa.36.sroa.12.2325 = phi i8 [ 0, %.noexc84 ], [ 0, %.noexc102 ], [ 0, %.noexc96 ], [ 0, %.noexc90 ], [ %.sroa.36.sroa.12.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
   %.sroa.36.sroa.0.2324 = phi i8 [ 0, %.noexc84 ], [ 0, %.noexc102 ], [ 0, %.noexc96 ], [ 0, %.noexc90 ], [ %.sroa.36.sroa.0.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
-  %.sroa.25.2323 = phi i24 [ 0, %.noexc84 ], [ %.sroa.2.0.insert.insert.i242.i, %.noexc102 ], [ %.sroa.02.0.insert.insert.i227.i, %.noexc96 ], [ %.sroa.02.0.insert.insert.i215.i, %.noexc90 ], [ %.sroa.25.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
+  %.sroa.25.sroa.12.sroa.16.2338 = phi i8 [ 0, %.noexc84 ], [ 0, %.noexc102 ], [ 0, %.noexc96 ], [ 0, %.noexc90 ], [ %.sroa.25.sroa.12.sroa.16.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
   %.sroa.12.sroa.0.0322 = phi i8 [ 2, %.noexc84 ], [ 2, %.noexc102 ], [ 1, %.noexc96 ], [ 2, %.noexc90 ], [ %.sroa.12.sroa.0.0, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
   %.sroa.12.sroa.14.2321 = phi i16 [ %.sroa.2.0.insert.insert.i.i, %.noexc84 ], [ %.sroa.2.0.insert.insert.i236.i, %.noexc102 ], [ %.sroa.2.0.insert.insert.i220.i, %.noexc96 ], [ %.sroa.2.0.insert.insert.i208.i, %.noexc90 ], [ %.sroa.12.sroa.14.2, %_RNvMs1_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trieNtB5_5Split3new.exit ]
   %.sroa.12.sroa.14.0.insert.ext = zext i16 %.sroa.12.sroa.14.2321 to i24
   %.sroa.12.sroa.14.0.insert.shift = shl nuw i24 %.sroa.12.sroa.14.0.insert.ext, 8
   %.sroa.12.sroa.0.0.insert.ext = zext i8 %.sroa.12.sroa.0.0322 to i24
   %.sroa.12.sroa.0.0.insert.insert = or disjoint i24 %.sroa.12.sroa.14.0.insert.shift, %.sroa.12.sroa.0.0.insert.ext
-  %.sroa.36.sroa.16.0.insert.ext = zext i8 %.sroa.36.sroa.16.2326 to i24
+  %.sroa.36.sroa.16.0.insert.ext = zext i8 %.sroa.25.sroa.12.sroa.16.2338 to i24
   %.sroa.36.sroa.16.0.insert.shift = shl nuw i24 %.sroa.36.sroa.16.0.insert.ext, 16
-  %.sroa.36.sroa.12.0.insert.ext = zext i8 %.sroa.36.sroa.12.2325 to i24
+  %.sroa.36.sroa.12.0.insert.ext = zext i8 %.sroa.36.sroa.0.2324 to i24
   %.sroa.36.sroa.12.0.insert.shift = shl nuw nsw i24 %.sroa.36.sroa.12.0.insert.ext, 8
-  %.sroa.36.sroa.12.0.insert.insert = or disjoint i24 %.sroa.36.sroa.12.0.insert.shift, %.sroa.36.sroa.16.0.insert.shift
-  %.sroa.36.sroa.0.0.insert.ext = zext i8 %.sroa.36.sroa.0.2324 to i24
+  %.sroa.36.sroa.12.0.insert.insert = or disjoint i24 %.sroa.36.sroa.16.0.insert.shift, %.sroa.36.sroa.12.0.insert.shift
+  %.sroa.36.sroa.0.0.insert.ext = zext i8 %.sroa.36.sroa.12.2325 to i24
   %.sroa.36.sroa.0.0.insert.insert = or disjoint i24 %.sroa.36.sroa.12.0.insert.insert, %.sroa.36.sroa.0.0.insert.ext
+  %.sroa.25.sroa.12.0.insert.ext = zext i24 %.sroa.36.sroa.0.0.insert.insert to i48
+  %.sroa.25.sroa.12.0.insert.shift = shl nuw i48 %.sroa.25.sroa.12.0.insert.ext, 24
+  %.sroa.25.sroa.0.0.insert.ext = zext i24 %.sroa.25.sroa.0.2341 to i48
+  %.sroa.25.sroa.0.0.insert.insert = or disjoint i48 %.sroa.25.sroa.12.0.insert.shift, %.sroa.25.sroa.0.0.insert.ext
   store i64 %.sroa.0.2327, ptr %i.ar, align 8
   store i24 %.sroa.12.sroa.0.0.insert.insert, ptr %.sroa.2.0..sroa_idx, align 8
-  store i24 %.sroa.25.2323, ptr %.sroa.3.0..sroa_idx, align 1
-  store i24 %.sroa.36.sroa.0.0.insert.insert, ptr %.sroa.4.0..sroa_idx, align 2
+  store i48 %.sroa.25.sroa.0.0.insert.insert, ptr %.sroa.3.0..sroa_idx, align 1
   %i.hl = icmp eq i64 %.sroa.0.2327, 1
   br i1 %i.hl, label %bb.at, label %bb.as
 

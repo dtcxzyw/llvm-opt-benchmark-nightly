@@ -46,11 +46,10 @@ declare extern_weak void @rb_define_module_function(i64 noundef, ptr noundef, pt
 define internal i64 @open_with_rb_file_open(i64 %0, i64 noundef %1, i64 noundef %2, i64 noundef %3) #0 !guid !33 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 2 uses
-  %i.b = alloca [3 x i8], align 1                 ; 6 uses
+  %i.b = alloca [3 x i8], align 4                 ; 6 uses
   store i64 %1, ptr %i.a, align 8, !tbaa !30
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #4
-  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 1
-  store i16 0, ptr %4, align 1
+  store i24 0, ptr %i.b, align 4
   %i.c = tail call i64 @rb_sym2id(i64 noundef %2) #4
   %.pr.i = load i64, ptr @open_with_rb_file_open.rbimpl_id, align 8, !tbaa !30 ; 2 uses
   %.not4.i = icmp eq i64 %.pr.i, 0
@@ -91,7 +90,7 @@ bb.c:                                             ; preds = %rbimpl_intern_const
 
 bb.d:                                             ; preds = %rbimpl_intern_const.exit13, %rbimpl_intern_const.exit
   %storemerge = phi i8 [ 114, %rbimpl_intern_const.exit ], [ 119, %rbimpl_intern_const.exit13 ]
-  store i8 %storemerge, ptr %i.b, align 1, !tbaa !34
+  store i8 %storemerge, ptr %i.b, align 4, !tbaa !34
   %i.j = tail call i64 @rb_sym2id(i64 noundef %3) #4
   %.pr.i14 = load i64, ptr @open_with_rb_file_open.rbimpl_id.7, align 8, !tbaa !30 ; 2 uses
   %.not4.i15 = icmp eq i64 %.pr.i14, 0

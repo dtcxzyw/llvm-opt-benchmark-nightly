@@ -205,8 +205,8 @@ _ZN5boost10filesystemlsIcSt11char_traitsIcEEERSt13basic_ostreamIT_T0_ES8_RKNS0_4
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr noundef nonnull align 8 dereferenceable(8) ptr @_ZN5boost2io6detail10quoted_outIcSt11char_traitsIcEKNSt7__cxx1112basic_stringIcS4_SaIcEEEEERSt13basic_ostreamIT_T0_ESE_PT1_SB_SB_(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1, i8 noundef signext %2, i8 noundef signext %3) local_unnamed_addr #16 comdat personality ptr @__gxx_personality_v0 !guid !1311 {
 bb.a:
-  %i.a = alloca [8 x i8], align 1                 ; 6 uses
-  %i.b = alloca [8 x i8], align 1                 ; 6 uses
+  %i.a = alloca [8 x i8], align 8                 ; 6 uses
+  %i.b = alloca [8 x i8], align 8                 ; 6 uses
   %4 = alloca %"class.std::basic_ostream<char>::sentry", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   invoke void @_ZNSo6sentryC1ERSo(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(8) %0)
@@ -384,7 +384,9 @@ _ZNKSt9basic_iosIcSt11char_traitsIcEE4fillEv.exit: ; preds = %_ZNKSt9basic_iosIc
   %i.bl = sub nuw i64 %i.ak, %.016.lcssa.i        ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #30
   %i.bm = icmp ugt i64 %i.bl, 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.b, i8 %i.bk, i64 8, i1 false)
+  %5 = zext i8 %i.bk to i64
+  %6 = mul nuw i64 %5, 72340172838076673
+  store i64 %6, ptr %i.b, align 8
   br i1 %i.bm, label %.lr.ph.i41, label %._crit_edge.i40
 
 .lr.ph.i41:                                       ; preds = %_ZNKSt9basic_iosIcSt11char_traitsIcEE4fillEv.exit, %bb.n
@@ -479,7 +481,9 @@ _ZNKSt9basic_iosIcSt11char_traitsIcEE4fillEv.exit56: ; preds = %_ZNKSt9basic_ios
   %i.cn = sub nuw i64 %i.ak, %.016.lcssa.i        ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #30
   %i.co = icmp ugt i64 %i.cn, 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.a, i8 %i.cm, i64 8, i1 false)
+  %7 = zext i8 %i.cm to i64
+  %8 = mul nuw i64 %7, 72340172838076673
+  store i64 %8, ptr %i.a, align 8
   br i1 %i.co, label %.lr.ph.i60, label %._crit_edge.i57
 
 .lr.ph.i60:                                       ; preds = %_ZNKSt9basic_iosIcSt11char_traitsIcEE4fillEv.exit56, %bb.t

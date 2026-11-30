@@ -204,13 +204,13 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define hidden noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRNtNtCs7A2UQWilAX1_4bstr4bstr4BStrNtB6_5Debug3fmtCs2NzvFoTxuAy_2rg(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(16) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality !dbg !12455 {
 bb.a:
-  %i.a = alloca [10 x i8], align 1                ; 13 uses
+  %i.a = alloca [10 x i8], align 4                ; 13 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
   %i.c = alloca [16 x i8], align 4                ; 17 uses
   %i.d = alloca [16 x i8], align 8                ; 6 uses
   %i.e = alloca [1 x i8], align 1                 ; 5 uses
   %i.f = alloca [16 x i8], align 8                ; 5 uses
-  %i.g = alloca [16 x i8], align 4                ; 8 uses
+  %i.g = alloca [16 x i8], align 4                ; 11 uses
   %i.h = alloca [16 x i8], align 8                ; 5 uses
   %i.i = alloca [8 x i8], align 8                 ; 4 uses
   %i.j = load ptr, ptr %0, align 8, !dbg !12696, !nonnull !413, !noundef !413 ; 3 uses
@@ -233,7 +233,10 @@ bb.a:
   %.sroa.470.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %.sroa.494.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 12
   %.sroa.595.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 13
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 2
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 3
+  %.sroa.11.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 7
+  %.sroa.126.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 8
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.g, i64 9
   %.sroa.454.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   %.sroa.016.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 1 ; 7 uses
   %.sroa.016.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 2 ; 7 uses
@@ -414,8 +417,11 @@ bb.t:                                             ; preds = %.thread108.i.i
   br label %_RNvMNtNtCskKLDkoKarTP_4core4char7methodsc16escape_debug_ext.exit.i, !dbg !12757
 
 bb.u:                                             ; preds = %bb.s, %.thread108.i.i, %.thread107.i.i, %bb.r
-  store i16 0, ptr %i.g, align 4, !dbg !12758, !noalias !12637
-  store <8 x i8> <i8 92, i8 117, i8 123, i8 102, i8 102, i8 102, i8 100, i8 125>, ptr %.sroa.4.0..sroa_idx.i, align 2, !dbg !12758, !noalias !12637
+  store i24 6029312, ptr %i.g, align 4, !dbg !12758, !noalias !12637
+  store <4 x i8> <i8 117, i8 123, i8 102, i8 102>, ptr %.sroa.5.0..sroa_idx.i, align 1, !dbg !12758, !noalias !12637
+  store i8 102, ptr %.sroa.11.0..sroa_idx.i, align 1, !dbg !12758, !noalias !12637
+  store i8 100, ptr %.sroa.126.0..sroa_idx.i, align 4, !dbg !12758, !noalias !12637
+  store i8 125, ptr %.sroa.4.0..sroa_idx.i, align 1, !dbg !12758, !noalias !12637
   br label %_RNvMNtNtCskKLDkoKarTP_4core4char7methodsc16escape_debug_ext.exit.i, !dbg !12759
 
 _RNvMNtNtCskKLDkoKarTP_4core4char7methodsc16escape_debug_ext.exit.i: ; preds = %bb.u, %bb.t
@@ -585,7 +591,7 @@ bb.ar:                                            ; preds = %bb.ap, %.thread108.
   %i.cv = lshr i32 %i.cu, 2, !dbg !12813
   %i.cw = zext nneg i32 %i.cv to i64, !dbg !12813 ; 2 uses
   %i.cx = add nsw i64 %i.cw, -2, !dbg !12813      ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.a, i8 0, i64 3, i1 false), !dbg !12815, !noalias !12689
+  store i24 0, ptr %i.a, align 4, !dbg !12815, !noalias !12689
   %i.cy = lshr i32 %.ph.i.i, 20, !dbg !12816
   %i.cz = zext nneg i32 %i.cy to i64, !dbg !12817
   %i.da = getelementptr inbounds nuw i8, ptr @11, i64 %i.cz, !dbg !12818
@@ -596,7 +602,7 @@ bb.ar:                                            ; preds = %bb.ap, %.thread108.
   %i.de = zext nneg i32 %i.dd to i64, !dbg !12821
   %i.df = getelementptr inbounds nuw i8, ptr @11, i64 %i.de, !dbg !12822
   %i.dg = load i8, ptr %i.df, align 1, !dbg !12822, !range !12691, !noalias !12692, !noundef !413
-  store i8 %i.dg, ptr %i.r, align 1, !dbg !12823, !noalias !12689
+  store i8 %i.dg, ptr %i.r, align 4, !dbg !12823, !noalias !12689
   %i.dh = lshr i32 %.ph.i.i, 12, !dbg !12824
   %i.di = and i32 %i.dh, 15, !dbg !12825
   %i.dj = zext nneg i32 %i.di to i64, !dbg !12825
@@ -608,7 +614,7 @@ bb.ar:                                            ; preds = %bb.ap, %.thread108.
   %i.do = zext nneg i32 %i.dn to i64, !dbg !12829
   %i.dp = getelementptr inbounds nuw i8, ptr @11, i64 %i.do, !dbg !12830
   %i.dq = load i8, ptr %i.dp, align 1, !dbg !12830, !range !12691, !noalias !12692, !noundef !413
-  store i8 %i.dq, ptr %i.t, align 1, !dbg !12831, !noalias !12689
+  store i8 %i.dq, ptr %i.t, align 2, !dbg !12831, !noalias !12689
   %i.dr = lshr i32 %.ph.i.i, 4, !dbg !12832
   %i.ds = and i32 %i.dr, 15, !dbg !12833
   %i.dt = zext nneg i32 %i.ds to i64, !dbg !12833
@@ -619,7 +625,7 @@ bb.ar:                                            ; preds = %bb.ap, %.thread108.
   %i.dx = zext nneg i32 %i.dw to i64, !dbg !12836
   %i.dy = getelementptr inbounds nuw i8, ptr @11, i64 %i.dx, !dbg !12837
   %i.dz = load i8, ptr %i.dy, align 1, !dbg !12837, !range !12691, !noalias !12692, !noundef !413
-  store i8 %i.dz, ptr %i.v, align 1, !dbg !12838, !noalias !12689
+  store i8 %i.dz, ptr %i.v, align 4, !dbg !12838, !noalias !12689
   store i8 125, ptr %i.w, align 1, !dbg !12839, !noalias !12689
   %i.ea = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.cx, !dbg !12840
   store i8 92, ptr %i.ea, align 1, !dbg !12840, !noalias !12689
@@ -628,7 +634,7 @@ bb.ar:                                            ; preds = %bb.ap, %.thread108.
   store i8 117, ptr %i.ec, align 1, !dbg !12841, !noalias !12689
   store i8 123, ptr %i.eb, align 1, !dbg !12842, !noalias !12689
   %i.ed = trunc nuw nsw i64 %i.cx to i8, !dbg !12843
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.c, ptr noundef nonnull align 1 dereferenceable(10) %i.a, i64 10, i1 false), !dbg !12844, !noalias !12637
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.c, ptr noundef nonnull align 4 dereferenceable(10) %i.a, i64 10, i1 false), !dbg !12844, !noalias !12637
   br label %_RNvMNtNtCskKLDkoKarTP_4core4char7methodsc16escape_debug_ext.exit129.i, !dbg !12845
 
 _RNvMNtNtCskKLDkoKarTP_4core4char7methodsc16escape_debug_ext.exit129.i: ; preds = %bb.ar, %bb.aq, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa

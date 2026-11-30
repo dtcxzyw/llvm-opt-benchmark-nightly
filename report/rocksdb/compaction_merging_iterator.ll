@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.a
 _ZN7rocksdb19IsExtendedValueTypeENS_9ValueTypeE.exit.thread: ; preds = %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l, %bb.l
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.cc, align 8, !tbaa !129, !alias.scope !189
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !189
+  store i48 0, ptr %0, align 8, !alias.scope !189
   br label %bb.o
 
 bb.m:                                             ; preds = %bb.l
@@ -608,11 +608,13 @@ bb.a:
   store i64 0, ptr %i.j, align 8, !tbaa !120
   store i8 0, ptr %i.i, align 8, !tbaa !20
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 160
+  store ptr null, ptr %i.k, align 8, !tbaa !79
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 176 ; 2 uses
   store ptr null, ptr %i.l, align 8, !tbaa !129
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.k, i8 0, i64 14, i1 false)
-  store ptr %1, ptr %7, align 8, !tbaa !208
+  store i48 0, ptr %7, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %0, i64 184 ; 2 uses
+  store ptr %1, ptr %8, align 8, !tbaa !208
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 192
   store i64 0, ptr %i.m, align 8, !tbaa !28
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 264
@@ -804,7 +806,7 @@ _ZNSt6vectorISt10unique_ptrIN7rocksdb25TruncatedRangeDelIteratorESt14default_del
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.k, %bb.d, %bb.e, %bb.b, %bb.f
   %lpad.loopexit.split-lp107 = landingpad { ptr, i32 }
           cleanup
-  tail call void @_ZN7rocksdb10BinaryHeapIPNS_25CompactionMergingIterator8HeapItemENS1_28CompactionHeapItemComparatorEED2Ev(ptr noundef nonnull align 8 dead_on_return(120) dereferenceable(120) %7) #21
+  tail call void @_ZN7rocksdb10BinaryHeapIPNS_25CompactionMergingIterator8HeapItemENS1_28CompactionHeapItemComparatorEED2Ev(ptr noundef nonnull align 8 dead_on_return(120) dereferenceable(120) %8) #21
   %i.cc = load ptr, ptr %i.l, align 8, !tbaa !35  ; 2 uses
   %.not.i.i53 = icmp eq ptr %i.cc, null
   br i1 %.not.i.i53, label %_ZN7rocksdb6StatusD2Ev.exit, label %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i

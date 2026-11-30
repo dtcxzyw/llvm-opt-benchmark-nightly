@@ -8,34 +8,31 @@ define void @nghttp2_priority_spec_init(ptr nofree noundef writeonly captures(no
 bb.a:
   %i.a = icmp ne i32 %3, 0
   %i.b = zext i1 %i.a to i8
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.4.0..sroa_idx, i8 0, i64 3, i1 false)
   store i32 %1, ptr %0, align 4, !tbaa !8
-  %.sroa.2.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 %2, ptr %.sroa.2.0..sroa_idx.a, align 4, !tbaa !8
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 %i.b, ptr %.sroa.3.0..sroa_idx, align 4, !tbaa !9
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
+  store i32 %2, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !8
+  %.sroa.2.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i8 %i.b, ptr %.sroa.2.0..sroa_idx.a, align 4, !tbaa !9
+  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 9
+  store i24 0, ptr %.sroa.3.0..sroa_idx, align 1
   ret void
 }
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #1
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @nghttp2_priority_spec_default_init(ptr nofree noundef writeonly captures(none) initializes((0, 12)) %0) local_unnamed_addr #0 {
 bb.a:
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.4.0..sroa_idx, i8 0, i64 3, i1 false)
   store i32 0, ptr %0, align 4, !tbaa !8
-  %.sroa.2.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  store i32 16, ptr %.sroa.2.0..sroa_idx.a, align 4, !tbaa !8
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i8 0, ptr %.sroa.3.0..sroa_idx, align 4, !tbaa !9
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
+  store i32 16, ptr %.sroa.2.0..sroa_idx, align 4, !tbaa !8
+  %.sroa.2.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i8 0, ptr %.sroa.2.0..sroa_idx.a, align 4, !tbaa !9
+  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 9
+  store i24 0, ptr %.sroa.3.0..sroa_idx, align 1
   ret void
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define range(i32 0, 2) i32 @nghttp2_priority_spec_check_default(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #2 {
+define range(i32 0, 2) i32 @nghttp2_priority_spec_check_default(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #1 {
 bb.a:
   %i.a = load i32, ptr %0, align 4, !tbaa !12
   %i.b = icmp eq i32 %i.a, 0
@@ -60,7 +57,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b, %bb.a
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define hidden void @nghttp2_priority_spec_normalize_weight(ptr nofree noundef captures(none) %0) local_unnamed_addr #3 {
+define hidden void @nghttp2_priority_spec_normalize_weight(ptr nofree noundef captures(none) %0) local_unnamed_addr #2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   %i.b = load i32, ptr %i.a, align 4, !tbaa !11   ; 2 uses
@@ -81,9 +78,8 @@ bb.c:                                             ; preds = %.sink.split, %bb.b
 }
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

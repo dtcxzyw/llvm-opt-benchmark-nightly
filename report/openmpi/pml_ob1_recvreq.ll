@@ -202,7 +202,7 @@ opal_free_list_get_st.exit.i.i.i:                 ; preds = %bb.m, %opal_lifo_po
   br label %opal_free_list_get.exit.i.i
 
 opal_free_list_get.exit.i.i:                      ; preds = %opal_free_list_get_st.exit.i.i.i, %opal_free_list_get_mt.exit.i.i.i
-  %.0.i.i.i = phi ptr [ %i.cb, %opal_free_list_get_mt.exit.i.i.i ], [ %i.cl, %opal_free_list_get_st.exit.i.i.i ] ; 18 uses
+  %.0.i.i.i = phi ptr [ %i.cb, %opal_free_list_get_mt.exit.i.i.i ], [ %i.cl, %opal_free_list_get_st.exit.i.i.i ] ; 19 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 56
   store ptr %1, ptr %i.cm, align 8, !tbaa !317
   %i.cn = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 160
@@ -214,9 +214,11 @@ opal_free_list_get.exit.i.i:                      ; preds = %opal_free_list_get_
   %i.cq = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 64
   store i8 68, ptr %i.cq, align 8
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 65
-  %.sroa.6.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 72
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.4.0..sroa_idx.i, i8 0, i64 7, i1 false)
-  store i64 %2, ptr %.sroa.6.0..sroa_idx.i.a, align 8
+  store i8 0, ptr %.sroa.4.0..sroa_idx.i, align 1
+  %.sroa.6.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 66
+  store i48 0, ptr %.sroa.6.0..sroa_idx.i.a, align 2
+  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 72
+  store i64 %2, ptr %.sroa.6.0..sroa_idx.i, align 8
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 80
   store ptr %3, ptr %.sroa.7.0..sroa_idx.i, align 8
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.0.i.i.i, i64 88

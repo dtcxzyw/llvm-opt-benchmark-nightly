@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br label %.thread
 
 bb.c:                                             ; preds = %bb.a
-  %i.b = tail call noalias dereferenceable_or_null(280) ptr @malloc(i64 noundef 280) #22 ; 11 uses
+  %i.b = tail call noalias dereferenceable_or_null(280) ptr @malloc(i64 noundef 280) #22 ; 12 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.d, label %bb.e
 
@@ -268,7 +268,9 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i, %._crit_edge
   %i.r = getelementptr inbounds nuw i8, ptr %i.b, i64 152
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.r, i8 0, i64 6, i1 false)
+  store i24 0, ptr %i.r, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 155
+  store i24 0, ptr %4, align 1
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.g, %bb.j
@@ -418,7 +420,7 @@ bb.h:                                             ; preds = %bb.f
   %i.n = zext i1 %i.m to i64
   %i.o = add i64 %i.k, %i.n                       ; 3 uses
   %i.p = mul i64 %i.o, %i.d                       ; 2 uses
-  %i.q = tail call noalias dereferenceable_or_null(280) ptr @calloc(i64 noundef 1, i64 noundef 280) #23 ; 20 uses
+  %i.q = tail call noalias dereferenceable_or_null(280) ptr @calloc(i64 noundef 1, i64 noundef 280) #23 ; 22 uses
   %.not60 = icmp eq ptr %i.q, null
   br i1 %.not60, label %bb.i, label %bb.j
 
@@ -493,6 +495,10 @@ bb.o:                                             ; preds = %bb.n
   store ptr @handle_unneed_off, ptr %i.an, align 8, !tbaa !38
   %i.ao = getelementptr inbounds nuw i8, ptr %i.q, i64 58
   store i8 1, ptr %i.ao, align 2, !tbaa !39
+  %5 = getelementptr inbounds nuw i8, ptr %i.q, i64 152
+  store i24 0, ptr %5, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.q, i64 155
+  store i24 0, ptr %6, align 1
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.c, %bb.g, %.thread, %bb.k, %bb.i, %bb.e

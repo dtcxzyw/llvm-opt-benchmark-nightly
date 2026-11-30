@@ -204,7 +204,7 @@ bb.a:
   %i.e = trunc i32 %2 to i8                       ; 3 uses
   store i8 %i.e, ptr %i.d, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.f, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.f, align 1
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 12
   store i32 %i.c, ptr %i.g, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
@@ -607,15 +607,17 @@ declare void @object_unref(ptr noundef) local_unnamed_addr #4
 ; Function Attrs: nounwind sspstrong uwtable
 define internal noundef zeroext i1 @vtd_dev_set_iommu_device(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3, ptr noundef %4) #0 {
 bb.a:
-  %5 = alloca %struct.vtd_as_key, align 8         ; 6 uses
+  %5 = alloca %struct.vtd_as_key, align 8         ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #17
   store ptr %0, ptr %5, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.b = trunc i32 %2 to i8                       ; 3 uses
   store i8 %i.b, ptr %i.a, align 8
-  %i.c = getelementptr inbounds nuw i8, ptr %5, i64 9
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 9
+  store i24 0, ptr %6, align 1
+  %i.c = getelementptr inbounds nuw i8, ptr %5, i64 12
+  store i32 0, ptr %i.c, align 4
   %.not = icmp eq ptr %3, null
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.c, i8 0, i64 7, i1 false)
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -720,14 +722,16 @@ bb.m:                                             ; preds = %vtd_check_hiod.exit
 ; Function Attrs: nounwind sspstrong uwtable
 define internal void @vtd_dev_unset_iommu_device(ptr noundef %0, ptr noundef %1, i32 noundef %2) #0 {
 bb.a:
-  %3 = alloca %struct.vtd_as_key, align 8         ; 7 uses
+  %3 = alloca %struct.vtd_as_key, align 8         ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   store ptr %0, ptr %3, align 8
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.b = trunc i32 %2 to i8
   store i8 %i.b, ptr %i.a, align 8
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.c, i8 0, i64 7, i1 false)
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 9
+  store i24 0, ptr %4, align 1
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 0, ptr %i.c, align 4
   %i.d = load atomic ptr, ptr @qemu_mutex_lock_func monotonic, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 6344 ; 2 uses
   tail call void %i.d(ptr noundef nonnull %i.e, ptr noundef nonnull @.str.1, i32 noundef 187) #17, !inline_history !0

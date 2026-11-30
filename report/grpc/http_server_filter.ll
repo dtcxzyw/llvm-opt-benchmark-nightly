@@ -202,7 +202,7 @@ _ZNSt14_Function_baseD2Ev.exit4:                  ; preds = %bb.g, %bb.h
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
 define linkonce_odr void @_ZZN9grpc_core8OnCancelINS_3MapINS_12ArenaPromiseISt10unique_ptrI19grpc_metadata_batchNS_5Arena13PooledDeleterEEEEZNS_21promise_filter_detail9MapResultIS8_NS_16HttpServerFilterEEEDaMNT0_4CallEFvRS4_ET_PNS9_14FilterCallDataISC_EEEUlS7_E_EEZNSA_IS8_SB_EEDaSG_SH_SK_EUlvE_EEDaOSH_OSC_ENUlvE_D2Ev(ptr noundef nonnull align 16 dead_on_return(80) dereferenceable(80) %0) unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %struct.grpc_metadata_batch, align 8 ; 12 uses
+  %1 = alloca %struct.grpc_metadata_batch, align 8 ; 10 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load ptr, ptr %i.a, align 16, !tbaa !91
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 16
@@ -231,15 +231,11 @@ bb.c:                                             ; preds = %_ZN9grpc_core14prom
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !72
   store ptr %i.l, ptr %i.m, align 8, !tbaa !72
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #30
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(664) %1, i8 0, i64 6, i1 false), !tbaa !13
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 640
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, i8 0, i64 24, i1 false)
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 2
-  store i16 256, ptr %3, align 2, !tbaa !13
-  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 620
-  store i32 1, ptr %i.o, align 4, !tbaa !30
-  %i.p = getelementptr inbounds nuw i8, ptr %1, i64 4
-  store i16 2, ptr %i.p, align 4, !tbaa !13
+  store i48 8606711808, ptr %1, align 8, !tbaa !13
+  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 640
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.o, i8 0, i64 24, i1 false)
+  %i.p = getelementptr inbounds nuw i8, ptr %1, i64 620
+  store i32 1, ptr %i.p, align 4, !tbaa !30
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 635
   store i8 1, ptr %i.q, align 1, !tbaa !352
   invoke fastcc void @_ZN9grpc_core12_GLOBAL__N_122FilterOutgoingMetadataEP19grpc_metadata_batch(ptr noundef nonnull align 8 dereferenceable(664) %1)

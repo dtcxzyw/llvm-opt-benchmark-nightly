@@ -204,7 +204,7 @@ bb.bx:                                            ; preds = %bb.bw
   %i.it = getelementptr inbounds nuw i8, ptr %1, i64 525 ; 2 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %1, i64 520
   %i.iv = getelementptr inbounds nuw i8, ptr %1, i64 384
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.iu, i8 0, i64 6, i1 false), !noalias !7773
+  store i48 0, ptr %i.iu, align 8, !noalias !7773
   %i.iw = load ptr, ptr %i.iv, align 8, !noalias !7773, !nonnull !22, !noundef !22
   %i.ix = getelementptr inbounds nuw i8, ptr %1, i64 392
   %i.iy = load ptr, ptr %i.ix, align 8, !noalias !7773, !nonnull !22, !align !32, !noundef !22
@@ -607,7 +607,7 @@ bb.a:
   %i.bi = alloca [1680 x i8], align 8             ; 10 uses
   %i.bj = alloca [320 x i8], align 16             ; 9 uses
   %.sroa.9.i = alloca [40 x i8], align 8          ; 8 uses
-  %.val = load ptr, ptr %1, align 8, !nonnull !22, !noundef !22 ; 141 uses
+  %.val = load ptr, ptr %1, align 8, !nonnull !22, !noundef !22 ; 138 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !14499)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v)
@@ -642,13 +642,10 @@ default.unreachable:                              ; preds = %bb.er, %bb.r, %bb.a
   unreachable
 
 bb.b:                                             ; preds = %bb.a
-  %3 = getelementptr inbounds nuw i8, ptr %.val, i64 1237
-  %4 = getelementptr inbounds nuw i8, ptr %.val, i64 1236
-  %5 = getelementptr inbounds nuw i8, ptr %.val, i64 1235
   %i.bm = getelementptr inbounds nuw i8, ptr %.val, i64 1234 ; 2 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %.val, i64 992 ; 3 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %.val, i64 1104
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.bm, i8 0, i64 6, i1 false), !noalias !14500
+  store i48 16843008, ptr %i.bm, align 2, !noalias !14500
   %i.bp = load ptr, ptr %i.bo, align 16, !noalias !14500, !nonnull !22, !align !32, !noundef !22
   store ptr %i.bp, ptr %i.bn, align 16, !noalias !14500
   %i.bq = getelementptr inbounds nuw i8, ptr %.val, i64 1112
@@ -660,18 +657,15 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.16.0.copyload.i = load i8, ptr %.sroa.16.0..sroa_idx.i, align 1, !noalias !14500
   %.sroa.17.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.val, i64 1226
   %.sroa.17.0.copyload.i = load i8, ptr %.sroa.17.0..sroa_idx.i, align 2, !noalias !14500
-  store i8 1, ptr %3, align 1, !noalias !14500
   %i.br = getelementptr inbounds nuw i8, ptr %.val, i64 1000 ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.br, ptr noundef nonnull align 8 dereferenceable(56) %i.bq, i64 56, i1 false), !noalias !14500
   %i.bs = getelementptr inbounds nuw i8, ptr %.val, i64 1232
   store i8 %.sroa.15.0.copyload.i, ptr %i.bs, align 16, !noalias !14500
   %i.bt = getelementptr inbounds nuw i8, ptr %.val, i64 1233
   store i8 %.sroa.16.0.copyload.i, ptr %i.bt, align 1, !noalias !14500
-  store i8 1, ptr %4, align 4, !noalias !14500
   %i.bu = getelementptr inbounds nuw i8, ptr %.val, i64 1056
   %i.bv = getelementptr inbounds nuw i8, ptr %.val, i64 1168
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.bu, ptr noundef nonnull align 16 dereferenceable(24) %i.bv, i64 24, i1 false), !noalias !14500
-  store i8 1, ptr %5, align 1, !noalias !14500
   %i.bw = getelementptr inbounds nuw i8, ptr %.val, i64 1080
   %i.bx = getelementptr inbounds nuw i8, ptr %.val, i64 1192
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bw, ptr noundef nonnull align 8 dereferenceable(24) %i.bx, i64 24, i1 false), !noalias !14500

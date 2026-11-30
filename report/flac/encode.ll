@@ -205,7 +205,7 @@ bb.a:
   %9 = alloca %struct.stat, align 8               ; 5 uses
   %10 = alloca %struct.stat, align 8              ; 5 uses
   %11 = alloca %struct.stat, align 8              ; 5 uses
-  %i.b = alloca [5 x i8], align 1                 ; 11 uses
+  %i.b = alloca [5 x i8], align 8                 ; 11 uses
   %i.c = alloca i16, align 2                      ; 12 uses
   %i.d = alloca i32, align 4                      ; 13 uses
   %i.e = alloca i32, align 4                      ; 12 uses
@@ -608,7 +608,7 @@ fread.inline.exit.i.i376:                         ; preds = %bb.fp, %fread.inlin
   %.0154588.i = phi i32 [ 0, %fread.inline.exit.i.lr.ph.i ], [ %.3157.i, %bb.fp ] ; 3 uses
   %.0164586.i = phi i32 [ 0, %fread.inline.exit.i.lr.ph.i ], [ %.3167.i, %bb.fp ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.b, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.b, align 8
   %i.sf = load ptr, ptr %i.az, align 8, !tbaa !30
   %i.sg = load ptr, ptr %i.ah, align 8, !tbaa !24
   %i.sh = call i64 @fread(ptr noundef nonnull %i.b, i64 noundef 1, i64 noundef 4, ptr noundef nonnull %i.sf)
@@ -635,10 +635,8 @@ bb.dt:                                            ; preds = %fread.inline.exit.i
   br label %.critedge.i377
 
 bb.du:                                            ; preds = %bb.dt
-  %i.sp = load i32, ptr %i.b, align 1
-  %15 = icmp ne i32 %i.sp, 1296912195
-  %16 = zext i1 %15 to i32
-  %.not186.i = icmp eq i32 %16, 0
+  %i.sp = load i32, ptr %i.b, align 8
+  %.not186.i = icmp eq i32 %i.sp, 1296912195
   br i1 %.not186.i, label %bb.dv, label %bb.eq
 
 bb.dv:                                            ; preds = %bb.du
@@ -947,10 +945,8 @@ bb.ep:                                            ; preds = %fread.inline.exit.i
   br label %bb.fp
 
 bb.eq:                                            ; preds = %bb.du
-  %i.xy = load i32, ptr %i.b, align 1
-  %17 = icmp ne i32 %i.xy, 1145983827
-  %18 = zext i1 %17 to i32
-  %.not199.i = icmp eq i32 %18, 0
+  %i.xy = load i32, ptr %i.b, align 8
+  %.not199.i = icmp eq i32 %i.xy, 1145983827
   br i1 %.not199.i, label %bb.er, label %bb.fi
 
 bb.er:                                            ; preds = %bb.eq

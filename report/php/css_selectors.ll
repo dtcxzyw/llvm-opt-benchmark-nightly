@@ -191,11 +191,13 @@ define hidden void @dom_element_matches(ptr noundef %0, ptr nofree noundef reado
 bb.a:
   %4 = alloca %struct.lxb_css_parser, align 8     ; 8 uses
   %5 = alloca %struct.lxb_selectors, align 8      ; 9 uses
-  %6 = alloca %struct.dom_query_selector_matches_ctx, align 8 ; 5 uses
+  %6 = alloca %struct.dom_query_selector_matches_ctx, align 8 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #6
   store ptr %0, ptr %6, align 8, !tbaa !22
-  %i.a = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  store i64 0, ptr %i.a, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  store i8 0, ptr %7, align 8, !tbaa !23
+  %i.a = getelementptr inbounds nuw i8, ptr %6, i64 9
+  store i56 0, ptr %i.a, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
   %i.b = call fastcc ptr @dom_parse_selector(ptr noundef %4, ptr noundef %5, ptr noundef %3, i32 noundef 4, ptr noundef readonly %1) ; 4 uses
@@ -230,7 +232,7 @@ dom_query_matches.exit:                           ; preds = %.split9.i
   %i.f = call ptr @lxb_css_parser_destroy(ptr noundef nonnull %4, i1 noundef zeroext false) #6 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #6
-  %i.g = load i8, ptr %i.a, align 8, !tbaa !23, !range !34, !noundef !35
+  %i.g = load i8, ptr %7, align 8, !tbaa !23, !range !34, !noundef !35
   %i.h = trunc nuw i8 %i.g to i1
   %i.i = select i1 %i.h, i32 3, i32 2
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -250,7 +252,7 @@ define hidden void @dom_element_closest(ptr noundef %0, ptr noundef %1, ptr noun
 bb.a:
   %4 = alloca %struct.lxb_css_parser, align 8     ; 6 uses
   %5 = alloca %struct.lxb_selectors, align 8      ; 7 uses
-  %6 = alloca %struct.dom_query_selector_matches_ctx, align 8 ; 6 uses
+  %6 = alloca %struct.dom_query_selector_matches_ctx, align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #6
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #6
   %i.a = call fastcc ptr @dom_parse_selector(ptr noundef %4, ptr noundef %5, ptr noundef %3, i32 noundef 4, ptr noundef readonly %1) ; 3 uses
@@ -262,7 +264,8 @@ bb.a:
   br i1 %.not2029.i, label %dom_query_closest.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i
-  %i.b = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %6, i64 9
   br label %bb.b
 
 dom_query_closest.exit.thread:                    ; preds = %bb.a
@@ -275,7 +278,8 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i
   %.01430.i = phi ptr [ %0, %.lr.ph.i ], [ %i.g, %bb.d ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #6
   store ptr %.01430.i, ptr %6, align 8, !tbaa !22
-  store i64 0, ptr %i.b, align 8
+  store i8 0, ptr %7, align 8, !tbaa !23
+  store i56 0, ptr %i.b, align 1
   %i.c = call i32 @lxb_selectors_match_node(ptr noundef nonnull %5, ptr noundef nonnull %.01430.i, ptr noundef nonnull %i.a, ptr noundef nonnull @dom_query_selector_find_matches_callback, ptr noundef nonnull %6) #6
   switch i32 %i.c, label %dom_check_css_execution_status.exit.i [
     i32 19, label %bb.c
@@ -287,7 +291,7 @@ dom_check_css_execution_status.exit.i:            ; preds = %bb.b
   br label %.thread.i
 
 bb.c:                                             ; preds = %bb.b, %bb.b
-  %i.d = load i8, ptr %i.b, align 8, !tbaa !23, !range !34, !noundef !35
+  %i.d = load i8, ptr %7, align 8, !tbaa !23, !range !34, !noundef !35
   %i.e = trunc nuw i8 %i.d to i1
   br i1 %i.e, label %.thread.i, label %bb.d
 

@@ -204,7 +204,7 @@ bb.a:
   %i.j = ptrtoint ptr %i.i to i64
   %i.k = sub i64 0, %i.j
   %i.l = and i64 %i.k, 31                         ; 3 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.l ; 59 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.l ; 61 uses
   %.not86 = icmp eq ptr %i.i, null
   br i1 %.not86, label %bb.b, label %vector.memcheck
 
@@ -282,7 +282,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 _ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i: ; preds = %scalar.ph
   %i.bf = getelementptr inbounds nuw i8, ptr %i.m, i64 6968
-  store i64 0, ptr %i.bf, align 8
+  store i16 0, ptr %i.bf, align 8, !tbaa !25
+  %7 = getelementptr inbounds nuw i8, ptr %i.m, i64 6970
+  store i48 0, ptr %7, align 2
   %.pre.i = load i16, ptr %i.q, align 8, !tbaa !25
   %vector.recur.init = insertelement <8 x i16> poison, i16 %.pre.i, i64 7
   br label %vector.body184
@@ -521,7 +523,9 @@ scalar.ph195:                                     ; preds = %scalar.ph195.prehea
 
 _ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit.i52: ; preds = %scalar.ph195
   %i.hb = getelementptr inbounds nuw i8, ptr %i.m, i64 8376
-  store i64 0, ptr %i.hb, align 8
+  store i16 0, ptr %i.hb, align 8, !tbaa !25
+  %8 = getelementptr inbounds nuw i8, ptr %i.m, i64 8378
+  store i48 0, ptr %8, align 2
   %.pre.i53 = load i16, ptr %i.fm, align 8, !tbaa !25
   %vector.recur.init211 = insertelement <8 x i16> poison, i16 %.pre.i53, i64 7
   br label %vector.body209
@@ -762,7 +766,7 @@ bb.h:                                             ; preds = %bb.h, %vec.epilog.v
 
 iter.check265:                                    ; preds = %bb.h
   %i.mm = getelementptr inbounds nuw i8, ptr %i.m, i64 9786
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.mm, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.mm, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #9
   br label %vector.body259
@@ -819,7 +823,7 @@ vec.epilog.vector.body270:                        ; preds = %vector.body259
   %i.nm = getelementptr inbounds nuw i8, ptr %5, i64 1400
   store i16 %i.nl, ptr %i.nm, align 8, !tbaa !25
   %i.nn = getelementptr inbounds nuw i8, ptr %5, i64 1402
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.nn, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.nn, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %3, i8 0, i64 88, i1 false)
@@ -1222,7 +1226,7 @@ begin_hunk_1_@HRSS_generate_key:bb.a
 
 _ZL16poly_invert_mod2PN12_GLOBAL__N_14polyEPKS0_.exit.i: ; preds = %bb.r
   %i.zq = getelementptr inbounds nuw i8, ptr %i.m, i64 11194 ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zq, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zq, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #9
   %i.zr = getelementptr inbounds nuw i8, ptr %6, i64 1402
@@ -1253,7 +1257,7 @@ bb.x:                                             ; preds = %bb.x, %bb.w
   br i1 %exitcond.not.i.i16.i, label %_ZL8poly_mulPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_S5_.exit.i, label %bb.x, !llvm.loop !1
 
 _ZL8poly_mulPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_S5_.exit.i: ; preds = %bb.x
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zr, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zr, align 2
   %i.aaf = load i16, ptr %6, align 16, !tbaa !25
   %i.aag = add i16 %i.aaf, 2
   store i16 %i.aag, ptr %6, align 16, !tbaa !25
@@ -1280,7 +1284,7 @@ bb.y:                                             ; preds = %bb.y, %_ZL8poly_mul
   br i1 %exitcond.not.i.i18.i, label %_ZL8poly_mulPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_S5_.exit19.i, label %bb.y, !llvm.loop !1
 
 _ZL8poly_mulPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_S5_.exit19.i: ; preds = %bb.y
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zq, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zq, align 2
   %i.aau = add nuw nsw i32 %.041.i, 1             ; 2 uses
   %exitcond63.not.i = icmp eq i32 %i.aau, 4
   br i1 %exitcond63.not.i, label %_ZL11poly_invertPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_.exit, label %bb.w, !llvm.loop !88
@@ -1312,7 +1316,7 @@ bb.z:                                             ; preds = %bb.z, %_ZL11poly_in
 
 _ZL8poly_mulPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_S5_.exit69: ; preds = %bb.z
   %i.abi = getelementptr inbounds nuw i8, ptr %i.d, i64 1402 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.abi, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.abi, align 1
   call fastcc void @_ZL16poly_mul_vec_auxPDv2_xS0_PKS_S2_m(ptr noundef nonnull %i.m, ptr noundef %i.ly, ptr noundef nonnull %i.d, ptr noundef nonnull %i.fm, i64 noundef 88)
   br label %bb.aa
 
@@ -1336,7 +1340,7 @@ bb.aa:                                            ; preds = %bb.aa, %_ZL8poly_mu
   br i1 %exitcond.not.i.i71, label %iter.check285, label %bb.aa, !llvm.loop !1
 
 iter.check285:                                    ; preds = %bb.aa
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.abi, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.abi, align 1
   br label %vector.body279
 
 vector.body279:                                   ; preds = %vector.body279.1, %iter.check285
@@ -1407,7 +1411,7 @@ bb.ab:                                            ; preds = %bb.ab, %vec.epilog.
 
 _ZL8poly_mulPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_S5_.exit78: ; preds = %bb.ab
   %i.add = getelementptr inbounds nuw i8, ptr %i.h, i64 1754 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.add, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.add, align 1
   call fastcc void @_ZL16poly_mul_vec_auxPDv2_xS0_PKS_S2_m(ptr noundef nonnull %i.m, ptr noundef %i.ly, ptr noundef nonnull %i.acp, ptr noundef nonnull %i.q, i64 noundef 88)
   br label %bb.ac
 
@@ -1431,7 +1435,7 @@ bb.ac:                                            ; preds = %bb.ac, %_ZL8poly_mu
   br i1 %exitcond.not.i.i80, label %iter.check305, label %bb.ac, !llvm.loop !1
 
 iter.check305:                                    ; preds = %bb.ac
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.add, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.add, align 1
   br label %vector.body299
 
 vector.body299:                                   ; preds = %vector.body299.1, %iter.check305
@@ -1503,7 +1507,7 @@ bb.a:
   %i.f = ptrtoint ptr %i.e to i64
   %i.g = sub i64 0, %i.f
   %i.h = and i64 %i.g, 31                         ; 3 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.h ; 21 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.h ; 23 uses
   %.not54 = icmp eq ptr %i.e, null
   br i1 %.not54, label %bb.b, label %vector.memcheck
 
@@ -1578,7 +1582,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 _ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit: ; preds = %scalar.ph
   %i.az = getelementptr inbounds nuw i8, ptr %i.i, i64 6968
-  store i64 0, ptr %i.az, align 8
+  store i16 0, ptr %i.az, align 8, !tbaa !25
+  %4 = getelementptr inbounds nuw i8, ptr %i.i, i64 6970
+  store i48 0, ptr %4, align 2
   %i.ba = getelementptr inbounds nuw i8, ptr %i.i, i64 6976 ; 5 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %3, i64 700 ; 3 uses
   %i.bc = getelementptr i8, ptr %i.e, i64 %i.h
@@ -1645,7 +1651,9 @@ scalar.ph63:                                      ; preds = %scalar.ph63.prehead
 
 _ZL17poly_short_samplePN12_GLOBAL__N_14polyEPKh.exit40: ; preds = %scalar.ph63
   %i.cq = getelementptr inbounds nuw i8, ptr %i.i, i64 8376
-  store i64 0, ptr %i.cq, align 8
+  store i16 0, ptr %i.cq, align 8, !tbaa !25
+  %5 = getelementptr inbounds nuw i8, ptr %i.i, i64 8378
+  store i48 0, ptr %5, align 2
   %i.cr = getelementptr inbounds nuw i8, ptr %i.i, i64 8384 ; 3 uses
   tail call fastcc void @_ZL9poly_liftPN12_GLOBAL__N_14polyEPKS0_(ptr noundef %i.cr, ptr noundef %i.k)
   %i.cs = getelementptr inbounds nuw i8, ptr %i.i, i64 9792 ; 4 uses
@@ -1674,7 +1682,7 @@ bb.c:                                             ; preds = %bb.c, %_ZL17poly_sh
 
 iter.check:                                       ; preds = %bb.c
   %i.dh = getelementptr inbounds nuw i8, ptr %i.i, i64 11194
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.dh, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.dh, align 2
   br label %vector.body77
 
 vector.body77:                                    ; preds = %vector.body77.1, %iter.check
@@ -2077,7 +2085,7 @@ vec.epilog.vector.body109:                        ; preds = %vector.body96
   %i.mf = sub i16 %i.pi, %i.me
   store i16 %i.mf, ptr %0, align 16, !tbaa !25
   %i.mg = getelementptr inbounds nuw i8, ptr %0, i64 1402
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.mg, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.mg, align 2
   ret void
 
 scalar.ph:                                        ; preds = %vector.body89
@@ -2480,7 +2488,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
 
 _ZL15poly_from_poly3PN12_GLOBAL__N_14polyEPK5poly3.exit: ; preds = %bb.g
   %i.ft = getelementptr inbounds nuw i8, ptr %i.j, i64 8554
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.ft, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.ft, align 1
   %i.fu = getelementptr inbounds nuw i8, ptr %i.j, i64 8560 ; 2 uses
   %i.fv = getelementptr inbounds nuw i8, ptr %i.j, i64 2816 ; 2 uses
   call fastcc void @_ZL16poly_mul_vec_auxPDv2_xS0_PKS_S2_m(ptr noundef nonnull %i.j, ptr noundef %i.fv, ptr noundef nonnull %i.ex, ptr noundef nonnull %i.ez, i64 noundef 88)
@@ -2507,7 +2515,7 @@ bb.h:                                             ; preds = %bb.h, %_ZL15poly_fr
 
 _ZL8poly_mulPN12_GLOBAL__N_116POLY_MUL_SCRATCHEPNS_4polyEPKS2_S5_.exit: ; preds = %bb.h
   %i.gj = getelementptr inbounds nuw i8, ptr %i.j, i64 9962
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.gj, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.gj, align 1
   %i.gk = getelementptr inbounds nuw i8, ptr %i.j, i64 9968 ; 2 uses
   %i.gl = getelementptr inbounds nuw i8, ptr %i.j, i64 10056
   br label %bb.i
@@ -2619,7 +2627,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l
 
 iter.check:                                       ; preds = %bb.n
   %i.im = getelementptr inbounds nuw i8, ptr %i.j, i64 11722
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.im, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.im, align 2
   %i.in = getelementptr inbounds nuw i8, ptr %i.j, i64 11728 ; 3 uses
   call fastcc void @_ZL9poly_liftPN12_GLOBAL__N_14polyEPKS0_(ptr noundef %i.in, ptr noundef %i.hs)
   %i.io = getelementptr inbounds nuw i8, ptr %i.j, i64 13136 ; 10 uses
@@ -2693,7 +2701,7 @@ vec.epilog.vector.body:                           ; preds = %vector.body
   %i.jx = getelementptr inbounds nuw i8, ptr %i.j, i64 14536
   store i16 %i.jw, ptr %i.jx, align 8, !tbaa !25
   %i.jy = getelementptr inbounds nuw i8, ptr %i.j, i64 14538 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.jy, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.jy, align 2
   %i.jz = getelementptr inbounds nuw i8, ptr %i.e, i64 352
   call fastcc void @_ZL16poly_mul_vec_auxPDv2_xS0_PKS_S2_m(ptr noundef nonnull %i.j, ptr noundef %i.fv, ptr noundef nonnull %i.io, ptr noundef nonnull %i.jz, i64 noundef 88)
   br label %bb.o
@@ -2718,7 +2726,7 @@ bb.o:                                             ; preds = %bb.o, %vec.epilog.v
   br i1 %exitcond.not.i.i118, label %iter.check172, label %bb.o, !llvm.loop !1
 
 iter.check172:                                    ; preds = %bb.o
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.jy, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.jy, align 2
   %i.kn = getelementptr inbounds nuw i8, ptr %i.j, i64 14536
   %i.ko = load i16, ptr %i.kn, align 8, !tbaa !25 ; 3 uses
   %broadcast.splatinsert = insertelement <8 x i16> poison, i16 %i.ko, i64 0
@@ -3121,7 +3129,7 @@ begin_hunk_4_@_ZL14poly_unmarshalPN12_GLOBAL__N_14polyEPKh:vector.memcheck
   %i.xl = getelementptr inbounds nuw i8, ptr %0, i64 1400
   store i16 %i.xk, ptr %i.xl, align 8, !tbaa !25
   %i.xm = getelementptr inbounds nuw i8, ptr %0, i64 1402
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.xm, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.xm, align 2
   br label %bb.a
 
 bb.a:                                             ; preds = %vec.epilog.vector.body, %vec.epilog.vector.body120
@@ -3357,7 +3365,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 1402
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.f, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.f, align 1
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
