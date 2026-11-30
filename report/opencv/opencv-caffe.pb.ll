@@ -205,7 +205,7 @@ bb.bf:                                            ; preds = %bb.be, %bb.bd
 
 bb.bg:                                            ; preds = %bb.bf
   %i.kt = getelementptr inbounds nuw i8, ptr %i.kg, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.kt, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.kt, align 8
   %i.ku = getelementptr inbounds nuw i8, ptr %i.kg, i64 56
   store float 1.000000e+00, ptr %i.ku, align 8, !tbaa !494
   br label %bb.bh
@@ -237,7 +237,7 @@ bb.bj:                                            ; preds = %_ZN12opencv_caffe23
 
 bb.bk:                                            ; preds = %bb.bj
   %i.le = getelementptr inbounds nuw i8, ptr %i.la, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.le, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.le, align 8
   %i.lf = getelementptr inbounds nuw i8, ptr %i.la, i64 32
   store i32 1, ptr %i.lf, align 8, !tbaa !496
   br label %bb.bl
@@ -622,7 +622,7 @@ bb.dh:                                            ; preds = %bb.dg, %bb.df
 
 bb.di:                                            ; preds = %bb.dh
   %i.qj = getelementptr inbounds nuw i8, ptr %i.px, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.qj, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.qj, align 8
   br label %bb.dj
 
 bb.dj:                                            ; preds = %bb.di, %bb.dh
@@ -1025,7 +1025,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.m, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 56
   store float 1.000000e+00, ptr %i.n, align 8, !tbaa !494
   br label %bb.e
@@ -1056,7 +1056,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.d, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 1, ptr %i.e, align 8, !tbaa !496
   br label %bb.c
@@ -1459,7 +1459,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.l, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.l, align 8
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -1800,7 +1800,7 @@ _ZN12opencv_caffe15FillerParameter5ClearEv.exit11: ; preds = %bb.p, %bb.o, %_ZN1
 
 bb.q:                                             ; preds = %_ZN12opencv_caffe15FillerParameter5ClearEv.exit11
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.as, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.as, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 45
   store i8 1, ptr %i.at, align 1, !tbaa !584
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -2203,7 +2203,7 @@ _ZN12opencv_caffe15FillerParameter5ClearEv.exit11: ; preds = %bb.p, %bb.o, %_ZN1
 
 bb.q:                                             ; preds = %_ZN12opencv_caffe15FillerParameter5ClearEv.exit11
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 40
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.as, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.as, align 8
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.q, %_ZN12opencv_caffe15FillerParameter5ClearEv.exit11
@@ -2606,7 +2606,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
   store ptr @_ZN6google8protobuf8internal26fixed_address_empty_stringB5cxx11E, ptr %i.f, align 8, !tbaa !212
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.g, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.g, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 56
   store float 1.000000e+00, ptr %i.h, align 8, !tbaa !494
   ret void
@@ -3009,7 +3009,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 
 bb.e:                                             ; preds = %bb.d
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.n, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.n, align 8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56
   store float 1.000000e+00, ptr %i.o, align 8, !tbaa !494
   br label %bb.f
@@ -3109,9 +3109,13 @@ _ZN6google8protobuf8internal7HasBitsILm1EEC2Ev.exit:
   store i64 %i.d, ptr %i.a, align 8, !tbaa !157
   store ptr getelementptr inbounds nuw inrange(-16, 152) (i8, ptr @_ZTVN12opencv_caffe13LossParameterE, i64 16), ptr %0, align 8, !tbaa !159
   %.ptr = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(13) %.ptr, i8 0, i64 13, i1 false)
-  store i32 1, ptr %i.e, align 8, !tbaa !496
+  store i32 0, ptr %.ptr, align 8, !tbaa !213
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 20
+  store i32 0, ptr %3, align 4, !tbaa !165
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store i40 0, ptr %i.e, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i32 1, ptr %4, align 8, !tbaa !496
   ret void
 }
 
@@ -3514,7 +3518,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.e, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.e, align 8
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i32 1, ptr %i.f, align 8, !tbaa !496
   br label %bb.d
@@ -3917,7 +3921,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr @_ZN6google8protobuf8internal26fixed_address_empty_stringB5cxx11E, ptr %i.f, align 8, !tbaa !212
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.g, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.g, align 8
   ret void
 }
 
@@ -4320,7 +4324,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 
 bb.e:                                             ; preds = %bb.d
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.m, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.m, align 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
@@ -4723,7 +4727,7 @@ bb.bv:                                            ; preds = %bb.bu, %bb.bt
 
 bb.bw:                                            ; preds = %bb.bv
   %i.my = getelementptr inbounds nuw i8, ptr %i.mm, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.my, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.my, align 8
   br label %bb.bx
 
 bb.bx:                                            ; preds = %bb.bw, %bb.bv
@@ -5126,7 +5130,7 @@ bb.ez:                                            ; preds = %bb.ey, %bb.ex
 
 bb.fa:                                            ; preds = %bb.ez
   %i.vz = getelementptr inbounds nuw i8, ptr %i.vm, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.vz, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.vz, align 8
   %i.wa = getelementptr inbounds nuw i8, ptr %i.vm, i64 56
   store float 1.000000e+00, ptr %i.wa, align 8, !tbaa !494
   br label %bb.fb
@@ -5295,7 +5299,7 @@ bb.ft:                                            ; preds = %_ZN12opencv_caffe12
 
 bb.fu:                                            ; preds = %bb.ft
   %i.yg = getelementptr inbounds nuw i8, ptr %i.yc, i64 24
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.yg, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.yg, align 8
   %i.yh = getelementptr inbounds nuw i8, ptr %i.yc, i64 32
   store i32 1, ptr %i.yh, align 8, !tbaa !496
   br label %bb.fv
@@ -5698,7 +5702,7 @@ bb.b:                                             ; preds = %bb.a
 _ZN6google8protobuf5Arena21CreateMessageInternalIN12opencv_caffe23TransformationParameterEEEPT_PS1_.exit: ; preds = %_ZN6google8protobuf5Arena14InternalHelperIN12opencv_caffe23TransformationParameterEE3NewEv.exit, %bb.b
   %.sink3 = phi ptr [ %i.b, %_ZN6google8protobuf5Arena14InternalHelperIN12opencv_caffe23TransformationParameterEE3NewEv.exit ], [ %i.e, %bb.b ] ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.sink3, i64 48
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %i.j, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.j, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %.sink3, i64 56
   store float 1.000000e+00, ptr %i.k, align 8, !tbaa !494
   ret ptr %.sink3
@@ -5724,12 +5728,16 @@ bb.b:                                             ; preds = %bb.a
   br label %_ZN6google8protobuf5Arena21CreateMessageInternalIN12opencv_caffe13LossParameterEEEPT_PS1_.exit
 
 _ZN6google8protobuf5Arena21CreateMessageInternalIN12opencv_caffe13LossParameterEEEPT_PS1_.exit: ; preds = %_ZN6google8protobuf5Arena14InternalHelperIN12opencv_caffe13LossParameterEE3NewEv.exit, %bb.b
-  %.sink3 = phi ptr [ %i.b, %_ZN6google8protobuf5Arena14InternalHelperIN12opencv_caffe13LossParameterEE3NewEv.exit ], [ %i.d, %bb.b ] ; 4 uses
+  %.sink3 = phi ptr [ %i.b, %_ZN6google8protobuf5Arena14InternalHelperIN12opencv_caffe13LossParameterEE3NewEv.exit ], [ %i.d, %bb.b ] ; 6 uses
   store ptr getelementptr inbounds nuw inrange(-16, 152) (i8, ptr @_ZTVN12opencv_caffe13LossParameterE, i64 16), ptr %.sink3, align 8, !tbaa !159
-  %.ptr.i.a = getelementptr inbounds nuw i8, ptr %.sink3, i64 16
-  %i.g = getelementptr inbounds nuw i8, ptr %.sink3, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(13) %.ptr.i.a, i8 0, i64 13, i1 false)
-  store i32 1, ptr %i.g, align 8, !tbaa !496
+  %.ptr.i = getelementptr inbounds nuw i8, ptr %.sink3, i64 16
+  store i32 0, ptr %.ptr.i, align 8, !tbaa !213
+  %.ptr.i.a = getelementptr inbounds nuw i8, ptr %.sink3, i64 20
+  store i32 0, ptr %.ptr.i.a, align 4, !tbaa !165
+  %i.g = getelementptr inbounds nuw i8, ptr %.sink3, i64 24
+  store i40 0, ptr %i.g, align 8
+  %1 = getelementptr inbounds nuw i8, ptr %.sink3, i64 32
+  store i32 1, ptr %1, align 8, !tbaa !496
   ret ptr %.sink3
 }
 
@@ -6132,7 +6140,7 @@ _ZN6google8protobuf5Arena21CreateMessageInternalIN12opencv_caffe17HDF5DataParame
   %i.h = getelementptr inbounds nuw i8, ptr %.sink5, i64 24
   store ptr @_ZN6google8protobuf8internal26fixed_address_empty_stringB5cxx11E, ptr %i.h, align 8, !tbaa !212
   %i.i = getelementptr inbounds nuw i8, ptr %.sink5, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.i, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.i, align 8
   ret ptr %.sink5
 }
 

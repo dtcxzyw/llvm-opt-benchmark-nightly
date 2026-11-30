@@ -202,7 +202,7 @@ bb.fs:                                            ; preds = %bb.fr
 bb.ft:                                            ; preds = %bb.fs
   store i32 1598903135, ptr @ep, align 4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) getelementptr inbounds nuw (i8, ptr @ep, i64 16), ptr noundef nonnull align 1 dereferenceable(5) @.str.81, i64 noundef 5, i1 noundef false) #16
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) getelementptr inbounds nuw (i8, ptr @ep, i64 10), i8 0, i64 6, i1 false)
+  store i40 0, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 11), align 1
   store i8 40, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 30), align 2
   %i.bbs = trunc i64 %i.bbq to i16
   store i16 %i.bbs, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 22), align 2
@@ -219,7 +219,9 @@ bb.ft:                                            ; preds = %bb.fs
 
 bb.fu:                                            ; preds = %bb.fs
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) @ep, ptr noundef nonnull align 1 dereferenceable(5) @.str.63, i64 noundef 5, i1 noundef false) #16
-  store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 8), align 4
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 11), align 1
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 8), align 4
+  store i8 0, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 9), align 1
   %i.bbx = trunc i64 %i.bbq to i32
   store i32 %i.bbx, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 12), align 4
   store i64 0, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 16), align 4
@@ -227,9 +229,11 @@ bb.fu:                                            ; preds = %bb.fs
 
 smbios_entry_point_setup.exit:                    ; preds = %bb.ft, %bb.fu
   %.sink.a = phi i8 [ 24, %bb.fu ], [ 2, %bb.ft ]
+  %.sink = phi i8 [ 1, %bb.fu ], [ 0, %bb.ft ]
   %.sink1.i = phi i8 [ 3, %bb.fu ], [ 8, %bb.ft ]
   %.sink.i193 = phi i8 [ 0, %bb.fu ], [ 31, %bb.ft ]
   store i8 %.sink.a, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 6), align 2
+  store i8 %.sink, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 10), align 2
   store i8 %.sink1.i, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 7), align 1
   store i8 %.sink.i193, ptr getelementptr inbounds nuw (i8, ptr @ep, i64 5), align 1
   %i.bby = load ptr, ptr @smbios_tables, align 8

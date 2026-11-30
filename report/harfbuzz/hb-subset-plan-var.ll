@@ -205,12 +205,14 @@ bb.d:                                             ; preds = %bb.c
   %i.j = add i32 %i.g, 1
   store i32 %i.j, ptr %i.b, align 4, !tbaa !231
   %i.k = zext i32 %i.g to i64
-  %i.l = getelementptr inbounds nuw [16 x i8], ptr %i.i, i64 %i.k ; 4 uses
+  %i.l = getelementptr inbounds nuw [16 x i8], ptr %i.i, i64 %i.k ; 5 uses
   store ptr null, ptr %i.l, align 8, !tbaa !313
-  %.sroa.535.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.l, i64 8
-  store i32 65535, ptr %.sroa.535.0..sroa_idx.a, align 8, !tbaa !19
-  %.sroa.636.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 12
-  store i32 0, ptr %.sroa.636.0..sroa_idx, align 4
+  %.sroa.535.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 8
+  store i32 65535, ptr %.sroa.535.0..sroa_idx, align 8, !tbaa !19
+  %.sroa.535.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.l, i64 12
+  store i8 0, ptr %.sroa.535.0..sroa_idx.a, align 4, !tbaa !253
+  %.sroa.636.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 13
+  store i24 0, ptr %.sroa.636.0..sroa_idx, align 1
   br label %_ZN3CFF15parsed_values_tINS_8op_str_tEE6add_opEjRKNS_14byte_str_ref_tERKS1_.exit
 
 _ZN3CFF15parsed_values_tINS_8op_str_tEE6add_opEjRKNS_14byte_str_ref_tERKS1_.exit: ; preds = %bb.d, %.critedge.i.i
@@ -448,12 +450,14 @@ bb.w:                                             ; preds = %bb.v
   %i.cw = add i32 %i.ct, 1
   store i32 %i.cw, ptr %i.co, align 4, !tbaa !231
   %i.cx = zext i32 %i.ct to i64
-  %i.cy = getelementptr inbounds nuw [16 x i8], ptr %i.cv, i64 %i.cx ; 4 uses
+  %i.cy = getelementptr inbounds nuw [16 x i8], ptr %i.cv, i64 %i.cx ; 5 uses
   store ptr null, ptr %i.cy, align 8, !tbaa !313
-  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.cy, i64 8
-  store i32 65535, ptr %.sroa.5.0..sroa_idx.a, align 8, !tbaa !19
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cy, i64 12
-  store i32 0, ptr %.sroa.6.0..sroa_idx, align 4
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cy, i64 8
+  store i32 65535, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !19
+  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.cy, i64 12
+  store i8 0, ptr %.sroa.5.0..sroa_idx.a, align 4, !tbaa !253
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cy, i64 13
+  store i24 0, ptr %.sroa.6.0..sroa_idx, align 1
   br label %_ZN3CFF15parsed_values_tINS_8op_str_tEE6add_opEjRKNS_14byte_str_ref_tERKS1_.exit33
 
 _ZN3CFF15parsed_values_tINS_8op_str_tEE6add_opEjRKNS_14byte_str_ref_tERKS1_.exit33: ; preds = %bb.w, %.critedge.i.i32
@@ -856,12 +860,14 @@ bb.k:                                             ; preds = %bb.j
   %i.av = add i32 %i.as, 1
   store i32 %i.av, ptr %i.an, align 4, !tbaa !231
   %i.aw = zext i32 %i.as to i64
-  %i.ax = getelementptr inbounds nuw [16 x i8], ptr %i.au, i64 %i.aw ; 4 uses
+  %i.ax = getelementptr inbounds nuw [16 x i8], ptr %i.au, i64 %i.aw ; 5 uses
   store ptr null, ptr %i.ax, align 8, !tbaa !313
-  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
-  store i32 65535, ptr %.sroa.5.0..sroa_idx.a, align 8, !tbaa !19
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ax, i64 12
-  store i32 0, ptr %.sroa.6.0..sroa_idx, align 4
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
+  store i32 65535, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !19
+  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.ax, i64 12
+  store i8 0, ptr %.sroa.5.0..sroa_idx.a, align 4, !tbaa !253
+  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ax, i64 13
+  store i24 0, ptr %.sroa.6.0..sroa_idx, align 1
   br label %_ZN3CFF15parsed_values_tINS_8op_str_tEE6add_opEjRKNS_14byte_str_ref_tERKS1_.exit
 
 _ZN3CFF15parsed_values_tINS_8op_str_tEE6add_opEjRKNS_14byte_str_ref_tERKS1_.exit: ; preds = %bb.k, %.critedge.i.i

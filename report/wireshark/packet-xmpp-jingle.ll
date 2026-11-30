@@ -200,7 +200,7 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 57
   store i8 1, ptr %i.l, align 1
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 58
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.m, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.m, align 2
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 64
   store ptr @xmpp_val_enum_list, ptr %i.n, align 16
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 72
@@ -298,7 +298,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: null_pointer_is_valid sspstrong uwtable
 define internal void @xmpp_jingle_content(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3) #0 {
 bb.a:
-  %4 = alloca [4 x %struct._xmpp_attr_info], align 16 ; 20 uses
+  %4 = alloca [4 x %struct._xmpp_attr_info], align 16 ; 21 uses
   %5 = alloca [11 x %struct._xmpp_elem_info], align 16 ; 39 uses
   %i.a = getelementptr i8, ptr %2, i64 416        ; 12 uses
   %i.b = load ptr, ptr %i.a, align 8
@@ -310,9 +310,11 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %4, i64 16
   store i8 1, ptr %i.e, align 16
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 17
-  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.f, i8 0, i64 7, i1 false)
-  store ptr @xmpp_val_enum_list, ptr %i.g, align 8
+  store i8 0, ptr %i.f, align 1
+  %i.g = getelementptr inbounds nuw i8, ptr %4, i64 18
+  store i48 0, ptr %i.g, align 2
+  %6 = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store ptr @xmpp_val_enum_list, ptr %6, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 32
   store ptr %i.c, ptr %i.h, align 16
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 40
@@ -582,7 +584,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 17
   store i8 1, ptr %i.f, align 1
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.g, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.g, align 2
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 24
   store ptr @xmpp_val_enum_list, ptr %i.h, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %4, i64 32
@@ -985,7 +987,7 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 137
   store i8 1, ptr %i.n, align 1
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 138
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.o, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.o, align 2
   %i.p = getelementptr inbounds nuw i8, ptr %4, i64 144
   store ptr @xmpp_val_enum_list, ptr %i.p, align 16
   %i.q = getelementptr inbounds nuw i8, ptr %4, i64 152
@@ -1326,7 +1328,7 @@ bb.a:
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 497
   store i8 1, ptr %i.aj, align 1
   %i.ak = getelementptr inbounds nuw i8, ptr %4, i64 498
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.ak, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.ak, align 2
   %i.al = getelementptr inbounds nuw i8, ptr %4, i64 504
   store ptr @xmpp_val_enum_list, ptr %i.al, align 8
   %i.am = getelementptr inbounds nuw i8, ptr %4, i64 512
@@ -1417,7 +1419,7 @@ bb.a:
   %i.w = getelementptr inbounds nuw i8, ptr %4, i64 257
   store i8 1, ptr %i.w, align 1
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 258
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.x, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.x, align 2
   %i.y = getelementptr inbounds nuw i8, ptr %4, i64 264
   store ptr @xmpp_val_enum_list, ptr %i.y, align 8
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 272
@@ -1484,7 +1486,7 @@ bb.a:
   %i.u = getelementptr inbounds nuw i8, ptr %4, i64 217
   store i8 1, ptr %i.u, align 1
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 218
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.v, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.v, align 2
   %i.w = getelementptr inbounds nuw i8, ptr %4, i64 224
   store ptr @xmpp_val_enum_list, ptr %i.w, align 16
   %i.x = getelementptr inbounds nuw i8, ptr %4, i64 232

@@ -202,15 +202,15 @@ bb.h:                                             ; preds = %bb.g
   %i.an = call zeroext i8 @tvb_get_uint8(ptr noundef %i.ae, i32 noundef %i.am) ; 5 uses
   %i.ao = getelementptr i8, ptr %1, i64 416       ; 4 uses
   %i.ap = load ptr, ptr %i.ao, align 8
-  %i.aq = call noalias dereferenceable_or_null(10) ptr @wmem_alloc(ptr noundef %i.ap, i64 noundef 10) #9 ; 23 uses
-  %i.ar = getelementptr i8, ptr %i.aq, i64 3      ; 5 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.ar, i8 noundef 0, i64 noundef 6, i1 noundef false) #8
+  %i.aq = call noalias dereferenceable_or_null(10) ptr @wmem_alloc(ptr noundef %i.ap, i64 noundef 10) #9 ; 24 uses
+  %i.ar = getelementptr i8, ptr %i.aq, i64 3      ; 8 uses
+  store i48 0, ptr %i.ar, align 1
   %i.as = getelementptr i8, ptr %i.aq, i64 2
   %i.at = lshr i8 %i.an, 6                        ; 2 uses
   %.lobit.i.i = and i8 %i.at, 1
   store i8 %.lobit.i.i, ptr %i.as, align 1
   %i.au = lshr i8 %i.an, 3
-  %i.av = and i8 %i.au, 7                         ; 6 uses
+  %i.av = and i8 %i.au, 7                         ; 4 uses
   %i.aw = add nuw nsw i8 %i.av, 3
   store i8 %i.aw, ptr %i.aq, align 1
   %i.ax = and i8 %i.an, 7
@@ -242,12 +242,13 @@ bb.k:                                             ; preds = %bb.i
   br label %bb.q
 
 bb.l:                                             ; preds = %bb.i
+  store i8 0, ptr %i.ar, align 1
   store i8 1, ptr %i.az, align 1
   br label %bb.q
 
 bb.m:                                             ; preds = %bb.h
   switch i8 %i.av, label %bb.p [
-    i8 0, label %bb.q
+    i8 0, label %4
     i8 1, label %bb.s
     i8 2, label %bb.s
     i8 4, label %bb.n
@@ -255,21 +256,28 @@ bb.m:                                             ; preds = %bb.h
     i8 6, label %bb.o
   ]
 
+4:                                                ; preds = %bb.m
+  store i8 0, ptr %i.ar, align 1
+  br label %bb.q
+
 bb.n:                                             ; preds = %bb.m
   %i.bc = getelementptr i8, ptr %i.aq, i64 4
   store i8 1, ptr %i.bc, align 1
+  %5 = getelementptr i8, ptr %i.aq, i64 5
+  store i8 0, ptr %5, align 1
   br label %bb.q
 
 bb.o:                                             ; preds = %bb.m, %bb.m
   br label %bb.s
 
 bb.p:                                             ; preds = %bb.m
+  store i8 0, ptr %i.ar, align 1
   store i8 1, ptr %i.az, align 1
   br label %bb.q
 
-bb.q:                                             ; preds = %bb.p, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j
-  %i.bd = phi i8 [ 0, %bb.l ], [ 0, %bb.p ], [ 0, %bb.j ], [ 4, %bb.n ], [ 4, %bb.k ], [ %i.av, %bb.m ]
-  %i.be = phi i8 [ 0, %bb.l ], [ 0, %bb.p ], [ 1, %bb.j ], [ 0, %bb.n ], [ 1, %bb.k ], [ %i.av, %bb.m ]
+bb.q:                                             ; preds = %bb.p, %bb.n, %4, %bb.l, %bb.k, %bb.j
+  %i.bd = phi i8 [ 0, %4 ], [ 0, %bb.p ], [ 0, %bb.j ], [ 4, %bb.n ], [ 4, %bb.k ], [ 0, %bb.l ]
+  %i.be = phi i8 [ 0, %4 ], [ 0, %bb.p ], [ 1, %bb.j ], [ 0, %bb.n ], [ 1, %bb.k ], [ 0, %bb.l ]
   %i.bf = getelementptr i8, ptr %i.aq, i64 6
   store i8 %i.be, ptr %i.bf, align 1
   br label %get_efr32_appended_info.exit.i
@@ -328,9 +336,7 @@ bb.u:                                             ; preds = %get_efr32_appended_
   %i.bz = call zeroext i8 @tvb_get_uint8(ptr noundef %i.ae, i32 noundef %i.by)
   %i.ca = and i8 %i.bz, 15                        ; 8 uses
   %i.cb = load ptr, ptr %i.ao, align 8
-  %i.cc = call noalias dereferenceable_or_null(16) ptr @wmem_alloc(ptr noundef %i.cb, i64 noundef 16) #9 ; 5 uses
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.cc, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.3.0..sroa_idx.i.i, i8 0, i64 7, i1 false)
+  %i.cc = call noalias dereferenceable_or_null(16) ptr @wmem_alloc(ptr noundef %i.cb, i64 noundef 16) #9 ; 6 uses
   switch i8 %i.ca, label %bb.ab [
     i8 0, label %get_protocol_info.exit.thread.i
     i8 1, label %bb.v
@@ -366,16 +372,20 @@ bb.ab:                                            ; preds = %bb.u
 get_protocol_info.exit.thread.i:                  ; preds = %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u
   %.str.292.sink.i.ph.i = phi ptr [ @.str.231, %bb.u ], [ @.str.297, %bb.v ], [ @.str.233, %bb.w ], [ @.str.234, %bb.x ], [ @.str.235, %bb.y ], [ @.str.298, %bb.z ], [ @.str.299, %bb.aa ], [ @.str.292, %bb.ab ] ; 2 uses
   %.sink.i159.ph.i = phi i8 [ 2, %bb.u ], [ 2, %bb.v ], [ %i.ca, %bb.w ], [ %i.ca, %bb.x ], [ 2, %bb.y ], [ 2, %bb.z ], [ 4, %bb.aa ], [ 0, %bb.ab ] ; 2 uses
+  %.sroa.3.0..sroa_idx.i178.i = getelementptr inbounds nuw i8, ptr %i.cc, i64 9
   %.sroa.2.0..sroa_idx.i178.i = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
   store ptr %.str.292.sink.i.ph.i, ptr %i.cc, align 8
   store i8 %.sink.i159.ph.i, ptr %.sroa.2.0..sroa_idx.i178.i, align 8
+  store i56 0, ptr %.sroa.3.0..sroa_idx.i178.i, align 1
   %i.cd = zext nneg i8 %.sink.i159.ph.i to i32
   br label %bb.ad
 
 bb.ac:                                            ; preds = %bb.u
+  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.cc, i64 9
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.cc, i64 8
   store ptr @.str.237, ptr %i.cc, align 8
   store i8 -1, ptr %.sroa.2.0..sroa_idx.i.i, align 8
+  store i56 0, ptr %.sroa.3.0..sroa_idx.i.i, align 1
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac, %get_protocol_info.exit.thread.i

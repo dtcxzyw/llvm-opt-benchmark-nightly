@@ -205,9 +205,11 @@ _ZN3fmt3v1216basic_format_argINS0_7contextEE13format_customEPKcRNS0_13parse_cont
   %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 4
   store i8 32, ptr %i.ag, align 4, !tbaa !38
   %scevgep.i.i.i = getelementptr inbounds nuw i8, ptr %5, i64 5
-  %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 12 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i, i8 0, i64 7, i1 false)
-  store i32 -1, ptr %i.ah, align 4, !tbaa !112
+  store i24 0, ptr %scevgep.i.i.i, align 1, !tbaa !38
+  %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  store i32 0, ptr %i.ah, align 8, !tbaa !122
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 12 ; 2 uses
+  store i32 -1, ptr %6, align 4, !tbaa !112
   %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 2 uses
   store i32 0, ptr %i.ai, align 8, !tbaa !38
   %i.aj = call noundef ptr @_ZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE(ptr noundef %2, ptr noundef %3, ptr noundef nonnull align 8 dereferenceable(48) %5, ptr noundef nonnull align 8 dereferenceable(20) %0, i32 noundef %.sroa.23.040)
@@ -220,12 +222,11 @@ bb.g:                                             ; preds = %_ZN3fmt3v1216basic_
   %i.am = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.an = lshr i32 %i.ak, 6
   %i.ao = and i32 %i.an, 3
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  call void @_ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_(i32 noundef %i.ao, ptr noundef nonnull align 4 dereferenceable(4) %6, ptr noundef nonnull align 8 dereferenceable(16) %i.am, ptr noundef nonnull align 8 dereferenceable(32) %i.a)
+  call void @_ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_(i32 noundef %i.ao, ptr noundef nonnull align 4 dereferenceable(4) %i.ah, ptr noundef nonnull align 8 dereferenceable(16) %i.am, ptr noundef nonnull align 8 dereferenceable(32) %i.a)
   %i.ap = load i32, ptr %5, align 8, !tbaa !64
   %i.aq = lshr i32 %i.ap, 8
   %i.ar = and i32 %i.aq, 3
-  call void @_ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_(i32 noundef %i.ar, ptr noundef nonnull align 4 dereferenceable(4) %i.ah, ptr noundef nonnull align 8 dereferenceable(16) %i.ai, ptr noundef nonnull align 8 dereferenceable(32) %i.a)
+  call void @_ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_(i32 noundef %i.ar, ptr noundef nonnull align 4 dereferenceable(4) %6, ptr noundef nonnull align 8 dereferenceable(16) %i.ai, ptr noundef nonnull align 8 dereferenceable(32) %i.a)
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %_ZN3fmt3v1216basic_format_argINS0_7contextEE13format_customEPKcRNS0_13parse_contextIcEERS2_.exit
@@ -628,7 +629,7 @@ bb.h:                                             ; preds = %_ZNSt7__cxx1112basi
 define linkonce_odr hidden void @_ZN3fmt3v126detail5valueINS0_7contextEE13format_customIlEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #2 comdat align 2 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 4 uses
-  %3 = alloca %"struct.fmt::v12::formatter.71", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v12::formatter.71", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.b, i8 0, i64 32, i1 false)
@@ -636,9 +637,11 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i8 32, ptr %i.c, align 4, !tbaa !38
   %scevgep.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i, i8 0, i64 7, i1 false)
-  store i32 -1, ptr %i.d, align 4, !tbaa !112
+  store i24 0, ptr %scevgep.i.i.i.i.i.i, align 1, !tbaa !38
+  %i.d = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 0, ptr %i.d, align 8, !tbaa !122
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 -1, ptr %4, align 4, !tbaa !112
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.e, align 8, !tbaa !38
   %i.f = load ptr, ptr %1, align 8, !tbaa !139    ; 7 uses
@@ -1041,7 +1044,7 @@ _ZN3fmt3v126detail9write_intIcNS0_14basic_appenderIcEEmEET0_S5_NS1_13write_int_a
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN3fmt3v126detail5valueINS0_7contextEE13format_customIxEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #2 comdat align 2 {
 bb.a:
-  %3 = alloca %"struct.fmt::v12::formatter.72", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v12::formatter.72", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
@@ -1049,9 +1052,11 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i8 32, ptr %i.b, align 4, !tbaa !38
   %scevgep.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i, i8 0, i64 7, i1 false)
-  store i32 -1, ptr %i.c, align 4, !tbaa !112
+  store i24 0, ptr %scevgep.i.i.i.i.i, align 1, !tbaa !38
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 0, ptr %i.c, align 8, !tbaa !122
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 -1, ptr %4, align 4, !tbaa !112
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.d, align 8, !tbaa !38
   %i.e = load ptr, ptr %1, align 8, !tbaa !139    ; 7 uses
@@ -1092,7 +1097,7 @@ _ZN3fmt3v126detail16native_formatterIxcLNS1_4typeE3EE5parseERNS0_13parse_context
 define linkonce_odr hidden ptr @_ZNK3fmt3v126detail6concatINS1_10spec_fieldIciLi0EEENS2_INS1_9code_unitIcEENS1_5fieldIcPKvLi1EEEEEE6formatISt20back_insert_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEJiS9_EEET_SM_DpRKT0_(ptr noundef nonnull align 8 dereferenceable(50) %0, ptr %1, ptr noundef nonnull align 4 dereferenceable(4) %2, ptr noundef nonnull align 8 dereferenceable(8) %3) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %4 = alloca %class.anon.86, align 8             ; 5 uses
-  %5 = alloca %"struct.fmt::v12::format_specs", align 4 ; 7 uses
+  %5 = alloca %"struct.fmt::v12::format_specs", align 4 ; 8 uses
   %6 = alloca %"struct.fmt::v12::detail::format_arg_store.78", align 16 ; 6 uses
   %7 = alloca %"class.fmt::v12::generic_context", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
@@ -1156,9 +1161,11 @@ _ZNK3fmt3v126detail9code_unitIcE6formatISt20back_insert_iteratorINSt7__cxx1112ba
   %i.x = getelementptr inbounds nuw i8, ptr %5, i64 4
   store i8 32, ptr %i.x, align 4, !tbaa !38
   %scevgep.i.i.i.i = getelementptr inbounds nuw i8, ptr %5, i64 5
-  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i, i8 0, i64 7, i1 false)
-  store i32 -1, ptr %i.y, align 4, !tbaa !112
+  store i24 0, ptr %scevgep.i.i.i.i, align 1, !tbaa !38
+  %i.y = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i32 0, ptr %i.y, align 4, !tbaa !122
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 12
+  store i32 -1, ptr %8, align 4, !tbaa !112
   %i.z = ptrtoint ptr %i.w to i64                 ; 2 uses
   br label %bb.c
 
@@ -1561,7 +1568,7 @@ bb.bb:                                            ; preds = %_ZN3fmt3v126detail5
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN3fmt3v126detail5valueINS0_15generic_contextISt20back_insert_iteratorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEcEEE13format_customIPKvEEvPvRNS0_13parse_contextIcEERSC_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #2 comdat align 2 {
 bb.a:
-  %3 = alloca %"struct.fmt::v12::formatter.84", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v12::formatter.84", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
@@ -1569,9 +1576,11 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i8 32, ptr %i.b, align 4, !tbaa !38
   %scevgep.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i, i8 0, i64 7, i1 false)
-  store i32 -1, ptr %i.c, align 4, !tbaa !112
+  store i24 0, ptr %scevgep.i.i.i.i.i, align 1, !tbaa !38
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 0, ptr %i.c, align 8, !tbaa !122
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 -1, ptr %4, align 4, !tbaa !112
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.d, align 8, !tbaa !38
   %i.e = load ptr, ptr %1, align 8, !tbaa !139    ; 7 uses

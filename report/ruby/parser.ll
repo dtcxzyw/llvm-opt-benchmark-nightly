@@ -205,16 +205,18 @@ define internal fastcc i64 @json_parse_escaped_string(ptr nofree noundef nonnull
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = alloca [16 x ptr], align 16              ; 5 uses
-  %4 = alloca %struct._json_unescape_positions, align 8 ; 8 uses
+  %4 = alloca %struct._json_unescape_positions, align 8 ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   store i64 0, ptr %4, align 8, !tbaa !159
   %i.c = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %i.b, ptr %i.c, align 8, !tbaa !160
   %i.d = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 17 uses
-  store i64 0, ptr %i.d, align 8
-  %.promoted40 = load ptr, ptr %i.e, align 8, !tbaa !149 ; 3 uses
+  store i8 0, ptr %i.d, align 8, !tbaa !161
+  %i.e = getelementptr inbounds nuw i8, ptr %4, i64 17
+  store i56 0, ptr %i.e, align 1
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 17 uses
+  %.promoted40 = load ptr, ptr %5, align 8, !tbaa !149 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 34 ; 2 uses
   %i.g = load i32, ptr @simd_impl, align 4
   %.fr57 = freeze i32 %i.g
@@ -276,7 +278,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.v = phi i64 [ %i.m, %bb.f ], [ %i.r, %bb.e ]
   %.promoted3745.us = phi ptr [ %.promoted3743.us, %bb.f ], [ %i.s, %bb.e ] ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %.promoted3745.us, i64 1 ; 3 uses
-  store ptr %i.w, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.w, ptr %5, align 8, !tbaa !142
   %i.x = load ptr, ptr %i.i, align 8, !tbaa !143  ; 5 uses
   %i.y = ptrtoaddr ptr %i.x to i64
   %i.z = getelementptr inbounds nuw i8, ptr %.promoted3745.us, i64 17 ; 2 uses
@@ -296,7 +298,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   br i1 %.not10.i.not.us, label %bb.h, label %string_scan_simd_sse2.exit.us
 
 bb.h:                                             ; preds = %.lr.ph.us
-  store ptr %i.aa, ptr %i.e, align 8, !tbaa !149
+  store ptr %i.aa, ptr %5, align 8, !tbaa !149
   %i.ai = getelementptr inbounds nuw i8, ptr %i.aa, i64 16 ; 2 uses
   %.not.i16.us = icmp ugt ptr %i.ai, %i.x
   br i1 %.not.i16.us, label %string_scan_simd_sse2.exit.thread27.loopexit.us, label %.lr.ph.us
@@ -305,7 +307,7 @@ string_scan_simd_sse2.exit.us:                    ; preds = %.lr.ph.us
   %i.aj = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %i.ah, i1 true)
   %i.ak = zext nneg i16 %i.aj to i64
   %i.al = getelementptr inbounds nuw i8, ptr %i.ab, i64 %i.ak ; 2 uses
-  store ptr %i.al, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.al, ptr %5, align 8, !tbaa !142
   br label %.split.us.backedge
 
 .split.us.backedge:                               ; preds = %.lr.ph39.us, %.split.us.loopexit.loopexit.split.loop.exit207, %.split.us.loopexit.loopexit.split.loop.exit205, %.split.us.loopexit.loopexit.split.loop.exit, %.lr.ph39.us.prol, %string_scan_simd_sse2.exit.us
@@ -323,7 +325,7 @@ string_scan_simd_sse2.exit.us:                    ; preds = %.lr.ph.us
 
 .lr.ph39.us.1:                                    ; preds = %.lr.ph39.us
   %i.as = getelementptr inbounds nuw i8, ptr %i.am, i64 1 ; 2 uses
-  store ptr %i.as, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.as, ptr %5, align 8, !tbaa !142
   %i.at = load i8, ptr %i.as, align 1, !tbaa !129
   %i.au = zext i8 %i.at to i64
   %i.av = getelementptr inbounds nuw i8, ptr @string_scan_table, i64 %i.au
@@ -333,7 +335,7 @@ string_scan_simd_sse2.exit.us:                    ; preds = %.lr.ph.us
 
 .lr.ph39.us.2:                                    ; preds = %.lr.ph39.us.1
   %i.ay = getelementptr inbounds nuw i8, ptr %i.am, i64 2 ; 2 uses
-  store ptr %i.ay, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.ay, ptr %5, align 8, !tbaa !142
   %i.az = load i8, ptr %i.ay, align 1, !tbaa !129
   %i.ba = zext i8 %i.az to i64
   %i.bb = getelementptr inbounds nuw i8, ptr @string_scan_table, i64 %i.ba
@@ -343,7 +345,7 @@ string_scan_simd_sse2.exit.us:                    ; preds = %.lr.ph.us
 
 .lr.ph39.us.3:                                    ; preds = %.lr.ph39.us.2
   %i.be = getelementptr inbounds nuw i8, ptr %i.am, i64 3 ; 2 uses
-  store ptr %i.be, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.be, ptr %5, align 8, !tbaa !142
   %i.bf = load i8, ptr %i.be, align 1, !tbaa !129
   %i.bg = zext i8 %i.bf to i64
   %i.bh = getelementptr inbounds nuw i8, ptr @string_scan_table, i64 %i.bg
@@ -353,7 +355,7 @@ string_scan_simd_sse2.exit.us:                    ; preds = %.lr.ph.us
 
 bb.i:                                             ; preds = %.lr.ph39.us.3
   %i.bk = getelementptr inbounds nuw i8, ptr %i.am, i64 4 ; 3 uses
-  store ptr %i.bk, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.bk, ptr %5, align 8, !tbaa !142
   %exitcond83.not.3 = icmp eq ptr %i.bk, %i.x
   br i1 %exitcond83.not.3, label %string_scan_simd_sse2.exit.thread27._crit_edge, label %.lr.ph39.us
 
@@ -383,7 +385,7 @@ string_scan_simd_sse2.exit.thread27.loopexit.us:  ; preds = %bb.h, %bb.g
 
 bb.j:                                             ; preds = %.lr.ph39.us.prol
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bo, i64 1 ; 3 uses
-  store ptr %i.bu, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.bu, ptr %5, align 8, !tbaa !142
   %prol.iter168.next = add i64 %prol.iter168, 1   ; 2 uses
   %prol.iter168.cmp.not = icmp eq i64 %prol.iter168.next, %xtraiter166
   br i1 %prol.iter168.cmp.not, label %.lr.ph39.us.prol.loopexit, label %.lr.ph39.us.prol, !llvm.loop !216
@@ -422,9 +424,9 @@ bb.j:                                             ; preds = %.lr.ph39.us.prol
 .split53.us:                                      ; preds = %.split, %.split.us
   %.us-phi54 = phi ptr [ %.promoted3743.us, %.split.us ], [ %.promoted3743, %.split ]
   %i.cb = call fastcc i64 @json_string_unescape(ptr noundef %0, ptr noundef %1, ptr noundef %3, ptr noundef nonnull %.us-phi54, i1 noundef zeroext %2, ptr noundef %4) ; 2 uses
-  %i.cc = load ptr, ptr %i.e, align 8, !tbaa !142
+  %i.cc = load ptr, ptr %5, align 8, !tbaa !142
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 1
-  store ptr %i.cd, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.cd, ptr %5, align 8, !tbaa !142
   %.val18 = load i64, ptr %1, align 8, !tbaa !121 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i64 %i.cb, ptr %i.a, align 8, !tbaa !98
@@ -503,7 +505,7 @@ string_scan_simd_sse2.exit.thread27:              ; preds = %bb.r, %bb.q
   %i.dc = phi i64 [ %i.ca, %bb.r ], [ %i.cy, %bb.q ]
   %.promoted3745 = phi ptr [ %.promoted3743, %bb.r ], [ %i.cz, %bb.q ] ; 2 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %.promoted3745, i64 1 ; 4 uses
-  store ptr %i.dd, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.dd, ptr %5, align 8, !tbaa !142
   %.val17 = load ptr, ptr %i.i, align 8, !tbaa !143 ; 3 uses
   %.not38 = icmp ult ptr %i.dd, %.val17
   br i1 %.not38, label %.lr.ph39.preheader, label %string_scan_simd_sse2.exit.thread27._crit_edge
@@ -531,7 +533,7 @@ string_scan_simd_sse2.exit.thread27:              ; preds = %bb.r, %bb.q
 
 bb.s:                                             ; preds = %.lr.ph39.prol
   %i.do = getelementptr inbounds nuw i8, ptr %i.di, i64 1 ; 3 uses
-  store ptr %i.do, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.do, ptr %5, align 8, !tbaa !142
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
   br i1 %prol.iter.cmp.not, label %.lr.ph39.prol.loopexit, label %.lr.ph39.prol, !llvm.loop !217
@@ -552,7 +554,7 @@ bb.s:                                             ; preds = %.lr.ph39.prol
 
 .lr.ph39.1:                                       ; preds = %.lr.ph39
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dq, i64 1 ; 2 uses
-  store ptr %i.dw, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.dw, ptr %5, align 8, !tbaa !142
   %i.dx = load i8, ptr %i.dw, align 1, !tbaa !129 ; 2 uses
   %i.dy = zext i8 %i.dx to i64
   %i.dz = getelementptr inbounds nuw i8, ptr @string_scan_table, i64 %i.dy
@@ -562,7 +564,7 @@ bb.s:                                             ; preds = %.lr.ph39.prol
 
 .lr.ph39.2:                                       ; preds = %.lr.ph39.1
   %i.ec = getelementptr inbounds nuw i8, ptr %i.dq, i64 2 ; 2 uses
-  store ptr %i.ec, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.ec, ptr %5, align 8, !tbaa !142
   %i.ed = load i8, ptr %i.ec, align 1, !tbaa !129 ; 2 uses
   %i.ee = zext i8 %i.ed to i64
   %i.ef = getelementptr inbounds nuw i8, ptr @string_scan_table, i64 %i.ee
@@ -572,7 +574,7 @@ bb.s:                                             ; preds = %.lr.ph39.prol
 
 .lr.ph39.3:                                       ; preds = %.lr.ph39.2
   %i.ei = getelementptr inbounds nuw i8, ptr %i.dq, i64 3 ; 2 uses
-  store ptr %i.ei, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.ei, ptr %5, align 8, !tbaa !142
   %i.ej = load i8, ptr %i.ei, align 1, !tbaa !129 ; 2 uses
   %i.ek = zext i8 %i.ej to i64
   %i.el = getelementptr inbounds nuw i8, ptr @string_scan_table, i64 %i.ek
@@ -582,7 +584,7 @@ bb.s:                                             ; preds = %.lr.ph39.prol
 
 bb.t:                                             ; preds = %.lr.ph39.3
   %i.eo = getelementptr inbounds nuw i8, ptr %i.dq, i64 4 ; 3 uses
-  store ptr %i.eo, ptr %i.e, align 8, !tbaa !142
+  store ptr %i.eo, ptr %5, align 8, !tbaa !142
   %exitcond.not.3 = icmp eq ptr %i.eo, %.val17
   br i1 %exitcond.not.3, label %string_scan_simd_sse2.exit.thread27._crit_edge, label %.lr.ph39
 

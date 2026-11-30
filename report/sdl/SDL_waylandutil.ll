@@ -27,7 +27,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define hidden noundef zeroext i1 @Wayland_GetActivationTokenForExport(ptr nofree noundef readonly captures(address_is_null) %0, ptr noundef %1, ptr nofree noundef captures(address_is_null) %2) local_unnamed_addr #0 {
 bb.a:
-  %3 = alloca %struct.Wayland_ActivationParams, align 8 ; 5 uses
+  %3 = alloca %struct.Wayland_ActivationParams, align 8 ; 6 uses
   %i.a = icmp ne ptr %0, null
   %i.b = icmp ne ptr %1, null
   %or.cond = and i1 %i.a, %i.b
@@ -87,8 +87,10 @@ bb.k:                                             ; preds = %bb.i, %bb.j
   %i.r = phi ptr [ %i.q, %bb.j ], [ null, %bb.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #3
   store ptr %1, ptr %3, align 8
-  %i.s = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
-  store i64 0, ptr %i.s, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
+  store i8 0, ptr %4, align 8
+  %i.s = getelementptr inbounds nuw i8, ptr %3, i64 9
+  store i56 0, ptr %i.s, align 1
   %i.t = load ptr, ptr %i.d, align 8
   %i.u = tail call ptr @Wayland_DisplayCreateQueue(ptr noundef %i.t, ptr noundef nonnull @.str.1) #3 ; 3 uses
   %i.v = load ptr, ptr @WAYLAND_wl_proxy_create_wrapper, align 8
@@ -151,7 +153,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %bb.p
   %i.ay = load ptr, ptr @WAYLAND_wl_proxy_get_version, align 8
   %i.az = call i32 %i.ay(ptr noundef %i.ac) #3, !inline_history !8
   %i.ba = call ptr (ptr, i32, ptr, i32, i32, ...) %i.ax(ptr noundef %i.ac, i32 noundef 3, ptr noundef null, i32 noundef %i.az, i32 noundef 0) #3, !inline_history !8 ; 0 uses
-  %i.bb = load i8, ptr %i.s, align 8, !range !10, !noundef !11
+  %i.bb = load i8, ptr %4, align 8, !range !10, !noundef !11
   %i.bc = trunc nuw i8 %i.bb to i1
   br i1 %i.bc, label %._crit_edge, label %.lr.ph
 
@@ -159,7 +161,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %bb.p
   %i.bd = load ptr, ptr @WAYLAND_wl_display_dispatch_queue, align 8
   %i.be = load ptr, ptr %i.d, align 8
   %i.bf = call i32 %i.bd(ptr noundef %i.be, ptr noundef %i.u) #3 ; 0 uses
-  %i.bg = load i8, ptr %i.s, align 8, !range !10, !noundef !11
+  %i.bg = load i8, ptr %4, align 8, !range !10, !noundef !11
   %i.bh = trunc nuw i8 %i.bg to i1
   br i1 %i.bh, label %._crit_edge, label %.lr.ph, !llvm.loop !9
 

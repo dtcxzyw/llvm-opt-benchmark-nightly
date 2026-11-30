@@ -205,7 +205,8 @@ CBS_is_valid_asn1_integer.exit.i:                 ; preds = %bb.e
 _ZL14OPENSSL_memcpyPvPKvm.exit.i:                 ; preds = %CBS_is_valid_asn1_integer.exit.i, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #14
   %.lobit.i = ashr i8 %i.m, 7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8) %i.c, i8 %.lobit.i, i64 8, i1 false)
+  %3 = sext i8 %.lobit.i to i64
+  store i64 %3, ptr %i.c, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.v = sub nsw i64 0, %i.k
   %i.w = getelementptr inbounds i8, ptr %i.u, i64 %i.v
@@ -283,7 +284,8 @@ CBS_is_valid_asn1_integer.exit:                   ; preds = %bb.e
 _ZL14OPENSSL_memcpyPvPKvm.exit:                   ; preds = %bb.d, %CBS_is_valid_asn1_integer.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #14
   %.lobit = ashr i8 %i.m, 7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8) %i.c, i8 %.lobit, i64 8, i1 false)
+  %4 = sext i8 %.lobit to i64
+  store i64 %4, ptr %i.c, align 8
   %i.u = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.v = sub nsw i64 0, %i.k
   %i.w = getelementptr inbounds i8, ptr %i.u, i64 %i.v

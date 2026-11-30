@@ -205,7 +205,7 @@ define linkonce_odr ptr @_ZN3fmt3v116detail5writeIcNS0_14basic_appenderIcEEEET0_
 bb.a:
   %i.a = ptrtoaddr ptr %1 to i64
   %4 = alloca %class.anon.153, align 8            ; 5 uses
-  %i.b = alloca [7 x i8], align 1                 ; 11 uses
+  %i.b = alloca [7 x i8], align 8                 ; 11 uses
   %i.c = ptrtoaddr ptr %i.b to i64
   %i.d = alloca i64, align 8                      ; 5 uses
   %i.e = alloca i64, align 8                      ; 4 uses
@@ -311,7 +311,7 @@ bb.i:                                             ; preds = %bb.h
 
 iter.check:                                       ; preds = %.loopexit.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.b, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.b, align 8
   %min.iters.check = icmp ult i64 %i.al, 16
   %i.an = sub i64 %i.ak, %i.c
   %diff.check = icmp ugt i64 %i.an, -128
@@ -343,10 +343,10 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %i.au = getelementptr i8, ptr %next.gep, i64 32
   %i.av = getelementptr i8, ptr %next.gep, i64 64
   %i.aw = getelementptr i8, ptr %next.gep, i64 96
-  store <32 x i8> %wide.load, ptr %next.gep, align 1, !tbaa !144
-  store <32 x i8> %wide.load45, ptr %i.au, align 1, !tbaa !144
-  store <32 x i8> %wide.load46, ptr %i.av, align 1, !tbaa !144
-  store <32 x i8> %wide.load47, ptr %i.aw, align 1, !tbaa !144
+  store <32 x i8> %wide.load, ptr %next.gep, align 8, !tbaa !144
+  store <32 x i8> %wide.load45, ptr %i.au, align 8, !tbaa !144
+  store <32 x i8> %wide.load46, ptr %i.av, align 8, !tbaa !144
+  store <32 x i8> %wide.load47, ptr %i.aw, align 8, !tbaa !144
   %index.next = add nuw i64 %index, 128           ; 2 uses
   %i.ax = icmp eq i64 %index.next, %n.vec
   br i1 %i.ax, label %middle.block, label %vector.body, !llvm.loop !431
@@ -371,7 +371,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %next.gep50 = getelementptr i8, ptr %i.b, i64 %index49
   %next.gep51 = getelementptr i8, ptr %.2.i.i, i64 %index49
   %wide.load52 = load <16 x i8>, ptr %next.gep51, align 1, !tbaa !144
-  store <16 x i8> %wide.load52, ptr %next.gep50, align 1, !tbaa !144
+  store <16 x i8> %wide.load52, ptr %next.gep50, align 8, !tbaa !144
   %index.next53 = add nuw i64 %index49, 16        ; 2 uses
   %i.ba = icmp eq i64 %index.next53, %n.vec48
   br i1 %i.ba, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !432
@@ -774,7 +774,7 @@ bb.j:                                             ; preds = %bb.i, %_ZZN3fmt3v11
 define linkonce_odr void @_ZN3fmt3v116detail18for_each_codepointIZNS1_16code_point_indexENS0_17basic_string_viewIcEEmEUljS4_E_EEvS4_T_(ptr %0, i64 %1, ptr noundef byval(%class.anon.149) align 8 %2) local_unnamed_addr #4 comdat !guid !461 {
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64
-  %i.b = alloca [7 x i8], align 1                 ; 11 uses
+  %i.b = alloca [7 x i8], align 8                 ; 11 uses
   %i.c = ptrtoaddr ptr %i.b to i64
   %.sroa.0.0.copyload = load ptr, ptr %2, align 8, !tbaa !306 ; 2 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -887,7 +887,7 @@ _ZZN3fmt3v116detail18for_each_codepointIZNS1_16code_point_indexENS0_17basic_stri
 
 iter.check:                                       ; preds = %.loopexit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.b, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.b, align 8
   %min.iters.check = icmp ult i64 %i.bv, 16
   %i.bx = sub i64 %i.bu, %i.c
   %diff.check = icmp ugt i64 %i.bx, -128
@@ -919,10 +919,10 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %i.ce = getelementptr i8, ptr %next.gep, i64 32
   %i.cf = getelementptr i8, ptr %next.gep, i64 64
   %i.cg = getelementptr i8, ptr %next.gep, i64 96
-  store <32 x i8> %wide.load, ptr %next.gep, align 1, !tbaa !144
-  store <32 x i8> %wide.load58, ptr %i.ce, align 1, !tbaa !144
-  store <32 x i8> %wide.load59, ptr %i.cf, align 1, !tbaa !144
-  store <32 x i8> %wide.load60, ptr %i.cg, align 1, !tbaa !144
+  store <32 x i8> %wide.load, ptr %next.gep, align 8, !tbaa !144
+  store <32 x i8> %wide.load58, ptr %i.ce, align 8, !tbaa !144
+  store <32 x i8> %wide.load59, ptr %i.cf, align 8, !tbaa !144
+  store <32 x i8> %wide.load60, ptr %i.cg, align 8, !tbaa !144
   %index.next = add nuw i64 %index, 128           ; 2 uses
   %i.ch = icmp eq i64 %index.next, %n.vec
   br i1 %i.ch, label %middle.block, label %vector.body, !llvm.loop !456
@@ -947,7 +947,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %next.gep63 = getelementptr i8, ptr %i.b, i64 %index62
   %next.gep64 = getelementptr i8, ptr %.2, i64 %index62
   %wide.load65 = load <16 x i8>, ptr %next.gep64, align 1, !tbaa !144
-  store <16 x i8> %wide.load65, ptr %next.gep63, align 1, !tbaa !144
+  store <16 x i8> %wide.load65, ptr %next.gep63, align 8, !tbaa !144
   %index.next66 = add nuw i64 %index62, 16        ; 2 uses
   %i.ck = icmp eq i64 %index.next66, %n.vec61
   br i1 %i.ck, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !457
@@ -1346,7 +1346,7 @@ _ZN3fmt3v1114basic_appenderIcEaSEc.exit45:        ; preds = %bb.q, %bb.r
 define linkonce_odr void @_ZN3fmt3v116detail18for_each_codepointIZNS1_11find_escapeEPKcS4_EUljNS0_17basic_string_viewIcEEE_EEvS6_T_(ptr %0, i64 %1, ptr %2) local_unnamed_addr #4 comdat !guid !470 {
 bb.a:
   %i.a = ptrtoaddr ptr %0 to i64
-  %i.b = alloca [7 x i8], align 1                 ; 11 uses
+  %i.b = alloca [7 x i8], align 8                 ; 11 uses
   %i.c = ptrtoaddr ptr %i.b to i64
   %i.d = icmp ugt i64 %1, 3
   br i1 %i.d, label %bb.b, label %.loopexit
@@ -1462,7 +1462,7 @@ _ZZN3fmt3v116detail18for_each_codepointIZNS1_11find_escapeEPKcS4_EUljNS0_17basic
 
 iter.check:                                       ; preds = %.loopexit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.b, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.b, align 8
   %min.iters.check = icmp ult i64 %i.bw, 16
   %i.by = sub i64 %i.bv, %i.c
   %diff.check = icmp ugt i64 %i.by, -128
@@ -1494,10 +1494,10 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %i.cf = getelementptr i8, ptr %next.gep, i64 32
   %i.cg = getelementptr i8, ptr %next.gep, i64 64
   %i.ch = getelementptr i8, ptr %next.gep, i64 96
-  store <32 x i8> %wide.load, ptr %next.gep, align 1, !tbaa !144
-  store <32 x i8> %wide.load109, ptr %i.cf, align 1, !tbaa !144
-  store <32 x i8> %wide.load110, ptr %i.cg, align 1, !tbaa !144
-  store <32 x i8> %wide.load111, ptr %i.ch, align 1, !tbaa !144
+  store <32 x i8> %wide.load, ptr %next.gep, align 8, !tbaa !144
+  store <32 x i8> %wide.load109, ptr %i.cf, align 8, !tbaa !144
+  store <32 x i8> %wide.load110, ptr %i.cg, align 8, !tbaa !144
+  store <32 x i8> %wide.load111, ptr %i.ch, align 8, !tbaa !144
   %index.next = add nuw i64 %index, 128           ; 2 uses
   %i.ci = icmp eq i64 %index.next, %n.vec
   br i1 %i.ci, label %middle.block, label %vector.body, !llvm.loop !465
@@ -1522,7 +1522,7 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %next.gep114 = getelementptr i8, ptr %i.b, i64 %index113
   %next.gep115 = getelementptr i8, ptr %.2, i64 %index113
   %wide.load116 = load <16 x i8>, ptr %next.gep115, align 1, !tbaa !144
-  store <16 x i8> %wide.load116, ptr %next.gep114, align 1, !tbaa !144
+  store <16 x i8> %wide.load116, ptr %next.gep114, align 8, !tbaa !144
   %index.next117 = add nuw i64 %index113, 16      ; 2 uses
   %i.cl = icmp eq i64 %index.next117, %n.vec112
   br i1 %i.cl, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !466
@@ -1925,7 +1925,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr void @_ZN3fmt3v116detail5valueINS0_7contextEE13format_customIN8facebook5velox6Buffer4TypeENS0_9formatterIS9_cvEEEEvPvRNS0_13parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #4 comdat align 2 !guid !549 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter.266", align 8 ; 10 uses
+  %3 = alloca %"struct.fmt::v11::formatter.266", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false)
@@ -1933,9 +1933,11 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i8 32, ptr %i.b, align 4, !tbaa !144
   %scevgep.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 5
-  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %scevgep.i.i.i.i.i.i.i, i8 0, i64 7, i1 false)
-  store i32 -1, ptr %i.c, align 4, !tbaa !290
+  store i24 0, ptr %scevgep.i.i.i.i.i.i.i, align 1, !tbaa !144
+  %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
+  store i32 0, ptr %i.c, align 8, !tbaa !299
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 12
+  store i32 -1, ptr %4, align 4, !tbaa !290
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 32
   store i32 0, ptr %i.d, align 8, !tbaa !144
   %i.e = load ptr, ptr %1, align 8, !tbaa !550    ; 7 uses

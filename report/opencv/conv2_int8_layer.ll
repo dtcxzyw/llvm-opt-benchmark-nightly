@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %"class.std::allocator.5", align 1  ; 3 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 6 uses
   %7 = alloca %"class.std::allocator.5", align 1  ; 3 uses
-  %i.a = alloca [8 x i8], align 1                 ; 4 uses
+  %i.a = alloca [8 x i8], align 8                 ; 4 uses
   %i.b = alloca [8 x i32], align 32               ; 5 uses
   %i.c = alloca [8 x float], align 32             ; 5 uses
   %i.d = alloca [8 x i32], align 32               ; 6 uses
@@ -398,8 +398,11 @@ _ZNK2cv8MatShapeixEm.exit199.i.i.i:               ; preds = %._crit_edge276.i.i.
   %i.cj = getelementptr inbounds nuw i8, ptr %.val, i64 72
   %i.ck = load ptr, ptr %i.cj, align 8, !tbaa !460, !nonnull !37, !align !120
   %i.cl = load i32, ptr %i.ck, align 4, !tbaa !18
-  %8 = trunc i32 %i.cl to i8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.a, i8 %8, i64 8, i1 false)
+  %8 = and i32 %i.cl, 255
+  %narrow258.i.i.i = mul nuw i32 %8, 16843009
+  %9 = zext i32 %narrow258.i.i.i to i64
+  %10 = mul nuw i64 %9, 4294967297
+  store i64 %10, ptr %i.a, align 8
   %i.cm = load i32, ptr %1, align 4, !tbaa !46    ; 2 uses
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
   %i.co = load i32, ptr %i.cn, align 4, !tbaa !47 ; 3 uses

@@ -204,7 +204,9 @@ bb.d:                                             ; preds = %.lr.ph.i.i
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 32
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !88
   %i.ac = tail call noundef signext i8 @_ZN4geos9algorithm12PointLocator6locateERKNS_4geom10CoordinateEPKNS2_8GeometryE(ptr noundef nonnull align 4 dereferenceable(8) %i.d, ptr noundef nonnull align 8 dereferenceable(24) %i.w, ptr noundef %i.ab)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(4) %i.h, i8 %i.ac, i64 3, i1 false), !tbaa !101
+  %1 = zext i8 %i.ac to i24
+  %2 = mul nuw i24 %1, 65793
+  store i24 %2, ptr %i.h, align 8, !tbaa !101
   br label %bb.e
 
 _ZNK4geos9geomgraph5Label6isNullEj.exit:          ; preds = %.lr.ph.i.i
@@ -220,7 +222,9 @@ _ZNK4geos9geomgraph5Label6isNullEj.exit:          ; preds = %.lr.ph.i.i
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !88
   %i.an = tail call noundef signext i8 @_ZN4geos9algorithm12PointLocator6locateERKNS_4geom10CoordinateEPKNS2_8GeometryE(ptr noundef nonnull align 4 dereferenceable(8) %i.d, ptr noundef nonnull align 8 dereferenceable(24) %i.ag, ptr noundef %i.am)
   %i.ao = getelementptr inbounds nuw i8, ptr %i.g, i64 12
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(4) %i.ao, i8 %i.an, i64 3, i1 false), !tbaa !101
+  %3 = zext i8 %i.an to i24
+  %4 = mul nuw i24 %3, 65793
+  store i24 %4, ptr %i.ao, align 4, !tbaa !101
   br label %bb.e
 
 bb.e:                                             ; preds = %.loopexit, %_ZNK4geos9geomgraph5Label6isNullEj.exit, %bb.b
@@ -544,7 +548,7 @@ bb.a:
   br i1 %.not11, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.k = zext i8 %2 to i64                        ; 2 uses
+  %i.k = zext i8 %2 to i64                        ; 3 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 136
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 224 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 232 ; 3 uses
@@ -556,7 +560,7 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph, %_ZNSt6vectorIPN4geos9geomgraph4EdgeESaIS3_EE9push_backERKS3_.exit
   %.sroa.08.012 = phi ptr [ %i.h, %.lr.ph ], [ %i.bd, %_ZNSt6vectorIPN4geos9geomgraph4EdgeESaIS3_EE9push_backERKS3_.exit ] ; 2 uses
-  %i.p = load ptr, ptr %.sroa.08.012, align 8, !tbaa !108 ; 7 uses
+  %i.p = load ptr, ptr %.sroa.08.012, align 8, !tbaa !108 ; 8 uses
   %i.q = load ptr, ptr %i.p, align 8, !tbaa !90
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 72
   %i.s = load ptr, ptr %i.r, align 8
@@ -575,7 +579,7 @@ bb.c:                                             ; preds = %bb.b
   %i.ac = load ptr, ptr %i.ab, align 8
   %i.ad = tail call noundef i32 %i.ac(ptr noundef nonnull align 8 dereferenceable(40) %i.z), !inline_history !160
   %i.ae = icmp sgt i32 %i.ad, 0
-  br i1 %i.ae, label %bb.d, label %_ZN4geos9operation6relate14RelateComputer17labelIsolatedEdgeEPNS_9geomgraph4EdgeEhPKNS_4geom8GeometryE.exit
+  br i1 %i.ae, label %bb.d, label %7
 
 bb.d:                                             ; preds = %bb.c
   %i.af = load ptr, ptr %i.p, align 8, !tbaa !90
@@ -583,13 +587,20 @@ bb.d:                                             ; preds = %bb.c
   %i.ah = load ptr, ptr %i.ag, align 8
   %i.ai = tail call noundef nonnull align 8 dereferenceable(24) ptr %i.ah(ptr noundef nonnull align 8 dereferenceable(152) %i.p), !inline_history !160
   %i.aj = tail call noundef signext i8 @_ZN4geos9algorithm12PointLocator6locateERKNS_4geom10CoordinateEPKNS2_8GeometryE(ptr noundef nonnull align 4 dereferenceable(8) %i.l, ptr noundef nonnull align 8 dereferenceable(24) %i.ai, ptr noundef nonnull %i.z)
-  br label %_ZN4geos9operation6relate14RelateComputer17labelIsolatedEdgeEPNS_9geomgraph4EdgeEhPKNS_4geom8GeometryE.exit
-
-_ZN4geos9operation6relate14RelateComputer17labelIsolatedEdgeEPNS_9geomgraph4EdgeEhPKNS_4geom8GeometryE.exit: ; preds = %bb.c, %bb.d
-  %.sink18 = phi i8 [ %i.aj, %bb.d ], [ 2, %bb.c ]
   %3 = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   %4 = getelementptr inbounds nuw [4 x i8], ptr %3, i64 %i.k
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %4, i8 %.sink18, i64 3, i1 false), !tbaa !101
+  %5 = zext i8 %i.aj to i24
+  %6 = mul nuw i24 %5, 65793
+  store i24 %6, ptr %4, align 1, !tbaa !101
+  br label %_ZN4geos9operation6relate14RelateComputer17labelIsolatedEdgeEPNS_9geomgraph4EdgeEhPKNS_4geom8GeometryE.exit
+
+7:                                                ; preds = %bb.c
+  %8 = getelementptr inbounds nuw i8, ptr %i.p, i64 8
+  %9 = getelementptr inbounds nuw [4 x i8], ptr %8, i64 %i.k
+  store i24 131586, ptr %9, align 1, !tbaa !101
+  br label %_ZN4geos9operation6relate14RelateComputer17labelIsolatedEdgeEPNS_9geomgraph4EdgeEhPKNS_4geom8GeometryE.exit
+
+_ZN4geos9operation6relate14RelateComputer17labelIsolatedEdgeEPNS_9geomgraph4EdgeEhPKNS_4geom8GeometryE.exit: ; preds = %bb.d, %7
   %i.ak = load ptr, ptr %i.n, align 8, !tbaa !161 ; 4 uses
   %i.al = load ptr, ptr %i.o, align 8, !tbaa !162
   %.not.i = icmp eq ptr %i.ak, %i.al
@@ -992,14 +1003,16 @@ bb.b:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.m = zext i8 %2 to i64
   %i.n = getelementptr inbounds nuw [4 x i8], ptr %i.l, i64 %i.m
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.n, i8 %i.k, i64 3, i1 false), !tbaa !101
+  %4 = zext i8 %i.k to i24
+  %5 = mul nuw i24 %4, 65793
+  store i24 %5, ptr %i.n, align 1, !tbaa !101
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.p = zext i8 %2 to i64
   %i.q = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %i.p
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.q, i8 2, i64 3, i1 false), !tbaa !101
+  store i24 131586, ptr %i.q, align 1, !tbaa !101
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -1027,7 +1040,9 @@ bb.a:
   %i.n = tail call noundef signext i8 @_ZN4geos9algorithm12PointLocator6locateERKNS_4geom10CoordinateEPKNS2_8GeometryE(ptr noundef nonnull align 4 dereferenceable(8) %i.a, ptr noundef nonnull align 8 dereferenceable(24) %i.e, ptr noundef %i.m)
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.p = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %i.h
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.p, i8 %i.n, i64 3, i1 false), !tbaa !101
+  %3 = zext i8 %i.n to i24
+  %4 = mul nuw i24 %3, 65793
+  store i24 %4, ptr %i.p, align 1, !tbaa !101
   ret void
 }
 

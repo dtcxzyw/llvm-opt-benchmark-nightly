@@ -204,9 +204,9 @@ _ZNSt8optionalIN2v88internal8compiler10turboshaft4TypeEEC2INS3_8WordTypeILm32EEE
   br label %bb.ah
 
 .loopexit182.a:                                   ; preds = %bb.f, %bb.h, %.lr.ph.i3, %.loopexit183.a
-  %.sroa.4146.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.4146.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 2, ptr %0, align 8
+  %.sroa.4147.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
+  store i56 0, ptr %.sroa.4147.0..sroa_idx, align 1
   %.sroa.5147.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 -4294967296, ptr %.sroa.5147.0..sroa_idx, align 8
   %.sroa.6148.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -337,9 +337,11 @@ _ZNSt8optionalIN2v88internal8compiler10turboshaft4TypeEEC2INS3_8WordTypeILm64EEE
   br label %bb.ah
 
 .loopexit179.a:                                   ; preds = %bb.n, %bb.p, %.lr.ph.i37, %.loopexit180.a
-  %.sroa.4137.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(15) %.sroa.4137.0..sroa_idx, i8 0, i64 15, i1 false)
   store i8 3, ptr %0, align 8
+  %.sroa.4137.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
+  store i56 0, ptr %.sroa.4137.0..sroa_idx, align 1
+  %.sroa.5138.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 0, ptr %.sroa.5138.0..sroa_idx, align 8
   %.sroa.5138.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i64 -1, ptr %.sroa.5138.0..sroa_idx.a, align 8
   %i.cf = getelementptr inbounds nuw i8, ptr %0, i64 24

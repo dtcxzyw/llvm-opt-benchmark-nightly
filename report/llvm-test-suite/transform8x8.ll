@@ -204,7 +204,7 @@ bb.p:                                             ; preds = %.loopexit235, %.pre
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.m, %.preheader233, %bb.o, %bb.p
-  %.2206 = phi i32 [ %.1205, %bb.p ], [ %i.rm, %bb.o ], [ %.0204251, %.preheader233 ], [ %.0204251, %bb.m ] ; 7 uses
+  %.2206 = phi i32 [ %.1205, %bb.p ], [ %i.rm, %bb.o ], [ %.0204251, %.preheader233 ], [ %.0204251, %bb.m ] ; 8 uses
   %.2190 = phi i32 [ %.1189, %bb.p ], [ %.0188252, %bb.o ], [ %.0188252, %.preheader233 ], [ %.0188252, %bb.m ] ; 2 uses
   %.2 = phi double [ %.1, %bb.p ], [ %.0187253, %bb.o ], [ %.0187253, %.preheader233 ], [ %.0187253, %bb.m ]
   %indvars.iv.next287 = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
@@ -212,7 +212,7 @@ bb.q:                                             ; preds = %bb.m, %.preheader23
   br i1 %exitcond.not, label %bb.r, label %bb.k, !llvm.loop !166
 
 bb.r:                                             ; preds = %bb.q
-  %i.yn = trunc i32 %.2206 to i8                  ; 2 uses
+  %i.yn = trunc i32 %.2206 to i8
   %i.yo = load ptr, ptr @img, align 8, !tbaa !107
   %i.yp = getelementptr inbounds nuw i8, ptr %i.yo, i64 136
   %i.yq = load ptr, ptr %i.yp, align 8, !tbaa !173
@@ -246,6 +246,10 @@ bb.r:                                             ; preds = %bb.q
 
 .lr.ph:                                           ; preds = %bb.r
   %i.zp = shl nuw nsw i32 %i.h, 1
+  %5 = trunc i32 %.2206 to i16                    ; 2 uses
+  %6 = and i16 %5, 255
+  %7 = shl i16 %5, 8
+  %8 = or disjoint i16 %7, %6
   %i.zq = sext i32 %i.zj to i64
   %i.zr = sext i32 %i.zk to i64
   %i.zs = add nsw i64 %i.zq, %i.zr
@@ -264,7 +268,7 @@ bb.s:                                             ; preds = %.lr.ph, %bb.s
   %i.aab = or disjoint i32 %i.aaa, %i.zp
   %i.aac = sext i32 %i.aab to i64
   %i.aad = getelementptr inbounds i8, ptr %i.zx, i64 %i.aac
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.aad, i8 %i.yn, i64 2, i1 false)
+  store i16 %8, ptr %i.aad, align 1
   %indvars.iv.next290 = add nsw i64 %indvars.iv289, 1 ; 2 uses
   %i.aae = load ptr, ptr @img, align 8, !tbaa !107 ; 3 uses
   %i.aaf = getelementptr inbounds nuw i8, ptr %i.aae, i64 164

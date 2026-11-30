@@ -202,12 +202,14 @@ bb.i:                                             ; preds = %b3GetBodyFullId.exi
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 8 uses
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 9 uses
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 52 ; 9 uses
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 53
+  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 53 ; 9 uses
   %.sroa.10.0..sroa_idx.promoted = load i32, ptr %.sroa.10.0..sroa_idx, align 8
   %.sroa.11.0..sroa_idx.promoted = load i8, ptr %.sroa.11.0..sroa_idx, align 1
+  %.sroa.12.0..sroa_idx.promoted = load i24, ptr %.sroa.12.0..sroa_idx, align 1
   br label %.lr.ph.split
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %b3ShouldQueryCollide.exit.thread
+  %12 = phi i24 [ %14, %b3ShouldQueryCollide.exit.thread ], [ %.sroa.12.0..sroa_idx.promoted, %.lr.ph ] ; 11 uses
   %i.av = phi i8 [ %i.ef, %b3ShouldQueryCollide.exit.thread ], [ %.sroa.11.0..sroa_idx.promoted, %.lr.ph ] ; 11 uses
   %i.aw = phi i32 [ %i.eg, %b3ShouldQueryCollide.exit.thread ], [ %.sroa.10.0..sroa_idx.promoted, %.lr.ph ] ; 11 uses
   %i.ax = phi i64 [ %i.eh, %b3ShouldQueryCollide.exit.thread ], [ 0, %.lr.ph ] ; 11 uses
@@ -236,6 +238,7 @@ bb.i:                                             ; preds = %b3GetBodyFullId.exi
 
 bb.j:                                             ; preds = %.lr.ph.split
   store i8 %i.av, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %12, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.aw, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc205, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.bb, ptr %.sroa.3.0..sroa_idx, align 2
@@ -257,6 +260,7 @@ bb.k:                                             ; preds = %.lr.ph.split
 
 bb.l:                                             ; preds = %bb.k
   store i8 %i.av, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %12, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.aw, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc205, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.bb, ptr %.sroa.3.0..sroa_idx, align 2
@@ -294,6 +298,7 @@ bb.n:                                             ; preds = %b3ShouldQueryCollid
 
 bb.o:                                             ; preds = %bb.n
   store i8 %i.av, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %12, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.aw, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc205, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.bb, ptr %.sroa.3.0..sroa_idx, align 2
@@ -326,6 +331,7 @@ bb.r:                                             ; preds = %bb.q
 
 bb.s:                                             ; preds = %bb.r
   store i8 %i.av, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %12, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.aw, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc205, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.bb, ptr %.sroa.3.0..sroa_idx, align 2
@@ -350,6 +356,7 @@ bb.t:                                             ; preds = %bb.r
 
 bb.u:                                             ; preds = %bb.t
   store i8 %i.av, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %12, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.aw, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc205, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.bb, ptr %.sroa.3.0..sroa_idx, align 2
@@ -388,6 +395,7 @@ b3GetShapeMaterials.exit:                         ; preds = %bb.t
 
 bb.v:                                             ; preds = %b3GetShapeMaterials.exit
   store i8 %i.av, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %12, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.aw, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc205, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.bb, ptr %.sroa.3.0..sroa_idx, align 2
@@ -408,6 +416,7 @@ bb.w:                                             ; preds = %b3GetShapeMaterials
 
 bb.x:                                             ; preds = %bb.w
   store i8 %i.av, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %12, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.aw, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc205, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.bb, ptr %.sroa.3.0..sroa_idx, align 2
@@ -429,12 +438,12 @@ bb.y:                                             ; preds = %bb.w
   %i.du = fadd float %3, %.sroa.22.0.copyload
   %i.dv = load i32, ptr %i.at, align 4, !tbaa !164
   %i.dw = load i32, ptr %i.au, align 4, !tbaa !165
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.12.0..sroa_idx, i8 0, i64 3, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %.sroa.6.0..sroa_idx, ptr noundef nonnull align 4 dereferenceable(12) %11, i64 12, i1 false)
   store float %i.cg, ptr %i.aa, align 4, !tbaa !275
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.q, %bb.p, %bb.y
+  %13 = phi i24 [ %12, %bb.q ], [ %12, %bb.p ], [ 0, %bb.y ]
   %i.dx = phi i8 [ %i.av, %bb.q ], [ %i.av, %bb.p ], [ 1, %bb.y ]
   %i.dy = phi i32 [ %i.aw, %bb.q ], [ %i.aw, %bb.p ], [ %i.dw, %bb.y ]
   %i.dz = phi i64 [ %i.ax, %bb.q ], [ %i.ax, %bb.p ], [ %i.ds, %bb.y ]
@@ -449,6 +458,7 @@ bb.z:                                             ; preds = %bb.q, %bb.p, %bb.y
   br label %b3ShouldQueryCollide.exit.thread
 
 b3ShouldQueryCollide.exit.thread:                 ; preds = %bb.m, %b3ShouldQueryCollide.exit, %bb.z
+  %14 = phi i24 [ %12, %bb.m ], [ %12, %b3ShouldQueryCollide.exit ], [ %13, %bb.z ] ; 2 uses
   %i.ef = phi i8 [ %i.av, %bb.m ], [ %i.av, %b3ShouldQueryCollide.exit ], [ %i.dx, %bb.z ] ; 2 uses
   %i.eg = phi i32 [ %i.aw, %bb.m ], [ %i.aw, %b3ShouldQueryCollide.exit ], [ %i.dy, %bb.z ] ; 2 uses
   %i.eh = phi i64 [ %i.ax, %bb.m ], [ %i.ax, %b3ShouldQueryCollide.exit ], [ %i.dz, %bb.z ] ; 2 uses
@@ -464,6 +474,7 @@ b3ShouldQueryCollide.exit.thread:                 ; preds = %bb.m, %b3ShouldQuer
 
 ._crit_edge:                                      ; preds = %b3ShouldQueryCollide.exit.thread
   store i8 %i.ef, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.eg, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.241.0.extract.trunc204, ptr %.sroa.2.0..sroa_idx37, align 4
   store i16 %i.el, ptr %.sroa.3.0..sroa_idx, align 2
@@ -621,12 +632,14 @@ bb.k:                                             ; preds = %bb.i
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 8 uses
   %.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 9 uses
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 52 ; 9 uses
-  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 53
+  %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 53 ; 9 uses
   %.sroa.10.0..sroa_idx.promoted = load i32, ptr %.sroa.10.0..sroa_idx, align 8
   %.sroa.11.0..sroa_idx.promoted = load i8, ptr %.sroa.11.0..sroa_idx, align 1
+  %.sroa.12.0..sroa_idx.promoted = load i24, ptr %.sroa.12.0..sroa_idx, align 1
   br label %.lr.ph.split
 
 .lr.ph.split:                                     ; preds = %.lr.ph, %b3ShouldQueryCollide.exit.thread
+  %14 = phi i24 [ %16, %b3ShouldQueryCollide.exit.thread ], [ %.sroa.12.0..sroa_idx.promoted, %.lr.ph ] ; 11 uses
   %i.bd = phi i8 [ %i.en, %b3ShouldQueryCollide.exit.thread ], [ %.sroa.11.0..sroa_idx.promoted, %.lr.ph ] ; 11 uses
   %i.be = phi i32 [ %i.eo, %b3ShouldQueryCollide.exit.thread ], [ %.sroa.10.0..sroa_idx.promoted, %.lr.ph ] ; 11 uses
   %i.bf = phi i64 [ %i.ep, %b3ShouldQueryCollide.exit.thread ], [ 0, %.lr.ph ] ; 11 uses
@@ -655,6 +668,7 @@ bb.k:                                             ; preds = %bb.i
 
 bb.l:                                             ; preds = %.lr.ph.split
   store i8 %i.bd, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.be, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc208, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.bj, ptr %.sroa.3.0..sroa_idx, align 2
@@ -676,6 +690,7 @@ bb.m:                                             ; preds = %.lr.ph.split
 
 bb.n:                                             ; preds = %bb.m
   store i8 %i.bd, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.be, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc208, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.bj, ptr %.sroa.3.0..sroa_idx, align 2
@@ -713,6 +728,7 @@ bb.p:                                             ; preds = %b3ShouldQueryCollid
 
 bb.q:                                             ; preds = %bb.p
   store i8 %i.bd, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.be, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc208, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.bj, ptr %.sroa.3.0..sroa_idx, align 2
@@ -745,6 +761,7 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.t
   store i8 %i.bd, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.be, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc208, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.bj, ptr %.sroa.3.0..sroa_idx, align 2
@@ -769,6 +786,7 @@ bb.v:                                             ; preds = %bb.t
 
 bb.w:                                             ; preds = %bb.v
   store i8 %i.bd, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.be, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc208, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.bj, ptr %.sroa.3.0..sroa_idx, align 2
@@ -807,6 +825,7 @@ b3GetShapeMaterials.exit:                         ; preds = %bb.v
 
 bb.x:                                             ; preds = %b3GetShapeMaterials.exit
   store i8 %i.bd, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.be, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc208, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.bj, ptr %.sroa.3.0..sroa_idx, align 2
@@ -827,6 +846,7 @@ bb.y:                                             ; preds = %b3GetShapeMaterials
 
 bb.z:                                             ; preds = %bb.y
   store i8 %i.bd, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %14, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.be, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc208, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.bj, ptr %.sroa.3.0..sroa_idx, align 2
@@ -848,12 +868,12 @@ bb.aa:                                            ; preds = %bb.y
   %i.ec = fadd float %3, %.sroa.22.0.copyload
   %i.ed = load i32, ptr %i.bb, align 4, !tbaa !164
   %i.ee = load i32, ptr %i.bc, align 4, !tbaa !165
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.12.0..sroa_idx, i8 0, i64 3, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %.sroa.6.0..sroa_idx, ptr noundef nonnull align 4 dereferenceable(12) %13, i64 12, i1 false)
   store float %i.co, ptr %i.al, align 4, !tbaa !284
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.s, %bb.r, %bb.aa
+  %15 = phi i24 [ %14, %bb.s ], [ %14, %bb.r ], [ 0, %bb.aa ]
   %i.ef = phi i8 [ %i.bd, %bb.s ], [ %i.bd, %bb.r ], [ 1, %bb.aa ]
   %i.eg = phi i32 [ %i.be, %bb.s ], [ %i.be, %bb.r ], [ %i.ee, %bb.aa ]
   %i.eh = phi i64 [ %i.bf, %bb.s ], [ %i.bf, %bb.r ], [ %i.ea, %bb.aa ]
@@ -868,6 +888,7 @@ bb.ab:                                            ; preds = %bb.s, %bb.r, %bb.aa
   br label %b3ShouldQueryCollide.exit.thread
 
 b3ShouldQueryCollide.exit.thread:                 ; preds = %bb.o, %b3ShouldQueryCollide.exit, %bb.ab
+  %16 = phi i24 [ %14, %bb.o ], [ %14, %b3ShouldQueryCollide.exit ], [ %15, %bb.ab ] ; 2 uses
   %i.en = phi i8 [ %i.bd, %bb.o ], [ %i.bd, %b3ShouldQueryCollide.exit ], [ %i.ef, %bb.ab ] ; 2 uses
   %i.eo = phi i32 [ %i.be, %bb.o ], [ %i.be, %b3ShouldQueryCollide.exit ], [ %i.eg, %bb.ab ] ; 2 uses
   %i.ep = phi i64 [ %i.bf, %bb.o ], [ %i.bf, %b3ShouldQueryCollide.exit ], [ %i.eh, %bb.ab ] ; 2 uses
@@ -883,6 +904,7 @@ b3ShouldQueryCollide.exit.thread:                 ; preds = %bb.o, %b3ShouldQuer
 
 ._crit_edge:                                      ; preds = %b3ShouldQueryCollide.exit.thread
   store i8 %i.en, ptr %.sroa.11.0..sroa_idx, align 1
+  store i24 %16, ptr %.sroa.12.0..sroa_idx, align 1
   store i32 %i.eo, ptr %.sroa.10.0..sroa_idx, align 8
   store i16 %.sroa.244.0.extract.trunc207, ptr %.sroa.2.0..sroa_idx40, align 4
   store i16 %i.et, ptr %.sroa.3.0..sroa_idx, align 2
@@ -1285,7 +1307,7 @@ bb.d:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 40
   store i8 %i.a, ptr %i.n, align 8, !tbaa !321
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 41
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.o, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.o, align 1
   call void @b3RecWrite_BodySetTargetTransform(ptr noundef nonnull %i.k, ptr noundef nonnull %4) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
   br label %bb.e
@@ -1688,7 +1710,7 @@ bb.d:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %6, i64 32
   store i8 %i.a, ptr %i.n, align 8, !tbaa !178
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.o, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.o, align 1
   call void @b3RecWrite_BodyApplyForce(ptr noundef nonnull %i.k, ptr noundef nonnull %6) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
   br label %bb.e
@@ -1863,7 +1885,7 @@ bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i8 %i.a, ptr %i.m, align 4, !tbaa !181
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.n, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.n, align 1
   call void @b3RecWrite_BodyApplyForceToCenter(ptr noundef nonnull %i.k, ptr noundef nonnull %4) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
   br label %bb.e
@@ -2009,7 +2031,7 @@ bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i8 %i.a, ptr %i.m, align 4, !tbaa !181
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.n, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.n, align 1
   call void @b3RecWrite_BodyApplyTorque(ptr noundef nonnull %i.k, ptr noundef nonnull %4) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
   br label %bb.e
@@ -2159,7 +2181,7 @@ bb.d:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %6, i64 32
   store i8 %i.a, ptr %i.n, align 8, !tbaa !178
   %i.o = getelementptr inbounds nuw i8, ptr %6, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.o, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.o, align 1
   call void @b3RecWrite_BodyApplyLinearImpulse(ptr noundef nonnull %i.k, ptr noundef nonnull %6) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #9
   br label %bb.e
@@ -2487,7 +2509,7 @@ bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i8 %i.a, ptr %i.m, align 4, !tbaa !181
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.n, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.n, align 1
   call void @b3RecWrite_BodyApplyLinearImpulseToCenter(ptr noundef nonnull %i.k, ptr noundef nonnull %4) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
   br label %bb.e
@@ -2760,7 +2782,7 @@ bb.d:                                             ; preds = %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i8 %i.a, ptr %i.m, align 4, !tbaa !181
   %i.n = getelementptr inbounds nuw i8, ptr %4, i64 21
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.n, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.n, align 1
   call void @b3RecWrite_BodyApplyAngularImpulse(ptr noundef nonnull %i.k, ptr noundef nonnull %4) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
   br label %bb.e
@@ -3163,7 +3185,7 @@ bb.e:                                             ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i8 %i.a, ptr %i.k, align 8, !tbaa !197
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.l, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.l, align 1
   call void @b3RecWrite_BodySetAwake(ptr noundef nonnull %i.j, ptr noundef nonnull %2) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %bb.f
@@ -3566,7 +3588,7 @@ bb.e:                                             ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i8 %i.a, ptr %i.k, align 8, !tbaa !197
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.l, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.l, align 1
   call void @b3RecWrite_BodyEnableSleep(ptr noundef nonnull %i.j, ptr noundef nonnull %2) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %bb.f
@@ -3969,7 +3991,7 @@ bb.e:                                             ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i8 %i.a, ptr %i.k, align 8, !tbaa !197
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.l, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.l, align 1
   call void @b3RecWrite_BodySetBullet(ptr noundef nonnull %i.j, ptr noundef nonnull %2) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %bb.f
@@ -4175,7 +4197,7 @@ bb.e:                                             ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i8 %i.a, ptr %i.k, align 8, !tbaa !197
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.l, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.l, align 1
   call void @b3RecWrite_BodyAllowFastRotation(ptr noundef nonnull %i.j, ptr noundef nonnull %2) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %bb.f
@@ -4381,7 +4403,7 @@ bb.e:                                             ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i8 %i.a, ptr %i.k, align 8, !tbaa !197
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.l, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.l, align 1
   call void @b3RecWrite_BodyEnableContactRecycling(ptr noundef nonnull %i.j, ptr noundef nonnull %2) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %bb.f
@@ -4585,7 +4607,7 @@ bb.d:                                             ; preds = %bb.c
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i8 %i.a, ptr %i.l, align 8, !tbaa !197
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 9
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.m, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.m, align 1
   call void @b3RecWrite_BodyEnableHitEvents(ptr noundef nonnull %i.k, ptr noundef nonnull %2) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #9
   br label %bb.e

@@ -204,7 +204,9 @@ vp89_rac_get_tree.exit1434.i:                     ; preds = %vpx_rac_renorm.exit
   %i.apb = getelementptr inbounds nuw i8, ptr %i.c, i64 5 ; 2 uses
   %i.apc = zext nneg i32 %i.aer to i64
   %i.apd = getelementptr inbounds nuw [2 x i8], ptr @ff_vp9_bwh_tab, i64 %i.apc
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.apb, i8 %i.apa, i64 4, i1 false)
+  %8 = zext i8 %i.apa to i32
+  %9 = mul nuw i32 %8, 16843009
+  store i32 %9, ptr %i.apb, align 1
   %i.ape = load i8, ptr %i.apd, align 2, !tbaa !13
   %i.apf = zext i8 %i.ape to i64
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.ael, i8 %i.apa, i64 %i.apf, i1 false)
@@ -607,7 +609,9 @@ vp89_rac_get_tree.exit1422.i:                     ; preds = %vpx_rac_renorm.exit
   %i.bce = getelementptr inbounds nuw [40 x i8], ptr %i.bcd, i64 %i.bai
   %i.bcf = zext i8 %i.bcb to i64
   %i.bcg = getelementptr inbounds nuw [4 x i8], ptr %i.bce, i64 %i.bcf ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.bcc, i8 %i.bcb, i64 4, i1 false)
+  %10 = zext i8 %i.bcb to i32
+  %11 = mul nuw i32 %10, 16843009
+  store i32 %11, ptr %i.bcc, align 1
   %i.bch = load i32, ptr %i.bcg, align 4, !tbaa !22
   %i.bci = add i32 %i.bch, 1
   store i32 %i.bci, ptr %i.bcg, align 4, !tbaa !22
@@ -1010,7 +1014,9 @@ vp89_rac_get_tree.exit1418.i:                     ; preds = %vpx_rac_renorm.exit
   %i.cgn = zext i8 %i.cgk to i64
   %i.cgo = getelementptr [4 x i8], ptr %i.cgm, i64 %i.cgn
   %i.cgp = getelementptr i8, ptr %i.cgo, i64 668  ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.cgl, i8 %i.cgk, i64 4, i1 false)
+  %12 = zext i8 %i.cgk to i32
+  %13 = mul nuw i32 %12, 16843009
+  store i32 %13, ptr %i.cgl, align 1
   %i.cgq = load i32, ptr %i.cgp, align 4, !tbaa !22
   %i.cgr = add i32 %i.cgq, 1
   store i32 %i.cgr, ptr %i.cgp, align 4, !tbaa !22

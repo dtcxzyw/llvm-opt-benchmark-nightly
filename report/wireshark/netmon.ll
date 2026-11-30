@@ -202,7 +202,7 @@ bb.a:
   %4 = alloca %struct.netmonrec_1_x_hdr, align 4  ; 6 uses
   %5 = alloca %struct.netmonrec_2_x_hdr, align 8  ; 6 uses
   %6 = alloca %struct.netmonrec_2_1_trlr, align 2 ; 4 uses
-  %7 = alloca %struct.netmon_atm_hdr, align 2     ; 6 uses
+  %7 = alloca %struct.netmon_atm_hdr, align 8     ; 7 uses
   %i.a = getelementptr i8, ptr %1, i64 48         ; 6 uses
   %i.b = getelementptr i8, ptr %0, i64 40
   %i.c = load ptr, ptr %i.b, align 8              ; 14 uses
@@ -416,12 +416,14 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.cp, label %bb.x, label %bb.z
 
 bb.x:                                             ; preds = %bb.w
-  %i.cq = getelementptr i8, ptr %1, i64 72
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(12) %7, i8 0, i64 12, i1 false)
-  %i.cr = load i16, ptr %i.cq, align 8
+  store i48 0, ptr %7, align 8
+  %i.cq = getelementptr inbounds nuw i8, ptr %7, i64 6
+  store i48 0, ptr %i.cq, align 2
+  %8 = getelementptr i8, ptr %1, i64 72
+  %i.cr = load i16, ptr %8, align 8
   %rev = call i16 @llvm.bswap.i16(i16 %i.cr)
   %i.cs = getelementptr inbounds nuw i8, ptr %7, i64 12
-  store i16 %rev, ptr %i.cs, align 2
+  store i16 %rev, ptr %i.cs, align 4
   %i.ct = getelementptr i8, ptr %1, i64 74
   %i.cu = load i16, ptr %i.ct, align 2
   %rev102 = call i16 @llvm.bswap.i16(i16 %i.cu)

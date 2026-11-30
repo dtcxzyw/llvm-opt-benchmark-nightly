@@ -205,6 +205,7 @@ bb.a:
 define internal fastcc i32 @reconstruct_font(ptr noundef %0, i64 noundef %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef nonnull captures(none) %3, ptr nofree noundef nonnull captures(none) %4, ptr nofree noundef nonnull captures(none) %5, ptr nofree noundef nonnull captures(none) %6, ptr noundef %7) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 7 uses
+  %.sroa.0.i = alloca i24, align 4                ; 5 uses
   %i.b = alloca i32, align 4                      ; 5 uses
   %i.c = alloca i32, align 4                      ; 19 uses
   %i.d = alloca ptr, align 8                      ; 6 uses
@@ -607,7 +608,7 @@ bb.ed:                                            ; preds = %bb.ec, %bb.ea
   br label %write_buf.exit188
 
 write_buf.exit188:                                ; preds = %bb.dz, %bb.eb, %bb.ed
-  %.7271 = phi ptr [ %.1265, %bb.dz ], [ %.0.i183, %bb.ed ], [ %.1265, %bb.eb ] ; 6 uses
+  %.7271 = phi ptr [ %.1265, %bb.dz ], [ %.0.i183, %bb.ed ], [ %.1265, %bb.eb ] ; 4 uses
   %.2249 = phi i64 [ %.0247430, %bb.dz ], [ %i.zu, %bb.ed ], [ %.0247430, %bb.eb ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #27
   %i.aac = zext i32 %.sroa.3.0.copyload to i64
@@ -618,8 +619,10 @@ write_buf.exit188:                                ; preds = %bb.dz, %bb.eb, %bb.
   %i.aah = and i64 %.sroa.12.0.copyload, 4294967295
   %i.aai = add nuw nsw i64 %i.aah, %i.aag
   %i.aaj = add i64 %i.yy, %i.aai                  ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.i)
+  store i24 0, ptr %.sroa.0.i, align 4
   %i.aak = icmp ugt i64 %.1258, -4
-  br i1 %i.aak, label %.thread313thread-pre-split, label %bb.ee
+  br i1 %i.aak, label %pad4.exit.thread, label %bb.ee
 
 bb.ee:                                            ; preds = %write_buf.exit188
   %i.aal = add nuw i64 %.1258, 3
@@ -651,20 +654,25 @@ bb.ei:                                            ; preds = %bb.eh
 
 write_buf.exit.thread.i:                          ; preds = %bb.eh, %bb.ef
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27
-  br label %.thread313thread-pre-split
+  br label %pad4.exit.thread
 
 write_buf.exit.i:                                 ; preds = %bb.ei, %bb.eg
   %.0.i.i = phi ptr [ %i.aar, %bb.ei ], [ %.7271, %bb.eg ] ; 2 uses
   %i.aat = getelementptr inbounds nuw i8, ptr %.0.i.i, i64 %.1258
-  call void @llvm.memset.p0.i64(ptr align 1 %i.aat, i8 0, i64 %i.aan, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.aat, ptr nonnull readonly align 4 %.sroa.0.i, i64 %i.aan, i1 false)
   %.pre25.i.i = load i32, ptr %i.a, align 4, !tbaa !30
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27
   %.not11.i = icmp eq i32 %.pre25.i.i, 0
-  br i1 %.not11.i, label %pad4.exit, label %.thread313thread-pre-split
+  br i1 %.not11.i, label %pad4.exit, label %pad4.exit.thread
+
+pad4.exit.thread:                                 ; preds = %write_buf.exit188, %write_buf.exit.i, %write_buf.exit.thread.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i)
+  br label %.thread313thread-pre-split
 
 pad4.exit:                                        ; preds = %write_buf.exit.i, %bb.ee
   %.8 = phi ptr [ %.7271, %bb.ee ], [ %.0.i.i, %write_buf.exit.i ] ; 6 uses
   %.6263 = phi i64 [ %.1258, %bb.ee ], [ %i.aam, %write_buf.exit.i ] ; 3 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i)
   %i.aau = add i64 %.sroa.27.0, %.sroa.12.0.copyload
   %i.aav = icmp ugt i64 %i.aau, %.6263
   br i1 %i.aav, label %.thread313thread-pre-split, label %bb.f
@@ -721,8 +729,8 @@ bb.el:                                            ; preds = %bb.ek
   store i64 %.6263, ptr %i.abv, align 8, !tbaa !158
   br label %.sink.split
 
-.thread313thread-pre-split:                       ; preds = %reconstruct_hmtx.exit, %reconstruct_glyf.exit, %bb.m, %bb.r, %write_buf.exit, %.thread286, %write_buf.exit188, %write_buf.exit.i, %pad4.exit, %bb.ek, %find_table.exit219.thread, %read_num_hmetrics.exit.thread, %get_x_mins.exit.thread, %write_buf.exit.thread, %.loopexit.i, %write_buf.exit.thread.i
-  %.3267.ph.ph = phi ptr [ %.8, %bb.ek ], [ %.0264.lcssa549, %find_table.exit219.thread ], [ %.7271, %write_buf.exit.thread.i ], [ %.0264427, %get_x_mins.exit.thread ], [ %.0264427, %read_num_hmetrics.exit.thread ], [ %.0264427, %write_buf.exit.thread ], [ %.0264427, %.loopexit.i ], [ %.7271, %write_buf.exit.i ], [ %i.yw, %reconstruct_hmtx.exit ], [ %.5269, %reconstruct_glyf.exit ], [ %.0264427, %bb.r ], [ %.0.i158, %write_buf.exit ], [ %.0264427, %.thread286 ], [ %.0264427, %bb.m ], [ %.7271, %write_buf.exit188 ], [ %.8, %pad4.exit ]
+.thread313thread-pre-split:                       ; preds = %reconstruct_hmtx.exit, %reconstruct_glyf.exit, %bb.m, %bb.r, %write_buf.exit, %.thread286, %pad4.exit, %bb.ek, %find_table.exit219.thread, %read_num_hmetrics.exit.thread, %pad4.exit.thread, %get_x_mins.exit.thread, %write_buf.exit.thread, %.loopexit.i
+  %.3267.ph.ph = phi ptr [ %.0264427, %get_x_mins.exit.thread ], [ %.0264427, %read_num_hmetrics.exit.thread ], [ %.7271, %pad4.exit.thread ], [ %.0264427, %write_buf.exit.thread ], [ %.0264427, %.loopexit.i ], [ %.8, %bb.ek ], [ %.0264.lcssa549, %find_table.exit219.thread ], [ %.0264427, %.thread286 ], [ %i.yw, %reconstruct_hmtx.exit ], [ %.5269, %reconstruct_glyf.exit ], [ %.0264427, %bb.r ], [ %.0.i158, %write_buf.exit ], [ %.0264427, %bb.m ], [ %.8, %pad4.exit ]
   %.pr.pr = load i32, ptr %i.t, align 4, !tbaa !30
   br label %.thread313
 
@@ -818,8 +826,11 @@ bb.f:                                             ; preds = %bb.e, %bb.c, %bb.a
 define internal fastcc range(i32 0, 9) i32 @pad4(ptr nofree noundef nonnull captures(none) %0, ptr nofree noundef nonnull captures(none) %1, ptr nofree noundef nonnull captures(none) %2, ptr noundef %3) unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 7 uses
+  %.sroa.0 = alloca i24, align 4                  ; 4 uses
   %i.b = load ptr, ptr %0, align 8, !tbaa !141    ; 3 uses
   %i.c = load i64, ptr %2, align 8, !tbaa !121    ; 6 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
+  store i24 0, ptr %.sroa.0, align 4
   %i.d = icmp ugt i64 %i.c, -4
   br i1 %i.d, label %bb.h, label %bb.b
 
@@ -858,7 +869,7 @@ write_buf.exit.thread:                            ; preds = %bb.c, %bb.e
 write_buf.exit:                                   ; preds = %bb.d, %bb.f
   %.0.i = phi ptr [ %i.k, %bb.f ], [ %i.b, %bb.d ] ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %.0.i, i64 %i.c
-  call void @llvm.memset.p0.i64(ptr align 1 %i.m, i8 0, i64 %i.g, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.m, ptr nonnull readonly align 4 %.sroa.0, i64 %i.g, i1 false)
   %.pre25.i = load i32, ptr %i.a, align 4, !tbaa !30
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #27
   %.not11 = icmp eq i32 %.pre25.i, 0
@@ -873,6 +884,7 @@ bb.g:                                             ; preds = %write_buf.exit, %bb
 
 bb.h:                                             ; preds = %write_buf.exit.thread, %write_buf.exit, %bb.a, %bb.g
   %.0 = phi i32 [ 0, %bb.g ], [ 8, %bb.a ], [ 8, %write_buf.exit ], [ 8, %write_buf.exit.thread ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
   ret i32 %.0
 }
 

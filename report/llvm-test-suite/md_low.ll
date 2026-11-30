@@ -202,9 +202,19 @@ bb.ac:                                            ; preds = %bb.aa
   br label %bb.ae
 
 bb.ad:                                            ; preds = %bb.aa
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(4) getelementptr inbounds nuw (i8, ptr @best8x8fwref, i64 4), i8 %i.eb, i64 4, i1 false)
+  %1 = zext i8 %i.eb to i32                       ; 2 uses
+  %2 = shl nuw nsw i32 %1, 8
+  %3 = or disjoint i32 %2, %1                     ; 2 uses
+  %4 = shl nuw i32 %3, 16
+  %5 = or disjoint i32 %4, %3
+  store i32 %5, ptr getelementptr inbounds nuw (i8, ptr @best8x8fwref, i64 4), align 4
   %i.ev = load i8, ptr %i.bu, align 1, !tbaa !196 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(4) getelementptr inbounds nuw (i8, ptr @best8x8bwref, i64 4), i8 %i.ev, i64 4, i1 false)
+  %6 = zext i8 %i.ev to i32                       ; 2 uses
+  %7 = shl nuw nsw i32 %6, 8
+  %8 = or disjoint i32 %7, %6                     ; 2 uses
+  %9 = shl nuw i32 %8, 16
+  %10 = or disjoint i32 %9, %8
+  store i32 %10, ptr getelementptr inbounds nuw (i8, ptr @best8x8bwref, i64 4), align 4
   %i.ew = load i8, ptr %i.b, align 1, !tbaa !196  ; 2 uses
   %i.ex = insertelement <4 x i8> poison, i8 %i.ew, i64 0
   %i.ey = shufflevector <4 x i8> %i.ex, <4 x i8> poison, <4 x i32> zeroinitializer

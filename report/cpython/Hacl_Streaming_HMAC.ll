@@ -202,14 +202,16 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.b, label %bb.ba, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.c = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #14 ; 4 uses
+  %i.c = tail call noalias dereferenceable_or_null(16) ptr @malloc(i64 noundef 16) #14 ; 5 uses
   %cond = icmp eq ptr %i.c, null
   br i1 %cond, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.3120.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 0, ptr %i.c, align 8
-  store ptr %i.a, ptr %.sroa.3120.0..sroa_idx.a, align 8, !tbaa !23
+  store i8 0, ptr %i.c, align 8, !tbaa !23
+  %.sroa.3120.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.c, i64 1
+  store i56 0, ptr %.sroa.3120.0..sroa_idx.a, align 1
+  %.sroa.3120.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  store ptr %i.a, ptr %.sroa.3120.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
 
 bb.e:                                             ; preds = %bb.c
@@ -227,9 +229,9 @@ bb.g:                                             ; preds = %bb.f
   br i1 %cond188, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %.sroa.2108.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.2108.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 1, ptr %i.f, align 8, !tbaa !23
+  %.sroa.2108.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 1
+  store i56 0, ptr %.sroa.2108.0..sroa_idx, align 1
   %.sroa.3109.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   store ptr %i.d, ptr %.sroa.3109.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -249,9 +251,9 @@ bb.k:                                             ; preds = %bb.j
   br i1 %cond189, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %.sroa.297.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.297.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 2, ptr %i.i, align 8, !tbaa !23
+  %.sroa.297.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 1
+  store i56 0, ptr %.sroa.297.0..sroa_idx, align 1
   %.sroa.398.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.i, i64 8
   store ptr %i.g, ptr %.sroa.398.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -271,9 +273,9 @@ bb.o:                                             ; preds = %bb.n
   br i1 %cond190, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %.sroa.286.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.286.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 3, ptr %i.l, align 8, !tbaa !23
+  %.sroa.286.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 1
+  store i56 0, ptr %.sroa.286.0..sroa_idx, align 1
   %.sroa.387.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   store ptr %i.j, ptr %.sroa.387.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -293,9 +295,9 @@ bb.s:                                             ; preds = %bb.r
   br i1 %cond191, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %.sroa.275.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.o, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.275.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 4, ptr %i.o, align 8, !tbaa !23
+  %.sroa.275.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.o, i64 1
+  store i56 0, ptr %.sroa.275.0..sroa_idx, align 1
   %.sroa.376.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   store ptr %i.m, ptr %.sroa.376.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -315,9 +317,9 @@ bb.w:                                             ; preds = %bb.v
   br i1 %cond192, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %.sroa.264.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.264.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 5, ptr %i.r, align 8, !tbaa !23
+  %.sroa.264.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 1
+  store i56 0, ptr %.sroa.264.0..sroa_idx, align 1
   %.sroa.365.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   store ptr %i.p, ptr %.sroa.365.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -337,9 +339,9 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %cond193, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %.sroa.253.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.253.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 6, ptr %i.u, align 8, !tbaa !23
+  %.sroa.253.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 1
+  store i56 0, ptr %.sroa.253.0..sroa_idx, align 1
   %.sroa.354.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   store ptr %i.s, ptr %.sroa.354.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -359,9 +361,9 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %cond194, label %bb.ag, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
-  %.sroa.242.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.x, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.242.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 7, ptr %i.x, align 8, !tbaa !23
+  %.sroa.242.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.x, i64 1
+  store i56 0, ptr %.sroa.242.0..sroa_idx, align 1
   %.sroa.343.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.x, i64 8
   store ptr %i.v, ptr %.sroa.343.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -381,9 +383,9 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %cond195, label %bb.ak, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
-  %.sroa.231.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.231.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 8, ptr %i.aa, align 8, !tbaa !23
+  %.sroa.231.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 1
+  store i56 0, ptr %.sroa.231.0..sroa_idx, align 1
   %.sroa.332.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   store ptr %i.y, ptr %.sroa.332.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -403,9 +405,9 @@ bb.am:                                            ; preds = %bb.al
   br i1 %cond196, label %bb.ao, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
-  %.sroa.220.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ad, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.220.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 9, ptr %i.ad, align 8, !tbaa !23
+  %.sroa.220.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ad, i64 1
+  store i56 0, ptr %.sroa.220.0..sroa_idx, align 1
   %.sroa.321.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ad, i64 8
   store ptr %i.ab, ptr %.sroa.321.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -425,9 +427,9 @@ bb.aq:                                            ; preds = %bb.ap
   br i1 %cond197, label %bb.as, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
-  %.sroa.29.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ag, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.29.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 10, ptr %i.ag, align 8, !tbaa !23
+  %.sroa.29.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ag, i64 1
+  store i56 0, ptr %.sroa.29.0..sroa_idx, align 1
   %.sroa.310.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   store ptr %i.ae, ptr %.sroa.310.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba
@@ -453,9 +455,9 @@ bb.av:                                            ; preds = %bb.au
   br i1 %cond198, label %bb.ax, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
-  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.al, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.2.0..sroa_idx, i8 0, i64 7, i1 false)
   store i8 12, ptr %i.al, align 8, !tbaa !23
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.al, i64 1
+  store i56 0, ptr %.sroa.2.0..sroa_idx, align 1
   %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.al, i64 8
   store ptr %i.aj, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !23
   br label %bb.ba

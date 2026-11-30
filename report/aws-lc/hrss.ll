@@ -204,7 +204,7 @@ bb.a:
   %i.j = ptrtoint ptr %i.i to i64
   %i.k = sub i64 0, %i.j
   %i.l = and i64 %i.k, 31                         ; 3 uses
-  %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.l ; 68 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.l ; 70 uses
   %.not95 = icmp eq ptr %i.i, null
   br i1 %.not95, label %bb.b, label %vector.memcheck
 
@@ -287,7 +287,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 poly_short_sample.exit.i:                         ; preds = %scalar.ph
   %i.bg = getelementptr inbounds nuw i8, ptr %i.m, i64 35928
-  store i64 0, ptr %i.bg, align 8
+  store i16 0, ptr %i.bg, align 8, !tbaa !24
+  %28 = getelementptr inbounds nuw i8, ptr %i.m, i64 35930
+  store i48 0, ptr %28, align 2
   %.pre.i = load i16, ptr %i.r, align 8, !tbaa !24
   %vector.recur.init = insertelement <8 x i16> poison, i16 %.pre.i, i64 7
   br label %vector.body193
@@ -526,7 +528,9 @@ scalar.ph204:                                     ; preds = %scalar.ph204.prehea
 
 poly_short_sample.exit.i52:                       ; preds = %scalar.ph204
   %i.hc = getelementptr inbounds nuw i8, ptr %i.m, i64 37336
-  store i64 0, ptr %i.hc, align 8
+  store i16 0, ptr %i.hc, align 8, !tbaa !24
+  %29 = getelementptr inbounds nuw i8, ptr %i.m, i64 37338
+  store i48 0, ptr %29, align 2
   %.pre.i53 = load i16, ptr %i.fn, align 8, !tbaa !24
   %vector.recur.init220 = insertelement <8 x i16> poison, i16 %.pre.i53, i64 7
   br label %vector.body218
@@ -750,7 +754,7 @@ vec.epilog.vector.body258:                        ; preds = %vector.body245
 bb.i:                                             ; preds = %vec.epilog.vector.body258
   tail call void @poly_Rq_mul(ptr noundef nonnull %i.ly, ptr noundef nonnull %i.r, ptr noundef nonnull %i.fn, ptr noundef nonnull %i.m) #10
   %i.mb = getelementptr inbounds nuw i8, ptr %i.m, i64 38746
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.mb, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.mb, align 2
   br label %iter.check274
 
 bb.j:                                             ; preds = %vec.epilog.vector.body258
@@ -786,7 +790,7 @@ bb.k:                                             ; preds = %bb.k, %bb.j
 poly_mul_vec.exit.i:                              ; preds = %bb.k
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1408) %i.ly, ptr noundef nonnull readonly align 16 dereferenceable(1408) %27, i64 1402, i1 false)
   %i.mq = getelementptr inbounds nuw i8, ptr %i.m, i64 38746
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.mq, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.mq, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #10
@@ -849,7 +853,7 @@ vec.epilog.vector.body279:                        ; preds = %vector.body268
   %i.nq = getelementptr inbounds nuw i8, ptr %23, i64 1400
   store i16 %i.np, ptr %i.nq, align 8, !tbaa !24
   %i.nr = getelementptr inbounds nuw i8, ptr %23, i64 1402
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.nr, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.nr, align 2
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #10
   call void @llvm.lifetime.start.p0(ptr nonnull %22) #10
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(88) %21, i8 0, i64 88, i1 false)
@@ -1252,7 +1256,7 @@ begin_hunk_1_@HRSS_generate_key:bb.a
 
 poly_invert_mod2.exit.i:                          ; preds = %bb.u
   %i.zv = getelementptr inbounds nuw i8, ptr %i.m, i64 40154 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zv, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zv, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %22) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #10
   %i.zw = getelementptr inbounds nuw i8, ptr %24, i64 1402 ; 2 uses
@@ -1268,7 +1272,7 @@ bb.z:                                             ; preds = %poly_mul.exit21.i, 
 
 bb.aa:                                            ; preds = %bb.z
   call void @poly_Rq_mul(ptr noundef nonnull %24, ptr noundef nonnull %23, ptr noundef nonnull %i.qv, ptr noundef nonnull %i.m) #10
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zw, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zw, align 2
   br label %poly_mul.exit.i
 
 bb.ab:                                            ; preds = %bb.z
@@ -1302,7 +1306,7 @@ bb.ac:                                            ; preds = %bb.ac, %bb.ab
 
 poly_mul_vec.exit.i.i:                            ; preds = %bb.ac
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1408) %24, ptr noundef nonnull readonly align 16 dereferenceable(1408) %20, i64 1402, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zw, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zw, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #10
@@ -1319,7 +1323,7 @@ poly_mul.exit.i:                                  ; preds = %poly_mul_vec.exit.i
 
 bb.ad:                                            ; preds = %poly_mul.exit.i
   call void @poly_Rq_mul(ptr noundef nonnull %i.qv, ptr noundef nonnull %i.qv, ptr noundef nonnull %24, ptr noundef nonnull %i.m) #10
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zv, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zv, align 2
   br label %poly_mul.exit21.i
 
 bb.ae:                                            ; preds = %poly_mul.exit.i
@@ -1353,7 +1357,7 @@ bb.af:                                            ; preds = %bb.af, %bb.ae
 
 poly_mul_vec.exit.i20.i:                          ; preds = %bb.af
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(1408) %i.qv, ptr noundef nonnull readonly align 16 dereferenceable(1408) %17, i64 1402, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.zv, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.zv, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #10
@@ -1375,7 +1379,7 @@ poly_invert.exit:                                 ; preds = %poly_mul.exit21.i
 bb.ag:                                            ; preds = %poly_invert.exit
   call void @poly_Rq_mul(ptr noundef %i.d, ptr noundef nonnull %i.qv, ptr noundef nonnull %i.fn, ptr noundef nonnull %i.m) #10
   %i.abh = getelementptr inbounds nuw i8, ptr %i.d, i64 1402
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.abh, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.abh, align 1
   br label %poly_mul.exit72
 
 bb.ah:                                            ; preds = %poly_invert.exit
@@ -1410,7 +1414,7 @@ bb.ai:                                            ; preds = %bb.ai, %bb.ah
 poly_mul_vec.exit.i71:                            ; preds = %bb.ai
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1408) %i.d, ptr noundef nonnull readonly align 16 dereferenceable(1408) %14, i64 1402, i1 false)
   %i.abv = getelementptr inbounds nuw i8, ptr %i.d, i64 1402
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.abv, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.abv, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #10
@@ -1425,7 +1429,7 @@ poly_mul.exit72:                                  ; preds = %bb.ag, %poly_mul_ve
 bb.aj:                                            ; preds = %poly_mul.exit72
   call void @poly_Rq_mul(ptr noundef nonnull %i.d, ptr noundef nonnull %i.d, ptr noundef nonnull %i.fn, ptr noundef nonnull %i.m) #10
   %i.aby = getelementptr inbounds nuw i8, ptr %i.d, i64 1402
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.aby, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.aby, align 1
   br label %vector.body288.preheader
 
 bb.ak:                                            ; preds = %poly_mul.exit72
@@ -1460,7 +1464,7 @@ bb.al:                                            ; preds = %bb.al, %bb.ak
 poly_mul_vec.exit.i76:                            ; preds = %bb.al
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1408) %i.d, ptr noundef nonnull readonly align 16 dereferenceable(1408) %11, i64 1402, i1 false)
   %i.acm = getelementptr inbounds nuw i8, ptr %i.d, i64 1402
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.acm, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.acm, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #10
@@ -1521,7 +1525,7 @@ vec.epilog.vector.body299:                        ; preds = %vector.body288
 bb.am:                                            ; preds = %vec.epilog.vector.body299
   call void @poly_Rq_mul(ptr noundef nonnull %i.adg, ptr noundef nonnull %i.qv, ptr noundef nonnull %i.r, ptr noundef nonnull %i.m) #10
   %i.adj = getelementptr inbounds nuw i8, ptr %i.h, i64 1754
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.adj, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.adj, align 1
   br label %poly_mul.exit85
 
 bb.an:                                            ; preds = %vec.epilog.vector.body299
@@ -1556,7 +1560,7 @@ bb.ao:                                            ; preds = %bb.ao, %bb.an
 poly_mul_vec.exit.i84:                            ; preds = %bb.ao
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1408) %i.adg, ptr noundef nonnull readonly align 16 dereferenceable(1408) %8, i64 1402, i1 false)
   %i.adx = getelementptr inbounds nuw i8, ptr %i.h, i64 1754
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.adx, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.adx, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #10
@@ -1571,7 +1575,7 @@ poly_mul.exit85:                                  ; preds = %bb.am, %poly_mul_ve
 bb.ap:                                            ; preds = %poly_mul.exit85
   call void @poly_Rq_mul(ptr noundef nonnull %i.adg, ptr noundef nonnull %i.adg, ptr noundef nonnull %i.r, ptr noundef nonnull %i.m) #10
   %i.aea = getelementptr inbounds nuw i8, ptr %i.h, i64 1754
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.aea, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.aea, align 1
   br label %vector.body308.preheader
 
 bb.aq:                                            ; preds = %poly_mul.exit85
@@ -1606,7 +1610,7 @@ bb.ar:                                            ; preds = %bb.ar, %bb.aq
 poly_mul_vec.exit.i89:                            ; preds = %bb.ar
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1408) %i.adg, ptr noundef nonnull readonly align 16 dereferenceable(1408) %5, i64 1402, i1 false)
   %i.aeo = getelementptr inbounds nuw i8, ptr %i.h, i64 1754
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.aeo, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.aeo, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #10
@@ -1690,7 +1694,7 @@ bb.a:
   %i.f = ptrtoint ptr %i.e to i64
   %i.g = sub i64 0, %i.f
   %i.h = and i64 %i.g, 31                         ; 3 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.h ; 23 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.h ; 25 uses
   %.not55 = icmp eq ptr %i.e, null
   br i1 %.not55, label %bb.b, label %vector.memcheck
 
@@ -1770,7 +1774,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 poly_short_sample.exit:                           ; preds = %scalar.ph
   %i.ba = getelementptr inbounds nuw i8, ptr %i.i, i64 35928
-  store i64 0, ptr %i.ba, align 8
+  store i16 0, ptr %i.ba, align 8, !tbaa !24
+  %7 = getelementptr inbounds nuw i8, ptr %i.i, i64 35930
+  store i48 0, ptr %7, align 2
   %i.bb = getelementptr inbounds nuw i8, ptr %i.i, i64 35936 ; 6 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %3, i64 700 ; 3 uses
   %i.bd = getelementptr i8, ptr %i.e, i64 %i.h
@@ -1837,7 +1843,9 @@ scalar.ph64:                                      ; preds = %scalar.ph64.prehead
 
 poly_short_sample.exit40:                         ; preds = %scalar.ph64
   %i.cr = getelementptr inbounds nuw i8, ptr %i.i, i64 37336
-  store i64 0, ptr %i.cr, align 8
+  store i16 0, ptr %i.cr, align 8, !tbaa !24
+  %8 = getelementptr inbounds nuw i8, ptr %i.i, i64 37338
+  store i48 0, ptr %8, align 2
   %i.cs = getelementptr inbounds nuw i8, ptr %i.i, i64 37344 ; 3 uses
   tail call fastcc void @poly_lift(ptr noundef %i.cs, ptr noundef %i.l)
   %i.ct = getelementptr inbounds nuw i8, ptr %i.i, i64 38752 ; 5 uses
@@ -1849,7 +1857,7 @@ poly_short_sample.exit40:                         ; preds = %scalar.ph64
 bb.d:                                             ; preds = %poly_short_sample.exit40
   tail call void @poly_Rq_mul(ptr noundef nonnull %i.ct, ptr noundef nonnull %i.bb, ptr noundef %i.d, ptr noundef nonnull %i.i) #10
   %i.cw = getelementptr inbounds nuw i8, ptr %i.i, i64 40154
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.cw, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.cw, align 2
   br label %vector.body78.preheader
 
 bb.e:                                             ; preds = %poly_short_sample.exit40
@@ -1885,7 +1893,7 @@ bb.f:                                             ; preds = %bb.f, %bb.e
 poly_mul_vec.exit.i:                              ; preds = %bb.f
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1408) %i.ct, ptr noundef nonnull readonly align 16 dereferenceable(1408) %6, i64 1402, i1 false)
   %i.dl = getelementptr inbounds nuw i8, ptr %i.i, i64 40154
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.dl, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.dl, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
@@ -2288,7 +2296,7 @@ vec.epilog.vector.body109:                        ; preds = %vector.body96
   %i.mf = sub i16 %i.pi, %i.me
   store i16 %i.mf, ptr %0, align 16, !tbaa !24
   %i.mg = getelementptr inbounds nuw i8, ptr %0, i64 1402
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.mg, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.mg, align 2
   ret void
 
 scalar.ph:                                        ; preds = %vector.body89
@@ -2691,7 +2699,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
 
 poly_from_poly3.exit:                             ; preds = %bb.h
   %i.fu = getelementptr inbounds nuw i8, ptr %i.j, i64 37514
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.fu, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.fu, align 1
   %i.fv = getelementptr inbounds nuw i8, ptr %i.j, i64 37520 ; 3 uses
   %i.fw = load i32, ptr getelementptr inbounds nuw (i8, ptr @OPENSSL_ia32cap_P, i64 8), align 8, !tbaa !25
   %i.fx = and i32 %i.fw, 32
@@ -2701,7 +2709,7 @@ poly_from_poly3.exit:                             ; preds = %bb.h
 bb.i:                                             ; preds = %poly_from_poly3.exit
   call void @poly_Rq_mul(ptr noundef nonnull %i.fv, ptr noundef nonnull %i.ey, ptr noundef nonnull %i.fa, ptr noundef nonnull %i.j) #10
   %i.fy = getelementptr inbounds nuw i8, ptr %i.j, i64 38922
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.fy, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.fy, align 1
   br label %poly_mul.exit
 
 bb.j:                                             ; preds = %poly_from_poly3.exit
@@ -2737,7 +2745,7 @@ bb.k:                                             ; preds = %bb.k, %bb.j
 poly_mul_vec.exit.i:                              ; preds = %bb.k
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1408) %i.fv, ptr noundef nonnull readonly align 16 dereferenceable(1408) %9, i64 1402, i1 false)
   %i.gn = getelementptr inbounds nuw i8, ptr %i.j, i64 38922
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.gn, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.gn, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #10
@@ -2855,7 +2863,7 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 
 iter.check:                                       ; preds = %bb.q
   %i.iq = getelementptr inbounds nuw i8, ptr %i.j, i64 40682
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.iq, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.iq, align 2
   %i.ir = getelementptr inbounds nuw i8, ptr %i.j, i64 40688 ; 3 uses
   call fastcc void @poly_lift(ptr noundef %i.ir, ptr noundef %i.hw)
   %i.is = getelementptr inbounds nuw i8, ptr %i.j, i64 42096 ; 12 uses
@@ -2929,7 +2937,7 @@ vec.epilog.vector.body:                           ; preds = %vector.body
   %i.kb = getelementptr inbounds nuw i8, ptr %i.j, i64 43496
   store i16 %i.ka, ptr %i.kb, align 8, !tbaa !24
   %i.kc = getelementptr inbounds nuw i8, ptr %i.j, i64 43498 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.kc, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.kc, align 2
   %i.kd = getelementptr inbounds nuw i8, ptr %i.e, i64 352 ; 2 uses
   %i.ke = load i32, ptr getelementptr inbounds nuw (i8, ptr @OPENSSL_ia32cap_P, i64 8), align 8, !tbaa !25
   %i.kf = and i32 %i.ke, 32
@@ -2938,7 +2946,7 @@ vec.epilog.vector.body:                           ; preds = %vector.body
 
 bb.r:                                             ; preds = %vec.epilog.vector.body
   call void @poly_Rq_mul(ptr noundef nonnull %i.is, ptr noundef nonnull %i.is, ptr noundef nonnull %i.kd, ptr noundef nonnull %i.j) #10
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.kc, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.kc, align 2
   br label %iter.check175
 
 bb.s:                                             ; preds = %vec.epilog.vector.body
@@ -2973,7 +2981,7 @@ bb.t:                                             ; preds = %bb.t, %bb.s
 
 poly_mul_vec.exit.i121:                           ; preds = %bb.t
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1408) %i.is, ptr noundef nonnull readonly align 16 dereferenceable(1408) %6, i64 1402, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.kc, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.kc, align 2
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #10
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #10
@@ -3376,7 +3384,7 @@ begin_hunk_4_@poly_unmarshal:vector.memcheck
   %i.xl = getelementptr inbounds nuw i8, ptr %0, i64 1400
   store i16 %i.xk, ptr %i.xl, align 8, !tbaa !24
   %i.xm = getelementptr inbounds nuw i8, ptr %0, i64 1402
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.xm, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.xm, align 2
   br label %bb.a
 
 bb.a:                                             ; preds = %vec.epilog.vector.body, %vec.epilog.vector.body120
@@ -3612,7 +3620,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 1402
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.f, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.f, align 1
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b

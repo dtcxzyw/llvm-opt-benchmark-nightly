@@ -202,7 +202,7 @@ Py_DECREF.exit:                                   ; preds = %bb.c, %bb.d, %bb.e
 ; Function Attrs: nounwind uwtable
 define internal noundef nonnull ptr @test_critical_sections_threads(ptr nofree readnone captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !58 {
 bb.a:
-  %2 = alloca %struct.test_data, align 8          ; 12 uses
+  %2 = alloca %struct.test_data, align 8          ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #5
   %i.a = tail call ptr @PyDict_New() #5           ; 2 uses
   store ptr %i.a, ptr %2, align 8, !tbaa !60
@@ -215,8 +215,10 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24
   store i64 4, ptr %i.f, align 8, !tbaa !63
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 2 uses
+  store i8 0, ptr %i.g, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 33
+  store i56 0, ptr %3, align 1
   %.not = icmp eq ptr %i.a, null
-  store i64 0, ptr %i.g, align 8
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a

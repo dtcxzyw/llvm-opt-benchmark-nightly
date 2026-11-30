@@ -205,8 +205,8 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a, %.loopexit
   %.sroa.029.036 = phi ptr [ %i.bl, %.loopexit ], [ %i.b, %bb.a ] ; 2 uses
-  %i.e = load ptr, ptr %.sroa.029.036, align 8, !tbaa !108 ; 13 uses
-  %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  %i.e = load ptr, ptr %.sroa.029.036, align 8, !tbaa !108 ; 11 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 3 uses
   %i.g = load ptr, ptr %i.e, align 8, !tbaa !77
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 128
   %i.i = load ptr, ptr %i.h, align 8
@@ -272,8 +272,10 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not33, label %_ZN4geos9geomgraph5Label6toLineEj.exit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 9
-  store i16 -1, ptr %.sroa.4.0..sroa_idx.i, align 1, !tbaa !147
+  %1 = load i8, ptr %i.f, align 8, !tbaa !75
+  %.sroa.0.0.insert.ext.i = zext i8 %1 to i24
+  %.sroa.0.0.insert.insert.i = or disjoint i24 %.sroa.0.0.insert.ext.i, -256
+  store i24 %.sroa.0.0.insert.insert.i, ptr %i.f, align 8, !tbaa !147
   store i8 1, ptr %i.v, align 1, !tbaa !73
   br label %_ZN4geos9geomgraph5Label6toLineEj.exit
 
@@ -290,7 +292,7 @@ bb.h:                                             ; preds = %bb.e
 
 _ZN4geos9geomgraph5Label6toLineEj.exit:           ; preds = %bb.c, %bb.b, %bb.g, %bb.f, %_ZNK4geos9geomgraph5Label6isNullEj.exit, %bb.d, %bb.h
   %i.ap = phi i8 [ %i.w, %bb.h ], [ 0, %bb.b ], [ 1, %bb.g ], [ 1, %bb.f ], [ 1, %_ZNK4geos9geomgraph5Label6isNullEj.exit ], [ %i.w, %bb.d ], [ %i.w, %bb.c ]
-  %i.aq = getelementptr inbounds nuw i8, ptr %i.e, i64 12
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.e, i64 12 ; 3 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.e, i64 15 ; 2 uses
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !73  ; 4 uses
   %i.at = zext i8 %i.as to i64
@@ -338,8 +340,10 @@ bb.l:                                             ; preds = %bb.j
   br i1 %.not33.1, label %.loopexit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %.sroa.4.0..sroa_idx.i.1 = getelementptr inbounds nuw i8, ptr %i.e, i64 13
-  store i16 -1, ptr %.sroa.4.0..sroa_idx.i.1, align 1, !tbaa !147
+  %2 = load i8, ptr %i.aq, align 4, !tbaa !75
+  %.sroa.0.0.insert.ext.i.1 = zext i8 %2 to i24
+  %.sroa.0.0.insert.insert.i.1 = or disjoint i24 %.sroa.0.0.insert.ext.i.1, -256
+  store i24 %.sroa.0.0.insert.insert.i.1, ptr %i.aq, align 4, !tbaa !147
   store i8 1, ptr %i.ar, align 1, !tbaa !73
   br label %.loopexit
 

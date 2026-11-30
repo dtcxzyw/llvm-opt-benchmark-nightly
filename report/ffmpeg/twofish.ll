@@ -25,7 +25,7 @@ declare noalias ptr @av_mallocz(i64 noundef) local_unnamed_addr #1
 ; Function Attrs: cold nofree norecurse nosync nounwind optsize memory(argmem: readwrite) uwtable
 define range(i32 -22, 2) i32 @av_twofish_init(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, i32 noundef %2) local_unnamed_addr #2 {
 bb.a:
-  %i.a = alloca [4 x i8], align 1                 ; 8 uses
+  %i.a = alloca [4 x i8], align 4                 ; 8 uses
   %i.b = alloca [32 x i8], align 16               ; 6 uses
   %i.c = alloca [8 x i32], align 16               ; 4 uses
   %i.d = alloca [4 x i32], align 16               ; 4 uses
@@ -428,10 +428,12 @@ tf_RS.exit:                                       ; preds = %gfmul.exit368.i, %g
 
 bb.i:                                             ; preds = %bb.i, %._crit_edge
   %indvars.iv.i = phi i64 [ 0, %._crit_edge ], [ %indvars.iv.next.i, %bb.i ] ; 6 uses
-  %3 = trunc i64 %indvars.iv.i to i8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.a, i8 %3, i64 4, i1 false)
+  %3 = trunc i64 %indvars.iv.i to i32
+  %4 = and i32 %3, 255
+  %5 = mul nuw i32 %4, 16843009
+  store i32 %5, ptr %i.a, align 4
   call fastcc void @tf_h0(ptr noundef %i.a, ptr noundef nonnull %i.ld, i32 noundef %i.kx)
-  %i.li = load i8, ptr %i.a, align 1, !tbaa !9    ; 2 uses
+  %i.li = load i8, ptr %i.a, align 4, !tbaa !9    ; 2 uses
   %i.lj = zext i8 %i.li to i32
   %i.lk = zext i8 %i.li to i64                    ; 2 uses
   %i.ll = getelementptr inbounds nuw i8, ptr @MD1, i64 %i.lk
@@ -465,7 +467,7 @@ bb.i:                                             ; preds = %bb.i, %._crit_edge
   %i.mm = or disjoint i32 %i.ml, %i.mc
   %i.mn = getelementptr inbounds nuw [4 x i8], ptr %i.lf, i64 %indvars.iv.i
   store i32 %i.mm, ptr %i.mn, align 4, !tbaa !10
-  %i.mo = load i8, ptr %i.lb, align 1, !tbaa !9   ; 2 uses
+  %i.mo = load i8, ptr %i.lb, align 2, !tbaa !9   ; 2 uses
   %i.mp = zext i8 %i.mo to i64                    ; 2 uses
   %i.mq = getelementptr inbounds nuw i8, ptr @MD1, i64 %i.mp
   %i.mr = load i8, ptr %i.mq, align 1, !tbaa !9

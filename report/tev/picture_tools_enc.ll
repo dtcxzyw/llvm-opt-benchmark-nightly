@@ -205,40 +205,46 @@ bb.go:                                            ; preds = %bb.gn
 
 Flatten.exit:                                     ; preds = %.Flatten.exit_crit_edge, %bb.go
   %.pre-phi = phi i64 [ %.pre, %.Flatten.exit_crit_edge ], [ %i.tr, %bb.go ] ; 2 uses
-  %.sroa.0.2 = phi i8 [ %.sroa.0.1270, %.Flatten.exit_crit_edge ], [ %i.tq, %bb.go ] ; 9 uses
-  %.sroa.5.2 = phi i8 [ %.sroa.5.1271, %.Flatten.exit_crit_edge ], [ %i.tt, %bb.go ] ; 5 uses
-  %.sroa.7.2 = phi i8 [ %.sroa.7.1272, %.Flatten.exit_crit_edge ], [ %i.tv, %bb.go ] ; 5 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.hn, i8 %.sroa.0.2, i64 8, i1 false)
+  %.sroa.0.2 = phi i8 [ %.sroa.0.1270, %.Flatten.exit_crit_edge ], [ %i.tq, %bb.go ] ; 2 uses
+  %.sroa.5.2 = phi i8 [ %.sroa.5.1271, %.Flatten.exit_crit_edge ], [ %i.tt, %bb.go ] ; 2 uses
+  %.sroa.7.2 = phi i8 [ %.sroa.7.1272, %.Flatten.exit_crit_edge ], [ %i.tv, %bb.go ] ; 2 uses
+  %1 = zext i8 %.sroa.0.2 to i64
+  %2 = mul nuw i64 %1, 72340172838076673          ; 8 uses
+  store i64 %2, ptr %i.hn, align 1
   %i.tw = getelementptr inbounds i8, ptr %i.hn, i64 %i.fr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.tw, i8 %.sroa.0.2, i64 8, i1 false)
+  store i64 %2, ptr %i.tw, align 1
   %i.tx = getelementptr inbounds i8, ptr %i.tw, i64 %i.fr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.tx, i8 %.sroa.0.2, i64 8, i1 false)
+  store i64 %2, ptr %i.tx, align 1
   %i.ty = getelementptr inbounds i8, ptr %i.tx, i64 %i.fr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.ty, i8 %.sroa.0.2, i64 8, i1 false)
+  store i64 %2, ptr %i.ty, align 1
   %i.tz = getelementptr inbounds i8, ptr %i.ty, i64 %i.fr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.tz, i8 %.sroa.0.2, i64 8, i1 false)
+  store i64 %2, ptr %i.tz, align 1
   %i.ua = getelementptr inbounds i8, ptr %i.tz, i64 %i.fr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.ua, i8 %.sroa.0.2, i64 8, i1 false)
+  store i64 %2, ptr %i.ua, align 1
   %i.ub = getelementptr inbounds i8, ptr %i.ua, i64 %i.fr ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.ub, i8 %.sroa.0.2, i64 8, i1 false)
+  store i64 %2, ptr %i.ub, align 1
   %i.uc = getelementptr inbounds i8, ptr %i.ub, i64 %i.fr
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.uc, i8 %.sroa.0.2, i64 8, i1 false)
+  store i64 %2, ptr %i.uc, align 1
   %i.ud = getelementptr inbounds nuw i8, ptr %.0114281, i64 %.pre-phi ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ud, i8 %.sroa.5.2, i64 4, i1 false)
+  %3 = zext i8 %.sroa.5.2 to i32
+  %4 = mul nuw i32 %3, 16843009                   ; 4 uses
+  store i32 %4, ptr %i.ud, align 1
   %i.ue = getelementptr inbounds i8, ptr %i.ud, i64 %i.fs ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ue, i8 %.sroa.5.2, i64 4, i1 false)
+  store i32 %4, ptr %i.ue, align 1
   %i.uf = getelementptr inbounds i8, ptr %i.ue, i64 %i.fs ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.uf, i8 %.sroa.5.2, i64 4, i1 false)
+  store i32 %4, ptr %i.uf, align 1
   %i.ug = getelementptr inbounds i8, ptr %i.uf, i64 %i.fs
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ug, i8 %.sroa.5.2, i64 4, i1 false)
+  store i32 %4, ptr %i.ug, align 1
   %i.uh = getelementptr inbounds nuw i8, ptr %.0113282, i64 %.pre-phi ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.uh, i8 %.sroa.7.2, i64 4, i1 false)
+  %5 = zext i8 %.sroa.7.2 to i32
+  %6 = mul nuw i32 %5, 16843009                   ; 4 uses
+  store i32 %6, ptr %i.uh, align 1
   %i.ui = getelementptr inbounds i8, ptr %i.uh, i64 %i.fs ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.ui, i8 %.sroa.7.2, i64 4, i1 false)
+  store i32 %6, ptr %i.ui, align 1
   %i.uj = getelementptr inbounds i8, ptr %i.ui, i64 %i.fs ; 2 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.uj, i8 %.sroa.7.2, i64 4, i1 false)
+  store i32 %6, ptr %i.uj, align 1
   %i.uk = getelementptr inbounds i8, ptr %i.uj, i64 %i.fs
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.uk, i8 %.sroa.7.2, i64 4, i1 false)
+  store i32 %6, ptr %i.uk, align 1
   br label %Flatten.exit160
 
 Flatten.exit160:                                  ; preds = %bb.gl, %bb.gm, %Flatten.exit, %SmoothenBlock.exit

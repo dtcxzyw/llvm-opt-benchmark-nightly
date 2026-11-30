@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.af = and i1 %i.ad, %i.ae
   br i1 %i.af, label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, label %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit
 
-_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit: ; preds = %bb.b, %bb.c
+_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit: ; preds = %bb.c, %bb.b
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i8 0, i64 24, i1 false)
   br label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread
@@ -215,6 +215,8 @@ _ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit: ; preds = %bb.c
   %i.ai = fptosi double %.sroa.speculated.i to i64 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 24
   store i8 1, ptr %i.aj, align 8
+  %.sroa.441.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 25
+  store i56 0, ptr %.sroa.441.0..sroa_idx, align 1
   %.sroa.542.0..sroa_idx50 = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i64 %i.ah, ptr %.sroa.542.0..sroa_idx50, align 8
   %.sroa.643.0..sroa_idx51 = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -231,7 +233,7 @@ bb.d:                                             ; preds = %_ZN2v88internal6mag
   store i64 %i.ap, ptr %i.an, align 8
   br label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread
 
-_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread: ; preds = %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit, %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, %bb.d, %bb.a
+_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread: ; preds = %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, %bb.d, %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #33
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #33
   ret void
@@ -634,7 +636,7 @@ bb.c:                                             ; preds = %bb.b
   %i.af = and i1 %i.ad, %i.ae
   br i1 %i.af, label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, label %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit
 
-_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit: ; preds = %bb.b, %bb.c
+_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit: ; preds = %bb.c, %bb.b
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i8 0, i64 24, i1 false)
   br label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread
@@ -644,6 +646,8 @@ _ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit: ; preds = %bb.c
   %i.ai = fptosi double %.sroa.speculated.i to i64 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 24
   store i8 1, ptr %i.aj, align 8
+  %.sroa.441.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 25
+  store i56 0, ptr %.sroa.441.0..sroa_idx, align 1
   %.sroa.542.0..sroa_idx50 = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i64 %i.ah, ptr %.sroa.542.0..sroa_idx50, align 8
   %.sroa.643.0..sroa_idx51 = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -660,7 +664,7 @@ bb.d:                                             ; preds = %_ZN2v88internal6mag
   store i64 %i.ap, ptr %i.an, align 8
   br label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread
 
-_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread: ; preds = %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit, %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, %bb.d, %bb.a
+_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread: ; preds = %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, %bb.d, %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #33
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #33
   ret void
@@ -1063,7 +1067,7 @@ bb.c:                                             ; preds = %bb.b
   %i.af = and i1 %i.ad, %i.ae
   br i1 %i.af, label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, label %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit
 
-_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit: ; preds = %bb.b, %bb.c
+_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit: ; preds = %bb.c, %bb.b
   %i.ag = getelementptr inbounds nuw i8, ptr %1, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i8 0, i64 24, i1 false)
   br label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread
@@ -1073,6 +1077,8 @@ _ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit: ; preds = %bb.c
   %i.ai = fptosi double %.sroa.speculated.i to i64 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 24
   store i8 1, ptr %i.aj, align 8
+  %.sroa.441.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 25
+  store i56 0, ptr %.sroa.441.0..sroa_idx, align 1
   %.sroa.542.0..sroa_idx50 = getelementptr inbounds nuw i8, ptr %1, i64 32
   store i64 %i.ah, ptr %.sroa.542.0..sroa_idx50, align 8
   %.sroa.643.0..sroa_idx51 = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -1089,7 +1095,7 @@ bb.d:                                             ; preds = %_ZN2v88internal6mag
   store i64 %i.ap, ptr %i.an, align 8
   br label %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread
 
-_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread: ; preds = %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit, %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, %bb.d, %bb.a
+_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit.thread: ; preds = %_ZN2v88internal6maglev9RangeType18IsSafeIntegerRangeEv.exit, %bb.d, %_ZN2v88internal6maglev9RangeType4JoinENS_4base11FunctionRefIFdddEEES2_S2_.exit, %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #33
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #33
   ret void

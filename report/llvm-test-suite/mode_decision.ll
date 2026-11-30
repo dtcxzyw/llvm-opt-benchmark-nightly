@@ -205,8 +205,14 @@ list_prediction_cost.exit.loopexit:               ; preds = %bb.al
 list_prediction_cost.exit:                        ; preds = %list_prediction_cost.exit.loopexit, %bb.z
   call void @list_prediction_cost(i32 noundef 2, i32 noundef %6, i32 noundef %i.cn, ptr noundef nonnull byval(%struct.RD_PARAMS) align 8 %0, ptr noundef nonnull %i.c, ptr noundef nonnull %i.i)
   call void @determine_prediction_list(i32 noundef %i.cn, ptr noundef nonnull %i.c, ptr noundef nonnull %i.i, ptr noundef nonnull %i.h, ptr noundef nonnull %8, ptr noundef nonnull %i.g)
-  %i.kf = load i8, ptr %i.i, align 2, !tbaa !210  ; 4 uses
-  %i.kg = load i8, ptr %i.ag, align 1, !tbaa !210 ; 2 uses
+  %i.kf = load i8, ptr %i.i, align 2, !tbaa !210  ; 3 uses
+  %11 = zext i8 %i.kf to i16                      ; 2 uses
+  %12 = shl nuw i16 %11, 8
+  %13 = or disjoint i16 %12, %11                  ; 2 uses
+  %i.kg = load i8, ptr %i.ag, align 1, !tbaa !210
+  %14 = zext i8 %i.kg to i16                      ; 2 uses
+  %15 = shl nuw i16 %14, 8
+  %16 = or disjoint i16 %15, %14                  ; 2 uses
   %i.kh = load ptr, ptr @enc_picture, align 8, !tbaa !178
   %i.ki = getelementptr inbounds nuw i8, ptr %i.kh, i64 6488
   %i.kj = load ptr, ptr %i.ki, align 8, !tbaa !298
@@ -214,7 +220,7 @@ list_prediction_cost.exit:                        ; preds = %list_prediction_cos
   %i.kl = getelementptr inbounds [8 x i8], ptr %i.kk, i64 %i.fq
   %i.km = load ptr, ptr %i.kl, align 8, !tbaa !296
   %i.kn = getelementptr inbounds i8, ptr %i.km, i64 %i.fp
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.kn, i8 %i.kf, i64 2, i1 false)
+  store i16 %13, ptr %i.kn, align 1
   %i.ko = load ptr, ptr @enc_picture, align 8, !tbaa !178
   %i.kp = getelementptr inbounds nuw i8, ptr %i.ko, i64 6488
   %i.kq = load ptr, ptr %i.kp, align 8, !tbaa !298
@@ -223,7 +229,7 @@ list_prediction_cost.exit:                        ; preds = %list_prediction_cos
   %i.kt = getelementptr inbounds [8 x i8], ptr %i.ks, i64 %i.fq
   %i.ku = load ptr, ptr %i.kt, align 8, !tbaa !296
   %i.kv = getelementptr inbounds i8, ptr %i.ku, i64 %i.fp
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.kv, i8 %i.kg, i64 2, i1 false)
+  store i16 %16, ptr %i.kv, align 1
   br i1 %i.hb, label %bb.am, label %.loopexit382
 
 bb.am:                                            ; preds = %list_prediction_cost.exit
@@ -234,7 +240,7 @@ bb.am:                                            ; preds = %list_prediction_cos
   %i.la = getelementptr inbounds [8 x i8], ptr %i.kz, i64 %indvars.iv.next427
   %i.lb = load ptr, ptr %i.la, align 8, !tbaa !296
   %i.lc = getelementptr inbounds i8, ptr %i.lb, i64 %i.fp
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.lc, i8 %i.kf, i64 2, i1 false)
+  store i16 %13, ptr %i.lc, align 1
   %i.ld = load ptr, ptr @enc_picture, align 8, !tbaa !178
   %i.le = getelementptr inbounds nuw i8, ptr %i.ld, i64 6488
   %i.lf = load ptr, ptr %i.le, align 8, !tbaa !298
@@ -243,7 +249,7 @@ bb.am:                                            ; preds = %list_prediction_cos
   %i.li = getelementptr inbounds [8 x i8], ptr %i.lh, i64 %indvars.iv.next427
   %i.lj = load ptr, ptr %i.li, align 8, !tbaa !296
   %i.lk = getelementptr inbounds i8, ptr %i.lj, i64 %i.fp
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %i.lk, i8 %i.kg, i64 2, i1 false)
+  store i16 %16, ptr %i.lk, align 1
   br label %.loopexit382
 
 bb.an:                                            ; preds = %bb.y

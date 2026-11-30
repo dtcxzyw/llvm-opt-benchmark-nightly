@@ -202,11 +202,13 @@ declare void @PyErr_SetNone(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define internal fastcc noundef ptr @_queue_SimpleQueue_put_impl(ptr noundef %0, ptr noundef %1) unnamed_addr #0 !guid !117 {
 bb.a:
-  %2 = alloca %struct.HandoffData, align 8        ; 7 uses
+  %2 = alloca %struct.HandoffData, align 8        ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #6
-  %i.a = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i64 0, ptr %2, align 8
-  store ptr %0, ptr %i.a, align 8, !tbaa !89
+  store i8 0, ptr %2, align 8, !tbaa !89
+  %i.a = getelementptr inbounds nuw i8, ptr %2, i64 1
+  store i56 0, ptr %i.a, align 1
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store ptr %0, ptr %3, align 8, !tbaa !90
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.c = load i32, ptr %1, align 8, !tbaa !65     ; 2 uses
   %i.d = icmp ugt i32 %i.c, -1073741825
@@ -218,7 +220,7 @@ bb.b:                                             ; preds = %bb.a
   br label %_Py_NewRef.exit
 
 _Py_NewRef.exit:                                  ; preds = %bb.a, %bb.b
-  store ptr %1, ptr %i.b, align 8, !tbaa !90
+  store ptr %1, ptr %i.b, align 8, !tbaa !91
   %i.f = getelementptr i8, ptr %0, i64 16         ; 2 uses
   %i.g = load i8, ptr %i.f, align 8, !tbaa !86, !range !118, !noundef !119
   %i.h = trunc nuw i8 %i.g to i1
@@ -226,7 +228,7 @@ _Py_NewRef.exit:                                  ; preds = %bb.a, %bb.b
 
 bb.c:                                             ; preds = %_Py_NewRef.exit
   call void @_PyParkingLot_Unpark(ptr noundef nonnull %i.f, ptr noundef nonnull @maybe_handoff_item, ptr noundef nonnull %2) #6
-  %.pre = load i8, ptr %2, align 8, !tbaa !91, !range !118
+  %.pre = load i8, ptr %2, align 8, !tbaa !89, !range !118
   %i.i = trunc nuw i8 %.pre to i1
   br i1 %i.i, label %RingBuf_Put.exit.thread, label %.thread
 
@@ -344,16 +346,16 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = getelementptr i8, ptr %0, i64 16
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !90
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !91
   store ptr %i.c, ptr %1, align 8, !tbaa !66
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
   %storemerge = phi i8 [ 1, %bb.b ], [ 0, %bb.a ]
-  store i8 %storemerge, ptr %0, align 8, !tbaa !91
+  store i8 %storemerge, ptr %0, align 8, !tbaa !89
   %i.d = icmp ne i32 %2, 0
   %i.e = getelementptr i8, ptr %0, i64 8
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !89
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !90
   %i.g = getelementptr i8, ptr %i.f, i64 16
   %i.h = zext i1 %i.d to i8
   store i8 %i.h, ptr %i.g, align 8, !tbaa !86
@@ -477,9 +479,9 @@ attributes #6 = { nounwind }
 !86 = !{!76, !57, i64 16}
 !87 = !{!70, !58, i64 0}
 !88 = !{!"", !57, i64 0, !53, i64 8, !56, i64 16}
-!89 = !{!88, !53, i64 8}
-!90 = !{!88, !56, i64 16}
-!91 = !{!88, !57, i64 0}
+!89 = !{!88, !57, i64 0}
+!90 = !{!88, !53, i64 8}
+!91 = !{!88, !56, i64 16}
 !92 = !{i64 8695046165641211252}
 !93 = !{i64 7316023328845867699}
 !94 = !{i64 7479489687414203148}

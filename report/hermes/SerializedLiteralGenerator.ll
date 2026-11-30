@@ -159,7 +159,7 @@ bb.o:                                             ; preds = %bb.n
   br label %_ZNSt6vectorIhSaIhEE6resizeEm.exit
 
 _ZNSt6vectorIhSaIhEE6resizeEm.exit:               ; preds = %bb.o, %bb.n, %_ZNK6hermes13LiteralNumber22isIntTypeRepresentibleIiEEN4llvh8OptionalIT_EEv.exit
-  %.sroa.27.1 = phi ptr [ %.sroa.27.0229, %bb.n ], [ %.sroa.27.0229, %_ZNK6hermes13LiteralNumber22isIntTypeRepresentibleIiEEN4llvh8OptionalIT_EEv.exit ], [ %spec.select187, %bb.o ] ; 30 uses
+  %.sroa.27.1 = phi ptr [ %.sroa.27.0229, %bb.n ], [ %.sroa.27.0229, %_ZNK6hermes13LiteralNumber22isIntTypeRepresentibleIiEEN4llvh8OptionalIT_EEv.exit ], [ %spec.select187, %bb.o ] ; 33 uses
   %.160 = phi i64 [ 0, %bb.n ], [ %.059232, %_ZNK6hermes13LiteralNumber22isIntTypeRepresentibleIiEEN4llvh8OptionalIT_EEv.exit ], [ 0, %bb.o ]
   %.1 = phi i8 [ %.158, %bb.n ], [ %.0233, %_ZNK6hermes13LiteralNumber22isIntTypeRepresentibleIiEEN4llvh8OptionalIT_EEv.exit ], [ %.158, %bb.o ] ; 2 uses
   %i.at = add i64 %.160, 1                        ; 2 uses
@@ -214,7 +214,9 @@ bb.s:                                             ; preds = %_ZNK6hermes13Litera
   br i1 %.not23.i, label %bb.u, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  store i32 0, ptr %.sroa.27.1, align 1
+  store i8 0, ptr %.sroa.27.1, align 1, !tbaa !13
+  %5 = getelementptr inbounds nuw i8, ptr %.sroa.27.1, i64 1
+  store i24 0, ptr %5, align 1
   br label %_ZNSt6vectorIhSaIhEE17_M_default_appendEm.exit
 
 bb.u:                                             ; preds = %bb.s
@@ -230,9 +232,11 @@ _ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i:  ; preds = %bb.u
   %i.bq = add nuw i64 %.sroa.speculated.i.i, %i.bi
   %i.br = tail call i64 @llvm.umin.i64(i64 %i.bq, i64 9223372036854775807) ; 2 uses
   %i.bs = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.br) #11 ; 5 uses
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 %i.bi ; 2 uses
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 %i.bi ; 3 uses
+  store i8 0, ptr %i.bt, align 1, !tbaa !13
+  %6 = getelementptr inbounds nuw i8, ptr %i.bt, i64 1
+  store i24 0, ptr %6, align 1
   %.not28.i = icmp eq ptr %.sroa.27.1, %.sroa.0135.0230
-  store i32 0, ptr %i.bt, align 1
   br i1 %.not28.i, label %_ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i, label %bb.w
 
 bb.w:                                             ; preds = %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i
@@ -299,8 +303,10 @@ bb.z:                                             ; preds = %.critedge
   br i1 %.not23.i95, label %bb.ab, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z
+  store i8 0, ptr %.sroa.27.1, align 1, !tbaa !13
+  %7 = getelementptr inbounds nuw i8, ptr %.sroa.27.1, i64 1
   %i.cl = getelementptr i8, ptr %.sroa.27.1, i64 8
-  store i64 0, ptr %.sroa.27.1, align 1
+  store i56 0, ptr %7, align 1
   br label %_ZNSt6vectorIhSaIhEE6resizeEm.exit.i
 
 bb.ab:                                            ; preds = %bb.z
@@ -316,9 +322,11 @@ _ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i96: ; preds = %bb.ab
   %i.cn = add nuw i64 %.sroa.speculated.i.i97, %i.ce
   %i.co = tail call i64 @llvm.umin.i64(i64 %i.cn, i64 9223372036854775807) ; 2 uses
   %i.cp = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.co) #11 ; 5 uses
-  %i.cq = getelementptr inbounds nuw i8, ptr %i.cp, i64 %i.ce ; 2 uses
+  %i.cq = getelementptr inbounds nuw i8, ptr %i.cp, i64 %i.ce ; 3 uses
+  store i8 0, ptr %i.cq, align 1, !tbaa !13
+  %8 = getelementptr inbounds nuw i8, ptr %i.cq, i64 1
+  store i56 0, ptr %8, align 1
   %.not28.i98 = icmp eq ptr %.sroa.27.1, %.sroa.0135.0230
-  store i64 0, ptr %i.cq, align 1
   br i1 %.not28.i98, label %_ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i99, label %bb.ad
 
 bb.ad:                                            ; preds = %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i96
@@ -401,7 +409,9 @@ bb.al:                                            ; preds = %bb.ak
   br i1 %.not23.i103, label %bb.an, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
-  store i32 0, ptr %.sroa.27.1, align 1
+  store i8 0, ptr %.sroa.27.1, align 1, !tbaa !13
+  %9 = getelementptr inbounds nuw i8, ptr %.sroa.27.1, i64 1
+  store i24 0, ptr %9, align 1
   br label %_ZNSt6vectorIhSaIhEE17_M_default_appendEm.exit110
 
 bb.an:                                            ; preds = %bb.al
@@ -417,9 +427,11 @@ _ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i104: ; preds = %bb.an
   %i.dq = add nuw i64 %.sroa.speculated.i.i105, %i.di
   %i.dr = tail call i64 @llvm.umin.i64(i64 %i.dq, i64 9223372036854775807) ; 2 uses
   %i.ds = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.dr) #11 ; 5 uses
-  %i.dt = getelementptr inbounds nuw i8, ptr %i.ds, i64 %i.di ; 2 uses
+  %i.dt = getelementptr inbounds nuw i8, ptr %i.ds, i64 %i.di ; 3 uses
+  store i8 0, ptr %i.dt, align 1, !tbaa !13
+  %10 = getelementptr inbounds nuw i8, ptr %i.dt, i64 1
+  store i24 0, ptr %10, align 1
   %.not28.i106 = icmp eq ptr %.sroa.27.1, %.sroa.0135.0230
-  store i32 0, ptr %i.dt, align 1
   br i1 %.not28.i106, label %_ZNSt6vectorIhSaIhEE11_S_relocateEPhS2_S2_RS0_.exit.i107, label %bb.ap
 
 bb.ap:                                            ; preds = %_ZNKSt6vectorIhSaIhEE12_M_check_lenEmPKc.exit.i104

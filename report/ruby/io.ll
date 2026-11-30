@@ -206,8 +206,9 @@ bb.c:                                             ; preds = %.split.i
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i16 4, ptr %i.j, align 8, !tbaa !668
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 18
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.k, i8 0, i64 14, i1 false)
+  store i48 0, ptr %i.k, align 2
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  store i64 0, ptr %i.l, align 8, !tbaa !669
   %i.m = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %1) #28 ; 0 uses
   %i.n = load i64, ptr %i.l, align 8, !tbaa !669
   %i.o = and i64 %i.n, -5
@@ -321,8 +322,9 @@ bb.b:                                             ; preds = %.split
   %i.d = getelementptr inbounds nuw i8, ptr %7, i64 16
   store i16 %i.a, ptr %i.d, align 8, !tbaa !668
   %i.e = getelementptr inbounds nuw i8, ptr %7, i64 18
-  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.e, i8 0, i64 14, i1 false)
+  store i48 0, ptr %i.e, align 2
+  %i.f = getelementptr inbounds nuw i8, ptr %7, i64 24 ; 2 uses
+  store i64 0, ptr %i.f, align 8, !tbaa !669
   %i.g = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %7) #28 ; 0 uses
   %i.h = load i64, ptr %i.f, align 8, !tbaa !669
   %i.i = and i64 %i.h, -5
@@ -372,8 +374,9 @@ bb.f:                                             ; preds = %.split12
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 16
   store i16 %i.z, ptr %i.ac, align 8, !tbaa !668
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 18
-  %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.ad, i8 0, i64 14, i1 false)
+  store i48 0, ptr %i.ad, align 2
+  %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
+  store i64 0, ptr %i.ae, align 8, !tbaa !669
   %i.af = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %5) #28 ; 0 uses
   %i.ag = load i64, ptr %i.ae, align 8, !tbaa !669
   %i.ah = and i64 %i.ag, -5
@@ -481,8 +484,9 @@ bb.c:                                             ; preds = %.split.i
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i16 4, ptr %i.j, align 8, !tbaa !668
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 18
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.k, i8 0, i64 14, i1 false)
+  store i48 0, ptr %i.k, align 2
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  store i64 0, ptr %i.l, align 8, !tbaa !669
   %i.m = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %1) #28 ; 0 uses
   %i.n = load i64, ptr %i.l, align 8, !tbaa !669
   %i.o = and i64 %i.n, -5
@@ -706,8 +710,9 @@ bb.c:                                             ; preds = %.split.i
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i16 1, ptr %i.j, align 8, !tbaa !668
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 18
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.k, i8 0, i64 14, i1 false)
+  store i48 0, ptr %i.k, align 2
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  store i64 0, ptr %i.l, align 8, !tbaa !669
   %i.m = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %1) #28 ; 0 uses
   %i.n = load i64, ptr %i.l, align 8, !tbaa !669
   %i.o = and i64 %i.n, -5
@@ -1110,7 +1115,7 @@ bb.o:                                             ; preds = %bb.m
 ; Function Attrs: nounwind sspstrong uwtable
 define internal noalias noundef ptr @nogvl_copy_stream_func(ptr nofree noundef captures(none) %0) #0 !guid !1127 {
 bb.a:
-  %1 = alloca %struct.fiber_scheduler_wait_for_arguments, align 8 ; 7 uses
+  %1 = alloca %struct.fiber_scheduler_wait_for_arguments, align 8 ; 8 uses
   %2 = alloca %struct.pollfd, align 4             ; 5 uses
   %i.a = alloca [16384 x i8], align 16            ; 5 uses
   %i.b = alloca i64, align 8                      ; 7 uses
@@ -1513,10 +1518,11 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag, %bb.
   %i.hf = getelementptr i8, ptr %0, i64 40        ; 4 uses
   %i.hg = getelementptr i8, ptr %0, i64 80        ; 6 uses
   %i.hh = getelementptr i8, ptr %0, i64 56        ; 2 uses
-  %i.hi = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %i.hj = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.hk = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.hl = getelementptr inbounds nuw i8, ptr %1, i64 18
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 4
+  %i.hi = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.hj = getelementptr inbounds nuw i8, ptr %1, i64 16
+  %i.hk = getelementptr inbounds nuw i8, ptr %1, i64 18
+  %i.hl = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.hm = getelementptr i8, ptr %0, i64 64        ; 2 uses
   %i.hn = getelementptr i8, ptr %0, i64 52        ; 2 uses
   br label %bb.aj
@@ -1595,9 +1601,10 @@ bb.aq:                                            ; preds = %bb.ap
   %.lcssa.i.i = phi i64 [ %i.in, %bb.aq ], [ %i.je, %maygvl_copy_stream_continue_p.exit.i.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   store i64 %.lcssa.i.i, ptr %1, align 8, !tbaa !666
-  store ptr %.lcssa16.i.i, ptr %i.hj, align 8, !tbaa !667
-  store i16 4, ptr %i.hk, align 8, !tbaa !668
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.hl, i8 0, i64 14, i1 false)
+  store ptr %.lcssa16.i.i, ptr %i.hi, align 8, !tbaa !667
+  store i16 4, ptr %i.hj, align 8, !tbaa !668
+  store i48 0, ptr %i.hk, align 2
+  store i64 0, ptr %i.hl, align 8, !tbaa !669
   %i.io = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %1) #28 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #28
   br label %.backedge.i.i
@@ -1612,7 +1619,7 @@ bb.aq:                                            ; preds = %bb.ap
 nogvl_wait_for.exit.i.i:                          ; preds = %.lr.ph.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28
   store i32 %i.ir, ptr %2, align 4, !tbaa !671
-  store i16 4, ptr %i.hi, align 4, !tbaa !672
+  store i16 4, ptr %3, align 4, !tbaa !672
   %i.it = call i32 @poll(ptr noundef nonnull %2, i64 noundef 1, i32 noundef -1) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #28
   %i.iu = icmp slt i32 %i.it, 0
@@ -1846,16 +1853,17 @@ declare void @rb_str_make_independent(i64 noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc i64 @maygvl_copy_stream_read(i32 noundef range(i32 0, 2) %0, ptr nofree noundef captures(none) %1, ptr noundef %2, i64 noundef %3, i64 noundef %4) unnamed_addr #0 !guid !1132 {
 bb.a:
-  %5 = alloca %struct.fiber_scheduler_wait_for_arguments, align 8 ; 7 uses
+  %5 = alloca %struct.fiber_scheduler_wait_for_arguments, align 8 ; 8 uses
   %6 = alloca %struct.pollfd, align 4             ; 5 uses
   %i.a = icmp slt i64 %4, 0                       ; 2 uses
   %i.b = getelementptr i8, ptr %1, i64 32         ; 3 uses
   %.not.i = icmp eq i32 %0, 0                     ; 3 uses
   %i.c = getelementptr i8, ptr %1, i64 80         ; 8 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %6, i64 4
-  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.g = getelementptr inbounds nuw i8, ptr %5, i64 18
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 4
+  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 18
+  %i.g = getelementptr inbounds nuw i8, ptr %5, i64 24
   br label %.backedge
 
 .backedge:                                        ; preds = %.backedge.backedge, %bb.a
@@ -1945,7 +1953,7 @@ bb.m:                                             ; preds = %bb.l
 nogvl_wait_for.exit.us.i:                         ; preds = %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #28
   store i32 %i.af, ptr %6, align 4, !tbaa !671
-  store i16 1, ptr %i.d, align 4, !tbaa !672
+  store i16 1, ptr %7, align 4, !tbaa !672
   %i.ah = call i32 @poll(ptr noundef nonnull %6, i64 noundef 1, i32 noundef -1) #28 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #28
   %i.ai = icmp slt i32 %i.ah, 0
@@ -2003,9 +2011,10 @@ rb_num2int_inline.exit.i:                         ; preds = %bb.r, %bb.q
   %.lcssa.us.i = phi i64 [ %i.ac, %.split.us.i ], [ %i.as, %maygvl_copy_stream_continue_p.exit.us.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #28
   store i64 %.lcssa.us.i, ptr %5, align 8, !tbaa !666
-  store ptr %.lcssa20.us.i, ptr %i.e, align 8, !tbaa !667
-  store i16 1, ptr %i.f, align 8, !tbaa !668
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.g, i8 0, i64 14, i1 false)
+  store ptr %.lcssa20.us.i, ptr %i.d, align 8, !tbaa !667
+  store i16 1, ptr %i.e, align 8, !tbaa !668
+  store i48 0, ptr %i.f, align 2
+  store i64 0, ptr %i.g, align 8, !tbaa !669
   %i.ba = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %5) #28 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #28
   br label %.backedge.backedge
@@ -2084,7 +2093,7 @@ bb.a:
 ; Function Attrs: nounwind sspstrong uwtable
 define internal fastcc range(i32 -2147483648, 1) i32 @nogvl_copy_stream_wait_write(ptr nofree noundef captures(none) %0) unnamed_addr #0 !guid !1134 {
 bb.a:
-  %1 = alloca %struct.fiber_scheduler_wait_for_arguments, align 8 ; 7 uses
+  %1 = alloca %struct.fiber_scheduler_wait_for_arguments, align 8 ; 8 uses
   %2 = alloca %struct.pollfd, align 4             ; 5 uses
   %i.a = getelementptr i8, ptr %0, i64 80         ; 4 uses
   %i.b = getelementptr i8, ptr %0, i64 40         ; 2 uses
@@ -2103,12 +2112,14 @@ bb.a:
   %.lcssa = phi i64 [ %i.e, %bb.a ], [ %i.z, %maygvl_copy_stream_continue_p.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   store i64 %.lcssa, ptr %1, align 8, !tbaa !666
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %.lcssa16, ptr %i.g, align 8, !tbaa !667
-  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i16 4, ptr %i.h, align 8, !tbaa !668
-  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 18
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(14) %i.i, i8 0, i64 14, i1 false)
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store ptr %.lcssa16, ptr %3, align 8, !tbaa !667
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i16 4, ptr %i.g, align 8, !tbaa !668
+  %i.h = getelementptr inbounds nuw i8, ptr %1, i64 18
+  store i48 0, ptr %i.h, align 2
+  %i.i = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store i64 0, ptr %i.i, align 8, !tbaa !669
   %i.j = call ptr @rb_thread_call_with_gvl(ptr noundef nonnull @fiber_scheduler_wait_for, ptr noundef nonnull %1) #28 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #28
   br label %.critedge9

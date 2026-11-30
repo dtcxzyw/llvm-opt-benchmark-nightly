@@ -202,23 +202,25 @@ _ZN4Luau12_GLOBAL__N_115FindExprOrLocal10visitLocalEPNS_8AstLocalE.exit: ; preds
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr dso_local void @_ZN4Luau8toStringB5cxx11EPKNS_4TypeE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef %1) local_unnamed_addr #14 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"struct.Luau::ToStringOptions", align 8 ; 27 uses
+  %2 = alloca %"struct.Luau::ToStringOptions", align 8 ; 28 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
+  store i8 0, ptr %2, align 8, !tbaa !307
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 1
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %2, i8 0, i64 7, i1 false)
-  store i8 1, ptr %i.a, align 1, !tbaa !307
+  store i48 0, ptr %3, align 1
+  store i8 1, ptr %i.a, align 1, !tbaa !308
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i8 0, ptr %i.b, align 8, !tbaa !308
+  store i8 0, ptr %i.b, align 8, !tbaa !309
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.d = load i32, ptr @_ZN4FInt37LuauTableTypeMaximumStringifierLengthE, align 8, !tbaa !311
+  %i.d = load i32, ptr @_ZN4FInt37LuauTableTypeMaximumStringifierLengthE, align 8, !tbaa !312
   %i.e = sext i32 %i.d to i64
-  store i64 %i.e, ptr %i.c, align 8, !tbaa !312
+  store i64 %i.e, ptr %i.c, align 8, !tbaa !313
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %i.g = load i32, ptr @_ZN4FInt32LuauTypeMaximumStringifierLengthE, align 8, !tbaa !311
+  %i.g = load i32, ptr @_ZN4FInt32LuauTypeMaximumStringifierLengthE, align 8, !tbaa !312
   %i.h = sext i32 %i.g to i64
-  store i64 %i.h, ptr %i.f, align 8, !tbaa !313
+  store i64 %i.h, ptr %i.f, align 8, !tbaa !314
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 32
-  store i64 5, ptr %i.i, align 8, !tbaa !314
+  store i64 5, ptr %i.i, align 8, !tbaa !315
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 40 ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %2, i64 88
   store ptr %i.k, ptr %i.j, align 8, !tbaa !172
@@ -227,7 +229,7 @@ bb.a:
   %i.m = getelementptr inbounds nuw i8, ptr %2, i64 56
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 72
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.m, i8 0, i64 16, i1 false)
-  store float 1.000000e+00, ptr %i.n, align 8, !tbaa !315
+  store float 1.000000e+00, ptr %i.n, align 8, !tbaa !316
   %i.o = getelementptr inbounds nuw i8, ptr %2, i64 80
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.o, i8 0, i64 16, i1 false)
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -238,7 +240,7 @@ bb.a:
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 112
   %i.t = getelementptr inbounds nuw i8, ptr %2, i64 128
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.s, i8 0, i64 16, i1 false)
-  store float 1.000000e+00, ptr %i.t, align 8, !tbaa !315
+  store float 1.000000e+00, ptr %i.t, align 8, !tbaa !316
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 136
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.u, i8 0, i64 56, i1 false)
   invoke void @_ZN4Luau8toStringB5cxx11EPKNS_4TypeERNS_15ToStringOptionsE(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef %1, ptr noundef nonnull align 8 dereferenceable(192) %2)
@@ -460,7 +462,7 @@ define linkonce_odr dso_local void @_ZN4Luau15ToStringNameMapD2Ev(ptr noundef no
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 2 uses
-  %i.c = load ptr, ptr %i.b, align 8, !tbaa !318  ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !319  ; 2 uses
   %.not5.i.i.i.i = icmp eq ptr %i.c, null
   br i1 %.not5.i.i.i.i, label %_ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, label %.lr.ph.i.i.i.i
 
@@ -482,7 +484,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKPKN4Luau11TypePackVarENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb0EEEEE18_M_deallocate_nodeEPSF_.exit.i.i.i.i: ; preds = %.lr.ph.i.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i
   tail call void @_ZdlPvm(ptr noundef nonnull %.06.i.i.i.i, i64 noundef 48) #22
   %.not.i.i.i.i = icmp eq ptr %i.d, null
-  br i1 %.not.i.i.i.i, label %_ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !316
+  br i1 %.not.i.i.i.i, label %_ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, label %.lr.ph.i.i.i.i, !llvm.loop !317
 
 _ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i: ; preds = %_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKPKN4Luau11TypePackVarENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb0EEEEE18_M_deallocate_nodeEPSF_.exit.i.i.i.i, %bb.a
   %i.k = load ptr, ptr %i.a, align 8, !tbaa !174
@@ -504,7 +506,7 @@ bb.b:                                             ; preds = %_ZNSt10_HashtableIP
 
 _ZNSt13unordered_mapIPKN4Luau11TypePackVarENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit: ; preds = %_ZNSt10_HashtableIPKN4Luau11TypePackVarESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, %bb.b
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !319  ; 2 uses
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !320  ; 2 uses
   %.not5.i.i.i.i1 = icmp eq ptr %i.u, null
   br i1 %.not5.i.i.i.i1, label %_ZNSt10_HashtableIPKN4Luau4TypeESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, label %.lr.ph.i.i.i.i2
 
@@ -526,7 +528,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKPKN4Luau4TypeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb0EEEEE18_M_deallocate_nodeEPSF_.exit.i.i.i.i: ; preds = %.lr.ph.i.i.i.i2, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i.i4
   tail call void @_ZdlPvm(ptr noundef nonnull %.06.i.i.i.i3, i64 noundef 48) #22
   %.not.i.i.i.i5 = icmp eq ptr %i.v, null
-  br i1 %.not.i.i.i.i5, label %_ZNSt10_HashtableIPKN4Luau4TypeESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, label %.lr.ph.i.i.i.i2, !llvm.loop !317
+  br i1 %.not.i.i.i.i5, label %_ZNSt10_HashtableIPKN4Luau4TypeESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i, label %.lr.ph.i.i.i.i2, !llvm.loop !318
 
 _ZNSt10_HashtableIPKN4Luau4TypeESt4pairIKS3_NSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESaISC_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSE_18_Mod_range_hashingENSE_20_Default_ranged_hashENSE_20_Prime_rehash_policyENSE_17_Hashtable_traitsILb0ELb0ELb1EEEE5clearEv.exit.i.i: ; preds = %_ZNSt8__detail16_Hashtable_allocISaINS_10_Hash_nodeISt4pairIKPKN4Luau4TypeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEELb0EEEEE18_M_deallocate_nodeEPSF_.exit.i.i.i.i, %_ZNSt13unordered_mapIPKN4Luau11TypePackVarENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIS3_ESt8equal_toIS3_ESaISt4pairIKS3_S9_EEED2Ev.exit
   %i.ac = load ptr, ptr %0, align 8, !tbaa !172
@@ -567,7 +569,7 @@ declare i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #16
 define linkonce_odr dso_local ptr @_ZNSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE4findERS3_(ptr noundef nonnull align 8 dereferenceable(56) %0, ptr noundef nonnull align 8 dereferenceable(16) %1) local_unnamed_addr #3 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !323
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !324
   %.not.not = icmp eq i64 %i.b, 0
   br i1 %.not.not, label %bb.b, label %bb.e
 
@@ -584,13 +586,13 @@ bb.c:                                             ; preds = %bb.d, %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %.sroa.07.0, i64 8
   %i.e = tail call noundef zeroext i1 @_ZNK4Luau6SymboleqERKS0_(ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 8 dereferenceable(120) %i.d)
-  br i1 %i.e, label %_ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_M_find_nodeEmRS3_m.exit, label %bb.c, !llvm.loop !320
+  br i1 %i.e, label %_ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_M_find_nodeEmRS3_m.exit, label %bb.c, !llvm.loop !321
 
 bb.e:                                             ; preds = %bb.a
-  %i.f = load ptr, ptr %1, align 8, !tbaa !325
+  %i.f = load ptr, ptr %1, align 8, !tbaa !326
   %i.g = ptrtoint ptr %i.f to i64                 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.i = load ptr, ptr %i.h, align 8, !tbaa !326  ; 3 uses
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !327  ; 3 uses
   %.not.i.i = icmp eq ptr %i.i, null
   br i1 %.not.i.i, label %_ZNKSt8__detail15_Hash_code_baseIN4Luau6SymbolESt4pairIKS2_NS1_7BindingEENS_10_Select1stESt4hashIS2_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashELb0EE12_M_hash_codeERS4_.exit, label %bb.f
 
@@ -613,11 +615,11 @@ _ZNKSt4hashISt17basic_string_viewIcSt11char_traitsIcEEEclERKS3_.exit.i.i: ; pred
 _ZNKSt8__detail15_Hash_code_baseIN4Luau6SymbolESt4pairIKS2_NS1_7BindingEENS_10_Select1stESt4hashIS2_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashELb0EE12_M_hash_codeERS4_.exit: ; preds = %bb.e, %_ZNKSt4hashISt17basic_string_viewIcSt11char_traitsIcEEEclERKS3_.exit.i.i
   %i.o = phi i64 [ %i.n, %_ZNKSt4hashISt17basic_string_viewIcSt11char_traitsIcEEEclERKS3_.exit.i.i ], [ %i.g, %bb.e ]
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.q = load i64, ptr %i.p, align 8, !tbaa !327
+  %i.q = load i64, ptr %i.p, align 8, !tbaa !328
   %i.r = urem i64 %i.o, %i.q                      ; 2 uses
-  %i.s = load ptr, ptr %0, align 8, !tbaa !328
+  %i.s = load ptr, ptr %0, align 8, !tbaa !329
   %i.t = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.r
-  %i.u = load ptr, ptr %i.t, align 8, !tbaa !329  ; 2 uses
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !330  ; 2 uses
   %.not.i.i6 = icmp eq ptr %i.u, null
   br i1 %.not.i.i6, label %_ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_M_find_nodeEmRS3_m.exit, label %.preheader.i.i
 
@@ -635,11 +637,11 @@ bb.h:                                             ; preds = %.preheader.i.i
 
 bb.i:                                             ; preds = %bb.h
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 8
-  %i.z = load i64, ptr %i.p, align 8, !tbaa !327
-  %i.aa = load ptr, ptr %i.y, align 8, !tbaa !325
+  %i.z = load i64, ptr %i.p, align 8, !tbaa !328
+  %i.aa = load ptr, ptr %i.y, align 8, !tbaa !326
   %i.ab = ptrtoint ptr %i.aa to i64               ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 16
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !326 ; 3 uses
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !327 ; 3 uses
   %.not.i.i.i.i.i.i = icmp eq ptr %i.ad, null
   br i1 %.not.i.i.i.i.i.i, label %_ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE15_M_bucket_indexERKNS7_16_Hash_node_valueIS5_Lb0EEE.exit.i.i, label %bb.j
 
@@ -663,7 +665,7 @@ _ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10
   %i.aj = phi i64 [ %i.ai, %_ZNKSt4hashISt17basic_string_viewIcSt11char_traitsIcEEEclERKS3_.exit.i.i.i.i.i.i ], [ %i.ab, %bb.i ]
   %i.ak = urem i64 %i.aj, %i.z
   %.not19.i.i = icmp eq i64 %i.ak, %i.r
-  br i1 %.not19.i.i, label %.preheader.i.i, label %_ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_M_find_nodeEmRS3_m.exit, !llvm.loop !321
+  br i1 %.not19.i.i, label %.preheader.i.i, label %_ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE12_M_find_nodeEmRS3_m.exit, !llvm.loop !322
 
 _ZNKSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE19_M_find_before_nodeEmRS3_m.exit.i: ; preds = %.preheader.i.i
   %i.al = load ptr, ptr %.015.i.i, align 8, !tbaa !179
@@ -1040,27 +1042,28 @@ attributes #24 = { noreturn nounwind }
 !304 = !{!"_ZTSSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE", !303, i64 0}
 !305 = !{!"_ZTSSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE", !304, i64 0}
 !306 = !{!"_ZTSN4Luau15ToStringOptionsE", !26, i64 0, !26, i64 1, !26, i64 2, !26, i64 3, !26, i64 4, !26, i64 5, !26, i64 6, !26, i64 7, !26, i64 8, !48, i64 16, !48, i64 24, !48, i64 32, !301, i64 40, !302, i64 152, !305, i64 168}
-!307 = !{!306, !26, i64 7}
-!308 = !{!306, !26, i64 8}
-!309 = !{!"p1 _ZTSN4Luau6FValueIiEE", !18, i64 0}
-!310 = !{!"_ZTSN4Luau6FValueIiEE", !11, i64 0, !26, i64 4, !46, i64 8, !309, i64 16, !11, i64 24}
-!311 = !{!310, !11, i64 0}
-!312 = !{!306, !48, i64 16}
-!313 = !{!306, !48, i64 24}
-!314 = !{!306, !48, i64 32}
-!315 = !{!167, !166, i64 0}
-!316 = distinct !{!316, !116}
+!307 = !{!306, !26, i64 0}
+!308 = !{!306, !26, i64 7}
+!309 = !{!306, !26, i64 8}
+!310 = !{!"p1 _ZTSN4Luau6FValueIiEE", !18, i64 0}
+!311 = !{!"_ZTSN4Luau6FValueIiEE", !11, i64 0, !26, i64 4, !46, i64 8, !310, i64 16, !11, i64 24}
+!312 = !{!311, !11, i64 0}
+!313 = !{!306, !48, i64 16}
+!314 = !{!306, !48, i64 24}
+!315 = !{!306, !48, i64 32}
+!316 = !{!167, !166, i64 0}
 !317 = distinct !{!317, !116}
-!318 = !{!169, !164, i64 16}
-!319 = !{!168, !164, i64 16}
-!320 = distinct !{!320, !116}
+!318 = distinct !{!318, !116}
+!319 = !{!169, !164, i64 16}
+!320 = !{!168, !164, i64 16}
 !321 = distinct !{!321, !116}
-!322 = !{!"_ZTSSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE", !163, i64 0, !48, i64 8, !165, i64 16, !48, i64 24, !167, i64 32, !164, i64 48}
-!323 = !{!322, !48, i64 24}
-!324 = !{!"_ZTSN4Luau6SymbolE", !119, i64 0, !127, i64 8}
-!325 = !{!324, !119, i64 0}
-!326 = !{!324, !46, i64 8}
-!327 = !{!322, !48, i64 8}
-!328 = !{!322, !163, i64 0}
-!329 = !{!164, !164, i64 0}
+!322 = distinct !{!322, !116}
+!323 = !{!"_ZTSSt10_HashtableIN4Luau6SymbolESt4pairIKS1_NS0_7BindingEESaIS5_ENSt8__detail10_Select1stESt8equal_toIS1_ESt4hashIS1_ENS7_18_Mod_range_hashingENS7_20_Default_ranged_hashENS7_20_Prime_rehash_policyENS7_17_Hashtable_traitsILb0ELb0ELb1EEEE", !163, i64 0, !48, i64 8, !165, i64 16, !48, i64 24, !167, i64 32, !164, i64 48}
+!324 = !{!323, !48, i64 24}
+!325 = !{!"_ZTSN4Luau6SymbolE", !119, i64 0, !127, i64 8}
+!326 = !{!325, !119, i64 0}
+!327 = !{!325, !46, i64 8}
+!328 = !{!323, !48, i64 8}
+!329 = !{!323, !163, i64 0}
+!330 = !{!164, !164, i64 0}
 end_hunk_0

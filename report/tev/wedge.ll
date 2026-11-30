@@ -202,7 +202,14 @@ build_nondc_ii_masks.exit133:                     ; preds = %bb.r, %bb.t
   %i.dq = getelementptr inbounds nuw i8, ptr getelementptr inbounds nuw (i8, ptr @dav1d_masks, i64 134272), i64 %indvars.iv36.i135
   %i.dr = getelementptr inbounds nuw i8, ptr @build_nondc_ii_masks.ii_weights_1d, i64 %indvars.iv38.i134
   %i.ds = load i8, ptr %i.dr, align 1, !tbaa !9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8) %i.dq, i8 %i.ds, i64 8, i1 false)
+  %0 = zext i8 %i.ds to i64                       ; 2 uses
+  %1 = shl nuw nsw i64 %0, 8
+  %2 = or disjoint i64 %1, %0                     ; 2 uses
+  %3 = shl nuw nsw i64 %2, 16
+  %4 = or disjoint i64 %3, %2                     ; 2 uses
+  %5 = shl nuw i64 %4, 32
+  %6 = or disjoint i64 %5, %4
+  store i64 %6, ptr %i.dq, align 8
   %i.dt = trunc nuw nsw i64 %indvars.iv38.i134 to i32
   br label %bb.u
 
@@ -237,7 +244,14 @@ build_nondc_ii_masks.exit142:                     ; preds = %bb.t, %bb.v
   %i.ef = shl nuw nsw i64 %indvars.iv38.i143, 1
   %i.eg = getelementptr inbounds nuw i8, ptr @build_nondc_ii_masks.ii_weights_1d, i64 %i.ef
   %i.eh = load i8, ptr %i.eg, align 2, !tbaa !9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8) %i.ee, i8 %i.eh, i64 8, i1 false)
+  %7 = zext i8 %i.eh to i64                       ; 2 uses
+  %8 = shl nuw nsw i64 %7, 8
+  %9 = or disjoint i64 %8, %7                     ; 2 uses
+  %10 = shl nuw nsw i64 %9, 16
+  %11 = or disjoint i64 %10, %9                   ; 2 uses
+  %12 = shl nuw i64 %11, 32
+  %13 = or disjoint i64 %12, %11
+  store i64 %13, ptr %i.ee, align 8
   %i.ei = trunc nuw nsw i64 %indvars.iv38.i143 to i32
   br label %bb.w
 
@@ -274,7 +288,14 @@ build_nondc_ii_masks.exit151:                     ; preds = %bb.v, %bb.x
   %i.ew = shl nuw nsw i64 %indvars.iv38.i152, 2
   %i.ex = getelementptr inbounds nuw i8, ptr @build_nondc_ii_masks.ii_weights_1d, i64 %i.ew
   %i.ey = load i8, ptr %i.ex, align 4, !tbaa !9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8) %i.ev, i8 %i.ey, i64 8, i1 false)
+  %14 = zext i8 %i.ey to i64                      ; 2 uses
+  %15 = shl nuw nsw i64 %14, 8
+  %16 = or disjoint i64 %15, %14                  ; 2 uses
+  %17 = shl nuw nsw i64 %16, 16
+  %18 = or disjoint i64 %17, %16                  ; 2 uses
+  %19 = shl nuw i64 %18, 32
+  %20 = or disjoint i64 %19, %18
+  store i64 %20, ptr %i.ev, align 8
   %i.ez = trunc nuw nsw i64 %indvars.iv38.i152 to i32
   br label %bb.y
 
@@ -311,7 +332,12 @@ build_nondc_ii_masks.exit160:                     ; preds = %bb.x, %bb.z
   %i.fn = shl nuw nsw i64 %indvars.iv38.i161, 1
   %i.fo = getelementptr inbounds nuw i8, ptr @build_nondc_ii_masks.ii_weights_1d, i64 %i.fn
   %i.fp = load i8, ptr %i.fo, align 2, !tbaa !9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(4) %i.fm, i8 %i.fp, i64 4, i1 false)
+  %21 = zext i8 %i.fp to i32                      ; 2 uses
+  %22 = shl nuw nsw i32 %21, 8
+  %23 = or disjoint i32 %22, %21                  ; 2 uses
+  %24 = shl nuw i32 %23, 16
+  %25 = or disjoint i32 %24, %23
+  store i32 %25, ptr %i.fm, align 4
   %i.fq = trunc nuw nsw i64 %indvars.iv38.i161 to i32
   br label %bb.aa
 
@@ -348,7 +374,12 @@ build_nondc_ii_masks.exit169:                     ; preds = %bb.z, %bb.ab
   %i.ge = shl nuw nsw i64 %indvars.iv38.i170, 2
   %i.gf = getelementptr inbounds nuw i8, ptr @build_nondc_ii_masks.ii_weights_1d, i64 %i.ge
   %i.gg = load i8, ptr %i.gf, align 4, !tbaa !9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(4) %i.gd, i8 %i.gg, i64 4, i1 false)
+  %26 = zext i8 %i.gg to i32                      ; 2 uses
+  %27 = shl nuw nsw i32 %26, 8
+  %28 = or disjoint i32 %27, %26                  ; 2 uses
+  %29 = shl nuw i32 %28, 16
+  %30 = or disjoint i32 %29, %28
+  store i32 %30, ptr %i.gd, align 4
   %i.gh = trunc nuw nsw i64 %indvars.iv38.i170 to i32
   br label %bb.ac
 
@@ -385,7 +416,12 @@ build_nondc_ii_masks.exit178:                     ; preds = %bb.ab, %bb.ad
   %i.gv = shl nuw nsw i64 %indvars.iv38.i179, 3
   %i.gw = getelementptr inbounds nuw i8, ptr @build_nondc_ii_masks.ii_weights_1d, i64 %i.gv
   %i.gx = load i8, ptr %i.gw, align 8, !tbaa !9
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(4) %i.gu, i8 %i.gx, i64 4, i1 false)
+  %31 = zext i8 %i.gx to i32                      ; 2 uses
+  %32 = shl nuw nsw i32 %31, 8
+  %33 = or disjoint i32 %32, %31                  ; 2 uses
+  %34 = shl nuw i32 %33, 16
+  %35 = or disjoint i32 %34, %33
+  store i32 %35, ptr %i.gu, align 4
   %i.gy = trunc nuw nsw i64 %indvars.iv38.i179 to i32
   br label %bb.ae
 

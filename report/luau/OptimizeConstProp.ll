@@ -205,10 +205,14 @@ _ZN4Luau7CodeGen14ConstPropState22invalidateUserdataDataEv.exit: ; preds = %_ZN4
 
 bb.w:                                             ; preds = %.lr.ph, %bb.w
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.w ] ; 3 uses
-  %i.kx = getelementptr inbounds nuw [12 x i8], ptr %i.c, i64 %indvars.iv ; 2 uses
+  %i.kx = getelementptr inbounds nuw [12 x i8], ptr %i.c, i64 %indvars.iv ; 4 uses
   store i8 -1, ptr %i.kx, align 4, !tbaa !52
-  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.kx, i64 1
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(11) %.sroa.5.0..sroa_idx.a, i8 0, i64 11, i1 false)
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.kx, i64 1
+  store i24 0, ptr %.sroa.5.0..sroa_idx, align 1
+  %.sroa.534.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.kx, i64 4
+  store i32 0, ptr %.sroa.534.0..sroa_idx, align 4, !tbaa !52
+  %.sroa.5.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.kx, i64 8
+  store i32 0, ptr %.sroa.5.0..sroa_idx.a, align 4, !tbaa !167
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   %i.ky = load i32, ptr %i.a, align 8, !tbaa !136
   %i.kz = sext i32 %i.ky to i64

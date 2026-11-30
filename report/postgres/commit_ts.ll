@@ -43,7 +43,7 @@ target triple = "x86_64-pc-linux-gnu"
 define internal void @CommitTsShmemRequest(ptr nofree readnone captures(none) %0) #0 {
 bb.a:
   %i.a = alloca [32 x i8], align 16               ; 6 uses
-  %1 = alloca %struct.SlruOpts, align 8           ; 18 uses
+  %1 = alloca %struct.SlruOpts, align 8           ; 19 uses
   %2 = alloca %struct.ShmemStructOpts, align 8    ; 5 uses
   %i.b = load i32, ptr @commit_timestamp_buffers, align 4 ; 2 uses
   %i.c = icmp eq i32 %i.b, 0
@@ -109,9 +109,11 @@ CommitTsShmemBuffers.exit2:                       ; preds = %bb.c, %bb.d
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 64
   store ptr @.str.11, ptr %i.x, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 80
-  store i64 0, ptr %i.y, align 8
-  store ptr @CommitTsPagePrecedes, ptr %i.z, align 8
+  store i8 0, ptr %i.y, align 8
+  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 73
+  store i56 0, ptr %i.z, align 1
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 80
+  store ptr @CommitTsPagePrecedes, ptr %3, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 88
   store ptr @commit_ts_errdetail_for_io_error, ptr %i.aa, align 8
   %i.ab = getelementptr inbounds nuw i8, ptr %1, i64 96
@@ -514,7 +516,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 define dso_local i64 @pg_last_committed_xact(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca [3 x i64], align 16               ; 6 uses
-  %i.b = alloca [3 x i8], align 1                 ; 7 uses
+  %i.b = alloca [3 x i8], align 4                 ; 7 uses
   %i.c = alloca ptr, align 8                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
@@ -556,13 +558,13 @@ bb.d:                                             ; preds = %GetLatestCommitTsDa
   br i1 %i.u, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.b, i8 1, i64 3, i1 false)
+  store i24 65793, ptr %i.b, align 4
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
   %i.v = zext i32 %i.k to i64
   store i64 %i.v, ptr %i.a, align 16
-  store i8 0, ptr %i.b, align 1
+  store i8 0, ptr %i.b, align 4
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 %i.m, ptr %i.w, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.b, i64 1
@@ -571,7 +573,7 @@ bb.f:                                             ; preds = %bb.d
   %i.z = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 %i.y, ptr %i.z, align 16
   %i.aa = getelementptr inbounds nuw i8, ptr %i.b, i64 2
-  store i8 0, ptr %i.aa, align 1
+  store i8 0, ptr %i.aa, align 2
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e

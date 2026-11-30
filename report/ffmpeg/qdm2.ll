@@ -205,11 +205,13 @@ bb.g:                                             ; preds = %bb.f
   %i.cv = call i32 @llvm.vector.reduce.add.v8i32(<8 x i32> %i.cu) ; 2 uses
   %.lhs.trunc.i.i.i = trunc nsw i32 %i.cv to i16
   %i.cw = sdiv i16 %.lhs.trunc.i.i.i, 8
-  %.sext.i.i.i = trunc nsw i16 %i.cw to i8
+  %.sext.i.i.i = zext i16 %i.cw to i64
   %i.cx = icmp sgt i32 %i.cv, 7
-  %8 = sext i1 %i.cx to i8
-  %spec.select.i.i.i = add i8 %.sext.i.i.i, %8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.cs, i8 %spec.select.i.i.i, i64 8, i1 false), !tbaa !33
+  %8 = sext i1 %i.cx to i64
+  %spec.select.i.i.i = add nsw i64 %.sext.i.i.i, %8
+  %9 = and i64 %spec.select.i.i.i, 255
+  %10 = mul nuw i64 %9, 72340172838076673
+  store i64 %10, ptr %i.cs, align 1, !tbaa !33
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1
   %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.i.i.i, %i.cq
   br i1 %exitcond.not.i.i.i, label %bb.h, label %.preheader.i.i.i, !llvm.loop !89
@@ -612,6 +614,8 @@ bb.s:                                             ; preds = %bb.n
   %exitcond.peel.not.i = phi i1 [ false, %bb.n ], [ true, %bb.s ], [ true, %bb.m ], [ true, %bb.o ], [ false, %bb.p ], [ false, %bb.q ], [ true, %bb.r ]
   %.051.i = phi i32 [ 10, %bb.n ], [ 1, %bb.s ], [ 1, %bb.m ], [ %i.nh, %bb.o ], [ 5, %bb.p ], [ %i.nh, %bb.q ], [ 1, %bb.r ] ; 2 uses
   %.0.i = phi i8 [ 10, %bb.n ], [ 8, %bb.s ], [ 8, %bb.m ], [ 16, %bb.o ], [ 24, %bb.p ], [ 30, %bb.q ], [ 30, %bb.r ] ; 2 uses
+  %5 = zext nneg i8 %.0.i to i24
+  %6 = mul nuw nsw i24 %5, 65793
   %wide.trip.count.i294 = zext nneg i32 %.051.i to i64
   br i1 %i.mw, label %bb.t, label %bb.u
 
@@ -648,7 +652,7 @@ bb.x:                                             ; preds = %bb.w
   tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 32, ptr noundef nonnull @.str.33) #11
   %i.ns = getelementptr inbounds nuw i8, ptr %i.my, i64 %i.ni ; 2 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %i.ns, i8 %.0.i, i64 %indvars.iv.i295, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.ns, i8 %.0.i, i64 3, i1 false)
+  store i24 %6, ptr %i.ns, align 1
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.w, %bb.v

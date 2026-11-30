@@ -205,7 +205,7 @@ bb.a:
   %6 = alloca %struct._zval_struct, align 8       ; 5 uses
   %i.b = alloca i8, align 1                       ; 3 uses
   %i.c = alloca ptr, align 8                      ; 5 uses
-  %7 = alloca %struct.find_property_usage_context, align 8 ; 5 uses
+  %7 = alloca %struct.find_property_usage_context, align 8 ; 6 uses
   %8 = alloca %struct._zval_struct, align 8       ; 4 uses
   %9 = alloca %struct._zval_struct, align 8       ; 4 uses
   %10 = alloca %struct._znode, align 8            ; 10 uses
@@ -608,9 +608,10 @@ zend_string_release.exit280.i:                    ; preds = %bb.de, %bb.df, %bb.
   %.not258.i = icmp eq i32 %spec.select.i176.lcssa, -1
   %i.uy = zext i32 %spec.select.i176.lcssa to i64 ; 2 uses
   %i.uz = getelementptr inbounds nuw [8 x i8], ptr %i.ur, i64 %i.uy
-  %.sroa.4.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %11, i64 8
-  %i.va = getelementptr inbounds nuw i8, ptr %12, i64 8
-  %i.vb = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %11, i64 8
+  %.sroa.4.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %12, i64 8
+  %i.va = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
+  %i.vb = getelementptr inbounds nuw i8, ptr %7, i64 9
   br label %bb.dm
 
 bb.dl:                                            ; preds = %bb.dl, %.lr.ph.new
@@ -1013,7 +1014,7 @@ bb.ft:                                            ; preds = %bb.fs, %bb.fr
   %i.aed = extractvalue { ptr, i32 } %i.aec, 0
   %i.aee = extractvalue { ptr, i32 } %i.aec, 1    ; 2 uses
   store ptr %i.aed, ptr %11, align 8, !tbaa !88
-  store i32 %i.aee, ptr %.sroa.4.0..sroa_idx.i.a, align 8, !tbaa !52
+  store i32 %i.aee, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !52
   %i.aef = and i32 %i.aee, 33554431
   %i.aeg = icmp ne i32 %i.aef, 0
   %i.aeh = select i1 %i.aeg, i1 true, i1 %i.wx
@@ -1039,7 +1040,7 @@ bb.fw:                                            ; preds = %bb.fv
 
 bb.fx:                                            ; preds = %bb.fv, %bb.fu, %.split
   %storemerge = phi i32 [ 0, %bb.fu ], [ 0, %.split ], [ 1, %bb.fv ]
-  store i32 %storemerge, ptr %i.va, align 8, !tbaa !87
+  store i32 %storemerge, ptr %.sroa.4.0..sroa_idx.i.a, align 8, !tbaa !87
   %.not266.i = icmp eq ptr %i.wg, null
   br i1 %.not266.i, label %zend_string_copy.exit.i173, label %bb.fy
 
@@ -1125,9 +1126,10 @@ zend_property_hook_uses_property.exit.thread.i:   ; preds = %bb.ge
 zend_property_hook_uses_property.exit.i:          ; preds = %bb.ge, %bb.gd, %bb.gc
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #30
   store ptr %i.wm, ptr %7, align 8, !tbaa !268
-  store i64 0, ptr %i.vb, align 8
+  store i8 0, ptr %i.va, align 8, !tbaa !269
+  store i56 0, ptr %i.vb, align 1
   call void @zend_property_hook_find_property_usage(ptr noundef nonnull %i.c, ptr noundef nonnull %7)
-  %i.afo = load i8, ptr %i.vb, align 8, !tbaa !269, !range !107, !noundef !108
+  %i.afo = load i8, ptr %i.va, align 8, !tbaa !269, !range !107, !noundef !108
   %i.afp = trunc nuw i8 %i.afo to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #30
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
@@ -1530,7 +1532,7 @@ bb.a:
   %4 = alloca %struct.const_expr_context, align 1 ; 4 uses
   %5 = alloca %struct._zval_struct, align 8       ; 5 uses
   %i.a = alloca i8, align 1                       ; 3 uses
-  %6 = alloca %struct.find_property_usage_context, align 8 ; 5 uses
+  %6 = alloca %struct.find_property_usage_context, align 8 ; 6 uses
   %7 = alloca %struct._zval_struct, align 8       ; 7 uses
   %8 = alloca %struct.zend_type, align 8          ; 6 uses
   %i.b = load ptr, ptr getelementptr inbounds nuw (i8, ptr @compiler_globals, i64 24), align 8, !tbaa !93 ; 10 uses
@@ -1601,7 +1603,8 @@ bb.m:                                             ; preds = %bb.l, %bb.e
 
 .lr.ph:                                           ; preds = %bb.m
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.r = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
+  %9 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %6, i64 9
   %.not91 = icmp eq ptr %1, null
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 8
   %i.s = getelementptr inbounds nuw i8, ptr %i.b, i64 120
@@ -1703,7 +1706,8 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.r, %bb.s, %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
   store ptr %i.ah, ptr %6, align 8, !tbaa !268
-  store i64 0, ptr %i.r, align 8
+  store i8 0, ptr %9, align 8, !tbaa !269
+  store i56 0, ptr %i.r, align 1
   %i.bf = load i16, ptr %i.av, align 8, !tbaa !223 ; 10 uses
   %.off.i = add i16 %i.bf, -513
   %switch.i = icmp ult i16 %.off.i, 2
@@ -1780,7 +1784,7 @@ zend_string_equals.exit.zend_string_equals_cstr.exit.thread_crit_edge.i: ; preds
   br label %zend_string_equals_cstr.exit.thread.i
 
 .critedge.i:                                      ; preds = %zend_string_equals.exit.i, %bb.ab
-  store i8 1, ptr %i.r, align 8, !tbaa !269
+  store i8 1, ptr %9, align 8, !tbaa !269
   br label %zend_property_hook_find_property_usage.exit
 
 zend_string_equals_cstr.exit.thread.i:            ; preds = %zend_string_equals.exit.zend_string_equals_cstr.exit.thread_crit_edge.i, %bb.ac, %zend_string_equals_cstr.exit.i, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u
@@ -1794,7 +1798,7 @@ bb.ad:                                            ; preds = %zend_string_equals_
   br label %zend_property_hook_find_property_usage.exit
 
 zend_property_hook_find_property_usage.exit:      ; preds = %.critedge.i, %zend_string_equals_cstr.exit.thread.i, %bb.ad
-  %i.cr = load i8, ptr %i.r, align 8, !tbaa !269, !range !107, !noundef !108
+  %i.cr = load i8, ptr %9, align 8, !tbaa !269, !range !107, !noundef !108
   %i.cs = trunc nuw i8 %i.cr to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #30
   br i1 %i.cs, label %.thread160, label %bb.ae

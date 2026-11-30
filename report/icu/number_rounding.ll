@@ -202,8 +202,7 @@ bb.e:                                             ; preds = %bb.d
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.g = load i32, ptr %i.f, align 8, !tbaa !22, !noalias !78
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 21
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 21
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.9.0..sroa_idx.i, ptr noundef nonnull readonly align 1 dereferenceable(3) %.sroa.8.0..sroa_idx.i, i64 3, i1 false)
+  %.sroa.8.sroa.0.0.copyload.i = load i24, ptr %.sroa.8.0..sroa_idx.i, align 1, !noalias !78
   %i.h = trunc i32 %2 to i16
   %i.i = trunc nuw nsw i32 %3 to i16
   store i32 4, ptr %0, align 8, !tbaa !19, !alias.scope !78
@@ -217,6 +216,8 @@ bb.e:                                             ; preds = %bb.d
   store i32 %4, ptr %.sroa.7.0..sroa_idx.i, align 8, !tbaa !13, !alias.scope !78
   %.sroa.814.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i8 0, ptr %.sroa.814.0..sroa_idx.i, align 4, !tbaa !13, !alias.scope !78
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 21
+  store i24 %.sroa.8.sroa.0.0.copyload.i, ptr %.sroa.9.0..sroa_idx.i, align 1, !tbaa !13, !alias.scope !78
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 0, ptr %i.k, align 8, !tbaa !20, !alias.scope !78
   br label %bb.g
@@ -240,8 +241,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.c = load i32, ptr %i.b, align 8, !tbaa !22
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 21
-  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 21
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.9.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(3) %.sroa.8.0..sroa_idx, i64 3, i1 false)
+  %.sroa.8.sroa.0.0.copyload = load i24, ptr %.sroa.8.0..sroa_idx, align 1
   %i.d = trunc i32 %2 to i16
   %i.e = trunc i32 %3 to i16
   store i32 4, ptr %0, align 8, !tbaa !19
@@ -255,6 +255,8 @@ bb.a:
   store i32 %4, ptr %.sroa.7.0..sroa_idx, align 8, !tbaa !13
   %.sroa.814.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i8 %i.a, ptr %.sroa.814.0..sroa_idx, align 4, !tbaa !13
+  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 21
+  store i24 %.sroa.8.sroa.0.0.copyload, ptr %.sroa.9.0..sroa_idx, align 1, !tbaa !13
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 0, ptr %i.g, align 8, !tbaa !20
   ret void
@@ -281,8 +283,7 @@ bb.d:                                             ; preds = %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = load i32, ptr %i.d, align 8, !tbaa !22, !noalias !81
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 21
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 21
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.9.0..sroa_idx.i, ptr noundef nonnull readonly align 1 dereferenceable(3) %.sroa.8.0..sroa_idx.i, i64 3, i1 false)
+  %.sroa.8.sroa.0.0.copyload.i = load i24, ptr %.sroa.8.0..sroa_idx.i, align 1, !noalias !81
   %i.f = trunc nuw nsw i32 %2 to i16
   store i32 4, ptr %0, align 8, !tbaa !19, !alias.scope !81
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -295,6 +296,8 @@ bb.d:                                             ; preds = %bb.c
   store i32 0, ptr %.sroa.7.0..sroa_idx.i, align 8, !tbaa !13, !alias.scope !81
   %.sroa.814.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i8 1, ptr %.sroa.814.0..sroa_idx.i, align 4, !tbaa !13, !alias.scope !81
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 21
+  store i24 %.sroa.8.sroa.0.0.copyload.i, ptr %.sroa.9.0..sroa_idx.i, align 1, !tbaa !13, !alias.scope !81
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 0, ptr %i.h, align 8, !tbaa !20, !alias.scope !81
   br label %bb.f
@@ -332,8 +335,7 @@ bb.d:                                             ; preds = %bb.c
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = load i32, ptr %i.d, align 8, !tbaa !22, !noalias !84
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 21
-  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 21
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.9.0..sroa_idx.i, ptr noundef nonnull readonly align 1 dereferenceable(3) %.sroa.8.0..sroa_idx.i, i64 3, i1 false)
+  %.sroa.8.sroa.0.0.copyload.i = load i24, ptr %.sroa.8.0..sroa_idx.i, align 1, !noalias !84
   %i.f = trunc nuw nsw i32 %2 to i16
   store i32 4, ptr %0, align 8, !tbaa !19, !alias.scope !84
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -346,6 +348,8 @@ bb.d:                                             ; preds = %bb.c
   store i32 1, ptr %.sroa.7.0..sroa_idx.i, align 8, !tbaa !13, !alias.scope !84
   %.sroa.814.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 20
   store i8 1, ptr %.sroa.814.0..sroa_idx.i, align 4, !tbaa !13, !alias.scope !84
+  %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 21
+  store i24 %.sroa.8.sroa.0.0.copyload.i, ptr %.sroa.9.0..sroa_idx.i, align 1, !tbaa !13, !alias.scope !84
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i32 0, ptr %i.h, align 8, !tbaa !20, !alias.scope !84
   br label %bb.f

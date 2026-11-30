@@ -205,15 +205,17 @@ _ZNSt6vectorIhSaIhEEC2EmRKS0_.exit.i:             ; preds = %bb.td, %bb.tc, %bb.
   ]
 
 bb.te:                                            ; preds = %_ZNSt6vectorIhSaIhEEC2EmRKS0_.exit.i
-  %i.fll = call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #33 ; 4 uses
-  %i.flm = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
-  %i.fln = getelementptr inbounds nuw i8, ptr %7, i64 24
-  store i64 0, ptr %i.fll, align 1
+  %i.fll = call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #33 ; 5 uses
+  store i8 0, ptr %i.fll, align 1, !tbaa !30
+  %i.flm = getelementptr inbounds nuw i8, ptr %i.fll, i64 1
+  store i56 0, ptr %i.flm, align 1
+  %i.fln = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
+  %319 = getelementptr inbounds nuw i8, ptr %7, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %7, i8 0, i64 16, i1 false)
-  store ptr @"_ZNSt17_Function_handlerIFvPhN4llvm8ArrayRefIhEEEZN3lld4wasm12_GLOBAL__N_16Writer12writeBuildIdEvE3$_0E9_M_invokeERKSt9_Any_dataOS0_OS3_", ptr %i.fln, align 8, !tbaa !269
-  store ptr @"_ZNSt17_Function_handlerIFvPhN4llvm8ArrayRefIhEEEZN3lld4wasm12_GLOBAL__N_16Writer12writeBuildIdEvE3$_0E10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation", ptr %i.flm, align 8, !tbaa !270
+  store ptr @"_ZNSt17_Function_handlerIFvPhN4llvm8ArrayRefIhEEEZN3lld4wasm12_GLOBAL__N_16Writer12writeBuildIdEvE3$_0E9_M_invokeERKSt9_Any_dataOS0_OS3_", ptr %319, align 8, !tbaa !269
+  store ptr @"_ZNSt17_Function_handlerIFvPhN4llvm8ArrayRefIhEEEZN3lld4wasm12_GLOBAL__N_16Writer12writeBuildIdEvE3$_0E10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation", ptr %i.fln, align 8, !tbaa !270
   call fastcc void @_ZN3lld4wasmL11computeHashEN4llvm15MutableArrayRefIhEENS1_8ArrayRefIhEESt8functionIFvPhS5_EE(ptr nonnull %i.fll, i64 8, ptr %i.fli, i64 %i.flj, ptr nofree noundef align 8 dereferenceable(32) %7)
-  %i.flo = load ptr, ptr %i.flm, align 8, !tbaa !270 ; 2 uses
+  %i.flo = load ptr, ptr %i.fln, align 8, !tbaa !270 ; 2 uses
   %.not.i.i485 = icmp eq ptr %i.flo, null
   br i1 %.not.i.i485, label %_ZNSt14_Function_baseD2Ev.exit.i, label %bb.tf
 

@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 ; Function Attrs: nounwind uwtable
 define internal fastcc noalias ptr @_shortcut_lua_command(ptr noundef %0, ptr nofree noundef captures(none) %1) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [5 x i8], align 1                 ; 5 uses
+  %i.a = alloca [5 x i8], align 8                 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 4 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !95   ; 5 uses
   %.not.i.i = icmp eq ptr %i.c, null
@@ -282,7 +282,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.a, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.a, align 8
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 52 ; 2 uses
   %i.ad = tail call fastcc i32 @_find_relative_instance(ptr noundef nonnull %i.c, ptr noundef %0, ptr noundef nonnull %i.ac)
   %.not71 = icmp eq i32 %i.ad, 0
@@ -685,14 +685,16 @@ bb.a:
   %2 = alloca %struct.dt_shortcut_t, align 8      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %2, ptr noundef nonnull align 8 dereferenceable(56) @_sc, i64 56, i1 false), !tbaa.struct !163
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) getelementptr inbounds nuw (i8, ptr @_sc, i64 9), i8 0, i64 3, i1 false)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) getelementptr inbounds nuw (i8, ptr @_sc, i64 16), i8 0, i64 40, i1 false)
   store i64 0, ptr @_sc, align 8, !tbaa !12
   store i8 %0, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 8), align 8, !tbaa !11
+  store i24 0, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 9), align 1
   store i32 %1, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 12), align 4, !tbaa !12
   store i32 0, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 24), align 8, !tbaa !93
   store float 1.000000e+00, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 48), align 8, !tbaa !131
-  store i16 0, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 20), align 4
+  %3 = load i16, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 20), align 4
+  %4 = and i16 %3, -1537
+  store i16 %4, ptr getelementptr inbounds nuw (i8, ptr @_sc, i64 20), align 4
   store i32 0, ptr @_break_stuck, align 4, !tbaa !12
   %i.a = tail call reassoc nsz arcp contract afn fastcc float @_process_shortcut(float noundef f0xFF7FFFFF), !inline_history !274 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) @_sc, ptr noundef nonnull align 8 dereferenceable(56) %2, i64 56, i1 false), !tbaa.struct !163
@@ -1095,7 +1097,7 @@ define void @dt_shortcut_register(ptr noundef %0, i32 noundef %1, i32 noundef %2
 bb.a:
   %i.a = alloca ptr, align 8                      ; 7 uses
   %i.b = alloca i32, align 4                      ; 5 uses
-  %5 = alloca %struct.dt_shortcut_t, align 16     ; 11 uses
+  %5 = alloca %struct.dt_shortcut_t, align 8      ; 15 uses
   %.not = icmp eq i32 %3, 0
   br i1 %.not, label %bb.l, label %bb.b
 
@@ -1150,23 +1152,30 @@ bb.d:                                             ; preds = %._crit_edge
 _mods_fix_primary.exit:                           ; preds = %._crit_edge, %bb.d
   %.0.i = phi i32 [ %i.x, %bb.d ], [ %.128, %._crit_edge ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
+  store i32 0, ptr %5, align 8, !tbaa !89
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 4
+  store i32 1, ptr %6, align 4, !tbaa !161
+  %7 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i8 0, ptr %7, align 8, !tbaa !90
+  %8 = getelementptr inbounds nuw i8, ptr %5, i64 9
+  store i24 0, ptr %8, align 1
+  %9 = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.y = load ptr, ptr %i.a, align 8, !tbaa !284
   %i.z = getelementptr inbounds [12 x i8], ptr %i.y, i64 %.026.lcssa
   %i.aa = load i32, ptr %i.z, align 4, !tbaa !287
-  %6 = insertelement <4 x i32> <i32 0, i32 1, i32 0, i32 poison>, i32 %i.aa, i64 3
-  store <4 x i32> %6, ptr %5, align 16
+  store i32 %i.aa, ptr %9, align 4, !tbaa !91
   %i.ab = getelementptr inbounds nuw i8, ptr %5, i64 16
-  store i32 %.0.i, ptr %i.ab, align 16, !tbaa !94
+  store i32 %.0.i, ptr %i.ab, align 8, !tbaa !94
   %i.ac = getelementptr inbounds nuw i8, ptr %5, i64 20
   %i.ad = getelementptr inbounds nuw i8, ptr %5, i64 32
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %i.ac, i8 0, i64 12, i1 false)
-  store ptr %0, ptr %i.ad, align 16, !tbaa !95
+  store ptr %0, ptr %i.ad, align 8, !tbaa !95
   %i.ae = getelementptr inbounds nuw i8, ptr %5, i64 40
   store i32 %1, ptr %i.ae, align 8, !tbaa !109
   %i.af = getelementptr inbounds nuw i8, ptr %5, i64 44
   store i32 %2, ptr %i.af, align 4, !tbaa !114
   %i.ag = getelementptr inbounds nuw i8, ptr %5, i64 48
-  store float 1.000000e+00, ptr %i.ag, align 16, !tbaa !131
+  store float 1.000000e+00, ptr %i.ag, align 8, !tbaa !131
   %i.ah = getelementptr inbounds nuw i8, ptr %5, i64 52
   store i32 0, ptr %i.ah, align 4, !tbaa !98
   %i.ai = call fastcc i32 @_insert_shortcut(ptr noundef %5, i32 noundef 0, i32 noundef 0) ; 0 uses

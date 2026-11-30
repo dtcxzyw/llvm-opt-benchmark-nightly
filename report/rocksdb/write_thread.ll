@@ -204,12 +204,14 @@ bb.a:
   store i64 72057594037927935, ptr %i.z, align 8, !tbaa !67
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 184
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 192
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aa, i8 0, i64 6, i1 false)
+  store ptr null, ptr %i.ab, align 8, !tbaa !68
+  store i48 0, ptr %i.aa, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 200
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 208
   store ptr null, ptr %i.ac, align 8, !tbaa !68
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 304
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.ab, i8 0, i64 14, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false)
+  store i48 0, ptr %2, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 304
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false)
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 328 ; 3 uses
   %i.ae = load i8, ptr @_ZN7rocksdb23kDefaultToAdaptiveMutexE, align 1, !tbaa !69, !range !28, !noundef !29
   %i.af = trunc nuw i8 %i.ae to i1
@@ -612,7 +614,7 @@ bb.a:
   %3 = alloca %"class.std::unique_ptr", align 8   ; 6 uses
   %4 = alloca %"class.std::unique_ptr", align 8   ; 6 uses
   %5 = alloca %"class.std::unique_ptr", align 8   ; 6 uses
-  %6 = alloca %"struct.rocksdb::WriteThread::Writer", align 8 ; 22 uses
+  %6 = alloca %"struct.rocksdb::WriteThread::Writer", align 8 ; 23 uses
   %i.a = load ptr, ptr %1, align 8, !tbaa !93     ; 9 uses
   %i.b = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !94   ; 8 uses
@@ -695,12 +697,14 @@ bb.f:                                             ; preds = %_ZN7rocksdb6Statusa
   store i64 72057594037927935, ptr %i.ab, align 8, !tbaa !67
   %i.ac = getelementptr inbounds nuw i8, ptr %6, i64 120
   %i.ad = getelementptr inbounds nuw i8, ptr %6, i64 128 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ac, i8 0, i64 6, i1 false)
+  store ptr null, ptr %i.ad, align 8, !tbaa !68
+  store i48 0, ptr %i.ac, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %6, i64 136
   %i.ae = getelementptr inbounds nuw i8, ptr %6, i64 144 ; 2 uses
   store ptr null, ptr %i.ae, align 8, !tbaa !68
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 240
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.ad, i8 0, i64 14, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, i8 0, i64 16, i1 false)
+  store i48 0, ptr %7, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %6, i64 240
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %8, i8 0, i64 16, i1 false)
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 4 uses
   %i.ag = load atomic ptr, ptr %i.af acquire, align 8 ; 3 uses
   %.not46 = icmp eq ptr %i.ag, %i.c
@@ -1103,7 +1107,7 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 ; Function Attrs: mustprogress uwtable
 define void @_ZN7rocksdb11WriteThread22WaitForMemTableWritersEv(ptr noundef nonnull align 8 dereferenceable(440) %0) local_unnamed_addr #3 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"struct.rocksdb::WriteThread::Writer", align 8 ; 19 uses
+  %1 = alloca %"struct.rocksdb::WriteThread::Writer", align 8 ; 20 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
   %i.b = load atomic ptr, ptr %i.a seq_cst, align 8
   %i.c = icmp eq ptr %i.b, null
@@ -1126,12 +1130,14 @@ bb.b:                                             ; preds = %bb.a
   store i64 72057594037927935, ptr %i.i, align 8, !tbaa !67
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 120
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 128 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.j, i8 0, i64 6, i1 false)
+  store ptr null, ptr %i.k, align 8, !tbaa !68
+  store i48 0, ptr %i.j, align 8
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 136
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 2 uses
   store ptr null, ptr %i.l, align 8, !tbaa !68
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 240
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(14) %i.k, i8 0, i64 14, i1 false)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false)
+  store i48 0, ptr %2, align 8
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 240
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, i8 0, i64 16, i1 false)
   %i.m = invoke noundef zeroext i1 @_ZN7rocksdb11WriteThread7LinkOneEPNS0_6WriterEPSt6atomicIS2_E(ptr noundef nonnull align 8 dereferenceable(440) %0, ptr noundef nonnull %1, ptr noundef nonnull %i.a)
           to label %bb.c unwind label %bb.e
 

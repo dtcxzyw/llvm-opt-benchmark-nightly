@@ -205,7 +205,7 @@ bb.cr:                                            ; preds = %.lr.ph.i34.i
 
 bb.cs:                                            ; preds = %bb.cr
   %i.ri = getelementptr inbounds nuw i8, ptr %i.rh, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.ri, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.ri, align 1
   %i.rj = getelementptr inbounds nuw i8, ptr %i.rh, i64 8
   store i64 %.0351485.i.i, ptr %i.rj, align 8, !tbaa !401
   %i.rk = getelementptr inbounds nuw i8, ptr %i.rh, i64 16
@@ -608,7 +608,7 @@ bb.ep:                                            ; preds = %sbuf_clear.exit211.
 
 bb.eq:                                            ; preds = %bb.ep
   %i.aaj = getelementptr inbounds nuw i8, ptr %i.aai, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.aaj, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.aaj, align 1
   %i.aak = getelementptr inbounds nuw i8, ptr %i.aai, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.aak, align 8, !tbaa !401
   %i.aal = getelementptr inbounds nuw i8, ptr %i.aai, i64 16
@@ -710,7 +710,7 @@ bb.ev:                                            ; preds = %sbuf_clear.exit211.
 
 bb.ew:                                            ; preds = %bb.ev
   %i.abt = getelementptr inbounds nuw i8, ptr %i.abs, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.abt, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.abt, align 1
   %i.abu = getelementptr inbounds nuw i8, ptr %i.abs, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.abu, align 8, !tbaa !401
   %i.abv = getelementptr inbounds nuw i8, ptr %i.abs, i64 16
@@ -820,7 +820,7 @@ bb.fd:                                            ; preds = %bb.fc
 
 bb.fe:                                            ; preds = %bb.fd
   %i.ade = getelementptr inbounds nuw i8, ptr %i.add, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.ade, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.ade, align 1
   %i.adf = getelementptr inbounds nuw i8, ptr %i.add, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.adf, align 8, !tbaa !401
   %i.adg = getelementptr inbounds nuw i8, ptr %i.add, i64 16
@@ -850,7 +850,7 @@ bb.fg:                                            ; preds = %bb.ff
 
 bb.fh:                                            ; preds = %bb.fg
   %i.adm = getelementptr inbounds nuw i8, ptr %i.adl, i64 33
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.adm, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.adm, align 1
   %i.adn = getelementptr inbounds nuw i8, ptr %i.adl, i64 8
   store i64 %.4355.ph.i.i.ph, ptr %i.adn, align 8, !tbaa !401
   %i.ado = getelementptr inbounds nuw i8, ptr %i.adl, i64 16
@@ -1253,7 +1253,7 @@ bb.f:                                             ; preds = %bb.a, %bbcode_style
 define internal fastcc noundef zeroext i1 @tty_read_timeout(ptr nofree noundef captures(none) %0, i64 noundef %1, ptr nofree noundef nonnull writeonly captures(none) %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca [2 x i8], align 1                 ; 7 uses
-  %i.b = alloca [5 x i8], align 1                 ; 12 uses
+  %i.b = alloca [5 x i8], align 8                 ; 13 uses
   %i.c = alloca i64, align 8                      ; 4 uses
   %i.d = alloca i8, align 1                       ; 14 uses
   %i.e = alloca i8, align 1                       ; 4 uses
@@ -1374,9 +1374,9 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #28
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 3 uses
-  store i32 0, ptr %3, align 1
-  store i8 %i.n, ptr %i.b, align 1, !tbaa !48
+  store i40 0, ptr %i.b, align 8
+  store i8 %i.n, ptr %i.b, align 8, !tbaa !48
+  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 1 ; 2 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 3 uses
   %i.ar = load i64, ptr %i.aq, align 8, !tbaa !177
   %i.as = call fastcc zeroext i1 @tty_readc_noblock(ptr noundef nonnull %0, ptr noundef %3, i64 noundef %i.ar)
@@ -1407,12 +1407,12 @@ bb.t:                                             ; preds = %bb.s, %bb.r, %bb.q,
   %.0.i = phi i64 [ 1, %bb.o ], [ %spec.select.i18, %bb.s ], [ 3, %bb.r ], [ 2, %bb.q ], [ 2, %bb.p ] ; 5 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.b, i64 %.0.i
   store i8 0, ptr %i.bb, align 1, !tbaa !48
-  %i.bc = load i8, ptr %i.b, align 1, !tbaa !48
+  %i.bc = load i8, ptr %i.b, align 8, !tbaa !48
   %i.bd = zext i8 %i.bc to i32
   %i.be = load i8, ptr %3, align 1, !tbaa !48
   %i.bf = zext i8 %i.be to i32
   %i.bg = getelementptr inbounds nuw i8, ptr %i.b, i64 2
-  %i.bh = load i8, ptr %i.bg, align 1, !tbaa !48
+  %i.bh = load i8, ptr %i.bg, align 2, !tbaa !48
   %i.bi = zext i8 %i.bh to i32
   %i.bj = getelementptr inbounds nuw i8, ptr %i.b, i64 3
   %i.bk = load i8, ptr %i.bj, align 1, !tbaa !48
@@ -1815,19 +1815,19 @@ editor_auto_indent.exit:                          ; preds = %ic_starts_with.exit
 ; Function Attrs: nounwind uwtable
 define internal fastcc void @edit_insert_unicode(ptr noundef nonnull %0, ptr noundef nonnull %1, i32 noundef %2) unnamed_addr #0 {
 bb.a:
-  %i.a = alloca [5 x i8], align 4                 ; 13 uses
+  %i.a = alloca [5 x i8], align 8                 ; 14 uses
   tail call fastcc void @editor_start_modify(ptr noundef %1)
   %i.b = load ptr, ptr %1, align 8, !tbaa !217
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !222
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) %i.a, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.a, align 8
   %i.e = icmp ult i32 %2, 128
   br i1 %i.e, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.f = trunc nuw nsw i32 %2 to i8
-  store i8 %i.f, ptr %i.a, align 4, !tbaa !48
+  store i8 %i.f, ptr %i.a, align 8, !tbaa !48
   br label %sbuf_insert_unicode_at.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -1838,7 +1838,7 @@ bb.d:                                             ; preds = %bb.c
   %i.h = lshr i32 %2, 6
   %i.i = trunc nuw nsw i32 %i.h to i8
   %i.j = or disjoint i8 %i.i, -64
-  store i8 %i.j, ptr %i.a, align 4, !tbaa !48
+  store i8 %i.j, ptr %i.a, align 8, !tbaa !48
   %i.k = trunc i32 %2 to i8
   %i.l = and i8 %i.k, 63
   %i.m = or disjoint i8 %i.l, -128
@@ -1854,7 +1854,7 @@ bb.f:                                             ; preds = %bb.e
   %i.p = lshr i32 %2, 12
   %i.q = trunc nuw nsw i32 %i.p to i8
   %i.r = or disjoint i8 %i.q, -32
-  store i8 %i.r, ptr %i.a, align 4, !tbaa !48
+  store i8 %i.r, ptr %i.a, align 8, !tbaa !48
   %i.s = lshr i32 %2, 6
   %i.t = trunc i32 %i.s to i8
   %i.u = and i8 %i.t, 63
@@ -1879,7 +1879,9 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.ad = trunc i32 %2 to i8
-  store i8 %i.ad, ptr %i.a, align 4, !tbaa !48
+  store i8 %i.ad, ptr %i.a, align 8, !tbaa !48
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 1
+  store i8 0, ptr %3, align 1, !tbaa !48
   br label %sbuf_insert_unicode_at.exit
 
 unicode_is_raw.exit.i.i:                          ; preds = %bb.h
@@ -1896,7 +1898,7 @@ unicode_is_raw.exit.i.i:                          ; preds = %bb.h
   %i.ao = insertelement <4 x i8> %i.an, i8 %i.ak, i64 3
   %i.ap = and <4 x i8> %i.ao, <i8 -1, i8 63, i8 63, i8 63>
   %i.aq = or disjoint <4 x i8> %i.ap, <i8 -16, i8 -128, i8 -128, i8 -128>
-  store <4 x i8> %i.aq, ptr %i.a, align 4, !tbaa !48
+  store <4 x i8> %i.aq, ptr %i.a, align 8, !tbaa !48
   br label %sbuf_insert_unicode_at.exit
 
 sbuf_insert_unicode_at.exit:                      ; preds = %bb.b, %bb.d, %bb.f, %bb.g, %bb.i, %unicode_is_raw.exit.i.i

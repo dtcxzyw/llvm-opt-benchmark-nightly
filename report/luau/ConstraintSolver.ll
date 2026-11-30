@@ -204,7 +204,7 @@ bb.j:                                             ; preds = %_ZNSt6vectorIN4Luau
   store i8 1, ptr %i.er, align 8, !tbaa !483
   %i.es = getelementptr inbounds nuw i8, ptr %0, i64 897
   %i.et = getelementptr inbounds nuw i8, ptr %0, i64 903
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.es, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.es, align 1
   store i8 1, ptr %i.et, align 1, !tbaa !484
   %i.eu = getelementptr inbounds nuw i8, ptr %0, i64 904
   store i8 0, ptr %i.eu, align 8, !tbaa !485
@@ -607,7 +607,7 @@ bb.i:                                             ; preds = %_ZNSt6vectorIN4Luau
   store i8 1, ptr %i.de, align 8, !tbaa !483
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 897
   %i.dg = getelementptr inbounds nuw i8, ptr %0, i64 903
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.df, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.df, align 1
   store i8 1, ptr %i.dg, align 1, !tbaa !484
   %i.dh = getelementptr inbounds nuw i8, ptr %0, i64 904
   store i8 0, ptr %i.dh, align 8, !tbaa !485
@@ -1010,10 +1010,12 @@ declare void @_ZN4Luau9DcrLogger29prepareGeneralizationSnapshotENSt7__cxx1112bas
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr dso_local void @_ZN4Luau8toStringB5cxx11EPKNS_4TypeE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef %1) local_unnamed_addr #9 comdat personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"struct.Luau::ToStringOptions", align 8 ; 27 uses
+  %2 = alloca %"struct.Luau::ToStringOptions", align 8 ; 28 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #34
+  store i8 0, ptr %2, align 8, !tbaa !483
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 1
   %i.a = getelementptr inbounds nuw i8, ptr %2, i64 7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(7) %2, i8 0, i64 7, i1 false)
+  store i48 0, ptr %3, align 1
   store i8 1, ptr %i.a, align 1, !tbaa !484
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i8 0, ptr %i.b, align 8, !tbaa !485

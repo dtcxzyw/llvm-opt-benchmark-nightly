@@ -28,19 +28,21 @@ target triple = "x86_64-unknown-linux-gnu"
 define internal fastcc void @_RINvMs0_Cs3Kwrwkha1e5_13pingora_proxyNtB6_7Session3newINtNtCsexYYUdYSQU6_5alloc5boxed3BoxNtNtNtNtCskeugdADtBsi_12pingora_core9protocols4http6server7SessionEEB6_(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(248) %0, ptr noalias noundef nonnull align 8 %1, ptr noundef nonnull align 8 %2, ptr noundef nonnull %3) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 4 uses
-  %i.b = alloca [72 x i8], align 8                ; 9 uses
+  %i.b = alloca [72 x i8], align 8                ; 10 uses
   %i.c = alloca [8 x i8], align 8                 ; 2 uses
   store ptr %3, ptr %i.c, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %.sroa.612.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %.sroa.612.0..sroa_idx, i8 0, i64 28, i1 false)
-  %.sroa.713.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.b, i64 52
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(14) %.sroa.713.0..sroa_idx.a, i8 0, i64 14, i1 false)
   store i64 0, ptr %i.b, align 8
-  %.sroa.410.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.410.0..sroa_idx, align 8
-  %.sroa.511.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  store i64 0, ptr %.sroa.511.0..sroa_idx.a, align 8
+  %.sroa.713.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  store ptr inttoptr (i64 1 to ptr), ptr %.sroa.713.0..sroa_idx.a, align 8
+  %.sroa.511.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  store i64 0, ptr %.sroa.511.0..sroa_idx, align 8
+  %.sroa.410.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 52
+  store i56 0, ptr %.sroa.410.0..sroa_idx, align 4
+  %.sroa.511.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.b, i64 59
+  store i56 0, ptr %.sroa.511.0..sroa_idx.a, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   invoke void @_RNvMNtNtCskeugdADtBsi_12pingora_core7modules4httpNtB2_11HttpModules9build_ctx(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.a, ptr noundef nonnull align 8 %2)
           to label %bb.d unwind label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtCs3Kwrwkha1e5_13pingora_proxy17SubrequestSpawnerEEBZ_.exit

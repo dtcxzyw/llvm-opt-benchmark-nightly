@@ -205,7 +205,9 @@ bb.f:                                             ; preds = %bb.c
   %i.v = load i32, ptr %i.u, align 8, !tbaa !77
   store i32 %i.v, ptr %i.t, align 8, !tbaa !78
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 20
-  store i32 0, ptr %i.w, align 4
+  store i8 0, ptr %i.w, align 4, !tbaa !23
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 21
+  store i24 0, ptr %3, align 1
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %hd_ringbuf_get.exit
@@ -608,17 +610,17 @@ bb.c:                                             ; preds = %bb.b
   %i.o = load i64, ptr %i.n, align 8, !tbaa !22
   %i.p = getelementptr inbounds nuw i8, ptr %6, i64 20
   %i.q = load i8, ptr %i.p, align 4, !tbaa !23
-  %.sroa.6.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 33
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.6.0..sroa_idx.i.i, i8 0, i64 7, i1 false)
   store ptr %i.g, ptr %1, align 8, !tbaa !24
-  %.sroa.2.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %i.k, ptr %.sroa.2.0..sroa_idx.i.i.a, align 8, !tbaa !24
-  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 %i.m, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !25
-  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 %i.o, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !tbaa !25
-  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i8 %i.q, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !tbaa !26
+  %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store ptr %i.k, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !tbaa !24
+  %.sroa.2.0..sroa_idx.i.i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i64 %i.m, ptr %.sroa.2.0..sroa_idx.i.i.a, align 8, !tbaa !25
+  %.sroa.3.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store i64 %i.o, ptr %.sroa.3.0..sroa_idx.i.i, align 8, !tbaa !25
+  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store i8 %i.q, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !tbaa !26
+  %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 33
+  store i56 0, ptr %.sroa.5.0..sroa_idx.i.i, align 1
   br label %nghttp2_hd_inflate_hd2.exit
 
 nghttp2_hd_inflate_hd2.exit:                      ; preds = %bb.a, %bb.b, %bb.c
@@ -655,17 +657,17 @@ bb.c:                                             ; preds = %bb.b
   %i.o = load i64, ptr %i.n, align 8, !tbaa !22
   %i.p = getelementptr inbounds nuw i8, ptr %6, i64 20
   %i.q = load i8, ptr %i.p, align 4, !tbaa !23
-  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 33
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.6.0..sroa_idx.i, i8 0, i64 7, i1 false)
   store ptr %i.g, ptr %1, align 8, !tbaa !24
-  %.sroa.2.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %i.k, ptr %.sroa.2.0..sroa_idx.i.a, align 8, !tbaa !24
-  %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 %i.m, ptr %.sroa.3.0..sroa_idx.i, align 8, !tbaa !25
-  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 %i.o, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !25
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i8 %i.q, ptr %.sroa.5.0..sroa_idx.i, align 8, !tbaa !26
+  %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store ptr %i.k, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !24
+  %.sroa.2.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i64 %i.m, ptr %.sroa.2.0..sroa_idx.i.a, align 8, !tbaa !25
+  %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store i64 %i.o, ptr %.sroa.3.0..sroa_idx.i, align 8, !tbaa !25
+  %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store i8 %i.q, ptr %.sroa.4.0..sroa_idx.i, align 8, !tbaa !26
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 33
+  store i56 0, ptr %.sroa.5.0..sroa_idx.i, align 1
   br label %nghttp2_hd_inflate_hd3.exit
 
 nghttp2_hd_inflate_hd3.exit:                      ; preds = %bb.a, %bb.b, %bb.c
@@ -702,17 +704,17 @@ bb.c:                                             ; preds = %bb.b
   %i.o = load i64, ptr %i.n, align 8, !tbaa !22
   %i.p = getelementptr inbounds nuw i8, ptr %6, i64 20
   %i.q = load i8, ptr %i.p, align 4, !tbaa !23
-  %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 33
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.6.0..sroa_idx, i8 0, i64 7, i1 false)
   store ptr %i.g, ptr %1, align 8, !tbaa !24
-  %.sroa.2.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  store ptr %i.k, ptr %.sroa.2.0..sroa_idx.a, align 8, !tbaa !24
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
-  store i64 %i.m, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !25
-  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 %i.o, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !25
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i8 %i.q, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !26
+  %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store ptr %i.k, ptr %.sroa.2.0..sroa_idx, align 8, !tbaa !24
+  %.sroa.2.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %1, i64 16
+  store i64 %i.m, ptr %.sroa.2.0..sroa_idx.a, align 8, !tbaa !25
+  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24
+  store i64 %i.o, ptr %.sroa.3.0..sroa_idx, align 8, !tbaa !25
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 32
+  store i8 %i.q, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !26
+  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 33
+  store i56 0, ptr %.sroa.5.0..sroa_idx, align 1
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a
@@ -1115,11 +1117,13 @@ hd_ringbuf_get.exit.i.i:                          ; preds = %bb.bu
   %i.jk = load i64, ptr %i.af, align 8, !tbaa !40, !noalias !111
   %i.jl = and i64 %i.jj, %i.jk
   %i.jm = getelementptr inbounds nuw [8 x i8], ptr %i.jh, i64 %i.jl
-  %i.jn = load ptr, ptr %i.jm, align 8, !tbaa !63, !noalias !111 ; 3 uses
+  %i.jn = load ptr, ptr %i.jm, align 8, !tbaa !63, !noalias !111 ; 4 uses
   %i.jo = load <2 x ptr>, ptr %i.jn, align 8, !tbaa !73
-  %.sroa.6.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.jn, i64 16
-  %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.jn, i64 20
-  %.sroa.7.0.copyload.i = load i32, ptr %.sroa.7.0..sroa_idx.i, align 4
+  %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.jn, i64 16
+  %.sroa.6.0..sroa_idx.i.a = getelementptr inbounds nuw i8, ptr %i.jn, i64 20
+  %.sroa.7.0.copyload.i = load i8, ptr %.sroa.6.0..sroa_idx.i.a, align 4, !tbaa !26
+  %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.jn, i64 21
+  %.sroa.8.0.copyload.i = load i24, ptr %.sroa.7.0..sroa_idx.i, align 1
   br label %.thread352
 
 bb.bw:                                            ; preds = %bb.bt
@@ -1131,15 +1135,18 @@ bb.bw:                                            ; preds = %bb.bt
   br label %.thread352
 
 .thread352:                                       ; preds = %bb.bw, %hd_ringbuf_get.exit.i.i
-  %.sroa.7.0.i = phi i32 [ %.sroa.7.0.copyload.i, %hd_ringbuf_get.exit.i.i ], [ 0, %bb.bw ]
-  %.sroa.6.0.in.i = phi ptr [ %.sroa.6.0..sroa_idx.i.a, %hd_ringbuf_get.exit.i.i ], [ %i.jr, %bb.bw ]
+  %.sroa.8.0.i = phi i24 [ %.sroa.8.0.copyload.i, %hd_ringbuf_get.exit.i.i ], [ 0, %bb.bw ]
+  %.sroa.7.0.i = phi i8 [ %.sroa.7.0.copyload.i, %hd_ringbuf_get.exit.i.i ], [ 0, %bb.bw ]
+  %.sroa.6.0.in.i = phi ptr [ %.sroa.6.0..sroa_idx.i, %hd_ringbuf_get.exit.i.i ], [ %i.jr, %bb.bw ]
   %i.ju = phi <2 x ptr> [ %i.jo, %hd_ringbuf_get.exit.i.i ], [ %i.jt, %bb.bw ]
   %.sroa.6.0.i = load i32, ptr %.sroa.6.0.in.i, align 8, !tbaa !74
   store <2 x ptr> %i.ju, ptr %1, align 8, !tbaa !73
   %.sroa.6.0..sroa_idx6.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i32 %.sroa.6.0.i, ptr %.sroa.6.0..sroa_idx6.i, align 8, !tbaa !74
   %.sroa.7.0..sroa_idx8.i = getelementptr inbounds nuw i8, ptr %1, i64 20
-  store i32 %.sroa.7.0.i, ptr %.sroa.7.0..sroa_idx8.i, align 4
+  store i8 %.sroa.7.0.i, ptr %.sroa.7.0..sroa_idx8.i, align 4, !tbaa !26
+  %.sroa.8.0..sroa_idx10.i = getelementptr inbounds nuw i8, ptr %1, i64 21
+  store i24 %.sroa.8.0.i, ptr %.sroa.8.0..sroa_idx10.i, align 1
   store i32 2, ptr %i.j, align 4, !tbaa !56
   %i.jv = load i32, ptr %2, align 4, !tbaa !74
   %i.jw = or i32 %i.jv, 2
@@ -1542,7 +1549,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
 ; Function Attrs: nounwind uwtable
 define internal fastcc range(i32 -901, 1) i32 @hd_inflate_commit_indname(ptr nofree noundef captures(none) %0, ptr nofree noundef writeonly captures(none) %1) unnamed_addr #0 {
 bb.a:
-  %2 = alloca %struct.nghttp2_hd_nv, align 8      ; 8 uses
+  %2 = alloca %struct.nghttp2_hd_nv, align 8      ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #11
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 192
   %i.b = load i64, ptr %i.a, align 8, !tbaa !90   ; 4 uses
@@ -1581,8 +1588,8 @@ hd_ringbuf_get.exit.i:                            ; preds = %bb.d
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !63, !noalias !119 ; 3 uses
   %.sroa.0.0.copyload13 = load ptr, ptr %i.r, align 8, !tbaa !73
   %.sroa.6.0..sroa_idx16 = getelementptr inbounds nuw i8, ptr %i.r, i64 16
-  %.sroa.7.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %i.r, i64 20
-  %.sroa.7.0.copyload19 = load i32, ptr %.sroa.7.0..sroa_idx18, align 4
+  %.sroa.7.0..sroa_idx18 = getelementptr inbounds nuw i8, ptr %i.r, i64 21
+  %.sroa.8.0.copyload21 = load i24, ptr %.sroa.7.0..sroa_idx18, align 1
   br label %nghttp2_hd_table_get.exit
 
 bb.f:                                             ; preds = %bb.c
@@ -1591,7 +1598,7 @@ bb.f:                                             ; preds = %bb.c
   br label %nghttp2_hd_table_get.exit
 
 nghttp2_hd_table_get.exit:                        ; preds = %hd_ringbuf_get.exit.i, %bb.f
-  %.sroa.7.0 = phi i32 [ %.sroa.7.0.copyload19, %hd_ringbuf_get.exit.i ], [ 0, %bb.f ]
+  %.sroa.8.0 = phi i24 [ %.sroa.8.0.copyload21, %hd_ringbuf_get.exit.i ], [ 0, %bb.f ]
   %.sroa.6.0.in = phi ptr [ %.sroa.6.0..sroa_idx16, %hd_ringbuf_get.exit.i ], [ %i.t, %bb.f ]
   %.sroa.0.0 = phi ptr [ %.sroa.0.0.copyload13, %hd_ringbuf_get.exit.i ], [ %i.s, %bb.f ] ; 4 uses
   %.sroa.6.0 = load i32, ptr %.sroa.6.0.in, align 8, !tbaa !74
@@ -1599,13 +1606,14 @@ nghttp2_hd_table_get.exit:                        ; preds = %hd_ringbuf_get.exit
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i32 %.sroa.6.0, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !74
-  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %2, i64 20 ; 2 uses
-  store i32 %.sroa.7.0, ptr %.sroa.7.0..sroa_idx.a, align 4
+  %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 20
+  %.sroa.7.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %2, i64 21
+  store i24 %.sroa.8.0, ptr %.sroa.7.0..sroa_idx.a, align 1
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 234
   %i.v = load i8, ptr %i.u, align 2, !tbaa !60
   %.not = icmp ne i8 %i.v, 0
   %. = zext i1 %.not to i8
-  store i8 %., ptr %.sroa.7.0..sroa_idx.a, align 4, !tbaa !23
+  store i8 %., ptr %.sroa.7.0..sroa_idx, align 4, !tbaa !23
   tail call void @nghttp2_rcbuf_incref(ptr noundef %.sroa.0.0) #11
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 2 uses
   %i.x = load ptr, ptr %i.w, align 8, !tbaa !67   ; 2 uses

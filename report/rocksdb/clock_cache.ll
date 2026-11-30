@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %.critedge44
 _ZNK7rocksdb11clock_cache20ClockHandleBasicData8FreeDataEPNS_15MemoryAllocatorE.exit: ; preds = %.critedge44, %bb.m
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.am, align 8, !tbaa !105, !alias.scope !264
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !264
+  store i48 0, ptr %0, align 8, !alias.scope !264
   br label %.critedge42
 
 .thread:                                          ; preds = %bb.l
@@ -239,7 +239,7 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.p, %bb.o
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.at, align 8, !tbaa !105, !alias.scope !265
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !265
+  store i48 0, ptr %0, align 8, !alias.scope !265
   br label %.critedge42
 
 bb.r:                                             ; preds = %_ZN7rocksdb6StatusD2Ev.exit51
@@ -265,7 +265,7 @@ bb.t:                                             ; preds = %bb.s
 _ZNK7rocksdb11clock_cache20ClockHandleBasicData8FreeDataEPNS_15MemoryAllocatorE.exit54: ; preds = %bb.s, %bb.t
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.bd, align 8, !tbaa !105, !alias.scope !266
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !266
+  store i48 0, ptr %0, align 8, !alias.scope !266
   br label %.critedge42
 
 bb.u:                                             ; preds = %.thread, %bb.r
@@ -668,7 +668,7 @@ bb.o:                                             ; preds = %.critedge44
 _ZNK7rocksdb11clock_cache20ClockHandleBasicData8FreeDataEPNS_15MemoryAllocatorE.exit: ; preds = %.critedge44, %bb.o
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.ap, align 8, !tbaa !105, !alias.scope !284
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !284
+  store i48 0, ptr %0, align 8, !alias.scope !284
   br label %.critedge42
 
 .thread:                                          ; preds = %bb.n
@@ -702,7 +702,7 @@ bb.r:                                             ; preds = %bb.q
 bb.s:                                             ; preds = %bb.r, %bb.q
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.aw, align 8, !tbaa !105, !alias.scope !285
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !285
+  store i48 0, ptr %0, align 8, !alias.scope !285
   br label %.critedge42
 
 bb.t:                                             ; preds = %_ZN7rocksdb6StatusD2Ev.exit51
@@ -728,7 +728,7 @@ bb.v:                                             ; preds = %bb.u
 _ZNK7rocksdb11clock_cache20ClockHandleBasicData8FreeDataEPNS_15MemoryAllocatorE.exit54: ; preds = %bb.u, %bb.v
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.bg, align 8, !tbaa !105, !alias.scope !286
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !286
+  store i48 0, ptr %0, align 8, !alias.scope !286
   br label %.critedge42
 
 bb.w:                                             ; preds = %.thread, %bb.t
@@ -1131,7 +1131,7 @@ bb.a:
   %18 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
   %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
-  %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
+  %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
   %23 = alloca %"class.std::__cxx11::basic_string", align 8 ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #30
@@ -1534,9 +1534,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i11
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #30
   %i.hw = getelementptr inbounds nuw i8, ptr %21, i64 16 ; 6 uses
   store ptr %i.hw, ptr %21, align 8, !tbaa !61, !alias.scope !369
+  store i24 3158069, ptr %i.hw, align 8
   %i.hx = getelementptr inbounds nuw i8, ptr %21, i64 8
   store i64 3, ptr %i.hx, align 8, !tbaa !52, !alias.scope !369
-  store <4 x i8> <i8 53, i8 48, i8 48, i8 0>, ptr %i.hw, align 8, !tbaa !53
+  %24 = getelementptr inbounds nuw i8, ptr %21, i64 19
+  store i8 0, ptr %24, align 1, !tbaa !53
   invoke void @_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_S9_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %5, ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %21)
           to label %bb.bh unwind label %bb.di
 
@@ -1939,7 +1941,7 @@ bb.ax:                                            ; preds = %bb.ar, %bb.au, %bb.
 bb.ay:                                            ; preds = %bb.ax, %bb.ap
   %i.hp = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.hp, align 8, !tbaa !105, !alias.scope !435
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !435
+  store i48 0, ptr %0, align 8, !alias.scope !435
   br label %bb.az
 
 .critedge:                                        ; preds = %bb.av, %bb.aw
@@ -2342,7 +2344,7 @@ bb.ax:                                            ; preds = %bb.ar, %bb.au, %bb.
 bb.ay:                                            ; preds = %bb.ax, %bb.ap
   %i.ho = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr null, ptr %i.ho, align 8, !tbaa !105, !alias.scope !452
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, i8 0, i64 6, i1 false), !alias.scope !452
+  store i48 0, ptr %0, align 8, !alias.scope !452
   br label %bb.az
 
 .critedge:                                        ; preds = %bb.av, %bb.aw

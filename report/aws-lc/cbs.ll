@@ -205,7 +205,9 @@ CBS_is_valid_asn1_integer.exit:                   ; preds = %bb.e
 iter.check:                                       ; preds = %CBS_is_valid_asn1_integer.exit, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #17
   %.lobit = ashr i8 %i.m, 7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8) %i.c, i8 %.lobit, i64 8, i1 false)
+  %3 = zext i8 %.lobit to i64
+  %4 = mul nuw i64 %3, 72340172838076673
+  store i64 %4, ptr %i.c, align 8
   %i.u = getelementptr i8, ptr %i.i, i64 %i.g     ; 3 uses
   %min.iters.check = icmp ult i64 %i.k, 8
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check
@@ -608,7 +610,9 @@ CBS_is_valid_asn1_integer.exit.i:                 ; preds = %bb.g
 iter.check:                                       ; preds = %CBS_is_valid_asn1_integer.exit.i, %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #17
   %.lobit.i = ashr i8 %i.p, 7
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(8) %i.c, i8 %.lobit.i, i64 8, i1 false)
+  %6 = zext i8 %.lobit.i to i64
+  %7 = mul nuw i64 %6, 72340172838076673
+  store i64 %7, ptr %i.c, align 8
   %i.x = getelementptr i8, ptr %i.l, i64 %i.j     ; 3 uses
   %min.iters.check = icmp ult i64 %i.n, 8
   br i1 %min.iters.check, label %vec.epilog.scalar.ph.preheader, label %vector.main.loop.iter.check

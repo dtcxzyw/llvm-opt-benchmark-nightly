@@ -101,7 +101,7 @@ target triple = "x86_64-pc-linux-gnu"
 define internal void @MultiXactShmemRequest(ptr nofree readnone captures(none) %0) #0 {
 bb.a:
   %1 = alloca %struct.ShmemStructOpts, align 8    ; 5 uses
-  %2 = alloca %struct.SlruOpts, align 8           ; 14 uses
+  %2 = alloca %struct.SlruOpts, align 8           ; 15 uses
   %3 = alloca %struct.SlruOpts, align 8           ; 15 uses
   %i.a = load i32, ptr @MaxBackends, align 4
   %i.b = load i32, ptr @max_prepared_xacts, align 4
@@ -138,9 +138,11 @@ bb.a:
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 64
   store ptr @.str.43, ptr %i.u, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 72
-  %i.w = getelementptr inbounds nuw i8, ptr %2, i64 80
-  store i64 0, ptr %i.v, align 8
-  store ptr @MultiXactOffsetPagePrecedes, ptr %i.w, align 8
+  store i8 0, ptr %i.v, align 8
+  %i.w = getelementptr inbounds nuw i8, ptr %2, i64 73
+  store i56 0, ptr %i.w, align 1
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 80
+  store ptr @MultiXactOffsetPagePrecedes, ptr %4, align 8
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 88
   store ptr @MultiXactOffsetIoErrorDetail, ptr %i.x, align 8
   %i.y = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -167,7 +169,7 @@ bb.a:
   %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 72
   store i8 1, ptr %i.ai, align 8
   %i.aj = getelementptr inbounds nuw i8, ptr %3, i64 73
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %i.aj, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.aj, align 1
   %i.ak = getelementptr inbounds nuw i8, ptr %3, i64 80
   store ptr @MultiXactMemberPagePrecedes, ptr %i.ak, align 8
   %i.al = getelementptr inbounds nuw i8, ptr %3, i64 88

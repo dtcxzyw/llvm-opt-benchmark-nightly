@@ -205,9 +205,11 @@ _ZNSt6vectorIhSaIhEED2Ev.exit37:                  ; preds = %_ZNSt12_Vector_base
 ; Function Attrs: mustprogress uwtable
 define hidden noundef zeroext i1 @_ZN2cv17QRCodeEncoderImpl11encodeAlphaERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorIhSaIhEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(608) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(24) %2) local_unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
-  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 5 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store <4 x i8> <i8 0, i8 0, i8 1, i8 0>, ptr %i.a, align 1
+  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 6 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1
+  store i24 256, ptr %i.b, align 1
+  store i8 0, ptr %i.a, align 1, !tbaa !16
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !95
   %i.e = load ptr, ptr %2, align 8, !tbaa !95     ; 2 uses
@@ -215,7 +217,7 @@ _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
   %i.g = ptrtoint ptr %i.e to i64
   %i.h = sub i64 %i.f, %i.g
   %i.i = getelementptr inbounds i8, ptr %i.e, i64 %i.h
-  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %i.b)
+  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %3)
           to label %_ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit unwind label %_ZNSt6vectorIhSaIhEED2Ev.exit12.i
 
 common.resume:                                    ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit12.i69, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i59, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i49, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i
@@ -618,9 +620,11 @@ _ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit22: ; preds = %.lr.ph
 ; Function Attrs: mustprogress uwtable
 define hidden noundef zeroext i1 @_ZN2cv17QRCodeEncoderImpl13encodeNumericERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorIhSaIhEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(608) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(24) %2) local_unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
-  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 5 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store <4 x i8> <i8 0, i8 0, i8 0, i8 1>, ptr %i.a, align 1, !tbaa !16
+  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 6 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1
+  store i24 65536, ptr %i.b, align 1
+  store i8 0, ptr %i.a, align 1, !tbaa !16
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !95
   %i.e = load ptr, ptr %2, align 8, !tbaa !95     ; 2 uses
@@ -628,7 +632,7 @@ _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
   %i.g = ptrtoint ptr %i.e to i64
   %i.h = sub i64 %i.f, %i.g
   %i.i = getelementptr inbounds i8, ptr %i.e, i64 %i.h
-  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %i.b)
+  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %3)
           to label %_ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit unwind label %_ZNSt6vectorIhSaIhEED2Ev.exit12.i
 
 common.resume:                                    ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit12.i70, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i64, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i
@@ -835,9 +839,11 @@ bb.i:                                             ; preds = %bb.h
 ; Function Attrs: mustprogress uwtable
 define hidden noundef zeroext i1 @_ZN2cv17QRCodeEncoderImpl9encodeECIERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorIhSaIhEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(608) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(24) %2) local_unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
-  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 5 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store <4 x i8> <i8 0, i8 1, i8 1, i8 1>, ptr %i.a, align 1, !tbaa !16
+  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 6 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1
+  store i24 65793, ptr %i.b, align 1
+  store i8 0, ptr %i.a, align 1, !tbaa !16
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !95
   %i.e = load ptr, ptr %2, align 8, !tbaa !95     ; 2 uses
@@ -845,7 +851,7 @@ _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
   %i.g = ptrtoint ptr %i.e to i64
   %i.h = sub i64 %i.f, %i.g
   %i.i = getelementptr inbounds i8, ptr %i.e, i64 %i.h
-  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %i.b)
+  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %3)
           to label %_ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit unwind label %_ZNSt6vectorIhSaIhEED2Ev.exit12.i
 
 common.resume:                                    ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit12.i34, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i28, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i
@@ -880,22 +886,18 @@ _ZNSt6vectorIhSaIhEED2Ev.exit12.i28:              ; preds = %_ZN2cvL14writeDecNu
 
 _ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit29: ; preds = %_ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit
   tail call void @_ZdlPvm(ptr noundef nonnull %i.k, i64 noundef 1) #29
-  %i.t = tail call noalias noundef nonnull dereferenceable(7) ptr @_Znwm(i64 noundef 7) #30 ; 8 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.t, i64 7
-  %4 = getelementptr inbounds nuw i8, ptr %i.t, i64 5
-  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 6
-  store i8 0, ptr %i.u, align 1
-  store i8 1, ptr %4, align 1, !tbaa !16
-  %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 4
-  store i8 0, ptr %i.v, align 1, !tbaa !16
-  store <4 x i8> <i8 0, i8 0, i8 1, i8 1>, ptr %i.t, align 1, !tbaa !16
+  %i.t = tail call noalias noundef nonnull dereferenceable(7) ptr @_Znwm(i64 noundef 7) #30 ; 6 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 7
+  %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 1
+  store i48 4295033088, ptr %i.v, align 1
+  store i8 0, ptr %i.t, align 1, !tbaa !16
   %i.w = load ptr, ptr %i.c, align 8, !tbaa !95
   %i.x = load ptr, ptr %2, align 8, !tbaa !95     ; 2 uses
   %i.y = ptrtoint ptr %i.w to i64
   %i.z = ptrtoint ptr %i.x to i64
   %i.aa = sub i64 %i.y, %i.z
   %i.ab = getelementptr inbounds i8, ptr %i.x, i64 %i.aa
-  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.ab, ptr nonnull %i.t, ptr nonnull %3)
+  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.ab, ptr nonnull %i.t, ptr nonnull %i.u)
           to label %_ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit35 unwind label %_ZNSt6vectorIhSaIhEED2Ev.exit12.i34
 
 _ZNSt6vectorIhSaIhEED2Ev.exit12.i34:              ; preds = %_ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit29
@@ -1117,9 +1119,11 @@ _ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit45: ; preds = %.lr.ph
 ; Function Attrs: mustprogress uwtable
 define hidden noundef zeroext i1 @_ZN2cv17QRCodeEncoderImpl15encodeStructureERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERSt6vectorIhSaIhEE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(608) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1, ptr noundef nonnull align 8 dereferenceable(24) %2) local_unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
-  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 5 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store <4 x i8> <i8 0, i8 0, i8 1, i8 1>, ptr %i.a, align 1, !tbaa !16
+  %i.a = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znwm(i64 noundef 4) #30 ; 6 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 1
+  store i24 65792, ptr %i.b, align 1
+  store i8 0, ptr %i.a, align 1, !tbaa !16
   %i.c = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !95
   %i.e = load ptr, ptr %2, align 8, !tbaa !95     ; 2 uses
@@ -1127,7 +1131,7 @@ _ZN2cvL8decToBinEiiRSt6vectorIhSaIhEE.exit.i:
   %i.g = ptrtoint ptr %i.e to i64
   %i.h = sub i64 %i.f, %i.g
   %i.i = getelementptr inbounds i8, ptr %i.e, i64 %i.h
-  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %i.b)
+  invoke void @_ZNSt6vectorIhSaIhEE15_M_range_insertIN9__gnu_cxx17__normal_iteratorIPhS1_EEEEvS6_T_S7_St20forward_iterator_tag(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr %i.i, ptr nonnull %i.a, ptr nonnull %3)
           to label %_ZN2cvL14writeDecNumberEiiRSt6vectorIhSaIhEE.exit unwind label %_ZNSt6vectorIhSaIhEED2Ev.exit12.i
 
 common.resume:                                    ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit12.i23, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i17, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i11, %_ZNSt6vectorIhSaIhEED2Ev.exit12.i

@@ -204,7 +204,8 @@ bb.g:                                             ; preds = %bb.d
   br label %bb.h
 
 .preheader303:                                    ; preds = %bb.g
-  %7 = trunc i32 %4 to i8                         ; 4 uses
+  %7 = and i32 %4, 255
+  %8 = mul nuw i32 %7, 16843009                   ; 4 uses
   %i.qt = sext i32 %4 to i64                      ; 20 uses
   %i.qu = sext i32 %3 to i64                      ; 4 uses
   %i.qv = getelementptr inbounds nuw i8, ptr %i.oh, i64 172
@@ -222,7 +223,7 @@ bb.g:                                             ; preds = %bb.d
   %i.rh = load ptr, ptr %i.rg, align 8, !tbaa !230
   %i.ri = sext i32 %i.ra to i64                   ; 6 uses
   %i.rj = getelementptr inbounds i8, ptr %i.rh, i64 %i.ri
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.rj, i8 %7, i64 4, i1 false)
+  store i32 %8, ptr %i.rj, align 1
   %i.rk = load ptr, ptr @img, align 8, !tbaa !202 ; 3 uses
   %i.rl = getelementptr inbounds nuw i8, ptr %i.rk, i64 14384
   %i.rm = load ptr, ptr %i.rl, align 8, !tbaa !233
@@ -328,7 +329,7 @@ bb.g:                                             ; preds = %bb.d
   %i.uw = load ptr, ptr %i.uv, align 8, !tbaa !230
   %i.ux = sext i32 %i.uq to i64                   ; 6 uses
   %i.uy = getelementptr inbounds i8, ptr %i.uw, i64 %i.ux
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.uy, i8 %7, i64 4, i1 false)
+  store i32 %8, ptr %i.uy, align 1
   %i.uz = load ptr, ptr @img, align 8, !tbaa !202 ; 3 uses
   %i.va = getelementptr inbounds nuw i8, ptr %i.uz, i64 14384
   %i.vb = load ptr, ptr %i.va, align 8, !tbaa !233
@@ -435,7 +436,7 @@ bb.g:                                             ; preds = %bb.d
   %i.ym = load ptr, ptr %i.yl, align 8, !tbaa !230
   %i.yn = sext i32 %i.yg to i64                   ; 6 uses
   %i.yo = getelementptr inbounds i8, ptr %i.ym, i64 %i.yn
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.yo, i8 %7, i64 4, i1 false)
+  store i32 %8, ptr %i.yo, align 1
   %i.yp = load ptr, ptr @img, align 8, !tbaa !202 ; 3 uses
   %i.yq = getelementptr inbounds nuw i8, ptr %i.yp, i64 14384
   %i.yr = load ptr, ptr %i.yq, align 8, !tbaa !233
@@ -542,7 +543,7 @@ bb.g:                                             ; preds = %bb.d
   %i.acb = load ptr, ptr %i.aca, align 8, !tbaa !230
   %i.acc = sext i32 %i.abv to i64                 ; 6 uses
   %i.acd = getelementptr inbounds i8, ptr %i.acb, i64 %i.acc
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.acd, i8 %7, i64 4, i1 false)
+  store i32 %8, ptr %i.acd, align 1
   %i.ace = load ptr, ptr @img, align 8, !tbaa !202 ; 2 uses
   %i.acf = getelementptr inbounds nuw i8, ptr %i.ace, i64 14384
   %i.acg = load ptr, ptr %i.acf, align 8, !tbaa !233
@@ -874,7 +875,8 @@ bb.l:                                             ; preds = %bb.i
   br label %bb.m
 
 .preheader298:                                    ; preds = %bb.l
-  %8 = trunc i32 %5 to i8
+  %9 = and i32 %5, 255
+  %10 = mul nuw i32 %9, 16843009
   %i.akx = sext i32 %3 to i64
   %i.aky = sext i32 %5 to i64                     ; 5 uses
   %i.akz = icmp sgt i32 %5, -1
@@ -1043,7 +1045,7 @@ bb.n:                                             ; preds = %.preheader298, %.sp
   %i.aov = load ptr, ptr %i.aou, align 8, !tbaa !230
   %i.aow = sext i32 %i.aoo to i64                 ; 10 uses
   %i.aox = getelementptr inbounds i8, ptr %i.aov, i64 %i.aow
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %i.aox, i8 %8, i64 4, i1 false)
+  store i32 %10, ptr %i.aox, align 1
   %i.aoy = load ptr, ptr @enc_picture, align 8, !tbaa !251 ; 4 uses
   %i.aoz = getelementptr [264 x i8], ptr %i.aoy, i64 %i.akx
   %i.apa = getelementptr i8, ptr %i.aoz, i64 288

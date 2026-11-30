@@ -204,38 +204,53 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.iy
 
 bb.c:                                             ; preds = %bb.a
-  %3 = trunc i32 %1 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(2) %0, i8 %3, i64 2, i1 false)
+  %3 = trunc i32 %1 to i16                        ; 2 uses
+  %4 = and i16 %3, 255
+  %5 = shl i16 %3, 8
+  %6 = or disjoint i16 %5, %4
+  store i16 %6, ptr %0, align 1
   br label %bb.iy
 
 bb.d:                                             ; preds = %bb.a
-  %4 = trunc i32 %1 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %0, i8 %4, i64 3, i1 false)
+  %7 = trunc i32 %1 to i24
+  %8 = and i24 %7, 255
+  %9 = mul nuw i24 %8, 65793
+  store i24 %9, ptr %0, align 1
   br label %bb.iy
 
 bb.e:                                             ; preds = %bb.a
-  %5 = trunc i32 %1 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(4) %0, i8 %5, i64 4, i1 false)
+  %10 = and i32 %1, 255
+  %11 = mul nuw i32 %10, 16843009
+  store i32 %11, ptr %0, align 1
   br label %bb.iy
 
 bb.f:                                             ; preds = %bb.a
-  %6 = trunc i32 %1 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %0, i8 %6, i64 5, i1 false)
+  %.mask.i = and i32 %1, 255
+  %12 = zext nneg i32 %.mask.i to i40
+  %13 = mul nuw i40 %12, 4311810305
+  store i40 %13, ptr %0, align 1
   br label %bb.iy
 
 bb.g:                                             ; preds = %bb.a
-  %7 = trunc i32 %1 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %0, i8 %7, i64 6, i1 false)
+  %.mask.i515 = and i32 %1, 255
+  %14 = zext nneg i32 %.mask.i515 to i48
+  %15 = mul nuw i48 %14, 1103823438081
+  store i48 %15, ptr %0, align 1
   br label %bb.iy
 
 bb.h:                                             ; preds = %bb.a
-  %8 = trunc i32 %1 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %0, i8 %8, i64 7, i1 false)
+  %.mask.i516 = and i32 %1, 255
+  %16 = zext nneg i32 %.mask.i516 to i56
+  %17 = mul nuw i56 %16, 282578800148737
+  store i56 %17, ptr %0, align 1
   br label %bb.iy
 
 bb.i:                                             ; preds = %bb.a
-  %9 = trunc i32 %1 to i8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %0, i8 %9, i64 8, i1 false)
+  %18 = and i32 %1, 255
+  %narrow1.i = mul nuw i32 %18, 16843009
+  %19 = zext i32 %narrow1.i to i64
+  %20 = mul nuw i64 %19, 4294967297
+  store i64 %20, ptr %0, align 1
   br label %bb.iy
 
 bb.j:                                             ; preds = %bb.a
