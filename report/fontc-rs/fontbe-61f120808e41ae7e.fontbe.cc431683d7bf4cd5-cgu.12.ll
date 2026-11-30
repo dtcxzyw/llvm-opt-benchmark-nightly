@@ -204,18 +204,14 @@ bb.a:
   %i.ah = alloca [160 x i8], align 8              ; 5 uses
   %i.ai = alloca [72 x i8], align 8               ; 7 uses
   %i.aj = alloca [304 x i8], align 8              ; 9 uses
-  %.sroa.7178.i.i.i = alloca [6 x i8], align 2    ; 5 uses
   %.sroa.8183.i.i.i = alloca [16 x i8], align 8   ; 5 uses
   %.sroa.10188.i.i.i = alloca [16 x i8], align 8  ; 5 uses
-  %.sroa.17198.i.i.i = alloca [6 x i8], align 2   ; 5 uses
   %.sroa.18203.i.i.i = alloca [16 x i8], align 8  ; 5 uses
   %.sroa.20208.i.i.i = alloca [16 x i8], align 8  ; 5 uses
   %i.ak = alloca [72 x i8], align 8               ; 19 uses
   %i.al = alloca [72 x i8], align 8               ; 18 uses
-  %.sroa.7.i.i.i = alloca [6 x i8], align 2       ; 5 uses
   %.sroa.8.i.i.i = alloca [16 x i8], align 8      ; 5 uses
   %.sroa.10.i.i.i = alloca [16 x i8], align 8     ; 5 uses
-  %.sroa.17.i.i.i = alloca [6 x i8], align 2      ; 5 uses
   %.sroa.18.i.i.i = alloca [16 x i8], align 8     ; 5 uses
   %.sroa.20.i.i.i = alloca [16 x i8], align 8     ; 5 uses
   %i.am = alloca [72 x i8], align 8               ; 17 uses
@@ -618,10 +614,8 @@ bb.dl:                                            ; preds = %bb.dh, %bb.dg
   br label %.backedge.i.i.i
 
 bb.dm:                                            ; preds = %bb.db, %bb.da, %bb.cz
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.8.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.10.i.i.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.17.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.18.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.20.i.i.i)
   call void @llvm.experimental.noalias.scope.decl(metadata !5176)
@@ -643,7 +637,7 @@ bb.dn:                                            ; preds = %bb.dm
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab), !noalias !5178
   %.sroa.0.0.copyload147.i.i.i = load i64, ptr %i.aa, align 8, !noalias !5180
   %.sroa.6.0.copyload149.i.i.i = load i16, ptr %.sroa.6.0..sroa_idx148.i.i.i, align 8, !noalias !5180
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7.0..sroa_idx150.i.i.i, i64 6, i1 false), !noalias !5180
+  %.sroa.7.sroa.0.0.copyload242.i.i.i = load i48, ptr %.sroa.7.0..sroa_idx150.i.i.i, align 2, !noalias !5180
   %.sroa.7151.0.copyload153.i.i.i = load ptr, ptr %.sroa.7151.0..sroa_idx152.i.i.i, align 8, !noalias !5180
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8.0..sroa_idx154.i.i.i, i64 16, i1 false), !noalias !5180
   %.sroa.9.0.copyload156.i.i.i = load ptr, ptr %.sroa.9.0..sroa_idx155.i.i.i, align 8, !noalias !5180
@@ -651,7 +645,7 @@ bb.dn:                                            ; preds = %bb.dm
   %.sroa.11.0.copyload159.i.i.i = load i64, ptr %.sroa.11.0..sroa_idx158.i.i.i, align 8, !noalias !5180
   %.sroa.12.72.copyload160.i.i.i = load i64, ptr %i.jf, align 8, !noalias !5180
   %.sroa.16.72.copyload162.i.i.i = load i16, ptr %.sroa.16.72..sroa_idx161.i.i.i, align 8, !noalias !5180
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17.72..sroa_idx163.i.i.i, i64 6, i1 false), !noalias !5180
+  %.sroa.17.sroa.0.0.copyload241.i.i.i = load i48, ptr %.sroa.17.72..sroa_idx163.i.i.i, align 2, !noalias !5180
   %.sroa.17164.72.copyload166.i.i.i = load ptr, ptr %.sroa.17164.72..sroa_idx165.i.i.i, align 8, !noalias !5180
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18.72..sroa_idx167.i.i.i, i64 16, i1 false), !noalias !5180
   %.sroa.19.72.copyload169.i.i.i = load ptr, ptr %.sroa.19.72..sroa_idx168.i.i.i, align 8, !noalias !5180
@@ -669,18 +663,18 @@ bb.do:                                            ; preds = %bb.dm
   br i1 %i.lr, label %bb.dq, label %bb.dp
 
 bb.dp:                                            ; preds = %.noexc81.i.i.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17.i.i.i, i8 0, i64 6, i1 false), !alias.scope !5176, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5176, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5176, !noalias !5159
   br label %bb.dr
 
 bb.dq:                                            ; preds = %.noexc81.i.i.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7.i.i.i, i8 0, i64 6, i1 false), !alias.scope !5176, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5176, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5176, !noalias !5159
   br label %bb.dr
 
 bb.dr:                                            ; preds = %bb.dq, %bb.dp, %.noexc80.i.i.i
+  %.sroa.7.sroa.0.0.i.i.i = phi i48 [ 0, %bb.dq ], [ undef, %bb.dp ], [ %.sroa.7.sroa.0.0.copyload242.i.i.i, %.noexc80.i.i.i ]
+  %.sroa.17.sroa.0.0.i.i.i = phi i48 [ undef, %bb.dq ], [ 0, %bb.dp ], [ %.sroa.17.sroa.0.0.copyload241.i.i.i, %.noexc80.i.i.i ]
   %.sroa.0.0.i.i.i = phi i64 [ 0, %bb.dq ], [ 2, %bb.dp ], [ %.sroa.0.0.copyload147.i.i.i, %.noexc80.i.i.i ]
   %.sroa.6.0.i.i.i = phi i16 [ 0, %bb.dq ], [ %i.ls, %bb.dp ], [ %.sroa.6.0.copyload149.i.i.i, %.noexc80.i.i.i ]
   %.sroa.12.0.i.i.i = phi i64 [ 2, %bb.dq ], [ 0, %bb.dp ], [ %.sroa.12.72.copyload160.i.i.i, %.noexc80.i.i.i ]
@@ -695,7 +689,7 @@ bb.dr:                                            ; preds = %bb.dq, %bb.dp, %.no
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an), !noalias !5159
   store i64 %.sroa.0.0.i.i.i, ptr %i.an, align 8, !noalias !5159
   store i16 %.sroa.6.0.i.i.i, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !noalias !5159
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7.0..sroa_idx.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7.i.i.i, i64 6, i1 false), !noalias !5159
+  store i48 %.sroa.7.sroa.0.0.i.i.i, ptr %.sroa.7.0..sroa_idx.i.i.i, align 2, !noalias !5159
   store ptr %.sroa.7151.0.i.i.i, ptr %.sroa.7151.0..sroa_idx.i.i.i, align 8, !noalias !5159
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8.0..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8.i.i.i, i64 16, i1 false), !noalias !5159
   store ptr %.sroa.9.0.i.i.i, ptr %.sroa.9.0..sroa_idx.i.i.i, align 8, !noalias !5159
@@ -704,22 +698,18 @@ bb.dr:                                            ; preds = %bb.dq, %bb.dp, %.no
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am), !noalias !5159
   store i64 %.sroa.12.0.i.i.i, ptr %i.am, align 8, !noalias !5159
   store i16 %.sroa.16.0.i.i.i, ptr %.sroa.16.72..sroa_idx.i.i.i, align 8, !noalias !5159
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17.72..sroa_idx.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17.i.i.i, i64 6, i1 false), !noalias !5159
+  store i48 %.sroa.17.sroa.0.0.i.i.i, ptr %.sroa.17.72..sroa_idx.i.i.i, align 2, !noalias !5159
   store ptr %.sroa.17164.0.i.i.i, ptr %.sroa.17164.72..sroa_idx.i.i.i, align 8, !noalias !5159
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18.72..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18.i.i.i, i64 16, i1 false), !noalias !5159
   store ptr %.sroa.19.0.i.i.i, ptr %.sroa.19.72..sroa_idx.i.i.i, align 8, !noalias !5159
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20.72..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20.i.i.i, i64 16, i1 false), !noalias !5159
   store i64 %.sroa.21.0.i.i.i, ptr %.sroa.21.72..sroa_idx.i.i.i, align 8, !noalias !5159
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.10.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.17.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.18.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.20.i.i.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7178.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.8183.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.10188.i.i.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.17198.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.18203.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.20208.i.i.i)
   call void @llvm.experimental.noalias.scope.decl(metadata !5181)
@@ -741,7 +731,7 @@ bb.ds:                                            ; preds = %bb.dr
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !5183
   %.sroa.0173.0.copyload174.i.i.i = load i64, ptr %i.y, align 8, !noalias !5185
   %.sroa.6175.0.copyload177.i.i.i = load i16, ptr %.sroa.6175.0..sroa_idx176.i.i.i, align 8, !noalias !5185
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7178.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7178.0..sroa_idx179.i.i.i, i64 6, i1 false), !noalias !5185
+  %.sroa.7178.sroa.0.0.copyload244.i.i.i = load i48, ptr %.sroa.7178.0..sroa_idx179.i.i.i, align 2, !noalias !5185
   %.sroa.7180.0.copyload182.i.i.i = load ptr, ptr %.sroa.7180.0..sroa_idx181.i.i.i, align 8, !noalias !5185
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8183.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8183.0..sroa_idx184.i.i.i, i64 16, i1 false), !noalias !5185
   %.sroa.9185.0.copyload187.i.i.i = load ptr, ptr %.sroa.9185.0..sroa_idx186.i.i.i, align 8, !noalias !5185
@@ -749,7 +739,7 @@ bb.ds:                                            ; preds = %bb.dr
   %.sroa.11190.0.copyload192.i.i.i = load i64, ptr %.sroa.11190.0..sroa_idx191.i.i.i, align 8, !noalias !5185
   %.sroa.12193.72.copyload194.i.i.i = load i64, ptr %i.jg, align 8, !noalias !5185
   %.sroa.16195.72.copyload197.i.i.i = load i16, ptr %.sroa.16195.72..sroa_idx196.i.i.i, align 8, !noalias !5185
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17198.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17198.72..sroa_idx199.i.i.i, i64 6, i1 false), !noalias !5185
+  %.sroa.17198.sroa.0.0.copyload243.i.i.i = load i48, ptr %.sroa.17198.72..sroa_idx199.i.i.i, align 2, !noalias !5185
   %.sroa.17200.72.copyload202.i.i.i = load ptr, ptr %.sroa.17200.72..sroa_idx201.i.i.i, align 8, !noalias !5185
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18203.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18203.72..sroa_idx204.i.i.i, i64 16, i1 false), !noalias !5185
   %.sroa.19205.72.copyload207.i.i.i = load ptr, ptr %.sroa.19205.72..sroa_idx206.i.i.i, align 8, !noalias !5185
@@ -767,13 +757,11 @@ bb.dt:                                            ; preds = %bb.dr
   br i1 %i.lv, label %bb.dv, label %bb.du
 
 bb.du:                                            ; preds = %.noexc97.i.i.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17198.i.i.i, i8 0, i64 6, i1 false), !alias.scope !5181, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18203.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5181, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20208.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5181, !noalias !5159
   br label %bb.dy
 
 bb.dv:                                            ; preds = %.noexc97.i.i.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7178.i.i.i, i8 0, i64 6, i1 false), !alias.scope !5181, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8183.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5181, !noalias !5159
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10188.i.i.i, i8 0, i64 16, i1 false), !alias.scope !5181, !noalias !5159
   br label %bb.dy
@@ -794,6 +782,8 @@ bb.dx:                                            ; preds = %bb.fd, %bb.dt, %.no
   br label %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCshxhuDJfZv4T_6fontbe13orchestration8KernSideEBF_.exit121.i.i.i
 
 bb.dy:                                            ; preds = %bb.dv, %bb.du, %.noexc96.i.i.i
+  %.sroa.7178.sroa.0.0.i.i.i = phi i48 [ 0, %bb.dv ], [ undef, %bb.du ], [ %.sroa.7178.sroa.0.0.copyload244.i.i.i, %.noexc96.i.i.i ]
+  %.sroa.17198.sroa.0.0.i.i.i = phi i48 [ undef, %bb.dv ], [ 0, %bb.du ], [ %.sroa.17198.sroa.0.0.copyload243.i.i.i, %.noexc96.i.i.i ]
   %.sroa.0173.0.i.i.i = phi i64 [ 0, %bb.dv ], [ 2, %bb.du ], [ %.sroa.0173.0.copyload174.i.i.i, %.noexc96.i.i.i ] ; 2 uses
   %.sroa.6175.0.i.i.i = phi i16 [ 0, %bb.dv ], [ %i.lw, %bb.du ], [ %.sroa.6175.0.copyload177.i.i.i, %.noexc96.i.i.i ]
   %.sroa.12193.0.i.i.i = phi i64 [ 2, %bb.dv ], [ 0, %bb.du ], [ %.sroa.12193.72.copyload194.i.i.i, %.noexc96.i.i.i ]
@@ -808,7 +798,7 @@ bb.dy:                                            ; preds = %bb.dv, %bb.du, %.no
   call void @llvm.lifetime.start.p0(ptr nonnull %i.al), !noalias !5159
   store i64 %.sroa.0173.0.i.i.i, ptr %i.al, align 8, !noalias !5159
   store i16 %.sroa.6175.0.i.i.i, ptr %.sroa.6175.0..sroa_idx.i.i.i, align 8, !noalias !5159
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7178.0..sroa_idx.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.7178.i.i.i, i64 6, i1 false), !noalias !5159
+  store i48 %.sroa.7178.sroa.0.0.i.i.i, ptr %.sroa.7178.0..sroa_idx.i.i.i, align 2, !noalias !5159
   store ptr %.sroa.7180.0.i.i.i, ptr %.sroa.7180.0..sroa_idx.i.i.i, align 8, !noalias !5159
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8183.0..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.8183.i.i.i, i64 16, i1 false), !noalias !5159
   store ptr %.sroa.9185.0.i.i.i, ptr %.sroa.9185.0..sroa_idx.i.i.i, align 8, !noalias !5159
@@ -817,16 +807,14 @@ bb.dy:                                            ; preds = %bb.dv, %bb.du, %.no
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ak), !noalias !5159
   store i64 %.sroa.12193.0.i.i.i, ptr %i.ak, align 8, !noalias !5159
   store i16 %.sroa.16195.0.i.i.i, ptr %.sroa.16195.72..sroa_idx.i.i.i, align 8, !noalias !5159
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17198.72..sroa_idx.i.i.i, ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17198.i.i.i, i64 6, i1 false), !noalias !5159
+  store i48 %.sroa.17198.sroa.0.0.i.i.i, ptr %.sroa.17198.72..sroa_idx.i.i.i, align 2, !noalias !5159
   store ptr %.sroa.17200.0.i.i.i, ptr %.sroa.17200.72..sroa_idx.i.i.i, align 8, !noalias !5159
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18203.72..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.18203.i.i.i, i64 16, i1 false), !noalias !5159
   store ptr %.sroa.19205.0.i.i.i, ptr %.sroa.19205.72..sroa_idx.i.i.i, align 8, !noalias !5159
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20208.72..sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20208.i.i.i, i64 16, i1 false), !noalias !5159
   store i64 %.sroa.21210.0.i.i.i, ptr %.sroa.21210.72..sroa_idx.i.i.i, align 8, !noalias !5159
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7178.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8183.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.10188.i.i.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.17198.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.18203.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.20208.i.i.i)
   %i.ma = load i64, ptr %i.an, align 8, !range !11, !noalias !5159, !noundef !5 ; 4 uses

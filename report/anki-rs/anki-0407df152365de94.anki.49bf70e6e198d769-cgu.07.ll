@@ -205,7 +205,7 @@ bb.a:
   %i.n = alloca [56 x i8], align 8                ; 6 uses
   %i.o = alloca [88 x i8], align 8                ; 6 uses
   %i.p = alloca [32 x i8], align 8                ; 11 uses
-  %i.q = alloca [16 x i8], align 4                ; 9 uses
+  %i.q = alloca [16 x i8], align 4                ; 7 uses
   %i.r = alloca [16 x i8], align 8                ; 7 uses
   %i.s = alloca [88 x i8], align 8                ; 10 uses
   %i.t = alloca [24 x i8], align 8                ; 4 uses
@@ -399,11 +399,7 @@ bb.o:                                             ; preds = %_ZN4anki3log16maybe
   %.sroa.47.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.q, i64 4
   store i32 438, ptr %.sroa.47.0..sroa_idx.i.i, align 4, !noalias !27584
   %.sroa.58.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.q, i64 8
-  %.sroa.79.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.q, i64 10
-  %.sroa.9.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.q, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %.sroa.58.0..sroa_idx.i.i, i8 0, i64 6, i1 false), !noalias !27584
-  store i8 1, ptr %.sroa.9.0..sroa_idx.i.i, align 4, !noalias !27584
-  store i8 1, ptr %.sroa.79.0..sroa_idx.i.i, align 2, !noalias !27584
+  store i48 4295032832, ptr %.sroa.58.0..sroa_idx.i.i, align 4, !noalias !27584
   call void @_ZN3std2fs11OpenOptions4open17h733d975ccce49cf8E(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.r, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(16) %i.q, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %.val, i64 noundef %.val4), !noalias !27586
   %i.ba = load i32, ptr %i.r, align 8, !range !42, !noalias !27584, !noundef !31
   %i.bb = trunc nuw i32 %i.ba to i1

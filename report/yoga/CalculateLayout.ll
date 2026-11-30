@@ -177,18 +177,14 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define hidden void @_ZN8facebook4yoga24zeroOutLayoutRecursivelyEPNS0_4NodeE(ptr noundef nonnull initializes((336, 672)) %0) local_unnamed_addr #0 {
 bb.a:
-  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 357
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.8.0..sroa_idx, i8 0, i64 3, i1 false)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 336
   store i32 0, ptr %i.a, align 4, !tbaa !17
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 340
   store <2 x float> splat (float +qnan), ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !16
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 348
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(9) %.sroa.7.0..sroa_idx, i8 0, i64 9, i1 false)
-  %.sroa.813.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 360
-  store i32 0, ptr %.sroa.813.0..sroa_idx, align 4, !tbaa !17
-  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 364
-  store <2 x float> splat (float -1.000000e+00), ptr %.sroa.9.0..sroa_idx, align 4, !tbaa !18
+  %.sroa.813.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 364
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
+  store <2 x float> splat (float -1.000000e+00), ptr %.sroa.813.0..sroa_idx, align 4, !tbaa !18
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 372
   store i32 1, ptr %.sroa.11.0..sroa_idx, align 4, !tbaa !18
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 376
@@ -244,9 +240,11 @@ bb.a:
   %.sroa.61.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 572
   store <2 x float> splat (float -1.000000e+00), ptr %.sroa.61.0..sroa_idx, align 4, !tbaa !16
   %.sroa.63.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 580
-  %.sroa.6514.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 584
-  store i32 0, ptr %.sroa.63.0..sroa_idx, align 4
-  store <4 x float> splat (float +qnan), ptr %.sroa.6514.0..sroa_idx.a, align 4, !tbaa !18
+  store i8 0, ptr %.sroa.63.0..sroa_idx, align 4, !tbaa !18
+  %.sroa.6514.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %0, i64 581
+  store i24 0, ptr %.sroa.6514.0..sroa_idx.a, align 1
+  %.sroa.6514.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 584
+  store <4 x float> splat (float +qnan), ptr %.sroa.6514.0..sroa_idx, align 4, !tbaa !18
   %.sroa.69.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 600
   store <2 x float> splat (float +qnan), ptr %.sroa.69.0..sroa_idx, align 4, !tbaa !18
   %.sroa.71.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 608
@@ -305,7 +303,7 @@ bb.b:                                             ; preds = %bb.a
 
 .lr.ph:                                           ; preds = %bb.b, %bb.f
   %.sroa.018.021 = phi ptr [ %i.p, %bb.f ], [ %i.d, %bb.b ] ; 2 uses
-  %i.h = load ptr, ptr %.sroa.018.021, align 8, !tbaa !24 ; 45 uses
+  %i.h = load ptr, ptr %.sroa.018.021, align 8, !tbaa !24 ; 44 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 60
   %i.j = load i8, ptr %i.i, align 4
   %i.k = and i8 %i.j, 12
@@ -313,18 +311,14 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.l, label %bb.c, label %bb.f
 
 bb.c:                                             ; preds = %.lr.ph
-  %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 357
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.8.0..sroa_idx, i8 0, i64 3, i1 false)
   %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 336
   store i32 0, ptr %i.m, align 4, !tbaa !17
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 340
   store <2 x float> splat (float +qnan), ptr %.sroa.5.0..sroa_idx, align 4, !tbaa !16
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 348
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(9) %.sroa.7.0..sroa_idx, i8 0, i64 9, i1 false)
-  %.sroa.814.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 360
-  store i32 0, ptr %.sroa.814.0..sroa_idx, align 4, !tbaa !17
-  %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 364
-  store <2 x float> splat (float -1.000000e+00), ptr %.sroa.9.0..sroa_idx, align 4, !tbaa !18
+  %.sroa.814.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 364
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.sroa.7.0..sroa_idx, i8 0, i64 16, i1 false)
+  store <2 x float> splat (float -1.000000e+00), ptr %.sroa.814.0..sroa_idx, align 4, !tbaa !18
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 372
   store i32 1, ptr %.sroa.11.0..sroa_idx, align 4, !tbaa !18
   %.sroa.12.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 376
@@ -380,9 +374,11 @@ bb.c:                                             ; preds = %.lr.ph
   %.sroa.61.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 572
   store <2 x float> splat (float -1.000000e+00), ptr %.sroa.61.0..sroa_idx, align 4, !tbaa !16
   %.sroa.63.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 580
-  %.sroa.6515.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.h, i64 584
-  store i32 0, ptr %.sroa.63.0..sroa_idx, align 4
-  store <4 x float> splat (float +qnan), ptr %.sroa.6515.0..sroa_idx.a, align 4, !tbaa !18
+  store i8 0, ptr %.sroa.63.0..sroa_idx, align 4, !tbaa !18
+  %.sroa.6515.0..sroa_idx.a = getelementptr inbounds nuw i8, ptr %i.h, i64 581
+  store i24 0, ptr %.sroa.6515.0..sroa_idx.a, align 1
+  %.sroa.6515.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 584
+  store <4 x float> splat (float +qnan), ptr %.sroa.6515.0..sroa_idx, align 4, !tbaa !18
   %.sroa.69.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 600
   store <2 x float> splat (float +qnan), ptr %.sroa.69.0..sroa_idx, align 4, !tbaa !18
   %.sroa.71.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 608

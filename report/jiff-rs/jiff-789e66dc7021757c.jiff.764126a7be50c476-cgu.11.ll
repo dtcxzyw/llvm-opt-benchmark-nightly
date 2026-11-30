@@ -205,10 +205,9 @@ _RNvMNtNtCsa9sSWSfjDbm_4jiff3fmt7rfc2822NtB2_14DateTimeParser15skip_whitespace.e
 ; Function Attrs: noinline nonlazybind uwtable
 define void @_RNvMNtNtCsa9sSWSfjDbm_4jiff3fmt7rfc2822NtB2_14DateTimeParser21parse_offset_obsolete(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias nofree noundef readonly captures(none) dereferenceable(1) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef range(i64 0, -9223372036854775808) %3) unnamed_addr #6 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [5 x i8], align 1                 ; 13 uses
+  %i.a = alloca [5 x i8], align 8                 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 3
-  store i16 0, ptr %4, align 1
+  store i40 0, ptr %i.a, align 8
   %i.b = icmp eq i64 %3, 0
   br i1 %i.b, label %bb.c, label %bb.b
 
@@ -347,7 +346,7 @@ bb.u:                                             ; preds = %.thread36
 
 bb.v:                                             ; preds = %bb.u
   %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  %.val.i.2 = load i8, ptr %i.y, align 1, !noalias !230, !noundef !4
+  %.val.i.2 = load i8, ptr %i.y, align 2, !noalias !230, !noundef !4
   %i.z = add i8 %.val.i.2, -97
   %.sroa.0.0.i.i.2 = icmp ult i8 %i.z, 26
   br i1 %.sroa.0.0.i.i.2, label %bb.w, label %.thread37
@@ -367,7 +366,7 @@ bb.y:                                             ; preds = %bb.x
 
 bb.z:                                             ; preds = %bb.y
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  %.val.i.4 = load i8, ptr %i.ac, align 1, !noalias !230, !noundef !4
+  %.val.i.4 = load i8, ptr %i.ac, align 4, !noalias !230, !noundef !4
   %i.ad = add i8 %.val.i.4, -97
   %.sroa.0.0.i.i.4 = icmp ult i8 %i.ad, 26
   br i1 %.sroa.0.0.i.i.4, label %.loopexit, label %.thread37
@@ -376,7 +375,7 @@ bb.z:                                             ; preds = %bb.y
   %i.ae = phi i1 [ true, %bb.s ], [ true, %bb.f ], [ true, %bb.g ], [ true, %bb.h ], [ true, %bb.i ], [ true, %bb.j ], [ true, %bb.k ], [ true, %bb.l ], [ true, %bb.m ], [ true, %bb.n ], [ true, %bb.o ], [ true, %bb.p ], [ true, %bb.q ], [ true, %bb.r ], [ false, %bb.aj ], [ false, %.thread.loopexit ], [ false, %switch.hole_check ]
   %i.af = phi i1 [ false, %bb.s ], [ false, %bb.f ], [ false, %bb.g ], [ false, %bb.h ], [ false, %bb.i ], [ false, %bb.j ], [ false, %bb.k ], [ false, %bb.l ], [ false, %bb.m ], [ false, %bb.n ], [ false, %bb.o ], [ false, %bb.p ], [ false, %bb.q ], [ false, %bb.r ], [ true, %bb.aj ], [ false, %.thread.loopexit ], [ true, %switch.hole_check ]
   %.sroa.0.04457 = phi i64 [ 3, %bb.s ], [ 3, %bb.f ], [ 3, %bb.g ], [ 3, %bb.h ], [ 3, %bb.i ], [ 3, %bb.j ], [ 3, %bb.k ], [ 3, %bb.l ], [ 3, %bb.m ], [ 3, %bb.n ], [ 3, %bb.o ], [ 3, %bb.p ], [ 3, %bb.q ], [ 3, %bb.r ], [ 4, %bb.aj ], [ 5, %.thread.loopexit ], [ 4, %switch.hole_check ] ; 3 uses
-  %.val.i = load i8, ptr %i.a, align 1, !noalias !230, !noundef !4
+  %.val.i = load i8, ptr %i.a, align 8, !noalias !230, !noundef !4
   %i.ag = add i8 %.val.i, -97
   %.sroa.0.0.i.i = icmp ult i8 %i.ag, 26
   br i1 %.sroa.0.0.i.i, label %bb.u, label %.thread37
@@ -404,7 +403,7 @@ bb.ad:                                            ; preds = %bb.b
   %i.ak = icmp ult i8 %i.aj, 26
   %i.al = select i1 %i.ak, i8 32, i8 0
   %.sroa.027.0 = or i8 %i.al, %i.c                ; 6 uses
-  store i8 %.sroa.027.0, ptr %i.a, align 1
+  store i8 %.sroa.027.0, ptr %i.a, align 8
   %i.am = icmp eq i64 %3, 1
   br i1 %i.am, label %.thread, label %bb.ae
 
@@ -446,7 +445,7 @@ bb.ah:                                            ; preds = %bb.ag
   %i.ay = select i1 %i.ax, i8 32, i8 0
   %.sroa.027.0.2 = or i8 %i.ay, %i.av             ; 10 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  store i8 %.sroa.027.0.2, ptr %i.az, align 1
+  store i8 %.sroa.027.0.2, ptr %i.az, align 2
   %i.ba = icmp eq i64 %3, 3
   br i1 %i.ba, label %bb.f, label %bb.ai
 
@@ -484,7 +483,7 @@ bb.ak:                                            ; preds = %bb.aj
   %i.bn = select i1 %i.bm, i8 32, i8 0
   %.sroa.027.0.4 = or i8 %i.bn, %i.bj
   %i.bo = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i8 %.sroa.027.0.4, ptr %i.bo, align 1
+  store i8 %.sroa.027.0.4, ptr %i.bo, align 4
   br label %.thread36
 }
 

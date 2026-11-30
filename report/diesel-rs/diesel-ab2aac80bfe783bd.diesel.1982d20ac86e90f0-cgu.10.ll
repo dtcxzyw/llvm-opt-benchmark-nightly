@@ -205,9 +205,8 @@ bb.a:
   store i32 0, ptr %i.f, align 4, !noalias !660
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 4
   store i32 438, ptr %.sroa.4.0..sroa_idx.i, align 4, !noalias !660
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(6) %.sroa.5.0..sroa_idx.i, i8 0, i64 6, i1 false), !noalias !660
-  store i8 1, ptr %.sroa.5.0..sroa_idx.i, align 4, !noalias !660
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
+  store i48 1, ptr %.sroa.5.0..sroa_idx.i, align 4, !noalias !660
   invoke void @_RNvMsj_NtCsgczF5crJ4sT_3std2fsNtB5_11OpenOptions5__open(ptr noalias noundef nonnull sret([16 x i8]) align 8 captures(none) dereferenceable(16) %i.j, ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(16) %i.f, ptr noalias noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %3)
           to label %bb.c unwind label %bb.b
 
@@ -610,7 +609,7 @@ _RNCNCNvXso_NtNtCs9ZYirdRbabK_12clap_builder7builder12value_parserINtB9_15EnumVa
   %i.bd = icmp samesign ugt i64 %i.az, 2
   call void @llvm.assume(i1 %i.bd)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !2716
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.bc, i8 46, i64 3, i1 false), !noalias !2716
+  store i24 3026478, ptr %i.bc, align 1, !noalias !2716
   store i64 %i.az, ptr %i.o, align 8, !alias.scope !2715, !noalias !2712
   %.sroa.4.0..sroa_idx.i9.i = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   store ptr %i.bc, ptr %.sroa.4.0..sroa_idx.i9.i, align 8, !alias.scope !2715, !noalias !2712
@@ -926,7 +925,7 @@ _RNCNCNvXso_NtNtCs9ZYirdRbabK_12clap_builder7builder12value_parserINtB9_15EnumVa
   %i.da = icmp samesign ugt i64 %i.cw, 2
   call void @llvm.assume(i1 %i.da)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2722
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.cz, i8 46, i64 3, i1 false), !noalias !2722
+  store i24 3026478, ptr %i.cz, align 1, !noalias !2722
   store i64 %i.cw, ptr %i.f, align 8, !alias.scope !2721, !noalias !2718
   %.sroa.4.0..sroa_idx.i8.i = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   store ptr %i.cz, ptr %.sroa.4.0..sroa_idx.i8.i, align 8, !alias.scope !2721, !noalias !2718
@@ -1329,7 +1328,7 @@ _RNCNCNvXsy_NtNtCs9ZYirdRbabK_12clap_builder7builder12value_parserNtB9_20RangedU
   %i.ch = icmp samesign ugt i64 %i.cd, 2
   tail call void @llvm.assume(i1 %i.ch)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !2797
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.cg, i8 46, i64 3, i1 false), !noalias !2797
+  store i24 3026478, ptr %i.cg, align 1, !noalias !2797
   br label %bb.q
 
 bb.q:                                             ; preds = %_RNCNCNvXsy_NtNtCs9ZYirdRbabK_12clap_builder7builder12value_parserNtB9_20RangedU64ValueParserNtB9_16TypedValueParser9parse_refs1_0s_0Cs2bNgeUs5Jlc_6diesel.exit.i, %_RNvXsC_NtCs40k4W9msRzi_5alloc6stringNtNtNtCs9ZYirdRbabK_12clap_builder7builder3arg3ArgNtB5_12SpecToString14spec_to_stringCs2bNgeUs5Jlc_6diesel.exit.i
@@ -1567,7 +1566,7 @@ _RNCNvXsy_NtNtCs9ZYirdRbabK_12clap_builder7builder12value_parserNtB7_20RangedU64
   %i.dz = icmp samesign ugt i64 %i.dv, 2
   tail call void @llvm.assume(i1 %i.dz)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !2808
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.dy, i8 46, i64 3, i1 false), !noalias !2808
+  store i24 3026478, ptr %i.dy, align 1, !noalias !2808
   br label %bb.ap
 
 bb.ap:                                            ; preds = %_RNCNvXsy_NtNtCs9ZYirdRbabK_12clap_builder7builder12value_parserNtB7_20RangedU64ValueParserNtB7_16TypedValueParser9parse_refs_0Cs2bNgeUs5Jlc_6diesel.exit, %_RNCNvXsy_NtNtCs9ZYirdRbabK_12clap_builder7builder12value_parserNtB7_20RangedU64ValueParserNtB7_16TypedValueParser9parse_ref0Cs2bNgeUs5Jlc_6diesel.exit

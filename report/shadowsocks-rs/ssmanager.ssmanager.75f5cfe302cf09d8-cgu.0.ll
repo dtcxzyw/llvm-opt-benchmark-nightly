@@ -205,7 +205,7 @@ bb.a:
   %.sroa.9.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 137
   store i64 0, ptr %i.c, align 8, !noalias !325
   %.sroa.42.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %.sroa.9.0..sroa_idx.i, i8 0, i64 6, i1 false), !noalias !325
+  store i48 0, ptr %.sroa.9.0..sroa_idx.i, align 1, !noalias !325
   store ptr inttoptr (i64 8 to ptr), ptr %.sroa.42.0..sroa_idx.i, align 8, !noalias !325
   %.sroa.53.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.sroa.45.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32
@@ -608,7 +608,7 @@ bb.l:                                             ; preds = %bb.e
   ]
 
 bb.m:                                             ; preds = %bb.l
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.i, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.i, align 8
   %i.ac = load ptr, ptr %1, align 8, !nonnull !80, !align !176, !noundef !80
   store ptr %i.ac, ptr %i.j, align 8
   store ptr %i.i, ptr %i.k, align 8
@@ -1011,15 +1011,12 @@ bb.a:
   %i.ao = alloca [40 x i8], align 8               ; 8 uses
   %i.ap = alloca [224 x i8], align 8              ; 25 uses
   %.sroa.9.i.i.sroa.0.i = alloca [87 x i8], align 1 ; 5 uses
-  %.sroa.9.i.i.sroa.6.i = alloca [7 x i8], align 1 ; 5 uses
   %.sroa.9.i.i.sroa.18.i = alloca [7 x i8], align 1 ; 5 uses
   %.sroa.9.i.i.sroa.21.i = alloca [16 x i8], align 1 ; 5 uses
   %.sroa.5.sroa.0.i.i15.sroa.5.i = alloca [87 x i8], align 1 ; 5 uses
-  %.sroa.5.sroa.6.i.i16.i = alloca [7 x i8], align 1 ; 5 uses
   %.sroa.5.sroa.28.i.i.sroa.5.i = alloca [7 x i8], align 1 ; 5 uses
   %.sroa.5.sroa.28.i.i.sroa.11.i = alloca [16 x i8], align 8 ; 5 uses
   %.sroa.5.sroa.0.i.i.sroa.0.sroa.5.i = alloca [87 x i8], align 1 ; 5 uses
-  %.sroa.5.sroa.0.i.i.sroa.6.i = alloca [7 x i8], align 1 ; 5 uses
   %.sroa.5.sroa.6.i.i.i = alloca [7 x i8], align 1 ; 5 uses
   %.sroa.5.sroa.12.i.i.i = alloca [16 x i8], align 8 ; 5 uses
   %i.aq = alloca [32 x i8], align 8               ; 7 uses
@@ -1051,10 +1048,8 @@ bb.a:
   %i.bg = alloca [8 x i8], align 8                ; 5 uses
   %i.bh = alloca [224 x i8], align 8              ; 23 uses
   %.sroa.4163.sroa.5.i = alloca [87 x i8], align 1 ; 5 uses
-  %.sroa.22.i = alloca [7 x i8], align 1          ; 5 uses
   %.sroa.25.i = alloca [16 x i8], align 8         ; 5 uses
   %.sroa.6144.i = alloca [87 x i8], align 1       ; 5 uses
-  %.sroa.9.i = alloca [7 x i8], align 1           ; 5 uses
   %.sroa.20.sroa.5.i = alloca [7 x i8], align 1   ; 5 uses
   %.sroa.20.sroa.8.i = alloca [16 x i8], align 8  ; 5 uses
   %.sroa.2.i = alloca [7 x i8], align 1           ; 6 uses
@@ -1457,7 +1452,7 @@ bb.dg:                                            ; preds = %._crit_edge205.i, %
   %i.te = phi ptr [ %i.sw, %.thread266.i.i ], [ %i.sx, %._crit_edge205.i ] ; 2 uses
   store ptr %i.tc, ptr %i.te, align 8, !noalias !30950
   %i.tf = getelementptr inbounds nuw i8, ptr %1, i64 2544 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.tf, i8 0, i64 3, i1 false), !noalias !30950
+  store i24 0, ptr %i.tf, align 8, !noalias !30950
   %i.tg = getelementptr inbounds nuw i8, ptr %1, i64 2552
   store ptr %i.tc, ptr %i.tg, align 8, !noalias !30950
   %.sroa.716.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 2560
@@ -1678,7 +1673,7 @@ bb.dz:                                            ; preds = %bb.dt
   ]
 
 bb.ea:                                            ; preds = %bb.dz
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.ve, i8 0, i64 6, i1 false), !noalias !30953
+  store i48 0, ptr %i.ve, align 8, !noalias !30953
   %i.vy = load ptr, ptr %i.vd, align 8, !noalias !30953, !nonnull !80, !align !86, !noundef !80
   store ptr %i.vy, ptr %i.vf, align 8, !noalias !30953
   store ptr %i.ve, ptr %i.vg, align 8, !noalias !30953
@@ -2081,7 +2076,7 @@ bb.fz:                                            ; preds = %.thread322, %bb.fx
   %i.afg = getelementptr inbounds nuw i8, ptr %1, i64 3571 ; 4 uses
   %i.afh = getelementptr inbounds nuw i8, ptr %1, i64 3570
   %i.afi = getelementptr inbounds nuw i8, ptr %1, i64 3569
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.afi, i8 0, i64 3, i1 false), !noalias !30985
+  store i24 0, ptr %i.afi, align 1, !noalias !30985
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bj), !noalias !30985
   store i8 1, ptr %i.aff, align 4, !noalias !30985
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1160) %i.bj, ptr noundef nonnull align 8 dereferenceable(1160) %i.afe, i64 1160, i1 false), !noalias !30985
@@ -2152,18 +2147,15 @@ bb.gb:                                            ; preds = %bb.fz
   %.sroa.10.sroa.11.0.copyload.i = load i64, ptr %.sroa.10.sroa.11.0..sroa.10.0..sroa_idx.sroa_idx.i, align 8, !alias.scope !30995, !noalias !30985
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bi), !noalias !30985
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6144.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.20.sroa.5.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.20.sroa.8.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4163.sroa.5.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.22.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.25.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bh), !noalias !30985
   call void @_RNvMs2_NtCs7ewmRfXve8r_4http7requestNtB5_5Parts3new(ptr noalias nofree noundef nonnull sret([224 x i8]) align 8 captures(none) dereferenceable(224) %i.bh) #45, !noalias !30987
   call void @llvm.experimental.noalias.scope.decl(metadata !30996)
   call void @llvm.experimental.noalias.scope.decl(metadata !30997)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.0.i.i.sroa.0.sroa.5.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.0.i.i.sroa.6.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.6.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.12.i.i.i)
   %.sroa.0.0.copyload.i.i.i = load i64, ptr %i.bh, align 8, !alias.scope !30998, !noalias !30985 ; 2 uses
@@ -2174,7 +2166,7 @@ bb.gb:                                            ; preds = %bb.fz
   %.sroa.5.sroa.0.i.i.sroa.5.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 96
   %.sroa.5.sroa.0.i.i.sroa.5.0.copyload.i = load i8, ptr %.sroa.5.sroa.0.i.i.sroa.5.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i, align 8, !noalias !30999 ; 2 uses
   %.sroa.5.sroa.0.i.i.sroa.6.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 97 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.0.i.i.sroa.6.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.0.i.i.sroa.6.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i, i64 7, i1 false), !noalias !30999
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.0.i.i.sroa.6.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i, i64 7, i1 false), !noalias !30999
   %.sroa.5.sroa.0.i.i.sroa.7.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 104
   %.sroa.5.sroa.0.i.i.sroa.7.0.copyload.i = load ptr, ptr %.sroa.5.sroa.0.i.i.sroa.7.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i, align 8, !noalias !30999 ; 7 uses
   %.sroa.5.sroa.0.i.i.sroa.8.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 112
@@ -2198,7 +2190,7 @@ bb.gb:                                            ; preds = %bb.fz
   %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 184
   %.sroa.5.sroa.4.0.copyload.i.i.i = load i8, ptr %.sroa.5.sroa.4.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !30998, !noalias !30985 ; 2 uses
   %.sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 185
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i.i, ptr noundef nonnull readonly align 1 dereferenceable(7) %.sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i, i64 7, i1 false), !noalias !30999
+  %.sroa.5.sroa.6.i.i.i.sroa.0.0.copyload = load i56, ptr %.sroa.5.sroa.6.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i, align 1, !noalias !30999
   %.sroa.5.sroa.8.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 192
   %.sroa.5.sroa.8.0.copyload.i.i.i = load ptr, ptr %.sroa.5.sroa.8.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !30998, !noalias !30985 ; 3 uses
   %.sroa.5.sroa.10.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.bh, i64 200
@@ -2221,30 +2213,26 @@ _RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Al
 
 _RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i: ; preds = %_RNvXs1_NtCsgCecv3eZDcN_5alloc5allocNtB5_6GlobalNtNtCsf3Ta7LF998c_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i.i3.i.i.i, %bb.gc
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %.sroa.5.sroa.0.i.i.sroa.0.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(87) %.sroa.5.sroa.0.i.i.sroa.0.sroa.5.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i, i64 87, i1 false), !noalias !30999
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.0.i.i.sroa.6.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.0.i.i.sroa.6.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i, i64 7, i1 false), !noalias !30999
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i.i, i8 7, i64 7, i1 false), !noalias !30985
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.0.i.i.sroa.6.0..sroa.5.0..sroa_idx.i.i.sroa_idx.i, i64 7, i1 false), !noalias !30999
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.sroa.12.i.i.i, ptr noundef nonnull readonly align 8 dereferenceable(16) %.sroa.5.sroa.12.0..sroa.5.0..sroa_idx.sroa_idx.i.i.i, i64 16, i1 false), !noalias !30999
   br label %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6methodNtNtB8_6method6MethodECsa7TLgTh0CeG_9ssmanager.exit.i
 
 _RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6methodNtNtB8_6method6MethodECsa7TLgTh0CeG_9ssmanager.exit.i: ; preds = %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i, %bb.gb
-  %.sroa.5.sroa.10.0.i.i.i = phi i64 [ 0, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.10.0.copyload.i.i.i, %bb.gb ] ; 3 uses
-  %.sroa.5.sroa.8.0.i.i.i = phi ptr [ null, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.8.0.copyload.i.i.i, %bb.gb ] ; 3 uses
-  %.sroa.5.sroa.4.0.i.i.i = phi i8 [ 7, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.4.0.copyload.i.i.i, %bb.gb ] ; 3 uses
+  %.sroa.5.sroa.6.i.i.i.sroa.0.0 = phi i56 [ %.sroa.5.sroa.6.i.i.i.sroa.0.0.copyload, %bb.gb ], [ 1978051601041159, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 3 uses
+  %.sroa.5.sroa.10.0.i.i.i = phi i64 [ %.sroa.5.sroa.10.0.copyload.i.i.i, %bb.gb ], [ 0, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 3 uses
+  %.sroa.5.sroa.8.0.i.i.i = phi ptr [ %.sroa.5.sroa.8.0.copyload.i.i.i, %bb.gb ], [ null, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 3 uses
+  %.sroa.5.sroa.4.0.i.i.i = phi i8 [ %.sroa.5.sroa.4.0.copyload.i.i.i, %bb.gb ], [ 7, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6methodNtNtBa_6method6MethodE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %.sroa.4163.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(87) %.sroa.5.sroa.0.i.i.sroa.0.sroa.5.i, i64 87, i1 false), !noalias !31001
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.6.i.i16.i)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i16.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.0.i.i.sroa.6.i, i64 7, i1 false), !noalias !30985
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.22.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i.i, i64 7, i1 false), !noalias !31001
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.28.i.i.sroa.5.i)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.28.i.i.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i.i, i64 7, i1 false), !noalias !30985
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.25.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.sroa.12.i.i.i, i64 16, i1 false), !noalias !31001
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.0.i.i.sroa.0.sroa.5.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.0.i.i.sroa.6.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.6.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.12.i.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bh), !noalias !30985
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.0.i.i15.sroa.5.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.28.i.i.sroa.5.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.sroa.28.i.i.sroa.11.i)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %.sroa.5.sroa.0.i.i15.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(87) %.sroa.4163.sroa.5.i, i64 87, i1 false), !noalias !31002
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.28.i.i.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.22.i, i64 7, i1 false), !noalias !31002
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.sroa.28.i.i.sroa.11.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.25.i, i64 16, i1 false), !noalias !31002
   br i1 %i.afw, label %bb.gd, label %bb.gf
 
@@ -2313,8 +2301,7 @@ _RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder3uriNtNtBa_3uri3UriE0Csa7TL
   %i.agx = load ptr, ptr %i.agw, align 8, !noalias !31018, !nonnull !80, !noundef !80
   call void %i.agx(ptr noundef %.sroa.5.sroa.0.i.i.sroa.15.0.copyload.i, ptr noundef %.sroa.5.sroa.0.i.i.sroa.13.0.copyload.i, i64 noundef %.sroa.5.sroa.0.i.i.sroa.14.0.copyload.i) #45, !noalias !31018, !inline_history !30486
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %.sroa.5.sroa.0.i.i15.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(87) %.sroa.4163.sroa.5.i, i64 87, i1 false), !noalias !31002
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i16.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.2.i, i64 7, i1 false), !noalias !31019
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.28.i.i.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.22.i, i64 7, i1 false), !noalias !31002
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.28.i.i.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.2.i, i64 7, i1 false), !noalias !31019
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.sroa.28.i.i.sroa.11.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.25.i, i64 16, i1 false), !noalias !31002
   br label %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i
 
@@ -2331,23 +2318,18 @@ _RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh
   %.sroa.5.sroa.8.0.i.i28.i = phi ptr [ %.sroa.5.sroa.0.i.i.sroa.7.0.copyload.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtBK_7Builder3uriNtNtBM_3uri3UriE0ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.7137.0.copyload.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder3uriNtNtBa_3uri3UriE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 3 uses
   %.sroa.5.sroa.4.0.i.i29.i = phi i8 [ %.sroa.5.sroa.0.i.i.sroa.5.0.copyload.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtBK_7Builder3uriNtNtBM_3uri3UriE0ECsa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %i.afq, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder3uriNtNtBa_3uri3UriE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %.sroa.6144.i, ptr noundef nonnull align 1 dereferenceable(87) %.sroa.5.sroa.0.i.i15.sroa.5.i, i64 87, i1 false), !noalias !31020
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.6.i.i16.i, i64 7, i1 false), !noalias !31020
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.20.sroa.5.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.sroa.28.i.i.sroa.5.i, i64 7, i1 false), !noalias !31020
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20.sroa.8.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.5.sroa.28.i.i.sroa.11.i, i64 16, i1 false), !noalias !31020
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.0.i.i15.sroa.5.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.6.i.i16.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.28.i.i.sroa.5.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.5.sroa.28.i.i.sroa.11.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4163.sroa.5.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.22.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.25.i)
   call void @llvm.experimental.noalias.scope.decl(metadata !31021)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9.i.i.sroa.0.i)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9.i.i.sroa.6.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9.i.i.sroa.18.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9.i.i.sroa.21.i)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %.sroa.9.i.i.sroa.0.i, ptr noundef nonnull align 1 dereferenceable(87) %.sroa.6144.i, i64 87, i1 false), !noalias !31022
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.6.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i, i64 7, i1 false), !noalias !31022
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.18.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.20.sroa.5.i, i64 7, i1 false), !noalias !31022
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.9.i.i.sroa.21.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20.sroa.8.i, i64 16, i1 false), !noalias !31022
   br i1 %i.afw, label %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6headerNtNtNtB8_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringECsa7TLgTh0CeG_9ssmanager.exit.i, label %bb.gh
@@ -2359,7 +2341,7 @@ bb.gh:                                            ; preds = %_RINvMs4_NtCs7ewmRf
   %.sroa.8145.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 96 ; 2 uses
   store i8 %.sroa.5.sroa.4.0.i.i29.i, ptr %.sroa.8145.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !noalias !31022
   %.sroa.9.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 97 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i, i64 7, i1 false), !noalias !31022
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.20.sroa.5.i, i64 7, i1 false), !noalias !31022
   %.sroa.10.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 104 ; 2 uses
   store ptr %.sroa.5.sroa.8.0.i.i28.i, ptr %.sroa.10.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !noalias !31022
   %.sroa.11148.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 112 ; 2 uses
@@ -2383,7 +2365,7 @@ bb.gh:                                            ; preds = %_RINvMs4_NtCs7ewmRf
   %.sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 184 ; 2 uses
   store i8 %.sroa.5.sroa.4.0.i.i.i, ptr %.sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !noalias !31022
   %.sroa.20.sroa.5.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 185 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.20.sroa.5.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.20.sroa.5.i, i64 7, i1 false), !noalias !31022
+  store i56 %.sroa.5.sroa.6.i.i.i.sroa.0.0, ptr %.sroa.20.sroa.5.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, align 1, !noalias !31022
   %.sroa.20.sroa.6.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 192 ; 2 uses
   store ptr %.sroa.5.sroa.8.0.i.i.i, ptr %.sroa.20.sroa.6.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, align 8, !noalias !31022
   %.sroa.20.sroa.7.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 200 ; 2 uses
@@ -2542,7 +2524,7 @@ bb.gl:                                            ; preds = %bb.gk
   %.sroa.7.0.copyload9.i.i.i = load i8, ptr %.sroa.425.0..sroa_idx.i.i.i, align 8, !alias.scope !31032, !noalias !31023
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(87) %.sroa.9.i.i.sroa.0.i, ptr noundef nonnull align 1 dereferenceable(87) %.sroa.526.0..sroa_idx.i.i.i, i64 87, i1 false), !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.5.0.copyload.i = load i8, ptr %.sroa.8145.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.6.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, i64 7, i1 false), !alias.scope !31032, !noalias !31023
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.18.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, i64 7, i1 false), !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.7.0.copyload.i = load ptr, ptr %.sroa.10.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.8.0.copyload.i = load ptr, ptr %.sroa.11148.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.9.0.copyload.i = load ptr, ptr %.sroa.12150.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
@@ -2554,7 +2536,7 @@ bb.gl:                                            ; preds = %bb.gk
   %.sroa.9.i.i.sroa.15.0.copyload.i = load ptr, ptr %.sroa.18.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.16.0.copyload.i = load i64, ptr %.sroa.19.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.17.0.copyload.i = load i8, ptr %.sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.18.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.20.sroa.5.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, i64 7, i1 false), !alias.scope !31032, !noalias !31023
+  %.sroa.9.i.i.sroa.18.i.sroa.0.0.copyload = load i56, ptr %.sroa.20.sroa.5.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, align 1, !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.19.0.copyload.i = load ptr, ptr %.sroa.20.sroa.6.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
   %.sroa.9.i.i.sroa.20.0.copyload.i = load i64, ptr %.sroa.20.sroa.7.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, align 8, !alias.scope !31032, !noalias !31023
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.9.i.i.sroa.21.i, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.20.sroa.8.0..sroa.20.9..sroa.526.0..sroa_idx.i.i.sroa_idx.sroa_idx.i, i64 16, i1 false), !alias.scope !31032, !noalias !31023
@@ -2566,6 +2548,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs7ewmRfXve8r_4http6header4name10H
   br label %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i
 
 _RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i: ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs7ewmRfXve8r_4http6header4name10HeaderNameECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i, %bb.gl
+  %.sroa.9.i.i.sroa.18.i.sroa.0.0 = phi i56 [ %.sroa.5.sroa.6.i.i.i.sroa.0.0, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs7ewmRfXve8r_4http6header4name10HeaderNameECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i ], [ %.sroa.9.i.i.sroa.18.i.sroa.0.0.copyload, %bb.gl ]
   %.sroa.9.i.i.sroa.5.0.i = phi i8 [ %.sroa.5.sroa.4.0.i.i29.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs7ewmRfXve8r_4http6header4name10HeaderNameECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i ], [ %.sroa.9.i.i.sroa.5.0.copyload.i, %bb.gl ]
   %.sroa.9.i.i.sroa.7.0.i = phi ptr [ %.sroa.5.sroa.8.0.i.i28.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs7ewmRfXve8r_4http6header4name10HeaderNameECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i ], [ %.sroa.9.i.i.sroa.7.0.copyload.i, %bb.gl ]
   %.sroa.9.i.i.sroa.8.0.i = phi ptr [ %.sroa.5.sroa.10.0.i.i27.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtNtCs7ewmRfXve8r_4http6header4name10HeaderNameECsa7TLgTh0CeG_9ssmanager.exit.i.i.i.i ], [ %.sroa.9.i.i.sroa.8.0.copyload.i, %bb.gl ]
@@ -2588,22 +2571,23 @@ _RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4nam
   br label %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6headerNtNtNtB8_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringECsa7TLgTh0CeG_9ssmanager.exit.i
 
 _RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6headerNtNtNtB8_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringECsa7TLgTh0CeG_9ssmanager.exit.i: ; preds = %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i
-  %.sroa.9.i.i.sroa.5.1.i = phi i8 [ %.sroa.9.i.i.sroa.5.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.4.0.i.i29.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.7.1.i = phi ptr [ %.sroa.9.i.i.sroa.7.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.8.0.i.i28.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.8.1.i = phi ptr [ %.sroa.9.i.i.sroa.8.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.10.0.i.i27.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.9.1.i = phi ptr [ %.sroa.9.i.i.sroa.9.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.12.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.10.1.i = phi i64 [ %.sroa.9.i.i.sroa.10.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.14.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.11.1.i = phi ptr [ %.sroa.9.i.i.sroa.11.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.16.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.12.1.i = phi ptr [ %.sroa.9.i.i.sroa.12.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.18.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.13.1.i = phi ptr [ %.sroa.9.i.i.sroa.13.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.20.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.14.1.i = phi i64 [ %.sroa.9.i.i.sroa.14.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.22.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.15.1.i = phi ptr [ %.sroa.9.i.i.sroa.15.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.24.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.16.1.i = phi i64 [ %.sroa.9.i.i.sroa.16.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.26.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.17.1.i = phi i8 [ %.sroa.9.i.i.sroa.17.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.4.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.19.1.i = phi ptr [ %.sroa.9.i.i.sroa.19.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.8.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.9.i.i.sroa.20.1.i = phi i64 [ %.sroa.9.i.i.sroa.20.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.10.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ]
-  %.sroa.7.0.i.i.i = phi i8 [ %.sroa.7.2.i.i.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ %.sroa.5.sroa.0.i.i.sroa.0.sroa.0.0.copyload.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ] ; 4 uses
-  %.sroa.0.0.i.i.i = phi i64 [ %.sroa.0.2.i.i.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ], [ -1, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ] ; 5 uses
+  %.sroa.9.i.i.sroa.18.i.sroa.0.1 = phi i56 [ %.sroa.5.sroa.6.i.i.i.sroa.0.0, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.18.i.sroa.0.0, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.5.1.i = phi i8 [ %.sroa.5.sroa.4.0.i.i29.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.5.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.7.1.i = phi ptr [ %.sroa.5.sroa.8.0.i.i28.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.7.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.8.1.i = phi ptr [ %.sroa.5.sroa.10.0.i.i27.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.8.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.9.1.i = phi ptr [ %.sroa.5.sroa.12.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.9.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.10.1.i = phi i64 [ %.sroa.5.sroa.14.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.10.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.11.1.i = phi ptr [ %.sroa.5.sroa.16.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.11.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.12.1.i = phi ptr [ %.sroa.5.sroa.18.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.12.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.13.1.i = phi ptr [ %.sroa.5.sroa.20.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.13.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.14.1.i = phi i64 [ %.sroa.5.sroa.22.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.14.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.15.1.i = phi ptr [ %.sroa.5.sroa.24.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.15.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.16.1.i = phi i64 [ %.sroa.5.sroa.26.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.16.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.17.1.i = phi i8 [ %.sroa.5.sroa.4.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.17.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.19.1.i = phi ptr [ %.sroa.5.sroa.8.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.19.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.9.i.i.sroa.20.1.i = phi i64 [ %.sroa.5.sroa.10.0.i.i.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.9.i.i.sroa.20.0.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ]
+  %.sroa.7.0.i.i.i = phi i8 [ %.sroa.5.sroa.0.i.i.sroa.0.sroa.0.0.copyload.i, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.7.2.i.i.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 4 uses
+  %.sroa.0.0.i.i.i = phi i64 [ -1, %_RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder3uriNtNtB8_3uri3UriECsa7TLgTh0CeG_9ssmanager.exit.i ], [ %.sroa.0.2.i.i.i, %_RNCINvMs4_NtCs7ewmRfXve8r_4http7requestNtB8_7Builder6headerNtNtNtBa_6header4name10HeaderNameRNtNtCsgCecv3eZDcN_5alloc6string6StringE0Csa7TLgTh0CeG_9ssmanager.exit.i.i.i ] ; 5 uses
   store i64 %.sroa.0.0.i.i.i, ptr %i.ay, align 8, !noalias !30985
   %.sroa.7.0..sroa_idx6.i.i.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 8 ; 2 uses
   store i8 %.sroa.7.0.i.i.i, ptr %.sroa.7.0..sroa_idx6.i.i.i, align 8, !noalias !30985
@@ -2612,7 +2596,7 @@ _RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6headerNtNtNtB8_6header4name1
   %.sroa.9.i.i.sroa.5.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 96
   store i8 %.sroa.9.i.i.sroa.5.1.i, ptr %.sroa.9.i.i.sroa.5.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, align 8, !noalias !30985
   %.sroa.9.i.i.sroa.6.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 97
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.6.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.6.i, i64 7, i1 false), !noalias !30985
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.6.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.18.i, i64 7, i1 false), !noalias !30985
   %.sroa.9.i.i.sroa.7.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 104
   store ptr %.sroa.9.i.i.sroa.7.1.i, ptr %.sroa.9.i.i.sroa.7.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, align 8, !noalias !30985
   %.sroa.9.i.i.sroa.8.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 112
@@ -2636,7 +2620,7 @@ _RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6headerNtNtNtB8_6header4name1
   %.sroa.9.i.i.sroa.17.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 184
   store i8 %.sroa.9.i.i.sroa.17.1.i, ptr %.sroa.9.i.i.sroa.17.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, align 8, !noalias !30985
   %.sroa.9.i.i.sroa.18.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 185
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.18.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.9.i.i.sroa.18.i, i64 7, i1 false), !noalias !30985
+  store i56 %.sroa.9.i.i.sroa.18.i.sroa.0.1, ptr %.sroa.9.i.i.sroa.18.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, align 1, !noalias !30985
   %.sroa.9.i.i.sroa.19.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 192
   store ptr %.sroa.9.i.i.sroa.19.1.i, ptr %.sroa.9.i.i.sroa.19.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, align 8, !noalias !30985
   %.sroa.9.i.i.sroa.20.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 200
@@ -2644,12 +2628,10 @@ _RINvMs4_NtCs7ewmRfXve8r_4http7requestNtB6_7Builder6headerNtNtNtB8_6header4name1
   %.sroa.9.i.i.sroa.21.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ay, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.9.i.i.sroa.21.0..sroa.9.0..sroa_idx11.i.i.sroa_idx.i, ptr noundef nonnull align 1 dereferenceable(16) %.sroa.9.i.i.sroa.21.i, i64 16, i1 false), !noalias !30985
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9.i.i.sroa.0.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9.i.i.sroa.6.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9.i.i.sroa.18.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9.i.i.sroa.21.i)
   store i8 1, ptr %i.afg, align 1, !noalias !30985
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6144.i)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.20.sroa.5.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.20.sroa.8.i)
   %i.aio = load i64, ptr %i.afm, align 8, !range !115, !noalias !30987, !noundef !80
@@ -3052,7 +3034,6 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.x, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 3 uses
   br i1 %.not26, label %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit42, label %bb.j
 
 bb.e:                                             ; preds = %bb.c
@@ -3145,6 +3126,7 @@ bb.j:                                             ; preds = %bb.d
   br i1 %i.ap, label %bb.k, label %_RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit59
 
 _RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit42: ; preds = %bb.d
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(26) %2, i8 0, i64 26, i1 false)
   store i16 1, ptr %1, align 8, !alias.scope !31313
   br label %.thread
@@ -3156,7 +3138,8 @@ bb.k:                                             ; preds = %bb.j
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(12) %.sroa.1320, ptr noundef nonnull align 4 dereferenceable(12) %.sroa.5.sroa.5.sroa.11.0..sroa.5.sroa.5.0..sroa.5.0..sroa_idx.sroa_idx.sroa_idx, i64 12, i1 false)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !31314)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !31315)
-  store i32 %.sroa.5.sroa.0.2.extract.trunc22, ptr %2, align 4, !alias.scope !31316
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 4
+  store i32 %.sroa.5.sroa.0.2.extract.trunc22, ptr %3, align 4, !alias.scope !31316
   %.sroa.413.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i8 %.sroa.5.sroa.5.sroa.0.0.copyload, ptr %.sroa.413.0..sroa_idx, align 8, !alias.scope !31316
   %.sroa.5.0..sroa_idx14 = getelementptr inbounds nuw i8, ptr %1, i64 9
@@ -3182,10 +3165,11 @@ bb.k:                                             ; preds = %bb.j
   br label %.thread
 
 _RNvMNtNtCsf3Ta7LF998c_4core3net11socket_addrNtB2_10SocketAddr3new.exit59: ; preds = %bb.j
-  %.sroa.729.1..sroa_idx30.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %.sroa.729.1..sroa_idx30.a, i8 0, i64 6, i1 false)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !31318)
-  store i32 0, ptr %2, align 4, !alias.scope !31319
+  %.sroa.729.1..sroa_idx30.a = getelementptr inbounds nuw i8, ptr %1, i64 4
+  store i32 0, ptr %.sroa.729.1..sroa_idx30.a, align 4, !alias.scope !31319
+  %.sroa.729.1..sroa_idx30 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  store i48 0, ptr %.sroa.729.1..sroa_idx30, align 8, !alias.scope !31319
   %.sroa.729.sroa.4.0..sroa.729.1..sroa_idx30.sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 14
   store i8 -1, ptr %.sroa.729.sroa.4.0..sroa.729.1..sroa_idx30.sroa_idx, align 2, !alias.scope !31319
   %.sroa.729.sroa.5.0..sroa.729.1..sroa_idx30.sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 15

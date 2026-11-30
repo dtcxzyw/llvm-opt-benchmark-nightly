@@ -205,15 +205,13 @@ _ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i: ; preds 
   br label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i
-  %.07.i.i.i.i = phi ptr [ %i.ad, %.lr.ph.i.i.i.i ], [ %i.z, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i ] ; 5 uses
+  %.07.i.i.i.i = phi ptr [ %i.ad, %.lr.ph.i.i.i.i ], [ %i.z, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i ] ; 4 uses
   %.056.i.i.i.i = phi i64 [ %i.ac, %.lr.ph.i.i.i.i ], [ %.0.lcssa115, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i ] ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 20
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.07.i.i.i.i, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.aa, align 4, !tbaa !105
   %i.ab = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 28
   store i16 -1, ptr %i.ab, align 4, !tbaa !512
-  %3 = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 30
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %3, i8 0, i64 6, i1 false)
   %i.ac = add nsw i64 %.056.i.i.i.i, -1
   %i.ad = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 40
   %i.ae = icmp samesign ugt i64 %.056.i.i.i.i, 1
@@ -616,7 +614,7 @@ _ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i: ; preds 
   br i1 %lcmp.mod.not, label %.lr.ph.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.prol:                              ; preds = %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i, %.lr.ph.i.i.i.i.prol
-  %.07.i.i.i.i.prol = phi ptr [ %i.dr, %.lr.ph.i.i.i.i.prol ], [ %i.dn, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i ] ; 5 uses
+  %.07.i.i.i.i.prol = phi ptr [ %i.dr, %.lr.ph.i.i.i.i.prol ], [ %i.dn, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i ] ; 4 uses
   %.056.i.i.i.i.prol = phi i64 [ %i.dq, %.lr.ph.i.i.i.i.prol ], [ %.071.lcssa, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i ]
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.prol ], [ 0, %_ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i ]
   %i.do = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.prol, i64 20
@@ -624,8 +622,6 @@ _ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i: ; preds 
   store i32 -1, ptr %i.do, align 4, !tbaa !105
   %i.dp = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.prol, i64 28
   store i16 -1, ptr %i.dp, align 4, !tbaa !512
-  %4 = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.prol, i64 30
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %4, i8 0, i64 6, i1 false)
   %i.dq = add nsw i64 %.056.i.i.i.i.prol, -1      ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i.prol, i64 40 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
@@ -639,39 +635,31 @@ _ZN4mold13ArenaResource8allocateINS_6SymbolINS_6X86_64EEEEEPT_l.exit.i: ; preds 
   br i1 %i.ds, label %_ZN4moldL16allocate_symbolsINS_6X86_64EEESt4spanINS_6SymbolIT_EELm18446744073709551615EERNS_7ContextIS4_EEl.exit, label %.lr.ph.i.i.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i
-  %.07.i.i.i.i = phi ptr [ %i.ef, %.lr.ph.i.i.i.i ], [ %.07.i.i.i.i.unr, %.lr.ph.i.i.i.i.prol.loopexit ] ; 17 uses
+  %.07.i.i.i.i = phi ptr [ %i.ef, %.lr.ph.i.i.i.i ], [ %.07.i.i.i.i.unr, %.lr.ph.i.i.i.i.prol.loopexit ] ; 13 uses
   %.056.i.i.i.i = phi i64 [ %i.ee, %.lr.ph.i.i.i.i ], [ %.056.i.i.i.i.unr, %.lr.ph.i.i.i.i.prol.loopexit ] ; 2 uses
   %i.dt = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 20
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.07.i.i.i.i, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.dt, align 4, !tbaa !105
   %i.du = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 28
   store i16 -1, ptr %i.du, align 4, !tbaa !512
-  %5 = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 30
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %5, i8 0, i64 6, i1 false)
   %i.dv = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 40
   %i.dw = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 60
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.dv, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.dw, align 4, !tbaa !105
   %i.dx = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 68
   store i16 -1, ptr %i.dx, align 4, !tbaa !512
-  %6 = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 70
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %6, i8 0, i64 6, i1 false)
   %i.dy = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 80
   %i.dz = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 100
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.dy, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.dz, align 4, !tbaa !105
   %i.ea = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 108
   store i16 -1, ptr %i.ea, align 4, !tbaa !512
-  %7 = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 110
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %7, i8 0, i64 6, i1 false)
   %i.eb = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 120
   %i.ec = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 140
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.eb, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.ec, align 4, !tbaa !105
   %i.ed = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 148
   store i16 -1, ptr %i.ed, align 4, !tbaa !512
-  %8 = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 150
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %8, i8 0, i64 6, i1 false)
   %i.ee = add nsw i64 %.056.i.i.i.i, -4
   %i.ef = getelementptr inbounds nuw i8, ptr %.07.i.i.i.i, i64 160
   %i.eg = icmp sgt i64 %.056.i.i.i.i, 4
@@ -1074,7 +1062,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   %i.aa = getelementptr inbounds nuw i8, ptr %i.x, i64 28
   store i16 -1, ptr %i.aa, align 4, !tbaa !512
   %i.ab = getelementptr inbounds nuw i8, ptr %i.x, i64 30
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %i.ab, i8 0, i64 6, i1 false)
+  store i48 0, ptr %i.ab, align 2
   %i.ac = getelementptr inbounds nuw i8, ptr %i.x, i64 40
   store i64 %1, ptr %i.ac, align 8, !tbaa !83
   %.sroa.2.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.x, i64 48

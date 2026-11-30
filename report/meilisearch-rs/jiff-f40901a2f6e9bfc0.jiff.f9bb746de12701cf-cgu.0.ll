@@ -205,10 +205,9 @@ bb.db:                                            ; preds = %_ZN4jiff3fmt7rfc282
 ; Function Attrs: noinline nonlazybind uwtable
 define internal fastcc void @_ZN4jiff3fmt7rfc282214DateTimeParser21parse_offset_obsolete17h3c191b32c21e42fcE(ptr dead_on_unwind noalias nofree noundef nonnull writable writeonly align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %1, i64 noundef %2) unnamed_addr #15 personality ptr @rust_eh_personality !guid !2970 {
 bb.a:
-  %i.a = alloca [5 x i8], align 1                 ; 13 uses
+  %i.a = alloca [5 x i8], align 8                 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 3
-  store i16 0, ptr %3, align 1
+  store i40 0, ptr %i.a, align 8
   %i.b = icmp eq i64 %2, 0
   br i1 %i.b, label %bb.c, label %bb.b
 
@@ -347,7 +346,7 @@ bb.u:                                             ; preds = %.thread2
 
 bb.v:                                             ; preds = %bb.u
   %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  %.val.i.2 = load i8, ptr %i.y, align 1, !noalias !2971, !noundef !30
+  %.val.i.2 = load i8, ptr %i.y, align 2, !noalias !2971, !noundef !30
   %i.z = add i8 %.val.i.2, -97
   %.sroa.0.0.i4.i.2 = icmp ult i8 %i.z, 26
   br i1 %.sroa.0.0.i4.i.2, label %bb.w, label %.thread3
@@ -367,7 +366,7 @@ bb.y:                                             ; preds = %bb.x
 
 bb.z:                                             ; preds = %bb.y
   %i.ac = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  %.val.i.4 = load i8, ptr %i.ac, align 1, !noalias !2971, !noundef !30
+  %.val.i.4 = load i8, ptr %i.ac, align 4, !noalias !2971, !noundef !30
   %i.ad = add i8 %.val.i.4, -97
   %.sroa.0.0.i4.i.4 = icmp ult i8 %i.ad, 26
   br i1 %.sroa.0.0.i4.i.4, label %.loopexit, label %.thread3
@@ -376,7 +375,7 @@ bb.z:                                             ; preds = %bb.y
   %i.ae = phi i1 [ true, %bb.s ], [ true, %bb.f ], [ true, %bb.g ], [ true, %bb.h ], [ true, %bb.i ], [ true, %bb.j ], [ true, %bb.k ], [ true, %bb.l ], [ true, %bb.m ], [ true, %bb.n ], [ true, %bb.o ], [ true, %bb.p ], [ true, %bb.q ], [ true, %bb.r ], [ false, %bb.aj ], [ false, %.thread.loopexit ], [ false, %switch.hole_check ]
   %i.af = phi i1 [ false, %bb.s ], [ false, %bb.f ], [ false, %bb.g ], [ false, %bb.h ], [ false, %bb.i ], [ false, %bb.j ], [ false, %bb.k ], [ false, %bb.l ], [ false, %bb.m ], [ false, %bb.n ], [ false, %bb.o ], [ false, %bb.p ], [ false, %bb.q ], [ false, %bb.r ], [ true, %bb.aj ], [ false, %.thread.loopexit ], [ true, %switch.hole_check ]
   %.sroa.0.01023 = phi i64 [ 3, %bb.s ], [ 3, %bb.f ], [ 3, %bb.g ], [ 3, %bb.h ], [ 3, %bb.i ], [ 3, %bb.j ], [ 3, %bb.k ], [ 3, %bb.l ], [ 3, %bb.m ], [ 3, %bb.n ], [ 3, %bb.o ], [ 3, %bb.p ], [ 3, %bb.q ], [ 3, %bb.r ], [ 4, %bb.aj ], [ 5, %.thread.loopexit ], [ 4, %switch.hole_check ] ; 3 uses
-  %.val.i = load i8, ptr %i.a, align 1, !noalias !2971, !noundef !30
+  %.val.i = load i8, ptr %i.a, align 8, !noalias !2971, !noundef !30
   %i.ag = add i8 %.val.i, -97
   %.sroa.0.0.i4.i = icmp ult i8 %i.ag, 26
   br i1 %.sroa.0.0.i4.i, label %bb.u, label %.thread3
@@ -404,7 +403,7 @@ bb.ad:                                            ; preds = %bb.b
   %i.ak = icmp ult i8 %i.aj, 26
   %i.al = select i1 %i.ak, i8 32, i8 0
   %.sroa.024.0 = or i8 %i.al, %i.c                ; 6 uses
-  store i8 %.sroa.024.0, ptr %i.a, align 1
+  store i8 %.sroa.024.0, ptr %i.a, align 8
   %i.am = icmp eq i64 %2, 1
   br i1 %i.am, label %.thread, label %bb.ae
 
@@ -446,7 +445,7 @@ bb.ah:                                            ; preds = %bb.ag
   %i.ay = select i1 %i.ax, i8 32, i8 0
   %.sroa.024.0.2 = or i8 %i.ay, %i.av             ; 10 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  store i8 %.sroa.024.0.2, ptr %i.az, align 1
+  store i8 %.sroa.024.0.2, ptr %i.az, align 2
   %i.ba = icmp eq i64 %2, 3
   br i1 %i.ba, label %bb.f, label %bb.ai
 
@@ -484,7 +483,7 @@ bb.ak:                                            ; preds = %bb.aj
   %i.bn = select i1 %i.bm, i8 32, i8 0
   %.sroa.024.0.4 = or i8 %i.bn, %i.bj
   %i.bo = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  store i8 %.sroa.024.0.4, ptr %i.bo, align 1
+  store i8 %.sroa.024.0.4, ptr %i.bo, align 4
   br label %.thread2
 }
 
@@ -887,7 +886,7 @@ bb.a:
   %i.b = zext i8 %.9.val to i64
   %.sroa.0.0 = select i1 %i.a, i64 %i.b, i64 %1   ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(3) %.sroa.0, i8 0, i64 3, i1 false)
+  store i24 0, ptr %.sroa.0, align 4
   %i.c = icmp ult i64 %.sroa.0.0, 4
   br i1 %i.c, label %bb.c, label %bb.b, !prof !39
 
@@ -1290,8 +1289,8 @@ bb.a:
 define noundef zeroext i1 @"_ZN64_$LT$jiff..util..escape..Bytes$u20$as$u20$core..fmt..Display$GT$3fmt17h52b264184d91b88dE"(ptr noalias noundef readonly align 8 captures(none) dereferenceable(16) %0, ptr noalias noundef align 8 dereferenceable(24) %1) unnamed_addr #15 !guid !12082 {
 bb.a:
   %i.a = alloca [48 x i8], align 8                ; 9 uses
-  %i.b = alloca [10 x i8], align 1                ; 14 uses
-  %i.c = alloca [10 x i8], align 1                ; 14 uses
+  %i.b = alloca [10 x i8], align 4                ; 14 uses
+  %i.c = alloca [10 x i8], align 4                ; 14 uses
   %i.d = alloca [16 x i8], align 4                ; 8 uses
   %i.e = alloca [8 x i8], align 8                 ; 4 uses
   %i.f = alloca [16 x i8], align 8                ; 5 uses
@@ -1420,7 +1419,7 @@ bb.o:                                             ; preds = %bb.m
   %i.ax = lshr i32 %i.aw, 2
   %i.ay = zext nneg i32 %i.ax to i64              ; 2 uses
   %i.az = add nsw i64 %i.ay, -2                   ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.c, i8 0, i64 3, i1 false), !noalias !12084
+  store i24 0, ptr %i.c, align 4, !noalias !12084
   %i.ba = lshr i64 %i.ab, 52
   %i.bb = getelementptr inbounds nuw i8, ptr @46, i64 %i.ba
   %i.bc = load i8, ptr %i.bb, align 1, !range !98, !noalias !12085, !noundef !30
@@ -1429,7 +1428,7 @@ bb.o:                                             ; preds = %bb.m
   %i.be = and i64 %i.bd, 15
   %i.bf = getelementptr inbounds nuw i8, ptr @46, i64 %i.be
   %i.bg = load i8, ptr %i.bf, align 1, !range !98, !noalias !12085, !noundef !30
-  store i8 %i.bg, ptr %i.u, align 1, !noalias !12084
+  store i8 %i.bg, ptr %i.u, align 4, !noalias !12084
   %i.bh = lshr i64 %i.ab, 44
   %i.bi = and i64 %i.bh, 15
   %i.bj = getelementptr inbounds nuw i8, ptr @46, i64 %i.bi
@@ -1439,7 +1438,7 @@ bb.o:                                             ; preds = %bb.m
   %i.bm = and i64 %i.bl, 15
   %i.bn = getelementptr inbounds nuw i8, ptr @46, i64 %i.bm
   %i.bo = load i8, ptr %i.bn, align 1, !range !98, !noalias !12085, !noundef !30
-  store i8 %i.bo, ptr %i.w, align 1, !noalias !12084
+  store i8 %i.bo, ptr %i.w, align 2, !noalias !12084
   %i.bp = lshr i64 %i.ab, 36
   %i.bq = and i64 %i.bp, 15
   %i.br = getelementptr inbounds nuw i8, ptr @46, i64 %i.bq
@@ -1448,7 +1447,7 @@ bb.o:                                             ; preds = %bb.m
   %i.bt = and i64 %.sroa.5.0.extract.shift51, 15
   %i.bu = getelementptr inbounds nuw i8, ptr @46, i64 %i.bt
   %i.bv = load i8, ptr %i.bu, align 1, !range !98, !noalias !12085, !noundef !30
-  store i8 %i.bv, ptr %i.y, align 1, !noalias !12084
+  store i8 %i.bv, ptr %i.y, align 4, !noalias !12084
   store i8 125, ptr %i.z, align 1, !noalias !12084
   %i.bw = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.az
   store i8 92, ptr %i.bw, align 1, !noalias !12084
@@ -1464,7 +1463,7 @@ bb.p:                                             ; preds = %bb.n
   %i.cb = lshr i32 %i.ca, 2
   %i.cc = zext nneg i32 %i.cb to i64              ; 2 uses
   %i.cd = add nsw i64 %i.cc, -2                   ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.b, i8 0, i64 3, i1 false), !noalias !12084
+  store i24 0, ptr %i.b, align 4, !noalias !12084
   %i.ce = lshr i64 %i.ab, 52
   %i.cf = getelementptr inbounds nuw i8, ptr @46, i64 %i.ce
   %i.cg = load i8, ptr %i.cf, align 1, !range !98, !noalias !12086, !noundef !30
@@ -1473,7 +1472,7 @@ bb.p:                                             ; preds = %bb.n
   %i.ci = and i64 %i.ch, 15
   %i.cj = getelementptr inbounds nuw i8, ptr @46, i64 %i.ci
   %i.ck = load i8, ptr %i.cj, align 1, !range !98, !noalias !12086, !noundef !30
-  store i8 %i.ck, ptr %i.n, align 1, !noalias !12084
+  store i8 %i.ck, ptr %i.n, align 4, !noalias !12084
   %i.cl = lshr i64 %i.ab, 44
   %i.cm = and i64 %i.cl, 15
   %i.cn = getelementptr inbounds nuw i8, ptr @46, i64 %i.cm
@@ -1483,7 +1482,7 @@ bb.p:                                             ; preds = %bb.n
   %i.cq = and i64 %i.cp, 15
   %i.cr = getelementptr inbounds nuw i8, ptr @46, i64 %i.cq
   %i.cs = load i8, ptr %i.cr, align 1, !range !98, !noalias !12086, !noundef !30
-  store i8 %i.cs, ptr %i.p, align 1, !noalias !12084
+  store i8 %i.cs, ptr %i.p, align 2, !noalias !12084
   %i.ct = lshr i64 %i.ab, 36
   %i.cu = and i64 %i.ct, 15
   %i.cv = getelementptr inbounds nuw i8, ptr @46, i64 %i.cu
@@ -1492,7 +1491,7 @@ bb.p:                                             ; preds = %bb.n
   %i.cx = and i64 %.sroa.5.0.extract.shift51, 15
   %i.cy = getelementptr inbounds nuw i8, ptr @46, i64 %i.cx
   %i.cz = load i8, ptr %i.cy, align 1, !range !98, !noalias !12086, !noundef !30
-  store i8 %i.cz, ptr %i.r, align 1, !noalias !12084
+  store i8 %i.cz, ptr %i.r, align 4, !noalias !12084
   store i8 125, ptr %i.s, align 1, !noalias !12084
   %i.da = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.cd
   store i8 92, ptr %i.da, align 1, !noalias !12084
@@ -1514,7 +1513,7 @@ bb.p:                                             ; preds = %bb.n
 "_ZN106_$LT$core..escape..EscapeIterInner$LT$_$C$core..escape..MaybeEscaped$GT$$u20$as$u20$core..fmt..Display$GT$3fmt17hf2f793e6ca305b5bE.exit": ; preds = %bb.p, %bb.o
   %.sink = phi ptr [ %i.b, %bb.p ], [ %i.c, %bb.o ]
   %.ph = phi i64 [ %i.cd, %bb.p ], [ %i.az, %bb.o ] ; 3 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.d, ptr noundef nonnull align 1 dereferenceable(10) %.sink, i64 10, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.d, ptr noundef nonnull align 4 dereferenceable(10) %.sink, i64 10, i1 false)
   %storemerge = trunc nuw nsw i64 %.ph to i8
   store i8 %storemerge, ptr %.sroa.412.0..sroa_idx.i, align 4, !alias.scope !12084
   store i8 10, ptr %.sroa.513.0..sroa_idx.i, align 1, !alias.scope !12084

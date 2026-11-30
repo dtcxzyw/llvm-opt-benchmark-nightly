@@ -205,7 +205,7 @@ declare void @cli_bytecode_context_destroy(ptr noundef) local_unnamed_addr #3
 define internal fastcc i32 @scan_pe_imp(ptr noundef nonnull %0, ptr nofree noundef nonnull readonly captures(none) %1) unnamed_addr #2 {
 bb.a:
   %i.a = alloca [3 x ptr], align 16               ; 17 uses
-  %i.b = alloca [3 x i8], align 1                 ; 8 uses
+  %i.b = alloca [3 x i8], align 4                 ; 8 uses
   %i.c = alloca ptr, align 8                      ; 15 uses
   %i.d = alloca i32, align 4                      ; 6 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -215,15 +215,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #22
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #22
-  %2 = getelementptr inbounds nuw i8, ptr %i.b, i64 2
-  store i8 0, ptr %2, align 1
+  store i24 0, ptr %i.b, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #22
   store ptr null, ptr %i.c, align 8, !tbaa !82
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #22
   store i32 0, ptr %i.d, align 4, !tbaa !16
   %i.i = tail call zeroext i1 @cli_hm_have_any(ptr noundef %i.h, i32 noundef 0) #22 ; 4 uses
   %i.j = zext i1 %i.i to i8
-  store i8 %i.j, ptr %i.b, align 1, !tbaa !83
+  store i8 %i.j, ptr %i.b, align 4, !tbaa !83
   br i1 %i.i, label %bb.b, label %bb.d
 
 bb.b:                                             ; preds = %bb.a
@@ -281,7 +280,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.y = tail call zeroext i1 @cli_hm_have_any(ptr noundef %i.h, i32 noundef 2) #22 ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.b, i64 2
   %i.aa = zext i1 %i.y to i8
-  store i8 %i.aa, ptr %i.z, align 1, !tbaa !83
+  store i8 %i.aa, ptr %i.z, align 2, !tbaa !83
   br i1 %i.y, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
@@ -314,7 +313,7 @@ bb.m:                                             ; preds = %bb.k
   br i1 %i.i, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.l, %bb.m
-  store i8 1, ptr %i.b, align 1, !tbaa !83
+  store i8 1, ptr %i.b, align 4, !tbaa !83
   %i.ak = tail call i64 @cli_hash_len(i32 noundef 0) #22
   %i.al = tail call noalias ptr @calloc(i64 noundef %i.ak, i64 noundef 1) #24 ; 3 uses
   store ptr %i.al, ptr %i.a, align 16, !tbaa !82
@@ -717,13 +716,13 @@ define range(i32 0, 27) i32 @cli_genhash_pe(ptr noundef %0, i32 noundef %1, i32 
 bb.a:
   %4 = alloca %struct.cli_exe_info, align 8       ; 19 uses
   %i.a = alloca [3 x ptr], align 16               ; 7 uses
-  %i.b = alloca [3 x i8], align 1                 ; 9 uses
+  %i.b = alloca [3 x i8], align 4                 ; 9 uses
   %i.c = alloca i32, align 4                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #22
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #22
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.b, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.b, align 4
   %.not = icmp eq ptr %3, null                    ; 3 uses
   br i1 %.not, label %bb.d, label %bb.b
 

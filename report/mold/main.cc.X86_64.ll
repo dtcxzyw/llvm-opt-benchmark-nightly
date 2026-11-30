@@ -205,14 +205,12 @@ begin_hunk_0_@_ZN4mold7ContextINS_6X86_64EEC2Ev:bb.a
   store i16 0, ptr %i.dt, align 8
   %i.du = getelementptr inbounds nuw i8, ptr %0, i64 13800
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(648) %i.du, i8 0, i64 648, i1 false)
-  %i.dv = tail call noundef ptr @_ZN4mold13ArenaResource8allocateEmm(ptr noundef nonnull align 8 dereferenceable(16) %i.l, i64 noundef 40, i64 noundef 8) #19 ; 5 uses
+  %i.dv = tail call noundef ptr @_ZN4mold13ArenaResource8allocateEmm(ptr noundef nonnull align 8 dereferenceable(16) %i.l, i64 noundef 40, i64 noundef 8) #19 ; 4 uses
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dv, i64 20
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.dv, i8 0, i64 40, i1 false)
   store i32 -1, ptr %i.dw, align 4, !tbaa !851
   %i.dx = getelementptr inbounds nuw i8, ptr %i.dv, i64 28
   store i16 -1, ptr %i.dx, align 4, !tbaa !852
-  %1 = getelementptr inbounds nuw i8, ptr %i.dv, i64 30
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %1, i8 0, i64 6, i1 false)
   store ptr %i.dv, ptr @_ZN4mold20discarded_comdat_symINS_6X86_64EEE, align 8, !tbaa !345
   %i.dy = tail call noundef ptr @_ZN4mold10get_symbolINS_6X86_64EEEPNS_6SymbolIT_EERNS_7ContextIS3_EESt17basic_string_viewIcSt11char_traitsIcEE(ptr noundef nonnull align 8 dereferenceable(14448) %0, i64 6, ptr nonnull @.str.18) #19
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 2624

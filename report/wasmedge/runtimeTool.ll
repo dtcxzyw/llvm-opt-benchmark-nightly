@@ -205,7 +205,7 @@ declare void @_ZN3fmt3v1115vprint_bufferedEP8_IO_FILENS0_17basic_string_viewIcEE
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr hidden void @_ZN3fmt3v116detail5valueINS0_7contextEE17format_custom_argIN8WasmEdge7uint128ENS0_9formatterIS7_cvEEEEvPvRNS0_26basic_format_parse_contextIcEERS3_(ptr noundef %0, ptr noundef nonnull align 8 dereferenceable(20) %1, ptr noundef nonnull align 8 dereferenceable(32) %2) #9 comdat align 2 {
 bb.a:
-  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 12 uses
+  %3 = alloca %"struct.fmt::v11::formatter", align 8 ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 4
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %3, i8 0, i64 64, i1 false)
@@ -214,8 +214,6 @@ bb.a:
   store i16 0, ptr %i.b, align 1
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 11
   store i8 32, ptr %i.c, align 1, !tbaa !62
-  %scevgep.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 12
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(3) %scevgep.i.i.i.i, i8 0, i64 3, i1 false), !tbaa !62
   %i.d = getelementptr inbounds nuw i8, ptr %3, i64 15
   store i8 1, ptr %i.d, align 1, !tbaa !192
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 24

@@ -135,7 +135,7 @@ bb.q:                                             ; preds = %bb.p
   br label %bb.z
 
 bb.r:                                             ; preds = %bb.p
-  %i.bc = tail call noalias dereferenceable_or_null(48) ptr @uprv_malloc_78(i64 noundef 48) #8 ; 16 uses
+  %i.bc = tail call noalias dereferenceable_or_null(48) ptr @uprv_malloc_78(i64 noundef 48) #7 ; 16 uses
   %i.bd = icmp eq ptr %i.bc, null
   br i1 %i.bd, label %bb.s, label %bb.t
 
@@ -159,7 +159,7 @@ bb.t:                                             ; preds = %bb.r
   %.sroa.14.0..0.18.sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 31
   store i8 %i.aw, ptr %.sroa.14.0..0.18.sroa_idx, align 1
   %.sroa.15.0..0.18.sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %.sroa.15.0..0.18.sroa_idx, i8 0, i64 6, i1 false)
+  store i48 0, ptr %.sroa.15.0..0.18.sroa_idx, align 8
   %.sroa.1541.0..0.18.sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 38
   store i16 %i.ah, ptr %.sroa.1541.0..0.18.sroa_idx, align 2
   %.sroa.16.0..0.18.sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 40
@@ -219,11 +219,8 @@ bb.z:                                             ; preds = %bb.q, %bb.y, %bb.x,
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #2
-
 ; Function Attrs: allocsize(0)
-declare noalias ptr @uprv_malloc_78(i64 noundef) local_unnamed_addr #3
+declare noalias ptr @uprv_malloc_78(i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
@@ -238,10 +235,10 @@ bb.a:
   ret void
 }
 
-declare void @uprv_free_78(ptr noundef) local_unnamed_addr #4
+declare void @uprv_free_78(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define range(i32 -128, 128) i32 @ucptrie_getType_78(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #5 {
+define range(i32 -128, 128) i32 @ucptrie_getType_78(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 30
   %i.b = load i8, ptr %i.a, align 2, !tbaa !27
@@ -250,7 +247,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define range(i32 -128, 128) i32 @ucptrie_getValueWidth_78(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #5 {
+define range(i32 -128, 128) i32 @ucptrie_getValueWidth_78(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #4 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 31
   %i.b = load i8, ptr %i.a, align 1, !tbaa !28
@@ -259,7 +256,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define range(i32 0, 262159) i32 @ucptrie_internalSmallIndex_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #6 {
+define range(i32 0, 262159) i32 @ucptrie_internalSmallIndex_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #5 {
 bb.a:
   %i.a = ashr i32 %1, 14
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 30
@@ -324,7 +321,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define range(i32 -2147483648, 2147483646) i32 @ucptrie_internalSmallU8Index_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i8 noundef zeroext %2, i8 noundef zeroext %3) local_unnamed_addr #6 {
+define range(i32 -2147483648, 2147483646) i32 @ucptrie_internalSmallU8Index_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, i8 noundef zeroext %2, i8 noundef zeroext %3) local_unnamed_addr #5 {
 bb.a:
   %i.a = shl i32 %1, 12                           ; 2 uses
   %i.b = zext i8 %2 to i32
@@ -414,7 +411,7 @@ bb.f:                                             ; preds = %ucptrie_internalSma
 define i32 @ucptrie_internalU8PrevIndex_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1, ptr noundef %2, ptr noundef %3) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.b = ptrtoint ptr %3 to i64
   %i.c = ptrtoint ptr %2 to i64
   %i.d = sub i64 %i.b, %i.c                       ; 2 uses
@@ -529,14 +526,14 @@ bb.j:                                             ; preds = %bb.i, %ucptrie_inte
   %i.bx = sub nsw i32 %.sink, %i.i
   %i.by = shl i32 %i.bw, 3
   %i.bz = or i32 %i.by, %i.bx
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   ret i32 %i.bz
 }
 
-declare i32 @utf8_prevCharSafeBody_78(ptr noundef, i32 noundef, ptr noundef, i32 noundef, i8 noundef signext) local_unnamed_addr #4
+declare i32 @utf8_prevCharSafeBody_78(ptr noundef, i32 noundef, ptr noundef, i32 noundef, i8 noundef signext) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define i32 @ucptrie_get_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #6 {
+define i32 @ucptrie_get_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #5 {
 bb.a:
   %i.a = icmp ult i32 %1, 128
   br i1 %i.a, label %bb.k, label %bb.b
@@ -691,7 +688,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.e = icmp eq ptr %7, null
   %spec.store.select = select i1 %i.e, ptr %i.a, ptr %7 ; 3 uses
   %i.f = icmp eq i32 %3, 2
@@ -721,18 +718,18 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.n, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.e
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   %i.o = add nuw nsw i32 %i.g, 1
   %i.p = call noundef i32 %0(ptr noundef %1, i32 noundef %i.o, ptr noundef %5, ptr noundef %6, ptr noundef nonnull %i.b)
   %i.q = load i32, ptr %i.b, align 4, !tbaa !25
   %i.r = icmp eq i32 %i.q, %4
   %. = select i1 %i.r, i32 %i.p, i32 %i.g
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.f, %bb.e, %bb.c, %bb.h
   %.1 = phi i32 [ 55295, %bb.f ], [ %i.h, %bb.c ], [ %., %bb.h ], [ %i.h, %bb.e ], [ %i.g, %bb.g ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.b
@@ -753,7 +750,7 @@ bb.b:                                             ; preds = %bb.a
   br label %ucptrie_internalGetRange_78.exit
 
 bb.c:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.e = icmp eq ptr %6, null
   %spec.store.select.i = select i1 %i.e, ptr %i.a, ptr %6 ; 3 uses
   %i.f = icmp eq i32 %2, 2
@@ -783,18 +780,18 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.n, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.e
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   %i.o = add nuw nsw i32 %i.g, 1
   %i.p = call fastcc noundef i32 @_ZN12_GLOBAL__N_18getRangeEPKviPFjS1_jES1_Pj(ptr noundef %0, i32 noundef %i.o, ptr noundef %4, ptr noundef %5, ptr noundef nonnull %i.b), !inline_history !31
   %i.q = load i32, ptr %i.b, align 4, !tbaa !25
   %i.r = icmp eq i32 %i.q, %3
   %..i = select i1 %i.r, i32 %i.p, i32 %i.g
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.e, %bb.c
   %.1.i = phi i32 [ 55295, %bb.f ], [ %i.h, %bb.c ], [ %..i, %bb.h ], [ %i.h, %bb.e ], [ %i.g, %bb.g ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   br label %ucptrie_internalGetRange_78.exit
 
 ucptrie_internalGetRange_78.exit:                 ; preds = %bb.b, %bb.i
@@ -1197,7 +1194,7 @@ _ZN12_GLOBAL__N_116maybeFilterValueEjjjPFjPKvjES1_.exit293: ; preds = %_ZN12_GLO
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define i32 @ucptrie_toBinary_78(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #7 {
+define i32 @ucptrie_toBinary_78(ptr nofree noundef readonly captures(none) %0, ptr noundef %1, i32 noundef %2, ptr nofree noundef captures(none) %3) local_unnamed_addr #6 {
 bb.a:
   %i.a = load i32, ptr %3, align 4, !tbaa !9
   %i.b = icmp slt i32 %i.a, 1
@@ -1341,7 +1338,7 @@ bb.o:                                             ; preds = %bb.e, %bb.l, %bb.m,
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define i32 @ucpmap_get_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #6 {
+define i32 @ucpmap_get_78(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #5 {
 bb.a:
   %i.a = tail call i32 @ucptrie_get_78(ptr noundef %0, i32 noundef %1)
   ret i32 %i.a
@@ -1360,7 +1357,7 @@ bb.b:                                             ; preds = %bb.a
   br label %ucptrie_getRange_78.exit
 
 bb.c:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   %i.e = icmp eq ptr %6, null
   %spec.store.select.i.i = select i1 %i.e, ptr %i.a, ptr %6 ; 3 uses
   %i.f = icmp eq i32 %2, 2
@@ -1390,18 +1387,18 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.n, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.e
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   %i.o = add nuw nsw i32 %i.g, 1
   %i.p = call fastcc noundef i32 @_ZN12_GLOBAL__N_18getRangeEPKviPFjS1_jES1_Pj(ptr noundef readonly %0, i32 noundef %i.o, ptr noundef readonly %4, ptr noundef %5, ptr noundef nonnull %i.b), !inline_history !31
   %i.q = load i32, ptr %i.b, align 4, !tbaa !25
   %i.r = icmp eq i32 %i.q, %3
   %..i.i = select i1 %i.r, i32 %i.p, i32 %i.g
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.e, %bb.c
   %.1.i.i = phi i32 [ 55295, %bb.f ], [ %i.h, %bb.c ], [ %..i.i, %bb.h ], [ %i.h, %bb.e ], [ %i.g, %bb.g ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   br label %ucptrie_getRange_78.exit
 
 ucptrie_getRange_78.exit:                         ; preds = %bb.b, %bb.i
@@ -1411,14 +1408,13 @@ ucptrie_getRange_78.exit:                         ; preds = %bb.b, %bb.i
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #3 = { allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #7 = { mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #8 = { allocsize(0) }
-attributes #9 = { nounwind }
+attributes #2 = { allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #4 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { allocsize(0) }
+attributes #8 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}

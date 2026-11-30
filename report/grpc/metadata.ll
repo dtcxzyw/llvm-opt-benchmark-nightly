@@ -63,7 +63,7 @@ bb.a:
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !49)
   %i.c = tail call noalias noundef nonnull dereferenceable(664) ptr @_Znwm(i64 noundef 664) #14, !noalias !49 ; 9 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(664) %i.c, i8 0, i64 6, i1 false), !tbaa !10, !noalias !49
+  store i48 0, ptr %i.c, align 8, !tbaa !10, !noalias !49
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 640
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.d, i8 0, i64 24, i1 false), !noalias !49
   store i8 1, ptr %0, align 8, !tbaa !12, !alias.scope !49
@@ -466,15 +466,13 @@ define void @_ZN9grpc_core24ServerMetadataFromStatusE16grpc_status_codeSt17basic
 bb.a:
   %4 = alloca %"class.grpc_core::Slice", align 8  ; 9 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !62)
-  %i.a = tail call noalias noundef nonnull dereferenceable(664) ptr @_Znwm(i64 noundef 664) #14, !noalias !62 ; 9 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(664) %i.a, i8 0, i64 6, i1 false), !tbaa !10, !noalias !62
+  %i.a = tail call noalias noundef nonnull dereferenceable(664) ptr @_Znwm(i64 noundef 664) #14, !noalias !62 ; 8 uses
+  store i48 16777216, ptr %i.a, align 8, !tbaa !10, !noalias !62
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 640
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false), !noalias !62
   store i8 1, ptr %0, align 8, !tbaa !12, !alias.scope !62
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %i.a, ptr %i.c, align 8, !tbaa !16, !alias.scope !62
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  store i16 256, ptr %5, align 2, !tbaa !10
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 620
   store i32 %1, ptr %i.d, align 4, !tbaa !29
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
@@ -563,15 +561,13 @@ define void @_ZN9grpc_core33CancelledServerMetadataFromStatusE16grpc_status_code
 bb.a:
   %4 = alloca %"class.grpc_core::Slice", align 8  ; 9 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !68)
-  %i.a = tail call noalias noundef nonnull dereferenceable(664) ptr @_Znwm(i64 noundef 664) #14, !noalias !68 ; 9 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(664) %i.a, i8 0, i64 6, i1 false), !tbaa !10, !noalias !68
+  %i.a = tail call noalias noundef nonnull dereferenceable(664) ptr @_Znwm(i64 noundef 664) #14, !noalias !68 ; 8 uses
+  store i48 16777216, ptr %i.a, align 8, !tbaa !10, !noalias !68
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 640
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.b, i8 0, i64 24, i1 false), !noalias !68
   store i8 1, ptr %0, align 8, !tbaa !12, !alias.scope !68
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   store ptr %i.a, ptr %i.c, align 8, !tbaa !16, !alias.scope !68
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 2
-  store i16 256, ptr %5, align 2, !tbaa !10
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 620
   store i32 %1, ptr %i.d, align 4, !tbaa !29
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15

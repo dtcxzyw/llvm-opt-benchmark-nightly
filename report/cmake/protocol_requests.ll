@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr dso_local void @_ZNK3dap13BasicTypeInfoINS_17DisconnectRequestEE9constructEPv(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef %1) unnamed_addr #2 comdat align 2 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %1, i8 0, i64 6, i1 false)
+  store i48 0, ptr %1, align 1
   ret void
 }
 
@@ -530,10 +530,8 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
   store ptr %i.f, ptr %i.e, align 8, !tbaa !36
   store i8 0, ptr %i.f, align 8, !tbaa !40
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 72
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %2, i8 0, i64 3, i1 false)
-  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 88
-  store i8 0, ptr %i.g, align 8, !tbaa !101
+  %i.g = getelementptr inbounds nuw i8, ptr %1, i64 80
+  store i64 0, ptr %i.g, align 8, !tbaa !104
   ret void
 }
 
@@ -936,7 +934,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 0, ptr %i.c, align 8, !tbaa !39
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 32
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.d, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.d, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 48
   store i8 0, ptr %i.e, align 8, !tbaa !101
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 56
@@ -1339,7 +1337,7 @@ bb.a:
   store ptr %i.b, ptr %i.a, align 8, !tbaa !36
   store i8 0, ptr %i.b, align 8, !tbaa !40
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 56
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.c, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.c, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 72
   store i8 0, ptr %i.d, align 8, !tbaa !101
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 80
@@ -1742,7 +1740,7 @@ bb.a:
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr dso_local void @_ZNK3dap13BasicTypeInfoINS_8optionalINS_11ValueFormatEEEE9constructEPv(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef %1) unnamed_addr #2 comdat align 2 {
 bb.a:
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %1, i8 0, i64 3, i1 false)
+  store i24 0, ptr %1, align 1
   ret void
 }
 

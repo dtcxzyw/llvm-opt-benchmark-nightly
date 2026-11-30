@@ -40,7 +40,7 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i
   br i1 %i.o, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @kissat_stack_enlarge(ptr noundef nonnull %0, ptr noundef nonnull %i.c, i64 noundef 8) #5
+  tail call void @kissat_stack_enlarge(ptr noundef nonnull %0, ptr noundef nonnull %i.c, i64 noundef 8) #4
   %.pre.i = load ptr, ptr %i.d, align 8, !tbaa !58
   %.pre8.i = load ptr, ptr %i.c, align 8, !tbaa !59
   br label %bb.d
@@ -55,7 +55,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.u = sub i64 %i.s, %i.t
   %i.v = ashr exact i64 %i.u, 3
   %.not.i = icmp ugt i64 %i.v, %i.b
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) %i.q, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.q, align 4
   br i1 %.not.i, label %adjust_imports_for_external_literal.exit.loopexit, label %bb.b, !llvm.loop !60
 
 adjust_imports_for_external_literal.exit.loopexit: ; preds = %bb.d
@@ -81,7 +81,7 @@ bb.f:                                             ; preds = %bb.e
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.ag = load i32, ptr %i.af, align 8, !tbaa !69 ; 3 uses
   %i.ah = add i32 %i.ag, 1
-  tail call void @kissat_enlarge_variables(ptr noundef nonnull %0, i32 noundef %i.ah) #5
+  tail call void @kissat_enlarge_variables(ptr noundef nonnull %0, i32 noundef %i.ah) #4
   %i.ai = shl i32 %i.ag, 1
   %i.aj = getelementptr inbounds nuw i8, ptr %i.x, i64 4
   store i8 %i.ae, ptr %i.aj, align 4, !tbaa !70
@@ -116,7 +116,7 @@ bb.g:                                             ; preds = %bb.i, %.lr.ph.i17
   br i1 %i.ba, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  tail call void @kissat_stack_enlarge(ptr noundef nonnull %0, ptr noundef nonnull %i.ao, i64 noundef 4) #5
+  tail call void @kissat_stack_enlarge(ptr noundef nonnull %0, ptr noundef nonnull %i.ao, i64 noundef 4) #4
   %.pre.i19 = load ptr, ptr %i.ap, align 8, !tbaa !73
   %.pre28.i = load ptr, ptr %i.ao, align 8, !tbaa !74
   br label %bb.i
@@ -168,7 +168,7 @@ bb.b:                                             ; preds = %bb.a
   %i.i = lshr exact i64 %i.g, 3
   %i.j = trunc i64 %i.i to i32
   %i.k = tail call fastcc i32 @import_literal(ptr noundef nonnull %0, i32 noundef %i.j, i1 noundef zeroext true) ; 2 uses
-  tail call void @kissat_activate_literal(ptr noundef nonnull %0, i32 noundef %i.k) #5
+  tail call void @kissat_activate_literal(ptr noundef nonnull %0, i32 noundef %i.k) #4
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -185,15 +185,11 @@ declare void @kissat_enlarge_variables(ptr noundef, i32 noundef) local_unnamed_a
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.abs.i32(i32, i1 immarg) #3
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #4
-
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { inlinehint nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #5 = { nounwind }
+attributes #4 = { nounwind }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}
