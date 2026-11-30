@@ -205,10 +205,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %bb
   store i8 0, ptr %i.aa, align 1, !tbaa !42
   %i.an = load ptr, ptr %3, align 8, !tbaa !48
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.an, ptr noundef nonnull align 1 dereferenceable(5) @.str.16, i64 5, i1 false)
+  %.pre62 = load ptr, ptr %3, align 8, !tbaa !48
   %i.ao = load i64, ptr %i.z, align 8, !tbaa !47  ; 2 uses
   store i64 %i.ao, ptr %i.f, align 8, !tbaa !47
-  %6 = load ptr, ptr %3, align 8, !tbaa !48
-  %i.ap = getelementptr inbounds nuw i8, ptr %6, i64 %i.ao
+  %i.ap = getelementptr inbounds nuw i8, ptr %.pre62, i64 %i.ao
   store i8 0, ptr %i.ap, align 1, !tbaa !42
   %.pre.i = load ptr, ptr %4, align 8, !tbaa !48
   store i64 0, ptr %i.z, align 8, !tbaa !47
@@ -270,10 +270,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit47: ; preds = %
   store i8 0, ptr %i.x, align 4, !tbaa !42
   %i.bh = load ptr, ptr %3, align 8, !tbaa !48
   store i32 1717658988, ptr %i.bh, align 1
+  %.pre60 = load ptr, ptr %3, align 8, !tbaa !48
   %i.bi = load i64, ptr %i.w, align 8, !tbaa !47  ; 2 uses
   store i64 %i.bi, ptr %i.f, align 8, !tbaa !47
-  %7 = load ptr, ptr %3, align 8, !tbaa !48
-  %i.bj = getelementptr inbounds nuw i8, ptr %7, i64 %i.bi
+  %i.bj = getelementptr inbounds nuw i8, ptr %.pre60, i64 %i.bi
   store i8 0, ptr %i.bj, align 1, !tbaa !42
   %.pre.i44 = load ptr, ptr %5, align 8, !tbaa !48
   store i64 0, ptr %i.w, align 8, !tbaa !47
@@ -676,10 +676,10 @@ _ZN2cv4face18FacemarkKazemiImpl11writePixelsERSt14basic_ofstreamIcSt11char_trait
   store i8 0, ptr %i.dm, align 2, !tbaa !42
   %i.dn = load ptr, ptr %7, align 8, !tbaa !48
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.dn, ptr noundef nonnull align 1 dereferenceable(10) @.str.21, i64 10, i1 false)
-  %12 = load i64, ptr %i.dl, align 8, !tbaa !47   ; 2 uses
-  store i64 %12, ptr %i.an, align 8, !tbaa !47
-  %13 = load ptr, ptr %7, align 8, !tbaa !48
-  %i.do = getelementptr inbounds nuw i8, ptr %13, i64 %12
+  %.pre142 = load ptr, ptr %7, align 8, !tbaa !48
+  %.pre = load i64, ptr %i.dl, align 8, !tbaa !47 ; 2 uses
+  store i64 %.pre, ptr %i.an, align 8, !tbaa !47
+  %i.do = getelementptr inbounds nuw i8, ptr %.pre142, i64 %.pre
   store i8 0, ptr %i.do, align 1, !tbaa !42
   %.pre.i59 = load ptr, ptr %9, align 8, !tbaa !48
   store i64 0, ptr %i.dl, align 8, !tbaa !47
@@ -742,10 +742,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit77: ; preds = %
   store i8 0, ptr %i.ep, align 1, !tbaa !42
   %i.eq = load ptr, ptr %7, align 8, !tbaa !48
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(9) %i.eq, ptr noundef nonnull align 1 dereferenceable(9) @.str.22, i64 9, i1 false)
-  %14 = load i64, ptr %i.eo, align 8, !tbaa !47   ; 2 uses
-  store i64 %14, ptr %i.an, align 8, !tbaa !47
-  %15 = load ptr, ptr %7, align 8, !tbaa !48
-  %i.er = getelementptr inbounds nuw i8, ptr %15, i64 %14
+  %.pre144 = load ptr, ptr %7, align 8, !tbaa !48
+  %.pre143 = load i64, ptr %i.eo, align 8, !tbaa !47 ; 2 uses
+  store i64 %.pre143, ptr %i.an, align 8, !tbaa !47
+  %i.er = getelementptr inbounds nuw i8, ptr %.pre144, i64 %.pre143
   store i8 0, ptr %i.er, align 1, !tbaa !42
   %.pre.i74 = load ptr, ptr %10, align 8, !tbaa !48
   store i64 0, ptr %i.eo, align 8, !tbaa !47

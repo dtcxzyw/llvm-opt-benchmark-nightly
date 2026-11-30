@@ -204,7 +204,7 @@ npcm7xx_init_clock_divider.exit.i:                ; preds = %bb.f, %bb.e
   %i.bw = load ptr, ptr %i.bv, align 8
   tail call void @clock_set_source(ptr noundef %i.bw, ptr noundef %.0.i.i.i) #6
   %.0.i.1.i.i = load ptr, ptr %i.e, align 8
-  %i.bx = getelementptr i8, ptr %i.a, i64 1448
+  %i.bx = getelementptr inbounds nuw i8, ptr %i.a, i64 1448
   %i.by = load ptr, ptr %i.bx, align 8
   tail call void @clock_set_source(ptr noundef %i.by, ptr noundef %.0.i.1.i.i) #6
   %.0.i.2.i.i = load ptr, ptr %i.e, align 8
@@ -258,25 +258,25 @@ npcm7xx_init_clock_divider.exit.i:                ; preds = %bb.f, %bb.e
   %i.cy = getelementptr inbounds nuw i8, ptr %i.a, i64 2520
   %i.cz = load ptr, ptr %i.cy, align 8
   tail call void @clock_set_source(ptr noundef %i.cz, ptr noundef %.0.i31.2.3.i.i) #6
-  %i.da = getelementptr i8, ptr %i.a, i64 2728
+  %i.da = getelementptr inbounds nuw i8, ptr %i.a, i64 2728
   %.0.i31.3.i.i = load ptr, ptr %i.cs, align 8
   %i.db = load ptr, ptr %i.da, align 8
   tail call void @clock_set_source(ptr noundef %i.db, ptr noundef %.0.i31.3.i.i) #6
   %.0.i31.3.1.i.i = load ptr, ptr %i.cj, align 8
-  %i.dc = getelementptr i8, ptr %i.a, i64 2736
+  %i.dc = getelementptr inbounds nuw i8, ptr %i.a, i64 2736
   %i.dd = load ptr, ptr %i.dc, align 8
   tail call void @clock_set_source(ptr noundef %i.dd, ptr noundef %.0.i31.3.1.i.i) #6
   %.0.i31.3.2.i.i = load ptr, ptr %i.e, align 8
-  %i.de = getelementptr i8, ptr %i.a, i64 2744
+  %i.de = getelementptr inbounds nuw i8, ptr %i.a, i64 2744
   %i.df = load ptr, ptr %i.de, align 8
   tail call void @clock_set_source(ptr noundef %i.df, ptr noundef %.0.i31.3.2.i.i) #6
   %.0.i31.3.3.i.i = load ptr, ptr %i.ce, align 8
-  %i.dg = getelementptr i8, ptr %i.a, i64 2752
+  %i.dg = getelementptr inbounds nuw i8, ptr %i.a, i64 2752
   %i.dh = load ptr, ptr %i.dg, align 8
   tail call void @clock_set_source(ptr noundef %i.dh, ptr noundef %.0.i31.3.3.i.i) #6
   %i.di = getelementptr i8, ptr %i.a, i64 4328    ; 5 uses
   %.0.i31.3.4.i.i = load ptr, ptr %i.di, align 8
-  %i.dj = getelementptr i8, ptr %i.a, i64 2760
+  %i.dj = getelementptr inbounds nuw i8, ptr %i.a, i64 2760
   %i.dk = load ptr, ptr %i.dj, align 8
   tail call void @clock_set_source(ptr noundef %i.dk, ptr noundef %.0.i31.3.4.i.i) #6
   %i.dl = getelementptr inbounds nuw i8, ptr %i.a, i64 2960

@@ -205,11 +205,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i:
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i16, ptr %i.d, align 8
   store i16 %i.h, ptr %i.g, align 1
+  %.pre11 = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre11, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -612,11 +612,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i.i.i.i.i: ; p
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !309
   %i.ai = load i16, ptr %i.ae, align 8
   store i16 %i.ai, ptr %i.ah, align 1
+  %.pre4.i.i.i.i = load ptr, ptr %i.ag, align 8, !tbaa !309
   %i.aj = load i64, ptr %i.af, align 8, !tbaa !310 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.aj, ptr %i.ak, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.ag, align 8, !tbaa !309
-  %i.al = getelementptr inbounds nuw i8, ptr %5, i64 %i.aj
+  %i.al = getelementptr inbounds nuw i8, ptr %.pre4.i.i.i.i, i64 %i.aj
   store i8 0, ptr %i.al, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.af, align 8, !tbaa !310
@@ -1019,11 +1019,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i16, ptr %i.d, align 8
   store i16 %i.h, ptr %i.g, align 1
+  %.pre2.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -1128,11 +1128,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !309
   %i.t = load i16, ptr %i.p, align 8
   store i16 %i.t, ptr %i.s, align 1
+  %.pre2.i.i.i = load ptr, ptr %i.r, align 8, !tbaa !309
   %i.u = load i64, ptr %i.q, align 8, !tbaa !310  ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.u, ptr %i.v, align 8, !tbaa !310
-  %7 = load ptr, ptr %i.r, align 8, !tbaa !309
-  %i.w = getelementptr inbounds nuw i8, ptr %7, i64 %i.u
+  %i.w = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i, i64 %i.u
   store i8 0, ptr %i.w, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.q, align 8, !tbaa !310
@@ -1266,11 +1266,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !309
   %i.t = load i16, ptr %i.p, align 8
   store i16 %i.t, ptr %i.s, align 1
+  %.pre2.i.i.i = load ptr, ptr %i.r, align 8, !tbaa !309
   %i.u = load i64, ptr %i.q, align 8, !tbaa !310  ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.u, ptr %i.v, align 8, !tbaa !310
-  %7 = load ptr, ptr %i.r, align 8, !tbaa !309
-  %i.w = getelementptr inbounds nuw i8, ptr %7, i64 %i.u
+  %i.w = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i, i64 %i.u
   store i8 0, ptr %i.w, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.q, align 8, !tbaa !310
@@ -1485,11 +1485,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i16, ptr %i.d, align 8
   store i16 %i.h, ptr %i.g, align 1
+  %.pre2.i.i.i.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.0.val.8.val, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %4 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i.i.i.i, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i.i.i.i = load ptr, ptr %0, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -1892,11 +1892,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i.i.i.i: ; pre
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !309
   %i.al = load i16, ptr %i.ah, align 8
   store i16 %i.al, ptr %i.ak, align 1
+  %.pre13.i.i.i = load ptr, ptr %i.aj, align 8, !tbaa !309
   %i.am = load i64, ptr %i.ai, align 8, !tbaa !310 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.am, ptr %i.an, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.aj, align 8, !tbaa !309
-  %i.ao = getelementptr inbounds nuw i8, ptr %5, i64 %i.am
+  %i.ao = getelementptr inbounds nuw i8, ptr %.pre13.i.i.i, i64 %i.am
   store i8 0, ptr %i.ao, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.ai, align 8, !tbaa !310
@@ -1994,11 +1994,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.p = load ptr, ptr %i.o, align 8, !tbaa !309
   %i.q = load i16, ptr %i.m, align 8
   store i16 %i.q, ptr %i.p, align 1
+  %.pre6.i.i.i = load ptr, ptr %i.o, align 8, !tbaa !309
   %i.r = load i64, ptr %i.n, align 8, !tbaa !310  ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.r, ptr %i.s, align 8, !tbaa !310
-  %7 = load ptr, ptr %i.o, align 8, !tbaa !309
-  %i.t = getelementptr inbounds nuw i8, ptr %7, i64 %i.r
+  %i.t = getelementptr inbounds nuw i8, ptr %.pre6.i.i.i, i64 %i.r
   store i8 0, ptr %i.t, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.n, align 8, !tbaa !310
@@ -2224,11 +2224,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i16, ptr %i.d, align 8
   store i16 %i.h, ptr %i.g, align 1
+  %.pre2.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -2631,11 +2631,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i32, ptr %i.d, align 8
   store i32 %i.h, ptr %i.g, align 1
+  %.pre2.i.i.i.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.0.val.8.val, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %4 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i.i.i.i, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i.i.i.i = load ptr, ptr %0, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -2976,11 +2976,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i32, ptr %i.d, align 8
   store i32 %i.h, ptr %i.g, align 1
+  %.pre2.i.i.i.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.0.val.8.val, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %4 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i.i.i.i, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i.i.i.i = load ptr, ptr %0, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -3266,11 +3266,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i32, ptr %i.d, align 8
   store i32 %i.h, ptr %i.g, align 1
+  %.pre2.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -3673,11 +3673,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i32, ptr %i.d, align 8
   store i32 %i.h, ptr %i.g, align 1
+  %.pre2.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %5, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -3755,11 +3755,11 @@ _ZN7cinatra18coro_http_response27set_status_and_content_viewINSt7__cxx1112basic_
   %i.f = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(9) %i.g, ptr noundef nonnull align 8 dereferenceable(9) %i.d, i64 9, i1 false)
+  %.pre2.i.i.i = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 16
   store i64 %i.h, ptr %i.i, align 8, !tbaa !310
-  %5 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.j = getelementptr inbounds nuw i8, ptr %5, i64 %i.h
+  %i.j = getelementptr inbounds nuw i8, ptr %.pre2.i.i.i, i64 %i.h
   store i8 0, ptr %i.j, align 1, !tbaa !301
   %.pre.i.i.i.i.i.i = load ptr, ptr %3, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310
@@ -4162,11 +4162,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i: ; preds = %
   %i.bb = getelementptr inbounds nuw i8, ptr %.reload129, i64 8 ; 2 uses
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !309
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.bc, ptr noundef nonnull align 8 dereferenceable(10) %i.az, i64 10, i1 false)
+  %.pre84 = load ptr, ptr %i.bb, align 8, !tbaa !309
   %i.bd = load i64, ptr %i.ba, align 8, !tbaa !310 ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.reload129, i64 16
   store i64 %i.bd, ptr %i.be, align 8, !tbaa !310
-  %2 = load ptr, ptr %i.bb, align 8, !tbaa !309
-  %i.bf = getelementptr inbounds nuw i8, ptr %2, i64 %i.bd
+  %i.bf = getelementptr inbounds nuw i8, ptr %.pre84, i64 %i.bd
   store i8 0, ptr %i.bf, align 1, !tbaa !301
   %.pre.i.i.i = load ptr, ptr %1, align 8, !tbaa !309
   store i64 0, ptr %i.ba, align 8, !tbaa !310
@@ -4569,11 +4569,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_.exit.i:
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.h = load i16, ptr %i.d, align 8
   store i16 %i.h, ptr %i.g, align 1
+  %.pre25 = load ptr, ptr %i.f, align 8, !tbaa !309
   %i.i = load i64, ptr %i.e, align 8, !tbaa !310  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %.reload44, i64 16
   store i64 %i.i, ptr %i.j, align 8, !tbaa !310
-  %2 = load ptr, ptr %i.f, align 8, !tbaa !309
-  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 %i.i
+  %i.k = getelementptr inbounds nuw i8, ptr %.pre25, i64 %i.i
   store i8 0, ptr %i.k, align 1, !tbaa !301
   %.pre.i.i.i = load ptr, ptr %1, align 8, !tbaa !309
   store i64 0, ptr %i.e, align 8, !tbaa !310

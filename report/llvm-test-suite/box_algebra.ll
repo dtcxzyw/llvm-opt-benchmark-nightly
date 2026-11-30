@@ -1,7 +1,6 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm-test-suite/original/box_algebra?download=true
 loop-unroll.NumCompletelyUnrolled: 8
-loop-unroll.NumRuntimeUnrolled: 1
-loop-unroll.NumUnrolled: 9
+loop-unroll.NumUnrolled: 8
 begin_hunk_0
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-pc-linux-gnu"
@@ -54,7 +53,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define dso_local noundef i32 @hypre_SubtractBoxes(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) local_unnamed_addr #1 !guid !13 {
 bb.a:
-  %i.a = tail call i32 @hypre_BoxArraySetSize(ptr noundef %2, i32 noundef 7) #6 ; 0 uses
+  %i.a = tail call i32 @hypre_BoxArraySetSize(ptr noundef %2, i32 noundef 7) #5 ; 0 uses
   %i.b = load ptr, ptr %2, align 8, !tbaa !11     ; 28 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 144 ; 5 uses
   %i.d = load i32, ptr %0, align 4, !tbaa !7      ; 5 uses
@@ -320,28 +319,28 @@ bb.s:                                             ; preds = %bb.r
 
 .loopexit:                                        ; preds = %bb.r, %bb.s, %bb.c
   %.3 = phi i32 [ 1, %bb.c ], [ %i.eg, %bb.s ], [ %.1.2, %bb.r ]
-  %i.eh = tail call i32 @hypre_BoxArraySetSize(ptr noundef nonnull %2, i32 noundef %.3) #6 ; 0 uses
+  %i.eh = tail call i32 @hypre_BoxArraySetSize(ptr noundef nonnull %2, i32 noundef %.3) #5 ; 0 uses
   ret i32 0
 }
 
 declare i32 @hypre_BoxArraySetSize(ptr noundef, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define dso_local noundef i32 @hypre_UnionBoxes(ptr noundef %0) local_unnamed_addr #1 !guid !32 {
+define dso_local noundef i32 @hypre_UnionBoxes(ptr noundef %0) local_unnamed_addr #1 !guid !31 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 5 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !33   ; 3 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !32   ; 3 uses
   %i.c = icmp slt i32 %i.b, 2
   br i1 %i.c, label %bb.aq, label %.preheader207
 
 .preheader207:                                    ; preds = %bb.a
-  %i.d = shl nuw nsw i32 %i.b, 1                  ; 5 uses
+  %i.d = shl nuw nsw i32 %i.b, 1                  ; 4 uses
   %i.e = mul i32 %i.b, 24
-  %i.f = tail call ptr @hypre_MAlloc(i32 noundef %i.e) #6 ; 14 uses
+  %i.f = tail call ptr @hypre_MAlloc(i32 noundef %i.e) #5 ; 14 uses
   %i.g = zext nneg i32 %i.d to i64                ; 2 uses
   %i.h = getelementptr inbounds nuw [4 x i8], ptr %i.f, i64 %i.g ; 13 uses
   %i.i = getelementptr inbounds nuw [4 x i8], ptr %i.h, i64 %i.g ; 12 uses
-  %i.j = load i32, ptr %i.a, align 8, !tbaa !33
+  %i.j = load i32, ptr %i.a, align 8, !tbaa !32
   %i.k = icmp sgt i32 %i.j, 0
   br i1 %i.k, label %.lr.ph225, label %.preheader205
 
@@ -361,17 +360,17 @@ bb.a:
 
 .preheader205:                                    ; preds = %.preheader205.loopexit, %.preheader207
   %.sroa.17.0..sroa.17.4.469 = phi i32 [ %.sroa.17.0..sroa.17.4.468520, %.preheader205.loopexit ], [ 0, %.preheader207 ] ; 6 uses
-  %.sroa.0462.0..sroa.0462.0.465 = phi i32 [ %.sroa.0462.0..sroa.0462.0.463515, %.preheader205.loopexit ], [ 0, %.preheader207 ] ; 11 uses
-  %.sroa.32.0 = phi i32 [ %i.m, %.preheader205.loopexit ], [ -1, %.preheader207 ] ; 10 uses
-  %i.n = add nsw i32 %.sroa.0462.0..sroa.0462.0.465, -1 ; 12 uses
+  %.sroa.0462.0..sroa.0462.0.465 = phi i32 [ %.sroa.0462.0..sroa.0462.0.463515, %.preheader205.loopexit ], [ 0, %.preheader207 ] ; 9 uses
+  %.sroa.32.0 = phi i32 [ %i.m, %.preheader205.loopexit ], [ -1, %.preheader207 ] ; 6 uses
+  %i.n = add nsw i32 %.sroa.0462.0..sroa.0462.0.465, -1 ; 9 uses
   %i.o = add nsw i32 %.sroa.17.0..sroa.17.4.469, -1 ; 9 uses
   %i.p = mul nsw i32 %i.o, %i.n
   %i.q = mul nsw i32 %i.p, %.sroa.32.0            ; 4 uses
   %i.r = mul nsw i32 %.sroa.17.0..sroa.17.4.469, %.sroa.0462.0..sroa.0462.0.465 ; 4 uses
-  %i.s = tail call ptr @hypre_CAlloc(i32 noundef %i.q, i32 noundef 4) #6 ; 11 uses
-  %i.t = load i32, ptr %i.a, align 8, !tbaa !33   ; 2 uses
+  %i.s = tail call ptr @hypre_CAlloc(i32 noundef %i.q, i32 noundef 4) #5 ; 11 uses
+  %i.t = load i32, ptr %i.a, align 8, !tbaa !32   ; 2 uses
   %i.u = icmp sgt i32 %i.t, 0
-  br i1 %i.u, label %.lr.ph243, label %.preheader203
+  br i1 %i.u, label %.lr.ph243, label %.lr.ph264.a
 
 .preheader206:                                    ; preds = %.lr.ph225, %bb.t
   %.sroa.17.0..sroa.17.4.468519 = phi i32 [ 0, %.lr.ph225 ], [ %.sroa.17.0..sroa.17.4.468520, %bb.t ] ; 8 uses
@@ -706,7 +705,7 @@ bb.s:                                             ; preds = %bb.q
 bb.t:                                             ; preds = %._crit_edge.1.2, %bb.r
   %.sroa.32.3 = phi i32 [ %i.eh, %._crit_edge.1.2 ], [ %.sroa.32.2, %bb.r ] ; 2 uses
   %indvars.iv.next345 = add nuw nsw i64 %indvars.iv344, 1 ; 2 uses
-  %i.ei = load i32, ptr %i.a, align 8, !tbaa !33
+  %i.ei = load i32, ptr %i.a, align 8, !tbaa !32
   %i.ej = sext i32 %i.ei to i64
   %i.ek = icmp slt i64 %indvars.iv.next345, %i.ej
   br i1 %i.ek, label %.preheader206, label %.preheader205.loopexit, !llvm.loop !15
@@ -875,7 +874,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond375.not, label %._crit_edge239.split.loopexit, label %.lr.ph234, !llvm.loop !21
 
 ._crit_edge239.split.loopexit:                    ; preds = %._crit_edge235
-  %.pre = load i32, ptr %i.a, align 8, !tbaa !33
+  %.pre = load i32, ptr %i.a, align 8, !tbaa !32
   br label %._crit_edge239.split
 
 ._crit_edge239.split:                             ; preds = %._crit_edge239.split.loopexit, %.lr.ph238, %bb.ad
@@ -883,7 +882,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %indvars.iv.next377 = add nuw nsw i64 %indvars.iv376, 1 ; 2 uses
   %i.ge = sext i32 %i.gd to i64
   %i.gf = icmp slt i64 %indvars.iv.next377, %i.ge
-  br i1 %i.gf, label %.preheader204, label %.preheader203, !llvm.loop !22
+  br i1 %i.gf, label %.preheader204, label %.lr.ph264.a, !llvm.loop !22
 
 .lr.ph278.preheader:                              ; preds = %._crit_edge265.2
   %wide.trip.count387 = zext nneg i32 %i.q to i64 ; 3 uses
@@ -923,29 +922,27 @@ middle.block660:                                  ; preds = %vector.body655
   %.0176277.ph = phi i32 [ 0, %.lr.ph278.preheader ], [ %i.gp, %middle.block660 ]
   br label %.lr.ph278
 
-.preheader203:                                    ; preds = %._crit_edge239.split, %.preheader205
-  %1 = icmp sgt i32 %.sroa.32.0, 0
-  br i1 %1, label %.lr.ph264.a, label %._crit_edge265.thread572
-
-.lr.ph264.a:                                      ; preds = %.preheader203
-  %2 = icmp sgt i32 %.sroa.17.0..sroa.17.4.469, 1
-  br i1 %2, label %.lr.ph264.split.us, label %.lr.ph264.1
+.lr.ph264.a:                                      ; preds = %._crit_edge239.split, %.preheader205
+  %1 = icmp slt i32 %.sroa.32.0, 1                ; 3 uses
+  br i1 %1, label %._crit_edge265.thread572, label %.lr.ph264.split.us
 
 .lr.ph264.split.us:                               ; preds = %.lr.ph264.a
+  %2 = icmp sgt i32 %.sroa.17.0..sroa.17.4.469, 1
   %i.gq = icmp sgt i32 %.sroa.0462.0..sroa.0462.0.465, 1
-  br i1 %i.gq, label %.lr.ph256.us.us, label %._crit_edge257.split.us269
+  %or.cond650 = and i1 %2, %i.gq
+  br i1 %or.cond650, label %.lr.ph256.us.us, label %.lr.ph264.1
 
-.lr.ph256.us.us:                                  ; preds = %.lr.ph264.split.us, %._crit_edge257.split.us.us.us.a
-  %i.gr = phi i32 [ %i.hd, %._crit_edge257.split.us.us.us.a ], [ 0, %.lr.ph264.split.us ] ; 2 uses
-  %.1165262.us.us = phi i32 [ %.4168.us.us.us, %._crit_edge257.split.us.us.us.a ], [ undef, %.lr.ph264.split.us ]
-  %.1170261.us.us = phi i32 [ %.4173.us.us.us, %._crit_edge257.split.us.us.us.a ], [ %i.d, %.lr.ph264.split.us ]
+.lr.ph256.us.us:                                  ; preds = %.lr.ph264.split.us, %._crit_edge257.split.us269
+  %i.gr = phi i32 [ %i.hf, %._crit_edge257.split.us269 ], [ 0, %.lr.ph264.split.us ] ; 2 uses
+  %.1165262.us.us = phi i32 [ %.4168.us.us.us, %._crit_edge257.split.us269 ], [ undef, %.lr.ph264.split.us ]
+  %.1170261.us.us = phi i32 [ %.4173.us.us.us, %._crit_edge257.split.us269 ], [ %i.d, %.lr.ph264.split.us ]
   %i.gs = mul nsw i32 %i.gr, %i.o
   br label %.lr.ph249.us.us.us
 
-.lr.ph249.us.us.us:                               ; preds = %._crit_edge250.us.us.us, %.lr.ph256.us.us
-  %i.gt = phi i32 [ 0, %.lr.ph256.us.us ], [ %3, %._crit_edge250.us.us.us ] ; 2 uses
-  %.2166254.us.us.us = phi i32 [ %.1165262.us.us, %.lr.ph256.us.us ], [ %.4168.us.us.us, %._crit_edge250.us.us.us ]
-  %.2171253.us.us.us = phi i32 [ %.1170261.us.us, %.lr.ph256.us.us ], [ %.4173.us.us.us, %._crit_edge250.us.us.us ]
+.lr.ph249.us.us.us:                               ; preds = %._crit_edge257.split.us.us.us.a, %.lr.ph256.us.us
+  %i.gt = phi i32 [ 0, %.lr.ph256.us.us ], [ %i.hd, %._crit_edge257.split.us.us.us.a ] ; 2 uses
+  %.2166254.us.us.us = phi i32 [ %.1165262.us.us, %.lr.ph256.us.us ], [ %.4168.us.us.us, %._crit_edge257.split.us.us.us.a ]
+  %.2171253.us.us.us = phi i32 [ %.1170261.us.us, %.lr.ph256.us.us ], [ %.4173.us.us.us, %._crit_edge257.split.us.us.us.a ]
   %i.gu = add nsw i32 %i.gs, %i.gt
   %i.gv = mul nsw i32 %i.gu, %i.n
   br label %bb.ae
@@ -986,75 +983,32 @@ bb.ag:                                            ; preds = %._crit_edge524, %bb
   %.4168.us.us.us = phi i32 [ %.3167247.us.us.us, %bb.af ], [ %.3167..us.us.us, %._crit_edge524 ] ; 4 uses
   %i.hc = add nuw nsw i32 %.sroa.0.0..sroa.0.0., 1 ; 2 uses
   %exitcond379.not = icmp eq i32 %i.hc, %i.n
-  br i1 %exitcond379.not, label %._crit_edge250.us.us.us, label %bb.ae, !llvm.loop !24
+  br i1 %exitcond379.not, label %._crit_edge257.split.us.us.us.a, label %bb.ae, !llvm.loop !24
 
-._crit_edge250.us.us.us:                          ; preds = %bb.ag
-  %3 = add nuw nsw i32 %i.gt, 1                   ; 2 uses
-  %4 = icmp slt i32 %3, %i.o
-  br i1 %4, label %.lr.ph249.us.us.us, label %._crit_edge257.split.us.us.us.a, !llvm.loop !25
+._crit_edge257.split.us.us.us.a:                  ; preds = %bb.ag
+  %i.hd = add nuw nsw i32 %i.gt, 1                ; 2 uses
+  %i.he = icmp slt i32 %i.hd, %i.o
+  br i1 %i.he, label %.lr.ph249.us.us.us, label %._crit_edge257.split.us269, !llvm.loop !25
 
-._crit_edge257.split.us.us.us.a:                  ; preds = %._crit_edge250.us.us.us
-  %i.hd = add nuw nsw i32 %i.gr, 1                ; 2 uses
-  %i.he = icmp slt i32 %i.hd, %.sroa.32.0
-  br i1 %i.he, label %.lr.ph256.us.us, label %.lr.ph264.1, !llvm.loop !26
-
-._crit_edge257.split.us269:                       ; preds = %.lr.ph264.split.us, %._crit_edge257.split.us269
-  %5 = phi i32 [ %i.hf, %._crit_edge257.split.us269 ], [ 0, %.lr.ph264.split.us ]
-  %i.hf = add nuw nsw i32 %5, 1                   ; 2 uses
+._crit_edge257.split.us269:                       ; preds = %._crit_edge257.split.us.us.us.a
+  %i.hf = add nuw nsw i32 %i.gr, 1                ; 2 uses
   %i.hg = icmp slt i32 %i.hf, %.sroa.32.0
-  br i1 %i.hg, label %._crit_edge257.split.us269, label %.lr.ph264.1, !llvm.loop !26
+  br i1 %i.hg, label %.lr.ph256.us.us, label %.lr.ph264.1, !llvm.loop !26
 
-.lr.ph264.1:                                      ; preds = %._crit_edge257.split.us.us.us.a, %._crit_edge257.split.us269, %.lr.ph264.a
-  %.1165.lcssa571 = phi i32 [ undef, %.lr.ph264.a ], [ %.4168.us.us.us, %._crit_edge257.split.us.us.us.a ], [ undef, %._crit_edge257.split.us269 ] ; 2 uses
-  %.1170.lcssa570 = phi i32 [ %i.d, %.lr.ph264.a ], [ %.4173.us.us.us, %._crit_edge257.split.us.us.us.a ], [ %i.d, %._crit_edge257.split.us269 ] ; 2 uses
+.lr.ph264.1:                                      ; preds = %._crit_edge257.split.us269, %.lr.ph264.split.us
+  %.1165.lcssa585 = phi i32 [ undef, %.lr.ph264.split.us ], [ %.4168.us.us.us, %._crit_edge257.split.us269 ] ; 2 uses
+  %.1170.lcssa584 = phi i32 [ %i.d, %.lr.ph264.split.us ], [ %.4173.us.us.us, %._crit_edge257.split.us269 ] ; 2 uses
   %i.hh = icmp sgt i32 %.sroa.0462.0..sroa.0462.0.465, 1
   br i1 %i.hh, label %.lr.ph264.split.us.1, label %._crit_edge265.2
 
 .lr.ph264.split.us.1:                             ; preds = %.lr.ph264.1
   %i.hi = icmp sgt i32 %.sroa.17.0..sroa.17.4.469, 1
-  br i1 %i.hi, label %.lr.ph256.us.us.1, label %.lr.ph256.us.1.preheader
-
-.lr.ph256.us.1.preheader:                         ; preds = %.lr.ph264.split.us.1
-  %6 = add nsw i32 %.sroa.0462.0..sroa.0462.0.465, -2
-  %xtraiter = and i32 %i.n, 7                     ; 3 uses
-  %7 = icmp ult i32 %6, 7
-  %unroll_iter = and i32 %i.n, -8
-  %lcmp.mod.not = icmp eq i32 %xtraiter, 0
-  %lcmp.mod695 = icmp ne i32 %xtraiter, 0
-  br label %.lr.ph256.us.1
-
-.lr.ph256.us.1:                                   ; preds = %.lr.ph256.us.1.preheader, %._crit_edge257.split.us269.1
-  %8 = phi i32 [ %10, %._crit_edge257.split.us269.1 ], [ 0, %.lr.ph256.us.1.preheader ]
-  br i1 %7, label %.epil.preheader, label %.lr.ph256.us.1.new
-
-.lr.ph256.us.1.new:                               ; preds = %.lr.ph256.us.1, %.lr.ph256.us.1.new
-  %niter = phi i32 [ %niter.next.7, %.lr.ph256.us.1.new ], [ 0, %.lr.ph256.us.1 ]
-  %niter.next.7 = add nuw nsw i32 %niter, 8       ; 2 uses
-  %niter.ncmp.7.not = icmp eq i32 %niter.next.7, %unroll_iter
-  br i1 %niter.ncmp.7.not, label %._crit_edge257.split.us269.1.unr-lcssa, label %.lr.ph256.us.1.new, !llvm.loop !25
-
-._crit_edge257.split.us269.1.unr-lcssa:           ; preds = %.lr.ph256.us.1.new
-  br i1 %lcmp.mod.not, label %._crit_edge257.split.us269.1, label %.epil.preheader
-
-.epil.preheader:                                  ; preds = %._crit_edge257.split.us269.1.unr-lcssa, %.lr.ph256.us.1
-  tail call void @llvm.assume(i1 %lcmp.mod695)
-  br label %9
-
-9:                                                ; preds = %9, %.epil.preheader
-  %epil.iter = phi i32 [ 0, %.epil.preheader ], [ %epil.iter.next, %9 ]
-  %epil.iter.next = add i32 %epil.iter, 1         ; 2 uses
-  %epil.iter.cmp.not = icmp eq i32 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %._crit_edge257.split.us269.1, label %9, !llvm.loop !27
-
-._crit_edge257.split.us269.1:                     ; preds = %9, %._crit_edge257.split.us269.1.unr-lcssa
-  %10 = add nuw nsw i32 %8, 1                     ; 2 uses
-  %11 = icmp slt i32 %10, %.sroa.32.0
-  br i1 %11, label %.lr.ph256.us.1, label %._crit_edge265.thread572, !llvm.loop !26
+  br i1 %i.hi, label %.lr.ph256.us.us.1, label %._crit_edge265.thread572
 
 .lr.ph256.us.us.1:                                ; preds = %.lr.ph264.split.us.1, %._crit_edge257.split.us.us.us.1
   %i.hj = phi i32 [ %i.hx, %._crit_edge257.split.us.us.us.1 ], [ 0, %.lr.ph264.split.us.1 ] ; 2 uses
-  %.1165262.us.us.1 = phi i32 [ %.4168.us.us.us.1, %._crit_edge257.split.us.us.us.1 ], [ %.1165.lcssa571, %.lr.ph264.split.us.1 ]
-  %.1170261.us.us.1 = phi i32 [ %.4173.us.us.us.1, %._crit_edge257.split.us.us.us.1 ], [ %.1170.lcssa570, %.lr.ph264.split.us.1 ]
+  %.1165262.us.us.1 = phi i32 [ %.4168.us.us.us.1, %._crit_edge257.split.us.us.us.1 ], [ %.1165.lcssa585, %.lr.ph264.split.us.1 ]
+  %.1170261.us.us.1 = phi i32 [ %.4173.us.us.us.1, %._crit_edge257.split.us.us.us.1 ], [ %.1170.lcssa584, %.lr.ph264.split.us.1 ]
   %i.hk = mul nsw i32 %i.hj, %i.o
   br label %.lr.ph249.us.us.us.1
 
@@ -1114,28 +1068,21 @@ bb.aj:                                            ; preds = %._crit_edge527, %bb
   %i.hy = icmp slt i32 %i.hx, %.sroa.32.0
   br i1 %i.hy, label %.lr.ph256.us.us.1, label %._crit_edge265.thread572, !llvm.loop !26
 
-._crit_edge265.thread572:                         ; preds = %._crit_edge257.split.us269.1, %._crit_edge257.split.us.us.us.1, %.preheader203
-  %.1170.lcssa.1.ph = phi i32 [ %i.d, %.preheader203 ], [ %.4173.us.us.us.1, %._crit_edge257.split.us.us.us.1 ], [ %.1170.lcssa570, %._crit_edge257.split.us269.1 ]
-  %.1165.lcssa.1.ph = phi i32 [ undef, %.preheader203 ], [ %.4168.us.us.us.1, %._crit_edge257.split.us.us.us.1 ], [ %.1165.lcssa571, %._crit_edge257.split.us269.1 ]
+._crit_edge265.thread572:                         ; preds = %._crit_edge257.split.us.us.us.1, %.lr.ph264.split.us.1, %.lr.ph264.a
+  %.1170.lcssa.1.ph = phi i32 [ %.1170.lcssa584, %.lr.ph264.split.us.1 ], [ %i.d, %.lr.ph264.a ], [ %.4173.us.us.us.1, %._crit_edge257.split.us.us.us.1 ]
+  %.1165.lcssa.1.ph = phi i32 [ %.1165.lcssa585, %.lr.ph264.split.us.1 ], [ undef, %.lr.ph264.a ], [ %.4168.us.us.us.1, %._crit_edge257.split.us.us.us.1 ]
   %i.hz = icmp sgt i32 %.sroa.0462.0..sroa.0462.0.465, 1
-  %12 = icmp sgt i32 %.sroa.17.0..sroa.17.4.469, 1
-  %or.cond721 = and i1 %i.hz, %12
-  br i1 %or.cond721, label %.lr.ph264.split.us.2, label %._crit_edge265.2
+  br i1 %i.hz, label %._crit_edge257.split.us269.2, label %._crit_edge265.2
 
-.lr.ph264.split.us.2:                             ; preds = %._crit_edge265.thread572
-  %13 = icmp sgt i32 %.sroa.32.0, 0
-  br i1 %13, label %.lr.ph256.us.us.2, label %._crit_edge257.split.us269.2
+._crit_edge257.split.us269.2:                     ; preds = %._crit_edge265.thread572
+  %3 = icmp slt i32 %.sroa.17.0..sroa.17.4.469, 2
+  %brmerge652 = or i1 %3, %1
+  br i1 %brmerge652, label %._crit_edge265.2, label %.lr.ph256.us.us.2
 
-._crit_edge257.split.us269.2:                     ; preds = %.lr.ph264.split.us.2, %._crit_edge257.split.us269.2
-  %14 = phi i32 [ %15, %._crit_edge257.split.us269.2 ], [ 0, %.lr.ph264.split.us.2 ]
-  %15 = add nuw nsw i32 %14, 1                    ; 2 uses
-  %16 = icmp slt i32 %15, %i.n
-  br i1 %16, label %._crit_edge257.split.us269.2, label %._crit_edge265.2, !llvm.loop !26
-
-.lr.ph256.us.us.2:                                ; preds = %.lr.ph264.split.us.2, %._crit_edge257.split.us.us.us.2
-  %i.ia = phi i32 [ %i.io, %._crit_edge257.split.us.us.us.2 ], [ 0, %.lr.ph264.split.us.2 ] ; 2 uses
-  %.1165262.us.us.2 = phi i32 [ %.4168.us.us.us.2, %._crit_edge257.split.us.us.us.2 ], [ %.1165.lcssa.1.ph, %.lr.ph264.split.us.2 ]
-  %.1170261.us.us.2 = phi i32 [ %.4173.us.us.us.2, %._crit_edge257.split.us.us.us.2 ], [ %.1170.lcssa.1.ph, %.lr.ph264.split.us.2 ]
+.lr.ph256.us.us.2:                                ; preds = %._crit_edge257.split.us269.2, %._crit_edge257.split.us.us.us.2
+  %i.ia = phi i32 [ %i.io, %._crit_edge257.split.us.us.us.2 ], [ 0, %._crit_edge257.split.us269.2 ] ; 2 uses
+  %.1165262.us.us.2 = phi i32 [ %.4168.us.us.us.2, %._crit_edge257.split.us.us.us.2 ], [ %.1165.lcssa.1.ph, %._crit_edge257.split.us269.2 ]
+  %.1170261.us.us.2 = phi i32 [ %.4173.us.us.us.2, %._crit_edge257.split.us.us.us.2 ], [ %.1170.lcssa.1.ph, %._crit_edge257.split.us269.2 ]
   br label %.lr.ph249.us.us.us.2
 
 .lr.ph249.us.us.us.2:                             ; preds = %._crit_edge250.us.us.us.2, %.lr.ph256.us.us.2
@@ -1196,6 +1143,7 @@ bb.am:                                            ; preds = %._crit_edge531, %bb
   br i1 %i.ip, label %.lr.ph256.us.us.2, label %._crit_edge265.2, !llvm.loop !26
 
 ._crit_edge265.2:                                 ; preds = %._crit_edge257.split.us.us.us.2, %._crit_edge257.split.us269.2, %.lr.ph264.1, %._crit_edge265.thread572
+  %.not = phi i1 [ true, %.lr.ph264.1 ], [ true, %._crit_edge265.thread572 ], [ false, %._crit_edge257.split.us269.2 ], [ false, %._crit_edge257.split.us.us.us.2 ]
   %i.iq = icmp sgt i32 %i.q, 0
   br i1 %i.iq, label %.lr.ph278.preheader, label %._crit_edge279
 
@@ -1209,17 +1157,15 @@ bb.am:                                            ; preds = %._crit_edge531, %bb
   %spec.select200 = add nuw nsw i32 %.0176277, %i.it ; 2 uses
   %indvars.iv.next385 = add nuw nsw i64 %indvars.iv384, 1 ; 2 uses
   %exitcond388.not = icmp eq i64 %indvars.iv.next385, %wide.trip.count387
-  br i1 %exitcond388.not, label %._crit_edge279, label %.lr.ph278, !llvm.loop !28
+  br i1 %exitcond388.not, label %._crit_edge279, label %.lr.ph278, !llvm.loop !27
 
 ._crit_edge279:                                   ; preds = %.lr.ph278, %middle.block660, %._crit_edge265.2
   %.0176.lcssa = phi i32 [ 0, %._crit_edge265.2 ], [ %i.gp, %middle.block660 ], [ %spec.select200, %.lr.ph278 ]
-  %i.iu = tail call i32 @hypre_BoxArraySetSize(ptr noundef %0, i32 noundef %.0176.lcssa) #6 ; 0 uses
-  %17 = icmp sgt i32 %.sroa.32.0, 0
-  %18 = icmp sgt i32 %.sroa.17.0..sroa.17.4.469, 1
-  %or.cond622 = and i1 %17, %18
-  %19 = icmp sgt i32 %.sroa.0462.0..sroa.0462.0.465, 1
-  %or.cond623 = and i1 %or.cond622, %19
-  br i1 %or.cond623, label %.preheader201.us.preheader, label %._crit_edge300.split
+  %i.iu = tail call i32 @hypre_BoxArraySetSize(ptr noundef %0, i32 noundef %.0176.lcssa) #5 ; 0 uses
+  %4 = icmp slt i32 %.sroa.17.0..sroa.17.4.469, 2
+  %5 = or i1 %4, %.not
+  %brmerge614 = or i1 %5, %1
+  br i1 %brmerge614, label %._crit_edge300.split, label %.preheader201.us.preheader
 
 .preheader201.us.preheader:                       ; preds = %._crit_edge279
   %wide.trip.count406 = zext nneg i32 %.sroa.32.0 to i64
@@ -1299,21 +1245,21 @@ bb.ap:                                            ; preds = %bb.ao, %bb.an
   %indvars.iv.next392 = add nsw i64 %indvars.iv391, 1 ; 3 uses
   %indvars.iv.next390 = add nuw nsw i64 %indvars.iv389, 1 ; 2 uses
   %exitcond397.not = icmp eq i64 %indvars.iv.next390, %wide.trip.count396
-  br i1 %exitcond397.not, label %._crit_edge285.us.us, label %bb.an, !llvm.loop !29
+  br i1 %exitcond397.not, label %._crit_edge285.us.us, label %bb.an, !llvm.loop !28
 
 ._crit_edge285.us.us:                             ; preds = %bb.ap
   %indvars.iv.next399 = add nuw nsw i64 %indvars.iv398, 1 ; 2 uses
   %exitcond402.not = icmp eq i64 %indvars.iv.next399, %wide.trip.count401
-  br i1 %exitcond402.not, label %._crit_edge291.split.us.us, label %.preheader.us.us, !llvm.loop !30
+  br i1 %exitcond402.not, label %._crit_edge291.split.us.us, label %.preheader.us.us, !llvm.loop !29
 
 ._crit_edge291.split.us.us:                       ; preds = %._crit_edge285.us.us
   %indvars.iv.next404 = add nuw nsw i64 %indvars.iv403, 1 ; 2 uses
   %exitcond407.not = icmp eq i64 %indvars.iv.next404, %wide.trip.count406
-  br i1 %exitcond407.not, label %._crit_edge300.split, label %.preheader201.us, !llvm.loop !31
+  br i1 %exitcond407.not, label %._crit_edge300.split, label %.preheader201.us, !llvm.loop !30
 
 ._crit_edge300.split:                             ; preds = %._crit_edge291.split.us.us, %._crit_edge279
-  tail call void @hypre_Free(ptr noundef %i.f) #6
-  tail call void @hypre_Free(ptr noundef %i.s) #6
+  tail call void @hypre_Free(ptr noundef %i.f) #5
+  tail call void @hypre_Free(ptr noundef %i.s) #5
   br label %bb.aq
 
 bb.aq:                                            ; preds = %bb.a, %._crit_edge300.split
@@ -1338,16 +1284,12 @@ declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #3
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #5
-
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #5 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #6 = { nounwind }
+attributes #5 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -1367,28 +1309,26 @@ attributes #6 = { nounwind }
 !11 = !{!10, !9, i64 0}
 !12 = !{i64 6402892096103952955}
 !13 = !{i64 8371376172162139999}
-!14 = distinct !{!14, !34}
-!15 = distinct !{!15, !34}
-!16 = distinct !{!16, !34}
-!17 = distinct !{!17, !34}
-!18 = distinct !{!18, !34, !35, !36}
-!19 = distinct !{!19, !34, !36, !35}
-!20 = distinct !{!20, !34}
-!21 = distinct !{!21, !34}
-!22 = distinct !{!22, !34}
-!23 = distinct !{!23, !34, !35, !36}
-!24 = distinct !{!24, !34}
-!25 = distinct !{!25, !34}
-!26 = distinct !{!26, !34}
-!27 = distinct !{!27, !37}
-!28 = distinct !{!28, !34, !36, !35}
-!29 = distinct !{!29, !34}
-!30 = distinct !{!30, !34}
-!31 = distinct !{!31, !34}
-!32 = !{i64 5128606333691003803}
-!33 = !{!10, !6, i64 8}
-!34 = !{!"llvm.loop.mustprogress"}
-!35 = !{!"llvm.loop.isvectorized", i32 1}
-!36 = !{!"llvm.loop.unroll.runtime.disable"}
-!37 = !{!"llvm.loop.unroll.disable"}
+!14 = distinct !{!14, !33}
+!15 = distinct !{!15, !33}
+!16 = distinct !{!16, !33}
+!17 = distinct !{!17, !33}
+!18 = distinct !{!18, !33, !34, !35}
+!19 = distinct !{!19, !33, !35, !34}
+!20 = distinct !{!20, !33}
+!21 = distinct !{!21, !33}
+!22 = distinct !{!22, !33}
+!23 = distinct !{!23, !33, !34, !35}
+!24 = distinct !{!24, !33}
+!25 = distinct !{!25, !33}
+!26 = distinct !{!26, !33}
+!27 = distinct !{!27, !33, !35, !34}
+!28 = distinct !{!28, !33}
+!29 = distinct !{!29, !33}
+!30 = distinct !{!30, !33}
+!31 = !{i64 5128606333691003803}
+!32 = !{!10, !6, i64 8}
+!33 = !{!"llvm.loop.mustprogress"}
+!34 = !{!"llvm.loop.isvectorized", i32 1}
+!35 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_0

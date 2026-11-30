@@ -205,7 +205,7 @@ bb.a:
   br i1 %i.c, label %bb.ak, label %tailrecurse.preheader
 
 tailrecurse.preheader:                            ; preds = %bb.a
-  %i.f = icmp eq i8 %4, 0                         ; 10 uses
+  %i.f = icmp eq i8 %4, 0                         ; 11 uses
   br i1 %i.f, label %bb.b, label %_ZN2v88internal8compiler10turboshaft26MachineOptimizationReducerINS2_21EmitProjectionReducerINS2_21ValueNumberingReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS2_12GraphVisitorENS2_27StringEscapeAnalysisReducerENS2_24JSGenericLoweringReducerENS2_23DataViewLoweringReducerENS2_22MachineLoweringReducerENS2_26FastApiCallLoweringReducerENS2_15VariableReducerENS2_21SelectLoweringReducerES3_S5_S7_EEEEEEEEEEEEEE33TryRemoveWord32ToWord64ConversionENS2_1VINS2_13UntaggedUnionIJNS2_12WordWithBitsILm32EEENST_ILm64EEEEEEEE.exit221.peel
 
 bb.b:                                             ; preds = %tailrecurse.preheader
@@ -553,8 +553,7 @@ bb.ao:                                            ; preds = %_ZN2v88internal8com
   ]
 
 bb.ap:                                            ; preds = %bb.ao, %bb.ao, %bb.ao, %bb.ao
-  %9 = icmp eq i8 %4, 0
-  br i1 %9, label %bb.aq, label %bb.as
+  br i1 %i.f, label %bb.aq, label %bb.as
 
 bb.aq:                                            ; preds = %bb.ap
   %switch.i596 = icmp samesign ult i8 %i.eb, 2

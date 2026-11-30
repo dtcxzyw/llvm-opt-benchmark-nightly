@@ -205,23 +205,21 @@ _ZN4llvm15SmallVectorImplIN5clang9ModuleMap11KnownHeaderEE12assignRemoteEOS4_.ex
 
 bb.f:                                             ; preds = %bb.e
   %.not = icmp eq i32 %i.bh, 1
-  br i1 %.not, label %_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i, label %2
+  br i1 %.not, label %bb.g, label %_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i
 
-2:                                                ; preds = %bb.f
-  %3 = zext i32 %i.bh to i64
-  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(24) %i.bc, ptr noundef nonnull %i.bd, i64 noundef %3, i64 noundef 8) #26
-  br label %_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i
-
-_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i: ; preds = %bb.f, %2
+_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i: ; preds = %bb.f
+  %2 = zext i32 %i.bh to i64
+  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(24) %i.bc, ptr noundef nonnull %i.bd, i64 noundef %2, i64 noundef 8) #26
   %i.bp = load i32, ptr %i.bg, align 8, !tbaa !197 ; 2 uses
+  %.pre27 = zext i32 %i.bp to i64
   %.not.i.i.i9 = icmp eq i32 %i.bp, 0
   br i1 %.not.i.i.i9, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang9ModuleMap11KnownHeaderELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i, label %bb.g
 
-bb.g:                                             ; preds = %_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i
-  %4 = zext i32 %i.bp to i64
+bb.g:                                             ; preds = %bb.f, %_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i
+  %.pre-phi38 = phi i64 [ %.pre27, %_ZSt4moveIPN5clang9ModuleMap11KnownHeaderES3_ET0_T_S5_S4_.exit34.i ], [ 1, %bb.f ]
   %i.bq = load ptr, ptr %i.bi, align 8, !tbaa !207
   %i.br = load ptr, ptr %i.bc, align 8, !tbaa !207
-  %gepdiff.i = shl nuw nsw i64 %4, 3
+  %gepdiff.i = shl nuw nsw i64 %.pre-phi38, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.br, ptr align 8 %i.bq, i64 %gepdiff.i, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseIN5clang9ModuleMap11KnownHeaderELb1EE18uninitialized_moveIPS3_S6_EEvT_S7_T0_.exit.i
 

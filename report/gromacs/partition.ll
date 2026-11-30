@@ -205,11 +205,11 @@ bb.b:                                             ; preds = %bb.a
   %i.n = sitofp i32 %i.m to double
   %i.o = fdiv double %i.l, %i.n
   %i.p = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %2, ptr noundef nonnull @.str.5, i32 noundef 2, double noundef %i.o) #19 ; 0 uses
+  %.pre = load i32, ptr %i.g, align 8, !tbaa !241
+  %.pre51 = sitofp i32 %.pre to double            ; 2 uses
   %13 = getelementptr inbounds nuw i8, ptr %i.c, i64 1704
   %14 = load double, ptr %13, align 8, !tbaa !240
-  %15 = load i32, ptr %i.g, align 8, !tbaa !241
-  %16 = sitofp i32 %15 to double
-  %i.q = fdiv double %14, %16
+  %i.q = fdiv double %14, %.pre51
   %i.r = load ptr, ptr %i.j, align 8, !tbaa !457
   %.not42.1 = icmp eq ptr %i.r, null
   br i1 %.not42.1, label %bb.d, label %bb.c
@@ -231,9 +231,12 @@ switch.lookup:                                    ; preds = %bb.c
 _ZL8usingPmeRK22CoulombInteractionType.exit.thread.1: ; preds = %bb.c, %switch.lookup
   %i.v = phi i32 [ %switch.ext, %switch.lookup ], [ 2, %bb.c ]
   %i.w = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %2, ptr noundef nonnull @.str.6, i32 noundef %i.v, double noundef %i.q) #19 ; 0 uses
+  %.pre50 = load i32, ptr %i.g, align 8, !tbaa !241
+  %.pre52 = sitofp i32 %.pre50 to double
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %_ZL8usingPmeRK22CoulombInteractionType.exit.thread.1
+  %.pre-phi53 = phi double [ %.pre51, %bb.b ], [ %.pre52, %_ZL8usingPmeRK22CoulombInteractionType.exit.thread.1 ]
   %i.x = load ptr, ptr %i.h, align 8, !tbaa !457
   %.not.2 = icmp eq ptr %i.x, null
   br i1 %.not.2, label %bb.f, label %bb.e
@@ -241,9 +244,7 @@ bb.d:                                             ; preds = %bb.b, %_ZL8usingPme
 bb.e:                                             ; preds = %bb.d
   %i.y = getelementptr inbounds nuw i8, ptr %i.c, i64 1712
   %i.z = load double, ptr %i.y, align 8, !tbaa !240
-  %17 = load i32, ptr %i.g, align 8, !tbaa !241
-  %18 = sitofp i32 %17 to double
-  %i.aa = fdiv double %i.z, %18
+  %i.aa = fdiv double %i.z, %.pre-phi53
   %i.ab = load i32, ptr %i.i, align 8, !tbaa !458
   %i.ac = add nsw i32 %i.ab, 1
   %i.ad = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef nonnull %2, ptr noundef nonnull @.str.7, i32 noundef %i.ac, double noundef %i.aa) #19 ; 0 uses

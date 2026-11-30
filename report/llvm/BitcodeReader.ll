@@ -205,23 +205,21 @@ _ZN4llvm15SmallVectorImplIjE12assignRemoteEOS1_.exit.i: ; preds = %bb.f
 
 bb.g:                                             ; preds = %bb.f
   %.not = icmp eq i32 %i.am, 1
-  br i1 %.not, label %_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i, label %2
+  br i1 %.not, label %bb.h, label %_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i
 
-2:                                                ; preds = %bb.g
-  %3 = zext i32 %i.am to i64
-  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(20) %i.ah, ptr noundef nonnull %i.ai, i64 noundef %3, i64 noundef 4) #29
-  br label %_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i
-
-_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i:             ; preds = %bb.g, %2
+_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i:             ; preds = %bb.g
+  %2 = zext i32 %i.am to i64
+  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(20) %i.ah, ptr noundef nonnull %i.ai, i64 noundef %2, i64 noundef 4) #29
   %i.au = load i32, ptr %i.al, align 8, !tbaa !96 ; 2 uses
+  %.pre27 = zext i32 %i.au to i64
   %.not.i.i.i10 = icmp eq i32 %i.au, 0
   br i1 %.not.i.i.i10, label %_ZN4llvm23SmallVectorTemplateBaseIjLb1EE18uninitialized_moveIPjS3_EEvT_S4_T0_.exit.i, label %bb.h
 
-bb.h:                                             ; preds = %_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i
-  %4 = zext i32 %i.au to i64
+bb.h:                                             ; preds = %bb.g, %_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i
+  %.pre-phi38 = phi i64 [ %.pre27, %_ZSt4moveIPjS0_ET0_T_S2_S1_.exit34.i ], [ 1, %bb.g ]
   %i.av = load ptr, ptr %i.an, align 8, !tbaa !79
   %i.aw = load ptr, ptr %i.ah, align 8, !tbaa !79
-  %gepdiff.i = shl nuw nsw i64 %4, 2
+  %gepdiff.i = shl nuw nsw i64 %.pre-phi38, 2
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.aw, ptr align 4 %i.av, i64 %gepdiff.i, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseIjLb1EE18uninitialized_moveIPjS3_EEvT_S4_T0_.exit.i
 

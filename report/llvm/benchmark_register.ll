@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit4: ; p
 _ZN9benchmark8internal10StatisticsC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFdRKSt6vectorIdSaIdEEENS_13StatisticUnitE.exit.i.i7: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit4
   %i.au = getelementptr inbounds nuw i8, ptr %i.as, i64 16 ; 2 uses
   store ptr %i.au, ptr %i.as, align 8, !tbaa !60
-  %i.av = load ptr, ptr %3, align 8, !tbaa !78    ; 2 uses
+  %i.av = load ptr, ptr %3, align 8, !tbaa !78
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(6) %i.au, ptr noundef nonnull align 1 dereferenceable(6) %i.av, i64 6, i1 false)
   %i.aw = getelementptr inbounds nuw i8, ptr %i.as, i64 8
   store i64 6, ptr %i.aw, align 8, !tbaa !63
@@ -222,13 +222,12 @@ _ZN9benchmark8internal10StatisticsC2ERKNSt7__cxx1112basic_stringIcSt11char_trait
 
 bb.e:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit4
   call void @_ZNSt6vectorIN9benchmark8internal10StatisticsESaIS2_EE17_M_realloc_insertIJRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERPFdRKS_IdSaIdEEERNS0_13StatisticUnitEEEEvN9__gnu_cxx17__normal_iteratorIPS2_S4_EEDpOT_(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, ptr %i.as, ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(8) %i.e, ptr noundef nonnull align 4 dereferenceable(4) %i.f)
-  %.pre33 = load ptr, ptr %3, align 8, !tbaa !78
   br label %_ZN9benchmark9Benchmark17ComputeStatisticsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFdRKSt6vectorIdSaIdEEENS_13StatisticUnitE.exit8
 
 _ZN9benchmark9Benchmark17ComputeStatisticsERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFdRKSt6vectorIdSaIdEEENS_13StatisticUnitE.exit8: ; preds = %_ZN9benchmark8internal10StatisticsC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFdRKSt6vectorIdSaIdEEENS_13StatisticUnitE.exit.i.i7, %bb.e
-  %6 = phi ptr [ %i.av, %_ZN9benchmark8internal10StatisticsC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPFdRKSt6vectorIdSaIdEEENS_13StatisticUnitE.exit.i.i7 ], [ %.pre33, %bb.e ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
+  %6 = load ptr, ptr %3, align 8, !tbaa !78       ; 2 uses
   %i.bc = icmp eq ptr %6, %i.ap
   br i1 %i.bc, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit13, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i9
 

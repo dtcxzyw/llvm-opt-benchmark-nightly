@@ -205,7 +205,7 @@ bb.bm:                                            ; preds = %bb.bl
 bb.bn:                                            ; preds = %bb.bm, %.noexc488, %bb.bl
   %.9758 = phi i1 [ true, %bb.bm ], [ false, %.noexc488 ], [ false, %bb.bl ]
   %.sroa.10.0.i484 = phi float [ %.sroa.10.0.copyload.i483, %bb.bm ], [ 0.000000e+00, %.noexc488 ], [ 0.000000e+00, %bb.bl ] ; 4 uses
-  %.sroa.0.0.i485 = phi <2 x float> [ %.sroa.0.0.copyload31.i481, %bb.bm ], [ zeroinitializer, %.noexc488 ], [ zeroinitializer, %bb.bl ] ; 2 uses
+  %.sroa.0.0.i485 = phi <2 x float> [ %.sroa.0.0.copyload31.i481, %bb.bm ], [ zeroinitializer, %.noexc488 ], [ zeroinitializer, %bb.bl ] ; 3 uses
   %i.nc = load ptr, ptr %18, align 8              ; 2 uses
   %i.nd = icmp eq ptr %i.nc, %i.mr
   br i1 %i.nd, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit492, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i490
@@ -223,7 +223,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit492: ; preds = %bb
 bb.bo:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit492
   %.sroa.0639.0.vec.extract = extractelement <2 x float> %.sroa.0.0.i485, i64 0 ; 4 uses
   %i.ng = fadd float %.sroa.0639.0.vec.extract, -1.000000e+00 ; 2 uses
-  %.sroa.0639.4.vec.extract = extractelement <2 x float> %.sroa.0.0.i485, i64 1 ; 4 uses
+  %.sroa.0639.4.vec.extract = extractelement <2 x float> %.sroa.0.0.i485, i64 1 ; 3 uses
   %i.nh = fadd float %.sroa.0639.4.vec.extract, -1.000000e+00 ; 2 uses
   %i.ni = fadd float %.sroa.10.0.i484, -1.000000e+00 ; 2 uses
   %i.nj = fmul float %i.nh, %i.nh
@@ -275,7 +275,6 @@ _ZN10aiVector3tIfEixEj.exit:                      ; preds = %bb.bo
   br i1 %i.nv, label %_ZN10aiVector3tIfEixEj.exit.1, label %bb.br
 
 _ZN10aiVector3tIfEixEj.exit.1:                    ; preds = %_ZN10aiVector3tIfEixEj.exit
-  %25 = fdiv float 1.000000e+00, %.sroa.0639.0.vec.extract
   %i.nw = call noundef float @llvm.fabs.f32(float %.sroa.0639.4.vec.extract)
   %i.nx = fcmp ogt float %i.nw, f0x34000000
   %i.ny = call float @llvm.fabs.f32(float %.sroa.10.0.i484)
@@ -284,16 +283,20 @@ _ZN10aiVector3tIfEixEj.exit.1:                    ; preds = %_ZN10aiVector3tIfEi
   br i1 %or.cond961, label %_ZN10aiVector3tIfEixEj.exit508.2, label %bb.br
 
 _ZN10aiVector3tIfEixEj.exit508.2:                 ; preds = %_ZN10aiVector3tIfEixEj.exit.1
-  %i.oa = fdiv float 1.000000e+00, %.sroa.0639.4.vec.extract
-  %26 = fdiv float 1.000000e+00, %.sroa.10.0.i484
+  %i.oa = fdiv float 1.000000e+00, %.sroa.0639.0.vec.extract
+  %25 = shufflevector <2 x float> %.sroa.0.0.i485, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %26 = insertelement <2 x float> %25, float %.sroa.10.0.i484, i64 1
+  %27 = fdiv <2 x float> splat (float 1.000000e+00), %26 ; 2 uses
   %i.ob = or i32 %.8, 65537
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.i, i8 0, i64 16, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.k, i8 0, i64 16, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.m, i8 0, i64 16, i1 false)
   store float 1.000000e+00, ptr %i.n, align 4
-  store float %25, ptr %5, align 16
-  store float %i.oa, ptr %i.j, align 4
-  store float %26, ptr %i.l, align 8
+  store float %i.oa, ptr %5, align 16
+  %28 = extractelement <2 x float> %27, i64 0
+  store float %28, ptr %i.j, align 4
+  %29 = extractelement <2 x float> %27, i64 1
+  store float %29, ptr %i.l, align 8
   br label %.noexc.i516
 
 bb.br:                                            ; preds = %_ZN10aiVector3tIfEixEj.exit.1, %_ZN10aiVector3tIfEixEj.exit

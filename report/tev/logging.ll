@@ -202,14 +202,14 @@ bb.f:                                             ; preds = %_ZNSt3__1lsB8ne1801
           to label %_ZNSt3__1lsB8ne180100INS_11char_traitsIcEEEERNS_13basic_ostreamIcT_EES6_PKc.exit.peel unwind label %.loopexit.split-lp.loopexit.loopexit.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 _ZNSt3__1lsB8ne180100INS_11char_traitsIcEEEERNS_13basic_ostreamIcT_EES6_PKc.exit.peel: ; preds = %bb.f
+  %.pre49 = load i8, ptr %1, align 1, !tbaa !24
   %i.ao = load ptr, ptr %i.a, align 8, !tbaa !27
   %i.ap = getelementptr i8, ptr %i.ao, i64 -24
   %i.aq = load i64, ptr %i.ap, align 8
   %i.ar = getelementptr inbounds i8, ptr %i.a, i64 %i.aq
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 24
   store i64 2, ptr %i.as, align 8, !tbaa !37
-  %7 = load i8, ptr %1, align 1, !tbaa !24
-  %i.at = zext i8 %7 to i32
+  %i.at = zext i8 %.pre49 to i32
   %i.au = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3__113basic_ostreamIcNS_11char_traitsIcEEElsEi(ptr noundef nonnull align 8 dereferenceable(8) %i.a, i32 noundef %i.at)
           to label %bb.g unwind label %.loopexit.split-lp.loopexit.loopexit.loopexit.split-lp.loopexit.split-lp ; 0 uses
 

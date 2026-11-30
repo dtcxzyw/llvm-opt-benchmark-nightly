@@ -202,7 +202,7 @@ set_pending_state.exit.i:                         ; preds = %bb.q, %bb.p, %bb.o
   %i.by = add i64 %i.bt, 42
   %spec.select.i = select i1 %i.bi, i64 %i.by, i64 %i.bt ; 2 uses
   store i64 %spec.select.i, ptr %i.c, align 8
-  %i.bz = call ptr @physical_memory_map(i64 noundef %i.bd, ptr noundef nonnull %i.c, i1 noundef zeroext true) #8 ; 19 uses
+  %i.bz = call ptr @physical_memory_map(i64 noundef %i.bd, ptr noundef nonnull %i.c, i1 noundef zeroext true) #8 ; 18 uses
   %.not35.i = icmp eq ptr %i.bz, null
   br i1 %.not35.i, label %handle_recv_msg.exit, label %bb.r
 
@@ -252,12 +252,7 @@ eth_get_l2_hdr_length.exit75.i.i:                 ; preds = %bb.t
   %i.cv = call noundef i16 @llvm.bswap.i16(i16 %i.cu)
   %i.cw = getelementptr inbounds nuw i8, ptr %i.bz, i64 16 ; 2 uses
   store i16 %i.cv, ptr %i.cw, align 1
-  %2 = getelementptr inbounds nuw i8, ptr %i.bz, i64 14
-  %.val45.i.i = load i8, ptr %2, align 1
-  %3 = zext i8 %.val45.i.i to i64
-  %4 = shl nuw nsw i64 %3, 2
-  %5 = and i64 %4, 60
-  call void @eth_fix_ip4_checksum(ptr noundef nonnull %i.ch, i64 noundef %5) #8
+  call void @eth_fix_ip4_checksum(ptr noundef nonnull %i.ch, i64 noundef 20) #8
   %i.cx = ptrtoint ptr %i.bz to i64
   %i.cy = add i64 %i.cx, 14
   %i.cz = load i16, ptr %i.cg, align 1

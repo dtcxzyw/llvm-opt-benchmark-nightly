@@ -205,14 +205,14 @@ bb.bs:                                            ; preds = %_ZNKSt14default_del
           to label %_ZN4absl12lts_2026052617beta_distributionIfEclINS0_15random_internal13sequence_urbgEEEfRT_.exit unwind label %bb.bx
 
 _ZN4absl12lts_2026052617beta_distributionIfEclINS0_15random_internal13sequence_urbgEEEfRT_.exit: ; preds = %bb.bs
+  %.pre = load i64, ptr %9, align 8, !tbaa !230   ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #39
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #39
   store i32 4, ptr %i.i, align 4, !tbaa !96
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #39
-  %24 = load i64, ptr %9, align 8, !tbaa !230     ; 2 uses
-  store i64 %24, ptr %i.j, align 8, !tbaa !61
-  %i.fd = icmp eq i64 %24, 4
+  store i64 %.pre, ptr %i.j, align 8, !tbaa !61
+  %i.fd = icmp eq i64 %.pre, 4
   br i1 %i.fd, label %bb.bt, label %bb.bu
 
 bb.bt:                                            ; preds = %_ZN4absl12lts_2026052617beta_distributionIfEclINS0_15random_internal13sequence_urbgEEEfRT_.exit

@@ -204,22 +204,23 @@ switch.hole_check:                                ; preds = %bb.c
 switch.lookup:                                    ; preds = %switch.hole_check
   %i.x = zext nneg i8 %switch.tableidx to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN4llvm31NumericalStabilitySanitizerPass3runERNS_6ModuleERNS_15AnalysisManagerIS1_JEEE.86, i64 %i.x
-  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
-  %i.y = call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #25, !noalias !328 ; 3 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8
+  %i.y = call noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #25, !noalias !328 ; 4 uses
   store ptr %switch.load, ptr %i.y, align 8, !tbaa !15, !noalias !328
   %i.z = load ptr, ptr %i.i, align 8, !tbaa !148, !nonnull !30, !align !139
   %i.aa = call noundef ptr @_ZN4llvm4Type10getFloatTyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %i.z) #22
+  %.pre36.i.i = load ptr, ptr %i.y, align 8, !tbaa !15
+  %.pre37.i.i = load ptr, ptr %.pre36.i.i, align 8
+  %i.ab = load ptr, ptr %i.i, align 8, !tbaa !148
   %71 = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.aa) #26 ; 2 uses
-  %i.ab = load ptr, ptr %i.i, align 8, !tbaa !148, !nonnull !30, !align !139
-  %72 = load ptr, ptr %switch.load, align 8
-  %i.ac = call noundef ptr %72(ptr noundef nonnull align 8 dereferenceable(8) %i.y, ptr noundef nonnull align 8 dereferenceable(8) %i.ab) #22, !inline_history !292
+  %i.ac = call noundef ptr %.pre37.i.i(ptr noundef nonnull align 8 dereferenceable(8) %i.y, ptr noundef nonnull align 8 dereferenceable(8) %i.ab) #22, !inline_history !292
   %i.ad = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.ac) #26 ; 4 uses
   %i.ae = shl i32 %71, 1
   %i.af = icmp ugt i32 %i.ad, %i.ae
   br i1 %i.af, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %switch.lookup105, %switch.lookup96, %switch.lookup
-  %.lcssa31.i.i = phi i32 [ %71, %switch.lookup ], [ %73, %switch.lookup96 ], [ %75, %switch.lookup105 ]
+  %.lcssa31.i.i = phi i32 [ %71, %switch.lookup ], [ %72, %switch.lookup96 ], [ %73, %switch.lookup105 ]
   %.lcssa29.i.i = phi i32 [ %i.ad, %switch.lookup ], [ %i.bi, %switch.lookup96 ], [ %i.ca, %switch.lookup105 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #22
@@ -313,12 +314,12 @@ switch.lookup96:                                  ; preds = %switch.hole_check95
   store ptr %switch.load101, ptr %i.bd, align 8, !tbaa !15, !noalias !328
   %i.be = load ptr, ptr %i.i, align 8, !tbaa !148, !nonnull !30, !align !139
   %i.bf = call noundef ptr @_ZN4llvm4Type11getDoubleTyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %i.be) #22
-  %73 = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.bf) #26 ; 2 uses
-  %74 = load ptr, ptr %i.i, align 8, !tbaa !148, !nonnull !30, !align !139
+  %.pre38.i.i = load ptr, ptr %i.i, align 8, !tbaa !148
+  %72 = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.bf) #26 ; 2 uses
   %i.bg = load ptr, ptr %switch.load101, align 8
-  %i.bh = call noundef ptr %i.bg(ptr noundef nonnull align 8 dereferenceable(8) %i.bd, ptr noundef nonnull align 8 dereferenceable(8) %74) #22, !inline_history !292
+  %i.bh = call noundef ptr %i.bg(ptr noundef nonnull align 8 dereferenceable(8) %i.bd, ptr noundef nonnull align 8 dereferenceable(8) %.pre38.i.i) #22, !inline_history !292
   %i.bi = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.bh) #26 ; 5 uses
-  %i.bj = shl i32 %73, 1
+  %i.bj = shl i32 %72, 1
   %i.bk = icmp ugt i32 %i.bi, %i.bj
   br i1 %i.bk, label %bb.e, label %bb.g
 
@@ -358,12 +359,12 @@ switch.lookup105:                                 ; preds = %switch.hole_check10
   store ptr %switch.load110, ptr %i.bv, align 8, !tbaa !15, !noalias !328
   %i.bw = load ptr, ptr %i.i, align 8, !tbaa !148, !nonnull !30, !align !139
   %i.bx = call noundef ptr @_ZN4llvm4Type13getX86_FP80TyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %i.bw) #22
-  %75 = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.bx) #26 ; 2 uses
-  %76 = load ptr, ptr %i.i, align 8, !tbaa !148, !nonnull !30, !align !139
+  %.pre39.i.i = load ptr, ptr %i.i, align 8, !tbaa !148
+  %73 = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.bx) #26 ; 2 uses
   %i.by = load ptr, ptr %switch.load110, align 8
-  %i.bz = call noundef ptr %i.by(ptr noundef nonnull align 8 dereferenceable(8) %i.bv, ptr noundef nonnull align 8 dereferenceable(8) %76) #22, !inline_history !292
+  %i.bz = call noundef ptr %i.by(ptr noundef nonnull align 8 dereferenceable(8) %i.bv, ptr noundef nonnull align 8 dereferenceable(8) %.pre39.i.i) #22, !inline_history !292
   %i.ca = call noundef i32 @_ZNK4llvm4Type19getScalarSizeInBitsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.bz) #26 ; 4 uses
-  %i.cb = shl i32 %75, 1
+  %i.cb = shl i32 %73, 1
   %i.cc = icmp ugt i32 %i.ca, %i.cb
   br i1 %i.cc, label %bb.e, label %bb.h
 

@@ -205,9 +205,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit385.2: ; preds = %
   %i.ue = getelementptr inbounds nuw i8, ptr %26, i64 12
   %i.uf = getelementptr inbounds nuw i8, ptr %26, i64 16
   %i.ug = getelementptr inbounds nuw i8, ptr %26, i64 20
-  %i.uh = getelementptr inbounds nuw i8, ptr %26, i64 24
+  %i.uh = getelementptr inbounds nuw i8, ptr %26, i64 32
   %i.ui = getelementptr inbounds nuw i8, ptr %26, i64 28
-  %i.uj = getelementptr inbounds nuw i8, ptr %26, i64 32
+  %i.uj = getelementptr inbounds nuw i8, ptr %26, i64 24
   %i.uk = getelementptr inbounds nuw i8, ptr %27, i64 8
   %i.ul = getelementptr inbounds nuw i8, ptr %27, i64 16
   %i.um = load ptr, ptr %i.uk, align 8            ; 4 uses
@@ -339,14 +339,14 @@ bb.cs:                                            ; preds = %bb.cr
   %i.wg = fmul float %i.vy, %i.wf
   %i.wh = fadd float %i.wg, %i.we
   %i.wi = load float, ptr %i.uh, align 4, !tbaa !79
-  %i.wj = fmul float %i.vu, %i.wi
-  %36 = fadd float %i.wj, 0.000000e+00
+  %i.wj = fmul float %i.vy, %i.wi
   %i.wk = load float, ptr %i.ui, align 4, !tbaa !79
   %i.wl = fmul float %i.vw, %i.wk
-  %37 = fadd float %i.wl, %36
   %i.wm = load float, ptr %i.uj, align 4, !tbaa !79
-  %i.wn = fmul float %i.vy, %i.wm
-  %i.wo = fadd float %i.wn, %37
+  %i.wn = fmul float %i.vu, %i.wm
+  %36 = fadd float %i.wn, 0.000000e+00
+  %37 = fadd float %i.wl, %36
+  %i.wo = fadd float %i.wj, %37
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #31
   store i64 3, ptr %i.d, align 8, !tbaa !47
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #31

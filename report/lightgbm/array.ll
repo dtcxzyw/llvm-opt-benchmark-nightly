@@ -205,7 +205,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.d = load i32, ptr %i.a, align 4, !tbaa !68
   %i.e = icmp eq i32 %i.d, 1
-  %.pre = load ptr, ptr %i.b, align 8, !tbaa !18  ; 11 uses
+  %.pre = load ptr, ptr %i.b, align 8, !tbaa !18  ; 10 uses
   br i1 %i.e, label %ArrowArrayBuffer.exit, label %ArrowArrayBuffer.exit46
 
 .lr.ph:                                           ; preds = %.thread.2
@@ -219,25 +219,21 @@ ArrowArrayBuffer.exit:                            ; preds = %bb.a
 
 ArrowArrayBuffer.exit46:                          ; preds = %bb.a, %ArrowArrayBuffer.exit
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 104
-  %i.j = load i64, ptr %i.i, align 8, !tbaa !66
+  %i.j = load i64, ptr %i.i, align 8, !tbaa !66   ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %.pre, i64 8
   %i.l = load i64, ptr %i.k, align 8, !tbaa !67
-  %2 = sub nsw i64 %i.j, %i.l                     ; 2 uses
-  %i.m = icmp sgt i64 %2, 0
+  %i.m = icmp sgt i64 %i.j, %i.l
   br i1 %i.m, label %ArrowArrayBuffer.exit49, label %.thread
 
 ArrowArrayBuffer.exit49:                          ; preds = %ArrowArrayBuffer.exit46
-  %3 = getelementptr inbounds nuw i8, ptr %.pre, i64 8
-  %4 = load i64, ptr %3, align 8, !tbaa !67
-  %5 = add nsw i64 %4, %2                         ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %.pre, i64 16 ; 2 uses
   %i.o = load i64, ptr %i.n, align 8, !tbaa !35   ; 3 uses
-  %.not.i = icmp sgt i64 %5, %i.o
+  %.not.i = icmp sgt i64 %i.j, %i.o
   br i1 %.not.i, label %bb.b, label %.thread
 
 bb.b:                                             ; preds = %ArrowArrayBuffer.exit49
   %i.p = shl nsw i64 %i.o, 1
-  %..i.i = tail call i64 @llvm.smax.i64(i64 %i.p, i64 %5) ; 3 uses
+  %..i.i = tail call i64 @llvm.smax.i64(i64 %i.p, i64 %i.j) ; 3 uses
   %i.q = getelementptr inbounds nuw i8, ptr %.pre, i64 24 ; 2 uses
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !70
   %i.s = load ptr, ptr %.pre, align 8, !tbaa !34

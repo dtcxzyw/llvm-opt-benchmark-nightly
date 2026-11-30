@@ -190,11 +190,11 @@ bb.a:
           to label %bb.b unwind label %_ZN5boost7variantIcJiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED2Ev.exit38
 
 bb.b:                                             ; preds = %bb.a
+  %.pre = load i32, ptr %4, align 8, !tbaa !44    ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #19
-  %5 = load i32, ptr %4, align 8, !tbaa !44       ; 2 uses
-  %.lobit.i.i.i.i12 = ashr i32 %5, 31
-  %spec.select.i.i.i.i13 = xor i32 %.lobit.i.i.i.i12, %5
+  %.lobit.i.i.i.i12 = ashr i32 %.pre, 31
+  %spec.select.i.i.i.i13 = xor i32 %.lobit.i.i.i.i12, %.pre
   switch i32 %spec.select.i.i.i.i13, label %bb.f [
     i32 0, label %bb.c
     i32 1, label %bb.d
@@ -217,7 +217,7 @@ bb.e:                                             ; preds = %bb.b
 bb.f:                                             ; preds = %bb.b
   unreachable
 
-_ZN5boost7variantIcJiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED2Ev.exit: ; preds = %bb.d, %bb.c, %bb.e
+_ZN5boost7variantIcJiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED2Ev.exit: ; preds = %bb.e, %bb.c, %bb.d
   %.0.i.i.i.i14 = phi x86_fp80 [ %i.j, %bb.c ], [ %i.l, %bb.d ], [ %i.m, %bb.e ]
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #19
   %i.n = load i32, ptr %4, align 8, !tbaa !44     ; 2 uses
@@ -267,7 +267,7 @@ _ZN5boost7variantIcJiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED2Ev.
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   ret i32 %.
 
-_ZN5boost7variantIcJiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED2Ev.exit38: ; preds = %bb.e, %bb.c, %bb.a
+_ZN5boost7variantIcJiNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEED2Ev.exit38: ; preds = %bb.a, %bb.c, %bb.e
   %i.ae = landingpad { ptr, i32 }
           cleanup
   %i.af = load i32, ptr %4, align 8, !tbaa !44    ; 2 uses

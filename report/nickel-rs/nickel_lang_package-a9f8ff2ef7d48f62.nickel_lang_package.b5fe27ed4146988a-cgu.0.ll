@@ -206,15 +206,18 @@ bb.cm:                                            ; preds = %"_ZN10serde_json2de
 
 "_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i": ; preds = %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge", %bb.cm
   %.sroa.4282.0.copyload4092.i.i.i = phi ptr [ %.sroa.6.0..sroa_idx50.promoted.i.i.i, %bb.cm ], [ %.sroa.4282.0.copyload4092.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 44 uses
-  %.pr4041.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr4041.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 53 uses
+  %.pr4041.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr4041.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 44 uses
   %.sroa.5294.0.copyload3989.i.i.i = phi i64 [ %.sroa.7115.0..sroa_idx116.promoted.i.i.i, %bb.cm ], [ %.sroa.5294.0.copyload3989.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
   %i.ii = phi ptr [ %.sroa.6112.0..sroa_idx113.promoted.i.i.i, %bb.cm ], [ %.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
-  %.pr7123888.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr7123888.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 52 uses
+  %.pr7123888.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr7123888.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
   %.sroa.0290.0.copyload3836.i.i.i = phi ptr [ %.sroa.690.0..sroa_idx91.promoted.i.i.i, %bb.cm ], [ %.sroa.0290.0.copyload3836.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
   %i.ij = phi i64 [ 0, %bb.cm ], [ %.be6229, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
   %.sroa.5300.0.copyload3734.i.i.i = phi i64 [ %.sroa.7153.0..sroa_idx154.promoted.i.i.i, %bb.cm ], [ %.sroa.5300.0.copyload3734.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
   %i.ik = phi ptr [ %.sroa.6150.0..sroa_idx151.promoted.i.i.i, %bb.cm ], [ %.be6230, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
-  %.pr7203633.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr7203633.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 52 uses
+  %.pr7203783.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr7203783.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 43 uses
+  %2 = phi i64 [ -9223372036854775808, %bb.cm ], [ %.be6843, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 11 uses
+  %3 = phi i64 [ -9223372036854775808, %bb.cm ], [ %.be6844, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 11 uses
+  %.pr7203633.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.pr7203633.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 11 uses
   %.sroa.19584.0.i.i.i = phi i64 [ undef, %bb.cm ], [ %.sroa.19584.0.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 10 uses
   %.sroa.14583.0.i.i.i = phi ptr [ undef, %bb.cm ], [ %.sroa.14583.0.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 18 uses
   %.sroa.0578.0.i.i.i = phi i64 [ -9223372036854775808, %bb.cm ], [ %.sroa.0578.0.i.i.i.be, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge" ] ; 46 uses
@@ -240,7 +243,7 @@ bb.cm:                                            ; preds = %"_ZN10serde_json2de
   br i1 %i.in, label %bb.cn, label %bb.co
 
 bb.cn:                                            ; preds = %.noexc.i50.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -389,7 +392,7 @@ bb.cz:                                            ; preds = %bb.cq
   br i1 %i.lm, label %bb.dk, label %bb.dl
 
 bb.da:                                            ; preds = %.noexc389.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -423,25 +426,22 @@ bb.da:                                            ; preds = %.noexc389.i.i.i
   br i1 %or.cond732.not.i.i.i, label %bb.hv, label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit550.i.i.i"
 
 .loopexit.loopexit.i.i.i:                         ; preds = %bb.fh, %bb.fc, %bb.ex, %bb.es, %bb.en, %bb.eh, %bb.eb, %bb.dw, %bb.dq, %bb.dl, %bb.cp, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i"
-  %.pr4041.i.lcssa.i.i = phi i64 [ %.pr4041.i.i.i, %bb.fh ], [ %.pr4041.i.i.i, %bb.fc ], [ %.pr4041.i.i.i, %bb.ex ], [ %.pr4041.i.i.i, %bb.es ], [ %.pr4041.i.i.i, %bb.en ], [ %.pr4041.i.i.i, %bb.eh ], [ %.pr4041.i.i.i, %bb.eb ], [ %.pr4041.i.i.i, %bb.dw ], [ -9223372036854775808, %bb.dq ], [ %.pr4041.i.i.i, %bb.dl ], [ %.pr4041.i.i.i, %bb.cp ], [ %.pr4041.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
-  %.pr7123888.i.lcssa.i.i = phi i64 [ %.pr7123888.i.i.i, %bb.fh ], [ %.pr7123888.i.i.i, %bb.fc ], [ %.pr7123888.i.i.i, %bb.ex ], [ %.pr7123888.i.i.i, %bb.es ], [ -9223372036854775808, %bb.en ], [ %.pr7123888.i.i.i, %bb.eh ], [ %.pr7123888.i.i.i, %bb.eb ], [ %.pr7123888.i.i.i, %bb.dw ], [ %.pr7123888.i.i.i, %bb.dq ], [ %.pr7123888.i.i.i, %bb.dl ], [ %.pr7123888.i.i.i, %bb.cp ], [ %.pr7123888.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
-  %.pr7203633.i.lcssa.i.i = phi i64 [ %.pr7203633.i.i.i, %bb.fh ], [ %.pr7203633.i.i.i, %bb.fc ], [ -9223372036854775808, %bb.ex ], [ %.pr7203633.i.i.i, %bb.es ], [ %.pr7203633.i.i.i, %bb.en ], [ %.pr7203633.i.i.i, %bb.eh ], [ %.pr7203633.i.i.i, %bb.eb ], [ %.pr7203633.i.i.i, %bb.dw ], [ %.pr7203633.i.i.i, %bb.dq ], [ %.pr7203633.i.i.i, %bb.dl ], [ %.pr7203633.i.i.i, %bb.cp ], [ %.pr7203633.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
-  %.sroa.0578.0.lcssa.ph.i.i.i = phi i64 [ %.sroa.0578.0.i.i.i, %bb.fh ], [ -9223372036854775808, %bb.fc ], [ %.sroa.0578.0.i.i.i, %bb.ex ], [ %.sroa.0578.0.i.i.i, %bb.es ], [ %.sroa.0578.0.i.i.i, %bb.en ], [ %.sroa.0578.0.i.i.i, %bb.eh ], [ %.sroa.0578.0.i.i.i, %bb.eb ], [ %.sroa.0578.0.i.i.i, %bb.dw ], [ %.sroa.0578.0.i.i.i, %bb.dq ], [ %.sroa.0578.0.i.i.i, %bb.dl ], [ %.sroa.0578.0.i.i.i, %bb.cp ], [ %.sroa.0578.0.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
-  %.sroa.0571.0.lcssa.ph.i.i.i = phi i64 [ %.sroa.0571.0.i.i.i, %bb.fh ], [ %.sroa.0571.0.i.i.i, %bb.fc ], [ %.sroa.0571.0.i.i.i, %bb.ex ], [ -9223372036854775808, %bb.es ], [ %.sroa.0571.0.i.i.i, %bb.en ], [ %.sroa.0571.0.i.i.i, %bb.eh ], [ %.sroa.0571.0.i.i.i, %bb.eb ], [ %.sroa.0571.0.i.i.i, %bb.dw ], [ %.sroa.0571.0.i.i.i, %bb.dq ], [ %.sroa.0571.0.i.i.i, %bb.dl ], [ %.sroa.0571.0.i.i.i, %bb.cp ], [ %.sroa.0571.0.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
-  %.sroa.0565.0.lcssa.ph.i.i.i = phi i64 [ %.sroa.0565.0.i.i.i, %bb.fh ], [ %.sroa.0565.0.i.i.i, %bb.fc ], [ %.sroa.0565.0.i.i.i, %bb.ex ], [ %.sroa.0565.0.i.i.i, %bb.es ], [ %.sroa.0565.0.i.i.i, %bb.en ], [ %.sroa.0565.0.i.i.i, %bb.eh ], [ -9223372036854775808, %bb.eb ], [ %.sroa.0565.0.i.i.i, %bb.dw ], [ %.sroa.0565.0.i.i.i, %bb.dq ], [ %.sroa.0565.0.i.i.i, %bb.dl ], [ %.sroa.0565.0.i.i.i, %bb.cp ], [ %.sroa.0565.0.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
-  %.sroa.0.0666.lcssa.ph.i.i.i = phi i64 [ %.sroa.0.0666.i.i.i, %bb.fh ], [ %.sroa.0.0666.i.i.i, %bb.fc ], [ %.sroa.0.0666.i.i.i, %bb.ex ], [ %.sroa.0.0666.i.i.i, %bb.es ], [ %.sroa.0.0666.i.i.i, %bb.en ], [ %.sroa.0.0666.i.i.i, %bb.eh ], [ %.sroa.0.0666.i.i.i, %bb.eb ], [ -9223372036854775808, %bb.dw ], [ %.sroa.0.0666.i.i.i, %bb.dq ], [ %.sroa.0.0666.i.i.i, %bb.dl ], [ %.sroa.0.0666.i.i.i, %bb.cp ], [ %.sroa.0.0666.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
-  %.lcssa1787.ph.i.i.i = phi i64 [ %i.il, %bb.fh ], [ %i.il, %bb.fc ], [ %i.il, %bb.ex ], [ %i.il, %bb.es ], [ %i.il, %bb.en ], [ 0, %bb.eh ], [ %i.il, %bb.eb ], [ %i.il, %bb.dw ], [ %i.il, %bb.dq ], [ %i.il, %bb.dl ], [ %i.il, %bb.cp ], [ %i.il, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ]
+  %.sroa.0578.0.lcssa.ph.i.i.i = phi i64 [ %.sroa.0578.0.i.i.i, %bb.fh ], [ -9223372036854775808, %bb.fc ], [ %.sroa.0578.0.i.i.i, %bb.ex ], [ %.sroa.0578.0.i.i.i, %bb.es ], [ %.sroa.0578.0.i.i.i, %bb.en ], [ %.sroa.0578.0.i.i.i, %bb.eh ], [ %.sroa.0578.0.i.i.i, %bb.eb ], [ %.sroa.0578.0.i.i.i, %bb.dw ], [ %.sroa.0578.0.i.i.i, %bb.dq ], [ %.sroa.0578.0.i.i.i, %bb.cp ], [ %.sroa.0578.0.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ], [ %.sroa.0578.0.i.i.i, %bb.dl ]
+  %.sroa.0571.0.lcssa.ph.i.i.i = phi i64 [ %.sroa.0571.0.i.i.i, %bb.fh ], [ %.sroa.0571.0.i.i.i, %bb.fc ], [ %.sroa.0571.0.i.i.i, %bb.ex ], [ -9223372036854775808, %bb.es ], [ %.sroa.0571.0.i.i.i, %bb.en ], [ %.sroa.0571.0.i.i.i, %bb.eh ], [ %.sroa.0571.0.i.i.i, %bb.eb ], [ %.sroa.0571.0.i.i.i, %bb.dw ], [ %.sroa.0571.0.i.i.i, %bb.dq ], [ %.sroa.0571.0.i.i.i, %bb.cp ], [ %.sroa.0571.0.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ], [ %.sroa.0571.0.i.i.i, %bb.dl ]
+  %.sroa.0565.0.lcssa.ph.i.i.i = phi i64 [ %.sroa.0565.0.i.i.i, %bb.fh ], [ %.sroa.0565.0.i.i.i, %bb.fc ], [ %.sroa.0565.0.i.i.i, %bb.ex ], [ %.sroa.0565.0.i.i.i, %bb.es ], [ %.sroa.0565.0.i.i.i, %bb.en ], [ %.sroa.0565.0.i.i.i, %bb.eh ], [ -9223372036854775808, %bb.eb ], [ %.sroa.0565.0.i.i.i, %bb.dw ], [ %.sroa.0565.0.i.i.i, %bb.dq ], [ %.sroa.0565.0.i.i.i, %bb.cp ], [ %.sroa.0565.0.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ], [ %.sroa.0565.0.i.i.i, %bb.dl ]
+  %.sroa.0.0666.lcssa.ph.i.i.i = phi i64 [ %.sroa.0.0666.i.i.i, %bb.fh ], [ %.sroa.0.0666.i.i.i, %bb.fc ], [ %.sroa.0.0666.i.i.i, %bb.ex ], [ %.sroa.0.0666.i.i.i, %bb.es ], [ %.sroa.0.0666.i.i.i, %bb.en ], [ %.sroa.0.0666.i.i.i, %bb.eh ], [ %.sroa.0.0666.i.i.i, %bb.eb ], [ -9223372036854775808, %bb.dw ], [ %.sroa.0.0666.i.i.i, %bb.dq ], [ %.sroa.0.0666.i.i.i, %bb.cp ], [ %.sroa.0.0666.i.i.i, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ], [ %.sroa.0.0666.i.i.i, %bb.dl ]
+  %.lcssa1787.ph.i.i.i = phi i64 [ %i.il, %bb.fh ], [ %i.il, %bb.fc ], [ %i.il, %bb.ex ], [ %i.il, %bb.es ], [ %i.il, %bb.en ], [ 0, %bb.eh ], [ %i.il, %bb.eb ], [ %i.il, %bb.dw ], [ %i.il, %bb.dq ], [ %i.il, %bb.cp ], [ %i.il, %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i" ], [ %i.il, %bb.dl ]
   %lpad.loopexit2596.i.i.i = landingpad { ptr, i32 }
           cleanup
-  store i64 %.pr7203633.i.lcssa.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
   store ptr %.sroa.0290.0.copyload3836.i.i.i, ptr %.sroa.690.0..sroa_idx91.i.i.i, align 8, !noalias !5385
-  store i64 %.pr7123888.i.lcssa.i.i, ptr %i.al, align 8, !noalias !5385
+  store i64 %.pr7123888.i.i.i, ptr %i.al, align 8, !noalias !5385
   store ptr %i.ii, ptr %.sroa.6112.0..sroa_idx113.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5294.0.copyload3989.i.i.i, ptr %.sroa.7115.0..sroa_idx116.i.i.i, align 8, !noalias !5385
-  store i64 %.pr4041.i.lcssa.i.i, ptr %i.an, align 8, !noalias !5385
+  store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
   store ptr %.sroa.4282.0.copyload4092.i.i.i, ptr %.sroa.6.0..sroa_idx50.i.i.i, align 8, !noalias !5385
   br label %.loopexit.i.i.i
 
@@ -461,7 +461,7 @@ bb.da:                                            ; preds = %.noexc389.i.i.i
   br label %.loopexit.i.i.i
 
 bb.db:                                            ; preds = %bb.co
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -472,12 +472,12 @@ bb.db:                                            ; preds = %bb.co
   store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
   store ptr %.sroa.4282.0.copyload4092.i.i.i, ptr %.sroa.6.0..sroa_idx50.i.i.i, align 8, !noalias !5385
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa), !noalias !5385
-  %.not328.i.i.i = icmp eq i64 %.pr4041.i.i.i, -9223372036854775808
+  %.not328.i.i.i = icmp eq i64 %.pr7203633.i.i.i, -9223372036854775808
   br i1 %.not328.i.i.i, label %bb.fk, label %bb.fl
 
 bb.dc:                                            ; preds = %bb.cr
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !5398
-  %.not357.i.i.i = icmp eq i64 %.pr4041.i.i.i, -9223372036854775808
+  %.not357.i.i.i = icmp eq i64 %.pr7203633.i.i.i, -9223372036854775808
   br i1 %.not357.i.i.i, label %bb.dm, label %.invoke, !prof !54
 
 bb.dd:                                            ; preds = %bb.cs
@@ -497,7 +497,7 @@ bb.df:                                            ; preds = %bb.cu
 
 bb.dg:                                            ; preds = %bb.cv
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !5398
-  %.not353.i.i.i = icmp eq i64 %.pr7123888.i.i.i, -9223372036854775808
+  %.not353.i.i.i = icmp eq i64 %3, -9223372036854775808
   br i1 %.not353.i.i.i, label %bb.ej, label %.invoke, !prof !54
 
 bb.dh:                                            ; preds = %bb.cw
@@ -507,7 +507,7 @@ bb.dh:                                            ; preds = %bb.cw
 
 bb.di:                                            ; preds = %bb.cx
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !5398
-  %.not351.i.i.i = icmp eq i64 %.pr7203633.i.i.i, -9223372036854775808
+  %.not351.i.i.i = icmp eq i64 %2, -9223372036854775808
   br i1 %.not351.i.i.i, label %bb.et, label %.invoke, !prof !54
 
 bb.dj:                                            ; preds = %bb.cy
@@ -560,7 +560,7 @@ bb.do:                                            ; preds = %bb.dn, %bb.dn, %bb.
   br i1 %exitcond.not.i.i.i.i.i.i.i, label %.loopexit.i.i.i.i.i.i, label %bb.dn
 
 .loopexit.i.i.i.i.i.i:                            ; preds = %bb.dm, %bb.do
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -568,7 +568,7 @@ bb.do:                                            ; preds = %bb.dn, %bb.dn, %bb.
   store i64 %.pr7123888.i.i.i, ptr %i.al, align 8, !noalias !5385
   store ptr %i.ii, ptr %.sroa.6112.0..sroa_idx113.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5294.0.copyload3989.i.i.i, ptr %.sroa.7115.0..sroa_idx116.i.i.i, align 8, !noalias !5385
-  store i64 -9223372036854775808, ptr %i.an, align 8, !noalias !5385
+  store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
   store ptr %.sroa.4282.0.copyload4092.i.i.i, ptr %.sroa.6.0..sroa_idx50.i.i.i, align 8, !noalias !5385
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !5412
   store i64 3, ptr %i.t, align 8, !noalias !5412
@@ -580,7 +580,7 @@ bb.do:                                            ; preds = %bb.dn, %bb.dn, %bb.
   br label %.loopexit749.i.i.i
 
 bb.dp:                                            ; preds = %bb.dn
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -588,7 +588,7 @@ bb.dp:                                            ; preds = %bb.dn
   store i64 %.pr7123888.i.i.i, ptr %i.al, align 8, !noalias !5385
   store ptr %i.ii, ptr %.sroa.6112.0..sroa_idx113.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5294.0.copyload3989.i.i.i, ptr %.sroa.7115.0..sroa_idx116.i.i.i, align 8, !noalias !5385
-  store i64 -9223372036854775808, ptr %i.an, align 8, !noalias !5385
+  store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
   store ptr %.sroa.4282.0.copyload4092.i.i.i, ptr %.sroa.6.0..sroa_idx50.i.i.i, align 8, !noalias !5385
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !noalias !5412
   store i64 6, ptr %i.u, align 8, !noalias !5412
@@ -606,12 +606,12 @@ bb.dq:                                            ; preds = %bb.dn
           to label %_ZN10serde_core2de9MapAccess10next_value17h34c1e59832a721f4E.exit.i.i.i unwind label %.loopexit.loopexit.i.i.i, !noalias !5402
 
 _ZN10serde_core2de9MapAccess10next_value17h34c1e59832a721f4E.exit.i.i.i: ; preds = %bb.dq
-  %.pr.i.i.i = load i64, ptr %i.aj, align 8, !noalias !5385 ; 2 uses
+  %.pr.i.i.i = load i64, ptr %i.aj, align 8, !noalias !5385 ; 3 uses
   %i.mc = icmp eq i64 %.pr.i.i.i, -9223372036854775808
   br i1 %i.mc, label %.loopexit749.loopexit.i.i.i, label %bb.dr
 
 .loopexit749.loopexit.i.i.i:                      ; preds = %_ZN10serde_core2de9MapAccess10next_value17h34c1e59832a721f4E.exit.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -619,7 +619,7 @@ _ZN10serde_core2de9MapAccess10next_value17h34c1e59832a721f4E.exit.i.i.i: ; preds
   store i64 %.pr7123888.i.i.i, ptr %i.al, align 8, !noalias !5385
   store ptr %i.ii, ptr %.sroa.6112.0..sroa_idx113.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5294.0.copyload3989.i.i.i, ptr %.sroa.7115.0..sroa_idx116.i.i.i, align 8, !noalias !5385
-  store i64 -9223372036854775808, ptr %i.an, align 8, !noalias !5385
+  store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
   store ptr %.sroa.4282.0.copyload4092.i.i.i, ptr %.sroa.6.0..sroa_idx50.i.i.i, align 8, !noalias !5385
   %.pre2547.i.i.i = load ptr, ptr %.sroa.4282.0..sroa_idx.i.i.i, align 8, !noalias !5385
   br label %.loopexit749.i.i.i
@@ -670,7 +670,7 @@ bb.du:                                            ; preds = %bb.dt, %bb.dt, %bb.
   br i1 %exitcond.not.i.i.i.i397.i.i.i, label %.loopexit.i.i.i394.i.i.i, label %bb.dt
 
 .loopexit.i.i.i394.i.i.i:                         ; preds = %bb.ds, %bb.du
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -690,7 +690,7 @@ bb.du:                                            ; preds = %bb.dt, %bb.dt, %bb.
   br label %.loopexit747.i.i.i
 
 bb.dv:                                            ; preds = %bb.dt
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -721,7 +721,7 @@ _ZN10serde_core2de9MapAccess10next_value17he50ac307d6b90329E.exit.i.i.i: ; preds
   br i1 %i.mp, label %.loopexit747.loopexit.i.i.i, label %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i"
 
 .loopexit747.loopexit.i.i.i:                      ; preds = %_ZN10serde_core2de9MapAccess10next_value17he50ac307d6b90329E.exit.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -780,7 +780,7 @@ bb.dz:                                            ; preds = %bb.dy, %bb.dy, %bb.
   br i1 %exitcond.not.i.i.i.i405.i.i.i, label %.loopexit.i.i.i402.i.i.i, label %bb.dy
 
 .loopexit.i.i.i402.i.i.i:                         ; preds = %bb.dx, %bb.dz
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -800,7 +800,7 @@ bb.dz:                                            ; preds = %bb.dy, %bb.dy, %bb.
   br label %.loopexit741.i.i.i
 
 bb.ea:                                            ; preds = %bb.dy
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -831,7 +831,7 @@ _ZN10serde_core2de9MapAccess10next_value17he50ac307d6b90329E.exit409.i.i.i: ; pr
   br i1 %i.nc, label %.loopexit741.loopexit.i.i.i, label %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i"
 
 .loopexit741.loopexit.i.i.i:                      ; preds = %_ZN10serde_core2de9MapAccess10next_value17he50ac307d6b90329E.exit409.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -856,7 +856,7 @@ _ZN10serde_core2de9MapAccess10next_value17he50ac307d6b90329E.exit409.i.i.i: ; pr
   br label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge"
 
 bb.ec:                                            ; preds = %bb.df
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -904,7 +904,7 @@ bb.ef:                                            ; preds = %bb.ee, %bb.ee, %bb.
   br i1 %exitcond.not.i.i.i.i415.i.i.i, label %.loopexit.i.i.i412.i.i.i, label %bb.ee
 
 .loopexit.i.i.i412.i.i.i:                         ; preds = %bb.ed, %bb.ef
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -924,7 +924,7 @@ bb.ef:                                            ; preds = %bb.ee, %bb.ee, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h818248c8e020a1c2E.exit.thread.i.i.i
 
 bb.eg:                                            ; preds = %bb.ee
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -955,7 +955,7 @@ _ZN10serde_core2de9MapAccess10next_value17h818248c8e020a1c2E.exit.i.i.i: ; preds
   br i1 %i.nq, label %.loopexit2603.i.i.i, label %bb.ei
 
 .loopexit2603.i.i.i:                              ; preds = %_ZN10serde_core2de9MapAccess10next_value17h818248c8e020a1c2E.exit.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1014,12 +1014,12 @@ bb.el:                                            ; preds = %bb.ek, %bb.ek, %bb.
   br i1 %exitcond.not.i.i.i.i424.i.i.i, label %.loopexit.i.i.i421.i.i.i, label %bb.ek
 
 .loopexit.i.i.i421.i.i.i:                         ; preds = %bb.ej, %bb.el
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
   store ptr %.sroa.0290.0.copyload3836.i.i.i, ptr %.sroa.690.0..sroa_idx91.i.i.i, align 8, !noalias !5385
-  store i64 -9223372036854775808, ptr %i.al, align 8, !noalias !5385
+  store i64 %.pr7123888.i.i.i, ptr %i.al, align 8, !noalias !5385
   store ptr %i.ii, ptr %.sroa.6112.0..sroa_idx113.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5294.0.copyload3989.i.i.i, ptr %.sroa.7115.0..sroa_idx116.i.i.i, align 8, !noalias !5385
   store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
@@ -1034,12 +1034,12 @@ bb.el:                                            ; preds = %bb.ek, %bb.ek, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.thread.i.i.i
 
 bb.em:                                            ; preds = %bb.ek
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
   store ptr %.sroa.0290.0.copyload3836.i.i.i, ptr %.sroa.690.0..sroa_idx91.i.i.i, align 8, !noalias !5385
-  store i64 -9223372036854775808, ptr %i.al, align 8, !noalias !5385
+  store i64 %.pr7123888.i.i.i, ptr %i.al, align 8, !noalias !5385
   store ptr %i.ii, ptr %.sroa.6112.0..sroa_idx113.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5294.0.copyload3989.i.i.i, ptr %.sroa.7115.0..sroa_idx116.i.i.i, align 8, !noalias !5385
   store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
@@ -1065,7 +1065,7 @@ bb.en:                                            ; preds = %bb.ek
           to label %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i unwind label %.loopexit.loopexit.i.i.i, !noalias !5402
 
 _ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i: ; preds = %bb.en
-  %.pr712.i.i.i = load i64, ptr %i.af, align 8, !noalias !5385 ; 2 uses
+  %.pr712.i.i.i = load i64, ptr %i.af, align 8, !noalias !5385 ; 3 uses
   %i.od = icmp eq i64 %.pr712.i.i.i, -9223372036854775808
   %i.oe = load ptr, ptr %i.ih, align 8, !noalias !5385 ; 2 uses
   %.sroa.5294.0.copyload.i.i.i = load i64, ptr %.sroa.5294.0..sroa_idx.i.i.i, align 8, !noalias !5385
@@ -1073,12 +1073,12 @@ _ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i: ; preds
   br i1 %i.od, label %.loopexit745.loopexit.i.i.i, label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge"
 
 .loopexit745.loopexit.i.i.i:                      ; preds = %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
   store ptr %.sroa.0290.0.copyload3836.i.i.i, ptr %.sroa.690.0..sroa_idx91.i.i.i, align 8, !noalias !5385
-  store i64 -9223372036854775808, ptr %i.al, align 8, !noalias !5385
+  store i64 %.pr7123888.i.i.i, ptr %i.al, align 8, !noalias !5385
   store ptr %i.ii, ptr %.sroa.6112.0..sroa_idx113.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5294.0.copyload3989.i.i.i, ptr %.sroa.7115.0..sroa_idx116.i.i.i, align 8, !noalias !5385
   store i64 %.pr4041.i.i.i, ptr %i.an, align 8, !noalias !5385
@@ -1120,7 +1120,7 @@ bb.eq:                                            ; preds = %bb.ep, %bb.ep, %bb.
   br i1 %exitcond.not.i.i.i.i433.i.i.i, label %.loopexit.i.i.i430.i.i.i, label %bb.ep
 
 .loopexit.i.i.i430.i.i.i:                         ; preds = %bb.eo, %bb.eq
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1140,7 +1140,7 @@ bb.eq:                                            ; preds = %bb.ep, %bb.ep, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.thread.i.i.i
 
 bb.er:                                            ; preds = %bb.ep
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1179,7 +1179,7 @@ _ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i: ; preds
   br i1 %i.oq, label %.loopexit739.loopexit.i.i.i, label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge"
 
 .loopexit739.loopexit.i.i.i:                      ; preds = %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1226,7 +1226,7 @@ bb.ev:                                            ; preds = %bb.eu, %bb.eu, %bb.
   br i1 %exitcond.not.i.i.i.i441.i.i.i, label %.loopexit.i.i.i438.i.i.i, label %bb.eu
 
 .loopexit.i.i.i438.i.i.i:                         ; preds = %bb.et, %bb.ev
-  store i64 -9223372036854775808, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1246,7 +1246,7 @@ bb.ev:                                            ; preds = %bb.eu, %bb.eu, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.thread.i.i.i
 
 bb.ew:                                            ; preds = %bb.eu
-  store i64 -9223372036854775808, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1277,7 +1277,7 @@ bb.ex:                                            ; preds = %bb.eu
           to label %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i unwind label %.loopexit.loopexit.i.i.i, !noalias !5402
 
 _ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i: ; preds = %bb.ex
-  %.pr720.i.i.i = load i64, ptr %i.ad, align 8, !noalias !5385 ; 2 uses
+  %.pr720.i.i.i = load i64, ptr %i.ad, align 8, !noalias !5385 ; 3 uses
   %i.pd = icmp eq i64 %.pr720.i.i.i, -9223372036854775808
   %i.pe = load ptr, ptr %i.id, align 8, !noalias !5385 ; 2 uses
   %.sroa.5300.0.copyload.i.i.i = load i64, ptr %.sroa.5300.0..sroa_idx.i.i.i, align 8, !noalias !5385
@@ -1285,7 +1285,7 @@ _ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i: ; pr
   br i1 %i.pd, label %.loopexit737.loopexit.i.i.i, label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge"
 
 .loopexit737.loopexit.i.i.i:                      ; preds = %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i
-  store i64 -9223372036854775808, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1332,7 +1332,7 @@ bb.fa:                                            ; preds = %bb.ez, %bb.ez, %bb.
   br i1 %exitcond.not.i.i.i.i459.i.i.i, label %.loopexit.i.i.i456.i.i.i, label %bb.ez
 
 .loopexit.i.i.i456.i.i.i:                         ; preds = %bb.ey, %bb.fa
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1352,7 +1352,7 @@ bb.fa:                                            ; preds = %bb.ez, %bb.ez, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.thread.i.i.i
 
 bb.fb:                                            ; preds = %bb.ez
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1391,7 +1391,7 @@ _ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i: ; pr
   br i1 %i.pq, label %.thread.loopexit.i.i.i, label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge"
 
 .thread.loopexit.i.i.i:                           ; preds = %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1405,7 +1405,7 @@ _ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i: ; pr
 
 .invoke:                                          ; preds = %bb.dk, %bb.dj, %bb.di, %bb.dh, %bb.dg, %bb.de, %bb.dd, %bb.dc
   %i.ps = phi ptr [ @823, %bb.dj ], [ @822, %bb.di ], [ @821, %bb.dh ], [ @820, %bb.dg ], [ @819, %bb.de ], [ @53, %bb.dd ], [ @731, %bb.dc ], [ @824, %bb.dk ]
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1453,7 +1453,7 @@ bb.ff:                                            ; preds = %bb.fe, %bb.fe, %bb.
   br i1 %exitcond.not.i.i.i.i470.i.i.i, label %.loopexit.i.i.i467.i.i.i, label %bb.fe
 
 .loopexit.i.i.i467.i.i.i:                         ; preds = %bb.fd, %bb.ff
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1473,7 +1473,7 @@ bb.ff:                                            ; preds = %bb.fe, %bb.fe, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.thread.i.i.i
 
 bb.fg:                                            ; preds = %bb.fe
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1512,7 +1512,7 @@ _ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i: ; preds
   br i1 %i.qf, label %.loopexit2599.i.i.i, label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i.backedge"
 
 .loopexit2599.i.i.i:                              ; preds = %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1538,7 +1538,10 @@ bb.fi:                                            ; preds = %bb.dl
   %.be6229 = phi i64 [ %i.ij, %bb.dr ], [ %i.ij, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %i.ij, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ 1, %bb.ei ], [ %i.ij, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %i.ij, %bb.fi ], [ %i.ij, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %i.ij, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %i.ij, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %i.ij, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
   %.sroa.5300.0.copyload3734.i.i.i.be = phi i64 [ %.sroa.5300.0.copyload3734.i.i.i, %bb.dr ], [ %.sroa.5300.0.copyload3734.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %.sroa.5300.0.copyload3734.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %.sroa.5300.0.copyload3734.i.i.i, %bb.ei ], [ %.sroa.5300.0.copyload3734.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %.sroa.5300.0.copyload3734.i.i.i, %bb.fi ], [ %.sroa.5300.0.copyload3734.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %.sroa.5300.0.copyload3734.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %.sroa.5300.0.copyload3734.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.sroa.5300.0.copyload.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
   %.be6230 = phi ptr [ %i.ik, %bb.dr ], [ %i.ik, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %i.ik, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %i.ik, %bb.ei ], [ %i.ik, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %i.ik, %bb.fi ], [ %i.ik, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %i.ik, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %i.ik, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %i.pe, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
-  %.pr7203633.i.i.i.be = phi i64 [ %.pr7203633.i.i.i, %bb.dr ], [ %.pr7203633.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %.pr7203633.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %.pr7203633.i.i.i, %bb.ei ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %.pr7203633.i.i.i, %bb.fi ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.pr720.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
+  %.pr7203783.i.i.i.be = phi i64 [ %.pr7203783.i.i.i, %bb.dr ], [ %.pr7203783.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %.pr7203783.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %.pr7203783.i.i.i, %bb.ei ], [ %.pr7203783.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %.pr7203783.i.i.i, %bb.fi ], [ %.pr7203783.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %.pr7203783.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %.pr7203783.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.pr720.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
+  %.be6843 = phi i64 [ %2, %bb.dr ], [ %2, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %2, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %2, %bb.ei ], [ %2, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %2, %bb.fi ], [ %2, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %2, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %2, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.pr720.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
+  %.be6844 = phi i64 [ %3, %bb.dr ], [ %3, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %3, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %3, %bb.ei ], [ %3, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %3, %bb.fi ], [ %.pr712.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %3, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %3, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %3, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
+  %.pr7203633.i.i.i.be = phi i64 [ %.pr.i.i.i, %bb.dr ], [ %.pr7203633.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %.pr7203633.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %.pr7203633.i.i.i, %bb.ei ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %.pr7203633.i.i.i, %bb.fi ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.pr7203633.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
   %.sroa.19584.0.i.i.i.be = phi i64 [ %.sroa.19584.0.i.i.i, %bb.dr ], [ %.sroa.19584.0.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %.sroa.19584.0.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %.sroa.19584.0.i.i.i, %bb.ei ], [ %.sroa.5303.0.copyload.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %.sroa.19584.0.i.i.i, %bb.fi ], [ %.sroa.19584.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %.sroa.19584.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %.sroa.19584.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.sroa.19584.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
   %.sroa.14583.0.i.i.i.be = phi ptr [ %.sroa.14583.0.i.i.i, %bb.dr ], [ %.sroa.14583.0.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %.sroa.14583.0.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %.sroa.14583.0.i.i.i, %bb.ei ], [ %i.pr, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %.sroa.14583.0.i.i.i, %bb.fi ], [ %.sroa.14583.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %.sroa.14583.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %.sroa.14583.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.sroa.14583.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
   %.sroa.0578.0.i.i.i.be = phi i64 [ %.sroa.0578.0.i.i.i, %bb.dr ], [ %.sroa.0578.0.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit.i.i.i" ], [ %.sroa.0578.0.i.i.i, %"_ZN4core3ptr85drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..SemVer$GT$$GT$17h289565f7e1afc7f8E.exit410.i.i.i" ], [ %.sroa.0578.0.i.i.i, %bb.ei ], [ %.pr724.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit463.i.i.i ], [ %.sroa.0578.0.i.i.i, %bb.fi ], [ %.sroa.0578.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit.i.i.i ], [ %.sroa.0578.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hb3c8e699a601c467E.exit.i.i.i ], [ %.sroa.0578.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17hc3c9502012b16e10E.exit.i.i.i ], [ %.sroa.0578.0.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h372ec9ab4ccb18c7E.exit445.i.i.i ]
@@ -1555,7 +1558,7 @@ bb.fi:                                            ; preds = %bb.dl
   br label %"_ZN4core3ptr93drop_in_place$LT$core..option..Option$LT$alloc..vec..Vec$LT$alloc..string..String$GT$$GT$$GT$17hbfad9cf2caf98affE.exit.i.i.i"
 
 bb.fj:                                            ; preds = %bb.fi
-  store i64 %.pr7203633.i.i.i, ptr %i.ak, align 8, !noalias !5385
+  store i64 %.pr7203783.i.i.i, ptr %i.ak, align 8, !noalias !5385
   store ptr %i.ik, ptr %.sroa.6150.0..sroa_idx151.i.i.i, align 8, !noalias !5385
   store i64 %.sroa.5300.0.copyload3734.i.i.i, ptr %.sroa.7153.0..sroa_idx154.i.i.i, align 8, !noalias !5385
   store i64 %i.ij, ptr %i.am, align 8, !noalias !5385
@@ -1751,7 +1754,7 @@ bb.ga:                                            ; preds = %"_ZN117_$LT$serde..
 bb.gb:                                            ; preds = %bb.fv
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.z, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.690.0..sroa_idx91.i.i.i, i64 24, i1 false), !noalias !5385
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y), !noalias !5385
-  %.not331.i.i.i = icmp eq i64 %.pr7123888.i.i.i, -9223372036854775808
+  %.not331.i.i.i = icmp eq i64 %3, -9223372036854775808
   br i1 %.not331.i.i.i, label %bb.ge, label %bb.gh
 
 bb.gc:                                            ; preds = %"_ZN117_$LT$serde..private..de..missing_field..MissingFieldDeserializer$LT$E$GT$$u20$as$u20$serde_core..de..Deserializer$GT$15deserialize_any17h461f52107237efe0E.exit.i.i.i", %bb.fx
@@ -1822,7 +1825,7 @@ bb.gj:                                            ; preds = %bb.gi
 
 bb.gk:                                            ; preds = %bb.gh
   call void @llvm.lifetime.start.p0(ptr nonnull %i.x), !noalias !5385
-  %.not333.i.i.i = icmp eq i64 %.pr7203633.i.i.i, -9223372036854775808
+  %.not333.i.i.i = icmp eq i64 %2, -9223372036854775808
   br i1 %.not333.i.i.i, label %bb.gl, label %bb.gp
 
 "_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit503.i.i.i": ; preds = %bb.gq, %"_ZN117_$LT$serde..private..de..missing_field..MissingFieldDeserializer$LT$E$GT$$u20$as$u20$serde_core..de..Deserializer$GT$15deserialize_any17h461f52107237efe0E.exit498.i.i.i", %bb.gi
@@ -2225,7 +2228,8 @@ bb.jh:                                            ; preds = %"_ZN3std6thread5loc
   %.sroa.14.0274.i.i333.i.i.i.i.i.i = phi ptr [ %.sroa.14.1.i.i.i.i.i.i.i.i62, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 15 uses
   %.sroa.0119.0275.i.i332.i.i.i.i.i.i = phi i64 [ %.sroa.0119.1.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ -9223372036854775807, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 16 uses
   %i.yw = phi ptr [ %i.abp, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ %i.yi, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 2 uses
-  %.pr395.i.i331.i.i.i.i.i.i = phi i64 [ %.pr394.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 25 uses
+  %2 = phi i64 [ %5, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 16 uses
+  %.pr395.i.i331.i.i.i.i.i.i = phi i64 [ %.pr394.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 29 uses
   %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i = phi i64 [ %.sroa.6.i.sroa.0.0.copyload150.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ %.sroa.624.0..sroa_idx25.i.promoted.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 16 uses
   %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i = phi ptr [ %.sroa.6.i.sroa.7.0.copyload166.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 16 uses
   %.val.i.i5.i112.i338.i328.i.i.i.i.i.i = phi i64 [ %.val.i.i5.i112.i341.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ], [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ] ; 7 uses
@@ -2307,7 +2311,8 @@ bb.jl:                                            ; preds = %bb.jk
   br i1 %i.zw, label %bb.jn, label %bb.jo
 
 .body.i.i.i.i.i.i.i.i53:                          ; preds = %bb.kh, %.body.i.i.i.i.i.i.i.i.i.i.i.i81, %bb.kc, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i.i.i.i.i.i.i.i.i75", %bb.ju, %.loopexit.split-lp.i.i.i.i.i.i.i.i70, %.loopexit.i.i.i.i.i.i.i.i57, %bb.jj
-  %i.zx = phi i64 [ %.pr395.i.i331.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i57 ], [ %i.zy, %.loopexit.split-lp.i.i.i.i.i.i.i.i70 ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.jj ], [ -9223372036854775808, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i.i.i.i.i.i.i.i.i75" ], [ -9223372036854775808, %bb.kc ], [ -9223372036854775808, %.body.i.i.i.i.i.i.i.i.i.i.i.i81 ], [ -9223372036854775808, %bb.kh ], [ -9223372036854775808, %bb.ju ] ; 4 uses
+  %3 = phi i64 [ %.pr395.i.i331.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i57 ], [ %4, %.loopexit.split-lp.i.i.i.i.i.i.i.i70 ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.jj ], [ %.pr395.i.i331.i.i.i.i.i.i, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i.i.i.i.i.i.i.i.i75" ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.kc ], [ %.pr395.i.i331.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i.i.i.i.i81 ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.kh ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.ju ]
+  %i.zx = phi i64 [ %2, %.loopexit.i.i.i.i.i.i.i.i57 ], [ %i.zy, %.loopexit.split-lp.i.i.i.i.i.i.i.i70 ], [ %2, %bb.jj ], [ -9223372036854775808, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i.i.i.i.i.i.i.i.i75" ], [ -9223372036854775808, %bb.kc ], [ -9223372036854775808, %.body.i.i.i.i.i.i.i.i.i.i.i.i81 ], [ -9223372036854775808, %bb.kh ], [ -9223372036854775808, %bb.ju ] ; 3 uses
   %.sroa.14.0256.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i57 ], [ %.sroa.14.0258.i.i.i.i.i.i.i.i, %.loopexit.split-lp.i.i.i.i.i.i.i.i70 ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.jj ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i.i.i.i.i.i.i.i.i75" ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.kc ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i.i.i.i.i81 ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.kh ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.ju ] ; 2 uses
   %.sroa.0119.0237.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i57 ], [ %.sroa.0119.0239.i.i.i.i.i.i.i.i, %.loopexit.split-lp.i.i.i.i.i.i.i.i70 ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.jj ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i.i.i.i.i.i.i.i.i75" ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.kc ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i.i.i.i.i81 ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.kh ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.ju ] ; 2 uses
   %.pn.i.i.i.i.i.i.i.i54 = phi { ptr, i32 } [ %lpad.loopexit.i.i.i.i.i.i.i.i58, %.loopexit.i.i.i.i.i.i.i.i57 ], [ %lpad.loopexit.split-lp.i.i.i.i.i.i.i.i71, %.loopexit.split-lp.i.i.i.i.i.i.i.i70 ], [ %i.zb, %bb.jj ], [ %i.aai, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i.i.i.i.i.i.i.i.i75" ], [ %i.aav, %bb.kc ], [ %i.abc, %.body.i.i.i.i.i.i.i.i.i.i.i.i81 ], [ %i.abc, %bb.kh ], [ %i.aai, %bb.ju ] ; 4 uses
@@ -2330,7 +2335,8 @@ bb.jl:                                            ; preds = %bb.jk
   br label %.body.i.i.i.i.i.i.i.i53
 
 .loopexit.split-lp.i.i.i.i.i.i.i.i70:             ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.thread.i.i.i.i.i.i.i.i69", %bb.kn, %bb.jp
-  %i.zy = phi i64 [ %.pr395.i.i331.i.i.i.i.i.i, %bb.jp ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.kn ], [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.thread.i.i.i.i.i.i.i.i69" ]
+  %4 = phi i64 [ %.pr395.i.i331.i.i.i.i.i.i, %bb.jp ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.kn ], [ %6, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.thread.i.i.i.i.i.i.i.i69" ]
+  %i.zy = phi i64 [ %2, %bb.jp ], [ %2, %bb.kn ], [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.thread.i.i.i.i.i.i.i.i69" ]
   %.sroa.14.0258.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.jp ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.kn ], [ %.sroa.14.0.lcssa340.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.thread.i.i.i.i.i.i.i.i69" ]
   %.sroa.0119.0239.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.jp ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.kn ], [ %.sroa.0119.0.lcssa342.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.thread.i.i.i.i.i.i.i.i69" ]
   %lpad.loopexit.split-lp.i.i.i.i.i.i.i.i71 = landingpad { ptr, i32 }
@@ -2358,8 +2364,9 @@ bb.jl:                                            ; preds = %bb.jk
   %.val1.i.i6.i113.i344.i.lcssa.i.i.i.i.i.i = phi ptr [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.val1.i.i6.i113.i347.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
   %.val.i.i5.i112.i338.i.lcssa.i.i.i.i.i.i = phi i64 [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.val.i.i5.i112.i341.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
   %.sroa.6.i.sroa.7.0.copyload168.i.lcssa.i.i.i.i.i.i = phi ptr [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.sroa.6.i.sroa.7.0.copyload166.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
-  %.sroa.6.i.sroa.0.0.copyload152.i.lcssa.i.i.i.i.i.i = phi i64 [ %.sroa.624.0..sroa_idx25.i.promoted.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.sroa.6.i.sroa.0.0.copyload150.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
-  %.pr395.i.i.lcssa.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.pr394.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
+  %.sroa.6.i.sroa.0.0.copyload165.i.lcssa.i.i.i.i.i.i = phi i64 [ %.sroa.624.0..sroa_idx25.i.promoted.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.sroa.6.i.sroa.0.0.copyload150.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
+  %.sroa.6.i.sroa.0.0.copyload152.i.lcssa.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.pr394.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
+  %.pr395.i.i.lcssa.i.i.i.i.i.i = phi i64 [ -9223372036854775808, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %5, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
   %.sroa.0119.0275.i.i.lcssa.i.i.i.i.i.i = phi i64 [ -9223372036854775807, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.sroa.0119.1.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
   %.sroa.14.0274.i.i.lcssa.i.i.i.i.i.i = phi ptr [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %.sroa.14.1.i.i.i.i.i.i.i.i62, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
   %i.zz = phi <2 x i64> [ undef, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.lr.ph.i.i.i.i.i.i.i.i50" ], [ %i.abn, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i.i.i.i.i.i.i.i.i63" ]
@@ -2375,26 +2382,27 @@ bb.jl:                                            ; preds = %bb.jk
   %.val17.i.i.i.i.i.i.i66 = phi i1 [ true, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %i.aab, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ]
   %.sroa.17.i.sroa.0.1.i.i.i.i.i.i.i = phi i64 [ %.sroa.17.i.sroa.0.2.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.17.i.sroa.0.0.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ]
   %.sroa.17.i.sroa.6.1.i.i.i.i.i.i.i = phi ptr [ %.sroa.17.i.sroa.6.2.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.17.i.sroa.6.0.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ]
-  %.val.i.i11.i115.i355.i.i.i.i.i.i.i = phi i64 [ %.val.i.i11.i115.i356.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.val.i.i11.i115.i353.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 6 uses
-  %.sroa.23.sroa.14.0.copyload349.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.14.0.copyload348.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.14.0.copyload350.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ]
-  %.val1.i.i6.i113.i346.i.i.i.i.i.i.i = phi ptr [ %.val1.i.i6.i113.i347.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.val1.i.i6.i113.i344.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 6 uses
-  %.val.i.i5.i112.i340.i.i.i.i.i.i.i = phi i64 [ %.val.i.i5.i112.i341.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.val.i.i5.i112.i338.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 6 uses
-  %.sroa.6.i.sroa.7.0.copyload167.i.i.i.i.i.i.i = phi ptr [ %.sroa.6.i.sroa.7.0.copyload166.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.7.0.copyload168.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 2 uses
-  %.sroa.12.0.copyload.i.i.i.i.i.i.i.a = phi i64 [ %.sroa.6.i.sroa.0.0.copyload150.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.0.0.copyload152.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 3 uses
-  %.pr396.i.i.i.i.i.i.i.i = phi i64 [ %.pr394.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.pr395.i.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 7 uses
+  %.val.i.i11.i115.i355.i.i.i.i.i.i.i = phi i64 [ %.val.i.i11.i115.i356.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.val.i.i11.i115.i353.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 7 uses
+  %.sroa.23.sroa.14.0.copyload349.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.14.0.copyload348.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.14.0.copyload350.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 2 uses
+  %.val1.i.i6.i113.i346.i.i.i.i.i.i.i = phi ptr [ %.val1.i.i6.i113.i347.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.val1.i.i6.i113.i344.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 7 uses
+  %.val.i.i5.i112.i340.i.i.i.i.i.i.i = phi i64 [ %.val.i.i5.i112.i341.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.val.i.i5.i112.i338.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 7 uses
+  %.sroa.6.i.sroa.7.0.copyload167.i.i.i.i.i.i.i = phi ptr [ %.sroa.6.i.sroa.7.0.copyload166.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.7.0.copyload168.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 3 uses
+  %.sroa.12.0.copyload.i.i.i.i.i.i.i = phi i64 [ %.sroa.6.i.sroa.0.0.copyload150.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.0.0.copyload165.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 4 uses
+  %.sroa.12.0.copyload.i.i.i.i.i.i.i.a = phi i64 [ %.pr394.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.0.0.copyload152.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 8 uses
+  %.pr396.i.i.i.i.i.i.i.i = phi i64 [ %5, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.pr395.i.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ]
   %.sroa.14.0.lcssa.ph.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.14.1.i.i.i.i.i.i.i.i62, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.14.0274.i.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 4 uses
   %.sroa.0119.0.lcssa.ph.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0119.1.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %.sroa.0119.0275.i.i.lcssa.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ] ; 6 uses
   %i.aac = phi <2 x i64> [ %i.abn, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit.i.i.i.i.i.i.i" ], [ %i.zz, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.split.loop.exit516.i.i.i.i.i.i.i" ]
   store ptr %.sroa.6.i.sroa.7.0.copyload167.i.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.7.0..sroa.624.0..sroa_idx25.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
-  store i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, ptr %.sroa.624.0..sroa_idx25.i.i.i.i.i.i.i.i, align 8, !noalias !41842
-  store i64 %.pr396.i.i.i.i.i.i.i.i, ptr %i.p, align 8, !noalias !41845
+  store i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i, ptr %.sroa.624.0..sroa_idx25.i.i.i.i.i.i.i.i, align 8, !noalias !41842
+  store i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, ptr %i.p, align 8, !noalias !41845
   %i.aad = icmp eq i64 %.pr396.i.i.i.i.i.i.i.i, -9223372036854775808
-  %i.aae = inttoptr i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i.a to ptr ; 3 uses
+  %i.aae = inttoptr i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i to ptr ; 3 uses
   br i1 %i.aad, label %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.thread.i.i.i.i.i.i.i.i69", label %bb.ln
 
 bb.jm:                                            ; preds = %bb.jk
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !41861
-  %.not64.i.i.i.i.i.i.i.i = icmp eq i64 %.pr395.i.i331.i.i.i.i.i.i, -9223372036854775808
+  %.not64.i.i.i.i.i.i.i.i = icmp eq i64 %2, -9223372036854775808
   br i1 %.not64.i.i.i.i.i.i.i.i, label %bb.jq, label %bb.jp, !prof !54
 
 bb.jn:                                            ; preds = %bb.jl
@@ -2446,7 +2454,7 @@ bb.jr:                                            ; preds = %bb.jq
   store i64 %.sroa.6.i.sroa.8.sroa.9.0.copyload582.i317.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.8.sroa.9.0..sroa.6.i.sroa.8.0..sroa.624.0..sroa_idx25.i.sroa_idx.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store ptr %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.7.0..sroa.624.0..sroa_idx25.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store i64 %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i, ptr %.sroa.624.0..sroa_idx25.i.i.i.i.i.i.i.i, align 8, !noalias !41842
-  store i64 -9223372036854775808, ptr %i.p, align 8, !noalias !41845
+  store i64 %.pr395.i.i331.i.i.i.i.i.i, ptr %i.p, align 8, !noalias !41845
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !41871
   br label %.loopexit221.i.i.i.i.i.i.i.i
 
@@ -2473,7 +2481,7 @@ bb.ju:                                            ; preds = %bb.js
   store i64 %.sroa.6.i.sroa.8.sroa.9.0.copyload582.i317.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.8.sroa.9.0..sroa.6.i.sroa.8.0..sroa.624.0..sroa_idx25.i.sroa_idx.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store ptr %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.7.0..sroa.624.0..sroa_idx25.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store i64 %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i, ptr %.sroa.624.0..sroa_idx25.i.i.i.i.i.i.i.i, align 8, !noalias !41842
-  store i64 -9223372036854775808, ptr %i.p, align 8, !noalias !41845
+  store i64 %.pr395.i.i331.i.i.i.i.i.i, ptr %i.p, align 8, !noalias !41845
   %i.aaj = load i64, ptr %i.g, align 8, !range !70, !noalias !41871, !noundef !47
   %.not8.i.i.i.i.i.i.i.i.i.i.i74 = icmp eq i64 %i.aaj, -9223372036854775808
   br i1 %.not8.i.i.i.i.i.i.i.i.i.i.i74, label %.body.i.i.i.i.i.i.i.i53, label %bb.jv
@@ -2533,7 +2541,7 @@ bb.kc:                                            ; preds = %bb.kb
   store i64 %.sroa.6.i.sroa.8.sroa.9.0.copyload582.i317.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.8.sroa.9.0..sroa.6.i.sroa.8.0..sroa.624.0..sroa_idx25.i.sroa_idx.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store ptr %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.7.0..sroa.624.0..sroa_idx25.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store i64 %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i, ptr %.sroa.624.0..sroa_idx25.i.i.i.i.i.i.i.i, align 8, !noalias !41842
-  store i64 -9223372036854775808, ptr %i.p, align 8, !noalias !41845
+  store i64 %.pr395.i.i331.i.i.i.i.i.i, ptr %i.p, align 8, !noalias !41845
   invoke fastcc void @"_ZN4core3ptr83drop_in_place$LT$alloc..vec..Vec$LT$nickel_lang_core..term..RuntimeContract$GT$$GT$17h8dec2839075e3995E"(ptr noalias noundef align 8 dereferenceable(24) %i.g) #75
           to label %.body.i.i.i.i.i.i.i.i53 unwind label %bb.jy, !noalias !41881
 
@@ -2569,7 +2577,7 @@ bb.kf:                                            ; preds = %.lr.ph2137
   store i64 %.sroa.6.i.sroa.8.sroa.9.0.copyload582.i317.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.8.sroa.9.0..sroa.6.i.sroa.8.0..sroa.624.0..sroa_idx25.i.sroa_idx.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store ptr %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.7.0..sroa.624.0..sroa_idx25.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store i64 %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i, ptr %.sroa.624.0..sroa_idx25.i.i.i.i.i.i.i.i, align 8, !noalias !41842
-  store i64 -9223372036854775808, ptr %i.p, align 8, !noalias !41845
+  store i64 %.pr395.i.i331.i.i.i.i.i.i, ptr %i.p, align 8, !noalias !41845
   %i.abd = icmp eq i64 %i.aaz, %.val1.i.i.i.i.i.i.i.i.i.i.i.i78
   br i1 %i.abd, label %.body.i.i.i.i.i.i.i.i.i.i.i.i81, label %.lr.ph2141
 
@@ -2619,7 +2627,7 @@ bb.kj:                                            ; preds = %bb.jp
   br label %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i"
 
 bb.kk:                                            ; preds = %bb.ki, %"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hddd6d73583698395E.exit.i.i.i.i.i.i.i.i.i.i.i.i83", %bb.jt
-  %.pr.i.i.i.i.i.i.i.i85 = load i64, ptr %i.n, align 8, !noalias !41845 ; 2 uses
+  %.pr.i.i.i.i.i.i.i.i85 = load i64, ptr %i.n, align 8, !noalias !41845 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !41871
   %i.abl = icmp eq i64 %.pr.i.i.i.i.i.i.i.i85, -9223372036854775808
   br i1 %i.abl, label %.loopexit221.loopexit.i.i.i.i.i.i.i.i, label %bb.kl
@@ -2631,7 +2639,7 @@ bb.kk:                                            ; preds = %bb.ki, %"_ZN70_$LT$
   store i64 %.sroa.6.i.sroa.8.sroa.9.0.copyload582.i317.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.8.sroa.9.0..sroa.6.i.sroa.8.0..sroa.624.0..sroa_idx25.i.sroa_idx.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store ptr %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i, ptr %.sroa.6.i.sroa.7.0..sroa.624.0..sroa_idx25.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41842
   store i64 %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i, ptr %.sroa.624.0..sroa_idx25.i.i.i.i.i.i.i.i, align 8, !noalias !41842
-  store i64 -9223372036854775808, ptr %i.p, align 8, !noalias !41845
+  store i64 %.pr395.i.i331.i.i.i.i.i.i, ptr %i.p, align 8, !noalias !41845
   %.sroa.6.i.sroa.0.0.copyload64.pre.i.i.i.i.i.i.i = load i64, ptr %i.yq, align 8, !noalias !41845
   br label %.loopexit221.i.i.i.i.i.i.i.i
 
@@ -2669,6 +2677,7 @@ bb.km:                                            ; preds = %bb.ll, %"_ZN4core3p
   %.sroa.6.i.sroa.7.0.copyload166.i.i.i.i.i.i.i = phi ptr [ %.sroa.6.i.sroa.7.0.copyload.i.i.i.i.i.i.i, %bb.kl ], [ %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i, %"_ZN4core3ptr89drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..VersionReq$GT$$GT$17hbf357f81aa63eb3aE.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.7.0.copyload168.i329.i.i.i.i.i.i, %bb.ll ] ; 3 uses
   %.sroa.6.i.sroa.0.0.copyload150.i.i.i.i.i.i.i = phi i64 [ %.sroa.6.i.sroa.0.0.copyload.i.i.i.i.i.i.i, %bb.kl ], [ %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i, %"_ZN4core3ptr89drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..VersionReq$GT$$GT$17hbf357f81aa63eb3aE.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.0.0.copyload152.i330.i.i.i.i.i.i, %bb.ll ] ; 3 uses
   %.pr394.i.i.i.i.i.i.i.i = phi i64 [ %.pr.i.i.i.i.i.i.i.i85, %bb.kl ], [ %.pr395.i.i331.i.i.i.i.i.i, %"_ZN4core3ptr89drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..VersionReq$GT$$GT$17hbf357f81aa63eb3aE.exit.i.i.i.i.i.i.i.i" ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.ll ] ; 3 uses
+  %5 = phi i64 [ %.pr.i.i.i.i.i.i.i.i85, %bb.kl ], [ %2, %"_ZN4core3ptr89drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..VersionReq$GT$$GT$17hbf357f81aa63eb3aE.exit.i.i.i.i.i.i.i.i" ], [ %2, %bb.ll ] ; 3 uses
   %.sroa.14.1.i.i.i.i.i.i.i.i62 = phi ptr [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.kl ], [ %.sroa.5180.0.copyload.i.i.i.i.i.i.i.i, %"_ZN4core3ptr89drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..VersionReq$GT$$GT$17hbf357f81aa63eb3aE.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.ll ] ; 3 uses
   %.sroa.0119.1.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.kl ], [ %.sroa.0179.0.copyload.i.i.i.i.i.i.i.i, %"_ZN4core3ptr89drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..VersionReq$GT$$GT$17hbf357f81aa63eb3aE.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.ll ] ; 3 uses
   %i.abn = phi <2 x i64> [ %i.yx, %bb.kl ], [ %i.acz, %"_ZN4core3ptr89drop_in_place$LT$core..option..Option$LT$nickel_lang_package..version..VersionReq$GT$$GT$17hbf357f81aa63eb3aE.exit.i.i.i.i.i.i.i.i" ], [ %i.yx, %bb.ll ] ; 3 uses
@@ -2945,6 +2954,7 @@ bb.ll:                                            ; preds = %bb.lj
   %.val.i.i11.i115.i354.i.i.i.i.i.i.i = phi i64 [ %.val.i.i11.i115.i355.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.i.i.i.i.i.i.i65" ], [ undef, %.noexc.i29.i.i.i.i.i49 ]
   %.val1.i.i6.i113.i345.i.i.i.i.i.i.i = phi ptr [ %.val1.i.i6.i113.i346.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.i.i.i.i.i.i.i65" ], [ undef, %.noexc.i29.i.i.i.i.i49 ]
   %.val.i.i5.i112.i339.i.i.i.i.i.i.i = phi i64 [ %.val.i.i5.i112.i340.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.i.i.i.i.i.i.i65" ], [ undef, %.noexc.i29.i.i.i.i.i49 ]
+  %6 = phi i64 [ %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.i.i.i.i.i.i.i65" ], [ -9223372036854775808, %.noexc.i29.i.i.i.i.i49 ] ; 2 uses
   %.sroa.0119.0.lcssa342.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0119.0.lcssa.ph.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.i.i.i.i.i.i.i65" ], [ -9223372036854775807, %.noexc.i29.i.i.i.i.i49 ] ; 2 uses
   %.sroa.14.0.lcssa340.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.14.0.lcssa.ph.i.i.i.i.i.i.i.i, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.i.i.i.i.i.i.i65" ], [ undef, %.noexc.i29.i.i.i.i.i49 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !41845
@@ -2968,7 +2978,7 @@ bb.lm:                                            ; preds = %"_ZN103_$LT$alloc..
 bb.ln:                                            ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h484d3e3701f68078E.exit.i.i.i._crit_edge.i.i.i.i.i.i.i.i65"
   %.sroa.10.0.copyload.i.i.i.i.i.i.i = load ptr, ptr %.sroa.726.0..sroa_idx27.i.i.i.i.i.i.i.i, align 8, !noalias !41845 ; 5 uses
   %.not61.i.i.i.i.i.i.i.i = icmp eq i64 %.sroa.0119.0.lcssa.ph.i.i.i.i.i.i.i.i, -9223372036854775807
-  br i1 %.not61.i.i.i.i.i.i.i.i, label %bb.lo, label %bb.me
+  br i1 %.not61.i.i.i.i.i.i.i.i, label %bb.lo, label %8
 
 bb.lo:                                            ; preds = %bb.ln
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !41845
@@ -2994,12 +3004,12 @@ bb.lq:                                            ; preds = %bb.lo
   %.sroa.23.sroa.15.0..sroa.6199.0..sroa_idx.i.sroa_idx.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.i, i64 48
   %.sroa.23.sroa.15.0.copyload324.i.i.i.i.i.i.i = load i64, ptr %.sroa.23.sroa.15.0..sroa.6199.0..sroa_idx.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41888 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !41845
-  %i.adg = icmp eq i64 %.pr396.i.i.i.i.i.i.i.i, 0
+  %i.adg = icmp eq i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, 0
   br i1 %i.adg, label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i.i.i.i39.i.i.i.i.i", label %bb.lr
 
 bb.lr:                                            ; preds = %bb.lq
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.aae) ]
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aae, i64 noundef %.pr396.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !41912
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aae, i64 noundef %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !41912
   br label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i.i.i.i39.i.i.i.i.i"
 
 "_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i.i.i.i39.i.i.i.i.i": ; preds = %bb.lr, %bb.lq
@@ -3028,7 +3038,8 @@ bb.lt:                                            ; preds = %"_ZN4core3ptr42drop
   %.val.i.i5.i112.i337.i.i.i.i.i.i.i = phi i64 [ %.val.i.i5.i112.i339.i.i.i.i.i.i.i, %bb.lm ], [ %.val.i.i5.i112.i338.i328.i.i.i.i.i.i, %.loopexit221.i.i.i.i.i.i.i.i ], [ %.val.i.i5.i112.i338.i328.i.i.i.i.i.i, %bb.kj ], [ %.val.i.i5.i112.i338.i328.i.i.i.i.i.i, %bb.lh ], [ %.val.i.i5.i112.i338.i328.i.i.i.i.i.i, %bb.lk ] ; 4 uses
   %.sroa.21.0.i.i.i.i.i.i.i = phi ptr [ %.sroa.21.8.copyload39.i.i.i.i.i.i.i, %bb.lm ], [ %.sroa.6.i.sroa.7.0.copyload67.i.i.i.i.i.i.i, %.loopexit221.i.i.i.i.i.i.i.i ], [ %.sroa.21.8.copyload43.i.i.i.i.i.i.i, %bb.kj ], [ %.sroa.21.8.copyload41.i.i.i.i.i.i.i, %bb.lh ], [ %.sroa.21.8.copyload37.i.i.i.i.i.i.i, %bb.lk ] ; 4 uses
   %.sroa.12.0.i.i.i.i.i.i.i = phi i64 [ %.sroa.12.8.copyload31.i.i.i.i.i.i.i, %bb.lm ], [ %.sroa.6.i.sroa.0.0.copyload64.i.i.i.i.i.i.i, %.loopexit221.i.i.i.i.i.i.i.i ], [ %.sroa.12.8.copyload33.i.i.i.i.i.i.i, %bb.kj ], [ %.sroa.12.8.copyload32.i.i.i.i.i.i.i, %bb.lh ], [ %i.ada, %bb.lk ] ; 4 uses
-  %i.adj = phi i64 [ -9223372036854775808, %bb.lm ], [ -9223372036854775808, %.loopexit221.i.i.i.i.i.i.i.i ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.kj ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.lh ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.lk ] ; 4 uses
+  %7 = phi i64 [ %6, %bb.lm ], [ %.pr395.i.i331.i.i.i.i.i.i, %.loopexit221.i.i.i.i.i.i.i.i ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.kj ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.lh ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.lk ]
+  %i.adj = phi i64 [ -9223372036854775808, %bb.lm ], [ -9223372036854775808, %.loopexit221.i.i.i.i.i.i.i.i ], [ %2, %bb.kj ], [ %2, %bb.lh ], [ %2, %bb.lk ] ; 3 uses
   %.sroa.14.0259.i.i.i.i.i.i.i.i = phi ptr [ %.sroa.14.0.lcssa340.i.i.i.i.i.i.i.i, %bb.lm ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %.loopexit221.i.i.i.i.i.i.i.i ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.kj ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.lh ], [ %.sroa.14.0274.i.i333.i.i.i.i.i.i, %bb.lk ] ; 2 uses
   %.sroa.0119.0240.i.i.i.i.i.i.i.i = phi i64 [ %.sroa.0119.0.lcssa342.i.i.i.i.i.i.i.i, %bb.lm ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %.loopexit221.i.i.i.i.i.i.i.i ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.kj ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.lh ], [ %.sroa.0119.0275.i.i332.i.i.i.i.i.i, %bb.lk ] ; 2 uses
   %i.adk = phi <2 x i64> [ %i.add, %bb.lm ], [ %i.abm, %.loopexit221.i.i.i.i.i.i.i.i ], [ %i.abk, %bb.kj ], [ %i.acw, %bb.lh ], [ %i.adb, %bb.lk ] ; 2 uses
@@ -3050,7 +3061,7 @@ bb.lt:                                            ; preds = %"_ZN4core3ptr42drop
   %.val.i.i5.i112.i336.i.i.i.i.i.i.i = phi i64 [ %.val.i.i5.i112.i337.i.i.i.i.i.i.i, %bb.lu ], [ %.val.i.i5.i112.i337.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.val.i.i5.i112.i337.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.val.i.i5.i112.i337.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.val.i.i5.i112.i338.i328.i.i.i.i.i.i, %.thread344.i.i.i.i.i.i.i.i ] ; 2 uses
   %.sroa.21.1.i.i.i.i.i.i.i = phi ptr [ %.sroa.21.0.i.i.i.i.i.i.i, %bb.lu ], [ %.sroa.21.0.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.sroa.21.0.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.sroa.21.0.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.sroa.5186.0.copyload.i.i.i.i.i.i.i.i, %.thread344.i.i.i.i.i.i.i.i ] ; 3 uses
   %.sroa.12.1.i.i.i.i.i.i.i = phi i64 [ %.sroa.12.0.i.i.i.i.i.i.i, %bb.lu ], [ %.sroa.12.0.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.sroa.12.0.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.sroa.12.0.i.i.i.i.i.i.i, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.sroa.0185.0.copyload.i.i.i.i.i.i.i.i, %.thread344.i.i.i.i.i.i.i.i ] ; 3 uses
-  %i.adn = phi i64 [ %i.adj, %bb.lu ], [ %i.adj, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %i.adj, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %i.adj, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %.pr395.i.i331.i.i.i.i.i.i, %.thread344.i.i.i.i.i.i.i.i ] ; 3 uses
+  %i.adn = phi i64 [ %7, %bb.lu ], [ %i.adj, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %i.adj, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %i.adj, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i.i.i33.i.i.i.i.i" ], [ %2, %.thread344.i.i.i.i.i.i.i.i ] ; 3 uses
   %.not.i.i34.i.i.i.i.i = icmp eq i64 %i.adn, -9223372036854775808
   br i1 %.not.i.i34.i.i.i.i.i, label %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i", label %bb.lv
 
@@ -3060,7 +3071,7 @@ bb.lu:                                            ; preds = %"_ZN4core3ptr59drop
   br label %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i"
 
 .thread.i.i.i.i.i.i.i.i55:                        ; preds = %bb.lz, %bb.lf, %.body.i.i.i.i98.i.i.i.i.i.i.i.i, %bb.la, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i89.i.i.i.i.i.i.i.i", %bb.ks, %.body.i.i.i.i.i.i.i.i53, %.body.i.i.i.i.i.i.i.i53, %.body.i.i.i.i.i.i.i.i53
-  %i.ado = phi i64 [ %.pr395.i.i331.i.i.i.i.i.i, %bb.ks ], [ %i.zx, %.body.i.i.i.i.i.i.i.i53 ], [ %i.zx, %.body.i.i.i.i.i.i.i.i53 ], [ %i.zx, %.body.i.i.i.i.i.i.i.i53 ], [ %i.zx, %bb.lz ], [ %.pr395.i.i331.i.i.i.i.i.i, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i89.i.i.i.i.i.i.i.i" ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.la ], [ %.pr395.i.i331.i.i.i.i.i.i, %.body.i.i.i.i98.i.i.i.i.i.i.i.i ], [ %.pr395.i.i331.i.i.i.i.i.i, %bb.lf ]
+  %i.ado = phi i64 [ %2, %bb.ks ], [ %i.zx, %.body.i.i.i.i.i.i.i.i53 ], [ %i.zx, %.body.i.i.i.i.i.i.i.i53 ], [ %i.zx, %.body.i.i.i.i.i.i.i.i53 ], [ %3, %bb.lz ], [ %2, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i89.i.i.i.i.i.i.i.i" ], [ %2, %bb.la ], [ %2, %.body.i.i.i.i98.i.i.i.i.i.i.i.i ], [ %2, %bb.lf ]
   %.pn68.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.abu, %bb.ks ], [ %.pn.i.i.i.i.i.i.i.i54, %.body.i.i.i.i.i.i.i.i53 ], [ %.pn.i.i.i.i.i.i.i.i54, %.body.i.i.i.i.i.i.i.i53 ], [ %.pn.i.i.i.i.i.i.i.i54, %.body.i.i.i.i.i.i.i.i53 ], [ %.pn.i.i.i.i.i.i.i.i54, %bb.lz ], [ %i.abu, %"_ZN4core3ptr67drop_in_place$LT$nickel_lang_core..term..record..SharedMetadata$GT$17hb405b664b1812fbaE.exit.i.i.i89.i.i.i.i.i.i.i.i" ], [ %i.ach, %bb.la ], [ %i.aco, %.body.i.i.i.i98.i.i.i.i.i.i.i.i ], [ %i.aco, %bb.lf ] ; 2 uses
   %.not.i.i.i.i.i.i.i.i = icmp eq i64 %i.ado, -9223372036854775808
   br i1 %.not.i.i.i.i.i.i.i.i, label %.body.i.i30.i.i.i.i.i, label %.thread.thread.sink.split.i.i.i.i.i.i.i.i
@@ -3114,18 +3125,34 @@ bb.lz:                                            ; preds = %.body.i.i.i.i.i.i.i
           to label %.body.i27.i.i.i.i.i47 unwind label %bb.mp, !noalias !41842
 
 "_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i": ; preds = %bb.ly, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i", %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i", %bb.lt, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i"
-  %.sroa.23.sroa.15.2.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.15.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.15.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.15.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.23.sroa.15.0.copyload324.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.23.sroa.15.0.copyload324.i.i.i.i.i.i.i, %bb.lt ] ; 2 uses
-  %.sroa.23.sroa.14.2.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.14.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.14.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.14.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.23.sroa.14.0.copyload316.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.23.sroa.14.0.copyload316.i.i.i.i.i.i.i, %bb.lt ] ; 2 uses
+  %.sroa.23.sroa.15.2.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.15.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.15.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.15.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.23.sroa.15.0.copyload324.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.23.sroa.15.0.copyload324.i.i.i.i.i.i.i, %bb.lt ]
+  %.sroa.23.sroa.14.2.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.14.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.14.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.14.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.23.sroa.14.0.copyload316.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.23.sroa.14.0.copyload316.i.i.i.i.i.i.i, %bb.lt ]
   %.sroa.23.sroa.13.2.i.i.i.i.i.i.i = phi ptr [ %.sroa.23.sroa.13.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.13.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.13.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.23.sroa.13.0.copyload308.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.23.sroa.13.0.copyload308.i.i.i.i.i.i.i, %bb.lt ]
-  %.sroa.23.sroa.0.2.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.0.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.0.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.0.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.23.sroa.0.0.copyload300.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.23.sroa.0.0.copyload300.i.i.i.i.i.i.i, %bb.lt ] ; 2 uses
+  %.sroa.23.sroa.0.2.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.0.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.0.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.0.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.23.sroa.0.0.copyload300.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.23.sroa.0.0.copyload300.i.i.i.i.i.i.i, %bb.lt ]
   %.sroa.21.3.ph.i.i.i.i.i.i.i = phi ptr [ %.sroa.21.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.21.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.21.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.5198.0.copyload.i.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.5198.0.copyload.i.i.i.i.i.i.i.i, %bb.lt ]
-  %.sroa.12.3.ph.i.i.i.i.i.i.i = phi i64 [ %.sroa.12.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.12.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.12.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.0197.0.copyload.i.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.0197.0.copyload.i.i.i.i.i.i.i.i, %bb.lt ] ; 2 uses
+  %.sroa.12.3.ph.i.i.i.i.i.i.i = phi i64 [ %.sroa.12.1.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.i.i.i.i.i.i.i" ], [ %.sroa.12.1.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i114.i.i.i.i.i.i.i.i" ], [ %.sroa.12.1.i.i.i.i.i.i.i, %bb.ly ], [ %.sroa.0197.0.copyload.i.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit7.i.i.i.i40.i.i.i.i.i" ], [ %.sroa.0197.0.copyload.i.i.i.i.i.i.i.i, %bb.lt ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !41845
-  %2 = getelementptr inbounds nuw i8, ptr %i.q, i64 40
-  invoke fastcc void @"_ZN4core3ptr138drop_in_place$LT$indexmap..map..iter..IntoIter$LT$nickel_lang_parser..identifier..LocIdent$C$nickel_lang_core..term..record..Field$GT$$GT$17hdd5cf7ced462f3b8E"(ptr noalias noundef align 8 dereferenceable(32) %2)
+  br label %10
+
+8:                                                ; preds = %bb.ln
+  %.sroa.25.sroa.5.0..sroa.726.0..sroa_idx27.i.sroa_idx.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.p, i64 64
+  %.sroa.25.sroa.5.0.copyload.i.i.i.i.i.i.i = load i64, ptr %.sroa.25.sroa.5.0..sroa.726.0..sroa_idx27.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41888
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !41845
+  %9 = icmp eq i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, -9223372036854775808
+  br i1 %9, label %10, label %bb.me
+
+10:                                               ; preds = %8, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i"
+  %.sroa.23.sroa.15.3.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.15.2.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i" ], [ %.val.i.i11.i115.i355.i.i.i.i.i.i.i, %8 ] ; 2 uses
+  %.sroa.23.sroa.14.3.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.14.2.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i" ], [ %.sroa.23.sroa.14.0.copyload349.i.i.i.i.i.i.i, %8 ] ; 2 uses
+  %.sroa.23.sroa.13.3.i.i.i.i.i.i.i = phi ptr [ %.sroa.23.sroa.13.2.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i" ], [ %.val1.i.i6.i113.i346.i.i.i.i.i.i.i, %8 ]
+  %.sroa.23.sroa.0.3.i.i.i.i.i.i.i = phi i64 [ %.sroa.23.sroa.0.2.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i" ], [ %.val.i.i5.i112.i340.i.i.i.i.i.i.i, %8 ] ; 2 uses
+  %.sroa.12.388.i.i.i.i.i.i.i = phi i64 [ %.sroa.12.3.ph.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i" ], [ %.sroa.12.0.copyload.i.i.i.i.i.i.i, %8 ] ; 2 uses
+  %.sroa.21.387.i.i.i.i.i.i.i = phi ptr [ %.sroa.21.3.ph.i.i.i.i.i.i.i, %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i" ], [ %.sroa.6.i.sroa.7.0.copyload167.i.i.i.i.i.i.i, %8 ]
+  %11 = getelementptr inbounds nuw i8, ptr %i.q, i64 40
+  invoke fastcc void @"_ZN4core3ptr138drop_in_place$LT$indexmap..map..iter..IntoIter$LT$nickel_lang_parser..identifier..LocIdent$C$nickel_lang_core..term..record..Field$GT$$GT$17hdd5cf7ced462f3b8E"(ptr noalias noundef align 8 dereferenceable(32) %11)
           to label %bb.mc unwind label %bb.ma, !noalias !41842
 
-bb.ma:                                            ; preds = %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i"
+bb.ma:                                            ; preds = %10
   %i.adu = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %i.adv = load i64, ptr %i.q, align 8, !range !70, !alias.scope !41927, !noalias !41842, !noundef !47
@@ -3136,9 +3163,9 @@ bb.mb:                                            ; preds = %bb.ma
   invoke fastcc void @"_ZN4core3ptr58drop_in_place$LT$nickel_lang_core..term..record..Field$GT$17h62fe4214e2c2c7b8E"(ptr noalias noundef nonnull align 8 dereferenceable(72) %i.q)
           to label %.body.i27.i.i.i.i.i47 unwind label %bb.md, !noalias !41842
 
-bb.mc:                                            ; preds = %"_ZN4core3ptr61drop_in_place$LT$nickel_lang_package..version..VersionReq$GT$17hb311c28a54de04b6E.exit.i.thread.i.i.i.i.i.i.i"
-  %i.adx = ptrtoint ptr %.sroa.23.sroa.13.2.i.i.i.i.i.i.i to i64 ; 2 uses
-  %i.ady = ptrtoint ptr %.sroa.21.3.ph.i.i.i.i.i.i.i to i64 ; 2 uses
+bb.mc:                                            ; preds = %10
+  %i.adx = ptrtoint ptr %.sroa.23.sroa.13.3.i.i.i.i.i.i.i to i64 ; 2 uses
+  %i.ady = ptrtoint ptr %.sroa.21.387.i.i.i.i.i.i.i to i64 ; 2 uses
   %i.adz = load i64, ptr %i.q, align 8, !range !70, !alias.scope !41928, !noalias !41842, !noundef !47
   %i.aea = icmp eq i64 %i.adz, -9223372036854775808
   br i1 %i.aea, label %bb.mt, label %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59"
@@ -3149,10 +3176,7 @@ bb.md:                                            ; preds = %bb.mb
   call void @_ZN4core9panicking16panic_in_cleanup17h5eff40bcc4481d72E() #74, !noalias !41842
   unreachable
 
-bb.me:                                            ; preds = %bb.ln
-  %.sroa.25.sroa.5.0..sroa.726.0..sroa_idx27.i.sroa_idx.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.p, i64 64
-  %.sroa.25.sroa.5.0.copyload.i.i.i.i.i.i.i = load i64, ptr %.sroa.25.sroa.5.0..sroa.726.0..sroa_idx27.i.sroa_idx.i.i.i.i.i.i.i, align 8, !noalias !41888
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !41845
+bb.me:                                            ; preds = %8
   %i.aec = getelementptr inbounds nuw i8, ptr %i.q, i64 40
   br i1 %.val17.i.i.i.i.i.i.i66, label %bb.mf, label %bb.mg
 
@@ -3162,11 +3186,11 @@ bb.mf:                                            ; preds = %bb.me
   br label %"_ZN4core3ptr73drop_in_place$LT$nickel_lang_package..manifest..IndexDependencyFormat$GT$17h066e444e83318048E.exit.i.i37.i.i.i.i.i"
 
 bb.mg:                                            ; preds = %bb.me
-  %i.aef = icmp eq i64 %.pr396.i.i.i.i.i.i.i.i, 0
+  %i.aef = icmp eq i64 %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, 0
   br i1 %i.aef, label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i.i20.i.i.i.i.i.i.i", label %bb.mh
 
 bb.mh:                                            ; preds = %bb.mg
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aae, i64 noundef %.pr396.i.i.i.i.i.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !41929
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %i.aae, i64 noundef %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !41929
   br label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i.i20.i.i.i.i.i.i.i"
 
 "_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i.i20.i.i.i.i.i.i.i": ; preds = %bb.mh, %bb.mg
@@ -3207,8 +3231,8 @@ bb.mk:                                            ; preds = %"_ZN4core3ptr59drop
   %.sroa.28197.3 = phi i64 [ %i.aee, %bb.mf ], [ undef, %bb.mk ], [ undef, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
   %.sroa.25193.3 = phi i64 [ %.val.i.i5.i112.i340.i.i.i.i.i.i.i, %bb.mf ], [ undef, %bb.mk ], [ undef, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
   %.sroa.20189.3 = phi i64 [ %i.aed, %bb.mf ], [ %i.ye, %bb.mk ], [ %i.ye, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
-  %.sroa.12185.3 = phi i64 [ %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, %bb.mf ], [ -9223372036854775805, %bb.mk ], [ -9223372036854775805, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
-  %.sroa.0183.3 = phi i64 [ %.pr396.i.i.i.i.i.i.i.i, %bb.mf ], [ -9223372036854775808, %bb.mk ], [ -9223372036854775808, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
+  %.sroa.12185.3 = phi i64 [ %.sroa.12.0.copyload.i.i.i.i.i.i.i, %bb.mf ], [ -9223372036854775805, %bb.mk ], [ -9223372036854775805, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
+  %.sroa.0183.3 = phi i64 [ %.sroa.12.0.copyload.i.i.i.i.i.i.i.a, %bb.mf ], [ -9223372036854775808, %bb.mk ], [ -9223372036854775808, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
   %i.aei = phi <2 x i64> [ %i.aac, %bb.mf ], [ undef, %bb.mk ], [ undef, %"_ZN4core3ptr59drop_in_place$LT$nickel_lang_package..manifest..IndexId$GT$17h25fe6078958dee05E.exit.i26.i.i.i.i.i.i.i" ] ; 2 uses
   invoke fastcc void @"_ZN4core3ptr138drop_in_place$LT$indexmap..map..iter..IntoIter$LT$nickel_lang_parser..identifier..LocIdent$C$nickel_lang_core..term..record..Field$GT$$GT$17hdd5cf7ced462f3b8E"(ptr noalias noundef align 8 dereferenceable(32) %i.aec)
           to label %bb.mn unwind label %bb.ml, !noalias !41842
@@ -3242,12 +3266,12 @@ bb.mo:                                            ; preds = %bb.mm
   %.sroa.39215.0 = phi i64 [ undef, %bb.mc ], [ %.sroa.0119.0.lcssa.ph.i.i.i.i.i.i.i.i, %bb.mn ]
   %.sroa.38212.0 = phi i64 [ undef, %bb.mc ], [ %.sroa.38212.3, %bb.mn ]
   %.sroa.37209.0 = phi ptr [ undef, %bb.mc ], [ %.sroa.37209.3, %bb.mn ]
-  %.sroa.34205.0 = phi i64 [ %.sroa.23.sroa.15.2.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.34205.3, %bb.mn ]
-  %.sroa.31201.0 = phi i64 [ %.sroa.23.sroa.14.2.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.31201.3, %bb.mn ]
+  %.sroa.34205.0 = phi i64 [ %.sroa.23.sroa.15.3.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.34205.3, %bb.mn ]
+  %.sroa.31201.0 = phi i64 [ %.sroa.23.sroa.14.3.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.31201.3, %bb.mn ]
   %.sroa.28197.0 = phi i64 [ %i.adx, %bb.mc ], [ %.sroa.28197.3, %bb.mn ]
-  %.sroa.25193.0 = phi i64 [ %.sroa.23.sroa.0.2.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.25193.3, %bb.mn ]
+  %.sroa.25193.0 = phi i64 [ %.sroa.23.sroa.0.3.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.25193.3, %bb.mn ]
   %.sroa.20189.0 = phi i64 [ %i.ady, %bb.mc ], [ %.sroa.20189.3, %bb.mn ]
-  %.sroa.12185.0 = phi i64 [ %.sroa.12.3.ph.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.12185.3, %bb.mn ]
+  %.sroa.12185.0 = phi i64 [ %.sroa.12.388.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.12185.3, %bb.mn ]
   %.sroa.0183.0 = phi i64 [ -9223372036854775808, %bb.mc ], [ %.sroa.0183.3, %bb.mn ]
   %i.aep = phi <2 x i64> [ undef, %bb.mc ], [ %i.aei, %bb.mn ]
   invoke fastcc void @"_ZN4core3ptr58drop_in_place$LT$nickel_lang_core..term..record..Field$GT$17h62fe4214e2c2c7b8E"(ptr noalias noundef nonnull align 8 dereferenceable(72) %i.q)
@@ -3290,12 +3314,12 @@ bb.mt:                                            ; preds = %"_ZN4core3ptr70drop
   %.sroa.39215.1 = phi i64 [ undef, %bb.mc ], [ %.sroa.39215.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.0119.0.lcssa.ph.i.i.i.i.i.i.i.i, %bb.mn ] ; 2 uses
   %.sroa.38212.1 = phi i64 [ undef, %bb.mc ], [ %.sroa.38212.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.38212.3, %bb.mn ] ; 2 uses
   %.sroa.37209.1 = phi ptr [ undef, %bb.mc ], [ %.sroa.37209.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.37209.3, %bb.mn ] ; 2 uses
-  %.sroa.34205.1 = phi i64 [ %.sroa.23.sroa.15.2.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.34205.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.34205.3, %bb.mn ] ; 2 uses
-  %.sroa.31201.1 = phi i64 [ %.sroa.23.sroa.14.2.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.31201.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.31201.3, %bb.mn ] ; 2 uses
+  %.sroa.34205.1 = phi i64 [ %.sroa.23.sroa.15.3.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.34205.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.34205.3, %bb.mn ] ; 2 uses
+  %.sroa.31201.1 = phi i64 [ %.sroa.23.sroa.14.3.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.31201.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.31201.3, %bb.mn ] ; 2 uses
   %.sroa.28197.1 = phi i64 [ %i.adx, %bb.mc ], [ %.sroa.28197.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.28197.3, %bb.mn ] ; 2 uses
-  %.sroa.25193.1 = phi i64 [ %.sroa.23.sroa.0.2.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.25193.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.25193.3, %bb.mn ] ; 2 uses
+  %.sroa.25193.1 = phi i64 [ %.sroa.23.sroa.0.3.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.25193.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.25193.3, %bb.mn ] ; 2 uses
   %.sroa.20189.1 = phi i64 [ %i.ady, %bb.mc ], [ %.sroa.20189.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.20189.3, %bb.mn ] ; 2 uses
-  %.sroa.12185.1 = phi i64 [ %.sroa.12.3.ph.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.12185.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.12185.3, %bb.mn ] ; 2 uses
+  %.sroa.12185.1 = phi i64 [ %.sroa.12.388.i.i.i.i.i.i.i, %bb.mc ], [ %.sroa.12185.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.12185.3, %bb.mn ] ; 2 uses
   %.sroa.0183.1 = phi i64 [ -9223372036854775808, %bb.mc ], [ %.sroa.0183.0, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %.sroa.0183.3, %bb.mn ] ; 2 uses
   %i.aey = phi <2 x i64> [ undef, %bb.mc ], [ %i.aep, %"_ZN4core3ptr70drop_in_place$LT$nickel_lang_core..deserialize..RecordDeserializer$GT$17h2b6771c8a6c475c5E.exit.sink.split.i.i.i.i.i.i.i59" ], [ %i.aei, %bb.mn ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !41842
@@ -3698,7 +3722,7 @@ bb.fg:                                            ; preds = %bb.dy
 
 .outer1631:                                       ; preds = %bb.gc, %bb.fg
   %.ph1632 = phi ptr [ %i.qs, %bb.gc ], [ %.sroa.6126.0..sroa_idx127.promoted.i.i.i.i.i.i, %bb.fg ] ; 15 uses
-  %.ph1633 = phi i64 [ %i.qq, %bb.gc ], [ -9223372036854775808, %bb.fg ] ; 26 uses
+  %.ph1633 = phi i64 [ %i.qq, %bb.gc ], [ -9223372036854775808, %bb.fg ] ; 32 uses
   %.sroa.14.0.i.i.i.i.i.i.ph = phi ptr [ %.sroa.14.0.i.i.i.i.i.i.ph1638, %bb.gc ], [ undef, %bb.fg ]
   %.sroa.0.0.i51.i.i.i.i.i.ph = phi i64 [ %.sroa.0.0.i51.i.i.i.i.i.ph1639, %bb.gc ], [ -9223372036854775808, %bb.fg ]
   br label %.outer1637
@@ -3836,10 +3860,10 @@ bb.fs:                                            ; preds = %.noexc80.i.i.i.i.i.
   br label %.loopexit.i.i.i16.i.i.i
 
 .loopexit.i.i.i16.i.i.i:                          ; preds = %.loopexit.i.i.i16.i.i.i.loopexit.loopexit, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit.split-lp, %.loopexit.i.i.i16.i.i.i.loopexit.split-lp
-  %.lcssa196.i.i.i.i.i = phi i64 [ -9223372036854775808, %.loopexit.i.i.i16.i.i.i.loopexit.split-lp ], [ %.ph1633, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit.split-lp ], [ %.ph1633, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit ] ; 2 uses
+  %.lcssa196.i.i.i.i.i = phi i64 [ -9223372036854775808, %.loopexit.i.i.i16.i.i.i.loopexit.split-lp ], [ %.ph1633, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit.split-lp ], [ %.ph1633, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit ]
   %.sroa.0.0.lcssa.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.i51.i.i.i.i.i.ph1639, %.loopexit.i.i.i16.i.i.i.loopexit.split-lp ], [ %.sroa.0.0.i51.i.i.i.i.i.ph1639, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit ], [ -9223372036854775808, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit.split-lp ]
   %lpad.phi1636 = phi { ptr, i32 } [ %lpad.loopexit.split-lp1635, %.loopexit.i.i.i16.i.i.i.loopexit.split-lp ], [ %lpad.loopexit1640, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit ], [ %lpad.loopexit.split-lp1641, %.loopexit.i.i.i16.i.i.i.loopexit.loopexit.split-lp ]
-  store i64 %.lcssa196.i.i.i.i.i, ptr %i.j, align 8, !noalias !93588
+  store i64 %.ph1633, ptr %i.j, align 8, !noalias !93588
   store ptr %.ph1632, ptr %.sroa.6126.0..sroa_idx127.i.i.i.i.i.i, align 8, !noalias !93588
   br label %bb.ft
 
@@ -3851,7 +3875,7 @@ bb.fs:                                            ; preds = %.noexc80.i.i.i.i.i.
   br label %bb.ft
 
 bb.ft:                                            ; preds = %.loopexit.split-lp.i.i.i31.i.i.i, %.loopexit.i.i.i16.i.i.i
-  %.lcssa196.i1.i.i.i.i = phi i64 [ %.lcssa196.i.i.i.i.i, %.loopexit.i.i.i16.i.i.i ], [ %.lcssa196.i2.i.i.i.i, %.loopexit.split-lp.i.i.i31.i.i.i ]
+  %.lcssa196.i1.i.i.i.i = phi i64 [ %.lcssa196.i.i.i.i.i, %.loopexit.i.i.i16.i.i.i ], [ %.lcssa196.i2.i.i.i.i, %.loopexit.split-lp.i.i.i31.i.i.i ] ; 2 uses
   %.sroa.0.0276.i.i.i.i.i.i = phi i64 [ %.sroa.0.0.lcssa.i.i.i.i.i.i, %.loopexit.i.i.i16.i.i.i ], [ %.sroa.0.0277.i.i.i.i.i.i, %.loopexit.split-lp.i.i.i31.i.i.i ] ; 2 uses
   %lpad.phi.i.i.i.i.i.i = phi { ptr, i32 } [ %lpad.phi1636, %.loopexit.i.i.i16.i.i.i ], [ %lpad.loopexit.split-lp.i.i.i32.i.i.i, %.loopexit.split-lp.i.i.i31.i.i.i ] ; 2 uses
   switch i64 %.sroa.0.0276.i.i.i.i.i.i, label %bb.gz [
@@ -3923,7 +3947,7 @@ bb.fz:                                            ; preds = %bb.fy, %bb.fy, %bb.
   br i1 %exitcond.not.i.i.i.i.i.i.i42.i.i.i, label %.loopexit.i.i.i.i.i.i40.i.i.i, label %bb.fy
 
 .loopexit.i.i.i.i.i.i40.i.i.i:                    ; preds = %bb.fx, %bb.fz
-  store i64 -9223372036854775808, ptr %i.j, align 8, !noalias !93588
+  store i64 %.ph1633, ptr %i.j, align 8, !noalias !93588
   store ptr %.ph1632, ptr %.sroa.6126.0..sroa_idx127.i.i.i.i.i.i, align 8, !noalias !93588
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !93613
   store i64 3, ptr %i.e, align 8, !noalias !93613
@@ -3935,7 +3959,7 @@ bb.fz:                                            ; preds = %bb.fy, %bb.fy, %bb.
   br label %_ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread.i.i.i.i.i.i
 
 bb.ga:                                            ; preds = %bb.fy
-  store i64 -9223372036854775808, ptr %i.j, align 8, !noalias !93588
+  store i64 %.ph1633, ptr %i.j, align 8, !noalias !93588
   store ptr %.ph1632, ptr %.sroa.6126.0..sroa_idx127.i.i.i.i.i.i, align 8, !noalias !93588
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !93613
   store i64 6, ptr %i.f, align 8, !noalias !93613
@@ -3960,7 +3984,7 @@ bb.gb:                                            ; preds = %bb.fy
   br i1 %i.qr, label %_ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread154.i.i.i.i.i.i, label %bb.gc
 
 _ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread154.i.i.i.i.i.i: ; preds = %.noexc83.i.i.i.i.i.i
-  store i64 -9223372036854775808, ptr %i.j, align 8, !noalias !93588
+  store i64 %.ph1633, ptr %i.j, align 8, !noalias !93588
   store ptr %.ph1632, ptr %.sroa.6126.0..sroa_idx127.i.i.i.i.i.i, align 8, !noalias !93588
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !93615
   br label %_ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread.i.i.i.i.i.i
@@ -4139,21 +4163,21 @@ bb.gt:                                            ; preds = %bb.gl
   br label %"_ZN262_$LT$$LT$nickel_lang_package..lock.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$nickel_lang_package..lock..LockPrecisePkg$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$..visit_enum..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h168371aac674048fE.exit.i.i.i.i.i"
 
 "_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i": ; preds = %bb.gm, %bb.gk, %_ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread.i.i.i.i.i.i, %bb.fw, %bb.fs, %bb.fi
-  %.lcssa196.i4.i.i.i.i = phi i64 [ %.ph1633, %bb.fw ], [ %.ph1633, %bb.gk ], [ -9223372036854775808, %_ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread.i.i.i.i.i.i ], [ %.ph1633, %bb.fi ], [ %.ph1633, %bb.fs ], [ -9223372036854775808, %bb.gm ] ; 2 uses
   %.sroa.145.1.i.i.i.i.i = phi ptr [ %i.qe, %bb.fw ], [ %i.qd, %bb.gk ], [ %.sink.i.i153.i.i.i.i.i.i, %_ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread.i.i.i.i.i.i ], [ %i.on, %bb.fi ], [ %i.oy, %bb.fs ], [ %i.rh, %bb.gm ] ; 2 uses
+  %2 = phi i64 [ %.ph1633, %bb.fw ], [ %.ph1633, %bb.gk ], [ -9223372036854775808, %_ZN10serde_core2de9MapAccess10next_value17h1119287496c93e02E.exit.thread.i.i.i.i.i.i ], [ %.ph1633, %bb.fi ], [ %.ph1633, %bb.fs ], [ -9223372036854775808, %bb.gm ] ; 2 uses
   %.not71.i.i.i.i.i.i = icmp eq i64 %.sroa.0.0.i51.i.i.i.i.i.ph1639, -9223372036854775808
   br i1 %.not71.i.i.i.i.i.i, label %"_ZN4core3ptr57drop_in_place$LT$nickel_lang_package..version..SemVer$GT$17he028fc55a817890dE.exit.i.i.i.i.i.i", label %.thread155.i.i.i.i.i.i
 
 "_ZN4core3ptr57drop_in_place$LT$nickel_lang_package..version..SemVer$GT$17he028fc55a817890dE.exit.i.i.i.i.i.i": ; preds = %bb.gu, %.thread155.i.i.i.i.i.i, %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i", %.thread322.i.i.i.i.i.i
-  %2 = phi i64 [ %.lcssa196.i4.i.i.i.i, %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i" ], [ %.lcssa196.i3.i.i.i.i, %.thread155.i.i.i.i.i.i ], [ %.lcssa196.i3.i.i.i.i, %bb.gu ], [ %.ph1633, %.thread322.i.i.i.i.i.i ] ; 3 uses
   %.sroa.145.2.i.i.i.i.i = phi ptr [ %.sroa.145.1.i.i.i.i.i, %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i" ], [ %.sroa.145.3.i.i.i.i.i, %.thread155.i.i.i.i.i.i ], [ %.sroa.145.3.i.i.i.i.i, %bb.gu ], [ %i.rg, %.thread322.i.i.i.i.i.i ] ; 3 uses
+  %3 = phi i64 [ %2, %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i" ], [ %4, %.thread155.i.i.i.i.i.i ], [ %.ph1633, %bb.gu ], [ %.ph1633, %.thread322.i.i.i.i.i.i ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.20.i.i.i.i.i.i)
-  %.not45.i.i33.i.i.i = icmp eq i64 %2, -9223372036854775808
+  %.not45.i.i33.i.i.i = icmp eq i64 %3, -9223372036854775808
   br i1 %.not45.i.i33.i.i.i, label %"_ZN262_$LT$$LT$nickel_lang_package..lock.._..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$nickel_lang_package..lock..LockPrecisePkg$GT$..deserialize..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$..visit_enum..__Visitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h168371aac674048fE.exit.i.i.i.i.i", label %bb.gv
 
 .thread155.i.i.i.i.i.i:                           ; preds = %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i", %bb.gd
-  %.lcssa196.i3.i.i.i.i = phi i64 [ %.lcssa196.i4.i.i.i.i, %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i" ], [ %.ph1633, %bb.gd ] ; 2 uses
   %.sroa.145.3.i.i.i.i.i = phi ptr [ %.sroa.145.1.i.i.i.i.i, %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i" ], [ %i.qt, %bb.gd ] ; 2 uses
+  %4 = phi i64 [ %2, %"_ZN4core3ptr51drop_in_place$LT$nickel_lang_package..index..Id$GT$17h632b496baf5a45d8E.exit.i.i.i.i.i.i" ], [ %.ph1633, %bb.gd ]
   %i.rn = icmp eq i64 %.sroa.0.0.i51.i.i.i.i.i.ph1639, 0
   br i1 %i.rn, label %"_ZN4core3ptr57drop_in_place$LT$nickel_lang_package..version..SemVer$GT$17he028fc55a817890dE.exit.i.i.i.i.i.i", label %bb.gu
 
@@ -4163,19 +4187,20 @@ bb.gu:                                            ; preds = %.thread155.i.i.i.i.
   br label %"_ZN4core3ptr57drop_in_place$LT$nickel_lang_package..version..SemVer$GT$17he028fc55a817890dE.exit.i.i.i.i.i.i"
 
 .thread.i.i.i18.i.i.i:                            ; preds = %bb.gz, %bb.ft, %bb.ft
-  %.not.i52.i.i.i.i.i = icmp eq i64 %.lcssa196.i1.i.i.i.i, -9223372036854775808
+  %5 = phi i64 [ %.lcssa196.i1.i.i.i.i, %bb.ft ], [ %.lcssa196.i1.i.i.i.i, %bb.ft ], [ %.ph1633, %bb.gz ]
+  %.not.i52.i.i.i.i.i = icmp eq i64 %5, -9223372036854775808
   br i1 %.not.i52.i.i.i.i.i, label %common.resume.i.i, label %.thread.thread.sink.split.i.i.i.i.i.i
 
 bb.gv:                                            ; preds = %"_ZN4core3ptr57drop_in_place$LT$nickel_lang_package..version..SemVer$GT$17he028fc55a817890dE.exit.i.i.i.i.i.i"
   call void @llvm.experimental.noalias.scope.decl(metadata !93634)
   call void @llvm.experimental.noalias.scope.decl(metadata !93635)
   call void @llvm.experimental.noalias.scope.decl(metadata !93636)
-  %i.ro = icmp eq i64 %2, 0
+  %i.ro = icmp eq i64 %3, 0
   br i1 %i.ro, label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i97.i.i.i.i.i.i", label %bb.gw
 
 bb.gw:                                            ; preds = %bb.gv
   %.val1.i.i.i96.i.i.i.i.i.i = load ptr, ptr %.sroa.6126.0..sroa_idx127.i.i.i.i.i.i, align 8, !alias.scope !93637, !noalias !93588, !nonnull !47, !noundef !47
-  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i96.i.i.i.i.i.i, i64 noundef %2, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !93638
+  call void @_RNvCskdKJRKLKjqM_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i96.i.i.i.i.i.i, i64 noundef %3, i64 noundef range(i64 1, -9223372036854775807) 1) #67, !noalias !93638
   br label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i97.i.i.i.i.i.i"
 
 "_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h418846e5985b1709E.exit.i97.i.i.i.i.i.i": ; preds = %bb.gw, %bb.gv
