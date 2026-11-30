@@ -205,11 +205,11 @@ define internal fastcc noundef range(i32 0, 2) i32 @_ZL20stbi__parse_png_fileP9s
 bb.a:
   %3 = alloca %struct.stbi__zbuf, align 8         ; 9 uses
   %i.a = alloca [1024 x i8], align 16             ; 12 uses
-  %i.b = alloca [3 x i8], align 1                 ; 5 uses
+  %i.b = alloca [3 x i8], align 4                 ; 5 uses
   %i.c = alloca [3 x i16], align 2                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #36
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.b, i8 0, i64 3, i1 false)
+  store i24 0, ptr %i.b, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #36
   %i.d = load ptr, ptr %0, align 8, !tbaa !47     ; 35 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 5 uses

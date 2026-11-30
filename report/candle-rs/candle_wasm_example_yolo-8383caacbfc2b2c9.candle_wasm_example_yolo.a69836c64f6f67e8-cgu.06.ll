@@ -204,7 +204,7 @@ bb.cb:                                            ; preds = %bb.ca
 
 bb.cc:                                            ; preds = %bb.cb
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y), !noalias !148
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.y, i8 0, i64 5, i1 false), !noalias !148
+  store i40 0, ptr %i.y, align 8, !noalias !148
   br label %bb.cd
 
 bb.cd:                                            ; preds = %bb.cg, %bb.cc
@@ -607,7 +607,7 @@ bb.cg:                                            ; preds = %bb.cf
 
 bb.ch:                                            ; preds = %bb.cg
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y), !noalias !230
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.y, i8 0, i64 5, i1 false), !noalias !230
+  store i40 0, ptr %i.y, align 8, !noalias !230
   br label %bb.ci
 
 bb.ci:                                            ; preds = %bb.cl, %bb.ch
@@ -1010,7 +1010,7 @@ bb.l:                                             ; preds = %bb.i
   store i32 2, ptr %i.aw, align 8, !alias.scope !256
   %i.ax = getelementptr inbounds nuw i8, ptr %i.f, i64 29414
   %i.ay = getelementptr inbounds nuw i8, ptr %i.f, i64 29272
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(5) %i.ax, i8 0, i64 5, i1 false), !alias.scope !256
+  store i40 0, ptr %i.ax, align 2, !alias.scope !256
   store ptr %i.al, ptr %i.ay, align 8, !alias.scope !256
   %i.az = getelementptr inbounds nuw i8, ptr %i.f, i64 29280
   store ptr %i.an, ptr %i.az, align 8, !alias.scope !256

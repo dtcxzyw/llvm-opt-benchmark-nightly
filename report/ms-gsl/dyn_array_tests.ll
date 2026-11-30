@@ -205,12 +205,12 @@ bb.a:
   %.not.i = icmp eq ptr %i.f, null
   %i.g = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring ; 5 uses
   %i.h = tail call noalias noundef nonnull dereferenceable(3) ptr @_Znwm(i64 noundef 3) #30 ; 4 uses
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.h, i8 118, i64 3, i1 false)
+  store i24 7763574, ptr %i.h, align 1
   %i.i = invoke noalias noundef nonnull dereferenceable(3) ptr @_Znwm(i64 noundef 3) #30
           to label %bb.b unwind label %bb.j       ; 4 uses
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.i, i8 111, i64 3, i1 false)
+  store i24 7303023, ptr %i.i, align 1
   %i.j = invoke noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
           to label %bb.c unwind label %bb.k
 

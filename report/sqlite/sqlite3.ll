@@ -206,7 +206,7 @@ bb.a:
   %i.f = alloca [5 x i32], align 16               ; 7 uses
   %i.g = alloca [5 x i32], align 16               ; 11 uses
   %i.h = alloca i32, align 4                      ; 5 uses
-  %i.i = alloca [5 x i8], align 1                 ; 4 uses
+  %i.i = alloca [5 x i8], align 8                 ; 4 uses
   %i.j = alloca [5 x i32], align 16               ; 8 uses
   %2 = alloca %struct.CellArray, align 8          ; 24 uses
   %i.k = alloca ptr, align 8                      ; 6 uses
@@ -609,7 +609,7 @@ bb.bp:                                            ; preds = %bb.ar, %bb.aq, %bb.
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #57
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #57
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #57
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.i, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.i, align 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(100) %2, i8 0, i64 100, i1 false)
   store i32 2147483647, ptr %i.ao, align 4, !tbaa !566
   %i.tq = getelementptr inbounds nuw i8, ptr %i.jd, i64 72
@@ -1012,7 +1012,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
 
 ._crit_edge.i:                                    ; preds = %bb.k
   %i.gt = getelementptr inbounds i8, ptr %i.a, i64 %indvars.iv.i ; 4 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(5) %i.j, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.j, align 1
   %i.gu = getelementptr i8, ptr %i.a, i64 %indvars.iv.next.i ; 3 uses
   store ptr %i.gt, ptr %i.b, align 8, !tbaa !737
   %i.gv = load i8, ptr %i.gt, align 1, !tbaa !729 ; 2 uses

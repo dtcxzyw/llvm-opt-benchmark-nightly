@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %._crit_edge
   %i.q = getelementptr inbounds nuw i8, ptr %i.m, i64 76
   %i.r = getelementptr inbounds nuw i8, ptr %i.m, i64 88
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.p, i8 0, i64 48, i1 false)
-  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(5) %i.q, i8 0, i64 5, i1 false)
+  store i40 0, ptr %i.q, align 4
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.r, i8 0, i64 48, i1 false)
   %i.s = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZL13derived_types, i64 16), align 8, !tbaa !29
   %.not.i = icmp eq ptr %i.a, %i.s
@@ -607,7 +607,7 @@ _ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit96: ; p
 .noexc97:                                         ; preds = %_ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit96
   store i32 %4, ptr %i.ee, align 4, !tbaa !114
   %i.ef = getelementptr inbounds nuw i8, ptr %i.ee, i64 4
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) %i.ef, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.ef, align 4
   %i.eg = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPN10EnumeratorIS5_E10EnumObjectESt4lessIS5_ESaISt4pairIKS5_S9_EEEixERSD_(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr noundef nonnull align 8 dereferenceable(32) %11)
           to label %bb.x unwind label %bb.aj
 
@@ -666,7 +666,7 @@ _ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit111: ; 
 .noexc112:                                        ; preds = %_ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit111
   store i32 2, ptr %i.ew, align 4, !tbaa !114
   %i.ex = getelementptr inbounds nuw i8, ptr %i.ew, i64 4
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) %i.ex, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.ex, align 4
   %i.ey = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPN10EnumeratorIS5_E10EnumObjectESt4lessIS5_ESaISt4pairIKS5_S9_EEEixERSD_(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr noundef nonnull align 8 dereferenceable(32) %12)
           to label %bb.ab unwind label %bb.ak
 
@@ -941,7 +941,7 @@ _ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit149: ; 
 .noexc150:                                        ; preds = %_ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit149
   store i32 %2, ptr %i.hj, align 4, !tbaa !114
   %i.hk = getelementptr inbounds nuw i8, ptr %i.hj, i64 4
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) %i.hk, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.hk, align 4
   %i.hl = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPN10EnumeratorIS5_E10EnumObjectESt4lessIS5_ESaISt4pairIKS5_S9_EEEixERSD_(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr noundef nonnull align 8 dereferenceable(32) %15)
           to label %bb.ax unwind label %bb.bf
 
@@ -1000,7 +1000,7 @@ _ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit165: ; 
 .noexc166:                                        ; preds = %_ZNKRSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit165
   store i32 %3, ptr %i.ib, align 4, !tbaa !114
   %i.ic = getelementptr inbounds nuw i8, ptr %i.ib, i64 4
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(7) %i.ic, i8 0, i64 7, i1 false)
+  store i56 0, ptr %i.ic, align 4
   %i.id = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPN10EnumeratorIS5_E10EnumObjectESt4lessIS5_ESaISt4pairIKS5_S9_EEEixERSD_(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr noundef nonnull align 8 dereferenceable(32) %16)
           to label %bb.bb unwind label %bb.bg
 

@@ -205,7 +205,7 @@ bb.fy:                                            ; preds = %bb.fx
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.avf, ptr noundef nonnull align 8 dereferenceable(24) %i.avg, i64 24, i1 false), !tbaa.struct !96
   br label %update_row_info.exit.thread
 
-update_row_info.exit.thread:                      ; preds = %bb.c, %.thread, %read_scanline.exit.thread, %bb.fy, %bb.fv, %.critedge.i, %bb.b, %bb.a
+update_row_info.exit.thread:                      ; preds = %.critedge.i, %bb.fv, %bb.c, %.thread, %read_scanline.exit.thread, %bb.fy, %bb.b, %bb.a
   %.4282 = phi i32 [ 75, %bb.b ], [ 1, %bb.a ], [ 66, %bb.c ], [ %.042.i355, %read_scanline.exit.thread ], [ %i.ave, %bb.fy ], [ 75, %.thread ], [ 0, %bb.fv ], [ 0, %.critedge.i ]
   ret i32 %.4282
 }
