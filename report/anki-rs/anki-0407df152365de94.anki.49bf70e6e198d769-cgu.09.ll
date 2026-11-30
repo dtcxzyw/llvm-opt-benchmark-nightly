@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.a
 bb.f:                                             ; preds = %bb.d, %bb.e
   %i.i = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.j = load i64, ptr %i.a, align 8, !range !49, !noundef !7
+  %i.j = load i64, ptr %i.a, align 8, !range !49
   %cond = icmp eq i64 %i.j, -9223372036854775783
   br i1 %cond, label %bb.p, label %bb.b
 
@@ -325,7 +325,7 @@ bb.f:                                             ; preds = %bb.a
 bb.g:                                             ; preds = %bb.e, %bb.f
   %i.k = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.l = load i64, ptr %i.a, align 8, !range !49, !noundef !7
+  %i.l = load i64, ptr %i.a, align 8, !range !49
   %cond = icmp eq i64 %i.l, -9223372036854775783
   br i1 %cond, label %bb.m, label %bb.b
 
@@ -413,7 +413,7 @@ bb.f:                                             ; preds = %bb.a
 bb.g:                                             ; preds = %bb.e, %bb.f
   %i.i = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.j = load i64, ptr %i.a, align 8, !range !49, !noundef !7
+  %i.j = load i64, ptr %i.a, align 8, !range !49
   %cond = icmp eq i64 %i.j, -9223372036854775783
   br i1 %cond, label %bb.m, label %bb.b
 
@@ -816,7 +816,7 @@ bb.ai:                                            ; preds = %bb.ae
 bb.aj:                                            ; preds = %bb.ai, %bb.ah
   %i.dj = landingpad { ptr, i32 }
           cleanup                                 ; 0 uses
-  %i.dk = load i64, ptr %i.h, align 8, !range !49, !noalias !11314, !noundef !7
+  %i.dk = load i64, ptr %i.h, align 8, !range !49, !noalias !11314
   %cond.i = icmp eq i64 %i.dk, -9223372036854775783
   br i1 %cond.i, label %bb.as, label %bb.af
 
@@ -1093,7 +1093,7 @@ bb.m:                                             ; preds = %.loopexit
 bb.n:                                             ; preds = %bb.m, %bb.l
   %i.bb = landingpad { ptr, i32 }
           cleanup                                 ; 0 uses
-  %i.bc = load i64, ptr %i.c, align 8, !range !49, !noalias !11338, !noundef !7
+  %i.bc = load i64, ptr %i.c, align 8, !range !49, !noalias !11338
   %cond.i = icmp eq i64 %i.bc, -9223372036854775783
   br i1 %cond.i, label %bb.t, label %bb.i
 
@@ -1496,7 +1496,7 @@ bb.q:                                             ; preds = %bb.l
 bb.r:                                             ; preds = %bb.q, %bb.p
   %i.bd = landingpad { ptr, i32 }
           cleanup                                 ; 0 uses
-  %i.be = load i64, ptr %i.g, align 8, !range !49, !noalias !11508, !noundef !7
+  %i.be = load i64, ptr %i.g, align 8, !range !49, !noalias !11508
   %cond.i = icmp eq i64 %i.be, -9223372036854775783
   br i1 %cond.i, label %bb.x, label %bb.m
 

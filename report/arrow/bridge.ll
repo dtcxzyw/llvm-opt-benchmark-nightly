@@ -205,11 +205,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1827)
   %i.f = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1828
   store i8 110, ptr %i.f, align 1, !tbaa !334, !noalias !1828
+  %.pre1.i = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1828
   %i.g = load i64, ptr %i.d, align 8, !tbaa !333, !noalias !1828 ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.g, ptr %i.h, align 8, !tbaa !333, !noalias !1828
-  %45 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1828
-  %i.i = getelementptr inbounds nuw i8, ptr %45, i64 %i.g
+  %i.i = getelementptr inbounds nuw i8, ptr %.pre1.i, i64 %i.g
   store i8 0, ptr %i.i, align 1, !tbaa !334, !noalias !1828
   %.pre.i.i.i = load ptr, ptr %44, align 8, !tbaa !375, !noalias !1828
   store i64 0, ptr %i.d, align 8, !tbaa !333, !noalias !1828
@@ -242,11 +242,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1831)
   %i.q = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1832
   store i8 98, ptr %i.q, align 1, !tbaa !334, !noalias !1832
+  %.pre1.i94 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1832
   %i.r = load i64, ptr %i.o, align 8, !tbaa !333, !noalias !1832 ; 2 uses
   %i.s = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.r, ptr %i.s, align 8, !tbaa !333, !noalias !1832
-  %46 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1832
-  %i.t = getelementptr inbounds nuw i8, ptr %46, i64 %i.r
+  %i.t = getelementptr inbounds nuw i8, ptr %.pre1.i94, i64 %i.r
   store i8 0, ptr %i.t, align 1, !tbaa !334, !noalias !1832
   %.pre.i.i.i94 = load ptr, ptr %43, align 8, !tbaa !375, !noalias !1832
   store i64 0, ptr %i.o, align 8, !tbaa !333, !noalias !1832
@@ -279,11 +279,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1835)
   %i.ab = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1836
   store i8 99, ptr %i.ab, align 1, !tbaa !334, !noalias !1836
+  %.pre1.i100 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1836
   %i.ac = load i64, ptr %i.z, align 8, !tbaa !333, !noalias !1836 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.ac, ptr %i.ad, align 8, !tbaa !333, !noalias !1836
-  %47 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1836
-  %i.ae = getelementptr inbounds nuw i8, ptr %47, i64 %i.ac
+  %i.ae = getelementptr inbounds nuw i8, ptr %.pre1.i100, i64 %i.ac
   store i8 0, ptr %i.ae, align 1, !tbaa !334, !noalias !1836
   %.pre.i.i.i98 = load ptr, ptr %42, align 8, !tbaa !375, !noalias !1836
   store i64 0, ptr %i.z, align 8, !tbaa !333, !noalias !1836
@@ -316,11 +316,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1839)
   %i.am = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1840
   store i8 67, ptr %i.am, align 1, !tbaa !334, !noalias !1840
+  %.pre1.i106 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1840
   %i.an = load i64, ptr %i.ak, align 8, !tbaa !333, !noalias !1840 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.an, ptr %i.ao, align 8, !tbaa !333, !noalias !1840
-  %48 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1840
-  %i.ap = getelementptr inbounds nuw i8, ptr %48, i64 %i.an
+  %i.ap = getelementptr inbounds nuw i8, ptr %.pre1.i106, i64 %i.an
   store i8 0, ptr %i.ap, align 1, !tbaa !334, !noalias !1840
   %.pre.i.i.i102 = load ptr, ptr %41, align 8, !tbaa !375, !noalias !1840
   store i64 0, ptr %i.ak, align 8, !tbaa !333, !noalias !1840
@@ -353,11 +353,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1843)
   %i.ax = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1844
   store i8 115, ptr %i.ax, align 1, !tbaa !334, !noalias !1844
+  %.pre1.i112 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1844
   %i.ay = load i64, ptr %i.av, align 8, !tbaa !333, !noalias !1844 ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.ay, ptr %i.az, align 8, !tbaa !333, !noalias !1844
-  %49 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1844
-  %i.ba = getelementptr inbounds nuw i8, ptr %49, i64 %i.ay
+  %i.ba = getelementptr inbounds nuw i8, ptr %.pre1.i112, i64 %i.ay
   store i8 0, ptr %i.ba, align 1, !tbaa !334, !noalias !1844
   %.pre.i.i.i106 = load ptr, ptr %40, align 8, !tbaa !375, !noalias !1844
   store i64 0, ptr %i.av, align 8, !tbaa !333, !noalias !1844
@@ -390,11 +390,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1847)
   %i.bi = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1848
   store i8 83, ptr %i.bi, align 1, !tbaa !334, !noalias !1848
+  %.pre1.i118 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1848
   %i.bj = load i64, ptr %i.bg, align 8, !tbaa !333, !noalias !1848 ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.bj, ptr %i.bk, align 8, !tbaa !333, !noalias !1848
-  %50 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1848
-  %i.bl = getelementptr inbounds nuw i8, ptr %50, i64 %i.bj
+  %i.bl = getelementptr inbounds nuw i8, ptr %.pre1.i118, i64 %i.bj
   store i8 0, ptr %i.bl, align 1, !tbaa !334, !noalias !1848
   %.pre.i.i.i110 = load ptr, ptr %39, align 8, !tbaa !375, !noalias !1848
   store i64 0, ptr %i.bg, align 8, !tbaa !333, !noalias !1848
@@ -427,11 +427,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1851)
   %i.bt = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1852
   store i8 105, ptr %i.bt, align 1, !tbaa !334, !noalias !1852
+  %.pre1.i124 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1852
   %i.bu = load i64, ptr %i.br, align 8, !tbaa !333, !noalias !1852 ; 2 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.bu, ptr %i.bv, align 8, !tbaa !333, !noalias !1852
-  %51 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1852
-  %i.bw = getelementptr inbounds nuw i8, ptr %51, i64 %i.bu
+  %i.bw = getelementptr inbounds nuw i8, ptr %.pre1.i124, i64 %i.bu
   store i8 0, ptr %i.bw, align 1, !tbaa !334, !noalias !1852
   %.pre.i.i.i114 = load ptr, ptr %38, align 8, !tbaa !375, !noalias !1852
   store i64 0, ptr %i.br, align 8, !tbaa !333, !noalias !1852
@@ -464,11 +464,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1855)
   %i.ce = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1856
   store i8 73, ptr %i.ce, align 1, !tbaa !334, !noalias !1856
+  %.pre1.i130 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1856
   %i.cf = load i64, ptr %i.cc, align 8, !tbaa !333, !noalias !1856 ; 2 uses
   %i.cg = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.cf, ptr %i.cg, align 8, !tbaa !333, !noalias !1856
-  %52 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1856
-  %i.ch = getelementptr inbounds nuw i8, ptr %52, i64 %i.cf
+  %i.ch = getelementptr inbounds nuw i8, ptr %.pre1.i130, i64 %i.cf
   store i8 0, ptr %i.ch, align 1, !tbaa !334, !noalias !1856
   %.pre.i.i.i118 = load ptr, ptr %37, align 8, !tbaa !375, !noalias !1856
   store i64 0, ptr %i.cc, align 8, !tbaa !333, !noalias !1856
@@ -501,11 +501,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1859)
   %i.cp = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1860
   store i8 108, ptr %i.cp, align 1, !tbaa !334, !noalias !1860
+  %.pre1.i136 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1860
   %i.cq = load i64, ptr %i.cn, align 8, !tbaa !333, !noalias !1860 ; 2 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.cq, ptr %i.cr, align 8, !tbaa !333, !noalias !1860
-  %53 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1860
-  %i.cs = getelementptr inbounds nuw i8, ptr %53, i64 %i.cq
+  %i.cs = getelementptr inbounds nuw i8, ptr %.pre1.i136, i64 %i.cq
   store i8 0, ptr %i.cs, align 1, !tbaa !334, !noalias !1860
   %.pre.i.i.i122 = load ptr, ptr %36, align 8, !tbaa !375, !noalias !1860
   store i64 0, ptr %i.cn, align 8, !tbaa !333, !noalias !1860
@@ -538,11 +538,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1863)
   %i.da = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1864
   store i8 76, ptr %i.da, align 1, !tbaa !334, !noalias !1864
+  %.pre1.i142 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1864
   %i.db = load i64, ptr %i.cy, align 8, !tbaa !333, !noalias !1864 ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.db, ptr %i.dc, align 8, !tbaa !333, !noalias !1864
-  %54 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1864
-  %i.dd = getelementptr inbounds nuw i8, ptr %54, i64 %i.db
+  %i.dd = getelementptr inbounds nuw i8, ptr %.pre1.i142, i64 %i.db
   store i8 0, ptr %i.dd, align 1, !tbaa !334, !noalias !1864
   %.pre.i.i.i126 = load ptr, ptr %35, align 8, !tbaa !375, !noalias !1864
   store i64 0, ptr %i.cy, align 8, !tbaa !333, !noalias !1864
@@ -575,11 +575,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1867)
   %i.dl = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1868
   store i8 101, ptr %i.dl, align 1, !tbaa !334, !noalias !1868
+  %.pre1.i148 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1868
   %i.dm = load i64, ptr %i.dj, align 8, !tbaa !333, !noalias !1868 ; 2 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.dm, ptr %i.dn, align 8, !tbaa !333, !noalias !1868
-  %55 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1868
-  %i.do = getelementptr inbounds nuw i8, ptr %55, i64 %i.dm
+  %i.do = getelementptr inbounds nuw i8, ptr %.pre1.i148, i64 %i.dm
   store i8 0, ptr %i.do, align 1, !tbaa !334, !noalias !1868
   %.pre.i.i.i130 = load ptr, ptr %34, align 8, !tbaa !375, !noalias !1868
   store i64 0, ptr %i.dj, align 8, !tbaa !333, !noalias !1868
@@ -612,11 +612,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1871)
   %i.dw = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1872
   store i8 102, ptr %i.dw, align 1, !tbaa !334, !noalias !1872
+  %.pre1.i154 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1872
   %i.dx = load i64, ptr %i.du, align 8, !tbaa !333, !noalias !1872 ; 2 uses
   %i.dy = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.dx, ptr %i.dy, align 8, !tbaa !333, !noalias !1872
-  %56 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1872
-  %i.dz = getelementptr inbounds nuw i8, ptr %56, i64 %i.dx
+  %i.dz = getelementptr inbounds nuw i8, ptr %.pre1.i154, i64 %i.dx
   store i8 0, ptr %i.dz, align 1, !tbaa !334, !noalias !1872
   %.pre.i.i.i134 = load ptr, ptr %33, align 8, !tbaa !375, !noalias !1872
   store i64 0, ptr %i.du, align 8, !tbaa !333, !noalias !1872
@@ -649,11 +649,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1875)
   %i.eh = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1876
   store i8 103, ptr %i.eh, align 1, !tbaa !334, !noalias !1876
+  %.pre1.i160 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1876
   %i.ei = load i64, ptr %i.ef, align 8, !tbaa !333, !noalias !1876 ; 2 uses
   %i.ej = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.ei, ptr %i.ej, align 8, !tbaa !333, !noalias !1876
-  %57 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1876
-  %i.ek = getelementptr inbounds nuw i8, ptr %57, i64 %i.ei
+  %i.ek = getelementptr inbounds nuw i8, ptr %.pre1.i160, i64 %i.ei
   store i8 0, ptr %i.ek, align 1, !tbaa !334, !noalias !1876
   %.pre.i.i.i138 = load ptr, ptr %32, align 8, !tbaa !375, !noalias !1876
   store i64 0, ptr %i.ef, align 8, !tbaa !333, !noalias !1876
@@ -686,11 +686,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1879)
   %i.es = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1880
   store i8 117, ptr %i.es, align 1, !tbaa !334, !noalias !1880
+  %.pre1.i166 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1880
   %i.et = load i64, ptr %i.eq, align 8, !tbaa !333, !noalias !1880 ; 2 uses
   %i.eu = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.et, ptr %i.eu, align 8, !tbaa !333, !noalias !1880
-  %58 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1880
-  %i.ev = getelementptr inbounds nuw i8, ptr %58, i64 %i.et
+  %i.ev = getelementptr inbounds nuw i8, ptr %.pre1.i166, i64 %i.et
   store i8 0, ptr %i.ev, align 1, !tbaa !334, !noalias !1880
   %.pre.i.i.i142 = load ptr, ptr %31, align 8, !tbaa !375, !noalias !1880
   store i64 0, ptr %i.eq, align 8, !tbaa !333, !noalias !1880
@@ -723,11 +723,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1883)
   %i.fd = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1884
   store i16 30070, ptr %i.fd, align 1, !noalias !1884
+  %.pre1.i172 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1884
   %i.fe = load i64, ptr %i.fb, align 8, !tbaa !333, !noalias !1884 ; 2 uses
   %i.ff = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.fe, ptr %i.ff, align 8, !tbaa !333, !noalias !1884
-  %59 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1884
-  %i.fg = getelementptr inbounds nuw i8, ptr %59, i64 %i.fe
+  %i.fg = getelementptr inbounds nuw i8, ptr %.pre1.i172, i64 %i.fe
   store i8 0, ptr %i.fg, align 1, !tbaa !334, !noalias !1884
   %.pre.i.i.i146 = load ptr, ptr %30, align 8, !tbaa !375, !noalias !1884
   store i64 0, ptr %i.fb, align 8, !tbaa !333, !noalias !1884
@@ -760,11 +760,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1887)
   %i.fo = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1888
   store i8 122, ptr %i.fo, align 1, !tbaa !334, !noalias !1888
+  %.pre1.i178 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1888
   %i.fp = load i64, ptr %i.fm, align 8, !tbaa !333, !noalias !1888 ; 2 uses
   %i.fq = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.fp, ptr %i.fq, align 8, !tbaa !333, !noalias !1888
-  %60 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1888
-  %i.fr = getelementptr inbounds nuw i8, ptr %60, i64 %i.fp
+  %i.fr = getelementptr inbounds nuw i8, ptr %.pre1.i178, i64 %i.fp
   store i8 0, ptr %i.fr, align 1, !tbaa !334, !noalias !1888
   %.pre.i.i.i150 = load ptr, ptr %29, align 8, !tbaa !375, !noalias !1888
   store i64 0, ptr %i.fm, align 8, !tbaa !333, !noalias !1888
@@ -797,11 +797,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1891)
   %i.fz = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1892
   store i16 31350, ptr %i.fz, align 1, !noalias !1892
+  %.pre1.i184 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1892
   %i.ga = load i64, ptr %i.fx, align 8, !tbaa !333, !noalias !1892 ; 2 uses
   %i.gb = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.ga, ptr %i.gb, align 8, !tbaa !333, !noalias !1892
-  %61 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1892
-  %i.gc = getelementptr inbounds nuw i8, ptr %61, i64 %i.ga
+  %i.gc = getelementptr inbounds nuw i8, ptr %.pre1.i184, i64 %i.ga
   store i8 0, ptr %i.gc, align 1, !tbaa !334, !noalias !1892
   %.pre.i.i.i154 = load ptr, ptr %28, align 8, !tbaa !375, !noalias !1892
   store i64 0, ptr %i.fx, align 8, !tbaa !333, !noalias !1892
@@ -834,11 +834,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1895)
   %i.gk = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1896
   store i8 85, ptr %i.gk, align 1, !tbaa !334, !noalias !1896
+  %.pre1.i190 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1896
   %i.gl = load i64, ptr %i.gi, align 8, !tbaa !333, !noalias !1896 ; 2 uses
   %i.gm = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.gl, ptr %i.gm, align 8, !tbaa !333, !noalias !1896
-  %62 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1896
-  %i.gn = getelementptr inbounds nuw i8, ptr %62, i64 %i.gl
+  %i.gn = getelementptr inbounds nuw i8, ptr %.pre1.i190, i64 %i.gl
   store i8 0, ptr %i.gn, align 1, !tbaa !334, !noalias !1896
   %.pre.i.i.i158 = load ptr, ptr %27, align 8, !tbaa !375, !noalias !1896
   store i64 0, ptr %i.gi, align 8, !tbaa !333, !noalias !1896
@@ -871,11 +871,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1899)
   %i.gv = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1900
   store i8 90, ptr %i.gv, align 1, !tbaa !334, !noalias !1900
+  %.pre1.i196 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1900
   %i.gw = load i64, ptr %i.gt, align 8, !tbaa !333, !noalias !1900 ; 2 uses
   %i.gx = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.gw, ptr %i.gx, align 8, !tbaa !333, !noalias !1900
-  %63 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1900
-  %i.gy = getelementptr inbounds nuw i8, ptr %63, i64 %i.gw
+  %i.gy = getelementptr inbounds nuw i8, ptr %.pre1.i196, i64 %i.gw
   store i8 0, ptr %i.gy, align 1, !tbaa !334, !noalias !1900
   %.pre.i.i.i162 = load ptr, ptr %26, align 8, !tbaa !375, !noalias !1900
   store i64 0, ptr %i.gt, align 8, !tbaa !333, !noalias !1900
@@ -1225,11 +1225,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1916)
   %i.ko = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1917
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.ko, ptr noundef nonnull align 1 dereferenceable(3) @.str.35, i64 3, i1 false), !noalias !1915
+  %.pre1.i206 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1917
   %i.kp = load i64, ptr %i.km, align 8, !tbaa !333, !noalias !1917 ; 2 uses
   %i.kq = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.kp, ptr %i.kq, align 8, !tbaa !333, !noalias !1917
-  %64 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1917
-  %i.kr = getelementptr inbounds nuw i8, ptr %64, i64 %i.kp
+  %i.kr = getelementptr inbounds nuw i8, ptr %.pre1.i206, i64 %i.kp
   store i8 0, ptr %i.kr, align 1, !tbaa !334, !noalias !1917
   %.pre.i.i.i170 = load ptr, ptr %21, align 8, !tbaa !375, !noalias !1917
   store i64 0, ptr %i.km, align 8, !tbaa !333, !noalias !1917
@@ -1262,11 +1262,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1920)
   %i.kz = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1921
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.kz, ptr noundef nonnull align 1 dereferenceable(3) @.str.36, i64 3, i1 false), !noalias !1919
+  %.pre1.i213 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1921
   %i.la = load i64, ptr %i.kx, align 8, !tbaa !333, !noalias !1921 ; 2 uses
   %i.lb = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.la, ptr %i.lb, align 8, !tbaa !333, !noalias !1921
-  %65 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1921
-  %i.lc = getelementptr inbounds nuw i8, ptr %65, i64 %i.la
+  %i.lc = getelementptr inbounds nuw i8, ptr %.pre1.i213, i64 %i.la
   store i8 0, ptr %i.lc, align 1, !tbaa !334, !noalias !1921
   %.pre.i.i.i175 = load ptr, ptr %20, align 8, !tbaa !375, !noalias !1921
   store i64 0, ptr %i.kx, align 8, !tbaa !333, !noalias !1921
@@ -1612,11 +1612,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1940)
   %i.oq = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1941
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.oq, ptr noundef nonnull align 1 dereferenceable(3) @.str.49, i64 3, i1 false), !noalias !1939
+  %.pre1.i245 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1941
   %i.or = load i64, ptr %i.oo, align 8, !tbaa !333, !noalias !1941 ; 2 uses
   %i.os = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.or, ptr %i.os, align 8, !tbaa !333, !noalias !1941
-  %66 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1941
-  %i.ot = getelementptr inbounds nuw i8, ptr %66, i64 %i.or
+  %i.ot = getelementptr inbounds nuw i8, ptr %.pre1.i245, i64 %i.or
   store i8 0, ptr %i.ot, align 1, !tbaa !334, !noalias !1941
   %.pre.i.i.i205 = load ptr, ptr %13, align 8, !tbaa !375, !noalias !1941
   store i64 0, ptr %i.oo, align 8, !tbaa !333, !noalias !1941
@@ -1649,11 +1649,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1944)
   %i.pb = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1945
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.pb, ptr noundef nonnull align 1 dereferenceable(3) @.str.50, i64 3, i1 false), !noalias !1943
+  %.pre1.i252 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1945
   %i.pc = load i64, ptr %i.oz, align 8, !tbaa !333, !noalias !1945 ; 2 uses
   %i.pd = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.pc, ptr %i.pd, align 8, !tbaa !333, !noalias !1945
-  %67 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1945
-  %i.pe = getelementptr inbounds nuw i8, ptr %67, i64 %i.pc
+  %i.pe = getelementptr inbounds nuw i8, ptr %.pre1.i252, i64 %i.pc
   store i8 0, ptr %i.pe, align 1, !tbaa !334, !noalias !1945
   %.pre.i.i.i210 = load ptr, ptr %12, align 8, !tbaa !375, !noalias !1945
   store i64 0, ptr %i.oz, align 8, !tbaa !333, !noalias !1945
@@ -1686,11 +1686,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1948)
   %i.pm = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1949
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.pm, ptr noundef nonnull align 1 dereferenceable(3) @.str.51, i64 3, i1 false), !noalias !1947
+  %.pre1.i259 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1949
   %i.pn = load i64, ptr %i.pk, align 8, !tbaa !333, !noalias !1949 ; 2 uses
   %i.po = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.pn, ptr %i.po, align 8, !tbaa !333, !noalias !1949
-  %68 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1949
-  %i.pp = getelementptr inbounds nuw i8, ptr %68, i64 %i.pn
+  %i.pp = getelementptr inbounds nuw i8, ptr %.pre1.i259, i64 %i.pn
   store i8 0, ptr %i.pp, align 1, !tbaa !334, !noalias !1949
   %.pre.i.i.i215 = load ptr, ptr %11, align 8, !tbaa !375, !noalias !1949
   store i64 0, ptr %i.pk, align 8, !tbaa !333, !noalias !1949
@@ -1739,11 +1739,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1952)
   %i.px = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1953
   store i16 27691, ptr %i.px, align 1, !noalias !1953
+  %.pre1.i266 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1953
   %i.py = load i64, ptr %i.pv, align 8, !tbaa !333, !noalias !1953 ; 2 uses
   %i.pz = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.py, ptr %i.pz, align 8, !tbaa !333, !noalias !1953
-  %69 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1953
-  %i.qa = getelementptr inbounds nuw i8, ptr %69, i64 %i.py
+  %i.qa = getelementptr inbounds nuw i8, ptr %.pre1.i266, i64 %i.py
   store i8 0, ptr %i.qa, align 1, !tbaa !334, !noalias !1953
   %.pre.i.i.i220 = load ptr, ptr %10, align 8, !tbaa !375, !noalias !1953
   store i64 0, ptr %i.pv, align 8, !tbaa !333, !noalias !1953
@@ -1776,11 +1776,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1956)
   %i.qi = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1957
   store i16 19499, ptr %i.qi, align 1, !noalias !1957
+  %.pre1.i273 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1957
   %i.qj = load i64, ptr %i.qg, align 8, !tbaa !333, !noalias !1957 ; 2 uses
   %i.qk = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.qj, ptr %i.qk, align 8, !tbaa !333, !noalias !1957
-  %70 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1957
-  %i.ql = getelementptr inbounds nuw i8, ptr %70, i64 %i.qj
+  %i.ql = getelementptr inbounds nuw i8, ptr %.pre1.i273, i64 %i.qj
   store i8 0, ptr %i.ql, align 1, !tbaa !334, !noalias !1957
   %.pre.i.i.i225 = load ptr, ptr %9, align 8, !tbaa !375, !noalias !1957
   store i64 0, ptr %i.qg, align 8, !tbaa !333, !noalias !1957
@@ -1813,11 +1813,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1960)
   %i.qt = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1961
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.qt, ptr noundef nonnull align 1 dereferenceable(3) @.str.56, i64 3, i1 false), !noalias !1959
+  %.pre1.i280 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1961
   %i.qu = load i64, ptr %i.qr, align 8, !tbaa !333, !noalias !1961 ; 2 uses
   %i.qv = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.qu, ptr %i.qv, align 8, !tbaa !333, !noalias !1961
-  %71 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1961
-  %i.qw = getelementptr inbounds nuw i8, ptr %71, i64 %i.qu
+  %i.qw = getelementptr inbounds nuw i8, ptr %.pre1.i280, i64 %i.qu
   store i8 0, ptr %i.qw, align 1, !tbaa !334, !noalias !1961
   %.pre.i.i.i230 = load ptr, ptr %8, align 8, !tbaa !375, !noalias !1961
   store i64 0, ptr %i.qr, align 8, !tbaa !333, !noalias !1961
@@ -1850,11 +1850,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1964)
   %i.re = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1965
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.re, ptr noundef nonnull align 1 dereferenceable(3) @.str.57, i64 3, i1 false), !noalias !1963
+  %.pre1.i287 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1965
   %i.rf = load i64, ptr %i.rc, align 8, !tbaa !333, !noalias !1965 ; 2 uses
   %i.rg = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.rf, ptr %i.rg, align 8, !tbaa !333, !noalias !1965
-  %72 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1965
-  %i.rh = getelementptr inbounds nuw i8, ptr %72, i64 %i.rf
+  %i.rh = getelementptr inbounds nuw i8, ptr %.pre1.i287, i64 %i.rf
   store i8 0, ptr %i.rh, align 1, !tbaa !334, !noalias !1965
   %.pre.i.i.i235 = load ptr, ptr %7, align 8, !tbaa !375, !noalias !1965
   store i64 0, ptr %i.rc, align 8, !tbaa !333, !noalias !1965
@@ -2136,11 +2136,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1983)
   %i.uf = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1984
   store i16 29483, ptr %i.uf, align 1, !noalias !1984
+  %.pre1.i313 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1984
   %i.ug = load i64, ptr %i.ud, align 8, !tbaa !333, !noalias !1984 ; 2 uses
   %i.uh = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.ug, ptr %i.uh, align 8, !tbaa !333, !noalias !1984
-  %73 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1984
-  %i.ui = getelementptr inbounds nuw i8, ptr %73, i64 %i.ug
+  %i.ui = getelementptr inbounds nuw i8, ptr %.pre1.i313, i64 %i.ug
   store i8 0, ptr %i.ui, align 1, !tbaa !334, !noalias !1984
   %.pre.i.i.i259 = load ptr, ptr %4, align 8, !tbaa !375, !noalias !1984
   store i64 0, ptr %i.ud, align 8, !tbaa !333, !noalias !1984
@@ -2185,11 +2185,11 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !1987)
   %i.uq = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1988
   store i16 29227, ptr %i.uq, align 1, !noalias !1988
+  %.pre1.i320 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1988
   %i.ur = load i64, ptr %i.uo, align 8, !tbaa !333, !noalias !1988 ; 2 uses
   %i.us = getelementptr inbounds nuw i8, ptr %2, i64 8
   store i64 %i.ur, ptr %i.us, align 8, !tbaa !333, !noalias !1988
-  %74 = load ptr, ptr %2, align 8, !tbaa !375, !noalias !1988
-  %i.ut = getelementptr inbounds nuw i8, ptr %74, i64 %i.ur
+  %i.ut = getelementptr inbounds nuw i8, ptr %.pre1.i320, i64 %i.ur
   store i8 0, ptr %i.ut, align 1, !tbaa !334, !noalias !1988
   %.pre.i.i.i264 = load ptr, ptr %3, align 8, !tbaa !375, !noalias !1988
   store i64 0, ptr %i.uo, align 8, !tbaa !333, !noalias !1988

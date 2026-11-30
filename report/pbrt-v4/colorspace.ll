@@ -205,6 +205,7 @@ bb.i:                                             ; preds = %.noexc
   %i.bf = fadd float %i.be, %i.bd
   %i.bg = fmul float %.fca.1.extract23, %.sroa.978.0.copyload
   %i.bh = fadd float %i.bg, %i.bf
+  %12 = fmul float %.fca.1.extract23, %.sroa.1281.0.copyload
   %i.bi = load <2 x float>, ptr %.sroa.1079.0..sroa_idx, align 8, !tbaa !33
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #22, !noalias !75
   %i.bj = fmul <2 x float> %.fca.0.extract22, %i.bi ; 2 uses
@@ -212,7 +213,6 @@ bb.i:                                             ; preds = %.noexc
   %i.bl = fadd float %i.bk, 0.000000e+00
   %i.bm = extractelement <2 x float> %i.bj, i64 1
   %i.bn = fadd float %i.bm, %i.bl
-  %12 = fmul float %.fca.1.extract23, %.sroa.1281.0.copyload
   %i.bo = fadd float %12, %i.bn                   ; 2 uses
   %i.bp = load float, ptr %i.ao, align 16, !tbaa !16, !noalias !77 ; 2 uses
   %i.bq = load <4 x float>, ptr %11, align 16, !tbaa !16, !noalias !77

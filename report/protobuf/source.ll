@@ -204,10 +204,10 @@ _ZNO6google8protobuf2io7Printer3Sub10WithSuffixENSt7__cxx1112basic_stringIcSt11c
   store i8 0, ptr %i.dw, align 1, !tbaa !52
   %i.dx = load ptr, ptr %i.de, align 8, !tbaa !51, !noalias !135
   store i8 59, ptr %i.dx, align 1, !tbaa !52, !noalias !135
-  %18 = load i64, ptr %i.dv, align 8, !tbaa !49, !noalias !135 ; 2 uses
-  store i64 %18, ptr %i.dg, align 8, !tbaa !49, !noalias !135
-  %19 = load ptr, ptr %i.de, align 8, !tbaa !51, !noalias !135
-  %i.dy = getelementptr inbounds nuw i8, ptr %19, i64 %18
+  %.pre183.i = load ptr, ptr %i.de, align 8, !tbaa !51, !noalias !135
+  %.pre182.i = load i64, ptr %i.dv, align 8, !tbaa !49, !noalias !135 ; 2 uses
+  store i64 %.pre182.i, ptr %i.dg, align 8, !tbaa !49, !noalias !135
+  %i.dy = getelementptr inbounds nuw i8, ptr %.pre183.i, i64 %.pre182.i
   store i8 0, ptr %i.dy, align 1, !tbaa !52, !noalias !135
   %.pre.i.i66.i = load ptr, ptr %11, align 8, !tbaa !51, !noalias !135
   store i64 0, ptr %i.dv, align 8, !tbaa !49, !noalias !135
@@ -477,10 +477,10 @@ _ZNO6google8protobuf2io7Printer3Sub10WithSuffixENSt7__cxx1112basic_stringIcSt11c
   store i8 0, ptr %i.ho, align 1, !tbaa !52
   %i.hp = load ptr, ptr %i.gw, align 8, !tbaa !51, !noalias !137
   store i8 59, ptr %i.hp, align 1, !tbaa !52, !noalias !137
-  %20 = load i64, ptr %i.hn, align 8, !tbaa !49, !noalias !137 ; 2 uses
-  store i64 %20, ptr %i.gy, align 8, !tbaa !49, !noalias !137
-  %21 = load ptr, ptr %i.gw, align 8, !tbaa !51, !noalias !137
-  %i.hq = getelementptr inbounds nuw i8, ptr %21, i64 %20
+  %.pre189.i = load ptr, ptr %i.gw, align 8, !tbaa !51, !noalias !137
+  %.pre188.i = load i64, ptr %i.hn, align 8, !tbaa !49, !noalias !137 ; 2 uses
+  store i64 %.pre188.i, ptr %i.gy, align 8, !tbaa !49, !noalias !137
+  %i.hq = getelementptr inbounds nuw i8, ptr %.pre189.i, i64 %.pre188.i
   store i8 0, ptr %i.hq, align 1, !tbaa !52, !noalias !137
   %.pre.i.i98.i = load ptr, ptr %14, align 8, !tbaa !51, !noalias !137
   store i64 0, ptr %i.hn, align 8, !tbaa !49, !noalias !137
@@ -883,10 +883,10 @@ _ZNO6google8protobuf2io7Printer3Sub10WithSuffixENSt7__cxx1112basic_stringIcSt11c
   store i8 0, ptr %i.ni, align 1, !tbaa !52
   %i.nj = load ptr, ptr %i.mq, align 8, !tbaa !51, !noalias !219
   store i8 44, ptr %i.nj, align 1, !tbaa !52, !noalias !219
-  %28 = load i64, ptr %i.nh, align 8, !tbaa !49, !noalias !219 ; 2 uses
-  store i64 %28, ptr %i.ms, align 8, !tbaa !49, !noalias !219
-  %29 = load ptr, ptr %i.mq, align 8, !tbaa !51, !noalias !219
-  %i.nk = getelementptr inbounds nuw i8, ptr %29, i64 %28
+  %.pre75.i.i.i.i.i.i = load ptr, ptr %i.mq, align 8, !tbaa !51, !noalias !219
+  %.pre74.i.i.i.i.i.i = load i64, ptr %i.nh, align 8, !tbaa !49, !noalias !219 ; 2 uses
+  store i64 %.pre74.i.i.i.i.i.i, ptr %i.ms, align 8, !tbaa !49, !noalias !219
+  %i.nk = getelementptr inbounds nuw i8, ptr %.pre75.i.i.i.i.i.i, i64 %.pre74.i.i.i.i.i.i
   store i8 0, ptr %i.nk, align 1, !tbaa !52, !noalias !219
   %.pre.i.i.i50.i.i.i.i.i = load ptr, ptr %16, align 8, !tbaa !51, !noalias !219
   store i64 0, ptr %i.nh, align 8, !tbaa !49, !noalias !219

@@ -205,10 +205,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit: ; preds = %bb
   store i8 0, ptr %i.aa, align 1, !tbaa !80
   %i.ab = load ptr, ptr %2, align 8, !tbaa !77
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.ab, ptr noundef nonnull align 1 dereferenceable(3) @_ZN7testingL20kDefaultOutputFormatE, i64 3, i1 false)
-  %19 = load i64, ptr %i.z, align 8, !tbaa !78    ; 2 uses
-  store i64 %19, ptr %i.v, align 8, !tbaa !78
-  %20 = load ptr, ptr %2, align 8, !tbaa !77
-  %i.ac = getelementptr inbounds nuw i8, ptr %20, i64 %19
+  %.pre283 = load ptr, ptr %2, align 8, !tbaa !77
+  %.pre = load i64, ptr %i.z, align 8, !tbaa !78  ; 2 uses
+  store i64 %.pre, ptr %i.v, align 8, !tbaa !78
+  %i.ac = getelementptr inbounds nuw i8, ptr %.pre283, i64 %.pre
   store i8 0, ptr %i.ac, align 1, !tbaa !80
   %.pre.i = load ptr, ptr %3, align 8, !tbaa !77
   store i64 0, ptr %i.z, align 8, !tbaa !78

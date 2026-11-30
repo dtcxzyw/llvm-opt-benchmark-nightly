@@ -205,7 +205,7 @@ bb.a:
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.bn, label %bb.b
 
-bb.b:                                             ; preds = %.loopexit, %bb.a
+bb.b:                                             ; preds = %bb.a, %.loopexit
   %.022 = phi i32 [ 0, %bb.a ], [ %.2.1, %.loopexit ] ; 5 uses
   %.08021 = phi i32 [ %1, %bb.a ], [ %spec.select117, %.loopexit ]
   %.08220 = phi i32 [ %4, %bb.a ], [ %i.c, %.loopexit ]
@@ -226,13 +226,13 @@ bb.b:                                             ; preds = %.loopexit, %bb.a
   %i.n = ptrtoint ptr %i.l to i64                 ; 2 uses
   %i.o = and i64 %i.n, -2
   %i.p = inttoptr i64 %i.o to ptr                 ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 24
+  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !57
-  %5 = and i64 %i.n, 1                            ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.p, i64 16
-  %7 = load ptr, ptr %6, align 8, !tbaa !57
-  %.pn = ptrtoint ptr %7 to i64                   ; 2 uses
-  %.079.in = xor i64 %5, %.pn                     ; 3 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.p, i64 24
+  %6 = load ptr, ptr %5, align 8, !tbaa !57
+  %7 = and i64 %i.n, 1                            ; 2 uses
+  %.pn = ptrtoint ptr %i.r to i64                 ; 2 uses
+  %.079.in = xor i64 %7, %.pn                     ; 3 uses
   %.079 = inttoptr i64 %.079.in to ptr            ; 2 uses
   %i.s = and i64 %.pn, -2
   %i.t = inttoptr i64 %i.s to ptr                 ; 3 uses
@@ -260,8 +260,8 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 
 .preheader:                                       ; preds = %bb.be, %bb.f
   %i.z = load i32, ptr @queuePage, align 4, !tbaa !33 ; 2 uses
+  %.pre102.pre = load ptr, ptr @queuePages, align 8, !tbaa !40 ; 3 uses
   %.not11039 = icmp slt i32 %i.z, 0
-  %.pre94 = load ptr, ptr @queuePages, align 8, !tbaa !40 ; 3 uses
   br i1 %.not11039, label %._crit_edge42, label %.lr.ph41
 
 .lr.ph41:                                         ; preds = %.preheader
@@ -271,7 +271,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 
 bb.g:                                             ; preds = %.lr.ph41, %bb.i
   %indvars.iv86 = phi i64 [ 0, %.lr.ph41 ], [ %indvars.iv.next87, %bb.i ] ; 2 uses
-  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %.pre94, i64 %indvars.iv86 ; 2 uses
+  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %.pre102.pre, i64 %indvars.iv86 ; 2 uses
   %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !41 ; 2 uses
   %.not112 = icmp eq ptr %i.ac, null
   br i1 %.not112, label %bb.i, label %bb.h
@@ -287,11 +287,11 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   br i1 %exitcond90.not, label %._crit_edge42.thread, label %bb.g, !llvm.loop !75
 
 ._crit_edge42:                                    ; preds = %.preheader
-  %.not111 = icmp eq ptr %.pre94, null
+  %.not111 = icmp eq ptr %.pre102.pre, null
   br i1 %.not111, label %bb.j, label %._crit_edge42.thread
 
 ._crit_edge42.thread:                             ; preds = %bb.i, %._crit_edge42
-  call void @free(ptr noundef nonnull %.pre94) #10
+  call void @free(ptr noundef nonnull %.pre102.pre) #10
   store ptr null, ptr @queuePages, align 8, !tbaa !40
   br label %bb.j
 
@@ -329,20 +329,20 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   br i1 %i.am, label %.loopexit68, label %bb.w
 
 .loopexit68:                                      ; preds = %bb.bi, %bb.n
+  %.pre98 = load i32, ptr @nodeDistPage, align 4, !tbaa !33 ; 2 uses
+  %.pre99.pre = load ptr, ptr @nodeDistPages, align 8, !tbaa !35 ; 3 uses
   store i1 true, ptr @memOut, align 4
-  %8 = load i32, ptr @nodeDistPage, align 4, !tbaa !33 ; 2 uses
-  %.not10429 = icmp slt i32 %8, 0
-  %.pre92 = load ptr, ptr @nodeDistPages, align 8, !tbaa !35 ; 3 uses
+  %.not10429 = icmp slt i32 %.pre98, 0
   br i1 %.not10429, label %._crit_edge33, label %.lr.ph32
 
 .lr.ph32:                                         ; preds = %.loopexit68
-  %i.an = add nuw i32 %8, 1
+  %i.an = add nuw i32 %.pre98, 1
   %wide.trip.count79 = zext i32 %i.an to i64
   br label %bb.o
 
 bb.o:                                             ; preds = %.lr.ph32, %bb.q
   %indvars.iv76 = phi i64 [ 0, %.lr.ph32 ], [ %indvars.iv.next77, %bb.q ] ; 2 uses
-  %i.ao = getelementptr inbounds nuw [8 x i8], ptr %.pre92, i64 %indvars.iv76 ; 2 uses
+  %i.ao = getelementptr inbounds nuw [8 x i8], ptr %.pre99.pre, i64 %indvars.iv76 ; 2 uses
   %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !37 ; 2 uses
   %.not109 = icmp eq ptr %i.ap, null
   br i1 %.not109, label %bb.q, label %bb.p
@@ -358,11 +358,11 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   br i1 %exitcond80.not, label %._crit_edge33.thread, label %bb.o, !llvm.loop !76
 
 ._crit_edge33:                                    ; preds = %.loopexit68
-  %.not105 = icmp eq ptr %.pre92, null
+  %.not105 = icmp eq ptr %.pre99.pre, null
   br i1 %.not105, label %bb.r, label %._crit_edge33.thread
 
 ._crit_edge33.thread:                             ; preds = %bb.q, %._crit_edge33
-  call void @free(ptr noundef nonnull %.pre92) #10
+  call void @free(ptr noundef nonnull %.pre99.pre) #10
   store ptr null, ptr @nodeDistPages, align 8, !tbaa !35
   br label %bb.r
 
@@ -422,8 +422,8 @@ bb.y:                                             ; preds = %bb.x, %bb.w
 
 .preheader1:                                      ; preds = %bb.bl, %bb.y
   %i.aw = load i32, ptr @nodeDistPage, align 4, !tbaa !33 ; 2 uses
+  %.pre97.pre = load ptr, ptr @nodeDistPages, align 8, !tbaa !35 ; 3 uses
   %.not10125 = icmp slt i32 %i.aw, 0
-  %.pre91 = load ptr, ptr @nodeDistPages, align 8, !tbaa !35 ; 3 uses
   br i1 %.not10125, label %._crit_edge28, label %.lr.ph27
 
 .lr.ph27:                                         ; preds = %.preheader1
@@ -433,7 +433,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w
 
 bb.z:                                             ; preds = %.lr.ph27, %bb.ab
   %indvars.iv71 = phi i64 [ 0, %.lr.ph27 ], [ %indvars.iv.next72, %bb.ab ] ; 2 uses
-  %i.ay = getelementptr inbounds nuw [8 x i8], ptr %.pre91, i64 %indvars.iv71 ; 2 uses
+  %i.ay = getelementptr inbounds nuw [8 x i8], ptr %.pre97.pre, i64 %indvars.iv71 ; 2 uses
   %i.az = load ptr, ptr %i.ay, align 8, !tbaa !37 ; 2 uses
   %.not103 = icmp eq ptr %i.az, null
   br i1 %.not103, label %bb.ab, label %bb.aa
@@ -449,11 +449,11 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z
   br i1 %exitcond75.not, label %._crit_edge28.thread, label %bb.z, !llvm.loop !78
 
 ._crit_edge28:                                    ; preds = %.preheader1
-  %.not102 = icmp eq ptr %.pre91, null
+  %.not102 = icmp eq ptr %.pre97.pre, null
   br i1 %.not102, label %bb.ac, label %._crit_edge28.thread
 
 ._crit_edge28.thread:                             ; preds = %bb.ab, %._crit_edge28
-  call void @free(ptr noundef nonnull %.pre91) #10
+  call void @free(ptr noundef nonnull %.pre97.pre) #10
   store ptr null, ptr @nodeDistPages, align 8, !tbaa !35
   br label %bb.ac
 
@@ -504,8 +504,8 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
 
 .preheader2:                                      ; preds = %bb.ax, %bb.ai
   %i.bp = load i32, ptr @nodeDistPage, align 4, !tbaa !33 ; 2 uses
+  %.pre95.pre = load ptr, ptr @nodeDistPages, align 8, !tbaa !35 ; 3 uses
   %.not11423 = icmp slt i32 %i.bp, 0
-  %.pre = load ptr, ptr @nodeDistPages, align 8, !tbaa !35 ; 3 uses
   br i1 %.not11423, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.preheader2
@@ -515,7 +515,7 @@ bb.ai:                                            ; preds = %bb.ah, %bb.ag
 
 bb.aj:                                            ; preds = %.lr.ph, %bb.al
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.al ] ; 2 uses
-  %i.br = getelementptr inbounds nuw [8 x i8], ptr %.pre, i64 %indvars.iv ; 2 uses
+  %i.br = getelementptr inbounds nuw [8 x i8], ptr %.pre95.pre, i64 %indvars.iv ; 2 uses
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !37 ; 2 uses
   %.not116 = icmp eq ptr %i.bs, null
   br i1 %.not116, label %bb.al, label %bb.ak
@@ -531,11 +531,11 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   br i1 %exitcond.not, label %._crit_edge.thread, label %bb.aj, !llvm.loop !79
 
 ._crit_edge:                                      ; preds = %.preheader2
-  %.not115 = icmp eq ptr %.pre, null
+  %.not115 = icmp eq ptr %.pre95.pre, null
   br i1 %.not115, label %bb.am, label %._crit_edge.thread
 
 ._crit_edge.thread:                               ; preds = %bb.al, %._crit_edge
-  call void @free(ptr noundef nonnull %.pre) #10
+  call void @free(ptr noundef nonnull %.pre95.pre) #10
   store ptr null, ptr @nodeDistPages, align 8, !tbaa !35
   br label %bb.am
 
@@ -569,8 +569,8 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao
 
 bb.ar:                                            ; preds = %bb.af, %bb.ad, %bb.aq, %.critedge, %bb.b
   %.2 = phi i32 [ %.022, %bb.b ], [ %i.ca, %bb.aq ], [ %i.bf, %bb.ad ], [ %.022, %.critedge ], [ %.022, %bb.af ] ; 5 uses
-  %.pn.1 = ptrtoint ptr %i.r to i64               ; 2 uses
-  %.079.in.1 = xor i64 %5, %.pn.1                 ; 3 uses
+  %.pn.1 = ptrtoint ptr %6 to i64                 ; 2 uses
+  %.079.in.1 = xor i64 %7, %.pn.1                 ; 3 uses
   %.079.1 = inttoptr i64 %.079.in.1 to ptr        ; 2 uses
   %i.cb = and i64 %.pn.1, -2
   %i.cc = inttoptr i64 %i.cb to ptr               ; 3 uses
@@ -771,15 +771,15 @@ bb.h:                                             ; preds = %bb.g
   %i.u = call i32 @llvm.umin.i32(i32 %.059, i32 %i.t)
   br label %bb.i
 
-bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f
+bb.i:                                             ; preds = %bb.f, %bb.g, %bb.h
   %.057 = phi i32 [ %i.u, %bb.h ], [ %.059, %bb.g ], [ %.059, %bb.f ] ; 4 uses
-  %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 24
+  %i.v = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !57
-  %4 = and i64 %i.c, 1                            ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 16
-  %6 = load ptr, ptr %5, align 8, !tbaa !57
-  %i.x = ptrtoint ptr %6 to i64                   ; 4 uses
-  %i.y = xor i64 %4, %i.x
+  %4 = getelementptr inbounds nuw i8, ptr %i.e, i64 24
+  %5 = load ptr, ptr %4, align 8, !tbaa !57
+  %6 = and i64 %i.c, 1                            ; 2 uses
+  %i.x = ptrtoint ptr %i.w to i64                 ; 4 uses
+  %i.y = xor i64 %6, %i.x
   %i.z = inttoptr i64 %i.y to ptr
   %i.aa = and i64 %i.x, -2
   %i.ab = inttoptr i64 %i.aa to ptr               ; 2 uses
@@ -892,8 +892,8 @@ bb.aa:                                            ; preds = %bb.z
 
 bb.ab:                                            ; preds = %bb.w, %bb.v, %bb.aa, %bb.z, %bb.k, %bb.l
   %i.bl = phi ptr [ %i.as, %bb.w ], [ %i.as, %bb.v ], [ %i.as, %bb.aa ], [ %i.as, %bb.z ], [ %i.i, %bb.k ], [ %i.i, %bb.l ] ; 4 uses
-  %i.bm = ptrtoint ptr %i.w to i64                ; 4 uses
-  %i.bn = xor i64 %4, %i.bm
+  %i.bm = ptrtoint ptr %5 to i64                  ; 4 uses
+  %i.bn = xor i64 %6, %i.bm
   %i.bo = inttoptr i64 %i.bn to ptr
   %i.bp = and i64 %i.bm, -2
   %i.bq = inttoptr i64 %i.bp to ptr               ; 2 uses

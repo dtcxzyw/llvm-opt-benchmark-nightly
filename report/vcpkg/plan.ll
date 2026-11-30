@@ -204,11 +204,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i: ;
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !107
   %i.cr = load i8, ptr %i.cj, align 8, !tbaa !110
   store i8 %i.cr, ptr %i.cq, align 1, !tbaa !110
+  %.pre533 = load ptr, ptr %i.cp, align 8, !tbaa !107
   %i.cs = load i64, ptr %i.cl, align 8, !tbaa !106 ; 2 uses
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cp, i64 8
   store i64 %i.cs, ptr %i.ct, align 8, !tbaa !106
-  %40 = load ptr, ptr %i.cp, align 8, !tbaa !107
-  %i.cu = getelementptr inbounds nuw i8, ptr %40, i64 %i.cs
+  %i.cu = getelementptr inbounds nuw i8, ptr %.pre533, i64 %i.cs
   store i8 0, ptr %i.cu, align 1, !tbaa !110
   %.pre.i.i = load ptr, ptr %3, align 8, !tbaa !107
   br label %_ZN5vcpkg11PackageSpecaSEOS0_.exit
@@ -611,11 +611,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i: ;
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !107
   %i.be = load i8, ptr %i.aw, align 8, !tbaa !110
   store i8 %i.be, ptr %i.bd, align 1, !tbaa !110
+  %.pre152 = load ptr, ptr %i.bc, align 8, !tbaa !107
   %i.bf = load i64, ptr %i.ay, align 8, !tbaa !106 ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bc, i64 8
   store i64 %i.bf, ptr %i.bg, align 8, !tbaa !106
-  %23 = load ptr, ptr %i.bc, align 8, !tbaa !107
-  %i.bh = getelementptr inbounds nuw i8, ptr %23, i64 %i.bf
+  %i.bh = getelementptr inbounds nuw i8, ptr %.pre152, i64 %i.bf
   store i8 0, ptr %i.bh, align 1, !tbaa !110
   %.pre.i.i = load ptr, ptr %3, align 8, !tbaa !107
   br label %_ZN5vcpkg11PackageSpecaSEOS0_.exit
@@ -1018,11 +1018,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i: ;
   %i.df = load ptr, ptr %i.de, align 8, !tbaa !107
   %i.dg = load i8, ptr %i.cy, align 8, !tbaa !110
   store i8 %i.dg, ptr %i.df, align 1, !tbaa !110
+  %.pre136 = load ptr, ptr %i.de, align 8, !tbaa !107
   %i.dh = load i64, ptr %i.da, align 8, !tbaa !106 ; 2 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.de, i64 8
   store i64 %i.dh, ptr %i.di, align 8, !tbaa !106
-  %25 = load ptr, ptr %i.de, align 8, !tbaa !107
-  %i.dj = getelementptr inbounds nuw i8, ptr %25, i64 %i.dh
+  %i.dj = getelementptr inbounds nuw i8, ptr %.pre136, i64 %i.dh
   store i8 0, ptr %i.dj, align 1, !tbaa !110
   %.pre.i.i = load ptr, ptr %10, align 8, !tbaa !107
   br label %_ZN5vcpkg11PackageSpecaSEOS0_.exit
@@ -1425,11 +1425,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i: ;
   %i.df = load ptr, ptr %i.de, align 8, !tbaa !107
   %i.dg = load i8, ptr %i.cy, align 8, !tbaa !110
   store i8 %i.dg, ptr %i.df, align 1, !tbaa !110
+  %.pre146 = load ptr, ptr %i.de, align 8, !tbaa !107
   %i.dh = load i64, ptr %i.da, align 8, !tbaa !106 ; 2 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.de, i64 8
   store i64 %i.dh, ptr %i.di, align 8, !tbaa !106
-  %25 = load ptr, ptr %i.de, align 8, !tbaa !107
-  %i.dj = getelementptr inbounds nuw i8, ptr %25, i64 %i.dh
+  %i.dj = getelementptr inbounds nuw i8, ptr %.pre146, i64 %i.dh
   store i8 0, ptr %i.dj, align 1, !tbaa !110
   %.pre.i.i = load ptr, ptr %10, align 8, !tbaa !107
   br label %_ZN5vcpkg11PackageSpecaSEOS0_.exit
@@ -1832,11 +1832,11 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7_S_copyEPcPKcm.exit.i.i: ;
   %i.bd = load ptr, ptr %i.bc, align 8, !tbaa !107
   %i.be = load i8, ptr %i.aw, align 8, !tbaa !110
   store i8 %i.be, ptr %i.bd, align 1, !tbaa !110
+  %.pre136 = load ptr, ptr %i.bc, align 8, !tbaa !107
   %i.bf = load i64, ptr %i.ay, align 8, !tbaa !106 ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bc, i64 8
   store i64 %i.bf, ptr %i.bg, align 8, !tbaa !106
-  %25 = load ptr, ptr %i.bc, align 8, !tbaa !107
-  %i.bh = getelementptr inbounds nuw i8, ptr %25, i64 %i.bf
+  %i.bh = getelementptr inbounds nuw i8, ptr %.pre136, i64 %i.bf
   store i8 0, ptr %i.bh, align 1, !tbaa !110
   %.pre.i.i = load ptr, ptr %3, align 8, !tbaa !107
   br label %_ZN5vcpkg11PackageSpecaSEOS0_.exit

@@ -204,7 +204,7 @@ _ZN7testing8internal8EqHelper7CompareISt17basic_string_viewIcSt11char_traitsIcEE
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %4)
-  %i.y = load i8, ptr %4, align 8, !tbaa !32, !range !33, !noundef !34
+  %i.y = load i8, ptr %4, align 8, !tbaa !32, !range !33
   %i.z = trunc nuw i8 %i.y to i1
   br i1 %i.z, label %bb.u, label %bb.l
 
@@ -607,7 +607,7 @@ _ZN7testing8internal8EqHelper7CompareISt17basic_string_viewIcSt11char_traitsIcEE
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %4)
-  %i.y = load i8, ptr %4, align 8, !tbaa !32, !range !33, !noundef !34
+  %i.y = load i8, ptr %4, align 8, !tbaa !32, !range !33
   %i.z = trunc nuw i8 %i.y to i1
   br i1 %i.z, label %bb.u, label %bb.l
 
@@ -717,7 +717,7 @@ _ZN7testing8internal8EqHelper7CompareISt17basic_string_viewIcSt11char_traitsIcEE
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #11
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %7)
-  %i.aw = load i8, ptr %7, align 8, !tbaa !32, !range !33, !noundef !34
+  %i.aw = load i8, ptr %7, align 8, !tbaa !32, !range !33
   %i.ax = trunc nuw i8 %i.aw to i1
   br i1 %i.ax, label %bb.af, label %bb.w
 
@@ -827,7 +827,7 @@ _ZN7testing8internal8EqHelper7CompareISt17basic_string_viewIcSt11char_traitsIcEE
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #11
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %10)
-  %i.bu = load i8, ptr %10, align 8, !tbaa !32, !range !33, !noundef !34
+  %i.bu = load i8, ptr %10, align 8, !tbaa !32, !range !33
   %i.bv = trunc nuw i8 %i.bu to i1
   br i1 %i.bv, label %bb.aq, label %bb.ah
 
@@ -937,7 +937,7 @@ _ZN7testing8internal8EqHelper7CompareISt17basic_string_viewIcSt11char_traitsIcEE
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #11
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %13)
-  %i.cs = load i8, ptr %13, align 8, !tbaa !32, !range !33, !noundef !34
+  %i.cs = load i8, ptr %13, align 8, !tbaa !32, !range !33
   %i.ct = trunc nuw i8 %i.cs to i1
   br i1 %i.ct, label %bb.bb, label %bb.as
 
@@ -1047,7 +1047,7 @@ _ZN7testing8internal8EqHelper7CompareISt17basic_string_viewIcSt11char_traitsIcEE
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #11
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %16)
-  %i.dq = load i8, ptr %16, align 8, !tbaa !32, !range !33, !noundef !34
+  %i.dq = load i8, ptr %16, align 8, !tbaa !32, !range !33
   %i.dr = trunc nuw i8 %i.dq to i1
   br i1 %i.dr, label %bb.bm, label %bb.bd
 
@@ -1157,7 +1157,7 @@ _ZN7testing8internal8EqHelper7CompareISt17basic_string_viewIcSt11char_traitsIcEE
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #11
   call void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %19)
-  %i.eo = load i8, ptr %19, align 8, !tbaa !32, !range !33, !noundef !34
+  %i.eo = load i8, ptr %19, align 8, !tbaa !32, !range !33
   %i.ep = trunc nuw i8 %i.eo to i1
   br i1 %i.ep, label %bb.bx, label %bb.bo
 

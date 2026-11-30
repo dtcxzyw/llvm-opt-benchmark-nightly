@@ -204,9 +204,9 @@ bb.p:                                             ; preds = %bb.n, %.critedge.i
   %i.be = load i64, ptr %i.a, align 8, !tbaa !13, !noalias !38 ; 3 uses
   store i64 %i.be, ptr %i.aj, align 8, !tbaa !12, !noalias !38
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(32) %i.bd, ptr noundef nonnull align 1 dereferenceable(32) @.str.6, i64 32, i1 false), !noalias !38
+  %.pre.i = load ptr, ptr %2, align 8, !tbaa !35, !noalias !38
   store i64 %i.be, ptr %i.ak, align 8, !tbaa !33, !noalias !38
-  %8 = load ptr, ptr %2, align 8, !tbaa !35, !noalias !38
-  %i.bf = getelementptr inbounds nuw i8, ptr %8, i64 %i.be
+  %i.bf = getelementptr inbounds nuw i8, ptr %.pre.i, i64 %i.be
   store i8 0, ptr %i.bf, align 1, !tbaa !12, !noalias !38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17, !noalias !38
   invoke void @_ZN9grpc_core8LoadFileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr dead_on_unwind nonnull writable sret(%"class.absl::lts_20250512::StatusOr") align 8 %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i1 noundef zeroext true)
@@ -253,9 +253,9 @@ bb.s:                                             ; preds = %bb.r, %.critedge.1.
   %i.bp = load i64, ptr %i.a, align 8, !tbaa !13, !noalias !38 ; 3 uses
   store i64 %i.bp, ptr %i.aj, align 8, !tbaa !12, !noalias !38
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(22) %i.bo, ptr noundef nonnull align 1 dereferenceable(22) @.str.7, i64 22, i1 false), !noalias !38
+  %.pre31.i = load ptr, ptr %2, align 8, !tbaa !35, !noalias !38
   store i64 %i.bp, ptr %i.ak, align 8, !tbaa !33, !noalias !38
-  %9 = load ptr, ptr %2, align 8, !tbaa !35, !noalias !38
-  %i.bq = getelementptr inbounds nuw i8, ptr %9, i64 %i.bp
+  %i.bq = getelementptr inbounds nuw i8, ptr %.pre31.i, i64 %i.bp
   store i8 0, ptr %i.bq, align 1, !tbaa !12, !noalias !38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17, !noalias !38
   invoke void @_ZN9grpc_core8LoadFileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr dead_on_unwind nonnull writable sret(%"class.absl::lts_20250512::StatusOr") align 8 %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i1 noundef zeroext true)
@@ -302,9 +302,9 @@ bb.v:                                             ; preds = %bb.u, %.critedge.2.
   %i.ca = load i64, ptr %i.a, align 8, !tbaa !13, !noalias !38 ; 3 uses
   store i64 %i.ca, ptr %i.aj, align 8, !tbaa !12, !noalias !38
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(23) %i.bz, ptr noundef nonnull align 1 dereferenceable(23) @.str.8, i64 23, i1 false), !noalias !38
+  %.pre32.i = load ptr, ptr %2, align 8, !tbaa !35, !noalias !38
   store i64 %i.ca, ptr %i.ak, align 8, !tbaa !33, !noalias !38
-  %10 = load ptr, ptr %2, align 8, !tbaa !35, !noalias !38
-  %i.cb = getelementptr inbounds nuw i8, ptr %10, i64 %i.ca
+  %i.cb = getelementptr inbounds nuw i8, ptr %.pre32.i, i64 %i.ca
   store i8 0, ptr %i.cb, align 1, !tbaa !12, !noalias !38
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17, !noalias !38
   invoke void @_ZN9grpc_core8LoadFileERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEb(ptr dead_on_unwind nonnull writable sret(%"class.absl::lts_20250512::StatusOr") align 8 %1, ptr noundef nonnull align 8 dereferenceable(32) %2, i1 noundef zeroext true)
