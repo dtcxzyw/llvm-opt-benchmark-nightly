@@ -204,7 +204,7 @@ bb.a:
   %i.d = alloca [48 x i8], align 8                ; 14 uses
   %i.e = alloca [32 x i8], align 8                ; 12 uses
   %i.f = alloca [48 x i8], align 8                ; 14 uses
-  %i.g = alloca [4 x i8], align 2                 ; 32 uses
+  %i.g = alloca [4 x i8], align 2                 ; 34 uses
   %i.h = alloca [32 x i8], align 8                ; 4 uses
   %i.i = alloca [48 x i8], align 8                ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
@@ -227,7 +227,7 @@ bb.a:
   %.fr47 = freeze i64 %i.q
   %.not2.i = icmp eq i64 %.fr47, -1               ; 3 uses
   %i.r = getelementptr inbounds nuw i8, ptr %i.f, i64 32 ; 3 uses
-  %i.s = load ptr, ptr %i.j, align 8, !nonnull !5, !align !18, !noundef !5 ; 8 uses
+  %i.s = load ptr, ptr %i.j, align 8, !nonnull !5, !align !18, !noundef !5 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   br i1 %.not.i, label %bb.b, label %.split
 
@@ -258,11 +258,12 @@ bb.d:                                             ; preds = %.noexc3.us
 
 .noexc4.us:                                       ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !862
+  %.pre79 = load ptr, ptr %i.j, align 8
   br label %bb.e
 
 bb.e:                                             ; preds = %.noexc4.us, %bb.b
+  %2 = phi ptr [ %i.s, %bb.b ], [ %.pre79, %.noexc4.us ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %2 = load ptr, ptr %i.j, align 8, !nonnull !5, !align !18, !noundef !5 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   store i16 22, ptr %i.g, align 2, !noalias !862
   br i1 %.not1.i, label %.split22.us, label %bb.f
@@ -322,11 +323,12 @@ bb.j:                                             ; preds = %.noexc3.us26
 
 .noexc4.us27:                                     ; preds = %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !862
+  %.pre77 = load ptr, ptr %i.j, align 8
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.h, %.noexc4.us27
+  %3 = phi ptr [ %i.s, %bb.h ], [ %.pre77, %.noexc4.us27 ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %3 = load ptr, ptr %i.j, align 8, !nonnull !5, !align !18, !noundef !5 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   store i16 30, ptr %i.g, align 2, !noalias !862
   invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %3)
@@ -359,6 +361,8 @@ bb.l:                                             ; preds = %.noexc9.us.1
   br i1 %.not2.i, label %bb.m, label %bb.q
 
 bb.m:                                             ; preds = %.split.split
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   store i16 30, ptr %i.g, align 2, !noalias !862
   invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.s)
           to label %.noexc8.us36.1 unwind label %.split14.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !863
@@ -382,18 +386,18 @@ bb.n:                                             ; preds = %.noexc9.us37.1
 
 bb.o:                                             ; preds = %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !862
+  %.pre76 = load ptr, ptr %i.j, align 8           ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %4 = load ptr, ptr %i.j, align 8, !nonnull !5, !align !18, !noundef !5 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   store i16 22, ptr %i.g, align 2, !noalias !862
-  invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %4)
+  invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %.pre76)
           to label %.noexc5.us39.2 unwind label %.split14.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !863
 
 .noexc5.us39.2:                                   ; preds = %bb.o
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !862
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !862
   store i8 29, ptr %i.a, align 8, !noalias !862
-  invoke void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %4)
+  invoke void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %.pre76)
           to label %.noexc6.us40.2 unwind label %.split14.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !863
 
 .noexc6.us40.2:                                   ; preds = %.noexc5.us39.2
@@ -474,18 +478,18 @@ bb.s:                                             ; preds = %.split31.split.loop
 
 bb.t:                                             ; preds = %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !862
+  %.pre = load ptr, ptr %i.j, align 8             ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %5 = load ptr, ptr %i.j, align 8, !nonnull !5, !align !18, !noundef !5 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   store i16 30, ptr %i.g, align 2, !noalias !862
-  invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %5)
+  invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %.pre)
           to label %.noexc8.1 unwind label %.split14.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !863
 
 .noexc8.1:                                        ; preds = %bb.t
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !862
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !862
   store i8 29, ptr %i.c, align 8, !noalias !862
-  invoke void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %5)
+  invoke void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.c, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %.pre)
           to label %.noexc9.1 unwind label %.split14.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !863
 
 .noexc9.1:                                        ; preds = %.noexc8.1
@@ -500,18 +504,18 @@ bb.u:                                             ; preds = %.noexc9.1
 
 bb.v:                                             ; preds = %bb.u
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !862
+  %.pre75 = load ptr, ptr %i.j, align 8           ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %6 = load ptr, ptr %i.j, align 8, !nonnull !5, !align !18, !noundef !5 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   store i16 22, ptr %i.g, align 2, !noalias !862
-  invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %6)
+  invoke void @_RNvXsW_NtNtCs7ZUl82OSlxp_6rustls4msgs5enumsNtB5_13ExtensionTypeNtNtB7_5codec5Codec6encode(ptr noalias nofree noundef nonnull readonly align 2 captures(address, read_provenance) dereferenceable(4) %i.g, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %.pre75)
           to label %.noexc5.2 unwind label %.split14.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !863
 
 .noexc5.2:                                        ; preds = %bb.v
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !862
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !862
   store i8 29, ptr %i.a, align 8, !noalias !862
-  invoke void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %6)
+  invoke void @_RNvMsa_NtNtCs7ZUl82OSlxp_6rustls4msgs5codecNtB5_20LengthPrefixedBuffer3new(ptr noalias nofree noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %.pre75)
           to label %.noexc6.2 unwind label %.split14.split.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !863
 
 .noexc6.2:                                        ; preds = %.noexc5.2

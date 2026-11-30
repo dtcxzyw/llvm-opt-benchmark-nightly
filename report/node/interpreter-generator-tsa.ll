@@ -205,19 +205,20 @@ bb.eo:                                            ; preds = %_ZN2v88internal24Fe
   store i8 1, ptr %i.cf, align 8
   %i.bqj = load ptr, ptr %i.bb, align 8           ; 2 uses
   %i.bqk = icmp eq ptr %i.bqj, null
+  %.pre1154 = load ptr, ptr %5, align 8           ; 3 uses
   br i1 %i.bqk, label %_ZN2v88internal8compiler10turboshaft30TurboshaftAssemblerOpInterfaceINS2_9AssemblerINS_4base3tmp5list1IJNS0_21NumberBuiltinsReducerENS0_11interpreter22BytecodeHandlerReducerENS0_15BuiltinsReducerENS0_24FeedbackCollectorReducerENS2_22MachineLoweringReducerENS2_15VariableReducerENS2_13TSReducerBaseEEEEEEE4GotoEPNS2_5BlockE.exit.i.i164, label %bb.ep, !prof !26
 
 bb.ep:                                            ; preds = %bb.eo
-  %23 = load ptr, ptr %5, align 8                 ; 2 uses
-  %i.bql = getelementptr inbounds nuw i8, ptr %23, i64 52
+  %i.bql = getelementptr inbounds nuw i8, ptr %.pre1154, i64 52
   %i.bqm = load i32, ptr %i.bql, align 4
   %i.bqn = icmp ne i32 %i.bqm, -1
-  %i.bqo = call i32 @_ZN2v88internal8compiler10turboshaft15VariableReducerINS2_21EmitProjectionReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS0_21NumberBuiltinsReducerENS0_11interpreter22BytecodeHandlerReducerENS0_15BuiltinsReducerENS0_24FeedbackCollectorReducerENS2_22MachineLoweringReducerES3_S6_EEEEEEEEEEEE10ReduceGotoEPNS2_5BlockEb(ptr noundef nonnull align 8 dereferenceable(504) %0, ptr noundef nonnull %23, i1 noundef zeroext %i.bqn), !inline_history !3 ; 0 uses
+  %i.bqo = call i32 @_ZN2v88internal8compiler10turboshaft15VariableReducerINS2_21EmitProjectionReducerINS2_18GenericReducerBaseINS2_13TSReducerBaseINS2_11StackBottomINS_4base3tmp5list1IJNS0_21NumberBuiltinsReducerENS0_11interpreter22BytecodeHandlerReducerENS0_15BuiltinsReducerENS0_24FeedbackCollectorReducerENS2_22MachineLoweringReducerES3_S6_EEEEEEEEEEEE10ReduceGotoEPNS2_5BlockEb(ptr noundef nonnull align 8 dereferenceable(504) %0, ptr noundef nonnull %.pre1154, i1 noundef zeroext %i.bqn), !inline_history !3 ; 0 uses
+  %.pre1153 = load ptr, ptr %5, align 8
   br label %_ZN2v88internal8compiler10turboshaft30TurboshaftAssemblerOpInterfaceINS2_9AssemblerINS_4base3tmp5list1IJNS0_21NumberBuiltinsReducerENS0_11interpreter22BytecodeHandlerReducerENS0_15BuiltinsReducerENS0_24FeedbackCollectorReducerENS2_22MachineLoweringReducerENS2_15VariableReducerENS2_13TSReducerBaseEEEEEEE4GotoEPNS2_5BlockE.exit.i.i164
 
 _ZN2v88internal8compiler10turboshaft30TurboshaftAssemblerOpInterfaceINS2_9AssemblerINS_4base3tmp5list1IJNS0_21NumberBuiltinsReducerENS0_11interpreter22BytecodeHandlerReducerENS0_15BuiltinsReducerENS0_24FeedbackCollectorReducerENS2_22MachineLoweringReducerENS2_15VariableReducerENS2_13TSReducerBaseEEEEEEE4GotoEPNS2_5BlockE.exit.i.i164: ; preds = %bb.ep, %bb.eo
-  %24 = load ptr, ptr %5, align 8
-  %i.bqp = getelementptr inbounds nuw i8, ptr %24, i64 52
+  %23 = phi ptr [ %.pre1153, %bb.ep ], [ %.pre1154, %bb.eo ]
+  %i.bqp = getelementptr inbounds nuw i8, ptr %23, i64 52
   %i.bqq = load i32, ptr %i.bqp, align 4
   %.not.i.i.i165 = icmp eq i32 %i.bqq, -1
   br i1 %.not.i.i.i165, label %bb.er, label %bb.eq
