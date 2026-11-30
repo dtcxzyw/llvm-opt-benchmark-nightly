@@ -205,7 +205,7 @@ GetGamepadAxisMovement.exit588.thread:            ; preds = %bb.cx, %bb.cw, %Get
   %i.akd = fadd float %.sroa.212.0.copyload.i.i591, %i.ajw
   store <2 x float> %i.akc, ptr %i.afz, align 4
   store float %i.akd, ptr %.sroa.233.0..sroa_idx.i562, align 4
-  %.pre = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2148), align 4, !range !4
+  %.pre = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2148), align 4, !range !4, !noundef !5
   %i.ake = trunc nuw i8 %.pre to i1
   br i1 %i.ake, label %GetGamepadAxisMovement.exit588.thread.thread, label %GetGamepadAxisMovement.exit725.thread
 
@@ -353,7 +353,7 @@ GetGamepadAxisMovement.exit627.thread:            ; preds = %bb.dh, %bb.dg, %Get
   %i.amo = fadd float %.sroa.212.0.copyload.i.i.i630, %i.amh
   store <2 x float> %i.amn, ptr %i.afz, align 4
   store float %i.amo, ptr %.sroa.233.0..sroa_idx.i562, align 4
-  %.pre912 = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2148), align 4, !range !4
+  %.pre912 = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2148), align 4, !range !4, !noundef !5
   %i.amp = trunc nuw i8 %.pre912 to i1
   br i1 %i.amp, label %GetGamepadAxisMovement.exit627.thread.thread970, label %GetGamepadAxisMovement.exit725.thread
 
@@ -449,7 +449,7 @@ GetGamepadAxisMovement.exit686.thread:            ; preds = %bb.dp, %bb.do, %Get
   %i.aoc = fadd float %.sroa.212.0.copyload.i.i689, %i.anv
   store <2 x float> %i.aob, ptr %i.afz, align 4
   store float %i.aoc, ptr %.sroa.233.0..sroa_idx.i562, align 4
-  %.pre913 = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2148), align 4, !range !4
+  %.pre913 = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 2148), align 4, !range !4, !noundef !5
   %i.aod = trunc nuw i8 %.pre913 to i1
   br i1 %i.aod, label %GetGamepadAxisMovement.exit686.thread.thread971, label %GetGamepadAxisMovement.exit725.thread
 
@@ -852,7 +852,7 @@ bb.ad:                                            ; preds = %bb.y
   br label %bb.af
 
 bb.ae:                                            ; preds = %.critedge72
-  %.pre78 = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 12), align 4, !range !4
+  %.pre78 = load i8, ptr getelementptr inbounds nuw (i8, ptr @CORE, i64 12), align 4, !range !4, !noundef !5
   %i.cm = trunc nuw i8 %.pre78 to i1
   br i1 %i.cm, label %bb.af, label %bb.aq
 

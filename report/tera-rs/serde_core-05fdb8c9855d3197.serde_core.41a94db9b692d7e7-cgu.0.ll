@@ -202,8 +202,8 @@ bb.f:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !2137
     #dbg_value(ptr %i.t, !1966, !DIExpression(), !2113)
   store ptr %i.t, ptr %i.b, align 8, !dbg !2137, !captures !391
-  %.pre119 = load ptr, ptr %i.v, align 8, !dbg !2138
-  %.pre = load ptr, ptr %1, align 8, !dbg !2138
+  %.pre119 = load ptr, ptr %i.v, align 8, !dbg !2138, !nonnull !192, !align !390, !noundef !192
+  %.pre = load ptr, ptr %1, align 8, !dbg !2138, !nonnull !192, !noundef !192
     #dbg_value(ptr %i.b, !1970, !DIExpression(), !2114)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !2139
   store ptr %i.b, ptr %i.a, align 8, !dbg !2139

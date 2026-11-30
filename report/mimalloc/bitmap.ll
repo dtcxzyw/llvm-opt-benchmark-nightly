@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c, %bb.a
 
 mi_bchunk_clearN.exit.peel:                       ; preds = %.lr.ph
   %i.aa = call fastcc zeroext i1 @mi_bchunk_xsetNC(i1 noundef zeroext false, ptr noundef nonnull %i.o, i64 noundef range(i64 0, 512) %i.g, i64 noundef range(i64 1, 0) %i.n, ptr noundef null, ptr noundef nonnull %i.a) #15 ; 2 uses
-  %.pre = load i8, ptr %i.a, align 1, !tbaa !16, !range !17
+  %.pre = load i8, ptr %i.a, align 1, !tbaa !16, !range !17, !noundef !18
   %i.ab = trunc nuw i8 %.pre to i1
   br i1 %i.ab, label %bb.e, label %mi_bitmap_chunkmap_try_clear.exit.peel
 
@@ -335,7 +335,7 @@ mi_bitmap_chunkmap_try_clear.exit.peel:           ; preds = %.split, %mi_bchunk_
 
 mi_bchunk_clearN.exit:                            ; preds = %.peel.next
   %i.bo = call fastcc zeroext i1 @mi_bchunk_xsetNC(i1 noundef zeroext false, ptr noundef nonnull %i.bi, i64 noundef range(i64 0, 512) 0, i64 noundef range(i64 1, 0) %i.bh, ptr noundef null, ptr noundef nonnull %i.a) #15
-  %.pre40 = load i8, ptr %i.a, align 1, !tbaa !16, !range !17
+  %.pre40 = load i8, ptr %i.a, align 1, !tbaa !16, !range !17, !noundef !18
   %i.bp = trunc nuw i8 %.pre40 to i1
   %i.bq = select i1 %i.bo, i1 %.038, i1 false     ; 2 uses
   br i1 %i.bp, label %bb.s, label %mi_bitmap_chunkmap_try_clear.exit
@@ -738,7 +738,7 @@ bb.r:                                             ; preds = %mi_bchunk_try_clear
   br label %mi_bbitmap_chunkmap_set.exit
 
 mi_bchunk_try_clearN.exit.thread:                 ; preds = %mi_bchunk_try_clearN.exit
-  %.pre44 = load i8, ptr %i.b, align 1, !tbaa !16, !range !17
+  %.pre44 = load i8, ptr %i.b, align 1, !tbaa !16, !range !17, !noundef !18
   %i.bd = trunc nuw i8 %.pre44 to i1
   br i1 %i.bd, label %mi_bchunk_try_clearN.exit.thread.thread, label %mi_bbitmap_chunkmap_set.exit
 
