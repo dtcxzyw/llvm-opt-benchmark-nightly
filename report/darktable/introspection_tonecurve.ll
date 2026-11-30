@@ -205,7 +205,7 @@ to_log.exit485:                                   ; preds = %.thread587, %to_log
   %i.xu = fpext reassoc nsz arcp contract afn float %i.xt to double
   %i.xv = fsub reassoc nsz arcp contract afn float %.0.i479585, %.0.i475577583
   %i.xw = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.xv, float 0.000000e+00)
-  %i.xx = fpext nnan float %i.xw to double
+  %i.xx = fpext float %i.xw to double
   %i.xy = fmul reassoc nsz arcp contract afn double %i.xx, %i.lr
   call void @cairo_rectangle(ptr noundef %i.lg, double noundef %i.xu, double noundef 0.000000e+00, double noundef %i.xy, double noundef %i.uv) #22
   call void @cairo_fill(ptr noundef %i.lg) #22
@@ -353,7 +353,7 @@ to_log.exit506:                                   ; preds = %.thread604, %to_log
   %i.abo = fpext reassoc nsz arcp contract afn float %i.abn to double
   %i.abp = fsub reassoc nsz arcp contract afn float %.0.i500602, %.0.i496593600
   %i.abq = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.abp, float 0.000000e+00)
-  %i.abr = fpext nnan float %i.abq to double
+  %i.abr = fpext float %i.abq to double
   %i.abs = fmul reassoc nsz arcp contract afn double %i.abr, %i.lr
   %i.abt = sub nsw i32 0, %i.lk
   %i.abu = sitofp reassoc nsz arcp contract afn i32 %i.abt to double ; 2 uses

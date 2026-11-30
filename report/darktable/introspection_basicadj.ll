@@ -88,6 +88,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.58 = private unnamed_addr constant [30 x i8] c"[_get_auto_exp] black is NaN!\00", align 1
 @.str.59 = private unnamed_addr constant [31 x i8] c"[_get_auto_exp] bright is NaN!\00", align 1
 @.str.60 = private unnamed_addr constant [30 x i8] c"[_get_auto_exp] contr is NaN!\00", align 1
+@.str.61 = private unnamed_addr constant [32 x i8] c"[_get_auto_exp] hlcompr is NaN!\00", align 1
 @.str.63 = private unnamed_addr constant [6 x i8] c"float\00", align 1
 @.str.64 = private unnamed_addr constant [23 x i8] c"black level correction\00", align 1
 @.str.65 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
@@ -490,23 +491,32 @@ bb.bz:                                            ; preds = %bb.by
 bb.ca:                                            ; preds = %bb.bz, %bb.by
   %.2224.i.i = phi nsz float [ %i.wm, %bb.by ], [ 0.000000e+00, %bb.bz ] ; 2 uses
   %i.wr = fcmp ord float %i.wn, 0.000000e+00
-  br i1 %i.wr, label %_auto_exposure.exit, label %bb.cb
+  br i1 %i.wr, label %6, label %bb.cb
 
 bb.cb:                                            ; preds = %bb.ca
   call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.60) #23
+  br label %6
+
+6:                                                ; preds = %bb.cb, %bb.ca
+  %.1226.i.i = phi nsz float [ %i.wn, %bb.ca ], [ 0.000000e+00, %bb.cb ] ; 2 uses
+  %7 = fcmp ord float %i.ss, 0.000000e+00
+  br i1 %7, label %_auto_exposure.exit, label %8
+
+8:                                                ; preds = %6
+  call void (ptr, ...) @dt_print_ext(ptr noundef nonnull @.str.61) #23
   br label %_auto_exposure.exit
 
-_auto_exposure.exit:                              ; preds = %middle.block, %._crit_edge.i14.i, %.preheader334.i.i, %._crit_edge350.i.i, %.preheader.i.i, %bb.ca, %bb.cb
-  %.2224326.i.i = phi float [ %.2224.i.i, %bb.ca ], [ %.2224.i.i, %bb.cb ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
-  %.2304312325.i.i = phi float [ %.2.i.i, %bb.ca ], [ %.2.i.i, %bb.cb ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
-  %.0227290303313324.i.i = phi float [ %i.ss, %bb.ca ], [ %i.ss, %bb.cb ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
-  %.1221315323.i.i = phi float [ %.1221.i.i, %bb.ca ], [ %.1221.i.i, %bb.cb ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
-  %.1226.i.i.a = phi nsz float [ %i.wn, %bb.ca ], [ 0.000000e+00, %bb.cb ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
-  store float %.2304312325.i.i, ptr %i.ch, align 4, !tbaa !12
-  store float %.1221315323.i.i, ptr %i.m, align 8, !tbaa !12
-  store float %.2224326.i.i, ptr %i.ci, align 4, !tbaa !12
-  store float %.1226.i.i.a, ptr %i.cj, align 8, !tbaa !12
-  store float %.0227290303313324.i.i, ptr %i.ck, align 8, !tbaa !12
+_auto_exposure.exit:                              ; preds = %middle.block, %._crit_edge.i14.i, %.preheader334.i.i, %._crit_edge350.i.i, %.preheader.i.i, %6, %8
+  %.2224326.i.i = phi float [ %.1226.i.i, %6 ], [ %.1226.i.i, %8 ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
+  %.2304312325.i.i = phi float [ %.1221.i.i, %6 ], [ %.1221.i.i, %8 ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
+  %.0227290303313324.i.i = phi float [ %.2.i.i, %6 ], [ %.2.i.i, %8 ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
+  %.1221315323.i.i = phi float [ %.2224.i.i, %6 ], [ %.2224.i.i, %8 ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
+  %.1226.i.i.a = phi nsz float [ %i.ss, %6 ], [ 0.000000e+00, %8 ], [ 0.000000e+00, %._crit_edge.i14.i ], [ 0.000000e+00, %._crit_edge350.i.i ], [ 0.000000e+00, %.preheader.i.i ], [ 0.000000e+00, %middle.block ], [ 0.000000e+00, %.preheader334.i.i ]
+  store float %.0227290303313324.i.i, ptr %i.ch, align 4, !tbaa !12
+  store float %.2304312325.i.i, ptr %i.m, align 8, !tbaa !12
+  store float %.1221315323.i.i, ptr %i.ci, align 4, !tbaa !12
+  store float %.2224326.i.i, ptr %i.cj, align 8, !tbaa !12
+  store float %.1226.i.i.a, ptr %i.ck, align 8, !tbaa !12
   store float 0.000000e+00, ptr %i.cl, align 4, !tbaa !12
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @free(ptr noundef nonnull %i.cm) #23

@@ -204,17 +204,17 @@ bb.d:                                             ; preds = %bb.b
 
 bb.e:                                             ; preds = %bb.d
   %i.h = tail call nsz float @llvm.minnum.f32(float %spec.store.select4.i, float 7.000000e+00)
-  %i.i = fadd nnan ninf float %i.h, -2.500000e+00
-  %i.j = tail call nnan nsz float @llvm.maxnum.f32(float %i.i, float 0.000000e+00)
+  %i.i = fadd ninf float %i.h, -2.500000e+00
+  %i.j = tail call nsz float @llvm.maxnum.f32(float %i.i, float 0.000000e+00)
   %i.k = insertelement <2 x float> poison, float %spec.store.select4.i, i64 0
   %i.l = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> zeroinitializer
   %i.m = tail call nsz <2 x float> @llvm.minnum.v2f32(<2 x float> %i.l, <2 x float> <float 2.000000e+01, float f0x7F7FFFFF>)
-  %i.n = fadd nnan ninf <2 x float> %i.m, <float -7.000000e+00, float -2.000000e+01>
-  %5 = tail call nnan nsz <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.n, <2 x float> zeroinitializer)
-  %6 = insertelement <4 x float> <float 1.000000e+00, float poison, float poison, float poison>, float %i.j, i64 1
-  %i.o = shufflevector <2 x float> %5, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %i.p = shufflevector <4 x float> %6, <4 x float> %i.o, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  %i.q = fmul nnan <4 x float> %i.p, <float 1.000000e+00, float 1.500000e-01, float 1.000000e-01, float 5.000000e-02>
+  %i.n = fadd ninf <2 x float> %i.m, <float -7.000000e+00, float -2.000000e+01>
+  %5 = insertelement <4 x float> <float 1.000000e+00, float poison, float poison, float poison>, float %i.j, i64 1
+  %6 = tail call nsz <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.n, <2 x float> zeroinitializer)
+  %i.o = shufflevector <2 x float> %6, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.p = shufflevector <4 x float> %5, <4 x float> %i.o, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %i.q = fmul <4 x float> %i.p, <float 1.000000e+00, float 1.500000e-01, float 1.000000e-01, float 5.000000e-02>
   %i.r = tail call float @llvm.vector.reduce.fadd.v4f32(float -0.000000e+00, <4 x float> %i.q)
   br label %_ZN4anki9scheduler6states4fuzz23constrained_fuzz_bounds17ha023cefcae0a7c52E.exit
 
@@ -293,17 +293,17 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.g = tail call nsz float @llvm.minnum.f32(float %spec.store.select4, float 7.000000e+00)
-  %i.h = fadd nnan ninf float %i.g, -2.500000e+00
-  %i.i = tail call nnan nsz float @llvm.maxnum.f32(float %i.h, float 0.000000e+00)
+  %i.h = fadd ninf float %i.g, -2.500000e+00
+  %i.i = tail call nsz float @llvm.maxnum.f32(float %i.h, float 0.000000e+00)
   %i.j = insertelement <2 x float> poison, float %spec.store.select4, i64 0
   %i.k = shufflevector <2 x float> %i.j, <2 x float> poison, <2 x i32> zeroinitializer
   %i.l = tail call nsz <2 x float> @llvm.minnum.v2f32(<2 x float> %i.k, <2 x float> <float 2.000000e+01, float f0x7F7FFFFF>)
-  %i.m = fadd nnan ninf <2 x float> %i.l, <float -7.000000e+00, float -2.000000e+01>
-  %3 = tail call nnan nsz <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.m, <2 x float> zeroinitializer)
-  %4 = insertelement <4 x float> <float 1.000000e+00, float poison, float poison, float poison>, float %i.i, i64 1
-  %i.n = shufflevector <2 x float> %3, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %i.o = shufflevector <4 x float> %4, <4 x float> %i.n, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  %i.p = fmul nnan <4 x float> %i.o, <float 1.000000e+00, float 1.500000e-01, float 1.000000e-01, float 5.000000e-02>
+  %i.m = fadd ninf <2 x float> %i.l, <float -7.000000e+00, float -2.000000e+01>
+  %3 = insertelement <4 x float> <float 1.000000e+00, float poison, float poison, float poison>, float %i.i, i64 1
+  %4 = tail call nsz <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.m, <2 x float> zeroinitializer)
+  %i.n = shufflevector <2 x float> %4, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.o = shufflevector <4 x float> %3, <4 x float> %i.n, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %i.p = fmul <4 x float> %i.o, <float 1.000000e+00, float 1.500000e-01, float 1.000000e-01, float 5.000000e-02>
   %i.q = tail call float @llvm.vector.reduce.fadd.v4f32(float -0.000000e+00, <4 x float> %i.p)
   br label %_ZN4anki9scheduler6states4fuzz11fuzz_bounds17he68cab735a46ad0cE.exit
 
@@ -356,17 +356,17 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.c
   %i.h = tail call nsz float @llvm.minnum.f32(float %spec.store.select4.i, float 7.000000e+00)
-  %i.i = fadd nnan ninf float %i.h, -2.500000e+00
-  %i.j = tail call nnan nsz float @llvm.maxnum.f32(float %i.i, float 0.000000e+00)
+  %i.i = fadd ninf float %i.h, -2.500000e+00
+  %i.j = tail call nsz float @llvm.maxnum.f32(float %i.i, float 0.000000e+00)
   %i.k = insertelement <2 x float> poison, float %spec.store.select4.i, i64 0
   %i.l = shufflevector <2 x float> %i.k, <2 x float> poison, <2 x i32> zeroinitializer
   %i.m = tail call nsz <2 x float> @llvm.minnum.v2f32(<2 x float> %i.l, <2 x float> <float 2.000000e+01, float f0x7F7FFFFF>)
-  %i.n = fadd nnan ninf <2 x float> %i.m, <float -7.000000e+00, float -2.000000e+01>
-  %3 = tail call nnan nsz <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.n, <2 x float> zeroinitializer)
-  %4 = insertelement <4 x float> <float 1.000000e+00, float poison, float poison, float poison>, float %i.j, i64 1
-  %i.o = shufflevector <2 x float> %3, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %i.p = shufflevector <4 x float> %4, <4 x float> %i.o, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  %i.q = fmul nnan <4 x float> %i.p, <float 1.000000e+00, float 1.500000e-01, float 1.000000e-01, float 5.000000e-02>
+  %i.n = fadd ninf <2 x float> %i.m, <float -7.000000e+00, float -2.000000e+01>
+  %3 = insertelement <4 x float> <float 1.000000e+00, float poison, float poison, float poison>, float %i.j, i64 1
+  %4 = tail call nsz <2 x float> @llvm.maxnum.v2f32(<2 x float> %i.n, <2 x float> zeroinitializer)
+  %i.o = shufflevector <2 x float> %4, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %i.p = shufflevector <4 x float> %3, <4 x float> %i.o, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %i.q = fmul <4 x float> %i.p, <float 1.000000e+00, float 1.500000e-01, float 1.000000e-01, float 5.000000e-02>
   %i.r = tail call float @llvm.vector.reduce.fadd.v4f32(float -0.000000e+00, <4 x float> %i.q)
   br label %_ZN4anki9scheduler6states4fuzz23constrained_fuzz_bounds17ha023cefcae0a7c52E.exit
 

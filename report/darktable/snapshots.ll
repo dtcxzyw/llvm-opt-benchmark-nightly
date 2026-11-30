@@ -204,13 +204,13 @@ bb.ai:                                            ; preds = %bb.ah
   %i.fm = getelementptr inbounds nuw i8, ptr %.val, i64 1584
   %i.fn = load double, ptr %i.fm, align 8, !tbaa !112
   %i.fo = fmul reassoc nsz arcp contract afn double %i.fn, %i.fh
-  %i.fp = fmul reassoc nnan nsz arcp contract afn double %i.fj, 5.000000e-01 ; 2 uses
+  %i.fp = fmul reassoc nsz arcp contract afn double %i.fj, 5.000000e-01 ; 2 uses
   %i.fq = fsub reassoc nsz arcp contract afn double %i.fo, %i.fp
   br label %_get_rotation_area.exit
 
 bb.aj:                                            ; preds = %bb.ah
   %i.fr = fmul reassoc nsz arcp contract afn double %i.fh, 5.000000e-01
-  %i.fs = fmul reassoc nnan nsz arcp contract afn double %i.fj, 5.000000e-01 ; 2 uses
+  %i.fs = fmul reassoc nsz arcp contract afn double %i.fj, 5.000000e-01 ; 2 uses
   %i.ft = fsub reassoc nsz arcp contract afn double %i.fr, %i.fs
   %i.fu = getelementptr inbounds nuw i8, ptr %.val, i64 1576
   %i.fv = load double, ptr %i.fu, align 8, !tbaa !111
@@ -613,13 +613,13 @@ bb.f:                                             ; preds = %bb.e
   %i.x = getelementptr inbounds nuw i8, ptr %i.b, i64 1584
   %i.y = load double, ptr %i.x, align 8, !tbaa !112
   %i.z = fmul reassoc nsz arcp contract afn double %i.y, %i.q
-  %i.aa = fmul reassoc nnan nsz arcp contract afn double %i.u, 5.000000e-01 ; 2 uses
+  %i.aa = fmul reassoc nsz arcp contract afn double %i.u, 5.000000e-01 ; 2 uses
   %i.ab = fsub reassoc nsz arcp contract afn double %i.z, %i.aa
   br label %_get_rotation_area.exit
 
 bb.g:                                             ; preds = %bb.e
   %i.ac = fmul reassoc nsz arcp contract afn double %i.q, 5.000000e-01
-  %i.ad = fmul reassoc nnan nsz arcp contract afn double %i.u, 5.000000e-01 ; 2 uses
+  %i.ad = fmul reassoc nsz arcp contract afn double %i.u, 5.000000e-01 ; 2 uses
   %i.ae = fsub reassoc nsz arcp contract afn double %i.ac, %i.ad
   %i.af = getelementptr inbounds nuw i8, ptr %i.b, i64 1576
   %i.ag = load double, ptr %i.af, align 8, !tbaa !111

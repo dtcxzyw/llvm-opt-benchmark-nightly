@@ -205,7 +205,7 @@ begin_hunk_0_@ggml_compute_forward_l2_norm:bb.a
   %i.ek = fptrunc nsz double %.lcssa160 to float
   %i.el = tail call nsz float @sqrtf(float noundef %i.ek) #18
   %i.em = tail call nsz float @llvm.maxnum.f32(float %i.el, float %.0.copyload.i)
-  %i.en = fdiv nnan float 1.000000e+00, %i.em     ; 6 uses
+  %i.en = fdiv float 1.000000e+00, %i.em          ; 6 uses
   %i.eo = mul i64 %.096123.i.us.us.us, %i.aa
   %gep226.i.us.us.us = getelementptr i8, ptr %gep228.i.us.us, i64 %i.eo ; 7 uses
   %brmerge = select i1 %min.iters.check, i1 true, i1 %i.bf
@@ -608,7 +608,7 @@ iter.check103:                                    ; preds = %bb.f, %iter.check10
   %i.rn = fptrunc nsz double %.lcssa156 to float
   %i.ro = tail call nsz float @sqrtf(float noundef %i.rn) #18
   %i.rp = tail call nsz float @llvm.maxnum.f32(float %i.ro, float %.0.copyload.i)
-  %i.rq = fdiv nnan float 1.000000e+00, %i.rp     ; 3 uses
+  %i.rq = fdiv float 1.000000e+00, %i.rp          ; 3 uses
   %i.rr = load ptr, ptr %i.an, align 8, !tbaa !36
   %i.rs = mul i64 %.096123.us.us.us.us.us145.us.i, %i.aa
   %i.rt = getelementptr inbounds nuw i8, ptr %i.rr, i64 %i.rs
