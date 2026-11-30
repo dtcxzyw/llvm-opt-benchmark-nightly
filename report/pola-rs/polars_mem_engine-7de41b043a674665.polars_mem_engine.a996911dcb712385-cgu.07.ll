@@ -204,12 +204,16 @@ bb.a:
   br label %.lr.ph, !dbg !2733
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit
-  %.sroa.0.022 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.08.0.copyload, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.0.022 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.08.0.copyload, %.lr.ph.preheader ] ; 3 uses
   %.sroa.6.021 = phi ptr [ %.sroa.6.1, %.loopexit ], [ %.sroa.4.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.86.020 = phi i16 [ %i.l, %.loopexit ], [ %.sroa.69.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.107.019 = phi i64 [ %i.o, %.loopexit ], [ %.sroa.810.0.copyload, %.lr.ph.preheader ]
   %.not11.i.i = icmp eq i16 %.sroa.86.020, 0, !dbg !2734
-  br i1 %.not11.i.i, label %.lr.ph.i.i, label %.loopexit, !dbg !2733
+  br i1 %.not11.i.i, label %.lr.ph.i.i, label %._crit_edge18.i.i, !dbg !2733
+
+._crit_edge18.i.i:                                ; preds = %.lr.ph
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.022) ]
+  br label %.loopexit, !dbg !2733
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph, %.lr.ph.i.i
   %i.d = phi ptr [ %i.h, %.lr.ph.i.i ], [ %.sroa.6.021, %.lr.ph ], !dbg !2735 ; 2 uses
@@ -222,10 +226,10 @@ bb.a:
   %.not.i.i = icmp eq i16 %.cast.i.i, 0, !dbg !2734
   br i1 %.not.i.i, label %.lr.ph.i.i, label %.loopexit, !dbg !2733
 
-.loopexit:                                        ; preds = %.lr.ph.i.i, %.lr.ph
-  %.sroa.6.1 = phi ptr [ %.sroa.6.021, %.lr.ph ], [ %i.h, %.lr.ph.i.i ], !dbg !2741
-  %.sroa.0.1 = phi ptr [ %.sroa.0.022, %.lr.ph ], [ %i.g, %.lr.ph.i.i ], !dbg !2741 ; 2 uses
-  %.lcssa.i.i = phi i16 [ %.sroa.86.020, %.lr.ph ], [ %.cast.i.i, %.lr.ph.i.i ], !dbg !2740 ; 3 uses
+.loopexit:                                        ; preds = %.lr.ph.i.i, %._crit_edge18.i.i
+  %.sroa.6.1 = phi ptr [ %.sroa.6.021, %._crit_edge18.i.i ], [ %i.h, %.lr.ph.i.i ], !dbg !2741
+  %.sroa.0.1 = phi ptr [ %.sroa.0.022, %._crit_edge18.i.i ], [ %i.g, %.lr.ph.i.i ], !dbg !2741 ; 2 uses
+  %.lcssa.i.i = phi i16 [ %.sroa.86.020, %._crit_edge18.i.i ], [ %.cast.i.i, %.lr.ph.i.i ], !dbg !2740 ; 3 uses
   %i.i = add i16 %.lcssa.i.i, -1, !dbg !2742
   %i.j = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.lcssa.i.i, i1 true), !dbg !2743
   %i.k = zext nneg i16 %i.j to i64, !dbg !2744
@@ -628,7 +632,7 @@ _RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core
   %i.a = load i64, ptr %0, align 8, !dbg !24764, !alias.scope !24760, !noundef !1462 ; 2 uses
   %.val.i = load ptr, ptr %1, align 8, !dbg !24765, !noalias !24761, !align !1641, !noundef !1462 ; 2 uses
   %i.b = icmp ne ptr %.val.i, null, !dbg !24766   ; 2 uses
-  %.pre = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !24767, !noalias !1462 ; 2 uses
+  %.pre = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !24767, !noalias !1462, !noundef !1462 ; 2 uses
   br i1 %i.b, label %bb.a, label %_RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher8write_u8.exit.i.i._RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher6finish.exit_crit_edge, !dbg !24768
 
 _RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher8write_u8.exit.i.i._RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher6finish.exit_crit_edge: ; preds = %_RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher8write_u8.exit.i.i
@@ -1031,7 +1035,7 @@ bb.q:                                             ; preds = %.noexc15
   call void @llvm.experimental.noalias.scope.decl(metadata !29016), !dbg !29119
   %i.cf = load i64, ptr %i.ce, align 8, !dbg !29120, !alias.scope !29017, !noalias !29014, !noundef !1462 ; 2 uses
   %i.cg = icmp ne ptr %.sroa.3.0.i.pn.i.ph.i, null, !dbg !29121 ; 3 uses
-  %.pre.i.i.i.i.i.i = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !29122, !noalias !29018 ; 2 uses
+  %.pre.i.i.i.i.i.i = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !29122, !noalias !29018, !noundef !1462 ; 2 uses
   br i1 %i.cg, label %bb.r, label %_RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher8write_u8.exit.i.i._RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher6finish.exit_crit_edge.i.i.i.i.i.i, !dbg !29123
 
 _RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher8write_u8.exit.i.i._RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core4hash6Hasher6finish.exit_crit_edge.i.i.i.i.i.i: ; preds = %bb.q
@@ -1434,7 +1438,7 @@ bb.y:                                             ; preds = %.split21.us.i.i.i.i
   %i.gn = zext nneg i16 %i.gm to i64, !dbg !39722 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !39723
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.gn
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !39724, !noalias !39567
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !39724, !noalias !39567, !noundef !1462
   br label %bb.z, !dbg !39725
 
 bb.z:                                             ; preds = %bb.y, %.split21.us.i.i.i.i.i.i.i
@@ -1837,7 +1841,7 @@ bb.u:                                             ; preds = %.split20.us.i.i.i.i
   %i.fj = zext nneg i16 %i.fi to i64, !dbg !40235 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !40236
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.fj
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !40237, !noalias !40082
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !40237, !noalias !40082, !noundef !1462
   br label %bb.v, !dbg !40238
 
 bb.v:                                             ; preds = %bb.u, %.split20.us.i.i.i.i.i.i.i
@@ -2240,7 +2244,7 @@ bb.u:                                             ; preds = %.split20.us.i.i.i.i
   %i.fg = zext nneg i16 %i.ff to i64, !dbg !40745 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !40746
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.fg
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !40747, !noalias !40595
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !40747, !noalias !40595, !noundef !1462
   br label %bb.v, !dbg !40748
 
 bb.v:                                             ; preds = %bb.u, %.split20.us.i.i.i.i.i.i.i
@@ -2643,7 +2647,7 @@ bb.u:                                             ; preds = %.split20.us.i.i.i.i
   %i.fc = zext nneg i16 %i.fb to i64, !dbg !41257 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !41258
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.fc
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !41259, !noalias !41111
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !41259, !noalias !41111, !noundef !1462
   br label %bb.v, !dbg !41260
 
 bb.v:                                             ; preds = %bb.u, %.split20.us.i.i.i.i.i.i.i
@@ -3046,7 +3050,7 @@ bb.u:                                             ; preds = %.split20.us.i.i.i.i
   %i.fc = zext nneg i16 %i.fb to i64, !dbg !41769 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !41770
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.fc
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !41771, !noalias !41623
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !41771, !noalias !41623, !noundef !1462
   br label %bb.v, !dbg !41772
 
 bb.v:                                             ; preds = %bb.u, %.split20.us.i.i.i.i.i.i.i
@@ -3312,7 +3316,7 @@ _RNvXs_NtCsk79RHlfmHDk_8foldhash7qualityNtB4_10FoldHasherNtNtCscgRAwXFJnXP_4core
   call void @llvm.experimental.noalias.scope.decl(metadata !42124), !dbg !42222
   call void @llvm.experimental.noalias.scope.decl(metadata !42125), !dbg !42223
   %i.by = load i64, ptr %i.v, align 8, !dbg !42224, !alias.scope !42126, !noalias !42121, !noundef !1462
-  %.pre.i.i.i.i.i.i.i = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !42225, !noalias !42127
+  %.pre.i.i.i.i.i.i.i = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !42225, !noalias !42127, !noundef !1462
   %.pre11.i.i.i.i.i.i.i = zext i64 %.pre.i.i.i.i.i.i.i to i128, !dbg !42226
   br label %_RINvYNtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateNtNtCscgRAwXFJnXP_4core4hash11BuildHasher8hash_oneRINtNtCs2mZqlW55729_12polars_utils9total_ord12TotalOrdWrapINtNtBT_6option6OptionRoEEECseyIfFeUOWMb_17polars_mem_engine.exit.i.i.i.i.i.i, !dbg !42227
 
@@ -3320,7 +3324,7 @@ bb.o:                                             ; preds = %bb.m
   call void @llvm.experimental.noalias.scope.decl(metadata !42128), !dbg !42222
   call void @llvm.experimental.noalias.scope.decl(metadata !42129), !dbg !42223
   %i.bz = load i64, ptr %i.v, align 8, !dbg !42224, !alias.scope !42130, !noalias !42121, !noundef !1462
-  %.pre.i.i3.i.i.i.i.i = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !42225, !noalias !42131
+  %.pre.i.i3.i.i.i.i.i = load i64, ptr @_RNvNtNtCsk79RHlfmHDk_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !dbg !42225, !noalias !42131, !noundef !1462
   %i.ca = load i128, ptr %.sroa.3.0.i.pn.i.ph.i.i.i, align 16, !dbg !42228, !alias.scope !42132, !noalias !42133, !noundef !1462 ; 2 uses
   %i.cb = trunc i128 %i.ca to i64, !dbg !42229
   %i.cc = lshr i128 %i.ca, 64, !dbg !42230
@@ -3516,7 +3520,7 @@ bb.v:                                             ; preds = %.split20.us.i.i.i.i
   %i.fj = zext nneg i16 %i.fi to i64, !dbg !42298 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !42299
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.fj
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !42300, !noalias !42143
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !42300, !noalias !42143, !noundef !1462
   br label %bb.w, !dbg !42301
 
 bb.w:                                             ; preds = %bb.v, %.split20.us.i.i.i.i.i.i.i
@@ -3919,7 +3923,7 @@ bb.u:                                             ; preds = %.split20.us.i.i.i.i
   %i.fc = zext nneg i16 %i.fb to i64, !dbg !42810 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !42811
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.fc
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !42812, !noalias !42664
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !42812, !noalias !42664, !noundef !1462
   br label %bb.v, !dbg !42813
 
 bb.v:                                             ; preds = %bb.u, %.split20.us.i.i.i.i.i.i.i
@@ -4322,7 +4326,7 @@ bb.u:                                             ; preds = %.split20.us.i.i.i.i
   %i.ff = zext nneg i16 %i.fe to i64, !dbg !43325 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i.i.i), !dbg !43326
   %.phi.trans.insert.i.i.i4.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i.i.i, i64 %i.ff
-  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !43327, !noalias !43176
+  %.pre.i.i.i5.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i4.i.i.i, align 1, !dbg !43327, !noalias !43176, !noundef !1462
   br label %bb.v, !dbg !43328
 
 bb.v:                                             ; preds = %bb.u, %.split20.us.i.i.i.i.i.i.i
@@ -4629,7 +4633,7 @@ bb.l:                                             ; preds = %.split21.us.i.i.i.i
   %i.dm = zext nneg i16 %i.dl to i64, !dbg !43698 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !43699
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.dm
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !43700, !noalias !43600
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !43700, !noalias !43600, !noundef !1462
   br label %bb.m, !dbg !43701
 
 bb.m:                                             ; preds = %bb.l, %.split21.us.i.i.i.i.i
@@ -4951,7 +4955,7 @@ bb.n:                                             ; preds = %.split21.us.i.i.i.i
   %i.dl = zext nneg i16 %i.dk to i64, !dbg !44079 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !44080
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.dl
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !44081, !noalias !43982
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !44081, !noalias !43982, !noundef !1462
   br label %bb.o, !dbg !44082
 
 bb.o:                                             ; preds = %bb.n, %.split21.us.i.i.i.i.i
@@ -5176,7 +5180,7 @@ bb.k:                                             ; preds = %bb.j
   %i.cd = zext nneg i16 %i.cc to i64, !dbg !44434 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !44435
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.cd
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !44436, !noalias !44343
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !44436, !noalias !44343, !noundef !1462
   br label %bb.l, !dbg !44437
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -5398,7 +5402,7 @@ bb.k:                                             ; preds = %bb.j
   %i.ce = zext nneg i16 %i.cd to i64, !dbg !44790 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !44791
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.ce
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !44792, !noalias !44698
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !44792, !noalias !44698, !noundef !1462
   br label %bb.l, !dbg !44793
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -5612,7 +5616,7 @@ bb.k:                                             ; preds = %bb.j
   %i.by = zext nneg i16 %i.bx to i64, !dbg !45131 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !45132
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.by
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !45133, !noalias !45044
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !45133, !noalias !45044, !noundef !1462
   br label %bb.l, !dbg !45134
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -5827,7 +5831,7 @@ bb.k:                                             ; preds = %bb.j
   %i.by = zext nneg i16 %i.bx to i64, !dbg !45472 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !45473
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.by
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !45474, !noalias !45385
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !45474, !noalias !45385, !noundef !1462
   br label %bb.l, !dbg !45475
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -6046,7 +6050,7 @@ bb.k:                                             ; preds = %bb.j
   %i.cc = zext nneg i16 %i.cb to i64, !dbg !45825 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !45826
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.cc
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !45827, !noalias !45736
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !45827, !noalias !45736, !noundef !1462
   br label %bb.l, !dbg !45828
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -6261,7 +6265,7 @@ bb.k:                                             ; preds = %bb.j
   %i.by = zext nneg i16 %i.bx to i64, !dbg !46166 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !46167
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.by
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !46168, !noalias !46079
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !46168, !noalias !46079, !noundef !1462
   br label %bb.l, !dbg !46169
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -6475,7 +6479,7 @@ bb.k:                                             ; preds = %bb.j
   %i.bx = zext nneg i16 %i.bw to i64, !dbg !46506 ; 2 uses
   call void @llvm.assume(i1 %.not.i23.i.i.i.i.i.i), !dbg !46507
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.i, i64 %i.bx
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !46508, !noalias !46420
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !dbg !46508, !noalias !46420, !noundef !1462
   br label %bb.l, !dbg !46509
 
 bb.l:                                             ; preds = %bb.k, %bb.j

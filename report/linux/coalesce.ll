@@ -204,7 +204,7 @@ ethnl_update_u8.exit:                             ; preds = %ethnl_update_bool32
   br i1 %.not.i147, label %ethnl_update_u8.exit.ethnl_update_u8.exit149_crit_edge, label %bb.bk
 
 ethnl_update_u8.exit.ethnl_update_u8.exit149_crit_edge: ; preds = %ethnl_update_u8.exit
-  %.pre = load i8, ptr %i.a, align 1, !range !11
+  %.pre = load i8, ptr %i.a, align 1, !range !11, !noundef !41
   br label %ethnl_update_u8.exit149
 
 bb.bk:                                            ; preds = %ethnl_update_u8.exit
@@ -212,7 +212,7 @@ bb.bk:                                            ; preds = %ethnl_update_u8.exi
   %.val.i148 = load i8, ptr %i.gx, align 1        ; 2 uses
   %i.gy = load i8, ptr %i.gu, align 1
   %i.gz = icmp eq i8 %i.gy, %.val.i148
-  %.pre6 = load i8, ptr %i.a, align 1, !range !11 ; 2 uses
+  %.pre6 = load i8, ptr %i.a, align 1, !range !11, !noundef !41 ; 2 uses
   br i1 %i.gz, label %ethnl_update_u8.exit149, label %ethnl_update_u8.exit149.thread
 
 ethnl_update_u8.exit149.thread:                   ; preds = %bb.bk
@@ -437,10 +437,10 @@ bb.ab:                                            ; preds = %bb.f, %bb.aa
   %i.bc = zext nneg i32 %i.ba to i64
   %i.bd = getelementptr i8, ptr %.05630, i64 %i.bc
   %i.be = icmp sgt i32 %i.bb, 3
-  br i1 %i.be, label %bb.e, label %nla_ok.exit.thread, !llvm.loop !41
+  br i1 %i.be, label %bb.e, label %nla_ok.exit.thread, !llvm.loop !42
 
 nla_ok.exit.thread:                               ; preds = %bb.e, %bb.ab, %bb.d
-  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #7, !srcloc !43
+  call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #7, !srcloc !44
   store volatile ptr %i.c, ptr %0, align 8
   %i.bf = getelementptr i8, ptr %i.b, i64 8
   call void @kvfree_call_rcu(ptr noundef %i.bf, ptr noundef nonnull %i.b) #6
@@ -533,7 +533,8 @@ attributes #9 = { noredzone nounwind allocsize(1) "no-builtin-wcslen" }
 !38 = !{i64 2159937332, i64 2159937207}
 !39 = !{i64 2159937855, i64 2159938927, i64 2159938960, i64 2159938995, i64 2159939011, i64 2159939938, i64 2159939996, i64 2159940045, i64 2159939855, i64 2159939070, i64 2159939102, i64 2159939185}
 !40 = !{i64 2159940347, i64 2159940223}
-!41 = distinct !{!41, !42}
-!42 = !{!"llvm.loop.mustprogress"}
-!43 = !{i64 2160765737}
+!41 = !{}
+!42 = distinct !{!42, !43}
+!43 = !{!"llvm.loop.mustprogress"}
+!44 = !{i64 2160765737}
 end_hunk_0

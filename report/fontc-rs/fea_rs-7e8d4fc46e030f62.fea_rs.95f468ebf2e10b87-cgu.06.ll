@@ -204,9 +204,9 @@ _RINvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB6_3MapINtNtNtNtCsgCecv3e
 ; Function Attrs: nonlazybind uwtable
 define hidden void @_RINvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB6_3MapINtNtB8_4skip4SkipINtNtNtBc_5slice4iter4IterTNtNtCscScJTt9VrQp_6fea_rs6common12GlyphOrClassINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtNtB1K_7compile7lookups8LookupIdEEEENCNvMs3_NtB2Z_10contextualNtB3I_14ContextBuilder14build_format_10ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB4E_8for_each4callNtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16NCINvMsk_B2t_IB2r_B5H_E14extend_trustedBN_E0E0EB1K_(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %.sroa.0.0.copyload = load ptr, ptr %0, align 8 ; 3 uses
+  %.sroa.0.0.copyload = load ptr, ptr %0, align 8, !nonnull !5, !noundef !5 ; 3 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 4 uses
+  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 5 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8 ; 2 uses
   %.sroa.01.0.copyload = load ptr, ptr %1, align 8 ; 4 uses
@@ -215,10 +215,14 @@ bb.a:
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 3 uses
   %.not.i = icmp eq i64 %.sroa.6.0.copyload, 0
-  br i1 %.not.i, label %._crit_edge.i.a, label %bb.g
+  br i1 %.not.i, label %._crit_edge.i, label %bb.g
 
-._crit_edge.i.a:                                  ; preds = %bb.a, %bb.g
-  %i.a = phi ptr [ %i.ac, %bb.g ], [ %.sroa.0.0.copyload, %bb.a ] ; 5 uses
+._crit_edge.i:                                    ; preds = %bb.a
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload) ]
+  br label %._crit_edge.i.a
+
+._crit_edge.i.a:                                  ; preds = %bb.g, %._crit_edge.i
+  %i.a = phi ptr [ %i.ac, %bb.g ], [ %.sroa.0.0.copyload, %._crit_edge.i ] ; 5 uses
   %i.b = icmp eq ptr %i.a, %.sroa.4.0.copyload
   br i1 %i.b, label %_RINvXs_NtNtNtCsf3Ta7LF998c_4core4iter8adapters4skipINtB5_4SkipINtNtNtBb_5slice4iter4IterTNtNtCscScJTt9VrQp_6fea_rs6common12GlyphOrClassINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtNtB1t_7compile7lookups8LookupIdEEEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldRB1o_NtNtCsbZq13ASDQ8l_10font_types8glyph_id9GlyphId16uNCNvMs3_NtB2I_10contextualNtB5l_14ContextBuilder14build_format_10NCINvNvB3j_8for_each4callB4p_NCINvMsk_B2c_IB2a_B4p_E14extend_trustedINtB42_3MapBN_B5d_EE0E0E0EB1t_.exit, label %bb.b
 
@@ -584,7 +588,7 @@ bb.b:                                             ; preds = %_RNCINvNtNtNtCsf3Ta
 
 .lr.ph.split.preheader.i.i.i.i.i.i.i:             ; preds = %bb.b
   call void @llvm.assume(i1 %i.p)
-  %.pre.i.i.i.i.i.i.i = load i8, ptr %i.r, align 1, !alias.scope !248 ; 2 uses
+  %.pre.i.i.i.i.i.i.i = load i8, ptr %i.r, align 1, !alias.scope !248, !noundef !5 ; 2 uses
   br label %.lr.ph.split.i.i.i.i.i.i.i
 
 .lr.ph.split.i.i.i.i.i.i.i:                       ; preds = %bb.e, %.lr.ph.split.preheader.i.i.i.i.i.i.i
@@ -652,7 +656,7 @@ _RNvMsf_NtNtCsf3Ta7LF998c_4core3str4iterINtB5_13SplitInternalcE7get_endCscScJTt9
   %i.ar = phi i64 [ %i.w, %bb.b ], [ %i.k, %.loopexit15.i.i.i.i.i.i.i ], [ %i.am, %bb.e ]
   store i8 1, ptr %i.e, align 1, !alias.scope !257
   %.not.i3.i.i.i.i.i.i = icmp ne i64 %.pre2.i.i.i.i.i.i.i, %.pre.i2.i.i.i.i2930.i.i
-  %or.cond.not.i.i.i.i.i.i.i = select i1 %i.u, i1 true, i1 %.not.i3.i.i.i.i.i.i
+  %or.cond.not.i.i.i.i.i.i.i = or i1 %.not.i3.i.i.i.i.i.i, %i.u
   br i1 %or.cond.not.i.i.i.i.i.i.i, label %select.unfold.i.i.i.i, label %_RINvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters6filterINtB6_6FilterNtNtNtBc_3str4iter5LinesNCNvNtCscScJTt9VrQp_6fea_rs7compile17parse_glyph_order0ENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvNtB8_3map12map_try_foldReINtNtBc_6result6ResultNtNtCsgdm2QMcbaeA_10fontdrasil5types9GlyphNameNtNtB1v_5error15GlyphOrderErrorEuINtNtNtBc_3ops12control_flow11ControlFlowIB5b_B3T_EENCB1t_s_0NCINvXB8_INtB8_12GenericShuntINtB38_3MapBQ_B60_EIB3y_zB4D_EEB2l_8try_folduNCINvNvB2l_12try_for_each4callB3T_B5P_NcNtB5P_5Break0E0B5P_E0E0B5a_EB1x_.exit
 
 select.unfold.i.i.i.i:                            ; preds = %_RNvMsf_NtNtCsf3Ta7LF998c_4core3str4iterINtB5_13SplitInternalcE7get_endCscScJTt9VrQp_6fea_rs.exit.i.i.i.i.i.i, %_RNvXs_NtNtCsf3Ta7LF998c_4core3str7patternNtB4_12CharSearcherNtB4_8Searcher10next_match.exit.i.i.i.i.i.i
@@ -1055,9 +1059,9 @@ bb.a:
   %i.c = alloca [72 x i8], align 8                ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1317)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1318)
-  %.sroa.0.0.copyload.i = load ptr, ptr %0, align 8, !alias.scope !1317 ; 3 uses
+  %.sroa.0.0.copyload.i = load ptr, ptr %0, align 8, !alias.scope !1317, !nonnull !5, !noundef !5 ; 3 uses
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.sroa.4.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !1317 ; 4 uses
+  %.sroa.4.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !1317 ; 5 uses
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.6.0.copyload.i = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !1317 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -1068,10 +1072,14 @@ bb.a:
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload.i = load ptr, ptr %.sroa.7.0..sroa_idx.i, align 8, !alias.scope !1318
   %.not.i.i = icmp eq i64 %.sroa.6.0.copyload.i, 0
-  br i1 %.not.i.i, label %._crit_edge.i.i.a, label %bb.m
+  br i1 %.not.i.i, label %._crit_edge.i.i, label %bb.m
 
-._crit_edge.i.i.a:                                ; preds = %bb.m, %bb.a
-  %i.f = phi ptr [ %i.bd, %bb.m ], [ %.sroa.0.0.copyload.i, %bb.a ] ; 3 uses
+._crit_edge.i.i:                                  ; preds = %bb.a
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload.i) ]
+  br label %._crit_edge.i.i.a
+
+._crit_edge.i.i.a:                                ; preds = %bb.m, %._crit_edge.i.i
+  %i.f = phi ptr [ %i.bd, %bb.m ], [ %.sroa.0.0.copyload.i, %._crit_edge.i.i ] ; 3 uses
   %i.g = icmp eq ptr %i.f, %.sroa.4.0.copyload.i
   br i1 %i.g, label %_RINvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB6_3MapINtNtB8_4skip4SkipINtNtNtBc_5slice4iter4IterTNtNtCscScJTt9VrQp_6fea_rs6common12GlyphOrClassINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtNtB1K_7compile7lookups8LookupIdEEEENCNvMs3_NtB2Z_10contextualNtB3I_14ContextBuilder14build_format_2s_0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNtB8_6copied9copy_foldtuNCINvNvB4G_8for_each4calltNCINvMsk_B2t_IB2r_tE14extend_trustedINtB5p_6CopiedBN_EE0E0E0EB1K_.exit, label %bb.b
 
@@ -1249,9 +1257,9 @@ bb.a:
   %i.c = alloca [72 x i8], align 8                ; 7 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1361)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1362)
-  %.sroa.0.0.copyload.i = load ptr, ptr %0, align 8, !alias.scope !1361 ; 3 uses
+  %.sroa.0.0.copyload.i = load ptr, ptr %0, align 8, !alias.scope !1361, !nonnull !5, !noundef !5 ; 3 uses
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.sroa.4.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !1361 ; 4 uses
+  %.sroa.4.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !1361 ; 5 uses
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.6.0.copyload.i = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !1361 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -1262,10 +1270,14 @@ bb.a:
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload.i = load ptr, ptr %.sroa.7.0..sroa_idx.i, align 8, !alias.scope !1362
   %.not.i.i = icmp eq i64 %.sroa.6.0.copyload.i, 0
-  br i1 %.not.i.i, label %._crit_edge.i.i.a, label %bb.m
+  br i1 %.not.i.i, label %._crit_edge.i.i, label %bb.m
 
-._crit_edge.i.i.a:                                ; preds = %bb.m, %bb.a
-  %i.f = phi ptr [ %i.bd, %bb.m ], [ %.sroa.0.0.copyload.i, %bb.a ] ; 3 uses
+._crit_edge.i.i:                                  ; preds = %bb.a
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload.i) ]
+  br label %._crit_edge.i.i.a
+
+._crit_edge.i.i.a:                                ; preds = %bb.m, %._crit_edge.i.i
+  %i.f = phi ptr [ %i.bd, %bb.m ], [ %.sroa.0.0.copyload.i, %._crit_edge.i.i ] ; 3 uses
   %i.g = icmp eq ptr %i.f, %.sroa.4.0.copyload.i
   br i1 %i.g, label %_RINvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB6_3MapINtNtB8_4skip4SkipINtNtNtBc_5slice4iter4IterTNtNtCscScJTt9VrQp_6fea_rs6common12GlyphOrClassINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtNtB1K_7compile7lookups8LookupIdEEEENCNvMsc_NtB2Z_10contextualNtB3I_19ChainContextBuilder14build_format_2s1_0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNtB8_6copied9copy_foldtuNCINvNvB4M_8for_each4calltNCINvMsk_B2t_IB2r_tE14extend_trustedINtB5v_6CopiedBN_EE0E0E0EB1K_.exit, label %bb.b
 
@@ -1668,7 +1680,7 @@ _RNvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters7flattenINtB5_7FlatMapINtNtB7_6fi
   %.sroa.827.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 240
   %.sroa.928.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 248
   %.sroa.1029.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %1, i64 256
-  %.pre.i.i = load i64, ptr %i.aq, align 8, !range !8, !alias.scope !1781
+  %.pre.i.i = load i64, ptr %i.aq, align 8, !range !8, !alias.scope !1781, !noundef !5
   %i.aw = icmp eq i64 %.pre.i.i, 2
   br i1 %i.aw, label %_RINvNtNtNtCsf3Ta7LF998c_4core4iter8adapters7flatten17and_then_or_clearINtNtB4_3map3MapINtB2_7FlatMapINtNtB4_6filter6FilterINtNtB4_9enumerate9EnumerateINtNtNtB8_5slice4iter4IteryEENCNvMNtNtNtCs8n5UXKvQVD9_10read_fonts11collections7int_set7bitpageNtB2W_7BitPage4iter0EIB17_NtB2W_4IterNCNCB2T_s_00ENCB2T_s_0ENCNCNvMs1_NtB2Y_6bitsetNtB53_6U32Set4iter00EmNCNvXsj_B2_INtB2_13FlattenCompatIB17_IB1B_IB1n_IB2p_NtB53_8PageInfoEINtNtB8_6option6OptionTmRB3V_EENCNvB4Z_10iter_pages0ENCNvB4Z_20iter_non_empty_pages0ENCB4X_0EB16_ENtNtNtB6_6traits12double_ended19DoubleEndedIterator9next_back0ECscScJTt9VrQp_6fea_rs.exit.thread34.i.i, label %bb.h
 
@@ -1855,7 +1867,7 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.sroa.4.sroa.6.0..sroa.4.0..sroa_idx.sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
-  %.pre.i.i = load i64, ptr %i.c, align 8, !range !9, !alias.scope !1851
+  %.pre.i.i = load i64, ptr %i.c, align 8, !range !9, !alias.scope !1851, !noundef !5
   %i.n = trunc nuw i64 %.pre.i.i to i1
   br i1 %i.n, label %bb.b, label %bb.e
 
@@ -2258,7 +2270,7 @@ _RNvXsd_NtNtCsf3Ta7LF998c_4core4iter5rangeINtNtNtB9_3ops5range14RangeInclusivemE
   %i.bi = zext i1 %i.bg to i8
   store i8 %i.bi, ptr %i.e, align 8, !alias.scope !2229
   store i32 %i.bh, ptr %i.g, align 8, !alias.scope !2229
-  %.pre = load i32, ptr %i.j, align 8, !range !2230
+  %.pre = load i32, ptr %i.j, align 8, !range !2230, !noundef !5
   br label %bb.j
 
 _RNvXsd_NtNtCsf3Ta7LF998c_4core4iter5rangeINtNtNtB9_3ops5range14RangeInclusivemENtNtNtB7_6traits8iterator8Iterator4nextCscScJTt9VrQp_6fea_rs.exit.thread: ; preds = %bb.l, %.loopexit, %bb.i, %bb.k, %bb.b, %_RNvXs1_NtNtNtCsf3Ta7LF998c_4core4iter8adapters7flattenINtB5_7FlatMapINtNtB7_6filter6FilterIBR_INtNtNtBb_5slice4iter4IterNtNtNtNtCs8n5UXKvQVD9_10read_fonts11collections7int_set6bitset8PageInfoEINtNtBb_6option6OptionTmRNtNtB1Y_7bitpage7BitPageEENCNvMs1_B1W_NtB1W_6U32Set10iter_pages0ENCNvB3X_20iter_non_empty_pages0EINtNtB7_3map3MapIBR_IB15_INtNtB7_9enumerate9EnumerateIB1v_yEENCNvMB3v_B3t_4iter0EIB53_NtB3v_4IterNCNCB63_s_00ENCB63_s_0ENCNCNvB3X_4iter00ENCB72_0ENtNtNtB9_6traits8iterator8Iterator4nextCscScJTt9VrQp_6fea_rs.exit

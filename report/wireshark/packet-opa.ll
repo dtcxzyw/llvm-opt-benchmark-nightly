@@ -204,7 +204,7 @@ find_next_header_sequence.exit.thread:            ; preds = %.preheader.i, %.pre
   %.val220 = load ptr, ptr %i.t, align 8
   call fastcc void @parse_KDETH(ptr noundef %0, ptr %.val220, ptr noundef %i.ab, ptr noundef nonnull %i.a)
   call fastcc void @parse_TIDRDMA(ptr noundef %0, ptr noundef %1, ptr noundef %i.ab, ptr noundef nonnull %i.a, i32 noundef %i.cz, ptr noundef nonnull %i.b)
-  %.pre = load i8, ptr %i.b, align 1, !range !8
+  %.pre = load i8, ptr %i.b, align 1, !range !8, !noundef !9
   %i.ew = trunc nuw i8 %.pre to i1
   %.pre302 = load i32, ptr %i.a, align 4          ; 2 uses
   br i1 %i.ew, label %bb.ab, label %.critedge
@@ -607,4 +607,5 @@ attributes #7 = { allocsize(1) }
 !6 = distinct !{!6, !7}
 !7 = !{!"llvm.loop.mustprogress"}
 !8 = !{i8 0, i8 2}
+!9 = !{}
 end_hunk_1

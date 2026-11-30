@@ -202,7 +202,7 @@ bb.a:
 
 ._crit_edge.i:                                    ; preds = %bb.a
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.b, i64 204
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 4, !tbaa !66, !range !67
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 4, !tbaa !66, !range !67, !noundef !68
   %i.g = trunc nuw i8 %.pre.i to i1
   br label %_ZNK5Ipopt6Vector15HasValidNumbersEv.exit
 
@@ -360,7 +360,7 @@ _ZN5Ipopt6Vector4CopyERKS0_.exit:                 ; preds = %bb.n, %bb.o
   %i.bs = load ptr, ptr %1, align 8, !tbaa !13
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 128
   %i.bu = load ptr, ptr %i.bt, align 8
-  tail call void %i.bu(ptr noundef nonnull align 8 dereferenceable(205) %1), !inline_history !68
+  tail call void %i.bu(ptr noundef nonnull align 8 dereferenceable(205) %1), !inline_history !69
   tail call void @_ZN5Ipopt12TaggedObject13ObjectChangedEv(ptr noundef nonnull align 8 dereferenceable(205) %1)
   br label %_ZN5Ipopt8SmartPtrINS_6VectorEED2Ev.exit
 
@@ -370,11 +370,11 @@ bb.p:                                             ; preds = %bb.a
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !13
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 16
   %i.bz = load ptr, ptr %i.by, align 8
-  %i.ca = tail call noundef ptr %i.bz(ptr noundef nonnull align 8 dereferenceable(16) %i.bw), !inline_history !69 ; 33 uses
+  %i.ca = tail call noundef ptr %i.bz(ptr noundef nonnull align 8 dereferenceable(16) %i.bw), !inline_history !70 ; 33 uses
   %i.cb = load ptr, ptr %i.ca, align 8, !tbaa !13
   %i.cc = getelementptr inbounds nuw i8, ptr %i.cb, i64 16
   %i.cd = load ptr, ptr %i.cc, align 8
-  tail call void %i.cd(ptr noundef nonnull align 8 dereferenceable(205) %i.ca, ptr noundef nonnull align 8 dereferenceable(205) %i.b), !inline_history !70
+  tail call void %i.cd(ptr noundef nonnull align 8 dereferenceable(205) %i.ca, ptr noundef nonnull align 8 dereferenceable(205) %i.b), !inline_history !71
   tail call void @_ZN5Ipopt12TaggedObject13ObjectChangedEv(ptr noundef nonnull align 8 dereferenceable(205) %i.ca)
   %i.ce = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %i.cf = load i32, ptr %i.ce, align 8, !tbaa !37 ; 7 uses
@@ -505,7 +505,7 @@ _ZN5Ipopt8SmartPtrINS_6VectorEEC2EPS1_.exit:      ; preds = %bb.ab, %bb.ac
   %i.ev = getelementptr inbounds nuw i8, ptr %i.eu, i64 128
   %i.ew = load ptr, ptr %i.ev, align 8
   invoke void %i.ew(ptr noundef nonnull align 8 dereferenceable(205) %i.ca)
-          to label %.noexc unwind label %bb.ae, !inline_history !68
+          to label %.noexc unwind label %bb.ae, !inline_history !69
 
 .noexc:                                           ; preds = %_ZN5Ipopt8SmartPtrINS_6VectorEEC2EPS1_.exit
   invoke void @_ZN5Ipopt12TaggedObject13ObjectChangedEv(ptr noundef nonnull align 8 dereferenceable(205) %i.ca)
@@ -516,7 +516,7 @@ _ZN5Ipopt6Vector14ElementWiseAbsEv.exit:          ; preds = %.noexc
   %i.ey = getelementptr inbounds nuw i8, ptr %i.ex, i64 104
   %i.ez = load ptr, ptr %i.ey, align 8
   invoke void %i.ez(ptr noundef nonnull align 8 dereferenceable(205) %1, ptr noundef nonnull align 8 dereferenceable(205) %i.ca)
-          to label %.noexc7 unwind label %bb.ae, !inline_history !71
+          to label %.noexc7 unwind label %bb.ae, !inline_history !72
 
 .noexc7:                                          ; preds = %_ZN5Ipopt6Vector14ElementWiseAbsEv.exit
   invoke void @_ZN5Ipopt12TaggedObject13ObjectChangedEv(ptr noundef nonnull align 8 dereferenceable(205) %1)
@@ -567,12 +567,12 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
   tail call void (ptr, i32, i32, ptr, ...) %i.c(ptr noundef nonnull align 8 dereferenceable(40) %1, i32 noundef %2, i32 noundef %3, ptr noundef nonnull @.str)
-  %i.d = load ptr, ptr %6, align 8, !tbaa !77
-  %i.e = load ptr, ptr %4, align 8, !tbaa !77
+  %i.d = load ptr, ptr %6, align 8, !tbaa !78
+  %i.e = load ptr, ptr %4, align 8, !tbaa !78
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !30
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 12
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !79
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !80
   %i.j = load ptr, ptr %1, align 8, !tbaa !13
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 32
   %i.l = load ptr, ptr %i.k, align 8
@@ -587,13 +587,13 @@ bb.b:                                             ; preds = %bb.a
   %i.p = load i32, ptr %i.o, align 8, !tbaa !11
   %i.q = add nsw i32 %i.p, 1
   store i32 %i.q, ptr %i.o, align 8, !tbaa !11
-  store ptr %1, ptr %7, align 8, !tbaa !82
+  store ptr %1, ptr %7, align 8, !tbaa !83
   %i.r = add nsw i32 %5, 1
   invoke void @_ZNK5Ipopt6Vector5PrintENS_8SmartPtrIKNS_10JournalistEEENS_13EJournalLevelENS_16EJournalCategoryERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiSE_(ptr noundef nonnull align 8 dereferenceable(205) %i.n, ptr noundef nonnull align 8 %7, i32 noundef %2, i32 noundef %3, ptr noundef nonnull align 8 dereferenceable(32) %4, i32 noundef %i.r, ptr noundef nonnull align 8 dereferenceable(32) %6)
           to label %bb.c unwind label %bb.f
 
 bb.c:                                             ; preds = %bb.b
-  %i.s = load ptr, ptr %7, align 8, !tbaa !82     ; 4 uses
+  %i.s = load ptr, ptr %7, align 8, !tbaa !83     ; 4 uses
   %.not.i.i = icmp eq ptr %i.s, null
   br i1 %.not.i.i, label %_ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit, label %bb.d
 
@@ -609,13 +609,13 @@ bb.e:                                             ; preds = %bb.d
   %i.x = load ptr, ptr %i.s, align 8, !tbaa !13
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 8
   %i.z = load ptr, ptr %i.y, align 8
-  call void %i.z(ptr noundef nonnull align 8 dereferenceable(40) %i.s) #10, !inline_history !72
+  call void %i.z(ptr noundef nonnull align 8 dereferenceable(40) %i.s) #10, !inline_history !73
   br label %_ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit
 
 bb.f:                                             ; preds = %bb.b
   %i.aa = landingpad { ptr, i32 }
           cleanup
-  %i.ab = load ptr, ptr %7, align 8, !tbaa !82    ; 4 uses
+  %i.ab = load ptr, ptr %7, align 8, !tbaa !83    ; 4 uses
   %.not.i.i22 = icmp eq ptr %i.ab, null
   br i1 %.not.i.i22, label %_ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit23, label %bb.g
 
@@ -631,14 +631,14 @@ bb.h:                                             ; preds = %bb.g
   %i.ag = load ptr, ptr %i.ab, align 8, !tbaa !13
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.ai = load ptr, ptr %i.ah, align 8
-  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(40) %i.ab) #10, !inline_history !72
+  call void %i.ai(ptr noundef nonnull align 8 dereferenceable(40) %i.ab) #10, !inline_history !73
   br label %_ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit23
 
 _ZN5Ipopt8SmartPtrIKNS_10JournalistEED2Ev.exit23: ; preds = %bb.f, %bb.g, %bb.h
   resume { ptr, i32 } %i.aa
 
 bb.i:                                             ; preds = %bb.a
-  %i.aj = load ptr, ptr %6, align 8, !tbaa !77
+  %i.aj = load ptr, ptr %6, align 8, !tbaa !78
   %i.ak = load ptr, ptr %1, align 8, !tbaa !13
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 32
   %i.am = load ptr, ptr %i.al, align 8
@@ -661,7 +661,7 @@ bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !13
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(69) %0, double noundef %1, ptr noundef nonnull align 8 dereferenceable(205) %2, double noundef %3, ptr noundef nonnull align 8 dereferenceable(205) %4), !inline_history !83
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(69) %0, double noundef %1, ptr noundef nonnull align 8 dereferenceable(205) %2, double noundef %3, ptr noundef nonnull align 8 dereferenceable(205) %4), !inline_history !84
   ret void
 }
 
@@ -719,14 +719,14 @@ define linkonce_odr void @_ZN5Ipopt7SubjectD2Ev(ptr noundef nonnull align 8 dead
 bb.a:
   store ptr getelementptr inbounds nuw inrange(-16, 16) (i8, ptr @_ZTVN5Ipopt7SubjectE, i64 16), ptr %0, align 8, !tbaa !13
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !87   ; 3 uses
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !88   ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !87
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !88
   %.not13 = icmp eq ptr %i.b, %i.d
   br i1 %.not13, label %._crit_edge, label %.lr.ph
 
 ._crit_edge.loopexit:                             ; preds = %bb.o
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !88
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !89
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
@@ -736,7 +736,7 @@ bb.a:
 
 bb.b:                                             ; preds = %._crit_edge
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.g = load ptr, ptr %i.f, align 8, !tbaa !89
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !90
   %i.h = ptrtoint ptr %i.g to i64
   %i.i = ptrtoint ptr %i.e to i64
   %i.j = sub i64 %i.h, %i.i
@@ -748,11 +748,11 @@ _ZNSt6vectorIPN5Ipopt8ObserverESaIS2_EED2Ev.exit: ; preds = %._crit_edge, %bb.b
 
 .lr.ph:                                           ; preds = %bb.a, %bb.o
   %.sroa.02.014 = phi ptr [ %i.bn, %bb.o ], [ %i.b, %bb.a ] ; 2 uses
-  %i.k = load ptr, ptr %.sroa.02.014, align 8, !tbaa !91 ; 4 uses
+  %i.k = load ptr, ptr %.sroa.02.014, align 8, !tbaa !92 ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8 ; 2 uses
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !93   ; 4 uses
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !94   ; 4 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 4 uses
-  %i.o = load ptr, ptr %i.n, align 8, !tbaa !93   ; 3 uses
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !94   ; 3 uses
   %i.p = ptrtoint ptr %i.o to i64                 ; 2 uses
   %i.q = ptrtoint ptr %i.m to i64
   %i.r = sub i64 %i.p, %i.q                       ; 3 uses
@@ -768,25 +768,25 @@ _ZNSt6vectorIPN5Ipopt8ObserverESaIS2_EED2Ev.exit: ; preds = %._crit_edge, %bb.b
 bb.c:                                             ; preds = %bb.g, %.lr.ph.i.i.i.i
   %.052.i.i.i.i = phi i64 [ %i.s, %.lr.ph.i.i.i.i ], [ %i.ah, %bb.g ] ; 2 uses
   %.sroa.032.051.i.i.i.i = phi ptr [ %i.m, %.lr.ph.i.i.i.i ], [ %i.ag, %bb.g ] ; 9 uses
-  %i.v = load ptr, ptr %.sroa.032.051.i.i.i.i, align 8, !tbaa !95
+  %i.v = load ptr, ptr %.sroa.032.051.i.i.i.i, align 8, !tbaa !96
   %i.w = icmp eq ptr %i.v, %0
   br i1 %i.w, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.032.051.i.i.i.i, i64 8
-  %i.y = load ptr, ptr %i.x, align 8, !tbaa !95
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !96
   %i.z = icmp eq ptr %i.y, %0
   br i1 %i.z, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i.loopexit.split.loop.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.032.051.i.i.i.i, i64 16
-  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !95
+  %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !96
   %i.ac = icmp eq ptr %i.ab, %0
   br i1 %i.ac, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i.loopexit.split.loop.exit28, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.032.051.i.i.i.i, i64 24
-  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !95
+  %i.ae = load ptr, ptr %i.ad, align 8, !tbaa !96
   %i.af = icmp eq ptr %i.ae, %0
   br i1 %i.af, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i.loopexit.split.loop.exit30, label %bb.g
 
@@ -794,7 +794,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ag = getelementptr inbounds nuw i8, ptr %.sroa.032.051.i.i.i.i, i64 32
   %i.ah = add nsw i64 %.052.i.i.i.i, -1
   %i.ai = icmp sgt i64 %.052.i.i.i.i, 1
-  br i1 %i.ai, label %bb.c, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !84
+  br i1 %i.ai, label %bb.c, label %._crit_edge.loopexit.i.i.i.i, !llvm.loop !85
 
 ._crit_edge.loopexit.i.i.i.i:                     ; preds = %bb.g
   %.pre59.i.i.i.i = ptrtoint ptr %scevgep.i.i.i.i to i64
@@ -812,7 +812,7 @@ bb.g:                                             ; preds = %bb.f
   ]
 
 bb.h:                                             ; preds = %._crit_edge.i.i.i.i
-  %i.ak = load ptr, ptr %.sroa.032.0.lcssa.i.i.i.i, align 8, !tbaa !95
+  %i.ak = load ptr, ptr %.sroa.032.0.lcssa.i.i.i.i, align 8, !tbaa !96
   %i.al = icmp eq ptr %i.ak, %0
   br i1 %i.al, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i, label %bb.i
 
@@ -822,7 +822,7 @@ bb.i:                                             ; preds = %bb.h
 
 ._crit_edge._crit_edge.i.i.i.i:                   ; preds = %bb.i, %._crit_edge.i.i.i.i
   %.sroa.032.1.i.i.i.i = phi ptr [ %i.am, %bb.i ], [ %.sroa.032.0.lcssa.i.i.i.i, %._crit_edge.i.i.i.i ] ; 3 uses
-  %i.an = load ptr, ptr %.sroa.032.1.i.i.i.i, align 8, !tbaa !95
+  %i.an = load ptr, ptr %.sroa.032.1.i.i.i.i, align 8, !tbaa !96
   %i.ao = icmp eq ptr %i.an, %0
   br i1 %i.ao, label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i, label %bb.j
 
@@ -832,7 +832,7 @@ bb.j:                                             ; preds = %._crit_edge._crit_e
 
 ._crit_edge._crit_edge57.i.i.i.i:                 ; preds = %bb.j, %._crit_edge.i.i.i.i
   %.sroa.032.2.i.i.i.i = phi ptr [ %i.ap, %bb.j ], [ %.sroa.032.0.lcssa.i.i.i.i, %._crit_edge.i.i.i.i ] ; 2 uses
-  %i.aq = load ptr, ptr %.sroa.032.2.i.i.i.i, align 8, !tbaa !95
+  %i.aq = load ptr, ptr %.sroa.032.2.i.i.i.i, align 8, !tbaa !96
   %i.ar = icmp eq ptr %i.aq, %0
   %spec.select.i.i.i.i = select i1 %i.ar, ptr %.sroa.032.2.i.i.i.i, ptr %i.o
   br label %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i
@@ -855,16 +855,16 @@ _ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_E
   %i.aw = getelementptr inbounds nuw i8, ptr %i.av, i64 16
   %i.ax = load ptr, ptr %i.aw, align 8
   invoke void %i.ax(ptr noundef nonnull align 8 dereferenceable(32) %i.k, i32 noundef 1, ptr noundef nonnull %0)
-          to label %.noexc unwind label %bb.p, !inline_history !85
+          to label %.noexc unwind label %bb.p, !inline_history !86
 
 .noexc:                                           ; preds = %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i
-  %i.ay = load ptr, ptr %i.l, align 8, !tbaa !93  ; 2 uses
+  %i.ay = load ptr, ptr %i.l, align 8, !tbaa !94  ; 2 uses
   %i.az = ptrtoint ptr %.sroa.08.0.in.sroa.speculated.i.i.i.i to i64
   %i.ba = ptrtoint ptr %i.ay to i64
   %i.bb = sub i64 %i.az, %i.ba
   %i.bc = getelementptr inbounds i8, ptr %i.ay, i64 %i.bb ; 3 uses
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bc, i64 8 ; 4 uses
-  %i.be = load ptr, ptr %i.n, align 8, !tbaa !93  ; 5 uses
+  %i.be = load ptr, ptr %i.n, align 8, !tbaa !94  ; 5 uses
   %.not.i.i.i1 = icmp eq ptr %i.bd, %i.be
   br i1 %.not.i.i.i1, label %bb.o, label %bb.k
 
@@ -873,11 +873,11 @@ bb.k:                                             ; preds = %.noexc
   %i.bg = ptrtoint ptr %i.bd to i64
   %i.bh = sub i64 %i.bf, %i.bg                    ; 3 uses
   %i.bi = icmp sgt i64 %i.bh, 8
-  br i1 %i.bi, label %bb.l, label %bb.m, !prof !97
+  br i1 %i.bi, label %bb.l, label %bb.m, !prof !98
 
 bb.l:                                             ; preds = %bb.k
   tail call void @llvm.memmove.p0.p0.i64(ptr align 8 %i.bc, ptr nonnull align 8 %i.bd, i64 %i.bh, i1 false)
-  %.pre.i.i.i = load ptr, ptr %i.n, align 8, !tbaa !99
+  %.pre.i.i.i = load ptr, ptr %i.n, align 8, !tbaa !100
   br label %bb.o
 
 bb.m:                                             ; preds = %bb.k
@@ -885,18 +885,18 @@ bb.m:                                             ; preds = %bb.k
   br i1 %i.bj, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  %i.bk = load ptr, ptr %i.bd, align 8, !tbaa !95
-  store ptr %i.bk, ptr %i.bc, align 8, !tbaa !95
+  %i.bk = load ptr, ptr %i.bd, align 8, !tbaa !96
+  store ptr %i.bk, ptr %i.bc, align 8, !tbaa !96
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m, %bb.l, %.noexc
   %i.bl = phi ptr [ %i.be, %bb.n ], [ %i.be, %bb.m ], [ %.pre.i.i.i, %bb.l ], [ %i.be, %.noexc ]
   %i.bm = getelementptr inbounds i8, ptr %i.bl, i64 -8
-  store ptr %i.bm, ptr %i.n, align 8, !tbaa !99
+  store ptr %i.bm, ptr %i.n, align 8, !tbaa !100
   %i.bn = getelementptr inbounds nuw i8, ptr %.sroa.02.014, i64 8 ; 2 uses
-  %i.bo = load ptr, ptr %i.c, align 8, !tbaa !87
+  %i.bo = load ptr, ptr %i.c, align 8, !tbaa !88
   %.not = icmp eq ptr %i.bn, %i.bo
-  br i1 %.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !86
+  br i1 %.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !87
 
 bb.p:                                             ; preds = %_ZSt4findIN9__gnu_cxx17__normal_iteratorIPPKN5Ipopt7SubjectESt6vectorIS5_SaIS5_EEEES5_ET_SB_SB_RKT0_.exit.i
   %i.bp = landingpad { ptr, i32 }
@@ -1019,36 +1019,37 @@ attributes #12 = { noreturn nounwind }
 !65 = !{!41, !7, i64 200}
 !66 = !{!41, !26, i64 204}
 !67 = !{i8 0, i8 2}
-!68 = distinct !{null}
-!69 = distinct !{null, null}
+!68 = !{}
+!69 = distinct !{null}
 !70 = distinct !{null, null}
-!71 = distinct !{null}
-!72 = distinct !{null, null}
-!73 = !{!"p1 omnipotent char", !14, i64 0}
-!74 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !73, i64 0}
-!75 = !{!"long", !6, i64 0}
-!76 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !74, i64 0, !75, i64 8, !6, i64 16}
-!77 = !{!76, !73, i64 0}
-!78 = !{!"_ZTSN5Ipopt11MatrixSpaceE", !10, i64 0, !7, i64 12, !7, i64 16}
-!79 = !{!78, !7, i64 12}
-!80 = !{!"p1 _ZTSN5Ipopt10JournalistE", !14, i64 0}
-!81 = !{!"_ZTSN5Ipopt8SmartPtrIKNS_10JournalistEEE", !80, i64 0}
-!82 = !{!81, !80, i64 0}
-!83 = distinct !{null}
-!84 = distinct !{!84, !96}
-!85 = distinct !{null}
-!86 = distinct !{!86, !96}
-!87 = !{!19, !19, i64 0}
-!88 = !{!20, !19, i64 0}
-!89 = !{!20, !19, i64 16}
-!90 = !{!"p1 _ZTSN5Ipopt8ObserverE", !14, i64 0}
-!91 = !{!90, !90, i64 0}
-!92 = !{!"p2 _ZTSN5Ipopt7SubjectE", !18, i64 0}
-!93 = !{!92, !92, i64 0}
-!94 = !{!"p1 _ZTSN5Ipopt7SubjectE", !14, i64 0}
-!95 = !{!94, !94, i64 0}
-!96 = !{!"llvm.loop.mustprogress"}
-!97 = !{!"branch_weights", !"expected", i32 2000, i32 1}
-!98 = !{!"_ZTSNSt12_Vector_baseIPKN5Ipopt7SubjectESaIS3_EE17_Vector_impl_dataE", !92, i64 0, !92, i64 8, !92, i64 16}
-!99 = !{!98, !92, i64 8}
+!71 = distinct !{null, null}
+!72 = distinct !{null}
+!73 = distinct !{null, null}
+!74 = !{!"p1 omnipotent char", !14, i64 0}
+!75 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_Alloc_hiderE", !74, i64 0}
+!76 = !{!"long", !6, i64 0}
+!77 = !{!"_ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !75, i64 0, !76, i64 8, !6, i64 16}
+!78 = !{!77, !74, i64 0}
+!79 = !{!"_ZTSN5Ipopt11MatrixSpaceE", !10, i64 0, !7, i64 12, !7, i64 16}
+!80 = !{!79, !7, i64 12}
+!81 = !{!"p1 _ZTSN5Ipopt10JournalistE", !14, i64 0}
+!82 = !{!"_ZTSN5Ipopt8SmartPtrIKNS_10JournalistEEE", !81, i64 0}
+!83 = !{!82, !81, i64 0}
+!84 = distinct !{null}
+!85 = distinct !{!85, !97}
+!86 = distinct !{null}
+!87 = distinct !{!87, !97}
+!88 = !{!19, !19, i64 0}
+!89 = !{!20, !19, i64 0}
+!90 = !{!20, !19, i64 16}
+!91 = !{!"p1 _ZTSN5Ipopt8ObserverE", !14, i64 0}
+!92 = !{!91, !91, i64 0}
+!93 = !{!"p2 _ZTSN5Ipopt7SubjectE", !18, i64 0}
+!94 = !{!93, !93, i64 0}
+!95 = !{!"p1 _ZTSN5Ipopt7SubjectE", !14, i64 0}
+!96 = !{!95, !95, i64 0}
+!97 = !{!"llvm.loop.mustprogress"}
+!98 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!99 = !{!"_ZTSNSt12_Vector_baseIPKN5Ipopt7SubjectESaIS3_EE17_Vector_impl_dataE", !93, i64 0, !93, i64 8, !93, i64 16}
+!100 = !{!99, !93, i64 8}
 end_hunk_0

@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !158
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !158, !nonnull !6, !align !7, !noundef !6
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b
@@ -458,7 +458,7 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !202
   %.sroa.0112.0.copyload = load i64, ptr %2, align 8 ; 10 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 16 uses
+  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 17 uses
   %.sroa.6113.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 16
   %.sroa.6113.0.copyload = load ptr, ptr %.sroa.6113.0..sroa_idx, align 8 ; 7 uses
   %i.y = icmp eq i64 %.sroa.0112.0.copyload, 0
@@ -468,7 +468,11 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6113.0.copyload) ]
   %i.z = load i8, ptr %.sroa.6113.0.copyload, align 1, !range !15, !noalias !206, !noundef !6
   %i.aa = trunc nuw i8 %i.z to i1
-  br i1 %i.aa, label %.thread1.i, label %.thread.i
+  br i1 %i.aa, label %..thread1_crit_edge.i, label %.thread.i
+
+..thread1_crit_edge.i:                            ; preds = %bb.d
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload) ]
+  br label %.thread1.i
 
 .thread.i:                                        ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !206
@@ -485,7 +489,7 @@ bb.e:                                             ; preds = %bb.c
   %spec.select197 = select i1 %i.ab, ptr %.sroa.6113.0.copyload, ptr undef
   br label %bb.h
 
-.thread1.i:                                       ; preds = %bb.d, %bb.k
+.thread1.i:                                       ; preds = %bb.k, %..thread1_crit_edge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !207
   call void @_RNvXs_NtNtCsjRvGck33osM_6diesel2pg13query_builderNtB4_14PgQueryBuilderINtNtB8_13query_builder12QueryBuilderNtNtB6_7backend2PgE15push_identifier(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.j, ptr noalias noundef nonnull align 8 dereferenceable(32) %.sroa.4.0.copyload, ptr noalias noundef nonnull readonly captures(address, read_provenance) @14, i64 noundef 2), !noalias !208
   %i.ac = load i64, ptr %i.j, align 8, !range !8, !noalias !207, !noundef !6 ; 2 uses
@@ -825,7 +829,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !225
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !225, !nonnull !6, !align !7, !noundef !6
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b
@@ -933,7 +937,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !235
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !235, !nonnull !6, !align !7, !noundef !6
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b

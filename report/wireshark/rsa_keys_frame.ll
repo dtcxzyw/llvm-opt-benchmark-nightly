@@ -202,7 +202,7 @@ _ZSt9__advanceIN5QListI7QStringE8iteratorExEvRT_T0_St26random_access_iterator_ta
   br i1 %.not45, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZSt9__advanceIN5QListI7QStringE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
-  %.pre51 = load ptr, ptr %1, align 8
+  %.pre51 = load ptr, ptr %1, align 8, !align !61
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.c
@@ -243,7 +243,7 @@ _ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_
   store i64 %i.ay, ptr %i.aw, align 8
   store i64 %i.ax, ptr %i.af, align 8
   %i.az = getelementptr i8, ptr %.sroa.033.046, i64 24
-  %.pre50 = load ptr, ptr %1, align 8
+  %.pre50 = load ptr, ptr %1, align 8, !align !61
   br label %bb.c
 
 bb.c:                                             ; preds = %_ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_EEDaS5_.exit.thread, %_ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_EEDaS5_.exit
@@ -456,7 +456,7 @@ _ZN9__gnu_cxx5__ops10_Iter_predIZN9QtPrivate16sequential_eraseI5QListI7QStringES
   %i.aq = getelementptr i8, ptr %.sroa.033.050, i64 96
   %i.ar = add nsw i64 %.051, -1
   %i.as = icmp sgt i64 %.051, 1
-  br i1 %i.as, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !61
+  br i1 %i.as, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !62
 
 ._crit_edge.loopexit:                             ; preds = %_ZN9__gnu_cxx5__ops10_Iter_predIZN9QtPrivate16sequential_eraseI5QListI7QStringES5_EEDaRT_RKT0_EUlS8_E_EclINS6_14const_iteratorEEEbS7_.exit20.thread
   %.pre59 = ptrtoint ptr %scevgep to i64
@@ -667,5 +667,6 @@ attributes #21 = { nounwind willreturn memory(read) }
 !58 = distinct !{!58, !7}
 !59 = distinct !{!59, !7}
 !60 = distinct !{!60, !7}
-!61 = distinct !{!61, !7}
+!61 = !{i64 8}
+!62 = distinct !{!62, !7}
 end_hunk_0

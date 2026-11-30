@@ -202,7 +202,7 @@ _RNvYbINtNtCsjRvGck33osM_6diesel11deserialize7FromSqlNtNtB8_9sql_types4BoolNtNtN
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !nonnull !5, !align !6, !noundef !5
   br label %bb.g
 
 bb.g:                                             ; preds = %_RNvYbINtNtCsjRvGck33osM_6diesel11deserialize7FromSqlNtNtB8_9sql_types4BoolNtNtNtB8_6sqlite7backend6SqliteE17from_nullable_sqlCslOySh1CwWOA_29getting_started_step_2_sqlite.exit._crit_edge, %_RNvYbINtNtCsjRvGck33osM_6diesel11deserialize7FromSqlNtNtB8_9sql_types4BoolNtNtNtB8_6sqlite7backend6SqliteE17from_nullable_sqlCslOySh1CwWOA_29getting_started_step_2_sqlite.exit.thread
@@ -384,7 +384,7 @@ _RNvYlINtNtCsjRvGck33osM_6diesel11deserialize7FromSqlNtNtB8_9sql_types7IntegerNt
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !nonnull !5, !align !6, !noundef !5
   br label %bb.g
 
 bb.g:                                             ; preds = %_RNvYlINtNtCsjRvGck33osM_6diesel11deserialize7FromSqlNtNtB8_9sql_types7IntegerNtNtNtB8_6sqlite7backend6SqliteE17from_nullable_sqlCslOySh1CwWOA_29getting_started_step_2_sqlite.exit._crit_edge, %_RNvYlINtNtCsjRvGck33osM_6diesel11deserialize7FromSqlNtNtB8_9sql_types7IntegerNtNtNtB8_6sqlite7backend6SqliteE17from_nullable_sqlCslOySh1CwWOA_29getting_started_step_2_sqlite.exit.thread
@@ -787,7 +787,7 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCsgczF5crJ4sT_
 _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCsgczF5crJ4sT_3std4path7PathBufNtNtCscXv0LTY5Aw5_7dotenvy6errors5ErrorEECslOySh1CwWOA_29getting_started_step_2_sqlite.exit: ; preds = %bb.a
   %i.an = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.h, ptr noundef nonnull align 8 dereferenceable(24) %i.an, i64 24, i1 false)
-  %.pre = load i64, ptr %i.h, align 8, !range !14, !alias.scope !281
+  %.pre = load i64, ptr %i.h, align 8, !range !14, !alias.scope !281, !noundef !5
   %i.ao = icmp eq i64 %.pre, -1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
   br i1 %i.ao, label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsgczF5crJ4sT_3std4path7PathBufEECslOySh1CwWOA_29getting_started_step_2_sqlite.exit, label %bb.s
@@ -867,7 +867,7 @@ bb.ab:                                            ; preds = %bb.w
 
 bb.ac:                                            ; preds = %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtNtCsgczF5crJ4sT_3std3ffi6os_str8OsStringECslOySh1CwWOA_29getting_started_step_2_sqlite.exit.i.i, %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  %.pre5 = load i64, ptr %i.e, align 8, !range !11, !alias.scope !285
+  %.pre5 = load i64, ptr %i.e, align 8, !range !11, !alias.scope !285, !noundef !5
   %i.ba = trunc nuw i64 %.pre5 to i1
   call void @llvm.experimental.noalias.scope.decl(metadata !286)
   call void @llvm.experimental.noalias.scope.decl(metadata !285)
@@ -1252,7 +1252,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !372
-  %.pre.i = load i8, ptr %i.j, align 1, !range !8, !noalias !368
+  %.pre.i = load i8, ptr %i.j, align 1, !range !8, !noalias !368, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !368
   %i.q = trunc nuw i8 %.pre.i to i1
   br i1 %i.q, label %bb.h, label %bb.e
@@ -1326,7 +1326,7 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !384
-  %.pre.i43 = load i8, ptr %i.e, align 1, !range !8, !noalias !380
+  %.pre.i43 = load i8, ptr %i.e, align 1, !range !8, !noalias !380, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !380
   %i.z = trunc nuw i8 %.pre.i43 to i1
   br i1 %i.z, label %bb.s, label %bb.l
@@ -1404,7 +1404,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !396
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !396, !nonnull !5, !align !6, !noundef !5
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b
@@ -1547,7 +1547,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !408
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !408, !nonnull !5, !align !6, !noundef !5
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b
@@ -1722,7 +1722,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.an, %bb.b, %._crit_edge.i
-  %.sroa.6.0.copyload.i = phi ptr [ %.sroa.6.0.copyload.pre.i, %._crit_edge.i ], [ %i.bd, %bb.an ], [ %i.y, %bb.b ] ; 18 uses
+  %.sroa.6.0.copyload.i = phi ptr [ %.sroa.6.0.copyload.pre.i, %._crit_edge.i ], [ %i.bd, %bb.an ], [ %i.y, %bb.b ] ; 19 uses
   %i.z = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.aa = load ptr, ptr %i.z, align 8, !alias.scope !458, !nonnull !5, !noundef !5 ; 8 uses
   %.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 16
@@ -1761,7 +1761,11 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.7.0.copyload.i) ]
   %i.ae = load i8, ptr %.sroa.7.0.copyload.i, align 1, !range !8, !noalias !464, !noundef !5
   %i.af = trunc nuw i8 %i.ae to i1
-  br i1 %i.af, label %.thread1.i.i.i.i, label %.thread.i.i.i.i
+  br i1 %i.af, label %..thread1_crit_edge.i.i.i.i, label %.thread.i.i.i.i
+
+..thread1_crit_edge.i.i.i.i:                      ; preds = %bb.f
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.copyload.i) ]
+  br label %.thread1.i.i.i.i
 
 .thread.i.i.i.i:                                  ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !464
@@ -1775,7 +1779,7 @@ bb.g:                                             ; preds = %bb.e
   %spec.select.i.i.i = select i1 %i.ag, ptr %.sroa.7.0.copyload.i, ptr undef
   br label %bb.j
 
-.thread1.i.i.i.i:                                 ; preds = %bb.m, %bb.f
+.thread1.i.i.i.i:                                 ; preds = %bb.m, %..thread1_crit_edge.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !465
   call void @_RNvXs_NtNtCsjRvGck33osM_6diesel6sqlite13query_builderNtB4_18SqliteQueryBuilderINtNtB8_13query_builder12QueryBuilderNtNtB6_7backend6SqliteE15push_identifier(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.j, ptr noalias noundef nonnull align 8 dereferenceable(24) %.sroa.6.0.copyload.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) @25, i64 noundef 2), !noalias !466
   %i.ah = load i64, ptr %i.j, align 8, !range !17, !noalias !465, !noundef !5 ; 2 uses
@@ -2178,7 +2182,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !529
-  %.pre.i = load i8, ptr %i.h, align 1, !range !8, !noalias !525
+  %.pre.i = load i8, ptr %i.h, align 1, !range !8, !noalias !525, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !525
   %i.o = trunc nuw i8 %.pre.i to i1
   br i1 %i.o, label %bb.i, label %bb.e
@@ -2262,7 +2266,7 @@ bb.l:                                             ; preds = %bb.j
 
 bb.m:                                             ; preds = %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !540
-  %.pre.i49 = load i8, ptr %i.d, align 1, !range !8, !noalias !536
+  %.pre.i49 = load i8, ptr %i.d, align 1, !range !8, !noalias !536, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !536
   %i.w = trunc nuw i8 %.pre.i49 to i1
   br i1 %i.w, label %bb.o, label %bb.n

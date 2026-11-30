@@ -205,7 +205,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !8654
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !8654, !alias.scope !8623 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !8654
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !8654, !alias.scope !8623 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !8654, !alias.scope !8623 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !8654
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !8654, !alias.scope !8623 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !8654
@@ -361,6 +361,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !8722, !noalias !8631, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !8723            ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !8723
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !8723
 
 bb.i:                                             ; preds = %bb.h
@@ -610,7 +611,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !8997
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !8997, !alias.scope !8966 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !8997
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !8997, !alias.scope !8966 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !8997, !alias.scope !8966 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !8997
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !8997, !alias.scope !8966 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !8997
@@ -766,6 +767,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.cj = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !9064, !noalias !8974, !noundef !1408
   %i.ck = add i64 %i.cj, 1, !dbg !9065            ; 2 uses
   %i.cl = icmp eq i64 %i.ck, %.sroa.0.sroa.10.0.copyload, !dbg !9065
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cl, label %bb.i, label %._crit_edge.i.i, !dbg !9065
 
 bb.i:                                             ; preds = %bb.h
@@ -1014,7 +1016,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !9336
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !9336, !alias.scope !9306 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !9336
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !9336, !alias.scope !9306 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !9336, !alias.scope !9306 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !9336
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !9336, !alias.scope !9306 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !9336
@@ -1170,6 +1172,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !9404, !noalias !9314, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !9405            ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !9405
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !9405
 
 bb.i:                                             ; preds = %bb.h
@@ -1417,7 +1420,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !9678
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !9678, !alias.scope !9647 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !9678
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !9678, !alias.scope !9647 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !9678, !alias.scope !9647 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !9678
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !9678, !alias.scope !9647 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !9678
@@ -1573,6 +1576,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !9746, !noalias !9655, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !9747            ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !9747
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !9747
 
 bb.i:                                             ; preds = %bb.h
@@ -1822,7 +1826,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !10021
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !10021, !alias.scope !9990 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !10021
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !10021, !alias.scope !9990 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !10021, !alias.scope !9990 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !10021
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !10021, !alias.scope !9990 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !10021
@@ -1978,6 +1982,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.cj = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !10088, !noalias !9998, !noundef !1408
   %i.ck = add i64 %i.cj, 1, !dbg !10089           ; 2 uses
   %i.cl = icmp eq i64 %i.ck, %.sroa.0.sroa.10.0.copyload, !dbg !10089
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cl, label %bb.i, label %._crit_edge.i.i, !dbg !10089
 
 bb.i:                                             ; preds = %bb.h
@@ -2226,7 +2231,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !10362
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !10362, !alias.scope !10331 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !10362
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !10362, !alias.scope !10331 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !10362, !alias.scope !10331 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !10362
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !10362, !alias.scope !10331 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !10362
@@ -2382,6 +2387,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !10430, !noalias !10339, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !10431           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !10431
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !10431
 
 bb.i:                                             ; preds = %bb.h
@@ -2631,7 +2637,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !10705
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !10705, !alias.scope !10674 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !10705
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !10705, !alias.scope !10674 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !10705, !alias.scope !10674 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !10705
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !10705, !alias.scope !10674 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !10705
@@ -2787,6 +2793,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !10773, !noalias !10682, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !10774           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !10774
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !10774
 
 bb.i:                                             ; preds = %bb.h
@@ -3036,7 +3043,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !11051
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !11051, !alias.scope !11020 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !11051
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !11051, !alias.scope !11020 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !11051, !alias.scope !11020 ; 5 uses
   %.sroa.4.0..sroa_idx21 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !11051
   %.sroa.4.0.copyload22 = load i64, ptr %.sroa.4.0..sroa_idx21, align 8, !dbg !11051, !alias.scope !11020 ; 3 uses
   %.sroa.5.0..sroa_idx23 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !11051
@@ -3192,6 +3199,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !11119, !noalias !11028, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !11120           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !11120
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !11120
 
 bb.i:                                             ; preds = %bb.h
@@ -3439,7 +3447,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !11396
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !11396, !alias.scope !11365 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !11396
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !11396, !alias.scope !11365 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !11396, !alias.scope !11365 ; 5 uses
   %.sroa.4.0..sroa_idx21 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !11396
   %.sroa.4.0.copyload22 = load i64, ptr %.sroa.4.0..sroa_idx21, align 8, !dbg !11396, !alias.scope !11365 ; 3 uses
   %.sroa.5.0..sroa_idx23 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !11396
@@ -3595,6 +3603,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !11464, !noalias !11373, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !11465           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !11465
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !11465
 
 bb.i:                                             ; preds = %bb.h
@@ -3842,7 +3851,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !11738
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !11738, !alias.scope !11707 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !11738
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !11738, !alias.scope !11707 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !11738, !alias.scope !11707 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !11738
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !11738, !alias.scope !11707 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !11738
@@ -3998,6 +4007,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !11806, !noalias !11715, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !11807           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !11807
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !11807
 
 bb.i:                                             ; preds = %bb.h
@@ -4247,7 +4257,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !12081
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !12081, !alias.scope !12050 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !12081
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !12081, !alias.scope !12050 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !12081, !alias.scope !12050 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !12081
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !12081, !alias.scope !12050 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !12081
@@ -4403,6 +4413,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !12149, !noalias !12058, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !12150           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !12150
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !12150
 
 bb.i:                                             ; preds = %bb.h
@@ -4652,7 +4663,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !12422
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !12422, !alias.scope !12392 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !12422
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !12422, !alias.scope !12392 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !12422, !alias.scope !12392 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !12422
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !12422, !alias.scope !12392 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !12422
@@ -4808,6 +4819,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !12490, !noalias !12400, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !12491           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !12491
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !12491
 
 bb.i:                                             ; preds = %bb.h
@@ -5055,7 +5067,7 @@ bb.a:
   %.sroa.0.sroa.10.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !12762
   %.sroa.0.sroa.10.0.copyload = load i64, ptr %.sroa.0.sroa.10.0..sroa_idx, align 8, !dbg !12762, !alias.scope !12732 ; 3 uses
   %.sroa.0.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 64, !dbg !12762
-  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !12762, !alias.scope !12732 ; 4 uses
+  %.sroa.0.sroa.11.0.copyload = load ptr, ptr %.sroa.0.sroa.11.0..sroa_idx, align 8, !dbg !12762, !alias.scope !12732 ; 5 uses
   %.sroa.4.0..sroa_idx24 = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !12762
   %.sroa.4.0.copyload25 = load i64, ptr %.sroa.4.0..sroa_idx24, align 8, !dbg !12762, !alias.scope !12732 ; 3 uses
   %.sroa.5.0..sroa_idx26 = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !12762
@@ -5211,6 +5223,7 @@ bb.h:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.ck = load i64, ptr %.sroa.0.sroa.5.0.copyload, align 8, !dbg !12830, !noalias !12740, !noundef !1408
   %i.cl = add i64 %i.ck, 1, !dbg !12831           ; 2 uses
   %i.cm = icmp eq i64 %i.cl, %.sroa.0.sroa.10.0.copyload, !dbg !12831
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.sroa.11.0.copyload) ]
   br i1 %i.cm, label %bb.i, label %._crit_edge.i.i, !dbg !12831
 
 bb.i:                                             ; preds = %bb.h

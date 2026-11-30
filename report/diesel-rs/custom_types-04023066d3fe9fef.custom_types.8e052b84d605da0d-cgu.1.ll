@@ -202,7 +202,7 @@ bb.j:                                             ; preds = %.split19.us.i.i
   %i.bw = zext nneg i16 %i.bv to i64              ; 2 uses
   call void @llvm.assume(i1 %.not.i24.i.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.bw
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !286
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !286, !noundef !6
   br label %bb.p
 
 .loopexit.i:                                      ; preds = %_RNCINvMs6_NtCsfKiFC1ztrmh_9hashbrown3rawINtB8_8RawTableTNtNtNtCsjRvGck33osM_6diesel2pg15metadata_lookup18PgMetadataCacheKeyNtNtBW_7backend19InnerPgTypeMetadataEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_B1X_E0NCINvB35_11make_hasherBS_B1X_NtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE0E0CscbY9jYmb70D_12custom_types.exit.i.i.i, %_RNCINvMs6_NtCsfKiFC1ztrmh_9hashbrown3rawINtB8_8RawTableTNtNtNtCsjRvGck33osM_6diesel2pg15metadata_lookup18PgMetadataCacheKeyNtNtBW_7backend19InnerPgTypeMetadataEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_B1X_E0NCINvB35_11make_hasherBS_B1X_NtNtNtCsgczF5crJ4sT_3std4hash6random11RandomStateE0E0CscbY9jYmb70D_12custom_types.exit.us.i.us.i.i
@@ -605,8 +605,8 @@ bb.u:                                             ; preds = %.body.i.i.i.i.i.i
 
 _RNvXNtNtCscI6d9CVNmLh_4core4iter8adaptersINtB2_12GenericShuntINtNtNtNtCsjRvGck33osM_6diesel9query_dsl8load_dsl7private8LoadIterNtCscbY9jYmb70D_12custom_types11TranslationNtNtNtNtB16_2pg10connection6cursor6CursorTNtNtB16_9sql_types7IntegerB3o_NtNtNtB23_6schema9sql_types8LanguageENtNtB2O_7backend2PgEINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB16_6result5ErrorEENtNtNtB4_6traits8iterator8Iterator9size_hintB23_.exit.i.i.i.i.i.i: ; preds = %bb.t
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !501
-  %.pre.i.i.i.i.i.i = load i64, ptr %.sroa.6.0..sroa_idx.i.i.i.i, align 8, !alias.scope !510, !noalias !455 ; 2 uses
-  %.pre56.i.i.i.i.i.i = load i64, ptr %i.g, align 8, !range !16, !alias.scope !510, !noalias !455
+  %.pre.i.i.i.i.i.i = load i64, ptr %.sroa.6.0..sroa_idx.i.i.i.i, align 8, !alias.scope !510, !noalias !455, !noundef !6 ; 2 uses
+  %.pre56.i.i.i.i.i.i = load i64, ptr %i.g, align 8, !range !16, !alias.scope !510, !noalias !455, !noundef !6
   %i.bf = icmp eq i64 %.pre56.i.i.i.i.i.i, %.pre.i.i.i.i.i.i
   br i1 %i.bf, label %_RNvXNtNtCscI6d9CVNmLh_4core4iter8adaptersINtB2_12GenericShuntINtNtNtNtCsjRvGck33osM_6diesel9query_dsl8load_dsl7private8LoadIterNtCscbY9jYmb70D_12custom_types11TranslationNtNtNtNtB16_2pg10connection6cursor6CursorTNtNtB16_9sql_types7IntegerB3o_NtNtNtB23_6schema9sql_types8LanguageENtNtB2O_7backend2PgEINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB16_6result5ErrorEENtNtNtB4_6traits8iterator8Iterator9size_hintB23_.exit.thread.i.i.i.i.i.i, label %_RNvMs_NtCs40k4W9msRzi_5alloc3vecINtB4_3VecNtCscbY9jYmb70D_12custom_types11TranslationE7reserveBG_.exit.i.i.i.i.i.i, !prof !511
 
@@ -1009,7 +1009,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !569
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !569, !nonnull !6, !align !15, !noundef !6
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b
@@ -1159,7 +1159,7 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !612
   %.sroa.07.0.copyload.i = load i64, ptr %2, align 8, !alias.scope !611 ; 9 uses
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.sroa.4.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !611 ; 14 uses
+  %.sroa.4.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !611 ; 15 uses
   %.sroa.68.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %2, i64 16
   %.sroa.68.0.copyload.i = load ptr, ptr %.sroa.68.0..sroa_idx.i, align 8, !alias.scope !611 ; 7 uses
   %i.v = icmp eq i64 %.sroa.07.0.copyload.i, 0
@@ -1169,7 +1169,11 @@ bb.d:                                             ; preds = %bb.c
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.68.0.copyload.i) ]
   %i.w = load i8, ptr %.sroa.68.0.copyload.i, align 1, !range !13, !noalias !616, !noundef !6
   %i.x = trunc nuw i8 %i.w to i1
-  br i1 %i.x, label %.thread1.i.i, label %.thread.i.i
+  br i1 %i.x, label %..thread1_crit_edge.i.i, label %.thread.i.i
+
+..thread1_crit_edge.i.i:                          ; preds = %bb.d
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload.i) ]
+  br label %.thread1.i.i
 
 .thread.i.i:                                      ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l), !noalias !616
@@ -1186,7 +1190,7 @@ bb.e:                                             ; preds = %bb.c
   %spec.select95.i = select i1 %i.y, ptr %.sroa.68.0.copyload.i, ptr undef
   br label %bb.h
 
-.thread1.i.i:                                     ; preds = %bb.k, %bb.d
+.thread1.i.i:                                     ; preds = %bb.k, %..thread1_crit_edge.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !617
   call void @_RNvXs_NtNtCsjRvGck33osM_6diesel2pg13query_builderNtB4_14PgQueryBuilderINtNtB8_13query_builder12QueryBuilderNtNtB6_7backend2PgE15push_identifier(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.j, ptr noalias noundef nonnull align 8 dereferenceable(32) %.sroa.4.0.copyload.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) @10, i64 noundef 7), !noalias !618
   %i.z = load i64, ptr %i.j, align 8, !range !7, !noalias !617, !noundef !6 ; 2 uses
@@ -1507,7 +1511,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !640
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !640, !nonnull !6, !align !15, !noundef !6
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b
@@ -1646,7 +1650,7 @@ bb.b:                                             ; preds = %bb.a
 
 ..thread1_crit_edge:                              ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !651
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !651, !nonnull !6, !align !15, !noundef !6
   br label %.thread1
 
 .thread:                                          ; preds = %bb.b

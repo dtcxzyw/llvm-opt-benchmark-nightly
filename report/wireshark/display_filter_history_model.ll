@@ -202,7 +202,7 @@ _ZN5QListI7QStringE10removeLastEv.exit:           ; preds = %_ZN17QArrayDataPoin
   %i.am = add i64 %i.al, -1                       ; 3 uses
   store i64 %i.am, ptr getelementptr inbounds nuw (i8, ptr @_ZZL11recentStorevE5store, i64 16), align 8
   %i.an = icmp sgt i64 %i.am, %i.w
-  br i1 %i.an, label %.lr.ph.split, label %.critedge, !llvm.loop !9
+  br i1 %i.an, label %.lr.ph.split, label %.critedge, !llvm.loop !10
 
 .critedge:                                        ; preds = %_ZN5QListI7QStringE10removeLastEv.exit, %_ZN5QListI7QStringE9removeAllIS0_EExRKT_.exit
   call fastcc void @_ZL16notifyLiveModelsv()
@@ -605,7 +605,7 @@ _ZSt9__advanceIN5QListI7QStringE8iteratorExEvRT_T0_St26random_access_iterator_ta
   br i1 %.not45, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZSt9__advanceIN5QListI7QStringE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
-  %.pre51 = load ptr, ptr %1, align 8
+  %.pre51 = load ptr, ptr %1, align 8, !align !9
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.c
@@ -646,7 +646,7 @@ _ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_
   store i64 %i.ay, ptr %i.aw, align 8
   store i64 %i.ax, ptr %i.af, align 8
   %i.az = getelementptr i8, ptr %.sroa.033.046, i64 24
-  %.pre50 = load ptr, ptr %1, align 8
+  %.pre50 = load ptr, ptr %1, align 8, !align !9
   br label %bb.c
 
 bb.c:                                             ; preds = %_ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_EEDaS5_.exit.thread, %_ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_EEDaS5_.exit
@@ -654,7 +654,7 @@ bb.c:                                             ; preds = %_ZZN9QtPrivate16seq
   %.sroa.033.1 = phi ptr [ %.sroa.033.046, %_ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_EEDaS5_.exit ], [ %i.az, %_ZZN9QtPrivate16sequential_eraseI5QListI7QStringES2_EEDaRT_RKT0_ENKUlS5_E_clIS2_EEDaS5_.exit.thread ] ; 2 uses
   %i.bb = getelementptr i8, ptr %i.ae, i64 24     ; 2 uses
   %.not = icmp eq ptr %i.bb, %i.z
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !10
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !11
 
 ._crit_edge:                                      ; preds = %bb.c, %_ZSt9__advanceIN5QListI7QStringE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
   %.sroa.033.0.lcssa = phi ptr [ %i.ab, %_ZSt9__advanceIN5QListI7QStringE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit ], [ %.sroa.033.1, %bb.c ] ; 2 uses
@@ -859,7 +859,7 @@ _ZN9__gnu_cxx5__ops10_Iter_predIZN9QtPrivate16sequential_eraseI5QListI7QStringES
   %i.aq = getelementptr i8, ptr %.sroa.033.050, i64 96
   %i.ar = add nsw i64 %.051, -1
   %i.as = icmp sgt i64 %.051, 1
-  br i1 %i.as, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !11
+  br i1 %i.as, label %bb.b, label %._crit_edge.loopexit, !llvm.loop !12
 
 ._crit_edge.loopexit:                             ; preds = %_ZN9__gnu_cxx5__ops10_Iter_predIZN9QtPrivate16sequential_eraseI5QListI7QStringES5_EEDaRT_RKT0_EUlS8_E_EclINS6_14const_iteratorEEEbS7_.exit20.thread
   %.pre59 = ptrtoint ptr %scevgep to i64
@@ -1102,7 +1102,7 @@ _ZN7QStringC2ERKS_.exit.i:                        ; preds = %bb.j, %bb.i
   %i.aw = add i64 %i.av, 1                        ; 2 uses
   store i64 %i.aw, ptr %i.aj, align 16
   %i.ax = icmp ult ptr %i.au, %i.ag
-  br i1 %i.ax, label %bb.i, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !12
+  br i1 %i.ax, label %bb.i, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !13
 
 bb.k:                                             ; preds = %_ZNK17QArrayDataPointerI7QStringE11needsDetachEv.exit30
   %i.ay = getelementptr i8, ptr %0, i64 8
@@ -1139,7 +1139,7 @@ bb.l:                                             ; preds = %bb.l, %.lr.ph.i31
   %i.bp = add i64 %i.bo, 1                        ; 2 uses
   store i64 %i.bp, ptr %i.bd, align 16
   %i.bq = icmp ult ptr %i.bn, %i.ba
-  br i1 %i.bq, label %bb.l, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !13
+  br i1 %i.bq, label %bb.l, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !14
 
 _ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit: ; preds = %bb.l, %_ZN7QStringC2ERKS_.exit.i, %bb.k, %_ZNK17QArrayDataPointerI7QStringE11needsDetachEv.exit30.thread, %bb.g
   %i.br = load ptr, ptr %0, align 8               ; 3 uses
@@ -1542,7 +1542,7 @@ bb.f:                                             ; preds = %bb.e
   %i.v = getelementptr i8, ptr %.sroa.034.051.i.i.i, i64 32
   %i.w = add nsw i64 %.052.i.i.i, -1
   %i.x = icmp sgt i64 %.052.i.i.i, 1
-  br i1 %i.x, label %bb.b, label %._crit_edge.loopexit.i.i.i, !llvm.loop !14
+  br i1 %i.x, label %bb.b, label %._crit_edge.loopexit.i.i.i, !llvm.loop !15
 
 ._crit_edge.loopexit.i.i.i:                       ; preds = %bb.f
   %gepdiff = and i64 %.idx45, 24
@@ -1661,7 +1661,7 @@ _ZSt9__advanceIN5QListIP25DisplayFilterHistoryModelE8iteratorExEvRT_T0_St26rando
   br i1 %.not54, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZSt9__advanceIN5QListIP25DisplayFilterHistoryModelE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
-  %.pre64 = load ptr, ptr %1, align 8
+  %.pre64 = load ptr, ptr %1, align 8, !align !9
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.n
@@ -1676,7 +1676,7 @@ _ZSt9__advanceIN5QListIP25DisplayFilterHistoryModelE8iteratorExEvRT_T0_St26rando
 bb.m:                                             ; preds = %.lr.ph
   store ptr %i.bi, ptr %.sroa.033.055, align 8
   %i.bl = getelementptr i8, ptr %.sroa.033.055, i64 8
-  %.pre63 = load ptr, ptr %1, align 8
+  %.pre63 = load ptr, ptr %1, align 8, !align !9
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %.lr.ph
@@ -1684,7 +1684,7 @@ bb.n:                                             ; preds = %bb.m, %.lr.ph
   %.sroa.033.1 = phi ptr [ %.sroa.033.055, %.lr.ph ], [ %i.bl, %bb.m ] ; 2 uses
   %i.bn = getelementptr i8, ptr %i.bh, i64 8      ; 2 uses
   %.not = icmp eq ptr %i.bn, %i.bc
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !15
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !16
 
 ._crit_edge:                                      ; preds = %bb.n, %_ZSt9__advanceIN5QListIP25DisplayFilterHistoryModelE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
   %.sroa.033.0.lcssa = phi ptr [ %i.be, %_ZSt9__advanceIN5QListIP25DisplayFilterHistoryModelE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit ], [ %.sroa.033.1, %bb.n ] ; 2 uses
@@ -1833,11 +1833,12 @@ attributes #22 = { nounwind willreturn memory(read) }
 !6 = !{!"Ubuntu clang version 24.0.0 (++20260805082234+d31b11c260ae-1~exp1~20260805082243.1767)"}
 !7 = !{!"branch_weights", i32 1, i32 1048575}
 !8 = !{!"llvm.loop.mustprogress"}
-!9 = distinct !{!9, !8}
+!9 = !{i64 8}
 !10 = distinct !{!10, !8}
 !11 = distinct !{!11, !8}
 !12 = distinct !{!12, !8}
 !13 = distinct !{!13, !8}
 !14 = distinct !{!14, !8}
 !15 = distinct !{!15, !8}
+!16 = distinct !{!16, !8}
 end_hunk_2

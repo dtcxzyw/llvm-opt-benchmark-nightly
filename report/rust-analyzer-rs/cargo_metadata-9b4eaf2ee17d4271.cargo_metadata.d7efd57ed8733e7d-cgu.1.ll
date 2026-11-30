@@ -202,7 +202,7 @@ _RINvYINtNtNtCshzWfHUSfYae_4core3str4iter7MatchescENtNtNtNtBa_4iter6traits8itera
   br i1 %i.cf, label %bb.q, label %_RINvYINtNtNtCshzWfHUSfYae_4core3str4iter7MatchescENtNtNtNtBa_4iter6traits8iterator8Iterator4foldjNCNvYB3_BM_5count0ECsixqsALXRULh_14cargo_metadata.exit._crit_edge
 
 _RINvYINtNtNtCshzWfHUSfYae_4core3str4iter7MatchescENtNtNtNtBa_4iter6traits8iterator8Iterator4foldjNCNvYB3_BM_5count0ECsixqsALXRULh_14cargo_metadata.exit._crit_edge: ; preds = %_RINvYINtNtNtCshzWfHUSfYae_4core3str4iter7MatchescENtNtNtNtBa_4iter6traits8iterator8Iterator4foldjNCNvYB3_BM_5count0ECsixqsALXRULh_14cargo_metadata.exit
-  %.pre = load i64, ptr %.sroa.5.0..sroa_idx, align 8
+  %.pre = load i64, ptr %.sroa.5.0..sroa_idx, align 8, !noundef !6
   br label %bb.r
 
 bb.q:                                             ; preds = %_RINvYINtNtNtCshzWfHUSfYae_4core3str4iter7MatchescENtNtNtNtBa_4iter6traits8iterator8Iterator4foldjNCNvYB3_BM_5count0ECsixqsALXRULh_14cargo_metadata.exit
@@ -605,7 +605,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 %.idx ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !237)
   %.not.i = icmp eq i64 %i.d, 0
-  %.pre = load i64, ptr %1, align 8, !range !18   ; 3 uses
+  %.pre = load i64, ptr %1, align 8, !range !18, !noundef !6 ; 3 uses
   br i1 %.not.i, label %_RINvXs2J_NtNtCshzWfHUSfYae_4core5slice4iterINtB7_4IterNtCsixqsALXRULh_14cargo_metadata10TargetKindENtNtNtNtBb_4iter6traits8iterator8Iterator3anyNCNvMs7_BS_NtBS_6Target7is_kind0EBS_.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.a
@@ -828,7 +828,7 @@ bb.d:                                             ; preds = %.noexc6
           to label %.noexc unwind label %bb.j, !noalias !261
 
 .noexc:                                           ; preds = %.lr.ph
-  %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.d, align 8, !noalias !261 ; 2 uses
+  %.sroa.0.0.copyload.i.i.i = load ptr, ptr %i.d, align 8, !noalias !261 ; 4 uses
   %.sroa.5.0.copyload.i.i.i = load i64, ptr %.sroa.5.0..sroa_idx.i.i.i, align 8, !noalias !261 ; 3 uses
   %.sroa.6.0.copyload.i.i.i = load i8, ptr %.sroa.6.0..sroa_idx.i.i.i, align 8, !noalias !261 ; 2 uses
   %.sroa.8.0.copyload.i.i.i = load i8, ptr %.sroa.8.0..sroa_idx.i.i.i, align 8, !noalias !261 ; 2 uses
@@ -848,7 +848,11 @@ bb.d:                                             ; preds = %.noexc6
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.518.i.i.i.i)
   %i.af = icmp eq i64 %.sroa.5.0.copyload.i.i.i, %.sroa.59.0.copyload.i.i.i
-  br i1 %i.af, label %bb.e, label %._crit_edge.i.i.i.i.a
+  br i1 %i.af, label %bb.e, label %._crit_edge.i.i.i.i
+
+._crit_edge.i.i.i.i:                              ; preds = %.noexc5
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload.i.i.i) ]
+  br label %._crit_edge.i.i.i.i.a
 
 bb.e:                                             ; preds = %.noexc5
   %i.ag = icmp eq i8 %.sroa.8.0.copyload.i.i.i, %.sroa.812.0.copyload.i.i.i
@@ -856,9 +860,10 @@ bb.e:                                             ; preds = %.noexc5
   %or.cond.i.i.i.i = select i1 %i.ag, i1 %i.ah, i1 false
   %i.ai = icmp eq i8 %.sroa.1014.0.copyload.i.i.i, 2
   %or.cond7.i.i.i.i = select i1 %or.cond.i.i.i.i, i1 %i.ai, i1 false
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload.i.i.i) ]
   br i1 %or.cond7.i.i.i.i, label %bb.f, label %._crit_edge.i.i.i.i.a
 
-._crit_edge.i.i.i.i.a:                            ; preds = %bb.f, %bb.e, %.noexc5
+._crit_edge.i.i.i.i.a:                            ; preds = %bb.f, %bb.e, %._crit_edge.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !262
   %.not.i.i.i.i = icmp eq i8 %.sroa.6.0.copyload.i.i.i, -1
   br i1 %.not.i.i.i.i, label %bb.h, label %bb.g

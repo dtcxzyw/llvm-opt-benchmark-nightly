@@ -202,7 +202,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
 ._crit_edge.loopexit:                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
   %.pre = load ptr, ptr %7, align 8, !tbaa !16
   %.pre100 = load i64, ptr %i.e, align 8, !tbaa !27
-  %.pre101 = load i8, ptr %i.j, align 8, !tbaa !30, !range !35
+  %.pre101 = load i8, ptr %i.j, align 8, !tbaa !30, !range !35, !noundef !36
   %.pre102 = load ptr, ptr %i.g, align 8, !tbaa !16
   %.pre103 = load i64, ptr %i.i, align 8, !tbaa !27
   %i.dd = trunc nuw i8 %.pre101 to i1
@@ -485,9 +485,9 @@ define linkonce_odr hidden void @_ZN6google8protobuf2io7PrinterD2Ev(ptr noundef 
 bb.a:
   %1 = alloca %class.anon.42, align 8             ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 272 ; 2 uses
-  %i.b = load ptr, ptr %i.a, align 16, !tbaa !42  ; 3 uses
+  %i.b = load ptr, ptr %i.a, align 16, !tbaa !43  ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 280
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !43   ; 2 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !44   ; 2 uses
   %.not4.i.i.i = icmp eq ptr %i.b, %i.d
   br i1 %.not4.i.i.i, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i, label %.lr.ph.i.i.i
 
@@ -507,10 +507,10 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i.i.i: ; preds = %.lr.ph.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i
   %i.j = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 32 ; 2 uses
   %.not.i.i.i = icmp eq ptr %i.j, %i.d
-  br i1 %.not.i.i.i, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !36
+  br i1 %.not.i.i.i, label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !37
 
 _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEvPT_.exit.i.i.i
-  %.pr.i = load ptr, ptr %i.a, align 16, !tbaa !42
+  %.pr.i = load ptr, ptr %i.a, align 16, !tbaa !43
   br label %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exitthread-pre-split.i, %bb.a
@@ -520,7 +520,7 @@ _ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSa
 
 bb.b:                                             ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 288
-  %i.m = load ptr, ptr %i.l, align 16, !tbaa !44
+  %i.m = load ptr, ptr %i.l, align 16, !tbaa !45
   %i.n = ptrtoint ptr %i.m to i64
   %i.o = ptrtoint ptr %i.k to i64
   %i.p = sub i64 %i.n, %i.o
@@ -529,23 +529,23 @@ bb.b:                                             ; preds = %_ZSt8_DestroyIPNSt7
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i, %bb.b
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 240 ; 5 uses
-  %i.r = load i64, ptr %i.q, align 16, !tbaa !47
+  %i.r = load i64, ptr %i.q, align 16, !tbaa !48
   %i.s = icmp eq i64 %i.r, 0
   br i1 %i.s, label %_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEED2Ev.exit, label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #15
-  store ptr %i.q, ptr %1, align 8, !tbaa !50
+  store ptr %i.q, ptr %1, align 8, !tbaa !51
   invoke void @_ZN4absl12lts_2025051218container_internal20IterateOverFullSlotsERKNS1_12CommonFieldsEmNS0_11FunctionRefIFvPKNS1_6ctrl_tEPvEEE(ptr noundef nonnull align 8 dereferenceable(32) %i.q, i64 noundef 48, ptr nonnull %1, ptr nonnull @_ZN4absl12lts_2025051219functional_internal12InvokeObjectIZNS0_18container_internal12raw_hash_setINS3_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS3_10StringHashENS3_8StringEqESaISC_IKSB_SD_EEE13destroy_slotsEvEUlPKNS3_6ctrl_tEPvE_vJSN_SO_EEET0_NS1_7VoidPtrEDpNS1_8ForwardTIT1_E4typeE)
           to label %.noexc.i unwind label %bb.d
 
 .noexc.i:                                         ; preds = %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #15
-  %i.t = load i64, ptr %i.q, align 16, !tbaa !47
+  %i.t = load i64, ptr %i.q, align 16, !tbaa !48
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 256
   %i.v = load ptr, ptr %i.u, align 16, !tbaa !17
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 248
-  %i.x = load i64, ptr %i.w, align 8, !tbaa !51
+  %i.x = load i64, ptr %i.w, align 8, !tbaa !52
   %i.y = and i64 %i.x, 65536
   %i.z = icmp ne i64 %i.y, 0
   invoke void @_ZN4absl12lts_2025051218container_internal22DeallocateBackingArrayILm8ESaIcEEEvPvmPNS1_6ctrl_tEmmb(ptr noundef nonnull align 8 dereferenceable(32) %i.q, i64 noundef %i.t, ptr noundef %i.v, i64 noundef 48, i64 noundef 8, i1 noundef zeroext %i.z)
@@ -561,19 +561,19 @@ bb.d:                                             ; preds = %.noexc.i, %bb.c
 _ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit, %.noexc.i
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 208 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 224
-  %i.ae = load ptr, ptr %i.ad, align 16, !tbaa !53
-  call void %i.ae(i1 noundef zeroext true, ptr noundef nonnull align 16 dereferenceable(32) %i.ac, ptr noundef nonnull align 16 dereferenceable(32) %i.ac) #15, !inline_history !37
+  %i.ae = load ptr, ptr %i.ad, align 16, !tbaa !54
+  call void %i.ae(i1 noundef zeroext true, ptr noundef nonnull align 16 dereferenceable(32) %i.ac, ptr noundef nonnull align 16 dereferenceable(32) %i.ac) #15, !inline_history !38
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 176 ; 2 uses
-  %i.ag = load ptr, ptr %i.af, align 16, !tbaa !56 ; 3 uses
+  %i.ag = load ptr, ptr %i.af, align 16, !tbaa !57 ; 3 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 184
-  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !57 ; 2 uses
+  %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !58 ; 2 uses
   %.not4.i.i.i1 = icmp eq ptr %i.ag, %i.ai
   br i1 %.not4.i.i.i1, label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exit.i, label %.lr.ph.i.i.i2
 
 .lr.ph.i.i.i2:                                    ; preds = %_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEED2Ev.exit, %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i
   %.05.i.i.i3 = phi ptr [ %i.ao, %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i ], [ %i.ag, %_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEED2Ev.exit ] ; 4 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %.05.i.i.i3, i64 16
-  %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !59 ; 2 uses
+  %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !60 ; 2 uses
   %.not.i.i.i.i.i = icmp eq ptr %i.ak, null
   br i1 %.not.i.i.i.i.i, label %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i, label %bb.e
 
@@ -591,10 +591,10 @@ bb.f:                                             ; preds = %bb.e
 _ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i: ; preds = %bb.e, %.lr.ph.i.i.i2
   %i.ao = getelementptr inbounds nuw i8, ptr %.05.i.i.i3, i64 32 ; 2 uses
   %.not.i.i.i4 = icmp eq ptr %i.ao, %i.ai
-  br i1 %.not.i.i.i4, label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i2, !llvm.loop !38
+  br i1 %.not.i.i.i4, label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i2, !llvm.loop !39
 
 _ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i
-  %.pr.i5 = load ptr, ptr %i.af, align 16, !tbaa !56
+  %.pr.i5 = load ptr, ptr %i.af, align 16, !tbaa !57
   br label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exitthread-pre-split.i, %_ZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEED2Ev.exit
@@ -604,7 +604,7 @@ _ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16Annotation
 
 bb.g:                                             ; preds = %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exit.i
   %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 192
-  %i.ar = load ptr, ptr %i.aq, align 16, !tbaa !60
+  %i.ar = load ptr, ptr %i.aq, align 16, !tbaa !61
   %i.as = ptrtoint ptr %i.ar to i64
   %i.at = ptrtoint ptr %i.ap to i64
   %i.au = sub i64 %i.as, %i.at
@@ -613,16 +613,16 @@ bb.g:                                             ; preds = %_ZSt8_DestroyIPSt8f
 
 _ZNSt6vectorISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESaISD_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESD_EvT_SF_RSaIT0_E.exit.i, %bb.g
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 152 ; 2 uses
-  %i.aw = load ptr, ptr %i.av, align 8, !tbaa !63 ; 3 uses
+  %i.aw = load ptr, ptr %i.av, align 8, !tbaa !64 ; 3 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 160
-  %i.ay = load ptr, ptr %i.ax, align 16, !tbaa !64 ; 2 uses
+  %i.ay = load ptr, ptr %i.ax, align 16, !tbaa !65 ; 2 uses
   %.not4.i.i.i7 = icmp eq ptr %i.aw, %i.ay
   br i1 %.not4.i.i.i7, label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exit.i, label %.lr.ph.i.i.i8
 
 .lr.ph.i.i.i8:                                    ; preds = %_ZNSt6vectorISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESaISD_EED2Ev.exit, %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i
   %.05.i.i.i9 = phi ptr [ %i.be, %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i ], [ %i.aw, %_ZNSt6vectorISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESaISD_EED2Ev.exit ] ; 4 uses
   %i.az = getelementptr inbounds nuw i8, ptr %.05.i.i.i9, i64 16
-  %i.ba = load ptr, ptr %i.az, align 8, !tbaa !59 ; 2 uses
+  %i.ba = load ptr, ptr %i.az, align 8, !tbaa !60 ; 2 uses
   %.not.i.i.i.i.i10 = icmp eq ptr %i.ba, null
   br i1 %.not.i.i.i.i.i10, label %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i, label %bb.h
 
@@ -640,10 +640,10 @@ bb.i:                                             ; preds = %bb.h
 _ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i: ; preds = %bb.h, %.lr.ph.i.i.i8
   %i.be = getelementptr inbounds nuw i8, ptr %.05.i.i.i9, i64 32 ; 2 uses
   %.not.i.i.i11 = icmp eq ptr %i.be, %i.ay
-  br i1 %.not.i.i.i11, label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i8, !llvm.loop !39
+  br i1 %.not.i.i.i11, label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i8, !llvm.loop !40
 
 _ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEEEvPT_.exit.i.i.i
-  %.pr.i12 = load ptr, ptr %i.av, align 8, !tbaa !63
+  %.pr.i12 = load ptr, ptr %i.av, align 8, !tbaa !64
   br label %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exit.i
 
 _ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exitthread-pre-split.i, %_ZNSt6vectorISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESaISD_EED2Ev.exit
@@ -653,7 +653,7 @@ _ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplIL
 
 bb.j:                                             ; preds = %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exit.i
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 168
-  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !65
+  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !66
   %i.bi = ptrtoint ptr %i.bh to i64
   %i.bj = ptrtoint ptr %i.bf to i64
   %i.bk = sub i64 %i.bi, %i.bj
@@ -662,13 +662,13 @@ bb.j:                                             ; preds = %_ZSt8_DestroyIPSt8f
 
 _ZNSt6vectorISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESaISE_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESE_EvT_SG_RSaIT0_E.exit.i, %bb.j
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 128
-  %i.bm = load ptr, ptr %i.bl, align 16, !tbaa !68 ; 3 uses
+  %i.bm = load ptr, ptr %i.bl, align 16, !tbaa !69 ; 3 uses
   %.not.i.i.i14 = icmp eq ptr %i.bm, null
   br i1 %.not.i.i.i14, label %_ZNSt6vectorImSaImEED2Ev.exit, label %bb.k
 
 bb.k:                                             ; preds = %_ZNSt6vectorISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESaISE_EED2Ev.exit
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 144
-  %i.bo = load ptr, ptr %i.bn, align 16, !tbaa !69
+  %i.bo = load ptr, ptr %i.bn, align 16, !tbaa !70
   %i.bp = ptrtoint ptr %i.bo to i64
   %i.bq = ptrtoint ptr %i.bm to i64
   %i.br = sub i64 %i.bp, %i.bq
@@ -677,12 +677,12 @@ bb.k:                                             ; preds = %_ZNSt6vectorISt8fun
 
 _ZNSt6vectorImSaImEED2Ev.exit:                    ; preds = %_ZNSt6vectorISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESaISE_EED2Ev.exit, %bb.k
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.bt = load i64, ptr %i.bs, align 16, !tbaa !72 ; 2 uses
+  %i.bt = load i64, ptr %i.bs, align 16, !tbaa !73 ; 2 uses
   %.not.i = icmp eq i64 %i.bt, 0
   br i1 %.not.i, label %_ZN6google8protobuf2io16zc_sink_internal22ZeroCopyStreamByteSinkD2Ev.exit, label %bb.l
 
 bb.l:                                             ; preds = %_ZNSt6vectorImSaImEED2Ev.exit
-  %i.bu = load ptr, ptr %0, align 16, !tbaa !73   ; 2 uses
+  %i.bu = load ptr, ptr %0, align 16, !tbaa !74   ; 2 uses
   %i.bv = trunc i64 %i.bt to i32
   %i.bw = load ptr, ptr %i.bu, align 8, !tbaa !10
   %i.bx = getelementptr inbounds nuw i8, ptr %i.bw, i64 24
@@ -946,42 +946,43 @@ attributes #17 = { noreturn nounwind }
 !33 = !{!29, !22, i64 67}
 !34 = !{!"branch_weights", !"expected", i32 1, i32 2000}
 !35 = !{i8 0, i8 2}
-!36 = distinct !{!36, !23}
-!37 = distinct !{null}
-!38 = distinct !{!38, !23}
+!36 = !{}
+!37 = distinct !{!37, !23}
+!38 = distinct !{null}
 !39 = distinct !{!39, !23}
-!40 = !{!"p1 _ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !11, i64 0}
-!41 = !{!"_ZTSNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_Vector_impl_dataE", !40, i64 0, !40, i64 8, !40, i64 16}
-!42 = !{!41, !40, i64 0}
-!43 = !{!41, !40, i64 8}
-!44 = !{!41, !40, i64 16}
-!45 = !{!"_ZTSN4absl12lts_2025051218container_internal13HashtableSizeE", !14, i64 0}
-!46 = !{!"_ZTSN4absl12lts_2025051218container_internal12CommonFieldsE", !14, i64 0, !45, i64 8, !5, i64 16}
-!47 = !{!46, !14, i64 0}
-!48 = !{!"p1 _ZTSN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEEE", !11, i64 0}
-!49 = !{!"_ZTSZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEE13destroy_slotsEvEUlPKNS1_6ctrl_tEPvE_", !48, i64 0}
-!50 = !{!49, !48, i64 0}
-!51 = !{!45, !14, i64 0}
-!52 = !{!"_ZTSN4absl12lts_2025051222internal_any_invocable8CoreImplILb0EvJSt17basic_string_viewIcSt11char_traitsIcEEN6google8protobuf2io7Printer14SourceLocationEEEE", !5, i64 0, !11, i64 16, !11, i64 24}
-!53 = !{!52, !11, i64 16}
-!54 = !{!"p1 _ZTSSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEE", !11, i64 0}
-!55 = !{!"_ZTSNSt12_Vector_baseISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESaISD_EE17_Vector_impl_dataE", !54, i64 0, !54, i64 8, !54, i64 16}
-!56 = !{!55, !54, i64 0}
-!57 = !{!55, !54, i64 8}
-!58 = !{!"_ZTSSt14_Function_base", !5, i64 0, !11, i64 16}
-!59 = !{!58, !11, i64 16}
-!60 = !{!55, !54, i64 16}
-!61 = !{!"p1 _ZTSSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEE", !11, i64 0}
-!62 = !{!"_ZTSNSt12_Vector_baseISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESaISE_EE17_Vector_impl_dataE", !61, i64 0, !61, i64 8, !61, i64 16}
-!63 = !{!62, !61, i64 0}
-!64 = !{!62, !61, i64 8}
-!65 = !{!62, !61, i64 16}
-!66 = !{!"p1 long", !11, i64 0}
-!67 = !{!"_ZTSNSt12_Vector_baseImSaImEE17_Vector_impl_dataE", !66, i64 0, !66, i64 8, !66, i64 16}
-!68 = !{!67, !66, i64 0}
-!69 = !{!67, !66, i64 16}
-!70 = !{!"p1 _ZTSN6google8protobuf2io20ZeroCopyOutputStreamE", !11, i64 0}
-!71 = !{!"_ZTSN6google8protobuf2io16zc_sink_internal22ZeroCopyStreamByteSinkE", !70, i64 0, !11, i64 8, !14, i64 16, !14, i64 24, !22, i64 32}
-!72 = !{!71, !14, i64 16}
-!73 = !{!71, !70, i64 0}
+!40 = distinct !{!40, !23}
+!41 = !{!"p1 _ZTSNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE", !11, i64 0}
+!42 = !{!"_ZTSNSt12_Vector_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE17_Vector_impl_dataE", !41, i64 0, !41, i64 8, !41, i64 16}
+!43 = !{!42, !41, i64 0}
+!44 = !{!42, !41, i64 8}
+!45 = !{!42, !41, i64 16}
+!46 = !{!"_ZTSN4absl12lts_2025051218container_internal13HashtableSizeE", !14, i64 0}
+!47 = !{!"_ZTSN4absl12lts_2025051218container_internal12CommonFieldsE", !14, i64 0, !46, i64 8, !5, i64 16}
+!48 = !{!47, !14, i64 0}
+!49 = !{!"p1 _ZTSN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEEE", !11, i64 0}
+!50 = !{!"_ZTSZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPolicyINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4pairImmEEENS1_10StringHashENS1_8StringEqESaISA_IKS9_SB_EEE13destroy_slotsEvEUlPKNS1_6ctrl_tEPvE_", !49, i64 0}
+!51 = !{!50, !49, i64 0}
+!52 = !{!46, !14, i64 0}
+!53 = !{!"_ZTSN4absl12lts_2025051222internal_any_invocable8CoreImplILb0EvJSt17basic_string_viewIcSt11char_traitsIcEEN6google8protobuf2io7Printer14SourceLocationEEEE", !5, i64 0, !11, i64 16, !11, i64 24}
+!54 = !{!53, !11, i64 16}
+!55 = !{!"p1 _ZTSSt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEE", !11, i64 0}
+!56 = !{!"_ZTSNSt12_Vector_baseISt8functionIFSt8optionalIN6google8protobuf2io7Printer16AnnotationRecordEESt17basic_string_viewIcSt11char_traitsIcEEEESaISD_EE17_Vector_impl_dataE", !55, i64 0, !55, i64 8, !55, i64 16}
+!57 = !{!56, !55, i64 0}
+!58 = !{!56, !55, i64 8}
+!59 = !{!"_ZTSSt14_Function_base", !5, i64 0, !11, i64 16}
+!60 = !{!59, !11, i64 16}
+!61 = !{!56, !55, i64 16}
+!62 = !{!"p1 _ZTSSt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEE", !11, i64 0}
+!63 = !{!"_ZTSNSt12_Vector_baseISt8functionIFSt8optionalIN6google8protobuf2io7Printer9ValueImplILb0EEEESt17basic_string_viewIcSt11char_traitsIcEEEESaISE_EE17_Vector_impl_dataE", !62, i64 0, !62, i64 8, !62, i64 16}
+!64 = !{!63, !62, i64 0}
+!65 = !{!63, !62, i64 8}
+!66 = !{!63, !62, i64 16}
+!67 = !{!"p1 long", !11, i64 0}
+!68 = !{!"_ZTSNSt12_Vector_baseImSaImEE17_Vector_impl_dataE", !67, i64 0, !67, i64 8, !67, i64 16}
+!69 = !{!68, !67, i64 0}
+!70 = !{!68, !67, i64 16}
+!71 = !{!"p1 _ZTSN6google8protobuf2io20ZeroCopyOutputStreamE", !11, i64 0}
+!72 = !{!"_ZTSN6google8protobuf2io16zc_sink_internal22ZeroCopyStreamByteSinkE", !71, i64 0, !11, i64 8, !14, i64 16, !14, i64 24, !22, i64 32}
+!73 = !{!72, !14, i64 16}
+!74 = !{!72, !71, i64 0}
 end_hunk_0

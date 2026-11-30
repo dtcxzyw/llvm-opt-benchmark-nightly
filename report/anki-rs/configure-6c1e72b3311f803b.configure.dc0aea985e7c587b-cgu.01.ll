@@ -61,9 +61,9 @@ target triple = "x86_64-unknown-linux-gnu"
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable
 define hidden void @"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h00abca4eb5a6e8f2E"(ptr noalias noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #0 personality ptr @rust_eh_personality !guid !25 {
 bb.a:
-  %.sroa.0.0.copyload = load ptr, ptr %0, align 8 ; 3 uses
+  %.sroa.0.0.copyload = load ptr, ptr %0, align 8, !nonnull !5, !noundef !5 ; 3 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 4 uses
+  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 5 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8 ; 2 uses
   %.sroa.01.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
@@ -72,10 +72,14 @@ bb.a:
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 3 uses
   %.not.i = icmp eq i64 %.sroa.6.0.copyload, 0
-  br i1 %.not.i, label %._crit_edge.i.a, label %bb.d
+  br i1 %.not.i, label %._crit_edge.i, label %bb.d
 
-._crit_edge.i.a:                                  ; preds = %bb.a, %bb.d
-  %i.a = phi ptr [ %i.ab, %bb.d ], [ %.sroa.0.0.copyload, %bb.a ] ; 5 uses
+._crit_edge.i:                                    ; preds = %bb.a
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload) ]
+  br label %._crit_edge.i.a
+
+._crit_edge.i.a:                                  ; preds = %bb.d, %._crit_edge.i
+  %i.a = phi ptr [ %i.ab, %bb.d ], [ %.sroa.0.0.copyload, %._crit_edge.i ] ; 5 uses
   %i.b = icmp eq ptr %i.a, %.sroa.4.0.copyload
   br i1 %i.b, label %"_ZN100_$LT$core..iter..adapters..skip..Skip$LT$I$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h918cc683fc563484E.exit", label %bb.b
 
@@ -478,7 +482,7 @@ bb.r:                                             ; preds = %bb.q
 "_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17h10111ba4484aaf26E.exit.i": ; preds = %.noexc.i.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !177
   store i64 2, ptr %i.c, align 8, !alias.scope !179, !noalias !167
-  %.pre2.i.i.i.i.i = load i64, ptr %.sroa.4.0..sroa_idx.i5.i.i, align 8, !alias.scope !182, !noalias !167
+  %.pre2.i.i.i.i.i = load i64, ptr %.sroa.4.0..sroa_idx.i5.i.i, align 8, !alias.scope !182, !noalias !167, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !170
   call void @"_ZN129_$LT$$u5b$core..mem..maybe_uninit..MaybeUninit$LT$T$GT$$u3b$$u20$N$u5d$$u20$as$u20$core..array..iter..iter_inner..PartialDrop$GT$12partial_drop17he0f58374af050f56E"(ptr noalias noundef nonnull align 8 dereferenceable(48) %.sroa.5.0..sroa_idx.i6.i.i, i64 noundef 2, i64 noundef %.pre2.i.i.i.i.i), !noalias !181
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !167
@@ -849,7 +853,7 @@ bb.q:                                             ; preds = %bb.p
 "_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17hab228118ad44c925E.exit.i": ; preds = %.noexc.i.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !265
   store i64 2, ptr %i.c, align 8, !alias.scope !267, !noalias !255
-  %.pre2.i.i.i.i.i = load i64, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !270, !noalias !255
+  %.pre2.i.i.i.i.i = load i64, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !270, !noalias !255, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !258
   call void @"_ZN129_$LT$$u5b$core..mem..maybe_uninit..MaybeUninit$LT$T$GT$$u3b$$u20$N$u5d$$u20$as$u20$core..array..iter..iter_inner..PartialDrop$GT$12partial_drop17he0f58374af050f56E"(ptr noalias noundef nonnull align 8 dereferenceable(48) %.sroa.5.0..sroa_idx.i.i.i, i64 noundef 2, i64 noundef %.pre2.i.i.i.i.i), !noalias !269
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !255
@@ -1252,7 +1256,7 @@ bb.v:                                             ; preds = %bb.u
 "_ZN4core4iter8adapters3map8map_fold28_$u7b$$u7b$closure$u7d$$u7d$17he2204a59962c0e36E.exit.i": ; preds = %.noexc.i.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !409
   store i64 2, ptr %i.c, align 8, !alias.scope !411, !noalias !399
-  %.pre2.i.i.i.i.i = load i64, ptr %.sroa.4.0..sroa_idx.i4.i.i, align 8, !alias.scope !414, !noalias !399
+  %.pre2.i.i.i.i.i = load i64, ptr %.sroa.4.0..sroa_idx.i4.i.i, align 8, !alias.scope !414, !noalias !399, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !402
   call void @"_ZN129_$LT$$u5b$core..mem..maybe_uninit..MaybeUninit$LT$T$GT$$u3b$$u20$N$u5d$$u20$as$u20$core..array..iter..iter_inner..PartialDrop$GT$12partial_drop17he0f58374af050f56E"(ptr noalias noundef nonnull align 8 dereferenceable(48) %.sroa.5.0..sroa_idx.i5.i.i, i64 noundef 2, i64 noundef %.pre2.i.i.i.i.i), !noalias !413
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !399

@@ -205,10 +205,10 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs2i
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable
 define hidden void @_RINvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters6clonedINtB5_6ClonedINtNtB7_4skip4SkipINtNtNtBb_5slice4iter4IterhEEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNvB1O_8for_each4callhNCINvMsk_NtCsexYYUdYSQU6_5alloc3vecINtB31_3VechE14extend_trustedBP_E0E0ECs2iisHxfqoT7_15libp2p_identity(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %.sroa.04.0.copyload = load ptr, ptr %0, align 8, !alias.scope !47 ; 4 uses
+  %.sroa.04.0.copyload = load ptr, ptr %0, align 8, !alias.scope !47, !nonnull !4, !noundef !4 ; 4 uses
   %.sroa.04.0.copyload13 = ptrtoaddr ptr %.sroa.04.0.copyload to i64 ; 2 uses
   %.sroa.45.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.sroa.45.0.copyload = load ptr, ptr %.sroa.45.0..sroa_idx, align 8, !alias.scope !47 ; 4 uses
+  %.sroa.45.0.copyload = load ptr, ptr %.sroa.45.0..sroa_idx, align 8, !alias.scope !47 ; 5 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !47 ; 5 uses
   %.sroa.08.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
@@ -218,10 +218,14 @@ bb.a:
   %.sroa.510.0.copyload = load ptr, ptr %.sroa.510.0..sroa_idx, align 8 ; 4 uses
   %.sroa.510.0.copyload14 = ptrtoaddr ptr %.sroa.510.0.copyload to i64
   %.not.i = icmp eq i64 %.sroa.5.0.copyload, 0
-  br i1 %.not.i, label %._crit_edge.i.a, label %bb.b
+  br i1 %.not.i, label %._crit_edge.i, label %bb.b
 
-._crit_edge.i.a:                                  ; preds = %bb.a, %bb.b
-  %i.a = phi ptr [ %i.ah, %bb.b ], [ %.sroa.04.0.copyload, %bb.a ] ; 5 uses
+._crit_edge.i:                                    ; preds = %bb.a
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.45.0.copyload) ]
+  br label %._crit_edge.i.a
+
+._crit_edge.i.a:                                  ; preds = %bb.b, %._crit_edge.i
+  %i.a = phi ptr [ %i.ah, %bb.b ], [ %.sroa.04.0.copyload, %._crit_edge.i ] ; 5 uses
   %i.b = icmp eq ptr %i.a, %.sroa.45.0.copyload
   br i1 %i.b, label %_RINvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters4skipINtB5_4SkipINtNtNtBb_5slice4iter4IterhEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldRhhuNvYhNtNtBb_5clone5Clone5cloneNCINvNvB1r_8for_each4callhNCINvMsk_NtCsexYYUdYSQU6_5alloc3vecINtB3y_3VechE14extend_trustedINtNtB7_6cloned6ClonedBN_EE0E0E0ECs2iisHxfqoT7_15libp2p_identity.exit, label %iter.check
 

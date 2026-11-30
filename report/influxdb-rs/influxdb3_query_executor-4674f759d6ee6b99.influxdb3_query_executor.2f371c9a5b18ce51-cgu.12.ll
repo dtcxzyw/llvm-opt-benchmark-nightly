@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.d
   br i1 %.not.i2, label %.noexc3, label %._crit_edge
 
 ._crit_edge46.loopexit:                           ; preds = %_RNvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre56 = load i64, ptr %i.e, align 8, !alias.scope !460
+  %.pre56 = load i64, ptr %i.e, align 8, !alias.scope !460, !noundef !16
   br label %._crit_edge46
 
 ._crit_edge46:                                    ; preds = %._crit_edge46.loopexit, %bb.g
@@ -572,14 +572,13 @@ bb.u:                                             ; preds = %bb.n
   unreachable
 
 _RNvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.t
-  %.pre.i = load i64, ptr %i.i, align 8, !alias.scope !467
-  %.pre.i.fr = freeze i64 %.pre.i                 ; 3 uses
-  %.pre13.i = add i64 %.pre.i.fr, 1
+  %.pre.i = load i64, ptr %i.i, align 8, !alias.scope !467, !noundef !16 ; 3 uses
+  %.pre13.i = add i64 %.pre.i, 1
   %i.fz = lshr i64 %.pre13.i, 3
   %i.ga = mul nuw i64 %i.fz, 7
-  %i.gb = icmp ult i64 %.pre.i.fr, 8
-  %spec.select = select i1 %i.gb, i64 %.pre.i.fr, i64 %i.ga
-  %.pre = load i64, ptr %i.e, align 8, !alias.scope !467
+  %i.gb = icmp ult i64 %.pre.i, 8
+  %spec.select = select i1 %i.gb, i64 %.pre.i, i64 %i.ga
+  %.pre = load i64, ptr %i.e, align 8, !alias.scope !467, !noundef !16
   br label %bb.v
 
 bb.v:                                             ; preds = %_RNvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCsgQfI1edjipl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -982,7 +981,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !1914
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !1914, !nonnull !16
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -1006,7 +1005,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !1914, !noundef !16
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !1914
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !1914
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !1914, !nonnull !16
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i
@@ -1409,7 +1408,7 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCs
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsaNmiEuYuYZf_9sqlparser3ast3ddl5OwnerEECs43kcu4yvms7_24influxdb3_query_executor.exit.i._RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsaNmiEuYuYZf_9sqlparser3ast3ddl5OwnerEEECs43kcu4yvms7_24influxdb3_query_executor.exit_crit_edge unwind label %bb.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsaNmiEuYuYZf_9sqlparser3ast3ddl5OwnerEECs43kcu4yvms7_24influxdb3_query_executor.exit.i._RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsaNmiEuYuYZf_9sqlparser3ast3ddl5OwnerEEECs43kcu4yvms7_24influxdb3_query_executor.exit_crit_edge: ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsaNmiEuYuYZf_9sqlparser3ast3ddl5OwnerEECs43kcu4yvms7_24influxdb3_query_executor.exit.i
-  %.pre = load i64, ptr %0, align 8, !range !49, !alias.scope !6064
+  %.pre = load i64, ptr %0, align 8, !range !49, !alias.scope !6064, !noundef !16
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsaNmiEuYuYZf_9sqlparser3ast3ddl5OwnerEEECs43kcu4yvms7_24influxdb3_query_executor.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsaNmiEuYuYZf_9sqlparser3ast4ExprEECs43kcu4yvms7_24influxdb3_query_executor.exit7: ; preds = %bb.n, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsaNmiEuYuYZf_9sqlparser3ast4ExprEECs43kcu4yvms7_24influxdb3_query_executor.exit4, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsaNmiEuYuYZf_9sqlparser3ast5IdentECs43kcu4yvms7_24influxdb3_query_executor.exit
@@ -1812,9 +1811,9 @@ _RNCINvMNtCs4NRVxsYgnAr_4core5sliceSINtNtCscdodAO9FK5_5alloc4sync3ArcNtNtNtNtNtN
   %i.gn = getelementptr i8, ptr %i.gm, i64 -8     ; 2 uses
   %.sroa.13.048.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0105213, i64 16 ; 3 uses
   %i.go = icmp ult ptr %.sroa.13.048.i.i, %i.gn
-  %.val1.i.pre.i.i = load ptr, ptr %.sroa.0.0105213, align 8, !alias.scope !7748, !noalias !16 ; 5 uses
+  %.val1.i.pre.i.i = load ptr, ptr %.sroa.0.0105213, align 8, !alias.scope !7748, !noalias !16, !nonnull !16, !noundef !16 ; 5 uses
   %i.gp = getelementptr inbounds nuw i8, ptr %.val1.i.pre.i.i, i64 448
-  %i.gq = load i8, ptr %i.gp, align 8, !range !22, !noalias !7749 ; 3 uses
+  %i.gq = load i8, ptr %i.gp, align 8, !range !22, !noalias !7749, !noundef !16 ; 3 uses
   br i1 %i.go, label %.lr.ph.i.i38, label %.preheader.i.i
 
 .lr.ph.i.i38:                                     ; preds = %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSINtNtCscdodAO9FK5_5alloc4sync3ArcNtNtNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog7catalog8versions2v36schema8database14DatabaseSchemaE16sort_unstable_byNCNvXs7_Cs43kcu4yvms7_24influxdb3_query_executorNtB34_17QueryExecutorImplNtNtCsetuUZXazHC0_22influxdb3_internal_api14query_executor13QueryExecutor14show_databases0E0B34_.exit.thread
@@ -2039,9 +2038,9 @@ _RNCINvMNtCs4NRVxsYgnAr_4core5sliceSINtNtCscdodAO9FK5_5alloc4sync3ArcNtNtNtNtNtN
   %i.kg = getelementptr i8, ptr %i.kf, i64 -8     ; 2 uses
   %.sroa.13.046.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.0105213, i64 16 ; 3 uses
   %i.kh = icmp ult ptr %.sroa.13.046.i.i, %i.kg
-  %.val1.i.pre.i.i48 = load ptr, ptr %.sroa.0.0105213, align 8, !alias.scope !7759, !noalias !16 ; 5 uses
+  %.val1.i.pre.i.i48 = load ptr, ptr %.sroa.0.0105213, align 8, !alias.scope !7759, !noalias !16, !nonnull !16, !noundef !16 ; 5 uses
   %i.ki = getelementptr inbounds nuw i8, ptr %.val1.i.pre.i.i48, i64 448
-  %i.kj = load i8, ptr %i.ki, align 8, !range !22, !noalias !7760 ; 3 uses
+  %i.kj = load i8, ptr %i.ki, align 8, !range !22, !noalias !7760, !noundef !16 ; 3 uses
   br i1 %i.kh, label %.lr.ph.i.i61, label %.preheader.i.i49
 
 .lr.ph.i.i61:                                     ; preds = %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSINtNtCscdodAO9FK5_5alloc4sync3ArcNtNtNtNtNtNtCs844E4pPEVZX_17influxdb3_catalog7catalog8versions2v36schema8database14DatabaseSchemaE16sort_unstable_byNCNvXs7_Cs43kcu4yvms7_24influxdb3_query_executorNtB34_17QueryExecutorImplNtNtCsetuUZXazHC0_22influxdb3_internal_api14query_executor13QueryExecutor14show_databases0E0B34_.exit.thread70
@@ -2444,7 +2443,7 @@ bb.d:                                             ; preds = %bb.h, %bb.g
 
 bb.e:                                             ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7830
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7830, !noundef !16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7831)
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
@@ -2532,7 +2531,7 @@ bb.p:                                             ; preds = %bb.n
   %.sroa.7.0..sroa.2.sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.2, i64 8
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa.2.sroa_idx, align 8, !alias.scope !7834 ; 10 uses
   %.sroa.8.0..sroa.2.sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.2, i64 16
-  %.sroa.8.0.copyload = load ptr, ptr %.sroa.8.0..sroa.2.sroa_idx, align 8, !alias.scope !7834 ; 7 uses
+  %.sroa.8.0.copyload = load ptr, ptr %.sroa.8.0..sroa.2.sroa_idx, align 8, !alias.scope !7834 ; 8 uses
   %.not.i = icmp eq i64 %.sroa.0.0.copyload, 0
   br i1 %.not.i, label %_RINvMNtCs4NRVxsYgnAr_4core6resultINtB3_6ResultuNtNtNtNtCseCDlJsl44RV_5tokio7runtime4task5error9JoinErrorE7map_errNtCs4lw9sX6UwIr_8executor8JobErrorNCNCINvMs0_B1P_NtB1P_17DedicatedExecutor5spawnNCNCINvMs0_NtNtCs7q2UDKzmthI_9iox_query4exec15cross_rt_streamINtB3g_13CrossRtStreamIBw_NtNtCs6ePPILGZvJ2_11arrow_array12record_batch11RecordBatchNtNtCslWccy9wMl4f_17datafusion_common5error15DataFusionErrorEE21new_with_error_streamNtNtB3i_13query_tracing12TracedStreamNCINvMs1_B3g_B44_24new_with_df_error_streamB6N_E0E00E00ECs43kcu4yvms7_24influxdb3_query_executor.exit, label %bb.q
 
@@ -2543,6 +2542,7 @@ bb.q:                                             ; preds = %bb.p
   br i1 %.not.i.not.i, label %bb.ak, label %.thread.i.i
 
 .thread.i.i:                                      ; preds = %bb.q
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.0.copyload) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !7836
   %i.x = getelementptr inbounds nuw i8, ptr %.sroa.8.0.copyload, i64 24
   %i.y = load ptr, ptr %i.x, align 8, !invariant.load !16, !noalias !7836, !nonnull !16 ; 2 uses
@@ -2801,7 +2801,7 @@ bb.d:                                             ; preds = %bb.h, %bb.g
 bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7852
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7852, !noundef !16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7853)
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
@@ -2899,7 +2899,7 @@ bb.q:                                             ; preds = %bb.p
   %.sroa.429.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %.sroa.429.0.copyload = load ptr, ptr %.sroa.429.0..sroa_idx, align 8, !noalias !7857 ; 10 uses
   %.sroa.530.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 24
-  %.sroa.530.0.copyload = load ptr, ptr %.sroa.530.0..sroa_idx, align 8, !noalias !7857 ; 7 uses
+  %.sroa.530.0.copyload = load ptr, ptr %.sroa.530.0..sroa_idx, align 8, !noalias !7857 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !7859
   %.not.i.i = icmp ne ptr %.sroa.429.0.copyload, null
@@ -2908,6 +2908,7 @@ bb.q:                                             ; preds = %bb.p
   br i1 %or.cond.i, label %.thread.i.i, label %bb.ak
 
 .thread.i.i:                                      ; preds = %bb.q
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.530.0.copyload) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !7860
   %i.y = getelementptr inbounds nuw i8, ptr %.sroa.530.0.copyload, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !invariant.load !16, !noalias !7860, !nonnull !16 ; 2 uses
@@ -3195,7 +3196,7 @@ bb.d:                                             ; preds = %bb.h, %bb.g
 bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7875
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7875, !noundef !16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7876)
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
@@ -3293,7 +3294,7 @@ bb.q:                                             ; preds = %bb.p
   %.sroa.429.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %.sroa.429.0.copyload = load ptr, ptr %.sroa.429.0..sroa_idx, align 8, !noalias !7880 ; 10 uses
   %.sroa.530.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 24
-  %.sroa.530.0.copyload = load ptr, ptr %.sroa.530.0..sroa_idx, align 8, !noalias !7880 ; 7 uses
+  %.sroa.530.0.copyload = load ptr, ptr %.sroa.530.0..sroa_idx, align 8, !noalias !7880 ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !7882
   %.not.i.i = icmp ne ptr %.sroa.429.0.copyload, null
@@ -3302,6 +3303,7 @@ bb.q:                                             ; preds = %bb.p
   br i1 %or.cond.i, label %.thread.i.i, label %bb.ak
 
 .thread.i.i:                                      ; preds = %bb.q
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.530.0.copyload) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !7883
   %i.y = getelementptr inbounds nuw i8, ptr %.sroa.530.0.copyload, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !invariant.load !16, !noalias !7883, !nonnull !16 ; 2 uses
@@ -3592,7 +3594,7 @@ bb.d:                                             ; preds = %bb.h, %bb.g
 bb.e:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7898
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !54, !noalias !7898, !noundef !16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7899)
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
@@ -3704,7 +3706,7 @@ bb.q:                                             ; preds = %bb.p
 
 .thread.i.i:                                      ; preds = %bb.q
   %.phi.trans.insert19.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  %.pre20.i.i = load ptr, ptr %.phi.trans.insert19.i.i, align 16, !alias.scope !7908 ; 7 uses
+  %.pre20.i.i = load ptr, ptr %.phi.trans.insert19.i.i, align 16, !alias.scope !7908, !nonnull !16, !align !31, !noundef !16 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !7909
   %i.ac = getelementptr inbounds nuw i8, ptr %.pre20.i.i, i64 24
   %i.ad = load ptr, ptr %i.ac, align 8, !invariant.load !16, !noalias !7909, !nonnull !16 ; 2 uses
@@ -4107,12 +4109,12 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 56 ; 4 uses
   %i.n = load ptr, ptr %i.m, align 8, !align !31, !noundef !16 ; 2 uses
   %.not = icmp eq ptr %i.n, null
-  %.pre = load ptr, ptr %1, align 8               ; 2 uses
+  %.pre = load ptr, ptr %1, align 8, !nonnull !16, !align !31 ; 2 uses
   br i1 %.not, label %._crit_edge, label %bb.e
 
 ._crit_edge:                                      ; preds = %bb.d
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre36 = load ptr, ptr %.phi.trans.insert, align 8
+  %.pre36 = load ptr, ptr %.phi.trans.insert, align 8, !noundef !16
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.d
@@ -4515,12 +4517,12 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 56 ; 4 uses
   %i.n = load ptr, ptr %i.m, align 8, !align !31, !noundef !16 ; 2 uses
   %.not = icmp eq ptr %i.n, null
-  %.pre = load ptr, ptr %1, align 8               ; 2 uses
+  %.pre = load ptr, ptr %1, align 8, !nonnull !16, !align !31 ; 2 uses
   br i1 %.not, label %._crit_edge, label %bb.e
 
 ._crit_edge:                                      ; preds = %bb.d
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre36 = load ptr, ptr %.phi.trans.insert, align 8
+  %.pre36 = load ptr, ptr %.phi.trans.insert, align 8, !noundef !16
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.d
@@ -4923,12 +4925,12 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 56 ; 4 uses
   %i.n = load ptr, ptr %i.m, align 8, !align !31, !noundef !16 ; 2 uses
   %.not = icmp eq ptr %i.n, null
-  %.pre = load ptr, ptr %1, align 8               ; 2 uses
+  %.pre = load ptr, ptr %1, align 8, !nonnull !16, !align !31 ; 2 uses
   br i1 %.not, label %._crit_edge, label %bb.e
 
 ._crit_edge:                                      ; preds = %bb.d
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre36 = load ptr, ptr %.phi.trans.insert, align 8
+  %.pre36 = load ptr, ptr %.phi.trans.insert, align 8, !noundef !16
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.d
@@ -5331,7 +5333,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i
   %i.u = zext nneg i16 %i.t to i64                ; 2 uses
   tail call void @llvm.assume(i1 %.not.i6.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.u
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !8330
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !8330, !noundef !16
   br label %_RNvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB5_8RawTableTNtNtCscdodAO9FK5_5alloc6string6StringTINtNtBT_4sync3ArcDNtNtCs7fnekraeopg_15datafusion_expr12table_source11TableSourceEL_ENtCsjGL2vCcvtUM_6schema6SchemaEEE14insert_no_growCs43kcu4yvms7_24influxdb3_query_executor.exit
 
 .lr.ph.i.i:                                       ; preds = %bb.a, %.lr.ph.i.i
@@ -5415,7 +5417,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i
   %i.s = zext nneg i16 %i.r to i64                ; 2 uses
   tail call void @llvm.assume(i1 %.not.i6.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.s
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !8339
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !8339, !noundef !16
   br label %_RNvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB5_8RawTableTNtNtCslWccy9wMl4f_17datafusion_common15table_reference22ResolvedTableReferenceINtNtCscdodAO9FK5_5alloc4sync3ArcDNtNtCs7fnekraeopg_15datafusion_expr12table_source11TableSourceEL_EEE14insert_no_growCs43kcu4yvms7_24influxdb3_query_executor.exit
 
 .lr.ph.i.i:                                       ; preds = %bb.a, %.lr.ph.i.i
@@ -5818,7 +5820,7 @@ bb.x:                                             ; preds = %bb.w
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCshxQpDNzqVNo_7dashmap6mapref8multiple8RefMultiNtNtB4_3any6TypeIdINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB1v_3AnyNtNtB4_6marker4SendNtB2w_4SyncEL_EEECs43kcu4yvms7_24influxdb3_query_executor.exit11: ; preds = %bb.w, %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  %.pre.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !8593
+  %.pre.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !8593, !noundef !16
   br label %bb.b
 
 bb.y:                                             ; preds = %bb.v, %bb.q

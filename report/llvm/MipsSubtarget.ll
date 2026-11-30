@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %_ZN4l
 bb.h:                                             ; preds = %bb.g
   %i.bt = load i8, ptr %i.ao, align 1, !tbaa !168
   store i8 %i.bt, ptr %i.an, align 2, !tbaa !168
-  %.pre.i = load ptr, ptr %i.ap, align 8, !tbaa !149
+  %.pre.i = load ptr, ptr %i.ap, align 8, !tbaa !149, !nonnull !22, !align !150
   br label %bb.l
 
 bb.i:                                             ; preds = %bb.g
@@ -226,7 +226,7 @@ bb.k:                                             ; preds = %bb.i
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.h
   %i.by = phi ptr [ %i.bu, %bb.j ], [ %i.bu, %bb.k ], [ %.pre.i, %bb.h ]
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 1744
-  %i.ca = load i32, ptr %i.bz, align 4, !tbaa !153
+  %i.ca = load i32, ptr %i.bz, align 8, !tbaa !153
   %i.cb = and i32 %i.ca, -2
   %switch14.i = icmp eq i32 %i.cb, 2
   br i1 %switch14.i, label %bb.m, label %_ZN4llvm13MipsSubtarget31initializeSubtargetDependenciesENS_9StringRefES1_RKNS_13TargetMachineE.exit
@@ -309,12 +309,12 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %.thread228, %bb.s
   %i.dg = phi i32 [ 3, %.thread228 ], [ %i.de, %bb.s ] ; 9 uses
-  %i.dh = load i8, ptr %i.ad, align 8, !tbaa !130, !range !21, !noundef !22
-  %i.di = trunc nuw i8 %i.dh to i1                ; 2 uses
-  %.pre = load i8, ptr %i.m, align 2, !tbaa !126, !range !21
-  %i.dj = trunc nuw i8 %.pre to i1                ; 2 uses
+  %i.dh = load i8, ptr %i.ad, align 8, !tbaa !130, !range !21, !noundef !22 ; 2 uses
+  %i.di = trunc nuw i8 %i.dh to i1
+  %.pre = load i8, ptr %i.m, align 2, !tbaa !126, !range !21, !noundef !22 ; 2 uses
+  %i.dj = trunc nuw i8 %.pre to i1
   %.not229 = xor i1 %i.di, true
-  %brmerge230 = select i1 %.not229, i1 true, i1 %i.dj
+  %brmerge230 = or i1 %.not229, %i.dj
   br i1 %brmerge230, label %._crit_edge208, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
@@ -322,7 +322,8 @@ bb.v:                                             ; preds = %bb.u
   unreachable
 
 ._crit_edge208:                                   ; preds = %bb.u
-  %.mux = select i1 %i.di, i1 true, i1 %i.dj
+  %15 = or i8 %i.dh, %.pre
+  %.mux = icmp ne i8 %15, 0
   %i.dk = icmp eq i32 %i.dg, 3
   %or.cond173.not = and i1 %i.dk, %.mux
   br i1 %or.cond173.not, label %bb.w, label %bb.x
@@ -467,9 +468,9 @@ bb.au:                                            ; preds = %bb.at
   br i1 %i.eu, label %bb.av, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.au
-  %.pre176 = load ptr, ptr %i.ap, align 8, !tbaa !149
+  %.pre176 = load ptr, ptr %i.ap, align 8, !tbaa !149, !nonnull !22, !align !150
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre176, i64 1744
-  %.pre177 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !153
+  %.pre177 = load i32, ptr %.phi.trans.insert, align 8, !tbaa !153
   br label %bb.aw
 
 bb.av:                                            ; preds = %bb.au
@@ -488,9 +489,9 @@ bb.ax:                                            ; preds = %bb.aw
 bb.ay:                                            ; preds = %bb.ax
   %i.ey = load i8, ptr %i.ae, align 2, !tbaa !138, !range !21, !noundef !22
   %i.ez = trunc nuw i8 %i.ey to i1
-  %i.fa = load ptr, ptr %i.ap, align 8, !tbaa !149
+  %i.fa = load ptr, ptr %i.ap, align 8, !tbaa !149, !nonnull !22, !align !150
   %i.fb = getelementptr inbounds nuw i8, ptr %i.fa, i64 1744
-  %i.fc = load i32, ptr %i.fb, align 4, !tbaa !153 ; 2 uses
+  %i.fc = load i32, ptr %i.fb, align 8, !tbaa !153 ; 2 uses
   %i.fd = icmp eq i32 %i.fc, 3
   %or.cond.i59 = select i1 %i.ez, i1 %i.fd, i1 false
   %i.fe = add i32 %i.fc, -1
@@ -893,7 +894,7 @@ bb.e:                                             ; preds = %bb.d
   %i.q = load i8, ptr %i.o, align 1, !tbaa !168
   store i8 %i.q, ptr %i.p, align 2, !tbaa !168
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 408
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !149
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !149, !nonnull !22, !align !150
   br label %bb.i
 
 bb.f:                                             ; preds = %bb.d
@@ -917,7 +918,7 @@ bb.h:                                             ; preds = %bb.f
 bb.i:                                             ; preds = %bb.g, %bb.h, %bb.e
   %i.x = phi ptr [ %i.s, %bb.g ], [ %i.s, %bb.h ], [ %.pre, %bb.e ]
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 1744
-  %i.z = load i32, ptr %i.y, align 4, !tbaa !153
+  %i.z = load i32, ptr %i.y, align 8, !tbaa !153
   %i.aa = and i32 %i.z, -2
   %switch14 = icmp eq i32 %i.aa, 2
   br i1 %switch14, label %bb.j, label %bb.l

@@ -202,7 +202,7 @@ _ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit:
   br i1 %.not54, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
-  %.pre64 = load ptr, ptr %1, align 8
+  %.pre64 = load ptr, ptr %1, align 8, !align !37
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.n
@@ -217,7 +217,7 @@ _ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit:
 bb.m:                                             ; preds = %.lr.ph
   store i32 %i.bi, ptr %.sroa.033.055, align 4
   %i.bl = getelementptr i8, ptr %.sroa.033.055, i64 4
-  %.pre63 = load ptr, ptr %1, align 8
+  %.pre63 = load ptr, ptr %1, align 8, !align !37
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %.lr.ph
@@ -546,4 +546,5 @@ attributes #20 = { builtin nounwind }
 !34 = distinct !{null, null}
 !35 = distinct !{!35, !10}
 !36 = distinct !{!36, !10}
+!37 = !{i64 4}
 end_hunk_0

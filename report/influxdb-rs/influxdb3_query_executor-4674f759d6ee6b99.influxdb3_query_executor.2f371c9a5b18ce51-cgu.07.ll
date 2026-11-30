@@ -202,7 +202,7 @@ bb.ab:                                            ; preds = %bb.aa
           to label %.noexc37._crit_edge unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc37._crit_edge:                              ; preds = %.noexc37
-  %.pre = load i64, ptr %i.aa, align 8
+  %.pre = load i64, ptr %i.aa, align 8, !noundef !8
   br label %bb.ac
 
 bb.ac:                                            ; preds = %.noexc37._crit_edge, %bb.z
@@ -245,7 +245,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
           to label %.noexc73 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc73:                                         ; preds = %bb.ag
-  %.pre.i71 = load i64, ptr %i.x, align 8, !alias.scope !373
+  %.pre.i71 = load i64, ptr %i.x, align 8, !alias.scope !373, !noundef !8
   br label %bb.ah
 
 .invoke:                                          ; preds = %bb.af, %bb.ac, %bb.ab, %.lr.ph
@@ -648,7 +648,7 @@ bb.i:                                             ; preds = %_RINvMs0_NtNtCs8dy3
   br i1 %i.az, label %bb.j, label %._crit_edge.i.i.i6
 
 ._crit_edge.i.i.i6:                               ; preds = %bb.i
-  %.pre.i.i.i8 = load ptr, ptr %i.ak, align 8, !alias.scope !1448
+  %.pre.i.i.i8 = load ptr, ptr %i.ak, align 8, !alias.scope !1448, !noundef !8
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime4func17EntryStoreContextECs43kcu4yvms7_24influxdb3_query_executor.exit9
 
 bb.j:                                             ; preds = %bb.i
@@ -803,7 +803,7 @@ bb.i:                                             ; preds = %_RINvMs0_NtNtCs8dy3
   br i1 %i.az, label %bb.j, label %._crit_edge.i.i.i6
 
 ._crit_edge.i.i.i6:                               ; preds = %bb.i
-  %.pre.i.i.i8 = load ptr, ptr %i.ak, align 8, !alias.scope !1469
+  %.pre.i.i.i8 = load ptr, ptr %i.ak, align 8, !alias.scope !1469, !noundef !8
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime4func17EntryStoreContextECs43kcu4yvms7_24influxdb3_query_executor.exit9
 
 bb.j:                                             ; preds = %bb.i
@@ -958,7 +958,7 @@ bb.i:                                             ; preds = %_RINvMs0_NtNtCs8dy3
   br i1 %i.az, label %bb.j, label %._crit_edge.i.i.i6
 
 ._crit_edge.i.i.i6:                               ; preds = %bb.i
-  %.pre.i.i.i8 = load ptr, ptr %i.ak, align 8, !alias.scope !1490
+  %.pre.i.i.i8 = load ptr, ptr %i.ak, align 8, !alias.scope !1490, !noundef !8
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime4func17EntryStoreContextECs43kcu4yvms7_24influxdb3_query_executor.exit9
 
 bb.j:                                             ; preds = %bb.i
@@ -1361,9 +1361,9 @@ bb.f:                                             ; preds = %bb.d
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.5.0.copyload = load ptr, ptr %.sroa.5.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %.sroa.6.0.copyload = load ptr, ptr %.sroa.6.0..sroa_idx, align 8 ; 3 uses
+  %.sroa.6.0.copyload = load ptr, ptr %.sroa.6.0..sroa_idx, align 8 ; 4 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 5 uses
+  %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 6 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !7430)
   %i.t = getelementptr inbounds nuw i8, ptr %i.k, i64 16 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !7431)
@@ -1383,6 +1383,7 @@ bb.f:                                             ; preds = %bb.d
   %i.aa = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 4 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %i.c, i64 72
   %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.f, i64 144
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.0.copyload), "nonnull"(ptr %.sroa.7.0.copyload) ]
   %i.ac = getelementptr inbounds nuw i8, ptr %.sroa.6.0.copyload, i64 8
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.7.0.copyload, i64 16 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %.sroa.7.0.copyload, i64 8
@@ -1724,7 +1725,7 @@ bb.az:                                            ; preds = %bb.ax
 
 bb.ba:                                            ; preds = %bb.az
   %i.bs = load ptr, ptr %i.bj, align 8, !alias.scope !7448, !noalias !7439, !nonnull !8, !noundef !8
-  %.pre.i.i.i.i.i.i.i.i = load i64, ptr %i.bo, align 8, !alias.scope !7448, !noalias !7439
+  %.pre.i.i.i.i.i.i.i.i = load i64, ptr %i.bo, align 8, !alias.scope !7448, !noalias !7439, !noundef !8
   br label %bb.bc
 
 bb.bb:                                            ; preds = %bb.ay
@@ -1808,8 +1809,8 @@ bb.bk:                                            ; preds = %.sink.split.i.i.i.i
   %i.cj = add i64 %.sroa.4.0.copyload, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !7434
   call void @llvm.assume(i1 %.not.i.i)
-  %.pre.i = load i64, ptr %i.k, align 8, !alias.scope !7454
-  %.pre24.i = load i64, ptr %i.v, align 8, !alias.scope !7454
+  %.pre.i = load i64, ptr %i.k, align 8, !alias.scope !7454, !noundef !8
+  %.pre24.i = load i64, ptr %i.v, align 8, !alias.scope !7454, !noundef !8
   br label %.loopexit.i
 
 .body.i:                                          ; preds = %bb.bk, %bb.bh, %.body.i.i.i.i.i.i.i
@@ -2212,9 +2213,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -2327,9 +2328,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -2442,9 +2443,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -2557,9 +2558,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -2672,9 +2673,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -2787,9 +2788,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -2902,9 +2903,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -3017,9 +3018,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -3132,9 +3133,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -3247,9 +3248,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -3362,9 +3363,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a
@@ -3477,9 +3478,9 @@ bb.b:                                             ; preds = %bb.a
   call void @_RINvNtNtNtNtCs8dy3IO6wsj9_8wasmtime7runtime9component4func5typed13bad_type_infoTNtNtNtB6_9resources4host19AtomicResourceStatemNtNtNtCs3qFYL1dVk0u_16wasmtime_environ9component5types22TypeResourceTableIndexEECs43kcu4yvms7_24influxdb3_query_executor(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(none) dereferenceable(16) %i.d)
   %.sroa.03.0.copyload.pre = load i64, ptr %i.d, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noundef !8
   %.phi.trans.insert18 = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4
+  %.pre19 = load i32, ptr %.phi.trans.insert18, align 4, !noundef !8
   br label %bb.j
 
 bb.c:                                             ; preds = %bb.a

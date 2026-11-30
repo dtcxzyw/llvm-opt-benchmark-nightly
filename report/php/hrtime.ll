@@ -71,7 +71,7 @@ zend_parse_arg_bool_ex.exit:                      ; preds = %bb.d
   br i1 %cond.fr56, label %zend_parse_arg_bool_ex.exit..critedge_crit_edge, label %bb.e, !prof !22
 
 zend_parse_arg_bool_ex.exit..critedge_crit_edge:  ; preds = %zend_parse_arg_bool_ex.exit
-  %.pre = load i8, ptr %i.a, align 1, !tbaa !13, !range !23
+  %.pre = load i8, ptr %i.a, align 1, !tbaa !13, !range !23, !noundef !24
   br label %.critedge
 
 bb.e:                                             ; preds = %zend_parse_arg_bool_ex.exit, %.thread66
@@ -85,7 +85,7 @@ bb.e:                                             ; preds = %zend_parse_arg_bool
 .critedge:                                        ; preds = %zend_parse_arg_bool_ex.exit..critedge_crit_edge, %.split76.thread
   %i.q = phi i8 [ %.pre, %zend_parse_arg_bool_ex.exit..critedge_crit_edge ], [ %storemerge.i, %.split76.thread ]
   %i.r = trunc nuw i8 %i.q to i1
-  br i1 %i.r, label %bb.f, label %.critedge.thread, !prof !24
+  br i1 %i.r, label %bb.f, label %.critedge.thread, !prof !25
 
 bb.f:                                             ; preds = %.critedge
   store i64 %.0.i, ptr %1, align 8, !tbaa !19
@@ -172,5 +172,6 @@ attributes #5 = { nounwind }
 !21 = !{!"branch_weights", i32 1, i32 4002000, i32 2000}
 !22 = !{!"branch_weights", !"expected", i32 0, i32 -2147483648}
 !23 = !{i8 0, i8 2}
-!24 = !{!"branch_weights", !"expected", i32 1073741, i32 2146409907}
+!24 = !{}
+!25 = !{!"branch_weights", !"expected", i32 1073741, i32 2146409907}
 end_hunk_0

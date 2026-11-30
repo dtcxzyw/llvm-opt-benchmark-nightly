@@ -159,7 +159,7 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.d
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !10
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !10, !noundef !11
   %i.ab = trunc nuw i8 %.pre to i1
   br i1 %i.ab, label %bb.f, label %bb.h
 
@@ -196,7 +196,7 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i
   %.phi.trans.insert154 = getelementptr inbounds nuw i8, ptr %i.h, i64 24
-  %.pre155 = load i8, ptr %.phi.trans.insert154, align 8, !range !10
+  %.pre155 = load i8, ptr %.phi.trans.insert154, align 8, !range !10, !noundef !11
   %i.ak = trunc nuw i8 %.pre155 to i1
   br i1 %i.ak, label %bb.k, label %bb.m
 
@@ -235,7 +235,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n
   %.phi.trans.insert157 = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  %.pre158 = load i8, ptr %.phi.trans.insert157, align 8, !range !10
+  %.pre158 = load i8, ptr %.phi.trans.insert157, align 8, !range !10, !noundef !11
   %i.av = trunc nuw i8 %.pre158 to i1
   br i1 %i.av, label %bb.p, label %bb.r
 
@@ -410,7 +410,7 @@ bb.ag:                                            ; preds = %bb.af
 
 bb.ah:                                            ; preds = %bb.ag
   %.phi.trans.insert166 = getelementptr inbounds nuw i8, ptr %i.h, i64 48
-  %.pre167 = load i8, ptr %.phi.trans.insert166, align 8, !range !10
+  %.pre167 = load i8, ptr %.phi.trans.insert166, align 8, !range !10, !noundef !11
   %i.du = trunc nuw i8 %.pre167 to i1
   br i1 %i.du, label %bb.ai, label %bb.ak
 
@@ -448,7 +448,7 @@ bb.al:                                            ; preds = %bb.ak
 
 bb.am:                                            ; preds = %bb.al
   %.phi.trans.insert169 = getelementptr inbounds nuw i8, ptr %i.h, i64 50
-  %.pre170 = load i8, ptr %.phi.trans.insert169, align 2, !range !10
+  %.pre170 = load i8, ptr %.phi.trans.insert169, align 2, !range !10, !noundef !11
   %i.ef = trunc nuw i8 %.pre170 to i1
   br i1 %i.ef, label %bb.an, label %bb.ap
 
@@ -745,7 +745,7 @@ bb.l:                                             ; preds = %.lr.ph, %bb.l
   %i.bx = load i16, ptr %i.bn, align 8
   %i.by = zext i16 %i.bx to i64
   %i.bz = icmp samesign ult i64 %indvars.iv.next, %i.by
-  br i1 %i.bz, label %bb.l, label %..loopexit_crit_edge, !llvm.loop !11
+  br i1 %i.bz, label %bb.l, label %..loopexit_crit_edge, !llvm.loop !12
 
 bb.m:                                             ; preds = %bb.c
   %i.ca = getelementptr inbounds nuw i8, ptr %i.f, i64 16
@@ -1040,7 +1040,7 @@ bb.h:                                             ; preds = %.sink.split.i, %bb.
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
   %niter.next.1 = add nuw i64 %niter, 2           ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.i.loopexit.unr-lcssa, label %.lr.ph.i, !llvm.loop !12
+  br i1 %niter.ncmp.1, label %._crit_edge.i.loopexit.unr-lcssa, label %.lr.ph.i, !llvm.loop !13
 
 ._crit_edge.i.loopexit.unr-lcssa:                 ; preds = %.lr.ph.i
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -1443,7 +1443,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l, %bb.k,
   %i.bi = load i16, ptr %i.ak, align 8
   %i.bj = zext i16 %i.bi to i64
   %i.bk = icmp samesign ult i64 %indvars.iv.next.i, %i.bj
-  br i1 %i.bk, label %bb.j, label %of_dpa_output_l2_flood.exit, !llvm.loop !13
+  br i1 %i.bk, label %bb.j, label %of_dpa_output_l2_flood.exit, !llvm.loop !14
 
 bb.o:                                             ; preds = %bb.f
   %i.bl = load ptr, ptr %i.ae, align 8
@@ -1764,7 +1764,7 @@ bb.c:                                             ; preds = %.lr.ph
   %i.u = getelementptr inbounds nuw i8, ptr %.02833, i64 4
   %i.v = getelementptr inbounds nuw i8, ptr %.02734, i64 4
   %exitcond.not = icmp eq i32 %i.s, %i.b
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !14
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %bb.c, %bb.b
   %i.w = getelementptr inbounds nuw i8, ptr %2, i64 112 ; 2 uses
@@ -2167,7 +2167,7 @@ bb.t:                                             ; preds = %.lr.ph.i
   %i.ce = load i16, ptr %i.aq, align 8            ; 2 uses
   %i.cf = zext i16 %i.ce to i64
   %i.cg = icmp samesign ult i64 %indvars.iv.next.i, %i.cf
-  br i1 %i.cg, label %.lr.ph.i, label %.preheader.i, !llvm.loop !15
+  br i1 %i.cg, label %.lr.ph.i, label %.preheader.i, !llvm.loop !16
 
 bb.u:                                             ; preds = %bb.x, %.lr.ph79.i
   %indvars.iv84.i = phi i64 [ 0, %.lr.ph79.i ], [ %indvars.iv.next85.i, %bb.x ] ; 2 uses
@@ -2200,7 +2200,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v, %bb.u
   %i.cr = load i16, ptr %i.aq, align 8
   %i.cs = zext i16 %i.cr to i64
   %i.ct = icmp samesign ult i64 %indvars.iv.next85.i, %i.cs
-  br i1 %i.ct, label %bb.u, label %.sink.split.i, !llvm.loop !16
+  br i1 %i.ct, label %bb.u, label %.sink.split.i, !llvm.loop !17
 
 .loopexit.i:                                      ; preds = %.lr.ph.i, %bb.w
   store i16 0, ptr %i.aq, align 8
@@ -2323,10 +2323,11 @@ attributes #19 = { nounwind allocsize(0,1) }
 !8 = !{!"llvm.loop.mustprogress"}
 !9 = !{!"auto-init"}
 !10 = !{i8 0, i8 2}
-!11 = distinct !{!11, !8}
+!11 = !{}
 !12 = distinct !{!12, !8}
 !13 = distinct !{!13, !8}
 !14 = distinct !{!14, !8}
 !15 = distinct !{!15, !8}
 !16 = distinct !{!16, !8}
+!17 = distinct !{!17, !8}
 end_hunk_2
