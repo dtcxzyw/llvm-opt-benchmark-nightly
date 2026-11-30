@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br i1 %i.aa, label %_RNCINvMs0_NtCslmvYCXbQjWR_6common8toposortINtB8_8TopoSortjyE6retainNCNCNvMNtNtCs5QaNqjAn6vc_5shard14segment_holder5flushNtB1c_13SegmentHolder9flush_alls3_00E0B1e_.exit, label %.lr.ph.i.i
 
 _RNCINvMs0_NtCslmvYCXbQjWR_6common8toposortINtB8_8TopoSortjyE6retainNCNCNvMNtNtCs5QaNqjAn6vc_5shard14segment_holder5flushNtB1c_13SegmentHolder9flush_alls3_00E0B1e_.exit: ; preds = %.lr.ph.i.i, %bb.f
-  %.pre.i = load i64, ptr %i.r, align 8, !alias.scope !63
+  %.pre.i = load i64, ptr %i.r, align 8, !alias.scope !63, !noundef !12
   %.not6 = icmp eq i64 %.pre.i, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !66
   br i1 %.not6, label %bb.g, label %bb.h
@@ -298,7 +298,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br i1 %i.aa, label %_RNCINvMs0_NtCslmvYCXbQjWR_6common8toposortINtB8_8TopoSortjyE6retainNCNvMNtNtCs5QaNqjAn6vc_5shard14segment_holder5flushNtB1a_13SegmentHolder9flush_alls2_0E0B1c_.exit, label %.lr.ph.i.i
 
 _RNCINvMs0_NtCslmvYCXbQjWR_6common8toposortINtB8_8TopoSortjyE6retainNCNvMNtNtCs5QaNqjAn6vc_5shard14segment_holder5flushNtB1a_13SegmentHolder9flush_alls2_0E0B1c_.exit: ; preds = %.lr.ph.i.i, %bb.f
-  %.pre.i = load i64, ptr %i.r, align 8, !alias.scope !73
+  %.pre.i = load i64, ptr %i.r, align 8, !alias.scope !73, !noundef !12
   %.not6 = icmp eq i64 %.pre.i, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !76
   br i1 %.not6, label %bb.g, label %bb.h
@@ -701,9 +701,9 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   call void @_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEENtNtNtB8_6traits8iterator8Iterator9size_hintCs5QaNqjAn6vc_5shard(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.d, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(72) dereferenceable_or_null(16) %i.e), !noalias !734
-  %.pre.i.i.i = load i64, ptr %i.d, align 8, !noalias !732
+  %.pre.i.i.i = load i64, ptr %i.d, align 8, !noalias !732, !noundef !12
   %.phi.trans.insert.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre71.i.i.i = load i64, ptr %.phi.trans.insert.i.i.i, align 8, !range !24, !noalias !732
+  %.pre71.i.i.i = load i64, ptr %.phi.trans.insert.i.i.i, align 8, !range !24, !noalias !732, !noundef !12
   %.phi.trans.insert72.i.i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %.pre73.i.i.i = load i64, ptr %.phi.trans.insert72.i.i.i, align 8, !noalias !732
   br label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copied6CopiedINtNtNtB5_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintECs5QaNqjAn6vc_5shard.exit.i.i.i
@@ -721,9 +721,9 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copie
 
 bb.d:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copied6CopiedINtNtNtB5_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintECs5QaNqjAn6vc_5shard.exit.i.i.i
   call void @_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEENtNtNtB8_6traits8iterator8Iterator9size_hintCs5QaNqjAn6vc_5shard(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.c, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) dereferenceable_or_null(16) %i.m), !noalias !735
-  %.pre74.i.i.i = load i64, ptr %i.c, align 8, !noalias !732
+  %.pre74.i.i.i = load i64, ptr %i.c, align 8, !noalias !732, !noundef !12
   %.phi.trans.insert75.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.pre76.i.i.i = load i64, ptr %.phi.trans.insert75.i.i.i, align 8, !range !24, !noalias !732
+  %.pre76.i.i.i = load i64, ptr %.phi.trans.insert75.i.i.i, align 8, !range !24, !noalias !732, !noundef !12
   %.phi.trans.insert77.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.pre78.i.i.i = load i64, ptr %.phi.trans.insert77.i.i.i, align 8, !noalias !732
   %i.o = call i64 @llvm.uadd.sat.i64(i64 %i.l, i64 %.pre74.i.i.i)
@@ -743,10 +743,9 @@ bb.e:                                             ; preds = %_RINvMNtCskKLDkoKar
   %i.u = getelementptr inbounds nuw i8, ptr %i.e, i64 64
   %.val.i.i.i = load i64, ptr %i.u, align 8, !alias.scope !733, !noundef !12
   %i.v = icmp eq i64 %.val.i.i.i, 0
-  %2 = trunc nuw i64 %i.k to i1
-  %3 = trunc nuw i64 %i.q to i1
-  %op.rdx33 = select i1 %i.v, i1 %2, i1 false
-  %op.rdx34 = select i1 %op.rdx33, i1 %3, i1 false
+  %2 = and i64 %i.q, %i.k
+  %3 = icmp ne i64 %2, 0
+  %op.rdx34 = and i1 %i.v, %3
   br i1 %op.rdx34, label %bb.g, label %_RNvXs0_NtNtNtCskKLDkoKarTP_4core4iter8adapters3mapINtB5_3MapINtNtB7_7flatten7FlatMapINtNtNtNtCsG258MDvU3F_3std11collections4hash3map6ValuesjINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEINtNtB7_6copied6CopiedINtNtNtBb_5slice4iter4IterB2L_EENCNvNtNtNtCs5QaNqjAn6vc_5shard6update6points6delete23delete_points_by_filters_0ENCINvXs8_NtCsjqcU1oJFKXj_9hashbrown3setINtB5T_7HashSetB2L_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB2L_E6extendBW_E0ENtNtB7A_8iterator8Iterator9size_hintB4C_.exit
 
 bb.f:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copied6CopiedINtNtNtB5_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintECs5QaNqjAn6vc_5shard.exit61.i.i.i
@@ -763,8 +762,7 @@ _RNvXs0_NtNtNtCskKLDkoKarTP_4core4iter8adapters3mapINtB5_3MapINtNtB7_7flatten7Fl
   %.sink.i.i.i = phi i64 [ %i.x, %bb.g ], [ 0, %bb.f ], [ 0, %bb.e ]
   store i64 %.sink.i.i.i, ptr %.sink80.i.i.i.sroa.phi, align 8, !alias.scope !736
   %i.y = lshr i64 %i.r, 1
-  %4 = and i64 %i.r, 1
-  %.sroa.0.0 = add nuw i64 %i.y, %4
+  %.sroa.0.0 = sub nuw i64 %i.r, %i.y
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.529)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.730)
   br label %bb.n
@@ -785,9 +783,9 @@ bb.h:                                             ; preds = %bb.a
 
 bb.i:                                             ; preds = %bb.h
   call void @_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEENtNtNtB8_6traits8iterator8Iterator9size_hintCs5QaNqjAn6vc_5shard(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(72) dereferenceable_or_null(16) %i.e), !noalias !745
-  %.pre.i.i.i3 = load i64, ptr %i.b, align 8, !noalias !743
+  %.pre.i.i.i3 = load i64, ptr %i.b, align 8, !noalias !743, !noundef !12
   %.phi.trans.insert.i.i.i4 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.pre71.i.i.i5 = load i64, ptr %.phi.trans.insert.i.i.i4, align 8, !range !24, !noalias !743
+  %.pre71.i.i.i5 = load i64, ptr %.phi.trans.insert.i.i.i4, align 8, !range !24, !noalias !743, !noundef !12
   %.phi.trans.insert72.i.i.i6 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %.pre73.i.i.i7 = load i64, ptr %.phi.trans.insert72.i.i.i6, align 8, !noalias !743
   br label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copied6CopiedINtNtNtB5_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintECs5QaNqjAn6vc_5shard.exit.i.i.i8
@@ -805,9 +803,9 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copie
 
 bb.j:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copied6CopiedINtNtNtB5_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintECs5QaNqjAn6vc_5shard.exit.i.i.i8
   call void @_RNvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters6copiedINtB4_6CopiedINtNtNtBa_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEENtNtNtB8_6traits8iterator8Iterator9size_hintCs5QaNqjAn6vc_5shard(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) dereferenceable_or_null(16) %i.ad), !noalias !746
-  %.pre74.i.i.i10 = load i64, ptr %i.a, align 8, !noalias !743
+  %.pre74.i.i.i10 = load i64, ptr %i.a, align 8, !noalias !743, !noundef !12
   %.phi.trans.insert75.i.i.i11 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %.pre76.i.i.i12 = load i64, ptr %.phi.trans.insert75.i.i.i11, align 8, !range !24, !noalias !743
+  %.pre76.i.i.i12 = load i64, ptr %.phi.trans.insert75.i.i.i11, align 8, !range !24, !noalias !743, !noundef !12
   %.phi.trans.insert77.i.i.i13 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.pre78.i.i.i14 = load i64, ptr %.phi.trans.insert77.i.i.i13, align 8, !noalias !743
   %i.af = call i64 @llvm.uadd.sat.i64(i64 %i.ac, i64 %.pre74.i.i.i10)
@@ -827,10 +825,9 @@ bb.k:                                             ; preds = %_RINvMNtCskKLDkoKar
   %i.al = getelementptr inbounds nuw i8, ptr %i.e, i64 64
   %.val.i.i.i17 = load i64, ptr %i.al, align 8, !alias.scope !744, !noundef !12
   %i.am = icmp eq i64 %.val.i.i.i17, 0
-  %5 = trunc nuw i64 %i.ab to i1
-  %6 = trunc nuw i64 %i.ah to i1
-  %op.rdx = select i1 %i.am, i1 %5, i1 false
-  %op.rdx32 = select i1 %op.rdx, i1 %6, i1 false
+  %4 = and i64 %i.ah, %i.ab
+  %5 = icmp ne i64 %4, 0
+  %op.rdx32 = and i1 %i.am, %5
   br i1 %op.rdx32, label %bb.m, label %_RNvXs0_NtNtNtCskKLDkoKarTP_4core4iter8adapters3mapINtB5_3MapINtNtB7_7flatten7FlatMapINtNtNtNtCsG258MDvU3F_3std11collections4hash3map6ValuesjINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEINtNtB7_6copied6CopiedINtNtNtBb_5slice4iter4IterB2L_EENCNvNtNtNtCs5QaNqjAn6vc_5shard6update6points6delete23delete_points_by_filters_0ENCINvXs8_NtCsjqcU1oJFKXj_9hashbrown3setINtB5T_7HashSetB2L_NtNtCsyIGusAaLFh_5ahash12random_state11RandomStateEINtNtNtB9_6traits7collect6ExtendB2L_E6extendBW_E0ENtNtB7A_8iterator8Iterator9size_hintB4C_.exit25
 
 bb.l:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRINtNtNtNtB5_4iter8adapters6copied6CopiedINtNtNtB5_5slice4iter4IterNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdEEE6map_orTjIBw_jEENvYBJ_NtNtNtBQ_6traits8iterator8Iterator9size_hintECs5QaNqjAn6vc_5shard.exit61.i.i.i15
@@ -1233,7 +1230,7 @@ bb.a:
   br i1 %i.s, label %bb.b, label %._crit_edge.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %bb.a
-  %.pre.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !995
+  %.pre.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !995, !nonnull !12, !noundef !12
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -1250,7 +1247,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ac = load i8, ptr %i.ab, align 1, !range !997, !alias.scope !996
   %i.ad = icmp eq i8 %i.ac, 2
   %or.cond7.i.i.i = select i1 %or.cond.i.i.i, i1 %i.ad, i1 false
-  %.pre27.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !995 ; 3 uses
+  %.pre27.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !995, !nonnull !12, !noundef !12 ; 3 uses
   br i1 %or.cond7.i.i.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %bb.b, %._crit_edge.i.i.i

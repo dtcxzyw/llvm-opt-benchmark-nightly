@@ -202,7 +202,7 @@ _RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecANtNtCs3f36owOmepS_6quiche5frame5F
   ], !dbg !3491, !prof !1528
 
 _RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecANtNtCs3f36owOmepS_6quiche5frame5Framej1_E11try_reserveBM_.exit._RINvCs5kGgRUzsVpH_8smallvec10infallibleuECs3f36owOmepS_6quiche.exit_crit_edge: ; preds = %_RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecANtNtCs3f36owOmepS_6quiche5frame5Framej1_E11try_reserveBM_.exit
-  %.pre = load i64, ptr %i.h, align 8, !dbg !3492, !alias.scope !3438 ; 2 uses
+  %.pre = load i64, ptr %i.h, align 8, !dbg !3492, !alias.scope !3438, !noundef !602 ; 2 uses
   %.pre65 = tail call i64 @llvm.umax.i64(i64 %.pre, i64 1), !dbg !3493
   br label %_RINvCs5kGgRUzsVpH_8smallvec10infallibleuECs3f36owOmepS_6quiche.exit, !dbg !3491
 
@@ -327,7 +327,7 @@ bb.i:                                             ; preds = %bb.h
   %i.an = load ptr, ptr %0, align 8, !dbg !3516, !alias.scope !3459, !nonnull !602, !noundef !602
     #dbg_value(ptr %i.an, !3465, !DIExpression(), !3343)
     #dbg_value(ptr %i.k, !3466, !DIExpression(), !3343)
-  %.pre.i = load i64, ptr %i.k, align 8, !dbg !3517, !alias.scope !3459
+  %.pre.i = load i64, ptr %i.k, align 8, !dbg !3517, !alias.scope !3459, !noundef !602
   br label %_RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecANtNtCs3f36owOmepS_6quiche5frame5Framej1_E4pushBM_.exit, !dbg !3518
 
 bb.j:                                             ; preds = %bb.g
@@ -538,7 +538,7 @@ bb.g:                                             ; preds = %bb.f
   ], !dbg !3826, !prof !1528
 
 ..thread54_crit_edge:                             ; preds = %bb.g
-  %.pre = load i64, ptr %i.g, align 8, !dbg !3827, !alias.scope !3778 ; 2 uses
+  %.pre = load i64, ptr %i.g, align 8, !dbg !3827, !alias.scope !3778, !noundef !602 ; 2 uses
   %.pre62 = tail call i64 @llvm.umax.i64(i64 %.pre, i64 4), !dbg !3828
   br label %.thread54, !dbg !3826
 
@@ -651,7 +651,7 @@ bb.n:                                             ; preds = %bb.m
   %i.an = load ptr, ptr %0, align 8, !dbg !3844, !alias.scope !3800, !nonnull !602, !noundef !602
     #dbg_value(ptr %i.an, !1630, !DIExpression(), !3641)
     #dbg_value(ptr %i.j, !1631, !DIExpression(), !3641)
-  %.pre.i = load i64, ptr %i.j, align 8, !dbg !3845, !alias.scope !3800
+  %.pre.i = load i64, ptr %i.j, align 8, !dbg !3845, !alias.scope !3800, !noundef !602
   br label %bb.p, !dbg !3846
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsexYYUdYSQU6_5alloc11collections5btree3map8IntoIteryyEECs3f36owOmepS_6quiche.exit29: ; preds = %bb.l
@@ -1054,8 +1054,8 @@ _RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E6removeCs3f36owOmepS_6qui
     #dbg_value(i64 %i.s, !2022, !DIExpression(), !5092)
   %i.u = shl nuw nsw i64 %i.s, 4, !dbg !5370
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %.sink17.i, ptr nonnull align 8 %i.t, i64 %i.u, i1 false), !dbg !5370
-  %.pre106 = load i64, ptr %i.a, align 8, !dbg !5371, !alias.scope !5267
-  %.pre107 = load ptr, ptr %0, align 8, !dbg !5372, !alias.scope !5267
+  %.pre106 = load i64, ptr %i.a, align 8, !dbg !5371, !alias.scope !5267, !noundef !602
+  %.pre107 = load ptr, ptr %0, align 8, !dbg !5372, !alias.scope !5267, !nonnull !602
   br label %bb.c, !dbg !5373
 
 bb.c:                                             ; preds = %._crit_edge.thread, %._crit_edge, %_RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E6removeCs3f36owOmepS_6quiche.exit
@@ -1084,7 +1084,7 @@ bb.d:                                             ; preds = %bb.c
   %i.aa = load ptr, ptr %0, align 8, !dbg !5376, !alias.scope !5268, !nonnull !602, !noundef !602
     #dbg_value(ptr %i.aa, !1630, !DIExpression(), !5104)
     #dbg_value(ptr %i.e, !1631, !DIExpression(), !5104)
-  %.pre.i = load i64, ptr %i.e, align 8, !dbg !5377, !alias.scope !5268
+  %.pre.i = load i64, ptr %i.e, align 8, !dbg !5377, !alias.scope !5268, !noundef !602
   br label %_RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E4pushCs3f36owOmepS_6quiche.exit, !dbg !5378
 
 _RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E4pushCs3f36owOmepS_6quiche.exit: ; preds = %bb.c, %bb.d
@@ -1291,8 +1291,8 @@ _RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E6removeCs3f36owOmepS_6qui
   tail call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %.sink17.i, ptr nonnull align 8 %i.bt, i64 %i.bu, i1 false), !dbg !5418
   %i.bv = add i64 %.sroa.07.089, -1, !dbg !5419
     #dbg_value(i64 %i.bv, !5227, !DIExpression(), !5237)
-  %.pre = load i64, ptr %i.a, align 8, !dbg !5420, !alias.scope !5328
-  %.pre105 = load ptr, ptr %0, align 8, !dbg !5421, !alias.scope !5328
+  %.pre = load i64, ptr %i.a, align 8, !dbg !5420, !alias.scope !5328, !noundef !602
+  %.pre105 = load ptr, ptr %0, align 8, !dbg !5421, !alias.scope !5328, !nonnull !602
   br label %bb.l, !dbg !5422
 
 bb.l:                                             ; preds = %bb.h, %_RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E6removeCs3f36owOmepS_6quiche.exit60
@@ -1327,7 +1327,7 @@ bb.m:                                             ; preds = %bb.l
   %i.cb = load ptr, ptr %0, align 8, !dbg !5426, !alias.scope !5343, !nonnull !602, !noundef !602
     #dbg_value(ptr %i.cb, !5335, !DIExpression(), !5206)
     #dbg_value(ptr %i.e, !5336, !DIExpression(), !5206)
-  %.pre.i64 = load i64, ptr %i.e, align 8, !dbg !5427, !alias.scope !5343
+  %.pre.i64 = load i64, ptr %i.e, align 8, !dbg !5427, !alias.scope !5343, !noundef !602
   br label %bb.n, !dbg !5428
 
 bb.n:                                             ; preds = %bb.m, %bb.l
@@ -1730,7 +1730,7 @@ bb.f:                                             ; preds = %bb.c
     #dbg_value(i64 %i.i, !8370, !DIExpression(), !8373)
   %i.y = shl nuw nsw i64 %i.i, 7, !dbg !8402
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 8 %i.x, ptr nonnull align 8 %i.w, i64 %i.y, i1 false), !dbg !8402
-  %.pre = load i64, ptr %i.l, align 8, !dbg !8394, !alias.scope !8374
+  %.pre = load i64, ptr %i.l, align 8, !dbg !8394, !alias.scope !8374, !noundef !602
   br label %bb.e, !dbg !8403
 }
 
@@ -2133,16 +2133,15 @@ _RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E11try_reserveCs3f36owOmep
   unreachable, !dbg !10262
 
 .thread.i:                                        ; preds = %.noexc.i
-  %.pre.i.i = load i64, ptr %i.i, align 8, !dbg !10263, !alias.scope !10211, !noalias !10180
-  %.pre.i.fr.i = freeze i64 %.pre.i.i, !dbg !10263 ; 2 uses
-  %.pre80.i.i = tail call i64 @llvm.umax.i64(i64 %.pre.i.fr.i, i64 4), !dbg !10264 ; 2 uses
-  %i.r = icmp ugt i64 %.pre.i.fr.i, 4, !dbg !10263 ; 2 uses
-  %.pre.i = load ptr, ptr %i.a, align 8, !dbg !10264, !alias.scope !10211, !noalias !10180
+  %.pre.i.i = load i64, ptr %i.i, align 8, !dbg !10263, !alias.scope !10211, !noalias !10180, !noundef !602 ; 2 uses
+  %.pre80.i.i = tail call i64 @llvm.umax.i64(i64 %.pre.i.i, i64 4), !dbg !10264 ; 2 uses
+  %i.r = icmp ugt i64 %.pre.i.i, 4, !dbg !10263   ; 2 uses
+  %.pre.i = load ptr, ptr %i.a, align 8, !dbg !10264, !alias.scope !10211, !noalias !10180, !nonnull !602
     #dbg_value(ptr %i.a, !1605, !DIExpression(), !10031)
     #dbg_value(ptr %i.a, !1616, !DIExpression(), !10032)
   %spec.select = select i1 %i.r, ptr %.pre.i, ptr %i.a, !dbg !10264
   %spec.select14 = select i1 %i.r, ptr %i.j, ptr %i.i, !dbg !10264 ; 3 uses
-  %.pre = load i64, ptr %spec.select14, align 8, !dbg !10265, !alias.scope !10181, !noalias !10180 ; 3 uses
+  %.pre = load i64, ptr %spec.select14, align 8, !dbg !10265, !alias.scope !10181, !noalias !10180, !noundef !602 ; 3 uses
     #dbg_value(ptr %spec.select, !10194, !DIExpression(), !10035)
     #dbg_value(ptr %spec.select14, !10195, !DIExpression(), !10035)
     #dbg_value(ptr %spec.select14, !10212, !DIExpression(), !10036)
@@ -2288,7 +2287,7 @@ bb.c:                                             ; preds = %.lr.ph77.i.i
   %i.be = load ptr, ptr %i.a, align 8, !dbg !10283, !alias.scope !10248, !noalias !10180, !nonnull !602, !noundef !602
     #dbg_value(ptr %i.be, !1630, !DIExpression(), !10097)
     #dbg_value(ptr %i.j, !1631, !DIExpression(), !10097)
-  %.pre.i.i.i = load i64, ptr %i.j, align 8, !dbg !10284, !alias.scope !10248, !noalias !10180
+  %.pre.i.i.i = load i64, ptr %i.j, align 8, !dbg !10284, !alias.scope !10248, !noalias !10180, !noundef !602
   br label %_RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E4pushCs3f36owOmepS_6quiche.exit.i.i, !dbg !10285
 
 _RNvMsd_Cs5kGgRUzsVpH_8smallvecINtB5_8SmallVecATyyEj4_E4pushCs3f36owOmepS_6quiche.exit.i.i: ; preds = %.noexc5.i, %.lr.ph77.i.i

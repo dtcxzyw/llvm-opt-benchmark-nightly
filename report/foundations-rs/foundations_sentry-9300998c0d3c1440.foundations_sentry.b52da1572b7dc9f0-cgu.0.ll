@@ -184,7 +184,7 @@ bb.k:                                             ; preds = %._crit_edge
   br i1 %.not.i1, label %.noexc2, label %._crit_edge, !dbg !823
 
 ._crit_edge54.loopexit:                           ; preds = %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre65 = load i64, ptr %i.d, align 8, !dbg !829, !alias.scope !717
+  %.pre65 = load i64, ptr %i.d, align 8, !dbg !829, !alias.scope !717, !noundef !114
   br label %._crit_edge54, !dbg !829
 
 ._crit_edge54:                                    ; preds = %._crit_edge54.loopexit, %_RINvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCs1xwejQucwHj_5alloc5alloc6GlobalECsfypgzpEsCtg_18foundations_sentry.exit
@@ -550,14 +550,13 @@ bb.y:                                             ; preds = %bb.r
   unreachable, !dbg !999
 
 _RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.x
-  %.pre.i = load i64, ptr %i.h, align 8, !dbg !1000, !alias.scope !736
-  %.pre.i.fr = freeze i64 %.pre.i, !dbg !908      ; 3 uses
-  %.pre13.i = add i64 %.pre.i.fr, 1, !dbg !908
+  %.pre.i = load i64, ptr %i.h, align 8, !dbg !1000, !alias.scope !736, !noundef !114 ; 3 uses
+  %.pre13.i = add i64 %.pre.i, 1, !dbg !908
   %i.gv = lshr i64 %.pre13.i, 3, !dbg !908
   %i.gw = mul nuw i64 %i.gv, 7, !dbg !908
-  %i.gx = icmp ult i64 %.pre.i.fr, 8, !dbg !908
-  %spec.select = select i1 %i.gx, i64 %.pre.i.fr, i64 %i.gw, !dbg !908
-  %.pre = load i64, ptr %i.d, align 8, !dbg !1001, !alias.scope !736
+  %i.gx = icmp ult i64 %.pre.i, 8, !dbg !908
+  %spec.select = select i1 %i.gx, i64 %.pre.i, i64 %i.gw, !dbg !908
+  %.pre = load i64, ptr %i.d, align 8, !dbg !1001, !alias.scope !736, !noundef !114
   br label %bb.z, !dbg !908
 
 bb.z:                                             ; preds = %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -738,7 +737,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !dbg !1162, !noalias !1153
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !dbg !1162, !noalias !1153, !nonnull !114
   br label %.lr.ph.split.us.i.i, !dbg !1163
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -762,7 +761,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !dbg !1174, !noalias !1153, !noundef !114
   %i.r = add i64 %i.q, -1, !dbg !1174
   store i64 %i.r, ptr %i.e, align 8, !dbg !1174, !noalias !1153
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !dbg !1162, !noalias !1153
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !dbg !1162, !noalias !1153, !nonnull !114
   br label %bb.c, !dbg !1175
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i
@@ -1165,7 +1164,7 @@ bb.b:                                             ; preds = %._crit_edge.i
   %i.o = zext nneg i16 %i.n to i64, !dbg !2253    ; 2 uses
   tail call void @llvm.assume(i1 %.not.i6.i), !dbg !2254
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.val, i64 %i.o
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !dbg !2255
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !dbg !2255, !noundef !114
   br label %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit, !dbg !2256
 
 .lr.ph.i:                                         ; preds = %bb.a, %.lr.ph.i

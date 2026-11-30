@@ -204,9 +204,9 @@ _RINvNtNtCsG258MDvU3F_3std3sys12thread_local20abort_on_dtor_unwindNCINvNtNtB2_6n
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable
 define hidden void @_RINvXs0_NtNtNtCskKLDkoKarTP_4core4iter8adapters3mapINtB6_3MapINtNtB8_4skip4SkipINtNtNtBc_5slice4iter4ItermEENCNvNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format20append_chunk_segment0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB3j_8for_each4callmNCINvMsk_NtCsexYYUdYSQU6_5alloc3vecINtB4w_3VecmE14extend_trustedBN_E0E0EB1Q_(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(32) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
-  %.sroa.0.0.copyload = load ptr, ptr %0, align 8 ; 3 uses
+  %.sroa.0.0.copyload = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4 ; 3 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 5 uses
+  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 6 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8 ; 2 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -217,10 +217,14 @@ bb.a:
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 6 uses
   %.not.i = icmp eq i64 %.sroa.6.0.copyload, 0
-  br i1 %.not.i, label %._crit_edge.i.a, label %bb.c
+  br i1 %.not.i, label %._crit_edge.i, label %bb.c
 
-._crit_edge.i.a:                                  ; preds = %bb.a, %bb.c
-  %i.c = phi ptr [ %i.az, %bb.c ], [ %.sroa.0.0.copyload, %bb.a ] ; 7 uses
+._crit_edge.i:                                    ; preds = %bb.a
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload) ]
+  br label %._crit_edge.i.a
+
+._crit_edge.i.a:                                  ; preds = %bb.c, %._crit_edge.i
+  %i.c = phi ptr [ %i.az, %bb.c ], [ %.sroa.0.0.copyload, %._crit_edge.i ] ; 7 uses
   %i.d = icmp eq ptr %i.c, %.sroa.4.0.copyload
   br i1 %i.d, label %_RINvXs_NtNtNtCskKLDkoKarTP_4core4iter8adapters4skipINtB5_4SkipINtNtNtBb_5slice4iter4ItermEENtNtNtB9_6traits8iterator8Iterator4folduNCINvNtB7_3map8map_foldRmmuNCNvNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format20append_chunk_segment0NCINvNvB1r_8for_each4callmNCINvMsk_NtCsexYYUdYSQU6_5alloc3vecINtB4F_3VecmE14extend_trustedINtB2a_3MapBN_B2w_EE0E0E0EB2E_.exit, label %bb.b
 
@@ -623,7 +627,7 @@ bb.f:                                             ; preds = %.noexc.i.i.i.i.i.i
   %i.x = load ptr, ptr %i.q, align 8, !alias.scope !636, !noalias !637, !nonnull !4, !noundef !4
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 %i.v
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.y, ptr nonnull readonly align 1 %i.s, i64 %i.t, i1 false), !noalias !634
-  %.pre.i.i.i.i.i.i.i = load i64, ptr %i.p, align 8, !alias.scope !636, !noalias !637
+  %.pre.i.i.i.i.i.i.i = load i64, ptr %i.p, align 8, !alias.scope !636, !noalias !637, !noundef !4
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %.noexc.i.i.i.i.i.i

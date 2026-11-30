@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %._crit_edge
   br i1 %.not.i1, label %.noexc2, label %._crit_edge
 
 ._crit_edge54.loopexit:                           ; preds = %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre65 = load i64, ptr %i.d, align 8, !alias.scope !98
+  %.pre65 = load i64, ptr %i.d, align 8, !alias.scope !98, !noundef !4
   br label %._crit_edge54
 
 ._crit_edge54:                                    ; preds = %_RINvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCs1xwejQucwHj_5alloc5alloc6GlobalECsaglNHct1YhZ_12fish_gettext.exit.._crit_edge54_crit_edge, %._crit_edge54.loopexit
@@ -527,7 +527,7 @@ bb.s:                                             ; preds = %_RNvMsa_NtCskt5MLIA
   %.sroa.02.0.copyload.i.i.i.1.i = load i64, ptr %i.gb, align 1, !alias.scope !114
   store i64 %.sroa.02.0.copyload.i.i.i.1.i, ptr %i.ek, align 1, !alias.scope !113
   store i64 %.sroa.0.0.copyload.i.i.i.1.i, ptr %i.gb, align 1, !alias.scope !114
-  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !115
+  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !115, !nonnull !4, !noundef !4
   br label %_RNvNtCs3oUPovFnLWP_4core3ptr25swap_nonoverlapping_bytes.exit.i
 
 bb.t:                                             ; preds = %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit.i
@@ -568,14 +568,13 @@ bb.w:                                             ; preds = %bb.q
   unreachable
 
 _RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.v
-  %.pre13.i = load i64, ptr %i.h, align 8, !alias.scope !107
-  %.pre13.i.fr = freeze i64 %.pre13.i             ; 3 uses
-  %.pre14.i = add i64 %.pre13.i.fr, 1
+  %.pre13.i = load i64, ptr %i.h, align 8, !alias.scope !107, !noundef !4 ; 3 uses
+  %.pre14.i = add i64 %.pre13.i, 1
   %i.gt = lshr i64 %.pre14.i, 3
   %i.gu = mul nuw i64 %i.gt, 7
-  %i.gv = icmp ult i64 %.pre13.i.fr, 8
-  %spec.select = select i1 %i.gv, i64 %.pre13.i.fr, i64 %i.gu
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !107
+  %i.gv = icmp ult i64 %.pre13.i, 8
+  %spec.select = select i1 %i.gv, i64 %.pre13.i, i64 %i.gu
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !107, !noundef !4
   br label %bb.x
 
 bb.x:                                             ; preds = %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -679,7 +678,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !122
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !122, !nonnull !4
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -703,7 +702,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !122, !noundef !4
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !122
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !122
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !122, !nonnull !4
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i

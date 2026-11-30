@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %bb.l
           to label %._crit_edge.i unwind label %bb.p, !noalias !69
 
 ._crit_edge.i:                                    ; preds = %bb.n
-  %.pre.i = load i64, ptr %i.v, align 8, !range !8, !noalias !69
+  %.pre.i = load i64, ptr %i.v, align 8, !range !8, !noalias !69, !noundef !5
   br label %bb.o
 
 bb.o:                                             ; preds = %._crit_edge.i, %bb.l
@@ -325,7 +325,7 @@ bb.ad:                                            ; preds = %bb.ab
           to label %._crit_edge unwind label %bb.af
 
 ._crit_edge:                                      ; preds = %bb.ad
-  %.pre = load i64, ptr %i.ak, align 8, !range !8
+  %.pre = load i64, ptr %i.ak, align 8, !range !8, !noundef !5
   br label %bb.ae
 
 bb.ae:                                            ; preds = %._crit_edge, %bb.ab
@@ -728,7 +728,7 @@ bb.b:                                             ; preds = %"_ZN4core4iter8adap
 
 .lr.ph.split.i.i.i.i.i:                           ; preds = %bb.b
   tail call void @llvm.assume(i1 %i.m)
-  %.pre.i.i.i.i.i = load i8, ptr %i.o, align 1, !alias.scope !1496, !noalias !1492 ; 2 uses
+  %.pre.i.i.i.i.i = load i8, ptr %i.o, align 1, !alias.scope !1496, !noalias !1492, !noundef !5 ; 2 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.g, %.lr.ph.split.i.i.i.i.i
@@ -795,7 +795,7 @@ bb.h:                                             ; preds = %bb.f
   %i.ao = phi i64 [ %i.s, %bb.b ], [ %i.h, %_ZN4core5slice6memchr6memchr17hbdd2cad3cbf5d742E.exit.i.i.i.i.i ], [ %i.aj, %bb.g ]
   store i8 1, ptr %i.b, align 1, !alias.scope !1503, !noalias !1492
   %.not.i3.i.i.i.i = icmp ne i64 %.pre2.i.i.i.i.i, %.lcssa132223.i.i
-  %or.cond.not.i.i.i.i.i = select i1 %i.r, i1 true, i1 %.not.i3.i.i.i.i
+  %or.cond.not.i.i.i.i.i = or i1 %.not.i3.i.i.i.i, %i.r
   br i1 %or.cond.not.i.i.i.i.i, label %select.unfold.i.i, label %"_ZN115_$LT$core..iter..adapters..filter_map..FilterMap$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h24266d07d4f1a49aE.exit"
 
 select.unfold.i.i:                                ; preds = %bb.h, %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17h89ec98866062a98cE.exit.i.i.i.i"
@@ -1198,7 +1198,7 @@ bb.e:                                             ; preds = %bb.d
 
 "_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17h3e6c5d112f4a3529E.exit.i.i.i.i.i.i": ; preds = %bb.c
   %.not.i.i.i.i.i.i.i = icmp ne i64 %.sroa.4.0.copyload, %.pre.i.i.i1415.i.i.i.i
-  %or.cond.not.i.i.i.i.i.i.i = select i1 %i.e, i1 true, i1 %.not.i.i.i.i.i.i.i
+  %or.cond.not.i.i.i.i.i.i.i = or i1 %.not.i.i.i.i.i.i.i, %i.e
   br i1 %or.cond.not.i.i.i.i.i.i.i, label %select.unfold.i.i.i.i, label %"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h554769e2f9972526E.exit"
 
 select.unfold.i.i.i.i:                            ; preds = %"_ZN97_$LT$core..str..pattern..MultiCharEqSearcher$LT$C$GT$$u20$as$u20$core..str..pattern..Searcher$GT$4next17h85fd5d74ddb378deE.exit.i.i.i.i.i.i.i.i", %"_ZN97_$LT$core..str..pattern..MultiCharEqSearcher$LT$C$GT$$u20$as$u20$core..str..pattern..Searcher$GT$4next17h85fd5d74ddb378deE.exit.i.i.i.i.i.i.i.i", %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17h3e6c5d112f4a3529E.exit.i.i.i.i.i.i"
@@ -1601,9 +1601,9 @@ bb.a:
 define hidden void @"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17hf599aaf7d28d3076E"(ptr noalias noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality !guid !2455 {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
-  %.sroa.0.0.copyload = load ptr, ptr %0, align 8 ; 3 uses
+  %.sroa.0.0.copyload = load ptr, ptr %0, align 8, !nonnull !5, !noundef !5 ; 3 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 4 uses
+  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 5 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8 ; 2 uses
   %.sroa.01.0.copyload = load ptr, ptr %1, align 8 ; 4 uses
@@ -1612,10 +1612,14 @@ bb.a:
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8
   %.not.i = icmp eq i64 %.sroa.6.0.copyload, 0
-  br i1 %.not.i, label %._crit_edge.i.a, label %bb.f
+  br i1 %.not.i, label %._crit_edge.i, label %bb.f
 
-._crit_edge.i.a:                                  ; preds = %bb.a, %bb.f
-  %i.b = phi ptr [ %i.ab, %bb.f ], [ %.sroa.0.0.copyload, %bb.a ] ; 3 uses
+._crit_edge.i:                                    ; preds = %bb.a
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload) ]
+  br label %._crit_edge.i.a
+
+._crit_edge.i.a:                                  ; preds = %bb.f, %._crit_edge.i
+  %i.b = phi ptr [ %i.ab, %bb.f ], [ %.sroa.0.0.copyload, %._crit_edge.i ] ; 3 uses
   %i.c = icmp eq ptr %i.b, %.sroa.4.0.copyload
   br i1 %i.c, label %"_ZN100_$LT$core..iter..adapters..skip..Skip$LT$I$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17ha83f112125100c32E.exit", label %bb.b
 
@@ -2018,7 +2022,7 @@ bb.m:                                             ; preds = %bb.d, %bb.b
   br i1 %.not.i.i, label %"_ZN9itertools11groupbylazy27GroupInner$LT$K$C$I$C$F$GT$4step17h1b0902561bbb3940E.exit.i.i._ZN9itertools11groupbylazy27GroupInner$LT$K$C$I$C$F$GT$4step17h1b0902561bbb3940E.exit.i.thread.i_crit_edge", label %"_ZN9itertools11groupbylazy27GroupInner$LT$K$C$I$C$F$GT$4step17h1b0902561bbb3940E.exit.i.thread117.i"
 
 "_ZN9itertools11groupbylazy27GroupInner$LT$K$C$I$C$F$GT$4step17h1b0902561bbb3940E.exit.i.i._ZN9itertools11groupbylazy27GroupInner$LT$K$C$I$C$F$GT$4step17h1b0902561bbb3940E.exit.i.thread.i_crit_edge": ; preds = %"_ZN9itertools11groupbylazy27GroupInner$LT$K$C$I$C$F$GT$4step17h1b0902561bbb3940E.exit.i.i"
-  %.pre = load i64, ptr %.val, align 8, !noalias !2847
+  %.pre = load i64, ptr %.val, align 8, !noalias !2847, !noundef !5
   %i.bb = add i64 %.pre, 1
   br label %"_ZN9itertools11groupbylazy27GroupInner$LT$K$C$I$C$F$GT$4step17h1b0902561bbb3940E.exit.i.thread.i"
 
@@ -2421,9 +2425,9 @@ bb.z:                                             ; preds = %"_ZN4core3ptr51drop
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !3351
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !3351
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !nonnull !5, !noundef !5
   %.phi.trans.insert43 = getelementptr inbounds nuw i8, ptr %i.k, i64 16
-  %.pre44 = load i64, ptr %.phi.trans.insert43, align 8
+  %.pre44 = load i64, ptr %.phi.trans.insert43, align 8, !noundef !5
   br label %_ZN12convert_case8boundary5split17h410ac4bcfbbafd6eE.exit
 
 bb.aa:                                            ; preds = %bb.z
@@ -2826,7 +2830,7 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  %.pre = load i64, ptr %.phi.trans.insert, align 8
+  %.pre = load i64, ptr %.phi.trans.insert, align 8, !noundef !5
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -3229,7 +3233,7 @@ bb.f:                                             ; preds = %bb.e
 .preheader:                                       ; preds = %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$16with_capacity_in17h10a3b5fe38ba3de6E.exit"
   %.sroa.01.09 = lshr i64 %3, 1                   ; 2 uses
   %.not10 = icmp eq i64 %.sroa.01.09, 0
-  %.pre12 = load i64, ptr %i.r, align 8           ; 2 uses
+  %.pre12 = load i64, ptr %i.r, align 8, !noundef !5 ; 2 uses
   br i1 %.not10, label %._crit_edge, label %.lr.ph
 
 bb.g:                                             ; preds = %bb.c
@@ -3632,9 +3636,9 @@ bb.w:                                             ; preds = %bb.v
 
 ._crit_edge.i.i:                                  ; preds = %bb.w
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %.pre.i.i = load i64, ptr %.phi.trans.insert.i.i, align 8, !alias.scope !14059
+  %.pre.i.i = load i64, ptr %.phi.trans.insert.i.i, align 8, !alias.scope !14059, !noundef !5
   %.phi.trans.insert2.i.i = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %.pre3.i.i = load i64, ptr %.phi.trans.insert2.i.i, align 8, !alias.scope !14059
+  %.pre3.i.i = load i64, ptr %.phi.trans.insert2.i.i, align 8, !alias.scope !14059, !noundef !5
   br label %bb.y
 
 bb.x:                                             ; preds = %bb.w
@@ -4037,7 +4041,7 @@ bb.b:                                             ; preds = %bb.a
   %i.z = getelementptr i8, ptr %i.u, i64 %i.x
   %i.aa = getelementptr i8, ptr %i.z, i64 -1
   tail call void @llvm.assume(i1 %i.y)
-  %.pre.i.i.i.i = load i8, ptr %i.aa, align 1, !alias.scope !14349 ; 2 uses
+  %.pre.i.i.i.i = load i8, ptr %i.aa, align 1, !alias.scope !14349, !noundef !5 ; 2 uses
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.h, %.lr.ph.split.i.i.i.i
@@ -4117,11 +4121,11 @@ bb.i:                                             ; preds = %bb.f
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.ay = load i8, ptr %i.ax, align 8, !range !24, !alias.scope !14353, !noundef !5
   %i.az = trunc nuw i8 %i.ay to i1
-  %.pre.i2.i.i.i = load i64, ptr %1, align 8, !alias.scope !14353 ; 4 uses
+  %.pre.i2.i.i.i = load i64, ptr %1, align 8, !alias.scope !14353, !noundef !5 ; 4 uses
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre2.i.i.i.i = load i64, ptr %.phi.trans.insert.i.i.i.i, align 8, !alias.scope !14353 ; 2 uses
+  %.pre2.i.i.i.i = load i64, ptr %.phi.trans.insert.i.i.i.i, align 8, !alias.scope !14353, !noundef !5 ; 2 uses
   %.not.i3.i.i.i = icmp ne i64 %.pre2.i.i.i.i, %.pre.i2.i.i.i
-  %or.cond.not.i.i.i.i = select i1 %i.az, i1 true, i1 %.not.i3.i.i.i
+  %or.cond.not.i.i.i.i = or i1 %.not.i3.i.i.i, %i.az
   %i.ba = sub nuw i64 %.pre2.i.i.i.i, %.pre.i2.i.i.i
   br i1 %or.cond.not.i.i.i.i, label %"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17hcb1af10dc103d156E.exit", label %"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17hcb1af10dc103d156E.exit.thread"
 
@@ -4264,7 +4268,7 @@ bb.p:                                             ; preds = %"_ZN75_$LT$$RF$mut$
 .lr.ph.split.us.i.i.i:                            ; preds = %.lr.ph.i.i.i
   store i8 1, ptr %i.l, align 1, !alias.scope !14358
   %.not.i3.i.i.us.i.i.i = icmp ne i64 %.pre2.i.i.i.i.i.i, %.promoted6.i.i.i
-  %or.cond.not.i.i.i.us.i.i.i = select i1 %i.bx, i1 true, i1 %.not.i3.i.i.us.i.i.i
+  %or.cond.not.i.i.i.us.i.i.i = or i1 %.not.i3.i.i.us.i.i.i, %i.bx
   br i1 %or.cond.not.i.i.i.us.i.i.i, label %.lr.ph.split.us.split.us.i.i.i, label %.lr.ph.split.us.split.i.i.i
 
 .lr.ph.split.us.split.us.i.i.i:                   ; preds = %.lr.ph.split.us.i.i.i
@@ -4395,7 +4399,7 @@ bb.t:                                             ; preds = %"_ZN4core6result19R
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %.lr.ph.split.i.i.i
   call void @llvm.assume(i1 %i.bs)
-  %.pre.i.i.i.i.i.i = load i8, ptr %i.bu, align 1, !alias.scope !14373 ; 2 uses
+  %.pre.i.i.i.i.i.i = load i8, ptr %i.bu, align 1, !alias.scope !14373, !noundef !5 ; 2 uses
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.z, %.lr.ph.i.i.i.i.i.i
@@ -4471,7 +4475,7 @@ bb.aa:                                            ; preds = %bb.x
   %i.dk = phi i64 [ %i.co, %.lr.ph.split.i.i.i ], [ %i.s, %bb.y ], [ %i.df, %bb.z ]
   store i8 1, ptr %i.l, align 1, !alias.scope !14358
   %.not.i3.i.i.i.i.i = icmp ne i64 %.pre2.i.i.i.i.i.i, %.pre.i2.i.i89.i.i.i
-  %or.cond.not.i.i.i.i.i.i = select i1 %i.bx, i1 true, i1 %.not.i3.i.i.i.i.i
+  %or.cond.not.i.i.i.i.i.i = or i1 %.not.i3.i.i.i.i.i, %i.bx
   br i1 %or.cond.not.i.i.i.i.i.i, label %select.unfold.i.i.i, label %"_ZN79_$LT$$RF$mut$u20$I$u20$as$u20$core..iter..traits..iterator..IteratorRefSpec$GT$9spec_fold17hba4d2ec902bc384aE.exit"
 
 select.unfold.i.i.i:                              ; preds = %"_ZN4core3str4iter22SplitInternal$LT$P$GT$7get_end17h89ec98866062a98cE.exit.i.i.i.i.i", %"_ZN81_$LT$core..str..pattern..CharSearcher$u20$as$u20$core..str..pattern..Searcher$GT$10next_match17hf3c3a3cd4957fe66E.exit.i.i.i.i.i"

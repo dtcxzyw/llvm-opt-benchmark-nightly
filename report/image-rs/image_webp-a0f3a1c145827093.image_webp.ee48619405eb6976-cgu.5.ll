@@ -79,7 +79,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   tail call void @_RINvNvMs2_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsksn9slvsHfS_10image_webp(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.b, i64 noundef %i.e, i64 noundef 1, i64 noundef 4)
-  %.pre.i = load i64, ptr %i.a, align 8, !alias.scope !20
+  %.pre.i = load i64, ptr %i.a, align 8, !alias.scope !20, !noundef !4
   br label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecAhj4_E7reserveCsksn9slvsHfS_10image_webp.exit.i
 
 _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecAhj4_E7reserveCsksn9slvsHfS_10image_webp.exit.i: ; preds = %bb.c, %bb.b
@@ -167,7 +167,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @_RINvNvMs2_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsksn9slvsHfS_10image_webp(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.b, i64 noundef %1, i64 noundef 1, i64 noundef 30)
-  %.pre = load i64, ptr %i.a, align 8
+  %.pre = load i64, ptr %i.a, align 8, !noundef !4
   br label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecNtNtCsksn9slvsHfS_10image_webp3vp810MacroBlockE7reserveBI_.exit
 
 _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecNtNtCsksn9slvsHfS_10image_webp3vp810MacroBlockE7reserveBI_.exit: ; preds = %bb.a, %bb.b
@@ -260,7 +260,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @_RINvNvMs2_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsksn9slvsHfS_10image_webp(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.b, i64 noundef %1, i64 noundef 4, i64 noundef 4)
-  %.pre = load i64, ptr %i.a, align 8
+  %.pre = load i64, ptr %i.a, align 8, !noundef !4
   br label %_RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecmE7reserveCsksn9slvsHfS_10image_webp.exit
 
 _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecmE7reserveCsksn9slvsHfS_10image_webp.exit: ; preds = %bb.a, %bb.b
@@ -663,7 +663,7 @@ _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecAhj20_E7reserveCsksn9slvsHfS_10image_
   %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store ptr %i.n, ptr %i.p, align 8, !noalias !136
   %i.q = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
-  %.sroa.04.0.copyload.i = load ptr, ptr %1, align 8, !alias.scope !135
+  %.sroa.04.0.copyload.i = load ptr, ptr %1, align 8, !alias.scope !135 ; 2 uses
   %.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.sroa.4.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !135 ; 8 uses
   %.sroa.55.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 16
@@ -687,6 +687,7 @@ _RNvMs_NtCs4wP2HXfJTCR_5alloc3vecINtB4_3VecAhj20_E7reserveCsksn9slvsHfS_10image_
   %i.w = getelementptr inbounds nuw i8, ptr %i.b, i64 20
   %i.x = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 28
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.04.0.copyload.i) ]
   br label %bb.c
 
 bb.c:                                             ; preds = %_RNCINvNtNtNtCsj6eKBz9Db1c_4core4iter8adapters3map8map_foldtAhj20_uNCINvNtCsksn9slvsHfS_10image_webp18lossless_transform42apply_color_indexing_transform_small_tableKh3_KBX_E0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callBV_NCINvMsk_NtCs4wP2HXfJTCR_5alloc3vecINtB3Q_3VecBV_E14extend_trustedINtB4_3MapINtNtNtBa_3ops5range5RangetEB12_EE0E0E0B19_.exit.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i

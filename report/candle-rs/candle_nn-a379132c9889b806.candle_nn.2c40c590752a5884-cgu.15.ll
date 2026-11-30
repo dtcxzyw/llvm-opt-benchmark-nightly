@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %._crit_edge
   br i1 %.not.i1, label %.noexc2, label %._crit_edge
 
 ._crit_edge52.loopexit:                           ; preds = %_RNvMsa_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre63 = load i64, ptr %i.d, align 8, !alias.scope !91
+  %.pre63 = load i64, ptr %i.d, align 8, !alias.scope !91, !noundef !4
   br label %._crit_edge52
 
 ._crit_edge52:                                    ; preds = %._crit_edge52.loopexit, %_RINvMsa_NtCsbDKHzkXHCUM_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCsgCecv3eZDcN_5alloc5alloc6GlobalECs3NyA1pFSltE_9candle_nn.exit
@@ -571,14 +571,13 @@ bb.y:                                             ; preds = %bb.r
   unreachable
 
 _RNvMsa_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.x
-  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !99
-  %.pre.i.fr = freeze i64 %.pre.i                 ; 3 uses
-  %.pre13.i = add i64 %.pre.i.fr, 1
+  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !99, !noundef !4 ; 3 uses
+  %.pre13.i = add i64 %.pre.i, 1
   %i.gw = lshr i64 %.pre13.i, 3
   %i.gx = mul nuw i64 %i.gw, 7
-  %i.gy = icmp ult i64 %.pre.i.fr, 8
-  %spec.select = select i1 %i.gy, i64 %.pre.i.fr, i64 %i.gx
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !99
+  %i.gy = icmp ult i64 %.pre.i, 8
+  %spec.select = select i1 %i.gy, i64 %.pre.i, i64 %i.gx
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !99, !noundef !4
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNvMsa_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCsbDKHzkXHCUM_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -705,7 +704,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !110
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !110, !nonnull !4
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -729,7 +728,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !110, !noundef !4
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !110
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !110
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !110, !nonnull !4
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i

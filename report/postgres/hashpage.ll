@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.ay = call ptr @hash_search(ptr noundef nonnull %6, ptr noundef %i.ax, i32 noundef 0, ptr noundef nonnull %i.c) #8 ; 0 uses
-  %.pre = load i8, ptr %i.c, align 1, !range !14
+  %.pre = load i8, ptr %i.c, align 1, !range !14, !noundef !15
   %i.az = trunc nuw i8 %.pre to i1
   br i1 %i.az, label %bb.t, label %.thread
 
@@ -605,7 +605,7 @@ BufferGetPage.exit:                               ; preds = %bb.f, %bb.g
 
 bb.h:                                             ; preds = %BufferGetPage.exit
   tail call void @UnlockReleaseBuffer(i32 noundef %i.bb) #8
-  br label %bb.d, !llvm.loop !15
+  br label %bb.d, !llvm.loop !16
 
 .loopexit:                                        ; preds = %BufferGetPage.exit, %BufferGetPage.exit.peel
   %.lcssa36 = phi i32 [ %i.s, %BufferGetPage.exit.peel ], [ %i.bb, %BufferGetPage.exit ]
@@ -699,5 +699,6 @@ attributes #8 = { nounwind }
 !12 = distinct !{!12, !4}
 !13 = distinct !{!13, !4}
 !14 = !{i8 0, i8 2}
-!15 = distinct !{!15, !5}
+!15 = !{}
+!16 = distinct !{!16, !5}
 end_hunk_1

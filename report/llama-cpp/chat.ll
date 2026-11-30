@@ -205,9 +205,8 @@ bb.au:                                            ; preds = %bb.at
   br i1 %i.jk, label %bb.bg, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
-  %.pre332 = load i8, ptr %i.jg, align 8, !tbaa !224, !range !166
-  %.pre332.fr = freeze i8 %.pre332
-  %i.jl = trunc i8 %.pre332.fr to i1
+  %.pre332 = load i8, ptr %i.jg, align 8, !tbaa !224, !range !166, !noundef !167
+  %i.jl = trunc nuw i8 %.pre332 to i1
   %i.jm = getelementptr inbounds nuw i8, ptr %2, i64 32
   br i1 %i.jl, label %.thread, label %bb.aw
 
@@ -610,7 +609,7 @@ bb.di:                                            ; preds = %bb.dh, %bb.dg
   %i.ps = call noundef i64 @_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcmm(ptr noundef nonnull align 8 dereferenceable(32) %i.pp, ptr noundef %i.pq, i64 noundef 0, i64 noundef %i.pr) #32
   %i.pt = icmp ne i64 %i.ps, -1
   %i.pu = zext i1 %i.pt to i8
-  %.pre456 = load i8, ptr %i.r, align 1, !tbaa !225, !range !166
+  %.pre456 = load i8, ptr %i.r, align 1, !tbaa !225, !range !166, !noundef !167
   %i.pv = trunc nuw i8 %.pre456 to i1
   store i8 %i.pu, ptr %i.s, align 1, !tbaa !225
   br i1 %i.pv, label %bb.dm, label %bb.dk
@@ -1013,7 +1012,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i15
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZN16common_json_itemD2Ev.exit, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i158
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #32
   call void @llvm.lifetime.end.p0(ptr nonnull %27) #32
-  %.pre = load i8, ptr %i.h, align 1, !tbaa !225, !range !166
+  %.pre = load i8, ptr %i.h, align 1, !tbaa !225, !range !166, !noundef !167
   %.pre761 = trunc nuw i8 %.pre to i1
   br label %._crit_edge.i.i174
 
@@ -1416,7 +1415,7 @@ bb.f:                                             ; preds = %bb.e
   %i.u = load i64, ptr %i.t, align 8, !tbaa !281
   store i64 %i.u, ptr %i.l, align 8, !tbaa !281
   store ptr %i.o, ptr %i.a, align 8, !tbaa !282
-  %.pre = load ptr, ptr %i.f, align 8, !tbaa !348
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !348, !nonnull !167, !align !222
   %.pre7 = load ptr, ptr %2, align 8, !tbaa !345
   br label %bb.h
 
@@ -1819,7 +1818,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit104.i.i.i.i: ; pre
   %i.dh = load i64, ptr %i.cg, align 8, !tbaa !63, !noalias !2072
   %i.di = add i64 %i.dh, 1
   call void @_ZdlPvm(ptr noundef %i.cl, i64 noundef %i.di) #34, !noalias !2065
-  %.pre.pre.i.i.i = load i8, ptr %i.ck, align 8, !tbaa !224, !range !166, !noalias !2065
+  %.pre.pre.i.i.i = load i8, ptr %i.ck, align 8, !tbaa !224, !range !166, !noalias !2065, !noundef !167
   %i.dj = trunc nuw i8 %.pre.pre.i.i.i to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #32, !noalias !2072
   br i1 %i.dj, label %bb.ae, label %"_ZZZL34common_chat_params_init_minimax_m3RK20common_chat_templateRKN10autoparser17generation_paramsEENK3$_0clER23common_chat_peg_builderENKUlRK11common_jsonE_clESB_.exit.thread.i.i.i"

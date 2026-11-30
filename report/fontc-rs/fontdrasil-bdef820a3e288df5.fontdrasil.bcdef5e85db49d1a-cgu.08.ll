@@ -204,8 +204,7 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.pre = load double, ptr %.phi.trans.insert, align 8
-  %2 = freeze double %.pre
+  %.pre = load double, ptr %.phi.trans.insert, align 8, !noundef !5
   br label %bb.b
 
 _RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit: ; preds = %bb.a
@@ -219,7 +218,7 @@ _RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4
   br i1 %.not4.i.i.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %._crit_edge, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit
-  %.val.i.i10 = phi double [ %2, %._crit_edge ], [ %.val.i.i, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit ] ; 3 uses
+  %.val.i.i10 = phi double [ %.pre, %._crit_edge ], [ %.val.i.i, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.h = load double, ptr %1, align 8, !noundef !5
   store double %i.h, ptr %i.a, align 8
@@ -622,12 +621,11 @@ _RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4
 
 ._crit_edge.i33.1:                                ; preds = %.noexc34.1
   %.phi.trans.insert.i.1 = getelementptr inbounds nuw i8, ptr %i.u, i64 8
-  %.pre.i.1 = load double, ptr %.phi.trans.insert.i.1, align 8
-  %5 = freeze double %.pre.i.1
+  %.pre.i.1 = load double, ptr %.phi.trans.insert.i.1, align 8, !noundef !5
   br label %bb.j
 
 bb.j:                                             ; preds = %._crit_edge.i33.1, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit.i28.1
-  %.val.i.i10.i.1 = phi double [ %5, %._crit_edge.i33.1 ], [ %.val.i.i.i29.1, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit.i28.1 ] ; 3 uses
+  %.val.i.i10.i.1 = phi double [ %.pre.i.1, %._crit_edge.i33.1 ], [ %.val.i.i.i29.1, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit.i28.1 ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.ab = load double, ptr %i.u, align 8, !noundef !5
   store double %i.ab, ptr %i.a, align 8
@@ -844,8 +842,7 @@ _RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort19bidirectional_merg
 
 ._crit_edge.i33:                                  ; preds = %.noexc34
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.cd, i64 8
-  %.pre.i = load double, ptr %.phi.trans.insert.i, align 8
-  %6 = freeze double %.pre.i
+  %.pre.i = load double, ptr %.phi.trans.insert.i, align 8, !noundef !5
   br label %bb.r
 
 _RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit.i28: ; preds = %.noexc34
@@ -859,7 +856,7 @@ _RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4
   br i1 %.not4.i.i.i.i31, label %bb.r, label %_RINvNtNtNtNtCsf3Ta7LF998c_4core5slice4sort6shared9smallsort11insert_tailTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB19_ENvYB18_NtNtBa_3cmp10PartialOrd2ltECsgdm2QMcbaeA_10fontdrasil.exit
 
 bb.r:                                             ; preds = %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit.i28, %._crit_edge.i33
-  %.val.i.i10.i = phi double [ %6, %._crit_edge.i33 ], [ %.val.i.i.i29, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit.i28 ] ; 3 uses
+  %.val.i.i10.i = phi double [ %.pre.i, %._crit_edge.i33 ], [ %.val.i.i.i29, %_RNvYNvYTINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEB6_ENtNtCsf3Ta7LF998c_4core3cmp10PartialOrd2ltINtNtNtB10_3ops8function5FnMutTRB5_B27_EE8call_mutCsgdm2QMcbaeA_10fontdrasil.exit.i28 ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.ck = load double, ptr %i.cd, align 8, !noundef !5
   store double %i.ck, ptr %i.a, align 8

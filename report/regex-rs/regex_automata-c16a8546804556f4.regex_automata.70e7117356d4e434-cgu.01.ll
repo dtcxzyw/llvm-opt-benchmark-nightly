@@ -202,8 +202,8 @@ bb.cw:                                            ; preds = %bb.ct
 
 bb.cx:                                            ; preds = %bb.cv
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !dbg !20867, !noalias !19556
-  %.pre.i = load ptr, ptr %i.r, align 8, !dbg !20853, !noalias !19556
-  %.pre193.pre.i = load ptr, ptr %i.ad, align 8, !dbg !20852, !noalias !19556
+  %.pre.i = load ptr, ptr %i.r, align 8, !dbg !20853, !noalias !19556, !nonnull !1995, !noundef !1995
+  %.pre193.pre.i = load ptr, ptr %i.ad, align 8, !dbg !20852, !noalias !19556, !nonnull !1995, !noundef !1995
   %.sroa.050.i.sroa.0.0.copyload.pre.pre = load i128, ptr %i.n, align 16, !dbg !20851, !noalias !19556
   br label %bb.cr, !dbg !20868
 
@@ -606,7 +606,7 @@ bb.dy:                                            ; preds = %bb.ay
 
 bb.dz:                                            ; preds = %bb.cf, %bb.cr
   %.sroa.0563.0.copyload = phi i128 [ %.sroa.050.i.sroa.0.0.copyload.pre, %bb.cr ], [ 2, %bb.cf ], !dbg !20851 ; 9 uses
-  %i.kd = phi ptr [ %.pre193.i, %bb.cr ], [ %.val121.i, %bb.cf ], !dbg !20852 ; 15 uses
+  %i.kd = phi ptr [ %.pre193.i, %bb.cr ], [ %.val121.i, %bb.cf ], !dbg !20852 ; 14 uses
   %.sroa.14.sroa.17.sroa.14.0.copyload459 = phi ptr [ %i.hs, %bb.cr ], [ null, %bb.cf ], !dbg !20966 ; 5 uses
     #dbg_value(i8 0, !18757, !DIExpression(), !17439)
     #dbg_value(ptr %.sroa.14.sroa.17.sroa.14.0.copyload459, !18755, !DIExpression(), !17439)
@@ -717,7 +717,6 @@ bb.eb:                                            ; preds = %bb.dz
     #dbg_value(i32 2, !19868, !DIExpression(), !17780)
     #dbg_value(i32 1, !19868, !DIExpression(), !17784)
     #dbg_value(ptr undef, !19872, !DIExpression(DW_OP_plus_uconst, 1952, DW_OP_stack_value), !17785)
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.kd) ]
     #dbg_value(ptr %i.kd, !19877, !DIExpression(DW_OP_plus_uconst, 184, DW_OP_stack_value), !17788)
   %i.kg = getelementptr inbounds nuw i8, ptr %i.kd, i64 184, !dbg !20982 ; 3 uses
   %i.kh = load ptr, ptr %i.kg, align 8, !dbg !20982, !noalias !19880, !nonnull !1995, !noundef !1995 ; 2 uses
@@ -1120,7 +1119,7 @@ bb.fh:                                            ; preds = %bb.ff
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter9PrefilterEBH_.exit.i: ; preds = %bb.fk, %bb.fj, %bb.fh
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !dbg !21077, !noalias !19903
-  %.pre.i121 = load i64, ptr %i.l, align 8, !dbg !21078, !range !4759, !alias.scope !20395, !noalias !19903
+  %.pre.i121 = load i64, ptr %i.l, align 8, !dbg !21078, !range !4759, !alias.scope !20395, !noalias !19903, !noundef !1995
   br label %bb.fp, !dbg !21076
 
 bb.fi:                                            ; preds = %bb.fg
@@ -1523,7 +1522,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !25919, !noalias !25879
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !25919, !noalias !25879, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.p, !dbg !25911
 
 bb.k:                                             ; preds = %bb.d
@@ -1926,7 +1925,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !26776, !noalias !26742
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !26776, !noalias !26742, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.l, !dbg !26770
 
 bb.i:                                             ; preds = %bb.d
@@ -2154,7 +2153,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !27123, !noalias !27067
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !27123, !noalias !27067, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.p, !dbg !27115
 
 bb.l:                                             ; preds = %bb.e
@@ -2416,7 +2415,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread_crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit
   %.phi.trans.insert63 = getelementptr inbounds nuw i8, ptr %i.g, i64 8
-  %.pre64 = load ptr, ptr %.phi.trans.insert63, align 8, !dbg !27189, !noalias !27082
+  %.pre64 = load ptr, ptr %.phi.trans.insert63, align 8, !dbg !27189, !noalias !27082, !nonnull !1995, !align !5920, !noundef !1995
   br label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread, !dbg !27180
 
 bb.ab:                                            ; preds = %_RNvMs3_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8strategyNtB5_15ReverseAnchored28try_search_half_anchored_rev.exit
@@ -2819,7 +2818,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.ex
   br i1 %i.di, label %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread_crit_edge, label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit, !dbg !27839
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread_crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !27848, !noalias !27648
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !27848, !noalias !27648, !nonnull !1995, !align !5920, !noundef !1995
   br label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread, !dbg !27839
 
 bb.ak:                                            ; preds = %_RNvMs3_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8strategyNtB5_15ReverseAnchored28try_search_half_anchored_rev.exit
@@ -3222,7 +3221,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.ex
   br i1 %i.at, label %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread_crit_edge, label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit, !dbg !28186
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread_crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !28195, !noalias !28123
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !28195, !noalias !28123, !nonnull !1995, !align !5920, !noundef !1995
   br label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_rev.exit.thread, !dbg !28186
 
 bb.t:                                             ; preds = %_RNvMs3_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8strategyNtB5_15ReverseAnchored28try_search_half_anchored_rev.exit
@@ -3413,7 +3412,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !28430, !noalias !28385
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !28430, !noalias !28385, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.l, !dbg !28424
 
 bb.j:                                             ; preds = %bb.e
@@ -3592,7 +3591,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_rev.exit
   %.phi.trans.insert26 = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %.pre27 = load ptr, ptr %.phi.trans.insert26, align 8, !dbg !28474, !noalias !28394
+  %.pre27 = load ptr, ptr %.phi.trans.insert26, align 8, !dbg !28474, !noalias !28394, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.v, !dbg !28468
 
 bb.u:                                             ; preds = %_RNvMs3_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8strategyNtB5_15ReverseAnchored28try_search_half_anchored_rev.exit
@@ -3832,7 +3831,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !28982, !noalias !28902
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !28982, !noalias !28902, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.p, !dbg !28974
 
 bb.l:                                             ; preds = %bb.e
@@ -4235,7 +4234,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
   br i1 %i.du, label %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit46._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.thread_crit_edge, label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit, !dbg !29075
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit46._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.thread_crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit46
-  %.pre202 = load ptr, ptr %.phi.trans.insert201, align 8, !dbg !29083, !noalias !28926
+  %.pre202 = load ptr, ptr %.phi.trans.insert201, align 8, !dbg !29083, !noalias !28926, !nonnull !1995, !align !5920, !noundef !1995
   br label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.thread, !dbg !29075
 
 bb.ai:                                            ; preds = %_RNvMs5_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8strategyNtB5_13ReverseSuffix19try_search_half_fwd.exit
@@ -4462,7 +4461,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit65._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit65
   %.phi.trans.insert203 = getelementptr inbounds nuw i8, ptr %i.p, i64 8
-  %.pre204 = load ptr, ptr %.phi.trans.insert203, align 8, !dbg !29140, !noalias !28941
+  %.pre204 = load ptr, ptr %.phi.trans.insert203, align 8, !dbg !29140, !noalias !28941, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.ba, !dbg !29132
 
 bb.az:                                            ; preds = %bb.as
@@ -4865,7 +4864,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
   br i1 %i.gd, label %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.i.thread_crit_edge, label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.i, !dbg !30270
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.i.thread_crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !30278, !noalias !30038
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !30278, !noalias !30038, !nonnull !1995, !align !5920, !noundef !1995
   br label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.i.thread, !dbg !30270
 
 bb.as:                                            ; preds = %_RNvMs5_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8strategyNtB5_13ReverseSuffix19try_search_half_fwd.exit.i
@@ -5268,7 +5267,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
   br i1 %i.cr, label %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.thread_crit_edge, label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit, !dbg !30880
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.thread_crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !30888, !noalias !30773
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !30888, !noalias !30773, !nonnull !1995, !align !5920, !noundef !1995
   br label %_RNvMs8_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8wrappersNtB5_12HybridEngine19try_search_half_fwd.exit.thread, !dbg !30880
 
 bb.aa:                                            ; preds = %_RNvMs5_NtNtCs9GYDdpCSJ4S_14regex_automata4meta8strategyNtB5_13ReverseSuffix19try_search_half_fwd.exit
@@ -5531,7 +5530,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !31122, !noalias !31079
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !31122, !noalias !31079, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.l, !dbg !31116
 
 bb.j:                                             ; preds = %bb.e
@@ -5934,7 +5933,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.n, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !31653, !noalias !31578
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !31653, !noalias !31578, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.p, !dbg !31645
 
 bb.l:                                             ; preds = %bb.e
@@ -6337,7 +6336,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit44._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit44
   %.phi.trans.insert194 = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  %.pre195 = load ptr, ptr %.phi.trans.insert194, align 8, !dbg !31796, !noalias !31610
+  %.pre195 = load ptr, ptr %.phi.trans.insert194, align 8, !dbg !31796, !noalias !31610, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.bj, !dbg !31788
 
 bb.bf:                                            ; preds = %bb.ay
@@ -6740,7 +6739,7 @@ _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.ex
 
 _RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit._crit_edge: ; preds = %_RNvMs_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB4_3DFA14try_search_fwd.exit
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !33960, !noalias !33912
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !dbg !33960, !noalias !33912, !nonnull !1995, !align !5920, !noundef !1995
   br label %bb.l, !dbg !33954
 
 bb.j:                                             ; preds = %bb.e

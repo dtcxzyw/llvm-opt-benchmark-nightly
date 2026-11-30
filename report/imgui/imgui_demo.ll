@@ -205,7 +205,7 @@ bb.aq:                                            ; preds = %.lr.ph.i.i
 
 bb.ar:                                            ; preds = %bb.aq
   tail call void @_ZN5ImGui16SetTabItemClosedEPKc(ptr noundef nonnull %.013.i.i)
-  %.pre.i101.i = load i8, ptr %i.dg, align 4, !tbaa !28, !range !19
+  %.pre.i101.i = load i8, ptr %i.dg, align 4, !tbaa !28, !range !19, !noundef !20
   br label %bb.as
 
 bb.as:                                            ; preds = %bb.ar, %bb.aq, %.lr.ph.i.i
@@ -608,7 +608,7 @@ bb.mg:                                            ; preds = %_ZL26DemoWindowWidg
 bb.mh:                                            ; preds = %bb.mg
   %i.ali = call noundef i32 @_ZN5ImGui12GetItemFlagsEv()
   store i32 %i.ali, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5ImGui14ShowDemoWindowEPbE9demo_data, i64 24), align 8, !tbaa !377
-  %.pre.i38 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5ImGui14ShowDemoWindowEPbE9demo_data, i64 21), align 1, !tbaa !376, !range !19
+  %.pre.i38 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZN5ImGui14ShowDemoWindowEPbE9demo_data, i64 21), align 1, !tbaa !376, !range !19, !noundef !20
   %i.alj = icmp eq i8 %.pre.i38, 0
   br label %bb.mi
 
@@ -1011,7 +1011,7 @@ _ZL10HelpMarkerPKc.exit.i40:                      ; preds = %bb.mr, %bb.mq
 bb.ms:                                            ; preds = %_ZL10HelpMarkerPKc.exit.i40
   %i.awx = call noundef i32 @_ZN5ImGui12GetItemFlagsEv()
   store i32 %i.awx, ptr @_ZZL33DemoWindowWidgetsQueryingStatusesvE14liveedit_flags, align 4, !tbaa !51
-  %.pre.i41 = load i8, ptr @_ZZL33DemoWindowWidgetsQueryingStatusesvE23liveedit_flags_override, align 1, !tbaa !35, !range !19
+  %.pre.i41 = load i8, ptr @_ZZL33DemoWindowWidgetsQueryingStatusesvE23liveedit_flags_override, align 1, !tbaa !35, !range !19, !noundef !20
   %i.awy = icmp eq i8 %.pre.i41, 0
   br label %bb.mt
 
@@ -1414,7 +1414,7 @@ bb.cl:                                            ; preds = %bb.ck
   %i.mw = uitofp nneg i32 %i.mv to float
   %i.mx = fmul nnan float %i.mw, 2.500000e-01     ; 2 uses
   %.pre310 = load i32, ptr @_ZZL16DemoWindowLayoutvE10track_item, align 4
-  %.pre = load i8, ptr @_ZZL16DemoWindowLayoutvE12enable_track, align 1, !tbaa !35, !range !19
+  %.pre = load i8, ptr @_ZZL16DemoWindowLayoutvE12enable_track, align 1, !tbaa !35, !range !19, !noundef !20
   %i.my = trunc nuw i8 %.pre to i1
   %i.mz = icmp eq i32 %.pre310, 0
   %or.cond197.peel = select i1 %i.my, i1 %i.mz, i1 false
@@ -1817,7 +1817,7 @@ bb.ra:                                            ; preds = %.thread
 
 bb.rb:                                            ; preds = %bb.ra
   call void @_ZN5ImGui21TableAngledHeadersRowEv()
-  %.pre929 = load i8, ptr @_ZZL16DemoWindowTablesvE12show_headers_0, align 1, !tbaa !35, !range !19
+  %.pre929 = load i8, ptr @_ZZL16DemoWindowTablesvE12show_headers_0, align 1, !tbaa !35, !range !19, !noundef !20
   %i.bse = trunc nuw i8 %.pre929 to i1
   br i1 %i.bse, label %.thread972, label %.thread973
 
@@ -2220,7 +2220,7 @@ bb.r:                                             ; preds = %_ZL10HelpMarkerPKc.
   br i1 %i.aw, label %._crit_edge149, label %bb.s
 
 ._crit_edge149:                                   ; preds = %bb.r
-  %.pre = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, align 1, !tbaa !35, !range !19
+  %.pre = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, align 1, !tbaa !35, !range !19, !noundef !20
   %i.ax = xor i8 %.pre, 1
   br label %bb.t
 
@@ -2253,7 +2253,7 @@ bb.v:                                             ; preds = %bb.u
   br i1 %i.bg, label %._crit_edge150, label %bb.w
 
 ._crit_edge150:                                   ; preds = %bb.v
-  %.pre151 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 1), align 1, !tbaa !35, !range !19
+  %.pre151 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 1), align 1, !tbaa !35, !range !19, !noundef !20
   %i.bh = xor i8 %.pre151, 1
   br label %bb.x
 
@@ -2286,7 +2286,7 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.bq, label %._crit_edge152, label %bb.aa
 
 ._crit_edge152:                                   ; preds = %bb.z
-  %.pre153 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 2), align 1, !tbaa !35, !range !19
+  %.pre153 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 2), align 1, !tbaa !35, !range !19, !noundef !20
   %i.br = xor i8 %.pre153, 1
   br label %bb.ab
 
@@ -2319,7 +2319,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %i.ca, label %._crit_edge154, label %bb.ae
 
 ._crit_edge154:                                   ; preds = %bb.ad
-  %.pre155 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 3), align 1, !tbaa !35, !range !19
+  %.pre155 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 3), align 1, !tbaa !35, !range !19, !noundef !20
   %i.cb = xor i8 %.pre155, 1
   br label %bb.af
 
@@ -2352,7 +2352,7 @@ bb.ah:                                            ; preds = %bb.ag
   br i1 %i.ck, label %._crit_edge156, label %bb.ai
 
 ._crit_edge156:                                   ; preds = %bb.ah
-  %.pre157 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 4), align 1, !tbaa !35, !range !19
+  %.pre157 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 4), align 1, !tbaa !35, !range !19, !noundef !20
   %i.cl = xor i8 %.pre157, 1
   br label %bb.aj
 
@@ -2755,7 +2755,7 @@ _ZN16ImGuiListClipper18IncludeItemByIndexEi.exit288: ; preds = %bb.hp, %_ZN16ImG
   %i.xf = getelementptr inbounds nuw i8, ptr %23, i64 8
   %i.xg = getelementptr inbounds nuw i8, ptr %25, i64 4 ; 3 uses
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %25, i64 8 ; 4 uses
-  %.pre161 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !35, !range !19
+  %.pre161 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !35, !range !19, !noundef !20
   %i.xh = trunc nuw i8 %.pre161 to i1
   %sext = sext i32 %i.ws to i64
   br i1 %i.xh, label %.backedge, label %.thread204
@@ -2772,9 +2772,8 @@ bb.hq:                                            ; preds = %.backedge
   br i1 %i.xj, label %.critedge, label %bb.jy
 
 .critedge:                                        ; preds = %bb.hq
-  %.pre162 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !35, !range !19
-  %.pre162.fr = freeze i8 %.pre162
-  %i.xk = trunc i8 %.pre162.fr to i1
+  %.pre162 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !35, !range !19, !noundef !20
+  %i.xk = trunc nuw i8 %.pre162 to i1
   %i.xl = load i32, ptr %22, align 8
   %i.xm = load i32, ptr %i.xe, align 4
   br i1 %i.xk, label %.split, label %bb.hr
@@ -2795,7 +2794,7 @@ bb.hr:                                            ; preds = %.critedge
   br label %.lr.ph86
 
 ._crit_edge87.loopexit:                           ; preds = %bb.jw
-  %.pre163 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !35, !range !19
+  %.pre163 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !35, !range !19, !noundef !20
   %.pre164 = trunc nuw i8 %.pre163 to i1
   br i1 %.pre164, label %.backedge, label %bb.jy
 

@@ -35,14 +35,15 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #2
 define internal noundef zeroext i1 @_ZL22shouldScheduleAdjacentRKN4llvm15TargetInstrInfoERKNS_19TargetSubtargetInfoEPKNS_12MachineInstrERS7_(ptr nofree nonnull readnone align 8 captures(none) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(344) %1, ptr noundef %2, ptr noundef nonnull align 8 dereferenceable(80) %3) #0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 391
-  %i.b = load i8, ptr %i.a, align 1, !tbaa !180, !range !181, !noundef !182
-  %i.c = trunc nuw i8 %i.b to i1                  ; 2 uses
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !180, !range !181, !noundef !182 ; 2 uses
+  %i.c = trunc nuw i8 %i.b to i1
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 375
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !183, !range !181
-  %i.d = trunc nuw i8 %.pre to i1                 ; 2 uses
-  %brmerge = select i1 %i.c, i1 true, i1 %i.d
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !183, !range !181, !noundef !182 ; 2 uses
+  %i.d = trunc nuw i8 %.pre to i1
+  %4 = or i8 %i.b, %.pre
+  %brmerge = icmp ne i8 %4, 0
   %not. = xor i1 %i.c, true
-  %.mux = select i1 %not., i1 true, i1 %i.d
+  %.mux = or i1 %not., %i.d
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 52
   %.val = load i32, ptr %i.e, align 4
   %.not.i = icmp eq i32 %.val, 2168

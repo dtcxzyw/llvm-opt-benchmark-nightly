@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.q = phi i1 [ false, %bb.b ], [ true, %bb.c ], [ false, %bb.a ]
   %i.r = tail call noundef zeroext i1 @_ZN5ImGui13ItemHoverableERK6ImRectj(ptr noundef nonnull align 4 dereferenceable(16) %0, i32 noundef %1)
   %i.s = getelementptr inbounds nuw i8, ptr %i.a, i64 8060
-  %i.t = load i8, ptr %i.s, align 4, !tbaa !156, !range !135
+  %i.t = load i8, ptr %i.s, align 4, !tbaa !156, !range !135, !noundef !136
   %i.u = trunc nuw i8 %i.t to i1                  ; 2 uses
   br i1 %i.r, label %bb.d, label %.thread._crit_edge
 
@@ -608,14 +608,13 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   br i1 %or.cond161.not, label %.thread200, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
-  %.pre191 = load i8, ptr %i.a, align 1, !tbaa !164, !range !135
-  %.pre191.fr = freeze i8 %.pre191                ; 2 uses
-  %i.dy = trunc i8 %.pre191.fr to i1              ; 2 uses
+  %.pre191 = load i8, ptr %i.a, align 1, !tbaa !164, !range !135, !noundef !136 ; 2 uses
+  %i.dy = trunc nuw i8 %.pre191 to i1             ; 2 uses
   %or.cond3 = or i1 %.0128.shrunk180185, %i.dy
   br i1 %or.cond3, label %bb.ai, label %bb.aj
 
 bb.ai:                                            ; preds = %bb.ah
-  %i.dz = and i8 %.pre191.fr, %i.dv
+  %i.dz = and i8 %.pre191, %i.dv
   %or.cond5.not = icmp eq i8 %i.dz, 0
   %spec.select205 = select i1 %i.dy, i32 25, i32 24
   %i.ea = select i1 %or.cond5.not, i32 %spec.select205, i32 26
@@ -1018,7 +1017,7 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ac
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 12353
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135, !noundef !136
   %i.cx = trunc nuw i8 %.pre to i1
   br i1 %i.cx, label %bb.ae, label %bb.bf
 
@@ -1421,7 +1420,7 @@ bb.z:                                             ; preds = %bb.y
 
 bb.aa:                                            ; preds = %bb.z
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 12353
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135, !noundef !136
   %i.cw = trunc nuw i8 %.pre to i1
   br i1 %i.cw, label %bb.ab, label %bb.bl
 
@@ -1824,7 +1823,7 @@ bb.ac:                                            ; preds = %bb.ab
 
 bb.ad:                                            ; preds = %bb.ac
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 12353
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135, !noundef !136
   %i.cx = trunc nuw i8 %.pre to i1
   br i1 %i.cx, label %bb.ae, label %bb.bf
 
@@ -2227,7 +2226,7 @@ bb.z:                                             ; preds = %bb.y
 
 bb.aa:                                            ; preds = %bb.z
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 12353
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135, !noundef !136
   %i.cw = trunc nuw i8 %.pre to i1
   br i1 %i.cw, label %bb.ab, label %bb.bm
 
@@ -2630,7 +2629,7 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %bb.ad
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 12353
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135, !noundef !136
   %i.cx = trunc nuw i8 %.pre to i1
   br i1 %i.cx, label %bb.af, label %bb.bg
 
@@ -3033,7 +3032,7 @@ bb.ad:                                            ; preds = %bb.ac
 
 bb.ae:                                            ; preds = %bb.ad
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 12353
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !228, !range !135, !noundef !136
   %i.da = trunc nuw i8 %.pre to i1
   br i1 %i.da, label %bb.af, label %bb.bg
 

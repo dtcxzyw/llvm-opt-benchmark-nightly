@@ -205,7 +205,7 @@ bb.ao:                                            ; preds = %.lr.ph.i.i
 
 bb.ap:                                            ; preds = %bb.ao
   tail call void @_ZN5ImGui16SetTabItemClosedEPKc(ptr noundef nonnull %.013.i.i) #26
-  %.pre.i99.i = load i8, ptr %i.df, align 4, !tbaa !31, !range !22
+  %.pre.i99.i = load i8, ptr %i.df, align 4, !tbaa !31, !range !22, !noundef !23
   br label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap, %bb.ao, %.lr.ph.i.i
@@ -608,7 +608,7 @@ bb.dk:                                            ; preds = %bb.dj
   %i.nc = uitofp nneg i32 %i.nb to float
   %i.nd = fmul nnan float %i.nc, 2.500000e-01     ; 2 uses
   %.pre340 = load i32, ptr @_ZZL16DemoWindowLayoutvE10track_item, align 4
-  %.pre = load i8, ptr @_ZZL16DemoWindowLayoutvE12enable_track, align 1, !tbaa !38, !range !22
+  %.pre = load i8, ptr @_ZZL16DemoWindowLayoutvE12enable_track, align 1, !tbaa !38, !range !22, !noundef !23
   %i.ne = trunc nuw i8 %.pre to i1
   %i.nf = icmp eq i32 %.pre340, 0
   %or.cond227.peel = select i1 %i.ne, i1 %i.nf, i1 false
@@ -1011,7 +1011,7 @@ bb.sa:                                            ; preds = %.thread
 
 bb.sb:                                            ; preds = %bb.sa
   call void @_ZN5ImGui21TableAngledHeadersRowEv() #26
-  %.pre909 = load i8, ptr @_ZZL16DemoWindowTablesvE12show_headers_0, align 1, !tbaa !38, !range !22
+  %.pre909 = load i8, ptr @_ZZL16DemoWindowTablesvE12show_headers_0, align 1, !tbaa !38, !range !22, !noundef !23
   %i.bsn = trunc nuw i8 %.pre909 to i1
   br i1 %i.bsn, label %.thread982, label %.thread983
 
@@ -1414,7 +1414,7 @@ bb.w:                                             ; preds = %_ZL10HelpMarkerPKc.
   br i1 %i.bb, label %._crit_edge130, label %bb.x
 
 ._crit_edge130:                                   ; preds = %bb.w
-  %.pre = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, align 4, !tbaa !38, !range !22
+  %.pre = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, align 4, !tbaa !38, !range !22, !noundef !23
   %i.bc = xor i8 %.pre, 1
   br label %bb.y
 
@@ -1447,7 +1447,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %i.bl, label %._crit_edge131, label %bb.ab
 
 ._crit_edge131:                                   ; preds = %bb.aa
-  %.pre132 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 1), align 1, !tbaa !38, !range !22
+  %.pre132 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 1), align 1, !tbaa !38, !range !22, !noundef !23
   %i.bm = xor i8 %.pre132, 1
   br label %bb.ac
 
@@ -1480,7 +1480,7 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.bv, label %._crit_edge133, label %bb.af
 
 ._crit_edge133:                                   ; preds = %bb.ae
-  %.pre134 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 2), align 2, !tbaa !38, !range !22
+  %.pre134 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 2), align 2, !tbaa !38, !range !22, !noundef !23
   %i.bw = xor i8 %.pre134, 1
   br label %bb.ag
 
@@ -1513,7 +1513,7 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %i.cf, label %._crit_edge135, label %bb.aj
 
 ._crit_edge135:                                   ; preds = %bb.ai
-  %.pre136 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 3), align 1, !tbaa !38, !range !22
+  %.pre136 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 3), align 1, !tbaa !38, !range !22, !noundef !23
   %i.cg = xor i8 %.pre136, 1
   br label %bb.ak
 
@@ -1546,7 +1546,7 @@ bb.am:                                            ; preds = %bb.al
   br i1 %i.cp, label %._crit_edge137, label %bb.an
 
 ._crit_edge137:                                   ; preds = %bb.am
-  %.pre138 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 4), align 4, !tbaa !38, !range !22
+  %.pre138 = load i8, ptr getelementptr inbounds nuw (i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE9selection, i64 4), align 4, !tbaa !38, !range !22, !noundef !23
   %i.cq = xor i8 %.pre138, 1
   br label %bb.ao
 
@@ -1949,7 +1949,7 @@ bb.gu:                                            ; preds = %bb.gs, %bb.gt, %bb.
   %i.xg = getelementptr inbounds nuw i8, ptr %22, i64 8
   %i.xh = getelementptr inbounds nuw i8, ptr %22, i64 12
   %i.xi = getelementptr inbounds nuw i8, ptr %23, i64 8
-  %.pre142 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !38, !range !22
+  %.pre142 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !38, !range !22, !noundef !23
   %i.xj = trunc nuw i8 %.pre142 to i1
   %sext = sext i32 %i.wu to i64
   br i1 %i.xj, label %.backedge, label %.thread
@@ -1963,9 +1963,8 @@ bb.gu:                                            ; preds = %bb.gs, %bb.gt, %bb.
   br i1 %i.xl, label %.critedge, label %bb.hv
 
 .critedge:                                        ; preds = %.backedge
-  %.pre143 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !38, !range !22
-  %.pre143.fr = freeze i8 %.pre143
-  %i.xm = trunc i8 %.pre143.fr to i1
+  %.pre143 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !38, !range !22, !noundef !23
+  %i.xm = trunc nuw i8 %.pre143 to i1
   %i.xn = load i32, ptr %i.xg, align 8
   %i.xo = load i32, ptr %i.xh, align 4
   br i1 %i.xm, label %.split, label %bb.gv
@@ -1986,7 +1985,7 @@ bb.gv:                                            ; preds = %.critedge
   br label %.lr.ph86
 
 ._crit_edge87.loopexit:                           ; preds = %bb.hu
-  %.pre144 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !38, !range !22
+  %.pre144 = load i8, ptr @_ZZL40DemoWindowWidgetsSelectionAndMultiSelectP19ImGuiDemoWindowDataE11use_clipper, align 1, !tbaa !38, !range !22, !noundef !23
   %.pre145 = trunc nuw i8 %.pre144 to i1
   br i1 %.pre145, label %.backedge, label %bb.hv
 

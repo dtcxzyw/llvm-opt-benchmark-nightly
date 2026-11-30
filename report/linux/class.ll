@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %.phi.trans.insert.i = getelementptr i8, ptr %1, i64 1296
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !13
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !13, !noundef !14
   %i.x = trunc nuw i8 %.pre.i to i1
   br i1 %i.x, label %._crit_edge, label %rtc_device_get_offset.exit
 
@@ -433,7 +433,7 @@ bb.a:
   %i.d = tail call zeroext i1 @timerqueue_del(ptr noundef %i.a, ptr noundef nonnull %.val15) #7 ; 0 uses
   %.val = load ptr, ptr %i.c, align 8             ; 2 uses
   %.not = icmp eq ptr %.val, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !14
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   tail call void @mutex_unlock(ptr noundef %i.b) #7
@@ -542,6 +542,7 @@ attributes #11 = { noredzone "no-builtin-wcslen" }
 !11 = !{!"auto-init"}
 !12 = !{i64 2148545685, i64 2148545724, i64 2148545745, i64 2148545782, i64 2148545805, i64 2148545676}
 !13 = !{i8 0, i8 2}
-!14 = distinct !{!14, !15}
-!15 = !{!"llvm.loop.mustprogress"}
+!14 = !{}
+!15 = distinct !{!15, !16}
+!16 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

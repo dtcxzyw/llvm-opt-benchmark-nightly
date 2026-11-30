@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.u = getelementptr inbounds nuw i8, ptr %i.i, i64 40
   %i.v = load i64, ptr %i.u, align 8, !alias.scope !917, !noundef !4
   tail call void @_RINvXs1h_NtCs2AWtUsOyxgP_3std4pathNtB7_4PathNtNtCs4NRVxsYgnAr_4core4hash4Hash4hashNtCsjp5HOZs6k8V_10rustc_hash8FxHasherECs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.t, i64 noundef %i.v, ptr noalias noundef nonnull align 8 dereferenceable(8) %1), !noalias !917
-  %.pre = load i64, ptr %1, align 8, !alias.scope !921
+  %.pre = load i64, ptr %1, align 8, !alias.scope !921, !noundef !4
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -231,7 +231,7 @@ bb.d:                                             ; preds = %bb.c
   %i.aj = getelementptr inbounds nuw i8, ptr %i.y, i64 40
   %i.ak = load i64, ptr %i.aj, align 8, !alias.scope !922, !noundef !4
   tail call void @_RINvXs1h_NtCs2AWtUsOyxgP_3std4pathNtB7_4PathNtNtCs4NRVxsYgnAr_4core4hash4Hash4hashNtCsjp5HOZs6k8V_10rustc_hash8FxHasherECs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ai, i64 noundef %i.ak, ptr noalias noundef nonnull align 8 dereferenceable(8) %1), !noalias !922
-  %.pre1 = load i64, ptr %1, align 8, !alias.scope !925
+  %.pre1 = load i64, ptr %1, align 8, !alias.scope !925, !noundef !4
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -634,12 +634,16 @@ bb.o:                                             ; preds = %bb.n
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.p
-  %.sroa.024.054 = phi ptr [ %.sroa.024.1, %bb.p ], [ %.sroa.024.0.copyload, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.024.054 = phi ptr [ %.sroa.024.1, %bb.p ], [ %.sroa.024.0.copyload, %.lr.ph.preheader ] ; 3 uses
   %.sroa.625.053 = phi ptr [ %.sroa.625.1, %bb.p ], [ %.sroa.625.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.827.052 = phi i16 [ %i.ah, %bb.p ], [ %.sroa.827.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.1029.051 = phi i64 [ %i.ak, %bb.p ], [ %.sroa.1029.0.copyload, %.lr.ph.preheader ]
   %.not11.i = icmp eq i16 %.sroa.827.052, 0
-  br i1 %.not11.i, label %.lr.ph.i, label %.loopexit
+  br i1 %.not11.i, label %.lr.ph.i, label %._crit_edge18.i
+
+._crit_edge18.i:                                  ; preds = %.lr.ph
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.024.054) ]
+  br label %.loopexit
 
 .lr.ph.i:                                         ; preds = %.lr.ph, %.lr.ph.i
   %i.z = phi ptr [ %i.ad, %.lr.ph.i ], [ %.sroa.625.053, %.lr.ph ] ; 2 uses
@@ -656,10 +660,10 @@ bb.o:                                             ; preds = %bb.n
   invoke void @_RINvMsa_NtCs8bMtf1JxJvX_9hashbrown3rawNtB6_13RawTableInner16drop_inner_tableTNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic13SecondaryCodeNtNtCsEhZmuQNqkz_11ruff_linter6linter8FixCountENtNtNtNtCs11tUcYE6FqM_14allocator_api26stable5alloc6global6GlobalECs8EvorvD8vmS_4ruff(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.g, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.n, i64 noundef 48, i64 noundef 16)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsEhZmuQNqkz_11ruff_linter6linter8FixTableECs8EvorvD8vmS_4ruff.exit18 unwind label %bb.h
 
-.loopexit:                                        ; preds = %.lr.ph.i, %.lr.ph
-  %.sroa.625.1 = phi ptr [ %.sroa.625.053, %.lr.ph ], [ %i.ad, %.lr.ph.i ]
-  %.sroa.024.1 = phi ptr [ %.sroa.024.054, %.lr.ph ], [ %i.ac, %.lr.ph.i ] ; 2 uses
-  %.lcssa.i = phi i16 [ %.sroa.827.052, %.lr.ph ], [ %.cast.i, %.lr.ph.i ] ; 3 uses
+.loopexit:                                        ; preds = %.lr.ph.i, %._crit_edge18.i
+  %.sroa.625.1 = phi ptr [ %.sroa.625.053, %._crit_edge18.i ], [ %i.ad, %.lr.ph.i ]
+  %.sroa.024.1 = phi ptr [ %.sroa.024.054, %._crit_edge18.i ], [ %i.ac, %.lr.ph.i ] ; 2 uses
+  %.lcssa.i = phi i16 [ %.sroa.827.052, %._crit_edge18.i ], [ %.cast.i, %.lr.ph.i ] ; 3 uses
   %i.ae = add i16 %.lcssa.i, -1
   %i.af = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.lcssa.i, i1 true)
   %i.ag = zext nneg i16 %i.af to i64
@@ -1062,7 +1066,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.d, align 8, !alias.scope !3046, !nonnull !4, !noundef !4
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.b
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.f, ptr nonnull readonly align 1 %1, i64 %2, i1 false)
-  %.pre.i.i = load i64, ptr %i.a, align 8, !alias.scope !3046
+  %.pre.i.i = load i64, ptr %i.a, align 8, !alias.scope !3046, !noundef !4
   br label %_RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String8push_str.exit
 
 _RNvMNtCscdodAO9FK5_5alloc6stringNtB2_6String8push_str.exit: ; preds = %bb.a, %bb.b

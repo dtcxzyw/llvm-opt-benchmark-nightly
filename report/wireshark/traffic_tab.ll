@@ -204,7 +204,7 @@ _ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit:
   br i1 %.not54, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
-  %.pre64 = load ptr, ptr %1, align 8
+  %.pre64 = load ptr, ptr %1, align 8, !align !151
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.n
@@ -219,7 +219,7 @@ _ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit:
 bb.m:                                             ; preds = %.lr.ph
   store i32 %i.bi, ptr %.sroa.033.055, align 4
   %i.bl = getelementptr i8, ptr %.sroa.033.055, i64 4
-  %.pre63 = load ptr, ptr %1, align 8
+  %.pre63 = load ptr, ptr %1, align 8, !align !151
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %.lr.ph
@@ -336,7 +336,7 @@ _ZZN9QtPrivate16QMetaTypeForTypeI7TabDataE7getDtorEvENKUlPKNS_18QMetaTypeInterfa
 ; Function Attrs: inlinehint mustprogress null_pointer_is_valid sspstrong uwtable
 define linkonce_odr hidden void @_ZZN9QtPrivate16QMetaTypeForTypeI7TabDataE17getLegacyRegisterEvENUlvE_8__invokeEv() #12 comdat align 2 {
 bb.a:
-  %i.a = tail call noundef i32 @_ZN11QMetaTypeIdI7TabDataE14qt_metatype_idEv(), !inline_history !151 ; 0 uses
+  %i.a = tail call noundef i32 @_ZN11QMetaTypeIdI7TabDataE14qt_metatype_idEv(), !inline_history !152 ; 0 uses
   ret void
 }
 
@@ -376,7 +376,7 @@ bb.d:                                             ; preds = %_Zeq14QByteArrayVie
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #24
   call void @_ZN10QByteArrayC1EPKcx(ptr noundef nonnull align 8 dereferenceable_or_null(24) %2, ptr noundef nonnull %1, i64 noundef -1)
   %i.h = invoke noundef i32 @_Z41qRegisterNormalizedMetaTypeImplementationI7TabDataEiRK10QByteArray(ptr noundef nonnull align 8 dereferenceable(24) %2)
-          to label %_Z27qRegisterNormalizedMetaTypeI7TabDataEiRK10QByteArray.exit unwind label %bb.f, !inline_history !152
+          to label %_Z27qRegisterNormalizedMetaTypeI7TabDataEiRK10QByteArray.exit unwind label %bb.f, !inline_history !153
 
 _Z27qRegisterNormalizedMetaTypeI7TabDataEiRK10QByteArray.exit: ; preds = %bb.d
   %i.i = load ptr, ptr %2, align 8                ; 2 uses
@@ -425,9 +425,9 @@ _ZN10QByteArrayD2Ev.exit14:                       ; preds = %bb.f, %_ZN17QArrayD
 
 _Zeq14QByteArrayViewS_.exit.thread:               ; preds = %_ZN14QByteArrayViewC2IPKcTnNSt9enable_ifIXsr9QtPrivate28IsCompatibleByteArrayPointerIT_EE5valueEbE4typeELb1EEERKS4_.exit, %_Zeq14QByteArrayViewS_.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #24
-  call void @_ZN11QMetaObject14normalizedTypeEPKc(ptr dead_on_unwind nonnull writable sret(%class.QByteArray) align 8 %0, ptr noundef @.str.51), !inline_history !153
+  call void @_ZN11QMetaObject14normalizedTypeEPKc(ptr dead_on_unwind nonnull writable sret(%class.QByteArray) align 8 %0, ptr noundef @.str.51), !inline_history !154
   %i.p = invoke noundef i32 @_Z41qRegisterNormalizedMetaTypeImplementationI7TabDataEiRK10QByteArray(ptr noundef nonnull align 8 dereferenceable(24) %0)
-          to label %_Z27qRegisterNormalizedMetaTypeI7TabDataEiRK10QByteArray.exit.i unwind label %bb.i, !inline_history !154
+          to label %_Z27qRegisterNormalizedMetaTypeI7TabDataEiRK10QByteArray.exit.i unwind label %bb.i, !inline_history !155
 
 _Z27qRegisterNormalizedMetaTypeI7TabDataEiRK10QByteArray.exit.i: ; preds = %_Zeq14QByteArrayViewS_.exit.thread
   %i.q = load ptr, ptr %0, align 8                ; 2 uses
@@ -441,7 +441,7 @@ _ZN17QArrayDataPointerIcE5derefEv.exit.i.i.i:     ; preds = %_Z27qRegisterNormal
 
 bb.h:                                             ; preds = %_ZN17QArrayDataPointerIcE5derefEv.exit.i.i.i
   %i.s = load ptr, ptr %0, align 8
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.s, i64 noundef 1, i64 noundef 8) #24, !inline_history !153
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.s, i64 noundef 1, i64 noundef 8) #24, !inline_history !154
   br label %_Z17qRegisterMetaTypeI7TabDataEiPKc.exit
 
 bb.i:                                             ; preds = %_Zeq14QByteArrayViewS_.exit.thread
@@ -458,7 +458,7 @@ _ZN17QArrayDataPointerIcE5derefEv.exit.i.i3.i:    ; preds = %bb.i
 
 bb.j:                                             ; preds = %_ZN17QArrayDataPointerIcE5derefEv.exit.i.i3.i
   %i.w = load ptr, ptr %0, align 8
-  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.w, i64 noundef 1, i64 noundef 8) #24, !inline_history !153
+  call void @_ZN10QArrayData10deallocateEPS_xx(ptr noundef %i.w, i64 noundef 1, i64 noundef 8) #24, !inline_history !154
   br label %_ZN10QByteArrayD2Ev.exit5.i
 
 _ZN10QByteArrayD2Ev.exit5.i:                      ; preds = %bb.j, %_ZN17QArrayDataPointerIcE5derefEv.exit.i.i3.i, %bb.i
@@ -678,7 +678,7 @@ bb.e:                                             ; preds = %bb.d
   %i.u = getelementptr i8, ptr %.0.i.i.i.i.i.i.i, i64 16
   %i.v = load ptr, ptr %i.u, align 8              ; 2 uses
   %.not.i.i.i.i.i.i.i = icmp eq ptr %i.v, null
-  br i1 %.not.i.i.i.i.i.i.i, label %_ZNSt8_Rb_treeIiSt4pairIKiiESt10_Select1stIS2_ESt4lessIiESaIS2_EE10_S_minimumEPSt18_Rb_tree_node_base.exit.i.i.i.i.i, label %.noexc.i.i.i, !llvm.loop !155
+  br i1 %.not.i.i.i.i.i.i.i, label %_ZNSt8_Rb_treeIiSt4pairIKiiESt10_Select1stIS2_ESt4lessIiESaIS2_EE10_S_minimumEPSt18_Rb_tree_node_base.exit.i.i.i.i.i, label %.noexc.i.i.i, !llvm.loop !156
 
 _ZNSt8_Rb_treeIiSt4pairIKiiESt10_Select1stIS2_ESt4lessIiESaIS2_EE10_S_minimumEPSt18_Rb_tree_node_base.exit.i.i.i.i.i: ; preds = %.noexc.i.i.i
   store ptr %.0.i.i.i.i.i.i.i, ptr %i.n, align 8
@@ -689,7 +689,7 @@ bb.f:                                             ; preds = %bb.f, %_ZNSt8_Rb_tr
   %i.w = getelementptr i8, ptr %.0.i.i7.i.i.i.i.i, i64 24
   %i.x = load ptr, ptr %i.w, align 8              ; 2 uses
   %.not.i.i8.i.i.i.i.i = icmp eq ptr %i.x, null
-  br i1 %.not.i.i8.i.i.i.i.i, label %bb.g, label %bb.f, !llvm.loop !156
+  br i1 %.not.i.i8.i.i.i.i.i, label %bb.g, label %bb.f, !llvm.loop !157
 
 bb.g:                                             ; preds = %bb.f
   store ptr %.0.i.i7.i.i.i.i.i, ptr %i.o, align 8
@@ -830,7 +830,7 @@ bb.i:                                             ; preds = %bb.g, %bb.e
   %.030.in = getelementptr i8, ptr %.03038, i64 16
   %.030 = load ptr, ptr %.030.in, align 8         ; 2 uses
   %.not32 = icmp eq ptr %.030, null
-  br i1 %.not32, label %._crit_edge, label %.lr.ph, !llvm.loop !157
+  br i1 %.not32, label %._crit_edge, label %.lr.ph, !llvm.loop !158
 
 bb.j:                                             ; preds = %bb.h, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %i.y = landingpad { ptr, i32 }
@@ -1233,7 +1233,7 @@ bb.h:                                             ; preds = %.noexc, %.lr.ph.i
   %i.ao = add i64 %i.an, 1                        ; 2 uses
   store i64 %i.ao, ptr %i.aj, align 16
   %i.ap = icmp ult ptr %i.am, %i.ag
-  br i1 %i.ap, label %bb.h, label %_ZN9QtPrivate16QGenericArrayOpsI8QVariantE10copyAppendEPKS1_S4_.exit, !llvm.loop !158
+  br i1 %i.ap, label %bb.h, label %_ZN9QtPrivate16QGenericArrayOpsI8QVariantE10copyAppendEPKS1_S4_.exit, !llvm.loop !159
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.h, %bb.d
   %lpad.loopexit.split-lp61 = landingpad { ptr, i32 }
@@ -1300,7 +1300,7 @@ bb.i:                                             ; preds = %_ZNK17QArrayDataPoi
   %i.bl = add i64 %i.bk, 1                        ; 2 uses
   store i64 %i.bl, ptr %i.av, align 16
   %i.bm = icmp ult ptr %i.bj, %i.as
-  br i1 %i.bm, label %.lr.ph.i34.new, label %_ZN9QtPrivate16QGenericArrayOpsI8QVariantE10copyAppendEPKS1_S4_.exit, !llvm.loop !159
+  br i1 %i.bm, label %.lr.ph.i34.new, label %_ZN9QtPrivate16QGenericArrayOpsI8QVariantE10copyAppendEPKS1_S4_.exit, !llvm.loop !160
 
 _ZN9QtPrivate16QGenericArrayOpsI8QVariantE10copyAppendEPKS1_S4_.exit: ; preds = %.prol.loopexit, %.lr.ph.i34.new, %.noexc, %bb.i, %_ZNK17QArrayDataPointerI8QVariantE11needsDetachEv.exit33.thread, %bb.f
   %i.bn = load ptr, ptr %0, align 8               ; 3 uses
@@ -1703,7 +1703,7 @@ _ZN5QListI8QVariantEC2ERKS1_.exit.i:              ; preds = %bb.j, %bb.i
   %i.aw = add i64 %i.av, 1                        ; 2 uses
   store i64 %i.aw, ptr %i.aj, align 16
   %i.ax = icmp ult ptr %i.au, %i.ag
-  br i1 %i.ax, label %bb.i, label %_ZN9QtPrivate16QGenericArrayOpsI5QListI8QVariantEE10copyAppendEPKS3_S6_.exit, !llvm.loop !160
+  br i1 %i.ax, label %bb.i, label %_ZN9QtPrivate16QGenericArrayOpsI5QListI8QVariantEE10copyAppendEPKS3_S6_.exit, !llvm.loop !161
 
 bb.k:                                             ; preds = %_ZNK17QArrayDataPointerI5QListI8QVariantEE11needsDetachEv.exit30
   %i.ay = getelementptr i8, ptr %0, i64 8
@@ -1740,7 +1740,7 @@ bb.l:                                             ; preds = %bb.l, %.lr.ph.i31
   %i.bp = add i64 %i.bo, 1                        ; 2 uses
   store i64 %i.bp, ptr %i.bd, align 16
   %i.bq = icmp ult ptr %i.bn, %i.ba
-  br i1 %i.bq, label %bb.l, label %_ZN9QtPrivate16QGenericArrayOpsI5QListI8QVariantEE10copyAppendEPKS3_S6_.exit, !llvm.loop !161
+  br i1 %i.bq, label %bb.l, label %_ZN9QtPrivate16QGenericArrayOpsI5QListI8QVariantEE10copyAppendEPKS3_S6_.exit, !llvm.loop !162
 
 _ZN9QtPrivate16QGenericArrayOpsI5QListI8QVariantEE10copyAppendEPKS3_S6_.exit: ; preds = %bb.l, %_ZN5QListI8QVariantEC2ERKS1_.exit.i, %bb.k, %_ZNK17QArrayDataPointerI5QListI8QVariantEE11needsDetachEv.exit30.thread, %bb.g
   %i.br = load ptr, ptr %0, align 8               ; 3 uses
@@ -2009,7 +2009,7 @@ bb.f:                                             ; preds = %bb.d
 
 _ZN9QtPrivate15FunctionPointerIM11TrafficTreeFvvEE4callINS_4ListIJEEEvEEvS3_PS1_PPv.exit: ; preds = %bb.e, %bb.f
   %i.j = phi ptr [ %i.h, %bb.e ], [ %i.i, %bb.f ]
-  tail call void %i.j(ptr noundef align 8 dereferenceable_or_null(88) %i.c), !inline_history !162
+  tail call void %i.j(ptr noundef align 8 dereferenceable_or_null(88) %i.c), !inline_history !163
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.a
@@ -2235,16 +2235,17 @@ attributes #31 = { noreturn }
 !148 = distinct !{!148, !11}
 !149 = distinct !{!149, !11}
 !150 = distinct !{!150, !11}
-!151 = distinct !{null, null}
-!152 = distinct !{null}
+!151 = !{i64 4}
+!152 = distinct !{null, null}
 !153 = distinct !{null}
-!154 = distinct !{null, null}
-!155 = distinct !{!155, !11}
+!154 = distinct !{null}
+!155 = distinct !{null, null}
 !156 = distinct !{!156, !11}
 !157 = distinct !{!157, !11}
 !158 = distinct !{!158, !11}
 !159 = distinct !{!159, !11}
 !160 = distinct !{!160, !11}
 !161 = distinct !{!161, !11}
-!162 = distinct !{null, null}
+!162 = distinct !{!162, !11}
+!163 = distinct !{null, null}
 end_hunk_2

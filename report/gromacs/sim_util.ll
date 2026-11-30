@@ -205,7 +205,7 @@ bb.is:                                            ; preds = %bb.ir
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(56) %.sroa.gep1123, ptr noundef nonnull align 16 dereferenceable(56) %i.bch, i64 56, i1 false)
   %i.bci = getelementptr inbounds nuw i8, ptr %54, i64 120
   store i8 1, ptr %i.bci, align 8, !tbaa !479
-  %.pre = load i8, ptr %i.bbj, align 1, !tbaa !475, !range !141
+  %.pre = load i8, ptr %i.bbj, align 1, !tbaa !475, !range !141, !noundef !142
   br label %bb.iu
 
 bb.it:                                            ; preds = %bb.ir, %_Z15wallcycle_startP13gmx_wallcycle16WallCycleCounter.exit897
@@ -608,7 +608,7 @@ bb.nt:                                            ; preds = %.thread.i939
   br i1 %not..i.i, label %bb.nu, label %.thread47.i
 
 .thread47.i:                                      ; preds = %bb.nt
-  %.pre.i = load i8, ptr %i.cdc, align 1, !tbaa !381, !range !141
+  %.pre.i = load i8, ptr %i.cdc, align 1, !tbaa !381, !range !141, !noundef !142
   %i.cmw = trunc nuw i8 %.pre.i to i1
   br i1 %i.cmw, label %bb.nu, label %_ZNSt6vectorIdSaIdEED2Ev.exit92.i
 
@@ -1011,7 +1011,7 @@ bb.qn:                                            ; preds = %bb.qm, %bb.ql, %bb.
 
 bb.qo:                                            ; preds = %bb.qn
   call void @_ZN3gmx22StatePropagatorDataGpu46setFReadyOnDeviceEventExpectedConsumptionCountENS_12AtomLocalityEi(ptr noundef nonnull align 8 dereferenceable(8) %i.n, i32 noundef 0, i32 noundef %i.dcv)
-  %.pre1310 = load i8, ptr %i.amg, align 1, !tbaa !312, !range !141
+  %.pre1310 = load i8, ptr %i.amg, align 1, !tbaa !312, !range !141, !noundef !142
   br label %bb.qp
 
 bb.qp:                                            ; preds = %bb.qo, %bb.qn
@@ -1093,7 +1093,7 @@ bb.ra:                                            ; preds = %bb.qz
 bb.rb:                                            ; preds = %bb.qz, %bb.ra
   %i.ddx = load ptr, ptr %i.bie, align 8, !tbaa !308
   call void @_Z9dd_move_fP12gmx_domdec_tPN3gmx20ForceWithShiftForcesEP13gmx_wallcycle(ptr noundef %i.ddx, ptr noundef nonnull %52, ptr noundef %10)
-  %.pre1311 = load i8, ptr %i.bbj, align 1, !tbaa !475, !range !141
+  %.pre1311 = load i8, ptr %i.bbj, align 1, !tbaa !475, !range !141, !noundef !142
   %i.ddy = trunc nuw i8 %.pre1311 to i1
   br i1 %i.ddy, label %.thread1434, label %bb.rd
 
@@ -1496,11 +1496,10 @@ _ZL37gmx_omp_nthreads_get_simple_rvec_task17ModuleMultiThreadi.exit.thread.i25: 
 
 _ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit29: ; preds = %.lr.ph.preheader.i27, %_ZL37gmx_omp_nthreads_get_simple_rvec_task17ModuleMultiThreadi.exit.thread.i25, %bb.d, %bb.c, %_ZN3gmx20ForceWithShiftForcesC2ERKNS_19ArrayRefWithPaddingINS_11BasicVectorIfEEEEbRKNS_8ArrayRefIS3_EE.exit
   %i.av = load i8, ptr %i.p, align 1, !tbaa !265, !range !141, !noundef !142
-  %7 = trunc nuw i8 %i.av to i1
-  %.pre.pre = load i8, ptr %i.a, align 1, !tbaa !145, !range !141 ; 2 uses
-  %8 = trunc nuw i8 %.pre.pre to i1
-  %or.cond = select i1 %7, i1 %8, i1 false
-  br i1 %or.cond, label %bb.g, label %.thread
+  %.pre.pre = load i8, ptr %i.a, align 1, !tbaa !145, !range !141, !noundef !142 ; 2 uses
+  %7 = and i8 %i.av, %.pre.pre
+  %or.cond.not = icmp eq i8 %7, 0
+  br i1 %or.cond.not, label %.thread, label %bb.g
 
 .thread:                                          ; preds = %_ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit29
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.8)
@@ -1513,7 +1512,6 @@ bb.g:                                             ; preds = %_ZN3gmxL10clearRVec
   br i1 %i.ax, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %.thread
-  %9 = phi i8 [ 1, %bb.g ], [ %.pre.pre, %.thread ]
   %i.ay = load ptr, ptr %2, align 8, !tbaa !18
   %i.az = load ptr, ptr %i.m, align 8, !tbaa !20
   %.sroa.8.3..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.8, i64 3
@@ -1567,7 +1565,7 @@ _ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit39: ; preds = %_ZL
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.h, %_ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit39
-  %i.bq = phi i8 [ 1, %_ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit39 ], [ %9, %bb.h ]
+  %i.bq = phi i8 [ 1, %_ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit39 ], [ %.pre.pre, %bb.h ]
   %.sroa.0.019 = phi ptr [ %i.bb, %_ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit39 ], [ %i.ay, %bb.h ]
   %.sroa.5.017 = phi ptr [ %i.bh, %_ZN3gmxL10clearRVecsENS_8ArrayRefINS_11BasicVectorIfEEEEb.exit39 ], [ %i.az, %bb.h ]
   %i.br = load i8, ptr %1, align 8, !tbaa !565, !range !141, !noundef !142

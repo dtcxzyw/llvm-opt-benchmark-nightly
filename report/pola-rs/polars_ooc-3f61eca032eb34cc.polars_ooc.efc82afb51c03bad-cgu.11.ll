@@ -202,12 +202,16 @@ bb.a:
   br label %.lr.ph, !dbg !4467
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit
-  %.sroa.0.019 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.06.0.copyload, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.0.019 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.06.0.copyload, %.lr.ph.preheader ] ; 3 uses
   %.sroa.6.018 = phi ptr [ %.sroa.6.1, %.loopexit ], [ %.sroa.4.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.84.017 = phi i16 [ %i.k, %.loopexit ], [ %.sroa.67.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.105.016 = phi i64 [ %i.n, %.loopexit ], [ %.sroa.88.0.copyload, %.lr.ph.preheader ]
   %.not11.i.i.i = icmp eq i16 %.sroa.84.017, 0, !dbg !4468
-  br i1 %.not11.i.i.i, label %.lr.ph.i.i.i, label %.loopexit, !dbg !4467
+  br i1 %.not11.i.i.i, label %.lr.ph.i.i.i, label %._crit_edge18.i.i.i, !dbg !4467
+
+._crit_edge18.i.i.i:                              ; preds = %.lr.ph
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.019) ]
+  br label %.loopexit, !dbg !4467
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph, %.lr.ph.i.i.i
   %i.c = phi ptr [ %i.g, %.lr.ph.i.i.i ], [ %.sroa.6.018, %.lr.ph ], !dbg !4469 ; 2 uses
@@ -220,10 +224,10 @@ bb.a:
   %.not.i.i.i = icmp eq i16 %.cast.i.i.i, 0, !dbg !4468
   br i1 %.not.i.i.i, label %.lr.ph.i.i.i, label %.loopexit, !dbg !4467
 
-.loopexit:                                        ; preds = %.lr.ph.i.i.i, %.lr.ph
-  %.sroa.6.1 = phi ptr [ %.sroa.6.018, %.lr.ph ], [ %i.g, %.lr.ph.i.i.i ], !dbg !4475
-  %.sroa.0.1 = phi ptr [ %.sroa.0.019, %.lr.ph ], [ %i.f, %.lr.ph.i.i.i ], !dbg !4475 ; 2 uses
-  %.lcssa.i.i.i = phi i16 [ %.sroa.84.017, %.lr.ph ], [ %.cast.i.i.i, %.lr.ph.i.i.i ], !dbg !4474 ; 3 uses
+.loopexit:                                        ; preds = %.lr.ph.i.i.i, %._crit_edge18.i.i.i
+  %.sroa.6.1 = phi ptr [ %.sroa.6.018, %._crit_edge18.i.i.i ], [ %i.g, %.lr.ph.i.i.i ], !dbg !4475
+  %.sroa.0.1 = phi ptr [ %.sroa.0.019, %._crit_edge18.i.i.i ], [ %i.f, %.lr.ph.i.i.i ], !dbg !4475 ; 2 uses
+  %.lcssa.i.i.i = phi i16 [ %.sroa.84.017, %._crit_edge18.i.i.i ], [ %.cast.i.i.i, %.lr.ph.i.i.i ], !dbg !4474 ; 3 uses
   %i.h = add i16 %.lcssa.i.i.i, -1, !dbg !4476
   %i.i = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.lcssa.i.i.i, i1 true), !dbg !4477
   %i.j = zext nneg i16 %i.i to i64, !dbg !4478
@@ -626,7 +630,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ar = zext nneg i16 %i.aq to i64, !dbg !8391  ; 2 uses
   call void @llvm.assume(i1 %.not.i24.i.i), !dbg !8392
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.ar
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !dbg !8393, !noalias !8336
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !dbg !8393, !noalias !8336, !noundef !208
   br label %bb.l, !dbg !8394
 
 bb.j:                                             ; preds = %.lr.ph.i.i

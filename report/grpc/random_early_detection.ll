@@ -51,18 +51,18 @@ _ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.i.i.i: ; preds = %bb.
   br i1 %i.n, label %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit._crit_edge.i.i.i, label %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit._ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.thread_crit_edge.i.i.i
 
 _ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit._crit_edge.i.i.i: ; preds = %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.i.i.i
-  %.pre10.i.i.i = load i8, ptr %i.a, align 1, !tbaa !23, !range !24
+  %.pre10.i.i.i = load i8, ptr %i.a, align 1, !tbaa !23, !range !24, !noundef !25
   %i.o = trunc nuw i8 %.pre10.i.i.i to i1
   br label %_ZN4absl12lts_202505129BernoulliIRNS0_9BitGenRefEEEbOT_d.exit
 
 _ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit._ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.thread_crit_edge.i.i.i: ; preds = %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.i.i.i
-  %.pre.i.i.i = load double, ptr %3, align 8, !tbaa !25
+  %.pre.i.i.i = load double, ptr %3, align 8, !tbaa !26
   br label %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.thread.i.i.i
 
 _ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.thread.i.i.i: ; preds = %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit._ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.thread_crit_edge.i.i.i, %bb.c
   %i.p = phi double [ %.pre.i.i.i, %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit._ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.thread_crit_edge.i.i.i ], [ %i.j, %bb.c ]
   %i.q = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.r = load ptr, ptr %i.q, align 8, !tbaa !26
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !27
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.e, %_ZN4absl12lts_202505129BitGenRef10InvokeMockEPKvPvS4_.exit.thread.i.i.i
@@ -72,7 +72,7 @@ bb.d:                                             ; preds = %bb.e, %_ZN4absl12lt
   %i.u = call noundef i64 %i.r(i64 noundef %.pre), !inline_history !9
   %i.v = and i64 %i.u, 4294967295                 ; 2 uses
   %.not.i.i.i.i.i = icmp eq i64 %i.v, %i.t
-  br i1 %.not.i.i.i.i.i, label %bb.e, label %.thread.i.i.i.i.i, !prof !27
+  br i1 %.not.i.i.i.i.i, label %bb.e, label %.thread.i.i.i.i.i, !prof !28
 
 .thread.i.i.i.i.i:                                ; preds = %bb.d
   %i.w = icmp ult i64 %i.v, %i.t
@@ -130,7 +130,7 @@ attributes #3 = { nounwind }
 !7 = !{!6, !5, i64 0}
 !8 = distinct !{null, null, null, null}
 !9 = distinct !{null, null, null, null, null, null, null, null}
-!10 = distinct !{!10, !28}
+!10 = distinct !{!10, !29}
 !11 = !{!"long", !4, i64 0}
 !12 = !{!"_ZTSN9grpc_core20RandomEarlyDetectionE", !11, i64 0, !11, i64 8}
 !13 = !{!12, !11, i64 0}
@@ -145,8 +145,9 @@ attributes #3 = { nounwind }
 !22 = !{!"bool", !4, i64 0}
 !23 = !{!22, !22, i64 0}
 !24 = !{i8 0, i8 2}
-!25 = !{!15, !15, i64 0}
-!26 = !{!19, !18, i64 16}
-!27 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!28 = !{!"llvm.loop.mustprogress"}
+!25 = !{}
+!26 = !{!15, !15, i64 0}
+!27 = !{!19, !18, i64 16}
+!28 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!29 = !{!"llvm.loop.mustprogress"}
 end_hunk_0

@@ -205,17 +205,18 @@ bb.aa:                                            ; preds = %.thread151
   %i.du = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.dv = load ptr, ptr %i.du, align 8, !tbaa !40 ; 3 uses
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dv, i64 417
-  %i.dx = load i8, ptr %i.dw, align 1, !tbaa !660, !range !28, !noundef !29
-  %i.dy = trunc nuw i8 %i.dx to i1                ; 2 uses
+  %i.dx = load i8, ptr %i.dw, align 1, !tbaa !660, !range !28, !noundef !29 ; 2 uses
+  %i.dy = trunc nuw i8 %i.dx to i1
   %i.dz = getelementptr inbounds nuw i8, ptr %i.dv, i64 461
-  %i.ea = load i8, ptr %i.dz, align 1, !tbaa !194, !range !28
-  %i.eb = trunc nuw i8 %i.ea to i1                ; 2 uses
+  %i.ea = load i8, ptr %i.dz, align 1, !tbaa !194, !range !28, !noundef !29 ; 2 uses
+  %i.eb = trunc nuw i8 %i.ea to i1
   %.not209 = xor i1 %i.dy, true
-  %brmerge = select i1 %.not209, i1 true, i1 %i.eb
+  %brmerge = or i1 %.not209, %i.eb
   br i1 %brmerge, label %._crit_edge, label %bb.ab
 
 ._crit_edge:                                      ; preds = %bb.aa
-  %.mux = select i1 %i.dy, i1 true, i1 %i.eb
+  %13 = or i8 %i.dx, %i.ea
+  %.mux = icmp ne i8 %13, 0
   %i.ec = getelementptr inbounds nuw i8, ptr %i.dv, i64 410
   %i.ed = load i8, ptr %i.ec, align 2, !range !28
   %i.ee = trunc nuw i8 %i.ed to i1
@@ -618,7 +619,7 @@ bb.c:                                             ; preds = %bb.a, %bb.a, %bb.a,
 
 bb.d:                                             ; preds = %bb.c
   %.phi.trans.insert674 = getelementptr inbounds nuw i8, ptr %i.v, i64 371
-  %.pre675 = load i8, ptr %.phi.trans.insert674, align 1, !tbaa !352, !range !28
+  %.pre675 = load i8, ptr %.phi.trans.insert674, align 1, !tbaa !352, !range !28, !noundef !29
   %i.w = trunc nuw i8 %.pre675 to i1              ; 2 uses
   switch i32 %i.f, label %bb.g [
     i32 362, label %bb.e
@@ -1021,7 +1022,7 @@ bb.h:                                             ; preds = %bb.g
 ._crit_edge:                                      ; preds = %bb.h
   %.pre = load ptr, ptr %i.ac, align 8, !tbaa !40
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 395
-  %.pre68 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !165, !range !28
+  %.pre68 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !165, !range !28, !noundef !29
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.h
@@ -1424,7 +1425,7 @@ _ZN4llvm15InstructionCostpLERKS0_.exit217:        ; preds = %_ZN4llvm13isPowerOf
   %.ph = phi i32 [ %i.eg, %_ZN4llvm13isPowerOf2_32Ej.exit215 ], [ 0, %_ZN4llvm15InstructionCostpLERKS0_.exit217 ]
   %.pre = load ptr, ptr %i.dt, align 8, !tbaa !40
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 395
-  %.pre419 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !165, !range !28
+  %.pre419 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !165, !range !28, !noundef !29
   %i.en = icmp eq i32 %.ph, 64
   br label %.critedge15
 
@@ -1827,7 +1828,7 @@ _ZN4llvm23IntrinsicCostAttributesD2Ev.exit:       ; preds = %_ZN4llvm11SmallVect
   %.0.lcssa.ph = phi i32 [ %.0239, %_ZN4llvm13isPowerOf2_32Ej.exit ], [ 0, %_ZN4llvm23IntrinsicCostAttributesD2Ev.exit ]
   %.pre = load ptr, ptr %i.cc, align 8, !tbaa !40
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 394
-  %.pre246 = load i8, ptr %.phi.trans.insert, align 2, !tbaa !307, !range !28
+  %.pre246 = load i8, ptr %.phi.trans.insert, align 2, !tbaa !307, !range !28, !noundef !29
   br label %.critedge6
 
 .critedge6:                                       ; preds = %.critedge6.loopexit, %bb.t
@@ -2230,7 +2231,7 @@ bb.a:
   br i1 %.not24, label %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.critedge
-  %.pre28 = load i8, ptr %i.d, align 8, !tbaa !27, !range !28
+  %.pre28 = load i8, ptr %i.d, align 8, !tbaa !27, !range !28, !noundef !29
   %i.i = trunc nuw i8 %.pre28 to i1
   br i1 %i.i, label %_ZN4llvm19SmallPtrSetImplBaseD2Ev.exit, label %bb.b
 

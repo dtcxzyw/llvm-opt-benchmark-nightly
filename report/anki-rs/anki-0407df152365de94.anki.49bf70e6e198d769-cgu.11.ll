@@ -205,7 +205,7 @@ bb.y:                                             ; preds = %bb.x
 
 "_ZN4core3ptr40drop_in_place$LT$std..thread..Thread$GT$17h7c39776f29106232E.exit32.i": ; preds = %bb.y, %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
-  %.pre.i = load i64, ptr %i.i, align 8
+  %.pre.i = load i64, ptr %i.i, align 8, !noundef !11
   br label %"_ZN12sharded_slab3tid12Registration8register28_$u7b$$u7b$closure$u7d$$u7d$17h1c825346345b9912E.exit"
 
 bb.z:                                             ; preds = %bb.v
@@ -608,8 +608,8 @@ bb.m:                                             ; preds = %bb.l
           to label %.noexc._ZN5prost7message7Message6encode17h2f55c23e6846de72E.exit_crit_edge unwind label %bb.n, !noalias !1003
 
 .noexc._ZN5prost7message7Message6encode17h2f55c23e6846de72E.exit_crit_edge: ; preds = %.noexc
-  %.pre = load ptr, ptr %i.ba, align 8
-  %.pre157 = load i64, ptr %i.bb, align 8
+  %.pre = load ptr, ptr %i.ba, align 8, !nonnull !11, !noundef !11
+  %.pre157 = load i64, ptr %i.bb, align 8, !noundef !11
   br label %_ZN5prost7message7Message6encode17h2f55c23e6846de72E.exit
 
 bb.n:                                             ; preds = %"_ZN4core3ptr123drop_in_place$LT$zstd..stream..write..Encoder$LT$$RF$mut$u20$zip..write..zip_writer..ZipWriter$LT$std..fs..File$GT$$GT$$GT$17hdaa3cbec0546ea81E.exit.i.i", %bb.ag, %bb.x, %bb.w, %bb.u, %bb.t, %.noexc124, %.noexc123, %.thread.i118, %.noexc121, %.noexc120, %bb.r, %.noexc, %bb.m, %bb.az, %bb.ax, %bb.au, %_ZN4anki13import_export7package6colpkg6export16write_collection17hba6241b792515907E.exit.thread, %_ZN5prost7message7Message6encode17h2f55c23e6846de72E.exit
@@ -1012,7 +1012,7 @@ bb.bm:                                            ; preds = %"_ZN4core3ptr77drop
   br i1 %i.fe, label %bb.bo, label %.noexc228._crit_edge
 
 .noexc228._crit_edge:                             ; preds = %.noexc228
-  %.pre = load i8, ptr %i.dj, align 8, !range !48, !alias.scope !2473
+  %.pre = load i8, ptr %i.dj, align 8, !range !48, !alias.scope !2473, !noundef !11
   br label %bb.bn
 
 bb.bn:                                            ; preds = %.noexc228._crit_edge, %bb.bq, %bb.bp, %bb.bo
@@ -1031,7 +1031,7 @@ bb.bo:                                            ; preds = %.noexc228
   %i.fl = load i8, ptr %i.di, align 1, !range !23, !alias.scope !2474
   %i.fm = icmp eq i8 %i.fl, 2
   %or.cond7.i.i = select i1 %or.cond.i.i, i1 %i.fm, i1 false
-  %.pre293 = load i8, ptr %i.dj, align 8, !range !48, !alias.scope !2473 ; 4 uses
+  %.pre293 = load i8, ptr %i.dj, align 8, !range !48, !alias.scope !2473, !noundef !11 ; 4 uses
   br i1 %or.cond7.i.i, label %bb.bp, label %bb.bn
 
 bb.bp:                                            ; preds = %bb.bo
@@ -1434,13 +1434,12 @@ bb.e:                                             ; preds = %bb.d
   %i.n = load ptr, ptr %i.f, align 8, !alias.scope !9381, !nonnull !11, !noundef !11
   %i.o = add i64 %i.l, 17
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.n, i8 -1, i64 %i.o, i1 false)
-  %.pre.i.i.i.i.i.i = load i64, ptr %i.k, align 8, !alias.scope !9381
-  %.pre.fr.i.i.i.i.i.i = freeze i64 %.pre.i.i.i.i.i.i ; 3 uses
-  %i.p = icmp ult i64 %.pre.fr.i.i.i.i.i.i, 8
-  %i.q = add i64 %.pre.fr.i.i.i.i.i.i, 1
+  %.pre.i.i.i.i.i.i = load i64, ptr %i.k, align 8, !alias.scope !9381, !noundef !11 ; 3 uses
+  %i.p = icmp ult i64 %.pre.i.i.i.i.i.i, 8
+  %i.q = add i64 %.pre.i.i.i.i.i.i, 1
   %i.r = lshr i64 %i.q, 3
   %i.s = mul nuw i64 %i.r, 7
-  %spec.select.i.i.i.i.i.i = select i1 %i.p, i64 %.pre.fr.i.i.i.i.i.i, i64 %i.s
+  %spec.select.i.i.i.i.i.i = select i1 %i.p, i64 %.pre.i.i.i.i.i.i, i64 %i.s
   br label %bb.h
 
 bb.f:                                             ; preds = %bb.c
@@ -1453,13 +1452,12 @@ bb.g:                                             ; preds = %bb.f
   %i.w = load ptr, ptr %i.f, align 8, !alias.scope !9381, !nonnull !11, !noundef !11
   %i.x = add i64 %i.u, 17
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.w, i8 -1, i64 %i.x, i1 false)
-  %.pre.i.i.i2.i.i.i = load i64, ptr %i.t, align 8, !alias.scope !9381
-  %.pre.fr.i.i.i3.i.i.i = freeze i64 %.pre.i.i.i2.i.i.i ; 3 uses
-  %i.y = icmp ult i64 %.pre.fr.i.i.i3.i.i.i, 8
-  %i.z = add i64 %.pre.fr.i.i.i3.i.i.i, 1
+  %.pre.i.i.i2.i.i.i = load i64, ptr %i.t, align 8, !alias.scope !9381, !noundef !11 ; 3 uses
+  %i.y = icmp ult i64 %.pre.i.i.i2.i.i.i, 8
+  %i.z = add i64 %.pre.i.i.i2.i.i.i, 1
   %i.aa = lshr i64 %i.z, 3
   %i.ab = mul nuw i64 %i.aa, 7
-  %spec.select.i.i.i4.i.i.i = select i1 %i.y, i64 %.pre.fr.i.i.i3.i.i.i, i64 %i.ab
+  %spec.select.i.i.i4.i.i.i = select i1 %i.y, i64 %.pre.i.i.i2.i.i.i, i64 %i.ab
   br label %"_ZN4core3ptr461drop_in_place$LT$hashbrown..scopeguard..ScopeGuard$LT$$RF$mut$u20$hashbrown..raw..RawTable$LT$core..ptr..non_null..NonNull$LT$hashlink..linked_hash_map..Node$LT$alloc..sync..Arc$LT$str$GT$$C$rusqlite..raw_statement..RawStatement$GT$$GT$$GT$$C$hashbrown..raw..RawTable$LT$core..ptr..non_null..NonNull$LT$hashlink..linked_hash_map..Node$LT$alloc..sync..Arc$LT$str$GT$$C$rusqlite..raw_statement..RawStatement$GT$$GT$$GT$..clear..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$17h4914eafed3f0beaeE.exit5.i.i.i"
 
 "_ZN4core3ptr461drop_in_place$LT$hashbrown..scopeguard..ScopeGuard$LT$$RF$mut$u20$hashbrown..raw..RawTable$LT$core..ptr..non_null..NonNull$LT$hashlink..linked_hash_map..Node$LT$alloc..sync..Arc$LT$str$GT$$C$rusqlite..raw_statement..RawStatement$GT$$GT$$GT$$C$hashbrown..raw..RawTable$LT$core..ptr..non_null..NonNull$LT$hashlink..linked_hash_map..Node$LT$alloc..sync..Arc$LT$str$GT$$C$rusqlite..raw_statement..RawStatement$GT$$GT$$GT$..clear..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$17h4914eafed3f0beaeE.exit5.i.i.i": ; preds = %bb.g, %bb.f

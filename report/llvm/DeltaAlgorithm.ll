@@ -202,7 +202,7 @@ _ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE7_M_copyILb0ENS5_20_Reuse_or_all
   %i.z = load i64, ptr %i.y, align 8, !tbaa !27
   store i64 %i.z, ptr %i.q, align 8, !tbaa !27
   store ptr %i.t, ptr %i.h, align 8, !tbaa !29
-  %.pre.i.i = load ptr, ptr %i.g, align 8, !tbaa !73
+  %.pre.i.i = load ptr, ptr %i.g, align 8, !tbaa !73, !nonnull !74, !align !75
   %.pre6.i.i = load ptr, ptr %3, align 8, !tbaa !45
   br label %bb.h
 
@@ -254,7 +254,7 @@ bb.d:                                             ; preds = %bb.c
   %i.j = getelementptr inbounds nuw i8, ptr %storemerge.i.i.i, i64 24
   %i.k = load ptr, ptr %i.j, align 8, !tbaa !38   ; 2 uses
   %.not11.i.i.i = icmp eq ptr %i.k, null
-  br i1 %.not11.i.i.i, label %bb.e, label %.preheader.i.i.i, !llvm.loop !74
+  br i1 %.not11.i.i.i, label %bb.e, label %.preheader.i.i.i, !llvm.loop !76
 
 bb.e:                                             ; preds = %.preheader.i.i.i
   %i.l = getelementptr inbounds nuw i8, ptr %storemerge.i.i.i, i64 16
@@ -338,7 +338,7 @@ bb.l:                                             ; preds = %bb.k
   %i.ah = getelementptr inbounds nuw i8, ptr %storemerge.i.i.i35, i64 24
   %i.ai = load ptr, ptr %i.ah, align 8, !tbaa !38 ; 2 uses
   %.not11.i.i.i36 = icmp eq ptr %i.ai, null
-  br i1 %.not11.i.i.i36, label %bb.m, label %.preheader.i.i.i34, !llvm.loop !74
+  br i1 %.not11.i.i.i36, label %bb.m, label %.preheader.i.i.i34, !llvm.loop !76
 
 bb.m:                                             ; preds = %.preheader.i.i.i34
   %i.aj = getelementptr inbounds nuw i8, ptr %storemerge.i.i.i35, i64 16
@@ -390,7 +390,7 @@ bb.q:                                             ; preds = %bb.p, %_ZNSt8_Rb_tr
   %.0.in = getelementptr inbounds nuw i8, ptr %.045, i64 16
   %.0 = load ptr, ptr %.0.in, align 8, !tbaa !37  ; 2 uses
   %.not28 = icmp eq ptr %.0, null
-  br i1 %.not28, label %._crit_edge, label %.lr.ph, !llvm.loop !75
+  br i1 %.not28, label %._crit_edge, label %.lr.ph, !llvm.loop !77
 
 ._crit_edge:                                      ; preds = %bb.q, %bb.i
   ret ptr %.sink.i.i
@@ -505,6 +505,8 @@ attributes #17 = { builtin nounwind }
 !71 = distinct !{!71, !30}
 !72 = distinct !{!72, !30}
 !73 = !{!44, !35, i64 16}
-!74 = distinct !{!74, !30}
-!75 = distinct !{!75, !30}
+!74 = !{}
+!75 = !{i64 8}
+!76 = distinct !{!76, !30}
+!77 = distinct !{!77, !30}
 end_hunk_0

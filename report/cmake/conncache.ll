@@ -202,7 +202,7 @@ bb.i:                                             ; preds = %bb.h
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !20
   call void @Curl_cshutdn_run_once(ptr noundef %i.w, ptr noundef nonnull %2, ptr noundef nonnull %i.a) #7
-  %.pre = load i8, ptr %i.a, align 1, !tbaa !123, !range !124
+  %.pre = load i8, ptr %i.a, align 1, !tbaa !123, !range !124, !noundef !125
   %i.x = trunc nuw i8 %.pre to i1
   br i1 %i.x, label %bb.k, label %bb.j
 
@@ -301,21 +301,21 @@ bb.k:                                             ; preds = %bb.h, %bb.i, %bb.j
   %i.u = or i8 %i.t, 1
   store i8 %i.u, ptr %i.s, align 8
   %i.v = getelementptr inbounds nuw i8, ptr %.0.i.ph, i64 64 ; 3 uses
-  %i.w = load i64, ptr %i.v, align 8, !tbaa !125  ; 3 uses
+  %i.w = load i64, ptr %i.v, align 8, !tbaa !126  ; 3 uses
   %i.x = add nsw i64 %i.w, 1
-  store i64 %i.x, ptr %i.v, align 8, !tbaa !125
+  store i64 %i.x, ptr %i.v, align 8, !tbaa !126
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %i.w, ptr %i.y, align 8, !tbaa !126
+  store i64 %i.w, ptr %i.y, align 8, !tbaa !127
   %i.z = icmp slt i64 %i.w, 0
   br i1 %i.z, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  store i64 0, ptr %i.v, align 8, !tbaa !125
+  store i64 0, ptr %i.v, align 8, !tbaa !126
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 2648
-  store i64 -1, ptr %i.aa, align 8, !tbaa !127
+  store i64 -1, ptr %i.aa, align 8, !tbaa !128
   %i.ab = load i8, ptr %i.s, align 8
   %i.ac = and i8 %i.ab, -2
   store i8 %i.ac, ptr %i.s, align 8
@@ -336,9 +336,9 @@ bb.o:                                             ; preds = %bb.n
 
 cpool_get_instance.exit:                          ; preds = %bb.g, %bb.a
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.ai, align 8, !tbaa !126
+  store i64 0, ptr %i.ai, align 8, !tbaa !127
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 2648
-  store i64 -1, ptr %i.aj, align 8, !tbaa !127
+  store i64 -1, ptr %i.aj, align 8, !tbaa !128
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n, %bb.m, %cpool_get_instance.exit
@@ -396,9 +396,9 @@ bb.h:                                             ; preds = %bb.d, %bb.f, %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 624
-  %i.r = load i64, ptr %i.q, align 8, !tbaa !131
+  %i.r = load i64, ptr %i.q, align 8, !tbaa !132
   %i.s = getelementptr inbounds nuw i8, ptr %i.p, i64 632
-  %i.t = load i64, ptr %i.s, align 8, !tbaa !132
+  %i.t = load i64, ptr %i.s, align 8, !tbaa !133
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
@@ -504,7 +504,7 @@ bb.w:                                             ; preds = %bb.v, %.lr.ph.i
   %.1.i = phi ptr [ %.020.i, %.lr.ph.i ], [ %spec.select16.i, %bb.v ] ; 4 uses
   %i.ba = tail call ptr @Curl_node_next(ptr noundef nonnull %.01318.i) #7 ; 2 uses
   %.not.i138 = icmp eq ptr %i.ba, null
-  br i1 %.not.i138, label %cpool_bundle_get_oldest_idle.exit, label %.lr.ph.i, !llvm.loop !128
+  br i1 %.not.i138, label %cpool_bundle_get_oldest_idle.exit, label %.lr.ph.i, !llvm.loop !129
 
 cpool_bundle_get_oldest_idle.exit:                ; preds = %bb.w
   %.not120 = icmp eq ptr %.1.i, null
@@ -564,7 +564,7 @@ bb.ad:                                            ; preds = %bb.ac
   %i.bt = tail call i64 @Curl_cshutdn_dest_count(ptr noundef %i.br, ptr noundef %i.bs) #7 ; 3 uses
   %i.bu = add i64 %.2, %i.bt
   %.not117 = icmp ult i64 %i.bu, %.096
-  br i1 %.not117, label %cpool_bundle_get_oldest_idle.exit.thread.loopexit, label %bb.r, !llvm.loop !129
+  br i1 %.not117, label %cpool_bundle_get_oldest_idle.exit.thread.loopexit, label %bb.r, !llvm.loop !130
 
 cpool_bundle_get_oldest_idle.exit.thread.loopexit: ; preds = %bb.u, %cpool_bundle_get_oldest_idle.exit, %bb.t, %bb.s, %.thread
   %.093.lcssa.ph = phi i64 [ %i.bt, %.thread ], [ %.093152, %bb.s ], [ 0, %bb.t ], [ 0, %cpool_bundle_get_oldest_idle.exit ], [ 0, %bb.u ]
@@ -655,7 +655,7 @@ bb.ao:                                            ; preds = %.thread148, %bb.ah
   %i.cu = load i64, ptr %i.by, align 8, !tbaa !80
   %i.cv = add i64 %i.cu, %i.ct
   %.not126 = icmp ult i64 %i.cv, %.095
-  br i1 %.not126, label %._crit_edge.loopexit, label %bb.ag, !llvm.loop !130
+  br i1 %.not126, label %._crit_edge.loopexit, label %bb.ag, !llvm.loop !131
 
 ._crit_edge.loopexit:                             ; preds = %bb.ai, %bb.ah, %bb.ao
   %.194.lcssa.ph = phi i64 [ %i.ct, %bb.ao ], [ %.194167, %bb.ah ], [ 0, %bb.ai ]
@@ -939,14 +939,14 @@ bb.d:                                             ; preds = %bb.c, %.lr.ph, %bb.
   %.2 = phi i64 [ %.130, %.lr.ph ], [ %.130, %bb.b ], [ %spec.select26, %bb.c ] ; 2 uses
   %i.n = call ptr @Curl_node_next(ptr noundef nonnull %.02028) #7 ; 2 uses
   %.not22 = icmp eq ptr %i.n, null
-  br i1 %.not22, label %._crit_edge, label %.lr.ph, !llvm.loop !133
+  br i1 %.not22, label %._crit_edge, label %.lr.ph, !llvm.loop !134
 
 ._crit_edge:                                      ; preds = %bb.d, %.lr.ph37
   %.117.lcssa = phi ptr [ %.01634, %.lr.ph37 ], [ %.218, %bb.d ] ; 2 uses
   %.1.lcssa = phi i64 [ %.035, %.lr.ph37 ], [ %.2, %bb.d ]
   %i.o = call ptr @Curl_hash_next_element(ptr noundef nonnull %2) #7 ; 2 uses
   %.not = icmp eq ptr %i.o, null
-  br i1 %.not, label %._crit_edge38, label %.lr.ph37, !llvm.loop !134
+  br i1 %.not, label %._crit_edge38, label %.lr.ph37, !llvm.loop !135
 
 ._crit_edge38:                                    ; preds = %._crit_edge, %bb.a
   %.016.lcssa = phi ptr [ null, %bb.a ], [ %.117.lcssa, %._crit_edge ]
@@ -1030,7 +1030,7 @@ bb.l:                                             ; preds = %bb.k
   %i.z = tail call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.val50) #8 ; 2 uses
   %i.aa = load ptr, ptr @Curl_ccalloc, align 8, !tbaa !22
   %i.ab = add i64 %i.z, 48
-  %i.ac = tail call ptr %i.aa(i64 noundef 1, i64 noundef %i.ab) #7, !inline_history !135 ; 7 uses
+  %i.ac = tail call ptr %i.aa(i64 noundef 1, i64 noundef %i.ab) #7, !inline_history !136 ; 7 uses
   %.not.i.i = icmp eq ptr %i.ac, null
   br i1 %.not.i.i, label %cpool_add_bundle.exit.thread, label %bb.m
 
@@ -1047,7 +1047,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.m
   %i.ah = load ptr, ptr @Curl_cfree, align 8, !tbaa !22
-  tail call void %i.ah(ptr noundef nonnull %i.ac) #7, !inline_history !136
+  tail call void %i.ah(ptr noundef nonnull %i.ac) #7, !inline_history !137
   br label %cpool_add_bundle.exit.thread
 
 bb.o:                                             ; preds = %bb.k, %bb.m
@@ -1060,7 +1060,7 @@ bb.o:                                             ; preds = %bb.k, %bb.m
   %i.al = getelementptr inbounds nuw i8, ptr %.0.i.ph, i64 56
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.an = getelementptr inbounds nuw i8, ptr %.0.i.ph, i64 48 ; 2 uses
-  %i.ao = load i64, ptr %i.al, align 8, !tbaa !137 ; 2 uses
+  %i.ao = load i64, ptr %i.al, align 8, !tbaa !138 ; 2 uses
   %i.ap = load <2 x i64>, ptr %i.an, align 8, !tbaa !112
   store i64 %i.ao, ptr %i.am, align 8, !tbaa !100
   %i.aq = add <2 x i64> %i.ap, splat (i64 1)      ; 2 uses
@@ -1171,7 +1171,7 @@ bb.h:                                             ; preds = %bb.d, %bb.f, %bb.g
 
 bb.i:                                             ; preds = %bb.h
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 692
-  %i.p = load i32, ptr %i.o, align 4, !tbaa !138  ; 2 uses
+  %i.p = load i32, ptr %i.o, align 4, !tbaa !139  ; 2 uses
   %.not60 = icmp eq i32 %i.p, 0
   br i1 %.not60, label %bb.j, label %bb.k
 
@@ -1574,7 +1574,7 @@ bb.l:                                             ; preds = %cpool_do_conn.exit
   br i1 %i.ae, label %bb.m, label %cpool_do_conn.exit, !llvm.loop !0
 
 bb.m:                                             ; preds = %bb.l
-  call void %2(ptr noundef nonnull %i.aa, ptr noundef nonnull %0, ptr noundef %3) #7, !inline_history !139
+  call void %2(ptr noundef nonnull %i.aa, ptr noundef nonnull %0, ptr noundef %3) #7, !inline_history !140
   br label %cpool_foreach.exit, !llvm.loop !1
 
 cpool_foreach.exit:                               ; preds = %.critedge.loopexit.i, %bb.k, %bb.m
@@ -1977,19 +1977,20 @@ attributes #8 = { nounwind willreturn memory(read) }
 !122 = !{!"_Bool", !7, i64 0}
 !123 = !{!122, !122, i64 0}
 !124 = !{i8 0, i8 2}
-!125 = !{!19, !14, i64 64}
-!126 = !{!76, !14, i64 8}
-!127 = !{!76, !14, i64 2648}
-!128 = distinct !{!128, !88}
+!125 = !{}
+!126 = !{!19, !14, i64 64}
+!127 = !{!76, !14, i64 8}
+!128 = !{!76, !14, i64 2648}
 !129 = distinct !{!129, !88}
 !130 = distinct !{!130, !88}
-!131 = !{!111, !14, i64 624}
-!132 = !{!111, !14, i64 632}
-!133 = distinct !{!133, !88}
+!131 = distinct !{!131, !88}
+!132 = !{!111, !14, i64 624}
+!133 = !{!111, !14, i64 632}
 !134 = distinct !{!134, !88}
-!135 = distinct !{null, null}
+!135 = distinct !{!135, !88}
 !136 = distinct !{null, null}
-!137 = !{!19, !14, i64 56}
-!138 = !{!111, !8, i64 692}
-!139 = distinct !{null, null}
+!137 = distinct !{null, null}
+!138 = !{!19, !14, i64 56}
+!139 = !{!111, !8, i64 692}
+!140 = distinct !{null, null}
 end_hunk_2

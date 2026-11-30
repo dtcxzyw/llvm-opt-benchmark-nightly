@@ -202,7 +202,7 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 65
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !range !12
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !range !12, !noundef !4
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -229,7 +229,7 @@ bb.d:                                             ; preds = %bb.h
 
 ._RNvXsn_CsfsXztIhCltD_13pingora_errorNtB5_9ErrorTypeNtNtCskKLDkoKarTP_4core3cmp9PartialEq2eq.exit.thread_crit_edge: ; preds = %bb.d
   %.phi.trans.insert94 = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %.pre95 = load i16, ptr %.phi.trans.insert94, align 8, !range !11, !alias.scope !71
+  %.pre95 = load i16, ptr %.phi.trans.insert94, align 8, !range !11, !alias.scope !71, !noundef !4
   br label %_RNvXsn_CsfsXztIhCltD_13pingora_errorNtB5_9ErrorTypeNtNtCskKLDkoKarTP_4core3cmp9PartialEq2eq.exit.thread
 
 default.unreachable100:                           ; preds = %_RNvXsn_CsfsXztIhCltD_13pingora_errorNtB5_9ErrorTypeNtNtCskKLDkoKarTP_4core3cmp9PartialEq2eq.exit.thread, %bb.c
@@ -596,14 +596,13 @@ define void @_RNvXs1_NtCsfsXztIhCltD_13pingora_error9immut_strNtB5_8ImmutStrINtN
 bb.a:
   %.sroa.0.0.copyload = load i64, ptr %1, align 8 ; 4 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 5 uses
+  %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !nonnull !4, !noundef !4 ; 4 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8 ; 6 uses
   %i.a = icmp ugt i64 %.sroa.0.0.copyload, %.sroa.6.0.copyload
   br i1 %i.a, label %bb.b, label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VechE16into_boxed_sliceCsfsXztIhCltD_13pingora_error.exit
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.4.0.copyload) ]
   %i.b = icmp eq i64 %.sroa.6.0.copyload, 0
   br i1 %i.b, label %_RNvXs1_NtCsexYYUdYSQU6_5alloc5allocNtB5_6GlobalNtNtCskKLDkoKarTP_4core5alloc9Allocator10deallocate.exit.i.i.i, label %bb.c
 

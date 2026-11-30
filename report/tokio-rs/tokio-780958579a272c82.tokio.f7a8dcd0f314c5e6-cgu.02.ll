@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %._crit_edge
   br i1 %.not.i1, label %.noexc2, label %._crit_edge
 
 ._crit_edge53.loopexit:                           ; preds = %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre64 = load i64, ptr %i.d, align 8, !alias.scope !85
+  %.pre64 = load i64, ptr %i.d, align 8, !alias.scope !85, !noundef !4
   br label %._crit_edge53
 
 ._crit_edge53:                                    ; preds = %._crit_edge53.loopexit, %_RINvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCs1xwejQucwHj_5alloc5alloc6GlobalECslghKHtsL3a4_5tokio.exit
@@ -570,14 +570,13 @@ bb.y:                                             ; preds = %bb.r
   unreachable
 
 _RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.x
-  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !93
-  %.pre.i.fr = freeze i64 %.pre.i                 ; 3 uses
-  %.pre13.i = add i64 %.pre.i.fr, 1
+  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !93, !noundef !4 ; 3 uses
+  %.pre13.i = add i64 %.pre.i, 1
   %i.gv = lshr i64 %.pre13.i, 3
   %i.gw = mul nuw i64 %i.gv, 7
-  %i.gx = icmp ult i64 %.pre.i.fr, 8
-  %spec.select = select i1 %i.gx, i64 %.pre.i.fr, i64 %i.gw
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !93
+  %i.gx = icmp ult i64 %.pre.i, 8
+  %spec.select = select i1 %i.gx, i64 %.pre.i, i64 %i.gw
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !93, !noundef !4
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -683,7 +682,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !107
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !107, !nonnull !4
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -707,7 +706,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !107, !noundef !4
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !107
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !107
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !107, !nonnull !4
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i
@@ -1110,7 +1109,7 @@ bb.u:                                             ; preds = %bb.t
   %i.am = load ptr, ptr %i.z, align 8, !align !7, !noundef !4
   store ptr null, ptr %i.z, align 8
   %.not32 = icmp eq ptr %i.am, null
-  %.pre = load i64, ptr %i.e, align 8             ; 4 uses
+  %.pre = load i64, ptr %i.e, align 8, !noundef !4 ; 4 uses
   br i1 %.not32, label %bb.x, label %bb.w
 
 bb.v:                                             ; preds = %bb.t
@@ -1513,9 +1512,9 @@ bb.t:                                             ; preds = %bb.r
   br i1 %.not.i.i, label %._RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtNtB5_4task4wake5WakerE6map_orbNCNCNvMNtNtCslghKHtsL3a4_5tokio4sync15batch_semaphoreNtB1o_9Semaphore12poll_acquire00EB1s_.exit.thread_crit_edge.i.i, label %bb.u
 
 ._RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtNtB5_4task4wake5WakerE6map_orbNCNCNvMNtNtCslghKHtsL3a4_5tokio4sync15batch_semaphoreNtB1o_9Semaphore12poll_acquire00EB1s_.exit.thread_crit_edge.i.i: ; preds = %bb.t
-  %.pre.i.i = load ptr, ptr %.val, align 8, !noalias !289
+  %.pre.i.i = load ptr, ptr %.val, align 8, !noalias !289, !nonnull !4, !align !7, !noundef !4
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %.val, i64 8
-  %.pre4.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !noalias !289
+  %.pre4.i.i = load ptr, ptr %.phi.trans.insert.i.i, align 8, !noalias !289, !noundef !4
   br label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtNtB5_4task4wake5WakerE6map_orbNCNCNvMNtNtCslghKHtsL3a4_5tokio4sync15batch_semaphoreNtB1o_9Semaphore12poll_acquire00EB1s_.exit.thread.i.i
 
 bb.u:                                             ; preds = %bb.t
@@ -1524,9 +1523,9 @@ bb.u:                                             ; preds = %bb.t
   %i.bf = getelementptr inbounds nuw i8, ptr %.val, i64 8
   %i.bg = load ptr, ptr %i.bf, align 8, !noalias !291, !noundef !4 ; 2 uses
   %i.bh = icmp eq ptr %.val5.i.i.i, %i.bg
-  %.pre3.i.i = load ptr, ptr %.val, align 8, !noalias !289 ; 2 uses
+  %.pre3.i.i = load ptr, ptr %.val, align 8, !noalias !289, !nonnull !4, !align !7, !noundef !4 ; 2 uses
   %.not2.i.i = icmp eq ptr %i.bd, %.pre3.i.i
-  %or.cond.i.i = select i1 %i.bh, i1 %.not2.i.i, i1 false
+  %or.cond.i.i = and i1 %i.bh, %.not2.i.i
   br i1 %or.cond.i.i, label %_RNCNvMNtNtCslghKHtsL3a4_5tokio4sync15batch_semaphoreNtB4_9Semaphore12poll_acquire0B8_.exit.i, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtNtB5_4task4wake5WakerE6map_orbNCNCNvMNtNtCslghKHtsL3a4_5tokio4sync15batch_semaphoreNtB1o_9Semaphore12poll_acquire00EB1s_.exit.thread.i.i
 
 _RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtNtB5_4task4wake5WakerE6map_orbNCNCNvMNtNtCslghKHtsL3a4_5tokio4sync15batch_semaphoreNtB1o_9Semaphore12poll_acquire00EB1s_.exit.thread.i.i: ; preds = %bb.u, %._RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtNtB5_4task4wake5WakerE6map_orbNCNCNvMNtNtCslghKHtsL3a4_5tokio4sync15batch_semaphoreNtB1o_9Semaphore12poll_acquire00EB1s_.exit.thread_crit_edge.i.i

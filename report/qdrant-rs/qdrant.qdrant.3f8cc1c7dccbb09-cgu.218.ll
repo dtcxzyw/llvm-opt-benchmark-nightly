@@ -202,12 +202,11 @@ bb.b:                                             ; preds = %bb.a
 
 _RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock14lock_exclusive.exit: ; preds = %.noexc12
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
-  %.sroa.029.0.copyload = load i64, ptr %1, align 8
-  %.pre.fr.i = freeze i64 %.sroa.029.0.copyload   ; 3 uses
+  %.sroa.029.0.copyload = load i64, ptr %1, align 8 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !536)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !537
-  %.not.i = icmp eq i64 %.pre.fr.i, 2
+  %.not.i = icmp eq i64 %.sroa.029.0.copyload, 2
   br i1 %.not.i, label %.thread.i, label %bb.c
 
 .thread.i:                                        ; preds = %_RNvXNtCs27TyLBeV75a_11parking_lot10raw_rwlockNtB2_9RawRwLockNtNtCsbO4BqjCww8C_8lock_api6rwlock9RawRwLock14lock_exclusive.exit
@@ -221,13 +220,13 @@ bb.c:                                             ; preds = %_RNvXNtCs27TyLBeV75
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
   %.sroa.5.0..sroa_idx31 = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.5.0..sroa_idx31, ptr noundef nonnull align 8 dereferenceable(56) %.sroa.5.0..sroa_idx, i64 56, i1 false)
-  %i.p = trunc i64 %.pre.fr.i to i1
+  %i.p = trunc nuw i64 %.sroa.029.0.copyload to i1
   %i.q = load i64, ptr %.sroa.5.0..sroa_idx31, align 8, !noalias !537
   %spec.select.i = select i1 %i.p, i64 %i.q, i64 600
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %.thread.i
-  %.pre.fr.i.sink = phi i64 [ 0, %.thread.i ], [ %.pre.fr.i, %bb.c ]
+  %.pre.fr.i.sink = phi i64 [ 0, %.thread.i ], [ %.sroa.029.0.copyload, %bb.c ]
   %i.r = phi i64 [ 600, %.thread.i ], [ %spec.select.i, %bb.c ]
   store i64 %.pre.fr.i.sink, ptr %i.g, align 8, !noalias !536
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !537

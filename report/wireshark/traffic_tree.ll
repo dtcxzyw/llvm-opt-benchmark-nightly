@@ -202,7 +202,7 @@ _ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit:
   br i1 %.not54, label %._crit_edge, label %.lr.ph.preheader
 
 .lr.ph.preheader:                                 ; preds = %_ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit
-  %.pre64 = load ptr, ptr %1, align 8
+  %.pre64 = load ptr, ptr %1, align 8, !align !153
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.n
@@ -217,7 +217,7 @@ _ZSt9__advanceIN5QListIiE8iteratorExEvRT_T0_St26random_access_iterator_tag.exit:
 bb.m:                                             ; preds = %.lr.ph
   store i32 %i.bi, ptr %.sroa.033.055, align 4
   %i.bl = getelementptr i8, ptr %.sroa.033.055, i64 4
-  %.pre63 = load ptr, ptr %1, align 8
+  %.pre63 = load ptr, ptr %1, align 8, !align !153
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %.lr.ph
@@ -620,7 +620,7 @@ _ZN9QtPrivate15FunctionPointerIM11TrafficTreeFvRK6QPointEE4callINS_4ListIJS4_EEE
   %i.j = phi ptr [ %i.h, %bb.e ], [ %i.i, %bb.f ]
   %i.k = getelementptr i8, ptr %3, i64 8
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.j(ptr noundef align 8 dereferenceable_or_null(88) %i.c, ptr noundef align 4 dereferenceable(8) %i.l), !inline_history !153
+  tail call void %i.j(ptr noundef align 8 dereferenceable_or_null(88) %i.c, ptr noundef align 4 dereferenceable(8) %i.l), !inline_history !154
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.a
@@ -1023,7 +1023,7 @@ bb.f:                                             ; preds = %bb.d
 
 _ZN9QtPrivate15FunctionPointerIM11TrafficTreeFvvEE4callINS_4ListIJEEEvEEvS3_PS1_PPv.exit: ; preds = %bb.e, %bb.f
   %i.j = phi ptr [ %i.h, %bb.e ], [ %i.i, %bb.f ]
-  tail call void %i.j(ptr noundef align 8 dereferenceable_or_null(88) %i.c), !inline_history !154
+  tail call void %i.j(ptr noundef align 8 dereferenceable_or_null(88) %i.c), !inline_history !155
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.a
@@ -1329,7 +1329,7 @@ bb.i:                                             ; preds = %bb.g, %bb.e
   %.030.in = getelementptr i8, ptr %.03038, i64 16
   %.030 = load ptr, ptr %.030.in, align 8         ; 2 uses
   %.not32 = icmp eq ptr %.030, null
-  br i1 %.not32, label %._crit_edge, label %.lr.ph, !llvm.loop !155
+  br i1 %.not32, label %._crit_edge, label %.lr.ph, !llvm.loop !156
 
 bb.j:                                             ; preds = %bb.h, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %i.y = landingpad { ptr, i32 }
@@ -1732,7 +1732,7 @@ _ZN7QStringC2ERKS_.exit.i:                        ; preds = %bb.j, %bb.i
   %i.aw = add i64 %i.av, 1                        ; 2 uses
   store i64 %i.aw, ptr %i.aj, align 16
   %i.ax = icmp ult ptr %i.au, %i.ag
-  br i1 %i.ax, label %bb.i, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !156
+  br i1 %i.ax, label %bb.i, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !157
 
 bb.k:                                             ; preds = %_ZNK17QArrayDataPointerI7QStringE11needsDetachEv.exit30
   %i.ay = getelementptr i8, ptr %0, i64 8
@@ -1769,7 +1769,7 @@ bb.l:                                             ; preds = %bb.l, %.lr.ph.i31
   %i.bp = add i64 %i.bo, 1                        ; 2 uses
   store i64 %i.bp, ptr %i.bd, align 16
   %i.bq = icmp ult ptr %i.bn, %i.ba
-  br i1 %i.bq, label %bb.l, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !157
+  br i1 %i.bq, label %bb.l, label %_ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit, !llvm.loop !158
 
 _ZN9QtPrivate16QGenericArrayOpsI7QStringE10copyAppendEPKS1_S4_.exit: ; preds = %bb.l, %_ZN7QStringC2ERKS_.exit.i, %bb.k, %_ZNK17QArrayDataPointerI7QStringE11needsDetachEv.exit30.thread, %bb.g
   %i.br = load ptr, ptr %0, align 8               ; 3 uses
@@ -2172,7 +2172,7 @@ bb.k:                                             ; preds = %bb.i, %bb.g
   %.030.in = getelementptr i8, ptr %.03040, i64 16
   %.030 = load ptr, ptr %.030.in, align 8         ; 2 uses
   %.not32 = icmp eq ptr %.030, null
-  br i1 %.not32, label %._crit_edge, label %.lr.ph, !llvm.loop !158
+  br i1 %.not32, label %._crit_edge, label %.lr.ph, !llvm.loop !159
 
 bb.l:                                             ; preds = %bb.j, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %i.aq = landingpad { ptr, i32 }
@@ -2242,7 +2242,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not, label %bb.h, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.u = load ptr, ptr %5, align 8, !align !159   ; 2 uses
+  %i.u = load ptr, ptr %5, align 8, !align !160   ; 2 uses
   %.not.i.i = icmp ne ptr %i.s, null
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8 ; 2 uses
   %i.w = icmp eq ptr %i.t, %i.v
@@ -2598,7 +2598,7 @@ _ZNSt20back_insert_iteratorI5QListIiEEaSEOi.exit.i: ; preds = %_ZNK17QArrayDataP
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.n = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.02.06.i) #31 ; 2 uses
   %.not.i = icmp eq ptr %i.n, %i.f
-  br i1 %.not.i, label %_ZSt9transformISt23_Rb_tree_const_iteratorISt4pairIKi7QStringEESt20back_insert_iteratorI5QListIiEEZNK8QMapDataISt3mapIiS3_St4lessIiESaIS4_EEE4keysEvEUlRKT_E_ET0_SH_SH_SL_T1_.exit, label %bb.c, !llvm.loop !160
+  br i1 %.not.i, label %_ZSt9transformISt23_Rb_tree_const_iteratorISt4pairIKi7QStringEESt20back_insert_iteratorI5QListIiEEZNK8QMapDataISt3mapIiS3_St4lessIiESaIS4_EEE4keysEvEUlRKT_E_ET0_SH_SH_SL_T1_.exit, label %bb.c, !llvm.loop !161
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNK17QArrayDataPointerIiE11needsDetachEv.exit.thread.i.i.i.i.i.i.i.i, %bb.c, %bb.a
   %lpad.loopexit.split-lp13 = landingpad { ptr, i32 }
@@ -2826,12 +2826,13 @@ attributes #33 = { noreturn }
 !150 = distinct !{null, null}
 !151 = distinct !{!151, !15}
 !152 = distinct !{!152, !15}
-!153 = distinct !{null, null}
+!153 = !{i64 4}
 !154 = distinct !{null, null}
-!155 = distinct !{!155, !15}
+!155 = distinct !{null, null}
 !156 = distinct !{!156, !15}
 !157 = distinct !{!157, !15}
 !158 = distinct !{!158, !15}
-!159 = !{i64 8}
-!160 = distinct !{!160, !15}
+!159 = distinct !{!159, !15}
+!160 = !{i64 8}
+!161 = distinct !{!161, !15}
 end_hunk_4

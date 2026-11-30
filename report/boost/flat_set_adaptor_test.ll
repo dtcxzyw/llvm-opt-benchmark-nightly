@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   %i.u = load i64, ptr %i.t, align 8, !tbaa !286
   store i64 %i.u, ptr %i.l, align 8, !tbaa !286
   store ptr %i.o, ptr %i.a, align 8, !tbaa !315
-  %.pre = load ptr, ptr %i.f, align 8, !tbaa !464
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !464, !nonnull !398, !align !465
   %.pre7 = load ptr, ptr %2, align 8, !tbaa !462
   br label %bb.h
 
@@ -608,9 +608,8 @@ _ZN5boost9container14deque_iteratorIPiLb0ELj0ELj0EmEpLEl.exit: ; preds = %bb.an,
   br i1 %.not, label %._crit_edge.loopexit, label %bb.t, !llvm.loop !14629
 
 ._crit_edge217:                                   ; preds = %_ZN5boost9container14deque_iteratorIPiLb0ELj0ELj0EmEppEv.exit93
-  %.pre228 = load i8, ptr %i.a, align 1, !tbaa !442, !range !443
-  %.pre228.fr = freeze i8 %.pre228
-  %i.hv = trunc i8 %.pre228.fr to i1              ; 2 uses
+  %.pre228 = load i8, ptr %i.a, align 1, !tbaa !442, !range !443, !noundef !398
+  %i.hv = trunc nuw i8 %.pre228 to i1             ; 2 uses
   %spec.select283 = select i1 %i.hv, ptr %i.lc, ptr %.sroa.0115.1
   %spec.select284 = select i1 %i.hv, ptr %i.lb, ptr %.sroa.9.2
   br label %.thread
@@ -1013,9 +1012,8 @@ _ZN5boost9container14deque_iteratorIPiLb0ELj0ELj0EmEpLEl.exit: ; preds = %bb.ak,
   br i1 %.not, label %._crit_edge.loopexit, label %bb.n, !llvm.loop !18298
 
 ._crit_edge190:                                   ; preds = %_ZN5boost9container14deque_iteratorIPiLb0ELj0ELj0EmEpLEl.exit90
-  %.pre202 = load i8, ptr %i.a, align 1, !tbaa !442, !range !443
-  %.pre202.fr = freeze i8 %.pre202
-  %i.hg = trunc i8 %.pre202.fr to i1              ; 2 uses
+  %.pre202 = load i8, ptr %i.a, align 1, !tbaa !442, !range !443, !noundef !398
+  %i.hg = trunc nuw i8 %.pre202 to i1             ; 2 uses
   %spec.select254 = select i1 %i.hg, ptr %i.ju, ptr %.sroa.0106.1
   %spec.select255 = select i1 %i.hg, ptr %i.jt, ptr %.sroa.9.2
   br label %.thread
@@ -1418,9 +1416,8 @@ _ZN5boost9container14deque_iteratorIPiLb0ELj0ELj0EmEpLEl.exit: ; preds = %bb.ak,
   br i1 %.not, label %._crit_edge, label %bb.n, !llvm.loop !19157
 
 ._crit_edge190:                                   ; preds = %_ZN5boost9container14deque_iteratorIPiLb0ELj0ELj0EmEpLEl.exit90
-  %.pre201 = load i8, ptr %i.a, align 1, !tbaa !442, !range !443
-  %.pre201.fr = freeze i8 %.pre201
-  %i.he = trunc i8 %.pre201.fr to i1              ; 2 uses
+  %.pre201 = load i8, ptr %i.a, align 1, !tbaa !442, !range !443, !noundef !398
+  %i.he = trunc nuw i8 %.pre201 to i1             ; 2 uses
   %spec.select253 = select i1 %i.he, ptr %i.js, ptr %.sroa.0106.1
   %spec.select254 = select i1 %i.he, ptr %i.jr, ptr %.sroa.9.2
   br label %.thread

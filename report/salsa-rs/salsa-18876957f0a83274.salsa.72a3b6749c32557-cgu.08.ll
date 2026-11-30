@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %._crit_edge.i.i.i.i
   %i.bk = zext nneg i16 %i.bj to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i6.i.i.i.i.i)
   %.phi.trans.insert.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 %i.bk
-  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !noalias !183
+  %.pre.i.i.i.i = load i8, ptr %.phi.trans.insert.i.i.i.i, align 1, !noalias !183, !noundef !9
   br label %_RNvMsa_NtCsgMW4BsFgQdt_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %_RINvNtCs4EKqXNOBxpl_8hashlink15linked_hash_map13allocate_nodeNtNtCsC8CapfvpQ1_5salsa2id2IduEB11_.exit.i.i.i, %.lr.ph.i.i.i.i.i
@@ -237,8 +237,8 @@ _RINvMs6_NtCsgMW4BsFgQdt_9hashbrown3rawINtB6_8RawTableINtNtNtCs4NRVxsYgnAr_4core
   %.val8.i.i.i.i = load i64, ptr %i.j, align 8, !alias.scope !184, !noalias !185, !noundef !9 ; 2 uses
   %i.bx = tail call fastcc noundef i64 @_RNvMsa_NtCsgMW4BsFgQdt_9hashbrown3rawNtB5_13RawTableInner17find_insert_index(ptr %.val7.i.i.i.i, i64 %.val8.i.i.i.i, i64 noundef %i.g), !noalias !185 ; 2 uses
   %.phi.trans.insert9.i.i.i.i = getelementptr inbounds nuw i8, ptr %.val7.i.i.i.i, i64 %i.bx
-  %.pre10.i.i.i.i = load i8, ptr %.phi.trans.insert9.i.i.i.i, align 1, !noalias !186
-  %.pre11.i.i.i.i = load i64, ptr %i.bs, align 8, !alias.scope !187, !noalias !185
+  %.pre10.i.i.i.i = load i8, ptr %.phi.trans.insert9.i.i.i.i, align 1, !noalias !186, !noundef !9
+  %.pre11.i.i.i.i = load i64, ptr %i.bs, align 8, !alias.scope !187, !noalias !185, !noundef !9
   br label %_RNvMss_NtCs4EKqXNOBxpl_8hashlink15linked_hash_mapINtB5_17RawVacantEntryMutNtNtCsC8CapfvpQ1_5salsa2id2IduINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCs3CTDFEpwZhE_10rustc_hash8FxHasherEE6insertB1e_.exit.i
 
 bb.l:                                             ; preds = %bb.g
@@ -612,7 +612,7 @@ bb.b:                                             ; preds = %bb.a
   %i.g = load ptr, ptr %i.f, align 8, !noundef !9
   %i.h = icmp eq ptr %i.g, %i.b
   %i.i = getelementptr i8, ptr %i.b, i64 8
-  %.val11 = load ptr, ptr %i.i, align 8           ; 4 uses
+  %.val11 = load ptr, ptr %i.i, align 8, !noundef !9 ; 4 uses
   br i1 %i.h, label %bb.g, label %.thread
 
 bb.c:                                             ; preds = %bb.b
@@ -1015,7 +1015,7 @@ bb.b:                                             ; preds = %._crit_edge.i.i.i
   %i.o = zext nneg i16 %i.n to i64                ; 2 uses
   tail call void @llvm.assume(i1 %.not.i6.i.i.i)
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.o
-  %.pre.i.i = load i8, ptr %.phi.trans.insert.i.i, align 1, !noalias !295
+  %.pre.i.i = load i8, ptr %.phi.trans.insert.i.i, align 1, !noalias !295, !noundef !9
   br label %_RNvMsa_NtCsgMW4BsFgQdt_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %_RNvMsa_NtCsj8k30Q1C9TB_21intrusive_collections11linked_listINtB5_9CursorMutNtNtCsC8CapfvpQ1_5salsa8interned15LruEntryAdapterE12insert_afterB1f_.exit, %.lr.ph.i.i.i
@@ -1047,8 +1047,8 @@ _RINvMs6_NtCsgMW4BsFgQdt_9hashbrown3rawINtB6_8RawTableNtNtCsC8CapfvpQ1_5salsa8in
   %.val8.i.i = load i64, ptr %i.a, align 8, !alias.scope !293, !noundef !9 ; 2 uses
   %i.ab = tail call fastcc noundef i64 @_RNvMsa_NtCsgMW4BsFgQdt_9hashbrown3rawNtB5_13RawTableInner17find_insert_index(ptr %.val7.i.i, i64 %.val8.i.i, i64 noundef %1) ; 2 uses
   %.phi.trans.insert9.i.i = getelementptr inbounds nuw i8, ptr %.val7.i.i, i64 %i.ab
-  %.pre10.i.i = load i8, ptr %.phi.trans.insert9.i.i, align 1, !noalias !296
-  %.pre11.i.i = load i64, ptr %i.w, align 8, !alias.scope !297
+  %.pre10.i.i = load i8, ptr %.phi.trans.insert9.i.i, align 1, !noalias !296, !noundef !9
+  %.pre11.i.i = load i64, ptr %i.w, align 8, !alias.scope !297, !noundef !9
   br label %_RNvNtCsC8CapfvpQ1_5salsa8interned20insert_unique_erased.exit
 
 _RNvNtCsC8CapfvpQ1_5salsa8interned20insert_unique_erased.exit: ; preds = %_RNvMsa_NtCsgMW4BsFgQdt_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit.i.i, %_RINvMs6_NtCsgMW4BsFgQdt_9hashbrown3rawINtB6_8RawTableNtNtCsC8CapfvpQ1_5salsa8interned8ValueKeyE7reserveRDG_INtNtNtCs4NRVxsYgnAr_4core3ops8function2FnTRL0_BP_EEp6OutputyEL_EBT_.exit.i.i
@@ -1451,13 +1451,12 @@ bb.e:                                             ; preds = %bb.d
   %i.i = load ptr, ptr %i.a, align 8, !alias.scope !335, !nonnull !9, !noundef !9
   %i.j = add i64 %i.g, 17
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.i, i8 -1, i64 %i.j, i1 false)
-  %.pre.i.i.i.i = load i64, ptr %i.f, align 8, !alias.scope !335
-  %.pre.fr.i.i.i.i = freeze i64 %.pre.i.i.i.i     ; 3 uses
-  %i.k = icmp ult i64 %.pre.fr.i.i.i.i, 8
-  %i.l = add i64 %.pre.fr.i.i.i.i, 1
+  %.pre.i.i.i.i = load i64, ptr %i.f, align 8, !alias.scope !335, !noundef !9 ; 3 uses
+  %i.k = icmp ult i64 %.pre.i.i.i.i, 8
+  %i.l = add i64 %.pre.i.i.i.i, 1
   %i.m = lshr i64 %i.l, 3
   %i.n = mul nuw i64 %i.m, 7
-  %spec.select.i.i.i.i = select i1 %i.k, i64 %.pre.fr.i.i.i.i, i64 %i.n
+  %spec.select.i.i.i.i = select i1 %i.k, i64 %.pre.i.i.i.i, i64 %i.n
   br label %bb.h
 
 bb.f:                                             ; preds = %bb.c
@@ -1470,13 +1469,12 @@ bb.g:                                             ; preds = %bb.f
   %i.r = load ptr, ptr %i.a, align 8, !alias.scope !335, !nonnull !9, !noundef !9
   %i.s = add i64 %i.p, 17
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.r, i8 -1, i64 %i.s, i1 false)
-  %.pre.i.i.i2.i = load i64, ptr %i.o, align 8, !alias.scope !335
-  %.pre.fr.i.i.i3.i = freeze i64 %.pre.i.i.i2.i   ; 3 uses
-  %i.t = icmp ult i64 %.pre.fr.i.i.i3.i, 8
-  %i.u = add i64 %.pre.fr.i.i.i3.i, 1
+  %.pre.i.i.i2.i = load i64, ptr %i.o, align 8, !alias.scope !335, !noundef !9 ; 3 uses
+  %i.t = icmp ult i64 %.pre.i.i.i2.i, 8
+  %i.u = add i64 %.pre.i.i.i2.i, 1
   %i.v = lshr i64 %i.u, 3
   %i.w = mul nuw i64 %i.v, 7
-  %spec.select.i.i.i4.i = select i1 %i.t, i64 %.pre.fr.i.i.i3.i, i64 %i.w
+  %spec.select.i.i.i4.i = select i1 %i.t, i64 %.pre.i.i.i2.i, i64 %i.w
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCsgMW4BsFgQdt_9hashbrown10scopeguard10ScopeGuardQINtNtBG_3raw8RawTableINtNtB2_8non_null7NonNullINtNtCs4EKqXNOBxpl_8hashlink15linked_hash_map4NodeNtNtCsC8CapfvpQ1_5salsa2id2IduEEENCNvMs6_B1w_B1t_5clear0EEB35_.exit5.i
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCsgMW4BsFgQdt_9hashbrown10scopeguard10ScopeGuardQINtNtBG_3raw8RawTableINtNtB2_8non_null7NonNullINtNtCs4EKqXNOBxpl_8hashlink15linked_hash_map4NodeNtNtCsC8CapfvpQ1_5salsa2id2IduEEENCNvMs6_B1w_B1t_5clear0EEB35_.exit5.i: ; preds = %bb.g, %bb.f

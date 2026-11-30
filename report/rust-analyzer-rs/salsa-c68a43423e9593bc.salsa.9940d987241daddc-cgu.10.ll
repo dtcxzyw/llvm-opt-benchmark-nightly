@@ -204,12 +204,16 @@ bb.a:
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit
-  %.sroa.0.019 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.05.0.copyload, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.0.019 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.05.0.copyload, %.lr.ph.preheader ] ; 3 uses
   %.sroa.6.018 = phi ptr [ %.sroa.6.1, %.loopexit ], [ %.sroa.4.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.83.017 = phi i16 [ %i.l, %.loopexit ], [ %.sroa.66.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.104.016 = phi i64 [ %i.o, %.loopexit ], [ %.sroa.87.0.copyload, %.lr.ph.preheader ]
   %.not10.i.i = icmp eq i16 %.sroa.83.017, 0
-  br i1 %.not10.i.i, label %.lr.ph.i.i, label %.loopexit
+  br i1 %.not10.i.i, label %.lr.ph.i.i, label %._crit_edge17.i.i
+
+._crit_edge17.i.i:                                ; preds = %.lr.ph
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.019) ]
+  br label %.loopexit
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph, %.lr.ph.i.i
   %i.d = phi ptr [ %i.h, %.lr.ph.i.i ], [ %.sroa.6.018, %.lr.ph ] ; 2 uses
@@ -222,10 +226,10 @@ bb.a:
   %.not.i.i = icmp eq i16 %.cast.i.i, 0
   br i1 %.not.i.i, label %.lr.ph.i.i, label %.loopexit
 
-.loopexit:                                        ; preds = %.lr.ph.i.i, %.lr.ph
-  %.sroa.6.1 = phi ptr [ %.sroa.6.018, %.lr.ph ], [ %i.h, %.lr.ph.i.i ]
-  %.sroa.0.1 = phi ptr [ %.sroa.0.019, %.lr.ph ], [ %i.g, %.lr.ph.i.i ] ; 2 uses
-  %.lcssa.i.i = phi i16 [ %.sroa.83.017, %.lr.ph ], [ %.cast.i.i, %.lr.ph.i.i ] ; 3 uses
+.loopexit:                                        ; preds = %.lr.ph.i.i, %._crit_edge17.i.i
+  %.sroa.6.1 = phi ptr [ %.sroa.6.018, %._crit_edge17.i.i ], [ %i.h, %.lr.ph.i.i ]
+  %.sroa.0.1 = phi ptr [ %.sroa.0.019, %._crit_edge17.i.i ], [ %i.g, %.lr.ph.i.i ] ; 2 uses
+  %.lcssa.i.i = phi i16 [ %.sroa.83.017, %._crit_edge17.i.i ], [ %.cast.i.i, %.lr.ph.i.i ] ; 3 uses
   %i.i = add i16 %.lcssa.i.i, -1
   %i.j = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.lcssa.i.i, i1 true)
   %i.k = zext nneg i16 %i.j to i64
@@ -259,7 +263,7 @@ bb.a:
 
 .._crit_edge_crit_edge.i:                         ; preds = %bb.a
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.val6.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !alias.scope !75
+  %.val6.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !alias.scope !75, !noundef !15
   br label %_RINvYINtNtNtCshzWfHUSfYae_4core5slice4iter4IterNtNtCsd9Lm8bEdjjY_5salsa12active_query11ActiveQueryENtNtNtNtBa_4iter6traits12double_ended19DoubleEndedIterator5rfolduNCINvNtNtB1F_8adapters3map8map_foldRBJ_NtBL_13CapturedQueryuNCNCNCNvMs7_BL_NtBL_9Backtrace7capture000NCINvNvNtNtB1D_8iterator8Iterator8for_each4callB3f_NCINvMsk_NtCsbSS6DM8SDEO_5alloc3vecINtB5d_3VecB3f_E14extend_trustedINtB2H_3MapINtNtB2J_3rev3RevB3_EB3A_EE0E0E0EBN_.exit
 
 .lr.ph.i:                                         ; preds = %bb.a
@@ -662,7 +666,7 @@ bb.a:
   br i1 %i.l, label %bb.b, label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %bb.a
-  %.pre.i.i = load ptr, ptr %i.d, align 8, !alias.scope !373
+  %.pre.i.i = load ptr, ptr %i.d, align 8, !alias.scope !373, !nonnull !15, !noundef !15
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -679,7 +683,7 @@ bb.b:                                             ; preds = %bb.a
   %i.v = load i8, ptr %i.u, align 1, !range !16, !alias.scope !374
   %i.w = icmp eq i8 %i.v, 2
   %or.cond7.i.i = select i1 %or.cond.i.i, i1 %i.w, i1 false
-  %.pre27.i.i = load ptr, ptr %i.d, align 8, !alias.scope !373 ; 3 uses
+  %.pre27.i.i = load ptr, ptr %i.d, align 8, !alias.scope !373, !nonnull !15, !noundef !15 ; 3 uses
   br i1 %or.cond7.i.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %bb.b, %._crit_edge.i.i
@@ -825,7 +829,7 @@ bb.a:
   br i1 %i.m, label %bb.b, label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %bb.a
-  %.pre.i = load ptr, ptr %i.d, align 8, !alias.scope !383
+  %.pre.i = load ptr, ptr %i.d, align 8, !alias.scope !383, !nonnull !15, !noundef !15
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -842,7 +846,7 @@ bb.b:                                             ; preds = %bb.a
   %i.w = load i8, ptr %i.v, align 1, !range !16, !alias.scope !384
   %i.x = icmp eq i8 %i.w, 2
   %or.cond7.i = select i1 %or.cond.i, i1 %i.x, i1 false
-  %.pre27.i = load ptr, ptr %i.d, align 8, !alias.scope !383 ; 3 uses
+  %.pre27.i = load ptr, ptr %i.d, align 8, !alias.scope !383, !nonnull !15, !noundef !15 ; 3 uses
   br i1 %or.cond7.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %bb.b, %._crit_edge.i

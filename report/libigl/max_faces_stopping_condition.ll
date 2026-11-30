@@ -99,7 +99,7 @@ bb.a:
   %i.a = load i32, ptr %0, align 8, !tbaa !16     ; 2 uses
   %i.b = icmp slt i32 %.val17, %i.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.d = load ptr, ptr %i.c, align 8, !tbaa !17   ; 3 uses
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !17, !nonnull !18, !align !19 ; 3 uses
   %i.e = load i32, ptr %i.d, align 4, !tbaa !11   ; 2 uses
   br i1 %i.b, label %bb.b, label %._crit_edge.i.i
 
@@ -123,7 +123,7 @@ bb.c:                                             ; preds = %._crit_edge.i.i
 "_ZSt10__invoke_rIbRZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS4_IiLin1ELin1ELi0ELin1ELin1EEESA_RKNS4_IiLin1ELi1ELi0ELin1ELi1EEESA_SA_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISG_SaISG_EESt7greaterISG_EESD_S7_iiiiiEEE3$_0JS7_SA_SA_SD_SA_SA_SO_SD_S7_iiiiiEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESV_E4typeEOSW_DpOSX_.exit": ; preds = %._crit_edge.i.i, %bb.c
   %i.k = phi i32 [ %i.j, %bb.c ], [ %i.g, %._crit_edge.i.i ]
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.m = load i32, ptr %i.l, align 4, !tbaa !18
+  %i.m = load i32, ptr %i.l, align 4, !tbaa !20
   %i.n = icmp sle i32 %i.k, %i.m
   ret i1 %i.n
 }
@@ -138,7 +138,7 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  store ptr @"_ZTIZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS3_IiLin1ELin1ELi0ELin1ELin1EEES9_RKNS3_IiLin1ELi1ELi0ELin1ELi1EEES9_S9_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISF_SaISF_EESt7greaterISF_EESC_S6_iiiiiEEE3$_0", ptr %0, align 8, !tbaa !20
+  store ptr @"_ZTIZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS3_IiLin1ELin1ELi0ELin1ELin1EEES9_RKNS3_IiLin1ELi1ELi0ELin1ELi1EEES9_S9_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISF_SaISF_EESt7greaterISF_EESC_S6_iiiiiEEE3$_0", ptr %0, align 8, !tbaa !22
   br label %"_ZNSt14_Function_base13_Base_managerIZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS5_IiLin1ELin1ELi0ELin1ELin1EEESB_RKNS5_IiLin1ELi1ELi0ELin1ELi1EEESB_SB_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISH_SaISH_EESt7greaterISH_EESE_S8_iiiiiEEE3$_0E10_M_managerERSt9_Any_dataRKSV_St18_Manager_operation.exit"
 
 bb.c:                                             ; preds = %bb.a
@@ -146,7 +146,7 @@ bb.c:                                             ; preds = %bb.a
   br label %"_ZNSt14_Function_base13_Base_managerIZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS5_IiLin1ELin1ELi0ELin1ELin1EEESB_RKNS5_IiLin1ELi1ELi0ELin1ELi1EEESB_SB_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISH_SaISH_EESt7greaterISH_EESE_S8_iiiiiEEE3$_0E10_M_managerERSt9_Any_dataRKSV_St18_Manager_operation.exit"
 
 bb.d:                                             ; preds = %bb.a
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull readonly align 8 dereferenceable(16) %1, i64 16, i1 false), !tbaa.struct !22
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull readonly align 8 dereferenceable(16) %1, i64 16, i1 false), !tbaa.struct !24
   br label %"_ZNSt14_Function_base13_Base_managerIZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS5_IiLin1ELin1ELi0ELin1ELin1EEESB_RKNS5_IiLin1ELi1ELi0ELin1ELi1EEESB_SB_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISH_SaISH_EESt7greaterISH_EESE_S8_iiiiiEEE3$_0E10_M_managerERSt9_Any_dataRKSV_St18_Manager_operation.exit"
 
 "_ZNSt14_Function_base13_Base_managerIZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS5_IiLin1ELin1ELi0ELin1ELin1EEESB_RKNS5_IiLin1ELi1ELi0ELin1ELi1EEESB_SB_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISH_SaISH_EESt7greaterISH_EESE_S8_iiiiiEEE3$_0E10_M_managerERSt9_Any_dataRKSV_St18_Manager_operation.exit": ; preds = %bb.a, %bb.d, %bb.c, %bb.b
@@ -188,9 +188,11 @@ attributes #8 = { noreturn nounwind }
 !15 = !{!"_ZTSZN3igl28max_faces_stopping_conditionERiiiRSt8functionIFbRKN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEERKNS3_IiLin1ELin1ELi0ELin1ELin1EEES9_RKNS3_IiLin1ELi1ELi0ELin1ELi1EEES9_S9_RKSt14priority_queueISt5tupleIJdiiEESt6vectorISF_SaISF_EESt7greaterISF_EESC_S6_iiiiiEEE3$_0", !6, i64 0, !6, i64 4, !12, i64 8}
 !16 = !{!15, !6, i64 0}
 !17 = !{!15, !12, i64 8}
-!18 = !{!15, !6, i64 4}
-!19 = !{!"p1 _ZTSSt9type_info", !9, i64 0}
-!20 = !{!19, !19, i64 0}
-!21 = !{!12, !12, i64 0}
-!22 = !{i64 0, i64 4, !11, i64 4, i64 4, !11, i64 8, i64 8, !21}
+!18 = !{}
+!19 = !{i64 4}
+!20 = !{!15, !6, i64 4}
+!21 = !{!"p1 _ZTSSt9type_info", !9, i64 0}
+!22 = !{!21, !21, i64 0}
+!23 = !{!12, !12, i64 0}
+!24 = !{i64 0, i64 4, !11, i64 4, i64 4, !11, i64 8, i64 8, !23}
 end_hunk_0

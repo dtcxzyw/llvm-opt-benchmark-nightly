@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %._crit_edge
   br i1 %.not.i2, label %.noexc3, label %._crit_edge
 
 ._crit_edge55.loopexit:                           ; preds = %_RNvMsa_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre66 = load i64, ptr %i.d, align 8, !alias.scope !67
+  %.pre66 = load i64, ptr %i.d, align 8, !alias.scope !67, !noundef !5
   br label %._crit_edge55
 
 ._crit_edge55:                                    ; preds = %._crit_edge55.loopexit, %_RINvMsa_NtCs3gpiEk3WpjL_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCs6Po7BT7Nknu_5alloc5alloc6GlobalECsj34PGqTgg0L_16deltalake_lakefs.exit
@@ -570,14 +570,13 @@ bb.y:                                             ; preds = %bb.r
   unreachable
 
 _RNvMsa_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.w
-  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !75
-  %.pre.i.fr = freeze i64 %.pre.i                 ; 3 uses
-  %.pre13.i = add i64 %.pre.i.fr, 1
+  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !75, !noundef !5 ; 3 uses
+  %.pre13.i = add i64 %.pre.i, 1
   %i.gv = lshr i64 %.pre13.i, 3
   %i.gw = mul nuw i64 %i.gv, 7
-  %i.gx = icmp ult i64 %.pre.i.fr, 8
-  %spec.select = select i1 %i.gx, i64 %.pre.i.fr, i64 %i.gw
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !75
+  %i.gx = icmp ult i64 %.pre.i, 8
+  %spec.select = select i1 %i.gx, i64 %.pre.i, i64 %i.gw
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !75, !noundef !5
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNvMsa_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCs3gpiEk3WpjL_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread

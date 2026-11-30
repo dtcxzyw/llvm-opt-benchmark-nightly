@@ -205,9 +205,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -278,7 +277,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -681,9 +680,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -754,7 +752,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -1157,9 +1155,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -1230,7 +1227,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -1633,9 +1630,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -1706,7 +1702,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -2109,9 +2105,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -2182,7 +2177,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -2585,9 +2580,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -2658,7 +2652,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -3061,9 +3055,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -3134,7 +3127,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -3537,9 +3530,8 @@ bb.bj:                                            ; preds = %bb.bi
 
 bb.bk:                                            ; preds = %bb.bj
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #20
-  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
-  %.pre149.fr = freeze i8 %.pre149
-  %i.fu = trunc i8 %.pre149.fr to i1              ; 2 uses
+  %.pre149 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
+  %i.fu = trunc nuw i8 %.pre149 to i1             ; 2 uses
   %. = select i1 %i.fu, i64 872, i64 1288
   %.174 = select i1 %i.fu, i64 1080, i64 1496
   br label %.thread166
@@ -3610,7 +3602,7 @@ bb.bp:                                            ; preds = %bb.bj
 .peel.next121:                                    ; preds = %bb.bm, %bb.br
   %.0114 = phi i32 [ %i.gk, %bb.br ], [ 3, %bb.bm ] ; 4 uses
   %.pre152 = load i32, ptr %i.fn, align 8, !tbaa !50
-  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153
+  %.pre151 = load i8, ptr %i.z, align 4, !tbaa !27, !range !153, !noundef !70
   %i.ge = trunc nuw i8 %.pre151 to i1             ; 2 uses
   %.v = select i1 %i.ge, i64 872, i64 1288
   %i.gf = getelementptr inbounds nuw i8, ptr %0, i64 %.v
@@ -4013,7 +4005,7 @@ _ZNSt6vectorIN2cv3VecIfLi1EEESaIS2_EEC2EmRKS3_.exit.thread: ; preds = %_ZNSt6vec
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.z = sext i32 %i.v to i64
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !748
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !748, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge60:                                    ; preds = %._crit_edge, %_ZNSt6vectorIN2cv3VecIfLi1EEESaIS2_EEC2EmRKS3_.exit
@@ -4236,7 +4228,7 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 248
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.pre = load ptr, ptr %i.l, align 8, !tbaa !163
+  %.pre = load ptr, ptr %i.l, align 8, !tbaa !163, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge102:                                   ; preds = %._crit_edge, %bb.a
@@ -4639,7 +4631,7 @@ _ZNSt6vectorIN2cv3VecIfLi2EEESaIS2_EEC2EmRKS3_.exit.thread: ; preds = %_ZNSt6vec
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.z = sext i32 %i.v to i64
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !811
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !811, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge66:                                    ; preds = %._crit_edge, %_ZNSt6vectorIN2cv3VecIfLi2EEESaIS2_EEC2EmRKS3_.exit
@@ -4863,7 +4855,7 @@ bb.a:
   %.sroa_idx22.i = getelementptr inbounds nuw i8, ptr %i.h, i64 4
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 248
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.pre = load ptr, ptr %i.l, align 8, !tbaa !175
+  %.pre = load ptr, ptr %i.l, align 8, !tbaa !175, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge136:                                   ; preds = %._crit_edge, %bb.a
@@ -5266,7 +5258,7 @@ _ZNSt6vectorIN2cv3VecIfLi3EEESaIS2_EEC2EmRKS3_.exit.thread: ; preds = %_ZNSt6vec
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.z = sext i32 %i.v to i64
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !860
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !860, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge61:                                    ; preds = %._crit_edge, %_ZNSt6vectorIN2cv3VecIfLi3EEESaIS2_EEC2EmRKS3_.exit
@@ -5495,7 +5487,7 @@ bb.a:
   %.sroa.10.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 248
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.pre = load ptr, ptr %i.l, align 8, !tbaa !186
+  %.pre = load ptr, ptr %i.l, align 8, !tbaa !186, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge112:                                   ; preds = %._crit_edge, %bb.a
@@ -5898,7 +5890,7 @@ _ZNSt6vectorIN2cv3VecIfLi4EEESaIS2_EEC2EmRKS3_.exit.thread: ; preds = %_ZNSt6vec
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.z = sext i32 %i.v to i64
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !982
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !982, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge63:                                    ; preds = %._crit_edge, %_ZNSt6vectorIN2cv3VecIfLi4EEESaIS2_EEC2EmRKS3_.exit
@@ -6100,7 +6092,7 @@ bb.a:
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 248
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.pre = load ptr, ptr %i.l, align 8, !tbaa !197
+  %.pre = load ptr, ptr %i.l, align 8, !tbaa !197, !nonnull !70, !align !71
   br label %bb.b
 
 ._crit_edge125:                                   ; preds = %._crit_edge, %bb.a

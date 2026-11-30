@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %.critedge
   %i.ai = call i32 @sacctmgr_set_qos_rec(ptr noundef %4, ptr noundef %i.ad, ptr noundef nonnull %i.af, i32 noundef %i.ag, i32 noundef %i.ah, ptr noundef nonnull %i.c)
   %.not38 = icmp eq i32 %i.ai, 0
   %spec.select = select i1 %.not38, i32 %.043, i32 1
-  %.pre = load i8, ptr %i.c, align 1, !range !13
+  %.pre = load i8, ptr %i.c, align 1, !range !13, !noundef !14
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.f, %bb.g
@@ -605,7 +605,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.t = add nsw i32 %i.s, 1                      ; 3 uses
   store i32 %i.t, ptr %i.a, align 4
   %i.u = icmp slt i32 %i.t, %0
-  br i1 %i.u, label %.lr.ph, label %._crit_edge, !llvm.loop !14
+  br i1 %i.u, label %.lr.ph, label %._crit_edge, !llvm.loop !15
 
 ._crit_edge:                                      ; preds = %bb.d, %bb.a
   %i.v = load i32, ptr @exit_code, align 4
@@ -766,14 +766,14 @@ bb.z:                                             ; preds = %bb.w
   %i.bg = add nuw nsw i32 %.098, 1
   %i.bh = tail call ptr @list_next(ptr noundef %i.az) #9 ; 2 uses
   %.not84 = icmp eq ptr %i.bh, null
-  br i1 %.not84, label %._crit_edge100, label %.lr.ph99, !llvm.loop !15
+  br i1 %.not84, label %._crit_edge100, label %.lr.ph99, !llvm.loop !16
 
 ._crit_edge100:                                   ; preds = %.lr.ph99, %.preheader
   tail call void @list_iterator_reset(ptr noundef %i.az) #9
   %putchar = tail call i32 @putchar(i32 10)       ; 0 uses
   %i.bi = tail call ptr @list_next(ptr noundef %i.ay) #9 ; 2 uses
   %.not82 = icmp eq ptr %i.bi, null
-  br i1 %.not82, label %._crit_edge102, label %.preheader, !llvm.loop !16
+  br i1 %.not82, label %._crit_edge102, label %.preheader, !llvm.loop !17
 
 ._crit_edge102:                                   ; preds = %._crit_edge100, %bb.z
   tail call void @list_iterator_destroy(ptr noundef %i.az) #9
@@ -1033,7 +1033,7 @@ bb.ab:                                            ; preds = %.lr.ph
 bb.ac:                                            ; preds = %bb.ab, %.lr.ph
   %i.cx = call ptr @list_next(ptr noundef %i.cs) #9 ; 2 uses
   %.not109 = icmp eq ptr %i.cx, null
-  br i1 %.not109, label %._crit_edge, label %.lr.ph, !llvm.loop !17
+  br i1 %.not109, label %._crit_edge, label %.lr.ph, !llvm.loop !18
 
 ._crit_edge:                                      ; preds = %bb.ac, %bb.aa
   call void @list_iterator_destroy(ptr noundef %i.cs) #9
@@ -1090,7 +1090,7 @@ bb.ai:                                            ; preds = %bb.i, %bb.d, %bb.ae
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %1, %lftr.wideiv
-  br i1 %exitcond.not, label %.loopexit, label %bb.d, !llvm.loop !18
+  br i1 %exitcond.not, label %.loopexit, label %bb.d, !llvm.loop !19
 
 .loopexit:                                        ; preds = %bb.ai, %bb.c, %bb.ah
   %.081122 = phi i32 [ %.081126, %bb.ah ], [ 0, %bb.c ], [ %.3.ph, %bb.ai ]
@@ -1188,7 +1188,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.b
   %i.z = add nsw i32 %i.y, 1                      ; 3 uses
   store i32 %i.z, ptr %i.a, align 4
   %i.aa = icmp slt i32 %i.z, %0
-  br i1 %i.aa, label %.lr.ph, label %._crit_edge, !llvm.loop !19
+  br i1 %i.aa, label %.lr.ph, label %._crit_edge, !llvm.loop !20
 
 ._crit_edge:                                      ; preds = %bb.f
   %i.ab = icmp eq i32 %.156, 0
@@ -1259,7 +1259,7 @@ bb.o:                                             ; preds = %bb.n
   %i.as = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.78, ptr noundef nonnull %i.ar) ; 0 uses
   %i.at = tail call ptr @list_next(ptr noundef %i.ap) #9 ; 2 uses
   %.not78 = icmp eq ptr %i.at, null
-  br i1 %.not78, label %._crit_edge108, label %.lr.ph107, !llvm.loop !20
+  br i1 %.not78, label %._crit_edge108, label %.lr.ph107, !llvm.loop !21
 
 .thread90:                                        ; preds = %bb.n
   %puts76 = tail call i32 @puts(ptr nonnull dereferenceable(1) @str.4) ; 0 uses
@@ -1375,7 +1375,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.t = add nsw i32 %i.s, 1                      ; 3 uses
   store i32 %i.t, ptr %i.a, align 4
   %i.u = icmp slt i32 %i.t, %0
-  br i1 %i.u, label %.lr.ph, label %._crit_edge, !llvm.loop !21
+  br i1 %i.u, label %.lr.ph, label %._crit_edge, !llvm.loop !22
 
 ._crit_edge:                                      ; preds = %bb.d
   switch i32 %i.r, label %bb.f [
@@ -1450,7 +1450,7 @@ bb.l:                                             ; preds = %bb.k
   %i.al = load ptr, ptr @g_qos_list, align 8
   %i.am = tail call i32 @str_2_slurmdb_qos(ptr noundef %i.al, ptr noundef nonnull %i.ak) #9 ; 2 uses
   %i.an = icmp eq i32 %i.am, -2
-  br i1 %i.an, label %bb.n, label %bb.m, !llvm.loop !22
+  br i1 %i.an, label %bb.n, label %bb.m, !llvm.loop !23
 
 bb.m:                                             ; preds = %.lr.ph.i
   %i.ao = tail call ptr (ptr, ...) @xstrdup_printf(ptr noundef nonnull @.str.118, i32 noundef %i.am) #9
@@ -1538,7 +1538,7 @@ bb.v:                                             ; preds = %bb.t
 bb.w:                                             ; preds = %bb.v, %bb.u, %bb.s
   %i.bt = call ptr @list_next(ptr noundef %i.av) #9 ; 2 uses
   %.not45.i = icmp eq ptr %i.bt, null
-  br i1 %.not45.i, label %_isdefault.exit, label %.lr.ph52.i, !llvm.loop !23
+  br i1 %.not45.i, label %_isdefault.exit, label %.lr.ph52.i, !llvm.loop !24
 
 _isdefault.exit:                                  ; preds = %bb.w, %bb.r
   call void @list_iterator_destroy(ptr noundef %i.av) #9
@@ -1566,7 +1566,7 @@ bb.x:                                             ; preds = %bb.j
   %i.ce = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.cd, ptr noundef nonnull @.str.101, ptr noundef nonnull %i.cc) #10 ; 0 uses
   %i.cf = tail call ptr @list_next(ptr noundef %i.bx) #9 ; 2 uses
   %.not67 = icmp eq ptr %i.cf, null
-  br i1 %.not67, label %._crit_edge81, label %.lr.ph80, !llvm.loop !24
+  br i1 %.not67, label %._crit_edge81, label %.lr.ph80, !llvm.loop !25
 
 ._crit_edge81:                                    ; preds = %.lr.ph80, %bb.x
   %i.cg = load ptr, ptr @db_conn, align 8
@@ -1590,7 +1590,7 @@ bb.y:                                             ; preds = %.sink.split, %bb.j
   %i.cl = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.78, ptr noundef nonnull %i.ck) ; 0 uses
   %i.cm = call ptr @list_next(ptr noundef %i.ci) #9 ; 2 uses
   %.not62 = icmp eq ptr %i.cm, null
-  br i1 %.not62, label %._crit_edge85, label %.lr.ph84, !llvm.loop !25
+  br i1 %.not62, label %._crit_edge85, label %.lr.ph84, !llvm.loop !26
 
 ._crit_edge85:                                    ; preds = %.lr.ph84, %bb.y
   call void @list_iterator_destroy(ptr noundef %i.ci) #9
@@ -1733,7 +1733,7 @@ attributes #13 = { nounwind willreturn memory(none) }
 !11 = distinct !{!11, !8, !9}
 !12 = distinct !{!12, !8, !9}
 !13 = !{i8 0, i8 2}
-!14 = distinct !{!14, !8, !9}
+!14 = !{}
 !15 = distinct !{!15, !8, !9}
 !16 = distinct !{!16, !8, !9}
 !17 = distinct !{!17, !8, !9}
@@ -1745,4 +1745,5 @@ attributes #13 = { nounwind willreturn memory(none) }
 !23 = distinct !{!23, !8, !9}
 !24 = distinct !{!24, !8, !9}
 !25 = distinct !{!25, !8, !9}
+!26 = distinct !{!26, !8, !9}
 end_hunk_1

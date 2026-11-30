@@ -204,9 +204,8 @@ bb.i:                                             ; preds = %bb.h
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %.pre = load i64, ptr %i.j, align 8, !range !8
-  %.pre.fr = freeze i64 %.pre
-  %i.ag = icmp eq i64 %.pre.fr, -1
+  %.pre = load i64, ptr %i.j, align 8, !range !8, !noundef !4
+  %i.ag = icmp eq i64 %.pre, -1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   %i.ah = getelementptr inbounds nuw i8, ptr %i.j, i64 8

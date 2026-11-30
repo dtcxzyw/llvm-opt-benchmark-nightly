@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %._crit_edge
   br i1 %.not.i1, label %.noexc2, label %._crit_edge
 
 ._crit_edge54.loopexit:                           ; preds = %_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre65 = load i64, ptr %i.d, align 8, !alias.scope !115
+  %.pre65 = load i64, ptr %i.d, align 8, !alias.scope !115, !noundef !41
   br label %._crit_edge54
 
 ._crit_edge54:                                    ; preds = %._crit_edge54.loopexit, %_RINvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCsbSS6DM8SDEO_5alloc5alloc6GlobalECs1nWGUjlayfI_19ra_ap_rustc_type_ir.exit
@@ -568,7 +568,7 @@ _RNvNtCshzWfHUSfYae_4core3ptr25swap_nonoverlapping_bytes.exit.i: ; preds = %bb.z
   %.sroa.02.0.copyload.i.i.i.i = load i32, ptr %i.gv, align 1, !alias.scope !127
   store i32 %.sroa.02.0.copyload.i.i.i.i, ptr %i.ep, align 1, !alias.scope !126
   store i32 %.sroa.0.0.copyload.i.i.i.i, ptr %i.gv, align 1, !alias.scope !127
-  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !128
+  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !128, !nonnull !41, !noundef !41
   br label %bb.t
 
 bb.aa:                                            ; preds = %bb.y, %bb.x, %.lr.ph.i13
@@ -582,14 +582,13 @@ bb.ab:                                            ; preds = %bb.u
   unreachable
 
 _RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.aa
-  %.pre13.i = load i64, ptr %i.h, align 8, !alias.scope !121
-  %.pre13.i.fr = freeze i64 %.pre13.i             ; 3 uses
-  %.pre14.i = add i64 %.pre13.i.fr, 1
+  %.pre13.i = load i64, ptr %i.h, align 8, !alias.scope !121, !noundef !41 ; 3 uses
+  %.pre14.i = add i64 %.pre13.i, 1
   %i.gx = lshr i64 %.pre14.i, 3
   %i.gy = mul nuw i64 %i.gx, 7
-  %i.gz = icmp ult i64 %.pre13.i.fr, 8
-  %spec.select = select i1 %i.gz, i64 %.pre13.i.fr, i64 %i.gy
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !121
+  %i.gz = icmp ult i64 %.pre13.i, 8
+  %spec.select = select i1 %i.gz, i64 %.pre13.i, i64 %i.gy
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !121, !noundef !41
   br label %bb.ac
 
 bb.ac:                                            ; preds = %_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCsfjX3T6UU9IB_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -693,7 +692,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !138
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !138, !nonnull !41
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -717,7 +716,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !138, !noundef !41
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !138
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !138
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !138, !nonnull !41
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i
@@ -854,12 +853,16 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.g
 
 bb.g:                                             ; preds = %.lr.ph, %bb.o
-  %.sroa.9.069 = phi ptr [ %.sroa.4.0.copyload, %.lr.ph ], [ %.sroa.9.1, %bb.o ] ; 2 uses
+  %.sroa.9.069 = phi ptr [ %.sroa.4.0.copyload, %.lr.ph ], [ %.sroa.9.1, %bb.o ] ; 3 uses
   %.sroa.12.068 = phi ptr [ %.sroa.522.0.copyload, %.lr.ph ], [ %.sroa.12.1, %bb.o ] ; 2 uses
   %.sroa.1419.067 = phi i16 [ %.sroa.723.0.copyload, %.lr.ph ], [ %i.q, %bb.o ] ; 2 uses
   %.sroa.1620.066 = phi i64 [ %.sroa.924.0.copyload, %.lr.ph ], [ %i.t, %bb.o ]
   %.not11.i.i = icmp eq i16 %.sroa.1419.067, 0
-  br i1 %.not11.i.i, label %.lr.ph.i.i, label %.loopexit
+  br i1 %.not11.i.i, label %.lr.ph.i.i, label %._crit_edge18.i.i
+
+._crit_edge18.i.i:                                ; preds = %bb.g
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.9.069) ]
+  br label %.loopexit
 
 .lr.ph.i.i:                                       ; preds = %bb.g, %.lr.ph.i.i
   %i.g = phi ptr [ %i.k, %.lr.ph.i.i ], [ %.sroa.12.068, %bb.g ] ; 2 uses
@@ -885,10 +888,10 @@ bb.i:                                             ; preds = %bb.h
   call void @_RNvCsiZ68L5R9VjM_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.3.0.copyload, i64 noundef %.sroa.2.0.copyload, i64 noundef range(i64 1, -9223372036854775807) %.sroa.021.0.copyload) #22, !noalias !174
   br label %bb.p
 
-.loopexit:                                        ; preds = %.lr.ph.i.i, %bb.g
-  %.sroa.12.1 = phi ptr [ %.sroa.12.068, %bb.g ], [ %i.k, %.lr.ph.i.i ]
-  %.sroa.9.1 = phi ptr [ %.sroa.9.069, %bb.g ], [ %i.j, %.lr.ph.i.i ] ; 2 uses
-  %.lcssa.i.i = phi i16 [ %.sroa.1419.067, %bb.g ], [ %.cast.i.i, %.lr.ph.i.i ] ; 3 uses
+.loopexit:                                        ; preds = %.lr.ph.i.i, %._crit_edge18.i.i
+  %.sroa.12.1 = phi ptr [ %.sroa.12.068, %._crit_edge18.i.i ], [ %i.k, %.lr.ph.i.i ]
+  %.sroa.9.1 = phi ptr [ %.sroa.9.069, %._crit_edge18.i.i ], [ %i.j, %.lr.ph.i.i ] ; 2 uses
+  %.lcssa.i.i = phi i16 [ %.sroa.1419.067, %._crit_edge18.i.i ], [ %.cast.i.i, %.lr.ph.i.i ] ; 3 uses
   %i.n = add i16 %.lcssa.i.i, -1
   %i.o = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.lcssa.i.i, i1 true)
   %i.p = zext nneg i16 %i.o to i64
@@ -963,7 +966,7 @@ bb.m:                                             ; preds = %._crit_edge.i.i.i
   %i.an = zext nneg i16 %i.am to i64              ; 2 uses
   call void @llvm.assume(i1 %.not.i6.i.i.i)
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i11, i64 %i.an
-  %.pre.i.i12 = load i8, ptr %.phi.trans.insert.i.i, align 1, !noalias !180
+  %.pre.i.i12 = load i8, ptr %.phi.trans.insert.i.i, align 1, !noalias !180, !noundef !41
   br label %_RNvMs6_NtCsfjX3T6UU9IB_9hashbrown3rawINtB5_8RawTableTNtNtNtCs1nWGUjlayfI_19ra_ap_rustc_type_ir12search_graph5stack10StackDepthNtBT_10HeadUsagesEE14insert_no_growBV_.exit.i
 
 .lr.ph.i.i.i:                                     ; preds = %bb.l, %.lr.ph.i.i.i

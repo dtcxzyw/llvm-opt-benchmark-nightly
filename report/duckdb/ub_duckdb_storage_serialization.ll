@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %i.u = load i64, ptr %i.t, align 8, !tbaa !1469
   store i64 %i.u, ptr %i.l, align 8, !tbaa !1469
   store ptr %i.o, ptr %i.a, align 8, !tbaa !1524
-  %.pre = load ptr, ptr %i.f, align 8, !tbaa !2114
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !2114, !nonnull !1092, !align !1500
   %.pre7 = load ptr, ptr %2, align 8, !tbaa !2109
   br label %bb.h
 

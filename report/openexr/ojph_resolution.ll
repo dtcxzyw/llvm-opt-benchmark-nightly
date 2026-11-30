@@ -205,9 +205,8 @@ bb.g:                                             ; preds = %.lr.ph127
   %i.av = trunc nuw i8 %i.au to i1
   %.phi.trans.insert157 = getelementptr inbounds nuw [16 x i8], ptr %.pre162, i64 %indvars.iv149 ; 2 uses
   %.phi.trans.insert158 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert157, i64 8
-  %.pre159 = load i8, ptr %.phi.trans.insert158, align 8, !tbaa !96, !range !84
-  %.pre159.fr = freeze i8 %.pre159
-  %i.aw = trunc i8 %.pre159.fr to i1              ; 2 uses
+  %.pre159 = load i8, ptr %.phi.trans.insert158, align 8, !tbaa !96, !range !84, !noundef !85
+  %i.aw = trunc nuw i8 %.pre159 to i1             ; 2 uses
   br i1 %i.av, label %.thread, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
@@ -580,9 +579,8 @@ bb.v:                                             ; preds = %.lr.ph120
   %i.ie = trunc nuw i8 %i.id to i1
   %.phi.trans.insert = getelementptr inbounds nuw [16 x i8], ptr %.pre156, i64 %indvars.iv ; 2 uses
   %.phi.trans.insert152 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert, i64 8
-  %.pre153 = load i8, ptr %.phi.trans.insert152, align 8, !tbaa !96, !range !84
-  %.pre153.fr = freeze i8 %.pre153
-  %i.if = trunc i8 %.pre153.fr to i1              ; 2 uses
+  %.pre153 = load i8, ptr %.phi.trans.insert152, align 8, !tbaa !96, !range !84, !noundef !85
+  %i.if = trunc nuw i8 %.pre153 to i1             ; 2 uses
   br i1 %i.ie, label %.thread89, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
@@ -985,9 +983,8 @@ bb.s:                                             ; preds = %.lr.ph131
   %i.dt = trunc nuw i8 %i.ds to i1
   %.phi.trans.insert158 = getelementptr inbounds nuw [16 x i8], ptr %.pre163, i64 %indvars.iv146 ; 2 uses
   %.phi.trans.insert159 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert158, i64 8
-  %.pre160 = load i8, ptr %.phi.trans.insert159, align 8, !tbaa !96, !range !84
-  %.pre160.fr = freeze i8 %.pre160
-  %i.du = trunc i8 %.pre160.fr to i1              ; 2 uses
+  %.pre160 = load i8, ptr %.phi.trans.insert159, align 8, !tbaa !96, !range !84, !noundef !85
+  %i.du = trunc nuw i8 %.pre160 to i1             ; 2 uses
   br i1 %i.dt, label %.thread, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
@@ -1390,9 +1387,8 @@ bb.av:                                            ; preds = %.lr.ph116
   %i.mz = trunc nuw i8 %i.my to i1
   %.phi.trans.insert = getelementptr inbounds nuw [16 x i8], ptr %.pre154, i64 %indvars.iv ; 2 uses
   %.phi.trans.insert150 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert, i64 8
-  %.pre151 = load i8, ptr %.phi.trans.insert150, align 8, !tbaa !96, !range !84
-  %.pre151.fr = freeze i8 %.pre151
-  %i.na = trunc i8 %.pre151.fr to i1              ; 2 uses
+  %.pre151 = load i8, ptr %.phi.trans.insert150, align 8, !tbaa !96, !range !84, !noundef !85
+  %i.na = trunc nuw i8 %.pre151 to i1             ; 2 uses
   br i1 %i.mz, label %.thread92, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av

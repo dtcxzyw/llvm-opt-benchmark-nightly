@@ -205,12 +205,16 @@ bb.a:
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit
-  %.sroa.0.022 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.08.0.copyload, %.lr.ph.preheader ] ; 2 uses
+  %.sroa.0.022 = phi ptr [ %.sroa.0.1, %.loopexit ], [ %.sroa.08.0.copyload, %.lr.ph.preheader ] ; 3 uses
   %.sroa.6.021 = phi ptr [ %.sroa.6.1, %.loopexit ], [ %.sroa.4.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.86.020 = phi i16 [ %i.l, %.loopexit ], [ %.sroa.69.0.copyload, %.lr.ph.preheader ] ; 2 uses
   %.sroa.107.019 = phi i64 [ %i.o, %.loopexit ], [ %.sroa.810.0.copyload, %.lr.ph.preheader ]
   %.not11.i.i = icmp eq i16 %.sroa.86.020, 0
-  br i1 %.not11.i.i, label %.lr.ph.i.i, label %.loopexit
+  br i1 %.not11.i.i, label %.lr.ph.i.i, label %._crit_edge18.i.i
+
+._crit_edge18.i.i:                                ; preds = %.lr.ph
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.022) ]
+  br label %.loopexit
 
 .lr.ph.i.i:                                       ; preds = %.lr.ph, %.lr.ph.i.i
   %i.d = phi ptr [ %i.h, %.lr.ph.i.i ], [ %.sroa.6.021, %.lr.ph ] ; 2 uses
@@ -223,10 +227,10 @@ bb.a:
   %.not.i.i = icmp eq i16 %.cast.i.i, 0
   br i1 %.not.i.i, label %.lr.ph.i.i, label %.loopexit
 
-.loopexit:                                        ; preds = %.lr.ph.i.i, %.lr.ph
-  %.sroa.6.1 = phi ptr [ %.sroa.6.021, %.lr.ph ], [ %i.h, %.lr.ph.i.i ]
-  %.sroa.0.1 = phi ptr [ %.sroa.0.022, %.lr.ph ], [ %i.g, %.lr.ph.i.i ] ; 2 uses
-  %.lcssa.i.i = phi i16 [ %.sroa.86.020, %.lr.ph ], [ %.cast.i.i, %.lr.ph.i.i ] ; 3 uses
+.loopexit:                                        ; preds = %.lr.ph.i.i, %._crit_edge18.i.i
+  %.sroa.6.1 = phi ptr [ %.sroa.6.021, %._crit_edge18.i.i ], [ %i.h, %.lr.ph.i.i ]
+  %.sroa.0.1 = phi ptr [ %.sroa.0.022, %._crit_edge18.i.i ], [ %i.g, %.lr.ph.i.i ] ; 2 uses
+  %.lcssa.i.i = phi i16 [ %.sroa.86.020, %._crit_edge18.i.i ], [ %.cast.i.i, %.lr.ph.i.i ] ; 3 uses
   %i.i = add i16 %.lcssa.i.i, -1
   %i.j = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.lcssa.i.i, i1 true)
   %i.k = zext nneg i16 %i.j to i64
@@ -629,7 +633,7 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1159)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %.pre.i = load ptr, ptr %i.b, align 8, !alias.scope !1159
+  %.pre.i = load ptr, ptr %i.b, align 8, !alias.scope !1159, !noundef !32
   br label %bb.b
 
 bb.b:                                             ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc4sync3ArcINtNtNtNtCs8CRAYtH5WmW_12futures_util6stream17futures_unordered4task4TaskINtNtB1l_15futures_ordered12OrderWrapperINtNtNtNtCskQDtHcQtBkN_5tokio7runtime4task4join10JoinHandleINtNtB4_6result6ResultNtCsjyY8HP3IvQ6_12object_store10ListResultNtB4o_5ErrorEEEEEECs7p2uQeJxui2_9deltalake.exit.i, %bb.a
@@ -780,7 +784,7 @@ bb.a:
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1180)
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
-  %.pre.i = load ptr, ptr %i.b, align 8, !alias.scope !1180
+  %.pre.i = load ptr, ptr %i.b, align 8, !alias.scope !1180, !noundef !32
   br label %bb.b
 
 bb.b:                                             ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc4sync3ArcINtNtNtNtCs8CRAYtH5WmW_12futures_util6stream17futures_unordered4task4TaskINtNtB1l_15futures_ordered12OrderWrapperNCNCNCNvMNtNtCs14kWLkQVSKO_14deltalake_core6kernel8snapshotNtB3c_8Snapshot12commit_infos0s0_00EEEECs7p2uQeJxui2_9deltalake.exit.i, %bb.a
@@ -1183,7 +1187,7 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNt
           to label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs4lawaffTVVK_9sqlparser3ast3ddl5OwnerEECs7p2uQeJxui2_9deltalake.exit.i._RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs4lawaffTVVK_9sqlparser3ast3ddl5OwnerEEECs7p2uQeJxui2_9deltalake.exit_crit_edge unwind label %bb.i
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs4lawaffTVVK_9sqlparser3ast3ddl5OwnerEECs7p2uQeJxui2_9deltalake.exit.i._RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs4lawaffTVVK_9sqlparser3ast3ddl5OwnerEEECs7p2uQeJxui2_9deltalake.exit_crit_edge: ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs4lawaffTVVK_9sqlparser3ast3ddl5OwnerEECs7p2uQeJxui2_9deltalake.exit.i
-  %.pre = load i64, ptr %0, align 8, !range !59, !alias.scope !3552
+  %.pre = load i64, ptr %0, align 8, !range !59, !alias.scope !3552, !noundef !32
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCs6Po7BT7Nknu_5alloc3vec3VecNtNtNtCs4lawaffTVVK_9sqlparser3ast3ddl5OwnerEEECs7p2uQeJxui2_9deltalake.exit
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCs4lawaffTVVK_9sqlparser3ast4ExprEECs7p2uQeJxui2_9deltalake.exit7: ; preds = %bb.n, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtCs4lawaffTVVK_9sqlparser3ast4ExprEECs7p2uQeJxui2_9deltalake.exit4, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs4lawaffTVVK_9sqlparser3ast5IdentECs7p2uQeJxui2_9deltalake.exit
@@ -1586,13 +1590,13 @@ bb.a:
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i.i: ; preds = %bb.a
   call void @_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE8try_initB1p_(ptr noalias noundef nonnull sret([64 x i8]) align 8 captures(address) dereferenceable(64) %i.a, ptr noundef nonnull align 8 @_RNvNvXs5_NtCs7p2uQeJxui2_9deltalake5mergeNtB7_14PyMergeBuilderNtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass11PyClassImpl16lazy_type_object11TYPE_OBJECT), !noalias !5198
-  %.pre.i.i = load i64, ptr %i.a, align 8, !range !33, !noalias !5198
+  %.pre.i.i = load i64, ptr %i.a, align 8, !range !33, !noalias !5198, !noundef !32
   %i.f = trunc nuw i64 %.pre.i.i to i1
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   br i1 %i.f, label %bb.b, label %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i._RNvXs0_NtCs7p2uQeJxui2_9deltalake5mergeNtB5_14PyMergeBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i, !prof !107
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i._RNvXs0_NtCs7p2uQeJxui2_9deltalake5mergeNtB5_14PyMergeBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i: ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i.i
-  %.pre.i = load ptr, ptr %i.g, align 8, !noalias !5198
+  %.pre.i = load ptr, ptr %i.g, align 8, !noalias !5198, !nonnull !32, !align !38, !noundef !32
   br label %_RNvXs0_NtCs7p2uQeJxui2_9deltalake5mergeNtB5_14PyMergeBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit.i
 
 bb.b:                                             ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i.i
@@ -1995,7 +1999,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !6399
-  %.pre.i.i.i = load ptr, ptr %i.g, align 8, !alias.scope !6403
+  %.pre.i.i.i = load ptr, ptr %i.g, align 8, !alias.scope !6403, !noundef !32
   %i.p = icmp eq ptr %.pre.i.i.i, null
   br i1 %i.p, label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtNtCs6Po7BT7Nknu_5alloc3vec9into_iter8IntoIterINtNtB19_5boxed3BoxNtNtCs4lawaffTVVK_9sqlparser3ast4ExprEEEECs7p2uQeJxui2_9deltalake.exit22.i.i.i, label %bb.j
 
@@ -2114,8 +2118,8 @@ bb.a:
   %.sroa.9.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 48
   %.sroa.4.sroa.6.0..8.val.sroa_idx6.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %.sroa.4.sroa.7.0..8.val.sroa_idx8.i.i.i.i = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  %.pre.i.i = load i64, ptr %i.o, align 8, !alias.scope !6452, !noalias !6456
-  %.val.i.i.i.i.pre = load ptr, ptr %i.s, align 8, !noalias !6457 ; 2 uses
+  %.pre.i.i = load i64, ptr %i.o, align 8, !alias.scope !6452, !noalias !6456, !noundef !32
+  %.val.i.i.i.i.pre = load ptr, ptr %i.s, align 8, !noalias !6457, !nonnull !32, !align !38, !noundef !32 ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.val.i.i.i.i.pre, i64 15
   br label %bb.b
 
@@ -2518,7 +2522,7 @@ bb.o:                                             ; preds = %bb.p, %bb.l
           to label %bb.u unwind label %bb.c
 
 bb.p:                                             ; preds = %bb.n
-  %.pre = load ptr, ptr %i.r, align 8             ; 2 uses
+  %.pre = load ptr, ptr %i.r, align 8, !nonnull !32, !noundef !32 ; 2 uses
   br i1 %i.au, label %bb.q, label %bb.o
 
 bb.q:                                             ; preds = %bb.p
@@ -2921,7 +2925,7 @@ _RINvMNtNtCslw7hBPHc6qc_14regex_automata4util6searchNtB3_5Input8set_spanINtNtNtC
 
 ._crit_edge.i:                                    ; preds = %_RINvMNtNtCslw7hBPHc6qc_14regex_automata4util6searchNtB3_5Input8set_spanINtNtNtCsbvkFyIu7lgC_4core3ops5range5RangejEECs7p2uQeJxui2_9deltalake.exit
   %i.p = getelementptr inbounds nuw i8, ptr %i.m, i64 168
-  %i.q = load ptr, ptr %i.p, align 8, !noalias !10554 ; 6 uses
+  %i.q = load ptr, ptr %i.p, align 8, !noalias !10554, !nonnull !32, !noundef !32 ; 6 uses
   %i.r = load i64, ptr %i.q, align 8, !range !33, !noalias !10554, !noundef !32
   %i.s = trunc nuw i64 %i.r to i1
   br i1 %i.s, label %bb.a, label %_RNvMs4_NtNtCslw7hBPHc6qc_14regex_automata4meta5regexNtB5_9RegexInfo13is_impossible.exit.thread.i
@@ -2995,7 +2999,7 @@ _RNvMs2_NtNtNtCslw7hBPHc6qc_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_
   br label %bb.f
 
 _RNvMs2_NtNtNtCslw7hBPHc6qc_14regex_automata4util4pool5innerINtB5_4PoolNtNtNtBb_4meta5regex5CacheINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxDINtNtNtCsbvkFyIu7lgC_4core3ops8function2FnuEp6OutputB16_NtNtB2d_6marker4SyncNtB32_4SendNtNtNtB2d_5panic11unwind_safe13RefUnwindSafeNtB3x_10UnwindSafeEL_EE3getCs7p2uQeJxui2_9deltalake.exit.i: ; preds = %bb.e
-  %.pre = load i64, ptr %i.b, align 8, !range !33, !noalias !10553
+  %.pre = load i64, ptr %i.b, align 8, !range !33, !noalias !10553, !noundef !32
   %i.bb = trunc nuw i64 %.pre to i1
   %i.bc = load ptr, ptr %i.k, align 8, !noalias !10553, !nonnull !32, !noundef !32
   %i.bd = getelementptr inbounds nuw i8, ptr %i.j, i64 24
@@ -3398,13 +3402,13 @@ bb.a:
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i.i.i: ; preds = %bb.a
   call void @_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE8try_initB1p_(ptr noalias noundef nonnull sret([64 x i8]) align 8 captures(address) dereferenceable(64) %i.b, ptr noundef nonnull align 8 @_RNvNvXs5_NtCs7p2uQeJxui2_9deltalake5mergeNtB7_14PyMergeBuilderNtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass11PyClassImpl16lazy_type_object11TYPE_OBJECT), !noalias !10676
-  %.pre.i.i.i = load i64, ptr %i.b, align 8, !range !33, !noalias !10676
+  %.pre.i.i.i = load i64, ptr %i.b, align 8, !range !33, !noalias !10676, !noundef !32
   %i.h = trunc nuw i64 %.pre.i.i.i to i1
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   br i1 %i.h, label %.noexc14, label %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i._RNvXs0_NtCs7p2uQeJxui2_9deltalake5mergeNtB5_14PyMergeBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i.i, !prof !107
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i._RNvXs0_NtCs7p2uQeJxui2_9deltalake5mergeNtB5_14PyMergeBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i.i: ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i.i.i
-  %.pre.i.i = load ptr, ptr %i.i, align 8, !noalias !10676
+  %.pre.i.i = load ptr, ptr %i.i, align 8, !noalias !10676, !nonnull !32, !align !38, !noundef !32
   br label %_RNvXs0_NtCs7p2uQeJxui2_9deltalake5mergeNtB5_14PyMergeBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit.i.i
 
 .noexc14:                                         ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5merge14PyMergeBuilderE15get_or_try_initB1p_.exit.i.i.i
@@ -3807,13 +3811,13 @@ bb.c:                                             ; preds = %bb.a
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i.i.i: ; preds = %bb.c
   call void @_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE8try_initB1p_(ptr noalias noundef nonnull sret([64 x i8]) align 8 captures(address) dereferenceable(64) %i.f, ptr noundef nonnull align 8 @_RNvNvXs4_NtCs7p2uQeJxui2_9deltalake5queryNtB7_14PyQueryBuilderNtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass11PyClassImpl16lazy_type_object11TYPE_OBJECT), !noalias !10876
-  %.pre.i.i.i = load i64, ptr %i.f, align 8, !range !33, !noalias !10876
+  %.pre.i.i.i = load i64, ptr %i.f, align 8, !range !33, !noalias !10876, !noundef !32
   %i.u = trunc nuw i64 %.pre.i.i.i to i1
   %i.v = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
   br i1 %i.u, label %.noexc35, label %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i._RNvXs_NtCs7p2uQeJxui2_9deltalake5queryNtB4_14PyQueryBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i.i, !prof !107
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i._RNvXs_NtCs7p2uQeJxui2_9deltalake5queryNtB4_14PyQueryBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i.i: ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i.i.i
-  %.pre.i.i = load ptr, ptr %i.v, align 8, !noalias !10876
+  %.pre.i.i = load ptr, ptr %i.v, align 8, !noalias !10876, !nonnull !32, !align !38, !noundef !32
   br label %_RNvXs_NtCs7p2uQeJxui2_9deltalake5queryNtB4_14PyQueryBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit.i.i
 
 .noexc35:                                         ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i.i.i
@@ -4075,13 +4079,13 @@ bb.c:                                             ; preds = %bb.a
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i.i.i: ; preds = %bb.c
   call void @_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE8try_initB1p_(ptr noalias noundef nonnull sret([64 x i8]) align 8 captures(address) dereferenceable(64) %i.r, ptr noundef nonnull align 8 @_RNvNvXs4_NtCs7p2uQeJxui2_9deltalake5queryNtB7_14PyQueryBuilderNtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass11PyClassImpl16lazy_type_object11TYPE_OBJECT), !noalias !10928
-  %.pre.i.i.i = load i64, ptr %i.r, align 8, !range !33, !noalias !10928
+  %.pre.i.i.i = load i64, ptr %i.r, align 8, !range !33, !noalias !10928, !noundef !32
   %i.af = trunc nuw i64 %.pre.i.i.i to i1
   %i.ag = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 2 uses
   br i1 %i.af, label %.noexc56, label %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i._RNvXs_NtCs7p2uQeJxui2_9deltalake5queryNtB4_14PyQueryBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i.i, !prof !107
 
 _RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i._RNvXs_NtCs7p2uQeJxui2_9deltalake5queryNtB4_14PyQueryBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit_crit_edge.i.i: ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i.i.i
-  %.pre.i.i = load ptr, ptr %i.ag, align 8, !noalias !10928
+  %.pre.i.i = load ptr, ptr %i.ag, align 8, !noalias !10928, !nonnull !32, !align !38, !noundef !32
   br label %_RNvXs_NtCs7p2uQeJxui2_9deltalake5queryNtB4_14PyQueryBuilderNtNtCsgbCypRs12E4_4pyo311type_object10PyTypeInfo15type_object_raw.exit.i.i
 
 .noexc56:                                         ; preds = %_RNvMs_NtNtNtCsgbCypRs12E4_4pyo35impl_7pyclass16lazy_type_objectINtB4_14LazyTypeObjectNtNtCs7p2uQeJxui2_9deltalake5query14PyQueryBuilderE15get_or_try_initB1p_.exit.i.i.i
@@ -4484,9 +4488,9 @@ bb.w:                                             ; preds = %bb.v
 
 ._crit_edge.i:                                    ; preds = %bb.w
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 104
-  %.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !alias.scope !10982
+  %.pre.i = load i64, ptr %.phi.trans.insert.i, align 8, !alias.scope !10982, !noundef !32
   %.phi.trans.insert2.i = getelementptr inbounds nuw i8, ptr %0, i64 112
-  %.pre3.i = load i64, ptr %.phi.trans.insert2.i, align 8, !alias.scope !10982
+  %.pre3.i = load i64, ptr %.phi.trans.insert2.i, align 8, !alias.scope !10982, !noundef !32
   br label %bb.y
 
 bb.x:                                             ; preds = %bb.w
@@ -4889,11 +4893,11 @@ bb.e:                                             ; preds = %.loopexit.split-lp.
           to label %.thread unwind label %bb.l
 
 _RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit: ; preds = %.loopexit.i
-  %.pre36 = load ptr, ptr %i.b, align 8           ; 2 uses
+  %.pre36 = load ptr, ptr %i.b, align 8, !nonnull !32, !noundef !32 ; 2 uses
   br i1 %i.ae, label %_RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit._crit_edge, label %_RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit.thread
 
 _RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit.thread.loopexit: ; preds = %.noexc
-  %.pre35 = load ptr, ptr %i.b, align 8, !alias.scope !11054
+  %.pre35 = load ptr, ptr %i.b, align 8, !alias.scope !11054, !nonnull !32, !noundef !32
   br label %_RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit.thread
 
 _RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit.thread: ; preds = %_RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit.thread.loopexit, %bb.c, %_RNvXse_NtCsfYVtenZkBsn_12arrow_schema6schemaNtB5_6SchemaNtNtCsbvkFyIu7lgC_4core3cmp9PartialEq2eq.exit
@@ -5296,7 +5300,7 @@ bb.a:
   %.sroa.5.0..sroa_idx.i103.i = getelementptr inbounds nuw i8, ptr %i.t, i64 16
   %i.bj = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ad, i64 8 ; 2 uses
-  %.pre = load i64, ptr %1, align 8, !range !33
+  %.pre = load i64, ptr %1, align 8, !range !33, !noundef !32
   %i.bk = trunc nuw i64 %.pre to i1
   br label %bb.b
 
@@ -5699,7 +5703,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 128 ; 3 uses
-  %.pre = load i128, ptr %1, align 16, !range !123
+  %.pre = load i128, ptr %1, align 16, !range !123, !noundef !32
   %extract.t56 = trunc nuw i128 %.pre to i1
   br label %bb.b
 
@@ -6102,7 +6106,7 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.at
   store i64 -9223372036854775787, ptr %0, align 8
-  %.pre = load ptr, ptr %i.w, align 8, !alias.scope !12295 ; 2 uses
+  %.pre = load ptr, ptr %i.w, align 8, !alias.scope !12295, !noundef !32 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   call void @llvm.experimental.noalias.scope.decl(metadata !12296)
   call void @llvm.experimental.noalias.scope.decl(metadata !12297)
@@ -6505,7 +6509,7 @@ bb.w:                                             ; preds = %bb.v
 
 bb.x:                                             ; preds = %bb.at
   store i64 5, ptr %0, align 16
-  %.pre = load ptr, ptr %i.w, align 8, !alias.scope !12345 ; 2 uses
+  %.pre = load ptr, ptr %i.w, align 8, !alias.scope !12345, !noundef !32 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   call void @llvm.experimental.noalias.scope.decl(metadata !12346)
   call void @llvm.experimental.noalias.scope.decl(metadata !12347)
@@ -6908,7 +6912,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.d, align 8, !alias.scope !13807, !nonnull !32, !noundef !32
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.b
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.f, ptr nonnull readonly align 1 %1, i64 %2, i1 false)
-  %.pre.i.i = load i64, ptr %i.a, align 8, !alias.scope !13807
+  %.pre.i.i = load i64, ptr %i.a, align 8, !alias.scope !13807, !noundef !32
   br label %_RNvMNtCs6Po7BT7Nknu_5alloc6stringNtB2_6String8push_str.exit
 
 _RNvMNtCs6Po7BT7Nknu_5alloc6stringNtB2_6String8push_str.exit: ; preds = %bb.a, %bb.b

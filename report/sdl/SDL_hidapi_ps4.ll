@@ -204,7 +204,7 @@ HIDAPI_DriverPS4_UpdateEnhancedModeOnApplicationUsage.exit.sink.split: ; preds =
 HIDAPI_DriverPS4_UpdateEnhancedModeOnApplicationUsage.exit: ; preds = %HIDAPI_DriverPS4_UpdateEnhancedModeOnApplicationUsage.exit.sink.split, %bb.i
   %i.aw = call fastcc zeroext i1 @HIDAPI_DriverPS4_InternalSendJoystickEffect(ptr noundef nonnull %0, ptr noundef nonnull %5, i32 noundef 19, i32 noundef 0, i1 noundef zeroext false), !inline_history !14 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #8
-  %.pre.pre = load i8, ptr %i.g, align 1, !range !6
+  %.pre.pre = load i8, ptr %i.g, align 1, !range !6, !noundef !7
   %i.ax = trunc nuw i8 %.pre.pre to i1
   store i32 1, ptr %i.j, align 4
   br i1 %i.ax, label %bb.n, label %HIDAPI_DriverPS4_UpdateEnhancedModeOnApplicationUsage.exit.thread
@@ -220,9 +220,8 @@ bb.n:                                             ; preds = %HIDAPI_DriverPS4_Up
   %i.bb = load i8, ptr %i.ba, align 4, !range !6, !noundef !7
   %i.bc = trunc nuw i8 %i.bb to i1
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 18
-  %i.be = load i8, ptr %i.bd, align 2, !range !6
-  %.fr = freeze i8 %i.be
-  %i.bf = trunc i8 %.fr to i1                     ; 2 uses
+  %i.be = load i8, ptr %i.bd, align 2, !range !6, !noundef !7
+  %i.bf = trunc nuw i8 %i.be to i1                ; 2 uses
   br i1 %i.bc, label %bb.o, label %.thread41
 
 bb.o:                                             ; preds = %bb.n

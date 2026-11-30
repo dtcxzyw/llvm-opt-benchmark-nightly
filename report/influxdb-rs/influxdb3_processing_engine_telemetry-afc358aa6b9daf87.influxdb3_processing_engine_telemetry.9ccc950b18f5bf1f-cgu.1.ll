@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.j
           to label %._RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry31PluginTriggerInvocationSnapshotE7reserveBF_.exit.i.i_crit_edge unwind label %bb.k, !noalias !230
 
 ._RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry31PluginTriggerInvocationSnapshotE7reserveBF_.exit.i.i_crit_edge: ; preds = %bb.l
-  %.pre = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !228
+  %.pre = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !228, !nonnull !4, !noundef !4
   br label %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry31PluginTriggerInvocationSnapshotE7reserveBF_.exit.i.i
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtCsdsDzd1zQknb_37influxdb3_processing_engine_telemetry31PluginTriggerInvocationSnapshotE7reserveBF_.exit.i.i, %bb.i
@@ -608,12 +608,16 @@ bb.a:
   br label %.lr.ph.i.i
 
 .lr.ph.i.i:                                       ; preds = %.loopexit.i.i, %.lr.ph.i.preheader.i
-  %.sroa.0.022.i.i = phi ptr [ %.sroa.0.1.i.i, %.loopexit.i.i ], [ %i.h, %.lr.ph.i.preheader.i ] ; 2 uses
+  %.sroa.0.022.i.i = phi ptr [ %.sroa.0.1.i.i, %.loopexit.i.i ], [ %i.h, %.lr.ph.i.preheader.i ] ; 3 uses
   %.sroa.6.021.i.i = phi ptr [ %.sroa.6.1.i.i, %.loopexit.i.i ], [ %i.k, %.lr.ph.i.preheader.i ] ; 2 uses
   %.sroa.86.020.i.i = phi i16 [ %i.t, %.loopexit.i.i ], [ %i.j, %.lr.ph.i.preheader.i ] ; 2 uses
   %.sroa.107.019.i.i = phi i64 [ %i.w, %.loopexit.i.i ], [ %i.f, %.lr.ph.i.preheader.i ]
   %.not11.i.i.i.i = icmp eq i16 %.sroa.86.020.i.i, 0
-  br i1 %.not11.i.i.i.i, label %.lr.ph.i.i.i.i, label %.loopexit.i.i
+  br i1 %.not11.i.i.i.i, label %.lr.ph.i.i.i.i, label %._crit_edge18.i.i.i.i
+
+._crit_edge18.i.i.i.i:                            ; preds = %.lr.ph.i.i
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.022.i.i) ]
+  br label %.loopexit.i.i
 
 .lr.ph.i.i.i.i:                                   ; preds = %.lr.ph.i.i, %.lr.ph.i.i.i.i
   %i.l = phi ptr [ %i.p, %.lr.ph.i.i.i.i ], [ %.sroa.6.021.i.i, %.lr.ph.i.i ] ; 2 uses
@@ -626,10 +630,10 @@ bb.a:
   %.not.i.i.i.i = icmp eq i16 %.cast.i.i.i.i, 0
   br i1 %.not.i.i.i.i, label %.lr.ph.i.i.i.i, label %.loopexit.i.i
 
-.loopexit.i.i:                                    ; preds = %.lr.ph.i.i.i.i, %.lr.ph.i.i
-  %.sroa.6.1.i.i = phi ptr [ %.sroa.6.021.i.i, %.lr.ph.i.i ], [ %i.p, %.lr.ph.i.i.i.i ]
-  %.sroa.0.1.i.i = phi ptr [ %.sroa.0.022.i.i, %.lr.ph.i.i ], [ %i.o, %.lr.ph.i.i.i.i ] ; 2 uses
-  %.lcssa.i.i.i.i = phi i16 [ %.sroa.86.020.i.i, %.lr.ph.i.i ], [ %.cast.i.i.i.i, %.lr.ph.i.i.i.i ] ; 3 uses
+.loopexit.i.i:                                    ; preds = %.lr.ph.i.i.i.i, %._crit_edge18.i.i.i.i
+  %.sroa.6.1.i.i = phi ptr [ %.sroa.6.021.i.i, %._crit_edge18.i.i.i.i ], [ %i.p, %.lr.ph.i.i.i.i ]
+  %.sroa.0.1.i.i = phi ptr [ %.sroa.0.022.i.i, %._crit_edge18.i.i.i.i ], [ %i.o, %.lr.ph.i.i.i.i ] ; 2 uses
+  %.lcssa.i.i.i.i = phi i16 [ %.sroa.86.020.i.i, %._crit_edge18.i.i.i.i ], [ %.cast.i.i.i.i, %.lr.ph.i.i.i.i ] ; 3 uses
   %i.q = add i16 %.lcssa.i.i.i.i, -1
   %i.r = call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.lcssa.i.i.i.i, i1 true)
   %i.s = zext nneg i16 %i.r to i64

@@ -202,7 +202,7 @@ _RNCNvNtCs2zvA5OmMqFb_10ufo2fontir4toir17component_anchors0B5_.exit.i.i.i.i: ; p
   %i.ae = getelementptr inbounds nuw i8, ptr %i.y, i64 24
   %i.af = load i64, ptr %i.ae, align 8, !noalias !612, !noundef !4
   call void @_RNvMsB_Cs9NoVXegZYB5_8smol_strNtB5_4Repr3new(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %.sroa.414.0..sroa_idx.i.i.i.i.i, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.ad, i64 noundef %i.af)
-  %.pre.i.i.i.i = load i8, ptr %.sroa.414.0..sroa_idx.i.i.i.i.i, align 8, !range !7, !noalias !610
+  %.pre.i.i.i.i = load i8, ptr %.sroa.414.0..sroa_idx.i.i.i.i.i, align 8, !range !7, !noalias !610, !noundef !4
   %i.ag = icmp eq i8 %.pre.i.i.i.i, -1
   br i1 %i.ag, label %_RNCINvNtNtNtCsf3Ta7LF998c_4core4iter8adapters10filter_map15filter_map_foldRNtNtCsaGmGRvprAGn_5plist5value5ValueTjNtCs9NoVXegZYB5_8smol_str7SmolStrEuNCNvNtCs2zvA5OmMqFb_10ufo2fontir4toir17component_anchors0NCINvNvNtNtNtB8_6traits8iterator8Iterator8for_each4callB1L_NCINvXs1i_NtCsbDKHzkXHCUM_9hashbrown3mapINtB4o_7HashMapjB1N_NtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateEINtNtB3s_7collect6ExtendB1L_E6extendINtB4_9FilterMapINtNtNtBa_5slice4iter4IterB1b_EB2m_EE0E0E0B2s_.exit.i.i.i, label %bb.i
 
@@ -605,7 +605,7 @@ bb.a:
   br i1 %i.s, label %bb.b, label %._crit_edge.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %bb.a
-  %.pre.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !762
+  %.pre.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !762, !nonnull !4, !noundef !4
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -622,7 +622,7 @@ bb.b:                                             ; preds = %bb.a
   %i.ac = load i8, ptr %i.ab, align 1, !range !764, !alias.scope !763
   %i.ad = icmp eq i8 %i.ac, 2
   %or.cond7.i.i.i = select i1 %or.cond.i.i.i, i1 %i.ad, i1 false
-  %.pre27.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !762 ; 3 uses
+  %.pre27.i.i.i = load ptr, ptr %i.d, align 8, !alias.scope !762, !nonnull !4, !noundef !4 ; 3 uses
   br i1 %or.cond7.i.i.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.d, %bb.b, %._crit_edge.i.i.i
@@ -1025,7 +1025,7 @@ _RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fo
           to label %.noexc7 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !874
 
 .noexc7:                                          ; preds = %_RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fontdrasil6coords8LocationNtBV_15NormalizedSpaceEINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_B20_E0NCINvB3k_11make_hasherBS_B20_NtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE0E0Cs2zvA5OmMqFb_10ufo2fontir.exit.i
-  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !870, !noalias !873 ; 4 uses
+  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !870, !noalias !873, !nonnull !4 ; 3 uses
   br i1 %i.x, label %bb.h, label %_RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fontdrasil6coords8LocationNtBV_15NormalizedSpaceEINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_B20_E0NCINvB3k_11make_hasherBS_B20_NtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE0E0Cs2zvA5OmMqFb_10ufo2fontir.exit.thread.i, !prof !16
 
 ._crit_edge.i.i:                                  ; preds = %_RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fontdrasil6coords8LocationNtBV_15NormalizedSpaceEINtCsidwnrrI1Awe_13ordered_float12OrderedFloatdEEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_B20_E0NCINvB3k_11make_hasherBS_B20_NtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE0E0Cs2zvA5OmMqFb_10ufo2fontir.exit.thread.i, %bb.c
@@ -1086,7 +1086,6 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %.noexc7
   %i.au = getelementptr inbounds [32 x i8], ptr %.pre.i, i64 %i.s
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.pre.i) ]
   %i.av = getelementptr inbounds i8, ptr %i.au, i64 -8 ; 2 uses
   %i.aw = load double, ptr %i.av, align 8, !noundef !4
   store double %2, ptr %i.av, align 8
@@ -1228,7 +1227,7 @@ _RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fo
           to label %.noexc7 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !895
 
 .noexc7:                                          ; preds = %_RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fontdrasil6coords8LocationNtBV_15NormalizedSpaceEuEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_uE0NCINvB2z_11make_hasherBS_uNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE0E0Cs2zvA5OmMqFb_10ufo2fontir.exit.i
-  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !891, !noalias !894 ; 2 uses
+  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !891, !noalias !894, !nonnull !4 ; 2 uses
   br i1 %i.y, label %bb.h, label %_RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fontdrasil6coords8LocationNtBV_15NormalizedSpaceEuEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_uE0NCINvB2z_11make_hasherBS_uNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE0E0Cs2zvA5OmMqFb_10ufo2fontir.exit.thread.i, !prof !16
 
 ._crit_edge.i.i:                                  ; preds = %_RNCINvMs6_NtCsbDKHzkXHCUM_9hashbrown3rawINtB8_8RawTableTINtNtCsgdm2QMcbaeA_10fontdrasil6coords8LocationNtBV_15NormalizedSpaceEuEE25find_or_find_insert_indexNCINvNtBa_3map14equivalent_keyBS_BS_uE0NCINvB2z_11make_hasherBS_uNtNtNtCs5Xr050g3D4S_3std4hash6random11RandomStateE0E0Cs2zvA5OmMqFb_10ufo2fontir.exit.thread.i, %bb.c

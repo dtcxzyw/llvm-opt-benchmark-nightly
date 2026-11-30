@@ -205,14 +205,13 @@ bb.y:                                             ; preds = %bb.s
   unreachable
 
 _RNvMsa_NtCslcZTgAvcSNH_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.x
-  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !264
-  %.pre.i.fr = freeze i64 %.pre.i                 ; 3 uses
-  %.pre37.i = add i64 %.pre.i.fr, 1
+  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !264, !noundef !5 ; 3 uses
+  %.pre37.i = add i64 %.pre.i, 1
   %i.ha = lshr i64 %.pre37.i, 3
   %i.hb = mul nuw i64 %i.ha, 7
-  %i.hc = icmp ult i64 %.pre.i.fr, 8
-  %spec.select = select i1 %i.hc, i64 %.pre.i.fr, i64 %i.hb
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !264
+  %i.hc = icmp ult i64 %.pre.i, 8
+  %spec.select = select i1 %i.hc, i64 %.pre.i, i64 %i.hb
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !264, !noundef !5
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNvMsa_NtCslcZTgAvcSNH_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCslcZTgAvcSNH_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -587,7 +586,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !298
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !298, !nonnull !5
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -611,7 +610,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !298, !noundef !5
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !298
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !298
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !298, !nonnull !5
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i
@@ -1014,7 +1013,7 @@ bb.i:                                             ; preds = %bb.h
   %i.bi = zext nneg i16 %i.bh to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i22.i.i.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i, i64 %i.bi
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !418
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !418, !noundef !5
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
@@ -1050,7 +1049,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   br i1 %i.cc, label %bb.k, label %._RNvMs_NtCsfztDQZkQYYe_8indexmap5innerINtB4_4CoreNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE10push_entryCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge.i
 
 ._RNvMs_NtCsfztDQZkQYYe_8indexmap5innerINtB4_4CoreNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE10push_entryCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge.i: ; preds = %bb.j
-  %.pre21.i = load ptr, ptr %i.m, align 8, !alias.scope !422
+  %.pre21.i = load ptr, ptr %i.m, align 8, !alias.scope !422, !nonnull !5, !noundef !5
   br label %_RNvMs_NtCsfztDQZkQYYe_8indexmap5innerINtB4_4CoreNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexuE10push_entryCsbNMRYq9Xj9a_14rustworkx_core.exit.i
 
 bb.k:                                             ; preds = %bb.j
@@ -1257,7 +1256,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ay = zext nneg i16 %i.ax to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i22.i.i)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.ay
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !noalias !458
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !noalias !458, !noundef !5
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.h
@@ -1399,7 +1398,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ax = zext nneg i16 %i.aw to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i22.i.i)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.ax
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !noalias !480
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !noalias !480, !noundef !5
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.h
@@ -1546,7 +1545,7 @@ bb.l:                                             ; preds = %bb.k
   store i32 %i.ay, ptr %i.az, align 4, !noalias !491
   store i32 %i.t, ptr %i.ac, align 4, !noalias !491
   store i32 %i.t, ptr %i.ax, align 4, !noalias !491
-  %.pre.i = load i8, ptr %i.e, align 8, !range !19, !noalias !491
+  %.pre.i = load i8, ptr %i.e, align 8, !range !19, !noalias !491, !noundef !5
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.n, %bb.l
@@ -1949,7 +1948,7 @@ bb.ag:                                            ; preds = %bb.af
           to label %._crit_edge434 unwind label %bb.aj
 
 ._crit_edge434:                                   ; preds = %bb.ag
-  %.pre = load ptr, ptr %i.di, align 8, !alias.scope !761
+  %.pre = load ptr, ptr %i.di, align 8, !alias.scope !761, !nonnull !5, !noundef !5
   br label %bb.ai
 
 bb.ah:                                            ; preds = %bb.ad
@@ -2338,7 +2337,7 @@ bb.bk:                                            ; preds = %bb.bj
           to label %._crit_edge322.i unwind label %bb.bh, !noalias !764
 
 ._crit_edge322.i:                                 ; preds = %bb.bk
-  %.pre.i = load ptr, ptr %i.he, align 8, !alias.scope !784, !noalias !764
+  %.pre.i = load ptr, ptr %i.he, align 8, !alias.scope !784, !noalias !764, !nonnull !5, !noundef !5
   br label %bb.bq
 
 bb.bl:                                            ; preds = %bb.bf
@@ -2741,7 +2740,7 @@ bb.ep:                                            ; preds = %bb.eo
   store i32 %i.rs, ptr %i.rt, align 4, !noalias !831
   store i32 %i.qt, ptr %i.qy, align 4, !noalias !831
   store i32 %i.qt, ptr %i.rr, align 4, !noalias !831
-  %.pre.i.i = load i8, ptr %i.pb, align 8, !range !19, !noalias !831
+  %.pre.i.i = load i8, ptr %i.pb, align 8, !range !19, !noalias !831, !noundef !5
   br label %bb.eq
 
 bb.eq:                                            ; preds = %bb.er, %bb.ep
@@ -2842,7 +2841,7 @@ _RNvMs0_NtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloringNtB5_26RegularBipart
   br label %.body129
 
 .loopexit309.loopexit:                            ; preds = %_RNvMs0_NtCsbNMRYq9Xj9a_14rustworkx_core18bipartite_coloringNtB5_26RegularBipartiteMultiGraph8add_edge.exit.i99
-  %.pre435 = load i64, ptr %i.oj, align 8, !alias.scope !821
+  %.pre435 = load i64, ptr %i.oj, align 8, !alias.scope !821, !noundef !5
   br label %.loopexit309
 
 .loopexit309:                                     ; preds = %.loopexit309.loopexit, %bb.ea
@@ -2991,7 +2990,7 @@ bb.fe:                                            ; preds = %.lr.ph.i.i
 
 bb.ff:                                            ; preds = %bb.fa, %bb.fg
   %.not27 = icmp eq i64 %.sroa.0213.2, -1         ; 2 uses
-  %.pre436 = load i64, ptr %i.cs, align 8         ; 4 uses
+  %.pre436 = load i64, ptr %i.cs, align 8, !noundef !5 ; 4 uses
   br i1 %.not27, label %bb.fl, label %bb.fh
 
 bb.fg:                                            ; preds = %bb.ez
@@ -3394,7 +3393,7 @@ _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecNtNtCs68Jln09rRqb_8petgraph10graph_im
           to label %_RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i.i..noexc_crit_edge.i.i unwind label %bb.ab, !noalias !1044
 
 _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i.i..noexc_crit_edge.i.i: ; preds = %_RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i.i.i.i
-  %.pre.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !1043, !noalias !1037
+  %.pre.i.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !1043, !noalias !1037, !nonnull !5, !noundef !5
   br label %.noexc.i.i
 
 .noexc.i.i:                                       ; preds = %_RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i.i..noexc_crit_edge.i.i, %bb.aa
@@ -3422,7 +3421,7 @@ _RNvXNtNtCs87CvPiUlf0m_5alloc3vec11spec_extendINtB4_3VecNtNtCs68Jln09rRqb_8petgr
   %.sroa.067.0.copyload.i = load i64, ptr %i.i, align 8, !noalias !1046
   %.sroa.568.0.copyload.i = load ptr, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !noalias !1046
   %.val6.i.pre.i = load i64, ptr %i.ck, align 8, !noalias !1032
-  %.val.i52.pre.i = load ptr, ptr %i.cj, align 8, !noalias !1032
+  %.val.i52.pre.i = load ptr, ptr %i.cj, align 8, !noalias !1032, !nonnull !5
   br label %.loopexit.i
 
 bb.ad:                                            ; preds = %bb.af, %bb.ac, %bb.ab
@@ -3691,7 +3690,7 @@ bb.ba:                                            ; preds = %_RNvMs3_NtNtCs68Jln
 
 ._crit_edge:                                      ; preds = %bb.ba
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.gm, i64 8
-  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noalias !1058
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !noalias !1058, !noundef !5
   br label %bb.bd
 
 ._crit_edge.i.i:                                  ; preds = %._crit_edge.i.i.preheader, %bb.bb
@@ -3759,7 +3758,7 @@ bb.bf:                                            ; preds = %bb.be
           to label %._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9EdgeIndexE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge.i unwind label %.body49.thread111.loopexit.i, !noalias !1032
 
 ._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9EdgeIndexE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge.i: ; preds = %bb.bf
-  %.pre.i = load ptr, ptr %i.ej, align 8, !alias.scope !1061, !noalias !1032
+  %.pre.i = load ptr, ptr %i.ej, align 8, !alias.scope !1061, !noalias !1032, !nonnull !5, !noundef !5
   br label %_RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9EdgeIndexE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit.i
 
 _RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9EdgeIndexE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit.i: ; preds = %._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecNtNtCs68Jln09rRqb_8petgraph10graph_impl9EdgeIndexE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge.i, %bb.be
@@ -3800,7 +3799,7 @@ bb.bh:                                            ; preds = %bb.bd
           to label %._crit_edge225.i unwind label %.body49.thread111.loopexit.i, !noalias !1063
 
 ._crit_edge225.i:                                 ; preds = %bb.bh
-  %.pre226.i = load ptr, ptr %i.eh, align 8, !alias.scope !1059, !noalias !1032
+  %.pre226.i = load ptr, ptr %i.eh, align 8, !alias.scope !1059, !noalias !1032, !nonnull !5, !noundef !5
   br label %bb.bi
 
 bb.bi:                                            ; preds = %._crit_edge225.i, %bb.bd
@@ -4203,7 +4202,7 @@ bb.db:                                            ; preds = %bb.da
   store i32 %i.or, ptr %i.os, align 4, !noalias !1088
   store i32 %i.nq, ptr %i.nv, align 4, !noalias !1088
   store i32 %i.nq, ptr %i.oq, align 4, !noalias !1088
-  %.pre.i.i155 = load i8, ptr %i.jy, align 8, !range !19, !noalias !1088
+  %.pre.i.i155 = load i8, ptr %i.jy, align 8, !range !19, !noalias !1088, !noundef !5
   br label %bb.dc
 
 bb.dc:                                            ; preds = %bb.dd, %bb.db
@@ -4438,7 +4437,7 @@ bb.dw:                                            ; preds = %bb.dv
   store i32 %i.rg, ptr %i.rh, align 4, !noalias !1102
   store i32 %i.qh, ptr %i.qm, align 4, !noalias !1102
   store i32 %i.qh, ptr %i.rf, align 4, !noalias !1102
-  %.pre.i.i166 = load i8, ptr %i.ju, align 8, !range !19, !noalias !1102
+  %.pre.i.i166 = load i8, ptr %i.ju, align 8, !range !19, !noalias !1102, !noundef !5
   br label %bb.dx
 
 bb.dx:                                            ; preds = %bb.dy, %bb.dw
@@ -4841,7 +4840,7 @@ bb.s:                                             ; preds = %bb.r
           to label %._crit_edge unwind label %bb.w
 
 ._crit_edge:                                      ; preds = %bb.s
-  %.pre97 = load ptr, ptr %i.af, align 8, !alias.scope !1164
+  %.pre97 = load ptr, ptr %i.af, align 8, !alias.scope !1164, !nonnull !5, !noundef !5
   br label %bb.v
 
 bb.t:                                             ; preds = %bb.p
@@ -4941,8 +4940,8 @@ _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecIBv_TNtNtCs68Jln09rRqb_8petgraph10gra
   %i.bk = load i64, ptr %i.t, align 8, !alias.scope !1166, !noundef !5 ; 2 uses
   %i.bl = icmp ult i64 %i.bk, 384307168202282326
   tail call void @llvm.assume(i1 %i.bl)
-  %.pre = load ptr, ptr %i.s, align 8, !alias.scope !1166
-  %.pre95.pre = load i64, ptr %i.g, align 8, !range !11, !alias.scope !1167
+  %.pre = load ptr, ptr %i.s, align 8, !alias.scope !1166, !nonnull !5, !noundef !5
+  %.pre95.pre = load i64, ptr %i.g, align 8, !range !11, !alias.scope !1167, !noundef !5
   br label %bb.ag
 
 _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecIBv_TNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBJ_EEE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i: ; preds = %bb.af
@@ -4988,7 +4987,7 @@ _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecIBv_TNtNtCs68Jln09rRqb_8petgraph10gra
   %i.cb = load i64, ptr %i.t, align 8, !alias.scope !1168, !noundef !5 ; 2 uses
   %i.cc = icmp ult i64 %i.cb, 384307168202282326
   tail call void @llvm.assume(i1 %i.cc)
-  %.pre96 = load ptr, ptr %i.s, align 8, !alias.scope !1168
+  %.pre96 = load ptr, ptr %i.s, align 8, !alias.scope !1168, !nonnull !5, !noundef !5
   br label %bb.aj
 
 _RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecIBv_TNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBJ_EEE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i20: ; preds = %bb.ai
@@ -5391,7 +5390,7 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d
   %gepdiff = add nsw i64 %.idx, -16               ; 3 uses
   %i.g = lshr exact i64 %gepdiff, 4               ; 2 uses
-  %.pre.i.i = load i128, ptr %7, align 16, !alias.scope !1356 ; 2 uses
+  %.pre.i.i = load i128, ptr %7, align 16, !alias.scope !1356, !noundef !5 ; 2 uses
   %i.h = icmp eq i64 %gepdiff, 16
   br i1 %i.h, label %.epil.preheader, label %.new
 
@@ -5489,7 +5488,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k
   %.neg = xor i64 %1, -1
   %i.ah = add nsw i64 %8, %.neg                   ; 3 uses
-  %.pre.i.i143 = load i128, ptr %i.c, align 16, !alias.scope !1366 ; 2 uses
+  %.pre.i.i143 = load i128, ptr %i.c, align 16, !alias.scope !1366, !noundef !5 ; 2 uses
   %i.ai = add nsw i64 %8, -2
   %xtraiter1039 = and i64 %i.ah, 1
   %i.aj = icmp eq i64 %i.ai, %1
@@ -5574,7 +5573,7 @@ bb.o:                                             ; preds = %_RINvYINtNtNtCslwFu
   %.val.i.pre = load i64, ptr %.phi.trans.insert645, align 8
   %.phi.trans.insert647 = getelementptr inbounds nuw i8, ptr %15, i64 8
   %.pre648 = load i64, ptr %.phi.trans.insert647, align 8
-  %.pre649 = load ptr, ptr %15, align 8
+  %.pre649 = load ptr, ptr %15, align 8, !nonnull !5
   br label %_RNvXs_NtNtNtCslwFuT2d6ECx_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterTjjnEEENtNtNtB8_6traits8iterator8Iterator4nextCsbNMRYq9Xj9a_14rustworkx_core.exit.thread
 
 .lr.ph528:                                        ; preds = %bb.o
@@ -5977,8 +5976,8 @@ _RNvMNtCslwFuT2d6ECx_4core5sliceSj12split_at_mutCsbNMRYq9Xj9a_14rustworkx_core.e
   br i1 %exitcond.not.i, label %_RINvNvMNtCslwFuT2d6ECx_4core5sliceSp7reverse7revswapjECsbNMRYq9Xj9a_14rustworkx_core.exit.loopexit, label %_RNvMNtCslwFuT2d6ECx_4core5sliceSj12split_at_mutCsbNMRYq9Xj9a_14rustworkx_core.exit11.i, !llvm.loop !1276
 
 _RINvNvMNtCslwFuT2d6ECx_4core5sliceSp7reverse7revswapjECsbNMRYq9Xj9a_14rustworkx_core.exit.loopexit: ; preds = %_RNvMNtCslwFuT2d6ECx_4core5sliceSj12split_at_mutCsbNMRYq9Xj9a_14rustworkx_core.exit11.i, %middle.block928
-  %.pre640 = load ptr, ptr %i.be, align 8
-  %.pre641 = load i64, ptr %i.bf, align 8
+  %.pre640 = load ptr, ptr %i.be, align 8, !nonnull !5, !noundef !5
+  %.pre641 = load i64, ptr %i.bf, align 8, !noundef !5
   br label %_RINvNvMNtCslwFuT2d6ECx_4core5sliceSp7reverse7revswapjECsbNMRYq9Xj9a_14rustworkx_core.exit
 
 _RINvNvMNtCslwFuT2d6ECx_4core5sliceSp7reverse7revswapjECsbNMRYq9Xj9a_14rustworkx_core.exit: ; preds = %_RINvNvMNtCslwFuT2d6ECx_4core5sliceSp7reverse7revswapjECsbNMRYq9Xj9a_14rustworkx_core.exit.loopexit, %bb.bc
@@ -6045,8 +6044,8 @@ _RNvMNtCslwFuT2d6ECx_4core5sliceSj12split_at_mutCsbNMRYq9Xj9a_14rustworkx_core.e
   br i1 %exitcond.not.i196, label %.loopexit.loopexit, label %_RNvMNtCslwFuT2d6ECx_4core5sliceSj12split_at_mutCsbNMRYq9Xj9a_14rustworkx_core.exit11.i194, !llvm.loop !1281
 
 .loopexit.loopexit:                               ; preds = %_RNvMNtCslwFuT2d6ECx_4core5sliceSj12split_at_mutCsbNMRYq9Xj9a_14rustworkx_core.exit11.i194, %middle.block
-  %.pre642 = load ptr, ptr %i.be, align 8
-  %.pre643 = load i64, ptr %i.bf, align 8
+  %.pre642 = load ptr, ptr %i.be, align 8, !nonnull !5, !noundef !5
+  %.pre643 = load i64, ptr %i.bf, align 8, !noundef !5
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.loopexit.loopexit, %_RINvNvMNtCslwFuT2d6ECx_4core5sliceSp7reverse7revswapjECsbNMRYq9Xj9a_14rustworkx_core.exit
@@ -6449,7 +6448,7 @@ bb.cc:                                            ; preds = %bb.cb
           to label %._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 ._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge: ; preds = %bb.cc
-  %.pre639 = load ptr, ptr %i.be, align 8, !alias.scope !1399
+  %.pre639 = load ptr, ptr %i.be, align 8, !alias.scope !1399, !nonnull !5, !noundef !5
   br label %_RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit
 
 _RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit: ; preds = %._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit_crit_edge, %bb.cb
@@ -6473,7 +6472,7 @@ bb.ce:                                            ; preds = %bb.cd
           to label %._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit300_crit_edge unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 ._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit300_crit_edge: ; preds = %bb.ce
-  %.pre = load ptr, ptr %i.bc, align 8, !alias.scope !1401
+  %.pre = load ptr, ptr %i.bc, align 8, !alias.scope !1401, !nonnull !5, !noundef !5
   br label %_RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit300
 
 _RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit300: ; preds = %._RNvMsG_NtCs87CvPiUlf0m_5alloc3vecINtB5_3VecjE8push_mutCsbNMRYq9Xj9a_14rustworkx_core.exit300_crit_edge, %bb.cd
@@ -6591,7 +6590,7 @@ bb.k:                                             ; preds = %bb.i
   br label %bb.j
 
 ._crit_edge259.loopexit:                          ; preds = %bb.cx
-  %.pre = load i64, ptr %i.j, align 8
+  %.pre = load i64, ptr %i.j, align 8, !noundef !5
   br label %._crit_edge259
 
 ._crit_edge259:                                   ; preds = %._crit_edge259.loopexit, %bb.j
@@ -6655,7 +6654,7 @@ bb.r:                                             ; preds = %bb.p
   %i.bf = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.bc, ptr nonnull readonly align 8 %i.ax, i64 %i.ay, i1 false), !noalias !1423
   store i64 %i.aw, ptr %i.bf, align 8, !alias.scope !1423
-  %.pre310 = load i64, ptr %i.j, align 8
+  %.pre310 = load i64, ptr %i.j, align 8, !noundef !5
   br label %_RINvXs_NvMNtCs87CvPiUlf0m_5alloc5sliceSp9to_vec_injNtB5_10ConvertVec6to_vecNtNtBa_5alloc6GlobalECsbNMRYq9Xj9a_14rustworkx_core.exit
 
 _RINvXs_NvMNtCs87CvPiUlf0m_5alloc5sliceSp9to_vec_injNtB5_10ConvertVec6to_vecNtNtBa_5alloc6GlobalECsbNMRYq9Xj9a_14rustworkx_core.exit: ; preds = %_RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsbNMRYq9Xj9a_14rustworkx_core.exit.thread.i, %bb.r
@@ -6713,10 +6712,10 @@ bb.y:                                             ; preds = %_RNvMs_NtCs87CvPiUl
   tail call void @llvm.assume(i1 %i.bt)
   %.sroa.0152.0.copyload.pre.pre = load i64, ptr %i.b, align 8
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.pre311 = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !1428 ; 2 uses
+  %.pre311 = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !1428, !nonnull !5, !noundef !5 ; 2 uses
   %i.bu = getelementptr inbounds nuw [8 x i8], ptr %.pre311, i64 %i.bs
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.bu, ptr nonnull readonly align 8 %i.bp, i64 %.idx204, i1 false), !noalias !1428
-  %.pre314 = load i64, ptr %i.j, align 8
+  %.pre314 = load i64, ptr %i.j, align 8, !noundef !5
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecjE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i.i, %bb.y
@@ -6811,7 +6810,7 @@ bb.ai:                                            ; preds = %bb.ah
   %i.cz = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.cw, ptr nonnull readonly align 8 %i.cr, i64 %i.cs, i1 false), !noalias !1429
   store i64 %i.cq, ptr %i.cz, align 8, !alias.scope !1429
-  %.pre315 = load i64, ptr %i.cg, align 8
+  %.pre315 = load i64, ptr %i.cg, align 8, !noundef !5
   br label %_RINvXs_NvMNtCs87CvPiUlf0m_5alloc5sliceSp9to_vec_injNtB5_10ConvertVec6to_vecNtNtBa_5alloc6GlobalECsbNMRYq9Xj9a_14rustworkx_core.exit138
 
 bb.aj:                                            ; preds = %bb.ae
@@ -6864,10 +6863,10 @@ bb.ao:                                            ; preds = %_RNvMs_NtCs87CvPiUl
   tail call void @llvm.assume(i1 %i.dn)
   %.sroa.0164.0.copyload.pre.pre = load i64, ptr %i.a, align 8
   %.phi.trans.insert316 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %.pre317 = load ptr, ptr %.phi.trans.insert316, align 8, !alias.scope !1434 ; 2 uses
+  %.pre317 = load ptr, ptr %.phi.trans.insert316, align 8, !alias.scope !1434, !nonnull !5, !noundef !5 ; 2 uses
   %i.do = getelementptr inbounds nuw [8 x i8], ptr %.pre317, i64 %i.dm
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.do, ptr nonnull readonly align 8 %i.dj, i64 %.idx204, i1 false), !noalias !1434
-  %.pre320 = load i64, ptr %i.cg, align 8
+  %.pre320 = load i64, ptr %i.cg, align 8, !noundef !5
   br label %bb.ap
 
 bb.ap:                                            ; preds = %_RNvMs_NtCs87CvPiUlf0m_5alloc3vecINtB4_3VecjE7reserveCsbNMRYq9Xj9a_14rustworkx_core.exit.i.i139, %bb.ao
@@ -7270,7 +7269,7 @@ bb.ae:                                            ; preds = %bb.ad
   %i.eb = zext nneg i16 %i.ea to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i22.i.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.eb
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !1501
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !1501, !noundef !5
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad
@@ -7536,7 +7535,7 @@ bb.bm:                                            ; preds = %bb.bl
   %i.hy = zext nneg i16 %i.hx to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i22.i.i.i78)
   %.phi.trans.insert.i79 = getelementptr inbounds nuw i8, ptr %.val.i.i56, i64 %i.hy
-  %.pre.i80 = load i8, ptr %.phi.trans.insert.i79, align 1, !noalias !1511
+  %.pre.i80 = load i8, ptr %.phi.trans.insert.i79, align 1, !noalias !1511, !noundef !5
   br label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bm, %bb.bl
@@ -7939,7 +7938,7 @@ bb.bc:                                            ; preds = %bb.bb
   %i.pt = zext nneg i16 %i.ps to i64              ; 2 uses
   call void @llvm.assume(i1 %.not.i22.i.i.i.i)
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %.val.i.i.i, i64 %i.pt
-  %.pre.i.i = load i8, ptr %.phi.trans.insert.i.i, align 1, !noalias !1947
+  %.pre.i.i = load i8, ptr %.phi.trans.insert.i.i, align 1, !noalias !1947, !noundef !5
   br label %_RNvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB5_7HashMapNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexINtNtB7_3set7HashSetBN_EE6insertCsbNMRYq9Xj9a_14rustworkx_core.exit.thread.i
 
 _RNvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB5_7HashMapNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexINtNtB7_3set7HashSetBN_EE6insertCsbNMRYq9Xj9a_14rustworkx_core.exit.thread.i: ; preds = %bb.bc, %bb.bb
@@ -8335,7 +8334,7 @@ bb.bu:                                            ; preds = %._crit_edge.i.i.i80
   %i.wh = zext nneg i16 %i.wg to i64              ; 2 uses
   call void @llvm.assume(i1 %.not.i6.i.i.i)
   %.phi.trans.insert.i.i85 = getelementptr inbounds nuw i8, ptr %.val9.i.i, i64 %i.wh
-  %.pre.i.i86 = load i8, ptr %.phi.trans.insert.i.i85, align 1, !noalias !1988
+  %.pre.i.i86 = load i8, ptr %.phi.trans.insert.i.i85, align 1, !noalias !1988, !noundef !5
   br label %_RNvMsa_NtCs3sCKvcUjPpt_9hashbrown3rawNtB5_13RawTableInner16find_insert_slot.exit.i.i
 
 .lr.ph.i.i.i87:                                   ; preds = %_RNvYNvMs_NtCs3sCKvcUjPpt_9hashbrown3setINtB7_7HashSetNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexE3newINtNtNtCslwFuT2d6ECx_4core3ops8function6FnOnceuE9call_onceCsbNMRYq9Xj9a_14rustworkx_core.exit.i, %.lr.ph.i.i.i87
@@ -8393,7 +8392,7 @@ bb.bw:                                            ; preds = %_RNvMsa_NtCs3sCKvcU
 _RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexINtNtB8_3set7HashSetBQ_EEE6insertNCINvNtB8_3map11make_hasherBQ_B1D_NtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateE0ECsbNMRYq9Xj9a_14rustworkx_core.exit.i: ; preds = %bb.bw, %bb.bv
   %.sroa.0.0.i.i82 = phi ptr [ %i.wu, %bb.bv ], [ %i.xg, %bb.bw ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1985
-  %.pre247 = load i64, ptr @_RNvNtNtCs1X8ypyHYXIB_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !noalias !1995
+  %.pre247 = load i64, ptr @_RNvNtNtCs1X8ypyHYXIB_8foldhash4seed6global19GLOBAL_SEED_STORAGE, align 8, !noalias !1995, !noundef !5
   %.pre248 = zext i64 %.pre247 to i128
   br label %_RINvMs1d_NtCs3sCKvcUjPpt_9hashbrown3mapINtB7_5EntryNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexINtNtB9_3set7HashSetBN_ENtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateE14or_insert_withNvMs_B1D_B1A_3newECsbNMRYq9Xj9a_14rustworkx_core.exit
 
@@ -8510,7 +8509,7 @@ bb.cd:                                            ; preds = %bb.cc
   %i.zf = zext nneg i16 %i.ze to i64              ; 2 uses
   call void @llvm.assume(i1 %.not.i22.i.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i.i90, i64 %i.zf
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !2003
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !2003, !noundef !5
   br label %bb.ce
 
 bb.ce:                                            ; preds = %bb.cd, %bb.cc
@@ -8744,7 +8743,7 @@ bb.co:                                            ; preds = %_RINvMs3_NtCs3sCKvc
           to label %._crit_edge246 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 ._crit_edge246:                                   ; preds = %bb.co
-  %.pre = load ptr, ptr %i.aba, align 8, !alias.scope !2009
+  %.pre = load ptr, ptr %i.aba, align 8, !alias.scope !2009, !nonnull !5, !noundef !5
   br label %bb.cq
 
 select.unfold171:                                 ; preds = %._crit_edge.i.i109, %_RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsbNMRYq9Xj9a_14rustworkx_core.exit.split.us

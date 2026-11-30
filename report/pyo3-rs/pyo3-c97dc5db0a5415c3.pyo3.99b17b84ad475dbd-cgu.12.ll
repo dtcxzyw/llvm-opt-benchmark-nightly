@@ -202,11 +202,11 @@ bb.j:                                             ; preds = %_RNvMNtNtCsG258MDvU
 
 bb.k:                                             ; preds = %bb.j
   store i32 %i.be, ptr %i.bc, align 8, !noalias !27
-  %.pre.i = load ptr, ptr %i.bb, align 8, !noalias !27
+  %.pre.i = load ptr, ptr %i.bb, align 8, !noalias !27, !nonnull !6, !noundef !6
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
-  %i.bg = phi ptr [ %i.bc, %bb.j ], [ %.pre.i, %bb.k ] ; 2 uses
+  %i.bg = phi ptr [ %i.bc, %bb.j ], [ %.pre.i, %bb.k ]
   %i.bh = getelementptr inbounds nuw i8, ptr %i.aw, i64 4
   br i1 %i.az, label %_RNvMNtNtCsG258MDvU3F_3std4sync6poisonNtB2_4Flag4done.exit.i.i.i, label %bb.m
 
@@ -262,7 +262,6 @@ bb.r:                                             ; preds = %bb.b
   br label %bb.ac
 
 bb.s:                                             ; preds = %bb.o, %_RNvMNtNtCsG258MDvU3F_3std4sync6poisonNtB2_4Flag4done.exit.i.i.i
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.bg) ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store ptr %i.bg, ptr %i.c, align 8
   %i.bs = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses

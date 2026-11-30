@@ -204,14 +204,13 @@ bb.ab:                                            ; preds = %.loopexit.split-lp.
   unreachable
 
 _RNvMsa_NtCsiHO4aZxHxup_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.aa
-  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !93
-  %.pre.i.fr = freeze i64 %.pre.i                 ; 3 uses
-  %.pre38.i = add i64 %.pre.i.fr, 1
+  %.pre.i = load i64, ptr %i.h, align 8, !alias.scope !93, !noundef !5 ; 3 uses
+  %.pre38.i = add i64 %.pre.i, 1
   %i.gy = lshr i64 %.pre38.i, 3
   %i.gz = mul nuw i64 %i.gy, 7
-  %i.ha = icmp ult i64 %.pre.i.fr, 8
-  %spec.select = select i1 %i.ha, i64 %.pre.i.fr, i64 %i.gz
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !93
+  %i.ha = icmp ult i64 %.pre.i, 8
+  %spec.select = select i1 %i.ha, i64 %.pre.i, i64 %i.gz
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !93, !noundef !5
   br label %bb.ac
 
 bb.ac:                                            ; preds = %_RNvMsa_NtCsiHO4aZxHxup_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCsiHO4aZxHxup_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -347,7 +346,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !113
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !113, !nonnull !5
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -371,7 +370,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !113, !noundef !5
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !113
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !113
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !113, !nonnull !5
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i

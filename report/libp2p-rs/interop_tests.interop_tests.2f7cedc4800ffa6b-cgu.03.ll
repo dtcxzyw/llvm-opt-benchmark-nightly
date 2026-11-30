@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %_RINvNtNtNtNtCskKLD
   %i.ag = getelementptr i8, ptr %i.af, i64 -16    ; 2 uses
   %.sroa.13.039.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.088129, i64 32 ; 3 uses
   %i.ah = icmp ult ptr %.sroa.13.039.i.i, %i.ag
-  %.val2.i.pre.i.i = load i64, ptr %.sroa.0.088129, align 8, !alias.scope !2549, !noalias !9 ; 6 uses
+  %.val2.i.pre.i.i = load i64, ptr %.sroa.0.088129, align 8, !alias.scope !2549, !noalias !9, !noundef !9 ; 6 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %.sroa.0.088129, i64 8
   %.val3.i14.i.i = load i64, ptr %i.ai, align 8, !alias.scope !2549, !noalias !9 ; 3 uses
   br i1 %i.ah, label %.lr.ph.i.i, label %.preheader.i.i.preheader
@@ -315,7 +315,7 @@ bb.j:                                             ; preds = %bb.i
   %i.bt = getelementptr i8, ptr %i.bs, i64 -16    ; 2 uses
   %.sroa.13.039.i.i43 = getelementptr inbounds nuw i8, ptr %.sroa.0.088129, i64 32 ; 3 uses
   %i.bu = icmp ult ptr %.sroa.13.039.i.i43, %i.bt
-  %.val2.i.pre.i.i44 = load i64, ptr %.sroa.0.088129, align 8, !alias.scope !2559, !noalias !9 ; 6 uses
+  %.val2.i.pre.i.i44 = load i64, ptr %.sroa.0.088129, align 8, !alias.scope !2559, !noalias !9, !noundef !9 ; 6 uses
   %i.bv = getelementptr inbounds nuw i8, ptr %.sroa.0.088129, i64 8
   %.val3.i14.i.i45 = load i64, ptr %i.bv, align 8, !alias.scope !2559, !noalias !9 ; 3 uses
   br i1 %i.bu, label %.lr.ph.i.i60, label %.preheader.i.i46.preheader
@@ -718,7 +718,7 @@ bb.a:
   %.sroa.74.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.v, i64 568
   %.sroa.8.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.v, i64 569
   %.sroa.95.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.v, i64 2024
-  %.pre = load i64, ptr %i.ae, align 8, !alias.scope !2602
+  %.pre = load i64, ptr %i.ae, align 8, !alias.scope !2602, !noundef !9
   %i.bq = icmp ugt i64 %.pre, 2
   br label %bb.b
 
@@ -1121,7 +1121,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false)
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.sroa.01.0.copyload = load ptr, ptr %i.ab, align 8 ; 2 uses
+  %.sroa.01.0.copyload = load ptr, ptr %i.ab, align 8 ; 3 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
   %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 3 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -1176,6 +1176,7 @@ bb.a:
   %i.ay = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
   %.sroa.015.32..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.015.i.i.i, i64 32
   %.sroa.450.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 112
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.01.0.copyload) ]
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.01.0.copyload, i64 8
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.5.0.copyload, i64 121
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.5.0.copyload, i64 122
@@ -1285,7 +1286,7 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdE6map_orINtNtB5_6result6ResultNtCsbli3iz7XG76_9multiaddr9MultiaddrB20_ENCNCINvMs0_Cs6b9j1MKPRPC_12libp2p_swarmINtB2Q_5SwarmNtCs44McOc0n4RX_13interop_tests9BehaviourE4dialB20_Es_00EB3x_.exit.i.i.i: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsbli3iz7XG76_9multiaddr9MultiaddrBX_EECs44McOc0n4RX_13interop_tests.exit4.i.i.i.i
-  %.pre.i.i.i = load i64, ptr %i.x, align 8, !range !13, !noalias !3050
+  %.pre.i.i.i = load i64, ptr %i.x, align 8, !range !13, !noalias !3050, !noundef !9
   %i.ca = trunc nuw i64 %.pre.i.i.i to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i.i.i)
   br i1 %i.ca, label %bb.h, label %bb.i
@@ -1688,7 +1689,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.aa, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false)
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %.sroa.01.0.copyload = load ptr, ptr %i.ab, align 8 ; 2 uses
+  %.sroa.01.0.copyload = load ptr, ptr %i.ab, align 8 ; 3 uses
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
   %.sroa.4.0.copyload = load ptr, ptr %.sroa.4.0..sroa_idx, align 8 ; 3 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -1743,6 +1744,7 @@ bb.a:
   %i.ay = getelementptr inbounds nuw i8, ptr %i.h, i64 16 ; 2 uses
   %.sroa.015.32..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.015.i.i.i, i64 32
   %.sroa.450.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.g, i64 112
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.01.0.copyload) ]
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.01.0.copyload, i64 8
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.5.0.copyload, i64 121
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.5.0.copyload, i64 122
@@ -1852,7 +1854,7 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionNtNtCs2iisHxfqoT7_15libp2p_identity7peer_id6PeerIdE6map_orINtNtB5_6result6ResultNtCsbli3iz7XG76_9multiaddr9MultiaddrB20_ENCNCINvMs0_Cs6b9j1MKPRPC_12libp2p_swarmINtB2Q_5SwarmNtCs44McOc0n4RX_13interop_tests9BehaviourE4dialNtNtB2Q_9dial_opts8DialOptsEs_00EB3x_.exit.i.i.i: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6result6ResultNtCsbli3iz7XG76_9multiaddr9MultiaddrBX_EECs44McOc0n4RX_13interop_tests.exit4.i.i.i.i
-  %.pre.i.i.i = load i64, ptr %i.x, align 8, !range !13, !noalias !3139
+  %.pre.i.i.i = load i64, ptr %i.x, align 8, !range !13, !noalias !3139, !noundef !9
   %i.ca = trunc nuw i64 %.pre.i.i.i to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i.i.i)
   br i1 %i.ca, label %bb.h, label %bb.i
@@ -2255,9 +2257,9 @@ bb.c:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 368
-  %.pre.i.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !3659
+  %.pre.i.pre = load ptr, ptr %.phi.trans.insert, align 8, !alias.scope !3659, !nonnull !9, !noundef !9
   %.phi.trans.insert95 = getelementptr inbounds nuw i8, ptr %1, i64 376
-  %.pre53.i.pre = load ptr, ptr %.phi.trans.insert95, align 8, !alias.scope !3659
+  %.pre53.i.pre = load ptr, ptr %.phi.trans.insert95, align 8, !alias.scope !3659, !nonnull !9, !align !10, !noundef !9
   %.phi.trans.insert97 = getelementptr inbounds nuw i8, ptr %1, i64 384
   %.pre = load i16, ptr %.phi.trans.insert97, align 8, !range !48, !alias.scope !3659
   %.phi.trans.insert98 = getelementptr inbounds nuw i8, ptr %1, i64 386
@@ -2660,7 +2662,7 @@ bb.bw:                                            ; preds = %bb.bz, %_RINvMNtCsk
 
 bb.bx:                                            ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionRNtNtNtCsbTgMbcnmcyu_13hickory_proto2rr6record6RecordE7or_elseNCNvXs_NtNtNtB5_4iter8adapters5chainINtB1P_5ChainIB2j_INtNtNtB5_5slice4iter4IterBJ_EB2A_EB2A_ENtNtNtB1T_6traits8iterator8Iterator4next0ECs44McOc0n4RX_13interop_tests.exit
   %i.fr = getelementptr inbounds nuw i8, ptr %5, i64 16
-  %i.fs = load i64, ptr %i.fr, align 8            ; 2 uses
+  %i.fs = load i64, ptr %i.fr, align 8, !noundef !9 ; 2 uses
   %i.ft = icmp ult i64 %i.fs, 32940614417338486
   call void @llvm.assume(i1 %i.ft)
   %i.fu = icmp eq i64 %i.fs, 0                    ; 2 uses
@@ -3063,7 +3065,7 @@ bb.d:                                             ; preds = %bb.c
   store i64 0, ptr %i.m, align 8, !alias.scope !4976, !noalias !4975
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 24
   store i64 0, ptr %i.n, align 8, !noalias !4975
-  %.pre.i.i.i = load ptr, ptr %i.k, align 8, !noalias !4975
+  %.pre.i.i.i = load ptr, ptr %i.k, align 8, !noalias !4975, !nonnull !9, !align !10, !noundef !9
   br label %bb.q
 
 common.resume:                                    ; preds = %.body, %bb.z, %bb.e
@@ -3381,7 +3383,7 @@ bb.f:                                             ; preds = %bb.c
 
 bb.g:                                             ; preds = %bb.c
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %1, i64 472 ; 3 uses
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5002
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5002, !noundef !9
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.536.i.i)
@@ -3395,7 +3397,7 @@ bb.g:                                             ; preds = %bb.c
 
 ._crit_edge:                                      ; preds = %bb.g
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5002
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5002, !nonnull !9, !align !10, !noundef !9
   br label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge, %.thread16.i
@@ -3728,7 +3730,7 @@ bb.f:                                             ; preds = %bb.c
 
 bb.g:                                             ; preds = %bb.c
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %1, i64 472 ; 3 uses
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5021
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5021, !noundef !9
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.536.i.i)
@@ -3742,7 +3744,7 @@ bb.g:                                             ; preds = %bb.c
 
 ._crit_edge:                                      ; preds = %bb.g
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5021
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5021, !nonnull !9, !align !10, !noundef !9
   br label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge, %.thread16.i
@@ -4075,7 +4077,7 @@ bb.f:                                             ; preds = %bb.c
 
 bb.g:                                             ; preds = %bb.c
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %1, i64 472 ; 3 uses
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5040
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5040, !noundef !9
   %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.536.i.i)
@@ -4089,7 +4091,7 @@ bb.g:                                             ; preds = %bb.c
 
 ._crit_edge:                                      ; preds = %bb.g
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5040
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5040, !nonnull !9, !align !10, !noundef !9
   br label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge, %.thread16.i
@@ -4463,7 +4465,7 @@ bb.f:                                             ; preds = %bb.c
 
 bb.g:                                             ; preds = %bb.c
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %1, i64 920 ; 3 uses
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5117
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !range !20, !noalias !5117, !noundef !9
   %i.aw = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i.i)
@@ -4478,7 +4480,7 @@ bb.g:                                             ; preds = %bb.c
 
 ._crit_edge:                                      ; preds = %bb.g
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5117
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !5117, !nonnull !9, !align !10, !noundef !9
   br label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge, %.thread16.i

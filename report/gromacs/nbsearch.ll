@@ -205,7 +205,7 @@ _ZNK3gmx8internal30AnalysisNeighborhoodSearchImpl13initCellRangeEPKfPiS4_i.exit:
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.bc = load i8, ptr %i.bb, align 8, !tbaa !80, !range !94, !noundef !91
   %i.bd = trunc nuw i8 %i.bc to i1
-  %.pre = load ptr, ptr %0, align 8, !tbaa !90    ; 9 uses
+  %.pre = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92 ; 9 uses
   br i1 %i.bd, label %bb.g, label %bb.r
 
 bb.g:                                             ; preds = %_ZNK3gmx8internal30AnalysisNeighborhoodSearchImpl13initCellRangeEPKfPiS4_i.exit
@@ -214,7 +214,7 @@ bb.g:                                             ; preds = %_ZNK3gmx8internal30
   %i.bg = load float, ptr %i.x, align 8, !tbaa !81
   %i.bh = tail call noundef float @llvm.floor.f32(float %i.bg)
   %i.bi = fptosi float %i.bh to i32               ; 3 uses
-  %i.bj = load i8, ptr %i.be, align 1, !tbaa !46, !range !94, !noundef !91
+  %i.bj = load i8, ptr %i.be, align 2, !tbaa !46, !range !94, !noundef !91
   %i.bk = trunc nuw i8 %i.bj to i1
   br i1 %i.bk, label %bb.j, label %bb.h
 
@@ -223,7 +223,7 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.bl, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %i.bm = load i32, ptr %i.bf, align 4, !tbaa !47
+  %i.bm = load i32, ptr %i.bf, align 8, !tbaa !47
   %i.bn = add nsw i32 %i.bm, -1
   %spec.select.i12 = tail call i32 @llvm.smin.i32(i32 %i.bi, i32 %i.bn)
   br label %bb.j
@@ -255,7 +255,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j
   %i.bz = tail call noundef float @llvm.floor.f32(float %i.by)
   %i.ca = fptosi float %i.bz to i32               ; 3 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %.pre, i64 444
-  %i.cc = load i8, ptr %i.cb, align 1, !tbaa !46, !range !94, !noundef !91
+  %i.cc = load i8, ptr %i.cb, align 4, !tbaa !46, !range !94, !noundef !91
   %i.cd = trunc nuw i8 %i.cc to i1
   br i1 %i.cd, label %_ZNK3gmx8internal30AnalysisNeighborhoodSearchImpl16getGridCellIndexEPKf.exit, label %bb.n
 
@@ -265,7 +265,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n
   %i.cf = getelementptr inbounds nuw i8, ptr %.pre, i64 528
-  %i.cg = load i32, ptr %i.cf, align 4, !tbaa !47
+  %i.cg = load i32, ptr %i.cf, align 8, !tbaa !47
   %i.ch = add nsw i32 %i.cg, -1
   %spec.select.2.i = tail call i32 @llvm.smin.i32(i32 %i.ca, i32 %i.ch)
   br label %_ZNK3gmx8internal30AnalysisNeighborhoodSearchImpl16getGridCellIndexEPKf.exit
@@ -652,9 +652,8 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.k, label %.thread95, label %.thread136
 
 bb.d:                                             ; preds = %bb.b
-  %.pre124 = load i8, ptr %2, align 1, !tbaa !46, !range !94
-  %.pre124.fr = freeze i8 %.pre124
-  %i.l = trunc i8 %.pre124.fr to i1
+  %.pre124 = load i8, ptr %2, align 1, !tbaa !46, !range !94, !noundef !91
+  %i.l = trunc nuw i8 %.pre124 to i1
   br i1 %i.l, label %.thread136, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -675,9 +674,8 @@ bb.f:                                             ; preds = %.thread136
   br i1 %i.s, label %.thread95, label %.thread141
 
 bb.g:                                             ; preds = %.thread136
-  %.pre126 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !46, !range !94
-  %.pre126.fr = freeze i8 %.pre126
-  %i.t = trunc i8 %.pre126.fr to i1               ; 2 uses
+  %.pre126 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !46, !range !94, !noundef !91
+  %i.t = trunc nuw i8 %.pre126 to i1              ; 2 uses
   %i.u = fmul float %i.m, %i.p
   %spec.select153 = select i1 %i.t, float %i.m, float %i.u
   br label %.thread141
@@ -692,7 +690,7 @@ bb.g:                                             ; preds = %.thread136
   br i1 %i.z, label %bb.h, label %._crit_edge127
 
 ._crit_edge127:                                   ; preds = %.thread141
-  %.pre129 = load i8, ptr %.phi.trans.insert128, align 1, !tbaa !46, !range !94
+  %.pre129 = load i8, ptr %.phi.trans.insert128, align 1, !tbaa !46, !range !94, !noundef !91
   %i.aa = trunc nuw i8 %.pre129 to i1
   br label %bb.i
 
@@ -1095,7 +1093,7 @@ bb.w:                                             ; preds = %bb.v
 
 ._crit_edge108:                                   ; preds = %bb.w
   %.phi.trans.insert109 = getelementptr inbounds nuw i8, ptr %0, i64 440
-  %.pre110 = load i8, ptr %.phi.trans.insert109, align 8, !tbaa !93, !range !94
+  %.pre110 = load i8, ptr %.phi.trans.insert109, align 8, !tbaa !93, !range !94, !noundef !91
   %i.bg = trunc nuw i8 %.pre110 to i1
   %i.bh = getelementptr inbounds nuw i8, ptr %5, i64 24
   %i.bi = load ptr, ptr %i.bh, align 8, !tbaa !115 ; 2 uses
@@ -1498,7 +1496,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.lr.ph126, %_ZN3gmx8internal34AnalysisNeighborhoodPairSearchImpl16nextTestPositionEv.exit
-  %i.y = load ptr, ptr %0, align 8, !tbaa !90     ; 4 uses
+  %i.y = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92 ; 4 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 440
   %i.aa = load i8, ptr %i.z, align 8, !tbaa !93, !range !94, !noundef !91
   %i.ab = trunc nuw i8 %i.aa to i1
@@ -1511,14 +1509,14 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.v, %bb.c
   %.036 = phi i32 [ %i.ad, %bb.c ], [ %.339.ph, %bb.v ] ; 3 uses
-  %i.ae = load ptr, ptr %0, align 8, !tbaa !90    ; 25 uses
+  %i.ae = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92 ; 25 uses
   %i.af = load i32, ptr %i.q, align 8, !tbaa !47  ; 4 uses
   %i.ag = load i32, ptr %i.r, align 4, !tbaa !47  ; 4 uses
   %i.ah = load i32, ptr %i.s, align 8, !tbaa !47  ; 4 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ae, i64 520
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ae, i64 442
   %i.ak = getelementptr inbounds nuw i8, ptr %i.ae, i64 72 ; 2 uses
-  %i.al = load i32, ptr %i.ai, align 4, !tbaa !47 ; 5 uses
+  %i.al = load i32, ptr %i.ai, align 8, !tbaa !47 ; 5 uses
   %i.am = load i8, ptr %i.aj, align 2, !tbaa !46, !range !94, !noundef !91
   %i.an = trunc nuw i8 %i.am to i1
   br i1 %i.an, label %.preheader20.i, label %.loopexit.i
@@ -1529,8 +1527,8 @@ bb.d:                                             ; preds = %bb.v, %bb.c
 
 .lr.ph.i:                                         ; preds = %.preheader20.i
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ae, i64 80
-  %i.aq = load <2 x float>, ptr %i.ak, align 4, !tbaa !81
-  %i.ar = load float, ptr %i.ap, align 4, !tbaa !81
+  %i.aq = load <2 x float>, ptr %i.ak, align 8, !tbaa !81
+  %i.ar = load float, ptr %i.ap, align 8, !tbaa !81
   br label %bb.e
 
 .preheader.i:                                     ; preds = %bb.e, %.preheader20.i
@@ -1545,9 +1543,9 @@ bb.d:                                             ; preds = %bb.v, %bb.c
 .lr.ph24.i:                                       ; preds = %.preheader.i
   %i.av = getelementptr inbounds nuw i8, ptr %i.ae, i64 76
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ae, i64 80
-  %i.ax = load float, ptr %i.ak, align 4, !tbaa !81
+  %i.ax = load float, ptr %i.ak, align 8, !tbaa !81
   %i.ay = load float, ptr %i.av, align 4, !tbaa !81
-  %i.az = load float, ptr %i.aw, align 4, !tbaa !81
+  %i.az = load float, ptr %i.aw, align 8, !tbaa !81
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.e, %.lr.ph.i
@@ -1593,7 +1591,7 @@ bb.f:                                             ; preds = %bb.f, %.lr.ph24.i
   %i.bw = getelementptr inbounds nuw i8, ptr %i.ae, i64 88
   %i.bx = getelementptr inbounds nuw i8, ptr %i.ae, i64 92
   %i.by = load float, ptr %i.bv, align 4, !tbaa !81
-  %i.bz = load float, ptr %i.bw, align 4, !tbaa !81
+  %i.bz = load float, ptr %i.bw, align 8, !tbaa !81
   %i.ca = load float, ptr %i.bx, align 4, !tbaa !81
   br label %bb.g
 
@@ -1622,7 +1620,7 @@ bb.g:                                             ; preds = %bb.g, %.lr.ph.1.i
   %i.cl = getelementptr inbounds nuw i8, ptr %i.ae, i64 88
   %i.cm = getelementptr inbounds nuw i8, ptr %i.ae, i64 92
   %i.cn = load float, ptr %i.ck, align 4, !tbaa !81
-  %i.co = load float, ptr %i.cl, align 4, !tbaa !81
+  %i.co = load float, ptr %i.cl, align 8, !tbaa !81
   %i.cp = load float, ptr %i.cm, align 4, !tbaa !81
   br label %bb.h
 
@@ -1644,7 +1642,7 @@ bb.h:                                             ; preds = %bb.h, %.lr.ph24.1.i
   %.sroa.0.1 = phi float [ %.sroa.0.3, %.preheader.1.i ], [ %.sroa.0.0, %.loopexit.i ], [ %i.cv, %bb.h ] ; 3 uses
   %.sroa.7.0.i = phi i32 [ %.lcssa21.1.i, %.preheader.1.i ], [ %i.ag, %.loopexit.i ], [ %i.cu, %bb.h ]
   %i.cy = getelementptr inbounds nuw i8, ptr %i.ae, i64 528
-  %i.cz = load i32, ptr %i.cy, align 4, !tbaa !47 ; 4 uses
+  %i.cz = load i32, ptr %i.cy, align 8, !tbaa !47 ; 4 uses
   %i.da = getelementptr inbounds nuw i8, ptr %i.ae, i64 444
   %i.db = load i8, ptr %i.da, align 4, !tbaa !46, !range !94, !noundef !91
   %i.dc = trunc nuw i8 %i.db to i1
@@ -1658,9 +1656,9 @@ bb.h:                                             ; preds = %bb.h, %.lr.ph24.1.i
   %i.de = getelementptr inbounds nuw i8, ptr %i.ae, i64 96
   %i.df = getelementptr inbounds nuw i8, ptr %i.ae, i64 100
   %i.dg = getelementptr inbounds nuw i8, ptr %i.ae, i64 104
-  %i.dh = load float, ptr %i.de, align 4, !tbaa !81
+  %i.dh = load float, ptr %i.de, align 8, !tbaa !81
   %i.di = load float, ptr %i.df, align 4, !tbaa !81
-  %i.dj = load float, ptr %i.dg, align 4, !tbaa !81
+  %i.dj = load float, ptr %i.dg, align 8, !tbaa !81
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.i, %.lr.ph.2.i
@@ -1687,9 +1685,9 @@ bb.i:                                             ; preds = %bb.i, %.lr.ph.2.i
   %i.dt = getelementptr inbounds nuw i8, ptr %i.ae, i64 96
   %i.du = getelementptr inbounds nuw i8, ptr %i.ae, i64 100
   %i.dv = getelementptr inbounds nuw i8, ptr %i.ae, i64 104
-  %i.dw = load float, ptr %i.dt, align 4, !tbaa !81
+  %i.dw = load float, ptr %i.dt, align 8, !tbaa !81
   %i.dx = load float, ptr %i.du, align 4, !tbaa !81
-  %i.dy = load float, ptr %i.dv, align 4, !tbaa !81
+  %i.dy = load float, ptr %i.dv, align 8, !tbaa !81
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.j, %.lr.ph24.2.i
@@ -1746,7 +1744,7 @@ bb.l:                                             ; preds = %bb.k, %_ZNK3gmx8int
 
 .lr.ph124:                                        ; preds = %.lr.ph124.preheader, %.thread
   %indvars.iv164 = phi i64 [ %i.fa, %.lr.ph124.preheader ], [ %indvars.iv.next165, %.thread ] ; 3 uses
-  %i.fd = load ptr, ptr %0, align 8, !tbaa !90    ; 6 uses
+  %i.fd = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92 ; 6 uses
   %i.fe = getelementptr inbounds nuw i8, ptr %i.fd, i64 536
   %i.ff = load ptr, ptr %i.fe, align 8, !tbaa !64
   %i.fg = getelementptr inbounds nuw [24 x i8], ptr %i.ff, i64 %i.eo
@@ -1871,7 +1869,7 @@ bb.u:                                             ; preds = %.loopexit
   br i1 %exitcond.not, label %._crit_edge.loopexit, label %.lr.ph124, !llvm.loop !237
 
 ._crit_edge.loopexit:                             ; preds = %.thread
-  %.pre168.pre = load ptr, ptr %0, align 8, !tbaa !90
+  %.pre168.pre = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.l
@@ -1985,7 +1983,7 @@ _ZN3gmx8internal34AnalysisNeighborhoodPairSearchImpl10isExcludedEi.exit60: ; pre
 
 bb.ad:                                            ; preds = %.loopexit76
   call void @_Z6pbc_dxPK5t_pbcPKfS3_Pf(ptr noundef nonnull %i.je, ptr noundef %i.ji, ptr noundef nonnull %i.l, ptr noundef nonnull %i.b)
-  %.pre = load ptr, ptr %0, align 8, !tbaa !90    ; 2 uses
+  %.pre = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92 ; 2 uses
   br label %bb.af
 
 bb.ae:                                            ; preds = %.loopexit76
@@ -2024,7 +2022,7 @@ bb.ag:                                            ; preds = %bb.af
   br i1 %i.kf, label %bb.aj, label %._crit_edge171
 
 ._crit_edge171:                                   ; preds = %bb.ag
-  %.pre167.pre = load ptr, ptr %0, align 8, !tbaa !90
+  %.pre167.pre = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92
   br label %bb.ah
 
 bb.ah:                                            ; preds = %._crit_edge171, %bb.af
@@ -2427,7 +2425,7 @@ _ZN3gmx8internal34AnalysisNeighborhoodPairSearchImpl10isExcludedEi.exit58: ; pre
 
 bb.ae:                                            ; preds = %.loopexit71
   call void @_Z6pbc_dxPK5t_pbcPKfS3_Pf(ptr noundef nonnull %i.iw, ptr noundef %i.ja, ptr noundef nonnull %i.k, ptr noundef nonnull %i.a)
-  %.pre = load ptr, ptr %0, align 8, !tbaa !90
+  %.pre = load ptr, ptr %0, align 8, !tbaa !90, !nonnull !91, !align !92
   br label %bb.ag
 
 bb.af:                                            ; preds = %.loopexit71
