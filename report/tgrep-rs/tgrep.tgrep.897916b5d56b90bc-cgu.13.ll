@@ -204,7 +204,7 @@ _RNvMsG_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecTmhhEE8push_mutCsbNLsQi0JuJ4_5tgrep.
   store i64 %.sroa.029.0.insert.insert, ptr %i.el, align 4
   %i.em = add i64 %i.cd, 1                        ; 2 uses
   store i64 %i.em, ptr %i.bq, align 8, !alias.scope !752
-  %.pre.pre = load i64, ptr %i.br, align 8
+  %.pre.pre = load i64, ptr %i.br, align 8, !noundef !7
   br label %bb.as
 
 bb.av:                                            ; preds = %bb.au
@@ -297,13 +297,12 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.a, align 8, !alias.scope !782, !nonnull !7, !noundef !7
   %i.f = add i64 %i.c, 17
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.e, i8 -1, i64 %i.f, i1 false)
-  %.pre.i = load i64, ptr %i.b, align 8, !alias.scope !782
-  %.pre.fr.i = freeze i64 %.pre.i                 ; 3 uses
-  %i.g = icmp ult i64 %.pre.fr.i, 8
-  %i.h = add i64 %.pre.fr.i, 1
+  %.pre.i = load i64, ptr %i.b, align 8, !alias.scope !782, !noundef !7 ; 3 uses
+  %i.g = icmp ult i64 %.pre.i, 8
+  %i.h = add i64 %.pre.i, 1
   %i.i = lshr i64 %i.h, 3
   %i.j = mul nuw i64 %i.i, 7
-  %spec.select.i = select i1 %i.g, i64 %.pre.fr.i, i64 %i.j
+  %spec.select.i = select i1 %i.g, i64 %.pre.i, i64 %i.j
   br label %_RNvXsJ_NtCs9tUge3wv4pz_9hashbrown3rawINtB5_8RawDrainTINtCsgkkDPjMtGWv_3lru6KeyRefNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtNtCsf3Ta7LF998c_4core3ptr8non_null7NonNullINtBS_8LruEntryB1h_INtNtB1l_4sync3ArcNtNtCsbNLsQi0JuJ4_5tgrep5serve11DecodedFileEEEEENtNtNtB21_3ops4drop4Drop4dropB3k_.exit
 
 _RNvXsJ_NtCs9tUge3wv4pz_9hashbrown3rawINtB5_8RawDrainTINtCsgkkDPjMtGWv_3lru6KeyRefNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtNtCsf3Ta7LF998c_4core3ptr8non_null7NonNullINtBS_8LruEntryB1h_INtNtB1l_4sync3ArcNtNtCsbNLsQi0JuJ4_5tgrep5serve11DecodedFileEEEEENtNtNtB21_3ops4drop4Drop4dropB3k_.exit: ; preds = %bb.a, %bb.b
@@ -332,13 +331,12 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.a, align 8, !alias.scope !785, !nonnull !7, !noundef !7
   %i.f = add i64 %i.c, 17
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.e, i8 -1, i64 %i.f, i1 false)
-  %.pre.i = load i64, ptr %i.b, align 8, !alias.scope !785
-  %.pre.fr.i = freeze i64 %.pre.i                 ; 3 uses
-  %i.g = icmp ult i64 %.pre.fr.i, 8
-  %i.h = add i64 %.pre.fr.i, 1
+  %.pre.i = load i64, ptr %i.b, align 8, !alias.scope !785, !noundef !7 ; 3 uses
+  %i.g = icmp ult i64 %.pre.i, 8
+  %i.h = add i64 %.pre.i, 1
   %i.i = lshr i64 %i.h, 3
   %i.j = mul nuw i64 %i.i, 7
-  %spec.select.i = select i1 %i.g, i64 %.pre.fr.i, i64 %i.j
+  %spec.select.i = select i1 %i.g, i64 %.pre.i, i64 %i.j
   br label %_RNvXsJ_NtCs9tUge3wv4pz_9hashbrown3rawINtB5_8RawDrainTINtCsgkkDPjMtGWv_3lru6KeyRefNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtNtCsf3Ta7LF998c_4core3ptr8non_null7NonNullINtBS_8LruEntryB1h_NtNtCsbNLsQi0JuJ4_5tgrep5serve13RecentReindexEEEENtNtNtB21_3ops4drop4Drop4dropB32_.exit
 
 _RNvXsJ_NtCs9tUge3wv4pz_9hashbrown3rawINtB5_8RawDrainTINtCsgkkDPjMtGWv_3lru6KeyRefNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtNtCsf3Ta7LF998c_4core3ptr8non_null7NonNullINtBS_8LruEntryB1h_NtNtCsbNLsQi0JuJ4_5tgrep5serve13RecentReindexEEEENtNtNtB21_3ops4drop4Drop4dropB32_.exit: ; preds = %bb.a, %bb.b
@@ -741,7 +739,7 @@ bb.y:                                             ; preds = %bb.x
   %i.fp = zext nneg i16 %i.fo to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i22.i.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.fp
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !1443
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !1443, !noundef !7
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.y, %bb.x
@@ -1144,7 +1142,7 @@ bb.z:                                             ; preds = %bb.y
   %i.fn = zext nneg i16 %i.fm to i64              ; 2 uses
   tail call void @llvm.assume(i1 %.not.i22.i.i.i)
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %.val.i.i, i64 %i.fn
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !1564
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !noalias !1564, !noundef !7
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %bb.y
@@ -1547,13 +1545,12 @@ bb.j:                                             ; preds = %._crit_edge.i
   %i.at = load ptr, ptr %i.l, align 8, !alias.scope !1722, !nonnull !7, !noundef !7
   %i.au = add i64 %i.ar, 17
   call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.at, i8 -1, i64 %i.au, i1 false)
-  %.pre.i.i6.i = load i64, ptr %i.aq, align 8, !alias.scope !1722
-  %.pre.fr.i.i.i = freeze i64 %.pre.i.i6.i        ; 3 uses
-  %i.av = icmp ult i64 %.pre.fr.i.i.i, 8
-  %i.aw = add i64 %.pre.fr.i.i.i, 1
+  %.pre.i.i6.i = load i64, ptr %i.aq, align 8, !alias.scope !1722, !noundef !7 ; 3 uses
+  %i.av = icmp ult i64 %.pre.i.i6.i, 8
+  %i.aw = add i64 %.pre.i.i6.i, 1
   %i.ax = lshr i64 %i.aw, 3
   %i.ay = mul nuw i64 %i.ax, 7
-  %spec.select.i.i.i = select i1 %i.av, i64 %.pre.fr.i.i.i, i64 %i.ay
+  %spec.select.i.i.i = select i1 %i.av, i64 %.pre.i.i6.i, i64 %i.ay
   br label %_RINvYINtNtCs9tUge3wv4pz_9hashbrown3raw8RawDrainTINtCsgkkDPjMtGWv_3lru6KeyRefNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtNtCsf3Ta7LF998c_4core3ptr8non_null7NonNullINtBN_8LruEntryB1c_INtNtB1g_4sync3ArcNtNtCsbNLsQi0JuJ4_5tgrep5serve11DecodedFileEEEEENtNtNtNtB1W_4iter6traits8iterator8Iterator4folduNCINvNvB3X_8for_each4callBJ_NCNvXsa_BN_INtBN_8LruCacheB1c_B2T_ENtNtNtB1W_3ops4drop4Drop4drop0E0EB3f_.exit
 
 bb.k:                                             ; preds = %.body.i
@@ -1744,13 +1741,12 @@ bb.i:                                             ; preds = %._crit_edge.i
   %i.aq = load ptr, ptr %i.l, align 8, !alias.scope !1765, !nonnull !7, !noundef !7
   %i.ar = add i64 %i.ao, 17
   call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.aq, i8 -1, i64 %i.ar, i1 false)
-  %.pre.i.i6.i = load i64, ptr %i.an, align 8, !alias.scope !1765
-  %.pre.fr.i.i.i = freeze i64 %.pre.i.i6.i        ; 3 uses
-  %i.as = icmp ult i64 %.pre.fr.i.i.i, 8
-  %i.at = add i64 %.pre.fr.i.i.i, 1
+  %.pre.i.i6.i = load i64, ptr %i.an, align 8, !alias.scope !1765, !noundef !7 ; 3 uses
+  %i.as = icmp ult i64 %.pre.i.i6.i, 8
+  %i.at = add i64 %.pre.i.i6.i, 1
   %i.au = lshr i64 %i.at, 3
   %i.av = mul nuw i64 %i.au, 7
-  %spec.select.i.i.i = select i1 %i.as, i64 %.pre.fr.i.i.i, i64 %i.av
+  %spec.select.i.i.i = select i1 %i.as, i64 %.pre.i.i6.i, i64 %i.av
   br label %_RINvYINtNtCs9tUge3wv4pz_9hashbrown3raw8RawDrainTINtCsgkkDPjMtGWv_3lru6KeyRefNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtNtCsf3Ta7LF998c_4core3ptr8non_null7NonNullINtBN_8LruEntryB1c_NtNtCsbNLsQi0JuJ4_5tgrep5serve13RecentReindexEEEENtNtNtNtB1W_4iter6traits8iterator8Iterator4folduNCINvNvB3G_8for_each4callBJ_NCNvXsa_BN_INtBN_8LruCacheB1c_B2T_ENtNtNtB1W_3ops4drop4Drop4drop0E0EB2X_.exit
 
 bb.j:                                             ; preds = %.body.i

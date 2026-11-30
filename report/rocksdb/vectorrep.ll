@@ -204,10 +204,9 @@ bb.k:                                             ; preds = %bb.h
   %i.ag = load <2 x ptr>, ptr %4, align 16, !tbaa !34
   store ptr null, ptr %4, align 16, !tbaa !94
   store <2 x ptr> %i.ag, ptr %5, align 16, !tbaa !34
-  %.pre.pre = load i8, ptr %i.b, align 16, !tbaa !78, !range !91
+  %.pre.pre = load i8, ptr %i.b, align 16, !tbaa !78, !range !91, !noundef !92
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #30
-  %.pre.pre.fr = freeze i8 %.pre.pre
-  %i.ah = trunc i8 %.pre.pre.fr to i1
+  %i.ah = trunc nuw i8 %.pre.pre to i1
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #30
   %.sroa.gep3667 = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   br i1 %i.ah, label %.split, label %bb.l
@@ -610,7 +609,7 @@ bb.i:                                             ; preds = %bb.h
   unreachable
 
 _ZN7rocksdb9WriteLockD2Ev.exit6:                  ; preds = %bb.h
-  %.pre17 = load i8, ptr %i.a, align 8, !tbaa !105, !range !91
+  %.pre17 = load i8, ptr %i.a, align 8, !tbaa !105, !range !91, !noundef !92
   %i.aj = trunc nuw i8 %.pre17 to i1
   br i1 %i.aj, label %_ZN7rocksdb9WriteLockD2Ev.exit6.thread, label %_ZN7rocksdb9WriteLockD2Ev.exit6.thread25
 

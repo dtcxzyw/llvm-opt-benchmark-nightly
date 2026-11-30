@@ -173,7 +173,7 @@ bb.m:                                             ; preds = %._crit_edge
   br i1 %.not.i1, label %.noexc2, label %._crit_edge
 
 ._crit_edge54.loopexit:                           ; preds = %_RNvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit
-  %.pre = load i64, ptr %i.d, align 8, !alias.scope !58
+  %.pre = load i64, ptr %i.d, align 8, !alias.scope !58, !noundef !5
   br label %._crit_edge54
 
 ._crit_edge54:                                    ; preds = %_RINvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB6_13RawTableInner22fallible_with_capacityNtNtCsexYYUdYSQU6_5alloc5alloc6GlobalECsaN7cMqnSAH7_6simple.exit.._crit_edge54_crit_edge, %._crit_edge54.loopexit
@@ -502,7 +502,7 @@ bb.u:                                             ; preds = %_RNvMsa_NtCsjqcU1oJ
   %.sroa.02.0.copyload.i.i.i.2.i = load i64, ptr %i.gb, align 1, !alias.scope !76
   store i64 %.sroa.02.0.copyload.i.i.i.2.i, ptr %i.ek, align 1, !alias.scope !75
   store i64 %.sroa.0.0.copyload.i.i.i.2.i, ptr %i.gb, align 1, !alias.scope !76
-  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !77
+  %.pre.i = load ptr, ptr %0, align 8, !alias.scope !77, !nonnull !5, !noundef !5
   br label %_RNvNtCskKLDkoKarTP_4core3ptr25swap_nonoverlapping_bytes.exit.i
 
 bb.v:                                             ; preds = %_RNvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_13RawTableInner17find_insert_index.exit.i
@@ -543,14 +543,13 @@ bb.y:                                             ; preds = %bb.s
   unreachable
 
 _RNvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit: ; preds = %bb.x
-  %.pre13.i = load i64, ptr %i.g, align 8, !alias.scope !67
-  %.pre13.i.fr = freeze i64 %.pre13.i             ; 3 uses
-  %.pre14.i = add i64 %.pre13.i.fr, 1
+  %.pre13.i = load i64, ptr %i.g, align 8, !alias.scope !67, !noundef !5 ; 3 uses
+  %.pre14.i = add i64 %.pre13.i, 1
   %i.gt = lshr i64 %.pre14.i, 3
   %i.gu = mul nuw i64 %i.gt, 7
-  %i.gv = icmp ult i64 %.pre13.i.fr, 8
-  %spec.select = select i1 %i.gv, i64 %.pre13.i.fr, i64 %i.gu
-  %.pre66 = load i64, ptr %i.d, align 8, !alias.scope !67
+  %i.gv = icmp ult i64 %.pre13.i, 8
+  %spec.select = select i1 %i.gv, i64 %.pre13.i, i64 %i.gu
+  %.pre66 = load i64, ptr %i.d, align 8, !alias.scope !67, !noundef !5
   br label %bb.z
 
 bb.z:                                             ; preds = %_RNvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit, %_RNvMsa_NtCsjqcU1oJFKXj_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit.thread
@@ -953,7 +952,7 @@ bb.a:
   br i1 %.not.i.i, label %.lr.ph.split.us.preheader.i.i, label %.lr.ph.split.i.i
 
 .lr.ph.split.us.preheader.i.i:                    ; preds = %.lr.ph.i.i
-  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !118
+  %.pre7.i.i = load ptr, ptr %.val2.i, align 8, !noalias !118, !nonnull !5
   br label %.lr.ph.split.us.i.i
 
 .lr.ph.split.us.i.i:                              ; preds = %bb.c, %.lr.ph.split.us.preheader.i.i
@@ -977,7 +976,7 @@ bb.b:                                             ; preds = %.lr.ph.split.us.i.i
   %i.q = load i64, ptr %i.e, align 8, !noalias !118, !noundef !5
   %i.r = add i64 %i.q, -1
   store i64 %i.r, ptr %i.e, align 8, !noalias !118
-  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !118
+  %.pre.i.i = load ptr, ptr %.val2.i, align 8, !noalias !118, !nonnull !5
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %.lr.ph.split.us.i.i
@@ -1147,7 +1146,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ar = zext nneg i16 %i.aq to i64              ; 2 uses
   call void @llvm.assume(i1 %.not.i24.i.i)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.val.i, i64 %i.ar
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !noalias !137
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !noalias !137, !noundef !5
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %bb.h
@@ -1242,7 +1241,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @_RINvNvMs2_NtCsexYYUdYSQU6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsaN7cMqnSAH7_6simple(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.c, i64 noundef %1, i64 noundef 1, i64 noundef 1)
-  %.pre = load i64, ptr %i.b, align 8
+  %.pre = load i64, ptr %i.b, align 8, !noundef !5
   br label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCs9Jn0q30Ea0B_6object4read4wasm17LocalFunctionKindE7reserveCsaN7cMqnSAH7_6simple.exit
 
 _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecNtNtNtCs9Jn0q30Ea0B_6object4read4wasm17LocalFunctionKindE7reserveCsaN7cMqnSAH7_6simple.exit: ; preds = %bb.a, %bb.b
@@ -1292,7 +1291,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @_RINvNvMs2_NtCsexYYUdYSQU6_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECsaN7cMqnSAH7_6simple(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %0, i64 noundef %i.b, i64 noundef %1, i64 noundef 8, i64 noundef 8)
-  %.pre = load i64, ptr %i.a, align 8
+  %.pre = load i64, ptr %i.a, align 8, !noundef !5
   br label %_RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecjE7reserveCsaN7cMqnSAH7_6simple.exit
 
 _RNvMs_NtCsexYYUdYSQU6_5alloc3vecINtB4_3VecjE7reserveCsaN7cMqnSAH7_6simple.exit: ; preds = %bb.a, %bb.b

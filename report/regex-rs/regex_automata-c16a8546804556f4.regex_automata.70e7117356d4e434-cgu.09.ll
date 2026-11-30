@@ -202,7 +202,7 @@ bb.m:                                             ; preds = %bb.l
           to label %._RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie5StateE8push_mutBN_.exit_crit_edge.i unwind label %bb.n, !dbg !9858, !noalias !9574
 
 ._RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie5StateE8push_mutBN_.exit_crit_edge.i: ; preds = %bb.m
-  %.pre.i = load ptr, ptr %i.d, align 8, !dbg !9859, !alias.scope !9573
+  %.pre.i = load ptr, ptr %i.d, align 8, !dbg !9859, !alias.scope !9573, !nonnull !1213, !noundef !1213
   br label %_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie5StateE8push_mutBN_.exit.i, !dbg !9858
 
 bb.n:                                             ; preds = %bb.m
@@ -420,7 +420,7 @@ bb.aa:                                            ; preds = %bb.w
   tail call void @llvm.assume(i1 %i.cm), !dbg !9908
   %i.cn = icmp eq i64 %i.cl, 0, !dbg !9909
   %i.co = getelementptr inbounds nuw i8, ptr %i.cj, i64 40 ; 2 uses
-  %i.cp = load i64, ptr %i.co, align 8, !dbg !9910, !alias.scope !9743 ; 5 uses
+  %i.cp = load i64, ptr %i.co, align 8, !dbg !9910, !alias.scope !9743, !noundef !1213 ; 6 uses
   %i.cq = icmp eq i64 %i.cp, 0, !dbg !9910        ; 2 uses
   br i1 %i.cn, label %bb.ae, label %bb.ab, !dbg !9911
 
@@ -447,7 +447,6 @@ bb.ac:                                            ; preds = %bb.ab
 _RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State18active_chunk_start.exit.i63: ; preds = %.thread.i66, %bb.ac, %bb.ab
   %.val11.i = phi ptr [ %.val.i58, %bb.ac ], [ %.val.i58, %bb.ab ], [ %.val7.i, %.thread.i66 ]
   %i.cv = phi ptr [ %i.cr, %bb.ac ], [ %i.cr, %bb.ab ], [ %i.de, %.thread.i66 ]
-  %4 = phi i64 [ %i.cp, %bb.ac ], [ %i.cp, %bb.ab ], [ 0, %.thread.i66 ] ; 3 uses
   %.sroa.02.0.i.i.i64 = phi i64 [ %.val.i.i.i62, %bb.ac ], [ 0, %bb.ab ], [ 0, %.thread.i66 ], !dbg !9918
     #dbg_value(i64 %.sroa.02.0.i.i.i64, !9746, !DIExpression(), !9143)
     #dbg_value(ptr %i.cj, !9751, !DIExpression(), !9145)
@@ -461,22 +460,22 @@ _RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5Sta
     #dbg_value(i64 %.sroa.02.0.i.i.i64, !9765, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9154)
     #dbg_value(i64 %i.cl, !9765, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9154)
     #dbg_value(i64 16, !9774, !DIExpression(), !9162)
-    #dbg_value(i64 %4, !9766, !DIExpression(), !9163)
-    #dbg_value(i64 %4, !9782, !DIExpression(), !9166)
+    #dbg_value(i64 %i.cp, !9766, !DIExpression(), !9163)
+    #dbg_value(i64 %i.cp, !9782, !DIExpression(), !9166)
     #dbg_value(ptr %i.cw, !9780, !DIExpression(), !9167)
   %i.cx = load i64, ptr %i.cw, align 8, !dbg !9920, !range !2896, !alias.scope !9785, !noundef !1213
-  %i.cy = icmp eq i64 %4, %i.cx, !dbg !9921
+  %i.cy = icmp eq i64 %i.cp, %i.cx, !dbg !9921
   br i1 %i.cy, label %bb.ad, label %_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecTjjEE8push_mutCs9GYDdpCSJ4S_14regex_automata.exit.i, !dbg !9921
 
 bb.ad:                                            ; preds = %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State18active_chunk_start.exit.i63
   tail call void @_RNvMs4_NtCs4wP2HXfJTCR_5alloc7raw_vecINtB5_6RawVecTjjEE8grow_oneCs9GYDdpCSJ4S_14regex_automata(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.cw) #26, !dbg !9922
-  %.pre.i65 = load ptr, ptr %i.cv, align 8, !dbg !9923, !alias.scope !9785
+  %.pre.i65 = load ptr, ptr %i.cv, align 8, !dbg !9923, !alias.scope !9785, !nonnull !1213, !noundef !1213
   br label %_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecTjjEE8push_mutCs9GYDdpCSJ4S_14regex_automata.exit.i, !dbg !9924
 
 _RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecTjjEE8push_mutCs9GYDdpCSJ4S_14regex_automata.exit.i: ; preds = %bb.ad, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State18active_chunk_start.exit.i63
   %i.cz = phi ptr [ %.val11.i, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State18active_chunk_start.exit.i63 ], [ %.pre.i65, %bb.ad ], !dbg !9923
     #dbg_value(ptr %i.cz, !9783, !DIExpression(), !9166)
-  %i.da = getelementptr inbounds nuw [16 x i8], ptr %i.cz, i64 %4, !dbg !9925 ; 2 uses
+  %i.da = getelementptr inbounds nuw [16 x i8], ptr %i.cz, i64 %i.cp, !dbg !9925 ; 2 uses
     #dbg_value(ptr %i.da, !9767, !DIExpression(), !9176)
     #dbg_value(ptr %i.da, !9786, !DIExpression(), !9179)
     #dbg_value(i64 %.sroa.02.0.i.i.i64, !9789, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9179)
@@ -484,7 +483,7 @@ _RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecTjjEE8push_mutCs9GYDdpCSJ4S_14regex_
   store i64 %.sroa.02.0.i.i.i64, ptr %i.da, align 8, !dbg !9926
   %i.db = getelementptr inbounds nuw i8, ptr %i.da, i64 8, !dbg !9926
   store i64 %i.cl, ptr %i.db, align 8, !dbg !9926
-  %i.dc = add i64 %4, 1, !dbg !9927
+  %i.dc = add i64 %i.cp, 1, !dbg !9927
   store i64 %i.dc, ptr %i.co, align 8, !dbg !9927, !alias.scope !9785
   br label %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State9add_match.exit, !dbg !9928
 
@@ -887,8 +886,8 @@ bb.y:                                             ; preds = %bb.x, %_RNvMs1_NtNt
   br label %.backedge, !dbg !11225
 
 .backedge:                                        ; preds = %bb.y, %_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson3nfa10TransitionE8push_mutBN_.exit184, %bb.az, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson3nfa10TransitionEEB1g_.exit225
-  %.pre = load ptr, ptr %i.av, align 8, !dbg !11148
-  %.pre320 = load ptr, ptr %i.aw, align 8, !dbg !11147
+  %.pre = load ptr, ptr %i.av, align 8, !dbg !11148, !nonnull !1213, !noundef !1213
+  %.pre320 = load ptr, ptr %i.aw, align 8, !dbg !11147, !nonnull !1213, !noundef !1213
   br label %bb.i, !dbg !11148
 
 bb.z:                                             ; preds = %_RNvMsG_NtCs4wP2HXfJTCR_5alloc3vecINtB5_3VecNtNtNtCs9GYDdpCSJ4S_14regex_automata4util10primitives7StateIDE8push_mutBL_.exit, %bb.k
@@ -1291,7 +1290,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !dbg !15978, !range !3680, !alias.scope !15852
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !dbg !15978, !range !3680, !alias.scope !15852, !noundef !1213
   br label %bb.d, !dbg !15979
 
 bb.d:                                             ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfa6ConfigEBH_.exit121.i, %bb.c

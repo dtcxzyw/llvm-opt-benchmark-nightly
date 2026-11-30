@@ -205,9 +205,8 @@ _ZN3jxl15DequantMatricesD2Ev.exit.i:              ; preds = %_ZNSt3__16vectorIN3
   %i.li = load i8, ptr %i.lh, align 8, !tbaa !698, !range !202, !noundef !203
   %i.lj = trunc nuw i8 %i.li to i1
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %1, i64 3192
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !tbaa !688, !range !202
-  %.pre.fr.i = freeze i8 %.pre.i
-  %i.lk = trunc i8 %.pre.fr.i to i1               ; 2 uses
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 8, !tbaa !688, !range !202, !noundef !203
+  %i.lk = trunc nuw i8 %.pre.i to i1              ; 2 uses
   br i1 %i.lj, label %bb.al, label %bb.ak
 
 bb.ak:                                            ; preds = %_ZN3jxl15DequantMatricesD2Ev.exit.i

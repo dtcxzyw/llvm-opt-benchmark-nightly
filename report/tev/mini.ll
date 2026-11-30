@@ -205,7 +205,7 @@ bb.jh:                                            ; preds = %bb.jg
 
 bb.ji:                                            ; preds = %bb.jh
   %i.ux = add i32 %i.uw, 1                        ; 2 uses
-  %.pre = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87
+  %.pre = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87, !noundef !88
   %i.uy = trunc nuw i8 %.pre to i1
   br i1 %i.uy, label %.thread509, label %.thread528
 
@@ -221,7 +221,7 @@ bb.jj:                                            ; preds = %.thread509
           to label %bb.jk unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.jk:                                            ; preds = %bb.jj
-  %.pre471 = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87
+  %.pre471 = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87, !noundef !88
   %i.vd = trunc nuw i8 %.pre471 to i1
   br i1 %i.vd, label %.thread522, label %.thread528
 
@@ -240,7 +240,7 @@ bb.jl:                                            ; preds = %.thread522
 bb.jm:                                            ; preds = %bb.jl
   %i.vj = getelementptr inbounds nuw i8, ptr %1, i64 584
   store i32 %i.vi, ptr %i.vj, align 8, !tbaa !146
-  %.pre472 = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87
+  %.pre472 = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87, !noundef !88
   %i.vk = trunc nuw i8 %.pre472 to i1
   br i1 %i.vk, label %.thread533, label %.thread528
 
@@ -289,7 +289,7 @@ bb.jr:                                            ; preds = %bb.jq
 bb.js:                                            ; preds = %bb.jr
   %i.wb = getelementptr inbounds nuw i8, ptr %1, i64 552
   store i32 %i.wa, ptr %i.wb, align 8, !tbaa !148
-  %.pre473 = load i8, ptr %i.bc, align 1, !tbaa !75, !range !87
+  %.pre473 = load i8, ptr %i.bc, align 1, !tbaa !75, !range !87, !noundef !88
   %i.wc = trunc nuw i8 %.pre473 to i1
   br i1 %i.wc, label %bb.jt, label %.thread538
 
@@ -327,7 +327,7 @@ bb.jx:                                            ; preds = %bb.jw
   %i.wl = getelementptr inbounds nuw i8, ptr %1, i64 163
   %i.wm = zext i1 %i.wk to i8
   store i8 %i.wm, ptr %i.wl, align 1, !tbaa !149
-  %.pre474 = load i8, ptr %i.bo, align 1, !tbaa !79, !range !87
+  %.pre474 = load i8, ptr %i.bo, align 1, !tbaa !79, !range !87, !noundef !88
   %i.wn = trunc nuw i8 %.pre474 to i1
   br i1 %i.wn, label %bb.jy, label %.thread539
 
@@ -702,7 +702,7 @@ _ZNSt3__16vectorIhNS_9allocatorIhEEED2B8ne180100Ev.exit: ; preds = %bb.ls, %bb.l
   %i.abw = getelementptr inbounds nuw i8, ptr %1, i64 464
   store ptr %i.abv, ptr %i.abw, align 8, !tbaa !50
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #24
-  %.pre475 = load i8, ptr %i.bc, align 1, !tbaa !75, !range !87
+  %.pre475 = load i8, ptr %i.bc, align 1, !tbaa !75, !range !87, !noundef !88
   br label %bb.lu
 
 bb.lt:                                            ; preds = %bb.lq
@@ -929,7 +929,7 @@ bb.mu:                                            ; preds = %bb.mr
 
 bb.mv:                                            ; preds = %bb.mt, %bb.ms
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #24
-  %.pre476 = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87
+  %.pre476 = load i8, ptr %i.bi, align 1, !tbaa !77, !range !87, !noundef !88
   %i.afc = trunc nuw i8 %.pre476 to i1
   br i1 %i.afc, label %.thread550, label %.thread551
 
@@ -1332,7 +1332,7 @@ bb.qw:                                            ; preds = %_ZNSt3__1lsB8ne1801
           to label %_ZNSt3__1lsB8ne180100INS_11char_traitsIcEEEERNS_13basic_ostreamIcT_EES6_PKc.exit974 unwind label %bb.ci ; 0 uses
 
 _ZNSt3__1lsB8ne180100INS_11char_traitsIcEEEERNS_13basic_ostreamIcT_EES6_PKc.exit974: ; preds = %bb.qw
-  %.pre1027 = load i8, ptr %i.hy, align 1, !tbaa !77, !range !87
+  %.pre1027 = load i8, ptr %i.hy, align 1, !tbaa !77, !range !87, !noundef !88
   %i.cug = trunc nuw i8 %.pre1027 to i1
   br i1 %i.cug, label %_ZNSt3__1lsB8ne180100INS_11char_traitsIcEEEERNS_13basic_ostreamIcT_EES6_PKc.exit974.thread, label %_ZNSt3__1lsB8ne180100INS_11char_traitsIcEEEERNS_13basic_ostreamIcT_EES6_PKc.exit978
 
@@ -1735,13 +1735,12 @@ bb.an:                                            ; preds = %_ZNSt3__1eqB8ne1801
   %.093 = phi i32 [ %i.qi, %_ZNSt3__1eqB8ne180100IhNS_9allocatorIhEEEEbRKNS_6vectorIT_T0_EES8_.exit227.thread ], [ 0, %_ZNSt3__1eqB8ne180100IhNS_9allocatorIhEEEEbRKNS_6vectorIT_T0_EES8_.exit227 ], [ 0, %bb.al ], [ 0, %bb.ak ] ; 3 uses
   %i.qj = load i8, ptr %i.aa, align 8, !tbaa !78, !range !87, !noundef !88
   %i.qk = trunc nuw i8 %i.qj to i1
-  %.pre = load i8, ptr %i.ad, align 1, !tbaa !79, !range !87
-  %.pre.fr = freeze i8 %.pre                      ; 2 uses
+  %.pre = load i8, ptr %i.ad, align 1, !tbaa !79, !range !87, !noundef !88 ; 2 uses
   br i1 %i.qk, label %.thread, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
-  %i.ql = trunc nuw i8 %.pre.fr to i1
-  %.pre316 = load i8, ptr %i.ag, align 2, !tbaa !80, !range !87 ; 2 uses
+  %i.ql = trunc nuw i8 %.pre to i1
+  %.pre316 = load i8, ptr %i.ag, align 2, !tbaa !80, !range !87, !noundef !88 ; 2 uses
   br i1 %i.ql, label %.thread.thread345, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
@@ -1758,8 +1757,8 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %i.qp, label %.thread.thread345.thread, label %bb.au
 
 .thread:                                          ; preds = %bb.an
-  %.pre315 = load i8, ptr %i.ag, align 2, !tbaa !80, !range !87
-  %.pre323 = trunc i8 %.pre.fr to i1
+  %.pre315 = load i8, ptr %i.ag, align 2, !tbaa !80, !range !87, !noundef !88
+  %.pre323 = trunc nuw i8 %.pre to i1
   %.sroa.speculated260 = call i32 @llvm.umax.i32(i32 %i.mt, i32 %i.op)
   %spec.select = select i1 %.pre323, i32 %.sroa.speculated260, i32 %i.mt
   br label %.thread.thread345
@@ -1858,7 +1857,7 @@ bb.ay:                                            ; preds = %bb.ax
           to label %_ZN9BitWriter12write_bits32Eji.exit232 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN9BitWriter12write_bits32Eji.exit232:           ; preds = %bb.ay
-  %.pre317 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87
+  %.pre317 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87, !noundef !88
   %i.sa = trunc nuw i8 %.pre317 to i1
   br i1 %i.sa, label %_ZN9BitWriter12write_bits32Eji.exit232.thread, label %_ZN9BitWriter12write_bits32Eji.exit235
 
@@ -1873,7 +1872,7 @@ bb.az:                                            ; preds = %_ZN9BitWriter12writ
           to label %_ZN9BitWriter12write_bits32Eji.exit233 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN9BitWriter12write_bits32Eji.exit233:           ; preds = %bb.az
-  %.pre318 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87
+  %.pre318 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87, !noundef !88
   %i.se = trunc nuw i8 %.pre318 to i1
   br i1 %i.se, label %_ZN9BitWriter12write_bits32Eji.exit233.thread355, label %_ZN9BitWriter12write_bits32Eji.exit235
 
@@ -1889,7 +1888,7 @@ bb.ba:                                            ; preds = %_ZN9BitWriter12writ
           to label %_ZN9BitWriter12write_bits32Eji.exit234 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN9BitWriter12write_bits32Eji.exit234:           ; preds = %bb.ba
-  %.pre319 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87
+  %.pre319 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87, !noundef !88
   %i.sj = trunc nuw i8 %.pre319 to i1
   br i1 %i.sj, label %_ZN9BitWriter12write_bits32Eji.exit234.thread356, label %_ZN9BitWriter12write_bits32Eji.exit235
 
@@ -1927,7 +1926,7 @@ bb.bc:                                            ; preds = %_ZN9BitWriter12writ
           to label %_ZN9BitWriter12write_bits32Eji.exit238 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN9BitWriter12write_bits32Eji.exit238:           ; preds = %bb.bc
-  %.pre320 = load i8, ptr %i.r, align 1, !tbaa !75, !range !87
+  %.pre320 = load i8, ptr %i.r, align 1, !tbaa !75, !range !87, !noundef !88
   %i.su = trunc nuw i8 %.pre320 to i1
   %i.sv = and i1 %i.pi, %i.su
   br i1 %i.sv, label %bb.bd, label %_ZN9BitWriter12write_bits32Eji.exit239
@@ -1954,7 +1953,7 @@ bb.bf:                                            ; preds = %bb.be, %_ZN9BitWrit
           to label %_ZN9BitWriter10write_flagEb.exit240 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _ZN9BitWriter10write_flagEb.exit240:              ; preds = %bb.bf
-  %.pre321 = load i8, ptr %i.ad, align 1, !tbaa !79, !range !87
+  %.pre321 = load i8, ptr %i.ad, align 1, !tbaa !79, !range !87, !noundef !88
   %i.td = trunc nuw i8 %.pre321 to i1
   br i1 %i.td, label %bb.bg, label %_ZN9BitWriter12write_bits32Eji.exit241
 
@@ -2049,7 +2048,7 @@ bb.bu:                                            ; preds = %bb.bt
           to label %bb.bv unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.bv:                                            ; preds = %bb.bu
-  %.pre322 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87
+  %.pre322 = load i8, ptr %i.x, align 1, !tbaa !77, !range !87, !noundef !88
   %i.uf = trunc nuw i8 %.pre322 to i1
   br i1 %i.uf, label %.thread359, label %.thread360
 
@@ -2452,7 +2451,7 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit342: ; p
   %.sroa.51024.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ij, i64 244
   store i8 0, ptr %.sroa.51024.0..sroa_idx, align 4, !tbaa !44
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 163
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !149, !range !87
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !149, !range !87, !noundef !88
   %i.iz = trunc nuw i8 %.pre to i1
   br i1 %i.iz, label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit354, label %_ZNSt3__110shared_ptrI8Box_infeEC2B8ne180100ERKS2_.exit358
 
@@ -2855,7 +2854,7 @@ _ZNSt3__116allocator_traitsINS_9allocatorIN8Box_iloc6ExtentEEEE7destroyB8ne18010
   br i1 %.not.i.i.i, label %_ZNSt3__16vectorIN8Box_iloc6ExtentENS_9allocatorIS2_EEE7__clearB8ne180100Ev.exit.loopexit.i, label %.lr.ph.i.i.i
 
 _ZNSt3__16vectorIN8Box_iloc6ExtentENS_9allocatorIS2_EEE7__clearB8ne180100Ev.exit.loopexit.i: ; preds = %_ZNSt3__116allocator_traitsINS_9allocatorIN8Box_iloc6ExtentEEEE7destroyB8ne180100IS3_vvEEvRS4_PT_.exit.i.i.i
-  %.pre.i = load ptr, ptr %0, align 8, !tbaa !864 ; 2 uses
+  %.pre.i = load ptr, ptr %0, align 8, !tbaa !864, !nonnull !88, !align !312 ; 2 uses
   %.pre1.i = load ptr, ptr %.pre.i, align 8, !tbaa !254
   br label %_ZNSt3__16vectorIN8Box_iloc6ExtentENS_9allocatorIS2_EEE7__clearB8ne180100Ev.exit.i
 

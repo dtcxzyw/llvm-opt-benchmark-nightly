@@ -204,13 +204,12 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.a, align 8, !alias.scope !98, !nonnull !6, !noundef !6
   %i.f = add i64 %i.c, 17
   tail call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.e, i8 -1, i64 %i.f, i1 false)
-  %.pre.i = load i64, ptr %i.b, align 8, !alias.scope !98
-  %.pre.fr.i = freeze i64 %.pre.i                 ; 3 uses
-  %i.g = icmp ult i64 %.pre.fr.i, 8
-  %i.h = add i64 %.pre.fr.i, 1
+  %.pre.i = load i64, ptr %i.b, align 8, !alias.scope !98, !noundef !6 ; 3 uses
+  %i.g = icmp ult i64 %.pre.i, 8
+  %i.h = add i64 %.pre.i, 1
   %i.i = lshr i64 %i.h, 3
   %i.j = mul nuw i64 %i.i, 7
-  %spec.select.i = select i1 %i.g, i64 %.pre.fr.i, i64 %i.j
+  %spec.select.i = select i1 %i.g, i64 %.pre.i, i64 %i.j
   br label %_RNvXsJ_NtCsaHowi4STlW6_9hashbrown3rawINtB5_8RawDrainTINtCskD7i0qFYELX_3lru6KeyReflEINtNtNtCskKLDkoKarTP_4core3ptr8non_null7NonNullINtBS_8LruEntrylINtNtCsisNNF9X7XVM_12pingora_pool3lru4NodeNtNtB2p_10connection14ConnectionMetaEEEEENtNtNtB1q_3ops4drop4Drop4dropCs2TJrahNLnPN_22pingora_load_balancing.exit
 
 _RNvXsJ_NtCsaHowi4STlW6_9hashbrown3rawINtB5_8RawDrainTINtCskD7i0qFYELX_3lru6KeyReflEINtNtNtCskKLDkoKarTP_4core3ptr8non_null7NonNullINtBS_8LruEntrylINtNtCsisNNF9X7XVM_12pingora_pool3lru4NodeNtNtB2p_10connection14ConnectionMetaEEEEENtNtNtB1q_3ops4drop4Drop4dropCs2TJrahNLnPN_22pingora_load_balancing.exit: ; preds = %bb.a, %bb.b
@@ -613,13 +612,12 @@ bb.e:                                             ; preds = %._crit_edge.i
   %i.ao = load ptr, ptr %i.l, align 8, !alias.scope !561, !nonnull !6, !noundef !6
   %i.ap = add i64 %i.am, 17
   call void @llvm.memset.p0.i64(ptr nonnull align 1 %i.ao, i8 -1, i64 %i.ap, i1 false)
-  %.pre.i.i6.i = load i64, ptr %i.al, align 8, !alias.scope !561
-  %.pre.fr.i.i.i = freeze i64 %.pre.i.i6.i        ; 3 uses
-  %i.aq = icmp ult i64 %.pre.fr.i.i.i, 8
-  %i.ar = add i64 %.pre.fr.i.i.i, 1
+  %.pre.i.i6.i = load i64, ptr %i.al, align 8, !alias.scope !561, !noundef !6 ; 3 uses
+  %i.aq = icmp ult i64 %.pre.i.i6.i, 8
+  %i.ar = add i64 %.pre.i.i6.i, 1
   %i.as = lshr i64 %i.ar, 3
   %i.at = mul nuw i64 %i.as, 7
-  %spec.select.i.i.i = select i1 %i.aq, i64 %.pre.fr.i.i.i, i64 %i.at
+  %spec.select.i.i.i = select i1 %i.aq, i64 %.pre.i.i6.i, i64 %i.at
   br label %_RINvYINtNtCsaHowi4STlW6_9hashbrown3raw8RawDrainTINtCskD7i0qFYELX_3lru6KeyReflEINtNtNtCskKLDkoKarTP_4core3ptr8non_null7NonNullINtBN_8LruEntrylINtNtCsisNNF9X7XVM_12pingora_pool3lru4NodeNtNtB2k_10connection14ConnectionMetaEEEEENtNtNtNtB1l_4iter6traits8iterator8Iterator4folduNCINvNvB3A_8for_each4callBJ_NCNvXsa_BN_INtBN_8LruCachelB2f_ENtNtNtB1l_3ops4drop4Drop4drop0E0ECs2TJrahNLnPN_22pingora_load_balancing.exit
 
 bb.f:                                             ; preds = %bb.c

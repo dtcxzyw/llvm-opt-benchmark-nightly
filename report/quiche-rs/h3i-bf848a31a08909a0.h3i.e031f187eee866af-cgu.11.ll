@@ -205,11 +205,10 @@ bb.y:                                             ; preds = %bb.x
 
 bb.z:                                             ; preds = %bb.w
   store i8 %i.fi, ptr %.sroa.16.0..sroa_idx, align 8, !dbg !4355, !alias.scope !3586
-  %.pre = load i8, ptr %.sroa.14.0..sroa_idx, align 2, !dbg !4356, !range !3773, !alias.scope !3774
+  %.pre = load i8, ptr %.sroa.14.0..sroa_idx, align 2, !dbg !4356, !range !3773, !alias.scope !3774, !noundef !556 ; 2 uses
     #dbg_value(ptr %.sroa.0.3.ph.i.i.i, !3526, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !2100)
     #dbg_value(i32 %.sroa.4.0.i65.ph.i.i.i, !3529, !DIExpression(), !2167)
     #dbg_value(i32 %.sroa.4.0.i65.ph.i.i.i, !3527, !DIExpression(), !2166)
-  %.pre.fr = freeze i8 %.pre, !dbg !4356          ; 2 uses
   store i8 1, ptr %.sroa.13.0..sroa_idx, align 1, !dbg !4357, !alias.scope !3586
   call void @llvm.experimental.noalias.scope.decl(metadata !3816), !dbg !4358
   call void @llvm.experimental.noalias.scope.decl(metadata !3817), !dbg !4358
@@ -277,12 +276,12 @@ bb.z:                                             ; preds = %bb.w
     #dbg_value(i8 0, !3827, !DIExpression(), !2386)
     #dbg_value(i8 0, !3831, !DIExpression(), !2388)
     #dbg_value(ptr %i.c, !3779, !DIExpression(DW_OP_plus_uconst, 78, DW_OP_stack_value), !2431)
-  %i.fm = icmp ugt i8 %.pre.fr, 1, !dbg !4356
+  %i.fm = icmp samesign ugt i8 %.pre, 1, !dbg !4356
   br i1 %i.fm, label %bb.aa, label %.thread330, !dbg !4356
 
 bb.aa:                                            ; preds = %bb.z
-    #dbg_value(i8 %.pre.fr, !3781, !DIExpression(DW_OP_constu, 2, DW_OP_minus, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_stack_value), !2432)
-  switch i8 %.pre.fr, label %.thread330 [
+    #dbg_value(i8 %.pre, !3781, !DIExpression(DW_OP_constu, 2, DW_OP_minus, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_LLVM_convert, 64, DW_ATE_unsigned, DW_OP_stack_value), !2432)
+  switch i8 %.pre, label %.thread330 [
     i8 4, label %.loopexit.i.i
     i8 3, label %_RNvMs4_NtCs75DsgRCn4Cn_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread.thread190.i.i.i
   ], !dbg !4359
@@ -496,7 +495,7 @@ bb.am:                                            ; preds = %_RNvXs2J_NtNtCskKLD
 
 .noexc43:                                         ; preds = %bb.am
   store i8 %i.hq, ptr %.sroa.16.0..sroa_idx, align 8, !dbg !4411, !alias.scope !3774
-  %.pre.i.i.i.i = load i64, ptr %.sroa.9.0..sroa_idx, align 8, !dbg !4369, !alias.scope !3774
+  %.pre.i.i.i.i = load i64, ptr %.sroa.9.0..sroa_idx, align 8, !dbg !4369, !alias.scope !3774, !noundef !556
   br label %bb.af, !dbg !4412
 
 bb.an:                                            ; preds = %bb.af
@@ -509,7 +508,7 @@ bb.an:                                            ; preds = %bb.af
   ], !dbg !4413, !prof !3905
 
 bb.ao:                                            ; preds = %bb.af
-  %.pre161.i.i.i.i = load i8, ptr %.sroa.15.0..sroa_idx, align 1, !dbg !4414, !range !3690, !alias.scope !3774 ; 2 uses
+  %.pre161.i.i.i.i = load i8, ptr %.sroa.15.0..sroa_idx, align 1, !dbg !4414, !range !3690, !alias.scope !3774, !noundef !556 ; 2 uses
     #dbg_value(ptr %i.c, !3871, !DIExpression(DW_OP_plus_uconst, 79, DW_OP_stack_value), !2545)
     #dbg_value(ptr %i.c, !3873, !DIExpression(DW_OP_plus_uconst, 79, DW_OP_stack_value), !2546)
   %.not88.i.i.i.i = icmp eq i8 %.pre161.i.i.i.i, -1, !dbg !4414
@@ -748,7 +747,7 @@ bb.aw:                                            ; preds = %_RNvXs2K_NtNtCskKLD
 
 .noexc47:                                         ; preds = %.thread.i.i.i.i
   store i8 %i.jh, ptr %.sroa.15.0..sroa_idx, align 1, !dbg !4463, !alias.scope !3774
-  %.pre162.i.i.i.i = load i8, ptr %.sroa.16.0..sroa_idx, align 8, !dbg !4464, !range !3690, !alias.scope !3774 ; 2 uses
+  %.pre162.i.i.i.i = load i8, ptr %.sroa.16.0..sroa_idx, align 8, !dbg !4464, !range !3690, !alias.scope !3774, !noundef !556 ; 2 uses
     #dbg_value(i8 %i.jh, !3900, !DIExpression(), !2639)
     #dbg_value(i8 %.pre162.i.i.i.i, !3900, !DIExpression(), !2641)
   %.not91.i.i.i.i = icmp eq i8 %.pre162.i.i.i.i, -1, !dbg !4465

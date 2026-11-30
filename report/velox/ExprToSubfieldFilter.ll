@@ -205,10 +205,10 @@ bb.d:                                             ; preds = %bb.a
   %i.ah = or i64 %i.af, %i.ag
   store i64 %i.ah, ptr %i.y, align 8, !tbaa !454
   tail call void @_ZN5folly3f146detail12F14LinkCheckILNS1_17F14IntrinsicsModeE2EE5checkEv() #37
-  %.pre = load ptr, ptr %0, align 8, !tbaa !1450
-  %.pre3 = load i8, ptr %.pre, align 1, !tbaa !391, !range !435
+  %.pre = load ptr, ptr %0, align 8, !tbaa !1450, !nonnull !436
+  %.pre3 = load i8, ptr %.pre, align 1, !tbaa !391, !range !435, !noundef !436
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %.pre4 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !1451
+  %.pre4 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !1451, !nonnull !436, !align !494
   %.pre5 = load i64, ptr %.pre4, align 8, !tbaa !365
   %i.ai = trunc nuw i8 %.pre3 to i1
   br i1 %i.ai, label %.noexc, label %bb.e
@@ -611,9 +611,8 @@ bb.f:                                             ; preds = %bb.a
   %i.af = fcmp olt <4 x double> %1, %i.aa
   %storemerge7.v.v.i = select i1 %i.ad, <4 x i1> %i.af, <4 x i1> %i.ae
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 18
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 2, !tbaa !443, !range !435
-  %.pre.fr.i = freeze i8 %.pre.i
-  %i.ag = trunc i8 %.pre.fr.i to i1
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 2, !tbaa !443, !range !435, !noundef !436
+  %i.ag = trunc nuw i8 %.pre.i to i1
   %i.ah = fcmp uno <4 x double> %1, zeroinitializer
   %spec.select.i = select i1 %i.ag, <4 x i1> %i.ah, <4 x i1> zeroinitializer
   br label %_ZNK8facebook5velox6common18FloatingPointRangeIdE18testFloatingPointsEN5xsimd5batchIdNS4_4fma3INS4_4avx2EEEEE.exit
@@ -1016,7 +1015,7 @@ bb.c:                                             ; preds = %_ZNSt7__cxx119to_st
           to label %_ZNSt7__cxx119to_stringEd.exit49 unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit55.thread
 
 _ZNSt7__cxx119to_stringEd.exit49:                 ; preds = %bb.c
-  %.pre = load i8, ptr %i.n, align 2, !tbaa !443, !range !435
+  %.pre = load i8, ptr %i.n, align 2, !tbaa !443, !range !435, !noundef !436
   %i.v = trunc nuw i8 %.pre to i1
   br i1 %i.v, label %.noexc34, label %bb.d
 
@@ -1419,9 +1418,8 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 8, !tbaa !440, !range !435, !noundef !436
   %i.c = trunc nuw i8 %i.b to i1
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %0, i64 18
-  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 2, !tbaa !443, !range !435
-  %.pre.fr.i = freeze i8 %.pre.i
-  %i.d = trunc i8 %.pre.fr.i to i1                ; 2 uses
+  %.pre.i = load i8, ptr %.phi.trans.insert.i, align 2, !tbaa !443, !range !435, !noundef !436
+  %i.d = trunc nuw i8 %.pre.i to i1               ; 2 uses
   br i1 %i.c, label %bb.f, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -1824,7 +1822,7 @@ bb.c:                                             ; preds = %_ZNSt7__cxx119to_st
           to label %_ZNSt7__cxx119to_stringEf.exit49 unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit55.thread
 
 _ZNSt7__cxx119to_stringEf.exit49:                 ; preds = %bb.c
-  %.pre = load i8, ptr %i.o, align 2, !tbaa !443, !range !435
+  %.pre = load i8, ptr %i.o, align 2, !tbaa !443, !range !435, !noundef !436
   %i.x = trunc nuw i8 %.pre to i1
   br i1 %i.x, label %.noexc34, label %bb.d
 
@@ -2227,13 +2225,13 @@ _ZN8facebook5velox10StringViewC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcE
   br i1 %i.cf, label %_ZN8facebook5velox10StringViewC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit17._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit_crit_edge, label %bb.s
 
 _ZN8facebook5velox10StringViewC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit17._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit_crit_edge: ; preds = %_ZN8facebook5velox10StringViewC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit17
-  %.pre = load i8, ptr %i.e, align 8, !tbaa !440, !range !435
+  %.pre = load i8, ptr %i.e, align 8, !tbaa !440, !range !435, !noundef !436
   br label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
 
 bb.s:                                             ; preds = %_ZN8facebook5velox10StringViewC2ERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit17
   %i.cg = load i8, ptr %i.i, align 1, !tbaa !445, !range !435, !noundef !436
   %i.ch = trunc nuw i8 %i.cg to i1
-  %.pre21 = load i8, ptr %i.e, align 8, !tbaa !440, !range !435 ; 2 uses
+  %.pre21 = load i8, ptr %i.e, align 8, !tbaa !440, !range !435, !noundef !436 ; 2 uses
   br i1 %i.ch, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
@@ -2636,7 +2634,7 @@ bb.f:                                             ; preds = %_ZN9__gnu_cxx5__ops
 
 _ZNKSt14default_deleteIN8facebook5velox6common18FloatingPointRangeIdEEEclEPS4_.exit.i.i.i.i.i: ; preds = %bb.f
   tail call void @_ZdlPvm(ptr noundef nonnull %i.aj, i64 noundef 40) #39
-  %.pre.pre = load i8, ptr %i.d, align 8, !tbaa !440, !range !435
+  %.pre.pre = load i8, ptr %i.d, align 8, !tbaa !440, !range !435, !noundef !436
   br label %_ZNSt10unique_ptrIN8facebook5velox6common18FloatingPointRangeIdEESt14default_deleteIS4_EEaSEOS7_.exit.i.outer, !llvm.loop !19
 
 _ZN9__gnu_cxx5__ops14_Val_comp_iterIZN8facebook5velox4exec12_GLOBAL__N_127tryMergeFloatingPointRangesIdEESt10unique_ptrINS3_6common6FilterESt14default_deleteIS9_EERSt6vectorISC_SaISC_EEEUlRKT_RKT0_E_EclIS7_INS8_18FloatingPointRangeIdEESA_ISR_EENS_17__normal_iteratorIPST_SD_IST_SaIST_EEEEEEbRSH_SK_.exit.thread.i: ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIZN8facebook5velox4exec12_GLOBAL__N_127tryMergeFloatingPointRangesIdEESt10unique_ptrINS3_6common6FilterESt14default_deleteIS9_EERSt6vectorISC_SaISC_EEEUlRKT_RKT0_E_EclIS7_INS8_18FloatingPointRangeIdEESA_ISR_EENS_17__normal_iteratorIPST_SD_IST_SaIST_EEEEEEbRSH_SK_.exit.i, %.split.i, %bb.e
@@ -3039,7 +3037,7 @@ bb.f:                                             ; preds = %_ZN9__gnu_cxx5__ops
 
 _ZNKSt14default_deleteIN8facebook5velox6common18FloatingPointRangeIfEEEclEPS4_.exit.i.i.i.i.i: ; preds = %bb.f
   tail call void @_ZdlPvm(ptr noundef nonnull %i.aj, i64 noundef 32) #39
-  %.pre.pre = load i8, ptr %i.d, align 8, !tbaa !440, !range !435
+  %.pre.pre = load i8, ptr %i.d, align 8, !tbaa !440, !range !435, !noundef !436
   br label %_ZNSt10unique_ptrIN8facebook5velox6common18FloatingPointRangeIfEESt14default_deleteIS4_EEaSEOS7_.exit.i.outer, !llvm.loop !21
 
 _ZN9__gnu_cxx5__ops14_Val_comp_iterIZN8facebook5velox4exec12_GLOBAL__N_127tryMergeFloatingPointRangesIfEESt10unique_ptrINS3_6common6FilterESt14default_deleteIS9_EERSt6vectorISC_SaISC_EEEUlRKT_RKT0_E_EclIS7_INS8_18FloatingPointRangeIfEESA_ISR_EENS_17__normal_iteratorIPST_SD_IST_SaIST_EEEEEEbRSH_SK_.exit.thread.i: ; preds = %_ZN9__gnu_cxx5__ops14_Val_comp_iterIZN8facebook5velox4exec12_GLOBAL__N_127tryMergeFloatingPointRangesIfEESt10unique_ptrINS3_6common6FilterESt14default_deleteIS9_EERSt6vectorISC_SaISC_EEEUlRKT_RKT0_E_EclIS7_INS8_18FloatingPointRangeIfEESA_ISR_EENS_17__normal_iteratorIPST_SD_IST_SaIST_EEEEEEbRSH_SK_.exit.i, %.split.i, %bb.e

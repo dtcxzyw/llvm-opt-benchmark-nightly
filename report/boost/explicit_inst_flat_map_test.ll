@@ -204,9 +204,8 @@ _ZN5boost9container14deque_iteratorIPSt4pairINS0_4test24movable_and_copyable_int
   br i1 %.not, label %._crit_edge.loopexit, label %bb.t, !llvm.loop !10848
 
 ._crit_edge217:                                   ; preds = %_ZN5boost9container14deque_iteratorIPSt4pairINS0_4test24movable_and_copyable_intES4_ELb0ELj0ELj0EmEppEv.exit93
-  %.pre228 = load i8, ptr %i.a, align 1, !tbaa !346, !range !347
-  %.pre228.fr = freeze i8 %.pre228
-  %i.id = trunc i8 %.pre228.fr to i1              ; 2 uses
+  %.pre228 = load i8, ptr %i.a, align 1, !tbaa !346, !range !347, !noundef !333
+  %i.id = trunc nuw i8 %.pre228 to i1             ; 2 uses
   %spec.select283 = select i1 %i.id, ptr %i.lk, ptr %.sroa.0115.1
   %spec.select284 = select i1 %i.id, ptr %i.lj, ptr %.sroa.9.2
   br label %.thread
@@ -609,9 +608,8 @@ _ZN5boost9container14deque_iteratorIPSt4pairINS0_4test24movable_and_copyable_int
   br i1 %.not, label %._crit_edge.loopexit, label %bb.n, !llvm.loop !14729
 
 ._crit_edge190:                                   ; preds = %_ZN5boost9container14deque_iteratorIPSt4pairINS0_4test24movable_and_copyable_intES4_ELb0ELj0ELj0EmEpLEl.exit90
-  %.pre202 = load i8, ptr %i.a, align 1, !tbaa !346, !range !347
-  %.pre202.fr = freeze i8 %.pre202
-  %i.hk = trunc i8 %.pre202.fr to i1              ; 2 uses
+  %.pre202 = load i8, ptr %i.a, align 1, !tbaa !346, !range !347, !noundef !333
+  %i.hk = trunc nuw i8 %.pre202 to i1             ; 2 uses
   %spec.select254 = select i1 %i.hk, ptr %i.jy, ptr %.sroa.0106.1
   %spec.select255 = select i1 %i.hk, ptr %i.jx, ptr %.sroa.9.2
   br label %.thread
@@ -1014,9 +1012,8 @@ _ZN5boost9container14deque_iteratorIPSt4pairINS0_4test24movable_and_copyable_int
   br i1 %.not, label %._crit_edge, label %bb.n, !llvm.loop !15597
 
 ._crit_edge190:                                   ; preds = %_ZN5boost9container14deque_iteratorIPSt4pairINS0_4test24movable_and_copyable_intES4_ELb0ELj0ELj0EmEpLEl.exit90
-  %.pre201 = load i8, ptr %i.a, align 1, !tbaa !346, !range !347
-  %.pre201.fr = freeze i8 %.pre201
-  %i.hi = trunc i8 %.pre201.fr to i1              ; 2 uses
+  %.pre201 = load i8, ptr %i.a, align 1, !tbaa !346, !range !347, !noundef !333
+  %i.hi = trunc nuw i8 %.pre201 to i1             ; 2 uses
   %spec.select253 = select i1 %i.hi, ptr %i.jw, ptr %.sroa.0106.1
   %spec.select254 = select i1 %i.hi, ptr %i.jv, ptr %.sroa.9.2
   br label %.thread

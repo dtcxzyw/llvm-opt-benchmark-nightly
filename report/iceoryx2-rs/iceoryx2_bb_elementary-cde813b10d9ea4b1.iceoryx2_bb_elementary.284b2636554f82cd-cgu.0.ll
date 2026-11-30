@@ -88,7 +88,7 @@ define { ptr, i64 } @_RNvMNtCs3stRo7scs5B_22iceoryx2_bb_elementary15package_vers
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %.sroa.07.0.copyload = load i64, ptr %i.b, align 8 ; 3 uses
   %.sroa.48.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %.sroa.48.0.copyload = load ptr, ptr %.sroa.48.0..sroa_idx, align 8 ; 4 uses
+  %.sroa.48.0.copyload = load ptr, ptr %.sroa.48.0..sroa_idx, align 8, !nonnull !5, !noundef !5 ; 3 uses
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %.sroa.6.0.copyload = load i64, ptr %.sroa.6.0..sroa_idx, align 8 ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -96,7 +96,6 @@ define { ptr, i64 } @_RNvMNtCs3stRo7scs5B_22iceoryx2_bb_elementary15package_vers
   br i1 %i.d, label %bb.a, label %_RNvMs_NtCsbqH9stoieM8_5alloc3vecINtB4_3VechE16into_boxed_sliceCs3stRo7scs5B_22iceoryx2_bb_elementary.exit
 
 bb.a:                                             ; preds = %.split
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.48.0.copyload) ]
   %i.e = icmp eq i64 %.sroa.6.0.copyload, 0
   br i1 %i.e, label %_RNvXs1_NtCsbqH9stoieM8_5alloc5allocNtB5_6GlobalNtNtCs8Chj7Szqq0n_4core5alloc9Allocator10deallocate.exit.i.i.i, label %bb.b
 
@@ -234,7 +233,7 @@ _RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit
 
 bb.i:                                             ; preds = %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit
   call fastcc void @_RINvNvMs2_NtCsbqH9stoieM8_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs3stRo7scs5B_22iceoryx2_bb_elementary(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef %i.d) #11
-  %.pre = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !24
+  %.pre = load ptr, ptr %.sroa.4.0..sroa_idx, align 8, !alias.scope !24, !nonnull !5, !noundef !5
   br label %_RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit
 
 _RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit: ; preds = %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit, %bb.i
@@ -312,7 +311,7 @@ _RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit
 
 bb.i:                                             ; preds = %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i
   call fastcc void @_RINvNvMs2_NtCsbqH9stoieM8_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs3stRo7scs5B_22iceoryx2_bb_elementary(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef %i.e) #11
-  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !34, !noalias !33
+  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !34, !noalias !33, !nonnull !5, !noundef !5
   br label %_RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i
 
 _RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i: ; preds = %bb.i, %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i
@@ -390,7 +389,7 @@ _RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit
 
 bb.i:                                             ; preds = %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i
   call fastcc void @_RINvNvMs2_NtCsbqH9stoieM8_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs3stRo7scs5B_22iceoryx2_bb_elementary(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef %i.e) #11
-  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !46, !noalias !45
+  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !46, !noalias !45, !nonnull !5, !noundef !5
   br label %_RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i
 
 _RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i: ; preds = %bb.i, %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i
@@ -468,7 +467,7 @@ _RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit
 
 bb.i:                                             ; preds = %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i
   call fastcc void @_RINvNvMs2_NtCsbqH9stoieM8_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs3stRo7scs5B_22iceoryx2_bb_elementary(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef %i.e) #11
-  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !58, !noalias !57
+  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !58, !noalias !57, !nonnull !5, !noundef !5
   br label %_RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i
 
 _RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i: ; preds = %bb.i, %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i
@@ -620,7 +619,7 @@ _RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit
 
 bb.i:                                             ; preds = %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i
   call fastcc void @_RINvNvMs2_NtCsbqH9stoieM8_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs3stRo7scs5B_22iceoryx2_bb_elementary(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.a, i64 noundef %i.e) #11
-  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !71, !noalias !70
+  %.pre.i = load ptr, ptr %.sroa.4.0..sroa_idx.i, align 8, !alias.scope !71, !noalias !70, !nonnull !5, !noundef !5
   br label %_RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i
 
 _RNvMNtCsbqH9stoieM8_5alloc6stringNtB2_6String4push.exit.i: ; preds = %bb.i, %_RNCNvXNtCs3stRo7scs5B_22iceoryx2_bb_elementary4mathoNtB4_5ToB646to_b640B6_.exit.i

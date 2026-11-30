@@ -204,7 +204,7 @@ _ZN2v88internal6torque20ClassFieldExpressionD2Ev.exit: ; preds = %bb.dt
   store i64 %i.abw, ptr %0, align 8
   %i.abx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 1, ptr %i.abx, align 8
-  %.pre771 = load i8, ptr %i.la, align 8, !range !481
+  %.pre771 = load i8, ptr %i.la, align 8, !range !481, !noundef !482
   %i.aby = trunc nuw i8 %.pre771 to i1
   br i1 %i.aby, label %bb.du, label %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit
 
@@ -607,7 +607,7 @@ _ZNKSt14default_deleteIN2v88internal6torque10IdentifierEEclEPS3_.exit.i2.i177: ;
 bb.be:                                            ; preds = %_ZNKSt14default_deleteIN2v88internal6torque10IdentifierEEclEPS3_.exit.i.i180, %bb.bc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   call void @llvm.lifetime.end.p0(ptr nonnull %10)
-  %.pre = load i8, ptr %i.kr, align 8, !range !481
+  %.pre = load i8, ptr %i.kr, align 8, !range !481, !noundef !482
   %i.lg = trunc nuw i8 %.pre to i1
   br i1 %i.lg, label %.thread, label %bb.bf
 
@@ -1010,7 +1010,7 @@ _ZNSt6vectorIPN2v88internal6torque11DeclarationESaIS4_EED2Ev.exit269: ; preds = 
   br i1 %i.pi, label %bb.bw, label %_ZNSt14_Optional_baseINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb0ELb0EED2Ev.exit285
 
 bb.bt:                                            ; preds = %bb.bp
-  %.pre = load i8, ptr %i.of, align 8, !range !481
+  %.pre = load i8, ptr %i.of, align 8, !range !481, !noundef !482
   %i.pj = trunc nuw i8 %.pre to i1
   br i1 %i.pj, label %bb.bu, label %_ZNKSt6vectorIPN2v88internal6torque11DeclarationESaIS4_EE12_M_check_lenEmPKc.exit.i.i
 
@@ -1413,11 +1413,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit6.i.i: ; preds = %
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread1699: ; preds = %bb.aq, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %65) #27, !noalias !1889
   call void @_ZN2v88internal6torque14MessageBuilderD2Ev(ptr noundef nonnull align 8 dead_on_return(96) dereferenceable(96) %75) #27
-  %.pre = load i8, ptr %i.dl, align 8, !range !481
+  %.pre = load i8, ptr %i.dl, align 8, !range !481, !noundef !482
   %.sroa.gep.val.pre = load i64, ptr %.sroa.gep, align 8
   %.sroa.gep1691.val.pre = load i64, ptr %.sroa.gep1691, align 8
-  %.pre.fr = freeze i8 %.pre
-  %i.ix = trunc i8 %.pre.fr to i1                 ; 2 uses
+  %i.ix = trunc nuw i8 %.pre to i1                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %76) #27
   %i.iy = getelementptr inbounds nuw i8, ptr %76, i64 16 ; 2 uses
   store ptr %i.iy, ptr %76, align 8
@@ -1820,7 +1819,7 @@ _ZNSt6vectorIN2v88internal6torque10AnnotationESaIS3_EED2Ev.exit: ; preds = %_ZNS
   store i64 %i.dd, ptr %0, align 8
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 1, ptr %i.de, align 8
-  %.pre30 = load i8, ptr %i.ay, align 8, !range !481
+  %.pre30 = load i8, ptr %i.ay, align 8, !range !481, !noundef !482
   %i.df = trunc nuw i8 %.pre30 to i1
   br i1 %i.df, label %bb.n, label %_ZN2v88internal6torque10AnnotationD2Ev.exit
 
@@ -2223,7 +2222,7 @@ _ZNSt6vectorIN2v88internal6torque9EnumEntryESaIS3_EED2Ev.exit: ; preds = %_ZNSt6
   store i64 %i.cd, ptr %0, align 8
   %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 1, ptr %i.ce, align 8
-  %.pre29 = load i8, ptr %i.w, align 8, !range !481
+  %.pre29 = load i8, ptr %i.w, align 8, !range !481, !noundef !482
   %i.cf = trunc nuw i8 %.pre29 to i1
   br i1 %i.cf, label %bb.q, label %_ZN2v88internal6torque9EnumEntryD2Ev.exit
 
@@ -2613,7 +2612,7 @@ _ZNSt6vectorIN2v88internal6torque9EnumEntryESaIS3_EED2Ev.exit34: ; preds = %_ZNS
   store i64 %i.da, ptr %0, align 8
   %i.db = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 1, ptr %i.db, align 8
-  %.pre56 = load i8, ptr %i.ay, align 8, !range !481
+  %.pre56 = load i8, ptr %i.ay, align 8, !range !481, !noundef !482
   %i.dc = trunc nuw i8 %.pre56 to i1
   br i1 %i.dc, label %bb.s, label %_ZN2v88internal6torque9EnumEntryD2Ev.exit
 

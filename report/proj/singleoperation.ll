@@ -204,16 +204,15 @@ _ZNSt12__shared_ptrIN5osgeo4proj3crs3CRSELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
   %i.cv = getelementptr inbounds i8, ptr %0, i64 %i.cu
   %i.cw = getelementptr inbounds nuw i8, ptr %i.co, i64 145
   %i.cx = load i8, ptr %i.cw, align 1, !tbaa !139, !range !62, !noundef !63
-  %4 = trunc nuw i8 %i.cx to i1
   %i.cy = getelementptr inbounds nuw i8, ptr %i.co, i64 112
   %i.cz = load ptr, ptr %i.cy, align 8, !tbaa !79 ; 2 uses
-  %i.da = load i8, ptr %i.cz, align 8, !tbaa !105, !range !62 ; 2 uses
+  %i.da = load i8, ptr %i.cz, align 8, !tbaa !105, !range !62, !noundef !63 ; 2 uses
   %i.db = xor i8 %i.da, 1
-  %5 = select i1 %4, i8 %i.db, i8 0
+  %4 = and i8 %i.cx, %i.db
   %i.dc = getelementptr inbounds nuw i8, ptr %i.cv, i64 64
   %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !65
   %i.de = getelementptr inbounds nuw i8, ptr %i.dd, i64 145
-  store i8 %5, ptr %i.de, align 1, !tbaa !139
+  store i8 %4, ptr %i.de, align 1, !tbaa !139
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #44
   store i8 %i.da, ptr %2, align 8, !tbaa !105
   %i.df = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses

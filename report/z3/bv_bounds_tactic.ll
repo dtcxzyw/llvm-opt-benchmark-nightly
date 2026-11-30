@@ -205,9 +205,8 @@ _ZNK2bv8interval7is_fullEv.exit:                  ; preds = %bb.as
   br i1 %i.fk, label %bb.at, label %_ZNK2bv8interval7is_fullEv.exit.thread
 
 bb.at:                                            ; preds = %_ZNK2bv8interval7is_fullEv.exit
-  %.pre = load i8, ptr %3, align 8, !tbaa !187, !range !189
-  %.pre.fr = freeze i8 %.pre
-  %i.fl = trunc i8 %.pre.fr to i1
+  %.pre = load i8, ptr %3, align 8, !tbaa !187, !range !189, !noundef !190
+  %i.fl = trunc nuw i8 %.pre to i1
   %.sroa.gep85 = getelementptr inbounds nuw i8, ptr %3, i64 100
   %.val104 = load i8, ptr %i.c, align 4, !range !189
   %.sroa.gep85.val = load i8, ptr %.sroa.gep85, align 4, !range !189
@@ -610,7 +609,7 @@ bb.c:                                             ; preds = %bb.b
           to label %._ZN11ast_manager7dec_refEP3ast.exit_crit_edge unwind label %bb.h
 
 ._ZN11ast_manager7dec_refEP3ast.exit_crit_edge:   ; preds = %bb.c
-  %.pre = load ptr, ptr %0, align 8, !tbaa !240
+  %.pre = load ptr, ptr %0, align 8, !tbaa !240, !nonnull !190, !align !227
   br label %_ZN11ast_manager7dec_refEP3ast.exit
 
 _ZN11ast_manager7dec_refEP3ast.exit:              ; preds = %._ZN11ast_manager7dec_refEP3ast.exit_crit_edge, %bb.b, %bb.a
@@ -1013,7 +1012,7 @@ bb.n:                                             ; preds = %bb.m
           to label %._ZN11ast_manager7dec_refEP3ast.exit_crit_edge.i unwind label %bb.s
 
 ._ZN11ast_manager7dec_refEP3ast.exit_crit_edge.i: ; preds = %bb.n
-  %.pre.i = load ptr, ptr %1, align 8, !tbaa !240
+  %.pre.i = load ptr, ptr %1, align 8, !tbaa !240, !nonnull !190, !align !227
   br label %_ZN11ast_manager7dec_refEP3ast.exit.i
 
 _ZN11ast_manager7dec_refEP3ast.exit.i:            ; preds = %._ZN11ast_manager7dec_refEP3ast.exit_crit_edge.i, %bb.m, %bb.l
@@ -1393,7 +1392,7 @@ bb.s:                                             ; preds = %bb.r
           to label %._ZN11ast_manager7dec_refEP3ast.exit_crit_edge.i unwind label %bb.x
 
 ._ZN11ast_manager7dec_refEP3ast.exit_crit_edge.i: ; preds = %bb.s
-  %.pre.i = load ptr, ptr %2, align 8, !tbaa !240
+  %.pre.i = load ptr, ptr %2, align 8, !tbaa !240, !nonnull !190, !align !227
   br label %_ZN11ast_manager7dec_refEP3ast.exit.i
 
 _ZN11ast_manager7dec_refEP3ast.exit.i:            ; preds = %._ZN11ast_manager7dec_refEP3ast.exit_crit_edge.i, %bb.r, %bb.q
@@ -1796,7 +1795,7 @@ _ZNK15ref_vector_coreI9func_decl19ref_manager_wrapperIS0_11ast_managerEE4sizeEv.
   br i1 %i.j, label %.lr.ph, label %_ZN6vectorIP9func_declLb0EjE3endEv.exit.i
 
 ._crit_edge:                                      ; preds = %.lr.ph
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !449 ; 2 uses
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !449, !nonnull !190, !align !227 ; 2 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 88
   %.pre5 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !271 ; 2 uses
   %i.k = icmp eq ptr %.pre5, null
@@ -2160,7 +2159,7 @@ bb.e:                                             ; preds = %_ZN11ast_manager7in
 
 bb.f:                                             ; preds = %bb.e
   tail call void @_ZN11ast_manager11delete_nodeEP3ast(ptr noundef nonnull align 8 dereferenceable(952) %i.r, ptr noundef nonnull %i.t)
-  %.pre = load ptr, ptr %0, align 8, !tbaa !240
+  %.pre = load ptr, ptr %0, align 8, !tbaa !240, !nonnull !190, !align !227
   br label %_ZN11ast_manager7dec_refEP3ast.exit
 
 _ZN11ast_manager7dec_refEP3ast.exit:              ; preds = %_ZN11ast_manager7inc_refEP3ast.exit11, %bb.e, %bb.f

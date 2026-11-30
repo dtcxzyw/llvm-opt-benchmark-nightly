@@ -202,7 +202,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   br label %_ZN5boost8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit461: ; preds = %bb.ax
-  %.pre = load i8, ptr %60, align 8, !tbaa !91, !range !94
+  %.pre = load i8, ptr %60, align 8, !tbaa !91, !range !94, !noundef !95
   %i.mx = trunc nuw i8 %.pre to i1
   br i1 %i.mx, label %bb.bb, label %_ZN5boost8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit471
 
@@ -605,9 +605,8 @@ bb.du:                                            ; preds = %bb.dt, %bb.ds, %._c
   %i.akz = getelementptr inbounds nuw i8, ptr %i.aky, i64 %i.akx
   store i8 0, ptr %i.akz, align 1, !tbaa !56, !noalias !375
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #25, !noalias !383
-  %.pre.i = load i8, ptr %22, align 8, !tbaa !93, !range !94, !noalias !375
-  %.pre.fr.i = freeze i8 %.pre.i
-  %i.ala = trunc i8 %.pre.fr.i to i1
+  %.pre.i = load i8, ptr %22, align 8, !tbaa !93, !range !94, !noalias !375, !noundef !95
+  %i.ala = trunc nuw i8 %.pre.i to i1
   store ptr %i.adf, ptr %80, align 8, !tbaa !53, !alias.scope !375
   br i1 %i.ala, label %.split.i, label %bb.dv
 
@@ -1010,9 +1009,8 @@ bb.e:                                             ; preds = %._crit_edge.i.i.i.i
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.q
   store i8 0, ptr %i.t, align 1, !tbaa !56
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #25, !noalias !616
-  %.pre = load i8, ptr %5, align 8, !tbaa !93, !range !94
-  %.pre.fr = freeze i8 %.pre
-  %i.u = trunc i8 %.pre.fr to i1
+  %.pre = load i8, ptr %5, align 8, !tbaa !93, !range !94, !noundef !95
+  %i.u = trunc nuw i8 %.pre to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #25, !noalias !612
   %i.v = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
@@ -1415,7 +1413,7 @@ bb.i:                                             ; preds = %bb.f, %bb.e, %._cri
   %i.ak = getelementptr inbounds nuw i8, ptr %i.aj, i64 %i.ah
   store i8 0, ptr %i.ak, align 1, !tbaa !56
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
-  %.pre = load i8, ptr %2, align 8, !tbaa !91, !range !94
+  %.pre = load i8, ptr %2, align 8, !tbaa !91, !range !94, !noundef !95
   %i.al = trunc nuw i8 %.pre to i1
   br i1 %i.al, label %bb.j, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i.i17
 

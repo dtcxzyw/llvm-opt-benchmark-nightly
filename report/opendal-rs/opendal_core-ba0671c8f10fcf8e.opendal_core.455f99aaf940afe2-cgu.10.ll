@@ -202,7 +202,7 @@ bb.bk:                                            ; preds = %bb.bi
 bb.bl:                                            ; preds = %bb.bk
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %.pre = load i64, ptr %.phi.trans.insert, align 8
+  %.pre = load i64, ptr %.phi.trans.insert, align 8, !noundef !8
   br label %bb.u
 
 bb.bm:                                            ; preds = %.noexc54
@@ -262,7 +262,7 @@ bb.br:                                            ; preds = %bb.bp
 
 .noexc72:                                         ; preds = %.noexc71
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !868
-  %.pre145 = load ptr, ptr %i.ds, align 8
+  %.pre145 = load ptr, ptr %i.ds, align 8, !noundef !8
   %i.em = icmp eq ptr %.pre145, null
   %i.en = select i1 %i.em, i64 24, i64 16
   br label %bb.bt
@@ -462,7 +462,7 @@ bb.d:                                             ; preds = %bb.a
 
 bb.e:                                             ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 96
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !16, !noalias !901
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !16, !noalias !901, !noundef !8
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.336.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.3.i)
@@ -559,7 +559,7 @@ bb.q:                                             ; preds = %bb.o
 bb.r:                                             ; preds = %bb.q
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !901
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %1, i64 88
-  %.pre.i = load ptr, ptr %.phi.trans.insert.i, align 8, !noalias !901
+  %.pre.i = load ptr, ptr %.phi.trans.insert.i, align 8, !noalias !901, !nonnull !8, !align !10, !noundef !8
   br label %bb.h
 
 bb.s:                                             ; preds = %.noexc.i, %bb.h
@@ -962,7 +962,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 80
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !17, !noalias !947
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !17, !noalias !947, !noundef !8
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !948)
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
@@ -1338,10 +1338,10 @@ bb.l:                                             ; preds = %bb.m, %_RINvNtCsgxB
   %i.dj = getelementptr inbounds nuw i8, ptr %i.bb, i64 97
   %i.dk = load i8, ptr %i.dj, align 1, !range !19, !noundef !8
   %i.dl = trunc nuw i8 %i.dk to i1
-  %.pre161.pre165.pre169.pre174.pre179.pre = load ptr, ptr %i.bm, align 8 ; 5 uses
+  %.pre161.pre165.pre169.pre174.pre179.pre = load ptr, ptr %i.bm, align 8, !noundef !8 ; 5 uses
   %.pre163.pre167.pre171.pre176.pre181.pre = load i64, ptr %i.bq, align 8 ; 8 uses
   %.not.i.i = icmp eq ptr %.pre161.pre165.pre169.pre174.pre179.pre, null
-  %or.cond = select i1 %i.dl, i1 true, i1 %.not.i.i
+  %or.cond = or i1 %.not.i.i, %i.dl
   br i1 %or.cond, label %bb.x, label %bb.t
 
 bb.m:                                             ; preds = %bb.k
@@ -1555,7 +1555,7 @@ bb.ad:                                            ; preds = %bb.ab
   br i1 %.not158, label %._crit_edge178, label %bb.ae
 
 ._crit_edge178:                                   ; preds = %bb.ad
-  %.pre161.pre165.pre169.pre174.pre = load ptr, ptr %i.bm, align 8
+  %.pre161.pre165.pre169.pre174.pre = load ptr, ptr %i.bm, align 8, !noundef !8
   %.pre163.pre167.pre171.pre176.pre = load i64, ptr %i.bq, align 8
   br label %bb.ac
 
@@ -1635,7 +1635,7 @@ bb.aj:                                            ; preds = %bb.ah
   br i1 %.not159, label %._crit_edge173, label %bb.ak
 
 ._crit_edge173:                                   ; preds = %bb.aj
-  %.pre161.pre165.pre169.pre = load ptr, ptr %i.bm, align 8
+  %.pre161.pre165.pre169.pre = load ptr, ptr %i.bm, align 8, !noundef !8
   %.pre163.pre167.pre171.pre = load i64, ptr %i.bq, align 8
   br label %bb.ai
 
@@ -1715,7 +1715,7 @@ bb.ap:                                            ; preds = %bb.an
   br i1 %.not160, label %._crit_edge, label %bb.aq
 
 ._crit_edge:                                      ; preds = %bb.ap
-  %.pre161.pre165.pre = load ptr, ptr %i.bm, align 8
+  %.pre161.pre165.pre = load ptr, ptr %i.bm, align 8, !noundef !8
   %.pre163.pre167.pre = load i64, ptr %i.bq, align 8
   br label %bb.ao
 
@@ -1787,7 +1787,7 @@ bb.at:                                            ; preds = %bb.ao
   br i1 %.not.i93, label %.noexc94._crit_edge, label %bb.au
 
 .noexc94._crit_edge:                              ; preds = %.noexc94
-  %.pre161.pre = load ptr, ptr %i.bm, align 8
+  %.pre161.pre = load ptr, ptr %i.bm, align 8, !noundef !8
   %.pre163.pre = load i64, ptr %i.bq, align 8
   br label %bb.av
 
@@ -1872,7 +1872,7 @@ bb.az:                                            ; preds = %bb.av
   br i1 %.not.i103, label %.noexc105._crit_edge, label %bb.ba
 
 .noexc105._crit_edge:                             ; preds = %.noexc105
-  %.pre = load ptr, ptr %i.bm, align 8
+  %.pre = load ptr, ptr %i.bm, align 8, !noundef !8
   %.pre162 = load i64, ptr %i.bq, align 8
   br label %.thread
 
@@ -2007,7 +2007,7 @@ bb.bj:                                            ; preds = %bb.a
 bb.bk:                                            ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bb)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 113
-  %.pre164 = load i8, ptr %.phi.trans.insert, align 1, !range !17, !noalias !1075
+  %.pre164 = load i8, ptr %.phi.trans.insert, align 1, !range !17, !noalias !1075, !noundef !8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.as)
   %i.hr = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1076)
@@ -2410,7 +2410,7 @@ bb.r:                                             ; preds = %bb.a
 bb.s:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 96
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !17, !noalias !1129
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !17, !noalias !1129, !noundef !8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
   %i.cb = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1130)
@@ -2813,7 +2813,7 @@ bb.ao:                                            ; preds = %bb.a
 
 bb.ap:                                            ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 248
-  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !17, !noalias !1270
+  %.pre = load i8, ptr %.phi.trans.insert, align 8, !range !17, !noalias !1270, !noundef !8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.dl = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 3 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1271)
@@ -3216,7 +3216,7 @@ bb.ao:                                            ; preds = %bb.a
 bb.ap:                                            ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac)
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 73
-  %.pre = load i8, ptr %.phi.trans.insert, align 1, !range !17, !noalias !1372
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !range !17, !noalias !1372, !noundef !8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1373)
   %i.eo = getelementptr inbounds nuw i8, ptr %1, i64 73 ; 2 uses
@@ -3619,14 +3619,13 @@ bb.f:                                             ; preds = %bb.c, %bb.b, %.noex
 bb.g:                                             ; preds = %bb.f
   %i.av = getelementptr inbounds nuw i8, ptr %i.d, i64 123
   %i.aw = load i8, ptr %i.av, align 1, !range !19, !noundef !8
-  %2 = trunc nuw i8 %i.aw to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
-  %i.ax = load ptr, ptr %i.e, align 8             ; 9 uses
+  %i.ax = load ptr, ptr %i.e, align 8, !nonnull !8, !noundef !8 ; 9 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 128
-  %i.az = load i8, ptr %i.ay, align 8             ; 2 uses
+  %i.az = load i8, ptr %i.ay, align 8, !noundef !8 ; 2 uses
   %i.ba = and i8 %i.az, 1
   %i.bb = xor i8 %i.ba, 1
-  %.sroa.0.0 = select i1 %2, i8 %i.bb, i8 0
+  %.sroa.0.0 = and i8 %i.aw, %i.bb
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.bc = getelementptr inbounds nuw i8, ptr %i.ax, i64 56
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ax, i64 40
@@ -4029,7 +4028,7 @@ bb.ah:                                            ; preds = %bb.ad
   %i.bl = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr noundef nonnull align 8 dereferenceable(80) %i.e, i64 80, i1 false)
-  %.pre72 = load i64, ptr %i.g, align 8, !range !14
+  %.pre72 = load i64, ptr %i.g, align 8, !range !14, !noundef !8
   %i.bm = icmp eq i64 %.pre72, -1
   br i1 %i.bm, label %.thread53, label %bb.ai
 
@@ -4082,7 +4081,7 @@ bb.ao:                                            ; preds = %bb.an
 bb.ap:                                            ; preds = %bb.an
   store i64 2, ptr %1, align 8
   store i64 -1, ptr %0, align 8
-  %.pre = load i64, ptr %i.d, align 8, !range !14
+  %.pre = load i64, ptr %i.d, align 8, !range !14, !noundef !8
   %i.br = icmp eq i64 %.pre, -1
   br i1 %i.br, label %bb.ar, label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtNtCs5XgW7KoffLW_12opendal_core5types8metadata8MetadataNtNtB11_5error5ErrorEEB13_.exit
 
@@ -4346,7 +4345,7 @@ bb.aa:                                            ; preds = %bb.w
   %i.av = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %1, ptr noundef nonnull align 8 dereferenceable(80) %i.b, i64 80, i1 false)
-  %.pre = load i64, ptr %i.d, align 8, !range !14
+  %.pre = load i64, ptr %i.d, align 8, !range !14, !noundef !8
   %i.aw = icmp eq i64 %.pre, -1
   br i1 %i.aw, label %bb.r, label %bb.ab
 
@@ -4595,7 +4594,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.b
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 64
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8 ; 2 uses
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noundef !8 ; 2 uses
   %.not22 = icmp eq ptr %.pre, null
   br i1 %.not22, label %bb.p, label %bb.o
 
@@ -4998,10 +4997,10 @@ bb.h:                                             ; preds = %bb.i, %_RINvNtCsgxB
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ay, i64 108
   %i.ck = load i8, ptr %i.cj, align 4, !range !19, !noundef !8
   %i.cl = trunc nuw i8 %i.ck to i1
-  %.pre89.pre93.pre98.pre103.pre108.pre = load ptr, ptr %i.az, align 8 ; 5 uses
+  %.pre89.pre93.pre98.pre103.pre108.pre = load ptr, ptr %i.az, align 8, !noundef !8 ; 5 uses
   %.pre91.pre95.pre100.pre105.pre110.pre = load i64, ptr %i.ba, align 8 ; 6 uses
   %.not.i = icmp eq ptr %.pre89.pre93.pre98.pre103.pre108.pre, null
-  %or.cond = select i1 %i.cl, i1 true, i1 %.not.i
+  %or.cond = or i1 %.not.i, %i.cl
   br i1 %or.cond, label %.thread, label %bb.o
 
 bb.i:                                             ; preds = %bb.g
@@ -5199,7 +5198,7 @@ bb.v:                                             ; preds = %bb.t
   br i1 %.not11, label %._crit_edge107, label %bb.w
 
 ._crit_edge107:                                   ; preds = %bb.v
-  %.pre89.pre93.pre98.pre103.pre = load ptr, ptr %i.az, align 8
+  %.pre89.pre93.pre98.pre103.pre = load ptr, ptr %i.az, align 8, !noundef !8
   %.pre91.pre95.pre100.pre105.pre = load i64, ptr %i.ba, align 8
   br label %bb.u
 
@@ -5273,7 +5272,7 @@ bb.aa:                                            ; preds = %bb.y
   br i1 %.not12, label %._crit_edge102, label %bb.ab
 
 ._crit_edge102:                                   ; preds = %bb.aa
-  %.pre89.pre93.pre98.pre = load ptr, ptr %i.az, align 8
+  %.pre89.pre93.pre98.pre = load ptr, ptr %i.az, align 8, !noundef !8
   %.pre91.pre95.pre100.pre = load i64, ptr %i.ba, align 8
   br label %bb.z
 
@@ -5347,7 +5346,7 @@ bb.af:                                            ; preds = %bb.ad
   br i1 %.not13, label %._crit_edge97, label %bb.ag
 
 ._crit_edge97:                                    ; preds = %bb.af
-  %.pre89.pre93.pre = load ptr, ptr %i.az, align 8
+  %.pre89.pre93.pre = load ptr, ptr %i.az, align 8, !noundef !8
   %.pre91.pre95.pre = load i64, ptr %i.ba, align 8
   br label %bb.ae
 
@@ -5421,7 +5420,7 @@ bb.ak:                                            ; preds = %bb.ai
   br i1 %.not14, label %._crit_edge92, label %bb.al
 
 ._crit_edge92:                                    ; preds = %bb.ak
-  %.pre89.pre = load ptr, ptr %i.az, align 8
+  %.pre89.pre = load ptr, ptr %i.az, align 8, !noundef !8
   %.pre91.pre = load i64, ptr %i.ba, align 8
   br label %bb.aj
 
@@ -5501,7 +5500,7 @@ bb.aq:                                            ; preds = %bb.ao
   br i1 %.not15, label %._crit_edge, label %bb.ar
 
 ._crit_edge:                                      ; preds = %bb.aq
-  %.pre = load ptr, ptr %i.az, align 8
+  %.pre = load ptr, ptr %i.az, align 8, !noundef !8
   %.pre90 = load i64, ptr %i.ba, align 8
   br label %bb.ap
 

@@ -204,16 +204,15 @@ bb.ae:                                            ; preds = %_RNvXs2J_NtNtCsgxBk
   call void @llvm.assume(i1 %i.fd)
   %i.fe = call noundef i8 @_RNvMs4_NtCsOX3JSpNYIl_20unicode_segmentation8graphemeNtB5_14GraphemeCursor17grapheme_category(ptr noalias nofree noundef nonnull align 8 dereferenceable(192) %i.b, i32 noundef %.sroa.4.0.i34.ph.i.i.i), !noalias !126
   store i8 %i.fe, ptr %.sroa.16.0..sroa_idx, align 8, !alias.scope !121
-  %.pre = load i8, ptr %.sroa.14.0..sroa_idx, align 2, !range !131, !alias.scope !132
-  %.pre.fr = freeze i8 %.pre                      ; 2 uses
+  %.pre = load i8, ptr %.sroa.14.0..sroa_idx, align 2, !range !131, !alias.scope !132, !noundef !12 ; 2 uses
   store i8 1, ptr %.sroa.13.0..sroa_idx, align 1, !alias.scope !121
   call void @llvm.experimental.noalias.scope.decl(metadata !133)
   call void @llvm.experimental.noalias.scope.decl(metadata !134)
-  %i.ff = icmp ugt i8 %.pre.fr, 1
+  %i.ff = icmp samesign ugt i8 %.pre, 1
   br i1 %i.ff, label %bb.af, label %.thread309
 
 bb.af:                                            ; preds = %bb.ae
-  switch i8 %.pre.fr, label %.thread309 [
+  switch i8 %.pre, label %.thread309 [
     i8 4, label %.loopexit.i.i
     i8 3, label %_RNvMs4_NtCsOX3JSpNYIl_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread.thread162.i.i.i
   ]
@@ -337,7 +336,7 @@ bb.as:                                            ; preds = %_RNvXs2J_NtNtCsgxBk
   call void @llvm.assume(i1 %i.hi)
   %i.hj = call noundef i8 @_RNvMs4_NtCsOX3JSpNYIl_20unicode_segmentation8graphemeNtB5_14GraphemeCursor17grapheme_category(ptr noalias nofree noundef nonnull align 8 dereferenceable(192) %i.b, i32 noundef %.sroa.4.0.i.ph.i.i.i.i), !noalias !139 ; 2 uses
   store i8 %i.hj, ptr %.sroa.16.0..sroa_idx, align 8, !alias.scope !132
-  %.pre.i.i.i.i = load i64, ptr %.sroa.9.0..sroa_idx, align 8, !alias.scope !132
+  %.pre.i.i.i.i = load i64, ptr %.sroa.9.0..sroa_idx, align 8, !alias.scope !132, !noundef !12
   br label %bb.ak
 
 bb.at:                                            ; preds = %bb.ao
@@ -352,7 +351,7 @@ bb.au:                                            ; preds = %bb.ak
   ], !prof !140
 
 bb.av:                                            ; preds = %bb.ak
-  %.pre102.i.i.i.i = load i8, ptr %.sroa.15.0..sroa_idx, align 1, !range !125, !alias.scope !132 ; 2 uses
+  %.pre102.i.i.i.i = load i8, ptr %.sroa.15.0..sroa_idx, align 1, !range !125, !alias.scope !132, !noundef !12 ; 2 uses
   %.not43.i.i.i.i = icmp eq i8 %.pre102.i.i.i.i, -1
   br i1 %.not43.i.i.i.i, label %bb.ax, label %.thread.thread.i.i.i.i
 
@@ -469,7 +468,7 @@ bb.bf:                                            ; preds = %bb.ax
   call void @llvm.assume(i1 %i.iz)
   %i.ja = call noundef i8 @_RNvMs4_NtCsOX3JSpNYIl_20unicode_segmentation8graphemeNtB5_14GraphemeCursor17grapheme_category(ptr noalias nofree noundef nonnull align 8 dereferenceable(192) %i.b, i32 noundef %.sroa.4.1.i.ph.i.i.i.i), !noalias !139 ; 2 uses
   store i8 %i.ja, ptr %.sroa.15.0..sroa_idx, align 1, !alias.scope !132
-  %.pre103.i.i.i.i = load i8, ptr %.sroa.16.0..sroa_idx, align 8, !range !125, !alias.scope !132 ; 2 uses
+  %.pre103.i.i.i.i = load i8, ptr %.sroa.16.0..sroa_idx, align 8, !range !125, !alias.scope !132, !noundef !12 ; 2 uses
   %.not46.i.i.i.i = icmp eq i8 %.pre103.i.i.i.i, -1
   br i1 %.not46.i.i.i.i, label %bb.bp, label %.thread.thread.i.i.i.i, !prof !143
 
