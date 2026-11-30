@@ -202,7 +202,7 @@ rb_float_value_inline.exit:                       ; preds = %bb.c, %bb.d
 
 bb.e:                                             ; preds = %rb_float_value_inline.exit
   %i.l = fneg double %.0.i                        ; 2 uses
-  %i.m = bitcast double %i.l to i64               ; 4 uses
+  %i.m = bitcast double %i.l to i64               ; 3 uses
   %cond.i = icmp eq i64 %i.m, 3458764513820540928
   br i1 %cond.i, label %bb.h, label %bb.f
 
@@ -211,24 +211,20 @@ bb.f:                                             ; preds = %bb.e
   %i.o = trunc nuw nsw i64 %i.n to i32
   %i.p = add nsw i32 %i.o, -5
   %i.q = icmp ult i32 %i.p, -2
-  br i1 %i.q, label %3, label %bb.g
+  br i1 %i.q, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.r = shl i64 %i.m, 3
   %i.s = or disjoint i64 %i.r, 2
   br label %rb_float_new_inline.exit
 
-3:                                                ; preds = %bb.f
-  %4 = icmp eq i64 %i.m, 0
-  br i1 %4, label %rb_float_new_inline.exit, label %bb.h
-
-bb.h:                                             ; preds = %3, %bb.e
+bb.h:                                             ; preds = %bb.f, %bb.e
   %i.t = tail call i64 @rb_float_new_in_heap(double noundef %i.l) #16
   br label %rb_float_new_inline.exit
 
-rb_float_new_inline.exit:                         ; preds = %bb.b, %bb.h, %3, %bb.g, %rb_float_value_inline.exit
-  %5 = phi i1 [ true, %bb.h ], [ false, %rb_float_value_inline.exit ], [ true, %bb.g ], [ true, %3 ], [ false, %bb.b ]
-  %.011 = phi i64 [ %i.t, %bb.h ], [ %2, %rb_float_value_inline.exit ], [ %i.s, %bb.g ], [ -9223372036854775806, %3 ], [ -9223372036854775806, %bb.b ] ; 2 uses
+rb_float_new_inline.exit:                         ; preds = %bb.b, %bb.h, %bb.g, %rb_float_value_inline.exit
+  %3 = phi i1 [ true, %bb.h ], [ false, %rb_float_value_inline.exit ], [ true, %bb.g ], [ false, %bb.b ]
+  %.011 = phi i64 [ %i.t, %bb.h ], [ %2, %rb_float_value_inline.exit ], [ %i.s, %bb.g ], [ -9223372036854775806, %bb.b ] ; 2 uses
   %or.cond.i = icmp ugt i32 %0, 1
   br i1 %or.cond.i, label %bb.i, label %rb_check_arity.exit
 
@@ -251,7 +247,7 @@ bb.k:                                             ; preds = %rb_check_arity.exit
 
 bb.l:                                             ; preds = %bb.k, %bb.j
   %.0 = phi i64 [ %i.v, %bb.j ], [ %i.w, %bb.k ]  ; 3 uses
-  br i1 %5, label %bb.m, label %RATIONAL_SET_NUM.exit
+  br i1 %3, label %bb.m, label %RATIONAL_SET_NUM.exit
 
 bb.m:                                             ; preds = %bb.l
   %i.x = inttoptr i64 %.0 to ptr

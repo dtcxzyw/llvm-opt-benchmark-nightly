@@ -205,29 +205,11 @@ bb.ar:                                            ; preds = %bb.aq, %bb.ar
 bb.as:                                            ; preds = %bb.ar
   %i.iw = uitofp nneg i32 %i.ir to float
   %i.ix = fmul nnan float %i.iw, 3.906250e-03     ; 2 uses
-  %i.iy = bitcast float %i.ix to i32              ; 10 uses
+  %i.iy = bitcast float %i.ix to i32              ; 7 uses
   %i.iz = icmp samesign ugt i32 %i.iy, 947912703
-  br i1 %i.iz, label %14, label %bb.av
+  br i1 %i.iz, label %bb.at, label %bb.av
 
-14:                                               ; preds = %bb.as
-  %15 = icmp samesign ugt i32 %i.iy, 2139095039
-  br i1 %15, label %16, label %bb.at, !prof !15
-
-16:                                               ; preds = %14
-  %17 = icmp eq i32 %i.iy, 2139095040
-  br i1 %17, label %_ZN9Imath_3_24halfaSEf.exit.i, label %18
-
-18:                                               ; preds = %16
-  %19 = lshr i32 %i.iy, 13
-  %20 = and i32 %19, 1023                         ; 2 uses
-  %21 = icmp eq i32 %20, 0
-  %22 = zext i1 %21 to i16
-  %23 = trunc nuw nsw i32 %20 to i16
-  %24 = or i16 %23, %22
-  %25 = or disjoint i16 %24, 31744
-  br label %_ZN9Imath_3_24halfaSEf.exit.i
-
-bb.at:                                            ; preds = %14
+bb.at:                                            ; preds = %bb.as
   %i.ja = icmp samesign ugt i32 %i.iy, 1199566847
   br i1 %i.ja, label %_ZN9Imath_3_24halfaSEf.exit.i, label %bb.au, !prof !15
 
@@ -267,8 +249,8 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   %i.jt = add nuw nsw i16 %i.jp, 1
   br label %_ZN9Imath_3_24halfaSEf.exit.i
 
-_ZN9Imath_3_24halfaSEf.exit.i:                    ; preds = %bb.at, %bb.ay, %bb.ax, %bb.av, %bb.au, %18, %16
-  %.033.i.i.i.i75 = phi i16 [ 0, %bb.av ], [ %25, %18 ], [ %i.jp, %bb.ax ], [ %i.jg, %bb.au ], [ 31744, %16 ], [ %i.jt, %bb.ay ], [ 31744, %bb.at ]
+_ZN9Imath_3_24halfaSEf.exit.i:                    ; preds = %bb.at, %bb.ay, %bb.ax, %bb.av, %bb.au
+  %.033.i.i.i.i75 = phi i16 [ 0, %bb.av ], [ %i.jt, %bb.ay ], [ %i.jp, %bb.ax ], [ %i.jg, %bb.au ], [ 31744, %bb.at ]
   store i16 %.033.i.i.i.i75, ptr %i.ao, align 2, !tbaa !10
   %i.ju = fmul nnan float %i.ix, 4.000000e+00     ; 4 uses
   %i.jv = fptosi float %i.ju to i32

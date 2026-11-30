@@ -205,29 +205,11 @@ bb.o:                                             ; preds = %bb.a
   %i.dd = load i8, ptr %i.dc, align 1, !tbaa !369
   %i.de = uitofp i8 %i.dd to float
   %i.df = fmul nnan float %i.de, f0x3B808081
-  %i.dg = bitcast float %i.df to i32              ; 10 uses
+  %i.dg = bitcast float %i.df to i32              ; 7 uses
   %i.dh = icmp samesign ugt i32 %i.dg, 947912703
-  br i1 %i.dh, label %5, label %bb.r
+  br i1 %i.dh, label %bb.p, label %bb.r
 
-5:                                                ; preds = %.lr.ph.i.i.i
-  %6 = icmp samesign ugt i32 %i.dg, 2139095039
-  br i1 %6, label %7, label %bb.p, !prof !426
-
-7:                                                ; preds = %5
-  %8 = icmp eq i32 %i.dg, 2139095040
-  br i1 %8, label %bb.v, label %9
-
-9:                                                ; preds = %7
-  %10 = lshr i32 %i.dg, 13
-  %11 = and i32 %10, 1023                         ; 2 uses
-  %12 = icmp eq i32 %11, 0
-  %13 = zext i1 %12 to i16
-  %14 = trunc nuw nsw i32 %11 to i16
-  %15 = or i16 %14, %13
-  %16 = or disjoint i16 %15, 31744
-  br label %bb.v
-
-bb.p:                                             ; preds = %5
+bb.p:                                             ; preds = %.lr.ph.i.i.i
   %i.di = icmp samesign ugt i32 %i.dg, 1199566847
   br i1 %i.di, label %bb.v, label %bb.q, !prof !426
 
@@ -267,8 +249,8 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.eb = add nuw nsw i16 %i.dx, 1
   br label %bb.v
 
-bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r, %bb.q, %bb.p, %9, %7
-  %.033.i.i.i.i.i.i.i.i = phi i16 [ 0, %bb.r ], [ %16, %9 ], [ %i.dx, %bb.t ], [ %i.do, %bb.q ], [ 31744, %7 ], [ %i.eb, %bb.u ], [ 31744, %bb.p ]
+bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r, %bb.q, %bb.p
+  %.033.i.i.i.i.i.i.i.i = phi i16 [ 0, %bb.r ], [ %i.eb, %bb.u ], [ %i.dx, %bb.t ], [ %i.do, %bb.q ], [ 31744, %bb.p ]
   %i.ec = load ptr, ptr %3, align 8, !tbaa !425
   %i.ed = invoke noundef i32 @_ZNK11OpenImageIO4v3_18ImageBuf7storageEv(ptr noundef nonnull align 8 dereferenceable(16) %i.ec)
           to label %.noexc.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -671,29 +653,11 @@ bb.o:                                             ; preds = %bb.a
   %i.dd = load i16, ptr %i.dc, align 2, !tbaa !617
   %i.de = uitofp i16 %i.dd to float
   %i.df = fmul nnan float %i.de, f0x37800080
-  %i.dg = bitcast float %i.df to i32              ; 10 uses
+  %i.dg = bitcast float %i.df to i32              ; 7 uses
   %i.dh = icmp samesign ugt i32 %i.dg, 947912703
-  br i1 %i.dh, label %5, label %bb.r
+  br i1 %i.dh, label %bb.p, label %bb.r
 
-5:                                                ; preds = %.lr.ph.i.i.i
-  %6 = icmp samesign ugt i32 %i.dg, 2139095039
-  br i1 %6, label %7, label %bb.p, !prof !426
-
-7:                                                ; preds = %5
-  %8 = icmp eq i32 %i.dg, 2139095040
-  br i1 %8, label %bb.v, label %9
-
-9:                                                ; preds = %7
-  %10 = lshr i32 %i.dg, 13
-  %11 = and i32 %10, 1023                         ; 2 uses
-  %12 = icmp eq i32 %11, 0
-  %13 = zext i1 %12 to i16
-  %14 = trunc nuw nsw i32 %11 to i16
-  %15 = or i16 %14, %13
-  %16 = or disjoint i16 %15, 31744
-  br label %bb.v
-
-bb.p:                                             ; preds = %5
+bb.p:                                             ; preds = %.lr.ph.i.i.i
   %i.di = icmp samesign ugt i32 %i.dg, 1199566847
   br i1 %i.di, label %bb.v, label %bb.q, !prof !426
 
@@ -733,8 +697,8 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.eb = add nuw nsw i16 %i.dx, 1
   br label %bb.v
 
-bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r, %bb.q, %bb.p, %9, %7
-  %.033.i.i.i.i.i.i.i.i = phi i16 [ 0, %bb.r ], [ %16, %9 ], [ %i.dx, %bb.t ], [ %i.do, %bb.q ], [ 31744, %7 ], [ %i.eb, %bb.u ], [ 31744, %bb.p ]
+bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r, %bb.q, %bb.p
+  %.033.i.i.i.i.i.i.i.i = phi i16 [ 0, %bb.r ], [ %i.eb, %bb.u ], [ %i.dx, %bb.t ], [ %i.do, %bb.q ], [ 31744, %bb.p ]
   %i.ec = load ptr, ptr %3, align 8, !tbaa !425
   %i.ed = invoke noundef i32 @_ZNK11OpenImageIO4v3_18ImageBuf7storageEv(ptr noundef nonnull align 8 dereferenceable(16) %i.ec)
           to label %.noexc.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -1137,33 +1101,14 @@ bb.o:                                             ; preds = %bb.a
   %i.df = fmul nnan float %i.de, f0x3C010204      ; 2 uses
   %i.dg = bitcast float %i.df to i32
   %i.dh = call float @llvm.fabs.f32(float %i.df)
-  %i.di = bitcast float %i.dh to i32              ; 10 uses
+  %i.di = bitcast float %i.dh to i32              ; 7 uses
   %i.dj = lshr i32 %i.dg, 16                      ; 3 uses
   %i.dk = trunc nuw i32 %i.dj to i16
-  %i.dl = and i16 %i.dk, -32768                   ; 3 uses
+  %i.dl = and i16 %i.dk, -32768                   ; 2 uses
   %i.dm = icmp samesign ugt i32 %i.di, 947912703
-  br i1 %i.dm, label %5, label %bb.s
+  br i1 %i.dm, label %bb.p, label %bb.s
 
-5:                                                ; preds = %.lr.ph.i.i.i
-  %6 = icmp samesign ugt i32 %i.di, 2139095039
-  br i1 %6, label %7, label %bb.p, !prof !426
-
-7:                                                ; preds = %5
-  %8 = or disjoint i16 %i.dl, 31744               ; 2 uses
-  %9 = icmp eq i32 %i.di, 2139095040
-  br i1 %9, label %bb.w, label %10
-
-10:                                               ; preds = %7
-  %11 = lshr i32 %i.di, 13
-  %12 = and i32 %11, 1023                         ; 2 uses
-  %13 = icmp eq i32 %12, 0
-  %14 = zext i1 %13 to i16
-  %15 = trunc nuw nsw i32 %12 to i16
-  %16 = or i16 %15, %14
-  %17 = or disjoint i16 %16, %8
-  br label %bb.w
-
-bb.p:                                             ; preds = %5
+bb.p:                                             ; preds = %.lr.ph.i.i.i
   %i.dn = icmp samesign ugt i32 %i.di, 1199566847
   br i1 %i.dn, label %bb.q, label %bb.r, !prof !426
 
@@ -1211,8 +1156,8 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   %i.el = add nuw i16 %i.eh, 1
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.v, %bb.u, %bb.s, %bb.r, %bb.q, %10, %7
-  %.033.i.i.i.i.i.i.i.i = phi i16 [ %i.dl, %bb.s ], [ %17, %10 ], [ %i.do, %bb.q ], [ %i.dw, %bb.r ], [ %8, %7 ], [ %i.el, %bb.v ], [ %i.eh, %bb.u ]
+bb.w:                                             ; preds = %bb.v, %bb.u, %bb.s, %bb.r, %bb.q
+  %.033.i.i.i.i.i.i.i.i = phi i16 [ %i.dl, %bb.s ], [ %i.el, %bb.v ], [ %i.do, %bb.q ], [ %i.dw, %bb.r ], [ %i.eh, %bb.u ]
   %i.em = load ptr, ptr %3, align 8, !tbaa !425
   %i.en = invoke noundef i32 @_ZNK11OpenImageIO4v3_18ImageBuf7storageEv(ptr noundef nonnull align 8 dereferenceable(16) %i.em)
           to label %.noexc.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -1615,33 +1560,14 @@ bb.o:                                             ; preds = %bb.a
   %i.df = fmul nnan float %i.de, f0x38000100      ; 2 uses
   %i.dg = bitcast float %i.df to i32
   %i.dh = call float @llvm.fabs.f32(float %i.df)
-  %i.di = bitcast float %i.dh to i32              ; 10 uses
+  %i.di = bitcast float %i.dh to i32              ; 7 uses
   %i.dj = lshr i32 %i.dg, 16                      ; 3 uses
   %i.dk = trunc nuw i32 %i.dj to i16
-  %i.dl = and i16 %i.dk, -32768                   ; 3 uses
+  %i.dl = and i16 %i.dk, -32768                   ; 2 uses
   %i.dm = icmp samesign ugt i32 %i.di, 947912703
-  br i1 %i.dm, label %5, label %bb.s
+  br i1 %i.dm, label %bb.p, label %bb.s
 
-5:                                                ; preds = %.lr.ph.i.i.i
-  %6 = icmp samesign ugt i32 %i.di, 2139095039
-  br i1 %6, label %7, label %bb.p, !prof !426
-
-7:                                                ; preds = %5
-  %8 = or disjoint i16 %i.dl, 31744               ; 2 uses
-  %9 = icmp eq i32 %i.di, 2139095040
-  br i1 %9, label %bb.w, label %10
-
-10:                                               ; preds = %7
-  %11 = lshr i32 %i.di, 13
-  %12 = and i32 %11, 1023                         ; 2 uses
-  %13 = icmp eq i32 %12, 0
-  %14 = zext i1 %13 to i16
-  %15 = trunc nuw nsw i32 %12 to i16
-  %16 = or i16 %15, %14
-  %17 = or disjoint i16 %16, %8
-  br label %bb.w
-
-bb.p:                                             ; preds = %5
+bb.p:                                             ; preds = %.lr.ph.i.i.i
   %i.dn = icmp samesign ugt i32 %i.di, 1199566847
   br i1 %i.dn, label %bb.q, label %bb.r, !prof !426
 
@@ -1689,8 +1615,8 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   %i.el = add nuw i16 %i.eh, 1
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.v, %bb.u, %bb.s, %bb.r, %bb.q, %10, %7
-  %.033.i.i.i.i.i.i.i.i = phi i16 [ %i.dl, %bb.s ], [ %17, %10 ], [ %i.do, %bb.q ], [ %i.dw, %bb.r ], [ %8, %7 ], [ %i.el, %bb.v ], [ %i.eh, %bb.u ]
+bb.w:                                             ; preds = %bb.v, %bb.u, %bb.s, %bb.r, %bb.q
+  %.033.i.i.i.i.i.i.i.i = phi i16 [ %i.dl, %bb.s ], [ %i.el, %bb.v ], [ %i.do, %bb.q ], [ %i.dw, %bb.r ], [ %i.eh, %bb.u ]
   %i.em = load ptr, ptr %3, align 8, !tbaa !425
   %i.en = invoke noundef i32 @_ZNK11OpenImageIO4v3_18ImageBuf7storageEv(ptr noundef nonnull align 8 dereferenceable(16) %i.em)
           to label %.noexc.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -2093,29 +2019,11 @@ bb.o:                                             ; preds = %bb.a
   %i.dd = load i32, ptr %i.dc, align 4, !tbaa !46
   %i.de = uitofp i32 %i.dd to float
   %i.df = fmul nnan float %i.de, f0x2F800000
-  %i.dg = bitcast float %i.df to i32              ; 10 uses
+  %i.dg = bitcast float %i.df to i32              ; 7 uses
   %i.dh = icmp samesign ugt i32 %i.dg, 947912703
-  br i1 %i.dh, label %5, label %bb.r
+  br i1 %i.dh, label %bb.p, label %bb.r
 
-5:                                                ; preds = %.lr.ph.i.i.i
-  %6 = icmp samesign ugt i32 %i.dg, 2139095039
-  br i1 %6, label %7, label %bb.p, !prof !426
-
-7:                                                ; preds = %5
-  %8 = icmp eq i32 %i.dg, 2139095040
-  br i1 %8, label %bb.v, label %9
-
-9:                                                ; preds = %7
-  %10 = lshr i32 %i.dg, 13
-  %11 = and i32 %10, 1023                         ; 2 uses
-  %12 = icmp eq i32 %11, 0
-  %13 = zext i1 %12 to i16
-  %14 = trunc nuw nsw i32 %11 to i16
-  %15 = or i16 %14, %13
-  %16 = or disjoint i16 %15, 31744
-  br label %bb.v
-
-bb.p:                                             ; preds = %5
+bb.p:                                             ; preds = %.lr.ph.i.i.i
   %i.di = icmp samesign ugt i32 %i.dg, 1199566847
   br i1 %i.di, label %bb.v, label %bb.q, !prof !426
 
@@ -2155,8 +2063,8 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %i.eb = add nuw nsw i16 %i.dx, 1
   br label %bb.v
 
-bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r, %bb.q, %bb.p, %9, %7
-  %.033.i.i.i.i.i.i.i.i = phi i16 [ 0, %bb.r ], [ %16, %9 ], [ %i.dx, %bb.t ], [ %i.do, %bb.q ], [ 31744, %7 ], [ %i.eb, %bb.u ], [ 31744, %bb.p ]
+bb.v:                                             ; preds = %bb.u, %bb.t, %bb.r, %bb.q, %bb.p
+  %.033.i.i.i.i.i.i.i.i = phi i16 [ 0, %bb.r ], [ %i.eb, %bb.u ], [ %i.dx, %bb.t ], [ %i.do, %bb.q ], [ 31744, %bb.p ]
   %i.ec = load ptr, ptr %3, align 8, !tbaa !425
   %i.ed = invoke noundef i32 @_ZNK11OpenImageIO4v3_18ImageBuf7storageEv(ptr noundef nonnull align 8 dereferenceable(16) %i.ec)
           to label %.noexc.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -2559,33 +2467,14 @@ bb.o:                                             ; preds = %bb.a
   %i.df = fmul nnan float %i.de, f0x30000000      ; 2 uses
   %i.dg = bitcast float %i.df to i32
   %i.dh = call float @llvm.fabs.f32(float %i.df)
-  %i.di = bitcast float %i.dh to i32              ; 10 uses
+  %i.di = bitcast float %i.dh to i32              ; 7 uses
   %i.dj = lshr i32 %i.dg, 16                      ; 3 uses
   %i.dk = trunc nuw i32 %i.dj to i16
-  %i.dl = and i16 %i.dk, -32768                   ; 3 uses
+  %i.dl = and i16 %i.dk, -32768                   ; 2 uses
   %i.dm = icmp samesign ugt i32 %i.di, 947912703
-  br i1 %i.dm, label %5, label %bb.s
+  br i1 %i.dm, label %bb.p, label %bb.s
 
-5:                                                ; preds = %.lr.ph.i.i.i
-  %6 = icmp samesign ugt i32 %i.di, 2139095039
-  br i1 %6, label %7, label %bb.p, !prof !426
-
-7:                                                ; preds = %5
-  %8 = or disjoint i16 %i.dl, 31744               ; 2 uses
-  %9 = icmp eq i32 %i.di, 2139095040
-  br i1 %9, label %bb.w, label %10
-
-10:                                               ; preds = %7
-  %11 = lshr i32 %i.di, 13
-  %12 = and i32 %11, 1023                         ; 2 uses
-  %13 = icmp eq i32 %12, 0
-  %14 = zext i1 %13 to i16
-  %15 = trunc nuw nsw i32 %12 to i16
-  %16 = or i16 %15, %14
-  %17 = or disjoint i16 %16, %8
-  br label %bb.w
-
-bb.p:                                             ; preds = %5
+bb.p:                                             ; preds = %.lr.ph.i.i.i
   %i.dn = icmp samesign ugt i32 %i.di, 1199566847
   br i1 %i.dn, label %bb.q, label %bb.r, !prof !426
 
@@ -2633,8 +2522,8 @@ bb.v:                                             ; preds = %bb.u, %bb.t
   %i.el = add nuw i16 %i.eh, 1
   br label %bb.w
 
-bb.w:                                             ; preds = %bb.v, %bb.u, %bb.s, %bb.r, %bb.q, %10, %7
-  %.033.i.i.i.i.i.i.i.i = phi i16 [ %i.dl, %bb.s ], [ %17, %10 ], [ %i.do, %bb.q ], [ %i.dw, %bb.r ], [ %8, %7 ], [ %i.el, %bb.v ], [ %i.eh, %bb.u ]
+bb.w:                                             ; preds = %bb.v, %bb.u, %bb.s, %bb.r, %bb.q
+  %.033.i.i.i.i.i.i.i.i = phi i16 [ %i.dl, %bb.s ], [ %i.el, %bb.v ], [ %i.do, %bb.q ], [ %i.dw, %bb.r ], [ %i.eh, %bb.u ]
   %i.em = load ptr, ptr %3, align 8, !tbaa !425
   %i.en = invoke noundef i32 @_ZNK11OpenImageIO4v3_18ImageBuf7storageEv(ptr noundef nonnull align 8 dereferenceable(16) %i.em)
           to label %.noexc.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp

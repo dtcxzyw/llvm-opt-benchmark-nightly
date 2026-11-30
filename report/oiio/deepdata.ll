@@ -204,29 +204,11 @@ bb.f:                                             ; preds = %_ZNK11OpenImageIO4v
 bb.g:                                             ; preds = %_ZNK11OpenImageIO4v3_18DeepData11channeltypeEi.exit
   %i.an = uitofp i32 %4 to float
   %i.ao = fmul nnan float %i.an, f0x2F800000
-  %i.ap = bitcast float %i.ao to i32              ; 10 uses
+  %i.ap = bitcast float %i.ao to i32              ; 7 uses
   %i.aq = icmp samesign ugt i32 %i.ap, 947912703
-  br i1 %i.aq, label %5, label %bb.j
+  br i1 %i.aq, label %bb.h, label %bb.j
 
-5:                                                ; preds = %bb.g
-  %6 = icmp samesign ugt i32 %i.ap, 2139095039
-  br i1 %6, label %7, label %bb.h, !prof !107
-
-7:                                                ; preds = %5
-  %8 = icmp eq i32 %i.ap, 2139095040
-  br i1 %8, label %_ZN11OpenImageIO4v3_19DataProxyIN9Imath_3_14halfEjEaSEj.exit, label %9
-
-9:                                                ; preds = %7
-  %10 = lshr i32 %i.ap, 13
-  %11 = and i32 %10, 1023                         ; 2 uses
-  %12 = icmp eq i32 %11, 0
-  %13 = zext i1 %12 to i16
-  %14 = trunc nuw nsw i32 %11 to i16
-  %15 = or i16 %14, %13
-  %16 = or disjoint i16 %15, 31744
-  br label %_ZN11OpenImageIO4v3_19DataProxyIN9Imath_3_14halfEjEaSEj.exit
-
-bb.h:                                             ; preds = %5
+bb.h:                                             ; preds = %bb.g
   %i.ar = icmp samesign ugt i32 %i.ap, 1199566847
   br i1 %i.ar, label %_ZN11OpenImageIO4v3_19DataProxyIN9Imath_3_14halfEjEaSEj.exit, label %bb.i, !prof !107
 
@@ -266,8 +248,8 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %i.bk = add nuw nsw i16 %i.bg, 1
   br label %_ZN11OpenImageIO4v3_19DataProxyIN9Imath_3_14halfEjEaSEj.exit
 
-_ZN11OpenImageIO4v3_19DataProxyIN9Imath_3_14halfEjEaSEj.exit: ; preds = %7, %9, %bb.h, %bb.i, %bb.j, %bb.l, %bb.m
-  %.033.i.i.i.i = phi i16 [ 0, %bb.j ], [ %16, %9 ], [ %i.bg, %bb.l ], [ %i.ax, %bb.i ], [ 31744, %7 ], [ %i.bk, %bb.m ], [ 31744, %bb.h ]
+_ZN11OpenImageIO4v3_19DataProxyIN9Imath_3_14halfEjEaSEj.exit: ; preds = %bb.h, %bb.i, %bb.j, %bb.l, %bb.m
+  %.033.i.i.i.i = phi i16 [ 0, %bb.j ], [ %i.bk, %bb.m ], [ %i.bg, %bb.l ], [ %i.ax, %bb.i ], [ 31744, %bb.h ]
   store i16 %.033.i.i.i.i, ptr %i.ah, align 2, !tbaa !138
   br label %_ZN11OpenImageIO4v3_18DeepData8data_ptrElii.exit.thread
 

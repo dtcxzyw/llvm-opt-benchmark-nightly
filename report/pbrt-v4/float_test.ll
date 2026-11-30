@@ -202,7 +202,7 @@ _ZN4pbrt11NextFloatUpEf.exit:                     ; preds = %_ZL8GetFloatRN4pbrt
   %i.hg = bitcast float %spec.store.select.i to i32
   %i.hh = fcmp ult float %spec.store.select.i, 0.000000e+00
   %.0.v.i = select i1 %i.hh, i32 -1, i32 1
-  %.0.i = add i32 %.0.v.i, %i.hg
+  %.0.i = add nsw i32 %.0.v.i, %i.hg
   store i32 %.0.i, ptr %i.n, align 4, !tbaa !33
   call void @_ZN7testing8internal11CmpHelperEQIffEENS_15AssertionResultEPKcS4_RKT_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %19, ptr noundef nonnull @.str.28, ptr noundef nonnull @.str.29, ptr noundef nonnull align 4 dereferenceable(4) %i.m, ptr noundef nonnull align 4 dereferenceable(4) %i.n)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #16
@@ -605,14 +605,9 @@ bb.c:                                             ; preds = %bb.a, %_ZN7testing1
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #16
   %i.i = call float @llvm.fabs.f32(float %storemerge43) ; 2 uses
-  %i.j = bitcast float %i.i to i32                ; 5 uses
+  %i.j = bitcast float %i.i to i32                ; 4 uses
   %i.k = icmp samesign ugt i32 %i.j, 1199570943
-  br i1 %i.k, label %9, label %bb.d
-
-9:                                                ; preds = %bb.c
-  %10 = icmp samesign ugt i32 %i.j, 2139095040
-  %11 = select i1 %10, i32 32256, i32 31744
-  br label %_ZN4pbrt4HalfC2Ef.exit
+  br i1 %i.k, label %_ZN4pbrt4HalfC2Ef.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.l = icmp samesign ult i32 %i.j, 947912704
@@ -631,8 +626,8 @@ bb.f:                                             ; preds = %bb.d
   %i.s = lshr i32 %i.r, 13
   br label %_ZN4pbrt4HalfC2Ef.exit
 
-_ZN4pbrt4HalfC2Ef.exit:                           ; preds = %9, %bb.e, %bb.f
-  %.sroa.0.0.i = phi i32 [ %11, %9 ], [ %i.n, %bb.e ], [ %i.s, %bb.f ]
+_ZN4pbrt4HalfC2Ef.exit:                           ; preds = %bb.c, %bb.e, %bb.f
+  %.sroa.0.0.i = phi i32 [ %i.s, %bb.f ], [ %i.n, %bb.e ], [ 31744, %bb.c ]
   %i.t = bitcast float %storemerge43 to i32
   %i.u = lshr i32 %i.t, 16
   %i.v = and i32 %i.u, 32768
@@ -1035,14 +1030,9 @@ bb.c:                                             ; preds = %bb.a, %bb.bz
   %.sroa.speculated.i = select i1 %i.s, float %i.r, float f0x3F7FFFFF
   %i.t = fmul nnan float %.sroa.speculated.i, 5.120000e+02 ; 7 uses
   store float %i.t, ptr %i.a, align 4, !tbaa !33
-  %i.u = bitcast float %i.t to i32                ; 6 uses
+  %i.u = bitcast float %i.t to i32                ; 5 uses
   %i.v = icmp samesign ugt i32 %i.u, 1199570943
-  br i1 %i.v, label %10, label %bb.d
-
-10:                                               ; preds = %bb.c
-  %11 = icmp samesign ugt i32 %i.u, 2139095040
-  %12 = select i1 %11, i32 32256, i32 31744
-  br label %_ZN4pbrt4HalfC2Ef.exit
+  br i1 %i.v, label %_ZN4pbrt4HalfC2Ef.exit, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
   %i.w = icmp samesign ult i32 %i.u, 947912704
@@ -1061,8 +1051,8 @@ bb.f:                                             ; preds = %bb.d
   %i.ad = lshr i32 %i.ac, 13
   br label %_ZN4pbrt4HalfC2Ef.exit
 
-_ZN4pbrt4HalfC2Ef.exit:                           ; preds = %10, %bb.e, %bb.f
-  %.sroa.0.0.i = phi i32 [ %12, %10 ], [ %i.y, %bb.e ], [ %i.ad, %bb.f ]
+_ZN4pbrt4HalfC2Ef.exit:                           ; preds = %bb.c, %bb.e, %bb.f
+  %.sroa.0.0.i = phi i32 [ %i.ad, %bb.f ], [ %i.y, %bb.e ], [ 31744, %bb.c ]
   %i.ae = lshr i32 %i.u, 16
   %i.af = and i32 %i.ae, 32768
   %i.ag = or i32 %.sroa.0.0.i, %i.af              ; 3 uses

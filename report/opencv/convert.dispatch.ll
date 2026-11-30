@@ -204,7 +204,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.n = getelementptr inbounds nuw i8, ptr %.020.i, i64 %index
   %wide.load = load <8 x i8>, ptr %i.n, align 1, !tbaa !32, !alias.scope !486
   %i.o = uitofp <8 x i8> %wide.load to <8 x float> ; 2 uses
-  %i.p = bitcast <8 x float> %i.o to <8 x i32>    ; 5 uses
+  %i.p = bitcast <8 x float> %i.o to <8 x i32>    ; 4 uses
   %i.q = icmp samesign ult <8 x i32> %i.p, splat (i32 1199570944)
   %i.r = add nuw nsw <8 x i32> %i.p, splat (i32 134221823)
   %i.s = lshr <8 x i32> %i.p, splat (i32 13)
@@ -214,11 +214,9 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.w = icmp samesign ult <8 x i32> %i.p, splat (i32 947912704)
   %i.x = fadd <8 x float> %i.o, splat (float 5.000000e-01)
   %i.y = bitcast <8 x float> %i.x to <8 x i32>
-  %9 = icmp samesign ugt <8 x i32> %i.p, splat (i32 2139095040)
-  %10 = select <8 x i1> %9, <8 x i16> splat (i16 32256), <8 x i16> splat (i16 31744)
   %predphi.v = select <8 x i1> %i.w, <8 x i32> %i.y, <8 x i32> %i.v
   %predphi = trunc <8 x i32> %predphi.v to <8 x i16>
-  %predphi13 = select <8 x i1> %i.q, <8 x i16> %predphi, <8 x i16> %10
+  %predphi13 = select <8 x i1> %i.q, <8 x i16> %predphi, <8 x i16> splat (i16 31744)
   %i.z = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
   store <8 x i16> %predphi13, ptr %i.z, align 2, !tbaa !24, !alias.scope !487, !noalias !486
   %index.next = add nuw i64 %index, 8             ; 2 uses
@@ -237,14 +235,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ab = getelementptr inbounds nuw i8, ptr %.020.i, i64 %indvars.iv.i
   %i.ac = load i8, ptr %i.ab, align 1, !tbaa !32
   %i.ad = uitofp i8 %i.ac to float                ; 2 uses
-  %i.ae = bitcast float %i.ad to i32              ; 5 uses
+  %i.ae = bitcast float %i.ad to i32              ; 4 uses
   %i.af = icmp samesign ugt i32 %i.ae, 1199570943
-  br i1 %i.af, label %11, label %bb.b
-
-11:                                               ; preds = %scalar.ph
-  %12 = icmp samesign ugt i32 %i.ae, 2139095040
-  %13 = select i1 %12, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_h.exit.i
+  br i1 %i.af, label %_ZN2cvL13saturate_castINS_6hfloatEEET_h.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %scalar.ph
   %i.ag = icmp samesign ult i32 %i.ae, 947912704
@@ -265,8 +258,8 @@ bb.d:                                             ; preds = %bb.b
   %i.ap = trunc i32 %i.ao to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_h.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_h.exit.i:   ; preds = %bb.d, %bb.c, %11
-  %i.aq = phi i16 [ %i.aj, %bb.c ], [ %i.ap, %bb.d ], [ %13, %11 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_h.exit.i:   ; preds = %bb.d, %bb.c, %scalar.ph
+  %i.aq = phi i16 [ %i.aj, %bb.c ], [ %i.ap, %bb.d ], [ 31744, %scalar.ph ]
   %i.ar = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
   store i16 %i.aq, ptr %i.ar, align 2, !tbaa !24
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -352,7 +345,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %wide.load = load <8 x i8>, ptr %i.n, align 1, !tbaa !32, !alias.scope !494
   %i.o = sitofp <8 x i8> %wide.load to <8 x float> ; 2 uses
   %i.p = call <8 x float> @llvm.fabs.v8f32(<8 x float> %i.o) ; 2 uses
-  %i.q = bitcast <8 x float> %i.p to <8 x i32>    ; 5 uses
+  %i.q = bitcast <8 x float> %i.p to <8 x i32>    ; 4 uses
   %i.r = icmp samesign ult <8 x i32> %i.q, splat (i32 1199570944)
   %i.s = add nuw nsw <8 x i32> %i.q, splat (i32 134221823)
   %i.t = lshr <8 x i32> %i.q, splat (i32 13)
@@ -362,11 +355,9 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.x = icmp samesign ult <8 x i32> %i.q, splat (i32 947912704)
   %i.y = fadd <8 x float> %i.p, splat (float 5.000000e-01)
   %i.z = bitcast <8 x float> %i.y to <8 x i32>
-  %9 = icmp samesign ugt <8 x i32> %i.q, splat (i32 2139095040)
-  %10 = select <8 x i1> %9, <8 x i16> splat (i16 32256), <8 x i16> splat (i16 31744)
   %predphi.v = select <8 x i1> %i.x, <8 x i32> %i.z, <8 x i32> %i.w
   %predphi = trunc <8 x i32> %predphi.v to <8 x i16>
-  %predphi13 = select <8 x i1> %i.r, <8 x i16> %predphi, <8 x i16> %10
+  %predphi13 = select <8 x i1> %i.r, <8 x i16> %predphi, <8 x i16> splat (i16 31744)
   %i.aa = bitcast <8 x float> %i.o to <8 x i32>
   %i.ab = lshr <8 x i32> %i.aa, splat (i32 16)
   %i.ac = trunc nuw <8 x i32> %i.ab to <8 x i16>
@@ -391,14 +382,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ai = load i8, ptr %i.ah, align 1, !tbaa !32
   %i.aj = sitofp i8 %i.ai to float                ; 2 uses
   %i.ak = call float @llvm.fabs.f32(float %i.aj)  ; 2 uses
-  %i.al = bitcast float %i.ak to i32              ; 5 uses
+  %i.al = bitcast float %i.ak to i32              ; 4 uses
   %i.am = icmp samesign ugt i32 %i.al, 1199570943
-  br i1 %i.am, label %11, label %bb.b
-
-11:                                               ; preds = %scalar.ph
-  %12 = icmp samesign ugt i32 %i.al, 2139095040
-  %13 = select i1 %12, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_a.exit.i
+  br i1 %i.am, label %_ZN2cvL13saturate_castINS_6hfloatEEET_a.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %scalar.ph
   %i.an = icmp samesign ult i32 %i.al, 947912704
@@ -419,8 +405,8 @@ bb.d:                                             ; preds = %bb.b
   %i.aw = trunc i32 %i.av to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_a.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_a.exit.i:   ; preds = %bb.d, %bb.c, %11
-  %i.ax = phi i16 [ %i.aq, %bb.c ], [ %i.aw, %bb.d ], [ %13, %11 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_a.exit.i:   ; preds = %bb.d, %bb.c, %scalar.ph
+  %i.ax = phi i16 [ %i.aq, %bb.c ], [ %i.aw, %bb.d ], [ 31744, %scalar.ph ]
   %i.ay = bitcast float %i.aj to i32
   %i.az = lshr i32 %i.ay, 16
   %i.ba = trunc nuw i32 %i.az to i16
@@ -512,7 +498,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.p = getelementptr inbounds nuw [2 x i8], ptr %.020.i, i64 %index
   %wide.load = load <8 x i16>, ptr %i.p, align 2, !tbaa !24, !alias.scope !502
   %i.q = uitofp <8 x i16> %wide.load to <8 x float> ; 2 uses
-  %i.r = bitcast <8 x float> %i.q to <8 x i32>    ; 5 uses
+  %i.r = bitcast <8 x float> %i.q to <8 x i32>    ; 4 uses
   %i.s = icmp samesign ult <8 x i32> %i.r, splat (i32 1199570944)
   %i.t = add nuw nsw <8 x i32> %i.r, splat (i32 134221823)
   %i.u = lshr <8 x i32> %i.r, splat (i32 13)
@@ -522,11 +508,9 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.y = icmp samesign ult <8 x i32> %i.r, splat (i32 947912704)
   %i.z = fadd <8 x float> %i.q, splat (float 5.000000e-01)
   %i.aa = bitcast <8 x float> %i.z to <8 x i32>
-  %9 = icmp samesign ugt <8 x i32> %i.r, splat (i32 2139095040)
-  %10 = select <8 x i1> %9, <8 x i16> splat (i16 32256), <8 x i16> splat (i16 31744)
   %predphi.v = select <8 x i1> %i.y, <8 x i32> %i.aa, <8 x i32> %i.x
   %predphi = trunc <8 x i32> %predphi.v to <8 x i16>
-  %predphi13 = select <8 x i1> %i.s, <8 x i16> %predphi, <8 x i16> %10
+  %predphi13 = select <8 x i1> %i.s, <8 x i16> %predphi, <8 x i16> splat (i16 31744)
   %i.ab = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
   store <8 x i16> %predphi13, ptr %i.ab, align 2, !tbaa !24, !alias.scope !503, !noalias !502
   %index.next = add nuw i64 %index, 8             ; 2 uses
@@ -545,14 +529,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ad = getelementptr inbounds nuw [2 x i8], ptr %.020.i, i64 %indvars.iv.i
   %i.ae = load i16, ptr %i.ad, align 2, !tbaa !24
   %i.af = uitofp i16 %i.ae to float               ; 2 uses
-  %i.ag = bitcast float %i.af to i32              ; 5 uses
+  %i.ag = bitcast float %i.af to i32              ; 4 uses
   %i.ah = icmp samesign ugt i32 %i.ag, 1199570943
-  br i1 %i.ah, label %11, label %bb.b
-
-11:                                               ; preds = %scalar.ph
-  %12 = icmp samesign ugt i32 %i.ag, 2139095040
-  %13 = select i1 %12, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_t.exit.i
+  br i1 %i.ah, label %_ZN2cvL13saturate_castINS_6hfloatEEET_t.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %scalar.ph
   %i.ai = icmp samesign ult i32 %i.ag, 947912704
@@ -573,8 +552,8 @@ bb.d:                                             ; preds = %bb.b
   %i.ar = trunc i32 %i.aq to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_t.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_t.exit.i:   ; preds = %bb.d, %bb.c, %11
-  %i.as = phi i16 [ %i.al, %bb.c ], [ %i.ar, %bb.d ], [ %13, %11 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_t.exit.i:   ; preds = %bb.d, %bb.c, %scalar.ph
+  %i.as = phi i16 [ %i.al, %bb.c ], [ %i.ar, %bb.d ], [ 31744, %scalar.ph ]
   %i.at = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
   store i16 %i.as, ptr %i.at, align 2, !tbaa !24
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -662,7 +641,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %wide.load = load <8 x i16>, ptr %i.p, align 2, !tbaa !24, !alias.scope !510
   %i.q = sitofp <8 x i16> %wide.load to <8 x float> ; 2 uses
   %i.r = call <8 x float> @llvm.fabs.v8f32(<8 x float> %i.q) ; 2 uses
-  %i.s = bitcast <8 x float> %i.r to <8 x i32>    ; 5 uses
+  %i.s = bitcast <8 x float> %i.r to <8 x i32>    ; 4 uses
   %i.t = icmp samesign ult <8 x i32> %i.s, splat (i32 1199570944)
   %i.u = add nuw nsw <8 x i32> %i.s, splat (i32 134221823)
   %i.v = lshr <8 x i32> %i.s, splat (i32 13)
@@ -672,11 +651,9 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.z = icmp samesign ult <8 x i32> %i.s, splat (i32 947912704)
   %i.aa = fadd <8 x float> %i.r, splat (float 5.000000e-01)
   %i.ab = bitcast <8 x float> %i.aa to <8 x i32>
-  %9 = icmp samesign ugt <8 x i32> %i.s, splat (i32 2139095040)
-  %10 = select <8 x i1> %9, <8 x i16> splat (i16 32256), <8 x i16> splat (i16 31744)
   %predphi.v = select <8 x i1> %i.z, <8 x i32> %i.ab, <8 x i32> %i.y
   %predphi = trunc <8 x i32> %predphi.v to <8 x i16>
-  %predphi13 = select <8 x i1> %i.t, <8 x i16> %predphi, <8 x i16> %10
+  %predphi13 = select <8 x i1> %i.t, <8 x i16> %predphi, <8 x i16> splat (i16 31744)
   %i.ac = bitcast <8 x float> %i.q to <8 x i32>
   %i.ad = lshr <8 x i32> %i.ac, splat (i32 16)
   %i.ae = trunc nuw <8 x i32> %i.ad to <8 x i16>
@@ -701,14 +678,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ak = load i16, ptr %i.aj, align 2, !tbaa !24
   %i.al = sitofp i16 %i.ak to float               ; 2 uses
   %i.am = call float @llvm.fabs.f32(float %i.al)  ; 2 uses
-  %i.an = bitcast float %i.am to i32              ; 5 uses
+  %i.an = bitcast float %i.am to i32              ; 4 uses
   %i.ao = icmp samesign ugt i32 %i.an, 1199570943
-  br i1 %i.ao, label %11, label %bb.b
-
-11:                                               ; preds = %scalar.ph
-  %12 = icmp samesign ugt i32 %i.an, 2139095040
-  %13 = select i1 %12, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_s.exit.i
+  br i1 %i.ao, label %_ZN2cvL13saturate_castINS_6hfloatEEET_s.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %scalar.ph
   %i.ap = icmp samesign ult i32 %i.an, 947912704
@@ -729,8 +701,8 @@ bb.d:                                             ; preds = %bb.b
   %i.ay = trunc i32 %i.ax to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_s.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_s.exit.i:   ; preds = %bb.d, %bb.c, %11
-  %i.az = phi i16 [ %i.as, %bb.c ], [ %i.ay, %bb.d ], [ %13, %11 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_s.exit.i:   ; preds = %bb.d, %bb.c, %scalar.ph
+  %i.az = phi i16 [ %i.as, %bb.c ], [ %i.ay, %bb.d ], [ 31744, %scalar.ph ]
   %i.ba = bitcast float %i.al to i32
   %i.bb = lshr i32 %i.ba, 16
   %i.bc = trunc nuw i32 %i.bb to i16
@@ -805,7 +777,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.e = getelementptr inbounds nuw [4 x i8], ptr %.020.i, i64 %index
   %wide.load = load <4 x i32>, ptr %i.e, align 4, !tbaa !35
   %i.f = uitofp <4 x i32> %wide.load to <4 x float> ; 2 uses
-  %i.g = bitcast <4 x float> %i.f to <4 x i32>    ; 5 uses
+  %i.g = bitcast <4 x float> %i.f to <4 x i32>    ; 4 uses
   %i.h = icmp samesign ult <4 x i32> %i.g, splat (i32 1199570944)
   %i.i = add nuw nsw <4 x i32> %i.g, splat (i32 134221823)
   %i.j = lshr <4 x i32> %i.g, splat (i32 13)
@@ -815,11 +787,9 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.n = icmp samesign ult <4 x i32> %i.g, splat (i32 947912704)
   %i.o = fadd <4 x float> %i.f, splat (float 5.000000e-01)
   %i.p = bitcast <4 x float> %i.o to <4 x i32>
-  %9 = icmp samesign ugt <4 x i32> %i.g, splat (i32 2139095040)
-  %10 = select <4 x i1> %9, <4 x i16> splat (i16 32256), <4 x i16> splat (i16 31744)
   %predphi.v = select <4 x i1> %i.n, <4 x i32> %i.p, <4 x i32> %i.m
   %predphi = trunc <4 x i32> %predphi.v to <4 x i16>
-  %predphi9 = select <4 x i1> %i.h, <4 x i16> %predphi, <4 x i16> %10
+  %predphi9 = select <4 x i1> %i.h, <4 x i16> %predphi, <4 x i16> splat (i16 31744)
   %i.q = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
   store <4 x i16> %predphi9, ptr %i.q, align 2, !tbaa !24
   %index.next = add nuw i64 %index, 4             ; 2 uses
@@ -838,14 +808,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.s = getelementptr inbounds nuw [4 x i8], ptr %.020.i, i64 %indvars.iv.i
   %i.t = load i32, ptr %i.s, align 4, !tbaa !35
   %i.u = uitofp i32 %i.t to float                 ; 2 uses
-  %i.v = bitcast float %i.u to i32                ; 5 uses
+  %i.v = bitcast float %i.u to i32                ; 4 uses
   %i.w = icmp samesign ugt i32 %i.v, 1199570943
-  br i1 %i.w, label %11, label %bb.b
-
-11:                                               ; preds = %scalar.ph
-  %12 = icmp samesign ugt i32 %i.v, 2139095040
-  %13 = select i1 %12, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_j.exit.i
+  br i1 %i.w, label %_ZN2cvL13saturate_castINS_6hfloatEEET_j.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %scalar.ph
   %i.x = icmp samesign ult i32 %i.v, 947912704
@@ -866,8 +831,8 @@ bb.d:                                             ; preds = %bb.b
   %i.ag = trunc i32 %i.af to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_j.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_j.exit.i:   ; preds = %bb.d, %bb.c, %11
-  %i.ah = phi i16 [ %i.aa, %bb.c ], [ %i.ag, %bb.d ], [ %13, %11 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_j.exit.i:   ; preds = %bb.d, %bb.c, %scalar.ph
+  %i.ah = phi i16 [ %i.aa, %bb.c ], [ %i.ag, %bb.d ], [ 31744, %scalar.ph ]
   %i.ai = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
   store i16 %i.ah, ptr %i.ai, align 2, !tbaa !24
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -938,7 +903,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %wide.load = load <4 x i32>, ptr %i.e, align 4, !tbaa !35
   %i.f = sitofp <4 x i32> %wide.load to <4 x float> ; 2 uses
   %i.g = call <4 x float> @llvm.fabs.v4f32(<4 x float> %i.f) ; 2 uses
-  %i.h = bitcast <4 x float> %i.g to <4 x i32>    ; 5 uses
+  %i.h = bitcast <4 x float> %i.g to <4 x i32>    ; 4 uses
   %i.i = icmp samesign ult <4 x i32> %i.h, splat (i32 1199570944)
   %i.j = add nuw nsw <4 x i32> %i.h, splat (i32 134221823)
   %i.k = lshr <4 x i32> %i.h, splat (i32 13)
@@ -948,11 +913,9 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.o = icmp samesign ult <4 x i32> %i.h, splat (i32 947912704)
   %i.p = fadd <4 x float> %i.g, splat (float 5.000000e-01)
   %i.q = bitcast <4 x float> %i.p to <4 x i32>
-  %9 = icmp samesign ugt <4 x i32> %i.h, splat (i32 2139095040)
-  %10 = select <4 x i1> %9, <4 x i16> splat (i16 32256), <4 x i16> splat (i16 31744)
   %predphi.v = select <4 x i1> %i.o, <4 x i32> %i.q, <4 x i32> %i.n
   %predphi = trunc <4 x i32> %predphi.v to <4 x i16>
-  %predphi9 = select <4 x i1> %i.i, <4 x i16> %predphi, <4 x i16> %10
+  %predphi9 = select <4 x i1> %i.i, <4 x i16> %predphi, <4 x i16> splat (i16 31744)
   %i.r = bitcast <4 x float> %i.f to <4 x i32>
   %i.s = lshr <4 x i32> %i.r, splat (i32 16)
   %i.t = trunc nuw <4 x i32> %i.s to <4 x i16>
@@ -977,14 +940,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.z = load i32, ptr %i.y, align 4, !tbaa !35
   %i.aa = sitofp i32 %i.z to float                ; 2 uses
   %i.ab = call float @llvm.fabs.f32(float %i.aa)  ; 2 uses
-  %i.ac = bitcast float %i.ab to i32              ; 5 uses
+  %i.ac = bitcast float %i.ab to i32              ; 4 uses
   %i.ad = icmp samesign ugt i32 %i.ac, 1199570943
-  br i1 %i.ad, label %11, label %bb.b
-
-11:                                               ; preds = %scalar.ph
-  %12 = icmp samesign ugt i32 %i.ac, 2139095040
-  %13 = select i1 %12, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_i.exit.i
+  br i1 %i.ad, label %_ZN2cvL13saturate_castINS_6hfloatEEET_i.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %scalar.ph
   %i.ae = icmp samesign ult i32 %i.ac, 947912704
@@ -1005,8 +963,8 @@ bb.d:                                             ; preds = %bb.b
   %i.an = trunc i32 %i.am to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_i.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_i.exit.i:   ; preds = %bb.d, %bb.c, %11
-  %i.ao = phi i16 [ %i.ah, %bb.c ], [ %i.an, %bb.d ], [ %13, %11 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_i.exit.i:   ; preds = %bb.d, %bb.c, %scalar.ph
+  %i.ao = phi i16 [ %i.ah, %bb.c ], [ %i.an, %bb.d ], [ 31744, %scalar.ph ]
   %i.ap = bitcast float %i.aa to i32
   %i.aq = lshr i32 %i.ap, 16
   %i.ar = trunc nuw i32 %i.aq to i16
@@ -1409,14 +1367,9 @@ bb.b:                                             ; preds = %_ZN2cvL13saturate_c
   %i.e = getelementptr inbounds nuw [8 x i8], ptr %.020.i, i64 %indvars.iv.i
   %i.f = load i64, ptr %i.e, align 8, !tbaa !37
   %i.g = uitofp i64 %i.f to float                 ; 2 uses
-  %i.h = bitcast float %i.g to i32                ; 5 uses
+  %i.h = bitcast float %i.g to i32                ; 4 uses
   %i.i = icmp samesign ugt i32 %i.h, 1199570943
-  br i1 %i.i, label %9, label %bb.c
-
-9:                                                ; preds = %bb.b
-  %10 = icmp samesign ugt i32 %i.h, 2139095040
-  %11 = select i1 %10, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_m.exit.i
+  br i1 %i.i, label %_ZN2cvL13saturate_castINS_6hfloatEEET_m.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.j = icmp samesign ult i32 %i.h, 947912704
@@ -1437,8 +1390,8 @@ bb.e:                                             ; preds = %bb.c
   %i.s = trunc i32 %i.r to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_m.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_m.exit.i:   ; preds = %bb.e, %bb.d, %9
-  %i.t = phi i16 [ %i.m, %bb.d ], [ %i.s, %bb.e ], [ %11, %9 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_m.exit.i:   ; preds = %bb.e, %bb.d, %bb.b
+  %i.t = phi i16 [ %i.m, %bb.d ], [ %i.s, %bb.e ], [ 31744, %bb.b ]
   %i.u = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
   store i16 %i.t, ptr %i.u, align 2, !tbaa !24
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -1506,14 +1459,9 @@ bb.b:                                             ; preds = %_ZN2cvL13saturate_c
   %i.f = load i64, ptr %i.e, align 8, !tbaa !37
   %i.g = sitofp i64 %i.f to float                 ; 2 uses
   %i.h = call float @llvm.fabs.f32(float %i.g)    ; 2 uses
-  %i.i = bitcast float %i.h to i32                ; 5 uses
+  %i.i = bitcast float %i.h to i32                ; 4 uses
   %i.j = icmp samesign ugt i32 %i.i, 1199570943
-  br i1 %i.j, label %9, label %bb.c
-
-9:                                                ; preds = %bb.b
-  %10 = icmp samesign ugt i32 %i.i, 2139095040
-  %11 = select i1 %10, i16 32256, i16 31744
-  br label %_ZN2cvL13saturate_castINS_6hfloatEEET_l.exit.i
+  br i1 %i.j, label %_ZN2cvL13saturate_castINS_6hfloatEEET_l.exit.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   %i.k = icmp samesign ult i32 %i.i, 947912704
@@ -1534,8 +1482,8 @@ bb.e:                                             ; preds = %bb.c
   %i.t = trunc i32 %i.s to i16
   br label %_ZN2cvL13saturate_castINS_6hfloatEEET_l.exit.i
 
-_ZN2cvL13saturate_castINS_6hfloatEEET_l.exit.i:   ; preds = %bb.e, %bb.d, %9
-  %i.u = phi i16 [ %i.n, %bb.d ], [ %i.t, %bb.e ], [ %11, %9 ]
+_ZN2cvL13saturate_castINS_6hfloatEEET_l.exit.i:   ; preds = %bb.e, %bb.d, %bb.b
+  %i.u = phi i16 [ %i.n, %bb.d ], [ %i.t, %bb.e ], [ 31744, %bb.b ]
   %i.v = bitcast float %i.g to i32
   %i.w = lshr i32 %i.v, 16
   %i.x = trunc nuw i32 %i.w to i16
@@ -1630,7 +1578,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.p = bitcast <8 x float> %i.o to <8 x i32>    ; 2 uses
   %i.q = icmp samesign ult <8 x i32> %i.p, splat (i32 2139062272)
   %i.r = select <8 x i1> %i.q, <8 x i32> splat (i32 32768), <8 x i32> zeroinitializer
-  %i.s = add nuw <8 x i32> %i.r, %i.p
+  %i.s = add nuw nsw <8 x i32> %i.r, %i.p
   %i.t = lshr <8 x i32> %i.s, splat (i32 16)
   %i.u = trunc nuw <8 x i32> %i.t to <8 x i16>
   %i.v = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
@@ -1654,7 +1602,7 @@ scalar.ph.prol:                                   ; preds = %scalar.ph.preheader
   %i.aa = bitcast float %i.z to i32               ; 2 uses
   %i.ab = icmp samesign ult i32 %i.aa, 2139062272
   %i.ac = select i1 %i.ab, i32 32768, i32 0
-  %i.ad = add nuw i32 %i.ac, %i.aa
+  %i.ad = add nuw nsw i32 %i.ac, %i.aa
   %i.ae = lshr i32 %i.ad, 16
   %i.af = trunc nuw i32 %i.ae to i16
   %i.ag = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i.ph
@@ -1675,7 +1623,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.al = bitcast float %i.ak to i32              ; 2 uses
   %i.am = icmp samesign ult i32 %i.al, 2139062272
   %i.an = select i1 %i.am, i32 32768, i32 0
-  %i.ao = add nuw i32 %i.an, %i.al
+  %i.ao = add nuw nsw i32 %i.an, %i.al
   %i.ap = lshr i32 %i.ao, 16
   %i.aq = trunc nuw i32 %i.ap to i16
   %i.ar = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
@@ -1687,7 +1635,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.av = bitcast float %i.au to i32              ; 2 uses
   %i.aw = icmp samesign ult i32 %i.av, 2139062272
   %i.ax = select i1 %i.aw, i32 32768, i32 0
-  %i.ay = add nuw i32 %i.ax, %i.av
+  %i.ay = add nuw nsw i32 %i.ax, %i.av
   %i.az = lshr i32 %i.ay, 16
   %i.ba = trunc nuw i32 %i.az to i16
   %i.bb = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.next.i
@@ -1781,7 +1729,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.r = bitcast <8 x float> %i.q to <8 x i32>
   %i.s = icmp samesign ult <8 x i32> %i.r, splat (i32 2139062272)
   %i.t = select <8 x i1> %i.s, <8 x i32> splat (i32 32768), <8 x i32> zeroinitializer
-  %i.u = add <8 x i32> %i.t, %i.p
+  %i.u = add nuw nsw <8 x i32> %i.t, %i.p
   %i.v = lshr <8 x i32> %i.u, splat (i32 16)
   %i.w = trunc nuw <8 x i32> %i.v to <8 x i16>
   %i.x = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
@@ -1807,7 +1755,7 @@ scalar.ph.prol:                                   ; preds = %scalar.ph.preheader
   %i.ae = bitcast float %i.ad to i32
   %i.af = icmp samesign ult i32 %i.ae, 2139062272
   %i.ag = select i1 %i.af, i32 32768, i32 0
-  %i.ah = add i32 %i.ag, %i.ac
+  %i.ah = add nuw nsw i32 %i.ag, %i.ac
   %i.ai = lshr i32 %i.ah, 16
   %i.aj = trunc nuw i32 %i.ai to i16
   %i.ak = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i.ph
@@ -1830,7 +1778,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.ar = bitcast float %i.aq to i32
   %i.as = icmp samesign ult i32 %i.ar, 2139062272
   %i.at = select i1 %i.as, i32 32768, i32 0
-  %i.au = add i32 %i.at, %i.ap
+  %i.au = add nuw nsw i32 %i.at, %i.ap
   %i.av = lshr i32 %i.au, 16
   %i.aw = trunc nuw i32 %i.av to i16
   %i.ax = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
@@ -1844,7 +1792,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.bd = bitcast float %i.bc to i32
   %i.be = icmp samesign ult i32 %i.bd, 2139062272
   %i.bf = select i1 %i.be, i32 32768, i32 0
-  %i.bg = add i32 %i.bf, %i.bb
+  %i.bg = add nuw nsw i32 %i.bf, %i.bb
   %i.bh = lshr i32 %i.bg, 16
   %i.bi = trunc nuw i32 %i.bh to i16
   %i.bj = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.next.i
@@ -1938,7 +1886,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.r = bitcast <8 x float> %i.q to <8 x i32>    ; 2 uses
   %i.s = icmp samesign ult <8 x i32> %i.r, splat (i32 2139062272)
   %i.t = select <8 x i1> %i.s, <8 x i32> splat (i32 32768), <8 x i32> zeroinitializer
-  %i.u = add nuw <8 x i32> %i.t, %i.r
+  %i.u = add nuw nsw <8 x i32> %i.t, %i.r
   %i.v = lshr <8 x i32> %i.u, splat (i32 16)
   %i.w = trunc nuw <8 x i32> %i.v to <8 x i16>
   %i.x = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
@@ -1962,7 +1910,7 @@ scalar.ph.prol:                                   ; preds = %scalar.ph.preheader
   %i.ac = bitcast float %i.ab to i32              ; 2 uses
   %i.ad = icmp samesign ult i32 %i.ac, 2139062272
   %i.ae = select i1 %i.ad, i32 32768, i32 0
-  %i.af = add nuw i32 %i.ae, %i.ac
+  %i.af = add nuw nsw i32 %i.ae, %i.ac
   %i.ag = lshr i32 %i.af, 16
   %i.ah = trunc nuw i32 %i.ag to i16
   %i.ai = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i.ph
@@ -1983,7 +1931,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.an = bitcast float %i.am to i32              ; 2 uses
   %i.ao = icmp samesign ult i32 %i.an, 2139062272
   %i.ap = select i1 %i.ao, i32 32768, i32 0
-  %i.aq = add nuw i32 %i.ap, %i.an
+  %i.aq = add nuw nsw i32 %i.ap, %i.an
   %i.ar = lshr i32 %i.aq, 16
   %i.as = trunc nuw i32 %i.ar to i16
   %i.at = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
@@ -1995,7 +1943,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.ax = bitcast float %i.aw to i32              ; 2 uses
   %i.ay = icmp samesign ult i32 %i.ax, 2139062272
   %i.az = select i1 %i.ay, i32 32768, i32 0
-  %i.ba = add nuw i32 %i.az, %i.ax
+  %i.ba = add nuw nsw i32 %i.az, %i.ax
   %i.bb = lshr i32 %i.ba, 16
   %i.bc = trunc nuw i32 %i.bb to i16
   %i.bd = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.next.i
@@ -2091,7 +2039,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.t = bitcast <8 x float> %i.s to <8 x i32>
   %i.u = icmp samesign ult <8 x i32> %i.t, splat (i32 2139062272)
   %i.v = select <8 x i1> %i.u, <8 x i32> splat (i32 32768), <8 x i32> zeroinitializer
-  %i.w = add <8 x i32> %i.v, %i.r
+  %i.w = add nuw nsw <8 x i32> %i.v, %i.r
   %i.x = lshr <8 x i32> %i.w, splat (i32 16)
   %i.y = trunc nuw <8 x i32> %i.x to <8 x i16>
   %i.z = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
@@ -2117,7 +2065,7 @@ scalar.ph.prol:                                   ; preds = %scalar.ph.preheader
   %i.ag = bitcast float %i.af to i32
   %i.ah = icmp samesign ult i32 %i.ag, 2139062272
   %i.ai = select i1 %i.ah, i32 32768, i32 0
-  %i.aj = add i32 %i.ai, %i.ae
+  %i.aj = add nuw nsw i32 %i.ai, %i.ae
   %i.ak = lshr i32 %i.aj, 16
   %i.al = trunc nuw i32 %i.ak to i16
   %i.am = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i.ph
@@ -2140,7 +2088,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.at = bitcast float %i.as to i32
   %i.au = icmp samesign ult i32 %i.at, 2139062272
   %i.av = select i1 %i.au, i32 32768, i32 0
-  %i.aw = add i32 %i.av, %i.ar
+  %i.aw = add nuw nsw i32 %i.av, %i.ar
   %i.ax = lshr i32 %i.aw, 16
   %i.ay = trunc nuw i32 %i.ax to i16
   %i.az = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
@@ -2154,7 +2102,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %i.bf = bitcast float %i.be to i32
   %i.bg = icmp samesign ult i32 %i.bf, 2139062272
   %i.bh = select i1 %i.bg, i32 32768, i32 0
-  %i.bi = add i32 %i.bh, %i.bd
+  %i.bi = add nuw nsw i32 %i.bh, %i.bd
   %i.bj = lshr i32 %i.bi, 16
   %i.bk = trunc nuw i32 %i.bj to i16
   %i.bl = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.next.i
@@ -2239,8 +2187,8 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.p = icmp samesign ult <4 x i32> %i.n, splat (i32 2139062272)
   %i.q = select <4 x i1> %i.o, <4 x i32> splat (i32 32768), <4 x i32> zeroinitializer
   %i.r = select <4 x i1> %i.p, <4 x i32> splat (i32 32768), <4 x i32> zeroinitializer
-  %i.s = add <4 x i32> %i.q, %i.i
-  %i.t = add <4 x i32> %i.r, %i.j
+  %i.s = add nuw nsw <4 x i32> %i.q, %i.i
+  %i.t = add nuw nsw <4 x i32> %i.r, %i.j
   %i.u = lshr <4 x i32> %i.s, splat (i32 16)
   %i.v = lshr <4 x i32> %i.t, splat (i32 16)
   %i.w = trunc nuw <4 x i32> %i.u to <4 x i16>
@@ -2270,7 +2218,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ag = bitcast float %i.af to i32
   %i.ah = icmp samesign ult i32 %i.ag, 2139062272
   %i.ai = select i1 %i.ah, i32 32768, i32 0
-  %i.aj = add i32 %i.ai, %i.ae
+  %i.aj = add nuw nsw i32 %i.ai, %i.ae
   %i.ak = lshr i32 %i.aj, 16
   %i.al = trunc nuw i32 %i.ak to i16
   %i.am = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
@@ -2355,8 +2303,8 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.p = icmp samesign ult <4 x i32> %i.n, splat (i32 2139062272)
   %i.q = select <4 x i1> %i.o, <4 x i32> splat (i32 32768), <4 x i32> zeroinitializer
   %i.r = select <4 x i1> %i.p, <4 x i32> splat (i32 32768), <4 x i32> zeroinitializer
-  %i.s = add <4 x i32> %i.q, %i.i
-  %i.t = add <4 x i32> %i.r, %i.j
+  %i.s = add nuw nsw <4 x i32> %i.q, %i.i
+  %i.t = add nuw nsw <4 x i32> %i.r, %i.j
   %i.u = lshr <4 x i32> %i.s, splat (i32 16)
   %i.v = lshr <4 x i32> %i.t, splat (i32 16)
   %i.w = trunc nuw <4 x i32> %i.u to <4 x i16>
@@ -2386,7 +2334,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.ag = bitcast float %i.af to i32
   %i.ah = icmp samesign ult i32 %i.ag, 2139062272
   %i.ai = select i1 %i.ah, i32 32768, i32 0
-  %i.aj = add i32 %i.ai, %i.ae
+  %i.aj = add nuw nsw i32 %i.ai, %i.ae
   %i.ak = lshr i32 %i.aj, 16
   %i.al = trunc nuw i32 %i.ak to i16
   %i.am = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
@@ -2789,7 +2737,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.g = bitcast <2 x float> %i.f to <2 x i32>    ; 2 uses
   %i.h = icmp samesign ult <2 x i32> %i.g, splat (i32 2139062272)
   %i.i = select <2 x i1> %i.h, <2 x i32> splat (i32 32768), <2 x i32> zeroinitializer
-  %i.j = add nuw <2 x i32> %i.i, %i.g
+  %i.j = add nuw nsw <2 x i32> %i.i, %i.g
   %i.k = lshr <2 x i32> %i.j, splat (i32 16)
   %i.l = trunc nuw <2 x i32> %i.k to <2 x i16>
   %i.m = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
@@ -2813,7 +2761,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.r = bitcast float %i.q to i32                ; 2 uses
   %i.s = icmp samesign ult i32 %i.r, 2139062272
   %i.t = select i1 %i.s, i32 32768, i32 0
-  %i.u = add nuw i32 %i.t, %i.r
+  %i.u = add nuw nsw i32 %i.t, %i.r
   %i.v = lshr i32 %i.u, 16
   %i.w = trunc nuw i32 %i.v to i16
   %i.x = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i
@@ -2890,7 +2838,7 @@ vector.body:                                      ; preds = %.preheader.i, %vect
   %i.i = bitcast <2 x float> %i.h to <2 x i32>
   %i.j = icmp samesign ult <2 x i32> %i.i, splat (i32 2139062272)
   %i.k = select <2 x i1> %i.j, <2 x i32> splat (i32 32768), <2 x i32> zeroinitializer
-  %i.l = add <2 x i32> %i.k, %i.g
+  %i.l = add nuw nsw <2 x i32> %i.k, %i.g
   %i.m = lshr <2 x i32> %i.l, splat (i32 16)
   %i.n = trunc nuw <2 x i32> %i.m to <2 x i16>
   %i.o = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %index
@@ -2916,7 +2864,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.v = bitcast float %i.u to i32
   %i.w = icmp samesign ult i32 %i.v, 2139062272
   %i.x = select i1 %i.w, i32 32768, i32 0
-  %i.y = add i32 %i.x, %i.t
+  %i.y = add nuw nsw i32 %i.x, %i.t
   %i.z = lshr i32 %i.y, 16
   %i.aa = trunc nuw i32 %i.z to i16
   %i.ab = getelementptr inbounds nuw [2 x i8], ptr %.01618.i, i64 %indvars.iv.i

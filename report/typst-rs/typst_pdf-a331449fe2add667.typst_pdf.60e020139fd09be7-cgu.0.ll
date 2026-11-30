@@ -205,7 +205,7 @@ bb.fp:                                            ; preds = %bb.ff
   %i.zj = icmp eq i64 %i.sc, 1
   br i1 %i.zj, label %bb.hs, label %._crit_edge.thread.i
 
-._crit_edge.thread.i:                             ; preds = %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i, %._crit_edge.i71, %bb.et
+._crit_edge.thread.i:                             ; preds = %bb.hs, %._crit_edge.i71, %bb.et
   call void @llvm.experimental.noalias.scope.decl(metadata !1607)
   call void @llvm.experimental.noalias.scope.decl(metadata !1608)
   call void @llvm.experimental.noalias.scope.decl(metadata !1609)
@@ -288,7 +288,7 @@ bb.fu:                                            ; preds = %bb.fq, %._crit_edge
   br label %bb.fv
 
 .thread85.loopexit.i.i:                           ; preds = %bb.hb, %._crit_edge.i56.i.i, %bb.gy, %bb.gx, %_RINvMst_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_3Obj9primitiveNtB6_3StrECs8jFhWeO2DFb_9typst_pdf.exit.i.i.i, %bb.gu, %bb.gs, %bb.gr, %bb.gn, %bb.gm, %bb.ga, %bb.fz, %bb.fv
-  %i.aaj = phi i32 [ %i.adn, %bb.hb ], [ %i.ads, %._crit_edge.i56.i.i ], [ %i.adn, %bb.gy ], [ %i.aak, %bb.gx ], [ %i.adg, %_RINvMst_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_3Obj9primitiveNtB6_3StrECs8jFhWeO2DFb_9typst_pdf.exit.i.i.i ], [ %17, %bb.gu ], [ %17, %bb.gs ], [ %17, %bb.gr ], [ %i.aak, %bb.gn ], [ %i.aak, %bb.gm ], [ %i.aak, %bb.ga ], [ %i.aak, %bb.fz ], [ %i.aak, %bb.fv ]
+  %i.aaj = phi i32 [ %i.adn, %bb.hb ], [ %i.ads, %._crit_edge.i56.i.i ], [ %i.adn, %bb.gy ], [ %i.aak, %bb.gx ], [ %i.adg, %_RINvMst_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_3Obj9primitiveNtB6_3StrECs8jFhWeO2DFb_9typst_pdf.exit.i.i.i ], [ %14, %bb.gu ], [ %14, %bb.gs ], [ %14, %bb.gr ], [ %i.aak, %bb.gn ], [ %i.aak, %bb.gm ], [ %i.aak, %bb.ga ], [ %i.aak, %bb.fz ], [ %i.aak, %bb.fv ]
   %lpad.loopexit.i.i = landingpad { ptr, i32 }
           cleanup
   store i32 %i.aaj, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !noalias !1618
@@ -302,7 +302,7 @@ bb.fu:                                            ; preds = %bb.fq, %._crit_edge
 bb.fv:                                            ; preds = %bb.hc, %.lr.ph.i.i72
   %.sroa.02.0108.i.i = phi float [ 0.000000e+00, %.lr.ph.i.i72 ], [ %i.aec, %bb.hc ]
   %.sroa.026.0107.i.i = phi ptr [ %i.sb, %.lr.ph.i.i72 ], [ %i.aam, %bb.hc ] ; 4 uses
-  %i.aak = phi i32 [ 0, %.lr.ph.i.i72 ], [ %17, %bb.hc ] ; 14 uses
+  %i.aak = phi i32 [ 0, %.lr.ph.i.i72 ], [ %14, %bb.hc ] ; 13 uses
   %i.aal = phi float [ %i.vr, %.lr.ph.i.i72 ], [ %i.aed, %bb.hc ]
   %i.aam = getelementptr inbounds nuw i8, ptr %.sroa.026.0107.i.i, i64 56 ; 2 uses
   %i.aan = getelementptr inbounds nuw i8, ptr %.sroa.026.0107.i.i, i64 52
@@ -448,31 +448,23 @@ bb.gn:                                            ; preds = %bb.gm, %bb.gl
 bb.go:                                            ; preds = %bb.gn
   %i.acc = fptrunc double %i.aca to float
   %i.acd = fmul float %i.acb, %i.acc              ; 2 uses
-  %i.ace = fadd float %.sroa.02.0108.i.i, %i.acd  ; 6 uses
-  %12 = fcmp une float %i.ace, 0.000000e+00
+  %i.ace = fadd float %.sroa.02.0108.i.i, %i.acd  ; 4 uses
+  %12 = fcmp oeq float %i.ace, 0.000000e+00
   %i.acf = call float @llvm.fabs.f32(float %i.ace)
-  %13 = fcmp ugt float %i.acf, 1.000000e-03
-  %or.cond.i.i.i = and i1 %12, %13
-  br i1 %or.cond.i.i.i, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i.i, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i.i
+  %13 = fcmp ole float %i.acf, 1.000000e-03
+  %or.cond.not.i.i.i = or i1 %12, %13
+  br i1 %or.cond.not.i.i.i, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i.i, label %bb.gp
 
-_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i.i: ; preds = %bb.go
-  %14 = bitcast float %i.ace to i32               ; 3 uses
-  %15 = icmp slt i32 %14, 0
-  %.sroa.02.1.i.i.i = call i32 @llvm.ssub.sat.i32(i32 0, i32 %14)
-  %.sroa.02.0.i.i53.i = select i1 %15, i32 %.sroa.02.1.i.i.i, i32 %14
-  %16 = icmp slt i32 %.sroa.02.0.i.i53.i, 1
-  br i1 %16, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i.i, label %bb.gp
-
-bb.gp:                                            ; preds = %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i.i
+bb.gp:                                            ; preds = %bb.go
   %i.acg = load i64, ptr %i.hy, align 8, !alias.scope !1611, !noalias !1612, !noundef !10 ; 3 uses
   %i.ach = icmp sgt i64 %i.acg, -1
   call void @llvm.assume(i1 %i.ach), !noalias !1612
   %i.aci = icmp eq i64 %i.acg, 0
   br i1 %i.aci, label %bb.gy, label %bb.gv
 
-_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i.i: ; preds = %_RINvMsu_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_5Array4itemfECs8jFhWeO2DFb_9typst_pdf.exit.i.i, %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i.i, %bb.go
-  %17 = phi i32 [ %i.aak, %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i.i ], [ %i.ads, %_RINvMsu_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_5Array4itemfECs8jFhWeO2DFb_9typst_pdf.exit.i.i ], [ %i.aak, %bb.go ] ; 5 uses
-  %.sroa.02.1.i.i = phi float [ %i.ace, %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i.i ], [ 0.000000e+00, %_RINvMsu_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_5Array4itemfECs8jFhWeO2DFb_9typst_pdf.exit.i.i ], [ %i.ace, %bb.go ] ; 2 uses
+_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i.i: ; preds = %_RINvMsu_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_5Array4itemfECs8jFhWeO2DFb_9typst_pdf.exit.i.i, %bb.go
+  %14 = phi i32 [ %i.aak, %bb.go ], [ %i.ads, %_RINvMsu_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_5Array4itemfECs8jFhWeO2DFb_9typst_pdf.exit.i.i ] ; 5 uses
+  %.sroa.02.1.i.i = phi float [ %i.ace, %bb.go ], [ 0.000000e+00, %_RINvMsu_NtCsltn4C36Q1Af_10pdf_writer6objectNtB6_5Array4itemfECs8jFhWeO2DFb_9typst_pdf.exit.i.i ] ; 2 uses
   %i.acj = trunc i32 %i.aaq to i1
   br i1 %i.acj, label %bb.gq, label %bb.gt
 
@@ -630,7 +622,7 @@ bb.hd:                                            ; preds = %bb.hr, %_RNvMs_NtCs
 
 ._crit_edge.i.i73:                                ; preds = %bb.hc, %.._crit_edge_crit_edge.i.i
   %i.aeg = phi i64 [ %.pre.i.i75, %.._crit_edge_crit_edge.i.i ], [ %storemerge.i.i, %bb.hc ] ; 3 uses
-  %i.aeh = phi i32 [ 0, %.._crit_edge_crit_edge.i.i ], [ %17, %bb.hc ] ; 3 uses
+  %i.aeh = phi i32 [ 0, %.._crit_edge_crit_edge.i.i ], [ %14, %bb.hc ] ; 3 uses
   store i32 %i.aeh, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !noalias !1618
   %i.aei = icmp sgt i64 %i.aeg, -1
   call void @llvm.assume(i1 %i.aei), !noalias !1612
@@ -820,22 +812,14 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsltn4C36Q1Af_10pdf_writer7content14
 bb.hs:                                            ; preds = %._crit_edge.i71
   %i.agd = getelementptr inbounds nuw i8, ptr %i.sb, i64 24
   %i.age = load double, ptr %i.agd, align 8, !alias.scope !1666, !noalias !1588, !noundef !10
-  %i.agf = fptrunc double %i.age to float         ; 3 uses
-  %18 = fcmp une float %i.agf, 0.000000e+00
+  %i.agf = fptrunc double %i.age to float         ; 2 uses
+  %15 = fcmp oeq float %i.agf, 0.000000e+00
   %i.agg = call float @llvm.fabs.f32(float %i.agf)
-  %19 = fcmp ugt float %i.agg, 1.000000e-03
-  %or.cond.i59.i = and i1 %18, %19
-  br i1 %or.cond.i59.i, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i
+  %16 = fcmp ole float %i.agg, 1.000000e-03
+  %or.cond.not.i.i = or i1 %15, %16
+  br i1 %or.cond.not.i.i, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i, label %._crit_edge.thread.i
 
-_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i: ; preds = %bb.hs
-  %20 = bitcast float %i.agf to i32               ; 3 uses
-  %21 = icmp slt i32 %20, 0
-  %.sroa.02.1.i61.i = call i32 @llvm.ssub.sat.i32(i32 0, i32 %20)
-  %.sroa.02.0.i.i = select i1 %21, i32 %.sroa.02.1.i61.i, i32 %20
-  %22 = icmp slt i32 %.sroa.02.0.i.i, 1
-  br i1 %22, label %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i, label %._crit_edge.thread.i
-
-_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i: ; preds = %_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.i, %bb.hs
+_RINvXs1_NtCs9EYohhMzkKC_9float_cmp2eqfNtB6_8ApproxEq9approx_eqNtB6_9F32MarginECs8jFhWeO2DFb_9typst_pdf.exit.thread.i: ; preds = %bb.hs
   %i.agh = getelementptr i8, ptr %.sroa.4.0.i93.i, i64 56
   %.val16.i = load ptr, ptr %i.agh, align 8, !noalias !1487
   %i.agi = getelementptr i8, ptr %i.sb, i64 16
@@ -1236,9 +1220,6 @@ declare i8 @llvm.umin.i8(i8, i8) #27
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.abs.i32(i32, i1 immarg) #33
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.ssub.sat.i32(i32, i32) #27
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i16 @llvm.umin.i16(i16, i16) #27

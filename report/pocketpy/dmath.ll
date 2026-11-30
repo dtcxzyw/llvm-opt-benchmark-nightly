@@ -202,27 +202,23 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %i.o = fcmp oeq double %0, +inf
-  br i1 %i.o, label %dmath_log.exit, label %2
+  br i1 %i.o, label %dmath_log.exit, label %bb.i
 
-2:                                                ; preds = %bb.h
-  %3 = bitcast double %0 to i64                   ; 4 uses
-  %4 = icmp samesign ult i64 %3, 9218868437227405313
-  br i1 %4, label %bb.i, label %dmath_log.exit
-
-bb.i:                                             ; preds = %2
-  %.sroa.0.4.extract.shift.i.i = lshr i64 %3, 32
-  %.sroa.0.4.extract.trunc.i.i = trunc nuw nsw i64 %.sroa.0.4.extract.shift.i.i to i32 ; 2 uses
+bb.i:                                             ; preds = %bb.h
+  %2 = bitcast double %0 to i64                   ; 3 uses
+  %.sroa.0.4.extract.shift.i.i = lshr i64 %2, 32
+  %.sroa.0.4.extract.trunc.i.i = trunc nuw i64 %.sroa.0.4.extract.shift.i.i to i32 ; 2 uses
   %i.p = lshr i32 %.sroa.0.4.extract.trunc.i.i, 20
   %i.q = add nsw i32 %i.p, -1023
   %i.r = and i32 %.sroa.0.4.extract.trunc.i.i, 1048575 ; 2 uses
   %i.s = or disjoint i32 %i.r, 1072693248
   %.sroa.0.4.insert.ext.i.i = zext nneg i32 %i.s to i64
   %.sroa.0.4.insert.shift.i.i = shl nuw nsw i64 %.sroa.0.4.insert.ext.i.i, 32
-  %.sroa.0.4.insert.mask.i.i = and i64 %3, 4294967295
+  %.sroa.0.4.insert.mask.i.i = and i64 %2, 4294967295
   %.sroa.0.4.insert.insert.i.i = or disjoint i64 %.sroa.0.4.insert.shift.i.i, %.sroa.0.4.insert.mask.i.i
   %i.t = bitcast i64 %.sroa.0.4.insert.insert.i.i to double
   %i.u = lshr i32 %i.r, 8                         ; 2 uses
-  %.sroa.0.4.insert.ext26.i.i = and i64 %3, 4502500115742720
+  %.sroa.0.4.insert.ext26.i.i = and i64 %2, 4502500115742720
   %.sroa.0.4.insert.shift27.i.i = or disjoint i64 %.sroa.0.4.insert.ext26.i.i, 4607182418800017408
   %i.v = bitcast i64 %.sroa.0.4.insert.shift27.i.i to double
   %i.w = fsub double %i.t, %i.v
@@ -258,8 +254,8 @@ bb.i:                                             ; preds = %2
   %i.ba = fadd double %i.az, %i.ay
   br label %dmath_log.exit
 
-dmath_log.exit:                                   ; preds = %bb.h, %2, %bb.i
-  %.0.i.i = phi double [ %i.ba, %bb.i ], [ +qnan, %2 ], [ +inf, %bb.h ]
+dmath_log.exit:                                   ; preds = %bb.h, %bb.i
+  %.0.i.i = phi double [ %i.ba, %bb.i ], [ +inf, %bb.h ]
   %i.bb = fdiv double %.0.i.i, f0x3FF71547652B82FE
   %i.bc = fmul double %1, %i.bb
   %i.bd = fmul double %i.bc, f0x3FF71547652B82FE  ; 5 uses

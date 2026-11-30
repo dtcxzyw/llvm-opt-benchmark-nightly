@@ -204,19 +204,16 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = fcmp oeq float %i.g, 0.000000e+00
   %i.i = bitcast float %i.g to i32
-  %i.j = add nuw i32 %i.i, 1
+  %i.j = add nuw nsw i32 %i.i, 1
   %i.k = bitcast i32 %i.j to float
   %i.l = select i1 %i.h, float 1.401300e-45, float %i.k
   br label %_ZN4pbrt10MulRoundUpEff.exit.i
 
 _ZN4pbrt10MulRoundUpEff.exit.i:                   ; preds = %bb.c, %bb.b
-  %.010.i.i.i = phi float [ %i.l, %bb.c ], [ +inf, %bb.b ] ; 4 uses
-  %1 = fcmp olt float %.010.i.i.i, 0.000000e+00
-  %.sroa.speculated5.i.i = select i1 %1, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i = insertelement <2 x float> poison, float %.sroa.speculated5.i.i, i64 0
+  %.010.i.i.i = phi float [ %i.l, %bb.c ], [ +inf, %bb.b ] ; 2 uses
   %i.m = fcmp ogt float %.010.i.i.i, 0.000000e+00
   %.sroa.speculated.i.i = select i1 %i.m, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i = insertelement <2 x float> %.sroa.019.0.vec.insert.i, float %.sroa.speculated.i.i, i64 1
+  %.sroa.019.4.vec.insert.i = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit
 
 bb.d:                                             ; preds = %bb.a
@@ -276,19 +273,16 @@ bb.f:                                             ; preds = %_ZN4pbrt3SqrENS_8In
 bb.g:                                             ; preds = %bb.f
   %i.ah = fcmp oeq float %i.ag, 0.000000e+00
   %i.ai = bitcast float %i.ag to i32
-  %i.aj = add nuw i32 %i.ai, 1
+  %i.aj = add nuw nsw i32 %i.ai, 1
   %i.ak = bitcast i32 %i.aj to float
   %i.al = select i1 %i.ah, float 1.401300e-45, float %i.ak
   br label %_ZN4pbrt10MulRoundUpEff.exit.i25
 
 _ZN4pbrt10MulRoundUpEff.exit.i25:                 ; preds = %bb.g, %bb.f
-  %.010.i.i.i26 = phi float [ %i.al, %bb.g ], [ +inf, %bb.f ] ; 4 uses
-  %2 = fcmp olt float %.010.i.i.i26, 0.000000e+00
-  %.sroa.speculated5.i.i27 = select i1 %2, float %.010.i.i.i26, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i28 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i27, i64 0
+  %.010.i.i.i26 = phi float [ %i.al, %bb.g ], [ +inf, %bb.f ] ; 2 uses
   %i.am = fcmp ogt float %.010.i.i.i26, 0.000000e+00
   %.sroa.speculated.i.i29 = select i1 %i.am, float %.010.i.i.i26, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i30 = insertelement <2 x float> %.sroa.019.0.vec.insert.i28, float %.sroa.speculated.i.i29, i64 1
+  %.sroa.019.4.vec.insert.i30 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i29, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit31
 
 bb.h:                                             ; preds = %_ZN4pbrt3SqrENS_8IntervalE.exit
@@ -386,19 +380,16 @@ bb.l:                                             ; preds = %_ZNK4pbrt8Intervalp
 bb.m:                                             ; preds = %bb.l
   %i.bt = fcmp oeq float %i.bs, 0.000000e+00
   %i.bu = bitcast float %i.bs to i32
-  %i.bv = add nuw i32 %i.bu, 1
+  %i.bv = add nuw nsw i32 %i.bu, 1
   %i.bw = bitcast i32 %i.bv to float
   %i.bx = select i1 %i.bt, float 1.401300e-45, float %i.bw
   br label %_ZN4pbrt10MulRoundUpEff.exit.i60
 
 _ZN4pbrt10MulRoundUpEff.exit.i60:                 ; preds = %bb.m, %bb.l
-  %.010.i.i.i61 = phi float [ %i.bx, %bb.m ], [ +inf, %bb.l ] ; 4 uses
-  %3 = fcmp olt float %.010.i.i.i61, 0.000000e+00
-  %.sroa.speculated5.i.i62 = select i1 %3, float %.010.i.i.i61, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i63 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i62, i64 0
+  %.010.i.i.i61 = phi float [ %i.bx, %bb.m ], [ +inf, %bb.l ] ; 2 uses
   %i.by = fcmp ogt float %.010.i.i.i61, 0.000000e+00
   %.sroa.speculated.i.i64 = select i1 %i.by, float %.010.i.i.i61, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i65 = insertelement <2 x float> %.sroa.019.0.vec.insert.i63, float %.sroa.speculated.i.i64, i64 1
+  %.sroa.019.4.vec.insert.i65 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i64, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit66
 
 bb.n:                                             ; preds = %_ZNK4pbrt8IntervalplES0_.exit
