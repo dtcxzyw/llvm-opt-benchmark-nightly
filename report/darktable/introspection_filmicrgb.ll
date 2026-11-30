@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   %i.bg = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.bf, float 0.000000e+00)
   %i.bh = fsub reassoc nsz arcp contract afn float %i.bd, %i.p
   %i.bi = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.bh, float f0x3727C5AC)
-  %i.bj = fmul reassoc nnan nsz arcp contract afn float %i.bg, 5.000000e-01
+  %i.bj = fmul reassoc nsz arcp contract afn float %i.bg, 5.000000e-01
   %i.bk = fdiv reassoc nsz arcp contract afn float %i.bj, %i.bi
   %i.bl = fsub reassoc nsz arcp contract afn float 5.000000e-01, %i.bk
   br label %bb.e
@@ -217,7 +217,7 @@ bb.d:                                             ; preds = %bb.b
   %i.bp = fadd reassoc nsz arcp contract afn float %i.bo, %i.bb
   %i.bq = fsub reassoc nsz arcp contract afn float %i.p, %i.bp
   %i.br = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.bq, float f0x3727C5AC)
-  %i.bs = fmul reassoc nnan nsz arcp contract afn float %i.bn, 5.000000e-01
+  %i.bs = fmul reassoc nsz arcp contract afn float %i.bn, 5.000000e-01
   %i.bt = fdiv reassoc nsz arcp contract afn float %i.bs, %i.br
   %i.bu = fadd reassoc nsz arcp contract afn float %i.bt, -5.000000e-01
   br label %bb.e
@@ -620,8 +620,8 @@ poisson_noise_simd.exit.i.i:                      ; preds = %bb.k
   %i.sw = insertelement <4 x float> %i.sv, float %cos65.i.i.i, i64 2
   %i.sx = fmul reassoc nsz arcp contract afn <4 x float> %i.st, %i.sw
   %i.sy = call reassoc nsz arcp contract afn <4 x float> @llvm.maxnum.v4f32(<4 x float> %i.sd, <4 x float> zeroinitializer)
-  %i.sz = call reassoc nnan nsz arcp contract afn <4 x float> @llvm.sqrt.v4f32(<4 x float> %i.sy)
-  %i.ta = fmul reassoc nnan nsz arcp contract afn <4 x float> %i.sz, splat (float 2.000000e+00)
+  %i.sz = call reassoc nsz arcp contract afn <4 x float> @llvm.sqrt.v4f32(<4 x float> %i.sy)
+  %i.ta = fmul reassoc nsz arcp contract afn <4 x float> %i.sz, splat (float 2.000000e+00)
   %i.tb = fadd reassoc nsz arcp contract afn <4 x float> %i.ta, %i.sx ; 2 uses
   %i.tc = fmul reassoc nsz arcp contract afn <4 x float> %i.tb, %i.tb
   %i.td = fsub reassoc nsz arcp contract afn <4 x float> %i.tc, %i.se
@@ -821,11 +821,11 @@ bb.o:                                             ; preds = %bb.n, %compute_rati
   br i1 %.not.i224, label %restore_ratios.exit, label %.preheader.i225.preheader
 
 .preheader.i225.preheader:                        ; preds = %bb.o
-  %min.iters.check490 = icmp ult i64 %i.xc, 8
+  %min.iters.check490 = icmp ult i64 %i.xc, 4
   br i1 %min.iters.check490, label %.preheader.i225.preheader516, label %vector.ph491
 
 vector.ph491:                                     ; preds = %.preheader.i225.preheader
-  %n.vec492 = and i64 %i.xc, -8                   ; 3 uses
+  %n.vec492 = and i64 %i.xc, -4                   ; 3 uses
   br label %vector.body493
 
 vector.body493:                                   ; preds = %vector.body493, %vector.ph491
@@ -833,29 +833,29 @@ vector.body493:                                   ; preds = %vector.body493, %ve
   %i.xd = shl i64 %index494, 4
   %i.xe = getelementptr inbounds nuw i8, ptr %i.ji, i64 %i.xd ; 2 uses
   %i.xf = getelementptr inbounds nuw [4 x i8], ptr %i.ua, i64 %index494
-  %wide.load = load <8 x float>, ptr %i.xf, align 32, !tbaa !13, !alias.scope !331 ; 4 uses
-  %wide.vec495 = load <32 x float>, ptr %i.xe, align 64, !tbaa !13, !alias.scope !330 ; 4 uses
-  %strided.vec496 = shufflevector <32 x float> %wide.vec495, <32 x float> poison, <8 x i32> <i32 0, i32 4, i32 8, i32 12, i32 16, i32 20, i32 24, i32 28>
-  %strided.vec497 = shufflevector <32 x float> %wide.vec495, <32 x float> poison, <8 x i32> <i32 1, i32 5, i32 9, i32 13, i32 17, i32 21, i32 25, i32 29>
-  %strided.vec498 = shufflevector <32 x float> %wide.vec495, <32 x float> poison, <8 x i32> <i32 2, i32 6, i32 10, i32 14, i32 18, i32 22, i32 26, i32 30>
-  %strided.vec499 = shufflevector <32 x float> %wide.vec495, <32 x float> poison, <8 x i32> <i32 3, i32 7, i32 11, i32 15, i32 19, i32 23, i32 27, i32 31>
-  %7 = call reassoc nsz arcp contract afn <8 x float> @llvm.maxnum.v8f32(<8 x float> %strided.vec496, <8 x float> zeroinitializer)
-  %8 = call reassoc nnan nsz arcp contract afn <8 x float> @llvm.minnum.v8f32(<8 x float> %7, <8 x float> splat (float 1.000000e+00))
-  %9 = fmul reassoc nsz arcp contract afn <8 x float> %8, %wide.load
-  %10 = call reassoc nsz arcp contract afn <8 x float> @llvm.maxnum.v8f32(<8 x float> %strided.vec497, <8 x float> zeroinitializer)
-  %11 = call reassoc nnan nsz arcp contract afn <8 x float> @llvm.minnum.v8f32(<8 x float> %10, <8 x float> splat (float 1.000000e+00))
-  %12 = fmul reassoc nsz arcp contract afn <8 x float> %11, %wide.load
-  %13 = call reassoc nsz arcp contract afn <8 x float> @llvm.maxnum.v8f32(<8 x float> %strided.vec498, <8 x float> zeroinitializer)
-  %14 = call reassoc nnan nsz arcp contract afn <8 x float> @llvm.minnum.v8f32(<8 x float> %13, <8 x float> splat (float 1.000000e+00))
-  %15 = fmul reassoc nsz arcp contract afn <8 x float> %14, %wide.load
-  %16 = call reassoc nsz arcp contract afn <8 x float> @llvm.maxnum.v8f32(<8 x float> %strided.vec499, <8 x float> zeroinitializer)
-  %17 = call reassoc nnan nsz arcp contract afn <8 x float> @llvm.minnum.v8f32(<8 x float> %16, <8 x float> splat (float 1.000000e+00))
-  %18 = fmul reassoc nsz arcp contract afn <8 x float> %17, %wide.load
-  %19 = shufflevector <8 x float> %9, <8 x float> %12, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
-  %20 = shufflevector <8 x float> %15, <8 x float> %18, <16 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7, i32 8, i32 9, i32 10, i32 11, i32 12, i32 13, i32 14, i32 15>
-  %interleaved.vec = shufflevector <16 x float> %19, <16 x float> %20, <32 x i32> <i32 0, i32 8, i32 16, i32 24, i32 1, i32 9, i32 17, i32 25, i32 2, i32 10, i32 18, i32 26, i32 3, i32 11, i32 19, i32 27, i32 4, i32 12, i32 20, i32 28, i32 5, i32 13, i32 21, i32 29, i32 6, i32 14, i32 22, i32 30, i32 7, i32 15, i32 23, i32 31>
-  store <32 x float> %interleaved.vec, ptr %i.xe, align 64, !tbaa !13, !alias.scope !330
-  %index.next500 = add nuw i64 %index494, 8       ; 2 uses
+  %wide.load = load <4 x float>, ptr %i.xf, align 16, !tbaa !13, !alias.scope !331 ; 4 uses
+  %wide.vec495 = load <16 x float>, ptr %i.xe, align 64, !tbaa !13, !alias.scope !330 ; 4 uses
+  %strided.vec496 = shufflevector <16 x float> %wide.vec495, <16 x float> poison, <4 x i32> <i32 0, i32 4, i32 8, i32 12>
+  %strided.vec497 = shufflevector <16 x float> %wide.vec495, <16 x float> poison, <4 x i32> <i32 1, i32 5, i32 9, i32 13>
+  %strided.vec498 = shufflevector <16 x float> %wide.vec495, <16 x float> poison, <4 x i32> <i32 2, i32 6, i32 10, i32 14>
+  %strided.vec499 = shufflevector <16 x float> %wide.vec495, <16 x float> poison, <4 x i32> <i32 3, i32 7, i32 11, i32 15>
+  %7 = call reassoc nsz arcp contract afn <4 x float> @llvm.maxnum.v4f32(<4 x float> %strided.vec496, <4 x float> zeroinitializer)
+  %8 = call reassoc nsz arcp contract afn <4 x float> @llvm.minnum.v4f32(<4 x float> %7, <4 x float> splat (float 1.000000e+00))
+  %9 = fmul reassoc nsz arcp contract afn <4 x float> %8, %wide.load
+  %10 = call reassoc nsz arcp contract afn <4 x float> @llvm.maxnum.v4f32(<4 x float> %strided.vec497, <4 x float> zeroinitializer)
+  %11 = call reassoc nsz arcp contract afn <4 x float> @llvm.minnum.v4f32(<4 x float> %10, <4 x float> splat (float 1.000000e+00))
+  %12 = fmul reassoc nsz arcp contract afn <4 x float> %11, %wide.load
+  %13 = call reassoc nsz arcp contract afn <4 x float> @llvm.maxnum.v4f32(<4 x float> %strided.vec498, <4 x float> zeroinitializer)
+  %14 = call reassoc nsz arcp contract afn <4 x float> @llvm.minnum.v4f32(<4 x float> %13, <4 x float> splat (float 1.000000e+00))
+  %15 = fmul reassoc nsz arcp contract afn <4 x float> %14, %wide.load
+  %16 = call reassoc nsz arcp contract afn <4 x float> @llvm.maxnum.v4f32(<4 x float> %strided.vec499, <4 x float> zeroinitializer)
+  %17 = call reassoc nsz arcp contract afn <4 x float> @llvm.minnum.v4f32(<4 x float> %16, <4 x float> splat (float 1.000000e+00))
+  %18 = fmul reassoc nsz arcp contract afn <4 x float> %17, %wide.load
+  %19 = shufflevector <4 x float> %9, <4 x float> %12, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
+  %20 = shufflevector <4 x float> %15, <4 x float> %18, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 7>
+  %interleaved.vec = shufflevector <8 x float> %19, <8 x float> %20, <16 x i32> <i32 0, i32 4, i32 8, i32 12, i32 1, i32 5, i32 9, i32 13, i32 2, i32 6, i32 10, i32 14, i32 3, i32 7, i32 11, i32 15>
+  store <16 x float> %interleaved.vec, ptr %i.xe, align 64, !tbaa !13, !alias.scope !330
+  %index.next500 = add nuw i64 %index494, 4       ; 2 uses
   %i.xg = icmp eq i64 %index.next500, %n.vec492
   br i1 %i.xg, label %middle.block501, label %vector.body493, !llvm.loop !287
 
@@ -875,7 +875,7 @@ middle.block501:                                  ; preds = %vector.body493
   %i.xj = load float, ptr %i.xi, align 4, !tbaa !13, !alias.scope !331
   %i.xk = load <4 x float>, ptr %i.xh, align 16, !tbaa !13, !alias.scope !330
   %i.xl = call reassoc nsz arcp contract afn <4 x float> @llvm.maxnum.v4f32(<4 x float> %i.xk, <4 x float> zeroinitializer)
-  %i.xm = call reassoc nnan nsz arcp contract afn <4 x float> @llvm.minnum.v4f32(<4 x float> %i.xl, <4 x float> splat (float 1.000000e+00))
+  %i.xm = call reassoc nsz arcp contract afn <4 x float> @llvm.minnum.v4f32(<4 x float> %i.xl, <4 x float> splat (float 1.000000e+00))
   %i.xn = insertelement <4 x float> poison, float %i.xj, i64 0
   %i.xo = shufflevector <4 x float> %i.xn, <4 x float> poison, <4 x i32> zeroinitializer
   %i.xp = fmul reassoc nsz arcp contract afn <4 x float> %i.xm, %i.xo
@@ -1278,8 +1278,8 @@ bb.bq:                                            ; preds = %bb.bp
   %i.aua = call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v2f32(float 0.000000e+00, <2 x float> %i.atz)
   %i.aub = fmul reassoc nsz arcp contract afn float %i.aua, %i.asp
   %i.auc = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.aub, float 0.000000e+00)
-  %i.aud = call reassoc nnan nsz arcp contract afn float @llvm.minnum.f32(float %i.auc, float 1.000000e+00)
-  %i.aue = fsub fast float 1.000000e+00, %i.aud
+  %i.aud = call reassoc nsz arcp contract afn noundef float @llvm.minnum.f32(float %i.auc, float 1.000000e+00)
+  %i.aue = fsub reassoc ninf nsz arcp contract afn float 1.000000e+00, %i.aud
   br i1 %.not.i246, label %bb.bs, label %bb.br
 
 bb.br:                                            ; preds = %.loopexit.i
@@ -1682,8 +1682,8 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.dd = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v2f32(float 0.000000e+00, <2 x float> %i.dc)
   %i.de = fmul reassoc nsz arcp contract afn float %i.dd, %i.bn
   %i.df = tail call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.de, float 0.000000e+00)
-  %i.dg = tail call reassoc nnan nsz arcp contract afn float @llvm.minnum.f32(float %i.df, float 1.000000e+00)
-  %i.dh = fsub fast float 1.000000e+00, %i.dg     ; 3 uses
+  %i.dg = tail call reassoc nsz arcp contract afn noundef float @llvm.minnum.f32(float %i.df, float 1.000000e+00)
+  %i.dh = fsub reassoc ninf nsz arcp contract afn float 1.000000e+00, %i.dg ; 3 uses
   %i.di = extractelement <2 x float> %i.bz, i64 0
   %i.dj = fsub reassoc nsz arcp contract afn float %i.di, %i.cv
   %i.dk = fmul reassoc nsz arcp contract afn float %i.dj, %i.dh
@@ -2086,10 +2086,10 @@ bb.j:                                             ; preds = %bb.i
   %i.kn = fadd reassoc nsz arcp contract afn float %i.km, %i.kj
   %i.ko = fdiv reassoc nsz arcp contract afn float %i.kn, %i.jj
   %i.kp = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.ko, float 0.000000e+00)
-  %i.kq = call reassoc nnan nsz arcp contract afn float @llvm.minnum.f32(float %i.kp, float 1.000000e+00)
-  %i.kr = fsub fast float 1.000000e+00, %i.kq
-  %i.ks = fpext fast float %i.kr to double
-  %i.kt = fsub reassoc nnan nsz arcp contract afn double 1.000000e+00, %i.ks
+  %i.kq = call reassoc nsz arcp contract afn noundef float @llvm.minnum.f32(float %i.kp, float 1.000000e+00)
+  %i.kr = fsub reassoc ninf nsz arcp contract afn float 1.000000e+00, %i.kq
+  %i.ks = fpext reassoc ninf nsz arcp contract afn float %i.kr to double
+  %i.kt = fsub reassoc nsz arcp contract afn double 1.000000e+00, %i.ks
   %i.ku = fmul reassoc nsz arcp contract afn double %i.kt, %i.kg
   call void @cairo_move_to(ptr noundef %i.aj, double noundef 0.000000e+00, double noundef %i.ku) #20
   %i.kv = fmul reassoc nsz arcp contract afn float %i.ei, 1.900000e-01
@@ -2112,8 +2112,8 @@ bb.k:                                             ; preds = %bb.j, %bb.n
   %i.li = call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v2f32(float 0.000000e+00, <2 x float> %i.lh)
   %i.lj = fmul reassoc nsz arcp contract afn float %i.li, %i.kx
   %i.lk = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.lj, float 0.000000e+00)
-  %i.ll = call reassoc nnan nsz arcp contract afn float @llvm.minnum.f32(float %i.lk, float 1.000000e+00)
-  %i.lm = fsub fast float 1.000000e+00, %i.ll
+  %i.ll = call reassoc nsz arcp contract afn noundef float @llvm.minnum.f32(float %i.lk, float 1.000000e+00)
+  %i.lm = fsub reassoc ninf nsz arcp contract afn float 1.000000e+00, %i.ll
   %i.ln = load i32, ptr %i.er, align 4, !tbaa !187
   switch i32 %i.ln, label %bb.n [
     i32 1, label %bb.l
@@ -2146,8 +2146,8 @@ bb.n:                                             ; preds = %bb.k, %bb.m, %bb.l
   %i.md = fpext reassoc nsz arcp contract afn float %i.mc to double
   %i.me = load float, ptr %i.cz, align 8, !tbaa !452
   %i.mf = fpext reassoc nsz arcp contract afn float %i.me to double
-  %i.mg = fpext fast float %i.lm to double
-  %i.mh = fsub reassoc nnan nsz arcp contract afn double 1.000000e+00, %i.mg
+  %i.mg = fpext reassoc ninf nsz arcp contract afn float %i.lm to double
+  %i.mh = fsub reassoc nsz arcp contract afn double 1.000000e+00, %i.mg
   %i.mi = fmul reassoc nsz arcp contract afn double %i.mh, %i.mf
   call void @cairo_line_to(ptr noundef %i.aj, double noundef %i.md, double noundef %i.mi) #20
   %i.mj = add nuw nsw i32 %.010801331, 1          ; 2 uses
@@ -2274,10 +2274,10 @@ bb.t:                                             ; preds = %.loopexit
   br label %bb.v
 
 .thread1211:                                      ; preds = %bb.t
-  %i.pq = fmul reassoc nnan nsz arcp contract afn float %i.pb, 1.900000e+01
-  %i.pr = fadd reassoc nnan nsz arcp contract afn float %i.pq, 1.000000e+00
-  %i.ps = call reassoc nnan nsz arcp contract afn float @llvm.log.f32(float %i.pr)
-  %i.pt = fmul reassoc nnan nsz arcp contract afn float %i.ps, f0x3EAAE8E8
+  %i.pq = fmul reassoc nsz arcp contract afn float %i.pb, 1.900000e+01
+  %i.pr = fadd reassoc nsz arcp contract afn float %i.pq, 1.000000e+00
+  %i.ps = call reassoc nsz arcp contract afn float @llvm.log.f32(float %i.pr)
+  %i.pt = fmul reassoc nsz arcp contract afn float %i.ps, f0x3EAAE8E8
   %i.pu = getelementptr inbounds nuw i8, ptr %i.e, i64 336 ; 2 uses
   %i.pv = getelementptr inbounds nuw i8, ptr %i.e, i64 352 ; 2 uses
   %i.pw = getelementptr inbounds nuw i8, ptr %i.e, i64 368 ; 2 uses
@@ -2307,7 +2307,7 @@ bb.u:                                             ; preds = %.loopexit
   %i.qr = getelementptr inbounds nuw i8, ptr %i.e, i64 448 ; 2 uses
   %i.qs = call reassoc nsz arcp contract afn fastcc float @filmic_spline(float noundef 0.000000e+00, ptr noundef nonnull %i.f, ptr noundef nonnull %i.ql, ptr noundef nonnull %i.qm, ptr noundef nonnull %i.qn, ptr noundef nonnull %i.qo, float noundef %i.qp, float noundef %i.qq, ptr noundef nonnull %i.qr)
   %i.qt = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.qs, float 0.000000e+00)
-  %i.qu = call reassoc nnan nsz arcp contract afn float @llvm.minnum.f32(float %i.qt, float 1.000000e+00)
+  %i.qu = call reassoc nsz arcp contract afn noundef float @llvm.minnum.f32(float %i.qt, float 1.000000e+00)
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.u, %.thread1211, %.thread1209

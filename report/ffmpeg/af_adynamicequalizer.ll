@@ -204,7 +204,7 @@ bb.a:
   %i.j = load double, ptr %i.i, align 8, !tbaa !56
   %i.k = fmul nnan nsz double %i.h, 5.000000e-01
   %i.l = tail call nsz double @llvm.minnum.f64(double %i.j, double %i.k)
-  %i.m = fmul nnan nsz double %i.l, f0x400921FB54442D18
+  %i.m = fmul nsz double %i.l, f0x400921FB54442D18
   %i.n = fdiv nsz double %i.m, %i.h
   %i.o = tail call nsz double @llvm.tan.f64(double %i.n) ; 16 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.b, i64 32
@@ -356,7 +356,7 @@ bb.a:
   %i.ae = getelementptr inbounds nuw i8, ptr %i.b, i64 48
   %i.af = load double, ptr %i.ae, align 8, !tbaa !70
   %i.ag = fdiv nsz double 1.000000e+00, %i.af     ; 5 uses
-  %i.ah = fmul nnan nsz double %i.r, f0x400921FB54442D18
+  %i.ah = fmul nsz double %i.r, f0x400921FB54442D18
   %i.ai = fdiv nsz double %i.ah, %i.h
   %i.aj = tail call nsz double @llvm.tan.f64(double %i.ai) ; 6 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %i.c, i64 388
@@ -759,8 +759,8 @@ bb.a:
   %i.l = fpext nsz float %i.h to double           ; 2 uses
   %i.m = fmul nnan nsz float %i.h, 5.000000e-01
   %i.n = tail call nsz float @llvm.minnum.f32(float %i.k, float %i.m)
-  %i.o = fpext nnan nsz float %i.n to double
-  %i.p = fmul nnan nsz double %i.o, f0x400921FB54442D18
+  %i.o = fpext nsz float %i.n to double
+  %i.p = fmul nsz double %i.o, f0x400921FB54442D18
   %i.q = fdiv nsz double %i.p, %i.l
   %i.r = fptrunc nsz double %i.q to float
   %i.s = tail call nsz float @llvm.tan.f32(float %i.r) ; 16 uses
@@ -918,8 +918,8 @@ bb.a:
   %i.al = load double, ptr %i.ak, align 8, !tbaa !70
   %i.am = fptrunc nsz double %i.al to float
   %i.an = fdiv nsz float 1.000000e+00, %i.am      ; 5 uses
-  %i.ao = fpext nnan nsz float %i.w to double
-  %i.ap = fmul nnan nsz double %i.ao, f0x400921FB54442D18
+  %i.ao = fpext nsz float %i.w to double
+  %i.ap = fmul nsz double %i.ao, f0x400921FB54442D18
   %i.aq = fdiv nsz double %i.ap, %i.u
   %i.ar = fptrunc nsz double %i.aq to float
   %i.as = tail call nsz float @llvm.tan.f32(float %i.ar) ; 6 uses

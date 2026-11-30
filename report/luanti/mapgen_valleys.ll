@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %.lr.ph144
   %i.dy = fneg nsz float %i.dw
   %i.dz = tail call nsz float @llvm.fmuladd.f32(float %i.dy, float %i.dw, float 1.000000e+00)
   %i.ea = tail call nsz noundef float @llvm.maxnum.f32(float %i.dz, float 0.000000e+00)
-  %i.eb = tail call nnan nsz float @llvm.sqrt.f32(float %i.ea)
+  %i.eb = tail call nsz noundef float @llvm.sqrt.f32(float %i.ea)
   %i.ec = fmul nsz float %i.eb, %i.dx
   %i.ed = fsub nsz float %i.dg, %i.ec
   %i.ee = load i32, ptr %i.bm, align 4, !tbaa !92
@@ -400,8 +400,8 @@ bb.r:                                             ; preds = %._crit_edge
   %i.ij = fmul nsz float %i.ii, 2.500000e-01
   %i.ik = tail call nsz noundef float @llvm.maxnum.f32(float %i.ij, float 1.000000e+00)
   %mul = fneg nsz float %i.ik
-  %exp2 = tail call nnan nsz float @llvm.exp2.f32(float %mul)
-  %i.il = fadd nnan nsz float %exp2, 1.000000e+00
+  %exp2 = tail call nsz float @llvm.exp2.f32(float %mul)
+  %i.il = fadd nsz float %exp2, 1.000000e+00
   %i.im = fmul nsz float %i.il, %i.if
   store float %i.im, ptr %i.id, align 4, !tbaa !63
   br label %bb.s
@@ -420,8 +420,8 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.is, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
-  %i.it = fsub nnan nsz float %i.ip, %i.ir
-  %i.iu = fmul nnan nsz float %i.it, 1.000000e+01
+  %i.it = fsub nsz float %i.ip, %i.ir
+  %i.iu = fmul nsz float %i.it, 1.000000e+01
   %i.iv = load float, ptr %i.bp, align 8, !tbaa !53
   %i.iw = fdiv nsz float %i.iu, %i.iv
   %i.ix = load ptr, ptr %i.bo, align 8, !tbaa !45
@@ -454,8 +454,8 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.jo, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %bb.w
-  %i.jp = fsub nnan nsz float %i.jl, %i.jn
-  %i.jq = fmul nnan nsz float %i.jp, 2.000000e+01
+  %i.jp = fsub nsz float %i.jl, %i.jn
+  %i.jq = fmul nsz float %i.jp, 2.000000e+01
   %i.jr = load float, ptr %i.bp, align 8, !tbaa !53
   %i.js = fdiv nsz float %i.jq, %i.jr
   %i.jt = fsub nsz float %i.jj, %i.js

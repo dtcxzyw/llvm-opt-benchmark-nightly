@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x, %bb.w,
   %i.zl = fsub reassoc nsz arcp contract afn float %i.zk, %.sroa.05.1.i
   %i.zm = fadd reassoc nsz arcp contract afn float %.sroa.05.1.i, -2.000000e+01
   %i.zn = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.zm, float 0.000000e+00)
-  %i.zo = call reassoc nnan nsz arcp contract afn float @llvm.minnum.f32(float %i.zn, float 8.000000e+01)
+  %i.zo = call reassoc nsz arcp contract afn float @llvm.minnum.f32(float %i.zn, float 8.000000e+01)
   %i.zp = fmul reassoc nsz arcp contract afn float %i.zl, 1.250000e-04
   %i.zq = fmul reassoc nsz arcp contract afn float %i.zp, %i.zo
   %i.zr = fsub reassoc nsz arcp contract afn float 1.000000e+00, %i.zq ; 3 uses
@@ -608,7 +608,7 @@ bb.h:                                             ; preds = %bb.e, %bb.g, %bb.f
   %i.bv = fsub reassoc nsz arcp contract afn float %i.bu, %.sroa.075.0
   %i.bw = fadd reassoc nsz arcp contract afn float %.sroa.075.0, -2.000000e+01
   %i.bx = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.bw, float 0.000000e+00)
-  %i.by = call reassoc nnan nsz arcp contract afn float @llvm.minnum.f32(float %i.bx, float 8.000000e+01)
+  %i.by = call reassoc nsz arcp contract afn float @llvm.minnum.f32(float %i.bx, float 8.000000e+01)
   %i.bz = fmul reassoc nsz arcp contract afn float %i.bv, 1.250000e-04
   %i.ca = fmul reassoc nsz arcp contract afn float %i.bz, %i.by
   %i.cb = fsub reassoc nsz arcp contract afn float 1.000000e+00, %i.ca ; 3 uses
@@ -1011,7 +1011,7 @@ bb.o:                                             ; preds = %dt_Lab_2_LCH.exit12
   %i.ct = fpext reassoc nsz arcp contract afn float %i.cs to double
   %i.cu = fsub reassoc nsz arcp contract afn float %i.cr, %i.cp
   %i.cv = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.cu, float 0.000000e+00)
-  %i.cw = fpext nnan float %i.cv to double
+  %i.cw = fpext float %i.cv to double
   %i.cx = fmul reassoc nsz arcp contract afn double %i.cw, %i.al
   call void @cairo_rectangle(ptr noundef %1, double noundef %i.ct, double noundef 0.000000e+00, double noundef %i.cx, double noundef %i.am) #29
   call void @cairo_fill(ptr noundef %1) #29
@@ -1110,7 +1110,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u, %bb.t
   %i.er = sitofp reassoc nsz arcp contract afn i32 %4 to double
   %i.es = fsub reassoc nsz arcp contract afn float %i.en, %i.el
   %i.et = call reassoc nsz arcp contract afn float @llvm.maxnum.f32(float %i.es, float 0.000000e+00)
-  %i.eu = fpext nnan float %i.et to double
+  %i.eu = fpext float %i.et to double
   %i.ev = fmul reassoc nsz arcp contract afn double %i.eu, %i.er
   %i.ew = sitofp reassoc nsz arcp contract afn i32 %5 to double ; 2 uses
   call void @cairo_rectangle(ptr noundef %1, double noundef %i.eq, double noundef 0.000000e+00, double noundef %i.ev, double noundef %i.ew) #29

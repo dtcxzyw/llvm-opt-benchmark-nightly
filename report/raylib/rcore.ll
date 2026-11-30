@@ -205,7 +205,7 @@ bb.a:
   %i.d = tail call nsz float @llvm.fabs.f32(float %1)
   %i.e = tail call nsz float @llvm.maxnum.f32(float %i.c, float %i.d)
   %i.f = tail call nsz float @llvm.maxnum.f32(float %i.e, float 1.000000e+00)
-  %i.g = fmul nnan float %i.f, f0x358637BD
+  %i.g = fmul float %i.f, f0x358637BD
   %i.h = fcmp ole float %i.b, %i.g
   %i.i = zext i1 %i.h to i32
   ret i32 %i.i
@@ -588,7 +588,7 @@ bb.a:
   %i.d = tail call nsz float @llvm.fabs.f32(float %.sroa.0.0.vec.extract)
   %i.e = tail call nsz float @llvm.maxnum.f32(float %i.c, float %i.d)
   %i.f = tail call nsz float @llvm.maxnum.f32(float %i.e, float 1.000000e+00)
-  %i.g = fmul nnan float %i.f, f0x358637BD
+  %i.g = fmul float %i.f, f0x358637BD
   %i.h = fcmp ugt float %i.b, %i.g
   br i1 %i.h, label %bb.c, label %bb.b
 
@@ -601,7 +601,7 @@ bb.b:                                             ; preds = %bb.a
   %i.l = tail call nsz float @llvm.fabs.f32(float %.sroa.0.4.vec.extract)
   %i.m = tail call nsz float @llvm.maxnum.f32(float %i.k, float %i.l)
   %i.n = tail call nsz float @llvm.maxnum.f32(float %i.m, float 1.000000e+00)
-  %i.o = fmul nnan float %i.n, f0x358637BD
+  %i.o = fmul float %i.n, f0x358637BD
   %i.p = fcmp ole float %i.j, %i.o
   %i.q = zext i1 %i.p to i32
   br label %bb.c
@@ -1004,7 +1004,7 @@ bb.a:
   %i.d = tail call nsz float @llvm.fabs.f32(float %.sroa.01.0.vec.extract)
   %i.e = tail call nsz float @llvm.maxnum.f32(float %i.c, float %i.d)
   %i.f = tail call nsz float @llvm.maxnum.f32(float %i.e, float 1.000000e+00)
-  %i.g = fmul nnan float %i.f, f0x358637BD
+  %i.g = fmul float %i.f, f0x358637BD
   %i.h = fcmp ugt float %i.b, %i.g
   br i1 %i.h, label %bb.d, label %bb.b
 
@@ -1017,7 +1017,7 @@ bb.b:                                             ; preds = %bb.a
   %i.l = tail call nsz float @llvm.fabs.f32(float %.sroa.01.4.vec.extract)
   %i.m = tail call nsz float @llvm.maxnum.f32(float %i.k, float %i.l)
   %i.n = tail call nsz float @llvm.maxnum.f32(float %i.m, float 1.000000e+00)
-  %i.o = fmul nnan float %i.n, f0x358637BD
+  %i.o = fmul float %i.n, f0x358637BD
   %i.p = fcmp ugt float %i.j, %i.o
   br i1 %i.p, label %bb.d, label %bb.c
 
@@ -1028,7 +1028,7 @@ bb.c:                                             ; preds = %bb.b
   %i.t = tail call nsz float @llvm.fabs.f32(float %3)
   %i.u = tail call nsz float @llvm.maxnum.f32(float %i.s, float %i.t)
   %i.v = tail call nsz float @llvm.maxnum.f32(float %i.u, float 1.000000e+00)
-  %i.w = fmul nnan float %i.v, f0x358637BD
+  %i.w = fmul float %i.v, f0x358637BD
   %i.x = fcmp ole float %i.r, %i.w
   %i.y = zext i1 %i.x to i32
   br label %bb.d
@@ -1419,7 +1419,7 @@ bb.a:
   %i.d = tail call nsz float @llvm.fabs.f32(float %.sroa.0.0.vec.extract)
   %i.e = tail call nsz float @llvm.maxnum.f32(float %i.c, float %i.d)
   %i.f = tail call nsz float @llvm.maxnum.f32(float %i.e, float 1.000000e+00)
-  %i.g = fmul nnan float %i.f, f0x358637BD
+  %i.g = fmul float %i.f, f0x358637BD
   %i.h = fcmp ugt float %i.b, %i.g
   br i1 %i.h, label %bb.e, label %bb.b
 
@@ -1432,7 +1432,7 @@ bb.b:                                             ; preds = %bb.a
   %i.l = tail call nsz float @llvm.fabs.f32(float %.sroa.0.4.vec.extract)
   %i.m = tail call nsz float @llvm.maxnum.f32(float %i.k, float %i.l)
   %i.n = tail call nsz float @llvm.maxnum.f32(float %i.m, float 1.000000e+00)
-  %i.o = fmul nnan float %i.n, f0x358637BD
+  %i.o = fmul float %i.n, f0x358637BD
   %i.p = fcmp ugt float %i.j, %i.o
   br i1 %i.p, label %bb.e, label %bb.c
 
@@ -1446,7 +1446,7 @@ bb.c:                                             ; preds = %bb.b
   %i.t = tail call nsz float @llvm.fabs.f32(float %.sroa.5.8.vec.extract)
   %i.u = tail call nsz float @llvm.maxnum.f32(float %i.s, float %i.t)
   %i.v = tail call nsz float @llvm.maxnum.f32(float %i.u, float 1.000000e+00)
-  %i.w = fmul nnan float %i.v, f0x358637BD
+  %i.w = fmul float %i.v, f0x358637BD
   %i.x = fcmp ugt float %i.r, %i.w
   br i1 %i.x, label %bb.e, label %bb.d
 
@@ -1459,7 +1459,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ab = tail call nsz float @llvm.fabs.f32(float %.sroa.5.12.vec.extract)
   %i.ac = tail call nsz float @llvm.maxnum.f32(float %i.aa, float %i.ab)
   %i.ad = tail call nsz float @llvm.maxnum.f32(float %i.ac, float 1.000000e+00)
-  %i.ae = fmul nnan float %i.ad, f0x358637BD
+  %i.ae = fmul float %i.ad, f0x358637BD
   %i.af = fcmp ole float %i.z, %i.ae
   %i.ag = zext i1 %i.af to i32
   br label %bb.e
@@ -1862,7 +1862,7 @@ bb.a:
   %i.d = tail call nsz float @llvm.fabs.f32(float %.sroa.0.0.vec.extract)
   %i.e = tail call nsz float @llvm.maxnum.f32(float %i.c, float %i.d)
   %i.f = tail call nsz float @llvm.maxnum.f32(float %i.e, float 1.000000e+00)
-  %i.g = fmul nnan float %i.f, f0x358637BD        ; 2 uses
+  %i.g = fmul float %i.f, f0x358637BD             ; 2 uses
   %i.h = fcmp ugt float %i.b, %i.g
   br i1 %i.h, label %bb.e, label %bb.b
 
@@ -1875,7 +1875,7 @@ bb.b:                                             ; preds = %bb.a
   %i.l = tail call nsz float @llvm.fabs.f32(float %.sroa.0.4.vec.extract)
   %i.m = tail call nsz float @llvm.maxnum.f32(float %i.k, float %i.l)
   %i.n = tail call nsz float @llvm.maxnum.f32(float %i.m, float 1.000000e+00)
-  %i.o = fmul nnan float %i.n, f0x358637BD
+  %i.o = fmul float %i.n, f0x358637BD
   %i.p = fcmp ugt float %i.j, %i.o
   br i1 %i.p, label %bb.e, label %bb.c
 
@@ -1889,7 +1889,7 @@ bb.c:                                             ; preds = %bb.b
   %i.t = tail call nsz float @llvm.fabs.f32(float %.sroa.9.8.vec.extract)
   %i.u = tail call nsz float @llvm.maxnum.f32(float %i.s, float %i.t)
   %i.v = tail call nsz float @llvm.maxnum.f32(float %i.u, float 1.000000e+00)
-  %i.w = fmul nnan float %i.v, f0x358637BD
+  %i.w = fmul float %i.v, f0x358637BD
   %i.x = fcmp ugt float %i.r, %i.w
   br i1 %i.x, label %bb.e, label %bb.d
 
@@ -1902,7 +1902,7 @@ bb.d:                                             ; preds = %bb.c
   %i.ab = tail call nsz float @llvm.fabs.f32(float %.sroa.9.12.vec.extract)
   %i.ac = tail call nsz float @llvm.maxnum.f32(float %i.aa, float %i.ab)
   %i.ad = tail call nsz float @llvm.maxnum.f32(float %i.ac, float 1.000000e+00)
-  %i.ae = fmul nnan float %i.ad, f0x358637BD
+  %i.ae = fmul float %i.ad, f0x358637BD
   %i.af = fcmp ugt float %i.z, %i.ae
   br i1 %i.af, label %bb.e, label %bb.i
 
@@ -1922,7 +1922,7 @@ bb.f:                                             ; preds = %bb.e
   %i.am = tail call nsz float @llvm.fabs.f32(float %.sroa.0.4.vec.extract10)
   %i.an = tail call nsz float @llvm.maxnum.f32(float %i.al, float %i.am)
   %i.ao = tail call nsz float @llvm.maxnum.f32(float %i.an, float 1.000000e+00)
-  %i.ap = fmul nnan float %i.ao, f0x358637BD
+  %i.ap = fmul float %i.ao, f0x358637BD
   %i.aq = fcmp ugt float %i.ak, %i.ap
   br i1 %i.aq, label %bb.i, label %bb.g
 
@@ -1936,7 +1936,7 @@ bb.g:                                             ; preds = %bb.f
   %i.au = tail call nsz float @llvm.fabs.f32(float %.sroa.9.8.vec.extract16)
   %i.av = tail call nsz float @llvm.maxnum.f32(float %i.at, float %i.au)
   %i.aw = tail call nsz float @llvm.maxnum.f32(float %i.av, float 1.000000e+00)
-  %i.ax = fmul nnan float %i.aw, f0x358637BD
+  %i.ax = fmul float %i.aw, f0x358637BD
   %i.ay = fcmp ugt float %i.as, %i.ax
   br i1 %i.ay, label %bb.i, label %bb.h
 
@@ -1949,7 +1949,7 @@ bb.h:                                             ; preds = %bb.g
   %i.bc = tail call nsz float @llvm.fabs.f32(float %.sroa.9.12.vec.extract22)
   %i.bd = tail call nsz float @llvm.maxnum.f32(float %i.bb, float %i.bc)
   %i.be = tail call nsz float @llvm.maxnum.f32(float %i.bd, float 1.000000e+00)
-  %i.bf = fmul nnan float %i.be, f0x358637BD
+  %i.bf = fmul float %i.be, f0x358637BD
   %i.bg = fcmp ole float %i.ba, %i.bf
   %i.bh = zext i1 %i.bg to i32
   br label %bb.i

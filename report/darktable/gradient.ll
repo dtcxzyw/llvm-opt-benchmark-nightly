@@ -205,7 +205,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %i.fv = load float, ptr %i.fu, align 4, !tbaa !27
   %i.fw = getelementptr inbounds nuw i8, ptr %i.bk, i64 24
   %i.fx = load i32, ptr %i.fw, align 4, !tbaa !128
-  %i.fy = fmul reassoc nnan nsz arcp contract afn float %i.ft, 4.000000e+00 ; 2 uses
+  %i.fy = fmul reassoc nsz arcp contract afn float %i.ft, 4.000000e+00 ; 2 uses
   %i.fz = fmul reassoc nsz arcp contract afn float %i.fy, %i.fi
   %i.ga = call reassoc nsz arcp contract afn float @llvm.ceil.f32(float %i.fz)
   %i.gb = fptosi float %i.ga to i32               ; 9 uses
@@ -399,7 +399,7 @@ bb.l:                                             ; preds = %bb.k
 .preheader231.lr.ph:                              ; preds = %._crit_edge241
   %factor.op.fmul248 = fmul reassoc nsz arcp contract afn float %cos, %i.fj ; 2 uses
   %factor.op.fmul249 = fmul reassoc nsz arcp contract afn float %sin, %i.fj ; 2 uses
-  %i.jf = fmul reassoc nnan nsz arcp contract afn float %i.ft, -4.000000e+00
+  %i.jf = fmul reassoc nsz arcp contract afn float %i.ft, -4.000000e+00
   br i1 %.not209235, label %._crit_edge263.split, label %.preheader231.preheader
 
 .preheader231.preheader:                          ; preds = %.preheader231.lr.ph
@@ -802,7 +802,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.fc = load float, ptr %i.fb, align 4, !tbaa !27
   %i.fd = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   %i.fe = load i32, ptr %i.fd, align 4, !tbaa !128
-  %i.ff = fmul reassoc nnan nsz arcp contract afn float %i.fa, 4.000000e+00 ; 2 uses
+  %i.ff = fmul reassoc nsz arcp contract afn float %i.fa, 4.000000e+00 ; 2 uses
   %i.fg = fmul reassoc nsz arcp contract afn float %i.ff, %i.ep
   %i.fh = tail call reassoc nsz arcp contract afn float @llvm.ceil.f32(float %i.fg)
   %i.fi = fptosi float %i.fh to i32               ; 9 uses
@@ -998,7 +998,7 @@ bb.i:                                             ; preds = %bb.h
   %factor.op.fmul244 = fmul reassoc nsz arcp contract afn float %cos, %i.eq ; 2 uses
   %factor.op.fmul245 = fmul reassoc nsz arcp contract afn float %sin, %i.eq ; 2 uses
   %.not206250 = icmp slt i32 %i.ag, 0
-  %i.im = fmul reassoc nnan nsz arcp contract afn float %i.fa, -4.000000e+00
+  %i.im = fmul reassoc nsz arcp contract afn float %i.fa, -4.000000e+00
   br i1 %.not206250, label %._crit_edge259.split, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
@@ -1401,12 +1401,12 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   br i1 %.not73, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.s = fmul reassoc nnan nsz arcp contract afn float %i.r, 1.250000e+00
+  %i.s = fmul reassoc nsz arcp contract afn float %i.r, 1.250000e+00
   %i.t = tail call reassoc nsz arcp contract afn float @llvm.minnum.f32(float %i.s, float 1.000000e+00)
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
-  %i.u = fmul reassoc nnan nsz arcp contract afn float %i.r, 8.000000e-01
+  %i.u = fmul reassoc nsz arcp contract afn float %i.r, 8.000000e-01
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
@@ -1417,7 +1417,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.x = select i1 %.not74, ptr @.str.12, ptr @.str.11
   tail call void @dt_conf_set_float(ptr noundef nonnull %i.x, float noundef %.057) #12
   %i.y = tail call ptr @dcgettext(ptr noundef null, ptr noundef nonnull @.str.19, i32 noundef 5) #12
-  %i.z = fmul reassoc nnan nsz arcp contract afn float %.057, 1.000000e+02
+  %i.z = fmul reassoc nsz arcp contract afn float %.057, 1.000000e+02
   br label %.sink.split
 
 bb.i:                                             ; preds = %bb.b
@@ -1456,7 +1456,7 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   %i.ap = select i1 %.not70, ptr @.str.1, ptr @.str
   tail call void @dt_conf_set_float(ptr noundef nonnull %i.ap, float noundef %.0) #12
   %i.aq = tail call ptr @dcgettext(ptr noundef null, ptr noundef nonnull @.str.20, i32 noundef 5) #12
-  %i.ar = fmul reassoc nnan nsz arcp contract afn float %.0, 5.000000e+01
+  %i.ar = fmul reassoc nsz arcp contract afn float %.0, 5.000000e+01
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.h, %bb.m
@@ -1526,12 +1526,12 @@ bb.v:                                             ; preds = %bb.u
   br i1 %.not63, label %bb.x, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %i.br = fmul reassoc nnan nsz arcp contract afn float %i.bq, 1.250000e+00
+  %i.br = fmul reassoc nsz arcp contract afn float %i.bq, 1.250000e+00
   %i.bs = tail call reassoc nsz arcp contract afn float @llvm.minnum.f32(float %i.br, float 1.000000e+00)
   br label %bb.y
 
 bb.x:                                             ; preds = %bb.v
-  %i.bt = fmul reassoc nnan nsz arcp contract afn float %i.bq, 8.000000e-01
+  %i.bt = fmul reassoc nsz arcp contract afn float %i.bq, 8.000000e-01
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %bb.w

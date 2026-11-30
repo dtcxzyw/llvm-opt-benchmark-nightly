@@ -205,13 +205,13 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.cc, label %bb.l, label %bb.o
 
 bb.l:                                             ; preds = %bb.k
-  %i.cd = fmul nnan double %i.ca, 7.200000e+01    ; 2 uses
+  %i.cd = fmul double %i.ca, 7.200000e+01         ; 2 uses
   %i.ce = call double @llvm.fmuladd.f64(double %i.cd, double 2.000000e+00, double %.sroa.0384.0.copyload) ; 2 uses
   %.not529 = icmp eq i32 %i.bu, 1
   br i1 %.not529, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.cf = fmul nnan double %i.cb, 7.200000e+01
+  %i.cf = fmul double %i.cb, 7.200000e+01
   %i.cg = call double @llvm.fmuladd.f64(double %i.cf, double 2.000000e+00, double %.sroa.20.0.copyload)
   br label %bb.q
 
