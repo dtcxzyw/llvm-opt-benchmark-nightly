@@ -205,10 +205,10 @@ bb.a:
   %spec.select.20.i = zext nneg i8 %narrow.i to i32
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 116
   store i32 %spec.select.20.i, ptr %i.r, align 4
-  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 4 uses
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 3 uses
   %i.t = load ptr, ptr %i.s, align 8
   %i.u = zext nneg i8 %narrow.i to i64
-  %i.v = tail call ptr @g_realloc_n(ptr noundef %i.t, i64 noundef %i.u, i64 noundef 4) #16
+  %i.v = tail call ptr @g_realloc_n(ptr noundef %i.t, i64 noundef %i.u, i64 noundef 4) #16 ; 2 uses
   store ptr %i.v, ptr %i.s, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %i.f, i64 1093
   %i.x = load i8, ptr %i.w, align 1, !range !15, !noundef !16
@@ -216,8 +216,7 @@ bb.a:
   br i1 %i.y, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %2 = load ptr, ptr %i.s, align 8
-  store i32 13, ptr %2, align 4
+  store i32 13, ptr %i.v, align 4
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b

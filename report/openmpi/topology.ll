@@ -205,24 +205,21 @@ hwloc_topology_set_type_filter.exit:              ; preds = %.split.preheader
   store i32 16, ptr %i.y, align 4, !tbaa !48
   %.pr = load i32, ptr %i.a, align 4, !tbaa !90
   %.not.i.1 = icmp eq i32 %.pr, 0
-  br i1 %.not.i.1, label %._crit_edge.i.i.1, label %2
+  br i1 %.not.i.1, label %._crit_edge.i.i.1, label %hwloc_topology_set_type_filter.exit.1
 
-2:                                                ; preds = %hwloc_topology_set_type_filter.exit
-  %3 = tail call ptr @__errno_location() #39
-  store i32 16, ptr %3, align 4, !tbaa !48
-  br label %hwloc_topology_set_type_filter.exit.1
-
-._crit_edge.i.i.1:                                ; preds = %hwloc_topology_set_type_filter.exit, %hwloc_topology_set_type_filter.exit.thread
+._crit_edge.i.i.1:                                ; preds = %hwloc_topology_set_type_filter.exit.thread, %hwloc_topology_set_type_filter.exit
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 140
   store i32 %spec.store.select.i.i, ptr %i.z, align 4, !tbaa !48
-  br label %hwloc_topology_set_type_filter.exit.1
+  br label %hwloc_topology_set_type_filter.exit.2.thread
 
-hwloc_topology_set_type_filter.exit.1:            ; preds = %._crit_edge.i.i.1, %2
+hwloc_topology_set_type_filter.exit.1:            ; preds = %hwloc_topology_set_type_filter.exit
+  %2 = tail call ptr @__errno_location() #39
+  store i32 16, ptr %2, align 4, !tbaa !48
   %i.aa = load i32, ptr %i.a, align 4, !tbaa !90
   %.not.i.2 = icmp eq i32 %i.aa, 0
   br i1 %.not.i.2, label %hwloc_topology_set_type_filter.exit.2.thread, label %hwloc_topology_set_type_filter.exit.2
 
-hwloc_topology_set_type_filter.exit.2.thread:     ; preds = %hwloc_topology_set_type_filter.exit.1
+hwloc_topology_set_type_filter.exit.2.thread:     ; preds = %._crit_edge.i.i.1, %hwloc_topology_set_type_filter.exit.1
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 144
   store i32 %spec.store.select.i.i, ptr %i.ab, align 4, !tbaa !48
   br label %._crit_edge.i.i.3
@@ -232,24 +229,21 @@ hwloc_topology_set_type_filter.exit.2:            ; preds = %hwloc_topology_set_
   store i32 16, ptr %i.ac, align 4, !tbaa !48
   %.pr22 = load i32, ptr %i.a, align 4, !tbaa !90
   %.not.i.3 = icmp eq i32 %.pr22, 0
-  br i1 %.not.i.3, label %._crit_edge.i.i.3, label %4
+  br i1 %.not.i.3, label %._crit_edge.i.i.3, label %hwloc_topology_set_type_filter.exit.3
 
-4:                                                ; preds = %hwloc_topology_set_type_filter.exit.2
-  %5 = tail call ptr @__errno_location() #39
-  store i32 16, ptr %5, align 4, !tbaa !48
-  br label %hwloc_topology_set_type_filter.exit.3
-
-._crit_edge.i.i.3:                                ; preds = %hwloc_topology_set_type_filter.exit.2, %hwloc_topology_set_type_filter.exit.2.thread
+._crit_edge.i.i.3:                                ; preds = %hwloc_topology_set_type_filter.exit.2.thread, %hwloc_topology_set_type_filter.exit.2
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 148
   store i32 %spec.store.select.i.i, ptr %i.ad, align 4, !tbaa !48
-  br label %hwloc_topology_set_type_filter.exit.3
+  br label %hwloc_topology_set_type_filter.exit.4.thread
 
-hwloc_topology_set_type_filter.exit.3:            ; preds = %._crit_edge.i.i.3, %4
+hwloc_topology_set_type_filter.exit.3:            ; preds = %hwloc_topology_set_type_filter.exit.2
+  %3 = tail call ptr @__errno_location() #39
+  store i32 16, ptr %3, align 4, !tbaa !48
   %i.ae = load i32, ptr %i.a, align 4, !tbaa !90
   %.not.i.4 = icmp eq i32 %i.ae, 0
   br i1 %.not.i.4, label %hwloc_topology_set_type_filter.exit.4.thread, label %hwloc_topology_set_type_filter.exit.4
 
-hwloc_topology_set_type_filter.exit.4.thread:     ; preds = %hwloc_topology_set_type_filter.exit.3
+hwloc_topology_set_type_filter.exit.4.thread:     ; preds = %._crit_edge.i.i.3, %hwloc_topology_set_type_filter.exit.3
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 152
   store i32 %spec.store.select.i.i, ptr %i.af, align 4, !tbaa !48
   br label %._crit_edge.i.i.5
@@ -259,19 +253,16 @@ hwloc_topology_set_type_filter.exit.4:            ; preds = %hwloc_topology_set_
   store i32 16, ptr %i.ag, align 4, !tbaa !48
   %.pr24 = load i32, ptr %i.a, align 4, !tbaa !90
   %.not.i.5 = icmp eq i32 %.pr24, 0
-  br i1 %.not.i.5, label %._crit_edge.i.i.5, label %6
+  br i1 %.not.i.5, label %._crit_edge.i.i.5, label %hwloc_topology_set_type_filter.exit.5
 
-6:                                                ; preds = %hwloc_topology_set_type_filter.exit.4
-  %7 = tail call ptr @__errno_location() #39
-  store i32 16, ptr %7, align 4, !tbaa !48
-  br label %hwloc_topology_set_type_filter.exit.5
-
-._crit_edge.i.i.5:                                ; preds = %hwloc_topology_set_type_filter.exit.4, %hwloc_topology_set_type_filter.exit.4.thread
+._crit_edge.i.i.5:                                ; preds = %hwloc_topology_set_type_filter.exit.4.thread, %hwloc_topology_set_type_filter.exit.4
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 156
   store i32 %spec.store.select.i.i, ptr %i.ah, align 4, !tbaa !48
-  br label %hwloc_topology_set_type_filter.exit.5
+  br label %._crit_edge.i.i.6
 
-hwloc_topology_set_type_filter.exit.5:            ; preds = %._crit_edge.i.i.5, %6
+hwloc_topology_set_type_filter.exit.5:            ; preds = %hwloc_topology_set_type_filter.exit.4
+  %4 = tail call ptr @__errno_location() #39
+  store i32 16, ptr %4, align 4, !tbaa !48
   %i.ai = load i32, ptr %i.a, align 4, !tbaa !90
   %.not.i.6 = icmp eq i32 %i.ai, 0
   br i1 %.not.i.6, label %._crit_edge.i.i.6, label %bb.c
@@ -281,7 +272,7 @@ bb.c:                                             ; preds = %hwloc_topology_set_
   store i32 16, ptr %i.aj, align 4, !tbaa !48
   br label %.split6.us
 
-._crit_edge.i.i.6:                                ; preds = %hwloc_topology_set_type_filter.exit.5
+._crit_edge.i.i.6:                                ; preds = %hwloc_topology_set_type_filter.exit.5, %._crit_edge.i.i.5
   %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 160
   store i32 %spec.store.select.i.i, ptr %i.ak, align 4, !tbaa !48
   br label %.split6.us

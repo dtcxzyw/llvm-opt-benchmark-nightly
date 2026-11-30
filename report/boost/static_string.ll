@@ -206,11 +206,11 @@ _ZNK5boost14static_strings19basic_static_stringILm5EcSt11char_traitsIcEE4findINS
   %68 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 8 uses
   %69 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 8 uses
   %70 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 7 uses
-  %71 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 7 uses
-  %72 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 7 uses
-  %73 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 7 uses
-  %74 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 7 uses
-  %75 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 7 uses
+  %71 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 6 uses
+  %72 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 6 uses
+  %73 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 6 uses
+  %74 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 6 uses
+  %75 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 6 uses
   %76 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 6 uses
   %77 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 6 uses
   %78 = alloca %"class.boost::static_strings::basic_static_string.5", align 2 ; 8 uses
@@ -613,17 +613,16 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i8993: ; preds = %_ZNSt11char_trait
   %i.ctd = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.1973, ptr noundef nonnull @.str.13, i32 noundef 4687, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings8testFindEv, i1 noundef zeroext %.not30.i.i9177) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %70) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %71) #32
-  %i.cte = getelementptr inbounds nuw i8, ptr %71, i64 2 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(403) %71, i8 0, i64 403, i1 false)
-  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %i.cte, align 2, !tbaa !24
+  %171 = getelementptr inbounds nuw i8, ptr %71, i64 2 ; 3 uses
+  %i.cte = getelementptr inbounds nuw i8, ptr %71, i64 22
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(381) %i.cte, i8 0, i64 381, i1 false)
+  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %171, align 2, !tbaa !24
   %i.ctf = getelementptr inbounds nuw i8, ptr %71, i64 18
   store <4 x i8> <i8 98, i8 99, i8 100, i8 101>, ptr %i.ctf, align 2, !tbaa !24
   store i16 20, ptr %71, align 2, !tbaa !46
-  %171 = getelementptr inbounds nuw i8, ptr %71, i64 22
-  store i8 0, ptr %171, align 2, !tbaa !24
-  %i.ctg = load i32, ptr %i.cte, align 1
+  %i.ctg = load i32, ptr %171, align 1
   %i.cth = xor i32 %i.ctg, 1684234849
-  %i.cti = getelementptr i8, ptr %i.cte, i64 4
+  %i.cti = getelementptr i8, ptr %171, i64 4
   %i.ctj = load i8, ptr %i.cti, align 1
   %i.ctk = zext i8 %i.ctj to i32
   %i.ctl = xor i32 %i.ctk, 101
@@ -636,17 +635,16 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i8993: ; preds = %_ZNSt11char_trait
   %i.ctq = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.1975, ptr noundef nonnull @.str.13, i32 noundef 4689, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings8testFindEv, i1 noundef zeroext true) ; 0 uses
   %i.ctr = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.1976, ptr noundef nonnull @.str.13, i32 noundef 4690, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings8testFindEv, i1 noundef zeroext true) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %72) #32
-  %i.cts = getelementptr inbounds nuw i8, ptr %72, i64 2 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(403) %72, i8 0, i64 403, i1 false)
-  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %i.cts, align 2, !tbaa !24
+  %172 = getelementptr inbounds nuw i8, ptr %72, i64 2 ; 3 uses
+  %i.cts = getelementptr inbounds nuw i8, ptr %72, i64 22
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(381) %i.cts, i8 0, i64 381, i1 false)
+  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %172, align 2, !tbaa !24
   %i.ctt = getelementptr inbounds nuw i8, ptr %72, i64 18
   store <4 x i8> <i8 98, i8 99, i8 100, i8 101>, ptr %i.ctt, align 2, !tbaa !24
   store i16 20, ptr %72, align 2, !tbaa !46
-  %172 = getelementptr inbounds nuw i8, ptr %72, i64 22
-  store i8 0, ptr %172, align 2, !tbaa !24
-  %i.ctu = load i32, ptr %i.cts, align 1
+  %i.ctu = load i32, ptr %172, align 1
   %i.ctv = xor i32 %i.ctu, 1684234849
-  %i.ctw = getelementptr i8, ptr %i.cts, i64 4
+  %i.ctw = getelementptr i8, ptr %172, i64 4
   %i.ctx = load i8, ptr %i.ctw, align 1
   %i.cty = zext i8 %i.ctx to i32
   %i.ctz = xor i32 %i.cty, 101
@@ -657,17 +655,16 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i8993: ; preds = %_ZNSt11char_trait
   %i.cud = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.1977, ptr noundef nonnull @.str.13, i32 noundef 4691, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings8testFindEv, i1 noundef zeroext %.not30.i.i9251) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %72) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %73) #32
-  %i.cue = getelementptr inbounds nuw i8, ptr %73, i64 2 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(403) %73, i8 0, i64 403, i1 false)
-  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %i.cue, align 2, !tbaa !24
+  %173 = getelementptr inbounds nuw i8, ptr %73, i64 2 ; 3 uses
+  %i.cue = getelementptr inbounds nuw i8, ptr %73, i64 22
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(381) %i.cue, i8 0, i64 381, i1 false)
+  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %173, align 2, !tbaa !24
   %i.cuf = getelementptr inbounds nuw i8, ptr %73, i64 18
   store <4 x i8> <i8 98, i8 99, i8 100, i8 101>, ptr %i.cuf, align 2, !tbaa !24
   store i16 20, ptr %73, align 2, !tbaa !46
-  %173 = getelementptr inbounds nuw i8, ptr %73, i64 22
-  store i8 0, ptr %173, align 2, !tbaa !24
-  %i.cug = load i64, ptr %i.cue, align 1
+  %i.cug = load i64, ptr %173, align 1
   %i.cuh = xor i64 %i.cug, 7161393445576335969
-  %i.cui = getelementptr i8, ptr %i.cue, i64 8
+  %i.cui = getelementptr i8, ptr %173, i64 8
   %i.cuj = load i8, ptr %i.cui, align 1
   %i.cuk = zext i8 %i.cuj to i64
   %i.cul = xor i64 %i.cuk, 100
@@ -678,17 +675,16 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i8993: ; preds = %_ZNSt11char_trait
   %i.cup = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.1978, ptr noundef nonnull @.str.13, i32 noundef 4692, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings8testFindEv, i1 noundef zeroext %.not30.i.i9272) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %73) #32
   call void @llvm.lifetime.start.p0(ptr nonnull %74) #32
-  %i.cuq = getelementptr inbounds nuw i8, ptr %74, i64 2 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(403) %74, i8 0, i64 403, i1 false)
-  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %i.cuq, align 2, !tbaa !24
+  %174 = getelementptr inbounds nuw i8, ptr %74, i64 2 ; 3 uses
+  %i.cuq = getelementptr inbounds nuw i8, ptr %74, i64 22
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(381) %i.cuq, i8 0, i64 381, i1 false)
+  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %174, align 2, !tbaa !24
   %i.cur = getelementptr inbounds nuw i8, ptr %74, i64 18
   store <4 x i8> <i8 98, i8 99, i8 100, i8 101>, ptr %i.cur, align 2, !tbaa !24
   store i16 20, ptr %74, align 2, !tbaa !46
-  %174 = getelementptr inbounds nuw i8, ptr %74, i64 22
-  store i8 0, ptr %174, align 2, !tbaa !24
-  %i.cus = load i64, ptr %i.cuq, align 1
+  %i.cus = load i64, ptr %174, align 1
   %i.cut = xor i64 %i.cus, 7161393445576335969
-  %i.cuu = getelementptr i8, ptr %i.cuq, i64 8
+  %i.cuu = getelementptr i8, ptr %174, i64 8
   %i.cuv = load i16, ptr %i.cuu, align 1
   %i.cuw = zext i16 %i.cuv to i64
   %i.cux = xor i64 %i.cuw, 25956
@@ -701,17 +697,16 @@ _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i8993: ; preds = %_ZNSt11char_trait
   %i.cvc = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.1980, ptr noundef nonnull @.str.13, i32 noundef 4694, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings8testFindEv, i1 noundef zeroext true) ; 0 uses
   %i.cvd = call noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.1981, ptr noundef nonnull @.str.13, i32 noundef 4695, ptr noundef nonnull @__PRETTY_FUNCTION__._ZN5boost14static_strings8testFindEv, i1 noundef zeroext true) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %75) #32
-  %i.cve = getelementptr inbounds nuw i8, ptr %75, i64 2 ; 3 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(403) %75, i8 0, i64 403, i1 false)
-  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %i.cve, align 2, !tbaa !24
+  %175 = getelementptr inbounds nuw i8, ptr %75, i64 2 ; 3 uses
+  %i.cve = getelementptr inbounds nuw i8, ptr %75, i64 22
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(381) %i.cve, i8 0, i64 381, i1 false)
+  store <16 x i8> <i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97, i8 98, i8 99, i8 100, i8 101, i8 97>, ptr %175, align 2, !tbaa !24
   %i.cvf = getelementptr inbounds nuw i8, ptr %75, i64 18
   store <4 x i8> <i8 98, i8 99, i8 100, i8 101>, ptr %i.cvf, align 2, !tbaa !24
   store i16 20, ptr %75, align 2, !tbaa !46
-  %175 = getelementptr inbounds nuw i8, ptr %75, i64 22
-  store i8 0, ptr %175, align 2, !tbaa !24
-  %i.cvg = load i64, ptr %i.cve, align 1
+  %i.cvg = load i64, ptr %175, align 1
   %i.cvh = xor i64 %i.cvg, 7161393445576335969
-  %i.cvi = getelementptr i8, ptr %i.cve, i64 8
+  %i.cvi = getelementptr i8, ptr %175, i64 8
   %i.cvj = load i16, ptr %i.cvi, align 1
   %i.cvk = zext i16 %i.cvj to i64
   %i.cvl = xor i64 %i.cvk, 25956

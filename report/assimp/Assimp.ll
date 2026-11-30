@@ -205,35 +205,34 @@ bb.a:
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr hidden noundef nonnull align 4 dereferenceable(36) ptr @_ZN12aiMatrix3x3tIfE12FromToMatrixERK10aiVector3tIfES4_RS0_(ptr noundef nonnull align 4 dereferenceable(12) %0, ptr noundef nonnull align 4 dereferenceable(12) %1, ptr noundef nonnull align 4 dereferenceable(36) %2) local_unnamed_addr #13 comdat align 2 !guid !206 {
 bb.a:
+  %3 = load float, ptr %1, align 4                ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.b = load <2 x float>, ptr %0, align 4        ; 4 uses
-  %3 = extractelement <2 x float> %i.b, i64 0     ; 4 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %4 = load <2 x float>, ptr %i.a, align 4        ; 4 uses
-  %5 = load float, ptr %i.c, align 4              ; 5 uses
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %6 = load <2 x float>, ptr %1, align 4          ; 5 uses
-  %7 = extractelement <2 x float> %6, i64 1       ; 2 uses
-  %i.e = extractelement <2 x float> %4, i64 0     ; 5 uses
-  %i.f = fmul float %i.e, %7
-  %8 = extractelement <2 x float> %6, i64 0
-  %i.g = tail call float @llvm.fmuladd.f32(float %3, float %8, float %i.f)
-  %9 = load float, ptr %i.d, align 4              ; 4 uses
-  %i.h = tail call noundef float @llvm.fmuladd.f32(float %5, float %9, float %i.g) ; 4 uses
+  %i.b = load <2 x float>, ptr %0, align 4        ; 2 uses
+  %4 = load float, ptr %i.a, align 4              ; 6 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 4
+  %5 = extractelement <2 x float> %i.b, i64 0     ; 6 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %6 = load float, ptr %i.d, align 4              ; 7 uses
+  %7 = load <2 x float>, ptr %i.c, align 4        ; 3 uses
+  %i.e = extractelement <2 x float> %7, i64 0     ; 3 uses
+  %i.f = fmul float %4, %i.e
+  %i.g = tail call float @llvm.fmuladd.f32(float %5, float %3, float %i.f)
+  %8 = extractelement <2 x float> %7, i64 1       ; 3 uses
+  %i.h = tail call noundef float @llvm.fmuladd.f32(float %6, float %8, float %i.g) ; 5 uses
   %i.i = tail call float @llvm.fabs.f32(float %i.h)
   %i.j = fcmp ogt float %i.i, f0x3F7FFF58
   br i1 %i.j, label %bb.b, label %bb.f
 
 bb.b:                                             ; preds = %bb.a
-  %i.k = fcmp ogt float %3, 0.000000e+00
-  %i.l = fneg float %3
-  %i.m = select i1 %i.k, float %3, float %i.l     ; 2 uses
-  %i.n = fcmp ogt float %i.e, 0.000000e+00
-  %i.o = fneg float %i.e
-  %i.p = select i1 %i.n, float %i.e, float %i.o   ; 2 uses
-  %i.q = fcmp ogt float %5, 0.000000e+00
-  %i.r = fneg float %5
-  %i.s = select i1 %i.q, float %5, float %i.r     ; 2 uses
+  %i.k = fcmp ogt float %5, 0.000000e+00
+  %i.l = fneg float %5
+  %i.m = select i1 %i.k, float %5, float %i.l     ; 2 uses
+  %i.n = fcmp ogt float %4, 0.000000e+00
+  %i.o = fneg float %4
+  %i.p = select i1 %i.n, float %4, float %i.o     ; 2 uses
+  %i.q = fcmp ogt float %6, 0.000000e+00
+  %i.r = fneg float %6
+  %i.s = select i1 %i.q, float %6, float %i.r     ; 2 uses
   %i.t = fcmp olt float %i.m, %i.p
   br i1 %i.t, label %bb.c, label %bb.e
 
@@ -249,164 +248,157 @@ bb.e:                                             ; preds = %bb.b
   br i1 %i.v, label %_ZN12aiMatrix3x3tIfEixEj.exit.2, label %bb.d
 
 _ZN12aiMatrix3x3tIfEixEj.exit.2:                  ; preds = %bb.d, %bb.c, %bb.e
-  %.sroa.20.0 = phi float [ 0.000000e+00, %bb.e ], [ 1.000000e+00, %bb.d ], [ 0.000000e+00, %bb.c ] ; 2 uses
-  %10 = phi <4 x float> [ <float 0.000000e+00, float 1.000000e+00, float poison, float poison>, %bb.e ], [ <float 0.000000e+00, float 0.000000e+00, float poison, float poison>, %bb.d ], [ <float 1.000000e+00, float 0.000000e+00, float poison, float poison>, %bb.c ]
-  %11 = phi <2 x float> [ <float 0.000000e+00, float 1.000000e+00>, %bb.e ], [ zeroinitializer, %bb.d ], [ <float 1.000000e+00, float 0.000000e+00>, %bb.c ]
-  %i.w = fsub <2 x float> %11, %6                 ; 6 uses
-  %12 = shufflevector <2 x float> %i.w, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 7 uses
-  %i.x = extractelement <2 x float> %i.w, i64 0   ; 3 uses
-  %i.y = fneg float %i.x
+  %9 = phi <4 x float> [ <float 0.000000e+00, float 0.000000e+00, float 1.000000e+00, float 0.000000e+00>, %bb.e ], [ <float 0.000000e+00, float 0.000000e+00, float 0.000000e+00, float 1.000000e+00>, %bb.d ], [ <float 1.000000e+00, float 1.000000e+00, float 0.000000e+00, float 0.000000e+00>, %bb.c ]
+  %10 = phi <2 x float> [ <float 1.000000e+00, float 0.000000e+00>, %bb.e ], [ <float 0.000000e+00, float 1.000000e+00>, %bb.d ], [ zeroinitializer, %bb.c ]
+  %11 = shufflevector <2 x float> %i.b, <2 x float> poison, <4 x i32> <i32 poison, i32 0, i32 1, i32 poison>
+  %12 = insertelement <4 x float> %11, float %3, i64 0
+  %13 = insertelement <4 x float> %12, float %6, i64 3
+  %14 = fsub <4 x float> %9, %13                  ; 16 uses
+  %i.w = fsub <2 x float> %10, %7                 ; 4 uses
+  %15 = extractelement <4 x float> %14, i64 0
+  %i.x = extractelement <2 x float> %i.w, i64 1
+  %16 = getelementptr inbounds nuw i8, ptr %2, i64 12
+  %i.y = fneg float %15                           ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %13 = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %14 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  %15 = insertelement <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, float %.sroa.20.0, i64 0
-  %16 = shufflevector <4 x float> %15, <4 x float> %10, <4 x i32> <i32 0, i32 4, i32 5, i32 3>
-  %17 = shufflevector <2 x float> %i.b, <2 x float> poison, <4 x i32> <i32 poison, i32 0, i32 1, i32 poison>
-  %18 = insertelement <4 x float> %17, float 0.000000e+00, i64 3
-  %19 = shufflevector <2 x float> %4, <2 x float> poison, <4 x i32> <i32 1, i32 poison, i32 poison, i32 poison>
-  %20 = shufflevector <4 x float> %19, <4 x float> %18, <4 x i32> <i32 0, i32 5, i32 6, i32 7>
-  %21 = fsub <4 x float> %16, %20                 ; 12 uses
-  %22 = extractelement <4 x float> %21, i64 2
-  %23 = extractelement <4 x float> %21, i64 1     ; 3 uses
-  %i.aa = extractelement <4 x float> %21, i64 0
-  %i.ab = extractelement <2 x float> %i.w, i64 1
-  %i.ac = fmul float %22, %i.ab
-  %24 = tail call float @llvm.fmuladd.f32(float %23, float %i.x, float %i.ac)
-  %25 = shufflevector <4 x float> %21, <4 x float> %12, <2 x i32> <i32 2, i32 5> ; 2 uses
-  %26 = fmul <2 x float> %25, %25
-  %27 = shufflevector <4 x float> %21, <4 x float> %12, <2 x i32> <i32 1, i32 4> ; 2 uses
-  %28 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %27, <2 x float> %27, <2 x float> %26)
-  %29 = shufflevector <4 x float> %21, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
-  %30 = shufflevector <4 x float> %21, <4 x float> poison, <4 x i32> <i32 1, i32 2, i32 1, i32 2>
-  %31 = shufflevector <2 x float> %i.w, <2 x float> poison, <4 x i32> <i32 1, i32 0, i32 poison, i32 1>
-  %32 = shufflevector <4 x float> %21, <4 x float> poison, <4 x i32> <i32 2, i32 1, i32 0, i32 2> ; 2 uses
-  %33 = shufflevector <4 x float> %21, <4 x float> %12, <2 x i32> <i32 0, i32 4>
-  %34 = shufflevector <4 x float> <float poison, float poison, float 1.000000e+00, float poison>, <4 x float> %12, <4 x i32> <i32 5, i32 poison, i32 2, i32 poison>
-  %35 = fneg <4 x float> %12
-  %36 = shufflevector <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, <4 x float> %35, <4 x i32> <i32 poison, i32 poison, i32 5, i32 3>
-  %37 = fsub float %.sroa.20.0, %9                ; 8 uses
-  %i.ad = tail call noundef float @llvm.fmuladd.f32(float %i.aa, float %37, float %24)
-  %38 = insertelement <2 x float> %29, float %37, i64 1 ; 2 uses
-  %39 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %38, <2 x float> %38, <2 x float> %28)
-  %40 = fdiv <2 x float> splat (float 2.000000e+00), %39 ; 5 uses
-  %41 = extractelement <2 x float> %40, i64 0     ; 2 uses
-  %42 = fneg float %41                            ; 3 uses
-  %43 = extractelement <2 x float> %40, i64 1     ; 2 uses
-  %44 = fmul float %41, %43
-  %45 = fmul float %43, %i.x
-  %46 = fmul float %45, %i.y
-  %47 = insertelement <4 x float> poison, float %42, i64 0 ; 2 uses
-  %48 = shufflevector <4 x float> %47, <4 x float> poison, <4 x i32> zeroinitializer
-  %49 = fmul <4 x float> %30, %48
-  %50 = shufflevector <2 x float> %40, <2 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1>
-  %51 = fmul <4 x float> %50, %12
-  %52 = insertelement <4 x float> %31, float %37, i64 2
-  %53 = fneg <4 x float> %52
-  %54 = fmul <4 x float> %51, %53
-  %55 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %49, <4 x float> %32, <4 x float> %54)
-  %56 = insertelement <2 x float> %40, float %i.ad, i64 0
-  %57 = insertelement <2 x float> poison, float %44, i64 0
-  %58 = insertelement <2 x float> %57, float %37, i64 1 ; 2 uses
-  %59 = fmul <2 x float> %56, %58                 ; 4 uses
-  %60 = shufflevector <2 x float> %59, <2 x float> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 0>
-  %61 = shufflevector <2 x float> %59, <2 x float> poison, <4 x i32> zeroinitializer
-  %62 = fmul <4 x float> %61, %12
-  %63 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %62, <4 x float> %32, <4 x float> %55)
-  %64 = shufflevector <4 x float> %63, <4 x float> poison, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
-  store <4 x float> %64, ptr %i.z, align 4
-  %65 = load float, ptr %14, align 4
-  %66 = fadd float %65, 1.000000e+00
-  store float %66, ptr %14, align 4
-  %67 = insertelement <2 x float> poison, float %37, i64 0
-  %68 = shufflevector <2 x float> %67, <2 x float> %i.w, <2 x i32> <i32 0, i32 2>
-  %69 = fneg <2 x float> %68
-  %70 = fmul float %23, %42
-  %71 = tail call float @llvm.fmuladd.f32(float %70, float %23, float %46)
-  %72 = insertelement <2 x float> poison, float %42, i64 0
-  %73 = shufflevector <2 x float> %72, <2 x float> %59, <2 x i32> <i32 0, i32 2>
-  %74 = fmul <2 x float> %73, %33
-  %75 = fneg float %37
-  %76 = shufflevector <2 x float> %i.w, <2 x float> %58, <4 x i32> <i32 1, i32 3, i32 poison, i32 3>
-  %77 = insertelement <4 x float> %76, float %75, i64 2
-  %i.ae = fmul <4 x float> %60, %77               ; 2 uses
-  %78 = shufflevector <4 x float> %i.ae, <4 x float> poison, <2 x i32> <i32 2, i32 poison>
-  %79 = insertelement <2 x float> %78, float %71, i64 1
-  %80 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %74, <2 x float> %29, <2 x float> %79) ; 2 uses
-  %i.af = extractelement <2 x float> %80, i64 1
+  %17 = fneg <2 x float> %i.w                     ; 4 uses
+  %18 = extractelement <4 x float> %14, i64 2
+  %19 = extractelement <4 x float> %14, i64 3
+  %20 = shufflevector <2 x float> %i.w, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison> ; 4 uses
+  %21 = shufflevector <4 x float> %20, <4 x float> %14, <2 x i32> <i32 0, i32 6> ; 2 uses
+  %22 = fmul <2 x float> %21, %21
+  %23 = shufflevector <4 x float> %14, <4 x float> poison, <2 x i32> <i32 0, i32 1> ; 2 uses
+  %24 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %23, <2 x float> %23, <2 x float> %22)
+  %25 = shufflevector <4 x float> %20, <4 x float> %14, <2 x i32> <i32 1, i32 7> ; 2 uses
+  %26 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %25, <2 x float> %25, <2 x float> %24)
+  %27 = fdiv <2 x float> splat (float 2.000000e+00), %26 ; 4 uses
+  %i.aa = extractelement <2 x float> %27, i64 0
+  %i.ab = extractelement <2 x float> %27, i64 1   ; 2 uses
+  %i.ac = fmul float %i.ab, %i.aa
+  %28 = fneg float %i.ab                          ; 3 uses
+  %29 = insertelement <2 x float> <float 1.000000e+00, float poison>, float %28, i64 1
+  %30 = shufflevector <4 x float> %14, <4 x float> poison, <4 x i32> <i32 1, i32 1, i32 1, i32 1>
+  %31 = shufflevector <2 x float> %29, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 1>
+  %32 = fmul <4 x float> %30, %31
+  %33 = shufflevector <4 x float> %14, <4 x float> poison, <4 x i32> <i32 2, i32 0, i32 0, i32 0>
+  %34 = shufflevector <2 x float> <float 1.000000e+00, float poison>, <2 x float> %27, <4 x i32> <i32 0, i32 2, i32 2, i32 2>
+  %35 = fmul <4 x float> %33, %34
+  %36 = insertelement <4 x float> %20, float %i.y, i64 1
+  %37 = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %38 = shufflevector <4 x float> %36, <4 x float> %37, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %39 = fmul <4 x float> %35, %38
+  %40 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %32, <4 x float> %14, <4 x float> %39) ; 3 uses
+  %41 = extractelement <4 x float> %40, i64 0
+  %i.ad = tail call noundef float @llvm.fmuladd.f32(float %19, float %i.x, float %41)
+  %42 = fmul float %i.ad, %i.ac                   ; 2 uses
+  %43 = insertelement <2 x float> poison, float %42, i64 0
+  %44 = insertelement <2 x float> %43, float %28, i64 1
+  %45 = shufflevector <2 x float> %44, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
+  %46 = shufflevector <4 x float> %14, <4 x float> poison, <4 x i32> <i32 0, i32 2, i32 0, i32 2>
+  %47 = fmul <4 x float> %45, %46                 ; 3 uses
+  %48 = shufflevector <4 x float> %14, <4 x float> poison, <4 x i32> <i32 2, i32 1, i32 3, i32 2>
+  %49 = shufflevector <4 x float> %40, <4 x float> poison, <4 x i32> <i32 2, i32 poison, i32 3, i32 poison>
+  %50 = getelementptr inbounds nuw i8, ptr %2, i64 16
+  %51 = getelementptr inbounds nuw i8, ptr %2, i64 20
+  %52 = shufflevector <2 x float> %27, <2 x float> poison, <2 x i32> zeroinitializer
+  %53 = fmul <2 x float> %52, %i.w                ; 4 uses
+  %54 = extractelement <2 x float> %53, i64 0
+  %55 = fmul float %54, %i.y
+  %foldExtExtBinop = fmul <2 x float> %53, %17
+  %56 = shufflevector <2 x float> %foldExtExtBinop, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
+  %57 = insertelement <4 x float> %49, float %55, i64 1
+  %58 = shufflevector <4 x float> %57, <4 x float> %56, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
+  %59 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %47, <4 x float> %48, <4 x float> %58) ; 2 uses
+  %60 = shufflevector <4 x float> %59, <4 x float> poison, <2 x i32> <i32 0, i32 2>
+  store <2 x float> %60, ptr %i.z, align 4
+  %61 = shufflevector <2 x float> %17, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %62 = insertelement <2 x float> %61, float %i.y, i64 1
+  %63 = fmul <2 x float> %53, %62
+  %64 = shufflevector <4 x float> %14, <4 x float> %47, <4 x i32> <i32 1, i32 2, i32 5, i32 poison>
+  %65 = shufflevector <4 x float> %59, <4 x float> poison, <4 x i32> <i32 1, i32 3, i32 poison, i32 poison>
+  %66 = shufflevector <2 x float> %63, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
+  %67 = shufflevector <4 x float> %65, <4 x float> %66, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
+  %68 = getelementptr inbounds nuw i8, ptr %2, i64 28
+  %69 = insertelement <4 x float> poison, float %42, i64 0
+  %70 = shufflevector <4 x float> %14, <4 x float> %69, <4 x i32> <i32 3, i32 4, i32 3, i32 4>
+  %71 = insertelement <4 x float> poison, float %28, i64 0
+  %72 = shufflevector <4 x float> %71, <4 x float> %20, <4 x i32> <i32 0, i32 5, i32 0, i32 4>
+  %73 = fmul <4 x float> %70, %72                 ; 5 uses
+  %74 = shufflevector <4 x float> %64, <4 x float> %73, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
+  %75 = shufflevector <4 x float> %73, <4 x float> %14, <4 x i32> <i32 3, i32 3, i32 7, i32 5>
+  %76 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %74, <4 x float> %75, <4 x float> %67) ; 3 uses
+  %77 = extractelement <4 x float> %76, i64 0
+  store float %77, ptr %16, align 4
+  %78 = shufflevector <4 x float> %14, <4 x float> poison, <4 x i32> <i32 3, i32 1, i32 2, i32 3>
+  %79 = shufflevector <2 x float> %53, <2 x float> poison, <4 x i32> <i32 1, i32 poison, i32 1, i32 poison>
+  %80 = shufflevector <2 x float> %17, <2 x float> poison, <4 x i32> <i32 1, i32 poison, i32 0, i32 poison>
+  %i.ae = fmul <4 x float> %79, %80
+  %81 = shufflevector <4 x float> %i.ae, <4 x float> %76, <4 x i32> <i32 0, i32 7, i32 2, i32 6>
+  %82 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %73, <4 x float> %78, <4 x float> %81) ; 3 uses
+  %i.af = extractelement <4 x float> %76, i64 1
   %i.ag = fadd float %i.af, 1.000000e+00
-  store float %i.ag, ptr %2, align 4
-  %81 = shufflevector <2 x float> %40, <2 x float> %80, <4 x i32> <i32 1, i32 1, i32 1, i32 2>
-  %82 = insertelement <4 x float> %34, float %37, i64 1
-  %83 = shufflevector <4 x float> %82, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 2>
-  %84 = fmul <4 x float> %81, %83
-  %85 = shufflevector <2 x float> %69, <2 x float> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
-  %86 = shufflevector <4 x float> %85, <4 x float> %36, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
-  %87 = fmul <4 x float> %84, %86
-  %88 = shufflevector <4 x float> %21, <4 x float> poison, <4 x i32> <i32 2, i32 0, i32 0, i32 poison>
-  %89 = shufflevector <2 x float> %59, <2 x float> poison, <4 x i32> <i32 0, i32 poison, i32 poison, i32 poison>
-  %90 = shufflevector <4 x float> %88, <4 x float> %89, <4 x i32> <i32 0, i32 1, i32 2, i32 4>
-  %91 = insertelement <4 x float> %47, float %37, i64 3
-  %92 = shufflevector <4 x float> %91, <4 x float> poison, <4 x i32> <i32 0, i32 0, i32 0, i32 3>
-  %93 = fmul <4 x float> %90, %92
-  %94 = shufflevector <4 x float> %21, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0>
-  %95 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %93, <4 x float> %94, <4 x float> %87)
-  %96 = shufflevector <4 x float> <float poison, float poison, float poison, float 1.000000e+00>, <4 x float> %i.ae, <4 x i32> <i32 4, i32 5, i32 7, i32 3>
-  %97 = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %96, <4 x float> %21, <4 x float> %95)
-  store <4 x float> %97, ptr %13, align 4
+  store float %i.ag, ptr %50, align 4
+  %83 = shufflevector <4 x float> %82, <4 x float> poison, <2 x i32> <i32 3, i32 1>
+  store <2 x float> %83, ptr %51, align 4
+  %84 = extractelement <4 x float> %82, i64 2
+  %85 = extractelement <4 x float> %73, i64 1
+  %86 = tail call float @llvm.fmuladd.f32(float %85, float %18, float %84)
+  store float %86, ptr %68, align 4
+  %87 = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %88 = shufflevector <4 x float> %47, <4 x float> %73, <2 x i32> <i32 0, i32 5>
+  %89 = shufflevector <4 x float> %14, <4 x float> poison, <2 x i32> <i32 1, i32 3>
+  %90 = shufflevector <4 x float> %40, <4 x float> %82, <2 x i32> <i32 1, i32 4>
+  %91 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %88, <2 x float> %89, <2 x float> %90)
+  %92 = fadd <2 x float> %91, splat (float 1.000000e+00) ; 2 uses
+  %93 = extractelement <2 x float> %92, i64 0
+  store float %93, ptr %2, align 4
+  %94 = extractelement <2 x float> %92, i64 1
+  store float %94, ptr %87, align 4
   br label %.loopexit
 
 bb.f:                                             ; preds = %bb.a
-  %i.ah = fneg float %7
-  %i.ai = fmul float %5, %i.ah
-  %i.aj = tail call float @llvm.fmuladd.f32(float %i.e, float %9, float %i.ai) ; 4 uses
-  %98 = fadd float %i.h, 1.000000e+00
-  %99 = fdiv float 1.000000e+00, %98              ; 2 uses
-  %i.ak = fmul float %i.aj, %99                   ; 2 uses
-  %i.al = tail call float @llvm.fmuladd.f32(float %i.ak, float %i.aj, float %i.h)
-  store float %i.al, ptr %2, align 4
-  %100 = getelementptr inbounds nuw i8, ptr %2, i64 4
-  %101 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %102 = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %103 = getelementptr inbounds nuw i8, ptr %2, i64 20
-  %104 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %105 = getelementptr inbounds nuw i8, ptr %2, i64 28
-  %106 = shufflevector <2 x float> %6, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
-  %107 = insertelement <2 x float> %106, float %9, i64 0
-  %108 = fneg <2 x float> %107
-  %109 = shufflevector <2 x float> %i.b, <2 x float> %4, <2 x i32> <i32 0, i32 2>
-  %110 = fmul <2 x float> %109, %108
-  %111 = shufflevector <2 x float> %4, <2 x float> %i.b, <2 x i32> <i32 1, i32 2>
-  %112 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %111, <2 x float> %6, <2 x float> %110) ; 7 uses
-  %113 = insertelement <2 x float> poison, float %99, i64 0
-  %114 = shufflevector <2 x float> %113, <2 x float> poison, <2 x i32> zeroinitializer
-  %115 = fmul <2 x float> %112, %114              ; 2 uses
-  %shift = shufflevector <2 x float> %115, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop = fmul <2 x float> %112, %shift
-  %116 = extractelement <2 x float> %foldExtExtBinop, i64 0 ; 2 uses
-  %117 = insertelement <2 x float> poison, float %i.ak, i64 0
-  %118 = shufflevector <2 x float> %112, <2 x float> poison, <2 x i32> <i32 1, i32 0>
-  %119 = shufflevector <2 x float> %117, <2 x float> poison, <2 x i32> zeroinitializer
-  %120 = fmul <2 x float> %118, %119              ; 3 uses
-  %foldExtExtBinop179 = fsub <2 x float> %120, %112
-  %121 = extractelement <2 x float> %foldExtExtBinop179, i64 1
-  store float %121, ptr %100, align 4
-  %122 = fadd <2 x float> %112, %120
-  store <2 x float> %122, ptr %101, align 4
-  %123 = insertelement <2 x float> poison, float %i.h, i64 0
-  %124 = shufflevector <2 x float> %123, <2 x float> poison, <2 x i32> zeroinitializer
-  %125 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %115, <2 x float> %112, <2 x float> %124) ; 2 uses
-  %126 = extractelement <2 x float> %125, i64 0
-  store float %126, ptr %102, align 4
-  %i.am = fsub float %116, %i.aj
-  store float %i.am, ptr %103, align 4
-  %foldExtExtBinop181 = fsub <2 x float> %120, %112
-  %127 = extractelement <2 x float> %foldExtExtBinop181, i64 0
-  store float %127, ptr %104, align 4
-  %128 = fadd float %i.aj, %116
-  store float %128, ptr %105, align 4
+  %i.ah = fneg float %i.e
+  %i.ai = fmul float %6, %i.ah
+  %i.aj = tail call float @llvm.fmuladd.f32(float %4, float %8, float %i.ai) ; 4 uses
+  %95 = fneg float %8
+  %i.ak = fmul float %5, %95
+  %i.al = tail call float @llvm.fmuladd.f32(float %6, float %3, float %i.ak) ; 6 uses
+  %96 = fneg float %3
+  %97 = fmul float %4, %96
+  %98 = tail call float @llvm.fmuladd.f32(float %5, float %i.e, float %97) ; 5 uses
+  %99 = fadd float %i.h, 1.000000e+00
+  %100 = fdiv float 1.000000e+00, %99             ; 3 uses
+  %101 = fmul float %i.aj, %100                   ; 3 uses
+  %102 = fmul float %98, %100                     ; 2 uses
+  %103 = fmul float %i.al, %101                   ; 2 uses
+  %104 = fmul float %98, %101                     ; 2 uses
+  %105 = fmul float %i.al, %102                   ; 2 uses
+  %106 = tail call float @llvm.fmuladd.f32(float %101, float %i.aj, float %i.h)
+  store float %106, ptr %2, align 4
+  %107 = fsub float %103, %98
+  %108 = getelementptr inbounds nuw i8, ptr %2, i64 4
+  store float %107, ptr %108, align 4
+  %109 = fadd float %i.al, %104
+  %110 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store float %109, ptr %110, align 4
+  %111 = fadd float %98, %103
+  %112 = getelementptr inbounds nuw i8, ptr %2, i64 12
+  store float %111, ptr %112, align 4
+  %113 = fmul float %i.al, %100
+  %114 = tail call float @llvm.fmuladd.f32(float %113, float %i.al, float %i.h)
+  %115 = getelementptr inbounds nuw i8, ptr %2, i64 16
+  store float %114, ptr %115, align 4
+  %116 = fsub float %105, %i.aj
+  %117 = getelementptr inbounds nuw i8, ptr %2, i64 20
+  store float %116, ptr %117, align 4
+  %i.am = fsub float %104, %i.al
+  %118 = getelementptr inbounds nuw i8, ptr %2, i64 24
+  store float %i.am, ptr %118, align 4
+  %119 = fadd float %i.aj, %105
+  %120 = getelementptr inbounds nuw i8, ptr %2, i64 28
+  store float %119, ptr %120, align 4
+  %121 = tail call float @llvm.fmuladd.f32(float %102, float %98, float %i.h)
   %i.an = getelementptr inbounds nuw i8, ptr %2, i64 32
-  %129 = extractelement <2 x float> %125, i64 1
-  store float %129, ptr %i.an, align 4
+  store float %121, ptr %i.an, align 4
   br label %.loopexit
 
 .loopexit:                                        ; preds = %_ZN12aiMatrix3x3tIfEixEj.exit.2, %bb.f

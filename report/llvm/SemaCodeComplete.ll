@@ -205,23 +205,21 @@ _ZN4llvm15SmallVectorImplIN5clang8QualTypeEE12assignRemoteEOS3_.exit.i: ; preds 
 
 bb.e:                                             ; preds = %bb.d
   %i.bh = icmp ugt i32 %i.ba, 1
-  br i1 %i.bh, label %2, label %_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i
+  br i1 %i.bh, label %_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i, label %bb.f
 
-2:                                                ; preds = %bb.e
-  %3 = zext i32 %i.ba to i64
-  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(32) %i.aq, ptr noundef nonnull %i.aw, i64 noundef %3, i64 noundef 8) #28
-  br label %_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i
-
-_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i: ; preds = %bb.e, %2
+_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i: ; preds = %bb.e
+  %2 = zext i32 %i.ba to i64
+  tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(32) %i.aq, ptr noundef nonnull %i.aw, i64 noundef %2, i64 noundef 8) #28
   %i.bi = load i32, ptr %i.az, align 8, !tbaa !67 ; 2 uses
+  %.pre33 = zext i32 %i.bi to i64
   %.not.i.i.i = icmp eq i32 %i.bi, 0
   br i1 %.not.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang8QualTypeELb1EE18uninitialized_moveIPS2_S5_EEvT_S6_T0_.exit.i, label %bb.f
 
-bb.f:                                             ; preds = %_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i
-  %4 = zext i32 %i.bi to i64
+bb.f:                                             ; preds = %bb.e, %_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i
+  %.pre-phi44 = phi i64 [ %.pre33, %_ZSt4moveIPN5clang8QualTypeES2_ET0_T_S4_S3_.exit34.i ], [ 1, %bb.e ]
   %i.bj = load ptr, ptr %i.ar, align 8, !tbaa !68
   %i.bk = load ptr, ptr %i.aq, align 8, !tbaa !68
-  %gepdiff.i = shl nuw nsw i64 %4, 3
+  %gepdiff.i = shl nuw nsw i64 %.pre-phi44, 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.bk, ptr align 8 %i.bj, i64 %gepdiff.i, i1 false)
   br label %_ZN4llvm23SmallVectorTemplateBaseIN5clang8QualTypeELb1EE18uninitialized_moveIPS2_S5_EEvT_S6_T0_.exit.i
 

@@ -205,7 +205,7 @@ declare double @sqrt(double noundef) local_unnamed_addr #9
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr dso_local void @_ZN19CurvatureCalculator9chooseMaxEN5Eigen6MatrixIdLi3ELi1ELi0ELi3ELi1EEES2_d(ptr dead_on_unwind noalias writable sret(%"class.Eigen::Matrix.35") align 8 %0, ptr noundef align 8 dead_on_return %1, ptr noundef align 8 dead_on_return %2, double noundef %3) local_unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %4 = alloca [8 x %"class.Eigen::Matrix.35"], align 16 ; 22 uses
+  %4 = alloca [8 x %"class.Eigen::Matrix.35"], align 16 ; 21 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #29
   %i.a = load <2 x double>, ptr %1, align 8       ; 4 uses
   %i.b = fmul <2 x double> %i.a, %i.a             ; 2 uses
@@ -257,9 +257,9 @@ bb.c:                                             ; preds = %_ZN5Eigen10MatrixBa
   br label %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27
 
 _ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27: ; preds = %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit, %bb.c
-  %i.aa = phi double [ %i.s, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit ], [ %i.z, %bb.c ] ; 7 uses
+  %i.aa = phi double [ %i.s, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit ], [ %i.z, %bb.c ] ; 5 uses
   %i.ab = phi <2 x double> [ %i.o, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit ], [ %i.y, %bb.c ] ; 7 uses
-  %i.ac = phi double [ %i.m, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit ], [ %.pre35, %bb.c ] ; 11 uses
+  %i.ac = phi double [ %i.m, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit ], [ %.pre35, %bb.c ] ; 9 uses
   %i.ad = phi <2 x double> [ %i.n, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit ], [ %.pre, %bb.c ] ; 10 uses
   %i.ae = fcmp ogt double %3, 0.000000e+00
   %i.af = fneg double %i.ac                       ; 4 uses
@@ -269,36 +269,33 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27: ; 
   br i1 %i.ae, label %.split.us.loopexit, label %.split.us.loopexit32
 
 .split.us.loopexit:                               ; preds = %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27
-  %5 = load <2 x double>, ptr %4, align 16, !tbaa !30
-  %i.ah = fmul <2 x double> %5, %i.ab             ; 2 uses
-  %6 = fmul double %i.ac, %i.aa
-  %7 = getelementptr inbounds nuw i8, ptr %4, i64 24
-  store <2 x double> %i.ad, ptr %7, align 8, !tbaa !30
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 40
-  store double %i.af, ptr %8, align 8, !tbaa !74
-  %9 = fmul <2 x double> %i.ad, %i.ab
-  %10 = tail call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %9)
-  %11 = fmul double %i.ac, %i.aa
-  %12 = fsub double %10, %11                      ; 2 uses
-  %13 = getelementptr inbounds nuw i8, ptr %4, i64 48
-  %i.ai = getelementptr inbounds nuw i8, ptr %4, i64 64
-  store double %i.ac, ptr %i.ai, align 16, !tbaa !74
+  %i.ah = fmul <2 x double> %i.ad, %i.ab          ; 2 uses
+  %shift88 = shufflevector <2 x double> %i.ah, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop89 = fadd <2 x double> %i.ah, %shift88
+  %5 = extractelement <2 x double> %foldExtExtBinop89, i64 0 ; 2 uses
+  %6 = fmul double %i.ac, %i.aa                   ; 2 uses
+  %7 = fadd double %5, %6                         ; 2 uses
+  %8 = fcmp ogt double %7, f0xFFEFFFFFFFFFFFFF
+  %.1.us = select i1 %8, double %7, double f0xFFEFFFFFFFFFFFFF ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %4, i64 24
+  store <2 x double> %i.ad, ptr %9, align 8, !tbaa !30
+  %i.ai = getelementptr inbounds nuw i8, ptr %4, i64 40
+  store double %i.af, ptr %i.ai, align 8, !tbaa !74
+  %10 = fmul double %i.ac, %i.aa
+  %.pre44 = fsub double %5, %10                   ; 2 uses
+  %11 = fcmp ogt double %.pre44, %.1.us           ; 2 uses
+  %.124.us.1 = zext i1 %11 to i64
+  %.1.us.1 = select i1 %11, double %.pre44, double %.1.us ; 2 uses
+  %12 = getelementptr inbounds nuw i8, ptr %4, i64 48
+  %13 = getelementptr inbounds nuw i8, ptr %4, i64 64
+  store double %i.ac, ptr %13, align 16, !tbaa !74
   %14 = fneg <2 x double> %i.ad                   ; 2 uses
-  store <2 x double> %14, ptr %13, align 16, !tbaa !74
-  %15 = fmul <2 x double> %i.ab, %14              ; 2 uses
-  %16 = shufflevector <2 x double> %i.ah, <2 x double> %15, <2 x i32> <i32 0, i32 2>
-  %17 = shufflevector <2 x double> %i.ah, <2 x double> %15, <2 x i32> <i32 1, i32 3>
-  %18 = fadd <2 x double> %16, %17                ; 2 uses
-  %19 = extractelement <2 x double> %18, i64 0
-  %20 = fadd double %19, %6                       ; 2 uses
-  %21 = fcmp ogt double %20, f0xFFEFFFFFFFFFFFFF
-  %.1.us = select i1 %21, double %20, double f0xFFEFFFFFFFFFFFFF ; 2 uses
-  %22 = fcmp ogt double %12, %.1.us               ; 2 uses
-  %.124.us.1 = zext i1 %22 to i64
-  %.1.us.1 = select i1 %22, double %12, double %.1.us ; 2 uses
-  %23 = fmul double %i.ac, %i.aa
-  %i.aj = extractelement <2 x double> %18, i64 1
-  %i.ak = fadd double %i.aj, %23                  ; 2 uses
+  store <2 x double> %14, ptr %12, align 16, !tbaa !74
+  %.pre46 = fmul <2 x double> %i.ab, %14          ; 2 uses
+  %shift91 = shufflevector <2 x double> %.pre46, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
+  %foldExtExtBinop92 = fadd <2 x double> %.pre46, %shift91
+  %i.aj = extractelement <2 x double> %foldExtExtBinop92, i64 0
+  %i.ak = fadd double %i.aj, %6                   ; 2 uses
   %i.al = fcmp ogt double %i.ak, %.1.us.1         ; 2 uses
   %.124.us.2 = select i1 %i.al, i64 2, i64 %.124.us.1
   %.1.us.2 = select i1 %i.al, double %i.ak, double %.1.us.1
@@ -307,16 +304,16 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27: ; 
   %i.ao = fneg <2 x double> %i.ad                 ; 2 uses
   store <2 x double> %i.ao, ptr %i.am, align 8, !tbaa !74
   store double %i.af, ptr %i.an, align 8, !tbaa !74
+  %.pre56 = fmul <2 x double> %i.ab, %i.ao
+  %15 = tail call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %.pre56)
   br label %.split.us
 
 .split.us:                                        ; preds = %.split.us.loopexit32, %.split.us.loopexit
-  %.sink48 = phi <2 x double> [ %i.cb, %.split.us.loopexit32 ], [ %i.ao, %.split.us.loopexit ]
+  %.sink = phi double [ %17, %.split.us.loopexit32 ], [ %15, %.split.us.loopexit ]
   %.1.2.sink = phi double [ %.1.2, %.split.us.loopexit32 ], [ %.1.us.2, %.split.us.loopexit ]
   %.124.2.sink = phi i64 [ %.124.2, %.split.us.loopexit32 ], [ %.124.us.2, %.split.us.loopexit ]
-  %24 = fmul <2 x double> %.sink48, %i.ab
-  %25 = tail call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %24)
   %i.ap = fmul double %i.ac, %i.aa
-  %i.aq = fsub double %25, %i.ap
+  %i.aq = fsub double %.sink, %i.ap
   %i.ar = fcmp ogt double %i.aq, %.1.2.sink
   %.124.3 = select i1 %i.ar, i64 3, i64 %.124.2.sink
   %i.as = getelementptr inbounds [24 x i8], ptr %4, i64 %.124.3
@@ -330,7 +327,7 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27: ; 
   store double %i.au, ptr %4, align 16, !tbaa !74
   %i.av = load <2 x double>, ptr %4, align 16, !tbaa !30
   %i.aw = fmul <2 x double> %i.av, %i.ab          ; 2 uses
-  %i.ax = fmul double %i.ac, %i.aa
+  %i.ax = fmul double %i.ac, %i.aa                ; 2 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 2 uses
   store <2 x double> %i.ad, ptr %i.ay, align 8, !tbaa !30
   %i.az = getelementptr inbounds nuw i8, ptr %4, i64 40
@@ -348,9 +345,8 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27: ; 
   %i.bj = fadd double %i.bi, %i.ax                ; 2 uses
   %i.bk = fcmp ogt double %i.bj, f0xFFEFFFFFFFFFFFFF
   %.1 = select i1 %i.bk, double %i.bj, double f0xFFEFFFFFFFFFFFFF ; 2 uses
-  %26 = fmul double %i.ac, %i.aa
   %i.bl = extractelement <2 x double> %i.bh, i64 1
-  %i.bm = fadd double %i.bl, %26                  ; 2 uses
+  %i.bm = fadd double %i.bl, %i.ax                ; 2 uses
   %i.bn = fcmp ogt double %i.bm, %.1              ; 2 uses
   %.124.1 = zext i1 %i.bn to i64
   %.1.1 = select i1 %i.bn, double %i.bm, double %.1 ; 2 uses
@@ -376,6 +372,8 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi1ELi0ELi3ELi1EEEE9normalizeEv.exit27: ; 
   store double %i.bz, ptr %i.ca, align 16, !tbaa !74
   store double %i.af, ptr %i.by, align 8, !tbaa !74
   %i.cb = load <2 x double>, ptr %i.bx, align 8, !tbaa !30
+  %16 = fmul <2 x double> %i.cb, %i.ab
+  %17 = tail call reassoc double @llvm.vector.reduce.fadd.v2f64(double -0.000000e+00, <2 x double> %16)
   br label %.split.us
 }
 

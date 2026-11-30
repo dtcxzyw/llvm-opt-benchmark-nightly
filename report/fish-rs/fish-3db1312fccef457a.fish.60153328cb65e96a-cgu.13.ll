@@ -206,9 +206,9 @@ bb.a:
   %i.i = alloca [24 x i8], align 16               ; 12 uses
   %i.j = alloca [24 x i8], align 8                ; 11 uses
   %i.k = load i64, ptr %1, align 8, !noundef !11
-  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 9 uses
+  %i.l = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %i.m = load i64, ptr %i.l, align 8, !noundef !11
-  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 8 uses
+  %i.n = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   %i.o = load i64, ptr %i.n, align 8, !noundef !11
   %i.p = and i64 %i.m, %i.k
   %i.q = and i64 %i.p, %i.o
@@ -239,18 +239,16 @@ bb.c:                                             ; preds = %bb.b
   %i.ag = load i64, ptr %i.r, align 8             ; 3 uses
   %i.ah = load i64, ptr %i.s, align 8             ; 3 uses
   %i.ai = load i64, ptr %i.j, align 8             ; 3 uses
-  %.sroa.037.0.us = load i64, ptr %1, align 8, !noundef !11
+  %.sroa.037.0.us = load i64, ptr %1, align 8, !noundef !11 ; 3 uses
   %.not42.us = icmp eq i64 %.sroa.037.0.us, -1
   br i1 %.not42.us, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.1, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  %.sroa.06.050.us = load i64, ptr %1, align 8, !noundef !11
-  %.not43.us = icmp ugt i64 %.sroa.06.050.us, %i.ai
+  %.not43.us = icmp ugt i64 %.sroa.037.0.us, %i.ai
   br i1 %.not43.us, label %.split151.us, label %bb.e, !prof !15
 
 bb.e:                                             ; preds = %bb.d
-  %.sroa.08.059.us = load i64, ptr %1, align 8, !noundef !11
-  %i.aj = icmp ult i64 %.sroa.08.059.us, %i.ai
+  %i.aj = icmp ult i64 %.sroa.037.0.us, %i.ai
   br i1 %i.aj, label %bb.f, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.1
 
 bb.f:                                             ; preds = %bb.e
@@ -259,18 +257,16 @@ bb.f:                                             ; preds = %bb.e
 
 _RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.1: ; preds = %bb.f, %bb.e, %bb.c
   %.sroa.0.3.us = phi i1 [ false, %bb.e ], [ false, %bb.c ], [ true, %bb.f ] ; 2 uses
-  %.sroa.037.0.us.1 = load i64, ptr %i.l, align 8, !noundef !11
+  %.sroa.037.0.us.1 = load i64, ptr %i.l, align 8, !noundef !11 ; 3 uses
   %.not42.us.1 = icmp eq i64 %.sroa.037.0.us.1, -1
   br i1 %.not42.us.1, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.2, label %bb.g
 
 bb.g:                                             ; preds = %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.1
-  %.sroa.06.050.us.1 = load i64, ptr %i.l, align 8, !noundef !11
-  %.not43.us.1 = icmp ugt i64 %.sroa.06.050.us.1, %i.ah
+  %.not43.us.1 = icmp ugt i64 %.sroa.037.0.us.1, %i.ah
   br i1 %.not43.us.1, label %.split151.us, label %bb.h, !prof !15
 
 bb.h:                                             ; preds = %bb.g
-  %.sroa.08.059.us.1 = load i64, ptr %i.l, align 8, !noundef !11
-  %i.ak = icmp ult i64 %.sroa.08.059.us.1, %i.ah
+  %i.ak = icmp ult i64 %.sroa.037.0.us.1, %i.ah
   br i1 %i.ak, label %bb.i, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.2
 
 bb.i:                                             ; preds = %bb.h
@@ -279,18 +275,16 @@ bb.i:                                             ; preds = %bb.h
 
 _RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.2: ; preds = %bb.i, %bb.h, %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.1
   %.sroa.0.3.us.1 = phi i1 [ %.sroa.0.3.us, %bb.h ], [ %.sroa.0.3.us, %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.1 ], [ true, %bb.i ] ; 2 uses
-  %.sroa.037.0.us.2 = load i64, ptr %i.n, align 8, !noundef !11
+  %.sroa.037.0.us.2 = load i64, ptr %i.n, align 8, !noundef !11 ; 3 uses
   %.not42.us.2 = icmp eq i64 %.sroa.037.0.us.2, -1
   br i1 %.not42.us.2, label %.split154, label %bb.j
 
 bb.j:                                             ; preds = %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.us.2
-  %.sroa.06.050.us.2 = load i64, ptr %i.n, align 8, !noundef !11
-  %.not43.us.2 = icmp ugt i64 %.sroa.06.050.us.2, %i.ag
+  %.not43.us.2 = icmp ugt i64 %.sroa.037.0.us.2, %i.ag
   br i1 %.not43.us.2, label %.split151.us, label %bb.k, !prof !15
 
 bb.k:                                             ; preds = %bb.j
-  %.sroa.08.059.us.2 = load i64, ptr %i.n, align 8, !noundef !11
-  %i.al = icmp ult i64 %.sroa.08.059.us.2, %i.ag
+  %i.al = icmp ult i64 %.sroa.037.0.us.2, %i.ag
   br i1 %i.al, label %.split154.sink.split, label %.split154
 
 bb.l:                                             ; preds = %bb.a, %.split154
@@ -693,24 +687,22 @@ _RNvMs4_NtCs8frGy5WneL6_4fish13topic_monitorNtB5_12TopicMonitor10await_gens.exit
   %i.eu = load i64, ptr %i.r, align 8             ; 4 uses
   %i.ev = load i64, ptr %i.s, align 8             ; 4 uses
   %i.ew = load i64, ptr %i.j, align 8             ; 4 uses
-  %.sroa.037.0 = load i64, ptr %1, align 8, !noundef !11
+  %.sroa.037.0 = load i64, ptr %1, align 8, !noundef !11 ; 3 uses
   %.not42 = icmp eq i64 %.sroa.037.0, -1
   br i1 %.not42, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.1, label %bb.bw
 
 _RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.1: ; preds = %bb.by, %bb.bx, %.split.preheader
   %.sroa.0.3 = phi i1 [ false, %bb.bx ], [ false, %.split.preheader ], [ true, %bb.by ] ; 2 uses
-  %.sroa.037.0.1 = load i64, ptr %i.l, align 8, !noundef !11
+  %.sroa.037.0.1 = load i64, ptr %i.l, align 8, !noundef !11 ; 3 uses
   %.not42.1 = icmp eq i64 %.sroa.037.0.1, -1
   br i1 %.not42.1, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.2, label %bb.br
 
 bb.br:                                            ; preds = %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.1
-  %.sroa.06.050.1 = load i64, ptr %i.l, align 8, !noundef !11
-  %.not43.1 = icmp ugt i64 %.sroa.06.050.1, %i.ev
+  %.not43.1 = icmp ugt i64 %.sroa.037.0.1, %i.ev
   br i1 %.not43.1, label %.split151.us, label %bb.bs, !prof !15
 
 bb.bs:                                            ; preds = %bb.br
-  %.sroa.08.059.1 = load i64, ptr %i.l, align 8, !noundef !11
-  %i.ex = icmp ult i64 %.sroa.08.059.1, %i.ev
+  %i.ex = icmp ult i64 %.sroa.037.0.1, %i.ev
   br i1 %i.ex, label %bb.bt, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.2
 
 bb.bt:                                            ; preds = %bb.bs
@@ -719,26 +711,23 @@ bb.bt:                                            ; preds = %bb.bs
 
 _RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.2: ; preds = %bb.bt, %bb.bs, %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.1
   %.sroa.0.3.1 = phi i1 [ %.sroa.0.3, %bb.bs ], [ %.sroa.0.3, %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.1 ], [ true, %bb.bt ]
-  %.sroa.037.0.2 = load i64, ptr %i.n, align 8, !noundef !11
+  %.sroa.037.0.2 = load i64, ptr %i.n, align 8, !noundef !11 ; 3 uses
   %.not42.2 = icmp eq i64 %.sroa.037.0.2, -1
   br i1 %.not42.2, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.thread, label %bb.bu
 
 bb.bu:                                            ; preds = %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.2
-  %.sroa.06.050.2 = load i64, ptr %i.n, align 8, !noundef !11
-  %.not43.2 = icmp ugt i64 %.sroa.06.050.2, %i.eu
+  %.not43.2 = icmp ugt i64 %.sroa.037.0.2, %i.eu
   br i1 %.not43.2, label %.split151.us, label %bb.bv, !prof !15
 
 bb.bv:                                            ; preds = %bb.bu
-  %.sroa.08.059.2 = load i64, ptr %i.n, align 8, !noundef !11
-  %i.ey = icmp ult i64 %.sroa.08.059.2, %i.eu
+  %i.ey = icmp ult i64 %.sroa.037.0.2, %i.eu
   br i1 %i.ey, label %.split154.sink.split, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.thread
 
 _RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.thread: ; preds = %bb.bv, %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.2
   br i1 %.sroa.0.3.1, label %.split154, label %bb.m
 
 bb.bw:                                            ; preds = %.split.preheader
-  %.sroa.06.050 = load i64, ptr %1, align 8, !noundef !11
-  %.not43 = icmp ugt i64 %.sroa.06.050, %i.ew
+  %.not43 = icmp ugt i64 %.sroa.037.0, %i.ew
   br i1 %.not43, label %.split151.us, label %bb.bx, !prof !15
 
 .split151.us:                                     ; preds = %bb.bw, %bb.br, %bb.bu, %bb.d, %bb.g, %bb.j
@@ -746,8 +735,7 @@ bb.bw:                                            ; preds = %.split.preheader
   unreachable
 
 bb.bx:                                            ; preds = %bb.bw
-  %.sroa.08.059 = load i64, ptr %1, align 8, !noundef !11
-  %i.ez = icmp ult i64 %.sroa.08.059, %i.ew
+  %i.ez = icmp ult i64 %.sroa.037.0, %i.ew
   br i1 %i.ez, label %bb.by, label %_RNvMs8_NtNtNtCs3oUPovFnLWP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitNtNtCs8frGy5WneL6_4fish13topic_monitor5TopicEE4nextB1Y_.exit.1
 
 bb.by:                                            ; preds = %bb.bx

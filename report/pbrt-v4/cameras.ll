@@ -205,67 +205,68 @@ _ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit:
   %i.b = tail call noundef float @llvm.fabs.f32(float %.sroa.03.4.vec.extract.i)
   %i.c = tail call noundef float @llvm.fabs.f32(float %2) ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 12
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 20
+  %5 = load float, ptr %i.d, align 4, !tbaa !178  ; 2 uses
+  %6 = load float, ptr %0, align 8, !tbaa !179    ; 2 uses
+  %7 = fsub float %5, %6
+  %8 = fmul float %7, 5.000000e-01
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.g = load float, ptr %i.f, align 4, !tbaa !178 ; 2 uses
   %i.h = load float, ptr %i.e, align 8, !tbaa !179 ; 2 uses
   %i.i = fsub float %i.g, %i.h
-  %i.j = fmul float %i.i, 5.000000e-01            ; 2 uses
-  %7 = fmul float %i.c, %i.j                      ; 2 uses
-  %8 = fneg float %7
-  %9 = tail call noundef float @llvm.fma.f32(float %i.c, float %i.j, float %8)
-  %.sroa.04.0.vec.extract.i76 = extractelement <2 x float> %3, i64 0
-  %.sroa.04.4.vec.extract.i78 = extractelement <2 x float> %3, i64 1
-  %i.k = fmul float %2, %4                        ; 2 uses
-  %i.l = tail call noundef float @llvm.fma.f32(float %.sroa.03.4.vec.extract.i, float %.sroa.04.4.vec.extract.i78, float %i.k)
+  %i.j = fmul float %i.i, 5.000000e-01
+  %9 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 20
+  %11 = load float, ptr %10, align 4, !tbaa !178  ; 2 uses
+  %12 = load float, ptr %9, align 8, !tbaa !179   ; 2 uses
+  %13 = fsub float %11, %12
+  %14 = fmul float %13, 5.000000e-01              ; 2 uses
+  %i.k = fmul float %i.c, %14                     ; 2 uses
+  %i.l = tail call noundef float @llvm.fma.f32(float %i.b, float %i.j, float %i.k)
   %i.m = fneg float %i.k
-  %i.n = tail call noundef float @llvm.fma.f32(float %2, float %4, float %i.m)
+  %i.n = tail call noundef float @llvm.fma.f32(float %i.c, float %14, float %i.m)
   %i.o = fadd float %i.l, %i.n
-  %i.p = tail call noundef float @llvm.fma.f32(float %.sroa.03.0.vec.extract.i, float %.sroa.04.0.vec.extract.i76, float %i.o)
-  %10 = fcmp olt float %i.p, 0.000000e+00         ; 2 uses
-  %11 = fadd float %i.g, %i.h
-  %i.q = fmul float %11, 5.000000e-01
-  %12 = load <4 x float>, ptr %0, align 8, !tbaa !15 ; 3 uses
-  %13 = load float, ptr %6, align 4, !tbaa !178
-  %14 = load float, ptr %5, align 8, !tbaa !179
-  %15 = load float, ptr %i.d, align 4, !tbaa !178
-  %i.r = extractelement <4 x float> %12, i64 0
-  %16 = fsub float %15, %i.r
-  %i.s = fmul float %16, 5.000000e-01
-  %17 = fsub float %13, %14
-  %18 = fmul float %17, 5.000000e-01
-  %i.t = tail call noundef float @llvm.fma.f32(float %i.b, float %18, float %7)
-  %i.u = fadd float %i.t, %9
-  %i.v = tail call noundef float @llvm.fma.f32(float %i.a, float %i.s, float %i.u) ; 2 uses
-  %19 = fmul float %2, %i.v                       ; 2 uses
-  %i.w = insertelement <2 x float> poison, float %i.v, i64 0
+  %i.p = tail call noundef float @llvm.fma.f32(float %i.a, float %8, float %i.o) ; 2 uses
+  %i.q = fmul float %2, %i.p                      ; 2 uses
+  %i.r = extractelement <2 x float> %3, i64 0
+  %.sroa.04.4.vec.extract.i78 = extractelement <2 x float> %3, i64 1
+  %i.s = fmul float %2, %4                        ; 2 uses
+  %15 = tail call noundef float @llvm.fma.f32(float %.sroa.03.4.vec.extract.i, float %.sroa.04.4.vec.extract.i78, float %i.s)
+  %16 = fneg float %i.s
+  %i.t = tail call noundef float @llvm.fma.f32(float %2, float %4, float %16)
+  %i.u = fadd float %15, %i.t
+  %i.v = tail call noundef float @llvm.fma.f32(float %.sroa.03.0.vec.extract.i, float %i.r, float %i.u)
+  %17 = fcmp olt float %i.v, 0.000000e+00         ; 2 uses
+  %i.w = insertelement <2 x float> poison, float %i.p, i64 0
   %i.x = shufflevector <2 x float> %i.w, <2 x float> poison, <2 x i32> zeroinitializer
   %i.y = fmul <2 x float> %1, %i.x                ; 2 uses
   %i.z = fneg <2 x float> %i.y
-  %i.aa = fneg float %19
-  %.sroa.11.0 = select i1 %10, float %i.aa, float %19 ; 3 uses
-  %.sroa.0106.0 = select i1 %10, <2 x float> %i.z, <2 x float> %i.y ; 3 uses
-  %20 = shufflevector <4 x float> %12, <4 x float> poison, <2 x i32> <i32 1, i32 3>
-  %21 = shufflevector <4 x float> %12, <4 x float> poison, <2 x i32> <i32 0, i32 2>
-  %22 = fadd <2 x float> %20, %21
-  %23 = fmul <2 x float> %22, splat (float 5.000000e-01)
-  %.sroa.03.0.vec.extract.i83 = extractelement <2 x float> %.sroa.0106.0, i64 0 ; 2 uses
-  %.sroa.03.4.vec.extract.i84 = extractelement <2 x float> %.sroa.0106.0, i64 1 ; 2 uses
-  %24 = fadd <2 x float> %23, %.sroa.0106.0       ; 4 uses
-  %i.ab = fadd float %i.q, %.sroa.11.0            ; 7 uses
+  %i.aa = fneg float %i.q
+  %.sroa.11.0 = select i1 %17, float %i.aa, float %i.q ; 3 uses
+  %.sroa.0106.0 = select i1 %17, <2 x float> %i.z, <2 x float> %i.y ; 2 uses
+  %18 = fadd float %5, %6
+  %19 = fmul float %18, 5.000000e-01
+  %20 = fadd float %i.g, %i.h
+  %21 = fmul float %20, 5.000000e-01
+  %22 = fadd float %11, %12
+  %23 = fmul float %22, 5.000000e-01
+  %.sroa.03.0.vec.extract.i83 = extractelement <2 x float> %.sroa.0106.0, i64 0 ; 3 uses
+  %24 = fadd float %19, %.sroa.03.0.vec.extract.i83 ; 7 uses
+  %.sroa.03.4.vec.extract.i84 = extractelement <2 x float> %.sroa.0106.0, i64 1 ; 3 uses
+  %25 = fadd float %21, %.sroa.03.4.vec.extract.i84 ; 7 uses
+  %i.ab = fadd float %23, %.sroa.11.0             ; 7 uses
+  %.sroa.0.0.vec.insert.i85 = insertelement <2 x float> poison, float %24, i64 0
+  %.sroa.0.4.vec.insert.i86 = insertelement <2 x float> %.sroa.0.0.vec.insert.i85, float %25, i64 1 ; 2 uses
   %i.ac = fcmp ogt float %.sroa.03.0.vec.extract.i83, 0.000000e+00
   br i1 %i.ac, label %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94
 
 _ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit:           ; preds = %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit
-  %.sroa.0122.0.vec.extract = extractelement <2 x float> %24, i64 0 ; 3 uses
-  %or.cond.i = fcmp oeq float %.sroa.0122.0.vec.extract, +inf
+  %or.cond.i = fcmp oeq float %24, +inf
   br i1 %or.cond.i, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1.sink.split, label %bb.a
 
 bb.a:                                             ; preds = %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit
-  %i.ad = fcmp oeq float %.sroa.0122.0.vec.extract, 0.000000e+00
-  %spec.store.select.i = select i1 %i.ad, float 0.000000e+00, float %.sroa.0122.0.vec.extract ; 2 uses
+  %i.ad = fcmp oeq float %24, 0.000000e+00
+  %spec.store.select.i = select i1 %i.ad, float 0.000000e+00, float %24 ; 2 uses
   %i.ae = bitcast float %spec.store.select.i to i32
   %i.af = fcmp ult float %spec.store.select.i, 0.000000e+00
   %.0.v.i = select i1 %i.af, i32 -1, i32 1
@@ -278,13 +279,12 @@ _ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94:        ; preds = %_ZN4pbrt6Tuple3INS_
   br i1 %i.ah, label %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1
 
 _ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96:         ; preds = %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94
-  %.sroa.0122.0.vec.extract154 = extractelement <2 x float> %24, i64 0 ; 3 uses
-  %or.cond.i97 = fcmp oeq float %.sroa.0122.0.vec.extract154, -inf
+  %or.cond.i97 = fcmp oeq float %24, -inf
   br i1 %or.cond.i97, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1.sink.split, label %bb.b
 
 bb.b:                                             ; preds = %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96
-  %i.ai = fcmp oeq float %.sroa.0122.0.vec.extract154, 0.000000e+00
-  %spec.store.select.i98 = select i1 %i.ai, float -0.000000e+00, float %.sroa.0122.0.vec.extract154 ; 2 uses
+  %i.ai = fcmp oeq float %24, 0.000000e+00
+  %spec.store.select.i98 = select i1 %i.ai, float -0.000000e+00, float %24 ; 2 uses
   %i.aj = bitcast float %spec.store.select.i98 to i32
   %i.ak = fcmp ogt float %spec.store.select.i98, 0.000000e+00
   %.0.v.i99 = select i1 %i.ak, i32 -1, i32 1
@@ -294,11 +294,11 @@ bb.b:                                             ; preds = %_ZN4pbrt6Tuple3INS_
 
 _ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1.sink.split: ; preds = %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96, %bb.b, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit, %bb.a
   %.010.i.sink = phi float [ +inf, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit ], [ %i.ag, %bb.a ], [ %i.al, %bb.b ], [ -inf, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96 ]
-  %.sroa.0122.0.vec.insert = insertelement <2 x float> %24, float %.010.i.sink, i64 0
+  %.sroa.0122.0.vec.insert = insertelement <2 x float> %.sroa.0.4.vec.insert.i86, float %.010.i.sink, i64 0
   br label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1
 
 _ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1:        ; preds = %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1.sink.split, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94
-  %.sroa.0122.0 = phi <2 x float> [ %.sroa.0122.0.vec.insert, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1.sink.split ], [ %24, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94 ] ; 4 uses
+  %.sroa.0122.0 = phi <2 x float> [ %.sroa.0122.0.vec.insert, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1.sink.split ], [ %.sroa.0.4.vec.insert.i86, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94 ] ; 2 uses
   %i.am = fcmp ogt float %.sroa.03.4.vec.extract.i84, 0.000000e+00
   br i1 %i.am, label %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit.1, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94.1
 
@@ -307,13 +307,12 @@ _ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94.1:      ; preds = %_ZN4pbrt6Tuple3INS_
   br i1 %i.an, label %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96.1, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.2
 
 _ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96.1:       ; preds = %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94.1
-  %.sroa.0122.4.vec.extract = extractelement <2 x float> %.sroa.0122.0, i64 1 ; 3 uses
-  %or.cond.i97.1 = fcmp oeq float %.sroa.0122.4.vec.extract, -inf
+  %or.cond.i97.1 = fcmp oeq float %25, -inf
   br i1 %or.cond.i97.1, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.2.sink.split, label %bb.c
 
 bb.c:                                             ; preds = %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96.1
-  %i.ao = fcmp oeq float %.sroa.0122.4.vec.extract, 0.000000e+00
-  %spec.store.select.i98.1 = select i1 %i.ao, float -0.000000e+00, float %.sroa.0122.4.vec.extract ; 2 uses
+  %i.ao = fcmp oeq float %25, 0.000000e+00
+  %spec.store.select.i98.1 = select i1 %i.ao, float -0.000000e+00, float %25 ; 2 uses
   %i.ap = bitcast float %spec.store.select.i98.1 to i32
   %i.aq = fcmp ogt float %spec.store.select.i98.1, 0.000000e+00
   %.0.v.i99.1 = select i1 %i.aq, i32 -1, i32 1
@@ -322,13 +321,12 @@ bb.c:                                             ; preds = %_ZN4pbrt6Tuple3INS_
   br label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.2.sink.split
 
 _ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit.1:         ; preds = %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.1
-  %.sroa.0122.4.vec.extract157 = extractelement <2 x float> %.sroa.0122.0, i64 1 ; 3 uses
-  %or.cond.i.1 = fcmp oeq float %.sroa.0122.4.vec.extract157, +inf
+  %or.cond.i.1 = fcmp oeq float %25, +inf
   br i1 %or.cond.i.1, label %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit.2.sink.split, label %bb.d
 
 bb.d:                                             ; preds = %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit.1
-  %i.as = fcmp oeq float %.sroa.0122.4.vec.extract157, 0.000000e+00
-  %spec.store.select.i.1 = select i1 %i.as, float 0.000000e+00, float %.sroa.0122.4.vec.extract157 ; 2 uses
+  %i.as = fcmp oeq float %25, 0.000000e+00
+  %spec.store.select.i.1 = select i1 %i.as, float 0.000000e+00, float %25 ; 2 uses
   %i.at = bitcast float %spec.store.select.i.1 to i32
   %i.au = fcmp ult float %spec.store.select.i.1, 0.000000e+00
   %.0.v.i.1 = select i1 %i.au, i32 -1, i32 1
@@ -378,8 +376,8 @@ bb.f:                                             ; preds = %_ZN4pbrt6Tuple3INS_
   %i.bf = bitcast i32 %.0.i90.2 to float
   br label %.sink.split
 
-.sink.split:                                      ; preds = %bb.e, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96.2, %bb.f, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit.2, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94.2
-  %.sroa.10.0 = phi float [ %i.ab, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94.2 ], [ -inf, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96.2 ], [ %i.bb, %bb.e ], [ %i.bf, %bb.f ], [ +inf, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit.2 ]
+.sink.split:                                      ; preds = %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit.2, %bb.f, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96.2, %bb.e, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94.2
+  %.sroa.10.0 = phi float [ -inf, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit96.2 ], [ %i.ab, %_ZN4pbrt6Tuple3INS_7Vector3EfEixEi.exit94.2 ], [ %i.bb, %bb.e ], [ %i.bf, %bb.f ], [ +inf, %_ZN4pbrt6Tuple3INS_6Point3EfEixEi.exit.2 ]
   %.fca.0.insert = insertvalue { <2 x float>, float } poison, <2 x float> %.sroa.0122.1, 0
   %.fca.1.insert = insertvalue { <2 x float>, float } %.fca.0.insert, float %.sroa.10.0, 1
   ret { <2 x float>, float } %.fca.1.insert
