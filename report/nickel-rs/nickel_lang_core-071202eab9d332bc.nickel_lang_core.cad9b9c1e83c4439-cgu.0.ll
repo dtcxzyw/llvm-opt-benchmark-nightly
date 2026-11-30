@@ -206,13 +206,13 @@ bb.h:                                             ; preds = %bb.e
   br i1 %i.ad, label %bb.k, label %bb.j, !prof !170
 
 bb.i:                                             ; preds = %bb.g
-  %i.ae = add i64 %i.ab, -1
+  %i.ae = add nsw i64 %i.ab, -1
   %i.af = bitcast i64 %i.ae to double
   br label %bb.n
 
 bb.j:                                             ; preds = %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  %i.ag = add nuw i64 %i.ab, 1
+  %i.ag = add nuw nsw i64 %i.ab, 1
   %i.ah = bitcast i64 %i.ag to double
   br label %bb.n
 
@@ -284,7 +284,7 @@ bb.s:                                             ; preds = %bb.q
 
 bb.t:                                             ; preds = %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  %i.ap = add nsw i64 %i.ab, 1
+  %i.ap = add nuw nsw i64 %i.ab, 1
   %i.aq = bitcast i64 %i.ap to double
   br label %bb.v
 
