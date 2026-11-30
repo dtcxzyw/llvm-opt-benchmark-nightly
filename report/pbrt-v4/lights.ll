@@ -205,19 +205,16 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.v = fcmp oeq float %i.u, 0.000000e+00
   %i.w = bitcast float %i.u to i32
-  %i.x = add nuw i32 %i.w, 1
+  %i.x = add nuw nsw i32 %i.w, 1
   %i.y = bitcast i32 %i.x to float
   %i.z = select i1 %i.v, float 1.401300e-45, float %i.y
   br label %_ZN4pbrt10MulRoundUpEff.exit.i
 
 _ZN4pbrt10MulRoundUpEff.exit.i:                   ; preds = %bb.c, %bb.b
-  %.010.i.i.i = phi float [ %i.z, %bb.c ], [ +inf, %bb.b ] ; 4 uses
-  %15 = fcmp olt float %.010.i.i.i, 0.000000e+00
-  %.sroa.speculated5.i.i = select i1 %15, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i = insertelement <2 x float> poison, float %.sroa.speculated5.i.i, i64 0
+  %.010.i.i.i = phi float [ %i.z, %bb.c ], [ +inf, %bb.b ] ; 2 uses
   %i.aa = fcmp ogt float %.010.i.i.i, 0.000000e+00
   %.sroa.speculated.i.i = select i1 %i.aa, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i = insertelement <2 x float> %.sroa.019.0.vec.insert.i, float %.sroa.speculated.i.i, i64 1
+  %.sroa.019.4.vec.insert.i = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit
 
 bb.d:                                             ; preds = %bb.a
@@ -277,19 +274,16 @@ bb.f:                                             ; preds = %_ZN4pbrt3SqrENS_8In
 bb.g:                                             ; preds = %bb.f
   %i.av = fcmp oeq float %i.au, 0.000000e+00
   %i.aw = bitcast float %i.au to i32
-  %i.ax = add nuw i32 %i.aw, 1
+  %i.ax = add nuw nsw i32 %i.aw, 1
   %i.ay = bitcast i32 %i.ax to float
   %i.az = select i1 %i.av, float 1.401300e-45, float %i.ay
   br label %_ZN4pbrt10MulRoundUpEff.exit.i149
 
 _ZN4pbrt10MulRoundUpEff.exit.i149:                ; preds = %bb.g, %bb.f
-  %.010.i.i.i150 = phi float [ %i.az, %bb.g ], [ +inf, %bb.f ] ; 4 uses
-  %16 = fcmp olt float %.010.i.i.i150, 0.000000e+00
-  %.sroa.speculated5.i.i151 = select i1 %16, float %.010.i.i.i150, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i152 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i151, i64 0
+  %.010.i.i.i150 = phi float [ %i.az, %bb.g ], [ +inf, %bb.f ] ; 2 uses
   %i.ba = fcmp ogt float %.010.i.i.i150, 0.000000e+00
   %.sroa.speculated.i.i153 = select i1 %i.ba, float %.010.i.i.i150, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i154 = insertelement <2 x float> %.sroa.019.0.vec.insert.i152, float %.sroa.speculated.i.i153, i64 1
+  %.sroa.019.4.vec.insert.i154 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i153, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit155
 
 bb.h:                                             ; preds = %_ZN4pbrt3SqrENS_8IntervalE.exit
@@ -387,19 +381,16 @@ bb.l:                                             ; preds = %_ZNK4pbrt8Intervalp
 bb.m:                                             ; preds = %bb.l
   %i.ch = fcmp oeq float %i.cg, 0.000000e+00
   %i.ci = bitcast float %i.cg to i32
-  %i.cj = add nuw i32 %i.ci, 1
+  %i.cj = add nuw nsw i32 %i.ci, 1
   %i.ck = bitcast i32 %i.cj to float
   %i.cl = select i1 %i.ch, float 1.401300e-45, float %i.ck
   br label %_ZN4pbrt10MulRoundUpEff.exit.i186
 
 _ZN4pbrt10MulRoundUpEff.exit.i186:                ; preds = %bb.m, %bb.l
-  %.010.i.i.i187 = phi float [ %i.cl, %bb.m ], [ +inf, %bb.l ] ; 4 uses
-  %17 = fcmp olt float %.010.i.i.i187, 0.000000e+00
-  %.sroa.speculated5.i.i188 = select i1 %17, float %.010.i.i.i187, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i189 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i188, i64 0
+  %.010.i.i.i187 = phi float [ %i.cl, %bb.m ], [ +inf, %bb.l ] ; 2 uses
   %i.cm = fcmp ogt float %.010.i.i.i187, 0.000000e+00
   %.sroa.speculated.i.i190 = select i1 %i.cm, float %.010.i.i.i187, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i191 = insertelement <2 x float> %.sroa.019.0.vec.insert.i189, float %.sroa.speculated.i.i190, i64 1
+  %.sroa.019.4.vec.insert.i191 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i190, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit192
 
 bb.n:                                             ; preds = %_ZNK4pbrt8IntervalplES0_.exit
@@ -623,19 +614,16 @@ bb.x:                                             ; preds = %_ZN4pbrtmlEfNS_8Int
 bb.y:                                             ; preds = %bb.x
   %i.fh = fcmp oeq float %i.fg, 0.000000e+00
   %i.fi = bitcast float %i.fg to i32
-  %i.fj = add nuw i32 %i.fi, 1
+  %i.fj = add nuw nsw i32 %i.fi, 1
   %i.fk = bitcast i32 %i.fj to float
   %i.fl = select i1 %i.fh, float 1.401300e-45, float %i.fk
   br label %_ZN4pbrt10MulRoundUpEff.exit.i281
 
 _ZN4pbrt10MulRoundUpEff.exit.i281:                ; preds = %bb.y, %bb.x
-  %.010.i.i.i282 = phi float [ %i.fl, %bb.y ], [ +inf, %bb.x ] ; 4 uses
-  %18 = fcmp olt float %.010.i.i.i282, 0.000000e+00
-  %.sroa.speculated5.i.i283 = select i1 %18, float %.010.i.i.i282, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i284 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i283, i64 0
+  %.010.i.i.i282 = phi float [ %i.fl, %bb.y ], [ +inf, %bb.x ] ; 2 uses
   %i.fm = fcmp ogt float %.010.i.i.i282, 0.000000e+00
   %.sroa.speculated.i.i285 = select i1 %i.fm, float %.010.i.i.i282, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i286 = insertelement <2 x float> %.sroa.019.0.vec.insert.i284, float %.sroa.speculated.i.i285, i64 1
+  %.sroa.019.4.vec.insert.i286 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i285, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit287
 
 bb.z:                                             ; preds = %_ZN4pbrtmlEfNS_8IntervalE.exit
@@ -694,19 +682,16 @@ bb.ab:                                            ; preds = %_ZN4pbrt3SqrENS_8In
 bb.ac:                                            ; preds = %bb.ab
   %i.gg = fcmp oeq float %i.gf, 0.000000e+00
   %i.gh = bitcast float %i.gf to i32
-  %i.gi = add nuw i32 %i.gh, 1
+  %i.gi = add nuw nsw i32 %i.gh, 1
   %i.gj = bitcast i32 %i.gi to float
   %i.gk = select i1 %i.gg, float 1.401300e-45, float %i.gj
   br label %_ZN4pbrt10MulRoundUpEff.exit.i307
 
 _ZN4pbrt10MulRoundUpEff.exit.i307:                ; preds = %bb.ac, %bb.ab
-  %.010.i.i.i308 = phi float [ %i.gk, %bb.ac ], [ +inf, %bb.ab ] ; 4 uses
-  %19 = fcmp olt float %.010.i.i.i308, 0.000000e+00
-  %.sroa.speculated5.i.i309 = select i1 %19, float %.010.i.i.i308, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i310 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i309, i64 0
+  %.010.i.i.i308 = phi float [ %i.gk, %bb.ac ], [ +inf, %bb.ab ] ; 2 uses
   %i.gl = fcmp ogt float %.010.i.i.i308, 0.000000e+00
   %.sroa.speculated.i.i311 = select i1 %i.gl, float %.010.i.i.i308, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i312 = insertelement <2 x float> %.sroa.019.0.vec.insert.i310, float %.sroa.speculated.i.i311, i64 1
+  %.sroa.019.4.vec.insert.i312 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i311, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit313
 
 bb.ad:                                            ; preds = %_ZN4pbrt3SqrENS_8IntervalE.exit287
@@ -803,19 +788,16 @@ bb.ah:                                            ; preds = %_ZNK4pbrt8Intervalp
 bb.ai:                                            ; preds = %bb.ah
   %i.hr = fcmp oeq float %i.hq, 0.000000e+00
   %i.hs = bitcast float %i.hq to i32
-  %i.ht = add nuw i32 %i.hs, 1
+  %i.ht = add nuw nsw i32 %i.hs, 1
   %i.hu = bitcast i32 %i.ht to float
   %i.hv = select i1 %i.hr, float 1.401300e-45, float %i.hu
   br label %_ZN4pbrt10MulRoundUpEff.exit.i351
 
 _ZN4pbrt10MulRoundUpEff.exit.i351:                ; preds = %bb.ai, %bb.ah
-  %.010.i.i.i352 = phi float [ %i.hv, %bb.ai ], [ +inf, %bb.ah ] ; 4 uses
-  %20 = fcmp olt float %.010.i.i.i352, 0.000000e+00
-  %.sroa.speculated5.i.i353 = select i1 %20, float %.010.i.i.i352, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i354 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i353, i64 0
+  %.010.i.i.i352 = phi float [ %i.hv, %bb.ai ], [ +inf, %bb.ah ] ; 2 uses
   %i.hw = fcmp ogt float %.010.i.i.i352, 0.000000e+00
   %.sroa.speculated.i.i355 = select i1 %i.hw, float %.010.i.i.i352, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i356 = insertelement <2 x float> %.sroa.019.0.vec.insert.i354, float %.sroa.speculated.i.i355, i64 1
+  %.sroa.019.4.vec.insert.i356 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i355, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit357
 
 bb.aj:                                            ; preds = %_ZNK4pbrt8IntervalplES0_.exit331
@@ -1218,19 +1200,16 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.h = fcmp oeq float %i.g, 0.000000e+00
   %i.i = bitcast float %i.g to i32
-  %i.j = add nuw i32 %i.i, 1
+  %i.j = add nuw nsw i32 %i.i, 1
   %i.k = bitcast i32 %i.j to float
   %i.l = select i1 %i.h, float 1.401300e-45, float %i.k
   br label %_ZN4pbrt10MulRoundUpEff.exit.i
 
 _ZN4pbrt10MulRoundUpEff.exit.i:                   ; preds = %bb.c, %bb.b
-  %.010.i.i.i = phi float [ %i.l, %bb.c ], [ +inf, %bb.b ] ; 4 uses
-  %1 = fcmp olt float %.010.i.i.i, 0.000000e+00
-  %.sroa.speculated5.i.i = select i1 %1, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i = insertelement <2 x float> poison, float %.sroa.speculated5.i.i, i64 0
+  %.010.i.i.i = phi float [ %i.l, %bb.c ], [ +inf, %bb.b ] ; 2 uses
   %i.m = fcmp ogt float %.010.i.i.i, 0.000000e+00
   %.sroa.speculated.i.i = select i1 %i.m, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i = insertelement <2 x float> %.sroa.019.0.vec.insert.i, float %.sroa.speculated.i.i, i64 1
+  %.sroa.019.4.vec.insert.i = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit
 
 bb.d:                                             ; preds = %bb.a
@@ -1290,19 +1269,16 @@ bb.f:                                             ; preds = %_ZN4pbrt3SqrENS_8In
 bb.g:                                             ; preds = %bb.f
   %i.ah = fcmp oeq float %i.ag, 0.000000e+00
   %i.ai = bitcast float %i.ag to i32
-  %i.aj = add nuw i32 %i.ai, 1
+  %i.aj = add nuw nsw i32 %i.ai, 1
   %i.ak = bitcast i32 %i.aj to float
   %i.al = select i1 %i.ah, float 1.401300e-45, float %i.ak
   br label %_ZN4pbrt10MulRoundUpEff.exit.i25
 
 _ZN4pbrt10MulRoundUpEff.exit.i25:                 ; preds = %bb.g, %bb.f
-  %.010.i.i.i26 = phi float [ %i.al, %bb.g ], [ +inf, %bb.f ] ; 4 uses
-  %2 = fcmp olt float %.010.i.i.i26, 0.000000e+00
-  %.sroa.speculated5.i.i27 = select i1 %2, float %.010.i.i.i26, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i28 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i27, i64 0
+  %.010.i.i.i26 = phi float [ %i.al, %bb.g ], [ +inf, %bb.f ] ; 2 uses
   %i.am = fcmp ogt float %.010.i.i.i26, 0.000000e+00
   %.sroa.speculated.i.i29 = select i1 %i.am, float %.010.i.i.i26, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i30 = insertelement <2 x float> %.sroa.019.0.vec.insert.i28, float %.sroa.speculated.i.i29, i64 1
+  %.sroa.019.4.vec.insert.i30 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i29, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit31
 
 bb.h:                                             ; preds = %_ZN4pbrt3SqrENS_8IntervalE.exit
@@ -1400,19 +1376,16 @@ bb.l:                                             ; preds = %_ZNK4pbrt8Intervalp
 bb.m:                                             ; preds = %bb.l
   %i.bt = fcmp oeq float %i.bs, 0.000000e+00
   %i.bu = bitcast float %i.bs to i32
-  %i.bv = add nuw i32 %i.bu, 1
+  %i.bv = add nuw nsw i32 %i.bu, 1
   %i.bw = bitcast i32 %i.bv to float
   %i.bx = select i1 %i.bt, float 1.401300e-45, float %i.bw
   br label %_ZN4pbrt10MulRoundUpEff.exit.i60
 
 _ZN4pbrt10MulRoundUpEff.exit.i60:                 ; preds = %bb.m, %bb.l
-  %.010.i.i.i61 = phi float [ %i.bx, %bb.m ], [ +inf, %bb.l ] ; 4 uses
-  %3 = fcmp olt float %.010.i.i.i61, 0.000000e+00
-  %.sroa.speculated5.i.i62 = select i1 %3, float %.010.i.i.i61, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i63 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i62, i64 0
+  %.010.i.i.i61 = phi float [ %i.bx, %bb.m ], [ +inf, %bb.l ] ; 2 uses
   %i.by = fcmp ogt float %.010.i.i.i61, 0.000000e+00
   %.sroa.speculated.i.i64 = select i1 %i.by, float %.010.i.i.i61, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i65 = insertelement <2 x float> %.sroa.019.0.vec.insert.i63, float %.sroa.speculated.i.i64, i64 1
+  %.sroa.019.4.vec.insert.i65 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i64, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit66
 
 bb.n:                                             ; preds = %_ZNK4pbrt8IntervalplES0_.exit
@@ -1692,19 +1665,16 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.v = fcmp oeq float %i.u, 0.000000e+00
   %i.w = bitcast float %i.u to i32
-  %i.x = add nuw i32 %i.w, 1
+  %i.x = add nuw nsw i32 %i.w, 1
   %i.y = bitcast i32 %i.x to float
   %i.z = select i1 %i.v, float 1.401300e-45, float %i.y
   br label %_ZN4pbrt10MulRoundUpEff.exit.i
 
 _ZN4pbrt10MulRoundUpEff.exit.i:                   ; preds = %bb.c, %bb.b
-  %.010.i.i.i = phi float [ %i.z, %bb.c ], [ +inf, %bb.b ] ; 4 uses
-  %14 = fcmp olt float %.010.i.i.i, 0.000000e+00
-  %.sroa.speculated5.i.i = select i1 %14, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i = insertelement <2 x float> poison, float %.sroa.speculated5.i.i, i64 0
+  %.010.i.i.i = phi float [ %i.z, %bb.c ], [ +inf, %bb.b ] ; 2 uses
   %i.aa = fcmp ogt float %.010.i.i.i, 0.000000e+00
   %.sroa.speculated.i.i = select i1 %i.aa, float %.010.i.i.i, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i = insertelement <2 x float> %.sroa.019.0.vec.insert.i, float %.sroa.speculated.i.i, i64 1
+  %.sroa.019.4.vec.insert.i = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit
 
 bb.d:                                             ; preds = %bb.a
@@ -1764,19 +1734,16 @@ bb.f:                                             ; preds = %_ZN4pbrt3SqrENS_8In
 bb.g:                                             ; preds = %bb.f
   %i.av = fcmp oeq float %i.au, 0.000000e+00
   %i.aw = bitcast float %i.au to i32
-  %i.ax = add nuw i32 %i.aw, 1
+  %i.ax = add nuw nsw i32 %i.aw, 1
   %i.ay = bitcast i32 %i.ax to float
   %i.az = select i1 %i.av, float 1.401300e-45, float %i.ay
   br label %_ZN4pbrt10MulRoundUpEff.exit.i130
 
 _ZN4pbrt10MulRoundUpEff.exit.i130:                ; preds = %bb.g, %bb.f
-  %.010.i.i.i131 = phi float [ %i.az, %bb.g ], [ +inf, %bb.f ] ; 4 uses
-  %15 = fcmp olt float %.010.i.i.i131, 0.000000e+00
-  %.sroa.speculated5.i.i132 = select i1 %15, float %.010.i.i.i131, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i133 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i132, i64 0
+  %.010.i.i.i131 = phi float [ %i.az, %bb.g ], [ +inf, %bb.f ] ; 2 uses
   %i.ba = fcmp ogt float %.010.i.i.i131, 0.000000e+00
   %.sroa.speculated.i.i134 = select i1 %i.ba, float %.010.i.i.i131, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i135 = insertelement <2 x float> %.sroa.019.0.vec.insert.i133, float %.sroa.speculated.i.i134, i64 1
+  %.sroa.019.4.vec.insert.i135 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i134, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit136
 
 bb.h:                                             ; preds = %_ZN4pbrt3SqrENS_8IntervalE.exit
@@ -1959,19 +1926,16 @@ bb.p:                                             ; preds = %_ZN4pbrtmlEfNS_8Int
 bb.q:                                             ; preds = %bb.p
   %i.dh = fcmp oeq float %i.dg, 0.000000e+00
   %i.di = bitcast float %i.dg to i32
-  %i.dj = add nuw i32 %i.di, 1
+  %i.dj = add nuw nsw i32 %i.di, 1
   %i.dk = bitcast i32 %i.dj to float
   %i.dl = select i1 %i.dh, float 1.401300e-45, float %i.dk
   br label %_ZN4pbrt10MulRoundUpEff.exit.i200
 
 _ZN4pbrt10MulRoundUpEff.exit.i200:                ; preds = %bb.q, %bb.p
-  %.010.i.i.i201 = phi float [ %i.dl, %bb.q ], [ +inf, %bb.p ] ; 4 uses
-  %16 = fcmp olt float %.010.i.i.i201, 0.000000e+00
-  %.sroa.speculated5.i.i202 = select i1 %16, float %.010.i.i.i201, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i203 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i202, i64 0
+  %.010.i.i.i201 = phi float [ %i.dl, %bb.q ], [ +inf, %bb.p ] ; 2 uses
   %i.dm = fcmp ogt float %.010.i.i.i201, 0.000000e+00
   %.sroa.speculated.i.i204 = select i1 %i.dm, float %.010.i.i.i201, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i205 = insertelement <2 x float> %.sroa.019.0.vec.insert.i203, float %.sroa.speculated.i.i204, i64 1
+  %.sroa.019.4.vec.insert.i205 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i204, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit206
 
 bb.r:                                             ; preds = %_ZN4pbrtmlEfNS_8IntervalE.exit
@@ -2030,19 +1994,16 @@ bb.t:                                             ; preds = %_ZN4pbrt3SqrENS_8In
 bb.u:                                             ; preds = %bb.t
   %i.eg = fcmp oeq float %i.ef, 0.000000e+00
   %i.eh = bitcast float %i.ef to i32
-  %i.ei = add nuw i32 %i.eh, 1
+  %i.ei = add nuw nsw i32 %i.eh, 1
   %i.ej = bitcast i32 %i.ei to float
   %i.ek = select i1 %i.eg, float 1.401300e-45, float %i.ej
   br label %_ZN4pbrt10MulRoundUpEff.exit.i226
 
 _ZN4pbrt10MulRoundUpEff.exit.i226:                ; preds = %bb.u, %bb.t
-  %.010.i.i.i227 = phi float [ %i.ek, %bb.u ], [ +inf, %bb.t ] ; 4 uses
-  %17 = fcmp olt float %.010.i.i.i227, 0.000000e+00
-  %.sroa.speculated5.i.i228 = select i1 %17, float %.010.i.i.i227, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i229 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i228, i64 0
+  %.010.i.i.i227 = phi float [ %i.ek, %bb.u ], [ +inf, %bb.t ] ; 2 uses
   %i.el = fcmp ogt float %.010.i.i.i227, 0.000000e+00
   %.sroa.speculated.i.i230 = select i1 %i.el, float %.010.i.i.i227, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i231 = insertelement <2 x float> %.sroa.019.0.vec.insert.i229, float %.sroa.speculated.i.i230, i64 1
+  %.sroa.019.4.vec.insert.i231 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i230, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit232
 
 bb.v:                                             ; preds = %_ZN4pbrt3SqrENS_8IntervalE.exit206
@@ -2342,19 +2303,16 @@ bb.aj:                                            ; preds = %_ZNK4pbrt8Intervalm
 bb.ak:                                            ; preds = %bb.aj
   %i.ij = fcmp oeq float %i.ii, 0.000000e+00
   %i.ik = bitcast float %i.ii to i32
-  %i.il = add nuw i32 %i.ik, 1
+  %i.il = add nuw nsw i32 %i.ik, 1
   %i.im = bitcast i32 %i.il to float
   %i.in = select i1 %i.ij, float 1.401300e-45, float %i.im
   br label %_ZN4pbrt10MulRoundUpEff.exit.i357
 
 _ZN4pbrt10MulRoundUpEff.exit.i357:                ; preds = %bb.ak, %bb.aj
-  %.010.i.i.i358 = phi float [ %i.in, %bb.ak ], [ +inf, %bb.aj ] ; 4 uses
-  %18 = fcmp olt float %.010.i.i.i358, 0.000000e+00
-  %.sroa.speculated5.i.i359 = select i1 %18, float %.010.i.i.i358, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i360 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i359, i64 0
+  %.010.i.i.i358 = phi float [ %i.in, %bb.ak ], [ +inf, %bb.aj ] ; 2 uses
   %i.io = fcmp ogt float %.010.i.i.i358, 0.000000e+00
   %.sroa.speculated.i.i361 = select i1 %i.io, float %.010.i.i.i358, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i362 = insertelement <2 x float> %.sroa.019.0.vec.insert.i360, float %.sroa.speculated.i.i361, i64 1
+  %.sroa.019.4.vec.insert.i362 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i361, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit363
 
 bb.al:                                            ; preds = %_ZNK4pbrt8IntervalmiES0_.exit337
@@ -2410,19 +2368,16 @@ bb.an:                                            ; preds = %_ZN4pbrt3SqrENS_8In
 bb.ao:                                            ; preds = %bb.an
   %i.ji = fcmp oeq float %i.jh, 0.000000e+00
   %i.jj = bitcast float %i.jh to i32
-  %i.jk = add nuw i32 %i.jj, 1
+  %i.jk = add nuw nsw i32 %i.jj, 1
   %i.jl = bitcast i32 %i.jk to float
   %i.jm = select i1 %i.ji, float 1.401300e-45, float %i.jl
   br label %_ZN4pbrt10MulRoundUpEff.exit.i383
 
 _ZN4pbrt10MulRoundUpEff.exit.i383:                ; preds = %bb.ao, %bb.an
-  %.010.i.i.i384 = phi float [ %i.jm, %bb.ao ], [ +inf, %bb.an ] ; 4 uses
-  %19 = fcmp olt float %.010.i.i.i384, 0.000000e+00
-  %.sroa.speculated5.i.i385 = select i1 %19, float %.010.i.i.i384, float 0.000000e+00
-  %.sroa.019.0.vec.insert.i386 = insertelement <2 x float> poison, float %.sroa.speculated5.i.i385, i64 0
+  %.010.i.i.i384 = phi float [ %i.jm, %bb.ao ], [ +inf, %bb.an ] ; 2 uses
   %i.jn = fcmp ogt float %.010.i.i.i384, 0.000000e+00
   %.sroa.speculated.i.i387 = select i1 %i.jn, float %.010.i.i.i384, float 0.000000e+00
-  %.sroa.019.4.vec.insert.i388 = insertelement <2 x float> %.sroa.019.0.vec.insert.i386, float %.sroa.speculated.i.i387, i64 1
+  %.sroa.019.4.vec.insert.i388 = insertelement <2 x float> <float 0.000000e+00, float poison>, float %.sroa.speculated.i.i387, i64 1
   br label %_ZN4pbrt3SqrENS_8IntervalE.exit389
 
 bb.ap:                                            ; preds = %_ZN4pbrt3SqrENS_8IntervalE.exit363

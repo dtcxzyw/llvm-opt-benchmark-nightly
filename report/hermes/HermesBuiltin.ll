@@ -204,7 +204,7 @@ _ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.ex
   %i.bv = phi ptr [ %i.br, %bb.l ], [ %.pre126.i, %bb.m ]
   %i.bw = phi ptr [ %i.bt, %bb.l ], [ %.pre124.i, %bb.m ] ; 4 uses
   %i.bx = phi ptr [ %i.bn, %bb.l ], [ %.pre.i, %bb.m ] ; 3 uses
-  %.0.i.i.i.i.i.i.i = phi ptr [ %i.bp, %bb.l ], [ %i.bu, %bb.m ] ; 8 uses
+  %.0.i.i.i.i.i.i.i = phi ptr [ %i.bp, %bb.l ], [ %i.bu, %bb.m ] ; 7 uses
   %i.by = icmp ult ptr %i.bw, %i.bv
   br i1 %i.by, label %bb.n, label %bb.o, !prof !41
 
@@ -340,7 +340,7 @@ _ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i: ; preds = %bb.t, %bb.s
     i8 5, label %bb.z
     i8 13, label %bb.z
     i8 6, label %bb.aa
-    i8 14, label %.sink.split.i
+    i8 14, label %bb.ad
     i8 7, label %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.thread.i
     i8 15, label %bb.ab
   ]
@@ -351,21 +351,21 @@ bb.u:                                             ; preds = %_ZNK6hermes2vm9Arra
   %i.eg = add i64 %i.ef, %i.cw
   %i.eh = or i64 %i.eg, -281474976710656
   %i.ei = select i1 %.not.i.i.i.i.i.i, i64 -281474976710656, i64 %i.eh
-  br label %.sink.split.i
+  br label %bb.ad
 
 bb.v:                                             ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
   %i.ej = and i32 %.sroa.0.0.i.i.i, -8
   %i.ek = zext i32 %i.ej to i64
   %i.el = add i64 %i.ek, %i.cw
   %i.em = or i64 %i.el, -562949953421312
-  br label %.sink.split.i
+  br label %bb.ad
 
 bb.w:                                             ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
   %i.en = and i32 %.sroa.0.0.i.i.i, -8
   %i.eo = zext i32 %i.en to i64
   %i.ep = add i64 %i.eo, %i.cw
   %i.eq = or i64 %i.ep, -844424930131968
-  br label %.sink.split.i
+  br label %bb.ad
 
 bb.x:                                             ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
   %i.er = and i32 %.sroa.0.0.i.i.i, -8
@@ -375,7 +375,7 @@ bb.x:                                             ; preds = %_ZNK6hermes2vm9Arra
   %i.ev = getelementptr inbounds nuw i8, ptr %i.eu, i64 8
   %i.ew = load double, ptr %i.ev, align 8, !tbaa !92 ; 2 uses
   %i.ex = fcmp uno double %i.ew, 0.000000e+00
-  br i1 %i.ex, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread103.i, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i, !prof !33
+  br i1 %i.ex, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread103.i, !prof !33
 
 bb.y:                                             ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
   %i.ey = ashr i32 %.sroa.0.0.i.i.i, 3
@@ -386,50 +386,41 @@ bb.z:                                             ; preds = %_ZNK6hermes2vm9Arra
   %i.fa = lshr i32 %.sroa.0.0.i.i.i, 3
   %i.fb = zext nneg i32 %i.fa to i64
   %i.fc = or disjoint i64 %i.fb, -1266637395197952
-  br label %.sink.split.i
+  br label %bb.ad
 
 bb.aa:                                            ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
   %i.fd = icmp ugt i32 %.sroa.0.0.i.i.i, 15
   %i.fe = zext i1 %i.fd to i64
   %i.ff = or disjoint i64 %i.fe, -1407374883553280
-  br label %.sink.split.i
+  br label %bb.ad
 
 _ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.thread.i: ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i, %bb.r
-  br label %.sink.split.i
+  br label %bb.ad
 
 bb.ab:                                            ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
-  br label %.sink.split.i
+  br label %bb.ad
 
 default.unreachable:                              ; preds = %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
   unreachable
 
 _ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread103.i: ; preds = %bb.x
-  store i64 9221120237041090560, ptr %.0.i.i.i.i.i.i.i, align 8, !tbaa !32
-  br label %16
+  br label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i
 
-_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i: ; preds = %bb.y, %bb.x
-  %.sroa.05.0.i.in.i = phi double [ %i.ew, %bb.x ], [ %i.ez, %bb.y ] ; 2 uses
-  %.sroa.05.0.i.i = bitcast double %.sroa.05.0.i.in.i to i64
-  store double %.sroa.05.0.i.in.i, ptr %.0.i.i.i.i.i.i.i, align 8, !tbaa !32
-  %15 = icmp ult i64 %.sroa.05.0.i.i, -1970324836974592
-  br i1 %15, label %16, label %bb.ad
+_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i: ; preds = %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread103.i, %bb.y, %bb.x
+  %storemerge.i = phi double [ %i.ew, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread103.i ], [ %i.ez, %bb.y ], [ +qnan, %bb.x ]
+  store double %storemerge.i, ptr %.0.i.i.i.i.i.i.i, align 8, !tbaa !32
+  %15 = call ptr @_ZN6hermes2vm12toString_RJSERNS0_7RuntimeENS0_6HandleINS0_11HermesValueEEE(ptr noundef nonnull align 8 dereferenceable(9816) %1, ptr nonnull %.0.i.i.i.i.i.i.i) #10 ; 2 uses
+  %.not118.i = icmp eq ptr %15, inttoptr (i64 -1 to ptr)
+  br i1 %.not118.i, label %.thread.i, label %bb.ac, !prof !33
 
-16:                                               ; preds = %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread103.i
-  %17 = call ptr @_ZN6hermes2vm12toString_RJSERNS0_7RuntimeENS0_6HandleINS0_11HermesValueEEE(ptr noundef nonnull align 8 dereferenceable(9816) %1, ptr nonnull %.0.i.i.i.i.i.i.i) #10 ; 2 uses
-  %.not116.i = icmp eq ptr %17, inttoptr (i64 -1 to ptr)
-  br i1 %.not116.i, label %.thread.i, label %bb.ac, !prof !33
-
-bb.ac:                                            ; preds = %16
-  %i.fg = ptrtoint ptr %17 to i64
+bb.ac:                                            ; preds = %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i
+  %i.fg = ptrtoint ptr %15 to i64
   %i.fh = or i64 %i.fg, -844424930131968
-  br label %.sink.split.i
-
-.sink.split.i:                                    ; preds = %bb.ac, %bb.ab, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.thread.i, %bb.aa, %bb.z, %bb.w, %bb.v, %bb.u, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
-  %.sink.i = phi i64 [ %i.fh, %bb.ac ], [ -1688849860263936, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i ], [ -1970324836974592, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.thread.i ], [ -1548112371908608, %bb.ab ], [ %i.ff, %bb.aa ], [ %i.fc, %bb.z ], [ %i.eq, %bb.w ], [ %i.em, %bb.v ], [ %i.ei, %bb.u ]
-  store i64 %.sink.i, ptr %.0.i.i.i.i.i.i.i, align 8, !tbaa !32
   br label %bb.ad
 
-bb.ad:                                            ; preds = %.sink.split.i, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i
+bb.ad:                                            ; preds = %bb.ac, %bb.ab, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.thread.i, %bb.aa, %bb.z, %bb.w, %bb.v, %bb.u, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i
+  %storemerge127.i = phi i64 [ %i.fh, %bb.ac ], [ -1688849860263936, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.i ], [ -1970324836974592, %_ZNK6hermes2vm9ArrayImpl2atERNS0_7RuntimeEj.exit.thread.i ], [ -1548112371908608, %bb.ab ], [ %i.ff, %bb.aa ], [ %i.fc, %bb.z ], [ %i.eq, %bb.w ], [ %i.em, %bb.v ], [ %i.ei, %bb.u ]
+  store i64 %storemerge127.i, ptr %.0.i.i.i.i.i.i.i, align 8, !tbaa !32
   %i.fi = load i64, ptr %.sroa.03.0.i22, align 8, !tbaa !32 ; 2 uses
   %i.fj = icmp ugt i64 %i.fi, -844424930131969
   %i.fk = and i64 %i.fi, 281474976710655
@@ -516,10 +507,10 @@ bb.am:                                            ; preds = %bb.al, %bb.af
   %.sroa.0.0.copyload.i68.i = load i64, ptr %.sroa.07.0.copyload, align 8, !tbaa !30
   br label %.thread.i
 
-.thread.i:                                        ; preds = %16, %.critedge45.i, %.critedge.i, %.thread107.i
-  %.pre-phi.i = phi i64 [ %.pre131.pre-phi.i, %.critedge45.i ], [ %i.cu, %.critedge.i ], [ %i.cu, %.thread107.i ], [ %i.cu, %16 ]
-  %.sroa.099.10.i = phi i32 [ 1, %.critedge45.i ], [ 0, %.critedge.i ], [ 0, %.thread107.i ], [ 0, %16 ]
-  %.sroa.7100.0.i = phi i64 [ %.sroa.0.0.copyload.i68.i, %.critedge45.i ], [ undef, %.critedge.i ], [ undef, %.thread107.i ], [ undef, %16 ]
+.thread.i:                                        ; preds = %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i, %.critedge45.i, %.critedge.i, %.thread107.i
+  %.pre-phi.i = phi i64 [ %.pre131.pre-phi.i, %.critedge45.i ], [ %i.cu, %.critedge.i ], [ %i.cu, %.thread107.i ], [ %i.cu, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i ]
+  %.sroa.099.10.i = phi i32 [ 1, %.critedge45.i ], [ 0, %.critedge.i ], [ 0, %.thread107.i ], [ 0, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i ]
+  %.sroa.7100.0.i = phi i64 [ %.sroa.0.0.copyload.i68.i, %.critedge45.i ], [ undef, %.critedge.i ], [ undef, %.thread107.i ], [ undef, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.i ]
   %i.gg = getelementptr inbounds nuw i8, ptr %i.cl, i64 144
   %i.gh = load ptr, ptr %i.gg, align 8, !tbaa !55
   %i.gi = getelementptr inbounds nuw [8 x i8], ptr %i.gh, i64 %.pre-phi.i

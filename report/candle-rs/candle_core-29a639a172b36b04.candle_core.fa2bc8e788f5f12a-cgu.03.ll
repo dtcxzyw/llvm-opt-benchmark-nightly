@@ -204,7 +204,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = ptrtoint ptr %i.c to i64                 ; 2 uses
   %i.f = ptrtoint ptr %i.a to i64                 ; 2 uses
-  %i.g = sub i64 %i.e, %i.f                       ; 4 uses
+  %i.g = sub nuw i64 %i.e, %i.f                   ; 4 uses
   %min.iters.check = icmp ult i64 %i.g, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
@@ -231,21 +231,18 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.p = getelementptr inbounds nuw i8, ptr %i.a, i64 %index
   %wide.load = load <8 x i8>, ptr %i.p, align 1, !alias.scope !4727, !noalias !4728
   %i.q = uitofp <8 x i8> %wide.load to <8 x float>
-  %i.r = bitcast <8 x float> %i.q to <8 x i32>    ; 4 uses
-  %2 = icmp samesign ugt <8 x i32> %i.r, splat (i32 2139095040)
+  %i.r = bitcast <8 x float> %i.q to <8 x i32>    ; 3 uses
   %i.s = and <8 x i32> %i.r, splat (i32 32768)
   %i.t = icmp ne <8 x i32> %i.s, zeroinitializer
   %i.u = and <8 x i32> %i.r, splat (i32 98303)
   %i.v = icmp ne <8 x i32> %i.u, zeroinitializer
   %i.w = and <8 x i1> %i.t, %i.v
   %i.x = lshr <8 x i32> %i.r, splat (i32 16)
-  %i.y = trunc nuw nsw <8 x i32> %i.x to <8 x i16> ; 2 uses
+  %i.y = trunc nuw nsw <8 x i32> %i.x to <8 x i16>
   %i.z = zext <8 x i1> %i.w to <8 x i16>
-  %i.aa = add nuw nsw <8 x i16> %i.z, %i.y
-  %3 = or <8 x i16> %i.y, splat (i16 64)
-  %predphi = select <8 x i1> %2, <8 x i16> %3, <8 x i16> %i.aa
+  %i.aa = add nuw <8 x i16> %i.z, %i.y
   %i.ab = getelementptr [2 x i8], ptr %i.o, i64 %index
-  store <8 x i16> %predphi, ptr %i.ab, align 2, !alias.scope !4729, !noalias !4730
+  store <8 x i16> %i.aa, ptr %i.ab, align 2, !alias.scope !4729, !noalias !4730
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.ac = icmp eq i64 %index.next, %n.vec
   br i1 %i.ac, label %middle.block, label %vector.body, !llvm.loop !4725
@@ -257,47 +254,33 @@ middle.block:                                     ; preds = %vector.body
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %bb.b, %middle.block
   %.ph = phi i64 [ %.sroa.5.0.copyload, %vector.memcheck ], [ %.sroa.5.0.copyload, %bb.b ], [ %i.n, %middle.block ]
   %.sroa.01.0.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.b ], [ %n.vec, %middle.block ]
-  br label %scalar.ph
+  br label %bb.c
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %13
-  %4 = phi i64 [ %15, %13 ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
-  %.sroa.01.0.i = phi i64 [ %16, %13 ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 %.sroa.01.0.i
-  %.val15.i = load i8, ptr %5, align 1, !noalias !4728, !noundef !4
-  %6 = uitofp i8 %.val15.i to float
-  %7 = bitcast float %6 to i32                    ; 5 uses
-  %8 = icmp samesign ugt i32 %7, 2139095040
-  br i1 %8, label %9, label %bb.c
-
-bb.c:                                             ; preds = %scalar.ph
-  %i.ad = and i32 %7, 32768
+bb.c:                                             ; preds = %scalar.ph.preheader, %bb.c
+  %2 = phi i64 [ %7, %bb.c ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
+  %.sroa.01.0.i = phi i64 [ %8, %bb.c ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 %.sroa.01.0.i
+  %.val15.i = load i8, ptr %3, align 1, !noalias !4728, !noundef !4
+  %4 = uitofp i8 %.val15.i to float
+  %5 = bitcast float %4 to i32                    ; 3 uses
+  %i.ad = and i32 %5, 32768
   %i.ae = icmp ne i32 %i.ad, 0
-  %i.af = and i32 %7, 98303
+  %i.af = and i32 %5, 98303
   %i.ag = icmp ne i32 %i.af, 0
   %or.cond.not.i.i.i.i = and i1 %i.ae, %i.ag
-  %i.ah = lshr i32 %7, 16
+  %i.ah = lshr i32 %5, 16
   %i.ai = trunc nuw nsw i32 %i.ah to i16
   %i.aj = zext i1 %or.cond.not.i.i.i.i to i16
-  %spec.select.i.i.i.i = add nuw nsw i16 %i.aj, %i.ai
-  br label %13
+  %spec.select.i.i.i.i = add nuw i16 %i.aj, %i.ai
+  %6 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %2
+  store i16 %spec.select.i.i.i.i, ptr %6, align 2, !noalias !4731
+  %7 = add i64 %2, 1                              ; 2 uses
+  %8 = add nuw i64 %.sroa.01.0.i, 1               ; 2 uses
+  %9 = icmp eq i64 %8, %i.g
+  br i1 %9, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterhENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRhNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maphB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtype0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5I_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %bb.c, !llvm.loop !4726
 
-9:                                                ; preds = %scalar.ph
-  %10 = lshr i32 %7, 16
-  %11 = trunc nuw nsw i32 %10 to i16
-  %12 = or i16 %11, 64
-  br label %13
-
-13:                                               ; preds = %9, %bb.c
-  %.sroa.0.0.i.i.i.i = phi i16 [ %12, %9 ], [ %spec.select.i.i.i.i, %bb.c ]
-  %14 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %4
-  store i16 %.sroa.0.0.i.i.i.i, ptr %14, align 2, !noalias !4731
-  %15 = add i64 %4, 1                             ; 2 uses
-  %16 = add nuw i64 %.sroa.01.0.i, 1              ; 2 uses
-  %17 = icmp eq i64 %16, %i.g
-  br i1 %17, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterhENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRhNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maphB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtype0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5I_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %scalar.ph, !llvm.loop !4726
-
-_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterhENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRhNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maphB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtype0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5I_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %13, %middle.block, %bb.a
-  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.n, %middle.block ], [ %15, %13 ]
+_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterhENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRhNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maphB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtype0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5I_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %bb.c, %middle.block, %bb.a
+  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.n, %middle.block ], [ %7, %bb.c ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
   store i64 %storemerge, ptr %.sroa.0.0.copyload, align 8, !noalias !4728
   ret void
@@ -700,12 +683,12 @@ _RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable
 define hidden void @_RINvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB6_3MapINtNtNtBc_5slice4iter4IterlENCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maplNtNtCsdsILkMb8ZHY_4half6bfloat4bf16NCNvXss_B1w_NtB1w_10CpuStorageNtNtB1y_7backend14BackendStorage8to_dtypes1p_0E0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB4j_8for_each4callB2t_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5z_3VecB2t_E14extend_trustedBN_E0E0EB1y_(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4 ; 6 uses
+  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !nonnull !4, !noundef !4 ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !nonnull !4, !noundef !4 ; 3 uses
   %.sroa.0.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 7 uses
+  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 6 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 4 uses
   %i.d = icmp eq ptr %i.a, %i.c
@@ -714,53 +697,61 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = ptrtoint ptr %i.c to i64
   %i.f = ptrtoint ptr %i.a to i64
-  %i.g = sub i64 %i.e, %i.f                       ; 3 uses
-  %i.h = lshr i64 %i.g, 2                         ; 4 uses
-  %min.iters.check = icmp ult i64 %i.g, 16
+  %i.g = sub nuw i64 %i.e, %i.f                   ; 3 uses
+  %i.h = lshr exact i64 %i.g, 2                   ; 3 uses
+  %min.iters.check = icmp ult i64 %i.g, 32
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.b
-  %i.i = shl i64 %.sroa.5.0.copyload, 1
+  %i.i = shl i64 %.sroa.5.0.copyload, 1           ; 2 uses
   %i.j = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %i.i
-  %2 = add i64 %.sroa.5.0.copyload, %i.h
-  %3 = shl i64 %2, 1
-  %i.k = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %3
-  %4 = and i64 %i.g, -4
-  %i.l = getelementptr i8, ptr %i.a, i64 %4
-  %bound0 = icmp ult ptr %i.j, %i.l
-  %bound1 = icmp ult ptr %i.a, %i.k
+  %2 = lshr exact i64 %i.g, 1
+  %i.k = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %i.i
+  %i.l = getelementptr i8, ptr %i.k, i64 %2
+  %bound0 = icmp ult ptr %i.j, %i.c
+  %bound1 = icmp ult ptr %i.a, %i.l
   %found.conflict = and i1 %bound0, %bound1
   br i1 %found.conflict, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
-  %n.vec = and i64 %i.h, 4611686018427387900      ; 4 uses
+  %n.vec = and i64 %i.h, 4611686018427387896      ; 4 uses
   %i.m = add i64 %.sroa.5.0.copyload, %n.vec      ; 2 uses
   %i.n = getelementptr [2 x i8], ptr %.sroa.7.0.copyload, i64 %.sroa.5.0.copyload
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
-  %i.o = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %index
-  %wide.load.a = load <4 x i32>, ptr %i.o, align 4, !alias.scope !5053, !noalias !5054
-  %i.p = sitofp <4 x i32> %wide.load.a to <4 x float> ; 2 uses
+  %i.o = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %index ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.o, i64 16
+  %wide.load = load <4 x i32>, ptr %i.o, align 4, !alias.scope !5053, !noalias !5054
+  %wide.load.a = load <4 x i32>, ptr %3, align 4, !alias.scope !5053, !noalias !5054
+  %i.p = sitofp <4 x i32> %wide.load to <4 x float>
+  %4 = sitofp <4 x i32> %wide.load.a to <4 x float>
   %5 = bitcast <4 x float> %i.p to <4 x i32>      ; 3 uses
-  %6 = tail call <4 x float> @llvm.fabs.v4f32(<4 x float> %i.p)
-  %i.q = bitcast <4 x float> %6 to <4 x i32>
-  %7 = icmp samesign ugt <4 x i32> %i.q, splat (i32 2139095040)
-  %i.r = and <4 x i32> %5, splat (i32 32768)
+  %i.q = bitcast <4 x float> %4 to <4 x i32>      ; 3 uses
+  %6 = and <4 x i32> %5, splat (i32 32768)
+  %i.r = and <4 x i32> %i.q, splat (i32 32768)
+  %7 = icmp ne <4 x i32> %6, zeroinitializer
   %i.s = icmp ne <4 x i32> %i.r, zeroinitializer
-  %i.t = and <4 x i32> %5, splat (i32 98303)
+  %8 = and <4 x i32> %5, splat (i32 98303)
+  %i.t = and <4 x i32> %i.q, splat (i32 98303)
+  %9 = icmp ne <4 x i32> %8, zeroinitializer
   %i.u = icmp ne <4 x i32> %i.t, zeroinitializer
+  %10 = and <4 x i1> %7, %9
   %i.v = and <4 x i1> %i.s, %i.u
-  %i.w = lshr <4 x i32> %5, splat (i32 16)
-  %i.x = trunc nuw <4 x i32> %i.w to <4 x i16>    ; 2 uses
+  %11 = lshr <4 x i32> %5, splat (i32 16)
+  %i.w = lshr <4 x i32> %i.q, splat (i32 16)
+  %12 = trunc nuw <4 x i32> %11 to <4 x i16>
+  %i.x = trunc nuw <4 x i32> %i.w to <4 x i16>
+  %13 = zext <4 x i1> %10 to <4 x i16>
   %i.y = zext <4 x i1> %i.v to <4 x i16>
+  %14 = add <4 x i16> %13, %12
   %i.z = add <4 x i16> %i.y, %i.x
-  %8 = or <4 x i16> %i.x, splat (i16 64)
-  %predphi = select <4 x i1> %7, <4 x i16> %8, <4 x i16> %i.z
-  %9 = getelementptr [2 x i8], ptr %i.n, i64 %index
-  store <4 x i16> %predphi, ptr %9, align 2, !alias.scope !5055, !noalias !5056
-  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %15 = getelementptr [2 x i8], ptr %i.n, i64 %index ; 2 uses
+  %16 = getelementptr inbounds nuw i8, ptr %15, i64 8
+  store <4 x i16> %14, ptr %15, align 2, !alias.scope !5055, !noalias !5056
+  store <4 x i16> %i.z, ptr %16, align 2, !alias.scope !5055, !noalias !5056
+  %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.aa = icmp eq i64 %index.next, %n.vec
   br i1 %i.aa, label %middle.block, label %vector.body, !llvm.loop !5051
 
@@ -771,49 +762,33 @@ middle.block:                                     ; preds = %vector.body
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %bb.b, %middle.block
   %.ph = phi i64 [ %.sroa.5.0.copyload, %vector.memcheck ], [ %.sroa.5.0.copyload, %bb.b ], [ %i.m, %middle.block ]
   %.sroa.01.0.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.b ], [ %n.vec, %middle.block ]
-  br label %scalar.ph
+  br label %bb.c
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %21
-  %10 = phi i64 [ %23, %21 ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
-  %.sroa.01.0.i = phi i64 [ %24, %21 ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
-  %11 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.sroa.01.0.i
-  %.val15.i = load i32, ptr %11, align 4, !noalias !5054, !noundef !4
-  %12 = sitofp i32 %.val15.i to float             ; 2 uses
-  %13 = bitcast float %12 to i32                  ; 4 uses
-  %14 = tail call float @llvm.fabs.f32(float %12)
-  %15 = bitcast float %14 to i32
-  %16 = icmp samesign ugt i32 %15, 2139095040
-  br i1 %16, label %17, label %bb.c
-
-bb.c:                                             ; preds = %scalar.ph
-  %i.ab = and i32 %13, 32768
+bb.c:                                             ; preds = %scalar.ph.preheader, %bb.c
+  %17 = phi i64 [ %22, %bb.c ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
+  %.sroa.01.0.i = phi i64 [ %23, %bb.c ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
+  %18 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.sroa.01.0.i
+  %.val15.i = load i32, ptr %18, align 4, !noalias !5054, !noundef !4
+  %19 = sitofp i32 %.val15.i to float
+  %20 = bitcast float %19 to i32                  ; 3 uses
+  %i.ab = and i32 %20, 32768
   %i.ac = icmp ne i32 %i.ab, 0
-  %i.ad = and i32 %13, 98303
+  %i.ad = and i32 %20, 98303
   %i.ae = icmp ne i32 %i.ad, 0
   %or.cond.not.i.i.i.i = and i1 %i.ac, %i.ae
-  %i.af = lshr i32 %13, 16
+  %i.af = lshr i32 %20, 16
   %i.ag = trunc nuw i32 %i.af to i16
   %i.ah = zext i1 %or.cond.not.i.i.i.i to i16
   %spec.select.i.i.i.i = add i16 %i.ah, %i.ag
-  br label %21
+  %21 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %17
+  store i16 %spec.select.i.i.i.i, ptr %21, align 2, !noalias !5057
+  %22 = add i64 %17, 1                            ; 2 uses
+  %23 = add nuw i64 %.sroa.01.0.i, 1              ; 2 uses
+  %24 = icmp eq i64 %23, %i.h
+  br i1 %24, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRlNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maplB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1p_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %bb.c, !llvm.loop !5052
 
-17:                                               ; preds = %scalar.ph
-  %18 = lshr i32 %13, 16
-  %19 = trunc nuw i32 %18 to i16
-  %20 = or i16 %19, 64
-  br label %21
-
-21:                                               ; preds = %17, %bb.c
-  %.sroa.0.0.i.i.i.i = phi i16 [ %20, %17 ], [ %spec.select.i.i.i.i, %bb.c ]
-  %22 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %10
-  store i16 %.sroa.0.0.i.i.i.i, ptr %22, align 2, !noalias !5057
-  %23 = add i64 %10, 1                            ; 2 uses
-  %24 = add nuw i64 %.sroa.01.0.i, 1              ; 2 uses
-  %25 = icmp eq i64 %24, %i.h
-  br i1 %25, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRlNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maplB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1p_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %scalar.ph, !llvm.loop !5052
-
-_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRlNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maplB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1p_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %21, %middle.block, %bb.a
-  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.m, %middle.block ], [ %23, %21 ]
+_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterlENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRlNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_maplB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1p_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %bb.c, %middle.block, %bb.a
+  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.m, %middle.block ], [ %22, %bb.c ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
   store i64 %storemerge, ptr %.sroa.0.0.copyload, align 8, !noalias !5054
   ret void
@@ -1216,12 +1191,12 @@ _RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable
 define hidden void @_RINvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB6_3MapINtNtNtBc_5slice4iter4ItermENCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapmNtNtCsdsILkMb8ZHY_4half6bfloat4bf16NCNvXss_B1w_NtB1w_10CpuStorageNtNtB1y_7backend14BackendStorage8to_dtypes_0E0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB4h_8for_each4callB2t_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5x_3VecB2t_E14extend_trustedBN_E0E0EB1y_(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4 ; 6 uses
+  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !nonnull !4, !noundef !4 ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !nonnull !4, !noundef !4 ; 3 uses
   %.sroa.0.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 7 uses
+  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 6 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 4 uses
   %i.d = icmp eq ptr %i.a, %i.c
@@ -1230,21 +1205,19 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = ptrtoint ptr %i.c to i64
   %i.f = ptrtoint ptr %i.a to i64
-  %i.g = sub i64 %i.e, %i.f                       ; 3 uses
-  %i.h = lshr i64 %i.g, 2                         ; 4 uses
+  %i.g = sub nuw i64 %i.e, %i.f                   ; 3 uses
+  %i.h = lshr exact i64 %i.g, 2                   ; 3 uses
   %min.iters.check = icmp ult i64 %i.g, 32
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.b
-  %i.i = shl i64 %.sroa.5.0.copyload, 1
+  %i.i = shl i64 %.sroa.5.0.copyload, 1           ; 2 uses
   %i.j = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %i.i
-  %2 = add i64 %.sroa.5.0.copyload, %i.h
-  %3 = shl i64 %2, 1
-  %i.k = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %3
-  %4 = and i64 %i.g, -4
-  %i.l = getelementptr i8, ptr %i.a, i64 %4
-  %bound0 = icmp ult ptr %i.j, %i.l
-  %bound1 = icmp ult ptr %i.a, %i.k
+  %2 = lshr exact i64 %i.g, 1
+  %i.k = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %i.i
+  %i.l = getelementptr i8, ptr %i.k, i64 %2
+  %bound0 = icmp ult ptr %i.j, %i.c
+  %bound1 = icmp ult ptr %i.a, %i.l
   %found.conflict = and i1 %bound0, %bound1
   br i1 %found.conflict, label %scalar.ph.preheader, label %vector.ph
 
@@ -1259,21 +1232,18 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.o = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %index
   %wide.load = load <4 x i32>, ptr %i.o, align 4, !alias.scope !5340, !noalias !5341
   %i.p = uitofp <4 x i32> %wide.load to <4 x float>
-  %i.q = bitcast <4 x float> %i.p to <4 x i32>    ; 4 uses
-  %5 = icmp samesign ugt <4 x i32> %i.q, splat (i32 2139095040)
+  %i.q = bitcast <4 x float> %i.p to <4 x i32>    ; 3 uses
   %i.r = and <4 x i32> %i.q, splat (i32 32768)
   %i.s = icmp ne <4 x i32> %i.r, zeroinitializer
   %i.t = and <4 x i32> %i.q, splat (i32 98303)
   %i.u = icmp ne <4 x i32> %i.t, zeroinitializer
   %i.v = and <4 x i1> %i.s, %i.u
   %i.w = lshr <4 x i32> %i.q, splat (i32 16)
-  %i.x = trunc nuw nsw <4 x i32> %i.w to <4 x i16> ; 2 uses
+  %i.x = trunc nuw nsw <4 x i32> %i.w to <4 x i16>
   %i.y = zext <4 x i1> %i.v to <4 x i16>
-  %i.z = add nuw nsw <4 x i16> %i.y, %i.x
-  %6 = or <4 x i16> %i.x, splat (i16 64)
-  %predphi = select <4 x i1> %5, <4 x i16> %6, <4 x i16> %i.z
+  %i.z = add nuw <4 x i16> %i.y, %i.x
   %i.aa = getelementptr [2 x i8], ptr %i.n, i64 %index
-  store <4 x i16> %predphi, ptr %i.aa, align 2, !alias.scope !5342, !noalias !5343
+  store <4 x i16> %i.z, ptr %i.aa, align 2, !alias.scope !5342, !noalias !5343
   %index.next = add nuw i64 %index, 4             ; 2 uses
   %i.ab = icmp eq i64 %index.next, %n.vec
   br i1 %i.ab, label %middle.block, label %vector.body, !llvm.loop !5338
@@ -1285,47 +1255,33 @@ middle.block:                                     ; preds = %vector.body
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %bb.b, %middle.block
   %.ph = phi i64 [ %.sroa.5.0.copyload, %vector.memcheck ], [ %.sroa.5.0.copyload, %bb.b ], [ %i.m, %middle.block ]
   %.sroa.01.0.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.b ], [ %n.vec, %middle.block ]
-  br label %scalar.ph
+  br label %bb.c
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %16
-  %7 = phi i64 [ %18, %16 ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
-  %.sroa.01.0.i = phi i64 [ %19, %16 ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
-  %8 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.sroa.01.0.i
-  %.val15.i = load i32, ptr %8, align 4, !noalias !5341, !noundef !4
-  %9 = uitofp i32 %.val15.i to float
-  %10 = bitcast float %9 to i32                   ; 5 uses
-  %11 = icmp samesign ugt i32 %10, 2139095040
-  br i1 %11, label %12, label %bb.c
-
-bb.c:                                             ; preds = %scalar.ph
-  %i.ac = and i32 %10, 32768
+bb.c:                                             ; preds = %scalar.ph.preheader, %bb.c
+  %3 = phi i64 [ %8, %bb.c ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
+  %.sroa.01.0.i = phi i64 [ %9, %bb.c ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.sroa.01.0.i
+  %.val15.i = load i32, ptr %4, align 4, !noalias !5341, !noundef !4
+  %5 = uitofp i32 %.val15.i to float
+  %6 = bitcast float %5 to i32                    ; 3 uses
+  %i.ac = and i32 %6, 32768
   %i.ad = icmp ne i32 %i.ac, 0
-  %i.ae = and i32 %10, 98303
+  %i.ae = and i32 %6, 98303
   %i.af = icmp ne i32 %i.ae, 0
   %or.cond.not.i.i.i.i = and i1 %i.ad, %i.af
-  %i.ag = lshr i32 %10, 16
+  %i.ag = lshr i32 %6, 16
   %i.ah = trunc nuw nsw i32 %i.ag to i16
   %i.ai = zext i1 %or.cond.not.i.i.i.i to i16
-  %spec.select.i.i.i.i = add nuw nsw i16 %i.ai, %i.ah
-  br label %16
+  %spec.select.i.i.i.i = add nuw i16 %i.ai, %i.ah
+  %7 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %3
+  store i16 %spec.select.i.i.i.i, ptr %7, align 2, !noalias !5344
+  %8 = add i64 %3, 1                              ; 2 uses
+  %9 = add nuw i64 %.sroa.01.0.i, 1               ; 2 uses
+  %10 = icmp eq i64 %9, %i.h
+  br i1 %10, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRmNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapmB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5K_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %bb.c, !llvm.loop !5339
 
-12:                                               ; preds = %scalar.ph
-  %13 = lshr i32 %10, 16
-  %14 = trunc nuw nsw i32 %13 to i16
-  %15 = or i16 %14, 64
-  br label %16
-
-16:                                               ; preds = %12, %bb.c
-  %.sroa.0.0.i.i.i.i = phi i16 [ %15, %12 ], [ %spec.select.i.i.i.i, %bb.c ]
-  %17 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %7
-  store i16 %.sroa.0.0.i.i.i.i, ptr %17, align 2, !noalias !5344
-  %18 = add i64 %7, 1                             ; 2 uses
-  %19 = add nuw i64 %.sroa.01.0.i, 1              ; 2 uses
-  %20 = icmp eq i64 %19, %i.h
-  br i1 %20, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRmNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapmB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5K_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %scalar.ph, !llvm.loop !5339
-
-_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRmNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapmB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5K_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %16, %middle.block, %bb.a
-  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.m, %middle.block ], [ %18, %16 ]
+_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItermENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRmNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapmB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5K_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %bb.c, %middle.block, %bb.a
+  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.m, %middle.block ], [ %8, %bb.c ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
   store i64 %storemerge, ptr %.sroa.0.0.copyload, align 8, !noalias !5341
   ret void
@@ -1728,8 +1684,8 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = ptrtoint ptr %i.c to i64
   %i.f = ptrtoint ptr %i.a to i64                 ; 2 uses
-  %i.g = sub i64 %i.e, %i.f                       ; 2 uses
-  %i.h = lshr i64 %i.g, 1                         ; 3 uses
+  %i.g = sub nuw i64 %i.e, %i.f                   ; 2 uses
+  %i.h = lshr exact i64 %i.g, 1                   ; 3 uses
   %min.iters.check = icmp ult i64 %i.g, 16
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
@@ -1750,24 +1706,19 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
   %i.n = getelementptr inbounds nuw [2 x i8], ptr %i.a, i64 %index
   %wide.load = load <8 x i16>, ptr %i.n, align 2, !noalias !5626
-  %i.o = sitofp <8 x i16> %wide.load to <8 x float> ; 2 uses
-  %2 = bitcast <8 x float> %i.o to <8 x i32>      ; 3 uses
-  %3 = tail call <8 x float> @llvm.fabs.v8f32(<8 x float> %i.o)
-  %i.p = bitcast <8 x float> %3 to <8 x i32>
-  %4 = icmp samesign ugt <8 x i32> %i.p, splat (i32 2139095040)
-  %i.q = and <8 x i32> %2, splat (i32 32768)
+  %i.o = sitofp <8 x i16> %wide.load to <8 x float>
+  %i.p = bitcast <8 x float> %i.o to <8 x i32>    ; 3 uses
+  %i.q = and <8 x i32> %i.p, splat (i32 32768)
   %i.r = icmp ne <8 x i32> %i.q, zeroinitializer
-  %i.s = and <8 x i32> %2, splat (i32 98303)
+  %i.s = and <8 x i32> %i.p, splat (i32 98303)
   %i.t = icmp ne <8 x i32> %i.s, zeroinitializer
   %i.u = and <8 x i1> %i.r, %i.t
-  %i.v = lshr <8 x i32> %2, splat (i32 16)
-  %i.w = trunc nuw <8 x i32> %i.v to <8 x i16>    ; 2 uses
+  %i.v = lshr <8 x i32> %i.p, splat (i32 16)
+  %i.w = trunc nuw <8 x i32> %i.v to <8 x i16>
   %i.x = zext <8 x i1> %i.u to <8 x i16>
   %i.y = add <8 x i16> %i.x, %i.w
-  %5 = or <8 x i16> %i.w, splat (i16 64)
-  %predphi = select <8 x i1> %4, <8 x i16> %5, <8 x i16> %i.y
   %i.z = getelementptr [2 x i8], ptr %i.m, i64 %index
-  store <8 x i16> %predphi, ptr %i.z, align 2, !noalias !5627
+  store <8 x i16> %i.y, ptr %i.z, align 2, !noalias !5627
   %index.next = add nuw i64 %index, 8             ; 2 uses
   %i.aa = icmp eq i64 %index.next, %n.vec
   br i1 %i.aa, label %middle.block, label %vector.body, !llvm.loop !5624
@@ -1779,49 +1730,33 @@ middle.block:                                     ; preds = %vector.body
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %bb.b, %middle.block
   %.ph = phi i64 [ %.sroa.5.0.copyload, %vector.memcheck ], [ %.sroa.5.0.copyload, %bb.b ], [ %i.l, %middle.block ]
   %.sroa.01.0.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.b ], [ %n.vec, %middle.block ]
-  br label %scalar.ph
+  br label %bb.c
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %17
-  %6 = phi i64 [ %19, %17 ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
-  %.sroa.01.0.i = phi i64 [ %20, %17 ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
-  %7 = getelementptr inbounds nuw [2 x i8], ptr %i.a, i64 %.sroa.01.0.i
-  %.val15.i = load i16, ptr %7, align 2, !noalias !5626, !noundef !4
-  %8 = sitofp i16 %.val15.i to float              ; 2 uses
-  %9 = bitcast float %8 to i32                    ; 4 uses
-  %10 = tail call float @llvm.fabs.f32(float %8)
-  %11 = bitcast float %10 to i32
-  %12 = icmp samesign ugt i32 %11, 2139095040
-  br i1 %12, label %13, label %bb.c
-
-bb.c:                                             ; preds = %scalar.ph
-  %i.ab = and i32 %9, 32768
+bb.c:                                             ; preds = %scalar.ph.preheader, %bb.c
+  %2 = phi i64 [ %7, %bb.c ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
+  %.sroa.01.0.i = phi i64 [ %8, %bb.c ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
+  %3 = getelementptr inbounds nuw [2 x i8], ptr %i.a, i64 %.sroa.01.0.i
+  %.val15.i = load i16, ptr %3, align 2, !noalias !5626, !noundef !4
+  %4 = sitofp i16 %.val15.i to float
+  %5 = bitcast float %4 to i32                    ; 3 uses
+  %i.ab = and i32 %5, 32768
   %i.ac = icmp ne i32 %i.ab, 0
-  %i.ad = and i32 %9, 98303
+  %i.ad = and i32 %5, 98303
   %i.ae = icmp ne i32 %i.ad, 0
   %or.cond.not.i.i.i.i = and i1 %i.ac, %i.ae
-  %i.af = lshr i32 %9, 16
+  %i.af = lshr i32 %5, 16
   %i.ag = trunc nuw i32 %i.af to i16
   %i.ah = zext i1 %or.cond.not.i.i.i.i to i16
   %spec.select.i.i.i.i = add i16 %i.ah, %i.ag
-  br label %17
+  %6 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %2
+  store i16 %spec.select.i.i.i.i, ptr %6, align 2, !noalias !5627
+  %7 = add i64 %2, 1                              ; 2 uses
+  %8 = add nuw i64 %.sroa.01.0.i, 1               ; 2 uses
+  %9 = icmp eq i64 %8, %i.h
+  br i1 %9, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRsNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapsB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1h_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %bb.c, !llvm.loop !5625
 
-13:                                               ; preds = %scalar.ph
-  %14 = lshr i32 %9, 16
-  %15 = trunc nuw i32 %14 to i16
-  %16 = or i16 %15, 64
-  br label %17
-
-17:                                               ; preds = %13, %bb.c
-  %.sroa.0.0.i.i.i.i = phi i16 [ %16, %13 ], [ %spec.select.i.i.i.i, %bb.c ]
-  %18 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %6
-  store i16 %.sroa.0.0.i.i.i.i, ptr %18, align 2, !noalias !5627
-  %19 = add i64 %6, 1                             ; 2 uses
-  %20 = add nuw i64 %.sroa.01.0.i, 1              ; 2 uses
-  %21 = icmp eq i64 %20, %i.h
-  br i1 %21, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRsNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapsB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1h_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %scalar.ph, !llvm.loop !5625
-
-_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRsNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapsB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1h_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %17, %middle.block, %bb.a
-  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.l, %middle.block ], [ %19, %17 ]
+_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4ItersENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRsNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapsB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes1h_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5M_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %bb.c, %middle.block, %bb.a
+  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.l, %middle.block ], [ %7, %bb.c ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
   store i64 %storemerge, ptr %.sroa.0.0.copyload, align 8, !noalias !5626
   ret void
@@ -2224,12 +2159,12 @@ _RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits
 ; Function Attrs: nofree norecurse nosync nounwind nonlazybind memory(readwrite, inaccessiblemem: write, target_mem: none) uwtable
 define hidden void @_RINvXs0_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3mapINtB6_3MapINtNtNtBc_5slice4iter4IterxENCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapxNtNtCsdsILkMb8ZHY_4half6bfloat4bf16NCNvXss_B1w_NtB1w_10CpuStorageNtNtB1y_7backend14BackendStorage8to_dtypes0_0E0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB4i_8for_each4callB2t_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5y_3VecB2t_E14extend_trustedBN_E0E0EB1y_(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %0, ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4 ; 6 uses
+  %i.a = load ptr, ptr %0, align 8, !nonnull !4, !noundef !4 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load ptr, ptr %i.b, align 8, !nonnull !4, !noundef !4 ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !nonnull !4, !noundef !4 ; 3 uses
   %.sroa.0.0.copyload = load ptr, ptr %1, align 8 ; 2 uses
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 7 uses
+  %.sroa.5.0.copyload = load i64, ptr %.sroa.5.0..sroa_idx, align 8 ; 6 uses
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 16
   %.sroa.7.0.copyload = load ptr, ptr %.sroa.7.0..sroa_idx, align 8 ; 4 uses
   %i.d = icmp eq ptr %i.a, %i.c
@@ -2238,21 +2173,19 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.e = ptrtoint ptr %i.c to i64
   %i.f = ptrtoint ptr %i.a to i64
-  %i.g = sub i64 %i.e, %i.f                       ; 3 uses
-  %i.h = lshr i64 %i.g, 3                         ; 4 uses
-  %min.iters.check = icmp ult i64 %i.g, 32
+  %i.g = sub nuw i64 %i.e, %i.f                   ; 3 uses
+  %i.h = lshr exact i64 %i.g, 3                   ; 3 uses
+  %min.iters.check = icmp ult i64 %i.g, 48
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %bb.b
-  %i.i = shl i64 %.sroa.5.0.copyload, 1
+  %i.i = shl i64 %.sroa.5.0.copyload, 1           ; 2 uses
   %i.j = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %i.i
-  %2 = add i64 %.sroa.5.0.copyload, %i.h
-  %3 = shl i64 %2, 1
-  %i.k = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %3
-  %4 = and i64 %i.g, -8
-  %i.l = getelementptr i8, ptr %i.a, i64 %4
-  %bound0 = icmp ult ptr %i.j, %i.l
-  %bound1 = icmp ult ptr %i.a, %i.k
+  %2 = lshr exact i64 %i.g, 2
+  %i.k = getelementptr i8, ptr %.sroa.7.0.copyload, i64 %i.i
+  %i.l = getelementptr i8, ptr %i.k, i64 %2
+  %bound0 = icmp ult ptr %i.j, %i.c
+  %bound1 = icmp ult ptr %i.a, %i.l
   %found.conflict = and i1 %bound0, %bound1
   br i1 %found.conflict, label %scalar.ph.preheader, label %vector.ph
 
@@ -2266,24 +2199,19 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 3 uses
   %i.o = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %index
   %wide.load = load <2 x i64>, ptr %i.o, align 8, !alias.scope !5936, !noalias !5937
-  %i.p = sitofp <2 x i64> %wide.load to <2 x float> ; 2 uses
-  %5 = bitcast <2 x float> %i.p to <2 x i32>      ; 3 uses
-  %6 = tail call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.p)
-  %i.q = bitcast <2 x float> %6 to <2 x i32>
-  %7 = icmp samesign ugt <2 x i32> %i.q, splat (i32 2139095040)
-  %i.r = and <2 x i32> %5, splat (i32 32768)
+  %i.p = sitofp <2 x i64> %wide.load to <2 x float>
+  %i.q = bitcast <2 x float> %i.p to <2 x i32>    ; 3 uses
+  %i.r = and <2 x i32> %i.q, splat (i32 32768)
   %i.s = icmp ne <2 x i32> %i.r, zeroinitializer
-  %i.t = and <2 x i32> %5, splat (i32 98303)
+  %i.t = and <2 x i32> %i.q, splat (i32 98303)
   %i.u = icmp ne <2 x i32> %i.t, zeroinitializer
   %i.v = and <2 x i1> %i.s, %i.u
-  %i.w = lshr <2 x i32> %5, splat (i32 16)
-  %i.x = trunc nuw <2 x i32> %i.w to <2 x i16>    ; 2 uses
+  %i.w = lshr <2 x i32> %i.q, splat (i32 16)
+  %i.x = trunc nuw <2 x i32> %i.w to <2 x i16>
   %i.y = zext <2 x i1> %i.v to <2 x i16>
   %i.z = add <2 x i16> %i.y, %i.x
-  %8 = or <2 x i16> %i.x, splat (i16 64)
-  %predphi = select <2 x i1> %7, <2 x i16> %8, <2 x i16> %i.z
   %i.aa = getelementptr [2 x i8], ptr %i.n, i64 %index
-  store <2 x i16> %predphi, ptr %i.aa, align 2, !alias.scope !5938, !noalias !5939
+  store <2 x i16> %i.z, ptr %i.aa, align 2, !alias.scope !5938, !noalias !5939
   %index.next = add nuw i64 %index, 2             ; 2 uses
   %i.ab = icmp eq i64 %index.next, %n.vec
   br i1 %i.ab, label %middle.block, label %vector.body, !llvm.loop !5934
@@ -2295,49 +2223,33 @@ middle.block:                                     ; preds = %vector.body
 scalar.ph.preheader:                              ; preds = %vector.memcheck, %bb.b, %middle.block
   %.ph = phi i64 [ %.sroa.5.0.copyload, %vector.memcheck ], [ %.sroa.5.0.copyload, %bb.b ], [ %i.m, %middle.block ]
   %.sroa.01.0.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %bb.b ], [ %n.vec, %middle.block ]
-  br label %scalar.ph
+  br label %bb.c
 
-scalar.ph:                                        ; preds = %scalar.ph.preheader, %20
-  %9 = phi i64 [ %22, %20 ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
-  %.sroa.01.0.i = phi i64 [ %23, %20 ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
-  %10 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.sroa.01.0.i
-  %.val15.i = load i64, ptr %10, align 8, !noalias !5937, !noundef !4
-  %11 = sitofp i64 %.val15.i to float             ; 2 uses
-  %12 = bitcast float %11 to i32                  ; 4 uses
-  %13 = tail call float @llvm.fabs.f32(float %11)
-  %14 = bitcast float %13 to i32
-  %15 = icmp samesign ugt i32 %14, 2139095040
-  br i1 %15, label %16, label %bb.c
-
-bb.c:                                             ; preds = %scalar.ph
-  %i.ac = and i32 %12, 32768
+bb.c:                                             ; preds = %scalar.ph.preheader, %bb.c
+  %3 = phi i64 [ %8, %bb.c ], [ %.ph, %scalar.ph.preheader ] ; 2 uses
+  %.sroa.01.0.i = phi i64 [ %9, %bb.c ], [ %.sroa.01.0.i.ph, %scalar.ph.preheader ] ; 2 uses
+  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %.sroa.01.0.i
+  %.val15.i = load i64, ptr %4, align 8, !noalias !5937, !noundef !4
+  %5 = sitofp i64 %.val15.i to float
+  %6 = bitcast float %5 to i32                    ; 3 uses
+  %i.ac = and i32 %6, 32768
   %i.ad = icmp ne i32 %i.ac, 0
-  %i.ae = and i32 %12, 98303
+  %i.ae = and i32 %6, 98303
   %i.af = icmp ne i32 %i.ae, 0
   %or.cond.not.i.i.i.i = and i1 %i.ad, %i.af
-  %i.ag = lshr i32 %12, 16
+  %i.ag = lshr i32 %6, 16
   %i.ah = trunc nuw i32 %i.ag to i16
   %i.ai = zext i1 %or.cond.not.i.i.i.i to i16
   %spec.select.i.i.i.i = add i16 %i.ai, %i.ah
-  br label %20
+  %7 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %3
+  store i16 %spec.select.i.i.i.i, ptr %7, align 2, !noalias !5940
+  %8 = add i64 %3, 1                              ; 2 uses
+  %9 = add nuw i64 %.sroa.01.0.i, 1               ; 2 uses
+  %10 = icmp eq i64 %9, %i.h
+  br i1 %10, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRxNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapxB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes0_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5L_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %bb.c, !llvm.loop !5935
 
-16:                                               ; preds = %scalar.ph
-  %17 = lshr i32 %12, 16
-  %18 = trunc nuw i32 %17 to i16
-  %19 = or i16 %18, 64
-  br label %20
-
-20:                                               ; preds = %16, %bb.c
-  %.sroa.0.0.i.i.i.i = phi i16 [ %19, %16 ], [ %spec.select.i.i.i.i, %bb.c ]
-  %21 = getelementptr inbounds nuw [2 x i8], ptr %.sroa.7.0.copyload, i64 %9
-  store i16 %.sroa.0.0.i.i.i.i, ptr %21, align 2, !noalias !5940
-  %22 = add i64 %9, 1                             ; 2 uses
-  %23 = add nuw i64 %.sroa.01.0.i, 1              ; 2 uses
-  %24 = icmp eq i64 %23, %i.h
-  br i1 %24, label %_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRxNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapxB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes0_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5L_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit, label %scalar.ph, !llvm.loop !5935
-
-_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRxNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapxB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes0_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5L_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %20, %middle.block, %bb.a
-  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.m, %middle.block ], [ %22, %20 ]
+_RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterxENtNtNtNtBb_4iter6traits8iterator8Iterator4folduNCINvNtNtBY_8adapters3map8map_foldRxNtNtCsdsILkMb8ZHY_4half6bfloat4bf16uNCINvNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend5utils9unary_mapxB2d_NCNvXss_B2U_NtB2U_10CpuStorageNtNtB2W_7backend14BackendStorage8to_dtypes0_0E0NCINvNvBS_8for_each4callB2d_NCINvMsk_NtCsgCecv3eZDcN_5alloc3vecINtB5L_3VecB2d_E14extend_trustedINtB1I_3MapBF_B2N_EE0E0E0EB2W_.exit: ; preds = %bb.c, %middle.block, %bb.a
+  %storemerge = phi i64 [ %.sroa.5.0.copyload, %bb.a ], [ %i.m, %middle.block ], [ %8, %bb.c ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.copyload) ]
   store i64 %storemerge, ptr %.sroa.0.0.copyload, align 8, !noalias !5937
   ret void
@@ -2740,9 +2652,6 @@ declare <4 x i32> @llvm.smax.v4i32(<4 x i32>, <4 x i32>) #15
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare range(i32 -1, 2) <4 x i32> @llvm.scmp.v4i32.v4i32(<4 x i32>, <4 x i32>) #15
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <8 x float> @llvm.fabs.v8f32(<8 x float>) #15
-
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare <8 x i16> @llvm.abs.v8i16(<8 x i16>, i1 immarg) #19
 
@@ -2760,9 +2669,6 @@ declare range(i16 -1, 2) <8 x i16> @llvm.scmp.v8i16.v8i16(<8 x i16>, <8 x i16>) 
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare range(i16 -1, 2) <4 x i16> @llvm.scmp.v4i16.v4i16(<4 x i16>, <4 x i16>) #15
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <2 x float> @llvm.fabs.v2f32(<2 x float>) #15
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i64> @llvm.abs.v2i64(<2 x i64>, i1 immarg) #19

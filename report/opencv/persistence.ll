@@ -205,14 +205,9 @@ bb.ah:                                            ; preds = %_ZNK2cv8FileNodecvl
 bb.ai:                                            ; preds = %_ZNK2cv8FileNodecvlEv.exit
   %i.dw = sitofp i64 %i.dd to float               ; 2 uses
   %i.dx = call float @llvm.fabs.f32(float %i.dw)  ; 2 uses
-  %i.dy = bitcast float %i.dx to i32              ; 5 uses
+  %i.dy = bitcast float %i.dx to i32              ; 4 uses
   %i.dz = icmp samesign ugt i32 %i.dy, 1199570943
-  br i1 %i.dz, label %26, label %bb.aj
-
-26:                                               ; preds = %bb.ai
-  %27 = icmp samesign ugt i32 %i.dy, 2139095040
-  %28 = select i1 %27, i16 32256, i16 31744
-  br label %_ZN2cv6hfloatC2Ef.exit
+  br i1 %i.dz, label %_ZN2cv6hfloatC2Ef.exit, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
   %i.ea = icmp samesign ult i32 %i.dy, 947912704
@@ -233,8 +228,8 @@ bb.al:                                            ; preds = %bb.aj
   %i.ej = trunc i32 %i.ei to i16
   br label %_ZN2cv6hfloatC2Ef.exit
 
-_ZN2cv6hfloatC2Ef.exit:                           ; preds = %26, %bb.ak, %bb.al
-  %i.ek = phi i16 [ %i.ed, %bb.ak ], [ %i.ej, %bb.al ], [ %28, %26 ]
+_ZN2cv6hfloatC2Ef.exit:                           ; preds = %bb.ai, %bb.ak, %bb.al
+  %i.ek = phi i16 [ %i.ed, %bb.ak ], [ %i.ej, %bb.al ], [ 31744, %bb.ai ]
   %i.el = bitcast float %i.dw to i32
   %i.em = lshr i32 %i.el, 16
   %i.en = trunc nuw i32 %i.em to i16
@@ -250,7 +245,7 @@ bb.am:                                            ; preds = %_ZNK2cv8FileNodecvl
   %i.et = bitcast float %i.es to i32
   %i.eu = icmp samesign ult i32 %i.et, 2139062272
   %i.ev = select i1 %i.eu, i32 32768, i32 0
-  %i.ew = add i32 %i.ev, %i.er
+  %i.ew = add nuw nsw i32 %i.ev, %i.er
   %i.ex = lshr i32 %i.ew, 16
   %i.ey = trunc nuw i32 %i.ex to i16
   store i16 %i.ey, ptr %.082241, align 2, !tbaa !215

@@ -204,7 +204,7 @@ RANGE_EXCL.exit422:                               ; preds = %bb.ac, %bb.ad
   br i1 %i.do, label %.lr.ph696.preheader, label %.thread469
 
 .lr.ph696.preheader:                              ; preds = %RANGE_EXCL.exit422
-  %i.dp = add i64 %i.cj, -1
+  %i.dp = add nsw i64 %i.cj, -1
   br label %.lr.ph696
 
 .lr.ph696:                                        ; preds = %.lr.ph696.preheader, %.thread481

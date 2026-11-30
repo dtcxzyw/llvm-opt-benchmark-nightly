@@ -205,7 +205,7 @@ _ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23Nam
   %.sink6.i.i.i = phi i64 [ %i.ce, %bb.n ], [ %.sroa.49.0.extract.shift.i, %bb.m ]
   %.sink.i.i.i = phi ptr [ %i.cd, %bb.n ], [ %i.bx, %bb.m ]
   %i.cf = getelementptr inbounds nuw [4 x i8], ptr %.sink.i.i.i, i64 %.sink6.i.i.i
-  %.sroa.0.0.i.i.i = load i32, ptr %i.cf, align 4, !tbaa !20 ; 7 uses
+  %.sroa.0.0.i.i.i = load i32, ptr %i.cf, align 4, !tbaa !20 ; 6 uses
   %i.cg = trunc i32 %.sroa.0.0.i.i.i to i8
   %i.ch = and i8 %i.cg, 15
   switch i8 %i.ch, label %default.unreachable [
@@ -217,8 +217,8 @@ _ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23Nam
     i8 10, label %bb.q
     i8 3, label %bb.r
     i8 11, label %bb.r
-    i8 4, label %13
-    i8 12, label %13
+    i8 4, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55
+    i8 12, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55
     i8 5, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55
     i8 13, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55
     i8 6, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55
@@ -257,12 +257,6 @@ bb.r:                                             ; preds = %_ZN6hermes2vm8JSObj
   %i.cy = bitcast double %i.cw to i64
   br i1 %i.cx, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55, label %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread, !prof !255
 
-13:                                               ; preds = %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i
-  %14 = ashr i32 %.sroa.0.0.i.i.i, 3
-  %15 = sitofp i32 %14 to double
-  %16 = bitcast double %15 to i64
-  br label %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread
-
 default.unreachable:                              ; preds = %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i
   unreachable
 
@@ -274,13 +268,13 @@ _ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23N
   %i.dc = icmp eq i32 %i.da, 0
   br i1 %i.dc, label %.thread69, label %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread, !prof !708
 
-_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread: ; preds = %bb.r, %13, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit
-  %.sroa.3.0.i65 = phi i64 [ %i.db, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit ], [ %i.cy, %bb.r ], [ %16, %13 ] ; 2 uses
+_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread: ; preds = %bb.r, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit
+  %.sroa.3.0.i65 = phi i64 [ %i.db, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit ], [ %i.cy, %bb.r ] ; 2 uses
   %i.dd = icmp ugt i64 %.sroa.3.0.i65, -844424930131969
   br i1 %i.dd, label %_ZN6hermes2vm5vmisaINS0_8JSObjectEEEbNS0_11HermesValueE.exit, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55, !prof !1329
 
-_ZN6hermes2vm5vmisaINS0_8JSObjectEEEbNS0_11HermesValueE.exit: ; preds = %bb.o, %bb.p, %bb.q, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread
-  %.sroa.3.0.i6577 = phi i64 [ %.sroa.3.0.i65, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread ], [ %i.ck, %bb.o ], [ %i.cn, %bb.p ], [ %i.cq, %bb.q ] ; 2 uses
+_ZN6hermes2vm5vmisaINS0_8JSObjectEEEbNS0_11HermesValueE.exit: ; preds = %bb.p, %bb.q, %bb.o, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread
+  %.sroa.3.0.i6577 = phi i64 [ %.sroa.3.0.i65, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread ], [ %i.cn, %bb.p ], [ %i.cq, %bb.q ], [ %i.ck, %bb.o ] ; 2 uses
   %i.de = and i64 %.sroa.3.0.i6577, 281474976710655
   %i.df = inttoptr i64 %i.de to ptr
   %i.dg = load i32, ptr %i.df, align 4
@@ -288,7 +282,7 @@ _ZN6hermes2vm5vmisaINS0_8JSObjectEEEbNS0_11HermesValueE.exit: ; preds = %bb.o, %
   %i.di = icmp ult i32 %i.dh, 855638016
   br i1 %i.di, label %bb.s, label %_ZN6hermes2vm11TwineChar16C2EPKc.exit55, !prof !1330
 
-_ZN6hermes2vm11TwineChar16C2EPKc.exit55:          ; preds = %bb.r, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread, %_ZN6hermes2vm5vmisaINS0_8JSObjectEEEbNS0_11HermesValueE.exit
+_ZN6hermes2vm11TwineChar16C2EPKc.exit55:          ; preds = %bb.r, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread, %_ZN6hermes2vm5vmisaINS0_8JSObjectEEEbNS0_11HermesValueE.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #29
@@ -691,7 +685,7 @@ _ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23Nam
   %.sink6.i.i.i.i.i.i = phi i64 [ %i.cv, %bb.o ], [ %.sroa.49.0.extract.shift.i.i.i.i, %bb.n ]
   %.sink.i.i.i.i.i.i = phi ptr [ %i.cu, %bb.o ], [ %i.co, %bb.n ]
   %i.cw = getelementptr inbounds nuw [4 x i8], ptr %.sink.i.i.i.i.i.i, i64 %.sink6.i.i.i.i.i.i
-  %.sroa.0.0.i.i.i.i.i.i = load i32, ptr %i.cw, align 4, !tbaa !20 ; 7 uses
+  %.sroa.0.0.i.i.i.i.i.i = load i32, ptr %i.cw, align 4, !tbaa !20 ; 6 uses
   %i.cx = trunc i32 %.sroa.0.0.i.i.i.i.i.i to i8
   %i.cy = and i8 %i.cx, 15
   switch i8 %i.cy, label %default.unreachable [
@@ -703,8 +697,8 @@ _ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23Nam
     i8 10, label %bb.r
     i8 3, label %bb.s
     i8 11, label %bb.s
-    i8 4, label %18
-    i8 12, label %18
+    i8 4, label %bb.t
+    i8 12, label %bb.t
     i8 5, label %bb.t
     i8 13, label %bb.t
     i8 6, label %bb.t
@@ -743,12 +737,6 @@ bb.s:                                             ; preds = %_ZN6hermes2vm8JSObj
   %i.dp = bitcast double %i.dn to i64
   br i1 %i.do, label %bb.t, label %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i, !prof !255
 
-18:                                               ; preds = %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i
-  %19 = ashr i32 %.sroa.0.0.i.i.i.i.i.i, 3
-  %20 = sitofp i32 %19 to double
-  %21 = bitcast double %20 to i64
-  br label %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i
-
 default.unreachable:                              ; preds = %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i
   unreachable
 
@@ -760,13 +748,13 @@ _ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23N
   %i.dt = icmp eq i32 %i.dr, 0
   br i1 %i.dt, label %"_ZSt10__invoke_rIN6hermes2vm15ExecutionStatusERZNS1_7Runtime24assertBuiltinsUnmodifiedEvE3$_0JjNS1_10Predefined3StrERNS1_6HandleINS1_8JSObjectEEENS1_8SymbolIDEEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESE_E4typeEOSF_DpOSG_.exit", label %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i, !prof !708
 
-_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i: ; preds = %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.i.i.i, %18, %bb.s
-  %.sroa.3.0.i6.i.i.i = phi i64 [ %i.ds, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.i.i.i ], [ %i.dp, %bb.s ], [ %21, %18 ] ; 2 uses
+_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i: ; preds = %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.i.i.i, %bb.s
+  %.sroa.3.0.i6.i.i.i = phi i64 [ %i.ds, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.i.i.i ], [ %i.dp, %bb.s ] ; 2 uses
   %i.du = icmp ugt i64 %.sroa.3.0.i6.i.i.i, -844424930131969
   br i1 %i.du, label %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.thread11.i.i.i, label %bb.t
 
 _ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.thread11.i.i.i: ; preds = %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i, %bb.r, %bb.q, %bb.p
-  %.sroa.3.0.i613.i.i.i = phi i64 [ %.sroa.3.0.i6.i.i.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i ], [ %i.db, %bb.p ], [ %i.de, %bb.q ], [ %i.dh, %bb.r ]
+  %.sroa.3.0.i613.i.i.i = phi i64 [ %.sroa.3.0.i6.i.i.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i ], [ %i.de, %bb.q ], [ %i.dh, %bb.r ], [ %i.db, %bb.p ]
   %i.dv = and i64 %.sroa.3.0.i613.i.i.i, 281474976710655
   %i.dw = inttoptr i64 %i.dv to ptr               ; 2 uses
   %i.dx = load i32, ptr %i.dw, align 4
@@ -783,7 +771,7 @@ _ZN6hermes2vm10dyn_vmcastINS0_14NativeFunctionEEEPT_NS0_11HermesValueE.exit.i.i.
   %.not20.i.i.i = icmp eq ptr %i.ee, %i.dw
   br i1 %.not20.i.i.i, label %"_ZSt10__invoke_rIN6hermes2vm15ExecutionStatusERZNS1_7Runtime24assertBuiltinsUnmodifiedEvE3$_0JjNS1_10Predefined3StrERNS1_6HandleINS1_8JSObjectEEENS1_8SymbolIDEEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESE_E4typeEOSF_DpOSG_.exit", label %bb.t
 
-bb.t:                                             ; preds = %_ZN6hermes2vm10dyn_vmcastINS0_14NativeFunctionEEEPT_NS0_11HermesValueE.exit.i.i.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.thread11.i.i.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i, %bb.s, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i
+bb.t:                                             ; preds = %_ZN6hermes2vm10dyn_vmcastINS0_14NativeFunctionEEEPT_NS0_11HermesValueE.exit.i.i.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.thread11.i.i.i, %_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_6HandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE.exit.thread.i.i.i, %bb.s, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i, %_ZN6hermes2vm8JSObject23getNamedSlotValueUnsafeEPS1_RNS0_11PointerBaseENS0_23NamedPropertyDescriptorE.exit.i.i.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #29
@@ -1186,7 +1174,7 @@ begin_hunk_2_@llvm.fshl.i64
 !1326 = !{!1314}
 !1327 = !{!1316}
 !1328 = !{!1318, !1316, !1314}
-!1329 = !{!"branch_weights", i32 1074009658, i32 1073473990}
+!1329 = !{!"branch_weights", i32 2144273125, i32 3210523}
 !1330 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 !1331 = !{!706, !705, i64 2}
 !1332 = distinct !{!1332, !572}

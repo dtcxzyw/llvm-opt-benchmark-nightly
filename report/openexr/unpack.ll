@@ -204,29 +204,11 @@ bb.am:                                            ; preds = %.lr.ph501, %.loopex
 
 bb.an:                                            ; preds = %.lr.ph495
   %i.lc = uitofp nneg i32 %.0324.val to float
-  %i.ld = bitcast float %i.lc to i32              ; 10 uses
+  %i.ld = bitcast float %i.lc to i32              ; 7 uses
   %i.le = icmp samesign ugt i32 %i.ld, 947912703
-  br i1 %i.le, label %1, label %bb.aq
+  br i1 %i.le, label %bb.ao, label %bb.aq
 
-1:                                                ; preds = %bb.an
-  %2 = icmp samesign ugt i32 %i.ld, 2139095039
-  br i1 %2, label %3, label %bb.ao, !prof !43
-
-3:                                                ; preds = %1
-  %4 = icmp eq i32 %i.ld, 2139095040
-  br i1 %4, label %uint_to_half.exit, label %5
-
-5:                                                ; preds = %3
-  %6 = lshr i32 %i.ld, 13
-  %7 = and i32 %6, 1023                           ; 2 uses
-  %8 = icmp eq i32 %7, 0
-  %9 = zext i1 %8 to i16
-  %10 = trunc nuw nsw i32 %7 to i16
-  %11 = or i16 %10, %9
-  %12 = or disjoint i16 %11, 31744
-  br label %uint_to_half.exit
-
-bb.ao:                                            ; preds = %1
+bb.ao:                                            ; preds = %bb.an
   %i.lf = icmp samesign ugt i32 %i.ld, 1199566847
   br i1 %i.lf, label %uint_to_half.exit, label %bb.ap, !prof !43
 
@@ -266,8 +248,8 @@ bb.at:                                            ; preds = %bb.as, %bb.ar
   %i.ly = add nuw nsw i16 %i.lu, 1
   br label %uint_to_half.exit
 
-uint_to_half.exit:                                ; preds = %.lr.ph495, %3, %5, %bb.ao, %bb.ap, %bb.aq, %bb.as, %bb.at
-  %.0.i421 = phi i16 [ 31744, %.lr.ph495 ], [ 0, %bb.aq ], [ %12, %5 ], [ %i.lu, %bb.as ], [ %i.ll, %bb.ap ], [ 31744, %3 ], [ %i.ly, %bb.at ], [ 31744, %bb.ao ]
+uint_to_half.exit:                                ; preds = %.lr.ph495, %bb.ao, %bb.ap, %bb.aq, %bb.as, %bb.at
+  %.0.i421 = phi i16 [ 31744, %.lr.ph495 ], [ 0, %bb.aq ], [ %i.ly, %bb.at ], [ %i.lu, %bb.as ], [ %i.ll, %bb.ap ], [ 31744, %bb.ao ]
   store i16 %.0.i421, ptr %.0325492, align 2, !tbaa !38
   %i.lz = getelementptr inbounds i8, ptr %.0325492, i64 %i.kp
   %i.ma = add nuw nsw i32 %.0323494, 1            ; 2 uses
@@ -670,29 +652,11 @@ bb.am:                                            ; preds = %.lr.ph490, %._crit_
 
 bb.an:                                            ; preds = %.lr.ph482
   %i.kl = uitofp nneg i32 %.0311.val to float
-  %i.km = bitcast float %i.kl to i32              ; 10 uses
+  %i.km = bitcast float %i.kl to i32              ; 7 uses
   %i.kn = icmp samesign ugt i32 %i.km, 947912703
-  br i1 %i.kn, label %1, label %bb.aq
+  br i1 %i.kn, label %bb.ao, label %bb.aq
 
-1:                                                ; preds = %bb.an
-  %2 = icmp samesign ugt i32 %i.km, 2139095039
-  br i1 %2, label %3, label %bb.ao, !prof !43
-
-3:                                                ; preds = %1
-  %4 = icmp eq i32 %i.km, 2139095040
-  br i1 %4, label %uint_to_half.exit, label %5
-
-5:                                                ; preds = %3
-  %6 = lshr i32 %i.km, 13
-  %7 = and i32 %6, 1023                           ; 2 uses
-  %8 = icmp eq i32 %7, 0
-  %9 = zext i1 %8 to i16
-  %10 = trunc nuw nsw i32 %7 to i16
-  %11 = or i16 %10, %9
-  %12 = or disjoint i16 %11, 31744
-  br label %uint_to_half.exit
-
-bb.ao:                                            ; preds = %1
+bb.ao:                                            ; preds = %bb.an
   %i.ko = icmp samesign ugt i32 %i.km, 1199566847
   br i1 %i.ko, label %uint_to_half.exit, label %bb.ap, !prof !43
 
@@ -732,8 +696,8 @@ bb.at:                                            ; preds = %bb.as, %bb.ar
   %i.lh = add nuw nsw i16 %i.ld, 1
   br label %uint_to_half.exit
 
-uint_to_half.exit:                                ; preds = %.lr.ph482, %3, %5, %bb.ao, %bb.ap, %bb.aq, %bb.as, %bb.at
-  %.0.i419 = phi i16 [ 31744, %.lr.ph482 ], [ 0, %bb.aq ], [ %12, %5 ], [ %i.ld, %bb.as ], [ %i.ku, %bb.ap ], [ 31744, %3 ], [ %i.lh, %bb.at ], [ 31744, %bb.ao ]
+uint_to_half.exit:                                ; preds = %.lr.ph482, %bb.ao, %bb.ap, %bb.aq, %bb.as, %bb.at
+  %.0.i419 = phi i16 [ 31744, %.lr.ph482 ], [ 0, %bb.aq ], [ %i.lh, %bb.at ], [ %i.ld, %bb.as ], [ %i.ku, %bb.ap ], [ 31744, %bb.ao ]
   store i16 %.0.i419, ptr %.13309480, align 2, !tbaa !38
   %i.li = getelementptr inbounds i8, ptr %.13309480, i64 %i.az ; 2 uses
   %i.lj = add nuw nsw i32 %.0310479, 1            ; 2 uses
@@ -1136,29 +1100,11 @@ bb.ar:                                            ; preds = %.lr.ph223, %uint_to
 
 bb.as:                                            ; preds = %bb.ar
   %i.hm = uitofp nneg i32 %.0154.val to float
-  %i.hn = bitcast float %i.hm to i32              ; 10 uses
+  %i.hn = bitcast float %i.hm to i32              ; 7 uses
   %i.ho = icmp samesign ugt i32 %i.hn, 947912703
-  br i1 %i.ho, label %1, label %bb.av
+  br i1 %i.ho, label %bb.at, label %bb.av
 
-1:                                                ; preds = %bb.as
-  %2 = icmp samesign ugt i32 %i.hn, 2139095039
-  br i1 %2, label %3, label %bb.at, !prof !43
-
-3:                                                ; preds = %1
-  %4 = icmp eq i32 %i.hn, 2139095040
-  br i1 %4, label %uint_to_half.exit, label %5
-
-5:                                                ; preds = %3
-  %6 = lshr i32 %i.hn, 13
-  %7 = and i32 %6, 1023                           ; 2 uses
-  %8 = icmp eq i32 %7, 0
-  %9 = zext i1 %8 to i16
-  %10 = trunc nuw nsw i32 %7 to i16
-  %11 = or i16 %10, %9
-  %12 = or disjoint i16 %11, 31744
-  br label %uint_to_half.exit
-
-bb.at:                                            ; preds = %1
+bb.at:                                            ; preds = %bb.as
   %i.hp = icmp samesign ugt i32 %i.hn, 1199566847
   br i1 %i.hp, label %uint_to_half.exit, label %bb.au, !prof !43
 
@@ -1198,8 +1144,8 @@ bb.ay:                                            ; preds = %bb.ax, %bb.aw
   %i.ii = add nuw nsw i16 %i.ie, 1
   br label %uint_to_half.exit
 
-uint_to_half.exit:                                ; preds = %bb.ar, %3, %5, %bb.at, %bb.au, %bb.av, %bb.ax, %bb.ay
-  %.0.i188 = phi i16 [ 31744, %bb.ar ], [ 0, %bb.av ], [ %12, %5 ], [ %i.ie, %bb.ax ], [ %i.hv, %bb.au ], [ 31744, %3 ], [ %i.ii, %bb.ay ], [ 31744, %bb.at ]
+uint_to_half.exit:                                ; preds = %bb.ar, %bb.at, %bb.au, %bb.av, %bb.ax, %bb.ay
+  %.0.i188 = phi i16 [ 31744, %bb.ar ], [ 0, %bb.av ], [ %i.ii, %bb.ay ], [ %i.ie, %bb.ax ], [ %i.hv, %bb.au ], [ 31744, %bb.at ]
   store i16 %.0.i188, ptr %.7220, align 2, !tbaa !38
   %i.ij = getelementptr inbounds i8, ptr %.7220, i64 %i.hj
   %i.ik = add nuw nsw i32 %.0153222, 1            ; 2 uses

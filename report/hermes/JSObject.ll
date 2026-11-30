@@ -204,7 +204,7 @@ _ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE
   %.sink6.i.i.i = phi i64 [ %i.s, %bb.f ], [ %.sroa.1.0.extract.shift.i.i, %bb.e ]
   %.sink.i.i.i = phi ptr [ %i.r, %bb.f ], [ %i.l, %bb.e ]
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %.sink.i.i.i, i64 %.sink6.i.i.i
-  %.sroa.0.0.i.i.i = load i32, ptr %i.x, align 4, !tbaa !23 ; 7 uses
+  %.sroa.0.0.i.i.i = load i32, ptr %i.x, align 4, !tbaa !23 ; 6 uses
   %i.y = trunc i32 %.sroa.0.0.i.i.i to i8
   %i.z = and i8 %i.y, 15
   switch i8 %i.z, label %default.unreachable [
@@ -216,8 +216,8 @@ _ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE
     i8 10, label %bb.i
     i8 3, label %bb.j
     i8 11, label %bb.j
-    i8 4, label %4
-    i8 12, label %4
+    i8 4, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader
+    i8 12, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader
     i8 5, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader
     i8 13, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader
     i8 6, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader
@@ -252,25 +252,17 @@ bb.j:                                             ; preds = %_ZN6hermes2vm8JSObj
   %i.am = inttoptr i64 %i.al to ptr
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 8
   %i.ao = load double, ptr %i.an, align 8, !tbaa !350 ; 2 uses
-  %3 = fcmp uno double %i.ao, 0.000000e+00
-  br i1 %3, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit, !prof !80
-
-4:                                                ; preds = %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit
-  %5 = ashr i32 %.sroa.0.0.i.i.i, 3
-  %6 = sitofp i32 %5 to double
-  br label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit
+  %3 = fcmp ord double %i.ao, 0.000000e+00
+  %4 = bitcast double %i.ao to i64                ; 2 uses
+  %5 = icmp ugt i64 %4, -844424930131969
+  %or.cond = and i1 %3, %5
+  br i1 %or.cond, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader, !prof !632
 
 default.unreachable:                              ; preds = %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit
   unreachable
 
-_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit: ; preds = %bb.j, %4
-  %.sroa.05.0.i.in = phi double [ %6, %4 ], [ %i.ao, %bb.j ]
-  %.sroa.05.0.i = bitcast double %.sroa.05.0.i.in to i64 ; 2 uses
-  %7 = icmp ugt i64 %.sroa.05.0.i, -844424930131969
-  br i1 %7, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader
-
-_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55: ; preds = %bb.i, %bb.h, %bb.g, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit
-  %.sroa.05.0.i57 = phi i64 [ %.sroa.05.0.i, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit ], [ %i.ai, %bb.i ], [ %i.af, %bb.h ], [ %i.ac, %bb.g ]
+_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55: ; preds = %bb.j, %bb.i, %bb.h, %bb.g
+  %.sroa.05.0.i57 = phi i64 [ %4, %bb.j ], [ %i.ai, %bb.i ], [ %i.af, %bb.h ], [ %i.ac, %bb.g ]
   %i.ap = and i64 %.sroa.05.0.i57, 281474976710655
   %i.aq = inttoptr i64 %i.ap to ptr               ; 2 uses
   %i.ar = load i32, ptr %i.aq, align 4
@@ -278,7 +270,7 @@ _ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55: ; pre
   %i.at = icmp ult i32 %i.as, 134217728
   br i1 %i.at, label %.critedge, label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader
 
-_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader: ; preds = %bb.b, %.critedge.i, %bb.j, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55
+_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread.preheader: ; preds = %bb.b, %.critedge.i, %bb.j, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55
   br label %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread
 
 .critedge:                                        ; preds = %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread55
@@ -340,7 +332,7 @@ _ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE
   %.sink6.i.i.i36 = phi i64 [ %i.bl, %bb.n ], [ %.sroa.1.0.extract.shift.i.i33, %bb.m ]
   %.sink.i.i.i37 = phi ptr [ %i.bk, %bb.n ], [ %i.be, %bb.m ]
   %i.bq = getelementptr inbounds nuw [4 x i8], ptr %.sink.i.i.i37, i64 %.sink6.i.i.i36
-  %.sroa.0.0.i.i.i38 = load i32, ptr %i.bq, align 4, !tbaa !23 ; 7 uses
+  %.sroa.0.0.i.i.i38 = load i32, ptr %i.bq, align 4, !tbaa !23 ; 6 uses
   %i.br = trunc i32 %.sroa.0.0.i.i.i38 to i8
   %i.bs = and i8 %i.br, 15
   switch i8 %i.bs, label %default.unreachable [
@@ -352,8 +344,8 @@ _ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE
     i8 10, label %bb.q
     i8 3, label %bb.r
     i8 11, label %bb.r
-    i8 4, label %9
-    i8 12, label %9
+    i8 4, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
+    i8 12, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
     i8 5, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
     i8 13, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
     i8 6, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
@@ -388,22 +380,14 @@ bb.r:                                             ; preds = %_ZN6hermes2vm8JSObj
   %i.cf = inttoptr i64 %i.ce to ptr
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 8
   %i.ch = load double, ptr %i.cg, align 8, !tbaa !350 ; 2 uses
-  %8 = fcmp uno double %i.ch, 0.000000e+00
-  br i1 %8, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44, !prof !80
+  %6 = fcmp ord double %i.ch, 0.000000e+00
+  %7 = bitcast double %i.ch to i64                ; 2 uses
+  %8 = icmp ugt i64 %7, -844424930131969
+  %or.cond73 = and i1 %6, %8
+  br i1 %or.cond73, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44.thread67, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit, !prof !632
 
-9:                                                ; preds = %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39
-  %10 = ashr i32 %.sroa.0.0.i.i.i38, 3
-  %11 = sitofp i32 %10 to double
-  br label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44
-
-_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44: ; preds = %bb.r, %9
-  %.sroa.05.0.i40.in = phi double [ %11, %9 ], [ %i.ch, %bb.r ]
-  %.sroa.05.0.i40 = bitcast double %.sroa.05.0.i40.in to i64 ; 2 uses
-  %12 = icmp ugt i64 %.sroa.05.0.i40, -844424930131969
-  br i1 %12, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44.thread67, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit
-
-_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44.thread67: ; preds = %bb.q, %bb.p, %bb.o, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44
-  %.sroa.05.0.i4069 = phi i64 [ %.sroa.05.0.i40, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44 ], [ %i.cb, %bb.q ], [ %i.by, %bb.p ], [ %i.bv, %bb.o ]
+_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44.thread67: ; preds = %bb.r, %bb.q, %bb.p, %bb.o
+  %.sroa.05.0.i4069 = phi i64 [ %7, %bb.r ], [ %i.cb, %bb.q ], [ %i.by, %bb.p ], [ %i.bv, %bb.o ]
   %i.ci = and i64 %.sroa.05.0.i4069, 281474976710655
   %i.cj = inttoptr i64 %i.ci to ptr               ; 2 uses
   %i.ck = load i32, ptr %i.cj, align 4
@@ -415,11 +399,11 @@ _ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44.thread67: ; p
   tail call void @_ZN6hermes2vm9converterB5cxx11EPKNS0_15StringPrimitiveE(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull %i.cj) #17
   br label %bb.s
 
-_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; preds = %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread, %.critedge.i27, %bb.r, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44.thread67
+_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.exit: ; preds = %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit.thread, %.critedge.i27, %bb.r, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZN6hermes2vm8JSObject18tryGetNamedNoAllocEPS1_RNS0_11PointerBaseENS0_8SymbolIDE.exit39, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit44.thread67
   %i.cn = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  store ptr %i.cn, ptr %0, align 8, !tbaa !632
+  store ptr %i.cn, ptr %0, align 8, !tbaa !633
   %i.co = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.co, align 8, !tbaa !633
+  store i64 0, ptr %i.co, align 8, !tbaa !634
   store i8 0, ptr %i.cn, align 8, !tbaa !82
   br label %bb.s
 
@@ -430,7 +414,7 @@ bb.s:                                             ; preds = %.critedge20, %.crit
 declare void @_ZN6hermes2vm9converterB5cxx11EPKNS0_15StringPrimitiveE(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8, ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
-define hidden void @_ZN6hermes2vm8JSObject17preventExtensionsEPS1_(ptr nofree noundef captures(none) %0) local_unnamed_addr #4 align 2 !guid !634 {
+define hidden void @_ZN6hermes2vm8JSObject17preventExtensionsEPS1_(ptr nofree noundef captures(none) %0) local_unnamed_addr #4 align 2 !guid !635 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   %i.b = load i32, ptr %i.a, align 4
@@ -440,7 +424,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden range(i32 0, 65536) i32 @_ZN6hermes2vm8JSObject17preventExtensionsENS0_6HandleIS1_EERNS0_7RuntimeENS0_11PropOpFlagsE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i32 %2) local_unnamed_addr #1 align 2 !guid !635 {
+define hidden range(i32 0, 65536) i32 @_ZN6hermes2vm8JSObject17preventExtensionsENS0_6HandleIS1_EERNS0_7RuntimeENS0_11PropOpFlagsE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i32 %2) local_unnamed_addr #1 align 2 !guid !636 {
 bb.a:
   %.sroa.0.0.copyload.i.i = load i64, ptr %0, align 8, !tbaa !81
   %i.a = and i64 %.sroa.0.0.copyload.i.i, 281474976710655
@@ -469,7 +453,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 declare i32 @_ZN6hermes2vm7JSProxy17preventExtensionsENS0_6HandleINS0_8JSObjectEEERNS0_7RuntimeENS0_11PropOpFlagsE(ptr, ptr noundef nonnull align 8 dereferenceable(9816), i32) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden noundef range(i32 0, 2) i32 @_ZN6hermes2vm8JSObject4sealENS0_6HandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !636 {
+define hidden noundef range(i32 0, 2) i32 @_ZN6hermes2vm8JSObject4sealENS0_6HandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !637 {
 bb.a:
   %.sroa.0.0.copyload.i.i.i = load i64, ptr %0, align 8, !tbaa !81
   %i.a = and i64 %.sroa.0.0.copyload.i.i.i, 281474976710655
@@ -574,7 +558,7 @@ bb.g:                                             ; preds = %bb.b, %_ZN6hermes2v
 declare ptr @_ZN6hermes2vm11HiddenClass22makeAllNonConfigurableENS0_6HandleIS1_EERNS0_7RuntimeE(ptr, ptr noundef nonnull align 8 dereferenceable(9816)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden noundef range(i32 0, 2) i32 @_ZN6hermes2vm8JSObject6freezeENS0_6HandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !637 {
+define hidden noundef range(i32 0, 2) i32 @_ZN6hermes2vm8JSObject6freezeENS0_6HandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !638 {
 bb.a:
   %.sroa.0.0.copyload.i.i.i = load i64, ptr %0, align 8, !tbaa !81
   %i.a = and i64 %.sroa.0.0.copyload.i.i.i, 281474976710655
@@ -686,7 +670,7 @@ bb.g:                                             ; preds = %bb.b, %_ZN6hermes2v
 declare ptr @_ZN6hermes2vm11HiddenClass15makeAllReadOnlyENS0_6HandleIS1_EERNS0_7RuntimeE(ptr, ptr noundef nonnull align 8 dereferenceable(9816)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden void @_ZN6hermes2vm8JSObject37updatePropertyFlagsWithoutTransitionsENS0_6HandleIS1_EERNS0_7RuntimeENS0_13PropertyFlagsES6_NS_8OptValueIN4llvh8ArrayRefINS0_8SymbolIDEEEEE(ptr nofree readonly captures(none) %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i16 %2, i16 %3, ptr nofree noundef readonly byval(%"class.hermes::OptValue.232") align 8 captures(none) %4) local_unnamed_addr #1 align 2 !guid !638 {
+define hidden void @_ZN6hermes2vm8JSObject37updatePropertyFlagsWithoutTransitionsENS0_6HandleIS1_EERNS0_7RuntimeENS0_13PropertyFlagsES6_NS_8OptValueIN4llvh8ArrayRefINS0_8SymbolIDEEEEE(ptr nofree readonly captures(none) %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i16 %2, i16 %3, ptr nofree noundef readonly byval(%"class.hermes::OptValue.232") align 8 captures(none) %4) local_unnamed_addr #1 align 2 !guid !639 {
 bb.a:
   %.sroa.0.0.copyload.i.i = load i64, ptr %0, align 8, !tbaa !81
   %i.a = and i64 %.sroa.0.0.copyload.i.i, 281474976710655
@@ -751,7 +735,7 @@ _ZN6hermes2vm9GCPointerINS0_11HiddenClassEE10setNonNullERNS0_11PointerBaseEPS2_R
 declare ptr @_ZN6hermes2vm11HiddenClass37updatePropertyFlagsWithoutTransitionsENS0_6HandleIS1_EERNS0_7RuntimeENS0_13PropertyFlagsES6_NS_8OptValueIN4llvh8ArrayRefINS0_8SymbolIDEEEEE(ptr, ptr noundef nonnull align 8 dereferenceable(9816), i16, i16, ptr noundef byval(%"class.hermes::OptValue.232") align 8) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden range(i32 0, 65536) i32 @_ZN6hermes2vm8JSObject12isExtensibleENS0_12PseudoHandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !639 {
+define hidden range(i32 0, 65536) i32 @_ZN6hermes2vm8JSObject12isExtensibleENS0_12PseudoHandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !640 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.b = load i32, ptr %i.a, align 4              ; 2 uses
@@ -801,7 +785,7 @@ bb.f:                                             ; preds = %bb.e, %_ZN6hermes2v
 declare i32 @_ZN6hermes2vm7JSProxy12isExtensibleENS0_6HandleINS0_8JSObjectEEERNS0_7RuntimeE(ptr, ptr noundef nonnull align 8 dereferenceable(9816)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden noundef zeroext i1 @_ZN6hermes2vm8JSObject8isSealedENS0_12PseudoHandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !640 {
+define hidden noundef zeroext i1 @_ZN6hermes2vm8JSObject8isSealedENS0_12PseudoHandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !641 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.b = load i32, ptr %i.a, align 4              ; 2 uses
@@ -909,7 +893,7 @@ bb.j:                                             ; preds = %bb.i, %_ZN6hermes2v
 declare noundef zeroext i1 @_ZN6hermes2vm11HiddenClass21areAllNonConfigurableENS0_6HandleIS1_EERNS0_7RuntimeE(ptr, ptr noundef nonnull align 8 dereferenceable(9816)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden noundef zeroext i1 @_ZN6hermes2vm8JSObject8isFrozenENS0_12PseudoHandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !641 {
+define hidden noundef zeroext i1 @_ZN6hermes2vm8JSObject8isFrozenENS0_12PseudoHandleIS1_EERNS0_7RuntimeE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1) local_unnamed_addr #1 align 2 !guid !642 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.b = load i32, ptr %i.a, align 4              ; 2 uses
@@ -1032,7 +1016,7 @@ declare noundef zeroext i1 @_ZN6hermes2vm11isSameValueENS0_11HermesValueES1_(i64
 declare i32 @_ZN6hermes2vm7JSArray9setLengthENS0_6HandleIS1_EERNS0_7RuntimeENS2_INS0_11HermesValueEEENS0_11PropOpFlagsE(ptr, ptr noundef nonnull align 8 dereferenceable(9816), ptr, i32) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden ptr @_ZN6hermes2vm21getForInPropertyNamesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERjS6_(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nofree readonly captures(none) %1, ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(4) %2, ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(4) %3) local_unnamed_addr #1 !guid !645 {
+define hidden ptr @_ZN6hermes2vm21getForInPropertyNamesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERjS6_(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nofree readonly captures(none) %1, ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(4) %2, ptr nofree noundef nonnull writeonly align 4 captures(none) dereferenceable(4) %3) local_unnamed_addr #1 !guid !646 {
 bb.a:
   %i.a = alloca double, align 8                   ; 4 uses
   %i.b = alloca i32, align 4                      ; 4 uses
@@ -1210,7 +1194,7 @@ _ZNK6hermes2vm18SegmentedArrayBaseINS0_11HermesValueEE2atILNS3_6InlineE0EEES2_RN
   %.sroa.0.0.i.i = load i64, ptr %i.ch, align 8, !tbaa !81 ; 2 uses
   %.mask.i.i = and i64 %.sroa.0.0.i.i, -140737488355328
   %i.ci = icmp eq i64 %.mask.i.i, -1548112371908608
-  br i1 %i.ci, label %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit.thread, label %bb.l, !llvm.loop !642
+  br i1 %i.ci, label %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit.thread, label %bb.l, !llvm.loop !643
 
 bb.l:                                             ; preds = %_ZNK6hermes2vm18SegmentedArrayBaseINS0_11HermesValueEE2atILNS3_6InlineE0EEES2_RNS0_11PointerBaseEj.exit.i
   %i.cj = and i64 %.sroa.0.0.i.i, 281474976710655
@@ -1220,14 +1204,14 @@ bb.l:                                             ; preds = %_ZNK6hermes2vm18Seg
   %i.cm = zext i32 %.sroa.0.0.copyload.i.i.i18.i to i64
   %i.cn = getelementptr i8, ptr %0, i64 %i.cm
   %.not12.i = icmp eq ptr %i.cn, %i.ck
-  br i1 %.not12.i, label %bb.m, label %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit.thread, !llvm.loop !642
+  br i1 %.not12.i, label %bb.m, label %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit.thread, !llvm.loop !643
 
 bb.m:                                             ; preds = %bb.l
   %i.co = getelementptr inbounds nuw i8, ptr %i.br, i64 4
   %i.cp = load i32, ptr %i.co, align 4
   %i.cq = and i32 %i.cp, 128
   %.not40.i = icmp eq i32 %i.cq, 0
-  br i1 %.not40.i, label %.critedge14.i, label %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit.thread, !llvm.loop !642
+  br i1 %.not40.i, label %.critedge14.i, label %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit.thread, !llvm.loop !643
 
 .critedge14.i:                                    ; preds = %bb.m
   %i.cr = getelementptr inbounds nuw i8, ptr %i.br, i64 8
@@ -1328,8 +1312,8 @@ bb.q:                                             ; preds = %_ZN6hermes2vm12_GLO
   %i.eq = getelementptr inbounds nuw i8, ptr %0, i64 8489
   %i.er = load i8, ptr %i.eq, align 1, !range !64
   %i.es = trunc nuw i8 %i.er to i1
-  %or.cond.i.i.i = select i1 %i.ep, i1 %i.es, i1 false, !prof !646
-  br i1 %or.cond.i.i.i, label %bb.r, label %_ZN6hermes2vm11HiddenClass15clearForInCacheERNS0_7RuntimeE.exit, !prof !646
+  %or.cond.i.i.i = select i1 %i.ep, i1 %i.es, i1 false, !prof !647
+  br i1 %or.cond.i.i.i, label %bb.r, label %_ZN6hermes2vm11HiddenClass15clearForInCacheERNS0_7RuntimeE.exit, !prof !647
 
 bb.r:                                             ; preds = %bb.q
   %i.et = load i32, ptr %i.ei, align 4, !tbaa !23 ; 2 uses
@@ -1629,7 +1613,7 @@ bb.ak:                                            ; preds = %bb.aj
   store ptr %i.hn, ptr %i.hp, align 8, !tbaa !96
   %i.kc = and i64 %i.jx, 281474976710655          ; 2 uses
   %.not.i57 = icmp eq i64 %i.kc, 0
-  br i1 %.not.i57, label %_ZN6hermes2vm12_GLOBAL__N_115setProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERNS0_13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit, label %bb.ae, !llvm.loop !643
+  br i1 %.not.i57, label %_ZN6hermes2vm12_GLOBAL__N_115setProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERNS0_13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit, label %bb.ae, !llvm.loop !644
 
 _ZN6hermes2vm12_GLOBAL__N_115setProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEERNS0_13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit: ; preds = %bb.ak, %_ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.exit.._crit_edge_crit_edge.i
   %.pre68.pre-phi.i = phi i64 [ %.pre69.i, %_ZN6hermes2vm13MutableHandleINS0_11HermesValueEEC2ERNS0_15HandleRootOwnerES2_.exit.._crit_edge_crit_edge.i ], [ %i.hu, %bb.ak ]
@@ -1803,9 +1787,9 @@ bb.at:                                            ; preds = %_ZN6hermes2vm8JSObj
   %.0196.i = phi i32 [ %.0.i60, %.lr.ph197.i ], [ %.1.lcssa.i, %_ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.thread.i ] ; 2 uses
   %.053195.i = phi i1 [ false, %.lr.ph197.i ], [ true, %_ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.thread.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
-  store ptr %0, ptr %6, align 8, !tbaa !647
+  store ptr %0, ptr %6, align 8, !tbaa !648
   %i.nd = load ptr, ptr %i.o, align 8, !tbaa !86
-  store ptr %i.nd, ptr %i.mr, align 8, !tbaa !648
+  store ptr %i.nd, ptr %i.mr, align 8, !tbaa !649
   store ptr %i.mu, ptr %i.ms, align 8, !tbaa !363
   store i32 4, ptr %i.mw, align 4, !tbaa !365
   store ptr %i.mt, ptr %i.mu, align 8
@@ -2125,7 +2109,7 @@ _ZNK4llvh8SmallSetIdLj4ESt4lessIdEE5countERKd.exit.i: ; preds = %_ZNKSt8_Rb_tree
   %.19.i.i.i.i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel.v, i64 32
   %i.rq = load double, ptr %.19.i.i.i.i.sroa.sel.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.sroa.sel, align 8, !tbaa !403
   %i.rr = fcmp ule double %i.rq, %i.ra
-  br i1 %i.rr, label %.thread149.i, label %.critedge.thread147.i, !prof !649
+  br i1 %i.rr, label %.thread149.i, label %.critedge.thread147.i, !prof !650
 
 bb.bv:                                            ; preds = %bb.bq
   %.sroa.0.0.copyload.i.i81.i = load i64, ptr %.0.i.i.i.i.i.i71.i, align 8, !tbaa !81
@@ -2265,7 +2249,7 @@ bb.cd:                                            ; preds = %bb.cc
   %.4.i = phi i32 [ %i.qx, %"_ZZN6hermes2vm12_GLOBAL__N_122appendAllPropertyNamesENS0_6HandleINS0_8JSObjectEEERNS0_7RuntimeERNS0_13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEEjENK3$_0clENS2_IS9_EENS2_INS0_8SymbolIDEEE.exit.i" ], [ %.1192.i, %_ZNK4llvh8SmallSetIdLj4ESt4lessIdEE5vfindERKd.exit.i.i ], [ %.1192.i, %.critedge.i ], [ %i.th, %"_ZZN6hermes2vm12_GLOBAL__N_122appendAllPropertyNamesENS0_6HandleINS0_8JSObjectEEERNS0_7RuntimeERNS0_13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEEjENK3$_0clENS2_IS9_EENS2_INS0_8SymbolIDEEE.exit102.i" ], [ %.1192.i, %_ZNK4llvh8SmallSetIdLj4ESt4lessIdEE5countERKd.exit.i ], [ %.1192.i, %_ZNK4llvh8SmallSetIjLj4ESt4lessIjEE5vfindERKj.exit.i.i ], [ %.1192.i, %_ZNK4llvh8SmallSetIjLj4ESt4lessIjEE5countERKj.exit.i ] ; 2 uses
   %i.ti = add nuw i32 %.063190.i, 1               ; 2 uses
   %exitcond.not.i = icmp eq i32 %i.ti, %i.nk
-  br i1 %exitcond.not.i, label %.thread158.i, label %bb.av, !llvm.loop !644
+  br i1 %exitcond.not.i, label %.thread158.i, label %bb.av, !llvm.loop !645
 
 .thread158.i:                                     ; preds = %.thread149.i, %bb.au
   %.1.lcssa.i = phi i32 [ %.0196.i, %bb.au ], [ %.4.i, %.thread149.i ] ; 2 uses
@@ -2315,7 +2299,7 @@ _ZN6hermes2vm15HandleRootOwner10makeHandleINS0_8JSObjectEEENS0_6HandleIT_EEONS0_
 _ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.i: ; preds = %_ZN6hermes2vm15HandleRootOwner10makeHandleINS0_8JSObjectEEENS0_6HandleIT_EEONS0_12PseudoHandleIS5_EE.exit.i.i, %bb.ce
   %.sroa.06.0.i.i = phi ptr [ %i.ub, %_ZN6hermes2vm15HandleRootOwner10makeHandleINS0_8JSObjectEEENS0_6HandleIT_EEONS0_12PseudoHandleIS5_EE.exit.i.i ], [ %i.tr, %bb.ce ] ; 2 uses
   %.not179.i = icmp eq ptr %.sroa.06.0.i.i, inttoptr (i64 -1 to ptr)
-  br i1 %.not179.i, label %.loopexit.sink.split.i, label %_ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.thread.i, !prof !650
+  br i1 %.not179.i, label %.loopexit.sink.split.i, label %_ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.thread.i, !prof !651
 
 _ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.thread.i: ; preds = %_ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.i, %bb.ce
   %.sroa.06.0.i234.i = phi ptr [ %.sroa.06.0.i.i, %_ZN6hermes2vm8JSObject14getPrototypeOfENS0_12PseudoHandleIS1_EERNS0_7RuntimeE.exit.i ], [ null, %bb.ce ]
@@ -2416,7 +2400,7 @@ declare ptr @_ZN6hermes2vm18SegmentedArrayBaseINS0_11HermesValueEE15createLongLi
 declare ptr @_ZN6hermes2vm18SegmentedArrayBaseINS0_11HermesValueEE6createERNS0_7RuntimeEj(ptr noundef nonnull align 8 dereferenceable(9816), i32 noundef) local_unnamed_addr #3
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr hidden noundef i32 @_ZN6hermes2vm8JSObject19allocatePropStorageENS0_6HandleIS1_EERNS0_7RuntimeEj(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i32 noundef %2) local_unnamed_addr #5 comdat align 2 !guid !651 {
+define linkonce_odr hidden noundef i32 @_ZN6hermes2vm8JSObject19allocatePropStorageENS0_6HandleIS1_EERNS0_7RuntimeEj(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i32 noundef %2) local_unnamed_addr #5 comdat align 2 !guid !652 {
 bb.a:
   %i.a = icmp ult i32 %2, 6
   br i1 %i.a, label %bb.e, label %bb.b, !prof !83
@@ -2462,7 +2446,7 @@ bb.e:                                             ; preds = %_ZN6hermes2vm9GCPoi
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden { i32, i64 } @_ZN6hermes2vm16ArrayStorageBaseINS0_13HermesValue32EE6createERNS0_7RuntimeEjj(ptr noundef nonnull align 8 dereferenceable(9816) %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #1 comdat align 2 !guid !652 {
+define linkonce_odr hidden { i32, i64 } @_ZN6hermes2vm16ArrayStorageBaseINS0_13HermesValue32EE6createERNS0_7RuntimeEjj(ptr noundef nonnull align 8 dereferenceable(9816) %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #1 comdat align 2 !guid !653 {
 bb.a:
   %i.a = icmp ugt i32 %1, 1027070
   br i1 %i.a, label %_ZN6hermes2vm16ArrayStorageBaseINS0_13HermesValue32EE6createERNS0_7RuntimeEj.exit, label %bb.b, !prof !80
@@ -2534,7 +2518,7 @@ declare i32 @_ZN6hermes2vm9ArrayImpl18_setOwnIndexedImplENS0_6HandleINS0_8JSObje
 declare noundef ptr @_ZN6hermes2vm15IdentifierTable13getStringPrimERNS0_7RuntimeENS0_8SymbolIDE(ptr noundef nonnull align 8 dereferenceable(84), ptr noundef nonnull align 8 dereferenceable(9816), i32) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE8_M_eraseEPSt13_Rb_tree_nodeIjE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %1) local_unnamed_addr #1 comdat align 2 !guid !654 {
+define linkonce_odr void @_ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE8_M_eraseEPSt13_Rb_tree_nodeIjE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %1) local_unnamed_addr #1 comdat align 2 !guid !655 {
 bb.a:
   %.not6 = icmp eq ptr %1, null
   br i1 %.not6, label %._crit_edge, label %.lr.ph
@@ -2548,7 +2532,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !405  ; 2 uses
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 40) #21
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !653
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !654
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   ret void
@@ -2565,7 +2549,7 @@ declare i64 @_ZN6hermes2vm11HiddenClass12findPropertyENS0_12PseudoHandleIS1_EERN
 declare void @_ZN6hermes2vm11TwineChar16C1EPKNS0_15StringPrimitiveE(ptr noundef nonnull align 8 dereferenceable(48), ptr noundef) unnamed_addr #3
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr hidden { i32, i64 } @_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_12PseudoHandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i64 %2) local_unnamed_addr #5 comdat align 2 !guid !655 {
+define linkonce_odr hidden { i32, i64 } @_ZN6hermes2vm8JSObject17getNamedSlotValueENS0_12PseudoHandleIS1_EERNS0_7RuntimeENS0_23NamedPropertyDescriptorE(ptr %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i64 %2) local_unnamed_addr #5 comdat align 2 !guid !656 {
 bb.a:
   %.sroa.410.0.extract.shift = lshr i64 %2, 32    ; 3 uses
   %.sroa.410.0.extract.trunc = trunc nuw i64 %.sroa.410.0.extract.shift to i32
@@ -2732,7 +2716,7 @@ declare void @_ZN6hermes2vm18SegmentedArrayBaseINS0_11HermesValueEE11shrinkRight
 declare ptr @_ZN6hermes2vm15IdentifierTable28getSymbolHandleFromPrimitiveERNS0_7RuntimeENS0_12PseudoHandleINS0_15StringPrimitiveEEE(ptr noundef nonnull align 8 dereferenceable(84), ptr noundef nonnull align 8 dereferenceable(9816), ptr) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden noundef i64 @_ZNK4llvh8SmallSetIdLj4ESt4lessIdEE5countERKd(ptr noundef nonnull align 8 dereferenceable(96) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #1 comdat align 2 !guid !656 {
+define linkonce_odr hidden noundef i64 @_ZNK4llvh8SmallSetIdLj4ESt4lessIdEE5countERKd(ptr noundef nonnull align 8 dereferenceable(96) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #1 comdat align 2 !guid !657 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.b = load i64, ptr %i.a, align 8, !tbaa !370
@@ -2818,7 +2802,7 @@ declare void @_ZN6hermes2vm7GCScopeD1Ev(ptr noundef nonnull align 8 dereferencea
 declare void @_ZN4llvh15SmallVectorBase8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16), ptr noundef, i64 noundef, i64 noundef) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden i64 @_ZN4llvh8SmallSetIdLj4ESt4lessIdEE6insertERKd(ptr noundef nonnull align 8 dereferenceable(96) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #1 comdat align 2 !guid !659 {
+define linkonce_odr hidden i64 @_ZN4llvh8SmallSetIdLj4ESt4lessIdEE6insertERKd(ptr noundef nonnull align 8 dereferenceable(96) %0, ptr noundef nonnull align 8 dereferenceable(8) %1) local_unnamed_addr #1 comdat align 2 !guid !660 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 7 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !370
@@ -2845,7 +2829,7 @@ bb.c:                                             ; preds = %bb.c, %.lr.ph.i.i.i
   %.in.i.i.i = getelementptr inbounds nuw i8, ptr %.02024.i.i.i, i64 %.in.v.i.i.i
   %.020.i.i.i = load ptr, ptr %.in.i.i.i, align 8, !tbaa !387 ; 2 uses
   %.not.i.i.i = icmp eq ptr %.020.i.i.i, null
-  br i1 %.not.i.i.i, label %._crit_edge.i.i.i, label %bb.c, !llvm.loop !657
+  br i1 %.not.i.i.i, label %._crit_edge.i.i.i, label %bb.c, !llvm.loop !658
 
 ._crit_edge.i.i.i:                                ; preds = %bb.c
   br i1 %i.i, label %._crit_edge.thread.i.i.i, label %bb.e
@@ -2984,7 +2968,7 @@ bb.m:                                             ; preds = %bb.m, %.lr.ph.i.i.i
   %.in.i.i.i23 = getelementptr inbounds nuw i8, ptr %.02024.i.i.i21, i64 %.in.v.i.i.i22
   %.020.i.i.i24 = load ptr, ptr %.in.i.i.i23, align 8, !tbaa !387 ; 2 uses
   %.not.i.i.i25 = icmp eq ptr %.020.i.i.i24, null
-  br i1 %.not.i.i.i25, label %._crit_edge.i.i.i26, label %bb.m, !llvm.loop !657
+  br i1 %.not.i.i.i25, label %._crit_edge.i.i.i26, label %bb.m, !llvm.loop !658
 
 ._crit_edge.i.i.i26:                              ; preds = %bb.m
   br i1 %i.bf, label %._crit_edge.thread.i.i.i36, label %bb.o
@@ -3039,7 +3023,7 @@ _ZNSt3setIdSt4lessIdESaIdEE6insertERKd.exit41:    ; preds = %bb.o, %_ZNSt8_Rb_tr
   %i.by = add i32 %i.bx, -1                       ; 3 uses
   store i32 %i.by, ptr %i.ac, align 8, !tbaa !364
   %.not.i17 = icmp eq i32 %i.by, 0
-  br i1 %.not.i17, label %._crit_edge, label %bb.l, !llvm.loop !658
+  br i1 %.not.i17, label %._crit_edge, label %bb.l, !llvm.loop !659
 
 ._crit_edge:                                      ; preds = %_ZNSt3setIdSt4lessIdESaIdEE6insertERKd.exit41
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -3061,7 +3045,7 @@ bb.q:                                             ; preds = %bb.q, %.lr.ph.i.i.i
   %.in.i.i.i47 = getelementptr inbounds nuw i8, ptr %.02024.i.i.i45, i64 %.in.v.i.i.i46
   %.020.i.i.i48 = load ptr, ptr %.in.i.i.i47, align 8, !tbaa !387 ; 2 uses
   %.not.i.i.i49 = icmp eq ptr %.020.i.i.i48, null
-  br i1 %.not.i.i.i49, label %._crit_edge.i.i.i50, label %bb.q, !llvm.loop !657
+  br i1 %.not.i.i.i49, label %._crit_edge.i.i.i50, label %bb.q, !llvm.loop !658
 
 ._crit_edge.i.i.i50:                              ; preds = %bb.q
   br i1 %i.ce, label %._crit_edge.thread.i.i.i60, label %bb.s
@@ -3117,7 +3101,7 @@ _ZNSt3setIdSt4lessIdESaIdEE6insertERKd.exit:      ; preds = %_ZNSt8_Rb_treeIddSt
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden i64 @_ZN4llvh8SmallSetIjLj4ESt4lessIjEE6insertERKj(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 4 dereferenceable(4) %1) local_unnamed_addr #1 comdat align 2 !guid !661 {
+define linkonce_odr hidden i64 @_ZN4llvh8SmallSetIjLj4ESt4lessIjEE6insertERKj(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 4 dereferenceable(4) %1) local_unnamed_addr #1 comdat align 2 !guid !662 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 7 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !370
@@ -3338,7 +3322,7 @@ _ZNSt3setIjSt4lessIjESaIjEE6insertERKj.exit41:    ; preds = %bb.o, %_ZNSt8_Rb_tr
   %i.by = add i32 %i.bx, -1                       ; 3 uses
   store i32 %i.by, ptr %i.ac, align 8, !tbaa !364
   %.not.i17 = icmp eq i32 %i.by, 0
-  br i1 %.not.i17, label %._crit_edge, label %bb.l, !llvm.loop !660
+  br i1 %.not.i17, label %._crit_edge, label %bb.l, !llvm.loop !661
 
 ._crit_edge:                                      ; preds = %_ZNSt3setIjSt4lessIjESaIjEE6insertERKj.exit41
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 48
@@ -3425,7 +3409,7 @@ declare void @_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_(
 declare noundef nonnull ptr @_Znwm(i64 noundef) local_unnamed_addr #12
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr void @_ZNSt8_Rb_treeIddSt9_IdentityIdESt4lessIdESaIdEE8_M_eraseEPSt13_Rb_tree_nodeIdE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %1) local_unnamed_addr #1 comdat align 2 !guid !663 {
+define linkonce_odr void @_ZNSt8_Rb_treeIddSt9_IdentityIdESt4lessIdESaIdEE8_M_eraseEPSt13_Rb_tree_nodeIdE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr noundef %1) local_unnamed_addr #1 comdat align 2 !guid !664 {
 bb.a:
   %.not6 = icmp eq ptr %1, null
   br i1 %.not6, label %._crit_edge, label %.lr.ph
@@ -3439,7 +3423,7 @@ bb.a:
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !405  ; 2 uses
   tail call void @_ZdlPvm(ptr noundef nonnull %.07, i64 noundef 40) #21
   %.not = icmp eq ptr %i.d, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !662
+  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !663
 
 ._crit_edge:                                      ; preds = %.lr.ph, %bb.a
   ret void
@@ -3461,7 +3445,7 @@ declare void @_ZN6hermes2vm16ArrayStorageBaseINS0_13HermesValue32EE20resizeWithi
 declare void @_ZN6hermes2vm11HiddenClass28initializeMissingPropertyMapENS0_6HandleIS1_EERNS0_7RuntimeE(ptr, ptr noundef nonnull align 8 dereferenceable(9816)) local_unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZSt16__introsort_loopIPjlN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #1 comdat !guid !669 {
+define linkonce_odr hidden void @_ZSt16__introsort_loopIPjlN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef %0, ptr noundef %1, i64 noundef %2) local_unnamed_addr #1 comdat !guid !670 {
 bb.a:
   %3 = alloca %"struct.__gnu_cxx::__ops::_Iter_less_iter", align 1 ; 3 uses
   %i.a = ptrtoint ptr %0 to i64                   ; 3 uses
@@ -3477,7 +3461,7 @@ bb.a:
 
 bb.b:                                             ; preds = %_ZSt27__unguarded_partition_pivotIPjN9__gnu_cxx5__ops15_Iter_less_iterEET_S4_S4_T0_.exit
   %i.g = icmp eq i64 %i.au, 0
-  br i1 %i.g, label %._crit_edge, label %.lr.ph45, !llvm.loop !664
+  br i1 %i.g, label %._crit_edge, label %.lr.ph45, !llvm.loop !665
 
 ._crit_edge:                                      ; preds = %bb.b, %.lr.ph
   %.020.lcssa = phi ptr [ %1, %.lr.ph ], [ %.1.i.i, %bb.b ] ; 2 uses
@@ -3568,7 +3552,7 @@ _ZSt10__pop_heapIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_RT0_.exit.i.i: ;
   %i.ar = getelementptr inbounds [4 x i8], ptr %0, i64 %.013.lcssa.i.i.i.i.i
   store i32 %i.i, ptr %i.ar, align 4, !tbaa !23
   %i.as = icmp sgt i64 %i.l, 4
-  br i1 %i.as, label %.lr.ph.i.i, label %_ZSt14__partial_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_T0_.exit, !llvm.loop !665
+  br i1 %i.as, label %.lr.ph.i.i, label %_ZSt14__partial_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_T0_.exit, !llvm.loop !666
 
 .lr.ph45:                                         ; preds = %.lr.ph, %bb.b
   %.0121944 = phi i64 [ %i.au, %bb.b ], [ %2, %.lr.ph ]
@@ -3648,14 +3632,14 @@ bb.p:                                             ; preds = %bb.p, %_ZSt22__move
   %i.bl = load i32, ptr %.1.i.i, align 4, !tbaa !23 ; 2 uses
   %i.bm = icmp ult i32 %i.bl, %i.bk
   %i.bn = getelementptr inbounds nuw i8, ptr %.1.i.i, i64 4 ; 2 uses
-  br i1 %i.bm, label %bb.p, label %.preheader.i.i, !llvm.loop !666
+  br i1 %i.bm, label %bb.p, label %.preheader.i.i, !llvm.loop !667
 
 .preheader.i.i:                                   ; preds = %bb.p, %.preheader.i.i
   %.013.pn.i.i = phi ptr [ %.114.i.i, %.preheader.i.i ], [ %.013.i.i, %bb.p ]
   %.114.i.i = getelementptr inbounds i8, ptr %.013.pn.i.i, i64 -4 ; 5 uses
   %i.bo = load i32, ptr %.114.i.i, align 4, !tbaa !23 ; 2 uses
   %i.bp = icmp ult i32 %i.bk, %i.bo
-  br i1 %i.bp, label %.preheader.i.i, label %bb.q, !llvm.loop !667
+  br i1 %i.bp, label %.preheader.i.i, label %bb.q, !llvm.loop !668
 
 bb.q:                                             ; preds = %.preheader.i.i
   %i.bq = icmp ult ptr %.1.i.i, %.114.i.i
@@ -3664,21 +3648,21 @@ bb.q:                                             ; preds = %.preheader.i.i
 bb.r:                                             ; preds = %bb.q
   store i32 %i.bo, ptr %.1.i.i, align 4, !tbaa !23
   store i32 %i.bl, ptr %.114.i.i, align 4, !tbaa !23
-  br label %_ZSt22__move_median_to_firstIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_S4_T0_.exit.i, !llvm.loop !668
+  br label %_ZSt22__move_median_to_firstIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_S4_T0_.exit.i, !llvm.loop !669
 
 _ZSt27__unguarded_partition_pivotIPjN9__gnu_cxx5__ops15_Iter_less_iterEET_S4_S4_T0_.exit: ; preds = %bb.q
   tail call void @_ZSt16__introsort_loopIPjlN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_T1_(ptr noundef nonnull %.1.i.i, ptr noundef %.02043, i64 noundef %i.au)
   %i.br = ptrtoint ptr %.1.i.i to i64
   %i.bs = sub i64 %i.br, %i.a                     ; 2 uses
   %i.bt = icmp sgt i64 %i.bs, 64
-  br i1 %i.bt, label %bb.b, label %_ZSt14__partial_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_T0_.exit, !llvm.loop !664
+  br i1 %i.bt, label %bb.b, label %_ZSt14__partial_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_T0_.exit, !llvm.loop !665
 
 _ZSt14__partial_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_T0_.exit: ; preds = %_ZSt27__unguarded_partition_pivotIPjN9__gnu_cxx5__ops15_Iter_less_iterEET_S4_S4_T0_.exit, %_ZSt10__pop_heapIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_S4_RT0_.exit.i.i, %bb.a
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZSt22__final_insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #1 comdat !guid !673 {
+define linkonce_odr hidden void @_ZSt22__final_insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_(ptr noundef %0, ptr noundef %1) local_unnamed_addr #1 comdat !guid !674 {
 bb.a:
   %i.a = ptrtoint ptr %1 to i64
   %i.b = ptrtoint ptr %0 to i64                   ; 2 uses
@@ -3730,7 +3714,7 @@ bb.g:                                             ; preds = %bb.c
   %.0.i.i = getelementptr inbounds i8, ptr %.013.i.i, i64 -4 ; 2 uses
   %i.m = load i32, ptr %.0.i.i, align 4, !tbaa !23 ; 2 uses
   %i.n = icmp ult i32 %i.f, %i.m
-  br i1 %i.n, label %.lr.ph.i.i, label %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i, !llvm.loop !670
+  br i1 %i.n, label %.lr.ph.i.i, label %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i, !llvm.loop !671
 
 _ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i: ; preds = %.lr.ph.i.i, %bb.g
   %.09.lcssa.i.i = phi ptr [ %.019.i.ptr, %bb.g ], [ %.013.i.i, %.lr.ph.i.i ]
@@ -3742,7 +3726,7 @@ bb.h:                                             ; preds = %_ZSt25__unguarded_l
   %i.o = phi i32 [ %i.f, %_ZSt13move_backwardIPjS0_ET0_T_S2_S1_.exit.i ], [ %.pre.i, %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i ]
   %.019.i.add = add nuw nsw i64 %.019.i.idx, 4    ; 2 uses
   %.not.i = icmp eq i64 %.019.i.add, 64
-  br i1 %.not.i, label %_ZSt16__insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit, label %bb.c, !llvm.loop !671
+  br i1 %.not.i, label %_ZSt16__insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit, label %bb.c, !llvm.loop !672
 
 _ZSt16__insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit: ; preds = %bb.h
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
@@ -3765,14 +3749,14 @@ _ZSt16__insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit: ; p
   %.0.i.i14 = getelementptr inbounds i8, ptr %.013.i.i12, i64 -4 ; 2 uses
   %i.u = load i32, ptr %.0.i.i14, align 4, !tbaa !23 ; 2 uses
   %i.v = icmp ult i32 %i.q, %i.u
-  br i1 %i.v, label %.lr.ph.i.i11, label %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i8, !llvm.loop !670
+  br i1 %i.v, label %.lr.ph.i.i11, label %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i8, !llvm.loop !671
 
 _ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i8: ; preds = %.lr.ph.i.i11, %.lr.ph.i
   %.09.lcssa.i.i9 = phi ptr [ %.06.i, %.lr.ph.i ], [ %.013.i.i12, %.lr.ph.i.i11 ]
   store i32 %i.q, ptr %.09.lcssa.i.i9, align 4, !tbaa !23
   %i.w = getelementptr inbounds nuw i8, ptr %.06.i, i64 4 ; 2 uses
   %.not.i10 = icmp eq ptr %i.w, %1
-  br i1 %.not.i10, label %_ZSt26__unguarded_insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit, label %.lr.ph.i, !llvm.loop !672
+  br i1 %.not.i10, label %_ZSt26__unguarded_insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit, label %.lr.ph.i, !llvm.loop !673
 
 bb.i:                                             ; preds = %bb.a
   %i.x = icmp eq ptr %0, %1
@@ -3835,7 +3819,7 @@ bb.o:                                             ; preds = %bb.j
   %.0.i.i28 = getelementptr inbounds i8, ptr %.013.i.i26, i64 -4 ; 2 uses
   %i.an = load i32, ptr %.0.i.i28, align 4, !tbaa !23 ; 2 uses
   %i.ao = icmp ult i32 %i.z, %i.an
-  br i1 %i.ao, label %.lr.ph.i.i25, label %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i20, !llvm.loop !670
+  br i1 %i.ao, label %.lr.ph.i.i25, label %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i20, !llvm.loop !671
 
 _ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i20: ; preds = %.lr.ph.i.i25, %bb.o
   %.09.lcssa.i.i21 = phi ptr [ %.019.i18, %bb.o ], [ %.013.i.i26, %.lr.ph.i.i25 ]
@@ -3847,14 +3831,14 @@ bb.p:                                             ; preds = %_ZSt25__unguarded_l
   %i.ap = phi i32 [ %i.z, %_ZSt13move_backwardIPjS0_ET0_T_S2_S1_.exit.i29 ], [ %.pre.i22, %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i20 ]
   %.0.i23 = getelementptr inbounds nuw i8, ptr %.019.i18, i64 4 ; 2 uses
   %.not.i24 = icmp eq ptr %.0.i23, %1
-  br i1 %.not.i24, label %_ZSt26__unguarded_insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit, label %bb.j, !llvm.loop !671
+  br i1 %.not.i24, label %_ZSt26__unguarded_insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit, label %bb.j, !llvm.loop !672
 
 _ZSt26__unguarded_insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit: ; preds = %bb.p, %_ZSt25__unguarded_linear_insertIPjN9__gnu_cxx5__ops14_Val_less_iterEEvT_T0_.exit.i8, %.preheader.i, %bb.i, %_ZSt16__insertion_sortIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_T0_.exit
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZSt11__make_heapIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_RT0_(ptr noundef %0, ptr noundef %1, ptr noundef nonnull align 1 dereferenceable(1) %2) local_unnamed_addr #1 comdat !guid !675 {
+define linkonce_odr hidden void @_ZSt11__make_heapIPjN9__gnu_cxx5__ops15_Iter_less_iterEEvT_S4_RT0_(ptr noundef %0, ptr noundef %1, ptr noundef nonnull align 1 dereferenceable(1) %2) local_unnamed_addr #1 comdat !guid !676 {
 bb.a:
   %i.a = ptrtoint ptr %1 to i64
   %i.b = ptrtoint ptr %0 to i64
@@ -3930,7 +3914,7 @@ _ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_less_iterEEvT_T0_S5_T1_T2_.exit
   store i32 %i.q, ptr %i.al, align 4, !tbaa !23
   %.not.us = icmp eq i64 %.013.us, 0
   %i.am = add nsw i64 %.013.us, -1
-  br i1 %.not.us, label %.loopexit, label %.split.us, !llvm.loop !674
+  br i1 %.not.us, label %.loopexit, label %.split.us, !llvm.loop !675
 
 .split:                                           ; preds = %.split.preheader, %_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_less_iterEEvT_T0_S5_T1_T2_.exit
   %.013 = phi i64 [ %i.bm, %_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_less_iterEEvT_T0_S5_T1_T2_.exit ], [ %i.g, %.split.preheader ] ; 8 uses
@@ -3994,7 +3978,7 @@ _ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_less_iterEEvT_T0_S5_T1_T2_.exit
   store i32 %i.ao, ptr %i.bl, align 4, !tbaa !23
   %.not = icmp eq i64 %.013, 0
   %i.bm = add nsw i64 %.013, -1
-  br i1 %.not, label %.loopexit, label %.split, !llvm.loop !674
+  br i1 %.not, label %.loopexit, label %.split, !llvm.loop !675
 
 .loopexit:                                        ; preds = %_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_less_iterEEvT_T0_S5_T1_T2_.exit.us, %_ZSt13__adjust_heapIPjljN9__gnu_cxx5__ops15_Iter_less_iterEEvT_T0_S5_T1_T2_.exit, %bb.a
   ret void
@@ -4397,48 +4381,49 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !629 = !{i64 8914959499936620468}
 !630 = !{i64 4742006762163037477}
 !631 = !{i64 1203798145925967637}
-!632 = !{!157, !67, i64 0}
-!633 = !{!158, !71, i64 8}
-!634 = !{i64 289341267457138981}
-!635 = !{i64 4496497822934721898}
-!636 = !{i64 -4859772350154020311}
-!637 = !{i64 6228002758341937395}
-!638 = !{i64 -8024225517265759121}
-!639 = !{i64 -2001431522758878812}
-!640 = !{i64 -3851989739053754989}
-!641 = !{i64 -6506201365616216419}
-!642 = distinct !{!642, !74}
+!632 = !{!"branch_weights", i32 2000, i32 2002}
+!633 = !{!157, !67, i64 0}
+!634 = !{!158, !71, i64 8}
+!635 = !{i64 289341267457138981}
+!636 = !{i64 4496497822934721898}
+!637 = !{i64 -4859772350154020311}
+!638 = !{i64 6228002758341937395}
+!639 = !{i64 -8024225517265759121}
+!640 = !{i64 -2001431522758878812}
+!641 = !{i64 -3851989739053754989}
+!642 = !{i64 -6506201365616216419}
 !643 = distinct !{!643, !74}
 !644 = distinct !{!644, !74}
-!645 = !{i64 7486134205336391520}
-!646 = !{!"branch_weights", i32 1, i32 4001}
-!647 = !{!87, !87, i64 0}
-!648 = !{!95, !84, i64 8}
-!649 = !{!"branch_weights", !"expected", i32 0, i32 -2147483648}
-!650 = !{!"branch_weights", !"expected", i32 1716613, i32 2145767035}
-!651 = !{i64 -5441357161708275986}
-!652 = !{i64 102268432220486070}
-!653 = distinct !{!653, !74}
-!654 = !{i64 288804344011267560}
-!655 = !{i64 -5697523276422453934}
-!656 = !{i64 6078943215840475125}
-!657 = distinct !{!657, !74}
+!645 = distinct !{!645, !74}
+!646 = !{i64 7486134205336391520}
+!647 = !{!"branch_weights", i32 1, i32 4001}
+!648 = !{!87, !87, i64 0}
+!649 = !{!95, !84, i64 8}
+!650 = !{!"branch_weights", !"expected", i32 0, i32 -2147483648}
+!651 = !{!"branch_weights", !"expected", i32 1716613, i32 2145767035}
+!652 = !{i64 -5441357161708275986}
+!653 = !{i64 102268432220486070}
+!654 = distinct !{!654, !74}
+!655 = !{i64 288804344011267560}
+!656 = !{i64 -5697523276422453934}
+!657 = !{i64 6078943215840475125}
 !658 = distinct !{!658, !74}
-!659 = !{i64 -6062615019941865689}
-!660 = distinct !{!660, !74}
-!661 = !{i64 5571365603608004257}
-!662 = distinct !{!662, !74}
-!663 = !{i64 -1180480102887600379}
-!664 = distinct !{!664, !74}
+!659 = distinct !{!659, !74}
+!660 = !{i64 -6062615019941865689}
+!661 = distinct !{!661, !74}
+!662 = !{i64 5571365603608004257}
+!663 = distinct !{!663, !74}
+!664 = !{i64 -1180480102887600379}
 !665 = distinct !{!665, !74}
 !666 = distinct !{!666, !74}
 !667 = distinct !{!667, !74}
 !668 = distinct !{!668, !74}
-!669 = !{i64 -6269291020754704663}
-!670 = distinct !{!670, !74}
+!669 = distinct !{!669, !74}
+!670 = !{i64 -6269291020754704663}
 !671 = distinct !{!671, !74}
 !672 = distinct !{!672, !74}
-!673 = !{i64 -3187688521387236958}
-!674 = distinct !{!674, !74}
-!675 = !{i64 8472977392146797936}
+!673 = distinct !{!673, !74}
+!674 = !{i64 -3187688521387236958}
+!675 = distinct !{!675, !74}
+!676 = !{i64 8472977392146797936}
 end_hunk_1

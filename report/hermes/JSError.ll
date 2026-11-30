@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %_ZN6hermes2vm13Muta
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %i.w = and i64 %2, 4294967295
   %i.x = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %i.w
-  %.sroa.0.0.copyload.i = load i32, ptr %i.x, align 4, !tbaa !8 ; 7 uses
+  %.sroa.0.0.copyload.i = load i32, ptr %i.x, align 4, !tbaa !8 ; 6 uses
   %i.y = trunc i32 %.sroa.0.0.copyload.i to i8
   %i.z = and i8 %i.y, 15
   switch i8 %i.z, label %default.unreachable [
@@ -217,8 +217,8 @@ bb.d:                                             ; preds = %_ZN6hermes2vm13Muta
     i8 10, label %bb.g
     i8 3, label %bb.h
     i8 11, label %bb.h
-    i8 4, label %4
-    i8 12, label %4
+    i8 4, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
+    i8 12, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
     i8 5, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
     i8 13, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
     i8 6, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
@@ -253,25 +253,17 @@ bb.h:                                             ; preds = %bb.d, %bb.d
   %i.am = inttoptr i64 %i.al to ptr
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 8
   %i.ao = load double, ptr %i.an, align 8, !tbaa !386 ; 2 uses
-  %3 = fcmp uno double %i.ao, 0.000000e+00
-  br i1 %3, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit, !prof !303
-
-4:                                                ; preds = %bb.d, %bb.d
-  %5 = ashr i32 %.sroa.0.0.copyload.i, 3
-  %6 = sitofp i32 %5 to double
-  br label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit
+  %3 = fcmp ord double %i.ao, 0.000000e+00
+  %4 = bitcast double %i.ao to i64                ; 2 uses
+  %5 = icmp ugt i64 %4, -844424930131969
+  %or.cond = and i1 %3, %5
+  br i1 %or.cond, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit, !prof !558
 
 default.unreachable:                              ; preds = %bb.d
   unreachable
 
-_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit: ; preds = %bb.h, %4
-  %.sroa.05.0.i.in = phi double [ %6, %4 ], [ %i.ao, %bb.h ]
-  %.sroa.05.0.i = bitcast double %.sroa.05.0.i.in to i64 ; 2 uses
-  %7 = icmp ugt i64 %.sroa.05.0.i, -844424930131969
-  br i1 %7, label %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28, label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
-
-_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28: ; preds = %bb.g, %bb.f, %bb.e, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit
-  %.sroa.05.0.i30 = phi i64 [ %.sroa.05.0.i, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit ], [ %i.ai, %bb.g ], [ %i.af, %bb.f ], [ %i.ac, %bb.e ]
+_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28: ; preds = %bb.h, %bb.g, %bb.f, %bb.e
+  %.sroa.05.0.i30 = phi i64 [ %4, %bb.h ], [ %i.ai, %bb.g ], [ %i.af, %bb.f ], [ %i.ac, %bb.e ]
   %i.ap = and i64 %.sroa.05.0.i30, 281474976710655 ; 2 uses
   %i.aq = inttoptr i64 %i.ap to ptr
   %i.ar = load i32, ptr %i.aq, align 4
@@ -281,13 +273,13 @@ _ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28: ; pre
   %i.av = select i1 %i.at, i64 %i.au, i64 -844424930131968
   br label %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
 
-_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit: ; preds = %bb.h, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28
-  %8 = phi i64 [ %i.av, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28 ], [ -844424930131968, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.h ] ; 2 uses
-  store i64 %8, ptr %.0.i.i.i.i.i.i, align 8, !tbaa !67
+_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit: ; preds = %bb.h, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %bb.d, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28
+  %6 = phi i64 [ %i.av, %_ZNK6hermes2vm13HermesValue329unboxToHVERNS0_11PointerBaseE.exit.thread28 ], [ -844424930131968, %bb.h ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ], [ -844424930131968, %bb.d ] ; 2 uses
+  store i64 %6, ptr %.0.i.i.i.i.i.i, align 8, !tbaa !67
   br label %bb.i
 
 bb.i:                                             ; preds = %_ZN6hermes2vm13MutableHandleINS0_15StringPrimitiveEEC2ERNS0_15HandleRootOwnerEPS2_.exit._crit_edge, %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit
-  %i.aw = phi i64 [ %.pre, %_ZN6hermes2vm13MutableHandleINS0_15StringPrimitiveEEC2ERNS0_15HandleRootOwnerEPS2_.exit._crit_edge ], [ %8, %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit ] ; 4 uses
+  %i.aw = phi i64 [ %.pre, %_ZN6hermes2vm13MutableHandleINS0_15StringPrimitiveEEC2ERNS0_15HandleRootOwnerEPS2_.exit._crit_edge ], [ %6, %_ZN6hermes2vm10dyn_vmcastINS0_15StringPrimitiveEEEPT_NS0_11HermesValueE.exit ] ; 4 uses
   %i.ax = icmp ugt i64 %i.aw, -844424930131969
   %i.ay = and i64 %i.aw, 281474976710655          ; 4 uses
   %i.az = icmp ne i64 %i.ay, 0
@@ -364,7 +356,7 @@ declare noundef ptr @_ZN6hermes2vm15IdentifierTable13getStringPrimERNS0_7Runtime
 declare i32 @_ZNK6hermes2vm9CodeBlock18getNameMayAllocateEv(ptr noundef nonnull align 8 dereferenceable(40)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define hidden noundef zeroext i1 @_ZN6hermes2vm7JSError25appendFunctionNameAtIndexERNS0_7RuntimeENS0_6HandleIS1_EEmRN4llvh15SmallVectorImplIDsEE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nofree readonly captures(none) %1, i64 noundef %2, ptr noundef nonnull align 8 dereferenceable(16) %3) local_unnamed_addr #0 align 2 !guid !558 {
+define hidden noundef zeroext i1 @_ZN6hermes2vm7JSError25appendFunctionNameAtIndexERNS0_7RuntimeENS0_6HandleIS1_EEmRN4llvh15SmallVectorImplIDsEE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nofree readonly captures(none) %1, i64 noundef %2, ptr noundef nonnull align 8 dereferenceable(16) %3) local_unnamed_addr #0 align 2 !guid !559 {
 bb.a:
   %i.a = tail call ptr @_ZN6hermes2vm7JSError22getFunctionNameAtIndexERNS0_7RuntimeENS0_6HandleIS1_EEm(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr %1, i64 noundef %2)
   %i.b = load i64, ptr %i.a, align 8, !tbaa !67   ; 2 uses
@@ -390,7 +382,7 @@ declare noundef i32 @_ZN6hermes2vm7Runtime18raiseStackOverflowENS1_17StackOverfl
 declare noundef zeroext i1 @_ZN6hermes2vm18isUncatchableErrorENS0_11HermesValueE(i64) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden noundef nonnull align 8 dereferenceable(80) ptr @_ZN6hermes2vm12SmallXStringIDsLj32EE6appendEPKDs(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %1) local_unnamed_addr #0 comdat align 2 !guid !560 {
+define linkonce_odr hidden noundef nonnull align 8 dereferenceable(80) ptr @_ZN6hermes2vm12SmallXStringIDsLj32EE6appendEPKDs(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef %1) local_unnamed_addr #0 comdat align 2 !guid !561 {
 bb.a:
   br label %bb.b
 
@@ -401,7 +393,7 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.b = load i16, ptr %i.a, align 2, !tbaa !364
   %i.c = icmp eq i16 %i.b, 0
   %i.d = add i64 %.0.i, 1
-  br i1 %i.c, label %_ZNSt11char_traitsIDsE6lengthEPKDs.exit, label %bb.b, !llvm.loop !559
+  br i1 %i.c, label %_ZNSt11char_traitsIDsE6lengthEPKDs.exit, label %bb.b, !llvm.loop !560
 
 _ZNSt11char_traitsIDsE6lengthEPKDs.exit:          ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 12
@@ -443,7 +435,7 @@ _ZN4llvh15SmallVectorImplIDsE6appendIPKDsvEEvT_S5_.exit: ; preds = %bb.c, %bb.d
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden noundef nonnull align 8 dereferenceable(80) ptr @_ZN6hermes2vm12SmallXStringIDsLj32EE6appendEN4llvh9StringRefE(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr %1, i64 %2) local_unnamed_addr #0 comdat align 2 !guid !567 {
+define linkonce_odr hidden noundef nonnull align 8 dereferenceable(80) ptr @_ZN6hermes2vm12SmallXStringIDsLj32EE6appendEN4llvh9StringRefE(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr %1, i64 %2) local_unnamed_addr #0 comdat align 2 !guid !568 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.b = load i32, ptr %i.a, align 4, !tbaa !54
@@ -504,16 +496,16 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %next.gep = getelementptr i8, ptr %i.n, i64 %i.x ; 2 uses
   %next.gep4 = getelementptr i8, ptr %1, i64 %index ; 2 uses
   %i.y = getelementptr i8, ptr %next.gep4, i64 8
-  %wide.load = load <8 x i8>, ptr %next.gep4, align 1, !tbaa !62, !alias.scope !568
-  %wide.load5 = load <8 x i8>, ptr %i.y, align 1, !tbaa !62, !alias.scope !568
+  %wide.load = load <8 x i8>, ptr %next.gep4, align 1, !tbaa !62, !alias.scope !569
+  %wide.load5 = load <8 x i8>, ptr %i.y, align 1, !tbaa !62, !alias.scope !569
   %i.z = zext <8 x i8> %wide.load to <8 x i16>
   %i.aa = zext <8 x i8> %wide.load5 to <8 x i16>
   %i.ab = getelementptr i8, ptr %next.gep, i64 16
-  store <8 x i16> %i.z, ptr %next.gep, align 2, !tbaa !364, !alias.scope !569, !noalias !568
-  store <8 x i16> %i.aa, ptr %i.ab, align 2, !tbaa !364, !alias.scope !569, !noalias !568
+  store <8 x i16> %i.z, ptr %next.gep, align 2, !tbaa !364, !alias.scope !570, !noalias !569
+  store <8 x i16> %i.aa, ptr %i.ab, align 2, !tbaa !364, !alias.scope !570, !noalias !569
   %index.next = add nuw i64 %index, 16            ; 2 uses
   %i.ac = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ac, label %middle.block, label %vector.body, !llvm.loop !564
+  br i1 %i.ac, label %middle.block, label %vector.body, !llvm.loop !565
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %2, %n.vec
@@ -537,12 +529,12 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %i.ah = shl i64 %index7, 1
   %next.gep8 = getelementptr i8, ptr %i.n, i64 %i.ah
   %next.gep9 = getelementptr i8, ptr %1, i64 %index7
-  %wide.load10 = load <4 x i8>, ptr %next.gep9, align 1, !tbaa !62, !alias.scope !568
+  %wide.load10 = load <4 x i8>, ptr %next.gep9, align 1, !tbaa !62, !alias.scope !569
   %i.ai = zext <4 x i8> %wide.load10 to <4 x i16>
-  store <4 x i16> %i.ai, ptr %next.gep8, align 2, !tbaa !364, !alias.scope !569, !noalias !568
+  store <4 x i16> %i.ai, ptr %next.gep8, align 2, !tbaa !364, !alias.scope !570, !noalias !569
   %index.next11 = add nuw i64 %index7, 4          ; 2 uses
   %i.aj = icmp eq i64 %index.next11, %n.vec6
-  br i1 %i.aj, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !565
+  br i1 %i.aj, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !566
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
   %cmp.n12 = icmp eq i64 %2, %n.vec6
@@ -565,7 +557,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.an = getelementptr inbounds nuw i8, ptr %.0811.i.i.i.i.i.i.i.i.i, i64 2
   %i.ao = add nsw i64 %.012.i.i.i.i.i.i.i.i.i, -1
   %i.ap = icmp samesign ugt i64 %.012.i.i.i.i.i.i.i.i.i, 1
-  br i1 %i.ap, label %.lr.ph.i.i.i.i.i.i.i.i.i, label %_ZN4llvh15SmallVectorImplIDsE6appendIPKhvEEvT_S5_.exit, !llvm.loop !566
+  br i1 %i.ap, label %.lr.ph.i.i.i.i.i.i.i.i.i, label %_ZN4llvh15SmallVectorImplIDsE6appendIPKhvEEvT_S5_.exit, !llvm.loop !567
 
 _ZN4llvh15SmallVectorImplIDsE6appendIPKhvEEvT_S5_.exit: ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i, %middle.block, %vec.epilog.middle.block, %bb.c
   %i.aq = trunc i64 %2 to i32
@@ -579,52 +571,52 @@ declare noundef i64 @_ZN6hermes14numberToStringEdPcm(double noundef, ptr noundef
 declare noundef i32 @_ZNK6hermes2vm9CodeBlock16getVirtualOffsetEv(ptr noundef nonnull align 8 dereferenceable(40)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZNK6hermes3hbc9DebugInfo15getFilenameByIDB5cxx11Ej(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(136) %1, i32 noundef %2) local_unnamed_addr #0 comdat align 2 !guid !572 {
+define linkonce_odr hidden void @_ZNK6hermes3hbc9DebugInfo15getFilenameByIDB5cxx11Ej(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(136) %1, i32 noundef %2) local_unnamed_addr #0 comdat align 2 !guid !573 {
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   %i.b = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 4 uses
-  store ptr %i.b, ptr %3, align 8, !tbaa !573
+  store ptr %i.b, ptr %3, align 8, !tbaa !574
   %i.c = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i64 0, ptr %i.c, align 8, !tbaa !362
   store i8 0, ptr %i.b, align 8, !tbaa !62
   %i.d = zext i32 %2 to i64
-  %i.e = load ptr, ptr %1, align 8, !tbaa !576
+  %i.e = load ptr, ptr %1, align 8, !tbaa !577
   %i.f = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.d
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.h = load ptr, ptr %i.g, align 8, !tbaa !578  ; 2 uses
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !579  ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.j = load ptr, ptr %i.i, align 8, !tbaa !579
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !580
   %i.k = ptrtoint ptr %i.j to i64
   %i.l = ptrtoint ptr %i.h to i64
   %i.m = sub i64 %i.k, %i.l
   %i.n = call { ptr, i64 } @_ZN6hermes3hbc18getStringFromEntryERKNS_16StringTableEntryEN4llvh8ArrayRefIhEERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 4 dereferenceable(8) %i.f, ptr %i.h, i64 %i.m, ptr noundef nonnull align 8 dereferenceable(32) %3) #17 ; 2 uses
   %i.o = extractvalue { ptr, i64 } %i.n, 0        ; 3 uses
   %i.p = extractvalue { ptr, i64 } %i.n, 1        ; 4 uses
-  call void @llvm.experimental.noalias.scope.decl(metadata !580)
+  call void @llvm.experimental.noalias.scope.decl(metadata !581)
   %.not.i = icmp eq ptr %i.o, null
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
-  store ptr %i.q, ptr %0, align 8, !tbaa !573, !alias.scope !580
+  store ptr %i.q, ptr %0, align 8, !tbaa !574, !alias.scope !581
   br i1 %.not.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 0, ptr %i.r, align 8, !tbaa !362, !alias.scope !580
-  store i8 0, ptr %i.q, align 8, !tbaa !62, !alias.scope !580
+  store i64 0, ptr %i.r, align 8, !tbaa !362, !alias.scope !581
+  store i8 0, ptr %i.q, align 8, !tbaa !62, !alias.scope !581
   br label %_ZNK4llvh9StringRef3strB5cxx11Ev.exit
 
 bb.c:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17, !noalias !580
-  store i64 %i.p, ptr %i.a, align 8, !tbaa !61, !noalias !580
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17, !noalias !581
+  store i64 %i.p, ptr %i.a, align 8, !tbaa !61, !noalias !581
   %i.s = icmp ugt i64 %i.p, 15
   br i1 %i.s, label %bb.d, label %._crit_edge.i.i.i
 
 bb.d:                                             ; preds = %bb.c
   %i.t = call noundef ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 8 dereferenceable(8) %i.a, i64 noundef 0) #17 ; 2 uses
-  store ptr %i.t, ptr %0, align 8, !tbaa !361, !alias.scope !580
-  %i.u = load i64, ptr %i.a, align 8, !tbaa !61, !noalias !580
-  store i64 %i.u, ptr %i.q, align 8, !tbaa !62, !alias.scope !580
+  store ptr %i.t, ptr %0, align 8, !tbaa !361, !alias.scope !581
+  %i.u = load i64, ptr %i.a, align 8, !tbaa !61, !noalias !581
+  store i64 %i.u, ptr %i.q, align 8, !tbaa !62, !alias.scope !581
   br label %._crit_edge.i.i.i
 
 ._crit_edge.i.i.i:                                ; preds = %bb.d, %bb.c
@@ -644,13 +636,13 @@ bb.f:                                             ; preds = %._crit_edge.i.i.i
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i: ; preds = %bb.f, %bb.e, %._crit_edge.i.i.i
-  %i.x = load i64, ptr %i.a, align 8, !tbaa !61, !noalias !580 ; 2 uses
+  %i.x = load i64, ptr %i.a, align 8, !tbaa !61, !noalias !581 ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %i.x, ptr %i.y, align 8, !tbaa !362, !alias.scope !580
-  %i.z = load ptr, ptr %0, align 8, !tbaa !361, !alias.scope !580
+  store i64 %i.x, ptr %i.y, align 8, !tbaa !362, !alias.scope !581
+  %i.z = load ptr, ptr %0, align 8, !tbaa !361, !alias.scope !581
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 %i.x
   store i8 0, ptr %i.aa, align 1, !tbaa !62
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17, !noalias !580
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17, !noalias !581
   br label %_ZNK4llvh9StringRef3strB5cxx11Ev.exit
 
 _ZNK4llvh9StringRef3strB5cxx11Ev.exit:            ; preds = %bb.b, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EPKcmRKS3_.exit.i
@@ -674,7 +666,7 @@ declare ptr @_ZN6hermes2vm7JSArray6createERNS0_7RuntimeEjj(ptr noundef nonnull a
 declare { i32, i64 } @_ZN6hermes2vm10JSCallSite6createERNS0_7RuntimeENS0_6HandleINS0_7JSErrorEEEj(ptr noundef nonnull align 8 dereferenceable(9816), ptr, i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define hidden void @_ZN6hermes2vm7JSError23popFramesUntilInclusiveERNS0_7RuntimeENS0_6HandleIS1_EENS4_INS0_8CallableEEE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nofree readonly captures(none) %1, ptr nofree readonly captures(none) %2) local_unnamed_addr #7 align 2 !guid !582 {
+define hidden void @_ZN6hermes2vm7JSError23popFramesUntilInclusiveERNS0_7RuntimeENS0_6HandleIS1_EENS4_INS0_8CallableEEE(ptr noundef nonnull align 8 dereferenceable(9816) %0, ptr nofree readonly captures(none) %1, ptr nofree readonly captures(none) %2) local_unnamed_addr #7 align 2 !guid !583 {
 bb.a:
   %.sroa.0.0.copyload.i.i = load i64, ptr %1, align 8, !tbaa !61
   %i.a = and i64 %.sroa.0.0.copyload.i.i, 281474976710655
@@ -766,7 +758,7 @@ bb.e:                                             ; preds = %_ZNSt6vectorIN6herm
 
 .critedge:                                        ; preds = %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit
   %exitcond.not = icmp eq i64 %i.an, %i.ak
-  br i1 %exitcond.not, label %_ZN6hermes2vmL16getLeafCodeBlockENS0_6HandleINS0_8CallableEEERNS0_7RuntimeE.exit.thread, label %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit, !llvm.loop !581
+  br i1 %exitcond.not, label %_ZN6hermes2vmL16getLeafCodeBlockENS0_6HandleINS0_8CallableEEERNS0_7RuntimeE.exit.thread, label %_ZNSt6vectorIN6hermes2vm14StackTraceInfoESaIS2_EE2atEm.exit, !llvm.loop !582
 
 _ZN6hermes2vmL16getLeafCodeBlockENS0_6HandleINS0_8CallableEEERNS0_7RuntimeE.exit.thread: ; preds = %select.unfold.i, %bb.c, %.critedge, %bb.d, %bb.a, %bb.e, %_ZN6hermes2vmL16getLeafCodeBlockENS0_6HandleINS0_8CallableEEERNS0_7RuntimeE.exit
   ret void
@@ -785,12 +777,12 @@ declare { i32, i64 } @_ZN6hermes2vm15StringPrimitive13createDynamicERNS0_7Runtim
 declare { i32, i64 } @_ZN6hermes2vm23ExternalStringPrimitiveIDsE6createINSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEEEENS0_10CallResultINS0_11HermesValueELNS0_6detail20CallResultSpecializeE2EEERNS0_7RuntimeEOT_(ptr noundef nonnull align 8 dereferenceable(9816), ptr noundef nonnull align 8 dereferenceable(32)) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZN6hermes2vm15StringPrimitive13arrayToStringIDsEENSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEEN4llvh8ArrayRefIS5_EE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string.304") align 8 %0, ptr %1, i64 %2) local_unnamed_addr #0 comdat align 2 !guid !583 {
+define linkonce_odr hidden void @_ZN6hermes2vm15StringPrimitive13arrayToStringIDsEENSt7__cxx1112basic_stringIT_St11char_traitsIS5_ESaIS5_EEEN4llvh8ArrayRefIS5_EE(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string.304") align 8 %0, ptr %1, i64 %2) local_unnamed_addr #0 comdat align 2 !guid !584 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
-  store ptr %i.a, ptr %0, align 8, !tbaa !584
+  store ptr %i.a, ptr %0, align 8, !tbaa !585
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  store i64 0, ptr %i.b, align 8, !tbaa !585
+  store i64 0, ptr %i.b, align 8, !tbaa !586
   %.idx = shl nuw nsw i64 %2, 1                   ; 3 uses
   %i.c = icmp ugt i64 %2, 7
   br i1 %i.c, label %bb.b, label %._crit_edge.i.i
@@ -827,7 +819,7 @@ bb.e:                                             ; preds = %._crit_edge.i.i
   br label %_ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEC2IPKDsvEET_S8_RKS3_.exit
 
 _ZNSt7__cxx1112basic_stringIDsSt11char_traitsIDsESaIDsEEC2IPKDsvEET_S8_RKS3_.exit: ; preds = %._crit_edge.i.i, %bb.d, %bb.e
-  store i64 %2, ptr %i.b, align 8, !tbaa !585
+  store i64 %2, ptr %i.b, align 8, !tbaa !586
   %i.h = getelementptr inbounds nuw i8, ptr %.pre7.i.i, i64 %.idx
   store i16 0, ptr %i.h, align 2, !tbaa !364
   ret void
@@ -847,7 +839,7 @@ declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #10
 declare noundef i32 @_ZN6hermes2vm7Runtime15raiseRangeErrorERKNS0_11TwineChar16E(ptr noundef nonnull align 8 dereferenceable(9816), ptr noundef nonnull align 8 dereferenceable(48)) local_unnamed_addr #2
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr hidden { i32, i64 } @_ZN6hermes2vm15StringPrimitive6createERNS0_7RuntimeEjb(ptr noundef nonnull align 8 dereferenceable(9816) %0, i32 noundef %1, i1 noundef zeroext %2) local_unnamed_addr #11 comdat align 2 !guid !586 {
+define linkonce_odr hidden { i32, i64 } @_ZN6hermes2vm15StringPrimitive6createERNS0_7RuntimeEjb(ptr noundef nonnull align 8 dereferenceable(9816) %0, i32 noundef %1, i1 noundef zeroext %2) local_unnamed_addr #11 comdat align 2 !guid !587 {
 bb.a:
   %i.a = icmp ugt i32 %1, 65535
   br i1 %i.a, label %bb.e, label %bb.b, !prof !303
@@ -888,7 +880,7 @@ declare { i32, i64 } @_ZN6hermes2vm23ExternalStringPrimitiveIcE6createERNS0_7Run
 declare { i32, i64 } @_ZN6hermes2vm23ExternalStringPrimitiveIDsE6createERNS0_7RuntimeEj(ptr noundef nonnull align 8 dereferenceable(9816), i32 noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZN6hermes2vm13StringBuilder16appendStringPrimENS0_6HandleINS0_15StringPrimitiveEEEj(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i32 noundef %2) local_unnamed_addr #0 comdat align 2 !guid !599 {
+define linkonce_odr hidden void @_ZN6hermes2vm13StringBuilder16appendStringPrimENS0_6HandleINS0_15StringPrimitiveEEEj(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i32 noundef %2) local_unnamed_addr #0 comdat align 2 !guid !600 {
 bb.a:
   %.sroa.0.0.copyload.i.i = load i64, ptr %1, align 8, !tbaa !61
   %i.a = and i64 %.sroa.0.0.copyload.i.i, 281474976710655
@@ -1050,16 +1042,16 @@ vector.body84:                                    ; preds = %vector.ph82, %vecto
   %next.gep86 = getelementptr i8, ptr %i.ar, i64 %i.bb ; 2 uses
   %next.gep87 = getelementptr i8, ptr %.0.i, i64 %index85 ; 2 uses
   %i.bc = getelementptr i8, ptr %next.gep87, i64 8
-  %wide.load88 = load <8 x i8>, ptr %next.gep87, align 1, !tbaa !62, !alias.scope !600
-  %wide.load89 = load <8 x i8>, ptr %i.bc, align 1, !tbaa !62, !alias.scope !600
+  %wide.load88 = load <8 x i8>, ptr %next.gep87, align 1, !tbaa !62, !alias.scope !601
+  %wide.load89 = load <8 x i8>, ptr %i.bc, align 1, !tbaa !62, !alias.scope !601
   %i.bd = sext <8 x i8> %wide.load88 to <8 x i16>
   %i.be = sext <8 x i8> %wide.load89 to <8 x i16>
   %i.bf = getelementptr i8, ptr %next.gep86, i64 16
-  store <8 x i16> %i.bd, ptr %next.gep86, align 2, !tbaa !364, !alias.scope !601, !noalias !600
-  store <8 x i16> %i.be, ptr %i.bf, align 2, !tbaa !364, !alias.scope !601, !noalias !600
+  store <8 x i16> %i.bd, ptr %next.gep86, align 2, !tbaa !364, !alias.scope !602, !noalias !601
+  store <8 x i16> %i.be, ptr %i.bf, align 2, !tbaa !364, !alias.scope !602, !noalias !601
   %index.next90 = add nuw i64 %index85, 16        ; 2 uses
   %i.bg = icmp eq i64 %index.next90, %n.vec83
-  br i1 %i.bg, label %middle.block91, label %vector.body84, !llvm.loop !590
+  br i1 %i.bg, label %middle.block91, label %vector.body84, !llvm.loop !591
 
 middle.block91:                                   ; preds = %vector.body84
   %cmp.n92 = icmp eq i64 %n.vec83, %i.p
@@ -1083,12 +1075,12 @@ vec.epilog.vector.body100:                        ; preds = %vec.epilog.vector.b
   %i.bl = shl i64 %index101, 1
   %next.gep102 = getelementptr i8, ptr %i.ar, i64 %i.bl
   %next.gep103 = getelementptr i8, ptr %.0.i, i64 %index101
-  %wide.load104 = load <4 x i8>, ptr %next.gep103, align 1, !tbaa !62, !alias.scope !600
+  %wide.load104 = load <4 x i8>, ptr %next.gep103, align 1, !tbaa !62, !alias.scope !601
   %i.bm = sext <4 x i8> %wide.load104 to <4 x i16>
-  store <4 x i16> %i.bm, ptr %next.gep102, align 2, !tbaa !364, !alias.scope !601, !noalias !600
+  store <4 x i16> %i.bm, ptr %next.gep102, align 2, !tbaa !364, !alias.scope !602, !noalias !601
   %index.next105 = add nuw i64 %index101, 4       ; 2 uses
   %i.bn = icmp eq i64 %index.next105, %n.vec99
-  br i1 %i.bn, label %vec.epilog.middle.block106, label %vec.epilog.vector.body100, !llvm.loop !591
+  br i1 %i.bn, label %vec.epilog.middle.block106, label %vec.epilog.vector.body100, !llvm.loop !592
 
 vec.epilog.middle.block106:                       ; preds = %vec.epilog.vector.body100
   %cmp.n107 = icmp eq i64 %n.vec99, %i.p
@@ -1111,7 +1103,7 @@ vec.epilog.middle.block106:                       ; preds = %vec.epilog.vector.b
   %i.br = getelementptr inbounds nuw i8, ptr %.0811.i.i.i.i.i.i, i64 2
   %i.bs = add nsw i64 %.012.i.i.i.i.i.i, -1
   %i.bt = icmp samesign ugt i64 %.012.i.i.i.i.i.i, 1
-  br i1 %i.bt, label %.lr.ph.i.i.i.i.i.i, label %_ZN6hermes2vm13StringBuilder14appendASCIIRefEN4llvh8ArrayRefIcEE.exit, !llvm.loop !592
+  br i1 %i.bt, label %.lr.ph.i.i.i.i.i.i, label %_ZN6hermes2vm13StringBuilder14appendASCIIRefEN4llvh8ArrayRefIcEE.exit, !llvm.loop !593
 
 _ZN6hermes2vm13StringBuilder14appendASCIIRefEN4llvh8ArrayRefIcEE.exit: ; preds = %.lr.ph.i.i.i.i.i.i, %middle.block91, %vec.epilog.middle.block106, %bb.m, %bb.n, %bb.o, %_ZN6hermes2vm15StringPrimitive26castToUTF16PointerForWriteEv.exit.i
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -1348,16 +1340,16 @@ vector.body:                                      ; preds = %vector.ph, %vector.
   %next.gep = getelementptr i8, ptr %.0.i4.i21, i64 %i.es ; 2 uses
   %next.gep59 = getelementptr i8, ptr %.0.i15, i64 %index ; 2 uses
   %i.et = getelementptr i8, ptr %next.gep59, i64 8
-  %wide.load = load <8 x i8>, ptr %next.gep59, align 1, !tbaa !62, !alias.scope !602
-  %wide.load60 = load <8 x i8>, ptr %i.et, align 1, !tbaa !62, !alias.scope !602
+  %wide.load = load <8 x i8>, ptr %next.gep59, align 1, !tbaa !62, !alias.scope !603
+  %wide.load60 = load <8 x i8>, ptr %i.et, align 1, !tbaa !62, !alias.scope !603
   %i.eu = sext <8 x i8> %wide.load to <8 x i16>
   %i.ev = sext <8 x i8> %wide.load60 to <8 x i16>
   %i.ew = getelementptr i8, ptr %next.gep, i64 16
-  store <8 x i16> %i.eu, ptr %next.gep, align 2, !tbaa !364, !alias.scope !603, !noalias !602
-  store <8 x i16> %i.ev, ptr %i.ew, align 2, !tbaa !364, !alias.scope !603, !noalias !602
+  store <8 x i16> %i.eu, ptr %next.gep, align 2, !tbaa !364, !alias.scope !604, !noalias !603
+  store <8 x i16> %i.ev, ptr %i.ew, align 2, !tbaa !364, !alias.scope !604, !noalias !603
   %index.next = add nuw i64 %index, 16            ; 2 uses
   %i.ex = icmp eq i64 %index.next, %n.vec
-  br i1 %i.ex, label %middle.block, label %vector.body, !llvm.loop !596
+  br i1 %i.ex, label %middle.block, label %vector.body, !llvm.loop !597
 
 middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %n.vec, %i.dp
@@ -1381,12 +1373,12 @@ vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.b
   %i.fc = shl i64 %index62, 1
   %next.gep63 = getelementptr i8, ptr %.0.i4.i21, i64 %i.fc
   %next.gep64 = getelementptr i8, ptr %.0.i15, i64 %index62
-  %wide.load65 = load <4 x i8>, ptr %next.gep64, align 1, !tbaa !62, !alias.scope !602
+  %wide.load65 = load <4 x i8>, ptr %next.gep64, align 1, !tbaa !62, !alias.scope !603
   %i.fd = sext <4 x i8> %wide.load65 to <4 x i16>
-  store <4 x i16> %i.fd, ptr %next.gep63, align 2, !tbaa !364, !alias.scope !603, !noalias !602
+  store <4 x i16> %i.fd, ptr %next.gep63, align 2, !tbaa !364, !alias.scope !604, !noalias !603
   %index.next66 = add nuw i64 %index62, 4         ; 2 uses
   %i.fe = icmp eq i64 %index.next66, %n.vec61
-  br i1 %i.fe, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !597
+  br i1 %i.fe, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !598
 
 vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
   %cmp.n67 = icmp eq i64 %n.vec61, %i.dp
@@ -1409,7 +1401,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %i.fi = getelementptr inbounds nuw i8, ptr %.0811.i.i.i.i.i.i25, i64 2
   %i.fj = add nsw i64 %.012.i.i.i.i.i.i24, -1
   %i.fk = icmp samesign ugt i64 %.012.i.i.i.i.i.i24, 1
-  br i1 %i.fk, label %.lr.ph.i.i.i.i.i.i23, label %_ZN6hermes2vm13StringBuilder14appendASCIIRefEN4llvh8ArrayRefIcEE.exit30, !llvm.loop !598
+  br i1 %i.fk, label %.lr.ph.i.i.i.i.i.i23, label %_ZN6hermes2vm13StringBuilder14appendASCIIRefEN4llvh8ArrayRefIcEE.exit30, !llvm.loop !599
 
 _ZN6hermes2vm13StringBuilder14appendASCIIRefEN4llvh8ArrayRefIcEE.exit30: ; preds = %.lr.ph.i.i.i.i.i.i23, %middle.block, %vec.epilog.middle.block, %bb.ap, %bb.aq, %bb.ar, %_ZN6hermes2vm15StringPrimitive26castToUTF16PointerForWriteEv.exit.i20
   %i.fl = load i32, ptr %i.dn, align 8, !tbaa !378
@@ -1462,7 +1454,7 @@ bb.bc:                                            ; preds = %_ZNK6hermes2vm15Str
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZN6hermes2vm13StringBuilder14appendUTF16RefEN4llvh8ArrayRefIDsEE(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i64 %2) local_unnamed_addr #0 comdat align 2 !guid !604 {
+define linkonce_odr hidden void @_ZN6hermes2vm13StringBuilder14appendUTF16RefEN4llvh8ArrayRefIDsEE(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr %1, i64 %2) local_unnamed_addr #0 comdat align 2 !guid !605 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !373
   %.sroa.0.0.copyload.i.i.i = load i64, ptr %i.a, align 8, !tbaa !61
@@ -1607,7 +1599,7 @@ declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly 
 declare void @_ZN6hermes12hermes_fatalEPKc(ptr noundef) local_unnamed_addr #8
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden noundef i32 @_ZN6hermes2vm16ArrayStorageBaseINS0_13HermesValue32EE9push_backERNS0_13MutableHandleIS3_EERNS0_7RuntimeENS0_6HandleINS0_11HermesValueEEE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, ptr %2) local_unnamed_addr #0 comdat align 2 !guid !605 {
+define linkonce_odr hidden noundef i32 @_ZN6hermes2vm16ArrayStorageBaseINS0_13HermesValue32EE9push_backERNS0_13MutableHandleIS3_EERNS0_7RuntimeENS0_6HandleINS0_11HermesValueEEE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, ptr %2) local_unnamed_addr #0 comdat align 2 !guid !606 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !373
   %.sroa.0.0.copyload.i.i = load i64, ptr %i.a, align 8, !tbaa !61
@@ -1785,7 +1777,7 @@ declare i32 @_ZN6hermes2vm9ArrayImpl18_setOwnIndexedImplENS0_6HandleINS0_8JSObje
 declare i32 @_ZN6hermes2vm8JSObject24putNamedWithReceiver_RJSENS0_6HandleIS1_EERNS0_7RuntimeENS0_8SymbolIDENS2_INS0_11HermesValueEEES8_NS0_11PropOpFlagsE(ptr, ptr noundef nonnull align 8 dereferenceable(9816), i32, ptr, ptr, i32) local_unnamed_addr #2
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define linkonce_odr hidden noundef ptr @_ZN6hermes2vm7HadesGC5makeAINS0_7JSErrorELb1ELNS0_12HasFinalizerE1ELNS0_9LongLivedE0EJRNS0_7RuntimeERNS0_6HandleINS0_8JSObjectEEENS8_INS0_11HiddenClassEEERbEEEPT_jDpOT3_(ptr noundef nonnull align 8 dereferenceable(8112) %0, i32 noundef %1, ptr noundef nonnull align 8 dereferenceable(9816) %2, ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull align 1 dereferenceable(1) %5) local_unnamed_addr #11 comdat align 2 !guid !606 {
+define linkonce_odr hidden noundef ptr @_ZN6hermes2vm7HadesGC5makeAINS0_7JSErrorELb1ELNS0_12HasFinalizerE1ELNS0_9LongLivedE0EJRNS0_7RuntimeERNS0_6HandleINS0_8JSObjectEEENS8_INS0_11HiddenClassEEERbEEEPT_jDpOT3_(ptr noundef nonnull align 8 dereferenceable(8112) %0, i32 noundef %1, ptr noundef nonnull align 8 dereferenceable(9816) %2, ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull align 1 dereferenceable(1) %5) local_unnamed_addr #11 comdat align 2 !guid !607 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 792 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !381  ; 2 uses
@@ -1808,20 +1800,20 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.h = phi ptr [ %i.g, %bb.b ], [ %i.b, %bb.c ] ; 10 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 816 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 824 ; 3 uses
-  %i.k = load ptr, ptr %i.j, align 8, !tbaa !607  ; 4 uses
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !608  ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 832 ; 3 uses
-  %i.m = load ptr, ptr %i.l, align 8, !tbaa !608
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !609
   %.not.i4.i = icmp eq ptr %i.k, %i.m
   br i1 %.not.i4.i, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  store ptr %i.h, ptr %i.k, align 8, !tbaa !610
+  store ptr %i.h, ptr %i.k, align 8, !tbaa !611
   %i.n = getelementptr inbounds nuw i8, ptr %i.k, i64 8
-  store ptr %i.n, ptr %i.j, align 8, !tbaa !607
+  store ptr %i.n, ptr %i.j, align 8, !tbaa !608
   br label %_ZN6hermes2vm7HadesGC9allocWorkILb1ELNS0_12HasFinalizerE1EEEPvj.exit
 
 bb.f:                                             ; preds = %bb.d
-  %i.o = load ptr, ptr %i.i, align 8, !tbaa !611  ; 4 uses
+  %i.o = load ptr, ptr %i.i, align 8, !tbaa !612  ; 4 uses
   %i.p = ptrtoint ptr %i.k to i64
   %i.q = ptrtoint ptr %i.o to i64                 ; 2 uses
   %i.r = sub i64 %i.p, %i.q                       ; 5 uses
@@ -1844,7 +1836,7 @@ _ZNKSt6vectorIPN6hermes2vm6GCCellESaIS3_EE12_M_check_lenEmPKc.exit.i.i.i: ; pred
   %i.y = shl nuw nsw i64 %i.x, 3
   %i.z = tail call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.y) #20 ; 4 uses
   %i.aa = getelementptr inbounds i8, ptr %i.z, i64 %i.r ; 2 uses
-  store ptr %i.h, ptr %i.aa, align 8, !tbaa !610
+  store ptr %i.h, ptr %i.aa, align 8, !tbaa !611
   %i.ab = icmp sgt i64 %i.r, 0
   br i1 %i.ab, label %bb.h, label %_ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i.i
 
@@ -1858,17 +1850,17 @@ _ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i
   br i1 %.not.i17.i.i.i, label %_ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i, label %bb.i
 
 bb.i:                                             ; preds = %_ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i.i
-  %i.ad = load ptr, ptr %i.l, align 8, !tbaa !608
+  %i.ad = load ptr, ptr %i.l, align 8, !tbaa !609
   %i.ae = ptrtoint ptr %i.ad to i64
   %i.af = sub i64 %i.ae, %i.q
   tail call void @_ZdlPvm(ptr noundef nonnull %i.o, i64 noundef %i.af) #16
   br label %_ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i
 
 _ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i: ; preds = %bb.i, %_ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE11_S_relocateEPS3_S6_S6_RS4_.exit16.i.i.i
-  store ptr %i.z, ptr %i.i, align 8, !tbaa !611
-  store ptr %i.ac, ptr %i.j, align 8, !tbaa !607
+  store ptr %i.z, ptr %i.i, align 8, !tbaa !612
+  store ptr %i.ac, ptr %i.j, align 8, !tbaa !608
   %i.ag = getelementptr inbounds nuw [8 x i8], ptr %i.z, i64 %i.x
-  store ptr %i.ag, ptr %i.l, align 8, !tbaa !608
+  store ptr %i.ag, ptr %i.l, align 8, !tbaa !609
   br label %_ZN6hermes2vm7HadesGC9allocWorkILb1ELNS0_12HasFinalizerE1EEEPvj.exit
 
 _ZN6hermes2vm7HadesGC9allocWorkILb1ELNS0_12HasFinalizerE1EEEPvj.exit: ; preds = %bb.e, %_ZNSt6vectorIPN6hermes2vm6GCCellESaIS3_EE17_M_realloc_insertIJS3_EEEvN9__gnu_cxx17__normal_iteratorIPS3_S5_EEDpOT_.exit.i.i
@@ -1899,7 +1891,7 @@ _ZN6hermes2vm7HadesGC9allocWorkILb1ELNS0_12HasFinalizerE1EEEPvj.exit: ; preds = 
   %i.at = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   %i.au = getelementptr inbounds nuw i8, ptr %i.h, i64 48
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.at, i8 0, i64 24, i1 false)
-  store i8 %i.ah, ptr %i.au, align 8, !tbaa !612
+  store i8 %i.ah, ptr %i.au, align 8, !tbaa !613
   %i.av = and i32 %1, 16777215
   %i.aw = or disjoint i32 %i.av, 486539264
   store i32 %i.aw, ptr %i.h, align 8, !tbaa !62
@@ -1917,7 +1909,7 @@ declare void @_ZSt24__throw_out_of_range_fmtPKcz(ptr noundef, ...) local_unnamed
 declare void @_ZdlPv(ptr noundef) local_unnamed_addr #9
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E11try_emplaceIJjEEESt4pairINS_16DenseMapIteratorIS6_jS8_SB_Lb0EEEbEOS6_DpOT_(ptr dead_on_unwind noalias writable sret(%"struct.std::pair.289") align 8 %0, ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 4 dereferenceable(4) %3) local_unnamed_addr #0 comdat align 2 !guid !613 {
+define linkonce_odr hidden void @_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E11try_emplaceIJjEEESt4pairINS_16DenseMapIteratorIS6_jS8_SB_Lb0EEEbEOS6_DpOT_(ptr dead_on_unwind noalias writable sret(%"struct.std::pair.289") align 8 %0, ptr noundef nonnull align 1 dereferenceable(1) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 4 dereferenceable(4) %3) local_unnamed_addr #0 comdat align 2 !guid !614 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = load ptr, ptr %1, align 8, !tbaa !327    ; 4 uses
@@ -2046,7 +2038,7 @@ _ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden noundef zeroext i1 @_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E15LookupBucketForIS6_EEbRKT_RPSB_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull align 8 dereferenceable(8) %2) local_unnamed_addr #0 comdat align 2 !guid !614 {
+define linkonce_odr hidden noundef zeroext i1 @_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E15LookupBucketForIS6_EEbRKT_RPSB_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(8) %1, ptr noundef nonnull align 8 dereferenceable(8) %2) local_unnamed_addr #0 comdat align 2 !guid !615 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8, !tbaa !327    ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -2105,7 +2097,7 @@ _ZNK4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoI
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr hidden void @_ZN4llvh8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_jEEE4growEj(ptr noundef nonnull align 8 dereferenceable(20) %0, i32 noundef %1) local_unnamed_addr #0 comdat align 2 !guid !619 {
+define linkonce_odr hidden void @_ZN4llvh8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_jEEE4growEj(ptr noundef nonnull align 8 dereferenceable(20) %0, i32 noundef %1) local_unnamed_addr #0 comdat align 2 !guid !620 {
 _ZN4llvh8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_jEEE15allocateBucketsEj.exit:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.b = load i32, ptr %i.a, align 8, !tbaa !388  ; 2 uses
@@ -2160,7 +2152,7 @@ bb.a:                                             ; preds = %_ZN4llvh8DenseMapIP
   %i.ac = getelementptr inbounds nuw i8, ptr %.07.i.prol, i64 16 ; 2 uses
   %prol.iter33.next = add i64 %prol.iter33, 1     ; 2 uses
   %prol.iter33.cmp.not = icmp eq i64 %prol.iter33.next, %xtraiter31
-  br i1 %prol.iter33.cmp.not, label %.lr.ph.i.prol.loopexit, label %.lr.ph.i.prol, !llvm.loop !615
+  br i1 %prol.iter33.cmp.not, label %.lr.ph.i.prol.loopexit, label %.lr.ph.i.prol, !llvm.loop !616
 
 .lr.ph.i.prol.loopexit:                           ; preds = %.lr.ph.i.prol, %.lr.ph.i.preheader
   %.07.i.unr = phi ptr [ %i.t, %.lr.ph.i.preheader ], [ %i.ac, %.lr.ph.i.prol ]
@@ -2186,7 +2178,7 @@ bb.a:                                             ; preds = %_ZN4llvh8DenseMapIP
   store ptr inttoptr (i64 -8 to ptr), ptr %i.ak, align 8, !tbaa !357
   %i.al = getelementptr inbounds nuw i8, ptr %.07.i, i64 128 ; 2 uses
   %.not.i.7 = icmp eq ptr %i.al, %i.y
-  br i1 %.not.i.7, label %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E9initEmptyEv.exit, label %.lr.ph.i, !llvm.loop !616
+  br i1 %.not.i.7, label %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E9initEmptyEv.exit, label %.lr.ph.i, !llvm.loop !617
 
 bb.b:                                             ; preds = %_ZN4llvh8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS5_EENS_6detail12DenseMapPairIS5_jEEE15allocateBucketsEj.exit
   %i.am = zext i32 %i.b to i64
@@ -2218,7 +2210,7 @@ bb.b:                                             ; preds = %_ZN4llvh8DenseMapIP
   %i.aw = getelementptr inbounds nuw i8, ptr %.07.i.i.prol, i64 16 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %xtraiter
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol, !llvm.loop !617
+  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.prol.loopexit, label %.lr.ph.i.i.prol, !llvm.loop !618
 
 .lr.ph.i.i.prol.loopexit:                         ; preds = %.lr.ph.i.i.prol, %.lr.ph.i.i.preheader
   %.07.i.i.unr = phi ptr [ %i.t, %.lr.ph.i.i.preheader ], [ %i.aw, %.lr.ph.i.i.prol ]
@@ -2244,7 +2236,7 @@ bb.b:                                             ; preds = %_ZN4llvh8DenseMapIP
   store ptr inttoptr (i64 -8 to ptr), ptr %i.be, align 8, !tbaa !357
   %i.bf = getelementptr inbounds nuw i8, ptr %.07.i.i, i64 128 ; 2 uses
   %.not.i.i.7 = icmp eq ptr %i.bf, %i.as
-  br i1 %.not.i.i.7, label %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E9initEmptyEv.exit.i, label %.lr.ph.i.i, !llvm.loop !616
+  br i1 %.not.i.i.7, label %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E9initEmptyEv.exit.i, label %.lr.ph.i.i, !llvm.loop !617
 
 _ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E9initEmptyEv.exit.i: ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i, %bb.b
   %.not19.i = icmp eq i32 %i.b, 0
@@ -2320,7 +2312,7 @@ bb.f:                                             ; preds = %_ZN4llvh12DenseMapB
   %i.ch = phi i32 [ %i.cg, %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E15LookupBucketForIS6_EEbRKT_RPSB_.exit.i ], [ %i.bh, %.lr.ph.i6 ], [ %i.bh, %.lr.ph.i6 ]
   %i.ci = getelementptr inbounds nuw i8, ptr %.020.i, i64 16 ; 2 uses
   %.not.i7 = icmp eq ptr %i.ci, %i.an
-  br i1 %.not.i7, label %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E18moveFromOldBucketsEPSB_SE_.exit, label %.lr.ph.i6, !llvm.loop !618
+  br i1 %.not.i7, label %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E18moveFromOldBucketsEPSB_SE_.exit, label %.lr.ph.i6, !llvm.loop !619
 
 _ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E18moveFromOldBucketsEPSB_SE_.exit: ; preds = %bb.f, %_ZN4llvh12DenseMapBaseINS_8DenseMapIPKN6hermes2vm9CodeBlockEjNS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_jEEEES6_jS8_SB_E9initEmptyEv.exit.i
   tail call void @_ZdlPv(ptr noundef nonnull %i.c) #17
@@ -2723,66 +2715,67 @@ begin_hunk_1_@llvm.umin.i64
 !555 = !{!554, !7, i64 0}
 !556 = !{i64 -7668347366073705178}
 !557 = !{i64 -4277830502558688662}
-!558 = !{i64 -1651512004601375126}
-!559 = distinct !{!559, !68}
-!560 = !{i64 -1615499976161170327}
-!561 = distinct !{!561, i1 false, !"LVerDomain"}
-!562 = distinct !{!562, !561}
-!563 = distinct !{!563, !561}
-!564 = distinct !{!564, !68, !365, !366}
+!558 = !{!"branch_weights", i32 2000, i32 2002}
+!559 = !{i64 -1651512004601375126}
+!560 = distinct !{!560, !68}
+!561 = !{i64 -1615499976161170327}
+!562 = distinct !{!562, i1 false, !"LVerDomain"}
+!563 = distinct !{!563, !562}
+!564 = distinct !{!564, !562}
 !565 = distinct !{!565, !68, !365, !366}
-!566 = distinct !{!566, !68, !365}
-!567 = !{i64 -6999324305368914481}
-!568 = !{!562}
+!566 = distinct !{!566, !68, !365, !366}
+!567 = distinct !{!567, !68, !365}
+!568 = !{i64 -6999324305368914481}
 !569 = !{!563}
-!570 = distinct !{!570, i1 true, !"_ZNK4llvh9StringRef3strB5cxx11Ev"}
-!571 = distinct !{!571, !570, !"_ZNK4llvh9StringRef3strB5cxx11Ev: argument 0"}
-!572 = !{i64 -5420261928577224799}
-!573 = !{!111, !37, i64 0}
-!574 = !{!"p1 _ZTSN6hermes16StringTableEntryE", !26, i64 0}
-!575 = !{!"_ZTSNSt12_Vector_baseIN6hermes16StringTableEntryESaIS1_EE17_Vector_impl_dataE", !574, i64 0, !574, i64 8, !574, i64 16}
-!576 = !{!575, !574, i64 0}
-!577 = !{!"_ZTSNSt12_Vector_baseIhSaIhEE17_Vector_impl_dataE", !37, i64 0, !37, i64 8, !37, i64 16}
-!578 = !{!577, !37, i64 0}
-!579 = !{!577, !37, i64 8}
-!580 = !{!571}
-!581 = distinct !{!581, !68}
-!582 = !{i64 -7124103521410116910}
-!583 = !{i64 5405474557493847932}
-!584 = !{!305, !304, i64 0}
-!585 = !{!306, !38, i64 8}
-!586 = !{i64 -3028915299207640902}
-!587 = distinct !{!587, i1 false, !"LVerDomain"}
-!588 = distinct !{!588, !587}
-!589 = distinct !{!589, !587}
-!590 = distinct !{!590, !68, !365, !366}
+!570 = !{!564}
+!571 = distinct !{!571, i1 true, !"_ZNK4llvh9StringRef3strB5cxx11Ev"}
+!572 = distinct !{!572, !571, !"_ZNK4llvh9StringRef3strB5cxx11Ev: argument 0"}
+!573 = !{i64 -5420261928577224799}
+!574 = !{!111, !37, i64 0}
+!575 = !{!"p1 _ZTSN6hermes16StringTableEntryE", !26, i64 0}
+!576 = !{!"_ZTSNSt12_Vector_baseIN6hermes16StringTableEntryESaIS1_EE17_Vector_impl_dataE", !575, i64 0, !575, i64 8, !575, i64 16}
+!577 = !{!576, !575, i64 0}
+!578 = !{!"_ZTSNSt12_Vector_baseIhSaIhEE17_Vector_impl_dataE", !37, i64 0, !37, i64 8, !37, i64 16}
+!579 = !{!578, !37, i64 0}
+!580 = !{!578, !37, i64 8}
+!581 = !{!572}
+!582 = distinct !{!582, !68}
+!583 = !{i64 -7124103521410116910}
+!584 = !{i64 5405474557493847932}
+!585 = !{!305, !304, i64 0}
+!586 = !{!306, !38, i64 8}
+!587 = !{i64 -3028915299207640902}
+!588 = distinct !{!588, i1 false, !"LVerDomain"}
+!589 = distinct !{!589, !588}
+!590 = distinct !{!590, !588}
 !591 = distinct !{!591, !68, !365, !366}
-!592 = distinct !{!592, !68, !365}
-!593 = distinct !{!593, i1 false, !"LVerDomain"}
-!594 = distinct !{!594, !593}
-!595 = distinct !{!595, !593}
-!596 = distinct !{!596, !68, !365, !366}
+!592 = distinct !{!592, !68, !365, !366}
+!593 = distinct !{!593, !68, !365}
+!594 = distinct !{!594, i1 false, !"LVerDomain"}
+!595 = distinct !{!595, !594}
+!596 = distinct !{!596, !594}
 !597 = distinct !{!597, !68, !365, !366}
-!598 = distinct !{!598, !68, !365}
-!599 = !{i64 -7578353224550701512}
-!600 = !{!588}
+!598 = distinct !{!598, !68, !365, !366}
+!599 = distinct !{!599, !68, !365}
+!600 = !{i64 -7578353224550701512}
 !601 = !{!589}
-!602 = !{!594}
+!602 = !{!590}
 !603 = !{!595}
-!604 = !{i64 -5015797051286459448}
-!605 = !{i64 7049330763299919095}
-!606 = !{i64 -7240287221083458449}
-!607 = !{!149, !148, i64 8}
-!608 = !{!149, !148, i64 16}
-!609 = !{!"p1 _ZTSN6hermes2vm6GCCellE", !26, i64 0}
-!610 = !{!609, !609, i64 0}
-!611 = !{!149, !148, i64 0}
-!612 = !{!322, !33, i64 48}
-!613 = !{i64 -9027820516678884709}
-!614 = !{i64 1190110722114749059}
-!615 = distinct !{!615, !368}
-!616 = distinct !{!616, !68}
-!617 = distinct !{!617, !368}
-!618 = distinct !{!618, !68}
-!619 = !{i64 2824565241982656512}
+!604 = !{!596}
+!605 = !{i64 -5015797051286459448}
+!606 = !{i64 7049330763299919095}
+!607 = !{i64 -7240287221083458449}
+!608 = !{!149, !148, i64 8}
+!609 = !{!149, !148, i64 16}
+!610 = !{!"p1 _ZTSN6hermes2vm6GCCellE", !26, i64 0}
+!611 = !{!610, !610, i64 0}
+!612 = !{!149, !148, i64 0}
+!613 = !{!322, !33, i64 48}
+!614 = !{i64 -9027820516678884709}
+!615 = !{i64 1190110722114749059}
+!616 = distinct !{!616, !368}
+!617 = distinct !{!617, !68}
+!618 = distinct !{!618, !368}
+!619 = distinct !{!619, !68}
+!620 = !{i64 2824565241982656512}
 end_hunk_1
