@@ -204,9 +204,9 @@ bb.i:                                             ; preds = %bb.e
 
 _RNCNvCsdTU8hOCbdCr_8uu_touch28determine_atime_mtime_change0B3_.exit: ; preds = %_RNvXs_NtNtCs6JMX4GRUq9U_4core3str6traitseNtNtB8_3cmp9PartialEq2eq.exit.backedge.i.i.i, %bb.b, %bb.f, %bb.l, %bb.k, %bb.j, %bb.a
   %.sroa.05.0 = phi i8 [ 2, %bb.a ], [ 1, %bb.j ], [ %i.bc, %bb.l ], [ 1, %bb.k ], [ 2, %bb.b ], [ 2, %bb.f ], [ 2, %_RNvXs_NtNtCs6JMX4GRUq9U_4core3str6traitseNtNtB8_3cmp9PartialEq2eq.exit.backedge.i.i.i ] ; 2 uses
-  %i.au = call noundef zeroext i1 @_RNvMNtNtNtCsgNwXemyrBWj_12clap_builder6parser7matches11arg_matchesNtB2_10ArgMatches8get_flag(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @31, i64 noundef 6) #27 ; 2 uses
+  %i.au = call noundef zeroext i1 @_RNvMNtNtNtCsgNwXemyrBWj_12clap_builder6parser7matches11arg_matchesNtB2_10ArgMatches8get_flag(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @31, i64 noundef 6) #27
   %i.av = trunc i8 %.sroa.05.0 to i1              ; 2 uses
-  %.sroa.010.1 = or i1 %i.au, %i.av               ; 2 uses
+  %.sroa.010.1 = or i1 %i.au, %i.av               ; 3 uses
   %i.aw = call noundef zeroext i1 @_RNvMNtNtNtCsgNwXemyrBWj_12clap_builder6parser7matches11arg_matchesNtB2_10ArgMatches8get_flag(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(56) %0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @97, i64 noundef 12) #27
   br i1 %i.aw, label %bb.n, label %bb.m
 
@@ -244,7 +244,7 @@ bb.q:                                             ; preds = %bb.o, %bb.p
   br label %bb.s
 
 bb.r:                                             ; preds = %bb.o
-  br i1 %i.au, label %bb.s, label %bb.t
+  br i1 %.sroa.010.1, label %bb.s, label %bb.t
 
 bb.s:                                             ; preds = %bb.r, %bb.n, %bb.p, %bb.t, %bb.q
   %.sroa.0.0 = phi i8 [ 0, %bb.q ], [ 1, %bb.t ], [ 2, %bb.p ], [ 2, %bb.n ], [ 2, %bb.r ]

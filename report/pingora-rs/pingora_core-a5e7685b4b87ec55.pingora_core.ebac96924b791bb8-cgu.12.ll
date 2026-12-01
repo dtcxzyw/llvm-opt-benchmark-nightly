@@ -205,9 +205,9 @@ bb.r:                                             ; preds = %bb.q
   br label %bb.u
 
 bb.s:                                             ; preds = %_RNvMNtNtNtNtCskeugdADtBsi_12pingora_core9protocols4http2v16clientNtB2_11HttpSession18get_content_length.exit
-  %.sroa.04.0.not = icmp eq i64 %i.am, 0
+  %1 = trunc nuw i64 %i.am to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  br i1 %.sroa.04.0.not, label %bb.u, label %bb.t
+  br i1 %1, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
   call void @_RNvMs_NtNtNtNtCskeugdADtBsi_12pingora_core9protocols4http2v14bodyNtB4_10BodyReader19init_content_length(ptr noalias nofree noundef nonnull align 8 dereferenceable(128) %i.d, i64 noundef %i.ao, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.p, i64 noundef %i.q)
@@ -610,9 +610,9 @@ bb.o:                                             ; preds = %bb.n
   br label %bb.r
 
 bb.p:                                             ; preds = %_RNvMNtNtNtNtCskeugdADtBsi_12pingora_core9protocols4http2v16serverNtB2_11HttpSession18get_content_length.exit
-  %.sroa.02.0.not = icmp eq i64 %i.ad, 0
+  %1 = trunc nuw i64 %i.ad to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
-  br i1 %.sroa.02.0.not, label %bb.r, label %bb.q
+  br i1 %1, label %bb.q, label %bb.r
 
 bb.q:                                             ; preds = %bb.p
   call void @_RNvMs_NtNtNtNtCskeugdADtBsi_12pingora_core9protocols4http2v14bodyNtB4_10BodyReader19init_content_length(ptr noalias nofree noundef nonnull align 8 dereferenceable(128) %i.c, i64 noundef %i.af, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.r, i64 noundef %i.s)

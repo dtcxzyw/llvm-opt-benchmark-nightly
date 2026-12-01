@@ -206,7 +206,7 @@ bb.ep:                                            ; preds = %bb.eo
   %.sroa.0778.027313068.i.i = phi i64 [ %.sroa.0778.02731.i.i, %bb.hd ], [ %.sroa.0778.02731.i.i, %bb.eo ], [ %.sroa.0778.02731.i.i, %bb.gn ], [ %.sroa.0778.02731.lcssa3009.i.i, %.loopexit.i.i ], [ %.sroa.0778.027313069.i.i, %.loopexit.split-lp.i.i ] ; 2 uses
   %.sroa.0787.027282940.i.i = phi i64 [ %.sroa.0787.02728.i.i, %bb.hd ], [ %.sroa.0787.02728.i.i, %bb.eo ], [ %.sroa.0787.02728.i.i, %bb.gn ], [ %.sroa.0787.02728.lcssa2881.i.i, %.loopexit.i.i ], [ %.sroa.0787.027282941.i.i, %.loopexit.split-lp.i.i ] ; 2 uses
   %.pn.i.i16 = phi { ptr, i32 } [ %i.oi, %bb.hd ], [ %i.ly, %bb.eo ], [ %i.ny, %bb.gn ], [ %lpad.loopexit.i.i, %.loopexit.i.i ], [ %lpad.loopexit.split-lp.i.i, %.loopexit.split-lp.i.i ] ; 2 uses
-  %i.mh = icmp samesign ult i64 %i.mg, 3
+  %i.mh = icmp ult i64 %i.mg, 3
   br i1 %i.mh, label %bb.kd, label %"_ZN4core3ptr106drop_in_place$LT$milli..update..settings..Setting$LT$milli..vector..settings..SubEmbeddingSettings$GT$$GT$17had68c7769b63628fE.exit.i.i17"
 
 .loopexit.i.i:                                    ; preds = %bb.it, %bb.iq, %bb.im, %bb.ii, %bb.ic, %bb.hv, %bb.hq, %bb.hm, %bb.hh, %"_ZN106_$LT$serde..private..de..content..ContentDeserializer$LT$E$GT$$u20$as$u20$serde_core..de..Deserializer$GT$18deserialize_option17h79b3826accc7264fE.exit.thread.i.i.i.i.i651.i.i", %bb.ha, %bb.gt, %_ZN10serde_core2de9MapAccess10next_value17hf4259aee146d4ef2E.exit.i.i.i, %"_ZN106_$LT$serde..private..de..content..ContentDeserializer$LT$E$GT$$u20$as$u20$serde_core..de..Deserializer$GT$18deserialize_option17h79b3826accc7264fE.exit.thread.i.i.i.i.i.i.i52", %bb.gk, %bb.gd, %bb.ga, %bb.fv, %bb.fp, %bb.fl, %_ZN10serde_core2de9MapAccess10next_value17hb6d38e208fed6ad1E.exit.i.i.i, %bb.en, %.noexc9.i.i.i.i.i
@@ -609,7 +609,7 @@ bb.jk:                                            ; preds = %bb.jj
   %.sroa.0778.027313067.i.i = phi i64 [ %.sroa.0778.027313071.i.i, %bb.jl ], [ %.sroa.0778.027313068.i.i, %.body.i.i15 ], [ %.sroa.0778.027313068.i.i, %bb.kd ] ; 2 uses
   %.sroa.0787.027282939.i.i = phi i64 [ %.sroa.0787.027282943.i.i, %bb.jl ], [ %.sroa.0787.027282940.i.i, %.body.i.i15 ], [ %.sroa.0787.027282940.i.i, %bb.kd ] ; 2 uses
   %.pn502.i.i = phi { ptr, i32 } [ %i.qb, %bb.jl ], [ %.pn.i.i16, %.body.i.i15 ], [ %.pn.i.i16, %bb.kd ] ; 2 uses
-  %i.qa = icmp samesign ult i64 %i.pz, 3
+  %i.qa = icmp ult i64 %i.pz, 3
   br i1 %i.qa, label %bb.kf, label %"_ZN4core3ptr106drop_in_place$LT$milli..update..settings..Setting$LT$milli..vector..settings..SubEmbeddingSettings$GT$$GT$17had68c7769b63628fE.exit737.i.i"
 
 bb.jl:                                            ; preds = %bb.ix
@@ -1012,7 +1012,7 @@ bb.yl:                                            ; preds = %bb.yk
   %i.byb = phi i64 [ %i.bxa, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i.i.i.i.i.i" ], [ %i.bxa, %bb.aar ], [ %i.bwd, %.loopexit.split-lp1713.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %i.byc = phi i64 [ %i.bxb, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i.i.i.i.i.i" ], [ %i.bxb, %bb.aar ], [ %i.bwb, %.loopexit.split-lp1713.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %.pn651.i.i.i.i.i.i = phi { ptr, i32 } [ %.pn648.i.i.i.i.i.i, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i.i.i.i.i.i" ], [ %.pn648.i.i.i.i.i.i, %bb.aar ], [ %lpad.loopexit.split-lp14389, %.loopexit.split-lp1713.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
-  %i.byd = icmp samesign ult i64 %i.bxz, 3
+  %i.byd = icmp ult i64 %i.bxz, 3
   br i1 %i.byd, label %bb.aas, label %"_ZN4core3ptr102drop_in_place$LT$milli..update..settings..Setting$LT$meilisearch_types..settings..TypoSettings$GT$$GT$17h1275b0d974011f20E.exit.i.i.i.i.i.i"
 
 .loopexit.split-lp1713.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %"_ZN5alloc11collections5btree4node173Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Dying$C$K$C$V$C$NodeType$GT$$C$alloc..collections..btree..node..marker..KV$GT$12drop_key_val17h677b26bf2b5ada56E.exit.i.i.i.i.i.i.i1312.i.i.i.i.i.i", %"_ZN119_$LT$alloc..collections..btree..map..BTreeMap$LT$K$C$V$C$A$GT$$u20$as$u20$core..iter..traits..collect..IntoIterator$GT$9into_iter17h7e076f0fde6b17ffE.exit.i.i.i.i.i1303.i.i.i.i.i.i"
@@ -1415,7 +1415,7 @@ bb.eh:                                            ; preds = %.loopexit.split-lp7
   %i.mg = phi i64 [ %.lcssa1916.i.i.i, %.loopexit760.i.i.i ], [ %i.kx, %.loopexit.split-lp761.i.i.i ] ; 2 uses
   %i.mh = phi i64 [ %.lcssa1883.i.i.i, %.loopexit760.i.i.i ], [ %i.ky, %.loopexit.split-lp761.i.i.i ] ; 2 uses
   %lpad.phi764.i.i.i = phi { ptr, i32 } [ %lpad.loopexit762.i.i.i, %.loopexit760.i.i.i ], [ %lpad.loopexit.split-lp763.i.i.i, %.loopexit.split-lp761.i.i.i ] ; 2 uses
-  %i.mi = icmp samesign ult i64 %i.ma, 3
+  %i.mi = icmp ult i64 %i.ma, 3
   br i1 %i.mi, label %bb.ht, label %"_ZN4core3ptr104drop_in_place$LT$dump..reader..v4..settings..Setting$LT$dump..reader..v4..settings..TypoSettings$GT$$GT$17h140afca3f78c7085E.exit.i.i.i"
 
 _ZN10serde_core2de9MapAccess8next_key17h69d2d19a6957c822E.exit.i.i.i: ; preds = %.noexc350.i.i.i
@@ -1818,7 +1818,7 @@ bb.er:                                            ; preds = %.loopexit.split-lp8
   %i.mx = phi i64 [ %.lcssa2477.i.i.i, %.loopexit808.i.i.i ], [ %i.lo, %.loopexit.split-lp809.i.i.i ] ; 2 uses
   %i.my = phi i64 [ %.lcssa2438.i.i.i, %.loopexit808.i.i.i ], [ %i.lp, %.loopexit.split-lp809.i.i.i ] ; 2 uses
   %lpad.phi812.i.i.i = phi { ptr, i32 } [ %lpad.loopexit810.i.i.i, %.loopexit808.i.i.i ], [ %lpad.loopexit.split-lp811.i.i.i, %.loopexit.split-lp809.i.i.i ] ; 2 uses
-  %i.mz = icmp samesign ult i64 %i.mr, 3
+  %i.mz = icmp ult i64 %i.mr, 3
   br i1 %i.mz, label %bb.il, label %"_ZN4core3ptr104drop_in_place$LT$dump..reader..v5..settings..Setting$LT$dump..reader..v5..settings..TypoSettings$GT$$GT$17h82c8227d21526811E.exit.i65.i.i"
 
 _ZN10serde_core2de9MapAccess8next_key17h16ec87e35ffab699E.exit.i.i.i: ; preds = %.noexc378.i.i.i
@@ -2221,7 +2221,7 @@ bb.dt:                                            ; preds = %.loopexit.split-lp8
   %i.lx = phi i64 [ %.lcssa2640.i.i.i, %.loopexit802.i.i.i ], [ %i.lp, %.loopexit.split-lp803.i.i.i ] ; 2 uses
   %i.ly = phi i64 [ %.lcssa.i.i.i, %.loopexit802.i.i.i ], [ %i.lq, %.loopexit.split-lp803.i.i.i ] ; 2 uses
   %lpad.phi806.i.i.i = phi { ptr, i32 } [ %lpad.loopexit804.i.i.i, %.loopexit802.i.i.i ], [ %lpad.loopexit.split-lp805.i.i.i, %.loopexit.split-lp803.i.i.i ] ; 2 uses
-  %i.lz = icmp samesign ult i64 %i.lr, 3
+  %i.lz = icmp ult i64 %i.lr, 3
   br i1 %i.lz, label %bb.ii, label %"_ZN4core3ptr104drop_in_place$LT$dump..reader..v4..settings..Setting$LT$dump..reader..v4..settings..TypoSettings$GT$$GT$17h140afca3f78c7085E.exit.i.i.i"
 
 _ZN10serde_core2de9MapAccess8next_key17h8590a35a2a77cdfeE.exit.i.i.i: ; preds = %.noexc349.i.i.i
@@ -2624,7 +2624,7 @@ bb.fo:                                            ; preds = %"_ZN86_$LT$core..ma
   %i.rc = phi i64 [ %i.qv, %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.lcssa5452.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.py, %.loopexit.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
   %i.rd = phi i64 [ %i.qw, %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %.lcssa5364.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.pz, %.loopexit.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
   %lpad.phi.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %lpad.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.loopexit7933.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.loopexit.split-lp7934.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.loopexit.split-lp.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ] ; 2 uses
-  %i.re = icmp samesign ult i64 %i.qx, 3
+  %i.re = icmp ult i64 %i.qx, 3
   br i1 %i.re, label %bb.lx, label %"_ZN4core3ptr106drop_in_place$LT$milli..update..settings..Setting$LT$milli..vector..settings..SubEmbeddingSettings$GT$$GT$17had68c7769b63628fE.exit.i52.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i"
 
 bb.fp:                                            ; preds = %"_ZN86_$LT$core..marker..PhantomData$LT$T$GT$$u20$as$u20$serde_core..de..DeserializeSeed$GT$11deserialize17he738b3606d574c07E.exit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i"
@@ -3027,7 +3027,7 @@ bb.le:                                            ; preds = %bb.ld, %bb.lc
   %i.abb = phi i64 [ %i.aau, %bb.lf ], [ %i.rc, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.rc, %bb.lx ] ; 2 uses
   %i.abc = phi i64 [ %i.aav, %bb.lf ], [ %i.rd, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %i.rd, %bb.lx ] ; 2 uses
   %.pn504.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.abe, %bb.lf ], [ %lpad.phi.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i ], [ %lpad.phi.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, %bb.lx ] ; 2 uses
-  %i.abd = icmp samesign ult i64 %i.aax, 3
+  %i.abd = icmp ult i64 %i.aax, 3
   br i1 %i.abd, label %bb.lz, label %"_ZN4core3ptr106drop_in_place$LT$milli..update..settings..Setting$LT$milli..vector..settings..SubEmbeddingSettings$GT$$GT$17had68c7769b63628fE.exit810.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i"
 
 bb.lf:                                            ; preds = %bb.kq
@@ -3430,7 +3430,7 @@ bb.bm:                                            ; preds = %bb.bl, %_ZN10serde_
   %.sroa.0200.0532747.i.i.i.i = phi i64 [ %.sroa.0200.0532.i.i.i.i, %bb.cm ], [ %.sroa.0200.0532748.i.i.i.i, %.loopexit.split-lp.i.i.i.i ], [ %.sroa.0200.0532.lcssa723.i.i.i.i, %.loopexit.i.i.i.i ] ; 2 uses
   %.sroa.0207.0527672.i.i.i.i = phi i64 [ %.sroa.0207.0527.i.i.i.i, %bb.cm ], [ %.sroa.0207.0527673.i.i.i.i, %.loopexit.split-lp.i.i.i.i ], [ %.sroa.0207.0527.lcssa648.i.i.i.i, %.loopexit.i.i.i.i ] ; 2 uses
   %.pn.i.i15.i.i = phi { ptr, i32 } [ %i.gd, %bb.cm ], [ %lpad.loopexit.split-lp.i.i.i.i, %.loopexit.split-lp.i.i.i.i ], [ %lpad.loopexit.i.i.i.i, %.loopexit.i.i.i.i ] ; 2 uses
-  %i.fp = icmp samesign ult i64 %i.fo, 3
+  %i.fp = icmp ult i64 %i.fo, 3
   br i1 %i.fp, label %bb.dd, label %"_ZN4core3ptr98drop_in_place$LT$milli..update..settings..Setting$LT$milli..update..chat..ChatSearchParams$GT$$GT$17hf8b0bb549945f7c2E.exit.i.i.i.i"
 
 .loopexit.i.i.i.i:                                ; preds = %.thread.i.i.i.i.i.i.i20.i.i, %bb.cs, %"_ZN106_$LT$serde..private..de..content..ContentDeserializer$LT$E$GT$$u20$as$u20$serde_core..de..Deserializer$GT$18deserialize_option17h79b3826accc7264fE.exit.thread.i.i.i.i.i.i.i31.i.i", %bb.cj, %bb.cc, %bb.bv, %_ZN10serde_core2de9MapAccess10next_value17hb6d38e208fed6ad1E.exit.i.i.i.i.i, %bb.bm, %.noexc9.i.i.i.i.i.i.i
@@ -3833,7 +3833,7 @@ bb.jf:                                            ; preds = %bb.je, %bb.jd
   %i.rz = phi i64 [ %i.tm, %bb.jy ], [ %i.pc, %bb.fn ], [ %i.tm, %bb.jx ], [ %i.nv, %.loopexit959.i.i.i.i ], [ %i.rs, %.loopexit.split-lp960.i.i.i.i ] ; 2 uses
   %i.sa = phi i64 [ %i.tn, %bb.jy ], [ %i.pd, %bb.fn ], [ %i.tn, %bb.jx ], [ %i.nw, %.loopexit959.i.i.i.i ], [ %i.rt, %.loopexit.split-lp960.i.i.i.i ] ; 2 uses
   %.pn504.i.i.i.i = phi { ptr, i32 } [ %.pn807.i.i.i.i, %bb.jy ], [ %lpad.phi.i.i.i.i, %bb.fn ], [ %.pn807.i.i.i.i, %bb.jx ], [ %lpad.loopexit961.i.i.i.i, %.loopexit959.i.i.i.i ], [ %lpad.loopexit.split-lp962.i.i.i.i, %.loopexit.split-lp960.i.i.i.i ] ; 2 uses
-  %i.sb = icmp samesign ult i64 %i.rv, 3
+  %i.sb = icmp ult i64 %i.rv, 3
   br i1 %i.sb, label %bb.ka, label %"_ZN4core3ptr106drop_in_place$LT$milli..update..settings..Setting$LT$milli..vector..settings..SubEmbeddingSettings$GT$$GT$17had68c7769b63628fE.exit722.i.i.i.i"
 
 .loopexit959.i.i.i.i:                             ; preds = %bb.ii, %bb.ih
@@ -4236,7 +4236,7 @@ bb.oj:                                            ; preds = %bb.oi
   %i.aju = phi i64 [ %i.ait, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i58" ], [ %i.ait, %bb.qn ], [ %i.aif, %.loopexit.split-lp1565.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %i.ajv = phi i64 [ %i.aiu, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i58" ], [ %i.aiu, %bb.qn ], [ %i.aig, %.loopexit.split-lp1565.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %.pn651.i = phi { ptr, i32 } [ %.pn648.i, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i58" ], [ %.pn648.i, %bb.qn ], [ %lpad.loopexit.split-lp3399, %.loopexit.split-lp1565.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
-  %i.ajw = icmp samesign ult i64 %i.ajk, 3
+  %i.ajw = icmp ult i64 %i.ajk, 3
   br i1 %i.ajw, label %bb.qo, label %"_ZN4core3ptr102drop_in_place$LT$milli..update..settings..Setting$LT$meilisearch_types..settings..TypoSettings$GT$$GT$17h1275b0d974011f20E.exit.i59"
 
 .loopexit.split-lp1565.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %"_ZN5alloc11collections5btree4node173Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Dying$C$K$C$V$C$NodeType$GT$$C$alloc..collections..btree..node..marker..KV$GT$12drop_key_val17h677b26bf2b5ada56E.exit.i.i.i.i.i.i.i1307.i", %"_ZN119_$LT$alloc..collections..btree..map..BTreeMap$LT$K$C$V$C$A$GT$$u20$as$u20$core..iter..traits..collect..IntoIterator$GT$9into_iter17h7e076f0fde6b17ffE.exit.i.i.i.i.i1298.i"
@@ -4639,7 +4639,7 @@ bb.mk:                                            ; preds = %bb.mj
   %i.aao = phi i64 [ %i.zn, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i72" ], [ %i.zn, %bb.oo ], [ %i.yz, %.loopexit.split-lp1446.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %i.aap = phi i64 [ %i.zo, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i72" ], [ %i.zo, %bb.oo ], [ %i.za, %.loopexit.split-lp1446.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
   %.pn651.i = phi { ptr, i32 } [ %.pn648.i, %"_ZN4core3ptr186drop_in_place$LT$milli..update..settings..Setting$LT$alloc..collections..btree..map..BTreeMap$LT$alloc..string..String$C$meilisearch_types..settings..SettingEmbeddingSettings$GT$$GT$$GT$17h9543e34dd5ce8c8dE.exit.i72" ], [ %.pn648.i, %bb.oo ], [ %lpad.loopexit.split-lp3701, %.loopexit.split-lp1446.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ] ; 2 uses
-  %i.aaq = icmp samesign ult i64 %i.aae, 3
+  %i.aaq = icmp ult i64 %i.aae, 3
   br i1 %i.aaq, label %bb.op, label %"_ZN4core3ptr102drop_in_place$LT$milli..update..settings..Setting$LT$meilisearch_types..settings..TypoSettings$GT$$GT$17h1275b0d974011f20E.exit.i73"
 
 .loopexit.split-lp1446.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %"_ZN5alloc11collections5btree4node173Handle$LT$alloc..collections..btree..node..NodeRef$LT$alloc..collections..btree..node..marker..Dying$C$K$C$V$C$NodeType$GT$$C$alloc..collections..btree..node..marker..KV$GT$12drop_key_val17h677b26bf2b5ada56E.exit.i.i.i.i.i.i.i1203.i", %"_ZN119_$LT$alloc..collections..btree..map..BTreeMap$LT$K$C$V$C$A$GT$$u20$as$u20$core..iter..traits..collect..IntoIterator$GT$9into_iter17h7e076f0fde6b17ffE.exit.i.i.i.i.i1194.i"
@@ -5042,7 +5042,7 @@ bb.ed:                                            ; preds = %.loopexit.split-lp8
   %i.ms = phi i64 [ %.lcssa2370.i, %.loopexit860.i ], [ %i.mk, %.loopexit.split-lp861.i ] ; 2 uses
   %i.mt = phi i64 [ %.lcssa2309.i, %.loopexit860.i ], [ %i.ml, %.loopexit.split-lp861.i ] ; 2 uses
   %lpad.phi864.i = phi { ptr, i32 } [ %lpad.loopexit862.i, %.loopexit860.i ], [ %lpad.loopexit.split-lp863.i, %.loopexit.split-lp861.i ] ; 2 uses
-  %i.mu = icmp samesign ult i64 %i.mm, 3
+  %i.mu = icmp ult i64 %i.mm, 3
   br i1 %i.mu, label %bb.jg, label %"_ZN4core3ptr104drop_in_place$LT$dump..reader..v5..settings..Setting$LT$dump..reader..v5..settings..TypoSettings$GT$$GT$17h82c8227d21526811E.exit.i53"
 
 _ZN10serde_core2de9MapAccess8next_key17he6cd9758485e9b5bE.exit.i: ; preds = %.noexc377.i

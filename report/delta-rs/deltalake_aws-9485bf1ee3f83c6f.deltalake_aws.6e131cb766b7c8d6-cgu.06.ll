@@ -202,7 +202,7 @@ bb.by:                                            ; preds = %_RNvMNtCs6Po7BT7Nkn
   store i8 0, ptr %i.cm, align 8, !alias.scope !2720, !noalias !2713
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !2713
   %i.gx = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !2713
-  %i.gy = icmp samesign ult i64 %i.gx, 2
+  %i.gy = icmp ult i64 %i.gx, 2
   br i1 %i.gy, label %bb.bz, label %bb.ch
 
 bb.bz:                                            ; preds = %bb.by
@@ -605,7 +605,7 @@ bb.az:                                            ; preds = %_RNvMNtCs6Po7BT7Nkn
   store i8 0, ptr %i.bq, align 8, !alias.scope !2939, !noalias !2932
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !2932
   %i.ev = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !2932
-  %i.ew = icmp samesign ult i64 %i.ev, 2
+  %i.ew = icmp ult i64 %i.ev, 2
   br i1 %i.ew, label %bb.ba, label %bb.bi
 
 bb.ba:                                            ; preds = %bb.az
@@ -1008,7 +1008,7 @@ bb.cb:                                            ; preds = %_RNvMNtCs6Po7BT7Nkn
   store i8 0, ptr %i.cp, align 8, !alias.scope !3227, !noalias !3220
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !3220
   %i.hh = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !3220
-  %i.hi = icmp samesign ult i64 %i.hh, 2
+  %i.hi = icmp ult i64 %i.hh, 2
   br i1 %i.hi, label %bb.cc, label %bb.ck
 
 bb.cc:                                            ; preds = %bb.cb
@@ -1411,7 +1411,7 @@ bb.cy:                                            ; preds = %_RNvMNtCs6Po7BT7Nkn
   store i8 0, ptr %i.dl, align 8, !alias.scope !3573, !noalias !3566
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !3566
   %i.jk = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !3566
-  %i.jl = icmp samesign ult i64 %i.jk, 2
+  %i.jl = icmp ult i64 %i.jk, 2
   br i1 %i.jl, label %bb.cz, label %bb.dh
 
 bb.cz:                                            ; preds = %bb.cy
@@ -1814,7 +1814,7 @@ bb.bq:                                            ; preds = %_RNvMNtCs6Po7BT7Nkn
   store i8 0, ptr %i.cg, align 8, !alias.scope !3851, !noalias !3844
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !3844
   %i.gr = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !3844
-  %i.gs = icmp samesign ult i64 %i.gr, 2
+  %i.gs = icmp ult i64 %i.gr, 2
   br i1 %i.gs, label %bb.br, label %bb.bz
 
 bb.br:                                            ; preds = %bb.bq

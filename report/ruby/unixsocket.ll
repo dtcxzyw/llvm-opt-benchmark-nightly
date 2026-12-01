@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.d, %bb.a
 
 rb_scan_args_set.exit:                            ; preds = %bb.d
   %i.m = icmp eq i32 %0, 0
-  %i.n = icmp samesign ult i32 %0, 2
+  %i.n = icmp ult i32 %0, 2
   %i.o = load i64, ptr @rb_cIO, align 8
   %i.p = select i1 %i.n, i64 4, i64 %i.k          ; 2 uses
   %i.q = select i1 %i.m, i64 %i.o, i64 %i.e       ; 2 uses
@@ -446,7 +446,7 @@ bb.e:                                             ; preds = %bb.d, %bb.a
 
 rb_scan_args_set.exit:                            ; preds = %bb.d
   %i.l = icmp eq i32 %0, 0
-  %i.m = icmp samesign ult i32 %0, 2
+  %i.m = icmp ult i32 %0, 2
   %i.n = select i1 %i.m, i64 1, i64 %i.j
   %i.o = select i1 %i.l, i64 3, i64 %i.d
   store i64 3, ptr %i.a, align 16, !tbaa !40

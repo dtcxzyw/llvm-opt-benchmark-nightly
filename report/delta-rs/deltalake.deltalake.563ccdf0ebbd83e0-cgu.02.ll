@@ -204,7 +204,7 @@ bb.bh:                                            ; preds = %bb.be
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !298
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !298
   %i.hc = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !284
-  %i.hd = icmp samesign ult i64 %i.hc, 2
+  %i.hd = icmp ult i64 %i.hc, 2
   br i1 %i.hd, label %bb.bi, label %bb.bn
 
 bb.bi:                                            ; preds = %bb.bh
@@ -607,7 +607,7 @@ bb.eg:                                            ; preds = %bb.ef
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.an, ptr noundef nonnull readonly align 8 dereferenceable(24) %i.am, i64 24, i1 false), !alias.scope !342, !noalias !284
   call void @llvm.lifetime.end.p0(ptr nonnull %i.am), !noalias !284
   %i.nr = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !284
-  %i.ns = icmp samesign ult i64 %i.nr, 2
+  %i.ns = icmp ult i64 %i.nr, 2
   br i1 %i.ns, label %bb.eh, label %bb.em
 
 bb.eh:                                            ; preds = %bb.eg
@@ -847,7 +847,7 @@ bb.fg:                                            ; preds = %bb.ff, %bb.ee
 
 bb.fh:                                            ; preds = %bb.ed
   %i.po = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !284
-  %i.pp = icmp samesign ult i64 %i.po, 2
+  %i.pp = icmp ult i64 %i.po, 2
   br i1 %i.pp, label %bb.fi, label %bb.fn
 
 bb.fi:                                            ; preds = %bb.fh
