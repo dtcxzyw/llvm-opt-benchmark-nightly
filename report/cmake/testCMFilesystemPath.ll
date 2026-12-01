@@ -204,8 +204,8 @@ _ZNKSt8functionIFbvEEclEv.exit.9.i:               ; preds = %.noexc10
   %narrow22.demorgan.i = and i1 %narrow.demorgan21.i, %i.bf
   %narrow.demorgan23.i = and i1 %narrow22.demorgan.i, %i.bi
   %i.bp = and i1 %narrow.demorgan23.i, %i.bl
-  %3 = select i1 %i.bo, i1 %i.bp, i1 false        ; 2 uses
-  br i1 %3, label %bb.b, label %bb.c
+  %narrow.demorgan25.i = and i1 %i.bp, %i.bo      ; 2 uses
+  br i1 %narrow.demorgan25.i, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %.noexc11
   %i.bq = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, ptr noundef nonnull @.str, i64 noundef 7)
@@ -309,7 +309,7 @@ bb.n:                                             ; preds = %_ZNSt14_Function_ba
           to label %_ZNSt14_Function_baseD2Ev.exit.9 unwind label %bb.e ; 0 uses
 
 _ZNSt14_Function_baseD2Ev.exit.9:                 ; preds = %bb.n, %_ZNSt14_Function_baseD2Ev.exit.8
-  %narrow.i = xor i1 %3, true
+  %narrow.i = xor i1 %narrow.demorgan25.i, true
   %spec.select.9.i = zext i1 %narrow.i to i32
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #22
   ret i32 %spec.select.9.i
@@ -712,7 +712,6 @@ _ZN2cm10filesystem4pathD2Ev.exit616:              ; preds = %_ZNSt10filesystem7_
   call void @llvm.lifetime.end.p0(ptr nonnull %63) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %62) #22
   %i.aet = or i32 %i.acu, %i.acy
-  %78 = icmp eq i32 %i.aet, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %66) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %67) #22
   call void @_ZN2cm10filesystem4pathC2IA7_cRS1_EERKT_NSt10filesystem7__cxx114path6formatE(ptr noundef nonnull align 8 dereferenceable(72) %67, ptr noundef nonnull align 1 dereferenceable(7) @.str.71, i8 noundef zeroext 2)
@@ -892,6 +891,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZN2cm10filesystem4pathD2Ev.exit646:              ; preds = %_ZNSt10filesystem7__cxx114path5_ListD2Ev.exit.i.i642, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i643
   call void @llvm.lifetime.end.p0(ptr nonnull %67) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %66) #22
+  %78 = or i32 %i.aet, %i.aex
   call void @llvm.lifetime.start.p0(ptr nonnull %70) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %71) #22
   call void @_ZN2cm10filesystem4pathC2IA8_cRS1_EERKT_NSt10filesystem7__cxx114path6formatE(ptr noundef nonnull align 8 dereferenceable(72) %71, ptr noundef nonnull align 1 dereferenceable(8) @.str.72, i8 noundef zeroext 2)
@@ -1071,7 +1071,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZN2cm10filesystem4pathD2Ev.exit676:              ; preds = %_ZNSt10filesystem7__cxx114path5_ListD2Ev.exit.i.i672, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i673
   call void @llvm.lifetime.end.p0(ptr nonnull %71) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %70) #22
-  %i.aiq = or i32 %i.agv, %i.aex
+  %i.aiq = or i32 %78, %i.agv
   call void @llvm.lifetime.start.p0(ptr nonnull %74) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %75) #22
   call void @_ZN2cm10filesystem4pathC2IA8_cRS1_EERKT_NSt10filesystem7__cxx114path6formatE(ptr noundef nonnull align 8 dereferenceable(72) %75, ptr noundef nonnull align 1 dereferenceable(8) @.str.72, i8 noundef zeroext 2)
@@ -1253,8 +1253,7 @@ _ZN2cm10filesystem4pathD2Ev.exit706:              ; preds = %_ZNSt10filesystem7_
   call void @llvm.lifetime.end.p0(ptr nonnull %74) #22
   %i.akp = or i32 %i.aiq, %i.aiu
   %i.akq = icmp eq i32 %i.akp, 0
-  %79 = select i1 %i.akq, i1 %78, i1 false
-  %i.akr = select i1 %79, i1 %i.pd, i1 false
+  %i.akr = select i1 %i.akq, i1 %i.pd, i1 false
   %spec.select147 = select i1 %i.akr, i1 %not., i1 false ; 2 uses
   br i1 %spec.select147, label %bb.hs, label %bb.hr
 
@@ -1657,7 +1656,6 @@ _ZN2cm10filesystem4pathD2Ev.exit422:              ; preds = %_ZNSt10filesystem7_
   call void @llvm.lifetime.end.p0(ptr nonnull %36) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %35) #22
   %i.rt = or i32 %i.qi, %i.ql
-  %100 = icmp eq i32 %i.rt, 0
   call void @llvm.lifetime.start.p0(ptr nonnull %38) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %39) #22
   call void @_ZN2cm10filesystem4pathC2IA10_cRS1_EERKT_NSt10filesystem7__cxx114path6formatE(ptr noundef nonnull align 8 dereferenceable(72) %39, ptr noundef nonnull align 1 dereferenceable(10) @.str.80, i8 noundef zeroext 2)
@@ -1785,6 +1783,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZN2cm10filesystem4pathD2Ev.exit444:              ; preds = %_ZNSt10filesystem7__cxx114path5_ListD2Ev.exit.i.i440, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i441
   call void @llvm.lifetime.end.p0(ptr nonnull %39) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %38) #22
+  %100 = or i32 %i.rt, %i.rw
   call void @llvm.lifetime.start.p0(ptr nonnull %41) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %42) #22
   call void @_ZN2cm10filesystem4pathC2IA7_cRS1_EERKT_NSt10filesystem7__cxx114path6formatE(ptr noundef nonnull align 8 dereferenceable(72) %42, ptr noundef nonnull align 1 dereferenceable(7) @.str.81, i8 noundef zeroext 2)
@@ -1912,7 +1911,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZN2cm10filesystem4pathD2Ev.exit466:              ; preds = %_ZNSt10filesystem7__cxx114path5_ListD2Ev.exit.i.i462, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i463
   call void @llvm.lifetime.end.p0(ptr nonnull %42) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %41) #22
-  %i.uo = or i32 %i.tg, %i.rw
+  %i.uo = or i32 %100, %i.tg
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %45) #22
   call void @_ZN2cm10filesystem4pathC2IA8_cRS1_EERKT_NSt10filesystem7__cxx114path6formatE(ptr noundef nonnull align 8 dereferenceable(72) %45, ptr noundef nonnull align 1 dereferenceable(8) @.str.82, i8 noundef zeroext 2)
@@ -2315,13 +2314,12 @@ _ZN2cm10filesystem4pathD2Ev.exit886:              ; preds = %_ZNSt10filesystem7_
   call void @llvm.lifetime.end.p0(ptr nonnull %98) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %97) #22
   %i.awt = select i1 %.not912, i1 %i.auj, i1 false
-  %101 = select i1 %i.awt, i1 %i.atf, i1 false
-  %i.awu = select i1 %101, i1 %i.asb, i1 false
-  %i.awv = select i1 %i.awu, i1 %i.arx, i1 false
-  %i.aww = select i1 %i.awv, i1 %i.anw, i1 false
-  %i.awx = select i1 %i.aww, i1 %i.ajv, i1 false
-  %i.awy = select i1 %i.awx, i1 %i.aac, i1 false
-  %i.awz = select i1 %i.awy, i1 %100, i1 false
+  %i.awu = select i1 %i.awt, i1 %i.atf, i1 false
+  %i.awv = select i1 %i.awu, i1 %i.asb, i1 false
+  %i.aww = select i1 %i.awv, i1 %i.arx, i1 false
+  %i.awx = select i1 %i.aww, i1 %i.anw, i1 false
+  %i.awy = select i1 %i.awx, i1 %i.ajv, i1 false
+  %i.awz = select i1 %i.awy, i1 %i.aac, i1 false
   %i.axa = select i1 %i.awz, i1 %i.gl, i1 false
   %i.axb = select i1 %i.axa, i1 %i.dw, i1 false
   %i.axc = select i1 %i.axb, i1 %i.ah, i1 false
@@ -2724,7 +2722,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 .critedge146.thread:                              ; preds = %_ZNSt10filesystem7__cxx114path5_ListD2Ev.exit.i.i229, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i230
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #22
   %i.eq = xor i1 %i.ec, true
-  %24 = select i1 %i.eq, i1 %not.405, i1 false
+  %24 = and i1 %not.405, %i.eq
   br label %.critedge146
 
 .critedge146:                                     ; preds = %bb.am, %.critedge146.thread
@@ -2987,7 +2985,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 
 .critedge153.thread:                              ; preds = %_ZNSt10filesystem7__cxx114path5_ListD2Ev.exit.i.i261, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i262
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #22
-  %25 = select i1 %.not409, i1 %not.406, i1 false
+  %25 = and i1 %not.406, %.not409
   br label %.critedge153
 
 .critedge153:                                     ; preds = %bb.bg, %.critedge153.thread

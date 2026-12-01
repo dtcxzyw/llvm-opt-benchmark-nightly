@@ -202,7 +202,7 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.n, %bb.m
   %i.z = sext i32 %i.v to i64                     ; 3 uses
   %i.aa = sub nsw i64 0, %i.z
-  %i.ab = and i64 %i.aa, 63                       ; 2 uses
+  %i.ab = and i64 %i.aa, 62                       ; 2 uses
   %i.ac = call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.z, i64 %i.ab), !nosanitize !13 ; 2 uses
   %i.ad = extractvalue { i64, i1 } %i.ac, 0, !nosanitize !13 ; 3 uses
   %i.ae = extractvalue { i64, i1 } %i.ac, 1, !nosanitize !13
@@ -220,14 +220,15 @@ bb.q:                                             ; preds = %bb.p, %bb.o
   br i1 %i.ai, label %bb.r, label %bb.s, !prof !14, !nosanitize !13
 
 bb.r:                                             ; preds = %bb.q
-  %i.aj = and i64 %i.ad, 4294967295
+  %i.aj = and i64 %i.ad, 4294967294
   call void @__ubsan_handle_add_overflow(ptr nonnull @10, i64 %i.aj, i64 131072) #8, !nosanitize !13
   br label %bb.s, !nosanitize !13
 
 bb.s:                                             ; preds = %bb.r, %bb.q
   %i.ak = sext i32 %i.ah to i64                   ; 3 uses
-  %i.al = sub nsw i64 0, %i.ak
-  %i.am = and i64 %i.al, 63                       ; 2 uses
+  %3 = and i64 %i.ak, 62
+  %i.al = sub nsw i64 0, %3
+  %i.am = and i64 %i.al, 62                       ; 2 uses
   %i.an = call { i64, i1 } @llvm.uadd.with.overflow.i64(i64 %i.ak, i64 %i.am), !nosanitize !13 ; 2 uses
   %i.ao = extractvalue { i64, i1 } %i.an, 0, !nosanitize !13 ; 3 uses
   %i.ap = extractvalue { i64, i1 } %i.an, 1, !nosanitize !13
@@ -245,7 +246,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   br i1 %i.at, label %bb.v, label %bb.w, !prof !14, !nosanitize !13
 
 bb.v:                                             ; preds = %bb.u
-  %i.au = and i64 %i.ao, 4294967295
+  %i.au = and i64 %i.ao, 4294967294
   %i.av = zext i32 %i.k to i64, !nosanitize !13
   call void @__ubsan_handle_add_overflow(ptr nonnull @12, i64 %i.au, i64 %i.av) #8, !nosanitize !13
   br label %bb.w, !nosanitize !13
@@ -485,7 +486,7 @@ bb.bi:                                            ; preds = %bb.bh
 
 bb.bj:                                            ; preds = %bb.bi, %bb.bh
   %i.ed = ptrtoint ptr %i.dw to i64               ; 2 uses
-  %i.ee = and i64 %i.ed, 63
+  %i.ee = and i64 %i.ed, 62
   %i.ef = icmp eq i64 %i.ee, 0
   br i1 %i.ef, label %bb.bl, label %bb.bk, !prof !12, !nosanitize !13
 
@@ -521,7 +522,7 @@ bb.bo:                                            ; preds = %bb.bn
 
 bb.bp:                                            ; preds = %bb.bo, %bb.bn
   %i.ep = ptrtoint ptr %i.ei to i64               ; 2 uses
-  %i.eq = and i64 %i.ep, 63
+  %i.eq = and i64 %i.ep, 62
   %i.er = icmp eq i64 %i.eq, 0
   br i1 %i.er, label %bb.br, label %bb.bq, !prof !12, !nosanitize !13
 

@@ -205,14 +205,10 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.ce
 
 bb.d:                                             ; preds = %bb.b
-  %i.l = tail call noalias dereferenceable_or_null(128) ptr @malloc(i64 noundef 128) #56 ; 3 uses
+  %i.l = tail call noalias dereferenceable_or_null(128) ptr @malloc(i64 noundef 128) #56 ; 4 uses
   %i.m = tail call ptr @fgets(ptr noundef %i.l, i32 noundef 128, ptr noundef nonnull %i.e)
   %.not.i356 = icmp eq ptr %i.m, null
-  br i1 %.not.i356, label %.loopexit259.thread, label %.lr.ph
-
-.loopexit259.thread:                              ; preds = %bb.d
-  %4 = tail call i32 @fclose(ptr noundef nonnull %i.e) ; 0 uses
-  br label %bb.cc
+  br i1 %.not.i356, label %bb.cc, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.d
   %.not69 = icmp eq ptr %3, null
@@ -268,7 +264,7 @@ bb.e:                                             ; preds = %.lr.ph, %parseInt.e
   %i.v = zext i32 %i.u to i64
   %i.w = getelementptr inbounds nuw i8, ptr %i.t, i64 %i.v
   %i.x = or disjoint i32 %.1227, 1
-  %i.y = call ptr @fgets(ptr noundef %i.w, i32 noundef %i.x, ptr noundef nonnull %i.e)
+  %i.y = call ptr @fgets(ptr noundef nonnull %i.w, i32 noundef %i.x, ptr noundef nonnull %i.e)
   %.not21.i = icmp eq ptr %i.y, null
   br i1 %.not21.i, label %.loopexit259, label %bb.f
 
@@ -671,10 +667,10 @@ parseInt.exit:                                    ; preds = %bb.aq, %bb.aq, %bb.
   %.sroa.0.0298 = phi ptr [ %.sroa.0.0389, %.preheader.i ], [ %.sroa.0.1, %parseInt.exit ] ; 2 uses
   %.035296 = phi i32 [ %.035390, %.preheader.i ], [ %.237, %parseInt.exit ] ; 3 uses
   %.032294 = phi ptr [ %.032391, %.preheader.i ], [ %.234, %parseInt.exit ] ; 2 uses
-  %.2225.ph = phi ptr [ %i.t, %.preheader.i ], [ %.2225, %parseInt.exit ] ; 2 uses
+  %.2225.ph = phi ptr [ %i.t, %.preheader.i ], [ %.2225, %parseInt.exit ]
   %i.me = call i32 @fclose(ptr noundef nonnull %i.e) ; 0 uses
   %.not66 = icmp eq ptr %.sroa.0.0298, null
-  br i1 %.not66, label %bb.cc, label %bb.cb
+  br i1 %.not66, label %.thread534, label %bb.cb
 
 bb.cb:                                            ; preds = %.loopexit259
   %i.mf = add i32 %.035296, 1                     ; 2 uses
@@ -736,19 +732,25 @@ bb.cb:                                            ; preds = %.loopexit259
   store ptr %.sroa.44.0339, ptr %.sroa.44.0..sroa_idx220, align 8
   %.sroa.45.0..sroa_idx222 = getelementptr inbounds nuw i8, ptr %i.mk, i64 136
   store ptr %.sroa.45.0337, ptr %.sroa.45.0..sroa_idx222, align 8
-  br label %bb.cc
+  br label %.thread534
 
-bb.cc:                                            ; preds = %.loopexit259.thread, %bb.cb, %.loopexit259
-  %.2225.ph532 = phi ptr [ %.2225.ph, %bb.cb ], [ %.2225.ph, %.loopexit259 ], [ %i.l, %.loopexit259.thread ] ; 2 uses
-  %.338 = phi i32 [ %i.mf, %bb.cb ], [ %.035296, %.loopexit259 ], [ 0, %.loopexit259.thread ]
-  %.3 = phi ptr [ %i.mi, %bb.cb ], [ %.032294, %.loopexit259 ], [ null, %.loopexit259.thread ]
-  store i32 %.338, ptr %1, align 4
-  store ptr %.3, ptr %0, align 8
-  %.not67 = icmp eq ptr %.2225.ph532, null
+.thread534:                                       ; preds = %bb.cb, %.loopexit259
+  %.338.ph = phi i32 [ %.035296, %.loopexit259 ], [ %i.mf, %bb.cb ]
+  %.3.ph = phi ptr [ %.032294, %.loopexit259 ], [ %i.mi, %bb.cb ]
+  store i32 %.338.ph, ptr %1, align 4
+  store ptr %.3.ph, ptr %0, align 8
+  br label %bb.cd
+
+bb.cc:                                            ; preds = %bb.d
+  %4 = tail call i32 @fclose(ptr noundef nonnull %i.e) ; 0 uses
+  store i32 0, ptr %1, align 4
+  store ptr null, ptr %0, align 8
+  %.not67 = icmp eq ptr %i.l, null
   br i1 %.not67, label %bb.ce, label %bb.cd
 
-bb.cd:                                            ; preds = %bb.cc
-  call void @free(ptr noundef nonnull %.2225.ph532) #54
+bb.cd:                                            ; preds = %.thread534, %bb.cc
+  %.2225.ph532539 = phi ptr [ %.2225.ph, %.thread534 ], [ %i.l, %bb.cc ]
+  call void @free(ptr noundef nonnull %.2225.ph532539) #54
   br label %bb.ce
 
 bb.ce:                                            ; preds = %bb.cc, %bb.cd, %bb.a, %bb.c
@@ -789,7 +791,7 @@ bb.a:
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %0, i8 0, i64 20, i1 false)
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.o, i8 0, i64 48, i1 false)
-  %i.p = zext i32 %6 to i64                       ; 5 uses
+  %i.p = zext i32 %6 to i64                       ; 7 uses
   %xtraiter = and i64 %i.p, 1
   %i.q = icmp eq i32 %6, 1
   br i1 %i.q, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
@@ -915,7 +917,6 @@ is_line_ending.exit.thread.epil:                  ; preds = %bb.h, %.lr.ph.epil.
   %i.aq = zext i32 %spec.select425 to i64         ; 8 uses
   %i.ar = shl nuw nsw i64 %i.aq, 3
   %i.as = tail call noalias ptr @malloc(i64 noundef %i.ar) #56 ; 7 uses
-  %10 = zext i32 %6 to i64                        ; 2 uses
   %i.at = load i8, ptr %5, align 1
   switch i8 %i.at, label %is_line_ending.exit444.peel [
     i8 0, label %bb.k
@@ -966,7 +967,7 @@ is_line_ending.exit444.peel:                      ; preds = %bb.k, %bb.i, %.lr.p
 
 bb.l:                                             ; preds = %.lr.ph552
   %i.ba = add nuw nsw i64 %indvars.iv631.a, 1     ; 4 uses
-  %i.bb = icmp samesign ult i64 %i.ba, %10
+  %i.bb = icmp samesign ult i64 %i.ba, %i.p
   br i1 %i.bb, label %bb.m, label %is_line_ending.exit444
 
 bb.m:                                             ; preds = %bb.l
@@ -1004,7 +1005,7 @@ is_line_ending.exit444:                           ; preds = %.lr.ph552.is_line_e
   %indvars.iv.next632.pre-phi = phi i64 [ %.pre, %.lr.ph552.is_line_ending.exit444_crit_edge ], [ %i.ba, %bb.m ], [ %i.ba, %bb.l ], [ %i.bo, %bb.p ] ; 2 uses
   %.1374 = phi i32 [ %.0373549, %.lr.ph552.is_line_ending.exit444_crit_edge ], [ %.0373549, %bb.m ], [ %.0373549, %bb.l ], [ %i.bq, %bb.p ] ; 2 uses
   %.1372 = phi i32 [ %.0371550, %.lr.ph552.is_line_ending.exit444_crit_edge ], [ %.0371550, %bb.m ], [ %.0371550, %bb.l ], [ %i.bp, %bb.p ] ; 2 uses
-  %exitcond635.not = icmp eq i64 %indvars.iv.next632.pre-phi, %10
+  %exitcond635.not = icmp eq i64 %indvars.iv.next632.pre-phi, %i.p
   br i1 %exitcond635.not, label %._crit_edge553, label %.lr.ph552, !llvm.loop !19
 
 ._crit_edge553:                                   ; preds = %is_line_ending.exit444, %is_line_ending.exit444.peel
@@ -1407,8 +1408,8 @@ bb.cd:                                            ; preds = %.thread, %bb.by
   %.2351 = phi i32 [ %.0349563, %parseLine.exit ], [ %.0349563, %bb.bz ], [ %.0349563, %bb.cd ], [ %.0349563, %bb.cc ], [ %.0349563, %bb.cb ], [ %i.kx, %bb.ca ] ; 3 uses
   %.2348 = phi i32 [ %.0346564, %parseLine.exit ], [ %i.kw, %bb.bz ], [ %.0346564, %bb.cd ], [ %.0346564, %bb.cc ], [ %.0346564, %bb.cb ], [ %.0346564, %bb.ca ] ; 3 uses
   %indvars.iv.next638 = add nuw nsw i64 %indvars.iv637, 1 ; 2 uses
-  %exitcond641.not = icmp eq i64 %indvars.iv.next638, %i.aq
-  br i1 %exitcond641.not, label %bb.ce, label %bb.s
+  %10 = icmp samesign ult i64 %indvars.iv.next638, %i.aq
+  br i1 %10, label %bb.s, label %bb.ce
 
 bb.ce:                                            ; preds = %.thread705
   %.not411 = icmp eq ptr %i.as, null
@@ -1811,8 +1812,8 @@ bb.db:                                            ; preds = %bb.co, %bb.cw, %bb.
   %.1359 = phi i32 [ %.0358576, %bb.co ], [ %.0358576, %hash_table_exists.exit.thread ], [ %.0358576, %bb.cq ], [ %.0358576, %bb.cp ], [ %.0358576, %bb.cw ], [ %.0358576, %bb.cx ], [ %.0358576, %bb.cy ], [ %i.sx, %._crit_edge570 ]
   %.2357 = phi i32 [ %.0355577, %bb.co ], [ %.1356, %hash_table_exists.exit.thread ], [ %.0355577, %bb.cq ], [ %.0355577, %bb.cp ], [ %.0355577, %bb.cw ], [ %.0355577, %bb.cx ], [ %.0355577, %bb.cy ], [ %.0355577, %._crit_edge570 ]
   %indvars.iv.next653 = add nuw nsw i64 %indvars.iv652, 1 ; 2 uses
-  %exitcond656.not = icmp eq i64 %indvars.iv.next653, %i.aq
-  br i1 %exitcond656.not, label %.preheader.preheader, label %bb.co
+  %11 = icmp samesign ult i64 %indvars.iv.next653, %i.aq
+  br i1 %11, label %bb.co, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.db
   %min.iters.check = icmp ult i32 %spec.select425, 8
@@ -1892,8 +1893,8 @@ middle.block:                                     ; preds = %vector.body
   %i.ur = zext i1 %switch to i32
   %spec.select433 = add i32 %.0334580, %i.ur      ; 2 uses
   %indvars.iv.next658 = add nuw nsw i64 %indvars.iv657, 1 ; 2 uses
-  %exitcond661.not = icmp eq i64 %indvars.iv.next658, %i.aq
-  br i1 %exitcond661.not, label %.loopexit, label %.preheader, !llvm.loop !21
+  %12 = icmp samesign ult i64 %indvars.iv.next658, %i.aq
+  br i1 %12, label %.preheader, label %.loopexit, !llvm.loop !21
 
 .loopexit:                                        ; preds = %.preheader, %middle.block
   %spec.select433.lcssa = phi i32 [ %i.un, %middle.block ], [ %spec.select433, %.preheader ]
@@ -2035,8 +2036,8 @@ bb.dm:                                            ; preds = %bb.dc, %my_strndup.
   %i.ww = zext i1 %i.wv to i32
   %spec.select427 = add i32 %.0338581, %i.ww      ; 4 uses
   %indvars.iv.next663 = add nuw nsw i64 %indvars.iv662, 1 ; 2 uses
-  %exitcond666.not = icmp eq i64 %indvars.iv.next663, %i.aq
-  br i1 %exitcond666.not, label %bb.dn, label %bb.dc
+  %13 = icmp samesign ult i64 %indvars.iv.next663, %i.aq
+  br i1 %13, label %bb.dc, label %bb.dn
 
 bb.dn:                                            ; preds = %bb.dm
   %i.wx = sub i32 %spec.select427, %.2
@@ -2439,7 +2440,7 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.w
   %i.cg = lshr i32 %i.bu, 12
-  %i.ch = trunc i32 %i.cg to i8
+  %i.ch = trunc nuw nsw i32 %i.cg to i8
   %i.ci = or i8 %i.ch, -32
   store i8 %i.ci, ptr %i.e, align 1
   %i.cj = lshr i32 %i.bu, 6
@@ -2842,14 +2843,14 @@ Vox_CalcFacesVisible.exit.i:                      ; preds = %bb.ab, %bb.aa, %bb.
   %.1.i.i = select i1 %.1.i37.i.i, i8 %i.lc, i8 %.1.i.i.i ; 2 uses
   %i.ld = or disjoint i8 %.1.i.i, 4
   %.2.i.i = select i1 %.1.i43.i.i, i8 %i.ld, i8 %.1.i.i ; 2 uses
-  %i.le = or i8 %.2.i.i, 8
+  %i.le = or disjoint i8 %.2.i.i, 8
   %.3.i.i = select i1 %.1.i49.i.i, i8 %i.le, i8 %.2.i.i ; 2 uses
-  %i.lf = or i8 %.3.i.i, 16
+  %i.lf = or disjoint i8 %.3.i.i, 16
   %.4.i.i = select i1 %.1.i55.i.i, i8 %i.lf, i8 %.3.i.i ; 3 uses
   br i1 %.1.i61.i.i, label %.thread.i, label %bb.ac
 
 .thread.i:                                        ; preds = %Vox_CalcFacesVisible.exit.i
-  %i.lg = or i8 %.4.i.i, 32
+  %i.lg = or disjoint i8 %.4.i.i, 32
   br label %bb.ad
 
 bb.ac:                                            ; preds = %Vox_CalcFacesVisible.exit.i
@@ -3252,7 +3253,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not166, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %6 = srem i32 %i.t, %i.e
+  %6 = urem i32 %i.t, %i.e
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b

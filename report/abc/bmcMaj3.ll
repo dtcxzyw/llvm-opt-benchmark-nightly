@@ -205,7 +205,7 @@ bb.a:
   %5 = alloca %struct.timespec, align 8           ; 5 uses
   %i.c = alloca i32, align 4                      ; 4 uses
   %6 = alloca %struct.timespec, align 8           ; 5 uses
-  %i.d = alloca [6 x ptr], align 16               ; 12 uses
+  %i.d = alloca [6 x ptr], align 16               ; 13 uses
   %7 = alloca %struct.timespec, align 8           ; 5 uses
   %8 = alloca %struct.timespec, align 8           ; 5 uses
   %i.e = alloca [64 x i64], align 16              ; 15 uses
@@ -608,7 +608,7 @@ bb.r:                                             ; preds = %bb.s
 bb.s:                                             ; preds = %bb.r, %.lr.ph162.i
   %indvars.iv184.i = phi i64 [ 0, %.lr.ph162.i ], [ %indvars.iv.next185.i, %bb.r ] ; 2 uses
   %i.og = getelementptr inbounds nuw [4 x i8], ptr %.val87.i, i64 %indvars.iv184.i
-  %i.oh = load i32, ptr %i.og, align 4, !tbaa !30 ; 3 uses
+  %i.oh = load i32, ptr %i.og, align 4, !tbaa !30 ; 4 uses
   %i.oi = ashr i32 %i.oh, 6
   %i.oj = sext i32 %i.oi to i64                   ; 2 uses
   %i.ok = getelementptr inbounds [8 x i8], ptr %i.nx, i64 %i.oj
@@ -683,16 +683,17 @@ bb.u:                                             ; preds = %.lr.ph.i132.i
   %.3.i.i.i = select i1 %i.py, i32 %i.pz, i32 %.2.i.i.i ; 2 uses
   %i.qb = and i64 %.323.i.i.i, 3
   %i.qc = icmp eq i64 %i.qb, 0                    ; 2 uses
-  %9 = add nuw nsw i32 %.3.i.i.i, 2
+  %9 = or disjoint i32 %.3.i.i.i, 2
   %i.qd = lshr exact i64 %.323.i.i.i, 2
   %.424.i.i.i = select i1 %i.qc, i64 %i.qd, i64 %.323.i.i.i
   %.4.i.i.i = select i1 %i.qc, i32 %9, i32 %.3.i.i.i
   %i.qe = trunc i64 %.424.i.i.i to i32
   %i.qf = and i32 %i.qe, 1
-  %10 = xor i32 %i.qf, 1
-  %.5.i.i.i = add nuw nsw i32 %.4.i.i.i, %i.pl
-  %11 = add nuw nsw i32 %.5.i.i.i, %10
-  br label %Zyx_ManEval.exit
+  %10 = or disjoint i32 %.4.i.i.i, %i.qf
+  %11 = or disjoint i32 %10, %i.pl
+  %12 = xor i32 %11, 1
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #26
+  br label %bb.ac
 
 bb.v:                                             ; preds = %.lr.ph.i132.i
   %indvars.iv.next.i135.i = add nuw nsw i64 %indvars.iv.i133.i, 1 ; 2 uses
@@ -703,10 +704,9 @@ Zyx_ManEval.exit.thread:                          ; preds = %bb.r, %bb.v, %bb.t,
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #26
   br label %bb.w
 
-Zyx_ManEval.exit:                                 ; preds = %bb.s, %bb.u
-  %.079.i = phi i32 [ %11, %bb.u ], [ %i.oh, %bb.s ] ; 8 uses
+Zyx_ManEval.exit:                                 ; preds = %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #26
-  %i.qg = icmp eq i32 %.079.i, -1
+  %i.qg = icmp eq i32 %i.oh, -1
   br i1 %i.qg, label %bb.w, label %bb.ac
 
 bb.w:                                             ; preds = %Zyx_ManEval.exit.thread, %Zyx_ManEval.exit
@@ -785,23 +785,24 @@ bb.ab:                                            ; preds = %Abc_Clock.exit106, 
   %.not91 = icmp eq i32 %i.rp, 0
   br i1 %.not91, label %.loopexit127, label %bb.am
 
-bb.ac:                                            ; preds = %Zyx_ManEval.exit
+bb.ac:                                            ; preds = %bb.u, %Zyx_ManEval.exit
+  %.079.i123 = phi i32 [ %12, %bb.u ], [ %i.oh, %Zyx_ManEval.exit ] ; 7 uses
   %i.rq = load i32, ptr %i.bv, align 4, !tbaa !68
   %.not84 = icmp eq i32 %i.rq, 0
   br i1 %.not84, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.rr = call i32 @Zyx_ManAddCnfLazyFunc2(ptr noundef nonnull %i.aw, i32 noundef %.079.i)
+  %i.rr = call i32 @Zyx_ManAddCnfLazyFunc2(ptr noundef nonnull %i.aw, i32 noundef %.079.i123)
   %.not86 = icmp eq i32 %i.rr, 0
   br i1 %.not86, label %bb.af, label %bb.ag
 
 bb.ae:                                            ; preds = %bb.ac
-  %i.rs = call i32 @Zyx_ManAddCnfLazyFunc(ptr noundef nonnull %i.aw, i32 noundef %.079.i)
+  %i.rs = call i32 @Zyx_ManAddCnfLazyFunc(ptr noundef nonnull %i.aw, i32 noundef %.079.i123)
   %.not85 = icmp eq i32 %i.rs, 0
   br i1 %.not85, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad
-  %i.rt = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.26, i32 noundef %.079.i) ; 0 uses
+  %i.rt = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.26, i32 noundef %.079.i123) ; 0 uses
   br label %.loopexit127
 
 bb.ag:                                            ; preds = %bb.ae, %bb.ad
@@ -838,7 +839,7 @@ Abc_Clock.exit108:                                ; preds = %bb.ai, %bb.aj
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26
   %i.sh = sub nsw i64 %.0.i107, %.062
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  store i32 %.079.i, ptr %i.b, align 4, !tbaa !30
+  store i32 %.079.i123, ptr %i.b, align 4, !tbaa !30
   %i.si = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.56, i32 noundef %.073) ; 0 uses
   %i.sj = load ptr, ptr @stdout, align 8, !tbaa !45
   %i.sk = load ptr, ptr %i.aw, align 8, !tbaa !52
@@ -881,14 +882,14 @@ bb.al:                                            ; preds = %bb.ah, %Abc_Clock.e
   br i1 %i.td, label %.loopexit127, label %bb.am
 
 bb.am:                                            ; preds = %bb.al, %bb.ab
-  %.079.i119 = phi i32 [ -1, %bb.ab ], [ %.079.i, %bb.al ]
+  %.079.i119 = phi i32 [ -1, %bb.ab ], [ %.079.i123, %bb.al ]
   %.164 = phi i32 [ %i.qi, %bb.ab ], [ %.063, %bb.al ]
   %.3 = phi i64 [ %.1, %bb.ab ], [ %.2, %bb.al ]
   %i.te = add nuw nsw i32 %.073, 1
   br label %bb.f
 
 .loopexit127:                                     ; preds = %bb.ab, %bb.al, %bb.w, %bb.g, %.thread.thread, %bb.af
-  %.172 = phi i32 [ %.071, %.thread.thread ], [ %.079.i, %bb.af ], [ %.071, %bb.g ], [ %.079.i, %bb.al ], [ -1, %bb.w ], [ -1, %bb.ab ] ; 2 uses
+  %.172 = phi i32 [ %.071, %.thread.thread ], [ %.079.i123, %bb.af ], [ %.071, %bb.g ], [ %.079.i123, %bb.al ], [ -1, %bb.w ], [ -1, %bb.ab ] ; 2 uses
   %.265 = phi i32 [ %.063, %.thread.thread ], [ %.063, %bb.af ], [ %.063, %bb.g ], [ %.063, %bb.al ], [ %.063, %bb.w ], [ %i.qi, %bb.ab ]
   %i.tf = load i32, ptr %i.bw, align 4, !tbaa !241
   %.not92 = icmp eq i32 %i.tf, 0

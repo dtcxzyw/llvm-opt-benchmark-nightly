@@ -204,10 +204,9 @@ bb.f:                                             ; preds = %bb.e
   %i.n = or disjoint i32 %.3.i, 2
   %.425.i = select i1 %.not31.i, i64 %.324.i, i64 %i.m
   %.4.i = select i1 %.not31.i, i32 %.3.i, i32 %i.n
-  %6 = trunc nuw nsw i64 %.425.i to i32
-  %7 = lshr i32 %6, 1
-  %8 = and i32 %7, 1
-  %.5.i = add nuw nsw i32 %8, %.4.i
+  %.not32.i = icmp samesign ugt i64 %.425.i, 1
+  %6 = zext i1 %.not32.i to i32
+  %.5.i = add nuw nsw i32 %.4.i, %6
   br label %hwloc_flsl_manual.exit
 
 hwloc_flsl_manual.exit:                           ; preds = %bb.e, %bb.f

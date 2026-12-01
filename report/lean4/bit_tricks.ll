@@ -54,8 +54,7 @@ bb.a:
   %.319 = select i1 %.not22, i32 %.218, i32 %i.f
   %.3 = select i1 %.not22, i32 %.2, i32 %i.g
   %i.h = lshr i32 %.319, 1
-  %1 = and i32 %i.h, 1
-  %.4 = or i32 %1, %.3
+  %.4 = or disjoint i32 %i.h, %.3
   ret i32 %.4
 }
 

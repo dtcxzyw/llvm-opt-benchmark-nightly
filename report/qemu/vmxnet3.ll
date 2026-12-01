@@ -204,15 +204,17 @@ bb.ar:                                            ; preds = %bb.aq
   %i.ma = load i32, ptr %i.fj, align 4
   %i.mb = shl nuw nsw i32 %i.lz, 21
   %i.mc = and i32 %i.ma, -12517377
+  %8 = or disjoint i32 %i.mc, %i.mb
   %i.md = zext nneg i8 %i.lv to i32
   %i.me = shl nuw nsw i32 %i.md, 20
+  %9 = or disjoint i32 %8, %i.me
   %i.mf = icmp eq i32 %i.lr, 1
-  %8 = icmp eq i32 %i.lr, 2
-  %9 = select i1 %i.mf, i32 9240576, i32 8978432
-  %10 = select i1 %8, i32 9109504, i32 %9
-  %11 = or disjoint i32 %i.mb, %10
-  %i.mg = or disjoint i32 %11, %i.me
-  %i.mh = or disjoint i32 %i.mc, %i.mg
+  %10 = select i1 %i.mf, i32 262144, i32 0
+  %11 = or disjoint i32 %9, %10
+  %12 = icmp eq i32 %i.lr, 2
+  %13 = select i1 %12, i32 131072, i32 0
+  %i.mg = or disjoint i32 %11, %13
+  %i.mh = or disjoint i32 %i.mg, 8978432
   store i32 %i.mh, ptr %i.fj, align 4
   br label %.thread.i
 

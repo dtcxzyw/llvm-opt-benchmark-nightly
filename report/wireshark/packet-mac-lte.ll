@@ -204,20 +204,21 @@ bb.jm:                                            ; preds = %bb.jl
   %.lobit2347 = and i8 %i.bgi, 1
   %spec.select1898.6 = add nuw nsw i8 %spec.select1898.5, %.lobit2347
   %i.bgj = add i32 %.62145, 1                     ; 7 uses
-  %i.bgk = zext nneg i8 %spec.select1898.6 to i32
+  %narrow = add nuw nsw i8 %spec.select1898.6, 1
+  %i.bgk = zext nneg i8 %narrow to i32
   br label %bb.jn
 
 bb.jn:                                            ; preds = %.preheader, %bb.jn
   %.017452131 = phi i32 [ %i.bgj, %.preheader ], [ %i.bgp, %bb.jn ] ; 2 uses
-  %.117532130 = phi i32 [ 0, %.preheader ], [ %i.bgq, %bb.jn ] ; 2 uses
+  %.117532130 = phi i32 [ 0, %.preheader ], [ %i.bgq, %bb.jn ]
   %i.bgl = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %.017452131)
   %i.bgm = and i8 %i.bgl, 64
   %i.bgn = icmp eq i8 %i.bgm, 0
   %i.bgo = zext i1 %i.bgn to i32
   %spec.select1899 = add i32 %.017452131, 1
   %i.bgp = add i32 %spec.select1899, %i.bgo       ; 3 uses
-  %i.bgq = add nuw nsw i32 %.117532130, 1
-  %exitcond.not = icmp eq i32 %.117532130, %i.bgk
+  %i.bgq = add nuw nsw i32 %.117532130, 1         ; 2 uses
+  %exitcond.not = icmp eq i32 %i.bgq, %i.bgk
   br i1 %exitcond.not, label %bb.jo, label %bb.jn, !llvm.loop !25
 
 bb.jo:                                            ; preds = %bb.jn

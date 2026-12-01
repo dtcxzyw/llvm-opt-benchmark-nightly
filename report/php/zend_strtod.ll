@@ -205,8 +205,8 @@ bb.hk:                                            ; preds = %bb.hj, %bb.hi, %bb.
   %i.acl = shl nuw i32 %.218.i.i.i, 2
   %.319.i.i.i = select i1 %.not23.i.i.i, i32 %i.acl, i32 %.218.i.i.i ; 2 uses
   %.3.i.i.i = select i1 %.not23.i.i.i, i32 %i.ack, i32 %.2.i.i.i ; 2 uses
-  %3 = add nuw nsw i32 %.3.i.i.i, 1
-  %.not25.i.i.i = icmp ult i32 %.319.i.i.i, 1073741824
+  %3 = or disjoint i32 %.3.i.i.i, 1
+  %.not25.i.i.i = icmp samesign ult i32 %.319.i.i.i, 1073741824
   %spec.select27.i.i.i = select i1 %.not25.i.i.i, i32 1073741824, i32 %3
   %.not2428.i.i.i = icmp slt i32 %.319.i.i.i, 0
   %.020.i.i.i = select i1 %.not2428.i.i.i, i32 %.3.i.i.i, i32 %spec.select27.i.i.i
@@ -609,7 +609,7 @@ Balloc.exit:                                      ; preds = %bb.b, %bb.e
   %.not = icmp eq i32 %i.m, 0                     ; 2 uses
   %i.n = or disjoint i32 %i.k, 1048576
   %spec.select = select i1 %.not, i32 %i.k, i32 %i.n ; 13 uses
-  %i.o = load i32, ptr %0, align 8, !tbaa !52     ; 11 uses
+  %i.o = load i32, ptr %0, align 8, !tbaa !52     ; 10 uses
   %.not30 = icmp eq i32 %i.o, 0
   br i1 %.not30, label %bb.n, label %bb.f
 
@@ -659,17 +659,14 @@ bb.k:                                             ; preds = %bb.f
   %i.ad = or disjoint i32 %.228.i, 2
   %i.ae = lshr exact i32 %.2.i, 2
   %.329.i = select i1 %.not36.i, i32 %i.ad, i32 %.228.i ; 3 uses
-  %.3.i = select i1 %.not36.i, i32 %i.ae, i32 %.2.i ; 5 uses
+  %.3.i = select i1 %.not36.i, i32 %i.ae, i32 %.2.i ; 4 uses
   %i.af = and i32 %.3.i, 1
   %.not37.i = icmp eq i32 %i.af, 0
   br i1 %.not37.i, label %bb.l, label %lo0bits.exit
 
 bb.l:                                             ; preds = %bb.k
-  %3 = add nuw nsw i32 %.329.i, 1
+  %3 = or disjoint i32 %.329.i, 1
   %i.ag = lshr exact i32 %.3.i, 1
-  %.not38.i = icmp eq i32 %.3.i, 0                ; 2 uses
-  %spec.select82 = select i1 %.not38.i, i32 32, i32 %3
-  %spec.select83 = select i1 %.not38.i, i32 %i.o, i32 %i.ag
   br label %lo0bits.exit.thread
 
 lo0bits.exit:                                     ; preds = %bb.k
@@ -677,8 +674,8 @@ lo0bits.exit:                                     ; preds = %bb.k
   br i1 %.not31, label %lo0bits.exit.thread76, label %lo0bits.exit.thread
 
 lo0bits.exit.thread:                              ; preds = %bb.l, %bb.j, %bb.i, %lo0bits.exit
-  %.031.i74 = phi i32 [ %.329.i, %lo0bits.exit ], [ %spec.select82, %bb.l ], [ 2, %bb.j ], [ 1, %bb.i ] ; 3 uses
-  %.06973 = phi i32 [ %.3.i, %lo0bits.exit ], [ %spec.select83, %bb.l ], [ %i.t, %bb.j ], [ %i.s, %bb.i ]
+  %.031.i74 = phi i32 [ %.329.i, %lo0bits.exit ], [ %3, %bb.l ], [ 2, %bb.j ], [ 1, %bb.i ] ; 3 uses
+  %.06973 = phi i32 [ %.3.i, %lo0bits.exit ], [ %i.ag, %bb.l ], [ %i.t, %bb.j ], [ %i.s, %bb.i ]
   %i.ah = sub nuw nsw i32 32, %.031.i74
   %i.ai = shl i32 %spec.select, %i.ah
   %i.aj = or i32 %i.ai, %.06973
@@ -753,7 +750,7 @@ bb.s:                                             ; preds = %bb.n
   br i1 %.not37.i53, label %bb.t, label %lo0bits.exit55
 
 bb.t:                                             ; preds = %bb.s
-  %4 = add nuw nsw i32 %.329.i51, 1
+  %4 = or disjoint i32 %.329.i51, 1
   %i.be = lshr exact i32 %.3.i52, 1
   %.not38.i54 = icmp eq i32 %.3.i52, 0            ; 2 uses
   %spec.select84 = select i1 %.not38.i54, i32 %spec.select, i32 %i.be
@@ -807,8 +804,8 @@ bb.w:                                             ; preds = %bb.u
   %i.bv = shl nuw i32 %.218.i, 2
   %.319.i = select i1 %.not23.i, i32 %i.bv, i32 %.218.i ; 2 uses
   %.3.i60 = select i1 %.not23.i, i32 %i.bu, i32 %.2.i59 ; 2 uses
-  %5 = add nuw nsw i32 %.3.i60, 1
-  %.not25.i = icmp ult i32 %.319.i, 1073741824
+  %5 = or disjoint i32 %.3.i60, 1
+  %.not25.i = icmp samesign ult i32 %.319.i, 1073741824
   %spec.select27.i = select i1 %.not25.i, i32 32, i32 %5
   %.not2428.i = icmp slt i32 %.319.i, 0
   %.020.i = select i1 %.not2428.i, i32 %.3.i60, i32 %spec.select27.i
@@ -1211,8 +1208,8 @@ bb.cs:                                            ; preds = %bb.cq, %bb.cr, %bb.
   %i.mw = shl nuw i32 %.218.i.i, 2
   %.319.i.i = select i1 %.not23.i.i, i32 %i.mw, i32 %.218.i.i ; 2 uses
   %.3.i.i = select i1 %.not23.i.i, i32 %i.mv, i32 %.2.i.i ; 2 uses
-  %7 = add nuw nsw i32 %.3.i.i, 1
-  %.not25.i.i = icmp ult i32 %.319.i.i, 1073741824
+  %7 = or disjoint i32 %.3.i.i, 1
+  %.not25.i.i = icmp samesign ult i32 %.319.i.i, 1073741824
   %spec.select27.i.i = select i1 %.not25.i.i, i32 1073741824, i32 %7
   %.not2428.i.i = icmp slt i32 %.319.i.i, 0
   %.020.i.i = select i1 %.not2428.i.i, i32 %.3.i.i, i32 %spec.select27.i.i
@@ -1615,8 +1612,8 @@ bb.a:
   %i.n = shl nuw i32 %.218.i, 2
   %.319.i = select i1 %.not23.i, i32 %i.n, i32 %.218.i ; 2 uses
   %.3.i = select i1 %.not23.i, i32 %i.m, i32 %.2.i ; 2 uses
-  %2 = add nuw nsw i32 %.3.i, 1
-  %.not25.i = icmp ult i32 %.319.i, 1073741824
+  %2 = or disjoint i32 %.3.i, 1
+  %.not25.i = icmp samesign ult i32 %.319.i, 1073741824
   %spec.select27.i = select i1 %.not25.i, i32 32, i32 %2
   %.not2428.i = icmp slt i32 %.319.i, 0
   %.020.i = select i1 %.not2428.i, i32 %.3.i, i32 %spec.select27.i ; 6 uses

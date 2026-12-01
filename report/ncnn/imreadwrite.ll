@@ -205,9 +205,8 @@ bb.b:                                             ; preds = %bb.a
   %i.l = lshr i32 %.219, 2
   %.320 = select i1 %i.j, i32 %i.l, i32 %.219
   %.3 = select i1 %i.j, i32 %i.k, i32 %.2
-  %1 = icmp samesign ugt i32 %.320, 1
-  %2 = zext i1 %1 to i32
-  %.4 = add nuw nsw i32 %.3, %2
+  %1 = lshr i32 %.320, 1
+  %.4 = or disjoint i32 %1, %.3
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b

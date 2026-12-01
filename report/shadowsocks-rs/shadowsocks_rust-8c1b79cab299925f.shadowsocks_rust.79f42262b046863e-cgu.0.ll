@@ -205,8 +205,7 @@ _RNvXsf_NtCsbPuM0779rnk_4time16offset_date_timeNtB5_14OffsetDateTimeINtNtNtCsf3T
   %.sroa.3.0.insert.shift.i.i.i = shl nuw nsw i64 %.sroa.016.1.i.i46, 40
   %.sroa.3.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.4.0.insert.shift.i.i.i, %.sroa.3.0.insert.shift.i.i.i
   %.sroa.2.0.insert.ext.i.i.i = shl nuw nsw i64 %.sroa.09.150.i.i3542, 32
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.sroa.2.0.insert.ext.i.i.i, 1095216660480
-  %.sroa.2.0.insert.insert.i.i.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i.i, %.sroa.3.0.insert.insert.i.i.i
+  %.sroa.2.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.2.0.insert.ext.i.i.i, %.sroa.3.0.insert.insert.i.i.i
   br label %bb.w
 
 _RNvMs2_NtCsbPuM0779rnk_4time4timeNtB5_4Time17adjusting_add_std.exit.i.thread: ; preds = %bb.a
@@ -609,8 +608,8 @@ bb.i:                                             ; preds = %.lr.ph.i.3
   br i1 %i.bs, label %bb.j, label %_RNvMsB_NtCsf3Ta7LF998c_4core3numm27from_ascii_bytes_radix_impl.exit.thread
 
 bb.j:                                             ; preds = %.lr.ph.i.4
-  %i.bt = mul i32 %i.bn, 10
-  %i.bu = add i32 %i.br, %i.bt                    ; 2 uses
+  %i.bt = mul nuw nsw i32 %i.bn, 10
+  %i.bu = add nuw nsw i32 %i.br, %i.bt            ; 2 uses
   %.not56.i.4 = icmp eq i64 %.sroa.15.0.i, 5
   br i1 %.not56.i.4, label %.loopexit.i, label %.lr.ph.i.5
 
@@ -623,8 +622,8 @@ bb.j:                                             ; preds = %.lr.ph.i.4
   br i1 %i.bz, label %bb.k, label %_RNvMsB_NtCsf3Ta7LF998c_4core3numm27from_ascii_bytes_radix_impl.exit.thread
 
 bb.k:                                             ; preds = %.lr.ph.i.5
-  %i.ca = mul i32 %i.bu, 10
-  %i.cb = add i32 %i.by, %i.ca                    ; 2 uses
+  %i.ca = mul nuw i32 %i.bu, 10
+  %i.cb = add nuw nsw i32 %i.by, %i.ca            ; 2 uses
   %.not56.i.5 = icmp eq i64 %.sroa.15.0.i, 6
   br i1 %.not56.i.5, label %.loopexit.i, label %.lr.ph.i.6
 
@@ -1027,7 +1026,7 @@ bb.ax:                                            ; preds = %bb.aw
   %.sroa.6.0.insert.insert.i.i.i = or disjoint i64 %.sroa.7.0.insert.insert.i.i.i, %.sroa.6.0.insert.shift.i.i.i
   %.sroa.43.0.insert.mask.i.i.i = or disjoint i64 %.sroa.6.0.insert.insert.i.i.i, %.sroa.7.0.insert.shift.i.i.i
   %.sroa.02.0.insert.mask.i.i.i = or disjoint i64 %.sroa.43.0.insert.mask.i.i.i, %.sroa.8.0.insert.shift.i.i.i
-  %.sroa.02.0.insert.insert.i.i.i = or i64 %.sroa.02.0.insert.mask.i.i.i, %i.ht ; 2 uses
+  %.sroa.02.0.insert.insert.i.i.i = or disjoint i64 %.sroa.02.0.insert.mask.i.i.i, %i.ht ; 2 uses
   %i.hu = xor i64 %.sroa.02.0.insert.insert.i.i.i, 3472328296227680304
   %i.hv = call range(i64 0, 65) i64 @llvm.ctlz.i64(i64 %i.hu, i1 false)
   %i.hw = lshr i64 %i.hv, 3

@@ -205,52 +205,16 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %i.r = phi ptr [ %0, %bb.g ], [ %.pre, %bb.f ]
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 1
   call void @PHP_SHA1Final(ptr noundef nonnull %i.s, ptr noundef nonnull %1) #16
-  %i.t = load ptr, ptr %i.a, align 8, !tbaa !115  ; 9 uses
+  %i.t = load ptr, ptr %i.a, align 8, !tbaa !115  ; 2 uses
   store i8 1, ptr %i.t, align 1, !tbaa !116
-  %3 = getelementptr inbounds nuw i8, ptr %i.t, i64 1
-  %4 = load i8, ptr %3, align 1, !tbaa !82
-  %5 = zext i8 %4 to i64
-  %6 = getelementptr inbounds nuw i8, ptr %i.t, i64 2
-  %7 = load i8, ptr %6, align 1, !tbaa !82
-  %8 = zext i8 %7 to i64
-  %9 = shl nuw nsw i64 %8, 8
-  %10 = or disjoint i64 %9, %5
-  %11 = getelementptr inbounds nuw i8, ptr %i.t, i64 3
-  %12 = load i8, ptr %11, align 1, !tbaa !82
-  %13 = zext i8 %12 to i64
-  %14 = shl nuw nsw i64 %13, 16
-  %15 = or disjoint i64 %14, %10
-  %16 = getelementptr inbounds nuw i8, ptr %i.t, i64 4
-  %17 = load i8, ptr %16, align 1, !tbaa !82
-  %18 = zext i8 %17 to i64
-  %19 = shl nuw nsw i64 %18, 24
-  %20 = or disjoint i64 %19, %15
-  %21 = getelementptr inbounds nuw i8, ptr %i.t, i64 5
-  %22 = load i8, ptr %21, align 1, !tbaa !82
-  %23 = zext i8 %22 to i64
-  %24 = shl nuw nsw i64 %23, 32
-  %25 = or disjoint i64 %24, %20
-  %26 = getelementptr inbounds nuw i8, ptr %i.t, i64 6
-  %27 = load i8, ptr %26, align 1, !tbaa !82
-  %28 = zext i8 %27 to i64
-  %29 = shl nuw nsw i64 %28, 40
-  %30 = or i64 %29, %25
-  %31 = getelementptr inbounds nuw i8, ptr %i.t, i64 7
-  %32 = load i8, ptr %31, align 1, !tbaa !82
-  %33 = zext i8 %32 to i64
-  %34 = shl nuw nsw i64 %33, 48
-  %35 = or i64 %34, %30
-  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  %36 = load i8, ptr %i.u, align 1, !tbaa !82
-  %37 = zext i8 %36 to i64
-  %38 = shl nuw i64 %37, 56
-  %39 = or i64 %38, %35
+  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 1
+  %3 = load i64, ptr %i.u, align 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #16
-  ret i64 %39
+  ret i64 %3
 }
 
 declare void @PHP_SHA1InitArgs(ptr noundef, ptr noundef) local_unnamed_addr #2

@@ -205,7 +205,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   br i1 %.not.i10, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit._crit_edge.i21, label %.lr.ph.i11
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit._crit_edge.i21: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit.i18, %.noexc25
-  %.sroa.050.4 = phi ptr [ %i.ad, %.noexc25 ], [ %i.ai, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit.i18 ] ; 2 uses
+  %.sroa.050.4 = phi ptr [ %i.ad, %.noexc25 ], [ %i.ai, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEmcRKS3_.exit.i18 ] ; 9 uses
   invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %3)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit.i22 unwind label %.loopexit.split-lp59.loopexit.split-lp.loopexit.split-lp
 
@@ -263,7 +263,21 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit15.i15: ; preds = 
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i24: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit.i22, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i23
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #25
-  %7 = load i64, ptr %.sroa.050.4, align 1
+  %7 = load i8, ptr %.sroa.050.4, align 1, !tbaa !38
+  %8 = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 1
+  %9 = load i8, ptr %8, align 1, !tbaa !38
+  %10 = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 2
+  %11 = load i8, ptr %10, align 1, !tbaa !38
+  %12 = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 3
+  %13 = load i8, ptr %12, align 1, !tbaa !38
+  %14 = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 4
+  %15 = load i8, ptr %14, align 1, !tbaa !38
+  %16 = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 5
+  %17 = load i8, ptr %16, align 1, !tbaa !38
+  %18 = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 6
+  %19 = load i8, ptr %18, align 1, !tbaa !38
+  %20 = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 7
+  %21 = load i8, ptr %20, align 1, !tbaa !38
   %i.as = getelementptr inbounds nuw i8, ptr %.sroa.050.4, i64 8 ; 2 uses
   %i.at = load i64, ptr %i.e, align 8, !tbaa !39  ; 3 uses
   %i.au = load i64, ptr %i.l, align 8, !tbaa !39
@@ -339,7 +353,29 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit32: ; preds = %_ZN
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread57: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i24, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
   %.sroa.055.1 = phi ptr [ %.sroa.055.0110, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread ], [ %spec.select, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit ], [ %.sroa.055.0110, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit ], [ %.sroa.055.0110, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i24 ] ; 4 uses
-  %i.bw = getelementptr inbounds i8, ptr %i.as, i64 %7 ; 3 uses
+  %.sroa.11.0.insert.ext = zext i8 %21 to i64
+  %.sroa.11.0.insert.shift = shl nuw i64 %.sroa.11.0.insert.ext, 56
+  %.sroa.10.0.insert.ext = zext i8 %19 to i64
+  %.sroa.10.0.insert.shift = shl nuw nsw i64 %.sroa.10.0.insert.ext, 48
+  %.sroa.9.0.insert.ext = zext i8 %17 to i64
+  %.sroa.9.0.insert.shift = shl nuw nsw i64 %.sroa.9.0.insert.ext, 40
+  %.sroa.848.0.insert.ext = zext i8 %15 to i64
+  %.sroa.848.0.insert.shift = shl nuw nsw i64 %.sroa.848.0.insert.ext, 32
+  %.sroa.747.0.insert.ext = zext i8 %13 to i64
+  %.sroa.747.0.insert.shift = shl nuw nsw i64 %.sroa.747.0.insert.ext, 24
+  %.sroa.6.0.insert.ext = zext i8 %11 to i64
+  %.sroa.6.0.insert.shift = shl nuw nsw i64 %.sroa.6.0.insert.ext, 16
+  %.sroa.5.0.insert.ext = zext i8 %9 to i64
+  %.sroa.5.0.insert.shift = shl nuw nsw i64 %.sroa.5.0.insert.ext, 8
+  %.sroa.046.0.insert.ext = zext i8 %7 to i64
+  %22 = getelementptr i8, ptr %i.as, i64 %.sroa.11.0.insert.shift
+  %23 = getelementptr i8, ptr %22, i64 %.sroa.10.0.insert.shift
+  %24 = getelementptr i8, ptr %23, i64 %.sroa.9.0.insert.shift
+  %25 = getelementptr i8, ptr %24, i64 %.sroa.848.0.insert.shift
+  %26 = getelementptr i8, ptr %25, i64 %.sroa.747.0.insert.shift
+  %27 = getelementptr i8, ptr %26, i64 %.sroa.6.0.insert.shift
+  %28 = getelementptr i8, ptr %27, i64 %.sroa.5.0.insert.shift
+  %i.bw = getelementptr i8, ptr %28, i64 %.sroa.046.0.insert.ext ; 3 uses
   %i.bx = load ptr, ptr %6, align 8, !tbaa !35    ; 2 uses
   %i.by = icmp eq ptr %i.bx, %i.f
   br i1 %i.by, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit35, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i33

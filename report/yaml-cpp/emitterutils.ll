@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %bb.m, %bb.j, %bb.g
   %i.an = and i32 %.lcssa, 65534
   %i.ao = icmp eq i32 %i.an, 65534
   %or.cond65.i = or i1 %or.cond63.i, %i.ao
-  %i.ap = add i32 %.lcssa, -64976
+  %i.ap = add nsw i32 %.lcssa, -64976
   %or.cond42.i = icmp ult i32 %i.ap, 32
   %or.cond66.i = or i1 %or.cond42.i, %or.cond65.i
   br i1 %or.cond66.i, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread.thread39, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread
@@ -479,7 +479,7 @@ bb.o:                                             ; preds = %bb.n, %bb.k, %bb.h
   %i.ap = and i32 %.lcssa, 65534
   %i.aq = icmp eq i32 %i.ap, 65534
   %or.cond65.i = or i1 %or.cond63.i, %i.aq
-  %i.ar = add i32 %.lcssa, -64976
+  %i.ar = add nsw i32 %.lcssa, -64976
   %or.cond42.i = icmp ult i32 %i.ar, 32
   %or.cond66.i = or i1 %or.cond42.i, %or.cond65.i
   br i1 %or.cond66.i, label %.thread79, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread
@@ -826,7 +826,7 @@ bb.u:                                             ; preds = %bb.t, %bb.q, %bb.n
   %i.ax = and i32 %.lcssa, 65534
   %i.ay = icmp eq i32 %i.ax, 65534
   %or.cond65.i = or i1 %or.cond63.i, %i.ay
-  %i.az = add i32 %.lcssa, -64976
+  %i.az = add nsw i32 %.lcssa, -64976
   %or.cond42.i = icmp ult i32 %i.az, 32
   %or.cond66.i = or i1 %or.cond42.i, %or.cond65.i
   br i1 %or.cond66.i, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread.thread53, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread
@@ -1088,7 +1088,7 @@ bb.n:                                             ; preds = %bb.m, %bb.j, %bb.g
   %i.au = and i32 %.lcssa, 65534
   %i.av = icmp eq i32 %i.au, 65534
   %or.cond65.i = or i1 %or.cond63.i, %i.av
-  %i.aw = add i32 %.lcssa, -64976
+  %i.aw = add nsw i32 %.lcssa, -64976
   %or.cond42.i = icmp ult i32 %i.aw, 32
   %or.cond66.i = or i1 %or.cond42.i, %or.cond65.i
   br i1 %or.cond66.i, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread.thread50, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread
@@ -1274,7 +1274,7 @@ bb.n:                                             ; preds = %bb.m, %bb.j, %bb.g
   %i.an = and i32 %.lcssa, 65534
   %i.ao = icmp eq i32 %i.an, 65534
   %or.cond65.i = or i1 %or.cond63.i, %i.ao
-  %i.ap = add i32 %.lcssa, -64976
+  %i.ap = add nsw i32 %.lcssa, -64976
   %or.cond42.i = icmp ult i32 %i.ap, 32
   %or.cond66.i = or i1 %or.cond42.i, %or.cond65.i
   br i1 %or.cond66.i, label %_ZN4YAML5Utils12_GLOBAL__N_112IsAnchorCharEi.exit, label %_ZN4YAML5Utils12_GLOBAL__N_126GetNextCodePointAndAdvanceERiRPKcS4_.exit.thread

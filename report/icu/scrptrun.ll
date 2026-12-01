@@ -42,7 +42,7 @@ bb.b:                                             ; preds = %bb.a
   %.3 = select i1 %i.j, i8 %i.l, i8 %.2
   %i.m = icmp samesign ugt i32 %.321, 1
   %i.n = zext i1 %i.m to i8
-  %.4 = add nuw nsw i8 %.3, %i.n
+  %.4 = or disjoint i8 %.3, %i.n
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -77,16 +77,16 @@ bb.a:
   %i.j = or disjoint i32 %spec.select14.1, 4      ; 2 uses
   %i.k = zext nneg i32 %i.j to i64
   %i.l = getelementptr inbounds nuw [4 x i8], ptr @_ZN6icu_789ScriptRun11pairedCharsE, i64 %i.k
-  %i.m = load i32, ptr %i.l, align 4, !tbaa !9
+  %i.m = load i32, ptr %i.l, align 8, !tbaa !9
   %.not13.2 = icmp slt i32 %0, %i.m
   %spec.select14.2 = select i1 %.not13.2, i32 %spec.select14.1, i32 %i.j ; 2 uses
   %i.n = add nuw nsw i32 %spec.select14.2, 2      ; 2 uses
   %i.o = zext nneg i32 %i.n to i64
   %i.p = getelementptr inbounds nuw [4 x i8], ptr @_ZN6icu_789ScriptRun11pairedCharsE, i64 %i.o
-  %i.q = load i32, ptr %i.p, align 4, !tbaa !9
+  %i.q = load i32, ptr %i.p, align 8, !tbaa !9
   %.not13.3 = icmp slt i32 %0, %i.q
   %spec.select14.3 = select i1 %.not13.3, i32 %spec.select14.2, i32 %i.n ; 2 uses
-  %1 = add nuw nsw i32 %spec.select14.3, 1        ; 2 uses
+  %1 = or disjoint i32 %spec.select14.3, 1        ; 2 uses
   %i.r = zext nneg i32 %1 to i64
   %i.s = getelementptr inbounds nuw [4 x i8], ptr @_ZN6icu_789ScriptRun11pairedCharsE, i64 %i.r
   %i.t = load i32, ptr %i.s, align 4, !tbaa !9
@@ -190,31 +190,29 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %bb.b
   %i.ao = or disjoint i32 %spec.select14.1.i, 4   ; 2 uses
   %i.ap = zext nneg i32 %i.ao to i64
   %i.aq = getelementptr inbounds nuw [4 x i8], ptr @_ZN6icu_789ScriptRun11pairedCharsE, i64 %i.ap
-  %i.ar = load i32, ptr %i.aq, align 4, !tbaa !9
+  %i.ar = load i32, ptr %i.aq, align 8, !tbaa !9
   %.not13.2.i = icmp slt i32 %.134, %i.ar
   %spec.select14.2.i = select i1 %.not13.2.i, i32 %spec.select14.1.i, i32 %i.ao ; 2 uses
   %i.as = add nuw nsw i32 %spec.select14.2.i, 2   ; 2 uses
   %i.at = zext nneg i32 %i.as to i64
   %i.au = getelementptr inbounds nuw [4 x i8], ptr @_ZN6icu_789ScriptRun11pairedCharsE, i64 %i.at
-  %i.av = load i32, ptr %i.au, align 4, !tbaa !9
+  %i.av = load i32, ptr %i.au, align 8, !tbaa !9
   %.not13.3.i = icmp slt i32 %.134, %i.av
   %spec.select14.3.i = select i1 %.not13.3.i, i32 %spec.select14.2.i, i32 %i.as ; 2 uses
-  %1 = add nuw nsw i32 %spec.select14.3.i, 1      ; 2 uses
+  %1 = or disjoint i32 %spec.select14.3.i, 1      ; 2 uses
   %i.aw = zext nneg i32 %1 to i64
   %i.ax = getelementptr inbounds nuw [4 x i8], ptr @_ZN6icu_789ScriptRun11pairedCharsE, i64 %i.aw
   %i.ay = load i32, ptr %i.ax, align 4, !tbaa !9
   %.not13.4.i = icmp slt i32 %.134, %i.ay
-  %spec.select14.4.i = select i1 %.not13.4.i, i32 %spec.select14.3.i, i32 %1 ; 2 uses
+  %spec.select14.4.i = select i1 %.not13.4.i, i32 %spec.select14.3.i, i32 %1 ; 5 uses
   %i.az = zext nneg i32 %spec.select14.4.i to i64
   %i.ba = getelementptr inbounds nuw [4 x i8], ptr @_ZN6icu_789ScriptRun11pairedCharsE, i64 %i.az
   %i.bb = load i32, ptr %i.ba, align 4, !tbaa !9
-  %.not12.i = icmp eq i32 %i.bb, %.134
-  %spec.store.select.i = select i1 %.not12.i, i32 %spec.select14.4.i, i32 -1 ; 5 uses
-  %2 = icmp slt i32 %spec.store.select.i, 0
-  br i1 %2, label %bb.m, label %bb.f
+  %.not12.i = icmp ne i32 %i.bb, %.134            ; 2 uses
+  br i1 %.not12.i, label %bb.m, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  %i.bc = and i32 %spec.store.select.i, 1
+  %i.bc = and i32 %spec.select14.4.i, 1
   %i.bd = icmp eq i32 %i.bc, 0
   %i.be = load i32, ptr %i.b, align 4, !tbaa !19  ; 3 uses
   br i1 %i.bd, label %bb.g, label %bb.h
@@ -224,7 +222,7 @@ bb.g:                                             ; preds = %bb.f
   store i32 %i.bf, ptr %i.b, align 4, !tbaa !19
   %i.bg = sext i32 %i.bf to i64
   %i.bh = getelementptr inbounds [8 x i8], ptr %i.k, i64 %i.bg ; 2 uses
-  store i32 %spec.store.select.i, ptr %i.bh, align 4, !tbaa !30
+  store i32 %spec.select14.4.i, ptr %i.bh, align 4, !tbaa !30
   %i.bi = load i32, ptr %i.h, align 8, !tbaa !24
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bh, i64 4
   store i32 %i.bi, ptr %i.bj, align 8, !tbaa !31
@@ -235,7 +233,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.bk, label %bb.i, label %bb.m
 
 bb.i:                                             ; preds = %bb.h
-  %i.bl = and i32 %spec.store.select.i, 2147483646
+  %i.bl = and i32 %spec.select14.4.i, 62
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.k
@@ -342,9 +340,10 @@ bb.o:                                             ; preds = %bb.n
 
 .loopexit:                                        ; preds = %.lr.ph.prol.loopexit, %.lr.ph, %bb.o, %bb.n
   %.4 = phi i32 [ %.2, %bb.n ], [ %.2, %bb.o ], [ %i.cc, %.lr.ph ], [ %i.cc, %.lr.ph.prol.loopexit ] ; 3 uses
-  %i.da = and i32 %spec.store.select.i, -2147483647
-  %or.cond55.not = icmp eq i32 %i.da, 1
-  br i1 %or.cond55.not, label %bb.p, label %bb.t
+  %i.da = and i32 %spec.select14.4.i, 1
+  %or.cond55.not = icmp eq i32 %i.da, 0
+  %or.cond55 = or i1 %.not12.i, %or.cond55.not
+  br i1 %or.cond55, label %bb.t, label %bb.p
 
 bb.p:                                             ; preds = %.loopexit
   %i.db = load i32, ptr %i.b, align 4, !tbaa !19  ; 2 uses

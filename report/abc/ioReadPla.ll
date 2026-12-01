@@ -205,27 +205,21 @@ bb.h:                                             ; preds = %.lr.ph.i67.us.us
   %i.bs = lshr exact i64 %.121.i.i.us.us, 8
   %.222.i.i.us.us = select i1 %i.bq, i64 %i.bs, i64 %.121.i.i.us.us ; 3 uses
   %.2.i.i.us.us = select i1 %i.bq, i8 %i.br, i8 %.1.i.i.us.us ; 2 uses
-  %i.bt = and i64 %.222.i.i.us.us, 15
+  %i.bt = and i64 %.222.i.i.us.us, 5
   %i.bu = icmp eq i64 %i.bt, 0                    ; 2 uses
   %i.bv = or disjoint i8 %.2.i.i.us.us, 4
   %i.bw = lshr exact i64 %.222.i.i.us.us, 4
-  %.323.i.i.us.us = select i1 %i.bu, i64 %i.bw, i64 %.222.i.i.us.us ; 3 uses
-  %.3.i.i.us.us = select i1 %i.bu, i8 %i.bv, i8 %.2.i.i.us.us ; 2 uses
-  %i.bx = and i64 %.323.i.i.us.us, 3
-  %i.by = icmp eq i64 %i.bx, 0                    ; 2 uses
-  %4 = add nuw nsw i8 %.3.i.i.us.us, 2
-  %5 = lshr exact i64 %.323.i.i.us.us, 2
-  %.424.i.i.us.us = select i1 %i.by, i64 %5, i64 %.323.i.i.us.us
-  %.4.i.i.us.us = select i1 %i.by, i8 %4, i8 %.3.i.i.us.us
-  %6 = trunc i64 %.424.i.i.us.us to i8
-  %7 = and i8 %6, 1
-  %8 = xor i8 %7, 1
-  %.5.i.i.us.us = add nuw nsw i8 %8, %.4.i.i.us.us
-  %i.bz = lshr i8 %.5.i.i.us.us, 1
+  %.323.i.i.us.us = select i1 %i.bu, i64 %i.bw, i64 %.222.i.i.us.us
+  %.3.i.i.us.us = select i1 %i.bu, i8 %i.bv, i8 %.2.i.i.us.us
+  %i.bx = and i64 %.323.i.i.us.us, 1
+  %i.by = icmp eq i64 %i.bx, 0
+  %.4.i.i.us.us = select i1 %i.by, i8 2, i8 0
+  %.5.i.i.us.us = or disjoint i8 %.4.i.i.us.us, %.3.i.i.us.us
+  %i.bz = lshr exact i8 %.5.i.i.us.us, 1
   %.zext.i.us.us = zext nneg i8 %i.bz to i32
   %indvars.iv.tr.i.us.us = trunc nuw i64 %indvars.iv.i.us.us to i32
   %i.ca = shl nuw i32 %indvars.iv.tr.i.us.us, 5
-  %9 = add nuw nsw i32 %i.ca, %.zext.i.us.us      ; 3 uses
+  %4 = or disjoint i32 %i.ca, %.zext.i.us.us      ; 3 uses
   %indvars.iv.next.i.us.us147 = add nuw nsw i64 %indvars.iv.i.us.us, 1 ; 2 uses
   %exitcond.not.i.us.us148 = icmp eq i64 %indvars.iv.next.i.us.us147, %wide.trip.count.i
   br i1 %exitcond.not.i.us.us148, label %.lr.ph.preheader.i68.split.us.us, label %.lr.ph.i67.us.us.1
@@ -245,17 +239,17 @@ bb.i:                                             ; preds = %.lr.ph.i67.us.us.1
   br i1 %exitcond.not.i.us.us.1, label %Io_ReadPlaConsensus.exit.us.us, label %.lr.ph.i67.us.us.1, !llvm.loop !52
 
 Io_ReadPlaConsensus.exit.us.us:                   ; preds = %bb.i, %bb.h
-  %.4.us.us.ph.lcssa = phi i32 [ %.192108.us.us, %bb.h ], [ %9, %bb.i ] ; 2 uses
+  %.4.us.us.ph.lcssa = phi i32 [ %.192108.us.us, %bb.h ], [ %4, %bb.i ] ; 2 uses
   br i1 %i.bc, label %Io_ReadPlaConsensus.exit.thread.us.us, label %.lr.ph.preheader.i68.split.us.us
 
 Io_ReadPlaConsensus.exit.thread.us.us:            ; preds = %bb.g, %.lr.ph.i67.us.us.1, %Io_ReadPlaConsensus.exit.us.us, %bb.f
-  %.2.us.us = phi i32 [ %.4.us.us.ph.lcssa, %Io_ReadPlaConsensus.exit.us.us ], [ %.192108.us.us, %bb.f ], [ %.192108.us.us, %bb.g ], [ %9, %.lr.ph.i67.us.us.1 ] ; 2 uses
+  %.2.us.us = phi i32 [ %.4.us.us.ph.lcssa, %Io_ReadPlaConsensus.exit.us.us ], [ %.192108.us.us, %bb.f ], [ %.192108.us.us, %bb.g ], [ %4, %.lr.ph.i67.us.us.1 ] ; 2 uses
   %indvars.iv.next132 = add nuw nsw i64 %indvars.iv131, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next132, %wide.trip.count138
   br i1 %exitcond.not, label %.loopexit.us, label %bb.f, !llvm.loop !53
 
 .lr.ph.preheader.i68.split.us.us:                 ; preds = %Io_ReadPlaConsensus.exit.us.us, %.thread
-  %.5.us.us149154 = phi i32 [ %9, %.thread ], [ %.4.us.us.ph.lcssa, %Io_ReadPlaConsensus.exit.us.us ] ; 5 uses
+  %.5.us.us149154 = phi i32 [ %4, %.thread ], [ %.4.us.us.ph.lcssa, %Io_ReadPlaConsensus.exit.us.us ] ; 5 uses
   %i.cg = getelementptr inbounds nuw [4 x i8], ptr %.val64, i64 %i.ap
   %i.ch = ashr i32 %.5.us.us149154, 5
   %i.ci = sext i32 %i.ch to i64                   ; 2 uses

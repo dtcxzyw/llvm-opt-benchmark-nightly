@@ -205,19 +205,17 @@ _ZNSt6vectorIN6hermes2vm15IdentifierTable11LookupEntryESaIS3_EE7reserveEm.exit: 
 
 bb.c:                                             ; preds = %_ZNSt6vectorIN6hermes2vm15IdentifierTable11LookupEntryESaIS3_EE7reserveEm.exit
   %i.ad = shl i32 %1, 1
-  %2 = zext i32 %i.ad to i64                      ; 2 uses
-  %3 = lshr exact i64 %2, 1
-  %4 = or i64 %3, %2                              ; 2 uses
-  %5 = lshr i64 %4, 2
-  %6 = or i64 %5, %4                              ; 2 uses
-  %7 = lshr i64 %6, 4
-  %8 = or i64 %7, %6                              ; 2 uses
-  %9 = lshr i64 %8, 8
-  %10 = or i64 %9, %8                             ; 2 uses
-  %11 = lshr i64 %10, 16
-  %12 = or i64 %11, %10
-  %13 = trunc nuw i64 %12 to i32
-  %i.ae = add i32 %13, 1
+  %2 = and i32 %1, 2147483647
+  %3 = or i32 %2, %i.ad                           ; 2 uses
+  %4 = lshr i32 %3, 2
+  %5 = or i32 %4, %3                              ; 2 uses
+  %6 = lshr i32 %5, 4
+  %7 = or i32 %6, %5                              ; 2 uses
+  %8 = lshr i32 %7, 8
+  %9 = or i32 %8, %7                              ; 2 uses
+  %10 = lshr i32 %9, 16
+  %11 = or i32 %10, %9
+  %i.ae = add i32 %11, 1
   tail call void @_ZN6hermes2vm6detail19IdentifierHashTable13growAndRehashEj(ptr noundef nonnull align 8 dereferenceable(32) %i.z, i32 noundef %i.ae) #29
   br label %_ZN6hermes2vm6detail19IdentifierHashTable7reserveEj.exit
 

@@ -202,8 +202,7 @@ bb.a:
   %i.b = sub i32 %i.a, %1                         ; 2 uses
   %i.c = urem i32 %i.b, 360
   %i.d = sub nuw i32 %i.b, %i.c
-  %.fr = freeze i32 %i.d
-  %i.e = add i32 %1, %.fr                         ; 2 uses
+  %i.e = add i32 %1, %i.d                         ; 2 uses
   %i.f = tail call i32 @llvm.umax.i32(i32 %i.e, i32 359) ; 2 uses
   %i.g = urem i32 %i.f, 360
   %.neg = sub i32 %i.g, %i.f

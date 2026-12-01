@@ -205,12 +205,13 @@ _ZNKSt8functionIFddEEclEd.exit77.i:               ; preds = %.noexc110
   %i.ev = fmul double %i.as, %i.eu
   %i.ew = fdiv double %i.ev, 1.200000e+01
   %i.ex = fsub double %i.er, %i.ew                ; 2 uses
-  %18 = call noundef double @llvm.fabs.f64(double %i.dv)
-  %19 = fcmp ogt double %18, f0x471A36E2D0E56042
-  %20 = call double @llvm.fabs.f64(double %i.ex)
-  %21 = fcmp ogt double %20, f0x471A36E2D0E56042
-  %or.cond92.i = select i1 %19, i1 true, i1 %21
-  br i1 %or.cond92.i, label %.thread.i, label %bb.ao
+  %18 = insertelement <2 x double> poison, double %i.dv, i64 0
+  %19 = insertelement <2 x double> %18, double %i.ex, i64 1
+  %20 = call <2 x double> @llvm.fabs.v2f64(<2 x double> %19)
+  %21 = fcmp ogt <2 x double> %20, splat (double f0x471A36E2D0E56042)
+  %22 = bitcast <2 x i1> %21 to i2
+  %.not811 = icmp eq i2 %22, 0
+  br i1 %.not811, label %bb.ao, label %.thread.i
 
 bb.ao:                                            ; preds = %.noexc112
   %i.ey = fptrunc double %i.dv to float
@@ -612,6 +613,9 @@ declare i64 @llvm.umin.i64(i64, i64) #17
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
 declare <4 x float> @llvm.masked.load.v4f32.p0(ptr captures(none), <4 x i1>, <4 x float>) #21
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x double> @llvm.fabs.v2f64(<2 x double>) #17
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="skylake-avx512" "target-features"="+adx,+aes,+avx,+avx2,+avx512bw,+avx512cd,+avx512dq,+avx512f,+avx512vl,+bmi,+bmi2,+clflushopt,+clwb,+cmov,+crc32,+cx16,+cx8,+f16c,+fma,+fsgsbase,+fxsr,+invpcid,+lzcnt,+mmx,+movbe,+pclmul,+pku,+popcnt,+prfchw,+rdrnd,+rdseed,+sahf,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave,+xsavec,+xsaveopt,+xsaves" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

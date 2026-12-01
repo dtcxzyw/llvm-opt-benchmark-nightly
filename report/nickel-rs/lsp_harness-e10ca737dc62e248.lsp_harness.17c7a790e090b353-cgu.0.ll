@@ -205,10 +205,9 @@ bb.da:                                            ; preds = %bb.db, %.body.i.i.i
   %.sroa.097.6.i.i.i.i.i.i.i.i = phi i8 [ %.sroa.097.7.i.i.i.i.i.i.i.i, %bb.db ], [ %.sroa.097.1.i.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i ]
   %.pn121.i.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.ic, %bb.db ], [ %.pn.i.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i.i ] ; 4 uses
   %i.ia = icmp ne i64 %.sroa.0.0195401.i.i.i.i.i.i.i.i, -9223372036854775807
-  %i.ib = trunc nuw i8 %.sroa.097.6.i.i.i.i.i.i.i.i to i1
-  %or.cond3.i.i.i.i.i.i.i.i = select i1 %i.ia, i1 %i.ib, i1 false
-  %or.cond3.fr.i.i.i.i.i.i.i.i = freeze i1 %or.cond3.i.i.i.i.i.i.i.i
-  br i1 %or.cond3.fr.i.i.i.i.i.i.i.i, label %switch.early.test.i.i.i.i.i.i.i.i, label %.body104.i.i.i.i.i.i.i
+  %i.ib = trunc i8 %.sroa.097.6.i.i.i.i.i.i.i.i to i1
+  %or.cond3.i.i.i.i.i.i.i.i = and i1 %i.ia, %i.ib
+  br i1 %or.cond3.i.i.i.i.i.i.i.i, label %switch.early.test.i.i.i.i.i.i.i.i, label %.body104.i.i.i.i.i.i.i
 
 switch.early.test.i.i.i.i.i.i.i.i:                ; preds = %bb.da
   switch i64 %.sroa.0.0195401.i.i.i.i.i.i.i.i, label %bb.de [

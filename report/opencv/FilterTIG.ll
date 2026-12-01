@@ -78,14 +78,14 @@ bb.a:
   %i.ae = sext i16 %i.ad to i32
   %narrow = sub nsw i32 %i.ae, %i.ac              ; 2 uses
   %i.af = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %i.v)
-  %op.rdx = add i32 %i.af, %narrow
+  %op.rdx = add nsw i32 %i.af, %narrow
   %i.ag = shufflevector <1 x i64> %i.c, <1 x i64> poison, <4 x i32> zeroinitializer
   %i.ah = and <4 x i64> %i.ag, %i.r
   %i.ai = tail call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %i.ah)
   %i.aj = trunc nuw nsw <4 x i64> %i.ai to <4 x i32>
   %i.ak = shl nuw nsw <4 x i32> %i.aj, <i32 1, i32 2, i32 3, i32 4>
   %i.al = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %i.ak)
-  %op.rdx33 = add i32 %i.al, %narrow
+  %op.rdx33 = add nsw i32 %i.al, %narrow
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.an = load float, ptr %i.am, align 8, !tbaa !9
   %i.ao = sitofp i32 %op.rdx to float
@@ -488,8 +488,8 @@ bb.y:                                             ; preds = %.lr.ph, %bb.y
   %i.iv = insertelement <4 x i64> %i.iu, i64 %i.id, i64 3 ; 2 uses
   %i.iw = and <4 x i64> %i.ir, %i.iv
   %i.ix = call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %i.iw)
-  %31 = trunc nuw nsw <4 x i64> %i.ix to <4 x i32>
-  %32 = shl nuw nsw <4 x i32> %31, <i32 1, i32 2, i32 3, i32 4>
+  %31 = trunc nuw nsw <4 x i64> %i.ix to <4 x i16>
+  %32 = shl nuw nsw <4 x i16> %31, <i16 1, i16 2, i16 3, i16 4>
   %i.iy = shl nuw nsw i32 %i.iq, 1
   %i.iz = add nuw nsw i32 %i.iy, %i.io
   %i.ja = insertelement <2 x i64> poison, i64 %i.id, i64 0
@@ -503,15 +503,16 @@ bb.y:                                             ; preds = %.lr.ph, %bb.y
   %i.ji = extractelement <2 x i16> %i.je, i64 0
   %i.jj = sext i16 %i.ji to i32
   %narrow.i = sub nsw i32 %i.jj, %i.jh            ; 2 uses
-  %33 = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %32)
-  %op.rdx = add i32 %33, %narrow.i
+  %33 = call i16 @llvm.vector.reduce.add.v4i16(<4 x i16> %32)
+  %34 = zext i16 %33 to i32
+  %op.rdx = add nsw i32 %narrow.i, %34
   %i.jk = shufflevector <1 x i64> %i.ij, <1 x i64> poison, <4 x i32> zeroinitializer
   %i.jl = and <4 x i64> %i.jk, %i.iv
   %i.jm = call range(i64 0, 65) <4 x i64> @llvm.ctpop.v4i64(<4 x i64> %i.jl)
   %i.jn = trunc nuw nsw <4 x i64> %i.jm to <4 x i32>
   %i.jo = shl nuw nsw <4 x i32> %i.jn, <i32 1, i32 2, i32 3, i32 4>
   %i.jp = call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %i.jo)
-  %op.rdx254 = add i32 %i.jp, %narrow.i
+  %op.rdx254 = add nsw i32 %i.jp, %narrow.i
   %i.jq = load float, ptr %i.dp, align 8, !tbaa !9
   %i.jr = sitofp i32 %op.rdx to float
   %i.js = load float, ptr %i.dq, align 4, !tbaa !9
@@ -819,6 +820,9 @@ declare <2 x i64> @llvm.ctpop.v2i64(<2 x i64>) #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fmuladd.v4f32(<4 x float>, <4 x float>, <4 x float>) #2
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i16 @llvm.vector.reduce.add.v4i16(<4 x i16>) #2
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+sse3,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

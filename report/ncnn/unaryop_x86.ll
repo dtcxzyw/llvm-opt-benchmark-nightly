@@ -204,9 +204,7 @@ middle.block:                                     ; preds = %vector.body
 .lr.ph:                                           ; preds = %.noexc, %.lr.ph
   %.055 = phi i32 [ %i.bz, %.lr.ph ], [ 0, %.noexc ]
   %.02554 = phi ptr [ %i.by, %.lr.ph ], [ %i.am, %.noexc ] ; 3 uses
-  %i.bb = load <4 x float>, ptr %.02554, align 16, !tbaa !46 ; 3 uses
-  %6 = bitcast <4 x float> %i.bb to <4 x i32>
-  %7 = and <4 x i32> %6, splat (i32 -2147483648)  ; 2 uses
+  %i.bb = load <4 x float>, ptr %.02554, align 16, !tbaa !46 ; 4 uses
   %i.bc = call <4 x float> @llvm.fabs.v4f32(<4 x float> %i.bb) ; 3 uses
   %i.bd = fcmp fast ugt <4 x float> %i.bc, splat (float 5.000000e-01) ; 2 uses
   %i.be = fmul fast <4 x float> %i.bc, splat (float 5.000000e-01)
@@ -226,17 +224,13 @@ middle.block:                                     ; preds = %vector.body
   %i.br = fmul fast <4 x float> %i.bm, %i.bh
   %i.bs = fadd fast <4 x float> %i.bq, %i.br
   %i.bt = fmul fast <4 x float> %i.bs, %.v        ; 2 uses
-  %8 = bitcast <4 x float> %i.bt to <4 x i32>
-  %9 = or <4 x i32> %7, %8
-  %10 = bitcast <4 x i32> %9 to <4 x float>
-  %i.bu = fsub fast <4 x float> splat (float f0x3FC90FDB), %10
+  %6 = call <4 x float> @llvm.copysign.v4f32(<4 x float> %i.bt, <4 x float> %i.bb)
+  %i.bu = fsub fast <4 x float> splat (float f0x3FC90FDB), %6
   %i.bv = fcmp fast olt <4 x float> %i.bb, zeroinitializer
   %i.bw = select <4 x i1> %i.bv, <4 x float> splat (float f0x40490FDB), <4 x float> zeroinitializer
   %factor = fmul fast <4 x float> %i.bt, splat (float 2.000000e+00)
-  %11 = bitcast <4 x float> %factor to <4 x i32>
-  %12 = or <4 x i32> %7, %11
-  %13 = bitcast <4 x i32> %12 to <4 x float>
-  %i.bx = fadd fast <4 x float> %i.bw, %13
+  %7 = call <4 x float> @llvm.copysign.v4f32(<4 x float> %factor, <4 x float> %i.bb)
+  %i.bx = fadd fast <4 x float> %7, %i.bw
   %.v53 = select <4 x i1> %i.bd, <4 x float> %i.bx, <4 x float> %i.bu
   store <4 x float> %.v53, ptr %.02554, align 16, !tbaa !46
   %i.by = getelementptr inbounds nuw i8, ptr %.02554, i64 16 ; 2 uses
@@ -639,14 +633,14 @@ middle.block:                                     ; preds = %vector.body
   %i.cz = fadd fast <4 x float> %i.cx, %i.cy
   %i.da = fmul fast <4 x float> %i.cz, %i.cn      ; 2 uses
   %i.db = bitcast <4 x float> %i.da to <4 x i32>
-  %i.dc = or <4 x i32> %i.cf, %i.db
+  %i.dc = or disjoint <4 x i32> %i.cf, %i.db
   %i.dd = bitcast <4 x i32> %i.dc to <4 x float>
   %i.de = fsub fast <4 x float> splat (float f0x3FC90FDB), %i.dd
   %i.df = fcmp fast olt <4 x float> %i.cd, zeroinitializer
   %i.dg = select <4 x i1> %i.df, <4 x float> splat (float f0x40490FDB), <4 x float> zeroinitializer
   %factor = fmul fast <4 x float> %i.da, splat (float 2.000000e+00)
   %i.dh = bitcast <4 x float> %factor to <4 x i32>
-  %i.di = or <4 x i32> %i.cf, %i.dh
+  %i.di = or disjoint <4 x i32> %i.cf, %i.dh
   %i.dj = bitcast <4 x i32> %i.di to <4 x float>
   %i.dk = fadd fast <4 x float> %i.dg, %i.dj
   %.v = select <4 x i1> %i.cj, <4 x float> %i.dk, <4 x float> %i.de
@@ -1047,6 +1041,9 @@ declare <4 x float> @llvm.maxnum.v4f32(<4 x float>, <4 x float>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.fabs.v4f32(<4 x float>) #9
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <4 x float> @llvm.copysign.v4f32(<4 x float>, <4 x float>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.floor.v4f32(<4 x float>) #9

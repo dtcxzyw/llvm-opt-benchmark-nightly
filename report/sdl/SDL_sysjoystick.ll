@@ -205,7 +205,7 @@ bb.ac:                                            ; preds = %bb.ab
   %i.dz = load ptr, ptr %i.g, align 8             ; 2 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %i.dz, i64 3664
   %i.eb = sext i32 %i.dy to i64                   ; 3 uses
-  %i.ec = getelementptr inbounds [20 x i8], ptr %i.ea, i64 %i.eb ; 6 uses
+  %i.ec = getelementptr inbounds [20 x i8], ptr %i.ea, i64 %i.eb ; 5 uses
   %i.ed = load i32, ptr %i.bu, align 8
   %i.ee = getelementptr inbounds nuw i8, ptr %i.dz, i64 3644
   %i.ef = getelementptr inbounds [4 x i8], ptr %i.ee, i64 %i.eb
@@ -223,21 +223,20 @@ bb.ac:                                            ; preds = %bb.ab
   %i.en = select i1 %.0181.i, i32 1, i32 %i.em
   %i.eo = getelementptr inbounds nuw i8, ptr %i.ec, i64 12
   store i32 %i.en, ptr %i.eo, align 4
+  %8 = getelementptr inbounds nuw i8, ptr %i.ec, i64 8 ; 2 uses
   br i1 %.0182234243313.i, label %bb.ae, label %bb.ad
 
 bb.ad:                                            ; preds = %.thread57
   %i.ep = load i32, ptr %.sroa.gep.i, align 4
-  %8 = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
   store i32 %i.ep, ptr %8, align 4
   %i.eq = load i32, ptr %.sroa.gep220.i, align 4
   br label %bb.af
 
 bb.ae:                                            ; preds = %.thread57
-  %9 = getelementptr inbounds nuw i8, ptr %i.ec, i64 8
-  store i32 -1, ptr %9, align 4
+  store i32 -1, ptr %8, align 4
   br label %bb.af
 
-bb.af:                                            ; preds = %bb.ad, %bb.ae
+bb.af:                                            ; preds = %bb.ae, %bb.ad
   %i.er = phi i32 [ 1, %bb.ae ], [ %i.eq, %bb.ad ]
   %i.es = getelementptr inbounds nuw i8, ptr %i.ec, i64 16
   store i32 %i.er, ptr %i.es, align 4

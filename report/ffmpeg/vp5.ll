@@ -204,11 +204,12 @@ vpx_rac_renorm.exit.i.i173.7:                     ; preds = %bb.do, %bb.dn, %vpx
 
 bb.dp:                                            ; preds = %vpx_rac_renorm.exit.i.i173.7
   %i.bcj = zext i1 %i.auh to i32
-  %i.bck = or disjoint i32 %i.atl, %i.bcj
+  %i.bck = or disjoint i32 %i.atl, %i.bcj         ; 2 uses
   %i.bcl = icmp samesign ugt i32 %i.bch, %i.amg
-  %3 = add nsw i32 %i.bck, -1
-  %4 = icmp uge i32 %3, %i.ami
-  %or.cond61 = select i1 %i.bcl, i1 true, i1 %4
+  %3 = icmp eq i32 %i.bck, 0
+  %or.cond3 = select i1 %i.bcl, i1 true, i1 %3
+  %4 = icmp samesign ugt i32 %i.bck, %i.ami
+  %or.cond61 = select i1 %or.cond3, i1 true, i1 %4
   br i1 %or.cond61, label %.thread, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %bb.dp

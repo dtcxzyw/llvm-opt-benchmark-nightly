@@ -1,0 +1,13 @@
+diff --git a/llvm/include/llvm/Analysis/ValueTracking.h b/llvm/include/llvm/Analysis/ValueTracking.h
+index 7badafff65bc9..7fdcd896467ac 100644
+--- a/llvm/include/llvm/Analysis/ValueTracking.h
++++ b/llvm/include/llvm/Analysis/ValueTracking.h
+@@ -44,7 +44,7 @@ class TargetLibraryInfo;
+ class IntrinsicInst;
+ template <typename T> class ArrayRef;
+ 
+-constexpr unsigned MaxAnalysisRecursionDepth = 6;
++constexpr unsigned MaxAnalysisRecursionDepth = 12;
+ 
+ /// The max limit of the search depth in DecomposeGEPExpression() and
+ /// getUnderlyingObject().

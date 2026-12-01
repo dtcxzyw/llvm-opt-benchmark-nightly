@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.f
 lean_dec.exit:                                    ; preds = %bb.g, %bb.f, %bb.e, %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !24
+  br i1 %exitcond.not, label %bb.b, label %bb.c, !llvm.loop !23
 
 bb.h:                                             ; preds = %bb.a
   %i.j = icmp sgt i32 %.val, 1
@@ -607,7 +607,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define nonnull ptr @l_Lean_Server_FileWorker_SignatureHelp_CandidateKind_ctorIdx___boxed(ptr noundef %0) local_unnamed_addr #3 {
+define noundef nonnull ptr @l_Lean_Server_FileWorker_SignatureHelp_CandidateKind_ctorIdx___boxed(ptr noundef %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = lshr i64 %i.a, 1
@@ -630,7 +630,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define nonnull ptr @l_Lean_Server_FileWorker_SignatureHelp_CandidateKind_toCtorIdx___boxed(ptr noundef %0) local_unnamed_addr #3 {
+define noundef nonnull ptr @l_Lean_Server_FileWorker_SignatureHelp_CandidateKind_toCtorIdx___boxed(ptr noundef %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = lshr i64 %i.a, 1
@@ -1033,7 +1033,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define nonnull ptr @l_Lean_Server_FileWorker_SignatureHelp_CandidateKind_prio___boxed(ptr noundef %0) local_unnamed_addr #3 {
+define noundef nonnull ptr @l_Lean_Server_FileWorker_SignatureHelp_CandidateKind_prio___boxed(ptr noundef %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = lshr i64 %i.a, 1
@@ -1436,8 +1436,8 @@ lean_dec.exit278:                                 ; preds = %bb.fe, %bb.ff, %bb.
   %.not.i388 = trunc i64 %i.kg to i1              ; 2 uses
   %i.kh = ptrtoint ptr %.1.i264 to i64            ; 2 uses
   %i.ki = trunc i64 %i.kh to i1
-  %or.cond = select i1 %.not.i388, i1 %i.ki, i1 false, !prof !21
-  br i1 %or.cond, label %bb.fk, label %.critedge.i389, !prof !21
+  %or.cond = select i1 %.not.i388, i1 %i.ki, i1 false, !prof !25
+  br i1 %or.cond, label %bb.fk, label %.critedge.i389, !prof !25
 
 bb.fk:                                            ; preds = %lean_dec.exit278
   %i.kj = icmp eq ptr %.0.i458, %.1.i264
@@ -1840,7 +1840,7 @@ lean_alloc_ctor.exit:                             ; preds = %lean_inc_ref.exit
   store ptr inttoptr (i64 1 to ptr), ptr %i.l, align 8, !tbaa !10
   %i.m = getelementptr inbounds nuw i8, ptr %i.h, i64 24
   store ptr %i.d, ptr %i.m, align 8, !tbaa !10
-  %i.n = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__2_once seq_cst, align 4, !tbaa !23
+  %i.n = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__2_once seq_cst, align 4, !tbaa !22
   %i.o = icmp eq i32 %i.n, 1
   br i1 %i.o, label %bb.f, label %bb.g, !prof !13
 
@@ -1858,7 +1858,7 @@ lean_uint8_once.exit:                             ; preds = %bb.f, %bb.g
   br i1 %i.r, label %bb.h, label %lean_obj_once.exit
 
 bb.h:                                             ; preds = %lean_uint8_once.exit
-  %i.s = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__5_once seq_cst, align 4, !tbaa !23
+  %i.s = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__5_once seq_cst, align 4, !tbaa !22
   %i.t = icmp eq i32 %i.s, 1
   br i1 %i.t, label %bb.i, label %bb.j, !prof !13
 
@@ -2117,7 +2117,7 @@ lean_dec.exit:                                    ; preds = %bb.aj, %lean_obj_ta
 ; Function Attrs: nounwind uwtable
 define internal zeroext range(i8 0, 2) i8 @_init_l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__2() #0 {
 bb.a:
-  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__1_once seq_cst, align 4, !tbaa !23
+  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__1_once seq_cst, align 4, !tbaa !22
   %i.b = icmp eq i32 %i.a, 1
   br i1 %i.b, label %bb.b, label %bb.c, !prof !13
 
@@ -2153,7 +2153,7 @@ lean_nat_eq.exit:                                 ; preds = %bb.d, %.critedge.i
 ; Function Attrs: nounwind uwtable
 define internal noalias nonnull ptr @_init_l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__5() #0 {
 bb.a:
-  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__4_once seq_cst, align 4, !tbaa !23
+  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__4_once seq_cst, align 4, !tbaa !22
   %i.b = icmp eq i32 %i.a, 1
   br i1 %i.b, label %bb.b, label %bb.c, !prof !13
 
@@ -2167,7 +2167,7 @@ bb.c:                                             ; preds = %bb.a
 
 lean_obj_once.exit:                               ; preds = %bb.b, %bb.c
   %.0.i = phi ptr [ %i.c, %bb.b ], [ %i.d, %bb.c ]
-  %i.e = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__3_once seq_cst, align 4, !tbaa !23
+  %i.e = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__3_once seq_cst, align 4, !tbaa !22
   %i.f = icmp eq i32 %i.e, 1
   br i1 %i.f, label %bb.d, label %bb.e, !prof !13
 
@@ -2570,14 +2570,15 @@ define zeroext range(i8 0, 2) i8 @l_Lean_Server_FileWorker_SignatureHelp_findSig
 lean_nat_le.exit:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.b = load i8, ptr %i.a, align 1, !tbaa !19    ; 2 uses
-  %switch.selectcmp4.i = icmp eq i8 %i.b, 0
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.d = load i8, ptr %i.c, align 1, !tbaa !19    ; 2 uses
-  %switch.selectcmp4.i16.a = icmp eq i8 %i.d, 0
-  %switch.selectcmp.i14.a = icmp ne i8 %i.d, 1
-  %2 = icmp ult i8 %i.b, 2
-  %i.e = select i1 %switch.selectcmp.i14.a, i1 true, i1 %2
-  %i.f = select i1 %switch.selectcmp4.i16.a, i1 %switch.selectcmp4.i, i1 %i.e
+  %switch.selectcmp.i = icmp eq i8 %i.b, 1
+  %switch.selectcmp4.i16.a = icmp eq i8 %i.b, 0
+  %switch.selectcmp.i14 = icmp ne i8 %i.d, 1
+  %switch.selectcmp.i14.a = icmp ne i8 %i.d, 0
+  %2 = select i1 %switch.selectcmp.i14, i1 true, i1 %switch.selectcmp.i
+  %i.e = select i1 %switch.selectcmp.i14.a, i1 %2, i1 false
+  %i.f = select i1 %switch.selectcmp4.i16.a, i1 true, i1 %i.e
   %i.g = zext i1 %i.f to i8
   ret i8 %i.g
 }
@@ -2625,12 +2626,13 @@ bb.g:                                             ; preds = %bb.f
   br label %lean_dec_ref.exit
 
 lean_dec_ref.exit:                                ; preds = %bb.e, %bb.f, %bb.g
-  %switch.selectcmp4.i16.i.a = icmp eq i8 %i.d, 0
-  %switch.selectcmp4.i.i = icmp eq i8 %i.b, 0
+  %switch.selectcmp4.i16.i.a = icmp eq i8 %i.b, 0
+  %switch.selectcmp4.i16.i = icmp ne i8 %i.d, 0
   %switch.selectcmp.i14.i = icmp ne i8 %i.d, 1
-  %2 = icmp ult i8 %i.b, 2
-  %i.k = select i1 %switch.selectcmp.i14.i, i1 true, i1 %2
-  %i.l = select i1 %switch.selectcmp4.i16.i.a, i1 %switch.selectcmp4.i.i, i1 %i.k
+  %switch.selectcmp.i.i = icmp eq i8 %i.b, 1
+  %2 = select i1 %switch.selectcmp.i14.i, i1 true, i1 %switch.selectcmp.i.i
+  %i.k = select i1 %switch.selectcmp4.i16.i, i1 %2, i1 false
+  %i.l = select i1 %switch.selectcmp4.i16.i.a, i1 true, i1 %i.k
   %i.m = select i1 %i.l, ptr inttoptr (i64 3 to ptr), ptr inttoptr (i64 1 to ptr)
   ret ptr %i.m
 }
@@ -3033,7 +3035,7 @@ bb.c:                                             ; preds = %.lr.ph, %bb.b
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !10
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.f = load i8, ptr %i.e, align 1, !tbaa !19    ; 2 uses
-  %i.g = load atomic i32, ptr @l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Lean_Server_FileWorker_SignatureHelp_findSignatureHelp_x3f_spec__2___closed__0_once seq_cst, align 4, !tbaa !23
+  %i.g = load atomic i32, ptr @l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Lean_Server_FileWorker_SignatureHelp_findSignatureHelp_x3f_spec__2___closed__0_once seq_cst, align 4, !tbaa !22
   %i.h = icmp eq i32 %i.g, 1
   br i1 %i.h, label %bb.d, label %bb.e, !prof !13
 
@@ -3052,8 +3054,9 @@ lean_obj_once.exit:                               ; preds = %bb.d, %bb.e
   %switch.selectcmp4.i = icmp eq i8 %i.f, 0
   %switch.select5.i = select i1 %switch.selectcmp4.i, ptr inttoptr (i64 1 to ptr), ptr %switch.select.i ; 2 uses
   %i.k = ptrtoint ptr %.0.i24 to i64
-  %.not.i23 = trunc i64 %i.k to i1
-  br i1 %.not.i23, label %.split, label %lean_dec.exit, !prof !21
+  %3 = and i64 %i.k, 1
+  %.not.i23 = icmp eq i64 %3, 0
+  br i1 %.not.i23, label %lean_dec.exit, label %.split, !prof !20
 
 .split:                                           ; preds = %lean_obj_once.exit
   %i.l = icmp ult ptr %.0.i24, %switch.select5.i
@@ -3135,7 +3138,7 @@ bb.i:                                             ; preds = %bb.h, %.lr.ph.i
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !10
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   %i.n = load i8, ptr %i.m, align 1, !tbaa !19    ; 2 uses
-  %i.o = load atomic i32, ptr @l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Lean_Server_FileWorker_SignatureHelp_findSignatureHelp_x3f_spec__2___closed__0_once seq_cst, align 4, !tbaa !23
+  %i.o = load atomic i32, ptr @l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Lean_Server_FileWorker_SignatureHelp_findSignatureHelp_x3f_spec__2___closed__0_once seq_cst, align 4, !tbaa !22
   %i.p = icmp eq i32 %i.o, 1
   br i1 %i.p, label %bb.j, label %bb.k, !prof !13
 
@@ -3154,8 +3157,9 @@ lean_obj_once.exit.i:                             ; preds = %bb.k, %bb.j
   %switch.selectcmp4.i.i = icmp eq i8 %i.n, 0
   %switch.select5.i.i = select i1 %switch.selectcmp4.i.i, ptr inttoptr (i64 1 to ptr), ptr %switch.select.i.i ; 2 uses
   %i.s = ptrtoint ptr %.0.i24.i to i64
-  %.not.i23.i = trunc i64 %i.s to i1
-  br i1 %.not.i23.i, label %.split.i, label %lean_dec.exit.i, !prof !21
+  %3 = and i64 %i.s, 1
+  %.not.i23.i = icmp eq i64 %3, 0
+  br i1 %.not.i23.i, label %lean_dec.exit.i, label %.split.i, !prof !20
 
 .split.i:                                         ; preds = %lean_obj_once.exit.i
   %i.t = icmp ult ptr %.0.i24.i, %switch.select5.i.i
@@ -3558,7 +3562,7 @@ bb.at:                                            ; preds = %bb.as, %.lr.ph.i
   %i.ct = load ptr, ptr %i.cs, align 8, !tbaa !10
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 16
   %i.cv = load i8, ptr %i.cu, align 1, !tbaa !19  ; 2 uses
-  %i.cw = load atomic i32, ptr @l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Lean_Server_FileWorker_SignatureHelp_findSignatureHelp_x3f_spec__2___closed__0_once seq_cst, align 4, !tbaa !23
+  %i.cw = load atomic i32, ptr @l___private_Init_Data_Array_Basic_0__Array_anyMUnsafe_any___at___00Lean_Server_FileWorker_SignatureHelp_findSignatureHelp_x3f_spec__2___closed__0_once seq_cst, align 4, !tbaa !22
   %i.cx = icmp eq i32 %i.cw, 1
   br i1 %i.cx, label %bb.au, label %bb.av, !prof !13
 
@@ -3577,8 +3581,9 @@ lean_obj_once.exit.i:                             ; preds = %bb.av, %bb.au
   %switch.selectcmp4.i.i = icmp eq i8 %i.cv, 0
   %switch.select5.i.i = select i1 %switch.selectcmp4.i.i, ptr inttoptr (i64 1 to ptr), ptr %switch.select.i.i ; 2 uses
   %i.da = ptrtoint ptr %.0.i24.i to i64
-  %.not.i23.i = trunc i64 %i.da to i1
-  br i1 %.not.i23.i, label %.split.i, label %lean_dec.exit.i260, !prof !21
+  %5 = and i64 %i.da, 1
+  %.not.i23.i = icmp eq i64 %5, 0
+  br i1 %.not.i23.i, label %lean_dec.exit.i260, label %.split.i, !prof !20
 
 .split.i:                                         ; preds = %lean_obj_once.exit.i
   %i.db = icmp ult ptr %.0.i24.i, %switch.select5.i.i
@@ -3981,7 +3986,7 @@ declare ptr @lean_obj_once_cold(ptr noundef, ptr noundef, ptr noundef) local_unn
 ; Function Attrs: nounwind uwtable
 define internal ptr @_init_l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__4() #0 {
 bb.a:
-  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__3_once seq_cst, align 4, !tbaa !23
+  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__3_once seq_cst, align 4, !tbaa !22
   %i.b = icmp eq i32 %i.a, 1
   br i1 %i.b, label %bb.b, label %bb.c, !prof !13
 
@@ -4002,7 +4007,7 @@ lean_obj_once.exit:                               ; preds = %bb.b, %bb.c
 ; Function Attrs: nounwind uwtable
 define internal noalias nonnull ptr @_init_l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__3() #0 {
 bb.a:
-  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__1_once seq_cst, align 4, !tbaa !23
+  %i.a = load atomic i32, ptr @l___private_Lean_Server_FileWorker_SignatureHelp_0__Lean_Server_FileWorker_SignatureHelp_lineCommentPosition_x3f___closed__1_once seq_cst, align 4, !tbaa !22
   %i.b = icmp eq i32 %i.a, 1
   br i1 %i.b, label %bb.b, label %bb.c, !prof !13
 
@@ -4075,11 +4080,11 @@ attributes #8 = { noreturn nounwind }
 !18 = !{!"branch_weights", !"expected", i32 2146812770, i32 670878}
 !19 = !{!5, !5, i64 0}
 !20 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!21 = !{!"branch_weights", i32 4000000, i32 4001}
-!22 = !{!"", !5, i64 0, !5, i64 4}
-!23 = !{!22, !5, i64 0}
-!24 = distinct !{!24, !25}
-!25 = !{!"llvm.loop.mustprogress"}
+!21 = !{!"", !5, i64 0, !5, i64 4}
+!22 = !{!21, !5, i64 0}
+!23 = distinct !{!23, !24}
+!24 = !{!"llvm.loop.mustprogress"}
+!25 = !{!"branch_weights", i32 4000000, i32 4001}
 !26 = !{!"branch_weights", i32 4001, i32 4000000}
 !27 = distinct !{!27, !28}
 !28 = !{!"llvm.loop.peeled.count", i32 1}

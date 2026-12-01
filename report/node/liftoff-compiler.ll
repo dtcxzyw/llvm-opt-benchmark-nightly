@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
   %i.aj = and i8 %i.ai, 127
   %i.ak = zext nneg i8 %i.aj to i64
   %i.al = shl nuw nsw i64 %i.ak, 42
-  %i.am = or i64 %i.al, %i.ag                     ; 2 uses
+  %i.am = or disjoint i64 %i.al, %i.ag            ; 2 uses
   %.not.i49 = icmp sgt i8 %i.ai, -1
   br i1 %.not.i49, label %_ZN2v88internal4wasm7Decoder13read_leb_tailImNS2_15NoValidationTagELNS2_9TraceFlagE0ELm64ELi0EEESt4pairIT_jEPKhNSt11conditionalIXsrT0_8validateEPKcNS2_6NoNameEE4typeES7_.exit, label %bb.h
 
@@ -215,7 +215,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ap = and i8 %i.ao, 127
   %i.aq = zext nneg i8 %i.ap to i64
   %i.ar = shl nuw nsw i64 %i.aq, 49
-  %i.as = or i64 %i.ar, %i.am                     ; 2 uses
+  %i.as = or disjoint i64 %i.ar, %i.am            ; 2 uses
   %.not.i58 = icmp sgt i8 %i.ao, -1
   br i1 %.not.i58, label %_ZN2v88internal4wasm7Decoder13read_leb_tailImNS2_15NoValidationTagELNS2_9TraceFlagE0ELm64ELi0EEESt4pairIT_jEPKhNSt11conditionalIXsrT0_8validateEPKcNS2_6NoNameEE4typeES7_.exit, label %bb.i
 
@@ -225,7 +225,7 @@ bb.i:                                             ; preds = %bb.h
   %i.av = and i8 %i.au, 127
   %i.aw = zext nneg i8 %i.av to i64
   %i.ax = shl nuw nsw i64 %i.aw, 56
-  %i.ay = or i64 %i.ax, %i.as                     ; 2 uses
+  %i.ay = or disjoint i64 %i.ax, %i.as            ; 2 uses
   %.not.i67 = icmp sgt i8 %i.au, -1
   br i1 %.not.i67, label %_ZN2v88internal4wasm7Decoder13read_leb_tailImNS2_15NoValidationTagELNS2_9TraceFlagE0ELm64ELi0EEESt4pairIT_jEPKhNSt11conditionalIXsrT0_8validateEPKcNS2_6NoNameEE4typeES7_.exit, label %bb.j
 
@@ -234,7 +234,7 @@ bb.j:                                             ; preds = %bb.i
   %i.ba = load i8, ptr %i.az, align 1
   %i.bb = zext i8 %i.ba to i64
   %i.bc = shl i64 %i.bb, 63
-  %i.bd = or i64 %i.bc, %i.ay
+  %i.bd = or disjoint i64 %i.bc, %i.ay
   br label %_ZN2v88internal4wasm7Decoder13read_leb_tailImNS2_15NoValidationTagELNS2_9TraceFlagE0ELm64ELi0EEESt4pairIT_jEPKhNSt11conditionalIXsrT0_8validateEPKcNS2_6NoNameEE4typeES7_.exit
 
 _ZN2v88internal4wasm7Decoder13read_leb_tailImNS2_15NoValidationTagELNS2_9TraceFlagE0ELm64ELi0EEESt4pairIT_jEPKhNSt11conditionalIXsrT0_8validateEPKcNS2_6NoNameEE4typeES7_.exit: ; preds = %bb.b, %bb.d, %bb.f, %bb.h, %bb.i, %bb.j, %bb.g, %bb.e, %bb.c, %bb.a
@@ -637,7 +637,7 @@ bb.g:                                             ; preds = %bb.f
   %i.aj = and i8 %i.ai, 127
   %i.ak = zext nneg i8 %i.aj to i64
   %i.al = shl nuw nsw i64 %i.ak, 42
-  %i.am = or i64 %i.al, %i.ag                     ; 2 uses
+  %i.am = or disjoint i64 %i.al, %i.ag            ; 2 uses
   %.not.i49 = icmp sgt i8 %i.ai, -1
   br i1 %.not.i49, label %bb.m, label %bb.h
 
@@ -647,7 +647,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ap = and i8 %i.ao, 127
   %i.aq = zext nneg i8 %i.ap to i64
   %i.ar = shl nuw nsw i64 %i.aq, 49
-  %i.as = or i64 %i.ar, %i.am                     ; 2 uses
+  %i.as = or disjoint i64 %i.ar, %i.am            ; 2 uses
   %.not.i58 = icmp sgt i8 %i.ao, -1
   br i1 %.not.i58, label %bb.l, label %bb.i
 
@@ -657,7 +657,7 @@ bb.i:                                             ; preds = %bb.h
   %i.av = and i8 %i.au, 127
   %i.aw = zext nneg i8 %i.av to i64
   %i.ax = shl nuw nsw i64 %i.aw, 56
-  %i.ay = or i64 %i.ax, %i.as                     ; 2 uses
+  %i.ay = or disjoint i64 %i.ax, %i.as            ; 2 uses
   %.not.i67 = icmp sgt i8 %i.au, -1
   br i1 %.not.i67, label %bb.k, label %bb.j
 
@@ -666,7 +666,7 @@ bb.j:                                             ; preds = %bb.i
   %i.ba = load i8, ptr %i.az, align 1
   %i.bb = zext i8 %i.ba to i64
   %i.bc = shl i64 %i.bb, 63
-  %i.bd = or i64 %i.bc, %i.ay
+  %i.bd = or disjoint i64 %i.bc, %i.ay
   br label %_ZN2v88internal4wasm7Decoder13read_leb_tailIlNS2_15NoValidationTagELNS2_9TraceFlagE0ELm64ELi0EEESt4pairIT_jEPKhNSt11conditionalIXsrT0_8validateEPKcNS2_6NoNameEE4typeES7_.exit
 
 bb.k:                                             ; preds = %bb.i
@@ -1069,7 +1069,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.b = load ptr, ptr %i.a, align 8
   %i.c = zext i32 %1 to i64
-  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.c ; 7 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.c ; 8 uses
   %.0.copyload.i.i.i.i.i = load i64, ptr %i.d, align 1 ; 9 uses
   %i.e = trunc i64 %.0.copyload.i.i.i.i.i to i8
   %i.f = lshr i64 %.0.copyload.i.i.i.i.i, 8
@@ -1090,31 +1090,36 @@ bb.a:
   %i.t = zext i16 %.0.copyload.i.i.i.i.8.i to i64
   %i.u = trunc i16 %.0.copyload.i.i.i.i.8.i to i8 ; 2 uses
   %i.v = lshr i16 %.0.copyload.i.i.i.i.8.i, 8     ; 2 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 10
+  %2 = getelementptr inbounds nuw i8, ptr %i.d, i64 10
+  %.0.copyload.i.i.i.i.10.i = load i8, ptr %2, align 1 ; 3 uses
+  %.sroa.27.10.insert.ext = zext i8 %.0.copyload.i.i.i.i.10.i to i64
+  %.sroa.27.10.insert.shift = shl nuw nsw i64 %.sroa.27.10.insert.ext, 16
+  %i.w = getelementptr inbounds nuw i8, ptr %i.d, i64 11
   %.0.copyload.i.i.i.i.10.i.a = load i8, ptr %i.w, align 1 ; 3 uses
   %.sroa.27.10.insert.ext.a = zext i8 %.0.copyload.i.i.i.i.10.i.a to i64
-  %.sroa.27.10.insert.shift.a = shl nuw nsw i64 %.sroa.27.10.insert.ext.a, 16
-  %i.x = getelementptr inbounds nuw i8, ptr %i.d, i64 11
+  %.sroa.27.10.insert.shift.a = shl nuw nsw i64 %.sroa.27.10.insert.ext.a, 24
+  %i.x = getelementptr inbounds nuw i8, ptr %i.d, i64 12
   %.0.copyload.i.i.i.i.11.i = load i8, ptr %i.x, align 1 ; 3 uses
   %.sroa.27.11.insert.ext = zext i8 %.0.copyload.i.i.i.i.11.i to i64
-  %.sroa.27.11.insert.shift = shl nuw nsw i64 %.sroa.27.11.insert.ext, 24
-  %i.y = getelementptr inbounds nuw i8, ptr %i.d, i64 12
-  %.0.copyload.i.i.i.i.12.i = load i8, ptr %i.y, align 1 ; 2 uses
+  %.sroa.27.11.insert.shift = shl nuw nsw i64 %.sroa.27.11.insert.ext, 32
+  %i.y = getelementptr inbounds nuw i8, ptr %i.d, i64 13
+  %.0.copyload.i.i.i.i.12.i = load i8, ptr %i.y, align 1 ; 3 uses
   %.sroa.27.12.insert.ext = zext i8 %.0.copyload.i.i.i.i.12.i to i64
-  %.sroa.27.12.insert.shift = shl nuw nsw i64 %.sroa.27.12.insert.ext, 32
-  %i.z = getelementptr inbounds nuw i8, ptr %i.d, i64 13
-  %.0.copyload.i.i.i.i.13.i = load i8, ptr %i.z, align 1 ; 2 uses
+  %.sroa.27.12.insert.shift = shl nuw nsw i64 %.sroa.27.12.insert.ext, 40
+  %i.z = getelementptr inbounds nuw i8, ptr %i.d, i64 14
+  %.0.copyload.i.i.i.i.13.i = load i8, ptr %i.z, align 1 ; 3 uses
   %.sroa.27.13.insert.ext = zext i8 %.0.copyload.i.i.i.i.13.i to i64
-  %.sroa.27.13.insert.shift = shl nuw nsw i64 %.sroa.27.13.insert.ext, 40
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.d, i64 14
-  %.0.copyload.i.i.i.i.14.i = load i16, ptr %i.aa, align 1
-  %i.ab = zext i16 %.0.copyload.i.i.i.i.14.i to i64
-  %i.ac = shl nuw i64 %i.ab, 48
-  %i.ad = or disjoint i64 %.sroa.27.10.insert.shift.a, %i.t
+  %.sroa.27.13.insert.shift = shl nuw nsw i64 %.sroa.27.13.insert.ext, 48
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.d, i64 15
+  %.0.copyload.i.i.i.i.15.i = load i8, ptr %i.aa, align 1 ; 3 uses
+  %i.ab = zext i8 %.0.copyload.i.i.i.i.15.i to i64
+  %i.ac = shl nuw i64 %i.ab, 56
+  %3 = or disjoint i64 %.sroa.27.10.insert.shift, %i.t
+  %i.ad = or disjoint i64 %3, %.sroa.27.10.insert.shift.a
   %.sroa.27.11.insert.insert = or disjoint i64 %i.ad, %.sroa.27.11.insert.shift
   %i.ae = or disjoint i64 %.sroa.27.11.insert.insert, %.sroa.27.12.insert.shift
-  %.sroa.27.14.insert.mask = or disjoint i64 %i.ae, %.sroa.27.13.insert.shift ; 2 uses
-  %.sroa.27.15.insert.insert = or disjoint i64 %.sroa.27.14.insert.mask, %i.ac ; 3 uses
+  %.sroa.27.14.insert.mask = or disjoint i64 %i.ae, %.sroa.27.13.insert.shift
+  %.sroa.27.15.insert.insert = or disjoint i64 %.sroa.27.14.insert.mask, %i.ac
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 1456 ; 3 uses
   %i.ag = load ptr, ptr %i.af, align 8
   store i32 6672, ptr %i.ag, align 4
@@ -1176,7 +1181,9 @@ bb.g:                                             ; preds = %_ZN2v88internal4was
   %.not35.i.i.i.i.2.i = icmp eq i8 %i.u, 0
   %.not36.i.i.i.i.2.i = icmp eq i16 %i.v, 0
   %i.au = and i1 %.not35.i.i.i.i.2.i, %.not36.i.i.i.i.2.i
-  %or.cond48.a = select i1 %or.cond46, i1 %i.au, i1 false
+  %or.cond48 = select i1 %or.cond46, i1 %i.au, i1 false
+  %.not37.i.i.i.i.2.i = icmp eq i8 %.0.copyload.i.i.i.i.10.i, 0
+  %or.cond48.a = select i1 %or.cond48, i1 %.not37.i.i.i.i.2.i, i1 false
   %.not37.i.i.i.i.2.i.a = icmp eq i8 %.0.copyload.i.i.i.i.10.i.a, 0
   %or.cond49 = select i1 %or.cond48.a, i1 %.not37.i.i.i.i.2.i.a, i1 false
   %.not38.i.i.i.i.2.i = icmp eq i8 %.0.copyload.i.i.i.i.11.i, 0
@@ -1185,8 +1192,8 @@ bb.g:                                             ; preds = %_ZN2v88internal4was
   %or.cond51 = select i1 %or.cond50, i1 %.not35.i.i.i.i.3.i, i1 false
   %.not36.i.i.i.i.3.i = icmp eq i8 %.0.copyload.i.i.i.i.13.i, 0
   %or.cond52 = select i1 %or.cond51, i1 %.not36.i.i.i.i.3.i, i1 false
-  %2 = icmp ult i64 %.sroa.27.15.insert.insert, 281474976710656
-  %or.cond54 = select i1 %or.cond52, i1 %2, i1 false
+  %.not38.i.i.i.i.3.i = icmp eq i8 %.0.copyload.i.i.i.i.15.i, 0
+  %or.cond54 = select i1 %or.cond52, i1 %.not38.i.i.i.i.3.i, i1 false
   br i1 %or.cond54, label %_ZSt6all_ofIPKhZN2v88internal4wasm12_GLOBAL__N_115LiftoffCompiler9S128ConstEPNS4_15WasmFullDecoderINS4_7Decoder15NoValidationTagES6_LNS4_12DecodingModeE0EEERKNS4_16Simd128ImmediateEPNS4_9ValueBaseIS9_EEEUlhE0_EbT_SK_T0_.exit.i, label %.thread.i
 
 bb.h:                                             ; preds = %_ZN2v88internal4wasm16LiftoffAssembler17GetUnusedRegisterENS1_8RegClassENS1_14LiftoffRegListE.exit.i
@@ -1206,16 +1213,19 @@ bb.h:                                             ; preds = %_ZN2v88internal4was
   %.not35.i.i.i.i36.2.i = icmp eq i8 %i.u, -1
   %.not36.i.i.i.i38.2.i = icmp eq i16 %i.v, 255
   %i.av = and i1 %.not35.i.i.i.i36.2.i, %.not36.i.i.i.i38.2.i
-  %or.cond62.a = select i1 %or.cond60, i1 %i.av, i1 false
+  %or.cond62 = select i1 %or.cond60, i1 %i.av, i1 false
+  %.not37.i.i.i.i40.2.i = icmp eq i8 %.0.copyload.i.i.i.i.10.i, -1
+  %or.cond62.a = select i1 %or.cond62, i1 %.not37.i.i.i.i40.2.i, i1 false
   %.not37.i.i.i.i40.2.i.a = icmp eq i8 %.0.copyload.i.i.i.i.10.i.a, -1
   %or.cond63 = select i1 %or.cond62.a, i1 %.not37.i.i.i.i40.2.i.a, i1 false
   %.not38.i.i.i.i42.2.i = icmp eq i8 %.0.copyload.i.i.i.i.11.i, -1
   %or.cond64 = select i1 %or.cond63, i1 %.not38.i.i.i.i42.2.i, i1 false
-  %3 = and i64 %.sroa.27.14.insert.mask, 281470681743360
-  %i.aw = icmp eq i64 %3, 281470681743360
-  %or.cond66.a = select i1 %or.cond64, i1 %i.aw, i1 false
-  %4 = icmp ugt i64 %.sroa.27.15.insert.insert, -281474976710657
-  %or.cond68 = select i1 %or.cond66.a, i1 %4, i1 false
+  %.not36.i.i.i.i38.3.i = icmp eq i8 %.0.copyload.i.i.i.i.12.i, -1
+  %or.cond66 = select i1 %or.cond64, i1 %.not36.i.i.i.i38.3.i, i1 false
+  %i.aw = icmp eq i8 %.0.copyload.i.i.i.i.13.i, -1
+  %or.cond66.a = select i1 %or.cond66, i1 %i.aw, i1 false
+  %.not38.i.i.i.i42.3.i = icmp eq i8 %.0.copyload.i.i.i.i.15.i, -1
+  %or.cond68 = select i1 %or.cond66.a, i1 %.not38.i.i.i.i42.3.i, i1 false
   br i1 %or.cond68, label %bb.i, label %.thread.i
 
 _ZSt6all_ofIPKhZN2v88internal4wasm12_GLOBAL__N_115LiftoffCompiler9S128ConstEPNS4_15WasmFullDecoderINS4_7Decoder15NoValidationTagES6_LNS4_12DecodingModeE0EEERKNS4_16Simd128ImmediateEPNS4_9ValueBaseIS9_EEEUlhE0_EbT_SK_T0_.exit.i: ; preds = %bb.g

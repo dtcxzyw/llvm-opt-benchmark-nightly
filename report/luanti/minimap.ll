@@ -205,10 +205,9 @@ bb.b:                                             ; preds = %.lr.ph
   %i.ab = fptosi float %i.aa to i32
   %i.ac = call noundef i32 @llvm.smin.i32(i32 %i.ab, i32 255)
   %i.ad = shl nuw nsw i32 %i.ac, 8
-  %3 = and i32 %i.ad, 65280
   %i.ae = load i32, ptr %2, align 4, !tbaa !212
   %i.af = and i32 %i.ae, -65281
-  %i.ag = or disjoint i32 %i.af, %3
+  %i.ag = or disjoint i32 %i.af, %i.ad
   br label %bb.d
 
 bb.c:                                             ; preds = %.lr.ph
@@ -611,10 +610,9 @@ bb.g:                                             ; preds = %.lr.ph.i
   %i.bd = fptosi float %i.bc to i32
   %i.be = call noundef i32 @llvm.smin.i32(i32 %i.bd, i32 255)
   %i.bf = shl nuw nsw i32 %i.be, 8
-  %9 = and i32 %i.bf, 65280
   %i.bg = load i32, ptr %1, align 4, !tbaa !212
   %i.bh = and i32 %i.bg, -65281
-  %i.bi = or disjoint i32 %i.bh, %9
+  %i.bi = or disjoint i32 %i.bh, %i.bf
   br label %bb.i
 
 bb.h:                                             ; preds = %.lr.ph.i
@@ -1017,7 +1015,7 @@ bb.e:                                             ; preds = %bb.d
   %i.cf = extractelement <2 x i16> %i.ce, i64 0
   %i.cg = zext nneg i16 %i.cf to i32
   %i.ch = extractelement <2 x i16> %i.ce, i64 1
-  %1 = sext i16 %i.ch to i32
+  %1 = zext nneg i16 %i.ch to i32
   %i.ci = load ptr, ptr %i.a, align 8, !tbaa !20
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ci, i64 16
   %i.ck = load ptr, ptr %i.cj, align 8

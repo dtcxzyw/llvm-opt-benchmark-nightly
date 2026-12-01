@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.a, %bb.ca
   %.sroa.speculated.i = select i1 %i.s, float %i.r, float f0x3F7FFFFF
   %i.t = fmul nnan float %.sroa.speculated.i, 5.120000e+02 ; 7 uses
   store float %i.t, ptr %i.a, align 4, !tbaa !33
-  %i.u = bitcast float %i.t to i32                ; 6 uses
+  %i.u = bitcast float %i.t to i32                ; 5 uses
   %i.v = icmp samesign ugt i32 %i.u, 1199570943
   br i1 %i.v, label %bb.d, label %bb.e
 
@@ -229,12 +229,9 @@ bb.g:                                             ; preds = %bb.e
   br label %_ZN4pbrt4HalfC2Ef.exit
 
 _ZN4pbrt4HalfC2Ef.exit:                           ; preds = %bb.d, %bb.f, %bb.g
-  %.sroa.0.0.i = phi i32 [ %i.x, %bb.d ], [ %i.aa, %bb.f ], [ %i.af, %bb.g ]
-  %10 = lshr i32 %i.u, 16
-  %11 = and i32 %10, 32768
-  %12 = or i32 %.sroa.0.0.i, %11                  ; 3 uses
-  %i.ag = trunc i32 %12 to i16                    ; 4 uses
-  %i.ah = shl i32 %12, 13                         ; 3 uses
+  %.sroa.0.0.i = phi i32 [ %i.x, %bb.d ], [ %i.aa, %bb.f ], [ %i.af, %bb.g ] ; 3 uses
+  %i.ag = trunc i32 %.sroa.0.0.i to i16           ; 4 uses
+  %i.ah = shl i32 %.sroa.0.0.i, 13                ; 3 uses
   %i.ai = and i32 %i.ah, 536862720                ; 2 uses
   %i.aj = and i32 %i.ah, 260046848                ; 2 uses
   %i.ak = icmp eq i32 %i.aj, 260046848
@@ -259,7 +256,7 @@ bb.j:                                             ; preds = %bb.i
 
 _ZNK4pbrt4HalfcvfEv.exit:                         ; preds = %bb.h, %bb.i, %bb.j
   %.sroa.0.0.i37 = phi i32 [ %i.al, %bb.h ], [ %i.as, %bb.j ], [ %i.an, %bb.i ]
-  %sext = shl i32 %12, 16
+  %sext = shl i32 %.sroa.0.0.i, 16
   %i.at = and i32 %sext, -2147483648
   %i.au = or i32 %.sroa.0.0.i37, %i.at
   %i.av = bitcast i32 %i.au to float              ; 3 uses

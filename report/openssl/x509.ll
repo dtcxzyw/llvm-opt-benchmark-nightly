@@ -204,7 +204,7 @@ add_object.exit:                                  ; preds = %add_object.exit.bac
   %.0665 = phi ptr [ null, %bb.b ], [ %.0665.be, %add_object.exit.backedge ] ; 72 uses
   %.0663 = phi ptr [ null, %bb.b ], [ %.0663.be, %add_object.exit.backedge ] ; 73 uses
   %.0661 = phi ptr [ null, %bb.b ], [ %.0661.be, %add_object.exit.backedge ] ; 75 uses
-  %.0659 = phi ptr [ null, %bb.b ], [ %.0659.be, %add_object.exit.backedge ] ; 74 uses
+  %.0659 = phi ptr [ null, %bb.b ], [ %.0659.be, %add_object.exit.backedge ] ; 73 uses
   %.0657 = phi ptr [ null, %bb.b ], [ %.0657.be, %add_object.exit.backedge ] ; 74 uses
   %.0654 = phi i32 [ -2, %bb.b ], [ %.0654.be, %add_object.exit.backedge ] ; 75 uses
   %.0652 = phi i32 [ 0, %bb.b ], [ %.0652.be, %add_object.exit.backedge ] ; 74 uses
@@ -607,39 +607,39 @@ bb.cq:                                            ; preds = %bb.cp
   %or.cond = icmp ne i32 %i.el, 0                 ; 4 uses
   %i.em = icmp ne ptr %.0661, null                ; 8 uses
   %or.cond5 = select i1 %or.cond, i1 true, i1 %i.em ; 2 uses
+  %4 = icmp ne ptr %.0659, null                   ; 2 uses
   br i1 %or.cond5, label %bb.ct, label %bb.cr
 
 bb.cr:                                            ; preds = %bb.cq
   %i.en = insertelement <8 x ptr> poison, ptr %.0754, i64 0
-  %i.eo = insertelement <8 x ptr> %i.en, ptr %.0659, i64 1
-  %i.ep = insertelement <8 x ptr> %i.eo, ptr %.0657, i64 2
-  %i.eq = insertelement <8 x ptr> %i.ep, ptr %.0734, i64 3
-  %i.er = insertelement <8 x ptr> %i.eq, ptr %.0732, i64 4
-  %i.es = insertelement <8 x ptr> %i.er, ptr %.0687, i64 5
-  %i.et = insertelement <8 x ptr> %i.es, ptr %.0671, i64 6
-  %i.eu = insertelement <8 x ptr> %i.et, ptr %.0673, i64 7
+  %i.eo = insertelement <8 x ptr> %i.en, ptr %.0657, i64 1
+  %i.ep = insertelement <8 x ptr> %i.eo, ptr %.0734, i64 2
+  %i.eq = insertelement <8 x ptr> %i.ep, ptr %.0732, i64 3
+  %i.er = insertelement <8 x ptr> %i.eq, ptr %.0687, i64 4
+  %i.es = insertelement <8 x ptr> %i.er, ptr %.0671, i64 5
+  %i.et = insertelement <8 x ptr> %i.es, ptr %.0673, i64 6
+  %i.eu = insertelement <8 x ptr> %i.et, ptr %.0718, i64 7
   %.fr = freeze <8 x ptr> %i.eu
   %i.ev = icmp ne <8 x ptr> %.fr, splat (ptr null)
   %i.ew = icmp ne i32 %.0654, -2
-  %i.ex = icmp ne ptr %.0718, null
-  %4 = bitcast <8 x i1> %i.ev to i8
-  %5 = icmp ne i8 %4, 0
-  %op.rdx = or i1 %5, %i.ew
-  %6 = or i32 %.0566, %.0588
-  %op.rdx4308 = icmp ne i32 %6, 0
-  %op.rdx4309 = or i1 %op.rdx, %op.rdx4308
-  %op.rdx4310 = select i1 %op.rdx4309, i1 true, i1 %i.ex
-  br i1 %op.rdx4310, label %bb.cs, label %bb.ct
+  %i.ex = icmp ne i32 %.0566, 0
+  %5 = icmp ne i32 %.0588, 0
+  %6 = bitcast <8 x i1> %i.ev to i8
+  %7 = icmp ne i8 %6, 0
+  %op.rdx = select i1 %7, i1 true, i1 %4
+  %op.rdx4315 = or i1 %i.ew, %i.ex
+  %op.rdx4309 = or i1 %op.rdx, %op.rdx4315
+  %op.rdx4317 = or i1 %op.rdx4309, %5
+  br i1 %op.rdx4317, label %bb.cs, label %bb.db
 
 bb.cs:                                            ; preds = %bb.cr
   %i.ey = load ptr, ptr @bio_err, align 8, !tbaa !14
   %i.ez = call i32 (ptr, ptr, ...) @BIO_printf(ptr noundef %i.ey, ptr noundef nonnull @.str.176, ptr noundef nonnull @.str.95, ptr noundef nonnull @.str.99, ptr noundef nonnull @.str.101, ptr noundef nonnull @.str.103, ptr noundef nonnull @.str.105, ptr noundef nonnull @.str.107, ptr noundef nonnull @.str.109, ptr noundef nonnull @.str.111, ptr noundef nonnull @.str.113, ptr noundef nonnull @.str.115, ptr noundef nonnull @.str.117, ptr noundef nonnull @.str.119, ptr noundef nonnull @.str.121) #7 ; 0 uses
   br label %.thread951
 
-bb.ct:                                            ; preds = %bb.cq, %bb.cr
-  %i.fa = icmp ne i32 %.0566, 0                   ; 4 uses
-  %7 = icmp ne ptr %.0659, null
-  %or.cond29 = select i1 %i.fa, i1 %7, i1 false
+bb.ct:                                            ; preds = %bb.cq
+  %i.fa = icmp ne i32 %.0566, 0                   ; 5 uses
+  %or.cond29 = select i1 %i.fa, i1 %4, i1 false
   br i1 %or.cond29, label %bb.cu, label %bb.cv
 
 bb.cu:                                            ; preds = %bb.ct
@@ -677,8 +677,9 @@ bb.da:                                            ; preds = %bb.cz
   %i.fk = call i32 @BIO_puts(ptr noundef %i.fj, ptr noundef nonnull @.str.180) #7 ; 0 uses
   br label %bb.db
 
-bb.db:                                            ; preds = %bb.cz, %bb.da
-  %.2656 = phi i32 [ %.mux, %bb.cz ], [ %.0654, %bb.da ]
+bb.db:                                            ; preds = %bb.cr, %bb.cz, %bb.da
+  %8 = phi i1 [ %i.fa, %bb.cz ], [ %i.fa, %bb.da ], [ false, %bb.cr ]
+  %.2656 = phi i32 [ %.mux, %bb.cz ], [ %.0654, %bb.da ], [ 30, %bb.cr ]
   %i.fl = call i32 @app_passwd(ptr noundef %.0669, ptr noundef null, ptr noundef nonnull %i.c, ptr noundef null) #7
   %.not802 = icmp eq i32 %i.fl, 0
   br i1 %.not802, label %bb.dc, label %bb.dd
@@ -953,7 +954,7 @@ bb.fb:                                            ; preds = %bb.ez, %bb.fa, %bb.
   br i1 %or.cond, label %bb.fc, label %bb.fp
 
 bb.fc:                                            ; preds = %bb.fb
-  br i1 %i.fa, label %bb.fd, label %bb.fe
+  br i1 %8, label %bb.fd, label %bb.fe
 
 bb.fd:                                            ; preds = %bb.fc
   %i.ik = load ptr, ptr @bio_err, align 8, !tbaa !14

@@ -205,11 +205,14 @@ bb.g:                                             ; preds = %bb.e
   %.1194 = getelementptr inbounds i8, ptr %.pn222250, i64 -1
   %i.as = load i8, ptr %.2202249, align 1, !tbaa !26
   %i.at = zext i8 %i.as to i32
-  %i.au = lshr i32 %i.at, %.2212248
-  %3 = trunc nuw i32 %i.au to i8
-  %4 = and i8 %3, 3
-  %5 = mul nuw i8 %4, 85
-  store i8 %5, ptr %.1194, align 1, !tbaa !26
+  %i.au = lshr i32 %i.at, %.2212248               ; 2 uses
+  %3 = and i32 %i.au, 3                           ; 2 uses
+  %4 = mul nuw nsw i32 %3, 20
+  %5 = shl nuw nsw i32 %i.au, 6
+  %6 = or disjoint i32 %4, %5
+  %7 = or disjoint i32 %6, %3
+  %8 = trunc i32 %7 to i8
+  store i8 %8, ptr %.1194, align 1, !tbaa !26
   %i.av = icmp eq i32 %.2212248, 6                ; 2 uses
   %i.aw = add nsw i32 %.2212248, 2
   %.3213 = select i1 %i.av, i32 0, i32 %i.aw      ; 3 uses
@@ -218,11 +221,14 @@ bb.g:                                             ; preds = %bb.e
   %.1194.1 = getelementptr inbounds i8, ptr %.pn222250, i64 -2 ; 3 uses
   %i.ax = load i8, ptr %.3203, align 1, !tbaa !26
   %i.ay = zext i8 %i.ax to i32
-  %i.az = lshr i32 %i.ay, %.3213
-  %6 = trunc nuw i32 %i.az to i8
-  %7 = and i8 %6, 3
-  %8 = mul nuw i8 %7, 85
-  store i8 %8, ptr %.1194.1, align 1, !tbaa !26
+  %i.az = lshr i32 %i.ay, %.3213                  ; 2 uses
+  %9 = and i32 %i.az, 3                           ; 2 uses
+  %10 = mul nuw nsw i32 %9, 20
+  %11 = shl nuw nsw i32 %i.az, 6
+  %12 = or disjoint i32 %10, %11
+  %13 = or disjoint i32 %12, %9
+  %14 = trunc i32 %13 to i8
+  store i8 %14, ptr %.1194.1, align 1, !tbaa !26
   %i.ba = icmp eq i32 %.3213, 6                   ; 2 uses
   %i.bb = add nsw i32 %.3213, 2
   %.3213.1 = select i1 %i.ba, i32 0, i32 %i.bb    ; 2 uses
@@ -323,11 +329,14 @@ bb.h:                                             ; preds = %bb.e
   %.1194.epil = getelementptr inbounds i8, ptr %.pn222250.epil.init, i64 -1
   %i.cf = load i8, ptr %.2202249.epil.init, align 1, !tbaa !26
   %i.cg = zext i8 %i.cf to i32
-  %i.ch = lshr i32 %i.cg, %.2212248.epil.init
-  %9 = trunc nuw i32 %i.ch to i8
-  %10 = and i8 %9, 3
-  %11 = mul nuw i8 %10, 85
-  store i8 %11, ptr %.1194.epil, align 1, !tbaa !26
+  %i.ch = lshr i32 %i.cg, %.2212248.epil.init     ; 2 uses
+  %15 = and i32 %i.ch, 3                          ; 2 uses
+  %16 = mul nuw nsw i32 %15, 20
+  %17 = shl nuw nsw i32 %i.ch, 6
+  %18 = or disjoint i32 %16, %17
+  %19 = or disjoint i32 %18, %15
+  %20 = trunc i32 %19 to i8
+  store i8 %20, ptr %.1194.epil, align 1, !tbaa !26
   br label %.loopexit231
 
 .loopexit231.loopexit314.unr-lcssa:               ; preds = %.lr.ph247

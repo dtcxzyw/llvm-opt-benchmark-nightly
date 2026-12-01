@@ -204,7 +204,7 @@ define dso_local ptr @chkTopKUpdate(ptr nofree noundef captures(none) %0, ptr no
 bb.a:
   %.sroa.6.i135 = alloca { ptr, i64 }, align 8    ; 4 uses
   %.sroa.6.i = alloca { ptr, i64 }, align 8       ; 4 uses
-  %4 = alloca %struct.fpAndIdx, align 8           ; 9 uses
+  %4 = alloca %struct.fpAndIdx, align 8           ; 8 uses
   %5 = alloca %struct.fpAndIdx, align 8           ; 14 uses
   %i.a = icmp eq i64 %3, 0
   br i1 %i.a, label %bb.bq, label %bb.b
@@ -320,17 +320,16 @@ bb.k:                                             ; preds = %bb.i
   %i.be = icmp eq i32 %.344.ph.199.i, -1
   br i1 %i.be, label %bb.l, label %checkHeavyEntries.exit
 
-checkHeavyEntries.exit.thread210:                 ; preds = %bb.c, %bb.e, %bb.g, %bb.j
+checkHeavyEntries.exit.thread210:                 ; preds = %bb.j, %bb.g, %bb.e, %bb.c
   %.03786.lcssa.i = phi i32 [ 0, %bb.c ], [ 0, %bb.e ], [ 1, %bb.g ], [ 1, %bb.j ]
   %.083.lcssa.wide.i = phi i32 [ 0, %bb.c ], [ 1, %bb.e ], [ 0, %bb.g ], [ 1, %bb.j ]
   %.lcssa90.i = phi ptr [ %i.ac, %bb.c ], [ %i.ah, %bb.e ], [ %i.as, %bb.g ], [ %i.ay, %bb.j ]
   %.lcssa.i = phi i64 [ %i.ad, %bb.c ], [ %i.ai, %bb.e ], [ %i.at, %bb.g ], [ %i.az, %bb.j ]
   %i.bf = add i64 %.lcssa.i, %3
   store i64 %i.bf, ptr %.lcssa90.i, align 8, !tbaa !42
-  call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  br label %checkLobbyEntries.exit
+  br label %checkHeavyEntries.exit.thread
 
-checkHeavyEntries.exit:                           ; preds = %bb.k, %.thread67.i
+checkHeavyEntries.exit:                           ; preds = %.thread67.i, %bb.k
   %.3.ph.1.1107.i = phi i32 [ %.3.ph.1100.i, %.thread67.i ], [ %spec.select228, %bb.k ] ; 2 uses
   %.344.ph.1.1106.i = phi i32 [ %.344.ph.199.i, %.thread67.i ], [ %spec.select229, %bb.k ] ; 2 uses
   %i.bg = zext nneg i32 %.344.ph.1.1106.i to i64  ; 2 uses
@@ -346,6 +345,11 @@ checkHeavyEntries.exit:                           ; preds = %bb.k, %.thread67.i
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
   store i16 %i.x, ptr %i.bq, align 8, !tbaa !43
   store i64 %3, ptr %i.bp, align 8, !tbaa !42
+  br label %checkHeavyEntries.exit.thread
+
+checkHeavyEntries.exit.thread:                    ; preds = %checkHeavyEntries.exit.thread210, %checkHeavyEntries.exit
+  %.sroa.0.5.i.ph = phi i32 [ %.344.ph.1.1106.i, %checkHeavyEntries.exit ], [ %.03786.lcssa.i, %checkHeavyEntries.exit.thread210 ]
+  %.sroa.4.5.i.ph = phi i32 [ %.3.ph.1.1107.i, %checkHeavyEntries.exit ], [ %.083.lcssa.wide.i, %checkHeavyEntries.exit.thread210 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   br label %checkLobbyEntries.exit
 
@@ -578,9 +582,9 @@ bb.ac:                                            ; preds = %select.unfold
   %spec.select = select i1 %.not116, i32 -1, i32 %i.dg
   br label %checkLobbyEntries.exit
 
-checkLobbyEntries.exit:                           ; preds = %.thread.sink.split.i, %bb.p, %checkHeavyEntries.exit, %checkHeavyEntries.exit.thread210, %bb.u, %bb.ac
-  %.sroa.050.4 = phi i32 [ %.344.ph.1.1106.i, %checkHeavyEntries.exit ], [ %.03786.lcssa.i, %checkHeavyEntries.exit.thread210 ], [ %spec.select, %bb.ac ], [ %.0103174.lcssa.wide, %bb.u ], [ %.02435.lcssa.wide.i, %bb.p ], [ %.02435.lcssa.wide.i, %.thread.sink.split.i ] ; 2 uses
-  %.sroa.10.6 = phi i32 [ %.3.ph.1.1107.i, %checkHeavyEntries.exit ], [ %.083.lcssa.wide.i, %checkHeavyEntries.exit.thread210 ], [ %i.fo, %bb.ac ], [ %i.cz, %bb.u ], [ -1, %.thread.sink.split.i ], [ %i.ce, %bb.p ] ; 2 uses
+checkLobbyEntries.exit:                           ; preds = %.thread.sink.split.i, %bb.p, %checkHeavyEntries.exit.thread, %bb.u, %bb.ac
+  %.sroa.050.4 = phi i32 [ %.sroa.0.5.i.ph, %checkHeavyEntries.exit.thread ], [ %.0103174.lcssa.wide, %bb.u ], [ %spec.select, %bb.ac ], [ %.02435.lcssa.wide.i, %bb.p ], [ %.02435.lcssa.wide.i, %.thread.sink.split.i ] ; 2 uses
+  %.sroa.10.6 = phi i32 [ %.sroa.4.5.i.ph, %checkHeavyEntries.exit.thread ], [ %i.cz, %bb.u ], [ %i.fo, %bb.ac ], [ -1, %.thread.sink.split.i ], [ %i.ce, %bb.p ] ; 2 uses
   %i.fp = icmp eq i32 %.sroa.050.4, -1
   %i.fq = icmp eq i32 %.sroa.10.6, -1
   %or.cond = select i1 %i.fp, i1 true, i1 %i.fq

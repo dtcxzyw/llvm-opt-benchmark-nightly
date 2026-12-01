@@ -204,12 +204,11 @@ _ZN8facebook5velox6StatusD2Ev.exit20:             ; preds = %bb.e, %_ZNKSt7__cxx
   %i.at = add nsw i32 %.039.lcssa, -400
   %i.au = add nsw i32 %.039.lcssa, 399
   %smin = tail call i32 @llvm.smin.i32(i32 %.039.lcssa, i32 2769)
-  %i.av = sub nsw i32 %i.au, %smin
-  %.fr = freeze i32 %i.av                         ; 3 uses
-  %i.aw = urem i32 %.fr, 400
-  %.neg64 = sub i32 %i.aw, %.fr
-  %i.ax = add i32 %.neg64, %i.at
-  %i.ay = udiv i32 %.fr, 400
+  %i.av = sub nsw i32 %i.au, %smin                ; 3 uses
+  %i.aw = urem i32 %i.av, 400
+  %.neg64 = sub nsw i32 %i.aw, %i.av
+  %i.ax = add nsw i32 %.neg64, %i.at
+  %i.ay = udiv i32 %i.av, 400
   %i.az = zext nneg i32 %i.ay to i64
   %i.ba = mul nuw nsw i64 %i.az, 146097
   %i.bb = add nsw i64 %.0.lcssa, %i.ba
@@ -612,7 +611,7 @@ bb.ah:                                            ; preds = %.lr.ph.i
   %i.cw = zext nneg i8 %i.ct to i64
   %i.cx = mul nuw nsw i64 %i.cw, 100
   %i.cy = add nsw i64 %i.cx, -4800                ; 3 uses
-  %i.cz = add nuw i64 %.4, 1                      ; 4 uses
+  %i.cz = add nuw nsw i64 %.4, 1                  ; 4 uses
   %i.da = icmp ult i64 %i.cz, %i.u
   br i1 %i.da, label %.lr.ph.i.1, label %.critedge.i
 
@@ -628,7 +627,7 @@ bb.ai:                                            ; preds = %.lr.ph.i.1
   %i.dg = mul nuw nsw i64 %i.df, 10
   %i.dh = add nsw i64 %i.dg, -480
   %i.di = add nsw i64 %i.dh, %i.cy                ; 3 uses
-  %i.dj = add nuw i64 %.4, 2                      ; 4 uses
+  %i.dj = add nuw nsw i64 %.4, 2                  ; 4 uses
   %i.dk = icmp ult i64 %i.dj, %i.u
   br i1 %i.dk, label %.lr.ph.i.2, label %.critedge.i
 
@@ -643,7 +642,7 @@ bb.aj:                                            ; preds = %.lr.ph.i.2
   %i.dp = zext nneg i8 %i.dm to i64
   %i.dq = add nsw i64 %i.dp, -48
   %i.dr = add nsw i64 %i.dq, %i.di
-  %i.ds = add nuw i64 %.4, 3
+  %i.ds = add nuw nsw i64 %.4, 3
   br label %.critedge.i
 
 .critedge.i:                                      ; preds = %bb.aj, %.lr.ph.i.2, %bb.ai, %.lr.ph.i.1, %bb.ah, %.lr.ph.i

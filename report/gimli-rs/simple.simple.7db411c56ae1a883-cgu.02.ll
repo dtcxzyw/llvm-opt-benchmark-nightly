@@ -204,7 +204,7 @@ bb.r:                                             ; preds = %bb.q
   %i.bj = and i8 %.sroa.0.0.copyload.i.i66.5.i, 127
   %i.bk = zext nneg i8 %i.bj to i64
   %i.bl = shl nuw nsw i64 %i.bk, 42
-  %i.bm = or i64 %i.bl, %i.be                     ; 2 uses
+  %i.bm = or disjoint i64 %i.bl, %i.be            ; 2 uses
   %i.bn = icmp sgt i8 %.sroa.0.0.copyload.i.i66.5.i, -1
   br i1 %i.bn, label %bb.h, label %bb.s
 
@@ -230,7 +230,7 @@ bb.t:                                             ; preds = %bb.s
   %i.br = and i8 %.sroa.0.0.copyload.i.i66.6.i, 127
   %i.bs = zext nneg i8 %i.br to i64
   %i.bt = shl nuw nsw i64 %i.bs, 49
-  %i.bu = or i64 %i.bt, %i.bm                     ; 2 uses
+  %i.bu = or disjoint i64 %i.bt, %i.bm            ; 2 uses
   %i.bv = icmp sgt i8 %.sroa.0.0.copyload.i.i66.6.i, -1
   br i1 %i.bv, label %bb.h, label %bb.u
 
@@ -256,7 +256,7 @@ bb.v:                                             ; preds = %bb.u
   %i.bz = and i8 %.sroa.0.0.copyload.i.i66.7.i, 127
   %i.ca = zext nneg i8 %i.bz to i64
   %i.cb = shl nuw nsw i64 %i.ca, 56
-  %i.cc = or i64 %i.cb, %i.bu                     ; 2 uses
+  %i.cc = or disjoint i64 %i.cb, %i.bu            ; 2 uses
   %i.cd = icmp sgt i8 %.sroa.0.0.copyload.i.i66.7.i, -1
   br i1 %i.cd, label %bb.h, label %bb.w
 
@@ -297,7 +297,7 @@ bb.y:                                             ; preds = %bb.w
 bb.z:                                             ; preds = %bb.y
   %i.ci = zext nneg i8 %.sroa.0.0.copyload.i.i72.i to i64
   %i.cj = shl nuw i64 %i.ci, 63
-  %i.ck = or i64 %i.cj, %i.cc
+  %i.ck = or disjoint i64 %i.cj, %i.cc
   %i.cl = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.ck, ptr %i.cl, align 8, !alias.scope !421
   store i8 -1, ptr %0, align 8, !alias.scope !421

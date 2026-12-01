@@ -205,31 +205,29 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.c
   %i.ap = or disjoint i32 %spec.select19.1.i, 4   ; 2 uses
   %i.aq = zext nneg i32 %i.ap to i64
   %i.ar = getelementptr inbounds nuw [4 x i8], ptr @_ZL11pairedChars, i64 %i.aq
-  %i.as = load i32, ptr %i.ar, align 4, !tbaa !27
+  %i.as = load i32, ptr %i.ar, align 8, !tbaa !27
   %.not18.2.i = icmp slt i32 %.171, %i.as
   %spec.select19.2.i = select i1 %.not18.2.i, i32 %spec.select19.1.i, i32 %i.ap ; 2 uses
   %i.at = add nuw nsw i32 %spec.select19.2.i, 2   ; 2 uses
   %i.au = zext nneg i32 %i.at to i64
   %i.av = getelementptr inbounds nuw [4 x i8], ptr @_ZL11pairedChars, i64 %i.au
-  %i.aw = load i32, ptr %i.av, align 4, !tbaa !27
+  %i.aw = load i32, ptr %i.av, align 8, !tbaa !27
   %.not18.3.i = icmp slt i32 %.171, %i.aw
   %spec.select19.3.i = select i1 %.not18.3.i, i32 %spec.select19.2.i, i32 %i.at ; 2 uses
-  %4 = add nuw nsw i32 %spec.select19.3.i, 1      ; 2 uses
+  %4 = or disjoint i32 %spec.select19.3.i, 1      ; 2 uses
   %i.ax = zext nneg i32 %4 to i64
   %i.ay = getelementptr inbounds nuw [4 x i8], ptr @_ZL11pairedChars, i64 %i.ax
   %i.az = load i32, ptr %i.ay, align 4, !tbaa !27
   %.not18.4.i = icmp slt i32 %.171, %i.az
-  %spec.select19.4.i = select i1 %.not18.4.i, i32 %spec.select19.3.i, i32 %4 ; 2 uses
+  %spec.select19.4.i = select i1 %.not18.4.i, i32 %spec.select19.3.i, i32 %4 ; 5 uses
   %i.ba = zext nneg i32 %spec.select19.4.i to i64
   %i.bb = getelementptr inbounds nuw [4 x i8], ptr @_ZL11pairedChars, i64 %i.ba
   %i.bc = load i32, ptr %i.bb, align 4, !tbaa !27
-  %.not.i = icmp eq i32 %i.bc, %.171
-  %spec.store.select.i = select i1 %.not.i, i32 %spec.select19.4.i, i32 -1 ; 5 uses
-  %5 = icmp slt i32 %spec.store.select.i, 0
-  br i1 %5, label %.critedge.thread, label %bb.g
+  %.not.i = icmp ne i32 %i.bc, %.171              ; 2 uses
+  br i1 %.not.i, label %.critedge.thread, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.bd = and i32 %spec.store.select.i, 1
+  %i.bd = and i32 %spec.select19.4.i, 1
   %i.be = icmp eq i32 %i.bd, 0
   %i.bf = load i32, ptr %i.j, align 8, !tbaa !20  ; 3 uses
   br i1 %i.be, label %bb.h, label %bb.i
@@ -249,13 +247,13 @@ bb.h:                                             ; preds = %bb.g
   store i32 %i.bn, ptr %i.l, align 4, !tbaa !19
   %i.bo = sext i32 %i.bn to i64
   %i.bp = getelementptr inbounds [8 x i8], ptr %i.k, i64 %i.bo ; 2 uses
-  store i32 %spec.store.select.i, ptr %i.bp, align 4, !tbaa !29
+  store i32 %spec.select19.4.i, ptr %i.bp, align 4, !tbaa !29
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bp, i64 4
   store i32 %i.bg, ptr %i.bq, align 4, !tbaa !30
   br label %.critedge.thread
 
 bb.i:                                             ; preds = %bb.g
-  %i.br = and i32 %spec.store.select.i, 2147483646
+  %i.br = and i32 %spec.select19.4.i, 62
   %i.bs = icmp slt i32 %i.bf, 1
   br i1 %i.bs, label %.critedge.thread, label %.lr.ph
 
@@ -372,9 +370,10 @@ _ZL5fixupP10UScriptRun11UScriptCode.exit:         ; preds = %.lr.ph.i.prol.loope
 
 bb.o:                                             ; preds = %_ZL5fixupP10UScriptRun11UScriptCode.exit, %bb.m
   %i.dp = phi i32 [ %.1, %_ZL5fixupP10UScriptRun11UScriptCode.exit ], [ %i.cj, %bb.m ]
-  %i.dq = and i32 %spec.store.select.i, -2147483647
-  %or.cond93.not = icmp eq i32 %i.dq, 1
-  br i1 %or.cond93.not, label %bb.p, label %bb.v
+  %i.dq = and i32 %spec.select19.4.i, 1
+  %or.cond93.not = icmp eq i32 %i.dq, 0
+  %or.cond93 = or i1 %.not.i, %or.cond93.not
+  br i1 %or.cond93, label %bb.v, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   %i.dr = load i32, ptr %i.j, align 8, !tbaa !20  ; 3 uses

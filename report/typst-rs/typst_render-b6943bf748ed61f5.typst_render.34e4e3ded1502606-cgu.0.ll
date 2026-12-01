@@ -204,7 +204,7 @@ bb.bv:                                            ; preds = %bb.bt
   %i.to = add nuw nsw i32 %i.tn, 32896
   %.sroa.5.0.insert.shift.i.i.i.i = and i32 %i.to, 33488896
   %.sroa.5.0.insert.insert.i.i.i.i = or i32 %.sroa.5.0.insert.shift.i.i.i.i, %.sroa.6.0.insert.shift.i.i.i.i
-  %.sroa.4.0.insert.insert.i.i.i.i = or i32 %.sroa.5.0.insert.insert.i.i.i.i, %i.tg
+  %.sroa.4.0.insert.insert.i.i.i.i = or disjoint i32 %.sroa.5.0.insert.insert.i.i.i.i, %i.tg
   %.sroa.02.0.insert.insert.i.i.i.i = or i32 %.sroa.4.0.insert.insert.i.i.i.i, %.sroa.4.0.insert.shift.i.i.i.i
   br label %_RNvMNtCsfVrisfeHJNS_9tiny_skia5colorNtB2_7ColorU811premultiply.exit.i.i.i
 
@@ -607,11 +607,11 @@ bb.ab:                                            ; preds = %bb.aa
   %i.ff = getelementptr inbounds nuw i8, ptr %i.db, i64 16 ; 6 uses
   %i.fg = getelementptr inbounds nuw i8, ptr %i.db, i64 72 ; 3 uses
   %i.fh = getelementptr inbounds nuw i8, ptr %i.db, i64 80 ; 3 uses
-  %i.fi = add nsw i64 %i.fe, %i.fc                ; 3 uses
+  %i.fi = add nsw i64 %i.fe, %i.fc                ; 2 uses
   %i.fj = call noundef i64 @llvm.fshl.i64(i64 %i.fc, i64 -115655853030513824, i64 13)
-  %i.fk = xor i64 %i.fi, %i.fj                    ; 5 uses
-  %i.fl = call noundef i64 @llvm.fshl.i64(i64 %i.fi, i64 %i.fi, i64 32) ; 3 uses
-  %i.fm = call noundef i64 @llvm.fshl.i64(i64 %i.fk, i64 %i.fk, i64 17) ; 3 uses
+  %i.fk = xor i64 %i.fi, %i.fj                    ; 4 uses
+  %i.fl = call noundef i64 @llvm.fshl.i64(i64 %i.fi, i64 7059853427599238848, i64 32) ; 3 uses
+  %i.fm = call noundef i64 @llvm.fshl.i64(i64 %i.fk, i64 -4428716061453444864, i64 17) ; 3 uses
   switch i64 %i.cz, label %default.unreachable418 [
     i64 0, label %_RNvYNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13NtNtCs3oUPovFnLWP_4core4hash6Hasher19write_length_prefixCs4xylOWI7Ys4_12typst_render.exit.i.i.i.i.i.i.i
     i64 1, label %_RNvYNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13NtNtCs3oUPovFnLWP_4core4hash6Hasher19write_length_prefixCs4xylOWI7Ys4_12typst_render.exit.i5.i.i.i.i.i.i
@@ -1014,16 +1014,14 @@ bb.dh:                                            ; preds = %_RNvNtCs4xylOWI7Ys4
   %i.bbw = fmul nnan float %i.bbm, %i.bbo         ; 2 uses
   %i.bbx = call float @llvm.fabs.f32(float %i.bbw)
   %i.bby = fcmp ueq float %i.bbx, +inf
-  %7 = call nnan nsz float @llvm.minimumnum.f32(float %i.bbw, float 1.000000e+00)
-  %i.bbz = call nnan nsz float @llvm.maximumnum.f32(float %7, float 0.000000e+00)
+  %i.bbz = call nnan nsz float @llvm.minimumnum.f32(float %i.bbw, float 1.000000e+00)
   %.sroa.0.0.i.i.i.i = select i1 %i.bby, float 0.000000e+00, float %i.bbz
   %i.bca = insertelement <2 x float> poison, float %i.bbo, i64 0
   %i.bcb = shufflevector <2 x float> %i.bca, <2 x float> poison, <2 x i32> zeroinitializer
   %i.bcc = fmul nnan <2 x float> %i.bbn, %i.bcb   ; 2 uses
   %i.bcd = call <2 x float> @llvm.fabs.v2f32(<2 x float> %i.bcc)
   %i.bce = fcmp ueq <2 x float> %i.bcd, splat (float +inf)
-  %8 = call nnan nsz <2 x float> @llvm.minimumnum.v2f32(<2 x float> %i.bcc, <2 x float> splat (float 1.000000e+00))
-  %i.bcf = call nnan nsz <2 x float> @llvm.maximumnum.v2f32(<2 x float> %8, <2 x float> zeroinitializer)
+  %i.bcf = call nnan nsz <2 x float> @llvm.minimumnum.v2f32(<2 x float> %i.bcc, <2 x float> splat (float 1.000000e+00))
   %i.bcg = select <2 x i1> %i.bce, <2 x float> zeroinitializer, <2 x float> %i.bcf
   br label %_RNvMs4_NtCsfVrisfeHJNS_9tiny_skia5colorNtB5_5Color11premultiply.exit.i.i.i
 

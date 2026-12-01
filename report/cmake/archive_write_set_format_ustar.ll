@@ -205,12 +205,16 @@ bb.bd:                                            ; preds = %.lr.ph.i204.1, %.lr
   %i.lp = call i64 @llvm.bswap.i64(i64 %i.ln)
   store i64 %i.lp, ptr %i.lo, align 1, !tbaa !20
   %i.lq = ashr i64 %i.ln, 63
-  %i.lr = getelementptr inbounds nuw i8, ptr %1, i64 124
-  %6 = trunc nsw i64 %i.lq to i8
-  %7 = insertelement <4 x i8> poison, i8 %6, i64 0
-  %8 = shufflevector <4 x i8> %7, <4 x i8> poison, <4 x i32> zeroinitializer
-  %9 = or <4 x i8> %8, <i8 -128, i8 0, i8 0, i8 0>
-  store <4 x i8> %9, ptr %i.lr, align 1, !tbaa !20
+  %6 = trunc nsw i64 %i.lq to i8                  ; 4 uses
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 127
+  store i8 %6, ptr %7, align 1, !tbaa !20
+  %i.lr = getelementptr inbounds nuw i8, ptr %1, i64 126
+  store i8 %6, ptr %i.lr, align 1, !tbaa !20
+  %8 = getelementptr inbounds nuw i8, ptr %1, i64 125
+  store i8 %6, ptr %8, align 1, !tbaa !20
+  %9 = getelementptr inbounds nuw i8, ptr %1, i64 124
+  %10 = or i8 %6, -128
+  store i8 %10, ptr %9, align 1, !tbaa !20
   br label %format_number.exit220.thread.thread506
 
 format_number.exit220.thread.thread506:           ; preds = %._crit_edge.i27.i217.unr-lcssa, %.loopexit.i208
@@ -339,16 +343,14 @@ bb.bf:                                            ; preds = %format_number.exit2
   %i.ot = getelementptr inbounds nuw i8, ptr %1, i64 139
   %i.ou = call i64 @llvm.bswap.i64(i64 %i.os)
   store i64 %i.ou, ptr %i.ot, align 1, !tbaa !20
-  %i.ov = ashr i64 %i.os, 63                      ; 3 uses
-  %i.ow = trunc nsw i64 %i.ov to i8
+  %i.ov = ashr i64 %i.os, 63
+  %i.ow = trunc nsw i64 %i.ov to i8               ; 3 uses
   %i.ox = getelementptr inbounds nuw i8, ptr %1, i64 138
   store i8 %i.ow, ptr %i.ox, align 1, !tbaa !20
-  %10 = trunc nsw i64 %i.ov to i8
   %i.oy = getelementptr inbounds nuw i8, ptr %1, i64 137
-  store i8 %10, ptr %i.oy, align 1, !tbaa !20
-  %11 = trunc nsw i64 %i.ov to i8
+  store i8 %i.ow, ptr %i.oy, align 1, !tbaa !20
   %i.oz = getelementptr inbounds nuw i8, ptr %1, i64 136
-  %i.pa = or i8 %11, -128
+  %i.pa = or i8 %i.ow, -128
   store i8 %i.pa, ptr %i.oz, align 1, !tbaa !20
   br label %format_number.exit248.thread
 

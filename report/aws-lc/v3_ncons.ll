@@ -204,44 +204,8 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br label %validate_ipv4_cidr_mask.exit
 
 bb.e:                                             ; preds = %bb.a
-  %i.g = tail call ptr @CBS_data(ptr noundef %0) #5 ; 16 uses
-  %1 = load i8, ptr %i.g, align 1, !tbaa !11
-  %2 = zext i8 %1 to i64
-  %3 = shl nuw i64 %2, 56
-  %4 = getelementptr inbounds nuw i8, ptr %i.g, i64 1
-  %5 = load i8, ptr %4, align 1, !tbaa !11
-  %6 = zext i8 %5 to i64
-  %7 = shl nuw nsw i64 %6, 48
-  %8 = or disjoint i64 %7, %3
-  %9 = getelementptr inbounds nuw i8, ptr %i.g, i64 2
-  %10 = load i8, ptr %9, align 1, !tbaa !11
-  %11 = zext i8 %10 to i64
-  %12 = shl nuw nsw i64 %11, 40
-  %13 = or disjoint i64 %8, %12
-  %14 = getelementptr inbounds nuw i8, ptr %i.g, i64 3
-  %15 = load i8, ptr %14, align 1, !tbaa !11
-  %16 = zext i8 %15 to i64
-  %17 = shl nuw nsw i64 %16, 32
-  %18 = or disjoint i64 %13, %17
-  %19 = getelementptr inbounds nuw i8, ptr %i.g, i64 4
-  %20 = load i8, ptr %19, align 1, !tbaa !11
-  %21 = zext i8 %20 to i64
-  %22 = shl nuw nsw i64 %21, 24
-  %23 = or disjoint i64 %18, %22
-  %24 = getelementptr inbounds nuw i8, ptr %i.g, i64 5
-  %25 = load i8, ptr %24, align 1, !tbaa !11
-  %26 = zext i8 %25 to i64
-  %27 = shl nuw nsw i64 %26, 16
-  %28 = or disjoint i64 %23, %27
-  %29 = getelementptr inbounds nuw i8, ptr %i.g, i64 6
-  %30 = load i8, ptr %29, align 1, !tbaa !11
-  %31 = zext i8 %30 to i64
-  %32 = shl nuw nsw i64 %31, 8
-  %33 = or i64 %28, %32
-  %34 = getelementptr inbounds nuw i8, ptr %i.g, i64 7
-  %35 = load i8, ptr %34, align 1, !tbaa !11
-  %36 = zext i8 %35 to i64
-  %37 = or i64 %33, %36                           ; 4 uses
+  %i.g = tail call ptr @CBS_data(ptr noundef %0) #5 ; 9 uses
+  %1 = load i64, ptr %i.g, align 1                ; 3 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load i8, ptr %i.h, align 1, !tbaa !11
   %i.j = zext i8 %i.i to i64
@@ -275,12 +239,12 @@ bb.e:                                             ; preds = %bb.a
   %i.al = load i8, ptr %i.ak, align 1, !tbaa !11
   %i.am = zext i8 %i.al to i64
   %i.an = shl nuw nsw i64 %i.am, 8
-  %i.ao = or i64 %i.aj, %i.an
+  %i.ao = or disjoint i64 %i.aj, %i.an
   %i.ap = getelementptr inbounds nuw i8, ptr %i.g, i64 15
   %i.aq = load i8, ptr %i.ap, align 1, !tbaa !11
   %i.ar = zext i8 %i.aq to i64
-  %i.as = or i64 %i.ao, %i.ar                     ; 4 uses
-  %i.at = icmp eq i64 %37, 0
+  %i.as = or disjoint i64 %i.ao, %i.ar            ; 4 uses
+  %i.at = icmp eq i64 %1, 0
   br i1 %i.at, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
@@ -288,13 +252,14 @@ bb.f:                                             ; preds = %bb.e
   br label %validate_ipv6_cidr_mask.exit
 
 bb.g:                                             ; preds = %bb.e
-  %i.av = add i64 %37, -1
-  %i.aw = or i64 %i.av, %37
+  %2 = tail call i64 @llvm.bswap.i64(i64 %1)      ; 2 uses
+  %i.av = add i64 %2, -1
+  %i.aw = or i64 %i.av, %2
   %.not.i7 = icmp eq i64 %i.aw, -1
   br i1 %.not.i7, label %bb.h, label %validate_ipv6_cidr_mask.exit
 
 bb.h:                                             ; preds = %bb.g
-  %.not28.i = icmp eq i64 %37, -1
+  %.not28.i = icmp eq i64 %1, -1
   br i1 %.not28.i, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
@@ -696,6 +661,9 @@ declare { i64, i1 } @llvm.umul.with.overflow.i64(i64, i64) #4
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.bswap.i32(i32) #4
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.bswap.i64(i64) #4
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

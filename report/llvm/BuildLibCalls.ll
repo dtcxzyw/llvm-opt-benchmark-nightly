@@ -205,16 +205,18 @@ bb.m:                                             ; preds = %bb.l, %bb.g, %bb.g
   %i.dc = call fastcc noundef zeroext i1 @_ZL19setOnlyWritesMemoryRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 0)
   %i.dd = zext i1 %i.dc to i8
   %i.de = or i8 %i.db, %i.dd
-  %2 = icmp ne i8 %i.de, 0
-  %3 = call fastcc noundef zeroext i1 @_ZL18setOnlyReadsMemoryRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 1)
-  %4 = or i1 %3, %2
+  %2 = call fastcc noundef zeroext i1 @_ZL18setOnlyReadsMemoryRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 1)
+  %3 = zext i1 %2 to i8
+  %4 = or i8 %i.de, %3
   %i.df = call fastcc noundef zeroext i1 @_ZL15setDoesNotAliasRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 0)
-  %5 = or i1 %i.df, %4
+  %5 = zext i1 %i.df to i8
+  %6 = or i8 %4, %5
   %i.dg = call fastcc noundef zeroext i1 @_ZL15setDoesNotAliasRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 1)
-  %6 = or i1 %i.dg, %5
+  %7 = zext i1 %i.dg to i8
+  %8 = or i8 %6, %7
   %i.dh = call fastcc noundef zeroext i1 @_ZL14setDoesNotSyncRN4llvm8FunctionE(ptr noundef nonnull align 8 dereferenceable(140) %0)
-  %7 = or i1 %i.dh, %6
-  %8 = zext i1 %7 to i8
+  %9 = zext i1 %i.dh to i8
+  %10 = or i8 %8, %9
   br label %bb.el
 
 bb.n:                                             ; preds = %bb.g
@@ -349,10 +351,9 @@ bb.v:                                             ; preds = %bb.u, %bb.g
   %i.hh = call fastcc noundef zeroext i1 @_ZL17setDoesNotCaptureRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 0)
   %i.hi = zext i1 %i.hh to i8
   %i.hj = or i8 %i.hg, %i.hi
-  %9 = icmp ne i8 %i.hj, 0
   %i.hk = call fastcc noundef zeroext i1 @_ZL18setOnlyReadsMemoryRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 0)
-  %10 = or i1 %i.hk, %9
-  %11 = zext i1 %10 to i8
+  %11 = zext i1 %i.hk to i8
+  %12 = or i8 %i.hj, %11
   br label %bb.el
 
 bb.w:                                             ; preds = %bb.g, %bb.g
@@ -491,10 +492,9 @@ bb.ad:                                            ; preds = %bb.g, %bb.g, %bb.g,
   %i.lj = call fastcc noundef zeroext i1 @_ZL18setRetDoesNotAliasRN4llvm8FunctionE(ptr noundef nonnull align 8 dereferenceable(140) %0)
   %i.lk = zext i1 %i.lj to i8
   %i.ll = or i8 %i.li, %i.lk
-  %12 = icmp ne i8 %i.ll, 0
   %i.lm = call fastcc noundef zeroext i1 @_ZL13setWillReturnRN4llvm8FunctionE(ptr noundef nonnull align 8 dereferenceable(140) %0)
-  %13 = or i1 %i.lm, %12
-  %14 = zext i1 %13 to i8
+  %13 = zext i1 %i.lm to i8
+  %14 = or i8 %i.ll, %13
   br label %bb.el
 
 bb.ae:                                            ; preds = %bb.g
@@ -625,14 +625,15 @@ bb.ak:                                            ; preds = %bb.aj, %bb.g
   %i.po = call fastcc noundef zeroext i1 @_ZL15setDoesNotAliasRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 1)
   %i.pp = zext i1 %i.po to i8
   %i.pq = or i8 %i.pn, %i.pp
-  %15 = icmp ne i8 %i.pq, 0
-  %16 = call fastcc noundef zeroext i1 @_ZL17setDoesNotCaptureRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 1)
-  %17 = or i1 %16, %15
+  %15 = call fastcc noundef zeroext i1 @_ZL17setDoesNotCaptureRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 1)
+  %16 = zext i1 %15 to i8
+  %17 = or i8 %i.pq, %16
   %i.pr = call fastcc noundef zeroext i1 @_ZL18setOnlyReadsMemoryRN4llvm8FunctionEj(ptr noundef nonnull align 8 dereferenceable(140) %0, i32 noundef 1)
-  %18 = or i1 %i.pr, %17
+  %18 = zext i1 %i.pr to i8
+  %19 = or i8 %17, %18
   %i.ps = call fastcc noundef zeroext i1 @_ZL14setDoesNotSyncRN4llvm8FunctionE(ptr noundef nonnull align 8 dereferenceable(140) %0)
-  %19 = or i1 %i.ps, %18
-  %20 = zext i1 %19 to i8
+  %20 = zext i1 %i.ps to i8
+  %21 = or i8 %19, %20
   br label %bb.el
 
 bb.al:                                            ; preds = %bb.g
@@ -1035,16 +1036,16 @@ bb.ek:                                            ; preds = %bb.ej, %bb.g, %bb.g
   %i.ayv = call fastcc noundef zeroext i1 @_ZL13setWillReturnRN4llvm8FunctionE(ptr noundef nonnull align 8 dereferenceable(140) %0)
   %i.ayw = zext i1 %i.ayv to i8
   %i.ayx = or i8 %i.ayu, %i.ayw
-  %21 = icmp ne i8 %i.ayx, 0
   %22 = call fastcc noundef zeroext i1 @_ZL29setOnlyWritesArgMemOrErrnoMemRN4llvm8FunctionE(ptr noundef nonnull align 8 dereferenceable(140) %0)
-  %23 = or i1 %22, %21
+  %23 = zext i1 %22 to i8
+  %24 = or i8 %i.ayx, %23
   %i.ayy = call fastcc noundef zeroext i1 @_ZL14setDoesNotSyncRN4llvm8FunctionE(ptr noundef nonnull align 8 dereferenceable(140) %0)
-  %24 = or i1 %i.ayy, %23
-  %25 = zext i1 %24 to i8
+  %25 = zext i1 %i.ayy to i8
+  %26 = or i8 %24, %25
   br label %bb.el
 
 bb.el:                                            ; preds = %bb.g, %bb.ek, %_ZL13setWillReturnRN4llvm8FunctionE.exit1192, %_ZL14setDoesNotSyncRN4llvm8FunctionE.exit, %bb.du, %bb.ds, %bb.dr, %bb.dq, %bb.dn, %bb.dm, %bb.dl, %bb.dk, %bb.dj, %bb.di, %bb.dh, %bb.dg, %bb.df, %bb.de, %bb.dd, %bb.dc, %bb.db, %bb.cz, %bb.cy, %bb.cx, %bb.cw, %bb.cv, %bb.cu, %bb.ct, %bb.cs, %bb.cr, %bb.cq, %bb.cp, %bb.co, %bb.cn, %bb.cm, %bb.cl, %bb.ck, %bb.cj, %bb.ci, %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd, %bb.cc, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bx, %bb.bw, %bb.bv, %bb.bu, %bb.bt, %bb.bs, %bb.br, %bb.bq, %bb.bp, %bb.bo, %bb.bn, %bb.bm, %bb.bl, %bb.bk, %bb.bj, %bb.bi, %bb.bh, %bb.bg, %bb.bf, %bb.be, %bb.bd, %bb.bc, %bb.bb, %bb.ba, %bb.az, %bb.ay, %bb.ax, %bb.aw, %bb.av, %bb.au, %bb.at, %bb.as, %bb.ar, %bb.aq, %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.al, %bb.ak, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %.thread1238, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.k, %bb.j, %bb.i, %bb.h
-  %.11 = phi i8 [ %.0, %bb.g ], [ %i.aq, %bb.h ], [ %i.bd, %bb.i ], [ %i.bo, %bb.j ], [ %i.cj, %bb.k ], [ %8, %bb.m ], [ %i.du, %bb.n ], [ %i.el, %bb.o ], [ %i.ey, %bb.p ], [ %i.fn, %bb.q ], [ %i.fy, %bb.r ], [ %i.gh, %bb.s ], [ %i.go, %bb.t ], [ %11, %bb.v ], [ %i.hv, %bb.w ], [ %i.ii, %bb.x ], [ %i.ix, %bb.y ], [ %i.jm, %bb.z ], [ %i.jz, %bb.aa ], [ %i.kg, %bb.ab ], [ %14, %.thread1238 ], [ %i.md, %bb.ae ], [ %i.mq, %bb.af ], [ %i.nf, %bb.ag ], [ %i.oc, %bb.ah ], [ %i.ov, %bb.ai ], [ %20, %bb.ak ], [ %i.ql, %bb.al ], [ %i.qu, %bb.am ], [ %i.rd, %bb.an ], [ %i.sd, %bb.ao ], [ %i.tc, %bb.ap ], [ %i.th, %bb.aq ], [ %i.to, %bb.ar ], [ %i.tx, %bb.as ], [ %i.uk, %bb.at ], [ %i.uv, %bb.au ], [ %i.vc, %bb.av ], [ %i.vv, %bb.aw ], [ %i.wm, %bb.ax ], [ %i.xb, %bb.ay ], [ %i.xv, %bb.az ], [ %i.ye, %bb.ba ], [ %i.yl, %bb.bb ], [ %i.yy, %bb.bc ], [ %i.zh, %bb.bd ], [ %i.zw, %bb.be ], [ %i.aah, %bb.bf ], [ %i.aao, %bb.bg ], [ %i.abi, %bb.bh ], [ %i.abp, %bb.bi ], [ %i.aby, %bb.bj ], [ %i.acf, %bb.bk ], [ %i.acu, %bb.bl ], [ %i.adb, %bb.bm ], [ %i.adk, %bb.bn ], [ %i.adv, %bb.bo ], [ %i.aeg, %bb.bp ], [ %i.aer, %bb.bq ], [ %i.afc, %bb.br ], [ %i.afl, %bb.bs ], [ %i.afs, %bb.bt ], [ %i.afz, %bb.bu ], [ %i.agg, %bb.bv ], [ %i.agp, %bb.bw ], [ %i.agu, %bb.bx ], [ %i.ahb, %bb.by ], [ %i.ahk, %bb.bz ], [ %i.ahr, %bb.ca ], [ %i.ahy, %bb.cb ], [ %i.aih, %bb.cc ], [ %i.aiq, %bb.cd ], [ %i.ajd, %bb.ce ], [ %i.ajk, %bb.cf ], [ %i.ajt, %bb.cg ], [ %i.ajy, %bb.ch ], [ %i.akf, %bb.ci ], [ %i.akk, %bb.cj ], [ %i.akz, %bb.ck ], [ %i.alg, %bb.cl ], [ %i.alp, %bb.cm ], [ %i.amc, %bb.cn ], [ %i.amn, %bb.co ], [ %i.amw, %bb.cp ], [ %i.anh, %bb.cq ], [ %i.ans, %bb.cr ], [ %i.anz, %bb.cs ], [ %i.aok, %bb.ct ], [ %i.aor, %bb.cu ], [ %i.aoy, %bb.cv ], [ %i.apf, %bb.cw ], [ %i.apq, %bb.cx ], [ %i.apz, %bb.cy ], [ %i.aqe, %bb.cz ], [ %i.aqw, %bb.db ], [ %i.arf, %bb.dc ], [ %i.arm, %bb.dd ], [ %i.art, %bb.de ], [ %i.asc, %bb.df ], [ %i.asn, %bb.dg ], [ %i.ata, %bb.dh ], [ %i.atp, %bb.di ], [ %i.atw, %bb.dj ], [ %i.aud, %bb.dk ], [ %i.auk, %bb.dl ], [ %i.aur, %bb.dm ], [ %i.ava, %bb.dn ], [ %i.avz, %bb.dq ], [ %i.awg, %bb.dr ], [ %i.awl, %bb.ds ], [ %i.awy, %bb.du ], [ %i.axl, %_ZL14setDoesNotSyncRN4llvm8FunctionE.exit ], [ %i.aya, %_ZL13setWillReturnRN4llvm8FunctionE.exit1192 ], [ %25, %bb.ek ] ; 3 uses
+  %.11 = phi i8 [ %.0, %bb.g ], [ %i.aq, %bb.h ], [ %i.bd, %bb.i ], [ %i.bo, %bb.j ], [ %i.cj, %bb.k ], [ %10, %bb.m ], [ %i.du, %bb.n ], [ %i.el, %bb.o ], [ %i.ey, %bb.p ], [ %i.fn, %bb.q ], [ %i.fy, %bb.r ], [ %i.gh, %bb.s ], [ %i.go, %bb.t ], [ %12, %bb.v ], [ %i.hv, %bb.w ], [ %i.ii, %bb.x ], [ %i.ix, %bb.y ], [ %i.jm, %bb.z ], [ %i.jz, %bb.aa ], [ %i.kg, %bb.ab ], [ %14, %.thread1238 ], [ %i.md, %bb.ae ], [ %i.mq, %bb.af ], [ %i.nf, %bb.ag ], [ %i.oc, %bb.ah ], [ %i.ov, %bb.ai ], [ %21, %bb.ak ], [ %i.ql, %bb.al ], [ %i.qu, %bb.am ], [ %i.rd, %bb.an ], [ %i.sd, %bb.ao ], [ %i.tc, %bb.ap ], [ %i.th, %bb.aq ], [ %i.to, %bb.ar ], [ %i.tx, %bb.as ], [ %i.uk, %bb.at ], [ %i.uv, %bb.au ], [ %i.vc, %bb.av ], [ %i.vv, %bb.aw ], [ %i.wm, %bb.ax ], [ %i.xb, %bb.ay ], [ %i.xv, %bb.az ], [ %i.ye, %bb.ba ], [ %i.yl, %bb.bb ], [ %i.yy, %bb.bc ], [ %i.zh, %bb.bd ], [ %i.zw, %bb.be ], [ %i.aah, %bb.bf ], [ %i.aao, %bb.bg ], [ %i.abi, %bb.bh ], [ %i.abp, %bb.bi ], [ %i.aby, %bb.bj ], [ %i.acf, %bb.bk ], [ %i.acu, %bb.bl ], [ %i.adb, %bb.bm ], [ %i.adk, %bb.bn ], [ %i.adv, %bb.bo ], [ %i.aeg, %bb.bp ], [ %i.aer, %bb.bq ], [ %i.afc, %bb.br ], [ %i.afl, %bb.bs ], [ %i.afs, %bb.bt ], [ %i.afz, %bb.bu ], [ %i.agg, %bb.bv ], [ %i.agp, %bb.bw ], [ %i.agu, %bb.bx ], [ %i.ahb, %bb.by ], [ %i.ahk, %bb.bz ], [ %i.ahr, %bb.ca ], [ %i.ahy, %bb.cb ], [ %i.aih, %bb.cc ], [ %i.aiq, %bb.cd ], [ %i.ajd, %bb.ce ], [ %i.ajk, %bb.cf ], [ %i.ajt, %bb.cg ], [ %i.ajy, %bb.ch ], [ %i.akf, %bb.ci ], [ %i.akk, %bb.cj ], [ %i.akz, %bb.ck ], [ %i.alg, %bb.cl ], [ %i.alp, %bb.cm ], [ %i.amc, %bb.cn ], [ %i.amn, %bb.co ], [ %i.amw, %bb.cp ], [ %i.anh, %bb.cq ], [ %i.ans, %bb.cr ], [ %i.anz, %bb.cs ], [ %i.aok, %bb.ct ], [ %i.aor, %bb.cu ], [ %i.aoy, %bb.cv ], [ %i.apf, %bb.cw ], [ %i.apq, %bb.cx ], [ %i.apz, %bb.cy ], [ %i.aqe, %bb.cz ], [ %i.aqw, %bb.db ], [ %i.arf, %bb.dc ], [ %i.arm, %bb.dd ], [ %i.art, %bb.de ], [ %i.asc, %bb.df ], [ %i.asn, %bb.dg ], [ %i.ata, %bb.dh ], [ %i.atp, %bb.di ], [ %i.atw, %bb.dj ], [ %i.aud, %bb.dk ], [ %i.auk, %bb.dl ], [ %i.aur, %bb.dm ], [ %i.ava, %bb.dn ], [ %i.avz, %bb.dq ], [ %i.awg, %bb.dr ], [ %i.awl, %bb.ds ], [ %i.awy, %bb.du ], [ %i.axl, %_ZL14setDoesNotSyncRN4llvm8FunctionE.exit ], [ %i.aya, %_ZL13setWillReturnRN4llvm8FunctionE.exit1192 ], [ %26, %bb.ek ] ; 3 uses
   %i.ayz = load i32, ptr %i.a, align 4, !tbaa !16
   %i.aza = call noundef zeroext i1 @_ZN4llvm17isLibFreeFunctionEPKNS_8FunctionENS_7LibFuncE(ptr noundef nonnull %0, i32 noundef %i.ayz) #7
   br i1 %i.aza, label %bb.ep, label %bb.em

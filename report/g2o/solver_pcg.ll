@@ -205,7 +205,7 @@ _ZN5Eigen9DenseBaseINS_5BlockINS_3RefINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0E
 .lr.ph.i.i.i.i.i.i59.preheader.preheader:         ; preds = %.preheader
   %min.iters.check = icmp ugt i64 %i.br, 5
   %ident.check.not = icmp eq i64 %i.bz, 1
-  %or.cond264 = select i1 %min.iters.check, i1 %ident.check.not, i1 false
+  %or.cond264 = and i1 %min.iters.check, %ident.check.not
   %n.vec = and i64 %i.br, 9223372036854775804     ; 3 uses
   %cmp.n = icmp eq i64 %i.br, %n.vec
   %i.er = sub i64 %i.bn, %.sroa.speculated

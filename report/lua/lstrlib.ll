@@ -205,50 +205,15 @@ copywithendian.exit:                              ; preds = %.preheader, %bb.j
   br label %bb.y
 
 bb.k:                                             ; preds = %bb.g
-  %i.ar = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.ab ; 9 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.ab ; 2 uses
   %i.as = load i32, ptr %i.q, align 8, !tbaa !49
   %i.at = icmp eq i32 %i.as, 1
   br i1 %i.at, label %bb.l, label %.preheader91
 
 .preheader91:                                     ; preds = %bb.k
-  %2 = getelementptr inbounds nuw i8, ptr %i.ar, i64 1
-  %3 = load i8, ptr %i.ar, align 1, !tbaa !13
-  %.7.insert.ext135 = zext i8 %3 to i64
-  %.7.insert.shift136 = shl nuw i64 %.7.insert.ext135, 56
-  %4 = getelementptr inbounds nuw i8, ptr %i.ar, i64 2
-  %5 = load i8, ptr %2, align 1, !tbaa !13
-  %.6.insert.ext130 = zext i8 %5 to i64
-  %.6.insert.shift131 = shl nuw nsw i64 %.6.insert.ext130, 48
-  %.6.insert.insert133 = or disjoint i64 %.7.insert.shift136, %.6.insert.shift131
-  %6 = getelementptr inbounds nuw i8, ptr %i.ar, i64 3
-  %7 = load i8, ptr %4, align 1, !tbaa !13
-  %.5.insert.ext125 = zext i8 %7 to i64
-  %.5.insert.shift126 = shl nuw nsw i64 %.5.insert.ext125, 40
-  %.5.insert.insert128 = or disjoint i64 %.6.insert.insert133, %.5.insert.shift126
-  %8 = getelementptr inbounds nuw i8, ptr %i.ar, i64 4
-  %9 = load i8, ptr %6, align 1, !tbaa !13
-  %.4.insert.ext120 = zext i8 %9 to i64
-  %.4.insert.shift121 = shl nuw nsw i64 %.4.insert.ext120, 32
-  %.4.insert.insert123 = or disjoint i64 %.5.insert.insert128, %.4.insert.shift121
-  %10 = getelementptr inbounds nuw i8, ptr %i.ar, i64 5
-  %11 = load i8, ptr %8, align 1, !tbaa !13
-  %.3.insert.ext115 = zext i8 %11 to i64
-  %.3.insert.shift116 = shl nuw nsw i64 %.3.insert.ext115, 24
-  %.3.insert.insert118 = or disjoint i64 %.4.insert.insert123, %.3.insert.shift116
-  %12 = getelementptr inbounds nuw i8, ptr %i.ar, i64 6
-  %13 = load i8, ptr %10, align 1, !tbaa !13
-  %.2.insert.ext110 = zext i8 %13 to i64
-  %.2.insert.shift111 = shl nuw nsw i64 %.2.insert.ext110, 16
-  %14 = getelementptr inbounds nuw i8, ptr %i.ar, i64 7
-  %15 = load i8, ptr %12, align 1, !tbaa !13
-  %.1.insert.ext105 = zext i8 %15 to i64
-  %.1.insert.shift106 = shl nuw nsw i64 %.1.insert.ext105, 8
-  %.1.insert.mask107 = or disjoint i64 %.3.insert.insert118, %.2.insert.shift111
-  %16 = load i8, ptr %14, align 1, !tbaa !13
-  %.0.insert.ext101 = zext i8 %16 to i64
-  %.0.insert.mask102 = or i64 %.1.insert.mask107, %.1.insert.shift106
-  %.0.insert.insert103 = or i64 %.0.insert.mask102, %.0.insert.ext101
-  %i.au = bitcast i64 %.0.insert.insert103 to double
+  %2 = load i64, ptr %i.ar, align 1
+  %3 = call i64 @llvm.bswap.i64(i64 %2)
+  %i.au = bitcast i64 %3 to double
   br label %copywithendian.exit69
 
 bb.l:                                             ; preds = %bb.k
@@ -261,50 +226,15 @@ copywithendian.exit69:                            ; preds = %.preheader91, %bb.l
   br label %bb.y
 
 bb.m:                                             ; preds = %bb.g
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.ab ; 9 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.f, i64 %i.ab ; 2 uses
   %i.ax = load i32, ptr %i.q, align 8, !tbaa !49
   %i.ay = icmp eq i32 %i.ax, 1
   br i1 %i.ay, label %bb.n, label %.preheader92
 
 .preheader92:                                     ; preds = %bb.m
-  %17 = getelementptr inbounds nuw i8, ptr %i.aw, i64 1
-  %18 = load i8, ptr %i.aw, align 1, !tbaa !13
-  %.7.insert.ext = zext i8 %18 to i64
-  %.7.insert.shift = shl nuw i64 %.7.insert.ext, 56
-  %19 = getelementptr inbounds nuw i8, ptr %i.aw, i64 2
-  %20 = load i8, ptr %17, align 1, !tbaa !13
-  %.6.insert.ext = zext i8 %20 to i64
-  %.6.insert.shift = shl nuw nsw i64 %.6.insert.ext, 48
-  %.6.insert.insert = or disjoint i64 %.7.insert.shift, %.6.insert.shift
-  %21 = getelementptr inbounds nuw i8, ptr %i.aw, i64 3
-  %22 = load i8, ptr %19, align 1, !tbaa !13
-  %.5.insert.ext = zext i8 %22 to i64
-  %.5.insert.shift = shl nuw nsw i64 %.5.insert.ext, 40
-  %.5.insert.insert = or disjoint i64 %.6.insert.insert, %.5.insert.shift
-  %23 = getelementptr inbounds nuw i8, ptr %i.aw, i64 4
-  %24 = load i8, ptr %21, align 1, !tbaa !13
-  %.4.insert.ext = zext i8 %24 to i64
-  %.4.insert.shift = shl nuw nsw i64 %.4.insert.ext, 32
-  %.4.insert.insert = or disjoint i64 %.5.insert.insert, %.4.insert.shift
-  %25 = getelementptr inbounds nuw i8, ptr %i.aw, i64 5
-  %26 = load i8, ptr %23, align 1, !tbaa !13
-  %.3.insert.ext = zext i8 %26 to i64
-  %.3.insert.shift = shl nuw nsw i64 %.3.insert.ext, 24
-  %.3.insert.insert = or disjoint i64 %.4.insert.insert, %.3.insert.shift
-  %27 = getelementptr inbounds nuw i8, ptr %i.aw, i64 6
-  %28 = load i8, ptr %25, align 1, !tbaa !13
-  %.2.insert.ext = zext i8 %28 to i64
-  %.2.insert.shift = shl nuw nsw i64 %.2.insert.ext, 16
-  %29 = getelementptr inbounds nuw i8, ptr %i.aw, i64 7
-  %30 = load i8, ptr %27, align 1, !tbaa !13
-  %.1.insert.ext = zext i8 %30 to i64
-  %.1.insert.shift = shl nuw nsw i64 %.1.insert.ext, 8
-  %.1.insert.mask = or disjoint i64 %.3.insert.insert, %.2.insert.shift
-  %31 = load i8, ptr %29, align 1, !tbaa !13
-  %.0.insert.ext = zext i8 %31 to i64
-  %.0.insert.mask = or i64 %.1.insert.mask, %.1.insert.shift
-  %.0.insert.insert = or i64 %.0.insert.mask, %.0.insert.ext
-  %i.az = bitcast i64 %.0.insert.insert to double
+  %4 = load i64, ptr %i.aw, align 1
+  %5 = call i64 @llvm.bswap.i64(i64 %4)
+  %i.az = bitcast i64 %5 to double
   br label %copywithendian.exit75
 
 bb.n:                                             ; preds = %bb.m
@@ -377,7 +307,7 @@ bb.p:                                             ; preds = %bb.g
 
 .lr.ph.split.us.i.4:                              ; preds = %.lr.ph.split.us.i.3
   %indvars.iv.next52.i.3 = add nsw i64 %i.bi, -4
-  %i.ch = shl i64 %i.cg, 8
+  %i.ch = shl nuw nsw i64 %i.cg, 8
   %i.ci = sub nsw i64 %i.bh, %indvars.iv.next52.i.3
   %i.cj = getelementptr inbounds i8, ptr %i.bd, i64 %i.ci
   %i.ck = load i8, ptr %i.cj, align 1, !tbaa !13
@@ -388,7 +318,7 @@ bb.p:                                             ; preds = %bb.g
 
 .lr.ph.split.us.i.5:                              ; preds = %.lr.ph.split.us.i.4
   %indvars.iv.next52.i.4 = add nsw i64 %i.bi, -5
-  %i.co = shl i64 %i.cm, 8
+  %i.co = shl nuw nsw i64 %i.cm, 8
   %i.cp = sub nsw i64 %i.bh, %indvars.iv.next52.i.4
   %i.cq = getelementptr inbounds i8, ptr %i.bd, i64 %i.cp
   %i.cr = load i8, ptr %i.cq, align 1, !tbaa !13
@@ -399,7 +329,7 @@ bb.p:                                             ; preds = %bb.g
 
 .lr.ph.split.us.i.6:                              ; preds = %.lr.ph.split.us.i.5
   %indvars.iv.next52.i.5 = add nsw i64 %i.bi, -6
-  %i.cu = shl i64 %i.ct, 8
+  %i.cu = shl nuw nsw i64 %i.ct, 8
   %i.cv = sub nsw i64 %i.bh, %indvars.iv.next52.i.5
   %i.cw = getelementptr inbounds i8, ptr %i.bd, i64 %i.cv
   %i.cx = load i8, ptr %i.cw, align 1, !tbaa !13
@@ -457,7 +387,7 @@ bb.p:                                             ; preds = %bb.g
   br i1 %.not180, label %._crit_edge.i.thread, label %.lr.ph.split.i.4
 
 .lr.ph.split.i.4:                                 ; preds = %.lr.ph.split.i.3
-  %i.ef = shl i64 %i.ee, 8
+  %i.ef = shl nuw nsw i64 %i.ee, 8
   %i.eg = getelementptr i8, ptr %i.bd, i64 %i.bi
   %i.eh = getelementptr i8, ptr %i.eg, i64 -5
   %i.ei = load i8, ptr %i.eh, align 1, !tbaa !13
@@ -467,7 +397,7 @@ bb.p:                                             ; preds = %bb.g
   br i1 %i.el, label %.lr.ph.split.i.5, label %._crit_edge.i.thread
 
 .lr.ph.split.i.5:                                 ; preds = %.lr.ph.split.i.4
-  %i.em = shl i64 %i.ek, 8
+  %i.em = shl nuw nsw i64 %i.ek, 8
   %i.en = getelementptr i8, ptr %i.bd, i64 %i.bi
   %i.eo = getelementptr i8, ptr %i.en, i64 -6
   %i.ep = load i8, ptr %i.eo, align 1, !tbaa !13
@@ -477,7 +407,7 @@ bb.p:                                             ; preds = %bb.g
   br i1 %.not181, label %._crit_edge.i.thread, label %.lr.ph.split.i.6
 
 .lr.ph.split.i.6:                                 ; preds = %.lr.ph.split.i.5
-  %i.es = shl i64 %i.er, 8
+  %i.es = shl nuw nsw i64 %i.er, 8
   %i.et = getelementptr i8, ptr %i.bd, i64 %i.bi
   %i.eu = getelementptr i8, ptr %i.et, i64 -7
   %i.ev = load i8, ptr %i.eu, align 1, !tbaa !13
@@ -880,7 +810,7 @@ bb.a:
 
 .lr.ph.split.us.4:                                ; preds = %.lr.ph.split.us.3
   %indvars.iv.next52.3 = add nsw i64 %i.c, -4
-  %i.ab = shl i64 %i.z, 8
+  %i.ab = shl nuw nsw i64 %i.z, 8
   %i.ac = sub nsw i64 %i.b, %indvars.iv.next52.3
   %i.ad = getelementptr inbounds i8, ptr %1, i64 %i.ac
   %i.ae = load i8, ptr %i.ad, align 1, !tbaa !13
@@ -891,7 +821,7 @@ bb.a:
 
 .lr.ph.split.us.5:                                ; preds = %.lr.ph.split.us.4
   %indvars.iv.next52.4 = add nsw i64 %i.c, -5
-  %i.ah = shl i64 %i.ag, 8
+  %i.ah = shl nuw nsw i64 %i.ag, 8
   %i.ai = sub nsw i64 %i.b, %indvars.iv.next52.4
   %i.aj = getelementptr inbounds i8, ptr %1, i64 %i.ai
   %i.ak = load i8, ptr %i.aj, align 1, !tbaa !13
@@ -902,7 +832,7 @@ bb.a:
 
 .lr.ph.split.us.6:                                ; preds = %.lr.ph.split.us.5
   %indvars.iv.next52.5 = add nsw i64 %i.c, -6
-  %i.ao = shl i64 %i.am, 8
+  %i.ao = shl nuw nsw i64 %i.am, 8
   %i.ap = sub nsw i64 %i.b, %indvars.iv.next52.5
   %i.aq = getelementptr inbounds i8, ptr %1, i64 %i.ap
   %i.ar = load i8, ptr %i.aq, align 1, !tbaa !13
@@ -960,7 +890,7 @@ bb.a:
   br i1 %i.bx, label %.lr.ph.split.4, label %._crit_edge
 
 .lr.ph.split.4:                                   ; preds = %.lr.ph.split.3
-  %i.by = shl i64 %i.bw, 8
+  %i.by = shl nuw nsw i64 %i.bw, 8
   %i.bz = getelementptr i8, ptr %1, i64 %i.c
   %i.ca = getelementptr i8, ptr %i.bz, i64 -5
   %i.cb = load i8, ptr %i.ca, align 1, !tbaa !13
@@ -970,7 +900,7 @@ bb.a:
   br i1 %.not73, label %._crit_edge, label %.lr.ph.split.5
 
 .lr.ph.split.5:                                   ; preds = %.lr.ph.split.4
-  %i.ce = shl i64 %i.cd, 8
+  %i.ce = shl nuw nsw i64 %i.cd, 8
   %i.cf = getelementptr i8, ptr %1, i64 %i.c
   %i.cg = getelementptr i8, ptr %i.cf, i64 -6
   %i.ch = load i8, ptr %i.cg, align 1, !tbaa !13
@@ -980,7 +910,7 @@ bb.a:
   br i1 %i.ck, label %.lr.ph.split.6, label %._crit_edge
 
 .lr.ph.split.6:                                   ; preds = %.lr.ph.split.5
-  %i.cl = shl i64 %i.cj, 8
+  %i.cl = shl nuw nsw i64 %i.cj, 8
   %i.cm = getelementptr i8, ptr %1, i64 %i.c
   %i.cn = getelementptr i8, ptr %i.cm, i64 -7
   %i.co = load i8, ptr %i.cn, align 1, !tbaa !13

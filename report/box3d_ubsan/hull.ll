@@ -204,11 +204,10 @@ bb.f:                                             ; preds = %bb.d
   %i.al = shl nuw nsw i64 %i.ak, 3
   %i.am = add nuw nsw i64 %i.aj, %i.al            ; 3 uses
   %i.an = shl nuw nsw i64 %i.ak, 5
-  %i.ao = add nuw nsw i64 %i.am, %i.an
-  %4 = and i64 %i.ao, -8                          ; 3 uses
+  %i.ao = add nuw nsw i64 %i.am, %i.an            ; 3 uses
   %i.ap = zext nneg i32 %1 to i64
   %i.aq = mul nuw nsw i64 %i.ap, 12
-  %i.ar = add nuw nsw i64 %4, %i.aq               ; 6 uses
+  %i.ar = add nuw nsw i64 %i.ao, %i.aq            ; 6 uses
   %i.as = tail call ptr @b3Alloc(i64 noundef %i.ar) #14 ; 15 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(384) %3, i8 0, i64 384, i1 false)
@@ -322,7 +321,7 @@ b3HullBuilder_Init.exit:                          ; preds = %bb.p
   store ptr %i.cm, ptr %i.cn, align 8, !tbaa !52
   %i.co = getelementptr inbounds nuw i8, ptr %3, i64 368
   store i32 %i.x, ptr %i.co, align 8, !tbaa !174
-  %i.cp = add i64 %4, %i.az, !nosanitize !12      ; 2 uses
+  %i.cp = add i64 %i.ao, %i.az, !nosanitize !12   ; 2 uses
   %i.cq = icmp uge i64 %i.cp, %i.az, !nosanitize !12
   %i.cr = and i1 %i.cq, %i.ba
   br i1 %i.cr, label %bb.s, label %bb.r, !prof !13, !nosanitize !12
@@ -332,7 +331,7 @@ bb.r:                                             ; preds = %b3HullBuilder_Init.
   unreachable, !nosanitize !12
 
 bb.s:                                             ; preds = %b3HullBuilder_Init.exit
-  %i.cs = getelementptr inbounds nuw i8, ptr %i.as, i64 %4
+  %i.cs = getelementptr inbounds nuw i8, ptr %i.as, i64 %i.ao
   %i.ct = call fastcc zeroext i1 @b3HullBuilder_Construct(ptr noundef %3, ptr noundef %0, i32 noundef %1, i32 noundef %i.k, <2 x float> %.sroa.0190.0.copyload, float %.sroa.4.0.copyload, ptr noundef nonnull %i.cs)
   br i1 %i.ct, label %bb.u, label %bb.t
 
@@ -678,7 +677,7 @@ bb.bn:                                            ; preds = %bb.bm
 bb.bo:                                            ; preds = %bb.bm
   %i.he = mul nuw nsw i32 %i.fv, 12
   %i.hf = zext nneg i32 %i.he to i64
-  %i.hg = add i64 %.fr1524, %i.hf                 ; 3 uses
+  %i.hg = add nsw i64 %.fr1524, %i.hf             ; 3 uses
   %i.hh = call ptr @b3Alloc(i64 noundef %i.hg) #14
   %.fr = freeze ptr %i.hh                         ; 24 uses
   %.not266 = icmp eq ptr %.fr, null, !nosanitize !12

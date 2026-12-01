@@ -206,8 +206,7 @@ _ZN4time4date4Date12previous_day17hc52982cc18842e31E.exit.i: ; preds = %bb.h
   %.sroa.3.0.insert.shift.i.i.i = shl nuw nsw i64 %.sroa.016.1.i.i59, 40
   %.sroa.3.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.4.0.insert.shift.i.i.i, %.sroa.3.0.insert.shift.i.i.i
   %.sroa.2.0.insert.ext.i.i.i = shl nuw nsw i64 %.sroa.09.150.i.i4855, 32
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.sroa.2.0.insert.ext.i.i.i, 1095216660480
-  %.sroa.2.0.insert.insert.i.i.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i.i, %.sroa.3.0.insert.insert.i.i.i
+  %.sroa.2.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.2.0.insert.ext.i.i.i, %.sroa.3.0.insert.insert.i.i.i
   br label %bb.o
 
 _ZN4time4time4Time17adjusting_add_std17hf0195822e7fec443E.exit.i.thread: ; preds = %bb.a
@@ -610,7 +609,7 @@ bb.bo:                                            ; preds = %bb.bl
   %.lhs.trunc20.i.i.i.i.i = trunc nuw nsw i32 %i.ii to i16
   %i.ij = udiv i16 %.lhs.trunc20.i.i.i.i.i, 60
   %i.ik = urem i32 %.lhs.trunc.i.i.i.i.i, 60
-  %i.il = icmp ult i64 %spec.select.i.i.i.i.i.i, 86400
+  %i.il = icmp samesign ult i64 %spec.select.i.i.i.i.i.i, 86400
   call void @llvm.assume(i1 %i.il), !noalias !75243
   %i.im = icmp slt i128 %.decomposed, 0
   %i.in = add nsw i128 %.decomposed, 1000000000
@@ -1013,8 +1012,7 @@ bb.hk:                                            ; preds = %bb.hf
   %.sroa.0100.5.insert.ext.i.i = shl i64 %i.wl, 40
   %.sroa.0100.5.insert.shift.i.i = and i64 %.sroa.0100.5.insert.ext.i.i, 69269232549888
   %.sroa.0100.6.insert.ext.i.i = shl i64 %i.wi, 48
-  %.sroa.0100.6.insert.shift.i.i = and i64 %.sroa.0100.6.insert.ext.i.i, 8725724278030336
-  %i.xb = or disjoint i64 %.sroa.0100.5.insert.shift.i.i, %.sroa.0100.6.insert.shift.i.i
+  %i.xb = or disjoint i64 %.sroa.0100.5.insert.shift.i.i, %.sroa.0100.6.insert.ext.i.i
   %.sroa.0100.6.insert.insert.i.i = or disjoint i64 %i.xb, %.sroa.0100.4.insert.shift.i.i ; 2 uses
   %i.xc = getelementptr inbounds nuw i8, ptr %i.vk, i64 48
   %i.xd = load i64, ptr %i.xc, align 8, !noalias !75336, !noundef !28 ; 2 uses
@@ -1318,7 +1316,8 @@ bb.it:                                            ; preds = %bb.ir
 
 bb.iu:                                            ; preds = %bb.id
   %.sroa.019.0.insert.ext = and i64 %.sroa.094.1.i, 4294967295
-  %.sroa.019.4.insert.insert = or i64 %.sroa.019.0.insert.ext, %.sroa.6.sroa.0.sroa.0.1.i
+  %.sroa.019.4.insert.shift = and i64 %.sroa.6.sroa.0.sroa.0.1.i, 72057589742960640
+  %.sroa.019.4.insert.insert = or disjoint i64 %.sroa.019.0.insert.ext, %.sroa.019.4.insert.shift
   br label %"_ZN98_$LT$$RF$mut$u20$serde_json..de..Deserializer$LT$R$GT$$u20$as$u20$serde_core..de..Deserializer$GT$15deserialize_any17h008dfca60354c744E.exit"
 
 bb.iv:                                            ; preds = %bb.d

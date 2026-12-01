@@ -183,53 +183,15 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: nounwind uwtable
 define range(i32 -2, 1) i32 @DES_set_key(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1) local_unnamed_addr #2 {
 bb.a:
-  %2 = load i8, ptr %0, align 1, !tbaa !10
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %4 = load <2 x i8>, ptr %3, align 1, !tbaa !10  ; 2 uses
-  %5 = lshr <2 x i8> %4, splat (i8 4)
-  %6 = xor <2 x i8> %5, %4                        ; 2 uses
-  %7 = lshr <2 x i8> %6, splat (i8 2)
-  %8 = xor <2 x i8> %7, %6                        ; 2 uses
-  %9 = lshr <2 x i8> %8, splat (i8 1)
-  %10 = xor <2 x i8> %9, %8
-  %11 = sub <2 x i8> zeroinitializer, %10         ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 3
-  %13 = load i8, ptr %12, align 1, !tbaa !10      ; 2 uses
-  %14 = lshr i8 %13, 4
-  %15 = xor i8 %14, %13                           ; 2 uses
-  %16 = lshr i8 %15, 2
-  %17 = xor i8 %16, %15                           ; 2 uses
-  %18 = lshr i8 %17, 1
-  %19 = xor i8 %18, %17
-  %20 = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %21 = getelementptr inbounds nuw i8, ptr %0, i64 6
-  %22 = load i8, ptr %21, align 1, !tbaa !10
-  %23 = load <2 x i8>, ptr %20, align 1, !tbaa !10
-  %24 = shufflevector <2 x i8> %23, <2 x i8> poison, <4 x i32> <i32 poison, i32 0, i32 1, i32 poison>
-  %25 = insertelement <4 x i8> %24, i8 %2, i64 0
-  %26 = insertelement <4 x i8> %25, i8 %22, i64 3 ; 2 uses
-  %27 = lshr <4 x i8> %26, splat (i8 4)
-  %28 = xor <4 x i8> %27, %26                     ; 2 uses
-  %29 = lshr <4 x i8> %28, splat (i8 2)
-  %30 = xor <4 x i8> %29, %28                     ; 2 uses
-  %31 = lshr <4 x i8> %30, splat (i8 1)
-  %32 = xor <4 x i8> %31, %30
-  %33 = getelementptr inbounds nuw i8, ptr %0, i64 7
-  %34 = load i8, ptr %33, align 1, !tbaa !10      ; 2 uses
-  %35 = lshr i8 %34, 4
-  %36 = xor i8 %35, %34                           ; 2 uses
-  %37 = lshr i8 %36, 2
-  %38 = xor i8 %37, %36                           ; 2 uses
-  %39 = lshr i8 %38, 1
-  %40 = xor i8 %39, %38
-  %i.a = tail call i8 @llvm.vector.reduce.and.v4i8(<4 x i8> %32)
-  %op.rdx = and i8 %i.a, %40
-  %shift = shufflevector <2 x i8> %11, <2 x i8> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop = and <2 x i8> %shift, %11
-  %op.rdx5 = extractelement <2 x i8> %foldExtExtBinop, i64 0
-  %op.rdx6 = and i8 %19, 1
-  %op.rdx7 = and i8 %op.rdx, %op.rdx5
-  %op.rdx8 = and i8 %op.rdx7, %op.rdx6
+  %2 = load <8 x i8>, ptr %0, align 1, !tbaa !10  ; 2 uses
+  %3 = lshr <8 x i8> %2, splat (i8 4)
+  %4 = xor <8 x i8> %3, %2                        ; 2 uses
+  %5 = lshr <8 x i8> %4, splat (i8 2)
+  %6 = xor <8 x i8> %5, %4                        ; 2 uses
+  %7 = lshr <8 x i8> %6, splat (i8 1)
+  %8 = xor <8 x i8> %7, %6
+  %i.a = tail call i8 @llvm.vector.reduce.and.v8i8(<8 x i8> %8)
+  %op.rdx8 = and i8 %i.a, 1
   %sext = add nsw i8 %op.rdx8, -1
   %spec.select = sext i8 %sext to i32
   %i.b = tail call i32 @DES_is_weak_key(ptr noundef nonnull %0)
@@ -632,7 +594,7 @@ bb.a:
 declare i32 @llvm.fshl.i32(i32, i32, i32) #6
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.vector.reduce.and.v4i8(<4 x i8>) #6
+declare i8 @llvm.vector.reduce.and.v8i8(<8 x i8>) #6
 
 attributes #0 = { nofree norecurse nosync nounwind memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

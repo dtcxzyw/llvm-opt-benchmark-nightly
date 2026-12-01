@@ -205,9 +205,9 @@ bb.dq:                                            ; preds = %bb.dp, %bb.do
   %i.sc = call i32 @archive_entry_ctime_is_set(ptr noundef %i.sb) #23
   %.not439.i = icmp eq i32 %i.sc, 0               ; 2 uses
   %i.sd = add nuw nsw i32 %.2399.i, 7
-  %i.se = or i8 %.2361.i, 8
+  %i.se = or disjoint i8 %.2361.i, 8
   %.3400.i = select i1 %.not439.i, i32 %.2399.i, i32 %i.sd ; 5 uses
-  %.3362.i = select i1 %.not439.i, i8 %.2361.i, i8 %i.se ; 2 uses
+  %.3362.i = select i1 %.not439.i, i8 %.2361.i, i8 %i.se ; 3 uses
   %i.sf = load i32, ptr %i.eu, align 8, !tbaa !210
   %i.sg = sub nsw i32 %i.sf, %i.rl
   %i.sh = icmp slt i32 %i.sg, %.3400.i
@@ -234,7 +234,7 @@ bb.dt:                                            ; preds = %bb.ds
   store i8 1, ptr %i.sn, align 1, !tbaa !68
   %i.so = getelementptr inbounds nuw i8, ptr %.20.i, i64 5 ; 2 uses
   store i8 %.3362.i, ptr %i.so, align 1, !tbaa !68
-  %i.sp = zext nneg i8 %.3362.i to i32            ; 4 uses
+  %i.sp = zext nneg i8 %.3362.i to i32            ; 3 uses
   %i.sq = and i32 %i.sp, 1
   %.not441.i = icmp eq i32 %i.sq, 0
   br i1 %.not441.i, label %bb.dv, label %bb.du
@@ -397,8 +397,7 @@ bb.dy:                                            ; preds = %bb.dx
 
 bb.dz:                                            ; preds = %bb.dy, %bb.dx
   %.23.i = phi ptr [ %i.wg, %bb.dy ], [ %.22.i, %bb.dx ] ; 8 uses
-  %12 = and i32 %i.sp, 8
-  %.not444.i = icmp eq i32 %12, 0
+  %.not444.i = icmp samesign ult i8 %.3362.i, 8
   br i1 %.not444.i, label %bb.eb, label %bb.ea
 
 bb.ea:                                            ; preds = %bb.dz

@@ -202,10 +202,10 @@ begin_hunk_0_@_RNvXs_NtNtCs8tMIthlWNBj_6chrono6format10formattingINtB4_13Delayed
   %i.gt = sub nsw i32 %.sroa.0.0.neg.i.i.i, %.pn.i.i.i
   %i.gu = trunc nsw i32 %i.gt to i16
   %.lhs.trunc1.i.i.i = add nsw i16 %i.gu, 6
-  %2 = sdiv i16 %.lhs.trunc1.i.i.i, 7             ; 2 uses
-  %i.gv = trunc nuw nsw i16 %2 to i8              ; 2 uses
+  %2 = udiv i16 %.lhs.trunc1.i.i.i, 7
+  %i.gv = trunc i16 %2 to i8                      ; 3 uses
   %i.gw = udiv i8 %i.gv, 10
-  %i.gx = icmp samesign ult i16 %2, 10
+  %i.gx = icmp samesign ult i8 %i.gv, 10
   %i.gy = add nuw nsw i8 %i.gw, 48
   %i.gz = urem i8 %i.gv, 10
   %i.ha = or disjoint i8 %i.gz, 48

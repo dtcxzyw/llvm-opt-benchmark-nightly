@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = load i64, ptr %i.s, align 8, !tbaa !105
   %i.u = add i64 %i.t, %i.r
   store i64 %i.u, ptr %i.o, align 16, !tbaa !450
-  %i.v = trunc nuw nsw i64 %.028 to i8
+  %i.v = trunc nuw i64 %.028 to i8
   %i.w = getelementptr inbounds nuw i8, ptr %i.o, i64 12
   store i8 %i.v, ptr %i.w, align 4, !tbaa !787
   %i.x = add nuw nsw i64 %.028, 1                 ; 2 uses
@@ -302,7 +302,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = load i64, ptr %i.s, align 8, !tbaa !105
   %i.u = add i64 %i.t, %i.r
   store i64 %i.u, ptr %i.o, align 16, !tbaa !453
-  %i.v = trunc nuw nsw i64 %.028 to i8
+  %i.v = trunc nuw i64 %.028 to i8
   %i.w = getelementptr inbounds nuw i8, ptr %i.o, i64 12
   store i8 %i.v, ptr %i.w, align 4, !tbaa !789
   %i.x = add nuw nsw i64 %.028, 1                 ; 2 uses
@@ -705,7 +705,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = load i64, ptr %i.s, align 8, !tbaa !105
   %i.u = add i64 %i.t, %i.r
   store i64 %i.u, ptr %i.o, align 16, !tbaa !504
-  %i.v = trunc nuw nsw i64 %.035 to i8
+  %i.v = trunc nuw i64 %.035 to i8
   %i.w = getelementptr inbounds nuw i8, ptr %i.o, i64 12
   store i8 %i.v, ptr %i.w, align 4, !tbaa !844
   %i.x = add nuw nsw i64 %.035, 1                 ; 2 uses
@@ -849,7 +849,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = load i64, ptr %i.s, align 8, !tbaa !105
   %i.u = add i64 %i.t, %i.r
   store i64 %i.u, ptr %i.o, align 16, !tbaa !507
-  %i.v = trunc nuw nsw i64 %.035 to i8
+  %i.v = trunc nuw i64 %.035 to i8
   %i.w = getelementptr inbounds nuw i8, ptr %i.o, i64 12
   store i8 %i.v, ptr %i.w, align 4, !tbaa !846
   %i.x = add nuw nsw i64 %.035, 1                 ; 2 uses

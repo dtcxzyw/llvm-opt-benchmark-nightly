@@ -204,13 +204,13 @@ _RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit: ; preds = %bb.m
   %i.dv = fcmp ugt double %i.du, 0.000000e+00
   %i.dw = fcmp ogt double %.sroa.061.0, 1.000000e-30
   %spec.store.select = select i1 %i.dw, double %.sroa.061.0, double 1.000000e-30
-  %.sroa.064.1 = select i1 %i.dv, double %.sroa.064.0, double %spec.store.select ; 4 uses
+  %spec.store.select.fr = freeze double %spec.store.select
+  %.sroa.064.1 = select i1 %i.dv, double %.sroa.064.0, double %spec.store.select.fr ; 4 uses
   %i.dx = fcmp ugt double %.sroa.064.1, %.sroa.058.0
   %i.dy = fmul double %i.dt, %i.dt
   %i.dz = fcmp ugt double %i.dy, %.sroa.058.0
   %or.cond85 = and i1 %i.dz, %i.dx
-  %or.cond85.fr = freeze i1 %or.cond85
-  br i1 %or.cond85.fr, label %_RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit.split.us, label %_RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit.split
+  br i1 %or.cond85, label %_RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit.split.us, label %_RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit.split
 
 _RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit.split.us: ; preds = %_RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit, %.backedge.us
   %.sroa.076.0.us = phi double [ %.sroa.076.0.be.us, %.backedge.us ], [ 1.000000e+00, %_RNvNtNtCs8lmMd0ZksV9_6statrs8function4beta8beta_reg.exit ] ; 2 uses
@@ -613,8 +613,8 @@ bb.a:
   %i.x = fdiv <2 x double> <double f0x3FF0D2A1BF6524BB, double f0xC00BA7ABF7E16B28>, %i.w ; 2 uses
   %i.y = insertelement <8 x double> poison, double %0, i64 0
   %i.z = shufflevector <8 x double> %i.y, <8 x double> poison, <8 x i32> zeroinitializer
-  %i.aa = fsub <8 x double> <double 3.000000e+00, double 4.000000e+00, double 5.000000e+00, double 6.000000e+00, double 7.000000e+00, double 8.000000e+00, double 9.000000e+00, double 1.000000e+01>, %i.z
-  %i.ab = fdiv <8 x double> <double f0x40120C925DE05F43, double f0xC007DCE1A4639489, double f0x3FF0E700A97D3899, double f0xBFC903CF5EC71B4C, double f0x3F9181E3E5002551, double f0xBF42BDA9FC284BE3, double f0x3ED36FB6C5EDE4EB, double f0xBE275D3B35ECD3F3>, %i.aa
+  %i.aa = fsub nnan <8 x double> <double 3.000000e+00, double 4.000000e+00, double 5.000000e+00, double 6.000000e+00, double 7.000000e+00, double 8.000000e+00, double 9.000000e+00, double 1.000000e+01>, %i.z
+  %i.ab = fdiv nnan <8 x double> <double f0x40120C925DE05F43, double f0xC007DCE1A4639489, double f0x3FF0E700A97D3899, double f0xBFC903CF5EC71B4C, double f0x3F9181E3E5002551, double f0xBF42BDA9FC284BE3, double f0x3ED36FB6C5EDE4EB, double f0xBE275D3B35ECD3F3>, %i.aa
   %i.ac = extractelement <2 x double> %i.x, i64 0
   %op.rdx = fadd double %i.ac, f0x3EFA109C2231ECD3
   %i.ad = extractelement <2 x double> %i.x, i64 1

@@ -204,12 +204,13 @@ bb.a:
   %i.ae = add nuw nsw <4 x i32> %i.ad, %i.x
   %i.af = add nuw nsw <4 x i32> %i.ae, %i.v
   %i.ag = add nuw nsw <4 x i32> %i.af, %i.aa
-  %i.ah = add nuw nsw <4 x i32> %i.ag, %i.y
-  %.fr = freeze <4 x i32> %i.ah                   ; 2 uses
-  %2 = and <4 x i32> %.fr, splat (i32 65535)
-  %3 = lshr <4 x i32> %.fr, splat (i32 16)
-  %4 = add nuw nsw <4 x i32> %2, %3
-  store <4 x i32> %4, ptr %1, align 4, !tbaa !8
+  %i.ah = add nuw nsw <4 x i32> %i.ag, %i.y       ; 2 uses
+  %2 = bitcast <4 x i32> %i.ah to <8 x i16>
+  %3 = trunc <4 x i32> %i.ah to <4 x i16>
+  %4 = shufflevector <8 x i16> %2, <8 x i16> poison, <4 x i32> <i32 1, i32 3, i32 5, i32 7>
+  %5 = add nuw nsw <4 x i16> %4, %3
+  %6 = zext nneg <4 x i16> %5 to <4 x i32>
+  store <4 x i32> %6, ptr %1, align 4, !tbaa !8
   ret void
 }
 

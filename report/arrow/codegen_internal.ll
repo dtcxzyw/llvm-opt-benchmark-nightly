@@ -204,7 +204,7 @@ _ZN5arrow9bit_widthENS_4Type4typeE.exit:          ; preds = %.lr.ph135, %switch.
   %.sroa.speculated103 = select i1 %switch.selectcmp.i, i32 %.0120132, i32 %.0118133
   %.sroa.speculated = tail call i32 @llvm.smax.i32(i32 %.0.i, i32 %.sroa.speculated103) ; 2 uses
   %spec.select = select i1 %switch.selectcmp.i, i32 %.sroa.speculated, i32 %.0120132 ; 4 uses
-  %spec.select127 = select i1 %switch.selectcmp.i, i32 %.0118133, i32 %.sroa.speculated ; 5 uses
+  %spec.select127 = select i1 %switch.selectcmp.i, i32 %.0118133, i32 %.sroa.speculated ; 6 uses
   %i.au = add nuw i64 %.039134, 1                 ; 2 uses
   %exitcond143.not = icmp eq i64 %i.au, %2
   br i1 %exitcond143.not, label %._crit_edge, label %.lr.ph135, !llvm.loop !244
@@ -382,17 +382,15 @@ bb.ag:                                            ; preds = %._crit_edge
   br i1 %.not47, label %bb.ai, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
-  %9 = zext nneg i32 %spec.select127 to i64       ; 2 uses
-  %10 = lshr i64 %9, 1
-  %11 = or i64 %10, %9                            ; 2 uses
-  %12 = lshr i64 %11, 2
-  %13 = or i64 %12, %11                           ; 2 uses
-  %14 = lshr i64 %13, 4
-  %15 = or i64 %14, %13                           ; 2 uses
-  %16 = lshr i64 %15, 8
-  %17 = or i64 %16, %15
-  %18 = trunc nuw nsw i64 %17 to i32
-  %i.cx = add nuw nsw i32 %18, 1
+  %9 = lshr i32 %spec.select127, 1
+  %10 = or i32 %9, %spec.select127                ; 2 uses
+  %11 = lshr i32 %10, 2
+  %12 = or i32 %11, %10                           ; 2 uses
+  %13 = lshr i32 %12, 4
+  %14 = or i32 %13, %12                           ; 2 uses
+  %15 = lshr i32 %14, 8
+  %16 = or i32 %15, %14
+  %i.cx = add nuw nsw i32 %16, 1
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah, %bb.ag

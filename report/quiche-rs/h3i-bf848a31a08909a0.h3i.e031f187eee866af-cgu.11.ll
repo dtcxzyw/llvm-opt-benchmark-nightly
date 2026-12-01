@@ -205,7 +205,7 @@ bb.am:                                            ; preds = %bb.al, %bb.ak, %bb.
   br i1 %i.dc, label %.lr.ph.i.i.i.i.i.i.i, label %._crit_edge.i.i.i.i.i.i.i, !dbg !10832
 
 bb.an:                                            ; preds = %bb.ac
-  %switch.tableidx = add i32 %spec.select.i.ph.i.i.i, -8216, !dbg !10848 ; 2 uses
+  %switch.tableidx = add nsw i32 %spec.select.i.ph.i.i.i, -8216, !dbg !10848 ; 2 uses
   %i.dd = icmp ult i32 %switch.tableidx, 6, !dbg !10848
   %switch.maskindex = trunc i32 %switch.tableidx to i8, !dbg !10848
   %switch.shifted = lshr i8 51, %switch.maskindex, !dbg !10848
@@ -582,7 +582,7 @@ bb.cm:                                            ; preds = %bb.cl, %bb.ck, %.th
   br i1 %i.ff, label %_RNCNvNtCs5Tjqocmbzhi_13unicode_width6tables9str_width0CsjfnSKV9Rz3v_3h3i.exit.i.i.i, label %.thread139.i.i.i.i.i, !dbg !10878
 
 bb.cn:                                            ; preds = %bb.ck, %.thread155.i.i.i.i.i, %bb.bs
-  %switch.tableidx47 = add i32 %spec.select.i.ph.i.i.i, -93539, !dbg !10857 ; 4 uses
+  %switch.tableidx47 = add nsw i32 %spec.select.i.ph.i.i.i, -93539, !dbg !10857 ; 4 uses
   %i.fg = icmp ult i32 %switch.tableidx47, 7, !dbg !10857
   %switch.maskindex51 = trunc i32 %switch.tableidx47 to i8, !dbg !10857
   %switch.shifted52 = lshr i8 113, %switch.maskindex51, !dbg !10857
