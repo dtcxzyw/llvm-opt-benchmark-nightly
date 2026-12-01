@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.a
   %.286.lcssa = phi ptr [ %.185, %.loopexit112 ], [ %i.cq, %._crit_edge.loopexit.unr-lcssa ], [ %i.dc, %.lr.ph131.epil.preheader ] ; 3 uses
   %.379.lcssa = phi ptr [ %.278, %.loopexit112 ], [ %i.db, %._crit_edge.loopexit.unr-lcssa ], [ %i.dm, %.lr.ph131.epil.preheader ] ; 3 uses
   %.375.lcssa = phi i32 [ %.274, %.loopexit112 ], [ %.lobit110.1, %._crit_edge.loopexit.unr-lcssa ], [ %.lobit110.epil, %.lr.ph131.epil.preheader ] ; 2 uses
-  %i.dn = sub i32 %., %i.j                        ; 4 uses
+  %i.dn = sub nsw i32 %., %i.j                    ; 4 uses
   %i.do = icmp sgt i32 %i.dn, 0
   br i1 %i.do, label %.lr.ph140.preheader, label %.loopexit
 
