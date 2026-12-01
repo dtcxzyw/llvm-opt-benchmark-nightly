@@ -202,8 +202,7 @@ bb.fp:                                            ; preds = %bb.gh, %bb.fq, %.bo
   %.sroa.0257.11.i = phi i8 [ %.sroa.0257.7.i, %bb.fq ], [ %.sroa.0257.10.i, %bb.gh ], [ %.sroa.0257.10.i, %.body472.i ] ; 5 uses
   %.sroa.0259.11.i = phi i8 [ %.sroa.0259.7.i, %bb.fq ], [ %.sroa.0259.10.i, %bb.gh ], [ %.sroa.0259.10.i, %.body472.i ] ; 5 uses
   %.pn358.i = phi { ptr, i32 } [ %i.ig, %bb.fq ], [ %.pn356.i, %bb.gh ], [ %.pn356.i, %.body472.i ] ; 5 uses
-  %.sroa.0253.11.fr.i = freeze i8 %.sroa.0253.11.i
-  %i.ie = trunc i8 %.sroa.0253.11.fr.i to i1
+  %i.ie = trunc nuw i8 %.sroa.0253.11.i to i1
   br i1 %i.ie, label %switch.early.test1096.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs607s0NAIaWN_7segment5types12SearchParamsEECsl8OoimOLbh_6qdrant.exit488.i
 
 switch.early.test1096.i:                          ; preds = %bb.fp
@@ -606,8 +605,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtBG_
   %.sroa.0230.10.i = phi i8 [ %.sroa.0230.9.i, %bb.ez ], [ %.sroa.0230.9.i, %bb.fx ], [ %.sroa.0230.7.i, %bb.fc ], [ %.sroa.0230.7.i, %bb.fe ] ; 5 uses
   %.sroa.0232.10.i = phi i8 [ %.sroa.0232.9.i, %bb.ez ], [ %.sroa.0232.9.i, %bb.fx ], [ %.sroa.0232.7.i, %bb.fc ], [ %.sroa.0232.7.i, %bb.fe ] ; 5 uses
   %.pn342.i = phi { ptr, i32 } [ %.pn340.i, %bb.ez ], [ %.pn340.i, %bb.fx ], [ %i.hd, %bb.fc ], [ %i.hh, %bb.fe ] ; 5 uses
-  %.sroa.0224.10.fr.i = freeze i8 %.sroa.0224.10.i
-  %i.hf = trunc i8 %.sroa.0224.10.fr.i to i1
+  %i.hf = trunc nuw i8 %.sroa.0224.10.i to i1
   br i1 %i.hf, label %switch.early.test862.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs607s0NAIaWN_7segment5types12SearchParamsEECsl8OoimOLbh_6qdrant.exit457.i
 
 switch.early.test862.i:                           ; preds = %.body439.i
@@ -1010,8 +1008,7 @@ bb.di:                                            ; preds = %bb.dr, %bb.dj, %.bo
   %.sroa.0185.10.i = phi i8 [ %.sroa.0185.8.i, %bb.dj ], [ %.sroa.0185.9.i, %bb.dr ], [ %.sroa.0185.9.i, %.body320.i ] ; 5 uses
   %.sroa.0187.10.i = phi i8 [ %.sroa.0187.8.i, %bb.dj ], [ %.sroa.0187.9.i, %bb.dr ], [ %.sroa.0187.9.i, %.body320.i ] ; 5 uses
   %.pn262.i = phi { ptr, i32 } [ %i.fl, %bb.dj ], [ %.pn260.i, %bb.dr ], [ %.pn260.i, %.body320.i ] ; 5 uses
-  %.sroa.0183.10.fr.i = freeze i8 %.sroa.0183.10.i
-  %i.fj = trunc i8 %.sroa.0183.10.fr.i to i1
+  %i.fj = trunc nuw i8 %.sroa.0183.10.i to i1
   br i1 %i.fj, label %switch.early.test609.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs607s0NAIaWN_7segment5types12SearchParamsEECsl8OoimOLbh_6qdrant.exit329.i
 
 switch.early.test609.i:                           ; preds = %bb.di
@@ -1414,8 +1411,7 @@ bb.fk:                                            ; preds = %bb.gf, %bb.fl, %.bo
   %.sroa.0221.9.i = phi i8 [ %.sroa.0221.5.i, %bb.fl ], [ %.sroa.0221.8.i, %bb.gf ], [ %.sroa.0221.8.i, %.body448.i ] ; 5 uses
   %.sroa.0223.9.i = phi i8 [ %.sroa.0223.5.i, %bb.fl ], [ %.sroa.0223.8.i, %bb.gf ], [ %.sroa.0223.8.i, %.body448.i ] ; 5 uses
   %.pn328.i = phi { ptr, i32 } [ %i.il, %bb.fl ], [ %.pn324.i, %bb.gf ], [ %.pn324.i, %.body448.i ] ; 5 uses
-  %.sroa.0217.9.fr.i = freeze i8 %.sroa.0217.9.i
-  %i.ij = trunc i8 %.sroa.0217.9.fr.i to i1
+  %i.ij = trunc nuw i8 %.sroa.0217.9.i to i1
   br i1 %i.ij, label %switch.early.test1293.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs607s0NAIaWN_7segment5types12SearchParamsEECsl8OoimOLbh_6qdrant.exit472.i
 
 switch.early.test1293.i:                          ; preds = %bb.fk
@@ -1818,8 +1814,7 @@ bb.fu:                                            ; preds = %bb.gp, %bb.fv, %.bo
   %.sroa.0254.9.i = phi i8 [ %.sroa.0254.5.i, %bb.fv ], [ %.sroa.0254.8.i, %bb.gp ], [ %.sroa.0254.8.i, %.body468.i ] ; 5 uses
   %.sroa.0256.9.i = phi i8 [ %.sroa.0256.5.i, %bb.fv ], [ %.sroa.0256.8.i, %bb.gp ], [ %.sroa.0256.8.i, %.body468.i ] ; 5 uses
   %.pn346.i = phi { ptr, i32 } [ %i.jc, %bb.fv ], [ %.pn342.i, %bb.gp ], [ %.pn342.i, %.body468.i ] ; 5 uses
-  %.sroa.0250.9.fr.i = freeze i8 %.sroa.0250.9.i
-  %i.ja = trunc i8 %.sroa.0250.9.fr.i to i1
+  %i.ja = trunc nuw i8 %.sroa.0250.9.i to i1
   br i1 %i.ja, label %switch.early.test1865.i, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs607s0NAIaWN_7segment5types12SearchParamsEECsl8OoimOLbh_6qdrant.exit487.i
 
 switch.early.test1865.i:                          ; preds = %bb.fu

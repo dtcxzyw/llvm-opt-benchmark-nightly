@@ -77,7 +77,6 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph
   %i.ag = shl nuw nsw i32 %i.y, 4
-  %4 = and i32 %i.ag, 240
   br label %bb.d
 
 bb.c:                                             ; preds = %.lr.ph
@@ -89,7 +88,7 @@ bb.c:                                             ; preds = %.lr.ph
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.177 = phi ptr [ %.07690, %bb.b ], [ %i.aj, %bb.c ] ; 2 uses
-  %.1 = phi i32 [ %4, %bb.b ], [ %.06294, %bb.c ] ; 2 uses
+  %.1 = phi i32 [ %i.ag, %bb.b ], [ %.06294, %bb.c ] ; 2 uses
   %i.ak = add nsw i32 %.07988, -1
   %i.al = xor i1 %.095, true
   %i.am = icmp sgt i32 %.07988, 1

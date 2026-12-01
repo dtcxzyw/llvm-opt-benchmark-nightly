@@ -205,8 +205,8 @@ bb.j:                                             ; preds = %.lr.ph.3
   br i1 %i.aw, label %bb.k, label %.loopexit59
 
 bb.k:                                             ; preds = %.lr.ph.4
-  %i.ax = mul i32 %i.ar, 10
-  %i.ay = add i32 %i.av, %i.ax                    ; 2 uses
+  %i.ax = mul nuw nsw i32 %i.ar, 10
+  %i.ay = add nuw nsw i32 %i.av, %i.ax            ; 2 uses
   %.not56.4 = icmp eq i64 %.sroa.15.0, 5
   br i1 %.not56.4, label %.loopexit, label %.lr.ph.5
 
@@ -219,8 +219,8 @@ bb.k:                                             ; preds = %.lr.ph.4
   br i1 %i.bd, label %bb.l, label %.loopexit59
 
 bb.l:                                             ; preds = %.lr.ph.5
-  %i.be = mul i32 %i.ay, 10
-  %i.bf = add i32 %i.bc, %i.be                    ; 2 uses
+  %i.be = mul nuw i32 %i.ay, 10
+  %i.bf = add nuw nsw i32 %i.bc, %i.be            ; 2 uses
   %.not56.5 = icmp eq i64 %.sroa.15.0, 6
   br i1 %.not56.5, label %.loopexit, label %.lr.ph.6
 
@@ -623,17 +623,15 @@ _RNvNtNtCsa5QsYiPB8Gl_5image6codecs3dxt17decode_dxt5_block.exit: ; preds = %.pre
   %i.bz = zext i8 %.val.i.i to i64                ; 3 uses
   %i.ca = shl nuw nsw i64 %i.bz, 16
   %i.cb = zext i8 %.val.i.1.i to i64              ; 3 uses
-  %i.cc = shl nuw nsw i64 %i.cb, 8
-  %i.cd = or disjoint i64 %i.cc, %i.ca            ; 2 uses
+  %i.cc = shl nuw nsw i64 %i.cb, 8                ; 2 uses
+  %i.cd = or disjoint i64 %i.cc, %i.ca
   %i.ce = zext i8 %.val.i.2.i to i64              ; 3 uses
-  %i.cf = or disjoint i64 %i.cd, %i.ce            ; 2 uses
-  %4 = shl nuw nsw i64 %i.cf, 16
+  %i.cf = or disjoint i64 %i.cc, %i.ce
   %i.cg = zext i8 %.val.i.3.i to i64              ; 3 uses
   %i.ch = shl nuw nsw i64 %i.cg, 8
-  %i.ci = zext i8 %.val.i.4.i to i64              ; 3 uses
-  %5 = or disjoint i64 %i.ch, %4
-  %i.cj = or disjoint i64 %5, %i.ci               ; 2 uses
-  %i.ck = shl nuw nsw i64 %i.cj, 8
+  %i.ci = zext i8 %.val.i.4.i to i64              ; 4 uses
+  %i.cj = or disjoint i64 %i.ch, %i.ci
+  %i.ck = shl nuw nsw i64 %i.ci, 8
   %i.cl = zext i8 %.val.i.5.i to i64              ; 3 uses
   %i.cm = or disjoint i64 %i.ck, %i.cl
   %i.cn = extractelement <4 x i16> %i.by, i64 0

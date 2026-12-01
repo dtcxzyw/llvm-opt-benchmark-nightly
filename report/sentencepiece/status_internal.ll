@@ -204,19 +204,18 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.l
   %i.bw = zext i64 xor (i64 ptrtoint (ptr @_ZN4absl12lts_2026052613hash_internal15MixingHashState5kSeedE to i64), i64 42) to i128
-  %i.bx = mul nuw nsw i128 %i.bw, 8779197792823184629 ; 2 uses
-  %15 = lshr i128 %i.bx, 64
-  %16 = xor i128 %15, %i.bx                       ; 2 uses
-  %17 = trunc i128 %16 to i1
-  %i.by = select i1 %17, ptr @.str.2, ptr @.str.1
-  %18 = trunc i128 %16 to i64
-  %19 = and i64 %18, 1
+  %i.bx = mul nuw nsw i128 %i.bw, 8779197792823184629
+  %15 = and i128 %i.bx, 18446744073709551616      ; 2 uses
+  %.not58 = icmp eq i128 %15, 0
+  %i.by = select i1 %.not58, ptr @.str.1, ptr @.str.2
+  %.lobit = lshr exact i128 %15, 64
+  %16 = trunc nuw nsw i128 %.lobit to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #23
   store i64 31, ptr %8, align 8
   %i.bz = getelementptr inbounds nuw i8, ptr %8, i64 8
   store ptr @.str.3, ptr %i.bz, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #23
-  store i64 %19, ptr %9, align 8, !tbaa !16
+  store i64 %16, ptr %9, align 8, !tbaa !16
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %9, i64 8
   store ptr %i.by, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !48
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #23

@@ -204,8 +204,9 @@ bb.a:
   %i.z = and i8 %i.s, 8
   %.not = icmp eq i8 %i.z, 0
   %i.aa = select i1 %.not, i32 512, i32 0
-  %i.ab = or disjoint i32 %i.v, %i.y
-  %i.ac = or disjoint i32 %i.ab, %i.aa
+  %4 = or disjoint i32 %i.v, %i.y
+  %i.ab = or disjoint i32 %4, %i.aa
+  %i.ac = or disjoint i32 %i.ab, %i.q
   %i.ad = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !152
   %i.af = getelementptr inbounds nuw i8, ptr %3, i64 12
@@ -216,13 +217,11 @@ bb.a:
   store <2 x ptr> %i.ai, ptr %i.ah, align 8, !tbaa !154
   %i.aj = lshr i16 %i.f, 7
   %i.ak = and i16 %i.aj, 1
-  %4 = zext nneg i16 %i.ak to i32
-  %5 = or disjoint i32 %i.ac, %i.q
-  %6 = or disjoint i32 %5, %4
-  %7 = shl i16 %i.f, 9
-  %8 = and i16 %7, 4096
-  %i.al = zext nneg i16 %8 to i32
-  %i.am = or disjoint i32 %6, %i.al
+  %5 = shl i16 %i.f, 9
+  %6 = and i16 %5, 4096
+  %7 = or disjoint i16 %i.ak, %6
+  %i.al = zext nneg i16 %7 to i32
+  %i.am = or disjoint i32 %i.ac, %i.al
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
   %i.ao = load i8, ptr %i.an, align 8
   %i.ap = lshr i8 %i.ao, 1
@@ -238,7 +237,7 @@ bb.a:
   %i.az = zext nneg i16 %i.ay to i32
   %i.ba = shl nuw nsw i32 %i.az, 19
   %i.bb = or disjoint i32 %i.aw, %i.ba
-  %i.bc = or i32 %i.bb, %i.am
+  %i.bc = or disjoint i32 %i.bb, %i.am
   store i32 %i.bc, ptr %i.g, align 8
   %i.bd = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %i.b, i64 48

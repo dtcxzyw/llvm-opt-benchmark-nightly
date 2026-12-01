@@ -196,9 +196,8 @@ bb.a:
   %i.aw = zext i1 %.not30.5 to i64
   %.127.5 = add nuw nsw i64 %.127.4, %i.aw
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
-  %i.ax = shl nuw nsw i64 %.127.5, 4
-  %1 = and i64 %i.ax, 4294967280                  ; 2 uses
-  %i.ay = or disjoint i64 %1, 8
+  %i.ax = shl nuw nsw i64 %.127.5, 4              ; 2 uses
+  %i.ay = or disjoint i64 %i.ax, 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(28) %i.b, i8 0, i64 28, i1 false)
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 6 uses
@@ -214,7 +213,7 @@ bb.b:                                             ; preds = %bb.a
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !11
   %i.bf = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.be) #15
   %i.bg = and i64 %i.bf, -8
-  %i.bh = add nuw nsw i64 %1, 16
+  %i.bh = add nuw nsw i64 %i.ax, 16
   %i.bi = add i64 %i.bh, %i.bg
   br label %bb.c
 

@@ -205,8 +205,7 @@ _ZN4time4date4Date12previous_day17hc52982cc18842e31E.exit.i: ; preds = %bb.h
   %.sroa.3.0.insert.shift.i.i.i = shl nuw nsw i64 %.sroa.016.1.i.i59, 40
   %.sroa.3.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.4.0.insert.shift.i.i.i, %.sroa.3.0.insert.shift.i.i.i
   %.sroa.2.0.insert.ext.i.i.i = shl nuw nsw i64 %.sroa.09.150.i.i4855, 32
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.sroa.2.0.insert.ext.i.i.i, 1095216660480
-  %.sroa.2.0.insert.insert.i.i.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i.i, %.sroa.3.0.insert.insert.i.i.i
+  %.sroa.2.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.2.0.insert.ext.i.i.i, %.sroa.3.0.insert.insert.i.i.i
   br label %bb.o
 
 _ZN4time4time4Time17adjusting_add_std17hf0195822e7fec443E.exit.i.thread: ; preds = %bb.a
@@ -609,8 +608,8 @@ _ZN6cookie10expiration10Expiration3map17h03d683e9edbcb503E.exit: ; preds = %_ZN4
   %i.av = shl nuw i32 %i.al, 10
   %i.aw = add nsw i32 %i.av, 1858256896
   %i.ax = select i1 %i.au, i32 512, i32 0
-  %i.ay = or disjoint i32 %i.ax, %i.aw
-  %i.az = or i32 %i.ay, %i.ar                     ; 2 uses
+  %i.ay = or i32 %i.ax, %i.ar
+  %i.az = or disjoint i32 %i.ay, %i.aw            ; 2 uses
   %i.ba = icmp ne i32 %i.az, 0
   tail call void @llvm.assume(i1 %i.ba)
   %i.bb = getelementptr inbounds nuw i8, ptr %i.c, i64 12
@@ -1013,8 +1012,8 @@ _ZN6cookie10expiration10Expiration3map17h03d683e9edbcb503E.exit: ; preds = %bb.a
   %i.at = shl nuw i32 %i.aj, 10
   %i.au = add nsw i32 %i.at, 1858256896
   %i.av = select i1 %i.as, i32 512, i32 0
-  %i.aw = or disjoint i32 %i.av, %i.au
-  %i.ax = or i32 %i.aw, %i.ap                     ; 2 uses
+  %i.aw = or i32 %i.av, %i.ap
+  %i.ax = or disjoint i32 %i.aw, %i.au            ; 2 uses
   %i.ay = icmp ne i32 %i.ax, 0
   tail call void @llvm.assume(i1 %i.ay)
   %i.az = getelementptr inbounds nuw i8, ptr %i.c, i64 12

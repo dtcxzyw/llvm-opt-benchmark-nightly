@@ -202,8 +202,8 @@ bb.h:                                             ; preds = %bb.g
   %.0111.i = phi ptr [ %i.k, %.backedge.i.preheader ], [ %.0111.i.be, %.backedge.i.backedge ] ; 21 uses
   %.0108.i = phi i1 [ false, %.backedge.i.preheader ], [ %.0108.i.be, %.backedge.i.backedge ] ; 2 uses
   %.0.i = phi i1 [ false, %.backedge.i.preheader ], [ true, %.backedge.i.backedge ] ; 2 uses
-  %i.t = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0111.i) #17 ; 3 uses
-  %i.u = trunc i64 %i.t to i32                    ; 8 uses
+  %i.t = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0111.i) #17 ; 2 uses
+  %i.u = trunc i64 %i.t to i32                    ; 10 uses
   %.not176.i = icmp slt i32 %i.u, 0
   br i1 %.not176.i, label %.loopexit.i, label %.lr.ph.preheader.i
 
@@ -309,11 +309,10 @@ bb.o:                                             ; preds = %.lr.ph185.i
 
 .lr.ph190.preheader.i:                            ; preds = %bb.o
   %i.ay = zext i32 %indvars.iv221.i to i64
-  %2 = sext i32 %indvars.iv227.i to i64
   br label %.lr.ph190.i
 
 .lr.ph190.i:                                      ; preds = %bb.p, %.lr.ph190.preheader.i
-  %indvars.iv230.i = phi i64 [ %2, %.lr.ph190.preheader.i ], [ %indvars.iv.next231.i, %bb.p ] ; 2 uses
+  %indvars.iv230.i = phi i32 [ %indvars.iv227.i, %.lr.ph190.preheader.i ], [ %indvars.iv.next231.i, %bb.p ] ; 2 uses
   %indvars.iv224.i = phi i64 [ %i.ay, %.lr.ph190.preheader.i ], [ %indvars.iv.next225.i, %bb.p ] ; 4 uses
   %i.az = getelementptr inbounds nuw i8, ptr %.0111.i, i64 %indvars.iv224.i
   %i.ba = load i8, ptr %i.az, align 1, !tbaa !32
@@ -324,7 +323,7 @@ bb.p:                                             ; preds = %.lr.ph190.i
   %indvars.iv.next225.i = add nuw nsw i64 %indvars.iv224.i, 1 ; 2 uses
   %i.bc = trunc nuw i64 %indvars.iv.next225.i to i32
   %i.bd = icmp slt i32 %i.bc, %i.u
-  %indvars.iv.next231.i = add nsw i64 %indvars.iv230.i, 1
+  %indvars.iv.next231.i = add i32 %indvars.iv230.i, 1
   br i1 %i.bd, label %.lr.ph190.i, label %._crit_edge191.i, !llvm.loop !73
 
 ._crit_edge191.i:                                 ; preds = %bb.o, %bb.p
@@ -347,20 +346,20 @@ bb.r:                                             ; preds = %bb.q
   br i1 %.not136.i, label %bb.v, label %.lr.ph195.preheader.i
 
 .lr.ph195.preheader.i:                            ; preds = %bb.r
-  %sext.i = shl i64 %i.t, 32
-  %3 = ashr exact i64 %sext.i, 32                 ; 2 uses
+  %2 = zext i32 %indvars.iv230.i to i64
   br label %.lr.ph195.i
 
 .lr.ph195.i:                                      ; preds = %bb.s, %.lr.ph195.preheader.i
-  %indvars.iv233.i = phi i64 [ %indvars.iv230.i, %.lr.ph195.preheader.i ], [ %indvars.iv.next234.i, %bb.s ] ; 4 uses
-  %i.bl = getelementptr inbounds i8, ptr %.0111.i, i64 %indvars.iv233.i
+  %indvars.iv233.i = phi i64 [ %2, %.lr.ph195.preheader.i ], [ %indvars.iv.next234.i, %bb.s ] ; 4 uses
+  %i.bl = getelementptr inbounds nuw i8, ptr %.0111.i, i64 %indvars.iv233.i
   %i.bm = load i8, ptr %i.bl, align 1, !tbaa !32
   %.not137.i = icmp eq i8 %i.bm, 44
   br i1 %.not137.i, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %.lr.ph195.i
   %indvars.iv.next234.i = add nuw nsw i64 %indvars.iv233.i, 1 ; 2 uses
-  %i.bn = icmp slt i64 %indvars.iv.next234.i, %3
+  %3 = trunc nuw i64 %indvars.iv.next234.i to i32
+  %i.bn = icmp slt i32 %3, %i.u
   br i1 %i.bn, label %.lr.ph195.i, label %.critedge140.i, !llvm.loop !74
 
 .critedge140.i:                                   ; preds = %bb.s
@@ -368,16 +367,16 @@ bb.s:                                             ; preds = %.lr.ph195.i
   br label %bb.u
 
 bb.t:                                             ; preds = %.lr.ph195.i
-  %i.bp = getelementptr inbounds i8, ptr %.0111.i, i64 %indvars.iv233.i ; 2 uses
+  %i.bp = getelementptr inbounds nuw i8, ptr %.0111.i, i64 %indvars.iv233.i ; 2 uses
+  %4 = trunc nuw i64 %indvars.iv233.i to i32
   store i8 0, ptr %i.bp, align 1, !tbaa !32
   %i.bq = tail call noalias ptr @strdup(ptr noundef nonnull %i.bj) #16
   store i8 44, ptr %i.bp, align 1, !tbaa !32
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %.critedge140.i
-  %.0114168.in.i = phi i64 [ %indvars.iv233.i, %bb.t ], [ %3, %.critedge140.i ]
+  %.0114168.i = phi i32 [ %4, %bb.t ], [ %i.u, %.critedge140.i ]
   %i.br = phi ptr [ %i.bq, %bb.t ], [ %i.bo, %.critedge140.i ]
-  %.0114168.i = trunc i64 %.0114168.in.i to i32
   %i.bs = add nsw i32 %.0114168.i, -1
   br label %bb.v
 

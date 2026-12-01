@@ -205,7 +205,7 @@ bb.a:
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %14 = alloca %"struct.(anonymous namespace)::OutputOptions", align 8 ; 44 uses
+  %14 = alloca %"struct.(anonymous namespace)::OutputOptions", align 8 ; 40 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
@@ -608,27 +608,12 @@ bb.vv:                                            ; preds = %bb.vu, %bb.vt
   br i1 %i.bho, label %bb.vw, label %bb.vy
 
 bb.vw:                                            ; preds = %bb.vv
-  %90 = getelementptr inbounds nuw i8, ptr %14, i64 1
-  %91 = load <4 x i8>, ptr %90, align 1, !tbaa !244
-  %92 = getelementptr inbounds nuw i8, ptr %14, i64 5
-  %93 = load i8, ptr %92, align 1, !tbaa !83, !range !90, !noundef !91
-  %i.bhp = getelementptr inbounds nuw i8, ptr %14, i64 6
-  %94 = load i8, ptr %i.bhp, align 2, !tbaa !81, !range !90, !noundef !91
-  %95 = getelementptr inbounds nuw i8, ptr %14, i64 7
-  %i.bhq = load i8, ptr %95, align 1, !tbaa !84, !range !90, !noundef !91
-  %i.bhr = call i8 @llvm.vector.reduce.add.v4i8(<4 x i8> %91)
-  %op.rdx = add i8 %i.bhr, %93
-  %op.rdx3550 = add nuw nsw i8 %94, %i.bhq
-  %op.rdx3551 = add i8 %op.rdx, %op.rdx3550
-  %96 = zext nneg i8 %op.rdx3551 to i32
-  %97 = getelementptr inbounds nuw i8, ptr %14, i64 8
-  %98 = load i8, ptr %97, align 8, !tbaa !85, !range !90, !noundef !91
-  %99 = zext nneg i8 %98 to i32
-  %100 = add nuw nsw i32 %96, %99
-  %101 = load i8, ptr %i.aao, align 1, !tbaa !86, !range !90, !noundef !91
-  %102 = zext nneg i8 %101 to i32
-  %103 = add nuw nsw i32 %100, %102
-  %.not794 = icmp eq i32 %103, 1
+  %i.bhp = getelementptr inbounds nuw i8, ptr %14, i64 1
+  %90 = load <8 x i8>, ptr %i.bhp, align 1, !tbaa !244
+  %i.bhq = load i8, ptr %i.aao, align 1, !tbaa !86, !range !90, !noundef !91
+  %i.bhr = call i8 @llvm.vector.reduce.add.v8i8(<8 x i8> %90)
+  %op.rdx3551 = add i8 %i.bhr, %i.bhq
+  %.not794 = icmp eq i8 %op.rdx3551, 1
   br i1 %.not794, label %bb.vy, label %bb.vx
 
 bb.vx:                                            ; preds = %bb.vw
@@ -1031,7 +1016,7 @@ declare i64 @llvm.umin.i64(i64, i64) #20
 declare i64 @llvm.umax.i64(i64, i64) #20
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i8 @llvm.vector.reduce.add.v4i8(<4 x i8>) #20
+declare i8 @llvm.vector.reduce.add.v8i8(<8 x i8>) #20
 
 attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

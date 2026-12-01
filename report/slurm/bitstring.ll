@@ -202,14 +202,12 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.3 = phi i32 [ %.2, %bb.l ], [ %spec.select82, %bb.m ] ; 2 uses
   %i.cf = add nsw i64 %.06391, 4
-  %2 = and i32 %.3, 254
-  %i.cg = icmp samesign ult i32 %2, 10
-  %i.ch = trunc nuw nsw i32 %.3 to i8             ; 2 uses
-  %3 = or i8 %i.ch, 48
-  %i.ci = add nuw nsw i8 %i.ch, 55
-  %.4 = select i1 %i.cg, i8 %3, i8 %i.ci
+  %i.cg = icmp samesign ult i32 %.3, 10
+  %i.ch = trunc nuw nsw i32 %.3 to i8
+  %.4.v = select i1 %i.cg, i8 48, i8 55
+  %i.ci = add nuw nsw i8 %.4.v, %i.ch
   %i.cj = getelementptr inbounds i8, ptr %.06690, i64 -1
-  store i8 %.4, ptr %.06690, align 1
+  store i8 %i.ci, ptr %.06690, align 1
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.preheader, %bb.n

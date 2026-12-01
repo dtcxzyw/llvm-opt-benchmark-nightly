@@ -5,7 +5,7 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-pc-linux-gnu"
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i32 @_ZN4geos2io15ByteOrderValues6getIntEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !9 {
+define noundef i32 @_ZN4geos2io15ByteOrderValues6getIntEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !8 {
 bb.a:
   %i.a = icmp eq i32 %1, 0
   br i1 %i.a, label %bb.b, label %bb.c
@@ -25,7 +25,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i32 @_ZN4geos2io15ByteOrderValues11getUnsignedEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !10 {
+define noundef i32 @_ZN4geos2io15ByteOrderValues11getUnsignedEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !9 {
 bb.a:
   %i.a = icmp eq i32 %1, 0
   br i1 %i.a, label %bb.b, label %bb.c
@@ -45,7 +45,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define void @_ZN4geos2io15ByteOrderValues6putIntEiPhi(i32 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !11 {
+define void @_ZN4geos2io15ByteOrderValues6putIntEiPhi(i32 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !10 {
 bb.a:
   %i.a = icmp eq i32 %2, 0
   %i.b = tail call i32 @llvm.bswap.i32(i32 %0)
@@ -55,7 +55,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define void @_ZN4geos2io15ByteOrderValues11putUnsignedEjPhi(i32 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !12 {
+define void @_ZN4geos2io15ByteOrderValues11putUnsignedEjPhi(i32 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 4)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !11 {
 bb.a:
   %i.a = icmp eq i32 %2, 0
   %i.b = tail call i32 @llvm.bswap.i32(i32 %0)
@@ -65,13 +65,13 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef i64 @_ZN4geos2io15ByteOrderValues7getLongEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !13 {
+define noundef i64 @_ZN4geos2io15ByteOrderValues7getLongEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !12 {
 bb.a:
   %i.a = icmp eq i32 %1, 0
   br i1 %i.a, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = load i64, ptr %0, align 1, !tbaa !8
+  %i.b = load i64, ptr %0, align 1
   %i.c = tail call i64 @llvm.bswap.i64(i64 %i.b)
   br label %bb.d
 
@@ -85,7 +85,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define void @_ZN4geos2io15ByteOrderValues7putLongElPhi(i64 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !14 {
+define void @_ZN4geos2io15ByteOrderValues7putLongElPhi(i64 noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !13 {
 bb.a:
   %i.a = icmp eq i32 %2, 0
   %i.b = tail call i64 @llvm.bswap.i64(i64 %0)
@@ -95,13 +95,13 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
-define noundef double @_ZN4geos2io15ByteOrderValues9getDoubleEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !15 {
+define noundef double @_ZN4geos2io15ByteOrderValues9getDoubleEPKhi(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 align 2 !guid !14 {
 bb.a:
   %i.a = icmp eq i32 %1, 0
   br i1 %i.a, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.b = load i64, ptr %0, align 1, !tbaa !8
+  %i.b = load i64, ptr %0, align 1
   %i.c = tail call i64 @llvm.bswap.i64(i64 %i.b)
   br label %_ZN4geos2io15ByteOrderValues7getLongEPKhi.exit
 
@@ -116,7 +116,7 @@ _ZN4geos2io15ByteOrderValues7getLongEPKhi.exit:   ; preds = %bb.b, %bb.c
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
-define void @_ZN4geos2io15ByteOrderValues9putDoubleEdPhi(double noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !16 {
+define void @_ZN4geos2io15ByteOrderValues9putDoubleEdPhi(double noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !15 {
 _ZN4geos2io15ByteOrderValues7putLongElPhi.exit:
   %i.a = icmp eq i32 %2, 0
   %i.b = bitcast double %0 to i64
@@ -149,13 +149,12 @@ attributes #2 = { nocallback nocreateundeforpoison nofree nosync nounwind specul
 !5 = !{!"int", !4, i64 0}
 !6 = !{!"__libc_errno", !5, i64 0}
 !7 = !{!6, !5, i64 0}
-!8 = !{!4, !4, i64 0}
-!9 = !{i64 -2529714380114284616}
-!10 = !{i64 -5193072633026683407}
-!11 = !{i64 2822287396544812711}
-!12 = !{i64 -4569226609205300402}
-!13 = !{i64 -7441660564365032680}
-!14 = !{i64 2940017762321000220}
-!15 = !{i64 7618346877814361136}
-!16 = !{i64 7215412273197213331}
+!8 = !{i64 -2529714380114284616}
+!9 = !{i64 -5193072633026683407}
+!10 = !{i64 2822287396544812711}
+!11 = !{i64 -4569226609205300402}
+!12 = !{i64 -7441660564365032680}
+!13 = !{i64 2940017762321000220}
+!14 = !{i64 7618346877814361136}
+!15 = !{i64 7215412273197213331}
 end_hunk_0

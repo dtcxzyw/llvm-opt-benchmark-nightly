@@ -205,16 +205,15 @@ bb.d:                                             ; preds = %bb.c
   %i.t = and i32 %i.s, 510
   %narrow65 = add nuw nsw i32 %i.t, 214
   %i.u = xor i32 %narrow64, %narrow65
-  %2 = zext nneg i32 %i.u to i64
-  %3 = add nuw nsw i64 %2, 1013
+  %narrow66 = add nuw nsw i32 %i.u, 1013
   %i.v = lshr i32 %i.d, 23
   %i.w = and i32 %i.v, 510
   %narrow66.a = add nuw nsw i32 %i.w, 214
-  %4 = zext nneg i32 %narrow66.a to i64
-  %5 = xor i64 %3, %4                             ; 3 uses
+  %2 = xor i32 %narrow66, %narrow66.a
+  %3 = zext nneg i32 %2 to i64                    ; 3 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.y = load i64, ptr %i.x, align 8, !tbaa !122  ; 2 uses
-  %i.z = urem i64 %5, %i.y                        ; 3 uses
+  %i.z = urem i64 %3, %i.y                        ; 3 uses
   br i1 %.not.not, label %.critedge27, label %bb.e
 
 bb.e:                                             ; preds = %.loopexit
@@ -233,7 +232,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.h, %bb.f
   %i.ae = phi i64 [ %.pre.i.i, %bb.f ], [ %i.ao, %bb.h ]
   %i.af = phi ptr [ %i.ad, %bb.f ], [ %i.am, %bb.h ] ; 3 uses
-  %i.ag = icmp eq i64 %5, %i.ae
+  %i.ag = icmp eq i64 %i.ae, %3
   br i1 %i.ag, label %_ZNKSt8__detail15_Hashtable_baseISt5arrayIhLm4EESt4pairIKS2_N5draco9IndexTypeIjNS5_29AttributeValueIndex_tag_type_EEEENS_10_Select1stESt8equal_toIS2_ENS5_9HashArrayIS2_EENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS4_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.i.i, label %_ZNKSt8__detail15_Hashtable_baseISt5arrayIhLm4EESt4pairIKS2_N5draco9IndexTypeIjNS5_29AttributeValueIndex_tag_type_EEEENS_10_Select1stESt8equal_toIS2_ENS5_9HashArrayIS2_EENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS4_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.thread.i.i
 
 _ZNKSt8__detail15_Hashtable_baseISt5arrayIhLm4EESt4pairIKS2_N5draco9IndexTypeIjNS5_29AttributeValueIndex_tag_type_EEEENS_10_Select1stESt8equal_toIS2_ENS5_9HashArrayIS2_EENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS4_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.i.i: ; preds = %bb.g
@@ -258,7 +257,7 @@ bb.h:                                             ; preds = %_ZNKSt8__detail15_H
   br i1 %.not19.i.i, label %bb.g, label %.critedge27, !llvm.loop !291
 
 .critedge27:                                      ; preds = %bb.h, %_ZNKSt8__detail15_Hashtable_baseISt5arrayIhLm4EESt4pairIKS2_N5draco9IndexTypeIjNS5_29AttributeValueIndex_tag_type_EEEENS_10_Select1stESt8equal_toIS2_ENS5_9HashArrayIS2_EENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS4_mRKNS_16_Hash_node_valueIS9_Lb1EEE.exit.thread.i.i, %bb.e, %.loopexit
-  %i.aq = invoke ptr @_ZNSt10_HashtableISt5arrayIhLm4EESt4pairIKS1_N5draco9IndexTypeIjNS4_29AttributeValueIndex_tag_type_EEEESaIS8_ENSt8__detail10_Select1stESt8equal_toIS1_ENS4_9HashArrayIS1_EENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNSA_10_Hash_nodeIS8_Lb1EEEm(ptr noundef nonnull align 8 dereferenceable(56) %0, i64 noundef %i.z, i64 noundef %5, ptr noundef nonnull %i.a, i64 noundef 1)
+  %i.aq = invoke ptr @_ZNSt10_HashtableISt5arrayIhLm4EESt4pairIKS1_N5draco9IndexTypeIjNS4_29AttributeValueIndex_tag_type_EEEESaIS8_ENSt8__detail10_Select1stESt8equal_toIS1_ENS4_9HashArrayIS1_EENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNSA_10_Hash_nodeIS8_Lb1EEEm(ptr noundef nonnull align 8 dereferenceable(56) %0, i64 noundef %i.z, i64 noundef %3, ptr noundef nonnull %i.a, i64 noundef 1)
           to label %_ZNSt10_HashtableISt5arrayIhLm4EESt4pairIKS1_N5draco9IndexTypeIjNS4_29AttributeValueIndex_tag_type_EEEESaIS8_ENSt8__detail10_Select1stESt8equal_toIS1_ENS4_9HashArrayIS1_EENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit unwind label %_ZNSt10_HashtableISt5arrayIhLm4EESt4pairIKS1_N5draco9IndexTypeIjNS4_29AttributeValueIndex_tag_type_EEEESaIS8_ENSt8__detail10_Select1stESt8equal_toIS1_ENS4_9HashArrayIS1_EENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit29
 
 _ZNSt10_HashtableISt5arrayIhLm4EESt4pairIKS1_N5draco9IndexTypeIjNS4_29AttributeValueIndex_tag_type_EEEESaIS8_ENSt8__detail10_Select1stESt8equal_toIS1_ENS4_9HashArrayIS1_EENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb1ELb0ELb1EEEE12_Scoped_nodeD2Ev.exit29: ; preds = %.critedge27

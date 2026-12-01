@@ -102,7 +102,7 @@ bb.i:                                             ; preds = %.lr.ph
   %i.aq = lshr i64 %i.ap, 1
   %i.ar = xor i64 %i.aq, -1
   %i.as = and i64 %i.ap, %i.ar
-  %i.at = xor i64 %i.as, 255                      ; 3 uses
+  %i.at = xor i64 %i.as, 255                      ; 2 uses
   %i.au = zext i8 %i.ae to i64
   %i.av = or i64 %i.at, %i.au
   %i.aw = add nuw nsw i64 %i.av, 1
@@ -110,10 +110,10 @@ bb.i:                                             ; preds = %.lr.ph
   %i.ay = trunc i64 %.06784 to i32
   %i.az = getelementptr inbounds nuw i8, ptr %1, i64 16
   store i32 %i.ay, ptr %i.az, align 8, !tbaa !20
-  %i.ba = trunc nuw i64 %i.at to i8
+  %i.ba = trunc nuw i64 %i.at to i8               ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 20
   store i8 %i.ba, ptr %i.bb, align 4, !tbaa !22
-  %3 = sub nuw nsw i64 1, %i.ax
+  %3 = xor i64 %i.ax, 1
   %i.bc = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %3
   store ptr %1, ptr %i.bc, align 8, !tbaa !23
   %i.bd = load ptr, ptr %0, align 8, !tbaa !23    ; 4 uses
@@ -148,9 +148,8 @@ bb.i:                                             ; preds = %.lr.ph
   %i.bv = icmp eq i64 %.06784, %i.bs
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bt, i64 20
   %i.bx = load i8, ptr %i.bw, align 4, !tbaa !22  ; 2 uses
-  %4 = zext i8 %i.bx to i64
-  %5 = icmp samesign ult i64 %i.at, %4
-  %or.cond = select i1 %i.bv, i1 %5, i1 false
+  %4 = icmp ugt i8 %i.bx, %i.ba
+  %or.cond = select i1 %i.bv, i1 %4, i1 false
   br i1 %or.cond, label %._crit_edge, label %._crit_edge98
 
 ._crit_edge98:                                    ; preds = %.lr.ph117

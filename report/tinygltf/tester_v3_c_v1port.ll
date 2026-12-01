@@ -187,24 +187,18 @@ t_load_issue_416_model.exit:                      ; preds = %bb.a, %bb.b
   %narrow15 = add nuw nsw i32 %narrow14, %i.p
   %narrow16 = add nuw nsw i32 %narrow15, %i.s
   %narrow17 = add nuw nsw i32 %narrow16, %i.v
-  %spec.select.6 = zext nneg i32 %narrow17 to i64
-  %3 = zext nneg i32 %i.y to i64
-  %spec.select.7 = add nuw nsw i64 %3, %spec.select.6
-  %4 = zext nneg i32 %i.ab to i64
-  %spec.select.8 = add nuw nsw i64 %spec.select.7, %4
-  %5 = zext nneg i32 %i.ae to i64
-  %spec.select.9 = add nuw nsw i64 %spec.select.8, %5
-  %6 = zext nneg i32 %i.ah to i64
-  %spec.select.10 = add nuw nsw i64 %spec.select.9, %6
-  %7 = zext nneg i32 %i.ak to i64
-  %spec.select.11 = add nuw nsw i64 %spec.select.10, %7
-  %i.at = zext nneg i32 %i.an to i64
-  %spec.select.12 = add nuw nsw i64 %spec.select.11, %i.at
+  %narrow18 = add nuw nsw i32 %narrow17, %i.y
+  %narrow19 = add nuw nsw i32 %narrow18, %i.ab
+  %narrow20 = add nuw nsw i32 %narrow19, %i.ae
+  %narrow21 = add nuw nsw i32 %narrow20, %i.ah
+  %narrow22 = add nuw nsw i32 %narrow21, %i.ak
+  %narrow23 = add nuw nsw i32 %narrow22, %i.an
+  %i.at = zext nneg i32 %narrow23 to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #8
   call void @llvm.lifetime.end.p0(ptr nonnull %0) #8
-  %spec.select.13 = add nuw nsw i64 %spec.select.12, %.0.i
+  %spec.select.13 = add nuw nsw i64 %.0.i, %i.at
   %i.au = load ptr, ptr @stdout, align 8, !tbaa !12
   %i.av = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.au, ptr noundef nonnull @.str.18, ptr noundef nonnull @.str.14) #8 ; 0 uses
   %i.aw = tail call fastcc i32 @t_zero_sized_bin_chunk_glb() #8

@@ -81,11 +81,11 @@ dot11decrypt_get_nonce_aad_addrs.exit:            ; preds = %.dot11decrypt_get_n
   %.146 = phi ptr [ %i.m, %.dot11decrypt_get_nonce_aad_addrs.exit_crit_edge ], [ %.045, %bb.g ], [ %i.m, %bb.c ], [ %.045, %bb.f ]
   %.1 = phi ptr [ %i.n, %.dot11decrypt_get_nonce_aad_addrs.exit_crit_edge ], [ %.044, %bb.g ], [ %i.n, %bb.c ], [ %.044, %bb.f ] ; 2 uses
   %.043 = phi ptr [ %i.o, %.dot11decrypt_get_nonce_aad_addrs.exit_crit_edge ], [ %spec.select, %bb.g ], [ %i.o, %bb.c ], [ %i.o, %bb.f ]
-  %i.ab = getelementptr i8, ptr %i.g, i64 6
-  %8 = load i16, ptr %i.ab, align 1               ; 2 uses
+  %8 = load i8, ptr %i.g, align 1
+  %i.ab = getelementptr i8, ptr %i.g, i64 1
+  %9 = load i8, ptr %i.ab, align 1
   %i.ac = getelementptr i8, ptr %i.g, i64 4
-  %9 = load <2 x i8>, ptr %i.g, align 1
-  %10 = load <2 x i8>, ptr %i.ac, align 1
+  %10 = load <4 x i8>, ptr %i.ac, align 1
   %i.ad = and i8 %i.aa, 12
   %i.ae = icmp eq i8 %i.ad, 0
   %i.af = and i8 %i.aa, -116
@@ -110,16 +110,13 @@ ccmp_construct_nonce.exit:                        ; preds = %.sink.split.i39, %d
   store i8 %spec.select47, ptr %i.b, align 1
   %i.ap = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(6) %i.ap, ptr noundef readonly align 1 dereferenceable(6) %.1, i64 noundef 6, i1 noundef false) #3
-  %11 = lshr i16 %8, 8
-  %12 = trunc nuw i16 %11 to i8
   %i.aq = getelementptr inbounds nuw i8, ptr %i.b, i64 7
-  store i8 %12, ptr %i.aq, align 1
-  %13 = trunc i16 %8 to i8
-  %i.ar = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i8 %13, ptr %i.ar, align 1
-  %i.as = getelementptr inbounds nuw i8, ptr %i.b, i64 9
-  %14 = shufflevector <2 x i8> %10, <2 x i8> %9, <4 x i32> <i32 1, i32 0, i32 3, i32 2>
-  store <4 x i8> %14, ptr %i.as, align 1
+  %11 = shufflevector <4 x i8> %10, <4 x i8> poison, <4 x i32> <i32 3, i32 2, i32 1, i32 0>
+  store <4 x i8> %11, ptr %i.aq, align 1
+  %i.ar = getelementptr inbounds nuw i8, ptr %i.b, i64 11
+  store i8 %9, ptr %i.ar, align 1
+  %i.as = getelementptr inbounds nuw i8, ptr %i.b, i64 12
+  store i8 %8, ptr %i.as, align 1
   call void @dot11decrypt_construct_aad(ptr noundef %0, ptr noundef %.146, ptr noundef %.1, ptr noundef %.043, ptr noundef nonnull %i.a, ptr noundef nonnull %i.c)
   %i.at = call i32 @gcry_cipher_open(ptr noundef nonnull %i.d, i32 noundef 7, i32 noundef 8, i32 noundef 0)
   %.not = icmp eq i32 %i.at, 0

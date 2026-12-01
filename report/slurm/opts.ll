@@ -202,28 +202,25 @@ bb.eo:                                            ; preds = %bb.en
   %narrow26.i = add nuw nsw i8 %narrow25.i, %i.hx
   %i.hy = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 18), align 2, !range !14, !noundef !15 ; 2 uses
   %narrow27.i = add nuw nsw i8 %narrow26.i, %i.hy
-  %3 = zext nneg i8 %narrow27.i to i32
   %i.hz = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 82), align 2, !range !14, !noundef !15 ; 2 uses
-  %4 = zext nneg i8 %i.hz to i32
+  %narrow28.i = add nuw nsw i8 %narrow27.i, %i.hz
   %i.ia = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 49), align 1, !range !14, !noundef !15
-  %5 = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 66), align 2, !range !14, !noundef !15
-  %i.ib = load i8, ptr @params, align 8, !range !14, !noundef !15
-  %6 = load <8 x i8>, ptr getelementptr inbounds nuw (i8, ptr @params, i64 35), align 1
-  %7 = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 43), align 1, !range !14, !noundef !15
-  %i.ic = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 44), align 4, !range !14, !noundef !15
-  %8 = zext nneg i8 %i.ic to i32
-  %.mask = and <8 x i8> %6, splat (i8 1)
-  %9 = zext nneg <8 x i8> %.mask to <8 x i32>
-  %10 = call i32 @llvm.vector.reduce.add.v8i32(<8 x i32> %9)
-  %op.rdx = add nuw nsw i32 %10, %4
-  %narrow.a = add nuw nsw i8 %i.ia, %5
+  %narrow41.i = add nuw nsw i8 %narrow28.i, %i.ia
+  %i.ib = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 66), align 2, !range !14, !noundef !15
+  %narrow49.i = add nuw nsw i8 %narrow41.i, %i.ib
+  %i.ic = load i8, ptr @params, align 8, !range !14, !noundef !15
+  %narrow55.i = add nuw nsw i8 %narrow49.i, %i.ic
+  %3 = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 35), align 1, !range !14, !noundef !15
+  %narrow = add nuw nsw i8 %narrow55.i, %3
+  %4 = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 36), align 4, !range !14, !noundef !15
+  %narrow.a = add nuw nsw i8 %narrow, %4
   %op.rdx40 = zext nneg i8 %narrow.a to i32
-  %narrow46 = add nuw nsw i8 %i.ib, %7
-  %op.rdx41 = zext nneg i8 %narrow46 to i32
-  %op.rdx42 = add nuw nsw i32 %8, %3
-  %op.rdx43 = add nuw nsw i32 %op.rdx, %op.rdx40
-  %op.rdx44 = add nuw nsw i32 %op.rdx42, %op.rdx41
-  %op.rdx45 = add nuw nsw i32 %op.rdx43, %op.rdx44
+  %5 = load <8 x i8>, ptr getelementptr inbounds nuw (i8, ptr @params, i64 37), align 1
+  %.mask = and <8 x i8> %5, splat (i8 1)
+  %6 = zext nneg <8 x i8> %.mask to <8 x i16>
+  %7 = call i16 @llvm.vector.reduce.add.v8i16(<8 x i16> %6)
+  %8 = zext nneg i16 %7 to i32
+  %op.rdx45 = add nuw nsw i32 %8, %op.rdx40
   %i.id = load i8, ptr getelementptr inbounds nuw (i8, ptr @params, i64 45), align 1, !range !14, !noundef !15
   %i.ie = zext nneg i8 %i.id to i32
   %i.if = or i32 %op.rdx45, %i.ie
@@ -439,7 +436,7 @@ declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_add
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #10
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.vector.reduce.add.v8i32(<8 x i32>) #11
+declare i16 @llvm.vector.reduce.add.v8i16(<8 x i16>) #11
 
 attributes #0 = { nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

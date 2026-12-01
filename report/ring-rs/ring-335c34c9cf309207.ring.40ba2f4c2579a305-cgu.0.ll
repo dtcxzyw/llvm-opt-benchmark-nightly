@@ -205,7 +205,7 @@ bb.a:
   %i.n = alloca [40 x i8], align 8                ; 6 uses
   %.sroa.0.i.i = alloca [15 x i8], align 1        ; 5 uses
   %i.o = alloca [16 x i8], align 1                ; 8 uses
-  %i.p = alloca [16 x i8], align 1                ; 13 uses
+  %i.p = alloca [16 x i8], align 1                ; 12 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2024)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2025)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p)
@@ -215,24 +215,13 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %.sroa.0.i.i.12.i.i.12.i.i.12.i.12.i.12..sroa_idx, i8 0, i64 3, i1 false), !noalias !2027
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %.sroa.0.i.i, ptr noundef nonnull readonly align 1 dereferenceable(12) %2, i64 12, i1 false), !noalias !2028
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.p, ptr noundef nonnull align 1 dereferenceable(15) %.sroa.0.i.i, i64 15, i1 false), !noalias !2029
-  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.p, i64 15
+  %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.p, i64 15 ; 2 uses
   store i8 1, ptr %.sroa.4.0..sroa_idx.i.i, align 1, !alias.scope !2026, !noalias !2030
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !2030
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.o, ptr noundef nonnull align 1 dereferenceable(16) %i.p, i64 16, i1 false), !noalias !2030
-  %7 = getelementptr inbounds nuw i8, ptr %i.p, i64 12 ; 3 uses
-  %8 = load i8, ptr %7, align 1, !noalias !2030, !noundef !15
-  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 13
-  %9 = load i16, ptr %i.q, align 1, !noalias !2030
-  %10 = zext i16 %9 to i32
-  %11 = shl nuw nsw i32 %10, 8
-  %.sroa.0.0.insert.ext.i = zext i8 %8 to i32
-  %.sroa.4.0.insert.insert.i = or disjoint i32 %11, %.sroa.0.0.insert.ext.i
-  %.sroa.0.0.insert.insert.i = or disjoint i32 %.sroa.4.0.insert.insert.i, 16777216
-  %12 = tail call i32 @llvm.bswap.i32(i32 %.sroa.0.0.insert.insert.i)
-  %13 = add nuw nsw i32 %12, 1                    ; 2 uses
-  %14 = tail call i32 @llvm.bswap.i32(i32 %13)
-  store i32 %14, ptr %7, align 1, !noalias !2030
+  %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 12 ; 2 uses
+  store i8 2, ptr %.sroa.4.0..sroa_idx.i.i, align 1, !noalias !2030
   %i.r = load i64, ptr %1, align 8, !range !41, !alias.scope !2025, !noundef !15
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 6 uses
   switch i64 %i.r, label %default.unreachable [
@@ -336,9 +325,11 @@ _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultmNtNtNtB4_3num5error15TryFromIntEr
 bb.e:                                             ; preds = %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultmNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCs5yxAJGbRKSL_4ring.exit.i.i.i.i
   %.sroa.6.0.extract.trunc.i.i.i.i.i = trunc nuw i64 %.sroa.6.0.extract.shift.i.i.i.i.i to i32
   call void @ring_core_0_17_16000__aes_gcm_enc_update_vaes_avx2(ptr noundef nonnull %5, ptr noundef nonnull %5, i64 noundef %i.am, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(244) %i.t, ptr noalias nofree noundef nonnull readonly align 1 captures(address, read_provenance) dereferenceable(16) %i.p, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(192) %.sroa.033.0.copyload56.i.i, ptr noalias nofree noundef nonnull dereferenceable(16) %.sroa.4.0..sroa_idx.i5.i) #36, !noalias !2039
-  %i.ap = add i32 %13, %.sroa.6.0.extract.trunc.i.i.i.i.i
+  %7 = load i32, ptr %i.q, align 1, !alias.scope !2040, !noalias !2030
+  %8 = call i32 @llvm.bswap.i32(i32 %7)
+  %i.ap = add i32 %8, %.sroa.6.0.extract.trunc.i.i.i.i.i
   %i.aq = call i32 @llvm.bswap.i32(i32 %i.ap)
-  store i32 %i.aq, ptr %7, align 1, !alias.scope !2040, !noalias !2030
+  store i32 %i.aq, ptr %i.q, align 1, !alias.scope !2040, !noalias !2030
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %_RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultmNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCs5yxAJGbRKSL_4ring.exit.i.i.i.i
@@ -586,7 +577,7 @@ bb.i:                                             ; preds = %bb.h
   %i.av = getelementptr inbounds nuw i8, ptr %i.y, i64 4
   %i.aw = load i8, ptr %i.av, align 1, !alias.scope !2070, !noalias !2071, !noundef !15
   %.sroa.65.8.insert.ext.i.i.i.4 = zext i8 %i.aw to i64 ; 2 uses
-  %i.ax = shl i64 %i.at, 8                        ; 2 uses
+  %i.ax = shl nuw nsw i64 %i.at, 8                ; 2 uses
   %i.ay = or disjoint i64 %i.ax, %.sroa.65.8.insert.ext.i.i.i.4
   br label %_RINvMs_NtCsjVYLllkLn3D_9untrusted5inputNtB5_5Input8read_allNCNvMNtNtNtCs5yxAJGbRKSL_4ring3rsa4base15public_exponentNtB10_14PublicExponent13from_be_bytes0yNtNtNtB16_5error12key_rejected11KeyRejectedEB16_.exit.i
 
@@ -598,7 +589,7 @@ _RINvMs_NtCsjVYLllkLn3D_9untrusted5inputNtB5_5Input8read_allNCNvMNtNtNtCs5yxAJGb
   br i1 %i.az, label %bb.l, label %bb.j
 
 bb.j:                                             ; preds = %_RINvMs_NtCsjVYLllkLn3D_9untrusted5inputNtB5_5Input8read_allNCNvMNtNtNtCs5yxAJGbRKSL_4ring3rsa4base15public_exponentNtB10_14PublicExponent13from_be_bytes0yNtNtNtB16_5error12key_rejected11KeyRejectedEB16_.exit.i
-  %i.ba = icmp ugt i64 %.lcssa44, 8589934591
+  %i.ba = icmp samesign ugt i64 %.lcssa44, 8589934591
   br i1 %i.ba, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -1001,15 +992,15 @@ bb.a:
   %i.bg = shl nuw nsw i128 %i.bf, 3
   %i.bh = xor i128 %i.bd, %i.bg                   ; 2 uses
   %i.bi = trunc i128 %i.aq to i64
-  %i.bj = and i64 %i.bi, 1229782938247303441
+  %i.bj = and i64 %i.bi, 1229782938247303440
   %i.bk = trunc i128 %i.aj to i64
-  %i.bl = and i64 %i.bk, 2459565876494606882
+  %i.bl = and i64 %i.bk, 2459565876494606880
   %i.bm = or disjoint i64 %i.bj, %i.bl
   %i.bn = trunc i128 %i.ac to i64
-  %i.bo = and i64 %i.bn, 4919131752989213764
+  %i.bo = and i64 %i.bn, 4919131752989213760
   %i.bp = or disjoint i64 %i.bm, %i.bo
   %i.bq = trunc i128 %i.ar to i64
-  %i.br = and i64 %i.bq, -8608480567731124088
+  %i.br = and i64 %i.bq, -8608480567731124096
   %i.bs = or disjoint i64 %i.bp, %i.br
   %i.bt = trunc i128 %i.bh to i64
   %i.bu = xor i64 %i.bs, %i.bt
@@ -1026,7 +1017,7 @@ bb.a:
   %i.cf = or disjoint i64 %i.cb, %i.ce
   %i.cg = lshr i128 %i.ar, 64
   %i.ch = trunc nuw nsw i128 %i.cg to i64
-  %i.ci = and i64 %i.ch, -8608480567731124088
+  %i.ci = and i64 %i.ch, 614891469123651720
   %i.cj = or disjoint i64 %i.cf, %i.ci
   %i.ck = lshr i128 %i.bh, 64
   %i.cl = trunc nuw nsw i128 %i.ck to i64

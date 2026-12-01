@@ -205,10 +205,7 @@ bb.ax:                                            ; preds = %bb.av, %bb.aw, %bb.
   %i.ep = shufflevector <3 x i8> %i.eo, <3 x i8> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 poison>
   %i.eq = shufflevector <4 x i8> %i.ep, <4 x i8> %i.en, <8 x i32> <i32 poison, i32 2, i32 1, i32 0, i32 7, i32 6, i32 5, i32 4>
   %i.er = insertelement <8 x i8> %i.eq, i8 %i.y, i64 0
-  %3 = zext <8 x i8> %i.er to <8 x i64>
-  %4 = shl nuw <8 x i64> %3, <i64 0, i64 8, i64 16, i64 24, i64 32, i64 40, i64 48, i64 56>
-  %5 = tail call i64 @llvm.vector.reduce.or.v8i64(<8 x i64> %4)
-  store i64 %5, ptr %i.cc, align 8, !tbaa !89
+  store <8 x i8> %i.er, ptr %i.cc, align 8, !tbaa !89
   br label %bb.bb
 
 bb.ay:                                            ; preds = %switch.early.test, %switch.early.test
@@ -609,9 +606,6 @@ declare i32 @llvm.umin.i32(i32, i32) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.exp2.f32(float) #3
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.vector.reduce.or.v8i64(<8 x i64>) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.bswap.i32(i32) #3

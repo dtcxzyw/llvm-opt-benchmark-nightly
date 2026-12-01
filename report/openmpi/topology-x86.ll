@@ -204,10 +204,9 @@ bb.j:                                             ; preds = %bb.i
   %i.at = or disjoint i32 %.3.i, 2
   %.425.i = select i1 %.not31.i, i64 %.324.i, i64 %i.as
   %.4.i = select i1 %.not31.i, i32 %.3.i, i32 %i.at
-  %7 = trunc nuw nsw i64 %.425.i to i32
-  %8 = lshr i32 %7, 1
-  %9 = and i32 %8, 1
-  %.5.i = add nuw nsw i32 %9, %.4.i
+  %.not32.i = icmp samesign ugt i64 %.425.i, 1
+  %7 = zext i1 %.not32.i to i32
+  %.5.i = add nuw nsw i32 %.4.i, %7
   br label %hwloc_flsl_manual.exit
 
 hwloc_flsl_manual.exit:                           ; preds = %bb.i, %bb.j
@@ -610,10 +609,9 @@ bb.ey:                                            ; preds = %bb.ex
   %i.yv = or disjoint i32 %.3.i358, 2
   %.425.i360 = select i1 %.not31.i359, i64 %.324.i357, i64 %i.yu
   %.4.i361 = select i1 %.not31.i359, i32 %.3.i358, i32 %i.yv
-  %10 = trunc nuw nsw i64 %.425.i360 to i32
-  %11 = lshr i32 %10, 1
-  %12 = and i32 %11, 1
-  %.5.i362 = add nuw nsw i32 %12, %.4.i361
+  %.not32.i362 = icmp samesign ugt i64 %.425.i360, 1
+  %8 = zext i1 %.not32.i362 to i32
+  %.5.i362 = add nuw nsw i32 %.4.i361, %8
   br label %hwloc_flsl_manual.exit364
 
 hwloc_flsl_manual.exit364:                        ; preds = %bb.ex, %bb.ey

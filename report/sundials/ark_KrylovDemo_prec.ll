@@ -205,6 +205,8 @@ bb.f:                                             ; preds = %.preheader, %PrintF
   %i.fg = or disjoint i64 %n.vec540, 1
   %broadcast.splatinsert543 = insertelement <2 x double> poison, double %i.ei, i64 0
   %broadcast.splat544 = shufflevector <2 x double> %broadcast.splatinsert543, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %2 = call ninf <2 x double> @llvm.fabs.v2f64(<2 x double> %broadcast.splat544)
+  %3 = call ninf <2 x double> @llvm.fabs.v2f64(<2 x double> %broadcast.splat544)
   %cmp.n552 = icmp eq i64 %n.vec540, %i.ff
   %i.fh = call ninf double @llvm.fabs.f64(double %i.ei)
   %i.fi = zext nneg i32 %i.ds to i64              ; 2 uses
@@ -258,24 +260,17 @@ bb.f:                                             ; preds = %.preheader, %PrintF
 vector.ph539:                                     ; preds = %.split.i
   %broadcast.splatinsert541 = insertelement <2 x double> poison, double %i.fy, i64 0
   %broadcast.splat542 = shufflevector <2 x double> %broadcast.splatinsert541, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %4 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %2, <2 x double> %broadcast.splat542, <2 x double> splat (double 1.000000e+01))
+  %5 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %3, <2 x double> %broadcast.splat542, <2 x double> splat (double 1.000000e+01))
   br label %vector.body545
 
 vector.body545:                                   ; preds = %vector.body545, %vector.ph539
   %index546 = phi i64 [ 0, %vector.ph539 ], [ %index.next549, %vector.body545 ] ; 2 uses
-  %vec.ind547 = phi <2 x i32> [ <i32 1, i32 2>, %vector.ph539 ], [ %vec.ind.next550, %vector.body545 ] ; 3 uses
-  %step.add548 = add <2 x i32> %vec.ind547, splat (i32 2)
-  %2 = uitofp nneg <2 x i32> %vec.ind547 to <2 x double>
-  %3 = uitofp nneg <2 x i32> %step.add548 to <2 x double>
-  %4 = fmul ninf <2 x double> %broadcast.splat544, %2
-  %5 = fmul ninf <2 x double> %broadcast.splat544, %3
-  %6 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %4, <2 x double> %broadcast.splat542, <2 x double> splat (double 1.000000e+01))
-  %7 = call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %5, <2 x double> %broadcast.splat542, <2 x double> splat (double 1.000000e+01))
   %i.gb = getelementptr [8 x i8], ptr %i.ga, i64 %index546 ; 2 uses
   %i.gc = getelementptr i8, ptr %i.gb, i64 16
-  store <2 x double> %6, ptr %i.gb, align 8, !tbaa !22
-  store <2 x double> %7, ptr %i.gc, align 8, !tbaa !22
+  store <2 x double> %4, ptr %i.gb, align 8, !tbaa !22
+  store <2 x double> %5, ptr %i.gc, align 8, !tbaa !22
   %index.next549 = add nuw i64 %index546, 4       ; 2 uses
-  %vec.ind.next550 = add <2 x i32> %vec.ind547, splat (i32 4)
   %i.gd = icmp eq i64 %index.next549, %n.vec540
   br i1 %i.gd, label %middle.block551, label %vector.body545, !llvm.loop !36
 
@@ -678,7 +673,7 @@ PrintOutput.exit:                                 ; preds = %check_flag.exit11.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q) #11
-  %.lhs.trunc = trunc nuw nsw i32 %.056253 to i8
+  %.lhs.trunc = trunc nuw i32 %.056253 to i8
   %i.mw = urem i8 %.lhs.trunc, 3
   %i.mx = icmp eq i8 %i.mw, 0
   %or.cond = and i1 %i.jk, %i.mx
@@ -1080,6 +1075,9 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #5
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x double> @llvm.fabs.v2f64(<2 x double>) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #10

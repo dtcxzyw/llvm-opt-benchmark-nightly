@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.dz = call <16 x i32> @llvm.smax.v16i32(<16 x i32> %i.du, <16 x i32> %i.dv) ; 4 uses
   %i.ea = or disjoint <16 x i32> %i.do, %i.dk
   %i.eb = or disjoint <16 x i32> %i.ea, %i.dt
-  %i.ec = or disjoint <16 x i32> %i.eb, %i.dy     ; 2 uses
+  %i.ec = or disjoint <16 x i32> %i.eb, %i.dy     ; 3 uses
   store <16 x i32> %i.ec, ptr %i.g, align 64, !tbaa !23
   %i.ed = getelementptr inbounds nuw [64 x i8], ptr %i.e, i64 %indvars.iv ; 2 uses
   %i.ee = load <16 x i32>, ptr %i.ed, align 64, !tbaa !23 ; 2 uses
@@ -217,9 +217,10 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ek = call <16 x i32> @llvm.smax.v16i32(<16 x i32> %i.ee, <16 x i32> %i.ej)
   %i.el = add <16 x i32> %i.ek, splat (i32 -1)
   %i.em = call <16 x i32> @llvm.smax.v16i32(<16 x i32> %i.el, <16 x i32> splat (i32 1))
-  %11 = call range(i32 0, 5) <16 x i32> @llvm.ctpop.v16i32(<16 x i32> %i.ec)
-  %.not.us.inv = icmp samesign ugt <16 x i32> %11, splat (i32 1)
-  %i.en = select <16 x i1> %.not.us.inv, <16 x i32> %i.em, <16 x i32> splat (i32 1) ; 2 uses
+  %11 = add nuw nsw <16 x i32> %i.ec, splat (i32 15)
+  %12 = and <16 x i32> %11, %i.ec
+  %.not.us = icmp eq <16 x i32> %12, zeroinitializer
+  %i.en = select <16 x i1> %.not.us, <16 x i32> splat (i32 1), <16 x i32> %i.em ; 2 uses
   %i.eo = trunc nuw nsw i64 %indvars.iv to i32
   %i.ep = call noundef <8 x i64> %.0101227.us(i32 noundef %i.eo, ptr noundef nonnull %i.f, ptr noundef nonnull align 64 dereferenceable(64) %i.g, <8 x i64> noundef <i64 8589934593, i64 17179869187, i64 25769803781, i64 34359738375, i64 42949672969, i64 51539607563, i64 60129542157, i64 15>), !callees !54
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #15
@@ -621,9 +622,6 @@ declare <16 x i32> @llvm.usub.sat.v16i32(<16 x i32>, <16 x i32>) #9
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #9
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare <16 x i32> @llvm.ctpop.v16i32(<16 x i32>) #9
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind memory(readwrite, argmem: read, inaccessiblemem: write, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+avx,+avx2,+avx512cd,+avx512f,+cmov,+crc32,+cx8,+f16c,+fma,+fxsr,+mmx,+popcnt,+sse,+sse2,+sse3,+sse4.1,+sse4.2,+ssse3,+x87,+xsave" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }

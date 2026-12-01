@@ -205,7 +205,7 @@ bb.a:
   %i.h = fmul double %i.g, %i.g
   %i.i = fsub double %i.e, %i.h                   ; 2 uses
   %i.j = tail call double @llvm.fabs.f64(double %i.i)
-  %i.k = fcmp uge double %i.j, f0x3D719799812DEA11 ; 3 uses
+  %i.k = fcmp uge double %i.j, f0x3D719799812DEA11 ; 2 uses
   br i1 %i.k, label %bb.b, label %_RNvMNtNtNtCsiAynQAjgDuT_10xet_client10cas_client20adaptive_concurrency14rtt_predictionNtB2_12RTTPredictor13predicted_rtt.exit
 
 bb.b:                                             ; preds = %bb.a
@@ -234,10 +234,9 @@ bb.b:                                             ; preds = %bb.a
 _RNvMNtNtNtCsiAynQAjgDuT_10xet_client10cas_client20adaptive_concurrency14rtt_predictionNtB2_12RTTPredictor13predicted_rtt.exit: ; preds = %bb.a, %bb.b
   %.sroa.5.0.i.i = phi double [ f0x3EB0C6F7A0B5ED8D, %bb.a ], [ %i.ae, %bb.b ]
   %i.af = fdiv double f0x4164000000000000, %.sroa.5.0.i.i
-  %.sroa.3.0 = select i1 %i.k, double %i.af, double undef
   %.sroa.0.0 = zext i1 %i.k to i64
   %i.ag = insertvalue { i64, double } poison, i64 %.sroa.0.0, 0
-  %i.ah = insertvalue { i64, double } %i.ag, double %.sroa.3.0, 1
+  %i.ah = insertvalue { i64, double } %i.ag, double %i.af, 1
   ret { i64, double } %i.ah
 }
 
