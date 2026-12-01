@@ -205,40 +205,31 @@ bb.b:                                             ; preds = %bb.a
   %switch.i = icmp ult i32 %.off.i, 2             ; 2 uses
   %i.v = shl nuw i32 %0, 1                        ; 2 uses
   %i.w = mul i32 %0, 3                            ; 2 uses
-  %i.x = zext nneg i32 %0 to i64                  ; 12 uses
-  %i.y = zext i32 %i.v to i64                     ; 3 uses
-  %i.z = zext i32 %i.w to i64                     ; 3 uses
+  %i.x = zext nneg i32 %0 to i64                  ; 11 uses
+  %i.y = zext i32 %i.v to i64
+  %i.z = zext i32 %i.w to i64                     ; 2 uses
   %i.aa = sext i32 %2 to i64                      ; 3 uses
   %invariant.gep.i = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.x ; 3 uses
   %invariant.gep200.i = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.y ; 3 uses
   %invariant.gep202.i = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.z ; 3 uses
   %i.ab = zext nneg i32 %2 to i64
   %invariant.op.i = add nsw i32 %0, -2            ; 2 uses
-  %invariant.op212.i = add nsw i64 %i.x, -3
   %i.ac = getelementptr inbounds nuw i8, ptr %i.e, i64 3 ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %i.e, i64 2 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.e, i64 1 ; 2 uses
   br i1 %or.cond.i, label %.split.us, label %.preheader131.i.preheader
 
 .preheader131.i.preheader:                        ; preds = %bb.b
+  %4 = add nsw i64 %i.x, -3
   %ident.check.not = icmp eq i32 %2, 1
-  %4 = add nsw i32 %0, -1
-  %diff.check = icmp ult i32 %4, 3
   %i.af = add nsw i32 %i.v, -1
   %diff.check53 = icmp ult i32 %i.af, 3
-  %conflict.rdx = or i1 %diff.check, %diff.check53
   %i.ag = add nsw i32 %i.w, -1
   %diff.check54 = icmp ult i32 %i.ag, 3
-  %conflict.rdx55 = or i1 %conflict.rdx, %diff.check54
-  %5 = sub nsw i64 %i.x, %i.y
-  %diff.check56 = icmp ugt i64 %5, -4
-  %conflict.rdx57 = or i1 %conflict.rdx55, %diff.check56
+  %conflict.rdx57 = or i1 %diff.check53, %diff.check54
   %i.ah = sub nsw i64 %i.x, %i.z
-  %diff.check58 = icmp ugt i64 %i.ah, -4
-  %conflict.rdx59 = or i1 %conflict.rdx57, %diff.check58
-  %6 = sub nsw i64 %i.y, %i.z
-  %diff.check60 = icmp ugt i64 %6, -4
-  %conflict.rdx61 = or i1 %conflict.rdx59, %diff.check60
+  %diff.check60 = icmp ugt i64 %i.ah, -4
+  %conflict.rdx61 = or i1 %conflict.rdx57, %diff.check60
   %n.vec = and i64 %i.x, 32764                    ; 3 uses
   %cmp.n = icmp eq i64 %n.vec, %i.x
   br label %.preheader131.i
@@ -537,11 +528,10 @@ bb.i:                                             ; preds = %bb.n, %.split.us.i
   br i1 %i.fi, label %.lr.ph.preheader.i, label %._crit_edge.i
 
 .lr.ph.preheader.i:                               ; preds = %.preheader129.i
-  %i.fj = sext i32 %.2152.i to i64                ; 4 uses
+  %i.fj = sext i32 %.2152.i to i64                ; 3 uses
   %i.fk = add nsw i64 %i.fj, 2
   %.phi.trans.insert.i = getelementptr inbounds i8, ptr %i.fh, i64 %i.fj
   %.pre.i = load i8, ptr %.phi.trans.insert.i, align 1, !tbaa !35
-  %smax = call i64 @llvm.smax.i64(i64 %invariant.op212.i, i64 %i.fj)
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.k, %.lr.ph.preheader.i
@@ -562,7 +552,7 @@ bb.j:                                             ; preds = %.lr.ph.i
 
 bb.k:                                             ; preds = %bb.j, %.lr.ph.i
   %indvars.iv.next169.i = add nsw i64 %indvars.iv168.i, 1
-  %exitcond.not = icmp eq i64 %indvars.iv170.i, %smax
+  %exitcond.not = icmp eq i64 %indvars.iv170.i, %4
   br i1 %exitcond.not, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !542
 
 ._crit_edge.loopexit.split.loop.exit.i:           ; preds = %bb.j
@@ -963,9 +953,6 @@ declare i32 @llvm.umin.i32(i32, i32) #27
 
 ; Function Attrs: nofree nounwind willreturn allockind("alloc,zeroed") allocsize(0,1) memory(inaccessiblemem: readwrite, errnomem: write)
 declare noalias noundef ptr @calloc(i64 noundef, i64 noundef) local_unnamed_addr #35
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smax.i64(i64, i64) #27
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i4 @llvm.bitreverse.i4(i4) #27

@@ -205,7 +205,7 @@ v_prod.exit.loopexit:                             ; preds = %.lr.ph.i.prol.loope
   br i1 %exitcond445.not, label %._crit_edge395.split, label %.lr.ph392
 
 ._crit_edge395.split:                             ; preds = %._crit_edge, %.preheader389.._crit_edge395.split_crit_edge, %.lr.ph394
-  %.pre-phi = phi i64 [ %.pre, %.preheader389.._crit_edge395.split_crit_edge ], [ %wide.trip.count.i, %.lr.ph394 ], [ %wide.trip.count.i, %._crit_edge ] ; 119 uses
+  %.pre-phi = phi i64 [ %.pre, %.preheader389.._crit_edge395.split_crit_edge ], [ %wide.trip.count.i, %.lr.ph394 ], [ %wide.trip.count.i, %._crit_edge ] ; 118 uses
   tail call void @N_VConst(double noundef 0.000000e+00, ptr noundef %1) #10
   %i.de = icmp slt i32 %i.o, 1                    ; 2 uses
   %i.df = icmp slt i32 %i.m, 1                    ; 2 uses
@@ -265,8 +265,7 @@ v_prod.exit.loopexit:                             ; preds = %.lr.ph.i.prol.loope
   %i.fc = sub i64 %i.fa, %i.dj
   %i.fd = shl i64 %i.fc, 3
   %i.fe = shl nsw i64 %i.dj, 3
-  %4 = mul nsw i64 %i.dj, -8                      ; 7 uses
-  %i.ff = mul nsw i64 %.pre-phi, -8               ; 4 uses
+  %i.ff = mul nsw i64 %i.dj, -8                   ; 7 uses
   %min.iters.check962 = icmp samesign ult i64 %.pre-phi, 4
   %n.vec964 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n973 = icmp eq i64 %.pre-phi, %n.vec964
@@ -274,62 +273,55 @@ v_prod.exit.loopexit:                             ; preds = %.lr.ph.i.prol.loope
   %n.vec950 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n959 = icmp eq i64 %.pre-phi, %n.vec950
   %min.iters.check932 = icmp samesign ult i64 %.pre-phi, 4
-  %i.fg = add nsw i64 %4, -1
+  %i.fg = add nsw i64 %i.ff, -1
   %diff.check934 = icmp ult i64 %i.fg, 31
   %or.cond976 = select i1 %min.iters.check932, i1 true, i1 %diff.check934
   %n.vec936 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n945 = icmp eq i64 %.pre-phi, %n.vec936
   %xtraiter1007 = and i64 %.pre-phi, 3            ; 2 uses
   %lcmp.mod1008.not = icmp eq i64 %xtraiter1007, 0
-  %min.iters.check908 = icmp samesign ult i64 %.pre-phi, 4
-  %diff.check910 = icmp ult i64 %i.ff, 32
-  %i.fh = add nsw i64 %4, -1
+  %diff.check910 = icmp samesign ult i64 %.pre-phi, 4
+  %i.fh = add nsw i64 %i.ff, -1
   %diff.check911 = icmp ult i64 %i.fh, 31
-  %conflict.rdx912 = or i1 %diff.check910, %diff.check911
+  %or.cond965 = select i1 %diff.check910, i1 true, i1 %diff.check911
   %n.vec914 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n927 = icmp eq i64 %.pre-phi, %n.vec914
   %xtraiter1010 = and i64 %.pre-phi, 1
   %lcmp.mod1011.not = icmp eq i64 %xtraiter1010, 0
-  %min.iters.check882 = icmp samesign ult i64 %.pre-phi, 4
-  %5 = add nsw i64 %i.ff, -1
-  %diff.check884 = icmp ult i64 %5, 31
-  %i.fi = add nsw i64 %4, -1
+  %diff.check884 = icmp samesign ult i64 %.pre-phi, 4
+  %i.fi = add nsw i64 %i.ff, -1
   %diff.check885 = icmp ult i64 %i.fi, 31
-  %conflict.rdx886 = or i1 %diff.check884, %diff.check885
+  %or.cond964 = select i1 %diff.check884, i1 true, i1 %diff.check885
   %n.vec888 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n901 = icmp eq i64 %.pre-phi, %n.vec888
   %xtraiter1013 = and i64 %.pre-phi, 1
   %lcmp.mod1014.not = icmp eq i64 %xtraiter1013, 0
   %min.iters.check862 = icmp samesign ult i64 %.pre-phi, 4
-  %i.fj = add nsw i64 %4, -1
+  %i.fj = add nsw i64 %i.ff, -1
   %diff.check864 = icmp ult i64 %i.fj, 31
   %or.cond975 = select i1 %min.iters.check862, i1 true, i1 %diff.check864
   %n.vec866 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n875 = icmp eq i64 %.pre-phi, %n.vec866
   %xtraiter1016 = and i64 %.pre-phi, 3            ; 2 uses
   %lcmp.mod1017.not = icmp eq i64 %xtraiter1016, 0
-  %min.iters.check838 = icmp samesign ult i64 %.pre-phi, 4
-  %6 = add nsw i64 %i.ff, -1
-  %diff.check840 = icmp ult i64 %6, 31
-  %i.fk = add nsw i64 %4, -1
+  %diff.check840 = icmp samesign ult i64 %.pre-phi, 4
+  %i.fk = add nsw i64 %i.ff, -1
   %diff.check841 = icmp ult i64 %i.fk, 31
-  %conflict.rdx842 = or i1 %diff.check840, %diff.check841
+  %or.cond962 = select i1 %diff.check840, i1 true, i1 %diff.check841
   %n.vec844 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n857 = icmp eq i64 %.pre-phi, %n.vec844
   %xtraiter1019 = and i64 %.pre-phi, 1
   %lcmp.mod1020.not = icmp eq i64 %xtraiter1019, 0
-  %min.iters.check813 = icmp samesign ult i64 %.pre-phi, 4
-  %7 = add nsw i64 %i.ff, -1
-  %diff.check815 = icmp ult i64 %7, 31
-  %i.fl = add nsw i64 %4, -1
+  %diff.check815 = icmp samesign ult i64 %.pre-phi, 4
+  %i.fl = add nsw i64 %i.ff, -1
   %diff.check816 = icmp ult i64 %i.fl, 31
-  %conflict.rdx = or i1 %diff.check815, %diff.check816
+  %or.cond961 = select i1 %diff.check815, i1 true, i1 %diff.check816
   %n.vec818 = and i64 %.pre-phi, 2147483644       ; 3 uses
   %cmp.n831 = icmp eq i64 %.pre-phi, %n.vec818
   %xtraiter1022 = and i64 %.pre-phi, 1
   %lcmp.mod1023.not = icmp eq i64 %xtraiter1022, 0
   %i.fm = getelementptr i8, ptr %i.f, i64 %i.fd
-  %i.fn = getelementptr i8, ptr %i.f, i64 %4
+  %i.fn = getelementptr i8, ptr %i.f, i64 %i.ff
   %i.fo = getelementptr i8, ptr %i.f, i64 %i.fb
   %i.fp = getelementptr i8, ptr %i.f, i64 %i.ew
   %i.fq = shl nsw i64 %i.dj, 3
@@ -440,8 +432,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.t, label %.lr.ph.i238.preheader, label %v_sum_prods.exit
 
 .lr.ph.i238.preheader:                            ; preds = %bb.d
-  %brmerge1052 = select i1 %min.iters.check813, i1 true, i1 %conflict.rdx
-  br i1 %brmerge1052, label %.lr.ph.i238.preheader992, label %vector.body819
+  br i1 %or.cond961, label %.lr.ph.i238.preheader992, label %vector.body819
 
 vector.body819:                                   ; preds = %.lr.ph.i238.preheader, %vector.body819
   %index820 = phi i64 [ %index.next829, %vector.body819 ], [ 0, %.lr.ph.i238.preheader ] ; 6 uses
@@ -477,7 +468,7 @@ middle.block830:                                  ; preds = %vector.body819
   br i1 %cmp.n831, label %v_sum_prods.exit, label %.lr.ph.i238.preheader992
 
 .lr.ph.i238.preheader992:                         ; preds = %.lr.ph.i238.preheader, %middle.block830
-  %indvars.iv.i239.ph = phi i64 [ %n.vec818, %middle.block830 ], [ 0, %.lr.ph.i238.preheader ] ; 8 uses
+  %indvars.iv.i239.ph = phi i64 [ 0, %.lr.ph.i238.preheader ], [ %n.vec818, %middle.block830 ] ; 8 uses
   %.neg1045 = or disjoint i64 %indvars.iv.i239.ph, 1
   br i1 %lcmp.mod1023.not, label %.lr.ph.i238.prol.loopexit, label %.lr.ph.i238.prol
 
@@ -540,8 +531,7 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.t, label %.lr.ph.i244.preheader, label %v_sum_prods.exit
 
 .lr.ph.i244.preheader:                            ; preds = %bb.e
-  %brmerge1053 = select i1 %min.iters.check838, i1 true, i1 %conflict.rdx842
-  br i1 %brmerge1053, label %.lr.ph.i244.preheader993, label %vector.body845
+  br i1 %or.cond962, label %.lr.ph.i244.preheader993, label %vector.body845
 
 vector.body845:                                   ; preds = %.lr.ph.i244.preheader, %vector.body845
   %index846 = phi i64 [ %index.next855, %vector.body845 ], [ 0, %.lr.ph.i244.preheader ] ; 6 uses
@@ -577,7 +567,7 @@ middle.block856:                                  ; preds = %vector.body845
   br i1 %cmp.n857, label %v_sum_prods.exit, label %.lr.ph.i244.preheader993
 
 .lr.ph.i244.preheader993:                         ; preds = %.lr.ph.i244.preheader, %middle.block856
-  %indvars.iv.i245.ph = phi i64 [ %n.vec844, %middle.block856 ], [ 0, %.lr.ph.i244.preheader ] ; 8 uses
+  %indvars.iv.i245.ph = phi i64 [ 0, %.lr.ph.i244.preheader ], [ %n.vec844, %middle.block856 ] ; 8 uses
   %.neg1044 = or disjoint i64 %indvars.iv.i245.ph, 1
   br i1 %lcmp.mod1020.not, label %.lr.ph.i244.prol.loopexit, label %.lr.ph.i244.prol
 
@@ -733,8 +723,7 @@ bb.g:                                             ; preds = %bb.c
   br i1 %i.t, label %.lr.ph.i258.preheader, label %v_sum_prods.exit
 
 .lr.ph.i258.preheader:                            ; preds = %bb.g
-  %brmerge1054 = select i1 %min.iters.check882, i1 true, i1 %conflict.rdx886
-  br i1 %brmerge1054, label %.lr.ph.i258.preheader997, label %vector.body889
+  br i1 %or.cond964, label %.lr.ph.i258.preheader997, label %vector.body889
 
 vector.body889:                                   ; preds = %.lr.ph.i258.preheader, %vector.body889
   %index890 = phi i64 [ %index.next899, %vector.body889 ], [ 0, %.lr.ph.i258.preheader ] ; 6 uses
@@ -770,7 +759,7 @@ middle.block900:                                  ; preds = %vector.body889
   br i1 %cmp.n901, label %v_sum_prods.exit, label %.lr.ph.i258.preheader997
 
 .lr.ph.i258.preheader997:                         ; preds = %.lr.ph.i258.preheader, %middle.block900
-  %indvars.iv.i259.ph = phi i64 [ %n.vec888, %middle.block900 ], [ 0, %.lr.ph.i258.preheader ] ; 8 uses
+  %indvars.iv.i259.ph = phi i64 [ 0, %.lr.ph.i258.preheader ], [ %n.vec888, %middle.block900 ] ; 8 uses
   %.neg1043 = or disjoint i64 %indvars.iv.i259.ph, 1
   br i1 %lcmp.mod1014.not, label %.lr.ph.i258.prol.loopexit, label %.lr.ph.i258.prol
 
@@ -833,8 +822,7 @@ bb.h:                                             ; preds = %bb.c
   br i1 %i.t, label %.lr.ph.i265.preheader, label %v_sum_prods.exit
 
 .lr.ph.i265.preheader:                            ; preds = %bb.h
-  %brmerge1055 = select i1 %min.iters.check908, i1 true, i1 %conflict.rdx912
-  br i1 %brmerge1055, label %.lr.ph.i265.preheader999, label %vector.body915
+  br i1 %or.cond965, label %.lr.ph.i265.preheader999, label %vector.body915
 
 vector.body915:                                   ; preds = %.lr.ph.i265.preheader, %vector.body915
   %index916 = phi i64 [ %index.next925, %vector.body915 ], [ 0, %.lr.ph.i265.preheader ] ; 6 uses
@@ -870,7 +858,7 @@ middle.block926:                                  ; preds = %vector.body915
   br i1 %cmp.n927, label %v_sum_prods.exit, label %.lr.ph.i265.preheader999
 
 .lr.ph.i265.preheader999:                         ; preds = %.lr.ph.i265.preheader, %middle.block926
-  %indvars.iv.i266.ph = phi i64 [ %n.vec914, %middle.block926 ], [ 0, %.lr.ph.i265.preheader ] ; 8 uses
+  %indvars.iv.i266.ph = phi i64 [ 0, %.lr.ph.i265.preheader ], [ %n.vec914, %middle.block926 ] ; 8 uses
   %.neg = or disjoint i64 %indvars.iv.i266.ph, 1
   br i1 %lcmp.mod1011.not, label %.lr.ph.i265.prol.loopexit, label %.lr.ph.i265.prol
 

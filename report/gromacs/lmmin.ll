@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.m
   %i.bp = getelementptr i8, ptr %i.bm, i64 %i.bo  ; 36 uses
   %i.bq = getelementptr i8, ptr %i.bp, i64 %i.bk  ; 26 uses
   %i.br = getelementptr i8, ptr %i.bq, i64 %i.bk  ; 45 uses
-  %i.bs = getelementptr i8, ptr %i.br, i64 %i.bk  ; 62 uses
+  %i.bs = getelementptr i8, ptr %i.br, i64 %i.bk  ; 61 uses
   %i.bt = getelementptr i8, ptr %i.bs, i64 %i.bi  ; 24 uses
   %.not664 = icmp eq i32 %i.as, 0
   %i.bu = icmp ne i32 %0, 0                       ; 2 uses
@@ -396,7 +396,7 @@ bb.z:                                             ; preds = %bb.x
   %i.eh = add nuw nsw i64 %i.bh, %i.bn
   %i.ei = shl nuw nsw i64 %i.eh, 3                ; 2 uses
   %i.ej = getelementptr i8, ptr %i.bf, i64 %i.eg
-  %scevgep1466 = getelementptr i8, ptr %i.ej, i64 %i.ei ; 3 uses
+  %scevgep1466 = getelementptr i8, ptr %i.ej, i64 %i.ei
   %i.ek = mul nuw nsw i64 %i.bc, 40
   %i.el = mul nuw nsw i64 %i.bc, 24               ; 2 uses
   %i.em = shl nuw nsw i64 %i.bh, 3
@@ -531,7 +531,6 @@ bb.z:                                             ; preds = %bb.x
   %i.gy = getelementptr i8, ptr %i.gx, i64 8
   %i.gz = getelementptr i8, ptr %i.bf, i64 %i.ed
   %i.ha = getelementptr i8, ptr %i.gz, i64 %i.bi
-  %bound11474 = icmp ult ptr %i.bs, %scevgep1466
   %i.hb = add nsw i64 %i.bc, -1
   %i.hc = getelementptr i8, ptr %i.bf, i64 %i.ea
   %i.hd = getelementptr i8, ptr %i.hc, i64 %i.ec
@@ -934,25 +933,19 @@ bb.fq:                                            ; preds = %bb.fo
 
 vector.memcheck1469:                              ; preds = %.lr.ph394.i
   %i.aze = shl nuw nsw i64 %indvars.iv481.i, 3
-  %i.azf = getelementptr i8, ptr %i.gv, i64 %i.aze ; 2 uses
+  %i.azf = getelementptr i8, ptr %i.gv, i64 %i.aze
   %i.azg = mul i64 %indvars.iv481.i, %i.ee
   %i.azh = getelementptr i8, ptr %i.gy, i64 %i.azg
   %i.azi = mul i64 %indvars.iv481.i, %i.bi
   %i.azj = getelementptr i8, ptr %i.ha, i64 %i.azi
-  %bound01470 = icmp ult ptr %i.azf, %i.azj
-  %bound11471 = icmp ult ptr %i.azh, %scevgep1466
-  %found.conflict1472 = and i1 %bound01470, %bound11471
-  %bound01473 = icmp ult ptr %i.azf, %scevgep1466
-  %found.conflict1475 = and i1 %bound01473, %bound11474
-  %conflict.rdx1476 = or i1 %found.conflict1472, %found.conflict1475
-  br i1 %conflict.rdx1476, label %scalar.ph1467.preheader, label %vector.ph1477
+  %bound11471 = icmp ult ptr %i.azf, %i.azj
+  %bound01473 = icmp ult ptr %i.azh, %scevgep1466
+  %found.conflict1475 = and i1 %bound11471, %bound01473
+  br i1 %found.conflict1475, label %scalar.ph1467.preheader, label %vector.ph1477
 
 vector.ph1477:                                    ; preds = %vector.memcheck1469
   %n.vec1478 = and i64 %i.azd, -4                 ; 3 uses
   %i.azk = add i64 %indvars.iv474.i, %n.vec1478
-  %10 = load double, ptr %i.ayv, align 8, !tbaa !10, !alias.scope !162
-  %broadcast.splatinsert1485 = insertelement <2 x double> poison, double %10, i64 0
-  %broadcast.splat1486 = shufflevector <2 x double> %broadcast.splatinsert1485, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %vector.body1479
 
 vector.body1479:                                  ; preds = %vector.body1479, %vector.ph1477
@@ -960,18 +953,21 @@ vector.body1479:                                  ; preds = %vector.body1479, %v
   %i.azl = add nuw i64 %indvars.iv474.i, %index1480 ; 2 uses
   %i.azm = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep510.i, i64 %i.azl ; 2 uses
   %i.azn = getelementptr inbounds nuw i8, ptr %i.azm, i64 16
-  %wide.load1481 = load <2 x double>, ptr %i.azm, align 8, !tbaa !10, !alias.scope !163
-  %wide.load1482 = load <2 x double>, ptr %i.azn, align 8, !tbaa !10, !alias.scope !163
+  %wide.load1481 = load <2 x double>, ptr %i.azm, align 8, !tbaa !10, !alias.scope !162
+  %wide.load1482 = load <2 x double>, ptr %i.azn, align 8, !tbaa !10, !alias.scope !162
+  %10 = load double, ptr %i.ayv, align 8, !tbaa !10, !alias.scope !163
+  %broadcast.splatinsert1477 = insertelement <2 x double> poison, double %10, i64 0
+  %broadcast.splat1478 = shufflevector <2 x double> %broadcast.splatinsert1477, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.azo = getelementptr inbounds nuw [8 x i8], ptr %i.bs, i64 %i.azl ; 3 uses
   %i.azp = getelementptr inbounds nuw i8, ptr %i.azo, i64 16 ; 2 uses
-  %wide.load1483 = load <2 x double>, ptr %i.azo, align 8, !tbaa !10, !alias.scope !164, !noalias !165
-  %wide.load1484 = load <2 x double>, ptr %i.azp, align 8, !tbaa !10, !alias.scope !164, !noalias !165
+  %wide.load1483 = load <2 x double>, ptr %i.azo, align 8, !tbaa !10, !alias.scope !164, !noalias !162
+  %wide.load1484 = load <2 x double>, ptr %i.azp, align 8, !tbaa !10, !alias.scope !164, !noalias !162
   %i.azq = fneg <2 x double> %wide.load1481
   %i.azr = fneg <2 x double> %wide.load1482
-  %i.azs = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.azq, <2 x double> %broadcast.splat1486, <2 x double> %wide.load1483)
-  %i.azt = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.azr, <2 x double> %broadcast.splat1486, <2 x double> %wide.load1484)
-  store <2 x double> %i.azs, ptr %i.azo, align 8, !tbaa !10, !alias.scope !164, !noalias !165
-  store <2 x double> %i.azt, ptr %i.azp, align 8, !tbaa !10, !alias.scope !164, !noalias !165
+  %i.azs = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.azq, <2 x double> %broadcast.splat1478, <2 x double> %wide.load1483)
+  %i.azt = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.azr, <2 x double> %broadcast.splat1478, <2 x double> %wide.load1484)
+  store <2 x double> %i.azs, ptr %i.azo, align 8, !tbaa !10, !alias.scope !164, !noalias !162
+  store <2 x double> %i.azt, ptr %i.azp, align 8, !tbaa !10, !alias.scope !164, !noalias !162
   %index.next1487 = add nuw i64 %index1480, 4     ; 2 uses
   %i.azu = icmp eq i64 %index.next1487, %n.vec1478
   br i1 %i.azu, label %middle.block1488, label %vector.body1479, !llvm.loop !107
@@ -1321,7 +1317,7 @@ vector.memcheck:                                  ; preds = %.lr.ph982
 
 vector.ph1442:                                    ; preds = %vector.memcheck
   %n.vec1443 = and i64 %indvars.iv1161, 9223372036854775804 ; 3 uses
-  %i.bem = load double, ptr %i.bef, align 8, !tbaa !10, !alias.scope !166
+  %i.bem = load double, ptr %i.bef, align 8, !tbaa !10, !alias.scope !165
   %broadcast.splatinsert = insertelement <2 x double> poison, double %i.bem, i64 0
   %broadcast.splat = shufflevector <2 x double> %broadcast.splatinsert, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
   br label %vector.body1444
@@ -1330,18 +1326,18 @@ vector.body1444:                                  ; preds = %vector.body1444, %v
   %index1445 = phi i64 [ 0, %vector.ph1442 ], [ %index.next1450, %vector.body1444 ] ; 3 uses
   %i.ben = getelementptr inbounds nuw [8 x i8], ptr %invariant.gep1351, i64 %index1445 ; 2 uses
   %i.beo = getelementptr inbounds nuw i8, ptr %i.ben, i64 16
-  %wide.load1446 = load <2 x double>, ptr %i.ben, align 8, !tbaa !10, !alias.scope !167
-  %wide.load1447 = load <2 x double>, ptr %i.beo, align 8, !tbaa !10, !alias.scope !167
+  %wide.load1446 = load <2 x double>, ptr %i.ben, align 8, !tbaa !10, !alias.scope !166
+  %wide.load1447 = load <2 x double>, ptr %i.beo, align 8, !tbaa !10, !alias.scope !166
   %i.bep = getelementptr inbounds nuw [8 x i8], ptr %i.br, i64 %index1445 ; 3 uses
   %i.beq = getelementptr inbounds nuw i8, ptr %i.bep, i64 16 ; 2 uses
-  %wide.load1448 = load <2 x double>, ptr %i.bep, align 8, !tbaa !10, !alias.scope !168, !noalias !169
-  %wide.load1449 = load <2 x double>, ptr %i.beq, align 8, !tbaa !10, !alias.scope !168, !noalias !169
+  %wide.load1448 = load <2 x double>, ptr %i.bep, align 8, !tbaa !10, !alias.scope !167, !noalias !168
+  %wide.load1449 = load <2 x double>, ptr %i.beq, align 8, !tbaa !10, !alias.scope !167, !noalias !168
   %i.ber = fneg <2 x double> %wide.load1446
   %i.bes = fneg <2 x double> %wide.load1447
   %i.bet = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ber, <2 x double> %broadcast.splat, <2 x double> %wide.load1448)
   %i.beu = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bes, <2 x double> %broadcast.splat, <2 x double> %wide.load1449)
-  store <2 x double> %i.bet, ptr %i.bep, align 8, !tbaa !10, !alias.scope !168, !noalias !169
-  store <2 x double> %i.beu, ptr %i.beq, align 8, !tbaa !10, !alias.scope !168, !noalias !169
+  store <2 x double> %i.bet, ptr %i.bep, align 8, !tbaa !10, !alias.scope !167, !noalias !168
+  store <2 x double> %i.beu, ptr %i.beq, align 8, !tbaa !10, !alias.scope !167, !noalias !168
   %index.next1450 = add nuw i64 %index1445, 4     ; 2 uses
   %i.bev = icmp eq i64 %index.next1450, %n.vec1443
   br i1 %i.bev, label %middle.block1451, label %vector.body1444, !llvm.loop !114
@@ -1744,7 +1740,7 @@ bb.jn:                                            ; preds = %bb.jm
 .thread:                                          ; preds = %.lr.ph933, %thread-pre-split, %bb.je, %._crit_edge986, %.thread.sink.split, %.loopexit878
   %.7 = phi double [ 0.000000e+00, %.loopexit878 ], [ %.4, %bb.je ], [ %.7.ph, %.thread.sink.split ], [ %.4, %thread-pre-split ], [ %.3, %._crit_edge986 ], [ %.0594, %.lr.ph933 ]
   %i.bos = tail call noundef double @_Z8lm_fnormiPKdS0_(i32 noundef %4, ptr noundef nonnull %i.bf, ptr noundef %5)
-  store double %i.bos, ptr %9, align 8, !tbaa !170
+  store double %i.bos, ptr %9, align 8, !tbaa !169
   %i.bot = load i32, ptr %i.r, align 8, !tbaa !139
   %.not702 = icmp eq i32 %i.bot, 0
   br i1 %.not702, label %bb.jp, label %bb.jo
@@ -1841,7 +1837,7 @@ bb.ju:                                            ; preds = %bb.jt
   br i1 %.not707, label %bb.jw, label %bb.jv
 
 bb.jv:                                            ; preds = %.loopexit
-  %i.bpu = load double, ptr %9, align 8, !tbaa !170
+  %i.bpu = load double, ptr %9, align 8, !tbaa !169
   %i.bpv = tail call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.p, ptr noundef nonnull @.str.52, double noundef %i.bpu, double noundef %.7) #11 ; 0 uses
   br label %bb.jw
 
@@ -2058,7 +2054,7 @@ bb.ab:                                            ; preds = %bb.v, %bb.w, %bb.t,
   %.1 = phi double [ %.083, %bb.t ], [ %.083, %bb.v ], [ %.083, %bb.w ], [ %i.au, %bb.y ], [ %.083, %bb.aa ], [ %.083, %bb.z ] ; 8 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !171
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !170
 
 ._crit_edge:                                      ; preds = %bb.ab
   %i.bl = fcmp une double %.172, 0.000000e+00
@@ -2448,11 +2444,10 @@ attributes #13 = { nounwind allocsize(0) }
 !162 = !{!104}
 !163 = !{!105}
 !164 = !{!106}
-!165 = !{!105, !104}
-!166 = !{!111}
-!167 = !{!112}
-!168 = !{!113}
-!169 = !{!112, !111}
-!170 = !{!137, !9, i64 0}
-!171 = distinct !{!171, !11}
+!165 = !{!111}
+!166 = !{!112}
+!167 = !{!113}
+!168 = !{!112, !111}
+!169 = !{!137, !9, i64 0}
+!170 = distinct !{!170, !11}
 end_hunk_2

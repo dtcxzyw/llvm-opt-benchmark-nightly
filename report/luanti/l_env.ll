@@ -204,7 +204,7 @@ _ZNSt6vectorIjSaIjEE6resizeEm.exit.i:             ; preds = %_ZSt6fill_nIPjmjET_
   %i.ca = add nsw i32 %i.bz, -15
   %i.cb = icmp slt i48 %.sroa.03.0.copyload.i.i, 0
   %i.cc = select i1 %i.cb, i32 %i.ca, i32 %i.bz
-  %i.cd = sdiv i32 %i.cc, 16                      ; 4 uses
+  %i.cd = sdiv i32 %i.cc, 16                      ; 3 uses
   %.sroa.054.0.extract.trunc.i.i.i = trunc nsw i32 %i.bs to i16
   %.sroa.455.0.extract.trunc.i.i.i = trunc nsw i32 %i.bx to i16
   %.sroa.556.0.extract.trunc.i.i.i = trunc nsw i32 %i.cd to i16
@@ -243,7 +243,6 @@ _ZNSt6vectorIjSaIjEE6resizeEm.exit.i:             ; preds = %_ZSt6fill_nIPjmjET_
 .preheader135.preheader.i.i.i:                    ; preds = %.preheader135.lr.ph.i.i.i
   %i.cw = shl nsw i16 %.sroa.556.0.extract.trunc.i.i.i, 4
   %i.cx = add i32 %i.aw, 1
-  %smax108 = call i32 @llvm.smax.i32(i32 %i.ct, i32 %i.cd)
   br label %.preheader135.i.i.i
 
 .preheader135.i.i.i:                              ; preds = %._crit_edge161.i.i.i, %.preheader135.preheader.i.i.i
@@ -548,7 +547,7 @@ bb.y:                                             ; preds = %_ZSt4findIN9__gnu_c
 ._crit_edge161.i.i.i:                             ; preds = %._crit_edge158.split.i.i.i, %._crit_edge158.split.us.us.i.i.i
   %indvars.iv.next337.i = add nsw i32 %indvars.iv336.i, 1
   %indvars.iv.next.i.i.i = add i16 %indvars.iv.i.i.i, 16
-  %exitcond109.not = icmp eq i32 %indvars.iv336.i, %smax108
+  %exitcond109.not = icmp eq i32 %indvars.iv336.i, %i.ct
   br i1 %exitcond109.not, label %"_ZZN9ModApiEnv20l_find_nodes_in_areaEP9lua_StateENK3$_0clIZN13ModApiEnvBase15findNodesInAreaIRS2_EEiS1_PK14NodeDefManagerRKSt6vectorItSaItEEbOT_EUlN4core8vector3dIsEE7MapNodeE_EEDaSG_.exit.loopexit.i", label %.preheader135.i.i.i, !llvm.loop !404
 
 .lr.ph281.i:                                      ; preds = %_ZNSt6vectorIjSaIjEE6resizeEm.exit.i, %bb.z
@@ -729,7 +728,7 @@ bb.aj:                                            ; preds = %_ZNSt6vectorIjSaIjE
   %i.jr = add nsw i32 %i.jq, -15
   %i.js = icmp slt i48 %.sroa.03.0.copyload.i54.i, 0
   %i.jt = select i1 %i.js, i32 %i.jr, i32 %i.jq
-  %i.ju = sdiv i32 %i.jt, 16                      ; 4 uses
+  %i.ju = sdiv i32 %i.jt, 16                      ; 3 uses
   %.sroa.054.0.extract.trunc.i.i69.i = trunc nsw i32 %i.jj to i16
   %.sroa.455.0.extract.trunc.i.i70.i = trunc nsw i32 %i.jo to i16
   %.sroa.556.0.extract.trunc.i.i71.i = trunc nsw i32 %i.ju to i16
@@ -767,7 +766,6 @@ bb.aj:                                            ; preds = %_ZNSt6vectorIjSaIjE
 
 .preheader135.preheader.i.i82.i:                  ; preds = %.preheader135.lr.ph.i.i78.i
   %i.kn = shl nsw i16 %.sroa.556.0.extract.trunc.i.i71.i, 4
-  %smax = call i32 @llvm.smax.i32(i32 %i.kk, i32 %i.ju)
   br label %.preheader135.i.i83.i
 
 .preheader135.i.i83.i:                            ; preds = %._crit_edge161.i.i139.i, %.preheader135.preheader.i.i82.i
@@ -1086,7 +1084,7 @@ bb.av:                                            ; preds = %_ZSt4findIN9__gnu_c
   %.9.i = phi i32 [ %.0236.i, %._crit_edge158.split.us.us.i.i167.i ], [ %.8.i, %._crit_edge158.split.i.i136.i ]
   %indvars.iv.next.i = add nsw i32 %indvars.iv.i, 1
   %indvars.iv.next.i.i141.i = add i16 %indvars.iv.i.i84.i, 16
-  %exitcond.not = icmp eq i32 %indvars.iv.i, %smax
+  %exitcond.not = icmp eq i32 %indvars.iv.i, %i.kk
   br i1 %exitcond.not, label %"_ZZN9ModApiEnv20l_find_nodes_in_areaEP9lua_StateENK3$_0clIZN13ModApiEnvBase15findNodesInAreaIRS2_EEiS1_PK14NodeDefManagerRKSt6vectorItSaItEEbOT_EUlN4core8vector3dIsEE7MapNodeE0_EEDaSG_.exit.i", label %.preheader135.i.i83.i, !llvm.loop !412
 
 "_ZZN9ModApiEnv20l_find_nodes_in_areaEP9lua_StateENK3$_0clIZN13ModApiEnvBase15findNodesInAreaIRS2_EEiS1_PK14NodeDefManagerRKSt6vectorItSaItEEbOT_EUlN4core8vector3dIsEE7MapNodeE0_EEDaSG_.exit.i": ; preds = %._crit_edge161.i.i139.i, %.preheader135.lr.ph.i.i78.i, %bb.aj
