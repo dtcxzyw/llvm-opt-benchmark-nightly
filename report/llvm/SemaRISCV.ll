@@ -204,14 +204,14 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.f = load i8, ptr %i.e, align 8, !tbaa !1212, !range !79, !noundef !74
   store i8 %i.f, ptr %i.d, align 8, !tbaa !1212
-  %5 = load i64, ptr %1, align 8
-  store i64 %5, ptr %3, align 8, !tbaa !67
+  %5 = load b64, ptr %1, align 8
+  store b64 %5, ptr %3, align 8, !tbaa !67
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.h = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.i = load i8, ptr %i.h, align 8, !tbaa !1212, !range !79, !noundef !74
   store i8 %i.i, ptr %i.g, align 8, !tbaa !1212
-  %6 = load i64, ptr %2, align 8
-  store i64 %6, ptr %4, align 8, !tbaa !67
+  %6 = load b64, ptr %2, align 8
+  store b64 %6, ptr %4, align 8, !tbaa !67
   call void @_ZN4llvm15SmallVectorImplIN5clang18RISCVInterruptAttr13InterruptTypeEE6appendINS_16SmallSetIteratorIS3_Lj2ESt4lessIS3_EEEvEEvT_SA_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr nofree noundef nonnull align 8 dereferenceable(16) %3, ptr nofree noundef nonnull align 8 dereferenceable(16) %4)
   ret void
 }
@@ -614,8 +614,7 @@ _ZNSt3setIN5clang18RISCVInterruptAttr13InterruptTypeESt4lessIS2_ESaIS2_EE6insert
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIN5clang18RISCVInterruptAttr13InterruptTypeES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE10_M_insert_IRKS2_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS2_EPSt18_Rb_tree_node_baseSG_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN5clang18RISCVInterruptAttr13InterruptTypeELb1EE9push_backES3_.exit ], [ 0, %_ZNK4llvm8SmallSetIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EE5vfindERKS3_.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIN5clang18RISCVInterruptAttr13InterruptTypeES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE10_M_insert_IRKS2_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS2_EPSt18_Rb_tree_node_baseSG_OT_RT0_.exit.i.i36 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !1212
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !67
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !67
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !1272
   ret void
@@ -971,8 +970,7 @@ _ZNSt3setIN5clang18RISCVInterruptAttr13InterruptTypeESt4lessIS2_ESaIS2_EE6insert
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIN5clang18RISCVInterruptAttr13InterruptTypeES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE10_M_insert_IS2_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS2_EPSt18_Rb_tree_node_baseSE_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN5clang18RISCVInterruptAttr13InterruptTypeELb1EE9push_backES3_.exit ], [ 0, %_ZNK4llvm8SmallSetIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EE5vfindERKS3_.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIN5clang18RISCVInterruptAttr13InterruptTypeES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE10_M_insert_IS2_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS2_EPSt18_Rb_tree_node_baseSE_OT_RT0_.exit.i.i36 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !1212
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !67
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !67
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !1272
   ret void
@@ -987,38 +985,37 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.c = load i8, ptr %i.a, align 8, !tbaa !1212, !range !79, !noundef !74 ; 3 uses
-  %3 = load i64, ptr %1, align 8                  ; 4 uses
+  %3 = load b64, ptr %1, align 8                  ; 2 uses
   %i.d = load i8, ptr %i.b, align 8, !tbaa !1212, !range !79, !noundef !74 ; 3 uses
-  %4 = load i64, ptr %2, align 8                  ; 4 uses
-  %5 = inttoptr i64 %4 to ptr                     ; 2 uses
+  %4 = load b64, ptr %2, align 8                  ; 2 uses
   %.not.i.i2.i = icmp ne i8 %i.c, %i.d
-  %i.e = icmp ne i64 %3, %4
+  %5 = bitcast b64 %3 to ptr                      ; 3 uses
+  %.sroa.016.0..sroa.016.0.31 = bitcast b64 %3 to i64
+  %6 = bitcast b64 %4 to ptr                      ; 3 uses
+  %.sroa.011.0..sroa.011.0.30 = bitcast b64 %4 to i64
+  %i.e = icmp ne ptr %5, %6
   %.0.i.not.i3.i = select i1 %.not.i.i2.i, i1 true, i1 %i.e
   br i1 %.0.i.not.i3.i, label %.lr.ph.i, label %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.f = trunc nuw i8 %i.c to i1
-  br i1 %i.f, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader
-
-_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader: ; preds = %.lr.ph.i
-  %6 = inttoptr i64 %3 to ptr
-  br label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i
+  br i1 %i.f, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i
 
 _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader: ; preds = %.lr.ph.i
   %.not.i.i.us.i = icmp ne i8 %i.d, 0
   tail call void @llvm.assume(i1 %.not.i.i.us.i)
-  %i.g = add i64 %4, -4
-  %i.h = sub i64 %i.g, %3
+  %i.g = add i64 %.sroa.011.0..sroa.011.0.30, -4
+  %i.h = sub i64 %i.g, %.sroa.016.0..sroa.016.0.31
   %i.i = lshr i64 %i.h, 2
   %i.j = add nuw nsw i64 %i.i, 1
   br label %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit
 
-_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i: ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i
-  %i.k = phi ptr [ %i.l, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i ], [ %6, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader ]
-  %.04.i = phi i64 [ %i.m, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i ], [ 0, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader ]
+_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i: ; preds = %.lr.ph.i, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i
+  %i.k = phi ptr [ %i.l, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i ], [ %5, %.lr.ph.i ]
+  %.04.i = phi i64 [ %i.m, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i ], [ 0, %.lr.ph.i ]
   %i.l = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %i.k) #21 ; 2 uses
   %i.m = add nuw nsw i64 %.04.i, 1                ; 2 uses
-  %.not = icmp eq ptr %i.l, %5
+  %.not = icmp eq ptr %i.l, %6
   br i1 %.not, label %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i, !llvm.loop !1525
 
 _ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit: ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader, %bb.a
@@ -1037,34 +1034,34 @@ bb.b:                                             ; preds = %_ZSt10__distanceIN4
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 16
   tail call void @_ZN4llvm15SmallVectorBaseIjE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull %i.v, i64 noundef %i.q, i64 noundef 4) #20
   %.pre = load i8, ptr %i.a, align 8, !tbaa !1212, !range !79
-  %.pre27 = load i64, ptr %1, align 8
+  %.pre32 = load b64, ptr %1, align 8
   %.pre28 = load i8, ptr %i.b, align 8, !tbaa !1212, !range !79
-  %.pre29 = load i64, ptr %2, align 8             ; 2 uses
+  %.pre34 = load b64, ptr %2, align 8
   %.pre30 = load i32, ptr %i.n, align 8, !tbaa !98 ; 2 uses
   %.pre31 = zext i32 %.pre30 to i64
-  %.pre32 = inttoptr i64 %.pre29 to ptr
+  %.pre37 = bitcast b64 %.pre32 to ptr
+  %.pre39 = bitcast b64 %.pre34 to ptr
   br label %_ZN4llvm15SmallVectorImplIN5clang18RISCVInterruptAttr13InterruptTypeEE7reserveEm.exit
 
 _ZN4llvm15SmallVectorImplIN5clang18RISCVInterruptAttr13InterruptTypeEE7reserveEm.exit: ; preds = %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit, %bb.b
-  %.pre-phi33 = phi ptr [ %5, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre32, %bb.b ] ; 3 uses
+  %.pre-phi40 = phi ptr [ %6, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre39, %bb.b ] ; 4 uses
+  %.pre-phi33 = phi ptr [ %5, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre37, %bb.b ] ; 9 uses
   %.pre-phi = phi i64 [ %i.p, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre31, %bb.b ] ; 2 uses
   %i.w = phi i32 [ %i.o, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre30, %bb.b ]
-  %7 = phi i64 [ %4, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre29, %bb.b ]
   %i.x = phi i8 [ %i.d, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre28, %bb.b ] ; 2 uses
-  %8 = phi i64 [ %3, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre27, %bb.b ] ; 4 uses
-  %9 = phi i8 [ %i.c, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre, %bb.b ] ; 2 uses
-  %.pre-phi3336 = ptrtoaddr ptr %.pre-phi33 to i64
+  %7 = phi i8 [ %i.c, %_ZSt10__distanceIN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS4_EEEENSt15iterator_traitsIT_E15difference_typeES9_S9_St18input_iterator_tag.exit ], [ %.pre, %bb.b ] ; 2 uses
+  %.pre-phi4045 = ptrtoaddr ptr %.pre-phi40 to i64
+  %.pre-phi3336 = ptrtoaddr ptr %.pre-phi33 to i64 ; 2 uses
   %i.y = load ptr, ptr %0, align 8, !tbaa !101    ; 2 uses
   %i.z = ptrtoaddr ptr %i.y to i64
   %i.aa = getelementptr inbounds nuw [4 x i8], ptr %i.y, i64 %.pre-phi ; 7 uses
-  %.not.i.i3.i.i.i.i.i.i.i.i = icmp ne i8 %9, %i.x
-  %i.ab = icmp ne i64 %8, %7
+  %.not.i.i3.i.i.i.i.i.i.i.i = icmp ne i8 %7, %i.x
+  %i.ab = icmp ne ptr %.pre-phi33, %.pre-phi40
   %.0.i.not.i4.i.i.i.i.i.i.i.i = select i1 %.not.i.i3.i.i.i.i.i.i.i.i, i1 true, i1 %i.ab
   br i1 %.0.i.not.i4.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang18RISCVInterruptAttr13InterruptTypeELb1EE18uninitialized_copyINS_16SmallSetIteratorIS3_Lj2ESt4lessIS3_EEEPS3_EEvT_SB_T0_.exit
 
 .lr.ph.i.i.i.i.i.i.i.i:                           ; preds = %_ZN4llvm15SmallVectorImplIN5clang18RISCVInterruptAttr13InterruptTypeEE7reserveEm.exit
-  %10 = inttoptr i64 %8 to ptr                    ; 7 uses
-  %i.ac = trunc nuw i8 %9 to i1
+  %i.ac = trunc nuw i8 %7 to i1
   %.not.i.i.us.i.i.i.i.i.i.i.i = icmp eq i8 %i.x, 0 ; 2 uses
   br i1 %i.ac, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i
 
@@ -1072,7 +1069,7 @@ _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4les
   br i1 %.not.i.i.us.i.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.us.i.i.i.i.i.i.i
 
 _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.us.i.i.i.i.i.i.i: ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.us.i.i.i.i.i.i.i
-  %.sroa.05.0.us.i.i.i.i.i.i.i = phi ptr [ %i.ag, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.us.i.i.i.i.i.i.i ], [ %10, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.05.0.us.i.i.i.i.i.i.i = phi ptr [ %i.ag, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.us.i.i.i.i.i.i.i ], [ %.pre-phi33, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %.05.i.us.i.i.i.i.i.i.i = phi ptr [ %i.af, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.us.i.i.i.i.i.i.i ], [ %i.aa, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %.sroa.05.0.us.i.i.i.i.i.i.i, i64 32
   %i.ae = load i32, ptr %i.ad, align 4, !tbaa !848
@@ -1085,8 +1082,8 @@ _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4les
   br i1 %.not.i.i.us.i.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.us.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader
 
 _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader: ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader.i.i.i.i.i.i.i
-  %i.ah = add i64 %.pre-phi3336, -4
-  %i.ai = sub i64 %i.ah, %8                       ; 2 uses
+  %i.ah = add i64 %.pre-phi4045, -4
+  %i.ai = sub i64 %i.ah, %.pre-phi3336            ; 2 uses
   %i.aj = lshr i64 %i.ai, 2
   %i.ak = add nuw nsw i64 %i.aj, 1                ; 2 uses
   %min.iters.check = icmp ult i64 %i.ai, 76
@@ -1095,21 +1092,21 @@ _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4les
 vector.memcheck:                                  ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader
   %i.al = shl nuw nsw i64 %.pre-phi, 2
   %i.am = add i64 %i.al, %i.z
-  %i.an = sub i64 %8, %i.am
+  %i.an = sub i64 %.pre-phi3336, %i.am
   %diff.check = icmp ugt i64 %i.an, -32
   br i1 %diff.check, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader40, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.ak, 9223372036854775800     ; 3 uses
   %i.ao = shl i64 %n.vec, 2                       ; 2 uses
-  %i.ap = getelementptr i8, ptr %10, i64 %i.ao
+  %i.ap = getelementptr i8, ptr %.pre-phi33, i64 %i.ao
   %i.aq = getelementptr i8, ptr %i.aa, i64 %i.ao
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.body, %vector.ph
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %i.ar = shl i64 %index, 2                       ; 2 uses
-  %next.gep = getelementptr i8, ptr %10, i64 %i.ar ; 2 uses
+  %next.gep = getelementptr i8, ptr %.pre-phi33, i64 %i.ar ; 2 uses
   %next.gep37 = getelementptr i8, ptr %i.aa, i64 %i.ar ; 2 uses
   %i.as = getelementptr i8, ptr %next.gep, i64 16
   %wide.load = load <4 x i32>, ptr %next.gep, align 4, !tbaa !848
@@ -1126,12 +1123,12 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang18RISCVInterruptAttr13InterruptTypeELb1EE18uninitialized_copyINS_16SmallSetIteratorIS3_Lj2ESt4lessIS3_EEEPS3_EEvT_SB_T0_.exit, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader40
 
 _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader40: ; preds = %vector.memcheck, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader, %middle.block
-  %.sroa.05.1.i.i.i.i.i.i.i.ph = phi ptr [ %10, %vector.memcheck ], [ %10, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader ], [ %i.ap, %middle.block ]
+  %.sroa.05.1.i.i.i.i.i.i.i.ph = phi ptr [ %.pre-phi33, %vector.memcheck ], [ %.pre-phi33, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader ], [ %i.ap, %middle.block ]
   %.05.us.i.i.i.i.i.i.i.i.ph = phi ptr [ %i.aa, %vector.memcheck ], [ %i.aa, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i.preheader ], [ %i.aq, %middle.block ]
   br label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i
 
 _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.us.i.i.i.i.i.i.i: ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.us.i.i.i.i.i.i.i
-  %.sroa.05.1.us.i.i.i.i.i.i.i = phi ptr [ %i.ax, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.us.i.i.i.i.i.i.i ], [ %10, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.05.1.us.i.i.i.i.i.i.i = phi ptr [ %i.ax, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.us.i.i.i.i.i.i.i ], [ %.pre-phi33, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %.05.us.i.us.i.i.i.i.i.i.i = phi ptr [ %i.aw, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.us.i.i.i.i.i.i.i ], [ %i.aa, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %i.av = load i32, ptr %.sroa.05.1.us.i.i.i.i.i.i.i, align 4, !tbaa !848
   store i32 %i.av, ptr %.05.us.i.us.i.i.i.i.i.i.i, align 4, !tbaa !848
@@ -1146,18 +1143,18 @@ _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4les
   store i32 %i.ay, ptr %.05.us.i.i.i.i.i.i.i.i, align 4, !tbaa !848
   %i.az = getelementptr inbounds nuw i8, ptr %.05.us.i.i.i.i.i.i.i.i, i64 4
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.05.1.i.i.i.i.i.i.i, i64 4 ; 2 uses
-  %.not10.i.i.i.i.i.i.i = icmp eq ptr %i.ba, %.pre-phi33
+  %.not10.i.i.i.i.i.i.i = icmp eq ptr %i.ba, %.pre-phi40
   br i1 %.not10.i.i.i.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang18RISCVInterruptAttr13InterruptTypeELb1EE18uninitialized_copyINS_16SmallSetIteratorIS3_Lj2ESt4lessIS3_EEEPS3_EEvT_SB_T0_.exit, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i, !llvm.loop !1527
 
 _ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i: ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i
-  %.sroa.05.0.i.i.i.i.i.i.i = phi ptr [ %i.be, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i ], [ %10, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.05.0.i.i.i.i.i.i.i = phi ptr [ %i.be, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i ], [ %.pre-phi33, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %.05.i.i.i.i.i.i.i.i = phi ptr [ %i.bd, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i ], [ %i.aa, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %.sroa.05.0.i.i.i.i.i.i.i, i64 32
   %i.bc = load i32, ptr %i.bb, align 4, !tbaa !848
   store i32 %i.bc, ptr %.05.i.i.i.i.i.i.i.i, align 4, !tbaa !848
   %i.bd = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i.i.i.i.i, i64 4
   %i.be = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.05.0.i.i.i.i.i.i.i) #21 ; 2 uses
-  %.not.i.i.i.i.i.i.i = icmp eq ptr %i.be, %.pre-phi33
+  %.not.i.i.i.i.i.i.i = icmp eq ptr %i.be, %.pre-phi40
   br i1 %.not.i.i.i.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseIN5clang18RISCVInterruptAttr13InterruptTypeELb1EE18uninitialized_copyINS_16SmallSetIteratorIS3_Lj2ESt4lessIS3_EEEPS3_EEvT_SB_T0_.exit, label %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i, !llvm.loop !1528
 
 _ZN4llvm23SmallVectorTemplateBaseIN5clang18RISCVInterruptAttr13InterruptTypeELb1EE18uninitialized_copyINS_16SmallSetIteratorIS3_Lj2ESt4lessIS3_EEEPS3_EEvT_SB_T0_.exit: ; preds = %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.i.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorIN5clang18RISCVInterruptAttr13InterruptTypeELj2ESt4lessIS3_EEppEv.exit.us.i.i.i.i.i.i.i.i, %middle.block, %_ZN4llvm15SmallVectorImplIN5clang18RISCVInterruptAttr13InterruptTypeEE7reserveEm.exit

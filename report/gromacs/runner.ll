@@ -205,8 +205,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.0.0.extract.trunc.i.i.i.i = trunc nuw i64 %.sroa.0.0.insert.insert to i40
   store i40 %.sroa.0.0.extract.trunc.i.i.i.i, ptr %0, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %5 = load i64, ptr %i.i, align 8, !tbaa !288
-  %6 = inttoptr i64 %5 to ptr
+  %5 = load ptr, ptr %i.i, align 8, !tbaa !288
   br label %_ZN3gmx12PaddedVectorINS_11BasicVectorIfEENS_9AllocatorIS2_NS_20HostAllocationPolicyEEEEC2EOS6_RKS5_.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -257,7 +256,7 @@ bb.h:                                             ; preds = %bb.c
 
 _ZN3gmx12PaddedVectorINS_11BasicVectorIfEENS_9AllocatorIS2_NS_20HostAllocationPolicyEEEEC2EOS6_RKS5_.exit: ; preds = %bb.b, %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPN3gmx11BasicVectorIfEESt6vectorIS4_NS2_9AllocatorIS4_NS2_20HostAllocationPolicyEEEEEESB_ET0_T_SD_SC_.exit.i
   %.pr = phi ptr [ %i.y, %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPN3gmx11BasicVectorIfEESt6vectorIS4_NS2_9AllocatorIS4_NS2_20HostAllocationPolicyEEEEEESB_ET0_T_SD_SC_.exit.i ], [ %i.f, %bb.b ] ; 4 uses
-  %storemerge.i = phi ptr [ %i.z, %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPN3gmx11BasicVectorIfEESt6vectorIS4_NS2_9AllocatorIS4_NS2_20HostAllocationPolicyEEEEEESB_ET0_T_SD_SC_.exit.i ], [ %6, %bb.b ] ; 2 uses
+  %storemerge.i = phi ptr [ %i.z, %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPN3gmx11BasicVectorIfEESt6vectorIS4_NS2_9AllocatorIS4_NS2_20HostAllocationPolicyEEEEEESB_ET0_T_SD_SC_.exit.i ], [ %5, %bb.b ] ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 32 ; 2 uses
   store ptr %storemerge.i, ptr %i.ac, align 8, !tbaa !288
   %.not.i = icmp eq ptr %3, %0

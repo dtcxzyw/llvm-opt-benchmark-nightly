@@ -204,8 +204,8 @@ bb.k:                                             ; preds = %._crit_edge.i
 .lr.ph26.i:                                       ; preds = %.lr.ph, %bb.k
   %.01223.i = phi ptr [ %i.gt, %bb.k ], [ %i.gp, %.lr.ph ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
-  %23 = load i64, ptr %.01223.i, align 8, !tbaa !75
-  store i64 %23, ptr %2, align 8, !tbaa !75
+  %23 = load b64, ptr %.01223.i, align 8, !tbaa !75
+  store b64 %23, ptr %2, align 8, !tbaa !75
   %i.gu = call noundef ptr @_ZNK4mlir5Value13getDefiningOpEv(ptr noundef nonnull align 8 dereferenceable(8) %2) #23 ; 2 uses
   %.not.i.i.i20.i = icmp eq ptr %i.gu, null
   br i1 %.not.i.i.i20.i, label %._crit_edge.i, label %.lr.ph.i67
@@ -224,8 +224,7 @@ bb.l:                                             ; preds = %.lr.ph.i67
   %i.hb = load ptr, ptr %i.ha, align 8, !tbaa !259
   %i.hc = getelementptr inbounds nuw i8, ptr %i.hb, i64 24
   %.sroa.0.0.copyload.i.i.i.i.i = load ptr, ptr %i.hc, align 8, !tbaa !75
-  %24 = ptrtoint ptr %.sroa.0.0.copyload.i.i.i.i.i to i64
-  store i64 %24, ptr %2, align 8, !tbaa !75
+  store ptr %.sroa.0.0.copyload.i.i.i.i.i, ptr %2, align 8, !tbaa !75
   %i.hd = call noundef ptr @_ZNK4mlir5Value13getDefiningOpEv(ptr noundef nonnull align 8 dereferenceable(8) %2) #23 ; 2 uses
   %.not.i.i.i.i69 = icmp eq ptr %i.hd, null
   br i1 %.not.i.i.i.i69, label %._crit_edge.i, label %.lr.ph.i67

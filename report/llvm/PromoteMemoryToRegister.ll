@@ -204,7 +204,7 @@ _ZN4llvm8SmallSetINS_13DebugVariableELj2ESt4lessIS1_EE10insertImplIS1_EESt4pairI
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #17
   br label %_ZN4llvm23SmallVectorTemplateBaseIPNS_17DbgVariableRecordELb1EE9push_backES2_.exit.i.i
 
-_ZN4llvm8SmallSetINS_13DebugVariableELj2ESt4lessIS1_EE10insertImplIS1_EESt4pairINS_16SmallSetIteratorIS1_Lj2ES3_EEbEOT_.exit.thread: ; preds = %bb.bc, %bb.bd, %_ZNSt3setIN4llvm13DebugVariableESt4lessIS1_ESaIS1_EE6insertISt13move_iteratorIPS1_EEEvT_SA_.exit.i, %_ZN4llvm8SmallSetINS_13DebugVariableELj2ESt4lessIS1_EE10insertImplIS1_EESt4pairINS_16SmallSetIteratorIS1_Lj2ES3_EEbEOT_.exit.thread590
+_ZN4llvm8SmallSetINS_13DebugVariableELj2ESt4lessIS1_EE10insertImplIS1_EESt4pairINS_16SmallSetIteratorIS1_Lj2ES3_EEbEOT_.exit.thread: ; preds = %_ZNSt3setIN4llvm13DebugVariableESt4lessIS1_ESaIS1_EE6insertISt13move_iteratorIPS1_EEEvT_SA_.exit.i, %bb.bd, %bb.bc, %_ZN4llvm8SmallSetINS_13DebugVariableELj2ESt4lessIS1_EE10insertImplIS1_EESt4pairINS_16SmallSetIteratorIS1_Lj2ES3_EEbEOT_.exit.thread590
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #17
   %i.td = load i32, ptr %i.dn, align 8, !tbaa !179 ; 2 uses
   %i.te = load i32, ptr %i.do, align 4, !tbaa !180
@@ -607,8 +607,7 @@ bb.i:                                             ; preds = %_ZNK4llvm8SmallSetI
   %.sink = phi i8 [ %.fca.1.extract10, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_22DebugVariableAggregateELb1EE9push_backERKS1_.exit ], [ 1, %_ZNSt3setIN4llvm22DebugVariableAggregateESt4lessIS1_ESaIS1_EE6insertISt13move_iteratorIPS1_EEEvT_SA_.exit ], [ 0, %_ZNK4llvm8SmallSetINS_22DebugVariableAggregateELj2ESt4lessIS1_EE5vfindERKS1_.exit ]
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink46, ptr %i.az, align 8, !tbaa !619
-  %4 = ptrtoint ptr %.0812.i.lcssa.sink to i64
-  store i64 %4, ptr %0, align 8, !tbaa !259
+  store ptr %.0812.i.lcssa.sink, ptr %0, align 8, !tbaa !259
   %i.ba = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.ba, align 8, !tbaa !621
   ret void

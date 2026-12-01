@@ -202,21 +202,18 @@ bb.a:
   %2 = alloca %"class.llvm::Error", align 8       ; 5 uses
   %3 = alloca %"class.llvm::jitlink::JITLinkMemoryManager::FinalizedAlloc", align 8 ; 4 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load i8, ptr %i.a, align 8               ; 2 uses
-  %4 = and i8 %i.b, 1
-  %5 = xor i8 %4, 1
-  %6 = zext nneg i8 %5 to i64
-  %..i.i.i = sub nsw i64 0, %6
+  %i.b = load i8, ptr %i.a, align 8
+  %4 = trunc i8 %i.b to i1                        ; 2 uses
+  %..i.i.i = select i1 %4, b64 0, b64 -1
   %storemerge4.i.i.i = load i64, ptr %1, align 8, !tbaa !112 ; 2 uses
-  store i64 %..i.i.i, ptr %1, align 8, !tbaa !112
+  store b64 %..i.i.i, ptr %1, align 8, !tbaa !112
   %i.c = load ptr, ptr %0, align 8, !tbaa !56     ; 3 uses
   store ptr null, ptr %0, align 8, !tbaa !56
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  %7 = trunc i8 %i.b to i1
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !30   ; 4 uses
-  br i1 %7, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i.i.i, label %"_ZZN4llvm7jitlink13JITLinkerBase10linkPhase3ESt10unique_ptrIS1_St14default_deleteIS1_EENS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS8_17ExecutorSymbolDefENS_12DenseMapInfoIS9_vEENS_6detail12DenseMapPairIS9_SA_EEEEEEEN3$_0clENS6_INS0_20JITLinkMemoryManager14FinalizedAllocEEE.exit.i"
+  br i1 %4, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i.i.i, label %"_ZZN4llvm7jitlink13JITLinkerBase10linkPhase3ESt10unique_ptrIS1_St14default_deleteIS1_EENS_8ExpectedINS_8DenseMapINS_3orc15SymbolStringPtrENS8_17ExecutorSymbolDefENS_12DenseMapInfoIS9_vEENS_6detail12DenseMapPairIS9_SA_EEEEEEEN3$_0clENS6_INS0_20JITLinkMemoryManager14FinalizedAllocEEE.exit.i"
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i.i.i: ; preds = %bb.a
   %i.f = inttoptr i64 %storemerge4.i.i.i to ptr

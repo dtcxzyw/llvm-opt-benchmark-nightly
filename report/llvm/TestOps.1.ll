@@ -204,17 +204,17 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = tail call ptr @_ZN4mlir13AffineMapAttr3getENS_9AffineMapE(ptr %1) #25
-  %3 = ptrtoint ptr %i.e to i64
+  %3 = bitcast ptr %i.e to b64
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi i64 [ %3, %bb.b ], [ 0, %bb.a ]
+  %storemerge = phi b64 [ %3, %bb.b ], [ 0, %bb.a ]
   %i.f = lshr i32 %i.c, 23
   %.lobit.i.i.i.i.i.i.i.i = and i32 %i.f, 1
   %i.g = zext nneg i32 %.lobit.i.i.i.i.i.i.i.i to i64
   %i.h = getelementptr inbounds nuw [16 x i8], ptr %i.a, i64 %i.g
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 80
-  store i64 %storemerge, ptr %i.i, align 8
+  store b64 %storemerge, ptr %i.i, align 8
   ret void
 }
 
@@ -233,17 +233,17 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.e = tail call ptr @_ZN4mlir13AffineMapAttr3getENS_9AffineMapE(ptr %1) #25
-  %3 = ptrtoint ptr %i.e to i64
+  %3 = bitcast ptr %i.e to b64
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi i64 [ %3, %bb.b ], [ 0, %bb.a ]
+  %storemerge = phi b64 [ %3, %bb.b ], [ 0, %bb.a ]
   %i.f = lshr i32 %i.c, 23
   %.lobit.i.i.i.i.i.i.i.i = and i32 %i.f, 1
   %i.g = zext nneg i32 %.lobit.i.i.i.i.i.i.i.i to i64
   %i.h = getelementptr inbounds nuw [16 x i8], ptr %i.a, i64 %i.g
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 88
-  store i64 %storemerge, ptr %i.i, align 8
+  store b64 %storemerge, ptr %i.i, align 8
   ret void
 }
 
@@ -646,13 +646,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 
@@ -1055,13 +1054,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 
@@ -1464,13 +1462,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 

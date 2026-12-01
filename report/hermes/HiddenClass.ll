@@ -205,7 +205,7 @@ define hidden noundef ptr @_ZN6hermes2vm11HiddenClass14deletePropertyENS0_6Handl
 bb.a:
   %.sroa.0.0.copyload.i.i = load i64, ptr %0, align 8, !tbaa !47
   %i.a = and i64 %.sroa.0.0.copyload.i.i, 281474976710655
-  %i.b = inttoptr i64 %i.a to ptr                 ; 2 uses
+  %i.b = inttoptr i64 %i.a to ptr
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 10
   %i.d = load i8, ptr %i.c, align 2               ; 2 uses
   %i.e = and i8 %i.d, 2
@@ -214,20 +214,19 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = trunc i8 %i.d to i1
-  %i.g = tail call ptr @_ZN6hermes2vm11HiddenClass19copyToNewDictionaryENS0_6HandleIS1_EERNS0_7RuntimeEb(ptr nonnull %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i1 noundef zeroext %i.f) ; 2 uses
-  %.sroa.0.0.copyload.i.i6.pre = load i64, ptr %i.g, align 8, !tbaa !47
-  %.pre = and i64 %.sroa.0.0.copyload.i.i6.pre, 281474976710655
-  %.pre14 = inttoptr i64 %.pre to ptr
+  %i.g = tail call ptr @_ZN6hermes2vm11HiddenClass19copyToNewDictionaryENS0_6HandleIS1_EERNS0_7RuntimeEb(ptr nonnull %0, ptr noundef nonnull align 8 dereferenceable(9816) %1, i1 noundef zeroext %i.f)
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.pre-phi15 = phi ptr [ %i.b, %bb.a ], [ %.pre14, %bb.b ] ; 2 uses
-  %storemerge.in = phi ptr [ %0, %bb.a ], [ %i.g, %bb.b ]
-  %i.h = getelementptr inbounds nuw i8, ptr %.pre-phi15, i64 12 ; 2 uses
+  %.pre-phi15 = phi ptr [ %i.g, %bb.b ], [ %0, %bb.a ] ; 2 uses
+  %.sroa.0.0.copyload.i.i6 = load i64, ptr %.pre-phi15, align 8, !tbaa !47
+  %3 = and i64 %.sroa.0.0.copyload.i.i6, 281474976710655
+  %4 = inttoptr i64 %3 to ptr                     ; 2 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %4, i64 12 ; 2 uses
   %i.i = load i32, ptr %i.h, align 4, !tbaa !68
   %i.j = add i32 %i.i, -1
   store i32 %i.j, ptr %i.h, align 4, !tbaa !68
-  %i.k = getelementptr inbounds nuw i8, ptr %.pre-phi15, i64 16
+  %i.k = getelementptr inbounds nuw i8, ptr %4, i64 16
   %.sroa.0.0.copyload.i.i8 = load i32, ptr %i.k, align 4, !tbaa !8 ; 2 uses
   %.not.i.i.i.i = icmp eq i32 %.sroa.0.0.copyload.i.i8, 0
   %i.l = ptrtoint ptr %1 to i64
@@ -236,7 +235,7 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   %i.o = inttoptr i64 %i.n to ptr
   %i.p = select i1 %.not.i.i.i.i, ptr null, ptr %i.o
   tail call void @_ZN6hermes2vm15DictPropertyMap5eraseEPS1_RNS0_7RuntimeENS1_11PropertyPosE(ptr noundef %i.p, ptr noundef nonnull align 8 dereferenceable(9816) %1, i32 %2) #13
-  ret ptr %storemerge.in
+  ret ptr %.pre-phi15
 }
 
 declare void @_ZN6hermes2vm15DictPropertyMap5eraseEPS1_RNS0_7RuntimeENS1_11PropertyPosE(ptr noundef, ptr noundef nonnull align 8 dereferenceable(9816), i32) local_unnamed_addr #4

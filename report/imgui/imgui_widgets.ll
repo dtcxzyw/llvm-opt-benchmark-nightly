@@ -205,20 +205,19 @@ bb.lo:                                            ; preds = %bb.ln
   %i.apt = load <2 x float>, ptr %11, align 8, !tbaa !190 ; 2 uses
   %i.apu = load <2 x float>, ptr %i.aa, align 4, !tbaa !190
   %i.apv = fadd <2 x float> %i.apt, %i.apu
-  %23 = bitcast <2 x float> %i.apv to i64
   br label %bb.lp
 
 .critedge1391:                                    ; preds = %bb.ln
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #41
   %i.apw = getelementptr inbounds nuw i8, ptr %.21264, i64 280
-  %24 = load i64, ptr %i.apw, align 8, !tbaa !190
+  %23 = load <2 x float>, ptr %i.apw, align 8, !tbaa !190
   %i.apx = load <2 x float>, ptr %11, align 8, !tbaa !190
   br label %bb.lp
 
 bb.lp:                                            ; preds = %bb.lo, %.critedge1391
-  %storemerge = phi i64 [ %24, %.critedge1391 ], [ %23, %bb.lo ]
+  %storemerge = phi <2 x float> [ %23, %.critedge1391 ], [ %i.apv, %bb.lo ]
   %i.apy = phi <2 x float> [ %i.apx, %.critedge1391 ], [ %i.apt, %bb.lo ] ; 4 uses
-  store i64 %storemerge, ptr %18, align 8
+  store <2 x float> %storemerge, ptr %18, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #41
   %i.apz = insertelement <2 x float> %i.ae, float %.sroa.0780.2, i64 0
   %i.aqa = fadd <2 x float> %i.apz, %i.apy        ; 3 uses

@@ -204,13 +204,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 
@@ -613,13 +612,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 
@@ -1022,13 +1020,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 
@@ -1431,13 +1428,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %9 = load i64, ptr %5, align 8
-  %10 = inttoptr i64 %9 to ptr
+  %9 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %10, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %9, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
@@ -1840,13 +1836,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 
@@ -2249,13 +2244,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8, !tbaa !57
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8, !tbaa !57
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8, !tbaa !57
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8, !tbaa !57
   ret void
 }
 
@@ -2658,13 +2652,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 

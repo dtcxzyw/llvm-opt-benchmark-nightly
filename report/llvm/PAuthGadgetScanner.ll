@@ -204,21 +204,24 @@ bb.a:
 
 ._crit_edge:                                      ; preds = %_ZN4llvm4bolt18PAuthGadgetScanner13PartialReportItED2Ev.exit
   %.pre = load i64, ptr %i.h, align 8, !tbaa !316, !noalias !692
-  %.val.pre = load ptr, ptr %5, align 8           ; 2 uses
-  %.pre18 = load i64, ptr %i.b, align 8, !noalias !693
   %.pre.fr = freeze i64 %.pre
   %i.l = icmp eq i64 %.pre.fr, 0
+  br i1 %i.l, label %.split, label %bb.b
+
+.split:                                           ; preds = %._crit_edge
+  %.val.pre = load ptr, ptr %5, align 8           ; 2 uses
+  %.pre18 = load i64, ptr %i.b, align 8, !noalias !693
   %8 = getelementptr inbounds nuw [2 x i8], ptr %.val.pre, i64 %.pre18
-  br i1 %i.l, label %.split.a, label %bb.b
+  br label %.split.a
 
 bb.b:                                             ; preds = %._crit_edge
   %.val13.pre = load ptr, ptr %i.f, align 8
   br label %.split.a
 
-.split.a:                                         ; preds = %bb.b, %._crit_edge, %bb.a
-  %i.m = phi ptr [ %.val13.pre, %bb.b ], [ %.val.pre, %._crit_edge ], [ %i.a, %bb.a ]
-  %spec.select2.i3035.shrunk = phi i8 [ 0, %bb.b ], [ 1, %._crit_edge ], [ 1, %bb.a ] ; 2 uses
-  %i.n = phi ptr [ %i.d, %bb.b ], [ %8, %._crit_edge ], [ %i.a, %bb.a ]
+.split.a:                                         ; preds = %bb.a, %bb.b, %.split
+  %i.m = phi ptr [ %.val13.pre, %bb.b ], [ %.val.pre, %.split ], [ %i.a, %bb.a ]
+  %spec.select2.i3035.shrunk = phi i8 [ 0, %bb.b ], [ 1, %.split ], [ 1, %bb.a ] ; 2 uses
+  %i.n = phi ptr [ %i.d, %bb.b ], [ %8, %.split ], [ %i.a, %bb.a ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 24
@@ -229,12 +232,10 @@ bb.b:                                             ; preds = %._crit_edge
   store i64 20, ptr %i.q, align 8, !tbaa !312
   %i.r = getelementptr inbounds nuw i8, ptr %3, i64 8
   store i8 %spec.select2.i3035.shrunk, ptr %i.r, align 8, !tbaa !318
-  %9 = ptrtoint ptr %i.m to i64
-  store i64 %9, ptr %3, align 8, !tbaa !293
+  store ptr %i.m, ptr %3, align 8, !tbaa !293
   %i.s = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i8 %spec.select2.i3035.shrunk, ptr %i.s, align 8, !tbaa !318
-  %10 = ptrtoint ptr %i.n to i64
-  store i64 %10, ptr %4, align 8, !tbaa !293
+  store ptr %i.n, ptr %4, align 8, !tbaa !293
   call void @_ZN4llvm15SmallVectorImplItE6appendINS_16SmallSetIteratorItLj4ESt4lessItEEEvEEvT_S7_(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr nofree noundef nonnull align 8 dereferenceable(16) %3, ptr nofree noundef nonnull align 8 dereferenceable(16) %4)
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
@@ -637,8 +638,7 @@ _ZNSt3setItSt4lessItESaItEE6insertERKt.exit:      ; preds = %_ZNSt8_Rb_treeIttSt
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIttSt9_IdentityItESt4lessItESaItEE10_M_insert_IRKtNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorItEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseItLb1EE9push_backEt.exit ], [ 0, %_ZNK4llvm8SmallSetItLj4ESt4lessItEE5vfindERKt.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIttSt9_IdentityItESt4lessItESaItEE10_M_insert_IRKtNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorItEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i36 ]
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bs, align 8, !tbaa !318
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !293
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !293
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bt, align 8, !tbaa !820
   ret void
@@ -785,38 +785,37 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.c = load i8, ptr %i.a, align 8, !tbaa !318, !range !54, !noundef !55 ; 3 uses
-  %3 = load i64, ptr %1, align 8                  ; 4 uses
+  %3 = load b64, ptr %1, align 8                  ; 2 uses
   %i.d = load i8, ptr %i.b, align 8, !tbaa !318, !range !54, !noundef !55 ; 3 uses
-  %4 = load i64, ptr %2, align 8                  ; 4 uses
-  %5 = inttoptr i64 %4 to ptr                     ; 2 uses
+  %4 = load b64, ptr %2, align 8                  ; 2 uses
   %.not.i.i2.i = icmp ne i8 %i.c, %i.d
-  %i.e = icmp ne i64 %3, %4
+  %5 = bitcast b64 %3 to ptr                      ; 3 uses
+  %.sroa.016.0..sroa.016.0.31 = bitcast b64 %3 to i64
+  %6 = bitcast b64 %4 to ptr                      ; 3 uses
+  %.sroa.011.0..sroa.011.0.30 = bitcast b64 %4 to i64
+  %i.e = icmp ne ptr %5, %6
   %.0.i.not.i3.i = select i1 %.not.i.i2.i, i1 true, i1 %i.e
   br i1 %.0.i.not.i3.i, label %.lr.ph.i, label %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.f = trunc nuw i8 %i.c to i1
-  br i1 %i.f, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader
-
-_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader: ; preds = %.lr.ph.i
-  %6 = inttoptr i64 %3 to ptr
-  br label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i
+  br i1 %i.f, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i
 
 _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader: ; preds = %.lr.ph.i
   %.not.i.i.us.i = icmp ne i8 %i.d, 0
   tail call void @llvm.assume(i1 %.not.i.i.us.i)
-  %i.g = add i64 %4, -2
-  %i.h = sub i64 %i.g, %3
+  %i.g = add i64 %.sroa.011.0..sroa.011.0.30, -2
+  %i.h = sub i64 %i.g, %.sroa.016.0..sroa.016.0.31
   %i.i = lshr i64 %i.h, 1
   %i.j = add nuw i64 %i.i, 1
   br label %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit
 
-_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i: ; preds = %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i
-  %i.k = phi ptr [ %i.l, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i ], [ %6, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader ]
-  %.04.i = phi i64 [ %i.m, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i ], [ 0, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader ]
+_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i: ; preds = %.lr.ph.i, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i
+  %i.k = phi ptr [ %i.l, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i ], [ %5, %.lr.ph.i ]
+  %.04.i = phi i64 [ %i.m, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i ], [ 0, %.lr.ph.i ]
   %i.l = tail call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %i.k) #30 ; 2 uses
   %i.m = add nuw nsw i64 %.04.i, 1                ; 2 uses
-  %.not = icmp eq ptr %i.l, %5
+  %.not = icmp eq ptr %i.l, %6
   br i1 %.not, label %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i, !llvm.loop !822
 
 _ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit: ; preds = %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader, %bb.a
@@ -833,32 +832,32 @@ bb.b:                                             ; preds = %_ZSt10__distanceIN4
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 24
   tail call void @_ZN4llvm15SmallVectorBaseImE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(24) %0, ptr noundef nonnull %i.t, i64 noundef %i.p, i64 noundef 2) #28
   %.pre = load i8, ptr %i.a, align 8, !tbaa !318, !range !54
-  %.pre27 = load i64, ptr %1, align 8
+  %.pre32 = load b64, ptr %1, align 8
   %.pre28 = load i8, ptr %i.b, align 8, !tbaa !318, !range !54
-  %.pre29 = load i64, ptr %2, align 8             ; 2 uses
+  %.pre34 = load b64, ptr %2, align 8
   %.pre30 = load i64, ptr %i.n, align 8, !tbaa !305
-  %.pre31 = inttoptr i64 %.pre29 to ptr
+  %.pre36 = bitcast b64 %.pre32 to ptr
+  %.pre37 = bitcast b64 %.pre34 to ptr
   br label %_ZN4llvm15SmallVectorImplItE7reserveEm.exit
 
 _ZN4llvm15SmallVectorImplItE7reserveEm.exit:      ; preds = %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit, %bb.b
-  %.pre-phi.a = phi ptr [ %5, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre31, %bb.b ] ; 3 uses
-  %7 = phi i64 [ %i.o, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre30, %bb.b ] ; 3 uses
-  %i.u = phi i64 [ %4, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre29, %bb.b ]
+  %.pre-phi.a = phi ptr [ %6, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre37, %bb.b ] ; 4 uses
+  %.pre-phi = phi ptr [ %5, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre36, %bb.b ] ; 11 uses
+  %i.u = phi i64 [ %i.o, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre30, %bb.b ] ; 3 uses
   %i.v = phi i8 [ %i.d, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre28, %bb.b ] ; 2 uses
-  %8 = phi i64 [ %3, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre27, %bb.b ] ; 4 uses
-  %9 = phi i8 [ %i.c, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre, %bb.b ] ; 2 uses
+  %7 = phi i8 [ %i.c, %_ZSt10__distanceIN4llvm16SmallSetIteratorItLj4ESt4lessItEEEENSt15iterator_traitsIT_E15difference_typeES6_S6_St18input_iterator_tag.exit ], [ %.pre, %bb.b ] ; 2 uses
+  %.pre-phi43 = ptrtoaddr ptr %.pre-phi to i64    ; 2 uses
   %.pre-phi34 = ptrtoaddr ptr %.pre-phi.a to i64
   %i.w = load ptr, ptr %0, align 8, !tbaa !304    ; 2 uses
   %i.x = ptrtoaddr ptr %i.w to i64
-  %i.y = getelementptr inbounds nuw [2 x i8], ptr %i.w, i64 %7 ; 9 uses
-  %.not.i.i3.i.i.i.i.i.i.i.i = icmp ne i8 %9, %i.v
-  %i.z = icmp ne i64 %8, %i.u
+  %i.y = getelementptr inbounds nuw [2 x i8], ptr %i.w, i64 %i.u ; 9 uses
+  %.not.i.i3.i.i.i.i.i.i.i.i = icmp ne i8 %7, %i.v
+  %i.z = icmp ne ptr %.pre-phi, %.pre-phi.a
   %.0.i.not.i4.i.i.i.i.i.i.i.i = select i1 %.not.i.i3.i.i.i.i.i.i.i.i, i1 true, i1 %i.z
   br i1 %.0.i.not.i4.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseItLb1EE18uninitialized_copyINS_16SmallSetIteratorItLj4ESt4lessItEEEPtEEvT_S8_T0_.exit
 
 .lr.ph.i.i.i.i.i.i.i.i:                           ; preds = %_ZN4llvm15SmallVectorImplItE7reserveEm.exit
-  %10 = inttoptr i64 %8 to ptr                    ; 9 uses
-  %i.aa = trunc nuw i8 %9 to i1
+  %i.aa = trunc nuw i8 %7 to i1
   %.not.i.i.us.i.i.i.i.i.i.i.i = icmp eq i8 %i.v, 0 ; 2 uses
   br i1 %i.aa, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i
 
@@ -866,7 +865,7 @@ _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i: 
   br i1 %.not.i.i.us.i.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.us.i.i.i.i.i.i.i
 
 _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.us.i.i.i.i.i.i.i: ; preds = %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.us.i.i.i.i.i.i.i
-  %.sroa.05.0.us.i.i.i.i.i.i.i = phi ptr [ %i.ae, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.us.i.i.i.i.i.i.i ], [ %10, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.05.0.us.i.i.i.i.i.i.i = phi ptr [ %i.ae, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.us.i.i.i.i.i.i.i ], [ %.pre-phi, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %.05.i.us.i.i.i.i.i.i.i = phi ptr [ %i.ad, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.us.i.i.i.i.i.i.i ], [ %i.y, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %.sroa.05.0.us.i.i.i.i.i.i.i, i64 32
   %i.ac = load i16, ptr %i.ab, align 2, !tbaa !306
@@ -880,16 +879,16 @@ _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader.i.i.i.i.i.i.
 
 iter.check:                                       ; preds = %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader.i.i.i.i.i.i.i
   %i.af = add i64 %.pre-phi34, -2
-  %i.ag = sub i64 %i.af, %8                       ; 3 uses
+  %i.ag = sub i64 %i.af, %.pre-phi43              ; 3 uses
   %i.ah = lshr i64 %i.ag, 1
   %i.ai = add nuw i64 %i.ah, 1                    ; 5 uses
   %min.iters.check = icmp ult i64 %i.ag, 6
   br i1 %min.iters.check, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check
-  %i.aj = shl i64 %7, 1
+  %i.aj = shl i64 %i.u, 1
   %i.ak = add i64 %i.aj, %i.x
-  %i.al = sub i64 %8, %i.ak
+  %i.al = sub i64 %.pre-phi43, %i.ak
   %diff.check = icmp ugt i64 %i.al, -32
   br i1 %diff.check, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i.preheader, label %vector.main.loop.iter.check
 
@@ -901,14 +900,14 @@ vector.ph:                                        ; preds = %vector.main.loop.it
   %i.am = and i64 %i.ai, 12
   %n.vec = and i64 %i.ai, -16                     ; 4 uses
   %i.an = shl i64 %n.vec, 1                       ; 2 uses
-  %i.ao = getelementptr i8, ptr %10, i64 %i.an
+  %i.ao = getelementptr i8, ptr %.pre-phi, i64 %i.an
   %i.ap = getelementptr i8, ptr %i.y, i64 %i.an
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
   %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
   %i.aq = shl i64 %index, 1                       ; 2 uses
-  %next.gep = getelementptr i8, ptr %10, i64 %i.aq ; 2 uses
+  %next.gep = getelementptr i8, ptr %.pre-phi, i64 %i.aq ; 2 uses
   %next.gep36 = getelementptr i8, ptr %i.y, i64 %i.aq ; 2 uses
   %i.ar = getelementptr i8, ptr %next.gep, i64 16
   %wide.load = load <8 x i16>, ptr %next.gep, align 2, !tbaa !306
@@ -932,14 +931,14 @@ vec.epilog.ph:                                    ; preds = %vector.main.loop.it
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
   %n.vec38 = and i64 %i.ai, -4                    ; 3 uses
   %i.au = shl i64 %n.vec38, 1                     ; 2 uses
-  %i.av = getelementptr i8, ptr %10, i64 %i.au
+  %i.av = getelementptr i8, ptr %.pre-phi, i64 %i.au
   %i.aw = getelementptr i8, ptr %i.y, i64 %i.au
   br label %vec.epilog.vector.body
 
 vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
   %index39 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next43, %vec.epilog.vector.body ] ; 2 uses
   %i.ax = shl i64 %index39, 1                     ; 2 uses
-  %next.gep40 = getelementptr i8, ptr %10, i64 %i.ax
+  %next.gep40 = getelementptr i8, ptr %.pre-phi, i64 %i.ax
   %next.gep41 = getelementptr i8, ptr %i.y, i64 %i.ax
   %wide.load42 = load <4 x i16>, ptr %next.gep40, align 2, !tbaa !306
   store <4 x i16> %wide.load42, ptr %next.gep41, align 2, !tbaa !306
@@ -952,12 +951,12 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n44, label %_ZN4llvm23SmallVectorTemplateBaseItLb1EE18uninitialized_copyINS_16SmallSetIteratorItLj4ESt4lessItEEEPtEEvT_S8_T0_.exit, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i.preheader
 
 _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i.preheader: ; preds = %iter.check, %vector.memcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %.sroa.05.1.i.i.i.i.i.i.i.ph = phi ptr [ %10, %iter.check ], [ %10, %vector.memcheck ], [ %i.ao, %vec.epilog.iter.check ], [ %i.av, %vec.epilog.middle.block ]
+  %.sroa.05.1.i.i.i.i.i.i.i.ph = phi ptr [ %.pre-phi, %iter.check ], [ %.pre-phi, %vector.memcheck ], [ %i.ao, %vec.epilog.iter.check ], [ %i.av, %vec.epilog.middle.block ]
   %.05.us.i.i.i.i.i.i.i.i.ph = phi ptr [ %i.y, %iter.check ], [ %i.y, %vector.memcheck ], [ %i.ap, %vec.epilog.iter.check ], [ %i.aw, %vec.epilog.middle.block ]
   br label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i
 
 _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.us.i.i.i.i.i.i.i: ; preds = %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.us.i.i.i.i.i.i.i
-  %.sroa.05.1.us.i.i.i.i.i.i.i = phi ptr [ %i.bb, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.us.i.i.i.i.i.i.i ], [ %10, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.05.1.us.i.i.i.i.i.i.i = phi ptr [ %i.bb, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.us.i.i.i.i.i.i.i ], [ %.pre-phi, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %.05.us.i.us.i.i.i.i.i.i.i = phi ptr [ %i.ba, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.us.i.i.i.i.i.i.i ], [ %i.y, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %i.az = load i16, ptr %.sroa.05.1.us.i.i.i.i.i.i.i, align 2, !tbaa !306
   store i16 %i.az, ptr %.05.us.i.us.i.i.i.i.i.i.i, align 2, !tbaa !306
@@ -976,7 +975,7 @@ _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i: ; preds
   br i1 %.not10.i.i.i.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseItLb1EE18uninitialized_copyINS_16SmallSetIteratorItLj4ESt4lessItEEEPtEEvT_S8_T0_.exit, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i, !llvm.loop !825
 
 _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i: ; preds = %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i
-  %.sroa.05.0.i.i.i.i.i.i.i = phi ptr [ %i.bi, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i ], [ %10, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.05.0.i.i.i.i.i.i.i = phi ptr [ %i.bi, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i ], [ %.pre-phi, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %.05.i.i.i.i.i.i.i.i = phi ptr [ %i.bh, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i ], [ %i.y, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.preheader.i.i.i.i.i.i.i ] ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %.sroa.05.0.i.i.i.i.i.i.i, i64 32
   %i.bg = load i16, ptr %i.bf, align 2, !tbaa !306
@@ -987,7 +986,7 @@ _ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i: ; preds = 
   br i1 %.not.i.i.i.i.i.i.i, label %_ZN4llvm23SmallVectorTemplateBaseItLb1EE18uninitialized_copyINS_16SmallSetIteratorItLj4ESt4lessItEEEPtEEvT_S8_T0_.exit, label %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i, !llvm.loop !826
 
 _ZN4llvm23SmallVectorTemplateBaseItLb1EE18uninitialized_copyINS_16SmallSetIteratorItLj4ESt4lessItEEEPtEEvT_S8_T0_.exit: ; preds = %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.i.i.i.i.i.i.i.i, %_ZN4llvm16SmallSetIteratorItLj4ESt4lessItEEppEv.exit.us.i.i.i.i.i.i.i.i, %middle.block, %vec.epilog.middle.block, %_ZN4llvm15SmallVectorImplItE7reserveEm.exit
-  %i.bj = add i64 %7, %.0.lcssa.i
+  %i.bj = add i64 %i.u, %.0.lcssa.i
   store i64 %i.bj, ptr %i.n, align 8, !tbaa !305
   ret void
 }

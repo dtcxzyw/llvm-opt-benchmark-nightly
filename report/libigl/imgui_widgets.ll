@@ -205,18 +205,17 @@ bb.iq:                                            ; preds = %bb.ip, %bb.io
 
 bb.ir:                                            ; preds = %bb.iq
   %i.ane = getelementptr inbounds nuw i8, ptr %.2962, i64 216
-  %22 = load i64, ptr %i.ane, align 8, !tbaa !141
+  %22 = load <2 x float>, ptr %i.ane, align 8, !tbaa !141
   br label %bb.it
 
 bb.is:                                            ; preds = %bb.iq
   %i.anf = load <2 x float>, ptr %i.ae, align 4, !tbaa !141
   %i.ang = fadd <2 x float> %i.amy, %i.anf
-  %23 = bitcast <2 x float> %i.ang to i64
   br label %bb.it
 
 bb.it:                                            ; preds = %bb.is, %bb.ir
-  %storemerge1011 = phi i64 [ %22, %bb.ir ], [ %23, %bb.is ]
-  store i64 %storemerge1011, ptr %16, align 8
+  %storemerge1011 = phi <2 x float> [ %22, %bb.ir ], [ %i.ang, %bb.is ]
+  store <2 x float> %storemerge1011, ptr %16, align 8
   br i1 %i.ks, label %bb.iu, label %bb.iv
 
 bb.iu:                                            ; preds = %bb.it

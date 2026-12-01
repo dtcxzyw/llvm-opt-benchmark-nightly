@@ -101,7 +101,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.w, %bb.v, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
-  store ptr %storemerge.i, ptr %0, align 8
+  store b64 %storemerge.i, ptr %0, align 8
   %.sroa.3.0..sroa_idx35 = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sink8.i, ptr %.sroa.3.0..sroa_idx35, align 8
   %.sroa.4.0..sroa_idx37 = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -234,7 +234,7 @@ _RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i12
   %.sroa.03.1.i.i13 = phi i64 [ %.sroa.07.0.copyload.i.i23, %bb.s ], [ 0, %bb.k ], [ 0, %bb.n ], [ 0, %bb.m ], [ 0, %bb.o ], [ 0, %bb.p ], [ %i.az, %bb.q ]
   %.sroa.02.0.i.i14 = phi i64 [ %.sroa.05.0.copyload.i.i22, %bb.s ], [ %.sroa.011.0.copyload.i.i20, %bb.k ], [ 0, %bb.n ], [ %i.ak, %bb.m ], [ %i.as, %bb.o ], [ %i.au, %bb.p ], [ %.sroa.011.0.copyload.i.i20, %bb.q ]
   %.sroa.0.0.i.i15 = phi i64 [ %spec.select.i.i27, %bb.s ], [ %i.x, %bb.k ], [ %i.x, %bb.n ], [ %i.x, %bb.m ], [ %i.x, %bb.o ], [ %i.x, %bb.p ], [ %i.x, %bb.q ]
-  %3 = inttoptr i64 %.sroa.02.0.i.i14 to ptr
+  %3 = bitcast i64 %.sroa.02.0.i.i14 to b64
   br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit
 
 bb.t:                                             ; preds = %.noexc28
@@ -246,12 +246,13 @@ bb.t:                                             ; preds = %.noexc28
 
 bb.u:                                             ; preds = %.noexc28
   %i.bg = extractvalue { ptr, i64 } %i.t, 1
+  %4 = bitcast ptr %i.u to b64
   %.pre = load i8, ptr %i.b, align 1, !range !14, !alias.scope !119
   br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit
 
 _RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit: ; preds = %bb.u, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i12
   %i.bh = phi i8 [ %.pre, %bb.u ], [ %i.n, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i12 ]
-  %storemerge.i = phi ptr [ %i.u, %bb.u ], [ %3, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i12 ]
+  %storemerge.i = phi b64 [ %4, %bb.u ], [ %3, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i12 ]
   %.sink8.i = phi i64 [ %.sroa.0.0.i.i, %bb.u ], [ %.sroa.03.1.i.i13, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i12 ]
   %.sink.i = phi i64 [ %i.bg, %bb.u ], [ %.sroa.0.0.i.i15, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i12 ]
   call void @llvm.experimental.noalias.scope.decl(metadata !120)
@@ -654,8 +655,7 @@ _RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsoTR8n
   store i64 %i.i, ptr %i.e, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store ptr %i.l, ptr %i.n, align 8
-  %i.o = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 3 uses
-  store i64 0, ptr %i.o, align 8
+  %i.o = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
   %i.p = getelementptr inbounds nuw [64 x i8], ptr %1, i64 %2
   %i.q = icmp eq i64 %i.i, 0
   br i1 %i.q, label %.thread, label %.lr.ph
@@ -741,7 +741,7 @@ _RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast
   ]
 
 bb.g:                                             ; preds = %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCsoTR8nlGN3X_18ty_python_semantic.exit.i, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
-  %.sroa.072.0 = phi ptr [ %.sroa.081.0, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i ], [ undef, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCsoTR8nlGN3X_18ty_python_semantic.exit.i ] ; 3 uses
+  %.sroa.072.0 = phi ptr [ %4, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i ], [ undef, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCsoTR8nlGN3X_18ty_python_semantic.exit.i ] ; 3 uses
   %.sroa.573.0 = phi i64 [ %.sroa.582.0, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i ], [ undef, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCsoTR8nlGN3X_18ty_python_semantic.exit.i ]
   %.sroa.674.0 = phi i64 [ %.sroa.783.0, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i ], [ -72057594037927936, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCsoTR8nlGN3X_18ty_python_semantic.exit.i ] ; 3 uses
   %.sroa.1176.0 = phi i32 [ %i.cm, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i ], [ undef, %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCsoTR8nlGN3X_18ty_python_semantic.exit.i ]
@@ -760,7 +760,7 @@ _RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit.i: ; preds = 
   br i1 %i.av, label %bb.j, label %bb.i, !prof !16
 
 bb.h:                                             ; preds = %_RNvXsd_NtCscdodAO9FK5_5alloc5boxedINtB5_3BoxNtNtCskLngH8kgpZI_15ruff_python_ast9generated4ExprENtNtCs4NRVxsYgnAr_4core5clone5Clone5cloneCsoTR8nlGN3X_18ty_python_semantic.exit.i
-  %.sroa.081.0.copyload = load ptr, ptr %.sroa.021.0128, align 8, !noalias !8483
+  %.sroa.081.0.copyload = load i64, ptr %.sroa.021.0128, align 8, !noalias !8483
   %.sroa.582.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.021.0128, i64 8
   %.sroa.582.0.copyload = load i64, ptr %.sroa.582.0..sroa_idx, align 8, !noalias !8483
   %.sroa.783.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.021.0128, i64 16
@@ -810,7 +810,7 @@ bb.m:                                             ; preds = %bb.k
 bb.n:                                             ; preds = %bb.k
   %.sroa.011.0.copyload.i.i.i = load i64, ptr %i.as, align 1, !alias.scope !8489, !noalias !8483 ; 2 uses
   %i.bg = icmp eq i64 %i.au, 8
-  br i1 %i.bg, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i, label %bb.t
+  br i1 %i.bg, label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i, label %bb.t
 
 bb.o:                                             ; preds = %bb.m
   %i.bh = icmp samesign ugt i64 %i.au, 1
@@ -826,11 +826,11 @@ bb.p:                                             ; preds = %bb.m
   %i.bm = shl nuw nsw i64 %i.bj, 3
   %i.bn = shl nuw nsw i64 %i.bl, %i.bm
   %i.bo = or i64 %i.bn, %i.bi
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
 
 bb.q:                                             ; preds = %bb.o
   %i.bp = icmp eq i64 %i.au, 1
-  br i1 %i.bp, label %bb.s, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br i1 %i.bp, label %bb.s, label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
 
 bb.r:                                             ; preds = %bb.o
   %.sroa.019.0.copyload.i.i.i = load i16, ptr %i.as, align 1, !alias.scope !8489, !noalias !8483
@@ -842,12 +842,12 @@ bb.r:                                             ; preds = %bb.o
   %i.bu = shl nuw nsw i64 %i.br, 3
   %i.bv = shl nuw nsw i64 %i.bt, %i.bu
   %i.bw = or i64 %i.bv, %i.bq
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
 
 bb.s:                                             ; preds = %bb.q
   %i.bx = load i8, ptr %i.as, align 1, !alias.scope !8489, !noalias !8483, !noundef !15
   %i.by = zext i8 %i.bx to i64
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
 
 bb.t:                                             ; preds = %bb.n
   %i.bz = getelementptr i8, ptr %i.as, i64 %i.au
@@ -856,7 +856,7 @@ bb.t:                                             ; preds = %bb.n
   %i.cb = shl nuw nsw i64 %i.au, 3
   %i.cc = sub nuw nsw i64 128, %i.cb
   %i.cd = lshr i64 %.sroa.013.0.copyload.i.i.i, %i.cc
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
 
 bb.u:                                             ; preds = %bb.l
   %i.ce = getelementptr i8, ptr %i.as, i64 %i.au
@@ -872,13 +872,6 @@ bb.v:                                             ; preds = %bb.u, %bb.l
   %i.ci = icmp eq i64 %i.au, 24
   %i.cj = select i1 %i.ci, i64 0, i64 %i.ba
   %spec.select.i.i.i = or i64 %.sroa.0.1.i.i.i, %i.cj
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
-
-_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i: ; preds = %bb.v, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.n
-  %.sroa.03.1.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i, %bb.v ], [ 0, %bb.n ], [ 0, %bb.q ], [ 0, %bb.p ], [ 0, %bb.r ], [ 0, %bb.s ], [ %i.cd, %bb.t ]
-  %.sroa.02.0.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i, %bb.v ], [ %.sroa.011.0.copyload.i.i.i, %bb.n ], [ 0, %bb.q ], [ %i.bo, %bb.p ], [ %i.bw, %bb.r ], [ %i.by, %bb.s ], [ %.sroa.011.0.copyload.i.i.i, %bb.t ]
-  %.sroa.0.0.i.i8.i = phi i64 [ %spec.select.i.i.i, %bb.v ], [ %i.ba, %bb.n ], [ %i.ba, %bb.q ], [ %i.ba, %bb.p ], [ %i.ba, %bb.r ], [ %i.ba, %bb.s ], [ %i.ba, %bb.t ]
-  %3 = inttoptr i64 %.sroa.02.0.i.i.i to ptr
   br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
 
 bb.w:                                             ; preds = %.noexc.i
@@ -890,12 +883,14 @@ bb.w:                                             ; preds = %.noexc.i
 
 bb.x:                                             ; preds = %.noexc.i
   %i.ck = extractvalue { ptr, i64 } %i.aw, 1
+  %3 = ptrtoint ptr %i.ax to i64
   br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i
 
-_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i: ; preds = %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i, %bb.x, %bb.h
-  %.sroa.081.0 = phi ptr [ %.sroa.081.0.copyload, %bb.h ], [ %i.ax, %bb.x ], [ %3, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ]
-  %.sroa.582.0 = phi i64 [ %.sroa.582.0.copyload, %bb.h ], [ %i.au, %bb.x ], [ %.sroa.03.1.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ]
-  %.sroa.783.0 = phi i64 [ %.sroa.783.0.copyload, %bb.h ], [ %i.ck, %bb.x ], [ %.sroa.0.0.i.i8.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ]
+_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic.exit.i: ; preds = %bb.x, %bb.v, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.n, %bb.h
+  %.sroa.081.0 = phi i64 [ %.sroa.081.0.copyload, %bb.h ], [ %3, %bb.x ], [ %.sroa.05.0.copyload.i.i.i, %bb.v ], [ %.sroa.011.0.copyload.i.i.i, %bb.n ], [ 0, %bb.q ], [ %i.bo, %bb.p ], [ %i.bw, %bb.r ], [ %i.by, %bb.s ], [ %.sroa.011.0.copyload.i.i.i, %bb.t ]
+  %.sroa.582.0 = phi i64 [ %.sroa.582.0.copyload, %bb.h ], [ %i.au, %bb.x ], [ %.sroa.07.0.copyload.i.i.i, %bb.v ], [ 0, %bb.n ], [ 0, %bb.q ], [ 0, %bb.p ], [ 0, %bb.r ], [ 0, %bb.s ], [ %i.cd, %bb.t ]
+  %.sroa.783.0 = phi i64 [ %.sroa.783.0.copyload, %bb.h ], [ %i.ck, %bb.x ], [ %spec.select.i.i.i, %bb.v ], [ %i.ba, %bb.n ], [ %i.ba, %bb.q ], [ %i.ba, %bb.p ], [ %i.ba, %bb.r ], [ %i.ba, %bb.s ], [ %i.ba, %bb.t ]
+  %4 = inttoptr i64 %.sroa.081.0 to ptr
   %i.cl = getelementptr inbounds nuw i8, ptr %.sroa.021.0128, i64 24
   %i.cm = load i32, ptr %i.cl, align 8, !noalias !8483, !noundef !15
   %i.cn = getelementptr inbounds nuw i8, ptr %.sroa.021.0128, i64 28

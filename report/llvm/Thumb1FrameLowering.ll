@@ -205,13 +205,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 72
-  %13 = load i64, ptr %i.c, align 8, !tbaa !167
-  %14 = inttoptr i64 %13 to ptr
+  %13 = load b64, ptr %i.c, align 8, !tbaa !167
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sroa.08.0.copyload = phi ptr [ %14, %bb.b ], [ null, %bb.a ] ; 2 uses
-  store ptr %.sroa.08.0.copyload, ptr %7, align 8, !tbaa !167
+  %storemerge = phi b64 [ %13, %bb.b ], [ 0, %bb.a ] ; 2 uses
+  store b64 %storemerge, ptr %7, align 8, !tbaa !167
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !137  ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
@@ -445,7 +444,7 @@ _ZNK4llvm19MachineInstrBuilder3addENS_8ArrayRefINS_14MachineOperandEEE.exit: ; p
 
 _ZNK4llvm19MachineInstrBuilder3addENS_8ArrayRefINS_14MachineOperandEEE.exit93: ; preds = %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #19
-  store ptr %.sroa.08.0.copyload, ptr %10, align 8, !tbaa !167
+  store b64 %storemerge, ptr %10, align 8, !tbaa !167
   %i.da = getelementptr inbounds nuw i8, ptr %10, i64 8
   %i.db = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.da, i8 0, i64 24, i1 false)
