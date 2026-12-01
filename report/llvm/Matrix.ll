@@ -202,7 +202,7 @@ _ZN4mlir10presburger9IntMatrixC2ERKS1_.exit:      ; preds = %bb.a, %bb.b
   br label %.preheader276
 
 .preheader276:                                    ; preds = %.preheader276.lr.ph, %.thread
-  %.068283 = phi i32 [ 0, %.preheader276.lr.ph ], [ %i.bt, %.thread ] ; 38 uses
+  %.068283 = phi i32 [ 0, %.preheader276.lr.ph ], [ %i.bt, %.thread ] ; 36 uses
   %i.bq = load i32, ptr %44, align 8, !tbaa !31   ; 2 uses
   %i.br = load i32, ptr %i.j, align 4, !tbaa !32
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #11
@@ -605,9 +605,8 @@ bb.bw:                                            ; preds = %.split251, %bb.bv, 
   br i1 %i.bv, label %.preheader, label %._crit_edge
 
 .preheader274:                                    ; preds = %bb.bw, %bb.eh
-  %.067279 = phi i32 [ %i.sl, %bb.eh ], [ %i.bt, %bb.bw ] ; 9 uses
+  %.067279 = phi i32 [ %i.sl, %bb.eh ], [ %i.bt, %bb.bw ] ; 8 uses
   %.069278 = phi i1 [ %.1, %bb.eh ], [ false, %bb.bw ]
-  %53 = icmp eq i32 %.067279, %.068283            ; 2 uses
   br label %bb.bx
 
 bb.bx:                                            ; preds = %.preheader274, %_ZN4llvm12DynamicAPIntD2Ev.exit78
@@ -1010,20 +1009,14 @@ _ZN4llvm12DynamicAPIntD2Ev.exit79:                ; preds = %bb.ed, %bb.ec, %bb.
 
 .split253:                                        ; preds = %_ZN4llvm12DynamicAPIntD2Ev.exit79
   %i.rd = load i64, ptr %i.qz, align 8, !tbaa !37
-  %.not271 = icmp eq i64 %i.rd, 0                 ; 2 uses
-  %brmerge = or i1 %.not271, %53
-  %not..not271 = xor i1 %.not271, true
-  %.1.mux = select i1 %not..not271, i1 true, i1 %.1
-  br i1 %brmerge, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE8swapRowsEjj.exit173, label %.preheader.i164
+  %.not271 = icmp eq i64 %i.rd, 0
+  br i1 %.not271, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE8swapRowsEjj.exit173, label %.preheader.i164
 
 _ZN4llvmneERKNS_12DynamicAPIntEl.exit92:          ; preds = %_ZN4llvm12DynamicAPIntD2Ev.exit79
-  %i.re = call noundef zeroext i1 @_ZN4llvm6detailneERKNS0_16SlowDynamicAPIntEl(ptr noundef nonnull align 8 dereferenceable(16) %i.qz, i64 noundef 0) #11 ; 2 uses
-  %.not286 = xor i1 %i.re, true
-  %brmerge287 = or i1 %53, %.not286
-  %.1.mux288 = select i1 %i.re, i1 true, i1 %.1
-  br i1 %brmerge287, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE8swapRowsEjj.exit173, label %.preheader.i164
+  %i.re = call noundef zeroext i1 @_ZN4llvm6detailneERKNS0_16SlowDynamicAPIntEl(ptr noundef nonnull align 8 dereferenceable(16) %i.qz, i64 noundef 0) #11
+  br i1 %i.re, label %.preheader.i164, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE8swapRowsEjj.exit173
 
-.preheader.i164:                                  ; preds = %_ZN4llvmneERKNS_12DynamicAPIntEl.exit92, %.split253
+.preheader.i164:                                  ; preds = %.split253, %_ZN4llvmneERKNS_12DynamicAPIntEl.exit92
   %i.rf = load i32, ptr %i.j, align 4, !tbaa !32
   %.not.i165 = icmp eq i32 %i.rf, 0
   br i1 %.not.i165, label %.preheader.i169, label %.lr.ph.i166
@@ -1069,8 +1062,8 @@ _ZN4llvmneERKNS_12DynamicAPIntEl.exit92:          ; preds = %_ZN4llvm12DynamicAP
   %i.sg = icmp ult i32 %i.se, %i.sf
   br i1 %i.sg, label %.lr.ph.i171, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE8swapRowsEjj.exit173, !llvm.loop !2
 
-_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE8swapRowsEjj.exit173: ; preds = %.lr.ph.i171, %_ZN4llvmneERKNS_12DynamicAPIntEl.exit92, %.split253, %.preheader.i169
-  %.2 = phi i1 [ %.1.mux, %.split253 ], [ %.1.mux288, %_ZN4llvmneERKNS_12DynamicAPIntEl.exit92 ], [ true, %.preheader.i169 ], [ true, %.lr.ph.i171 ]
+_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE8swapRowsEjj.exit173: ; preds = %.lr.ph.i171, %.preheader.i169, %.split253, %_ZN4llvmneERKNS_12DynamicAPIntEl.exit92
+  %.2 = phi i1 [ %.1, %.split253 ], [ %.1, %_ZN4llvmneERKNS_12DynamicAPIntEl.exit92 ], [ true, %.preheader.i169 ], [ true, %.lr.ph.i171 ]
   %i.sh = load i32, ptr %i.af, align 8, !tbaa !37 ; 2 uses
   %.not272 = icmp eq i32 %i.sh, 0
   br i1 %.not272, label %_ZN4llvm12DynamicAPIntD2Ev.exit78, label %bb.ee, !prof !40
@@ -1098,9 +1091,8 @@ bb.eh:                                            ; preds = %.split252, %_ZN4llv
   br i1 %exitcond.not, label %.preheader275, label %.preheader274, !llvm.loop !386
 
 .preheader:                                       ; preds = %.preheader275, %bb.hp
-  %.0281 = phi i32 [ %i.abg, %bb.hp ], [ %i.bt, %.preheader275 ] ; 9 uses
+  %.0281 = phi i32 [ %i.abg, %bb.hp ], [ %i.bt, %.preheader275 ] ; 8 uses
   %.3280 = phi i1 [ %.4, %bb.hp ], [ %.069.lcssa, %.preheader275 ]
-  %54 = icmp ne i32 %.0281, %.068283              ; 2 uses
   br label %bb.fe
 
 ._crit_edge:                                      ; preds = %bb.hp, %.preheader275
@@ -1503,9 +1495,8 @@ _ZN4llvmneERKNS_12DynamicAPIntEl.exit:            ; preds = %_ZN4llvm12DynamicAP
 
 bb.hl:                                            ; preds = %.split255, %_ZN4llvmneERKNS_12DynamicAPIntEl.exit
   %i.aac = load i32, ptr %44, align 8
-  %55 = icmp ne i32 %i.aac, 0
-  %or.cond.i218 = select i1 %54, i1 %55, i1 false
-  br i1 %or.cond.i218, label %.lr.ph.i219, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE11swapColumnsEjj.exit221
+  %.not287 = icmp eq i32 %i.aac, 0
+  br i1 %.not287, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE11swapColumnsEjj.exit221, label %.lr.ph.i219
 
 .lr.ph.i219:                                      ; preds = %bb.hl, %.lr.ph.i219
   %.010.i220 = phi i32 [ %i.aam, %.lr.ph.i219 ], [ 0, %bb.hl ] ; 2 uses
@@ -1526,9 +1517,8 @@ bb.hl:                                            ; preds = %.split255, %_ZN4llv
 
 _ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE11swapColumnsEjj.exit221: ; preds = %.lr.ph.i219, %bb.hl
   %i.aap = load i32, ptr %46, align 8
-  %56 = icmp ne i32 %i.aap, 0
-  %or.cond.i222 = select i1 %54, i1 %56, i1 false
-  br i1 %or.cond.i222, label %.lr.ph.i223, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE11swapColumnsEjj.exit225
+  %.not288 = icmp eq i32 %i.aap, 0
+  br i1 %.not288, label %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE11swapColumnsEjj.exit225, label %.lr.ph.i223
 
 .lr.ph.i223:                                      ; preds = %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE11swapColumnsEjj.exit221, %.lr.ph.i223
   %.010.i224 = phi i32 [ %i.aaz, %.lr.ph.i223 ], [ 0, %_ZN4mlir10presburger6MatrixIN4llvm12DynamicAPIntEE11swapColumnsEjj.exit221 ] ; 2 uses
@@ -1931,7 +1921,7 @@ begin_hunk_4_@llvm.umax.i64
 !433 = !{}
 !434 = !{!362}
 !435 = !{!364}
-!436 = !{!"branch_weights", !"expected", i32 495103225, i32 1652380423}
+!436 = !{!"branch_weights", !"expected", i32 495103224, i32 1652380424}
 !437 = !{!"branch_weights", !"expected", i32 536468, i32 2146947180}
 !438 = !{!368}
 !439 = !{!370, !368}

@@ -205,7 +205,7 @@ bb.fn:                                            ; preds = %_ZNK6hermes2vm10Str
   store i32 0, ptr %i.ax, align 8, !tbaa !59
   store i32 32, ptr %i.ay, align 4, !tbaa !58
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #12
-  %i.vl = sub nuw i64 %.us-phi, %i.td
+  %i.vl = sub nuw nsw i64 %.us-phi, %i.td
   %i.vm = add i64 %i.td, %i.y
   %i.vn = and i64 %i.vm, 1073741823
   %.sroa.2.8.insert.ext.i343 = or disjoint i64 %i.az, %i.vn

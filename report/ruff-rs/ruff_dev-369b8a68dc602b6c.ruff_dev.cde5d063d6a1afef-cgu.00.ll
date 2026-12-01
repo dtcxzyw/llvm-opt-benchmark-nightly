@@ -202,7 +202,7 @@ bb.ci:                                            ; preds = %bb.ct
 
 ._crit_edge1508:                                  ; preds = %bb.ci, %bb.cr, %bb.ct, %.preheader30.i
   %.sroa.09.1.lcssa.i = phi i64 [ %umax.i, %.preheader30.i ], [ %umax.i, %bb.ci ], [ %.sroa.09.1.i1506, %bb.cr ], [ %.sroa.09.1.i1506, %bb.ct ] ; 2 uses
-  %i.ko = sub i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i
+  %i.ko = sub nuw i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !415)
   call void @llvm.experimental.noalias.scope.decl(metadata !416), !noalias !417
@@ -605,7 +605,7 @@ bb.fo:                                            ; preds = %_RNvXs0_NtNtCsiqiOk
 ._crit_edge498.i:                                 ; preds = %bb.fy, %bb.fx, %bb.fu, %.preheader.i135
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0508.i, %.preheader.i135 ], [ %i.wg, %bb.fy ], [ %.sroa.039.4495.i, %bb.fu ], [ %.sroa.039.4495.i, %bb.fx ]
   %.sroa.09.4.lcssa.i136 = phi i64 [ %.sroa.09.0509.i, %.preheader.i135 ], [ %i.we, %bb.fy ], [ %.sroa.09.4496.i, %bb.fu ], [ %.sroa.09.4496.i, %bb.fx ] ; 2 uses
-  %i.ve = sub i64 %.sroa.09.4.lcssa.i136, %.sroa.09.0509.i
+  %i.ve = sub nuw i64 %.sroa.09.4.lcssa.i136, %.sroa.09.0509.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !467)
   call void @llvm.experimental.noalias.scope.decl(metadata !468), !noalias !469
@@ -1008,7 +1008,7 @@ bb.ci:                                            ; preds = %bb.ct
 
 ._crit_edge1508:                                  ; preds = %bb.ci, %bb.cr, %bb.ct, %.preheader30.i
   %.sroa.09.1.lcssa.i = phi i64 [ %umax.i, %.preheader30.i ], [ %umax.i, %bb.ci ], [ %.sroa.09.1.i1506, %bb.cr ], [ %.sroa.09.1.i1506, %bb.ct ] ; 2 uses
-  %i.ko = sub i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i
+  %i.ko = sub nuw i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !855)
   call void @llvm.experimental.noalias.scope.decl(metadata !856), !noalias !857
@@ -1411,7 +1411,7 @@ bb.fo:                                            ; preds = %_RNvXs0_NtNtCsiqiOk
 ._crit_edge498.i:                                 ; preds = %bb.fy, %bb.fx, %bb.fu, %.preheader.i135
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0508.i, %.preheader.i135 ], [ %i.wg, %bb.fy ], [ %.sroa.039.4495.i, %bb.fu ], [ %.sroa.039.4495.i, %bb.fx ]
   %.sroa.09.4.lcssa.i136 = phi i64 [ %.sroa.09.0509.i, %.preheader.i135 ], [ %i.we, %bb.fy ], [ %.sroa.09.4496.i, %bb.fu ], [ %.sroa.09.4496.i, %bb.fx ] ; 2 uses
-  %i.ve = sub i64 %.sroa.09.4.lcssa.i136, %.sroa.09.0509.i
+  %i.ve = sub nuw i64 %.sroa.09.4.lcssa.i136, %.sroa.09.0509.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !907)
   call void @llvm.experimental.noalias.scope.decl(metadata !908), !noalias !909
@@ -1814,7 +1814,7 @@ bb.cj:                                            ; preds = %bb.cu
 
 ._crit_edge1519:                                  ; preds = %bb.cj, %bb.cs, %bb.cu, %.preheader30.i
   %.sroa.09.1.lcssa.i = phi i64 [ %umax.i, %.preheader30.i ], [ %umax.i, %bb.cj ], [ %.sroa.09.1.i1517, %bb.cs ], [ %.sroa.09.1.i1517, %bb.cu ] ; 3 uses
-  %i.jv = sub i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i ; 2 uses
+  %i.jv = sub nuw i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   %i.jw = load i64, ptr %i.gf, align 8, !alias.scope !1176, !noalias !1177, !noundef !5 ; 3 uses
   %i.jx = load i64, ptr %i.ge, align 8, !range !8, !alias.scope !1176, !noalias !1177, !noundef !5
@@ -2217,7 +2217,7 @@ _RNvXs0_NtNtCsiqiOkcJdymw_7similar10algorithms4hookINtB5_12NoFinishHookQINtNtB7_
 ._crit_edge498.i:                                 ; preds = %bb.fy, %bb.fx, %bb.fu, %.preheader.i132
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0508.i, %.preheader.i132 ], [ %i.ue, %bb.fy ], [ %.sroa.039.4495.i, %bb.fu ], [ %.sroa.039.4495.i, %bb.fx ] ; 2 uses
   %.sroa.09.4.lcssa.i133 = phi i64 [ %.sroa.09.0509.i, %.preheader.i132 ], [ %i.uc, %bb.fy ], [ %.sroa.09.4496.i, %bb.fu ], [ %.sroa.09.4496.i, %bb.fx ] ; 3 uses
-  %i.tj = sub i64 %.sroa.09.4.lcssa.i133, %.sroa.09.0509.i ; 2 uses
+  %i.tj = sub nuw i64 %.sroa.09.4.lcssa.i133, %.sroa.09.0509.i ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   %i.tk = load i64, ptr %i.ok, align 8, !alias.scope !1198, !noalias !1199, !noundef !5 ; 3 uses
   %i.tl = load i64, ptr %i.oj, align 8, !range !8, !alias.scope !1198, !noalias !1199, !noundef !5
@@ -2620,7 +2620,7 @@ bb.cj:                                            ; preds = %bb.cu
 
 ._crit_edge1519:                                  ; preds = %bb.cj, %bb.cs, %bb.cu, %.preheader30.i
   %.sroa.09.1.lcssa.i = phi i64 [ %umax.i, %.preheader30.i ], [ %umax.i, %bb.cj ], [ %.sroa.09.1.i1517, %bb.cs ], [ %.sroa.09.1.i1517, %bb.cu ] ; 3 uses
-  %i.jv = sub i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i ; 2 uses
+  %i.jv = sub nuw i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   %i.jw = load i64, ptr %i.gf, align 8, !alias.scope !1446, !noalias !1447, !noundef !5 ; 3 uses
   %i.jx = load i64, ptr %i.ge, align 8, !range !8, !alias.scope !1446, !noalias !1447, !noundef !5
@@ -3023,7 +3023,7 @@ _RNvXs0_NtNtCsiqiOkcJdymw_7similar10algorithms4hookINtB5_12NoFinishHookQINtNtB7_
 ._crit_edge498.i:                                 ; preds = %bb.fy, %bb.fx, %bb.fu, %.preheader.i132
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0508.i, %.preheader.i132 ], [ %i.ue, %bb.fy ], [ %.sroa.039.4495.i, %bb.fu ], [ %.sroa.039.4495.i, %bb.fx ] ; 2 uses
   %.sroa.09.4.lcssa.i133 = phi i64 [ %.sroa.09.0509.i, %.preheader.i132 ], [ %i.uc, %bb.fy ], [ %.sroa.09.4496.i, %bb.fu ], [ %.sroa.09.4496.i, %bb.fx ] ; 3 uses
-  %i.tj = sub i64 %.sroa.09.4.lcssa.i133, %.sroa.09.0509.i ; 2 uses
+  %i.tj = sub nuw i64 %.sroa.09.4.lcssa.i133, %.sroa.09.0509.i ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   %i.tk = load i64, ptr %i.ok, align 8, !alias.scope !1468, !noalias !1469, !noundef !5 ; 3 uses
   %i.tl = load i64, ptr %i.oj, align 8, !range !8, !alias.scope !1468, !noalias !1469, !noundef !5
@@ -3426,7 +3426,7 @@ bb.ci:                                            ; preds = %bb.ct
 
 ._crit_edge1508:                                  ; preds = %bb.ci, %bb.cr, %bb.ct, %.preheader30.i
   %.sroa.09.1.lcssa.i = phi i64 [ %umax.i, %.preheader30.i ], [ %umax.i, %bb.ci ], [ %.sroa.09.1.i1506, %bb.cr ], [ %.sroa.09.1.i1506, %bb.ct ] ; 2 uses
-  %i.ko = sub i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i
+  %i.ko = sub nuw i64 %.sroa.09.1.lcssa.i, %.sroa.09.0493.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !1774)
   %i.kp = load ptr, ptr %.val51, align 8, !alias.scope !1774, !noalias !1775, !nonnull !5, !align !7, !noundef !5 ; 3 uses
@@ -3829,7 +3829,7 @@ bb.fo:                                            ; preds = %_RNvXs0_NtNtCsiqiOk
 ._crit_edge498.i:                                 ; preds = %bb.fy, %bb.fx, %bb.fu, %.preheader.i135
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0508.i, %.preheader.i135 ], [ %i.wg, %bb.fy ], [ %.sroa.039.4495.i, %bb.fu ], [ %.sroa.039.4495.i, %bb.fx ]
   %.sroa.09.4.lcssa.i136 = phi i64 [ %.sroa.09.0509.i, %.preheader.i135 ], [ %i.we, %bb.fy ], [ %.sroa.09.4496.i, %bb.fu ], [ %.sroa.09.4496.i, %bb.fx ] ; 2 uses
-  %i.ve = sub i64 %.sroa.09.4.lcssa.i136, %.sroa.09.0509.i
+  %i.ve = sub nuw i64 %.sroa.09.4.lcssa.i136, %.sroa.09.0509.i
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val51) ]
   call void @llvm.experimental.noalias.scope.decl(metadata !1808)
   %i.vf = load ptr, ptr %.val51, align 8, !alias.scope !1808, !noalias !1809, !nonnull !5, !align !7, !noundef !5 ; 3 uses
@@ -4232,7 +4232,7 @@ bb.cf:                                            ; preds = %bb.cq
 
 ._crit_edge1522:                                  ; preds = %bb.cf, %bb.co, %bb.cq, %.preheader248.i
   %.sroa.09.1.lcssa.i = phi i64 [ %umax.i, %.preheader248.i ], [ %umax.i, %bb.cf ], [ %.sroa.09.1.i1520, %bb.co ], [ %.sroa.09.1.i1520, %bb.cq ] ; 3 uses
-  %i.iq = sub i64 %.sroa.09.1.lcssa.i, %.sroa.09.0711.i ; 2 uses
+  %i.iq = sub nuw i64 %.sroa.09.1.lcssa.i, %.sroa.09.0711.i ; 2 uses
   %i.ir = load i64, ptr %i.ag, align 8, !alias.scope !1963, !noundef !5 ; 3 uses
   %i.is = load i64, ptr %i.af, align 8, !range !8, !alias.scope !1963, !noundef !5
   %i.it = icmp eq i64 %i.ir, %i.is
@@ -4635,7 +4635,7 @@ _RNvXs1_NtNtCsiqiOkcJdymw_7similar10algorithms7compactINtB5_7CompactINtNtB7_5uti
 ._crit_edge716.i:                                 ; preds = %bb.ft, %bb.fs, %bb.fp, %.preheader.i130
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0726.i, %.preheader.i130 ], [ %i.sx, %bb.ft ], [ %.sroa.039.4713.i, %bb.fp ], [ %.sroa.039.4713.i, %bb.fs ] ; 2 uses
   %.sroa.09.4.lcssa.i131 = phi i64 [ %.sroa.09.0727.i, %.preheader.i130 ], [ %i.sv, %bb.ft ], [ %.sroa.09.4714.i, %bb.fp ], [ %.sroa.09.4714.i, %bb.fs ] ; 3 uses
-  %i.sc = sub i64 %.sroa.09.4.lcssa.i131, %.sroa.09.0727.i ; 2 uses
+  %i.sc = sub nuw i64 %.sroa.09.4.lcssa.i131, %.sroa.09.0727.i ; 2 uses
   %i.sd = load i64, ptr %i.ag, align 8, !alias.scope !1982, !noundef !5 ; 3 uses
   %i.se = load i64, ptr %i.af, align 8, !range !8, !alias.scope !1982, !noundef !5
   %i.sf = icmp eq i64 %i.sd, %i.se
@@ -5038,7 +5038,7 @@ bb.ce:                                            ; preds = %bb.cp
 
 ._crit_edge2102:                                  ; preds = %bb.ce, %bb.cn, %bb.cp, %.preheader11.i
   %.sroa.09.1.lcssa.i = phi i64 [ %umax.i, %.preheader11.i ], [ %umax.i, %bb.ce ], [ %.sroa.09.1.i2100, %bb.cn ], [ %.sroa.09.1.i2100, %bb.cp ] ; 2 uses
-  %i.jk = sub i64 %.sroa.09.1.lcssa.i, %.sroa.09.0705.i
+  %i.jk = sub nuw i64 %.sroa.09.1.lcssa.i, %.sroa.09.0705.i
   invoke void @_RNvXs1_NtNtCsiqiOkcJdymw_7similar10algorithms7replaceINtB5_7ReplaceINtNtB7_8patience8PatienceINtNtB7_5utils12OffsetLookupmEB1t_INtNtB7_7compact7CompactB1t_B1t_IBQ_NtNtB7_7capture7CaptureEEEENtNtB7_4hook8DiffHook6insertCshFZivb7RUAJ_8ruff_dev(ptr noalias noundef nonnull align 8 dereferenceable(208) %0, i64 noundef %i.fd, i64 noundef %i.fe, i64 noundef %i.jk)
           to label %bb.cq unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -5441,7 +5441,7 @@ bb.fl:                                            ; preds = %._crit_edge694.i168
 ._crit_edge694.i168:                              ; preds = %bb.fv, %bb.fu, %bb.fr, %.preheader.i166
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0704.i, %.preheader.i166 ], [ %i.yv, %bb.fv ], [ %.sroa.039.4691.i, %bb.fr ], [ %.sroa.039.4691.i, %bb.fu ]
   %.sroa.09.4.lcssa.i169 = phi i64 [ %.sroa.09.0705.i123, %.preheader.i166 ], [ %i.yt, %bb.fv ], [ %.sroa.09.4692.i171, %bb.fr ], [ %.sroa.09.4692.i171, %bb.fu ] ; 2 uses
-  %i.xf = sub i64 %.sroa.09.4.lcssa.i169, %.sroa.09.0705.i123
+  %i.xf = sub nuw i64 %.sroa.09.4.lcssa.i169, %.sroa.09.0705.i123
   invoke void @_RNvXs1_NtNtCsiqiOkcJdymw_7similar10algorithms7replaceINtB5_7ReplaceINtNtB7_8patience8PatienceINtNtB7_5utils12OffsetLookupmEB1t_INtNtB7_7compact7CompactB1t_B1t_IBQ_NtNtB7_7capture7CaptureEEEENtNtB7_4hook8DiffHook5equalCshFZivb7RUAJ_8ruff_dev(ptr noalias noundef nonnull align 8 dereferenceable(208) %0, i64 noundef %i.qy, i64 noundef %i.qz, i64 noundef %i.xf)
           to label %bb.fl unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i107.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -5844,7 +5844,7 @@ bb.er:                                            ; preds = %_RNvXs0_NtNtCsiqiOk
 _RNvXs0_NtNtCsiqiOkcJdymw_7similar10algorithms5utilsINtB5_10UniqueItemINtNtB9_4text12TextDiffSideeEENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCshFZivb7RUAJ_8ruff_dev.exit186.thread.i170: ; preds = %bb.fa, %bb.ez, %_RNvXs0_NtNtCsiqiOkcJdymw_7similar10algorithms5utilsINtB5_10UniqueItemINtNtB9_4text12TextDiffSideeEENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCshFZivb7RUAJ_8ruff_dev.exit186.i182, %.noexc184.i181, %.preheader.i168
   %.sroa.039.4.lcssa.i = phi i64 [ %.sroa.039.0407.i, %.preheader.i168 ], [ %i.ut, %bb.fa ], [ %.sroa.039.4394.i, %_RNvXs0_NtNtCsiqiOkcJdymw_7similar10algorithms5utilsINtB5_10UniqueItemINtNtB9_4text12TextDiffSideeEENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCshFZivb7RUAJ_8ruff_dev.exit186.i182 ], [ %.sroa.039.4394.i, %bb.ez ], [ %.sroa.039.4394.i, %.noexc184.i181 ]
   %.sroa.09.4.lcssa.i171 = phi i64 [ %.sroa.09.0408.i121, %.preheader.i168 ], [ %i.ur, %bb.fa ], [ %.sroa.09.4395.i176, %_RNvXs0_NtNtCsiqiOkcJdymw_7similar10algorithms5utilsINtB5_10UniqueItemINtNtB9_4text12TextDiffSideeEENtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqCshFZivb7RUAJ_8ruff_dev.exit186.i182 ], [ %.sroa.09.4395.i176, %bb.ez ], [ %.sroa.09.4395.i176, %.noexc184.i181 ] ; 2 uses
-  %i.tu = sub i64 %.sroa.09.4.lcssa.i171, %.sroa.09.0408.i121
+  %i.tu = sub nuw i64 %.sroa.09.4.lcssa.i171, %.sroa.09.0408.i121
   invoke void @_RNvXs1_NtNtCsiqiOkcJdymw_7similar10algorithms7replaceINtB5_7ReplaceINtNtB7_8patience8PatienceINtNtB9_4text12TextDiffSideeEB1t_INtNtB7_7compact7CompactB1t_B1t_IBQ_NtNtB7_7capture7CaptureEEEENtNtB7_4hook8DiffHook5equalCshFZivb7RUAJ_8ruff_dev(ptr noalias noundef nonnull align 8 dereferenceable(208) %0, i64 noundef %i.oi, i64 noundef %i.oj, i64 noundef %i.tu)
           to label %bb.er unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i105.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 

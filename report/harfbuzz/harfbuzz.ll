@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.f
   br label %_ZN11hb_buffer_t14merge_clustersEjj.exit
 
 _ZN11hb_buffer_t14merge_clustersEjj.exit:         ; preds = %bb.e, %bb.g, %bb.h, %bb.i, %bb.j
-  %i.av = sub i32 %.0.lcssa, %.1.lcssa
+  %i.av = sub nuw i32 %.0.lcssa, %.1.lcssa
   %i.aw = zext i32 %i.av to i64
   %i.ax = mul nuw nsw i64 %i.aw, 20               ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %4, ptr nonnull align 4 %i.s, i64 %i.ax, i1 false)
@@ -534,7 +534,7 @@ bb.u:                                             ; preds = %bb.t
   br label %_ZN11hb_buffer_t14merge_clustersEjj.exit.1
 
 _ZN11hb_buffer_t14merge_clustersEjj.exit.1:       ; preds = %bb.u, %bb.t, %bb.s, %bb.r, %bb.p
-  %i.ft = sub i32 %.0.lcssa.1, %.1.lcssa.1
+  %i.ft = sub nuw i32 %.0.lcssa.1, %.1.lcssa.1
   %i.fu = zext i32 %i.ft to i64
   %i.fv = mul nuw nsw i64 %i.fu, 20               ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 16 %4, ptr nonnull align 4 %i.eq, i64 %i.fv, i1 false)
