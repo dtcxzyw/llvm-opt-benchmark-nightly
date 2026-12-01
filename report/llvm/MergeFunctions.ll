@@ -204,6 +204,7 @@ _ZN12_GLOBAL__N_114MergeFunctions20replaceDirectCallersEPN4llvm8FunctionES3_.exi
   %.not.i.i.i146.i = icmp ne i32 %i.lj, 0         ; 2 uses
   %i.lk = trunc nuw nsw i32 %i.lj to i8
   %i.ll = add nsw i8 %i.lk, -1
+  %.sroa.0192.0.extract.trunc.i = select i1 %.not.i.i.i146.i, i8 %i.ll, i8 0 ; 2 uses
   %i.lm = call fastcc noundef zeroext i1 @_ZN12_GLOBAL__N_114MergeFunctions25writeThunkOrAliasIfNeededEPN4llvm8FunctionES3_(ptr noundef nonnull align 8 dereferenceable(360) %0, ptr noundef nonnull %.val, ptr noundef nonnull %.028) ; 0 uses
   %i.ln = trunc nuw i8 %i.fv to i1                ; 2 uses
   br i1 %i.ln, label %bb.ax, label %bb.ay
@@ -218,9 +219,8 @@ bb.ay:                                            ; preds = %bb.ax, %_ZN12_GLOBA
   br i1 %or.cond.i, label %bb.az, label %bb.ba
 
 bb.az:                                            ; preds = %bb.ay
-  %.sroa.0.0.i.i149.i = select i1 %.not.i.i.i146.i, i8 %i.ll, i8 0 ; 2 uses
-  %i.lp = call i8 @llvm.umax.i8(i8 %i.lg, i8 %.sroa.0.0.i.i149.i)
-  %.sroa.016.0.copyload.sroa.speculated.i = select i1 %.not.i.i.i145.i, i8 %i.lp, i8 %.sroa.0.0.i.i149.i
+  %i.lp = call i8 @llvm.umax.i8(i8 %i.lg, i8 %.sroa.0192.0.extract.trunc.i)
+  %.sroa.016.0.copyload.sroa.speculated.i = select i1 %.not.i.i.i145.i, i8 %i.lp, i8 %.sroa.0192.0.extract.trunc.i
   call void @_ZN4llvm12GlobalObject12setAlignmentENS_5AlignE(ptr noundef nonnull align 8 dereferenceable(140) %.val, i8 %.sroa.016.0.copyload.sroa.speculated.i) #22
   br label %bb.bb
 

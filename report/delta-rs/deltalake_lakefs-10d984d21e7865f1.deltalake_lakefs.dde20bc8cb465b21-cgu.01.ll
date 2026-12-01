@@ -202,7 +202,7 @@ bb.bk:                                            ; preds = %bb.bh, %_RNvMNtCseq
   %i.kf = getelementptr inbounds nuw i8, ptr %1, i64 376 ; 2 uses
   store i8 5, ptr %i.kf, align 8, !noalias !1433
   %i.kg = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !1433
-  %i.kh = icmp samesign ult i64 %i.kg, 2
+  %i.kh = icmp ult i64 %i.kg, 2
   br i1 %i.kh, label %bb.bl, label %bb.bq
 
 bb.bl:                                            ; preds = %bb.bk
@@ -605,7 +605,7 @@ bb.gi:                                            ; preds = %bb.gh
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ua, ptr noundef nonnull readonly align 8 dereferenceable(24) %i.cm, i64 24, i1 false), !alias.scope !1482, !noalias !1480
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cm), !noalias !1480
   %i.ub = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !1480
-  %i.uc = icmp samesign ult i64 %i.ub, 2
+  %i.uc = icmp ult i64 %i.ub, 2
   br i1 %i.uc, label %bb.gj, label %bb.go
 
 bb.gj:                                            ; preds = %bb.gi
@@ -1008,7 +1008,7 @@ _RINvMNtCsbvkFyIu7lgC_4core6resultINtB3_6ResultbNtNtNtCs14kWLkQVSKO_14deltalake_
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.15)
   %i.abf = trunc nuw i8 %.sroa.12389.0506.ph to i1
   %i.abg = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.abh = icmp samesign ult i64 %i.abg, 2        ; 2 uses
+  %i.abh = icmp ult i64 %i.abg, 2                 ; 2 uses
   br i1 %i.abf, label %bb.li, label %bb.kq
 
 bb.kq:                                            ; preds = %_RINvMNtCsbvkFyIu7lgC_4core6resultINtB3_6ResultbNtNtNtCs14kWLkQVSKO_14deltalake_core6kernel11transaction16TransactionErrorE7map_errNtNtBP_6errors15DeltaTableErrorNCNCNvMNtCsj34PGqTgg0L_16deltalake_lakefs8logstoreNtB2G_14LakeFSLogStore12commit_merge00EB2I_.exit.thread
@@ -1411,7 +1411,7 @@ bb.oo:                                            ; preds = %bb.ol, %_RNvMNtCseq
   %i.ahu = getelementptr inbounds nuw i8, ptr %1, i64 512 ; 2 uses
   store i8 5, ptr %i.ahu, align 8, !noalias !1539
   %i.ahv = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8, !noalias !1539
-  %i.ahw = icmp samesign ult i64 %i.ahv, 2
+  %i.ahw = icmp ult i64 %i.ahv, 2
   br i1 %i.ahw, label %bb.op, label %bb.ou
 
 bb.op:                                            ; preds = %bb.oo
@@ -1814,7 +1814,7 @@ bb.u:                                             ; preds = %bb.s
   %.sroa.5167.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 160
   store ptr %.sroa.5163.0.copyload, ptr %.sroa.5167.0..sroa_idx, align 8
   %i.bh = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.bi = icmp samesign ult i64 %i.bh, 2
+  %i.bi = icmp ult i64 %i.bh, 2
   br i1 %i.bi, label %bb.v, label %bb.aa
 
 bb.v:                                             ; preds = %bb.u
@@ -2217,7 +2217,7 @@ bb.b:                                             ; preds = %bb.a
   %i.q = getelementptr inbounds nuw i8, ptr %1, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %i.n, ptr noundef nonnull align 8 dereferenceable(16) %i.q, i64 16, i1 false)
   %i.r = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.s = icmp samesign ult i64 %i.r, 2
+  %i.s = icmp ult i64 %i.r, 2
   br i1 %i.s, label %bb.c, label %bb.h
 
 bb.c:                                             ; preds = %bb.b
@@ -2620,7 +2620,7 @@ bb.c:                                             ; preds = %bb.a
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ac, ptr noundef nonnull align 8 dereferenceable(16) %1, i64 16, i1 false)
   %i.ad = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.ae = icmp samesign ult i64 %i.ad, 2
+  %i.ae = icmp ult i64 %i.ad, 2
   br i1 %i.ae, label %bb.d, label %bb.i
 
 bb.d:                                             ; preds = %bb.c
@@ -3023,7 +3023,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.r = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.s = icmp samesign ult i64 %i.r, 2
+  %i.s = icmp ult i64 %i.r, 2
   br i1 %i.s, label %bb.d, label %bb.i
 
 bb.d:                                             ; preds = %bb.c
@@ -3395,7 +3395,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.r = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.s = icmp samesign ult i64 %i.r, 2
+  %i.s = icmp ult i64 %i.r, 2
   br i1 %i.s, label %bb.d, label %bb.i
 
 bb.d:                                             ; preds = %bb.c

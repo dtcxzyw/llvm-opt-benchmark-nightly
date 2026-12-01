@@ -204,11 +204,10 @@ bb.cv:                                            ; preds = %bb.cu
   %i.in = add i64 %i.im, %..i130
   store i64 %i.in, ptr %i.il, align 8
   %.sroa.3.0.i132 = select i1 %.not.i127.not.not, i64 undef, i64 %.sroa.7188.0.copyload ; 2 uses
-  %3 = and i64 %.sroa.0185.0.copyload, 1
-  %.not = icmp eq i64 %3, 0
-  %.not63 = icmp eq i64 %.sroa.3.0.i132, 0
-  %or.cond = select i1 %.not, i1 true, i1 %.not63
-  br i1 %or.cond, label %bb.cy, label %bb.cw
+  %3 = trunc i64 %.sroa.0185.0.copyload to i1
+  %.not63 = icmp ne i64 %.sroa.3.0.i132, 0
+  %or.cond = select i1 %3, i1 %.not63, i1 false
+  br i1 %or.cond, label %bb.cw, label %bb.cy
 
 bb.cw:                                            ; preds = %.cont
   %i.io = getelementptr inbounds nuw i8, ptr %1, i64 888 ; 3 uses
@@ -611,14 +610,14 @@ bb.z:                                             ; preds = %bb.x
   %.val48 = load ptr, ptr %i.au, align 8, !noundef !37 ; 2 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %.val48, i64 208
   %i.cf = load i64, ptr %i.ce, align 8, !noundef !37
-  %.not111 = icmp eq i64 %i.bz, 0
-  %..i63 = select i1 %.not111, i64 %i.cf, i64 %.val3.i ; 2 uses
+  %3 = trunc nuw i64 %i.bz to i1
+  %..i63 = select i1 %3, i64 %.val3.i, i64 %i.cf  ; 2 uses
   %i.cg = getelementptr i8, ptr %i.by, i64 64
   %.val.i65 = load i64, ptr %i.cg, align 8, !range !41, !alias.scope !39790, !noundef !37
   %i.ch = getelementptr i8, ptr %i.by, i64 72
   %.val3.i66 = load i64, ptr %i.ch, align 8, !alias.scope !39790
-  %.not112 = icmp eq i64 %.val.i65, 0
-  br i1 %.not112, label %bb.aa, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvMNtNtNtCsPYQCUnoTxQ_10collection10operations12verification5queryNtNtNtB1b_15universal_query16collection_query5Query14check_fullscan0s2_0ECsl8OoimOLbh_6qdrant.exit
+  %4 = trunc nuw i64 %.val.i65 to i1
+  br i1 %4, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvMNtNtNtCsPYQCUnoTxQ_10collection10operations12verification5queryNtNtNtB1b_15universal_query16collection_query5Query14check_fullscan0s2_0ECsl8OoimOLbh_6qdrant.exit, label %bb.aa
 
 bb.aa:                                            ; preds = %.thread150, %bb.z
   %..i63137144157 = phi i64 [ %i.cc, %.thread150 ], [ %..i63, %bb.z ] ; 3 uses
@@ -1021,9 +1020,8 @@ bb.ai:                                            ; preds = %bb.ah
 
 bb.aj:                                            ; preds = %bb.ak, %bb.ai, %bb.ah
   %.sroa.04.0.i = phi { i64, i1 } [ { i64 10240000, i1 false }, %bb.ah ], [ %i.df, %bb.ak ], [ { i64 -1024, i1 true }, %bb.ai ] ; 2 uses
-  %3 = and i8 %i.cy, 1
-  %or.cond.not.i = icmp eq i8 %3, 0
-  br i1 %or.cond.not.i, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit, label %bb.al
+  %3 = trunc i8 %i.cy to i1
+  br i1 %3, label %bb.al, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit
 
 bb.ak:                                            ; preds = %bb.ai
   %i.df = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %i.dc, i64 1024)

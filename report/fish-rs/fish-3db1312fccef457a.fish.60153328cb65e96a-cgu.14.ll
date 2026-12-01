@@ -205,9 +205,8 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call fastcc void @_RNvNtCs8frGy5WneL6_4fish10parse_util13locate_cmdsub(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %0, i64 noundef %1, i64 noundef 0, i1 noundef zeroext true, ptr noalias nofree noundef dereferenceable_or_null(1) null, ptr noalias nofree noundef dereferenceable_or_null(1) null)
   %i.b = load i64, ptr %i.a, align 8, !range !18, !noundef !8
-  %3 = and i64 %i.b, 1
-  %or.cond.not26 = icmp eq i64 %3, 0
-  br i1 %or.cond.not26, label %._crit_edge, label %.lr.ph
+  %3 = trunc i64 %i.b to i1
+  br i1 %3, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -280,9 +279,8 @@ bb.m:                                             ; preds = %bb.n, %bb.k
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call fastcc void @_RNvNtCs8frGy5WneL6_4fish10parse_util13locate_cmdsub(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.a, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %0, i64 noundef %1, i64 noundef %.sroa.06.1, i1 noundef zeroext true, ptr noalias nofree noundef dereferenceable_or_null(1) null, ptr noalias nofree noundef dereferenceable_or_null(1) null)
   %i.o = load i64, ptr %i.a, align 8, !range !18, !noundef !8
-  %4 = and i64 %i.o, 1
-  %or.cond.not = icmp eq i64 %4, 0
-  br i1 %or.cond.not, label %._crit_edge, label %bb.b
+  %4 = trunc i64 %i.o to i1
+  br i1 %4, label %bb.b, label %._crit_edge
 
 bb.n:                                             ; preds = %bb.h
   %i.p = add nuw i64 %i.f, 2                      ; 2 uses
@@ -685,9 +683,8 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   tail call fastcc void @_RNvNtCs8frGy5WneL6_4fish10parse_util13locate_cmdsub(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %1, i64 noundef %2, i64 noundef %i.a, i1 noundef zeroext %4, ptr noalias nofree noundef dereferenceable_or_null(1) %5, ptr noalias nofree noundef dereferenceable_or_null(1) %6)
   %i.b = load i64, ptr %0, align 8, !range !18, !noundef !8
-  %7 = and i64 %i.b, 1
-  %or.cond.not = icmp eq i64 %7, 0
-  br i1 %or.cond.not, label %bb.e, label %bb.d
+  %7 = trunc i64 %i.b to i1
+  br i1 %7, label %bb.d, label %bb.e
 
 bb.c:                                             ; preds = %bb.a
   store i64 0, ptr %0, align 8
@@ -793,10 +790,9 @@ _RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range.exit: ; preds = %bb
   %.sroa.03.0109196 = phi i8 [ %.sroa.03.2, %bb.g ], [ 0, %bb.b ] ; 2 uses
   call fastcc void @_RNvNtCs8frGy5WneL6_4fish10parse_util13locate_cmdsub(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.j, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %1, i64 noundef %2, i64 noundef %.sroa.0.063106199, i1 noundef zeroext false, ptr noalias nofree noundef nonnull dereferenceable_or_null(1) %i.l, ptr noalias nofree noundef nonnull dereferenceable_or_null(1) %i.k), !noalias !1324
   %i.ai = load i64, ptr %i.j, align 8, !range !18, !noundef !8 ; 2 uses
-  %4 = and i64 %i.ai, 1
-  %or.cond.not.i = icmp eq i64 %4, 0
+  %4 = trunc i64 %i.ai to i1
   %i.aj = load i64, ptr %i.w, align 8             ; 5 uses
-  %.sroa.0.164 = select i1 %or.cond.not.i, i64 %.sroa.0.063106199, i64 %i.aj ; 2 uses
+  %.sroa.0.164 = select i1 %4, i64 %i.aj, i64 %.sroa.0.063106199 ; 2 uses
   switch i64 %i.ai, label %bb.f [
     i64 2, label %bb.e
     i64 0, label %.loopexit.loopexit
@@ -1199,14 +1195,12 @@ _RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range.exit: ; preds = %_R
   %.sroa.090.0306 = phi i64 [ %spec.select143, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VeclEECs8frGy5WneL6_4fish.exit ], [ 0, %_RNvXsK_NtNtCs3oUPovFnLWP_4core5slice3cmpcNtB5_13SliceContains14slice_contains.exit88 ] ; 2 uses
   call fastcc void @_RNvNtCs8frGy5WneL6_4fish10parse_util13locate_cmdsub(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.b, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %i.gk, i64 noundef %i.gj, i64 noundef %.sroa.090.0306, i1 noundef zeroext true, ptr noalias nofree noundef nonnull dereferenceable_or_null(1) %i.c, ptr noalias nofree noundef dereferenceable_or_null(1) null), !noalias !3025
   %i.ih = load i64, ptr %i.b, align 8, !range !18, !alias.scope !3026, !noundef !8 ; 2 uses
-  %3 = and i64 %i.ih, 1
-  %or.cond.not.i54 = icmp eq i64 %3, 0
+  %3 = trunc i64 %i.ih to i1
   %i.ii = load i64, ptr %i.gx, align 8
-  %spec.select143 = select i1 %or.cond.not.i54, i64 %.sroa.090.0306, i64 %i.ii ; 2 uses
+  %spec.select143 = select i1 %3, i64 %i.ii, i64 %.sroa.090.0306 ; 2 uses
   %.pre = load i8, ptr %i.c, align 1, !range !11, !noalias !3017
-  %4 = and i64 %i.ih, 1
-  %5 = icmp eq i64 %4, 0
-  br i1 %5, label %_RNvMs0_NtCs8frGy5WneL6_4fish15parse_constantsNtB5_11SourceRange3end.exit53, label %bb.at
+  %4 = trunc i64 %i.ih to i1
+  br i1 %4, label %bb.at, label %_RNvMs0_NtCs8frGy5WneL6_4fish15parse_constantsNtB5_11SourceRange3end.exit53
 
 _RNvMs0_NtCs8frGy5WneL6_4fish15parse_constantsNtB5_11SourceRange3end.exit53: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VeclEECs8frGy5WneL6_4fish.exit, %_RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range.exit, %_RNvXsK_NtNtCs3oUPovFnLWP_4core5slice3cmpcNtB5_13SliceContains14slice_contains.exit88
   %.sroa.0.0.i51.lcssa = phi i64 [ %i.fa, %_RNvXsK_NtNtCs3oUPovFnLWP_4core5slice3cmpcNtB5_13SliceContains14slice_contains.exit88 ], [ %i.iv, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VeclEECs8frGy5WneL6_4fish.exit ], [ %.sroa.0.0.i51307, %_RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range.exit ]

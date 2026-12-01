@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %"_ZN91_$LT$core..sl
 
 bb.t:                                             ; preds = %.lr.ph184
   %i.cx = load atomic i64, ptr @_ZN12tracing_core8metadata9MAX_LEVEL17h3c62bc6fa7dc27b1E monotonic, align 8, !noalias !699
-  %i.cy = icmp samesign ult i64 %i.cx, 5
+  %i.cy = icmp ult i64 %i.cx, 5
   br i1 %i.cy, label %bb.u, label %bb.z
 
 bb.u:                                             ; preds = %bb.t
@@ -608,7 +608,7 @@ bb.bi:                                            ; preds = %bb.as
   %i.hu = load ptr, ptr %i.ht, align 8, !noalias !699, !nonnull !84, !noundef !84
   store ptr %i.hu, ptr %i.x, align 8, !noalias !699
   %i.hv = load atomic i64, ptr @_ZN12tracing_core8metadata9MAX_LEVEL17h3c62bc6fa7dc27b1E monotonic, align 8, !noalias !699
-  %i.hw = icmp samesign ult i64 %i.hv, 5
+  %i.hw = icmp ult i64 %i.hv, 5
   br i1 %i.hw, label %bb.bj, label %bb.bo
 
 bb.bj:                                            ; preds = %bb.bi
@@ -1011,7 +1011,7 @@ bb.cv:                                            ; preds = %bb.r
 
 bb.cw:                                            ; preds = %"_ZN4core3ptr513drop_in_place$LT$core..pin..Pin$LT$alloc..boxed..Box$LT$dyn$u20$core..future..future..Future$u2b$Output$u20$$u3d$$u20$core..result..Result$LT$$LP$usize$C$alloc..boxed..Box$LT$dyn$u20$actix_service..Service$LT$$LP$actix_server..worker..WorkerCounterGuard$C$actix_server..socket..MioStream$RP$$GT$$u2b$Response$u20$$u3d$$u20$$LP$$RP$$u2b$Future$u20$$u3d$$u20$actix_utils..future..ready..Ready$LT$core..result..Result$LT$$LP$$RP$$C$$LP$$RP$$GT$$GT$$u2b$Error$u20$$u3d$$u20$$LP$$RP$$GT$$RP$$C$$LP$$RP$$GT$$GT$$GT$$GT$17h05d1b1b6ae39a240E.exit"
   %i.ix = load atomic i64, ptr @_ZN12tracing_core8metadata9MAX_LEVEL17h3c62bc6fa7dc27b1E monotonic, align 8
-  %i.iy = icmp samesign ult i64 %i.ix, 5
+  %i.iy = icmp ult i64 %i.ix, 5
   br i1 %i.iy, label %bb.cx, label %bb.dc
 
 bb.cx:                                            ; preds = %bb.cw
@@ -1414,7 +1414,7 @@ bb.ax:                                            ; preds = %bb.aw
 
 bb.ay:                                            ; preds = %"_ZN4core3ptr513drop_in_place$LT$core..pin..Pin$LT$alloc..boxed..Box$LT$dyn$u20$core..future..future..Future$u2b$Output$u20$$u3d$$u20$core..result..Result$LT$$LP$usize$C$alloc..boxed..Box$LT$dyn$u20$actix_service..Service$LT$$LP$actix_server..worker..WorkerCounterGuard$C$actix_server..socket..MioStream$RP$$GT$$u2b$Response$u20$$u3d$$u20$$LP$$RP$$u2b$Future$u20$$u3d$$u20$actix_utils..future..ready..Ready$LT$core..result..Result$LT$$LP$$RP$$C$$LP$$RP$$GT$$GT$$u2b$Error$u20$$u3d$$u20$$LP$$RP$$GT$$RP$$C$$LP$$RP$$GT$$GT$$GT$$GT$17h05d1b1b6ae39a240E.exit.i.i.i.i.i.i.i.i.i.i.i.i.i"
   %i.hj = load atomic i64, ptr @_ZN12tracing_core8metadata9MAX_LEVEL17h3c62bc6fa7dc27b1E monotonic, align 8, !noalias !3479
-  %i.hk = icmp samesign ult i64 %i.hj, 5
+  %i.hk = icmp ult i64 %i.hj, 5
   br i1 %i.hk, label %bb.az, label %bb.be
 
 bb.az:                                            ; preds = %bb.ay
