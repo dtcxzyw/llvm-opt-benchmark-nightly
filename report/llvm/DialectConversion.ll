@@ -205,9 +205,10 @@ _ZZL28reconcileUnrealizedCastsImplIN4llvm14iterator_rangeINS0_6detail12DenseSetI
 
 _ZZL28reconcileUnrealizedCastsImplIN4llvm14iterator_rangeINS0_6detail12DenseSetImplIN4mlir26UnrealizedConversionCastOpENS0_8DenseMapIS5_NS2_13DenseSetEmptyENS0_12DenseMapInfoIS5_vEENS2_12DenseSetPairIS5_EEEEE16DenseSetIteratorILb1EEEEEEvT_NS0_12function_refIFbS5_EEEPNS0_15SmallVectorImplIS5_EEENKUlS5_E_clES5_.exit.i: ; preds = %bb.ad, %bb.ac
   %i.ia = load i64, ptr %9, align 8               ; 2 uses
+  %28 = inttoptr i64 %i.ia to ptr
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %8)
-  store i64 %i.ia, ptr %21, align 8
+  store ptr %28, ptr %21, align 8
   %.not110.i = icmp eq i64 %i.ia, 0
   br i1 %.not110.i, label %_ZN4mlir7OpTrait6detail20MultiResultTraitBaseINS_26UnrealizedConversionCastOpENS0_15VariadicResultsEE18replaceAllUsesWithINS_12OperandRangeEEEvOT_.exitthread-pre-split.i, label %bb.f, !llvm.loop !984
 
@@ -610,9 +611,10 @@ _ZZL28reconcileUnrealizedCastsImplIN4llvm14iterator_rangeINS0_15mapped_iteratorI
 
 _ZZL28reconcileUnrealizedCastsImplIN4llvm14iterator_rangeINS0_15mapped_iteratorIPKSt4pairIN4mlir26UnrealizedConversionCastOpEN12_GLOBAL__N_129UnresolvedMaterializationInfoEEZNS0_16make_first_rangeIRKNS0_11SmallVectorIS8_Lj0EEEEEDaOT_EUlRS9_E_RKS5_EEEEEvSG_NS0_12function_refIFbS5_EEEPNS0_15SmallVectorImplIS5_EEENKUlS5_E_clES5_.exit.i.i: ; preds = %bb.am, %bb.al
   %i.iv = load i64, ptr %50, align 8              ; 2 uses
+  %72 = inttoptr i64 %i.iv to ptr
   call void @llvm.lifetime.end.p0(ptr nonnull %50) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %49)
-  store i64 %i.iv, ptr %62, align 8
+  store ptr %72, ptr %62, align 8
   %.not.i.i = icmp eq i64 %i.iv, 0
   br i1 %.not.i.i, label %_ZN4mlir7OpTrait6detail20MultiResultTraitBaseINS_26UnrealizedConversionCastOpENS0_15VariadicResultsEE18replaceAllUsesWithINS_12OperandRangeEEEvOT_.exitthread-pre-split.i.i, label %bb.o, !llvm.loop !1108
 

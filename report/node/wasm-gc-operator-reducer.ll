@@ -202,6 +202,7 @@ _ZNK2v88internal8compiler12NodeWithTypeeqERKS2_.exit: ; preds = %bb.d
   br i1 %i.v, label %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE4SizeEv.exit.i.i, label %.critedge
 
 _ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE4SizeEv.exit.i.i: ; preds = %_ZNK2v88internal8compiler12NodeWithTypeeqERKS2_.exit
+  %4 = ptrtoint ptr %3 to i64
   %i.w = getelementptr inbounds nuw i8, ptr %3, i64 32
   %i.x = load i64, ptr %i.w, align 8
   %.not.i.i = icmp eq i64 %i.x, 0
@@ -238,7 +239,7 @@ _ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE4SizeEv.exit5.i: ;
 
 .preheader.i:                                     ; preds = %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE4SizeEv.exit5.i
   %i.ag = icmp eq ptr %i.z, %i.d
-  br i1 %i.ag, label %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit.a, label %.lr.ph.i
+  br i1 %i.ag, label %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %bb.g
   %.sroa.0.012.i = phi ptr [ %i.aw, %bb.g ], [ %i.d, %.preheader.i ] ; 4 uses
@@ -268,7 +269,11 @@ bb.g:                                             ; preds = %_ZNK2v88internal8co
   %i.av = getelementptr inbounds nuw i8, ptr %.sroa.0.012.i, i64 24
   %i.aw = load ptr, ptr %i.av, align 8            ; 2 uses
   %i.ax = icmp eq ptr %i.au, %i.aw
-  br i1 %i.ax, label %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit.a, label %.lr.ph.i, !llvm.loop !2
+  br i1 %i.ax, label %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit, label %.lr.ph.i, !llvm.loop !2
+
+_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit: ; preds = %bb.g, %.preheader.i
+  %5 = bitcast i64 %4 to b64
+  br label %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit.a
 
 .critedge:                                        ; preds = %.lr.ph.i, %_ZNK2v88internal8compiler12NodeWithTypeneERKS2_.exit.i, %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE4SizeEv.exit5.i, %bb.d, %_ZNK2v88internal8compiler12NodeWithTypeeqERKS2_.exit, %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE4SizeEv.exit3
   %i.ay = getelementptr inbounds nuw i8, ptr %2, i64 24
@@ -306,11 +311,12 @@ _ZN2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE9PushFrontES3_PNS0_
   %i.bm = phi i64 [ %i.bl, %bb.i ], [ 1, %_ZN2v88internal4Zone8AllocateINS0_8compiler14FunctionalListINS3_12NodeWithTypeEE4ConsEEEPvm.exit.i.i ]
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bf, i64 32
   store i64 %i.bm, ptr %i.bn, align 8
+  %6 = bitcast ptr %i.bf to b64
   br label %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit.a
 
-_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit.a: ; preds = %bb.g, %.preheader.i, %_ZN2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE9PushFrontES3_PNS0_4ZoneE.exit
-  %storemerge = phi ptr [ %i.bf, %_ZN2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE9PushFrontES3_PNS0_4ZoneE.exit ], [ %3, %.preheader.i ], [ %3, %bb.g ]
-  store ptr %storemerge, ptr %0, align 8
+_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit.a: ; preds = %_ZN2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE9PushFrontES3_PNS0_4ZoneE.exit, %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit
+  %storemerge = phi b64 [ %6, %_ZN2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEE9PushFrontES3_PNS0_4ZoneE.exit ], [ %5, %_ZNK2v88internal8compiler14FunctionalListINS1_12NodeWithTypeEEeqERKS4_.exit ]
+  store b64 %storemerge, ptr %0, align 8
   ret void
 }
 

@@ -205,17 +205,17 @@ bb.bl:                                            ; preds = %bb.bk
   br i1 %i.eg, label %bb.bm, label %bb.bn, !prof !55
 
 bb.bm:                                            ; preds = %"_ZN174_$LT$serde_core..de..impls..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$core..time..Duration$GT$..deserialize..DurationVisitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h7f4947c07d1a1e89E.exit.i.i.i"
-  %2 = inttoptr i64 %.sroa.0.0.i13.i.i to ptr
+  %2 = bitcast i64 %.sroa.0.0.i13.i.i to b64
   br label %bb.bo
 
 bb.bn:                                            ; preds = %"_ZN174_$LT$serde_core..de..impls..$LT$impl$u20$serde_core..de..Deserialize$u20$for$u20$core..time..Duration$GT$..deserialize..DurationVisitor$u20$as$u20$serde_core..de..Visitor$GT$9visit_map17h7f4947c07d1a1e89E.exit.i.i.i"
   %i.eh = invoke fastcc noundef nonnull align 8 ptr @_ZN10serde_core2de5Error14invalid_length17h1c08bb9c3e563bc6E(i64 noundef %i.bl, ptr noundef nonnull align 1 @80, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @78)
-          to label %bb.bo unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !107633
+          to label %3 unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !107633
 
-bb.bo:                                            ; preds = %bb.bn, %bb.bm
-  %storemerge.i.i.i = phi ptr [ %2, %bb.bm ], [ %i.eh, %bb.bn ]
-  %.sink.i.i.i = phi i32 [ %.sroa.11.0.i.i.i, %bb.bm ], [ 1000000000, %bb.bn ]
-  store ptr %storemerge.i.i.i, ptr %0, align 8, !alias.scope !107668
+bb.bo:                                            ; preds = %3, %bb.bm
+  %storemerge.i.i.i = phi b64 [ %4, %3 ], [ %2, %bb.bm ]
+  %.sink.i.i.i = phi i32 [ 1000000000, %3 ], [ %.sroa.11.0.i.i.i, %bb.bm ]
+  store b64 %storemerge.i.i.i, ptr %0, align 8, !alias.scope !107668
   %i.ei = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %.sink.i.i.i, ptr %i.ei, align 8, !alias.scope !107668
   invoke fastcc void @"_ZN4core3ptr117drop_in_place$LT$alloc..collections..btree..map..IntoIter$LT$alloc..string..String$C$serde_json..value..Value$GT$$GT$17h989dc77987b96008E"(ptr noalias noundef nonnull align 8 dereferenceable(104) %i.i)
@@ -254,6 +254,10 @@ bb.br:                                            ; preds = %bb.bq
   %eh.lpad-body.i6.i.i = phi { ptr, i32 } [ %lpad.thr_comm.split-lp.i.i.i.i.i.i.i.i15.i.i, %bb.aw ], [ %.pn35.ph.i.i.i.i.i.i.i, %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h24b598f56fd0df8eE.exit.sink.split.i.i.i.i.i.i.i" ], [ %i.cr, %bb.ak ], [ %i.co, %bb.ai ], [ %lpad.loopexit.split-lp379, %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   invoke fastcc void @"_ZN4core3ptr59drop_in_place$LT$serde_json..value..de..MapDeserializer$GT$17h8b1592c1392e02e2E"(ptr noalias noundef align 8 dereferenceable(104) %i.i) #77
           to label %.body.i.i unwind label %bb.bs, !noalias !107633
+
+3:                                                ; preds = %bb.bn
+  %4 = bitcast ptr %i.eh to b64
+  br label %bb.bo
 
 "_ZN4core3ptr59drop_in_place$LT$serde_json..value..de..MapDeserializer$GT$17h8b1592c1392e02e2E.exit.sink.split.i.i.i": ; preds = %"_ZN4core3ptr46drop_in_place$LT$serde_json..map..IntoIter$GT$17h7daf33e7eb55dcd5E.exit.i19.i.i.i", %"_ZN4core3ptr46drop_in_place$LT$serde_json..map..IntoIter$GT$17h7daf33e7eb55dcd5E.exit.i.i.i.i"
   %.sink328.i.i.i = phi ptr [ %i.ea, %"_ZN4core3ptr46drop_in_place$LT$serde_json..map..IntoIter$GT$17h7daf33e7eb55dcd5E.exit.i.i.i.i" ], [ %i.en, %"_ZN4core3ptr46drop_in_place$LT$serde_json..map..IntoIter$GT$17h7daf33e7eb55dcd5E.exit.i19.i.i.i" ]

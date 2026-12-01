@@ -117,13 +117,22 @@ _ZN4geos2io15ByteOrderValues7getLongEPKhi.exit:   ; preds = %bb.b, %bb.c
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable
 define void @_ZN4geos2io15ByteOrderValues9putDoubleEdPhi(double noundef %0, ptr nofree noundef writeonly captures(none) initializes((0, 8)) %1, i32 noundef %2) local_unnamed_addr #1 align 2 !guid !16 {
-_ZN4geos2io15ByteOrderValues7putLongElPhi.exit.a:
-  %3 = icmp eq i32 %2, 0
+  %4 = icmp eq i32 %2, 0
+  br i1 %4, label %_ZN4geos2io15ByteOrderValues7putLongElPhi.exit.a, label %6
+
+_ZN4geos2io15ByteOrderValues7putLongElPhi.exit.a: ; preds = %3
   %i.a = bitcast double %0 to i64
   %i.b = tail call i64 @llvm.bswap.i64(i64 %i.a)
-  %4 = bitcast i64 %i.b to double
-  %storemerge = select i1 %3, double %4, double %0
-  store double %storemerge, ptr %1, align 1
+  %5 = bitcast i64 %i.b to <8 x i8>
+  br label %_ZN4geos2io15ByteOrderValues7putLongElPhi.exit
+
+6:                                                ; preds = %3
+  %7 = bitcast double %0 to <8 x i8>
+  br label %_ZN4geos2io15ByteOrderValues7putLongElPhi.exit
+
+_ZN4geos2io15ByteOrderValues7putLongElPhi.exit:   ; preds = %_ZN4geos2io15ByteOrderValues7putLongElPhi.exit.a, %6
+  %storemerge = phi <8 x i8> [ %7, %6 ], [ %5, %_ZN4geos2io15ByteOrderValues7putLongElPhi.exit.a ]
+  store <8 x i8> %storemerge, ptr %1, align 1
   ret void
 }
 

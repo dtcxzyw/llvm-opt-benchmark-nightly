@@ -205,7 +205,7 @@ bb.a:
   %i.c = alloca i64, align 8                      ; 4 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %3 = alloca %"struct.duckdb::Subplan", align 8  ; 7 uses
-  %4 = alloca %"class.std::reference_wrapper.585", align 8 ; 5 uses
+  %4 = alloca %"class.std::reference_wrapper.585", align 8 ; 6 uses
   %5 = alloca %"class.duckdb::vector.2852", align 8 ; 10 uses
   %6 = alloca %"struct.duckdb::CommonSubplanFinder::OperatorInfo", align 8 ; 7 uses
   %7 = alloca %"struct.duckdb::CommonSubplanFinder::OperatorInfo", align 8 ; 7 uses
@@ -216,6 +216,7 @@ bb.a:
   %11 = alloca %"struct.duckdb::SubplanInfo", align 8 ; 10 uses
   %12 = alloca %"class.duckdb::vector.2823", align 8 ; 7 uses
   %13 = alloca %"struct.duckdb::Subplan", align 8 ; 9 uses
+  store ptr %1, ptr %4, align 8
   %i.e = tail call noundef ptr @_ZNK6duckdb10unique_ptrINS_15LogicalOperatorESt14default_deleteIS1_ELb1EEptEv(ptr noundef nonnull align 8 dereferenceable(8) %1) ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 24
@@ -241,11 +242,14 @@ bb.a:
   %i.w = ptrtoint ptr %i.u to i64
   %i.x = sub i64 %i.v, %i.w
   %i.y = icmp eq i64 %i.x, 8
-  br i1 %i.y, label %.lr.ph, label %_ZNSt6vectorIN6duckdb19CommonSubplanFinder9StackNodeENS0_19arena_stl_allocatorIS2_EEE12emplace_backIJRSt17reference_wrapperINS0_10unique_ptrINS0_15LogicalOperatorESt14default_deleteIS9_ELb1EEEEEEEvDpOT_.exit, !llvm.loop !2241
+  br i1 %i.y, label %.lr.ph, label %_ZNSt6vectorIN6duckdb19CommonSubplanFinder9StackNodeENS0_19arena_stl_allocatorIS2_EEE12emplace_backIJRSt17reference_wrapperINS0_10unique_ptrINS0_15LogicalOperatorESt14default_deleteIS9_ELb1EEEEEEEvDpOT_.exit.loopexit, !llvm.loop !2241
 
-_ZNSt6vectorIN6duckdb19CommonSubplanFinder9StackNodeENS0_19arena_stl_allocatorIS2_EEE12emplace_backIJRSt17reference_wrapperINS0_10unique_ptrINS0_15LogicalOperatorESt14default_deleteIS9_ELb1EEEEEEEvDpOT_.exit: ; preds = %.lr.ph, %bb.a
-  %storemerge.lcssa = phi ptr [ %1, %bb.a ], [ %i.p, %.lr.ph ]
-  store ptr %storemerge.lcssa, ptr %4, align 8
+_ZNSt6vectorIN6duckdb19CommonSubplanFinder9StackNodeENS0_19arena_stl_allocatorIS2_EEE12emplace_backIJRSt17reference_wrapperINS0_10unique_ptrINS0_15LogicalOperatorESt14default_deleteIS9_ELb1EEEEEEEvDpOT_.exit.loopexit: ; preds = %.lr.ph
+  %14 = ptrtoint ptr %i.p to i64
+  store i64 %14, ptr %4, align 8
+  br label %_ZNSt6vectorIN6duckdb19CommonSubplanFinder9StackNodeENS0_19arena_stl_allocatorIS2_EEE12emplace_backIJRSt17reference_wrapperINS0_10unique_ptrINS0_15LogicalOperatorESt14default_deleteIS9_ELb1EEEEEEEvDpOT_.exit
+
+_ZNSt6vectorIN6duckdb19CommonSubplanFinder9StackNodeENS0_19arena_stl_allocatorIS2_EEE12emplace_backIJRSt17reference_wrapperINS0_10unique_ptrINS0_15LogicalOperatorESt14default_deleteIS9_ELb1EEEEEEEvDpOT_.exit: ; preds = %_ZNSt6vectorIN6duckdb19CommonSubplanFinder9StackNodeENS0_19arena_stl_allocatorIS2_EEE12emplace_backIJRSt17reference_wrapperINS0_10unique_ptrINS0_15LogicalOperatorESt14default_deleteIS9_ELb1EEEEEEEvDpOT_.exit.loopexit, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #33
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 1376
   %i.aa = ptrtoint ptr %i.z to i64                ; 3 uses

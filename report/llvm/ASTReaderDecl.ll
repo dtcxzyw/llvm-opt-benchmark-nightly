@@ -205,13 +205,14 @@ _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit: ; preds = %bb.g
   %i.bq = icmp eq i64 %.fr, 0
   %i.br = shl i64 %.fr, 1
   %i.bs = or disjoint i64 %i.br, 1
-  %spec.select = select i1 %i.bq, i64 0, i64 %i.bs
+  %4 = bitcast i64 %i.bs to b64
+  %spec.select = select i1 %i.bq, b64 0, b64 %4
   br label %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread
 
 _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread: ; preds = %bb.g, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit
-  %4 = phi i64 [ %spec.select, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit ], [ 0, %bb.g ]
+  %5 = phi b64 [ %spec.select, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit ], [ 0, %bb.g ]
   %i.bt = getelementptr inbounds nuw i8, ptr %1, i64 168
-  store i64 %4, ptr %i.bt, align 8, !tbaa !974
+  store b64 %5, ptr %i.bt, align 8, !tbaa !974
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread, %bb.e
@@ -614,8 +615,9 @@ bb.f:                                             ; preds = %_ZN5clang7APValueD2
   %i.at = icmp eq i64 %i.ar, 0
   %i.au = shl i64 %i.ar, 1
   %i.av = or disjoint i64 %i.au, 1
-  %storemerge.i = select i1 %i.at, i64 0, i64 %i.av
-  store i64 %storemerge.i, ptr %i.as, align 8, !tbaa !974
+  %3 = bitcast i64 %i.av to b64
+  %storemerge.i = select i1 %i.at, b64 0, b64 %3
+  store b64 %storemerge.i, ptr %i.as, align 8, !tbaa !974
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.a
@@ -1018,13 +1020,14 @@ _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit: ; preds = %bb.k
   %i.fl = icmp eq i64 %.fr, 0
   %i.fm = shl i64 %.fr, 1
   %i.fn = or disjoint i64 %i.fm, 1
-  %spec.select = select i1 %i.fl, i64 0, i64 %i.fn
+  %2 = bitcast i64 %i.fn to b64
+  %spec.select = select i1 %i.fl, b64 0, b64 %2
   br label %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread
 
 _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread: ; preds = %bb.k, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit
-  %2 = phi i64 [ %spec.select, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit ], [ 0, %bb.k ]
+  %3 = phi b64 [ %spec.select, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit ], [ 0, %bb.k ]
   %i.fo = getelementptr inbounds nuw i8, ptr %1, i64 120
-  store i64 %2, ptr %i.fo, align 8, !tbaa !974
+  store b64 %3, ptr %i.fo, align 8, !tbaa !974
   br label %bb.l
 
 bb.l:                                             ; preds = %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread, %_ZN5clang13ASTDeclReader18readSourceLocationEv.exit18
@@ -1427,13 +1430,14 @@ _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit: ; preds = %bb.i
   %i.eg = icmp eq i64 %.fr, 0
   %i.eh = shl i64 %.fr, 1
   %i.ei = or disjoint i64 %i.eh, 1
-  %spec.select = select i1 %i.eg, i64 0, i64 %i.ei
+  %5 = bitcast i64 %i.ei to b64
+  %spec.select = select i1 %i.eg, b64 0, b64 %5
   br label %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread
 
 _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit.thread: ; preds = %bb.i, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit
-  %5 = phi i64 [ %spec.select, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit ], [ 0, %bb.i ]
+  %6 = phi b64 [ %spec.select, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit ], [ 0, %bb.i ]
   %i.ej = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store i64 %5, ptr %i.ej, align 8, !tbaa !974
+  store b64 %6, ptr %i.ej, align 8, !tbaa !974
   %.pre357 = load ptr, ptr %i.c, align 8, !tbaa !154 ; 3 uses
   %.phi.trans.insert358 = getelementptr inbounds nuw i8, ptr %.pre357, i64 24
   %.pre359 = load i32, ptr %.phi.trans.insert358, align 8, !tbaa !163
@@ -1481,13 +1485,14 @@ _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit121: ; preds = %bb.k
   %i.fg = icmp eq i64 %.fr317, 0
   %i.fh = shl i64 %.fr317, 1
   %i.fi = or disjoint i64 %i.fh, 1
-  %spec.select314 = select i1 %i.fg, i64 0, i64 %i.fi
+  %7 = bitcast i64 %i.fi to b64
+  %spec.select314 = select i1 %i.fg, b64 0, b64 %7
   br label %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit121.thread
 
 _ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit121.thread: ; preds = %bb.k, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit121
-  %6 = phi i64 [ %spec.select314, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit121 ], [ 0, %bb.k ]
+  %8 = phi b64 [ %spec.select314, %_ZN5clang13ASTDeclReader16ReadGlobalOffsetEv.exit121 ], [ 0, %bb.k ]
   %i.fj = getelementptr inbounds nuw i8, ptr %1, i64 32
-  store i64 %6, ptr %i.fj, align 8, !tbaa !974
+  store b64 %8, ptr %i.fj, align 8, !tbaa !974
   %.pre362 = load ptr, ptr %i.c, align 8, !tbaa !154
   br label %bb.l
 
@@ -1504,8 +1509,9 @@ bb.l:                                             ; preds = %_ZN5clang13ASTDeclR
   %i.ft = icmp eq i64 %i.fr, 0
   %i.fu = shl i64 %i.fr, 1
   %i.fv = or disjoint i64 %i.fu, 1
-  %storemerge.i123 = select i1 %i.ft, i64 0, i64 %i.fv
-  store i64 %storemerge.i123, ptr %i.fs, align 8, !tbaa !974
+  %9 = bitcast i64 %i.fv to b64
+  %storemerge.i123 = select i1 %i.ft, b64 0, b64 %9
+  store b64 %storemerge.i123, ptr %i.fs, align 8, !tbaa !974
   br label %.loopexit
 
 bb.m:                                             ; preds = %bb.g
@@ -1908,8 +1914,9 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.ah = icmp eq i64 %i.af, 0
   %i.ai = shl i64 %i.af, 1
   %i.aj = or disjoint i64 %i.ai, 1
-  %storemerge.i = select i1 %i.ah, i64 0, i64 %i.aj
-  store i64 %storemerge.i, ptr %i.ag, align 8, !tbaa !974
+  %2 = bitcast i64 %i.aj to b64
+  %storemerge.i = select i1 %i.ah, b64 0, b64 %2
+  store b64 %storemerge.i, ptr %i.ag, align 8, !tbaa !974
   %i.ak = load ptr, ptr %i.a, align 8, !tbaa !154, !nonnull !155, !align !156 ; 2 uses
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 32
   %i.am = getelementptr inbounds nuw i8, ptr %i.ak, i64 24 ; 2 uses
@@ -2312,8 +2319,9 @@ _ZN5clang13ASTDeclReader18readSourceLocationEv.exit: ; preds = %bb.c, %bb.d
   %i.cw = icmp eq i64 %i.cu, 0
   %i.cx = shl i64 %i.cu, 1
   %i.cy = or disjoint i64 %i.cx, 1
-  %storemerge.i = select i1 %i.cw, i64 0, i64 %i.cy
-  store i64 %storemerge.i, ptr %i.cv, align 8, !tbaa !974
+  %2 = bitcast i64 %i.cy to b64
+  %storemerge.i = select i1 %i.cw, b64 0, b64 %2
+  store b64 %storemerge.i, ptr %i.cv, align 8, !tbaa !974
   ret void
 }
 
@@ -2342,8 +2350,9 @@ bb.a:
   %i.q = icmp eq i64 %i.o, 0
   %i.r = shl i64 %i.o, 1
   %i.s = or disjoint i64 %i.r, 1
-  %storemerge.i = select i1 %i.q, i64 0, i64 %i.s
-  store i64 %storemerge.i, ptr %i.p, align 8, !tbaa !974
+  %2 = bitcast i64 %i.s to b64
+  %storemerge.i = select i1 %i.q, b64 0, b64 %2
+  store b64 %storemerge.i, ptr %i.p, align 8, !tbaa !974
   ret void
 }
 

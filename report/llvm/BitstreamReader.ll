@@ -204,19 +204,21 @@ bb.r:                                             ; preds = %bb.q
   %i.cj = and i8 %i.ci, -2
   store i8 %i.cj, ptr %i.ch, align 8, !alias.scope !242
   %i.ck = sext i8 %i.cg to i64
+  %21 = bitcast i64 %i.ck to b64
   br label %bb.s
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %bb.q
+  %.sroa.02.0811.i = inttoptr i64 %i.ce to ptr
   %i.cl = getelementptr inbounds nuw i8, ptr %15, i64 8 ; 2 uses
   %i.cm = load i8, ptr %i.cl, align 8, !alias.scope !242
   %i.cn = or i8 %i.cm, 1
   store i8 %i.cn, ptr %i.cl, align 8, !alias.scope !242
+  %22 = bitcast ptr %.sroa.02.0811.i to b64
   br label %bb.s
 
 bb.s:                                             ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, %bb.r
-  %storemerge.in.i = phi i64 [ %i.ce, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %i.ck, %bb.r ]
-  %storemerge.i93 = inttoptr i64 %storemerge.in.i to ptr
-  store ptr %storemerge.i93, ptr %15, align 8, !tbaa !50, !alias.scope !242
+  %storemerge.i93 = phi b64 [ %22, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %21, %bb.r ]
+  store b64 %storemerge.i93, ptr %15, align 8, !tbaa !50, !alias.scope !242
   br label %_ZL20readAbbreviatedFieldRN4llvm15BitstreamCursorERKNS_15BitCodeAbbrevOpE.exit
 
 bb.t:                                             ; preds = %bb.n
@@ -334,18 +336,20 @@ bb.ab:                                            ; preds = %bb.aa
   %i.eg = and i8 %i.ef, -2
   store i8 %i.eg, ptr %i.dn, align 8, !alias.scope !244
   %i.eh = sext i8 %i.ee to i64
+  %23 = bitcast i64 %i.eh to b64
   br label %bb.ac
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i105: ; preds = %bb.aa
+  %.sroa.02.0811.i105 = inttoptr i64 %i.ec to ptr
   %i.ei = load i8, ptr %i.dn, align 8, !alias.scope !244
   %i.ej = or i8 %i.ei, 1
   store i8 %i.ej, ptr %i.dn, align 8, !alias.scope !244
+  %24 = bitcast ptr %.sroa.02.0811.i105 to b64
   br label %bb.ac
 
 bb.ac:                                            ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i105, %bb.ab
-  %storemerge.in.i103 = phi i64 [ %i.ec, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i105 ], [ %i.eh, %bb.ab ]
-  %storemerge.i104 = inttoptr i64 %storemerge.in.i103 to ptr
-  store ptr %storemerge.i104, ptr %16, align 8, !tbaa !50, !alias.scope !244
+  %storemerge.i103 = phi b64 [ %24, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i105 ], [ %23, %bb.ab ]
+  store b64 %storemerge.i103, ptr %16, align 8, !tbaa !50, !alias.scope !244
   br label %_ZL20readAbbreviatedFieldRN4llvm15BitstreamCursorERKNS_15BitCodeAbbrevOpE.exit106
 
 bb.ad:                                            ; preds = %bb.x
@@ -748,19 +752,21 @@ bb.aa:                                            ; preds = %bb.z
   %i.fj = and i8 %i.fi, -2
   store i8 %i.fj, ptr %i.fh, align 8, !alias.scope !381
   %i.fk = sext i8 %i.fg to i64
+  %40 = bitcast i64 %i.fk to b64
   br label %bb.ab
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %bb.z
+  %.sroa.02.0811.i = inttoptr i64 %i.fe to ptr
   %i.fl = getelementptr inbounds nuw i8, ptr %24, i64 8 ; 2 uses
   %i.fm = load i8, ptr %i.fl, align 8, !alias.scope !381
   %i.fn = or i8 %i.fm, 1
   store i8 %i.fn, ptr %i.fl, align 8, !alias.scope !381
+  %41 = bitcast ptr %.sroa.02.0811.i to b64
   br label %bb.ab
 
 bb.ab:                                            ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, %bb.aa
-  %storemerge.in.i = phi i64 [ %i.fe, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %i.fk, %bb.aa ]
-  %storemerge.i133 = inttoptr i64 %storemerge.in.i to ptr
-  store ptr %storemerge.i133, ptr %24, align 8, !tbaa !50, !alias.scope !381
+  %storemerge.i133 = phi b64 [ %41, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i ], [ %40, %bb.aa ]
+  store b64 %storemerge.i133, ptr %24, align 8, !tbaa !50, !alias.scope !381
   br label %_ZL20readAbbreviatedFieldRN4llvm15BitstreamCursorERKNS_15BitCodeAbbrevOpE.exit
 
 bb.ac:                                            ; preds = %bb.w
@@ -910,18 +916,20 @@ bb.an:                                            ; preds = %bb.am
   %i.ia = and i8 %i.hz, -2
   store i8 %i.ia, ptr %i.gy, align 8, !alias.scope !383
   %i.ib = sext i8 %i.hy to i64
+  %42 = bitcast i64 %i.ib to b64
   br label %bb.ao
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i147: ; preds = %bb.am
+  %.sroa.02.0811.i147 = inttoptr i64 %i.hw to ptr
   %i.ic = load i8, ptr %i.gy, align 8, !alias.scope !383
   %i.id = or i8 %i.ic, 1
   store i8 %i.id, ptr %i.gy, align 8, !alias.scope !383
+  %43 = bitcast ptr %.sroa.02.0811.i147 to b64
   br label %bb.ao
 
 bb.ao:                                            ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i147, %bb.an
-  %storemerge.in.i145 = phi i64 [ %i.hw, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i147 ], [ %i.ib, %bb.an ]
-  %storemerge.i146 = inttoptr i64 %storemerge.in.i145 to ptr
-  store ptr %storemerge.i146, ptr %25, align 8, !tbaa !50, !alias.scope !383
+  %storemerge.i145 = phi b64 [ %43, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i147 ], [ %42, %bb.an ]
+  store b64 %storemerge.i145, ptr %25, align 8, !tbaa !50, !alias.scope !383
   br label %_ZL20readAbbreviatedFieldRN4llvm15BitstreamCursorERKNS_15BitCodeAbbrevOpE.exit148
 
 bb.ap:                                            ; preds = %bb.aj

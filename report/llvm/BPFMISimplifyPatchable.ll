@@ -202,6 +202,7 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
   %i.b = alloca i64, align 8                      ; 6 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
+  %.sroa.06 = alloca ptr, align 8                 ; 7 uses
   %i.c = icmp slt i32 %.0.val, 0
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 2 uses
   %i.e = and i32 %.0.val, 2147483647
@@ -216,7 +217,7 @@ bb.a:
   %.0.in.i.i = select i1 %i.c, ptr %i.i, ptr %i.m
   %.0.i.i = load ptr, ptr %.0.in.i.i, align 8, !tbaa !191 ; 4 uses
   %.not.i.i = icmp eq ptr %.0.i.i, null
-  br i1 %.not.i.i, label %._crit_edge, label %bb.b
+  br i1 %.not.i.i, label %_ZNK4llvm19MachineRegisterInfo9use_beginENS_8RegisterE.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.n = load i32, ptr %.0.i.i, align 8
@@ -229,7 +230,7 @@ bb.b:                                             ; preds = %bb.a
   %storemerge.in.i.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i.i, i64 24
   %storemerge.i.i.i = load ptr, ptr %storemerge.in.i.i.i, align 8, !tbaa !189 ; 4 uses
   %.not.i.i.i = icmp eq ptr %storemerge.i.i.i, null
-  br i1 %.not.i.i.i, label %._crit_edge, label %bb.c
+  br i1 %.not.i.i.i, label %_ZNK4llvm19MachineRegisterInfo9use_beginENS_8RegisterE.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %.preheader.i.i
   %i.p = load i32, ptr %storemerge.i.i.i, align 8
@@ -237,8 +238,13 @@ bb.c:                                             ; preds = %.preheader.i.i
   %.not1.i.i.i = icmp eq i32 %i.q, 0
   br i1 %.not1.i.i.i, label %.lr.ph.i.preheader.lr.ph, label %.preheader.i.i, !llvm.loop !0
 
+_ZNK4llvm19MachineRegisterInfo9use_beginENS_8RegisterE.exit.thread: ; preds = %.preheader.i.i, %bb.a
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.06)
+  br label %._crit_edge
+
 .lr.ph.i.preheader.lr.ph:                         ; preds = %bb.c, %bb.b
   %.sroa.0.0.i = phi ptr [ %.0.i.i, %bb.b ], [ %storemerge.i.i.i, %bb.c ] ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.06)
   %i.r = getelementptr inbounds nuw i8, ptr %9, i64 16 ; 5 uses
   %i.s = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.t = getelementptr inbounds nuw i8, ptr %8, i64 8
@@ -255,13 +261,13 @@ bb.c:                                             ; preds = %.preheader.i.i
   br i1 %5, label %.lr.ph.i.preheader.us, label %.lr.ph.i.preheader.lr.ph.split
 
 .lr.ph.i.preheader.us:                            ; preds = %.lr.ph.i.preheader.lr.ph, %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us
-  %storemerge.in14.us = phi ptr [ %storemerge.i.i.i15.us, %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us ], [ %.sroa.0.0.i, %.lr.ph.i.preheader.lr.ph ] ; 10 uses
+  %storemerge.in14.us = phi ptr [ %10, %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us ], [ %.sroa.0.0.i, %.lr.ph.i.preheader.lr.ph ] ; 10 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.e, %.lr.ph.i.preheader.us
   %.pn.i.i.i13.us = phi ptr [ %storemerge.in14.us, %.lr.ph.i.preheader.us ], [ %storemerge.i.i.i15.us, %bb.e ]
   %storemerge.in.i.i.i14.us = getelementptr inbounds nuw i8, ptr %.pn.i.i.i13.us, i64 24
-  %storemerge.i.i.i15.us = load ptr, ptr %storemerge.in.i.i.i14.us, align 8, !tbaa !189 ; 5 uses
+  %storemerge.i.i.i15.us = load ptr, ptr %storemerge.in.i.i.i14.us, align 8, !tbaa !189 ; 4 uses
   %.not.i.i.i16.us = icmp eq ptr %storemerge.i.i.i15.us, null
   br i1 %.not.i.i.i16.us, label %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us, label %bb.e
 
@@ -272,6 +278,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not1.i.i.i17.us, label %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us, label %bb.d, !llvm.loop !0
 
 _ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us: ; preds = %bb.e, %bb.d
+  store ptr %storemerge.i.i.i15.us, ptr %.sroa.06, align 8, !tbaa !191
   br i1 %4, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us
@@ -674,20 +681,22 @@ _ZNSt8_Rb_treeIPN4llvm12MachineInstrES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE10_
   br label %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us
 
 _ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us: ; preds = %.preheader.i.i.i.i.i.us, %_ZN12_GLOBAL__N_110isStoreImmEj.exit.i.i.us, %_ZNSt8_Rb_treeIPN4llvm12MachineInstrES2_St9_IdentityIS2_ESt4lessIS2_ESaIS2_EE10_M_insert_IRKS2_NS8_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS2_EPSt18_Rb_tree_node_baseSG_OT_RT0_.exit.i.i.i.us, %bb.ah, %bb.w, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.us, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.g
-  %.not9.us = icmp eq ptr %storemerge.i.i.i15.us, null
+  %.sroa.06.0..sroa.06.0..sroa.06.0..sroa.06.0..us = load b64, ptr %.sroa.06, align 8, !tbaa !191
+  %10 = bitcast b64 %.sroa.06.0..sroa.06.0..sroa.06.0..sroa.06.0..us to ptr ; 2 uses
+  %.not9.us = icmp eq ptr %10, null
   br i1 %.not9.us, label %._crit_edge, label %.lr.ph.i.preheader.us, !llvm.loop !297
 
 .lr.ph.i.preheader.lr.ph.split:                   ; preds = %.lr.ph.i.preheader.lr.ph
   br i1 %4, label %.lr.ph.i.preheader.us17, label %._crit_edge
 
 .lr.ph.i.preheader.us17:                          ; preds = %.lr.ph.i.preheader.lr.ph.split, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27
-  %storemerge.in14.us18 = phi ptr [ %storemerge.i.i.i15.us24, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27 ], [ %.sroa.0.0.i, %.lr.ph.i.preheader.lr.ph.split ] ; 4 uses
+  %storemerge.in14.us18 = phi ptr [ %11, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27 ], [ %.sroa.0.0.i, %.lr.ph.i.preheader.lr.ph.split ] ; 4 uses
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ak, %.lr.ph.i.preheader.us17
   %.pn.i.i.i13.us22 = phi ptr [ %storemerge.in14.us18, %.lr.ph.i.preheader.us17 ], [ %storemerge.i.i.i15.us24, %bb.ak ]
   %storemerge.in.i.i.i14.us23 = getelementptr inbounds nuw i8, ptr %.pn.i.i.i13.us22, i64 24
-  %storemerge.i.i.i15.us24 = load ptr, ptr %storemerge.in.i.i.i14.us23, align 8, !tbaa !189 ; 5 uses
+  %storemerge.i.i.i15.us24 = load ptr, ptr %storemerge.in.i.i.i14.us23, align 8, !tbaa !189 ; 4 uses
   %.not.i.i.i16.us25 = icmp eq ptr %storemerge.i.i.i15.us24, null
   br i1 %.not.i.i.i16.us25, label %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27, label %bb.ak
 
@@ -698,15 +707,19 @@ bb.ak:                                            ; preds = %bb.aj
   br i1 %.not1.i.i.i17.us26, label %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27, label %bb.aj, !llvm.loop !0
 
 _ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27: ; preds = %bb.ak, %bb.aj
+  store ptr %storemerge.i.i.i15.us24, ptr %.sroa.06, align 8, !tbaa !191
   %.sroa.01.0.copyload.us31 = load i32, ptr %2, align 4, !tbaa !298
   tail call void @_ZN4llvm14MachineOperand6setRegENS_8RegisterE(ptr noundef nonnull align 8 dereferenceable(32) %storemerge.in14.us18, i32 %.sroa.01.0.copyload.us31) #18
   %i.fn = load i32, ptr %storemerge.in14.us18, align 8
   %i.fo = and i32 %i.fn, -67108865
   store i32 %i.fo, ptr %storemerge.in14.us18, align 8
-  %.not9.us33 = icmp eq ptr %storemerge.i.i.i15.us24, null
+  %.sroa.06.0..sroa.06.0..sroa.06.0..sroa.06.0..us34 = load b64, ptr %.sroa.06, align 8, !tbaa !191
+  %11 = bitcast b64 %.sroa.06.0..sroa.06.0..sroa.06.0..sroa.06.0..us34 to ptr ; 2 uses
+  %.not9.us33 = icmp eq ptr %11, null
   br i1 %.not9.us33, label %._crit_edge, label %.lr.ph.i.preheader.us17, !llvm.loop !297
 
-._crit_edge:                                      ; preds = %.preheader.i.i, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27, %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us, %bb.a, %.lr.ph.i.preheader.lr.ph.split
+._crit_edge:                                      ; preds = %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb0ELb1ELb0EEppEv.exit.i.us27, %_ZN12_GLOBAL__N_126BPFMISimplifyPatchableImpl11processInstEPN4llvm19MachineRegisterInfoEPNS1_12MachineInstrEPNS1_14MachineOperandEPKNS1_11GlobalValueE.exit.us, %.lr.ph.i.preheader.lr.ph.split, %_ZNK4llvm19MachineRegisterInfo9use_beginENS_8RegisterE.exit.thread
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.06)
   ret void
 
 .split.us:                                        ; preds = %_ZNK4llvm9StringRef13find_first_ofEcm.exit33.i.us

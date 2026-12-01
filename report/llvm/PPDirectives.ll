@@ -204,22 +204,24 @@ bb.j:                                             ; preds = %bb.i
   %i.bj = load ptr, ptr %i.be, align 8, !tbaa !504, !nonnull !283, !align !284
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 672
   %.sroa.0.0.copyload.i85 = load ptr, ptr %i.bk, align 8
+  %23 = bitcast ptr %.sroa.0.0.copyload.i85 to b64
   br label %bb.l
 
 bb.k:                                             ; preds = %bb.i
-  %23 = load i64, ptr %i.bc, align 8
-  %24 = inttoptr i64 %23 to ptr
+  %24 = load b64, ptr %i.bc, align 8
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
-  %storemerge = phi ptr [ %24, %bb.k ], [ %.sroa.0.0.copyload.i85, %bb.j ] ; 2 uses
+  %storemerge = phi b64 [ %24, %bb.k ], [ %23, %bb.j ]
+  %25 = bitcast b64 %storemerge to i64
+  %26 = inttoptr i64 %25 to ptr                   ; 2 uses
   %i.bl = load i32, ptr %i.l, align 8, !tbaa !45  ; 2 uses
   %i.bm = load i32, ptr %i.m, align 4, !tbaa !46
   %.not.i = icmp ult i32 %i.bl, %i.bm
   br i1 %.not.i, label %bb.n, label %bb.m, !prof !32
 
 bb.m:                                             ; preds = %bb.l
-  call void @_ZN4llvm23SmallVectorTemplateBaseISt4pairIN5clang20CustomizableOptionalINS2_12FileEntryRefEEENS2_17DirectoryEntryRefEELb1EE15growAndPushBackES7_(ptr noundef nonnull align 8 dereferenceable(16) %18, ptr null, ptr %storemerge)
+  call void @_ZN4llvm23SmallVectorTemplateBaseISt4pairIN5clang20CustomizableOptionalINS2_12FileEntryRefEEENS2_17DirectoryEntryRefEELb1EE15growAndPushBackES7_(ptr noundef nonnull align 8 dereferenceable(16) %18, ptr null, ptr %26)
   br label %_ZN4llvm23SmallVectorTemplateBaseISt4pairIN5clang20CustomizableOptionalINS2_12FileEntryRefEEENS2_17DirectoryEntryRefEELb1EE9push_backES7_.exit
 
 bb.n:                                             ; preds = %bb.l
@@ -228,7 +230,7 @@ bb.n:                                             ; preds = %bb.l
   %i.bp = getelementptr inbounds nuw [16 x i8], ptr %i.bo, i64 %i.bn ; 2 uses
   store ptr null, ptr %i.bp, align 1
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.bp, i64 8
-  store ptr %storemerge, ptr %.sroa.3.0..sroa_idx.i, align 1
+  store ptr %26, ptr %.sroa.3.0..sroa_idx.i, align 1
   %i.bq = load i32, ptr %i.l, align 8, !tbaa !45
   %i.br = add i32 %i.bq, 1
   store i32 %i.br, ptr %i.l, align 8, !tbaa !45

@@ -204,28 +204,28 @@ bb.a:
   %i.b = load i8, ptr %i.a, align 8
   %i.c = trunc i8 %i.b to i1
   %i.d = load i64, ptr %3, align 8                ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %5 = load i8, ptr %4, align 8                   ; 2 uses
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = add i64 %i.d, 7
   %i.f = lshr i64 %i.e, 3
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %5 = load i8, ptr %4, align 8
   %6 = and i8 %5, -2
   store i8 %6, ptr %4, align 8
+  %7 = bitcast i64 %i.f to b64
   br label %_ZN4llvm8ExpectedImED2Ev.exit
 
 bb.c:                                             ; preds = %bb.a
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %8 = load i8, ptr %7, align 8
-  %i.g = or i8 %8, 1
-  store i8 %i.g, ptr %7, align 8
+  %8 = inttoptr i64 %i.d to ptr
+  %9 = bitcast ptr %8 to b64
+  %i.g = or i8 %5, 1
+  store i8 %i.g, ptr %4, align 8
   br label %_ZN4llvm8ExpectedImED2Ev.exit
 
 _ZN4llvm8ExpectedImED2Ev.exit:                    ; preds = %bb.c, %bb.b
-  %.sink = phi i64 [ %i.d, %bb.c ], [ %i.f, %bb.b ]
-  %storemerge5 = inttoptr i64 %.sink to ptr
-  store ptr %storemerge5, ptr %0, align 8, !tbaa !33
+  %.sink = phi b64 [ %9, %bb.c ], [ %7, %bb.b ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !33
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #17
   ret void
 }
@@ -628,31 +628,37 @@ bb.l:                                             ; preds = %bb.k
   %i.ai = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.aj = load i8, ptr %i.ai, align 8, !noalias !1086
   %i.ak = trunc i8 %i.aj to i1
-  %i.al = load i64, ptr %9, align 8, !noalias !1086 ; 3 uses
+  %i.al = load i64, ptr %9, align 8, !noalias !1086 ; 4 uses
   br i1 %i.ak, label %bb.m, label %bb.s
 
 bb.m:                                             ; preds = %bb.l
-  %storemerge5.i = inttoptr i64 %i.al to ptr      ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #17, !noalias !1086
   %i.am = call noundef nonnull align 8 dereferenceable(32) ptr @_ZN12lldb_private13LogChannelForINS_7LLDBLogEEERNS_3Log7ChannelEv() #17
   %i.an = load atomic ptr, ptr %i.am monotonic, align 8 ; 4 uses
   %.not.i.i62 = icmp eq ptr %i.an, null
-  br i1 %.not.i.i62, label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a, label %bb.n
+  br i1 %.not.i.i62, label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.ao = call noundef i64 @_ZNK12lldb_private3Log7GetMaskEv(ptr noundef nonnull align 8 dereferenceable(104) %i.an) #17
   %i.ap = and i64 %i.ao, 268435456
   %.not6.i.i = icmp eq i64 %i.ap, 0
-  br i1 %.not6.i.i, label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a, label %bb.o
+  br i1 %.not6.i.i, label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread, label %bb.o
+
+_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread:     ; preds = %bb.m, %bb.n
+  %17 = inttoptr i64 %i.al to ptr
+  br label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a
 
 bb.o:                                             ; preds = %bb.n
-  %17 = call noundef zeroext i1 @_ZNK12lldb_private3Log10GetVerboseEv(ptr noundef nonnull align 8 dereferenceable(104) %i.an) #17
-  %18 = icmp ne i64 %i.al, 0
-  %or.cond = select i1 %17, i1 %18, i1 false
-  br i1 %or.cond, label %bb.p, label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a
+  %18 = inttoptr i64 %i.al to ptr                 ; 2 uses
+  %19 = call noundef zeroext i1 @_ZNK12lldb_private3Log10GetVerboseEv(ptr noundef nonnull align 8 dereferenceable(104) %i.an) #17
+  br i1 %19, label %20, label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a
 
-bb.p:                                             ; preds = %bb.o
-  store ptr %storemerge5.i, ptr %10, align 8, !tbaa !70
+20:                                               ; preds = %bb.o
+  %.not98 = icmp eq i64 %i.al, 0
+  br i1 %.not98, label %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a, label %bb.p
+
+bb.p:                                             ; preds = %20
+  store ptr %18, ptr %10, align 8, !tbaa !70
   call void @_ZN12lldb_private3Log11FormatErrorIJEEEvN4llvm5ErrorENS2_9StringRefES4_PKcDpOT_(ptr noundef nonnull align 8 dereferenceable(104) %i.an, ptr nofree noundef nonnull align 8 dereferenceable(8) %10, ptr nonnull @.str.12, i64 69, ptr nonnull @__func__._ZNK12lldb_private12CompilerType16GetValueAsScalarERKNS_13DataExtractorEmmRNS_6ScalarEPNS_21ExecutionContextScopeE, i64 16, ptr noundef nonnull @.str.13)
   %i.aq = load ptr, ptr %10, align 8, !tbaa !70   ; 3 uses
   %i.ar = icmp eq ptr %i.aq, null
@@ -665,11 +671,12 @@ bb.q:                                             ; preds = %bb.p
   call void %i.au(ptr noundef nonnull align 8 dereferenceable(8) %i.aq) #17, !inline_history !7
   br label %_ZNK12lldb_private12CompilerType7IsValidEv.exit.thread
 
-_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a:   ; preds = %bb.n, %bb.m, %bb.o
+_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread.a:   ; preds = %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread, %20, %bb.o
+  %21 = phi ptr [ %17, %_ZN4llvm8ExpectedImE9takeErrorEv.exit.thread ], [ null, %20 ], [ %18, %bb.o ]
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
-  store ptr %storemerge5.i, ptr %7, align 8, !tbaa !70
+  store ptr %21, ptr %7, align 8, !tbaa !70
   call void @_ZN4llvm12handleErrorsIJZNS_12consumeErrorENS_5ErrorEEUlRKNS_13ErrorInfoBaseEE_EEES1_S1_DpOT_(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %6, ptr nofree noundef nonnull align 8 dereferenceable(8) %7, ptr noundef nonnull align 1 dereferenceable(1) %8)
   %i.av = load ptr, ptr %7, align 8, !tbaa !70    ; 3 uses
   %i.aw = icmp eq ptr %i.av, null

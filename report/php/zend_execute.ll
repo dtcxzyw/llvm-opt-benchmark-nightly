@@ -204,8 +204,7 @@ zend_ref_add_type_source.exit:                    ; preds = %bb.i, %bb.m
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ab, i64 24
   store ptr %i.ab, ptr %1, align 8, !tbaa !75
   store i32 778, ptr %i.b, align 8, !tbaa !75
-  %4 = ptrtoint ptr %2 to i64
-  store i64 %4, ptr %i.ah, align 8, !tbaa !75
+  store ptr %2, ptr %i.ah, align 8, !tbaa !75
   br label %promotes_to_array.exit.thread
 
 promotes_to_array.exit.thread:                    ; preds = %bb.c, %bb.e, %promotes_to_array.exit, %zend_ref_add_type_source.exit, %bb.h, %bb.k, %bb.l, %bb.f, %bb.g
@@ -608,7 +607,7 @@ bb.a:
   br i1 %i.b, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %2 = ptrtoint ptr %1 to i64
+  %2 = bitcast ptr %1 to b64
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.a
@@ -655,11 +654,12 @@ bb.g:                                             ; preds = %bb.e, %bb.f, %bb.d
   store ptr %1, ptr %i.v, align 8, !tbaa !163
   %i.w = ptrtoint ptr %.0 to i64
   %i.x = or i64 %i.w, 1
+  %3 = bitcast i64 %i.x to b64
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.b
-  %storemerge = phi i64 [ %i.x, %bb.g ], [ %2, %bb.b ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !75
+  %storemerge = phi b64 [ %3, %bb.g ], [ %2, %bb.b ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !75
   ret void
 }
 
@@ -1062,7 +1062,7 @@ zend_assign_to_variable_reference.exit:           ; preds = %.zend_assign_to_var
   br i1 %i.bf, label %bb.p, label %bb.q
 
 bb.p:                                             ; preds = %zend_assign_to_variable_reference.exit
-  %4 = ptrtoint ptr %0 to i64
+  %4 = bitcast ptr %0 to b64
   br label %zend_ref_add_type_source.exit
 
 bb.q:                                             ; preds = %zend_assign_to_variable_reference.exit
@@ -1109,11 +1109,12 @@ bb.u:                                             ; preds = %bb.t, %bb.s, %bb.r
   store ptr %0, ptr %i.bz, align 8, !tbaa !163
   %i.ca = ptrtoint ptr %.0.i to i64
   %i.cb = or i64 %i.ca, 1
+  %5 = bitcast i64 %i.cb to b64
   br label %zend_ref_add_type_source.exit
 
 zend_ref_add_type_source.exit:                    ; preds = %bb.p, %bb.u
-  %storemerge.i = phi i64 [ %i.cb, %bb.u ], [ %4, %bb.p ]
-  store i64 %storemerge.i, ptr %i.bd, align 8, !tbaa !75
+  %storemerge.i = phi b64 [ %5, %bb.u ], [ %4, %bb.p ]
+  store b64 %storemerge.i, ptr %i.bd, align 8, !tbaa !75
   br label %bb.v
 
 bb.v:                                             ; preds = %bb.a, %zend_ref_add_type_source.exit

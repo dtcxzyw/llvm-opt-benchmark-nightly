@@ -202,9 +202,10 @@ _ZN4llvm13RewriteBuffer10InitializeENS_9StringRefE.exit: ; preds = %_ZNSt10uniqu
   %i.bo = call i8 @_ZN4mlir18parseAsmSourceFileERKN4llvm9SourceMgrEPNS_5BlockERKNS_12ParserConfigEPNS_14AsmParserStateEPNS_28AsmParserCodeCompleteContextE(ptr noundef nonnull align 8 dereferenceable(72) %i.b, ptr noundef nonnull %i.j, ptr noundef nonnull align 8 dereferenceable(176) %9, ptr noundef nonnull %i.g, ptr noundef null) #23
   %i.bp = trunc nuw i8 %i.bo to i1                ; 2 uses
   %i.bq = ptrtoint ptr %i.a to i64
-  %storemerge = select i1 %i.bp, i64 %i.bq, i64 0
+  %10 = bitcast i64 %i.bq to b64
+  %storemerge = select i1 %i.bp, b64 %10, b64 0
   %.sroa.015.0 = select i1 %i.bp, ptr null, ptr %i.a
-  store i64 %storemerge, ptr %0, align 8, !tbaa !133
+  store b64 %storemerge, ptr %0, align 8, !tbaa !133
   call void @_ZN4mlir12ParserConfigD2Ev(ptr noundef nonnull align 8 dead_on_return(176) dereferenceable(176) %9) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #23
   br label %bb.k

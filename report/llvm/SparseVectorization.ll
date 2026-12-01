@@ -204,11 +204,13 @@ bb.k:                                             ; preds = %bb.i
 
 _ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit140: ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #15
+  %19 = ptrtoint ptr %i.ai to i64
+  %20 = bitcast i64 %19 to b64
   br label %bb.l
 
 bb.l:                                             ; preds = %_ZNK4mlir5Value13getDefiningOpINS_5arith11IndexCastOpEEET_v.exit, %_ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit140
-  %storemerge230 = phi ptr [ %storemerge228, %_ZNK4mlir5Value13getDefiningOpINS_5arith11IndexCastOpEEET_v.exit ], [ %i.ai, %_ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit140 ]
-  store ptr %storemerge230, ptr %14, align 8, !tbaa !47
+  %storemerge230 = phi b64 [ %21, %_ZNK4mlir5Value13getDefiningOpINS_5arith11IndexCastOpEEET_v.exit ], [ %20, %_ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit140 ]
+  store b64 %storemerge230, ptr %14, align 8, !tbaa !47
   %i.bj = call noundef ptr @_ZNK4mlir5Value13getDefiningOpEv(ptr noundef nonnull align 8 dereferenceable(8) %14) #15 ; 3 uses
   %.not.i.i.i = icmp eq ptr %i.bj, null
   br i1 %.not.i.i.i, label %bb.n, label %bb.m
@@ -240,6 +242,7 @@ _ZNK4mlir5Value13getDefiningOpINS_5arith11IndexCastOpEEET_v.exit: ; preds = %bb.
   %.pn = load ptr, ptr %.pn.in, align 8, !tbaa !45
   %storemerge228.in = getelementptr inbounds nuw i8, ptr %.pn, i64 24
   %storemerge228 = load ptr, ptr %storemerge228.in, align 8, !tbaa !47
+  %21 = bitcast ptr %storemerge228 to b64
   br label %bb.l
 
 bb.p:                                             ; preds = %bb.n, %bb.o

@@ -205,9 +205,9 @@ bb.a:
   %3 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %4 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %5 = alloca %"class.pugi::xml_node", align 8    ; 2 uses
-  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 5 uses
-  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 5 uses
-  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 3 uses
+  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 6 uses
+  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 6 uses
+  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 4 uses
   br i1 %.not.i.i, label %_ZNK4pugi8xml_node4typeEv.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -281,34 +281,37 @@ bb.h:                                             ; preds = %_ZNK4pugi8xml_node4
 _ZNK4pugi8xml_node4rootEv.exit6.i:                ; preds = %bb.h, %bb.g
   %i.x = load ptr, ptr %3, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
-  %.not.i = icmp ne ptr %i.q, %i.x                ; 2 uses
-  %brmerge.i = or i1 %.not.i.i, %.not.i
-  br i1 %brmerge.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %.lr.ph.i
+  %.not.i = icmp eq ptr %i.q, %i.x
+  br i1 %.not.i, label %.lr.ph.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node6parentEv.exit.i
-  %storemerge.in19.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %_ZNK4pugi8xml_node4rootEv.exit6.i ] ; 2 uses
-  %.not26.i = icmp eq ptr %storemerge.in19.i, %.sroa.0.0.copyload
-  br i1 %.not26.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZNK4pugi8xml_node6parentEv.exit.i
+.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
+  %6 = icmp eq ptr %.sroa.01.0.copyload, %.sroa.0.0.copyload
+  %or.cond21.i = select i1 %.not.i.i, i1 true, i1 %6
+  br i1 %or.cond21.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i
 
-_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i
+_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node6parentEv.exit.i
+  %.sroa.0.0..sroa.0.0.22.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %.lr.ph.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  %i.y = getelementptr inbounds nuw i8, ptr %storemerge.in19.i, i64 24
+  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0..sroa.0.0.22.i, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !125
   call void @_ZN4pugi8xml_nodeC1EPNS_15xml_node_structE(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef %i.z)
-  %i.aa = load ptr, ptr %2, align 8               ; 2 uses
+  %i.aa = load ptr, ptr %2, align 8               ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
-  %.not.i7.i.a = icmp eq ptr %i.aa, null
-  br i1 %.not.i7.i.a, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10, label %.lr.ph.i, !llvm.loop !13
+  %.not.i7.i = icmp eq ptr %i.aa, null            ; 2 uses
+  %.not.i7.i.a = icmp eq ptr %i.aa, %.sroa.0.0.copyload
+  %or.cond.i = select i1 %.not.i7.i, i1 true, i1 %.not.i7.i.a
+  br i1 %or.cond.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i, !llvm.loop !13
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
-  br i1 %.not.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %.lr.ph.i
+  %.1.i = phi i1 [ %.not.i.i, %.lr.ph.i ], [ %.not.i7.i, %_ZNK4pugi8xml_node6parentEv.exit.i ]
+  br i1 %.1.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   call void @_ZN4pugi8xml_nodeC1Ev(ptr noundef nonnull align 8 dereferenceable(8) %5)
   %.pre = load ptr, ptr %5, align 8
   br label %bb.o
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10: ; preds = %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   %i.ab = load ptr, ptr %0, align 8, !tbaa !114   ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !120
   %i.ad = lshr i64 %i.ac, 8
@@ -397,9 +400,9 @@ bb.a:
   %3 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %4 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %5 = alloca %"class.pugi::xml_node", align 8    ; 2 uses
-  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 5 uses
-  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 5 uses
-  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 3 uses
+  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 6 uses
+  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 6 uses
+  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 4 uses
   br i1 %.not.i.i, label %_ZNK4pugi8xml_node4typeEv.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -473,34 +476,37 @@ bb.h:                                             ; preds = %_ZNK4pugi8xml_node4
 _ZNK4pugi8xml_node4rootEv.exit6.i:                ; preds = %bb.h, %bb.g
   %i.x = load ptr, ptr %3, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
-  %.not.i = icmp ne ptr %i.q, %i.x                ; 2 uses
-  %brmerge.i = or i1 %.not.i.i, %.not.i
-  br i1 %brmerge.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %.lr.ph.i
+  %.not.i = icmp eq ptr %i.q, %i.x
+  br i1 %.not.i, label %.lr.ph.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node6parentEv.exit.i
-  %storemerge.in19.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %_ZNK4pugi8xml_node4rootEv.exit6.i ] ; 2 uses
-  %.not26.i = icmp eq ptr %storemerge.in19.i, %.sroa.0.0.copyload
-  br i1 %.not26.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZNK4pugi8xml_node6parentEv.exit.i
+.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
+  %6 = icmp eq ptr %.sroa.01.0.copyload, %.sroa.0.0.copyload
+  %or.cond21.i = select i1 %.not.i.i, i1 true, i1 %6
+  br i1 %or.cond21.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i
 
-_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i
+_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node6parentEv.exit.i
+  %.sroa.0.0..sroa.0.0.22.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %.lr.ph.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
-  %i.y = getelementptr inbounds nuw i8, ptr %storemerge.in19.i, i64 24
+  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0..sroa.0.0.22.i, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !125
   call void @_ZN4pugi8xml_nodeC1EPNS_15xml_node_structE(ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef %i.z)
-  %i.aa = load ptr, ptr %2, align 8               ; 2 uses
+  %i.aa = load ptr, ptr %2, align 8               ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
-  %.not.i7.i.a = icmp eq ptr %i.aa, null
-  br i1 %.not.i7.i.a, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10, label %.lr.ph.i, !llvm.loop !13
+  %.not.i7.i = icmp eq ptr %i.aa, null            ; 2 uses
+  %.not.i7.i.a = icmp eq ptr %i.aa, %.sroa.0.0.copyload
+  %or.cond.i = select i1 %.not.i7.i, i1 true, i1 %.not.i7.i.a
+  br i1 %or.cond.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i, !llvm.loop !13
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
-  br i1 %.not.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %.lr.ph.i
+  %.1.i = phi i1 [ %.not.i.i, %.lr.ph.i ], [ %.not.i7.i, %_ZNK4pugi8xml_node6parentEv.exit.i ]
+  br i1 %.1.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   call void @_ZN4pugi8xml_nodeC1Ev(ptr noundef nonnull align 8 dereferenceable(8) %5)
   %.pre = load ptr, ptr %5, align 8
   br label %bb.o
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread10: ; preds = %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   %i.ab = load ptr, ptr %0, align 8, !tbaa !114   ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 8, !tbaa !120
   %i.ad = lshr i64 %i.ac, 8
@@ -589,9 +595,9 @@ bb.a:
   %4 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %5 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %6 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
-  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 5 uses
-  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 5 uses
-  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 3 uses
+  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 6 uses
+  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 6 uses
+  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 4 uses
   br i1 %.not.i.i, label %_ZNK4pugi8xml_node4typeEv.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -665,33 +671,36 @@ bb.h:                                             ; preds = %_ZNK4pugi8xml_node4
 _ZNK4pugi8xml_node4rootEv.exit6.i:                ; preds = %bb.h, %bb.g
   %i.x = load ptr, ptr %4, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  %.not.i = icmp ne ptr %i.q, %i.x                ; 2 uses
-  %brmerge.i = or i1 %.not.i.i, %.not.i
-  br i1 %brmerge.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %.lr.ph.i
+  %.not.i = icmp eq ptr %i.q, %i.x
+  br i1 %.not.i, label %.lr.ph.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node6parentEv.exit.i
-  %storemerge.in19.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %_ZNK4pugi8xml_node4rootEv.exit6.i ] ; 2 uses
-  %.not26.i = icmp eq ptr %storemerge.in19.i, %.sroa.0.0.copyload
-  br i1 %.not26.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZNK4pugi8xml_node6parentEv.exit.i
+.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
+  %7 = icmp eq ptr %.sroa.01.0.copyload, %.sroa.0.0.copyload
+  %or.cond21.i = select i1 %.not.i.i, i1 true, i1 %7
+  br i1 %or.cond21.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i
 
-_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i
+_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node6parentEv.exit.i
+  %.sroa.0.0..sroa.0.0.22.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %.lr.ph.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  %i.y = getelementptr inbounds nuw i8, ptr %storemerge.in19.i, i64 24
+  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0..sroa.0.0.22.i, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !125
   call void @_ZN4pugi8xml_nodeC1EPNS_15xml_node_structE(ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef %i.z)
-  %i.aa = load ptr, ptr %3, align 8               ; 2 uses
+  %i.aa = load ptr, ptr %3, align 8               ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
-  %.not.i7.i.a = icmp eq ptr %i.aa, null
-  br i1 %.not.i7.i.a, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17, label %.lr.ph.i, !llvm.loop !13
+  %.not.i7.i = icmp eq ptr %i.aa, null            ; 2 uses
+  %.not.i7.i.a = icmp eq ptr %i.aa, %.sroa.0.0.copyload
+  %or.cond.i = select i1 %.not.i7.i, i1 true, i1 %.not.i7.i.a
+  br i1 %or.cond.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i, !llvm.loop !13
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
-  br i1 %.not.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %.lr.ph.i
+  %.1.i = phi i1 [ %.not.i.i, %.lr.ph.i ], [ %.not.i7.i, %_ZNK4pugi8xml_node6parentEv.exit.i ]
+  br i1 %.1.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   call void @_ZN4pugi8xml_nodeC1Ev(ptr noundef nonnull align 8 dereferenceable(8) %6)
   br label %bb.s
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17: ; preds = %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   %i.ab = load ptr, ptr %2, align 8, !tbaa !114   ; 3 uses
   %.not = icmp eq ptr %i.ab, null
   br i1 %.not, label %bb.j, label %bb.i
@@ -802,9 +811,9 @@ bb.a:
   %4 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %5 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
   %6 = alloca %"class.pugi::xml_node", align 8    ; 5 uses
-  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 5 uses
-  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 5 uses
-  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 3 uses
+  %.sroa.01.0.copyload = load ptr, ptr %0, align 8, !tbaa !118 ; 6 uses
+  %.sroa.0.0.copyload = load ptr, ptr %1, align 8, !tbaa !118 ; 6 uses
+  %.not.i.i = icmp eq ptr %.sroa.01.0.copyload, null ; 4 uses
   br i1 %.not.i.i, label %_ZNK4pugi8xml_node4typeEv.exit.i, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -878,33 +887,36 @@ bb.h:                                             ; preds = %_ZNK4pugi8xml_node4
 _ZNK4pugi8xml_node4rootEv.exit6.i:                ; preds = %bb.h, %bb.g
   %i.x = load ptr, ptr %4, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  %.not.i = icmp ne ptr %i.q, %i.x                ; 2 uses
-  %brmerge.i = or i1 %.not.i.i, %.not.i
-  br i1 %brmerge.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %.lr.ph.i
+  %.not.i = icmp eq ptr %i.q, %i.x
+  br i1 %.not.i, label %.lr.ph.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node6parentEv.exit.i
-  %storemerge.in19.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %_ZNK4pugi8xml_node4rootEv.exit6.i ] ; 2 uses
-  %.not26.i = icmp eq ptr %storemerge.in19.i, %.sroa.0.0.copyload
-  br i1 %.not26.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZNK4pugi8xml_node6parentEv.exit.i
+.lr.ph.i:                                         ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
+  %7 = icmp eq ptr %.sroa.01.0.copyload, %.sroa.0.0.copyload
+  %or.cond21.i = select i1 %.not.i.i, i1 true, i1 %7
+  br i1 %or.cond21.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i
 
-_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i
+_ZNK4pugi8xml_node6parentEv.exit.i:               ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node6parentEv.exit.i
+  %.sroa.0.0..sroa.0.0.22.i = phi ptr [ %i.aa, %_ZNK4pugi8xml_node6parentEv.exit.i ], [ %.sroa.01.0.copyload, %.lr.ph.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3)
-  %i.y = getelementptr inbounds nuw i8, ptr %storemerge.in19.i, i64 24
+  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0..sroa.0.0.22.i, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !125
   call void @_ZN4pugi8xml_nodeC1EPNS_15xml_node_structE(ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef %i.z)
-  %i.aa = load ptr, ptr %3, align 8               ; 2 uses
+  %i.aa = load ptr, ptr %3, align 8               ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
-  %.not.i7.i.a = icmp eq ptr %i.aa, null
-  br i1 %.not.i7.i.a, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17, label %.lr.ph.i, !llvm.loop !13
+  %.not.i7.i = icmp eq ptr %i.aa, null            ; 2 uses
+  %.not.i7.i.a = icmp eq ptr %i.aa, %.sroa.0.0.copyload
+  %or.cond.i = select i1 %.not.i7.i, i1 true, i1 %.not.i7.i.a
+  br i1 %or.cond.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit, label %_ZNK4pugi8xml_node6parentEv.exit.i, !llvm.loop !13
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i
-  br i1 %.not.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %.lr.ph.i
+  %.1.i = phi i1 [ %.not.i.i, %.lr.ph.i ], [ %.not.i7.i, %_ZNK4pugi8xml_node6parentEv.exit.i ]
+  br i1 %.1.i, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17, label %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %.lr.ph.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread: ; preds = %_ZNK4pugi8xml_node4rootEv.exit6.i, %_ZNK4pugi8xml_node4typeEv.exit2.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   call void @_ZN4pugi8xml_nodeC1Ev(ptr noundef nonnull align 8 dereferenceable(8) %6)
   br label %bb.t
 
-_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17: ; preds = %_ZNK4pugi8xml_node6parentEv.exit.i, %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
+_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit.thread17: ; preds = %_ZN4pugi4impl12_GLOBAL__N_110allow_moveENS_8xml_nodeES2_.exit
   %i.ab = load ptr, ptr %2, align 8, !tbaa !114   ; 3 uses
   %.not = icmp eq ptr %i.ab, null
   br i1 %.not, label %bb.j, label %bb.i
@@ -1307,18 +1319,16 @@ bb.d:                                             ; preds = %bb.b
 _ZNK4pugi8xml_node4rootEv.exit:                   ; preds = %bb.c, %bb.d
   %i.j = load ptr, ptr %3, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
-  %8 = ptrtoint ptr %i.j to i64
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.a
-  %9 = load i64, ptr %0, align 8, !tbaa !118
+  %8 = load ptr, ptr %0, align 8, !tbaa !118
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %_ZNK4pugi8xml_node4rootEv.exit
-  %storemerge = phi i64 [ %9, %bb.e ], [ %8, %_ZNK4pugi8xml_node4rootEv.exit ] ; 4 uses
-  store i64 %storemerge, ptr %5, align 8
-  %.not = icmp eq i64 %storemerge, 0
-  %10 = inttoptr i64 %storemerge to ptr           ; 2 uses
+  %9 = phi ptr [ %8, %bb.e ], [ %i.j, %_ZNK4pugi8xml_node4rootEv.exit ] ; 5 uses
+  store ptr %9, ptr %5, align 8
+  %.not = icmp eq ptr %9, null
   br i1 %.not, label %bb.g, label %.preheader65
 
 bb.g:                                             ; preds = %bb.f
@@ -1351,7 +1361,7 @@ bb.g:                                             ; preds = %bb.f
   br label %.preheader
 
 bb.h:                                             ; preds = %.critedge
-  store i64 %storemerge, ptr %4, align 8, !tbaa !118
+  store ptr %9, ptr %4, align 8, !tbaa !118
   br label %.loopexit
 
 .preheader:                                       ; preds = %.preheader.preheader, %.preheader
@@ -1384,7 +1394,7 @@ bb.l:                                             ; preds = %bb.k
 
 _ZNK4pugi8xml_node6parentEv.exit:                 ; preds = %bb.l
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #49
-  %i.y = getelementptr inbounds nuw i8, ptr %10, i64 24
+  %i.y = getelementptr inbounds nuw i8, ptr %9, i64 24
   %i.z = load ptr, ptr %i.y, align 8, !tbaa !125
   call void @_ZN4pugi8xml_nodeC1EPNS_15xml_node_structE(ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef %i.z)
   %i.aa = call ptr @_ZNK4pugi8xml_node21first_element_by_pathEPKcc(ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef nonnull %.042, i8 noundef signext %2)
@@ -1393,7 +1403,7 @@ _ZNK4pugi8xml_node6parentEv.exit:                 ; preds = %bb.l
   br label %.loopexit
 
 bb.m:                                             ; preds = %bb.l, %bb.k
-  %i.ab = getelementptr inbounds nuw i8, ptr %10, i64 32
+  %i.ab = getelementptr inbounds nuw i8, ptr %9, i64 32
   %.067 = load ptr, ptr %i.ab, align 8, !tbaa !118 ; 2 uses
   %.not5168 = icmp eq ptr %.067, null
   br i1 %.not5168, label %.critedge59, label %.lr.ph

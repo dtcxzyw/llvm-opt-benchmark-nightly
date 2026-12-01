@@ -202,7 +202,7 @@ bb.ax:                                            ; preds = %bb.am
 
 bb.ay:                                            ; preds = %bb.ax, %_ZN7rocksdb6StatusD2Ev.exit85
   %i.fk = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #25
-          to label %_ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE5resetEPS1_.exit unwind label %bb.al ; 6 uses
+          to label %_ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE5resetEPS1_.exit unwind label %bb.al ; 5 uses
 
 _ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE5resetEPS1_.exit: ; preds = %bb.ay
   %i.fl = load ptr, ptr %i.b, align 8, !tbaa !25
@@ -213,18 +213,23 @@ _ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fk, i64 16
   store i64 %i.fm, ptr %i.fo, align 8, !tbaa !129
   %.not.i87 = icmp eq ptr %7, null
-  br i1 %.not.i87, label %_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89.a, label %bb.az
+  br i1 %.not.i87, label %_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89, label %bb.az
 
 bb.az:                                            ; preds = %_ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE5resetEPS1_.exit
   %i.fp = load ptr, ptr %7, align 8, !tbaa !20
   %i.fq = getelementptr inbounds nuw i8, ptr %i.fp, i64 176
   %i.fr = load ptr, ptr %i.fq, align 8
   invoke void %i.fr(ptr noundef nonnull align 8 dereferenceable(33) %7, i32 noundef 32, i64 noundef 1)
-          to label %_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89.a unwind label %bb.al, !inline_history !177
+          to label %_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89 unwind label %bb.al, !inline_history !177
 
-_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89.a: ; preds = %bb.az, %_ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE5resetEPS1_.exit, %bb.aj
-  %storemerge = phi ptr [ null, %bb.aj ], [ %i.fk, %_ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE5resetEPS1_.exit ], [ %i.fk, %bb.az ]
-  store ptr %storemerge, ptr %0, align 8, !tbaa !192
+_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89: ; preds = %_ZNSt10unique_ptrIN7rocksdb26SecondaryCacheResultHandleESt14default_deleteIS1_EE5resetEPS1_.exit, %bb.az
+  %19 = ptrtoint ptr %i.fk to i64
+  %20 = bitcast i64 %19 to b64
+  br label %_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89.a
+
+_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89.a: ; preds = %bb.aj, %_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89
+  %storemerge = phi b64 [ %20, %_ZN7rocksdb10RecordTickEPNS_10StatisticsEjm.exit89 ], [ 0, %bb.aj ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !192
   %i.fs = getelementptr inbounds nuw i8, ptr %16, i64 8
   %i.ft = load ptr, ptr %i.fs, align 8, !tbaa !103 ; 2 uses
   %.not.i.i90 = icmp eq ptr %i.ft, null

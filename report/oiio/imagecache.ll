@@ -205,15 +205,16 @@ _ZNK11OpenImageIO4v3_17ustring5emptyEv.exit:      ; preds = %bb.m
   br i1 %i.fk, label %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread, label %bb.n
 
 bb.n:                                             ; preds = %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit
-  %10 = ptrtoint ptr %.sroa.0.0.copyload.i to i64
+  %10 = bitcast ptr %.sroa.0.0.copyload.i to b64
   br label %bb.o
 
 _ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread: ; preds = %bb.m, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit
-  %11 = load i64, ptr @_ZN11OpenImageIO4v3_119ImageCacheFootprint9uconstantE, align 8, !tbaa !790
+  %11 = load b64, ptr @_ZN11OpenImageIO4v3_119ImageCacheFootprint9uconstantE, align 8, !tbaa !790
   br label %bb.o
 
 bb.o:                                             ; preds = %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread, %bb.n
-  %storemerge = phi i64 [ %11, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread ], [ %10, %bb.n ] ; 9 uses
+  %storemerge = phi b64 [ %11, %_ZNK11OpenImageIO4v3_17ustring5emptyEv.exit.thread ], [ %10, %bb.n ] ; 4 uses
+  %12 = bitcast b64 %storemerge to i64            ; 6 uses
   %i.fl = invoke noundef i64 @_ZNK11OpenImageIO4v3_114ImageCacheFile8heapsizeEv(ptr noundef nonnull align 8 dereferenceable(400) %i.fg)
           to label %bb.p unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -256,7 +257,7 @@ _ZN11OpenImageIO4v3_119ImageCacheFootprint11addInternalILNS0_17FileFootprintEnty
   store i64 %i.fs, ptr %i.fv, align 8, !tbaa !871
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.cq, i8 0, i64 80, i1 false)
-  store i64 %storemerge, ptr %6, align 8, !tbaa !790
+  store b64 %storemerge, ptr %6, align 8, !tbaa !790
   %i.fw = invoke { ptr, i8 } @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E11insert_implIS5_JS8_EEES2_INSL_14robin_iteratorILb0EEEbERKT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(80) %i.co, ptr noundef nonnull align 8 dereferenceable(88) %6, ptr noundef nonnull align 8 dereferenceable(88) %6)
           to label %.noexc121 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -340,7 +341,7 @@ _ZN11OpenImageIO4v3_119ImageCacheFootprint11addInternalILNS0_17FileFootprintEnty
   store i64 %i.gn, ptr %i.gr, align 8, !tbaa !871
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.cs, i8 0, i64 80, i1 false)
-  store i64 %storemerge, ptr %4, align 8, !tbaa !790
+  store b64 %storemerge, ptr %4, align 8, !tbaa !790
   %i.gs = invoke { ptr, i8 } @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E11insert_implIS5_JS8_EEES2_INSL_14robin_iteratorILb0EEEbERKT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(80) %i.co, ptr noundef nonnull align 8 dereferenceable(88) %4, ptr noundef nonnull align 8 dereferenceable(88) %4)
           to label %.noexc136 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -380,8 +381,8 @@ bb.s:                                             ; preds = %.lr.ph.i.i.i.prehea
   br i1 %.not1652, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.s
-  %i.he = inttoptr i64 %storemerge to ptr         ; 4 uses
-  %.not.i.i.i.i = icmp eq i64 %storemerge, 0
+  %i.he = inttoptr i64 %12 to ptr                 ; 4 uses
+  %.not.i.i.i.i = icmp eq i64 %12, 0
   %i.hf = getelementptr inbounds i8, ptr %i.he, i64 -64
   br label %bb.t
 
@@ -394,8 +395,8 @@ bb.s:                                             ; preds = %.lr.ph.i.i.i.prehea
   br i1 %.not15361654, label %._crit_edge1658, label %.lr.ph1657
 
 .lr.ph1657:                                       ; preds = %._crit_edge
-  %i.hk = inttoptr i64 %storemerge to ptr         ; 4 uses
-  %.not.i.i.i.i303 = icmp eq i64 %storemerge, 0
+  %i.hk = inttoptr i64 %12 to ptr                 ; 4 uses
+  %.not.i.i.i.i303 = icmp eq i64 %12, 0
   %i.hl = getelementptr inbounds i8, ptr %i.hk, i64 -64
   br label %bb.bp
 
@@ -798,7 +799,7 @@ _ZN11OpenImageIO4v3_119ImageCacheFootprint11addInternalILNS0_17FileFootprintEnty
   store i64 %i.ahl, ptr %i.ahp, align 8, !tbaa !871
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #5
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.dc, i8 0, i64 80, i1 false)
-  store i64 %storemerge, ptr %2, align 8, !tbaa !790
+  store b64 %storemerge, ptr %2, align 8, !tbaa !790
   %i.ahq = invoke { ptr, i8 } @_ZN3tsl17detail_robin_hash10robin_hashISt4pairIN11OpenImageIO4v3_17ustringESt5arrayImLm10EEENS_9robin_mapIS5_S7_St4hashIS5_ESt8equal_toIS5_ESaIS8_ELb0ENS_2rh26power_of_two_growth_policyILm2EEEE9KeySelectENSI_11ValueSelectESB_SD_SE_Lb0ESH_E11insert_implIS5_JS8_EEES2_INSL_14robin_iteratorILb0EEEbERKT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(80) %i.co, ptr noundef nonnull align 8 dereferenceable(88) %2, ptr noundef nonnull align 8 dereferenceable(88) %2)
           to label %.noexc206 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
@@ -843,8 +844,8 @@ bb.dj:                                            ; preds = %.lr.ph.i.i.i.prehea
   br i1 %i.aih, label %.lr.ph1666, label %._crit_edge1667
 
 .lr.ph1666:                                       ; preds = %bb.dj
-  %i.aii = inttoptr i64 %storemerge to ptr        ; 7 uses
-  %.not.i.i.i.i373 = icmp eq i64 %storemerge, 0   ; 2 uses
+  %i.aii = inttoptr i64 %12 to ptr                ; 7 uses
+  %.not.i.i.i.i373 = icmp eq i64 %12, 0           ; 2 uses
   %i.aij = getelementptr inbounds i8, ptr %i.aii, i64 -64 ; 2 uses
   %wide.trip.count = and i64 %i.aif, 2147483647
   br label %bb.dk

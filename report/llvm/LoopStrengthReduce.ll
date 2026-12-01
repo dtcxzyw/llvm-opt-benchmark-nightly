@@ -205,24 +205,31 @@ bb.gh:                                            ; preds = %bb.gg, %.critedge.i
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #23
   store ptr %.val.i79.i.i, ptr %13, align 8
   %.not3.i.i.i.i = icmp eq i32 %.val19.i80.i.i, 0
-  br i1 %.not3.i.i.i.i, label %_ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.thread.i.i.i, label %.lr.ph.i.i.i.i115
+  br i1 %.not3.i.i.i.i, label %_ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.thread.i.i.i, label %.lr.ph.preheader.i.i.i.i
 
 _ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.thread.i.i.i: ; preds = %._crit_edge.i.i114
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #23
   br label %bb.gi
 
-.lr.ph.i.i.i.i115:                                ; preds = %._crit_edge.i.i114, %.lr.ph.i.i.i.i115
-  %.in.i.i.i.i = phi ptr [ %46, %.lr.ph.i.i.i.i115 ], [ %.val.i79.i.i, %._crit_edge.i.i114 ] ; 2 uses
-  %.04.i.i.i.i = phi i32 [ %spec.select.i.i.i.i, %.lr.ph.i.i.i.i115 ], [ 0, %._crit_edge.i.i114 ]
-  %i.amh = load i64, ptr %.in.i.i.i.i, align 8, !tbaa !133
+.lr.ph.preheader.i.i.i.i:                         ; preds = %._crit_edge.i.i114
+  %46 = ptrtoint ptr %.val.i79.i.i to i64
+  br label %.lr.ph.i.i.i.i115
+
+.lr.ph.i.i.i.i115:                                ; preds = %.lr.ph.i.i.i.i115, %.lr.ph.preheader.i.i.i.i
+  %47 = phi i64 [ %49, %.lr.ph.i.i.i.i115 ], [ %46, %.lr.ph.preheader.i.i.i.i ] ; 2 uses
+  %.04.i.i.i.i = phi i32 [ %spec.select.i.i.i.i, %.lr.ph.i.i.i.i115 ], [ 0, %.lr.ph.preheader.i.i.i.i ]
+  %48 = inttoptr i64 %47 to ptr
+  %i.amh = load i64, ptr %48, align 8, !tbaa !133
   %i.ami = icmp eq i64 %i.amh, 4101
   %i.amj = zext i1 %i.ami to i32
   %spec.select.i.i.i.i = add i32 %.04.i.i.i.i, %i.amj ; 2 uses
   %i.amk = call noundef i32 @_ZNK4llvm12DIExpression11ExprOperand7getSizeEv(ptr noundef nonnull align 8 dereferenceable(8) %13) #23
   %i.aml = zext i32 %i.amk to i64
-  %46 = getelementptr inbounds nuw [8 x i8], ptr %.in.i.i.i.i, i64 %i.aml ; 3 uses
-  store ptr %46, ptr %13, align 8
-  %.not.i.i81.i.i = icmp eq ptr %46, %i.amg
+  %.idx.i.i.i.i = shl nuw nsw i64 %i.aml, 3
+  %49 = add nuw i64 %.idx.i.i.i.i, %47            ; 3 uses
+  store i64 %49, ptr %13, align 8
+  %.cast.i.i.i.i = inttoptr i64 %49 to ptr
+  %.not.i.i81.i.i = icmp eq ptr %i.amg, %.cast.i.i.i.i
   br i1 %.not.i.i81.i.i, label %_ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.i.i.i, label %.lr.ph.i.i.i.i115
 
 _ZL13numLLVMArgOpsRN4llvm15SmallVectorImplImEE.exit.i.i.i: ; preds = %.lr.ph.i.i.i.i115
@@ -578,7 +585,8 @@ _ZN4llvm23SmallVectorTemplateBaseImLb1EE9push_backEm.exit100.i.i: ; preds = %bb.
   %i.aqi = call noundef i32 @_ZNK4llvm12DIExpression11ExprOperand7getSizeEv(ptr noundef nonnull align 8 dereferenceable(8) %25) #23
   %i.aqj = zext i32 %i.aqi to i64
   %i.aqk = getelementptr inbounds nuw [8 x i8], ptr %i.aqh, i64 %i.aqj ; 3 uses
-  store ptr %i.aqk, ptr %25, align 8
+  %50 = ptrtoint ptr %i.aqk to i64
+  store i64 %50, ptr %25, align 8
   %.not7.i.i = icmp eq ptr %i.aqk, %i.amb
   br i1 %.not7.i.i, label %._crit_edge.i.i114, label %bb.hc
 
@@ -981,8 +989,7 @@ _ZNSt3setIlSt4lessIlESaIlEE6insertERKl.exit:      ; preds = %_ZNSt8_Rb_treeIllSt
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE10_M_insert_IRKlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIlLb1EE9push_backEl.exit ], [ 0, %_ZNK4llvm8SmallSetIlLj8ESt4lessIlEE5vfindERKl.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIllSt9_IdentityIlESt4lessIlESaIlEE10_M_insert_IRKlNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIlEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i36 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !1423
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !350
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !350
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !493
   ret void
@@ -1385,7 +1392,8 @@ _ZN4llvm23SmallVectorTemplateBaseImLb1EE9push_backEm.exit38: ; preds = %bb.ad, %
   %i.do = call noundef i32 @_ZNK4llvm12DIExpression11ExprOperand7getSizeEv(ptr noundef nonnull align 8 dereferenceable(8) %4) #23
   %i.dp = zext i32 %i.do to i64
   %i.dq = getelementptr inbounds nuw [8 x i8], ptr %i.dn, i64 %i.dp ; 3 uses
-  store ptr %i.dq, ptr %4, align 8
+  %5 = ptrtoint ptr %i.dq to i64
+  store i64 %5, ptr %4, align 8
   %.not40 = icmp eq ptr %i.dq, %i.n
   br i1 %.not40, label %._crit_edge58, label %bb.v
 }

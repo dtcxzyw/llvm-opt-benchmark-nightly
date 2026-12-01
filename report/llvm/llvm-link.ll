@@ -204,7 +204,7 @@ bb.q:                                             ; preds = %bb.p
   br label %_ZNSt10unique_ptrIN4llvm6ModuleESt14default_deleteIS1_EED2Ev.exit17
 
 bb.r:                                             ; preds = %bb.p
-  br i1 %4, label %bb.s, label %_ZNSt10unique_ptrIN4llvm6ModuleESt14default_deleteIS1_EED2Ev.exit17
+  br i1 %4, label %bb.s, label %15
 
 bb.s:                                             ; preds = %bb.r
   call void @_ZN4llvm6Module19materializeMetadataEv(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Error") align 8 %14, ptr noundef nonnull align 8 dereferenceable(1288) %.sroa.0.0) #24
@@ -259,10 +259,16 @@ _ZN4llvm5ErrorD2Ev.exit:                          ; preds = %bb.s
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
   %i.db = call noundef zeroext i1 @_ZN4llvm16UpgradeDebugInfoERNS_6ModuleE(ptr noundef nonnull align 8 dereferenceable(1288) %.sroa.0.0) #24 ; 0 uses
+  br label %15
+
+15:                                               ; preds = %_ZN4llvm5ErrorD2Ev.exit, %bb.r
+  %16 = ptrtoint ptr %.sroa.0.0 to i64
+  %17 = bitcast i64 %16 to b64
   br label %_ZNSt10unique_ptrIN4llvm6ModuleESt14default_deleteIS1_EED2Ev.exit17
 
-_ZNSt10unique_ptrIN4llvm6ModuleESt14default_deleteIS1_EED2Ev.exit17: ; preds = %bb.r, %_ZN4llvm5ErrorD2Ev.exit, %bb.q
-  store ptr %.sroa.0.0, ptr %0, align 8, !tbaa !88
+_ZNSt10unique_ptrIN4llvm6ModuleESt14default_deleteIS1_EED2Ev.exit17: ; preds = %bb.q, %15
+  %storemerge = phi b64 [ 0, %bb.q ], [ %17, %15 ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !88
   %i.dc = load ptr, ptr %i.n, align 8, !tbaa !44  ; 3 uses
   %i.dd = load i32, ptr %i.p, align 8, !tbaa !69  ; 2 uses
   %.not4.i.i.i = icmp eq i32 %i.dd, 0

@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.c, %bb.b
   br i1 %.not6578, label %._crit_edge82, label %.from..lr.ph81
 
 .from..lr.ph81:                                   ; preds = %._crit_edge
-  %5 = ptrtoint ptr %.pre to i64
+  %5 = bitcast ptr %.pre to b64
   %i.x = getelementptr inbounds nuw i8, ptr %i.a, i64 104 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 112 ; 3 uses
   br label %bb.n
@@ -324,7 +324,7 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i.i.i, %.from..lr.ph81
   %i.bd = phi ptr [ null, %.from..lr.ph81 ], [ %.0.i, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i.i.i ] ; 5 uses
   %i.be = phi ptr [ %.pre, %.from..lr.ph81 ], [ %i.cs, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i.i.i ]
-  %storemerge79 = phi i64 [ %5, %.from..lr.ph81 ], [ %6, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i.i.i ] ; 2 uses
+  %storemerge79 = phi b64 [ %5, %.from..lr.ph81 ], [ %6, %.from._ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i.i.i ] ; 2 uses
   %i.bf = load ptr, ptr %i.s, align 8, !tbaa !273 ; 2 uses
   %.not10.i.i.i = icmp eq ptr %i.bf, null
   br i1 %.not10.i.i.i, label %_ZNSt3__18multimapINS_10shared_ptrIN3tev11PixelBufferEEEPNS2_7ChannelENS_4lessIS4_EENS_9allocatorINS_4pairIKS4_S6_EEEEE11upper_boundB8ne180100ERSB_.exit, label %.from..lr.ph.i.i.i
@@ -357,7 +357,7 @@ _ZNSt3__18multimapINS_10shared_ptrIN3tev11PixelBufferEEEPNS2_7ChannelENS_4lessIS
   br i1 %i.bl, label %.from.169, label %bb.o
 
 .from.169:                                        ; preds = %_ZNSt3__18multimapINS_10shared_ptrIN3tev11PixelBufferEEEPNS2_7ChannelENS_4lessIS4_EENS_9allocatorINS_4pairIKS4_S6_EEEEE11upper_boundB8ne180100ERSB_.exit
-  store i64 %storemerge79, ptr %i.bd, align 8, !tbaa !261
+  store b64 %storemerge79, ptr %i.bd, align 8, !tbaa !261
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bd, i64 8
   %i.bn = ptrtoint ptr %.0.lcssa.i.i.i to i64
   store i64 %i.bn, ptr %i.bm, align 8, !tbaa !261
@@ -408,7 +408,7 @@ _ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorINS_4pairINS_14__map_itera
 .noexc31:                                         ; preds = %_ZNSt3__119__allocate_at_leastB8ne180100INS_9allocatorINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS7_7ChannelEEEPNS_11__tree_nodeISC_PvEElEEEESI_EEEEEEDaRT_m.exit.i.i.i
   %i.cd = getelementptr inbounds nuw i8, ptr %i.cc, i64 %i.bs ; 5 uses
   %i.ce = getelementptr inbounds nuw [16 x i8], ptr %i.cc, i64 %.0.i.i.i28
-  store i64 %storemerge79, ptr %i.cd, align 8, !tbaa !261
+  store b64 %storemerge79, ptr %i.cd, align 8, !tbaa !261
   %i.cf = getelementptr inbounds nuw i8, ptr %i.cd, i64 8
   %i.cg = ptrtoint ptr %.0.lcssa.i.i.i to i64
   store i64 %i.cg, ptr %i.cf, align 8, !tbaa !261
@@ -450,8 +450,9 @@ _ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_1
   %.0.i = phi ptr [ %i.bo, %.from.169 ], [ %i.ch, %.from.166 ], [ %i.ch, %_ZNSt3__114__split_bufferINS_4pairINS_14__map_iteratorINS_15__tree_iteratorINS_12__value_typeINS_10shared_ptrIN3tev11PixelBufferEEEPNS6_7ChannelEEEPNS_11__tree_nodeISB_PvEElEEEESH_EERNS_9allocatorISI_EEE5clearB8ne180100Ev.exit.i.i.i ] ; 3 uses
   store ptr %.0.i, ptr %i.x, align 8, !tbaa !334
   %i.cr = getelementptr inbounds i8, ptr %.0.i, i64 -8
-  %6 = load i64, ptr %i.cr, align 8, !tbaa !261   ; 2 uses
-  %i.cs = inttoptr i64 %6 to ptr                  ; 2 uses
+  %6 = load b64, ptr %i.cr, align 8, !tbaa !261   ; 2 uses
+  %7 = bitcast b64 %6 to i64
+  %i.cs = inttoptr i64 %7 to ptr                  ; 2 uses
   %.not65 = icmp eq ptr %i.s, %i.cs
   br i1 %.not65, label %._crit_edge82, label %bb.n, !llvm.loop !1893
 

@@ -202,6 +202,7 @@ _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i2: ; 
   %i.g = load i64, ptr %4, align 8, !tbaa !152, !noalias !1029
   %i.h = inttoptr i64 %i.g to ptr
   store ptr null, ptr %4, align 8, !tbaa !152, !noalias !1029
+  %5 = bitcast ptr %i.h to b64
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.j = load i8, ptr %i.i, align 8
   %i.k = or i8 %i.j, 1
@@ -229,13 +230,15 @@ _ZNSt10unique_ptrIN4llvm14RemoteResolverESt14default_deleteIS1_EED2Ev.exit: ; pr
   %i.s = load i8, ptr %i.r, align 8
   %i.t = and i8 %i.s, -2
   store i8 %i.t, ptr %i.r, align 8
+  %6 = ptrtoint ptr %i.l to i64
+  %7 = bitcast i64 %6 to b64
   %.pre = load i8, ptr %i.d, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt10unique_ptrIN4llvm14RemoteResolverESt14default_deleteIS1_EED2Ev.exit, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i2
   %i.u = phi i8 [ %i.e, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i2 ], [ %.pre, %_ZNSt10unique_ptrIN4llvm14RemoteResolverESt14default_deleteIS1_EED2Ev.exit ]
-  %storemerge = phi ptr [ %i.h, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i2 ], [ %i.l, %_ZNSt10unique_ptrIN4llvm14RemoteResolverESt14default_deleteIS1_EED2Ev.exit ]
-  store ptr %storemerge, ptr %0, align 8, !tbaa !153
+  %storemerge = phi b64 [ %5, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i2 ], [ %7, %_ZNSt10unique_ptrIN4llvm14RemoteResolverESt14default_deleteIS1_EED2Ev.exit ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !153
   %i.v = trunc i8 %i.u to i1
   br i1 %i.v, label %bb.d, label %bb.e
 

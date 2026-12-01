@@ -205,26 +205,26 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden void @_RNvXsj_NtCs45bxiIjzMqg_5salsa8internedRNtCsg7m2K3K1Fzf_11compact_str13CompactStringINtB5_6LookupBB_E10into_ownedCsoTR8nlGN3X_18ty_python_semantic(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality !guid !30820 {
+define hidden void @_RNvXsj_NtCs45bxiIjzMqg_5salsa8internedRNtCsg7m2K3K1Fzf_11compact_str13CompactStringINtB5_6LookupBB_E10into_ownedCsoTR8nlGN3X_18ty_python_semantic(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %1) unnamed_addr #1 personality ptr @rust_eh_personality !guid !30822 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !30821)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !30822)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !30823)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !30824)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !30825)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !30826)
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 23
-  %i.b = load i8, ptr %i.a, align 1, !range !49, !alias.scope !30825, !noundef !7
+  %i.b = load i8, ptr %i.a, align 1, !range !49, !alias.scope !30827, !noundef !7
   %i.c = icmp eq i8 %i.b, -40
-  %2 = load ptr, ptr %1, align 8, !alias.scope !30826 ; 12 uses
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.e = load i64, ptr %i.d, align 8, !alias.scope !30826 ; 19 uses
+  %i.e = load i64, ptr %i.d, align 8, !alias.scope !30828 ; 19 uses
   br i1 %i.c, label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit.i.i, label %bb.r
 
 _RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit.i.i: ; preds = %bb.a
+  %2 = load ptr, ptr %1, align 8, !alias.scope !30829, !noundef !7 ; 11 uses
   %i.f = icmp ult i64 %i.e, 25
   br i1 %i.f, label %bb.c, label %bb.b, !prof !15
 
 bb.b:                                             ; preds = %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice.exit.i.i
-  %i.g = tail call { ptr, i64 } @_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr4heapNtB2_10HeapBuffer10alloc_copy(ptr noalias noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %i.e), !noalias !30827 ; 2 uses
+  %i.g = tail call { ptr, i64 } @_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr4heapNtB2_10HeapBuffer10alloc_copy(ptr noalias noundef nonnull readonly captures(address, read_provenance) %2, i64 noundef %i.e), !noalias !30830 ; 2 uses
   %i.h = extractvalue { ptr, i64 } %i.g, 0        ; 2 uses
   %i.i = icmp eq ptr %i.h, null
   br i1 %i.i, label %bb.p, label %bb.q, !prof !10
@@ -240,9 +240,9 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.m, label %bb.g, label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  %.sroa.05.0.copyload.i.i.i.i = load i64, ptr %2, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.05.0.copyload.i.i.i.i = load i64, ptr %2, align 1, !alias.scope !30831, !noalias !30832
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.sroa.07.0.copyload.i.i.i.i = load i64, ptr %i.n, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.07.0.copyload.i.i.i.i = load i64, ptr %i.n, align 1, !alias.scope !30831, !noalias !30832
   %i.o = icmp eq i64 %i.e, 16
   br i1 %i.o, label %bb.o, label %bb.n
 
@@ -251,7 +251,7 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.p, label %bb.i, label %bb.h
 
 bb.g:                                             ; preds = %bb.d
-  %.sroa.011.0.copyload.i.i.i.i = load i64, ptr %2, align 1, !alias.scope !30828, !noalias !30829 ; 2 uses
+  %.sroa.011.0.copyload.i.i.i.i = load i64, ptr %2, align 1, !alias.scope !30831, !noalias !30832 ; 2 uses
   %i.q = icmp eq i64 %i.e, 8
   br i1 %i.q, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i, label %bb.m
 
@@ -260,11 +260,11 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.r, label %bb.k, label %bb.j
 
 bb.i:                                             ; preds = %bb.f
-  %.sroa.015.0.copyload.i.i.i.i = load i32, ptr %2, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.015.0.copyload.i.i.i.i = load i32, ptr %2, align 1, !alias.scope !30831, !noalias !30832
   %i.s = zext i32 %.sroa.015.0.copyload.i.i.i.i to i64
   %i.t = add nsw i64 %i.e, -4                     ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %2, i64 %i.t
-  %.sroa.017.0.copyload.i.i.i.i = load i32, ptr %i.u, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.017.0.copyload.i.i.i.i = load i32, ptr %i.u, align 1, !alias.scope !30831, !noalias !30832
   %i.v = zext i32 %.sroa.017.0.copyload.i.i.i.i to i64
   %i.w = shl nuw nsw i64 %i.t, 3
   %i.x = shl nuw nsw i64 %i.v, %i.w
@@ -276,11 +276,11 @@ bb.j:                                             ; preds = %bb.h
   br i1 %i.z, label %bb.l, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i
 
 bb.k:                                             ; preds = %bb.h
-  %.sroa.019.0.copyload.i.i.i.i = load i16, ptr %2, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.019.0.copyload.i.i.i.i = load i16, ptr %2, align 1, !alias.scope !30831, !noalias !30832
   %i.aa = zext i16 %.sroa.019.0.copyload.i.i.i.i to i64
   %i.ab = add nsw i64 %i.e, -2                    ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 %i.ab
-  %.sroa.021.0.copyload.i.i.i.i = load i16, ptr %i.ac, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.021.0.copyload.i.i.i.i = load i16, ptr %i.ac, align 1, !alias.scope !30831, !noalias !30832
   %i.ad = zext i16 %.sroa.021.0.copyload.i.i.i.i to i64
   %i.ae = shl nuw nsw i64 %i.ab, 3
   %i.af = shl nuw nsw i64 %i.ad, %i.ae
@@ -288,14 +288,14 @@ bb.k:                                             ; preds = %bb.h
   br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i
 
 bb.l:                                             ; preds = %bb.j
-  %i.ah = load i8, ptr %2, align 1, !alias.scope !30828, !noalias !30829, !noundef !7
+  %i.ah = load i8, ptr %2, align 1, !alias.scope !30831, !noalias !30832, !noundef !7
   %i.ai = zext i8 %i.ah to i64
   br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i
 
 bb.m:                                             ; preds = %bb.g
   %i.aj = getelementptr i8, ptr %2, i64 %i.e
   %i.ak = getelementptr i8, ptr %i.aj, i64 -8
-  %.sroa.013.0.copyload.i.i.i.i = load i64, ptr %i.ak, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.013.0.copyload.i.i.i.i = load i64, ptr %i.ak, align 1, !alias.scope !30831, !noalias !30832
   %i.al = shl nuw nsw i64 %i.e, 3
   %i.am = sub nuw nsw i64 128, %i.al
   %i.an = lshr i64 %.sroa.013.0.copyload.i.i.i.i, %i.am
@@ -304,7 +304,7 @@ bb.m:                                             ; preds = %bb.g
 bb.n:                                             ; preds = %bb.e
   %i.ao = getelementptr i8, ptr %2, i64 %i.e
   %i.ap = getelementptr i8, ptr %i.ao, i64 -8
-  %.sroa.09.0.copyload.i.i.i.i = load i64, ptr %i.ap, align 1, !alias.scope !30828, !noalias !30829
+  %.sroa.09.0.copyload.i.i.i.i = load i64, ptr %i.ap, align 1, !alias.scope !30831, !noalias !30832
   %i.aq = shl nuw nsw i64 %i.e, 3
   %i.ar = sub nuw nsw i64 192, %i.aq
   %i.as = lshr i64 %.sroa.09.0.copyload.i.i.i.i, %i.ar
@@ -321,41 +321,43 @@ _RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
   %.sroa.03.1.i.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i.i, %bb.o ], [ 0, %bb.g ], [ 0, %bb.j ], [ 0, %bb.i ], [ 0, %bb.k ], [ 0, %bb.l ], [ %i.an, %bb.m ]
   %.sroa.02.0.i.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i.i, %bb.o ], [ %.sroa.011.0.copyload.i.i.i.i, %bb.g ], [ 0, %bb.j ], [ %i.y, %bb.i ], [ %i.ag, %bb.k ], [ %i.ai, %bb.l ], [ %.sroa.011.0.copyload.i.i.i.i, %bb.m ]
   %.sroa.0.0.i.i1.i.i = phi i64 [ %spec.select.i.i.i.i, %bb.o ], [ %i.k, %bb.g ], [ %i.k, %bb.j ], [ %i.k, %bb.i ], [ %i.k, %bb.k ], [ %i.k, %bb.l ], [ %i.k, %bb.m ]
-  %3 = inttoptr i64 %.sroa.02.0.i.i.i.i to ptr
+  %3 = bitcast i64 %.sroa.02.0.i.i.i.i to b64
   br label %_RNvXs_Csg7m2K3K1Fzf_11compact_strNtB4_13CompactStringNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit
 
 bb.p:                                             ; preds = %bb.b
-  tail call void @_RINvCsg7m2K3K1Fzf_11compact_str20unwrap_with_msg_failNtB2_12ReserveErrorEB2_(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @87) #52, !noalias !30827
+  tail call void @_RINvCsg7m2K3K1Fzf_11compact_str20unwrap_with_msg_failNtB2_12ReserveErrorEB2_(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @87) #52, !noalias !30830
   unreachable
 
 bb.q:                                             ; preds = %bb.b
   %i.av = extractvalue { ptr, i64 } %i.g, 1
+  %4 = bitcast ptr %i.h to b64
   br label %_RNvXs_Csg7m2K3K1Fzf_11compact_strNtB4_13CompactStringNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit
 
 bb.r:                                             ; preds = %bb.a
+  %.sroa.0.0.copyload1.i = load b64, ptr %1, align 8, !alias.scope !30833
   %.sroa.6.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.sroa.6.0.copyload5.i = load i64, ptr %.sroa.6.0..sroa_idx4.i, align 8, !alias.scope !30830
+  %.sroa.6.0.copyload5.i = load i64, ptr %.sroa.6.0..sroa_idx4.i, align 8, !alias.scope !30833
   br label %_RNvXs_Csg7m2K3K1Fzf_11compact_strNtB4_13CompactStringNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit
 
 _RNvXs_Csg7m2K3K1Fzf_11compact_strNtB4_13CompactStringNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone.exit: ; preds = %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i, %bb.q, %bb.r
   %.sroa.6.0.i = phi i64 [ %.sroa.6.0.copyload5.i, %bb.r ], [ %i.av, %bb.q ], [ %.sroa.0.0.i.i1.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i ]
   %.sroa.5.0.i = phi i64 [ %i.e, %bb.r ], [ %i.e, %bb.q ], [ %.sroa.03.1.i.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i ]
-  %.sroa.0.0.i = phi ptr [ %2, %bb.r ], [ %i.h, %bb.q ], [ %3, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i ]
-  store ptr %.sroa.0.0.i, ptr %0, align 8, !alias.scope !30821
+  %.sroa.0.0.i = phi b64 [ %.sroa.0.0.copyload1.i, %bb.r ], [ %4, %bb.q ], [ %3, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i ]
+  store b64 %.sroa.0.0.i, ptr %0, align 8, !alias.scope !30823
   %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store i64 %.sroa.5.0.i, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !30821
+  store i64 %.sroa.5.0.i, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !30823
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store i64 %.sroa.6.0.i, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !30821
+  store i64 %.sroa.6.0.i, ptr %.sroa.6.0..sroa_idx.i, align 8, !alias.scope !30823
   ret void
 }
 
 ; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read, inaccessiblemem: readwrite) uwtable
-define internal fastcc noundef zeroext i1 @_RNvXsn_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_16LiteralValueTypeNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq(ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %0, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %1) unnamed_addr #34 !guid !30834 {
+define internal fastcc noundef zeroext i1 @_RNvXsn_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_16LiteralValueTypeNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq(ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %0, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(12) %1) unnamed_addr #34 !guid !30837 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !30835)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !30836)
-  %i.a = load i8, ptr %0, align 4, !range !26, !alias.scope !30835, !noundef !7 ; 2 uses
-  %i.b = load i8, ptr %1, align 4, !range !26, !alias.scope !30836, !noundef !7
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !30838)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !30839)
+  %i.a = load i8, ptr %0, align 4, !range !26, !alias.scope !30838, !noundef !7 ; 2 uses
+  %i.b = load i8, ptr %1, align 4, !range !26, !alias.scope !30839, !noundef !7
   %i.c = icmp eq i8 %i.a, %i.b
   br i1 %i.c, label %bb.b, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
@@ -374,121 +376,121 @@ default.unreachable:                              ; preds = %bb.b
 
 bb.c:                                             ; preds = %bb.b
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.e = load i32, ptr %i.d, align 4, !alias.scope !30835, !noundef !7
+  %i.e = load i32, ptr %i.d, align 4, !alias.scope !30838, !noundef !7
   %i.f = getelementptr inbounds nuw i8, ptr %1, i64 4
-  %i.g = load i32, ptr %i.f, align 4, !alias.scope !30836, !noundef !7
+  %i.g = load i32, ptr %i.f, align 4, !alias.scope !30839, !noundef !7
   %i.h = icmp eq i32 %i.e, %i.g
   br i1 %i.h, label %bb.i, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.d:                                             ; preds = %bb.b
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
-  %i.j = load i8, ptr %i.i, align 2, !range !33, !alias.scope !30835, !noundef !7
+  %i.j = load i8, ptr %i.i, align 2, !range !33, !alias.scope !30838, !noundef !7
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 2
-  %i.l = load i8, ptr %i.k, align 2, !range !33, !alias.scope !30836, !noundef !7
+  %i.l = load i8, ptr %i.k, align 2, !range !33, !alias.scope !30839, !noundef !7
   %i.m = icmp eq i8 %i.j, %i.l
   br i1 %i.m, label %bb.k, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.e:                                             ; preds = %bb.b
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.o = load i32, ptr %i.n, align 4, !alias.scope !30835, !noundef !7
+  %i.o = load i32, ptr %i.n, align 4, !alias.scope !30838, !noundef !7
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.q = load i32, ptr %i.p, align 4, !alias.scope !30836, !noundef !7
+  %i.q = load i32, ptr %i.p, align 4, !alias.scope !30839, !noundef !7
   %i.r = icmp eq i32 %i.o, %i.q
   br i1 %i.r, label %bb.l, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.f:                                             ; preds = %bb.b
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.t = load i32, ptr %i.s, align 4, !alias.scope !30835, !noundef !7
+  %i.t = load i32, ptr %i.s, align 4, !alias.scope !30838, !noundef !7
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.v = load i32, ptr %i.u, align 4, !alias.scope !30836, !noundef !7
+  %i.v = load i32, ptr %i.u, align 4, !alias.scope !30839, !noundef !7
   %i.w = icmp eq i32 %i.t, %i.v
   br i1 %i.w, label %bb.n, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.g:                                             ; preds = %bb.b
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.y = load i32, ptr %i.x, align 4, !alias.scope !30835, !noundef !7
+  %i.y = load i32, ptr %i.x, align 4, !alias.scope !30838, !noundef !7
   %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.aa = load i32, ptr %i.z, align 4, !alias.scope !30836, !noundef !7
+  %i.aa = load i32, ptr %i.z, align 4, !alias.scope !30839, !noundef !7
   %i.ab = icmp eq i32 %i.y, %i.aa
   br i1 %i.ab, label %bb.p, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.h:                                             ; preds = %bb.b
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.ad = load i8, ptr %i.ac, align 1, !alias.scope !30835, !noundef !7
+  %i.ad = load i8, ptr %i.ac, align 1, !alias.scope !30838, !noundef !7
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.af = load i8, ptr %i.ae, align 1, !alias.scope !30836, !noundef !7
+  %i.af = load i8, ptr %i.ae, align 1, !alias.scope !30839, !noundef !7
   %i.ag = icmp eq i8 %i.ad, %i.af
   br label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.i:                                             ; preds = %bb.c
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.ai = load i32, ptr %i.ah, align 4, !alias.scope !30835, !noundef !7
+  %i.ai = load i32, ptr %i.ah, align 4, !alias.scope !30838, !noundef !7
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.ak = load i32, ptr %i.aj, align 4, !alias.scope !30836, !noundef !7
+  %i.ak = load i32, ptr %i.aj, align 4, !alias.scope !30839, !noundef !7
   %i.al = icmp eq i32 %i.ai, %i.ak
   br i1 %i.al, label %bb.j, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.j:                                             ; preds = %bb.i
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.an = load i8, ptr %i.am, align 1, !alias.scope !30835, !noundef !7
+  %i.an = load i8, ptr %i.am, align 1, !alias.scope !30838, !noundef !7
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.ap = load i8, ptr %i.ao, align 1, !alias.scope !30836, !noundef !7
+  %i.ap = load i8, ptr %i.ao, align 1, !alias.scope !30839, !noundef !7
   %i.aq = icmp eq i8 %i.an, %i.ap
   br label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.k:                                             ; preds = %bb.d
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.as = load i8, ptr %i.ar, align 1, !alias.scope !30835, !noundef !7
+  %i.as = load i8, ptr %i.ar, align 1, !alias.scope !30838, !noundef !7
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.au = load i8, ptr %i.at, align 1, !alias.scope !30836, !noundef !7
+  %i.au = load i8, ptr %i.at, align 1, !alias.scope !30839, !noundef !7
   %i.av = icmp eq i8 %i.as, %i.au
   br label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.l:                                             ; preds = %bb.e
   %i.aw = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.ay = load i32, ptr %i.ax, align 4, !range !20, !alias.scope !30835, !noundef !7
-  %i.az = load i32, ptr %i.aw, align 4, !range !20, !alias.scope !30836, !noundef !7
+  %i.ay = load i32, ptr %i.ax, align 4, !range !20, !alias.scope !30838, !noundef !7
+  %i.az = load i32, ptr %i.aw, align 4, !range !20, !alias.scope !30839, !noundef !7
   %i.ba = icmp eq i32 %i.ay, %i.az
   br i1 %i.ba, label %bb.m, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.m:                                             ; preds = %bb.l
   %i.bb = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.bc = load i8, ptr %i.bb, align 1, !alias.scope !30835, !noundef !7
+  %i.bc = load i8, ptr %i.bb, align 1, !alias.scope !30838, !noundef !7
   %i.bd = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.be = load i8, ptr %i.bd, align 1, !alias.scope !30836, !noundef !7
+  %i.be = load i8, ptr %i.bd, align 1, !alias.scope !30839, !noundef !7
   %i.bf = icmp eq i8 %i.bc, %i.be
   br label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.n:                                             ; preds = %bb.f
   %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.bh = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.bi = load i32, ptr %i.bh, align 4, !range !20, !alias.scope !30835, !noundef !7
-  %i.bj = load i32, ptr %i.bg, align 4, !range !20, !alias.scope !30836, !noundef !7
+  %i.bi = load i32, ptr %i.bh, align 4, !range !20, !alias.scope !30838, !noundef !7
+  %i.bj = load i32, ptr %i.bg, align 4, !range !20, !alias.scope !30839, !noundef !7
   %i.bk = icmp eq i32 %i.bi, %i.bj
   br i1 %i.bk, label %bb.o, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.o:                                             ; preds = %bb.n
   %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.bm = load i8, ptr %i.bl, align 1, !alias.scope !30835, !noundef !7
+  %i.bm = load i8, ptr %i.bl, align 1, !alias.scope !30838, !noundef !7
   %i.bn = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.bo = load i8, ptr %i.bn, align 1, !alias.scope !30836, !noundef !7
+  %i.bo = load i8, ptr %i.bn, align 1, !alias.scope !30839, !noundef !7
   %i.bp = icmp eq i8 %i.bm, %i.bo
   br label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.p:                                             ; preds = %bb.g
   %i.bq = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.bs = load i32, ptr %i.br, align 4, !range !20, !alias.scope !30835, !noundef !7
-  %i.bt = load i32, ptr %i.bq, align 4, !range !20, !alias.scope !30836, !noundef !7
+  %i.bs = load i32, ptr %i.br, align 4, !range !20, !alias.scope !30838, !noundef !7
+  %i.bt = load i32, ptr %i.bq, align 4, !range !20, !alias.scope !30839, !noundef !7
   %i.bu = icmp eq i32 %i.bs, %i.bt
   br i1 %i.bu, label %bb.q, label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
 bb.q:                                             ; preds = %bb.p
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 1
-  %i.bw = load i8, ptr %i.bv, align 1, !alias.scope !30835, !noundef !7
+  %i.bw = load i8, ptr %i.bv, align 1, !alias.scope !30838, !noundef !7
   %i.bx = getelementptr inbounds nuw i8, ptr %1, i64 1
-  %i.by = load i8, ptr %i.bx, align 1, !alias.scope !30836, !noundef !7
+  %i.by = load i8, ptr %i.bx, align 1, !alias.scope !30839, !noundef !7
   %i.bz = icmp eq i8 %i.bw, %i.by
   br label %_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq.exit
 
@@ -498,14 +500,14 @@ _RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTy
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden noundef i64 @_RNvYTINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtNtBK_13set_theoretic28NegativeIntersectionElementsENtCs33Yq3JqQgDT_9get_size27GetSize13get_heap_sizeBM_(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(112) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !30841 {
+define hidden noundef i64 @_RNvYTINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtNtBK_13set_theoretic28NegativeIntersectionElementsENtCs33Yq3JqQgDT_9get_size27GetSize13get_heap_sizeBM_(ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(112) %0) unnamed_addr #1 personality ptr @rust_eh_personality !guid !30844 {
 bb.a:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !30842)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !30843)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !30845)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !30846)
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load ptr, ptr %i.a, align 8, !alias.scope !30844, !nonnull !7, !noundef !7 ; 2 uses
+  %i.b = load ptr, ptr %i.a, align 8, !alias.scope !30847, !nonnull !7, !noundef !7 ; 2 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.d = load i64, ptr %i.c, align 8, !alias.scope !30844, !noundef !7 ; 2 uses
+  %i.d = load i64, ptr %i.c, align 8, !alias.scope !30847, !noundef !7 ; 2 uses
   %.idx.i.i = mul nuw nsw i64 %i.d, 24
   %i.e = getelementptr inbounds nuw i8, ptr %i.b, i64 %.idx.i.i
   %i.f = icmp eq i64 %i.d, 0
@@ -516,7 +518,7 @@ bb.a:
   %.sroa.6.0.in17.i.i.i = phi i1 [ %i.j, %.lr.ph.i.i.i ], [ true, %bb.a ]
   %.sroa.0.01216.i.i.i = phi ptr [ %i.g, %.lr.ph.i.i.i ], [ %i.b, %bb.a ] ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %.sroa.0.01216.i.i.i, i64 24 ; 2 uses
-  %i.h = tail call { i64, i1 } @_RINvXs2T_NtCsoTR8nlGN3X_18ty_python_semantic5typesNtB7_4TypeNtCs33Yq3JqQgDT_9get_size27GetSize26get_heap_size_with_trackerNtNtBY_7tracker9NoTrackerEB9_(ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(16) %.sroa.0.01216.i.i.i, i1 noundef zeroext %.sroa.6.0.in17.i.i.i), !noalias !30844 ; 2 uses
+  %i.h = tail call { i64, i1 } @_RINvXs2T_NtCsoTR8nlGN3X_18ty_python_semantic5typesNtB7_4TypeNtCs33Yq3JqQgDT_9get_size27GetSize26get_heap_size_with_trackerNtNtBY_7tracker9NoTrackerEB9_(ptr noalias noundef nonnull readonly align 4 captures(address, read_provenance) dereferenceable(16) %.sroa.0.01216.i.i.i, i1 noundef zeroext %.sroa.6.0.in17.i.i.i), !noalias !30847 ; 2 uses
   %i.i = extractvalue { i64, i1 } %i.h, 0
   %i.j = extractvalue { i64, i1 } %i.h, 1         ; 2 uses
   %i.k = add i64 %i.i, %.sroa.0.018.i.i.i         ; 2 uses
@@ -528,11 +530,11 @@ _RINvXs8_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTINtNtCsh7jLiOpeRCu_8ord
   %.sroa.0.0.lcssa.i.i.i = phi i64 [ 0, %bb.a ], [ %i.k, %.lr.ph.i.i.i ]
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 48
-  %i.o = load i64, ptr %i.n, align 8, !alias.scope !30844, !noundef !7
+  %i.o = load i64, ptr %i.n, align 8, !alias.scope !30847, !noundef !7
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 40
-  %i.q = load i64, ptr %i.p, align 8, !alias.scope !30844, !noundef !7
+  %i.q = load i64, ptr %i.p, align 8, !alias.scope !30847, !noundef !7
   %i.r = add i64 %i.q, %i.o
-  %i.s = load i64, ptr %0, align 8, !range !50, !alias.scope !30844, !noundef !7
+  %i.s = load i64, ptr %0, align 8, !range !50, !alias.scope !30847, !noundef !7
   %.sroa.0.0.i.i.i = tail call noundef i64 @llvm.umin.i64(i64 %i.s, i64 %i.r)
   %i.t = shl i64 %.sroa.0.0.i.i.i, 4
   %i.u = add i64 %i.t, %.sroa.0.0.lcssa.i.i.i
@@ -543,13 +545,13 @@ _RINvXs8_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTINtNtCsh7jLiOpeRCu_8ord
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: read) uwtable
-define hidden noundef range(i64 0, 72057594037927936) i64 @_RNvYTNtCsg7m2K3K1Fzf_11compact_str13CompactStringENtCs33Yq3JqQgDT_9get_size27GetSize13get_heap_sizeCsoTR8nlGN3X_18ty_python_semantic(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0) unnamed_addr #19 personality ptr @rust_eh_personality !guid !30849 {
+define hidden noundef range(i64 0, 72057594037927936) i64 @_RNvYTNtCsg7m2K3K1Fzf_11compact_str13CompactStringENtCs33Yq3JqQgDT_9get_size27GetSize13get_heap_sizeCsoTR8nlGN3X_18ty_python_semantic(ptr noalias noundef readonly align 8 captures(none) dereferenceable(24) %0) unnamed_addr #19 personality ptr @rust_eh_personality !guid !30852 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 23
-  %i.b = load i8, ptr %i.a, align 1, !range !49, !alias.scope !30850, !noundef !7
+  %i.b = load i8, ptr %i.a, align 1, !range !49, !alias.scope !30853, !noundef !7
   %i.c = icmp eq i8 %i.b, -40
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %.val.i.i = load i64, ptr %i.d, align 8, !alias.scope !30850
+  %.val.i.i = load i64, ptr %i.d, align 8, !alias.scope !30853
   %i.e = and i64 %.val.i.i, 72057594037927935
   %.sroa.0.0.i.i = select i1 %i.c, i64 %i.e, i64 0
   ret i64 %.sroa.0.0.i.i
@@ -952,40 +954,43 @@ begin_hunk_1_@llvm.umin.i8
 !30812 = distinct !{!30812, i1 true, !"_RNvXs1_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4ReprNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone"}
 !30813 = distinct !{!30813, !30812, !"_RNvXs1_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4ReprNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone: argument 0"}
 !30814 = distinct !{!30814, !30812, !"_RNvXs1_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4ReprNtNtCs4NRVxsYgnAr_4core5clone5Clone5clone: argument 1"}
-!30815 = distinct !{!30815, i1 true, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic"}
-!30816 = distinct !{!30816, !30815, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic: argument 0"}
-!30817 = distinct !{!30817, !30815, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic: argument 1"}
-!30818 = distinct !{!30818, i1 true, !"_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new"}
-!30819 = distinct !{!30819, !30818, !"_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new: argument 1"}
-!30820 = !{i64 -7586690442363435221}
-!30821 = !{!30810}
-!30822 = !{!30811}
-!30823 = !{!30813}
-!30824 = !{!30814}
-!30825 = !{!30814, !30811}
-!30826 = !{!30814, !30813, !30811}
-!30827 = !{!30816, !30813, !30814, !30810, !30811}
-!30828 = !{!30819, !30817}
-!30829 = !{!30813, !30814, !30810, !30811}
-!30830 = !{!30813, !30814, !30811}
-!30831 = distinct !{!30831, i1 true, !"_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq"}
-!30832 = distinct !{!30832, !30831, !"_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 0"}
-!30833 = distinct !{!30833, !30831, !"_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 1"}
-!30834 = !{i64 -4102648459875147245}
-!30835 = !{!30832}
-!30836 = !{!30833}
-!30837 = distinct !{!30837, i1 true, !"_RINvXs8_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtNtB1z_13set_theoretic28NegativeIntersectionElementsENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerEB1B_"}
-!30838 = distinct !{!30838, !30837, !"_RINvXs8_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtNtB1z_13set_theoretic28NegativeIntersectionElementsENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerEB1B_: argument 0"}
-!30839 = distinct !{!30839, i1 true, !"_RINvXs_NtNtNtCs33Yq3JqQgDT_9get_size25impls7feature8ordermapINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtBb_7GetSize26get_heap_size_with_trackerNtNtBb_7tracker9NoTrackerEB1F_"}
-!30840 = distinct !{!30840, !30839, !"_RINvXs_NtNtNtCs33Yq3JqQgDT_9get_size25impls7feature8ordermapINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtBb_7GetSize26get_heap_size_with_trackerNtNtBb_7tracker9NoTrackerEB1F_: argument 0"}
-!30841 = !{i64 -2002007701126956534}
-!30842 = !{!30838}
-!30843 = !{!30840}
-!30844 = !{!30840, !30838}
-!30845 = distinct !{!30845, i1 true, !"_RINvXs7_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTNtCsg7m2K3K1Fzf_11compact_str13CompactStringENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic"}
-!30846 = distinct !{!30846, !30845, !"_RINvXs7_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTNtCsg7m2K3K1Fzf_11compact_str13CompactStringENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic: argument 0"}
-!30847 = distinct !{!30847, i1 true, !"_RINvXNtNtNtCs33Yq3JqQgDT_9get_size25impls7feature11compact_strNtCsg7m2K3K1Fzf_11compact_str13CompactStringNtB9_7GetSize26get_heap_size_with_trackerNtNtB9_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic"}
-!30848 = distinct !{!30848, !30847, !"_RINvXNtNtNtCs33Yq3JqQgDT_9get_size25impls7feature11compact_strNtCsg7m2K3K1Fzf_11compact_str13CompactStringNtB9_7GetSize26get_heap_size_with_trackerNtNtB9_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic: argument 0"}
-!30849 = !{i64 1712267052946097573}
-!30850 = !{!30848, !30846}
+!30815 = distinct !{!30815, i1 true, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice"}
+!30816 = distinct !{!30816, !30815, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr8as_slice: argument 0"}
+!30817 = distinct !{!30817, i1 true, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic"}
+!30818 = distinct !{!30818, !30817, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic: argument 0"}
+!30819 = distinct !{!30819, !30817, !"_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr9new_panic: argument 1"}
+!30820 = distinct !{!30820, i1 true, !"_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new"}
+!30821 = distinct !{!30821, !30820, !"_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new: argument 1"}
+!30822 = !{i64 -7586690442363435221}
+!30823 = !{!30810}
+!30824 = !{!30811}
+!30825 = !{!30813}
+!30826 = !{!30814}
+!30827 = !{!30814, !30811}
+!30828 = !{!30814, !30813, !30811}
+!30829 = !{!30816, !30814, !30811}
+!30830 = !{!30818, !30813, !30814, !30810, !30811}
+!30831 = !{!30821, !30819}
+!30832 = !{!30813, !30814, !30810, !30811}
+!30833 = !{!30813, !30814, !30811}
+!30834 = distinct !{!30834, i1 true, !"_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq"}
+!30835 = distinct !{!30835, !30834, !"_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 0"}
+!30836 = distinct !{!30836, !30834, !"_RNvXsx_NtNtCsoTR8nlGN3X_18ty_python_semantic5types7literalNtB5_21LiteralValueTypeInnerNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eq: argument 1"}
+!30837 = !{i64 -4102648459875147245}
+!30838 = !{!30835}
+!30839 = !{!30836}
+!30840 = distinct !{!30840, i1 true, !"_RINvXs8_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtNtB1z_13set_theoretic28NegativeIntersectionElementsENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerEB1B_"}
+!30841 = distinct !{!30841, !30840, !"_RINvXs8_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtNtB1z_13set_theoretic28NegativeIntersectionElementsENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerEB1B_: argument 0"}
+!30842 = distinct !{!30842, i1 true, !"_RINvXs_NtNtNtCs33Yq3JqQgDT_9get_size25impls7feature8ordermapINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtBb_7GetSize26get_heap_size_with_trackerNtNtBb_7tracker9NoTrackerEB1F_"}
+!30843 = distinct !{!30843, !30842, !"_RINvXs_NtNtNtCs33Yq3JqQgDT_9get_size25impls7feature8ordermapINtNtCsh7jLiOpeRCu_8ordermap3set8OrderSetNtNtCsoTR8nlGN3X_18ty_python_semantic5types4TypeINtNtCs4NRVxsYgnAr_4core4hash18BuildHasherDefaultNtCsjp5HOZs6k8V_10rustc_hash8FxHasherEENtBb_7GetSize26get_heap_size_with_trackerNtNtBb_7tracker9NoTrackerEB1F_: argument 0"}
+!30844 = !{i64 -2002007701126956534}
+!30845 = !{!30841}
+!30846 = !{!30843}
+!30847 = !{!30843, !30841}
+!30848 = distinct !{!30848, i1 true, !"_RINvXs7_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTNtCsg7m2K3K1Fzf_11compact_str13CompactStringENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic"}
+!30849 = distinct !{!30849, !30848, !"_RINvXs7_NtNtCs33Yq3JqQgDT_9get_size25impls11collectionsTNtCsg7m2K3K1Fzf_11compact_str13CompactStringENtBa_7GetSize26get_heap_size_with_trackerNtNtBa_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic: argument 0"}
+!30850 = distinct !{!30850, i1 true, !"_RINvXNtNtNtCs33Yq3JqQgDT_9get_size25impls7feature11compact_strNtCsg7m2K3K1Fzf_11compact_str13CompactStringNtB9_7GetSize26get_heap_size_with_trackerNtNtB9_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic"}
+!30851 = distinct !{!30851, !30850, !"_RINvXNtNtNtCs33Yq3JqQgDT_9get_size25impls7feature11compact_strNtCsg7m2K3K1Fzf_11compact_str13CompactStringNtB9_7GetSize26get_heap_size_with_trackerNtNtB9_7tracker9NoTrackerECsoTR8nlGN3X_18ty_python_semantic: argument 0"}
+!30852 = !{i64 1712267052946097573}
+!30853 = !{!30851, !30849}
 end_hunk_1

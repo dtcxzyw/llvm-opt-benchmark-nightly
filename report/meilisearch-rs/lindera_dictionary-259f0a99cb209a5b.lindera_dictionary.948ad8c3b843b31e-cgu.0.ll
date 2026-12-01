@@ -205,17 +205,18 @@ bb.f:                                             ; preds = %"_ZN6flate23zio19Wr
 
 .critedge:                                        ; preds = %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h252381fd2289ec5aE.exit"
   %i.ah = tail call noundef nonnull ptr @_ZN3std2io5error5Error3new17h2fc9d5dda48b3f00E(i8 noundef 20, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @588, i64 noundef 22)
-  %4 = ptrtoint ptr %i.ah to i64
+  %4 = bitcast ptr %i.ah to b64
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.f
   %i.ai = sub i64 %.val, %.val16
+  %5 = bitcast i64 %i.ai to b64
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %.critedge
-  %storemerge = phi i64 [ %i.ai, %bb.g ], [ %4, %.critedge ]
+  %storemerge = phi b64 [ %5, %bb.g ], [ %4, %.critedge ]
   %.lcssa48.sink = phi i8 [ %i.ad, %bb.g ], [ 3, %.critedge ]
-  store i64 %storemerge, ptr %0, align 8
+  store b64 %storemerge, ptr %0, align 8
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.lcssa48.sink, ptr %i.aj, align 8
   ret void

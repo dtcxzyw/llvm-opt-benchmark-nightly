@@ -205,6 +205,7 @@ _ZN4llvm5ErrorD2Ev.exit.i.i:                      ; preds = %bb.e, %bb.d, %bb.c
   %i.p = load i8, ptr %i.o, align 8, !alias.scope !1449
   %i.q = or i8 %i.p, 1
   store i8 %i.q, ptr %i.o, align 8, !alias.scope !1449
+  %6 = bitcast ptr %i.k to b64
   br label %"_ZN4llvm3orc16ExecutionSession16runSessionLockedIZNS0_8JITDylib8delegateERNS0_29MaterializationResponsibilityENS_8DenseMapINS0_15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS7_vEENS_6detail12DenseMapPairIS7_S8_EEEES7_E3$_0EEDcOT_.exit"
 
 _ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S3_EEED2Ev.exit.i.i: ; preds = %_ZNSt10lock_guardISt15recursive_mutexEC2ERS0_.exit.i
@@ -253,12 +254,13 @@ _ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfo
   %i.aq = load i8, ptr %i.ap, align 8, !alias.scope !1449
   %i.ar = and i8 %i.aq, -2
   store i8 %i.ar, ptr %i.ap, align 8, !alias.scope !1449
+  %7 = ptrtoint ptr %i.aa to i64
+  %8 = bitcast i64 %7 to b64
   br label %"_ZN4llvm3orc16ExecutionSession16runSessionLockedIZNS0_8JITDylib8delegateERNS0_29MaterializationResponsibilityENS_8DenseMapINS0_15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS7_vEENS_6detail12DenseMapPairIS7_S8_EEEES7_E3$_0EEDcOT_.exit"
 
 "_ZN4llvm3orc16ExecutionSession16runSessionLockedIZNS0_8JITDylib8delegateERNS0_29MaterializationResponsibilityENS_8DenseMapINS0_15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS7_vEENS_6detail12DenseMapPairIS7_S8_EEEES7_E3$_0EEDcOT_.exit": ; preds = %_ZN4llvm5ErrorD2Ev.exit.i.i, %_ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S3_EEED2Ev.exit.i.i
-  %storemerge.in.i.i = phi ptr [ %i.aa, %_ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S3_EEED2Ev.exit.i.i ], [ %i.k, %_ZN4llvm5ErrorD2Ev.exit.i.i ]
-  %storemerge.i.i = ptrtoint ptr %storemerge.in.i.i to i64
-  store i64 %storemerge.i.i, ptr %0, align 8, !tbaa !210, !alias.scope !1449
+  %storemerge.i.i = phi b64 [ %8, %_ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S3_EEED2Ev.exit.i.i ], [ %6, %_ZN4llvm5ErrorD2Ev.exit.i.i ]
+  store b64 %storemerge.i.i, ptr %0, align 8, !tbaa !210, !alias.scope !1449
   %i.as = call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(392) %i.d) #35, !noalias !1447 ; 0 uses
   ret void
 }

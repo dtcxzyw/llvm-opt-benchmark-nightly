@@ -202,6 +202,7 @@ _ZN5osgeo4proj12_GLOBAL__N_119InstallSqliteLogger12GetSingletonEv.exit: ; preds 
   store ptr %i.i, ptr %i.o, align 8, !tbaa !20
   store ptr %i.o, ptr %4, align 8, !tbaa !22
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
+  %7 = ptrtoint ptr %i.o to i64
   invoke void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %5)
           to label %bb.f unwind label %bb.s
 
@@ -396,7 +397,11 @@ bb.q:                                             ; preds = %bb.o, %bb.p
 
 bb.r:                                             ; preds = %bb.q
   %i.ci = icmp eq i32 %i.ch, 0
-  br i1 %i.ci, label %bb.x, label %bb.u
+  br i1 %i.ci, label %8, label %bb.u
+
+8:                                                ; preds = %bb.r
+  %9 = bitcast i64 %7 to b64
+  br label %bb.x
 
 bb.s:                                             ; preds = %_ZN5osgeo4proj12_GLOBAL__N_119InstallSqliteLogger12GetSingletonEv.exit
   %i.cj = landingpad { ptr, i32 }
@@ -428,10 +433,10 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   store ptr null, ptr %i.o, align 8, !tbaa !20
   br label %bb.x
 
-bb.x:                                             ; preds = %bb.r, %bb.w
-  %storemerge = phi ptr [ null, %bb.w ], [ %i.o, %bb.r ]
-  %i.cq = phi ptr [ %i.o, %bb.w ], [ null, %bb.r ] ; 4 uses
-  store ptr %storemerge, ptr %0, align 8, !tbaa !22
+bb.x:                                             ; preds = %bb.w, %8
+  %storemerge = phi b64 [ 0, %bb.w ], [ %9, %8 ]
+  %i.cq = phi ptr [ %i.o, %bb.w ], [ null, %8 ]   ; 4 uses
+  store b64 %storemerge, ptr %0, align 8, !tbaa !22
   %i.cr = load ptr, ptr @_ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE, align 8 ; 2 uses
   store ptr %i.cr, ptr %5, align 8, !tbaa !9
   %i.cs = load ptr, ptr getelementptr inbounds nuw (i8, ptr @_ZTTNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEE, i64 24), align 8

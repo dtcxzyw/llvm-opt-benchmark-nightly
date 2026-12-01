@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %_ZN4node6crypto16Ke
   %i.t = load ptr, ptr %i.i, align 8
   %i.u = ptrtoint ptr %i.t to i64
   %i.v = add i64 %i.u, 648
-  %5 = inttoptr i64 %i.v to ptr
+  %5 = bitcast i64 %i.v to b64
   br label %bb.j
 
 bb.e:                                             ; preds = %_ZN4node6crypto16KeyPairGenTraitsINS0_14EcKeyGenTraitsEE9EncodeKeyEPNS_11EnvironmentEPNS0_16KeyPairGenConfigINS0_15EcKeyPairParamsEEE.exit.thread, %_ZN4node6crypto16KeyPairGenTraitsINS0_14EcKeyGenTraitsEE9EncodeKeyEPNS_11EnvironmentEPNS0_16KeyPairGenConfigINS0_15EcKeyPairParamsEEE.exit
@@ -231,11 +231,12 @@ bb.i:                                             ; preds = %bb.g
   %i.aa = add i64 %i.z, 648
   store i64 %i.aa, ptr %2, align 8
   %i.ab = call ptr @_ZNK2v88TryCatch9ExceptionEv(ptr noundef nonnull align 8 dereferenceable(41) %4) #28
+  %6 = bitcast ptr %i.ab to b64
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.d
-  %storemerge = phi ptr [ %i.ab, %bb.i ], [ %5, %bb.d ]
-  store ptr %storemerge, ptr %1, align 8
+  %storemerge = phi b64 [ %6, %bb.i ], [ %5, %bb.d ]
+  store b64 %storemerge, ptr %1, align 8
   call void @_ZN2v88TryCatchD1Ev(ptr noundef nonnull align 8 dead_on_return(41) dereferenceable(41) %4) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #28
   br label %bb.p

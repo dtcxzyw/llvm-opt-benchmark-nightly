@@ -205,8 +205,9 @@ bb.cb:                                            ; preds = %_ZN4mlir9TypedAttrC
   br i1 %i.uj, label %bb.cc, label %bb.cd
 
 bb.cc:                                            ; preds = %bb.cb
-  %i.uk = load i64, ptr %33, align 8, !tbaa !69
-  %i.ul = inttoptr i64 %i.uk to ptr               ; 2 uses
+  %i.uk = load i64, ptr %33, align 8              ; 2 uses
+  %i.ul = inttoptr i64 %i.uk to ptr
+  %65 = bitcast i64 %i.uk to b64
   br label %_ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit
 
 bb.cd:                                            ; preds = %bb.cb
@@ -220,19 +221,21 @@ bb.cd:                                            ; preds = %bb.cb
   %i.ut = getelementptr inbounds i8, ptr %i.us, i64 -16
   %i.uu = call ptr @_ZN4mlir5arith6SubIOp6createERNS_20ImplicitLocOpBuilderENS_5ValueES4_NS0_20IntegerOverflowFlagsE(ptr noundef nonnull align 8 dereferenceable(40) %11, ptr nonnull %i.up, ptr nonnull %i.ut, i32 noundef 0) #17
   %i.uv = getelementptr inbounds i8, ptr %i.uu, i64 -16
+  %66 = bitcast ptr %i.uv to b64
   br label %_ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit
 
 _ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit: ; preds = %bb.cc, %bb.cd
   %.sink = phi ptr [ %i.ul, %bb.cc ], [ %i.ur, %bb.cd ]
-  %storemerge.i = phi ptr [ %i.ul, %bb.cc ], [ %i.uv, %bb.cd ]
+  %storemerge.i = phi b64 [ %65, %bb.cc ], [ %66, %bb.cd ]
   store ptr %.sink, ptr %43, align 8, !tbaa !69
-  store ptr %storemerge.i, ptr %45, align 8, !tbaa !69
+  store b64 %storemerge.i, ptr %45, align 8, !tbaa !69
   %i.uw = icmp eq i32 %i.ii, 1
   br i1 %i.uw, label %bb.ce, label %bb.cf
 
 bb.ce:                                            ; preds = %_ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit
-  %i.ux = load i64, ptr %33, align 8, !tbaa !69
-  %i.uy = inttoptr i64 %i.ux to ptr               ; 2 uses
+  %i.ux = load i64, ptr %33, align 8              ; 2 uses
+  %i.uy = inttoptr i64 %i.ux to ptr
+  %67 = bitcast i64 %i.ux to b64
   br label %_ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit435
 
 bb.cf:                                            ; preds = %_ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit
@@ -246,13 +249,14 @@ bb.cf:                                            ; preds = %_ZZNK12_GLOBAL__N_1
   %i.vg = getelementptr inbounds i8, ptr %i.vf, i64 -16
   %i.vh = call ptr @_ZN4mlir5arith6SubIOp6createERNS_20ImplicitLocOpBuilderENS_5ValueES4_NS0_20IntegerOverflowFlagsE(ptr noundef nonnull align 8 dereferenceable(40) %11, ptr nonnull %i.vc, ptr nonnull %i.vg, i32 noundef 0) #17
   %i.vi = getelementptr inbounds i8, ptr %i.vh, i64 -16
+  %68 = bitcast ptr %i.vi to b64
   br label %_ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit435
 
 _ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit435: ; preds = %bb.ce, %bb.cf
   %.sink630 = phi ptr [ %i.uy, %bb.ce ], [ %i.ve, %bb.cf ]
-  %storemerge.i434 = phi ptr [ %i.uy, %bb.ce ], [ %i.vi, %bb.cf ]
+  %storemerge.i434 = phi b64 [ %67, %bb.ce ], [ %68, %bb.cf ]
   store ptr %.sink630, ptr %42, align 8, !tbaa !69
-  store ptr %storemerge.i434, ptr %44, align 8, !tbaa !69
+  store b64 %storemerge.i434, ptr %44, align 8, !tbaa !69
   br label %bb.cg
 
 bb.cg:                                            ; preds = %_ZZNK12_GLOBAL__N_122GenericResizeConverter15matchAndRewriteEN4mlir4tosa8ResizeOpERNS1_15PatternRewriterEENKUlRNS1_5ValueES7_S6_S6_S6_S6_iRNS1_20ImplicitLocOpBuilderEE0_clES7_S7_S6_S6_S6_S6_iS9_.exit435, %bb.ca
@@ -655,8 +659,7 @@ bb.b:                                             ; preds = %bb.a
   store i64 %i.c, ptr %1, align 8, !tbaa !69
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !1300, !nonnull !88, !align !152
-  %9 = load i64, ptr %i.e, align 8, !tbaa !69
-  %10 = inttoptr i64 %9 to ptr
+  %9 = load b64, ptr %i.e, align 8, !tbaa !69
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -683,11 +686,12 @@ bb.c:                                             ; preds = %bb.a
   %i.w = getelementptr inbounds i8, ptr %i.v, i64 -16
   %i.x = tail call ptr @_ZN4mlir5arith6DivFOp6createERNS_20ImplicitLocOpBuilderENS_5ValueES4_NS0_13FastMathFlagsE(ptr noundef nonnull align 8 dereferenceable(40) %8, ptr nonnull %i.t, ptr nonnull %i.w, i32 noundef 0) #17
   %i.y = getelementptr inbounds i8, ptr %i.x, i64 -16
+  %10 = bitcast ptr %i.y to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %storemerge = phi ptr [ %i.y, %bb.c ], [ %10, %bb.b ]
-  store ptr %storemerge, ptr %2, align 8, !tbaa !69
+  %storemerge = phi b64 [ %10, %bb.c ], [ %9, %bb.b ]
+  store b64 %storemerge, ptr %2, align 8, !tbaa !69
   ret void
 }
 
@@ -1090,17 +1094,17 @@ bb.o:                                             ; preds = %bb.n
   %i.cg = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.ch = call { ptr, ptr } @_ZN4mlir7Builder10getF32TypeEv(ptr noundef nonnull align 8 dereferenceable(8) %i.cg) #17
   %i.ci = extractvalue { ptr, ptr } %i.ch, 0
-  %64 = ptrtoint ptr %i.ci to i64
+  %64 = bitcast ptr %i.ci to b64
   br label %bb.q
 
 bb.p:                                             ; preds = %bb.n, %.thread.i
-  %65 = load i64, ptr %13, align 8, !tbaa !84
+  %65 = load b64, ptr %13, align 8, !tbaa !84
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o
   %i.cj = phi i1 [ false, %bb.p ], [ true, %bb.o ]
-  %storemerge.i = phi i64 [ %65, %bb.p ], [ %64, %bb.o ]
-  store i64 %storemerge.i, ptr %15, align 8, !tbaa !84
+  %storemerge.i = phi b64 [ %65, %bb.p ], [ %64, %bb.o ]
+  store b64 %storemerge.i, ptr %15, align 8, !tbaa !84
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #17
   %i.ck = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 2 uses
   store ptr %i.ck, ptr %16, align 8, !tbaa !64

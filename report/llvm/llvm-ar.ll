@@ -202,20 +202,22 @@ bb.a:
   %i.f = load i8, ptr %i.e, align 8
   %i.g = and i8 %i.f, -2
   store i8 %i.g, ptr %i.e, align 8
-  %5 = load i64, ptr %3, align 8, !tbaa !170
+  %5 = load b64, ptr %3, align 8, !tbaa !170
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %bb.a
   %i.h = load i64, ptr %3, align 8, !tbaa !53, !noalias !171
+  %6 = inttoptr i64 %i.h to ptr
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.j = load i8, ptr %i.i, align 8
   %i.k = or i8 %i.j, 1
   store i8 %i.k, ptr %i.i, align 8
+  %7 = bitcast ptr %6 to b64
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEED2Ev.exit
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEED2Ev.exit: ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, %.thread
-  %storemerge = phi i64 [ %5, %.thread ], [ %i.h, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !50
+  %storemerge = phi b64 [ %5, %.thread ], [ %7, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !50
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #25
   ret void
 }
@@ -618,9 +620,9 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load i8, ptr %i.c, align 8, !noalias !664
   %i.e = trunc i8 %i.d to i1
   %i.f = load i64, ptr %4, align 8, !tbaa !50, !noalias !664 ; 2 uses
-  %7 = inttoptr i64 %i.f to ptr                   ; 6 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #25, !noalias !664
   call void @llvm.lifetime.end.p0(ptr nonnull %5)
+  %7 = inttoptr i64 %i.f to ptr                   ; 6 uses
   br i1 %i.e, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEE9takeErrorEv.exit, label %bb.d
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEE9takeErrorEv.exit: ; preds = %bb.b
@@ -676,17 +678,17 @@ _ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i: ; preds 
   %not..i = xor i1 %i.t, true
   %or.cond17.v.i = zext i1 %not..i to i32
   %or.cond17.not.i = icmp eq i32 %i.u, %or.cond17.v.i
-  br i1 %or.cond17.not.i, label %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i, label %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.thread.i
+  br i1 %or.cond17.not.i, label %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit, label %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.thread.i
 
 _ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.thread.i: ; preds = %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i, %switch.early.test.i.i.i
-  br label %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i
+  br label %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit
 
-_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit: ; preds = %bb.d
+_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit: ; preds = %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.thread.i, %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i, %bb.d
+  %.0 = phi i1 [ false, %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i ], [ true, %bb.d ], [ true, %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.thread.i ] ; 2 uses
   %.not.i1.i = icmp eq i64 %i.f, 0
   br i1 %.not.i1.i, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEED2Ev.exit, label %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i
 
-_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i: ; preds = %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i, %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.thread.i, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit
-  %.015 = phi i1 [ true, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit ], [ false, %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i ], [ true, %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.thread.i ]
+_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i: ; preds = %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit
   %i.v = load ptr, ptr %7, align 8, !tbaa !35
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 8
   %i.x = load ptr, ptr %i.w, align 8
@@ -694,7 +696,7 @@ _ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.sp
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEED2Ev.exit
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEED2Ev.exit: ; preds = %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.thread17, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit, %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i
-  %.016 = phi i1 [ true, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit ], [ %.015, %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i ], [ true, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.thread17 ]
+  %.016 = phi i1 [ true, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.thread17 ], [ %.0, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit ], [ %.0, %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i ]
   call void @_ZN4llvm11LLVMContextD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %6) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
   br label %bb.f
@@ -1097,10 +1099,10 @@ bb.as:                                            ; preds = %bb.ar
   call void @_ZN4llvm6object12createBinaryENS_15MemoryBufferRefEPNS_11LLVMContextEb(ptr dead_on_unwind nonnull writable sret(%"class.llvm::Expected") align 8 %26, ptr noundef nonnull byval(%"class.llvm::MemoryBufferRef") align 8 %27, ptr noundef nonnull %28, i1 noundef zeroext true) #25, !noalias !819
   %i.mj = load i8, ptr %i.cc, align 8, !noalias !819
   %i.mk = trunc i8 %i.mj to i1
-  %i.ml = load i64, ptr %26, align 8, !tbaa !50, !noalias !819 ; 3 uses
-  %99 = inttoptr i64 %i.ml to ptr                 ; 15 uses
+  %i.ml = load i64, ptr %26, align 8, !tbaa !50, !noalias !819 ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #25, !noalias !819
   call void @llvm.lifetime.end.p0(ptr nonnull %27)
+  %99 = inttoptr i64 %i.ml to ptr                 ; 15 uses
   br i1 %i.mk, label %_ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEE9takeErrorEv.exit.i.i, label %bb.ay
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_6object6BinaryESt14default_deleteIS3_EEE9takeErrorEv.exit.i.i: ; preds = %bb.as
@@ -1211,7 +1213,7 @@ bb.ay:                                            ; preds = %bb.as
   %i.nx = load i32, ptr @_ZL7BitMode, align 4, !tbaa !62
   %i.ny = and i32 %i.nx, -2
   %or.cond.i.i.i = icmp eq i32 %i.ny, 2
-  br i1 %or.cond.i.i.i, label %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a, label %bb.az
+  br i1 %or.cond.i.i.i, label %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
   %i.nz = getelementptr inbounds nuw i8, ptr %99, i64 8
@@ -1222,7 +1224,7 @@ bb.az:                                            ; preds = %bb.ay
   br i1 %spec.select.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i, label %switch.early.test.i.i.i.i.i
 
 switch.early.test.i.i.i.i.i:                      ; preds = %bb.az
-  switch i32 %.fr3.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.critedge.i [
+  switch i32 %.fr3.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i [
     i32 5, label %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i
     i32 3, label %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i
     i32 2, label %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i
@@ -1237,17 +1239,31 @@ _ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i: ; pr
   %not..i.i.i = xor i1 %i.of, true
   %or.cond17.v.i.i.i = zext i1 %not..i.i.i to i32
   %or.cond17.not.i.i.i = icmp eq i32 %i.og, %or.cond17.v.i.i.i
-  br i1 %or.cond17.not.i.i.i, label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.i, label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.critedge.i
+  br i1 %or.cond17.not.i.i.i, label %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a, label %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i
 
-_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a: ; preds = %bb.ay
+_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i: ; preds = %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i, %switch.early.test.i.i.i.i.i, %bb.ay
+  %.not.i1.i.i132.i = icmp eq i64 %i.ml, 0
+  br i1 %.not.i1.i.i132.i, label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.sink.split.i, label %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i.i.i
+
+_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a: ; preds = %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i
   %.not.i1.i.i132.i.a = icmp eq i64 %i.ml, 0
-  br i1 %.not.i1.i.i132.i.a, label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.sink.split.i, label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.critedge.i
+  br i1 %.not.i1.i.i132.i.a, label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.i, label %_ZN4llvmplERKNS_5TwineES2_.exit15.i.critedge.i
 
-_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.i: ; preds = %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i
+_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i.i.i: ; preds = %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i
   %100 = load ptr, ptr %99, align 8, !tbaa !35
   %101 = getelementptr inbounds nuw i8, ptr %100, i64 8
   %102 = load ptr, ptr %101, align 8
   call void %102(ptr noundef nonnull align 8 dereferenceable(8) %99) #25, !inline_history !742
+  br label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.sink.split.i
+
+_ZN4llvmplERKNS_5TwineES2_.exit15.i.critedge.i:   ; preds = %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a
+  %103 = load ptr, ptr %99, align 8, !tbaa !35
+  %104 = getelementptr inbounds nuw i8, ptr %103, i64 8
+  %105 = load ptr, ptr %104, align 8
+  call void %105(ptr noundef nonnull align 8 dereferenceable(8) %99) #25, !inline_history !742
+  br label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.i
+
+_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.i: ; preds = %_ZN4llvmplERKNS_5TwineES2_.exit15.i.critedge.i, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a
   call void @_ZN4llvm11LLVMContextD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %28) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %30) #25
@@ -1286,14 +1302,7 @@ bb.bb:                                            ; preds = %_ZL16isValidInBitMo
   store ptr %i.oq, ptr %i.ol, align 8, !tbaa !89
   br label %_ZNKSt14default_deleteIN4llvm12MemoryBufferEEclEPS1_.exit.i.i.i.i
 
-_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.critedge.i: ; preds = %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a, %_ZN4llvm8dyn_castINS_6object12SymbolicFileENS1_6BinaryEEEDcPT0_.exit.i.i.i, %switch.early.test.i.i.i.i.i
-  %103 = load ptr, ptr %99, align 8, !tbaa !35
-  %104 = getelementptr inbounds nuw i8, ptr %103, i64 8
-  %105 = load ptr, ptr %104, align 8
-  call void %105(ptr noundef nonnull align 8 dereferenceable(8) %99) #25, !inline_history !742
-  br label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.sink.split.i
-
-_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.sink.split.i: ; preds = %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.critedge.i, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i.a, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.thread17.i.i
+_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.sink.split.i: ; preds = %_ZNSt10unique_ptrIN4llvm6object6BinaryESt14default_deleteIS2_EED2Ev.exit.sink.split.i.i.i, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.i.i, %_ZL16isValidInBitModeRN4llvm6object6BinaryE.exit.thread17.i.i
   call void @_ZN4llvm11LLVMContextD1Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %28) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %28) #25
   br label %_ZL16isValidInBitModeIN4llvm16NewArchiveMemberEEbRKT_.exit.thread.i

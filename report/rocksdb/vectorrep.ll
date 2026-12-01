@@ -204,15 +204,18 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !90
+  %1 = ptrtoint ptr %i.h to i64
+  %2 = bitcast i64 %1 to b64
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds i8, ptr %i.e, i64 -8
+  %3 = bitcast ptr %i.i to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %storemerge = phi ptr [ %i.i, %bb.c ], [ %i.h, %bb.b ]
-  store ptr %storemerge, ptr %i.a, align 8, !tbaa !90
+  %storemerge = phi b64 [ %3, %bb.c ], [ %2, %bb.b ]
+  store b64 %storemerge, ptr %i.a, align 8, !tbaa !90
   ret void
 }
 

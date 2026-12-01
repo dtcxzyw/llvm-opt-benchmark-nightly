@@ -205,7 +205,7 @@ _RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
   %.sroa.03.1.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i, %bb.o ], [ 0, %bb.g ], [ 0, %bb.j ], [ 0, %bb.i ], [ 0, %bb.k ], [ 0, %bb.l ], [ %i.ai, %bb.m ]
   %.sroa.02.0.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i, %bb.o ], [ %.sroa.011.0.copyload.i.i.i, %bb.g ], [ 0, %bb.j ], [ %i.t, %bb.i ], [ %i.ab, %bb.k ], [ %i.ad, %bb.l ], [ %.sroa.011.0.copyload.i.i.i, %bb.m ]
   %.sroa.0.0.i.i.i = phi i64 [ %spec.select.i.i.i, %bb.o ], [ %i.f, %bb.g ], [ %i.f, %bb.j ], [ %i.f, %bb.i ], [ %i.f, %bb.k ], [ %i.f, %bb.l ], [ %i.f, %bb.m ]
-  %3 = inttoptr i64 %.sroa.02.0.i.i.i to ptr
+  %3 = bitcast i64 %.sroa.02.0.i.i.i to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECs45bxiIjzMqg_5salsa.exit
 
 bb.p:                                             ; preds = %bb.b
@@ -214,13 +214,14 @@ bb.p:                                             ; preds = %bb.b
 
 bb.q:                                             ; preds = %bb.b
   %i.ap = extractvalue { ptr, i64 } %i.b, 1
+  %4 = bitcast ptr %i.c to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECs45bxiIjzMqg_5salsa.exit
 
 _RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECs45bxiIjzMqg_5salsa.exit: ; preds = %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i, %bb.q
   %.sroa.4.0.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.ap, %bb.q ]
   %.sroa.3.0.i = phi i64 [ %.sroa.03.1.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %2, %bb.q ]
-  %.sroa.0.0.i = phi ptr [ %3, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.c, %bb.q ]
-  store ptr %.sroa.0.0.i, ptr %0, align 8, !alias.scope !9589
+  %.sroa.0.0.i = phi b64 [ %3, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %4, %bb.q ]
+  store b64 %.sroa.0.0.i, ptr %0, align 8, !alias.scope !9589
   %.sroa.3.0..sroa_idx2.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.3.0.i, ptr %.sroa.3.0..sroa_idx2.i, align 8, !alias.scope !9589
   %.sroa.4.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -473,18 +474,21 @@ bb.f:                                             ; preds = %bb.t, %bb.r, %bb.q,
   %i.l = icmp ult i64 %.sroa.0.0.i.i.i, -2882303761517117440
   tail call void @llvm.assume(i1 %i.l)
   tail call void @_RNvCs9wFQrvczXsK_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.5.023, i64 noundef %.sroa.0.024, i64 noundef range(i64 1, -9223372036854775807) 1) #61, !noalias !9646
-  %2 = inttoptr i64 %.sroa.02.0.i.i.i to ptr
-  br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newNtNtCscdodAO9FK5_5alloc6string6StringECs45bxiIjzMqg_5salsa.exit
+  br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr11from_string.exit.i
+
+2:                                                ; preds = %bb.g
+  %3 = or disjoint i64 %.sroa.0.024, -2882303761517117440
+  %4 = ptrtoint ptr %.sroa.5.023 to i64
+  br label %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr11from_string.exit.i
 
 bb.g:                                             ; preds = %.thread18, %bb.e
   %.sroa.0.024 = phi i64 [ %i.e, %.thread18 ], [ %i.a, %bb.e ] ; 2 uses
   %.sroa.5.023 = phi ptr [ %i.g, %.thread18 ], [ %i.c, %bb.e ] ; 13 uses
-  %3 = or disjoint i64 %.sroa.0.024, -2882303761517117440
   %i.m = icmp sgt i64 %i.e, -1
   tail call void @llvm.assume(i1 %i.m)
   %i.n = icmp samesign ult i64 %i.e, 25
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.023) ]
-  br i1 %i.n, label %bb.h, label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newNtNtCscdodAO9FK5_5alloc6string6StringECs45bxiIjzMqg_5salsa.exit
+  br i1 %i.n, label %bb.h, label %2
 
 bb.h:                                             ; preds = %bb.g
   %i.o = shl nuw nsw i64 %i.e, 56
@@ -574,11 +578,18 @@ bb.t:                                             ; preds = %bb.s, %bb.j
   %spec.select.i.i.i = or i64 %.sroa.0.1.i.i.i, %i.ay
   br label %bb.f
 
-_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newNtNtCscdodAO9FK5_5alloc6string6StringECs45bxiIjzMqg_5salsa.exit: ; preds = %bb.c, %bb.e, %bb.f, %bb.g
-  %.sroa.021.047.i = phi ptr [ null, %bb.e ], [ %2, %bb.f ], [ %.sroa.5.023, %bb.g ], [ null, %bb.c ]
-  %.sroa.6.046.i = phi i64 [ 0, %bb.e ], [ %.sroa.03.1.i.i.i, %bb.f ], [ %i.e, %bb.g ], [ 0, %bb.c ]
-  %.sroa.9.045.i = phi i64 [ -4611686018427387904, %bb.e ], [ %.sroa.0.0.i.i.i, %bb.f ], [ %3, %bb.g ], [ -4611686018427387904, %bb.c ]
-  store ptr %.sroa.021.047.i, ptr %0, align 8, !alias.scope !9645
+_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr11from_string.exit.i: ; preds = %2, %bb.f
+  %.sroa.9.0.i = phi i64 [ %3, %2 ], [ %.sroa.0.0.i.i.i, %bb.f ]
+  %.sroa.6.0.i = phi i64 [ %i.e, %2 ], [ %.sroa.03.1.i.i.i, %bb.f ]
+  %.sroa.021.0.i = phi i64 [ %4, %2 ], [ %.sroa.02.0.i.i.i, %bb.f ]
+  %5 = bitcast i64 %.sroa.021.0.i to b64
+  br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newNtNtCscdodAO9FK5_5alloc6string6StringECs45bxiIjzMqg_5salsa.exit
+
+_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newNtNtCscdodAO9FK5_5alloc6string6StringECs45bxiIjzMqg_5salsa.exit: ; preds = %bb.c, %bb.e, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr11from_string.exit.i
+  %.sroa.021.047.i = phi b64 [ %5, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr11from_string.exit.i ], [ 0, %bb.e ], [ 0, %bb.c ]
+  %.sroa.6.046.i = phi i64 [ %.sroa.6.0.i, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr11from_string.exit.i ], [ 0, %bb.e ], [ 0, %bb.c ]
+  %.sroa.9.045.i = phi i64 [ %.sroa.9.0.i, %_RNvMs0_NtCsg7m2K3K1Fzf_11compact_str4reprNtB5_4Repr11from_string.exit.i ], [ -4611686018427387904, %bb.e ], [ -4611686018427387904, %bb.c ]
+  store b64 %.sroa.021.047.i, ptr %0, align 8, !alias.scope !9645
   %.sroa.3.0..sroa_idx2.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.6.046.i, ptr %.sroa.3.0..sroa_idx2.i, align 8, !alias.scope !9645
   %.sroa.4.0..sroa_idx4.i = getelementptr inbounds nuw i8, ptr %0, i64 16

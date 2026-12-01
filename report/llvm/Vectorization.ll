@@ -205,7 +205,7 @@ declare noundef i32 @_ZN4mlir6linalg8LinalgOp11getNumLoopsEv(ptr noundef nonnull
 define dso_local ptr @_ZN18VectorizationState18getOrCreateMaskForERN4mlir12RewriterBaseEPNS0_9OperationENS0_6linalg8LinalgOpESt8optionalINS0_9AffineMapEE(ptr noundef nonnull align 8 dereferenceable(305) %0, ptr noundef nonnull align 8 dereferenceable(40) %1, ptr noundef %2, ptr %3, ptr %4, ptr nofree noundef readonly byval(%"class.std::optional") align 8 captures(none) %5) local_unnamed_addr #0 align 2 {
 bb.a:
   %6 = alloca %"class.mlir::linalg::LinalgOp", align 8 ; 4 uses
-  %7 = alloca %"class.mlir::AffineMap", align 8   ; 7 uses
+  %7 = alloca %"class.mlir::AffineMap", align 8   ; 8 uses
   %8 = alloca %"class.llvm::SmallVector", align 8 ; 8 uses
   %9 = alloca %"class.mlir::VectorType", align 8  ; 6 uses
   %10 = alloca %"class.llvm::SmallVector.0", align 8 ; 7 uses
@@ -228,7 +228,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %12 = load i64, ptr %5, align 8, !tbaa !108
+  %12 = load ptr, ptr %5, align 8, !tbaa !108
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
@@ -236,12 +236,11 @@ bb.d:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !109
   %i.j = call ptr @_ZN4mlir9AffineMap22getMultiDimIdentityMapEjPNS_11MLIRContextE(i32 noundef %i.g, ptr noundef %i.i) #20
-  %13 = ptrtoint ptr %i.j to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %14 = phi i64 [ %12, %bb.c ], [ %13, %bb.d ]    ; 3 uses
-  store i64 %14, ptr %7, align 8
+  %13 = phi ptr [ %12, %bb.c ], [ %i.j, %bb.d ]   ; 4 uses
+  store ptr %13, ptr %7, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 256 ; 4 uses
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !110, !noalias !331 ; 3 uses
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 264
@@ -249,11 +248,11 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 276
   %i.p = load i32, ptr %i.o, align 4, !tbaa !112, !noalias !331 ; 4 uses
   %i.q = icmp eq i32 %i.p, 0
-  %15 = inttoptr i64 %14 to ptr                   ; 4 uses
   br i1 %i.q, label %.loopexit.i.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.r = add i32 %i.p, -1                         ; 2 uses
+  %14 = ptrtoint ptr %13 to i64
   %i.s = xor i64 %14, -49064778989728563          ; 2 uses
   %i.t = lshr i64 %i.s, 30
   %i.u = xor i64 %i.t, %i.s
@@ -279,7 +278,7 @@ bb.f:                                             ; preds = %bb.e
   %.01419.i.i.i.i = phi i32 [ %i.ao, %bb.g ], [ %i.ac, %bb.f ]
   %i.al = getelementptr inbounds nuw [16 x i8], ptr %i.l, i64 %i.ak ; 2 uses
   %.sroa.0.0.copyload.i.i.i.i = load ptr, ptr %i.al, align 8, !tbaa !108, !noalias !332
-  %i.am = icmp eq ptr %.sroa.0.0.copyload.i.i.i.i, %15
+  %i.am = icmp eq ptr %.sroa.0.0.copyload.i.i.i.i, %13
   br i1 %i.am, label %_ZN4llvm12DenseMapBaseINS_8DenseMapIN4mlir9AffineMapENS2_5ValueENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEES3_S4_S6_S9_E4findERKS3_.exit.loopexit, label %bb.g, !prof !34
 
 bb.g:                                             ; preds = %.lr.ph.i.i.i.i
@@ -322,11 +321,13 @@ bb.i:                                             ; preds = %_ZN4llvm12DenseMapB
   %i.bd = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.be = load i32, ptr %i.bd, align 8, !tbaa !26
   %i.bf = zext i32 %i.be to i64
-  call void @_ZN4mlir19applyPermutationMapIlEEN4llvm11SmallVectorIT_Xsr42CalculateSmallVectorDefaultInlinedElementsIS3_EE5valueEEENS_9AffineMapENS1_8ArrayRefIS3_EE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::SmallVector") align 8 %8, ptr %15, ptr %i.bc, i64 %i.bf)
+  call void @_ZN4mlir19applyPermutationMapIlEEN4llvm11SmallVectorIT_Xsr42CalculateSmallVectorDefaultInlinedElementsIS3_EE5valueEEENS_9AffineMapENS1_8ArrayRefIS3_EE(ptr dead_on_unwind nonnull writable sret(%"class.llvm::SmallVector") align 8 %8, ptr %13, ptr %i.bc, i64 %i.bf)
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #20
   %i.bg = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.bh = call ptr @_ZN4mlir7Builder9getI1TypeEv(ptr noundef nonnull align 8 dereferenceable(8) %i.bg) #20
-  %i.bi = call ptr @_ZNK18VectorizationState19getCanonicalVecTypeEN4mlir4TypeESt8optionalINS0_9AffineMapEE(ptr noundef nonnull align 8 dereferenceable(305) %0, ptr %i.bh, ptr %15, i8 1)
+  %15 = load i64, ptr %7, align 8
+  %16 = inttoptr i64 %15 to ptr                   ; 2 uses
+  %i.bi = call ptr @_ZNK18VectorizationState19getCanonicalVecTypeEN4mlir4TypeESt8optionalINS0_9AffineMapEE(ptr noundef nonnull align 8 dereferenceable(305) %0, ptr %i.bh, ptr %16, i8 1)
   store ptr %i.bi, ptr %9, align 8
   %i.bj = call { ptr, i64 } @_ZNK4mlir10VectorType8getShapeEv(ptr noundef nonnull align 8 dereferenceable(8) %9) #20 ; 2 uses
   %i.bk = extractvalue { ptr, i64 } %i.bj, 0
@@ -433,7 +434,7 @@ bb.l:                                             ; preds = %"_ZN4llvm6all_ofINS
   br label %bb.o
 
 bb.m:                                             ; preds = %"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_11SmallVectorIlLj6EEENS_8ArrayRefIlEEEEEZN18VectorizationState18getOrCreateMaskForERN4mlir12RewriterBaseEPNSB_9OperationENSB_6linalg8LinalgOpESt8optionalINSB_9AffineMapEEE3$_0EEbOT_T0_.exit._crit_edge", %_ZN4llvmeqIlEEbRKNS_15SmallVectorImplIT_EENS_8ArrayRefIS2_EE.exit.thread52
-  %.sroa.04.0.copyload = phi ptr [ %.sroa.04.0.copyload.pre, %"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_11SmallVectorIlLj6EEENS_8ArrayRefIlEEEEEZN18VectorizationState18getOrCreateMaskForERN4mlir12RewriterBaseEPNSB_9OperationENSB_6linalg8LinalgOpESt8optionalINSB_9AffineMapEEE3$_0EEbOT_T0_.exit._crit_edge" ], [ %15, %_ZN4llvmeqIlEEbRKNS_15SmallVectorImplIT_EENS_8ArrayRefIS2_EE.exit.thread52 ]
+  %.sroa.04.0.copyload = phi ptr [ %.sroa.04.0.copyload.pre, %"_ZN4llvm6all_ofINS_6detail5zippyINS1_12zip_shortestEJRNS_11SmallVectorIlLj6EEENS_8ArrayRefIlEEEEEZN18VectorizationState18getOrCreateMaskForERN4mlir12RewriterBaseEPNSB_9OperationENSB_6linalg8LinalgOpESt8optionalINSB_9AffineMapEEE3$_0EEbOT_T0_.exit._crit_edge" ], [ %16, %_ZN4llvmeqIlEEbRKNS_15SmallVectorImplIT_EENS_8ArrayRefIS2_EE.exit.thread52 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #20
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !27
@@ -836,16 +837,16 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.07.0.copyload = load ptr, ptr %6, align 8, !tbaa !116
   %i.p = call { ptr, ptr } @_ZNK4mlir10ShapedType9cloneWithESt8optionalIN4llvm8ArrayRefIlEEENS_4TypeE(ptr noundef nonnull align 8 dereferenceable(16) %8, ptr noundef nonnull byval(%"class.std::optional.2070") align 8 %9, ptr %.sroa.07.0.copyload) #20
   %i.q = extractvalue { ptr, ptr } %i.p, 0
-  %12 = ptrtoint ptr %i.q to i64
+  %12 = bitcast ptr %i.q to b64
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  %13 = load i64, ptr %6, align 8, !tbaa !116
+  %13 = load b64, ptr %6, align 8, !tbaa !116
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %storemerge = phi i64 [ %13, %bb.d ], [ %12, %bb.c ]
-  store i64 %storemerge, ptr %7, align 8, !tbaa !116
+  %storemerge = phi b64 [ %13, %bb.d ], [ %12, %bb.c ]
+  store b64 %storemerge, ptr %7, align 8, !tbaa !116
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #20
   %.sroa.0.0.copyload.i21 = load ptr, ptr %5, align 8, !tbaa !116
   %i.r = load ptr, ptr %.sroa.0.0.copyload.i21, align 8, !tbaa !141

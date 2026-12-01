@@ -202,7 +202,7 @@ _RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
   %.sroa.03.1.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i, %bb.adn ], [ 0, %bb.adf ], [ 0, %bb.adi ], [ 0, %bb.adh ], [ 0, %bb.adj ], [ 0, %bb.adk ], [ %i.dbk, %bb.adl ]
   %.sroa.02.0.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i, %bb.adn ], [ %.sroa.011.0.copyload.i.i.i, %bb.adf ], [ 0, %bb.adi ], [ %i.dav, %bb.adh ], [ %i.dbd, %bb.adj ], [ %i.dbf, %bb.adk ], [ %.sroa.011.0.copyload.i.i.i, %bb.adl ]
   %.sroa.0.0.i.i.i1281 = phi i64 [ %spec.select.i.i.i, %bb.adn ], [ %i.dah, %bb.adf ], [ %i.dah, %bb.adi ], [ %i.dah, %bb.adh ], [ %i.dah, %bb.adj ], [ %i.dah, %bb.adk ], [ %i.dah, %bb.adl ]
-  %2 = inttoptr i64 %.sroa.02.0.i.i.i to ptr
+  %2 = bitcast i64 %.sroa.02.0.i.i.i to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECs2O29vuvTAEJ_14ty_python_core.exit
 
 bb.ado:                                           ; preds = %bb.ada
@@ -211,18 +211,20 @@ bb.ado:                                           ; preds = %bb.ada
 
 bb.adp:                                           ; preds = %bb.ada
   %i.dbr = extractvalue { ptr, i64 } %i.dad, 1
+  %3 = bitcast ptr %i.dae to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECs2O29vuvTAEJ_14ty_python_core.exit
 
 _RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECs2O29vuvTAEJ_14ty_python_core.exit: ; preds = %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i, %bb.adp
   %.sroa.4.0.i = phi i64 [ %.sroa.0.0.i.i.i1281, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.dbr, %bb.adp ] ; 4 uses
   %.sroa.3.0.i = phi i64 [ %.sroa.03.1.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %.sroa.0.0.i1278, %bb.adp ]
-  %.sroa.0.0.i1280 = phi ptr [ %2, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.dae, %bb.adp ] ; 3 uses
+  %.sroa.0.0.i1280 = phi b64 [ %2, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %3, %bb.adp ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ju)
-  store ptr %.sroa.0.0.i1280, ptr %i.ju, align 8
+  store b64 %.sroa.0.0.i1280, ptr %i.ju, align 8
   store i64 %.sroa.3.0.i, ptr %.sroa.51771.0..sroa_idx, align 8
   store i64 %.sroa.4.0.i, ptr %.sroa.61772.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.jt)
   %i.dbs = lshr i64 %.sroa.4.0.i, 56              ; 2 uses
+  %4 = bitcast b64 %.sroa.0.0.i1280 to ptr        ; 2 uses
   invoke void @_RNvMNtCsfDzkztWVnn_18ty_module_resolver11module_nameNtB2_10ModuleName9ancestors(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.jt, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.ju)
           to label %bb.adt unwind label %bb.adr
 
@@ -239,7 +241,7 @@ bb.adr:                                           ; preds = %bb.adt, %_RINvMCsg7
   br i1 %i.dbw, label %bb.ads, label %common.resume, !prof !8
 
 bb.ads:                                           ; preds = %bb.adr
-  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i1280, i64 noundef %.sroa.4.0.i)
+  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %4, i64 noundef %.sroa.4.0.i)
           to label %common.resume unwind label %bb.ev, !noalias !2588
 
 bb.adt:                                           ; preds = %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECs2O29vuvTAEJ_14ty_python_core.exit
@@ -252,7 +254,7 @@ bb.adu:                                           ; preds = %bb.adt
   br i1 %i.dbx, label %bb.adv, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECs2O29vuvTAEJ_14ty_python_core.exit1283, !prof !8
 
 bb.adv:                                           ; preds = %bb.adu
-  call void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i1280, i64 noundef %.sroa.4.0.i), !noalias !2589
+  call void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %4, i64 noundef %.sroa.4.0.i), !noalias !2589
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECs2O29vuvTAEJ_14ty_python_core.exit1283
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECs2O29vuvTAEJ_14ty_python_core.exit1283: ; preds = %bb.adu, %bb.adv
