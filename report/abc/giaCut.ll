@@ -1,8 +1,8 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/abc/original/giaCut?download=true
 inline.NumInlined: 647
 inline.NumDeleted: 136
-loop-unroll.NumCompletelyUnrolled: 8
-loop-unroll.NumRuntimeUnrolled: 30
+loop-unroll.NumCompletelyUnrolled: 9
+loop-unroll.NumRuntimeUnrolled: 29
 loop-unroll.NumUnrolled: 39
 begin_hunk_0_@Gia_ManMatchCones:bb.a
   call void @Gia_ManMatchProfileFunctions(ptr noundef %i.af, ptr noundef %i.t, ptr noundef %i.bi, ptr noundef %i.ar, i32 noundef %2)
@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.k = sext i32 %i.j to i64
   %i.l = getelementptr inbounds [8 x i8], ptr %.val39, i64 %i.k
   %i.m = tail call fastcc i32 @Abc_TtMinBase(ptr noundef %i.l, ptr noundef null, i32 noundef %1, i32 noundef %1)
-  %i.n = tail call noundef i32 @llvm.smax.i32(i32 %.045, i32 %i.m) ; 10 uses
+  %i.n = tail call noundef i32 @llvm.smax.i32(i32 %.045, i32 %i.m) ; 13 uses
   %i.o = add nuw nsw i32 %.03444, 1               ; 2 uses
   %exitcond.not = icmp eq i32 %i.o, %i.f
   br i1 %exitcond.not, label %.lr.ph49, label %bb.b, !llvm.loop !282
@@ -224,7 +224,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %smax56.i.i = tail call i32 @llvm.smax.i32(i32 %i.r, i32 1)
   %wide.trip.count57.i.i = zext nneg i32 %smax56.i.i to i64
   %.not48.i.i = icmp eq i32 %i.q, 31
-  %wide.trip.count.i = zext i32 %i.n to i64       ; 3 uses
+  %wide.trip.count.i = zext nneg i32 %i.n to i64
   %i.y = sext i32 %i.s to i64
   %i.z = shl nsw i64 %i.y, 3                      ; 2 uses
   br i1 %i.w, label %.lr.ph49.split.us, label %._crit_edge50
@@ -234,11 +234,11 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 
 .lr.ph.i.us.us.preheader:                         ; preds = %.lr.ph49.split.us
   %.val38.us.us.pre69 = load ptr, ptr %i.u, align 8, !tbaa !102
-  %xtraiter = and i64 %wide.trip.count.i, 1
-  %i.aa = icmp eq i32 %i.n, 1
-  %unroll_iter = and i64 %wide.trip.count.i, 2147483646
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  %lcmp.mod91 = trunc i32 %i.n to i1
+  %exitcond55.not.i.us.us = icmp eq i32 %i.n, 1
+  %i.aa = icmp eq i32 %i.n, 2
+  %exitcond55.not.i.us.us.2 = icmp eq i32 %i.n, 3
+  %lcmp.mod.not = icmp eq i32 %i.n, 4
+  %exitcond55.not.i.us.us.4 = icmp eq i32 %i.n, 5
   br label %.lr.ph.i.us.us
 
 .lr.ph.i.us.us:                                   ; preds = %.lr.ph.i.us.us.preheader, %Abc_TtSupportSize.exit.thread.us.us
@@ -248,66 +248,67 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.ab = shl i32 %.13546.us.us, %i.t
   %i.ac = sext i32 %i.ab to i64
   %i.ad = getelementptr inbounds [8 x i8], ptr %.val38.us.us, i64 %i.ac ; 2 uses
-  %i.ae = load i64, ptr %i.ad, align 8, !tbaa !77 ; 6 uses
-  br i1 %i.aa, label %Abc_TtHasVar.exit.us.i.us.us.epil.preheader, label %Abc_TtHasVar.exit.us.i.us.us
+  %i.ae = load i64, ptr %i.ad, align 8, !tbaa !77 ; 12 uses
+  %2 = lshr i64 %i.ae, 1
+  %3 = xor i64 %2, %i.ae
+  %.fr = freeze i64 %3
+  %4 = and i64 %.fr, 6148914691236517205
+  %.not17.us.i.us.us = icmp ne i64 %4, 0
+  %5 = zext i1 %.not17.us.i.us.us to i32          ; 2 uses
+  br i1 %exitcond55.not.i.us.us, label %Abc_TtSupportSize.exit.loopexit.us.us, label %Abc_TtHasVar.exit.us.i.us.us.1
 
-Abc_TtHasVar.exit.us.i.us.us:                     ; preds = %.lr.ph.i.us.us, %Abc_TtHasVar.exit.us.i.us.us
-  %indvars.iv51.i.us.us = phi i64 [ %indvars.iv.next52.i.us.us.1, %Abc_TtHasVar.exit.us.i.us.us ], [ 0, %.lr.ph.i.us.us ] ; 4 uses
-  %.022.us.i.us.us = phi i32 [ %spec.select.i.us.us.1.a, %Abc_TtHasVar.exit.us.i.us.us ], [ 0, %.lr.ph.i.us.us ]
-  %niter = phi i64 [ %niter.next.1, %Abc_TtHasVar.exit.us.i.us.us ], [ 0, %.lr.ph.i.us.us ]
-  %2 = trunc nuw nsw i64 %indvars.iv51.i.us.us to i32
-  %3 = shl nuw i32 1, %2
-  %4 = zext nneg i32 %3 to i64
-  %i.af = lshr i64 %i.ae, %4
-  %5 = getelementptr inbounds nuw [8 x i8], ptr @s_Truths6Neg, i64 %indvars.iv51.i.us.us
-  %6 = load i64, ptr %5, align 16, !tbaa !77
+Abc_TtHasVar.exit.us.i.us.us.1:                   ; preds = %.lr.ph.i.us.us
+  %6 = lshr i64 %i.ae, 2
+  %7 = xor i64 %6, %i.ae
+  %.fr90 = freeze i64 %7
+  %8 = and i64 %.fr90, 3689348814741910323
+  %.not17.us.i.us.us.1 = icmp ne i64 %8, 0
+  %9 = zext i1 %.not17.us.i.us.us.1 to i32
+  %spec.select.i.us.us.1 = add nuw nsw i32 %5, %9 ; 2 uses
+  br i1 %i.aa, label %Abc_TtSupportSize.exit.loopexit.us.us, label %Abc_TtHasVar.exit.us.i.us.us.2
+
+Abc_TtHasVar.exit.us.i.us.us.2:                   ; preds = %Abc_TtHasVar.exit.us.i.us.us.1
+  %10 = lshr i64 %i.ae, 4
+  %11 = xor i64 %10, %i.ae
+  %.fr91 = freeze i64 %11
+  %12 = and i64 %.fr91, 1085102592571150095
+  %.not17.us.i.us.us.2 = icmp ne i64 %12, 0
+  %13 = zext i1 %.not17.us.i.us.us.2 to i32
+  %spec.select.i.us.us.2 = add nuw nsw i32 %spec.select.i.us.us.1, %13 ; 2 uses
+  br i1 %exitcond55.not.i.us.us.2, label %Abc_TtSupportSize.exit.loopexit.us.us, label %Abc_TtHasVar.exit.us.i.us.us
+
+Abc_TtHasVar.exit.us.i.us.us:                     ; preds = %Abc_TtHasVar.exit.us.i.us.us.2
+  %i.af = lshr i64 %i.ae, 8
   %i.ag = xor i64 %i.af, %i.ae
-  %7 = and i64 %i.ag, %6
-  %.fr.us.i.us.us = freeze i64 %7
-  %.not17.us.i.us.us = icmp ne i64 %.fr.us.i.us.us, 0
-  %8 = zext i1 %.not17.us.i.us.us to i32
-  %spec.select.i.us.us = add nuw nsw i32 %.022.us.i.us.us, %8
-  %indvars.iv.next52.i.us.us = or disjoint i64 %indvars.iv51.i.us.us, 1 ; 2 uses
-  %9 = trunc nuw nsw i64 %indvars.iv.next52.i.us.us to i32
-  %10 = shl nuw i32 1, %9
-  %11 = zext nneg i32 %10 to i64
-  %12 = lshr i64 %i.ae, %11
-  %13 = getelementptr inbounds nuw [8 x i8], ptr @s_Truths6Neg, i64 %indvars.iv.next52.i.us.us
-  %14 = load i64, ptr %13, align 8, !tbaa !77
-  %15 = xor i64 %12, %i.ae
-  %i.ah = and i64 %15, %14
-  %.fr.us.i.us.us.1 = freeze i64 %i.ah
-  %.not17.us.i.us.us.1.a = icmp ne i64 %.fr.us.i.us.us.1, 0
+  %.fr.us.i.us.us = freeze i64 %i.ag
+  %i.ah = and i64 %.fr.us.i.us.us, 71777214294589695
+  %.not17.us.i.us.us.1.a = icmp ne i64 %i.ah, 0
   %i.ai = zext i1 %.not17.us.i.us.us.1.a to i32
-  %spec.select.i.us.us.1.a = add nuw nsw i32 %spec.select.i.us.us, %i.ai ; 3 uses
-  %indvars.iv.next52.i.us.us.1 = add nuw nsw i64 %indvars.iv51.i.us.us, 2 ; 2 uses
-  %niter.next.1 = add i64 %niter, 2               ; 2 uses
-  %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa, label %Abc_TtHasVar.exit.us.i.us.us, !llvm.loop !283
+  %spec.select.i.us.us.1.a = add nuw nsw i32 %spec.select.i.us.us.2, %i.ai ; 2 uses
+  br i1 %lcmp.mod.not, label %Abc_TtSupportSize.exit.loopexit.us.us, label %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa
 
 Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa:  ; preds = %Abc_TtHasVar.exit.us.i.us.us
-  br i1 %lcmp.mod.not, label %Abc_TtSupportSize.exit.loopexit.us.us, label %Abc_TtHasVar.exit.us.i.us.us.epil.preheader
+  %14 = lshr i64 %i.ae, 16
+  %15 = xor i64 %14, %i.ae
+  %.fr93 = freeze i64 %15
+  %16 = and i64 %.fr93, 281470681808895
+  %.not17.us.i.us.us.4 = icmp ne i64 %16, 0
+  %17 = zext i1 %.not17.us.i.us.us.4 to i32
+  %spec.select.i.us.us.4 = add nuw nsw i32 %spec.select.i.us.us.1.a, %17 ; 2 uses
+  br i1 %exitcond55.not.i.us.us.4, label %Abc_TtSupportSize.exit.loopexit.us.us, label %Abc_TtHasVar.exit.us.i.us.us.epil.preheader
 
-Abc_TtHasVar.exit.us.i.us.us.epil.preheader:      ; preds = %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa, %.lr.ph.i.us.us
-  %indvars.iv51.i.us.us.epil.init = phi i64 [ 0, %.lr.ph.i.us.us ], [ %indvars.iv.next52.i.us.us.1, %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa ] ; 2 uses
-  %.022.us.i.us.us.epil.init = phi i32 [ 0, %.lr.ph.i.us.us ], [ %spec.select.i.us.us.1.a, %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa ]
-  tail call void @llvm.assume(i1 %lcmp.mod91)
-  %16 = trunc nuw nsw i64 %indvars.iv51.i.us.us.epil.init to i32
-  %17 = shl nuw i32 1, %16
-  %18 = zext nneg i32 %17 to i64
-  %i.aj = lshr i64 %i.ae, %18
-  %19 = getelementptr inbounds nuw [8 x i8], ptr @s_Truths6Neg, i64 %indvars.iv51.i.us.us.epil.init
-  %20 = load i64, ptr %19, align 8, !tbaa !77
-  %i.ak = xor i64 %i.aj, %i.ae
-  %21 = and i64 %i.ak, %20
-  %.fr.us.i.us.us.epil = freeze i64 %21
+Abc_TtHasVar.exit.us.i.us.us.epil.preheader:      ; preds = %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa
+  %i.aj = lshr i64 %i.ae, 32
+  %.masked = and i64 %i.ae, 4294967295
+  %i.ak = xor i64 %i.aj, %.masked
+  %.fr.us.i.us.us.epil = freeze i64 %i.ak
   %.not17.us.i.us.us.epil = icmp ne i64 %.fr.us.i.us.us.epil, 0
   %i.al = zext i1 %.not17.us.i.us.us.epil to i32
-  %spec.select.i.us.us.epil = add nuw nsw i32 %.022.us.i.us.us.epil.init, %i.al
+  %spec.select.i.us.us.epil = add nuw nsw i32 %spec.select.i.us.us.4, %i.al
   br label %Abc_TtSupportSize.exit.loopexit.us.us
 
-Abc_TtSupportSize.exit.loopexit.us.us:            ; preds = %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa, %Abc_TtHasVar.exit.us.i.us.us.epil.preheader
-  %spec.select.i.us.us.lcssa = phi i32 [ %spec.select.i.us.us.1.a, %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa ], [ %spec.select.i.us.us.epil, %Abc_TtHasVar.exit.us.i.us.us.epil.preheader ]
+Abc_TtSupportSize.exit.loopexit.us.us:            ; preds = %Abc_TtHasVar.exit.us.i.us.us.epil.preheader, %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa, %Abc_TtHasVar.exit.us.i.us.us, %Abc_TtHasVar.exit.us.i.us.us.2, %Abc_TtHasVar.exit.us.i.us.us.1, %.lr.ph.i.us.us
+  %spec.select.i.us.us.lcssa = phi i32 [ %5, %.lr.ph.i.us.us ], [ %spec.select.i.us.us.1, %Abc_TtHasVar.exit.us.i.us.us.1 ], [ %spec.select.i.us.us.2, %Abc_TtHasVar.exit.us.i.us.us.2 ], [ %spec.select.i.us.us.1.a, %Abc_TtHasVar.exit.us.i.us.us ], [ %spec.select.i.us.us.4, %Abc_TtSupportSize.exit.loopexit.us.us.unr-lcssa ], [ %spec.select.i.us.us.epil, %Abc_TtHasVar.exit.us.i.us.us.epil.preheader ]
   %i.am = icmp samesign ult i32 %spec.select.i.us.us.lcssa, 3
   br i1 %i.am, label %Abc_TtSupportSize.exit.thread.us.us, label %bb.c
 
@@ -325,7 +326,7 @@ Abc_TtSupportSize.exit.thread.us.us:              ; preds = %bb.c, %Abc_TtSuppor
   %.1.us.us = phi i32 [ %i.aq, %bb.c ], [ %.03347.us.us, %Abc_TtSupportSize.exit.loopexit.us.us ] ; 2 uses
   %i.ar = add nuw nsw i32 %.13546.us.us, 1        ; 2 uses
   %exitcond68.not = icmp eq i32 %i.ar, %i.f
-  br i1 %exitcond68.not, label %._crit_edge50, label %.lr.ph.i.us.us, !llvm.loop !284
+  br i1 %exitcond68.not, label %._crit_edge50, label %.lr.ph.i.us.us, !llvm.loop !283
 
 .lr.ph49.split.us.split:                          ; preds = %.lr.ph49.split.us
   br i1 %.not48.i.i, label %._crit_edge50, label %.lr.ph.i.us
@@ -414,7 +415,7 @@ Abc_TtHasVar.exit.thread.i.us:                    ; preds = %._crit_edge.us.i.i.
   %i.bt = phi i32 [ %i.bs, %Abc_TtHasVar.exit.thread13.i.us ], [ %.022.i.us, %bb.g ], [ %.022.i.us, %.preheader.lr.ph.i.i.us ], [ %.022.i.us, %._crit_edge.us.i.i.us ] ; 2 uses
   %indvars.iv.next.i.us = add nuw nsw i64 %indvars.iv.i.us, 1 ; 2 uses
   %exitcond.not.i.us = icmp eq i64 %indvars.iv.next.i.us, %wide.trip.count.i
-  br i1 %exitcond.not.i.us, label %Abc_TtSupportSize.exit.loopexit43.us, label %.lr.ph.split.split.split.i.us, !llvm.loop !283
+  br i1 %exitcond.not.i.us, label %Abc_TtSupportSize.exit.loopexit43.us, label %.lr.ph.split.split.split.i.us, !llvm.loop !284
 
 bb.h:                                             ; preds = %Abc_TtSupportSize.exit.loopexit43.us
   %i.bu = shl i32 %.03347.us, %i.v
@@ -428,7 +429,7 @@ Abc_TtSupportSize.exit.thread.us:                 ; preds = %bb.h, %Abc_TtSuppor
   %.1.us = phi i32 [ %i.bx, %bb.h ], [ %.03347.us, %Abc_TtSupportSize.exit.loopexit43.us ] ; 2 uses
   %i.by = add nuw nsw i32 %.13546.us, 1           ; 2 uses
   %exitcond67.not = icmp eq i32 %i.by, %i.f
-  br i1 %exitcond67.not, label %._crit_edge50, label %.lr.ph.i.us, !llvm.loop !284
+  br i1 %exitcond67.not, label %._crit_edge50, label %.lr.ph.i.us, !llvm.loop !283
 
 Abc_TtSupportSize.exit.loopexit43.us:             ; preds = %Abc_TtHasVar.exit.thread.i.us
   %i.bz = icmp slt i32 %i.bt, 3
