@@ -79,14 +79,14 @@ sz_size2index_compute.exit19:                     ; preds = %sz_size2index_compu
 
 .lr.ph:                                           ; preds = %sz_size2index_compute.exit19
   %i.ak = trunc nuw nsw i64 %3 to i32             ; 2 uses
-  %i.al = add i32 %.0.i.i18, 1
-  %i.am = sub i32 %i.al, %.0.i.i                  ; 3 uses
+  %i.al = add nsw i32 %.0.i.i18, 1
+  %i.am = sub nsw i32 %i.al, %.0.i.i              ; 3 uses
   %min.iters.check = icmp ult i32 %i.am, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 
 vector.ph:                                        ; preds = %.lr.ph
   %n.vec = and i32 %i.am, -8                      ; 3 uses
-  %i.an = add i32 %.0.i.i, %n.vec
+  %i.an = add nsw i32 %.0.i.i, %n.vec
   %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.ak, i64 0
   %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer ; 2 uses
   br label %vector.body

@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %.not47.i.2, label %bb.m, label %_ZN11flatbuffers8FromUTF8EPPKc.exit.thread
 
 bb.m:                                             ; preds = %bb.l
-  %i.ad = shl i32 %i.aa, 6                        ; 2 uses
+  %i.ad = shl nsw i32 %i.aa, 6                    ; 2 uses
   %i.ae = and i8 %i.ac, 63
   %i.af = zext nneg i8 %i.ae to i32
   %i.ag = or disjoint i32 %i.ad, %i.af
@@ -227,17 +227,17 @@ bb.n:                                             ; preds = %.critedge.i
   ]
 
 bb.o:                                             ; preds = %bb.n
-  %i.ai = add i32 %.lcssa36, -2048
+  %i.ai = add nsw i32 %.lcssa36, -2048
   %or.cond5.i = icmp ult i32 %i.ai, -1920
   br i1 %or.cond5.i, label %_ZN11flatbuffers8FromUTF8EPPKc.exit.thread, label %_ZN11flatbuffers8FromUTF8EPPKc.exit
 
 bb.p:                                             ; preds = %bb.n
-  %i.aj = add i32 %.lcssa36, -65536
+  %i.aj = add nsw i32 %.lcssa36, -65536
   %or.cond7.i = icmp ult i32 %i.aj, -63488
   br i1 %or.cond7.i, label %_ZN11flatbuffers8FromUTF8EPPKc.exit.thread, label %_ZN11flatbuffers8FromUTF8EPPKc.exit
 
 bb.q:                                             ; preds = %bb.n
-  %i.ak = add i32 %.lcssa36, -1114112
+  %i.ak = add nsw i32 %.lcssa36, -1114112
   %or.cond9.i = icmp ult i32 %i.ak, -1048576
   br i1 %or.cond9.i, label %_ZN11flatbuffers8FromUTF8EPPKc.exit.thread, label %_ZN11flatbuffers8FromUTF8EPPKc.exit
 

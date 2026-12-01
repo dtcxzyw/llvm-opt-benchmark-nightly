@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %.noexc16.i, %.noexc
 .noexc9.i:                                        ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !251
   call void @llvm.experimental.noalias.scope.decl(metadata !252)
-  %i.bb = trunc nuw nsw i32 %.sroa.01.04.i.i.i.i.i to i8 ; 2 uses
+  %i.bb = trunc nuw i32 %.sroa.01.04.i.i.i.i.i to i8 ; 2 uses
   %i.bc = lshr i8 %i.bb, 2
   %spec.select.i.i.i.i.i.i.i = or i8 %i.bc, %.sroa.03.0.copyload.i.i.i.i ; 2 uses
   %i.bd = shl i8 %i.bb, 6

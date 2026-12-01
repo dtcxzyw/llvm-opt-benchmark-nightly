@@ -205,7 +205,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %exitcond.not.3, label %._crit_edge, label %.lr.ph.4
 
 .lr.ph.4:                                         ; preds = %.lr.ph.3
-  %i.dr = shl i32 %i.dq, 4
+  %i.dr = shl nuw nsw i32 %i.dq, 4
   %i.ds = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i165, i64 4
   %i.dt = load i8, ptr %i.ds, align 1, !tbaa !30  ; 2 uses
   %i.du = icmp sgt i8 %i.dt, 96
@@ -217,7 +217,7 @@ bb.u:                                             ; preds = %bb.t
   br i1 %exitcond.not.4, label %._crit_edge, label %.lr.ph.5
 
 .lr.ph.5:                                         ; preds = %.lr.ph.4
-  %i.dy = shl i32 %i.dx, 4
+  %i.dy = shl nuw nsw i32 %i.dx, 4
   %i.dz = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i165, i64 5
   %i.ea = load i8, ptr %i.dz, align 1, !tbaa !30  ; 2 uses
   %i.eb = icmp sgt i8 %i.ea, 96

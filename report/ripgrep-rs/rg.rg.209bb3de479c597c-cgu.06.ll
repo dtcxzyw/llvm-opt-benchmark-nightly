@@ -204,8 +204,8 @@ bb.bs:                                            ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.iq, label %bb.bt, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i, !dbg !13500
 
 bb.bt:                                            ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.4
-  %i.ir = mul i32 %i.il, 10, !dbg !13502
-  %i.is = add i32 %i.ip, %i.ir, !dbg !13503       ; 2 uses
+  %i.ir = mul nuw nsw i32 %i.il, 10, !dbg !13502
+  %i.is = add nuw nsw i32 %i.ip, %i.ir, !dbg !13503 ; 2 uses
   %.not56.i.i.i.i.i.i.i.i.i.i.i.i.i.4 = icmp eq i64 %.sroa.15.0.i.i.i.i.i.i.i.i.i.i.i.i.i, 5, !dbg !13481
   br i1 %.not56.i.i.i.i.i.i.i.i.i.i.i.i.i.4, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.5, !dbg !13481
 
@@ -218,8 +218,8 @@ bb.bt:                                            ; preds = %.lr.ph.i.i.i.i.i.i.
   br i1 %i.ix, label %bb.bu, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i, !dbg !13500
 
 bb.bu:                                            ; preds = %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.5
-  %i.iy = mul i32 %i.is, 10, !dbg !13502
-  %i.iz = add i32 %i.iw, %i.iy, !dbg !13503       ; 2 uses
+  %i.iy = mul nuw i32 %i.is, 10, !dbg !13502
+  %i.iz = add nuw nsw i32 %i.iw, %i.iy, !dbg !13503 ; 2 uses
   %.not56.i.i.i.i.i.i.i.i.i.i.i.i.i.5 = icmp eq i64 %.sroa.15.0.i.i.i.i.i.i.i.i.i.i.i.i.i, 6, !dbg !13481
   br i1 %.not56.i.i.i.i.i.i.i.i.i.i.i.i.i.5, label %.loopexit.i.i.i.i.i.i.i.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i.i.i.i.i.i.i.i.6, !dbg !13481
 

@@ -205,7 +205,7 @@ PS_Conv_EexecDecode.exit:                         ; preds = %.lr.ph.i.epil.prehe
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define internal i32 @cff_random(i32 noundef %0) #2 {
+define internal noundef i32 @cff_random(i32 noundef %0) #2 {
 bb.a:
   %i.a = shl i32 %0, 13
   %i.b = xor i32 %i.a, %0                         ; 2 uses

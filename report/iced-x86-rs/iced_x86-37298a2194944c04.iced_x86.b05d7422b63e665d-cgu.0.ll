@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.o, %bb.n, %bb.m,
   %.sroa.18.0.insert.insert = or disjoint i64 %.sroa.26.0.insert.insert, %.sroa.30.0
   %.sroa.10.0.insert.insert = or disjoint i64 %.sroa.18.0.insert.insert, %.sroa.18.0
   %.sroa.0.0.insert.mask = or disjoint i64 %.sroa.10.0.insert.insert, %.sroa.26.0.insert.shift
-  %.sroa.0.0.insert.insert = or i64 %.sroa.0.0.insert.mask, %.sroa.10.0.insert.shift
+  %.sroa.0.0.insert.insert = or disjoint i64 %.sroa.0.0.insert.mask, %.sroa.10.0.insert.shift
   ret i64 %.sroa.0.0.insert.insert
 
 bb.h:                                             ; preds = %bb.b, %bb.b, %bb.b, %bb.b
@@ -608,7 +608,7 @@ bb.a:
   %i.z = or disjoint i64 %i.w, %i.y
   %i.aa = zext i8 %15 to i64
   %i.ab = shl nuw nsw i64 %i.aa, 48
-  %16 = add nuw nsw i64 %i.z, %i.ab
+  %16 = or disjoint i64 %i.z, %i.ab
   %.sroa.33.sroa.8.0.insert.ext = zext i8 %4 to i32
   %.sroa.33.sroa.8.0.insert.shift = shl nuw i32 %.sroa.33.sroa.8.0.insert.ext, 24
   %.sroa.33.sroa.7.0.insert.ext = zext i8 %3 to i32
@@ -668,10 +668,10 @@ bb.a:
   %i.z = or disjoint i64 %i.w, %i.y
   %i.aa = zext i8 %15 to i64
   %i.ab = shl nuw nsw i64 %i.aa, 48
-  %17 = add nuw nsw i64 %i.z, %i.ab
+  %17 = or disjoint i64 %i.z, %i.ab
   %i.ac = zext i8 %16 to i64
   %i.ad = shl nuw i64 %i.ac, 56
-  %18 = add nuw nsw i64 %17, %i.ad
+  %18 = or disjoint i64 %17, %i.ad
   %.sroa.35.sroa.8.0.insert.ext = zext i8 %4 to i32
   %.sroa.35.sroa.8.0.insert.shift = shl nuw i32 %.sroa.35.sroa.8.0.insert.ext, 24
   %.sroa.35.sroa.7.0.insert.ext = zext i8 %3 to i32
@@ -1074,7 +1074,7 @@ bb.b:                                             ; preds = %bb.g, %bb.h, %bb.f,
   %.not.i = icmp ne i32 %i.w, 0
   %i.x = and i32 %.sroa.0.1, 1
   %i.y = icmp eq i32 %i.x, 0
-  %or.cond9 = select i1 %.not.i, i1 true, i1 %i.y
+  %or.cond9 = or i1 %i.y, %.not.i
   br i1 %or.cond9, label %_RNvNtNtNtCsf8MNnN4IDbl_8iced_x869formatter3gas4info12get_mnemonic.exit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
