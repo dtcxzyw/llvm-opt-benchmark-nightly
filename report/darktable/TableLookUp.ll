@@ -204,7 +204,7 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   br i1 %cmp.n156, label %.preheader, label %.peel.next.preheader
 
 .peel.next.preheader:                             ; preds = %iter.check, %vector.memcheck127, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %indvars.iv94.ph = phi i64 [ 1, %iter.check ], [ 1, %vector.memcheck127 ], [ %i.ei, %vec.epilog.iter.check ], [ %i.fd, %vec.epilog.middle.block ] ; 7 uses
+  %indvars.iv94.ph = phi i64 [ 1, %iter.check ], [ 1, %vector.memcheck127 ], [ %i.ei, %vec.epilog.iter.check ], [ %i.fd, %vec.epilog.middle.block ] ; 6 uses
   %.neg = add nsw i64 %indvars.iv94.ph, 1
   %i.fx = and i64 %i.g, 2
   %lcmp.mod.not.not = icmp eq i64 %i.fx, 0
@@ -238,8 +238,6 @@ bb.i:                                             ; preds = %.peel.next.prol
   %i.go = sub nsw i32 %i.ga, %i.gn
   %.sroa.speculate.load.false.sroa.speculated.i.prol = tail call i32 @llvm.smax.i32(i32 %i.go, i32 0)
   %i.gp = trunc nuw i32 %.sroa.speculate.load.false.sroa.speculated.i.prol to i16
-  %3 = icmp samesign ult i64 %indvars.iv94.ph, 65536
-  tail call void @llvm.assume(i1 %3)
   %.idx.prol = shl nuw nsw i64 %indvars.iv94.ph, 2
   %i.gq = getelementptr inbounds nuw i8, ptr %i.s, i64 %.idx.prol ; 2 uses
   store i16 %i.gp, ptr %i.gq, align 2, !tbaa !22
@@ -440,7 +438,7 @@ vec.epilog.scalar.ph195.prol.loopexit:            ; preds = %vec.epilog.scalar.p
   br i1 %i.ji, label %.loopexit, label %vec.epilog.scalar.ph195
 
 .peel.next:                                       ; preds = %.peel.next.prol.loopexit, %bb.l
-  %indvars.iv94 = phi i64 [ %indvars.iv.next95.1, %bb.l ], [ %indvars.iv94.unr, %.peel.next.prol.loopexit ] ; 7 uses
+  %indvars.iv94 = phi i64 [ %indvars.iv.next95.1, %bb.l ], [ %indvars.iv94.unr, %.peel.next.prol.loopexit ] ; 5 uses
   %i.jj = getelementptr [2 x i8], ptr %i.d, i64 %indvars.iv94 ; 3 uses
   %i.jk = load i16, ptr %i.jj, align 2, !tbaa !22 ; 3 uses
   %i.jl = zext i16 %i.jk to i32                   ; 2 uses
@@ -468,8 +466,6 @@ bb.j:                                             ; preds = %.peel.next
   %i.jz = sub nsw i32 %i.jl, %i.jy
   %.sroa.speculate.load.false.sroa.speculated.i = tail call i32 @llvm.smax.i32(i32 %i.jz, i32 0)
   %i.ka = trunc nuw i32 %.sroa.speculate.load.false.sroa.speculated.i to i16
-  %4 = icmp samesign ult i64 %indvars.iv94, 65536
-  tail call void @llvm.assume(i1 %4)
   %.idx = shl nuw nsw i64 %indvars.iv94, 2
   %i.kb = getelementptr inbounds nuw i8, ptr %i.s, i64 %.idx ; 2 uses
   store i16 %i.ka, ptr %i.kb, align 2, !tbaa !22
@@ -504,8 +500,6 @@ bb.l:                                             ; preds = %bb.k, %.peel.next.1
   %i.ku = sub nsw i32 %i.kg, %i.kt
   %.sroa.speculate.load.false.sroa.speculated.i.1 = tail call i32 @llvm.smax.i32(i32 %i.ku, i32 0)
   %i.kv = trunc nuw i32 %.sroa.speculate.load.false.sroa.speculated.i.1 to i16
-  %5 = icmp ne i64 %indvars.iv94, 65535
-  tail call void @llvm.assume(i1 %5)
   %.idx.1 = shl nuw nsw i64 %indvars.iv.next95, 2
   %i.kw = getelementptr inbounds nuw i8, ptr %i.s, i64 %.idx.1 ; 2 uses
   store i16 %i.kv, ptr %i.kw, align 2, !tbaa !22

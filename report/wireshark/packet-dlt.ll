@@ -1,7 +1,7 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/wireshark/original/packet-dlt?download=true
 inline.NumInlined: 36
 inline.NumDeleted: 20
-loop-unroll.NumRuntimeUnrolled: 1
+loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumUnrolled: 1
 begin_hunk_0
 @hf_dlt_service_length = internal global i32 0, align 4
@@ -204,88 +204,45 @@ bb.a:
   br i1 %i.a, label %.loopexit, label %.preheader
 
 .preheader:                                       ; preds = %bb.a
-  %i.b = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #8
-  %i.c = trunc i64 %i.b to i32                    ; 3 uses
+  %i.b = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %0) #7
+  %i.c = trunc i64 %i.b to i32                    ; 4 uses
   %i.d = icmp sgt i32 %i.c, 0
   br i1 %i.d, label %.lr.ph.preheader, label %.loopexit
 
 .lr.ph.preheader:                                 ; preds = %.preheader
-  %1 = tail call i32 @llvm.umin.i32(i32 %i.c, i32 4)
-  %wide.trip.count = zext nneg i32 %1 to i64      ; 2 uses
-  %xtraiter = and i64 %wide.trip.count, 3         ; 3 uses
-  %2 = icmp ult i32 %i.c, 4
-  br i1 %2, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
+  %1 = load i8, ptr %0, align 1
+  %2 = zext i8 %1 to i32
+  %3 = shl nuw i32 %2, 24                         ; 2 uses
+  %exitcond.not = icmp eq i32 %i.c, 1
+  br i1 %exitcond.not, label %.loopexit, label %.lr.ph
 
-.lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
-  %unroll_iter = and i64 %wide.trip.count, 4
-  br label %.lr.ph
-
-.lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader.new
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader.new ], [ %indvars.iv.next.3, %.lr.ph ] ; 5 uses
-  %.017 = phi i32 [ 32, %.lr.ph.preheader.new ], [ %19, %.lr.ph ] ; 4 uses
-  %.01215 = phi i32 [ 0, %.lr.ph.preheader.new ], [ %i.i, %.lr.ph ]
-  %niter = phi i64 [ 0, %.lr.ph.preheader.new ], [ %niter.next.3, %.lr.ph ]
-  %3 = add nsw i32 %.017, -8
-  %4 = getelementptr i8, ptr %0, i64 %indvars.iv
-  %5 = load i8, ptr %4, align 1
-  %6 = sext i8 %5 to i32
-  %7 = shl i32 %6, %3
-  %8 = or i32 %7, %.01215
-  %9 = add nsw i32 %.017, -16
-  %10 = getelementptr i8, ptr %0, i64 %indvars.iv
-  %11 = getelementptr i8, ptr %10, i64 1
-  %12 = load i8, ptr %11, align 1
-  %13 = sext i8 %12 to i32
-  %14 = shl i32 %13, %9
-  %15 = or i32 %14, %8
-  %16 = add nsw i32 %.017, -24
-  %17 = getelementptr i8, ptr %0, i64 %indvars.iv
-  %i.e = getelementptr i8, ptr %17, i64 2
+.lr.ph:                                           ; preds = %.lr.ph.preheader
+  %i.e = getelementptr i8, ptr %0, i64 1
   %i.f = load i8, ptr %i.e, align 1
   %i.g = sext i8 %i.f to i32
-  %i.h = shl i32 %i.g, %16
-  %18 = or i32 %i.h, %15
-  %19 = add nsw i32 %.017, -32                    ; 2 uses
-  %20 = getelementptr i8, ptr %0, i64 %indvars.iv
-  %21 = getelementptr i8, ptr %20, i64 3
-  %22 = load i8, ptr %21, align 1
-  %23 = sext i8 %22 to i32
-  %i.i = or i32 %18, %23                          ; 3 uses
-  %indvars.iv.next.3 = add nuw nsw i64 %indvars.iv, 4 ; 2 uses
-  %niter.next.3 = add i64 %niter, 4               ; 2 uses
-  %niter.ncmp.3 = icmp eq i64 %niter.next.3, %unroll_iter
-  br i1 %niter.ncmp.3, label %.loopexit.loopexit.unr-lcssa, label %.lr.ph, !llvm.loop !7
+  %i.h = shl nsw i32 %i.g, 16
+  %i.i = or i32 %i.h, %3                          ; 2 uses
+  %niter.ncmp.3 = icmp eq i32 %i.c, 2
+  br i1 %niter.ncmp.3, label %.loopexit, label %.lr.ph.epil.preheader
 
-.loopexit.loopexit.unr-lcssa:                     ; preds = %.lr.ph
-  %lcmp.mod.not = icmp eq i64 %xtraiter, 0
-  br i1 %lcmp.mod.not, label %.loopexit, label %.lr.ph.epil.preheader
+.lr.ph.epil.preheader:                            ; preds = %.lr.ph
+  %4 = getelementptr i8, ptr %0, i64 2
+  %5 = load i8, ptr %4, align 1
+  %6 = sext i8 %5 to i32
+  %7 = shl nsw i32 %6, 8
+  %8 = or i32 %7, %i.i                            ; 2 uses
+  %exitcond.not.2 = icmp eq i32 %i.c, 3
+  br i1 %exitcond.not.2, label %.loopexit, label %.lr.ph.epil
 
-.lr.ph.epil.preheader:                            ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph.preheader
-  %indvars.iv.epil.init = phi i64 [ 0, %.lr.ph.preheader ], [ %indvars.iv.next.3, %.loopexit.loopexit.unr-lcssa ]
-  %.017.epil.init = phi i32 [ 32, %.lr.ph.preheader ], [ %19, %.loopexit.loopexit.unr-lcssa ]
-  %.01215.epil.init = phi i32 [ 0, %.lr.ph.preheader ], [ %i.i, %.loopexit.loopexit.unr-lcssa ]
-  %lcmp.mod20 = icmp ne i64 %xtraiter, 0
-  tail call void @llvm.assume(i1 %lcmp.mod20)
-  br label %.lr.ph.epil
-
-.lr.ph.epil:                                      ; preds = %.lr.ph.epil, %.lr.ph.epil.preheader
-  %indvars.iv.epil = phi i64 [ %indvars.iv.epil.init, %.lr.ph.epil.preheader ], [ %indvars.iv.next.epil, %.lr.ph.epil ] ; 2 uses
-  %.017.epil = phi i32 [ %.017.epil.init, %.lr.ph.epil.preheader ], [ %24, %.lr.ph.epil ]
-  %.01215.epil = phi i32 [ %.01215.epil.init, %.lr.ph.epil.preheader ], [ %i.m, %.lr.ph.epil ]
-  %epil.iter = phi i64 [ 0, %.lr.ph.epil.preheader ], [ %epil.iter.next, %.lr.ph.epil ]
-  %24 = add nsw i32 %.017.epil, -8                ; 2 uses
-  %i.j = getelementptr i8, ptr %0, i64 %indvars.iv.epil
+.lr.ph.epil:                                      ; preds = %.lr.ph.epil.preheader
+  %i.j = getelementptr i8, ptr %0, i64 3
   %i.k = load i8, ptr %i.j, align 1
   %i.l = sext i8 %i.k to i32
-  %25 = shl i32 %i.l, %24
-  %i.m = or i32 %25, %.01215.epil                 ; 2 uses
-  %indvars.iv.next.epil = add nuw nsw i64 %indvars.iv.epil, 1
-  %epil.iter.next = add i64 %epil.iter, 1         ; 2 uses
-  %epil.iter.cmp.not = icmp eq i64 %epil.iter.next, %xtraiter
-  br i1 %epil.iter.cmp.not, label %.loopexit, label %.lr.ph.epil, !llvm.loop !8
+  %i.m = or i32 %8, %i.l
+  br label %.loopexit
 
-.loopexit:                                        ; preds = %.loopexit.loopexit.unr-lcssa, %.lr.ph.epil, %.preheader, %bb.a
-  %.013 = phi i32 [ 0, %bb.a ], [ 0, %.preheader ], [ %i.i, %.loopexit.loopexit.unr-lcssa ], [ %i.m, %.lr.ph.epil ]
+.loopexit:                                        ; preds = %.lr.ph.preheader, %.lr.ph, %.lr.ph.epil.preheader, %.lr.ph.epil, %.preheader, %bb.a
+  %.013 = phi i32 [ 0, %bb.a ], [ 0, %.preheader ], [ %3, %.lr.ph.preheader ], [ %i.i, %.lr.ph ], [ %8, %.lr.ph.epil.preheader ], [ %i.m, %.lr.ph.epil ]
   ret i32 %.013
 }
 
@@ -467,12 +424,12 @@ bb.a:
   %i.m = alloca i16, align 2                      ; 5 uses
   %i.n = alloca i8, align 1                       ; 5 uses
   %i.o = alloca ptr, align 8                      ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #8
   store i16 0, ptr %i.m, align 2
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #8
   store i8 0, ptr %i.n, align 1
   %i.p = tail call i32 @tvb_captured_length_remaining(ptr noundef %0, i32 noundef %3) ; 3 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.o) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.o) #8
   store ptr null, ptr %i.o, align 8
   %i.q = getelementptr i8, ptr %1, i64 8          ; 31 uses
   %i.r = load ptr, ptr %i.q, align 8
@@ -629,7 +586,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
 
 bb.m:                                             ; preds = %bb.l
   %i.dl = load ptr, ptr %i.o, align 8
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.l) #8
   store i32 0, ptr %i.l, align 4
   %i.dm = load i32, ptr @hf_dlt_message_id, align 4
   %i.dn = call ptr @proto_tree_add_item_ret_uint(ptr noundef %i.dj, i32 noundef %i.dm, ptr noundef %0, i32 noundef range(i32 4, 43) %.3, i32 noundef 4, i32 noundef range(i32 -2147483648, 1) %i.ac, ptr noundef nonnull %i.l)
@@ -670,11 +627,11 @@ bb.r:                                             ; preds = %bb.p
 bb.s:                                             ; preds = %bb.r, %bb.q
   %i.dw = call ptr @tvb_new_subset_remaining(ptr noundef %0, i32 noundef %i.do) ; 39 uses
   %i.dx = load i32, ptr %i.l, align 4             ; 2 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #8
   store i32 0, ptr %i.h, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #9
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #9
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.k) #8
   %i.dy = call i32 @tvb_captured_length_remaining(ptr noundef %i.dw, i32 noundef 0) ; 6 uses
   %i.dz = icmp eq i32 %i.dy, 0
   br i1 %i.dz, label %dissect_dlt_non_verbose_payload_message.exit.i, label %bb.t
@@ -832,7 +789,7 @@ bb.af:                                            ; preds = %bb.ae, %.lr.ph.i.i
   %i.gy = add nuw i32 %.0171.i.i, 1               ; 2 uses
   %i.gz = load i32, ptr %i.k, align 4
   %i.ha = icmp ult i32 %i.gy, %i.gz
-  br i1 %i.ha, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !10
+  br i1 %i.ha, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !6
 
 ._crit_edge.i.i:                                  ; preds = %bb.af, %.lr.ph175.i.i
   %.1164.lcssa.i.i = phi i32 [ %i.gb, %.lr.ph175.i.i ], [ %.2.i.i, %bb.af ] ; 3 uses
@@ -856,7 +813,7 @@ bb.ah:                                            ; preds = %bb.ag, %._crit_edge
   %i.hl = add nuw i32 %.0160173.i.i, 1            ; 2 uses
   %i.hm = load i32, ptr %i.j, align 4
   %i.hn = icmp ult i32 %i.hl, %i.hm
-  br i1 %i.hn, label %.lr.ph175.i.i, label %.thread.i, !llvm.loop !11
+  br i1 %i.hn, label %.lr.ph175.i.i, label %.thread.i, !llvm.loop !7
 
 .thread.i:                                        ; preds = %bb.ah, %bb.ad
   %i.ho = load i32, ptr @hf_dlt_service_reserved, align 4
@@ -906,16 +863,16 @@ bb.ao:                                            ; preds = %bb.an
   br label %dissect_dlt_non_verbose_payload_message.exit.i
 
 dissect_dlt_non_verbose_payload_message.exit.i:   ; preds = %bb.ao, %bb.an, %bb.ai, %.thread.i, %bb.ac, %bb.aa, %bb.z, %bb.y, %bb.w, %bb.v, %bb.s
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #8
   br label %dissect_dlt_non_verbose_payload.exit
 
 bb.ap:                                            ; preds = %bb.m
   %i.ih = call ptr @tvb_new_subset_remaining(ptr noundef %0, i32 noundef %i.do)
   %i.ii = load i32, ptr %i.l, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
   %i.ij = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i32 %i.ii, ptr %i.ij, align 8
   %i.ik = icmp eq i32 %i.ab, 0
@@ -929,7 +886,7 @@ bb.ap:                                            ; preds = %bb.m
   store ptr %i.dl, ptr %4, align 8
   %i.ip = load ptr, ptr @heur_subdissector_list, align 8
   %i.iq = call zeroext i1 @dissector_try_heuristic(ptr noundef %i.ip, ptr noundef %i.ih, ptr noundef %1, ptr noundef %2, ptr noundef @heur_dtbl_entry, ptr noundef nonnull %4)
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
   br i1 %i.iq, label %dissect_dlt_non_verbose_payload.exit, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
@@ -952,7 +909,7 @@ expert_dlt_unsupported_non_verbose_msg_type.exit.i: ; preds = %bb.as, %bb.ar
   br label %dissect_dlt_non_verbose_payload.exit
 
 dissect_dlt_non_verbose_payload.exit:             ; preds = %bb.o, %dissect_dlt_non_verbose_payload_message.exit.i, %bb.ap, %bb.aq, %expert_dlt_unsupported_non_verbose_msg_type.exit.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #8
   br label %bb.es
 
 bb.at:                                            ; preds = %bb.l
@@ -1127,9 +1084,9 @@ bb.bl:                                            ; preds = %bb.bk, %bb.bj
   br i1 %i.lc, label %dissect_dlt_verbose_parameter_int.exit.i.i, label %bb.bm
 
 bb.bm:                                            ; preds = %bb.bl
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #8
   store i32 0, ptr %i.f, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #8
   store i64 0, ptr %i.g, align 8
   %.not123.i.i = icmp eq i32 %.0118.i.i, 0        ; 2 uses
   br i1 %.not123.i.i, label %bb.br, label %.split.i.i.i
@@ -1221,8 +1178,8 @@ bb.bz:                                            ; preds = %.split53.i.i.i
   br label %bb.ca
 
 bb.ca:                                            ; preds = %bb.bz, %bb.by, %.split53.i.i.i, %bb.bx
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #8
   br label %dissect_dlt_verbose_parameter_int.exit.i.i
 
 dissect_dlt_verbose_parameter_int.exit.i.i:       ; preds = %bb.ca, %bb.bl
@@ -1271,9 +1228,9 @@ expert_dlt_buffer_too_short.exit.i94.i.i:         ; preds = %bb.cf, %bb.ce
   br label %dissect_dlt_verbose_parameter_uint.exit.i.i
 
 bb.cg:                                            ; preds = %bb.cd
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #8
   store i32 0, ptr %i.d, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #8
   store i64 0, ptr %i.e, align 8
   %.not122.i.i = icmp eq i32 %.0118.i.i, 0        ; 2 uses
   br i1 %.not122.i.i, label %bb.cl, label %.split.i89.i.i
@@ -1365,8 +1322,8 @@ bb.ct:                                            ; preds = %.split57.i.i.i
   br label %bb.cu
 
 bb.cu:                                            ; preds = %bb.ct, %bb.cs, %.split57.i.i.i, %bb.cr
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #8
   br label %dissect_dlt_verbose_parameter_uint.exit.i.i
 
 dissect_dlt_verbose_parameter_uint.exit.i.i:      ; preds = %bb.cu, %expert_dlt_buffer_too_short.exit.i94.i.i
@@ -1415,9 +1372,9 @@ expert_dlt_buffer_too_short.exit.i101.i.i:        ; preds = %bb.cz, %bb.cy
   br label %dissect_dlt_verbose_parameter_float.exit.i.i
 
 bb.da:                                            ; preds = %bb.cx
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #8
   store float 0.000000e+00, ptr %i.b, align 4
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #8
   store double 0.000000e+00, ptr %i.c, align 8
   %.not.i.i147 = icmp eq i32 %.0118.i.i, 0
   br i1 %.not.i.i147, label %bb.dd, label %.split.i96.i.i
@@ -1479,8 +1436,8 @@ bb.di:                                            ; preds = %bb.dh
   br label %bb.dj
 
 bb.dj:                                            ; preds = %bb.di, %bb.dh, %.thread48.i.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #8
   br label %dissect_dlt_verbose_parameter_float.exit.i.i
 
 dissect_dlt_verbose_parameter_float.exit.i.i:     ; preds = %bb.dj, %expert_dlt_buffer_too_short.exit.i101.i.i
@@ -1489,7 +1446,7 @@ dissect_dlt_verbose_parameter_float.exit.i.i:     ; preds = %bb.dj, %expert_dlt_
   br label %dissect_dlt_verbose_parameter_raw_data.exit.i.i
 
 bb.dk:                                            ; preds = %.split.i.i
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #8
   store i32 0, ptr %i.a, align 4
   %i.on = and i32 %i.je, 2048
   %.not.i102.i.i = icmp eq i32 %i.on, 0
@@ -1892,7 +1849,7 @@ pred.store.if85:                                  ; preds = %pred.store.continue
 pred.store.continue86:                            ; preds = %pred.store.if85, %pred.store.continue84
   %index.next = add nuw i64 %index, 32            ; 2 uses
   %i.tu = icmp eq i64 %index.next, %n.vec
-  br i1 %i.tu, label %middle.block, label %vector.body, !llvm.loop !12
+  br i1 %i.tu, label %middle.block, label %vector.body, !llvm.loop !8
 
 middle.block:                                     ; preds = %pred.store.continue86
   %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i.i.i.i
@@ -1900,7 +1857,7 @@ middle.block:                                     ; preds = %pred.store.continue
 
 vec.epilog.iter.check:                            ; preds = %middle.block
   %min.epilog.iters.check = icmp eq i64 %i.px, 0
-  br i1 %min.epilog.iters.check, label %.split.i.i.i.i.preheader, label %vec.epilog.ph, !prof !19
+  br i1 %min.epilog.iters.check, label %.split.i.i.i.i.preheader, label %vec.epilog.ph, !prof !16
 
 vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
   %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
@@ -1993,7 +1950,7 @@ pred.store.if104:                                 ; preds = %pred.store.continue
 pred.store.continue105:                           ; preds = %pred.store.if104, %pred.store.continue103
   %index.next106 = add nuw i64 %index88, 8        ; 2 uses
   %i.uu = icmp eq i64 %index.next106, %n.vec87
-  br i1 %i.uu, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !13
+  br i1 %i.uu, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !9
 
 vec.epilog.middle.block:                          ; preds = %pred.store.continue105
   %cmp.n107 = icmp eq i64 %n.vec87, %wide.trip.count.i.i.i.i
@@ -2018,7 +1975,7 @@ bb.dw:                                            ; preds = %.split.i.i.i.i
 bb.dx:                                            ; preds = %bb.dw, %.split.i.i.i.i
   %indvars.iv.next.i.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i.i, 1 ; 2 uses
   %exitcond.not.i.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i.i, %wide.trip.count.i.i.i.i
-  br i1 %exitcond.not.i.i.i.i, label %.loopexit, label %.split.i.i.i.i, !llvm.loop !14
+  br i1 %exitcond.not.i.i.i.i, label %.loopexit, label %.split.i.i.i.i, !llvm.loop !10
 
 bb.dy:                                            ; preds = %bb.dv
   br i1 %.not.i58.i112.i.i, label %.thread89.i.i.i, label %bb.dz
@@ -2063,7 +2020,7 @@ bb.ed:                                            ; preds = %bb.ec, %bb.eb, %.th
 
 dissect_dlt_verbose_parameter_string.exit.i.i:    ; preds = %bb.ed, %expert_dlt_unsupported_string_coding.exit.i.i.i, %expert_dlt_buffer_too_short.exit80.i.i.i, %expert_dlt_buffer_too_short.exit.i105.i.i
   %.1.i.i.i = phi i32 [ %i.pe, %expert_dlt_buffer_too_short.exit.i105.i.i ], [ %i.pm, %expert_dlt_buffer_too_short.exit80.i.i.i ], [ -1, %expert_dlt_unsupported_string_coding.exit.i.i.i ], [ %i.vh, %bb.ed ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #8
   %i.vi = add i32 %.1.i.i.i, %i.jf
   br label %dissect_dlt_verbose_parameter_raw_data.exit.i.i
 
@@ -2146,7 +2103,7 @@ bb.em:                                            ; preds = %bb.ej
   call void (ptr, i32, ptr, ptr, ...) @col_append_sep_fstr(ptr noundef %i.wn, i32 noundef 25, ptr noundef @.str.240, ptr noundef @.str.241, i32 noundef %i.wq)
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 2 uses
   %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %i.wk
-  br i1 %exitcond.not.i.i.i, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i, !llvm.loop !15
+  br i1 %exitcond.not.i.i.i, label %._crit_edge.i.i.i, label %.lr.ph.i.i.i, !llvm.loop !11
 
 ._crit_edge.i.i.i:                                ; preds = %.lr.ph.i.i.i, %bb.em
   %i.wr = icmp ne ptr %i.wi, null                 ; 2 uses
@@ -2193,7 +2150,7 @@ dissect_dlt_verbose_parameter.exit.i:             ; preds = %dissect_dlt_verbose
   %i.xa = icmp ugt i32 %.1.i.i, 4
   %i.xb = icmp samesign ult i32 %i.wz, %i.ix
   %i.xc = select i1 %i.xa, i1 %i.xb, i1 false
-  br i1 %i.xc, label %bb.au, label %dissect_dlt_verbose_payload.exit, !llvm.loop !16
+  br i1 %i.xc, label %bb.au, label %dissect_dlt_verbose_payload.exit, !llvm.loop !12
 
 dissect_dlt_verbose_payload.exit:                 ; preds = %dissect_dlt_verbose_parameter.exit.i, %bb.at
   %.014.lcssa.i = phi i32 [ %.3, %bb.at ], [ %i.wy, %dissect_dlt_verbose_parameter.exit.i ]
@@ -2210,9 +2167,9 @@ bb.es:                                            ; preds = %dissect_dlt_verbose
 
 bb.et:                                            ; preds = %bb.es, %expert_dlt_buffer_too_short.exit
   %.0142 = phi i32 [ %i.p, %expert_dlt_buffer_too_short.exit ], [ %i.xf, %bb.es ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.o) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #9
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #9
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.o) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.n) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #8
   ret i32 %.0142
 }
 
@@ -2347,12 +2304,6 @@ declare i32 @llvm.ctpop.i32(i32) #5
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.cttz.i32(i32, i1 immarg) #6
 
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i32 @llvm.umin.i32(i32, i32) #5
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #7
-
 attributes #0 = { nofree norecurse nosync nounwind null_pointer_is_valid sspstrong memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "probe-stack"="inline-asm" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { mustprogress nocallback nofree nosync nounwind null_pointer_is_valid willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -2360,9 +2311,8 @@ attributes #3 = { null_pointer_is_valid sspstrong uwtable "min-legal-vector-widt
 attributes #4 = { null_pointer_is_valid "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #6 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #8 = { nounwind willreturn memory(read) }
-attributes #9 = { nounwind }
+attributes #7 = { nounwind willreturn memory(read) }
+attributes #8 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4}
 !llvm.ident = !{!5}
@@ -2373,18 +2323,15 @@ attributes #9 = { nounwind }
 !3 = !{i32 8, !"PIC Level", i32 2}
 !4 = !{i32 7, !"uwtable", i32 2}
 !5 = !{!"Ubuntu clang version 24.0.0 (++20260805082234+d31b11c260ae-1~exp1~20260805082243.1767)"}
-!6 = !{!"llvm.loop.mustprogress"}
-!7 = distinct !{!7, !6}
-!8 = distinct !{!8, !9}
-!9 = !{!"llvm.loop.unroll.disable"}
-!10 = distinct !{!10, !6}
-!11 = distinct !{!11, !6}
-!12 = distinct !{!12, !6, !17, !18}
-!13 = distinct !{!13, !6, !17, !18}
-!14 = distinct !{!14, !6, !18, !17}
-!15 = distinct !{!15, !6}
-!16 = distinct !{!16, !6}
-!17 = !{!"llvm.loop.isvectorized", i32 1}
-!18 = !{!"llvm.loop.unroll.runtime.disable"}
-!19 = !{!"branch_weights", i32 8, i32 24}
+!6 = distinct !{!6, !13}
+!7 = distinct !{!7, !13}
+!8 = distinct !{!8, !13, !14, !15}
+!9 = distinct !{!9, !13, !14, !15}
+!10 = distinct !{!10, !13, !15, !14}
+!11 = distinct !{!11, !13}
+!12 = distinct !{!12, !13}
+!13 = !{!"llvm.loop.mustprogress"}
+!14 = !{!"llvm.loop.isvectorized", i32 1}
+!15 = !{!"llvm.loop.unroll.runtime.disable"}
+!16 = !{!"branch_weights", i32 8, i32 24}
 end_hunk_1

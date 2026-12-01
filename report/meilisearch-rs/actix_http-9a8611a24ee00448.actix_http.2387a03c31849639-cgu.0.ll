@@ -205,7 +205,7 @@ bb.jd:                                            ; preds = %bb.jc
   %i.arz = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i.i.i.i29.i, i64 30
   store i8 0, ptr %i.arz, align 2, !noalias !2659
   %i.asa = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i.i.i.i29.i, i64 32 ; 2 uses
-  %niter.next.7 = add i64 %niter, 8
+  %niter.next.7 = add nuw nsw i64 %niter, 8
   %niter.ncmp.7 = icmp eq i64 %niter, %i.ark
   br i1 %niter.ncmp.7, label %.lr.ph.i.i.i.i28.i.epil, label %.lr.ph.i.i.i.i28.i
 
@@ -330,7 +330,7 @@ bb.jf:                                            ; preds = %bb.je
   %i.atn = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i.i.i.i17.i, i64 30
   store i8 0, ptr %i.atn, align 2, !noalias !2667
   %i.ato = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i.i.i.i17.i, i64 32 ; 2 uses
-  %niter4851.next.7 = add i64 %niter4851, 8
+  %niter4851.next.7 = add nuw nsw i64 %niter4851, 8
   %niter4851.ncmp.7 = icmp eq i64 %niter4851, %i.asy
   br i1 %niter4851.ncmp.7, label %.lr.ph.i.i.i.i16.i.epil, label %.lr.ph.i.i.i.i16.i
 
@@ -467,7 +467,7 @@ bb.jh:                                            ; preds = %bb.jg
   %i.avg = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i.i.i.i.i, i64 30
   store i8 0, ptr %i.avg, align 2, !noalias !2676
   %i.avh = getelementptr inbounds nuw i8, ptr %.sroa.0.09.i.i.i.i.i, i64 32 ; 2 uses
-  %niter4859.next.7 = add i64 %niter4859, 8
+  %niter4859.next.7 = add nuw nsw i64 %niter4859, 8
   %niter4859.ncmp.7 = icmp eq i64 %niter4859, %i.auo
   br i1 %niter4859.ncmp.7, label %.lr.ph.i.i.i.i11.i.epil, label %.lr.ph.i.i.i.i11.i
 
