@@ -1,0 +1,816 @@
+Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/llvm/original/RuntimeDyldELF?download=true
+inline.NumInlined: 9052
+inline.NumDeleted: 2495
+loop-unroll.NumCompletelyUnrolled: 2
+loop-unroll.NumUnrolled: 2
+begin_hunk_0
+
+$_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11initContentEv = comdat any
+
+$_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEED0Ev = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14moveSymbolNextERNS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSymbolFlagsENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE12symbol_beginEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE10symbol_endEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7is64BitEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolNameENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolAddressENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSymbolValueImplENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSymbolAlignmentENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolTypeENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolSectionENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15moveSectionNextERNS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionNameENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getSectionAddressENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getSectionIndexENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionSizeENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSectionContentsENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getSectionAlignmentENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19isSectionCompressedENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13isSectionTextENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13isSectionDataENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE12isSectionBSSENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16isSectionVirtualENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isBerkeleyTextENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isBerkeleyDataENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isDebugSectionENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17section_rel_beginENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15section_rel_endENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocatedSectionENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18moveRelocationNextERNS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationOffsetENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationSymbolENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getRelocationTypeENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE27dynamic_relocation_sectionsEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13section_beginEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11section_endEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getBytesInAddressEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getFileFormatNameEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7getArchEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE5getOSEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getStartAddressEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19isRelocatableObjectEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolSizeENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolBindingENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSymbolOtherENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolELFTypeENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionTypeENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getSectionFlagsENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSectionOffsetENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationAddendENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getBuildAttributesERNS_18ELFAttributeParserE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE25getDynamicSymbolIteratorsEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getPlatformFlagsEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE8getETypeEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11getEMachineEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getEIdentABIVersionEv = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getEIdentOSABIEv = comdat any
+
+$_ZNK4llvm6object7ELFFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE8getEntryINS0_12Elf_Sym_ImplIS4_EEEENS_8ExpectedIPKT_EERKNS0_13Elf_Shdr_ImplIS4_EEj = comdat any
+
+$_ZNK4llvm6object7ELFFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE25getSectionContentsAsArrayINS0_12Elf_Sym_ImplIS4_EEEENS_8ExpectedINS_8ArrayRefIT_EEEERKNS0_13Elf_Shdr_ImplIS4_EE = comdat any
+
+$_ZN4llvm6object19getSecIndexForErrorINS0_7ELFTypeILNS_10endiannessE1ELb1EEEEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS0_7ELFFileIT_EERKNSC_4ShdrE = comdat any
+
+$_ZNK4llvm6object12Elf_Sym_ImplINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7getNameENS_9StringRefE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolSectionEPKNS0_12Elf_Sym_ImplIS4_EEPKNS0_13Elf_Shdr_ImplIS4_EE = comdat any
+
+$_ZN4llvm12handleErrorsIJZNKS_6object13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1EEEE15getSectionIndexENS1_11DataRefImplEEUlRKNS_13ErrorInfoBaseEE_EEENS_5ErrorESC_DpOT_ = comdat any
+
+$_ZN4llvm12function_refIFvmbEE11callback_fnIZNKS_6object13ELFObjectFileINS4_7ELFTypeILNS_10endiannessE1ELb1EEEE17section_rel_beginENS4_11DataRefImplEEUlmbE_EEvlmb = comdat any
+
+$_ZN4llvm12function_refIFvNS_6object13Elf_Crel_ImplILb1EEEEE11callback_fnIZNKS1_13ELFObjectFileINS1_7ELFTypeILNS_10endiannessE1ELb1EEEE17section_rel_beginENS1_11DataRefImplEEUlS3_E_EEvlS3_ = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE6getRelENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7getRelaENS0_11DataRefImplE = comdat any
+
+$_ZNK4llvm6object7ELFFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE8getEntryINS0_12Elf_Rel_ImplIS4_Lb0EEEEENS_8ExpectedIPKT_EERKNS0_13Elf_Shdr_ImplIS4_EEj = comdat any
+
+$_ZNK4llvm6object7ELFFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE25getSectionContentsAsArrayINS0_12Elf_Rel_ImplIS4_Lb0EEEEENS_8ExpectedINS_8ArrayRefIT_EEEERKNS0_13Elf_Shdr_ImplIS4_EE = comdat any
+
+$_ZNK4llvm6object7ELFFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE8getEntryINS0_12Elf_Rel_ImplIS4_Lb1EEEEENS_8ExpectedIPKT_EERKNS0_13Elf_Shdr_ImplIS4_EEj = comdat any
+
+$_ZNK4llvm6object7ELFFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE25getSectionContentsAsArrayINS0_12Elf_Rel_ImplIS4_Lb1EEEEENS_8ExpectedINS_8ArrayRefIT_EEEERKNS0_13Elf_Shdr_ImplIS4_EE = comdat any
+
+$_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEEC2EOS5_ = comdat any
+
+$_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEED2Ev = comdat any
+
+$_ZNSt8_Rb_treeIN4llvm18RelocationValueRefESt4pairIKS1_mESt10_Select1stIS4_ESt4lessIS1_ESaIS4_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJRS3_EESF_IJEEEEESt17_Rb_tree_iteratorIS4_ESt23_Rb_tree_const_iteratorIS4_EDpOT_ = comdat any
+
+$_ZNSt8_Rb_treeIN4llvm18RelocationValueRefESt4pairIKS1_mESt10_Select1stIS4_ESt4lessIS1_ESaIS4_EE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS4_ERS3_ = comdat any
+
+$_ZNSt8_Rb_treeIN4llvm18RelocationValueRefESt4pairIKS1_mESt10_Select1stIS4_ESt4lessIS1_ESaIS4_EE24_M_get_insert_unique_posERS3_ = comdat any
+
+$_ZNSt8_Rb_treeIN4llvm18RelocationValueRefESt4pairIKS1_mESt10_Select1stIS4_ESt4lessIS1_ESaIS4_EE4findERS3_ = comdat any
+
+$_ZN4llvm23SmallVectorTemplateBaseISt4pairINS_18RelocationValueRefENS_15RelocationEntryEELb1EE15growAndPushBackERKS4_ = comdat any
+
+$_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE16_M_push_back_auxIJS1_EEEvDpOT_ = comdat any
+
+$_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE17_M_reallocate_mapEmb = comdat any
+
+$_ZNSt8_Rb_treeIN4llvm18RelocationValueRefESt4pairIKS1_mESt10_Select1stIS4_ESt4lessIS1_ESaIS4_EE16_M_insert_uniqueIS4_EES2_ISt17_Rb_tree_iteratorIS4_EbEOT_ = comdat any
+
+$_ZN4llvm23SmallVectorTemplateBaseINS_14RuntimeDyldELF9IFuncStubELb1EE15growAndPushBackERKS2_ = comdat any
+
+$_ZN4llvm12DenseMapBaseINS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEEjjS3_S6_E24lookupOrInsertIntoBucketIRKjJEEESt4pairIPS6_bEOT_DpOT0_ = comdat any
+
+$_ZN4llvm12DenseMapBaseINS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEEjjS3_S6_E15LookupBucketForIjEEbRKT_RPS6_ = comdat any
+
+$_ZN4llvm12DenseMapBaseINS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEEjjS3_S6_E4growEj = comdat any
+
+$_ZN4llvm12DenseMapBaseINS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEEjjS3_S6_E8moveFromERS7_ = comdat any
+
+$_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEEE = comdat any
+
+$_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEEE = comdat any
+
+$_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEEE = comdat any
+
+$_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEEE = comdat any
+
+$_ZSt19piecewise_construct = comdat any
+
+@_ZN4llvm24DisableABIBreakingChecksE = external global i32, align 4
+@_ZN4llvm30VerifyDisableABIBreakingChecksE = weak hidden local_unnamed_addr global ptr @_ZN4llvm24DisableABIBreakingChecksE, align 8
+@_ZTVN4llvm14RuntimeDyldELFE = unnamed_addr constant { [21 x ptr] } { [21 x ptr] [ptr null, ptr null, ptr @_ZNK4llvm14RuntimeDyldELF14getMaxStubSizeEv, ptr @_ZN4llvm14RuntimeDyldELF16getStubAlignmentEv, ptr @_ZN4llvm14RuntimeDyldELF10setMipsABIERKNS_6object10ObjectFileE, ptr @_ZN4llvm15RuntimeDyldImpl17getJITSymbolFlagsERKNS_6object9SymbolRefE, ptr @_ZNK4llvm15RuntimeDyldImpl25modifyAddressBasedOnFlagsEmNS_14JITSymbolFlagsE, ptr @_ZN4llvm14RuntimeDyldELF17resolveRelocationERKNS_15RelocationEntryEm, ptr @_ZN4llvm14RuntimeDyldELF20processRelocationRefEjNS_6object16content_iteratorINS1_13RelocationRefEEERKNS1_10ObjectFileERSt3mapINS1_10SectionRefEjSt4lessIS9_ESaISt4pairIKS9_jEEERS8_INS_18RelocationValueRefEmSA_ISI_ESaISC_IKSI_mEEE, ptr @_ZN4llvm14RuntimeDyldELF15getGOTEntrySizeEv, ptr @_ZN4llvm14RuntimeDyldELF16processNewSymbolERKNS_6object9SymbolRefERNS_16SymbolTableEntryE, ptr @_ZNK4llvm14RuntimeDyldELF18relocationNeedsGotERKNS_6object13RelocationRefE, ptr @_ZNK4llvm14RuntimeDyldELF19relocationNeedsStubERKNS_6object13RelocationRefE, ptr @_ZNK4llvm15RuntimeDyldImpl28relocationNeedsDLLImportStubERKNS_6object13RelocationRefE, ptr @_ZNK4llvm15RuntimeDyldImpl28sizeAfterAddingDLLImportStubEj, ptr @_ZN4llvm14RuntimeDyldELFD1Ev, ptr @_ZN4llvm14RuntimeDyldELFD0Ev, ptr @_ZN4llvm14RuntimeDyldELF10loadObjectERKNS_6object10ObjectFileE, ptr @_ZNK4llvm14RuntimeDyldELF16isCompatibleFileERKNS_6object10ObjectFileE, ptr @_ZN4llvm14RuntimeDyldELF16registerEHFramesEv, ptr @_ZN4llvm14RuntimeDyldELF12finalizeLoadERKNS_6object10ObjectFileERSt3mapINS1_10SectionRefEjSt4lessIS6_ESaISt4pairIKS6_jEEE] }, align 8
+@.str = private unnamed_addr constant [37 x i8] c"Relocation type not implemented yet!\00", align 1
+@.str.1 = private unnamed_addr constant [5 x i8] c".got\00", align 1
+@.str.3 = private unnamed_addr constant [11 x i8] c"elf64-mips\00", align 1
+@.str.8 = private unnamed_addr constant [27 x i8] c"Unimplemented reloc type: \00", align 1
+@.str.9 = private unnamed_addr constant [57 x i8] c"R_RISCV_PCREL_LO12_I without matching R_RISCV_PCREL_HI20\00", align 1
+@.str.10 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
+@_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE24ExpectedCodeSequenceList_0_ = internal constant [14 x i8] c"H\8B\05\00\00\00\00dH\8B\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE19NewCodeSequenceList_0_ = internal constant [14 x i8] c"f\0F\1FD\00\00d\8B\04%\00\00\00\00", align 1
+@.str.12 = private unnamed_addr constant [120 x i8] c"invalid TLS relocations for General/Local Dynamic TLS Model: expected PLT or GOT relocation for __tls_get_addr function\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_ = internal constant [16 x i8] c"fH\8D=\00\00\00\00ffH\E8\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_0_ = internal constant [16 x i8] c"fH\8D=\00\00\00\00fH\FF\15\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13SmallSequence_ = internal constant [16 x i8] c"dH\8B\04%\00\00\00\00H\8D\80\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_1_ = internal constant [22 x i8] c"H\8D=\00\00\00\00H\B8\00\00\00\00\00\00\00\00H\01\D8\FF\D0", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13LargeSequence_ = internal unnamed_addr constant [22 x i8] c"dH\8B\04%\00\00\00\00H\8D\80\00\00\00\00f\0F\1FD\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_2_ = internal constant [12 x i8] c"H\8D=\00\00\00\00\E8\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13SmallSequence_0_ = internal unnamed_addr constant [12 x i8] c"fffdH\8B\04%\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_3_ = internal constant [13 x i8] c"H\8D=\00\00\00\00\FF\15\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13SmallSequence_1_ = internal unnamed_addr constant [13 x i8] c"\0F\1F@\00dH\8B\04%\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_4_ = internal constant [22 x i8] c"H\8D=\00\00\00\00H\B8\00\00\00\00\00\00\00\00H\01\D8\FF\D0", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13LargeSequence_0_ = internal unnamed_addr constant [22 x i8] c"fffff\0F\1F\84\00\00\00\00\00dH\8B\04%\00\00\00\00", align 1
+@.str.13 = private unnamed_addr constant [42 x i8] c"unexpected end of section in TLS sequence\00", align 1
+@.str.14 = private unnamed_addr constant [56 x i8] c"invalid TLS sequence for Global/Local Dynamic TLS Model\00", align 1
+@.str.15 = private unnamed_addr constant [24 x i8] c".text.__llvm_IFuncStubs\00", align 1
+@.str.16 = private unnamed_addr constant [31 x i8] c"Can't find matching LO16 reloc\00", align 1
+@.str.17 = private unnamed_addr constant [43 x i8] c"Unable to allocate memory for IFunc stubs!\00", align 1
+@.str.18 = private unnamed_addr constant [35 x i8] c"Unable to allocate memory for GOT!\00", align 1
+@__const._ZNK4llvm14RuntimeDyldELF19createIFuncResolverEPh.StubCode = private unnamed_addr constant [29 x i8] c"WVRQAPAQASA\FFS\08A[AYAXYZ^_I\89\03\FF\E0", align 16
+@.str.20 = private unnamed_addr constant [56 x i8] c"IFunc resolver is not supported for target architecture\00", align 1
+@__const._ZN4llvm14RuntimeDyldELF15createIFuncStubEjmmjm.StubCode = private unnamed_addr constant [10 x i8] c"L\8D\1D\00\00\00\00A\FF#", align 1
+@.str.21 = private unnamed_addr constant [52 x i8] c"IFunc stub is not supported for target architecture\00", align 1
+@_ZTVN4llvm15RuntimeDyldImplE = external unnamed_addr constant { [21 x ptr] }, align 8
+@_ZTVN4llvm18raw_string_ostreamE = external unnamed_addr constant { [15 x ptr] }, align 8
+@_ZN4llvm9ErrorList2IDE = external global i8, align 1
+@.str.25 = private unnamed_addr constant [26 x i8] c"vector::_M_realloc_insert\00", align 1
+@_ZTVN4llvm9ErrorListE = external unnamed_addr constant { [10 x ptr] }, align 8
+@_ZN4llvm13ErrorInfoBase2IDE = external global i8, align 1
+@_ZTVN4llvm18RuntimeDyldELFMipsE = external unnamed_addr constant { [21 x ptr] }, align 8
+@_ZTVN12_GLOBAL__N_119LoadedELFObjectInfoE = internal unnamed_addr constant { [9 x ptr] } { [9 x ptr] [ptr null, ptr null, ptr @_ZN4llvm11RuntimeDyld16LoadedObjectInfoD2Ev, ptr @_ZN12_GLOBAL__N_119LoadedELFObjectInfoD0Ev, ptr @_ZNK4llvm11RuntimeDyld16LoadedObjectInfo21getSectionLoadAddressERKNS_6object10SectionRefE, ptr @_ZNK4llvm16LoadedObjectInfo24getLoadedSectionContentsERKNS_6object10SectionRefERNS_9StringRefE, ptr @_ZNK4llvm22LoadedObjectInfoHelperIN12_GLOBAL__N_119LoadedELFObjectInfoENS_11RuntimeDyld16LoadedObjectInfoEE5cloneEv, ptr @_ZNK12_GLOBAL__N_119LoadedELFObjectInfo17getObjectForDebugERKN4llvm6object10ObjectFileE, ptr @_ZN4llvm11RuntimeDyld16LoadedObjectInfo6anchorEv] }, align 8
+@_ZTVN4llvm11RuntimeDyld16LoadedObjectInfoE = external unnamed_addr constant { [9 x ptr] }, align 8
+@_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEEE = linkonce_odr unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEED2Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getEIdentOSABIEv] }, comdat, align 8
+@.str.32 = private unnamed_addr constant [26 x i8] c"can't read an entry at 0x\00", align 1
+@.str.33 = private unnamed_addr constant [42 x i8] c": it goes past the end of the section (0x\00", align 1
+@.str.34 = private unnamed_addr constant [2 x i8] c")\00", align 1
+@.str.35 = private unnamed_addr constant [9 x i8] c"section \00", align 1
+@.str.36 = private unnamed_addr constant [35 x i8] c" has invalid sh_entsize: expected \00", align 1
+@.str.37 = private unnamed_addr constant [11 x i8] c", but got \00", align 1
+@.str.38 = private unnamed_addr constant [26 x i8] c" has an invalid sh_size (\00", align 1
+@.str.39 = private unnamed_addr constant [46 x i8] c") which is not a multiple of its sh_entsize (\00", align 1
+@.str.40 = private unnamed_addr constant [21 x i8] c" has a sh_offset (0x\00", align 1
+@.str.41 = private unnamed_addr constant [16 x i8] c") + sh_size (0x\00", align 1
+@.str.42 = private unnamed_addr constant [29 x i8] c") that cannot be represented\00", align 1
+@.str.43 = private unnamed_addr constant [41 x i8] c") that is greater than the file size (0x\00", align 1
+@.str.45 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1
+@.str.46 = private unnamed_addr constant [8 x i8] c"[index \00", align 1
+@.str.47 = private unnamed_addr constant [2 x i8] c"]\00", align 1
+@.str.48 = private unnamed_addr constant [16 x i8] c"[unknown index]\00", align 1
+@__const._ZNSt8__detail18__to_chars_10_implImEEvPcjT_.__digits = private unnamed_addr constant [201 x i8] c"00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899\00", align 16
+@.str.49 = private unnamed_addr constant [65 x i8] c"st_name (0x%x) is past the end of the string table of size 0x%zx\00", align 1
+@.str.53 = private unnamed_addr constant [11 x i8] c"elf32-m68k\00", align 1
+@.str.54 = private unnamed_addr constant [11 x i8] c"elf32-i386\00", align 1
+@.str.55 = private unnamed_addr constant [12 x i8] c"elf32-iamcu\00", align 1
+@.str.56 = private unnamed_addr constant [13 x i8] c"elf32-x86-64\00", align 1
+@.str.57 = private unnamed_addr constant [16 x i8] c"elf32-littlearm\00", align 1
+@.str.58 = private unnamed_addr constant [10 x i8] c"elf32-avr\00", align 1
+@.str.59 = private unnamed_addr constant [14 x i8] c"elf32-hexagon\00", align 1
+@.str.60 = private unnamed_addr constant [12 x i8] c"elf32-lanai\00", align 1
+@.str.61 = private unnamed_addr constant [11 x i8] c"elf32-mips\00", align 1
+@.str.62 = private unnamed_addr constant [13 x i8] c"elf32-msp430\00", align 1
+@.str.63 = private unnamed_addr constant [16 x i8] c"elf32-powerpcle\00", align 1
+@.str.64 = private unnamed_addr constant [18 x i8] c"elf32-littleriscv\00", align 1
+@.str.65 = private unnamed_addr constant [11 x i8] c"elf32-csky\00", align 1
+@.str.66 = private unnamed_addr constant [12 x i8] c"elf32-sparc\00", align 1
+@.str.67 = private unnamed_addr constant [13 x i8] c"elf32-amdgpu\00", align 1
+@.str.68 = private unnamed_addr constant [16 x i8] c"elf32-loongarch\00", align 1
+@.str.69 = private unnamed_addr constant [13 x i8] c"elf32-xtensa\00", align 1
+@.str.70 = private unnamed_addr constant [14 x i8] c"elf32-unknown\00", align 1
+@.str.71 = private unnamed_addr constant [11 x i8] c"elf64-i386\00", align 1
+@.str.72 = private unnamed_addr constant [13 x i8] c"elf64-x86-64\00", align 1
+@.str.73 = private unnamed_addr constant [20 x i8] c"elf64-littleaarch64\00", align 1
+@.str.74 = private unnamed_addr constant [16 x i8] c"elf64-powerpcle\00", align 1
+@.str.75 = private unnamed_addr constant [18 x i8] c"elf64-littleriscv\00", align 1
+@.str.76 = private unnamed_addr constant [11 x i8] c"elf64-s390\00", align 1
+@.str.77 = private unnamed_addr constant [12 x i8] c"elf64-sparc\00", align 1
+@.str.78 = private unnamed_addr constant [13 x i8] c"elf64-amdgpu\00", align 1
+@.str.79 = private unnamed_addr constant [10 x i8] c"elf64-bpf\00", align 1
+@.str.80 = private unnamed_addr constant [9 x i8] c"elf64-ve\00", align 1
+@.str.81 = private unnamed_addr constant [16 x i8] c"elf64-loongarch\00", align 1
+@.str.82 = private unnamed_addr constant [14 x i8] c"elf64-unknown\00", align 1
+@.str.83 = private unnamed_addr constant [18 x i8] c"Invalid ELFCLASS!\00", align 1
+@.str.84 = private unnamed_addr constant [41 x i8] c"Relocation section does not have addends\00", align 1
+@_ZTVN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE1ELb0EEEEE = internal unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEED2Ev, ptr @_ZN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE1ELb0EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb0EEEE14getEIdentOSABIEv] }, align 8
+@_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEEE = linkonce_odr unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEED2Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getEIdentOSABIEv] }, comdat, align 8
+@.str.85 = private unnamed_addr constant [13 x i8] c"elf32-bigarm\00", align 1
+@.str.86 = private unnamed_addr constant [14 x i8] c"elf32-powerpc\00", align 1
+@.str.87 = private unnamed_addr constant [15 x i8] c"elf32-bigriscv\00", align 1
+@.str.88 = private unnamed_addr constant [17 x i8] c"elf64-bigaarch64\00", align 1
+@.str.89 = private unnamed_addr constant [14 x i8] c"elf64-powerpc\00", align 1
+@.str.90 = private unnamed_addr constant [15 x i8] c"elf64-bigriscv\00", align 1
+@_ZTVN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE0ELb0EEEEE = internal unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEED2Ev, ptr @_ZN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE0ELb0EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb0EEEE14getEIdentOSABIEv] }, align 8
+@_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEEE = linkonce_odr unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEED2Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getEIdentOSABIEv] }, comdat, align 8
+@_ZTVN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE0ELb1EEEEE = internal unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEED2Ev, ptr @_ZN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE0ELb1EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE0ELb1EEEE14getEIdentOSABIEv] }, align 8
+@_ZTVN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEEE = linkonce_odr unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEED2Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getEIdentOSABIEv] }, comdat, align 8
+@_ZTVN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE1ELb1EEEEE = internal unnamed_addr constant { [74 x ptr] } { [74 x ptr] [ptr null, ptr null, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEED2Ev, ptr @_ZN12_GLOBAL__N_113DyldELFObjectIN4llvm6object7ELFTypeILNS1_10endiannessE1ELb1EEEED0Ev, ptr @_ZN4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11initContentEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14moveSymbolNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile15printSymbolNameERNS_11raw_ostreamENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSymbolFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE12symbol_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE10symbol_endEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7is64BitEv, ptr @_ZN4llvm6object10ObjectFile6anchorEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSymbolValueImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSymbolAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE23getCommonSymbolSizeImplENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15moveSectionNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionNameENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getSectionAddressENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getSectionIndexENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getSectionContentsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getSectionAlignmentENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19isSectionCompressedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13isSectionTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13isSectionDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE12isSectionBSSENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16isSectionVirtualENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile16isSectionBitcodeENS0_11DataRefImplE, ptr @_ZNK4llvm6object10ObjectFile17isSectionStrippedENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isBerkeleyTextENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isBerkeleyDataENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14isDebugSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17section_rel_beginENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15section_rel_endENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocatedSectionENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18moveRelocationNextERNS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationSymbolENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getRelocationTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE21getRelocationTypeNameENS0_11DataRefImplERNS_15SmallVectorImplIcEE, ptr @_ZNK4llvm6object10ObjectFile35mapReflectionSectionNameToEnumValueENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE27dynamic_relocation_sectionsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13section_beginEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11section_endEv, ptr @_ZNK4llvm6object10ObjectFile12hasDebugInfoEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getBytesInAddressEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE17getFileFormatNameEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE7getArchEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE5getOSEv, ptr @_ZNK4llvm6object17ELFObjectFileBase11getFeaturesEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13tryGetCPUNameEv, ptr @_ZNK4llvm6object17ELFObjectFileBase13setARMSubArchERNS_6TripleE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getStartAddressEv, ptr @_ZNK4llvm6object10ObjectFile19mapDebugSectionNameENS_9StringRefE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19isRelocatableObjectEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE13getSymbolSizeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolBindingENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSymbolOtherENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSymbolELFTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getSectionTypeENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE15getSectionFlagsENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getSectionOffsetENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getRelocationAddendENS0_11DataRefImplE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE18getBuildAttributesERNS_18ELFAttributeParserE, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE25getDynamicSymbolIteratorsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE16getPlatformFlagsEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE8getETypeEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE11getEMachineEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE19getEIdentABIVersionEv, ptr @_ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE14getEIdentOSABIEv] }, align 8
+@_ZSt19piecewise_construct = linkonce_odr constant %"struct.std::piecewise_construct_t" zeroinitializer, comdat, align 1
+@.str.91 = private unnamed_addr constant [48 x i8] c"cannot create std::deque larger than max_size()\00", align 1
+@_ZTVN4llvm16RuntimeDyldErrorE = external unnamed_addr constant { [10 x ptr] }, align 8
+@switch.table._ZNK4llvm14RuntimeDyldELF14getMaxStubSizeEv = private unnamed_addr constant [38 x i8] [i8 8, i8 poison, i8 20, i8 20, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 poison, i8 8], align 4
+@switch.table._ZNK4llvm14RuntimeDyldELF14getMaxStubSizeEv.98 = private unnamed_addr constant [28 x i8] c"\14\00\00\00\00\00\00\00\00,,\00\00\00\00\00\00\00\00\00\10\00\00\00\00\00\00\06", align 4
+@switch.table._ZNK4llvm6object13ELFObjectFileINS0_7ELFTypeILNS_10endiannessE1ELb1EEEE5getOSEv = private unnamed_addr constant [65 x i8] c"\0B\07\22\00\0D\13\00\03\00\00\0C\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\14\00\00\00\00\00\00\00\00\00\14\00\00\00\00\00\00\00\00\00\00\00\00\16 \1F", align 4
+
+@_ZN4llvm14RuntimeDyldELFC1ERNS_11RuntimeDyld13MemoryManagerERNS_17JITSymbolResolverE = unnamed_addr alias void (ptr, ptr, ptr), ptr @_ZN4llvm14RuntimeDyldELFC2ERNS_11RuntimeDyld13MemoryManagerERNS_17JITSymbolResolverE
+@_ZN4llvm14RuntimeDyldELFD1Ev = unnamed_addr alias void (ptr), ptr @_ZN4llvm14RuntimeDyldELFD2Ev
+
+; Function Attrs: mustprogress nounwind uwtable
+define dso_local void @_ZN4llvm14RuntimeDyldELFC2ERNS_11RuntimeDyld13MemoryManagerERNS_17JITSymbolResolverE(ptr noundef nonnull align 8 dereferenceable(1176) initializes((0, 124), (128, 172), (184, 185), (192, 236), (240, 273)) %0, ptr noundef nonnull align 8 dereferenceable(9) %1, ptr noundef nonnull align 8 dereferenceable(8) %2) unnamed_addr #0 align 2 {
+bb.a:
+  store ptr getelementptr inbounds nuw inrange(-16, 152) (i8, ptr @_ZTVN4llvm15RuntimeDyldImplE, i64 16), ptr %0, align 8, !tbaa !70
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %1, ptr %i.a, align 8, !tbaa !73
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store ptr %2, ptr %i.b, align 8, !tbaa !75
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(80) %i.c, i8 0, i64 80, i1 false)
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
+  store i64 8, ptr %i.d, align 8, !tbaa !82
+  %i.e = tail call noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #24 ; 2 uses
+  store ptr %i.e, ptr %i.c, align 8, !tbaa !83
+  %i.f = load i64, ptr %i.d, align 8, !tbaa !82
+  %i.g = add i64 %i.f, -1
+  %i.h = lshr i64 %i.g, 1
+  %i.i = getelementptr inbounds nuw [8 x i8], ptr %i.e, i64 %i.h ; 3 uses
+  %i.j = tail call noalias noundef nonnull dereferenceable(480) ptr @_Znwm(i64 noundef 480) #24 ; 6 uses
+  store ptr %i.j, ptr %i.i, align 8, !tbaa !84
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 64
+  store ptr %i.i, ptr %i.l, align 8, !tbaa !85
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 48
+  store ptr %i.j, ptr %i.m, align 8, !tbaa !86
+  %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 480 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 56
+  store ptr %i.n, ptr %i.o, align 8, !tbaa !87
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 72
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 96
+  store ptr %i.i, ptr %i.q, align 8, !tbaa !85
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 80
+  store ptr %i.j, ptr %i.r, align 8, !tbaa !86
+  %i.s = getelementptr inbounds nuw i8, ptr %0, i64 88
+  store ptr %i.n, ptr %i.s, align 8, !tbaa !87
+  store ptr %i.j, ptr %i.k, align 8, !tbaa !88
+  store ptr %i.j, ptr %i.p, align 8, !tbaa !89
+  %i.t = getelementptr inbounds nuw i8, ptr %0, i64 104
+  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 120
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.t, i8 0, i64 16, i1 false)
+  store i32 24, ptr %i.u, align 8, !tbaa !92
+  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 128
+  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 168
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.v, i8 0, i64 40, i1 false)
+  store i32 2584, ptr %i.w, align 8, !tbaa !92
+  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 184
+  store i8 0, ptr %i.x, align 8, !tbaa !112
+  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 192
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(44) %i.y, i8 0, i64 40, i1 false)
+  %i.z = getelementptr inbounds nuw i8, ptr %0, i64 208
+  store i32 1, ptr %i.z, align 8, !tbaa !117
+  %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 232
+  store i32 0, ptr %i.aa, align 8, !tbaa !118
+  %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 240
+  %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 280
+  %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 296 ; 2 uses
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(33) %i.ab, i8 0, i64 33, i1 false)
+  store ptr %i.ad, ptr %i.ac, align 8, !tbaa !119
+  %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 288
+  store i64 0, ptr %i.ae, align 8, !tbaa !120
+  store i8 0, ptr %i.ad, align 8, !tbaa !121
+  store ptr getelementptr inbounds nuw inrange(-16, 152) (i8, ptr @_ZTVN4llvm14RuntimeDyldELFE, i64 16), ptr %0, align 8, !tbaa !70
+  %i.af = getelementptr inbounds nuw i8, ptr %0, i64 312
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 360
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.af, i8 0, i64 48, i1 false)
+  store i32 16, ptr %i.ag, align 8, !tbaa !92
+  %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 368
+  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 384
+  store ptr %i.ai, ptr %i.ah, align 8, !tbaa !123
+  %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 376
+  store i32 0, ptr %i.aj, align 8, !tbaa !124
+  %i.ak = getelementptr inbounds nuw i8, ptr %0, i64 380
+  store i32 8, ptr %i.ak, align 4, !tbaa !125
+  %i.al = getelementptr inbounds nuw i8, ptr %0, i64 1024
+  %i.am = getelementptr inbounds nuw i8, ptr %0, i64 1040
+  store ptr %i.am, ptr %i.al, align 8, !tbaa !123
+  %i.an = getelementptr inbounds nuw i8, ptr %0, i64 1032
+  store i32 0, ptr %i.an, align 8, !tbaa !124
+  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 1036
+  store i32 2, ptr %i.ao, align 4, !tbaa !125
+  %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 1056 ; 3 uses
+  store i32 0, ptr %i.ap, align 8, !tbaa !130
+  %i.aq = getelementptr inbounds nuw i8, ptr %0, i64 1064
+  store ptr null, ptr %i.aq, align 8, !tbaa !131
+  %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 1072
+  store ptr %i.ap, ptr %i.ar, align 8, !tbaa !132
+  %i.as = getelementptr inbounds nuw i8, ptr %0, i64 1080
+  store ptr %i.ap, ptr %i.as, align 8, !tbaa !133
+  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 1088
+  store i64 0, ptr %i.at, align 8, !tbaa !134
+  %i.au = getelementptr inbounds nuw i8, ptr %0, i64 1096
+  store i32 0, ptr %i.au, align 8, !tbaa !159
+  %i.av = getelementptr inbounds nuw i8, ptr %0, i64 1104
+  store i64 0, ptr %i.av, align 8, !tbaa !160
+  %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 1112
+  %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 1128
+  store ptr %i.ax, ptr %i.aw, align 8, !tbaa !123
+  %i.ay = getelementptr inbounds nuw i8, ptr %0, i64 1120
+  store i32 0, ptr %i.ay, align 8, !tbaa !124
+end_hunk_0
+begin_hunk_1_@_ZN4llvm14RuntimeDyldELF19findOrAllocGOTEntryERKNS_18RelocationValueRefEj:bb.a
+
+bb.e:                                             ; preds = %._crit_edge, %bb.d
+  %i.w = phi i64 [ %.pre, %._crit_edge ], [ %i.e, %bb.d ]
+  ret i64 %i.w
+}
+
+; Function Attrs: mustprogress nounwind uwtable
+define dso_local void @_ZN4llvm14RuntimeDyldELF26resolveGOTOffsetRelocationEjmmj(ptr noundef nonnull align 8 dereferenceable(1176) %0, i32 noundef %1, i64 noundef %2, i64 noundef %3, i32 noundef %4) local_unnamed_addr #0 align 2 {
+bb.a:
+  %5 = alloca %"class.llvm::RelocationEntry", align 8 ; 10 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
+  store i64 %2, ptr %5, align 8, !tbaa !221
+  %i.a = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 %3, ptr %i.a, align 8, !tbaa !222
+  %i.b = getelementptr inbounds nuw i8, ptr %5, i64 16
+  store i32 %1, ptr %i.b, align 8, !tbaa !223
+  %i.c = getelementptr inbounds nuw i8, ptr %5, i64 20
+  store i32 %4, ptr %i.c, align 4, !tbaa !224
+  %i.d = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store i64 0, ptr %i.d, align 8, !tbaa !121
+  %i.e = getelementptr inbounds nuw i8, ptr %5, i64 32
+  store i32 0, ptr %i.e, align 8, !tbaa !225
+  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 36 ; 2 uses
+  %i.g = load i8, ptr %i.f, align 4
+  %i.h = and i8 %i.g, -4
+  store i8 %i.h, ptr %i.f, align 4
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 312
+  %i.j = load i32, ptr %i.i, align 8, !tbaa !249
+  call void @_ZN4llvm15RuntimeDyldImpl23addRelocationForSectionERKNS_15RelocationEntryEj(ptr noundef nonnull align 8 dereferenceable(312) %0, ptr noundef nonnull align 8 dereferenceable(37) %5, i32 noundef %i.j) #25
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
+  ret void
+}
+
+; Function Attrs: mustprogress nounwind uwtable
+define linkonce_odr hidden void @_ZN4llvm23SmallVectorTemplateBaseISt4pairINS_18RelocationValueRefENS_15RelocationEntryEELb1EE9push_backERKS4_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(80) %1) local_unnamed_addr #0 comdat align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !124  ; 2 uses
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !125
+  %.not = icmp ult i32 %i.b, %i.d
+  br i1 %.not, label %bb.c, label %bb.b, !prof !251
+
+bb.b:                                             ; preds = %bb.a
+  tail call void @_ZN4llvm23SmallVectorTemplateBaseISt4pairINS_18RelocationValueRefENS_15RelocationEntryEELb1EE15growAndPushBackERKS4_(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(80) %1)
+  br label %bb.d
+
+bb.c:                                             ; preds = %bb.a
+  %i.e = zext i32 %i.b to i64
+  %i.f = load ptr, ptr %0, align 8, !tbaa !123
+  %i.g = getelementptr inbounds nuw [80 x i8], ptr %i.f, i64 %i.e
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(80) %i.g, ptr noundef nonnull align 8 dereferenceable(80) %1, i64 80, i1 false)
+  %i.h = load i32, ptr %i.a, align 8, !tbaa !124
+  %i.i = add i32 %i.h, 1
+  store i32 %i.i, ptr %i.a, align 8, !tbaa !124
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.c, %bb.b
+  ret void
+}
+
+; Function Attrs: mustprogress nounwind uwtable
+define dso_local noundef i64 @_ZN4llvm14RuntimeDyldELF18allocateGOTEntriesEj(ptr noundef nonnull align 8 dereferenceable(1176) %0, i32 noundef %1) local_unnamed_addr #0 align 2 {
+bb.a:
+  %2 = alloca %"class.llvm::SectionEntry", align 8 ; 10 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 312 ; 2 uses
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !249
+  %i.c = icmp eq i32 %i.b, 0
+  br i1 %i.c, label %_ZN4llvm12SectionEntryC2ENS_9StringRefEPhmmm.exit, label %bb.b
+
+_ZN4llvm12SectionEntryC2ENS_9StringRefEPhmmm.exit: ; preds = %bb.a
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 72 ; 3 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 96
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !85   ; 2 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 64
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !85
+  %i.j = ptrtoint ptr %i.g to i64
+  %i.k = ptrtoint ptr %i.i to i64
+  %i.l = sub i64 %i.j, %i.k
+  %i.m = lshr exact i64 %i.l, 3
+  %i.n = icmp ne ptr %i.g, null
+  %.neg.i.i = sext i1 %i.n to i64
+  %i.o = add nsw i64 %i.m, %.neg.i.i
+  %i.p = mul i64 %i.o, 6
+  %i.q = load ptr, ptr %i.d, align 8, !tbaa !171  ; 6 uses
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 80
+  %i.s = load ptr, ptr %i.r, align 8, !tbaa !86
+  %i.t = ptrtoint ptr %i.q to i64
+  %i.u = ptrtoint ptr %i.s to i64
+  %i.v = sub i64 %i.t, %i.u
+  %i.w = sdiv exact i64 %i.v, 80
+  %i.x = add i64 %i.p, %i.w
+  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 56
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !87
+  %i.aa = load ptr, ptr %i.e, align 8, !tbaa !171
+  %i.ab = ptrtoint ptr %i.z to i64
+  %i.ac = ptrtoint ptr %i.aa to i64
+  %i.ad = sub i64 %i.ab, %i.ac
+  %i.ae = sdiv exact i64 %i.ad, 80
+  %i.af = add i64 %i.x, %i.ae
+  %i.ag = trunc i64 %i.af to i32
+  store i32 %i.ag, ptr %i.a, align 8, !tbaa !249
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
+  %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 6 uses
+  store ptr %i.ah, ptr %2, align 8, !tbaa !119
+  store i32 1953457966, ptr %i.ah, align 8
+  %i.ai = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  store i64 4, ptr %i.ai, align 8, !tbaa !120
+  %i.aj = getelementptr inbounds nuw i8, ptr %2, i64 20
+  store i8 0, ptr %i.aj, align 4, !tbaa !121
+  %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 32
+  %i.al = getelementptr inbounds nuw i8, ptr %0, i64 88
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.ak, i8 0, i64 48, i1 false)
+  %i.am = load ptr, ptr %i.al, align 8, !tbaa !252
+  %i.an = getelementptr inbounds i8, ptr %i.am, i64 -80
+  %.not.i.i = icmp eq ptr %i.q, %i.an
+  br i1 %.not.i.i, label %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE9push_backEOS1_.exit, label %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE9push_backEOS1_.exit.thread
+
+_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE9push_backEOS1_.exit.thread: ; preds = %_ZN4llvm12SectionEntryC2ENS_9StringRefEPhmmm.exit
+  %i.ao = getelementptr inbounds nuw i8, ptr %i.q, i64 16 ; 2 uses
+  store ptr %i.ao, ptr %i.q, align 8, !tbaa !119
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.ao, ptr noundef nonnull align 8 dereferenceable(5) %i.ah, i64 5, i1 false)
+  %i.ap = getelementptr inbounds nuw i8, ptr %i.q, i64 8
+  store i64 4, ptr %i.ap, align 8, !tbaa !120
+  store ptr %i.ah, ptr %2, align 8, !tbaa !204
+  store i64 0, ptr %i.ai, align 8, !tbaa !120
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.q, i64 32
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.aq, i8 0, i64 48, i1 false)
+  %i.ar = load ptr, ptr %i.d, align 8, !tbaa !89
+  %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 80
+  store ptr %i.as, ptr %i.d, align 8, !tbaa !89
+  br label %_ZN4llvm12SectionEntryD2Ev.exit
+
+_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE9push_backEOS1_.exit: ; preds = %_ZN4llvm12SectionEntryC2ENS_9StringRefEPhmmm.exit
+  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 24
+  call void @_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE16_M_push_back_auxIJS1_EEEvDpOT_(ptr noundef nonnull align 8 dereferenceable(80) %i.at, ptr noundef nonnull align 8 dereferenceable(80) %2)
+  %.pre = load ptr, ptr %2, align 8, !tbaa !204   ; 2 uses
+  %i.au = icmp eq ptr %.pre, %i.ah
+  br i1 %i.au, label %_ZN4llvm12SectionEntryD2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
+
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i: ; preds = %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE9push_backEOS1_.exit
+  %i.av = load i64, ptr %i.ah, align 8, !tbaa !121
+  %i.aw = add i64 %i.av, 1
+  call void @_ZdlPvm(ptr noundef %.pre, i64 noundef %i.aw) #26
+  br label %_ZN4llvm12SectionEntryD2Ev.exit
+
+_ZN4llvm12SectionEntryD2Ev.exit:                  ; preds = %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE9push_backEOS1_.exit, %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EE9push_backEOS1_.exit.thread, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
+  br label %bb.b
+
+bb.b:                                             ; preds = %_ZN4llvm12SectionEntryD2Ev.exit, %bb.a
+  %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 316 ; 3 uses
+  %i.ay = load i32, ptr %i.ax, align 4, !tbaa !253
+  %i.az = zext i32 %i.ay to i64
+  %i.ba = load ptr, ptr %0, align 8, !tbaa !70
+  %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 56
+  %i.bc = load ptr, ptr %i.bb, align 8
+  %i.bd = call noundef i64 %i.bc(ptr noundef nonnull align 8 dereferenceable(1176) %0) #25
+  %i.be = mul i64 %i.bd, %i.az
+  %i.bf = load i32, ptr %i.ax, align 4, !tbaa !253
+  %i.bg = add i32 %i.bf, %1
+  store i32 %i.bg, ptr %i.ax, align 4, !tbaa !253
+  ret i64 %i.be
+}
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable
+define dso_local void @_ZN4llvm14RuntimeDyldELF18computeGOTOffsetREEmmj(ptr dead_on_unwind noalias nofree writable sret(%"class.llvm::RelocationEntry") align 8 captures(none) initializes((0, 36)) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(1176) %1, i64 noundef %2, i64 noundef %3, i32 noundef %4) local_unnamed_addr #10 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 312
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !249
+  store i64 %2, ptr %0, align 8, !tbaa !221
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 %3, ptr %i.c, align 8, !tbaa !222
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i32 %i.b, ptr %i.d, align 8, !tbaa !223
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 20
+  store i32 %4, ptr %i.e, align 4, !tbaa !224
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
+  store i64 0, ptr %i.f, align 8, !tbaa !121
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 32
+  store i32 0, ptr %i.g, align 8, !tbaa !225
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 2 uses
+  %i.i = load i8, ptr %i.h, align 4
+  %i.j = and i8 %i.i, -4
+  store i8 %i.j, ptr %i.h, align 4
+  ret void
+}
+
+; Function Attrs: mustprogress nounwind uwtable
+define dso_local void @_ZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefEl(ptr noundef nonnull align 8 dereferenceable(1176) %0, i32 noundef %1, i64 noundef %2, ptr nofree noundef readonly byval(%"class.llvm::RelocationValueRef") align 8 captures(none) %3, i64 noundef %4) local_unnamed_addr #0 align 2 {
+bb.a:
+  %5 = alloca %"class.llvm::RelocationEntry", align 8 ; 10 uses
+  %6 = alloca %"struct.std::array", align 8       ; 10 uses
+  %7 = alloca %"class.llvm::RelocationEntry", align 8 ; 11 uses
+  %8 = alloca %"class.llvm::RelocationEntry", align 8 ; 11 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #25
+  %i.a = getelementptr inbounds nuw i8, ptr %6, i64 24
+  %.ptr.1.i = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %6, i64 72
+  store ptr @_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13SmallSequence_, ptr %i.a, align 8, !tbaa !228
+  %i.c = getelementptr inbounds nuw i8, ptr %6, i64 40
+  store i64 12, ptr %i.c, align 8, !tbaa !663
+  store ptr @_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE24ExpectedCodeSequenceList_0_, ptr %.ptr.1.i, align 8, !tbaa !228
+  %.sroa.460.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 56
+  store i64 14, ptr %.sroa.460.0..sroa_idx, align 8, !tbaa !226
+  store ptr @_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE19NewCodeSequenceList_0_, ptr %i.b, align 8, !tbaa !228
+  %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 80
+  store i64 14, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !226
+  %i.d = getelementptr inbounds nuw i8, ptr %6, i64 88
+  store i64 10, ptr %i.d, align 8, !tbaa !663
+  %i.e = zext i32 %1 to i64                       ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !171, !noalias !664 ; 2 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 48
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !86, !noalias !664
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 64
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !85, !noalias !664
+  %i.l = ptrtoint ptr %i.g to i64
+  %i.m = ptrtoint ptr %i.i to i64
+  %i.n = sub i64 %i.l, %i.m
+  %i.o = sdiv exact i64 %i.n, 80
+  %i.p = add nsw i64 %i.o, %i.e                   ; 5 uses
+  %i.q = icmp sgt i64 %i.p, -1
+  br i1 %i.q, label %bb.b, label %bb.e
+
+bb.b:                                             ; preds = %bb.a
+  %i.r = icmp samesign ult i64 %i.p, 6
+  br i1 %i.r, label %bb.c, label %bb.d
+
+bb.c:                                             ; preds = %bb.b
+  %i.s = getelementptr inbounds nuw [80 x i8], ptr %i.g, i64 %i.e
+  br label %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EEixEm.exit
+
+bb.d:                                             ; preds = %bb.b
+  %i.t = udiv i64 %i.p, 6
+  br label %bb.f
+
+bb.e:                                             ; preds = %bb.a
+  %i.u = xor i64 %i.p, -1
+  %i.v = udiv i64 %i.u, 6
+  %i.w = xor i64 %i.v, -1
+  br label %bb.f
+
+bb.f:                                             ; preds = %bb.e, %bb.d
+  %i.x = phi i64 [ %i.t, %bb.d ], [ %i.w, %bb.e ] ; 2 uses
+  %i.y = getelementptr inbounds [8 x i8], ptr %i.k, i64 %i.x
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !84, !noalias !664
+  %.idx.i.i.i.i = mul i64 %i.x, -480
+  %i.aa = getelementptr i8, ptr %i.z, i64 %.idx.i.i.i.i
+  %i.ab = getelementptr [80 x i8], ptr %i.aa, i64 %i.p
+  br label %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EEixEm.exit
+
+_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EEixEm.exit: ; preds = %bb.c, %bb.f
+  %storemerge.i.i.i.i = phi ptr [ %i.ab, %bb.f ], [ %i.s, %bb.c ] ; 2 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %storemerge.i.i.i.i, i64 40 ; 2 uses
+  %i.ad = getelementptr inbounds nuw i8, ptr %storemerge.i.i.i.i, i64 32 ; 2 uses
+  %i.ae = icmp ult i64 %2, 12
+  br i1 %i.ae, label %bb.i, label %bb.g
+
+bb.g:                                             ; preds = %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EEixEm.exit
+  %i.af = add i64 %2, 4
+  %i.ag = load i64, ptr %i.ac, align 8, !tbaa !175
+  %i.ah = icmp ugt i64 %i.af, %i.ag
+  br i1 %i.ah, label %.thread, label %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit
+
+_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit:         ; preds = %bb.g
+  %i.ai = add i64 %2, -12                         ; 2 uses
+  %i.aj = load ptr, ptr %i.ad, align 8, !tbaa !173
+  %i.ak = and i64 %i.ai, 4294967295
+  %i.al = getelementptr inbounds nuw i8, ptr %i.aj, i64 %i.ak ; 2 uses
+  %i.am = load i128, ptr %i.al, align 1
+  %i.an = icmp ne i128 %i.am, 1551391836952336004593436772
+  %i.ao = zext i1 %i.an to i32
+  %.not9.i.i.i.i.i.i.i.not = icmp eq i32 %i.ao, 0
+  br i1 %.not9.i.i.i.i.i.i.i.not, label %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.thread, label %.thread
+
+_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.thread:  ; preds = %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit
+  %.044.ptr77.lcssa = phi ptr [ %.ptr.1.i, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1 ], [ %6, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit ] ; 2 uses
+  %.lcssa79 = phi ptr [ %i.bq, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1 ], [ %i.al, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit ]
+  %.lcssa78 = phi i64 [ %i.bn, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1 ], [ %i.ai, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit ]
+  %.lcssa = phi i64 [ 14, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1 ], [ 16, %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit ]
+  %i.ap = getelementptr inbounds nuw i8, ptr %.044.ptr77.lcssa, i64 24
+  %i.aq = load ptr, ptr %i.ap, align 8, !tbaa !665
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.lcssa79, ptr noundef nonnull align 1 dereferenceable(1) %i.aq, i64 %.lcssa, i1 false)
+  call void @llvm.lifetime.start.p0(ptr nonnull %7) #25
+  %i.ar = getelementptr inbounds nuw i8, ptr %.044.ptr77.lcssa, i64 40
+  %i.as = load i64, ptr %i.ar, align 8, !tbaa !663
+  %i.at = add i64 %i.as, %.lcssa78
+  %i.au = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %i.av = load i64, ptr %i.au, align 8, !tbaa !214
+  %i.aw = sub nsw i64 %i.av, %4
+  store i64 %i.at, ptr %7, align 8, !tbaa !221
+  %i.ax = getelementptr inbounds nuw i8, ptr %7, i64 8
+  store i64 %i.aw, ptr %i.ax, align 8, !tbaa !222
+  %i.ay = getelementptr inbounds nuw i8, ptr %7, i64 16
+  store i32 %1, ptr %i.ay, align 8, !tbaa !223
+  %i.az = getelementptr inbounds nuw i8, ptr %7, i64 20
+  store i32 23, ptr %i.az, align 4, !tbaa !224
+  %i.ba = getelementptr inbounds nuw i8, ptr %7, i64 24
+  store i64 0, ptr %i.ba, align 8, !tbaa !121
+  %i.bb = getelementptr inbounds nuw i8, ptr %7, i64 32
+  store i32 0, ptr %i.bb, align 8, !tbaa !225
+  %i.bc = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 2 uses
+  %i.bd = load i8, ptr %i.bc, align 4
+  %i.be = and i8 %i.bd, -4
+  store i8 %i.be, ptr %i.bc, align 4
+  %i.bf = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.bg = load ptr, ptr %i.bf, align 8, !tbaa !207 ; 3 uses
+  %.not49 = icmp eq ptr %i.bg, null
+  br i1 %.not49, label %bb.h, label %_ZN4llvm9StringRefC2EPKc.exit
+
+_ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.thread
+  %i.bh = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.bg) #25
+  call void @_ZN4llvm15RuntimeDyldImpl22addRelocationForSymbolERKNS_15RelocationEntryENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(312) %0, ptr noundef nonnull align 8 dereferenceable(37) %7, ptr nonnull %i.bg, i64 %i.bh) #25
+  br label %.thread70
+
+bb.h:                                             ; preds = %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.thread
+  %i.bi = load i32, ptr %3, align 8, !tbaa !213
+  call void @_ZN4llvm15RuntimeDyldImpl23addRelocationForSectionERKNS_15RelocationEntryEj(ptr noundef nonnull align 8 dereferenceable(312) %0, ptr noundef nonnull align 8 dereferenceable(37) %7, i32 noundef %i.bi) #25
+  br label %.thread70
+
+.thread70:                                        ; preds = %bb.h, %_ZN4llvm9StringRefC2EPKc.exit
+  call void @llvm.lifetime.end.p0(ptr nonnull %7) #25
+  br label %bb.m
+
+bb.i:                                             ; preds = %_ZNSt5dequeIN4llvm12SectionEntryESaIS1_EEixEm.exit
+  %i.bj = icmp samesign ult i64 %2, 3
+  br i1 %i.bj, label %bb.j, label %.thread
+
+.thread:                                          ; preds = %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit, %bb.g, %bb.i
+  %i.bk = add i64 %2, 11
+  %i.bl = load i64, ptr %i.ac, align 8, !tbaa !175
+  %i.bm = icmp ugt i64 %i.bk, %i.bl
+  br i1 %i.bm, label %bb.j, label %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1
+
+_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1:       ; preds = %.thread
+  %i.bn = add i64 %2, -3                          ; 2 uses
+  %i.bo = load ptr, ptr %i.ad, align 8, !tbaa !173
+  %i.bp = and i64 %i.bn, 4294967295
+  %i.bq = getelementptr inbounds nuw i8, ptr %i.bo, i64 %i.bp ; 3 uses
+  %i.br = load i64, ptr %i.bq, align 1
+  %i.bs = xor i64 %i.br, 7205759403793156936
+  %i.bt = getelementptr i8, ptr %i.bq, i64 6
+  %i.bu = load i64, ptr %i.bt, align 1
+  %i.bv = xor i64 %i.bu, 2336777216
+  %i.bw = or i64 %i.bs, %i.bv
+  %i.bx = icmp ne i64 %i.bw, 0
+  %i.by = zext i1 %i.bx to i32
+  %.not9.i.i.i.i.i.i.i.not.1 = icmp eq i32 %i.by, 0
+  br i1 %.not9.i.i.i.i.i.i.i.not.1, label %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.thread, label %bb.j
+
+bb.j:                                             ; preds = %_ZN4llvmneIhEEbNS_8ArrayRefIT_EES3_.exit.1, %.thread, %bb.i
+  %i.bz = tail call noundef i64 @_ZN4llvm14RuntimeDyldELF18allocateGOTEntriesEj(ptr noundef nonnull align 8 dereferenceable(1176) %0, i32 noundef 1) ; 2 uses
+  %i.ca = add i64 %i.bz, %4
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
+  store i64 %2, ptr %5, align 8, !tbaa !221
+  %i.cb = getelementptr inbounds nuw i8, ptr %5, i64 8
+  store i64 %i.ca, ptr %i.cb, align 8, !tbaa !222
+  %i.cc = getelementptr inbounds nuw i8, ptr %5, i64 16
+  store i32 %1, ptr %i.cc, align 8, !tbaa !223
+  %i.cd = getelementptr inbounds nuw i8, ptr %5, i64 20
+  store i32 2, ptr %i.cd, align 4, !tbaa !224
+  %i.ce = getelementptr inbounds nuw i8, ptr %5, i64 24
+  store i64 0, ptr %i.ce, align 8, !tbaa !121
+  %i.cf = getelementptr inbounds nuw i8, ptr %5, i64 32
+  store i32 0, ptr %i.cf, align 8, !tbaa !225
+  %i.cg = getelementptr inbounds nuw i8, ptr %5, i64 36 ; 2 uses
+  %i.ch = load i8, ptr %i.cg, align 4
+  %i.ci = and i8 %i.ch, -4
+  store i8 %i.ci, ptr %i.cg, align 4
+  %i.cj = getelementptr inbounds nuw i8, ptr %0, i64 312 ; 2 uses
+  %i.ck = load i32, ptr %i.cj, align 8, !tbaa !249
+  call void @_ZN4llvm15RuntimeDyldImpl23addRelocationForSectionERKNS_15RelocationEntryEj(ptr noundef nonnull align 8 dereferenceable(1176) %0, ptr noundef nonnull align 8 dereferenceable(37) %5, i32 noundef %i.ck) #25
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #25
+  call void @llvm.lifetime.start.p0(ptr nonnull %8) #25
+  %i.cl = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %i.cm = load i64, ptr %i.cl, align 8, !tbaa !246
+  call void @llvm.experimental.noalias.scope.decl(metadata !666)
+  %i.cn = load i32, ptr %i.cj, align 8, !tbaa !249, !noalias !666
+  store i64 %i.bz, ptr %8, align 8, !tbaa !221, !alias.scope !666
+  %i.co = getelementptr inbounds nuw i8, ptr %8, i64 8
+  store i64 %i.cm, ptr %i.co, align 8, !tbaa !222, !alias.scope !666
+  %i.cp = getelementptr inbounds nuw i8, ptr %8, i64 16
+  store i32 %i.cn, ptr %i.cp, align 8, !tbaa !223, !alias.scope !666
+  %i.cq = getelementptr inbounds nuw i8, ptr %8, i64 20
+  store i32 18, ptr %i.cq, align 4, !tbaa !224, !alias.scope !666
+  %i.cr = getelementptr inbounds nuw i8, ptr %8, i64 24
+  store i64 0, ptr %i.cr, align 8, !tbaa !121, !alias.scope !666
+  %i.cs = getelementptr inbounds nuw i8, ptr %8, i64 32
+  store i32 0, ptr %i.cs, align 8, !tbaa !225, !alias.scope !666
+  %i.ct = getelementptr inbounds nuw i8, ptr %8, i64 36 ; 2 uses
+  %i.cu = load i8, ptr %i.ct, align 4, !alias.scope !666
+  %i.cv = and i8 %i.cu, -4
+  store i8 %i.cv, ptr %i.ct, align 4, !alias.scope !666
+  %i.cw = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !207 ; 3 uses
+  %.not50 = icmp eq ptr %i.cx, null
+  br i1 %.not50, label %bb.k, label %_ZN4llvm9StringRefC2EPKc.exit53
+
+_ZN4llvm9StringRefC2EPKc.exit53:                  ; preds = %bb.j
+end_hunk_1
