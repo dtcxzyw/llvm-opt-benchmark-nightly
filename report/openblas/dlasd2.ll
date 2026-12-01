@@ -202,9 +202,9 @@ middle.block:                                     ; preds = %vector.body
 
 iter.check:                                       ; preds = %._crit_edge
   %i.cz = mul nsw i32 %i.av, %i.n
-  %i.da = sext i32 %i.av to i64                   ; 10 uses
+  %i.da = sext i32 %i.av to i64                   ; 9 uses
   %i.db = sext i32 %i.cz to i64                   ; 3 uses
-  %i.dc = sext i32 %i.am to i64                   ; 3 uses
+  %i.dc = sext i32 %i.am to i64                   ; 4 uses
   %invariant.gep676 = getelementptr [8 x i8], ptr %i.p, i64 %i.db ; 3 uses
   %i.dd = add nsw i64 %i.dc, 1
   %i.de = sub nsw i64 %i.dd, %i.da                ; 7 uses
@@ -215,16 +215,15 @@ vector.memcheck748:                               ; preds = %iter.check
   %i.df = shl nsw i64 %i.da, 3
   %i.dg = getelementptr i8, ptr %5, i64 %i.df
   %i.dh = getelementptr i8, ptr %i.dg, i64 -8     ; 2 uses
-  %23 = tail call i64 @llvm.smax.i64(i64 %i.dc, i64 %i.da) ; 2 uses
-  %i.di = shl nsw i64 %23, 3
+  %i.di = shl nsw i64 %i.dc, 3
   %i.dj = getelementptr i8, ptr %5, i64 %i.di     ; 2 uses
   %i.dk = getelementptr i8, ptr %7, i64 8
   %i.dl = add nsw i64 %i.db, %i.o
   %i.dm = add nsw i64 %i.dl, %i.da
   %i.dn = shl nsw i64 %i.dm, 3
   %i.do = getelementptr i8, ptr %10, i64 %i.dn
-  %i.dp = add i64 %23, %i.db
-  %i.dq = add i64 %i.dp, %i.o
+  %i.dp = add nsw i64 %i.db, %i.dc
+  %i.dq = add nsw i64 %i.dp, %i.o
   %i.dr = shl nsw i64 %i.dq, 3
   %i.ds = getelementptr i8, ptr %10, i64 %i.dr
   %i.dt = getelementptr i8, ptr %i.ds, i64 8
@@ -626,9 +625,6 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr noalias readonly captures(none), i64, i1 immarg) #1
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smax.i64(i64, i64) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #5

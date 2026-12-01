@@ -203,6 +203,7 @@ target triple = "x86_64-pc-linux-gnu"
 @sqlite3CtypeMap = internal constant [256 x i8] c"\00\00\00\00\00\00\00\00\00\01\01\01\01\01\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\00\80\00@\00\00\80\00\00\00\00\00\00\00\00\0C\0C\0C\0C\0C\0C\0C\0C\0C\0C\00\00\00\00\00\00\00\0A\0A\0A\0A\0A\0A\02\02\02\02\02\02\02\02\02\02\02\02\02\02\02\02\02\02\02\02\80\00\00\00@\80******\22\22\22\22\22\22\22\22\22\22\22\22\22\22\22\22\22\22\22\22\00\00\00\00\00@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@", align 16
 @.str.32 = private unnamed_addr constant [13 x i8] c"syntax error\00", align 1
 @sqlite3_vtab_on_conflict.aMap = internal unnamed_addr constant [5 x i8] c"\01\04\03\02\05", align 1
+@sqlite3StrBINARY = internal constant [7 x i8] c"BINARY\00", align 1
 @zKWText = internal constant [666 x i8] c"REINDEXEDESCAPEACHECKEYBEFOREIGNOREGEXPLAINSTEADDATABASELECTABLEFTHENDEFERRABLELSEXCLUDELETEMPORARYISNULLSAVEPOINTERSECTIESNOTNULLIKEXCEPTRANSACTIONATURALTERAISEXCLUSIVEXISTSCONSTRAINTOFFSETRIGGERANGENERATEDETACHAVINGLOBEGINNEREFERENCESUNIQUERYWITHOUTERELEASEATTACHBETWEENOTHINGROUPSCASCADEFAULTCASECOLLATECREATECURRENT_DATEIMMEDIATEJOINSERTMATCHPLANALYZEPRAGMATERIALIZEDEFERREDISTINCTUPDATEVALUESVIRTUALWAYSWHENWHERECURSIVEABORTAFTERENAMEANDROPARTITIONAUTOINCREMENTCASTCOLUMNCOMMITCONFLICTCROSSCURRENT_TIMESTAMPRECEDINGFAILASTFILTEREPLACEFIRSTFOLLOWINGFROMFULLIMITIFORDERESTRICTOTHERSOVERETURNINGRIGHTROLLBACKROWSUNBOUNDEDUNIONUSINGVACUUMVIEWINDOWBYINITIALLYPRIMARY", align 16
 @aKWOffset = internal unnamed_addr constant [148 x i16] [i16 0, i16 0, i16 2, i16 2, i16 8, i16 9, i16 14, i16 16, i16 20, i16 23, i16 25, i16 25, i16 29, i16 33, i16 36, i16 41, i16 46, i16 48, i16 53, i16 54, i16 59, i16 62, i16 65, i16 67, i16 69, i16 78, i16 81, i16 86, i16 90, i16 90, i16 94, i16 99, i16 101, i16 105, i16 111, i16 119, i16 123, i16 123, i16 123, i16 126, i16 129, i16 132, i16 137, i16 142, i16 146, i16 147, i16 152, i16 156, i16 160, i16 168, i16 174, i16 181, i16 184, i16 184, i16 187, i16 189, i16 195, i16 198, i16 206, i16 211, i16 216, i16 219, i16 222, i16 226, i16 236, i16 239, i16 244, i16 244, i16 248, i16 252, i16 259, i16 265, i16 271, i16 277, i16 277, i16 283, i16 284, i16 288, i16 295, i16 299, i16 306, i16 312, i16 324, i16 333, i16 335, i16 341, i16 346, i16 348, i16 355, i16 359, i16 370, i16 377, i16 378, i16 385, i16 391, i16 397, i16 402, i16 408, i16 412, i16 415, i16 424, i16 429, i16 433, i16 439, i16 441, i16 444, i16 453, i16 455, i16 457, i16 466, i16 470, i16 476, i16 482, i16 490, i16 495, i16 495, i16 495, i16 511, i16 520, i16 523, i16 527, i16 532, i16 539, i16 544, i16 553, i16 557, i16 560, i16 565, i16 567, i16 571, i16 579, i16 585, i16 588, i16 597, i16 602, i16 610, i16 610, i16 614, i16 623, i16 628, i16 633, i16 639, i16 642, i16 645, i16 648, i16 650, i16 655, i16 659], align 16
 @aKWLen = internal unnamed_addr constant [148 x i8] c"\00\07\07\05\04\06\04\05\03\06\07\03\06\06\07\07\03\08\02\06\05\04\04\03\0A\04\07\06\09\04\02\06\05\09\09\04\07\03\02\04\04\06\0B\06\02\07\05\05\09\06\0A\04\06\02\03\07\05\09\06\06\04\05\05\0A\06\05\07\04\05\07\06\07\07\06\05\07\03\07\04\07\06\0C\09\04\06\05\04\07\06\0C\08\08\02\06\06\07\06\04\05\09\05\05\06\03\04\09\0D\02\02\04\06\06\08\05\11\0C\07\09\04\04\06\07\05\09\04\04\05\02\05\08\06\04\09\05\08\04\03\09\05\05\06\04\06\02\02\09\03\07", align 16
@@ -329,7 +330,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.125 = private unnamed_addr constant [14 x i8] c"out of memory\00", align 1
 @.str.126 = private unnamed_addr constant [40 x i8] c"API called with NULL prepared statement\00", align 1
 @.str.127 = private unnamed_addr constant [5 x i8] c"k(%d\00", align 1
-@.str.128 = private constant [7 x i8] c"BINARY\00", align 1
+@.str.128 = private unnamed_addr constant [7 x i8] c"BINARY\00", align 1
 @.str.129 = private unnamed_addr constant [2 x i8] c"B\00", align 1
 @.str.130 = private unnamed_addr constant [8 x i8] c",%s%s%s\00", align 1
 @.str.131 = private unnamed_addr constant [2 x i8] c"-\00", align 1
@@ -732,7 +733,7 @@ sqlite3ExprCompareCollSeq.exit.thread:            ; preds = %bb.g, %bb.k, %sqlit
   br label %sqlite3ExprCompareCollSeq.exit.thread20
 
 sqlite3ExprCompareCollSeq.exit.thread20:          ; preds = %termFromWhereClause.exit, %sqlite3ExprCompareCollSeq.exit.thread, %sqlite3ExprCompareCollSeq.exit, %bb.b, %bb.a
-  %.013 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ %i.aw, %sqlite3ExprCompareCollSeq.exit.thread ], [ @.str.128, %sqlite3ExprCompareCollSeq.exit ], [ @.str.128, %termFromWhereClause.exit ]
+  %.013 = phi ptr [ null, %bb.a ], [ null, %bb.b ], [ %i.aw, %sqlite3ExprCompareCollSeq.exit.thread ], [ @sqlite3StrBINARY, %sqlite3ExprCompareCollSeq.exit ], [ @sqlite3StrBINARY, %termFromWhereClause.exit ]
   ret ptr %.013
 }
 
@@ -1135,9 +1136,9 @@ sqlite3_mutex_enter.exit:                         ; preds = %bb.i, %bb.o
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bh, i8 0, i64 24, i1 false)
   %i.bi = getelementptr inbounds nuw i8, ptr %i.q, i64 544
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
-  %i.bj = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @.str.128, i8 noundef zeroext 1, ptr noundef null, ptr noundef nonnull @binCollFunc, ptr noundef null) ; 0 uses
-  %i.bk = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @.str.128, i8 noundef zeroext 3, ptr noundef null, ptr noundef nonnull @binCollFunc, ptr noundef null) ; 0 uses
-  %i.bl = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @.str.128, i8 noundef zeroext 2, ptr noundef null, ptr noundef nonnull @binCollFunc, ptr noundef null) ; 0 uses
+  %i.bj = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @sqlite3StrBINARY, i8 noundef zeroext 1, ptr noundef null, ptr noundef nonnull @binCollFunc, ptr noundef null) ; 0 uses
+  %i.bk = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @sqlite3StrBINARY, i8 noundef zeroext 3, ptr noundef null, ptr noundef nonnull @binCollFunc, ptr noundef null) ; 0 uses
+  %i.bl = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @sqlite3StrBINARY, i8 noundef zeroext 2, ptr noundef null, ptr noundef nonnull @binCollFunc, ptr noundef null) ; 0 uses
   %i.bm = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @.str.933, i8 noundef zeroext 1, ptr noundef null, ptr noundef nonnull @nocaseCollatingFunc, ptr noundef null) ; 0 uses
   %i.bn = tail call fastcc i32 @createCollation(ptr noundef nonnull %i.q, ptr noundef nonnull @.str.1496, i8 noundef zeroext 1, ptr noundef null, ptr noundef nonnull @rtrimCollFunc, ptr noundef null) ; 0 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %i.q, i64 103 ; 6 uses
@@ -1540,7 +1541,7 @@ bb.ad:                                            ; preds = %sqlite3ColumnColl.e
   %.059 = zext nneg i16 %.059.shrunk to i32
   %.061 = zext i1 %.061.shrunk to i32
   %.not82 = icmp eq ptr %.063, null
-  %spec.store.select = select i1 %.not82, ptr @.str.128, ptr %.063
+  %spec.store.select = select i1 %.not82, ptr @sqlite3StrBINARY, ptr %.063
   br label %sqlite3Init.exit.thread
 
 sqlite3Init.exit.thread:                          ; preds = %bb.f, %bb.d, %sqlite3ColumnIndex.exit.thread102, %bb.v, %sqlite3Init.exit, %bb.i, %.thread
@@ -1943,7 +1944,7 @@ bb.ay:                                            ; preds = %.lr.ph.i.i.i.i.i
 
 bb.az:                                            ; preds = %bb.bc, %bb.ay
   %.013.i.i.i.i.i.i = phi ptr [ %i.jt, %bb.ay ], [ %i.ke, %bb.bc ] ; 2 uses
-  %.012.i.i.i.i.i.i = phi ptr [ @.str.128, %bb.ay ], [ %i.kf, %bb.bc ] ; 2 uses
+  %.012.i.i.i.i.i.i = phi ptr [ @sqlite3StrBINARY, %bb.ay ], [ %i.kf, %bb.bc ] ; 2 uses
   %i.ju = load i8, ptr %.013.i.i.i.i.i.i, align 1, !tbaa !729 ; 3 uses
   %i.jv = load i8, ptr %.012.i.i.i.i.i.i, align 1, !tbaa !729 ; 2 uses
   %i.jw = icmp eq i8 %i.ju, %i.jv
@@ -2346,7 +2347,7 @@ bb.bv:                                            ; preds = %bb.bu, %bb.bt, %bb.
 
 bb.bw:                                            ; preds = %bb.bv, %bb.bq
   %.1536.i = phi i32 [ %.0535.i, %bb.bv ], [ 0, %bb.bq ] ; 5 uses
-  %.0499.i = phi i32 [ %i.uf, %bb.bv ], [ %i.ty, %bb.bq ] ; 6 uses
+  %.0499.i = phi i32 [ %i.uf, %bb.bv ], [ %i.ty, %bb.bq ] ; 5 uses
   %i.ug = add nuw nsw i32 %.0499.i, 1             ; 5 uses
   %i.uh = sub nsw i32 %.1536.i, %i.tu
   %i.ui = add nsw i32 %i.uh, %.0499.i             ; 2 uses
@@ -2595,7 +2596,7 @@ bb.cn:                                            ; preds = %bb.cm
   %i.aaf = getelementptr inbounds nuw i8, ptr %i.zx, i64 80 ; 2 uses
   %i.aag = icmp ne i8 %i.aad, 0                   ; 7 uses
   %i.aah = zext nneg i16 %i.aab to i64
-  %wide.trip.count940.i = zext nneg i32 %i.ug to i64 ; 2 uses
+  %wide.trip.count940.i = zext nneg i32 %i.ug to i64 ; 3 uses
   %invariant.op = add i64 -41, %i.zu
   br label %bb.co
 
@@ -2998,7 +2999,7 @@ bb.dz:                                            ; preds = %bb.dy
 
 bb.ea:                                            ; preds = %._crit_edge1069.i, %._crit_edge801.i
   %indvars.iv.next953.pre-phi.i = phi i64 [ %.pre1070.i, %._crit_edge1069.i ], [ %i.akn, %._crit_edge801.i ] ; 2 uses
-  %.8545.ph.i = phi i32 [ %.5542.lcssa.i, %._crit_edge1069.i ], [ %i.ako, %._crit_edge801.i ] ; 9 uses
+  %.8545.ph.i = phi i32 [ %.5542.lcssa.i, %._crit_edge1069.i ], [ %i.ako, %._crit_edge801.i ] ; 8 uses
   %i.aks = sext i32 %.8545.ph.i to i64
   %i.akt = icmp slt i64 %indvars.iv.next953.pre-phi.i, %i.aks
   br i1 %i.akt, label %.preheader724.i, label %bb.eb, !llvm.loop !4292
@@ -3401,9 +3402,6 @@ freePage.exit.i:                                  ; preds = %freePage.exit.loope
 
 .lr.ph867.preheader.i:                            ; preds = %freePage.exit.i
   %i.bdi = zext nneg i32 %.0496.lcssa11291131.i to i64
-  %smax.i = call i32 @llvm.smax.i32(i32 %.8545.ph.i, i32 %.0499.i)
-  %6 = add nuw i32 %smax.i, 1
-  %wide.trip.count1034.i = zext i32 %6 to i64
   br label %.lr.ph867.i
 
 .lr.ph867.i:                                      ; preds = %freePage.exit658.i, %.lr.ph867.preheader.i
@@ -3425,7 +3423,7 @@ bb.gy:                                            ; preds = %.lr.ph867.i
 freePage.exit658.i:                               ; preds = %bb.gy, %.lr.ph867.i
   %i.bds = phi i32 [ %i.bdj, %.lr.ph867.i ], [ %i.bdr, %bb.gy ] ; 2 uses
   %indvars.iv.next1030.i = add nuw nsw i64 %indvars.iv1029.i, 1 ; 2 uses
-  %exitcond1035.not.i = icmp eq i64 %indvars.iv.next1030.i, %wide.trip.count1034.i
+  %exitcond1035.not.i = icmp eq i64 %indvars.iv.next1030.i, %wide.trip.count940.i
   br i1 %exitcond1035.not.i, label %.thread705.i, label %.lr.ph867.i, !llvm.loop !4311
 
 .thread705.i:                                     ; preds = %bb.ft, %bb.gk, %bb.gr, %freePage.exit658.i, %freePage.exit.i, %bb.gj, %.thread692.i, %bb.el, %bb.dz, %bb.dk, %bb.cs, %bb.cp, %bb.cc, %.thread.i87
@@ -3828,7 +3826,7 @@ bb.d:                                             ; preds = %.lr.ph.i.i.i.i
 
 bb.e:                                             ; preds = %bb.h, %bb.d
   %.013.i.i.i.i.i = phi ptr [ %i.n, %bb.d ], [ %i.y, %bb.h ] ; 2 uses
-  %.012.i.i.i.i.i = phi ptr [ @.str.128, %bb.d ], [ %i.z, %bb.h ] ; 2 uses
+  %.012.i.i.i.i.i = phi ptr [ @sqlite3StrBINARY, %bb.d ], [ %i.z, %bb.h ] ; 2 uses
   %i.o = load i8, ptr %.013.i.i.i.i.i, align 1, !tbaa !729 ; 3 uses
   %i.p = load i8, ptr %.012.i.i.i.i.i, align 1, !tbaa !729 ; 2 uses
   %i.q = icmp eq i8 %i.o, %i.p
@@ -4231,7 +4229,7 @@ bb.ck:                                            ; preds = %bb.cj
   %.4581 = phi ptr [ %.4583, %sqlite3Strlen30.exit538 ], [ %.2713, %bb.ck ], [ %.2713, %bb.cj ], [ %.3, %.thread577 ] ; 3 uses
   %.0403 = phi ptr [ %i.lx, %sqlite3Strlen30.exit538 ], [ %i.ol, %bb.ck ], [ null, %bb.cj ], [ null, %.thread577 ] ; 2 uses
   %.not499 = icmp eq ptr %.0403, null
-  %spec.store.select7 = select i1 %.not499, ptr @.str.128, ptr %.0403 ; 2 uses
+  %spec.store.select7 = select i1 %.not499, ptr @sqlite3StrBINARY, ptr %.0403 ; 2 uses
   %i.on = load i8, ptr %i.i, align 1, !tbaa !904
   %.not500 = icmp eq i8 %i.on, 0
   br i1 %.not500, label %bb.cl, label %bb.cm
@@ -4344,7 +4342,7 @@ bb.cr:                                            ; preds = %._crit_edge716
   %i.qq = getelementptr inbounds nuw i8, ptr %i.kf, i64 64
   %i.qr = load ptr, ptr %i.qq, align 8, !tbaa !1756
   %i.qs = getelementptr inbounds nuw [8 x i8], ptr %i.qr, i64 %i.qo
-  store ptr @.str.128, ptr %i.qs, align 8, !tbaa !737
+  store ptr @sqlite3StrBINARY, ptr %i.qs, align 8, !tbaa !737
   br label %.loopexit673
 
 .loopexit673:                                     ; preds = %bb.cq, %.preheader672, %bb.cr
@@ -4747,7 +4745,7 @@ bb.pt:                                            ; preds = %.lr.ph2347, %sqlite
   %i.bzv = load ptr, ptr %i.bzt, align 8, !tbaa !1756
   %i.bzw = getelementptr inbounds nuw [8 x i8], ptr %i.bzv, i64 %indvars.iv2578
   %i.bzx = load ptr, ptr %i.bzw, align 8, !tbaa !737
-  %i.bzy = icmp eq ptr %i.bzx, @.str.128
+  %i.bzy = icmp eq ptr %i.bzx, @sqlite3StrBINARY
   br i1 %i.bzy, label %sqlite3VdbeAddOp3.exit1986, label %bb.pu
 
 bb.pu:                                            ; preds = %bb.pt
@@ -5150,7 +5148,7 @@ bb.f:                                             ; preds = %.lr.ph, %sqlite3Loc
   %i.t = load ptr, ptr %i.p, align 8, !tbaa !1756
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %i.t, i64 %indvars.iv
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !737  ; 3 uses
-  %i.w = icmp eq ptr %i.v, @.str.128
+  %i.w = icmp eq ptr %i.v, @sqlite3StrBINARY
   br i1 %i.w, label %sqlite3LocateCollSeq.exit, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -5553,7 +5551,7 @@ sqlite3ColumnColl.exit:                           ; preds = %bb.bl, %.loopexit.i
   %i.ns = getelementptr inbounds [2 x i8], ptr %i.ms, i64 %i.nr
   store i16 %i.nq, ptr %i.ns, align 2, !tbaa !779
   %.not173 = icmp eq ptr %.09.i, null
-  %i.nt = select i1 %.not173, ptr @.str.128, ptr %.09.i
+  %i.nt = select i1 %.not173, ptr @sqlite3StrBINARY, ptr %.09.i
   %i.nu = load ptr, ptr %i.mu, align 8, !tbaa !1756
   %i.nv = getelementptr inbounds [8 x i8], ptr %i.nu, i64 %i.nr
   store ptr %i.nt, ptr %i.nv, align 8, !tbaa !737
@@ -5956,7 +5954,7 @@ sqlite3ExprCompareCollSeq.exit.thread:            ; preds = %bb.bi, %bb.bm, %sql
   br label %bb.bn
 
 bb.bn:                                            ; preds = %sqlite3ExprCompareCollSeq.exit, %sqlite3ExprCompareCollSeq.exit.thread
-  %i.nq = phi ptr [ %i.np, %sqlite3ExprCompareCollSeq.exit.thread ], [ @.str.128, %sqlite3ExprCompareCollSeq.exit ]
+  %i.nq = phi ptr [ %i.np, %sqlite3ExprCompareCollSeq.exit.thread ], [ @sqlite3StrBINARY, %sqlite3ExprCompareCollSeq.exit ]
   %i.nr = load ptr, ptr %i.kd, align 8, !tbaa !1756
   %i.ns = getelementptr inbounds [8 x i8], ptr %i.nr, i64 %i.mn
   store ptr %i.nq, ptr %i.ns, align 8, !tbaa !737
@@ -5996,7 +5994,7 @@ bb.bq:                                            ; preds = %bb.bp
   store i16 %i.ob, ptr %i.oe, align 2, !tbaa !779
   %i.of = load ptr, ptr %i.kd, align 8, !tbaa !1756
   %i.og = getelementptr inbounds [8 x i8], ptr %i.of, i64 %i.od
-  store ptr @.str.128, ptr %i.og, align 8, !tbaa !737
+  store ptr @sqlite3StrBINARY, ptr %i.og, align 8, !tbaa !737
   %i.oh = add nsw i32 %.3257444, 1
   br label %bb.br
 
@@ -6030,7 +6028,7 @@ bb.bs:                                            ; preds = %.lr.ph451, %bb.bs
   %i.op = getelementptr inbounds [2 x i8], ptr %i.ol, i64 %indvars.iv472
   store i16 %i.oo, ptr %i.op, align 2, !tbaa !779
   %i.oq = getelementptr inbounds [8 x i8], ptr %i.om, i64 %indvars.iv472
-  store ptr @.str.128, ptr %i.oq, align 8, !tbaa !737
+  store ptr @sqlite3StrBINARY, ptr %i.oq, align 8, !tbaa !737
   %indvars.iv.next473 = add nsw i64 %indvars.iv472, 1 ; 2 uses
   %i.or = add nuw nsw i32 %.3253450, 1            ; 2 uses
   %i.os = load i16, ptr %i.jf, align 2, !tbaa !1147
@@ -6056,7 +6054,7 @@ bb.bt:                                            ; preds = %.loopexit
   store i16 -1, ptr %i.pb, align 2, !tbaa !779
   %i.pc = load ptr, ptr %i.kd, align 8, !tbaa !1756
   %i.pd = getelementptr inbounds [8 x i8], ptr %i.pc, i64 %i.pa
-  store ptr @.str.128, ptr %i.pd, align 8, !tbaa !737
+  store ptr @sqlite3StrBINARY, ptr %i.pd, align 8, !tbaa !737
   br label %bb.bu
 
 bb.bu:                                            ; preds = %bb.bt, %.loopexit
@@ -6459,7 +6457,7 @@ bb.dj:                                            ; preds = %.lr.ph643
   br label %bb.dk
 
 bb.dk:                                            ; preds = %.critedge, %.loopexit624
-  %i.tc = select i1 %.not385, ptr @.str.128, ptr @.str.933 ; 2 uses
+  %i.tc = select i1 %.not385, ptr @sqlite3StrBINARY, ptr @.str.933 ; 2 uses
   %.not.i503 = icmp eq ptr %i.re, null            ; 2 uses
   br i1 %.not.i503, label %sqlite3ExprDup.exit504, label %bb.dl
 
@@ -6862,7 +6860,7 @@ sqlite3ExprCompareCollSeq.exit.thread:            ; preds = %bb.ac, %bb.ag, %sql
   br label %.thread
 
 .thread:                                          ; preds = %sqlite3ExprCompareCollSeq.exit, %sqlite3ExprCompareCollSeq.exit.thread, %bb.w
-  %.184 = phi ptr [ %i.de, %bb.w ], [ @.str.128, %sqlite3ExprCompareCollSeq.exit ], [ %i.eg, %sqlite3ExprCompareCollSeq.exit.thread ]
+  %.184 = phi ptr [ %i.de, %bb.w ], [ @sqlite3StrBINARY, %sqlite3ExprCompareCollSeq.exit ], [ %i.eg, %sqlite3ExprCompareCollSeq.exit.thread ]
   %i.eh = load ptr, ptr %i.k, align 8, !tbaa !2306
   br label %bb.ah
 
@@ -7123,7 +7121,7 @@ sqlite3ExprCompareCollSeq.exit.thread:            ; preds = %bb.k, %bb.o, %sqlit
   br label %bb.p
 
 bb.p:                                             ; preds = %sqlite3ExprIsVector.exit.thread, %sqlite3ExprCompareCollSeq.exit.thread, %sqlite3ExprCompareCollSeq.exit
-  %.0 = phi ptr [ @.str.128, %sqlite3ExprCompareCollSeq.exit ], [ %i.bh, %sqlite3ExprCompareCollSeq.exit.thread ], [ null, %sqlite3ExprIsVector.exit.thread ]
+  %.0 = phi ptr [ @sqlite3StrBINARY, %sqlite3ExprCompareCollSeq.exit ], [ %i.bh, %sqlite3ExprCompareCollSeq.exit.thread ], [ null, %sqlite3ExprIsVector.exit.thread ]
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #57
   ret ptr %.0
 }
@@ -7472,7 +7470,7 @@ sqlite3ColumnColl.exit.i:                         ; preds = %.loopexit.i.i, %bb.
 
 .preheader.i.preheader.i:                         ; preds = %sqlite3ColumnColl.exit.i
   %i.cx = icmp eq ptr %.09.i.i, null
-  %spec.store.select.i = select i1 %i.cx, ptr @.str.128, ptr %.09.i.i
+  %spec.store.select.i = select i1 %i.cx, ptr @sqlite3StrBINARY, ptr %.09.i.i
   br label %.preheader.i.i
 
 .preheader.i.i:                                   ; preds = %bb.v, %.preheader.i.preheader.i
@@ -7875,7 +7873,7 @@ bb.t:                                             ; preds = %bb.s
 sqlite3ColumnColl.exit.us.us:                     ; preds = %.loopexit.i.us.us, %bb.s
   %.09.i.us.us = phi ptr [ %i.bw, %.loopexit.i.us.us ], [ null, %bb.s ] ; 2 uses
   %.not86.us.us = icmp eq ptr %.09.i.us.us, null
-  %spec.store.select.us.us = select i1 %.not86.us.us, ptr @.str.128, ptr %.09.i.us.us
+  %spec.store.select.us.us = select i1 %.not86.us.us, ptr @sqlite3StrBINARY, ptr %.09.i.us.us
   %i.bx = load ptr, ptr %i.bh, align 8, !tbaa !1756
   %i.by = getelementptr inbounds nuw [8 x i8], ptr %i.bx, i64 %indvars.iv193
   %i.bz = load ptr, ptr %i.by, align 8, !tbaa !737
@@ -8278,7 +8276,7 @@ bb.dc:                                            ; preds = %.lr.ph423, %sqlite3
   br i1 %i.oa, label %sqlite3_stricmp.exit.thread380.loopexit475, label %.preheader.i357
 
 .preheader.i357:                                  ; preds = %bb.dc, %bb.df
-  %.013.i.i = phi ptr [ %i.ol, %bb.df ], [ @.str.128, %bb.dc ] ; 2 uses
+  %.013.i.i = phi ptr [ %i.ol, %bb.df ], [ @sqlite3StrBINARY, %bb.dc ] ; 2 uses
   %.012.i.i = phi ptr [ %i.om, %bb.df ], [ %i.nz, %bb.dc ] ; 2 uses
   %i.ob = load i8, ptr %.013.i.i, align 1, !tbaa !729 ; 3 uses
   %i.oc = load i8, ptr %.012.i.i, align 1, !tbaa !729 ; 2 uses
