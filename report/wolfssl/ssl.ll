@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
   br label %ModeToVerifyOptions.exit
 
 ModeToVerifyOptions.exit:                         ; preds = %bb.b, %bb.c, %.fold.split.i
-  %.sroa.0.0.i = phi i8 [ 0, %bb.b ], [ %i.h, %bb.c ], [ 2, %.fold.split.i ] ; 2 uses
+  %.sroa.0.0.i = phi i8 [ 0, %bb.b ], [ %i.h, %bb.c ], [ 2, %.fold.split.i ] ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 1040 ; 2 uses
   %i.j = load i64, ptr %i.i, align 8
   %i.k = shl i8 %.sroa.0.0.i, 6                   ; 2 uses
@@ -213,13 +213,18 @@ ModeToVerifyOptions.exit:                         ; preds = %bb.b, %bb.c, %.fold
   %i.m = and i8 %i.k, 64
   %i.n = zext nneg i8 %i.m to i64
   %i.o = and i8 %i.k, -128
-  %.masked.a = zext i8 %i.o to i64
-  %.mask = and i8 %.sroa.0.0.i, 12
-  %.zext = zext nneg i8 %.mask to i64
-  %i.p = shl nuw nsw i64 %.zext, 6
-  %i.q = or disjoint i64 %i.l, %.masked.a
+  %.masked = zext i8 %i.o to i64
+  %3 = lshr i8 %.sroa.0.0.i, 2
+  %.masked.a = zext nneg i8 %3 to i64
+  %4 = shl nuw nsw i64 %.masked.a, 8
+  %5 = lshr i8 %.sroa.0.0.i, 3
+  %.zext = zext nneg i8 %5 to i64
+  %i.p = shl nuw nsw i64 %.zext, 9
+  %.masked10 = and i64 %4, 256
+  %i.q = or disjoint i64 %i.l, %.masked
   %i.r = or disjoint i64 %i.q, %i.n
-  %i.s = or disjoint i64 %i.r, %i.p
+  %6 = add nuw nsw i64 %i.r, %i.p
+  %i.s = or disjoint i64 %6, %.masked10
   store i64 %i.s, ptr %i.i, align 8
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 168
   store ptr %2, ptr %i.t, align 8, !tbaa !200

@@ -204,9 +204,9 @@ intel_pmdemand_update_connector_phys.exit73:      ; preds = %.sink.split.i.i72, 
   %i.bi = extractvalue { i32, i64 } %i.bh, 1
   tail call void @llvm.write_register.i64(metadata !3, i64 %i.bi)
   %i.bj = extractvalue { i32, i64 } %i.bh, 0
-  %3 = and i32 %i.bj, 65535
-  %4 = tail call i32 @llvm.umin.i32(i32 %3, i32 7)
-  %i.bk = trunc nuw nsw i32 %4 to i8
+  %3 = trunc i32 %i.bj to i16
+  %4 = tail call i16 @llvm.umin.i16(i16 %3, i16 7)
+  %i.bk = trunc nuw nsw i16 %4 to i8
   %i.bl = getelementptr i8, ptr %2, i64 56
   store i8 %i.bk, ptr %i.bl, align 8
   ret void
@@ -607,6 +607,9 @@ declare i8 @llvm.umin.i8(i8, i8) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #11
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i16 @llvm.umin.i16(i16, i16) #11
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umax.i32(i32, i32) #11

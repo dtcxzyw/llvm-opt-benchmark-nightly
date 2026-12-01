@@ -203,44 +203,45 @@ begin_hunk_0_@put_vp8_epel8_h4v6_c:bb.a
   %i.hb = add nuw nsw <8 x i32> %i.ha, %i.gr
   %i.hc = add nuw nsw <8 x i32> %i.hb, %i.gx
   %i.hd = sub nsw <8 x i32> %i.hc, %i.gy
-  %7 = ashr <8 x i32> %i.hd, splat (i32 7)        ; 8 uses
-  %8 = extractelement <8 x i32> %7, i64 0
-  %i.he = sext i32 %8 to i64
+  %7 = lshr <8 x i32> %i.hd, splat (i32 7)
+  %8 = trunc <8 x i32> %7 to <8 x i16>            ; 8 uses
+  %9 = extractelement <8 x i16> %8, i64 0
+  %i.he = sext i16 %9 to i64
   %i.hf = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.he
   %i.hg = load i8, ptr %i.hf, align 1, !tbaa !13
   store i8 %i.hg, ptr %.05977, align 1, !tbaa !13
-  %9 = extractelement <8 x i32> %7, i64 1
-  %i.hh = sext i32 %9 to i64
+  %10 = extractelement <8 x i16> %8, i64 1
+  %i.hh = sext i16 %10 to i64
   %i.hi = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.hh
   %i.hj = load i8, ptr %i.hi, align 1, !tbaa !13
   store i8 %i.hj, ptr %i.fy, align 1, !tbaa !13
-  %10 = extractelement <8 x i32> %7, i64 2
-  %i.hk = sext i32 %10 to i64
+  %11 = extractelement <8 x i16> %8, i64 2
+  %i.hk = sext i16 %11 to i64
   %i.hl = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.hk
   %i.hm = load i8, ptr %i.hl, align 1, !tbaa !13
   store i8 %i.hm, ptr %i.fz, align 1, !tbaa !13
-  %11 = extractelement <8 x i32> %7, i64 3
-  %i.hn = sext i32 %11 to i64
+  %12 = extractelement <8 x i16> %8, i64 3
+  %i.hn = sext i16 %12 to i64
   %i.ho = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.hn
   %i.hp = load i8, ptr %i.ho, align 1, !tbaa !13
   store i8 %i.hp, ptr %i.ga, align 1, !tbaa !13
-  %12 = extractelement <8 x i32> %7, i64 4
-  %i.hq = sext i32 %12 to i64
+  %13 = extractelement <8 x i16> %8, i64 4
+  %i.hq = sext i16 %13 to i64
   %i.hr = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.hq
   %i.hs = load i8, ptr %i.hr, align 1, !tbaa !13
   store i8 %i.hs, ptr %i.gb, align 1, !tbaa !13
-  %13 = extractelement <8 x i32> %7, i64 5
-  %i.ht = sext i32 %13 to i64
+  %14 = extractelement <8 x i16> %8, i64 5
+  %i.ht = sext i16 %14 to i64
   %i.hu = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.ht
   %i.hv = load i8, ptr %i.hu, align 1, !tbaa !13
   store i8 %i.hv, ptr %i.gc, align 1, !tbaa !13
-  %14 = extractelement <8 x i32> %7, i64 6
-  %i.hw = sext i32 %14 to i64
+  %15 = extractelement <8 x i16> %8, i64 6
+  %i.hw = sext i16 %15 to i64
   %i.hx = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.hw
   %i.hy = load i8, ptr %i.hx, align 1, !tbaa !13
   store i8 %i.hy, ptr %i.gd, align 1, !tbaa !13
-  %15 = extractelement <8 x i32> %7, i64 7
-  %i.hz = sext i32 %15 to i64
+  %16 = extractelement <8 x i16> %8, i64 7
+  %i.hz = sext i16 %16 to i64
   %i.ia = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.hz
   %i.ib = load i8, ptr %i.ia, align 1, !tbaa !13
   %i.ic = getelementptr inbounds nuw i8, ptr %.05977, i64 7
@@ -556,44 +557,45 @@ bb.a:
   %i.jc = add nuw nsw <8 x i32> %i.jb, %i.is
   %i.jd = add nuw nsw <8 x i32> %i.jc, %i.iy
   %i.je = sub nsw <8 x i32> %i.jd, %i.iz
-  %7 = ashr <8 x i32> %i.je, splat (i32 7)        ; 8 uses
-  %8 = extractelement <8 x i32> %7, i64 0
-  %i.jf = sext i32 %8 to i64
+  %7 = lshr <8 x i32> %i.je, splat (i32 7)
+  %8 = trunc <8 x i32> %7 to <8 x i16>            ; 8 uses
+  %9 = extractelement <8 x i16> %8, i64 0
+  %i.jf = sext i16 %9 to i64
   %i.jg = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.jf
   %i.jh = load i8, ptr %i.jg, align 1, !tbaa !13
   store i8 %i.jh, ptr %.06582, align 1, !tbaa !13
-  %9 = extractelement <8 x i32> %7, i64 1
-  %i.ji = sext i32 %9 to i64
+  %10 = extractelement <8 x i16> %8, i64 1
+  %i.ji = sext i16 %10 to i64
   %i.jj = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.ji
   %i.jk = load i8, ptr %i.jj, align 1, !tbaa !13
   store i8 %i.jk, ptr %i.hz, align 1, !tbaa !13
-  %10 = extractelement <8 x i32> %7, i64 2
-  %i.jl = sext i32 %10 to i64
+  %11 = extractelement <8 x i16> %8, i64 2
+  %i.jl = sext i16 %11 to i64
   %i.jm = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.jl
   %i.jn = load i8, ptr %i.jm, align 1, !tbaa !13
   store i8 %i.jn, ptr %i.ia, align 1, !tbaa !13
-  %11 = extractelement <8 x i32> %7, i64 3
-  %i.jo = sext i32 %11 to i64
+  %12 = extractelement <8 x i16> %8, i64 3
+  %i.jo = sext i16 %12 to i64
   %i.jp = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.jo
   %i.jq = load i8, ptr %i.jp, align 1, !tbaa !13
   store i8 %i.jq, ptr %i.ib, align 1, !tbaa !13
-  %12 = extractelement <8 x i32> %7, i64 4
-  %i.jr = sext i32 %12 to i64
+  %13 = extractelement <8 x i16> %8, i64 4
+  %i.jr = sext i16 %13 to i64
   %i.js = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.jr
   %i.jt = load i8, ptr %i.js, align 1, !tbaa !13
   store i8 %i.jt, ptr %i.ic, align 1, !tbaa !13
-  %13 = extractelement <8 x i32> %7, i64 5
-  %i.ju = sext i32 %13 to i64
+  %14 = extractelement <8 x i16> %8, i64 5
+  %i.ju = sext i16 %14 to i64
   %i.jv = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.ju
   %i.jw = load i8, ptr %i.jv, align 1, !tbaa !13
   store i8 %i.jw, ptr %i.id, align 1, !tbaa !13
-  %14 = extractelement <8 x i32> %7, i64 6
-  %i.jx = sext i32 %14 to i64
+  %15 = extractelement <8 x i16> %8, i64 6
+  %i.jx = sext i16 %15 to i64
   %i.jy = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.jx
   %i.jz = load i8, ptr %i.jy, align 1, !tbaa !13
   store i8 %i.jz, ptr %i.ie, align 1, !tbaa !13
-  %15 = extractelement <8 x i32> %7, i64 7
-  %i.ka = sext i32 %15 to i64
+  %16 = extractelement <8 x i16> %8, i64 7
+  %i.ka = sext i16 %16 to i64
   %i.kb = getelementptr inbounds i8, ptr getelementptr inbounds nuw (i8, ptr @ff_crop_tab, i64 1024), i64 %i.ka
   %i.kc = load i8, ptr %i.kb, align 1, !tbaa !13
   %i.kd = getelementptr inbounds nuw i8, ptr %.06582, i64 7

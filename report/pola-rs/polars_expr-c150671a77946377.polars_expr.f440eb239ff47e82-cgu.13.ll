@@ -205,6 +205,7 @@ _RNvNtNtNtCscgRAwXFJnXP_4core3num3imp9int_log109u128_impl.exit.thread.i.i.i.i: ;
   %i.m = trunc nuw nsw i128 %i.l to i32, !dbg !71174 ; 3 uses
   %i.n = icmp samesign ugt i32 %i.m, 99999, !dbg !71175 ; 2 uses
   %i.o = udiv i32 %i.m, 100000, !dbg !71175
+  %.sroa.017.0.i.i.i.i.i = select i1 %i.n, i32 5, i32 0, !dbg !71175
   %.sroa.011.0.i.i.i.i.i = select i1 %i.n, i32 %i.o, i32 %i.m, !dbg !71175 ; 4 uses
   %i.p = add nuw nsw i32 %.sroa.011.0.i.i.i.i.i, 393206, !dbg !71176
   %i.q = add nuw nsw i32 %.sroa.011.0.i.i.i.i.i, 524188, !dbg !71177
@@ -214,9 +215,9 @@ _RNvNtNtNtCscgRAwXFJnXP_4core3num3imp9int_log109u128_impl.exit.thread.i.i.i.i: ;
   %i.u = and i32 %i.s, %i.t, !dbg !71181
   %i.v = xor i32 %i.r, %i.u, !dbg !71182
   %i.w = lshr i32 %i.v, 17, !dbg !71182
-  %3 = select i1 %i.n, i32 37, i32 32, !dbg !71183
-  %4 = add nuw nsw i32 %i.w, %3, !dbg !71184      ; 2 uses
-  %i.x = icmp samesign ult i32 %4, 39, !dbg !71185
+  %3 = add nuw nsw i32 %i.w, %.sroa.017.0.i.i.i.i.i, !dbg !71183 ; 2 uses
+  %4 = or disjoint i32 %3, 32, !dbg !71184
+  %i.x = icmp samesign ult i32 %3, 7, !dbg !71185
   tail call void @llvm.assume(i1 %i.x), !dbg !71186
   br label %bb.k, !dbg !71187
 
@@ -619,7 +620,7 @@ bb.k:                                             ; preds = %.lr.ph.split.us.i.i
 
 bb.l:                                             ; preds = %.lr.ph.split.us.i.i.3
   %i.av = mul nsw i32 %i.ap, %4, !dbg !84275
-  %i.aw = add i32 %i.at, %i.av, !dbg !84276       ; 2 uses
+  %i.aw = add nsw i32 %i.at, %i.av, !dbg !84276   ; 2 uses
   %.not56.us.i.i.3 = icmp eq i64 %.sroa.15.0.i.i, 4, !dbg !84268
   br i1 %.not56.us.i.i.3, label %.loopexit.i.i, label %.lr.ph.split.us.i.i.4, !dbg !84268
 
@@ -632,7 +633,7 @@ bb.l:                                             ; preds = %.lr.ph.split.us.i.i
   br i1 %i.bb, label %bb.m, label %_RNvXs9_CslmKYcnV0hjo_10num_traitsmNtB5_3Num14from_str_radix.exit, !dbg !84273
 
 bb.m:                                             ; preds = %.lr.ph.split.us.i.i.4
-  %i.bc = mul i32 %i.aw, %4, !dbg !84275
+  %i.bc = mul nsw i32 %i.aw, %4, !dbg !84275
   %i.bd = add i32 %i.ba, %i.bc, !dbg !84276       ; 2 uses
   %.not56.us.i.i.4 = icmp eq i64 %.sroa.15.0.i.i, 5, !dbg !84268
   br i1 %.not56.us.i.i.4, label %.loopexit.i.i, label %.lr.ph.split.us.i.i.5, !dbg !84268
@@ -780,8 +781,8 @@ bb.t:                                             ; preds = %.lr.ph.split.i.i.1
   br i1 %i.dz, label %bb.u, label %_RNvXs9_CslmKYcnV0hjo_10num_traitsmNtB5_3Num14from_str_radix.exit, !dbg !84273
 
 bb.u:                                             ; preds = %.lr.ph.split.i.i.2
-  %i.ea = mul i32 %i.dq, %4, !dbg !84275
-  %i.eb = add i32 %spec.select82.i.i.2, %i.ea, !dbg !84276 ; 2 uses
+  %i.ea = mul nsw i32 %i.dq, %4, !dbg !84275
+  %i.eb = add nsw i32 %spec.select82.i.i.2, %i.ea, !dbg !84276 ; 2 uses
   %.not56.i.i.2 = icmp eq i64 %.sroa.15.0.i.i, 3, !dbg !84268
   br i1 %.not56.i.i.2, label %.loopexit.i.i, label %.lr.ph.split.i.i.3, !dbg !84268
 
@@ -799,8 +800,8 @@ bb.u:                                             ; preds = %.lr.ph.split.i.i.2
   br i1 %i.ek, label %bb.v, label %_RNvXs9_CslmKYcnV0hjo_10num_traitsmNtB5_3Num14from_str_radix.exit, !dbg !84273
 
 bb.v:                                             ; preds = %.lr.ph.split.i.i.3
-  %i.el = mul i32 %i.eb, %4, !dbg !84275
-  %i.em = add i32 %spec.select82.i.i.3, %i.el, !dbg !84276 ; 2 uses
+  %i.el = mul nsw i32 %i.eb, %4, !dbg !84275
+  %i.em = add nsw i32 %spec.select82.i.i.3, %i.el, !dbg !84276 ; 2 uses
   %.not56.i.i.3 = icmp eq i64 %.sroa.15.0.i.i, 4, !dbg !84268
   br i1 %.not56.i.i.3, label %.loopexit.i.i, label %.lr.ph.split.i.i.4, !dbg !84268
 
@@ -1203,7 +1204,7 @@ bb.m:                                             ; preds = %.lr.ph167.split.us.
 
 bb.n:                                             ; preds = %.lr.ph167.split.us.i.i.3
   %i.az = mul nsw i32 %i.at, %4, !dbg !84862
-  %i.ba = add i32 %i.ax, %i.az, !dbg !84863       ; 2 uses
+  %i.ba = add nsw i32 %i.ax, %i.az, !dbg !84863   ; 2 uses
   %.not107.us.i.i.3 = icmp eq i64 %.sroa.26.0.i.i, 4, !dbg !84855
   br i1 %.not107.us.i.i.3, label %.loopexit.i.i, label %.lr.ph167.split.us.i.i.4, !dbg !84855
 
@@ -1216,7 +1217,7 @@ bb.n:                                             ; preds = %.lr.ph167.split.us.
   br i1 %i.bf, label %bb.o, label %_RNvXsf_CslmKYcnV0hjo_10num_traitslNtB5_3Num14from_str_radix.exit, !dbg !84860
 
 bb.o:                                             ; preds = %.lr.ph167.split.us.i.i.4
-  %i.bg = mul i32 %i.ba, %4, !dbg !84862
+  %i.bg = mul nsw i32 %i.ba, %4, !dbg !84862
   %i.bh = add i32 %i.be, %i.bg, !dbg !84863       ; 2 uses
   %.not107.us.i.i.4 = icmp eq i64 %.sroa.26.0.i.i, 5, !dbg !84855
   br i1 %.not107.us.i.i.4, label %.loopexit.i.i, label %.lr.ph167.split.us.i.i.5, !dbg !84855
@@ -1411,8 +1412,8 @@ bb.ab:                                            ; preds = %.lr.ph167.split.i.i
   br i1 %i.fa, label %bb.ac, label %_RNvXsf_CslmKYcnV0hjo_10num_traitslNtB5_3Num14from_str_radix.exit, !dbg !84860
 
 bb.ac:                                            ; preds = %.lr.ph167.split.i.i.2
-  %i.fb = mul i32 %i.er, %4, !dbg !84862
-  %i.fc = add i32 %spec.select173.i.i.2, %i.fb, !dbg !84863 ; 2 uses
+  %i.fb = mul nsw i32 %i.er, %4, !dbg !84862
+  %i.fc = add nsw i32 %spec.select173.i.i.2, %i.fb, !dbg !84863 ; 2 uses
   %.not107.i.i.2 = icmp eq i64 %.sroa.26.0.i.i, 3, !dbg !84855
   br i1 %.not107.i.i.2, label %.loopexit.i.i, label %.lr.ph167.split.i.i.3, !dbg !84855
 
@@ -1430,8 +1431,8 @@ bb.ac:                                            ; preds = %.lr.ph167.split.i.i
   br i1 %i.fl, label %bb.ad, label %_RNvXsf_CslmKYcnV0hjo_10num_traitslNtB5_3Num14from_str_radix.exit, !dbg !84860
 
 bb.ad:                                            ; preds = %.lr.ph167.split.i.i.3
-  %i.fm = mul i32 %i.fc, %4, !dbg !84862
-  %i.fn = add i32 %spec.select173.i.i.3, %i.fm, !dbg !84863 ; 2 uses
+  %i.fm = mul nsw i32 %i.fc, %4, !dbg !84862
+  %i.fn = add nsw i32 %spec.select173.i.i.3, %i.fm, !dbg !84863 ; 2 uses
   %.not107.i.i.3 = icmp eq i64 %.sroa.26.0.i.i, 4, !dbg !84855
   br i1 %.not107.i.i.3, label %.loopexit.i.i, label %.lr.ph167.split.i.i.4, !dbg !84855
 

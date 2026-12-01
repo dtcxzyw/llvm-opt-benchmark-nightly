@@ -205,20 +205,20 @@ _RNvYNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13NtNtCs3oUPovFnLWP_4core4has
   %i.ad = shl nuw nsw i64 %i.x, 3                 ; 3 uses
   %i.ae = shl nuw nsw i64 %i.ab, %i.ad
   %i.af = or i64 %i.ae, %i.w                      ; 2 uses
-  %i.ag = xor i64 %i.af, %i.n                     ; 3 uses
-  %i.ah = add nsw i64 %i.r, %i.p                  ; 3 uses
+  %i.ag = xor i64 %i.af, %i.n                     ; 2 uses
+  %i.ah = add nsw i64 %i.r, %i.p                  ; 2 uses
   %i.ai = tail call noundef i64 @llvm.fshl.i64(i64 %i.p, i64 -997312672541733120, i64 13)
-  %i.aj = xor i64 %i.ah, %i.ai                    ; 3 uses
-  %i.ak = tail call noundef i64 @llvm.fshl.i64(i64 %i.ah, i64 %i.ah, i64 32)
+  %i.aj = xor i64 %i.ah, %i.ai                    ; 2 uses
+  %i.ak = tail call noundef i64 @llvm.fshl.i64(i64 %i.ah, i64 -7461796236117377024, i64 32)
   %i.al = add nuw nsw i64 %i.ag, %i.q             ; 2 uses
-  %i.am = tail call noundef i64 @llvm.fshl.i64(i64 %i.ag, i64 %i.ag, i64 16)
+  %i.am = tail call noundef i64 @llvm.fshl.i64(i64 %i.ag, i64 -8712290161494327296, i64 16)
   %i.an = xor i64 %i.al, %i.am                    ; 3 uses
-  %i.ao = add i64 %i.an, %i.ak                    ; 2 uses
+  %i.ao = add nuw nsw i64 %i.an, %i.ak            ; 2 uses
   %i.ap = tail call noundef i64 @llvm.fshl.i64(i64 %i.an, i64 %i.an, i64 21)
   %i.aq = xor i64 %i.ap, %i.ao                    ; 3 uses
   %i.ar = add i64 %i.al, %i.aj                    ; 3 uses
-  %i.as = tail call noundef i64 @llvm.fshl.i64(i64 %i.aj, i64 %i.aj, i64 17)
-  %i.at = xor i64 %i.ar, %i.as                    ; 5 uses
+  %i.as = tail call noundef i64 @llvm.fshl.i64(i64 %i.aj, i64 -9016400794991198208, i64 17)
+  %i.at = xor i64 %i.ar, %i.as                    ; 4 uses
   %i.au = tail call noundef i64 @llvm.fshl.i64(i64 %i.ar, i64 %i.ar, i64 32) ; 3 uses
   %i.av = xor i64 %i.ao, %i.af                    ; 3 uses
   %i.aw = trunc nuw i32 %i.aa to i1
@@ -236,7 +236,7 @@ bb.b:                                             ; preds = %_RNvYNtNtCs83m0le5g
 bb.c:                                             ; preds = %bb.b
   %i.bc = xor i64 %i.bb, %i.aq                    ; 3 uses
   %i.bd = add i64 %i.av, %i.at                    ; 3 uses
-  %i.be = tail call noundef i64 @llvm.fshl.i64(i64 %i.at, i64 %i.at, i64 13)
+  %i.be = tail call noundef i64 @llvm.fshl.i64(i64 %i.at, i64 -8504155092847427584, i64 13)
   %i.bf = xor i64 %i.bd, %i.be                    ; 3 uses
   %i.bg = tail call noundef i64 @llvm.fshl.i64(i64 %i.bd, i64 %i.bd, i64 32)
   %i.bh = add i64 %i.bc, %i.au                    ; 2 uses
@@ -639,20 +639,20 @@ _RNvYNtNtCs83m0le5ggt2_9siphasher6sip12811SipHasher13NtNtCs3oUPovFnLWP_4core4has
   call void @llvm.experimental.noalias.scope.decl(metadata !16499)
   call void @llvm.experimental.noalias.scope.decl(metadata !16500)
   store i64 16, ptr %.sroa.12.0..sroa_idx.i.i.i, align 8, !alias.scope !16501, !noalias !16493
-  %i.bzy = xor i64 %i.bzt, %i.bzk                 ; 3 uses
-  %i.bzz = add nsw i64 %i.bzx, %i.bzv             ; 3 uses
+  %i.bzy = xor i64 %i.bzt, %i.bzk                 ; 2 uses
+  %i.bzz = add nsw i64 %i.bzx, %i.bzv             ; 2 uses
   %i.caa = call noundef i64 @llvm.fshl.i64(i64 %i.bzv, i64 -115655853030513824, i64 13)
-  %i.cab = xor i64 %i.bzz, %i.caa                 ; 3 uses
-  %i.cac = call noundef i64 @llvm.fshl.i64(i64 %i.bzz, i64 %i.bzz, i64 32)
-  %i.cad = add i64 %i.bzy, %i.bzw                 ; 2 uses
-  %i.cae = call noundef i64 @llvm.fshl.i64(i64 %i.bzy, i64 %i.bzy, i64 16)
+  %i.cab = xor i64 %i.bzz, %i.caa                 ; 2 uses
+  %i.cac = call noundef i64 @llvm.fshl.i64(i64 %i.bzz, i64 7059853427600549568, i64 32)
+  %i.cad = add nuw nsw i64 %i.bzy, %i.bzw         ; 2 uses
+  %i.cae = call noundef i64 @llvm.fshl.i64(i64 %i.bzy, i64 3883460604594754784, i64 16)
   %i.caf = xor i64 %i.cad, %i.cae                 ; 3 uses
   %i.cag = add i64 %i.caf, %i.cac                 ; 2 uses
   %i.cah = call noundef i64 @llvm.fshl.i64(i64 %i.caf, i64 %i.caf, i64 21)
   %i.cai = xor i64 %i.cah, %i.cag
   store i64 %i.cai, ptr %.sroa.5.0..sroa_idx.i.i.i, align 8, !alias.scope !16502, !noalias !16493
-  %i.caj = add i64 %i.cad, %i.cab                 ; 3 uses
-  %i.cak = call noundef i64 @llvm.fshl.i64(i64 %i.cab, i64 %i.cab, i64 17)
+  %i.caj = add nsw i64 %i.cad, %i.cab             ; 3 uses
+  %i.cak = call noundef i64 @llvm.fshl.i64(i64 %i.cab, i64 -4428716061451872000, i64 17)
   %i.cal = xor i64 %i.caj, %i.cak
   store i64 %i.cal, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !16502, !noalias !16493
   %i.cam = call noundef i64 @llvm.fshl.i64(i64 %i.caj, i64 %i.caj, i64 32)
@@ -1055,20 +1055,21 @@ _RINvMNtNtCsdaEETE4DqmE_13typst_library6layout5sidesINtB3_5SidesRNtNtNtNtCs8jFhW
 
 _RNvXsI_NtNtNtCs3oUPovFnLWP_4core4iter8adapters7flattenINtB5_13FlattenCompatINtNtNtBb_5array4iter8IntoIterRINtNtBb_6option6OptionNtNtNtNtCsidf7BFzONoc_6krilla11interchange7tagging3tag11BorderStyleEKj4_EINtB1J_4IterB22_EENtNtNtB9_6traits8iterator8Iterator4nextCs8jFhWeO2DFb_9typst_pdf.exit.i.i.i.i.i: ; preds = %_RINvMNtNtCsdaEETE4DqmE_13typst_library6layout5sidesINtB3_5SidesRNtNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table16PrioritzedStrokeE3mapNCNvB12_34resolve_cell_border_and_background0INtNtCs3oUPovFnLWP_4core6option6OptionNtNtNtB7_9visualize6stroke11FixedStrokeEEB18_.exit.i.i.i.i
   %.not4.i.i.i.i.i.i.i.i = icmp eq i64 %i.co, -1
-  %i.cs = select i1 %.not4.i.i.i.i.i.i.i.i, i32 131072, i32 196608
+  %i.cs = select i1 %.not4.i.i.i.i.i.i.i.i, i32 2, i32 3
   %.mux.mux.mux.i.i.i.i.i = select i1 %.not.i.i.i.i.i.i.i, i32 %i.cs, i32 0
   %.not4.i.i5.i.i.i.i.i.i = icmp eq i64 %i.cp, -1
   %i.ct = select i1 %.not4.i.i5.i.i.i.i.i.i, i32 2, i32 3
   %.not4.i.i9.i.i.i.i.i.i = icmp eq i64 %i.cq, -1
-  %i.cu = select i1 %.not4.i.i9.i.i.i.i.i.i, i32 33554432, i32 50331648
+  %i.cu = select i1 %.not4.i.i9.i.i.i.i.i.i, i32 131072, i32 196608
   %.not4.i.i13.i.i.i.i.i.i = icmp eq i64 %i.cr, -1
-  %i.cv = select i1 %.not4.i.i13.i.i.i.i.i.i, i32 512, i32 768
-  %.sroa.35.0.insert.ext.i.i.i.i.i.i.i.a = select i1 %.not.i8.i.i.i.i.i.i, i32 %i.cu, i32 0
-  %.sroa.4117.0.extract.shift.i.i.i.i.i.a = select i1 %.not.i4.i.i.i.i.i.i, i32 %i.ct, i32 0
-  %.sroa.6119.0.extract.shift.i.i.i.i.i = select i1 %.not.i12.i.i.i.i.i.i, i32 %i.cv, i32 0
-  %.sroa.411.2.insert.insert.i.i.i.i.i.a = or disjoint i32 %.sroa.4117.0.extract.shift.i.i.i.i.i.a, %.mux.mux.mux.i.i.i.i.i
-  %.sroa.411.3.insert.insert.i.i.i.i.i = or disjoint i32 %.sroa.411.2.insert.insert.i.i.i.i.i.a, %.sroa.35.0.insert.ext.i.i.i.i.i.i.i.a
-  %i.cw = or disjoint i32 %.sroa.411.3.insert.insert.i.i.i.i.i, %.sroa.6119.0.extract.shift.i.i.i.i.i
+  %i.cv = select i1 %.not4.i.i13.i.i.i.i.i.i, i32 33554432, i32 50331648
+  %.sroa.35.0.insert.ext.i.i.i.i.i.i.i.a = select i1 %.not.i12.i.i.i.i.i.i, i32 %i.cv, i32 0
+  %.sroa.4117.0.extract.shift.i.i.i.i.i.a = select i1 %.not.i8.i.i.i.i.i.i, i32 %i.cu, i32 0
+  %.sroa.6119.0.extract.shift.i.i.i.i.i = select i1 %.not.i4.i.i.i.i.i.i, i32 %i.ct, i32 0
+  %.sroa.411.2.insert.insert.i.i.i.i.i = call i32 @llvm.fshl.i32(i32 %.mux.mux.mux.i.i.i.i.i, i32 %.sroa.35.0.insert.ext.i.i.i.i.i.i.i.a, i32 8)
+  %.sroa.411.2.insert.insert.i.i.i.i.i.a = or disjoint i32 %.sroa.411.2.insert.insert.i.i.i.i.i, %.sroa.4117.0.extract.shift.i.i.i.i.i.a
+  %1 = shl nuw nsw i32 %.sroa.411.2.insert.insert.i.i.i.i.i.a, 8
+  %i.cw = or disjoint i32 %1, %.sroa.6119.0.extract.shift.i.i.i.i.i
   br label %_RINvNtNtNtCs8jFhWeO2DFb_9typst_pdf4tags7context5table13resolve_sidesNCNvB2_34resolve_cell_border_and_backgrounds_0NtNtNtNtCsidf7BFzONoc_6krilla11interchange7tagging3tag11BorderStyleEB8_.exit.i.i.i.i
 
 bb.x:                                             ; preds = %_RNvNtNtCs8jFhWeO2DFb_9typst_pdf4tags4util14paint_to_color.exit.i.i.i.i, %.noexc47.i.i.i.i, %bb.at, %bb.ar, %bb.ao, %bb.an, %bb.am, %bb.al, %.noexc44.i.i.i.i, %bb.ag, %.noexc42.i.i.i.i, %bb.ae, %.noexc40.i.i.i.i, %bb.ac, %.noexc.i55.i.i.i, %bb.aa
@@ -1469,6 +1470,9 @@ declare i8 @llvm.smax.i8(i8, i8) #27
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #27
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.fshl.i32(i32, i32, i32) #27
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x float> @llvm.minimumnum.v2f32(<2 x float>, <2 x float>) #27

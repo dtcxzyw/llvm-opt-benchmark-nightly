@@ -165,7 +165,7 @@ bb.m:                                             ; preds = %.lr.ph.i.3
   br i1 %or.cond.i.4, label %bb.n, label %.critedge.i
 
 bb.n:                                             ; preds = %.lr.ph.i.4
-  %i.cd = shl i32 %i.bz, 3
+  %i.cd = shl nuw nsw i32 %i.bz, 3
   %narrow.i.4 = add nsw i8 %i.cb, -48
   %i.ce = zext nneg i8 %narrow.i.4 to i32
   %i.cf = or disjoint i32 %i.cd, %i.ce            ; 3 uses
@@ -179,7 +179,7 @@ bb.n:                                             ; preds = %.lr.ph.i.4
   br i1 %or.cond.i.5, label %bb.o, label %.critedge.i
 
 bb.o:                                             ; preds = %.lr.ph.i.5
-  %i.cj = shl i32 %i.cf, 3
+  %i.cj = shl nuw nsw i32 %i.cf, 3
   %narrow.i.5 = add nsw i8 %i.ch, -48
   %i.ck = zext nneg i8 %narrow.i.5 to i32
   %i.cl = or disjoint i32 %i.cj, %i.ck            ; 3 uses
@@ -193,7 +193,7 @@ bb.o:                                             ; preds = %.lr.ph.i.5
   br i1 %or.cond.i.6, label %bb.p, label %.critedge.i
 
 bb.p:                                             ; preds = %.lr.ph.i.6
-  %i.cp = shl i32 %i.cl, 3
+  %i.cp = shl nuw nsw i32 %i.cl, 3
   %narrow.i.6 = add nsw i8 %i.cn, -48
   %i.cq = zext nneg i8 %narrow.i.6 to i32
   %i.cr = or disjoint i32 %i.cp, %i.cq            ; 3 uses
@@ -272,13 +272,14 @@ vector.body:                                      ; preds = %vector.body, %vecto
   %i.dy = load i8, ptr %i.dx, align 1, !tbaa !12
   %i.dz = zext i8 %i.dy to i32
   %i.ea = zext i8 %i.e to i32
-  %2 = zext <4 x i8> %i.dq to <4 x i32>
-  %3 = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %2)
-  %op.rdx = add nuw nsw i32 %3, %i.dt
+  %2 = zext <4 x i8> %i.dq to <4 x i16>
+  %3 = tail call i16 @llvm.vector.reduce.add.v4i16(<4 x i16> %2)
+  %4 = zext nneg i16 %3 to i32
+  %op.rdx = add nuw nsw i32 %4, %i.dt
   %op.rdx45 = add nuw nsw i32 %i.dw, %i.dz
   %op.rdx46 = add nuw nsw i32 %op.rdx, %op.rdx45
   %op.rdx47 = add nuw nsw i32 %op.rdx46, %i.ea
-  %i.eb = sub i32 %i.do, %op.rdx47
+  %i.eb = sub nsw i32 %i.do, %op.rdx47
   %i.ec = add i32 %i.eb, 256
   %.not = icmp eq i32 %i.ec, %.016.i
   br i1 %.not, label %bb.s, label %bb.t
@@ -303,6 +304,9 @@ declare ptr @__ctype_b_loc() local_unnamed_addr #2
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.vector.reduce.add.v4i32(<4 x i32>) #3
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i16 @llvm.vector.reduce.add.v4i16(<4 x i16>) #3
 
 attributes #0 = { nofree nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: read) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

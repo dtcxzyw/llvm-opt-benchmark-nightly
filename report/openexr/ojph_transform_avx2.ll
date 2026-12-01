@@ -204,7 +204,7 @@ bb.a:
   %i.k = zext nneg i32 %i.j to i64
   %i.l = shl nuw i64 1, %i.k
   %i.m = insertelement <4 x i64> poison, i64 %i.l, i64 0
-  %i.n = shufflevector <4 x i64> %i.m, <4 x i64> poison, <4 x i32> zeroinitializer ; 36 uses
+  %i.n = shufflevector <4 x i64> %i.m, <4 x i64> poison, <4 x i32> zeroinitializer ; 30 uses
   %i.o = icmp eq i16 %i.b, 1
   br i1 %i.o, label %bb.b, label %bb.c
 
@@ -377,9 +377,10 @@ bb.d:                                             ; preds = %bb.c
   %i.db = load <4 x i64>, ptr %.16.val3, align 32, !tbaa !11
   %i.dc = add <4 x i64> %i.da, %i.cz
   %i.dd = lshr <4 x i64> %i.dc, splat (i64 1)
-  %i.de = xor <4 x i64> %i.dd, %i.n
+  %i.de = xor <4 x i64> %i.dd, splat (i64 -4611686018427387905)
+  %.neg72.prol = add nsw <4 x i64> %i.de, splat (i64 1)
   %.neg5.prol = add <4 x i64> %i.db, %i.n
-  %3 = sub <4 x i64> %.neg5.prol, %i.de
+  %3 = add <4 x i64> %.neg5.prol, %.neg72.prol
   store <4 x i64> %3, ptr %.16.val3, align 32, !tbaa !11
   %i.df = add nsw i32 %1, -4
   %i.dg = getelementptr inbounds nuw i8, ptr %.16.val3, i64 32
@@ -410,7 +411,7 @@ bb.d:                                             ; preds = %bb.c
   %i.do = load <4 x i64>, ptr %.16.val3, align 32, !tbaa !11
   %i.dp = add <4 x i64> %i.dn, %i.dm
   %i.dq = lshr <4 x i64> %i.dp, splat (i64 1)
-  %i.dr = xor <4 x i64> %i.dq, %i.n
+  %i.dr = xor <4 x i64> %i.dq, splat (i64 4611686018427387904)
   %i.ds = sub <4 x i64> %i.do, %i.n
   %i.dt = add <4 x i64> %i.ds, %i.dr
   store <4 x i64> %i.dt, ptr %.16.val3, align 32, !tbaa !11
@@ -438,7 +439,7 @@ bb.d:                                             ; preds = %bb.c
   %i.eb = load <4 x i64>, ptr %.260, align 32, !tbaa !11
   %i.ec = add <4 x i64> %i.ea, %i.dz
   %i.ed = lshr <4 x i64> %i.ec, splat (i64 1)
-  %i.ee = xor <4 x i64> %i.ed, %i.n
+  %i.ee = xor <4 x i64> %i.ed, splat (i64 4611686018427387904)
   %i.ef = sub <4 x i64> %i.eb, %i.n
   %i.eg = add <4 x i64> %i.ef, %i.ee
   store <4 x i64> %i.eg, ptr %.260, align 32, !tbaa !11
@@ -450,7 +451,7 @@ bb.d:                                             ; preds = %bb.c
   %i.em = load <4 x i64>, ptr %i.eh, align 32, !tbaa !11
   %i.en = add <4 x i64> %i.el, %i.ek
   %i.eo = lshr <4 x i64> %i.en, splat (i64 1)
-  %i.ep = xor <4 x i64> %i.eo, %i.n
+  %i.ep = xor <4 x i64> %i.eo, splat (i64 4611686018427387904)
   %i.eq = sub <4 x i64> %i.em, %i.n
   %i.er = add <4 x i64> %i.eq, %i.ep
   store <4 x i64> %i.er, ptr %i.eh, align 32, !tbaa !11
@@ -471,9 +472,10 @@ bb.d:                                             ; preds = %bb.c
   %i.ez = load <4 x i64>, ptr %.355, align 32, !tbaa !11
   %i.fa = add <4 x i64> %i.ey, %i.ex
   %i.fb = lshr <4 x i64> %i.fa, splat (i64 1)
-  %i.fc = xor <4 x i64> %i.fb, %i.n
+  %i.fc = xor <4 x i64> %i.fb, splat (i64 -4611686018427387905)
+  %.neg72 = add nsw <4 x i64> %i.fc, splat (i64 1)
   %.neg5 = add <4 x i64> %i.ez, %i.n
-  %4 = sub <4 x i64> %.neg5, %i.fc
+  %4 = add <4 x i64> %.neg5, %.neg72
   store <4 x i64> %4, ptr %.355, align 32, !tbaa !11
   %i.fd = getelementptr inbounds nuw i8, ptr %.355, i64 32 ; 2 uses
   %i.fe = getelementptr inbounds nuw i8, ptr %.315654, i64 32
@@ -483,9 +485,10 @@ bb.d:                                             ; preds = %bb.c
   %i.fi = load <4 x i64>, ptr %i.fd, align 32, !tbaa !11
   %i.fj = add <4 x i64> %i.fh, %i.fg
   %i.fk = lshr <4 x i64> %i.fj, splat (i64 1)
-  %i.fl = xor <4 x i64> %i.fk, %i.n
+  %i.fl = xor <4 x i64> %i.fk, splat (i64 -4611686018427387905)
+  %.neg72.1 = add nsw <4 x i64> %i.fl, splat (i64 1)
   %.neg5.1 = add <4 x i64> %i.fi, %i.n
-  %5 = sub <4 x i64> %.neg5.1, %i.fl
+  %5 = add <4 x i64> %.neg5.1, %.neg72.1
   store <4 x i64> %5, ptr %i.fd, align 32, !tbaa !11
   %i.fm = add nsw i32 %.117252, -8
   %i.fn = getelementptr inbounds nuw i8, ptr %.355, i64 64
@@ -888,7 +891,7 @@ bb.o:                                             ; preds = %.loopexit.i19, %.lr
   %i.in = zext nneg i32 %i.im to i64
   %i.io = shl nuw i64 1, %i.in
   %i.ip = insertelement <4 x i64> poison, i64 %i.io, i64 0
-  %i.iq = shufflevector <4 x i64> %i.ip, <4 x i64> poison, <4 x i32> zeroinitializer ; 12 uses
+  %i.iq = shufflevector <4 x i64> %i.ip, <4 x i64> poison, <4 x i32> zeroinitializer ; 8 uses
   %i.ir = load i64, ptr %.0194282.i, align 8, !tbaa !13
   %i.is = getelementptr inbounds i8, ptr %.0194282.i, i64 -8
   store i64 %i.ir, ptr %i.is, align 8, !tbaa !13
@@ -982,9 +985,9 @@ bb.r:                                             ; preds = %bb.q
   %i.ki = load <4 x i64>, ptr %.2203267.i, align 32, !tbaa !11
   %i.kj = add <4 x i64> %i.kh, %i.kf
   %i.kk = lshr <4 x i64> %i.kj, splat (i64 1)
-  %i.kl = xor <4 x i64> %i.kk, %i.iq
-  %.neg220.i = add <4 x i64> %i.ki, %i.iq
-  %6 = sub <4 x i64> %.neg220.i, %i.kl
+  %i.kl = xor <4 x i64> %i.kk, splat (i64 -4611686018427387905)
+  %.neg220.i = add <4 x i64> %i.ki, splat (i64 4611686018427387905)
+  %6 = add <4 x i64> %.neg220.i, %i.kl
   store <4 x i64> %6, ptr %.2203267.i, align 32, !tbaa !11
   %i.km = add nsw i32 %.0211266.i, -4
   %i.kn = getelementptr inbounds nuw i8, ptr %.2268.i, i64 32
@@ -1002,9 +1005,9 @@ bb.r:                                             ; preds = %bb.q
   %i.kt = load <4 x i64>, ptr %.3204263.i, align 32, !tbaa !11
   %i.ku = add <4 x i64> %i.ks, %i.kq
   %i.kv = lshr <4 x i64> %i.ku, splat (i64 1)
-  %i.kw = xor <4 x i64> %i.kv, %i.iq
-  %.neg.i = add <4 x i64> %i.kt, %i.iq
-  %7 = sub <4 x i64> %.neg.i, %i.kw
+  %i.kw = xor <4 x i64> %i.kv, splat (i64 -4611686018427387905)
+  %.neg.i = add <4 x i64> %i.kt, splat (i64 4611686018427387905)
+  %7 = add <4 x i64> %.neg.i, %i.kw
   store <4 x i64> %7, ptr %.3204263.i, align 32, !tbaa !11
   %i.kx = add nsw i32 %.1212262.i, -4
   %i.ky = getelementptr inbounds nuw i8, ptr %.3264.i, i64 32
@@ -1407,7 +1410,7 @@ bb.r:                                             ; preds = %.loopexit.i21, %.lr
   %i.im = zext nneg i32 %i.il to i64
   %i.in = shl nuw i64 1, %i.im
   %i.io = insertelement <4 x i64> poison, i64 %i.in, i64 0
-  %i.ip = shufflevector <4 x i64> %i.io, <4 x i64> poison, <4 x i32> zeroinitializer ; 12 uses
+  %i.ip = shufflevector <4 x i64> %i.io, <4 x i64> poison, <4 x i32> zeroinitializer ; 10 uses
   %i.iq = load i64, ptr %.0192284.i, align 8, !tbaa !13
   %i.ir = getelementptr inbounds i8, ptr %.0192284.i, i64 -8
   store i64 %i.iq, ptr %i.ir, align 8, !tbaa !13
@@ -1501,7 +1504,7 @@ bb.u:                                             ; preds = %bb.t
   %i.kf = load <4 x i64>, ptr %.2204269.i, align 32, !tbaa !11
   %i.kg = add <4 x i64> %i.ke, %i.kc
   %i.kh = lshr <4 x i64> %i.kg, splat (i64 1)
-  %i.ki = xor <4 x i64> %i.kh, %i.ip
+  %i.ki = xor <4 x i64> %i.kh, splat (i64 4611686018427387904)
   %i.kj = sub <4 x i64> %i.kf, %i.ip
   %i.kk = add <4 x i64> %i.kj, %i.ki
   store <4 x i64> %i.kk, ptr %.2204269.i, align 32, !tbaa !11
@@ -1521,7 +1524,7 @@ bb.u:                                             ; preds = %bb.t
   %i.ks = load <4 x i64>, ptr %.3205265.i, align 32, !tbaa !11
   %i.kt = add <4 x i64> %i.kr, %i.kp
   %i.ku = lshr <4 x i64> %i.kt, splat (i64 1)
-  %i.kv = xor <4 x i64> %i.ku, %i.ip
+  %i.kv = xor <4 x i64> %i.ku, splat (i64 4611686018427387904)
   %i.kw = sub <4 x i64> %i.ks, %i.ip
   %i.kx = add <4 x i64> %i.kw, %i.kv
   store <4 x i64> %i.kx, ptr %.3205265.i, align 32, !tbaa !11

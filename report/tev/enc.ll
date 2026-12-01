@@ -204,7 +204,7 @@ bb.a:
   %i.ag = zext <8 x i8> %i.af to <8 x i16>
   %i.ah = tail call i16 @llvm.vector.reduce.add.v8i16(<8 x i16> %i.ag)
   %i.ai = zext nneg i16 %i.ah to i32
-  %op.rdx186 = add i32 %i.ae, %i.ai
+  %op.rdx186 = add nuw nsw i32 %i.ae, %i.ai
   br label %.loopexit.i
 
 bb.b:                                             ; preds = %.preheader43.i.preheader
@@ -223,11 +223,12 @@ bb.c:                                             ; preds = %bb.a
 
 .preheader.i.preheader:                           ; preds = %bb.c
   %i.am = load <8 x i8>, ptr %1, align 1, !tbaa !12, !alias.scope !174
-  %3 = zext <8 x i8> %i.am to <8 x i32>
-  %4 = tail call i32 @llvm.vector.reduce.add.v8i32(<8 x i32> %3)
-  %5 = shl nuw nsw i32 %4, 1
-  %6 = add nuw nsw i32 %5, 8
-  %7 = lshr i32 %6, 4
+  %3 = zext <8 x i8> %i.am to <8 x i16>
+  %4 = tail call i16 @llvm.vector.reduce.add.v8i16(<8 x i16> %3)
+  %5 = shl nuw nsw i16 %4, 1
+  %narrow = add nuw nsw i16 %5, 8
+  %6 = lshr i16 %narrow, 4
+  %7 = zext nneg i16 %6 to i32
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %.preheader.i.preheader, %bb.c, %.loopexit.i
@@ -630,11 +631,12 @@ begin_hunk_1_@IntraChromaPreds_C:bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(8) %i.nc, i8 %i.ca, i64 8, i1 false), !alias.scope !183
   %i.nd = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.ne = load <8 x i8>, ptr %i.nd, align 1, !tbaa !12, !alias.scope !184
-  %8 = zext <8 x i8> %i.ne to <8 x i32>
-  %9 = tail call i32 @llvm.vector.reduce.add.v8i32(<8 x i32> %8)
-  %10 = shl nuw nsw i32 %9, 1
-  %11 = add nuw nsw i32 %10, 8
-  %12 = lshr i32 %11, 4
+  %8 = zext <8 x i8> %i.ne to <8 x i16>
+  %9 = tail call i16 @llvm.vector.reduce.add.v8i16(<8 x i16> %8)
+  %10 = shl nuw nsw i16 %9, 1
+  %narrow187 = add nuw nsw i16 %10, 8
+  %11 = lshr i16 %narrow187, 4
+  %12 = zext nneg i16 %11 to i32
   br label %._crit_edge.i68
 
 .preheader133.preheader:                          ; preds = %.preheader134.preheader
@@ -718,7 +720,7 @@ begin_hunk_1_@IntraChromaPreds_C:bb.a
   %i.pb = zext <8 x i8> %i.pa to <8 x i16>
   %i.pc = tail call i16 @llvm.vector.reduce.add.v8i16(<8 x i16> %i.pb)
   %i.pd = zext nneg i16 %i.pc to i32
-  %op.rdx = add i32 %i.oy, %i.pd
+  %op.rdx = add nuw nsw i32 %i.oy, %i.pd
   br label %.loopexit.i66
 
 bb.d:                                             ; preds = %.preheader43.preheader.i54

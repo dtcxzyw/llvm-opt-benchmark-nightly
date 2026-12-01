@@ -205,7 +205,7 @@ bb.a:
   %i.o = fmul float %i.n, f0x3DA2F983
   %i.p = fcmp ogt float %i.m, 0.000000e+00
   %.sroa.speculated.i.i.i = select i1 %i.p, float %i.m, float 0.000000e+00
-  %sqrt.i.i.i = tail call noundef float @llvm.sqrt.f32(float %.sroa.speculated.i.i.i)
+  %sqrt.i.i.i = tail call nnan float @llvm.sqrt.f32(float %.sroa.speculated.i.i.i)
   %i.q = fmul float %i.m, %sqrt.i.i.i
   %i.r = fdiv float %i.o, %i.q
   ret float %i.r
@@ -235,7 +235,7 @@ bb.a:
   %i.o = fmul float %i.n, f0x3DA2F983
   %i.p = fcmp ogt float %i.m, 0.000000e+00
   %.sroa.speculated.i.i = select i1 %i.p, float %i.m, float 0.000000e+00
-  %sqrt.i.i = tail call noundef float @llvm.sqrt.f32(float %.sroa.speculated.i.i)
+  %sqrt.i.i = tail call nnan float @llvm.sqrt.f32(float %.sroa.speculated.i.i)
   %i.q = fmul float %i.m, %sqrt.i.i
   %i.r = fdiv float %i.o, %i.q
   ret float %i.r
@@ -638,7 +638,7 @@ bb.f:                                             ; preds = %bb.e
   %sqrt.i = tail call noundef float @llvm.sqrt.f32(float %.sroa.speculated.i) ; 4 uses
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 64
   store float %sqrt.i, ptr %i.am, align 4, !tbaa !22
-  %i.an = fmul float %sqrt.i, 2.000000e+00
+  %i.an = fmul nnan float %sqrt.i, 2.000000e+00
   %i.ao = fmul float %i.an, %i.ah                 ; 4 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 56
   store float %i.ao, ptr %i.ap, align 4, !tbaa !22
@@ -891,8 +891,7 @@ _ZN4pbrt12FrDielectricEff.exit.i:                 ; preds = %bb.b, %bb.a
   %i.ci = shufflevector <4 x float> %i.ch, <4 x float> poison, <2 x i32> <i32 0, i32 1>
   %i.cj = shufflevector <4 x float> %i.ch, <4 x float> poison, <2 x i32> <i32 2, i32 3>
   %i.ck = fmul <4 x float> %i.ca, %i.bu
-  %.fr215 = freeze <4 x float> %i.ck
-  %i.cl = fsub <4 x float> splat (float 1.000000e+00), %.fr215 ; 2 uses
+  %i.cl = fsub <4 x float> splat (float 1.000000e+00), %i.ck ; 2 uses
   %i.cm = fcmp une <4 x float> %i.cl, zeroinitializer
   %i.cn = bitcast <4 x i1> %i.cm to i4
   %.not = icmp eq i4 %i.cn, 0                     ; 2 uses
@@ -1211,7 +1210,7 @@ bb.d:                                             ; preds = %bb.b
   %op.rdx28 = fadd float %op.rdx27, %i.w
   %op.rdx29 = fadd float %op.rdx28, %i.y
   %i.ai = tail call float @llvm.vector.reduce.fadd.v4f32(float %op.rdx29, <4 x float> %i.ah)
-  %i.aj = tail call noundef float @logf(float noundef %i.ai) #31
+  %i.aj = tail call float @llvm.log.f32(float %i.ai)
   br label %_ZN4pbrt5LogI0Ef.exit
 
 _ZN4pbrt5LogI0Ef.exit:                            ; preds = %bb.c, %bb.d
@@ -1612,6 +1611,9 @@ declare i64 @llvm.umin.i64(i64, i64) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.sqrt.f32(float) #18
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.log.f32(float) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.smax.i64(i64, i64) #18

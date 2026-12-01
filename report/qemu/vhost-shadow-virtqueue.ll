@@ -27,42 +27,57 @@ bb.a:
   %.1.3 = and i64 %0, -16106127361
   %spec.select20.5 = or disjoint i64 %.1.3, 12884901888 ; 2 uses
   %i.a = and i64 %0, 17179869184
-  %.not19.6.a = icmp eq i64 %i.a, 0
-  %i.b = and i64 %spec.select20.5, -20401094657
-  %spec.select32.a = select i1 %.not19.6.a, i64 %spec.select20.5, i64 %i.b ; 3 uses
-  %i.c = and i64 %spec.select32.a, 68719476736    ; 2 uses
+  %.not19.6 = icmp eq i64 %i.a, 0
+  %2 = and i64 %spec.select20.5, -20401094657
+  %spec.select32 = select i1 %.not19.6, i64 %spec.select20.5, i64 %2 ; 3 uses
+  %3 = and i64 %spec.select32, 68719476736        ; 2 uses
+  %.not19.8 = icmp eq i64 %3, 0
+  %4 = and i64 %spec.select32, -71940702209
+  %spec.select30 = select i1 %.not19.8, i64 %spec.select32, i64 %4 ; 3 uses
+  %5 = and i64 %spec.select30, 137438953472       ; 2 uses
+  %.not19.9 = icmp eq i64 %5, 0
+  %6 = and i64 %spec.select30, -209379655681
+  %.1.9 = select i1 %.not19.9, i64 %spec.select30, i64 %6 ; 3 uses
+  %7 = and i64 %.1.9, 274877906944                ; 2 uses
+  %.not19.6.a = icmp eq i64 %7, 0
+  %i.b = and i64 %.1.9, -484257562625
+  %spec.select32.a = select i1 %.not19.6.a, i64 %.1.9, i64 %i.b ; 3 uses
+  %i.c = and i64 %spec.select32.a, 549755813888   ; 2 uses
   %.not19.8.a = icmp eq i64 %i.c, 0
-  %i.d = and i64 %spec.select32.a, -71940702209
+  %i.d = and i64 %spec.select32.a, -759135469569
   %spec.select30.a = select i1 %.not19.8.a, i64 %spec.select32.a, i64 %i.d ; 3 uses
-  %i.e = and i64 %spec.select30.a, 137438953472   ; 2 uses
+  %i.e = and i64 %spec.select30.a, 1099511627776  ; 2 uses
   %.not19.9.a = icmp eq i64 %i.e, 0
-  %i.f = and i64 %spec.select30.a, -140660178945
+  %i.f = and i64 %spec.select30.a, -1308891283457
   %.1.9.a = select i1 %.not19.9.a, i64 %spec.select30.a, i64 %i.f ; 3 uses
-  %i.g = and i64 %.1.9.a, 274877906944            ; 2 uses
+  %i.g = and i64 %.1.9.a, 2199023255552           ; 2 uses
   %.not19.10 = icmp eq i64 %i.g, 0
-  %i.h = and i64 %.1.9.a, -278099132417
-  %.1.10 = select i1 %.not19.10, i64 %.1.9.a, i64 %i.h ; 4 uses
+  %i.h = and i64 %.1.9.a, -2270963957761
+  %.1.10 = select i1 %.not19.10, i64 %.1.9.a, i64 %i.h ; 3 uses
   %i.i = and i64 %.1.10, 4398046511104
   %.not19.14 = icmp eq i64 %i.i, 0
-  br i1 %.not19.14, label %bb.b, label %.thread.a
+  br i1 %.not19.14, label %bb.b, label %.thread
+
+.thread:                                          ; preds = %bb.a
+  %8 = and i64 %.1.10, -4469987213313
+  br label %.thread.a
 
 bb.b:                                             ; preds = %bb.a
-  %i.j = or disjoint i64 %i.e, %i.c
+  %i.j = or disjoint i64 %5, %3
   %i.k = icmp eq i64 %i.j, 0
   %i.l = and i64 %0, 33285996544
   %spec.select31 = icmp eq i64 %i.l, 12884901888
   %.118.9 = and i1 %i.k, %spec.select31
-  %2 = and i64 %.1.10, 549755813888
-  %i.m = or disjoint i64 %2, %i.g
+  %i.m = or disjoint i64 %i.c, %7
   %i.n = icmp eq i64 %i.m, 0
-  %3 = and i64 %.1.10, 3298534883328
-  %i.o = icmp eq i64 %3, 0
+  %9 = or disjoint i64 %i.g, %i.e
+  %i.o = icmp eq i64 %9, 0
   %i.p = select i1 %i.o, i1 %i.n, i1 false
   %.118.13 = select i1 %i.p, i1 %.118.9, i1 false
   br i1 %.118.13, label %bb.c, label %.thread.a
 
-.thread.a:                                        ; preds = %bb.a, %bb.b
-  %.1.1428 = and i64 %.1.10, -8246337208321
+.thread.a:                                        ; preds = %.thread, %bb.b
+  %.1.1428 = phi i64 [ %8, %.thread ], [ %.1.10, %bb.b ]
   tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %1, ptr noundef nonnull @.str, i32 noundef 64, ptr noundef nonnull @__func__.vhost_svq_valid_features, ptr noundef nonnull @.str.1, i64 noundef %0, i64 noundef %.1.1428) #13
   br label %bb.c
 

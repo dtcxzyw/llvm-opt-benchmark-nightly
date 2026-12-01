@@ -205,33 +205,34 @@ bb.ao:                                            ; preds = %.noexc80
   %i.mx = load float, ptr %i.mv, align 4, !tbaa !509
   %i.my = fcmp olt float %i.mx, %i.ap             ; 6 uses
   %i.mz = getelementptr inbounds nuw i8, ptr %i.mv, i64 4
-  %14 = load <4 x float>, ptr %i.mz, align 4, !tbaa !509
-  %15 = fcmp olt <4 x float> %14, %i.by           ; 4 uses
-  %16 = extractelement <4 x i1> %15, i64 0
-  %17 = xor i1 %i.my, %16
-  %spec.select.i = zext i1 %17 to i64             ; 2 uses
-  %18 = extractelement <4 x i1> %15, i64 1
-  %19 = xor i1 %i.my, %18
-  %20 = or disjoint i64 %spec.select.i, 2
-  %.sroa.0.1.i = select i1 %19, i64 %20, i64 %spec.select.i ; 2 uses
-  %i.na = extractelement <4 x i1> %15, i64 2
+  %14 = load float, ptr %i.mz, align 4, !tbaa !509
+  %15 = fcmp olt float %14, %i.ap
+  %16 = xor i1 %i.my, %15
+  %spec.select.i = zext i1 %16 to i64             ; 2 uses
+  %17 = getelementptr inbounds nuw i8, ptr %i.mv, i64 8
+  %18 = or disjoint i64 %spec.select.i, 2
+  %19 = load <4 x float>, ptr %17, align 4, !tbaa !509
+  %20 = fcmp olt <4 x float> %19, %i.by           ; 4 uses
+  %21 = extractelement <4 x i1> %20, i64 0
+  %22 = xor i1 %i.my, %21
+  %.sroa.0.1.i = select i1 %22, i64 %18, i64 %spec.select.i ; 2 uses
+  %i.na = extractelement <4 x i1> %20, i64 1
   %i.nb = xor i1 %i.my, %i.na
   %i.nc = or disjoint i64 %.sroa.0.1.i, 4
   %.sroa.0.2.i = select i1 %i.nb, i64 %i.nc, i64 %.sroa.0.1.i ; 2 uses
-  %i.nd = extractelement <4 x i1> %15, i64 3
+  %i.nd = extractelement <4 x i1> %20, i64 2
   %i.ne = xor i1 %i.my, %i.nd
   %i.nf = or disjoint i64 %.sroa.0.2.i, 8
-  %.sroa.0.3.i = select i1 %i.ne, i64 %i.nf, i64 %.sroa.0.2.i ; 5 uses
-  %21 = getelementptr inbounds nuw i8, ptr %i.mv, i64 20
-  %22 = load float, ptr %21, align 4, !tbaa !509
-  %23 = fcmp uge float %22, %i.ap
-  %.not178 = xor i1 %i.my, %23                    ; 2 uses
-  %24 = and i64 %.sroa.0.3.i, -49
-  %25 = fcmp uge float %i.mu, %i.ap
-  %.not179 = xor i1 %25, %i.my                    ; 2 uses
-  %26 = icmp eq i64 %24, 0
-  %27 = and i1 %.not179, %26
-  %.not.i = and i1 %27, %.not178
+  %.sroa.0.3.i = select i1 %i.ne, i64 %i.nf, i64 %.sroa.0.2.i ; 2 uses
+  %23 = extractelement <4 x i1> %20, i64 3
+  %24 = xor i1 %i.my, %23
+  %25 = or disjoint i64 %.sroa.0.3.i, 16
+  %.sroa.0.4.i = select i1 %24, i64 %25, i64 %.sroa.0.3.i ; 2 uses
+  %26 = fcmp olt float %i.mu, %i.ap
+  %.not179 = xor i1 %26, %i.my
+  %27 = or disjoint i64 %.sroa.0.4.i, 32
+  %.sroa.0.5.i = select i1 %.not179, i64 %27, i64 %.sroa.0.4.i ; 7 uses
+  %.not.i = icmp eq i64 %.sroa.0.5.i, 0
   br i1 %.not.i, label %bb.ap, label %bb.ar
 
 bb.ap:                                            ; preds = %bb.ao
@@ -441,7 +442,7 @@ bb.az:                                            ; preds = %.sink.split, %bb.aw
 
 .preheader:                                       ; preds = %bb.az
   %i.rd = load ptr, ptr %i.s, align 8             ; 6 uses
-  %i.re = and i64 %.sroa.0.3.i, 1
+  %i.re = and i64 %.sroa.0.5.i, 1
   %.not129 = icmp eq i64 %i.re, 0
   br i1 %.not129, label %bb.bb, label %bb.ba
 
@@ -455,7 +456,7 @@ bb.ba:                                            ; preds = %.preheader
 
 bb.bb:                                            ; preds = %bb.ba, %.preheader
   %.0 = phi float [ f0x7F7FFFFF, %.preheader ], [ %i.rj, %bb.ba ] ; 3 uses
-  %i.rk = and i64 %.sroa.0.3.i, 2
+  %i.rk = and i64 %.sroa.0.5.i, 2
   %.not130 = icmp eq i64 %i.rk, 0
   br i1 %.not130, label %bb.be, label %bb.bc
 
@@ -477,7 +478,7 @@ bb.be:                                            ; preds = %bb.bc, %bb.bd, %bb.
   %i.rs = fmul float %.1, %.1
   %i.rt = fdiv float 1.000000e+00, %i.rs
   %.132 = select i1 %i.rr, float %i.rt, float 0.000000e+00 ; 2 uses
-  %i.ru = and i64 %.sroa.0.3.i, 4
+  %i.ru = and i64 %.sroa.0.5.i, 4
   %.not129.1 = icmp eq i64 %i.ru, 0
   br i1 %.not129.1, label %bb.bg, label %bb.bf
 
@@ -491,7 +492,7 @@ bb.bf:                                            ; preds = %bb.be
 
 bb.bg:                                            ; preds = %bb.bf, %bb.be
   %.0.1 = phi float [ f0x7F7FFFFF, %bb.be ], [ %i.rz, %bb.bf ] ; 3 uses
-  %i.sa = and i64 %.sroa.0.3.i, 8
+  %i.sa = and i64 %.sroa.0.5.i, 8
   %.not130.1 = icmp eq i64 %i.sa, 0
   br i1 %.not130.1, label %bb.bj, label %bb.bh
 
@@ -514,7 +515,9 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh, %bb.
   %i.sj = fdiv float 1.000000e+00, %i.si
   %i.sk = fadd float %.132, %i.sj
   %.132.1 = select i1 %i.sh, float %i.sk, float %.132 ; 2 uses
-  br i1 %.not178, label %bb.bl, label %bb.bk
+  %28 = and i64 %.sroa.0.5.i, 16
+  %.not129.2 = icmp eq i64 %28, 0
+  br i1 %.not129.2, label %bb.bl, label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj
   %i.sl = getelementptr inbounds nuw i8, ptr %i.rd, i64 20
@@ -526,7 +529,8 @@ bb.bk:                                            ; preds = %bb.bj
 
 bb.bl:                                            ; preds = %bb.bk, %bb.bj
   %.0.2 = phi float [ f0x7F7FFFFF, %bb.bj ], [ %i.sp, %bb.bk ] ; 3 uses
-  br i1 %.not179, label %bb.bo, label %bb.bm
+  %.not130.2 = icmp samesign ult i64 %.sroa.0.5.i, 32
+  br i1 %.not130.2, label %bb.bo, label %bb.bm
 
 bb.bm:                                            ; preds = %bb.bl
   %i.sq = getelementptr inbounds nuw i8, ptr %i.rd, i64 24
@@ -929,17 +933,18 @@ bb.ao:                                            ; preds = %.noexc78
   %i.nj = fcmp olt double %i.ni, %i.am
   %i.nk = xor i1 %i.ms, %i.nj
   %i.nl = or disjoint i64 %.sroa.0.2.i, 8
-  %.sroa.0.3.i = select i1 %i.nk, i64 %i.nl, i64 %.sroa.0.2.i ; 5 uses
+  %.sroa.0.3.i = select i1 %i.nk, i64 %i.nl, i64 %.sroa.0.2.i ; 2 uses
   %i.nm = getelementptr inbounds nuw i8, ptr %i.mp, i64 40
   %i.nn = load double, ptr %i.nm, align 8, !tbaa !616
-  %14 = fcmp uge double %i.nn, %i.am
-  %.not176 = xor i1 %i.ms, %14                    ; 2 uses
-  %15 = and i64 %.sroa.0.3.i, -49
-  %16 = fcmp uge double %i.mo, %i.am
-  %.not177 = xor i1 %16, %i.ms                    ; 2 uses
-  %17 = icmp eq i64 %15, 0
-  %18 = and i1 %.not177, %17
-  %.not.i = and i1 %18, %.not176
+  %14 = fcmp olt double %i.nn, %i.am
+  %.not176 = xor i1 %i.ms, %14
+  %15 = or disjoint i64 %.sroa.0.3.i, 16
+  %.sroa.0.4.i = select i1 %.not176, i64 %15, i64 %.sroa.0.3.i ; 2 uses
+  %16 = fcmp olt double %i.mo, %i.am
+  %.not177 = xor i1 %16, %i.ms
+  %17 = or disjoint i64 %.sroa.0.4.i, 32
+  %.sroa.0.5.i = select i1 %.not177, i64 %17, i64 %.sroa.0.4.i ; 7 uses
+  %.not.i = icmp eq i64 %.sroa.0.5.i, 0
   br i1 %.not.i, label %bb.ap, label %bb.ar
 
 bb.ap:                                            ; preds = %bb.ao
@@ -1149,7 +1154,7 @@ bb.az:                                            ; preds = %.sink.split, %bb.aw
 
 .preheader:                                       ; preds = %bb.az
   %i.rl = load ptr, ptr %i.s, align 8             ; 6 uses
-  %i.rm = and i64 %.sroa.0.3.i, 1
+  %i.rm = and i64 %.sroa.0.5.i, 1
   %.not127 = icmp eq i64 %i.rm, 0
   br i1 %.not127, label %bb.bb, label %bb.ba
 
@@ -1163,7 +1168,7 @@ bb.ba:                                            ; preds = %.preheader
 
 bb.bb:                                            ; preds = %bb.ba, %.preheader
   %.0 = phi double [ %i.rr, %bb.ba ], [ f0x7FEFFFFFFFFFFFFF, %.preheader ] ; 3 uses
-  %i.rs = and i64 %.sroa.0.3.i, 2
+  %i.rs = and i64 %.sroa.0.5.i, 2
   %.not128 = icmp eq i64 %i.rs, 0
   br i1 %.not128, label %bb.be, label %bb.bc
 
@@ -1185,7 +1190,7 @@ bb.be:                                            ; preds = %bb.bc, %bb.bd, %bb.
   %i.sa = fmul double %.1, %.1
   %i.sb = fdiv double 1.000000e+00, %i.sa
   %.132 = select i1 %i.rz, double %i.sb, double 0.000000e+00 ; 2 uses
-  %i.sc = and i64 %.sroa.0.3.i, 4
+  %i.sc = and i64 %.sroa.0.5.i, 4
   %.not127.1 = icmp eq i64 %i.sc, 0
   br i1 %.not127.1, label %bb.bg, label %bb.bf
 
@@ -1199,7 +1204,7 @@ bb.bf:                                            ; preds = %bb.be
 
 bb.bg:                                            ; preds = %bb.bf, %bb.be
   %.0.1 = phi double [ %i.sh, %bb.bf ], [ f0x7FEFFFFFFFFFFFFF, %bb.be ] ; 3 uses
-  %i.si = and i64 %.sroa.0.3.i, 8
+  %i.si = and i64 %.sroa.0.5.i, 8
   %.not128.1 = icmp eq i64 %i.si, 0
   br i1 %.not128.1, label %bb.bj, label %bb.bh
 
@@ -1222,7 +1227,9 @@ bb.bj:                                            ; preds = %bb.bi, %bb.bh, %bb.
   %i.sr = fdiv double 1.000000e+00, %i.sq
   %i.ss = fadd double %.132, %i.sr
   %.132.1 = select i1 %i.sp, double %i.ss, double %.132 ; 2 uses
-  br i1 %.not176, label %bb.bl, label %bb.bk
+  %18 = and i64 %.sroa.0.5.i, 16
+  %.not127.2 = icmp eq i64 %18, 0
+  br i1 %.not127.2, label %bb.bl, label %bb.bk
 
 bb.bk:                                            ; preds = %bb.bj
   %i.st = getelementptr inbounds nuw i8, ptr %i.rl, i64 40
@@ -1234,7 +1241,8 @@ bb.bk:                                            ; preds = %bb.bj
 
 bb.bl:                                            ; preds = %bb.bk, %bb.bj
   %.0.2 = phi double [ %i.sx, %bb.bk ], [ f0x7FEFFFFFFFFFFFFF, %bb.bj ] ; 3 uses
-  br i1 %.not177, label %bb.bo, label %bb.bm
+  %.not128.2 = icmp samesign ult i64 %.sroa.0.5.i, 32
+  br i1 %.not128.2, label %bb.bo, label %bb.bm
 
 bb.bm:                                            ; preds = %bb.bl
   %i.sy = getelementptr inbounds nuw i8, ptr %i.rl, i64 48
