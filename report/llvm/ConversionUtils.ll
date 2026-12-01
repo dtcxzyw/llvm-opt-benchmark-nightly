@@ -205,10 +205,10 @@ bb.c:                                             ; preds = %bb.b
   %. = select i1 %i.v, ptr %1, ptr %2
   %.34 = select i1 %i.v, ptr %2, ptr %1
   %storemerge32 = load i64, ptr %., align 8, !tbaa !19 ; 2 uses
-  %9 = inttoptr i64 %storemerge32 to ptr          ; 2 uses
   %storemerge = load i64, ptr %.34, align 8, !tbaa !19
   %i.w = inttoptr i64 %storemerge to ptr          ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #15
+  %9 = inttoptr i64 %storemerge32 to ptr          ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %9, i64 8
   %.0.copyload.i.i.i.i.i39 = load i64, ptr %i.x, align 8
   %i.y = and i64 %.0.copyload.i.i.i.i.i39, -8
@@ -364,11 +364,12 @@ bb.f:                                             ; preds = %switch.early.test.i
   %i.bx = call ptr @_ZN4mlir4tosa17getTosaConstShapeERNS_20ImplicitLocOpBuilderEN4llvm8ArrayRefIlEE(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr %i.bu, i64 %i.bw)
   %i.by = call ptr @_ZN4mlir4tosa9ReshapeOp6createERNS_20ImplicitLocOpBuilderENS_4TypeENS_5ValueES5_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr %i.bt, ptr %i.w, ptr nonnull %i.bx) #15
   %i.bz = getelementptr inbounds i8, ptr %i.by, i64 -16 ; 2 uses
-  %10 = ptrtoint ptr %i.bz to i64
+  %10 = bitcast ptr %i.bz to b64
+  %11 = bitcast i64 %storemerge32 to b64
   %.sink = select i1 %i.v, ptr %9, ptr %i.bz
-  %storemerge33 = select i1 %i.v, i64 %10, i64 %storemerge32
+  %storemerge33 = select i1 %i.v, b64 %10, b64 %11
   store ptr %.sink, ptr %1, align 8, !tbaa !19
-  store i64 %storemerge33, ptr %2, align 8, !tbaa !19
+  store b64 %storemerge33, ptr %2, align 8, !tbaa !19
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #15
   %.pre = load ptr, ptr %7, align 8, !tbaa !15
   br label %.loopexit

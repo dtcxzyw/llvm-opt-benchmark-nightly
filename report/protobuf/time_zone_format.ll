@@ -204,16 +204,16 @@ bb.dz:                                            ; preds = %bb.dy
           to label %bb.ea unwind label %bb.ee
 
 bb.ea:                                            ; preds = %bb.dz
-  %21 = ptrtoint ptr %i.qu to i64
+  %21 = bitcast ptr %i.qu to b64
   br label %bb.ec
 
 bb.eb:                                            ; preds = %bb.dy
-  %22 = load i64, ptr %2, align 8, !tbaa !90
+  %22 = load b64, ptr %2, align 8, !tbaa !90
   br label %bb.ec
 
 bb.ec:                                            ; preds = %bb.eb, %bb.ea
-  %storemerge = phi i64 [ %22, %bb.eb ], [ %21, %bb.ea ]
-  store i64 %storemerge, ptr %12, align 8
+  %storemerge = phi b64 [ %22, %bb.eb ], [ %21, %bb.ea ]
+  store b64 %storemerge, ptr %12, align 8
   %i.qv = load i32, ptr %6, align 16, !tbaa !91   ; 2 uses
   %i.qw = icmp eq i32 %i.qv, 60
   br i1 %i.qw, label %bb.ed, label %bb.ef

@@ -205,12 +205,13 @@ _ZNSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS1_EE5resetEPS1_.exit.
   %i.adc = load ptr, ptr %i.adb, align 8
   call void %i.adc(ptr noundef nonnull align 8 dereferenceable(16) %i.acw, ptr noundef nonnull align 8 dereferenceable(1136) %i.acz, ptr noundef %i.acx) #28
   %i.add = ptrtoint ptr %i.f to i64
+  %45 = bitcast i64 %i.add to b64
   br label %bb.ec
 
 bb.ec:                                            ; preds = %_ZNSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS1_EE5resetEPS1_.exit.thread, %bb.dl
-  %storemerge = phi i64 [ %i.add, %_ZNSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS1_EE5resetEPS1_.exit.thread ], [ 0, %bb.dl ]
+  %storemerge = phi b64 [ %45, %_ZNSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS1_EE5resetEPS1_.exit.thread ], [ 0, %bb.dl ]
   %.sroa.0231.0 = phi ptr [ null, %_ZNSt10unique_ptrIN5clang11ASTConsumerESt14default_deleteIS1_EE5resetEPS1_.exit.thread ], [ %i.f, %bb.dl ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !1836
+  store b64 %storemerge, ptr %0, align 8, !tbaa !1836
   %i.ade = load ptr, ptr %34, align 8, !tbaa !326 ; 2 uses
   %i.adf = getelementptr inbounds nuw i8, ptr %34, i64 16 ; 2 uses
   %i.adg = icmp eq ptr %i.ade, %i.adf
@@ -613,8 +614,9 @@ bb.aj:                                            ; preds = %_ZN9__gnu_cxx27__ex
 
 _ZNSt12__shared_ptrIN5clang22PCHContainerOperationsELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %_ZN4llvm18IntrusiveRefCntPtrINS_3vfs10FileSystemEED2Ev.exit, %bb.af, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.aj
   %i.ei = ptrtoint ptr %i.c to i64
-  %storemerge = select i1 %i.dr, i64 0, i64 %i.ei
-  store i64 %storemerge, ptr %0, align 8, !tbaa !1836
+  %15 = bitcast i64 %i.ei to b64
+  %storemerge = select i1 %i.dr, b64 0, b64 %15
+  store b64 %storemerge, ptr %0, align 8, !tbaa !1836
   %.not.i.i26 = icmp eq ptr %.sroa.0.0, null
   br i1 %.not.i.i26, label %_ZN4llvm36CrashRecoveryContextCleanupRegistrarIN5clang17DiagnosticsEngineENS_37CrashRecoveryContextReleaseRefCleanupIS2_EEED2Ev.exit, label %bb.ak
 

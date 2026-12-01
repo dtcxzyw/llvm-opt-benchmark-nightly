@@ -205,12 +205,11 @@ bb.i:                                             ; preds = %bb.h
   %i.dy = add i64 %i.dx, 1
   store i64 %i.dy, ptr %i.dw, align 8, !tbaa !354
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #27
-  %i.dz = load ptr, ptr %i.du, align 8, !tbaa !605 ; 2 uses
+  %i.dz = load ptr, ptr %i.du, align 8, !tbaa !605 ; 3 uses
   call fastcc void @_ZNK12_GLOBAL__N_117GlobalISelEmitter37createAndImportSubInstructionRendererESt14_List_iteratorISt10unique_ptrIN4llvm2gi11MatchActionESt14default_deleteIS5_EEERNS4_11RuleMatcherERKNS3_15TreePatternNodeEj(ptr dead_on_unwind noalias writable align 8 %14, ptr noundef nonnull align 8 dereferenceable(1736) %1, ptr %i.dz, ptr noundef nonnull align 8 dereferenceable(456) %3, ptr noundef nonnull align 8 dereferenceable(168) %i.dd, i32 noundef %i.dl)
   %i.ea = getelementptr inbounds nuw i8, ptr %14, i64 8
   %i.eb = load i8, ptr %i.ea, align 8, !noalias !2685
   %i.ec = trunc i8 %i.eb to i1
-  %37 = ptrtoint ptr %i.dz to i64                 ; 2 uses
   br i1 %i.ec, label %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit, label %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEED2Ev.exit.critedge
 
 _ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit: ; preds = %bb.i
@@ -219,11 +218,12 @@ _ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14defa
   br i1 %.not335, label %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit.thread, label %.thread
 
 .thread:                                          ; preds = %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit
+  %37 = inttoptr i64 %i.ed to ptr
   %i.ee = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ef = load i8, ptr %i.ee, align 8
   %i.eg = or i8 %i.ef, 1
   store i8 %i.eg, ptr %i.ee, align 8
-  br label %bb.j
+  br label %38
 
 _ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit.thread: ; preds = %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #27
@@ -234,9 +234,15 @@ _ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14defa
   %i.ej = load i8, ptr %i.ei, align 8
   %i.ek = and i8 %i.ej, -2
   store i8 %i.ek, ptr %i.ei, align 8
+  br label %38
+
+38:                                               ; preds = %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit.thread, %.thread
+  %storemerge.in = phi ptr [ %37, %.thread ], [ %i.dz, %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit.thread ]
+  %storemerge = bitcast ptr %storemerge.in to b64
   br label %bb.j
 
 _ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEED2Ev.exit.critedge: ; preds = %bb.i
+  %39 = ptrtoint ptr %i.dz to i64
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #27
   store i8 0, ptr %i.c, align 1, !tbaa !278
   %i.el = call noundef nonnull align 8 dereferenceable(34) ptr @_ZN4llvm2gi13BuildMIAction11addRendererINS0_15TempRegRendererEJRjbRPKNS_18CodeGenSubRegIndexEEEERT_DpOT0_(ptr noundef nonnull align 8 dereferenceable(208) %4, ptr noundef nonnull align 4 dereferenceable(4) %i.b, ptr noundef nonnull align 1 dereferenceable(1) %i.c, ptr noundef nonnull align 8 dereferenceable(8) %i.a) ; 0 uses
@@ -245,11 +251,12 @@ _ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14defa
   %i.en = load i8, ptr %i.em, align 8
   %i.eo = and i8 %i.en, -2
   store i8 %i.eo, ptr %i.em, align 8
+  %40 = bitcast i64 %39 to b64
   br label %bb.j
 
-bb.j:                                             ; preds = %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEED2Ev.exit.critedge, %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit.thread, %.thread
-  %storemerge432 = phi i64 [ %37, %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEED2Ev.exit.critedge ], [ %i.ed, %.thread ], [ %37, %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEE9takeErrorEv.exit.thread ]
-  store i64 %storemerge432, ptr %0, align 8, !tbaa !463
+bb.j:                                             ; preds = %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEED2Ev.exit.critedge, %38
+  %storemerge432 = phi b64 [ %40, %_ZN4llvm8ExpectedISt14_List_iteratorISt10unique_ptrINS_2gi11MatchActionESt14default_deleteIS4_EEEED2Ev.exit.critedge ], [ %storemerge, %38 ]
+  store b64 %storemerge432, ptr %0, align 8, !tbaa !463
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #27
   br label %_ZN4llvm8ExpectedINS_2gi10LLTCodeGenEED2Ev.exit

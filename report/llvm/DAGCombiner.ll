@@ -205,8 +205,7 @@ bb.i:                                             ; preds = %_ZNK4llvm8SmallSetI
   %.sink = phi i8 [ %.fca.1.extract12, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit ], [ 1, %bb.h ], [ 0, %_ZNK4llvm8SmallSetINS_7SDValueELj16ESt4lessIS1_EE5vfindERKS1_.exit ]
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink44, ptr %i.af, align 8, !tbaa !2871
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !75
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !75
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.ag, align 8, !tbaa !1001
   ret void
@@ -609,8 +608,7 @@ bb.i:                                             ; preds = %_ZNK4llvm8SmallSetI
   %.sink = phi i8 [ %.fca.1.extract12, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_7SDValueELb1EE9push_backES1_.exit ], [ 1, %bb.h ], [ 0, %_ZNK4llvm8SmallSetINS_7SDValueELj8ESt4lessIS1_EE5vfindERKS1_.exit ]
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink44, ptr %i.af, align 8, !tbaa !2888
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !75
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !75
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.ag, align 8, !tbaa !829
   ret void

@@ -205,8 +205,7 @@ _ZNSt3setIjSt4lessIjESaIjEE6insertERKj.exit:      ; preds = %_ZNSt8_Rb_treeIjjSt
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE10_M_insert_IRKjNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIjEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIjLb1EE9push_backEj.exit ], [ 0, %_ZNK4llvm8SmallSetIjLj4ESt4lessIjEE5vfindERKj.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE10_M_insert_IRKjNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIjEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i36 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !3017
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !112
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !112
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !3019
   ret void
@@ -545,8 +544,7 @@ _ZNSt3setIN4llvm8RegisterESt4lessIS1_ESaIS1_EE6insertEOS1_.exit: ; preds = %_ZNS
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIN4llvm8RegisterES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_8RegisterELb1EE9push_backES1_.exit ], [ 0, %_ZNK4llvm8SmallSetINS_8RegisterELj8ESt4lessIS1_EE5vfindERKS1_.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIN4llvm8RegisterES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i37 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !3022
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !112
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !112
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !3024
   ret void
@@ -949,8 +947,7 @@ _ZNSt3setIjSt4lessIjESaIjEE6insertEOj.exit:       ; preds = %_ZNSt8_Rb_treeIjjSt
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE10_M_insert_IjNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIjEPSt18_Rb_tree_node_baseSB_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIjLb1EE9push_backEj.exit ], [ 0, %_ZNK4llvm8SmallSetIjLj32ESt4lessIjEE5vfindERKj.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIjjSt9_IdentityIjESt4lessIjESaIjEE10_M_insert_IjNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIjEPSt18_Rb_tree_node_baseSB_OT_RT0_.exit.i.i36 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !3110
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !112
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !112
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !3112
   ret void
@@ -1353,8 +1350,7 @@ bb.i:                                             ; preds = %_ZNK4llvm8SmallSetI
   %.sink = phi i8 [ %.fca.1.extract12, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_23DbgVariableFragmentInfoELb1EE9push_backES1_.exit ], [ 1, %bb.h ], [ 0, %_ZNK4llvm8SmallSetINS_23DbgVariableFragmentInfoELj4ESt4lessIS1_EE5vfindERKS1_.exit ]
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink44, ptr %i.af, align 8, !tbaa !3141
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !112
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !112
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.ag, align 8, !tbaa !3143
   ret void
@@ -1757,8 +1753,7 @@ _ZNSt3setIN15LiveDebugValues15SpillLocationNoESt4lessIS1_ESaIS1_EE6insertEOS1_.e
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIN15LiveDebugValues15SpillLocationNoES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN15LiveDebugValues15SpillLocationNoELb1EE9push_backES2_.exit ], [ 0, %_ZNK4llvm8SmallSetIN15LiveDebugValues15SpillLocationNoELj32ESt4lessIS2_EE5vfindERKS2_.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIN15LiveDebugValues15SpillLocationNoES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i37 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !3310
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !112
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !112
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !3312
   ret void
@@ -2108,8 +2103,7 @@ _ZNSt3setIN15LiveDebugValues6LocIdxESt4lessIS1_ESaIS1_EE6insertERKS1_.exit: ; pr
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIN15LiveDebugValues6LocIdxES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IRKS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSF_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN15LiveDebugValues6LocIdxELb1EE9push_backES2_.exit ], [ 0, %_ZNK4llvm8SmallSetIN15LiveDebugValues6LocIdxELj32ESt4lessIS2_EE5vfindERKS2_.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIN15LiveDebugValues6LocIdxES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IRKS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSF_OT_RT0_.exit.i.i37 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !3316
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !112
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !112
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !3318
   ret void
@@ -2439,8 +2433,7 @@ _ZNSt3setIN4llvm8RegisterESt4lessIS1_ESaIS1_EE6insertERKS1_.exit: ; preds = %_ZN
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIN4llvm8RegisterES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IRKS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSF_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_8RegisterELb1EE9push_backES1_.exit ], [ 0, %_ZNK4llvm8SmallSetINS_8RegisterELj32ESt4lessIS1_EE5vfindERKS1_.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIN4llvm8RegisterES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IRKS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSF_OT_RT0_.exit.i.i37 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !3322
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !112
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !112
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !3324
   ret void

@@ -204,10 +204,10 @@ bb.c:                                             ; preds = %"_ZZN4llvm11logical
   %i.aj = load ptr, ptr %2, align 8, !tbaa !792
   %i.ak = call noundef i32 @_ZNK4llvm12DIExpression11ExprOperand7getSizeEv(ptr noundef nonnull align 8 dereferenceable(8) %2) #27
   %i.al = zext i32 %i.ak to i64
-  %i.am = getelementptr inbounds nuw [8 x i8], ptr %i.aj, i64 %i.al ; 3 uses
-  store ptr %i.am, ptr %2, align 8
+  %i.am = getelementptr inbounds nuw [8 x i8], ptr %i.aj, i64 %i.al ; 2 uses
+  %4 = ptrtoint ptr %i.am to i64                  ; 2 uses
+  store i64 %4, ptr %2, align 8
   %.not.us = icmp eq ptr %i.am, %i.m
-  %4 = ptrtoint ptr %i.am to i64
   br i1 %.not.us, label %._crit_edge, label %.lr.ph.split.us
 
 ._crit_edge:                                      ; preds = %bb.e, %bb.c, %bb.a
@@ -255,10 +255,10 @@ bb.e:                                             ; preds = %bb.d, %"_ZZN4llvm11
   %i.bf = load ptr, ptr %2, align 8, !tbaa !792
   %i.bg = call noundef i32 @_ZNK4llvm12DIExpression11ExprOperand7getSizeEv(ptr noundef nonnull align 8 dereferenceable(8) %2) #27
   %i.bh = zext i32 %i.bg to i64
-  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.bf, i64 %i.bh ; 3 uses
-  store ptr %i.bi, ptr %2, align 8
+  %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.bf, i64 %i.bh ; 2 uses
+  %5 = ptrtoint ptr %i.bi to i64                  ; 2 uses
+  store i64 %5, ptr %2, align 8
   %.not = icmp eq ptr %i.bi, %i.m
-  %5 = ptrtoint ptr %i.bi to i64
   br i1 %.not, label %._crit_edge, label %.lr.ph.split
 }
 

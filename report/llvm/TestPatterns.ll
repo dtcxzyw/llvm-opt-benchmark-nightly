@@ -205,11 +205,11 @@ bb.a:
 ; Function Attrs: mustprogress nounwind uwtable
 define internal range(i8 0, 2) i8 @_ZNK12_GLOBAL__N_126TestTypeConversionProducer15matchAndRewriteEN4test18TestTypeProducerOpENS1_25TestTypeProducerOpAdaptorERN4mlir25ConversionPatternRewriterE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(104) %0, ptr %1, ptr nofree noundef readnone byval(%"class.test::TestTypeProducerOpAdaptor") align 8 captures(none) %2, ptr noundef nonnull align 8 dereferenceable(48) %3) unnamed_addr #0 align 2 {
 bb.a:
-  %4 = alloca %"class.mlir::Type", align 8        ; 9 uses
+  %4 = alloca %"class.mlir::Type", align 8        ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   %i.a = getelementptr inbounds i8, ptr %1, i64 -8
   %.0.copyload.i.i.i.i.i.i = load i64, ptr %i.a, align 8
-  %i.b = and i64 %.0.copyload.i.i.i.i.i.i, -8     ; 2 uses
+  %i.b = and i64 %.0.copyload.i.i.i.i.i.i, -8
   %i.c = inttoptr i64 %i.b to ptr                 ; 4 uses
   store ptr %i.c, ptr %4, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 96
@@ -218,13 +218,11 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = tail call ptr @_ZNK4mlir13TypeConverter11convertTypeENS_4TypeE(ptr noundef nonnull align 8 dereferenceable(508) %i.e, ptr %i.c) #30 ; 2 uses
-  %5 = ptrtoint ptr %i.f to i64
+  %i.f = tail call ptr @_ZNK4mlir13TypeConverter11convertTypeENS_4TypeE(ptr noundef nonnull align 8 dereferenceable(508) %i.e, ptr %i.c) #30
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
   %.pre-phi = phi ptr [ %i.f, %bb.b ], [ %i.c, %bb.a ] ; 2 uses
-  %storemerge = phi i64 [ %5, %bb.b ], [ %i.b, %bb.a ]
   %i.g = load ptr, ptr %i.c, align 8, !tbaa !133  ; 2 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.i = load atomic i8, ptr @_ZGVZN4mlir6detail14TypeIDResolverINS_9FloatTypeEvE13resolveTypeIDEvE2id acquire, align 8
@@ -290,8 +288,7 @@ _ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit: ; preds = %bb.f
 bb.g:                                             ; preds = %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ad = tail call { ptr, ptr } @_ZN4mlir7Builder10getF64TypeEv(ptr noundef nonnull align 8 dereferenceable(8) %i.ac) #30
-  %i.ae = extractvalue { ptr, ptr } %i.ad, 0      ; 2 uses
-  store ptr %i.ae, ptr %4, align 8, !tbaa !428
+  %i.ae = extractvalue { ptr, ptr } %i.ad, 0
   br label %bb.l
 
 _ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread: ; preds = %_ZN4llvm11lower_boundIRKNS_11SmallVectorISt4pairIN4mlir6TypeIDEPvELj3EEERS4_ZNKS3_6detail12InterfaceMap6lookupES4_EUlRKT_S4_E_EEDaOSD_OT0_T1_.exit.i.i.i.i.i.i.i, %bb.f, %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit
@@ -300,8 +297,7 @@ _ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread: ; preds = %_ZN4l
 
 bb.h:                                             ; preds = %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread
   %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %i.ah = call ptr @_ZN4mlir7Builder14getIntegerTypeEj(ptr noundef nonnull align 8 dereferenceable(8) %i.ag, i32 noundef 64) #30 ; 2 uses
-  store ptr %i.ah, ptr %4, align 8, !tbaa !428
+  %i.ah = call ptr @_ZN4mlir7Builder14getIntegerTypeEj(ptr noundef nonnull align 8 dereferenceable(8) %i.ag, i32 noundef 64) #30
   br label %bb.l
 
 bb.i:                                             ; preds = %_ZN4llvm3isaIJN4mlir9FloatTypeEENS1_4TypeEEEbRKT0_.exit.thread
@@ -330,14 +326,11 @@ _ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit: ; preds = %b
   %.sroa.01.0.copyload = load ptr, ptr %4, align 8
   %i.ap = icmp ne ptr %.sroa.01.0.copyload, %.pre-phi
   %or.cond = select i1 %i.ao, i1 %i.ap, i1 false
-  br i1 %or.cond, label %6, label %bb.m
+  br i1 %or.cond, label %bb.l, label %bb.m
 
-6:                                                ; preds = %_ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit
-  store i64 %storemerge, ptr %4, align 8, !tbaa !428
-  br label %bb.l
-
-bb.l:                                             ; preds = %bb.h, %6, %bb.g
-  %.sroa.0.0.copyload.i10 = phi ptr [ %i.ah, %bb.h ], [ %.pre-phi, %6 ], [ %i.ae, %bb.g ]
+bb.l:                                             ; preds = %_ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit, %bb.h, %bb.g
+  %.sroa.0.0.copyload.i10 = phi ptr [ %i.ah, %bb.h ], [ %i.ae, %bb.g ], [ %.pre-phi, %_ZN4llvm3isaIJN4test17TestRecursiveTypeEEN4mlir4TypeEEEbRKT0_.exit ] ; 2 uses
+  store ptr %.sroa.0.0.copyload.i10, ptr %4, align 8, !tbaa !428
   %i.aq = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 24
   %.sroa.0.0.copyload.i.i = load ptr, ptr %i.ar, align 8

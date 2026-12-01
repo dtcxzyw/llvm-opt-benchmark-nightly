@@ -205,12 +205,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   %i.ai = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZN6duckdb6vectorINS_10unique_ptrINS_11SegmentNodeINS_13ColumnSegmentEEESt14default_deleteIS4_ELb1EEELb1ESaIS7_EE4backEv(ptr noundef nonnull align 8 dereferenceable(24) %i.d)
-          to label %.noexc26 unwind label %bb.m
-
-.noexc26:                                         ; preds = %bb.l
-  %4 = load ptr, ptr %i.ai, align 8, !tbaa !1137
-  %5 = ptrtoint ptr %4 to i64
-  br label %_ZNK6duckdb11SegmentTreeINS_13ColumnSegmentELb0EE14GetLastSegmentERNS_11SegmentLockE.exit27
+          to label %bb.n unwind label %bb.m
 
 bb.m:                                             ; preds = %bb.o, %_ZNK6duckdb11SegmentTreeINS_13ColumnSegmentELb0EE14GetLastSegmentERNS_11SegmentLockE.exit27, %bb.l, %bb.i, %bb.g, %_ZNK6duckdb11SegmentTreeINS_13ColumnSegmentELb0EE14GetLastSegmentERNS_11SegmentLockE.exit, %bb.f, %_ZNK6duckdb11SegmentNodeINS_13ColumnSegmentEE7GetNodeEv.exit31, %bb.j
   %i.aj = landingpad { ptr, i32 }
@@ -218,13 +213,14 @@ bb.m:                                             ; preds = %bb.o, %_ZNK6duckdb1
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #37
   br label %bb.s
 
-bb.n:                                             ; preds = %bb.h
-  %6 = load i64, ptr %3, align 8, !tbaa !1137
+bb.n:                                             ; preds = %bb.h, %bb.l
+  %.sink = phi ptr [ %i.ai, %bb.l ], [ %3, %bb.h ]
+  %4 = load b64, ptr %.sink, align 8, !tbaa !1137
   br label %_ZNK6duckdb11SegmentTreeINS_13ColumnSegmentELb0EE14GetLastSegmentERNS_11SegmentLockE.exit27
 
-_ZNK6duckdb11SegmentTreeINS_13ColumnSegmentELb0EE14GetLastSegmentERNS_11SegmentLockE.exit27: ; preds = %bb.k, %.noexc26, %bb.n
-  %storemerge = phi i64 [ %6, %bb.n ], [ %5, %.noexc26 ], [ 0, %bb.k ]
-  store i64 %storemerge, ptr %1, align 8, !tbaa !1137
+_ZNK6duckdb11SegmentTreeINS_13ColumnSegmentELb0EE14GetLastSegmentERNS_11SegmentLockE.exit27: ; preds = %bb.n, %bb.k
+  %storemerge = phi b64 [ 0, %bb.k ], [ %4, %bb.n ]
+  store b64 %storemerge, ptr %1, align 8, !tbaa !1137
   invoke void @_ZNK6duckdb12optional_ptrINS_11SegmentNodeINS_13ColumnSegmentEEELb1EE10CheckValidEv(ptr noundef nonnull align 8 dereferenceable(8) %1)
           to label %bb.o unwind label %bb.m
 
@@ -627,8 +623,8 @@ bb.a:
   %i.d = load i64, ptr %i.c, align 8, !tbaa !2116 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #37
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 112 ; 2 uses
-  %6 = load i64, ptr %i.e, align 8, !tbaa !1438
-  store i64 %6, ptr %3, align 8, !tbaa !1438
+  %6 = load b64, ptr %i.e, align 8, !tbaa !1438
+  store b64 %6, ptr %3, align 8, !tbaa !1438
   %.not44 = icmp eq i64 %i.d, 0
   br i1 %.not44, label %._crit_edge, label %.lr.ph
 
@@ -689,8 +685,7 @@ _ZN6duckdb8RowGroup17AppendVersionInfoENS_15TransactionDataEm.exit: ; preds = %_
   call void @_ZNK6duckdb12optional_ptrINS_11SegmentNodeINS_8RowGroupEEELb1EE10CheckValidEv(ptr noundef nonnull align 8 dereferenceable(8) %3)
   %i.ag = load ptr, ptr %3, align 8, !tbaa !1778
   %i.ah = call ptr @_ZNK6duckdb11SegmentTreeINS_8RowGroupELb1EE14GetNextSegmentERNS_11SegmentNodeIS1_EE(ptr noundef nonnull align 8 dereferenceable(88) %i.af, ptr noundef nonnull align 8 dereferenceable(40) %i.ag)
-  %7 = ptrtoint ptr %i.ah to i64
-  store i64 %7, ptr %3, align 8, !tbaa !1438
+  store ptr %i.ah, ptr %3, align 8, !tbaa !1438
   %.not = icmp eq i64 %i.ae, 0
   br i1 %.not, label %._crit_edge.loopexit, label %bb.b, !llvm.loop !4770
 

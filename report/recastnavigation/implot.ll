@@ -205,7 +205,7 @@ _ZN6ImPlot17ApplyNextPlotDataEi.exit.5:           ; preds = %bb.bb, %_ZN6ImPlot1
 
 bb.bc:                                            ; preds = %_ZN10ImPlotPlot8SetTitleEPKc.exit
   %i.ns = getelementptr inbounds nuw i8, ptr %i.ii, i64 212
-  %4 = load i64, ptr %i.ns, align 4, !tbaa !41
+  %4 = load <2 x float>, ptr %i.ns, align 4, !tbaa !41
   br label %bb.be
 
 bb.bd:                                            ; preds = %_ZN10ImPlotPlot8SetTitleEPKc.exit
@@ -215,20 +215,15 @@ bb.bd:                                            ; preds = %_ZN10ImPlotPlot8Set
   %i.nv = getelementptr inbounds nuw i8, ptr %i.c, i64 416
   %i.nw = load float, ptr %i.nv, align 8, !tbaa !421
   %i.nx = tail call <2 x float> @_ZN5ImGui12CalcItemSizeE6ImVec2ff(<2 x float> %.sroa.0.0.copyload, float noundef %i.nu, float noundef %i.nw) #32
-  %5 = bitcast <2 x float> %i.nx to i64
   br label %bb.be
 
 bb.be:                                            ; preds = %bb.bd, %bb.bc
-  %storemerge = phi i64 [ %4, %bb.bc ], [ %5, %bb.bd ] ; 2 uses
-  %.sroa.0106.0.extract.trunc = trunc i64 %storemerge to i32
-  %6 = bitcast i32 %.sroa.0106.0.extract.trunc to float ; 3 uses
-  %.sroa.7.0.extract.shift = lshr i64 %storemerge, 32
-  %.sroa.7.0.extract.trunc = trunc nuw i64 %.sroa.7.0.extract.shift to i32
-  %7 = bitcast i32 %.sroa.7.0.extract.trunc to float ; 3 uses
+  %storemerge = phi <2 x float> [ %4, %bb.bc ], [ %i.nx, %bb.bd ] ; 4 uses
+  %.sroa.0106.0.vec.extract = extractelement <2 x float> %storemerge, i64 0
   %i.ny = getelementptr inbounds nuw i8, ptr %i.c, i64 420
   %i.nz = load float, ptr %i.ny, align 4, !tbaa !590 ; 2 uses
-  %8 = fcmp ogt float %i.nz, %6
-  br i1 %8, label %bb.bf, label %bb.bi
+  %5 = fcmp olt float %.sroa.0106.0.vec.extract, %i.nz
+  br i1 %5, label %bb.bf, label %bb.bi
 
 bb.bf:                                            ; preds = %bb.be
   %i.oa = load float, ptr %1, align 4, !tbaa !172
@@ -241,14 +236,16 @@ bb.bg:                                            ; preds = %bb.bf
   br i1 %.not81, label %bb.bi, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg, %bb.bf
+  %.sroa.0106.0.vec.insert = insertelement <2 x float> %storemerge, float %i.nz, i64 0
   br label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh, %bb.bg, %bb.be
-  %.sroa.0106.0 = phi float [ %i.nz, %bb.bh ], [ %6, %bb.bg ], [ %6, %bb.be ]
+  %.sroa.0106.0 = phi <2 x float> [ %.sroa.0106.0.vec.insert, %bb.bh ], [ %storemerge, %bb.bg ], [ %storemerge, %bb.be ] ; 4 uses
+  %.sroa.0106.4.vec.extract = extractelement <2 x float> %.sroa.0106.0, i64 1 ; 3 uses
   %i.od = getelementptr inbounds nuw i8, ptr %i.c, i64 424
-  %i.oe = load float, ptr %i.od, align 8, !tbaa !422 ; 2 uses
-  %9 = fcmp ogt float %i.oe, %7
-  br i1 %9, label %bb.bj, label %bb.bm
+  %i.oe = load float, ptr %i.od, align 8, !tbaa !422 ; 3 uses
+  %6 = fcmp olt float %.sroa.0106.4.vec.extract, %i.oe
+  br i1 %6, label %bb.bj, label %bb.bm
 
 bb.bj:                                            ; preds = %bb.bi
   %i.of = getelementptr inbounds nuw i8, ptr %1, i64 4
@@ -262,15 +259,16 @@ bb.bk:                                            ; preds = %bb.bj
   br i1 %.not82, label %bb.bm, label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk, %bb.bj
+  %.sroa.0106.4.vec.insert = insertelement <2 x float> %.sroa.0106.0, float %i.oe, i64 1
   br label %bb.bm
 
 bb.bm:                                            ; preds = %bb.bl, %bb.bk, %bb.bi
-  %.sroa.7.0 = phi float [ %i.oe, %bb.bl ], [ %7, %bb.bk ], [ %7, %bb.bi ]
+  %.sroa.7.0 = phi float [ %i.oe, %bb.bl ], [ %.sroa.0106.4.vec.extract, %bb.bk ], [ %.sroa.0106.4.vec.extract, %bb.bi ]
+  %.sroa.0106.1 = phi <2 x float> [ %.sroa.0106.4.vec.insert, %bb.bl ], [ %.sroa.0106.0, %bb.bk ], [ %.sroa.0106.0, %bb.bi ]
   %i.oj = getelementptr inbounds nuw i8, ptr %i.n, i64 280
   %i.ok = load <2 x float>, ptr %i.oj, align 4, !tbaa !41 ; 3 uses
-  %10 = insertelement <2 x float> poison, float %.sroa.0106.0, i64 0
-  %i.ol = insertelement <2 x float> %10, float %.sroa.7.0, i64 1
-  %i.om = fadd <2 x float> %i.ol, %i.ok           ; 2 uses
+  %i.ol = insertelement <2 x float> %.sroa.0106.1, float %.sroa.7.0, i64 1
+  %i.om = fadd <2 x float> %i.ok, %i.ol           ; 2 uses
   %i.on = getelementptr inbounds nuw i8, ptr %.0.i, i64 2456 ; 3 uses
   store <2 x float> %i.ok, ptr %i.on, align 8, !tbaa !41
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %.0.i, i64 2464

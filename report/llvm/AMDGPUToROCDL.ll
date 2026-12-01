@@ -205,8 +205,7 @@ bb.q:                                             ; preds = %_ZN4mlir6amdgpu29Tr
 
 bb.r:                                             ; preds = %_ZN4mlir6amdgpu29TransposeLoadOpGenericAdaptorINS_10ValueRangeEE13getSrcIndicesEv.exit, %bb.q
   %storemerge.in = phi ptr [ %i.da, %bb.q ], [ %i.cu, %_ZN4mlir6amdgpu29TransposeLoadOpGenericAdaptorINS_10ValueRangeEE13getSrcIndicesEv.exit ]
-  %storemerge = ptrtoint ptr %storemerge.in to i64
-  store i64 %storemerge, ptr %19, align 8, !tbaa !176
+  store ptr %storemerge.in, ptr %19, align 8, !tbaa !176
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %20) #29
   %i.db = load i32, ptr %i.c, align 8, !tbaa !72, !noalias !2053 ; 2 uses
@@ -609,8 +608,7 @@ _ZN4mlir6amdgpu39MakeGatherDmaDescriptorOpGenericAdaptorINS_10ValueRangeEE10getI
 
 bb.c:                                             ; preds = %.lr.ph
   %i.au = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv
-  %13 = load i64, ptr %i.au, align 8, !tbaa !208
-  %14 = inttoptr i64 %13 to ptr
+  %13 = load ptr, ptr %i.au, align 8, !tbaa !208
   br label %bb.e
 
 bb.d:                                             ; preds = %.lr.ph
@@ -620,7 +618,7 @@ bb.d:                                             ; preds = %.lr.ph
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
-  %storemerge = phi ptr [ %14, %bb.c ], [ %i.ax, %bb.d ]
+  %storemerge = phi ptr [ %13, %bb.c ], [ %i.ax, %bb.d ]
   %i.ay = call ptr @_ZN4mlir4LLVM16ExtractElementOp6createERNS_9OpBuilderENS_8LocationENS_5ValueES5_(ptr noundef nonnull align 8 dereferenceable(32) %i.b, ptr %3, ptr %i.r, ptr %storemerge) #29
   %i.az = getelementptr inbounds i8, ptr %i.ay, i64 -16 ; 2 uses
   %i.ba = load i32, ptr %i.ai, align 8, !tbaa !46 ; 2 uses

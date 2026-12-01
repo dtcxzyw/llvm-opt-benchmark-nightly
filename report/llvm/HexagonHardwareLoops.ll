@@ -204,7 +204,7 @@ bb.fm:                                            ; preds = %.lr.ph329, %_ZN12_G
   %indvars.iv = phi i64 [ 0, %.lr.ph329 ], [ %indvars.iv.next, %_ZN12_GLOBAL__N_120HexagonHardwareLoops12removeIfDeadEPN4llvm12MachineInstrE.exit ] ; 2 uses
   %i.aly = load ptr, ptr %44, align 8, !tbaa !26
   %i.alz = getelementptr inbounds nuw [8 x i8], ptr %i.aly, i64 %indvars.iv
-  %i.ama = load ptr, ptr %i.alz, align 8, !tbaa !315 ; 5 uses
+  %i.ama = load ptr, ptr %i.alz, align 8, !tbaa !315 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #20
   store ptr %i.alt, ptr %4, align 8, !tbaa !26
   store i32 0, ptr %i.alu, align 8, !tbaa !272
@@ -336,7 +336,7 @@ bb.ft:                                            ; preds = %.lr.ph.i.i249
   %.0.in.i.i72.i.i = select i1 %i.ant, ptr %i.anx, ptr %i.anz
   %.0.i.i73.i.i = load ptr, ptr %.0.in.i.i72.i.i, align 8, !tbaa !316 ; 4 uses
   %.not.i.i74.i.i = icmp eq ptr %.0.i.i73.i.i, null
-  br i1 %.not.i.i74.i.i, label %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader, label %bb.fu
+  br i1 %.not.i.i74.i.i, label %.loopexit.i.i, label %bb.fu
 
 bb.fu:                                            ; preds = %bb.ft
   %i.aoa = load i32, ptr %.0.i.i73.i.i, align 8
@@ -349,7 +349,7 @@ bb.fu:                                            ; preds = %bb.ft
   %storemerge.in.i.i.i78.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i.i77.i.i, i64 24
   %storemerge.i.i.i79.i.i = load ptr, ptr %storemerge.in.i.i.i78.i.i, align 8, !tbaa !281 ; 4 uses
   %.not.i.i.i80.i.i = icmp eq ptr %storemerge.i.i.i79.i.i, null
-  br i1 %.not.i.i.i80.i.i, label %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader, label %bb.fv
+  br i1 %.not.i.i.i80.i.i, label %.loopexit.i.i, label %bb.fv
 
 bb.fv:                                            ; preds = %.critedge2.i.i.i76.i.i
   %i.aoc = load i32, ptr %storemerge.i.i.i79.i.i, align 8
@@ -357,17 +357,16 @@ bb.fv:                                            ; preds = %.critedge2.i.i.i76.
   %or.cond.not.i.i.i81.i.i = icmp eq i32 %i.aod, 0
   br i1 %or.cond.not.i.i.i81.i.i, label %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader, label %.critedge2.i.i.i76.i.i, !llvm.loop !388
 
-_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader: ; preds = %bb.fv, %.critedge2.i.i.i76.i.i, %bb.fu, %bb.ft
-  %storemerge.in.i.i.ph = phi ptr [ %.0.i.i73.i.i, %bb.fu ], [ null, %bb.ft ], [ %storemerge.i.i.i79.i.i, %bb.fv ], [ null, %.critedge2.i.i.i76.i.i ]
+_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader: ; preds = %bb.fv, %bb.fu
+  %.sroa.0.0..sroa.0.0.131.i.i.ph = phi ptr [ %.0.i.i73.i.i, %bb.fu ], [ %storemerge.i.i.i79.i.i, %bb.fv ]
   br label %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i
 
-_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i: ; preds = %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a
-  %storemerge.in.i.i = phi ptr [ %storemerge.i.i.i91.i.i, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a ], [ %storemerge.in.i.i.ph, %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader ] ; 3 uses
-  %.not121.i.i = icmp eq ptr %storemerge.in.i.i, null
-  br i1 %.not121.i.i, label %.loopexit.i.i, label %.critedge2.i.i.i88.i.i
+_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i: ; preds = %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i
+  %storemerge.in.i.i = phi ptr [ %storemerge.i.i.i91.i.i, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i ], [ %.sroa.0.0..sroa.0.0.131.i.i.ph, %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i.preheader ] ; 3 uses
+  br label %.critedge2.i.i.i88.i.i
 
-.critedge2.i.i.i88.i.i:                           ; preds = %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i, %bb.fw
-  %.pn.i.i.i89.i.i = phi ptr [ %storemerge.i.i.i91.i.i, %bb.fw ], [ %storemerge.in.i.i, %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i ]
+.critedge2.i.i.i88.i.i:                           ; preds = %bb.fw, %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i
+  %.pn.i.i.i89.i.i = phi ptr [ %storemerge.in.i.i, %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i ], [ %storemerge.i.i.i91.i.i, %bb.fw ]
   %storemerge.in.i.i.i90.i.i = getelementptr inbounds nuw i8, ptr %.pn.i.i.i89.i.i, i64 24
   %storemerge.i.i.i91.i.i = load ptr, ptr %storemerge.in.i.i.i90.i.i, align 8, !tbaa !281 ; 4 uses
   %.not.i.i.i92.i.i = icmp eq ptr %storemerge.i.i.i91.i.i, null
@@ -377,15 +376,21 @@ bb.fw:                                            ; preds = %.critedge2.i.i.i88.
   %i.aoe = load i32, ptr %storemerge.i.i.i91.i.i, align 8
   %i.aof = and i32 %i.aoe, -2130706432
   %or.cond.not.i.i.i93.i.i = icmp eq i32 %i.aof, 0
-  br i1 %or.cond.not.i.i.i93.i.i, label %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a, label %.critedge2.i.i.i88.i.i, !llvm.loop !388
+  br i1 %or.cond.not.i.i.i93.i.i, label %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i, label %.critedge2.i.i.i88.i.i, !llvm.loop !388
 
-_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a: ; preds = %bb.fw, %.critedge2.i.i.i88.i.i
+_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i: ; preds = %bb.fw
+  %54 = getelementptr inbounds nuw i8, ptr %storemerge.in.i.i, i64 8
+  %55 = load ptr, ptr %54, align 8, !tbaa !313
+  %.not60.i.i = icmp eq ptr %i.ama, %55
+  br i1 %.not60.i.i, label %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i, label %_ZNK12_GLOBAL__N_120HexagonHardwareLoops6isDeadEPKN4llvm12MachineInstrERNS1_15SmallVectorImplIPS2_EE.exit.thread.i, !llvm.loop !389
+
+_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a: ; preds = %.critedge2.i.i.i88.i.i
   %i.aog = getelementptr inbounds nuw i8, ptr %storemerge.in.i.i, i64 8
   %i.aoh = load ptr, ptr %i.aog, align 8, !tbaa !313
   %.not60.i.i.a = icmp eq ptr %i.ama, %i.aoh
-  br i1 %.not60.i.i.a, label %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i, label %_ZNK12_GLOBAL__N_120HexagonHardwareLoops6isDeadEPKN4llvm12MachineInstrERNS1_15SmallVectorImplIPS2_EE.exit.thread.i, !llvm.loop !389
+  br i1 %.not60.i.i.a, label %.loopexit.i.i, label %_ZNK12_GLOBAL__N_120HexagonHardwareLoops6isDeadEPKN4llvm12MachineInstrERNS1_15SmallVectorImplIPS2_EE.exit.thread.i
 
-.loopexit.i.i:                                    ; preds = %_ZNK4llvm19MachineRegisterInfo15use_nodbg_beginENS_8RegisterE.exit83.i.i, %.lr.ph.i.i249
+.loopexit.i.i:                                    ; preds = %.critedge2.i.i.i76.i.i, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a, %bb.ft, %.lr.ph.i.i249
   %i.aoi = getelementptr inbounds nuw i8, ptr %.049129.i.i, i64 32 ; 2 uses
   %.not59.i.i = icmp eq ptr %i.aoi, %i.ano
   br i1 %.not59.i.i, label %._crit_edge.i.i250, label %.lr.ph.i.i249
@@ -532,7 +537,7 @@ bb.gg:                                            ; preds = %bb.gf, %bb.ge, %_ZN
   %i.aqd = icmp samesign ult i64 %indvars.iv.next.i245, %i.aqc
   br i1 %i.aqd, label %.lr.ph61.i, label %_ZNK12_GLOBAL__N_120HexagonHardwareLoops6isDeadEPKN4llvm12MachineInstrERNS1_15SmallVectorImplIPS2_EE.exit.thread.i, !llvm.loop !391
 
-_ZNK12_GLOBAL__N_120HexagonHardwareLoops6isDeadEPKN4llvm12MachineInstrERNS1_15SmallVectorImplIPS2_EE.exit.thread.i: ; preds = %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i.thread.i.i, %.lr.ph61.i, %bb.fr, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a, %._crit_edge.i243
+_ZNK12_GLOBAL__N_120HexagonHardwareLoops6isDeadEPKN4llvm12MachineInstrERNS1_15SmallVectorImplIPS2_EE.exit.thread.i: ; preds = %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i.thread.i.i, %.lr.ph61.i, %bb.fr, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i.a, %_ZN4llvm19MachineRegisterInfo20defusechain_iteratorILb1ELb0ELb1ELb1ELb0EEppEv.exit.i94.i.i, %._crit_edge.i243
   %i.aqe = load ptr, ptr %4, align 8, !tbaa !26   ; 2 uses
   %i.aqf = icmp eq ptr %i.aqe, %i.alt
   br i1 %i.aqf, label %_ZN12_GLOBAL__N_120HexagonHardwareLoops12removeIfDeadEPN4llvm12MachineInstrE.exit, label %bb.gh
@@ -935,8 +940,7 @@ _ZNSt3setIN4llvm8RegisterESt4lessIS1_ESaIS1_EE6insertEOS1_.exit: ; preds = %_ZNS
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIN4llvm8RegisterES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_8RegisterELb1EE9push_backES1_.exit ], [ 0, %_ZNK4llvm8SmallSetINS_8RegisterELj2ESt4lessIS1_EE5vfindERKS1_.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIN4llvm8RegisterES1_St9_IdentityIS1_ESt4lessIS1_ESaIS1_EE10_M_insert_IS1_NS7_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS1_EPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i37 ]
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bu, align 8, !tbaa !480
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !281
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !281
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bv, align 8, !tbaa !482
   ret void

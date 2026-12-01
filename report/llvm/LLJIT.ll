@@ -204,11 +204,13 @@ bb.d:                                             ; preds = %_ZNSt6vectorISt4pai
   %i.y = load i8, ptr %i.x, align 8
   %i.z = and i8 %i.y, -2
   store i8 %i.z, ptr %i.x, align 8
-  %7 = load i64, ptr %4, align 8
+  %7 = load b64, ptr %4, align 8
   br label %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEED2Ev.exit
 
 bb.e:                                             ; preds = %_ZNSt6vectorISt4pairIPN4llvm3orc8JITDylibENS2_19JITDylibLookupFlagsEESaIS6_EED2Ev.exit
   %i.aa = load i64, ptr %4, align 8, !tbaa !219, !noalias !864
+  %8 = inttoptr i64 %i.aa to ptr
+  %9 = bitcast ptr %8 to b64
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ac = load i8, ptr %i.ab, align 8
   %i.ad = or i8 %i.ac, 1
@@ -216,9 +218,8 @@ bb.e:                                             ; preds = %_ZNSt6vectorISt4pai
   br label %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEED2Ev.exit
 
 _ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEED2Ev.exit: ; preds = %bb.e, %bb.d
-  %.sink = phi i64 [ %i.aa, %bb.e ], [ %7, %bb.d ]
-  %.pre19 = inttoptr i64 %.sink to ptr
-  store ptr %.pre19, ptr %0, align 8, !tbaa !227
+  %.sink = phi b64 [ %9, %bb.e ], [ %7, %bb.d ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !227
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26
   ret void
 }

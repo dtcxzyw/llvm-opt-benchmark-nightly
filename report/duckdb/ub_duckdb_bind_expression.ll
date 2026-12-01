@@ -204,10 +204,15 @@ bb.b:                                             ; preds = %bb.a
   %i.q = sub i64 %i.o, %i.p
   %i.r = ashr exact i64 %i.q, 5
   %i.s = icmp ult i64 %i.l, %i.r
-  br i1 %i.s, label %.lr.ph, label %_ZNSt10unique_ptrIN6duckdb16ParsedExpressionESt14default_deleteIS1_EED2Ev.exit21
+  br i1 %i.s, label %.lr.ph, label %._crit_edge
 
 ._crit_edge.loopexit:                             ; preds = %_ZNSt10unique_ptrIN6duckdb16ParsedExpressionESt14default_deleteIS1_EED2Ev.exit12
   %.pre = load i64, ptr %4, align 8, !tbaa !324
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
+  %7 = phi i64 [ %.pre, %._crit_edge.loopexit ], [ %i.k, %bb.b ]
+  %8 = bitcast i64 %7 to b64
   br label %_ZNSt10unique_ptrIN6duckdb16ParsedExpressionESt14default_deleteIS1_EED2Ev.exit21
 
 .lr.ph:                                           ; preds = %bb.b, %_ZNSt10unique_ptrIN6duckdb16ParsedExpressionESt14default_deleteIS1_EED2Ev.exit12
@@ -293,9 +298,9 @@ _ZNSt10unique_ptrIN6duckdb16ParsedExpressionESt14default_deleteIS1_EED2Ev.exit18
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   resume { ptr, i32 } %i.am
 
-_ZNSt10unique_ptrIN6duckdb16ParsedExpressionESt14default_deleteIS1_EED2Ev.exit21: ; preds = %bb.b, %._crit_edge.loopexit, %bb.a
-  %storemerge = phi i64 [ 0, %bb.a ], [ %.pre, %._crit_edge.loopexit ], [ %i.k, %bb.b ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !324
+_ZNSt10unique_ptrIN6duckdb16ParsedExpressionESt14default_deleteIS1_EED2Ev.exit21: ; preds = %bb.a, %._crit_edge
+  %storemerge = phi b64 [ %8, %._crit_edge ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !324
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #23
   ret void
@@ -698,8 +703,7 @@ define ptr @_ZN6duckdb6Binder27GetResolvedColumnExpressionERNS_16ParsedExpressio
 bb.a:
   %1 = alloca %"class.duckdb::optional_ptr.762", align 8 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #23
-  %storemerge2 = ptrtoint ptr %0 to i64
-  store i64 %storemerge2, ptr %1, align 8, !tbaa !324
+  store ptr %0, ptr %1, align 8, !tbaa !324
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.d
@@ -1102,8 +1106,7 @@ bb.bi:                                            ; preds = %.lr.ph608, %_ZNSt6v
 
 bb.bj:                                            ; preds = %bb.bi
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #23
-  %storemerge2.i = ptrtoint ptr %i.fa to i64
-  store i64 %storemerge2.i, ptr %6, align 8, !tbaa !324
+  store ptr %i.fa, ptr %6, align 8, !tbaa !324
   br label %bb.bk
 
 bb.bk:                                            ; preds = %.noexc229, %bb.bj
@@ -1385,8 +1388,7 @@ _ZNSt6vectorIN6duckdb10unique_ptrINS0_16ParsedExpressionESt14default_deleteIS2_E
 
 bb.by:                                            ; preds = %.lr.ph613
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
-  %storemerge2.i248 = ptrtoint ptr %i.hq to i64
-  store i64 %storemerge2.i248, ptr %4, align 8, !tbaa !324
+  store ptr %i.hq, ptr %4, align 8, !tbaa !324
   br label %bb.bz
 
 bb.bz:                                            ; preds = %.noexc256, %bb.by
@@ -1789,8 +1791,7 @@ bb.gu:                                            ; preds = %bb.gt
 
 bb.gv:                                            ; preds = %bb.gu
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
-  %storemerge2.i412 = ptrtoint ptr %i.wq to i64
-  store i64 %storemerge2.i412, ptr %3, align 8, !tbaa !324
+  store ptr %i.wq, ptr %3, align 8, !tbaa !324
   br label %bb.gw
 
 bb.gw:                                            ; preds = %.noexc420, %bb.gv

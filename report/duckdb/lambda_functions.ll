@@ -202,7 +202,12 @@ bb.a:
   call void @_ZN6duckdb15LambdaFunctions21ListLambdaPrepareBindERNS_6vectorINS_10unique_ptrINS_10ExpressionESt14default_deleteIS3_ELb1EEELb1ESaIS6_EEERNS_13ClientContextERNS_14ScalarFunctionE(ptr dead_on_unwind nonnull writable sret(%"class.duckdb::unique_ptr.94") align 8 %5, ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 8 dereferenceable(512) %1, ptr noundef nonnull align 8 dereferenceable(360) %2)
   %i.b = load ptr, ptr %5, align 8                ; 2 uses
   %.not = icmp eq ptr %i.b, null
-  br i1 %.not, label %bb.b, label %_ZNSt10unique_ptrIN6duckdb12FunctionDataESt14default_deleteIS1_EED2Ev.exit16
+  br i1 %.not, label %bb.b, label %.thread
+
+.thread:                                          ; preds = %bb.a
+  %6 = ptrtoint ptr %i.b to i64
+  %7 = bitcast i64 %6 to b64
+  br label %_ZNSt10unique_ptrIN6duckdb12FunctionDataESt14default_deleteIS1_EED2Ev.exit16
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZN6duckdb6vectorINS_10unique_ptrINS_10ExpressionESt14default_deleteIS2_ELb1EEELb1ESaIS5_EEixEm(ptr noundef nonnull align 8 dereferenceable(24) %3, i64 noundef 1)
@@ -265,12 +270,12 @@ bb.c:                                             ; preds = %.noexc
   store i8 %i.a, ptr %i.u, align 8, !tbaa !127, !noalias !379
   %i.v = getelementptr inbounds nuw i8, ptr %i.i, i64 41
   store i8 0, ptr %i.v, align 1, !tbaa !128, !noalias !379
+  %8 = bitcast ptr %i.i to b64
   br label %_ZNSt10unique_ptrIN6duckdb12FunctionDataESt14default_deleteIS1_EED2Ev.exit16
 
-_ZNSt10unique_ptrIN6duckdb12FunctionDataESt14default_deleteIS1_EED2Ev.exit16: ; preds = %bb.a, %bb.c
-  %storemerge.in = phi ptr [ %i.i, %bb.c ], [ %i.b, %bb.a ]
-  %storemerge = ptrtoint ptr %storemerge.in to i64
-  store i64 %storemerge, ptr %0, align 8, !tbaa !144
+_ZNSt10unique_ptrIN6duckdb12FunctionDataESt14default_deleteIS1_EED2Ev.exit16: ; preds = %bb.c, %.thread
+  %storemerge = phi b64 [ %7, %.thread ], [ %8, %bb.c ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !144
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #19
   ret void
 }

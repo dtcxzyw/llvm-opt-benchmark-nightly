@@ -204,7 +204,7 @@ _ZNSt6vectorISt4pairIPN4llvm3orc8JITDylibENS2_19JITDylibLookupFlagsEESaIS6_EE9pu
   %6 = alloca %"class.std::vector.130", align 8   ; 8 uses
   %7 = alloca %"class.llvm::IntrusiveRefCntPtr.196", align 8 ; 5 uses
   %8 = alloca %"class.llvm::IntrusiveRefCntPtr.196", align 8 ; 5 uses
-  %9 = alloca %"class.llvm::Expected.235", align 8 ; 5 uses
+  %9 = alloca %"class.llvm::Expected.235", align 8 ; 6 uses
   %10 = alloca %"class.llvm::orc::SymbolStringPtr", align 8 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #15
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
@@ -330,26 +330,31 @@ _ZN4llvm3orc15SymbolStringPtrD2Ev.exit:           ; preds = %bb.g, %bb.h
   %i.ar = getelementptr inbounds nuw i8, ptr %9, i64 16
   %i.as = load i8, ptr %i.ar, align 8, !noalias !258
   %i.at = trunc i8 %i.as to i1
-  %.pre = load i64, ptr %9, align 8               ; 3 uses
   br i1 %i.at, label %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEE9takeErrorEv.exit, label %bb.i
 
 _ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEE9takeErrorEv.exit: ; preds = %_ZN4llvm3orc15SymbolStringPtrD2Ev.exit
-  %.not29 = icmp eq i64 %.pre, 0
-  %11 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
-  %12 = load i8, ptr %11, align 8                 ; 2 uses
+  %11 = load i64, ptr %9, align 8, !tbaa !22, !noalias !258 ; 2 uses
+  %.not29 = icmp eq i64 %11, 0
   br i1 %.not29, label %.thread56, label %.thread
 
 .thread56:                                        ; preds = %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEE9takeErrorEv.exit
-  %i.au = and i8 %12, -2
-  store i8 %i.au, ptr %11, align 8
+  %12 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %13 = load i8, ptr %12, align 8
+  %i.au = and i8 %13, -2
+  store i8 %i.au, ptr %12, align 8
   br label %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEED2Ev.exit
 
 .thread:                                          ; preds = %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEE9takeErrorEv.exit
-  %i.av = or i8 %12, 1
-  store i8 %i.av, ptr %11, align 8
+  %14 = inttoptr i64 %11 to ptr
+  %15 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %16 = load i8, ptr %15, align 8
+  %i.av = or i8 %16, 1
+  store i8 %i.av, ptr %15, align 8
+  %17 = bitcast ptr %14 to b64
   br label %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEED2Ev.exit
 
 bb.i:                                             ; preds = %_ZN4llvm3orc15SymbolStringPtrD2Ev.exit
+  %.pre = load b64, ptr %9, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ax = load i8, ptr %i.aw, align 8
   %i.ay = and i8 %i.ax, -2
@@ -357,8 +362,8 @@ bb.i:                                             ; preds = %_ZN4llvm3orc15Symbo
   br label %_ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEED2Ev.exit
 
 _ZN4llvm8ExpectedINS_3orc17ExecutorSymbolDefEED2Ev.exit: ; preds = %.thread, %.thread56, %bb.i
-  %.pre.sink = phi i64 [ %.pre, %.thread ], [ 0, %.thread56 ], [ %.pre, %bb.i ]
-  store i64 %.pre.sink, ptr %0, align 8, !tbaa !152
+  %.sink = phi b64 [ %17, %.thread ], [ 0, %.thread56 ], [ %.pre, %bb.i ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !152
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #15
   %i.az = load ptr, ptr %6, align 8, !tbaa !259   ; 3 uses
   %.not.i.i.i22 = icmp eq ptr %i.az, null

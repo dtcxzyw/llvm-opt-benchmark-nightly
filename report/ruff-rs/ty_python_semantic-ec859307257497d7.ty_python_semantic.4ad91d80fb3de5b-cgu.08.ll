@@ -205,7 +205,7 @@ _RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
   %.sroa.03.1.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i, %bb.aj ], [ 0, %bb.ab ], [ 0, %bb.ae ], [ 0, %bb.ad ], [ 0, %bb.af ], [ 0, %bb.ag ], [ %i.do, %bb.ah ]
   %.sroa.02.0.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i, %bb.aj ], [ %.sroa.011.0.copyload.i.i.i, %bb.ab ], [ 0, %bb.ae ], [ %i.cz, %bb.ad ], [ %i.dh, %bb.af ], [ %i.dj, %bb.ag ], [ %.sroa.011.0.copyload.i.i.i, %bb.ah ]
   %.sroa.0.0.i.i.i = phi i64 [ %spec.select.i.i.i, %bb.aj ], [ %i.cl, %bb.ab ], [ %i.cl, %bb.ae ], [ %i.cl, %bb.ad ], [ %i.cl, %bb.af ], [ %i.cl, %bb.ag ], [ %i.cl, %bb.ah ]
-  %10 = inttoptr i64 %.sroa.02.0.i.i.i to ptr
+  %10 = bitcast i64 %.sroa.02.0.i.i.i to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECsoTR8nlGN3X_18ty_python_semantic.exit
 
 bb.ak:                                            ; preds = %.noexc30
@@ -217,20 +217,22 @@ bb.ak:                                            ; preds = %.noexc30
 
 bb.al:                                            ; preds = %.noexc30
   %i.dv = extractvalue { ptr, i64 } %i.ch, 1
+  %11 = bitcast ptr %i.ci to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECsoTR8nlGN3X_18ty_python_semantic.exit
 
 _RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECsoTR8nlGN3X_18ty_python_semantic.exit: ; preds = %bb.al, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
   %.sroa.4.0.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.dv, %bb.al ] ; 5 uses
   %.sroa.3.0.i = phi i64 [ %.sroa.03.1.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %.sroa.0.0.i, %bb.al ]
-  %.sroa.0.0.i29 = phi ptr [ %10, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.ci, %bb.al ] ; 4 uses
+  %.sroa.0.0.i29 = phi b64 [ %10, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %11, %bb.al ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h)
-  store ptr %.sroa.0.0.i29, ptr %i.h, align 8
+  store b64 %.sroa.0.0.i29, ptr %i.h, align 8
   %.sroa.586.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   store i64 %.sroa.3.0.i, ptr %.sroa.586.0..sroa_idx, align 8
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.h, i64 16
   store i64 %.sroa.4.0.i, ptr %.sroa.6.0..sroa_idx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   %i.dw = lshr i64 %.sroa.4.0.i, 56               ; 3 uses
+  %12 = bitcast b64 %.sroa.0.0.i29 to ptr         ; 3 uses
   %i.dx = invoke { i32, i32 } @_RNvMs_NtCs2O29vuvTAEJ_14ty_python_core12program_fileNtB4_11ProgramFile4file(i32 noundef %i.x, i32 noundef %i.y, ptr noundef nonnull %1, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(192) %2)
           to label %bb.ao unwind label %bb.am     ; 2 uses
 
@@ -241,7 +243,7 @@ bb.am:                                            ; preds = %bb.as, %bb.ar, %bb.
   br i1 %i.dz, label %bb.an, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit, !prof !114
 
 bb.an:                                            ; preds = %bb.am
-  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i29, i64 noundef %.sroa.4.0.i)
+  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %12, i64 noundef %.sroa.4.0.i)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit unwind label %bb.bg, !noalias !18860
 
 bb.ao:                                            ; preds = %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECsoTR8nlGN3X_18ty_python_semantic.exit
@@ -372,7 +374,7 @@ bb.bc:                                            ; preds = %bb.bb
   br i1 %i.fc, label %bb.bd, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit37, !prof !114
 
 bb.bd:                                            ; preds = %bb.bc
-  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i29, i64 noundef %.sroa.4.0.i)
+  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %12, i64 noundef %.sroa.4.0.i)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit37 unwind label %bb.i, !noalias !18862
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit37: ; preds = %bb.bc, %bb.bd
@@ -387,7 +389,7 @@ bb.be:                                            ; preds = %bb.az, %bb.aw
   br i1 %i.fd, label %bb.bf, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit39, !prof !114
 
 bb.bf:                                            ; preds = %bb.be
-  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i29, i64 noundef %.sroa.4.0.i)
+  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %12, i64 noundef %.sroa.4.0.i)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit39 unwind label %bb.i, !noalias !18863
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit39: ; preds = %bb.be, %bb.bf
@@ -790,7 +792,7 @@ bb.a:
   %i.a = alloca [12 x i8], align 4                ; 2 uses
   %i.b = alloca [12 x i8], align 4                ; 6 uses
   %i.c = alloca [24 x i8], align 8                ; 15 uses
-  %i.d = alloca [24 x i8], align 8                ; 11 uses
+  %i.d = alloca [24 x i8], align 8                ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   %i.e = invoke noundef zeroext i1 @_RNvMNtCsfDzkztWVnn_18ty_module_resolver11module_nameNtB2_10ModuleName13is_valid_name(ptr noalias noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
           to label %bb.b unwind label %bb.aq
@@ -922,7 +924,7 @@ _RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
   %.sroa.03.1.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i, %bb.s ], [ 0, %bb.k ], [ 0, %bb.n ], [ 0, %bb.m ], [ 0, %bb.o ], [ 0, %bb.p ], [ %i.at, %bb.q ]
   %.sroa.02.0.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i, %bb.s ], [ %.sroa.011.0.copyload.i.i.i, %bb.k ], [ 0, %bb.n ], [ %i.ae, %bb.m ], [ %i.am, %bb.o ], [ %i.ao, %bb.p ], [ %.sroa.011.0.copyload.i.i.i, %bb.q ]
   %.sroa.0.0.i.i.i = phi i64 [ %spec.select.i.i.i, %bb.s ], [ %i.q, %bb.k ], [ %i.q, %bb.n ], [ %i.q, %bb.m ], [ %i.q, %bb.o ], [ %i.q, %bb.p ], [ %i.q, %bb.q ]
-  %8 = inttoptr i64 %.sroa.02.0.i.i.i to ptr
+  %8 = bitcast i64 %.sroa.02.0.i.i.i to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECsoTR8nlGN3X_18ty_python_semantic.exit
 
 bb.t:                                             ; preds = %.noexc
@@ -934,6 +936,7 @@ bb.t:                                             ; preds = %.noexc
 
 bb.u:                                             ; preds = %.noexc
   %i.ba = extractvalue { ptr, i64 } %i.m, 1
+  %9 = bitcast ptr %i.n to b64
   br label %_RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECsoTR8nlGN3X_18ty_python_semantic.exit
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit: ; preds = %bb.d, %bb.c, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit28, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit24
@@ -942,8 +945,8 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11m
 _RINvMCsg7m2K3K1Fzf_11compact_strNtB3_13CompactString3newReECsoTR8nlGN3X_18ty_python_semantic.exit: ; preds = %bb.u, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
   %.sroa.4.0.i = phi i64 [ %.sroa.0.0.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.ba, %bb.u ] ; 2 uses
   %.sroa.3.0.i = phi i64 [ %.sroa.03.1.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %6, %bb.u ]
-  %.sroa.0.0.i = phi ptr [ %8, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.n, %bb.u ] ; 4 uses
-  store ptr %.sroa.0.0.i, ptr %i.d, align 8
+  %.sroa.0.0.i = phi b64 [ %8, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %9, %bb.u ]
+  store b64 %.sroa.0.0.i, ptr %i.d, align 8
   %.sroa.444.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   store i64 %.sroa.3.0.i, ptr %.sroa.444.0..sroa_idx, align 8
   %.sroa.545.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 4 uses
@@ -1072,8 +1075,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11m
   br i1 %i.bz, label %bb.aj, label %.thread, !prof !114
 
 bb.aj:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit15
+  %10 = load ptr, ptr %i.d, align 8, !alias.scope !19072, !nonnull !109, !noundef !109
   %i.ca = load i64, ptr %.sroa.545.0..sroa_idx, align 8, !alias.scope !19072, !noundef !109
-  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i, i64 noundef %i.ca)
+  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %10, i64 noundef %i.ca)
           to label %.thread unwind label %bb.ap, !noalias !19072
 
 bb.ak:                                            ; preds = %bb.an, %bb.ac
@@ -1092,8 +1096,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11m
   br i1 %i.cd, label %bb.al, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit24, !prof !114
 
 bb.al:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit17
+  %11 = load ptr, ptr %i.d, align 8, !alias.scope !19066, !nonnull !109, !noundef !109
   %i.ce = load i64, ptr %.sroa.545.0..sroa_idx, align 8, !alias.scope !19066, !noundef !109
-  call void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i, i64 noundef %i.ce), !noalias !19066
+  call void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %11, i64 noundef %i.ce), !noalias !19066
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit24
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit24: ; preds = %bb.al, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit17
@@ -1146,8 +1151,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11m
   br i1 %i.cp, label %bb.ao, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit28, !prof !114
 
 bb.ao:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit26
+  %12 = load ptr, ptr %i.d, align 8, !alias.scope !19082, !nonnull !109, !noundef !109
   %i.cq = load i64, ptr %.sroa.545.0..sroa_idx, align 8, !alias.scope !19082, !noundef !109
-  call void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0.i, i64 noundef %i.cq), !noalias !19082
+  call void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %12, i64 noundef %i.cq), !noalias !19082
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit28
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit28: ; preds = %bb.ao, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCsfDzkztWVnn_18ty_module_resolver11module_name10ModuleNameECsoTR8nlGN3X_18ty_python_semantic.exit26

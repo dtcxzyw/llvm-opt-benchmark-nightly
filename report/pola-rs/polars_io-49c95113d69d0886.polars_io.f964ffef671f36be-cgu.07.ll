@@ -205,12 +205,13 @@ bb.cv:                                            ; preds = %bb.cu
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit179.i.i: ; preds = %bb.cu, %bb.ct
   store i64 1, ptr %i.aj, align 8, !dbg !21535, !alias.scope !21084
   store i64 %.sroa.037.0.copyload38.i.i, ptr %.sroa.646.0..sroa_idx47.i.i, align 8, !dbg !21535, !alias.scope !21084
+  %3 = bitcast ptr %.sroa.839.0.copyload41.i.i to b64, !dbg !21535
   br label %bb.cw, !dbg !21536
 
 bb.cw:                                            ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit188.i.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit179.i.i
-  %storemerge450 = phi ptr [ %.sroa.839.0.copyload41.i.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit179.i.i ], [ %3, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit188.i.i ], !dbg !21515
+  %storemerge450 = phi b64 [ %3, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit179.i.i ], [ %4, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit188.i.i ], !dbg !21515
   %storemerge = phi i64 [ %.sroa.1142.0.copyload44.i.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit179.i.i ], [ %.sroa.535.i.i.sroa.9.0.copyload105, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit188.i.i ], !dbg !21515
-  store ptr %storemerge450, ptr %.sroa.646.sroa.6.0..sroa.646.0..sroa_idx47.sroa_idx.i.i, align 8, !dbg !21515
+  store b64 %storemerge450, ptr %.sroa.646.sroa.6.0..sroa.646.0..sroa_idx47.sroa_idx.i.i, align 8, !dbg !21515
   store i64 %storemerge, ptr %.sroa.646.sroa.7.0..sroa.646.0..sroa_idx47.sroa_idx.i.i, align 8, !dbg !21515
   invoke void @_RNvXso_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VechENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.y)
           to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i181.i.i unwind label %bb.cx, !dbg !21537, !noalias !21082
@@ -295,7 +296,7 @@ bb.dg:                                            ; preds = %bb.df
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionNtNtNtCs8RKTHBS4OBx_12object_store5azure10credential15AzureCredentialEECslpwjCj2YNBy_9polars_io.exit188.i.i: ; preds = %bb.df, %bb.de
   store i64 0, ptr %i.aj, align 8, !dbg !21557, !alias.scope !21084
   store i64 %.sroa.535.i.i.sroa.0.0.copyload101, ptr %.sroa.646.0..sroa_idx47.i.i, align 8, !dbg !21557, !noalias !21082
-  %3 = inttoptr i64 %.sroa.535.i.i.sroa.7.0.copyload103 to ptr, !dbg !21557
+  %4 = bitcast i64 %.sroa.535.i.i.sroa.7.0.copyload103 to b64, !dbg !21557
   br label %bb.cw, !dbg !21558
 
 bb.dh:                                            ; preds = %bb.db, %bb.da

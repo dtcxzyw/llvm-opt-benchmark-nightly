@@ -202,8 +202,9 @@ bb.g:                                             ; preds = %_ZN4llvm3orc15Symbo
   %i.y = load i8, ptr %i.x, align 8
   %i.z = and i8 %i.y, -2
   store i8 %i.z, ptr %i.x, align 8
+  %7 = ptrtoint ptr %i.v to i64
   %.pre = load i8, ptr %i.s, align 8
-  store ptr %i.v, ptr %0, align 8, !tbaa !42
+  store i64 %7, ptr %0, align 8, !tbaa !42
   %i.aa = trunc i8 %.pre to i1
   %.not.i.i = icmp ne i64 %.sroa.0.0.copyload.i, 0
   %or.cond.not = select i1 %i.aa, i1 %.not.i.i, i1 false

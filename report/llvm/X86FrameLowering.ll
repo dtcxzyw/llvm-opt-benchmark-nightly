@@ -205,8 +205,8 @@ _ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineIn
   br label %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit152.i.i
 
 _ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit152.i.i: ; preds = %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit152.loopexit.i.i, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i138.i.i, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit.i.i
-  %8 = phi i8 [ %i.fq, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit.i.i ], [ %i.fq, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i138.i.i ], [ %.pre75.i.i, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit152.loopexit.i.i ]
-  %.sroa.012.3.i.i = phi ptr [ %i.ds, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit.i.i ], [ %i.ge, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i138.i.i ], [ %i.ge, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit152.loopexit.i.i ] ; 2 uses
+  %.sroa.012.0..sroa.012.0..sroa.012.0..sroa.022.0.copyload73.i.i = phi ptr [ %i.ds, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit.i.i ], [ %i.ge, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit152.loopexit.i.i ], [ %i.ge, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i138.i.i ] ; 2 uses
+  %8 = phi i8 [ %i.fq, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit.i.i ], [ %.pre75.i.i, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit152.loopexit.i.i ], [ %i.fq, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i138.i.i ]
   switch i8 %8, label %bb.y [
     i8 -1, label %_ZN4llvm16MCCFIInstructionD2Ev.exit.i.i
     i8 0, label %_ZN4llvm16MCCFIInstructionD2Ev.exit.i.i
@@ -329,7 +329,7 @@ _ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread.i.i: ; preds = %_Z
   br label %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EED2Ev.exit.i.i
 
 _ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EED2Ev.exit.i.i: ; preds = %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread.i.i, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.i.i, %bb.r, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit.i.i
-  %.sroa.012.4.i.i = phi ptr [ %.sroa.012.3.i.i, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread.i.i ], [ %i.ds, %bb.r ], [ %.sroa.012.3.i.i, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.i.i ], [ %i.ds, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit.i.i ] ; 3 uses
+  %.sroa.012.4.i.i = phi ptr [ %i.ds, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit.i.i ], [ %.sroa.012.0..sroa.012.0..sroa.012.0..sroa.022.0.copyload73.i.i, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread.i.i ], [ %.sroa.012.0..sroa.012.0..sroa.012.0..sroa.022.0.copyload73.i.i, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.i.i ], [ %i.ds, %bb.r ] ; 3 uses
   br i1 %4, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EED2Ev.exit.i.i
@@ -732,9 +732,9 @@ _ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineIn
   %.pre78 = load i8, ptr %i.fp, align 8, !tbaa !502
   br label %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153
 
-_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153: ; preds = %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153.loopexit, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i139
-  %8 = phi i8 [ %i.fr, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit ], [ %i.fr, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i139 ], [ %.pre78, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153.loopexit ]
-  %.sroa.012.3 = phi ptr [ %i.dt, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit ], [ %i.gf, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i139 ], [ %i.gf, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153.loopexit ] ; 2 uses
+_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153: ; preds = %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i139, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153.loopexit, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit
+  %.sroa.012.0..sroa.012.0..sroa.012.0..sroa.022.0.copyload75 = phi ptr [ %i.dt, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit ], [ %i.gf, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153.loopexit ], [ %i.gf, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i139 ] ; 2 uses
+  %8 = phi i8 [ %i.fr, %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EEC2ERKS3_.exit ], [ %.pre78, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit153.loopexit ], [ %i.fr, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEppEv.exit.i.i139 ]
   switch i8 %8, label %bb.y [
     i8 -1, label %_ZN4llvm16MCCFIInstructionD2Ev.exit
     i8 0, label %_ZN4llvm16MCCFIInstructionD2Ev.exit
@@ -857,7 +857,7 @@ _ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread: ; preds = %_ZN4ll
   br label %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EED2Ev.exit
 
 _ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EED2Ev.exit: ; preds = %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i, %bb.r
-  %.sroa.012.4 = phi ptr [ %.sroa.012.3, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread ], [ %i.dt, %bb.r ], [ %.sroa.012.3, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i ], [ %i.dt, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit ] ; 3 uses
+  %.sroa.012.4 = phi ptr [ %i.dt, %_ZN4llvm17MachineBasicBlock5eraseENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEE.exit ], [ %.sroa.012.0..sroa.012.0..sroa.012.0..sroa.022.0.copyload75, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i.thread ], [ %.sroa.012.0..sroa.012.0..sroa.012.0..sroa.022.0.copyload75, %_ZSt8_DestroyIPN4llvm16MCCFIInstructionEEvT_S3_.exit.i ], [ %i.dt, %bb.r ] ; 3 uses
   br i1 %4, label %bb.ad, label %bb.ac
 
 bb.ac:                                            ; preds = %_ZNSt6vectorIN4llvm16MCCFIInstructionESaIS1_EED2Ev.exit
@@ -918,7 +918,7 @@ bb.ad:                                            ; preds = %_ZN4llvm28skipDebug
   %i.ii = add nsw i64 %.val.val, %.174
   br label %_ZSt9__advanceIN4llvm26MachineInstrBundleIteratorINS0_12MachineInstrELb0EEElEvRT_T0_St26bidirectional_iterator_tag.exit129.thread
 
-_ZSt9__advanceIN4llvm26MachineInstrBundleIteratorINS0_12MachineInstrELb0EEElEvRT_T0_St26bidirectional_iterator_tag.exit129.thread: ; preds = %.split, %bb.p, %.critedge19, %bb.ad, %.critedge
+_ZSt9__advanceIN4llvm26MachineInstrBundleIteratorINS0_12MachineInstrELb0EEElEvRT_T0_St26bidirectional_iterator_tag.exit129.thread: ; preds = %.split, %bb.p, %bb.ad, %.critedge19, %.critedge
   %.3 = phi i64 [ %.val85.val, %.critedge ], [ %i.ii, %bb.ad ], [ %.val84.val, %.critedge19 ], [ %.val83.val, %bb.p ], [ %.val83.val, %.split ]
   ret i64 %.3
 }

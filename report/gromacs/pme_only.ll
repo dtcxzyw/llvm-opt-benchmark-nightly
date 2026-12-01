@@ -204,8 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.0.0.extract.trunc.i.i.i = trunc i64 %i.l to i40
   store i40 %.sroa.0.0.extract.trunc.i.i.i, ptr %1, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %3 = load i64, ptr %i.m, align 8, !tbaa !108
-  %4 = inttoptr i64 %3 to ptr
+  %3 = load b64, ptr %i.m, align 8, !tbaa !108
   br label %bb.m
 
 bb.c:                                             ; preds = %bb.a
@@ -311,11 +310,12 @@ bb.l:                                             ; preds = %bb.k
 _ZSt4copyIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfN3gmx9AllocatorIfNS4_20HostAllocationPolicyEEEEEES9_ET0_T_SB_SA_.exit: ; preds = %bb.l, %bb.k, %bb.j
   %i.bb = load ptr, ptr %i.c, align 8, !tbaa !108
   %i.bc = getelementptr inbounds i8, ptr %i.bb, i64 %i.t
+  %4 = bitcast ptr %i.bc to b64
   br label %bb.m
 
 bb.m:                                             ; preds = %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfN3gmx9AllocatorIfNS4_20HostAllocationPolicyEEEEEES9_ET0_T_SB_SA_.exit, %bb.b
-  %storemerge = phi ptr [ %i.bc, %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfN3gmx9AllocatorIfNS4_20HostAllocationPolicyEEEEEES9_ET0_T_SB_SA_.exit ], [ %4, %bb.b ]
-  store ptr %storemerge, ptr %i.d, align 8, !tbaa !108
+  %storemerge = phi b64 [ %4, %_ZSt4copyIN9__gnu_cxx17__normal_iteratorIPfSt6vectorIfN3gmx9AllocatorIfNS4_20HostAllocationPolicyEEEEEES9_ET0_T_SB_SA_.exit ], [ %3, %bb.b ]
+  store b64 %storemerge, ptr %i.d, align 8, !tbaa !108
   ret void
 
 bb.n:                                             ; preds = %_ZNSt6vectorIfN3gmx9AllocatorIfNS0_20HostAllocationPolicyEEEE6resizeEm.exit.i, %bb.e, %_ZN3gmx6detail17computePaddedSizeIfEEll.exit.i

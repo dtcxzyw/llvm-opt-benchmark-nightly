@@ -205,6 +205,7 @@ _RNvMs_NtCs3sCKvcUjPpt_9hashbrown3mapINtB4_7HashMapTNtNtCs68Jln09rRqb_8petgraph1
   %i.r = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  %2 = bitcast ptr %i.b to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %.backedge, %.noexc9
@@ -308,14 +309,14 @@ _RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTTNtNtCs68Jln09rRqb_8petgr
 
 bb.k:                                             ; preds = %._crit_edge.i.i.i
   store ptr %i.b, ptr %i.r, align 8, !alias.scope !58801, !noalias !58795
-  %2 = inttoptr i64 %i.af to ptr
+  %3 = bitcast i64 %i.af to b64
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBR_EjEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_jE0ECskcxRuJ53GpR_9rustworkx.exit.i.i
-  %storemerge32.i = phi ptr [ %i.b, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBR_EjEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_jE0ECskcxRuJ53GpR_9rustworkx.exit.i.i ], [ %2, %bb.k ]
+  %storemerge32.i = phi b64 [ %2, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBR_EjEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_jE0ECskcxRuJ53GpR_9rustworkx.exit.i.i ], [ %3, %bb.k ]
   %storemerge.i = phi i64 [ %i.af, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBR_EjEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_jE0ECskcxRuJ53GpR_9rustworkx.exit.i.i ], [ %.sroa.02.0.copyload.i.i.i, %bb.k ]
   %storemerge.i.i = phi i64 [ 0, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBR_EjEE4findNCINvNtB8_3map14equivalent_keyBQ_BQ_jE0ECskcxRuJ53GpR_9rustworkx.exit.i.i ], [ 1, %bb.k ]
-  store ptr %storemerge32.i, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !58801, !noalias !58795
+  store b64 %storemerge32.i, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !alias.scope !58801, !noalias !58795
   store i64 %storemerge.i, ptr %.sroa.5.0..sroa_idx.i.i, align 8, !alias.scope !58801, !noalias !58795
   store i64 %storemerge.i.i, ptr %i.a, align 8, !alias.scope !58801, !noalias !58795
   %i.bg = invoke fastcc noundef nonnull align 8 ptr @_RNvMs1d_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_5EntryTNtNtCs68Jln09rRqb_8petgraph10graph_impl9NodeIndexBN_EjNtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateE9or_insertCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(32) %i.a)
@@ -718,11 +719,12 @@ bb.di:                                            ; preds = %._crit_edge.i.i178.
 
 _RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i183.i: ; preds = %.lr.ph.i.i174.i
   store ptr %i.va, ptr %i.cg, align 8, !alias.scope !124391, !noalias !124284
+  %6 = bitcast ptr %i.ub to b64
   br label %bb.dl
 
 bb.dj:                                            ; preds = %._crit_edge.i.i178.i
   store ptr %i.ub, ptr %i.cg, align 8, !alias.scope !124391, !noalias !124284
-  %6 = inttoptr i64 %i.uk to ptr
+  %7 = bitcast i64 %i.uk to b64
   br label %bb.dl
 
 bb.dk:                                            ; preds = %bb.dm, %bb.z
@@ -730,10 +732,10 @@ bb.dk:                                            ; preds = %bb.dm, %bb.z
   br i1 %exitcond.not.i, label %._crit_edge.i, label %bb.z
 
 bb.dl:                                            ; preds = %bb.dj, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i183.i
-  %storemerge.i = phi ptr [ %i.ub, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i183.i ], [ %6, %bb.dj ]
+  %storemerge.i = phi b64 [ %6, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i183.i ], [ %7, %bb.dj ]
   %.sink.i180.i = phi i64 [ %i.uk, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i183.i ], [ %.sroa.021.0300.i, %bb.dj ]
   %storemerge.i181.i = phi i64 [ 0, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i183.i ], [ 1, %bb.dj ]
-  store ptr %storemerge.i, ptr %.sroa.4.0..sroa_idx.i184.i, align 8, !alias.scope !124391, !noalias !124284
+  store b64 %storemerge.i, ptr %.sroa.4.0..sroa_idx.i184.i, align 8, !alias.scope !124391, !noalias !124284
   store i64 %.sink.i180.i, ptr %.sroa.55.0..sroa_idx.i182.i, align 8, !alias.scope !124391, !noalias !124284
   store i64 %storemerge.i181.i, ptr %i.s, align 8, !alias.scope !124391, !noalias !124284
   invoke fastcc void @_RNvMs1d_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_5EntryjdNtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateE9or_insertCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(32) %i.s, double noundef 0.000000e+00)
@@ -1136,11 +1138,12 @@ bb.du:                                            ; preds = %._crit_edge.i.i177.
 
 _RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i182.i.i: ; preds = %.lr.ph.i.i173.i.i
   store ptr %i.xf, ptr %i.en, align 8, !alias.scope !127934, !noalias !127826
+  %5 = bitcast ptr %i.wg to b64
   br label %bb.dx
 
 bb.dv:                                            ; preds = %._crit_edge.i.i177.i.i
   store ptr %i.wg, ptr %i.en, align 8, !alias.scope !127934, !noalias !127826
-  %5 = inttoptr i64 %i.wp to ptr
+  %6 = bitcast i64 %i.wp to b64
   br label %bb.dx
 
 bb.dw:                                            ; preds = %bb.dy, %bb.al
@@ -1148,10 +1151,10 @@ bb.dw:                                            ; preds = %bb.dy, %bb.al
   br i1 %exitcond.not.i.i, label %._crit_edge.i.i, label %bb.al
 
 bb.dx:                                            ; preds = %bb.dv, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i182.i.i
-  %storemerge.i.i = phi ptr [ %i.wg, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i182.i.i ], [ %5, %bb.dv ]
+  %storemerge.i.i = phi b64 [ %5, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i182.i.i ], [ %6, %bb.dv ]
   %.sink.i179.i.i = phi i64 [ %i.wp, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i182.i.i ], [ %.sroa.021.0299.i.i, %bb.dv ]
   %storemerge.i180.i.i = phi i64 [ 0, %_RINvMs6_NtCs3sCKvcUjPpt_9hashbrown3rawINtB6_8RawTableTjdEE4findNCINvNtB8_3map14equivalent_keyjjdE0ECskcxRuJ53GpR_9rustworkx.exit.i182.i.i ], [ 1, %bb.dv ]
-  store ptr %storemerge.i.i, ptr %.sroa.4.0..sroa_idx.i183.i.i, align 8, !alias.scope !127934, !noalias !127826
+  store b64 %storemerge.i.i, ptr %.sroa.4.0..sroa_idx.i183.i.i, align 8, !alias.scope !127934, !noalias !127826
   store i64 %.sink.i179.i.i, ptr %.sroa.55.0..sroa_idx.i181.i.i, align 8, !alias.scope !127934, !noalias !127826
   store i64 %storemerge.i180.i.i, ptr %i.s, align 8, !alias.scope !127934, !noalias !127826
   invoke fastcc void @_RNvMs1d_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_5EntryjdNtNtCs1X8ypyHYXIB_8foldhash4fast11RandomStateE9or_insertCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(32) %i.s, double noundef 0.000000e+00)

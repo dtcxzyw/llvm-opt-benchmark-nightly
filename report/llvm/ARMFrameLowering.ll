@@ -205,12 +205,11 @@ bb.d:                                             ; preds = %_ZL25getArgumentSta
 
 bb.e:                                             ; preds = %bb.d
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 72
-  %16 = load i64, ptr %i.ay, align 8, !tbaa !260
-  %17 = inttoptr i64 %16 to ptr
+  %16 = load ptr, ptr %i.ay, align 8, !tbaa !260
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.d, %bb.e
-  %.sroa.029.0.copyload = phi ptr [ %17, %bb.e ], [ null, %bb.d ] ; 3 uses
+  %.sroa.029.0.copyload = phi ptr [ %16, %bb.e ], [ null, %bb.d ] ; 3 uses
   store ptr %.sroa.029.0.copyload, ptr %7, align 8, !tbaa !260
   %i.az = getelementptr inbounds nuw i8, ptr %i.d, i64 20
   %i.ba = load i8, ptr %i.az, align 4, !tbaa !232, !range !29, !noundef !30
@@ -613,12 +612,11 @@ bb.m:                                             ; preds = %"_ZN4llvm6any_ofIRN
 
 bb.n:                                             ; preds = %bb.m
   %i.de = getelementptr inbounds nuw i8, ptr %2, i64 72
-  %48 = load i64, ptr %i.de, align 8, !tbaa !260
-  %49 = inttoptr i64 %48 to ptr
+  %48 = load ptr, ptr %i.de, align 8, !tbaa !260
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.m, %bb.n
-  %storemerge.i = phi ptr [ %49, %bb.n ], [ null, %bb.m ] ; 7 uses
+  %storemerge.i = phi ptr [ %48, %bb.n ], [ null, %bb.m ] ; 7 uses
   store ptr %storemerge.i, ptr %23, align 8, !tbaa !260
   %i.df = getelementptr inbounds nuw i8, ptr %i.da, i64 16 ; 2 uses
   %i.dg = load ptr, ptr %i.df, align 8, !tbaa !154, !nonnull !30, !align !155 ; 2 uses

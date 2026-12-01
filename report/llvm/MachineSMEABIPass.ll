@@ -204,26 +204,15 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %storemerge.in = phi ptr [ %i.i, %bb.c ], [ %i.g, %bb.b ]
   %storemerge = load i8, ptr %storemerge.in, align 4, !tbaa !398 ; 6 uses
   %i.j = icmp eq i8 %storemerge, 0
-  br i1 %i.j, label %bb.t, label %5
+  br i1 %i.j, label %bb.t, label %bb.e
 
-5:                                                ; preds = %bb.d
+bb.e:                                             ; preds = %bb.d
   %.val17 = load ptr, ptr %2, align 8, !tbaa !50
-  %6 = icmp eq ptr %3, %.val17
-  br i1 %6, label %7, label %10
-
-7:                                                ; preds = %5
-  %8 = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %9 = load ptr, ptr %8, align 8, !tbaa !406
-  br label %bb.e
-
-10:                                               ; preds = %5
-  %11 = getelementptr inbounds i8, ptr %3, i64 -16
-  %12 = load i64, ptr %11, align 8
-  %13 = inttoptr i64 %12 to ptr
-  br label %bb.e
-
-bb.e:                                             ; preds = %10, %7
-  %storemerge14 = phi ptr [ %13, %10 ], [ %9, %7 ] ; 2 uses
+  %5 = icmp eq ptr %3, %.val17
+  %6 = getelementptr inbounds i8, ptr %3, i64 -16
+  %7 = getelementptr inbounds nuw i8, ptr %1, i64 56
+  %.in = select i1 %5, ptr %7, ptr %6
+  %8 = load ptr, ptr %.in, align 8                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.l = load ptr, ptr %i.k, align 8, !tbaa !323  ; 2 uses
@@ -416,7 +405,7 @@ _ZN4llvm17MCRegUnitIteratorppEv.exit.i16.i:       ; preds = %_ZN4llvm17MCRegUnit
 
 _ZN12_GLOBAL__N_115setPhysLiveRegsERN4llvm12LiveRegUnitsENS_8LiveRegsE.exit: ; preds = %_ZN4llvm17MCRegUnitIteratorppEv.exit.i16.i, %_ZN4llvm12LiveRegUnits6addRegENS_10MCRegisterE.exit13.i, %bb.k
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 96
-  %.not4951 = icmp eq ptr %.sroa.039.0, %storemerge14
+  %.not4951 = icmp eq ptr %.sroa.039.0, %8
   br i1 %.not4951, label %.split._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZN12_GLOBAL__N_115setPhysLiveRegsERN4llvm12LiveRegUnitsENS_8LiveRegsE.exit, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit
@@ -617,7 +606,7 @@ _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1E
 
 _ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i, %bb.r, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i
   %.sroa.0.1.i.i.i = phi ptr [ %i.gk, %bb.r ], [ %i.gk, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i ], [ %i.gq, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i ] ; 2 uses
-  %.not49 = icmp eq ptr %.sroa.0.1.i.i.i, %storemerge14
+  %.not49 = icmp eq ptr %.sroa.0.1.i.i.i, %8
   br i1 %.not49, label %.split._crit_edge, label %.lr.ph, !llvm.loop !673
 
 .split._crit_edge:                                ; preds = %bb.n, %_ZN12_GLOBAL__N_115getPhysLiveRegsERKN4llvm12LiveRegUnitsE.exit, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit, %_ZNK4llvm12MachineInstr6isCallENS0_9QueryTypeE.exit, %bb.l, %.split, %_ZN12_GLOBAL__N_115setPhysLiveRegsERN4llvm12LiveRegUnitsENS_8LiveRegsE.exit

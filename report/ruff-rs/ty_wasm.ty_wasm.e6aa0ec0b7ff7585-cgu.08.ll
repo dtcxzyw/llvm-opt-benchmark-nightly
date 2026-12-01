@@ -87,7 +87,7 @@ bb.d:                                             ; preds = %.noexc
 .noexc63:                                         ; preds = %bb.d
   %i.l = extractvalue { ptr, i64 } %i.k, 0        ; 2 uses
   %i.m = icmp eq ptr %i.l, null
-  br i1 %i.m, label %.invoke, label %6, !prof !7
+  br i1 %i.m, label %.invoke, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a, !prof !7
 
 bb.e:                                             ; preds = %.noexc
   %i.n = shl nuw nsw i64 %.sroa.5.0.i, 56
@@ -113,7 +113,7 @@ bb.h:                                             ; preds = %bb.f
 bb.i:                                             ; preds = %bb.f
   %.sroa.011.0.copyload.i.i.i.i = load i64, ptr %.sroa.0.0.i, align 1, !alias.scope !93, !noalias !91 ; 2 uses
   %i.u = icmp eq i64 %.sroa.5.0.i, 8
-  br i1 %i.u, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a, label %bb.o
+  br i1 %i.u, label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit, label %bb.o
 
 bb.j:                                             ; preds = %bb.h
   %i.v = icmp samesign ugt i64 %.sroa.5.0.i, 1
@@ -129,11 +129,11 @@ bb.k:                                             ; preds = %bb.h
   %i.aa = shl nuw nsw i64 %i.x, 3
   %i.ab = shl nuw nsw i64 %i.z, %i.aa
   %i.ac = or i64 %i.ab, %i.w
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
 
 bb.l:                                             ; preds = %bb.j
   %i.ad = icmp eq i64 %.sroa.5.0.i, 1
-  br i1 %i.ad, label %bb.n, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
+  br i1 %i.ad, label %bb.n, label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
 
 bb.m:                                             ; preds = %bb.j
   %.sroa.019.0.copyload.i.i.i.i = load i16, ptr %.sroa.0.0.i, align 1, !alias.scope !93, !noalias !91
@@ -145,12 +145,12 @@ bb.m:                                             ; preds = %bb.j
   %i.ai = shl nuw nsw i64 %i.af, 3
   %i.aj = shl nuw nsw i64 %i.ah, %i.ai
   %i.ak = or i64 %i.aj, %i.ae
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
 
 bb.n:                                             ; preds = %bb.l
   %i.al = load i8, ptr %.sroa.0.0.i, align 1, !alias.scope !93, !noalias !91, !noundef !5
   %i.am = zext i8 %i.al to i64
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
 
 bb.o:                                             ; preds = %bb.i
   %i.an = getelementptr i8, ptr %.sroa.0.0.i, i64 %.sroa.5.0.i
@@ -159,7 +159,7 @@ bb.o:                                             ; preds = %bb.i
   %i.ap = shl nuw nsw i64 %.sroa.5.0.i, 3
   %i.aq = sub nuw nsw i64 128, %i.ap
   %i.ar = lshr i64 %.sroa.013.0.copyload.i.i.i.i, %i.aq
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
 
 bb.p:                                             ; preds = %bb.g
   %i.as = getelementptr i8, ptr %.sroa.0.0.i, i64 %.sroa.5.0.i
@@ -175,17 +175,11 @@ bb.q:                                             ; preds = %bb.p, %bb.g
   %i.aw = icmp eq i64 %.sroa.5.0.i, 24
   %i.ax = select i1 %i.aw, i64 0, i64 %i.o
   %spec.select.i.i.i.i = or i64 %.sroa.0.1.i.i.i.i, %i.ax
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
-
-_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a: ; preds = %bb.q, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.i
-  %.sroa.03.1.i.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i.i, %bb.q ], [ 0, %bb.i ], [ 0, %bb.l ], [ 0, %bb.k ], [ 0, %bb.m ], [ 0, %bb.n ], [ %i.ar, %bb.o ]
-  %.sroa.02.0.i.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i.i, %bb.q ], [ %.sroa.011.0.copyload.i.i.i.i, %bb.i ], [ 0, %bb.l ], [ %i.ac, %bb.k ], [ %i.ak, %bb.m ], [ %i.am, %bb.n ], [ %.sroa.011.0.copyload.i.i.i.i, %bb.o ]
-  %.sroa.0.0.i.i.i.i = phi i64 [ %spec.select.i.i.i.i, %bb.q ], [ %i.o, %bb.i ], [ %i.o, %bb.l ], [ %i.o, %bb.k ], [ %i.o, %bb.m ], [ %i.o, %bb.n ], [ %i.o, %bb.o ]
-  %5 = inttoptr i64 %.sroa.02.0.i.i.i.i to ptr
   br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
 
-6:                                                ; preds = %.noexc63
-  %7 = extractvalue { ptr, i64 } %i.k, 1
+_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a: ; preds = %.noexc63
+  %5 = extractvalue { ptr, i64 } %i.k, 1
+  %6 = ptrtoint ptr %i.l to i64
   br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
 
 bb.r:                                             ; preds = %bb.b
@@ -229,7 +223,7 @@ bb.w:                                             ; preds = %bb.u
 bb.x:                                             ; preds = %bb.u
   %.sroa.011.0.copyload.i.i.i = load i64, ptr %i.az, align 1, !alias.scope !95 ; 2 uses
   %i.bn = icmp eq i64 %i.bb, 8
-  br i1 %i.bn, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i, label %bb.ad
+  br i1 %i.bn, label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread, label %bb.ad
 
 bb.y:                                             ; preds = %bb.w
   %i.bo = icmp samesign ugt i64 %i.bb, 1
@@ -245,11 +239,11 @@ bb.z:                                             ; preds = %bb.w
   %i.bt = shl nuw nsw i64 %i.bq, 3
   %i.bu = shl nuw nsw i64 %i.bs, %i.bt
   %i.bv = or i64 %i.bu, %i.bp
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
 bb.aa:                                            ; preds = %bb.y
   %i.bw = icmp eq i64 %i.bb, 1
-  br i1 %i.bw, label %bb.ac, label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br i1 %i.bw, label %bb.ac, label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
 bb.ab:                                            ; preds = %bb.y
   %.sroa.019.0.copyload.i.i.i = load i16, ptr %i.az, align 1, !alias.scope !95
@@ -261,12 +255,12 @@ bb.ab:                                            ; preds = %bb.y
   %i.cb = shl nuw nsw i64 %i.by, 3
   %i.cc = shl nuw nsw i64 %i.ca, %i.cb
   %i.cd = or i64 %i.cc, %i.bx
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
 bb.ac:                                            ; preds = %bb.aa
   %i.ce = load i8, ptr %i.az, align 1, !alias.scope !95, !noundef !5
   %i.cf = zext i8 %i.ce to i64
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
 bb.ad:                                            ; preds = %bb.x
   %i.cg = getelementptr i8, ptr %i.az, i64 %i.bb
@@ -275,7 +269,7 @@ bb.ad:                                            ; preds = %bb.x
   %i.ci = shl nuw nsw i64 %i.bb, 3
   %i.cj = sub nuw nsw i64 128, %i.ci
   %i.ck = lshr i64 %.sroa.013.0.copyload.i.i.i, %i.cj
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
+  br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
 bb.ae:                                            ; preds = %bb.v
   %i.cl = getelementptr i8, ptr %i.az, i64 %i.bb
@@ -291,13 +285,6 @@ bb.af:                                            ; preds = %bb.ae, %bb.v
   %i.cp = icmp eq i64 %i.bb, 24
   %i.cq = select i1 %i.cp, i64 0, i64 %i.bh
   %spec.select.i.i.i = or i64 %.sroa.0.1.i.i.i, %i.cq
-  br label %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
-
-_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i: ; preds = %bb.af, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.x
-  %.sroa.03.1.i.i.i = phi i64 [ %.sroa.07.0.copyload.i.i.i, %bb.af ], [ 0, %bb.x ], [ 0, %bb.aa ], [ 0, %bb.z ], [ 0, %bb.ab ], [ 0, %bb.ac ], [ %i.ck, %bb.ad ]
-  %.sroa.02.0.i.i.i = phi i64 [ %.sroa.05.0.copyload.i.i.i, %bb.af ], [ %.sroa.011.0.copyload.i.i.i, %bb.x ], [ 0, %bb.aa ], [ %i.bv, %bb.z ], [ %i.cd, %bb.ab ], [ %i.cf, %bb.ac ], [ %.sroa.011.0.copyload.i.i.i, %bb.ad ]
-  %.sroa.0.0.i.i.i = phi i64 [ %spec.select.i.i.i, %bb.af ], [ %i.bh, %bb.x ], [ %i.bh, %bb.aa ], [ %i.bh, %bb.z ], [ %i.bh, %bb.ab ], [ %i.bh, %bb.ac ], [ %i.bh, %bb.ad ]
-  %8 = inttoptr i64 %.sroa.02.0.i.i.i to ptr
   br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
 .invoke:                                          ; preds = %.noexc66, %.noexc63
@@ -309,6 +296,7 @@ _RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i
 
 bb.ag:                                            ; preds = %.noexc66
   %i.cr = extractvalue { ptr, i64 } %i.bd, 1
+  %7 = ptrtoint ptr %i.be to i64
   br label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs4o81Y09oZk1_10ty_project8metadata11ProjectNameECsjNOSlFB5dgD_7ty_wasm.exit: ; preds = %bb.ak, %bb.al, %bb.ah
@@ -322,24 +310,24 @@ bb.ah:                                            ; preds = %.invoke, %bb.aq, %b
           cleanup
   br label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs4o81Y09oZk1_10ty_project8metadata11ProjectNameECsjNOSlFB5dgD_7ty_wasm.exit
 
-_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit: ; preds = %6, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
-  %.sroa.9.0 = phi i64 [ %7, %6 ], [ %.sroa.0.0.i.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a ] ; 2 uses
-  %.sroa.8.0 = phi i64 [ %i.i, %6 ], [ %.sroa.03.1.i.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a ] ; 2 uses
-  %.sroa.0.0 = phi ptr [ %i.l, %6 ], [ %5, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a ] ; 2 uses
+_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit: ; preds = %bb.i, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.q, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a
+  %.sroa.4.0.i.i = phi i64 [ %5, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a ], [ %spec.select.i.i.i.i, %bb.q ], [ %i.o, %bb.i ], [ %i.o, %bb.l ], [ %i.o, %bb.k ], [ %i.o, %bb.m ], [ %i.o, %bb.n ], [ %i.o, %bb.o ] ; 2 uses
+  %.sroa.3.0.i.i = phi i64 [ %i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a ], [ %.sroa.07.0.copyload.i.i.i.i, %bb.q ], [ 0, %bb.i ], [ 0, %bb.l ], [ 0, %bb.k ], [ 0, %bb.m ], [ 0, %bb.n ], [ %i.ar, %bb.o ] ; 2 uses
+  %.sroa.0.0.i.i = phi i64 [ %6, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i.i.a ], [ %.sroa.05.0.copyload.i.i.i.i, %bb.q ], [ %.sroa.011.0.copyload.i.i.i.i, %bb.i ], [ 0, %bb.l ], [ %i.ac, %bb.k ], [ %i.ak, %bb.m ], [ %i.am, %bb.n ], [ %.sroa.011.0.copyload.i.i.i.i, %bb.o ] ; 2 uses
   br i1 %.not, label %bb.ai, label %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread
 
-_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread: ; preds = %bb.ag, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
-  %.sroa.0.0106 = phi ptr [ %.sroa.0.0, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %8, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.be, %bb.ag ] ; 7 uses
-  %.sroa.8.0104 = phi i64 [ %.sroa.8.0, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.03.1.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.bb, %bb.ag ] ; 3 uses
-  %.sroa.9.0101 = phi i64 [ %.sroa.9.0, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.0.0.i.i.i, %_RNvMNtNtCsg7m2K3K1Fzf_11compact_str4repr6inlineNtB2_12InlineBuffer3new.exit.i.i ], [ %i.cr, %bb.ag ] ; 7 uses
+_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread: ; preds = %bb.ag, %bb.af, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.x, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
+  %.sroa.0.0106 = phi i64 [ %.sroa.0.0.i.i, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %7, %bb.ag ], [ %.sroa.05.0.copyload.i.i.i, %bb.af ], [ %.sroa.011.0.copyload.i.i.i, %bb.x ], [ 0, %bb.aa ], [ %i.bv, %bb.z ], [ %i.cd, %bb.ab ], [ %i.cf, %bb.ac ], [ %.sroa.011.0.copyload.i.i.i, %bb.ad ] ; 5 uses
+  %.sroa.8.0104 = phi i64 [ %.sroa.3.0.i.i, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %i.bb, %bb.ag ], [ %.sroa.07.0.copyload.i.i.i, %bb.af ], [ 0, %bb.x ], [ 0, %bb.aa ], [ 0, %bb.z ], [ 0, %bb.ab ], [ 0, %bb.ac ], [ %i.ck, %bb.ad ] ; 3 uses
+  %.sroa.9.0101 = phi i64 [ %.sroa.4.0.i.i, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %i.cr, %bb.ag ], [ %spec.select.i.i.i, %bb.af ], [ %i.bh, %bb.x ], [ %i.bh, %bb.aa ], [ %i.bh, %bb.z ], [ %i.bh, %bb.ab ], [ %i.bh, %bb.ac ], [ %i.bh, %bb.ad ] ; 7 uses
   %i.ct = load i64, ptr %1, align 8, !range !8, !noundef !5
   %switch = icmp ugt i64 %i.ct, -3
   br i1 %switch, label %bb.aj, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ar, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtCs2Qp84xiUxLo_17ruff_ranged_value11RangedValueNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version22SupportedPythonVersionEEECsjNOSlFB5dgD_7ty_wasm.exit, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit
-  %.sroa.0.0107 = phi ptr [ %.sroa.0.0106, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread ], [ %.sroa.0.0, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.0.0106, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtCs2Qp84xiUxLo_17ruff_ranged_value11RangedValueNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version22SupportedPythonVersionEEECsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.0.0106, %bb.ar ]
-  %.sroa.8.0105 = phi i64 [ %.sroa.8.0104, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread ], [ %.sroa.8.0, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.8.0104, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtCs2Qp84xiUxLo_17ruff_ranged_value11RangedValueNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version22SupportedPythonVersionEEECsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.8.0104, %bb.ar ]
-  %.sroa.9.0102 = phi i64 [ %.sroa.9.0101, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread ], [ %.sroa.9.0, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.9.0101, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtCs2Qp84xiUxLo_17ruff_ranged_value11RangedValueNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version22SupportedPythonVersionEEECsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.9.0101, %bb.ar ]
+  %.sroa.0.0107 = phi i64 [ %.sroa.0.0106, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread ], [ %.sroa.0.0.i.i, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.0.0106, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtCs2Qp84xiUxLo_17ruff_ranged_value11RangedValueNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version22SupportedPythonVersionEEECsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.0.0106, %bb.ar ]
+  %.sroa.8.0105 = phi i64 [ %.sroa.8.0104, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread ], [ %.sroa.3.0.i.i, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.8.0104, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtCs2Qp84xiUxLo_17ruff_ranged_value11RangedValueNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version22SupportedPythonVersionEEECsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.8.0104, %bb.ar ]
+  %.sroa.9.0102 = phi i64 [ %.sroa.9.0101, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit.thread ], [ %.sroa.4.0.i.i, %_RNCINvMNtCs4o81Y09oZk1_10ty_project8metadataNtB5_15ProjectMetadata12from_optionsNtNtCsfDzkztWVnn_18ty_module_resolver8strategy16FallibleStrategyEs0_0CsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.9.0101, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6option6OptionINtCs2Qp84xiUxLo_17ruff_ranged_value11RangedValueNtNtNtCs4o81Y09oZk1_10ty_project8metadata14python_version22SupportedPythonVersionEEECsjNOSlFB5dgD_7ty_wasm.exit ], [ %.sroa.9.0101, %bb.ar ]
   %.sroa.023.sroa.0.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 624
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.023.sroa.0.sroa.6.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %2, i64 24, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(544) %0, ptr noundef nonnull align 8 dereferenceable(544) %1, i64 544, i1 false)
@@ -348,7 +336,7 @@ bb.ai:                                            ; preds = %bb.ar, %_RNCINvMNtC
   %.sroa.023.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 648
   store i64 -1, ptr %.sroa.023.sroa.6.0..sroa_idx, align 8
   %.sroa.023.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 672
-  store ptr %.sroa.0.0107, ptr %.sroa.023.sroa.8.0..sroa_idx, align 8
+  store i64 %.sroa.0.0107, ptr %.sroa.023.sroa.8.0..sroa_idx, align 8
   %.sroa.023.sroa.8.sroa.4.0..sroa.023.sroa.8.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 680
   store i64 %.sroa.8.0105, ptr %.sroa.023.sroa.8.sroa.4.0..sroa.023.sroa.8.0..sroa_idx.sroa_idx, align 8
   %.sroa.023.sroa.8.sroa.5.0..sroa.023.sroa.8.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 688
@@ -372,8 +360,8 @@ bb.ak:                                            ; preds = %bb.ax, %bb.am
   br i1 %i.cu, label %bb.al, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs4o81Y09oZk1_10ty_project8metadata11ProjectNameECsjNOSlFB5dgD_7ty_wasm.exit, !prof !7
 
 bb.al:                                            ; preds = %bb.ak
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0106) ]
-  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0106, i64 noundef %.sroa.9.0101)
+  %8 = inttoptr i64 %.sroa.0.0106 to ptr
+  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %8, i64 noundef %.sroa.9.0101)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs4o81Y09oZk1_10ty_project8metadata11ProjectNameECsjNOSlFB5dgD_7ty_wasm.exit unwind label %bb.ay, !noalias !96
 
 bb.am:                                            ; preds = %bb.an, %bb.aj
@@ -408,8 +396,8 @@ bb.ap:                                            ; preds = %bb.ao
   br i1 %i.da, label %bb.aq, label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs4o81Y09oZk1_10ty_project8metadata11ProjectNameECsjNOSlFB5dgD_7ty_wasm.exit70, !prof !7
 
 bb.aq:                                            ; preds = %bb.ap
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0106) ]
-  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %.sroa.0.0106, i64 noundef %.sroa.9.0101)
+  %9 = inttoptr i64 %.sroa.0.0106 to ptr
+  invoke void @_RNvNvXs2_NtCsg7m2K3K1Fzf_11compact_str4reprNtB7_4ReprNtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4drop13outlined_drop(ptr noundef nonnull %9, i64 noundef %.sroa.9.0101)
           to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs4o81Y09oZk1_10ty_project8metadata11ProjectNameECsjNOSlFB5dgD_7ty_wasm.exit70 unwind label %bb.ah, !noalias !97
 
 bb.ar:                                            ; preds = %bb.ao

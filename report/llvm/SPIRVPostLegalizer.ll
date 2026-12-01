@@ -204,7 +204,7 @@ _ZNK4llvm3LLT14getNumElementsEv.exit:             ; preds = %bb.f
   %i.ah = tail call ptr @_ZN4llvm19SPIRVGlobalRegistry26getOrCreateSPIRVVectorTypeENS_13SPIRVTypeInstEjRNS_16MachineIRBuilderEb(ptr noundef nonnull align 8 dereferenceable(1416) %2, ptr nonnull %i.o, i32 noundef %i.ag, ptr noundef nonnull align 8 dereferenceable(96) %3, i1 noundef zeroext false) #14
   br label %_ZNK4llvm19MachineRegisterInfo7getTypeENS_8RegisterE.exit.thread
 
-bb.h:                                             ; preds = %.lr.ph, %bb.c, %bb.b
+bb.h:                                             ; preds = %bb.c, %.lr.ph, %bb.b
   %i.ai = getelementptr inbounds nuw i8, ptr %.036, i64 32 ; 2 uses
   %.not = icmp eq ptr %i.ai, %i.h
   br i1 %.not, label %._crit_edge, label %.lr.ph

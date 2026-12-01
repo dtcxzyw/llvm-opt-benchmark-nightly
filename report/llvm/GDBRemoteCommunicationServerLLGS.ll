@@ -204,10 +204,12 @@ bb.i:                                             ; preds = %bb.h
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %bb.i
   %i.cg = load i64, ptr %12, align 8, !tbaa !295, !noalias !1439
+  %23 = inttoptr i64 %i.cg to ptr
   %i.ch = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ci = load i8, ptr %i.ch, align 8
   %i.cj = or i8 %i.ci, 1
   store i8 %i.cj, ptr %i.ch, align 8
+  %24 = bitcast ptr %23 to b64
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEED2Ev.exit
 
 .thread139:                                       ; preds = %bb.i
@@ -215,12 +217,12 @@ _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; p
   %i.cl = load i8, ptr %i.ck, align 8
   %i.cm = and i8 %i.cl, -2
   store i8 %i.cm, ptr %i.ck, align 8
-  %23 = load i64, ptr %12, align 8, !tbaa !428
+  %25 = load b64, ptr %12, align 8, !tbaa !428
   br label %_ZN4llvm8ExpectedISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEED2Ev.exit
 
 _ZN4llvm8ExpectedISt10unique_ptrINS_12MemoryBufferESt14default_deleteIS2_EEED2Ev.exit: ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, %.thread139
-  %storemerge = phi i64 [ %23, %.thread139 ], [ %i.cg, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !194
+  %storemerge = phi b64 [ %25, %.thread139 ], [ %24, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !194
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #24
   br label %bb.y
 

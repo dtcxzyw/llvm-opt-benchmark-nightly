@@ -205,9 +205,8 @@ _ZNK2v88internal7Isolate12string_tableEv.exit.i:  ; preds = %_ZNK2v88internal7Is
   br label %_ZN2v88internal7Factory15InternalizeNameINS0_4NameEQsr3stdE16is_convertible_vINS0_12DirectHandleIT_EENS4_IS3_EEEEES7_S6_.exit
 
 _ZN2v88internal7Factory15InternalizeNameINS0_4NameEQsr3stdE16is_convertible_vINS0_12DirectHandleIT_EENS4_IS3_EEEEES7_S6_.exit: ; preds = %_ZNK2v88internal7Isolate12string_tableEv.exit.i, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit.thread, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit.thread6
-  %storemerge.in = phi ptr [ %2, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit ], [ %2, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit.thread6 ], [ %i.bz, %_ZNK2v88internal7Isolate12string_tableEv.exit.i ], [ %2, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit.thread ]
-  %storemerge = ptrtoint ptr %storemerge.in to i64
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge.in = phi ptr [ %2, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit ], [ %2, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit.thread6 ], [ %2, %_ZN2v88internal4Name14AsIntegerIndexEPm.exit.thread ], [ %i.bz, %_ZNK2v88internal7Isolate12string_tableEv.exit.i ]
+  store ptr %storemerge.in, ptr %0, align 8
   ret void
 }
 

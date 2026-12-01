@@ -202,7 +202,7 @@ bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %.sroa.455.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.455.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11.sroa.12, i64 40, i1 false)
-  %3 = ptrtoint ptr %.sroa.046.0.copyload to i64
+  %3 = bitcast ptr %.sroa.046.0.copyload to b64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -219,8 +219,8 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.b
 
 bb.i:                                             ; preds = %bb.g, %bb.c
-  %storemerge = phi i64 [ -2, %bb.c ], [ %3, %bb.g ]
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge = phi b64 [ -2, %bb.c ], [ %3, %bb.g ]
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11.sroa.12)
   br label %bb.f
 }
@@ -282,7 +282,7 @@ bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %.sroa.455.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.455.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11.sroa.12, i64 40, i1 false)
-  %3 = ptrtoint ptr %.sroa.046.0.copyload to i64
+  %3 = bitcast ptr %.sroa.046.0.copyload to b64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -299,8 +299,8 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.b
 
 bb.i:                                             ; preds = %bb.g, %bb.c
-  %storemerge = phi i64 [ -2, %bb.c ], [ %3, %bb.g ]
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge = phi b64 [ -2, %bb.c ], [ %3, %bb.g ]
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11.sroa.12)
   br label %bb.f
 }
@@ -362,7 +362,7 @@ bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %.sroa.455.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.455.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11.sroa.12, i64 40, i1 false)
-  %3 = ptrtoint ptr %.sroa.046.0.copyload to i64
+  %3 = bitcast ptr %.sroa.046.0.copyload to b64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -379,8 +379,8 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.b
 
 bb.i:                                             ; preds = %bb.g, %bb.c
-  %storemerge = phi i64 [ -2, %bb.c ], [ %3, %bb.g ]
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge = phi b64 [ -2, %bb.c ], [ %3, %bb.g ]
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11.sroa.12)
   br label %bb.f
 }
@@ -442,7 +442,7 @@ bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %.sroa.455.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.455.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11.sroa.12, i64 40, i1 false)
-  %3 = ptrtoint ptr %.sroa.046.0.copyload to i64
+  %3 = bitcast ptr %.sroa.046.0.copyload to b64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -459,8 +459,8 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.b
 
 bb.i:                                             ; preds = %bb.g, %bb.c
-  %storemerge = phi i64 [ -2, %bb.c ], [ %3, %bb.g ]
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge = phi b64 [ -2, %bb.c ], [ %3, %bb.g ]
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11.sroa.12)
   br label %bb.f
 }
@@ -522,7 +522,7 @@ bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %.sroa.455.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.455.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11.sroa.12, i64 40, i1 false)
-  %3 = ptrtoint ptr %.sroa.046.0.copyload to i64
+  %3 = bitcast ptr %.sroa.046.0.copyload to b64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -539,8 +539,8 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.b
 
 bb.i:                                             ; preds = %bb.g, %bb.c
-  %storemerge = phi i64 [ -2, %bb.c ], [ %3, %bb.g ]
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge = phi b64 [ -2, %bb.c ], [ %3, %bb.g ]
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11.sroa.12)
   br label %bb.f
 }
@@ -602,7 +602,7 @@ bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %.sroa.455.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.455.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11.sroa.12, i64 40, i1 false)
-  %3 = ptrtoint ptr %.sroa.046.0.copyload to i64
+  %3 = bitcast ptr %.sroa.046.0.copyload to b64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -619,8 +619,8 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.b
 
 bb.i:                                             ; preds = %bb.g, %bb.c
-  %storemerge = phi i64 [ -2, %bb.c ], [ %3, %bb.g ]
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge = phi b64 [ -2, %bb.c ], [ %3, %bb.g ]
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11.sroa.12)
   br label %bb.f
 }
@@ -682,7 +682,7 @@ bb.g:                                             ; preds = %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %.sroa.455.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.455.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.11.sroa.12, i64 40, i1 false)
-  %3 = ptrtoint ptr %.sroa.046.0.copyload to i64
+  %3 = bitcast ptr %.sroa.046.0.copyload to b64
   br label %bb.i
 
 bb.h:                                             ; preds = %bb.d
@@ -699,8 +699,8 @@ bb.h:                                             ; preds = %bb.d
   br label %bb.b
 
 bb.i:                                             ; preds = %bb.g, %bb.c
-  %storemerge = phi i64 [ -2, %bb.c ], [ %3, %bb.g ]
-  store i64 %storemerge, ptr %0, align 8
+  %storemerge = phi b64 [ -2, %bb.c ], [ %3, %bb.g ]
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11.sroa.12)
   br label %bb.f
 }

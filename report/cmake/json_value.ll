@@ -204,12 +204,13 @@ bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !51
   %i.g = ptrtoint ptr %i.f to i64
+  %2 = bitcast i64 %i.g to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
-  %storemerge = phi i64 [ %i.g, %bb.c ], [ 0, %bb.a ], [ 0, %bb.b ]
+  %storemerge = phi b64 [ %2, %bb.c ], [ 0, %bb.a ], [ 0, %bb.b ]
   %.sink = phi i8 [ 0, %bb.c ], [ 1, %bb.a ], [ 1, %bb.b ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !26
+  store b64 %storemerge, ptr %0, align 8, !tbaa !26
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.h, align 8, !tbaa !25
   ret void
@@ -232,12 +233,13 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 8
   %i.f = ptrtoint ptr %i.e to i64
+  %2 = bitcast i64 %i.f to b64
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.a, %bb.c
-  %storemerge = phi i64 [ %i.f, %bb.c ], [ 0, %bb.a ], [ 0, %bb.b ]
+  %storemerge = phi b64 [ %2, %bb.c ], [ 0, %bb.a ], [ 0, %bb.b ]
   %.sink = phi i8 [ 0, %bb.c ], [ 1, %bb.a ], [ 1, %bb.b ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !26
+  store b64 %storemerge, ptr %0, align 8, !tbaa !26
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.g, align 8, !tbaa !25
   ret void

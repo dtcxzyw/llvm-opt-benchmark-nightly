@@ -205,7 +205,7 @@ _ZNSt4pairIK6VarKey11VarCoverageED2Ev.exit264:    ; preds = %_ZN11VarCoverageD2E
   %.not541 = icmp eq ptr %i.cax, %i.bac
   br i1 %.not541, label %.loopexit, label %bb.jo
 
-.loopexit:                                        ; preds = %_ZNSt4pairIK6VarKey11VarCoverageED2Ev.exit264, %_ZN11VarCoverageD2Ev.exit259, %bb.jn, %bb.jk
+.loopexit:                                        ; preds = %_ZNSt4pairIK6VarKey11VarCoverageED2Ev.exit264, %_ZN11VarCoverageD2Ev.exit259, %bb.jk, %bb.jn
   %i.cay = load ptr, ptr %i.bad, align 8, !tbaa !292
   call void @_ZNSt8_Rb_treeI6VarKeySt4pairIKS0_11VarCoverageESt10_Select1stIS4_ESt4lessIvESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E(ptr noundef nonnull align 8 dereferenceable(48) %43, ptr noundef %i.cay)
   call void @llvm.lifetime.end.p0(ptr nonnull %43) #18

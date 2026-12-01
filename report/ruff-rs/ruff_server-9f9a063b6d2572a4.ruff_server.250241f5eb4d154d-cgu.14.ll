@@ -205,6 +205,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !4225
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !4225
   store i64 %i.ac, ptr %.sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !4230
+  %2 = bitcast ptr %i.ad to b64
   br label %.loopexit7.i
 
 bb.g:                                             ; preds = %.lr.ph.i
@@ -248,7 +249,7 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.410.sroa.6.0..sroa.410.0..sroa_idx.sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(72) %i.c, i64 72, i1 false), !noalias !4229
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !4225
   store ptr %i.ap, ptr %.sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !4230
-  %2 = inttoptr i64 %i.al to ptr
+  %3 = bitcast i64 %i.al to b64
   br label %.loopexit7.i
 
 .backedge.peel.i:                                 ; preds = %.lr.ph.i
@@ -371,7 +372,7 @@ bb.q:                                             ; preds = %bb.r, %bb.p
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %.sroa.410.sroa.6.0..sroa.410.0..sroa_idx.sroa_idx.i.i.i, ptr noundef nonnull align 8 dereferenceable(72) %i.c, i64 72, i1 false), !noalias !4244
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !4238
   store ptr %i.bo, ptr %.sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !4245
-  %3 = inttoptr i64 %i.bc to ptr
+  %4 = bitcast i64 %i.bc to b64
   br label %.loopexit7.i
 
 bb.r:                                             ; preds = %bb.p
@@ -446,6 +447,7 @@ bb.x:                                             ; preds = %bb.y, %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !4238
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !noalias !4238
   store i64 %i.bt, ptr %.sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !4245
+  %5 = bitcast ptr %i.bv to b64
   br label %.loopexit7.i
 
 bb.y:                                             ; preds = %bb.w
@@ -461,12 +463,12 @@ bb.z:                                             ; preds = %bb.u
   br i1 %i.bx, label %._crit_edge.loopexit.i, label %.peel.next.i, !llvm.loop !4215
 
 .loopexit7.i:                                     ; preds = %bb.x, %bb.q, %bb.k, %bb.f
-  %storemerge66.sink.i = phi ptr [ %2, %bb.k ], [ %i.ad, %bb.f ], [ %i.bv, %bb.x ], [ %3, %bb.q ]
+  %storemerge66.sink.i = phi b64 [ %3, %bb.k ], [ %2, %bb.f ], [ %5, %bb.x ], [ %4, %bb.q ]
   %.lcssa45.i = phi i64 [ 0, %bb.k ], [ %.sroa.410.0..sroa_idx.i.i.promoted.i, %bb.f ], [ %.sroa.410.0..sroa_idx.i.i.promoted.i, %bb.x ], [ 0, %bb.q ]
   %.lcssa44.i = phi i64 [ -1, %bb.k ], [ %i.z, %bb.f ], [ %i.bj, %bb.x ], [ -1, %bb.q ]
   %.lcssa43.i = phi i64 [ %i.ao, %bb.k ], [ 0, %bb.f ], [ 0, %bb.x ], [ %i.bm, %bb.q ]
   %.pr12.lcssa.i = phi i64 [ 2, %bb.k ], [ 0, %bb.f ], [ 0, %bb.x ], [ 2, %bb.q ]
-  store ptr %storemerge66.sink.i, ptr %.sroa.53.sroa.4.sroa.4.0..sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !4217
+  store b64 %storemerge66.sink.i, ptr %.sroa.53.sroa.4.sroa.4.0..sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !4217
   store i64 %.lcssa43.i, ptr %.sroa.53.0..sroa_idx.i.i.i, align 8, !alias.scope !4217
   store i64 %.lcssa44.i, ptr %.sroa.53.sroa.4.sroa.5.0..sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx.sroa_idx.i.i.i, align 8, !alias.scope !4217
   store i64 %.lcssa45.i, ptr %.sroa.410.0..sroa_idx.i.i.i, align 8, !alias.scope !4217

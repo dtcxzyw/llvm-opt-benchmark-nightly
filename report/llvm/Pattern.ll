@@ -202,7 +202,7 @@ _ZN4llvm15SmallVectorImplIN4mlir5ValueEE7reserveEm.exit: ; preds = %bb.a, %bb.b
   %i.y = load i32, ptr %i.x, align 8, !tbaa !57
   %i.z = zext i32 %i.y to i64                     ; 3 uses
   %i.aa = icmp eq i64 %i.w, %i.z
-  %15 = ptrtoint ptr %i.u to i64
+  %15 = bitcast ptr %i.u to b64
   br i1 %i.aa, label %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE6resizeEm.exit, label %bb.c
 
 bb.c:                                             ; preds = %._crit_edge
@@ -294,7 +294,7 @@ _ZN4llvm23SmallVectorTemplateBaseIN4mlir5ValueELb1EE9push_backES2_.exit: ; preds
   br i1 %.not, label %._crit_edge, label %bb.f
 
 ._crit_edge111:                                   ; preds = %bb.t, %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE6resizeEm.exit
-  %16 = phi i64 [ %15, %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE6resizeEm.exit ], [ %20, %bb.t ]
+  %16 = phi b64 [ %15, %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE6resizeEm.exit ], [ %21, %bb.t ]
   br i1 %9, label %bb.u, label %bb.v
 
 .lr.ph110:                                        ; preds = %_ZN4llvm15SmallVectorImplIN4mlir5ValueEE6resizeEm.exit, %bb.t
@@ -341,7 +341,7 @@ _ZNRSt8optionalIlE5valueEv.exit:                  ; preds = %bb.n, %bb.m
   %i.bu = call ptr @_ZN4mlir4LLVM8PoisonOp6createERNS_9OpBuilderENS_8LocationENS_4TypeE(ptr noundef nonnull align 8 dereferenceable(32) %i.r, ptr %1, ptr %i.k) #12
   %i.bv = getelementptr inbounds i8, ptr %i.bu, i64 -16 ; 3 uses
   store ptr %i.bv, ptr %12, align 8, !tbaa !59
-  %17 = ptrtoint ptr %i.bv to i64
+  %17 = bitcast ptr %i.bv to b64
   br label %bb.t
 
 bb.o:                                             ; preds = %_ZNRSt8optionalIlE5valueEv.exit
@@ -353,6 +353,7 @@ bb.p:                                             ; preds = %bb.o
   %i.by = load i64, ptr %i.bx, align 8, !tbaa !59 ; 3 uses
   store i64 %i.by, ptr %12, align 8, !tbaa !59
   %i.bz = inttoptr i64 %i.by to ptr
+  %18 = bitcast i64 %i.by to b64
   br label %bb.t
 
 bb.q:                                             ; preds = %bb.o
@@ -366,7 +367,7 @@ bb.r:                                             ; preds = %bb.q
   %i.cd = call ptr @_ZN4mlir4LLVM5MulOp6createERNS_9OpBuilderENS_8LocationENS_5ValueES5_NS0_20IntegerOverflowFlagsE(ptr noundef nonnull align 8 dereferenceable(32) %i.r, ptr %1, ptr %.sroa.019.0.copyload, ptr %.sroa.018.0.copyload, i32 noundef 0) #12
   %i.ce = getelementptr inbounds i8, ptr %i.cd, i64 -16 ; 3 uses
   store ptr %i.ce, ptr %12, align 8, !tbaa !59
-  %18 = ptrtoint ptr %i.ce to i64
+  %19 = bitcast ptr %i.ce to b64
   br label %bb.t
 
 bb.s:                                             ; preds = %bb.q
@@ -374,11 +375,11 @@ bb.s:                                             ; preds = %bb.q
   %i.cg = call ptr @_ZN4mlir4LLVM10ConstantOp6createERNS_9OpBuilderENS_8LocationENS_4TypeENS_9AttributeE(ptr noundef nonnull align 8 dereferenceable(32) %i.r, ptr %1, ptr %i.k, ptr %i.cf) #12
   %i.ch = getelementptr inbounds i8, ptr %i.cg, i64 -16 ; 3 uses
   store ptr %i.ch, ptr %12, align 8, !tbaa !59
-  %19 = ptrtoint ptr %i.ch to i64
+  %20 = bitcast ptr %i.ch to b64
   br label %bb.t
 
 bb.t:                                             ; preds = %bb.p, %bb.s, %bb.r, %.thread
-  %20 = phi i64 [ %i.by, %bb.p ], [ %19, %bb.s ], [ %18, %bb.r ], [ %17, %.thread ]
+  %21 = phi b64 [ %18, %bb.p ], [ %20, %bb.s ], [ %19, %bb.r ], [ %17, %.thread ]
   %.sroa.019.0.copyload115 = phi ptr [ %i.bz, %bb.p ], [ %i.ch, %bb.s ], [ %i.ce, %bb.r ], [ %i.bv, %.thread ]
   %.3102 = phi i64 [ %.3, %bb.p ], [ %.3, %bb.s ], [ -9223372036854775808, %bb.r ], [ %.3103, %.thread ]
   %.283100 = phi i1 [ false, %bb.p ], [ false, %bb.s ], [ false, %bb.r ], [ true, %.thread ]
@@ -404,12 +405,12 @@ bb.u:                                             ; preds = %._crit_edge111
   %i.cv = call ptr @_ZNK4mlir17LLVMTypeConverter12getIndexTypeEv(ptr noundef nonnull align 8 dereferenceable(1552) %i.cu) #12
   %i.cw = call ptr @_ZN4mlir4LLVM10PtrToIntOp6createERNS_9OpBuilderENS_8LocationENS_4TypeENS_5ValueE(ptr noundef nonnull align 8 dereferenceable(32) %i.r, ptr %1, ptr %i.cv, ptr nonnull %i.ct) #12
   %i.cx = getelementptr inbounds i8, ptr %i.cw, i64 -16
-  %21 = ptrtoint ptr %i.cx to i64
+  %22 = bitcast ptr %i.cx to b64
   br label %bb.v
 
 bb.v:                                             ; preds = %._crit_edge111, %bb.u
-  %storemerge = phi i64 [ %21, %bb.u ], [ %16, %._crit_edge111 ]
-  store i64 %storemerge, ptr %8, align 8, !tbaa !59
+  %storemerge = phi b64 [ %22, %bb.u ], [ %16, %._crit_edge111 ]
+  store b64 %storemerge, ptr %8, align 8, !tbaa !59
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #12
   ret void
 }

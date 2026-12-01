@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
 
 .split28.us:                                      ; preds = %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h6d6b20122d2373b4E.exit.thread", %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h6d6b20122d2373b4E.exit.thread.us"
   %i.at = call noundef nonnull ptr @_ZN3std2io5error5Error3new17hba387b3b54c38644E(i8 noundef 20, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @884, i64 noundef 22)
-  %4 = ptrtoint ptr %i.at to i64
+  %4 = bitcast ptr %i.at to b64
   br label %bb.j
 
 .split30.us:                                      ; preds = %bb.h, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h6d6b20122d2373b4E.exit.thread.us..split30.us_crit_edge"
@@ -213,12 +213,13 @@ bb.i:                                             ; preds = %bb.h
   %.us-phi31 = phi i64 [ %.val10.us, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h6d6b20122d2373b4E.exit.thread.us..split30.us_crit_edge" ], [ %.val10, %bb.h ]
   %.us-phi32 = phi i64 [ %.val.us, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h6d6b20122d2373b4E.exit.thread.us..split30.us_crit_edge" ], [ %.val, %bb.h ]
   %i.av = sub i64 %.us-phi32, %.us-phi31
+  %5 = bitcast i64 %i.av to b64
   br label %bb.j
 
 bb.j:                                             ; preds = %.split28.us, %.split30.us
-  %storemerge = phi i64 [ %i.av, %.split30.us ], [ %4, %.split28.us ]
+  %storemerge = phi b64 [ %5, %.split30.us ], [ %4, %.split28.us ]
   %.sink = phi i8 [ %i.au, %.split30.us ], [ 3, %.split28.us ]
-  store i64 %storemerge, ptr %0, align 8
+  store b64 %storemerge, ptr %0, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.aw, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -337,7 +338,7 @@ bb.e:                                             ; preds = %bb.d
 
 .split17.us:                                      ; preds = %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17hb7bf1daa05ef077fE.exit", %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17hb7bf1daa05ef077fE.exit.us"
   %i.ak = call noundef nonnull ptr @_ZN3std2io5error5Error3new17hba387b3b54c38644E(i8 noundef 20, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @884, i64 noundef 22)
-  %4 = ptrtoint ptr %i.ak to i64
+  %4 = bitcast ptr %i.ak to b64
   br label %bb.f
 
 .split19.us:                                      ; preds = %bb.d, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17hb7bf1daa05ef077fE.exit.us..split19.us_crit_edge"
@@ -345,12 +346,13 @@ bb.e:                                             ; preds = %bb.d
   %.us-phi = phi i64 [ %.val10.us, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17hb7bf1daa05ef077fE.exit.us..split19.us_crit_edge" ], [ %.val10, %bb.d ]
   %.us-phi20 = phi i64 [ %.val.us, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17hb7bf1daa05ef077fE.exit.us..split19.us_crit_edge" ], [ %.val, %bb.d ]
   %i.am = sub i64 %.us-phi20, %.us-phi
+  %5 = bitcast i64 %i.am to b64
   br label %bb.f
 
 bb.f:                                             ; preds = %.split19.us, %.split17.us
-  %storemerge = phi i64 [ %i.am, %.split19.us ], [ %4, %.split17.us ]
+  %storemerge = phi b64 [ %5, %.split19.us ], [ %4, %.split17.us ]
   %.sink = phi i8 [ %i.al, %.split19.us ], [ 3, %.split17.us ]
-  store i64 %storemerge, ptr %0, align 8
+  store b64 %storemerge, ptr %0, align 8
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.an, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -499,7 +501,7 @@ bb.i:                                             ; preds = %bb.h
 
 .split28.us:                                      ; preds = %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h30e1ba1506806c78E.exit.thread", %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h30e1ba1506806c78E.exit.thread.us"
   %i.at = call noundef nonnull ptr @_ZN3std2io5error5Error3new17hba387b3b54c38644E(i8 noundef 20, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @884, i64 noundef 22)
-  %4 = ptrtoint ptr %i.at to i64
+  %4 = bitcast ptr %i.at to b64
   br label %bb.j
 
 .split30.us:                                      ; preds = %bb.h, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h30e1ba1506806c78E.exit.thread.us..split30.us_crit_edge"
@@ -507,12 +509,13 @@ bb.i:                                             ; preds = %bb.h
   %.us-phi31 = phi i64 [ %.val10.us, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h30e1ba1506806c78E.exit.thread.us..split30.us_crit_edge" ], [ %.val10, %bb.h ]
   %.us-phi32 = phi i64 [ %.val.us, %"_ZN6flate23zio19Writer$LT$W$C$D$GT$4dump17h30e1ba1506806c78E.exit.thread.us..split30.us_crit_edge" ], [ %.val, %bb.h ]
   %i.av = sub i64 %.us-phi32, %.us-phi31
+  %5 = bitcast i64 %i.av to b64
   br label %bb.j
 
 bb.j:                                             ; preds = %.split28.us, %.split30.us
-  %storemerge = phi i64 [ %i.av, %.split30.us ], [ %4, %.split28.us ]
+  %storemerge = phi b64 [ %5, %.split30.us ], [ %4, %.split28.us ]
   %.sink = phi i8 [ %i.au, %.split30.us ], [ 3, %.split28.us ]
-  store i64 %storemerge, ptr %0, align 8
+  store b64 %storemerge, ptr %0, align 8
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.aw, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)

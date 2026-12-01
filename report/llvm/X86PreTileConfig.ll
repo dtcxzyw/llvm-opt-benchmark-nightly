@@ -205,7 +205,7 @@ bb.a:
   %30 = alloca %"class.llvm::SmallSet", align 8   ; 17 uses
   %31 = alloca %"class.llvm::SmallSet", align 8   ; 14 uses
   %32 = alloca %"class.llvm::SmallVector.287", align 8 ; 10 uses
-  %.sroa.0744 = alloca %"struct.(anonymous namespace)::MIRef", align 8 ; 4 uses
+  %.sroa.0741 = alloca %"struct.(anonymous namespace)::MIRef", align 8 ; 4 uses
   %33 = alloca %"struct.(anonymous namespace)::MIRef", align 8 ; 8 uses
   %34 = alloca %"struct.std::pair.354", align 8
   %35 = alloca %"struct.std::pair.354", align 8
@@ -608,13 +608,13 @@ bb.ev:                                            ; preds = %.lr.ph986, %_ZN4llv
   store ptr %i.ass, ptr %i.asv, align 8, !tbaa !520
   store i64 0, ptr %i.asw, align 8, !tbaa !178
   call void @llvm.lifetime.start.p0(ptr nonnull %32) #20
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0744)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.0744, ptr noundef nonnull align 8 dereferenceable(24) %spec.select.i447, i64 24, i1 false), !tbaa.struct !260
+  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0741)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.0741, ptr noundef nonnull align 8 dereferenceable(24) %spec.select.i447, i64 24, i1 false), !tbaa.struct !260
   store ptr %i.asx, ptr %32, align 8, !tbaa !169
   store i32 8, ptr %i.asz, align 4, !tbaa !170
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.asx, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.0744, i64 24, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.asx, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.0741, i64 24, i1 false)
   store i32 1, ptr %i.asy, align 8, !tbaa !171
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0744)
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0741)
   br label %bb.ew
 
 bb.ew:                                            ; preds = %bb.ev, %.loopexit
@@ -1017,14 +1017,13 @@ bb.h:                                             ; preds = %bb.e
   %.fca.0.extract.i = extractvalue { ptr, i8 } %i.z, 0
   br label %_ZN4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE10insertImplIRKS2_EESt4pairINS_16SmallSetIteratorIS2_Lj8ES4_EEbEOT_.exit
 
-_ZN4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE10insertImplIRKS2_EESt4pairINS_16SmallSetIteratorIS2_Lj8ES4_EEbEOT_.exit: ; preds = %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i, %bb.b, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i, %bb.h
-  %.sink = phi i8 [ 0, %bb.b ], [ 0, %bb.h ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 1, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
-  %.sink58.in.i = phi ptr [ %.fca.0.extract9.i, %bb.b ], [ %.fca.0.extract.i, %bb.h ], [ %i.x, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ %.1.i.i, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
-  %.sink.i = phi i8 [ %.fca.1.extract10.i, %bb.b ], [ 1, %bb.h ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 0, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
+_ZN4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE10insertImplIRKS2_EESt4pairINS_16SmallSetIteratorIS2_Lj8ES4_EEbEOT_.exit: ; preds = %bb.b, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i, %bb.h
+  %.sink = phi i8 [ 0, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 0, %bb.h ], [ 1, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
+  %.sink58.in.i = phi ptr [ %.fca.0.extract9.i, %bb.b ], [ %i.x, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ %.fca.0.extract.i, %bb.h ], [ %.1.i.i, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
+  %.sink.i = phi i8 [ %.fca.1.extract10.i, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 1, %bb.h ], [ 0, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.aa, align 8, !tbaa !302, !alias.scope !725
-  %.sink58.i = ptrtoint ptr %.sink58.in.i to i64
-  store i64 %.sink58.i, ptr %0, align 8, !tbaa !210, !alias.scope !725
+  store ptr %.sink58.in.i, ptr %0, align 8, !tbaa !210, !alias.scope !725
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink.i, ptr %i.ab, align 8, !tbaa !304, !alias.scope !725
   ret void
@@ -1116,14 +1115,13 @@ bb.h:                                             ; preds = %bb.e
   %.fca.0.extract.i = extractvalue { ptr, i8 } %i.z, 0
   br label %_ZN4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE10insertImplIS2_EESt4pairINS_16SmallSetIteratorIS2_Lj8ES4_EEbEOT_.exit
 
-_ZN4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE10insertImplIS2_EESt4pairINS_16SmallSetIteratorIS2_Lj8ES4_EEbEOT_.exit: ; preds = %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i, %bb.b, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i, %bb.h
-  %.sink = phi i8 [ 0, %bb.b ], [ 0, %bb.h ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 1, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
-  %.sink58.in.i = phi ptr [ %.fca.0.extract9.i, %bb.b ], [ %.fca.0.extract.i, %bb.h ], [ %i.x, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ %.1.i.i, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
-  %.sink.i = phi i8 [ %.fca.1.extract10.i, %bb.b ], [ 1, %bb.h ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 0, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
+_ZN4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE10insertImplIS2_EESt4pairINS_16SmallSetIteratorIS2_Lj8ES4_EEbEOT_.exit: ; preds = %bb.b, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i, %bb.h
+  %.sink = phi i8 [ 0, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 0, %bb.h ], [ 1, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
+  %.sink58.in.i = phi ptr [ %.fca.0.extract9.i, %bb.b ], [ %i.x, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ %.fca.0.extract.i, %bb.h ], [ %.1.i.i, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
+  %.sink.i = phi i8 [ %.fca.1.extract10.i, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIN12_GLOBAL__N_15MIRefELb1EE9push_backERKS2_.exit.i ], [ 1, %bb.h ], [ 0, %_ZNK4llvm8SmallSetIN12_GLOBAL__N_15MIRefELj8ESt4lessIS2_EE5vfindERKS2_.exit.i ]
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink, ptr %i.aa, align 8, !tbaa !302, !alias.scope !728
-  %.sink58.i = ptrtoint ptr %.sink58.in.i to i64
-  store i64 %.sink58.i, ptr %0, align 8, !tbaa !210, !alias.scope !728
+  store ptr %.sink58.in.i, ptr %0, align 8, !tbaa !210, !alias.scope !728
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink.i, ptr %i.ab, align 8, !tbaa !304, !alias.scope !728
   ret void

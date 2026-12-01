@@ -202,11 +202,12 @@ _ZN4llvm8ExpectedIPKvED2Ev.exit248.thread:        ; preds = %_ZN4llvm6object6Bin
   br label %_ZNKSt14default_deleteIN4llvm6object15XCOFFObjectFileEEclEPS2_.exit.i
 
 _ZN4llvm8ExpectedIPKvED2Ev.exit248:               ; preds = %_ZN4llvm8ExpectedINS_6object16XCOFFStringTableEE9takeErrorEv.exit
+  %22 = inttoptr i64 %i.hg to ptr
   %i.hu = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.hv = load i8, ptr %i.hu, align 8
   %i.hw = or i8 %i.hv, 1
   store i8 %i.hw, ptr %i.hu, align 8
-  store i64 %i.hg, ptr %0, align 8, !tbaa !102
+  store ptr %22, ptr %0, align 8, !tbaa !102
   call void @llvm.lifetime.end.p0(ptr nonnull %21) #21
   br label %_ZNKSt14default_deleteIN4llvm6object15XCOFFObjectFileEEclEPS2_.exit.i
 

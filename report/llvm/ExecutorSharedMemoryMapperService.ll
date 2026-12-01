@@ -202,23 +202,22 @@ bb.p:                                             ; preds = %_ZNSt6vectorIN4llvm
   %i.ct = load i8, ptr %i.cs, align 8
   %i.cu = and i8 %i.ct, -2
   store i8 %i.cu, ptr %i.cs, align 8
-  %7 = load i64, ptr %4, align 8, !tbaa !43
+  %7 = load b64, ptr %4, align 8, !tbaa !43
   %.pre = load i8, ptr %i.ac, align 8
   %.pre47 = load ptr, ptr %6, align 16, !tbaa !35 ; 6 uses
-  %storemerge = inttoptr i64 %7 to ptr
-  store ptr %storemerge, ptr %0, align 8, !tbaa !25
+  store b64 %7, ptr %0, align 8, !tbaa !25
   %i.cv = trunc i8 %.pre to i1
   br i1 %i.cv, label %bb.t, label %bb.q
 
 .thread:                                          ; preds = %.critedge
   %i.cw = load i64, ptr %6, align 16, !tbaa !34, !noalias !173
+  %8 = inttoptr i64 %i.cw to ptr
   store ptr null, ptr %6, align 16, !tbaa !34, !noalias !173
   %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.cy = load i8, ptr %i.cx, align 8
   %i.cz = or i8 %i.cy, 1
   store i8 %i.cz, ptr %i.cx, align 8
-  %storemerge70 = inttoptr i64 %i.cw to ptr
-  store ptr %storemerge70, ptr %0, align 8, !tbaa !25
+  store ptr %8, ptr %0, align 8, !tbaa !25
   br label %_ZN4llvm8ExpectedISt6vectorINS_3orc6shared19WrapperFunctionCallESaIS4_EEED2Ev.exit
 
 bb.q:                                             ; preds = %bb.p

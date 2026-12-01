@@ -205,7 +205,7 @@ bb.a:
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !74   ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 56
   %.sroa.0.0.copyload.i.i.i.i24 = load ptr, ptr %i.n, align 8, !tbaa !42 ; 2 uses
-  br i1 %spec.select.i.i.i.i, label %bb.b, label %bb.d
+  br i1 %spec.select.i.i.i.i, label %bb.b, label %12
 
 bb.b:                                             ; preds = %bb.a
   %i.o = call { ptr, i8 } @_ZN4mlir13bufferization9getBufferERNS_12RewriterBaseENS_5ValueERKNS0_20BufferizationOptionsERKNS0_18BufferizationStateE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.0.0.copyload.i.i.i.i24, ptr noundef nonnull align 8 dereferenceable(352) %2, ptr noundef nonnull align 8 dereferenceable(32) %3) #25 ; 2 uses
@@ -215,15 +215,21 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.r = extractvalue { ptr, i8 } %i.o, 0
+  %10 = ptrtoint ptr %i.r to i64
+  %11 = bitcast i64 %10 to b64
   %.pre = load ptr, ptr %0, align 8, !tbaa !96
   %.phi.trans.insert36 = getelementptr inbounds nuw i8, ptr %.pre, i64 72
   %.pre37 = load ptr, ptr %.phi.trans.insert36, align 8, !tbaa !74
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.a, %bb.c
-  %i.s = phi ptr [ %.pre37, %bb.c ], [ %i.m, %bb.a ]
-  %.sroa.0.0.copyload = phi ptr [ %i.r, %bb.c ], [ %.sroa.0.0.copyload.i.i.i.i24, %bb.a ] ; 2 uses
-  store ptr %.sroa.0.0.copyload, ptr %8, align 8, !tbaa !42
+12:                                               ; preds = %bb.a
+  %13 = bitcast ptr %.sroa.0.0.copyload.i.i.i.i24 to b64
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.c, %12
+  %i.s = phi ptr [ %.pre37, %bb.c ], [ %i.m, %12 ]
+  %storemerge = phi b64 [ %11, %bb.c ], [ %13, %12 ] ; 2 uses
+  store b64 %storemerge, ptr %8, align 8, !tbaa !42
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 24
   %.sroa.0.0.copyload.i.i.i.i28 = load ptr, ptr %i.t, align 8, !tbaa !42
   %i.u = call { ptr, i8 } @_ZN4mlir13bufferization9getBufferERNS_12RewriterBaseENS_5ValueERKNS0_20BufferizationOptionsERKNS0_18BufferizationStateE(ptr noundef nonnull align 8 dereferenceable(40) %1, ptr %.sroa.0.0.copyload.i.i.i.i28, ptr noundef nonnull align 8 dereferenceable(352) %2, ptr noundef nonnull align 8 dereferenceable(32) %3) #25 ; 2 uses
@@ -241,7 +247,7 @@ bb.e:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %6)
   store ptr %.sroa.0.0.copyload.i.i, ptr %4, align 8
   store ptr %i.x, ptr %5, align 8
-  store ptr %.sroa.0.0.copyload, ptr %6, align 8
+  store b64 %storemerge, ptr %6, align 8
   %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 112
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !44
   %.not.i.i = icmp eq ptr %i.ab, null

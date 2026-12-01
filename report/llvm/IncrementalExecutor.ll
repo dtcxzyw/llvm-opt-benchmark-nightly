@@ -204,6 +204,7 @@ _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; p
   %i.d = load i64, ptr %5, align 8, !tbaa !36, !noalias !183
   %i.e = inttoptr i64 %i.d to ptr
   store ptr null, ptr %5, align 8, !tbaa !36, !noalias !183
+  %6 = bitcast ptr %i.e to b64
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.g = load i8, ptr %i.f, align 8
   %i.h = or i8 %i.g, 1
@@ -234,6 +235,8 @@ _ZNSt10unique_ptrIN4llvm3orc26MapperJITLinkMemoryManagerESt14default_deleteIS2_E
   %i.p = load i8, ptr %i.o, align 8
   %i.q = and i8 %i.p, -2
   store i8 %i.q, ptr %i.o, align 8
+  %7 = ptrtoint ptr %i.i to i64
+  %8 = bitcast i64 %7 to b64
   %.pre = load i8, ptr %i.a, align 8
   %.pre4 = load ptr, ptr %5, align 8, !tbaa !45
   br label %bb.c
@@ -241,8 +244,8 @@ _ZNSt10unique_ptrIN4llvm3orc26MapperJITLinkMemoryManagerESt14default_deleteIS2_E
 bb.c:                                             ; preds = %_ZNSt10unique_ptrIN4llvm3orc26MapperJITLinkMemoryManagerESt14default_deleteIS2_EED2Ev.exit, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i
   %i.r = phi ptr [ null, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %.pre4, %_ZNSt10unique_ptrIN4llvm3orc26MapperJITLinkMemoryManagerESt14default_deleteIS2_EED2Ev.exit ] ; 5 uses
   %i.s = phi i8 [ %i.b, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %.pre, %_ZNSt10unique_ptrIN4llvm3orc26MapperJITLinkMemoryManagerESt14default_deleteIS2_EED2Ev.exit ]
-  %storemerge = phi ptr [ %i.e, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %i.i, %_ZNSt10unique_ptrIN4llvm3orc26MapperJITLinkMemoryManagerESt14default_deleteIS2_EED2Ev.exit ]
-  store ptr %storemerge, ptr %0, align 8, !tbaa !45
+  %storemerge = phi b64 [ %6, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %8, %_ZNSt10unique_ptrIN4llvm3orc26MapperJITLinkMemoryManagerESt14default_deleteIS2_EED2Ev.exit ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !45
   %i.t = trunc i8 %i.s to i1
   %.not.i1.i = icmp eq ptr %i.r, null             ; 2 uses
   br i1 %i.t, label %bb.e, label %bb.d
@@ -645,8 +648,8 @@ bb.at:                                            ; preds = %_ZStneIcSt11char_tr
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i43.i: ; preds = %bb.at
   %i.rl = load i64, ptr %8, align 8, !tbaa !36, !noalias !429
-  %51 = inttoptr i64 %i.rl to ptr
   store ptr null, ptr %8, align 8, !tbaa !36, !noalias !429
+  %51 = inttoptr i64 %i.rl to ptr
   br label %bb.bj
 
 bb.au:                                            ; preds = %bb.at

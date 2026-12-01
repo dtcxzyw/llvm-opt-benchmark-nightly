@@ -202,14 +202,13 @@ _ZN12_GLOBAL__N_124SimplifyAffineStructures8simplifyEN4mlir9AffineMapE.exit.i.i:
   br i1 %i.ad, label %.thread.i.i, label %bb.g
 
 .thread.i.i:                                      ; preds = %_ZN12_GLOBAL__N_124SimplifyAffineStructures8simplifyEN4mlir9AffineMapE.exit.i.i
-  %7 = load i64, ptr %4, align 8, !tbaa !47
-  store i64 %7, ptr %i.v, align 8, !tbaa !47
+  %7 = load b64, ptr %4, align 8, !tbaa !47
+  store b64 %7, ptr %i.v, align 8, !tbaa !47
   br label %_ZN12_GLOBAL__N_124SimplifyAffineStructures26simplifyAndUpdateAttributeIN4mlir13AffineMapAttrEEEvPNS2_9OperationENS2_10StringAttrET_.exit.i
 
 bb.g:                                             ; preds = %_ZN12_GLOBAL__N_124SimplifyAffineStructures8simplifyEN4mlir9AffineMapE.exit.i.i
   %i.ae = call ptr @_ZN4mlir13AffineMapAttr3getENS_9AffineMapE(ptr %i.aa) #15 ; 2 uses
-  %8 = ptrtoint ptr %i.ae to i64
-  store i64 %8, ptr %i.v, align 8, !tbaa !47
+  store ptr %i.ae, ptr %i.v, align 8, !tbaa !47
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.d
@@ -248,14 +247,13 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.ao, label %.thread.i19.i, label %bb.m
 
 .thread.i19.i:                                    ; preds = %bb.l
-  %9 = load i64, ptr %2, align 8, !tbaa !47
-  store i64 %9, ptr %i.ai, align 8, !tbaa !47
+  %8 = load b64, ptr %2, align 8, !tbaa !47
+  store b64 %8, ptr %i.ai, align 8, !tbaa !47
   br label %_ZN12_GLOBAL__N_124SimplifyAffineStructures26simplifyAndUpdateAttributeIN4mlir14IntegerSetAttrEEEvPNS2_9OperationENS2_10StringAttrET_.exit.i
 
 bb.m:                                             ; preds = %bb.l
   %i.ap = call ptr @_ZN4mlir14IntegerSetAttr3getENS_10IntegerSetE(ptr %i.an) #15 ; 2 uses
-  %10 = ptrtoint ptr %i.ap to i64
-  store i64 %10, ptr %i.ai, align 8, !tbaa !47
+  store ptr %i.ap, ptr %i.ai, align 8, !tbaa !47
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.m, %bb.k

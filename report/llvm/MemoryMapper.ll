@@ -202,13 +202,14 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.b = load i8, ptr %i.a, align 8               ; 2 uses
   %i.c = trunc i8 %i.b to i1
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   br i1 %i.c, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %_ZNSt10unique_ptrIN4llvm3orc21InProcessMemoryMapperESt14default_deleteIS2_EED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %bb.a
   %i.d = load i64, ptr %1, align 8, !tbaa !43, !noalias !277
   %i.e = inttoptr i64 %i.d to ptr
   store ptr null, ptr %1, align 8, !tbaa !43, !noalias !277
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %3 = bitcast ptr %i.e to b64
   %i.f = load i8, ptr %2, align 8
   %i.g = or i8 %i.f, 1
   store i8 %i.g, ptr %2, align 8
@@ -219,17 +220,18 @@ _ZNSt10unique_ptrIN4llvm3orc21InProcessMemoryMapperESt14default_deleteIS2_EED2Ev
   %i.i = load i32, ptr %1, align 8, !tbaa !44, !noalias !278
   %i.j = zext i32 %i.i to i64
   call void @_ZN4llvm3orc21InProcessMemoryMapperC1Em(ptr noundef nonnull align 8 dereferenceable(104) %i.h, i64 noundef %i.j) #26, !noalias !278
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.k = load i8, ptr %3, align 8
+  %i.k = load i8, ptr %2, align 8
   %i.l = and i8 %i.k, -2
-  store i8 %i.l, ptr %3, align 8
+  store i8 %i.l, ptr %2, align 8
+  %4 = ptrtoint ptr %i.h to i64
+  %5 = bitcast i64 %4 to b64
   %.pre = load i8, ptr %i.a, align 8
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt10unique_ptrIN4llvm3orc21InProcessMemoryMapperESt14default_deleteIS2_EED2Ev.exit, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i
   %i.m = phi i8 [ %i.b, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %.pre, %_ZNSt10unique_ptrIN4llvm3orc21InProcessMemoryMapperESt14default_deleteIS2_EED2Ev.exit ]
-  %storemerge = phi ptr [ %i.e, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %i.h, %_ZNSt10unique_ptrIN4llvm3orc21InProcessMemoryMapperESt14default_deleteIS2_EED2Ev.exit ]
-  store ptr %storemerge, ptr %0, align 8, !tbaa !45
+  %storemerge = phi b64 [ %3, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %5, %_ZNSt10unique_ptrIN4llvm3orc21InProcessMemoryMapperESt14default_deleteIS2_EED2Ev.exit ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !45
   %i.n = trunc i8 %i.m to i1
   br i1 %i.n, label %bb.c, label %_ZN4llvm8ExpectedIjED2Ev.exit
 
@@ -632,13 +634,14 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.b = load i8, ptr %i.a, align 8               ; 2 uses
   %i.c = trunc i8 %i.b to i1
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   br i1 %i.c, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i, label %_ZNSt10unique_ptrIN4llvm3orc18SharedMemoryMapperESt14default_deleteIS2_EED2Ev.exit
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i: ; preds = %bb.a
   %i.d = load i64, ptr %3, align 8, !tbaa !43, !noalias !380
   %i.e = inttoptr i64 %i.d to ptr
   store ptr null, ptr %3, align 8, !tbaa !43, !noalias !380
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
+  %5 = bitcast ptr %i.e to b64
   %i.f = load i8, ptr %4, align 8
   %i.g = or i8 %i.f, 1
   store i8 %i.g, ptr %4, align 8
@@ -649,17 +652,18 @@ _ZNSt10unique_ptrIN4llvm3orc18SharedMemoryMapperESt14default_deleteIS2_EED2Ev.ex
   %i.i = load i32, ptr %3, align 8, !tbaa !44, !noalias !381
   %i.j = zext i32 %i.i to i64
   call void @_ZN4llvm3orc18SharedMemoryMapperC1ERNS0_22ExecutorProcessControlENS1_11SymbolAddrsEm(ptr noundef nonnull align 8 dereferenceable(152) %i.h, ptr noundef nonnull align 8 dereferenceable(168) %1, ptr noundef nonnull byval(%"struct.llvm::orc::SharedMemoryMapper::SymbolAddrs") align 8 %2, i64 noundef %i.j) #26, !noalias !381
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.k = load i8, ptr %5, align 8
+  %i.k = load i8, ptr %4, align 8
   %i.l = and i8 %i.k, -2
-  store i8 %i.l, ptr %5, align 8
+  store i8 %i.l, ptr %4, align 8
+  %6 = ptrtoint ptr %i.h to i64
+  %7 = bitcast i64 %6 to b64
   %.pre = load i8, ptr %i.a, align 8
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt10unique_ptrIN4llvm3orc18SharedMemoryMapperESt14default_deleteIS2_EED2Ev.exit, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i
   %i.m = phi i8 [ %i.b, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %.pre, %_ZNSt10unique_ptrIN4llvm3orc18SharedMemoryMapperESt14default_deleteIS2_EED2Ev.exit ]
-  %storemerge = phi ptr [ %i.e, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %i.h, %_ZNSt10unique_ptrIN4llvm3orc18SharedMemoryMapperESt14default_deleteIS2_EED2Ev.exit ]
-  store ptr %storemerge, ptr %0, align 8, !tbaa !45
+  %storemerge = phi b64 [ %5, %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i ], [ %7, %_ZNSt10unique_ptrIN4llvm3orc18SharedMemoryMapperESt14default_deleteIS2_EED2Ev.exit ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !45
   %i.n = trunc i8 %i.m to i1
   br i1 %i.n, label %bb.c, label %_ZN4llvm8ExpectedIjED2Ev.exit
 
@@ -1062,7 +1066,7 @@ _ZN4llvm3orc6shared6detail23SPSSerializableExpectedINS0_12ExecutorAddrEEC2EOS5_.
 
 bb.k:                                             ; preds = %_ZN4llvm3orc6shared6detail23SPSSerializableExpectedINS0_12ExecutorAddrEEC2EOS5_.exit
   %i.ar = getelementptr inbounds nuw i8, ptr %7, i64 8
-  %8 = load i64, ptr %i.ar, align 8, !tbaa !62, !noalias !784
+  %8 = load b64, ptr %i.ar, align 8, !tbaa !62, !noalias !784
   br label %_ZN4llvm3orc6shared6detail19fromSPSSerializableINS0_12ExecutorAddrEEENS_8ExpectedIT_EENS2_23SPSSerializableExpectedIS6_EE.exit
 
 _ZN4llvm5ErrorD2Ev.exit.i:                        ; preds = %_ZN4llvm3orc6shared6detail23SPSSerializableExpectedINS0_12ExecutorAddrEEC2EOS5_.exit
@@ -1078,12 +1082,12 @@ _ZN4llvm5ErrorD2Ev.exit.i:                        ; preds = %_ZN4llvm3orc6shared
   store ptr %i.af, ptr %4, align 8, !tbaa !125, !noalias !785
   call void @_ZN4llvm11StringErrorC1ERKNS_5TwineESt10error_code(ptr noundef nonnull align 8 dereferenceable(57) %i.av, ptr noundef nonnull align 8 dereferenceable(34) %4, i32 %i.at, ptr %i.au) #26, !noalias !785
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #26, !noalias !785
-  %9 = ptrtoint ptr %i.av to i64
+  %9 = bitcast ptr %i.av to b64
   br label %_ZN4llvm3orc6shared6detail19fromSPSSerializableINS0_12ExecutorAddrEEENS_8ExpectedIT_EENS2_23SPSSerializableExpectedIS6_EE.exit
 
 _ZN4llvm3orc6shared6detail19fromSPSSerializableINS0_12ExecutorAddrEEENS_8ExpectedIT_EENS2_23SPSSerializableExpectedIS6_EE.exit: ; preds = %bb.k, %_ZN4llvm5ErrorD2Ev.exit.i
   %.sroa.6.0 = phi i8 [ 0, %bb.k ], [ 1, %_ZN4llvm5ErrorD2Ev.exit.i ]
-  %storemerge.i = phi i64 [ %8, %bb.k ], [ %9, %_ZN4llvm5ErrorD2Ev.exit.i ]
+  %storemerge.i = phi b64 [ %8, %bb.k ], [ %9, %_ZN4llvm5ErrorD2Ev.exit.i ]
   %i.ay = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
   %i.az = load i8, ptr %i.ay, align 8             ; 3 uses
   %i.ba = trunc i8 %i.az to i1
@@ -1107,7 +1111,7 @@ _ZN4llvm8ExpectedINS_3orc12ExecutorAddrEED2Ev.exit.i.i: ; preds = %_ZNKSt14defau
   %i.bg = and i8 %i.bf, -2
   %i.bh = or disjoint i8 %i.bg, %.sroa.6.0
   store i8 %i.bh, ptr %i.ay, align 8
-  store i64 %storemerge.i, ptr %1, align 8, !tbaa !125
+  store b64 %storemerge.i, ptr %1, align 8, !tbaa !125
   %i.bi = load ptr, ptr %i.af, align 8, !tbaa !223 ; 2 uses
   %i.bj = icmp eq ptr %i.bi, %i.ag
   br i1 %i.bj, label %_ZN4llvm5ErrorD2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i

@@ -40,10 +40,13 @@ _ZN12_GLOBAL__N_17GetDataEP6bio_st.exit:          ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   %i.d = load ptr, ptr %i.c, align 8, !tbaa !21
   store i8 1, ptr %i.d, align 8, !tbaa !24
+  %1 = ptrtoint ptr %i.a to i64
+  %2 = bitcast i64 %1 to b64
   br label %_ZNSt10unique_ptrI6bio_stN4bssl8internal7DeleterEED2Ev.exit
 
 _ZNSt10unique_ptrI6bio_stN4bssl8internal7DeleterEED2Ev.exit: ; preds = %bb.a, %_ZN12_GLOBAL__N_17GetDataEP6bio_st.exit
-  store ptr %i.a, ptr %0, align 8, !tbaa !14
+  %storemerge = phi b64 [ %2, %_ZN12_GLOBAL__N_17GetDataEP6bio_st.exit ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !14
   ret void
 }
 

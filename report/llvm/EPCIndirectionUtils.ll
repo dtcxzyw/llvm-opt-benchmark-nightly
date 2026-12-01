@@ -204,31 +204,31 @@ bb.o:                                             ; preds = %_ZNSt12__shared_ptr
   %i.ck = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.cl = load i8, ptr %i.ck, align 8
   %i.cm = trunc i8 %i.cl to i1
+  %10 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   br i1 %i.cm, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.co = load i64, ptr %9, align 8, !tbaa !33
   store i64 %i.co, ptr %i.cn, align 8, !tbaa !33
-  %10 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.cp = load i8, ptr %10, align 8
   %i.cq = and i8 %i.cp, -2
   store i8 %i.cq, ptr %10, align 8
-  %11 = load i64, ptr %i.ca, align 8, !tbaa !33
+  %11 = load b64, ptr %i.ca, align 8, !tbaa !33
   br label %_ZN4llvm8ExpectedINS_7jitlink20JITLinkMemoryManager14FinalizedAllocEED2Ev.exit
 
 bb.q:                                             ; preds = %bb.o
   %i.cr = load i64, ptr %9, align 8, !tbaa !42, !noalias !380
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.cs = load i8, ptr %12, align 8
+  %12 = inttoptr i64 %i.cr to ptr
+  %13 = bitcast ptr %12 to b64
+  %i.cs = load i8, ptr %10, align 8
   %i.ct = or i8 %i.cs, 1
-  store i8 %i.ct, ptr %12, align 8
+  store i8 %i.ct, ptr %10, align 8
   br label %_ZN4llvm8ExpectedINS_7jitlink20JITLinkMemoryManager14FinalizedAllocEED2Ev.exit
 
 _ZN4llvm8ExpectedINS_7jitlink20JITLinkMemoryManager14FinalizedAllocEED2Ev.exit: ; preds = %bb.q, %bb.p
-  %.sink = phi i64 [ %i.cr, %bb.q ], [ %11, %bb.p ]
-  %storemerge33 = inttoptr i64 %.sink to ptr
-  store ptr %storemerge33, ptr %0, align 8, !tbaa !35
+  %.sink = phi b64 [ %13, %bb.q ], [ %11, %bb.p ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !35
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #21
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #21
   %.pre25 = load i8, ptr %i.bs, align 8
@@ -631,13 +631,11 @@ bb.g:                                             ; preds = %_ZNSt15__exception_
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   %i.aq = getelementptr inbounds nuw i8, ptr %i.am, i64 16 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %i.am, i64 24
-  %i.as = load i8, ptr %i.ar, align 8, !noalias !576
-  %5 = and i8 %i.as, 1                            ; 2 uses
-  %6 = xor i8 %5, 1
-  %7 = zext nneg i8 %6 to i64
-  %..i.i.i.i = sub nsw i64 0, %7
+  %i.as = load i8, ptr %i.ar, align 8, !noalias !576 ; 2 uses
+  %5 = trunc i8 %i.as to i1
+  %..i.i.i.i = select i1 %5, b64 0, b64 -1
   %storemerge4.i.i.i.i = load i64, ptr %i.aq, align 8, !tbaa !35, !noalias !576
-  store i64 %..i.i.i.i, ptr %i.aq, align 8, !tbaa !35, !noalias !576
+  store b64 %..i.i.i.i, ptr %i.aq, align 8, !tbaa !35, !noalias !576
   %i.at = load atomic i64, ptr %i.c acquire, align 8, !noalias !576 ; 2 uses
   %i.au = icmp eq i64 %i.at, 4294967297
   %i.av = trunc i64 %i.at to i32                  ; 2 uses
@@ -680,10 +678,11 @@ bb.l:                                             ; preds = %_ZN9__gnu_cxx27__ex
   br label %_ZNSt6futureIN4llvm13MSVCPExpectedINS0_7jitlink20JITLinkMemoryManager14FinalizedAllocEEEE3getEv.exit
 
 _ZNSt6futureIN4llvm13MSVCPExpectedINS0_7jitlink20JITLinkMemoryManager14FinalizedAllocEEEE3getEv.exit: ; preds = %bb.h, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i.i.i, %bb.l
+  %6 = and i8 %i.as, 1
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.bh = load i8, ptr %i.bg, align 8
   %i.bi = and i8 %i.bh, -2
-  %i.bj = or disjoint i8 %i.bi, %5
+  %i.bj = or disjoint i8 %i.bi, %6
   store i8 %i.bj, ptr %i.bg, align 8
   store i64 %storemerge4.i.i.i.i, ptr %0, align 8, !tbaa !35
   call void @_ZNSt7promiseIN4llvm13MSVCPExpectedINS0_7jitlink20JITLinkMemoryManager14FinalizedAllocEEEED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %3) #21
@@ -909,13 +908,12 @@ define linkonce_odr hidden void @_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8Expe
 bb.a:
   %2 = alloca %"class.llvm::MSVCPExpected", align 8 ; 6 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load i8, ptr %i.a, align 8
-  %i.c = and i8 %i.b, 1                           ; 2 uses
-  %3 = xor i8 %i.c, 1
-  %4 = zext nneg i8 %3 to i64
-  %..i.i.i = sub nsw i64 0, %4
+  %i.b = load i8, ptr %i.a, align 8               ; 2 uses
+  %i.c = and i8 %i.b, 1
+  %3 = trunc i8 %i.b to i1
+  %..i.i.i = select i1 %3, b64 0, b64 -1
   %storemerge4.i.i.i = load i64, ptr %1, align 8, !tbaa !35
-  store i64 %..i.i.i, ptr %1, align 8, !tbaa !35
+  store b64 %..i.i.i, ptr %1, align 8, !tbaa !35
   %i.d = load ptr, ptr %0, align 8, !tbaa !582, !nonnull !97, !align !98
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #21
   %i.e = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
@@ -1056,19 +1054,18 @@ bb.a:
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !593, !noalias !592 ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %i.h = load i8, ptr %i.g, align 8, !noalias !592
+  %i.h = load i8, ptr %i.g, align 8, !noalias !592 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 24 ; 2 uses
-  %i.j = and i8 %i.h, 1                           ; 2 uses
+  %i.j = and i8 %i.h, 1
   %i.k = load i8, ptr %i.i, align 8, !noalias !592
   %i.l = and i8 %i.k, -2
   %i.m = or disjoint i8 %i.l, %i.j
   store i8 %i.m, ptr %i.i, align 8, !noalias !592
-  %2 = xor i8 %i.j, 1
-  %3 = zext nneg i8 %2 to i64
-  %..i.i.i.i.i.i.i = sub nsw i64 0, %3
+  %2 = trunc i8 %i.h to i1
+  %..i.i.i.i.i.i.i = select i1 %2, b64 0, b64 -1
   %storemerge4.i.i.i.i.i.i.i = load i64, ptr %i.e, align 8, !tbaa !35, !noalias !592
   store i64 %storemerge4.i.i.i.i.i.i.i, ptr %i.f, align 8, !tbaa !35, !noalias !592
-  store i64 %..i.i.i.i.i.i.i, ptr %i.e, align 8, !tbaa !35, !noalias !592
+  store b64 %..i.i.i.i.i.i.i, ptr %i.e, align 8, !tbaa !35, !noalias !592
   %i.n = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   store i8 1, ptr %i.n, align 8, !tbaa !219, !noalias !592
   %i.o = load ptr, ptr %1, align 8, !tbaa !591, !noalias !592

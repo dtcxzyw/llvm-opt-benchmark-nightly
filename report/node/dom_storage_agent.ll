@@ -204,7 +204,7 @@ _ZN2v85MaybeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit11: ;
   br i1 %i.v, label %bb.f, label %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit.a
 
 bb.f:                                             ; preds = %_ZN2v85MaybeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit11
-  %i.ac = call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #26, !noalias !105 ; 12 uses
+  %i.ac = call noalias noundef nonnull dereferenceable(96) ptr @_Znwm(i64 noundef 96) #26, !noalias !105 ; 11 uses
   store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol10DOMStorage9StorageIdE, i64 16), ptr %i.ac, align 8, !noalias !105
   %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 40 ; 2 uses
   store i8 0, ptr %i.ad, align 8, !noalias !105
@@ -273,7 +273,7 @@ _ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EE17setSe
 
 bb.m:                                             ; preds = %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EE17setSecurityOriginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
   call void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_assignERKS4_(ptr noundef nonnull align 8 dereferenceable(40) %i.at, ptr noundef nonnull align 8 dereferenceable(32) %5)
-  br label %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit.a
+  br label %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit
 
 bb.n:                                             ; preds = %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EE17setSecurityOriginERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ac, i64 64 ; 3 uses
@@ -328,11 +328,16 @@ _ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES
   %i.bh = getelementptr inbounds nuw i8, ptr %i.be, i64 %i.ay
   store i8 0, ptr %i.bh, align 1
   store i8 1, ptr %i.ae, align 8
+  br label %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit
+
+_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit: ; preds = %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJRKS5_EEEvDpOT_.exit.i.i.i13, %bb.m
+  %7 = ptrtoint ptr %i.ac to i64
+  %8 = bitcast i64 %7 to b64
   br label %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit.a
 
-_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit.a: ; preds = %bb.m, %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJRKS5_EEEvDpOT_.exit.i.i.i13, %_ZN2v85MaybeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit11
-  %storemerge = phi ptr [ null, %_ZN2v85MaybeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit11 ], [ %i.ac, %_ZNSt19_Optional_base_implINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt14_Optional_baseIS5_Lb0ELb0EEE12_M_constructIJRKS5_EEEvDpOT_.exit.i.i.i13 ], [ %i.ac, %bb.m ]
-  store ptr %storemerge, ptr %0, align 8
+_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit.a: ; preds = %_ZN2v85MaybeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit11, %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit
+  %storemerge = phi b64 [ %8, %_ZN4node9inspector8protocol10DOMStorage9StorageId16StorageIdBuilderILi0EED2Ev.exit ], [ 0, %_ZN2v85MaybeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEED2Ev.exit11 ]
+  store b64 %storemerge, ptr %0, align 8
   %i.bi = load ptr, ptr %5, align 8               ; 2 uses
   %i.bj = icmp eq ptr %i.bi, %i.p
   br i1 %i.bj, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i

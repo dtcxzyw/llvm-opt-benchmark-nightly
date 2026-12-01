@@ -204,11 +204,13 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.r = call noundef ptr %i.q(ptr noundef nonnull align 8 dereferenceable(56) %28) #30, !noalias !428, !inline_history !395
+  %42 = ptrtoint ptr %i.r to i64
+  %43 = bitcast i64 %42 to b64
   br label %_ZNSt10unique_ptrIN4llvm14MCRegisterInfoESt14default_deleteIS1_EE5resetEPS1_.exit.i
 
 _ZNSt10unique_ptrIN4llvm14MCRegisterInfoESt14default_deleteIS1_EE5resetEPS1_.exit.i: ; preds = %bb.c, %bb.b, %bb.a
-  %storemerge.i = phi ptr [ null, %bb.a ], [ %i.r, %bb.c ], [ null, %bb.b ]
-  store ptr %storemerge.i, ptr %30, align 8, !tbaa !163, !alias.scope !428
+  %storemerge.i = phi b64 [ 0, %bb.a ], [ %43, %bb.c ], [ 0, %bb.b ]
+  store b64 %storemerge.i, ptr %30, align 8, !tbaa !163, !alias.scope !428
   %i.s = load ptr, ptr %29, align 8, !tbaa !36, !noalias !428 ; 2 uses
   %i.t = icmp eq ptr %i.s, %i.k
   br i1 %i.t, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
@@ -611,8 +613,7 @@ bb.i:                                             ; preds = %_ZNK4llvm8SmallSetI
   %.sink = phi i8 [ %.fca.1.extract12, %bb.b ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseINS_8DWARFDieELb1EE9push_backES1_.exit ], [ 1, %bb.h ], [ 0, %_ZNK4llvm8SmallSetINS_8DWARFDieELj2ESt4lessIS1_EE5vfindERKS1_.exit ]
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink44, ptr %i.af, align 8, !tbaa !926
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !37
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !37
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.ag, align 8, !tbaa !928
   ret void

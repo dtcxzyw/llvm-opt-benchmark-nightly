@@ -204,17 +204,18 @@ _ZNK4llvm5APInt12getSExtValueEv.exit.i:           ; preds = %bb.b
   %i.h = zext nneg i32 %i.g to i64                ; 2 uses
   %i.i = shl i64 %i.e, %i.h
   %i.j = ashr exact i64 %i.i, %i.h
-  %6 = inttoptr i64 %i.j to ptr
-  %7 = select i1 %i.f, ptr null, ptr %6
+  %6 = bitcast i64 %i.j to b64
+  %7 = select i1 %i.f, b64 0, b64 %6
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.k = load ptr, ptr %1, align 8
+  %8 = bitcast ptr %i.k to b64
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 _ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit: ; preds = %_ZNK4llvm5APInt12getSExtValueEv.exit.i, %bb.c
-  %storemerge.i = phi ptr [ %i.k, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
-  store ptr %storemerge.i, ptr %4, align 8, !tbaa !116
+  %storemerge.i = phi b64 [ %8, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
+  store b64 %storemerge.i, ptr %4, align 8, !tbaa !116
   %i.l = call noundef zeroext i1 @_ZN5clang6interp15ByteCodeEmitter15emitConstIntAPSERKNS0_10IntegralAPILb1EEENS0_10SourceInfoE(ptr noundef nonnull align 8 dereferenceable(672) %0, ptr noundef nonnull align 8 dereferenceable(16) %4, i64 %3) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #17
   br label %bb.j
@@ -617,17 +618,18 @@ _ZNK4llvm5APInt12getSExtValueEv.exit.i:           ; preds = %bb.b
   %i.h = zext nneg i32 %i.g to i64                ; 2 uses
   %i.i = shl i64 %i.e, %i.h
   %i.j = ashr exact i64 %i.i, %i.h
-  %6 = inttoptr i64 %i.j to ptr
-  %7 = select i1 %i.f, ptr null, ptr %6
+  %6 = bitcast i64 %i.j to b64
+  %7 = select i1 %i.f, b64 0, b64 %6
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.k = load ptr, ptr %1, align 8
+  %8 = bitcast ptr %i.k to b64
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 _ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit: ; preds = %_ZNK4llvm5APInt12getSExtValueEv.exit.i, %bb.c
-  %storemerge.i = phi ptr [ %i.k, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
-  store ptr %storemerge.i, ptr %4, align 8, !tbaa !116
+  %storemerge.i = phi b64 [ %8, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
+  store b64 %storemerge.i, ptr %4, align 8, !tbaa !116
   %i.l = call noundef zeroext i1 @_ZN5clang6interp15ByteCodeEmitter15emitConstIntAPSERKNS0_10IntegralAPILb1EEENS0_10SourceInfoE(ptr noundef nonnull align 8 dereferenceable(672) %0, ptr noundef nonnull align 8 dereferenceable(16) %4, i64 %3) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #17
   br label %bb.j
@@ -1030,17 +1032,18 @@ _ZNK4llvm5APInt12getSExtValueEv.exit.i:           ; preds = %bb.b
   %i.h = zext nneg i32 %i.g to i64                ; 2 uses
   %i.i = shl i64 %i.e, %i.h
   %i.j = ashr exact i64 %i.i, %i.h
-  %6 = inttoptr i64 %i.j to ptr
-  %7 = select i1 %i.f, ptr null, ptr %6
+  %6 = bitcast i64 %i.j to b64
+  %7 = select i1 %i.f, b64 0, b64 %6
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.k = load ptr, ptr %1, align 8
+  %8 = bitcast ptr %i.k to b64
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 _ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit: ; preds = %_ZNK4llvm5APInt12getSExtValueEv.exit.i, %bb.c
-  %storemerge.i = phi ptr [ %i.k, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
-  store ptr %storemerge.i, ptr %4, align 8, !tbaa !116
+  %storemerge.i = phi b64 [ %8, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
+  store b64 %storemerge.i, ptr %4, align 8, !tbaa !116
   %i.l = call noundef zeroext i1 @_ZN5clang6interp11EvalEmitter15emitConstIntAPSERKNS0_10IntegralAPILb1EEENS0_10SourceInfoE(ptr noundef nonnull align 8 dereferenceable(1140) %0, ptr noundef nonnull align 8 dereferenceable(16) %4, i64 %3) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #17
   br label %bb.j
@@ -1443,17 +1446,18 @@ _ZNK4llvm5APInt12getSExtValueEv.exit.i:           ; preds = %bb.b
   %i.h = zext nneg i32 %i.g to i64                ; 2 uses
   %i.i = shl i64 %i.e, %i.h
   %i.j = ashr exact i64 %i.i, %i.h
-  %6 = inttoptr i64 %i.j to ptr
-  %7 = select i1 %i.f, ptr null, ptr %6
+  %6 = bitcast i64 %i.j to b64
+  %7 = select i1 %i.f, b64 0, b64 %6
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.k = load ptr, ptr %1, align 8
+  %8 = bitcast ptr %i.k to b64
   br label %_ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit
 
 _ZN5clang6interp10IntegralAPILb1EEC2ERKN4llvm5APIntE.exit: ; preds = %_ZNK4llvm5APInt12getSExtValueEv.exit.i, %bb.c
-  %storemerge.i = phi ptr [ %i.k, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
-  store ptr %storemerge.i, ptr %4, align 8, !tbaa !116
+  %storemerge.i = phi b64 [ %8, %bb.c ], [ %7, %_ZNK4llvm5APInt12getSExtValueEv.exit.i ]
+  store b64 %storemerge.i, ptr %4, align 8, !tbaa !116
   %i.l = call noundef zeroext i1 @_ZN5clang6interp11EvalEmitter15emitConstIntAPSERKNS0_10IntegralAPILb1EEENS0_10SourceInfoE(ptr noundef nonnull align 8 dereferenceable(1140) %0, ptr noundef nonnull align 8 dereferenceable(16) %4, i64 %3) #17
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #17
   br label %bb.j

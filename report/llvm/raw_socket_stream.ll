@@ -202,7 +202,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.b = load i8, ptr %i.a, align 8
   %i.c = trunc i8 %i.b to i1
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -211,6 +211,9 @@ bb.b:                                             ; preds = %bb.a
   tail call void @_ZN4llvm17raw_socket_streamC1Ei(ptr noundef nonnull align 8 dereferenceable(96) %i.e, i32 noundef %i.f) #19, !noalias !189
   %i.g = load i8, ptr %i.d, align 8
   %i.h = and i8 %i.g, -2
+  store i8 %i.h, ptr %i.d, align 8
+  %4 = ptrtoint ptr %i.e to i64
+  %5 = bitcast i64 %4 to b64
   br label %_ZN4llvm8ExpectedIiED2Ev.exit
 
 bb.c:                                             ; preds = %bb.a
@@ -219,13 +222,13 @@ bb.c:                                             ; preds = %bb.a
   store ptr null, ptr %3, align 8, !tbaa !29, !noalias !190
   %i.k = load i8, ptr %i.d, align 8
   %i.l = or i8 %i.k, 1
+  store i8 %i.l, ptr %i.d, align 8
+  %6 = bitcast ptr %i.j to b64
   br label %_ZN4llvm8ExpectedIiED2Ev.exit
 
 _ZN4llvm8ExpectedIiED2Ev.exit:                    ; preds = %bb.c, %bb.b
-  %storemerge7 = phi i8 [ %i.h, %bb.b ], [ %i.l, %bb.c ]
-  %storemerge = phi ptr [ %i.e, %bb.b ], [ %i.j, %bb.c ]
-  store i8 %storemerge7, ptr %i.d, align 8
-  store ptr %storemerge, ptr %0, align 8, !tbaa !50
+  %storemerge = phi b64 [ %5, %bb.b ], [ %6, %bb.c ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !50
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   ret void
 }

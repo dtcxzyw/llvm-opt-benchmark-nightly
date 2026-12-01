@@ -205,13 +205,11 @@ bb.a:
   %4 = alloca %"class.llvm::Error", align 8       ; 5 uses
   %.val = load ptr, ptr %0, align 8, !tbaa !80    ; 3 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.b = load i8, ptr %i.a, align 8               ; 3 uses
-  %5 = and i8 %i.b, 1
-  %6 = xor i8 %5, 1
-  %7 = zext nneg i8 %6 to i64
-  %..i.i.i = sub nsw i64 0, %7
+  %i.b = load i8, ptr %i.a, align 8
+  %5 = trunc i8 %i.b to i1                        ; 4 uses
+  %..i.i.i = select i1 %5, b64 0, b64 -1
   %storemerge4.i.i.i = load i64, ptr %1, align 8, !tbaa !80 ; 3 uses
-  store i64 %..i.i.i, ptr %1, align 8, !tbaa !80
+  store b64 %..i.i.i, ptr %1, align 8, !tbaa !80
   %i.c = load ptr, ptr %.val, align 8, !tbaa !721 ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 112 ; 4 uses
   %i.e = tail call noundef i32 @pthread_mutex_lock(ptr noundef nonnull align 8 dereferenceable(40) %i.d) #22 ; 2 uses
@@ -255,8 +253,7 @@ _ZNSt3mapIPN4llvm3orc29MaterializationResponsibilityESt10unique_ptrINS1_11DebugO
   br i1 %i.q, label %_ZNSt3mapIPN4llvm3orc29MaterializationResponsibilityESt10unique_ptrINS1_11DebugObjectESt14default_deleteIS5_EESt4lessIS3_ESaISt4pairIKS3_S8_EEE4findERSC_.exit.thread.i.i, label %bb.d
 
 _ZNSt3mapIPN4llvm3orc29MaterializationResponsibilityESt10unique_ptrINS1_11DebugObjectESt14default_deleteIS5_EESt4lessIS3_ESaISt4pairIKS3_S8_EEE4findERSC_.exit.thread.i.i: ; preds = %_ZNSt3mapIPN4llvm3orc29MaterializationResponsibilityESt10unique_ptrINS1_11DebugObjectESt14default_deleteIS5_EESt4lessIS3_ESaISt4pairIKS3_S8_EEE4findERSC_.exit.i.i, %_ZNSt8_Rb_treeIPN4llvm3orc29MaterializationResponsibilityESt4pairIKS3_St10unique_ptrINS1_11DebugObjectESt14default_deleteIS7_EEESt10_Select1stISB_ESt4lessIS3_ESaISB_EE14_M_lower_boundEPSt13_Rb_tree_nodeISB_EPSt18_Rb_tree_node_baseRS5_.exit.i.i.i.i, %_ZNSt10lock_guardISt5mutexEC2ERS0_.exit.i.i
-  %8 = trunc i8 %i.b to i1
-  br i1 %8, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i.i, label %"_ZZZN4llvm3orc20ELFDebugObjectPlugin16modifyPassConfigERNS0_29MaterializationResponsibilityERNS_7jitlink9LinkGraphERNS4_17PassConfigurationEENK3$_0clES6_ENKUlNS_8ExpectedINS4_20JITLinkMemoryManager14FinalizedAllocEEEE_clESD_.exit.thread.i"
+  br i1 %5, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i.i, label %"_ZZZN4llvm3orc20ELFDebugObjectPlugin16modifyPassConfigERNS0_29MaterializationResponsibilityERNS_7jitlink9LinkGraphERNS4_17PassConfigurationEENK3$_0clES6_ENKUlNS_8ExpectedINS4_20JITLinkMemoryManager14FinalizedAllocEEEE_clESD_.exit.thread.i"
 
 "_ZZZN4llvm3orc20ELFDebugObjectPlugin16modifyPassConfigERNS0_29MaterializationResponsibilityERNS_7jitlink9LinkGraphERNS4_17PassConfigurationEENK3$_0clES6_ENKUlNS_8ExpectedINS4_20JITLinkMemoryManager14FinalizedAllocEEEE_clESD_.exit.thread.i": ; preds = %_ZNSt3mapIPN4llvm3orc29MaterializationResponsibilityESt10unique_ptrINS1_11DebugObjectESt14default_deleteIS5_EESt4lessIS3_ESaISt4pairIKS3_S8_EEE4findERSC_.exit.thread.i.i
   %i.r = tail call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.d) #22 ; 0 uses
@@ -291,8 +288,7 @@ bb.c:                                             ; preds = %_ZNSt10unique_ptrIN
 bb.d:                                             ; preds = %_ZNSt3mapIPN4llvm3orc29MaterializationResponsibilityESt10unique_ptrINS1_11DebugObjectESt14default_deleteIS5_EESt4lessIS3_ESaISt4pairIKS3_S8_EEE4findERSC_.exit.i.i
   %i.ae = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i.i, i64 40
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !114 ; 3 uses
-  %9 = trunc i8 %i.b to i1                        ; 2 uses
-  br i1 %9, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i5.i.i, label %bb.f
+  br i1 %5, label %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i5.i.i, label %bb.f
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i5.i.i: ; preds = %bb.d
   %i.ag = inttoptr i64 %storemerge4.i.i.i to ptr
@@ -357,7 +353,7 @@ _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i10.i.i: ; preds 
 "_ZZZN4llvm3orc20ELFDebugObjectPlugin16modifyPassConfigERNS0_29MaterializationResponsibilityERNS_7jitlink9LinkGraphERNS4_17PassConfigurationEENK3$_0clES6_ENKUlNS_8ExpectedINS4_20JITLinkMemoryManager14FinalizedAllocEEEE_clESD_.exit.i": ; preds = %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i10.i.i, %bb.g, %bb.f
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #22
   %i.be = call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %i.d) #22 ; 0 uses
-  br i1 %9, label %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i, label %"_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_7jitlink20JITLinkMemoryManager14FinalizedAllocEEEEEC1IZZNS_3orc20ELFDebugObjectPlugin16modifyPassConfigERNS9_29MaterializationResponsibilityERNS3_9LinkGraphERNS3_17PassConfigurationEENK3$_0clESE_EUlS6_E_SI_EET_NS7_8CalledAsIT0_EEENKUlPKS7_RS6_E_clESO_SP_.exit"
+  br i1 %5, label %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i, label %"_ZZN4llvm6detail18UniqueFunctionBaseIvJNS_8ExpectedINS_7jitlink20JITLinkMemoryManager14FinalizedAllocEEEEEC1IZZNS_3orc20ELFDebugObjectPlugin16modifyPassConfigERNS9_29MaterializationResponsibilityERNS3_9LinkGraphERNS3_17PassConfigurationEENK3$_0clESE_EUlS6_E_SI_EET_NS7_8CalledAsIT0_EEENKUlPKS7_RS6_E_clESO_SP_.exit"
 
 _ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i.i: ; preds = %"_ZZZN4llvm3orc20ELFDebugObjectPlugin16modifyPassConfigERNS0_29MaterializationResponsibilityERNS_7jitlink9LinkGraphERNS4_17PassConfigurationEENK3$_0clES6_ENKUlNS_8ExpectedINS4_20JITLinkMemoryManager14FinalizedAllocEEEE_clESD_.exit.i"
   %i.bf = load ptr, ptr inttoptr (i64 -1 to ptr), align 8, !tbaa !41

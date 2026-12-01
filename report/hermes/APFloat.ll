@@ -204,16 +204,19 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %i.as = getelementptr inbounds nuw i8, ptr %3, i64 4
   store i32 %i.g, ptr %i.as, align 4, !tbaa !46
   %i.at = icmp eq i32 %i.i, 1                     ; 2 uses
-  br i1 %i.at, label %bb.h, label %_ZN4llvh6detail9IEEEFloat21shiftSignificandRightEj.exit
+  br i1 %i.at, label %5, label %bb.h
 
-bb.h:                                             ; preds = %bb.g
-  %5 = load i64, ptr %.052, align 8, !tbaa !60
-  %6 = inttoptr i64 %5 to ptr
+5:                                                ; preds = %bb.g
+  %6 = load b64, ptr %.052, align 8, !tbaa !60
   br label %_ZN4llvh6detail9IEEEFloat21shiftSignificandRightEj.exit
 
-_ZN4llvh6detail9IEEEFloat21shiftSignificandRightEj.exit: ; preds = %bb.g, %bb.h
-  %storemerge = phi ptr [ %6, %bb.h ], [ %.052, %bb.g ]
-  store ptr %storemerge, ptr %i.q, align 8, !tbaa !55
+bb.h:                                             ; preds = %bb.g
+  %7 = bitcast ptr %.052 to b64
+  br label %_ZN4llvh6detail9IEEEFloat21shiftSignificandRightEj.exit
+
+_ZN4llvh6detail9IEEEFloat21shiftSignificandRightEj.exit: ; preds = %bb.h, %5
+  %storemerge = phi b64 [ %7, %bb.h ], [ %6, %5 ]
+  store b64 %storemerge, ptr %i.q, align 8, !tbaa !55
   store ptr %3, ptr %0, align 8, !tbaa !54
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25
   call void @_ZN4llvh6detail9IEEEFloatC2ERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %4, ptr noundef nonnull align 8 dereferenceable(24) %2)

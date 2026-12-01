@@ -205,7 +205,7 @@ _ZNKSt14default_deleteIN6duckdb10FileHandleEEclEPS1_.exit.i5.i.i: ; preds = %bb.
 
 _ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit121: ; preds = %bb.bc, %_ZNKSt14default_deleteIN6duckdb10FileHandleEEclEPS1_.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %12), !noalias !9443
-  br label %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit183
+  br label %31
 
 .body106:                                         ; preds = %bb.ba, %_ZNK6duckdb10unique_ptrINS_10FileHandleESt14default_deleteIS1_ELb1EEptEv.exit
   %i.gj = landingpad { ptr, i32 }
@@ -223,7 +223,7 @@ _ZNKSt14default_deleteIN6duckdb10FileHandleEEclEPS1_.exit.i123: ; preds = %bb.bb
 
 bb.be:                                            ; preds = %_ZN6duckdb10FileHandle7GetTypeEv.exit
   %.not42 = icmp eq i8 %.1, 1
-  br i1 %.not42, label %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit183, label %bb.bf
+  br i1 %.not42, label %31, label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be
   %i.go = load ptr, ptr %21, align 8, !tbaa !4332 ; 3 uses
@@ -546,7 +546,7 @@ _ZNKSt14default_deleteIN6duckdb10FileHandleEEclEPS1_.exit.i176: ; preds = %_ZN6d
 
 _ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit177: ; preds = %_ZN6duckdb10unique_ptrINS_10FileHandleESt14default_deleteIS1_ELb1EEaSEOS4_.exit171, %_ZNKSt14default_deleteIN6duckdb10FileHandleEEclEPS1_.exit.i176
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #58
-  br label %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit183
+  br label %31
 
 bb.cj:                                            ; preds = %_ZNK6duckdb10unique_ptrINS_10FileSystemESt14default_deleteIS1_ELb1EEdeEv.exit
   %i.ir = landingpad { ptr, i32 }
@@ -566,9 +566,15 @@ _ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit180: ; p
   call void @llvm.lifetime.end.p0(ptr nonnull %29) #58
   br label %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit190
 
-_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit183: ; preds = %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit121, %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit177, %bb.be, %bb.ay
-  %storemerge = phi ptr [ null, %bb.ay ], [ %i.fy, %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit121 ], [ %.sroa.0198.0, %bb.be ], [ %i.im, %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit177 ]
-  store ptr %storemerge, ptr %0, align 8, !tbaa !3367
+31:                                               ; preds = %bb.be, %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit177, %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit121
+  %.sroa.0198.2 = phi ptr [ %i.fy, %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit121 ], [ %.sroa.0198.0, %bb.be ], [ %i.im, %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit177 ]
+  %32 = ptrtoint ptr %.sroa.0198.2 to i64
+  %33 = bitcast i64 %32 to b64
+  br label %_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit183
+
+_ZNSt10unique_ptrIN6duckdb10FileHandleESt14default_deleteIS1_EED2Ev.exit183: ; preds = %bb.ay, %31
+  %storemerge = phi b64 [ %33, %31 ], [ 0, %bb.ay ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !3367
   %i.iw = getelementptr inbounds nuw i8, ptr %21, i64 8
   %i.ix = load ptr, ptr %i.iw, align 8, !tbaa !3010 ; 8 uses
   %.not.i.i.i184 = icmp eq ptr %i.ix, null

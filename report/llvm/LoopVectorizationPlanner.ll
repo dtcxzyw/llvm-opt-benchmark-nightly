@@ -202,18 +202,23 @@ bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %8, i64 48
   %i.g = load ptr, ptr %i.f, align 8, !noalias !270 ; 2 uses
   %.not11.i = icmp eq ptr %i.g, null
-  br i1 %.not11.i, label %bb.c, label %_ZL16createLVAnalysisN4llvm9StringRefEPKNS_4LoopEPNS_11InstructionENS_8DebugLocE.exit
+  br i1 %.not11.i, label %bb.c, label %12
+
+12:                                               ; preds = %bb.b
+  %13 = ptrtoint ptr %i.g to i64
+  %14 = bitcast i64 %13 to b64
+  br label %_ZL16createLVAnalysisN4llvm9StringRefEPKNS_4LoopEPNS_11InstructionENS_8DebugLocE.exit
 
 bb.c:                                             ; preds = %bb.b, %.thread.i
   %i.h = phi ptr [ %i.c, %.thread.i ], [ %i.e, %bb.b ]
   %i.i = tail call ptr @_ZNK4llvm4Loop11getStartLocEv(ptr noundef nonnull align 8 dereferenceable(144) %7) #15, !noalias !270
+  %15 = bitcast ptr %i.i to b64
   br label %_ZL16createLVAnalysisN4llvm9StringRefEPKNS_4LoopEPNS_11InstructionENS_8DebugLocE.exit
 
-_ZL16createLVAnalysisN4llvm9StringRefEPKNS_4LoopEPNS_11InstructionENS_8DebugLocE.exit: ; preds = %bb.b, %bb.c
-  %storemerge.in = phi ptr [ %i.i, %bb.c ], [ %i.g, %bb.b ]
-  %i.j = phi ptr [ %i.h, %bb.c ], [ %i.e, %bb.b ]
-  %storemerge = ptrtoint ptr %storemerge.in to i64
-  store i64 %storemerge, ptr %9, align 8, !tbaa !32, !noalias !270
+_ZL16createLVAnalysisN4llvm9StringRefEPKNS_4LoopEPNS_11InstructionENS_8DebugLocE.exit: ; preds = %12, %bb.c
+  %storemerge = phi b64 [ %14, %12 ], [ %15, %bb.c ]
+  %i.j = phi ptr [ %i.e, %12 ], [ %i.h, %bb.c ]
+  store b64 %storemerge, ptr %9, align 8, !tbaa !32, !noalias !270
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #15, !noalias !270
   call void @_ZN4llvm18DiagnosticLocationC1ERKNS_8DebugLocE(ptr noundef nonnull align 8 dereferenceable(16) %10, ptr noundef nonnull align 8 dereferenceable(8) %9) #15, !noalias !270
   call void @_ZN4llvm26OptimizationRemarkAnalysisC1EPKcNS_9StringRefERKNS_18DiagnosticLocationEPKNS_10BasicBlockE(ptr noundef nonnull align 8 dereferenceable(432) %11, ptr noundef nonnull @.str.39, ptr %4, i64 %5, ptr noundef nonnull align 8 dereferenceable(16) %10, ptr noundef %i.j) #15

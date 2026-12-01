@@ -205,23 +205,18 @@ bb.kj:                                            ; preds = %bb.ki, %bb.kh
 
 bb.kk:                                            ; preds = %bb.kj
   %i.amr = getelementptr inbounds nuw i8, ptr %.21101, i64 280
-  %26 = load i64, ptr %i.amr, align 8, !tbaa !193
+  %26 = load <2 x float>, ptr %i.amr, align 8, !tbaa !193
   br label %bb.km
 
 bb.kl:                                            ; preds = %bb.kj
   %i.ams = load <2 x float>, ptr %i.aa, align 4, !tbaa !193
   %i.amt = fadd <2 x float> %i.aml, %i.ams
-  %27 = bitcast <2 x float> %i.amt to i64
   br label %bb.km
 
 bb.km:                                            ; preds = %bb.kl, %bb.kk
-  %storemerge = phi i64 [ %26, %bb.kk ], [ %27, %bb.kl ] ; 3 uses
-  store i64 %storemerge, ptr %19, align 8
-  %28 = trunc i64 %storemerge to i32
-  %29 = bitcast i32 %28 to float                  ; 3 uses
-  %30 = lshr i64 %storemerge, 32
-  %31 = trunc nuw i64 %30 to i32
-  %32 = bitcast i32 %31 to float
+  %storemerge = phi <2 x float> [ %26, %bb.kk ], [ %i.amt, %bb.kl ] ; 3 uses
+  store <2 x float> %storemerge, ptr %19, align 8
+  %27 = extractelement <2 x float> %storemerge, i64 0 ; 2 uses
   br i1 %i.oh, label %bb.kn, label %.thread1445
 
 bb.kn:                                            ; preds = %bb.km
@@ -624,16 +619,17 @@ bb.nf:                                            ; preds = %bb.ne
   %i.bcl = fsub float %i.bcj, %.sroa.0.0.vec.extract
   %i.bcm = load float, ptr %i.aa, align 4, !tbaa !209
   %i.bcn = fsub float %i.bcl, %i.bcm              ; 2 uses
-  %33 = fcmp ogt float %i.bcn, %29
-  %i.bco = select i1 %33, float %29, float %i.bcn ; 2 uses
+  %28 = fcmp olt float %27, %i.bcn
+  %i.bco = select i1 %28, float %27, float %i.bcn ; 2 uses
   store float %i.bco, ptr %19, align 8, !tbaa !197
   %.phi.trans.insert1538 = getelementptr inbounds nuw i8, ptr %19, i64 4
   %.pre1539 = load float, ptr %.phi.trans.insert1538, align 4, !tbaa !200
+  %29 = insertelement <2 x float> poison, float %i.bco, i64 0
+  %30 = insertelement <2 x float> %29, float %.pre1539, i64 1
   br label %bb.ng
 
 bb.ng:                                            ; preds = %bb.nf, %bb.ne
-  %34 = phi float [ %.pre1539, %bb.nf ], [ %32, %bb.ne ]
-  %35 = phi float [ %i.bco, %bb.nf ], [ %29, %bb.ne ]
+  %31 = phi <2 x float> [ %30, %bb.nf ], [ %storemerge, %bb.ne ]
   %i.bcp = zext i1 %.01071.in145016761706 to i32
   %i.bcq = call noundef i32 @_ZN5ImGui11GetColorU32Eif(i32 noundef %i.bcp, float noundef 1.000000e+00) #36
   %i.bcr = getelementptr inbounds nuw i8, ptr %.21101, i64 712
@@ -643,9 +639,7 @@ bb.ng:                                            ; preds = %bb.nf, %bb.ne
   %i.bcv = getelementptr inbounds nuw i8, ptr %i.j, i64 4400
   %i.bcw = load float, ptr %i.bcv, align 8, !tbaa !208
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #36
-  %.sroa.0.0.vec.insert.i1323 = insertelement <2 x float> poison, float %35, i64 0
-  %.sroa.0.4.vec.insert.i1324 = insertelement <2 x float> %.sroa.0.0.vec.insert.i1323, float %34, i64 1
-  store <2 x float> %.sroa.0.4.vec.insert.i1324, ptr %24, align 8
+  store <2 x float> %31, ptr %24, align 8
   %.145 = select i1 %i.s, ptr null, ptr %18
   call void @_ZN10ImDrawList7AddTextEP6ImFontfRK6ImVec2jPKcS6_fPK6ImVec4(ptr noundef nonnull align 8 dereferenceable(224) %i.bcs, ptr noundef %i.bcu, float noundef %i.bcw, ptr noundef nonnull align 4 dereferenceable(8) %24, i32 noundef %i.bcq, ptr noundef %.0105416831702, ptr noundef %.21457, float noundef 0.000000e+00, ptr noundef %.145) #36
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #36

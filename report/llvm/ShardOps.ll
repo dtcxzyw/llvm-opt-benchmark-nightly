@@ -205,8 +205,7 @@ _ZNSt3setIsSt4lessIsESaIsEE6insertERKs.exit:      ; preds = %_ZNSt8_Rb_treeIssSt
   %.sink = phi i8 [ 1, %_ZNSt8_Rb_treeIssSt9_IdentityIsESt4lessIsESaIsEE10_M_insert_IRKsNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIsEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i ], [ 1, %_ZN4llvm23SmallVectorTemplateBaseIsLb1EE9push_backEs.exit ], [ 0, %_ZNK4llvm8SmallSetIsLj4ESt4lessIsEE5vfindERKs.exit ], [ 0, %bb.e ], [ 1, %bb.o ], [ 1, %_ZNSt8_Rb_treeIssSt9_IdentityIsESt4lessIsESaIsEE10_M_insert_IRKsNS5_11_Alloc_nodeEEESt17_Rb_tree_iteratorIsEPSt18_Rb_tree_node_baseSD_OT_RT0_.exit.i.i36 ]
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i8 %.sink79, ptr %i.bs, align 8, !tbaa !908
-  %3 = ptrtoint ptr %.1.i.sink to i64
-  store i64 %3, ptr %0, align 8, !tbaa !149
+  store ptr %.1.i.sink, ptr %0, align 8, !tbaa !149
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 16
   store i8 %.sink, ptr %i.bt, align 8, !tbaa !200
   ret void
@@ -609,13 +608,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 
@@ -1018,13 +1016,12 @@ bb.a:
   br i1 %.not, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %6 = load i64, ptr %5, align 8
-  %7 = inttoptr i64 %6 to ptr
+  %6 = load b64, ptr %5, align 8
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %storemerge = phi ptr [ %7, %bb.b ], [ null, %bb.a ]
-  store ptr %storemerge, ptr %3, align 8
+  %storemerge = phi b64 [ %6, %bb.b ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %3, align 8
   ret void
 }
 

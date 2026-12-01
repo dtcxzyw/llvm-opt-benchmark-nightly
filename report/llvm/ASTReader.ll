@@ -205,18 +205,21 @@ bb.j:                                             ; preds = %bb.i
   %.sroa.2.0.insert.shift.i = shl nuw i64 %.sroa.2.0.insert.ext.i, 32
   %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.2.0.insert.shift.i, 2
   %i.aj = and i8 %.promoted, -2
+  %6 = bitcast i64 %.sroa.0.0.insert.insert.i to b64
   br label %_ZN4llvm8ExpectedIjED2Ev.exit
 
 bb.k:                                             ; preds = %bb.i
   %i.ak = load i64, ptr %4, align 8, !tbaa !1695, !noalias !3681
+  %7 = inttoptr i64 %i.ak to ptr
   store ptr null, ptr %4, align 8, !tbaa !1695, !noalias !3681
   %i.al = or i8 %.promoted, 1
+  %8 = bitcast ptr %7 to b64
   br label %_ZN4llvm8ExpectedIjED2Ev.exit
 
 _ZN4llvm8ExpectedIjED2Ev.exit:                    ; preds = %bb.k, %bb.j
-  %storemerge = phi i64 [ %.sroa.0.0.insert.insert.i, %bb.j ], [ %i.ak, %bb.k ]
+  %storemerge = phi b64 [ %6, %bb.j ], [ %8, %bb.k ]
   %i.am = phi i8 [ %i.aj, %bb.j ], [ %i.al, %bb.k ]
-  store i64 %storemerge, ptr %0, align 8
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #36
   br label %.loopexit
 
@@ -619,8 +622,9 @@ bb.c:                                             ; preds = %bb.b
   %i.p = icmp eq i64 %i.o, 0
   %i.q = shl i64 %i.o, 1
   %i.r = or disjoint i64 %i.q, 1
-  %storemerge.i = select i1 %i.p, i64 0, i64 %i.r
-  store i64 %storemerge.i, ptr %i.g, align 8, !tbaa !168
+  %4 = bitcast i64 %i.r to b64
+  %storemerge.i = select i1 %i.p, b64 0, b64 %4
+  store b64 %storemerge.i, ptr %i.g, align 8, !tbaa !168
   %.pre = load ptr, ptr %i.d, align 8, !tbaa !1561
   br label %bb.d
 
@@ -643,8 +647,9 @@ bb.e:                                             ; preds = %bb.d
   %i.ae = icmp eq i64 %i.ad, 0
   %i.af = shl i64 %i.ad, 1
   %i.ag = or disjoint i64 %i.af, 1
-  %storemerge.i53 = select i1 %i.ae, i64 0, i64 %i.ag
-  store i64 %storemerge.i53, ptr %i.t, align 8, !tbaa !168
+  %5 = bitcast i64 %i.ag to b64
+  %storemerge.i53 = select i1 %i.ae, b64 0, b64 %5
+  store b64 %storemerge.i53, ptr %i.t, align 8, !tbaa !168
   %.pre112 = load ptr, ptr %i.d, align 8, !tbaa !1561
   br label %bb.f
 
@@ -667,8 +672,9 @@ bb.g:                                             ; preds = %bb.f
   %i.at = icmp eq i64 %i.as, 0
   %i.au = shl i64 %i.as, 1
   %i.av = or disjoint i64 %i.au, 1
-  %storemerge.i54 = select i1 %i.at, i64 0, i64 %i.av
-  store i64 %storemerge.i54, ptr %i.ai, align 8, !tbaa !168
+  %6 = bitcast i64 %i.av to b64
+  %storemerge.i54 = select i1 %i.at, b64 0, b64 %6
+  store b64 %storemerge.i54, ptr %i.ai, align 8, !tbaa !168
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g
@@ -1071,8 +1077,9 @@ bb.ge:                                            ; preds = %bb.gd, %bb.gc
   %i.bcx = icmp eq i64 %i.bcv, 0
   %i.bcy = shl i64 %i.bcv, 1
   %i.bcz = or disjoint i64 %i.bcy, 1
-  %storemerge.i.i341 = select i1 %i.bcx, i64 0, i64 %i.bcz
-  store i64 %storemerge.i.i341, ptr %i.bcw, align 8, !tbaa !168
+  %18 = bitcast i64 %i.bcz to b64
+  %storemerge.i.i = select i1 %i.bcx, b64 0, b64 %18
+  store b64 %storemerge.i.i, ptr %i.bcw, align 8, !tbaa !168
   br label %bb.gf
 
 bb.gf:                                            ; preds = %_ZN5clang21shouldSkipCheckingODREPKNS_4DeclE.exit.thread, %bb.gd, %bb.ge

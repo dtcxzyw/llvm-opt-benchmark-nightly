@@ -205,17 +205,17 @@ bb.dh:                                            ; preds = %bb.dg
   store ptr %i.uh, ptr %24, align 8
   store i32 1, ptr %i.g, align 4, !tbaa !674
   %i.ui = call noundef nonnull align 8 dereferenceable(8) ptr @_ZN5clang18OptionalDiagnosticlsIiEERS0_RKT_(ptr noundef nonnull align 8 dereferenceable(8) %24, ptr noundef nonnull align 4 dereferenceable(4) %i.g), !inline_history !1729
-  %59 = load i64, ptr %i.ui, align 8, !tbaa !1735
+  %59 = load b64, ptr %i.ui, align 8, !tbaa !1735
   br label %bb.dj
 
 bb.di:                                            ; preds = %bb.dg
   %i.uj = call ptr @_ZN5clang6interp5State7CCEDiagEPKNS_4ExprEjj(ptr noundef nonnull align 8 dereferenceable(34) %.val215.i, ptr noundef %i.ug, i32 noundef 2391, i32 noundef 0) #24
-  %60 = ptrtoint ptr %i.uj to i64
+  %60 = bitcast ptr %i.uj to b64
   br label %bb.dj
 
 bb.dj:                                            ; preds = %bb.di, %bb.dh
-  %storemerge.i = phi i64 [ %59, %bb.dh ], [ %60, %bb.di ]
-  store i64 %storemerge.i, ptr %23, align 8
+  %storemerge.i = phi b64 [ %59, %bb.dh ], [ %60, %bb.di ]
+  store b64 %storemerge.i, ptr %23, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h) #24
   %i.uk = load i64, ptr %i.tn, align 8, !tbaa !633
   store i64 %i.uk, ptr %i.h, align 8, !tbaa !513

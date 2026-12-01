@@ -205,7 +205,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs7ewmRfXve8r_4http3uri3UriECsgZAIVb0XKpv_9ssservice.exit.i, %bb.af, %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9117.i)
-  %.sroa.0114.0.copyload.i = load ptr, ptr %i.bm, align 8, !noalias !66124 ; 4 uses
+  %.sroa.0114.0.copyload.i = load i64, ptr %i.bm, align 8, !noalias !66124 ; 2 uses
   %.sroa.5115.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 904
   %.sroa.5115.0.copyload.i = load ptr, ptr %.sroa.5115.0..sroa_idx.i, align 8, !noalias !66124 ; 4 uses
   %.sroa.9117.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 912
@@ -224,6 +224,7 @@ bb.o:                                             ; preds = %_RINvNtCsf3Ta7LF998
   br i1 %or.cond.i.i.i.i, label %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i, label %bb.p
 
 _RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i: ; preds = %bb.o
+  %3 = bitcast i64 %.sroa.0114.0.copyload.i to b64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(232) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(232) %.sroa.9117.i, i64 232, i1 false), !noalias !66124
   br label %.thread.i
 
@@ -256,6 +257,7 @@ bb.r:                                             ; preds = %_RNvNtCsgCecv3eZDcN
 
 _RINvNtNtCsczhfDQ1qNkX_5tokio4sync7oneshot7channelINtNtCsf3Ta7LF998c_4core6result6ResultINtNtCs7ewmRfXve8r_4http8response8ResponseNtNtNtCsaI3lGUjttVO_5hyper4body8incoming8IncomingEINtNtNtB29_6client8dispatch12TrySendErrorINtNtB1s_7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEEEECsgZAIVb0XKpv_9ssservice.exit.i.i.i: ; preds = %_RNvNtCsgCecv3eZDcN_5alloc5boxed14box_new_uninit.exit.i.i.i.i
   %i.cp = getelementptr inbounds nuw i8, ptr %i.bl, i64 8
+  %4 = inttoptr i64 %.sroa.0114.0.copyload.i to ptr ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !66134)
   call void @llvm.experimental.noalias.scope.decl(metadata !66135)
   %i.cq = load ptr, ptr %i.cp, align 8, !alias.scope !66136, !noalias !66124, !nonnull !177, !noundef !177 ; 4 uses
@@ -356,7 +358,7 @@ _RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !66133
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(232) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(232) %.sroa.9117.i, i64 232, i1 false), !noalias !66124
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !66145
-  store ptr %.sroa.0114.0.copyload.i, ptr %i.s, align 8, !noalias !66146
+  store ptr %4, ptr %i.s, align 8, !noalias !66146
   %.sroa.535.0..sroa_idx.i.i20.i = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   store ptr %.sroa.5115.0.copyload.i, ptr %.sroa.535.0..sroa_idx.i.i20.i, align 8, !noalias !66147
   %.sroa.9117.8..sroa.535.0..sroa_idx.i.i20.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.s, i64 16
@@ -369,6 +371,7 @@ _RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4
   store ptr %i.cl, ptr %.sroa.1039.256..sroa.5.0..sroa_idx3.i.sroa_idx.i.i.i, align 8, !noalias !66146
   call fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8CallbackINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB1w_8response8ResponseNtNtNtBI_4body8incoming8IncomingEEECsgZAIVb0XKpv_9ssservice(ptr noalias nofree noundef align 8 dereferenceable(24) %.sroa.4.0..sroa_idx1.i26.i.i.i) #52, !noalias !66145
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !66145
+  %5 = bitcast ptr %4 to b64
   br label %.thread.i
 
 bb.ae:                                            ; preds = %bb.v
@@ -378,7 +381,7 @@ bb.ae:                                            ; preds = %bb.v
   %i.dr = call fastcc noundef nonnull ptr @_RNvMNtNtNtCsczhfDQ1qNkX_5tokio4sync4mpsc4listINtB2_2TxINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8EnvelopeINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB1L_8response8ResponseNtNtNtBX_4body8incoming8IncomingEEE10find_blockCsgZAIVb0XKpv_9ssservice(ptr noundef nonnull align 8 %i.do, i64 noundef %i.dq) #52, !noalias !66148 ; 2 uses
   %i.ds = and i64 %i.dq, 31                       ; 2 uses
   %i.dt = getelementptr inbounds nuw [272 x i8], ptr %i.dr, i64 %i.ds ; 6 uses
-  store ptr %.sroa.0114.0.copyload.i, ptr %i.dt, align 8, !noalias !66149
+  store ptr %4, ptr %i.dt, align 8, !noalias !66149
   %.sroa.530.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.dt, i64 8
   store ptr %.sroa.5115.0.copyload.i, ptr %.sroa.530.0..sroa_idx.i.i.i, align 8, !noalias !66147
   %.sroa.9117.8..sroa.530.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.dt, i64 16
@@ -398,10 +401,10 @@ bb.ae:                                            ; preds = %bb.v
 
 .thread.i:                                        ; preds = %bb.ae, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i
   %.sroa.5.1.i.i = phi ptr [ %.sroa.5115.0.copyload.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ %i.cl, %bb.ae ], [ %.sroa.5115.0.copyload.i, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ]
-  %.sroa.0.0.i.i = phi ptr [ %.sroa.0114.0.copyload.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ inttoptr (i64 -1 to ptr), %bb.ae ], [ %.sroa.0114.0.copyload.i, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i = phi b64 [ %3, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ -1, %bb.ae ], [ %5, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9117.i)
   %i.dy = getelementptr inbounds nuw i8, ptr %1, i64 1152 ; 2 uses
-  store ptr %.sroa.0.0.i.i, ptr %i.dy, align 8, !noalias !66124
+  store b64 %.sroa.0.0.i.i, ptr %i.dy, align 8, !noalias !66124
   %.sroa.6109.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1160
   store ptr %.sroa.5.1.i.i, ptr %.sroa.6109.0..sroa_idx.i, align 8, !noalias !66124
   %.sroa.7110.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1168
@@ -410,7 +413,7 @@ bb.ae:                                            ; preds = %bb.v
   store i8 0, ptr %.sroa.9112.0..sroa_idx.i, align 8, !noalias !66124
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i.sroa.7.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.sroa.0.i.i)
-  %3 = ptrtoint ptr %.sroa.0.0.i.i to i64
+  %6 = bitcast b64 %.sroa.0.0.i.i to i64
   br label %bb.ap
 
 bb.af:                                            ; preds = %bb.n
@@ -568,7 +571,7 @@ bb.ao:                                            ; preds = %bb.an
 
 bb.ap:                                            ; preds = %._crit_edge, %.thread.i
   %i.ft = phi ptr [ %i.bi, %.thread.i ], [ %i.bh, %._crit_edge ] ; 2 uses
-  %i.fu = phi i64 [ %3, %.thread.i ], [ %.pre152, %._crit_edge ] ; 2 uses
+  %i.fu = phi i64 [ %6, %.thread.i ], [ %.pre152, %._crit_edge ] ; 2 uses
   %i.fv = phi ptr [ %.sroa.9112.0..sroa_idx.i, %.thread.i ], [ %.phi.trans.insert.i, %._crit_edge ] ; 2 uses
   %i.fw = phi ptr [ %i.dy, %.thread.i ], [ %i.fs, %._crit_edge ] ; 2 uses
   %.not.i.i = icmp eq i64 %i.fu, -1
@@ -907,6 +910,7 @@ _RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7
   store ptr %i.hl, ptr %.sroa.1013.256..sroa.5.0..sroa_idx3.i.sroa_idx.i.i.i, align 8, !noalias !66200
   call fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8CallbackINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB1w_8response8ResponseNtNtNtBI_4body8incoming8IncomingEEECsgZAIVb0XKpv_9ssservice(ptr noalias nofree noundef align 8 dereferenceable(24) %.sroa.4.0..sroa_idx1.i25.i.i.i) #52, !noalias !66199
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !66199
+  %7 = bitcast ptr %.sroa.0147.0.copyload.i to b64
   br label %.thread212.i
 
 bb.by:                                            ; preds = %bb.bp
@@ -936,10 +940,10 @@ bb.by:                                            ; preds = %bb.bp
 
 .thread212.i:                                     ; preds = %bb.by, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB1c_8response8ResponseNtNtNtBa_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i
   %.sroa.4.0.i.i = phi ptr [ %i.hl, %bb.by ], [ %.sroa.4148.0.copyload.i, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB1c_8response8ResponseNtNtNtBa_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ]
-  %storemerge.i.i.i = phi ptr [ inttoptr (i64 -1 to ptr), %bb.by ], [ %.sroa.0147.0.copyload.i, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB1c_8response8ResponseNtNtNtBa_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
+  %storemerge.i.i.i = phi b64 [ -1, %bb.by ], [ %7, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtCsgCecv3eZDcN_5alloc6string6StringEINtNtB1c_8response8ResponseNtNtNtBa_4body8incoming8IncomingEE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7150.i)
   %i.iw = getelementptr inbounds nuw i8, ptr %1, i64 1152 ; 2 uses
-  store ptr %storemerge.i.i.i, ptr %i.iw, align 8, !noalias !66124
+  store b64 %storemerge.i.i.i, ptr %i.iw, align 8, !noalias !66124
   %.sroa.6142.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1160
   store ptr %.sroa.4.0.i.i, ptr %.sroa.6142.0..sroa_idx.i, align 8, !noalias !66124
   %.sroa.7143.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1168
@@ -948,7 +952,7 @@ bb.by:                                            ; preds = %bb.bp
   store i8 0, ptr %.sroa.9145.0..sroa_idx.i, align 8, !noalias !66124
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i59.sroa.7.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.sroa.0.i60.i)
-  %4 = ptrtoint ptr %storemerge.i.i.i to i64
+  %8 = bitcast b64 %storemerge.i.i.i to i64
   br label %bb.cb
 
 bb.bz:                                            ; preds = %bb.e
@@ -972,7 +976,7 @@ bb.ca:                                            ; preds = %bb.bz
 
 bb.cb:                                            ; preds = %._crit_edge153, %.thread212.i
   %i.iy = phi ptr [ %i.bi, %.thread212.i ], [ %i.bh, %._crit_edge153 ] ; 2 uses
-  %i.iz = phi i64 [ %4, %.thread212.i ], [ %.pre154, %._crit_edge153 ] ; 2 uses
+  %i.iz = phi i64 [ %8, %.thread212.i ], [ %.pre154, %._crit_edge153 ] ; 2 uses
   %i.ja = phi ptr [ %.sroa.9145.0..sroa_idx.i, %.thread212.i ], [ %.phi.trans.insert204.i, %._crit_edge153 ] ; 2 uses
   %i.jb = phi ptr [ %i.iw, %.thread212.i ], [ %i.ix, %._crit_edge153 ] ; 2 uses
   %.not.i81.i = icmp eq i64 %i.iz, -1
@@ -1375,7 +1379,7 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs7ewmRfXve8r_4http3uri3UriECsgZAIVb0XKpv_9ssservice.exit.i, %bb.af, %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.9117.i)
-  %.sroa.0114.0.copyload.i = load ptr, ptr %i.bm, align 8, !noalias !67110 ; 4 uses
+  %.sroa.0114.0.copyload.i = load i64, ptr %i.bm, align 8, !noalias !67110 ; 2 uses
   %.sroa.5115.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 952
   %.sroa.5115.0.copyload.i = load ptr, ptr %.sroa.5115.0..sroa_idx.i, align 8, !noalias !67110 ; 4 uses
   %.sroa.9117.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 960
@@ -1394,6 +1398,7 @@ bb.o:                                             ; preds = %_RINvNtCsf3Ta7LF998
   br i1 %or.cond.i.i.i.i, label %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB6_4body8incoming8IncomingEINtNtBY_8response8ResponseB1x_EE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i, label %bb.p
 
 _RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB6_4body8incoming8IncomingEINtNtBY_8response8ResponseB1x_EE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i: ; preds = %bb.o
+  %3 = bitcast i64 %.sroa.0114.0.copyload.i to b64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(248) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(248) %.sroa.9117.i, i64 248, i1 false), !noalias !67110
   br label %.thread.i
 
@@ -1426,6 +1431,7 @@ bb.r:                                             ; preds = %_RNvNtCsgCecv3eZDcN
 
 _RINvNtNtCsczhfDQ1qNkX_5tokio4sync7oneshot7channelINtNtCsf3Ta7LF998c_4core6result6ResultINtNtCs7ewmRfXve8r_4http8response8ResponseNtNtNtCsaI3lGUjttVO_5hyper4body8incoming8IncomingEINtNtNtB29_6client8dispatch12TrySendErrorINtNtB1s_7request7RequestB23_EEEECsgZAIVb0XKpv_9ssservice.exit.i.i.i: ; preds = %_RNvNtCsgCecv3eZDcN_5alloc5boxed14box_new_uninit.exit.i.i.i.i
   %i.cp = getelementptr inbounds nuw i8, ptr %i.bl, i64 8
+  %4 = inttoptr i64 %.sroa.0114.0.copyload.i to ptr ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !67120)
   call void @llvm.experimental.noalias.scope.decl(metadata !67121)
   %i.cq = load ptr, ptr %i.cp, align 8, !alias.scope !67122, !noalias !67110, !nonnull !177, !noundef !177 ; 4 uses
@@ -1526,7 +1532,7 @@ _RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !67119
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(248) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(248) %.sroa.9117.i, i64 248, i1 false), !noalias !67110
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !67131
-  store ptr %.sroa.0114.0.copyload.i, ptr %i.s, align 8, !noalias !67132
+  store ptr %4, ptr %i.s, align 8, !noalias !67132
   %.sroa.535.0..sroa_idx.i.i20.i = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   store ptr %.sroa.5115.0.copyload.i, ptr %.sroa.535.0..sroa_idx.i.i20.i, align 8, !noalias !67133
   %.sroa.9117.8..sroa.535.0..sroa_idx.i.i20.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.s, i64 16
@@ -1539,6 +1545,7 @@ _RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4
   store ptr %i.cl, ptr %.sroa.1039.272..sroa.5.0..sroa_idx3.i.sroa_idx.i.i.i, align 8, !noalias !67132
   call fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8CallbackINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtBI_4body8incoming8IncomingEINtNtB1w_8response8ResponseB25_EEECsgZAIVb0XKpv_9ssservice(ptr noalias nofree noundef align 8 dereferenceable(24) %.sroa.4.0..sroa_idx1.i26.i.i.i) #52, !noalias !67131
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !67131
+  %5 = bitcast ptr %4 to b64
   br label %.thread.i
 
 bb.ae:                                            ; preds = %bb.v
@@ -1548,7 +1555,7 @@ bb.ae:                                            ; preds = %bb.v
   %i.dr = call fastcc noundef nonnull ptr @_RNvMNtNtNtCsczhfDQ1qNkX_5tokio4sync4mpsc4listINtB2_2TxINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8EnvelopeINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtBX_4body8incoming8IncomingEINtNtB1L_8response8ResponseB2k_EEE10find_blockCsgZAIVb0XKpv_9ssservice(ptr noundef nonnull align 8 %i.do, i64 noundef %i.dq) #52, !noalias !67134 ; 2 uses
   %i.ds = and i64 %i.dq, 31                       ; 2 uses
   %i.dt = getelementptr inbounds nuw [288 x i8], ptr %i.dr, i64 %i.ds ; 6 uses
-  store ptr %.sroa.0114.0.copyload.i, ptr %i.dt, align 8, !noalias !67135
+  store ptr %4, ptr %i.dt, align 8, !noalias !67135
   %.sroa.530.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.dt, i64 8
   store ptr %.sroa.5115.0.copyload.i, ptr %.sroa.530.0..sroa_idx.i.i.i, align 8, !noalias !67133
   %.sroa.9117.8..sroa.530.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.dt, i64 16
@@ -1568,10 +1575,10 @@ bb.ae:                                            ; preds = %bb.v
 
 .thread.i:                                        ; preds = %bb.ae, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB8_4body8incoming8IncomingEINtNtB10_8response8ResponseB1z_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB6_4body8incoming8IncomingEINtNtBY_8response8ResponseB1x_EE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i
   %.sroa.5.1.i.i = phi ptr [ %.sroa.5115.0.copyload.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB6_4body8incoming8IncomingEINtNtBY_8response8ResponseB1x_EE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ %i.cl, %bb.ae ], [ %.sroa.5115.0.copyload.i, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB8_4body8incoming8IncomingEINtNtB10_8response8ResponseB1z_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ]
-  %.sroa.0.0.i.i = phi ptr [ %.sroa.0114.0.copyload.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB6_4body8incoming8IncomingEINtNtBY_8response8ResponseB1x_EE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ inttoptr (i64 -1 to ptr), %bb.ae ], [ %.sroa.0114.0.copyload.i, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB8_4body8incoming8IncomingEINtNtB10_8response8ResponseB1z_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i = phi b64 [ %3, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB6_4body8incoming8IncomingEINtNtBY_8response8ResponseB1x_EE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ -1, %bb.ae ], [ %5, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtB8_4body8incoming8IncomingEINtNtB10_8response8ResponseB1z_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9117.i)
   %i.dy = getelementptr inbounds nuw i8, ptr %1, i64 1216 ; 2 uses
-  store ptr %.sroa.0.0.i.i, ptr %i.dy, align 8, !noalias !67110
+  store b64 %.sroa.0.0.i.i, ptr %i.dy, align 8, !noalias !67110
   %.sroa.6109.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1224
   store ptr %.sroa.5.1.i.i, ptr %.sroa.6109.0..sroa_idx.i, align 8, !noalias !67110
   %.sroa.7110.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1232
@@ -1580,7 +1587,7 @@ bb.ae:                                            ; preds = %bb.v
   store i8 0, ptr %.sroa.9112.0..sroa_idx.i, align 8, !noalias !67110
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i.sroa.7.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.sroa.0.i.i)
-  %3 = ptrtoint ptr %.sroa.0.0.i.i to i64
+  %6 = bitcast b64 %.sroa.0.0.i.i to i64
   br label %bb.ao
 
 bb.af:                                            ; preds = %bb.n
@@ -1728,7 +1735,7 @@ bb.an:                                            ; preds = %bb.am
 
 bb.ao:                                            ; preds = %._crit_edge, %.thread.i
   %i.fr = phi ptr [ %i.bi, %.thread.i ], [ %i.bh, %._crit_edge ] ; 2 uses
-  %i.fs = phi i64 [ %3, %.thread.i ], [ %.pre150, %._crit_edge ] ; 2 uses
+  %i.fs = phi i64 [ %6, %.thread.i ], [ %.pre150, %._crit_edge ] ; 2 uses
   %i.ft = phi ptr [ %.sroa.9112.0..sroa_idx.i, %.thread.i ], [ %.phi.trans.insert.i, %._crit_edge ] ; 2 uses
   %i.fu = phi ptr [ %i.dy, %.thread.i ], [ %i.fq, %._crit_edge ] ; 2 uses
   %.not.i.i = icmp eq i64 %i.fs, -1
@@ -2067,6 +2074,7 @@ _RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7
   store ptr %i.hj, ptr %.sroa.1013.272..sroa.5.0..sroa_idx3.i.sroa_idx.i.i.i, align 8, !noalias !67181
   call fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8CallbackINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtBI_4body8incoming8IncomingEINtNtB1w_8response8ResponseB25_EEECsgZAIVb0XKpv_9ssservice(ptr noalias nofree noundef align 8 dereferenceable(24) %.sroa.4.0..sroa_idx1.i25.i.i.i) #52, !noalias !67180
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !67180
+  %7 = bitcast ptr %.sroa.0147.0.copyload.i to b64
   br label %.thread212.i
 
 bb.bx:                                            ; preds = %bb.bo
@@ -2096,10 +2104,10 @@ bb.bx:                                            ; preds = %bb.bo
 
 .thread212.i:                                     ; preds = %bb.bx, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtBa_4body8incoming8IncomingEINtNtB1c_8response8ResponseB1L_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i
   %.sroa.4.0.i.i = phi ptr [ %i.hj, %bb.bx ], [ %.sroa.4148.0.copyload.i, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtBa_4body8incoming8IncomingEINtNtB1c_8response8ResponseB1L_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ]
-  %storemerge.i.i.i = phi ptr [ inttoptr (i64 -1 to ptr), %bb.bx ], [ %.sroa.0147.0.copyload.i, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtBa_4body8incoming8IncomingEINtNtB1c_8response8ResponseB1L_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
+  %storemerge.i.i.i = phi b64 [ -1, %bb.bx ], [ %7, %_RNCNvMs_NtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB6_15UnboundedSenderINtNtCs7ewmRfXve8r_4http7request7RequestNtNtNtBa_4body8incoming8IncomingEINtNtB1c_8response8ResponseB1L_EE8try_sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7150.i)
   %i.iu = getelementptr inbounds nuw i8, ptr %1, i64 1216 ; 2 uses
-  store ptr %storemerge.i.i.i, ptr %i.iu, align 8, !noalias !67110
+  store b64 %storemerge.i.i.i, ptr %i.iu, align 8, !noalias !67110
   %.sroa.6142.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1224
   store ptr %.sroa.4.0.i.i, ptr %.sroa.6142.0..sroa_idx.i, align 8, !noalias !67110
   %.sroa.7143.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 1232
@@ -2108,7 +2116,7 @@ bb.bx:                                            ; preds = %bb.bo
   store i8 0, ptr %.sroa.9145.0..sroa_idx.i, align 8, !noalias !67110
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.i59.sroa.7.i)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7.sroa.0.i60.i)
-  %4 = ptrtoint ptr %storemerge.i.i.i to i64
+  %8 = bitcast b64 %storemerge.i.i.i to i64
   br label %bb.ca
 
 bb.by:                                            ; preds = %bb.e
@@ -2132,7 +2140,7 @@ bb.bz:                                            ; preds = %bb.by
 
 bb.ca:                                            ; preds = %._crit_edge151, %.thread212.i
   %i.iw = phi ptr [ %i.bi, %.thread212.i ], [ %i.bh, %._crit_edge151 ] ; 2 uses
-  %i.ix = phi i64 [ %4, %.thread212.i ], [ %.pre152, %._crit_edge151 ] ; 2 uses
+  %i.ix = phi i64 [ %8, %.thread212.i ], [ %.pre152, %._crit_edge151 ] ; 2 uses
   %i.iy = phi ptr [ %.sroa.9145.0..sroa_idx.i, %.thread212.i ], [ %.phi.trans.insert204.i, %._crit_edge151 ] ; 2 uses
   %i.iz = phi ptr [ %i.iu, %.thread212.i ], [ %i.iv, %._crit_edge151 ] ; 2 uses
   %.not.i81.i = icmp eq i64 %i.ix, -1
@@ -2535,7 +2543,7 @@ bb.di:                                            ; preds = %bb.dz, %_RINvNtCsf3
   %i.px = getelementptr inbounds nuw i8, ptr %1, i64 3570
   store i8 0, ptr %i.px, align 2, !noalias !76166
   %i.py = getelementptr inbounds nuw i8, ptr %1, i64 6032
-  %.sroa.0679.0.copyload.i = load ptr, ptr %i.py, align 8, !noalias !76166 ; 4 uses
+  %.sroa.0679.0.copyload.i = load i64, ptr %i.py, align 8, !noalias !76166 ; 2 uses
   %.sroa.5680.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 6040
   %.sroa.5680.0.copyload.i = load ptr, ptr %.sroa.5680.0..sroa_idx.i, align 8, !noalias !76166 ; 4 uses
   %.sroa.9682.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 6048
@@ -2557,6 +2565,7 @@ bb.di:                                            ; preds = %bb.dz, %_RINvNtCsf3
   br i1 %or.cond.i.i.i.i, label %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i, label %bb.dj
 
 _RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i: ; preds = %bb.di
+  %3 = bitcast i64 %.sroa.0679.0.copyload.i to b64
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(208) %.sroa.9682.i, i64 208, i1 false), !alias.scope !76316, !noalias !76317
   br label %.thread893.i
 
@@ -2588,6 +2597,7 @@ bb.dl:                                            ; preds = %_RNvNtCsgCecv3eZDcN
   unreachable
 
 _RINvNtNtCsczhfDQ1qNkX_5tokio4sync7oneshot7channelINtNtCsf3Ta7LF998c_4core6result6ResultINtNtCs7ewmRfXve8r_4http8response8ResponseNtNtNtCsaI3lGUjttVO_5hyper4body8incoming8IncomingENtNtB29_5error5ErrorEECsgZAIVb0XKpv_9ssservice.exit.i.i.i: ; preds = %_RNvNtCsgCecv3eZDcN_5alloc5boxed14box_new_uninit.exit.i.i.i.i
+  %4 = inttoptr i64 %.sroa.0679.0.copyload.i to ptr ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !76320)
   call void @llvm.experimental.noalias.scope.decl(metadata !76321)
   %i.qi = load ptr, ptr %.sroa.2356.0..sroa_idx.i, align 8, !alias.scope !76322, !noalias !76166, !nonnull !177, !noundef !177 ; 4 uses
@@ -2688,7 +2698,7 @@ _RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !76324
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(208) %.sroa.9682.i, i64 208, i1 false), !alias.scope !76316, !noalias !76317
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !76333
-  store ptr %.sroa.0679.0.copyload.i, ptr %i.p, align 8, !noalias !76334
+  store ptr %4, ptr %i.p, align 8, !noalias !76334
   %.sroa.534.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   store ptr %.sroa.5680.0.copyload.i, ptr %.sroa.534.0..sroa_idx.i.i.i, align 8, !noalias !76335
   %.sroa.9682.8..sroa.534.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.p, i64 16
@@ -2701,6 +2711,7 @@ _RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4
   store ptr %i.qe, ptr %.sroa.1038.232..sroa.5.0..sroa_idx3.i.sroa_idx.i.i.i, align 8, !noalias !76334
   call fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8CallbackINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtB1w_8response8ResponseNtNtNtBI_4body8incoming8IncomingEEECsgZAIVb0XKpv_9ssservice(ptr noalias nofree noundef align 8 dereferenceable(24) %.sroa.4.0..sroa_idx1.i25.i.i.i) #52, !noalias !76336
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !76333
+  %5 = bitcast ptr %4 to b64
   br label %.thread893.i
 
 bb.dy:                                            ; preds = %bb.dp
@@ -2710,7 +2721,7 @@ bb.dy:                                            ; preds = %bb.dp
   %i.rj = call fastcc noundef nonnull ptr @_RNvMNtNtNtCsczhfDQ1qNkX_5tokio4sync4mpsc4listINtB2_2TxINtNtNtCsaI3lGUjttVO_5hyper6client8dispatch8EnvelopeINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtB1L_8response8ResponseNtNtNtBX_4body8incoming8IncomingEEE10find_blockCsgZAIVb0XKpv_9ssservice(ptr noundef nonnull align 8 %i.rg, i64 noundef %i.ri) #52, !noalias !76337 ; 2 uses
   %i.rk = and i64 %i.ri, 31                       ; 2 uses
   %i.rl = getelementptr inbounds nuw [248 x i8], ptr %i.rj, i64 %i.rk ; 6 uses
-  store ptr %.sroa.0679.0.copyload.i, ptr %i.rl, align 8, !noalias !76338
+  store ptr %4, ptr %i.rl, align 8, !noalias !76338
   %.sroa.529.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.rl, i64 8
   store ptr %.sroa.5680.0.copyload.i, ptr %.sroa.529.0..sroa_idx.i.i.i, align 8, !noalias !76339
   %.sroa.9682.8..sroa.529.0..sroa_idx.i.i.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.rl, i64 16
@@ -2730,11 +2741,11 @@ bb.dy:                                            ; preds = %bb.dp
 
 .thread893.i:                                     ; preds = %bb.dy, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE4sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i
   %.sroa.5.1.i.i = phi ptr [ %.sroa.5680.0.copyload.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ %i.qe, %bb.dy ], [ %.sroa.5680.0.copyload.i, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE4sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ]
-  %.sroa.0.0.i.i = phi ptr [ %.sroa.0679.0.copyload.i, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ inttoptr (i64 -1 to ptr), %bb.dy ], [ %.sroa.0679.0.copyload.i, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE4sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ]
+  %.sroa.0.0.i.i = phi b64 [ %3, %_RNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB2_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtBY_8response8ResponseNtNtNtB6_4body8incoming8IncomingEE8can_sendCsgZAIVb0XKpv_9ssservice.exit.i.i.i ], [ -1, %bb.dy ], [ %5, %_RNCNvMNtNtCsaI3lGUjttVO_5hyper6client8dispatchINtB4_6SenderINtNtCs7ewmRfXve8r_4http7request7RequestINtNtCs9bnayhMRHjK_14http_body_util5empty5EmptyNtNtCsknai52m1gBp_5bytes5bytes5BytesEEINtNtB10_8response8ResponseNtNtNtB8_4body8incoming8IncomingEE4sends_0CsgZAIVb0XKpv_9ssservice.exit.i.i.i ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(208) %.sroa.8675.i, ptr noundef nonnull align 8 dereferenceable(208) %.sroa.7.i.i, i64 208, i1 false), !noalias !76166
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.7.i.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.9682.i)
-  store ptr %.sroa.0.0.i.i, ptr %i.lo, align 8, !noalias !76166
+  store b64 %.sroa.0.0.i.i, ptr %i.lo, align 8, !noalias !76166
   %.sroa.7674.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 3584
   store ptr %.sroa.5.1.i.i, ptr %.sroa.7674.0..sroa_idx.i, align 8, !noalias !76166
   %.sroa.8675.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 3592

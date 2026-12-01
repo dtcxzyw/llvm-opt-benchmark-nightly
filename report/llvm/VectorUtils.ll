@@ -205,7 +205,7 @@ _ZN4llvm8dyn_castIN4mlir25VectorTransferOpInterfaceENS1_9OperationEEEDcRT0_.exit
 
 bb.c:                                             ; preds = %_ZN4llvm8dyn_castIN4mlir25VectorTransferOpInterfaceENS1_9OperationEEEDcRT0_.exit
   %i.f = call ptr @_ZN4mlir25VectorTransferOpInterface13getVectorTypeEv(ptr noundef nonnull align 8 dereferenceable(16) %4) #17
-  %10 = ptrtoint ptr %i.f to i64
+  %10 = bitcast ptr %i.f to b64
   br label %.critedge16
 
 bb.d:                                             ; preds = %_ZN4llvm8dyn_castIN4mlir25VectorTransferOpInterfaceENS1_9OperationEEEDcRT0_.exit
@@ -265,7 +265,11 @@ bb.j:                                             ; preds = %bb.d
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 144
   %.sroa.0.0.copyload.i.i.i.i.i.i17 = load ptr, ptr %i.x, align 8, !tbaa !22
   %i.y = icmp eq ptr %.sroa.0.0.copyload.i.i.i.i.i.i17, @_ZN4mlir6detail14TypeIDResolverINS_10VectorTypeEvE2idE
-  br i1 %i.y, label %.critedge16, label %.critedge
+  br i1 %i.y, label %11, label %.critedge
+
+11:                                               ; preds = %bb.j
+  %12 = bitcast i64 %i.u to b64
+  br label %.critedge16
 
 bb.k:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #17
@@ -299,9 +303,9 @@ _ZN4mlir18InFlightDiagnosticD2Ev.exit19:          ; preds = %bb.m, %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #17
   br label %.critedge
 
-.critedge16:                                      ; preds = %bb.j, %bb.c
-  %storemerge = phi i64 [ %10, %bb.c ], [ %i.u, %bb.j ]
-  store i64 %storemerge, ptr %3, align 8
+.critedge16:                                      ; preds = %11, %bb.c
+  %storemerge = phi b64 [ %12, %11 ], [ %10, %bb.c ]
+  store b64 %storemerge, ptr %3, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #17
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #17
   %i.ag = call { ptr, i64 } @_ZNK4mlir10VectorType8getShapeEv(ptr noundef nonnull align 8 dereferenceable(8) %3) #17 ; 2 uses

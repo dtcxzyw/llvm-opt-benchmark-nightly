@@ -205,7 +205,7 @@ _ZN5ImGui19FindRenderedTextEndEPKcS1_.exit:       ; preds = %.critedge2.i, %bb.c
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %_ZN5ImGui19FindRenderedTextEndEPKcS1_.exit
-  %12 = load i64, ptr %6, align 4, !tbaa !86
+  %12 = load <2 x float>, ptr %6, align 4, !tbaa !86
   br label %bb.h
 
 bb.e:                                             ; preds = %_ZN5ImGui19FindRenderedTextEndEPKcS1_.exit
@@ -216,7 +216,7 @@ bb.e:                                             ; preds = %_ZN5ImGui19FindRend
 
 bb.f:                                             ; preds = %bb.e
   %.sroa.0.4.vec.insert.i = insertelement <2 x float> <float 0.000000e+00, float poison>, float %i.k, i64 1
-  br label %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit
+  br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
   %i.m = getelementptr inbounds nuw i8, ptr %i.b, i64 4384
@@ -227,23 +227,17 @@ bb.g:                                             ; preds = %bb.e
   %i.q = fptosi float %i.p to i32
   %i.r = sitofp i32 %i.q to float
   %.sroa.0.0.vec.insert.i = insertelement <2 x float> %i.o, float %i.r, i64 0
-  br label %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit
-
-_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit:            ; preds = %bb.f, %bb.g
-  %.sroa.0.0.i = phi <2 x float> [ %.sroa.0.4.vec.insert.i, %bb.f ], [ %.sroa.0.0.vec.insert.i, %bb.g ]
-  %13 = bitcast <2 x float> %.sroa.0.0.i to i64
   br label %bb.h
 
-bb.h:                                             ; preds = %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit, %bb.d
-  %storemerge = phi i64 [ %12, %bb.d ], [ %13, %_ZN5ImGui12CalcTextSizeEPKcS1_bf.exit ] ; 2 uses
-  store i64 %storemerge, ptr %7, align 8
-  %14 = trunc i64 %storemerge to i32
-  %15 = bitcast i32 %14 to float
+bb.h:                                             ; preds = %bb.g, %bb.f, %bb.d
+  %storemerge = phi <2 x float> [ %12, %bb.d ], [ %.sroa.0.4.vec.insert.i, %bb.f ], [ %.sroa.0.0.vec.insert.i, %bb.g ] ; 2 uses
+  store <2 x float> %storemerge, ptr %7, align 8
+  %13 = extractelement <2 x float> %storemerge, i64 0
   %i.s = load float, ptr %2, align 4, !tbaa !269
   %i.t = load float, ptr %1, align 4, !tbaa !269
   %i.u = fsub float %i.s, %i.t
-  %16 = fcmp olt float %i.u, %15
-  br i1 %16, label %bb.i, label %bb.k
+  %14 = fcmp ogt float %13, %i.u
+  br i1 %14, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %bb.h
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 56

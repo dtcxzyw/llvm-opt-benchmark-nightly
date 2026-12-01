@@ -204,21 +204,26 @@ bb.g:                                             ; preds = %bb.f
   %i.ah = load ptr, ptr %i.o, align 8, !noalias !182
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 40
   %i.aj = load i64, ptr %i.ai, align 8, !noalias !182
-  br label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a
+  %4 = inttoptr i64 %i.aj to ptr
+  br label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i
 
 bb.h:                                             ; preds = %bb.f
   %.sroa.3.0..sroa_idx.i7.i = getelementptr inbounds nuw i8, ptr %i.t, i64 8
   %.sroa.3.0.copyload.i8.i = load ptr, ptr %.sroa.3.0..sroa_idx.i7.i, align 8, !noalias !182
-  %4 = ptrtoint ptr %.sroa.3.0.copyload.i8.i to i64
+  br label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i
+
+_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i: ; preds = %bb.h, %bb.g
+  %.sroa.3.0.i2.i = phi ptr [ %.sroa.3.0.copyload.i8.i, %bb.h ], [ %4, %bb.g ]
+  %5 = bitcast ptr %.sroa.3.0.i2.i to b64
   br label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a
 
 bb.i:                                             ; preds = %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit.i
-  %5 = load i64, ptr %i.s, align 8, !noalias !182
+  %6 = load b64, ptr %i.s, align 8, !noalias !182
   br label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a
 
-_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a: ; preds = %bb.i, %bb.h, %bb.g
-  %storemerge.i = phi i64 [ %5, %bb.i ], [ %4, %bb.h ], [ %i.aj, %bb.g ]
-  %6 = inttoptr i64 %storemerge.i to ptr
+_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a: ; preds = %bb.i, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i
+  %storemerge.i = phi b64 [ %6, %bb.i ], [ %5, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i ]
+  %7 = bitcast b64 %storemerge.i to i64
   br label %_ZN2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE15double_iteratordeEv.exit
 
 bb.j:                                             ; preds = %_ZN2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE15double_iteratorneERKSB_.exit.thread
@@ -231,24 +236,25 @@ bb.k:                                             ; preds = %bb.j
   %i.am = load ptr, ptr %i.o, align 8, !noalias !182
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 40
   %i.ao = load i64, ptr %i.an, align 8, !noalias !182
-  %7 = inttoptr i64 %i.ao to ptr
   br label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit18.i
 
 bb.l:                                             ; preds = %bb.j
   %.sroa.3.0..sroa_idx.i16.i = getelementptr inbounds nuw i8, ptr %i.t, i64 8
   %.sroa.3.0.copyload.i17.i = load ptr, ptr %.sroa.3.0..sroa_idx.i16.i, align 8, !noalias !182
+  %8 = ptrtoint ptr %.sroa.3.0.copyload.i17.i to i64
   br label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit18.i
 
 _ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit18.i: ; preds = %bb.l, %bb.k
-  %.sroa.3.0.i11.i = phi ptr [ %.sroa.3.0.copyload.i17.i, %bb.l ], [ %7, %bb.k ]
+  %.sroa.3.0.i11.i = phi i64 [ %8, %bb.l ], [ %i.ao, %bb.k ]
   %i.ap = load i64, ptr %i.p, align 8, !noalias !183
   %i.aq = inttoptr i64 %i.ap to ptr
   br label %_ZN2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE15double_iteratordeEv.exit
 
 _ZN2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE15double_iteratordeEv.exit: ; preds = %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit18.i
   %.sroa.5.0 = phi ptr [ %.sroa.3.0.i.i, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a ], [ %i.aq, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit18.i ]
-  %.sroa.0.0 = phi ptr [ %6, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a ], [ %.sroa.3.0.i11.i, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit18.i ]
-  %.not31 = icmp eq ptr %.sroa.5.0, %.sroa.0.0    ; 3 uses
+  %.sroa.0.0 = phi i64 [ %7, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit9.i.a ], [ %.sroa.3.0.i11.i, %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratordeEv.exit18.i ]
+  %9 = inttoptr i64 %.sroa.0.0 to ptr
+  %.not31 = icmp eq ptr %.sroa.5.0, %9            ; 3 uses
   br i1 %.not31, label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratorneERKSB_.exit.i, label %_ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratorneERKSB_.exit.i._crit_edge
 
 _ZNK2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE8iteratorneERKSB_.exit.i: ; preds = %_ZN2v88internal8compiler13PersistentMapIPNS1_4NodeENS1_19WasmLoadElimination19FieldOrElementValueENS_4base4hashIS4_EEE15double_iteratordeEv.exit

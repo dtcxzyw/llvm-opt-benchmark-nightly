@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.b
           to label %bb.d unwind label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %3 = load i64, ptr %2, align 8, !tbaa !2119
+  %3 = load b64, ptr %2, align 8, !tbaa !2119
   br label %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit
 
 bb.e:                                             ; preds = %bb.c, %bb.b
@@ -215,8 +215,8 @@ bb.e:                                             ; preds = %bb.c, %bb.b
   resume { ptr, i32 } %i.f
 
 _ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit: ; preds = %bb.a, %bb.d
-  %storemerge = phi i64 [ %3, %bb.d ], [ 0, %bb.a ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !2119
+  %storemerge = phi b64 [ %3, %bb.d ], [ 0, %bb.a ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !2119
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #28
   ret void
 }
@@ -397,8 +397,8 @@ bb.m:                                             ; preds = %bb.l
           to label %bb.n unwind label %bb.o, !noalias !6472
 
 bb.n:                                             ; preds = %bb.m
-  %11 = load i64, ptr %6, align 8, !tbaa !2119, !noalias !6472
-  %12 = inttoptr i64 %11 to ptr
+  %11 = load b64, ptr %6, align 8, !tbaa !2119, !noalias !6472
+  %12 = bitcast b64 %11 to ptr
   br label %bb.p
 
 bb.o:                                             ; preds = %bb.m, %bb.l
@@ -459,8 +459,8 @@ bb.u:                                             ; preds = %bb.t
           to label %bb.v unwind label %bb.w, !noalias !6474
 
 bb.v:                                             ; preds = %bb.u
-  %13 = load i64, ptr %5, align 8, !tbaa !2119, !noalias !6474
-  %14 = inttoptr i64 %13 to ptr
+  %13 = load b64, ptr %5, align 8, !tbaa !2119, !noalias !6474
+  %14 = bitcast b64 %13 to ptr
   br label %bb.x
 
 bb.w:                                             ; preds = %bb.u, %bb.t
@@ -626,7 +626,7 @@ _ZNK6duckdb10unique_ptrINS_9DataChunkESt14default_deleteIS1_ELb1EEptEv.exit: ; p
   %.not44 = icmp ult i64 %.0164, %i.dn
   br i1 %.not44, label %bb.an, label %.critedge46
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ae, %bb.ag, %bb.s, %bb.k, %bb.i, %bb.q, %bb.aa, %bb.ac
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ae, %bb.ag, %bb.k, %bb.s, %bb.i, %bb.q, %bb.aa, %bb.ac
   %lpad.loopexit.split-lp298 = landingpad { ptr, i32 }
           cleanup
   br label %.body
@@ -871,8 +871,8 @@ _ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit90: ; pred
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #28
   br label %_ZStneINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EEbRKSt6vectorIT_T0_ESC_.exit.thread
 
-.body:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.al, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i, %bb.w, %bb.o, %.body72
-  %.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn.pn, %.body72 ], [ %i.cb, %bb.w ], [ %i.bp, %bb.o ], [ %i.dd, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %.pn9.i.i, %bb.al ], [ %i.dd, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i ], [ %lpad.loopexit.split-lp298, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+.body:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w, %bb.o, %bb.al, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i, %.body72
+  %.pn.pn.pn.pn = phi { ptr, i32 } [ %i.dd, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i ], [ %.pn.pn, %.body72 ], [ %i.bp, %bb.o ], [ %i.cb, %bb.w ], [ %i.dd, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i ], [ %.pn9.i.i, %bb.al ], [ %lpad.loopexit.split-lp298, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev(ptr noundef nonnull align 8 dereferenceable(8) %8) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #28
   call void @_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev(ptr noundef nonnull align 8 dereferenceable(8) %7) #28
@@ -1275,7 +1275,7 @@ bb.a:
   %3 = alloca %"class.duckdb::vector", align 8    ; 8 uses
   %4 = alloca %"class.duckdb::unique_ptr", align 8 ; 9 uses
   %5 = alloca %"struct.duckdb::ColumnDataAppendState", align 8 ; 16 uses
-  %6 = alloca %"class.duckdb::unique_ptr.1763", align 8 ; 10 uses
+  %6 = alloca %"class.duckdb::unique_ptr.1763", align 8 ; 9 uses
   %7 = alloca %"class.duckdb::unique_ptr.1556", align 8 ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 200 ; 2 uses
   %i.b = load i8, ptr %i.a, align 8, !tbaa !1383, !range !1330, !noundef !1188
@@ -1375,7 +1375,7 @@ bb.i:                                             ; preds = %_ZN6duckdb9make_uni
   invoke void @_ZN6duckdb20ColumnDataCollection16InitializeAppendERNS_21ColumnDataAppendStateE(ptr noundef nonnull align 8 dereferenceable(112) %i.x, ptr noundef nonnull align 8 dereferenceable(88) %5)
           to label %.preheader unwind label %bb.p
 
-.preheader:                                       ; preds = %bb.i, %.preheader.backedge
+.preheader:                                       ; preds = %bb.i, %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #28
   call void @llvm.experimental.noalias.scope.decl(metadata !6540)
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #28, !noalias !6540
@@ -1392,8 +1392,7 @@ bb.i:                                             ; preds = %_ZN6duckdb9make_uni
 
 _ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit.thread.a: ; preds = %.noexc
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #28, !noalias !6540
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #28
-  br label %.loopexit
+  br label %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit.thread
 
 bb.j:                                             ; preds = %.noexc
   %i.ac = invoke noundef ptr @_ZNK6duckdb10unique_ptrINS_9DataChunkESt14default_deleteIS1_ELb1EEptEv(ptr noundef nonnull align 8 dereferenceable(8) %2)
@@ -1411,12 +1410,15 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   br label %.body
 
 bb.m:                                             ; preds = %bb.k
-  %8 = load i64, ptr %2, align 8, !tbaa !2119, !noalias !6540 ; 3 uses
-  store i64 %8, ptr %6, align 8, !tbaa !2119, !alias.scope !6540
+  %8 = load ptr, ptr %2, align 8, !tbaa !2119, !noalias !6540 ; 2 uses
+  store ptr %8, ptr %6, align 8, !tbaa !2119, !alias.scope !6540
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #28, !noalias !6540
-  %.not = icmp eq i64 %8, 0
-  %9 = inttoptr i64 %8 to ptr
-  br i1 %.not, label %bb.v, label %bb.n
+  %.not = icmp eq ptr %8, null
+  br i1 %.not, label %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit.thread, label %bb.n
+
+_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit.thread: ; preds = %bb.m, %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit.thread.a
+  call void @llvm.lifetime.end.p0(ptr nonnull %6) #28
+  br label %.loopexit
 
 bb.n:                                             ; preds = %bb.m
   %i.ae = invoke noundef ptr @_ZNK6duckdb10unique_ptrINS_9DataChunkESt14default_deleteIS1_ELb1EEptEv(ptr noundef nonnull align 8 dereferenceable(8) %6)
@@ -1425,8 +1427,8 @@ bb.n:                                             ; preds = %bb.m
 bb.o:                                             ; preds = %bb.n
   %i.af = getelementptr inbounds nuw i8, ptr %i.ae, i64 24
   %i.ag = load i64, ptr %i.af, align 8, !tbaa !1199
-  %10 = icmp ne i64 %i.ag, 0                      ; 2 uses
-  br i1 %10, label %bb.s, label %thread-pre-split
+  %.not28 = icmp eq i64 %i.ag, 0                  ; 2 uses
+  br i1 %.not28, label %bb.v, label %bb.s
 
 bb.p:                                             ; preds = %bb.i, %_ZN6duckdb9make_uniqINS_20ColumnDataCollectionEJRNS_9AllocatorERNS_6vectorINS_11LogicalTypeELb1ESaIS5_EEEEEENS_17TemplatedUniqueIfIT_Lb1EE25templated_unique_single_tEDpOT0_.exit
   %i.ah = landingpad { ptr, i32 }
@@ -1454,37 +1456,28 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.t
   invoke void @_ZN6duckdb20ColumnDataCollection6AppendERNS_21ColumnDataAppendStateERNS_9DataChunkE(ptr noundef nonnull align 8 dereferenceable(112) %i.ak, ptr noundef nonnull align 8 dereferenceable(88) %5, ptr noundef nonnull align 8 dereferenceable(72) %i.al)
-          to label %thread-pre-split unwind label %bb.r
+          to label %bb.v unwind label %bb.r
 
-thread-pre-split:                                 ; preds = %bb.o, %bb.u
-  %.pr = load ptr, ptr %6, align 8, !tbaa !2119
-  br label %bb.v
-
-bb.v:                                             ; preds = %thread-pre-split, %bb.m
-  %11 = phi ptr [ %.pr, %thread-pre-split ], [ %9, %bb.m ] ; 3 uses
-  %.0 = phi i1 [ %10, %thread-pre-split ], [ false, %bb.m ] ; 2 uses
-  %.not.i11 = icmp eq ptr %11, null
+bb.v:                                             ; preds = %bb.u, %bb.o
+  %.pr = load ptr, ptr %6, align 8, !tbaa !2119   ; 3 uses
+  %.not.i11 = icmp eq ptr %.pr, null
   br i1 %.not.i11, label %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit, label %_ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit.i
 
 _ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit.i: ; preds = %bb.v
-  call void @_ZN6duckdb9DataChunkD1Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %11) #28
-  call void @_ZdlPv(ptr noundef nonnull %11) #40
-  call void @llvm.lifetime.end.p0(ptr nonnull %6) #28
-  br i1 %.0, label %.preheader.backedge, label %.loopexit
+  call void @_ZN6duckdb9DataChunkD1Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %.pr) #28
+  call void @_ZdlPv(ptr noundef nonnull %.pr) #40
+  br label %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit
 
-_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit: ; preds = %bb.v
+_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit: ; preds = %bb.v, %_ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #28
-  br i1 %.0, label %.preheader.backedge, label %.loopexit
-
-.preheader.backedge:                              ; preds = %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit, %_ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit.i
-  br label %.preheader
+  br i1 %.not28, label %.loopexit, label %.preheader
 
 .body:                                            ; preds = %bb.q, %bb.l, %bb.r
   %.pn = phi { ptr, i32 } [ %i.aj, %bb.r ], [ %i.ai, %bb.q ], [ %i.ad, %bb.l ]
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #28
   br label %bb.ae
 
-.loopexit:                                        ; preds = %_ZNKSt14default_deleteIN6duckdb9DataChunkEEclEPS1_.exit.i, %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit, %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit.thread.a
+.loopexit:                                        ; preds = %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit, %_ZNSt10unique_ptrIN6duckdb9DataChunkESt14default_deleteIS1_EED2Ev.exit.thread
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #28
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 9
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 16

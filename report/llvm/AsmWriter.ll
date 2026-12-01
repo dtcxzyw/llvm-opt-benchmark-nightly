@@ -205,14 +205,14 @@ bb.d:                                             ; preds = %_ZN4llvm11raw_ostre
   br label %.loopexit
 
 .lr.ph74:                                         ; preds = %bb.d, %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit73
-  %.sroa.016.073 = phi i1 [ false, %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit73 ], [ true, %bb.d ]
-  %storemerge72 = phi ptr [ %i.cz, %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit73 ], [ %i.n, %bb.d ]
-  %i.q = load i64, ptr %storemerge72, align 8, !tbaa !131
+  %3 = phi ptr [ %i.cz, %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit73 ], [ %i.n, %bb.d ]
+  %.sroa.016.072 = phi i1 [ false, %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit73 ], [ true, %bb.d ]
+  %i.q = load i64, ptr %3, align 8, !tbaa !131
   %i.r = trunc i64 %i.q to i32
   %i.s = call { ptr, i64 } @_ZN4llvm5dwarf23OperationEncodingStringEj(i32 noundef %i.r) #26 ; 2 uses
   %i.t = extractvalue { ptr, i64 } %i.s, 0        ; 2 uses
   %i.u = extractvalue { ptr, i64 } %i.s, 1        ; 5 uses
-  br i1 %.sroa.016.073, label %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit, label %_ZN4llvm13ListSeparatorcvNS_9StringRefEEv.exit
+  br i1 %.sroa.016.072, label %_ZN4llvm11raw_ostreamlsENS_9StringRefE.exit, label %_ZN4llvm13ListSeparatorcvNS_9StringRefEEv.exit
 
 _ZN4llvm13ListSeparatorcvNS_9StringRefEEv.exit:   ; preds = %.lr.ph74
   %i.v = load ptr, ptr %i.a, align 8, !tbaa !53
@@ -392,7 +392,8 @@ _ZN4llvm11raw_ostreamlsENS_9StringRefE.exit73:    ; preds = %_ZN4llvm11raw_ostre
   %i.cx = call noundef i32 @_ZNK4llvm12DIExpression11ExprOperand7getSizeEv(ptr noundef nonnull align 8 dereferenceable(8) %2) #26
   %i.cy = zext i32 %i.cx to i64
   %i.cz = getelementptr inbounds nuw [8 x i8], ptr %i.cw, i64 %i.cy ; 3 uses
-  store ptr %i.cz, ptr %2, align 8
+  %4 = ptrtoint ptr %i.cz to i64
+  store i64 %4, ptr %2, align 8
   %.not65 = icmp eq ptr %i.cz, %i.p
   br i1 %.not65, label %._crit_edge, label %.lr.ph74
 

@@ -205,11 +205,12 @@ _ZNSt10unique_ptrIN5folly6detail17CancellationStateENS1_29CancellationStateToken
   %i.ba = getelementptr inbounds nuw i8, ptr %.val4, i64 8
   %i.bb = atomicrmw add ptr %i.ba, i64 8 monotonic, align 8, !noalias !10285 ; 0 uses
   %i.bc = ptrtoint ptr %.val4 to i64
+  %1 = bitcast i64 %i.bc to b64
   br label %_ZN5folly18CancellationSourceD2Ev.exit.thread
 
 _ZN5folly18CancellationSourceD2Ev.exit.thread:    ; preds = %_ZNSt10unique_ptrIN5folly6detail17CancellationStateENS1_29CancellationStateTokenDeleterEED2Ev.exit.i.i, %bb.m
-  %storemerge.i.i = phi i64 [ %i.bc, %_ZNSt10unique_ptrIN5folly6detail17CancellationStateENS1_29CancellationStateTokenDeleterEED2Ev.exit.i.i ], [ 0, %bb.m ]
-  store i64 %storemerge.i.i, ptr %0, align 8, !tbaa !87, !alias.scope !10286
+  %storemerge.i.i = phi b64 [ %1, %_ZNSt10unique_ptrIN5folly6detail17CancellationStateENS1_29CancellationStateTokenDeleterEED2Ev.exit.i.i ], [ 0, %bb.m ]
+  store b64 %storemerge.i.i, ptr %0, align 8, !tbaa !87, !alias.scope !10286
   br label %bb.n
 
 _ZN5folly18CancellationSourceD2Ev.exit:           ; preds = %bb.k, %bb.j

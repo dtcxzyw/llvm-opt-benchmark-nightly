@@ -205,10 +205,10 @@ bb.l:                                             ; preds = %bb.d
   %.sroa.0.0.copyload.i = load ptr, ptr %i.au, align 8 ; 3 uses
   %.not118 = icmp eq ptr %.sroa.0.0.copyload.i, null ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #33
-  %21 = load i64, ptr %4, align 8
-  %22 = ptrtoint ptr %.sroa.0.0.copyload.i to i64
-  %storemerge = select i1 %.not118, i64 %21, i64 %22
-  store i64 %storemerge, ptr %7, align 8
+  %21 = load b64, ptr %4, align 8
+  %22 = bitcast ptr %.sroa.0.0.copyload.i to b64
+  %storemerge = select i1 %.not118, b64 %21, b64 %22
+  store b64 %storemerge, ptr %7, align 8
   %i.av = getelementptr inbounds nuw i8, ptr %6, i64 112
   %.sroa.0.0.copyload.i63 = load i8, ptr %i.av, align 8 ; 2 uses
   %i.aw = icmp eq i8 %.sroa.0.0.copyload.i63, 2

@@ -205,7 +205,12 @@ _RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20li
   %i.hi = add i16 %i.hh, 1
   store i16 %i.hi, ptr %i.eo, align 2, !alias.scope !10380
   %.not.i38 = icmp eq i64 %i.hg, 0
-  br i1 %.not.i38, label %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionINtCsaSrGj5dYoxL_8thin_vec7ThinVecNtNtCskLngH8kgpZI_15ruff_python_ast9generated4StmtENCNvMNtB5_9statementBL_11parse_block0EB7_.exit.thread, label %bb.ab, !prof !63
+  br i1 %.not.i38, label %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionINtCsaSrGj5dYoxL_8thin_vec7ThinVecNtNtCskLngH8kgpZI_15ruff_python_ast9generated4StmtENCNvMNtB5_9statementBL_11parse_block0EB7_.exit.thread, label %2, !prof !63
+
+2:                                                ; preds = %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread
+  %3 = inttoptr i64 %i.hg to ptr
+  %4 = bitcast ptr %3 to b64
+  br label %bb.ab
 
 _RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionINtCsaSrGj5dYoxL_8thin_vec7ThinVecNtNtCskLngH8kgpZI_15ruff_python_ast9generated4StmtENCNvMNtB5_9statementBL_11parse_block0EB7_.exit.thread: ; preds = %bb.t, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread
   %.val.i = load i32, ptr %i.w, align 8, !alias.scope !10379, !noundef !17
@@ -213,12 +218,14 @@ _RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionIN
   call fastcc void @_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser31report_recursion_limit_exceededNtNtCs2MoD74u7shA_14ruff_text_size5range9TextRangeEB7_(ptr noalias noundef nonnull align 8 dereferenceable(464) %0, i32 noundef %.val.i, i32 noundef %.val7.i), !inline_history !10294
   br label %bb.ab
 
-bb.ab:                                            ; preds = %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionINtCsaSrGj5dYoxL_8thin_vec7ThinVecNtNtCskLngH8kgpZI_15ruff_python_ast9generated4StmtENCNvMNtB5_9statementBL_11parse_block0EB7_.exit.thread, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread
-  %.sroa.0.0.copyload.i = phi i64 [ ptrtoint (ptr @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER to i64), %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionINtCsaSrGj5dYoxL_8thin_vec7ThinVecNtNtCskLngH8kgpZI_15ruff_python_ast9generated4StmtENCNvMNtB5_9statementBL_11parse_block0EB7_.exit.thread ], [ %i.hg, %_RNvMs7_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_19RecoveryContextKind20list_terminator_kind.exit.i.thread ] ; 3 uses
-  store i64 %.sroa.0.0.copyload.i, ptr %i.i, align 8, !noalias !10379
+bb.ab:                                            ; preds = %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionINtCsaSrGj5dYoxL_8thin_vec7ThinVecNtNtCskLngH8kgpZI_15ruff_python_ast9generated4StmtENCNvMNtB5_9statementBL_11parse_block0EB7_.exit.thread, %2
+  %storemerge.i = phi b64 [ bitcast (i64 ptrtoint (ptr @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER to i64) to b64), %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser14with_recursionINtCsaSrGj5dYoxL_8thin_vec7ThinVecNtNtCskLngH8kgpZI_15ruff_python_ast9generated4StmtENCNvMNtB5_9statementBL_11parse_block0EB7_.exit.thread ], [ %4, %2 ] ; 3 uses
+  store b64 %storemerge.i, ptr %i.i, align 8, !noalias !10379
   call void @llvm.experimental.noalias.scope.decl(metadata !10403)
   %i.hj = load i8, ptr %i.z, align 4, !range !24, !alias.scope !10404, !noundef !17 ; 2 uses
   %i.hk = icmp eq i8 %i.hj, 16
+  %5 = bitcast b64 %storemerge.i to ptr
+  %6 = bitcast b64 %storemerge.i to i64
   br i1 %i.hk, label %bb.ac, label %.noexc40.thread
 
 bb.ac:                                            ; preds = %bb.ab
@@ -300,7 +307,7 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCskLngH8kgpZI_15ruff_python_ast5t
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.af, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCskLngH8kgpZI_15ruff_python_ast5token5TokenE8push_mutCsb6FLkjZuKG_18ruff_python_parser.exit.i.i.i45, %bb.ad, %.noexc40.thread
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.ig = icmp eq i64 %.sroa.0.0.copyload.i, ptrtoint (ptr @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER to i64)
+  %i.ig = icmp eq ptr %5, @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER
   br i1 %i.ig, label %common.resume, label %bb.ag, !prof !32
 
 bb.ag:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -340,7 +347,7 @@ _RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser9add_errorNtNtCs2M
   br label %bb.ai
 
 bb.ai:                                            ; preds = %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser9add_errorNtNtCs2MoD74u7shA_14ruff_text_size5range9TextRangeEB7_.exit, %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser9add_errorNtNtCs2MoD74u7shA_14ruff_text_size5range9TextRangeEB7_.exit39, %_RNvMNtNtCsb6FLkjZuKG_18ruff_python_parser6parser9statementNtB4_6Parser23parse_simple_statements.exit, %_RNvMNtNtCsb6FLkjZuKG_18ruff_python_parser6parser9statementNtB4_6Parser11parse_block.exit
-  %.sroa.0.0 = phi i64 [ %.sroa.0.0.copyload.i, %_RNvMNtNtCsb6FLkjZuKG_18ruff_python_parser6parser9statementNtB4_6Parser11parse_block.exit ], [ %i.el, %_RNvMNtNtCsb6FLkjZuKG_18ruff_python_parser6parser9statementNtB4_6Parser23parse_simple_statements.exit ], [ ptrtoint (ptr @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER to i64), %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser9add_errorNtNtCs2MoD74u7shA_14ruff_text_size5range9TextRangeEB7_.exit39 ], [ ptrtoint (ptr @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER to i64), %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser9add_errorNtNtCs2MoD74u7shA_14ruff_text_size5range9TextRangeEB7_.exit ]
+  %.sroa.0.0 = phi i64 [ %6, %_RNvMNtNtCsb6FLkjZuKG_18ruff_python_parser6parser9statementNtB4_6Parser11parse_block.exit ], [ %i.el, %_RNvMNtNtCsb6FLkjZuKG_18ruff_python_parser6parser9statementNtB4_6Parser23parse_simple_statements.exit ], [ ptrtoint (ptr @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER to i64), %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser9add_errorNtNtCs2MoD74u7shA_14ruff_text_size5range9TextRangeEB7_.exit39 ], [ ptrtoint (ptr @_RNvCsaSrGj5dYoxL_8thin_vec12EMPTY_HEADER to i64), %_RINvMs_NtCsb6FLkjZuKG_18ruff_python_parser6parserNtB5_6Parser9add_errorNtNtCs2MoD74u7shA_14ruff_text_size5range9TextRangeEB7_.exit ]
   ret i64 %.sroa.0.0
 }
 

@@ -205,18 +205,21 @@ bb.j:                                             ; preds = %bb.i
   %.sroa.2.0.insert.shift.i = shl nuw i64 %.sroa.2.0.insert.ext.i, 32
   %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.2.0.insert.shift.i, 2
   %i.aj = and i8 %.promoted, -2
+  %6 = bitcast i64 %.sroa.0.0.insert.insert.i to b64
   br label %_ZN4llvm8ExpectedIjED2Ev.exit
 
 bb.k:                                             ; preds = %bb.i
   %i.ak = load i64, ptr %4, align 8, !tbaa !85, !noalias !1135
+  %7 = inttoptr i64 %i.ak to ptr
   store ptr null, ptr %4, align 8, !tbaa !85, !noalias !1135
   %i.al = or i8 %.promoted, 1
+  %8 = bitcast ptr %7 to b64
   br label %_ZN4llvm8ExpectedIjED2Ev.exit
 
 _ZN4llvm8ExpectedIjED2Ev.exit:                    ; preds = %bb.k, %bb.j
-  %storemerge = phi i64 [ %.sroa.0.0.insert.insert.i, %bb.j ], [ %i.ak, %bb.k ]
+  %storemerge = phi b64 [ %6, %bb.j ], [ %8, %bb.k ]
   %i.am = phi i8 [ %i.aj, %bb.j ], [ %i.al, %bb.k ]
-  store i64 %storemerge, ptr %0, align 8
+  store b64 %storemerge, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #29
   br label %.loopexit
 

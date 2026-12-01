@@ -204,10 +204,13 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   %i.at = load i8, ptr %i.as, align 8
   %i.au = and i8 %i.at, -2
   store i8 %i.au, ptr %i.as, align 8
+  %5 = bitcast i64 %i.ar to b64
   br label %_ZN4llvm8ExpectedIPKNS_6object12coff_sectionEED2Ev.exit
 
 bb.k:                                             ; preds = %bb.e
   %i.av = load i64, ptr %4, align 8, !tbaa !60, !noalias !229
+  %6 = inttoptr i64 %i.av to ptr
+  %7 = bitcast ptr %6 to b64
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.ax = load i8, ptr %i.aw, align 8
   %i.ay = or i8 %i.ax, 1
@@ -215,9 +218,8 @@ bb.k:                                             ; preds = %bb.e
   br label %_ZN4llvm8ExpectedIPKNS_6object12coff_sectionEED2Ev.exit
 
 _ZN4llvm8ExpectedIPKNS_6object12coff_sectionEED2Ev.exit: ; preds = %bb.k, %bb.j
-  %.sink = phi i64 [ %i.av, %bb.k ], [ %i.ar, %bb.j ]
-  %storemerge54 = inttoptr i64 %.sink to ptr
-  store ptr %storemerge54, ptr %0, align 8, !tbaa !53
+  %.sink = phi b64 [ %7, %bb.k ], [ %5, %bb.j ]
+  store b64 %.sink, ptr %0, align 8, !tbaa !53
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #25
   br label %bb.l
 

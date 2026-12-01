@@ -205,21 +205,24 @@ bb.b:                                             ; preds = %bb.a
   %i.n = load i8, ptr %i.m, align 8
   %i.o = and i8 %i.n, -2
   store i8 %i.o, ptr %i.m, align 8
+  %7 = bitcast i64 %i.l to b64
   br label %_ZN4llvm8ExpectedINS_3cas6ondisk13OnDiskGraphDB10IndexProxyEED2Ev.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.p = load i64, ptr %4, align 8, !tbaa !68, !noalias !314
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #25, !noalias !312
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
+  %8 = inttoptr i64 %i.p to ptr
   %i.q = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.r = load i8, ptr %i.q, align 8
   %i.s = or i8 %i.r, 1
   store i8 %i.s, ptr %i.q, align 8
+  %9 = bitcast ptr %8 to b64
   br label %_ZN4llvm8ExpectedINS_3cas6ondisk13OnDiskGraphDB10IndexProxyEED2Ev.exit
 
 _ZN4llvm8ExpectedINS_3cas6ondisk13OnDiskGraphDB10IndexProxyEED2Ev.exit: ; preds = %bb.c, %bb.b
-  %storemerge = phi i64 [ %i.l, %bb.b ], [ %i.p, %bb.c ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !56
+  %storemerge = phi b64 [ %7, %bb.b ], [ %9, %bb.c ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !56
   ret void
 }
 
@@ -622,8 +625,8 @@ _ZN12_GLOBAL__N_116DataRecordHandle13constructImplEPcRKNS0_5InputERKNS0_6LayoutE
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %_ZN12_GLOBAL__N_116DataRecordHandle6LayoutC2ERKNS0_5InputE.exit.i
   %i.ed = load i64, ptr %6, align 8, !tbaa !68, !noalias !617
-  %18 = inttoptr i64 %i.ed to ptr
   store ptr null, ptr %6, align 8, !tbaa !68, !noalias !617
+  %18 = inttoptr i64 %i.ed to ptr
   br label %bb.aw
 
 bb.aw:                                            ; preds = %_ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i, %_ZN12_GLOBAL__N_116DataRecordHandle13constructImplEPcRKNS0_5InputERKNS0_6LayoutE.exit.i

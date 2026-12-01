@@ -205,7 +205,7 @@ bb.x:                                             ; preds = %bb.w
   store ptr %.sroa.0.0.copyload, ptr %i.dv, align 8, !tbaa !147
   br label %bb.y
 
-bb.y:                                             ; preds = %._crit_edge, %bb.x, %bb.w, %bb.v, %bb.a
+bb.y:                                             ; preds = %bb.v, %bb.w, %bb.x, %._crit_edge, %bb.a
   %i.dy = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.dz = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.ea = load i32, ptr %i.dz, align 8, !tbaa !148 ; 2 uses
