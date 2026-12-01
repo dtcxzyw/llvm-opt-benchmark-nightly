@@ -76,12 +76,52 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: nofree norecurse nosync nounwind sspstrong memory(argmem: read) uwtable
 define dso_local i64 @uefi_strlen(ptr nofree noundef readonly captures(none) %0, i64 noundef %1) local_unnamed_addr #0 {
 bb.a:
-  %i.a = lshr i64 %1, 1                           ; 3 uses
+  %i.a = lshr i64 %1, 1                           ; 6 uses
   %i.b = icmp eq i64 %i.a, 0
-  br i1 %i.b, label %._crit_edge, label %.lr.ph
+  br i1 %i.b, label %._crit_edge, label %.lr.ph.preheader
 
-.lr.ph:                                           ; preds = %bb.a, %bb.b
-  %.09 = phi i64 [ %i.f, %bb.b ], [ 0, %bb.a ]    ; 3 uses
+.lr.ph.preheader:                                 ; preds = %bb.a
+  %min.iters.check = icmp ult i64 %1, 32
+  br i1 %min.iters.check, label %.lr.ph.preheader13, label %spec.load.check
+
+spec.load.check:                                  ; preds = %.lr.ph.preheader
+  %2 = tail call i1 @llvm.can.load.speculatively.p0(ptr %0, i64 16)
+  br i1 %2, label %vector.ph, label %.lr.ph.preheader13
+
+vector.ph:                                        ; preds = %spec.load.check
+  %n.vec = and i64 %i.a, 9223372036854775800      ; 3 uses
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body.interim, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body.interim ] ; 4 uses
+  %3 = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %index
+  %4 = tail call <8 x i16> (ptr, i1, ...) @llvm.speculative.load.v8i16.p0(ptr %3, i1 false, ptr nonnull @speculativeLoadOracle, ptr %0, i64 %index, i64 8)
+  %5 = freeze <8 x i16> %4
+  %6 = icmp eq <8 x i16> %5, zeroinitializer      ; 2 uses
+  %7 = bitcast <8 x i1> %6 to i8
+  %.not = icmp eq i8 %7, 0
+  br i1 %.not, label %vector.body.interim, label %vector.early.exit
+
+vector.body.interim:                              ; preds = %vector.body
+  %index.next = add nuw i64 %index, 8             ; 2 uses
+  %8 = icmp eq i64 %index.next, %n.vec
+  br i1 %8, label %middle.block, label %vector.body, !llvm.loop !10
+
+middle.block:                                     ; preds = %vector.body.interim
+  %cmp.n = icmp eq i64 %i.a, %n.vec
+  br i1 %cmp.n, label %._crit_edge, label %.lr.ph.preheader13
+
+.lr.ph.preheader13:                               ; preds = %spec.load.check, %.lr.ph.preheader, %middle.block
+  %.09.ph = phi i64 [ 0, %spec.load.check ], [ 0, %.lr.ph.preheader ], [ %n.vec, %middle.block ]
+  br label %.lr.ph
+
+vector.early.exit:                                ; preds = %vector.body
+  %9 = tail call i64 @llvm.experimental.cttz.elts.i64.v8i1(<8 x i1> %6, i1 false)
+  %10 = add i64 %index, %9
+  br label %._crit_edge
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader13, %bb.b
+  %.09 = phi i64 [ %i.f, %bb.b ], [ %.09.ph, %.lr.ph.preheader13 ] ; 3 uses
   %i.c = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %.09
   %i.d = load i16, ptr %i.c, align 2
   %i.e = icmp eq i16 %i.d, 0
@@ -90,10 +130,10 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph
   %i.f = add nuw nsw i64 %.09, 1                  ; 2 uses
   %i.g = icmp eq i64 %i.f, %i.a
-  br i1 %i.g, label %._crit_edge, label %.lr.ph
+  br i1 %i.g, label %._crit_edge, label %.lr.ph, !llvm.loop !11
 
-._crit_edge:                                      ; preds = %bb.b, %.lr.ph, %bb.a
-  %.0.lcssa = phi i64 [ 0, %bb.a ], [ %.09, %.lr.ph ], [ %i.a, %bb.b ]
+._crit_edge:                                      ; preds = %bb.b, %.lr.ph, %middle.block, %vector.early.exit, %bb.a
+  %.0.lcssa = phi i64 [ 0, %bb.a ], [ %i.a, %middle.block ], [ %10, %vector.early.exit ], [ %i.a, %bb.b ], [ %.09, %.lr.ph ]
   ret i64 %.0.lcssa
 }
 
@@ -194,7 +234,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.af, label %.thread, label %.thread38
 
 bb.h:                                             ; preds = %bb.f
-  %i.ag = tail call ptr @__ctype_b_loc() #8
+  %i.ag = tail call ptr @__ctype_b_loc() #11
   %i.ah = load ptr, ptr %i.ag, align 8
   %i.ai = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %.042
   %i.aj = load i16, ptr %i.ai, align 2
@@ -295,7 +335,7 @@ define dso_local noalias ptr @uefi_ucs2_to_ascii(ptr nofree noundef readonly cap
 bb.a:
   %i.a = lshr i64 %1, 1
   %i.b = add nuw i64 %i.a, 1
-  %i.c = tail call noalias ptr @g_malloc0(i64 noundef %i.b) #9 ; 3 uses
+  %i.c = tail call noalias ptr @g_malloc0(i64 noundef %i.b) #12 ; 3 uses
   %.not = icmp eq i64 %1, 0
   br i1 %.not, label %._crit_edge, label %.lr.ph
 
@@ -428,17 +468,17 @@ bb.o:                                             ; preds = %bb.n, %bb.m, %bb.l,
 define dso_local void @uefi_trace_variable(ptr noundef %0, i64 %1, i64 %2, ptr nofree noundef readonly captures(none) %3, i64 noundef %4) local_unnamed_addr #4 {
 bb.a:
   %5 = alloca %struct.QemuUUID, align 8           ; 5 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %5) #10
-  %i.a = tail call { i64, i64 } @qemu_uuid_bswap(i64 %1, i64 %2) #10 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %5) #13
+  %i.a = tail call { i64, i64 } @qemu_uuid_bswap(i64 %1, i64 %2) #13 ; 2 uses
   %i.b = extractvalue { i64, i64 } %i.a, 0
   store i64 %i.b, ptr %5, align 8
   %i.c = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.d = extractvalue { i64, i64 } %i.a, 1
   store i64 %i.d, ptr %i.c, align 8
-  %i.e = call ptr @qemu_uuid_unparse_strdup(ptr noundef nonnull %5) #10 ; 2 uses
+  %i.e = call ptr @qemu_uuid_unparse_strdup(ptr noundef nonnull %5) #13 ; 2 uses
   %i.f = lshr i64 %4, 1
   %i.g = add nuw i64 %i.f, 1
-  %i.h = call noalias ptr @g_malloc0(i64 noundef %i.g) #9 ; 4 uses
+  %i.h = call noalias ptr @g_malloc0(i64 noundef %i.g) #12 ; 4 uses
   %.not.i = icmp eq i64 %4, 0
   br i1 %.not.i, label %uefi_ucs2_to_ascii.exit, label %.lr.ph.i
 
@@ -486,13 +526,13 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not4.i, label %trace_uefi_variable.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.12, ptr noundef %0, ptr noundef nonnull %i.h, i64 noundef %4, ptr noundef %i.e) #10
+  call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.12, ptr noundef %0, ptr noundef nonnull %i.h, i64 noundef %4, ptr noundef %i.e) #13
   br label %trace_uefi_variable.exit
 
 trace_uefi_variable.exit:                         ; preds = %uefi_ucs2_to_ascii.exit, %bb.c, %bb.d, %bb.e
-  call void @g_free(ptr noundef nonnull %i.h) #10
-  call void @g_free(ptr noundef %i.e) #10
-  call void @llvm.lifetime.end.p0(ptr nonnull %5) #10
+  call void @g_free(ptr noundef nonnull %i.h) #13
+  call void @g_free(ptr noundef %i.e) #13
+  call void @llvm.lifetime.end.p0(ptr nonnull %5) #13
   ret void
 }
 
@@ -691,7 +731,7 @@ bb.ak:                                            ; preds = %bb.aj
 
 trace_uefi_status.exit.sink.split:                ; preds = %bb.ak, %bb.ah, %bb.ae, %bb.ab, %bb.y, %bb.v, %bb.s, %bb.p, %bb.m, %bb.j, %bb.g, %bb.d
   %.str.11.sink = phi ptr [ @.str.10, %bb.ah ], [ @.str.9, %bb.ae ], [ @.str.8, %bb.ab ], [ @.str.7, %bb.y ], [ @.str.6, %bb.v ], [ @.str.5, %bb.s ], [ @.str.4, %bb.p ], [ @.str.3, %bb.m ], [ @.str.2, %bb.j ], [ @.str.1, %bb.g ], [ @.str, %bb.d ], [ @.str.11, %bb.ak ]
-  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.13, ptr noundef %0, ptr noundef nonnull %.str.11.sink) #10
+  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.13, ptr noundef %0, ptr noundef nonnull %.str.11.sink) #13
   br label %trace_uefi_status.exit
 
 trace_uefi_status.exit:                           ; preds = %trace_uefi_status.exit.sink.split, %bb.ak, %bb.aj, %bb.ai, %bb.ah, %bb.ag, %bb.af, %bb.ae, %bb.ad, %bb.ac, %bb.ab, %bb.aa, %bb.z, %bb.y, %bb.x, %bb.w, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c, %bb.b
@@ -699,6 +739,40 @@ trace_uefi_status.exit:                           ; preds = %trace_uefi_status.e
 }
 
 declare void @qemu_log(ptr noundef, ...) local_unnamed_addr #7
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i1 @llvm.can.load.speculatively.p0(ptr, i64) #8
+
+; Function Attrs: mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read)
+define internal i64 @speculativeLoadOracle(ptr %0, i64 %iv.start, i64 %vf) #9 {
+oracle.entry:
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %6, %oracle.entry
+  %index = phi i64 [ 0, %oracle.entry ], [ %index.next, %6 ] ; 3 uses
+  %1 = mul i64 %index, 1
+  %2 = add i64 %iv.start, %1
+  %3 = getelementptr inbounds nuw [2 x i8], ptr %0, i64 %2
+  %4 = load i16, ptr %3, align 2
+  %5 = icmp eq i16 %4, 0
+  br i1 %5, label %oracle.exit, label %6
+
+6:                                                ; preds = %.lr.ph
+  %index.next = add nuw i64 %index, 1             ; 2 uses
+  %7 = icmp eq i64 %index.next, %vf
+  br i1 %7, label %oracle.exit, label %.lr.ph
+
+oracle.exit:                                      ; preds = %6, %.lr.ph
+  %lanes = add i64 %index, 1
+  %bytes = mul i64 %lanes, 2
+  ret i64 %bytes
+}
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <8 x i16> @llvm.speculative.load.v8i16.p0(ptr captures(none), i1 immarg, ...) #10
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.experimental.cttz.elts.i64.v8i1(<8 x i1>, i1 immarg) #8
 
 attributes #0 = { nofree norecurse nosync nounwind sspstrong memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -708,9 +782,12 @@ attributes #4 = { nounwind sspstrong uwtable "min-legal-vector-width"="0" "no-tr
 attributes #5 = { allocsize(0) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #6 = { mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
 attributes #7 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx16,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" "zero-call-used-regs"="used-gpr" }
-attributes #8 = { nounwind willreturn memory(none) }
-attributes #9 = { nounwind allocsize(0) }
-attributes #10 = { nounwind }
+attributes #8 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #9 = { mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read) "oracle-function" }
+attributes #10 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #11 = { nounwind willreturn memory(none) }
+attributes #12 = { nounwind allocsize(0) }
+attributes #13 = { nounwind }
 
 !llvm.module.flags = !{!1, !2, !3, !4, !5, !6}
 !llvm.ident = !{!7}
@@ -725,4 +802,8 @@ attributes #10 = { nounwind }
 !7 = !{!"Ubuntu clang version 24.0.0 (++20260815081758+83e1178daa12-1~exp1~20260815201912.1788)"}
 !8 = !{!"llvm.loop.mustprogress"}
 !9 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!10 = distinct !{!10, !12, !13}
+!11 = distinct !{!11, !13, !12}
+!12 = !{!"llvm.loop.isvectorized", i32 1}
+!13 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_0

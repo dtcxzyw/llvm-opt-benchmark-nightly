@@ -24,13 +24,13 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr @part_list, align 8
-  %i.d = tail call ptr @slurm_list_iterator_create(ptr noundef %i.c) #3 ; 6 uses
-  %i.e = tail call ptr @slurm_list_next(ptr noundef %i.d) #3 ; 2 uses
+  %i.d = tail call ptr @slurm_list_iterator_create(ptr noundef %i.c) #6 ; 6 uses
+  %i.e = tail call ptr @slurm_list_next(ptr noundef %i.d) #6 ; 2 uses
   %.not192628 = icmp eq ptr %i.e, null
   br i1 %.not192628, label %.outer._crit_edge.thread, label %.lr.ph.lr.ph
 
 .outer._crit_edge.thread:                         ; preds = %bb.b
-  tail call void @slurm_list_iterator_destroy(ptr noundef %i.d) #3
+  tail call void @slurm_list_iterator_destroy(ptr noundef %i.d) #6
   br label %bb.v
 
 .lr.ph.lr.ph:                                     ; preds = %bb.b
@@ -55,13 +55,13 @@ bb.c:                                             ; preds = %.lr.ph, %.backedge
   %.not21 = icmp eq i16 %i.o, 0
   br i1 %.not21, label %.backedge, label %bb.d
 
-.backedge:                                        ; preds = %bb.g, %bb.r, %bb.q, %.preheader.i, %bb.e, %bb.c, %.split
-  %i.p = tail call ptr @slurm_list_next(ptr noundef %i.d) #3 ; 2 uses
+.backedge:                                        ; preds = %bb.g, %middle.block, %bb.r, %bb.q, %.preheader.i, %bb.e, %bb.c, %.split
+  %i.p = tail call ptr @slurm_list_next(ptr noundef %i.d) #6 ; 2 uses
   %.not19 = icmp eq ptr %i.p, null
   br i1 %.not19, label %.outer._crit_edge, label %bb.c, !llvm.loop !8
 
 bb.d:                                             ; preds = %bb.c
-  %i.q = load i32, ptr %i.f, align 8              ; 2 uses
+  %i.q = load i32, ptr %i.f, align 8              ; 4 uses
   %i.r = icmp eq i32 %i.q, 0
   %i.s = getelementptr inbounds nuw i8, ptr %i.l, i64 168
   %i.t = load i32, ptr %i.s, align 8              ; 2 uses
@@ -80,7 +80,7 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.e
   %i.x = getelementptr inbounds nuw i8, ptr %i.l, i64 56
-  %i.y = load i32, ptr %i.x, align 8              ; 3 uses
+  %i.y = load i32, ptr %i.x, align 8              ; 4 uses
   %.not.i = icmp eq i32 %i.y, 0
   br i1 %.not.i, label %_user_access.exit.thread, label %.preheader.i
 
@@ -90,23 +90,58 @@ bb.f:                                             ; preds = %bb.e
 
 .lr.ph.i:                                         ; preds = %.preheader.i
   %i.aa = getelementptr inbounds nuw i8, ptr %i.l, i64 48
-  %i.ab = load ptr, ptr %i.aa, align 8
-  %wide.trip.count.i = zext nneg i32 %i.y to i64
+  %i.ab = load ptr, ptr %i.aa, align 8            ; 4 uses
+  %wide.trip.count.i = zext nneg i32 %i.y to i64  ; 3 uses
+  %min.iters.check = icmp ult i32 %i.y, 4
+  br i1 %min.iters.check, label %scalar.ph.preheader, label %spec.load.check
+
+spec.load.check:                                  ; preds = %.lr.ph.i
+  %3 = tail call i1 @llvm.can.load.speculatively.p0(ptr %i.ab, i64 16)
+  br i1 %3, label %vector.ph, label %scalar.ph.preheader
+
+vector.ph:                                        ; preds = %spec.load.check
+  %n.vec = and i64 %wide.trip.count.i, 2147483644 ; 3 uses
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %i.q, i64 0
+  %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
+  %broadcast.splat.fr = freeze <4 x i32> %broadcast.splat
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body.interim, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body.interim ] ; 3 uses
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.ab, i64 %index
+  %5 = tail call <4 x i32> (ptr, i1, ...) @llvm.speculative.load.v4i32.p0(ptr %4, i1 false, ptr nonnull @speculativeLoadOracle, ptr %i.ab, i32 %i.q, i64 %index, i64 4)
+  %6 = freeze <4 x i32> %5
+  %7 = icmp eq <4 x i32> %6, %broadcast.splat.fr
+  %8 = bitcast <4 x i1> %7 to i4
+  %.not48 = icmp eq i4 %8, 0
+  br i1 %.not48, label %vector.body.interim, label %_user_access.exit.thread
+
+vector.body.interim:                              ; preds = %vector.body
+  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %9 = icmp eq i64 %index.next, %n.vec
+  br i1 %9, label %middle.block, label %vector.body, !llvm.loop !9
+
+middle.block:                                     ; preds = %vector.body.interim
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count.i
+  br i1 %cmp.n, label %.backedge, label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %spec.load.check, %.lr.ph.i, %middle.block
+  %indvars.iv.i.ph = phi i64 [ 0, %spec.load.check ], [ 0, %.lr.ph.i ], [ %n.vec, %middle.block ]
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.h
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count.i
-  br i1 %exitcond.not.i, label %.backedge, label %bb.h, !llvm.loop !9
+  br i1 %exitcond.not.i, label %.backedge, label %bb.h, !llvm.loop !10
 
-bb.h:                                             ; preds = %bb.g, %.lr.ph.i
-  %indvars.iv.i = phi i64 [ 0, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.g ] ; 2 uses
+bb.h:                                             ; preds = %scalar.ph.preheader, %bb.g
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.g ], [ %indvars.iv.i.ph, %scalar.ph.preheader ] ; 2 uses
   %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.ab, i64 %indvars.iv.i
   %i.ad = load i32, ptr %i.ac, align 4
   %i.ae = icmp eq i32 %i.ad, %i.q
   br i1 %i.ae, label %_user_access.exit.thread, label %bb.g
 
-_user_access.exit.thread:                         ; preds = %bb.h, %bb.f, %.split
+_user_access.exit.thread:                         ; preds = %vector.body, %bb.h, %bb.f, %.split
   br i1 %.not22, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %_user_access.exit.thread
@@ -157,47 +192,47 @@ bb.p:                                             ; preds = %bb.o, %bb.n, %bb.m
   br i1 %i.av, label %bb.q, label %_valid_memory.exit.thread
 
 bb.q:                                             ; preds = %bb.p
-  %i.aw = tail call i32 @slurm_get_log_level() #3
+  %i.aw = tail call i32 @slurm_get_log_level() #6
   %i.ax = icmp sgt i32 %i.aw, 4
   br i1 %i.ax, label %bb.r, label %.backedge
 
 bb.r:                                             ; preds = %bb.q
   %i.ay = getelementptr inbounds nuw i8, ptr %i.l, i64 224
   %i.az = load ptr, ptr %i.ay, align 8
-  tail call void (i32, ptr, ...) @slurm_log_var(i32 noundef 5, ptr noundef nonnull @.str.1, ptr noundef nonnull @plugin_type, ptr noundef nonnull @__func__._valid_memory, ptr noundef %i.az, i64 noundef %.020.i, i64 noundef %.0.i) #3
+  tail call void (i32, ptr, ...) @slurm_log_var(i32 noundef 5, ptr noundef nonnull @.str.1, ptr noundef nonnull @plugin_type, ptr noundef nonnull @__func__._valid_memory, ptr noundef %i.az, i64 noundef %.020.i, i64 noundef %.0.i) #6
   br label %.backedge
 
 _valid_memory.exit.thread:                        ; preds = %bb.p, %bb.k, %bb.o, %bb.j, %bb.i
   %.1 = phi ptr [ %.0.ph29, %bb.i ], [ %i.l, %bb.j ], [ %i.l, %bb.o ], [ %i.l, %bb.k ], [ %i.l, %bb.p ] ; 2 uses
-  %i.ba = tail call ptr @slurm_list_next(ptr noundef %i.d) #3 ; 2 uses
+  %i.ba = tail call ptr @slurm_list_next(ptr noundef %i.d) #6 ; 2 uses
   %.not1926 = icmp eq ptr %i.ba, null
   br i1 %.not1926, label %.outer._crit_edge.thread42, label %.lr.ph, !llvm.loop !8
 
 .outer._crit_edge.thread42:                       ; preds = %_valid_memory.exit.thread
-  tail call void @slurm_list_iterator_destroy(ptr noundef %i.d) #3
+  tail call void @slurm_list_iterator_destroy(ptr noundef %i.d) #6
   br label %bb.s
 
 .outer._crit_edge:                                ; preds = %.backedge
-  tail call void @slurm_list_iterator_destroy(ptr noundef %i.d) #3
+  tail call void @slurm_list_iterator_destroy(ptr noundef %i.d) #6
   %.not20 = icmp eq ptr %.0.ph29, null
   br i1 %.not20, label %bb.v, label %bb.s
 
 bb.s:                                             ; preds = %.outer._crit_edge.thread42, %.outer._crit_edge
   %.0.ph.lcssa45 = phi ptr [ %.1, %.outer._crit_edge.thread42 ], [ %.0.ph29, %.outer._crit_edge ] ; 2 uses
-  %i.bb = tail call i32 @slurm_get_log_level() #3
+  %i.bb = tail call i32 @slurm_get_log_level() #6
   %i.bc = icmp sgt i32 %i.bb, 2
   br i1 %i.bc, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
   %i.bd = getelementptr inbounds nuw i8, ptr %.0.ph.lcssa45, i64 224
   %i.be = load ptr, ptr %i.bd, align 8
-  tail call void (i32, ptr, ...) @slurm_log_var(i32 noundef 3, ptr noundef nonnull @.str, ptr noundef nonnull @plugin_type, ptr noundef nonnull @__func__.job_submit, ptr noundef %i.be) #3
+  tail call void (i32, ptr, ...) @slurm_log_var(i32 noundef 3, ptr noundef nonnull @.str, ptr noundef nonnull @plugin_type, ptr noundef nonnull @__func__.job_submit, ptr noundef %i.be) #6
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %bb.s
   %i.bf = getelementptr inbounds nuw i8, ptr %.0.ph.lcssa45, i64 224
   %i.bg = load ptr, ptr %i.bf, align 8
-  %i.bh = tail call ptr @slurm_xstrdup(ptr noundef %i.bg) #3
+  %i.bh = tail call ptr @slurm_xstrdup(ptr noundef %i.bg) #6
   store ptr %i.bh, ptr %i.a, align 8
   br label %bb.v
 
@@ -223,10 +258,44 @@ bb.a:
   ret i32 0
 }
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i1 @llvm.can.load.speculatively.p0(ptr, i64) #3
+
+; Function Attrs: mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read)
+define internal i64 @speculativeLoadOracle(ptr %0, i32 %1, i64 %iv.start, i64 %vf) #4 {
+oracle.entry:
+  br label %2
+
+2:                                                ; preds = %8, %oracle.entry
+  %index = phi i64 [ 0, %oracle.entry ], [ %index.next, %8 ] ; 3 uses
+  %3 = mul i64 %index, 1
+  %4 = add i64 %iv.start, %3
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
+  %6 = load i32, ptr %5, align 4
+  %7 = icmp eq i32 %6, %1
+  br i1 %7, label %oracle.exit, label %8
+
+8:                                                ; preds = %2
+  %index.next = add nuw i64 %index, 1             ; 2 uses
+  %9 = icmp eq i64 %index.next, %vf
+  br i1 %9, label %oracle.exit, label %2
+
+oracle.exit:                                      ; preds = %8, %2
+  %lanes = add i64 %index, 1
+  %bytes = mul i64 %lanes, 4
+  ret i64 %bytes
+}
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <4 x i32> @llvm.speculative.load.v4i32.p0(ptr captures(none), i1 immarg, ...) #5
+
 attributes #0 = { nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #3 = { nounwind }
+attributes #3 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #4 = { mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read) "oracle-function" }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #6 = { nounwind }
 
 !llvm.module.flags = !{!0, !1, !2, !3, !4, !5, !6}
 !llvm.ident = !{!7}
@@ -239,8 +308,11 @@ attributes #3 = { nounwind }
 !5 = !{i32 7, !"frame-pointer", i32 2}
 !6 = !{i32 7, !"debug-info-assignment-tracking", i1 true}
 !7 = !{!"Ubuntu clang version 24.0.0 (++20260804081852+44c6aed9bd9b-1~exp1~20260804202019.1766)"}
-!8 = distinct !{!8, !10, !11}
-!9 = distinct !{!9, !10, !11}
-!10 = !{!"llvm.loop.mustprogress"}
-!11 = !{!"llvm.loop.unroll.disable"}
+!8 = distinct !{!8, !11, !12}
+!9 = distinct !{!9, !11, !12, !13, !14}
+!10 = distinct !{!10, !11, !12, !13}
+!11 = !{!"llvm.loop.mustprogress"}
+!12 = !{!"llvm.loop.unroll.disable"}
+!13 = !{!"llvm.loop.isvectorized", i32 1}
+!14 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_0

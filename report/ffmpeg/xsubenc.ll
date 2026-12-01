@@ -62,12 +62,12 @@ bb.a:
   %i.j = zext i32 %i.i to i64
   %i.k = sub nsw i64 %i.g, %i.j                   ; 5 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 27
-  call void @llvm.lifetime.start.p0(ptr nonnull %4) #8
+  call void @llvm.lifetime.start.p0(ptr nonnull %4) #11
   %i.m = icmp slt i32 %2, 53
   br i1 %i.m, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 16, ptr noundef nonnull @.str.2) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 16, ptr noundef nonnull @.str.2) #11
   br label %bb.s
 
 bb.c:                                             ; preds = %bb.a
@@ -77,7 +77,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %.not, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.3, i32 noundef %i.o) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.3, i32 noundef %i.o) #11
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -96,7 +96,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not55, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.4) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.4) #11
   br label %bb.s
 
 bb.h:                                             ; preds = %bb.f
@@ -106,7 +106,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.y, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.5, i32 noundef %i.x) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.5, i32 noundef %i.x) #11
   %.pre = load ptr, ptr %i.p, align 8, !tbaa !44
   %.pre92 = load ptr, ptr %.pre, align 8, !tbaa !46
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre92, i64 32
@@ -120,7 +120,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   br i1 %.not56, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.6) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.6) #11
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j
@@ -130,7 +130,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   br i1 %or.cond, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.7) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef %0, i32 noundef 24, ptr noundef nonnull @.str.7) #11
   br label %bb.s
 
 bb.n:                                             ; preds = %bb.l
@@ -159,7 +159,7 @@ bb.n:                                             ; preds = %bb.l
   %i.au = urem i32 %i.at, 60
   %.lhs.trunc119 = trunc nuw i64 %i.k to i32
   %i.av = urem i32 %.lhs.trunc119, 1000
-  %i.aw = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %1, i64 noundef 28, ptr noundef nonnull @.str.8, i32 noundef %i.ad, i32 noundef %i.aq, i32 noundef %i.aj, i32 noundef %i.ak, i32 noundef %i.al, i32 noundef %i.as, i32 noundef %i.au, i32 noundef %i.av) #8 ; 0 uses
+  %i.aw = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %1, i64 noundef 28, ptr noundef nonnull @.str.8, i32 noundef %i.ad, i32 noundef %i.aq, i32 noundef %i.aj, i32 noundef %i.ak, i32 noundef %i.al, i32 noundef %i.as, i32 noundef %i.au, i32 noundef %i.av) #11 ; 0 uses
   %i.ax = load ptr, ptr %i.p, align 8, !tbaa !44
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !46 ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 8
@@ -365,7 +365,7 @@ bb.r:                                             ; preds = %bb.q, %bb.p
 
 bb.s:                                             ; preds = %bb.o, %bb.n, %bb.r, %bb.m, %bb.g, %bb.b
   %.050 = phi i32 [ -1397118274, %bb.b ], [ -22, %bb.m ], [ -22, %bb.g ], [ -1397118274, %bb.n ], [ %i.gx, %bb.r ], [ -1397118274, %bb.o ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %4) #8
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #11
   ret i32 %.050
 }
 
@@ -390,7 +390,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 5 uses
   %i.f = and i32 %3, 1                            ; 2 uses
   %.not45 = icmp eq i32 %i.f, 0
-  %i.g = sext i32 %2 to i64
+  %i.g = sext i32 %2 to i64                       ; 2 uses
   br i1 %i.b, label %.preheader.us.preheader, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %.preheader.lr.ph
@@ -399,12 +399,16 @@ bb.a:
   br label %.preheader
 
 .preheader.us.preheader:                          ; preds = %.preheader.lr.ph
-  %i.h = zext nneg i32 %3 to i64                  ; 2 uses
+  %i.h = zext nneg i32 %3 to i64                  ; 3 uses
   br label %.preheader.us
 
 .preheader.us:                                    ; preds = %.preheader.us.preheader, %align_put_bits.exit.us
-  %.03853.us = phi i32 [ %i.bg, %align_put_bits.exit.us ], [ 0, %.preheader.us.preheader ]
-  %.04252.us = phi ptr [ %i.bf, %align_put_bits.exit.us ], [ %1, %.preheader.us.preheader ] ; 3 uses
+  %indvar = phi i64 [ 0, %.preheader.us.preheader ], [ %indvar.next, %align_put_bits.exit.us ] ; 2 uses
+  %.03853.us = phi i32 [ 0, %.preheader.us.preheader ], [ %i.bg, %align_put_bits.exit.us ]
+  %.04252.us = phi ptr [ %1, %.preheader.us.preheader ], [ %i.bf, %align_put_bits.exit.us ] ; 5 uses
+  %5 = mul i64 %indvar, %i.g
+  %6 = getelementptr i8, ptr %1, i64 %5
+  %7 = getelementptr i8, ptr %6, i64 1
   br label %bb.b
 
 bb.b:                                             ; preds = %.preheader.us, %.critedge.us
@@ -424,36 +428,87 @@ bb.b:                                             ; preds = %.preheader.us, %.cr
   br i1 %i.t, label %.loopexit, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.u = sext i32 %.04051.us to i64               ; 2 uses
+  %i.u = sext i32 %.04051.us to i64               ; 4 uses
   %i.v = getelementptr inbounds i8, ptr %.04252.us, i64 %i.u
   %i.w = load i8, ptr %i.v, align 1, !tbaa !13
-  %i.x = and i8 %i.w, 3                           ; 3 uses
+  %i.x = and i8 %i.w, 3                           ; 5 uses
   %i.y = zext nneg i8 %i.x to i32
   %i.z = add nsw i32 %.04051.us, 1
-  %smax = tail call i32 @llvm.smax.i32(i32 %3, i32 %i.z) ; 2 uses
-  %indvars.iv.next74 = add nsw i64 %i.u, 1        ; 2 uses
+  %smax = tail call i32 @llvm.smax.i32(i32 %3, i32 %i.z) ; 3 uses
+  %indvars.iv.next74 = add nsw i64 %i.u, 1        ; 6 uses
   %i.aa = icmp slt i64 %indvars.iv.next74, %i.h
-  br i1 %i.aa, label %.lr.ph.a, label %.critedge.us
+  br i1 %i.aa, label %.lr.ph, label %.critedge.us
+
+.lr.ph:                                           ; preds = %bb.c
+  %8 = xor i64 %i.u, -1
+  %9 = add nsw i64 %8, %i.h                       ; 3 uses
+  %min.iters.check = icmp ult i64 %9, 16
+  br i1 %min.iters.check, label %scalar.ph.preheader, label %spec.load.check
+
+spec.load.check:                                  ; preds = %.lr.ph
+  %10 = getelementptr i8, ptr %7, i64 %i.u
+  %11 = tail call i1 @llvm.can.load.speculatively.p0(ptr %10, i64 16)
+  br i1 %11, label %vector.ph, label %scalar.ph.preheader
+
+vector.ph:                                        ; preds = %spec.load.check
+  %n.vec = and i64 %9, -16                        ; 3 uses
+  %12 = add nsw i64 %indvars.iv.next74, %n.vec
+  %broadcast.splatinsert = insertelement <16 x i8> poison, i8 %i.x, i64 0
+  %broadcast.splat = shufflevector <16 x i8> %broadcast.splatinsert, <16 x i8> poison, <16 x i32> zeroinitializer
+  %broadcast.splat.fr = freeze <16 x i8> %broadcast.splat
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body.interim, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body.interim ] ; 3 uses
+  %13 = add i64 %indvars.iv.next74, %index        ; 2 uses
+  %14 = getelementptr inbounds i8, ptr %.04252.us, i64 %13
+  %15 = tail call <16 x i8> (ptr, i1, ...) @llvm.speculative.load.v16i8.p0(ptr %14, i1 false, ptr nonnull @speculativeLoadOracle, ptr %.04252.us, i8 %i.x, i64 %13, i64 16)
+  %16 = freeze <16 x i8> %15
+  %17 = and <16 x i8> %16, splat (i8 3)
+  %18 = icmp ne <16 x i8> %17, %broadcast.splat.fr ; 2 uses
+  %19 = bitcast <16 x i1> %18 to i16
+  %.not = icmp eq i16 %19, 0
+  br i1 %.not, label %vector.body.interim, label %vector.early.exit
+
+vector.body.interim:                              ; preds = %vector.body
+  %index.next = add nuw i64 %index, 16            ; 2 uses
+  %20 = icmp eq i64 %index.next, %n.vec
+  br i1 %20, label %middle.block, label %vector.body, !llvm.loop !56
+
+middle.block:                                     ; preds = %vector.body.interim
+  %cmp.n = icmp eq i64 %9, %n.vec
+  br i1 %cmp.n, label %.critedge.us, label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %spec.load.check, %.lr.ph, %middle.block
+  %indvars.iv.next75.ph = phi i64 [ %indvars.iv.next74, %spec.load.check ], [ %indvars.iv.next74, %.lr.ph ], [ %12, %middle.block ]
+  br label %.lr.ph.a
+
+vector.early.exit:                                ; preds = %vector.body
+  %21 = tail call i64 @llvm.experimental.cttz.elts.i64.v16i1(<16 x i1> %18, i1 false)
+  %22 = add i64 %index, %21
+  %23 = add i64 %indvars.iv.next74, %22
+  br label %.critedge.us.split.loop.exit
 
 bb.d:                                             ; preds = %.lr.ph.a
   %indvars.iv.next = add nsw i64 %indvars.iv.next75, 1 ; 2 uses
   %i.ab = icmp slt i64 %indvars.iv.next, %i.h
-  br i1 %i.ab, label %.lr.ph.a, label %.critedge.us, !llvm.loop !56
+  br i1 %i.ab, label %.lr.ph.a, label %.critedge.us, !llvm.loop !57
 
-.lr.ph.a:                                         ; preds = %bb.c, %bb.d
-  %indvars.iv.next75 = phi i64 [ %indvars.iv.next, %bb.d ], [ %indvars.iv.next74, %bb.c ] ; 3 uses
+.lr.ph.a:                                         ; preds = %scalar.ph.preheader, %bb.d
+  %indvars.iv.next75 = phi i64 [ %indvars.iv.next, %bb.d ], [ %indvars.iv.next75.ph, %scalar.ph.preheader ] ; 3 uses
   %i.ac = getelementptr inbounds i8, ptr %.04252.us, i64 %indvars.iv.next75
   %i.ad = load i8, ptr %i.ac, align 1, !tbaa !13
   %i.ae = and i8 %i.ad, 3
   %i.af = icmp eq i8 %i.ae, %i.x
-  br i1 %i.af, label %bb.d, label %.critedge.us.split.loop.exit, !llvm.loop !56
+  br i1 %i.af, label %bb.d, label %.critedge.us.split.loop.exit, !llvm.loop !58
 
-.critedge.us.split.loop.exit:                     ; preds = %.lr.ph.a
-  %i.ag = trunc nsw i64 %indvars.iv.next75 to i32
+.critedge.us.split.loop.exit:                     ; preds = %.lr.ph.a, %vector.early.exit
+  %indvars.iv.next.lcssa73 = phi i64 [ %23, %vector.early.exit ], [ %indvars.iv.next75, %.lr.ph.a ]
+  %i.ag = trunc nsw i64 %indvars.iv.next.lcssa73 to i32
   br label %.critedge.us
 
-.critedge.us:                                     ; preds = %bb.d, %bb.c, %.critedge.us.split.loop.exit
-  %.039.us.lcssa = phi i32 [ %i.ag, %.critedge.us.split.loop.exit ], [ %smax, %bb.c ], [ %smax, %bb.d ] ; 2 uses
+.critedge.us:                                     ; preds = %bb.d, %bb.c, %middle.block, %.critedge.us.split.loop.exit
+  %.039.us.lcssa = phi i32 [ %i.ag, %.critedge.us.split.loop.exit ], [ %smax, %middle.block ], [ %smax, %bb.c ], [ %smax, %bb.d ] ; 2 uses
   %i.ah = sub nsw i32 %.039.us.lcssa, %.04051.us  ; 2 uses
   %i.ai = icmp eq i32 %.039.us.lcssa, %3
   %i.aj = icmp eq i8 %i.x, 0                      ; 2 uses
@@ -464,7 +519,7 @@ bb.d:                                             ; preds = %.lr.ph.a
   tail call fastcc void @put_xsub_rle(ptr noundef %0, i32 noundef %.037.us, i32 noundef %i.y)
   %i.am = add nsw i32 %.037.us, %.04051.us        ; 2 uses
   %i.an = icmp slt i32 %i.am, %3
-  br i1 %i.an, label %bb.b, label %._crit_edge.us, !llvm.loop !57
+  br i1 %i.an, label %bb.b, label %._crit_edge.us, !llvm.loop !59
 
 bb.e:                                             ; preds = %._crit_edge.us
   tail call fastcc void @put_xsub_rle(ptr noundef %0, i32 noundef 1, i32 noundef 0)
@@ -486,7 +541,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.aw, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #11
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.g
@@ -517,7 +572,8 @@ align_put_bits.exit.us:                           ; preds = %bb.k, %bb.j
   %i.bf = getelementptr inbounds i8, ptr %.04252.us, i64 %i.g
   %i.bg = add nuw nsw i32 %.03853.us, 1           ; 2 uses
   %exitcond58.not = icmp eq i32 %i.bg, %4
-  br i1 %exitcond58.not, label %.loopexit, label %.preheader.us, !llvm.loop !58
+  %indvar.next = add i64 %indvar, 1
+  br i1 %exitcond58.not, label %.loopexit, label %.preheader.us, !llvm.loop !60
 
 ._crit_edge.us:                                   ; preds = %.critedge.us
   %or.cond46.us = or i1 %.not45, %i.aj
@@ -555,7 +611,7 @@ bb.n:                                             ; preds = %bb.m
   br label %bb.p
 
 bb.o:                                             ; preds = %bb.m
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #11
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.n
@@ -570,7 +626,7 @@ align_put_bits.exit:                              ; preds = %bb.l, %bb.p
   store i32 %.0.i.i.i, ptr %i.e, align 4, !tbaa !17
   %i.by = add nuw nsw i32 %.03853, 1              ; 2 uses
   %exitcond.not = icmp eq i32 %i.by, %4
-  br i1 %exitcond.not, label %.loopexit, label %.preheader, !llvm.loop !58
+  br i1 %exitcond.not, label %.loopexit, label %.preheader, !llvm.loop !60
 
 .loopexit:                                        ; preds = %align_put_bits.exit, %align_put_bits.exit.us, %bb.b, %bb.a
   %.041 = phi i32 [ 0, %bb.a ], [ 0, %align_put_bits.exit.us ], [ -1397118274, %bb.b ], [ 0, %align_put_bits.exit ]
@@ -627,7 +683,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.d
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #11
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
@@ -674,7 +730,7 @@ bb.k:                                             ; preds = %bb.j
   br label %put_bits.exit9
 
 bb.l:                                             ; preds = %bb.j
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #11
   br label %put_bits.exit9
 
 put_bits.exit9:                                   ; preds = %bb.k, %bb.l, %bb.i
@@ -720,7 +776,7 @@ bb.p:                                             ; preds = %bb.o
   br label %put_bits.exit13
 
 bb.q:                                             ; preds = %bb.o
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #8
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 16, ptr noundef nonnull @.str.9) #11
   br label %put_bits.exit13
 
 put_bits.exit13:                                  ; preds = %bb.p, %bb.q, %bb.n
@@ -756,8 +812,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   br i1 %i.j, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 0, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, ptr noundef nonnull @.str.12, i32 noundef 160) #8
-  tail call void @abort() #9
+  tail call void (ptr, i32, ptr, ...) @av_log(ptr noundef null, i32 noundef 0, ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, ptr noundef nonnull @.str.12, i32 noundef 160) #11
+  tail call void @abort() #12
   unreachable
 
 bb.d:                                             ; preds = %bb.b
@@ -774,7 +830,7 @@ bb.d:                                             ; preds = %bb.b
   %i.r = add nsw i32 %i.q, 8
   store i32 %i.r, ptr %i.a, align 4, !tbaa !17
   %i.s = icmp slt i32 %i.q, 24
-  br i1 %i.s, label %bb.b, label %._crit_edge, !llvm.loop !59
+  br i1 %i.s, label %bb.b, label %._crit_edge, !llvm.loop !63
 
 ._crit_edge:                                      ; preds = %bb.d, %bb.a
   store i32 32, ptr %i.a, align 4, !tbaa !17
@@ -800,6 +856,41 @@ declare i32 @llvm.smax.i32(i32, i32) #7
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umax.i32(i32, i32) #7
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i1 @llvm.can.load.speculatively.p0(ptr, i64) #8
+
+; Function Attrs: mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read)
+define internal i64 @speculativeLoadOracle(ptr %.04252.us, i8 %0, i64 %iv.start, i64 %vf) #9 {
+oracle.entry:
+  br label %1
+
+1:                                                ; preds = %8, %oracle.entry
+  %index = phi i64 [ 0, %oracle.entry ], [ %index.next, %8 ] ; 3 uses
+  %2 = mul i64 %index, 1
+  %3 = add i64 %iv.start, %2
+  %4 = getelementptr inbounds i8, ptr %.04252.us, i64 %3
+  %5 = load i8, ptr %4, align 1, !tbaa !13
+  %6 = and i8 %5, 3
+  %7 = icmp eq i8 %6, %0
+  br i1 %7, label %8, label %oracle.exit
+
+8:                                                ; preds = %1
+  %index.next = add nuw i64 %index, 1             ; 2 uses
+  %9 = icmp eq i64 %index.next, %vf
+  br i1 %9, label %oracle.exit, label %1
+
+oracle.exit:                                      ; preds = %8, %1
+  %lanes = add i64 %index, 1
+  %bytes = mul i64 %lanes, 1
+  ret i64 %bytes
+}
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <16 x i8> @llvm.speculative.load.v16i8.p0(ptr captures(none), i1 immarg, ...) #10
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.experimental.cttz.elts.i64.v16i1(<16 x i1>, i1 immarg) #8
+
 attributes #0 = { cold mustprogress nofree norecurse nosync nounwind optsize willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nounwind uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
@@ -808,8 +899,11 @@ attributes #4 = { nofree nounwind "no-signed-zeros-fp-math"="true" "no-trapping-
 attributes #5 = { inlinehint nounwind uwtable "min-legal-vector-width"="0" "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #6 = { cold nofree noreturn nounwind "no-signed-zeros-fp-math"="true" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #7 = { nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
-attributes #8 = { nounwind }
-attributes #9 = { noreturn nounwind }
+attributes #8 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #9 = { mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read) "oracle-function" }
+attributes #10 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #11 = { nounwind }
+attributes #12 = { noreturn nounwind }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -871,8 +965,12 @@ attributes #9 = { noreturn nounwind }
 !53 = !{!48, !6, i64 0}
 !54 = !{!48, !6, i64 4}
 !55 = !{!14, !11, i64 8}
-!56 = distinct !{!56, !19}
-!57 = distinct !{!57, !19}
+!56 = distinct !{!56, !19, !61, !62}
+!57 = distinct !{!57, !19, !62, !61}
 !58 = distinct !{!58, !19}
 !59 = distinct !{!59, !19}
+!60 = distinct !{!60, !19}
+!61 = !{!"llvm.loop.isvectorized", i32 1}
+!62 = !{!"llvm.loop.unroll.runtime.disable"}
+!63 = distinct !{!63, !19}
 end_hunk_0
