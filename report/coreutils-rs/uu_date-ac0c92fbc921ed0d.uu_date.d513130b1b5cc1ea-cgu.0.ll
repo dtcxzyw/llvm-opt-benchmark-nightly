@@ -204,7 +204,7 @@ _RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51: ; preds = %bb.f
   br i1 %i.z, label %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51.thread, label %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51.thread67, !prof !18
 
 _RNvMsv_NtCs6JMX4GRUq9U_4core3numj27from_ascii_bytes_radix_impl.exit: ; preds = %.preheader56.i, %bb.i, %.preheader56.i.preheader, %bb.j, %.lr.ph.i57, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit54.thread, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51.thread, %bb.h, %bb.h, %.preheader.i, %._crit_edge
-  %.sroa.01.1.lcssa117 = phi i64 [ %.sroa.01.1.lcssa, %._crit_edge ], [ %.sroa.01.1.lcssa, %bb.h ], [ %.sroa.01.1.lcssa, %.preheader.i ], [ %.sroa.01.1.lcssa, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51.thread ], [ %.sroa.01.1.lcssa, %bb.h ], [ %.sroa.01.083115, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit54.thread ], [ %.sroa.01.1.lcssa, %bb.j ], [ %.sroa.01.1.lcssa, %.lr.ph.i57 ], [ %.sroa.01.1.lcssa, %.preheader56.i.preheader ], [ %.sroa.01.1.lcssa, %bb.i ], [ %.sroa.01.1.lcssa, %.preheader56.i ] ; 10 uses
+  %.sroa.01.1.lcssa117 = phi i64 [ %.sroa.01.1.lcssa, %._crit_edge ], [ %.sroa.01.1.lcssa, %bb.h ], [ %.sroa.01.1.lcssa, %.preheader.i ], [ %.sroa.01.1.lcssa, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51.thread ], [ %.sroa.01.1.lcssa, %bb.h ], [ %.sroa.01.083115, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit54.thread ], [ %.sroa.01.1.lcssa, %bb.j ], [ %.sroa.01.1.lcssa, %.lr.ph.i57 ], [ %.sroa.01.1.lcssa, %.preheader56.i.preheader ], [ %.sroa.01.1.lcssa, %bb.i ], [ %.sroa.01.1.lcssa, %.preheader56.i ] ; 9 uses
   %.sroa.3.0 = phi i64 [ undef, %._crit_edge ], [ -1, %bb.h ], [ 0, %.preheader.i ], [ -1, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51.thread ], [ -1, %bb.h ], [ undef, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit54.thread ], [ %i.ay, %bb.j ], [ -1, %.lr.ph.i57 ], [ -1, %.preheader56.i.preheader ], [ %i.ao, %.preheader56.i ], [ -1, %bb.i ]
   %.sroa.020.0 = phi i64 [ 0, %._crit_edge ], [ 1, %bb.h ], [ 1, %.preheader.i ], [ 1, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit51.thread ], [ 1, %bb.h ], [ 0, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit54.thread ], [ 1, %bb.j ], [ 1, %.lr.ph.i57 ], [ 1, %.preheader56.i.preheader ], [ 1, %bb.i ], [ 1, %.preheader56.i ]
   %i.aa = icmp ult i64 %.sroa.01.1.lcssa117, %2
@@ -341,7 +341,7 @@ bb.n:                                             ; preds = %bb.o
 
 bb.o:                                             ; preds = %.critedge43
   %i.bq = add nuw i64 %.sroa.01.291.lcssa, 1      ; 5 uses
-  %i.br = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.01.1.lcssa117
+  %i.br = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.01.1.lcssa117 ; 2 uses
   %i.bs = load i8, ptr %i.br, align 1, !alias.scope !4388, !noundef !6
   %i.bt = icmp sgt i8 %i.bs, -65
   br i1 %i.bt, label %bb.n, label %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit.thread71, !prof !17
@@ -361,7 +361,6 @@ _RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit.thread71: ; preds = %bb
 
 _RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit.thread: ; preds = %bb.n, %_RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit
   %i.bx = sub nuw i64 %i.bq, %.sroa.01.1.lcssa117
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.01.1.lcssa117
   store i64 %.sroa.020.0, ptr %0, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.3.0, ptr %.sroa.4.0..sroa_idx, align 8
@@ -370,7 +369,7 @@ _RNvNtNtCs6JMX4GRUq9U_4core3str6traits11check_range.exit.thread: ; preds = %bb.n
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %i.l, ptr %.sroa.6.0..sroa_idx, align 8
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
-  store ptr %3, ptr %.sroa.7.0..sroa_idx, align 8
+  store ptr %i.br, ptr %.sroa.7.0..sroa_idx, align 8
   %.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 40
   store i64 %i.bx, ptr %.sroa.8.0..sroa_idx, align 8
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
