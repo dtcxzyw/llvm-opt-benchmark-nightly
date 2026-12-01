@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sroa.9.0 = phi i64 [ %4, %bb.b ], [ %6, %bb.a ] ; 6 uses
+  %.sroa.9.0 = phi i64 [ %4, %bb.b ], [ %6, %bb.a ] ; 7 uses
   %.sroa.09.0 = phi ptr [ %3, %bb.b ], [ %5, %bb.a ]
   %.sroa.7.0 = phi i64 [ %6, %bb.b ], [ %4, %bb.a ] ; 4 uses
   %.sroa.0.0 = phi ptr [ %5, %bb.b ], [ %3, %bb.a ]
@@ -232,10 +232,12 @@ bb.e:                                             ; preds = %bb.c
 
 .lr.ph59.us.preheader:                            ; preds = %.preheader.thread
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %8 = sub nsw i64 %1, %.sroa.9.0
+  %invariant.gep = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %.sroa.9.0
   br label %.lr.ph59.us
 
 .lr.ph59.us:                                      ; preds = %.lr.ph59.us.preheader, %bb.h
-  %.sroa.032.060.us = phi i64 [ %i.e, %bb.h ], [ 0, %.lr.ph59.us.preheader ] ; 4 uses
+  %.sroa.032.060.us = phi i64 [ %i.e, %bb.h ], [ 0, %.lr.ph59.us.preheader ] ; 5 uses
   %i.e = add nuw nsw i64 %.sroa.032.060.us, 1     ; 2 uses
   %i.f = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0.0, i64 %.sroa.032.060.us
   %i.g = load i128, ptr %i.f, align 16, !noundef !22
@@ -272,15 +274,14 @@ bb.g:                                             ; preds = %bb.f
   br i1 %exitcond.not, label %._crit_edge.us, label %bb.f
 
 bb.h:                                             ; preds = %._crit_edge.us
-  %i.y = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %8
+  %i.y = getelementptr inbounds nuw [16 x i8], ptr %invariant.gep, i64 %.sroa.032.060.us
   store i128 %i.x, ptr %i.y, align 16
   %exitcond79.not.a = icmp eq i64 %i.e, %.sroa.7.0
   br i1 %exitcond79.not.a, label %._crit_edge62, label %.lr.ph59.us
 
 ._crit_edge.us:                                   ; preds = %bb.g
-  %8 = add nuw nsw i64 %.sroa.032.060.us, %.sroa.9.0 ; 3 uses
-  %9 = icmp samesign ult i64 %8, %1
-  br i1 %9, label %bb.h, label %.split64.us
+  %exitcond79.not = icmp eq i64 %.sroa.032.060.us, %8
+  br i1 %exitcond79.not, label %.split64.us, label %bb.h
 
 ._crit_edge62:                                    ; preds = %bb.h, %bb.x, %.preheader.thread, %.preheader
   %i.z = load i32, ptr %2, align 4, !noundef !22
@@ -503,8 +504,7 @@ bb.x:                                             ; preds = %.lr.ph61.split
   br i1 %exitcond81.not, label %._crit_edge62, label %.lr.ph61.split
 
 .split64.us:                                      ; preds = %._crit_edge.us, %.lr.ph61.split
-  %.us-phi65 = phi i64 [ %1, %.lr.ph61.split ], [ %8, %._crit_edge.us ]
-  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking18panic_bounds_check(i64 noundef %.us-phi65, i64 noundef %1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @234) #42
+  tail call void @_RNvNtCshzWfHUSfYae_4core9panicking18panic_bounds_check(i64 noundef %1, i64 noundef %1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @234) #42
   unreachable
 
 .split.us:                                        ; preds = %bb.f

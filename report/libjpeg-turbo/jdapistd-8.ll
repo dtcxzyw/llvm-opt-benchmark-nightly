@@ -202,7 +202,7 @@ bb.ah:                                            ; preds = %._crit_edge.i193, %
   %i.ec = sext i32 %i.ea to i64                   ; 4 uses
   %i.ed = zext nneg i32 %i.ds to i64              ; 8 uses
   %i.ee = sext i32 %i.eb to i64                   ; 4 uses
-  %min.iters.check = icmp ult i32 %i.ds, 32
+  %min.iters.check = icmp ult i32 %i.ds, 30
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %.lr.ph.i194

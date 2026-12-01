@@ -93,7 +93,7 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 @llvm.compiler.used = appending global [15 x ptr] [ptr @__UNIQUE_ID_addressable_xfrm_aalg_get_byid_1000, ptr @__UNIQUE_ID_addressable_xfrm_aalg_get_byidx_1007, ptr @__UNIQUE_ID_addressable_xfrm_aalg_get_byname_1003, ptr @__UNIQUE_ID_addressable_xfrm_aead_get_byname_1006, ptr @__UNIQUE_ID_addressable_xfrm_calg_get_byid_1002, ptr @__UNIQUE_ID_addressable_xfrm_calg_get_byname_1005, ptr @__UNIQUE_ID_addressable_xfrm_count_pfkey_auth_supported_1011, ptr @__UNIQUE_ID_addressable_xfrm_count_pfkey_enc_supported_1012, ptr @__UNIQUE_ID_addressable_xfrm_ealg_get_byid_1001, ptr @__UNIQUE_ID_addressable_xfrm_ealg_get_byidx_1008, ptr @__UNIQUE_ID_addressable_xfrm_ealg_get_byname_1004, ptr @__UNIQUE_ID_addressable_xfrm_probe_algs_1010, ptr @__UNIQUE_ID_modinfo_1013, ptr @__UNIQUE_ID_modinfo_1014, ptr @__UNIQUE_ID_modinfo_1015], section "llvm.metadata"
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local ptr @xfrm_aalg_get_byid(i32 noundef %0) #0 align 16 prefalign(16) {
+define dso_local noundef ptr @xfrm_aalg_get_byid(i32 noundef %0) #0 align 16 prefalign(16) {
 .lr.ph.i:
   %i.a = sext i32 %0 to i64                       ; 9 uses
   %i.b = load i8, ptr getelementptr inbounds nuw (i8, ptr @aalg_list, i64 40), align 8
@@ -178,7 +178,7 @@ xfrm_find_algo.exit:                              ; preds = %.lr.ph.i.8, %bb.a, 
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local ptr @xfrm_ealg_get_byid(i32 noundef %0) #0 align 16 prefalign(16) {
+define dso_local noundef ptr @xfrm_ealg_get_byid(i32 noundef %0) #0 align 16 prefalign(16) {
 .lr.ph.i:
   %i.a = sext i32 %0 to i64                       ; 11 uses
   %i.b = load i8, ptr getelementptr inbounds nuw (i8, ptr @ealg_list, i64 40), align 8
@@ -275,7 +275,7 @@ xfrm_find_algo.exit:                              ; preds = %.lr.ph.i.10, %bb.a,
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local ptr @xfrm_calg_get_byid(i32 noundef %0) #0 align 16 prefalign(16) {
+define dso_local noundef ptr @xfrm_calg_get_byid(i32 noundef %0) #0 align 16 prefalign(16) {
 .lr.ph.i:
   %i.a = sext i32 %0 to i64                       ; 3 uses
   %i.b = load i8, ptr getelementptr inbounds nuw (i8, ptr @calg_list, i64 40), align 8
@@ -324,7 +324,7 @@ xfrm_find_algo.exit:                              ; preds = %.lr.ph.i.2, %bb.a, 
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local ptr @xfrm_aalg_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1) #0 align 16 prefalign(16) {
+define dso_local noundef ptr @xfrm_aalg_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1) #0 align 16 prefalign(16) {
 bb.a:
   %.not.i1 = icmp eq ptr %0, null
   br i1 %.not.i1, label %xfrm_find_algo.exit, label %.lr.ph.i.preheader
@@ -506,7 +506,7 @@ xfrm_find_algo.exit:                              ; preds = %bb.i, %xfrm_alg_nam
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local ptr @xfrm_ealg_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1) #0 align 16 prefalign(16) {
+define dso_local noundef ptr @xfrm_ealg_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1) #0 align 16 prefalign(16) {
 bb.a:
   %.not.i1 = icmp eq ptr %0, null
   br i1 %.not.i1, label %xfrm_find_algo.exit, label %.lr.ph.i.preheader
@@ -720,7 +720,7 @@ xfrm_find_algo.exit:                              ; preds = %bb.k, %xfrm_alg_nam
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local ptr @xfrm_calg_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1) #0 align 16 prefalign(16) {
+define dso_local noundef ptr @xfrm_calg_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1) #0 align 16 prefalign(16) {
 bb.a:
   %.not.i1 = icmp eq ptr %0, null
   br i1 %.not.i1, label %xfrm_find_algo.exit, label %.lr.ph.i.preheader
@@ -806,7 +806,7 @@ xfrm_find_algo.exit:                              ; preds = %bb.c, %xfrm_alg_nam
 }
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local ptr @xfrm_aead_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1, i32 noundef %2) #0 align 16 prefalign(16) {
+define dso_local noundef ptr @xfrm_aead_get_byname(ptr nofree noundef readonly captures(address_is_null) %0, i32 noundef %1, i32 noundef %2) #0 align 16 prefalign(16) {
 bb.a:
   %.not = icmp eq ptr %0, null
   br i1 %.not, label %xfrm_find_algo.exit, label %.lr.ph.i.preheader

@@ -205,8 +205,8 @@ bb.cj:                                            ; preds = %_ZN2cv8ximgproc15Ed
   %i.awa = getelementptr inbounds nuw i8, ptr %i.avz, i64 16
   store i8 1, ptr %i.awa, align 8, !tbaa !259
   %indvars.iv.next906 = add nsw i64 %indvars.iv905, 1
-  %.not380.not = icmp slt i64 %indvars.iv905, %i.akv
-  br i1 %.not380.not, label %bb.ch, label %.thread619.loopexit
+  %exitcond908.not = icmp eq i64 %indvars.iv905, %i.akv
+  br i1 %exitcond908.not, label %.thread619.loopexit, label %bb.ch
 
 .thread619.loopexit.split.loop.exit:              ; preds = %._crit_edge.i457
   %i.awb = trunc nsw i64 %indvars.iv905 to i32

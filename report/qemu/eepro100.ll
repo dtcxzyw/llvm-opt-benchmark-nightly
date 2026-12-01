@@ -204,7 +204,7 @@ declare ptr @type_register_static(ptr noundef) local_unnamed_addr #1
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 
 ; Function Attrs: nounwind sspstrong uwtable
-define internal fastcc nonnull ptr @eepro100_get_class_by_name(ptr nofree noundef readonly captures(none) %0) unnamed_addr #0 {
+define internal fastcc noundef nonnull ptr @eepro100_get_class_by_name(ptr nofree noundef readonly captures(none) %0) unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @e100_devices, align 16
   %i.b = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.a, ptr noundef nonnull dereferenceable(1) %0) #11
@@ -301,7 +301,7 @@ define internal void @e100_nic_realize(ptr noundef %0, ptr noundef %1) #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = tail call ptr @object_get_typename(ptr noundef %0) #10
-  %i.c = tail call fastcc nonnull ptr @eepro100_get_class_by_name(ptr noundef %i.b)
+  %i.c = tail call fastcc noundef nonnull ptr @eepro100_get_class_by_name(ptr noundef %i.b)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
   store ptr null, ptr %i.a, align 8
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 24
@@ -309,7 +309,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 11904
   store i32 %i.e, ptr %i.f, align 16
   %i.g = tail call ptr @object_get_typename(ptr noundef %0) #10
-  %i.h = tail call fastcc nonnull ptr @eepro100_get_class_by_name(ptr noundef %i.g) ; 3 uses
+  %i.h = tail call fastcc noundef nonnull ptr @eepro100_get_class_by_name(ptr noundef %i.g) ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 168
   %i.j = load ptr, ptr %i.i, align 8              ; 6 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 6
