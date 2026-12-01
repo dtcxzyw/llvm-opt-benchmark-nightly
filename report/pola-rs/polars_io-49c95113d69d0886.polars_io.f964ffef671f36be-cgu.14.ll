@@ -204,168 +204,168 @@ _RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs29cloud_writer_copy_buffer_size16COPY_
 }
 
 ; Function Attrs: inlinehint nonlazybind uwtable
-define internal noundef i64 @_RNvYNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0INtNtNtCscgRAwXFJnXP_4core3ops8function6FnOnceuE9call_onceBa_() unnamed_addr #4 personality ptr @rust_eh_personality !dbg !56976 !guid !57044 {
+define internal noundef i64 @_RNvYNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0INtNtNtCscgRAwXFJnXP_4core3ops8function6FnOnceuE9call_onceBa_() unnamed_addr #4 personality ptr @rust_eh_personality !dbg !56976 !guid !57042 {
 bb.a:
   %i.a = alloca [16 x i8], align 8                ; 4 uses
   %i.b = alloca [16 x i8], align 8                ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 12 uses
   %i.d = alloca [32 x i8], align 8                ; 9 uses
   %i.e = alloca [8 x i8], align 8                 ; 6 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !dbg !57053
-  store i64 64, ptr %i.e, align 8, !dbg !57054
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !dbg !57055
-  call void @_RINvNtCsh8eZTKRCwoO_3std3env3varReECslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.d, ptr noalias noundef nonnull readonly captures(address, read_provenance) @108, i64 noundef 39), !dbg !57055
-  %i.f = load i64, ptr %i.d, align 8, !dbg !57055, !range !1534, !noundef !1523
-  %i.g = trunc nuw i64 %i.f to i1, !dbg !57056
-  br i1 %i.g, label %.sink.split.i, label %bb.b, !dbg !57056
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !dbg !57051
+  store i64 64, ptr %i.e, align 8, !dbg !57052
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !dbg !57053
+  call void @_RINvNtCsh8eZTKRCwoO_3std3env3varReECslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.d, ptr noalias noundef nonnull readonly captures(address, read_provenance) @108, i64 noundef 39), !dbg !57053
+  %i.f = load i64, ptr %i.d, align 8, !dbg !57053, !range !1534, !noundef !1523
+  %i.g = trunc nuw i64 %i.f to i1, !dbg !57054
+  br i1 %i.g, label %.sink.split.i, label %bb.b, !dbg !57054
 
 bb.b:                                             ; preds = %bb.a
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !dbg !57057
-  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 8, !dbg !57057
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, ptr noundef nonnull align 8 dereferenceable(24) %i.h, i64 24, i1 false), !dbg !57057
-  %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8, !dbg !57058
-  %i.j = load ptr, ptr %i.i, align 8, !dbg !57058, !nonnull !1523, !noundef !1523 ; 3 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %i.c, i64 16, !dbg !57059
-  %i.l = load i64, ptr %i.k, align 8, !dbg !57059, !noundef !1523 ; 2 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !dbg !57055
+  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 8, !dbg !57055
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.c, ptr noundef nonnull align 8 dereferenceable(24) %i.h, i64 24, i1 false), !dbg !57055
+  %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8, !dbg !57056
+  %i.j = load ptr, ptr %i.i, align 8, !dbg !57056, !nonnull !1523, !noundef !1523 ; 3 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %i.c, i64 16, !dbg !57057
+  %i.l = load i64, ptr %i.k, align 8, !dbg !57057, !noundef !1523 ; 2 uses
   switch i64 %i.l, label %thread-pre-split.i.i [
     i64 0, label %.loopexit.thread.i
     i64 1, label %bb.c
-  ], !dbg !57060
+  ], !dbg !57058
 
 bb.c:                                             ; preds = %bb.b
-  %i.m = load i8, ptr %i.j, align 1, !dbg !57061, !alias.scope !57049, !noundef !1523 ; 2 uses
+  %i.m = load i8, ptr %i.j, align 1, !dbg !57059, !alias.scope !57047, !noundef !1523 ; 2 uses
   switch i8 %i.m, label %bb.d [
     i8 43, label %.loopexit.thread.i
     i8 45, label %.loopexit.thread.i
-  ], !dbg !57061
+  ], !dbg !57059
 
 thread-pre-split.i.i:                             ; preds = %bb.b
-  %.pr.i.i = load i8, ptr %i.j, align 1, !dbg !57061, !alias.scope !57049
-  br label %bb.d, !dbg !57061
+  %.pr.i.i = load i8, ptr %i.j, align 1, !dbg !57059, !alias.scope !57047
+  br label %bb.d, !dbg !57059
 
 bb.d:                                             ; preds = %thread-pre-split.i.i, %bb.c
-  %i.n = phi i8 [ %.pr.i.i, %thread-pre-split.i.i ], [ %i.m, %bb.c ], !dbg !57061
-  %cond.i.i = icmp eq i8 %i.n, 43, !dbg !57061    ; 2 uses
-  %i.o = sext i1 %cond.i.i to i64, !dbg !57061
-  %.sroa.15.0.i.i = add nsw i64 %i.l, %i.o, !dbg !57061 ; 4 uses
-  %.sroa.0.0.idx.i.i = zext i1 %cond.i.i to i64, !dbg !57061
-  %.sroa.0.0.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 %.sroa.0.0.idx.i.i, !dbg !57061 ; 2 uses
+  %i.n = phi i8 [ %.pr.i.i, %thread-pre-split.i.i ], [ %i.m, %bb.c ], !dbg !57059
+  %cond.i.i = icmp eq i8 %i.n, 43, !dbg !57059    ; 2 uses
+  %i.o = sext i1 %cond.i.i to i64, !dbg !57059
+  %.sroa.15.0.i.i = add nsw i64 %i.l, %i.o, !dbg !57059 ; 4 uses
+  %.sroa.0.0.idx.i.i = zext i1 %cond.i.i to i64, !dbg !57059
+  %.sroa.0.0.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 %.sroa.0.0.idx.i.i, !dbg !57059 ; 2 uses
   %i.p = icmp samesign ult i64 %.sroa.15.0.i.i, 17
-  br i1 %i.p, label %.preheader.i.i, label %.preheader56.i.i.preheader, !dbg !57062
+  br i1 %i.p, label %.preheader.i.i, label %.preheader56.i.i.preheader, !dbg !57060
 
 .preheader.i.i:                                   ; preds = %bb.d
-  %.not5366.i.i = icmp eq i64 %.sroa.15.0.i.i, 0, !dbg !57063
-  br i1 %.not5366.i.i, label %.loopexit.thread.i, label %.lr.ph.i.i, !dbg !57063
+  %.not5366.i.i = icmp eq i64 %.sroa.15.0.i.i, 0, !dbg !57061
+  br i1 %.not5366.i.i, label %.loopexit.thread.i, label %.lr.ph.i.i, !dbg !57061
 
 .preheader56.i.i:                                 ; preds = %bb.e
-  %i.q = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i18, i64 1, !dbg !57064
-  %i.r = add nsw i64 %.sroa.15.1.i.i17, -1, !dbg !57064 ; 2 uses
-  %.not52.i.not.i = icmp eq i64 %i.r, 0, !dbg !57065
-  br i1 %.not52.i.not.i, label %.loopexit.i, label %.preheader56.i.i.preheader, !dbg !57065
+  %i.q = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i18, i64 1, !dbg !57062
+  %i.r = add nsw i64 %.sroa.15.1.i.i17, -1, !dbg !57062 ; 2 uses
+  %.not52.i.not.i = icmp eq i64 %i.r, 0, !dbg !57063
+  br i1 %.not52.i.not.i, label %.loopexit.i, label %.preheader56.i.i.preheader, !dbg !57063
 
 .preheader56.i.i.preheader:                       ; preds = %bb.d, %.preheader56.i.i
   %.sroa.0.1.i.i18 = phi ptr [ %i.q, %.preheader56.i.i ], [ %.sroa.0.0.i.i, %bb.d ] ; 2 uses
   %.sroa.15.1.i.i17 = phi i64 [ %i.r, %.preheader56.i.i ], [ %.sroa.15.0.i.i, %bb.d ]
   %.sroa.042.0.i.i16 = phi i64 [ %i.aa, %.preheader56.i.i ], [ 0, %bb.d ]
-  %i.s = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %.sroa.042.0.i.i16, i64 10), !dbg !57066 ; 2 uses
-  %i.t = extractvalue { i64, i1 } %i.s, 1, !dbg !57066
-  br i1 %i.t, label %.loopexit.thread.i, label %bb.e, !dbg !57067, !prof !1633
+  %i.s = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %.sroa.042.0.i.i16, i64 10), !dbg !57064 ; 2 uses
+  %i.t = extractvalue { i64, i1 } %i.s, 1, !dbg !57064
+  br i1 %i.t, label %.loopexit.thread.i, label %bb.e, !dbg !57065, !prof !1633
 
 bb.e:                                             ; preds = %.preheader56.i.i.preheader
-  %i.u = extractvalue { i64, i1 } %i.s, 0, !dbg !57066 ; 2 uses
-  %i.v = load i8, ptr %.sroa.0.1.i.i18, align 1, !dbg !57068, !alias.scope !57049, !noundef !1523
-  %i.w = zext i8 %i.v to i32, !dbg !57069
-  %i.x = add nsw i32 %i.w, -48, !dbg !57070       ; 2 uses
-  %i.y = icmp ugt i32 %i.x, 9, !dbg !57071
+  %i.u = extractvalue { i64, i1 } %i.s, 0, !dbg !57064 ; 2 uses
+  %i.v = load i8, ptr %.sroa.0.1.i.i18, align 1, !dbg !57066, !alias.scope !57047, !noundef !1523
+  %i.w = zext i8 %i.v to i32, !dbg !57067
+  %i.x = add nsw i32 %i.w, -48, !dbg !57068       ; 2 uses
+  %i.y = icmp ugt i32 %i.x, 9, !dbg !57069
   %i.z = zext nneg i32 %i.x to i64
   %i.aa = add i64 %i.u, %i.z                      ; 3 uses
   %i.ab = icmp ult i64 %i.aa, %i.u
-  %or.cond.i = select i1 %i.y, i1 true, i1 %i.ab, !dbg !57072, !prof !1803
-  br i1 %or.cond.i, label %.loopexit.thread.i, label %.preheader56.i.i, !dbg !57072, !prof !1803
+  %or.cond.i = select i1 %i.y, i1 true, i1 %i.ab, !dbg !57070, !prof !1803
+  br i1 %or.cond.i, label %.loopexit.thread.i, label %.preheader56.i.i, !dbg !57070, !prof !1803
 
 .lr.ph.i.i:                                       ; preds = %.preheader.i.i, %bb.f
   %.sroa.0.269.i.i = phi ptr [ %i.ai, %bb.f ], [ %.sroa.0.0.i.i, %.preheader.i.i ] ; 2 uses
   %.sroa.15.268.i.i = phi i64 [ %i.ah, %bb.f ], [ %.sroa.15.0.i.i, %.preheader.i.i ]
   %.sroa.042.267.i.i = phi i64 [ %i.ak, %bb.f ], [ 0, %.preheader.i.i ]
-  %i.ac = load i8, ptr %.sroa.0.269.i.i, align 1, !dbg !57073, !alias.scope !57049, !noundef !1523
-  %i.ad = zext i8 %i.ac to i32, !dbg !57074
-  %i.ae = add nsw i32 %i.ad, -48, !dbg !57075     ; 2 uses
-  %i.af = icmp ugt i32 %i.ae, 9, !dbg !57076
-  br i1 %i.af, label %.loopexit.thread.i, label %bb.f, !dbg !57077
+  %i.ac = load i8, ptr %.sroa.0.269.i.i, align 1, !dbg !57071, !alias.scope !57047, !noundef !1523
+  %i.ad = zext i8 %i.ac to i32, !dbg !57072
+  %i.ae = add nsw i32 %i.ad, -48, !dbg !57073     ; 2 uses
+  %i.af = icmp ugt i32 %i.ae, 9, !dbg !57074
+  br i1 %i.af, label %.loopexit.thread.i, label %bb.f, !dbg !57075
 
 bb.f:                                             ; preds = %.lr.ph.i.i
-  %i.ag = mul i64 %.sroa.042.267.i.i, 10, !dbg !57078
-  %i.ah = add nsw i64 %.sroa.15.268.i.i, -1, !dbg !57079 ; 2 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %.sroa.0.269.i.i, i64 1, !dbg !57079
-  %i.aj = zext nneg i32 %i.ae to i64, !dbg !57080
-  %i.ak = add i64 %i.ag, %i.aj, !dbg !57081       ; 2 uses
-  %.not53.i.i = icmp eq i64 %i.ah, 0, !dbg !57063
-  br i1 %.not53.i.i, label %.loopexit.i, label %.lr.ph.i.i, !dbg !57063
+  %i.ag = mul i64 %.sroa.042.267.i.i, 10, !dbg !57076
+  %i.ah = add nsw i64 %.sroa.15.268.i.i, -1, !dbg !57077 ; 2 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %.sroa.0.269.i.i, i64 1, !dbg !57077
+  %i.aj = zext nneg i32 %i.ae to i64, !dbg !57078
+  %i.ak = add i64 %i.ag, %i.aj, !dbg !57079       ; 2 uses
+  %.not53.i.i = icmp eq i64 %i.ah, 0, !dbg !57061
+  br i1 %.not53.i.i, label %.loopexit.i, label %.lr.ph.i.i, !dbg !57061
 
 bb.g:                                             ; preds = %.loopexit.thread.i
   %i.al = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXso_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VechENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
-          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i unwind label %bb.h, !dbg !57082
+          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i unwind label %bb.h, !dbg !57080
 
 bb.h:                                             ; preds = %bb.g
   %i.am = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
   invoke void @_RNvXs1_NtCsgZ49sUHp3tW_5alloc7raw_vecINtB5_6RawVechENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
-          to label %.body unwind label %bb.i, !dbg !57083
+          to label %.body unwind label %bb.i, !dbg !57081
 
 bb.i:                                             ; preds = %bb.h
   %i.an = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #35, !dbg !57082
-  unreachable, !dbg !57082
+  call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #35, !dbg !57080
+  unreachable, !dbg !57080
 
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i: ; preds = %bb.g
   invoke void @_RNvXs1_NtCsgZ49sUHp3tW_5alloc7raw_vecINtB5_6RawVechENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
-          to label %.body.i unwind label %bb.p, !dbg !57084
+          to label %.body.i unwind label %bb.p, !dbg !57082
 
 .loopexit.i:                                      ; preds = %.preheader56.i.i, %bb.f
-  %i.ao = phi i64 [ %i.ak, %bb.f ], [ %i.aa, %.preheader56.i.i ], !dbg !57085 ; 4 uses
-  %i.ap = icmp ult i64 %i.ao, 2, !dbg !57086
-  br i1 %i.ap, label %.loopexit.thread.i, label %bb.j, !dbg !57087, !prof !1746
+  %i.ao = phi i64 [ %i.ak, %bb.f ], [ %i.aa, %.preheader56.i.i ], !dbg !57083 ; 4 uses
+  %i.ap = icmp ult i64 %i.ao, 2, !dbg !57084
+  br i1 %i.ap, label %.loopexit.thread.i, label %bb.j, !dbg !57085, !prof !1746
 
 bb.j:                                             ; preds = %.loopexit.i
-  store i64 %i.ao, ptr %i.e, align 8, !dbg !57088
+  store i64 %i.ao, ptr %i.e, align 8, !dbg !57086
   invoke void @_RNvXso_NtCsgZ49sUHp3tW_5alloc3vecINtB5_3VechENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
-          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i.i unwind label %bb.k, !dbg !57089
+          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i.i unwind label %bb.k, !dbg !57087
 
 bb.k:                                             ; preds = %bb.j
   %i.aq = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXs1_NtCsgZ49sUHp3tW_5alloc7raw_vecINtB5_6RawVechENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
-          to label %.body.i unwind label %bb.l, !dbg !57090
+          to label %.body.i unwind label %bb.l, !dbg !57088
 
 bb.l:                                             ; preds = %bb.k
   %i.ar = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #35, !dbg !57089
-  unreachable, !dbg !57089
+  call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #35, !dbg !57087
+  unreachable, !dbg !57087
 
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i.i: ; preds = %bb.j
   invoke void @_RNvXs1_NtCsgZ49sUHp3tW_5alloc7raw_vecINtB5_6RawVechENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropCslpwjCj2YNBy_9polars_io(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c)
-          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCsgZ49sUHp3tW_5alloc6string6StringECslpwjCj2YNBy_9polars_io.exit.i unwind label %bb.n, !dbg !57091
+          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCsgZ49sUHp3tW_5alloc6string6StringECslpwjCj2YNBy_9polars_io.exit.i unwind label %bb.n, !dbg !57089
 
 .loopexit.thread.i:                               ; preds = %bb.e, %.preheader56.i.i.preheader, %.lr.ph.i.i, %.loopexit.i, %.preheader.i.i, %bb.c, %bb.c, %bb.b
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !57092
-  store ptr %i.c, ptr %i.a, align 8, !dbg !57092
-  %.sroa.46.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !57092
-  store ptr @_RNvXsq_NtCsgZ49sUHp3tW_5alloc6stringNtB5_6StringNtNtCscgRAwXFJnXP_4core3fmt7Display3fmt, ptr %.sroa.46.0..sroa_idx.i, align 8, !dbg !57092
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !57090
+  store ptr %i.c, ptr %i.a, align 8, !dbg !57090
+  %.sroa.46.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !57090
+  store ptr @_RNvXsq_NtCsgZ49sUHp3tW_5alloc6stringNtB5_6StringNtNtCscgRAwXFJnXP_4core3fmt7Display3fmt, ptr %.sroa.46.0..sroa_idx.i, align 8, !dbg !57090
   invoke void @_RNvNtCscgRAwXFJnXP_4core9panicking9panic_fmt(ptr noundef nonnull @109, ptr noundef nonnull %i.a, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @110) #36
-          to label %bb.m unwind label %bb.g, !dbg !57093
+          to label %bb.m unwind label %bb.g, !dbg !57091
 
 bb.m:                                             ; preds = %.loopexit.thread.i
   unreachable
 
 .body.i:                                          ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i, %bb.n, %bb.k
   %.pn.i = phi { ptr, i32 } [ %i.aq, %bb.k ], [ %i.au, %bb.n ], [ %i.al, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i ]
-  %i.as = load i64, ptr %i.d, align 8, !dbg !57094, !range !1534, !noundef !1523
-  %i.at = icmp eq i64 %i.as, 0, !dbg !57094
-  br i1 %i.at, label %bb.q, label %bb.r, !dbg !57094
+  %i.as = load i64, ptr %i.d, align 8, !dbg !57092, !range !1534, !noundef !1523
+  %i.at = icmp eq i64 %i.as, 0, !dbg !57092
+  br i1 %i.at, label %bb.q, label %bb.r, !dbg !57092
 
 bb.n:                                             ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i.i
   %i.au = landingpad { ptr, i32 }
@@ -373,146 +373,146 @@ bb.n:                                             ; preds = %_RINvNtCscgRAwXFJnX
   br label %.body.i
 
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCsgZ49sUHp3tW_5alloc6string6StringECslpwjCj2YNBy_9polars_io.exit.i: ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i.i
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !dbg !57094
-  %i.av = load i64, ptr %i.d, align 8, !dbg !57094, !range !1534, !noundef !1523
-  %i.aw = trunc nuw i64 %i.av to i1, !dbg !57094
-  br i1 %i.aw, label %.sink.split.i, label %bb.o, !dbg !57094
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !dbg !57092
+  %i.av = load i64, ptr %i.d, align 8, !dbg !57092, !range !1534, !noundef !1523
+  %i.aw = trunc nuw i64 %i.av to i1, !dbg !57092
+  br i1 %i.aw, label %.sink.split.i, label %bb.o, !dbg !57092
 
 .sink.split.i:                                    ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCsgZ49sUHp3tW_5alloc6string6StringECslpwjCj2YNBy_9polars_io.exit.i, %bb.a
   %.ph.i = phi i64 [ 64, %bb.a ], [ %i.ao, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCsgZ49sUHp3tW_5alloc6string6StringECslpwjCj2YNBy_9polars_io.exit.i ]
-  call fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6result6ResultNtNtCsgZ49sUHp3tW_5alloc6string6StringNtNtCsh8eZTKRCwoO_3std3env8VarErrorEECslpwjCj2YNBy_9polars_io(ptr noalias noundef align 8 dereferenceable(32) %i.d), !dbg !57094
-  br label %bb.o, !dbg !57094
+  call fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6result6ResultNtNtCsgZ49sUHp3tW_5alloc6string6StringNtNtCsh8eZTKRCwoO_3std3env8VarErrorEECslpwjCj2YNBy_9polars_io(ptr noalias noundef align 8 dereferenceable(32) %i.d), !dbg !57092
+  br label %bb.o, !dbg !57092
 
 bb.o:                                             ; preds = %.sink.split.i, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCsgZ49sUHp3tW_5alloc6string6StringECslpwjCj2YNBy_9polars_io.exit.i
   %i.ax = phi i64 [ %i.ao, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCsgZ49sUHp3tW_5alloc6string6StringECslpwjCj2YNBy_9polars_io.exit.i ], [ %.ph.i, %.sink.split.i ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !dbg !57094
-  %i.ay = call noundef zeroext i1 @_RNvNtCs1LHh8CLbVkQ_11polars_core6config7verbose(), !dbg !57095
-  br i1 %i.ay, label %bb.s, label %_RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0B7_.exit, !dbg !57095
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !dbg !57092
+  %i.ay = call noundef zeroext i1 @_RNvNtCs1LHh8CLbVkQ_11polars_core6config7verbose(), !dbg !57093
+  br i1 %i.ay, label %bb.s, label %_RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0B7_.exit, !dbg !57093
 
 bb.p:                                             ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc3vec3VechEECslpwjCj2YNBy_9polars_io.exit.i, %bb.r
   %i.az = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  br label %.body, !dbg !57096
+  br label %.body, !dbg !57094
 
 .body:                                            ; preds = %bb.h, %bb.p
-  call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #35, !dbg !57096
-  unreachable, !dbg !57096
+  call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #35, !dbg !57094
+  unreachable, !dbg !57094
 
 bb.q:                                             ; preds = %bb.r, %.body.i
-  resume { ptr, i32 } %.pn.i, !dbg !57096
+  resume { ptr, i32 } %.pn.i, !dbg !57094
 
 bb.r:                                             ; preds = %.body.i
   invoke fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6result6ResultNtNtCsgZ49sUHp3tW_5alloc6string6StringNtNtCsh8eZTKRCwoO_3std3env8VarErrorEECslpwjCj2YNBy_9polars_io(ptr noalias noundef align 8 dereferenceable(32) %i.d) #37
-          to label %bb.q unwind label %bb.p, !dbg !57094
+          to label %bb.q unwind label %bb.p, !dbg !57092
 
 bb.s:                                             ; preds = %bb.o
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !57097
-  store ptr %i.e, ptr %i.b, align 8, !dbg !57097
-  %.sroa.410.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8, !dbg !57097
-  store ptr @_RNvXsi_NtNtNtCscgRAwXFJnXP_4core3fmt3num3impjNtB9_7Display3fmt, ptr %.sroa.410.0..sroa_idx.i, align 8, !dbg !57097
-  call void @_RNvNtNtCsh8eZTKRCwoO_3std2io5stdio7__eprint(ptr noundef nonnull @111, ptr noundef nonnull %i.b), !dbg !57098
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !57098
-  %.pre.i = load i64, ptr %i.e, align 8, !dbg !57099
-  br label %_RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0B7_.exit, !dbg !57100
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !57095
+  store ptr %i.e, ptr %i.b, align 8, !dbg !57095
+  %.sroa.410.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8, !dbg !57095
+  store ptr @_RNvXsi_NtNtNtCscgRAwXFJnXP_4core3fmt3num3impjNtB9_7Display3fmt, ptr %.sroa.410.0..sroa_idx.i, align 8, !dbg !57095
+  call void @_RNvNtNtCsh8eZTKRCwoO_3std2io5stdio7__eprint(ptr noundef nonnull @111, ptr noundef nonnull %i.b), !dbg !57096
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !57096
+  %.pre.i = load i64, ptr %i.e, align 8, !dbg !57097
+  br label %_RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0B7_.exit, !dbg !57098
 
 _RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0B7_.exit: ; preds = %bb.o, %bb.s
-  %i.ba = phi i64 [ %.pre.i, %bb.s ], [ %i.ax, %bb.o ], !dbg !57099
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !dbg !57101
-  ret i64 %i.ba, !dbg !57102
+  %i.ba = phi i64 [ %.pre.i, %bb.s ], [ %i.ax, %bb.o ], !dbg !57097
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e), !dbg !57099
+  ret i64 %i.ba, !dbg !57100
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal noundef { ptr, i64 } @_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly captures(none) %0) unnamed_addr #5 !dbg !57103 !guid !57104 {
+define internal noundef { ptr, i64 } @_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly captures(none) %0) unnamed_addr #5 !dbg !57101 !guid !57102 {
 bb.a:
-  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57105
+  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57103
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal void @_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57106 !guid !57107 {
+define internal void @_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57104 !guid !57105 {
 bb.a:
-  ret void, !dbg !57108
+  ret void, !dbg !57106
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
-define internal void @_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly captures(none) %1) unnamed_addr #9 !dbg !57109 !guid !57111 {
+define internal void @_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly captures(none) %1) unnamed_addr #9 !dbg !57107 !guid !57109 {
 bb.a:
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @394, i64 16, i1 false), !dbg !57113
-  ret void, !dbg !57114
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @394, i64 16, i1 false), !dbg !57111
+  ret void, !dbg !57112
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal noundef { ptr, i64 } @_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57115 !guid !57116 {
+define internal noundef { ptr, i64 } @_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57113 !guid !57114 {
 bb.a:
-  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57117
+  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57115
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal void @_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57118 !guid !57119 {
+define internal void @_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57116 !guid !57117 {
 bb.a:
-  ret void, !dbg !57120
+  ret void, !dbg !57118
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
-define internal void @_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #9 !dbg !57121 !guid !57123 {
+define internal void @_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #9 !dbg !57119 !guid !57121 {
 bb.a:
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @395, i64 16, i1 false), !dbg !57125
-  ret void, !dbg !57126
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @395, i64 16, i1 false), !dbg !57123
+  ret void, !dbg !57124
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal noundef { ptr, i64 } @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57127 !guid !57128 {
+define internal noundef { ptr, i64 } @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57125 !guid !57126 {
 bb.a:
-  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57129
+  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57127
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal { ptr, ptr } @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error6sourceCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57130 !guid !57131 {
+define internal { ptr, ptr } @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error6sourceCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57128 !guid !57129 {
 bb.a:
-  ret { ptr, ptr } { ptr null, ptr undef }, !dbg !57132
+  ret { ptr, ptr } { ptr null, ptr undef }, !dbg !57130
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal void @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57133 !guid !57134 {
+define internal void @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57131 !guid !57132 {
 bb.a:
-  ret void, !dbg !57135
+  ret void, !dbg !57133
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
-define internal void @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #9 !dbg !57136 !guid !57138 {
+define internal void @_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #9 !dbg !57134 !guid !57136 {
 bb.a:
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @396, i64 16, i1 false), !dbg !57140
-  ret void, !dbg !57141
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @396, i64 16, i1 false), !dbg !57138
+  ret void, !dbg !57139
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal noundef { ptr, i64 } @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57142 !guid !57143 {
+define internal noundef { ptr, i64 } @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_11descriptionCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57140 !guid !57141 {
 bb.a:
-  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57144
+  ret { ptr, i64 } { ptr @393, i64 40 }, !dbg !57142
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define hidden { ptr, ptr } @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_5causeCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57145 !guid !57146 {
+define hidden { ptr, ptr } @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_5causeCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57143 !guid !57144 {
 bb.a:
-  ret { ptr, ptr } { ptr null, ptr undef }, !dbg !57147
+  ret { ptr, ptr } { ptr null, ptr undef }, !dbg !57145
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal { ptr, ptr } @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_6sourceCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57148 !guid !57149 {
+define internal { ptr, ptr } @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_6sourceCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0) unnamed_addr #5 !dbg !57146 !guid !57147 {
 bb.a:
-  ret { ptr, ptr } { ptr null, ptr undef }, !dbg !57150
+  ret { ptr, ptr } { ptr null, ptr undef }, !dbg !57148
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal void @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57151 !guid !57152 {
+define internal void @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7provideCslpwjCj2YNBy_9polars_io(ptr noalias readonly align 8 captures(none) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noalias readonly align 8 captures(none) %2) unnamed_addr #5 !dbg !57149 !guid !57150 {
 bb.a:
-  ret void, !dbg !57153
+  ret void, !dbg !57151
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: readwrite) uwtable
-define internal void @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #9 !dbg !57154 !guid !57156 {
+define internal void @_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7type_idCslpwjCj2YNBy_9polars_io(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([16 x i8]) align 8 captures(none) dereferenceable(16) initializes((0, 16)) %0, ptr noalias readonly align 8 captures(none) %1) unnamed_addr #9 !dbg !57152 !guid !57154 {
 bb.a:
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @397, i64 16, i1 false), !dbg !57158
-  ret void, !dbg !57159
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(16) @397, i64 16, i1 false), !dbg !57156
+  ret void, !dbg !57157
 }
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
@@ -915,7 +915,7 @@ begin_hunk_1_@llvm.umin.i8
 !56974 = !DILocation(line: 82, column: 5, scope: !56911, inlinedAt: !56912)
 !56975 = !DILocation(line: 250, column: 5, scope: !56910)
 !56976 = distinct !DISubprogram(name: "call_once<polars_io::configs::cloud_writer_coalesce_run_length::COALESCE_RUN_LENGTH::{closure_env#0}, ()>", linkageName: "_RNvYNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0INtNtNtCscgRAwXFJnXP_4core3ops8function6FnOnceuE9call_onceBa_", scope: !1589, file: !1586, line: 250, type: !1524, scopeLine: 250, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!56977 = distinct !DISubprogram(name: "{closure#0}", linkageName: "_RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0B7_", scope: !57046, file: !2183, line: 44, type: !1542, scopeLine: 44, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!56977 = distinct !DISubprogram(name: "{closure#0}", linkageName: "_RNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0B7_", scope: !57044, file: !2183, line: 44, type: !1542, scopeLine: 44, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
 !56978 = distinct !DILocation(line: 250, column: 5, scope: !56976)
 !56979 = distinct !DILexicalBlock(scope: !56977, file: !2183, line: 45, column: 9)
 !56980 = distinct !DILexicalBlock(scope: !56979, file: !2183, line: 47, column: 81)
@@ -933,9 +933,9 @@ begin_hunk_1_@llvm.umin.i8
 !56992 = distinct !DILocation(line: 1942, column: 18, scope: !56984, inlinedAt: !56991)
 !56993 = distinct !DILocation(line: 296, column: 20, scope: !56983, inlinedAt: !56992)
 !56994 = distinct !DILocation(line: 609, column: 14, scope: !56982, inlinedAt: !56993)
-!56995 = distinct !DISubprogram(name: "from_ascii_radix", linkageName: "_RNvMsv_NtCscgRAwXFJnXP_4core3numj16from_ascii_radix", scope: !57047, file: !2077, line: 1703, type: !1524, scopeLine: 1703, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!56996 = distinct !DISubprogram(name: "from_str_radix", linkageName: "_RNvMsv_NtCscgRAwXFJnXP_4core3numj14from_str_radix", scope: !57047, file: !2077, line: 1624, type: !1524, scopeLine: 1624, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!56997 = distinct !DISubprogram(name: "from_str", linkageName: "_RNvXsu_NtCscgRAwXFJnXP_4core3numjNtNtNtB7_3str6traits7FromStr8from_str", scope: !57048, file: !2077, line: 1573, type: !1524, scopeLine: 1573, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!56995 = distinct !DISubprogram(name: "from_ascii_radix", linkageName: "_RNvMsv_NtCscgRAwXFJnXP_4core3numj16from_ascii_radix", scope: !57045, file: !2077, line: 1703, type: !1524, scopeLine: 1703, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!56996 = distinct !DISubprogram(name: "from_str_radix", linkageName: "_RNvMsv_NtCscgRAwXFJnXP_4core3numj14from_str_radix", scope: !57045, file: !2077, line: 1624, type: !1524, scopeLine: 1624, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!56997 = distinct !DISubprogram(name: "from_str", linkageName: "_RNvXsu_NtCscgRAwXFJnXP_4core3numjNtNtNtB7_3str6traits7FromStr8from_str", scope: !57046, file: !2077, line: 1573, type: !1524, scopeLine: 1573, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
 !56998 = distinct !DISubprogram(name: "parse<usize>", linkageName: "_RINvMNtCscgRAwXFJnXP_4core3stre5parsejECslpwjCj2YNBy_9polars_io", scope: !2069, file: !2068, line: 2761, type: !1524, scopeLine: 2761, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
 !56999 = distinct !DILocation(line: 49, column: 18, scope: !56980, inlinedAt: !56978)
 !57000 = distinct !DILocation(line: 2762, column: 9, scope: !56998, inlinedAt: !56999)
@@ -967,135 +967,133 @@ begin_hunk_1_@llvm.umin.i8
 !57026 = distinct !DILocation(line: 810, column: 1, scope: !391, inlinedAt: !57025)
 !57027 = distinct !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57026)
 !57028 = distinct !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57026)
-!57029 = distinct !DISubprogram(name: "ok<usize, core::num::error::ParseIntError>", linkageName: "_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultjNtNtNtB4_3num5error13ParseIntErrorE2okCslpwjCj2YNBy_9polars_io", scope: !1613, file: !1611, line: 708, type: !1524, scopeLine: 708, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57030 = distinct !DILocation(line: 50, column: 18, scope: !56980, inlinedAt: !56978)
-!57031 = distinct !DISubprogram(name: "filter<usize, polars_io::configs::cloud_writer_coalesce_run_length::COALESCE_RUN_LENGTH::{closure#0}::{closure_env#0}>", linkageName: "_RINvMNtCscgRAwXFJnXP_4core6optionINtB3_6OptionjE6filterNCNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH00EB11_", scope: !1583, file: !1559, line: 1578, type: !1524, scopeLine: 1578, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57032 = distinct !DILexicalBlock(scope: !57031, file: !1559, line: 1583, column: 31)
-!57033 = distinct !DILocation(line: 51, column: 18, scope: !56980, inlinedAt: !56978)
-!57034 = distinct !DISubprogram(name: "unwrap_or_else<usize, polars_io::configs::cloud_writer_coalesce_run_length::COALESCE_RUN_LENGTH::{closure#0}::{closure_env#1}>", linkageName: "_RINvMNtCscgRAwXFJnXP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0s_0EB1a_", scope: !1583, file: !1559, line: 1061, type: !1524, scopeLine: 1061, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57035 = distinct !DILocation(line: 52, column: 18, scope: !56980, inlinedAt: !56978)
-!57036 = distinct !DILocation(line: 55, column: 9, scope: !56979, inlinedAt: !56978)
-!57037 = distinct !DILocation(line: 810, column: 1, scope: !391, inlinedAt: !57036)
-!57038 = distinct !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57037)
-!57039 = distinct !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57037)
-!57040 = distinct !DISubprogram(name: "{closure#1}", linkageName: "_RNCNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0s_0B9_", scope: !57051, file: !2183, line: 52, type: !1524, scopeLine: 52, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57041 = distinct !DILexicalBlock(scope: !57040, file: !1570, line: 62, column: 38)
-!57042 = distinct !DILocation(line: 1067, column: 21, scope: !57034, inlinedAt: !57035)
-!57043 = distinct !DILexicalBlock(scope: !56979, file: !1997, line: 224, column: 29)
-!57044 = !{i64 -5787452779842792700}
-!57045 = !DINamespace(name: "cloud_writer_coalesce_run_length", scope: !2184)
-!57046 = !DINamespace(name: "COALESCE_RUN_LENGTH", scope: !57045)
-!57047 = !DINamespace(name: "{impl#33}", scope: !1645)
-!57048 = !DINamespace(name: "{impl#32}", scope: !1645)
-!57049 = !{!57004}
+!57029 = distinct !DISubprogram(name: "filter<usize, polars_io::configs::cloud_writer_coalesce_run_length::COALESCE_RUN_LENGTH::{closure#0}::{closure_env#0}>", linkageName: "_RINvMNtCscgRAwXFJnXP_4core6optionINtB3_6OptionjE6filterNCNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH00EB11_", scope: !1583, file: !1559, line: 1578, type: !1524, scopeLine: 1578, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57030 = distinct !DILexicalBlock(scope: !57029, file: !1559, line: 1583, column: 31)
+!57031 = distinct !DILocation(line: 51, column: 18, scope: !56980, inlinedAt: !56978)
+!57032 = distinct !DISubprogram(name: "unwrap_or_else<usize, polars_io::configs::cloud_writer_coalesce_run_length::COALESCE_RUN_LENGTH::{closure#0}::{closure_env#1}>", linkageName: "_RINvMNtCscgRAwXFJnXP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0s_0EB1a_", scope: !1583, file: !1559, line: 1061, type: !1524, scopeLine: 1061, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57033 = distinct !DILocation(line: 52, column: 18, scope: !56980, inlinedAt: !56978)
+!57034 = distinct !DILocation(line: 55, column: 9, scope: !56979, inlinedAt: !56978)
+!57035 = distinct !DILocation(line: 810, column: 1, scope: !391, inlinedAt: !57034)
+!57036 = distinct !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57035)
+!57037 = distinct !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57035)
+!57038 = distinct !DISubprogram(name: "{closure#1}", linkageName: "_RNCNCNvNvNtCslpwjCj2YNBy_9polars_io7configs32cloud_writer_coalesce_run_length19COALESCE_RUN_LENGTH0s_0B9_", scope: !57049, file: !2183, line: 52, type: !1524, scopeLine: 52, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57039 = distinct !DILexicalBlock(scope: !57038, file: !1570, line: 62, column: 38)
+!57040 = distinct !DILocation(line: 1067, column: 21, scope: !57032, inlinedAt: !57033)
+!57041 = distinct !DILexicalBlock(scope: !56979, file: !1997, line: 224, column: 29)
+!57042 = !{i64 -5787452779842792700}
+!57043 = !DINamespace(name: "cloud_writer_coalesce_run_length", scope: !2184)
+!57044 = !DINamespace(name: "COALESCE_RUN_LENGTH", scope: !57043)
+!57045 = !DINamespace(name: "{impl#33}", scope: !1645)
+!57046 = !DINamespace(name: "{impl#32}", scope: !1645)
+!57047 = !{!57004}
+!57048 = !DILexicalBlockFile(scope: !57039, file: !2183, discriminator: 0)
+!57049 = !DINamespace(name: "{closure#0}", scope: !57044)
 !57050 = !DILexicalBlockFile(scope: !57041, file: !2183, discriminator: 0)
-!57051 = !DINamespace(name: "{closure#0}", scope: !57046)
-!57052 = !DILexicalBlockFile(scope: !57043, file: !2183, discriminator: 0)
-!57053 = !DILocation(line: 45, column: 13, scope: !56977, inlinedAt: !56978)
-!57054 = !DILocation(line: 45, column: 28, scope: !56977, inlinedAt: !56978)
-!57055 = !DILocation(line: 47, column: 24, scope: !56980, inlinedAt: !56978)
-!57056 = !DILocation(line: 47, column: 16, scope: !56980, inlinedAt: !56978)
-!57057 = !DILocation(line: 47, column: 19, scope: !56980, inlinedAt: !56978)
-!57058 = !DILocation(line: 614, column: 9, scope: !56981, inlinedAt: !56994)
-!57059 = !DILocation(line: 1841, column: 86, scope: !56985, inlinedAt: !56990)
-!57060 = !DILocation(line: 1711, column: 20, scope: !56995, inlinedAt: !57002)
-!57061 = !DILocation(line: 1718, column: 49, scope: !57005, inlinedAt: !57002)
-!57062 = !DILocation(line: 1517, column: 5, scope: !57006, inlinedAt: !57009)
-!57063 = !DILocation(line: 1749, column: 39, scope: !57010, inlinedAt: !57002)
-!57064 = !DILocation(line: 1765, column: 43, scope: !57011, inlinedAt: !57002)
-!57065 = !DILocation(line: 1765, column: 39, scope: !57011, inlinedAt: !57002)
-!57066 = !DILocation(line: 3105, column: 26, scope: !57012, inlinedAt: !57015)
-!57067 = !DILocation(line: 457, column: 8, scope: !57016, inlinedAt: !57018)
-!57068 = !DILocation(line: 1777, column: 57, scope: !57019, inlinedAt: !57002)
-!57069 = !DILocation(line: 1777, column: 56, scope: !57019, inlinedAt: !57002)
-!57070 = !DILocation(line: 2548, column: 13, scope: !1203, inlinedAt: !57021)
-!57071 = !DILocation(line: 423, column: 12, scope: !1205, inlinedAt: !57020)
-!57072 = !DILocation(line: 1731, column: 25, scope: !57019, inlinedAt: !57002)
-!57073 = !DILocation(line: 1751, column: 57, scope: !57010, inlinedAt: !57002)
-!57074 = !DILocation(line: 1751, column: 56, scope: !57010, inlinedAt: !57002)
-!57075 = !DILocation(line: 2548, column: 13, scope: !1203, inlinedAt: !57023)
-!57076 = !DILocation(line: 423, column: 12, scope: !1205, inlinedAt: !57022)
-!57077 = !DILocation(line: 1731, column: 25, scope: !57010, inlinedAt: !57002)
-!57078 = !DILocation(line: 1750, column: 33, scope: !57010, inlinedAt: !57002)
-!57079 = !DILocation(line: 1749, column: 43, scope: !57010, inlinedAt: !57002)
-!57080 = !DILocation(line: 1752, column: 72, scope: !57024, inlinedAt: !57002)
-!57081 = !DILocation(line: 1752, column: 33, scope: !57024, inlinedAt: !57002)
-!57082 = !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57026)
-!57083 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57027)
-!57084 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57028)
-!57085 = !DILocation(line: 713, column: 9, scope: !57029, inlinedAt: !57030)
-!57086 = !DILocation(line: 1583, column: 16, scope: !57032, inlinedAt: !57033)
-!57087 = !DILocation(line: 1065, column: 9, scope: !57034, inlinedAt: !57035)
-!57088 = !DILocation(line: 48, column: 13, scope: !56980, inlinedAt: !56978)
-!57089 = !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57037)
-!57090 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57038)
-!57091 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57039)
-!57092 = !DILocation(line: 53, column: 21, scope: !57050, inlinedAt: !57042)
-!57093 = !DILocation(line: 53, column: 21, scope: !57040, inlinedAt: !57042)
-!57094 = !DILocation(line: 55, column: 9, scope: !56979, inlinedAt: !56978)
-!57095 = !DILocation(line: 57, column: 12, scope: !56979, inlinedAt: !56978)
-!57096 = !DILocation(line: 44, column: 65, scope: !56977, inlinedAt: !56978)
-!57097 = !DILocation(line: 58, column: 13, scope: !57052, inlinedAt: !56978)
-!57098 = !DILocation(line: 58, column: 13, scope: !56979, inlinedAt: !56978)
-!57099 = !DILocation(line: 61, column: 9, scope: !56979, inlinedAt: !56978)
-!57100 = !DILocation(line: 57, column: 9, scope: !56979, inlinedAt: !56978)
-!57101 = !DILocation(line: 62, column: 5, scope: !56977, inlinedAt: !56978)
-!57102 = !DILocation(line: 250, column: 5, scope: !56976)
-!57103 = distinct !DISubprogram(name: "description<http::error::Error>", linkageName: "_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57104 = !{i64 -4017529603541549292}
-!57105 = !DILocation(line: 139, column: 6, scope: !57103)
-!57106 = distinct !DISubprogram(name: "provide<http::error::Error>", linkageName: "_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57107 = !{i64 -24809336664474349}
-!57108 = !DILocation(line: 260, column: 59, scope: !57106)
-!57109 = distinct !DISubprogram(name: "type_id<http::error::Error>", linkageName: "_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57110 = distinct !DISubprogram(name: "of<http::error::Error>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNtCs1d9mkheQt2j_4http5error5ErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57111 = !{i64 -5257730239519516961}
-!57112 = !DILocation(line: 126, column: 9, scope: !57109)
-!57113 = !DILocation(line: 791, column: 9, scope: !57110, inlinedAt: !57112)
-!57114 = !DILocation(line: 127, column: 6, scope: !57109)
-!57115 = distinct !DISubprogram(name: "description<std::io::error::Error>", linkageName: "_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57116 = !{i64 -8166050410155379719}
-!57117 = !DILocation(line: 139, column: 6, scope: !57115)
-!57118 = distinct !DISubprogram(name: "provide<std::io::error::Error>", linkageName: "_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57119 = !{i64 -6265558311776325795}
-!57120 = !DILocation(line: 260, column: 59, scope: !57118)
-!57121 = distinct !DISubprogram(name: "type_id<std::io::error::Error>", linkageName: "_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57122 = distinct !DISubprogram(name: "of<std::io::error::Error>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57123 = !{i64 4469463625663325220}
-!57124 = !DILocation(line: 126, column: 9, scope: !57121)
-!57125 = !DILocation(line: 791, column: 9, scope: !57122, inlinedAt: !57124)
-!57126 = !DILocation(line: 127, column: 6, scope: !57121)
-!57127 = distinct !DISubprogram(name: "description<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57128 = !{i64 6606296178038482888}
-!57129 = !DILocation(line: 139, column: 6, scope: !57127)
-!57130 = distinct !DISubprogram(name: "source<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error6sourceCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 111, type: !1524, scopeLine: 111, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57131 = !{i64 -3970543809865461005}
-!57132 = !DILocation(line: 113, column: 6, scope: !57130)
-!57133 = distinct !DISubprogram(name: "provide<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57134 = !{i64 6274894023297436736}
-!57135 = !DILocation(line: 260, column: 59, scope: !57133)
-!57136 = distinct !DISubprogram(name: "type_id<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57137 = distinct !DISubprogram(name: "of<tokio::runtime::task::error::JoinError>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57138 = !{i64 -5298777388622726251}
-!57139 = !DILocation(line: 126, column: 9, scope: !57136)
-!57140 = !DILocation(line: 791, column: 9, scope: !57137, inlinedAt: !57139)
-!57141 = !DILocation(line: 127, column: 6, scope: !57136)
-!57142 = distinct !DISubprogram(name: "description<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57143 = !{i64 -6341460701546121025}
-!57144 = !DILocation(line: 139, column: 6, scope: !57142)
-!57145 = distinct !DISubprogram(name: "cause<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_5causeCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 147, type: !1524, scopeLine: 147, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57146 = !{i64 -6178357212241328078}
-!57147 = !DILocation(line: 149, column: 6, scope: !57145)
-!57148 = distinct !DISubprogram(name: "source<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_6sourceCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 111, type: !1524, scopeLine: 111, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57149 = !{i64 -5916529488668120969}
-!57150 = !DILocation(line: 113, column: 6, scope: !57148)
-!57151 = distinct !DISubprogram(name: "provide<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57152 = !{i64 5161227954954713229}
-!57153 = !DILocation(line: 260, column: 59, scope: !57151)
-!57154 = distinct !DISubprogram(name: "type_id<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57155 = distinct !DISubprogram(name: "of<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBU_3BoxDNtNtB8_5error5ErrorNtNtB8_6marker4SendNtB20_4SyncEL_EINtNtB8_7convert4FromNtNtBW_6string6StringE4from11StringErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
-!57156 = !{i64 -8532541842691178768}
-!57157 = !DILocation(line: 126, column: 9, scope: !57154)
-!57158 = !DILocation(line: 791, column: 9, scope: !57155, inlinedAt: !57157)
-!57159 = !DILocation(line: 127, column: 6, scope: !57154)
+!57051 = !DILocation(line: 45, column: 13, scope: !56977, inlinedAt: !56978)
+!57052 = !DILocation(line: 45, column: 28, scope: !56977, inlinedAt: !56978)
+!57053 = !DILocation(line: 47, column: 24, scope: !56980, inlinedAt: !56978)
+!57054 = !DILocation(line: 47, column: 16, scope: !56980, inlinedAt: !56978)
+!57055 = !DILocation(line: 47, column: 19, scope: !56980, inlinedAt: !56978)
+!57056 = !DILocation(line: 614, column: 9, scope: !56981, inlinedAt: !56994)
+!57057 = !DILocation(line: 1841, column: 86, scope: !56985, inlinedAt: !56990)
+!57058 = !DILocation(line: 1711, column: 20, scope: !56995, inlinedAt: !57002)
+!57059 = !DILocation(line: 1718, column: 49, scope: !57005, inlinedAt: !57002)
+!57060 = !DILocation(line: 1517, column: 5, scope: !57006, inlinedAt: !57009)
+!57061 = !DILocation(line: 1749, column: 39, scope: !57010, inlinedAt: !57002)
+!57062 = !DILocation(line: 1765, column: 43, scope: !57011, inlinedAt: !57002)
+!57063 = !DILocation(line: 1765, column: 39, scope: !57011, inlinedAt: !57002)
+!57064 = !DILocation(line: 3105, column: 26, scope: !57012, inlinedAt: !57015)
+!57065 = !DILocation(line: 457, column: 8, scope: !57016, inlinedAt: !57018)
+!57066 = !DILocation(line: 1777, column: 57, scope: !57019, inlinedAt: !57002)
+!57067 = !DILocation(line: 1777, column: 56, scope: !57019, inlinedAt: !57002)
+!57068 = !DILocation(line: 2548, column: 13, scope: !1203, inlinedAt: !57021)
+!57069 = !DILocation(line: 423, column: 12, scope: !1205, inlinedAt: !57020)
+!57070 = !DILocation(line: 1731, column: 25, scope: !57019, inlinedAt: !57002)
+!57071 = !DILocation(line: 1751, column: 57, scope: !57010, inlinedAt: !57002)
+!57072 = !DILocation(line: 1751, column: 56, scope: !57010, inlinedAt: !57002)
+!57073 = !DILocation(line: 2548, column: 13, scope: !1203, inlinedAt: !57023)
+!57074 = !DILocation(line: 423, column: 12, scope: !1205, inlinedAt: !57022)
+!57075 = !DILocation(line: 1731, column: 25, scope: !57010, inlinedAt: !57002)
+!57076 = !DILocation(line: 1750, column: 33, scope: !57010, inlinedAt: !57002)
+!57077 = !DILocation(line: 1749, column: 43, scope: !57010, inlinedAt: !57002)
+!57078 = !DILocation(line: 1752, column: 72, scope: !57024, inlinedAt: !57002)
+!57079 = !DILocation(line: 1752, column: 33, scope: !57024, inlinedAt: !57002)
+!57080 = !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57026)
+!57081 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57027)
+!57082 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57028)
+!57083 = !DILocation(line: 0, scope: !56980, inlinedAt: !56978)
+!57084 = !DILocation(line: 1583, column: 16, scope: !57030, inlinedAt: !57031)
+!57085 = !DILocation(line: 1065, column: 9, scope: !57032, inlinedAt: !57033)
+!57086 = !DILocation(line: 48, column: 13, scope: !56980, inlinedAt: !56978)
+!57087 = !DILocation(line: 810, column: 1, scope: !282, inlinedAt: !57035)
+!57088 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57036)
+!57089 = !DILocation(line: 810, column: 1, scope: !284, inlinedAt: !57037)
+!57090 = !DILocation(line: 53, column: 21, scope: !57048, inlinedAt: !57040)
+!57091 = !DILocation(line: 53, column: 21, scope: !57038, inlinedAt: !57040)
+!57092 = !DILocation(line: 55, column: 9, scope: !56979, inlinedAt: !56978)
+!57093 = !DILocation(line: 57, column: 12, scope: !56979, inlinedAt: !56978)
+!57094 = !DILocation(line: 44, column: 65, scope: !56977, inlinedAt: !56978)
+!57095 = !DILocation(line: 58, column: 13, scope: !57050, inlinedAt: !56978)
+!57096 = !DILocation(line: 58, column: 13, scope: !56979, inlinedAt: !56978)
+!57097 = !DILocation(line: 61, column: 9, scope: !56979, inlinedAt: !56978)
+!57098 = !DILocation(line: 57, column: 9, scope: !56979, inlinedAt: !56978)
+!57099 = !DILocation(line: 62, column: 5, scope: !56977, inlinedAt: !56978)
+!57100 = !DILocation(line: 250, column: 5, scope: !56976)
+!57101 = distinct !DISubprogram(name: "description<http::error::Error>", linkageName: "_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57102 = !{i64 -4017529603541549292}
+!57103 = !DILocation(line: 139, column: 6, scope: !57101)
+!57104 = distinct !DISubprogram(name: "provide<http::error::Error>", linkageName: "_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57105 = !{i64 -24809336664474349}
+!57106 = !DILocation(line: 260, column: 59, scope: !57104)
+!57107 = distinct !DISubprogram(name: "type_id<http::error::Error>", linkageName: "_RNvYNtNtCs1d9mkheQt2j_4http5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57108 = distinct !DISubprogram(name: "of<http::error::Error>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNtCs1d9mkheQt2j_4http5error5ErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57109 = !{i64 -5257730239519516961}
+!57110 = !DILocation(line: 126, column: 9, scope: !57107)
+!57111 = !DILocation(line: 791, column: 9, scope: !57108, inlinedAt: !57110)
+!57112 = !DILocation(line: 127, column: 6, scope: !57107)
+!57113 = distinct !DISubprogram(name: "description<std::io::error::Error>", linkageName: "_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57114 = !{i64 -8166050410155379719}
+!57115 = !DILocation(line: 139, column: 6, scope: !57113)
+!57116 = distinct !DISubprogram(name: "provide<std::io::error::Error>", linkageName: "_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57117 = !{i64 -6265558311776325795}
+!57118 = !DILocation(line: 260, column: 59, scope: !57116)
+!57119 = distinct !DISubprogram(name: "type_id<std::io::error::Error>", linkageName: "_RNvYNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57120 = distinct !DISubprogram(name: "of<std::io::error::Error>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNtNtCsh8eZTKRCwoO_3std2io5error5ErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57121 = !{i64 4469463625663325220}
+!57122 = !DILocation(line: 126, column: 9, scope: !57119)
+!57123 = !DILocation(line: 791, column: 9, scope: !57120, inlinedAt: !57122)
+!57124 = !DILocation(line: 127, column: 6, scope: !57119)
+!57125 = distinct !DISubprogram(name: "description<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57126 = !{i64 6606296178038482888}
+!57127 = !DILocation(line: 139, column: 6, scope: !57125)
+!57128 = distinct !DISubprogram(name: "source<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error6sourceCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 111, type: !1524, scopeLine: 111, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57129 = !{i64 -3970543809865461005}
+!57130 = !DILocation(line: 113, column: 6, scope: !57128)
+!57131 = distinct !DISubprogram(name: "provide<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57132 = !{i64 6274894023297436736}
+!57133 = !DILocation(line: 260, column: 59, scope: !57131)
+!57134 = distinct !DISubprogram(name: "type_id<tokio::runtime::task::error::JoinError>", linkageName: "_RNvYNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorNtNtCscgRAwXFJnXP_4core5error5Error7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57135 = distinct !DISubprogram(name: "of<tokio::runtime::task::error::JoinError>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNtNtNtCskmDBXs7hs3c_5tokio7runtime4task5error9JoinErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57136 = !{i64 -5298777388622726251}
+!57137 = !DILocation(line: 126, column: 9, scope: !57134)
+!57138 = !DILocation(line: 791, column: 9, scope: !57135, inlinedAt: !57137)
+!57139 = !DILocation(line: 127, column: 6, scope: !57134)
+!57140 = distinct !DISubprogram(name: "description<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_11descriptionCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 137, type: !1524, scopeLine: 137, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57141 = !{i64 -6341460701546121025}
+!57142 = !DILocation(line: 139, column: 6, scope: !57140)
+!57143 = distinct !DISubprogram(name: "cause<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_5causeCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 147, type: !1524, scopeLine: 147, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57144 = !{i64 -6178357212241328078}
+!57145 = !DILocation(line: 149, column: 6, scope: !57143)
+!57146 = distinct !DISubprogram(name: "source<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_6sourceCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 111, type: !1524, scopeLine: 111, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57147 = !{i64 -5916529488668120969}
+!57148 = !DILocation(line: 113, column: 6, scope: !57146)
+!57149 = distinct !DISubprogram(name: "provide<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7provideCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 260, type: !1524, scopeLine: 260, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57150 = !{i64 5161227954954713229}
+!57151 = !DILocation(line: 260, column: 59, scope: !57149)
+!57152 = distinct !DISubprogram(name: "type_id<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RNvYNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBc_3BoxDNtNtCscgRAwXFJnXP_4core5error5ErrorNtNtB11_6marker4SendNtB1y_4SyncEL_EINtNtB11_7convert4FromNtNtBe_6string6StringE4from11StringErrorBX_7type_idCslpwjCj2YNBy_9polars_io", scope: !2274, file: !2272, line: 122, type: !1524, scopeLine: 122, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57153 = distinct !DISubprogram(name: "of<alloc::boxed::convert::{impl#17}::from::StringError>", linkageName: "_RINvMs8_NtCscgRAwXFJnXP_4core3anyNtB6_6TypeId2ofNtNvXsf_NtNtCsgZ49sUHp3tW_5alloc5boxed7convertINtBU_3BoxDNtNtB8_5error5ErrorNtNtB8_6marker4SendNtB20_4SyncEL_EINtNtB8_7convert4FromNtNtBW_6string6StringE4from11StringErrorECslpwjCj2YNBy_9polars_io", scope: !2277, file: !2275, line: 790, type: !1524, scopeLine: 790, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !1523)
+!57154 = !{i64 -8532541842691178768}
+!57155 = !DILocation(line: 126, column: 9, scope: !57152)
+!57156 = !DILocation(line: 791, column: 9, scope: !57153, inlinedAt: !57155)
+!57157 = !DILocation(line: 127, column: 6, scope: !57152)
 end_hunk_1

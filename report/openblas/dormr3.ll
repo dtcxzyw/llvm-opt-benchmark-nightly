@@ -60,7 +60,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.r, label %.thread.sink.split, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.s = load i32, ptr %4, align 4, !tbaa !9      ; 6 uses
+  %i.s = load i32, ptr %4, align 4, !tbaa !9      ; 7 uses
   %i.t = icmp slt i32 %i.s, 0
   %i.u = icmp sgt i32 %i.s, %.0
   %or.cond117 = select i1 %i.t, i1 true, i1 %i.u
@@ -112,11 +112,10 @@ bb.l:                                             ; preds = %bb.k
   br i1 %or.cond150, label %.loopexit, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %or.cond120 = xor i1 %.not, %.not114            ; 5 uses
-  %.0103 = select i1 %or.cond120, i32 1, i32 %i.s ; 2 uses
-  %.0102 = select i1 %or.cond120, i32 %i.s, i32 1 ; 2 uses
-  %.0104.neg124141 = sub nsw i32 0, %.0103        ; 2 uses
-  %i.ah = zext nneg i32 %.0103 to i64             ; 2 uses
+  %or.cond120 = xor i1 %.not, %.not114            ; 4 uses
+  %.0102 = select i1 %or.cond120, i32 1, i32 %i.s ; 2 uses
+  %.0104.neg124141 = sub nsw i32 0, %.0102        ; 2 uses
+  %i.ah = zext nneg i32 %.0102 to i64             ; 2 uses
   %i.ai = select i1 %or.cond120, i64 1, i64 -1    ; 2 uses
   %i.aj = sext i32 %i.h to i64                    ; 2 uses
   br i1 %.not, label %.lr.ph.split.us.preheader, label %.lr.ph.split.preheader
@@ -126,7 +125,7 @@ bb.m:                                             ; preds = %bb.l
   %.0100.in = sub nsw i32 %i.q, %i.v
   %.0100 = add nsw i32 %.0100.in, 1
   %i.ak = mul nsw i32 %.0100, %i.d
-  %i.al = zext nneg i32 %.0102 to i64             ; 2 uses
+  %i.al = zext nneg i32 %i.s to i64
   %i.am = sext i32 %i.ak to i64
   %invariant.gep = getelementptr [8 x i8], ptr %i.f, i64 %i.am
   br label %.lr.ph.split
@@ -137,7 +136,7 @@ bb.m:                                             ; preds = %bb.l
   %.0100142 = add nsw i32 %.0100.in140, 1
   %i.an = mul nsw i32 %.0100142, %i.d
   %i.ao = sext i32 %i.an to i64
-  %i.ap = zext nneg i32 %.0102 to i64             ; 2 uses
+  %i.ap = zext nneg i32 %i.s to i64
   %invariant.gep145 = getelementptr [8 x i8], ptr %i.f, i64 %i.ao
   %invariant.gep147 = getelementptr [8 x i8], ptr %i.j, i64 %i.aj
   br label %.lr.ph.split.us
@@ -156,7 +155,7 @@ bb.m:                                             ; preds = %bb.l
   %indvars.iv.next133 = add nsw i64 %indvars.iv132, %i.ai ; 4 uses
   %i.au = trunc nsw i64 %indvars.iv.next133 to i32
   %.0104.neg.us = sub i32 0, %i.au
-  %13 = icmp sge i64 %indvars.iv.next133, %i.ap
+  %13 = icmp sgt i64 %indvars.iv.next133, 0
   %i.av = icmp sle i64 %indvars.iv.next133, %i.ap
   %.in.us = select i1 %or.cond120, i1 %i.av, i1 %13
   br i1 %.in.us, label %.lr.ph.split.us, label %.loopexit, !llvm.loop !8
@@ -177,7 +176,7 @@ bb.m:                                             ; preds = %bb.l
   %indvars.iv.next = add nsw i64 %indvars.iv, %i.ai ; 4 uses
   %i.bd = trunc nsw i64 %indvars.iv.next to i32
   %.0104.neg = sub i32 0, %i.bd
-  %14 = icmp sge i64 %indvars.iv.next, %i.al
+  %14 = icmp sgt i64 %indvars.iv.next, 0
   %i.be = icmp sle i64 %indvars.iv.next, %i.al
   %.in = select i1 %or.cond120, i1 %i.be, i1 %14
   br i1 %.in, label %.lr.ph.split, label %.loopexit, !llvm.loop !8

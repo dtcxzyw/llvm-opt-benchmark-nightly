@@ -57,7 +57,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.p, label %.thread.sink.split, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.q = load i32, ptr %4, align 4, !tbaa !9      ; 7 uses
+  %i.q = load i32, ptr %4, align 4, !tbaa !9      ; 8 uses
   %i.r = icmp slt i32 %i.q, 0
   %i.s = icmp sgt i32 %i.q, %.0
   %or.cond109 = select i1 %i.r, i1 true, i1 %i.s
@@ -101,8 +101,7 @@ bb.k:                                             ; preds = %bb.j
   br i1 %or.cond126, label %.loopexit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %or.cond110 = xor i1 %i.j, %.not106             ; 5 uses
-  %.099 = select i1 %or.cond110, i32 1, i32 %i.q  ; 2 uses
+  %or.cond110 = xor i1 %i.j, %.not106             ; 4 uses
   %i.ae = zext nneg i32 %i.q to i64
   %i.af = select i1 %or.cond110, i64 %i.ae, i64 1 ; 2 uses
   %i.ag = select i1 %or.cond110, i64 -1, i64 1    ; 2 uses
@@ -110,14 +109,14 @@ bb.l:                                             ; preds = %bb.k
 
 .lr.ph.split.preheader:                           ; preds = %bb.l
   store i32 %i.m, ptr %i.b, align 4, !tbaa !9
-  %i.ah = zext nneg i32 %.099 to i64              ; 2 uses
+  %i.ah = zext nneg i32 %i.q to i64
   %i.ai = sext i32 %i.d to i64
   br label %.lr.ph.split
 
 .lr.ph.split.us.preheader:                        ; preds = %bb.l
   store i32 %i.o, ptr %i.c, align 4, !tbaa !9
   %i.aj = sext i32 %i.d to i64
-  %i.ak = zext nneg i32 %.099 to i64              ; 2 uses
+  %i.ak = zext nneg i32 %i.q to i64
   br label %.lr.ph.split.us
 
 .lr.ph.split.us:                                  ; preds = %.lr.ph.split.us.preheader, %.lr.ph.split.us
@@ -147,7 +146,7 @@ bb.l:                                             ; preds = %bb.k
   %i.be = getelementptr inbounds [8 x i8], ptr %i.f, i64 %i.bd
   store double %i.ax, ptr %i.be, align 8, !tbaa !11
   %indvars.iv.next120 = add nsw i64 %indvars.iv119, %i.ag ; 3 uses
-  %12 = icmp sge i64 %indvars.iv.next120, %i.ak
+  %12 = icmp sgt i64 %indvars.iv.next120, 0
   %i.bf = icmp sle i64 %indvars.iv.next120, %i.ak
   %.in.us = select i1 %or.cond110, i1 %12, i1 %i.bf
   br i1 %.in.us, label %.lr.ph.split.us, label %.loopexit, !llvm.loop !8
@@ -179,7 +178,7 @@ bb.l:                                             ; preds = %bb.k
   %i.bz = getelementptr inbounds [8 x i8], ptr %i.f, i64 %i.by
   store double %i.bs, ptr %i.bz, align 8, !tbaa !11
   %indvars.iv.next = add nsw i64 %indvars.iv, %i.ag ; 3 uses
-  %13 = icmp sge i64 %indvars.iv.next, %i.ah
+  %13 = icmp sgt i64 %indvars.iv.next, 0
   %i.ca = icmp sle i64 %indvars.iv.next, %i.ah
   %.in = select i1 %or.cond110, i1 %13, i1 %i.ca
   br i1 %.in, label %.lr.ph.split, label %.loopexit, !llvm.loop !8

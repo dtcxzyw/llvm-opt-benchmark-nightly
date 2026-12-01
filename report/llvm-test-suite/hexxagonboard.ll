@@ -70,27 +70,27 @@ bb.d:                                             ; preds = %bb.c
   %i.j = add nuw nsw i32 %i.i, %0
   %i.k = icmp samesign ugt i32 %1, 1
   %spec.select.v = select i1 %i.k, i32 -14, i32 -10
-  %spec.select = add nsw i32 %i.j, %spec.select.v ; 2 uses
+  %spec.select = add nsw i32 %i.j, %spec.select.v ; 3 uses
   %i.l = icmp samesign ugt i32 %1, 2
   %i.m = add nsw i32 %spec.select, -3
-  %.1 = select i1 %i.l, i32 %i.m, i32 %spec.select ; 2 uses
+  %.1 = select i1 %i.l, i32 %i.m, i32 %spec.select
   %i.n = icmp samesign ugt i32 %1, 3
-  %i.o = add nsw i32 %.1, -2
+  %i.o = add nsw i32 %spec.select, -5
   %.2 = select i1 %i.n, i32 %i.o, i32 %.1
   %i.p = icmp samesign ugt i32 %1, 4
   %i.q = sext i1 %i.p to i32
   %not. = xor i1 %i.g, true
   %i.r = sext i1 %not. to i32
   %.3 = add nsw i32 %i.r, %i.q
-  %.4 = add nsw i32 %.3, %.2                      ; 2 uses
+  %.4 = add nsw i32 %.3, %.2                      ; 4 uses
   %i.s = icmp samesign ugt i32 %1, 6
   %i.t = add nsw i32 %.4, -2
-  %.5 = select i1 %i.s, i32 %i.t, i32 %.4         ; 2 uses
+  %.5 = select i1 %i.s, i32 %i.t, i32 %.4
   %i.u = icmp samesign ugt i32 %1, 7
-  %i.v = add nsw i32 %.5, -3
-  %.6 = select i1 %i.u, i32 %i.v, i32 %.5         ; 2 uses
+  %i.v = add nsw i32 %.4, -5
+  %.6 = select i1 %i.u, i32 %i.v, i32 %.5
   %i.w = icmp samesign ugt i32 %1, 8
-  %i.x = add nsw i32 %.6, -4
+  %i.x = add nsw i32 %.4, -9
   %.7 = select i1 %i.w, i32 %i.x, i32 %.6
   br label %bb.e
 
@@ -141,7 +141,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.n = add nsw i32 %.043145, -6                 ; 2 uses
   %i.o = mul i32 %.043145, 9
   %i.p = add i32 %i.o, -9
-  %i.q = icmp samesign ugt i32 %.043145, 2        ; 5 uses
+  %i.q = icmp samesign ugt i32 %.043145, 2        ; 4 uses
   %spec.select.v.i = select i1 %i.q, i32 -14, i32 -10
   %i.r = add nsw i32 %spec.select.v.i, %i.p       ; 2 uses
   %i.s = icmp samesign ugt i32 %.043145, 3        ; 7 uses
@@ -166,11 +166,13 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.ag = add nsw i32 %.043145, -4                ; 2 uses
   %i.ah = mul nuw nsw i32 %i.ae, 9
   %.1.i110.v = select i1 %i.z, i32 -17, i32 -14
-  %1 = add nsw i32 %.1.i110.v, %i.ah              ; 2 uses
+  %.2.i111.v = select i1 %i.q, i32 -19, i32 %.1.i110.v
   %i.ai = sext i1 %i.s to i32
   %not..i112 = xor i1 %i.f, true                  ; 2 uses
   %i.aj = sext i1 %not..i112 to i32
-  %.3.i113 = add nsw i32 %i.aj, %i.ai             ; 2 uses
+  %1 = add nsw i32 %i.aj, %i.ai
+  %.2.i111 = add nsw i32 %1, %i.ah
+  %.3.i113 = add nsw i32 %.2.i111, %.2.i111.v     ; 2 uses
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.d
@@ -211,15 +213,15 @@ bb.f:                                             ; preds = %bb.e
   br i1 %or.cond147, label %bb.g, label %_Z16getHexxagonIndexii.exit
 
 bb.g:                                             ; preds = %bb.f
-  %spec.select.i = add nsw i32 %i.r, %i.ao        ; 2 uses
+  %spec.select.i = add nsw i32 %i.r, %i.ao        ; 3 uses
   %i.aq = add nsw i32 %spec.select.i, -3
-  %.1.i = select i1 %i.s, i32 %i.aq, i32 %spec.select.i ; 2 uses
-  %i.ar = add nsw i32 %.1.i, -2
+  %.1.i = select i1 %i.s, i32 %i.aq, i32 %spec.select.i
+  %i.ar = add nsw i32 %spec.select.i, -5
   %.2.i = select i1 %i.t, i32 %i.ar, i32 %.1.i
-  %.4.i = add nsw i32 %.3.i, %.2.i                ; 2 uses
+  %.4.i = add nsw i32 %.3.i, %.2.i                ; 3 uses
   %i.as = add nsw i32 %.4.i, -2
-  %.5.i = select i1 %i.w, i32 %i.as, i32 %.4.i    ; 2 uses
-  %i.at = add nsw i32 %.5.i, -3
+  %.5.i = select i1 %i.w, i32 %i.as, i32 %.4.i
+  %i.at = add nsw i32 %.4.i, -5
   %.6.i = select i1 %i.x, i32 %.5.i, i32 %i.at
   br label %_Z16getHexxagonIndexii.exit
 
@@ -238,15 +240,15 @@ _Z16getHexxagonIndexii.exit:                      ; preds = %bb.f, %bb.g
   br i1 %or.cond150, label %bb.h, label %_Z16getHexxagonIndexii.exit67
 
 bb.h:                                             ; preds = %_Z16getHexxagonIndexii.exit
-  %spec.select.i58 = add i32 %i.r, %.042142       ; 2 uses
+  %spec.select.i58 = add i32 %i.r, %.042142       ; 3 uses
   %i.ax = add nsw i32 %spec.select.i58, -3
-  %.1.i59 = select i1 %i.s, i32 %i.ax, i32 %spec.select.i58 ; 2 uses
-  %i.ay = add nsw i32 %.1.i59, -2
+  %.1.i59 = select i1 %i.s, i32 %i.ax, i32 %spec.select.i58
+  %i.ay = add nsw i32 %spec.select.i58, -5
   %.2.i60 = select i1 %i.t, i32 %i.ay, i32 %.1.i59
-  %.4.i63 = add nsw i32 %.3.i, %.2.i60            ; 2 uses
+  %.4.i63 = add nsw i32 %.3.i, %.2.i60            ; 3 uses
   %i.az = add nsw i32 %.4.i63, -2
-  %.5.i64 = select i1 %i.w, i32 %i.az, i32 %.4.i63 ; 2 uses
-  %i.ba = add nsw i32 %.5.i64, -3
+  %.5.i64 = select i1 %i.w, i32 %i.az, i32 %.4.i63
+  %i.ba = add nsw i32 %.4.i63, -5
   %.6.i65 = select i1 %i.x, i32 %.5.i64, i32 %i.ba
   br label %_Z16getHexxagonIndexii.exit67
 
@@ -265,17 +267,17 @@ _Z16getHexxagonIndexii.exit67:                    ; preds = %_Z16getHexxagonInde
   br i1 %or.cond151, label %bb.i, label %_Z16getHexxagonIndexii.exit84
 
 bb.i:                                             ; preds = %_Z16getHexxagonIndexii.exit67
-  %spec.select.i75 = add nsw i32 %i.aa, %i.ao     ; 2 uses
+  %spec.select.i75 = add nsw i32 %i.aa, %i.ao     ; 3 uses
   %i.be = add nsw i32 %spec.select.i75, -3
-  %.1.i76 = select i1 %i.q, i32 %i.be, i32 %spec.select.i75 ; 2 uses
-  %i.bf = add nsw i32 %.1.i76, -2
+  %.1.i76 = select i1 %i.q, i32 %i.be, i32 %spec.select.i75
+  %i.bf = add nsw i32 %spec.select.i75, -5
   %.2.i77 = select i1 %i.s, i32 %i.bf, i32 %.1.i76
-  %.4.i80 = add nsw i32 %.3.i79, %.2.i77          ; 2 uses
+  %.4.i80 = add nsw i32 %.3.i79, %.2.i77          ; 4 uses
   %i.bg = add nsw i32 %.4.i80, -2
-  %.5.i81 = select i1 %i.ad, i32 %i.bg, i32 %.4.i80 ; 2 uses
-  %i.bh = add nsw i32 %.5.i81, -3
-  %.6.i82 = select i1 %i.w, i32 %i.bh, i32 %.5.i81 ; 2 uses
-  %i.bi = add nsw i32 %.6.i82, -4
+  %.5.i81 = select i1 %i.ad, i32 %i.bg, i32 %.4.i80
+  %i.bh = add nsw i32 %.4.i80, -5
+  %.6.i82 = select i1 %i.w, i32 %i.bh, i32 %.5.i81
+  %i.bi = add nsw i32 %.4.i80, -9
   %.7.i83 = select i1 %i.x, i32 %.6.i82, i32 %i.bi
   br label %_Z16getHexxagonIndexii.exit84
 
@@ -295,17 +297,17 @@ _Z16getHexxagonIndexii.exit84:                    ; preds = %_Z16getHexxagonInde
   br i1 %or.cond152, label %bb.j, label %_Z16getHexxagonIndexii.exit101
 
 bb.j:                                             ; preds = %_Z16getHexxagonIndexii.exit84
-  %spec.select.i92 = add i32 %i.aa, %i.bl         ; 2 uses
+  %spec.select.i92 = add i32 %i.aa, %i.bl         ; 3 uses
   %i.bn = add nsw i32 %spec.select.i92, -3
-  %.1.i93 = select i1 %i.q, i32 %i.bn, i32 %spec.select.i92 ; 2 uses
-  %i.bo = add nsw i32 %.1.i93, -2
+  %.1.i93 = select i1 %i.q, i32 %i.bn, i32 %spec.select.i92
+  %i.bo = add nsw i32 %spec.select.i92, -5
   %.2.i94 = select i1 %i.s, i32 %i.bo, i32 %.1.i93
-  %.4.i97 = add nsw i32 %.3.i79, %.2.i94          ; 2 uses
+  %.4.i97 = add nsw i32 %.3.i79, %.2.i94          ; 4 uses
   %i.bp = add nsw i32 %.4.i97, -2
-  %.5.i98 = select i1 %i.ad, i32 %i.bp, i32 %.4.i97 ; 2 uses
-  %i.bq = add nsw i32 %.5.i98, -3
-  %.6.i99 = select i1 %i.w, i32 %i.bq, i32 %.5.i98 ; 2 uses
-  %i.br = add nsw i32 %.6.i99, -4
+  %.5.i98 = select i1 %i.ad, i32 %i.bp, i32 %.4.i97
+  %i.bq = add nsw i32 %.4.i97, -5
+  %.6.i99 = select i1 %i.w, i32 %i.bq, i32 %.5.i98
+  %i.br = add nsw i32 %.4.i97, -9
   %.7.i100 = select i1 %i.x, i32 %.6.i99, i32 %i.br
   br label %_Z16getHexxagonIndexii.exit101
 
@@ -323,15 +325,12 @@ _Z16getHexxagonIndexii.exit101:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond155, label %bb.k, label %_Z16getHexxagonIndexii.exit118
 
 bb.k:                                             ; preds = %_Z16getHexxagonIndexii.exit101
-  %.1.i110 = add i32 %1, %.042142                 ; 2 uses
-  %2 = add nsw i32 %.1.i110, -2
-  %.2.i111 = select i1 %i.q, i32 %2, i32 %.1.i110
-  %.4.i114 = add nsw i32 %.3.i113, %.2.i111       ; 2 uses
+  %.4.i114 = add i32 %.3.i113, %.042142           ; 4 uses
   %i.bv = add nsw i32 %.4.i114, -2
-  %.5.i115 = select i1 %i.h, i32 %i.bv, i32 %.4.i114 ; 2 uses
-  %i.bw = add nsw i32 %.5.i115, -3
-  %.6.i116 = select i1 %i.ad, i32 %i.bw, i32 %.5.i115 ; 2 uses
-  %i.bx = add nsw i32 %.6.i116, -4
+  %.5.i115 = select i1 %i.h, i32 %i.bv, i32 %.4.i114
+  %i.bw = add nsw i32 %.4.i114, -5
+  %.6.i116 = select i1 %i.ad, i32 %i.bw, i32 %.5.i115
+  %i.bx = add nsw i32 %.4.i114, -9
   %.7.i117 = select i1 %i.w, i32 %i.bx, i32 %.6.i116
   br label %_Z16getHexxagonIndexii.exit118
 
@@ -350,15 +349,12 @@ _Z16getHexxagonIndexii.exit118:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond157, label %bb.l, label %_Z16getHexxagonIndexii.exit135
 
 bb.l:                                             ; preds = %_Z16getHexxagonIndexii.exit118
-  %.1.i127 = add i32 %1, %i.bl                    ; 2 uses
-  %3 = add nsw i32 %.1.i127, -2
-  %.2.i128 = select i1 %i.q, i32 %3, i32 %.1.i127
-  %.4.i131 = add nsw i32 %.3.i113, %.2.i128       ; 2 uses
+  %.4.i131 = add i32 %.3.i113, %i.bl              ; 4 uses
   %i.cb = add nsw i32 %.4.i131, -2
-  %.5.i132 = select i1 %i.h, i32 %i.cb, i32 %.4.i131 ; 2 uses
-  %i.cc = add nsw i32 %.5.i132, -3
-  %.6.i133 = select i1 %i.ad, i32 %i.cc, i32 %.5.i132 ; 2 uses
-  %i.cd = add nsw i32 %.6.i133, -4
+  %.5.i132 = select i1 %i.h, i32 %i.cb, i32 %.4.i131
+  %i.cc = add nsw i32 %.4.i131, -5
+  %.6.i133 = select i1 %i.ad, i32 %i.cc, i32 %.5.i132
+  %i.cd = add nsw i32 %.4.i131, -9
   %.7.i134 = select i1 %i.w, i32 %i.cd, i32 %.6.i133
   br label %_Z16getHexxagonIndexii.exit135
 
@@ -436,7 +432,7 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.aa = add nsw i32 %.061264, -6                ; 2 uses
   %i.ab = mul i32 %.061264, 9
   %i.ac = add i32 %i.ab, -9
-  %i.ad = icmp samesign ugt i32 %.061264, 2       ; 9 uses
+  %i.ad = icmp samesign ugt i32 %.061264, 2       ; 8 uses
   %spec.select.v.i109 = select i1 %i.ad, i32 -14, i32 -10
   %i.ae = add nsw i32 %spec.select.v.i109, %i.ac  ; 2 uses
   %i.af = sext i1 %i.h to i32
@@ -458,11 +454,13 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.aq = add nsw i32 %.061264, -4                ; 2 uses
   %i.ar = mul nuw nsw i32 %i.ao, 9
   %.1.i179.v = select i1 %i.ak, i32 -17, i32 -14
-  %1 = add nsw i32 %.1.i179.v, %i.ar              ; 2 uses
+  %.2.i180.v = select i1 %i.ad, i32 -19, i32 %.1.i179.v
   %i.as = sext i1 %i.r to i32
   %not..i181 = xor i1 %i.f, true                  ; 3 uses
   %i.at = sext i1 %not..i181 to i32
-  %.3.i182 = add nsw i32 %i.at, %i.as             ; 2 uses
+  %1 = add nsw i32 %i.at, %i.as
+  %.2.i180 = add nsw i32 %1, %i.ar
+  %.3.i182 = add nsw i32 %.2.i180, %.2.i180.v     ; 3 uses
   %i.au = add nuw nsw i32 %.061264, 6             ; 3 uses
   %i.av = icmp samesign ult i32 %.061264, 4       ; 4 uses
   %i.aw = mul nuw nsw i32 %i.n, 9
@@ -472,9 +470,8 @@ bb.b:                                             ; preds = %bb.a, %bb.b
   %i.ay = sext i1 %not..i215 to i32
   %i.az = add nsw i32 %i.ay, %i.ax
   %.2.i214 = add nsw i32 %i.az, %i.aw
-  %.3.i216 = add nsw i32 %.2.i214, %.2.i214.v     ; 3 uses
+  %.3.i216 = add nsw i32 %.2.i214, %.2.i214.v     ; 4 uses
   %i.ba = icmp eq i32 %.061264, 7
-  %invariant.op = add i32 %1, %.3.i182
   br label %bb.e
 
 bb.c:                                             ; preds = %bb.d
@@ -515,10 +512,10 @@ bb.f:                                             ; preds = %bb.e
   br i1 %or.cond266, label %bb.g, label %_Z16getHexxagonIndexii.exit
 
 bb.g:                                             ; preds = %bb.f
-  %spec.select.i = add i32 %i.s, %i.bf            ; 2 uses
+  %spec.select.i = add i32 %i.s, %i.bf            ; 3 uses
   %i.bi = add nsw i32 %spec.select.i, -3
-  %.1.i = select i1 %i.t, i32 %i.bi, i32 %spec.select.i ; 2 uses
-  %i.bj = add nsw i32 %.1.i, -2
+  %.1.i = select i1 %i.t, i32 %i.bi, i32 %spec.select.i
+  %i.bj = add nsw i32 %spec.select.i, -5
   %.2.i = select i1 %i.h, i32 %i.bj, i32 %.1.i
   %.4.i = add nsw i32 %.3.i, %.2.i                ; 2 uses
   %i.bk = add nsw i32 %.4.i, -2
@@ -542,10 +539,10 @@ _Z16getHexxagonIndexii.exit:                      ; preds = %bb.f, %bb.g
   br i1 %or.cond268, label %bb.h, label %_Z16getHexxagonIndexii.exit85
 
 bb.h:                                             ; preds = %_Z16getHexxagonIndexii.exit
-  %spec.select.i76 = add nsw i32 %i.s, %i.bn      ; 2 uses
+  %spec.select.i76 = add nsw i32 %i.s, %i.bn      ; 3 uses
   %i.bp = add nsw i32 %spec.select.i76, -3
-  %.1.i77 = select i1 %i.t, i32 %i.bp, i32 %spec.select.i76 ; 2 uses
-  %i.bq = add nsw i32 %.1.i77, -2
+  %.1.i77 = select i1 %i.t, i32 %i.bp, i32 %spec.select.i76
+  %i.bq = add nsw i32 %spec.select.i76, -5
   %.2.i78 = select i1 %i.h, i32 %i.bq, i32 %.1.i77
   %.4.i81 = add nsw i32 %.3.i, %.2.i78            ; 2 uses
   %i.br = add nsw i32 %.4.i81, -2
@@ -566,10 +563,10 @@ _Z16getHexxagonIndexii.exit85:                    ; preds = %_Z16getHexxagonInde
   br i1 %or.cond271, label %bb.i, label %_Z16getHexxagonIndexii.exit102
 
 bb.i:                                             ; preds = %_Z16getHexxagonIndexii.exit85
-  %spec.select.i93 = add i32 %i.s, %.060262       ; 2 uses
+  %spec.select.i93 = add i32 %i.s, %.060262       ; 3 uses
   %i.bv = add nsw i32 %spec.select.i93, -3
-  %.1.i94 = select i1 %i.t, i32 %i.bv, i32 %spec.select.i93 ; 2 uses
-  %i.bw = add nsw i32 %.1.i94, -2
+  %.1.i94 = select i1 %i.t, i32 %i.bv, i32 %spec.select.i93
+  %i.bw = add nsw i32 %spec.select.i93, -5
   %.2.i95 = select i1 %i.h, i32 %i.bw, i32 %.1.i94
   %.4.i98 = add nsw i32 %.3.i, %.2.i95            ; 2 uses
   %i.bx = add nsw i32 %.4.i98, -2
@@ -591,15 +588,15 @@ _Z16getHexxagonIndexii.exit102:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond273, label %bb.j, label %_Z16getHexxagonIndexii.exit119
 
 bb.j:                                             ; preds = %_Z16getHexxagonIndexii.exit102
-  %spec.select.i110 = add i32 %i.ae, %i.bf        ; 2 uses
+  %spec.select.i110 = add i32 %i.ae, %i.bf        ; 3 uses
   %i.cb = add nsw i32 %spec.select.i110, -3
-  %.1.i111 = select i1 %i.r, i32 %i.cb, i32 %spec.select.i110 ; 2 uses
-  %i.cc = add nsw i32 %.1.i111, -2
+  %.1.i111 = select i1 %i.r, i32 %i.cb, i32 %spec.select.i110
+  %i.cc = add nsw i32 %spec.select.i110, -5
   %.2.i112 = select i1 %i.t, i32 %i.cc, i32 %.1.i111
-  %.4.i115 = add nsw i32 %.3.i114, %.2.i112       ; 2 uses
+  %.4.i115 = add nsw i32 %.3.i114, %.2.i112       ; 3 uses
   %i.cd = add nsw i32 %.4.i115, -2
-  %.5.i116 = select i1 %i.ah, i32 %i.cd, i32 %.4.i115 ; 2 uses
-  %i.ce = add nsw i32 %.5.i116, -3
+  %.5.i116 = select i1 %i.ah, i32 %i.cd, i32 %.4.i115
+  %i.ce = add nsw i32 %.4.i115, -5
   %.6.i117 = select i1 %i.w, i32 %.5.i116, i32 %i.ce
   br label %_Z16getHexxagonIndexii.exit119
 
@@ -620,15 +617,15 @@ _Z16getHexxagonIndexii.exit119:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond275, label %bb.k, label %_Z16getHexxagonIndexii.exit136
 
 bb.k:                                             ; preds = %_Z16getHexxagonIndexii.exit119
-  %spec.select.i127 = add i32 %i.ae, %i.ch        ; 2 uses
+  %spec.select.i127 = add i32 %i.ae, %i.ch        ; 3 uses
   %i.cj = add nsw i32 %spec.select.i127, -3
-  %.1.i128 = select i1 %i.r, i32 %i.cj, i32 %spec.select.i127 ; 2 uses
-  %i.ck = add nsw i32 %.1.i128, -2
+  %.1.i128 = select i1 %i.r, i32 %i.cj, i32 %spec.select.i127
+  %i.ck = add nsw i32 %spec.select.i127, -5
   %.2.i129 = select i1 %i.t, i32 %i.ck, i32 %.1.i128
-  %.4.i132 = add nsw i32 %.3.i114, %.2.i129       ; 2 uses
+  %.4.i132 = add nsw i32 %.3.i114, %.2.i129       ; 3 uses
   %i.cl = add nsw i32 %.4.i132, -2
-  %.5.i133 = select i1 %i.ah, i32 %i.cl, i32 %.4.i132 ; 2 uses
-  %i.cm = add nsw i32 %.5.i133, -3
+  %.5.i133 = select i1 %i.ah, i32 %i.cl, i32 %.4.i132
+  %i.cm = add nsw i32 %.4.i132, -5
   %.6.i134 = select i1 %i.w, i32 %.5.i133, i32 %i.cm
   br label %_Z16getHexxagonIndexii.exit136
 
@@ -646,17 +643,17 @@ _Z16getHexxagonIndexii.exit136:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond276, label %bb.l, label %_Z16getHexxagonIndexii.exit153
 
 bb.l:                                             ; preds = %_Z16getHexxagonIndexii.exit136
-  %spec.select.i144 = add i32 %i.al, %i.bf        ; 2 uses
+  %spec.select.i144 = add i32 %i.al, %i.bf        ; 3 uses
   %i.cq = add nsw i32 %spec.select.i144, -3
-  %.1.i145 = select i1 %i.ad, i32 %i.cq, i32 %spec.select.i144 ; 2 uses
-  %i.cr = add nsw i32 %.1.i145, -2
+  %.1.i145 = select i1 %i.ad, i32 %i.cq, i32 %spec.select.i144
+  %i.cr = add nsw i32 %spec.select.i144, -5
   %.2.i146 = select i1 %i.r, i32 %i.cr, i32 %.1.i145
-  %.4.i149 = add nsw i32 %.3.i148, %.2.i146       ; 2 uses
+  %.4.i149 = add nsw i32 %.3.i148, %.2.i146       ; 4 uses
   %i.cs = add nsw i32 %.4.i149, -2
-  %.5.i150 = select i1 %i.m, i32 %i.cs, i32 %.4.i149 ; 2 uses
-  %i.ct = add nsw i32 %.5.i150, -3
-  %.6.i151 = select i1 %i.ah, i32 %i.ct, i32 %.5.i150 ; 2 uses
-  %i.cu = add nsw i32 %.6.i151, -4
+  %.5.i150 = select i1 %i.m, i32 %i.cs, i32 %.4.i149
+  %i.ct = add nsw i32 %.4.i149, -5
+  %.6.i151 = select i1 %i.ah, i32 %i.ct, i32 %.5.i150
+  %i.cu = add nsw i32 %.4.i149, -9
   %.7.i152 = select i1 %i.w, i32 %.6.i151, i32 %i.cu
   br label %_Z16getHexxagonIndexii.exit153
 
@@ -676,17 +673,17 @@ _Z16getHexxagonIndexii.exit153:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond277, label %bb.m, label %_Z16getHexxagonIndexii.exit170
 
 bb.m:                                             ; preds = %_Z16getHexxagonIndexii.exit153
-  %spec.select.i161 = add i32 %i.al, %i.cx        ; 2 uses
+  %spec.select.i161 = add i32 %i.al, %i.cx        ; 3 uses
   %i.cz = add nsw i32 %spec.select.i161, -3
-  %.1.i162 = select i1 %i.ad, i32 %i.cz, i32 %spec.select.i161 ; 2 uses
-  %i.da = add nsw i32 %.1.i162, -2
+  %.1.i162 = select i1 %i.ad, i32 %i.cz, i32 %spec.select.i161
+  %i.da = add nsw i32 %spec.select.i161, -5
   %.2.i163 = select i1 %i.r, i32 %i.da, i32 %.1.i162
-  %.4.i166 = add nsw i32 %.3.i148, %.2.i163       ; 2 uses
+  %.4.i166 = add nsw i32 %.3.i148, %.2.i163       ; 4 uses
   %i.db = add nsw i32 %.4.i166, -2
-  %.5.i167 = select i1 %i.m, i32 %i.db, i32 %.4.i166 ; 2 uses
-  %i.dc = add nsw i32 %.5.i167, -3
-  %.6.i168 = select i1 %i.ah, i32 %i.dc, i32 %.5.i167 ; 2 uses
-  %i.dd = add nsw i32 %.6.i168, -4
+  %.5.i167 = select i1 %i.m, i32 %i.db, i32 %.4.i166
+  %i.dc = add nsw i32 %.4.i166, -5
+  %.6.i168 = select i1 %i.ah, i32 %i.dc, i32 %.5.i167
+  %i.dd = add nsw i32 %.4.i166, -9
   %.7.i169 = select i1 %i.w, i32 %.6.i168, i32 %i.dd
   br label %_Z16getHexxagonIndexii.exit170
 
@@ -705,15 +702,12 @@ _Z16getHexxagonIndexii.exit170:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond279, label %bb.n, label %_Z16getHexxagonIndexii.exit187
 
 bb.n:                                             ; preds = %_Z16getHexxagonIndexii.exit170
-  %.1.i179 = add nuw nsw i32 %1, %i.bn            ; 2 uses
-  %2 = add nsw i32 %.1.i179, -2
-  %.2.i180 = select i1 %i.ad, i32 %2, i32 %.1.i179
-  %.4.i183 = add nsw i32 %.3.i182, %.2.i180       ; 2 uses
+  %.4.i183 = add nsw i32 %.3.i182, %i.bn          ; 4 uses
   %i.dh = add nsw i32 %.4.i183, -2
-  %.5.i184 = select i1 %i.h, i32 %i.dh, i32 %.4.i183 ; 2 uses
-  %i.di = add nsw i32 %.5.i184, -3
-  %.6.i185 = select i1 %i.m, i32 %i.di, i32 %.5.i184 ; 2 uses
-  %i.dj = add nsw i32 %.6.i185, -4
+  %.5.i184 = select i1 %i.h, i32 %i.dh, i32 %.4.i183
+  %i.di = add nsw i32 %.4.i183, -5
+  %.6.i185 = select i1 %i.m, i32 %i.di, i32 %.5.i184
+  %i.dj = add nsw i32 %.4.i183, -9
   %.7.i186 = select i1 %i.ah, i32 %i.dj, i32 %.6.i185
   br label %_Z16getHexxagonIndexii.exit187
 
@@ -732,13 +726,12 @@ _Z16getHexxagonIndexii.exit187:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond281, label %bb.o, label %_Z16getHexxagonIndexii.exit204
 
 bb.o:                                             ; preds = %_Z16getHexxagonIndexii.exit187
-  %.2.i197.v = select i1 %i.ad, i32 %.060262, i32 %i.cx
-  %.4.i200.reass = add i32 %.2.i197.v, %invariant.op ; 2 uses
-  %i.dn = add nsw i32 %.4.i200.reass, -2
-  %.5.i201 = select i1 %i.h, i32 %i.dn, i32 %.4.i200.reass ; 2 uses
-  %i.do = add nsw i32 %.5.i201, -3
-  %.6.i202 = select i1 %i.m, i32 %i.do, i32 %.5.i201 ; 2 uses
-  %i.dp = add nsw i32 %.6.i202, -4
+  %.4.i200.reass = add i32 %.3.i182, %i.cx        ; 3 uses
+  %i.dn = add nsw i32 %.3.i182, %.060262
+  %.5.i201 = select i1 %i.h, i32 %i.dn, i32 %.4.i200.reass
+  %i.do = add nsw i32 %.4.i200.reass, -5
+  %.6.i202 = select i1 %i.m, i32 %i.do, i32 %.5.i201
+  %i.dp = add nsw i32 %.4.i200.reass, -9
   %.7.i203 = select i1 %i.ah, i32 %i.dp, i32 %.6.i202
   br label %_Z16getHexxagonIndexii.exit204
 
@@ -756,12 +749,12 @@ _Z16getHexxagonIndexii.exit204:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond284, label %bb.p, label %_Z16getHexxagonIndexii.exit221
 
 bb.p:                                             ; preds = %_Z16getHexxagonIndexii.exit204
-  %.4.i217 = add i32 %.3.i216, %.060262           ; 2 uses
+  %.4.i217 = add i32 %.3.i216, %.060262           ; 4 uses
   %i.dt = add nsw i32 %.4.i217, -2
-  %.5.i218 = select i1 %i.t, i32 %i.dt, i32 %.4.i217 ; 2 uses
-  %i.du = add nsw i32 %.5.i218, -3
-  %.6.i219 = select i1 %i.h, i32 %i.du, i32 %.5.i218 ; 2 uses
-  %i.dv = add nsw i32 %.6.i219, -4
+  %.5.i218 = select i1 %i.t, i32 %i.dt, i32 %.4.i217
+  %i.du = add nsw i32 %.4.i217, -5
+  %.6.i219 = select i1 %i.h, i32 %i.du, i32 %.5.i218
+  %i.dv = add nsw i32 %.4.i217, -9
   %.7.i220 = select i1 %i.ba, i32 %i.dv, i32 %.6.i219
   br label %_Z16getHexxagonIndexii.exit221
 
@@ -780,12 +773,12 @@ _Z16getHexxagonIndexii.exit221:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond286, label %bb.q, label %_Z16getHexxagonIndexii.exit238
 
 bb.q:                                             ; preds = %_Z16getHexxagonIndexii.exit221
-  %.4.i234 = add i32 %.3.i216, %i.ch              ; 2 uses
+  %.4.i234 = add i32 %.3.i216, %i.ch              ; 4 uses
   %i.dz = add nsw i32 %.4.i234, -2
-  %.5.i235 = select i1 %i.t, i32 %i.dz, i32 %.4.i234 ; 2 uses
-  %i.ea = add nsw i32 %.5.i235, -3
-  %.6.i236 = select i1 %i.h, i32 %i.ea, i32 %.5.i235 ; 2 uses
-  %i.eb = add nsw i32 %.6.i236, -4
+  %.5.i235 = select i1 %i.t, i32 %i.dz, i32 %.4.i234
+  %i.ea = add nsw i32 %.4.i234, -5
+  %.6.i236 = select i1 %i.h, i32 %i.ea, i32 %.5.i235
+  %i.eb = add nsw i32 %.4.i234, -9
   %.7.i237 = select i1 %i.m, i32 %i.eb, i32 %.6.i236
   br label %_Z16getHexxagonIndexii.exit238
 
@@ -805,11 +798,12 @@ _Z16getHexxagonIndexii.exit238:                   ; preds = %_Z16getHexxagonInde
   br i1 %or.cond288, label %bb.r, label %_Z16getHexxagonIndexii.exit255
 
 bb.r:                                             ; preds = %_Z16getHexxagonIndexii.exit238
-  %.5.i252.v = select i1 %i.t, i32 %.060262, i32 %i.cx
-  %.5.i252.a = add nsw i32 %.3.i216, %.5.i252.v   ; 2 uses
-  %i.eg = add nsw i32 %.5.i252.a, -3
-  %.6.i253 = select i1 %i.h, i32 %i.eg, i32 %.5.i252.a ; 2 uses
-  %i.eh = add nsw i32 %.6.i253, -4
+  %.4.i251 = add nsw i32 %.3.i216, %i.cx          ; 3 uses
+  %.5.i252.a = add i32 %.3.i216, %.060262
+  %.5.i252 = select i1 %i.t, i32 %.5.i252.a, i32 %.4.i251
+  %i.eg = add nsw i32 %.4.i251, -5
+  %.6.i253 = select i1 %i.h, i32 %i.eg, i32 %.5.i252
+  %i.eh = add nsw i32 %.4.i251, -9
   %.7.i254 = select i1 %i.m, i32 %i.eh, i32 %.6.i253
   br label %_Z16getHexxagonIndexii.exit255
 
@@ -1212,17 +1206,17 @@ bb.g:                                             ; preds = %.loopexit, %bb.l
   br i1 %or.cond, label %_Z16getHexxagonIndexii.exit, label %_Z16getHexxagonIndexii.exit.thread
 
 _Z16getHexxagonIndexii.exit:                      ; preds = %bb.g
-  %spec.select.i = add i32 %i.q, %.0130           ; 2 uses
+  %spec.select.i = add i32 %i.q, %.0130           ; 3 uses
   %i.ab = add nsw i32 %spec.select.i, -3
-  %.1.i = select i1 %i.r, i32 %i.ab, i32 %spec.select.i ; 2 uses
-  %i.ac = add nsw i32 %.1.i, -2
+  %.1.i = select i1 %i.r, i32 %i.ab, i32 %spec.select.i
+  %i.ac = add nsw i32 %spec.select.i, -5
   %.2.i = select i1 %i.s, i32 %i.ac, i32 %.1.i
-  %.4.i = add nsw i32 %.3.i, %.2.i                ; 2 uses
+  %.4.i = add nsw i32 %.3.i, %.2.i                ; 4 uses
   %i.ad = add nsw i32 %.4.i, -2
-  %.5.i = select i1 %i.v, i32 %i.ad, i32 %.4.i    ; 2 uses
-  %i.ae = add nsw i32 %.5.i, -3
-  %.6.i = select i1 %i.w, i32 %i.ae, i32 %.5.i    ; 2 uses
-  %i.af = add nsw i32 %.6.i, -4
+  %.5.i = select i1 %i.v, i32 %i.ad, i32 %.4.i
+  %i.ae = add nsw i32 %.4.i, -5
+  %.6.i = select i1 %i.w, i32 %i.ae, i32 %.5.i
+  %i.af = add nsw i32 %.4.i, -9
   %.7.i = select i1 %i.x, i32 %i.af, i32 %.6.i    ; 3 uses
   %i.ag = icmp eq i32 %.7.i, -1
   br i1 %i.ag, label %_Z16getHexxagonIndexii.exit.thread, label %bb.h

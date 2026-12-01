@@ -205,8 +205,8 @@ bb.g:                                             ; preds = %.lr.ph.i.i
   br i1 %.not53.i.i, label %_RNvMsv_NtCs7Pmzcgb9ET7_4core3numj27from_ascii_bytes_radix_impl.exit.i, label %.lr.ph.i.i
 
 _RNvMsv_NtCs7Pmzcgb9ET7_4core3numj27from_ascii_bytes_radix_impl.exit.i: ; preds = %bb.f, %.preheader56.i.i.preheader, %.preheader56.i.i, %bb.g, %.lr.ph.i.i, %.preheader.i.i, %bb.d, %bb.d, %bb.c
-  %.sroa.106.0.i = phi i64 [ undef, %bb.d ], [ 0, %.preheader.i.i ], [ undef, %bb.c ], [ undef, %bb.d ], [ undef, %.lr.ph.i.i ], [ %i.af, %bb.g ], [ undef, %bb.f ], [ undef, %.preheader56.i.i.preheader ], [ %i.v, %.preheader56.i.i ]
-  %.sink.i.i = phi i1 [ true, %bb.d ], [ false, %.preheader.i.i ], [ true, %bb.c ], [ true, %bb.d ], [ %i.aa, %bb.g ], [ %i.aa, %.lr.ph.i.i ], [ true, %bb.f ], [ true, %.preheader56.i.i.preheader ], [ false, %.preheader56.i.i ] ; 2 uses
+  %.sroa.106.0.i = phi i64 [ undef, %bb.d ], [ 0, %.preheader.i.i ], [ undef, %bb.c ], [ undef, %bb.d ], [ undef, %.lr.ph.i.i ], [ %i.af, %bb.g ], [ undef, %bb.f ], [ undef, %.preheader56.i.i.preheader ], [ %i.v, %.preheader56.i.i ] ; 3 uses
+  %.sink.i.i = phi i1 [ true, %bb.d ], [ false, %.preheader.i.i ], [ true, %bb.c ], [ true, %bb.d ], [ %i.aa, %bb.g ], [ %i.aa, %.lr.ph.i.i ], [ true, %bb.f ], [ true, %.preheader56.i.i.preheader ], [ false, %.preheader56.i.i ]
   %i.ag = icmp eq i64 %.sroa.09.0.copyload, 0
   br i1 %i.ag, label %_RNCNvNtCs9SoWnvuPPXN_7con_ron6driver11stack_bytes0B5_.exit, label %bb.h
 
@@ -215,14 +215,13 @@ bb.h:                                             ; preds = %_RNvMsv_NtCs7Pmzcgb
   br label %_RNCNvNtCs9SoWnvuPPXN_7con_ron6driver11stack_bytes0B5_.exit
 
 _RNCNvNtCs9SoWnvuPPXN_7con_ron6driver11stack_bytes0B5_.exit: ; preds = %_RNvMsv_NtCs7Pmzcgb9ET7_4core3numj27from_ascii_bytes_radix_impl.exit.i, %bb.h
-  %.sroa.3.0.i = select i1 %.sink.i.i, i64 undef, i64 %.sroa.106.0.i ; 3 uses
-  %i.ah = icmp eq i64 %.sroa.3.0.i, 0
+  %i.ah = icmp eq i64 %.sroa.106.0.i, 0
   %or.cond.not = select i1 %.sink.i.i, i1 true, i1 %i.ah
   br i1 %or.cond.not, label %bb.k, label %bb.i
 
 bb.i:                                             ; preds = %_RNCNvNtCs9SoWnvuPPXN_7con_ron6driver11stack_bytes0B5_.exit
-  %i.ai = shl nuw i64 %.sroa.3.0.i, 10
-  %i.aj = icmp ugt i64 %.sroa.3.0.i, 18014398509481983
+  %i.ai = shl nuw i64 %.sroa.106.0.i, 10
+  %i.aj = icmp ugt i64 %.sroa.106.0.i, 18014398509481983
   br i1 %i.aj, label %bb.j, label %bb.k, !prof !11
 
 bb.j:                                             ; preds = %bb.i
