@@ -204,9 +204,9 @@ bb.g:                                             ; preds = %bb.f
 .critedge:                                        ; preds = %bb.g
   %i.r = load i32, ptr %2, align 4, !tbaa !22
   %i.s = icmp slt i32 %i.r, 1                     ; 2 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %spec.select, i64 1
-  %.260 = select i1 %i.s, ptr %i.t, ptr %.159     ; 2 uses
-  %i.u = icmp ult ptr %.260, %i.b
+  %i.t = getelementptr inbounds nuw i8, ptr %spec.select, i64 1 ; 2 uses
+  %.260 = select i1 %i.s, ptr %i.t, ptr %.159
+  %i.u = icmp ult ptr %i.t, %i.b
   %or.cond74 = select i1 %i.s, i1 %i.u, i1 false
   br i1 %or.cond74, label %bb.b, label %.thread, !llvm.loop !73
 

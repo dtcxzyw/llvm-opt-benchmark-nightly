@@ -205,12 +205,12 @@ bb.a:
   %i.f = sub nuw i64 %i.d, %i.e, !dbg !124041
   %i.g = udiv exact i64 %i.f, 144, !dbg !124041
   %.not.i.not = icmp ult i64 %1, %i.g, !dbg !124042 ; 3 uses
-  %i.h = getelementptr inbounds nuw [144 x i8], ptr %i.c, i64 %1, !dbg !124042 ; 2 uses
+  %i.h = getelementptr inbounds nuw [144 x i8], ptr %i.c, i64 %1, !dbg !124042 ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 144, !dbg !124042
   %storemerge.i = select i1 %.not.i.not, ptr %i.i, ptr %i.b, !dbg !124042
-  %.sroa.0.0.i = select i1 %.not.i.not, ptr %i.h, ptr null, !dbg !124042 ; 2 uses
+  %.sroa.0.0.i = select i1 %.not.i.not, ptr %i.h, ptr null, !dbg !124042
   store ptr %storemerge.i, ptr %0, align 8, !dbg !124043, !alias.scope !124037
-  %i.j = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i, i64 112, !dbg !124044
+  %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 112, !dbg !124044
   %.sroa.0.0 = select i1 %.not.i.not, ptr %i.j, ptr null, !dbg !124044
   %i.k = insertvalue { ptr, ptr } poison, ptr %.sroa.0.0, 0, !dbg !124045
   %i.l = insertvalue { ptr, ptr } %i.k, ptr %.sroa.0.0.i, 1, !dbg !124045
