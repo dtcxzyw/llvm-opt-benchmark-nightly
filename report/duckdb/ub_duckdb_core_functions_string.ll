@@ -205,7 +205,7 @@ bb.cj:                                            ; preds = %bb.cg
   unreachable
 
 bb.ck:                                            ; preds = %bb.ce
-  %.neg1 = add nuw i64 %.058244.i.i.i, %i.cf
+  %.neg1 = add nuw nsw i64 %.058244.i.i.i, %i.cf
   %i.ka = add i64 %.059243.i.i.i, %i.fd
   %i.kb = sub i64 %.neg1, %i.ka
   %i.kc = add i64 %i.kb, %i.jp
