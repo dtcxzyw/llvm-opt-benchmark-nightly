@@ -205,17 +205,15 @@ bb.as:                                            ; preds = %_ZNK5clang4Type18ge
   br label %_ZN5clang4Decl14getDeclContextEv.exit.i
 
 _ZN5clang4Decl14getDeclContextEv.exit.i:          ; preds = %bb.as, %bb.ar
-  %.0.i.i = phi ptr [ %i.kq, %bb.ar ], [ %i.kt, %bb.as ] ; 2 uses
-  %8 = icmp eq ptr %.0.i.i, null                  ; 2 uses
-  %9 = getelementptr inbounds i8, ptr %.0.i.i, i64 -64
-  %10 = select i1 %8, ptr null, ptr %9            ; 2 uses
+  %.0.i.i = phi ptr [ %i.kq, %bb.ar ], [ %i.kt, %bb.as ] ; 3 uses
   %i.ku = getelementptr inbounds nuw i8, ptr %spec.select22.i, i64 64
-  %11 = getelementptr inbounds nuw i8, ptr %10, i64 64
-  %spec.select.i = select i1 %8, ptr null, ptr %11
-  %i.kv = call noundef zeroext i1 @_ZNK5clang11DeclContext6EqualsEPKS0_(ptr noundef nonnull align 8 dereferenceable(32) %i.ku, ptr noundef %spec.select.i)
+  %i.kv = call noundef zeroext i1 @_ZNK5clang11DeclContext6EqualsEPKS0_(ptr noundef nonnull align 8 dereferenceable(32) %i.ku, ptr noundef %.0.i.i)
   br i1 %i.kv, label %_ZNK5clang4Sema20isUnevaluatedContextEv.exit.i, label %bb.at
 
 bb.at:                                            ; preds = %_ZN5clang4Decl14getDeclContextEv.exit.i
+  %8 = icmp eq ptr %.0.i.i, null
+  %9 = getelementptr inbounds i8, ptr %.0.i.i, i64 -64
+  %10 = select i1 %8, ptr null, ptr %9
   %i.kw = call noundef zeroext i1 @_ZNK5clang13CXXRecordDecl13isDerivedFromEPKS0_(ptr noundef nonnull align 8 dereferenceable(144) %spec.select22.i, ptr noundef %10) #25
   br i1 %i.kw, label %_ZNK5clang4Sema20isUnevaluatedContextEv.exit.i, label %.critedge.i
 

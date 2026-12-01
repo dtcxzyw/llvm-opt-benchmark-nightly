@@ -105,14 +105,13 @@ bb.k:                                             ; preds = %bb.j
   br i1 %or.cond132, label %.loopexit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %or.cond113 = xor i1 %.not, %.not109            ; 5 uses
+  %or.cond113 = xor i1 %.not, %.not109            ; 4 uses
   %.0101 = select i1 %or.cond113, i32 1, i32 %i.s ; 2 uses
   %.0102.neg115129 = sub nsw i32 0, %.0101        ; 2 uses
   %i.ag = add i32 %i.d, 1                         ; 2 uses
   %i.ah = zext nneg i32 %.0101 to i64             ; 2 uses
   %i.ai = select i1 %or.cond113, i64 1, i64 -1    ; 2 uses
-  %i.aj = zext nneg i32 %i.s to i64
-  %12 = select i1 %or.cond113, i64 %i.aj, i64 1   ; 4 uses
+  %i.aj = zext nneg i32 %i.s to i64               ; 2 uses
   %i.ak = sext i32 %i.h to i64                    ; 2 uses
   br i1 %.not, label %.lr.ph.split.us.preheader, label %.lr.ph.split.preheader
 
@@ -145,9 +144,9 @@ bb.l:                                             ; preds = %bb.k
   %indvars.iv.next124 = add nsw i64 %indvars.iv123, %i.ai ; 4 uses
   %i.au = trunc nsw i64 %indvars.iv.next124 to i32
   %.0102.neg.us = sub i32 0, %i.au
-  %13 = icmp sge i64 %indvars.iv.next124, %12
-  %i.av = icmp sle i64 %indvars.iv.next124, %12
-  %.in.us = select i1 %or.cond113, i1 %i.av, i1 %13
+  %12 = icmp sgt i64 %indvars.iv.next124, 0
+  %i.av = icmp sle i64 %indvars.iv.next124, %i.aj
+  %.in.us = select i1 %or.cond113, i1 %i.av, i1 %12
   br i1 %.in.us, label %.lr.ph.split.us, label %.loopexit, !llvm.loop !8
 
 .lr.ph.split:                                     ; preds = %.lr.ph.split.preheader, %.lr.ph.split
@@ -172,9 +171,9 @@ bb.l:                                             ; preds = %bb.k
   %indvars.iv.next = add nsw i64 %indvars.iv, %i.ai ; 4 uses
   %i.bi = trunc nsw i64 %indvars.iv.next to i32
   %.0102.neg = sub i32 0, %i.bi
-  %14 = icmp sge i64 %indvars.iv.next, %12
-  %i.bj = icmp sle i64 %indvars.iv.next, %12
-  %.in = select i1 %or.cond113, i1 %i.bj, i1 %14
+  %13 = icmp sgt i64 %indvars.iv.next, 0
+  %i.bj = icmp sle i64 %indvars.iv.next, %i.aj
+  %.in = select i1 %or.cond113, i1 %i.bj, i1 %13
   br i1 %.in, label %.lr.ph.split, label %.loopexit, !llvm.loop !8
 
 .loopexit:                                        ; preds = %.lr.ph.split, %.lr.ph.split.us, %bb.k, %.thread

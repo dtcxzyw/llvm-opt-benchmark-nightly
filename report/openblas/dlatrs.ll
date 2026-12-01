@@ -42,7 +42,7 @@ bb.a:
   %i.l = tail call i32 @lsame_(ptr noundef %0, ptr noundef nonnull @.str) #6
   %i.m = tail call i32 @lsame_(ptr noundef %1, ptr noundef nonnull @.str.1) #6
   %i.n = tail call i32 @lsame_(ptr noundef %2, ptr noundef nonnull @.str.1) #6
-  %.not.not.not = icmp eq i32 %i.l, 0             ; 19 uses
+  %.not.not.not = icmp eq i32 %i.l, 0             ; 15 uses
   br i1 %.not.not.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -221,15 +221,15 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   %i.bp = fcmp oge double %i.bo, 0.000000e+00
   %i.bq = fneg double %i.bo
   %i.br = select i1 %i.bp, double %i.bo, double %i.bq ; 11 uses
-  %i.bs = load i32, ptr %4, align 4, !tbaa !20    ; 4 uses
+  %i.bs = load i32, ptr %4, align 4, !tbaa !20    ; 12 uses
   %i.bt = load double, ptr %i.e, align 8, !tbaa !22 ; 3 uses
   %i.bu = fcmp une double %i.bt, 1.000000e+00     ; 2 uses
   br i1 %.not525, label %bb.aa, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
   %. = select i1 %.not.not.not, i32 1, i32 -1     ; 9 uses
-  %.551 = select i1 %.not.not.not, i32 %i.bs, i32 1 ; 13 uses
-  %.552 = select i1 %.not.not.not, i32 1, i32 %i.bs ; 12 uses
+  %.551 = select i1 %.not.not.not, i32 %i.bs, i32 1 ; 7 uses
+  %.552 = select i1 %.not.not.not, i32 1, i32 %i.bs ; 8 uses
   br i1 %i.bu, label %.loopexit574, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
@@ -240,20 +240,18 @@ bb.w:                                             ; preds = %bb.v
   %i.bw = select i1 %i.bv, double %i.br, double %i.ae
   %i.bx = fdiv double 1.000000e+00, %i.bw         ; 3 uses
   store i32 %., ptr %i.b, align 4, !tbaa !20
-  %11 = icmp sge i32 %.552, %.551
-  %12 = icmp sle i32 %.552, %.551
-  %.in541586 = select i1 %.not.not.not, i1 %12, i1 %11
+  %.in541586 = icmp sgt i32 %i.bs, 0
   br i1 %.in541586, label %.lr.ph591, label %.loopexit574
 
 .lr.ph591:                                        ; preds = %bb.w
   %i.by = add i32 %i.g, 1
-  %13 = sext i32 %.552 to i64
+  %11 = zext nneg i32 %.552 to i64
   %i.bz = sext i32 %. to i64
-  %14 = sext i32 %.551 to i64                     ; 2 uses
+  %12 = zext nneg i32 %i.bs to i64
   br label %bb.x
 
 bb.x:                                             ; preds = %.lr.ph591, %bb.y
-  %indvars.iv663 = phi i64 [ %13, %.lr.ph591 ], [ %indvars.iv.next664, %bb.y ] ; 3 uses
+  %indvars.iv663 = phi i64 [ %11, %.lr.ph591 ], [ %indvars.iv.next664, %bb.y ] ; 3 uses
   %.0468588 = phi double [ %i.bx, %.lr.ph591 ], [ %.1469, %bb.y ] ; 4 uses
   %.0488587 = phi double [ %i.bx, %.lr.ph591 ], [ %i.cn, %bb.y ] ; 3 uses
   %i.ca = fcmp ugt double %.0468588, %i.ae
@@ -282,9 +280,9 @@ bb.y:                                             ; preds = %bb.x
   %i.ct = fmul double %.0468588, %i.cs
   %.1469 = select i1 %i.cr, double 0.000000e+00, double %i.ct
   %indvars.iv.next664 = add nsw i64 %indvars.iv663, %i.bz ; 3 uses
-  %15 = icmp sge i64 %indvars.iv.next664, %14
-  %i.cu = icmp sle i64 %indvars.iv.next664, %14
-  %.in541 = select i1 %.not.not.not, i1 %i.cu, i1 %15
+  %13 = icmp sgt i64 %indvars.iv.next664, 0
+  %i.cu = icmp sle i64 %indvars.iv.next664, %12
+  %.in541 = select i1 %.not.not.not, i1 %i.cu, i1 %13
   br i1 %.in541, label %bb.x, label %.loopexit574, !llvm.loop !10
 
 bb.z:                                             ; preds = %bb.v
@@ -295,21 +293,19 @@ bb.z:                                             ; preds = %bb.v
   %i.cy = fcmp oge double %i.cx, 1.000000e+00
   %i.cz = select i1 %i.cy, double 1.000000e+00, double %i.cx ; 3 uses
   store i32 %.551, ptr %i.b, align 4, !tbaa !20
-  %16 = icmp sge i32 %.552, %.551
-  %17 = icmp sle i32 %.552, %.551
-  %.in540594 = select i1 %.not.not.not, i1 %17, i1 %16
+  %.in540594 = icmp sgt i32 %i.bs, 0
   %i.da = fcmp ugt double %i.cz, %i.ae
   %or.cond595 = select i1 %.in540594, i1 %i.da, i1 false
   br i1 %or.cond595, label %.lr.ph599.preheader, label %.loopexit574
 
 .lr.ph599.preheader:                              ; preds = %bb.z
-  %18 = sext i32 %.552 to i64
+  %14 = zext nneg i32 %.552 to i64
   %i.db = sext i32 %. to i64
-  %19 = sext i32 %.551 to i64                     ; 2 uses
+  %15 = zext nneg i32 %i.bs to i64
   br label %.lr.ph599
 
 .lr.ph599:                                        ; preds = %.lr.ph599.preheader, %.lr.ph599
-  %indvars.iv666 = phi i64 [ %18, %.lr.ph599.preheader ], [ %indvars.iv.next667, %.lr.ph599 ] ; 2 uses
+  %indvars.iv666 = phi i64 [ %14, %.lr.ph599.preheader ], [ %indvars.iv.next667, %.lr.ph599 ] ; 2 uses
   %.2470596 = phi double [ %i.cz, %.lr.ph599.preheader ], [ %i.dg, %.lr.ph599 ]
   %i.dc = getelementptr inbounds [8 x i8], ptr %i.k, i64 %indvars.iv666
   %i.dd = load double, ptr %i.dc, align 8, !tbaa !22
@@ -317,17 +313,17 @@ bb.z:                                             ; preds = %bb.v
   %i.df = fdiv double 1.000000e+00, %i.de
   %i.dg = fmul double %.2470596, %i.df            ; 3 uses
   %indvars.iv.next667 = add nsw i64 %indvars.iv666, %i.db ; 3 uses
-  %20 = icmp sge i64 %indvars.iv.next667, %19
-  %i.dh = icmp sle i64 %indvars.iv.next667, %19
-  %.in540 = select i1 %.not.not.not, i1 %i.dh, i1 %20
+  %16 = icmp sgt i64 %indvars.iv.next667, 0
+  %i.dh = icmp sle i64 %indvars.iv.next667, %15
+  %.in540 = select i1 %.not.not.not, i1 %i.dh, i1 %16
   %i.di = fcmp ugt double %i.dg, %i.ae
   %or.cond = select i1 %.in540, i1 %i.di, i1 false
   br i1 %or.cond, label %.lr.ph599, label %.loopexit574, !llvm.loop !11
 
 bb.aa:                                            ; preds = %bb.t
   %.553 = select i1 %.not.not.not, i32 -1, i32 1  ; 8 uses
-  %.554 = select i1 %.not.not.not, i32 1, i32 %i.bs ; 13 uses
-  %.555 = select i1 %.not.not.not, i32 %i.bs, i32 1 ; 11 uses
+  %.554 = select i1 %.not.not.not, i32 1, i32 %i.bs ; 7 uses
+  %.555 = select i1 %.not.not.not, i32 %i.bs, i32 1 ; 7 uses
   br i1 %i.bu, label %.loopexit574, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
@@ -339,20 +335,18 @@ bb.ac:                                            ; preds = %bb.ab
   %i.dl = fdiv double 1.000000e+00, %i.dk         ; 4 uses
   store i32 %.554, ptr %i.a, align 4, !tbaa !20
   store i32 %.553, ptr %i.b, align 4, !tbaa !20
-  %21 = icmp sge i32 %.555, %.554
-  %22 = icmp sle i32 %.555, %.554
-  %.in538601 = select i1 %.not.not.not, i1 %21, i1 %22
+  %.in538601 = icmp sgt i32 %i.bs, 0
   br i1 %.in538601, label %.lr.ph606, label %._crit_edge607
 
 .lr.ph606:                                        ; preds = %bb.ac
   %i.dm = add i32 %i.g, 1
-  %23 = sext i32 %.555 to i64
+  %17 = zext nneg i32 %.555 to i64
   %i.dn = sext i32 %.553 to i64
-  %24 = sext i32 %.554 to i64                     ; 2 uses
+  %18 = zext nneg i32 %i.bs to i64
   br label %bb.ad
 
 bb.ad:                                            ; preds = %.lr.ph606, %bb.ae
-  %indvars.iv669 = phi i64 [ %23, %.lr.ph606 ], [ %indvars.iv.next670, %bb.ae ] ; 3 uses
+  %indvars.iv669 = phi i64 [ %17, %.lr.ph606 ], [ %indvars.iv.next670, %bb.ae ] ; 3 uses
   %.3471603 = phi double [ %i.dl, %.lr.ph606 ], [ %i.du, %bb.ae ] ; 4 uses
   %.1489602 = phi double [ %i.dl, %.lr.ph606 ], [ %.2490, %bb.ae ] ; 3 uses
   %i.do = fcmp ugt double %.3471603, %i.ae
@@ -379,9 +373,9 @@ bb.ae:                                            ; preds = %bb.ad
   %i.ef = fmul double %.1489602, %i.ee
   %.2490 = select i1 %i.ed, double %i.ef, double %.1489602 ; 2 uses
   %indvars.iv.next670 = add nsw i64 %indvars.iv669, %i.dn ; 3 uses
-  %25 = icmp sge i64 %indvars.iv.next670, %24
-  %i.eg = icmp sle i64 %indvars.iv.next670, %24
-  %.in538 = select i1 %.not.not.not, i1 %25, i1 %i.eg
+  %19 = icmp sgt i64 %indvars.iv.next670, 0
+  %i.eg = icmp sle i64 %indvars.iv.next670, %18
+  %.in538 = select i1 %.not.not.not, i1 %19, i1 %i.eg
   br i1 %.in538, label %bb.ad, label %._crit_edge607, !llvm.loop !12
 
 ._crit_edge607:                                   ; preds = %bb.ae, %bb.ac
@@ -399,30 +393,28 @@ bb.af:                                            ; preds = %bb.ab
   %i.em = fcmp oge double %i.el, 1.000000e+00
   %i.en = select i1 %i.em, double 1.000000e+00, double %i.el ; 3 uses
   store i32 %.554, ptr %i.b, align 4, !tbaa !20
-  %26 = icmp sge i32 %.555, %.554
-  %27 = icmp sle i32 %.555, %.554
-  %.in610 = select i1 %.not.not.not, i1 %26, i1 %27
+  %.in610 = icmp sgt i32 %i.bs, 0
   %i.eo = fcmp ugt double %i.en, %i.ae
   %or.cond556611 = select i1 %.in610, i1 %i.eo, i1 false
   br i1 %or.cond556611, label %.lr.ph615.preheader, label %.loopexit574
 
 .lr.ph615.preheader:                              ; preds = %bb.af
-  %28 = sext i32 %.555 to i64
+  %20 = zext nneg i32 %.555 to i64
   %i.ep = sext i32 %.553 to i64
-  %29 = sext i32 %.554 to i64                     ; 2 uses
+  %21 = zext nneg i32 %i.bs to i64
   br label %.lr.ph615
 
 .lr.ph615:                                        ; preds = %.lr.ph615.preheader, %.lr.ph615
-  %indvars.iv672 = phi i64 [ %28, %.lr.ph615.preheader ], [ %indvars.iv.next673, %.lr.ph615 ] ; 2 uses
+  %indvars.iv672 = phi i64 [ %20, %.lr.ph615.preheader ], [ %indvars.iv.next673, %.lr.ph615 ] ; 2 uses
   %.4472612 = phi double [ %i.en, %.lr.ph615.preheader ], [ %i.et, %.lr.ph615 ]
   %i.eq = getelementptr inbounds [8 x i8], ptr %i.k, i64 %indvars.iv672
   %i.er = load double, ptr %i.eq, align 8, !tbaa !22
   %i.es = fadd double %i.er, 1.000000e+00
   %i.et = fdiv double %.4472612, %i.es            ; 3 uses
   %indvars.iv.next673 = add nsw i64 %indvars.iv672, %i.ep ; 3 uses
-  %30 = icmp sge i64 %indvars.iv.next673, %29
-  %i.eu = icmp sle i64 %indvars.iv.next673, %29
-  %.in = select i1 %.not.not.not, i1 %30, i1 %i.eu
+  %22 = icmp sgt i64 %indvars.iv.next673, 0
+  %i.eu = icmp sle i64 %indvars.iv.next673, %21
+  %.in = select i1 %.not.not.not, i1 %22, i1 %i.eu
   %i.ev = fcmp ugt double %i.et, %i.ae
   %or.cond556 = select i1 %.in, i1 %i.ev, i1 false
   br i1 %or.cond556, label %.lr.ph615, label %.loopexit574, !llvm.loop !13
