@@ -205,7 +205,7 @@ declare noundef i32 @fileno(ptr noundef captures(none)) local_unnamed_addr #17
 declare i32 @run_command(ptr noundef) local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc nonnull ptr @prepare_temp_file(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) unnamed_addr #0 {
+define internal fastcc noundef nonnull ptr @prepare_temp_file(ptr nofree noundef readonly captures(none) %0, ptr noundef %1) unnamed_addr #0 {
 bb.a:
   %2 = alloca %struct.stat, align 8               ; 6 uses
   %3 = alloca %struct.strbuf, align 8             ; 7 uses

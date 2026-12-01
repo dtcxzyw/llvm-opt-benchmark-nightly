@@ -205,11 +205,10 @@ bb.c:                                             ; preds = %bb.b
 .lr.ph.preheader:                                 ; preds = %bb.b, %bb.c
   %.095 = phi ptr [ %0, %bb.c ], [ %1, %bb.b ]    ; 6 uses
   %i.g = icmp ult i64 %i.e, 10
-  %4 = tail call i64 @llvm.umax.i64(i64 %i.e, i64 1)
-  %umax = tail call i64 @llvm.umin.i64(i64 %4, i64 10) ; 3 uses
+  %umax = tail call i64 @llvm.umin.i64(i64 %i.e, i64 10) ; 3 uses
   %xtraiter = and i64 %umax, 1
-  %5 = icmp ult i64 %i.e, 2
-  br i1 %5, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
+  %4 = icmp eq i64 %i.e, 1
+  br i1 %4, label %.lr.ph.epil.preheader, label %.lr.ph.preheader.new
 
 .lr.ph.preheader.new:                             ; preds = %.lr.ph.preheader
   %unroll_iter = and i64 %umax, 14
@@ -611,9 +610,6 @@ declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <10 x float> @llvm.fmuladd.v10f32(<10 x float>, <10 x float>, <10 x float>) #5
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umax.i64(i64, i64) #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #13

@@ -204,8 +204,7 @@ bb.jw:                                            ; preds = %_ZNK4llvm11SIInstrI
   %i.arz = getelementptr inbounds nuw i8, ptr %i.arx, i64 4
   %i.asa = load i32, ptr %i.arz, align 4, !tbaa !108
   %i.asb = call noundef ptr @_ZNK4llvm14SIRegisterInfo17getRegClassForRegERKNS_19MachineRegisterInfoENS_8RegisterE(ptr noundef nonnull align 8 dereferenceable(408) %i.ary, ptr noundef nonnull align 8 dereferenceable(520) %i.f, i32 %i.asa) #35
-  %.fr = freeze ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm28AMDGPUMCRegisterClassStorageE, i64 3776)
-  %i.asc = icmp eq ptr %i.asb, %.fr
+  %i.asc = icmp eq ptr %i.asb, getelementptr inbounds nuw (i8, ptr @_ZN4llvm28AMDGPUMCRegisterClassStorageE, i64 3776)
   br i1 %i.asc, label %.critedge1000, label %switch.early.test1002
 
 switch.early.test1002:                            ; preds = %bb.jw

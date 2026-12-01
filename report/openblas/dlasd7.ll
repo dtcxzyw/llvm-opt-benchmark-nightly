@@ -202,7 +202,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %.not417434, label %._crit_edge438, label %iter.check
 
 iter.check:                                       ; preds = %._crit_edge
-  %i.cn = sext i32 %i.ah to i64                   ; 9 uses
+  %i.cn = sext i32 %i.ah to i64                   ; 8 uses
   %i.co = sext i32 %i.z to i64                    ; 3 uses
   %i.cp = add nsw i64 %i.co, 1
   %i.cq = sub nsw i64 %i.cp, %i.cn                ; 7 uses
@@ -213,8 +213,7 @@ vector.memcheck635:                               ; preds = %iter.check
   %i.cr = shl nsw i64 %i.cn, 3
   %i.cs = add nsw i64 %i.cr, -8                   ; 2 uses
   %i.ct = getelementptr i8, ptr %6, i64 %i.cs     ; 2 uses
-  %27 = tail call i64 @llvm.smax.i64(i64 %i.co, i64 %i.cn)
-  %i.cu = shl nsw i64 %27, 3                      ; 2 uses
+  %i.cu = shl nsw i64 %i.co, 3                    ; 2 uses
   %i.cv = getelementptr i8, ptr %6, i64 %i.cu     ; 2 uses
   %i.cw = getelementptr i8, ptr %8, i64 %i.cs     ; 2 uses
   %i.cx = getelementptr i8, ptr %8, i64 %i.cu     ; 2 uses
@@ -616,9 +615,6 @@ declare double @llvm.fabs.f64(double) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smax.i32(i32, i32) #3
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.smax.i64(i64, i64) #3
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
 declare void @llvm.assume(i1 noundef) #4
