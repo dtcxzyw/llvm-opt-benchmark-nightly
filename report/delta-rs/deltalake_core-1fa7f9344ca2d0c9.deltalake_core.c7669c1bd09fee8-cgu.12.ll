@@ -205,7 +205,7 @@ bb.bx:                                            ; preds = %_RINvNtCsbvkFyIu7lg
 
 bb.by:                                            ; preds = %bb.bx
   %i.je = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.jf = icmp samesign ult i64 %i.je, 2
+  %i.jf = icmp ult i64 %i.je, 2
   br i1 %i.jf, label %bb.bz, label %bb.ce
 
 bb.bz:                                            ; preds = %bb.by
@@ -608,12 +608,12 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtB4_3ops12control_flow11Contr
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.c = load ptr, ptr %i.b, align 8, !alias.scope !22926, !nonnull !34, !align !41, !noundef !34
   %i.d = call { i64, ptr } @_RINvXs0_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters3mapINtB6_3MapINtNtNtBc_5slice4iter4IterINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCsfYVtenZkBsn_12arrow_schema5field5FieldEENCINvMs_NtB1Z_6fieldsNtB2N_6Fields17try_filter_leavesNCINvB2K_13filter_leavesNCNvMs2_NtNtCs4tdlwR1I4n2_7parquet5arrow12async_readerINtNtB44_12arrow_reader18ArrowReaderBuilderINtB42_11AsyncReaderNtNtB42_5store19ParquetObjectReaderEE5builds_0E0Es_0ENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvXB8_INtB8_12GenericShuntBN_INtNtBc_6result6ResultNtNtBc_7convert10InfallibleNtNtB1Z_5error10ArrowErrorEEB6E_8try_folduNCINvNvB6E_12try_for_each4callINtNtBc_6option6OptionB1n_EINtNtNtBc_3ops12control_flow11ControlFlowB9P_ENcNtBag_5Break0E0Bag_E0IBah_Bag_EECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(32) %0, ptr noalias noundef nonnull %i.a, ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c) ; 2 uses
-  %i.e = extractvalue { i64, ptr } %i.d, 0
-  %1 = and i64 %i.e, 1                            ; 2 uses
-  %.not.not = icmp eq i64 %1, 0
+  %i.e = extractvalue { i64, ptr } %i.d, 0        ; 2 uses
+  %1 = trunc i64 %i.e to i1
+  %.1 = and i64 %i.e, 1
   %i.f = extractvalue { i64, ptr } %i.d, 1
-  %. = select i1 %.not.not, ptr undef, ptr %i.f
-  %i.g = insertvalue { i64, ptr } poison, i64 %1, 0
+  %. = select i1 %1, ptr %i.f, ptr undef
+  %i.g = insertvalue { i64, ptr } poison, i64 %.1, 0
   %i.h = insertvalue { i64, ptr } %i.g, ptr %., 1
   ret { i64, ptr } %i.h
 }
@@ -648,12 +648,12 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtB4_3ops12control_flow11Contr
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.c = load ptr, ptr %i.b, align 8, !alias.scope !22931, !nonnull !34, !align !41, !noundef !34
   %i.d = call { i64, ptr } @_RINvXs0_NtNtNtCsbvkFyIu7lgC_4core4iter8adapters3mapINtB6_3MapINtNtNtBc_5slice4iter4IterINtNtCs6Po7BT7Nknu_5alloc4sync3ArcNtNtCsfYVtenZkBsn_12arrow_schema5field5FieldEENCINvNvMs_NtB1Z_6fieldsNtB2P_6Fields17try_filter_leaves12filter_fieldNCIB2K_NCINvB2M_13filter_leavesNCNvMs2_NtNtCs4tdlwR1I4n2_7parquet5arrow12async_readerINtNtB4r_12arrow_reader18ArrowReaderBuilderINtB4p_11AsyncReaderNtNtB4p_5store19ParquetObjectReaderEE5builds_0E0E0E0ENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvXB8_INtB8_12GenericShuntBN_INtNtBc_6result6ResultNtNtBc_7convert10InfallibleNtNtB1Z_5error10ArrowErrorEEB71_8try_folduNCINvNvB71_12try_for_each4callINtNtBc_6option6OptionB1n_EINtNtNtBc_3ops12control_flow11ControlFlowBac_ENcNtBaD_5Break0E0BaD_E0IBaE_BaD_EECs14kWLkQVSKO_14deltalake_core(ptr noalias noundef nonnull align 8 dereferenceable(32) %0, ptr noalias noundef nonnull %i.a, ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c) ; 2 uses
-  %i.e = extractvalue { i64, ptr } %i.d, 0
-  %1 = and i64 %i.e, 1                            ; 2 uses
-  %.not.not = icmp eq i64 %1, 0
+  %i.e = extractvalue { i64, ptr } %i.d, 0        ; 2 uses
+  %1 = trunc i64 %i.e to i1
+  %.1 = and i64 %i.e, 1
   %i.f = extractvalue { i64, ptr } %i.d, 1
-  %. = select i1 %.not.not, ptr undef, ptr %i.f
-  %i.g = insertvalue { i64, ptr } poison, i64 %1, 0
+  %. = select i1 %1, ptr %i.f, ptr undef
+  %i.g = insertvalue { i64, ptr } poison, i64 %.1, 0
   %i.h = insertvalue { i64, ptr } %i.g, ptr %., 1
   ret { i64, ptr } %i.h
 }
@@ -1056,9 +1056,8 @@ bb.a:
 bb.b:                                             ; preds = %bb.c, %.lr.ph.i
   call void @_RNvXs0_NtNtNtCs8CRAYtH5WmW_12futures_util6stream6stream4fuseINtB5_4FuseINtNtCsbvkFyIu7lgC_4core3pin3PinINtNtCs6Po7BT7Nknu_5alloc5boxed3BoxDNtNtCs7cL0Iqqqcdm_12futures_core6stream6Streamp4ItemNCINvNtNtNtCs14kWLkQVSKO_14deltalake_core10operations8optimize4util18flatten_join_errorTINtNtB1I_3vec3VecNtNtNtB3e_6kernel6models6ActionENtB3a_14PartialMetricsENtNtB3e_6errors15DeltaTableErrorINtNtNtNtCskQDtHcQtBkN_5tokio7runtime4task4join10JoinHandleINtNtB1c_6result6ResultB4s_B5D_EEE0NtNtB1c_6marker4SendEL_EEEB2d_9poll_nextB3e_(ptr noalias noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(24) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !noalias !27550
   %i.j = load i64, ptr %i.b, align 8, !range !37, !noalias !27553, !noundef !34
-  %3 = and i64 %i.j, 1
-  %or.cond.not.i = icmp eq i64 %3, 0
-  br i1 %or.cond.not.i, label %.loopexit.i, label %bb.c
+  %3 = trunc i64 %i.j to i1
+  br i1 %3, label %bb.c, label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %bb.c, %bb.b, %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !27553

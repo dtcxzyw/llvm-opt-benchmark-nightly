@@ -204,9 +204,8 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.bg = load i64, ptr %i.b, align 8, !range !23, !noundef !14 ; 3 uses
-  %3 = and i64 %i.bg, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.z, label %.thread32
+  %3 = trunc i64 %i.bg to i1
+  br i1 %3, label %.thread32, label %bb.z
 
 .thread32:                                        ; preds = %bb.y
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
@@ -609,7 +608,7 @@ bb.ik:                                            ; preds = %bb.ii
   store i8 0, ptr %i.abn, align 4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(72) %i.cg, ptr noundef nonnull align 8 dereferenceable(72) %.sroa.4356.0..sroa_idx, i64 72, i1 false)
   %i.acf = load atomic i64, ptr @_RNvNtCs2y6mmZ7bjoM_12tracing_core8metadata9MAX_LEVEL monotonic, align 8
-  %i.acg = icmp samesign ult i64 %i.acf, 5
+  %i.acg = icmp ult i64 %i.acf, 5
   br i1 %i.acg, label %bb.il, label %bb.iq
 
 bb.il:                                            ; preds = %bb.ik

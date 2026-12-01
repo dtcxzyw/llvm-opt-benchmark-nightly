@@ -205,12 +205,11 @@ bb.j:                                             ; preds = %bb.i
   store i64 %.sroa.874.0.copyload, ptr %.sroa.610.0..sroa_idx, align 8
   %i.be = icmp ne i128 %i.bb, 10
   call void @llvm.assume(i1 %i.be)
-  %3 = icmp ne i128 %i.bb, 3
+  %3 = icmp eq i128 %i.bb, 3
   %i.bf = ptrtoint ptr %.sroa.078.0.copyload to i64
-  %4 = and i64 %i.bf, 1
-  %or.cond.not = icmp eq i64 %4, 0
-  %or.cond = select i1 %3, i1 true, i1 %or.cond.not
-  br i1 %or.cond, label %bb.bc, label %bb.bd
+  %4 = trunc i64 %i.bf to i1
+  %or.cond = select i1 %3, i1 %4, i1 false
+  br i1 %or.cond, label %bb.bd, label %bb.bc
 
 bb.k:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ah)
