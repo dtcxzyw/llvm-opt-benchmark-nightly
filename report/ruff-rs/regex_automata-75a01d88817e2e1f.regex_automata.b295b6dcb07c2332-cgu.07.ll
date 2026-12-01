@@ -169,50 +169,51 @@ target triple = "x86_64-unknown-linux-gnu"
 @161 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00\06\07\00\00\15\00\00\00" }>, align 8, !guid !3
 @162 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00\04\07\00\00\09\00\00\00" }>, align 8, !guid !3
 @163 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00,\07\00\00\12\00\00\00" }>, align 8, !guid !3
-@164 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00Q\07\00\00\09\00\00\00" }>, align 8, !guid !3
-@165 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00R\07\00\00&\00\00\00" }>, align 8, !guid !3
-@166 = private unnamed_addr constant [57 x i8] c"assertion failed: self.state.uncompiled[0].last.is_none()", align 1, !guid !3
-@167 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00R\07\00\00\09\00\00\00" }>, align 8, !guid !3
-@168 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00S\07\00\00%\00\00\00" }>, align 8, !guid !3
-@169 = private unnamed_addr constant [108 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/regex-automata-0.4.16/src/util/pool.rs\00", align 1, !guid !3
-@170 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @169, [16 x i8] c"k\00\00\00\00\00\00\00\D2\02\00\00;\00\00\00" }>, align 8, !guid !3
-@171 = private unnamed_addr constant [114 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/regex-automata-0.4.16/src/util/sparse_set.rs\00", align 1, !guid !3
-@172 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @171, [16 x i8] c"q\00\00\00\00\00\00\00\D1\00\00\00!\00\00\00" }>, align 8, !guid !3
-@173 = private unnamed_addr constant [8 x i8] c"\FF\FF\FF\7F\00\00\00\00", align 8, !guid !3
-@174 = private unnamed_addr constant [37 x i8] c"\22sparse set capacity cannot exceed \C0\00", align 1, !guid !3
-@175 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @171, [16 x i8] c"q\00\00\00\00\00\00\00\82\00\00\00\09\00\00\00" }>, align 8, !guid !3
-@176 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @171, [16 x i8] c"q\00\00\00\00\00\00\00\C5\00\00\00 \00\00\00" }>, align 8, !guid !3
-@177 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @171, [16 x i8] c"q\00\00\00\00\00\00\00\C6\00\00\004\00\00\00" }>, align 8, !guid !3
+@164 = private unnamed_addr constant [8 x i8] c"\01\00\00\00\00\00\00\00", align 8, !guid !3
+@165 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00Q\07\00\00\09\00\00\00" }>, align 8, !guid !3
+@166 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00R\07\00\00&\00\00\00" }>, align 8, !guid !3
+@167 = private unnamed_addr constant [57 x i8] c"assertion failed: self.state.uncompiled[0].last.is_none()", align 1, !guid !3
+@168 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00R\07\00\00\09\00\00\00" }>, align 8, !guid !3
+@169 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00S\07\00\00%\00\00\00" }>, align 8, !guid !3
+@170 = private unnamed_addr constant [108 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/regex-automata-0.4.16/src/util/pool.rs\00", align 1, !guid !3
+@171 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @170, [16 x i8] c"k\00\00\00\00\00\00\00\D2\02\00\00;\00\00\00" }>, align 8, !guid !3
+@172 = private unnamed_addr constant [114 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/regex-automata-0.4.16/src/util/sparse_set.rs\00", align 1, !guid !3
+@173 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @172, [16 x i8] c"q\00\00\00\00\00\00\00\D1\00\00\00!\00\00\00" }>, align 8, !guid !3
+@174 = private unnamed_addr constant [8 x i8] c"\FF\FF\FF\7F\00\00\00\00", align 8, !guid !3
+@175 = private unnamed_addr constant [37 x i8] c"\22sparse set capacity cannot exceed \C0\00", align 1, !guid !3
+@176 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @172, [16 x i8] c"q\00\00\00\00\00\00\00\82\00\00\00\09\00\00\00" }>, align 8, !guid !3
+@177 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @172, [16 x i8] c"q\00\00\00\00\00\00\00\C5\00\00\00 \00\00\00" }>, align 8, !guid !3
+@178 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @172, [16 x i8] c"q\00\00\00\00\00\00\00\C6\00\00\004\00\00\00" }>, align 8, !guid !3
 @_RNvNCNKNvNtNtNtCsfkBndxG8xzO_14regex_automata4util4pool5inner9THREAD_ID0s_023___RUST_STD_INTERNAL_VAL = thread_local local_unnamed_addr global <{ [8 x i8], [1 x i8], [7 x i8] }> <{ [8 x i8] undef, [1 x i8] zeroinitializer, [7 x i8] undef }>, align 8, !guid !4
 @_RNvNtNtNtCsfkBndxG8xzO_14regex_automata4util4pool5inner15THREAD_ID_INUSE = local_unnamed_addr constant [8 x i8] c"\01\00\00\00\00\00\00\00", align 8, !guid !5
 @_RNvNtNtNtCsfkBndxG8xzO_14regex_automata4util4pool5inner17THREAD_ID_DROPPED = local_unnamed_addr constant [8 x i8] c"\02\00\00\00\00\00\00\00", align 8, !guid !6
 @_RNvNtNtNtCsfkBndxG8xzO_14regex_automata4util4pool5inner17THREAD_ID_UNOWNED = local_unnamed_addr constant [8 x i8] zeroinitializer, align 8, !guid !7
 @_RNvNtNtNtCsfkBndxG8xzO_14regex_automata4util4pool5inner7COUNTER = local_unnamed_addr global [8 x i8] c"\03\00\00\00\00\00\00\00", align 8, !guid !8
-@178 = private unnamed_addr constant [9 x i8] c"SparseSet", align 1, !guid !3
-@179 = private unnamed_addr constant <{ ptr, [16 x i8], ptr }> <{ ptr @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDEEB1d_, [16 x i8] c"\18\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXsq_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDENtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmtBK_ }>, align 8, !guid !3
-@180 = private unnamed_addr constant [1 x i8] c" ", align 1, !guid !3
-@181 = private unnamed_addr constant [8 x i8] c"\C0\05MATCH\00", align 1, !guid !3
-@182 = private unnamed_addr constant [2 x i8] c", ", align 1, !guid !3
-@183 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\AE\01\00\00\15\00\00\00" }>, align 8, !guid !3
-@184 = private unnamed_addr constant [2 x i8] c"\C0\00", align 1, !guid !3
-@185 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\B0\01\00\00\11\00\00\00" }>, align 8, !guid !3
-@186 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\AC\01\00\00\15\00\00\00" }>, align 8, !guid !3
-@187 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\A6\01\00\00\11\00\00\00" }>, align 8, !guid !3
-@188 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\C7\01\00\00*\00\00\00" }>, align 8, !guid !3
-@189 = private unnamed_addr constant [8 x i8] c"\C0\04 => \C0\00", align 1, !guid !3
-@190 = private unnamed_addr constant [13 x i8] c"LiteralTrie(\0A", align 1, !guid !3
-@191 = private unnamed_addr constant [2 x i8] c")\0A", align 1, !guid !3
-@192 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\1C\01\00\00\09\00\00\00" }>, align 8, !guid !3
-@193 = private unnamed_addr constant [14 x i8] c"\C3 \00\00i\06\00\02: \C0\01\0A\00", align 1, !guid !3
-@194 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\1A\01\00\00\0D\00\00\00" }>, align 8, !guid !3
-@195 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\18\01\00\00\09\00\00\00" }>, align 8, !guid !3
-@196 = private unnamed_addr constant [3 x i8] c"All", align 1, !guid !3
-@197 = private unnamed_addr constant [8 x i8] c"Implicit", align 1, !guid !3
-@198 = private unnamed_addr constant [4 x i8] c"None", align 1, !guid !3
-@199 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00\CD\02\00\00\0A\00\00\00" }>, align 8, !guid !3
+@179 = private unnamed_addr constant [9 x i8] c"SparseSet", align 1, !guid !3
+@180 = private unnamed_addr constant <{ ptr, [16 x i8], ptr }> <{ ptr @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDEEB1d_, [16 x i8] c"\18\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXsq_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDENtNtCs4NRVxsYgnAr_4core3fmt5Debug3fmtBK_ }>, align 8, !guid !3
+@181 = private unnamed_addr constant [1 x i8] c" ", align 1, !guid !3
+@182 = private unnamed_addr constant [8 x i8] c"\C0\05MATCH\00", align 1, !guid !3
+@183 = private unnamed_addr constant [2 x i8] c", ", align 1, !guid !3
+@184 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\AE\01\00\00\15\00\00\00" }>, align 8, !guid !3
+@185 = private unnamed_addr constant [2 x i8] c"\C0\00", align 1, !guid !3
+@186 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\B0\01\00\00\11\00\00\00" }>, align 8, !guid !3
+@187 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\AC\01\00\00\15\00\00\00" }>, align 8, !guid !3
+@188 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\A6\01\00\00\11\00\00\00" }>, align 8, !guid !3
+@189 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\C7\01\00\00*\00\00\00" }>, align 8, !guid !3
+@190 = private unnamed_addr constant [8 x i8] c"\C0\04 => \C0\00", align 1, !guid !3
+@191 = private unnamed_addr constant [13 x i8] c"LiteralTrie(\0A", align 1, !guid !3
+@192 = private unnamed_addr constant [2 x i8] c")\0A", align 1, !guid !3
+@193 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\1C\01\00\00\09\00\00\00" }>, align 8, !guid !3
+@194 = private unnamed_addr constant [14 x i8] c"\C3 \00\00i\06\00\02: \C0\01\0A\00", align 1, !guid !3
+@195 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\1A\01\00\00\0D\00\00\00" }>, align 8, !guid !3
+@196 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @38, [16 x i8] c"{\00\00\00\00\00\00\00\18\01\00\00\09\00\00\00" }>, align 8, !guid !3
+@197 = private unnamed_addr constant [3 x i8] c"All", align 1, !guid !3
+@198 = private unnamed_addr constant [8 x i8] c"Implicit", align 1, !guid !3
+@199 = private unnamed_addr constant [4 x i8] c"None", align 1, !guid !3
+@200 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"w\00\00\00\00\00\00\00\CD\02\00\00\0A\00\00\00" }>, align 8, !guid !3
 @switch.table._RNvMs2_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compilerNtB5_8Compiler1c = private unnamed_addr constant [18 x i32] [i32 1, i32 2, i32 4, i32 8, i32 16, i32 32, i32 64, i32 128, i32 256, i32 512, i32 1024, i32 2048, i32 4096, i32 8192, i32 16384, i32 32768, i32 65536, i32 131072], align 4
 @switch.table._RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler13WhichCapturesNtB6_5Debug3fmtBE_ = private unnamed_addr constant [3 x i8] c"\03\08\04", align 8
-@switch.table._RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler13WhichCapturesNtB6_5Debug3fmtBE_.6 = private unnamed_addr constant [3 x ptr] [ptr @196, ptr @197, ptr @198], align 8
+@switch.table._RNvXs1g_NtCs4NRVxsYgnAr_4core3fmtRNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler13WhichCapturesNtB6_5Debug3fmtBE_.6 = private unnamed_addr constant [3 x ptr] [ptr @197, ptr @198, ptr @199], align 8
 
 ; Function Attrs: inlinehint nonlazybind uwtable
 define { i64, i64 } @_RINvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10Transition16binary_search_byNCINvB2_20binary_search_by_keyhNCNvMBx_NtBx_11LiteralTrie16get_or_add_state0E0EBD_(ptr align 4 %0, i64 %1, ptr %2, ptr %3) unnamed_addr #0 personality ptr @rust_eh_personality !guid !10 {
@@ -615,12 +616,12 @@ bb.a:
   br i1 %i.c, label %_RNvMs_NtNtCsfkBndxG8xzO_14regex_automata4util10sparse_setNtB4_9SparseSet6resizeB8_.exit1, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugjECsfcggljOhZkm_12regex_syntax(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 @173)
+  call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugjECsfcggljOhZkm_12regex_syntax(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 @174)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.d = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj25_Kj1_ECsfkBndxG8xzO_14regex_automata(ptr nonnull @174, ptr nonnull align 8 %i.b) ; 2 uses
+  %i.d = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj25_Kj1_ECsfkBndxG8xzO_14regex_automata(ptr nonnull @175, ptr nonnull align 8 %i.b) ; 2 uses
   %i.e = extractvalue { ptr, ptr } %i.d, 0
   %i.f = extractvalue { ptr, ptr } %i.d, 1
-  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr %i.e, ptr %i.f, ptr nonnull align 8 @175) #20
+  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr %i.e, ptr %i.f, ptr nonnull align 8 @176) #20
   unreachable
 
 _RNvMs_NtNtCsfkBndxG8xzO_14regex_automata4util10sparse_setNtB4_9SparseSet6resizeB8_.exit1: ; preds = %bb.a
@@ -873,7 +874,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond.i.i, label %bb.c, label %_RNvXs2_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range5RangejEINtB5_10SliceIndexSNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionE5indexB1x_.exit.i
 
 bb.c:                                             ; preds = %bb.b
-  call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 %i.ac, i64 %i.ae, i64 %i.af, ptr nonnull align 8 @188) #20
+  call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 %i.ac, i64 %i.ae, i64 %i.af, ptr nonnull align 8 @189) #20
   unreachable
 
 _RNvXs2_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range5RangejEINtB5_10SliceIndexSNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionE5indexB1x_.exit.i: ; preds = %bb.b
@@ -1276,7 +1277,7 @@ bb.dv:                                            ; preds = %.noexc42.i.i
   br i1 %or.cond.i.i.i.i, label %bb.dw, label %_RNvXs2_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range5RangejEINtB5_10SliceIndexSNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionE5indexB1x_.exit.i.i.i
 
 bb.dw:                                            ; preds = %bb.dv
-  invoke void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 %i.px, i64 %i.pz, i64 %i.qa, ptr nonnull align 8 @188) #20
+  invoke void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 %i.px, i64 %i.pz, i64 %i.qa, ptr nonnull align 8 @189) #20
           to label %.noexc43.i.i unwind label %.split.thread.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !161
 
 .noexc43.i.i:                                     ; preds = %bb.dw
@@ -1679,26 +1680,26 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.p, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  call void @_RINvNtCs4NRVxsYgnAr_4core9panicking13assert_failedjjEB4_(i8 0, ptr nonnull align 8 %i.c, ptr nonnull align 8 @_RNvNtNtNtCsfkBndxG8xzO_14regex_automata4util4pool5inner15THREAD_ID_INUSE, ptr null, ptr undef, ptr nonnull align 8 @164) #20, !noalias !205
+  call void @_RINvNtCs4NRVxsYgnAr_4core9panicking13assert_failedjjEB4_(i8 0, ptr nonnull align 8 %i.c, ptr nonnull align 8 @164, ptr null, ptr undef, ptr nonnull align 8 @165) #20, !noalias !205
   unreachable
 
 bb.e:                                             ; preds = %bb.c
   %i.q = load ptr, ptr %i.l, align 8, !noalias !205
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 40
-  %i.s = call align 8 ptr @_RNvXsc_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler8Utf8NodeEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexjE5indexBM_(ptr nonnull align 8 %i.r, i64 0, ptr nonnull align 8 @165), !noalias !205
+  %i.s = call align 8 ptr @_RNvXsc_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler8Utf8NodeEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexjE5indexBM_(ptr nonnull align 8 %i.r, i64 0, ptr nonnull align 8 @166), !noalias !205
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 24
   %i.u = call zeroext i1 @_RNvMNtCs4NRVxsYgnAr_4core6optionINtB2_6OptionNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler18Utf8LastTransitionE7is_noneBP_(ptr nonnull %i.t), !noalias !205
   br i1 %i.u, label %_RNvMs4_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compilerNtB5_12Utf8Compiler8pop_root.exit, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
-  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking5panic(ptr nonnull @166, i64 57, ptr nonnull align 8 @167) #20, !noalias !205
+  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking5panic(ptr nonnull @167, i64 57, ptr nonnull align 8 @168) #20, !noalias !205
   unreachable
 
 _RNvMs4_NtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compilerNtB5_12Utf8Compiler8pop_root.exit: ; preds = %bb.e
   %i.v = load ptr, ptr %i.l, align 8, !noalias !205
   %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 40
   call void @_RNvMs_NtCscdodAO9FK5_5alloc3vecINtB4_3VecNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler8Utf8NodeE3popBL_(ptr nonnull sret([32 x i8]) align 8 %i.a, ptr nonnull align 8 %i.w), !noalias !205
-  call void @_RNvMNtCs4NRVxsYgnAr_4core6optionINtB2_6OptionNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler8Utf8NodeE6expectBP_(ptr nonnull sret([32 x i8]) align 8 %i.b, ptr nonnull align 8 %i.a, ptr nonnull @142, i64 15, ptr nonnull align 8 @168), !noalias !205
+  call void @_RNvMNtCs4NRVxsYgnAr_4core6optionINtB2_6OptionNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler8Utf8NodeE6expectBP_(ptr nonnull sret([32 x i8]) align 8 %i.b, ptr nonnull align 8 %i.a, ptr nonnull @142, i64 15, ptr nonnull align 8 @169), !noalias !205
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.f, ptr noundef nonnull align 8 dereferenceable(24) %i.b, i64 24, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -1841,7 +1842,7 @@ bb.b:                                             ; preds = %bb.a
   %i.d = load ptr, ptr %i.c, align 8
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 48
   %i.f = tail call align 8 ptr @_RNvMNtCs4NRVxsYgnAr_4core6optionINtB2_6OptionNtNtNtCsfkBndxG8xzO_14regex_automata4meta5regex5CacheE6as_mutBN_(ptr nonnull align 8 %i.e)
-  %i.g = tail call align 8 ptr @_RNvMNtCs4NRVxsYgnAr_4core6optionINtB2_6OptionQNtNtNtCsfkBndxG8xzO_14regex_automata4meta5regex5CacheE16unwrap_uncheckedBO_(ptr align 8 %i.f, ptr nonnull align 8 @170)
+  %i.g = tail call align 8 ptr @_RNvMNtCs4NRVxsYgnAr_4core6optionINtB2_6OptionQNtNtNtCsfkBndxG8xzO_14regex_automata4meta5regex5CacheE16unwrap_uncheckedBO_(ptr align 8 %i.f, ptr nonnull align 8 @171)
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
@@ -1903,18 +1904,18 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.i, label %bb.e, label %bb.d
 
 bb.d:                                             ; preds = %bb.c
-  invoke void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugjECsfcggljOhZkm_12regex_syntax(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 @173)
+  invoke void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugjECsfcggljOhZkm_12regex_syntax(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 @174)
           to label %.noexc unwind label %bb.f
 
 .noexc:                                           ; preds = %bb.d
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.j = invoke { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj25_Kj1_ECsfkBndxG8xzO_14regex_automata(ptr nonnull @174, ptr nonnull align 8 %i.b)
+  %i.j = invoke { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj25_Kj1_ECsfkBndxG8xzO_14regex_automata(ptr nonnull @175, ptr nonnull align 8 %i.b)
           to label %.noexc2 unwind label %bb.f    ; 2 uses
 
 .noexc2:                                          ; preds = %.noexc
   %i.k = extractvalue { ptr, ptr } %i.j, 0
   %i.l = extractvalue { ptr, ptr } %i.j, 1
-  invoke void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr %i.k, ptr %i.l, ptr nonnull align 8 @175) #20
+  invoke void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr %i.k, ptr %i.l, ptr nonnull align 8 @176) #20
           to label %.noexc3 unwind label %bb.f
 
 .noexc3:                                          ; preds = %.noexc2
@@ -1957,7 +1958,7 @@ define hidden { ptr, ptr } @_RNvMs_NtNtCsfkBndxG8xzO_14regex_automata4util10spar
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.b = load i64, ptr %i.a, align 8
-  %i.c = tail call { ptr, i64 } @_RNvXsc_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexINtNtB1J_5range7RangeTojEE5indexBK_(ptr align 8 %0, i64 %i.b, ptr nonnull align 8 @172) ; 2 uses
+  %i.c = tail call { ptr, i64 } @_RNvXsc_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexINtNtB1J_5range7RangeTojEE5indexBK_(ptr align 8 %0, i64 %i.b, ptr nonnull align 8 @173) ; 2 uses
   %i.d = extractvalue { ptr, i64 } %i.c, 0
   %i.e = extractvalue { ptr, i64 } %i.c, 1
   %i.f = tail call { ptr, ptr } @_RNvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateID4iterBA_(ptr align 4 %i.d, i64 %i.e)
@@ -1981,12 +1982,12 @@ bb.a:
   br i1 %i.c, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugjECsfcggljOhZkm_12regex_syntax(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 @173)
+  call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugjECsfcggljOhZkm_12regex_syntax(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 @174)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.d = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj25_Kj1_ECsfkBndxG8xzO_14regex_automata(ptr nonnull @174, ptr nonnull align 8 %i.b) ; 2 uses
+  %i.d = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj25_Kj1_ECsfkBndxG8xzO_14regex_automata(ptr nonnull @175, ptr nonnull align 8 %i.b) ; 2 uses
   %i.e = extractvalue { ptr, ptr } %i.d, 0
   %i.f = extractvalue { ptr, ptr } %i.d, 1
-  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr %i.e, ptr %i.f, ptr nonnull align 8 @175) #20
+  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking9panic_fmt(ptr %i.e, ptr %i.f, ptr nonnull align 8 @176) #20
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -2012,7 +2013,7 @@ bb.a:
   %i.b = alloca [4 x i8], align 4                 ; 2 uses
   store i32 %1, ptr %i.b, align 4
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.d = tail call align 4 ptr @_RNvXs1v_NtNtCsfkBndxG8xzO_14regex_automata4util10primitivesINtNtCscdodAO9FK5_5alloc3vec3VecNtB6_7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexB1r_E5indexBa_(ptr nonnull align 8 %i.c, i32 %1, ptr nonnull align 8 @176)
+  %i.d = tail call align 4 ptr @_RNvXs1v_NtNtCsfkBndxG8xzO_14regex_automata4util10primitivesINtNtCscdodAO9FK5_5alloc3vec3VecNtB6_7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexB1r_E5indexBa_(ptr nonnull align 8 %i.c, i32 %1, ptr nonnull align 8 @177)
   %i.e = load i32, ptr %i.d, align 4
   store i32 %i.e, ptr %i.a, align 4
   %i.f = call i64 @_RNvMs1r_NtNtCsfkBndxG8xzO_14regex_automata4util10primitivesNtB6_7StateID8as_usizeBa_(ptr nonnull align 4 %i.a)
@@ -2023,7 +2024,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.j = load i32, ptr %i.a, align 4
-  %i.k = call align 4 ptr @_RNvXs1v_NtNtCsfkBndxG8xzO_14regex_automata4util10primitivesINtNtCscdodAO9FK5_5alloc3vec3VecNtB6_7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexB1r_E5indexBa_(ptr nonnull align 8 %0, i32 %i.j, ptr nonnull align 8 @177)
+  %i.k = call align 4 ptr @_RNvXs1v_NtNtCsfkBndxG8xzO_14regex_automata4util10primitivesINtNtCscdodAO9FK5_5alloc3vec3VecNtB6_7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexB1r_E5indexBa_(ptr nonnull align 8 %0, i32 %i.j, ptr nonnull align 8 @178)
   %i.l = call zeroext i1 @_RNvXsX_NtNtCsfkBndxG8xzO_14regex_automata4util10primitivesNtB5_7StateIDNtNtCs4NRVxsYgnAr_4core3cmp9PartialEq2eqB9_(ptr align 4 %i.k, ptr nonnull align 4 %i.b)
   br label %bb.c
 
@@ -2126,14 +2127,14 @@ bb.a:
   %i.b = alloca [24 x i8], align 8                ; 4 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.d = load i64, ptr %i.c, align 8
-  %i.e = tail call { ptr, i64 } @_RNvXsc_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexINtNtB1J_5range7RangeTojEE5indexBK_(ptr align 8 %0, i64 %i.d, ptr nonnull align 8 @172) ; 2 uses
+  %i.e = tail call { ptr, i64 } @_RNvXsc_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDEINtNtNtCs4NRVxsYgnAr_4core3ops5index5IndexINtNtB1J_5range7RangeTojEE5indexBK_(ptr align 8 %0, i64 %i.d, ptr nonnull align 8 @173) ; 2 uses
   %i.f = extractvalue { ptr, i64 } %i.e, 0
   %i.g = extractvalue { ptr, i64 } %i.e, 1
   %i.h = tail call { ptr, ptr } @_RNvMNtCs4NRVxsYgnAr_4core5sliceSNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateID4iterBA_(ptr align 4 %i.f, i64 %i.g) ; 2 uses
   %i.i = extractvalue { ptr, ptr } %i.h, 0
   %i.j = extractvalue { ptr, ptr } %i.h, 1
   call void @_RINvXse_NtCscdodAO9FK5_5alloc3vecINtB6_3VecNtNtNtCsfkBndxG8xzO_14regex_automata4util10primitives7StateIDEINtNtNtNtCs4NRVxsYgnAr_4core4iter6traits7collect12FromIteratorBF_E9from_iterNtNtBJ_10sparse_set13SparseSetIterEBL_(ptr nonnull sret([24 x i8]) align 8 %i.b, ptr %i.i, ptr %i.j)
-  invoke void @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter11debug_tuple(ptr nonnull sret([24 x i8]) align 8 %i.a, ptr align 8 %1, ptr nonnull @178, i64 9)
+  invoke void @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter11debug_tuple(ptr nonnull sret([24 x i8]) align 8 %i.a, ptr align 8 %1, ptr nonnull @179, i64 9)
           to label %bb.c unwind label %bb.b
 
 bb.b:                                             ; preds = %bb.d, %bb.c, %bb.a
@@ -2143,7 +2144,7 @@ bb.b:                                             ; preds = %bb.d, %bb.c, %bb.a
           to label %bb.g unwind label %bb.f
 
 bb.c:                                             ; preds = %bb.a
-  %i.l = invoke align 8 ptr @_RNvMs2_NtNtCs4NRVxsYgnAr_4core3fmt8buildersNtB5_10DebugTuple5field(ptr nonnull align 8 %i.a, ptr nonnull %i.b, ptr nonnull align 8 @179)
+  %i.l = invoke align 8 ptr @_RNvMs2_NtNtCs4NRVxsYgnAr_4core3fmt8buildersNtB5_10DebugTuple5field(ptr nonnull align 8 %i.a, ptr nonnull %i.b, ptr nonnull align 8 @180)
           to label %bb.d unwind label %bb.b
 
 bb.d:                                             ; preds = %bb.c
@@ -2212,7 +2213,7 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, ptr noundef nonnull align 8 dereferenceable(16) %i.b, i64 16, i1 false)
   %i.j = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.j, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.k = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj8_Kj2_ECsjHAoiVGgJmj_12aho_corasick(ptr nonnull @189, ptr nonnull align 8 %i.c) ; 2 uses
+  %i.k = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj8_Kj2_ECsjHAoiVGgJmj_12aho_corasick(ptr nonnull @190, ptr nonnull align 8 %i.c) ; 2 uses
   %i.l = extractvalue { ptr, ptr } %i.k, 0
   %i.m = extractvalue { ptr, ptr } %i.k, 1
   %i.n = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.l, ptr %i.m)
@@ -2264,7 +2265,7 @@ bb.a:
   %i.k = alloca [56 x i8], align 8                ; 8 uses
   %i.l = alloca [56 x i8], align 8                ; 2 uses
   %i.m = alloca [16 x i8], align 8                ; 7 uses
-  store ptr @180, ptr %i.m, align 8
+  store ptr @181, ptr %i.m, align 8
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 8 ; 5 uses
   store i64 1, ptr %i.n, align 8
   %i.o = tail call { ptr, i64 } @_RNvXs7_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionENtNtNtCs4NRVxsYgnAr_4core3ops5deref5Deref5derefBM_(ptr align 8 %0), !noalias !231 ; 2 uses
@@ -2324,7 +2325,7 @@ bb.b:                                             ; preds = %.lr.ph, %.loopexit
   br i1 %.not12, label %.split.us, label %bb.g
 
 .loopexit6.sink.split:                            ; preds = %bb.g, %bb.j, %bb.i, %bb.k, %bb.f, %bb.e
-  %.sink = phi ptr [ @183, %bb.e ], [ @185, %bb.j ], [ @185, %bb.f ], [ @183, %bb.k ], [ @186, %bb.i ], [ @187, %bb.g ]
+  %.sink = phi ptr [ @184, %bb.e ], [ @186, %bb.j ], [ @186, %bb.f ], [ @184, %bb.k ], [ @187, %bb.i ], [ @188, %bb.g ]
   %i.ao = call zeroext i1 @_RNvXsq_NtCs4NRVxsYgnAr_4core6resultINtB5_6ResultuNtNtB7_3fmt5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_NtNtB7_7convert10InfallibleBL_EE13from_residualCsfcggljOhZkm_12regex_syntax(ptr nonnull align 8 %.sink)
   br label %.loopexit6
 
@@ -2363,13 +2364,13 @@ bb.c:                                             ; preds = %bb.f, %.split.us
 bb.d:                                             ; preds = %bb.c
   %i.ax = extractvalue { i64, ptr } %i.av, 0
   store ptr %i.aw, ptr %i.c, align 8
-  store ptr @180, ptr %i.m, align 8
+  store ptr @181, ptr %i.m, align 8
   store i64 1, ptr %i.n, align 8
   %i.ay = icmp eq i64 %i.ax, 0
   br i1 %i.ay, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.az = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @182, i64 2) ; 2 uses
+  %i.az = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @183, i64 2) ; 2 uses
   %i.ba = extractvalue { ptr, ptr } %i.az, 0
   %i.bb = extractvalue { ptr, ptr } %i.az, 1
   %i.bc = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.ba, ptr %i.bb)
@@ -2379,7 +2380,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e, %bb.d
   call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugRNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionEB14_(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 %i.c)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.be = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj2_Kj1_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @184, ptr nonnull align 8 %i.b) ; 2 uses
+  %i.be = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj2_Kj1_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @185, ptr nonnull align 8 %i.b) ; 2 uses
   %i.bf = extractvalue { ptr, ptr } %i.be, 0
   %i.bg = extractvalue { ptr, ptr } %i.be, 1
   %i.bh = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.bf, ptr %i.bg)
@@ -2389,7 +2390,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
 bb.g:                                             ; preds = %bb.b
   call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument11new_displayReECsfcggljOhZkm_12regex_syntax(ptr nonnull sret([16 x i8]) align 8 %i.g, ptr nonnull align 8 %i.m)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.h, ptr noundef nonnull align 8 dereferenceable(16) %i.g, i64 16, i1 false)
-  %i.bj = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj8_Kj1_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @181, ptr nonnull align 8 %i.h) ; 2 uses
+  %i.bj = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj8_Kj1_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @182, ptr nonnull align 8 %i.h) ; 2 uses
   %i.bk = extractvalue { ptr, ptr } %i.bj, 0
   %i.bl = extractvalue { ptr, ptr } %i.bj, 1
   %i.bm = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.bk, ptr %i.bl)
@@ -2405,13 +2406,13 @@ bb.g:                                             ; preds = %bb.b
 bb.h:                                             ; preds = %.split
   %i.bq = extractvalue { i64, ptr } %i.bo, 0
   store ptr %i.bp, ptr %i.c, align 8
-  store ptr @180, ptr %i.m, align 8
+  store ptr @181, ptr %i.m, align 8
   store i64 1, ptr %i.n, align 8
   %i.br = icmp eq i64 %i.bq, 0
   br i1 %i.br, label %bb.i, label %bb.k
 
 bb.i:                                             ; preds = %bb.h
-  %i.bs = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @180, i64 1) ; 2 uses
+  %i.bs = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @181, i64 1) ; 2 uses
   %i.bt = extractvalue { ptr, ptr } %i.bs, 0
   %i.bu = extractvalue { ptr, ptr } %i.bs, 1
   %i.bv = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.bt, ptr %i.bu)
@@ -2421,7 +2422,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.k, %bb.i
   call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugRNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionEB14_(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 %i.c)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.bx = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj2_Kj1_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @184, ptr nonnull align 8 %i.b) ; 2 uses
+  %i.bx = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj2_Kj1_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @185, ptr nonnull align 8 %i.b) ; 2 uses
   %i.by = extractvalue { ptr, ptr } %i.bx, 0
   %i.bz = extractvalue { ptr, ptr } %i.bx, 1
   %i.ca = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.by, ptr %i.bz)
@@ -2429,7 +2430,7 @@ bb.j:                                             ; preds = %bb.k, %bb.i
   br i1 %i.cb, label %.loopexit6.sink.split, label %.split
 
 bb.k:                                             ; preds = %bb.h
-  %i.cc = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @182, i64 2) ; 2 uses
+  %i.cc = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @183, i64 2) ; 2 uses
   %i.cd = extractvalue { ptr, ptr } %i.cc, 0
   %i.ce = extractvalue { ptr, ptr } %i.cc, 1
   %i.cf = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.cd, ptr %i.ce)
@@ -2457,7 +2458,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond.i, label %bb.c, label %_RNvXs2_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range5RangejEINtB5_10SliceIndexSNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionE5indexB1x_.exit
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 %i.c, i64 %i.e, i64 %i.g, ptr nonnull align 8 @188) #20
+  tail call void @_RNvNtNtCs4NRVxsYgnAr_4core5slice5index16slice_index_fail(i64 %i.c, i64 %i.e, i64 %i.g, ptr nonnull align 8 @189) #20
   unreachable
 
 _RNvXs2_NtNtCs4NRVxsYgnAr_4core5slice5indexINtNtNtB9_3ops5range5RangejEINtB5_10SliceIndexSNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie10TransitionE5indexB1x_.exit: ; preds = %bb.b
@@ -2501,7 +2502,7 @@ bb.a:
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, ptr noundef nonnull align 8 dereferenceable(16) %i.b, i64 16, i1 false)
   %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.i, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.j = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj8_Kj2_ECsjHAoiVGgJmj_12aho_corasick(ptr nonnull @189, ptr nonnull align 8 %i.c) ; 2 uses
+  %i.j = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKj8_Kj2_ECsjHAoiVGgJmj_12aho_corasick(ptr nonnull @190, ptr nonnull align 8 %i.c) ; 2 uses
   %i.k = extractvalue { ptr, ptr } %i.j, 0
   %i.l = extractvalue { ptr, ptr } %i.j, 1
   %i.m = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.k, ptr %i.l)
@@ -2584,7 +2585,7 @@ bb.a:
   %i.g = alloca [32 x i8], align 8                ; 2 uses
   %i.h = alloca [32 x i8], align 8                ; 2 uses
   %i.i = alloca [32 x i8], align 8                ; 2 uses
-  %i.j = tail call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @190, i64 13) ; 2 uses
+  %i.j = tail call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @191, i64 13) ; 2 uses
   %i.k = extractvalue { ptr, ptr } %i.j, 0
   %i.l = extractvalue { ptr, ptr } %i.j, 1
   %i.m = tail call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.k, ptr %i.l)
@@ -2592,7 +2593,7 @@ bb.a:
   br i1 %i.n, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
-  %i.o = tail call zeroext i1 @_RNvXsq_NtCs4NRVxsYgnAr_4core6resultINtB5_6ResultuNtNtB7_3fmt5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_NtNtB7_7convert10InfallibleBL_EE13from_residualCsfcggljOhZkm_12regex_syntax(ptr nonnull align 8 @195)
+  %i.o = tail call zeroext i1 @_RNvXsq_NtCs4NRVxsYgnAr_4core6resultINtB5_6ResultuNtNtB7_3fmt5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_NtNtB7_7convert10InfallibleBL_EE13from_residualCsfcggljOhZkm_12regex_syntax(ptr nonnull align 8 @196)
   br label %bb.h
 
 bb.c:                                             ; preds = %bb.a
@@ -2624,7 +2625,7 @@ bb.e:                                             ; preds = %bb.d
   call void @_RINvMNtNtCs4NRVxsYgnAr_4core3fmt2rtNtB3_8Argument9new_debugRNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson12literal_trie5StateEB14_(ptr nonnull sret([16 x i8]) align 8 %i.a, ptr nonnull align 8 %i.e)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.c, ptr noundef nonnull align 8 dereferenceable(16) %i.b, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.v, ptr noundef nonnull align 8 dereferenceable(16) %i.a, i64 16, i1 false)
-  %i.aa = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKje_Kj2_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @193, ptr nonnull align 8 %i.c) ; 2 uses
+  %i.aa = call { ptr, ptr } @_RINvMs2_NtCs4NRVxsYgnAr_4core3fmtNtB6_9Arguments3newKje_Kj2_ECsfcggljOhZkm_12regex_syntax(ptr nonnull @194, ptr nonnull align 8 %i.c) ; 2 uses
   %i.ab = extractvalue { ptr, ptr } %i.aa, 0
   %i.ac = extractvalue { ptr, ptr } %i.aa, 1
   %i.ad = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.ab, ptr %i.ac)
@@ -2632,7 +2633,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.ae, label %bb.i, label %bb.d
 
 bb.f:                                             ; preds = %bb.d
-  %i.af = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @191, i64 2) ; 2 uses
+  %i.af = call { ptr, ptr } @_RNvMs4_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Arguments8from_strCsfkBndxG8xzO_14regex_automata(ptr nonnull @192, i64 2) ; 2 uses
   %i.ag = extractvalue { ptr, ptr } %i.af, 0
   %i.ah = extractvalue { ptr, ptr } %i.af, 1
   %i.ai = call zeroext i1 @_RNvMsa_NtCs4NRVxsYgnAr_4core3fmtNtB5_9Formatter9write_fmtCsfkBndxG8xzO_14regex_automata(ptr align 8 %1, ptr %i.ag, ptr %i.ah)
@@ -2640,7 +2641,7 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.aj, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %i.ak = call zeroext i1 @_RNvXsq_NtCs4NRVxsYgnAr_4core6resultINtB5_6ResultuNtNtB7_3fmt5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_NtNtB7_7convert10InfallibleBL_EE13from_residualCsfcggljOhZkm_12regex_syntax(ptr nonnull align 8 @192)
+  %i.ak = call zeroext i1 @_RNvXsq_NtCs4NRVxsYgnAr_4core6resultINtB5_6ResultuNtNtB7_3fmt5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_NtNtB7_7convert10InfallibleBL_EE13from_residualCsfcggljOhZkm_12regex_syntax(ptr nonnull align 8 @193)
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.i, %bb.g, %bb.b
@@ -2648,7 +2649,7 @@ bb.h:                                             ; preds = %bb.f, %bb.i, %bb.g,
   ret i1 %.sroa.0.0.shrunk
 
 bb.i:                                             ; preds = %bb.e
-  %i.al = call zeroext i1 @_RNvXsq_NtCs4NRVxsYgnAr_4core6resultINtB5_6ResultuNtNtB7_3fmt5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_NtNtB7_7convert10InfallibleBL_EE13from_residualCsfcggljOhZkm_12regex_syntax(ptr nonnull align 8 @194)
+  %i.al = call zeroext i1 @_RNvXsq_NtCs4NRVxsYgnAr_4core6resultINtB5_6ResultuNtNtB7_3fmt5ErrorEINtNtNtB7_3ops9try_trait12FromResidualIBy_NtNtB7_7convert10InfallibleBL_EE13from_residualCsfcggljOhZkm_12regex_syntax(ptr nonnull align 8 @195)
   br label %bb.h
 }
 
@@ -2687,9 +2688,9 @@ bb.a:
   %i.p = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.q = call { i1, i8 } @_RNvXs4_NtCs4NRVxsYgnAr_4core6optionINtB5_6OptionNtNtNtCsfkBndxG8xzO_14regex_automata4util4look11LookMatcherENtNtB7_5clone5Clone5cloneBQ_(ptr nonnull %i.p) ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 40
-  call void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson7builder7BuilderENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([120 x i8]) align 8 %i.d, ptr nonnull align 8 %i.r, ptr nonnull align 8 @199)
+  call void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson7builder7BuilderENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([120 x i8]) align 8 %i.d, ptr nonnull align 8 %i.r, ptr nonnull align 8 @200)
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 160
-  invoke void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler9Utf8StateENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([72 x i8]) align 8 %i.c, ptr nonnull align 8 %i.s, ptr nonnull align 8 @199)
+  invoke void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson8compiler9Utf8StateENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([72 x i8]) align 8 %i.c, ptr nonnull align 8 %i.s, ptr nonnull align 8 @200)
           to label %bb.d unwind label %bb.c
 
 bb.b:                                             ; preds = %bb.e, %bb.c
@@ -2704,7 +2705,7 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 232
-  invoke void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trie9RangeTrieENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([168 x i8]) align 8 %i.b, ptr nonnull align 8 %i.u, ptr nonnull align 8 @199)
+  invoke void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson10range_trie9RangeTrieENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([168 x i8]) align 8 %i.b, ptr nonnull align 8 %i.u, ptr nonnull align 8 @200)
           to label %bb.g unwind label %bb.f
 
 bb.e:                                             ; preds = %bb.h, %bb.f
@@ -2719,7 +2720,7 @@ bb.f:                                             ; preds = %bb.d
 
 bb.g:                                             ; preds = %bb.d
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 400
-  invoke void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson3map13Utf8SuffixMapENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([48 x i8]) align 8 %i.a, ptr nonnull align 8 %i.w, ptr nonnull align 8 @199)
+  invoke void @_RNvXsx_NtCs4NRVxsYgnAr_4core4cellINtB5_7RefCellNtNtNtNtCsfkBndxG8xzO_14regex_automata3nfa8thompson3map13Utf8SuffixMapENtNtB7_5clone5Clone5cloneBR_(ptr nonnull sret([48 x i8]) align 8 %i.a, ptr nonnull align 8 %i.w, ptr nonnull align 8 @200)
           to label %bb.i unwind label %bb.h
 
 bb.h:                                             ; preds = %bb.g

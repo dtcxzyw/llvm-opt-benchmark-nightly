@@ -204,6 +204,7 @@ $_ZTSFvP8FileTestE = comdat any
 @.str.51 = private unnamed_addr constant [18 x i8] c"GCMIncrementingIV\00", align 1
 @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kKey = internal constant [16 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F", align 16
 @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE6kInput = internal constant [5 x i8] c"hello", align 1
+@_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV1 = internal constant [12 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0C", align 1
 @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV2 = internal constant [12 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0D", align 1
 @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV3 = internal constant [12 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0E", align 1
 @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV4 = internal constant [12 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0F", align 1
@@ -235,7 +236,7 @@ $_ZTSFvP8FileTestE = comdat any
 @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV2_2 = internal constant <{ [8 x i8], [8 x i8] }> <{ [8 x i8] c"\FF\FF\FF\FF\FF\FF\FF\FF", [8 x i8] zeroinitializer }>, align 16
 @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV3_1 = internal constant [16 x i8] c"\FF\FF\FF\FF\FF\FF\FF\FF\00\00\00\00\00\00\00\01", align 16
 @.str.71 = private unnamed_addr constant [59 x i8] c"EVP_CIPHER_CTX_ctrl(ctx.get(), 0x9, sizeof(kIV1), nullptr)\00", align 1
-@__const._ZN33CipherTest_GCMIncrementingIV_Test8TestBodyEv.kIV = private constant [12 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0C", align 1
+@__const._ZN33CipherTest_GCMIncrementingIV_Test8TestBodyEv.kIV = private unnamed_addr constant [12 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0C", align 1
 @.str.72 = private unnamed_addr constant [68 x i8] c"EVP_CIPHER_CTX_ctrl(ctx.get(), 0x12, 4, const_cast<uint8_t *>(kIV))\00", align 1
 @.str.73 = private unnamed_addr constant [72 x i8] c"EVP_CIPHER_CTX_ctrl(ctx.get(), 0x18, 8, const_cast<uint8_t *>(kIV + 4))\00", align 1
 @.str.74 = private unnamed_addr constant [121 x i8] c"Expected: expect_iv(ctx.get(), kIV, false) doesn't generate new fatal failures in the current thread.\0A  Actual: it does.\00", align 1
@@ -638,7 +639,7 @@ _ZN7testing7MessageD2Ev.exit1078:                 ; preds = %_ZNKSt14default_del
 bb.o:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #21
-  %i.be = invoke i32 @EVP_CIPHER_CTX_ctrl(ptr noundef nonnull %1, i32 noundef 18, i32 noundef -1, ptr noundef nonnull @__const._ZN33CipherTest_GCMIncrementingIV_Test8TestBodyEv.kIV)
+  %i.be = invoke i32 @EVP_CIPHER_CTX_ctrl(ptr noundef nonnull %1, i32 noundef 18, i32 noundef -1, ptr noundef nonnull @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV1)
           to label %bb.p unwind label %bb.r
 
 bb.p:                                             ; preds = %bb.o
@@ -948,7 +949,7 @@ _ZeqRK5BytesS1_.exit.i.i:                         ; preds = %bb.ae
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %15, i64 8
   store i64 12, ptr %.sroa.2.0..sroa_idx.i, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #21
-  store ptr @__const._ZN33CipherTest_GCMIncrementingIV_Test8TestBodyEv.kIV, ptr %16, align 8
+  store ptr @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV1, ptr %16, align 8
   %.sroa.2.0..sroa_idx.i1128 = getelementptr inbounds nuw i8, ptr %16, i64 8
   store i64 12, ptr %.sroa.2.0..sroa_idx.i1128, align 8
   %i.du = load i64, ptr %i.b, align 1
@@ -1112,7 +1113,7 @@ bb.bi:                                            ; preds = %bb.bh
   br i1 %i.fd, label %bb.bj, label %bb.bo
 
 bb.bj:                                            ; preds = %bb.bi
-  invoke fastcc void @"_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvENK3$_0clEP17evp_cipher_ctx_stN4bssl4SpanIKhEEb"(ptr nonnull %i.a, ptr noundef nonnull %1, ptr nonnull @__const._ZN33CipherTest_GCMIncrementingIV_Test8TestBodyEv.kIV, i64 12, i1 noundef zeroext true)
+  invoke fastcc void @"_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvENK3$_0clEP17evp_cipher_ctx_stN4bssl4SpanIKhEEb"(ptr nonnull %i.a, ptr noundef nonnull %1, ptr nonnull @_ZZN33CipherTest_GCMIncrementingIV_Test8TestBodyEvE4kIV1, i64 12, i1 noundef zeroext true)
           to label %bb.bo unwind label %bb.bn
 
 bb.bk:                                            ; preds = %_ZN7testing7MessageD2Ev.exit1136, %bb.at

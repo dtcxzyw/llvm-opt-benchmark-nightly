@@ -27,8 +27,9 @@ target triple = "x86_64-pc-linux-gnu"
 
 @ompi_mpi_param_check = external local_unnamed_addr global i8, align 1
 @ompi_instance_count = external global i32, align 4
+@FUNC_NAME = internal constant [10 x i8] c"MPI_Probe\00", align 1
 @mca_pml = external local_unnamed_addr global %struct.mca_pml_base_module_2_1_0_t, align 8
-@.str = private constant [10 x i8] c"MPI_Probe\00", align 1
+@.str = private unnamed_addr constant [10 x i8] c"MPI_Probe\00", align 1
 @ompi_request_empty = external local_unnamed_addr global %struct.ompi_request_t, align 8
 @ompi_errcode_intern_lastused = external local_unnamed_addr global i32, align 4
 @ompi_errcodes_intern = external global %struct.opal_pointer_array_t, align 8
@@ -50,7 +51,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.c, label %bb.d, !prof !13
 
 bb.c:                                             ; preds = %bb.b
-  %i.e = tail call i32 @ompi_errhandler_invoke(ptr noundef null, ptr noundef null, i32 noundef -1, i32 noundef 13, ptr noundef nonnull @.str) #5 ; 0 uses
+  %i.e = tail call i32 @ompi_errhandler_invoke(ptr noundef null, ptr noundef null, i32 noundef -1, i32 noundef 13, ptr noundef nonnull @FUNC_NAME) #5 ; 0 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
@@ -152,7 +153,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !46
   %i.ao = getelementptr inbounds nuw i8, ptr %2, i64 320
   %i.ap = load i32, ptr %i.ao, align 8, !tbaa !47
-  %i.aq = tail call i32 @ompi_errhandler_invoke(ptr noundef %i.an, ptr noundef nonnull %2, i32 noundef %i.ap, i32 noundef %i.al, ptr noundef nonnull @.str) #5 ; 0 uses
+  %i.aq = tail call i32 @ompi_errhandler_invoke(ptr noundef %i.an, ptr noundef nonnull %2, i32 noundef %i.ap, i32 noundef %i.al, ptr noundef nonnull @FUNC_NAME) #5 ; 0 uses
   br label %bb.q
 
 ompi_comm_iface_p2p_check_proc.exit:              ; preds = %bb.k

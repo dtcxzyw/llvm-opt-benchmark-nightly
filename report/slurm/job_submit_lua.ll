@@ -22,6 +22,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str = private unnamed_addr constant [15 x i8] c"job_submit.lua\00", align 1
 @lua_script_path = internal global ptr null, align 8
 @L = internal global ptr null, align 8
+@.str.1 = private unnamed_addr constant [15 x i8] c"job_submit/lua\00", align 1
 @req_fxns = internal global [3 x ptr] [ptr @.str.4, ptr @.str.11, ptr null], align 16
 @lua_script_last_loaded = internal global i64 0, align 8
 @.str.2 = private unnamed_addr constant [33 x i8] c"%s: %s: %s: Unloading Lua script\00", align 1
@@ -227,7 +228,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = tail call ptr @slurm_get_extra_conf_path(ptr noundef nonnull @.str) #10 ; 2 uses
   store ptr %i.b, ptr @lua_script_path, align 8
-  %i.c = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.b, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #10
+  %i.c = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.1, ptr noundef %i.b, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #10
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -357,7 +358,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.d = load ptr, ptr @lua_script_path, align 8
-  %i.e = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.d, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #10 ; 2 uses
+  %i.e = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.1, ptr noundef %i.d, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #10 ; 2 uses
   %.not20 = icmp eq i32 %i.e, 0
   br i1 %.not20, label %bb.d, label %bb.r
 
@@ -422,7 +423,7 @@ _update_resvs_global.exit:                        ; preds = %_update_jobs_global
   %i.af = uitofp i32 %1 to double
   call void @lua_pushnumber(ptr noundef %i.ae, double noundef %i.af) #10
   %i.ag = load ptr, ptr @L, align 8
-  call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.5, ptr noundef %i.ag) #10
+  call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.5, ptr noundef %i.ag) #10
   %i.ah = load ptr, ptr @L, align 8
   %i.ai = call i32 @slurm_lua_pcall(ptr noundef %i.ah, i32 noundef 3, i32 noundef 1, ptr noundef nonnull %i.a, ptr noundef nonnull @__func__.job_submit) #10 ; 3 uses
   %.not21 = icmp eq i32 %i.ai, 0
@@ -482,7 +483,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n, %bb.l
 bb.p:                                             ; preds = %bb.o, %bb.j
   %.1 = phi i32 [ %i.ai, %bb.j ], [ %.0, %bb.o ]  ; 2 uses
   %i.bb = load ptr, ptr @L, align 8
-  call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.9, ptr noundef %i.bb) #10
+  call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, ptr noundef %i.bb) #10
   %i.bc = load ptr, ptr @user_msg, align 8        ; 2 uses
   %.not24 = icmp eq ptr %i.bc, null
   br i1 %.not24, label %bb.r, label %bb.q
@@ -587,7 +588,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.d = load ptr, ptr @lua_script_path, align 8
-  %i.e = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.d, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #10 ; 2 uses
+  %i.e = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.1, ptr noundef %i.d, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #10 ; 2 uses
   %.not21 = icmp eq i32 %i.e, 0
   br i1 %.not21, label %bb.d, label %bb.r
 
@@ -666,7 +667,7 @@ _update_resvs_global.exit:                        ; preds = %_update_jobs_global
   %i.an = uitofp i32 %2 to double
   call void @lua_pushnumber(ptr noundef %i.am, double noundef %i.an) #10
   %i.ao = load ptr, ptr @L, align 8
-  call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.12, ptr noundef %i.ao) #10
+  call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.12, ptr noundef %i.ao) #10
   %i.ap = load ptr, ptr @L, align 8
   %i.aq = call i32 @slurm_lua_pcall(ptr noundef %i.ap, i32 noundef 4, i32 noundef 1, ptr noundef nonnull %i.a, ptr noundef nonnull @__func__.job_modify) #10 ; 3 uses
   %.not22 = icmp eq i32 %i.aq, 0
@@ -726,7 +727,7 @@ bb.o:                                             ; preds = %bb.m, %bb.n, %bb.l
 bb.p:                                             ; preds = %bb.o, %bb.j
   %.1 = phi i32 [ %i.aq, %bb.j ], [ %.0, %bb.o ]  ; 2 uses
   %i.bj = load ptr, ptr @L, align 8
-  call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.13, ptr noundef %i.bj) #10
+  call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.13, ptr noundef %i.bj) #10
   %i.bk = load ptr, ptr @user_msg, align 8        ; 2 uses
   %.not25 = icmp eq ptr %i.bk, null
   br i1 %.not25, label %bb.r, label %bb.q

@@ -26,11 +26,12 @@ $__clang_call_terminate = comdat any
 @.str.1 = private unnamed_addr constant [8 x i8] c"numbers\00", align 1
 @_ZN6icu_78L7gNativeE = internal constant [7 x i8] c"native\00", align 1
 @_ZN6icu_78L15gNumberElementsE = internal constant [15 x i8] c"NumberElements\00", align 1
+@_ZN6icu_78L17gNumberingSystemsE = internal constant [17 x i8] c"numberingSystems\00", align 16
 @_ZN6icu_78L5gDescE = internal constant [5 x i8] c"desc\00", align 1
 @_ZN6icu_78L6gRadixE = internal constant [6 x i8] c"radix\00", align 1
 @_ZN6icu_78L12gAlgorithmicE = internal constant [12 x i8] c"algorithmic\00", align 1
 @_ZN6icu_7812_GLOBAL__N_112gNumsysNamesE = internal unnamed_addr global ptr null, align 8
-@.str.2 = private constant [17 x i8] c"numberingSystems\00", align 16
+@.str.2 = private unnamed_addr constant [17 x i8] c"numberingSystems\00", align 1
 @_ZTVN6icu_7821NumsysNameEnumerationE = constant { [13 x ptr] } { [13 x ptr] [ptr null, ptr @_ZTIN6icu_7821NumsysNameEnumerationE, ptr @_ZN6icu_7821NumsysNameEnumerationD1Ev, ptr @_ZN6icu_7821NumsysNameEnumerationD0Ev, ptr @_ZNK6icu_7821NumsysNameEnumeration17getDynamicClassIDEv, ptr @_ZNK6icu_7817StringEnumeration5cloneEv, ptr @_ZNK6icu_7821NumsysNameEnumeration5countER10UErrorCode, ptr @_ZN6icu_7817StringEnumeration4nextEPiR10UErrorCode, ptr @_ZN6icu_7817StringEnumeration5unextEPiR10UErrorCode, ptr @_ZN6icu_7821NumsysNameEnumeration5snextER10UErrorCode, ptr @_ZN6icu_7821NumsysNameEnumeration5resetER10UErrorCode, ptr @_ZNK6icu_7817StringEnumerationeqERKS0_, ptr @_ZNK6icu_7817StringEnumerationneERKS0_] }, align 8
 @_ZTIN6icu_7815NumberingSystemE = constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN6icu_7815NumberingSystemE, ptr @_ZTIN6icu_787UObjectE }, align 8
 @_ZTVN10__cxxabiv120__si_class_type_infoE = external global [0 x ptr]
@@ -433,10 +434,10 @@ bb.a:
   %5 = alloca %"class.icu_78::internal::LocalOpenPointer", align 8 ; 6 uses
   %6 = alloca %"class.icu_78::UnicodeString", align 8 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #15
-  %i.b = tail call ptr @ures_openDirect_78(ptr noundef null, ptr noundef nonnull @.str.2, ptr noundef nonnull %1) ; 2 uses
+  %i.b = tail call ptr @ures_openDirect_78(ptr noundef null, ptr noundef nonnull @_ZN6icu_78L17gNumberingSystemsE, ptr noundef nonnull %1) ; 2 uses
   store ptr %i.b, ptr %3, align 8, !tbaa !28
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
-  %i.c = invoke ptr @ures_getByKey_78(ptr noundef %i.b, ptr noundef nonnull @.str.2, ptr noundef null, ptr noundef nonnull %1)
+  %i.c = invoke ptr @ures_getByKey_78(ptr noundef %i.b, ptr noundef nonnull @_ZN6icu_78L17gNumberingSystemsE, ptr noundef null, ptr noundef nonnull %1)
           to label %bb.b unwind label %bb.r       ; 2 uses
 
 bb.b:                                             ; preds = %bb.a

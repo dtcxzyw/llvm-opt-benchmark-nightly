@@ -205,6 +205,7 @@ $_ZTSSt15_Sp_counted_ptrIPN3gmx22AnalysisDataPlotModuleELN9__gnu_cxx12_Lock_poli
 @_ZN3gmx15analysismodules9HbondInfo4nameE = local_unnamed_addr constant [6 x i8] c"hbond\00", align 1
 @_ZN3gmx15analysismodules9HbondInfo16shortDescriptionE = local_unnamed_addr constant [36 x i8] c"Compute and analyze hydrogen bonds.\00", align 16
 @_ZTVN3gmx15analysismodules12_GLOBAL__N_15HbondE = internal constant { [13 x ptr] } { [13 x ptr] [ptr null, ptr @_ZTIN3gmx15analysismodules12_GLOBAL__N_15HbondE, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15HbondD2Ev, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15HbondD0Ev, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15Hbond11initOptionsEPNS_17IOptionsContainerEPNS_26TrajectoryAnalysisSettingsE, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15Hbond15optionsFinishedEPNS_26TrajectoryAnalysisSettingsE, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15Hbond12initAnalysisERKNS_26TrajectoryAnalysisSettingsERKNS_19TopologyInformationE, ptr @_ZN3gmx24TrajectoryAnalysisModule19initAfterFirstFrameERKNS_26TrajectoryAnalysisSettingsERK10t_trxframe, ptr @_ZN3gmx24TrajectoryAnalysisModule11startFramesERKNS_27AnalysisDataParallelOptionsERKNS_19SelectionCollectionE, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15Hbond12analyzeFrameEiRK10t_trxframeP5t_pbcPNS_28TrajectoryAnalysisModuleDataE, ptr @_ZN3gmx24TrajectoryAnalysisModule12finishFramesEPNS_28TrajectoryAnalysisModuleDataE, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15Hbond14finishAnalysisEi, ptr @_ZN3gmx15analysismodules12_GLOBAL__N_15Hbond11writeOutputEv] }, align 8
+@.str = private unnamed_addr constant [6 x i8] c"hbond\00", align 1
 @.str.1 = private unnamed_addr constant [10 x i8] c"Selection\00", align 1
 @.str.4 = private unnamed_addr constant [6 x i8] c"hbnum\00", align 1
 @.str.5 = private unnamed_addr constant [7 x i8] c"hbdist\00", align 1
@@ -358,7 +359,7 @@ bb.a:
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 48 ; 4 uses
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
   store ptr %i.d, ptr %i.c, align 8, !tbaa !26
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.d, ptr noundef nonnull align 1 dereferenceable(5) @_ZN3gmx15analysismodules9HbondInfo4nameE, i64 5, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(5) %i.d, ptr noundef nonnull align 1 dereferenceable(5) @.str, i64 5, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %i.a, i64 40
   store i64 5, ptr %i.e, align 8, !tbaa !29
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 53
@@ -761,7 +762,7 @@ _ZN3gmx17IOptionsContainer9addOptionINS_12StringOptionEEEPNT_8InfoTypeERKS3_.exi
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.n = getelementptr inbounds nuw i8, ptr %3, i64 64
   store ptr %i.m, ptr %i.n, align 8, !tbaa !249
-  store ptr @_ZN3gmx15analysismodules9HbondInfo4nameE, ptr %i.h, align 8, !tbaa !250
+  store ptr @.str, ptr %i.h, align 8, !tbaa !250
   store ptr @.str.17, ptr %i.d, align 8, !tbaa !251
   %i.o = load ptr, ptr %1, align 8, !tbaa !22
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 24

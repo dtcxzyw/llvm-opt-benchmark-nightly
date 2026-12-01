@@ -121,6 +121,8 @@ $_ZTSN7testing8internal15TestFactoryImplI24ObjTest_TestObj2Txt_TestEE = comdat a
 @.str.2 = private unnamed_addr constant [82 x i8] c"/opt-bench/work/grpc/grpc/third_party/boringssl-with-bazel/crypto/obj/obj_test.cc\00", align 1
 @_ZZN22ObjTest_TestBasic_Test8TestBodyEvE4kNID = internal constant i32 668, align 4
 @_ZZN22ObjTest_TestBasic_Test8TestBodyEvE10kShortName = internal constant [11 x i8] c"RSA-SHA256\00", align 1
+@_ZZN22ObjTest_TestBasic_Test8TestBodyEvE9kLongName = internal constant [24 x i8] c"sha256WithRSAEncryption\00", align 16
+@_ZZN22ObjTest_TestBasic_Test8TestBodyEvE5kText = internal constant [22 x i8] c"1.2.840.113549.1.1.11\00", align 16
 @_ZZN22ObjTest_TestBasic_Test8TestBodyEvE4kDER = internal constant [9 x i8] c"*\86H\86\F7\0D\01\01\0B", align 1
 @.str.3 = private unnamed_addr constant [5 x i8] c"kNID\00", align 1
 @.str.4 = private unnamed_addr constant [18 x i8] c"OBJ_cbs2nid(&cbs)\00", align 1
@@ -164,9 +166,9 @@ $_ZTSN7testing8internal15TestFactoryImplI24ObjTest_TestObj2Txt_TestEE = comdat a
 @_ZZN24ObjTest_TestObj2Txt_Test8TestBodyEvE24kSHA256WithRSAEncryption = internal constant [9 x i8] c"*\86H\86\F7\0D\01\01\0B", align 1
 @_ZZN24ObjTest_TestObj2Txt_Test8TestBodyEvE17kBasicConstraints = internal constant [3 x i8] c"U\1D\13", align 1
 @_ZZN24ObjTest_TestObj2Txt_Test8TestBodyEvE8kTestOID = internal constant [12 x i8] c"*\86H\86\F7\12\04\01\84\B7\09\00", align 1
-@.str.41 = private constant [22 x i8] c"1.2.840.113549.1.1.11\00", align 16
+@.str.41 = private unnamed_addr constant [22 x i8] c"1.2.840.113549.1.1.11\00", align 1
 @.str.42 = private unnamed_addr constant [106 x i8] c"ExpectObj2Txt(kSHA256WithRSAEncryption, sizeof(kSHA256WithRSAEncryption), true , \221.2.840.113549.1.1.11\22)\00", align 1
-@.str.43 = private constant [24 x i8] c"sha256WithRSAEncryption\00", align 16
+@.str.43 = private unnamed_addr constant [24 x i8] c"sha256WithRSAEncryption\00", align 1
 @.str.44 = private unnamed_addr constant [109 x i8] c"ExpectObj2Txt(kSHA256WithRSAEncryption, sizeof(kSHA256WithRSAEncryption), false , \22sha256WithRSAEncryption\22)\00", align 1
 @.str.45 = private unnamed_addr constant [10 x i8] c"2.5.29.19\00", align 1
 @.str.46 = private unnamed_addr constant [80 x i8] c"ExpectObj2Txt(kBasicConstraints, sizeof(kBasicConstraints), true , \222.5.29.19\22)\00", align 1
@@ -569,7 +571,7 @@ bb.ac:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #16
-  %i.cj = call i32 @OBJ_ln2nid(ptr noundef nonnull @.str.43) ; 2 uses
+  %i.cj = call i32 @OBJ_ln2nid(ptr noundef nonnull @_ZZN22ObjTest_TestBasic_Test8TestBodyEvE9kLongName) ; 2 uses
   store i32 %i.cj, ptr %i.c, align 4, !tbaa !27
   %i.ck = icmp eq i32 %i.cj, 668
   br i1 %i.ck, label %bb.ad, label %bb.ae
@@ -863,7 +865,7 @@ bb.be:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #16
-  %i.ev = call i32 @OBJ_txt2nid(ptr noundef nonnull @.str.43) ; 2 uses
+  %i.ev = call i32 @OBJ_txt2nid(ptr noundef nonnull @_ZZN22ObjTest_TestBasic_Test8TestBodyEvE9kLongName) ; 2 uses
   store i32 %i.ev, ptr %i.e, align 4, !tbaa !27
   %i.ew = icmp eq i32 %i.ev, 668
   br i1 %i.ew, label %bb.bf, label %bb.bg
@@ -1010,7 +1012,7 @@ bb.bs:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #16
-  %i.gb = call i32 @OBJ_txt2nid(ptr noundef nonnull @.str.41) ; 2 uses
+  %i.gb = call i32 @OBJ_txt2nid(ptr noundef nonnull @_ZZN22ObjTest_TestBasic_Test8TestBodyEvE5kText) ; 2 uses
   store i32 %i.gb, ptr %i.f, align 4, !tbaa !27
   %i.gc = icmp eq i32 %i.gb, 668
   br i1 %i.gc, label %bb.bt, label %bb.bu
@@ -1290,7 +1292,7 @@ bb.cs:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #16
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #16
   %i.im = call ptr @OBJ_nid2ln(i32 noundef 668)
-  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %23, ptr noundef nonnull @.str.12, ptr noundef nonnull @.str.13, ptr noundef nonnull @.str.43, ptr noundef %i.im)
+  call void @_ZN7testing8internal14CmpHelperSTREQEPKcS2_S2_S2_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %23, ptr noundef nonnull @.str.12, ptr noundef nonnull @.str.13, ptr noundef nonnull @_ZZN22ObjTest_TestBasic_Test8TestBodyEvE9kLongName, ptr noundef %i.im)
   %i.in = load i8, ptr %23, align 8, !tbaa !37, !range !38, !noundef !39
   %i.io = trunc nuw i8 %i.in to i1
   br i1 %i.io, label %.critedge133, label %bb.ct

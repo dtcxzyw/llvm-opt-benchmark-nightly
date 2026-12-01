@@ -179,7 +179,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.152 = private unnamed_addr constant [4 x i8] c"DER\00", align 1
 @.str.153 = private unnamed_addr constant [4 x i8] c"DSA\00", align 1
 @kExampleDSAKeyDER = internal constant [446 x i8] c"0\82\01\BA\02\01\00\02\81\81\00\9A\05m3\CD]x\A1\BB\CB}[\8D\B4\CC\BF\03\99d\DE8x\06\15/\86&w\F3\B1\85\00\ED\FC(:BM\AB\AB\DF\BC\9C\16\D0\22P\D18\DD?d\05\9Ehz\1E\F1V\BF\1E,\C5\97*\FEz\22\DClh\B8.\06\DBA\CA\98\D8T\C7dH$\04 \BCY\E3k\EA~\FC~\C5N\D4\D8:\ED\CD]\99\B8\\\A2\8B\BB\0B\AC\E6\8E%V\22:-:VA\14\1F\1C\8FSF\13\85\02\15\00\98~\92\81\88\C7?pIT\F6v\B4\A3\9E\1DE\982\7F\02\81\80iM\EFU\FFMY,\01\FAj8\E0p\9F\9Ef\8E>\8CR\22\9D\15~<\EFLza&\E0+\81?\EB\AF58\8D\FE\EDF\FF_\03\9B\81\92\E7ovO\1D\D9\BB\89\C9>\D9\0B\F9\F4x\11Y\C0\1D\CD\0E\A1o\15\F1M\C1\C9\22\ED\8D\ADg\C5K\95\93\86\A6\AF\8A\EE\06\89/7~d\AA\F6\E7\B1Z\0A\93\95]>S\9A\DE\8A\C2\95E\81\BE\\/\C2\B2\92X\19r\80\E9y\A1\02\81\80\07\D7b\FF\DF\1A?\ED2\D4\D4\88{,c\7F\97\DCD\D4\84\A2\DD\17\16\85\13\E0\ACQ\8D)\1Bu\9A\E4\E3\8A\92i\09\03\C5h\AE^\94\FE\C9\92l\07\B4\1Edb\87\C6\A4\FD\0D_\E5\F9\1BO\85_\AE\F3\11\E5\18\D4My\9F\C4y&\04'\F0\0B\EE+\86\9F\86a\E6Q\CE\04\9B]k4C\8C\85<\F1Q\9B\08#\1B\F5~3\12\EA\AB\1F\B7-\E2_\E6\97\99\B5E\16[\C3A\02\14a\BFQ`\CF\C8\F1\8C\82\97\F2\F4\19\BA+\F3\16\BE@H", align 16
-@__const.load_example_hmac_key.key = private constant [32 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10\11\12\13\14\15\16\17\18\19\1A\1B\1C\1D\1E\1F", align 16
+@__const.load_example_hmac_key.key = private unnamed_addr constant [32 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10\11\12\13\14\15\16\17\18\19\1A\1B\1C\1D\1E\1F", align 16
 @.str.154 = private unnamed_addr constant [5 x i8] c"HMAC\00", align 1
 @.str.155 = private unnamed_addr constant [5 x i8] c"pkey\00", align 1
 @.str.156 = private unnamed_addr constant [26 x i8] c"md_ctx = EVP_MD_CTX_new()\00", align 1
@@ -582,7 +582,8 @@ begin_hunk_1
 @.str.605 = private unnamed_addr constant [37 x i8] c"EVP_RAND_CTX_set_params(ctx, params)\00", align 1
 @.str.606 = private unnamed_addr constant [56 x i8] c"EVP_RAND_generate(ctx, out, sizeof(out), 0, 1, NULL, 0)\00", align 1
 @__const.test_evp_iv_aes.key = private unnamed_addr constant [16 x i8] c"LC\DB\DDBsG\D1\E5b}\CDMvMW", align 16
-@__const.test_evp_iv_aes.init_iv = private constant [16 x i8] c"Wq}\AD\DB\9B\98\82ZU\91\81B\A8\894", align 16
+@__const.test_evp_iv_aes.init_iv = private unnamed_addr constant [16 x i8] c"Wq}\AD\DB\9B\98\82ZU\91\81B\A8\894", align 16
+@test_evp_iv_aes.msg = internal constant [16 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10", align 16
 @__const.test_evp_iv_aes.cbc_state = private unnamed_addr constant [16 x i8] c"\10/\05\CC\C2Ur\B9\88\E6J\17\10t\22^", align 16
 @__const.test_evp_iv_aes.ofb_state = private unnamed_addr constant [16 x i8] c"v\E6fa\D0\8A\E4d\DDf\BF\00\F0\E3o\FD", align 16
 @__const.test_evp_iv_aes.cfb_state = private unnamed_addr constant [16 x i8] c"w\E4ee\D5\8C\E3l\D4l\B4\0C\FD\ED`\ED", align 16
@@ -798,6 +799,7 @@ begin_hunk_1
 @.str.775 = private unnamed_addr constant [5 x i8] c"data\00", align 1
 @.str.776 = private unnamed_addr constant [44 x i8] c"EVP_DecryptFinal_ex(ctx, ctext + len, &len)\00", align 1
 @.str.777 = private unnamed_addr constant [18 x i8] c"chacha20-poly1305\00", align 1
+@test_ivlen_change.iv = internal constant [16 x i8] c"Wq}\AD\DB\9B\98\82ZU\91\81B\A8\894", align 16
 @.str.778 = private unnamed_addr constant [71 x i8] c"ciph = EVP_CIPHER_fetch(testctx, ivlen_change_ciphers[idx], testpropq)\00", align 1
 @ivlen_change_ciphers = internal unnamed_addr constant [3 x ptr] [ptr @.str.782, ptr @.str.783, ptr @.str.784], align 16
 @.str.779 = private unnamed_addr constant [58 x i8] c"EVP_CipherInit_ex(ctx, ciph, NULL, kGCMDefaultKey, iv, 1)\00", align 1
@@ -869,6 +871,7 @@ begin_hunk_1
 @.str.832 = private unnamed_addr constant [56 x i8] c"EVP_DecryptInit_ex2(ctx, cipher, rc4_key, NULL, params)\00", align 1
 @.str.833 = private unnamed_addr constant [63 x i8] c"EVP_DecryptUpdate(ctx, outbuf, &outlen, rc4_ct, (int)rc4_ct_s)\00", align 1
 @.str.834 = private unnamed_addr constant [7 x i8] c"rc4_pt\00", align 1
+@test_aead_oneshot_roundtrip.fixed_key = internal constant [32 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10\11\12\13\14\15\16\17\18\19\1A\1B\1C\1D\1E\1F", align 16
 @test_aead_oneshot_roundtrip.fixed_iv = internal constant [12 x i8] c"\A0\A1\A2\A3\A4\A5\A6\A7\A8\A9\AA\AB", align 1
 @test_aead_oneshot_roundtrip.fixed_aad = internal constant [14 x i8] c"extra:context\00", align 1
 @test_aead_oneshot_roundtrip.fixed_pt = internal constant [38 x i8] c"THE QUICK BROWN FOX JUMPS OVER LAZY!!\00", align 16
@@ -915,7 +918,7 @@ begin_hunk_1
 @.str.875 = private unnamed_addr constant [10 x i8] c"FINAL_ENC\00", align 1
 @.str.876 = private unnamed_addr constant [10 x i8] c"FINAL_DEC\00", align 1
 @.str.877 = private unnamed_addr constant [71 x i8] c"EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_AEAD_GET_TAG, (int)cfg->taglen, tag)\00", align 1
-@__const.test_aes_gcm_siv_empty_data.key = private constant [16 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10", align 16
+@__const.test_aes_gcm_siv_empty_data.key = private unnamed_addr constant [16 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10", align 16
 @__const.test_aes_gcm_siv_empty_data.nonce = private unnamed_addr constant [12 x i8] c"\AA\BB\CC\DD\EE\FF\00\11\223DU", align 1
 @__const.test_aes_gcm_siv_empty_data.aad = private unnamed_addr constant [33 x i8] c"this AAD was never authenticated\00", align 16
 @.str.878 = private unnamed_addr constant [16 x i8] c"AES-128-GCM-SIV\00", align 1
@@ -1318,7 +1321,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %.not62, label %bb.ac, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.al = call i32 @EVP_EncryptUpdate(ptr noundef %i.ab, ptr noundef nonnull %i.c, ptr noundef nonnull %i.n, ptr noundef nonnull @__const.test_aes_gcm_siv_empty_data.key, i32 noundef 16) #8
+  %i.al = call i32 @EVP_EncryptUpdate(ptr noundef %i.ab, ptr noundef nonnull %i.c, ptr noundef nonnull %i.n, ptr noundef nonnull @test_evp_iv_aes.msg, i32 noundef 16) #8
   %i.am = icmp ne i32 %i.al, 0
   %i.an = zext i1 %i.am to i32
   %i.ao = call i32 @test_true(ptr noundef nonnull @.str.18, i32 noundef 4673, ptr noundef nonnull @.str.617, i32 noundef %i.an) #8
@@ -1721,7 +1724,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not9, label %bb.i, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.l = tail call i32 @EVP_CipherInit_ex(ptr noundef %i.d, ptr noundef %i.j, ptr noundef null, ptr noundef nonnull @kGCMDefaultKey, ptr noundef nonnull @__const.test_evp_iv_aes.init_iv, i32 noundef 1) #8
+  %i.l = tail call i32 @EVP_CipherInit_ex(ptr noundef %i.d, ptr noundef %i.j, ptr noundef null, ptr noundef nonnull @kGCMDefaultKey, ptr noundef nonnull @test_ivlen_change.iv, i32 noundef 1) #8
   %i.m = icmp ne i32 %i.l, 0
   %i.n = zext i1 %i.m to i32
   %i.o = tail call i32 @test_true(ptr noundef nonnull @.str.18, i32 noundef 5649, ptr noundef nonnull @.str.779, i32 noundef %i.n) #8
@@ -2124,7 +2127,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %.not75, label %.sink.split, label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.z = tail call i32 @EVP_CipherInit_ex(ptr noundef %i.g, ptr noundef null, ptr noundef null, ptr noundef nonnull @__const.load_example_hmac_key.key, ptr noundef nonnull @test_aead_oneshot_roundtrip.fixed_iv, i32 noundef %1) #8
+  %i.z = tail call i32 @EVP_CipherInit_ex(ptr noundef %i.g, ptr noundef null, ptr noundef null, ptr noundef nonnull @test_aead_oneshot_roundtrip.fixed_key, ptr noundef nonnull @test_aead_oneshot_roundtrip.fixed_iv, i32 noundef %1) #8
   %i.aa = icmp ne i32 %i.z, 0
   %i.ab = zext i1 %i.aa to i32
   %i.ac = tail call i32 @test_true(ptr noundef nonnull @.str.18, i32 noundef 6560, ptr noundef nonnull @.str.861, i32 noundef %i.ab) #8

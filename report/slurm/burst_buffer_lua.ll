@@ -35,6 +35,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str = private unnamed_addr constant [17 x i8] c"burst_buffer.lua\00", align 1
 @lua_script_path = internal global ptr null, align 8
 @.str.1 = private unnamed_addr constant [17 x i8] c"application/json\00", align 1
+@.str.2 = private unnamed_addr constant [17 x i8] c"burst_buffer/lua\00", align 1
 @req_fxns = internal global [14 x ptr] [ptr @.str.51, ptr @.str.52, ptr @.str.53, ptr @.str.54, ptr @.str.55, ptr @.str.56, ptr @.str.57, ptr @.str.58, ptr @.str.59, ptr @.str.60, ptr @.str.61, ptr @.str.62, ptr @.str.63, ptr null], align 16
 @.str.3 = private unnamed_addr constant [29 x i8] c"%s: pthread_mutex_init(): %m\00", align 1
 @__func__.init = private unnamed_addr constant [5 x i8] c"init\00", align 1
@@ -437,7 +438,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.f = load ptr, ptr @lua_script_path, align 8
-  %i.g = call i32 @slurm_lua_loadscript(ptr noundef nonnull %i.a, ptr noundef nonnull @plugin_type, ptr noundef %i.f, ptr noundef nonnull @req_fxns, ptr noundef nonnull %i.b, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #13 ; 2 uses
+  %i.g = call i32 @slurm_lua_loadscript(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.2, ptr noundef %i.f, ptr noundef nonnull @req_fxns, ptr noundef nonnull %i.b, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #13 ; 2 uses
   %.not23 = icmp eq i32 %i.g, 0
   br i1 %.not23, label %bb.d, label %bb.s
 
@@ -840,7 +841,7 @@ bb.a:
   %i.c = tail call ptr @__errno_location() #14
   store i32 0, ptr %i.c, align 4
   %i.d = load ptr, ptr @lua_script_path, align 8
-  %i.e = call i32 @slurm_lua_loadscript(ptr noundef nonnull %i.a, ptr noundef nonnull @plugin_type, ptr noundef %i.d, ptr noundef nonnull @req_fxns, ptr noundef nonnull %i.b, ptr noundef nonnull @_loadscript_extra, ptr noundef %5) #13 ; 2 uses
+  %i.e = call i32 @slurm_lua_loadscript(ptr noundef nonnull %i.a, ptr noundef nonnull @.str.2, ptr noundef %i.d, ptr noundef nonnull @req_fxns, ptr noundef nonnull %i.b, ptr noundef nonnull @_loadscript_extra, ptr noundef %5) #13 ; 2 uses
   %.not = icmp eq i32 %i.e, 0
   br i1 %.not, label %bb.b, label %bb.ae
 
@@ -895,7 +896,7 @@ bb.d:                                             ; preds = %._crit_edge
 bb.e:                                             ; preds = %bb.d, %._crit_edge
   %.021 = phi i32 [ %i.t, %bb.d ], [ %2, %._crit_edge ]
   %i.u = load ptr, ptr %i.a, align 8
-  call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.171, ptr noundef %i.u) #13
+  call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.171, ptr noundef %i.u) #13
   %i.v = load ptr, ptr %i.a, align 8
   %i.w = call i32 @lua_pcallk(ptr noundef %i.v, i32 noundef %.021, i32 noundef -1, i32 noundef 0, i64 noundef 0, ptr noundef null) #13
   %.not26 = icmp eq i32 %i.w, 0
@@ -914,7 +915,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.ae = load ptr, ptr %i.a, align 8
-  call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.172, ptr noundef %i.ae) #13
+  call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.172, ptr noundef %i.ae) #13
   %i.af = load ptr, ptr %i.a, align 8             ; 6 uses
   %i.ag = call i32 @lua_gettop(ptr noundef %i.af) #13 ; 3 uses
   %.not.i = icmp eq i32 %i.ag, 0
@@ -1052,7 +1053,7 @@ _print_lua_rc_msg.exit.i:                         ; preds = %bb.ad, %bb.ac, %bb.
 _handle_lua_return.exit:                          ; preds = %_print_lua_rc_msg.exit.i, %bb.j, %bb.i, %bb.h, %bb.f
   %.020 = phi i32 [ -1, %bb.f ], [ %.035.i, %_print_lua_rc_msg.exit.i ], [ 0, %bb.i ], [ 0, %bb.j ], [ 0, %bb.h ]
   %i.bi = load ptr, ptr %i.a, align 8
-  call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.173, ptr noundef %i.bi) #13
+  call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.2, ptr noundef nonnull @.str.173, ptr noundef %i.bi) #13
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.c, %_handle_lua_return.exit

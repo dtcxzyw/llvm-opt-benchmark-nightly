@@ -79,26 +79,27 @@ $_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_col
 @.str.1 = private unnamed_addr constant [5 x i8] c"data\00", align 1, !guid !12
 @.str.2 = private unnamed_addr constant [4 x i8] c"eof\00", align 1, !guid !13
 @.str.3 = private unnamed_addr constant [9 x i8] c"IO.close\00", align 1, !guid !14
-@_ZTVN4node9inspector8protocol2IO20DomainDispatcherImplE = dso_local unnamed_addr constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr null, ptr @_ZN5crdtp16DomainDispatcherD2Ev, ptr @_ZN4node9inspector8protocol2IO20DomainDispatcherImplD0Ev, ptr @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EE] }, align 8, !guid !15
-@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEE8commands = internal unnamed_addr global ptr null, align 8, !guid !16
-@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEE8commands = internal global i64 0, align 8, !guid !17
-@.str.5 = private unnamed_addr constant [6 x i8] c"close\00", align 1, !guid !18
-@.str.6 = private unnamed_addr constant [5 x i8] c"read\00", align 1, !guid !19
+@.str.4 = private unnamed_addr constant [3 x i8] c"IO\00", align 1, !guid !15
+@_ZTVN4node9inspector8protocol2IO20DomainDispatcherImplE = dso_local unnamed_addr constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr null, ptr @_ZN5crdtp16DomainDispatcherD2Ev, ptr @_ZN4node9inspector8protocol2IO20DomainDispatcherImplD0Ev, ptr @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EE] }, align 8, !guid !16
+@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEE8commands = internal unnamed_addr global ptr null, align 8, !guid !17
+@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEE8commands = internal global i64 0, align 8, !guid !18
+@.str.5 = private unnamed_addr constant [6 x i8] c"close\00", align 1, !guid !19
+@.str.6 = private unnamed_addr constant [5 x i8] c"read\00", align 1, !guid !20
 @__libc_single_threaded = external local_unnamed_addr global i8, align 1
-@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEvE9redirects = internal unnamed_addr global ptr null, align 8, !guid !20
-@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEvE9redirects = internal global i64 0, align 8, !guid !21
-@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6fields = internal constant [3 x %"struct.crdtp::DeserializerDescriptor::Field"] [%"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.8, %"class.std::__detail::__extent_storage" { i64 6 } }, i8 0, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv" }, %"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.9, %"class.std::__detail::__extent_storage" { i64 6 } }, i8 1, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv" }, %"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.10, %"class.std::__detail::__extent_storage" { i64 4 } }, i8 1, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_28__invokeEPN5crdtp17DeserializerStateEPv" }], align 16, !guid !22
-@.str.8 = private unnamed_addr constant [7 x i8] c"handle\00", align 1, !guid !23
-@.str.9 = private unnamed_addr constant [7 x i8] c"offset\00", align 1, !guid !24
-@.str.10 = private unnamed_addr constant [5 x i8] c"size\00", align 1, !guid !25
-@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6s_desc = internal global %"class.crdtp::DeserializerDescriptor" zeroinitializer, align 8, !guid !26
-@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6s_desc = internal global i64 0, align 8, !guid !27
-@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6fields = internal constant [1 x %"struct.crdtp::DeserializerDescriptor::Field"] [%"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.8, %"class.std::__detail::__extent_storage" { i64 6 } }, i8 0, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv" }], align 16, !guid !28
-@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6s_desc = internal global %"class.crdtp::DeserializerDescriptor" zeroinitializer, align 8, !guid !29
-@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6s_desc = internal global i64 0, align 8, !guid !30
+@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEvE9redirects = internal unnamed_addr global ptr null, align 8, !guid !21
+@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEvE9redirects = internal global i64 0, align 8, !guid !22
+@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6fields = internal constant [3 x %"struct.crdtp::DeserializerDescriptor::Field"] [%"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.8, %"class.std::__detail::__extent_storage" { i64 6 } }, i8 0, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv" }, %"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.9, %"class.std::__detail::__extent_storage" { i64 6 } }, i8 1, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv" }, %"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.10, %"class.std::__detail::__extent_storage" { i64 4 } }, i8 1, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_28__invokeEPN5crdtp17DeserializerStateEPv" }], align 16, !guid !23
+@.str.8 = private unnamed_addr constant [7 x i8] c"handle\00", align 1, !guid !24
+@.str.9 = private unnamed_addr constant [7 x i8] c"offset\00", align 1, !guid !25
+@.str.10 = private unnamed_addr constant [5 x i8] c"size\00", align 1, !guid !26
+@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6s_desc = internal global %"class.crdtp::DeserializerDescriptor" zeroinitializer, align 8, !guid !27
+@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6s_desc = internal global i64 0, align 8, !guid !28
+@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6fields = internal constant [1 x %"struct.crdtp::DeserializerDescriptor::Field"] [%"struct.crdtp::DeserializerDescriptor::Field" { %"class.std::span.31" { ptr @.str.8, %"class.std::__detail::__extent_storage" { i64 6 } }, i8 0, ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv" }], align 16, !guid !29
+@_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6s_desc = internal global %"class.crdtp::DeserializerDescriptor" zeroinitializer, align 8, !guid !30
+@_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6s_desc = internal global i64 0, align 8, !guid !31
 
 ; Function Attrs: mustprogress nounwind uwtable
-define dso_local void @_ZN4node9inspector8protocol2IO8Frontend5flushEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #0 align 2 !guid !34 {
+define dso_local void @_ZN4node9inspector8protocol2IO8Frontend5flushEv(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0) local_unnamed_addr #0 align 2 !guid !35 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8                ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8
@@ -109,7 +110,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define dso_local void @_ZN4node9inspector8protocol2IO8Frontend19sendRawNotificationESt10unique_ptrIN5crdtp12SerializableESt14default_deleteIS6_EE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #0 align 2 !guid !35 {
+define dso_local void @_ZN4node9inspector8protocol2IO8Frontend19sendRawNotificationESt10unique_ptrIN5crdtp12SerializableESt14default_deleteIS6_EE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(8) %0, ptr nofree noundef captures(none) %1) local_unnamed_addr #0 align 2 !guid !36 {
 bb.a:
   %2 = alloca %"class.std::unique_ptr", align 8   ; 3 uses
   %i.a = load ptr, ptr %0, align 8                ; 2 uses
@@ -136,11 +137,11 @@ _ZNSt10unique_ptrIN5crdtp12SerializableESt14default_deleteIS1_EED2Ev.exit: ; pre
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::function") align 8 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(80) %1, ptr %2, i64 %3) unnamed_addr #0 align 2 !guid !37 {
+define dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EE(ptr dead_on_unwind noalias nofree writable writeonly sret(%"class.std::function") align 8 captures(none) %0, ptr noundef nonnull align 8 dereferenceable(80) %1, ptr %2, i64 %3) unnamed_addr #0 align 2 !guid !38 {
 bb.a:
   %i.a = load atomic i8, ptr @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEE8commands acquire, align 8
   %i.b = icmp eq i8 %i.a, 0
-  br i1 %i.b, label %bb.b, label %bb.d, !prof !31
+  br i1 %i.b, label %bb.b, label %bb.d, !prof !32
 
 bb.b:                                             ; preds = %bb.a
   %i.c = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEE8commands) #10
@@ -180,7 +181,7 @@ _ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKSt4pairISt4spanIKhLm184467440737
   %.sroa.011.1.i.i.i.i = select i1 %i.p, ptr %i.q, ptr %.sroa.011.015.i.i.i.i ; 2 uses
   %.1.i.i.i.i = select i1 %i.p, i64 %i.s, i64 %i.n ; 2 uses
   %i.t = icmp sgt i64 %.1.i.i.i.i, 0
-  br i1 %i.t, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKSt4pairISt4spanIKhLm18446744073709551615EEMN4node9inspector8protocol2IO20DomainDispatcherImplEFvRKN5crdtp12DispatchableEEESt6vectorISH_SaISH_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i.i, label %_ZSt11lower_boundIN9__gnu_cxx17__normal_iteratorIPKSt4pairISt4spanIKhLm18446744073709551615EEMN4node9inspector8protocol2IO20DomainDispatcherImplEFvRKN5crdtp12DispatchableEEESt6vectorISH_SaISH_EEEES5_ZNSB_11FindByFirstISG_EET_RKSK_IS2_IS5_SP_ESaISQ_EES5_SP_EUlRSI_S5_E_ESP_SP_SP_RKT0_T1_.exit.loopexit.i.i, !llvm.loop !36
+  br i1 %i.t, label %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKSt4pairISt4spanIKhLm18446744073709551615EEMN4node9inspector8protocol2IO20DomainDispatcherImplEFvRKN5crdtp12DispatchableEEESt6vectorISH_SaISH_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i.i, label %_ZSt11lower_boundIN9__gnu_cxx17__normal_iteratorIPKSt4pairISt4spanIKhLm18446744073709551615EEMN4node9inspector8protocol2IO20DomainDispatcherImplEFvRKN5crdtp12DispatchableEEESt6vectorISH_SaISH_EEEES5_ZNSB_11FindByFirstISG_EET_RKSK_IS2_IS5_SP_ESaISQ_EES5_SP_EUlRSI_S5_E_ESP_SP_SP_RKT0_T1_.exit.loopexit.i.i, !llvm.loop !37
 
 _ZSt11lower_boundIN9__gnu_cxx17__normal_iteratorIPKSt4pairISt4spanIKhLm18446744073709551615EEMN4node9inspector8protocol2IO20DomainDispatcherImplEFvRKN5crdtp12DispatchableEEESt6vectorISH_SaISH_EEEES5_ZNSB_11FindByFirstISG_EET_RKSK_IS2_IS5_SP_ESaISQ_EES5_SP_EUlRSI_S5_E_ESP_SP_SP_RKT0_T1_.exit.loopexit.i.i: ; preds = %_ZSt9__advanceIN9__gnu_cxx17__normal_iteratorIPKSt4pairISt4spanIKhLm18446744073709551615EEMN4node9inspector8protocol2IO20DomainDispatcherImplEFvRKN5crdtp12DispatchableEEESt6vectorISH_SaISH_EEEElEvRT_T0_St26random_access_iterator_tag.exit.i.i.i.i
   %.pre.i.i = load ptr, ptr %i.g, align 8
@@ -241,7 +242,7 @@ declare void @llvm.memcpy.p0.p0.i64(ptr noalias writeonly captures(none), ptr no
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 
 ; Function Attrs: mustprogress nounwind uwtable
-define dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl4readERKN5crdtp12DispatchableE(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) #0 align 2 !guid !39 {
+define dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl4readERKN5crdtp12DispatchableE(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) #0 align 2 !guid !40 {
 bb.a:
   %2 = alloca %"class.crdtp::DeserializerState", align 8 ; 9 uses
   %3 = alloca %"class.std::unique_ptr.2", align 8 ; 5 uses
@@ -292,7 +293,7 @@ _ZNSt10unique_ptrIN5crdtp15DeferredMessageESt14default_deleteIS1_EED2Ev.exit: ; 
   store i8 0, ptr %i.n, align 4
   %i.o = load atomic i8, ptr @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6s_desc acquire, align 8
   %i.p = icmp eq i8 %i.o, 0
-  br i1 %i.p, label %bb.b, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol2IO12_GLOBAL__N_110readParamsEE11DeserializeEPNS_17DeserializerStateEPS6_.exit, !prof !31
+  br i1 %i.p, label %bb.b, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol2IO12_GLOBAL__N_110readParamsEE11DeserializeEPNS_17DeserializerStateEPS6_.exit, !prof !32
 
 bb.b:                                             ; preds = %_ZNSt10unique_ptrIN5crdtp15DeferredMessageESt14default_deleteIS1_EED2Ev.exit
   %i.q = call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvE6s_desc) #10
@@ -372,7 +373,7 @@ _ZNSt10unique_ptrIN5crdtp12SerializableESt14default_deleteIS1_EEaSEOS4_.exit: ; 
   call void @_ZN5crdtp18ProtocolTypeTraitsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvE9SerializeERKS6_PSt6vectorIhSaIhEE(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef %i.aq) #10
   %i.ar = load ptr, ptr %i.ao, align 8
   call void @_ZN5crdtp4cbor13EncodeString8ESt4spanIKhLm18446744073709551615EEPSt6vectorIhSaIhEE(ptr nonnull @.str.2, i64 3, ptr noundef %i.ar) #10
-  %i.as = load i8, ptr %i.a, align 1, !range !40, !noundef !32
+  %i.as = load i8, ptr %i.a, align 1, !range !41, !noundef !33
   %i.at = trunc nuw i8 %i.as to i1
   %i.au = load ptr, ptr %i.ao, align 8
   call void @_ZN5crdtp18ProtocolTypeTraitsIbvE9SerializeEbPSt6vectorIhSaIhEE(i1 noundef zeroext %i.at, ptr noundef %i.au) #10
@@ -541,7 +542,7 @@ bb.q:                                             ; preds = %bb.o
 _ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i: ; preds = %bb.q, %bb.p
   %.0.i.i.i.i.i = phi i32 [ %i.co, %bb.p ], [ %i.cy, %bb.q ]
   %i.cz = icmp eq i32 %.0.i.i.i.i.i, 1
-  br i1 %i.cz, label %bb.r, label %_ZN5crdtp17DeserializerStateD2Ev.exit, !prof !33
+  br i1 %i.cz, label %bb.r, label %_ZN5crdtp17DeserializerStateD2Ev.exit, !prof !34
 
 bb.r:                                             ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i
   call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.ck) #10
@@ -573,7 +574,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 declare void @_ZN5crdtp16DomainDispatcher12sendResponseEiRKNS_16DispatchResponseESt10unique_ptrINS_12SerializableESt14default_deleteIS5_EE(ptr noundef nonnull align 8 dereferenceable(72), i32 noundef, ptr noundef nonnull align 8 dereferenceable(40), ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: mustprogress nounwind uwtable
-define dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl5closeERKN5crdtp12DispatchableE(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) #0 align 2 !guid !41 {
+define dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImpl5closeERKN5crdtp12DispatchableE(ptr noundef nonnull align 8 dereferenceable(80) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) #0 align 2 !guid !42 {
 bb.a:
   %2 = alloca %"class.crdtp::DeserializerState", align 8 ; 9 uses
   %3 = alloca %"class.std::unique_ptr.2", align 8 ; 5 uses
@@ -614,7 +615,7 @@ _ZNSt10unique_ptrIN5crdtp15DeferredMessageESt14default_deleteIS1_EED2Ev.exit: ; 
   store i8 0, ptr %i.j, align 8
   %i.l = load atomic i8, ptr @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6s_desc acquire, align 8
   %i.m = icmp eq i8 %i.l, 0
-  br i1 %i.m, label %bb.b, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol2IO12_GLOBAL__N_111closeParamsEE11DeserializeEPNS_17DeserializerStateEPS6_.exit, !prof !31
+  br i1 %i.m, label %bb.b, label %_ZN5crdtp28DeserializableProtocolObjectIN4node9inspector8protocol2IO12_GLOBAL__N_111closeParamsEE11DeserializeEPNS_17DeserializerStateEPS6_.exit, !prof !32
 
 bb.b:                                             ; preds = %_ZNSt10unique_ptrIN5crdtp15DeferredMessageESt14default_deleteIS1_EED2Ev.exit
   %i.n = call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvE6s_desc) #10
@@ -786,7 +787,7 @@ bb.o:                                             ; preds = %bb.m
 _ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i: ; preds = %bb.o, %bb.n
   %.0.i.i.i.i.i = phi i32 [ %i.bk, %bb.n ], [ %i.bu, %bb.o ]
   %i.bv = icmp eq i32 %.0.i.i.i.i.i, 1
-  br i1 %i.bv, label %bb.p, label %_ZN5crdtp17DeserializerStateD2Ev.exit, !prof !33
+  br i1 %i.bv, label %bb.p, label %_ZN5crdtp17DeserializerStateD2Ev.exit, !prof !34
 
 bb.p:                                             ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i
   call void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %i.bg) #10
@@ -798,19 +799,19 @@ _ZN5crdtp17DeserializerStateD2Ev.exit:            ; preds = %_ZNSt6vectorISt4spa
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define dso_local void @_ZN4node9inspector8protocol2IO10Dispatcher4wireEPN5crdtp14UberDispatcherEPNS2_7BackendE(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 align 2 !guid !45 {
+define dso_local void @_ZN4node9inspector8protocol2IO10Dispatcher4wireEPN5crdtp14UberDispatcherEPNS2_7BackendE(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 align 2 !guid !46 {
 bb.a:
   %2 = alloca %"class.std::unique_ptr.51", align 8 ; 3 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = load ptr, ptr %i.a, align 8
-  %i.c = tail call noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #11, !noalias !46 ; 4 uses
-  tail call void @_ZN5crdtp16DomainDispatcherC2EPNS_15FrontendChannelE(ptr noundef nonnull align 8 dereferenceable(80) %i.c, ptr noundef %i.b) #10, !noalias !46
-  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol2IO20DomainDispatcherImplE, i64 16), ptr %i.c, align 8, !noalias !46
+  %i.c = tail call noalias noundef nonnull dereferenceable(80) ptr @_Znwm(i64 noundef 80) #11, !noalias !47 ; 4 uses
+  tail call void @_ZN5crdtp16DomainDispatcherC2EPNS_15FrontendChannelE(ptr noundef nonnull align 8 dereferenceable(80) %i.c, ptr noundef %i.b) #10, !noalias !47
+  store ptr getelementptr inbounds nuw inrange(-16, 24) (i8, ptr @_ZTVN4node9inspector8protocol2IO20DomainDispatcherImplE, i64 16), ptr %i.c, align 8, !noalias !47
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 72
-  store ptr %1, ptr %i.d, align 8, !noalias !46
+  store ptr %1, ptr %i.d, align 8, !noalias !47
   %i.e = load atomic i8, ptr @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEvE9redirects acquire, align 8
   %i.f = icmp eq i8 %i.e, 0
-  br i1 %i.f, label %bb.b, label %_ZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEv.exit, !prof !31
+  br i1 %i.f, label %bb.b, label %_ZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEv.exit, !prof !32
 
 bb.b:                                             ; preds = %bb.a
   %i.g = tail call i32 @__cxa_guard_acquire(ptr nonnull @_ZGVZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEvE9redirects) #10
@@ -827,7 +828,7 @@ bb.c:                                             ; preds = %bb.b
 _ZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEv.exit: ; preds = %bb.a, %bb.b, %bb.c
   %i.i = load ptr, ptr @_ZZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEvE9redirects, align 8
   store ptr %i.c, ptr %2, align 8
-  call void @_ZN5crdtp14UberDispatcher11WireBackendESt4spanIKhLm18446744073709551615EERKSt6vectorISt4pairIS3_S3_ESaIS6_EESt10unique_ptrINS_16DomainDispatcherESt14default_deleteISC_EE(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr nonnull @_ZN4node9inspector8protocol2IO8Metainfo10domainNameE, i64 2, ptr noundef nonnull align 8 dereferenceable(24) %i.i, ptr noundef nonnull %2) #10
+  call void @_ZN5crdtp14UberDispatcher11WireBackendESt4spanIKhLm18446744073709551615EERKSt6vectorISt4pairIS3_S3_ESaIS6_EESt10unique_ptrINS_16DomainDispatcherESt14default_deleteISC_EE(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr nonnull @.str.4, i64 2, ptr noundef nonnull align 8 dereferenceable(24) %i.i, ptr noundef nonnull %2) #10
   %i.j = load ptr, ptr %2, align 8                ; 3 uses
   %.not.i2 = icmp eq ptr %i.j, null
   br i1 %.not.i2, label %_ZNSt10unique_ptrIN4node9inspector8protocol2IO20DomainDispatcherImplESt14default_deleteIS4_EED2Ev.exit, label %_ZNKSt14default_deleteIN5crdtp16DomainDispatcherEEclEPS1_.exit.i
@@ -836,7 +837,7 @@ _ZNKSt14default_deleteIN5crdtp16DomainDispatcherEEclEPS1_.exit.i: ; preds = %_ZN
   %i.k = load ptr, ptr %i.j, align 8
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 8
   %i.m = load ptr, ptr %i.l, align 8
-  call void %i.m(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %i.j) #10, !inline_history !44
+  call void %i.m(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72) %i.j) #10, !inline_history !45
   br label %_ZNSt10unique_ptrIN4node9inspector8protocol2IO20DomainDispatcherImplESt14default_deleteIS4_EED2Ev.exit
 
 _ZNSt10unique_ptrIN4node9inspector8protocol2IO20DomainDispatcherImplESt14default_deleteIS4_EED2Ev.exit: ; preds = %_ZNKSt14default_deleteIN5crdtp16DomainDispatcherEEclEPS1_.exit.i, %_ZN4node9inspector8protocol2IO12_GLOBAL__N_115SortedRedirectsEv.exit
@@ -849,7 +850,7 @@ declare void @_ZN5crdtp14UberDispatcher11WireBackendESt4spanIKhLm184467440737095
 declare void @_ZN5crdtp16DomainDispatcherD2Ev(ptr noundef nonnull align 8 dead_on_return(72) dereferenceable(72)) unnamed_addr #3
 
 ; Function Attrs: mustprogress nounwind uwtable
-define linkonce_odr dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImplD0Ev(ptr noundef nonnull align 8 dereferenceable(80) %0) unnamed_addr #0 comdat align 2 !guid !47 {
+define linkonce_odr dso_local void @_ZN4node9inspector8protocol2IO20DomainDispatcherImplD0Ev(ptr noundef nonnull align 8 dereferenceable(80) %0) unnamed_addr #0 comdat align 2 !guid !48 {
 bb.a:
   tail call void @_ZN5crdtp16DomainDispatcherD2Ev(ptr noundef nonnull align 8 dereferenceable(80) %0) #10
   tail call void @_ZdlPvm(ptr noundef nonnull %0, i64 noundef 80) #12
@@ -860,7 +861,7 @@ bb.a:
 declare i32 @__cxa_guard_acquire(ptr) local_unnamed_addr #5
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal fastcc noalias noundef nonnull ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEENK3$_0clEv"() unnamed_addr #6 align 2 !guid !48 {
+define internal fastcc noalias noundef nonnull ptr @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_113CommandByNameESt4spanIKhLm18446744073709551615EEENK3$_0clEv"() unnamed_addr #6 align 2 !guid !49 {
 bb.a:
   %i.a = tail call noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #11 ; 4 uses
   %i.b = tail call noalias noundef nonnull dereferenceable(64) ptr @_Znwm(i64 noundef 64) #11 ; 10 uses
@@ -907,12 +908,12 @@ declare void @_ZdlPvm(ptr noundef, i64 noundef) local_unnamed_addr #8
 declare void @_ZN5crdtp4cbor13CBORTokenizerD1Ev(ptr noundef nonnull align 8 dead_on_return(80) dereferenceable(80)) unnamed_addr #3
 
 ; Function Attrs: mustprogress noinline nounwind uwtable
-define linkonce_odr dso_local void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %0) local_unnamed_addr #9 comdat align 2 !guid !50 {
+define linkonce_odr dso_local void @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv(ptr noundef nonnull align 8 dereferenceable(16) %0) local_unnamed_addr #9 comdat align 2 !guid !51 {
 bb.a:
   %i.a = load ptr, ptr %0, align 8
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.c = load ptr, ptr %i.b, align 8
-  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #10, !inline_history !49
+  tail call void %i.c(ptr noundef nonnull align 8 dereferenceable(16) %0) #10, !inline_history !50
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 3 uses
   %i.e = load i8, ptr @__libc_single_threaded, align 1
   %.not.i = icmp eq i8 %i.e, 0
@@ -937,7 +938,7 @@ bb.d:                                             ; preds = %_ZN9__gnu_cxx27__ex
   %i.j = load ptr, ptr %0, align 8
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = load ptr, ptr %i.k, align 8
-  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #10, !inline_history !49
+  tail call void %i.l(ptr noundef nonnull align 8 dereferenceable(16) %0) #10, !inline_history !50
   br label %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.exit: ; preds = %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i, %bb.d
@@ -945,7 +946,7 @@ _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE19_M_release_last_useEv.ex
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define internal void @"_ZNSt17_Function_handlerIFvRKN5crdtp12DispatchableEEZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EEE3$_0E9_M_invokeERKSt9_Any_dataS3_"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) #0 align 2 !guid !52 {
+define internal void @"_ZNSt17_Function_handlerIFvRKN5crdtp12DispatchableEEZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EEE3$_0E9_M_invokeERKSt9_Any_dataS3_"(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %0, ptr noundef nonnull align 8 dereferenceable(96) %1) #0 align 2 !guid !53 {
 bb.a:
   %.val = load ptr, ptr %0, align 8               ; 3 uses
   %i.a = load ptr, ptr %.val, align 8
@@ -962,7 +963,7 @@ bb.b:                                             ; preds = %bb.a
   %i.e = load ptr, ptr %i.c, align 8
   %i.f = getelementptr i8, ptr %i.e, i64 %.unpack.i.i.i
   %i.g = getelementptr i8, ptr %i.f, i64 -1
-  %i.h = load ptr, ptr %i.g, align 8, !nosanitize !32
+  %i.h = load ptr, ptr %i.g, align 8, !nosanitize !33
   br label %"_ZSt10__invoke_rIvRZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EEE3$_0JRKN5crdtp12DispatchableEEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESF_E4typeEOSG_DpOSH_.exit"
 
 bb.c:                                             ; preds = %bb.a
@@ -971,12 +972,12 @@ bb.c:                                             ; preds = %bb.a
 
 "_ZSt10__invoke_rIvRZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EEE3$_0JRKN5crdtp12DispatchableEEENSt9enable_ifIX16is_invocable_r_vIT_T0_DpT1_EESF_E4typeEOSG_DpOSH_.exit": ; preds = %bb.b, %bb.c
   %i.j = phi ptr [ %i.h, %bb.b ], [ %i.i, %bb.c ]
-  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(80) %i.c, ptr noundef nonnull align 8 dereferenceable(96) %1) #10, !inline_history !51
+  tail call void %i.j(ptr noundef nonnull align 8 dereferenceable(80) %i.c, ptr noundef nonnull align 8 dereferenceable(96) %1) #10, !inline_history !52
   ret void
 }
 
 ; Function Attrs: mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZNSt17_Function_handlerIFvRKN5crdtp12DispatchableEEZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EEE3$_0E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation"(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %1, i32 noundef %2) #0 align 2 !guid !53 {
+define internal noundef zeroext i1 @"_ZNSt17_Function_handlerIFvRKN5crdtp12DispatchableEEZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EEE3$_0E10_M_managerERSt9_Any_dataRKSF_St18_Manager_operation"(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(16) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(16) %1, i32 noundef %2) #0 align 2 !guid !54 {
 bb.a:
   switch i32 %2, label %"_ZNSt14_Function_base13_Base_managerIZN4node9inspector8protocol2IO20DomainDispatcherImpl8DispatchESt4spanIKhLm18446744073709551615EEE3$_0E10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation.exit" [
     i32 1, label %bb.b
@@ -1017,14 +1018,14 @@ bb.f:                                             ; preds = %bb.e
 declare noundef zeroext i1 @_ZNK5crdtp22DeserializerDescriptor11DeserializeEPNS_17DeserializerStateEPv(ptr noundef nonnull align 8 dereferenceable(20), ptr noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #6 align 2 !guid !54 {
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #6 align 2 !guid !55 {
 bb.a:
   %i.a = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvE11DeserializeEPNS_17DeserializerStateEPS6_(ptr noundef %0, ptr noundef %1) #10
   ret i1 %i.a
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1) #6 align 2 !guid !55 {
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_18__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1) #6 align 2 !guid !56 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
@@ -1045,7 +1046,7 @@ bb.b:                                             ; preds = %bb.a
 }
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_28__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1) #6 align 2 !guid !56 {
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_110readParams23deserializer_descriptorEvEN3$_28__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1) #6 align 2 !guid !57 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
@@ -1084,7 +1085,7 @@ declare void @_ZN5crdtp18ProtocolTypeTraitsINSt7__cxx1112basic_stringIcSt11char_
 declare void @_ZN5crdtp18ProtocolTypeTraitsIbvE9SerializeEbPSt6vectorIhSaIhEE(i1 noundef zeroext, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: inlinehint mustprogress nounwind uwtable
-define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #6 align 2 !guid !57 {
+define internal noundef zeroext i1 @"_ZZN4node9inspector8protocol2IO12_GLOBAL__N_111closeParams23deserializer_descriptorEvEN3$_08__invokeEPN5crdtp17DeserializerStateEPv"(ptr noundef %0, ptr noundef %1) #6 align 2 !guid !58 {
 bb.a:
   %i.a = tail call noundef zeroext i1 @_ZN5crdtp18ProtocolTypeTraitsINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvE11DeserializeEPNS_17DeserializerStateEPS6_(ptr noundef %0, ptr noundef %1) #10
   ret i1 %i.a
@@ -1124,47 +1125,48 @@ attributes #12 = { builtin nounwind }
 !12 = !{i64 -5518362989732926021}
 !13 = !{i64 -2737113071844695641}
 !14 = !{i64 -5751551227680144773}
-!15 = !{i64 -3353770099751466599}
-!16 = !{i64 7754235536872959160}
-!17 = !{i64 4902417751646923624}
-!18 = !{i64 -2491660739867503700}
-!19 = !{i64 -2038500014646957912}
-!20 = !{i64 -7488069838081867763}
-!21 = !{i64 312078575800482515}
-!22 = !{i64 6463133899847431189}
-!23 = !{i64 2231269204007573583}
-!24 = !{i64 4395303557004184269}
-!25 = !{i64 -6508613733022662815}
-!26 = !{i64 -4887940092632446174}
-!27 = !{i64 2703248937113260895}
-!28 = !{i64 -4834988059435971327}
-!29 = !{i64 -3624536183467460860}
-!30 = !{i64 -3796643796840746463}
-!31 = !{!"branch_weights", i32 1, i32 1048575}
-!32 = !{}
-!33 = !{!"branch_weights", !"expected", i32 1, i32 2000}
-!34 = !{i64 -86558405675182401}
-!35 = !{i64 9012053772591737405}
-!36 = distinct !{!36, !38}
-!37 = !{i64 7884157891881994619}
-!38 = !{!"llvm.loop.mustprogress"}
-!39 = !{i64 -6253092589780435820}
-!40 = !{i8 0, i8 2}
-!41 = !{i64 -8175777839666968019}
-!42 = distinct !{!42, i1 true, !"_ZSt11make_uniqueIN4node9inspector8protocol2IO20DomainDispatcherImplEJPN5crdtp15FrontendChannelERPNS3_7BackendEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_"}
-!43 = distinct !{!43, !42, !"_ZSt11make_uniqueIN4node9inspector8protocol2IO20DomainDispatcherImplEJPN5crdtp15FrontendChannelERPNS3_7BackendEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_: argument 0"}
-!44 = distinct !{null, null}
-!45 = !{i64 7365333532751999233}
-!46 = !{!43}
-!47 = !{i64 5992570141449958564}
-!48 = !{i64 7392535573819287852}
-!49 = distinct !{null}
-!50 = !{i64 -227505617863360783}
-!51 = distinct !{null, null, null}
-!52 = !{i64 6083891679337974494}
-!53 = !{i64 -8080989489565112754}
-!54 = !{i64 -8055393726775635214}
-!55 = !{i64 -4386048328211874542}
-!56 = !{i64 -5882562582967561513}
-!57 = !{i64 4553672851934387428}
+!15 = !{i64 6466402419459672156}
+!16 = !{i64 -3353770099751466599}
+!17 = !{i64 7754235536872959160}
+!18 = !{i64 4902417751646923624}
+!19 = !{i64 -2491660739867503700}
+!20 = !{i64 -2038500014646957912}
+!21 = !{i64 -7488069838081867763}
+!22 = !{i64 312078575800482515}
+!23 = !{i64 6463133899847431189}
+!24 = !{i64 2231269204007573583}
+!25 = !{i64 4395303557004184269}
+!26 = !{i64 -6508613733022662815}
+!27 = !{i64 -4887940092632446174}
+!28 = !{i64 2703248937113260895}
+!29 = !{i64 -4834988059435971327}
+!30 = !{i64 -3624536183467460860}
+!31 = !{i64 -3796643796840746463}
+!32 = !{!"branch_weights", i32 1, i32 1048575}
+!33 = !{}
+!34 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!35 = !{i64 -86558405675182401}
+!36 = !{i64 9012053772591737405}
+!37 = distinct !{!37, !39}
+!38 = !{i64 7884157891881994619}
+!39 = !{!"llvm.loop.mustprogress"}
+!40 = !{i64 -6253092589780435820}
+!41 = !{i8 0, i8 2}
+!42 = !{i64 -8175777839666968019}
+!43 = distinct !{!43, i1 true, !"_ZSt11make_uniqueIN4node9inspector8protocol2IO20DomainDispatcherImplEJPN5crdtp15FrontendChannelERPNS3_7BackendEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_"}
+!44 = distinct !{!44, !43, !"_ZSt11make_uniqueIN4node9inspector8protocol2IO20DomainDispatcherImplEJPN5crdtp15FrontendChannelERPNS3_7BackendEEENSt8__detail9_MakeUniqIT_E15__single_objectEDpOT0_: argument 0"}
+!45 = distinct !{null, null}
+!46 = !{i64 7365333532751999233}
+!47 = !{!44}
+!48 = !{i64 5992570141449958564}
+!49 = !{i64 7392535573819287852}
+!50 = distinct !{null}
+!51 = !{i64 -227505617863360783}
+!52 = distinct !{null, null, null}
+!53 = !{i64 6083891679337974494}
+!54 = !{i64 -8080989489565112754}
+!55 = !{i64 -8055393726775635214}
+!56 = !{i64 -4386048328211874542}
+!57 = !{i64 -5882562582967561513}
+!58 = !{i64 4553672851934387428}
 end_hunk_0

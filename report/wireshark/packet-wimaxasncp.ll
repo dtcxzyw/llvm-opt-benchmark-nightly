@@ -31,7 +31,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.10 = private unnamed_addr constant [4 x i8] c"eap\00", align 1
 @eap_handle = internal unnamed_addr global ptr null, align 8
 @.str.11 = private unnamed_addr constant [9 x i8] c"udp.port\00", align 1
-@.str.12 = private constant [8 x i8] c"Unknown\00", align 1
+@.str.12 = private unnamed_addr constant [8 x i8] c"Unknown\00", align 1
 @.str.13 = private unnamed_addr constant [34 x i8] c"TLV: %s[%u] %s[%d] %s (since %u)\0A\00", align 1
 @.str.14 = private unnamed_addr constant [2 x i8] c"-\00", align 1
 @.str.15 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
@@ -64,6 +64,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.42 = private unnamed_addr constant [31 x i8] c"WIMAXASNCP_TLV_VENDOR_SPECIFIC\00", align 1
 @wimaxasncp_decode_type_vals = internal constant [28 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 0, [4 x i8] zeroinitializer, ptr @.str.16 }, { i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.17 }, { i32, [4 x i8], ptr } { i32 2, [4 x i8] zeroinitializer, ptr @.str.18 }, { i32, [4 x i8], ptr } { i32 3, [4 x i8] zeroinitializer, ptr @.str.19 }, { i32, [4 x i8], ptr } { i32 4, [4 x i8] zeroinitializer, ptr @.str.20 }, { i32, [4 x i8], ptr } { i32 5, [4 x i8] zeroinitializer, ptr @.str.21 }, { i32, [4 x i8], ptr } { i32 6, [4 x i8] zeroinitializer, ptr @.str.22 }, { i32, [4 x i8], ptr } { i32 7, [4 x i8] zeroinitializer, ptr @.str.23 }, { i32, [4 x i8], ptr } { i32 8, [4 x i8] zeroinitializer, ptr @.str.24 }, { i32, [4 x i8], ptr } { i32 9, [4 x i8] zeroinitializer, ptr @.str.25 }, { i32, [4 x i8], ptr } { i32 10, [4 x i8] zeroinitializer, ptr @.str.26 }, { i32, [4 x i8], ptr } { i32 11, [4 x i8] zeroinitializer, ptr @.str.27 }, { i32, [4 x i8], ptr } { i32 12, [4 x i8] zeroinitializer, ptr @.str.28 }, { i32, [4 x i8], ptr } { i32 13, [4 x i8] zeroinitializer, ptr @.str.29 }, { i32, [4 x i8], ptr } { i32 14, [4 x i8] zeroinitializer, ptr @.str.30 }, { i32, [4 x i8], ptr } { i32 15, [4 x i8] zeroinitializer, ptr @.str.31 }, { i32, [4 x i8], ptr } { i32 16, [4 x i8] zeroinitializer, ptr @.str.32 }, { i32, [4 x i8], ptr } { i32 17, [4 x i8] zeroinitializer, ptr @.str.33 }, { i32, [4 x i8], ptr } { i32 18, [4 x i8] zeroinitializer, ptr @.str.34 }, { i32, [4 x i8], ptr } { i32 19, [4 x i8] zeroinitializer, ptr @.str.35 }, { i32, [4 x i8], ptr } { i32 20, [4 x i8] zeroinitializer, ptr @.str.36 }, { i32, [4 x i8], ptr } { i32 21, [4 x i8] zeroinitializer, ptr @.str.37 }, { i32, [4 x i8], ptr } { i32 22, [4 x i8] zeroinitializer, ptr @.str.38 }, { i32, [4 x i8], ptr } { i32 23, [4 x i8] zeroinitializer, ptr @.str.39 }, { i32, [4 x i8], ptr } { i32 24, [4 x i8] zeroinitializer, ptr @.str.40 }, { i32, [4 x i8], ptr } { i32 25, [4 x i8] zeroinitializer, ptr @.str.41 }, { i32, [4 x i8], ptr } { i32 26, [4 x i8] zeroinitializer, ptr @.str.42 }, { i32, [4 x i8], ptr } zeroinitializer], align 16
 @.str.44 = private unnamed_addr constant [15 x i8] c"\09Enum: %s[%u]\0A\00", align 1
+@dissect_wimaxasncp.unknown = internal constant [8 x i8] c"Unknown\00", align 1
 @.str.45 = private unnamed_addr constant [6 x i8] c"WiMAX\00", align 1
 @hf_wimaxasncp_version = internal global i32 0, align 4
 @.str.46 = private unnamed_addr constant [19 x i8] c"wimaxasncp.version\00", align 1
@@ -466,13 +467,13 @@ bb.s:                                             ; preds = %._crit_edge.i96
 match_ver_value_string.exit100:                   ; preds = %bb.s, %._crit_edge.i96, %bb.m
   %i.bd = phi ptr [ null, %bb.m ], [ %i.bc, %bb.s ], [ null, %._crit_edge.i96 ] ; 2 uses
   %i.be = icmp eq ptr %i.bd, null
-  %spec.store.select = select i1 %i.be, ptr @.str.12, ptr %i.bd ; 3 uses
+  %spec.store.select = select i1 %i.be, ptr @dissect_wimaxasncp.unknown, ptr %i.bd ; 3 uses
   %i.bf = load i32, ptr @hf_wimaxasncp_message_type, align 4
   %i.bg = zext i8 %i.ag to i32                    ; 2 uses
   %i.bh = tail call ptr (ptr, i32, ptr, i32, i32, i32, ptr, ...) @proto_tree_add_uint_format_value(ptr noundef %.082106, i32 noundef %i.bf, ptr noundef %0, i32 noundef 3, i32 noundef 1, i32 noundef %i.bg, ptr noundef @.str.50, ptr noundef nonnull %spec.store.select) ; 2 uses
   %i.bi = and i32 %i.bg, 31                       ; 2 uses
   tail call void (ptr, ptr, ...) @proto_item_append_text(ptr noundef %i.bh, ptr noundef @.str.51, i32 noundef %i.bi)
-  %i.bj = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %spec.store.select, ptr noundef dereferenceable(8) @.str.12) #11
+  %i.bj = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %spec.store.select, ptr noundef dereferenceable(8) @dissect_wimaxasncp.unknown) #11
   %i.bk = icmp eq i32 %i.bj, 0
   br i1 %i.bk, label %bb.t, label %bb.u
 

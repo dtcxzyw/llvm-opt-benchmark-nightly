@@ -81,7 +81,7 @@ target triple = "x86_64-pc-linux-gnu"
 @ett_btsnoop_flags = internal global i32 0, align 4
 @.str.40 = private unnamed_addr constant [31 x i8] c"Symbian OS BTSNOOP File Format\00", align 1
 @.str.41 = private unnamed_addr constant [8 x i8] c"BTSNOOP\00", align 1
-@.str.42 = private constant [8 x i8] c"btsnoop\00", align 1
+@.str.42 = private unnamed_addr constant [8 x i8] c"btsnoop\00", align 1
 @proto_btsnoop = internal unnamed_addr global i32 0, align 4
 @btsnoop_handle = internal unnamed_addr global ptr null, align 8
 @.str.43 = private unnamed_addr constant [8 x i8] c"version\00", align 1
@@ -112,6 +112,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.64 = private unnamed_addr constant [9 x i8] c"Received\00", align 1
 @.str.65 = private unnamed_addr constant [5 x i8] c"Sent\00", align 1
 @flags_direction_vals = internal constant [3 x { i32, [4 x i8], ptr }] [{ i32, [4 x i8], ptr } { i32 0, [4 x i8] zeroinitializer, ptr @.str.64 }, { i32, [4 x i8], ptr } { i32 1, [4 x i8] zeroinitializer, ptr @.str.65 }, { i32, [4 x i8], ptr } zeroinitializer], align 16
+@dissect_btsnoop.magic = internal constant [8 x i8] c"btsnoop\00", align 1
 @dissect_btsnoop.frame_number = internal unnamed_addr global i32 1, align 4
 @.str.67 = private unnamed_addr constant [4 x i8] c" %u\00", align 1
 
@@ -159,7 +160,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #3
-  %i.c = tail call i32 @tvb_memeql(ptr noundef %0, i32 noundef 0, ptr noundef @.str.42, i64 noundef 8)
+  %i.c = tail call i32 @tvb_memeql(ptr noundef %0, i32 noundef 0, ptr noundef @dissect_btsnoop.magic, i64 noundef 8)
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.b, label %.loopexit
 

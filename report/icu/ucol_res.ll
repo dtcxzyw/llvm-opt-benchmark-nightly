@@ -67,7 +67,7 @@ $_ZTSN6icu_788CacheKeyINS_19CollationCacheEntryEEE = comdat any
 @.str.2 = private unnamed_addr constant [9 x i8] c"UCARules\00", align 1
 @_ZN6icu_7812_GLOBAL__N_115rootRulesLengthE = internal global i32 0, align 4
 @_ZN6icu_7812_GLOBAL__N_19rootRulesE = internal unnamed_addr global ptr null, align 8
-@.str.3 = private constant [11 x i8] c"collations\00", align 1
+@.str.3 = private unnamed_addr constant [11 x i8] c"collations\00", align 1
 @.str.4 = private unnamed_addr constant [9 x i8] c"Sequence\00", align 1
 @.str.5 = private unnamed_addr constant [10 x i8] c"collation\00", align 1
 @.str.6 = private unnamed_addr constant [8 x i8] c"default\00", align 1
@@ -76,6 +76,7 @@ $_ZTSN6icu_788CacheKeyINS_19CollationCacheEntryEEE = comdat any
 @.str.9 = private unnamed_addr constant [15 x i8] c"%%CollationBin\00", align 1
 @.str.10 = private unnamed_addr constant [19 x i8] c"collations/default\00", align 1
 @_ZL8KEYWORDS = internal constant [1 x ptr] [ptr @.str.5], align 8
+@_ZL13RESOURCE_NAME = internal constant [11 x i8] c"collations\00", align 1
 @_ZL20defaultKeywordValues = internal unnamed_addr constant %struct.UEnumeration { ptr null, ptr null, ptr @ulist_close_keyword_values_iterator_78, ptr @ulist_count_keyword_values_78, ptr @uenum_unextDefault_78, ptr @ulist_next_keyword_value_78, ptr @ulist_reset_keyword_values_iterator_78 }, align 8
 @_ZN6icu_7812_GLOBAL__N_116gInitOnceUcolResE = internal global { { i32 }, i32 } zeroinitializer, align 4
 @_ZTVN6icu_7819CollationCacheEntryE = external constant { [5 x ptr] }, align 8
@@ -478,7 +479,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
-  %i.e = tail call ptr @ures_getKeywordValues_78(ptr noundef nonnull @.str, ptr noundef nonnull @.str.3, ptr noundef nonnull %1)
+  %i.e = tail call ptr @ures_getKeywordValues_78(ptr noundef nonnull @.str, ptr noundef nonnull @_ZL13RESOURCE_NAME, ptr noundef nonnull %1)
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.a, %bb.e, %bb.d
@@ -512,7 +513,7 @@ bb.c:                                             ; preds = %bb.a
   store ptr %i.b, ptr %i.d, align 8, !tbaa !51
   %i.e = getelementptr inbounds nuw i8, ptr %5, i64 16
   store i8 0, ptr %i.e, align 8, !tbaa !52
-  invoke void @ures_getAllItemsWithFallback_78(ptr noundef %i.a, ptr noundef nonnull @.str.3, ptr noundef nonnull align 8 dereferenceable(8) %5, ptr noundef nonnull align 4 dereferenceable(4) %3)
+  invoke void @ures_getAllItemsWithFallback_78(ptr noundef %i.a, ptr noundef nonnull @_ZL13RESOURCE_NAME, ptr noundef nonnull align 8 dereferenceable(8) %5, ptr noundef nonnull align 4 dereferenceable(4) %3)
           to label %bb.d unwind label %bb.h
 
 bb.d:                                             ; preds = %bb.c

@@ -205,21 +205,22 @@ bb.s:                                             ; preds = %.loopexit151
   %i.ev = add nuw i32 %i.es, 1
   %i.ew = zext nneg i32 %i.ei to i64
   %i.ex = add nsw i64 %i.ew, -1
-  %i.ey = zext nneg i32 %. to i64
+  %6 = add nuw nsw i32 %., 1
+  %i.ey = zext nneg i32 %6 to i64
   %wide.trip.count = zext i32 %i.ev to i64
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader.preheader, %._crit_edge
   %i.ez = phi ptr [ %i.ec, %.preheader.preheader ], [ %i.hn, %._crit_edge ]
-  %indvars.iv215 = phi i64 [ %i.ex, %.preheader.preheader ], [ %indvars.iv.next216, %._crit_edge ] ; 6 uses
+  %indvars.iv215 = phi i64 [ %i.ex, %.preheader.preheader ], [ %indvars.iv.next216, %._crit_edge ] ; 5 uses
   %i.fa = trunc nuw nsw i64 %indvars.iv215 to i32
   %i.fb = trunc nuw nsw i64 %indvars.iv215 to i32
   br label %bb.t
 
 ._crit_edge:                                      ; preds = %_ZNSt6vectorIiSaIiEE6insertEN9__gnu_cxx17__normal_iteratorIPKiS1_EERS4_.exit114
-  %indvars.iv.next216 = add nuw nsw i64 %indvars.iv215, 1
-  %.not74.not = icmp slt i64 %indvars.iv215, %i.ey
-  br i1 %.not74.not, label %.preheader, label %.loopexit147.loopexit, !llvm.loop !247
+  %indvars.iv.next216 = add nuw nsw i64 %indvars.iv215, 1 ; 2 uses
+  %exitcond219.not = icmp eq i64 %indvars.iv.next216, %i.ey
+  br i1 %exitcond219.not, label %.loopexit147.loopexit, label %.preheader, !llvm.loop !247
 
 bb.t:                                             ; preds = %.preheader, %_ZNSt6vectorIiSaIiEE6insertEN9__gnu_cxx17__normal_iteratorIPKiS1_EERS4_.exit114
   %i.fc = phi ptr [ %i.ez, %.preheader ], [ %i.hn, %_ZNSt6vectorIiSaIiEE6insertEN9__gnu_cxx17__normal_iteratorIPKiS1_EERS4_.exit114 ] ; 2 uses
@@ -622,20 +623,21 @@ _ZNSt5queueIiSt5dequeIiSaIiEEE3popEv.exit432:     ; preds = %bb.ax, %bb.ay
   %i.py = add nuw i32 %i.pv, 1
   %i.pz = zext nneg i32 %i.pl to i64
   %i.qa = add nsw i64 %i.pz, -1
-  %i.qb = zext nneg i32 %. to i64
+  %21 = add nuw nsw i32 %., 1
+  %i.qb = zext nneg i32 %21 to i64
   %wide.trip.count1273 = zext i32 %i.py to i64
   br label %.preheader1040
 
 .preheader1040:                                   ; preds = %.preheader1040.preheader, %._crit_edge1112
-  %indvars.iv1275 = phi i64 [ %i.qa, %.preheader1040.preheader ], [ %indvars.iv.next1276, %._crit_edge1112 ] ; 8 uses
+  %indvars.iv1275 = phi i64 [ %i.qa, %.preheader1040.preheader ], [ %indvars.iv.next1276, %._crit_edge1112 ] ; 7 uses
   %i.qc = trunc nuw nsw i64 %indvars.iv1275 to i32 ; 3 uses
   %i.qd = sitofp i32 %i.qc to float
   br label %bb.az
 
 ._crit_edge1112:                                  ; preds = %bb.da
-  %indvars.iv.next1276 = add nuw nsw i64 %indvars.iv1275, 1
-  %.not354.not = icmp slt i64 %indvars.iv1275, %i.qb
-  br i1 %.not354.not, label %.preheader1040, label %.loopexit1045, !llvm.loop !257
+  %indvars.iv.next1276 = add nuw nsw i64 %indvars.iv1275, 1 ; 2 uses
+  %exitcond1279.not = icmp eq i64 %indvars.iv.next1276, %i.qb
+  br i1 %exitcond1279.not, label %.loopexit1045, label %.preheader1040, !llvm.loop !257
 
 bb.az:                                            ; preds = %.preheader1040, %bb.da
   %indvars.iv1270 = phi i64 [ %i.px, %.preheader1040 ], [ %indvars.iv.next1271, %bb.da ] ; 9 uses
@@ -1038,20 +1040,21 @@ bb.df:                                            ; preds = %bb.de
   %i.aiz = add nuw i32 %i.aiw, 1
   %i.aja = zext nneg i32 %i.aim to i64
   %i.ajb = add nsw i64 %i.aja, -1
-  %i.ajc = zext nneg i32 %.376 to i64
+  %22 = add nuw nsw i32 %.376, 1
+  %i.ajc = zext nneg i32 %22 to i64
   %wide.trip.count1286 = zext i32 %i.aiz to i64
   br label %.preheader1033
 
 .preheader1033:                                   ; preds = %.preheader1033.preheader, %._crit_edge1143
-  %indvars.iv1288 = phi i64 [ %i.ajb, %.preheader1033.preheader ], [ %indvars.iv.next1289, %._crit_edge1143 ] ; 7 uses
+  %indvars.iv1288 = phi i64 [ %i.ajb, %.preheader1033.preheader ], [ %indvars.iv.next1289, %._crit_edge1143 ] ; 6 uses
   %i.ajd = trunc nuw nsw i64 %indvars.iv1288 to i32
   %i.aje = trunc nuw nsw i64 %indvars.iv1288 to i32
   br label %bb.dg
 
 ._crit_edge1143:                                  ; preds = %_ZNSt6vectorIiSaIiEE6insertEN9__gnu_cxx17__normal_iteratorIPKiS1_EERS4_.exit491
-  %indvars.iv.next1289 = add nuw nsw i64 %indvars.iv1288, 1
-  %.not339.not = icmp slt i64 %indvars.iv1288, %i.ajc
-  br i1 %.not339.not, label %.preheader1033, label %.loopexit1035.loopexit, !llvm.loop !263
+  %indvars.iv.next1289 = add nuw nsw i64 %indvars.iv1288, 1 ; 2 uses
+  %exitcond1294.not = icmp eq i64 %indvars.iv.next1289, %i.ajc
+  br i1 %exitcond1294.not, label %.loopexit1035.loopexit, label %.preheader1033, !llvm.loop !263
 
 bb.dg:                                            ; preds = %.preheader1033, %_ZNSt6vectorIiSaIiEE6insertEN9__gnu_cxx17__normal_iteratorIPKiS1_EERS4_.exit491
   %indvars.iv1283 = phi i64 [ %i.aiy, %.preheader1033 ], [ %indvars.iv.next1284, %_ZNSt6vectorIiSaIiEE6insertEN9__gnu_cxx17__normal_iteratorIPKiS1_EERS4_.exit491 ] ; 6 uses

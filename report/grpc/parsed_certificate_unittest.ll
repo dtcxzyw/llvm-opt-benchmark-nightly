@@ -202,7 +202,7 @@ $_ZN4bssl20kInhibitAnyPolicyOidE = comdat any
 @_ZTTNSt7__cxx1118basic_stringstreamIcSt11char_traitsIcESaIcEEE = external unnamed_addr constant [10 x ptr], align 8
 @_ZTVNSt7__cxx1115basic_stringbufIcSt11char_traitsIcESaIcEEE = external constant { [16 x ptr] }, align 8
 @_ZTVSt15basic_streambufIcSt11char_traitsIcEE = external constant { [16 x ptr] }, align 8
-@.str.125 = private constant [1 x i8] zeroinitializer, align 1
+@.str.125 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @__libc_single_threaded = external local_unnamed_addr global i8, align 1
 @_ZTVN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_147ParsedCertificateTest_ExtensionNotCritical_TestEEE = internal constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_147ParsedCertificateTest_ExtensionNotCritical_TestEEE, ptr @_ZN7testing8internal15TestFactoryBaseD2Ev, ptr @_ZN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_147ParsedCertificateTest_ExtensionNotCritical_TestEED0Ev, ptr @_ZN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_147ParsedCertificateTest_ExtensionNotCritical_TestEE10CreateTestEv] }, align 8
 @_ZTIN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_147ParsedCertificateTest_ExtensionNotCritical_TestEEE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_147ParsedCertificateTest_ExtensionNotCritical_TestEEE, ptr @_ZTIN7testing8internal15TestFactoryBaseE }, align 8
@@ -605,6 +605,7 @@ begin_hunk_1
 @_ZTIN4bssl12_GLOBAL__N_143ParsedCertificateTest_SerialNumberZero_TestE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN4bssl12_GLOBAL__N_143ParsedCertificateTest_SerialNumberZero_TestE, ptr @_ZTIN7testing4TestE }, align 8
 @_ZTSN4bssl12_GLOBAL__N_143ParsedCertificateTest_SerialNumberZero_TestE = internal constant [67 x i8] c"N4bssl12_GLOBAL__N_143ParsedCertificateTest_SerialNumberZero_TestE\00", align 1
 @.str.248 = private unnamed_addr constant [16 x i8] c"serial_zero.pem\00", align 1
+@_ZZN4bssl12_GLOBAL__N_143ParsedCertificateTest_SerialNumberZero_Test8TestBodyEvE15expected_serial = internal constant [1 x i8] zeroinitializer, align 1
 @_ZTVN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEEE = internal constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEEE, ptr @_ZN7testing8internal15TestFactoryBaseD2Ev, ptr @_ZN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEED0Ev, ptr @_ZN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEE10CreateTestEv] }, align 8
 @_ZTIN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEEE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEEE, ptr @_ZTIN7testing8internal15TestFactoryBaseE }, align 8
 @_ZTSN7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEEE = internal constant [104 x i8] c"N7testing8internal15TestFactoryImplIN4bssl12_GLOBAL__N_142ParsedCertificateTest_SerialNotNumber_TestEEE\00", align 1
@@ -1007,14 +1008,14 @@ bb.o:                                             ; preds = %_ZNSt7__cxx1112basi
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #20
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #20
-  store ptr @.str.125, ptr %9, align 8
+  store ptr @_ZZN4bssl12_GLOBAL__N_143ParsedCertificateTest_SerialNumberZero_Test8TestBodyEvE15expected_serial, ptr %9, align 8
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %9, i64 8
   store i64 1, ptr %.sroa.2.0..sroa_idx.i, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %i.h, i64 88 ; 2 uses
   %.sroa.0.0.copyload.i.i = load ptr, ptr %i.at, align 8, !noalias !334
   %.sroa.2.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 96
   %.sroa.2.0.copyload.i.i = load i64, ptr %.sroa.2.0..sroa_idx.i.i, align 8, !noalias !334
-  %i.au = invoke noundef zeroext i1 @_ZN4bssl3dereqENS0_5InputES1_(ptr nonnull @.str.125, i64 1, ptr %.sroa.0.0.copyload.i.i, i64 %.sroa.2.0.copyload.i.i)
+  %i.au = invoke noundef zeroext i1 @_ZN4bssl3dereqENS0_5InputES1_(ptr nonnull @_ZZN4bssl12_GLOBAL__N_143ParsedCertificateTest_SerialNumberZero_Test8TestBodyEvE15expected_serial, i64 1, ptr %.sroa.0.0.copyload.i.i, i64 %.sroa.2.0.copyload.i.i)
           to label %.noexc41 unwind label %bb.r, !noalias !334
 
 .noexc41:                                         ; preds = %bb.o

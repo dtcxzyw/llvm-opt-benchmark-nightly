@@ -204,6 +204,7 @@ $_ZZN5boost4urls6detail13parse_encodedINS0_7grammar22implementation_defined11cha
 $_ZZNK5boost4urls6detail16fmt_token_rule_tINS0_7grammar22implementation_defined13digit_chars_tEE5parseERPKcS8_E11loc__LINE__ = comdat any
 
 @_ZN5boost4urls6detailL10user_charsE = internal constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122219008, i64 2139094272, i64 4286529024, i64 1069512192] }, align 8
+@_ZN5boost4urls6detailL14password_charsE = internal constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122219008, i64 2139094272, i64 4286545408, i64 1069512192] }, align 8
 @_ZN5boost4urls6detailL11lhost_charsE = internal constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122219008, i64 2139094272, i64 4286545408, i64 1069512192] }, align 8
 @_ZN5boost4urls6detailL10host_charsE = internal constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122219008, i64 2139094272, i64 4286529024, i64 1069512192] }, align 8
 @_ZN5boost4urls6detailL10path_charsE = internal constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122284544, i64 2139094272, i64 4286545408, i64 1069514240] }, align 8
@@ -272,7 +273,7 @@ $_ZZNK5boost4urls6detail16fmt_token_rule_tINS0_7grammar22implementation_defined1
 @.str.29 = private unnamed_addr constant [91 x i8] c"/opt-bench/work/boost/boost/libs/url/include/boost/url/rfc/detail/impl/ipv6_addrz_rule.hpp\00", align 1
 @_ZN5boost4urlsL16unreserved_charsE = internal unnamed_addr constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122215424, i64 2139060224, i64 4286527488, i64 1069494272] }, align 8
 @_ZZNK5boost4urls6detail17ipv6_addrz_rule_t5parseERPKcS4_E11loc__LINE___0 = linkonce_odr hidden constant %"struct.boost::source_location" { ptr @.str.29, ptr @.str.7, i32 62, i32 36 }, comdat, align 8
-@__const._ZNK5boost4urls6detail16ipvfuture_rule_t5parseERPKcS4_.minor_chars = private constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122219008, i64 2139094272, i64 4286545408, i64 1069512192] }, align 8
+@__const._ZNK5boost4urls6detail16ipvfuture_rule_t5parseERPKcS4_.minor_chars = private unnamed_addr constant %"class.boost::urls::grammar::lut_chars" { [4 x i64] [i64 2122219008, i64 2139094272, i64 4286545408, i64 1069512192] }, align 8
 @_ZZNK5boost4urls7grammar22implementation_defined12token_rule_tINS2_14hexdig_chars_tEE5parseERPKcS7_E11loc__LINE__ = linkonce_odr hidden constant %"struct.boost::source_location" { ptr @.str.30, ptr @.str.7, i32 34, i32 29 }, comdat, align 8
 @.str.30 = private unnamed_addr constant [83 x i8] c"/opt-bench/work/boost/boost/libs/url/include/boost/url/grammar/impl/token_rule.hpp\00", align 1
 @_ZZNK5boost4urls7grammar22implementation_defined12token_rule_tINS2_14hexdig_chars_tEE5parseERPKcS7_E11loc__LINE___0 = linkonce_odr hidden constant %"struct.boost::source_location" { ptr @.str.30, ptr @.str.7, i32 41, i32 24 }, comdat, align 8
@@ -456,7 +457,7 @@ bb.f:                                             ; preds = %bb.e
   store ptr %.sroa.0103.0.copyload, ptr %12, align 8, !tbaa !16
   store ptr %i.y, ptr %i.b, align 8, !tbaa !16
   store i64 %i.x, ptr %i.c, align 8, !tbaa !12
-  %i.z = call noundef i64 @_ZN5boost4urls6detail12pct_vmeasureERKNS0_7grammar9lut_charsERNS1_20format_parse_contextERNS1_15measure_contextE(ptr noundef nonnull align 8 dereferenceable(32) @__const._ZNK5boost4urls6detail16ipvfuture_rule_t5parseERPKcS4_.minor_chars, ptr noundef nonnull align 8 dereferenceable(24) %12, ptr noundef nonnull align 8 dereferenceable(24) %13)
+  %i.z = call noundef i64 @_ZN5boost4urls6detail12pct_vmeasureERKNS0_7grammar9lut_charsERNS1_20format_parse_contextERNS1_15measure_contextE(ptr noundef nonnull align 8 dereferenceable(32) @_ZN5boost4urls6detailL14password_charsE, ptr noundef nonnull align 8 dereferenceable(24) %12, ptr noundef nonnull align 8 dereferenceable(24) %13)
   store i64 0, ptr %i.d, align 8, !tbaa !175
   br label %bb.g
 
@@ -859,7 +860,7 @@ _ZN5boost4urls8url_base17set_password_implEmRNS1_4op_tE.exit: ; preds = %bb.aq, 
   store ptr %i.iq, ptr %i.b, align 8, !tbaa !16
   store i64 %i.ip, ptr %i.c, align 8, !tbaa !12
   store ptr %.0.i207, ptr %i.du, align 8, !tbaa !183
-  %i.ir = invoke noundef ptr @_ZN5boost4urls6detail11pct_vformatERKNS0_7grammar9lut_charsERNS1_20format_parse_contextERNS1_14format_contextE(ptr noundef nonnull align 8 dereferenceable(32) @__const._ZNK5boost4urls6detail16ipvfuture_rule_t5parseERPKcS4_.minor_chars, ptr noundef nonnull align 8 dereferenceable(24) %12, ptr noundef nonnull align 8 dereferenceable(24) %16)
+  %i.ir = invoke noundef ptr @_ZN5boost4urls6detail11pct_vformatERKNS0_7grammar9lut_charsERNS1_20format_parse_contextERNS1_14format_contextE(ptr noundef nonnull align 8 dereferenceable(32) @_ZN5boost4urls6detailL14password_charsE, ptr noundef nonnull align 8 dereferenceable(24) %12, ptr noundef nonnull align 8 dereferenceable(24) %16)
           to label %bb.ar unwind label %bb.dy
 
 bb.ar:                                            ; preds = %_ZN5boost4urls8url_base17set_password_implEmRNS1_4op_tE.exit

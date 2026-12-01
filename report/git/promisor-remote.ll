@@ -22,6 +22,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.3 = private unnamed_addr constant [5 x i8] c",%s=\00", align 1
 @promisor_field_url = internal constant [4 x i8] c"url\00", align 1
 @promisor_field_filter = internal constant [19 x i8] c"partialCloneFilter\00", align 16
+@promisor_field_token = internal constant [6 x i8] c"token\00", align 1
 @.str.4 = private unnamed_addr constant [2 x i8] c";\00", align 1
 @.str.5 = private unnamed_addr constant [40 x i8] c"accepted promisor remote '%s' not found\00", align 1
 @.str.6 = private unnamed_addr constant [56 x i8] c"promisor remote '%s' advertised invalid filter '%s': %s\00", align 1
@@ -79,7 +80,7 @@ target triple = "x86_64-pc-linux-gnu"
 @fields_stored.initialized = internal unnamed_addr global i1 false, align 4
 @.str.49 = private unnamed_addr constant [21 x i8] c"promisor.storeFields\00", align 1
 @.str.50 = private unnamed_addr constant [7 x i8] c"filter\00", align 1
-@.str.51 = private constant [6 x i8] c"token\00", align 1
+@.str.51 = private unnamed_addr constant [6 x i8] c"token\00", align 1
 @__const.valid_filter.filter_opts = private unnamed_addr constant { %struct.strbuf, i32, i8, [3 x i8], ptr, i64, i64, i32, [4 x i8], i64, i64, ptr } { %struct.strbuf { i64 0, i64 0, ptr @strbuf_slopbuf }, i32 0, i8 0, [3 x i8] zeroinitializer, ptr null, i64 0, i64 0, i32 0, [4 x i8] zeroinitializer, i64 0, i64 0, ptr null }, align 8
 @__const.valid_filter.err = private unnamed_addr constant %struct.strbuf { i64 0, i64 0, ptr @strbuf_slopbuf }, align 8
 @.str.52 = private unnamed_addr constant [59 x i8] c"invalid filter '%s' for remote '%s' will not be stored: %s\00", align 1
@@ -482,7 +483,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h
   br i1 %.not18, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %1, ptr noundef nonnull @.str.3, ptr noundef nonnull @.str.51) #15
+  call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %1, ptr noundef nonnull @.str.3, ptr noundef nonnull @promisor_field_token) #15
   %i.al = load ptr, ptr %i.aj, align 8, !tbaa !69
   call void @strbuf_addstr_urlencode(ptr noundef nonnull %1, ptr noundef %i.al, ptr noundef nonnull @allow_unsanitized) #15
   br label %bb.l
@@ -674,7 +675,7 @@ bb.k:                                             ; preds = %bb.j
   br i1 %.not.i.i22, label %set_one_field.exit.i, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.az = call i32 @strcasecmp(ptr noundef %i.ax, ptr noundef nonnull @.str.51) #16
+  %i.az = call i32 @strcasecmp(ptr noundef %i.ax, ptr noundef nonnull @promisor_field_token) #16
   %.not7.i.i = icmp eq i32 %i.az, 0
   br i1 %.not7.i.i, label %set_one_field.exit.i, label %bb.m
 
@@ -1077,7 +1078,7 @@ fields_checked.exit.i15:                          ; preds = %fields_from_config.
   br i1 %.not40.us.not.i, label %bb.bn, label %bb.bm
 
 bb.bm:                                            ; preds = %.lr.ph.split
-  %i.fu = call i32 @strcasecmp(ptr noundef %i.fs, ptr noundef nonnull @.str.51) #16
+  %i.fu = call i32 @strcasecmp(ptr noundef %i.fs, ptr noundef nonnull @promisor_field_token) #16
   %.not41.us.i = icmp eq i32 %i.fu, 0
   br i1 %.not41.us.i, label %.thread, label %should_accept_remote.exit.thread.i
 
@@ -1109,7 +1110,7 @@ bb.bo:                                            ; preds = %.lr.ph78.us.i
   br i1 %.not12.i52.us96.i, label %match_field_against_config.exit58.thread.us100.i, label %bb.bp
 
 bb.bp:                                            ; preds = %bb.bo
-  %i.gb = call i32 @strcasecmp(ptr noundef readonly %i.fs, ptr noundef nonnull @.str.51) #16
+  %i.gb = call i32 @strcasecmp(ptr noundef readonly %i.fs, ptr noundef nonnull @promisor_field_token) #16
   %.not13.i53.us97.i = icmp eq i32 %i.gb, 0
   br i1 %.not13.i53.us97.i, label %match_field_against_config.exit58.us98.i, label %match_field_against_config.exit58.thread.us100.i
 
@@ -1134,7 +1135,7 @@ match_field_against_config.exit58.thread.us100.i: ; preds = %match_field_against
   br i1 %.not12.i52.us.us.i, label %match_field_against_config.exit58.thread.us.us.i, label %bb.bq
 
 bb.bq:                                            ; preds = %.lr.ph80.us.i
-  %i.gj = call i32 @strcasecmp(ptr noundef readonly %i.fs, ptr noundef nonnull @.str.51) #16
+  %i.gj = call i32 @strcasecmp(ptr noundef readonly %i.fs, ptr noundef nonnull @promisor_field_token) #16
   %.not13.i53.us.us.i = icmp eq i32 %i.gj, 0
   br i1 %.not13.i53.us.us.i, label %match_field_against_config.exit58.us.us.i, label %match_field_against_config.exit58.thread.us.us.i
 
@@ -1169,7 +1170,7 @@ bb.br:                                            ; preds = %.sink.split.i.i
   br i1 %.not40.i, label %bb.bs, label %bb.bt
 
 bb.bs:                                            ; preds = %.lr.ph.i17
-  %i.gt = call i32 @strcasecmp(ptr noundef %i.gr, ptr noundef nonnull @.str.51) #16
+  %i.gt = call i32 @strcasecmp(ptr noundef %i.gr, ptr noundef nonnull @promisor_field_token) #16
   %.not41.i = icmp eq i32 %i.gt, 0
   br i1 %.not41.i, label %bb.bt, label %should_accept_remote.exit.thread.i
 
@@ -1191,7 +1192,7 @@ bb.bv:                                            ; preds = %bb.bu
   br i1 %.not12.i.i, label %should_accept_remote.exit.thread.i, label %bb.bw
 
 bb.bw:                                            ; preds = %bb.bv
-  %i.gw = call i32 @strcasecmp(ptr noundef readonly %i.gr, ptr noundef nonnull @.str.51) #16
+  %i.gw = call i32 @strcasecmp(ptr noundef readonly %i.gr, ptr noundef nonnull @promisor_field_token) #16
   %.not13.i.i = icmp eq i32 %i.gw, 0
   br i1 %.not13.i.i, label %.sink.split.i.i, label %should_accept_remote.exit.thread.i
 
@@ -1247,7 +1248,7 @@ store_info_new.exit.i:                            ; preds = %fields_from_config.
   %i.hg = getelementptr inbounds nuw i8, ptr %i.hc, i64 48
   %i.hh = zext i1 %i.hf to i8
   store i8 %i.hh, ptr %i.hg, align 8, !tbaa !91
-  %i.hi = call ptr @string_list_lookup(ptr noundef nonnull @fields_stored.fields_list, ptr noundef nonnull @.str.51) #15
+  %i.hi = call ptr @string_list_lookup(ptr noundef nonnull @fields_stored.fields_list, ptr noundef nonnull @promisor_field_token) #15
   %i.hj = icmp ne ptr %i.hi, null
   %i.hk = getelementptr inbounds nuw i8, ptr %i.hc, i64 49
   %i.hl = zext i1 %i.hj to i8
@@ -1379,7 +1380,7 @@ valid_token.exit.i.i:                             ; preds = %bb.cn, %has_control
   %i.iz = load ptr, ptr %.141.i, align 8, !tbaa !90
   %i.ja = getelementptr inbounds nuw i8, ptr %i.hw, i64 24
   %i.jb = load ptr, ptr %i.ja, align 8, !tbaa !69
-  %i.jc = call fastcc zeroext i1 @store_one_field(ptr noundef %i.iz, ptr noundef %i.hm, ptr noundef nonnull @.str.51, ptr noundef nonnull @.str.51, ptr noundef nonnull %i.io, ptr noundef %i.jb)
+  %i.jc = call fastcc zeroext i1 @store_one_field(ptr noundef %i.iz, ptr noundef %i.hm, ptr noundef nonnull @.str.51, ptr noundef nonnull @promisor_field_token, ptr noundef nonnull %i.io, ptr noundef %i.jb)
   %i.jd = or i1 %.0.i68.i, %i.jc
   br i1 %i.jd, label %bb.co, label %promisor_store_advertised_fields.exit.thread.i
 
@@ -1782,7 +1783,7 @@ bb.a:
   br i1 %.not6.i, label %is_known_field.exit.thread, label %is_known_field.exit
 
 is_known_field.exit:                              ; preds = %bb.a
-  %i.c = tail call i32 @strcasecmp(ptr noundef nonnull @.str.51, ptr noundef readonly %i.a) #16
+  %i.c = tail call i32 @strcasecmp(ptr noundef nonnull @promisor_field_token, ptr noundef readonly %i.a) #16
   %.not6.1.i.not = icmp eq i32 %i.c, 0
   br i1 %.not6.1.i.not, label %is_known_field.exit.thread, label %bb.b
 

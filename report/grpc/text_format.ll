@@ -205,6 +205,7 @@ $_ZZN4absl12lts_2025051218container_internal12raw_hash_setINS1_17FlatHashMapPoli
 @.str.67 = private unnamed_addr constant [8 x i8] c"Field \22\00", align 1
 @.str.68 = private unnamed_addr constant [34 x i8] c"\22 is specified along with field \22\00", align 1
 @.str.69 = private unnamed_addr constant [29 x i8] c"\22, another member of oneof \22\00", align 1
+@.str.71 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.73 = private unnamed_addr constant [25 x i8] c"Type URL prefix is empty\00", align 1
 @.str.74 = private unnamed_addr constant [25 x i8] c"Type URL starts with \22/\22\00", align 1
 @_ZZN6google8protobuf10TextFormat6Parser10ParserImpl31ConsumeAnyTypeUrlOrFullTypeNameERNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESA_E10kHexDigits = linkonce_odr local_unnamed_addr constant %"class.absl::lts_20250512::CharSet" { [4 x i64] [i64 287948901175001088, i64 541165879422, i64 0, i64 0] }, comdat, align 8
@@ -607,7 +608,7 @@ bb.i:                                             ; preds = %_ZNSt7__cxx1112basi
 bb.j:                                             ; preds = %bb.i
   %i.at = getelementptr inbounds nuw i8, ptr %2, i64 8
   %i.au = load i64, ptr %i.at, align 8, !tbaa !65
-  %i.av = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, i64 noundef 0, i64 noundef %i.au, ptr noundef nonnull @_ZN6google8protobuf8internal24kDebugStringSilentMarkerE, i64 noundef 0)
+  %i.av = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, i64 noundef 0, i64 noundef %i.au, ptr noundef nonnull @.str.71, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %.loopexit.split-lp200.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %bb.j

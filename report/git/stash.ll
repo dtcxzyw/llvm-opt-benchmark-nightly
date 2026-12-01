@@ -90,6 +90,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.27 = private unnamed_addr constant [32 x i8] c"Too many revisions specified:%s\00", align 1
 @.str.28 = private unnamed_addr constant [28 x i8] c"%s is not a valid reference\00", align 1
 @.str.29 = private unnamed_addr constant [6 x i8] c"%s^3:\00", align 1
+@ref_stash = internal constant [11 x i8] c"refs/stash\00", align 1
 @.str.30 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @git_gettext_enabled = external local_unnamed_addr global i32, align 4
 @.str.31 = private unnamed_addr constant [24 x i8] c"No stash entries found.\00", align 1
@@ -220,7 +221,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.142 = private unnamed_addr constant [28 x i8] c"unable to write base commit\00", align 1
 @.str.143 = private unnamed_addr constant [30 x i8] c"unable to find stash entry %s\00", align 1
 @.str.144 = private unnamed_addr constant [37 x i8] c"%s does not look like a stash commit\00", align 1
-@.str.145 = private constant [11 x i8] c"refs/stash\00", align 1
+@.str.145 = private unnamed_addr constant [11 x i8] c"refs/stash\00", align 1
 @.str.146 = private unnamed_addr constant [7 x i8] c"author\00", align 1
 @.str.147 = private unnamed_addr constant [10 x i8] c"committer\00", align 1
 @.str.148 = private unnamed_addr constant [23 x i8] c"cannot parse commit %s\00", align 1
@@ -623,14 +624,14 @@ _.exit:                                           ; preds = %bb.b, %bb.c
 bb.d:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
   %i.e = load ptr, ptr @the_repository, align 8, !tbaa !22
-  %i.f = call i32 @repo_get_oid(ptr noundef %i.e, ptr noundef nonnull @.str.145, ptr noundef nonnull %4) #15
+  %i.f = call i32 @repo_get_oid(ptr noundef %i.e, ptr noundef nonnull @ref_stash, ptr noundef nonnull %4) #15
   %.not.i = icmp eq i32 %i.f, 0
   br i1 %.not.i, label %bb.e, label %do_clear_stash.exit
 
 bb.e:                                             ; preds = %bb.d
   %i.g = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.h = call ptr @get_main_ref_store(ptr noundef %i.g) #15
-  %i.i = call i32 @refs_delete_ref(ptr noundef %i.h, ptr noundef null, ptr noundef nonnull @.str.145, ptr noundef nonnull %4, i32 noundef 0) #15
+  %i.i = call i32 @refs_delete_ref(ptr noundef %i.h, ptr noundef null, ptr noundef nonnull @ref_stash, ptr noundef nonnull %4, i32 noundef 0) #15
   br label %do_clear_stash.exit
 
 do_clear_stash.exit:                              ; preds = %bb.d, %bb.e
@@ -922,7 +923,7 @@ bb.a:
   %i.a = call i32 @parse_options(i32 noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef nonnull %5, ptr noundef nonnull @git_stash_list_usage, i32 noundef 8) #15 ; 0 uses
   %i.b = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.c = call ptr @get_main_ref_store(ptr noundef %i.b) #15
-  %i.d = call i32 @refs_ref_exists(ptr noundef %i.c, ptr noundef nonnull @.str.145) #15
+  %i.d = call i32 @refs_ref_exists(ptr noundef %i.c, ptr noundef nonnull @ref_stash) #15
   %.not = icmp eq i32 %i.d, 0
   br i1 %.not, label %bb.c, label %bb.b
 
@@ -931,7 +932,7 @@ bb.b:                                             ; preds = %bb.a
   store i8 8, ptr %i.e, align 8
   call void (ptr, ...) @strvec_pushl(ptr noundef nonnull %4, ptr noundef nonnull @.str.86, ptr noundef nonnull @.str.87, ptr noundef nonnull @.str.88, ptr noundef nonnull @.str.89, ptr noundef null) #15
   call void @strvec_pushv(ptr noundef nonnull %4, ptr noundef %1) #15
-  %i.f = call ptr @strvec_push(ptr noundef nonnull %4, ptr noundef nonnull @.str.145) #15 ; 0 uses
+  %i.f = call ptr @strvec_push(ptr noundef nonnull %4, ptr noundef nonnull @ref_stash) #15 ; 0 uses
   %i.g = call ptr @strvec_push(ptr noundef nonnull %4, ptr noundef nonnull @.str.90) #15 ; 0 uses
   %i.h = call i32 @run_command(ptr noundef nonnull %4) #15
   br label %bb.c
@@ -1334,7 +1335,7 @@ bb.h:                                             ; preds = %bb.g
 _.exit14:                                         ; preds = %bb.g, %bb.h
   %.0.i13 = phi ptr [ %i.ag, %bb.h ], [ @.str.103, %bb.g ]
   %i.ah = load ptr, ptr %1, align 8, !tbaa !51
-  %i.ai = call i32 (ptr, ptr, ...) @fprintf_ln(ptr noundef %i.ae, ptr noundef %.0.i13, ptr noundef nonnull @.str.145, ptr noundef %i.ah) #15 ; 0 uses
+  %i.ai = call i32 (ptr, ptr, ...) @fprintf_ln(ptr noundef %i.ae, ptr noundef %.0.i13, ptr noundef nonnull @ref_stash, ptr noundef %i.ah) #15 ; 0 uses
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.e
@@ -1737,7 +1738,7 @@ bb.aj:                                            ; preds = %bb.ag
   %spec.store.select.i.i = select i1 %.not.i173.i, ptr @.str.105, ptr %i.cy
   %i.da = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.db = call ptr @get_main_ref_store(ptr noundef %i.da) #15
-  %i.dc = call i32 @refs_update_ref(ptr noundef %i.db, ptr noundef nonnull %spec.store.select.i.i, ptr noundef nonnull @.str.145, ptr noundef nonnull %i.ci, ptr noundef null, i32 noundef 2, i32 noundef 2) #15
+  %i.dc = call i32 @refs_update_ref(ptr noundef %i.db, ptr noundef nonnull %spec.store.select.i.i, ptr noundef nonnull @ref_stash, ptr noundef nonnull %i.ci, ptr noundef null, i32 noundef 2, i32 noundef 2) #15
   %.not8.i.i = icmp eq i32 %i.dc, 0
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #15
@@ -2140,7 +2141,7 @@ bb.l:                                             ; preds = %bb.i
 
 bb.m:                                             ; preds = %bb.l
   %i.ak = load ptr, ptr %i.a, align 8, !tbaa !51
-  %i.al = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.ak, ptr noundef nonnull dereferenceable(11) @.str.145) #17
+  %i.al = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.ak, ptr noundef nonnull dereferenceable(11) @ref_stash) #17
   %.not34 = icmp eq i32 %i.al, 0
   %i.am = zext i1 %.not34 to i32
   br label %.sink.split
@@ -2543,7 +2544,7 @@ strbuf_setlen.exit:                               ; preds = %bb.b, %bb.c
 bb.e:                                             ; preds = %strbuf_setlen.exit
   %i.e = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.f = tail call ptr @get_main_ref_store(ptr noundef %i.e) #15
-  %i.g = tail call i32 @refs_ref_exists(ptr noundef %i.f, ptr noundef nonnull @.str.145) #15
+  %i.g = tail call i32 @refs_ref_exists(ptr noundef %i.f, ptr noundef nonnull @ref_stash) #15
   %.not11 = icmp eq i32 %i.g, 0
   br i1 %.not11, label %bb.f, label %bb.i
 
@@ -2567,7 +2568,7 @@ _.exit:                                           ; preds = %bb.g, %bb.h
   br label %bb.m
 
 bb.i:                                             ; preds = %bb.e
-  tail call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %0, ptr noundef nonnull @.str.32, ptr noundef nonnull @.str.145) #15
+  tail call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %0, ptr noundef nonnull @.str.32, ptr noundef nonnull @ref_stash) #15
   br label %bb.m
 
 bb.j:                                             ; preds = %strbuf_setlen.exit
@@ -2577,7 +2578,7 @@ bb.j:                                             ; preds = %strbuf_setlen.exit
   br i1 %i.n, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %bb.j
-  tail call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %0, ptr noundef nonnull @.str.34, ptr noundef nonnull @.str.145, ptr noundef nonnull %1) #15
+  tail call void (ptr, ptr, ...) @strbuf_addf(ptr noundef nonnull %0, ptr noundef nonnull @.str.34, ptr noundef nonnull @ref_stash, ptr noundef nonnull %1) #15
   br label %bb.m
 
 bb.l:                                             ; preds = %bb.j
@@ -2890,14 +2891,14 @@ bb.a:
   %0 = alloca %struct.object_id, align 4          ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #15
   %i.a = load ptr, ptr @the_repository, align 8, !tbaa !22
-  %i.b = call i32 @repo_get_oid(ptr noundef %i.a, ptr noundef nonnull @.str.145, ptr noundef nonnull %0) #15
+  %i.b = call i32 @repo_get_oid(ptr noundef %i.a, ptr noundef nonnull @ref_stash, ptr noundef nonnull %0) #15
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.b, label %bb.c
 
 bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.d = call ptr @get_main_ref_store(ptr noundef %i.c) #15
-  %i.e = call i32 @refs_delete_ref(ptr noundef %i.d, ptr noundef null, ptr noundef nonnull @.str.145, ptr noundef nonnull %0, i32 noundef 0) #15
+  %i.e = call i32 @refs_delete_ref(ptr noundef %i.d, ptr noundef null, ptr noundef nonnull @ref_stash, ptr noundef nonnull %0, i32 noundef 0) #15
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
@@ -2956,21 +2957,21 @@ _.exit9:                                          ; preds = %bb.e, %bb.f
 bb.g:                                             ; preds = %bb.b, %_.exit
   %i.m = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.n = tail call ptr @get_main_ref_store(ptr noundef %i.m) #15
-  %i.o = tail call i32 @refs_for_each_reflog_ent(ptr noundef %i.n, ptr noundef nonnull @.str.145, ptr noundef nonnull @reject_reflog_ent, ptr noundef null) #15
+  %i.o = tail call i32 @refs_for_each_reflog_ent(ptr noundef %i.n, ptr noundef nonnull @ref_stash, ptr noundef nonnull @reject_reflog_ent, ptr noundef null) #15
   %.not.i.not = icmp eq i32 %i.o, 0
   br i1 %.not.i.not, label %bb.h, label %bb.j
 
 bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #15
   %i.p = load ptr, ptr @the_repository, align 8, !tbaa !22
-  %i.q = call i32 @repo_get_oid(ptr noundef %i.p, ptr noundef nonnull @.str.145, ptr noundef nonnull %2) #15
+  %i.q = call i32 @repo_get_oid(ptr noundef %i.p, ptr noundef nonnull @ref_stash, ptr noundef nonnull %2) #15
   %.not.i10 = icmp eq i32 %i.q, 0
   br i1 %.not.i10, label %bb.i, label %do_clear_stash.exit
 
 bb.i:                                             ; preds = %bb.h
   %i.r = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.s = call ptr @get_main_ref_store(ptr noundef %i.r) #15
-  %i.t = call i32 @refs_delete_ref(ptr noundef %i.s, ptr noundef null, ptr noundef nonnull @.str.145, ptr noundef nonnull %2, i32 noundef 0) #15 ; 0 uses
+  %i.t = call i32 @refs_delete_ref(ptr noundef %i.s, ptr noundef null, ptr noundef nonnull @ref_stash, ptr noundef nonnull %2, i32 noundef 0) #15 ; 0 uses
   br label %do_clear_stash.exit
 
 do_clear_stash.exit:                              ; preds = %bb.h, %bb.i
@@ -3034,7 +3035,7 @@ bb.a:
   %i.d = call ptr @get_main_ref_store(ptr noundef %i.c) #15
   %.not7 = icmp ne i32 %2, 0                      ; 2 uses
   %i.e = select i1 %.not7, i32 2, i32 0
-  %i.f = call i32 @refs_update_ref(ptr noundef %i.d, ptr noundef nonnull %spec.store.select, ptr noundef nonnull @.str.145, ptr noundef %0, ptr noundef null, i32 noundef 2, i32 noundef %i.e) #15
+  %i.f = call i32 @refs_update_ref(ptr noundef %i.d, ptr noundef nonnull %spec.store.select, ptr noundef nonnull @ref_stash, ptr noundef %0, ptr noundef null, i32 noundef 2, i32 noundef %i.e) #15
   %.not8 = icmp eq i32 %i.f, 0                    ; 2 uses
   %brmerge = or i1 %.not7, %.not8
   %not..not8 = xor i1 %.not8, true
@@ -3054,7 +3055,7 @@ bb.c:                                             ; preds = %bb.b
 _.exit:                                           ; preds = %bb.b, %bb.c
   %.0.i = phi ptr [ %i.i, %bb.c ], [ @.str.103, %bb.b ]
   %i.j = call ptr @oid_to_hex(ptr noundef %0) #15
-  %i.k = call i32 (ptr, ptr, ...) @fprintf_ln(ptr noundef %i.g, ptr noundef %.0.i, ptr noundef nonnull @.str.145, ptr noundef %i.j) #15 ; 0 uses
+  %i.k = call i32 (ptr, ptr, ...) @fprintf_ln(ptr noundef %i.g, ptr noundef %.0.i, ptr noundef nonnull @ref_stash, ptr noundef %i.j) #15 ; 0 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %_.exit
@@ -3457,7 +3458,7 @@ _.exit124:                                        ; preds = %bb.r, %bb.s
 bb.t:                                             ; preds = %bb.p
   %i.bj = load ptr, ptr @the_repository, align 8, !tbaa !22
   %i.bk = call ptr @get_main_ref_store(ptr noundef %i.bj) #15
-  %i.bl = call i32 @refs_reflog_exists(ptr noundef %i.bk, ptr noundef nonnull @.str.145) #15
+  %i.bl = call i32 @refs_reflog_exists(ptr noundef %i.bk, ptr noundef nonnull @ref_stash) #15
   %.not83 = icmp eq i32 %i.bl, 0
   br i1 %.not83, label %bb.u, label %bb.y
 

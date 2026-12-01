@@ -205,7 +205,7 @@ begin_hunk_0
 @.str.231 = private unnamed_addr constant [20 x i8] c"fmt::format(\22{{}}\22)\00", align 1
 @.str.232 = private unnamed_addr constant [5 x i8] c"\22{}\22\00", align 1
 @.str.233 = private unnamed_addr constant [5 x i8] c"{{}}\00", align 1
-@.str.234 = private constant [3 x i8] c"{}\00", align 1
+@.str.234 = private unnamed_addr constant [3 x i8] c"{}\00", align 1
 @.str.235 = private unnamed_addr constant [27 x i8] c"fmt::format(\22{{{0}}}\22, 42)\00", align 1
 @.str.236 = private unnamed_addr constant [7 x i8] c"\22{42}\22\00", align 1
 @.str.237 = private unnamed_addr constant [8 x i8] c"{{{0}}}\00", align 1
@@ -608,6 +608,7 @@ begin_hunk_1
 @.str.2077 = private unnamed_addr constant [20 x i8] c"compile_time_string\00", align 1
 @.str.2078 = private unnamed_addr constant [500 x i8] c"fmt::format([] { struct __attribute__((visibility(\22hidden\22))) FMT_COMPILE_STRING : fmt::detail::compile_string { using char_type = fmt::remove_cvref_t<decltype(\22foo\22[0])>; constexpr explicit operator fmt::basic_string_view<char_type>() const { return fmt::detail::compile_string_to_view<char_type>(\22foo\22); } }; using FMT_STRING_VIEW = fmt::basic_string_view<typename FMT_COMPILE_STRING::char_type>; fmt::detail::ignore_unused(FMT_STRING_VIEW(FMT_COMPILE_STRING())); return FMT_COMPILE_STRING(); }())\00", align 1
 @.str.2079 = private unnamed_addr constant [502 x i8] c"fmt::format([] { struct __attribute__((visibility(\22hidden\22))) FMT_COMPILE_STRING : fmt::detail::compile_string { using char_type = fmt::remove_cvref_t<decltype(\22{}\22[0])>; constexpr explicit operator fmt::basic_string_view<char_type>() const { return fmt::detail::compile_string_to_view<char_type>(\22{}\22); } }; using FMT_STRING_VIEW = fmt::basic_string_view<typename FMT_COMPILE_STRING::char_type>; fmt::detail::ignore_unused(FMT_STRING_VIEW(FMT_COMPILE_STRING())); return FMT_COMPILE_STRING(); }(), 42)\00", align 1
+@_ZZN36format_test_compile_time_string_Test8TestBodyEvE10format_str = internal constant [3 x i8] c"{}\00", align 1
 @.str.2080 = private unnamed_addr constant [514 x i8] c"fmt::format([] { struct __attribute__((visibility(\22hidden\22))) FMT_COMPILE_STRING : fmt::detail::compile_string { using char_type = fmt::remove_cvref_t<decltype(format_str[0])>; constexpr explicit operator fmt::basic_string_view<char_type>() const { return fmt::detail::compile_string_to_view<char_type>(format_str); } }; using FMT_STRING_VIEW = fmt::basic_string_view<typename FMT_COMPILE_STRING::char_type>; fmt::detail::ignore_unused(FMT_STRING_VIEW(FMT_COMPILE_STRING())); return FMT_COMPILE_STRING(); }(), 42)\00", align 1
 @.str.2081 = private unnamed_addr constant [538 x i8] c"fmt::format([] { struct __attribute__((visibility(\22hidden\22))) FMT_COMPILE_STRING : fmt::detail::compile_string { using char_type = fmt::remove_cvref_t<decltype(std::string_view(\22{}\22)[0])>; constexpr explicit operator fmt::basic_string_view<char_type>() const { return fmt::detail::compile_string_to_view<char_type>(std::string_view(\22{}\22)); } }; using FMT_STRING_VIEW = fmt::basic_string_view<typename FMT_COMPILE_STRING::char_type>; fmt::detail::ignore_unused(FMT_STRING_VIEW(FMT_COMPILE_STRING())); return FMT_COMPILE_STRING(); }(), 42)\00", align 1
 @_ZN50format_test_custom_format_compile_time_string_Test10test_info_E = hidden global ptr null, align 8
@@ -1010,7 +1011,7 @@ _ZN7testing15AssertionResultD2Ev.exit64:          ; preds = %bb.x, %_ZNKSt14defa
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #36
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #36, !noalias !5600
   store i32 42, ptr %2, align 16, !tbaa !140, !noalias !5600
-  call void @_ZN3fmt3v127vformatB5cxx11ENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %14, ptr nonnull @.str.234, i64 2, i64 1, ptr nonnull %2)
+  call void @_ZN3fmt3v127vformatB5cxx11ENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %14, ptr nonnull @_ZZN36format_test_compile_time_string_Test8TestBodyEvE10format_str, i64 2, i64 1, ptr nonnull %2)
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #36, !noalias !5600
   %i.co = getelementptr inbounds nuw i8, ptr %14, i64 8
   %i.cp = load i64, ptr %i.co, align 8, !tbaa !159, !noalias !5601

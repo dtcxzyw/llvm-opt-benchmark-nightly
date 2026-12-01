@@ -204,9 +204,10 @@ begin_hunk_0
 @.str.167 = private unnamed_addr constant [4 x i8] c"str\00", align 1
 @.str.168 = private unnamed_addr constant [56 x i8] c"TypeError: proxy: properties must be strings or symbols\00", align 1
 @.str.169 = private unnamed_addr constant [72 x i8] c"!strcmp(str, \22TypeError: proxy: properties must be strings or symbols\22)\00", align 1
+@global_object_prototype.code = internal constant [7 x i8] c"answer\00", align 1
 @.str.170 = private unnamed_addr constant [19 x i8] c"JS_IsObject(proto)\00", align 1
 @__PRETTY_FUNCTION__.global_object_prototype = private unnamed_addr constant [35 x i8] c"void global_object_prototype(void)\00", align 1
-@.str.171 = private constant [7 x i8] c"answer\00", align 1
+@.str.171 = private unnamed_addr constant [7 x i8] c"answer\00", align 1
 @__const.global_object_prototype.prop = private unnamed_addr constant { ptr, i8, i8, i16, [4 x i8], { i32, [12 x i8] } } { ptr @.str.171, i8 7, i8 4, i16 0, [4 x i8] zeroinitializer, { i32, [12 x i8] } { i32 42, [12 x i8] zeroinitializer } }, align 8
 @.str.172 = private unnamed_addr constant [12 x i8] c"res == true\00", align 1
 @.str.173 = private unnamed_addr constant [9 x i8] c"res == 0\00", align 1
@@ -609,7 +610,7 @@ bb.sc:                                            ; preds = %bb.sb
 bb.sd:                                            ; preds = %bb.sb
   call void @JS_FreeValue(ptr noundef %i.ahr, i64 %i.ahz, i64 %i.aia) #18
   call void @JS_FreeValue(ptr noundef %i.ahr, i64 %i.aht, i64 %i.ahu) #18
-  %i.aid = call { i64, i64 } @JS_Eval(ptr noundef %i.ahr, ptr noundef nonnull @.str.171, i64 noundef 6, ptr noundef nonnull @.str.44, i32 noundef 0) #18 ; 2 uses
+  %i.aid = call { i64, i64 } @JS_Eval(ptr noundef %i.ahr, ptr noundef nonnull @global_object_prototype.code, i64 noundef 6, ptr noundef nonnull @.str.44, i32 noundef 0) #18 ; 2 uses
   %i.aie = extractvalue { i64, i64 } %i.aid, 0    ; 2 uses
   %i.aif = extractvalue { i64, i64 } %i.aid, 1    ; 4 uses
   %i.aig = and i64 %i.aif, 4294967295
@@ -709,7 +710,7 @@ bb.sr:                                            ; preds = %bb.sq
 bb.ss:                                            ; preds = %bb.sq
   call void @JS_FreeValue(ptr noundef %i.aiv, i64 %i.ajd, i64 %i.aje) #18
   call void @JS_FreeValue(ptr noundef %i.aiv, i64 %i.aiy, i64 %i.aiz) #18
-  %i.ajh = call { i64, i64 } @JS_Eval(ptr noundef %i.aiv, ptr noundef nonnull @.str.171, i64 noundef 6, ptr noundef nonnull @.str.44, i32 noundef 0) #18 ; 2 uses
+  %i.ajh = call { i64, i64 } @JS_Eval(ptr noundef %i.aiv, ptr noundef nonnull @global_object_prototype.code, i64 noundef 6, ptr noundef nonnull @.str.44, i32 noundef 0) #18 ; 2 uses
   %i.aji = extractvalue { i64, i64 } %i.ajh, 0    ; 2 uses
   %i.ajj = extractvalue { i64, i64 } %i.ajh, 1    ; 4 uses
   %i.ajk = and i64 %i.ajj, 4294967295

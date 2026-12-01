@@ -42,6 +42,8 @@ $_ZN6icu_788internal16LocalOpenPointerI10UHashtableXadL_Z14uhash_close_78EEED2Ev
 
 @.str = private unnamed_addr constant [9 x i8] c"currency\00", align 1
 @.str.1 = private unnamed_addr constant [14 x i8] c"icudt78l-curr\00", align 1
+@_ZL13CURRENCY_DATA = internal constant [17 x i8] c"supplementalData\00", align 16
+@_ZL12CURRENCY_MAP = internal constant [12 x i8] c"CurrencyMap\00", align 1
 @.str.2 = private unnamed_addr constant [7 x i8] c"tender\00", align 1
 @.str.3 = private unnamed_addr constant [6 x i16] [i16 102, i16 97, i16 108, i16 115, i16 101, i16 0], align 2
 @.str.4 = private unnamed_addr constant [3 x i8] c"id\00", align 1
@@ -58,8 +60,8 @@ $_ZN6icu_788internal16LocalOpenPointerI10UHashtableXadL_Z14uhash_close_78EEED2Ev
 @.str.7 = private unnamed_addr constant [5 x i8] c"from\00", align 1
 @.str.8 = private unnamed_addr constant [3 x i8] c"to\00", align 1
 @_ZL20defaultKeywordValues = internal unnamed_addr constant %struct.UEnumeration { ptr null, ptr null, ptr @ulist_close_keyword_values_iterator_78, ptr @ulist_count_keyword_values_78, ptr @uenum_unextDefault_78, ptr @ulist_next_keyword_value_78, ptr @ulist_reset_keyword_values_iterator_78 }, align 8
-@.str.9 = private constant [17 x i8] c"supplementalData\00", align 16
-@.str.10 = private constant [12 x i8] c"CurrencyMap\00", align 1
+@.str.9 = private unnamed_addr constant [17 x i8] c"supplementalData\00", align 1
+@.str.10 = private unnamed_addr constant [12 x i8] c"CurrencyMap\00", align 1
 @.str.11 = private unnamed_addr constant [4 x i8] c"und\00", align 1
 @.str.12 = private unnamed_addr constant [21 x i8] c"currencyNumericCodes\00", align 1
 @.str.13 = private unnamed_addr constant [8 x i8] c"codeMap\00", align 1
@@ -462,11 +464,11 @@ bb.y:                                             ; preds = %bb.x, %bb.w
 
 bb.z:                                             ; preds = %bb.y
   store i32 0, ptr %i.a, align 4, !tbaa !19
-  %i.ax = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.a)
+  %i.ax = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @_ZL13CURRENCY_DATA, ptr noundef nonnull %i.a)
           to label %bb.aa unwind label %bb.ae     ; 3 uses
 
 bb.aa:                                            ; preds = %bb.z
-  %i.ay = invoke ptr @ures_getByKey_78(ptr noundef %i.ax, ptr noundef nonnull @.str.10, ptr noundef %i.ax, ptr noundef nonnull %i.a)
+  %i.ay = invoke ptr @ures_getByKey_78(ptr noundef %i.ax, ptr noundef nonnull @_ZL12CURRENCY_MAP, ptr noundef %i.ax, ptr noundef nonnull %i.a)
           to label %bb.ab unwind label %bb.ae
 
 bb.ab:                                            ; preds = %bb.aa
@@ -869,7 +871,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.ab
 
 bb.e:                                             ; preds = %bb.b
-  %i.i = tail call ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, ptr noundef nonnull %1) ; 2 uses
+  %i.i = tail call ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @_ZL13CURRENCY_DATA, ptr noundef nonnull %1) ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   %i.j = tail call ptr @ures_getByKey_78(ptr noundef %i.i, ptr noundef nonnull @_ZL13CURRENCY_META, ptr noundef %i.i, ptr noundef nonnull %1) ; 5 uses
   store ptr %i.j, ptr %2, align 8, !tbaa !36
@@ -1159,12 +1161,12 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   store i32 0, ptr %i.a, align 4, !tbaa !19
-  %i.m = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.a)
+  %i.m = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @_ZL13CURRENCY_DATA, ptr noundef nonnull %i.a)
           to label %.noexc.i unwind label %bb.bm  ; 2 uses
 
 .noexc.i:                                         ; preds = %bb.f
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #17
-  %i.n = invoke ptr @ures_getByKey_78(ptr noundef %i.m, ptr noundef nonnull @.str.10, ptr noundef %i.m, ptr noundef nonnull %i.a)
+  %i.n = invoke ptr @ures_getByKey_78(ptr noundef %i.m, ptr noundef nonnull @_ZL12CURRENCY_MAP, ptr noundef %i.m, ptr noundef nonnull %i.a)
           to label %.noexc6.i unwind label %bb.bm ; 5 uses
 
 .noexc6.i:                                        ; preds = %.noexc.i
@@ -1567,11 +1569,11 @@ bb.e:                                             ; preds = %bb.d
           to label %bb.f unwind label %bb.k       ; 0 uses
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.o = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.a)
+  %i.o = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @_ZL13CURRENCY_DATA, ptr noundef nonnull %i.a)
           to label %bb.g unwind label %bb.k       ; 3 uses
 
 bb.g:                                             ; preds = %bb.f
-  %i.p = invoke ptr @ures_getByKey_78(ptr noundef %i.o, ptr noundef nonnull @.str.10, ptr noundef %i.o, ptr noundef nonnull %i.a)
+  %i.p = invoke ptr @ures_getByKey_78(ptr noundef %i.o, ptr noundef nonnull @_ZL12CURRENCY_MAP, ptr noundef %i.o, ptr noundef nonnull %i.a)
           to label %bb.h unwind label %bb.k
 
 bb.h:                                             ; preds = %bb.g
@@ -1930,11 +1932,11 @@ bb.f:                                             ; preds = %bb.e
           to label %bb.g unwind label %bb.n       ; 0 uses
 
 bb.g:                                             ; preds = %bb.f, %bb.e
-  %i.r = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.b)
+  %i.r = invoke ptr @ures_openDirect_78(ptr noundef nonnull @.str.1, ptr noundef nonnull @_ZL13CURRENCY_DATA, ptr noundef nonnull %i.b)
           to label %bb.h unwind label %bb.n       ; 3 uses
 
 bb.h:                                             ; preds = %bb.g
-  %i.s = invoke ptr @ures_getByKey_78(ptr noundef %i.r, ptr noundef nonnull @.str.10, ptr noundef %i.r, ptr noundef nonnull %i.b)
+  %i.s = invoke ptr @ures_getByKey_78(ptr noundef %i.r, ptr noundef nonnull @_ZL12CURRENCY_MAP, ptr noundef %i.r, ptr noundef nonnull %i.b)
           to label %bb.i unwind label %bb.n
 
 bb.i:                                             ; preds = %bb.h

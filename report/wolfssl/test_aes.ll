@@ -81,7 +81,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.45 = private unnamed_addr constant [10 x i8] c"decrypted\00", align 1
 @.str.46 = private unnamed_addr constant [14 x i8] c"expTagLong[i]\00", align 1
 @__const.test_wc_AesGcmEncryptDecrypt.vector = private unnamed_addr constant [24 x i8] c"Now is the time for all ", align 16
-@__const.test_wc_AesGcmEncryptDecrypt.a = private constant [20 x i8] c"\FE\ED\FA\CE\DE\AD\BE\EF\FE\ED\FA\CE\DE\AD\BE\EF\AB\AD\DA\D2", align 16
+@__const.test_wc_AesGcmEncryptDecrypt.a = private unnamed_addr constant [20 x i8] c"\FE\ED\FA\CE\DE\AD\BE\EF\FE\ED\FA\CE\DE\AD\BE\EF\AB\AD\DA\D2", align 16
 @__const.test_wc_AesGcmEncryptDecrypt.iv = private unnamed_addr constant [12 x i8] c"1234567890a\00", align 1
 @__const.test_wc_AesGcmEncryptDecrypt.longIV = private unnamed_addr constant [21 x i8] c"1234567890abcdefghij\00", align 16
 @.str.47 = private unnamed_addr constant [121 x i8] c"wc_AesGcmEncrypt(&aes, enc, vector, sizeof(vector), iv, sizeof(iv)/sizeof(byte), resultT, sizeof(resultT), a, sizeof(a))\00", align 1
@@ -101,6 +101,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.61 = private unnamed_addr constant [106 x i8] c"wc_AesGcmDecrypt(&aes, dec, enc, sizeof(enc)/sizeof(byte), iv, 0, resultT, sizeof(resultT), a, sizeof(a))\00", align 1
 @test_wc_AesGcmEncryptDecrypt_InPlace.key = internal constant [16 x i8] c"\FE\FF\E9\92\86es\1Cmj\8F\94g0\83\08", align 16
 @test_wc_AesGcmEncryptDecrypt_InPlace.iv = internal constant [12 x i8] c"\CA\FE\BA\BE\FA\CE\DB\AD\DE\CA\F8\88", align 1
+@test_wc_AesGcmEncryptDecrypt_InPlace.aad = internal constant [20 x i8] c"\FE\ED\FA\CE\DE\AD\BE\EF\FE\ED\FA\CE\DE\AD\BE\EF\AB\AD\DA\D2", align 16
 @test_wc_AesGcmEncryptDecrypt_InPlace.plain = internal constant [24 x i8] c"\D912%\F8\84\06\E5\A5Y\09\C5\AF\F5&\9A\86\A7\A9S\154\F7\DA", align 16
 @.str.62 = private unnamed_addr constant [40 x i8] c"wc_AesGcmSetKey(&aes, key, sizeof(key))\00", align 1
 @.str.63 = private unnamed_addr constant [113 x i8] c"wc_AesGcmEncrypt(&aes, ref_ct, plain, sizeof(plain), iv, sizeof(iv), ref_tag, sizeof(ref_tag), aad, sizeof(aad))\00", align 1
@@ -503,7 +504,7 @@ bb.a:
 .critedge325:                                     ; preds = %.critedge
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.a, i8 0, i64 24, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.b, i8 0, i64 16, i1 false)
-  %i.i = call i32 @wc_AesGcmEncrypt(ptr noundef nonnull %0, ptr noundef nonnull %i.a, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.plain, i32 noundef 24, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.iv, i32 noundef 12, ptr noundef nonnull %i.b, i32 noundef 16, ptr noundef nonnull @__const.test_wc_AesGcmEncryptDecrypt.a, i32 noundef 20) #10 ; 2 uses
+  %i.i = call i32 @wc_AesGcmEncrypt(ptr noundef nonnull %0, ptr noundef nonnull %i.a, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.plain, i32 noundef 24, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.iv, i32 noundef 12, ptr noundef nonnull %i.b, i32 noundef 16, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.aad, i32 noundef 20) #10 ; 2 uses
   %i.j = icmp eq i32 %i.i, 0
   br i1 %i.j, label %.critedge329, label %bb.b
 
@@ -526,7 +527,7 @@ bb.b:                                             ; preds = %.critedge325
 .critedge329:                                     ; preds = %.critedge325
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.d, i8 0, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(24) %i.c, ptr noundef nonnull align 16 dereferenceable(24) @test_wc_AesGcmEncryptDecrypt_InPlace.plain, i64 24, i1 false)
-  %i.s = call i32 @wc_AesGcmEncrypt(ptr noundef nonnull %0, ptr noundef nonnull %i.c, ptr noundef nonnull %i.c, i32 noundef 24, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.iv, i32 noundef 12, ptr noundef nonnull %i.d, i32 noundef 16, ptr noundef nonnull @__const.test_wc_AesGcmEncryptDecrypt.a, i32 noundef 20) #10 ; 2 uses
+  %i.s = call i32 @wc_AesGcmEncrypt(ptr noundef nonnull %0, ptr noundef nonnull %i.c, ptr noundef nonnull %i.c, i32 noundef 24, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.iv, i32 noundef 12, ptr noundef nonnull %i.d, i32 noundef 16, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.aad, i32 noundef 20) #10 ; 2 uses
   %i.t = icmp eq i32 %i.s, 0
   br i1 %i.t, label %.critedge333, label %bb.c
 
@@ -619,7 +620,7 @@ bb.c:                                             ; preds = %.critedge329
   br label %.critedge338
 
 .critedge337:                                     ; preds = %.critedge335
-  %i.bt = call i32 @wc_AesGcmDecrypt(ptr noundef nonnull %0, ptr noundef nonnull %i.c, ptr noundef nonnull %i.c, i32 noundef 24, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.iv, i32 noundef 12, ptr noundef nonnull %i.d, i32 noundef 16, ptr noundef nonnull @__const.test_wc_AesGcmEncryptDecrypt.a, i32 noundef 20) #10 ; 2 uses
+  %i.bt = call i32 @wc_AesGcmDecrypt(ptr noundef nonnull %0, ptr noundef nonnull %i.c, ptr noundef nonnull %i.c, i32 noundef 24, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.iv, i32 noundef 12, ptr noundef nonnull %i.d, i32 noundef 16, ptr noundef nonnull @test_wc_AesGcmEncryptDecrypt_InPlace.aad, i32 noundef 20) #10 ; 2 uses
   %i.bu = icmp eq i32 %i.bt, 0
   br i1 %i.bu, label %.critedge339, label %.critedge336
 

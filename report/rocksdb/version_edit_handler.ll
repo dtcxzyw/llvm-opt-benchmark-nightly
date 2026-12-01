@@ -204,7 +204,7 @@ $_ZTVN7rocksdb22VersionEditHandlerBaseE = comdat any
 
 @_ZN7rocksdbL23kRangeTombstoneSentinelE = internal global i64 0, align 8
 @_ZN7rocksdbL22global_operation_tableE = internal global [12 x %"struct.rocksdb::OperationInfo"] zeroinitializer, align 16
-@.str = private constant [1 x i8] zeroinitializer, align 1
+@.str = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.2 = private unnamed_addr constant [11 x i8] c"Compaction\00", align 1
 @.str.3 = private unnamed_addr constant [6 x i8] c"Flush\00", align 1
 @.str.4 = private unnamed_addr constant [7 x i8] c"DBOpen\00", align 1
@@ -240,6 +240,7 @@ $_ZTVN7rocksdb22VersionEditHandlerBaseE = comdat any
 @.str.40 = private unnamed_addr constant [19 x i8] c" may be corrupted.\00", align 1
 @.str.41 = private unnamed_addr constant [45 x i8] c"Manifest adding the same column family twice\00", align 1
 @.str.42 = private unnamed_addr constant [47 x i8] c"Manifest - dropping non-existing column family\00", align 1
+@_ZN7rocksdbL20kUnknownFileChecksumE = internal constant [1 x i8] zeroinitializer, align 1
 @_ZN7rocksdbL28kUnknownFileChecksumFuncNameE = internal constant [8 x i8] c"Unknown\00", align 1
 @_ZTVN7rocksdb18VersionEditHandlerE = unnamed_addr constant { [16 x ptr] } { [16 x ptr] [ptr null, ptr null, ptr @_ZN7rocksdb18VersionEditHandlerD2Ev, ptr @_ZN7rocksdb18VersionEditHandlerD0Ev, ptr @_ZN7rocksdb18VersionEditHandler10InitializeEv, ptr @_ZN7rocksdb18VersionEditHandler16ApplyVersionEditERNS_11VersionEditEPPNS_16ColumnFamilyDataE, ptr @_ZN7rocksdb22VersionEditHandlerBase24OnAtomicGroupReplayBeginEv, ptr @_ZN7rocksdb22VersionEditHandlerBase22OnAtomicGroupReplayEndEv, ptr @_ZN7rocksdb18VersionEditHandler20CheckIterationResultERKNS_3log6ReaderEPNS_6StatusE, ptr @_ZN7rocksdb18VersionEditHandler10VerifyFileEPNS_16ColumnFamilyDataERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEiRKNS_12FileMetaDataE, ptr @_ZN7rocksdb18VersionEditHandler14VerifyBlobFileEPNS_16ColumnFamilyDataEmRKNS_16BlobFileAdditionE, ptr @_ZN7rocksdb18VersionEditHandler17OnColumnFamilyAddERNS_11VersionEditEPPNS_16ColumnFamilyDataE, ptr @_ZN7rocksdb18VersionEditHandler19DestroyCfAndCleanupERKNS_11VersionEditE, ptr @_ZN7rocksdb18VersionEditHandler33MaybeCreateVersionBeforeApplyEditERKNS_11VersionEditEPNS_16ColumnFamilyDataEb, ptr @_ZN7rocksdb18VersionEditHandler10LoadTablesEPNS_16ColumnFamilyDataEbb, ptr @_ZNK7rocksdb18VersionEditHandler25MustOpenAllColumnFamiliesEv] }, align 8
 @_ZN7rocksdb24kDefaultColumnFamilyNameB5cxx11E = external global %"class.std::__cxx11::basic_string", align 8
@@ -642,7 +643,7 @@ bb.az:                                            ; preds = %bb.ay, %bb.ax, %._c
 
 bb.ba:                                            ; preds = %bb.az
   %i.kc = load i64, ptr %i.gz, align 8, !tbaa !39
-  %i.kd = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %10, i64 noundef 0, i64 noundef %i.kc, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.kd = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %10, i64 noundef 0, i64 noundef %i.kc, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %bb.bb ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %bb.ba

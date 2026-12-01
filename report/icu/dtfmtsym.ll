@@ -109,6 +109,7 @@ $_ZTSN6icu_788CacheKeyINS_23SharedDateFormatSymbolsEEE = comdat any
 @_ZL13gPatternChars = internal constant [38 x i16] [i16 71, i16 121, i16 77, i16 100, i16 107, i16 72, i16 109, i16 115, i16 83, i16 69, i16 68, i16 70, i16 119, i16 87, i16 97, i16 104, i16 75, i16 122, i16 89, i16 101, i16 117, i16 103, i16 65, i16 90, i16 118, i16 99, i16 76, i16 81, i16 113, i16 86, i16 85, i16 79, i16 88, i16 120, i16 114, i16 98, i16 66, i16 0], align 16
 @_ZL19gLookupPatternChars = internal unnamed_addr constant [128 x i8] c"\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\FF\16$\FF\0A\09\0B\00\05\FF\FF\10\1A\02\FF\1F\FF\1B\FF\08\FF\1E\1D\0D \12\17\FF\FF\FF\FF\FF\FF\0E#\19\03\13\FF\15\0F\FF\FF\04\FF\06\FF\FF\FF\1C\22\07\FF\14\18\0C!\01\11\FF\FF\FF\FF\FF", align 16
 @_ZN6icu_78L12gCalendarTagE = internal constant [9 x i8] c"calendar\00", align 1
+@_ZN6icu_78L13gGregorianTagE = internal constant [10 x i8] c"gregorian\00", align 1
 @_ZN6icu_7812_GLOBAL__N_118kGregorianTagUCharE = internal constant [9 x i16] [i16 103, i16 114, i16 101, i16 103, i16 111, i16 114, i16 105, i16 97, i16 110], align 16
 @.str = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @_ZN6icu_78L17gMonthPatternsTagE = internal constant [14 x i8] c"monthPatterns\00", align 1
@@ -128,7 +129,7 @@ $_ZTSN6icu_788CacheKeyINS_23SharedDateFormatSymbolsEEE = comdat any
 @_ZN6icu_78L11gSymbolsTagE = internal constant [8 x i8] c"symbols\00", align 1
 @_ZN6icu_78L17gTimeSeparatorTagE = internal constant [14 x i8] c"timeSeparator\00", align 1
 @_ZN6icu_78L13gDayPeriodTagE = internal constant [10 x i8] c"dayPeriod\00", align 1
-@.str.1 = private constant [10 x i8] c"gregorian\00", align 1
+@.str.1 = private unnamed_addr constant [10 x i8] c"gregorian\00", align 1
 @_ZN6icu_78L8gErasTagE = internal constant [5 x i8] c"eras\00", align 1
 @_ZN6icu_78L14gMonthNamesTagE = internal constant [11 x i8] c"monthNames\00", align 1
 @_ZN6icu_78L19gAmPmMarkersAbbrTagE = internal constant [16 x i8] c"AmPmMarkersAbbr\00", align 16
@@ -531,11 +532,11 @@ bb.u:                                             ; preds = %bb.r
 bb.v:                                             ; preds = %bb.u
   %i.ee = load i8, ptr %2, align 1, !tbaa !24
   %.not263 = icmp eq i8 %i.ee, 0
-  %spec.select = select i1 %.not263, ptr @.str.1, ptr %2
+  %spec.select = select i1 %.not263, ptr @_ZN6icu_78L13gGregorianTagE, ptr %2
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u
-  %i.ef = phi ptr [ @.str.1, %bb.u ], [ %spec.select, %bb.v ]
+  %i.ef = phi ptr [ @_ZN6icu_78L13gGregorianTagE, %bb.u ], [ %spec.select, %bb.v ]
   invoke void @_ZN6icu_7813UnicodeStringC1EPKciNS0_10EInvariantE(ptr noundef nonnull align 8 dereferenceable(64) %51, ptr noundef %i.ef, i32 noundef -1, i32 noundef 0)
           to label %.preheader1523 unwind label %bb.z
 
@@ -587,7 +588,7 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %i.ev, label %bb.ac, label %bb.al
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.ew = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.er, ptr noundef nonnull dereferenceable(10) @.str.1) #19
+  %i.ew = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.er, ptr noundef nonnull dereferenceable(10) @_ZN6icu_78L13gGregorianTagE) #19
   %.not268 = icmp eq i32 %i.ew, 0
   br i1 %.not268, label %bb.au, label %bb.ad
 
@@ -659,7 +660,7 @@ bb.am:                                            ; preds = %_ZN6icu_7812_GLOBAL
   br i1 %i.fl, label %bb.an, label %bb.av
 
 bb.an:                                            ; preds = %bb.am
-  %i.fm = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.er, ptr noundef nonnull dereferenceable(10) @.str.1) #19
+  %i.fm = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.er, ptr noundef nonnull dereferenceable(10) @_ZN6icu_78L13gGregorianTagE) #19
   %i.fn = icmp eq i32 %i.fm, 0
   br i1 %i.fn, label %bb.av, label %bb.ao
 

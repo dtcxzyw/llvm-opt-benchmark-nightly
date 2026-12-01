@@ -205,46 +205,46 @@ $_ZTSN7testing8internal11ThreadLocalIPNS_8SequenceEE11ValueHolderE = comdat any
 @_ZN7testing8internal17kStackTraceMarkerE = dso_local constant [15 x i8] c"\0AStack trace:\0A\00", align 1
 @_ZN7testing8internal11g_help_flagE = dso_local local_unnamed_addr global i8 0, align 1
 @_ZN7testing21FLAGS_gtest_fail_fastE = dso_local global i8 0, align 1
-@.str = private constant [10 x i8] c"fail_fast\00", align 1
+@.str = private unnamed_addr constant [10 x i8] c"fail_fast\00", align 1
 @_ZN7testing35FLAGS_gtest_also_run_disabled_testsE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.2 = private constant [24 x i8] c"also_run_disabled_tests\00", align 16
+@.str.2 = private unnamed_addr constant [24 x i8] c"also_run_disabled_tests\00", align 1
 @_ZN7testing28FLAGS_gtest_break_on_failureE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.4 = private constant [17 x i8] c"break_on_failure\00", align 16
+@.str.4 = private unnamed_addr constant [17 x i8] c"break_on_failure\00", align 1
 @_ZN7testing28FLAGS_gtest_catch_exceptionsE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.6 = private constant [17 x i8] c"catch_exceptions\00", align 16
+@.str.6 = private unnamed_addr constant [17 x i8] c"catch_exceptions\00", align 1
 @_ZN7testing17FLAGS_gtest_colorB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.8 = private constant [6 x i8] c"color\00", align 1
+@.str.8 = private unnamed_addr constant [6 x i8] c"color\00", align 1
 @.str.9 = private unnamed_addr constant [5 x i8] c"auto\00", align 1
 @__dso_handle = external hidden global i8
 @_ZN7testing18FLAGS_gtest_filterB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.11 = private constant [7 x i8] c"filter\00", align 1
+@.str.11 = private unnamed_addr constant [7 x i8] c"filter\00", align 1
 @_ZN7testing42FLAGS_gtest_install_failure_signal_handlerE = dso_local local_unnamed_addr global i8 0, align 1
 @.str.13 = private unnamed_addr constant [31 x i8] c"install_failure_signal_handler\00", align 1
 @_ZN7testing22FLAGS_gtest_list_testsE = dso_local global i8 0, align 1
 @_ZN7testing18FLAGS_gtest_outputB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.15 = private constant [7 x i8] c"output\00", align 1
+@.str.15 = private unnamed_addr constant [7 x i8] c"output\00", align 1
 @_ZN7testing17FLAGS_gtest_briefE = dso_local global i8 0, align 1
-@.str.17 = private constant [6 x i8] c"brief\00", align 1
+@.str.17 = private unnamed_addr constant [6 x i8] c"brief\00", align 1
 @_ZN7testing22FLAGS_gtest_print_timeE = dso_local global i8 0, align 1
-@.str.19 = private constant [11 x i8] c"print_time\00", align 1
+@.str.19 = private unnamed_addr constant [11 x i8] c"print_time\00", align 1
 @_ZN7testing22FLAGS_gtest_print_utf8E = dso_local global i8 0, align 1
-@.str.21 = private constant [11 x i8] c"print_utf8\00", align 1
+@.str.21 = private unnamed_addr constant [11 x i8] c"print_utf8\00", align 1
 @_ZN7testing23FLAGS_gtest_random_seedE = dso_local global i32 0, align 4
-@.str.23 = private constant [12 x i8] c"random_seed\00", align 1
+@.str.23 = private unnamed_addr constant [12 x i8] c"random_seed\00", align 1
 @_ZN7testing18FLAGS_gtest_repeatE = dso_local global i32 0, align 4
-@.str.25 = private constant [7 x i8] c"repeat\00", align 1
+@.str.25 = private unnamed_addr constant [7 x i8] c"repeat\00", align 1
 @_ZN7testing38FLAGS_gtest_show_internal_stack_framesE = dso_local local_unnamed_addr global i8 0, align 1
 @_ZN7testing19FLAGS_gtest_shuffleE = dso_local global i8 0, align 1
-@.str.27 = private constant [8 x i8] c"shuffle\00", align 1
+@.str.27 = private unnamed_addr constant [8 x i8] c"shuffle\00", align 1
 @_ZN7testing29FLAGS_gtest_stack_trace_depthE = dso_local global i32 0, align 4
-@.str.29 = private constant [18 x i8] c"stack_trace_depth\00", align 16
+@.str.29 = private unnamed_addr constant [18 x i8] c"stack_trace_depth\00", align 1
 @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.31 = private constant [17 x i8] c"stream_result_to\00", align 16
+@.str.31 = private unnamed_addr constant [17 x i8] c"stream_result_to\00", align 1
 @.str.32 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @_ZN7testing28FLAGS_gtest_throw_on_failureE = dso_local global i8 0, align 1
-@.str.34 = private constant [17 x i8] c"throw_on_failure\00", align 16
+@.str.34 = private unnamed_addr constant [17 x i8] c"throw_on_failure\00", align 1
 @_ZN7testing20FLAGS_gtest_flagfileB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.36 = private constant [9 x i8] c"flagfile\00", align 1
+@.str.36 = private unnamed_addr constant [9 x i8] c"flagfile\00", align 1
 @.str.37 = private unnamed_addr constant [54 x i8] c"/opt-bench/work/fmt/fmt/test/gtest/gmock-gtest-all.cc\00", align 1
 @.str.38 = private unnamed_addr constant [29 x i8] c"Condition range > 0 failed. \00", align 1
 @.str.39 = private unnamed_addr constant [46 x i8] c"Cannot generate a number in the range [0, 0).\00", align 1
@@ -538,10 +538,10 @@ $_ZTSN7testing8internal11ThreadLocalIPNS_8SequenceEE11ValueHolderE = comdat any
 @.str.305 = private unnamed_addr constant [12 x i8] c"TEST_TMPDIR\00", align 1
 @.str.306 = private unnamed_addr constant [6 x i8] c"/tmp/\00", align 1
 @_ZN7testing28FLAGS_gtest_death_test_styleB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.308 = private constant [17 x i8] c"death_test_style\00", align 16
+@.str.308 = private unnamed_addr constant [17 x i8] c"death_test_style\00", align 1
 @_ZN7testingL22kDefaultDeathTestStyleE = internal constant [5 x i8] c"fast\00", align 1
 @_ZN7testing31FLAGS_gtest_death_test_use_forkE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.310 = private constant [20 x i8] c"death_test_use_fork\00", align 16
+@.str.310 = private unnamed_addr constant [20 x i8] c"death_test_use_fork\00", align 1
 @_ZN7testing8internalL26g_in_fast_death_test_childE = internal unnamed_addr global i1 false, align 1
 @_ZTVN7testing8internal9DeathTestE = linkonce_odr dso_local constant { [8 x ptr] } { [8 x ptr] [ptr null, ptr @_ZTIN7testing8internal9DeathTestE, ptr @_ZN7testing8internal9DeathTestD2Ev, ptr @_ZN7testing8internal9DeathTestD0Ev, ptr @__cxa_pure_virtual, ptr @__cxa_pure_virtual, ptr @__cxa_pure_virtual, ptr @__cxa_pure_virtual] }, comdat, align 8
 @.str.313 = private unnamed_addr constant [62 x i8] c"Cannot run a death test outside of a TEST or TEST_F construct\00", align 1
@@ -574,6 +574,7 @@ $_ZTSN7testing8internal11ThreadLocalIPNS_8SequenceEE11ValueHolderE = comdat any
 @.str.339 = private unnamed_addr constant [18 x i8] c"close(pipe_fd[1])\00", align 1
 @.str.340 = private unnamed_addr constant [36 x i8] c"fcntl(pipe_fd[1], F_SETFD, 0) != -1\00", align 1
 @.str.342 = private unnamed_addr constant [7 x i8] c"gtest_\00", align 1
+@_ZN7testing8internalL11kFilterFlagE = internal constant [7 x i8] c"filter\00", align 1
 @_ZN7testing8internalL25kInternalRunDeathTestFlagE = internal constant [24 x i8] c"internal_run_death_test\00", align 16
 @.str.343 = private unnamed_addr constant [2 x i8] c"|\00", align 1
 @.str.344 = private unnamed_addr constant [19 x i8] c"Death test count (\00", align 1
@@ -976,8 +977,26 @@ begin_hunk_1
 @.str.614 = private unnamed_addr constant [47 x i8] c"Condition begin <= end && end <= size failed. \00", align 1
 @.str.615 = private unnamed_addr constant [30 x i8] c"Invalid shuffle range finish \00", align 1
 @.str.616 = private unnamed_addr constant [21 x i8] c": must be in range [\00", align 1
+@_ZN7testing8internalL13kFlagfileFlagE = internal constant [9 x i8] c"flagfile\00", align 1
 @_ZN7testing8internalL24kColorEncodedHelpMessageE = internal constant [2584 x i8] c"This program contains tests written using Google Test. You can use the\0Afollowing command line flags to control its behavior:\0A\0ATest Selection:\0A  @G--gtest_list_tests@D\0A      List the names of all tests instead of running them. The name of\0A      TEST(Foo, Bar) is \22Foo.Bar\22.\0A  @G--gtest_filter=@YPOSITIVE_PATTERNS[@G-@YNEGATIVE_PATTERNS]@D\0A      Run only the tests whose name matches one of the positive patterns but\0A      none of the negative patterns. '?' matches any single character; '*'\0A      matches any substring; ':' separates two patterns.\0A  @G--gtest_also_run_disabled_tests@D\0A      Run all disabled tests too.\0A\0ATest Execution:\0A  @G--gtest_repeat=@Y[COUNT]@D\0A      Run the tests repeatedly; use a negative count to repeat forever.\0A  @G--gtest_shuffle@D\0A      Randomize tests' orders on every iteration.\0A  @G--gtest_random_seed=@Y[NUMBER]@D\0A      Random number seed to use for shuffling test orders (between 1 and\0A      99999, or 0 to use a seed based on the current time).\0A\0ATest Output:\0A  @G--gtest_color=@Y(@Gyes@Y|@Gno@Y|@Gauto@Y)@D\0A      Enable/disable colored output. The default is @Gauto@D.\0A  @G--gtest_brief=1@D\0A      Only print test failures.\0A  @G--gtest_print_time=0@D\0A      Don't print the elapsed time of each test.\0A  @G--gtest_output=@Y(@Gjson@Y|@Gxml@Y)[@G:@YDIRECTORY_PATH@G/@Y|@G:@YFILE_PATH]@D\0A      Generate a JSON or XML report in the given directory or with the given\0A      file name. @YFILE_PATH@D defaults to @Gtest_detail.xml@D.\0A  @G--gtest_stream_result_to=@YHOST@G:@YPORT@D\0A      Stream test results to the given server.\0A\0AAssertion Behavior:\0A  @G--gtest_death_test_style=@Y(@Gfast@Y|@Gthreadsafe@Y)@D\0A      Set the default death test style.\0A  @G--gtest_break_on_failure@D\0A      Turn assertion failures into debugger break-points.\0A  @G--gtest_throw_on_failure@D\0A      Turn assertion failures into C++ exceptions for use by an external\0A      test framework.\0A  @G--gtest_catch_exceptions=0@D\0A      Do not report exceptions as test failures. Instead, allow them\0A      to crash the program or throw a pop-up (on Windows).\0A\0AExcept for @G--gtest_list_tests@D, you can alternatively set the corresponding\0Aenvironment variable of a flag (all letters in upper-case). For example, to\0Adisable colored text output, you can either specify @G--gtest_color=no@D or set\0Athe @GGTEST_COLOR@D environment variable to @Gno@D.\0A\0AFor more information, please read the Google Test documentation at\0A@Ghttps://github.com/google/googletest/@D. If you find a bug in Google Test\0A(not one in your own code or tests), please report it to\0A@G<googletestframework@@googlegroups.com>@D.\0A\00", align 16
+@_ZN7testing8internalL25kAlsoRunDisabledTestsFlagE = internal constant [24 x i8] c"also_run_disabled_tests\00", align 16
+@_ZN7testing8internalL19kBreakOnFailureFlagE = internal constant [17 x i8] c"break_on_failure\00", align 16
+@_ZN7testing8internalL20kCatchExceptionsFlagE = internal constant [17 x i8] c"catch_exceptions\00", align 16
+@_ZN7testing8internalL10kColorFlagE = internal constant [6 x i8] c"color\00", align 1
+@_ZN7testing8internalL19kDeathTestStyleFlagE = internal constant [17 x i8] c"death_test_style\00", align 16
+@_ZN7testing8internalL17kDeathTestUseForkE = internal constant [20 x i8] c"death_test_use_fork\00", align 16
+@_ZN7testing8internalL9kFailFastE = internal constant [10 x i8] c"fail_fast\00", align 1
 @_ZN7testing8internalL14kListTestsFlagE = internal constant [11 x i8] c"list_tests\00", align 1
+@_ZN7testing8internalL11kOutputFlagE = internal constant [7 x i8] c"output\00", align 1
+@_ZN7testing8internalL10kBriefFlagE = internal constant [6 x i8] c"brief\00", align 1
+@_ZN7testing8internalL14kPrintTimeFlagE = internal constant [11 x i8] c"print_time\00", align 1
+@_ZN7testing8internalL14kPrintUTF8FlagE = internal constant [11 x i8] c"print_utf8\00", align 1
+@_ZN7testing8internalL15kRandomSeedFlagE = internal constant [12 x i8] c"random_seed\00", align 1
+@_ZN7testing8internalL11kRepeatFlagE = internal constant [7 x i8] c"repeat\00", align 1
+@_ZN7testing8internalL12kShuffleFlagE = internal constant [8 x i8] c"shuffle\00", align 1
+@_ZN7testing8internalL20kStackTraceDepthFlagE = internal constant [18 x i8] c"stack_trace_depth\00", align 16
+@_ZN7testing8internalL19kStreamResultToFlagE = internal constant [17 x i8] c"stream_result_to\00", align 16
+@_ZN7testing8internalL19kThrowOnFailureFlagE = internal constant [17 x i8] c"throw_on_failure\00", align 16
 @.str.622 = private unnamed_addr constant [16 x i8] c"gtest_internal_\00", align 1
 @.str.623 = private unnamed_addr constant [7 x i8] c"gtest-\00", align 1
 @.str.624 = private unnamed_addr constant [2 x i8] c"@\00", align 1
@@ -1380,7 +1399,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.d,
   resume { ptr, i32 } %i.k
 
 bb.e:                                             ; preds = %bb.c
-  %i.p = invoke fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %i.i, ptr noundef nonnull @.str.36, i1 noundef zeroext false)
+  %i.p = invoke fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %i.i, ptr noundef nonnull @_ZN7testing8internalL13kFlagfileFlagE, i1 noundef zeroext false)
           to label %.noexc unwind label %bb.d     ; 3 uses
 
 .noexc:                                           ; preds = %bb.e
@@ -1617,7 +1636,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %bb.d,
   resume { ptr, i32 } %i.k
 
 bb.e:                                             ; preds = %bb.c
-  %i.p = invoke fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %i.i, ptr noundef nonnull @.str.36, i1 noundef zeroext false)
+  %i.p = invoke fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %i.i, ptr noundef nonnull @_ZN7testing8internalL13kFlagfileFlagE, i1 noundef zeroext false)
           to label %.noexc unwind label %bb.d     ; 3 uses
 
 .noexc:                                           ; preds = %bb.e
@@ -2020,7 +2039,7 @@ bb.bo:                                            ; preds = %bb.bn
   unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i310: ; preds = %bb.bn
-  %i.oc = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %67, ptr noundef nonnull @.str.11, i64 noundef 6)
+  %i.oc = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %67, ptr noundef nonnull @_ZN7testing8internalL11kFilterFlagE, i64 noundef 6)
           to label %.noexc316 unwind label %bb.mk, !noalias !1917 ; 6 uses
 
 .noexc316:                                        ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i310
@@ -2423,7 +2442,7 @@ _ZN7testing7MessageD2Ev.exit6:                    ; preds = %_ZStlsISt11char_tra
 ; Function Attrs: mustprogress uwtable
 define internal fastcc noundef zeroext i1 @_ZN7testing8internalL19ParseGoogleTestFlagEPKc(ptr noundef %0) unnamed_addr #0 {
 bb.a:
-  %i.a = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @.str.2, i1 noundef zeroext true) ; 2 uses
+  %i.a = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @_ZN7testing8internalL25kAlsoRunDisabledTestsFlagE, i1 noundef zeroext true) ; 2 uses
   %.not = icmp eq ptr %i.a, null
   br i1 %.not, label %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit, label %bb.b
 
@@ -2445,7 +2464,7 @@ _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit.thread: ; preds = %bb.b, %bb.
   br label %bb.w
 
 _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit: ; preds = %bb.a
-  %i.f = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @.str.4, i1 noundef zeroext true) ; 2 uses
+  %i.f = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @_ZN7testing8internalL19kBreakOnFailureFlagE, i1 noundef zeroext true) ; 2 uses
   %.not24 = icmp eq ptr %i.f, null
   br i1 %.not24, label %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit20, label %bb.d
 
@@ -2467,7 +2486,7 @@ _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit20.thread: ; preds = %bb.d, %b
   br label %bb.w
 
 _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit20: ; preds = %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit
-  %i.k = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @.str.6, i1 noundef zeroext true) ; 2 uses
+  %i.k = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @_ZN7testing8internalL20kCatchExceptionsFlagE, i1 noundef zeroext true) ; 2 uses
   %.not25 = icmp eq ptr %i.k, null
   br i1 %.not25, label %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit21, label %bb.f
 
@@ -2489,7 +2508,7 @@ _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit21.thread: ; preds = %bb.f, %b
   br label %bb.w
 
 _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit21: ; preds = %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit20
-  %i.p = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %0, ptr noundef nonnull @.str.8, i1 noundef zeroext false) ; 3 uses
+  %i.p = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL10kColorFlagE, i1 noundef zeroext false) ; 3 uses
   %.not26 = icmp eq ptr %i.p, null
   br i1 %.not26, label %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit, label %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit.thread
 
@@ -2500,7 +2519,7 @@ _ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_trait
   br label %bb.w
 
 _ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit: ; preds = %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit21
-  %i.t = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %0, ptr noundef nonnull @.str.308, i1 noundef zeroext false) ; 3 uses
+  %i.t = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL19kDeathTestStyleFlagE, i1 noundef zeroext false) ; 3 uses
   %.not27 = icmp eq ptr %i.t, null
   br i1 %.not27, label %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit22, label %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit22.thread
 
@@ -2511,7 +2530,7 @@ _ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_trait
   br label %bb.w
 
 _ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit22: ; preds = %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit
-  %i.x = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @.str.310, i1 noundef zeroext true) ; 2 uses
+  %i.x = tail call fastcc noundef ptr @_ZN7testing8internalL14ParseFlagValueEPKcS2_b(ptr noundef readonly %0, ptr noundef nonnull @_ZN7testing8internalL17kDeathTestUseForkE, i1 noundef zeroext true) ; 2 uses
   %.not28 = icmp eq ptr %i.x, null
   br i1 %.not28, label %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit23, label %bb.h
 
@@ -2533,11 +2552,11 @@ _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit23.thread: ; preds = %bb.h, %b
   br label %bb.w
 
 _ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit23: ; preds = %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit22
-  %i.ac = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @.str, ptr noundef nonnull @_ZN7testing21FLAGS_gtest_fail_fastE)
+  %i.ac = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL9kFailFastE, ptr noundef nonnull @_ZN7testing21FLAGS_gtest_fail_fastE)
   br i1 %i.ac, label %bb.w, label %bb.j
 
 bb.j:                                             ; preds = %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit23
-  %i.ad = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_(ptr noundef %0, ptr noundef nonnull @.str.11, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_filterB5cxx11E)
+  %i.ad = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL11kFilterFlagE, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_filterB5cxx11E)
   br i1 %i.ad, label %bb.w, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
@@ -2549,43 +2568,43 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.af, label %bb.w, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.ag = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_(ptr noundef %0, ptr noundef nonnull @.str.15, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_outputB5cxx11E)
+  %i.ag = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL11kOutputFlagE, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_outputB5cxx11E)
   br i1 %i.ag, label %bb.w, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.ah = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @.str.17, ptr noundef nonnull @_ZN7testing17FLAGS_gtest_briefE)
+  %i.ah = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL10kBriefFlagE, ptr noundef nonnull @_ZN7testing17FLAGS_gtest_briefE)
   br i1 %i.ah, label %bb.w, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.ai = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @.str.19, ptr noundef nonnull @_ZN7testing22FLAGS_gtest_print_timeE)
+  %i.ai = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL14kPrintTimeFlagE, ptr noundef nonnull @_ZN7testing22FLAGS_gtest_print_timeE)
   br i1 %i.ai, label %bb.w, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.aj = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @.str.21, ptr noundef nonnull @_ZN7testing22FLAGS_gtest_print_utf8E)
+  %i.aj = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL14kPrintUTF8FlagE, ptr noundef nonnull @_ZN7testing22FLAGS_gtest_print_utf8E)
   br i1 %i.aj, label %bb.w, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
-  %i.ak = tail call noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %0, ptr noundef nonnull @.str.23, ptr noundef nonnull @_ZN7testing23FLAGS_gtest_random_seedE)
+  %i.ak = tail call noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL15kRandomSeedFlagE, ptr noundef nonnull @_ZN7testing23FLAGS_gtest_random_seedE)
   br i1 %i.ak, label %bb.w, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.al = tail call noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %0, ptr noundef nonnull @.str.25, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_repeatE)
+  %i.al = tail call noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL11kRepeatFlagE, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_repeatE)
   br i1 %i.al, label %bb.w, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.am = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @.str.27, ptr noundef nonnull @_ZN7testing19FLAGS_gtest_shuffleE)
+  %i.am = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL12kShuffleFlagE, ptr noundef nonnull @_ZN7testing19FLAGS_gtest_shuffleE)
   br i1 %i.am, label %bb.w, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.an = tail call noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %0, ptr noundef nonnull @.str.29, ptr noundef nonnull @_ZN7testing29FLAGS_gtest_stack_trace_depthE)
+  %i.an = tail call noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL20kStackTraceDepthFlagE, ptr noundef nonnull @_ZN7testing29FLAGS_gtest_stack_trace_depthE)
   br i1 %i.an, label %bb.w, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.ao = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_(ptr noundef %0, ptr noundef nonnull @.str.31, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E)
+  %i.ao = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL19kStreamResultToFlagE, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E)
   br i1 %i.ao, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.ap = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @.str.34, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_throw_on_failureE)
+  %i.ap = tail call fastcc noundef zeroext i1 @_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb(ptr noundef %0, ptr noundef nonnull @_ZN7testing8internalL19kThrowOnFailureFlagE, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_throw_on_failureE)
   br label %bb.w
 
 bb.w:                                             ; preds = %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit23.thread, %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit22.thread, %_ZN7testing8internalL15ParseStringFlagINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEbPKcS9_PT_.exit.thread, %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit21.thread, %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit20.thread, %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit.thread, %bb.v, %bb.u, %bb.t, %bb.s, %bb.r, %bb.q, %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %_ZN7testing8internalL13ParseBoolFlagEPKcS2_Pb.exit23

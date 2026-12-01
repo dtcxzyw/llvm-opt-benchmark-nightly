@@ -205,6 +205,7 @@ $_ZZNK5clang14DeclaratorDecl25getTrailingRequiresClauseEvE4Null = comdat any
 @.str.157 = private unnamed_addr constant [17 x i8] c"loadtime_comment\00", align 1
 @.str.158 = private unnamed_addr constant [20 x i8] c"llvm.linker.options\00", align 1
 @.str.159 = private unnamed_addr constant [24 x i8] c"llvm.global.annotations\00", align 1
+@_ZL17AnnotationSection = internal constant [14 x i8] c"llvm.metadata\00", align 1
 @.str.160 = private unnamed_addr constant [5 x i8] c".str\00", align 1
 @.str.161 = private unnamed_addr constant [6 x i8] c".args\00", align 1
 @.str.162 = private unnamed_addr constant [20 x i8] c"function-instrument\00", align 1
@@ -307,7 +308,7 @@ $_ZZNK5clang14DeclaratorDecl25getTrailingRequiresClauseEvE4Null = comdat any
 @.str.274 = private unnamed_addr constant [7 x i8] c" \09\0A\0B\0C\0D\00", align 1
 @.str.275 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1
 @.str.276 = private unnamed_addr constant [21 x i8] c"basic_string::substr\00", align 1
-@.str.278 = private constant [14 x i8] c"llvm.metadata\00", align 1
+@.str.278 = private unnamed_addr constant [14 x i8] c"llvm.metadata\00", align 1
 @.str.279 = private unnamed_addr constant [11 x i8] c"-framework\00", align 1
 @.str.280 = private unnamed_addr constant [4 x i8] c"lib\00", align 1
 @_ZTVN5clang20PrettyStackTraceDeclE = external unnamed_addr constant { [5 x ptr] }, align 8
@@ -710,7 +711,7 @@ bb.h:                                             ; preds = %_ZN4llvm9MapVectorI
   store i8 3, ptr %i.ba, align 8, !tbaa !1072
   call void @_ZN4llvm14GlobalVariableC1ERNS_6ModuleEPNS_4TypeEbNS_11GlobalValue12LinkageTypesEPNS_8ConstantERKNS_5TwineEPS0_NS5_15ThreadLocalModeESt8optionalIjEb(ptr noundef nonnull align 8 dereferenceable(89) %i.av, ptr noundef nonnull align 8 dereferenceable(1288) %i.ax, ptr noundef %i.az, i1 noundef zeroext false, i32 noundef 6, ptr noundef nonnull %i.au, ptr noundef nonnull align 8 dereferenceable(34) %1, ptr noundef null, i32 noundef 0, i64 0, i1 noundef zeroext false) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #28
-  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.av, ptr nonnull @.str.278, i64 13) #28
+  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.av, ptr nonnull @_ZL17AnnotationSection, i64 13) #28
   br label %bb.i
 
 bb.i:                                             ; preds = %_ZN4llvm9MapVectorINS_9StringRefEPKN5clang9ValueDeclENS_8DenseMapIS1_jNS_12DenseMapInfoIS1_vEENS_6detail12DenseMapPairIS1_jEEEENS_11SmallVectorISt4pairIS1_S5_ELj0EEELj0EE5clearEv.exit, %bb.h
@@ -1113,7 +1114,7 @@ bb.d:                                             ; preds = %_ZN4llvm9StringMapI
   %.sroa.016.0.insert.insert = or disjoint i64 %.sroa.016.0.insert.ext, 4294967296
   call void @_ZN4llvm14GlobalVariableC1ERNS_6ModuleEPNS_4TypeEbNS_11GlobalValue12LinkageTypesEPNS_8ConstantERKNS_5TwineEPS0_NS5_15ThreadLocalModeESt8optionalIjEb(ptr noundef nonnull align 8 dereferenceable(89) %i.z, ptr noundef nonnull align 8 dereferenceable(1288) %i.ab, ptr noundef %i.ad, i1 noundef zeroext true, i32 noundef 8, ptr noundef nonnull %i.y, ptr noundef nonnull align 8 dereferenceable(34) %3, ptr noundef null, i32 noundef 0, i64 %.sroa.016.0.insert.insert, i1 noundef zeroext false) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #28
-  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.z, ptr nonnull @.str.278, i64 13) #28
+  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.z, ptr nonnull @_ZL17AnnotationSection, i64 13) #28
   %i.al = getelementptr inbounds nuw i8, ptr %i.z, i64 32 ; 2 uses
   %i.am = load i32, ptr %i.al, align 8
   %i.an = and i32 %i.am, -193
@@ -1375,7 +1376,7 @@ _ZNSt20back_insert_iteratorIN4llvm11SmallVectorIPNS0_8ConstantELj4EEEEaSEOS3_.ex
   store i8 3, ptr %i.bi, align 8, !tbaa !1072
   call void @_ZN4llvm14GlobalVariableC1ERNS_6ModuleEPNS_4TypeEbNS_11GlobalValue12LinkageTypesEPNS_8ConstantERKNS_5TwineEPS0_NS5_15ThreadLocalModeESt8optionalIjEb(ptr noundef nonnull align 8 dereferenceable(89) %i.bd, ptr noundef nonnull align 8 dereferenceable(1288) %i.bf, ptr noundef %i.bh, i1 noundef zeroext true, i32 noundef 8, ptr noundef nonnull %i.bc, ptr noundef nonnull align 8 dereferenceable(34) %7, ptr noundef null, i32 noundef 0, i64 0, i1 noundef zeroext false) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #28
-  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.bd, ptr nonnull @.str.278, i64 13) #28
+  call void @_ZN4llvm12GlobalObject10setSectionENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(60) %i.bd, ptr nonnull @_ZL17AnnotationSection, i64 13) #28
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bd, i64 32 ; 2 uses
   %i.bl = load i32, ptr %i.bk, align 8
   %i.bm = and i32 %i.bl, -193

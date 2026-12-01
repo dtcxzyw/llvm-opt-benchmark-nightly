@@ -97,7 +97,8 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.78 = private unnamed_addr constant [75 x i8] c"Sanity check on directory count failed, zero tag directories not supported\00", align 1
 @.str.79 = private unnamed_addr constant [124 x i8] c"Requested memory size for TIFF directory of %lu is greater than filesize %lu. Memory not allocated, TIFF directory not read\00", align 1
 @.str.80 = private unnamed_addr constant [28 x i8] c"Can not read TIFF directory\00", align 1
-@.str.81 = private constant [19 x i8] c"TIFFFetchNormalTag\00", align 16
+@TIFFFetchNormalTag.module = internal constant [19 x i8] c"TIFFFetchNormalTag\00", align 16
+@.str.81 = private unnamed_addr constant [19 x i8] c"TIFFFetchNormalTag\00", align 1
 @.str.82 = private unnamed_addr constant [31 x i8] c"No definition found for tag %u\00", align 1
 @.str.83 = private unnamed_addr constant [109 x i8] c"Defined set_get_field_type of custom tag %u (%s) is TIFF_SETGET_UNDEFINED and thus tag is not read from file\00", align 1
 @.str.84 = private unnamed_addr constant [131 x i8] c"ASCII value for tag \22%s\22 contains null byte in value; value incorrectly truncated during reading due to implementation limitations\00", align 1
@@ -500,7 +501,7 @@ bb.l:                                             ; preds = %.thread1287, %.thre
 bb.m:                                             ; preds = %bb.l
   %i.dc = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !48
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.84, ptr noundef %i.dd) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.84, ptr noundef %i.dd) #15
   br label %bb.u
 
 bb.n:                                             ; preds = %bb.l
@@ -510,7 +511,7 @@ bb.n:                                             ; preds = %bb.l
 bb.o:                                             ; preds = %bb.n
   %i.df = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.dg = load ptr, ptr %i.df, align 8, !tbaa !48
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.85, ptr noundef %i.dg) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.85, ptr noundef %i.dg) #15
   %i.dh = load i64, ptr %i.cy, align 8, !tbaa !47
   %i.di = add i64 %i.dh, 1
   %i.dj = and i64 %i.di, 4294967295
@@ -857,7 +858,7 @@ bb.bj:                                            ; preds = %TIFFReadDirectoryFi
 bb.bk:                                            ; preds = %bb.bj
   %i.gz = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.ha = load ptr, ptr %i.gz, align 8, !tbaa !48
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.86, ptr noundef %i.ha, i64 noundef %i.gy) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.86, ptr noundef %i.ha, i64 noundef %i.gy) #15
   br label %.thread1294
 
 bb.bl:                                            ; preds = %bb.bj
@@ -901,7 +902,7 @@ bb.bp:                                            ; preds = %bb.bo
   %i.hr = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.hs = load ptr, ptr %i.hr, align 8, !tbaa !48
   %i.ht = sext i16 %i.hp to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.hs, i32 noundef %i.ht, i64 noundef %i.hn) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.hs, i32 noundef %i.ht, i64 noundef %i.hn) #15
   br label %.thread1298
 
 bb.bq:                                            ; preds = %bb.bo
@@ -960,7 +961,7 @@ bb.bz:                                            ; preds = %bb.by
   %i.ih = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.ii = load ptr, ptr %i.ih, align 8, !tbaa !48
   %i.ij = sext i16 %i.if to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.ii, i32 noundef %i.ij, i64 noundef %i.id) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.ii, i32 noundef %i.ij, i64 noundef %i.id) #15
   br label %.thread1302
 
 bb.ca:                                            ; preds = %bb.by
@@ -1019,7 +1020,7 @@ bb.cj:                                            ; preds = %bb.ci
   %i.ix = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.iy = load ptr, ptr %i.ix, align 8, !tbaa !48
   %i.iz = sext i16 %i.iv to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.iy, i32 noundef %i.iz, i64 noundef %i.it) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.iy, i32 noundef %i.iz, i64 noundef %i.it) #15
   br label %.thread1306
 
 bb.ck:                                            ; preds = %bb.ci
@@ -1078,7 +1079,7 @@ bb.ct:                                            ; preds = %bb.cs
   %i.jn = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.jo = load ptr, ptr %i.jn, align 8, !tbaa !48
   %i.jp = sext i16 %i.jl to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.jo, i32 noundef %i.jp, i64 noundef %i.jj) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.jo, i32 noundef %i.jp, i64 noundef %i.jj) #15
   br label %.thread1310
 
 bb.cu:                                            ; preds = %bb.cs
@@ -1137,7 +1138,7 @@ bb.dd:                                            ; preds = %bb.dc
   %i.kd = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.ke = load ptr, ptr %i.kd, align 8, !tbaa !48
   %i.kf = sext i16 %i.kb to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.ke, i32 noundef %i.kf, i64 noundef %i.jz) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.ke, i32 noundef %i.kf, i64 noundef %i.jz) #15
   br label %.thread1314
 
 bb.de:                                            ; preds = %bb.dc
@@ -1196,7 +1197,7 @@ bb.dn:                                            ; preds = %bb.dm
   %i.kt = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.ku = load ptr, ptr %i.kt, align 8, !tbaa !48
   %i.kv = sext i16 %i.kr to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.ku, i32 noundef %i.kv, i64 noundef %i.kp) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.ku, i32 noundef %i.kv, i64 noundef %i.kp) #15
   br label %.thread1318
 
 bb.do:                                            ; preds = %bb.dm
@@ -1255,7 +1256,7 @@ bb.dx:                                            ; preds = %bb.dw
   %i.lj = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.lk = load ptr, ptr %i.lj, align 8, !tbaa !48
   %i.ll = sext i16 %i.lh to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.lk, i32 noundef %i.ll, i64 noundef %i.lf) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.lk, i32 noundef %i.ll, i64 noundef %i.lf) #15
   br label %.thread1322
 
 bb.dy:                                            ; preds = %bb.dw
@@ -1314,7 +1315,7 @@ bb.eh:                                            ; preds = %bb.eg
   %i.lz = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.ma = load ptr, ptr %i.lz, align 8, !tbaa !48
   %i.mb = sext i16 %i.lx to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.ma, i32 noundef %i.mb, i64 noundef %i.lv) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.ma, i32 noundef %i.mb, i64 noundef %i.lv) #15
   br label %.thread1326
 
 bb.ei:                                            ; preds = %bb.eg
@@ -1373,7 +1374,7 @@ bb.er:                                            ; preds = %bb.eq
   %i.mp = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.mq = load ptr, ptr %i.mp, align 8, !tbaa !48
   %i.mr = sext i16 %i.mn to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.mq, i32 noundef %i.mr, i64 noundef %i.ml) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.mq, i32 noundef %i.mr, i64 noundef %i.ml) #15
   br label %.thread1330
 
 bb.es:                                            ; preds = %bb.eq
@@ -1432,7 +1433,7 @@ bb.fb:                                            ; preds = %bb.fa
   %i.nf = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.ng = load ptr, ptr %i.nf, align 8, !tbaa !48
   %i.nh = sext i16 %i.nd to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.ng, i32 noundef %i.nh, i64 noundef %i.nb) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.ng, i32 noundef %i.nh, i64 noundef %i.nb) #15
   br label %.thread1334
 
 bb.fc:                                            ; preds = %bb.fa
@@ -1491,7 +1492,7 @@ bb.fl:                                            ; preds = %bb.fk
   %i.nv = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.nw = load ptr, ptr %i.nv, align 8, !tbaa !48
   %i.nx = sext i16 %i.nt to i32
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.87, ptr noundef %i.nw, i32 noundef %i.nx, i64 noundef %i.nr) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.87, ptr noundef %i.nw, i32 noundef %i.nx, i64 noundef %i.nr) #15
   br label %.thread1338
 
 bb.fm:                                            ; preds = %bb.fk
@@ -1575,7 +1576,7 @@ bb.ga:                                            ; preds = %bb.fz
 bb.gb:                                            ; preds = %bb.ga
   %i.oq = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.or = load ptr, ptr %i.oq, align 8, !tbaa !48
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.88, ptr noundef %i.or) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.88, ptr noundef %i.or) #15
   %i.os = load i64, ptr %i.og, align 8, !tbaa !47
   %i.ot = add i64 %i.os, 1
   %i.ou = and i64 %i.ot, 4294967295
@@ -1978,7 +1979,7 @@ bb.jv:                                            ; preds = %bb.ju
 bb.jw:                                            ; preds = %bb.jv
   %i.vr = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.vs = load ptr, ptr %i.vr, align 8, !tbaa !48
-  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.81, ptr noundef nonnull @.str.88, ptr noundef %i.vs) #15
+  tail call void (ptr, ptr, ptr, ...) @TIFFWarningExtR(ptr noundef nonnull %0, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef nonnull @.str.88, ptr noundef %i.vs) #15
   %i.vt = load i64, ptr %i.vm, align 8, !tbaa !47
   %i.vu = add i64 %i.vt, 1
   %i.vv = and i64 %i.vu, 4294967295
@@ -2381,7 +2382,7 @@ bb.nv:                                            ; preds = %bb.ft, %bb.fj, %bb.
   %.378321449 = phi i32 [ %.37832, %bb.nv ], [ %.35830.ph, %.thread1431 ], [ %.33828.ph, %.thread1423 ], [ %.31826.ph, %.thread1415 ], [ %.29824.ph, %.thread1407 ], [ %.27822.ph, %.thread1399 ], [ %.25820.ph, %.thread1391 ], [ %.23818.ph, %.thread1383 ], [ %.21816.ph, %.thread1375 ], [ %.19814.ph, %.thread1367 ], [ %.17812.ph, %.thread1359 ], [ %.15810.ph, %.thread1351 ], [ %.13808.ph, %.critedge1241.thread1347 ]
   %i.abr = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
   %i.abs = load ptr, ptr %i.abr, align 8, !tbaa !48
-  call fastcc void @TIFFReadDirEntryOutputErr(ptr noundef %0, i32 noundef %.378321449, ptr noundef nonnull @.str.81, ptr noundef %i.abs, i32 noundef %2)
+  call fastcc void @TIFFReadDirEntryOutputErr(ptr noundef %0, i32 noundef %.378321449, ptr noundef nonnull @TIFFFetchNormalTag.module, ptr noundef %i.abs, i32 noundef %2)
   br label %bb.nw
 
 bb.nw:                                            ; preds = %.thread1442, %.thread1435, %.thread1427, %.thread1419, %.thread1411, %.thread1403, %.thread1395, %.thread1387, %.thread1379, %.thread1371, %.thread1363, %.thread1355, %.critedge1241.thread, %.thread1338, %.thread1334, %.thread1330, %.thread1326, %.thread1322, %.thread1318, %.thread1314, %.thread1310, %.thread1306, %.thread1302, %.thread1298, %.thread1294, %bb.nv, %bb.nu, %bb.nm, %bb.ne, %bb.mw, %bb.mo, %bb.mg, %bb.ly, %bb.lq, %bb.li, %bb.la, %bb.ks, %.critedge1244, %bb.bi, %bb.be, %bb.ba, %bb.aw, %bb.as, %bb.ao, %bb.al, %bb.ai, %bb.af, %bb.ac, %bb.z, %.critedge, %.critedge1241, %bb.gn, %bb.gv, %bb.hd, %bb.hl, %bb.ht, %bb.ib, %bb.ij, %bb.ir, %bb.iz, %bb.jh, %bb.jp, %.thread1446, %TIFFReadDirectoryFindFieldInfo.exit.thread

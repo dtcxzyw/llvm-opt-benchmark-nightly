@@ -13,12 +13,12 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.ChaCha = type { [16 x i32], i32 }
 %struct.Poly1305 = type { [3 x i64], [3 x i64], [2 x i64], i64, [16 x i8], i8 }
 
-@__const.test_wc_ChaCha20Poly1305_aead.key = private constant [32 x i8] c"\80\81\82\83\84\85\86\87\88\89\8A\8B\8C\8D\8E\8F\90\91\92\93\94\95\96\97\98\99\9A\9B\9C\9D\9E\9F", align 16
-@__const.test_wc_ChaCha20Poly1305_aead.plaintext = private constant [114 x i8] c"Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.", align 16
-@__const.test_wc_ChaCha20Poly1305_aead.iv = private constant [12 x i8] c"\07\00\00\00@ABCDEFG", align 1
-@__const.test_wc_ChaCha20Poly1305_aead.aad = private constant [12 x i8] c"PQRS\C0\C1\C2\C3\C4\C5\C6\C7", align 1
-@__const.test_wc_ChaCha20Poly1305_aead.cipher = private constant [114 x i8] c"\D3\1A\8D4d\8E`\DB{\86\AF\BCS\EF~\C2\A4\AD\EDQ)n\08\FE\A9\E2\B5\A76\EEb\D6=\BE\A4^\8C\A9g\12\82\FA\FBi\DA\92r\8B\1Aq\DE\0A\9E\06\0B)\05\D6\A5\B6~\CD;6\92\DD\BD\7F-w\8B\8C\98\03\AE\E3(\09\1BX\FA\B3$\E4\FA\D6u\94U\85\80\8BH1\D7\BC?\F4\DE\F0\8EKz\9D\E5v\D2e\86\CE\C6Ka\16", align 16
-@__const.test_wc_ChaCha20Poly1305_aead.authTag = private constant [16 x i8] c"\1A\E1\0BYO\09\E2j~\90.\CB\D0`\06\91", align 16
+@__const.test_wc_ChaCha20Poly1305_aead.key = private unnamed_addr constant [32 x i8] c"\80\81\82\83\84\85\86\87\88\89\8A\8B\8C\8D\8E\8F\90\91\92\93\94\95\96\97\98\99\9A\9B\9C\9D\9E\9F", align 16
+@__const.test_wc_ChaCha20Poly1305_aead.plaintext = private unnamed_addr constant [114 x i8] c"Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.", align 16
+@__const.test_wc_ChaCha20Poly1305_aead.iv = private unnamed_addr constant [12 x i8] c"\07\00\00\00@ABCDEFG", align 1
+@__const.test_wc_ChaCha20Poly1305_aead.aad = private unnamed_addr constant [12 x i8] c"PQRS\C0\C1\C2\C3\C4\C5\C6\C7", align 1
+@__const.test_wc_ChaCha20Poly1305_aead.cipher = private unnamed_addr constant [114 x i8] c"\D3\1A\8D4d\8E`\DB{\86\AF\BCS\EF~\C2\A4\AD\EDQ)n\08\FE\A9\E2\B5\A76\EEb\D6=\BE\A4^\8C\A9g\12\82\FA\FBi\DA\92r\8B\1Aq\DE\0A\9E\06\0B)\05\D6\A5\B6~\CD;6\92\DD\BD\7F-w\8B\8C\98\03\AE\E3(\09\1BX\FA\B3$\E4\FA\D6u\94U\85\80\8BH1\D7\BC?\F4\DE\F0\8EKz\9D\E5v\D2e\86\CE\C6Ka\16", align 16
+@__const.test_wc_ChaCha20Poly1305_aead.authTag = private unnamed_addr constant [16 x i8] c"\1A\E1\0BYO\09\E2j~\90.\CB\D0`\06\91", align 16
 @.str = private unnamed_addr constant [33 x i8] c"\0AERROR - %s line %d failed with:\00", align 1
 @.str.1 = private unnamed_addr constant [67 x i8] c"/opt-bench/work/wolfssl/wolfssl/tests/api/test_chacha20_poly1305.c\00", align 1
 @.str.2 = private unnamed_addr constant [16 x i8] c"\0A    expected: \00", align 1
@@ -55,6 +55,12 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.32 = private unnamed_addr constant [6 x i8] c"plain\00", align 1
 @.str.33 = private unnamed_addr constant [9 x i8] c"plainLen\00", align 1
 @.str.34 = private unnamed_addr constant [22 x i8] c"\22%p\22 != \22%p\22 for \22%d\22\00", align 1
+@test_wc_ChaCha20Poly1305_Stream.key = internal constant [32 x i8] c"\80\81\82\83\84\85\86\87\88\89\8A\8B\8C\8D\8E\8F\90\91\92\93\94\95\96\97\98\99\9A\9B\9C\9D\9E\9F", align 16
+@test_wc_ChaCha20Poly1305_Stream.iv = internal constant [12 x i8] c"\07\00\00\00@ABCDEFG", align 1
+@test_wc_ChaCha20Poly1305_Stream.aad = internal constant [12 x i8] c"PQRS\C0\C1\C2\C3\C4\C5\C6\C7", align 1
+@test_wc_ChaCha20Poly1305_Stream.plaintext = internal constant [114 x i8] c"Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.", align 16
+@test_wc_ChaCha20Poly1305_Stream.expCipher = internal constant [114 x i8] c"\D3\1A\8D4d\8E`\DB{\86\AF\BCS\EF~\C2\A4\AD\EDQ)n\08\FE\A9\E2\B5\A76\EEb\D6=\BE\A4^\8C\A9g\12\82\FA\FBi\DA\92r\8B\1Aq\DE\0A\9E\06\0B)\05\D6\A5\B6~\CD;6\92\DD\BD\7F-w\8B\8C\98\03\AE\E3(\09\1BX\FA\B3$\E4\FA\D6u\94U\85\80\8BH1\D7\BC?\F4\DE\F0\8EKz\9D\E5v\D2e\86\CE\C6Ka\16", align 16
+@test_wc_ChaCha20Poly1305_Stream.expAuthTag = internal constant [16 x i8] c"\1A\E1\0BYO\09\E2j~\90.\CB\D0`\06\91", align 16
 @.str.35 = private unnamed_addr constant [73 x i8] c"wc_ChaCha20Poly1305_Init(&aead, key, iv, CHACHA20_POLY1305_AEAD_ENCRYPT)\00", align 1
 @.str.36 = private unnamed_addr constant [45 x i8] c"wc_ChaCha20Poly1305_UpdateAad(&aead, aad, 6)\00", align 1
 @.str.37 = private unnamed_addr constant [73 x i8] c"wc_ChaCha20Poly1305_UpdateAad(&aead, aad + 6, (word32)(sizeof(aad) - 6))\00", align 1
@@ -457,35 +463,35 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #9
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #9
-  %i.d = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.key, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.iv, i32 noundef 1) #9 ; 2 uses
+  %i.d = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.key, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.iv, i32 noundef 1) #9 ; 2 uses
   %i.e = icmp eq i32 %i.d, 0
   br i1 %i.e, label %.critedge, label %.critedge980
 
 .critedge:                                        ; preds = %bb.a
-  %i.f = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.aad, i32 noundef 6) #9 ; 2 uses
+  %i.f = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.aad, i32 noundef 6) #9 ; 2 uses
   %i.g = icmp eq i32 %i.f, 0
   br i1 %i.g, label %.critedge971, label %.critedge980
 
 .critedge971:                                     ; preds = %.critedge
-  %i.h = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @__const.test_wc_ChaCha20Poly1305_aead.aad, i64 6), i32 noundef 6) #9 ; 2 uses
+  %i.h = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @test_wc_ChaCha20Poly1305_Stream.aad, i64 6), i32 noundef 6) #9 ; 2 uses
   %i.i = icmp eq i32 %i.h, 0
   br i1 %i.i, label %.critedge973, label %.critedge980
 
 .critedge973:                                     ; preds = %.critedge971
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(114) %i.a, i8 0, i64 114, i1 false)
-  %i.j = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.plaintext, ptr noundef nonnull %i.a, i32 noundef 38) #9 ; 2 uses
+  %i.j = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.plaintext, ptr noundef nonnull %i.a, i32 noundef 38) #9 ; 2 uses
   %i.k = icmp eq i32 %i.j, 0
   br i1 %i.k, label %.critedge977, label %.critedge980
 
 .critedge977:                                     ; preds = %.critedge973
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 38
-  %i.m = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @__const.test_wc_ChaCha20Poly1305_aead.plaintext, i64 38), ptr noundef nonnull %i.l, i32 noundef 38) #9 ; 2 uses
+  %i.m = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @test_wc_ChaCha20Poly1305_Stream.plaintext, i64 38), ptr noundef nonnull %i.l, i32 noundef 38) #9 ; 2 uses
   %i.n = icmp eq i32 %i.m, 0
   br i1 %i.n, label %.critedge979, label %.critedge980
 
 .critedge979:                                     ; preds = %.critedge977
   %i.o = getelementptr inbounds nuw i8, ptr %i.a, i64 76
-  %i.p = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @__const.test_wc_ChaCha20Poly1305_aead.plaintext, i64 76), ptr noundef nonnull %i.o, i32 noundef 38) #9 ; 2 uses
+  %i.p = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @test_wc_ChaCha20Poly1305_Stream.plaintext, i64 76), ptr noundef nonnull %i.o, i32 noundef 38) #9 ; 2 uses
   %i.q = icmp eq i32 %i.p, 0
   br i1 %i.q, label %.critedge981, label %.critedge978
 
@@ -529,7 +535,7 @@ bb.b:                                             ; preds = %.critedge981
   br label %.critedge1022.sink.split
 
 .critedge985:                                     ; preds = %.critedge981
-  %bcmp = call i32 @bcmp(ptr noundef nonnull dereferenceable(114) %i.a, ptr noundef nonnull dereferenceable(114) @__const.test_wc_ChaCha20Poly1305_aead.cipher, i64 114)
+  %bcmp = call i32 @bcmp(ptr noundef nonnull dereferenceable(114) %i.a, ptr noundef nonnull dereferenceable(114) @test_wc_ChaCha20Poly1305_Stream.expCipher, i64 114)
   %i.ai = icmp eq i32 %bcmp, 0
   br i1 %i.ai, label %.critedge987, label %.critedge983
 
@@ -540,7 +546,7 @@ bb.b:                                             ; preds = %.critedge981
   %i.al = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.30, ptr noundef nonnull @.str.42, ptr noundef nonnull @.str.43, ptr noundef nonnull @.str.44) ; 0 uses
   %i.am = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite913 = call i64 @fwrite(ptr nonnull @.str.6, i64 15, i64 1, ptr %i.am) ; 0 uses
-  %i.an = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.34, ptr noundef nonnull %i.a, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.cipher, i32 noundef 114) ; 0 uses
+  %i.an = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.34, ptr noundef nonnull %i.a, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.expCipher, i32 noundef 114) ; 0 uses
   br label %.critedge1022.sink.split
 
 .critedge987:                                     ; preds = %.critedge985
@@ -557,11 +563,11 @@ bb.b:                                             ; preds = %.critedge981
   %i.au = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.30, ptr noundef nonnull @.str.45, ptr noundef nonnull @.str.46, ptr noundef nonnull @.str.47) ; 0 uses
   %i.av = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite917 = call i64 @fwrite(ptr nonnull @.str.6, i64 15, i64 1, ptr %i.av) ; 0 uses
-  %i.aw = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.34, ptr noundef nonnull %i.c, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.authTag, i32 noundef 16) ; 0 uses
+  %i.aw = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.34, ptr noundef nonnull %i.c, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.expAuthTag, i32 noundef 16) ; 0 uses
   br label %.critedge1022.sink.split
 
 .critedge989:                                     ; preds = %.critedge987
-  %i.ax = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.key, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.iv, i32 noundef 0) #9 ; 2 uses
+  %i.ax = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.key, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.iv, i32 noundef 0) #9 ; 2 uses
   %i.ay = icmp eq i32 %i.ax, 0
   br i1 %i.ay, label %.critedge991, label %.critedge988
 
@@ -576,7 +582,7 @@ bb.b:                                             ; preds = %.critedge981
   br label %.critedge1022.sink.split
 
 .critedge991:                                     ; preds = %.critedge989
-  %i.be = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.aad, i32 noundef 12) #9 ; 2 uses
+  %i.be = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.aad, i32 noundef 12) #9 ; 2 uses
   %i.bf = icmp eq i32 %i.be, 0
   br i1 %i.bf, label %.critedge993, label %.critedge990
 
@@ -592,7 +598,7 @@ bb.b:                                             ; preds = %.critedge981
 
 .critedge993:                                     ; preds = %.critedge991
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(114) %i.b, i8 0, i64 114, i1 false)
-  %i.bl = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.cipher, ptr noundef nonnull %i.b, i32 noundef 38) #9 ; 2 uses
+  %i.bl = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.expCipher, ptr noundef nonnull %i.b, i32 noundef 38) #9 ; 2 uses
   %i.bm = icmp eq i32 %i.bl, 0
   br i1 %i.bm, label %.critedge997, label %bb.c
 
@@ -608,7 +614,7 @@ bb.c:                                             ; preds = %.critedge993
 
 .critedge997:                                     ; preds = %.critedge993
   %i.bs = getelementptr inbounds nuw i8, ptr %i.b, i64 38
-  %i.bt = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @__const.test_wc_ChaCha20Poly1305_aead.cipher, i64 38), ptr noundef nonnull %i.bs, i32 noundef 38) #9 ; 2 uses
+  %i.bt = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @test_wc_ChaCha20Poly1305_Stream.expCipher, i64 38), ptr noundef nonnull %i.bs, i32 noundef 38) #9 ; 2 uses
   %i.bu = icmp eq i32 %i.bt, 0
   br i1 %i.bu, label %.critedge999, label %.critedge995
 
@@ -624,7 +630,7 @@ bb.c:                                             ; preds = %.critedge993
 
 .critedge999:                                     ; preds = %.critedge997
   %i.ca = getelementptr inbounds nuw i8, ptr %i.b, i64 76
-  %i.cb = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @__const.test_wc_ChaCha20Poly1305_aead.cipher, i64 76), ptr noundef nonnull %i.ca, i32 noundef 38) #9 ; 2 uses
+  %i.cb = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef nonnull %0, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @test_wc_ChaCha20Poly1305_Stream.expCipher, i64 76), ptr noundef nonnull %i.ca, i32 noundef 38) #9 ; 2 uses
   %i.cc = icmp eq i32 %i.cb, 0
   br i1 %i.cc, label %.critedge1001, label %.critedge998
 
@@ -655,7 +661,7 @@ bb.d:                                             ; preds = %.critedge1001
   br label %.critedge1022.sink.split
 
 .critedge1005:                                    ; preds = %.critedge1001
-  %bcmp937 = call i32 @bcmp(ptr noundef nonnull dereferenceable(114) %i.b, ptr noundef nonnull dereferenceable(114) @__const.test_wc_ChaCha20Poly1305_aead.plaintext, i64 114)
+  %bcmp937 = call i32 @bcmp(ptr noundef nonnull dereferenceable(114) %i.b, ptr noundef nonnull dereferenceable(114) @test_wc_ChaCha20Poly1305_Stream.plaintext, i64 114)
   %i.cp = icmp eq i32 %bcmp937, 0
   br i1 %i.cp, label %.critedge1007, label %.critedge1003
 
@@ -666,11 +672,11 @@ bb.d:                                             ; preds = %.critedge1001
   %i.cs = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.30, ptr noundef nonnull @.str.53, ptr noundef nonnull @.str.54, ptr noundef nonnull @.str.55) ; 0 uses
   %i.ct = load ptr, ptr @stdout, align 8, !tbaa !11
   %fwrite939 = call i64 @fwrite(ptr nonnull @.str.6, i64 15, i64 1, ptr %i.ct) ; 0 uses
-  %i.cu = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.34, ptr noundef nonnull %i.b, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.plaintext, i32 noundef 114) ; 0 uses
+  %i.cu = call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str.34, ptr noundef nonnull %i.b, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.plaintext, i32 noundef 114) ; 0 uses
   br label %.critedge1022.sink.split
 
 .critedge1007:                                    ; preds = %.critedge1005
-  %i.cv = call i32 @wc_ChaCha20Poly1305_CheckTag(ptr noundef nonnull %i.c, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.authTag) #9 ; 2 uses
+  %i.cv = call i32 @wc_ChaCha20Poly1305_CheckTag(ptr noundef nonnull %i.c, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.expAuthTag) #9 ; 2 uses
   %i.cw = icmp eq i32 %i.cv, 0
   br i1 %i.cw, label %.critedge1009, label %.critedge1006
 
@@ -685,7 +691,7 @@ bb.d:                                             ; preds = %.critedge1001
   br label %.critedge1022.sink.split
 
 .critedge1009:                                    ; preds = %.critedge1007
-  %i.dc = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef null, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.key, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.iv, i32 noundef 1) #9 ; 2 uses
+  %i.dc = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef null, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.key, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.iv, i32 noundef 1) #9 ; 2 uses
   %i.dd = icmp eq i32 %i.dc, -173
   br i1 %i.dd, label %.critedge1011, label %.critedge1008
 
@@ -700,7 +706,7 @@ bb.d:                                             ; preds = %.critedge1001
   br label %.critedge1022.sink.split
 
 .critedge1011:                                    ; preds = %.critedge1009
-  %i.dj = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef null, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.iv, i32 noundef 1) #9 ; 2 uses
+  %i.dj = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef null, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.iv, i32 noundef 1) #9 ; 2 uses
   %i.dk = icmp eq i32 %i.dj, -173
   br i1 %i.dk, label %.critedge1013, label %.critedge1010
 
@@ -715,7 +721,7 @@ bb.d:                                             ; preds = %.critedge1001
   br label %.critedge1022.sink.split
 
 .critedge1013:                                    ; preds = %.critedge1011
-  %i.dq = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.key, ptr noundef null, i32 noundef 1) #9 ; 2 uses
+  %i.dq = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.key, ptr noundef null, i32 noundef 1) #9 ; 2 uses
   %i.dr = icmp eq i32 %i.dq, -173
   br i1 %i.dr, label %.critedge1015, label %.critedge1012
 
@@ -730,7 +736,7 @@ bb.d:                                             ; preds = %.critedge1001
   br label %.critedge1022.sink.split
 
 .critedge1015:                                    ; preds = %.critedge1013
-  %i.dx = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef null, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.aad, i32 noundef 12) #9 ; 2 uses
+  %i.dx = call i32 @wc_ChaCha20Poly1305_UpdateAad(ptr noundef null, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.aad, i32 noundef 12) #9 ; 2 uses
   %i.dy = icmp eq i32 %i.dx, -173
   br i1 %i.dy, label %.critedge1017, label %.critedge1014
 
@@ -745,7 +751,7 @@ bb.d:                                             ; preds = %.critedge1001
   br label %.critedge1022.sink.split
 
 .critedge1017:                                    ; preds = %.critedge1015
-  %i.ee = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef null, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.plaintext, ptr noundef nonnull %i.a, i32 noundef 114) #9 ; 2 uses
+  %i.ee = call i32 @wc_ChaCha20Poly1305_UpdateData(ptr noundef null, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.plaintext, ptr noundef nonnull %i.a, i32 noundef 114) #9 ; 2 uses
   %i.ef = icmp eq i32 %i.ee, -173
   br i1 %i.ef, label %.critedge1019, label %.critedge1016
 
@@ -775,7 +781,7 @@ bb.d:                                             ; preds = %.critedge1001
   br label %.critedge1022.sink.split
 
 .critedge1021:                                    ; preds = %.critedge1019
-  %i.es = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.key, ptr noundef nonnull @__const.test_wc_ChaCha20Poly1305_aead.iv, i32 noundef 1) #9 ; 2 uses
+  %i.es = call i32 @wc_ChaCha20Poly1305_Init(ptr noundef nonnull %0, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.key, ptr noundef nonnull @test_wc_ChaCha20Poly1305_Stream.iv, i32 noundef 1) #9 ; 2 uses
   %i.et = icmp eq i32 %i.es, 0
   br i1 %i.et, label %.critedge1023, label %.critedge1020
 

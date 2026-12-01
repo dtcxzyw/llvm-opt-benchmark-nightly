@@ -206,7 +206,8 @@ begin_hunk_0
 @.str.99 = private unnamed_addr constant [21 x i8] c"basic_string::append\00", align 1
 @.str.101 = private unnamed_addr constant [4 x i8] c":%d\00", align 1
 @.str.102 = private unnamed_addr constant [7 x i8] c"system\00", align 1
-@_ZZNK5boost6system10error_code8locationEvE3loc = linkonce_odr hidden constant %"struct.boost::source_location" { ptr @_ZN5boost4json14key_value_pair6empty_E, ptr @_ZN5boost4json14key_value_pair6empty_E, i32 0, i32 0 }, comdat, align 8
+@_ZZNK5boost6system10error_code8locationEvE3loc = linkonce_odr hidden constant %"struct.boost::source_location" { ptr @.str.104, ptr @.str.104, i32 0, i32 0 }, comdat, align 8
+@.str.104 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.105 = private unnamed_addr constant [26 x i8] c"(unknown source location)\00", align 1
 @.str.106 = private unnamed_addr constant [5 x i8] c":%lu\00", align 1
 @.str.107 = private unnamed_addr constant [15 x i8] c" in function '\00", align 1
@@ -283,7 +284,7 @@ begin_hunk_0
 @_ZZN5boost4json12basic_parserINS0_6detail7handlerEE13parse_literalISt17integral_constantINS2_8literalsELS7_4EEEEPKcSA_T_E3loc = linkonce_odr hidden constant %"struct.boost::source_location" { ptr @.str.120, ptr @.str.126, i32 811, i32 62 }, comdat, align 8
 @.str.126 = private unnamed_addr constant [14 x i8] c"parse_literal\00", align 1
 @_ZN5boost4json6detailL13literal_sizesE = internal unnamed_addr constant [7 x i64] [i64 4, i64 4, i64 5, i64 8, i64 9, i64 3, i64 0], align 16
-@_ZN5boost4json6detailL15literal_stringsE = internal unnamed_addr constant [7 x ptr] [ptr @.str.55, ptr @.str.127, ptr @.str.128, ptr @.str.110, ptr @.str.125, ptr @.str.109, ptr @_ZN5boost4json14key_value_pair6empty_E], align 16
+@_ZN5boost4json6detailL15literal_stringsE = internal unnamed_addr constant [7 x ptr] [ptr @.str.55, ptr @.str.127, ptr @.str.128, ptr @.str.110, ptr @.str.125, ptr @.str.109, ptr @.str.104], align 16
 @_ZZN5boost4json12basic_parserINS0_6detail7handlerEE13parse_literalISt17integral_constantINS2_8literalsELS7_4EEEEPKcSA_T_E3loc_0 = linkonce_odr hidden constant %"struct.boost::source_location" { ptr @.str.120, ptr @.str.126, i32 890, i32 54 }, comdat, align 8
 @.str.127 = private unnamed_addr constant [5 x i8] c"true\00", align 1
 @.str.128 = private unnamed_addr constant [6 x i8] c"false\00", align 1
@@ -686,13 +687,13 @@ bb.d:                                             ; preds = %bb.c
   %i.q = sub nsw i64 %i.f, %2
   %i.r = getelementptr inbounds nuw i8, ptr %i.p, i64 16
   store i64 %i.q, ptr %i.r, align 8, !tbaa !409
-  %i.s = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @_ZN5boost4json14key_value_pair6empty_E, i64 noundef 0) ; 0 uses
+  %i.s = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @.str.104, i64 noundef 0) ; 0 uses
   br label %bb.f
 
 bb.e:                                             ; preds = %bb.c
   %i.t = sub nsw i64 %i.f, %2
   store i64 %i.t, ptr %i.e, align 8, !tbaa !409
-  %i.u = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @_ZN5boost4json14key_value_pair6empty_E, i64 noundef 0) ; 0 uses
+  %i.u = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull @.str.104, i64 noundef 0) ; 0 uses
   %i.v = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo5writeEPKcl(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1, i64 noundef %2) ; 0 uses
   br label %bb.f
 

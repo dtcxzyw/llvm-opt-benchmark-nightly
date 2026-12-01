@@ -59,9 +59,10 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.40 = private unnamed_addr constant [3 x i8] c"0X\00", align 1
 @.str.41 = private unnamed_addr constant [5 x i8] c"%02X\00", align 1
 @float_fmt_singledigit = internal constant [5 x i8] c"%.1f\00", align 1
+@float_fmt_full = internal constant [3 x i8] c"%f\00", align 1
 @.str.42 = private unnamed_addr constant [15 x i8] c"%d:%02d:%09.6f\00", align 1
 @si_prefixes = internal constant [6 x %struct.anon] [%struct.anon { double 1.000000e+00, double 1.000000e+00, [4 x i8] zeroinitializer, [4 x i8] zeroinitializer }, %struct.anon { double 1.024000e+03, double 1.000000e+03, [4 x i8] c"Ki\00\00", [4 x i8] c"K\00\00\00" }, %struct.anon { double f0x4130000000000000, double 1.000000e+06, [4 x i8] c"Mi\00\00", [4 x i8] c"M\00\00\00" }, %struct.anon { double f0x41D0000000000000, double 1.000000e+09, [4 x i8] c"Gi\00\00", [4 x i8] c"G\00\00\00" }, %struct.anon { double f0x4270000000000000, double 1.000000e+12, [4 x i8] c"Ti\00\00", [4 x i8] c"T\00\00\00" }, %struct.anon { double f0x4310000000000000, double 1.000000e+15, [4 x i8] c"Pi\00\00", [4 x i8] c"P\00\00\00" }], align 16
-@.str.43 = private constant [3 x i8] c"%f\00", align 1
+@.str.43 = private unnamed_addr constant [3 x i8] c"%f\00", align 1
 @.str.44 = private unnamed_addr constant [4 x i8] c"%ld\00", align 1
 @.str.45 = private unnamed_addr constant [7 x i8] c"%s%s%s\00", align 1
 @.str.46 = private unnamed_addr constant [2 x i8] c" \00", align 1
@@ -464,7 +465,7 @@ bb.g:                                             ; preds = %bb.f
 
 .split:                                           ; preds = %.thread.thread144, %.thread.thread, %bb.f, %bb.g, %.thread73
   %.051727992 = phi double [ %i.r, %bb.f ], [ %i.r, %bb.g ], [ %i.e, %.thread73 ], [ %i.ac, %.thread.thread ], [ %i.e, %.thread.thread144 ] ; 2 uses
-  %.055708191 = phi ptr [ null, %bb.f ], [ null, %bb.g ], [ @.str.43, %.thread73 ], [ @float_fmt_singledigit, %.thread.thread ], [ @.str.43, %.thread.thread144 ]
+  %.055708191 = phi ptr [ null, %bb.f ], [ null, %bb.g ], [ @float_fmt_full, %.thread73 ], [ @float_fmt_singledigit, %.thread.thread ], [ @float_fmt_full, %.thread.thread144 ]
   %.not59698389 = phi i1 [ true, %bb.f ], [ true, %bb.g ], [ false, %.thread73 ], [ false, %.thread.thread ], [ false, %.thread.thread144 ]
   %i.aw = tail call nsz double @llvm.log10.f64(double %.051727992)
   %i.ax = fdiv nsz double %i.aw, 3.000000e+00
@@ -498,7 +499,7 @@ bb.h:                                             ; preds = %.thread
 .thread94:                                        ; preds = %.thread.thread144, %.thread.thread, %.thread73, %.split, %.thread106
   %.1102 = phi ptr [ %.1105111, %.thread106 ], [ @.str.36, %.thread.thread144 ], [ %i.bd, %.split ], [ @.str.36, %.thread73 ], [ @.str.36, %.thread.thread ]
   %.2100 = phi double [ %.2104113, %.thread106 ], [ %i.e, %.thread.thread144 ], [ %.152, %.split ], [ %i.e, %.thread73 ], [ %i.ac, %.thread.thread ]
-  %i.bh = phi ptr [ @.str.43, %.thread106 ], [ @.str.43, %.thread.thread144 ], [ %.055708191, %.split ], [ @.str.43, %.thread73 ], [ @float_fmt_singledigit, %.thread.thread ]
+  %i.bh = phi ptr [ @.str.43, %.thread106 ], [ @float_fmt_full, %.thread.thread144 ], [ %.055708191, %.split ], [ @float_fmt_full, %.thread73 ], [ @float_fmt_singledigit, %.thread.thread ]
   %i.bi = tail call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef nonnull dereferenceable(1) %1, i64 noundef 128, ptr noundef %i.bh, double noundef %.2100) #10 ; 0 uses
   br label %bb.j
 

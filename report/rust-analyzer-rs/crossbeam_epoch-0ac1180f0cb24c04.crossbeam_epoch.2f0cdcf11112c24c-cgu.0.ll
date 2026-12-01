@@ -10,29 +10,30 @@ target triple = "x86_64-unknown-linux-gnu"
 @1 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @0, [16 x i8] c"q\00\00\00\00\00\00\00B\00\00\00\13\00\00\00" }>, align 8, !guid !6
 @2 = private unnamed_addr constant <{ [24 x i8], ptr, ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNSNvYNCINvMs0_NtNtCscAsMj0W7j8b_3std4sync4onceNtBd_4Once9call_onceNCINvMs0_NtNtCs42rJDHPiiam_15crossbeam_epoch4sync9once_lockINtB1c_8OnceLockNtNtB1g_9collector9CollectorE10initializeNvMs1_B2i_B2g_3newE0E0INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTRNtBd_9OnceStateEE9call_once6vtableB1g_, ptr @_RNCINvMs0_NtNtCscAsMj0W7j8b_3std4sync4onceNtB8_4Once9call_onceNCINvMs0_NtNtCs42rJDHPiiam_15crossbeam_epoch4sync9once_lockINtB17_8OnceLockNtNtB1b_9collector9CollectorE10initializeNvMs1_B2d_B2b_3newE0E0B1b_ }>, align 8, !guid !6
 @3 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXs1g_NtCshzWfHUSfYae_4core3fmtRNtNtCs42rJDHPiiam_15crossbeam_epoch8deferred8DeferredNtB6_5Debug3fmtBA_ }>, align 8, !guid !6
-@4 = private unnamed_addr constant [17 x i8] c"unaligned pointer", align 1, !guid !6
-@5 = private unnamed_addr constant [106 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-epoch-0.9.18/src/atomic.rs\00", align 1, !guid !6
-@6 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @5, [16 x i8] c"i\00\00\00\00\00\00\00q\00\00\00\05\00\00\00" }>, align 8, !guid !6
-@7 = private unnamed_addr constant [77 x i8] c"/rustc/73dc9167f1cd099e525c9ade2e068d1907b78564/library/std/src/sync/once.rs\00", align 1, !guid !6
-@8 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @7, [16 x i8] c"L\00\00\00\00\00\00\00\A6\00\00\002\00\00\00" }>, align 8, !guid !6
-@9 = private unnamed_addr constant <{ ptr, [24 x i8] }> <{ ptr @_RNvNvMs_NtCs42rJDHPiiam_15crossbeam_epoch8deferredNtB6_8Deferred5NO_OP10no_op_call, [24 x i8] undef }>, align 8, !guid !6
-@10 = private unnamed_addr constant [108 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-epoch-0.9.18/src/internal.rs\00", align 1, !guid !6
-@11 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @10, [16 x i8] c"k\00\00\00\00\00\00\00\81\01\00\009\00\00\00" }>, align 8, !guid !6
+@4 = private unnamed_addr constant [8 x i8] zeroinitializer, align 8, !guid !6
+@5 = private unnamed_addr constant [17 x i8] c"unaligned pointer", align 1, !guid !6
+@6 = private unnamed_addr constant [106 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-epoch-0.9.18/src/atomic.rs\00", align 1, !guid !6
+@7 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @6, [16 x i8] c"i\00\00\00\00\00\00\00q\00\00\00\05\00\00\00" }>, align 8, !guid !6
+@8 = private unnamed_addr constant [77 x i8] c"/rustc/73dc9167f1cd099e525c9ade2e068d1907b78564/library/std/src/sync/once.rs\00", align 1, !guid !6
+@9 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @8, [16 x i8] c"L\00\00\00\00\00\00\00\A6\00\00\002\00\00\00" }>, align 8, !guid !6
+@10 = private unnamed_addr constant <{ ptr, [24 x i8] }> <{ ptr @_RNvNvMs_NtCs42rJDHPiiam_15crossbeam_epoch8deferredNtB6_8Deferred5NO_OP10no_op_call, [24 x i8] undef }>, align 8, !guid !6
+@11 = private unnamed_addr constant [108 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-epoch-0.9.18/src/internal.rs\00", align 1, !guid !6
+@12 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @11, [16 x i8] c"k\00\00\00\00\00\00\00\81\01\00\009\00\00\00" }>, align 8, !guid !6
 @_RNvNCNKNvNtCs42rJDHPiiam_15crossbeam_epoch7default6HANDLE0023___RUST_STD_INTERNAL_VAL = thread_local local_unnamed_addr global <{ [8 x i8], [1 x i8], [7 x i8] }> <{ [8 x i8] undef, [1 x i8] zeroinitializer, [7 x i8] undef }>, align 8, !guid !7
 @_RNvNvNtCs42rJDHPiiam_15crossbeam_epoch5guard11unprotected11UNPROTECTED = constant [8 x i8] zeroinitializer, align 8, !guid !8
 @_RNvNvNtCs42rJDHPiiam_15crossbeam_epoch7default9collector9COLLECTOR = internal global <{ [8 x i8], [4 x i8], [4 x i8] }> <{ [8 x i8] undef, [4 x i8] c"\03\00\00\00", [4 x i8] undef }>, align 8, !guid !9
-@12 = private unnamed_addr constant [15 x i8] c"Deferred { .. }", align 1, !guid !6
-@13 = private unnamed_addr constant [12 x i8] c"Guard { .. }", align 1, !guid !6
-@14 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @10, [16 x i8] c"k\00\00\00\00\00\00\00w\00\00\00,\00\00\00" }>, align 8, !guid !6
-@15 = private unnamed_addr constant [8 x i8] c"\01\00\00\00\00\00\00\00", align 8, !guid !6
-@16 = private unnamed_addr constant [109 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-epoch-0.9.18/src/sync/list.rs\00", align 1, !guid !6
-@17 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @16, [16 x i8] c"l\00\00\00\00\00\00\00\E2\00\00\00\11\00\00\00" }>, align 8, !guid !6
-@18 = private unnamed_addr constant [3 x i8] c"Bag", align 1, !guid !6
-@19 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\10\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXs1g_NtCshzWfHUSfYae_4core3fmtRSNtNtCs42rJDHPiiam_15crossbeam_epoch8deferred8DeferredNtB6_5Debug3fmtBB_ }>, align 8, !guid !6
-@20 = private unnamed_addr constant [9 x i8] c"deferreds", align 1, !guid !6
-@21 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @10, [16 x i8] c"k\00\00\00\00\00\00\00\83\00\00\001\00\00\00" }>, align 8, !guid !6
-@22 = private unnamed_addr constant [16 x i8] c"Collector { .. }", align 1, !guid !6
-@23 = private unnamed_addr constant [18 x i8] c"LocalHandle { .. }", align 1, !guid !6
+@13 = private unnamed_addr constant [15 x i8] c"Deferred { .. }", align 1, !guid !6
+@14 = private unnamed_addr constant [12 x i8] c"Guard { .. }", align 1, !guid !6
+@15 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @11, [16 x i8] c"k\00\00\00\00\00\00\00w\00\00\00,\00\00\00" }>, align 8, !guid !6
+@16 = private unnamed_addr constant [8 x i8] c"\01\00\00\00\00\00\00\00", align 8, !guid !6
+@17 = private unnamed_addr constant [109 x i8] c"/home/opt-bench/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/crossbeam-epoch-0.9.18/src/sync/list.rs\00", align 1, !guid !6
+@18 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @17, [16 x i8] c"l\00\00\00\00\00\00\00\E2\00\00\00\11\00\00\00" }>, align 8, !guid !6
+@19 = private unnamed_addr constant [3 x i8] c"Bag", align 1, !guid !6
+@20 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\10\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @_RNvXs1g_NtCshzWfHUSfYae_4core3fmtRSNtNtCs42rJDHPiiam_15crossbeam_epoch8deferred8DeferredNtB6_5Debug3fmtBB_ }>, align 8, !guid !6
+@21 = private unnamed_addr constant [9 x i8] c"deferreds", align 1, !guid !6
+@22 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @11, [16 x i8] c"k\00\00\00\00\00\00\00\83\00\00\001\00\00\00" }>, align 8, !guid !6
+@23 = private unnamed_addr constant [16 x i8] c"Collector { .. }", align 1, !guid !6
+@24 = private unnamed_addr constant [18 x i8] c"LocalHandle { .. }", align 1, !guid !6
 
 ; Function Attrs: cold nonlazybind uwtable
 define internal fastcc void @_RINvMs0_NtNtCs42rJDHPiiam_15crossbeam_epoch4sync9once_lockINtB6_8OnceLockNtNtBa_9collector9CollectorE10initializeNvMs1_B1b_B19_3newEBa_() unnamed_addr #0 personality ptr @rust_eh_personality !guid !18 {
@@ -96,7 +97,7 @@ bb.b:                                             ; preds = %.lr.ph.i.i.i
   br i1 %.not.i.i.i, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs42rJDHPiiam_15crossbeam_epoch8internal6GlobalEBF_.exit, label %.lr.ph.i.i.i
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i
-  invoke void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @15, ptr noundef null, ptr undef, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @17) #18
+  invoke void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @16, ptr noundef null, ptr undef, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @18) #18
           to label %.noexc1.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !30
 
 .noexc1.i:                                        ; preds = %bb.c
@@ -150,7 +151,7 @@ bb.b:                                             ; preds = %.lr.ph.i
   br i1 %.not.i, label %_RNvXs1_NtNtCs42rJDHPiiam_15crossbeam_epoch4sync4listINtB5_4ListNtNtB9_8internal5LocalENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropB9_.exit, label %.lr.ph.i
 
 bb.c:                                             ; preds = %.lr.ph.i
-  call void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @15, ptr noundef null, ptr undef, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @17) #18, !noalias !34
+  call void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @16, ptr noundef null, ptr undef, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @18) #18, !noalias !34
   unreachable
 
 _RNvXs1_NtNtCs42rJDHPiiam_15crossbeam_epoch4sync4listINtB5_4ListNtNtB9_8internal5LocalENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropB9_.exit: ; preds = %bb.b, %bb.a
@@ -237,7 +238,7 @@ bb.e:                                             ; preds = %bb.c
   br i1 %i.ac, label %bb.g, label %bb.f, !prof !12
 
 bb.f:                                             ; preds = %bb.e
-  call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.ab, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #18, !noalias !71
+  call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.ab, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @15) #18, !noalias !71
   unreachable
 
 bb.g:                                             ; preds = %bb.e
@@ -251,7 +252,7 @@ bb.g:                                             ; preds = %bb.e
   %i.af = getelementptr inbounds nuw i8, ptr %.sroa.0.02.i.i.i.i5.i, i64 32 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !71
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02.i.i.i.i5.i, i64 32, i1 false), !noalias !58
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02.i.i.i.i5.i, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !58
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02.i.i.i.i5.i, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !58
   %i.ag = load ptr, ptr %i.a, align 8, !noalias !71, !nonnull !11, !noundef !11
   call void %i.ag(ptr noundef nonnull %i.k), !noalias !71, !inline_history !56
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !71
@@ -296,7 +297,7 @@ bb.a:
   br i1 %i.e, label %bb.c, label %bb.b, !prof !12
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.d, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #18, !noalias !86
+  tail call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.d, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @15) #18, !noalias !86
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -314,7 +315,7 @@ bb.d:                                             ; preds = %bb.d, %.lr.ph.i.i.i
   %i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.02.i.i.i.i, i64 32 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !86
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i, i64 32, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.j = load ptr, ptr %i.a, align 8, !noalias !86, !nonnull !11, !noundef !11
   call void %i.j(ptr noundef nonnull %i.h), !noalias !86, !inline_history !80
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !86
@@ -358,7 +359,7 @@ bb.a:
   br i1 %i.i, label %bb.c, label %bb.b, !prof !12
 
 bb.b:                                             ; preds = %bb.a
-  invoke void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.h, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #18
+  invoke void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.h, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @15) #18
           to label %.noexc.i.i.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !104
 
 .noexc.i.i.i.i.i:                                 ; preds = %bb.b
@@ -378,7 +379,7 @@ bb.d:                                             ; preds = %.noexc2.i.i.i.i.i, 
   %.sroa.0.02.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.f, %.lr.ph.i.i.i.i.i.i.i.i.i.i ], [ %i.n, %.noexc2.i.i.i.i.i ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !104
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i.i.i.i.i.i.i, i64 32, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.m = load ptr, ptr %i.a, align 8, !noalias !104, !nonnull !11, !noundef !11
   invoke void %i.m(ptr noundef nonnull %i.l)
           to label %.noexc2.i.i.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !104, !inline_history !0
@@ -416,7 +417,7 @@ bb.b:                                             ; preds = %bb.a
   ret void
 
 bb.c:                                             ; preds = %bb.a
-  tail call void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @8) #18
+  tail call void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @9) #18
   unreachable
 }
 
@@ -431,7 +432,7 @@ bb.a:
   br i1 %.not.i.i, label %bb.b, label %_RNvYNCINvMs0_NtNtCscAsMj0W7j8b_3std4sync4onceNtBb_4Once9call_onceNCINvMs0_NtNtCs42rJDHPiiam_15crossbeam_epoch4sync9once_lockINtB1a_8OnceLockNtNtB1e_9collector9CollectorE10initializeNvMs1_B2g_B2e_3newE0E0INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTRNtBb_9OnceStateEE9call_onceB1e_.exit, !prof !14
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @8) #18, !noalias !113
+  tail call void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @9) #18, !noalias !113
   unreachable
 
 _RNvYNCINvMs0_NtNtCscAsMj0W7j8b_3std4sync4onceNtBb_4Once9call_onceNCINvMs0_NtNtCs42rJDHPiiam_15crossbeam_epoch4sync9once_lockINtB1a_8OnceLockNtNtB1e_9collector9CollectorE10initializeNvMs1_B2g_B2e_3newE0E0INtNtNtCshzWfHUSfYae_4core3ops8function6FnOnceTRNtBb_9OnceStateEE9call_onceB1e_.exit: ; preds = %bb.a
@@ -466,16 +467,16 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.d, %bb.c
   %i.i = phi i64 [ 0, %bb.c ], [ %i.q, %bb.d ]    ; 5 uses
   %i.j = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !133
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !133
   %i.k = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.i
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.l, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !133
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.l, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !133
   %i.m = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.i
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 64
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !133
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.n, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !133
   %i.o = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.i
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 96
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.p, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !133
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.p, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !133
   %i.q = add nuw nsw i64 %i.i, 4                  ; 2 uses
   %exitcond.not.i.i.3 = icmp eq i64 %i.q, 64
   br i1 %exitcond.not.i.i.3, label %bb.e, label %bb.d
@@ -604,16 +605,16 @@ bb.b:                                             ; preds = %bb.a
 .preheader:                                       ; preds = %bb.a, %.preheader
   %i.e = phi i64 [ %i.m, %.preheader ], [ 0, %bb.a ] ; 5 uses
   %i.f = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.e
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.f, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.f, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.g = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.e
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.h, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.h, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.i = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.e
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 64
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.k = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.e
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 96
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.l, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.l, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.m = add nuw nsw i64 %i.e, 4                  ; 2 uses
   %exitcond.not.i.3 = icmp eq i64 %i.m, 64
   br i1 %exitcond.not.i.3, label %bb.c, label %.preheader
@@ -861,7 +862,7 @@ bb.h:                                             ; preds = %_RINvMs0_NtNtCs42rJ
   br i1 %i.ak, label %bb.j, label %bb.i, !prof !12
 
 bb.i:                                             ; preds = %bb.h
-  call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.aj, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #18, !noalias !194
+  call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.aj, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @15) #18, !noalias !194
   unreachable
 
 bb.j:                                             ; preds = %bb.h
@@ -875,7 +876,7 @@ bb.j:                                             ; preds = %bb.h
   %i.an = getelementptr inbounds nuw i8, ptr %.sroa.0.02.i.i.i, i64 32 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !194
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02.i.i.i, i64 32, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.ao = load ptr, ptr %i.a, align 8, !noalias !194, !nonnull !11, !noundef !11
   call void %i.ao(ptr noundef nonnull %i.j), !noalias !194, !inline_history !180
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !194
@@ -906,7 +907,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.f, label %bb.f, label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  invoke void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @11) #22
+  invoke void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @12) #22
           to label %bb.h unwind label %bb.e
 
 bb.d:                                             ; preds = %bb.f, %bb.g, %bb.b
@@ -979,16 +980,16 @@ bb.b:                                             ; preds = %.lr.ph, %_RNvMs5_Nt
 bb.c:                                             ; preds = %bb.c, %bb.b
   %i.h = phi i64 [ 0, %bb.b ], [ %i.p, %bb.c ]    ; 5 uses
   %i.i = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.i, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !211
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.i, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !211
   %i.j = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !211
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !211
   %i.l = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 64
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.m, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !211
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.m, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !211
   %i.n = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 96
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !211
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !211
   %i.p = add nuw nsw i64 %i.h, 4                  ; 2 uses
   %exitcond.not.i.3 = icmp eq i64 %i.p, 64
   br i1 %exitcond.not.i.3, label %bb.d, label %bb.c
@@ -1080,16 +1081,16 @@ bb.a:
 bb.b:                                             ; preds = %bb.b, %bb.a
   %i.h = phi i64 [ 0, %bb.a ], [ %i.p, %bb.b ]    ; 5 uses
   %i.i = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.i, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !242
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.i, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !242
   %i.j = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 32
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !242
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !242
   %i.l = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 64
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.m, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !242
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.m, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !242
   %i.n = getelementptr inbounds nuw [32 x i8], ptr %i.a, i64 %i.h
   %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 96
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !242
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.o, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !242
   %i.p = add nuw nsw i64 %i.h, 4                  ; 2 uses
   %exitcond.not.i.3 = icmp eq i64 %i.p, 64
   br i1 %exitcond.not.i.3, label %bb.c, label %bb.b
@@ -1242,7 +1243,7 @@ bb.b:                                             ; preds = %.lr.ph.i.i.i
   br i1 %.not.i.i.i, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtNtCs42rJDHPiiam_15crossbeam_epoch4sync4list4ListNtNtBI_8internal5LocalEEBI_.exit.i, label %.lr.ph.i.i.i
 
 bb.c:                                             ; preds = %.lr.ph.i.i.i
-  invoke void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @15, ptr noundef null, ptr undef, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @17) #18
+  invoke void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @16, ptr noundef null, ptr undef, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @18) #18
           to label %.noexc1.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !261
 
 .noexc1.i:                                        ; preds = %bb.c
@@ -1346,7 +1347,7 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define noundef zeroext i1 @_RNvXNtCs42rJDHPiiam_15crossbeam_epoch8deferredNtB2_8DeferredNtNtCshzWfHUSfYae_4core3fmt5Debug3fmt(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !265 {
 bb.a:
-  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @12, i64 noundef 15)
+  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @13, i64 noundef 15)
   ret i1 %i.a
 }
 
@@ -1373,7 +1374,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.h, label %bb.f, label %_RNvMs6_NtCs42rJDHPiiam_15crossbeam_epoch8internalNtB5_5Local3pin.exit
 
 bb.d:                                             ; preds = %bb.b
-  invoke void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @11) #22
+  invoke void @_RNvNtCshzWfHUSfYae_4core6option13unwrap_failed(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @12) #22
           to label %bb.h unwind label %bb.e, !inline_history !268
 
 bb.e:                                             ; preds = %bb.g, %bb.d
@@ -1440,7 +1441,7 @@ bb.k:                                             ; preds = %_RNvMs6_NtCs42rJDHP
 ; Function Attrs: nonlazybind uwtable
 define noundef zeroext i1 @_RNvXs0_NtCs42rJDHPiiam_15crossbeam_epoch5guardNtB5_5GuardNtNtCshzWfHUSfYae_4core3fmt5Debug3fmt(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !270 {
 bb.a:
-  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @13, i64 noundef 12)
+  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @14, i64 noundef 12)
   ret i1 %i.a
 }
 
@@ -1552,7 +1553,7 @@ bb.a:
   br i1 %i.d, label %bb.c, label %bb.b, !prof !12
 
 bb.b:                                             ; preds = %bb.a
-  tail call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.c, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #18
+  tail call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.c, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @15) #18
   unreachable
 
 bb.c:                                             ; preds = %bb.a
@@ -1570,7 +1571,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
   %i.h = getelementptr inbounds nuw i8, ptr %.sroa.0.02, i64 32 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02, i64 32, i1 false)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.0.02, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false)
   %i.i = load ptr, ptr %i.a, align 8, !nonnull !11, !noundef !11
   call void %i.i(ptr noundef nonnull %i.g)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -1584,7 +1585,7 @@ bb.d:                                             ; preds = %.lr.ph, %bb.d
 ; Function Attrs: nonlazybind uwtable
 define internal noundef zeroext i1 @_RNvXs1g_NtCshzWfHUSfYae_4core3fmtRNtNtCs42rJDHPiiam_15crossbeam_epoch8deferred8DeferredNtB6_5Debug3fmtBA_(ptr noalias nofree readonly align 8 captures(none) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !285 {
 bb.a:
-  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @12, i64 noundef 15)
+  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @13, i64 noundef 15)
   ret i1 %i.a
 }
 
@@ -1625,7 +1626,7 @@ bb.a:
   %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [16 x i8], align 8                ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
-  call void @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter12debug_struct(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.b, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @18, i64 noundef 3)
+  call void @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter12debug_struct(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.b, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @19, i64 noundef 3)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 2048
   %i.d = load i64, ptr %i.c, align 8, !noundef !11 ; 3 uses
@@ -1633,14 +1634,14 @@ bb.a:
   br i1 %i.e, label %bb.c, label %bb.b, !prof !12
 
 bb.b:                                             ; preds = %bb.a
-  call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.d, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @21) #18
+  call void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.d, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @22) #18
   unreachable
 
 bb.c:                                             ; preds = %bb.a
   store ptr %0, ptr %i.a, align 8, !captures !15
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 %i.d, ptr %i.f, align 8
-  %i.g = call noundef nonnull align 8 ptr @_RNvMs2_NtNtCshzWfHUSfYae_4core3fmt8buildersNtB5_11DebugStruct5field(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @20, i64 noundef 9, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @19)
+  %i.g = call noundef nonnull align 8 ptr @_RNvMs2_NtNtCshzWfHUSfYae_4core3fmt8buildersNtB5_11DebugStruct5field(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @21, i64 noundef 9, ptr noundef nonnull %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @20)
   %i.h = call noundef zeroext i1 @_RNvMs2_NtNtCshzWfHUSfYae_4core3fmt8buildersNtB5_11DebugStruct6finish(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.g)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
@@ -1650,7 +1651,7 @@ bb.c:                                             ; preds = %bb.a
 ; Function Attrs: nonlazybind uwtable
 define noundef zeroext i1 @_RNvXs3_NtCs42rJDHPiiam_15crossbeam_epoch9collectorNtB5_9CollectorNtNtCshzWfHUSfYae_4core3fmt5Debug3fmt(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !296 {
 bb.a:
-  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @22, i64 noundef 16)
+  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @23, i64 noundef 16)
   ret i1 %i.a
 }
 
@@ -1668,7 +1669,7 @@ bb.a:
   br i1 %i.f, label %_RINvNtCs42rJDHPiiam_15crossbeam_epoch6atomic14ensure_alignedNtNtB4_8internal5LocalEB4_.exit, label %bb.b, !prof !10
 
 bb.b:                                             ; preds = %bb.a
-  call void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.c, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @_RNvNvNtCs42rJDHPiiam_15crossbeam_epoch5guard11unprotected11UNPROTECTED, ptr noundef nonnull @4, ptr nonnull inttoptr (i64 35 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @6) #18
+  call void @_RINvNtCshzWfHUSfYae_4core9panicking13assert_failedjjEB4_(i8 noundef 0, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.c, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @4, ptr noundef nonnull @5, ptr nonnull inttoptr (i64 35 to ptr), ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #18
   unreachable
 
 _RINvNtCs42rJDHPiiam_15crossbeam_epoch6atomic14ensure_alignedNtNtB4_8internal5LocalEB4_.exit: ; preds = %bb.a
@@ -1700,7 +1701,7 @@ bb.d:                                             ; preds = %_RINvNtCs42rJDHPiia
   br i1 %i.m, label %bb.f, label %bb.e, !prof !12
 
 bb.e:                                             ; preds = %bb.d
-  invoke void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.l, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @14) #18
+  invoke void @_RNvNtNtCshzWfHUSfYae_4core5slice5index16slice_index_fail(i64 noundef 0, i64 noundef %i.l, i64 noundef 64, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @15) #18
           to label %.noexc.i.i.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !320
 
 .noexc.i.i.i.i.i:                                 ; preds = %bb.e
@@ -1720,7 +1721,7 @@ bb.g:                                             ; preds = %.noexc2.i.i.i.i.i, 
   %.sroa.0.02.i.i.i.i.i.i.i.i.i.i = phi ptr [ %i.j, %.lr.ph.i.i.i.i.i.i.i.i.i.i ], [ %i.r, %.noexc2.i.i.i.i.i ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !320
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i.i.i.i.i.i.i, i64 32, i1 false), !noalias !312
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @9, i64 32, i1 false), !noalias !312
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %.sroa.0.02.i.i.i.i.i.i.i.i.i.i, ptr noundef nonnull align 8 dereferenceable(32) @10, i64 32, i1 false), !noalias !312
   %i.q = load ptr, ptr %i.a, align 8, !noalias !320, !nonnull !11, !noundef !11
   invoke void %i.q(ptr noundef nonnull %i.p)
           to label %.noexc2.i.i.i.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !320, !inline_history !0
@@ -1748,7 +1749,7 @@ _RINvMNtCs42rJDHPiiam_15crossbeam_epoch5guardNtB3_5Guard15defer_uncheckedNCINvB2
 ; Function Attrs: nonlazybind uwtable
 define noundef zeroext i1 @_RNvXs8_NtCs42rJDHPiiam_15crossbeam_epoch9collectorNtB5_11LocalHandleNtNtCshzWfHUSfYae_4core3fmt5Debug3fmt(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #1 !guid !321 {
 bb.a:
-  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @23, i64 noundef 18)
+  %i.a = tail call noundef zeroext i1 @_RNvMsa_NtCshzWfHUSfYae_4core3fmtNtB5_9Formatter3pad(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @24, i64 noundef 18)
   ret i1 %i.a
 }
 

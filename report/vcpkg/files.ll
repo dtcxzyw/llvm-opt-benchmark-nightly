@@ -204,7 +204,7 @@ begin_hunk_0
 @.str.226 = private unnamed_addr constant [11 x i8] c"_copy_file\00", align 1
 @__func__._ZL20C_A_T_C_H_T_E_S_T_43v = private unnamed_addr constant [21 x i8] c"C_A_T_C_H_T_E_S_T_43\00", align 1
 @.str.227 = private unnamed_addr constant [12 x i8] c"hello there\00", align 1
-@__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents = private constant { ptr, i64 } { ptr @.str.227, i64 11 }, align 8
+@__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents = private unnamed_addr constant { ptr, i64 } { ptr @.str.227, i64 11 }, align 8
 @.str.228 = private unnamed_addr constant [17 x i8] c"already_existing\00", align 1
 @.str.229 = private unnamed_addr constant [22 x i8] c"already existing file\00", align 1
 @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_to_contents = private unnamed_addr constant { ptr, i64 } { ptr @.str.229, i64 21 }, align 8
@@ -251,6 +251,7 @@ begin_hunk_0
 @_ZTSN5Catch10BinaryExprIRKjRKiEE = linkonce_odr dso_local constant [29 x i8] c"N5Catch10BinaryExprIRKjRKiEE\00", comdat, align 1
 @.str.261 = private unnamed_addr constant [8 x i8] c"_rename\00", align 1
 @__func__._ZL20C_A_T_C_H_T_E_S_T_46v = private unnamed_addr constant [21 x i8] c"C_A_T_C_H_T_E_S_T_46\00", align 1
+@_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents = internal constant { ptr, i64 } { ptr @.str.227, i64 11 }, align 8
 @.str.262 = private unnamed_addr constant [119 x i8] c"!fs.exists(temp_dir_a, vcpkg::LineInfo { 970, \22/opt-bench/work/vcpkg/vcpkg-tool/src/vcpkg-test/files.cpp\22, __func__ })\00", align 1
 @.str.263 = private unnamed_addr constant [152 x i8] c"fs.read_contents(temp_dir_b_file, vcpkg::LineInfo { 971, \22/opt-bench/work/vcpkg/vcpkg-tool/src/vcpkg-test/files.cpp\22, __func__ }) == text_file_contents\00", align 1
 @.str.264 = private unnamed_addr constant [152 x i8] c"fs.read_contents(temp_dir_a_file, vcpkg::LineInfo { 975, \22/opt-bench/work/vcpkg/vcpkg-tool/src/vcpkg-test/files.cpp\22, __func__ }) == text_file_contents\00", align 1
@@ -653,7 +654,7 @@ bb.am:                                            ; preds = %bb.al
   %.sroa.2.0..sroa_idx.i3.i = getelementptr inbounds nuw i8, ptr %60, i64 32
   store i64 %i.de, ptr %.sroa.2.0..sroa_idx.i3.i, align 8, !tbaa !49, !alias.scope !491
   %i.dk = getelementptr inbounds nuw i8, ptr %60, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.dk, align 8, !tbaa !85, !alias.scope !491
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.dk, align 8, !tbaa !85, !alias.scope !491
   call void @llvm.lifetime.end.p0(ptr nonnull %32)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %56, ptr noundef nonnull align 8 dereferenceable(10) %60)
           to label %bb.an unwind label %bb.au
@@ -830,7 +831,7 @@ bb.bc:                                            ; preds = %bb.bb
   %.sroa.2.0..sroa_idx.i3.i235 = getelementptr inbounds nuw i8, ptr %68, i64 32
   store i64 %i.fa, ptr %.sroa.2.0..sroa_idx.i3.i235, align 8, !tbaa !49, !alias.scope !492
   %i.fg = getelementptr inbounds nuw i8, ptr %68, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.fg, align 8, !tbaa !85, !alias.scope !492
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.fg, align 8, !tbaa !85, !alias.scope !492
   call void @llvm.lifetime.end.p0(ptr nonnull %30)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %64, ptr noundef nonnull align 8 dereferenceable(10) %68)
           to label %bb.bd unwind label %bb.bk
@@ -1233,7 +1234,7 @@ bb.dk:                                            ; preds = %bb.dj
   %.sroa.2.0..sroa_idx.i3.i255 = getelementptr inbounds nuw i8, ptr %90, i64 32
   store i64 %i.kf, ptr %.sroa.2.0..sroa_idx.i3.i255, align 8, !tbaa !49, !alias.scope !496
   %i.kl = getelementptr inbounds nuw i8, ptr %90, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.kl, align 8, !tbaa !85, !alias.scope !496
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.kl, align 8, !tbaa !85, !alias.scope !496
   call void @llvm.lifetime.end.p0(ptr nonnull %25)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %86, ptr noundef nonnull align 8 dereferenceable(10) %90)
           to label %bb.dl unwind label %bb.ds
@@ -1410,7 +1411,7 @@ bb.ea:                                            ; preds = %bb.dz
   %.sroa.2.0..sroa_idx.i3.i263 = getelementptr inbounds nuw i8, ptr %98, i64 32
   store i64 %i.mb, ptr %.sroa.2.0..sroa_idx.i3.i263, align 8, !tbaa !49, !alias.scope !497
   %i.mh = getelementptr inbounds nuw i8, ptr %98, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.mh, align 8, !tbaa !85, !alias.scope !497
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.mh, align 8, !tbaa !85, !alias.scope !497
   call void @llvm.lifetime.end.p0(ptr nonnull %23)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %94, ptr noundef nonnull align 8 dereferenceable(10) %98)
           to label %bb.eb unwind label %bb.ei
@@ -1813,7 +1814,7 @@ bb.gk:                                            ; preds = %bb.gj
   %.sroa.2.0..sroa_idx.i3.i283 = getelementptr inbounds nuw i8, ptr %122, i64 32
   store i64 %i.rm, ptr %.sroa.2.0..sroa_idx.i3.i283, align 8, !tbaa !49, !alias.scope !501
   %i.rs = getelementptr inbounds nuw i8, ptr %122, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.rs, align 8, !tbaa !85, !alias.scope !501
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.rs, align 8, !tbaa !85, !alias.scope !501
   call void @llvm.lifetime.end.p0(ptr nonnull %18)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %118, ptr noundef nonnull align 8 dereferenceable(10) %122)
           to label %bb.gl unwind label %bb.gs
@@ -1990,7 +1991,7 @@ bb.ha:                                            ; preds = %bb.gz
   %.sroa.2.0..sroa_idx.i3.i291 = getelementptr inbounds nuw i8, ptr %130, i64 32
   store i64 %i.ti, ptr %.sroa.2.0..sroa_idx.i3.i291, align 8, !tbaa !49, !alias.scope !502
   %i.to = getelementptr inbounds nuw i8, ptr %130, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.to, align 8, !tbaa !85, !alias.scope !502
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.to, align 8, !tbaa !85, !alias.scope !502
   call void @llvm.lifetime.end.p0(ptr nonnull %16)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %126, ptr noundef nonnull align 8 dereferenceable(10) %130)
           to label %bb.hb unwind label %bb.hi
@@ -2393,7 +2394,7 @@ bb.jj:                                            ; preds = %bb.ji
   %.sroa.2.0..sroa_idx.i3.i311 = getelementptr inbounds nuw i8, ptr %153, i64 32
   store i64 %i.yq, ptr %.sroa.2.0..sroa_idx.i3.i311, align 8, !tbaa !49, !alias.scope !506
   %i.yw = getelementptr inbounds nuw i8, ptr %153, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.yw, align 8, !tbaa !85, !alias.scope !506
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.yw, align 8, !tbaa !85, !alias.scope !506
   call void @llvm.lifetime.end.p0(ptr nonnull %11)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %149, ptr noundef nonnull align 8 dereferenceable(10) %153)
           to label %bb.jk unwind label %bb.jr
@@ -2570,7 +2571,7 @@ bb.jz:                                            ; preds = %bb.jy
   %.sroa.2.0..sroa_idx.i3.i319 = getelementptr inbounds nuw i8, ptr %161, i64 32
   store i64 %i.aam, ptr %.sroa.2.0..sroa_idx.i3.i319, align 8, !tbaa !49, !alias.scope !507
   %i.aas = getelementptr inbounds nuw i8, ptr %161, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.aas, align 8, !tbaa !85, !alias.scope !507
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.aas, align 8, !tbaa !85, !alias.scope !507
   call void @llvm.lifetime.end.p0(ptr nonnull %9)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %157, ptr noundef nonnull align 8 dereferenceable(10) %161)
           to label %bb.ka unwind label %bb.kh
@@ -2973,7 +2974,7 @@ bb.mk:                                            ; preds = %bb.mj
   %.sroa.2.0..sroa_idx.i3.i339 = getelementptr inbounds nuw i8, ptr %186, i64 32
   store i64 %i.afz, ptr %.sroa.2.0..sroa_idx.i3.i339, align 8, !tbaa !49, !alias.scope !511
   %i.agf = getelementptr inbounds nuw i8, ptr %186, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.agf, align 8, !tbaa !85, !alias.scope !511
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.agf, align 8, !tbaa !85, !alias.scope !511
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %182, ptr noundef nonnull align 8 dereferenceable(10) %186)
           to label %bb.ml unwind label %bb.ms
@@ -3150,7 +3151,7 @@ bb.na:                                            ; preds = %bb.mz
   %.sroa.2.0..sroa_idx.i3.i347 = getelementptr inbounds nuw i8, ptr %194, i64 32
   store i64 %i.ahv, ptr %.sroa.2.0..sroa_idx.i3.i347, align 8, !tbaa !49, !alias.scope !512
   %i.aib = getelementptr inbounds nuw i8, ptr %194, i64 40
-  store ptr @__const._ZL20C_A_T_C_H_T_E_S_T_43v.existing_from_contents, ptr %i.aib, align 8, !tbaa !85, !alias.scope !512
+  store ptr @_ZZL20C_A_T_C_H_T_E_S_T_46vE18text_file_contents, ptr %i.aib, align 8, !tbaa !85, !alias.scope !512
   call void @llvm.lifetime.end.p0(ptr nonnull %2)
   invoke void @_ZN5Catch16AssertionHandler10handleExprERKNS_20ITransientExpressionE(ptr noundef nonnull align 8 dereferenceable(72) %190, ptr noundef nonnull align 8 dereferenceable(10) %194)
           to label %bb.nb unwind label %bb.ni

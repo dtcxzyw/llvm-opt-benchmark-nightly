@@ -10,6 +10,7 @@ target triple = "x86_64-unknown-linux-gnu"
 
 @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_3_BIT_TO_8_BIT = internal unnamed_addr constant [8 x i8] c"\00$Im\92\B6\DB\FF", align 1
 @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_4_BIT_TO_8_BIT = internal unnamed_addr constant [16 x i8] c"\00\11\223DUfw\88\99\AA\BB\CC\DD\EE\FF", align 1
+@_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT = internal unnamed_addr constant [32 x i8] c"\00\08\10\19!)1:BJRZcks{\84\8C\94\9C\A5\AD\B5\BD\C5\CE\D6\DE\E6\EF\F7\FF", align 1
 @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_6_BIT_TO_8_BIT = internal unnamed_addr constant [64 x i8] c"\00\04\08\0C\10\14\18\1C $(-159=AEIMQUY]aeimquy}\82\86\8A\8E\92\96\9A\9E\A2\A6\AA\AE\B2\B6\BA\BE\C2\C6\CA\CE\D2\D7\DB\DF\E3\E7\EB\EF\F3\F7\FB\FF", align 1
 @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT = local_unnamed_addr constant [32 x i8] c"\00\08\10\19!)1:BJRZcks{\84\8C\94\9C\A5\AD\B5\BD\C5\CE\D6\DE\E6\EF\F7\FF", align 1
 @0 = private unnamed_addr constant [27 x i8] c"chunk size must be non-zero", align 1
@@ -412,7 +413,7 @@ bb.l:                                             ; preds = %bb.e
 bb.m:                                             ; preds = %bb.e
   %i.au = and i32 %i.z, 31
   %i.av = zext nneg i32 %i.au to i64
-  %i.aw = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.av
+  %i.aw = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.av
   %i.ax = load i8, ptr %i.aw, align 1, !noalias !305, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit
 
@@ -486,7 +487,7 @@ bb.u:                                             ; preds = %_RNvMs3_NtNtNtCsa5Q
 bb.v:                                             ; preds = %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit
   %i.bz = and i32 %i.be, 31
   %i.ca = zext nneg i32 %i.bz to i64
-  %i.cb = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.ca
+  %i.cb = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.ca
   %i.cc = load i8, ptr %i.cb, align 1, !noalias !306, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit15
 
@@ -565,7 +566,7 @@ bb.ae:                                            ; preds = %bb.x
 bb.af:                                            ; preds = %bb.x
   %i.df = and i32 %i.ck, 31
   %i.dg = zext nneg i32 %i.df to i64
-  %i.dh = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.dg
+  %i.dh = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.dg
   %i.di = load i8, ptr %i.dh, align 1, !noalias !307, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit17
 
@@ -665,7 +666,7 @@ bb.at:                                            ; preds = %bb.am
 bb.au:                                            ; preds = %bb.am
   %i.ep = and i32 %i.dv, 31
   %i.eq = zext nneg i32 %i.ep to i64
-  %i.er = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.eq
+  %i.er = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.eq
   %i.es = load i8, ptr %i.er, align 1, !noalias !308, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit19
 
@@ -814,7 +815,7 @@ bb.k:                                             ; preds = %bb.d
 bb.l:                                             ; preds = %bb.d
   %i.aq = and i32 %i.v, 31
   %i.ar = zext nneg i32 %i.aq to i64
-  %i.as = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.ar
+  %i.as = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.ar
   %i.at = load i8, ptr %i.as, align 1, !noalias !322, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit
 
@@ -888,7 +889,7 @@ bb.t:                                             ; preds = %_RNvMs3_NtNtNtCsa5Q
 bb.u:                                             ; preds = %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit
   %i.bv = and i32 %i.ba, 31
   %i.bw = zext nneg i32 %i.bv to i64
-  %i.bx = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.bw
+  %i.bx = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.bw
   %i.by = load i8, ptr %i.bx, align 1, !noalias !323, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit14
 
@@ -967,7 +968,7 @@ bb.ad:                                            ; preds = %bb.w
 bb.ae:                                            ; preds = %bb.w
   %i.db = and i32 %i.cg, 31
   %i.dc = zext nneg i32 %i.db to i64
-  %i.dd = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.dc
+  %i.dd = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.dc
   %i.de = load i8, ptr %i.dd, align 1, !noalias !324, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit16
 
@@ -1067,7 +1068,7 @@ bb.as:                                            ; preds = %bb.al
 bb.at:                                            ; preds = %bb.al
   %i.el = and i32 %i.dr, 31
   %i.em = zext nneg i32 %i.el to i64
-  %i.en = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.em
+  %i.en = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.em
   %i.eo = load i8, ptr %i.en, align 1, !noalias !325, !noundef !5
   br label %_RNvMs3_NtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoderNtB5_8Bitfield4read.exit18
 
@@ -1470,7 +1471,7 @@ bb.i:                                             ; preds = %bb.a
 bb.j:                                             ; preds = %bb.a
   %i.y = and i32 %i.c, 31
   %i.z = zext nneg i32 %i.y to i64
-  %i.aa = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3tga7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.z
+  %i.aa = getelementptr inbounds nuw i8, ptr @_RNvNtNtNtCsa5QsYiPB8Gl_5image6codecs3bmp7decoder27LOOKUP_TABLE_5_BIT_TO_8_BIT, i64 %i.z
   %i.ab = load i8, ptr %i.aa, align 1, !noundef !5
   br label %bb.g
 

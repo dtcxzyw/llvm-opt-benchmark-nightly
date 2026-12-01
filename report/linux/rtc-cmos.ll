@@ -60,11 +60,12 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 @__UNIQUE_ID_modinfo_536 = internal constant [35 x i8] c"rtc_cmos.file=drivers/rtc/rtc-cmos\00", section ".modinfo", align 1
 @__UNIQUE_ID_modinfo_537 = internal constant [21 x i8] c"rtc_cmos.license=GPL\00", section ".modinfo", align 1
 @cmos_rtc = internal global %struct.cmos_rtc zeroinitializer, align 8
-@.str = private constant [9 x i8] c"rtc_cmos\00", align 1
+@.str = private unnamed_addr constant [9 x i8] c"rtc_cmos\00", align 1
 @legacy_pic = external dso_local local_unnamed_addr global ptr, align 8
 @.str.1 = private unnamed_addr constant [11 x i8] c"cmos_nvram\00", align 1
 @__const.cmos_do_probe.nvmem_cfg = private unnamed_addr constant { ptr, ptr, i32, [4 x i8], ptr, ptr, i32, i8, [3 x i8], ptr, ptr, i32, i32, i8, i8, i8, [5 x i8], ptr, ptr, ptr, ptr, i32, i32, i32, [4 x i8], ptr, i8, [7 x i8], ptr } { ptr null, ptr @.str.1, i32 0, [4 x i8] zeroinitializer, ptr null, ptr null, i32 0, i8 0, [3 x i8] zeroinitializer, ptr null, ptr null, i32 0, i32 0, i8 0, i8 0, i8 0, [5 x i8] zeroinitializer, ptr null, ptr null, ptr @cmos_nvram_read, ptr @cmos_nvram_write, i32 0, i32 1, i32 1, [4 x i8] zeroinitializer, ptr @cmos_rtc, i8 0, [7 x i8] zeroinitializer, ptr null }, align 8
 @ioport_resource = external dso_local global %struct.resource, align 8
+@driver_name = internal constant [9 x i8] c"rtc_cmos\00", align 1
 @.str.2 = private unnamed_addr constant [26 x i8] c"broken or not accessible\0A\00", align 1
 @rtc_lock = external dso_local global %struct.spinlock, align 4
 @.str.3 = private unnamed_addr constant [22 x i8] c"only 24-hr supported\0A\00", align 1
@@ -95,7 +96,7 @@ module asm(target_features: "+cmov,+cx8,+fxsr,+retpoline-external-thunk,+retpoli
 @.str.21 = private unnamed_addr constant [5 x i8] c"okay\00", align 1
 @.str.22 = private unnamed_addr constant [5 x i8] c"dead\00", align 1
 @cmos_pm_ops = internal constant %struct.dev_pm_ops { ptr null, ptr null, ptr @cmos_suspend, ptr @cmos_resume, ptr @cmos_suspend, ptr @cmos_resume, ptr @cmos_suspend, ptr @cmos_resume, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null }, align 8
-@cmos_platform_driver = internal global { ptr, ptr, ptr, ptr, ptr, { ptr, ptr, ptr, ptr, i8, [3 x i8], i32, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, %struct.anon }, ptr, i8, i8, [6 x i8] } { ptr null, ptr @cmos_platform_remove, ptr @cmos_platform_shutdown, ptr null, ptr null, { ptr, ptr, ptr, ptr, i8, [3 x i8], i32, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, %struct.anon } { ptr @.str, ptr null, ptr null, ptr null, i8 0, [3 x i8] zeroinitializer, i32 0, ptr null, ptr @__mod_device_table__kmod_rtc_cmos__acpi__acpi_cmos_rtc_ids, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr @cmos_pm_ops, ptr null, ptr null, %struct.anon zeroinitializer }, ptr null, i8 0, i8 0, [6 x i8] zeroinitializer }, align 8
+@cmos_platform_driver = internal global { ptr, ptr, ptr, ptr, ptr, { ptr, ptr, ptr, ptr, i8, [3 x i8], i32, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, %struct.anon }, ptr, i8, i8, [6 x i8] } { ptr null, ptr @cmos_platform_remove, ptr @cmos_platform_shutdown, ptr null, ptr null, { ptr, ptr, ptr, ptr, i8, [3 x i8], i32, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, ptr, %struct.anon } { ptr @driver_name, ptr null, ptr null, ptr null, i8 0, [3 x i8] zeroinitializer, i32 0, ptr null, ptr @__mod_device_table__kmod_rtc_cmos__acpi__acpi_cmos_rtc_ids, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr null, ptr @cmos_pm_ops, ptr null, ptr null, %struct.anon zeroinitializer }, ptr null, i8 0, i8 0, [6 x i8] zeroinitializer }, align 8
 @system_state = external dso_local local_unnamed_addr global i32, align 4
 @.str.24 = private unnamed_addr constant [26 x i8] c"Could not get RTC status\0A\00", align 1
 @llvm.compiler.used = appending global [10 x ptr] [ptr @__UNIQUE_ID_addressable_cmos_init_533, ptr @__UNIQUE_ID_modinfo_526, ptr @__UNIQUE_ID_modinfo_531, ptr @__UNIQUE_ID_modinfo_534, ptr @__UNIQUE_ID_modinfo_535, ptr @__UNIQUE_ID_modinfo_536, ptr @__UNIQUE_ID_modinfo_537, ptr @__mod_device_table__kmod_rtc_cmos__acpi__acpi_cmos_rtc_ids, ptr @__param_use_acpi_alarm, ptr @cmos_exit], section "llvm.metadata"
@@ -181,7 +182,7 @@ bb.e:                                             ; preds = %bb.d
   %.val98.i = load i64, ptr %i.j, align 8
   %reass.sub = sub i64 %.val98.i, %i.i
   %i.k = add i64 %reass.sub, 1
-  %i.l = tail call ptr @__request_region(ptr noundef @ioport_resource, i64 noundef %i.i, i64 noundef %i.k, ptr noundef @.str, i32 noundef 0) #8 ; 6 uses
+  %i.l = tail call ptr @__request_region(ptr noundef @ioport_resource, i64 noundef %i.i, i64 noundef %i.k, ptr noundef @driver_name, i32 noundef 0) #8 ; 6 uses
   %.not74.i = icmp eq ptr %i.l, null
   br i1 %.not74.i, label %cmos_do_probe.exit, label %bb.f
 

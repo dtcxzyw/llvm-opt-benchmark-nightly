@@ -7,7 +7,8 @@ target triple = "x86_64-pc-linux-gnu"
 
 @ompi_mpi_param_check = external local_unnamed_addr global i8, align 1
 @ompi_instance_count = external global i32, align 4
-@.str = private constant [24 x i8] c"MPI_File_get_errhandler\00", align 16
+@FUNC_NAME = internal constant [24 x i8] c"MPI_File_get_errhandler\00", align 16
+@.str = private unnamed_addr constant [24 x i8] c"MPI_File_get_errhandler\00", align 1
 @opal_uses_threads = external local_unnamed_addr global i8, align 1
 
 @MPI_File_get_errhandler = weak alias i32 (ptr, ptr), ptr @PMPI_File_get_errhandler
@@ -25,7 +26,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.c, label %bb.d, !prof !13
 
 bb.c:                                             ; preds = %bb.b
-  %i.e = tail call i32 @ompi_errhandler_invoke(ptr noundef null, ptr noundef null, i32 noundef -1, i32 noundef 13, ptr noundef nonnull @.str) #3 ; 0 uses
+  %i.e = tail call i32 @ompi_errhandler_invoke(ptr noundef null, ptr noundef null, i32 noundef -1, i32 noundef 13, ptr noundef nonnull @FUNC_NAME) #3 ; 0 uses
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b

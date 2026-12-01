@@ -12,13 +12,14 @@ target triple = "x86_64-pc-linux-gnu"
 @__func__.tls13_hkdf_expand_ex = private unnamed_addr constant [21 x i8] c"tls13_hkdf_expand_ex\00", align 1
 @.str.2 = private unnamed_addr constant [5 x i8] c"mode\00", align 1
 @.str.3 = private unnamed_addr constant [7 x i8] c"digest\00", align 1
-@.str.4 = private constant [4 x i8] c"key\00", align 1
+@.str.4 = private unnamed_addr constant [4 x i8] c"key\00", align 1
 @.str.5 = private unnamed_addr constant [7 x i8] c"prefix\00", align 1
 @label_prefix = internal constant [7 x i8] c"tls13 \00", align 1
 @.str.6 = private unnamed_addr constant [6 x i8] c"label\00", align 1
 @.str.7 = private unnamed_addr constant [5 x i8] c"data\00", align 1
 @.str.8 = private unnamed_addr constant [11 x i8] c"properties\00", align 1
 @__func__.tls13_hkdf_expand = private unnamed_addr constant [18 x i8] c"tls13_hkdf_expand\00", align 1
+@tls13_derive_key.keylabel = internal constant [4 x i8] c"key\00", align 1
 @tls13_derive_iv.ivlabel = internal constant [3 x i8] c"iv\00", align 1
 @tls13_derive_finishedkey.finishedlabel = internal constant [9 x i8] c"finished\00", align 1
 @tls13_generate_secret.derived_secret_label = internal constant [8 x i8] c"derived\00", align 1
@@ -260,7 +261,7 @@ bb.a:
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !96
   %i.d = getelementptr inbounds nuw i8, ptr %i.b, i64 1160
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !97
-  %i.f = tail call i32 @tls13_hkdf_expand_ex(ptr noundef %i.c, ptr noundef %i.e, ptr noundef %1, ptr noundef %2, ptr noundef nonnull @.str.4, i64 noundef 3, ptr noundef null, i64 noundef 0, ptr noundef %3, i64 noundef %4, i32 noundef 0) ; 2 uses
+  %i.f = tail call i32 @tls13_hkdf_expand_ex(ptr noundef %i.c, ptr noundef %i.e, ptr noundef %1, ptr noundef %2, ptr noundef nonnull @tls13_derive_key.keylabel, i64 noundef 3, ptr noundef null, i64 noundef 0, ptr noundef %3, i64 noundef %4, i32 noundef 0) ; 2 uses
   %i.g = icmp eq i32 %i.f, 0
   br i1 %i.g, label %bb.b, label %tls13_hkdf_expand.exit
 
@@ -663,7 +664,7 @@ bb.r:                                             ; preds = %bb.p, %bb.o
   %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !96
   %i.as = getelementptr inbounds nuw i8, ptr %i.aq, i64 1160
   %i.at = load ptr, ptr %i.as, align 8, !tbaa !97
-  %i.au = tail call i32 @tls13_hkdf_expand_ex(ptr noundef %i.ar, ptr noundef %i.at, ptr noundef %1, ptr noundef nonnull %9, ptr noundef nonnull @.str.4, i64 noundef 3, ptr noundef null, i64 noundef 0, ptr noundef nonnull %10, i64 noundef %i.ap, i32 noundef 0)
+  %i.au = tail call i32 @tls13_hkdf_expand_ex(ptr noundef %i.ar, ptr noundef %i.at, ptr noundef %1, ptr noundef nonnull %9, ptr noundef nonnull @tls13_derive_key.keylabel, i64 noundef 3, ptr noundef null, i64 noundef 0, ptr noundef nonnull %10, i64 noundef %i.ap, i32 noundef 0)
   %i.av = icmp eq i32 %i.au, 0
   br i1 %i.av, label %tls13_derive_key.exit.thread, label %tls13_derive_key.exit
 

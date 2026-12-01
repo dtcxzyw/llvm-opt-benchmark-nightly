@@ -102,7 +102,7 @@ $_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_Ident
 @.str.32 = private unnamed_addr constant [8 x i8] c"uniform\00", align 1
 @.str.33 = private unnamed_addr constant [4 x i8] c"lg2\00", align 1
 @.str.34 = private unnamed_addr constant [8 x i8] c"nearest\00", align 1
-@.str.35 = private constant [7 x i8] c"linear\00", align 1
+@.str.35 = private unnamed_addr constant [7 x i8] c"linear\00", align 1
 @.str.36 = private unnamed_addr constant [12 x i8] c"tetrahedral\00", align 1
 @.str.37 = private unnamed_addr constant [5 x i8] c"best\00", align 1
 @.str.38 = private unnamed_addr constant [8 x i8] c"default\00", align 1
@@ -165,6 +165,7 @@ $_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_Ident
 @.str.103 = private unnamed_addr constant [15 x i8] c"rgb_to_hsy_log\00", align 1
 @.str.104 = private unnamed_addr constant [15 x i8] c"rgb_to_hsy_vid\00", align 1
 @.str.105 = private unnamed_addr constant [34 x i8] c"Unknown Fixed FunctionOp style: '\00", align 1
+@_ZN16OpenColorIO_v2_512_GLOBAL__N_120GRADING_STYLE_LINEARE = internal constant [7 x i8] c"linear\00", align 1
 @_ZN16OpenColorIO_v2_512_GLOBAL__N_125GRADING_STYLE_LOGARITHMICE = internal constant [4 x i8] c"log\00", align 1
 @_ZN16OpenColorIO_v2_512_GLOBAL__N_119GRADING_STYLE_VIDEOE = internal constant [6 x i8] c"video\00", align 1
 @.str.106 = private unnamed_addr constant [22 x i8] c"Unknown grading style\00", align 1
@@ -229,7 +230,7 @@ $_ZNSt8_Rb_treeINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_St9_Ident
 @switch.table._ZN16OpenColorIO_v2_516BitDepthToStringENS_8BitDepthE = private unnamed_addr constant [8 x ptr] [ptr @.str.24, ptr @.str.25, ptr @.str.26, ptr @.str.27, ptr @.str.28, ptr @.str.29, ptr @.str.30, ptr @.str.31], align 8
 @switch.table._ZN16OpenColorIO_v2_513BitDepthToIntENS_8BitDepthE = private unnamed_addr constant [6 x i8] c"\08\0A\0C\0E\10 ", align 4
 @switch.table._ZN16OpenColorIO_v2_519GpuLanguageToStringENS_11GpuLanguageE = private unnamed_addr constant [10 x ptr] [ptr @.str.40, ptr @.str.41, ptr @.str.42, ptr @.str.43, ptr @.str.44, ptr @.str.47, ptr @.str.49, ptr @.str.45, ptr @.str.46, ptr @.str.48], align 8
-@switch.table._ZN16OpenColorIO_v2_520GradingStyleToStringENS_12GradingStyleE = private unnamed_addr constant [3 x ptr] [ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_125GRADING_STYLE_LOGARITHMICE, ptr @.str.35, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_119GRADING_STYLE_VIDEOE], align 8
+@switch.table._ZN16OpenColorIO_v2_520GradingStyleToStringENS_12GradingStyleE = private unnamed_addr constant [3 x ptr] [ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_125GRADING_STYLE_LOGARITHMICE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_120GRADING_STYLE_LINEARE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_119GRADING_STYLE_VIDEOE], align 8
 @switch.table._ZN16OpenColorIO_v2_529ExposureContrastStyleToStringENS_21ExposureContrastStyleE = private unnamed_addr constant [3 x ptr] [ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_115EC_STYLE_LINEARE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_114EC_STYLE_VIDEOE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_120EC_STYLE_LOGARITHMICE], align 8
 @switch.table._ZN16OpenColorIO_v2_521NegativeStyleToStringENS_13NegativeStyleE = private unnamed_addr constant [4 x ptr] [ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_120NEGATIVE_STYLE_CLAMPE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_121NEGATIVE_STYLE_MIRRORE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_124NEGATIVE_STYLE_PASS_THRUE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_121NEGATIVE_STYLE_LINEARE], align 8
 

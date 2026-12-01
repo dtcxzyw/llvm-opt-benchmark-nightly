@@ -205,7 +205,8 @@ $_ZTVN4mlir6linalg22FoldTensorCastUnPackOpE = comdat any
 @.str.65 = private unnamed_addr constant [15 x i8] c"expected dim (\00", align 1
 @.str.66 = private unnamed_addr constant [41 x i8] c") to be lower than the number of loops (\00", align 1
 @.str.67 = private unnamed_addr constant [28 x i8] c") of the enclosing LinalgOp\00", align 1
-@.str.68 = private constant [30 x i8] c"linalg.memoized_indexing_maps\00", align 16
+@.str.68 = private unnamed_addr constant [30 x i8] c"linalg.memoized_indexing_maps\00", align 1
+@_ZZN4mlir6linalg17QuantizedMatmulOp15getIndexingMapsEvE11memoizeAttr = internal constant [30 x i8] c"linalg.memoized_indexing_maps\00", align 16
 @.str.91 = private unnamed_addr constant [49 x i8] c"affine_map<(d0, d1, d2)[s0, s1, s2] -> (d0, d2)>\00", align 1
 @.str.92 = private unnamed_addr constant [49 x i8] c"affine_map<(d0, d1, d2)[s0, s1, s2] -> (d2, d1)>\00", align 1
 @.str.93 = private unnamed_addr constant [43 x i8] c"affine_map<(d0, d1, d2)[s0, s1, s2] -> ()>\00", align 1
@@ -608,7 +609,7 @@ bb.a:
   br i1 %.not.i.i, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.d = tail call { ptr, i8 } @_ZN4mlir9Operation15getInherentAttrEN4llvm9StringRefE(ptr noundef nonnull align 8 dereferenceable(64) %i.a, ptr nonnull @.str.68, i64 29) #30 ; 2 uses
+  %i.d = tail call { ptr, i8 } @_ZN4mlir9Operation15getInherentAttrEN4llvm9StringRefE(ptr noundef nonnull align 8 dereferenceable(64) %i.a, ptr nonnull @_ZZN4mlir6linalg17QuantizedMatmulOp15getIndexingMapsEvE11memoizeAttr, i64 29) #30 ; 2 uses
   %i.e = extractvalue { ptr, i8 } %i.d, 0
   %i.f = extractvalue { ptr, i8 } %i.d, 1
   %i.g = trunc nuw i8 %i.f to i1
@@ -616,7 +617,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 56
-  %i.i = tail call ptr @_ZNK4mlir14DictionaryAttr3getEN4llvm9StringRefE(ptr noundef nonnull align 8 dereferenceable(8) %i.h, ptr nonnull @.str.68, i64 29) #30
+  %i.i = tail call ptr @_ZNK4mlir14DictionaryAttr3getEN4llvm9StringRefE(ptr noundef nonnull align 8 dereferenceable(8) %i.h, ptr nonnull @_ZZN4mlir6linalg17QuantizedMatmulOp15getIndexingMapsEvE11memoizeAttr, i64 29) #30
   br label %_ZN4mlir9Operation7getAttrEN4llvm9StringRefE.exit.i
 
 _ZN4mlir9Operation7getAttrEN4llvm9StringRefE.exit.i: ; preds = %bb.c, %bb.b
@@ -938,7 +939,7 @@ _ZN4llvm23SmallVectorTemplateBaseIN4mlir9AffineMapELb1EE9push_backES2_.exit36: ;
   store i8 5, ptr %i.fp, align 8, !tbaa !174
   %i.fq = getelementptr inbounds nuw i8, ptr %1, i64 33
   store i8 1, ptr %i.fq, align 1, !tbaa !175
-  store ptr @.str.68, ptr %1, align 8, !tbaa !176
+  store ptr @_ZZN4mlir6linalg17QuantizedMatmulOp15getIndexingMapsEvE11memoizeAttr, ptr %1, align 8, !tbaa !176
   %i.fr = getelementptr inbounds nuw i8, ptr %1, i64 8
   store i64 29, ptr %i.fr, align 8, !tbaa !176
   %i.fs = call ptr @_ZN4mlir10StringAttr3getEPNS_11MLIRContextERKN4llvm5TwineE(ptr noundef %i.fo, ptr noundef nonnull align 8 dereferenceable(34) %1) #30
