@@ -1,0 +1,343 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp b/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp
+index 60331a3d37b05b..b8460eedb7a730 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineLoadStoreAlloca.cpp
+@@ -24,6 +24,7 @@
+ #include "llvm/IR/PatternMatch.h"
+ #include "llvm/Transforms/InstCombine/InstCombiner.h"
+ #include "llvm/Transforms/Utils/Local.h"
++#include <numeric>
+ using namespace llvm;
+ using namespace PatternMatch;
+ 
+@@ -1682,6 +1683,35 @@ Instruction *InstCombinerImpl::visitStoreInst(StoreInst &SI) {
+   return nullptr;
+ }
+ 
++/// Return true only if casting from one type to the other does not imply
++/// a provenance drop or poison to be spread across lanes.
++static bool isLosslessCast(Type *From, Type *To) {
++  if (From == To || To->isByteOrByteVectorTy())
++    return true;
++  if (From->isByteOrByteVectorTy() || From->isPtrOrPtrVectorTy() ||
++      To->isPtrOrPtrVectorTy())
++    return false;
++  // Casting from a smaller type to a larger one, would make poison spread.
++  return From->getScalarSizeInBits() % To->getScalarSizeInBits() == 0;
++}
++
++static Type *getMergedStoreType(Type *A, Type *B, const DataLayout &DL) {
++  if (isLosslessCast(B, A))
++    return A;
++  if (isLosslessCast(A, B))
++    return B;
++
++  // If no cast is lossless, fall back to a byte of the same size.
++  LLVMContext &Ctx = A->getContext();
++  TypeSize Bits = DL.getTypeSizeInBits(A);
++  if (!Bits.isScalable())
++    return ByteType::get(Ctx, Bits.getFixedValue());
++  unsigned EltBits =
++      std::lcm(A->getScalarSizeInBits(), B->getScalarSizeInBits());
++  return ScalableVectorType::get(ByteType::get(Ctx, EltBits),
++                                 Bits.getKnownMinValue() / EltBits);
++}
++
+ /// Try to transform:
+ ///   if () { *P = v1; } else { *P = v2 }
+ /// or:
+@@ -1787,12 +1817,14 @@ bool InstCombinerImpl::mergeStoreIntoSuccessor(StoreInst &SI) {
+   DebugLoc MergedLoc =
+       DebugLoc::getMergedLocation(SI.getDebugLoc(), OtherStore->getDebugLoc());
+   if (MergedVal != SI.getValueOperand()) {
+-    PHINode *PN =
+-        PHINode::Create(SI.getValueOperand()->getType(), 2, "storemerge");
+-    PN->addIncoming(SI.getValueOperand(), SI.getParent());
++    Type *PhiTy = getMergedStoreType(SI.getValueOperand()->getType(),
++                                     MergedVal->getType(), DL);
++    PHINode *PN = PHINode::Create(PhiTy, 2, "storemerge");
++    Builder.SetInsertPoint(&SI);
++    PN->addIncoming(Builder.CreateBitOrPointerCast(SI.getValueOperand(), PhiTy),
++                    SI.getParent());
+     Builder.SetInsertPoint(OtherStore);
+-    PN->addIncoming(Builder.CreateBitOrPointerCast(MergedVal, PN->getType()),
+-                    OtherBB);
++    PN->addIncoming(Builder.CreateBitOrPointerCast(MergedVal, PhiTy), OtherBB);
+     MergedVal = InsertNewInstBefore(PN, DestBB->begin());
+     PN->setDebugLoc(MergedLoc);
+   }
+diff --git a/llvm/test/Transforms/InstCombine/bswap.ll b/llvm/test/Transforms/InstCombine/bswap.ll
+index cf04243d412b34..b155a75ceac189 100644
+--- a/llvm/test/Transforms/InstCombine/bswap.ll
++++ b/llvm/test/Transforms/InstCombine/bswap.ll
+@@ -691,7 +691,7 @@ define i64 @shuf_reverse_of_op1_crash(i16 %call, ptr %coerce, <2 x i8> %vec) {
+ ; CHECK-NEXT:    store i16 [[CALL:%.*]], ptr [[COERCE:%.*]], align 2
+ ; CHECK-NEXT:    br label [[LBL_CONT1:%.*]]
+ ; CHECK:       lbl_cont1:
+-; CHECK-NEXT:    store i16 poison, ptr null, align 2
++; CHECK-NEXT:    store <2 x i8> poison, ptr null, align 2
+ ; CHECK-NEXT:    br label [[IF_THEN:%.*]]
+ ; CHECK:       if.then:
+ ; CHECK-NEXT:    br label [[LBL_CONT1]]
+diff --git a/llvm/test/Transforms/InstCombine/merging-multiple-stores-into-successor.ll b/llvm/test/Transforms/InstCombine/merging-multiple-stores-into-successor.ll
+index 292295a5853cf1..2a6590fef03ea4 100644
+--- a/llvm/test/Transforms/InstCombine/merging-multiple-stores-into-successor.ll
++++ b/llvm/test/Transforms/InstCombine/merging-multiple-stores-into-successor.ll
+@@ -280,14 +280,18 @@ sink:
+ define ptr @inttoptr_merge(i1 %cond, i64 %a, ptr %b) {
+ ; CHECK-LABEL: @inttoptr_merge(
+ ; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[ALLOCA:%.*]] = alloca ptr, align 8
+ ; CHECK-NEXT:    br i1 [[COND:%.*]], label [[BB0:%.*]], label [[BB1:%.*]]
+ ; CHECK:       BB0:
+-; CHECK-NEXT:    [[TMP0:%.*]] = inttoptr i64 [[A:%.*]] to ptr
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast i64 [[A:%.*]] to b64
+ ; CHECK-NEXT:    br label [[SINK:%.*]]
+ ; CHECK:       BB1:
++; CHECK-NEXT:    [[TMP1:%.*]] = bitcast ptr [[B:%.*]] to b64
+ ; CHECK-NEXT:    br label [[SINK]]
+ ; CHECK:       sink:
+-; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi ptr [ [[B:%.*]], [[BB1]] ], [ [[TMP0]], [[BB0]] ]
++; CHECK-NEXT:    [[STOREMERGE1:%.*]] = phi b64 [ [[TMP1]], [[BB1]] ], [ [[TMP0]], [[BB0]] ]
++; CHECK-NEXT:    store b64 [[STOREMERGE1]], ptr [[ALLOCA]], align 8
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = load ptr, ptr [[ALLOCA]], align 8
+ ; CHECK-NEXT:    ret ptr [[STOREMERGE]]
+ ;
+ entry:
+@@ -353,3 +357,236 @@ else:
+ exit:
+   ret void
+ }
++
++define void @int_byte_merge(ptr %p, i1 %c, b16 %v, i16 %w) {
++; CHECK-LABEL: @int_byte_merge(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast i16 [[W:%.*]] to b16
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi b16 [ [[TMP0]], [[ELSE]] ], [ [[V:%.*]], [[THEN]] ]
++; CHECK-NEXT:    store b16 [[STOREMERGE]], ptr [[P:%.*]], align 2
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++
++then:
++  store b16 %v, ptr %p, align 2
++  br label %join
++
++else:
++  store i16 %w, ptr %p, align 2
++  br label %join
++
++join:
++  ret void
++}
++
++define void @int_byte_merge_byte_in_else(ptr %p, i1 %c, b16 %v, i16 %w) {
++; CHECK-LABEL: @int_byte_merge_byte_in_else(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast i16 [[W:%.*]] to b16
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi b16 [ [[V:%.*]], [[ELSE]] ], [ [[TMP0]], [[THEN]] ]
++; CHECK-NEXT:    store b16 [[STOREMERGE]], ptr [[P:%.*]], align 2
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++
++then:
++  store i16 %w, ptr %p, align 2
++  br label %join
++
++else:
++  store b16 %v, ptr %p, align 2
++  br label %join
++
++join:
++  ret void
++}
++
++define void @byte_vec_int_merge(ptr %p, i1 %c, <2 x b8> %v, i16 %w) {
++; CHECK-LABEL: @byte_vec_int_merge(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast i16 [[W:%.*]] to <2 x b8>
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi <2 x b8> [ [[TMP0]], [[ELSE]] ], [ [[V:%.*]], [[THEN]] ]
++; CHECK-NEXT:    store <2 x b8> [[STOREMERGE]], ptr [[P:%.*]], align 2
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++
++then:
++  store <2 x b8> %v, ptr %p, align 2
++  br label %join
++
++else:
++  store i16 %w, ptr %p, align 2
++  br label %join
++
++join:
++  ret void
++}
++
++define void @vec_merge_finer_lanes(ptr %p, i1 %c, <4 x i32> %v, <2 x i64> %w) {
++; CHECK-LABEL: @vec_merge_finer_lanes(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast <2 x i64> [[W:%.*]] to <4 x i32>
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi <4 x i32> [ [[TMP0]], [[ELSE]] ], [ [[V:%.*]], [[THEN]] ]
++; CHECK-NEXT:    store <4 x i32> [[STOREMERGE]], ptr [[P:%.*]], align 16
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++
++then:
++  store <4 x i32> %v, ptr %p, align 16
++  br label %join
++
++else:
++  store <2 x i64> %w, ptr %p, align 16
++  br label %join
++
++join:
++  ret void
++}
++
++define void @vec_merge_mismatched_lanes(ptr %p, i1 %c, <5 x i4> %v, <4 x i5> %w) {
++; CHECK-LABEL: @vec_merge_mismatched_lanes(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast <5 x i4> [[V:%.*]] to b20
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    [[TMP1:%.*]] = bitcast <4 x i5> [[W:%.*]] to b20
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi b20 [ [[TMP1]], [[ELSE]] ], [ [[TMP0]], [[THEN]] ]
++; CHECK-NEXT:    store b20 [[STOREMERGE]], ptr [[P:%.*]], align 4
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++
++then:
++  store <5 x i4> %v, ptr %p, align 4
++  br label %join
++
++else:
++  store <4 x i5> %w, ptr %p, align 4
++  br label %join
++
++join:
++  ret void
++}
++
++define void @ptr_int_merge(ptr %p, i1 %c, ptr %v, i64 %w) {
++; CHECK-LABEL: @ptr_int_merge(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast ptr [[V:%.*]] to b64
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    [[TMP1:%.*]] = bitcast i64 [[W:%.*]] to b64
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi b64 [ [[TMP1]], [[ELSE]] ], [ [[TMP0]], [[THEN]] ]
++; CHECK-NEXT:    store b64 [[STOREMERGE]], ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++
++then:
++  store ptr %v, ptr %p, align 8
++  br label %join
++
++else:
++  store i64 %w, ptr %p, align 8
++  br label %join
++
++join:
++  ret void
++}
++
++define void @int_ptr_merge(ptr %p, i1 %c, i64 %v, ptr %w) {
++; CHECK-LABEL: @int_ptr_merge(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast i64 [[V:%.*]] to b64
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    [[TMP1:%.*]] = bitcast ptr [[W:%.*]] to b64
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi b64 [ [[TMP1]], [[ELSE]] ], [ [[TMP0]], [[THEN]] ]
++; CHECK-NEXT:    store b64 [[STOREMERGE]], ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++
++then:
++  store i64 %v, ptr %p, align 8
++  br label %join
++
++else:
++  store ptr %w, ptr %p, align 8
++  br label %join
++
++join:
++  ret void
++}
++
++define void @scalable_vec_merge_mismatched_lanes(ptr %p, i1 %c, <vscale x 2 x i24> %v, <vscale x 3 x i16> %w) {
++; CHECK-LABEL: @scalable_vec_merge_mismatched_lanes(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[THEN:%.*]], label [[ELSE:%.*]]
++; CHECK:       then:
++; CHECK-NEXT:    [[TMP0:%.*]] = bitcast <vscale x 2 x i24> [[V:%.*]] to <vscale x 1 x b48>
++; CHECK-NEXT:    br label [[JOIN:%.*]]
++; CHECK:       else:
++; CHECK-NEXT:    [[TMP1:%.*]] = bitcast <vscale x 3 x i16> [[W:%.*]] to <vscale x 1 x b48>
++; CHECK-NEXT:    br label [[JOIN]]
++; CHECK:       join:
++; CHECK-NEXT:    [[STOREMERGE:%.*]] = phi <vscale x 1 x b48> [ [[TMP1]], [[ELSE]] ], [ [[TMP0]], [[THEN]] ]
++; CHECK-NEXT:    store <vscale x 1 x b48> [[STOREMERGE]], ptr [[P:%.*]], align 8
++; CHECK-NEXT:    ret void
++;
++entry:
++  br i1 %c, label %then, label %else
++then:
++  store <vscale x 2 x i24> %v, ptr %p, align 8
++  br label %join
++else:
++  store <vscale x 3 x i16> %w, ptr %p, align 8
++  br label %join
++join:
++  ret void
++}
