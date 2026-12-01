@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.a, %bb.b
-  %.sroa.9.0 = phi i64 [ %4, %bb.b ], [ %6, %bb.a ] ; 7 uses
+  %.sroa.9.0 = phi i64 [ %4, %bb.b ], [ %6, %bb.a ] ; 8 uses
   %.sroa.09.0 = phi ptr [ %3, %bb.b ], [ %5, %bb.a ]
   %.sroa.7.0 = phi i64 [ %6, %bb.b ], [ %4, %bb.a ] ; 4 uses
   %.sroa.0.0 = phi ptr [ %5, %bb.b ], [ %3, %bb.a ]
@@ -238,10 +238,12 @@ bb.e:                                             ; preds = %bb.c
   %.sroa.57.0..sroa_idx.i.i141 = getelementptr inbounds nuw i8, ptr %i.a, i64 32 ; 4 uses
   %.sroa.7.0..sroa_idx.i.i142 = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 4 uses
   %.sroa.5.0..sroa_idx143 = getelementptr inbounds nuw i8, ptr %i.d, i64 16
+  %8 = sub nsw i64 %1, %.sroa.9.0
+  %invariant.gep = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %.sroa.9.0
   br label %.lr.ph66.us
 
 .lr.ph66.us:                                      ; preds = %.lr.ph66.us.preheader, %bb.h
-  %.sroa.032.068.us = phi i64 [ %i.j, %bb.h ], [ 0, %.lr.ph66.us.preheader ] ; 5 uses
+  %.sroa.032.068.us = phi i64 [ %i.j, %bb.h ], [ 0, %.lr.ph66.us.preheader ] ; 6 uses
   %i.j = add nuw nsw i64 %.sroa.032.068.us, 1     ; 2 uses
   %i.k = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0.0, i64 %.sroa.032.068.us
   %i.l = load i128, ptr %i.k, align 16, !noundef !6 ; 3 uses
@@ -510,12 +512,11 @@ bb.g:                                             ; preds = %_RNvNtNtCs6ZvMrL6DP
 
 ._crit_edge.us:                                   ; preds = %bb.f, %bb.g
   %.us-phi67.us = phi i128 [ %i.cs, %bb.g ], [ %i.ck, %bb.f ]
-  %8 = add nuw nsw i64 %.sroa.032.068.us, %.sroa.9.0 ; 3 uses
-  %9 = icmp samesign ult i64 %8, %1
-  br i1 %9, label %bb.h, label %.split84.us
+  %exitcond109.not = icmp eq i64 %.sroa.032.068.us, %8
+  br i1 %exitcond109.not, label %.split84.us, label %bb.h
 
 bb.h:                                             ; preds = %._crit_edge.us
-  %i.ct = getelementptr inbounds nuw [16 x i8], ptr %0, i64 %8
+  %i.ct = getelementptr inbounds nuw [16 x i8], ptr %invariant.gep, i64 %.sroa.032.068.us
   store i128 %.us-phi67.us, ptr %i.ct, align 16
   %exitcond109.not.a = icmp eq i64 %i.j, %.sroa.7.0
   br i1 %exitcond109.not.a, label %._crit_edge71, label %.lr.ph66.us
@@ -745,8 +746,7 @@ bb.x:                                             ; preds = %.lr.ph70.split
   br i1 %exitcond111.not, label %._crit_edge71, label %.lr.ph70.split
 
 .split84.us:                                      ; preds = %._crit_edge.us, %.lr.ph70.split
-  %.us-phi85 = phi i64 [ %1, %.lr.ph70.split ], [ %8, %._crit_edge.us ]
-  call void @_RNvNtCshzWfHUSfYae_4core9panicking18panic_bounds_check(i64 noundef %.us-phi85, i64 noundef %1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @90) #31
+  call void @_RNvNtCshzWfHUSfYae_4core9panicking18panic_bounds_check(i64 noundef %1, i64 noundef %1, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @90) #31
   unreachable
 
 .split.us:                                        ; preds = %_RNvNtNtCs6ZvMrL6DPuG_13rustc_apfloat4ieee3sig12widening_mul.exit.us75, %_RNvNtNtCs6ZvMrL6DPuG_13rustc_apfloat4ieee3sig12widening_mul.exit.us.us

@@ -205,7 +205,7 @@ middle.block364:                                  ; preds = %vector.body357
 
 .lr.ph59.i.us.i.preheader.i.i.i:                  ; preds = %.preheader.i.us.i.i.i.i
   %i.ul = add i64 %spec.select.i.us.i.i.i.i, %i.qp
-  %i.um = shl nuw i64 %i.ul, 2
+  %i.um = shl nuw nsw i64 %i.ul, 2
   call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep61.i.i.i, ptr align 4 %scevgep62.i.i.i, i64 %i.um, i1 false), !tbaa !61, !noalias !53
   br label %PB_partitionEnd.exit.i.us.i.i.i.i.preheader
 
@@ -448,7 +448,7 @@ middle.block349:                                  ; preds = %vector.body342
 
 .lr.ph59.i108.us.i.preheader.i.i.i:               ; preds = %.preheader.i98.us.i.i.i.i
   %i.ys = add i64 %.5.i127145.us.i.i.i.i, %i.qp
-  %i.yt = shl nuw i64 %i.ys, 2
+  %i.yt = shl nuw nsw i64 %i.ys, 2
   call void @llvm.memcpy.p0.p0.i64(ptr align 4 %scevgep61.i.i.i, ptr align 4 %scevgep62.i.i.i, i64 %i.yt, i1 false), !tbaa !61, !noalias !53
   br label %PB_partitionEnd.exit.i104.us.i.i.i.i.preheader
 
