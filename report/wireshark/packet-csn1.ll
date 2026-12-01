@@ -143,7 +143,7 @@ ProcessError.exit:                                ; preds = %bb.b, %bb.c
 bb.d:                                             ; preds = %.preheader1927, %.thread1835
   %.01418 = phi i32 [ %.59, %.thread1835 ], [ %i.n, %.preheader1927 ] ; 114 uses
   %.01378 = phi i32 [ %.55, %.thread1835 ], [ %i.l, %.preheader1927 ] ; 54 uses
-  %.01324 = phi ptr [ %.301354, %.thread1835 ], [ %2, %.preheader1927 ] ; 207 uses
+  %.01324 = phi ptr [ %.301354, %.thread1835 ], [ %2, %.preheader1927 ] ; 293 uses
   %i.ao = load i16, ptr %.01324, align 8          ; 2 uses
   switch i16 %i.ao, label %bb.ji [
     i16 1, label %bb.e
@@ -201,7 +201,7 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.ax = getelementptr i8, ptr %.01324, i64 24
-  %i.ay = load i8, ptr %i.ax, align 8, !range !21, !noundef !22
+  %i.ay = load i8, ptr %i.ax, align 8, !range !25, !noundef !26
   %i.az = trunc nuw i8 %i.ay to i1
   br i1 %i.az, label %bb.h, label %bb.i
 
@@ -297,7 +297,7 @@ bb.t:                                             ; preds = %bb.p, %bb.r, %bb.n
 
 bb.u:                                             ; preds = %bb.l
   %i.cs = getelementptr i8, ptr %.01324, i64 24
-  %i.ct = load i8, ptr %i.cs, align 8, !range !21, !noundef !22
+  %i.ct = load i8, ptr %i.cs, align 8, !range !25, !noundef !26
   %i.cu = trunc nuw i8 %i.ct to i1
   br i1 %i.cu, label %bb.v, label %bb.ac
 
@@ -700,7 +700,7 @@ bb.cp:                                            ; preds = %bb.d
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, ptr noundef align 8 dereferenceable(16) %1, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #7
   %i.oz = getelementptr i8, ptr %.01324, i64 24
-  %i.pa = load i8, ptr %i.oz, align 8, !range !21, !noundef !22
+  %i.pa = load i8, ptr %i.oz, align 8, !range !25, !noundef !26
   %i.pb = trunc nuw i8 %i.pa to i1
   %i.pc = icmp eq i32 %.01378, 0
   %or.cond = and i1 %i.pc, %i.pb
@@ -821,7 +821,7 @@ bb.cy:                                            ; preds = %bb.cx
 
 .thread2553:                                      ; preds = %bb.cy
   %i.qy = getelementptr i8, ptr %.015263064, i64 2
-  %i.qz = load i8, ptr %i.qy, align 2, !range !21, !noundef !22
+  %i.qz = load i8, ptr %i.qy, align 2, !range !25, !noundef !26
   %i.ra = trunc nuw i8 %i.qz to i1
   %i.rb = select i1 %i.ra, i32 0, i32 %i.qp       ; 2 uses
   %.1514332554 = add i32 %i.rb, %.01418
@@ -833,7 +833,7 @@ bb.cz:                                            ; preds = %bb.cy
   %i.re = call ptr @proto_tree_add_bits_item(ptr noundef %0, i32 noundef %i.rd, ptr noundef %3, i32 noundef %.01418, i32 noundef %i.qp, i32 noundef 0) ; 0 uses
   %.pre = load ptr, ptr %i.qc, align 8            ; 2 uses
   %i.rf = getelementptr i8, ptr %.015263064, i64 2
-  %i.rg = load i8, ptr %i.rf, align 2, !range !21, !noundef !22
+  %i.rg = load i8, ptr %i.rf, align 2, !range !25, !noundef !26
   %i.rh = trunc nuw i8 %i.rg to i1
   %i.ri = select i1 %i.rh, i32 0, i32 %i.qp       ; 3 uses
   %.151433 = add i32 %i.ri, %.01418               ; 3 uses
@@ -1236,7 +1236,7 @@ bb.fv:                                            ; preds = %._crit_edge2202
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %12, ptr noundef align 8 dereferenceable(16) %1, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #7
   %i.adt = getelementptr i8, ptr %i.vu, i64 24
-  %i.adu = load i8, ptr %i.adt, align 8, !range !21, !noundef !22
+  %i.adu = load i8, ptr %i.adt, align 8, !range !25, !noundef !26
   %i.adv = trunc nuw i8 %i.adu to i1
   %i.adw = icmp eq i32 %i.vj, 0
   %or.cond34 = select i1 %i.adv, i1 %i.adw, i1 false
@@ -1360,7 +1360,7 @@ bb.gf:                                            ; preds = %bb.d
   %i.agb = load i64, ptr %i.aga, align 8
   %i.agc = getelementptr i8, ptr %4, i64 %i.agb   ; 5 uses
   %i.agd = getelementptr i8, ptr %.01324, i64 24
-  %i.age = load i8, ptr %i.agd, align 8, !range !21, !noundef !22
+  %i.age = load i8, ptr %i.agd, align 8, !range !25, !noundef !26
   %i.agf = trunc nuw i8 %i.age to i1
   %i.agg = icmp eq i32 %.01378, 0
   %or.cond36 = and i1 %i.agg, %i.agf
@@ -1395,9 +1395,259 @@ bb.gi:                                            ; preds = %bb.gh
 
 .preheader1925:                                   ; preds = %bb.gi
   %i.agt = getelementptr i8, ptr %.01324, i64 2
-  %i.agu = load i16, ptr %i.agt, align 2          ; 2 uses
+  %i.agu = load i16, ptr %i.agt, align 2          ; 6 uses
   %i.agv = icmp sgt i16 %i.agu, 0
-  br i1 %i.agv, label %.lr.ph2193, label %._crit_edge2194.thread
+  br i1 %i.agv, label %iter.check, label %._crit_edge2194.thread
+
+iter.check:                                       ; preds = %.preheader1925
+  %15 = zext nneg i16 %i.agu to i64               ; 5 uses
+  %min.iters.check = icmp ult i16 %i.agu, 8
+  br i1 %min.iters.check, label %.lr.ph2193.preheader, label %vector.scevcheck
+
+vector.scevcheck:                                 ; preds = %iter.check
+  %16 = add nsw i16 %i.agu, -1                    ; 2 uses
+  %17 = and i16 %16, 255
+  %18 = icmp eq i16 %17, 255
+  %19 = icmp ugt i16 %16, 255
+  %20 = or i1 %18, %19
+  br i1 %20, label %.lr.ph2193.preheader, label %vector.main.loop.iter.check
+
+vector.main.loop.iter.check:                      ; preds = %vector.scevcheck
+  %min.iters.check3066 = icmp ult i16 %i.agu, 32
+  br i1 %min.iters.check3066, label %vec.epilog.ph, label %vector.ph
+
+vector.ph:                                        ; preds = %vector.main.loop.iter.check
+  %21 = and i64 %15, 24
+  %n.vec = and i64 %15, 480                       ; 5 uses
+  %22 = trunc i64 %n.vec to i8
+  %23 = mul nuw nsw i64 %n.vec, 80
+  %24 = getelementptr i8, ptr %.01324, i64 %23
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.ph, %vector.body
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body ] ; 2 uses
+  %vec.phi = phi <16 x i1> [ zeroinitializer, %vector.ph ], [ %157, %vector.body ]
+  %vec.phi3067 = phi <16 x i1> [ zeroinitializer, %vector.ph ], [ %158, %vector.body ]
+  %25 = mul i64 %index, 80                        ; 32 uses
+  %next.gep = getelementptr i8, ptr %.01324, i64 %25
+  %26 = getelementptr i8, ptr %.01324, i64 %25
+  %27 = getelementptr i8, ptr %.01324, i64 %25
+  %28 = getelementptr i8, ptr %.01324, i64 %25
+  %29 = getelementptr i8, ptr %.01324, i64 %25
+  %30 = getelementptr i8, ptr %.01324, i64 %25
+  %31 = getelementptr i8, ptr %.01324, i64 %25
+  %32 = getelementptr i8, ptr %.01324, i64 %25
+  %33 = getelementptr i8, ptr %.01324, i64 %25
+  %34 = getelementptr i8, ptr %.01324, i64 %25
+  %35 = getelementptr i8, ptr %.01324, i64 %25
+  %36 = getelementptr i8, ptr %.01324, i64 %25
+  %37 = getelementptr i8, ptr %.01324, i64 %25
+  %38 = getelementptr i8, ptr %.01324, i64 %25
+  %39 = getelementptr i8, ptr %.01324, i64 %25
+  %40 = getelementptr i8, ptr %.01324, i64 %25
+  %41 = getelementptr i8, ptr %.01324, i64 %25
+  %42 = getelementptr i8, ptr %.01324, i64 %25
+  %43 = getelementptr i8, ptr %.01324, i64 %25
+  %44 = getelementptr i8, ptr %.01324, i64 %25
+  %45 = getelementptr i8, ptr %.01324, i64 %25
+  %46 = getelementptr i8, ptr %.01324, i64 %25
+  %47 = getelementptr i8, ptr %.01324, i64 %25
+  %48 = getelementptr i8, ptr %.01324, i64 %25
+  %49 = getelementptr i8, ptr %.01324, i64 %25
+  %50 = getelementptr i8, ptr %.01324, i64 %25
+  %51 = getelementptr i8, ptr %.01324, i64 %25
+  %52 = getelementptr i8, ptr %.01324, i64 %25
+  %53 = getelementptr i8, ptr %.01324, i64 %25
+  %54 = getelementptr i8, ptr %.01324, i64 %25
+  %55 = getelementptr i8, ptr %.01324, i64 %25
+  %56 = getelementptr i8, ptr %.01324, i64 %25
+  %57 = getelementptr i8, ptr %next.gep, i64 104
+  %58 = getelementptr i8, ptr %26, i64 184
+  %59 = getelementptr i8, ptr %27, i64 264
+  %60 = getelementptr i8, ptr %28, i64 344
+  %61 = getelementptr i8, ptr %29, i64 424
+  %62 = getelementptr i8, ptr %30, i64 504
+  %63 = getelementptr i8, ptr %31, i64 584
+  %64 = getelementptr i8, ptr %32, i64 664
+  %65 = getelementptr i8, ptr %33, i64 744
+  %66 = getelementptr i8, ptr %34, i64 824
+  %67 = getelementptr i8, ptr %35, i64 904
+  %68 = getelementptr i8, ptr %36, i64 984
+  %69 = getelementptr i8, ptr %37, i64 1064
+  %70 = getelementptr i8, ptr %38, i64 1144
+  %71 = getelementptr i8, ptr %39, i64 1224
+  %72 = getelementptr i8, ptr %40, i64 1304
+  %73 = getelementptr i8, ptr %41, i64 1384
+  %74 = getelementptr i8, ptr %42, i64 1464
+  %75 = getelementptr i8, ptr %43, i64 1544
+  %76 = getelementptr i8, ptr %44, i64 1624
+  %77 = getelementptr i8, ptr %45, i64 1704
+  %78 = getelementptr i8, ptr %46, i64 1784
+  %79 = getelementptr i8, ptr %47, i64 1864
+  %80 = getelementptr i8, ptr %48, i64 1944
+  %81 = getelementptr i8, ptr %49, i64 2024
+  %82 = getelementptr i8, ptr %50, i64 2104
+  %83 = getelementptr i8, ptr %51, i64 2184
+  %84 = getelementptr i8, ptr %52, i64 2264
+  %85 = getelementptr i8, ptr %53, i64 2344
+  %86 = getelementptr i8, ptr %54, i64 2424
+  %87 = getelementptr i8, ptr %55, i64 2504
+  %88 = getelementptr i8, ptr %56, i64 2584
+  %89 = load i8, ptr %57, align 8
+  %90 = load i8, ptr %58, align 8
+  %91 = load i8, ptr %59, align 8
+  %92 = load i8, ptr %60, align 8
+  %93 = load i8, ptr %61, align 8
+  %94 = load i8, ptr %62, align 8
+  %95 = load i8, ptr %63, align 8
+  %96 = load i8, ptr %64, align 8
+  %97 = load i8, ptr %65, align 8
+  %98 = load i8, ptr %66, align 8
+  %99 = load i8, ptr %67, align 8
+  %100 = load i8, ptr %68, align 8
+  %101 = load i8, ptr %69, align 8
+  %102 = load i8, ptr %70, align 8
+  %103 = load i8, ptr %71, align 8
+  %104 = load i8, ptr %72, align 8
+  %105 = insertelement <16 x i8> poison, i8 %89, i64 0
+  %106 = insertelement <16 x i8> %105, i8 %90, i64 1
+  %107 = insertelement <16 x i8> %106, i8 %91, i64 2
+  %108 = insertelement <16 x i8> %107, i8 %92, i64 3
+  %109 = insertelement <16 x i8> %108, i8 %93, i64 4
+  %110 = insertelement <16 x i8> %109, i8 %94, i64 5
+  %111 = insertelement <16 x i8> %110, i8 %95, i64 6
+  %112 = insertelement <16 x i8> %111, i8 %96, i64 7
+  %113 = insertelement <16 x i8> %112, i8 %97, i64 8
+  %114 = insertelement <16 x i8> %113, i8 %98, i64 9
+  %115 = insertelement <16 x i8> %114, i8 %99, i64 10
+  %116 = insertelement <16 x i8> %115, i8 %100, i64 11
+  %117 = insertelement <16 x i8> %116, i8 %101, i64 12
+  %118 = insertelement <16 x i8> %117, i8 %102, i64 13
+  %119 = insertelement <16 x i8> %118, i8 %103, i64 14
+  %120 = insertelement <16 x i8> %119, i8 %104, i64 15
+  %121 = load i8, ptr %73, align 8
+  %122 = load i8, ptr %74, align 8
+  %123 = load i8, ptr %75, align 8
+  %124 = load i8, ptr %76, align 8
+  %125 = load i8, ptr %77, align 8
+  %126 = load i8, ptr %78, align 8
+  %127 = load i8, ptr %79, align 8
+  %128 = load i8, ptr %80, align 8
+  %129 = load i8, ptr %81, align 8
+  %130 = load i8, ptr %82, align 8
+  %131 = load i8, ptr %83, align 8
+  %132 = load i8, ptr %84, align 8
+  %133 = load i8, ptr %85, align 8
+  %134 = load i8, ptr %86, align 8
+  %135 = load i8, ptr %87, align 8
+  %136 = load i8, ptr %88, align 8
+  %137 = insertelement <16 x i8> poison, i8 %121, i64 0
+  %138 = insertelement <16 x i8> %137, i8 %122, i64 1
+  %139 = insertelement <16 x i8> %138, i8 %123, i64 2
+  %140 = insertelement <16 x i8> %139, i8 %124, i64 3
+  %141 = insertelement <16 x i8> %140, i8 %125, i64 4
+  %142 = insertelement <16 x i8> %141, i8 %126, i64 5
+  %143 = insertelement <16 x i8> %142, i8 %127, i64 6
+  %144 = insertelement <16 x i8> %143, i8 %128, i64 7
+  %145 = insertelement <16 x i8> %144, i8 %129, i64 8
+  %146 = insertelement <16 x i8> %145, i8 %130, i64 9
+  %147 = insertelement <16 x i8> %146, i8 %131, i64 10
+  %148 = insertelement <16 x i8> %147, i8 %132, i64 11
+  %149 = insertelement <16 x i8> %148, i8 %133, i64 12
+  %150 = insertelement <16 x i8> %149, i8 %134, i64 13
+  %151 = insertelement <16 x i8> %150, i8 %135, i64 14
+  %152 = insertelement <16 x i8> %151, i8 %136, i64 15
+  %153 = trunc <16 x i8> %120 to <16 x i1>
+  %154 = xor <16 x i1> %153, splat (i1 true)
+  %155 = trunc <16 x i8> %152 to <16 x i1>
+  %156 = xor <16 x i1> %155, splat (i1 true)
+  %157 = or <16 x i1> %vec.phi, %154              ; 2 uses
+  %158 = or <16 x i1> %vec.phi3067, %156          ; 2 uses
+  %index.next = add nuw i64 %index, 32            ; 2 uses
+  %159 = icmp eq i64 %index.next, %n.vec
+  br i1 %159, label %middle.block, label %vector.body, !llvm.loop !12
+
+middle.block:                                     ; preds = %vector.body
+  %bin.rdx = or <16 x i1> %158, %157
+  %bin.rdx.fr = freeze <16 x i1> %bin.rdx
+  %160 = bitcast <16 x i1> %bin.rdx.fr to i16
+  %.not3193 = icmp eq i16 %160, 0
+  %rdx.select = zext i1 %.not3193 to i8           ; 3 uses
+  %cmp.n = icmp eq i64 %n.vec, %15
+  br i1 %cmp.n, label %._crit_edge2194, label %vec.epilog.iter.check
+
+vec.epilog.iter.check:                            ; preds = %middle.block
+  %min.epilog.iters.check = icmp eq i64 %21, 0
+  br i1 %min.epilog.iters.check, label %.lr.ph2193.preheader, label %vec.epilog.ph, !prof !30
+
+vec.epilog.ph:                                    ; preds = %vector.main.loop.iter.check, %vec.epilog.iter.check
+  %vec.epilog.resume.val = phi i64 [ %n.vec, %vec.epilog.iter.check ], [ 0, %vector.main.loop.iter.check ]
+  %bc.merge.rdx = phi i8 [ %rdx.select, %vec.epilog.iter.check ], [ 1, %vector.main.loop.iter.check ]
+  %n.vec3099 = and i64 %15, 504                   ; 4 uses
+  %161 = icmp eq i8 %bc.merge.rdx, 0
+  %broadcast.splatinsert = insertelement <8 x i1> poison, i1 %161, i64 0
+  %broadcast.splat = shufflevector <8 x i1> %broadcast.splatinsert, <8 x i1> poison, <8 x i32> zeroinitializer
+  %162 = trunc i64 %n.vec3099 to i8
+  %163 = mul nuw nsw i64 %n.vec3099, 80
+  %164 = getelementptr i8, ptr %.01324, i64 %163
+  br label %vec.epilog.vector.body
+
+vec.epilog.vector.body:                           ; preds = %vec.epilog.vector.body, %vec.epilog.ph
+  %index3100 = phi i64 [ %vec.epilog.resume.val, %vec.epilog.ph ], [ %index.next3110, %vec.epilog.vector.body ] ; 2 uses
+  %vec.phi3101 = phi <8 x i1> [ %broadcast.splat, %vec.epilog.ph ], [ %.fr3194, %vec.epilog.vector.body ]
+  %165 = mul i64 %index3100, 80                   ; 8 uses
+  %next.gep3102 = getelementptr i8, ptr %.01324, i64 %165
+  %166 = getelementptr i8, ptr %.01324, i64 %165
+  %167 = getelementptr i8, ptr %.01324, i64 %165
+  %168 = getelementptr i8, ptr %.01324, i64 %165
+  %169 = getelementptr i8, ptr %.01324, i64 %165
+  %170 = getelementptr i8, ptr %.01324, i64 %165
+  %171 = getelementptr i8, ptr %.01324, i64 %165
+  %172 = getelementptr i8, ptr %.01324, i64 %165
+  %173 = getelementptr i8, ptr %next.gep3102, i64 104
+  %174 = getelementptr i8, ptr %166, i64 184
+  %175 = getelementptr i8, ptr %167, i64 264
+  %176 = getelementptr i8, ptr %168, i64 344
+  %177 = getelementptr i8, ptr %169, i64 424
+  %178 = getelementptr i8, ptr %170, i64 504
+  %179 = getelementptr i8, ptr %171, i64 584
+  %180 = getelementptr i8, ptr %172, i64 664
+  %181 = load i8, ptr %173, align 8
+  %182 = load i8, ptr %174, align 8
+  %183 = load i8, ptr %175, align 8
+  %184 = load i8, ptr %176, align 8
+  %185 = load i8, ptr %177, align 8
+  %186 = load i8, ptr %178, align 8
+  %187 = load i8, ptr %179, align 8
+  %188 = load i8, ptr %180, align 8
+  %189 = insertelement <8 x i8> poison, i8 %181, i64 0
+  %190 = insertelement <8 x i8> %189, i8 %182, i64 1
+  %191 = insertelement <8 x i8> %190, i8 %183, i64 2
+  %192 = insertelement <8 x i8> %191, i8 %184, i64 3
+  %193 = insertelement <8 x i8> %192, i8 %185, i64 4
+  %194 = insertelement <8 x i8> %193, i8 %186, i64 5
+  %195 = insertelement <8 x i8> %194, i8 %187, i64 6
+  %196 = insertelement <8 x i8> %195, i8 %188, i64 7
+  %197 = trunc <8 x i8> %196 to <8 x i1>
+  %198 = xor <8 x i1> %197, splat (i1 true)
+  %199 = or <8 x i1> %vec.phi3101, %198
+  %.fr3194 = freeze <8 x i1> %199                 ; 2 uses
+  %index.next3110 = add nuw i64 %index3100, 8     ; 2 uses
+  %200 = icmp eq i64 %index.next3110, %n.vec3099
+  br i1 %200, label %vec.epilog.middle.block, label %vec.epilog.vector.body, !llvm.loop !13
+
+vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.body
+  %201 = bitcast <8 x i1> %.fr3194 to i8
+  %.not3195 = icmp eq i8 %201, 0
+  %rdx.select3111 = zext i1 %.not3195 to i8       ; 2 uses
+  %cmp.n3112 = icmp eq i64 %n.vec3099, %15
+  br i1 %cmp.n3112, label %._crit_edge2194, label %.lr.ph2193.preheader
+
+.lr.ph2193.preheader:                             ; preds = %iter.check, %vector.scevcheck, %vec.epilog.iter.check, %vec.epilog.middle.block
+  %.013672192.ph = phi i8 [ 0, %iter.check ], [ 0, %vector.scevcheck ], [ %22, %vec.epilog.iter.check ], [ %162, %vec.epilog.middle.block ]
+  %.01324.pn16232191.ph = phi ptr [ %.01324, %iter.check ], [ %.01324, %vector.scevcheck ], [ %24, %vec.epilog.iter.check ], [ %164, %vec.epilog.middle.block ]
+  %.013692190.ph = phi i8 [ 1, %iter.check ], [ 1, %vector.scevcheck ], [ %rdx.select, %vec.epilog.iter.check ], [ %rdx.select3111, %vec.epilog.middle.block ]
+  br label %.lr.ph2193
 
 ._crit_edge2194.thread:                           ; preds = %.preheader1925
   store i8 0, ptr %i.agc, align 1
@@ -1410,23 +1660,24 @@ bb.gi:                                            ; preds = %bb.gh
   %i.agy = add i32 %.01418, 1
   br label %bb.gk
 
-.lr.ph2193:                                       ; preds = %.preheader1925, %.lr.ph2193
-  %.013672192 = phi i8 [ %i.ahc, %.lr.ph2193 ], [ 0, %.preheader1925 ]
-  %.01324.pn16232191 = phi ptr [ %.01368, %.lr.ph2193 ], [ %.01324, %.preheader1925 ] ; 2 uses
-  %.013692190 = phi i8 [ %spec.select, %.lr.ph2193 ], [ 1, %.preheader1925 ]
+.lr.ph2193:                                       ; preds = %.lr.ph2193.preheader, %.lr.ph2193
+  %.013672192 = phi i8 [ %i.ahc, %.lr.ph2193 ], [ %.013672192.ph, %.lr.ph2193.preheader ]
+  %.01324.pn16232191 = phi ptr [ %.01368, %.lr.ph2193 ], [ %.01324.pn16232191.ph, %.lr.ph2193.preheader ] ; 2 uses
+  %.013692190 = phi i8 [ %spec.select, %.lr.ph2193 ], [ %.013692190.ph, %.lr.ph2193.preheader ]
   %.01368 = getelementptr i8, ptr %.01324.pn16232191, i64 80
   %i.agz = getelementptr i8, ptr %.01324.pn16232191, i64 104
-  %i.aha = load i8, ptr %i.agz, align 8, !range !21, !noundef !22
+  %i.aha = load i8, ptr %i.agz, align 8, !range !25, !noundef !26
   %i.ahb = trunc nuw i8 %i.aha to i1
-  %spec.select = select i1 %i.ahb, i8 %.013692190, i8 0 ; 3 uses
+  %spec.select = select i1 %i.ahb, i8 %.013692190, i8 0 ; 2 uses
   %i.ahc = add i8 %.013672192, 1                  ; 2 uses
   %i.ahd = zext i8 %i.ahc to i16
   %i.ahe = icmp ugt i16 %i.agu, %i.ahd
-  br i1 %i.ahe, label %.lr.ph2193, label %._crit_edge2194, !llvm.loop !12
+  br i1 %i.ahe, label %.lr.ph2193, label %._crit_edge2194, !llvm.loop !14
 
-._crit_edge2194:                                  ; preds = %.lr.ph2193
-  %i.ahf = icmp eq i8 %spec.select, 0
-  %i.ahg = xor i8 %spec.select, 1
+._crit_edge2194:                                  ; preds = %.lr.ph2193, %vec.epilog.middle.block, %middle.block
+  %spec.select.lcssa = phi i8 [ %rdx.select3111, %vec.epilog.middle.block ], [ %rdx.select, %middle.block ], [ %spec.select, %.lr.ph2193 ] ; 2 uses
+  %i.ahf = icmp eq i8 %spec.select.lcssa, 0
+  %i.ahg = xor i8 %spec.select.lcssa, 1
   store i8 %i.ahg, ptr %i.agc, align 1
   %i.ahh = add i32 %.01418, 1                     ; 2 uses
   br i1 %i.ahf, label %bb.gk, label %bb.gj
@@ -1493,9 +1744,259 @@ bb.gn:                                            ; preds = %tvb_get_masked_bits
 
 .preheader1926:                                   ; preds = %bb.gn
   %i.ain = getelementptr i8, ptr %.01324, i64 2
-  %i.aio = load i16, ptr %i.ain, align 2          ; 2 uses
+  %i.aio = load i16, ptr %i.ain, align 2          ; 6 uses
   %i.aip = icmp sgt i16 %i.aio, 0
-  br i1 %i.aip, label %.lr.ph2187, label %._crit_edge2188.thread
+  br i1 %i.aip, label %iter.check3162, label %._crit_edge2188.thread
+
+iter.check3162:                                   ; preds = %.preheader1926
+  %202 = zext nneg i16 %i.aio to i64              ; 5 uses
+  %min.iters.check3116 = icmp ult i16 %i.aio, 8
+  br i1 %min.iters.check3116, label %.lr.ph2187.preheader, label %vector.scevcheck3115
+
+vector.scevcheck3115:                             ; preds = %iter.check3162
+  %203 = add nsw i16 %i.aio, -1                   ; 2 uses
+  %204 = and i16 %203, 255
+  %205 = icmp eq i16 %204, 255
+  %206 = icmp ugt i16 %203, 255
+  %207 = or i1 %205, %206
+  br i1 %207, label %.lr.ph2187.preheader, label %vector.main.loop.iter.check3117
+
+vector.main.loop.iter.check3117:                  ; preds = %vector.scevcheck3115
+  %min.iters.check3118 = icmp ult i16 %i.aio, 32
+  br i1 %min.iters.check3118, label %vec.epilog.ph3166, label %vector.ph3119
+
+vector.ph3119:                                    ; preds = %vector.main.loop.iter.check3117
+  %208 = and i64 %202, 24
+  %n.vec3120 = and i64 %202, 480                  ; 5 uses
+  %209 = trunc i64 %n.vec3120 to i8
+  %210 = mul nuw nsw i64 %n.vec3120, 80
+  %211 = getelementptr i8, ptr %.01324, i64 %210
+  br label %vector.body3121
+
+vector.body3121:                                  ; preds = %vector.ph3119, %vector.body3121
+  %index3122 = phi i64 [ 0, %vector.ph3119 ], [ %index.next3157, %vector.body3121 ] ; 2 uses
+  %vec.phi3123 = phi <16 x i1> [ zeroinitializer, %vector.ph3119 ], [ %344, %vector.body3121 ]
+  %vec.phi3124 = phi <16 x i1> [ zeroinitializer, %vector.ph3119 ], [ %345, %vector.body3121 ]
+  %212 = mul i64 %index3122, 80                   ; 32 uses
+  %next.gep3125 = getelementptr i8, ptr %.01324, i64 %212
+  %213 = getelementptr i8, ptr %.01324, i64 %212
+  %214 = getelementptr i8, ptr %.01324, i64 %212
+  %215 = getelementptr i8, ptr %.01324, i64 %212
+  %216 = getelementptr i8, ptr %.01324, i64 %212
+  %217 = getelementptr i8, ptr %.01324, i64 %212
+  %218 = getelementptr i8, ptr %.01324, i64 %212
+  %219 = getelementptr i8, ptr %.01324, i64 %212
+  %220 = getelementptr i8, ptr %.01324, i64 %212
+  %221 = getelementptr i8, ptr %.01324, i64 %212
+  %222 = getelementptr i8, ptr %.01324, i64 %212
+  %223 = getelementptr i8, ptr %.01324, i64 %212
+  %224 = getelementptr i8, ptr %.01324, i64 %212
+  %225 = getelementptr i8, ptr %.01324, i64 %212
+  %226 = getelementptr i8, ptr %.01324, i64 %212
+  %227 = getelementptr i8, ptr %.01324, i64 %212
+  %228 = getelementptr i8, ptr %.01324, i64 %212
+  %229 = getelementptr i8, ptr %.01324, i64 %212
+  %230 = getelementptr i8, ptr %.01324, i64 %212
+  %231 = getelementptr i8, ptr %.01324, i64 %212
+  %232 = getelementptr i8, ptr %.01324, i64 %212
+  %233 = getelementptr i8, ptr %.01324, i64 %212
+  %234 = getelementptr i8, ptr %.01324, i64 %212
+  %235 = getelementptr i8, ptr %.01324, i64 %212
+  %236 = getelementptr i8, ptr %.01324, i64 %212
+  %237 = getelementptr i8, ptr %.01324, i64 %212
+  %238 = getelementptr i8, ptr %.01324, i64 %212
+  %239 = getelementptr i8, ptr %.01324, i64 %212
+  %240 = getelementptr i8, ptr %.01324, i64 %212
+  %241 = getelementptr i8, ptr %.01324, i64 %212
+  %242 = getelementptr i8, ptr %.01324, i64 %212
+  %243 = getelementptr i8, ptr %.01324, i64 %212
+  %244 = getelementptr i8, ptr %next.gep3125, i64 104
+  %245 = getelementptr i8, ptr %213, i64 184
+  %246 = getelementptr i8, ptr %214, i64 264
+  %247 = getelementptr i8, ptr %215, i64 344
+  %248 = getelementptr i8, ptr %216, i64 424
+  %249 = getelementptr i8, ptr %217, i64 504
+  %250 = getelementptr i8, ptr %218, i64 584
+  %251 = getelementptr i8, ptr %219, i64 664
+  %252 = getelementptr i8, ptr %220, i64 744
+  %253 = getelementptr i8, ptr %221, i64 824
+  %254 = getelementptr i8, ptr %222, i64 904
+  %255 = getelementptr i8, ptr %223, i64 984
+  %256 = getelementptr i8, ptr %224, i64 1064
+  %257 = getelementptr i8, ptr %225, i64 1144
+  %258 = getelementptr i8, ptr %226, i64 1224
+  %259 = getelementptr i8, ptr %227, i64 1304
+  %260 = getelementptr i8, ptr %228, i64 1384
+  %261 = getelementptr i8, ptr %229, i64 1464
+  %262 = getelementptr i8, ptr %230, i64 1544
+  %263 = getelementptr i8, ptr %231, i64 1624
+  %264 = getelementptr i8, ptr %232, i64 1704
+  %265 = getelementptr i8, ptr %233, i64 1784
+  %266 = getelementptr i8, ptr %234, i64 1864
+  %267 = getelementptr i8, ptr %235, i64 1944
+  %268 = getelementptr i8, ptr %236, i64 2024
+  %269 = getelementptr i8, ptr %237, i64 2104
+  %270 = getelementptr i8, ptr %238, i64 2184
+  %271 = getelementptr i8, ptr %239, i64 2264
+  %272 = getelementptr i8, ptr %240, i64 2344
+  %273 = getelementptr i8, ptr %241, i64 2424
+  %274 = getelementptr i8, ptr %242, i64 2504
+  %275 = getelementptr i8, ptr %243, i64 2584
+  %276 = load i8, ptr %244, align 8
+  %277 = load i8, ptr %245, align 8
+  %278 = load i8, ptr %246, align 8
+  %279 = load i8, ptr %247, align 8
+  %280 = load i8, ptr %248, align 8
+  %281 = load i8, ptr %249, align 8
+  %282 = load i8, ptr %250, align 8
+  %283 = load i8, ptr %251, align 8
+  %284 = load i8, ptr %252, align 8
+  %285 = load i8, ptr %253, align 8
+  %286 = load i8, ptr %254, align 8
+  %287 = load i8, ptr %255, align 8
+  %288 = load i8, ptr %256, align 8
+  %289 = load i8, ptr %257, align 8
+  %290 = load i8, ptr %258, align 8
+  %291 = load i8, ptr %259, align 8
+  %292 = insertelement <16 x i8> poison, i8 %276, i64 0
+  %293 = insertelement <16 x i8> %292, i8 %277, i64 1
+  %294 = insertelement <16 x i8> %293, i8 %278, i64 2
+  %295 = insertelement <16 x i8> %294, i8 %279, i64 3
+  %296 = insertelement <16 x i8> %295, i8 %280, i64 4
+  %297 = insertelement <16 x i8> %296, i8 %281, i64 5
+  %298 = insertelement <16 x i8> %297, i8 %282, i64 6
+  %299 = insertelement <16 x i8> %298, i8 %283, i64 7
+  %300 = insertelement <16 x i8> %299, i8 %284, i64 8
+  %301 = insertelement <16 x i8> %300, i8 %285, i64 9
+  %302 = insertelement <16 x i8> %301, i8 %286, i64 10
+  %303 = insertelement <16 x i8> %302, i8 %287, i64 11
+  %304 = insertelement <16 x i8> %303, i8 %288, i64 12
+  %305 = insertelement <16 x i8> %304, i8 %289, i64 13
+  %306 = insertelement <16 x i8> %305, i8 %290, i64 14
+  %307 = insertelement <16 x i8> %306, i8 %291, i64 15
+  %308 = load i8, ptr %260, align 8
+  %309 = load i8, ptr %261, align 8
+  %310 = load i8, ptr %262, align 8
+  %311 = load i8, ptr %263, align 8
+  %312 = load i8, ptr %264, align 8
+  %313 = load i8, ptr %265, align 8
+  %314 = load i8, ptr %266, align 8
+  %315 = load i8, ptr %267, align 8
+  %316 = load i8, ptr %268, align 8
+  %317 = load i8, ptr %269, align 8
+  %318 = load i8, ptr %270, align 8
+  %319 = load i8, ptr %271, align 8
+  %320 = load i8, ptr %272, align 8
+  %321 = load i8, ptr %273, align 8
+  %322 = load i8, ptr %274, align 8
+  %323 = load i8, ptr %275, align 8
+  %324 = insertelement <16 x i8> poison, i8 %308, i64 0
+  %325 = insertelement <16 x i8> %324, i8 %309, i64 1
+  %326 = insertelement <16 x i8> %325, i8 %310, i64 2
+  %327 = insertelement <16 x i8> %326, i8 %311, i64 3
+  %328 = insertelement <16 x i8> %327, i8 %312, i64 4
+  %329 = insertelement <16 x i8> %328, i8 %313, i64 5
+  %330 = insertelement <16 x i8> %329, i8 %314, i64 6
+  %331 = insertelement <16 x i8> %330, i8 %315, i64 7
+  %332 = insertelement <16 x i8> %331, i8 %316, i64 8
+  %333 = insertelement <16 x i8> %332, i8 %317, i64 9
+  %334 = insertelement <16 x i8> %333, i8 %318, i64 10
+  %335 = insertelement <16 x i8> %334, i8 %319, i64 11
+  %336 = insertelement <16 x i8> %335, i8 %320, i64 12
+  %337 = insertelement <16 x i8> %336, i8 %321, i64 13
+  %338 = insertelement <16 x i8> %337, i8 %322, i64 14
+  %339 = insertelement <16 x i8> %338, i8 %323, i64 15
+  %340 = trunc <16 x i8> %307 to <16 x i1>
+  %341 = xor <16 x i1> %340, splat (i1 true)
+  %342 = trunc <16 x i8> %339 to <16 x i1>
+  %343 = xor <16 x i1> %342, splat (i1 true)
+  %344 = or <16 x i1> %vec.phi3123, %341          ; 2 uses
+  %345 = or <16 x i1> %vec.phi3124, %343          ; 2 uses
+  %index.next3157 = add nuw i64 %index3122, 32    ; 2 uses
+  %346 = icmp eq i64 %index.next3157, %n.vec3120
+  br i1 %346, label %middle.block3158, label %vector.body3121, !llvm.loop !15
+
+middle.block3158:                                 ; preds = %vector.body3121
+  %bin.rdx3159 = or <16 x i1> %345, %344
+  %bin.rdx3159.fr = freeze <16 x i1> %bin.rdx3159
+  %347 = bitcast <16 x i1> %bin.rdx3159.fr to i16
+  %.not3190 = icmp eq i16 %347, 0
+  %rdx.select3160 = zext i1 %.not3190 to i8       ; 3 uses
+  %cmp.n3161 = icmp eq i64 %n.vec3120, %202
+  br i1 %cmp.n3161, label %._crit_edge2188, label %vec.epilog.iter.check3163
+
+vec.epilog.iter.check3163:                        ; preds = %middle.block3158
+  %min.epilog.iters.check3165 = icmp eq i64 %208, 0
+  br i1 %min.epilog.iters.check3165, label %.lr.ph2187.preheader, label %vec.epilog.ph3166, !prof !30
+
+vec.epilog.ph3166:                                ; preds = %vector.main.loop.iter.check3117, %vec.epilog.iter.check3163
+  %vec.epilog.resume.val3167 = phi i64 [ %n.vec3120, %vec.epilog.iter.check3163 ], [ 0, %vector.main.loop.iter.check3117 ]
+  %bc.merge.rdx3168 = phi i8 [ %rdx.select3160, %vec.epilog.iter.check3163 ], [ 1, %vector.main.loop.iter.check3117 ]
+  %n.vec3169 = and i64 %202, 504                  ; 4 uses
+  %348 = icmp eq i8 %bc.merge.rdx3168, 0
+  %broadcast.splatinsert3170 = insertelement <8 x i1> poison, i1 %348, i64 0
+  %broadcast.splat3171 = shufflevector <8 x i1> %broadcast.splatinsert3170, <8 x i1> poison, <8 x i32> zeroinitializer
+  %349 = trunc i64 %n.vec3169 to i8
+  %350 = mul nuw nsw i64 %n.vec3169, 80
+  %351 = getelementptr i8, ptr %.01324, i64 %350
+  br label %vec.epilog.vector.body3172
+
+vec.epilog.vector.body3172:                       ; preds = %vec.epilog.vector.body3172, %vec.epilog.ph3166
+  %index3173 = phi i64 [ %vec.epilog.resume.val3167, %vec.epilog.ph3166 ], [ %index.next3183, %vec.epilog.vector.body3172 ] ; 2 uses
+  %vec.phi3174 = phi <8 x i1> [ %broadcast.splat3171, %vec.epilog.ph3166 ], [ %.fr3191, %vec.epilog.vector.body3172 ]
+  %352 = mul i64 %index3173, 80                   ; 8 uses
+  %next.gep3175 = getelementptr i8, ptr %.01324, i64 %352
+  %353 = getelementptr i8, ptr %.01324, i64 %352
+  %354 = getelementptr i8, ptr %.01324, i64 %352
+  %355 = getelementptr i8, ptr %.01324, i64 %352
+  %356 = getelementptr i8, ptr %.01324, i64 %352
+  %357 = getelementptr i8, ptr %.01324, i64 %352
+  %358 = getelementptr i8, ptr %.01324, i64 %352
+  %359 = getelementptr i8, ptr %.01324, i64 %352
+  %360 = getelementptr i8, ptr %next.gep3175, i64 104
+  %361 = getelementptr i8, ptr %353, i64 184
+  %362 = getelementptr i8, ptr %354, i64 264
+  %363 = getelementptr i8, ptr %355, i64 344
+  %364 = getelementptr i8, ptr %356, i64 424
+  %365 = getelementptr i8, ptr %357, i64 504
+  %366 = getelementptr i8, ptr %358, i64 584
+  %367 = getelementptr i8, ptr %359, i64 664
+  %368 = load i8, ptr %360, align 8
+  %369 = load i8, ptr %361, align 8
+  %370 = load i8, ptr %362, align 8
+  %371 = load i8, ptr %363, align 8
+  %372 = load i8, ptr %364, align 8
+  %373 = load i8, ptr %365, align 8
+  %374 = load i8, ptr %366, align 8
+  %375 = load i8, ptr %367, align 8
+  %376 = insertelement <8 x i8> poison, i8 %368, i64 0
+  %377 = insertelement <8 x i8> %376, i8 %369, i64 1
+  %378 = insertelement <8 x i8> %377, i8 %370, i64 2
+  %379 = insertelement <8 x i8> %378, i8 %371, i64 3
+  %380 = insertelement <8 x i8> %379, i8 %372, i64 4
+  %381 = insertelement <8 x i8> %380, i8 %373, i64 5
+  %382 = insertelement <8 x i8> %381, i8 %374, i64 6
+  %383 = insertelement <8 x i8> %382, i8 %375, i64 7
+  %384 = trunc <8 x i8> %383 to <8 x i1>
+  %385 = xor <8 x i1> %384, splat (i1 true)
+  %386 = or <8 x i1> %vec.phi3174, %385
+  %.fr3191 = freeze <8 x i1> %386                 ; 2 uses
+  %index.next3183 = add nuw i64 %index3173, 8     ; 2 uses
+  %387 = icmp eq i64 %index.next3183, %n.vec3169
+  br i1 %387, label %vec.epilog.middle.block3184, label %vec.epilog.vector.body3172, !llvm.loop !16
+
+vec.epilog.middle.block3184:                      ; preds = %vec.epilog.vector.body3172
+  %388 = bitcast <8 x i1> %.fr3191 to i8
+  %.not3192 = icmp eq i8 %388, 0
+  %rdx.select3185 = zext i1 %.not3192 to i8       ; 2 uses
+  %cmp.n3186 = icmp eq i64 %n.vec3169, %202
+  br i1 %cmp.n3186, label %._crit_edge2188, label %.lr.ph2187.preheader
+
+.lr.ph2187.preheader:                             ; preds = %iter.check3162, %vector.scevcheck3115, %vec.epilog.iter.check3163, %vec.epilog.middle.block3184
+  %.013622186.ph = phi i8 [ 0, %iter.check3162 ], [ 0, %vector.scevcheck3115 ], [ %209, %vec.epilog.iter.check3163 ], [ %349, %vec.epilog.middle.block3184 ]
+  %.01324.pn2185.ph = phi ptr [ %.01324, %iter.check3162 ], [ %.01324, %vector.scevcheck3115 ], [ %211, %vec.epilog.iter.check3163 ], [ %351, %vec.epilog.middle.block3184 ]
+  %.013642184.ph = phi i8 [ 1, %iter.check3162 ], [ 1, %vector.scevcheck3115 ], [ %rdx.select3160, %vec.epilog.iter.check3163 ], [ %rdx.select3185, %vec.epilog.middle.block3184 ]
+  br label %.lr.ph2187
 
 ._crit_edge2188.thread:                           ; preds = %.preheader1926
   store i8 0, ptr %i.ahq, align 1
@@ -1508,23 +2009,24 @@ bb.gn:                                            ; preds = %tvb_get_masked_bits
   %i.ais = add i32 %.01418, 1
   br label %bb.gp
 
-.lr.ph2187:                                       ; preds = %.preheader1926, %.lr.ph2187
-  %.013622186 = phi i8 [ %i.aiw, %.lr.ph2187 ], [ 0, %.preheader1926 ]
-  %.01324.pn2185 = phi ptr [ %.01363, %.lr.ph2187 ], [ %.01324, %.preheader1926 ] ; 2 uses
-  %.013642184 = phi i8 [ %spec.select1653, %.lr.ph2187 ], [ 1, %.preheader1926 ]
+.lr.ph2187:                                       ; preds = %.lr.ph2187.preheader, %.lr.ph2187
+  %.013622186 = phi i8 [ %i.aiw, %.lr.ph2187 ], [ %.013622186.ph, %.lr.ph2187.preheader ]
+  %.01324.pn2185 = phi ptr [ %.01363, %.lr.ph2187 ], [ %.01324.pn2185.ph, %.lr.ph2187.preheader ] ; 2 uses
+  %.013642184 = phi i8 [ %spec.select1653, %.lr.ph2187 ], [ %.013642184.ph, %.lr.ph2187.preheader ]
   %.01363 = getelementptr i8, ptr %.01324.pn2185, i64 80
   %i.ait = getelementptr i8, ptr %.01324.pn2185, i64 104
-  %i.aiu = load i8, ptr %i.ait, align 8, !range !21, !noundef !22
+  %i.aiu = load i8, ptr %i.ait, align 8, !range !25, !noundef !26
   %i.aiv = trunc nuw i8 %i.aiu to i1
-  %spec.select1653 = select i1 %i.aiv, i8 %.013642184, i8 0 ; 3 uses
+  %spec.select1653 = select i1 %i.aiv, i8 %.013642184, i8 0 ; 2 uses
   %i.aiw = add i8 %.013622186, 1                  ; 2 uses
   %i.aix = zext i8 %i.aiw to i16
   %i.aiy = icmp ugt i16 %i.aio, %i.aix
-  br i1 %i.aiy, label %.lr.ph2187, label %._crit_edge2188, !llvm.loop !13
+  br i1 %i.aiy, label %.lr.ph2187, label %._crit_edge2188, !llvm.loop !17
 
-._crit_edge2188:                                  ; preds = %.lr.ph2187
-  %i.aiz = icmp eq i8 %spec.select1653, 0
-  %i.aja = xor i8 %spec.select1653, 1
+._crit_edge2188:                                  ; preds = %.lr.ph2187, %vec.epilog.middle.block3184, %middle.block3158
+  %spec.select1653.lcssa = phi i8 [ %rdx.select3185, %vec.epilog.middle.block3184 ], [ %rdx.select3160, %middle.block3158 ], [ %spec.select1653, %.lr.ph2187 ] ; 2 uses
+  %i.aiz = icmp eq i8 %spec.select1653.lcssa, 0
+  %i.aja = xor i8 %spec.select1653.lcssa, 1
   store i8 %i.aja, ptr %i.ahq, align 1
   %i.ajb = add i32 %.01418, 1                     ; 2 uses
   br i1 %i.aiz, label %bb.gp, label %bb.go
@@ -1586,7 +2088,7 @@ bb.gt:                                            ; preds = %bb.gs
   %i.akg = add nsw i16 %.01361, -1
   %i.akh = add nsw i32 %.381416, -1
   %i.aki = icmp slt i32 %.381416, 1
-  br i1 %i.aki, label %bb.gu, label %bb.gs, !llvm.loop !14
+  br i1 %i.aki, label %bb.gu, label %bb.gs, !llvm.loop !18
 
 bb.gu:                                            ; preds = %bb.gt
   %i.akj = load ptr, ptr %i.p, align 8
@@ -1722,7 +2224,7 @@ bb.hj:                                            ; preds = %.lr.ph2180, %bb.hj
   %i.amx = add i32 %.01360, %.4614642177          ; 3 uses
   %i.amy = sub nsw i32 %.422178, %.01360          ; 3 uses
   %i.amz = icmp sgt i32 %i.amy, 0
-  br i1 %i.amz, label %bb.hj, label %._crit_edge2181, !llvm.loop !15
+  br i1 %i.amz, label %bb.hj, label %._crit_edge2181, !llvm.loop !19
 
 ._crit_edge2181:                                  ; preds = %bb.hj
   %.not1914 = icmp eq i32 %i.amy, 0
@@ -1779,7 +2281,7 @@ bb.ho:                                            ; preds = %bb.hn
   %i.anz = add nsw i16 %.01359, -1
   %i.aoa = add nsw i32 %.44, -8
   %i.aob = icmp slt i32 %.44, 8
-  br i1 %i.aob, label %bb.hp, label %bb.hn, !llvm.loop !16
+  br i1 %i.aob, label %bb.hp, label %bb.hn, !llvm.loop !20
 
 bb.hp:                                            ; preds = %bb.ho
   %i.aoc = load ptr, ptr %i.p, align 8
@@ -1862,7 +2364,7 @@ bb.hw:                                            ; preds = %bb.ht
   %i.apn = sub i32 %i.aox, %i.aor                 ; 2 uses
   %i.apo = call zeroext i8 @tvb_get_bits8(ptr noundef %3, i32 noundef %i.apm, i32 noundef 1)
   %.not1913 = icmp eq i8 %i.apo, 0
-  br i1 %.not1913, label %._crit_edge, label %bb.ht, !llvm.loop !17
+  br i1 %.not1913, label %._crit_edge, label %bb.ht, !llvm.loop !21
 
 ._crit_edge:                                      ; preds = %bb.hw, %bb.hs
   %.511469.lcssa = phi i32 [ %.01418, %bb.hs ], [ %i.apm, %bb.hw ] ; 2 uses
@@ -1968,7 +2470,7 @@ bb.ie:                                            ; preds = %bb.ic
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #7
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #7
   %i.arp = icmp slt i32 %i.aro, 0
-  br i1 %i.arp, label %bb.if, label %bb.hy, !llvm.loop !18
+  br i1 %i.arp, label %bb.if, label %bb.hy, !llvm.loop !22
 
 bb.if:                                            ; preds = %bb.ie
   %i.arq = load ptr, ptr %i.p, align 8
@@ -2101,7 +2603,7 @@ bb.ir:                                            ; preds = %bb.io
   %.0.i1706 = xor i1 %.not.i1705, %i.aua
   %i.aub = add i32 %i.atf, 1                      ; 2 uses
   %i.auc = add nsw i32 %i.atj, -1                 ; 2 uses
-  br i1 %.0.i1706, label %bb.ik, label %bb.is, !llvm.loop !19
+  br i1 %.0.i1706, label %bb.ik, label %bb.is, !llvm.loop !23
 
 .thread1897:                                      ; preds = %bb.in, %ProcessError.exit1702, %ProcessError.exit1704
   %.36.ph = phi i16 [ -8, %ProcessError.exit1702 ], [ -5, %ProcessError.exit1704 ], [ %i.atb, %bb.in ]
@@ -2242,7 +2744,7 @@ bb.ji:                                            ; preds = %bb.d
   %.55 = phi i32 [ %i.bl, %bb.j ], [ %.01378, %bb.k ], [ %.11379, %bb.ae ], [ %i.ge, %bb.ap ], [ %i.ik, %bb.az ], [ %.01378, %.thread1735 ], [ %i.kp, %bb.bk ], [ %i.lh, %bb.ca ], [ %.61384.lcssa, %.thread1754 ], [ %.91387, %bb.co ], [ %.111389, %.thread1764 ], [ %.1713952566, %.critedge ], [ %.201398, %.thread1778 ], [ %i.afw, %bb.ge ], [ %i.awf, %bb.jf ], [ %.361414, %bb.gk ], [ %.371415, %bb.gp ], [ %.381416, %.thread1852 ], [ %.40, %.thread1857 ], [ 0, %.thread1863 ], [ %.45, %.thread1867 ], [ %i.apu, %._crit_edge ], [ %i.arx, %bb.ih ], [ %i.auc, %bb.is ], [ %i.avp, %bb.je ], [ %.321410, %.thread1828 ], [ %i.we, %bb.dx ], [ %.271405.lcssa, %.thread1819 ], [ %i.aan, %.loopexit ], [ %i.zx, %bb.ex ], [ %i.zg, %bb.es ], [ %i.xj, %bb.ei ], [ %i.vj, %bb.dy ], [ %i.vj, %bb.fs ], [ %i.adp, %bb.ft ] ; 2 uses
   %.301354 = phi ptr [ %i.bk, %bb.j ], [ %i.br, %bb.k ], [ %i.du, %bb.ae ], [ %i.gg, %bb.ap ], [ %i.im, %bb.az ], [ %i.jt, %.thread1735 ], [ %i.kr, %bb.bk ], [ %i.mo, %bb.ca ], [ %i.nx, %.thread1754 ], [ %i.oy, %bb.co ], [ %i.py, %.thread1764 ], [ %i.sg, %.critedge ], [ %i.tw, %.thread1778 ], [ %i.afy, %bb.ge ], [ %i.awg, %bb.jf ], [ %.201344, %bb.gk ], [ %.221346, %bb.gp ], [ %i.ako, %.thread1852 ], [ %i.amk, %.thread1857 ], [ %i.anb, %.thread1863 ], [ %i.aoh, %.thread1867 ], [ %i.aqb, %._crit_edge ], [ %i.asc, %bb.ih ], [ %i.auh, %bb.is ], [ %i.avr, %bb.je ], [ %i.uc, %.thread1828 ], [ %i.uc, %bb.dx ], [ %i.uc, %.thread1819 ], [ %i.uc, %.loopexit ], [ %i.uc, %bb.ex ], [ %i.uc, %bb.es ], [ %i.uc, %bb.ei ], [ %i.uc, %bb.dy ], [ %i.uc, %bb.fs ], [ %i.uc, %bb.ft ] ; 3 uses
   %i.awl = icmp sgt i32 %.55, -1
-  br i1 %i.awl, label %bb.d, label %bb.jj, !llvm.loop !20
+  br i1 %i.awl, label %bb.d, label %bb.jj, !llvm.loop !24
 
 bb.jj:                                            ; preds = %.thread1835
   %i.awm = load ptr, ptr %i.p, align 8
@@ -2466,22 +2968,29 @@ attributes #8 = { noreturn }
 !3 = !{i32 8, !"PIC Level", i32 2}
 !4 = !{i32 7, !"uwtable", i32 2}
 !5 = !{!"Ubuntu clang version 24.0.0 (++20260805082234+d31b11c260ae-1~exp1~20260805082243.1767)"}
-!6 = distinct !{!6, !23}
-!7 = distinct !{!7, !23}
-!8 = distinct !{!8, !23}
-!9 = distinct !{!9, !23}
-!10 = distinct !{!10, !23}
-!11 = distinct !{!11, !23}
-!12 = distinct !{!12, !23}
-!13 = distinct !{!13, !23}
-!14 = distinct !{!14, !23}
-!15 = distinct !{!15, !23}
-!16 = distinct !{!16, !23}
-!17 = distinct !{!17, !23}
-!18 = distinct !{!18, !23}
-!19 = distinct !{!19, !23}
-!20 = distinct !{!20, !23}
-!21 = !{i8 0, i8 2}
-!22 = !{}
-!23 = !{!"llvm.loop.mustprogress"}
+!6 = distinct !{!6, !27}
+!7 = distinct !{!7, !27}
+!8 = distinct !{!8, !27}
+!9 = distinct !{!9, !27}
+!10 = distinct !{!10, !27}
+!11 = distinct !{!11, !27}
+!12 = distinct !{!12, !27, !28, !29}
+!13 = distinct !{!13, !27, !28, !29}
+!14 = distinct !{!14, !27, !28}
+!15 = distinct !{!15, !27, !28, !29}
+!16 = distinct !{!16, !27, !28, !29}
+!17 = distinct !{!17, !27, !28}
+!18 = distinct !{!18, !27}
+!19 = distinct !{!19, !27}
+!20 = distinct !{!20, !27}
+!21 = distinct !{!21, !27}
+!22 = distinct !{!22, !27}
+!23 = distinct !{!23, !27}
+!24 = distinct !{!24, !27}
+!25 = !{i8 0, i8 2}
+!26 = !{}
+!27 = !{!"llvm.loop.mustprogress"}
+!28 = !{!"llvm.loop.isvectorized", i32 1}
+!29 = !{!"llvm.loop.unroll.runtime.disable"}
+!30 = !{!"branch_weights", i32 8, i32 24}
 end_hunk_2
