@@ -205,7 +205,7 @@ _ZN5Eigen8internal23check_size_for_overflowIiEEvm.exit.i.i.i.i.i318: ; preds = %
   unreachable
 
 .sink.split.i.i.i.i316:                           ; preds = %_ZN5Eigen8internal23check_size_for_overflowIiEEvm.exit.i.i.i.i.i318
-  %50 = ptrtoint ptr %i.go to i64
+  %50 = bitcast ptr %i.go to b64
   br label %bb.ab
 
 bb.aa:                                            ; preds = %.invoke.i319
@@ -214,7 +214,7 @@ bb.aa:                                            ; preds = %.invoke.i319
   br label %.body321
 
 bb.ab:                                            ; preds = %.sink.split.i.i.i.i316, %.thread1209
-  %storemerge = phi i64 [ 0, %.thread1209 ], [ %50, %.sink.split.i.i.i.i316 ]
+  %storemerge = phi b64 [ 0, %.thread1209 ], [ %50, %.sink.split.i.i.i.i316 ]
   %.0.lcssa.i.i.i.i.i302117111791221 = phi ptr [ null, %.thread1209 ], [ %scevgep.i.i.i.i.i300, %.sink.split.i.i.i.i316 ] ; 6 uses
   %.sink.i301114411881220 = phi ptr [ null, %.thread1209 ], [ %i.gc, %.sink.split.i.i.i.i316 ] ; 5 uses
   %.sroa.0896.0111711971219 = phi ptr [ null, %.thread1209 ], [ %i.gb, %.sink.split.i.i.i.i316 ] ; 10 uses
@@ -223,7 +223,7 @@ bb.ab:                                            ; preds = %.sink.split.i.i.i.i
   %.sroa.15912.09851072108812081216 = phi ptr [ null, %.thread1209 ], [ %i.fs, %.sink.split.i.i.i.i316 ] ; 5 uses
   %i.gs = phi ptr [ %i.fw, %.thread1209 ], [ %i.eo, %.sink.split.i.i.i.i316 ] ; 5 uses
   %i.gt = phi ptr [ %i.fv, %.thread1209 ], [ %i.en, %.sink.split.i.i.i.i316 ] ; 5 uses
-  store i64 %storemerge, ptr %40, align 8
+  store b64 %storemerge, ptr %40, align 8
   %i.gu = getelementptr inbounds nuw i8, ptr %40, i64 8
   store i64 %i.cr, ptr %i.gu, align 8, !tbaa !54
   call void @llvm.lifetime.start.p0(ptr nonnull %41) #22
@@ -626,7 +626,7 @@ _ZN5Eigen8internal23check_size_for_overflowIiEEvm.exit.i.i.i.i.i318: ; preds = %
   unreachable
 
 .sink.split.i.i.i.i316:                           ; preds = %_ZN5Eigen8internal23check_size_for_overflowIiEEvm.exit.i.i.i.i.i318
-  %50 = ptrtoint ptr %i.go to i64
+  %50 = bitcast ptr %i.go to b64
   br label %bb.ab
 
 bb.aa:                                            ; preds = %.invoke.i319
@@ -635,7 +635,7 @@ bb.aa:                                            ; preds = %.invoke.i319
   br label %.body321
 
 bb.ab:                                            ; preds = %.sink.split.i.i.i.i316, %.thread1210
-  %storemerge = phi i64 [ 0, %.thread1210 ], [ %50, %.sink.split.i.i.i.i316 ]
+  %storemerge = phi b64 [ 0, %.thread1210 ], [ %50, %.sink.split.i.i.i.i316 ]
   %.0.lcssa.i.i.i.i.i302117211801222 = phi ptr [ null, %.thread1210 ], [ %scevgep.i.i.i.i.i300, %.sink.split.i.i.i.i316 ] ; 6 uses
   %.sink.i301114511891221 = phi ptr [ null, %.thread1210 ], [ %i.gc, %.sink.split.i.i.i.i316 ] ; 5 uses
   %.sroa.0899.0111811981220 = phi ptr [ null, %.thread1210 ], [ %i.gb, %.sink.split.i.i.i.i316 ] ; 10 uses
@@ -644,7 +644,7 @@ bb.ab:                                            ; preds = %.sink.split.i.i.i.i
   %.sroa.15915.09861073108912091217 = phi ptr [ null, %.thread1210 ], [ %i.fs, %.sink.split.i.i.i.i316 ] ; 5 uses
   %i.gs = phi ptr [ %i.fw, %.thread1210 ], [ %i.eo, %.sink.split.i.i.i.i316 ] ; 5 uses
   %i.gt = phi ptr [ %i.fv, %.thread1210 ], [ %i.en, %.sink.split.i.i.i.i316 ] ; 5 uses
-  store i64 %storemerge, ptr %40, align 8
+  store b64 %storemerge, ptr %40, align 8
   %i.gu = getelementptr inbounds nuw i8, ptr %40, i64 8
   store i64 %i.cr, ptr %i.gu, align 8, !tbaa !54
   call void @llvm.lifetime.start.p0(ptr nonnull %41) #22

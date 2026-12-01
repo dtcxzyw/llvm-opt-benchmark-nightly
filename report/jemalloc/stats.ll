@@ -202,13 +202,13 @@ select.unfold._crit_edge.i:                       ; preds = %select.unfold.i, %b
 
 emitter_table_row.exit:                           ; preds = %emitter_col_init.exit209, %select.unfold._crit_edge.i
   store ptr @.str.354, ptr %i.ik, align 8, !tbaa !15
-  %i.js = load i64, ptr %i.w, align 8, !tbaa !14  ; 2 uses
+  %i.js = load i64, ptr %i.w, align 8             ; 2 uses
   %i.jt = icmp sgt i64 %i.js, -1                  ; 2 uses
-  %31 = inttoptr i64 %i.js to ptr
+  %31 = bitcast i64 %i.js to b64
   %spec.select = select i1 %i.jt, i32 7, i32 9
-  %spec.select588 = select i1 %i.jt, ptr %31, ptr @.str.355
+  %storemerge = select i1 %i.jt, b64 %31, b64 bitcast (ptr @.str.355 to b64)
   store i32 %spec.select, ptr %i.in, align 8, !tbaa !40
-  store ptr %spec.select588, ptr %i.io, align 8, !tbaa !15
+  store b64 %storemerge, ptr %i.io, align 8, !tbaa !15
   store i32 6, ptr %i.iq, align 8, !tbaa !40
   %i.ju = load i64, ptr %i.aa, align 8, !tbaa !14
   store i64 %i.ju, ptr %i.ir, align 8, !tbaa !15
@@ -251,13 +251,13 @@ select.unfold._crit_edge.i217:                    ; preds = %select.unfold.i212,
 
 emitter_table_row.exit218:                        ; preds = %emitter_table_row.exit, %select.unfold._crit_edge.i217
   store ptr @.str.356, ptr %i.ik, align 8, !tbaa !15
-  %i.kh = load i64, ptr %i.x, align 8, !tbaa !14  ; 2 uses
+  %i.kh = load i64, ptr %i.x, align 8             ; 2 uses
   %i.ki = icmp sgt i64 %i.kh, -1                  ; 2 uses
-  %32 = inttoptr i64 %i.kh to ptr
+  %32 = bitcast i64 %i.kh to b64
   %spec.select589 = select i1 %i.ki, i32 7, i32 9
-  %spec.select590 = select i1 %i.ki, ptr %32, ptr @.str.355
+  %storemerge151 = select i1 %i.ki, b64 %32, b64 bitcast (ptr @.str.355 to b64)
   store i32 %spec.select589, ptr %i.in, align 8, !tbaa !40
-  store ptr %spec.select590, ptr %i.io, align 8, !tbaa !15
+  store b64 %storemerge151, ptr %i.io, align 8, !tbaa !15
   store i32 6, ptr %i.iq, align 8, !tbaa !40
   %i.kj = load i64, ptr %i.ab, align 8, !tbaa !14
   store i64 %i.kj, ptr %i.ir, align 8, !tbaa !15

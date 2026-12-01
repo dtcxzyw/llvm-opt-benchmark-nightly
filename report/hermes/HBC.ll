@@ -205,12 +205,12 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %11 = load i64, ptr %9, align 8, !tbaa !875
+  %11 = load b64, ptr %9, align 8, !tbaa !875
   br label %_ZNSt10unique_ptrIN6hermes3hbc14BytecodeModuleESt14default_deleteIS2_EED2Ev.exit
 
 _ZNSt10unique_ptrIN6hermes3hbc14BytecodeModuleESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZNSt10unique_ptrIN6hermes3hbc14BCProviderBaseESt14default_deleteIS2_EED2Ev.exit, %bb.f
-  %storemerge = phi i64 [ %11, %bb.f ], [ 0, %_ZNSt10unique_ptrIN6hermes3hbc14BCProviderBaseESt14default_deleteIS2_EED2Ev.exit ]
-  store i64 %storemerge, ptr %0, align 8, !tbaa !875
+  %storemerge = phi b64 [ %11, %bb.f ], [ 0, %_ZNSt10unique_ptrIN6hermes3hbc14BCProviderBaseESt14default_deleteIS2_EED2Ev.exit ]
+  store b64 %storemerge, ptr %0, align 8, !tbaa !875
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #18
   ret void
 }

@@ -205,17 +205,16 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 1040
-  %5 = load i64, ptr %i.j, align 8
+  %5 = load ptr, ptr %i.j, align 8
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
   %i.k = tail call ptr @_ZN2v88internal6maglev19MaglevCodeGenerator26GenerateDeoptimizationDataEPNS0_12LocalIsolateE(ptr noundef nonnull align 8 dereferenceable(1104) %0, ptr noundef %1)
-  %6 = ptrtoint ptr %i.k to i64
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.c, %bb.d
-  %storemerge = phi i64 [ %5, %bb.c ], [ %6, %bb.d ] ; 2 uses
-  %i.l = icmp eq i64 %storemerge, 0
+  %6 = phi ptr [ %5, %bb.c ], [ %i.k, %bb.d ]     ; 2 uses
+  %i.l = icmp eq ptr %6, null
   br i1 %i.l, label %bb.f, label %bb.g, !prof !36
 
 bb.f:                                             ; preds = %bb.e
@@ -252,7 +251,8 @@ bb.g:                                             ; preds = %bb.e
   %i.ae = getelementptr inbounds nuw i8, ptr %4, i64 104
   store i16 %i.ad, ptr %i.ae, align 8
   %i.af = getelementptr inbounds nuw i8, ptr %4, i64 72
-  store i64 %storemerge, ptr %i.af, align 8
+  %7 = ptrtoint ptr %6 to i64
+  store i64 %7, ptr %i.af, align 8
   %i.ag = getelementptr inbounds nuw i8, ptr %4, i64 64
   %i.ah = ptrtoint ptr %i.e to i64
   store i64 %i.ah, ptr %i.ag, align 8

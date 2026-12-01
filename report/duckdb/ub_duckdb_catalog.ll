@@ -204,29 +204,26 @@ _ZNSt11unique_lockISt5mutexE6unlockEv.exit:       ; preds = %bb.f, %bb.g
   call void %i.t(ptr dead_on_unwind nonnull writable sret(%"class.duckdb::unique_ptr") align 8 %4, ptr noundef nonnull align 8 dereferenceable(17) %i.q, ptr noundef nonnull byval(%"struct.duckdb::CatalogTransaction") align 8 %1, ptr noundef nonnull align 8 dereferenceable(32) %2)
   %i.u = load ptr, ptr %3, align 8, !tbaa !623    ; 2 uses
   %.not.i14 = icmp eq ptr %i.u, null
-  br i1 %.not.i14, label %.invoke, label %bb.h
-
-.invoke:                                          ; preds = %bb.i, %bb.h, %_ZNSt11unique_lockISt5mutexE6unlockEv.exit, %bb.o
-  %6 = phi i32 [ 1, %bb.o ], [ 1, %_ZNSt11unique_lockISt5mutexE6unlockEv.exit ], [ 35, %bb.h ], [ %i.x, %bb.i ]
-  invoke void @_ZSt20__throw_system_errori(i32 noundef %6) #36
-          to label %.cont unwind label %7
-
-.cont:                                            ; preds = %.invoke
-  unreachable
+  br i1 %.not.i14, label %.invoke44, label %bb.h
 
 bb.h:                                             ; preds = %_ZNSt11unique_lockISt5mutexE6unlockEv.exit
   %i.v = load i8, ptr %i.l, align 8, !tbaa !622, !range !438, !noundef !348
   %i.w = trunc nuw i8 %i.v to i1
-  br i1 %i.w, label %.invoke, label %bb.i
+  br i1 %i.w, label %.invoke44, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.x = call noundef i32 @pthread_mutex_lock(ptr noundef nonnull align 8 dereferenceable(40) %i.u) #34 ; 2 uses
   %.not.i.i = icmp eq i32 %i.x, 0
-  br i1 %.not.i.i, label %_ZNSt11unique_lockISt5mutexE4lockEv.exit, label %.invoke
+  br i1 %.not.i.i, label %_ZNSt11unique_lockISt5mutexE4lockEv.exit, label %.invoke44
 
 _ZNSt11unique_lockISt5mutexE4lockEv.exit:         ; preds = %bb.i
   store i8 1, ptr %i.l, align 8, !tbaa !622
   br label %bb.j
+
+6:                                                ; preds = %.invoke44, %_ZNSt11unique_lockISt5mutexE6unlockEv.exit23
+  %7 = landingpad { ptr, i32 }
+          cleanup
+  br label %_ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit20
 
 .critedge:                                        ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #34
@@ -279,11 +276,6 @@ _ZNKSt14default_deleteIN6duckdb12CatalogEntryEEclEPS1_.exit.i19: ; preds = %bb.m
   call void %i.an(ptr noundef nonnull align 8 dead_on_return(240) dereferenceable(240) %i.ak) #34, !inline_history !2
   br label %_ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit20
 
-7:                                                ; preds = %.invoke, %_ZNSt11unique_lockISt5mutexE6unlockEv.exit23
-  %8 = landingpad { ptr, i32 }
-          cleanup
-  br label %_ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit20
-
 bb.n:                                             ; preds = %_ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit
   br i1 %i.k, label %_ZNSt11unique_lockISt5mutexE6unlockEv.exit23, label %bb.o
 
@@ -291,7 +283,15 @@ bb.o:                                             ; preds = %bb.n
   %i.ao = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.ap = load i8, ptr %i.ao, align 8, !tbaa !622, !range !438, !noundef !348
   %i.aq = trunc nuw i8 %i.ap to i1
-  br i1 %i.aq, label %bb.p, label %.invoke
+  br i1 %i.aq, label %bb.p, label %.invoke44
+
+.invoke44:                                        ; preds = %_ZNSt11unique_lockISt5mutexE6unlockEv.exit, %bb.h, %bb.i, %bb.o
+  %8 = phi i32 [ 1, %bb.o ], [ 35, %bb.h ], [ 1, %_ZNSt11unique_lockISt5mutexE6unlockEv.exit ], [ %i.x, %bb.i ]
+  invoke void @_ZSt20__throw_system_errori(i32 noundef %8) #36
+          to label %.cont45 unwind label %6
+
+.cont45:                                          ; preds = %.invoke44
+  unreachable
 
 bb.p:                                             ; preds = %bb.o
   %i.ar = load ptr, ptr %3, align 8, !tbaa !623   ; 2 uses
@@ -305,7 +305,7 @@ bb.q:                                             ; preds = %bb.p
 
 _ZNSt11unique_lockISt5mutexE6unlockEv.exit23:     ; preds = %bb.q, %bb.p, %bb.n
   %i.at = invoke { ptr, i32 } @_ZN6duckdb10CatalogSet16GetEntryDetailedENS_18CatalogTransactionERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(104) %0, ptr noundef nonnull byval(%"struct.duckdb::CatalogTransaction") align 8 %1, ptr noundef nonnull align 8 dereferenceable(32) %2)
-          to label %bb.r unwind label %7
+          to label %bb.r unwind label %6
 
 bb.r:                                             ; preds = %_ZNSt11unique_lockISt5mutexE6unlockEv.exit23
   %.fca.0.extract.i = extractvalue { ptr, i32 } %i.at, 0
@@ -329,8 +329,8 @@ _ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit27: ; 
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #34
   br label %bb.t
 
-_ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit20: ; preds = %7, %bb.m, %_ZNKSt14default_deleteIN6duckdb12CatalogEntryEEclEPS1_.exit.i19
-  %.pn.pn = phi { ptr, i32 } [ %i.aj, %_ZNKSt14default_deleteIN6duckdb12CatalogEntryEEclEPS1_.exit.i19 ], [ %8, %7 ], [ %i.aj, %bb.m ]
+_ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit20: ; preds = %bb.m, %_ZNKSt14default_deleteIN6duckdb12CatalogEntryEEclEPS1_.exit.i19, %6
+  %.pn.pn = phi { ptr, i32 } [ %7, %6 ], [ %i.aj, %_ZNKSt14default_deleteIN6duckdb12CatalogEntryEEclEPS1_.exit.i19 ], [ %i.aj, %bb.m ]
   %i.ax = load ptr, ptr %4, align 8, !tbaa !402   ; 3 uses
   %.not.i28 = icmp eq ptr %i.ax, null
   br i1 %.not.i28, label %_ZNSt10unique_ptrIN6duckdb12CatalogEntryESt14default_deleteIS1_EED2Ev.exit30, label %_ZNKSt14default_deleteIN6duckdb12CatalogEntryEEclEPS1_.exit.i29

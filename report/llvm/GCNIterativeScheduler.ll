@@ -204,7 +204,7 @@ _ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1E
   %.not4.i.i.i.i = icmp eq i32 %i.o, 0
   br i1 %.not4.i.i.i.i, label %_ZSt9__advanceIN4llvm26MachineInstrBundleIteratorINS0_12MachineInstrELb0EEElEvRT_T0_St26bidirectional_iterator_tag.exit, label %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i11.i, !llvm.loop !2
 
-_ZSt9__advanceIN4llvm26MachineInstrBundleIteratorINS0_12MachineInstrELb0EEElEvRT_T0_St26bidirectional_iterator_tag.exit: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i11.i, %.lr.ph.i.preheader, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i10.i, %bb.a
+_ZSt9__advanceIN4llvm26MachineInstrBundleIteratorINS0_12MachineInstrELb0EEElEvRT_T0_St26bidirectional_iterator_tag.exit: ; preds = %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i11.i, %bb.a, %.lr.ph.i.preheader, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i10.i
   %storemerge.in = phi ptr [ %3, %bb.a ], [ %i.f, %.lr.ph.i.preheader ], [ %i.f, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.preheader.i.i.i10.i ], [ %i.l, %_ZNK4llvm14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EE5isEndEv.exit.i.i.i11.i ] ; 8 uses
   %.0.copyload.i.i.i.i.i.i.i.i.i.i = load i64, ptr %storemerge.in, align 8
   %i.p = and i64 %.0.copyload.i.i.i.i.i.i.i.i.i.i, 4
@@ -247,7 +247,7 @@ bb.c:                                             ; preds = %bb.b, %_ZN4llvm26Ma
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
-  %.not1620 = icmp eq ptr %storemerge.in, %2
+  %.not1620 = icmp eq ptr %2, %storemerge.in
   br i1 %.not1620, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.d
@@ -650,7 +650,7 @@ bb.i:                                             ; preds = %bb.h, %_ZN4llvm26Ma
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %bb.h
-  %.not1620.i = icmp eq ptr %storemerge.in.i, %.sroa.01.0.copyload.i32
+  %.not1620.i = icmp eq ptr %.sroa.01.0.copyload.i32, %storemerge.in.i
   br i1 %.not1620.i, label %_ZNK4llvm21GCNIterativeScheduler17getRegionPressureENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEES3_.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %bb.j, %_ZN4llvm26MachineInstrBundleIteratorINS_12MachineInstrELb0EEmmEv.exit.i

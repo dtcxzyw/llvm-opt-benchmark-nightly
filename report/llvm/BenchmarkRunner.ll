@@ -204,8 +204,8 @@ _ZNSt10unique_ptrIN4llvm13TargetMachineESt14default_deleteIS1_EED2Ev.exit.i: ; p
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i: ; preds = %_ZNSt10unique_ptrIN4llvm13TargetMachineESt14default_deleteIS1_EED2Ev.exit.i
   %i.ab = load i64, ptr %7, align 8, !tbaa !67, !noalias !428
-  %12 = inttoptr i64 %i.ab to ptr
   store ptr null, ptr %7, align 8, !tbaa !67, !noalias !428
+  %12 = inttoptr i64 %i.ab to ptr
   br label %bb.d
 
 _ZN4llvm8exegesis18ExecutableFunctionD2Ev.exit.i: ; preds = %_ZNSt10unique_ptrIN4llvm13TargetMachineESt14default_deleteIS1_EED2Ev.exit.i
@@ -342,8 +342,8 @@ _ZNSt10unique_ptrIN4llvm13TargetMachineESt14default_deleteIS1_EED2Ev.exit.i14: ;
 
 _ZNSt10unique_ptrIN4llvm13ErrorInfoBaseESt14default_deleteIS1_EED2Ev.exit.i.i24: ; preds = %_ZNSt10unique_ptrIN4llvm13TargetMachineESt14default_deleteIS1_EED2Ev.exit.i14
   %i.bv = load i64, ptr %5, align 8, !tbaa !67, !noalias !430
-  %13 = inttoptr i64 %i.bv to ptr
   store ptr null, ptr %5, align 8, !tbaa !67, !noalias !430
+  %13 = inttoptr i64 %i.bv to ptr
   br label %bb.h
 
 _ZN4llvm8exegesis18ExecutableFunctionD2Ev.exit.i15: ; preds = %_ZNSt10unique_ptrIN4llvm13TargetMachineESt14default_deleteIS1_EED2Ev.exit.i14

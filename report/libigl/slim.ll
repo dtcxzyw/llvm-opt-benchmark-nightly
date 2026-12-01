@@ -205,14 +205,14 @@ _ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i.i.i.i110: ; preds = %
 .sink.split.i.i.i.i108:                           ; preds = %bb.z, %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i.i.i.i110
   %i.ik = phi ptr [ %i.ig, %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i.i.i.i110 ], [ %i.if, %bb.z ]
   %.sink.i.i.i.i109 = phi ptr [ %i.ih, %_ZN5Eigen8internal23check_size_for_overflowIdEEvm.exit.i.i.i.i.i110 ], [ null, %bb.z ] ; 2 uses
-  %12 = ptrtoint ptr %.sink.i.i.i.i109 to i64
+  %12 = bitcast ptr %.sink.i.i.i.i109 to b64
   br label %bb.aa
 
 bb.aa:                                            ; preds = %.sink.split.i.i.i.i108, %.thread
-  %storemerge = phi i64 [ 0, %.thread ], [ %12, %.sink.split.i.i.i.i108 ]
+  %storemerge = phi b64 [ 0, %.thread ], [ %12, %.sink.split.i.i.i.i108 ]
   %i.il = phi ptr [ null, %.thread ], [ %.sink.i.i.i.i109, %.sink.split.i.i.i.i108 ]
   %i.im = phi ptr [ %i.hy, %.thread ], [ %i.ik, %.sink.split.i.i.i.i108 ] ; 4 uses
-  store i64 %storemerge, ptr %11, align 8
+  store b64 %storemerge, ptr %11, align 8
   %i.in = getelementptr inbounds nuw i8, ptr %11, i64 8 ; 3 uses
   store i64 %i.f, ptr %i.in, align 8, !tbaa !37
   %i.io = load i64, ptr %i.fa, align 8, !tbaa !37 ; 10 uses

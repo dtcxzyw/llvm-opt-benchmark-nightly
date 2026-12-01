@@ -204,11 +204,11 @@ _ZNSt6vectorIN4llvm18HexagonBlockRanges10IndexRangeESaIS2_EED2Ev.exit: ; preds =
   br i1 %i.k, label %bb.c, label %bb.e
 
 bb.c:                                             ; preds = %.lr.ph
-  %storemerge717 = ptrtoint ptr %storemerge7.in16 to i64
   call void @_ZN4llvm18HexagonBlockRanges9RangeList6addsubERKNS0_10IndexRangeES4_(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 4 dereferenceable(10) %storemerge7.in16, ptr noundef nonnull align 4 dereferenceable(10) %1)
   %i.l = load ptr, ptr %0, align 8, !tbaa !28     ; 2 uses
+  %3 = ptrtoint ptr %storemerge7.in16 to i64
   %i.m = ptrtoint ptr %i.l to i64
-  %i.n = sub i64 %storemerge717, %i.m
+  %i.n = sub i64 %3, %i.m
   %i.o = getelementptr inbounds i8, ptr %i.l, i64 %i.n ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 12 ; 3 uses
   %i.q = load ptr, ptr %i.b, align 8, !tbaa !28   ; 4 uses

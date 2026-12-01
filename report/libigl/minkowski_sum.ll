@@ -205,7 +205,7 @@ bb.bu:                                            ; preds = %bb.ar
 
 .sink.split.i.i.i.i312:                           ; preds = %.sink.split.i.i.i.i, %bb.bu
   %.sink.i.i.i.i313 = phi ptr [ %i.ja, %bb.bu ], [ null, %.sink.split.i.i.i.i ]
-  %88 = ptrtoint ptr %.sink.i.i.i.i313 to i64
+  %88 = bitcast ptr %.sink.i.i.i.i313 to b64
   br label %bb.bv
 
 .critedge:                                        ; preds = %_ZN5Eigen8internal28check_rows_cols_for_overflowILin1EE3runIlEEvT_S4_.exit.i.i.i
@@ -215,8 +215,8 @@ bb.bu:                                            ; preds = %bb.ar
   br label %bb.bv
 
 bb.bv:                                            ; preds = %.critedge, %.sink.split.i.i.i.i312
-  %storemerge = phi i64 [ 0, %.critedge ], [ %88, %.sink.split.i.i.i.i312 ]
-  store i64 %storemerge, ptr %50, align 8
+  %storemerge = phi b64 [ 0, %.critedge ], [ %88, %.sink.split.i.i.i.i312 ]
+  store b64 %storemerge, ptr %50, align 8
   %i.je = getelementptr inbounds nuw i8, ptr %50, i64 8
   store i64 %i.dr, ptr %i.je, align 8, !tbaa !71
   %i.jf = icmp sgt i32 %i.dq, 0
@@ -619,7 +619,7 @@ bb.l:                                             ; preds = %bb.i
 
 .sink.split.i.i.i.i282:                           ; preds = %.sink.split.i.i.i.i, %bb.l
   %.sink.i.i.i.i283 = phi ptr [ %i.ev, %bb.l ], [ null, %.sink.split.i.i.i.i ]
-  %84 = ptrtoint ptr %.sink.i.i.i.i283 to i64
+  %84 = bitcast ptr %.sink.i.i.i.i283 to b64
   br label %bb.m
 
 .critedge:                                        ; preds = %_ZN5Eigen8internal28check_rows_cols_for_overflowILin1EE3runIlEEvT_S4_.exit.i.i.i
@@ -629,8 +629,8 @@ bb.l:                                             ; preds = %bb.i
   br label %bb.m
 
 bb.m:                                             ; preds = %.critedge, %.sink.split.i.i.i.i282
-  %storemerge = phi i64 [ 0, %.critedge ], [ %84, %.sink.split.i.i.i.i282 ]
-  store i64 %storemerge, ptr %46, align 8
+  %storemerge = phi b64 [ 0, %.critedge ], [ %84, %.sink.split.i.i.i.i282 ]
+  store b64 %storemerge, ptr %46, align 8
   %i.ez = getelementptr inbounds nuw i8, ptr %46, i64 8
   store i64 %i.dm, ptr %i.ez, align 8, !tbaa !71
   %i.fa = icmp sgt i32 %i.dl, 0
@@ -1033,7 +1033,7 @@ bb.l:                                             ; preds = %bb.i
 
 .sink.split.i.i.i.i282:                           ; preds = %.sink.split.i.i.i.i, %bb.l
   %.sink.i.i.i.i283 = phi ptr [ %i.eo, %bb.l ], [ null, %.sink.split.i.i.i.i ]
-  %84 = ptrtoint ptr %.sink.i.i.i.i283 to i64
+  %84 = bitcast ptr %.sink.i.i.i.i283 to b64
   br label %bb.m
 
 .critedge:                                        ; preds = %_ZN5Eigen8internal28check_rows_cols_for_overflowILin1EE3runIlEEvT_S4_.exit.i.i.i
@@ -1043,8 +1043,8 @@ bb.l:                                             ; preds = %bb.i
   br label %bb.m
 
 bb.m:                                             ; preds = %.critedge, %.sink.split.i.i.i.i282
-  %storemerge = phi i64 [ 0, %.critedge ], [ %84, %.sink.split.i.i.i.i282 ]
-  store i64 %storemerge, ptr %46, align 8
+  %storemerge = phi b64 [ 0, %.critedge ], [ %84, %.sink.split.i.i.i.i282 ]
+  store b64 %storemerge, ptr %46, align 8
   %i.es = getelementptr inbounds nuw i8, ptr %46, i64 8
   store i64 %i.df, ptr %i.es, align 8, !tbaa !71
   %i.et = icmp sgt i32 %i.de, 0

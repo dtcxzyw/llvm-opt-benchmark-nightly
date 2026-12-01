@@ -205,11 +205,11 @@ bb.lr:                                            ; preds = %bb.e
   unreachable
 
 _ZN4llvm5APIntD2Ev.exit362.sink.split:            ; preds = %_ZN4llvm5APIntD2Ev.exit427, %_ZN4llvm5APIntD2Ev.exit422, %_ZN4llvm5APIntD2Ev.exit417, %_ZN4llvm5APIntD2Ev.exit409, %_ZN4llvm5APIntD2Ev.exit401, %_ZN4llvm5APIntD2Ev.exit393, %_ZN4llvm5APIntD2Ev.exit385, %_ZN4llvm5APIntD2Ev.exit377, %_ZN4llvm5APIntD2Ev.exit369, %_ZN4llvm5APIntD2Ev.exit361
-  %.sink = phi ptr [ %i.bbj, %_ZN4llvm5APIntD2Ev.exit409 ], [ %i.azy, %_ZN4llvm5APIntD2Ev.exit401 ], [ %i.aym, %_ZN4llvm5APIntD2Ev.exit393 ], [ %i.axa, %_ZN4llvm5APIntD2Ev.exit385 ], [ %i.avo, %_ZN4llvm5APIntD2Ev.exit377 ], [ %i.auc, %_ZN4llvm5APIntD2Ev.exit369 ], [ %i.bdw, %_ZN4llvm5APIntD2Ev.exit422 ], [ %i.bcu, %_ZN4llvm5APIntD2Ev.exit417 ], [ %i.asq, %_ZN4llvm5APIntD2Ev.exit361 ], [ %i.bfk, %_ZN4llvm5APIntD2Ev.exit427 ]
+  %.sink = phi ptr [ %i.bdw, %_ZN4llvm5APIntD2Ev.exit422 ], [ %i.bbj, %_ZN4llvm5APIntD2Ev.exit409 ], [ %i.azy, %_ZN4llvm5APIntD2Ev.exit401 ], [ %i.aym, %_ZN4llvm5APIntD2Ev.exit393 ], [ %i.axa, %_ZN4llvm5APIntD2Ev.exit385 ], [ %i.avo, %_ZN4llvm5APIntD2Ev.exit377 ], [ %i.auc, %_ZN4llvm5APIntD2Ev.exit369 ], [ %i.bcu, %_ZN4llvm5APIntD2Ev.exit417 ], [ %i.asq, %_ZN4llvm5APIntD2Ev.exit361 ], [ %i.bfk, %_ZN4llvm5APIntD2Ev.exit427 ]
   call void @_ZdaPv(ptr noundef nonnull %.sink) #24
   br label %_ZN4llvm5APIntD2Ev.exit362
 
-_ZN4llvm5APIntD2Ev.exit362:                       ; preds = %_ZN4llvm5APIntD2Ev.exit362.sink.split, %_ZN4llvm5APIntD2Ev.exit417, %_ZN4llvm5APIntD2Ev.exit409, %_ZN4llvm5APIntD2Ev.exit401, %_ZN4llvm5APIntD2Ev.exit393, %_ZN4llvm5APIntD2Ev.exit385, %_ZN4llvm5APIntD2Ev.exit377, %_ZN4llvm5APIntD2Ev.exit427, %_ZN4llvm5APIntD2Ev.exit422, %_ZN4llvm5APIntD2Ev.exit369, %_ZN4llvm5APIntD2Ev.exit361
+_ZN4llvm5APIntD2Ev.exit362:                       ; preds = %_ZN4llvm5APIntD2Ev.exit362.sink.split, %_ZN4llvm5APIntD2Ev.exit427, %_ZN4llvm5APIntD2Ev.exit417, %_ZN4llvm5APIntD2Ev.exit409, %_ZN4llvm5APIntD2Ev.exit401, %_ZN4llvm5APIntD2Ev.exit393, %_ZN4llvm5APIntD2Ev.exit385, %_ZN4llvm5APIntD2Ev.exit377, %_ZN4llvm5APIntD2Ev.exit422, %_ZN4llvm5APIntD2Ev.exit369, %_ZN4llvm5APIntD2Ev.exit361
   %i.bfm = add i32 %.0112191, 1
   %i.bfn = load i32, ptr %i.ax, align 8, !tbaa !642
   %i.bfo = icmp ugt i32 %i.bfn, 64

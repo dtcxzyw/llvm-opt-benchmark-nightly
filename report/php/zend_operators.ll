@@ -205,10 +205,10 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   %switch = icmp eq i8 %i.bc, 4                   ; 2 uses
   %i.bd = load ptr, ptr %1, align 8
   %i.be = load i32, ptr %i.am, align 8
-  %2 = ptrtoint ptr %i.bd to i64
-  %storemerge39 = select i1 %switch, i64 %2, i64 1
+  %2 = bitcast ptr %i.bd to b64
+  %storemerge39 = select i1 %switch, b64 %2, b64 1
   %storemerge = select i1 %switch, i32 %i.be, i32 4
-  store i64 %storemerge39, ptr %0, align 8, !tbaa !19
+  store b64 %storemerge39, ptr %0, align 8, !tbaa !19
   store i32 %storemerge, ptr %i.a, align 8, !tbaa !19
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #24
   br label %zend_string_release_ex.exit

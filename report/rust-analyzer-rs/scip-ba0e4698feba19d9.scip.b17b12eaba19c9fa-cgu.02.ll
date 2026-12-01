@@ -202,7 +202,7 @@ bb.a:
   %i.bw = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %.sroa.686.i.sroa.8.0..sroa_idx251 = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %.sroa.686.i.sroa.9.0..sroa_idx255 = getelementptr inbounds nuw i8, ptr %i.u, i64 24
-  %.sroa.686.i.sroa.8.0..sroa_idx253 = getelementptr inbounds nuw i8, ptr %i.v, i64 8 ; 2 uses
+  %.sroa.686.i.sroa.8.0..sroa_idx253 = getelementptr inbounds nuw i8, ptr %i.v, i64 8 ; 3 uses
   %.sroa.686.i.sroa.9.0..sroa_idx257 = getelementptr inbounds nuw i8, ptr %i.v, i64 16 ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %i.r, i64 8
   %i.by = getelementptr inbounds nuw i8, ptr %i.r, i64 16 ; 2 uses
@@ -605,14 +605,12 @@ bb.by:                                            ; preds = %bb.bw
   %i.gg = load ptr, ptr %i.by, align 8, !noalias !96, !nonnull !5, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !96
   store i64 %i.ge, ptr %i.v, align 8, !noalias !96
-  %2 = ptrtoint ptr %i.gg to i64
+  store ptr %i.gg, ptr %.sroa.686.i.sroa.8.0..sroa_idx253, align 8, !noalias !96
   br label %bb.bz
 
 bb.bz:                                            ; preds = %bb.cc, %bb.by
-  %storemerge593 = phi i64 [ %.sroa.686.i.sroa.8.0.copyload252, %bb.cc ], [ %2, %bb.by ]
-  %storemerge = phi ptr [ %.sroa.686.i.sroa.9.0.copyload256, %bb.cc ], [ null, %bb.by ]
-  store i64 %storemerge593, ptr %.sroa.686.i.sroa.8.0..sroa_idx253, align 8, !noalias !96
-  store ptr %storemerge, ptr %.sroa.686.i.sroa.9.0..sroa_idx257, align 8, !noalias !96
+  %storemerge = phi b64 [ %2, %bb.cc ], [ 0, %bb.by ]
+  store b64 %storemerge, ptr %.sroa.686.i.sroa.9.0..sroa_idx257, align 8, !noalias !96
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !96
   %i.gh = load ptr, ptr %i.ak, align 8, !noalias !96, !nonnull !5, !align !6, !noundef !5
   invoke fastcc void @_RNvMs0_NtCsfeJ0nYrpyOI_4scip6symbolNtB5_12SymbolParser16accept_character(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.t, ptr noalias nofree noundef align 8 dereferenceable(32) %i.gh, i32 noundef 41, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @21, i64 noundef 14)
@@ -632,6 +630,8 @@ bb.cb:                                            ; preds = %bb.bv
 
 bb.cc:                                            ; preds = %bb.cb
   store <2 x i32> %i.gj, ptr %i.v, align 8, !noalias !96
+  store i64 %.sroa.686.i.sroa.8.0.copyload252, ptr %.sroa.686.i.sroa.8.0..sroa_idx253, align 8, !noalias !96
+  %2 = bitcast ptr %.sroa.686.i.sroa.9.0.copyload256 to b64
   br label %bb.bz
 
 bb.cd:                                            ; preds = %bb.cg, %bb.bz

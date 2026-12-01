@@ -205,12 +205,12 @@ bb.l:                                             ; preds = %_ZN4llvm6detail18Un
   %i.ax = load i8, ptr %i.aw, align 8
   %i.ay = and i8 %i.ax, -2
   store i8 %i.ay, ptr %i.aw, align 8
-  %7 = load i64, ptr %6, align 8                  ; 2 uses
+  %7 = load b64, ptr %6, align 8                  ; 2 uses
   %.pre = load i8, ptr %i.ab, align 8
-  %8 = inttoptr i64 %7 to ptr                     ; 3 uses
-  store ptr %8, ptr %0, align 8, !tbaa !113
+  %8 = bitcast b64 %7 to ptr                      ; 3 uses
+  store b64 %7, ptr %0, align 8, !tbaa !113
   %i.az = trunc i8 %.pre to i1
-  %.not.i.i6 = icmp ne i64 %7, 0
+  %.not.i.i6 = icmp ne ptr %8, null
   %or.cond.not = select i1 %i.az, i1 %.not.i.i6, i1 false
   br i1 %or.cond.not, label %_ZNKSt14default_deleteIN4llvm13ErrorInfoBaseEEclEPS1_.exit.i.i, label %_ZN4llvm8ExpectedINS_3orc12ExecutorAddrEED2Ev.exit
 
