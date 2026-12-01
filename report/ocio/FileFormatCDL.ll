@@ -109,6 +109,7 @@ $_ZTSN16OpenColorIO_v2_512CDLTransformE = comdat any
 @_ZTVN10__cxxabiv120__si_class_type_infoE = external global [0 x ptr]
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_115LocalFileFormatE = internal constant [52 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_115LocalFileFormatE\00", align 1
 @_ZTIN16OpenColorIO_v2_510FileFormatE = external constant ptr
+@_ZN16OpenColorIO_v2_5L30FILEFORMAT_COLOR_DECISION_LISTE = internal constant [18 x i8] c"ColorDecisionList\00", align 16
 @.str.1 = private unnamed_addr constant [4 x i8] c"cdl\00", align 1
 @.str.2 = private unnamed_addr constant [26 x i8] c"vector::_M_realloc_insert\00", align 1
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_115LocalCachedFileE = internal constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_115LocalCachedFileE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_115LocalCachedFileD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_115LocalCachedFileD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_115LocalCachedFile11getCDLGroupEv] }, align 8
@@ -131,7 +132,7 @@ $_ZTSN16OpenColorIO_v2_512CDLTransformE = comdat any
 @.str.6 = private unnamed_addr constant [27 x i8] c": only CDL can be written.\00", align 1
 @.str.7 = private unnamed_addr constant [6 x i8] c"xmlns\00", align 1
 @.str.8 = private unnamed_addr constant [18 x i8] c"urn:ASC:CDL:v1.01\00", align 1
-@_ZN16OpenColorIO_v2_5L27CDL_TAG_COLOR_DECISION_LISTE = internal constant [18 x i8] c"ColorDecisionList\00", align 16
+@_ZN16OpenColorIO_v2_5L27CDL_TAG_COLOR_DECISION_LISTE = internal unnamed_addr constant [18 x i8] c"ColorDecisionList\00", align 16
 @_ZN16OpenColorIO_v2_5L15TAG_DESCRIPTIONE = internal constant [12 x i8] c"Description\00", align 1
 @_ZN16OpenColorIO_v2_5L26METADATA_INPUT_DESCRIPTIONE = internal constant [17 x i8] c"InputDescription\00", align 16
 @_ZN16OpenColorIO_v2_5L28METADATA_VIEWING_DESCRIPTIONE = internal constant [19 x i8] c"ViewingDescription\00", align 16
@@ -214,7 +215,7 @@ bb.a:
   store i32 0, ptr %i.f, align 8, !tbaa !72
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 68
   store i32 0, ptr %i.g, align 4, !tbaa !73
-  %i.h = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, i64 noundef 0, i64 noundef 0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L27CDL_TAG_COLOR_DECISION_LISTE, i64 noundef 17)
+  %i.h = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %2, i64 noundef 0, i64 noundef 0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L30FILEFORMAT_COLOR_DECISION_LISTE, i64 noundef 17)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %bb.d ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %bb.a

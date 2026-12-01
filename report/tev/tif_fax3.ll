@@ -20,8 +20,9 @@ target triple = "x86_64-pc-linux-gnu"
 @fax4Fields = internal constant [1 x %struct._TIFFField] [%struct._TIFFField { i32 293, i16 1, i16 1, i32 4, i32 0, i32 6, i16 73, i8 0, i8 0, ptr @.str.49, ptr null }], align 16
 @.str.2 = private unnamed_addr constant [18 x i8] c"TIFFInitCCITTFax4\00", align 1
 @.str.3 = private unnamed_addr constant [47 x i8] c"Merging CCITT Fax 4 codec-specific tags failed\00", align 1
+@InitCCITTFax3.module = internal constant [14 x i8] c"InitCCITTFax3\00", align 1
 @faxFields = internal constant [5 x %struct._TIFFField] [%struct._TIFFField { i32 65536, i16 0, i16 0, i32 0, i32 0, i32 13, i16 0, i8 0, i8 0, ptr @.str.7, ptr null }, %struct._TIFFField { i32 65540, i16 0, i16 0, i32 0, i32 0, i32 51, i16 0, i8 0, i8 0, ptr @.str.8, ptr null }, %struct._TIFFField { i32 326, i16 1, i16 1, i32 4, i32 0, i32 6, i16 66, i8 1, i8 0, ptr @.str.9, ptr null }, %struct._TIFFField { i32 327, i16 1, i16 1, i32 3, i32 0, i32 4, i16 67, i8 1, i8 0, ptr @.str.10, ptr null }, %struct._TIFFField { i32 328, i16 1, i16 1, i32 4, i32 0, i32 6, i16 68, i8 1, i8 0, ptr @.str.11, ptr null }], align 16
-@.str.4 = private constant [14 x i8] c"InitCCITTFax3\00", align 1
+@.str.4 = private unnamed_addr constant [14 x i8] c"InitCCITTFax3\00", align 1
 @.str.5 = private unnamed_addr constant [52 x i8] c"Merging common CCITT Fax codec-specific tags failed\00", align 1
 @.str.6 = private unnamed_addr constant [25 x i8] c"No space for state block\00", align 1
 @.str.7 = private unnamed_addr constant [8 x i8] c"FaxMode\00", align 1
@@ -422,7 +423,7 @@ bb.c:                                             ; preds = %bb.a
   br i1 %i.d, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.6) #8
+  tail call void (ptr, ptr, ptr, ...) @TIFFErrorExtR(ptr noundef nonnull %0, ptr noundef nonnull @InitCCITTFax3.module, ptr noundef nonnull @.str.6) #8
   br label %bb.h
 
 bb.e:                                             ; preds = %bb.c

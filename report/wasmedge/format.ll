@@ -205,6 +205,7 @@ $_ZZN3fmt3v116detail15do_count_digitsEmE20zero_or_powers_of_10 = comdat any
 
 @stderr = external local_unnamed_addr global ptr, align 8
 @.str = private unnamed_addr constant [28 x i8] c"%s:%d: assertion failed: %s\00", align 1
+@_ZZN3fmt3v116detail17format_error_codeERNS1_6bufferIcEEiNS0_17basic_string_viewIcEEE3SEP = internal constant [3 x i8] c": \00", align 1
 @_ZZN3fmt3v116detail17format_error_codeERNS1_6bufferIcEEiNS0_17basic_string_viewIcEEE9ERROR_STR = internal constant [7 x i8] c"error \00", align 1
 @_ZTIN3fmt3v1112format_errorE = linkonce_odr hidden constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN3fmt3v1112format_errorE, ptr @_ZTISt13runtime_error }, comdat, align 8
 @_ZTVN10__cxxabiv120__si_class_type_infoE = external global [0 x ptr]
@@ -226,7 +227,7 @@ $_ZZN3fmt3v116detail15do_count_digitsEmE20zero_or_powers_of_10 = comdat any
 @_ZTSN3fmt3v1112format_facetISt6localeEE = linkonce_odr hidden constant [36 x i8] c"N3fmt3v1112format_facetISt6localeEE\00", comdat, align 1
 @_ZTINSt6locale5facetE = external constant ptr
 @_ZTVN3fmt3v1112format_errorE = linkonce_odr hidden constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIN3fmt3v1112format_errorE, ptr @_ZNSt13runtime_errorD2Ev, ptr @_ZN3fmt3v1112format_errorD0Ev, ptr @_ZNKSt13runtime_error4whatEv] }, comdat, align 8
-@.str.5 = private constant [3 x i8] c": \00", align 1
+@.str.5 = private unnamed_addr constant [3 x i8] c": \00", align 1
 @_ZTVSt12system_error = external constant { [5 x ptr] }, align 8
 @_ZTISt12system_error = external constant ptr
 @_ZZN3fmt3v116detail9dragonbox14cache_accessorIdE16get_cached_powerEiE18pow10_significands = linkonce_odr hidden local_unnamed_addr constant [24 x %"class.fmt::v11::detail::uint128_fallback"] [%"class.fmt::v11::detail::uint128_fallback" { i64 2731688931043774331, i64 -38366372719436721 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -357406007711231344, i64 -3576574988931720989 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -851274575098787809, i64 -6434717147622031249 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -5882264492762254952, i64 -8743505996830120772 }, %"class.fmt::v11::detail::uint128_fallback" { i64 4300328673033783640, i64 -2770317479606055818 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -1886565557410948869, i64 -5783427518286599473 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -3851351762838199358, i64 -8217398424034108273 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -3728406090856200938, i64 -1920344853953336643 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -573958201337495958, i64 -5096825099203863602 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -2456994988062127447, i64 -7662765406849295699 }, %"class.fmt::v11::detail::uint128_fallback" { i64 5991131704928854841, i64 -1024286887357502287 }, %"class.fmt::v11::detail::uint128_fallback" { i64 0, i64 -4372995238176751616 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -1143914305352105984, i64 -7078060301547948643 }, %"class.fmt::v11::detail::uint128_fallback" { i64 212292400617608629, i64 -79644842111309304 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -1347699823215743097, i64 -3609919470959866074 }, %"class.fmt::v11::detail::uint128_fallback" { i64 -8873354301053463267, i64 -6461652605697523899 }, %"class.fmt::v11::detail::uint128_fallback" { i64 831516194300602803, i64 -8765264286586255934 }, %"class.fmt::v11::detail::uint128_fallback" { i64 1957835834444274181, i64 -2805469892591575644 }, %"class.fmt::v11::detail::uint128_fallback" { i64 4069786015789754291, i64 -5811823411358942533 }, %"class.fmt::v11::detail::uint128_fallback" { i64 6695424375237764563, i64 -8240336443785642460 }, %"class.fmt::v11::detail::uint128_fallback" { i64 1129188820640936779, i64 -1957403223540890347 }, %"class.fmt::v11::detail::uint128_fallback" { i64 4425478360848884292, i64 -5126760611758208489 }, %"class.fmt::v11::detail::uint128_fallback" { i64 1096485900831157193, i64 -7686947121313936181 }, %"class.fmt::v11::detail::uint128_fallback" { i64 7239297505920716784, i64 -1063354554122040811 }], comdat, align 16
@@ -331,7 +332,7 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.01.0.insert.insert.i = or disjoint i128 %.sroa.2.0.insert.shift.i, %.sroa.01.0.insert.ext.i
   store i128 %.sroa.01.0.insert.insert.i, ptr %7, align 16, !alias.scope !293
   %i.n = getelementptr inbounds nuw i8, ptr %7, i64 16
-  %.sroa.01.0.insert.ext.i23 = zext i64 ptrtoint (ptr @.str.5 to i64) to i128
+  %.sroa.01.0.insert.ext.i23 = zext i64 ptrtoint (ptr @_ZZN3fmt3v116detail17format_error_codeERNS1_6bufferIcEEiNS0_17basic_string_viewIcEEE3SEP to i64) to i128
   store i128 %.sroa.01.0.insert.ext.i23, ptr %i.n, align 16, !alias.scope !293
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #31
   store ptr @.str.49, ptr %5, align 8, !tbaa !74

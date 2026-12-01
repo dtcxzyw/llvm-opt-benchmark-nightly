@@ -113,7 +113,7 @@ target triple = "x86_64-pc-linux-gnu"
 @base64_test.fourByteTest = internal constant [9 x i8] c"YWFhYQ==\00", align 1
 @__const.asn_test.dateBuf = private unnamed_addr constant [15 x i8] c"\17\0D160811200737Z", align 1
 @shake128_test.large_digest = internal constant [115 x i8] c"\88\D7\0E\86Frk=}\22\E1\A9-\02\DB5\92O\1B\03\90\EE\A3\CE\D1:\08:\D7N\10\DF\09g35O\DD8P[\CBu\C7\BAe\E5\E8\B8v\DE\C5\EE\D7\F1e\93N^\C4\B1\D7k\EEKWH\F58I\9EE\A0\F72\E9\05&j\10p\D4|\19\01\1Fm7\BA{t\C2\BC\B6\BCt\A3fl\9B\11\84\9DJ6\BC\8A\0DL\E39\FA\FA\1B\00", align 16
-@.str.106 = private constant [1 x i8] zeroinitializer, align 1
+@.str.106 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.107 = private unnamed_addr constant [115 x i8] c"\7F\9C+\A4\E8\8F\82}a`EPv\05\85>\D7;\80\93\F6\EF\BC\88\EB\1An\AC\FAf\EF&<\B1\EE\A9\88\00K\93\10<\FB\0A\EE\FD*hn\01\FAJX\E8\A3c\9C\A8\A1\E3\F9\AEW\E25\B8\CC\87<#\DCb\B8\D2`\16\9A\FA/u\AB\91jX\D9t\91\885\D2^jCP\85\B2\BA\DF\D6\DF\AA\C3Y\A5\EF\BB{\CCKY\D58\DF\9A\00", align 1
 @.str.108 = private unnamed_addr constant [4 x i8] c"abc\00", align 1
 @.str.109 = private unnamed_addr constant [115 x i8] c"X\81\09-\D8\18\BF\\\F8\A3\DD\B7\93\FB\CB\A7@\97\D5\C5&\A6\D3_\97\B83Q\94\0F,\C8D\C5\0A\F3*\CD?,\DD\06ehpoP\9B\C1\BD\DEX)]\AE?\89\1A\9A\0F\CAW\83x\9AA\F8a\12\14\CEa#\94\DF(jb\D1\A2%*\A9M\B9\C58\95lq}\C2\BE\D4\F22\A0)L\85|s\0A\A1`g\AC\10b\F1 \1F\B0\D3\00", align 1
@@ -207,6 +207,7 @@ target triple = "x86_64-pc-linux-gnu"
 @__const.random_test.test2EntropyA = private unnamed_addr constant [48 x i8] c"c63w\E4\1E\86F\8D\EB\0A\B4\A8\EDh?j\13NG\E0\14\C7\00EN\81\E9SX\A5i\80\8A\A3\8F*r\A6#Y\91Z\9F\8A\04\CAh", align 16
 @__const.random_test.test2EntropyB = private unnamed_addr constant [32 x i8] c"\E6+\8A\8E\E8\F1A\B6\98\05f\E3\BF\E3\C0I\03\DA\D4\AC,\DF\9F\22\80\01\0Ag9\BC\83\D3", align 16
 @__const.random_test.test2Output = private unnamed_addr constant [128 x i8] c"\04\EE\C6;\B21\DF,c\0A\1A\FB\E7$\94\9D\00ZXxQ\E1\AAy^GsG\C8\B0Vb\1C\18\BD\DC\DD\8D\99\FC_\C2\B9 S\D8\CF\AC\FB\0B\B8\83\12\05\FA\D1\DD\D6\C0q1\8A`\18\F0;s\F5\ED\E4\D4\D0q\F9\DE\03\FDz\EA\10]\92\99\B8\AF\99\AA\07[\DBM\B9\AA(\C1\8D\17KV\EE*\01M\09\88\96\FF\22\82\C9U\A8\19i\E0i\FA\8C\E0\07\A1\80\18:\07\DF\AE\17", align 16
+@memory_test.s = internal constant [1 x i8] zeroinitializer, align 1
 @.str.169 = private unnamed_addr constant [3 x i8] c"rb\00", align 1
 @.str.170 = private unnamed_addr constant [68 x i8] c"can't open ./certs/client-key.der, Please run from wolfSSL home dir\00", align 1
 @__const.pkcs12_pbkdf_test.passwd = private unnamed_addr constant [10 x i8] c"\00s\00m\00e\00g\00\00", align 1
@@ -287,7 +288,9 @@ target triple = "x86_64-pc-linux-gnu"
 @__const.poly1305_vector_test.key5 = private unnamed_addr constant <{ i8, [31 x i8] }> <{ i8 2, [31 x i8] zeroinitializer }>, align 16
 @__const.poly1305_update_test.msg6 = private unnamed_addr constant [154 x i8] c"\D3\1A\8D4d\8E`\DB{\86\AF\BCS\EF~\C2\A4\AD\EDQ)n\08\FE\A9\E2\B5\A76\EEb\D6=\BE\A4^\8C\A9g\12\82\FA\FBi\DA\92r\8B\FA\B3$\E4\FA\D6u\94\1Aq\DE\0A\9E\06\0B)\A9\E2\B5\A76\EEb\D6=\BE\A4^\8C\A9g\12\FA\B3$\E4\FA\D6u\94\05\D6\A5\B6~\CD;6\92\DD\BD\7F-w\8B\8C{\86\AF\BCS\EF~\C2\98\03\AE\E3(\09\1BX\FA\B3$\E4\FA\D6u\94U\85\80\8BH1\D7\BC?\F4\DE\F0\8EKz\9D\E5v\D2e\86\CE\C6Ka\16", align 16
 @__const.poly1305_update_test.key = private unnamed_addr constant [32 x i8] c"\85\D6\BExWUm3\7FDR\FEB\D5\06\A8\01\03\80\8A\FB\0D\B2\FDJ\BF\F6\AFAI\F5\1B", align 16
+@__const.poly1305_mac_test.msg4 = private unnamed_addr constant [114 x i8] c"\D3\1A\8D4d\8E`\DB{\86\AF\BCS\EF~\C2\A4\AD\EDQ)n\08\FE\A9\E2\B5\A76\EEb\D6=\BE\A4^\8C\A9g\12\82\FA\FBi\DA\92r\8B\1Aq\DE\0A\9E\06\0B)\05\D6\A5\B6~\CD;6\92\DD\BD\7F-w\8B\8C\98\03\AE\E3(\09\1BX\FA\B3$\E4\FA\D6u\94U\85\80\8BH1\D7\BC?\F4\DE\F0\8EKz\9D\E5v\D2e\86\CE\C6Ka\16", align 16
 @__const.poly1305_mac_test.key4 = private unnamed_addr constant [32 x i8] c"{\AC+%-\B4G\AF\09\B6zU\A4\E9U\84\0A\E1\D6s\10u\D9\EB*\93ux>\D5S\FF", align 16
+@__const.poly1305_mac_test.additional = private unnamed_addr constant [12 x i8] c"PQRS\C0\C1\C2\C3\C4\C5\C6\C7", align 1
 @__const.aes_cbc_iv_state_test.msg2 = private unnamed_addr constant [32 x i8] c"k\C1\BE\E2.@\9F\96\E9=~\11s\93\17*\AE-\8AW\1E\03\AC\9C\9E\B7o\ACE\AF\8EQ", align 16
 @__const.aes_cbc_iv_state_test.verify2 = private unnamed_addr constant [32 x i8] c"vI\AB\AC\81\19\B2F\CE\E9\8E\9B\12\E9\19}P\86\CB\9BPr\19\EE\95\DB\11:\91vx\B2", align 16
 @__const.aes_cbc_iv_state_test.key2 = private unnamed_addr constant [16 x i8] c"+~\15\16(\AE\D2\A6\AB\F7\15\88\09\CFO<", align 16
@@ -690,7 +693,7 @@ bb.ai:                                            ; preds = %bb.ah
   store volatile ptr null, ptr %i.f, align 8, !tbaa !20
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g) #19
   store ptr null, ptr %i.g, align 8, !tbaa !20
-  %i.dr = call i32 @wolfSSL_Atomic_Ptr_CompareExchange(ptr noundef nonnull %i.f, ptr noundef nonnull %i.g, ptr noundef nonnull @.str.106) #19
+  %i.dr = call i32 @wolfSSL_Atomic_Ptr_CompareExchange(ptr noundef nonnull %i.f, ptr noundef nonnull %i.g, ptr noundef nonnull @memory_test.s) #19
   %.not89 = icmp eq i32 %i.dr, 0
   br i1 %.not89, label %.thread122, label %bb.aj
 
@@ -714,7 +717,7 @@ bb.ai:                                            ; preds = %bb.ah
 bb.aj:                                            ; preds = %bb.ai
   %i.ds = load volatile ptr, ptr %i.f, align 8, !tbaa !20
   %.fr = freeze ptr %i.ds
-  %.not90 = icmp eq ptr %.fr, @.str.106
+  %.not90 = icmp eq ptr %.fr, @memory_test.s
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #19
@@ -1117,11 +1120,11 @@ bb.ai:                                            ; preds = %bb.ah
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #19
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(114) %i.b, ptr noundef nonnull align 16 dereferenceable(114) @chacha20_poly1305_test1_cipher, i64 114, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(114) %i.b, ptr noundef nonnull align 16 dereferenceable(114) @__const.poly1305_mac_test.msg4, i64 114, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #19
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %i.c, ptr noundef nonnull align 16 dereferenceable(32) @__const.poly1305_mac_test.key4, i64 32, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #19
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %i.d, ptr noundef nonnull align 1 dereferenceable(12) @chacha20_poly1305_test1_aad, i64 12, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(12) %i.d, ptr noundef nonnull align 1 dereferenceable(12) @__const.poly1305_mac_test.additional, i64 12, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   %i.bt = call i32 @wc_Poly1305SetKey(ptr noundef nonnull %0, ptr noundef nonnull %i.c, i32 noundef 32) #19 ; 2 uses
   %.not.i15 = icmp eq i32 %i.bt, 0

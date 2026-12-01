@@ -204,6 +204,7 @@ begin_hunk_0
 @dissect_mac_header_generic_decoder.cid_list = internal unnamed_addr global [64 x i32] zeroinitializer, align 16
 @dissect_mac_header_generic_decoder.cid_base = internal unnamed_addr global i32 0, align 4
 @dissect_mac_header_generic_decoder.reassem_str = internal constant [42 x i8] c"Reassembled Data transport PDU (%u bytes)\00", align 16
+@dissect_mac_header_generic_decoder.data_str = internal constant [30 x i8] c"Data transport PDU (%u bytes)\00", align 16
 @proto_wimax = external local_unnamed_addr global i32, align 4
 @.str.272 = private unnamed_addr constant [67 x i8] c"Error: the size of Generic MAC Header tvb is too small! (%u bytes)\00", align 1
 @.str.273 = private unnamed_addr constant [22 x i8] c" - Generic MAC Header\00", align 1
@@ -233,7 +234,7 @@ begin_hunk_0
 @frag_type = internal unnamed_addr global i32 0, align 4
 @frag_len = internal unnamed_addr global i32 0, align 4
 @.str.293 = private unnamed_addr constant [42 x i8] c"Error - the frame is too short (%u bytes)\00", align 1
-@.str.294 = private constant [30 x i8] c"Data transport PDU (%u bytes)\00", align 16
+@.str.294 = private unnamed_addr constant [30 x i8] c"Data transport PDU (%u bytes)\00", align 1
 @.str.295 = private unnamed_addr constant [44 x i8] c"WiMAX dissector only supports up to %u CIDs\00", align 1
 @cid_adj_array_size = internal unnamed_addr global i64 0, align 8
 @cid_adj_array = internal unnamed_addr global ptr null, align 8
@@ -636,7 +637,7 @@ bb.bu:                                            ; preds = %switch.early.test
 bb.bv:                                            ; preds = %bb.bu
   %i.uf = icmp eq i32 %i.ue, 0                    ; 2 uses
   %i.ug = load i32, ptr @frag_len, align 4
-  %.0438 = select i1 %i.uf, ptr @.str.294, ptr @dissect_mac_header_generic_decoder.reassem_str
+  %.0438 = select i1 %i.uf, ptr @dissect_mac_header_generic_decoder.data_str, ptr @dissect_mac_header_generic_decoder.reassem_str
   %.2426 = select i1 %i.uf, i32 %i.ug, i32 %.1440 ; 2 uses
   %i.uh = tail call ptr @tvb_new_subset_length(ptr noundef nonnull %.0420, i32 noundef 0, i32 noundef %.1440)
   %i.ui = load i32, ptr @proto_mac_header_generic_decoder, align 4

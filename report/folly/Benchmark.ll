@@ -205,13 +205,13 @@ $_ZZN5boost13re_detail_50012perl_matcherIN9__gnu_cxx17__normal_iteratorIPKcNSt7_
 @_ZTVN10__cxxabiv120__si_class_type_infoE = external global [0 x ptr]
 @_ZTSN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEEE = linkonce_odr constant [66 x i8] c"N5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEEE\00", comdat, align 1
 @_ZN5follyL21follyBenchmarkUnused0E = internal global i8 0, align 1
-@.str.101 = private constant [31 x i8] c"fbFollyGlobalBenchmarkBaseline\00", align 16
+@.str.101 = private unnamed_addr constant [31 x i8] c"fbFollyGlobalBenchmarkBaseline\00", align 1
 @_ZN5folly6detail22BenchmarkSuspenderBase9timeSpentE = local_unnamed_addr global %"class.std::chrono::duration" zeroinitializer, align 8
 @_ZN5folly6detail22BenchmarkSuspenderBase15suspensionCountE = local_unnamed_addr global i64 0, align 8
 @"_ZTIZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_4EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_" = internal constant { ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv117__class_type_infoE, i64 2), ptr @"_ZTSZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_4EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_" }, align 8
 @"_ZTSZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_4EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_" = internal constant [293 x i8] c"ZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_4EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_\00", align 1
 @_ZN5follyL21follyBenchmarkUnused1E = internal global i8 0, align 1
-@.str.103 = private constant [40 x i8] c"fbFollyGlobalBenchmarkSuspenderBaseline\00", align 16
+@.str.103 = private unnamed_addr constant [40 x i8] c"fbFollyGlobalBenchmarkSuspenderBaseline\00", align 1
 @_ZN5folly6detail22BenchmarkSuspenderBase17suspenderOverheadE = local_unnamed_addr global %"class.std::chrono::duration" zeroinitializer, align 8
 @"_ZTIZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_5EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_" = internal constant { ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv117__class_type_infoE, i64 2), ptr @"_ZTSZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_5EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_" }, align 8
 @"_ZTSZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_5EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_" = internal constant [293 x i8] c"ZN5folly6detail17BenchmarkingStateINSt6chrono3_V212system_clockEE12addBenchmarkIZNS5_12addBenchmarkIRNS_3$_5EEENSt9enable_ifIXsr5follyE14is_invocable_vIT_EEvE4typeENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESJ_OSB_EUljE_EENSA_IXsr5follyE14is_invocable_vISB_jEEvE4typeESJ_SJ_SK_EUljE_\00", align 1
@@ -305,6 +305,8 @@ $_ZZN5boost13re_detail_50012perl_matcherIN9__gnu_cxx17__normal_iteratorIPKcNSt7_
 @.str.165 = private unnamed_addr constant [9 x i8] c"clearTag\00", align 1
 @_ZZN5folly3f146detail8F14ChunkIPSt4pairIKNS_7dynamicES4_EE8clearTagEmE30__folly_detail_safe_assert_arg = linkonce_odr constant %"struct.folly::detail::safe_assert_arg" { ptr @.str.166, ptr @.str.162, i32 784, ptr @.str.165, ptr @_ZN5folly6detail21safe_assert_msg_typesINS0_22safe_assert_msg_type_sIJLNS0_20safe_assert_msg_typeE1EEEEE5valueE }, comdat, align 8
 @.str.166 = private unnamed_addr constant [18 x i8] c"tags_[index] != 0\00", align 1
+@_ZN5follyL24kGlobalBenchmarkBaselineE = internal constant [31 x i8] c"fbFollyGlobalBenchmarkBaseline\00", align 16
+@_ZN5follyL33kGlobalBenchmarkSuspenderBaselineE = internal constant [40 x i8] c"fbFollyGlobalBenchmarkSuspenderBaseline\00", align 16
 @.str.169 = private unnamed_addr constant [28 x i8] c"Check failed: res.baseline \00", align 1
 @.str.170 = private unnamed_addr constant [16 x i8] c"vector::reserve\00", align 1
 @__libc_single_threaded = external local_unnamed_addr global i8, align 1
@@ -707,7 +709,7 @@ bb.af:                                            ; preds = %_ZSteqIcSt11char_tr
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit47: ; preds = %bb.w
   %i.dy = load ptr, ptr %i.ce, align 8, !tbaa !106
-  %bcmp.i46 = call i32 @bcmp(ptr noundef nonnull dereferenceable(39) %i.dy, ptr noundef nonnull dereferenceable(39) @.str.103, i64 39)
+  %bcmp.i46 = call i32 @bcmp(ptr noundef nonnull dereferenceable(39) %i.dy, ptr noundef nonnull dereferenceable(39) @_ZN5follyL33kGlobalBenchmarkSuspenderBaselineE, i64 39)
   %i.dz = icmp eq i32 %bcmp.i46, 0
   br i1 %i.dz, label %bb.ag, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit47.thread
 
@@ -1110,13 +1112,13 @@ bb.o:                                             ; preds = %bb.l
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define { ptr, ptr } @_ZN5folly6detail21BenchmarkingStateBase29getGlobalBaselineNameForTestsEv() local_unnamed_addr #24 align 2 {
 bb.a:
-  ret { ptr, ptr } { ptr @.str.101, ptr getelementptr inbounds nuw (i8, ptr @.str.101, i64 30) }
+  ret { ptr, ptr } { ptr @_ZN5follyL24kGlobalBenchmarkBaselineE, ptr getelementptr inbounds nuw (i8, ptr @_ZN5follyL24kGlobalBenchmarkBaselineE, i64 30) }
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define { ptr, ptr } @_ZN5folly6detail21BenchmarkingStateBase38getGlobalSuspenderBaselineNameForTestsEv() local_unnamed_addr #24 align 2 {
 bb.a:
-  ret { ptr, ptr } { ptr @.str.103, ptr getelementptr inbounds nuw (i8, ptr @.str.103, i64 39) }
+  ret { ptr, ptr } { ptr @_ZN5follyL33kGlobalBenchmarkSuspenderBaselineE, ptr getelementptr inbounds nuw (i8, ptr @_ZN5follyL33kGlobalBenchmarkSuspenderBaselineE, i64 39) }
 }
 
 declare void @_ZN5folly6detail10PerfScopedC1ERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS8_EEPS8_(ptr noundef nonnull align 8 dereferenceable(8), ptr noundef nonnull align 8 dereferenceable(24), ptr noundef) unnamed_addr #2

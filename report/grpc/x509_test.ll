@@ -205,9 +205,11 @@ begin_hunk_0
 @_ZTSN12_GLOBAL__N_138X509Test_ZeroLengthsWithX509PARAM_TestE = internal constant [57 x i8] c"N12_GLOBAL__N_138X509Test_ZeroLengthsWithX509PARAM_TestE\00", align 1
 @_ZN12_GLOBAL__N_113kSANTypesLeafE = internal constant [962 x i8] c"\0A-----BEGIN CERTIFICATE-----\0AMIIClzCCAgCgAwIBAgIJAOjwnT/iW+qmMA0GCSqGSIb3DQEBCwUAMCsxFzAVBgNV\0ABAoTDkJvcmluZ1NTTCBUZXN0MRAwDgYDVQQDEwdSb290IENBMB4XDTE1MDEwMTAw\0AMDAwMFoXDTI1MDEwMTAwMDAwMFowLzEXMBUGA1UEChMOQm9yaW5nU1NMIFRlc3Qx\0AFDASBgNVBAMTC2V4YW1wbGUuY29tMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKB\0AgQDbRn2TLhInBki8Bighq37EtqJd/h5SRYh6NkelCA2SQlvCgcC+l3mYQPtPbRT9\0AKxOLwqUuZ9jUCZ7WIji3Sgt0cyvCNPHRk+WW2XR781ifbGE8wLBB1NkrKyQjd1sc\0AO711Xc4gVM+hY4cdHiTE8x0aUIuqthRD7ZendWL0FMhS1wIDAQABo4G+MIG7MA4G\0AA1UdDwEB/wQEAwIFoDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwDAYD\0AVR0TAQH/BAIwADAZBgNVHQ4EEgQQn5EWH0NDPkmm3m22gNefYDAbBgNVHSMEFDAS\0AgBBAN9cB+0AvuBx+VAQnjFkBMEQGA1UdEQQ9MDuCC2V4YW1wbGUuY29tgRB0ZXN0\0AQGV4YW1wbGUuY29thwR/AAABhhRodHRwczovL2V4YW1wbGUuY29tLzANBgkqhkiG\0A9w0BAQsFAAOBgQBtwJvY6+Tk6D6DOtDVaNoJ5y8E25CCuE/Ga4OuIcYJas+yLckf\0AdZwUV3GUG2oBXl2MrpUFxXd4hKBO1CmlBY+hZEeIx0Yp6QWK9P/vnZeydOTP26mk\0AjusJ2PqSmtKNU1Zcaba4d29oFejmOAfeguhR8AHpsc/zHEaS5Q9cJsuJcw==\0A-----END CERTIFICATE-----\0A\00", align 16
 @_ZN12_GLOBAL__N_113kSANTypesRootE = internal constant [861 x i8] c"\0A-----BEGIN CERTIFICATE-----\0AMIICTTCCAbagAwIBAgIIAj5CwoHlWuYwDQYJKoZIhvcNAQELBQAwKzEXMBUGA1UE\0AChMOQm9yaW5nU1NMIFRlc3QxEDAOBgNVBAMTB1Jvb3QgQ0EwHhcNMTUwMTAxMDAw\0AMDAwWhcNMjUwMTAxMDAwMDAwWjArMRcwFQYDVQQKEw5Cb3JpbmdTU0wgVGVzdDEQ\0AMA4GA1UEAxMHUm9vdCBDQTCBnzANBgkqhkiG9w0BAQEFAAOBjQAwgYkCgYEA6Q5/\0AEQzmWuaGg3D2UQcuAngR9bIkkjjuJmICx5TxPqF3asCP1SJotl3iTNrghRE1wpJy\0ASY2BtIiXa7f8skRb2U0GcPkMxo/ps9+jaoRsQ1m+nbLQdpvD1/qZWcO45fNTA71J\0A1rPMokP+rcILuQG4VimUAySnDSghKamulFtK+Z8CAwEAAaN6MHgwDgYDVR0PAQH/\0ABAQDAgIEMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAPBgNVHRMBAf8E\0ABTADAQH/MBkGA1UdDgQSBBBAN9cB+0AvuBx+VAQnjFkBMBsGA1UdIwQUMBKAEEA3\0A1wH7QC+4HH5UBCeMWQEwDQYJKoZIhvcNAQELBQADgYEAc4N6hTE62/3gwg+kyc2f\0Ac/Jj1mHrOt+0NRaBnmvbmNpsEjHS96Ef4Wt/ZlPXPkkv1C1VosJnOIMF3Q522wRH\0AbqaxARldS12VAa3gcWisDWD+SqSyDxjyojz0XDiJkTrFuCTCUiZO+1GLB7SO10Ms\0Ad5YVX0c90VMnUhF/dlrqS9U=\0A-----END CERTIFICATE-----\0A\00", align 16
+@_ZN12_GLOBAL__N_19kHostnameE = internal constant [12 x i8] c"example.com\00", align 1
 @_ZN12_GLOBAL__N_114kWrongHostnameE = internal constant [13 x i8] c"example2.com\00", align 1
+@_ZN12_GLOBAL__N_16kEmailE = internal constant [17 x i8] c"test@example.com\00", align 16
 @_ZN12_GLOBAL__N_111kWrongEmailE = internal constant [18 x i8] c"test2@example.com\00", align 16
-@constinit.214 = private unnamed_addr constant [2 x %struct.X509Test] [%struct.X509Test { ptr @.str.304, i64 11, ptr @_ZN12_GLOBAL__N_114kWrongHostnameE, i64 12, ptr @X509_VERIFY_PARAM_set1_host, i32 62 }, %struct.X509Test { ptr @.str.841, i64 16, ptr @_ZN12_GLOBAL__N_111kWrongEmailE, i64 17, ptr @X509_VERIFY_PARAM_set1_email, i32 63 }], align 8
+@constinit.214 = private unnamed_addr constant [2 x %struct.X509Test] [%struct.X509Test { ptr @_ZN12_GLOBAL__N_19kHostnameE, i64 11, ptr @_ZN12_GLOBAL__N_114kWrongHostnameE, i64 12, ptr @X509_VERIFY_PARAM_set1_host, i32 62 }, %struct.X509Test { ptr @_ZN12_GLOBAL__N_16kEmailE, i64 16, ptr @_ZN12_GLOBAL__N_111kWrongEmailE, i64 17, ptr @X509_VERIFY_PARAM_set1_email, i32 63 }], align 8
 @.str.215 = private unnamed_addr constant [674 x i8] c"Verify(leaf.get(), {root.get()}, {}, empty_crls, 0, [&test](X509_STORE_CTX *ctx) { X509_VERIFY_PARAM *param = X509_STORE_CTX_get0_param(ctx); switch (0) case 0: default: if (const ::testing::AssertionResult gtest_ar_ = ::testing::AssertionResult(test.func(param, test.correct_value, test.correct_value_len))) ; else return ::testing::internal::AssertHelper(::testing::TestPartResult::kFatalFailure, \22/opt-bench/work/grpc/grpc/third_party/boringssl-with-bazel/crypto/x509/x509_test.cc\22, 1444, ::testing::internal::GetBoolAssertionFailureMessage( gtest_ar_, \22test.func(param, test.correct_value, test.correct_value_len)\22, \22false\22, \22true\22) .c_str()) = ::testing::Message(); })\00", align 1
 @.str.216 = private unnamed_addr constant [20 x i8] c"test.mismatch_error\00", align 1
 @.str.217 = private unnamed_addr constant [682 x i8] c"Verify(leaf.get(), {root.get()}, {}, empty_crls, 0, [&test](X509_STORE_CTX *ctx) { X509_VERIFY_PARAM *param = X509_STORE_CTX_get0_param(ctx); switch (0) case 0: default: if (const ::testing::AssertionResult gtest_ar_ = ::testing::AssertionResult(test.func(param, test.incorrect_value, test.incorrect_value_len))) ; else return ::testing::internal::AssertHelper(::testing::TestPartResult::kFatalFailure, \22/opt-bench/work/grpc/grpc/third_party/boringssl-with-bazel/crypto/x509/x509_test.cc\22, 1454, ::testing::internal::GetBoolAssertionFailureMessage( gtest_ar_, \22test.func(param, test.incorrect_value, test.incorrect_value_len)\22, \22false\22, \22true\22) .c_str()) = ::testing::Message(); })\00", align 1
@@ -264,6 +266,7 @@ begin_hunk_0
 @.str.242 = private unnamed_addr constant [47 x i8] c"X509_check_ip(leaf.get(), kIP, sizeof(kIP), 0)\00", align 1
 @.str.243 = private unnamed_addr constant [57 x i8] c"X509_check_ip(leaf.get(), kWrongIP, sizeof(kWrongIP), 0)\00", align 1
 @.str.244 = private unnamed_addr constant [44 x i8] c"X509_check_ip_asc(leaf.get(), kIPString, 0)\00", align 1
+@_ZN12_GLOBAL__N_19kIPStringE = internal constant [10 x i8] c"127.0.0.1\00", align 1
 @.str.245 = private unnamed_addr constant [49 x i8] c"X509_check_ip_asc(leaf.get(), kWrongIPString, 0)\00", align 1
 @_ZN12_GLOBAL__N_114kWrongIPStringE = internal constant [10 x i8] c"127.0.0.2\00", align 1
 @.str.246 = private unnamed_addr constant [54 x i8] c"X509_check_host(leaf.get(), kHostname, 0, 0, nullptr)\00", align 1
@@ -354,7 +357,7 @@ begin_hunk_0
 @_ZN12_GLOBAL__N_18kP256KeyE = internal constant [243 x i8] c"\0A-----BEGIN PRIVATE KEY-----\0AMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgBw8IcnrUoEqc3VnJ\0ATYlodwi1b8ldMHcO6NHJzgqLtGqhRANCAATmK2niv2Wfl74vHg2UikzVl2u3qR4N\0ARvvdqakendy6WgHn1peoChj5w8SjHlbifINI2xYaHPUdfvGULUvPciLB\0A-----END PRIVATE KEY-----\0A\00", align 16
 @.str.302 = private unnamed_addr constant [4 x i8] c"key\00", align 1
 @.str.303 = private unnamed_addr constant [16 x i8] c"foo.example.com\00", align 1
-@.str.304 = private constant [12 x i8] c"example.com\00", align 1
+@.str.304 = private unnamed_addr constant [12 x i8] c"example.com\00", align 1
 @.str.305 = private unnamed_addr constant [12 x i8] c"EXAMPLE.COM\00", align 1
 @.str.306 = private unnamed_addr constant [11 x i8] c"xample.com\00", align 1
 @.str.307 = private unnamed_addr constant [35 x i8] c"unrelated.much.longer.name.example\00", align 1
@@ -757,7 +760,7 @@ begin_hunk_1
 @.str.838 = private unnamed_addr constant [16 x i8] c"www.example.com\00", align 1
 @.str.839 = private unnamed_addr constant [17 x i8] c"test.example.com\00", align 1
 @.str.840 = private unnamed_addr constant [12 x i8] c"example.org\00", align 1
-@.str.841 = private constant [17 x i8] c"test@example.com\00", align 16
+@.str.841 = private unnamed_addr constant [17 x i8] c"test@example.com\00", align 1
 @.str.842 = private unnamed_addr constant [14 x i8] c"*.EXAMPLE.ORG\00", align 1
 @.str.843 = private unnamed_addr constant [16 x i8] c"www.example.org\00", align 1
 @.str.844 = private unnamed_addr constant [16 x i8] c"WWW.EXAMPLE.ORG\00", align 1
@@ -1160,7 +1163,7 @@ begin_hunk_2
 @_ZTVN12_GLOBAL__N_128X509Test_ParseIPAddress_TestE = internal constant { [8 x ptr] } { [8 x ptr] [ptr null, ptr @_ZTIN12_GLOBAL__N_128X509Test_ParseIPAddress_TestE, ptr @_ZN7testing4TestD2Ev, ptr @_ZN12_GLOBAL__N_128X509Test_ParseIPAddress_TestD0Ev, ptr @_ZN7testing4Test5SetUpEv, ptr @_ZN7testing4Test8TearDownEv, ptr @_ZN12_GLOBAL__N_128X509Test_ParseIPAddress_Test8TestBodyEv, ptr @_ZN7testing4Test5SetupEv] }, align 8
 @_ZTIN12_GLOBAL__N_128X509Test_ParseIPAddress_TestE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN12_GLOBAL__N_128X509Test_ParseIPAddress_TestE, ptr @_ZTIN7testing4TestE }, align 8
 @_ZTSN12_GLOBAL__N_128X509Test_ParseIPAddress_TestE = internal constant [47 x i8] c"N12_GLOBAL__N_128X509Test_ParseIPAddress_TestE\00", align 1
-@.str.1594 = private constant [10 x i8] c"127.0.0.1\00", align 1
+@.str.1594 = private unnamed_addr constant [10 x i8] c"127.0.0.1\00", align 1
 @.str.1595 = private unnamed_addr constant [8 x i8] c"1.2.3.4\00", align 1
 @.str.1596 = private unnamed_addr constant [10 x i8] c"1.2.3.255\00", align 1
 @.str.1597 = private unnamed_addr constant [16 x i8] c"255.255.255.255\00", align 1
@@ -1563,7 +1566,7 @@ bb.q:                                             ; preds = %_ZN12_GLOBAL__N_111
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
   store i32 1, ptr %i.a, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #25
-  %i.bo = invoke i32 @X509_check_host(ptr noundef nonnull %i.ad, ptr noundef nonnull @.str.304, i64 noundef 11, i32 noundef 0, ptr noundef null)
+  %i.bo = invoke i32 @X509_check_host(ptr noundef nonnull %i.ad, ptr noundef nonnull @_ZN12_GLOBAL__N_19kHostnameE, i64 noundef 11, i32 noundef 0, ptr noundef null)
           to label %bb.r unwind label %bb.u       ; 2 uses
 
 bb.r:                                             ; preds = %bb.q
@@ -1844,7 +1847,7 @@ _ZN7testing15AssertionResultD2Ev.exit155:         ; preds = %bb.au, %_ZNKSt14def
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #25
   store i32 1, ptr %i.e, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #25
-  %i.dr = invoke i32 @X509_check_email(ptr noundef nonnull %i.ad, ptr noundef nonnull @.str.841, i64 noundef 16, i32 noundef 0)
+  %i.dr = invoke i32 @X509_check_email(ptr noundef nonnull %i.ad, ptr noundef nonnull @_ZN12_GLOBAL__N_16kEmailE, i64 noundef 16, i32 noundef 0)
           to label %bb.aw unwind label %bb.ba     ; 2 uses
 
 bb.aw:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit155
@@ -2247,7 +2250,7 @@ _ZN7testing15AssertionResultD2Ev.exit221:         ; preds = %bb.dg, %_ZNKSt14def
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m) #25
   store i32 1, ptr %i.m, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #25
-  %i.hx = invoke i32 @X509_check_ip_asc(ptr noundef nonnull %i.ad, ptr noundef nonnull @.str.1594, i32 noundef 0)
+  %i.hx = invoke i32 @X509_check_ip_asc(ptr noundef nonnull %i.ad, ptr noundef nonnull @_ZN12_GLOBAL__N_19kIPStringE, i32 noundef 0)
           to label %bb.di unwind label %bb.dm     ; 2 uses
 
 bb.di:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit221
@@ -2533,7 +2536,7 @@ _ZN7testing15AssertionResultD2Ev.exit254:         ; preds = %bb.em, %_ZNKSt14def
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q) #25
   store i32 1, ptr %i.q, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r) #25
-  %i.ka = invoke i32 @X509_check_host(ptr noundef nonnull %i.ad, ptr noundef nonnull @.str.304, i64 noundef 0, i32 noundef 0, ptr noundef null)
+  %i.ka = invoke i32 @X509_check_host(ptr noundef nonnull %i.ad, ptr noundef nonnull @_ZN12_GLOBAL__N_19kHostnameE, i64 noundef 0, i32 noundef 0, ptr noundef null)
           to label %bb.eo unwind label %bb.es     ; 2 uses
 
 bb.eo:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit254
@@ -2819,7 +2822,7 @@ _ZN7testing15AssertionResultD2Ev.exit288:         ; preds = %bb.fs, %_ZNKSt14def
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u) #25
   store i32 1, ptr %i.u, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v) #25
-  %i.mc = invoke i32 @X509_check_email(ptr noundef nonnull %i.ad, ptr noundef nonnull @.str.841, i64 noundef 0, i32 noundef 0)
+  %i.mc = invoke i32 @X509_check_email(ptr noundef nonnull %i.ad, ptr noundef nonnull @_ZN12_GLOBAL__N_16kEmailE, i64 noundef 0, i32 noundef 0)
           to label %bb.fu unwind label %bb.fy     ; 2 uses
 
 bb.fu:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit288

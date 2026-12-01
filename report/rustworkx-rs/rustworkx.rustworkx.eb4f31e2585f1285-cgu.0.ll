@@ -205,6 +205,7 @@ begin_hunk_0
 @_RNvNvXs1d_CskcxRuJ53GpR_9rustworkxNtB8_13NegativeCycleNtNtCsi0YPOvDEjiZ_4pyo311type_object10PyTypeInfo15type_object_raw11TYPE_OBJECT = internal global [16 x i8] zeroinitializer, align 8
 @_RNvNvXs1i_CskcxRuJ53GpR_9rustworkxNtB8_16FailedToConvergeNtNtCsi0YPOvDEjiZ_4pyo311type_object10PyTypeInfo15type_object_raw11TYPE_OBJECT = internal global [16 x i8] zeroinitializer, align 8
 @_RNvNvXs1n_CskcxRuJ53GpR_9rustworkxNtB8_17GraphNotBipartiteNtNtCsi0YPOvDEjiZ_4pyo311type_object10PyTypeInfo15type_object_raw11TYPE_OBJECT = internal global [16 x i8] zeroinitializer, align 8
+@_RNvNvXs28_NtCskcxRuJ53GpR_9rustworkx9iteratorsNtB8_13BFSSuccessorsNtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass11PyClassImpl10items_iter15INTRINSIC_ITEMS = internal constant <{ ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr inttoptr (i64 8 to ptr), [8 x i8] zeroinitializer, ptr inttoptr (i64 8 to ptr), [8 x i8] zeroinitializer }>, align 8
 @_RNvNvXs28_NtCskcxRuJ53GpR_9rustworkx9iteratorsNtB8_13BFSSuccessorsNtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass11PyClassImpl16lazy_type_object11TYPE_OBJECT = internal global <{ [5 x i8], [3 x i8], [24 x i8], [40 x i8], [4 x i8], [12 x i8], [4 x i8], [4 x i8] }> <{ [5 x i8] zeroinitializer, [3 x i8] undef, [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00", [40 x i8] undef, [4 x i8] c"\03\00\00\00", [12 x i8] undef, [4 x i8] c"\03\00\00\00", [4 x i8] undef }>, align 8
 @3710 = private unnamed_addr constant [16 x i8] c"__length_hint__\00", align 1
 @3711 = private unnamed_addr constant [28 x i8] c"__length_hint__($self)\0A--\0A\0A\00", align 1
@@ -607,7 +608,7 @@ begin_hunk_1
 @4164 = private unnamed_addr constant [13 x i8] c"NodeOutBounds", align 1
 @PyExc_ValueError = external local_unnamed_addr global ptr
 @4165 = private unnamed_addr constant [23 x i8] c"\14Input/output error: \C0\00", align 1
-@4166 = private constant <{ ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr inttoptr (i64 8 to ptr), [8 x i8] zeroinitializer, ptr inttoptr (i64 8 to ptr), [8 x i8] zeroinitializer }>, align 8
+@4166 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr inttoptr (i64 8 to ptr), [8 x i8] zeroinitializer, ptr inttoptr (i64 8 to ptr), [8 x i8] zeroinitializer }>, align 8
 @4167 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @1647, [16 x i8] c"a\00\00\00\00\00\00\00w\00\00\00.\00\00\00" }>, align 8
 @4168 = private unnamed_addr constant [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00", align 8
 @PyExc_TypeError = external local_unnamed_addr global ptr
@@ -1010,7 +1011,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 0, ptr %i.b, align 8, !alias.scope !32457
-  store ptr @4166, ptr %i.a, align 8, !alias.scope !32457
+  store ptr @_RNvNvXs28_NtCskcxRuJ53GpR_9rustworkx9iteratorsNtB8_13BFSSuccessorsNtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass11PyClassImpl10items_iter15INTRINSIC_ITEMS, ptr %i.a, align 8, !alias.scope !32457
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr @_RNvNvXs2e_NtCskcxRuJ53GpR_9rustworkx9iteratorsINtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass20PyClassImplCollectorNtB8_13BFSSuccessorsEINtBL_9PyMethodsB1I_E10py_methods5ITEMS, ptr %i.c, align 8, !alias.scope !32457
   call void @_RNvNvNtNtCsi0YPOvDEjiZ_4pyo37pyclass18create_type_object18create_type_object5inner(ptr noalias nofree noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %0, ptr noundef nonnull @PyBaseObject_Type, ptr noundef nonnull @_RINvNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass10tp_deallocNtNtCskcxRuJ53GpR_9rustworkx9iterators13BFSSuccessorsEBT_, ptr noundef nonnull @_RINvNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass18tp_dealloc_with_gcNtNtCskcxRuJ53GpR_9rustworkx9iterators13BFSSuccessorsEB11_, i1 noundef zeroext false, i1 noundef zeroext true, i1 noundef zeroext false, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @892, i64 noundef 1030, i64 noundef 0, i64 undef, i64 noundef 0, i64 undef, i1 noundef zeroext false, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(24) %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @893, i64 noundef 13, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @861, i64 9, i64 noundef 48)
@@ -1413,17 +1414,11 @@ _RNvXsg_NtCshByAT0BfsDP_7ndarray9iteratorsINtB5_7IterMutdINtNtNtB7_9dimension3di
   %i.gj = add i64 %i.r, -1
   %i.gk = tail call i64 @llvm.umin.i64(i64 %.val4.i200, i64 %i.gj)
   %i.gl = add i64 %i.gk, 1                        ; 3 uses
-  %min.iters.check58 = icmp ugt i64 %i.gl, 8
+  %min.iters.check58 = icmp ugt i64 %i.gl, 6
   %ident.check.not = icmp eq i64 %.val6.i202, 1
   %or.cond81 = select i1 %min.iters.check58, i1 %ident.check.not, i1 false
-  %6 = insertelement <2 x ptr> poison, ptr %i.cg, i64 0
-  %7 = shufflevector <2 x ptr> %6, <2 x ptr> poison, <2 x i32> zeroinitializer
-  %8 = insertelement <2 x ptr> poison, ptr %scevgep56, i64 0
-  %9 = shufflevector <2 x ptr> %8, <2 x ptr> poison, <2 x i32> zeroinitializer
   %.mask = and i64 %.val5.i203, 1152921504606846976
   %stride.check = icmp ne i64 %.mask, 0
-  %bound062 = icmp ult ptr %i.cg, %scevgep56
-  %invariant.op = or i1 %bound062, %stride.check
   %i.gm = and i64 %i.gl, 3                        ; 2 uses
   %i.gn = icmp eq i64 %i.gm, 0
   %i.go = select i1 %i.gn, i64 4, i64 %i.gm
@@ -1723,16 +1718,14 @@ bb.be:                                            ; preds = %.lr.ph605, %.loopex
   br i1 %.not67, label %.split557.split.us.split.us.preheader, label %.split557.split.us.split
 
 .split557.split.us.split.us.preheader:            ; preds = %.split557.split.us
-  %10 = insertelement <2 x ptr> poison, ptr %scevgep54, i64 0
-  %11 = insertelement <2 x ptr> %10, ptr %scevgep, i64 1
-  %12 = icmp ult <2 x ptr> %7, %11
-  %13 = insertelement <2 x ptr> poison, ptr %scevgep55, i64 0
-  %14 = insertelement <2 x ptr> %13, ptr %scevgep53, i64 1
-  %15 = icmp ult <2 x ptr> %14, %9
-  %16 = and <2 x i1> %12, %15
-  %17 = bitcast <2 x i1> %16 to i2
-  %18 = icmp ne i2 %17, 0
-  %op.rdx82.reass = or i1 %18, %invariant.op
+  %bound0 = icmp ult ptr %i.cg, %scevgep54
+  %bound1 = icmp ult ptr %scevgep55, %scevgep56
+  %found.conflict = and i1 %bound0, %bound1
+  %6 = or i1 %found.conflict, %stride.check
+  %bound056 = icmp ult ptr %i.cg, %scevgep
+  %bound157 = icmp ult ptr %scevgep53, %scevgep56
+  %found.conflict58 = and i1 %bound056, %bound157
+  %op.rdx82.reass = or i1 %6, %found.conflict58
   br label %.split557.split.us.split.us
 
 .split557.split.us.split.us:                      ; preds = %.split557.split.us.split.us.preheader, %.loopexit.us.us
@@ -2135,17 +2128,11 @@ _RNvXsg_NtCshByAT0BfsDP_7ndarray9iteratorsINtB5_7IterMutdINtNtNtB7_9dimension3di
   %i.gj = add i64 %i.r, -1
   %i.gk = tail call i64 @llvm.umin.i64(i64 %.val4.i198, i64 %i.gj)
   %i.gl = add i64 %i.gk, 1                        ; 3 uses
-  %min.iters.check802 = icmp ugt i64 %i.gl, 8
+  %min.iters.check802 = icmp ugt i64 %i.gl, 6
   %ident.check.not = icmp eq i64 %.val6.i200, 1
   %or.cond825 = select i1 %min.iters.check802, i1 %ident.check.not, i1 false
-  %7 = insertelement <2 x ptr> poison, ptr %i.cg, i64 0
-  %8 = shufflevector <2 x ptr> %7, <2 x ptr> poison, <2 x i32> zeroinitializer
-  %9 = insertelement <2 x ptr> poison, ptr %scevgep800, i64 0
-  %10 = shufflevector <2 x ptr> %9, <2 x ptr> poison, <2 x i32> zeroinitializer
   %.mask = and i64 %.val5.i201, 1152921504606846976
   %stride.check = icmp ne i64 %.mask, 0
-  %bound0806 = icmp ult ptr %i.cg, %scevgep800
-  %invariant.op = or i1 %bound0806, %stride.check
   %i.gm = and i64 %i.gl, 3                        ; 2 uses
   %i.gn = icmp eq i64 %i.gm, 0
   %i.go = select i1 %i.gn, i64 4, i64 %i.gm
@@ -2445,16 +2432,14 @@ bb.be:                                            ; preds = %.lr.ph603, %.loopex
   br i1 %.not67, label %.split555.split.us.split.us.preheader, label %.split555.split.us.split
 
 .split555.split.us.split.us.preheader:            ; preds = %.split555.split.us
-  %11 = insertelement <2 x ptr> poison, ptr %scevgep798, i64 0
-  %12 = insertelement <2 x ptr> %11, ptr %scevgep, i64 1
-  %13 = icmp ult <2 x ptr> %8, %12
-  %14 = insertelement <2 x ptr> poison, ptr %scevgep799, i64 0
-  %15 = insertelement <2 x ptr> %14, ptr %scevgep797, i64 1
-  %16 = icmp ult <2 x ptr> %15, %10
-  %17 = and <2 x i1> %13, %16
-  %18 = bitcast <2 x i1> %17 to i2
-  %19 = icmp ne i2 %18, 0
-  %op.rdx826.reass = or i1 %19, %invariant.op
+  %bound0 = icmp ult ptr %i.cg, %scevgep798
+  %bound1 = icmp ult ptr %scevgep799, %scevgep800
+  %found.conflict = and i1 %bound0, %bound1
+  %7 = or i1 %found.conflict, %stride.check
+  %bound0800 = icmp ult ptr %i.cg, %scevgep
+  %bound1801 = icmp ult ptr %scevgep797, %scevgep800
+  %found.conflict802 = and i1 %bound0800, %bound1801
+  %op.rdx826.reass = or i1 %7, %found.conflict802
   br label %.split555.split.us.split.us
 
 .split555.split.us.split.us:                      ; preds = %.split555.split.us.split.us.preheader, %.loopexit.us.us
@@ -2857,7 +2842,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store i64 0, ptr %i.b, align 8, !alias.scope !73260
-  store ptr @4166, ptr %i.a, align 8, !alias.scope !73260
+  store ptr @_RNvNvXs28_NtCskcxRuJ53GpR_9rustworkx9iteratorsNtB8_13BFSSuccessorsNtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass11PyClassImpl10items_iter15INTRINSIC_ITEMS, ptr %i.a, align 8, !alias.scope !73260
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store ptr @_RNvNvXs2e_NtCskcxRuJ53GpR_9rustworkx9iteratorsINtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass20PyClassImplCollectorNtB8_13BFSSuccessorsEINtBL_9PyMethodsB1I_E10py_methods5ITEMS, ptr %i.c, align 8, !alias.scope !73260
   call void @_RNvMs0_NtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass16lazy_type_objectNtB5_19LazyTypeObjectInner15get_or_try_init(ptr noalias nofree noundef nonnull sret([72 x i8]) align 8 captures(address) dereferenceable(72) %0, ptr noundef nonnull align 8 @_RNvNvXs28_NtCskcxRuJ53GpR_9rustworkx9iteratorsNtB8_13BFSSuccessorsNtNtNtCsi0YPOvDEjiZ_4pyo35impl_7pyclass11PyClassImpl16lazy_type_object11TYPE_OBJECT, ptr noundef nonnull @_RINvNtNtCsi0YPOvDEjiZ_4pyo37pyclass18create_type_object18create_type_objectNtNtCskcxRuJ53GpR_9rustworkx9iterators13BFSSuccessorsEB1f_, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @893, i64 noundef 13, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(24) %i.a)
@@ -3260,7 +3245,7 @@ begin_hunk_6_@llvm.vector.reduce.add.v2i64
 !35329 = !{!35245}
 !35330 = !{!35246}
 !35331 = !{!35247}
-!35332 = !{!35244, !35245, !35246}
+!35332 = !{!35244, !35245}
 !35333 = !{!35254, !35252, !35251}
 !35334 = !{!35256}
 !35335 = !{!35258}
@@ -3501,7 +3486,7 @@ begin_hunk_6_@llvm.vector.reduce.add.v2i64
 !35570 = !{!35486}
 !35571 = !{!35487}
 !35572 = !{!35488}
-!35573 = !{!35485, !35486, !35487}
+!35573 = !{!35485, !35486}
 !35574 = !{!35495, !35493, !35492}
 !35575 = !{!35497}
 !35576 = !{!35499}

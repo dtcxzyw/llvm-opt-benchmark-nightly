@@ -53,7 +53,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.20 = private unnamed_addr constant [10 x i8] c"Transport\00", align 1
 @.str.21 = private unnamed_addr constant [15 x i8] c"rtsp.transport\00", align 1
 @hf_rtsp_rdtfeaturelevel = internal global i32 0, align 4
-@.str.22 = private constant [16 x i8] c"RDTFeatureLevel\00", align 16
+@.str.22 = private unnamed_addr constant [16 x i8] c"RDTFeatureLevel\00", align 1
 @.str.23 = private unnamed_addr constant [23 x i8] c"rtsp.rdt-feature-level\00", align 1
 @hf_rtsp_cseq = internal global i32 0, align 4
 @.str.24 = private unnamed_addr constant [5 x i8] c"CSeq\00", align 1
@@ -65,7 +65,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.28 = private unnamed_addr constant [17 x i8] c"Content-Location\00", align 1
 @.str.29 = private unnamed_addr constant [22 x i8] c"rtsp.content-location\00", align 1
 @hf_rtsp_X_Vig_Msisdn = internal global i32 0, align 4
-@.str.30 = private constant [13 x i8] c"X-Vig-Msisdn\00", align 1
+@.str.30 = private unnamed_addr constant [13 x i8] c"X-Vig-Msisdn\00", align 1
 @.str.31 = private unnamed_addr constant [18 x i8] c"rtsp.X_Vig_Msisdn\00", align 1
 @hf_rtsp_magic = internal global i32 0, align 4
 @.str.32 = private unnamed_addr constant [6 x i8] c"Magic\00", align 1
@@ -151,6 +151,8 @@ target triple = "x86_64-pc-linux-gnu"
 @rtsp_content_type = internal constant [14 x i8] c"Content-Type:\00", align 1
 @rtsp_content_length = internal constant [16 x i8] c"Content-Length:\00", align 16
 @rtsp_Session = internal constant [9 x i8] c"Session:\00", align 1
+@rtsp_X_Vig_Msisdn = internal constant [13 x i8] c"X-Vig-Msisdn\00", align 1
+@rtsp_rdt_feature_level = internal constant [16 x i8] c"RDTFeatureLevel\00", align 16
 @rtsp_cseq = internal constant [6 x i8] c"CSeq:\00", align 1
 @rtsp_content_base = internal constant [14 x i8] c"Content-Base:\00", align 1
 @rtsp_content_location = internal constant [18 x i8] c"Content-Location:\00", align 16
@@ -553,7 +555,7 @@ bb.bz:                                            ; preds = %bb.bx
   br i1 %i.lz, label %bb.ca, label %.thread432.i
 
 bb.ca:                                            ; preds = %bb.bz
-  %i.ma = call i32 @g_ascii_strncasecmp(ptr noundef %i.fe, ptr noundef @.str.30, i64 noundef 12)
+  %i.ma = call i32 @g_ascii_strncasecmp(ptr noundef %i.fe, ptr noundef @rtsp_X_Vig_Msisdn, i64 noundef 12)
   %i.mb = icmp eq i32 %i.ma, 0
   br i1 %i.mb, label %bb.cb, label %bb.cd
 
@@ -585,7 +587,7 @@ bb.cd:                                            ; preds = %bb.ca
   br i1 %i.mm, label %bb.ce, label %.thread432.i
 
 bb.ce:                                            ; preds = %bb.cd
-  %i.mn = call i32 @g_ascii_strncasecmp(ptr noundef %i.fe, ptr noundef @.str.22, i64 noundef 15)
+  %i.mn = call i32 @g_ascii_strncasecmp(ptr noundef %i.fe, ptr noundef @rtsp_rdt_feature_level, i64 noundef 15)
   %i.mo = icmp eq i32 %i.mn, 0
   br i1 %i.mo, label %bb.cf, label %thread-pre-split433.i
 

@@ -13,6 +13,7 @@ target triple = "x86_64-pc-linux-gnu"
 
 @sane_ctype = external local_unnamed_addr constant [256 x i8], align 16
 @.str = private unnamed_addr constant [6 x i8] c"utf-8\00", align 1
+@same_encoding.utf8 = internal constant [6 x i8] c"UTF-8\00", align 1
 @strbuf_slopbuf = external global [0 x i8], align 1
 @__const.utf8_fprintf.buf = private unnamed_addr constant %struct.strbuf { i64 0, i64 0, ptr @strbuf_slopbuf }, align 8
 @.str.1 = private unnamed_addr constant [13 x i8] c"UTF-16LE-BOM\00", align 1
@@ -39,7 +40,7 @@ target triple = "x86_64-pc-linux-gnu"
 @__PRETTY_FUNCTION__.strbuf_setlen = private unnamed_addr constant [44 x i8] c"void strbuf_setlen(struct strbuf *, size_t)\00", align 1
 @.str.24 = private unnamed_addr constant [27 x i8] c"size_t overflow: %lu + %lu\00", align 1
 @.str.25 = private unnamed_addr constant [27 x i8] c"size_t overflow: %lu * %lu\00", align 1
-@.str.26 = private constant [6 x i8] c"UTF-8\00", align 1
+@.str.26 = private unnamed_addr constant [6 x i8] c"UTF-8\00", align 1
 @.str.27 = private unnamed_addr constant [8 x i8] c"latin-1\00", align 1
 @.str.28 = private unnamed_addr constant [11 x i8] c"ISO-8859-1\00", align 1
 
@@ -442,9 +443,9 @@ skip_iprefix_impl.exit.thread:                    ; preds = %skip_iprefix_impl.e
 define dso_local range(i32 0, 2) i32 @same_encoding(ptr nofree noundef readonly captures(address_is_null) %0, ptr nofree noundef readonly captures(address_is_null) %1) local_unnamed_addr #9 {
 bb.a:
   %.not = icmp eq ptr %0, null
-  %spec.store.select = select i1 %.not, ptr @.str.26, ptr %0 ; 2 uses
+  %spec.store.select = select i1 %.not, ptr @same_encoding.utf8, ptr %0 ; 2 uses
   %.not7 = icmp eq ptr %1, null
-  %spec.store.select1 = select i1 %.not7, ptr @.str.26, ptr %1 ; 2 uses
+  %spec.store.select1 = select i1 %.not7, ptr @same_encoding.utf8, ptr %1 ; 2 uses
   %i.a = tail call fastcc i32 @same_utf_encoding(ptr noundef nonnull %spec.store.select, ptr noundef nonnull %spec.store.select1)
   %.not8 = icmp eq i32 %i.a, 0
   br i1 %.not8, label %bb.b, label %bb.c

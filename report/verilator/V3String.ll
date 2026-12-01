@@ -205,10 +205,11 @@ $_ZSt19piecewise_construct = comdat any
 @.str.33 = private unnamed_addr constant [41 x i8] c"ncNWdKAkso6EQAgLUzFlLphfLWHXofyoCmSLf5B6\00", align 1
 @.str.34 = private unnamed_addr constant [11 x i8] c"Test using\00", align 1
 @.str.35 = private unnamed_addr constant [64 x i8] c" larger than block-size key and larger than one block-size data\00", align 1
+@_ZZN5VName6dehashERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE4VHSH = internal constant [7 x i8] c"__Vhsh\00", align 1
 @.str.36 = private unnamed_addr constant [8 x i8] c"__DOT__\00", align 1
 @.str.37 = private unnamed_addr constant [33 x i8] c"String not in reverse hash map '\00", align 1
 @.str.38 = private unnamed_addr constant [2 x i8] c"'\00", align 1
-@.str.39 = private constant [7 x i8] c"__Vhsh\00", align 1
+@.str.39 = private unnamed_addr constant [7 x i8] c"__Vhsh\00", align 1
 @_ZZN11VSpellCheck12editDistanceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_E11s_v_two_ago = internal unnamed_addr global %"struct.std::array.7" zeroinitializer, align 4
 @_ZZN11VSpellCheck12editDistanceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_E11s_v_one_ago = internal unnamed_addr global %"struct.std::array.7" zeroinitializer, align 4
 @_ZZN11VSpellCheck12editDistanceERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES7_E8s_v_next = internal unnamed_addr global %"struct.std::array.7" zeroinitializer, align 4
@@ -611,7 +612,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.d, %bb.e
   %.pn114 = phi i64 [ %i.ah, %bb.e ], [ %i.ad, %bb.d ] ; 2 uses
   %storemerge = getelementptr inbounds i8, ptr %i.ae, i64 %.pn114 ; 3 uses
-  %i.ai = invoke ptr @_ZSt8__searchIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_NS0_5__ops19_Iter_equal_to_iterEET_SD_SD_T0_SE_T1_(ptr %i.af, ptr %storemerge, ptr noundef nonnull @.str.39, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @.str.39, i64 6))
+  %i.ai = invoke ptr @_ZSt8__searchIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_NS0_5__ops19_Iter_equal_to_iterEET_SD_SD_T0_SE_T1_(ptr %i.af, ptr %storemerge, ptr noundef nonnull @_ZZN5VName6dehashERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE4VHSH, ptr noundef nonnull getelementptr inbounds nuw (i8, ptr @_ZZN5VName6dehashERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE4VHSH, i64 6))
           to label %_ZSt6searchIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_ET_SB_SB_T0_SC_.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 4 uses
 
 _ZSt6searchIN9__gnu_cxx17__normal_iteratorIPKcNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_ET_SB_SB_T0_SC_.exit: ; preds = %bb.f

@@ -173,6 +173,7 @@ target triple = "x86_64-pc-linux-gnu"
 @__const.linux_sys_state_suspend.sysfile_strs = private unnamed_addr constant [3 x ptr] [ptr @.str.124, ptr @.str.125, ptr null], align 16
 @__func__.linux_sys_state_suspend = private unnamed_addr constant [24 x i8] c"linux_sys_state_suspend\00", align 1
 @.str.128 = private unnamed_addr constant [34 x i8] c"suspend: cannot write to '%s': %m\00", align 1
+@transfer_vcpu.fn = internal constant [7 x i8] c"online\00", align 1
 @__func__.transfer_vcpu = private unnamed_addr constant [14 x i8] c"transfer_vcpu\00", align 1
 @.str.129 = private unnamed_addr constant [21 x i8] c"could not open %s/%s\00", align 1
 @.str.130 = private unnamed_addr constant [41 x i8] c"logical processor #%ld can't be offlined\00", align 1
@@ -184,7 +185,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.135 = private unnamed_addr constant [44 x i8] c"Internal error, 'result' should not be NULL\00", align 1
 @.str.136 = private unnamed_addr constant [38 x i8] c"/sys/devices/system/memory/memory%ld/\00", align 1
 @.str.137 = private unnamed_addr constant [6 x i8] c"state\00", align 1
-@.str.138 = private constant [7 x i8] c"online\00", align 1
+@.str.138 = private unnamed_addr constant [7 x i8] c"online\00", align 1
 @.str.139 = private unnamed_addr constant [10 x i8] c"removable\00", align 1
 @.str.140 = private unnamed_addr constant [8 x i8] c"offline\00", align 1
 @__func__.ga_write_sysfs_file = private unnamed_addr constant [20 x i8] c"ga_write_sysfs_file\00", align 1
@@ -587,7 +588,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.f = select i1 %1, i32 0, i32 2
-  %i.g = tail call i32 (i32, ptr, i32, ...) @openat64(i32 noundef %i.b, ptr noundef nonnull @.str.138, i32 noundef %i.f) #14 ; 4 uses
+  %i.g = tail call i32 (i32, ptr, i32, ...) @openat64(i32 noundef %i.b, ptr noundef nonnull @transfer_vcpu.fn, i32 noundef %i.f) #14 ; 4 uses
   %i.h = icmp eq i32 %i.g, -1
   br i1 %i.h, label %bb.d, label %bb.j
 
@@ -598,7 +599,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %.not45, label %bb.f, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  tail call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1515, ptr noundef nonnull @__func__.transfer_vcpu, i32 noundef %i.j, ptr noundef nonnull @.str.129, ptr noundef %2, ptr noundef nonnull @.str.138) #14
+  tail call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1515, ptr noundef nonnull @__func__.transfer_vcpu, i32 noundef %i.j, ptr noundef nonnull @.str.129, ptr noundef %2, ptr noundef nonnull @transfer_vcpu.fn) #14
   br label %bb.u
 
 bb.f:                                             ; preds = %bb.d
@@ -634,11 +635,11 @@ bb.j:                                             ; preds = %bb.c
 bb.k:                                             ; preds = %bb.j
   %i.r = tail call ptr @__errno_location() #16
   %i.s = load i32, ptr %i.r, align 4
-  call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1528, ptr noundef nonnull @__func__.transfer_vcpu, i32 noundef %i.s, ptr noundef nonnull @.str.131, ptr noundef %2, ptr noundef nonnull @.str.138) #14
+  call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1528, ptr noundef nonnull @__func__.transfer_vcpu, i32 noundef %i.s, ptr noundef nonnull @.str.131, ptr noundef %2, ptr noundef nonnull @transfer_vcpu.fn) #14
   br label %bb.r
 
 bb.l:                                             ; preds = %bb.j
-  call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1531, ptr noundef nonnull @__func__.transfer_vcpu, ptr noundef nonnull @.str.132, ptr noundef %2, ptr noundef nonnull @.str.138) #14
+  call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1531, ptr noundef nonnull @__func__.transfer_vcpu, ptr noundef nonnull @.str.132, ptr noundef %2, ptr noundef nonnull @transfer_vcpu.fn) #14
   br label %bb.r
 
 bb.m:                                             ; preds = %bb.j
@@ -673,7 +674,7 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %bb.p
   %i.ag = tail call ptr @__errno_location() #16
   %i.ah = load i32, ptr %i.ag, align 4
-  call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1539, ptr noundef nonnull @__func__.transfer_vcpu, i32 noundef %i.ah, ptr noundef nonnull @.str.133, ptr noundef %2, ptr noundef nonnull @.str.138) #14
+  call void (ptr, ptr, i32, ptr, i32, ptr, ...) @error_setg_errno_internal(ptr noundef nonnull %3, ptr noundef nonnull @.str.6, i32 noundef 1539, ptr noundef nonnull @__func__.transfer_vcpu, i32 noundef %i.ah, ptr noundef nonnull @.str.133, ptr noundef %2, ptr noundef nonnull @transfer_vcpu.fn) #14
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.l, %bb.o, %bb.q, %bb.p, %bb.n, %bb.k

@@ -205,7 +205,7 @@ $_ZTSN16OpenColorIO_v2_514RangeTransformE = comdat any
 @.str.18 = private unnamed_addr constant [55 x i8] c"The value type of key 'environment' needs to be a map.\00", align 1
 @.str.19 = private unnamed_addr constant [12 x i8] c"search_path\00", align 1
 @.str.21 = private unnamed_addr constant [14 x i8] c"strictparsing\00", align 1
-@.str.22 = private constant [5 x i8] c"name\00", align 1
+@.str.22 = private unnamed_addr constant [5 x i8] c"name\00", align 1
 @.str.23 = private unnamed_addr constant [17 x i8] c"family_separator\00", align 1
 @.str.24 = private unnamed_addr constant [41 x i8] c"Config v1 can't have 'family_separator'.\00", align 1
 @.str.25 = private unnamed_addr constant [53 x i8] c"'family_separator' value must be a single character.\00", align 1
@@ -238,7 +238,7 @@ $_ZTSN16OpenColorIO_v2_514RangeTransformE = comdat any
 @.str.53 = private unnamed_addr constant [16 x i8] c"active_displays\00", align 1
 @.str.54 = private unnamed_addr constant [13 x i8] c"active_views\00", align 1
 @.str.55 = private unnamed_addr constant [21 x i8] c"inactive_colorspaces\00", align 1
-@.str.56 = private constant [12 x i8] c"colorspaces\00", align 1
+@.str.56 = private unnamed_addr constant [12 x i8] c"colorspaces\00", align 1
 @.str.57 = private unnamed_addr constant [58 x i8] c"'colorspaces' field needs to be a (- !<ColorSpace>) list.\00", align 1
 @.str.58 = private unnamed_addr constant [11 x i8] c"ColorSpace\00", align 1
 @.str.59 = private unnamed_addr constant [23 x i8] c"Colorspace with name '\00", align 1
@@ -344,6 +344,8 @@ $_ZTSN16OpenColorIO_v2_514RangeTransformE = comdat any
 @.str.124 = private unnamed_addr constant [5 x i8] c".inf\00", align 1
 @.str.130 = private unnamed_addr constant [6 x i8] c"-.inf\00", align 1
 @.str.133 = private unnamed_addr constant [5 x i8] c".nan\00", align 1
+@_ZN16OpenColorIO_v2_513FileRuleUtilsL4NameE = internal constant [5 x i8] c"name\00", align 1
+@_ZN16OpenColorIO_v2_513FileRuleUtilsL10ColorSpaceE = internal constant [11 x i8] c"colorspace\00", align 1
 @_ZN16OpenColorIO_v2_513FileRuleUtilsL7PatternE = internal constant [8 x i8] c"pattern\00", align 1
 @_ZN16OpenColorIO_v2_513FileRuleUtilsL9ExtensionE = internal constant [10 x i8] c"extension\00", align 1
 @_ZN16OpenColorIO_v2_513FileRuleUtilsL5RegexE = internal constant [6 x i8] c"regex\00", align 1
@@ -365,12 +367,13 @@ $_ZTSN16OpenColorIO_v2_514RangeTransformE = comdat any
 @.str.148 = private unnamed_addr constant [16 x i8] c", unknown key '\00", align 1
 @.str.149 = private unnamed_addr constant [7 x i8] c"' in '\00", align 1
 @_ZN16OpenColorIO_v2_516ViewingRuleUtilsL4NameE = internal constant [5 x i8] c"name\00", align 1
+@_ZN16OpenColorIO_v2_516ViewingRuleUtilsL11ColorSpacesE = internal constant [12 x i8] c"colorspaces\00", align 1
 @_ZN16OpenColorIO_v2_516ViewingRuleUtilsL9EncodingsE = internal constant [10 x i8] c"encodings\00", align 1
 @_ZN16OpenColorIO_v2_516ViewingRuleUtilsL9CustomKeyE = internal constant [7 x i8] c"custom\00", align 1
 @.str.150 = private unnamed_addr constant [31 x i8] c"viewing_rules custom attribute\00", align 1
 @.str.151 = private unnamed_addr constant [16 x i8] c"Viewing rules: \00", align 1
 @.str.152 = private unnamed_addr constant [15 x i8] c"view_transform\00", align 1
-@.str.153 = private constant [11 x i8] c"colorspace\00", align 1
+@.str.153 = private unnamed_addr constant [11 x i8] c"colorspace\00", align 1
 @.str.154 = private unnamed_addr constant [19 x i8] c"display_colorspace\00", align 1
 @.str.156 = private unnamed_addr constant [5 x i8] c"rule\00", align 1
 @.str.157 = private unnamed_addr constant [30 x i8] c"View does not specify 'name'.\00", align 1
@@ -773,7 +776,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %_ZN
           to label %.noexc558 unwind label %.loopexit.split-lp1615.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc558:                                        ; preds = %.noexc557
-  %i.ik = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.ij, ptr noundef nonnull @.str.22)
+  %i.ik = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.ij, ptr noundef nonnull @_ZN16OpenColorIO_v2_513FileRuleUtilsL4NameE)
           to label %.noexc559 unwind label %.loopexit.split-lp1615.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc559:                                        ; preds = %.noexc558
@@ -808,7 +811,7 @@ bb.bw:                                            ; preds = %bb.bv
           to label %.noexc564 unwind label %.loopexit.split-lp1615.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc564:                                        ; preds = %bb.bw
-  %i.it = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.is, ptr noundef nonnull @.str.153)
+  %i.it = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.is, ptr noundef nonnull @_ZN16OpenColorIO_v2_513FileRuleUtilsL10ColorSpaceE)
           to label %.noexc565 unwind label %.loopexit.split-lp1615.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc565:                                        ; preds = %.noexc564
@@ -1211,7 +1214,7 @@ bb.dr:                                            ; preds = %.noexc634
           to label %.noexc635 unwind label %.loopexit.split-lp1601.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc635:                                        ; preds = %bb.dr
-  %i.qi = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.qh, ptr noundef nonnull @.str.56)
+  %i.qi = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.qh, ptr noundef nonnull @_ZN16OpenColorIO_v2_516ViewingRuleUtilsL11ColorSpacesE)
           to label %.noexc636 unwind label %.loopexit.split-lp1601.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .noexc636:                                        ; preds = %.noexc635
@@ -1284,7 +1287,7 @@ bb.dv:                                            ; preds = %bb.dt, %.lr.ph.i
   br label %.loopexit.split-lp121.i
 
 _ZN4YAMLlsERNS_7EmitterENS_13EMITTER_MANIPE.exit.i: ; preds = %._crit_edge.i
-  %i.qy = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.qs, ptr noundef nonnull @.str.56)
+  %i.qy = invoke noundef nonnull align 8 dereferenceable(72) ptr @_ZN4YAMLlsERNS_7EmitterEPKc(ptr noundef nonnull align 8 dereferenceable(72) %i.qs, ptr noundef nonnull @_ZN16OpenColorIO_v2_516ViewingRuleUtilsL11ColorSpacesE)
           to label %bb.dw unwind label %.loopexit.split-lp121.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.dw:                                            ; preds = %_ZN4YAMLlsERNS_7EmitterENS_13EMITTER_MANIPE.exit.i

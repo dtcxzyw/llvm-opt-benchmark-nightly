@@ -88,7 +88,7 @@ declare void @llvm.lifetime.start.p0(ptr captures(none)) #2
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define hidden noundef ptr @mbedtls_ecp_curve_info_from_grp_id(i32 noundef %0) local_unnamed_addr #0 {
+define hidden ptr @mbedtls_ecp_curve_info_from_grp_id(i32 noundef %0) local_unnamed_addr #0 {
 bb.a:
   %switch.tableidx = add i32 %0, -2               ; 2 uses
   %i.a = icmp ult i32 %switch.tableidx, 10
@@ -106,7 +106,7 @@ bb.b:                                             ; preds = %bb.a, %switch.looku
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define hidden noundef ptr @mbedtls_ecp_curve_info_from_tls_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
+define hidden ptr @mbedtls_ecp_curve_info_from_tls_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
 bb.a:
   %switch.tableidx = add i16 %0, -22              ; 2 uses
   %i.a = icmp ult i16 %switch.tableidx, 9

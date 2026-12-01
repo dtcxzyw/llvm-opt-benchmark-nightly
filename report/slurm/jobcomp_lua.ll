@@ -23,6 +23,7 @@ target triple = "x86_64-pc-linux-gnu"
 @lua_script_last_loaded = internal global i64 0, align 8
 @.str.3 = private unnamed_addr constant [31 x i8] c"%s: pthread_mutex_unlock(): %m\00", align 1
 @__func__.jobcomp_p_record_job_end = private unnamed_addr constant [25 x i8] c"jobcomp_p_record_job_end\00", align 1
+@.str.4 = private unnamed_addr constant [12 x i8] c"jobcomp/lua\00", align 1
 @.str.5 = private unnamed_addr constant [25 x i8] c"slurm_jobcomp_log_record\00", align 1
 @.str.6 = private unnamed_addr constant [29 x i8] c"log_record, before lua_pcall\00", align 1
 @.str.7 = private unnamed_addr constant [15 x i8] c"%s/lua: %s: %s\00", align 1
@@ -138,7 +139,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a
   %i.c = load ptr, ptr @lua_script_path, align 8
-  %i.d = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.c, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef null, ptr noundef null) #6 ; 2 uses
+  %i.d = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.4, ptr noundef %i.c, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef null, ptr noundef null) #6 ; 2 uses
   %.not10 = icmp eq i32 %i.d, 0
   br i1 %.not10, label %bb.d, label %bb.m
 
@@ -170,7 +171,7 @@ bb.e:                                             ; preds = %bb.d
   %i.r = load ptr, ptr @L, align 8
   %i.s = tail call i32 @lua_setmetatable(ptr noundef %i.r, i32 noundef -2) #6 ; 0 uses
   %i.t = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.6, ptr noundef %i.t) #6
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.6, ptr noundef %i.t) #6
   %i.u = load ptr, ptr @L, align 8
   %i.v = tail call i32 @lua_pcallk(ptr noundef %i.u, i32 noundef 1, i32 noundef 1, i32 noundef 0, i64 noundef 0, ptr noundef null) #6
   %.not11 = icmp eq i32 %i.v, 0
@@ -214,7 +215,7 @@ bb.k:                                             ; preds = %bb.i, %bb.j, %bb.h
 bb.l:                                             ; preds = %bb.k, %bb.f
   %.1 = phi i32 [ 0, %bb.f ], [ %.0, %bb.k ]
   %i.aj = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.9, ptr noundef %i.aj) #6
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.9, ptr noundef %i.aj) #6
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.c, %bb.d

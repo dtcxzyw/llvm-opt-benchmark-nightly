@@ -204,12 +204,13 @@ $_ZSt19piecewise_construct = comdat any
 @.str.8 = private unnamed_addr constant [27 x i8] c"Unimplemented reloc type: \00", align 1
 @.str.9 = private unnamed_addr constant [57 x i8] c"R_RISCV_PCREL_LO12_I without matching R_RISCV_PCREL_HI20\00", align 1
 @.str.10 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
+@_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE19NewCodeSequenceList_ = internal constant [16 x i8] c"dH\8B\04%\00\00\00\00H\8D\80\00\00\00\00", align 1
 @_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE24ExpectedCodeSequenceList_0_ = internal constant [14 x i8] c"H\8B\05\00\00\00\00dH\8B\00\00\00\00", align 1
 @_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE19NewCodeSequenceList_0_ = internal constant [14 x i8] c"f\0F\1FD\00\00d\8B\04%\00\00\00\00", align 1
 @.str.12 = private unnamed_addr constant [120 x i8] c"invalid TLS relocations for General/Local Dynamic TLS Model: expected PLT or GOT relocation for __tls_get_addr function\00", align 1
 @_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_ = internal constant [16 x i8] c"fH\8D=\00\00\00\00ffH\E8\00\00\00\00", align 1
 @_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_0_ = internal constant [16 x i8] c"fH\8D=\00\00\00\00fH\FF\15\00\00\00\00", align 1
-@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13SmallSequence_ = internal constant [16 x i8] c"dH\8B\04%\00\00\00\00H\8D\80\00\00\00\00", align 1
+@_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13SmallSequence_ = internal unnamed_addr constant [16 x i8] c"dH\8B\04%\00\00\00\00H\8D\80\00\00\00\00", align 1
 @_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_1_ = internal constant [22 x i8] c"H\8D=\00\00\00\00H\B8\00\00\00\00\00\00\00\00H\01\D8\FF\D0", align 1
 @_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13LargeSequence_ = internal unnamed_addr constant [22 x i8] c"dH\8B\04%\00\00\00\00H\8D\80\00\00\00\00f\0F\1FD\00\00", align 1
 @_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE12CodeSequence_2_ = internal constant [12 x i8] c"H\8D=\00\00\00\00\E8\00\00\00\00", align 1
@@ -612,7 +613,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %6, i64 24
   %.ptr.1.i = getelementptr inbounds nuw i8, ptr %6, i64 48 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %6, i64 72
-  store ptr @_ZGRZN4llvm14RuntimeDyldELF26processX86_64TLSRelocationEjmmNS_18RelocationValueRefElRKNS_6object13RelocationRefEE13SmallSequence_, ptr %i.a, align 8, !tbaa !228
+  store ptr @_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE19NewCodeSequenceList_, ptr %i.a, align 8, !tbaa !228
   %i.c = getelementptr inbounds nuw i8, ptr %6, i64 40
   store i64 12, ptr %i.c, align 8, !tbaa !663
   store ptr @_ZGRZN4llvm14RuntimeDyldELF31processX86_64GOTTPOFFRelocationEjmNS_18RelocationValueRefElE24ExpectedCodeSequenceList_0_, ptr %.ptr.1.i, align 8, !tbaa !228

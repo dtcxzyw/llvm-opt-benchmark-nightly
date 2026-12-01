@@ -140,7 +140,7 @@ $_ZTSN7testing8internal15TestFactoryImplI29PBKDFTest_ZeroIterations_TestEE = com
 @_ZN24PBKDFTest_EmptySalt_Test10test_info_E = hidden global ptr null, align 8
 @.str.12 = private unnamed_addr constant [10 x i8] c"EmptySalt\00", align 1
 @__const._ZN24PBKDFTest_EmptySalt_Test8TestBodyEv.kKey = private unnamed_addr constant [32 x i8] c"\8B\C2\F9\16z\81\CD\CF\AD\125\CD\90G\F1\13bq\C1\F9x\FC\FC\B3^\22\DB\EA\FAF4\F6", align 16
-@.str.13 = private constant [9 x i8] c"password\00", align 1
+@.str.13 = private unnamed_addr constant [9 x i8] c"password\00", align 1
 @.str.14 = private unnamed_addr constant [80 x i8] c"PKCS5_PBKDF2_HMAC(\22password\22, 8, __null, 0, 2, EVP_sha256(), sizeof(kKey), key)\00", align 1
 @.str.15 = private unnamed_addr constant [93 x i8] c"PKCS5_PBKDF2_HMAC(\22password\22, 8, (const uint8_t *)\22\22, 0, 2, EVP_sha256(), sizeof(kKey), key)\00", align 1
 @_ZN29PBKDFTest_RFC6070Vectors_Test10test_info_E = hidden global ptr null, align 8
@@ -169,6 +169,7 @@ $_ZTSN7testing8internal15TestFactoryImplI29PBKDFTest_ZeroIterations_TestEE = com
 @.str.34 = private unnamed_addr constant [151 x i8] c"PKCS5_PBKDF2_HMAC(\22passwordPASSWORDpassword\22, 24, (const uint8_t *)\22saltSALTsaltSALTsaltSALTsaltSALTsalt\22, 36, 4096, EVP_sha512(), sizeof(kKey2), key)\00", align 1
 @_ZN29PBKDFTest_ZeroIterations_Test10test_info_E = hidden global ptr null, align 8
 @.str.36 = private unnamed_addr constant [15 x i8] c"ZeroIterations\00", align 1
+@_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE9kPassword = internal constant [9 x i8] c"password\00", align 1
 @_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE5kSalt = internal constant [4 x i8] c"\01\02\03\04", align 1
 @.str.37 = private unnamed_addr constant [86 x i8] c"PKCS5_PBKDF2_HMAC(kPassword, password_len, kSalt, salt_len, 1 , digest, key_len, key)\00", align 1
 @.str.38 = private unnamed_addr constant [86 x i8] c"PKCS5_PBKDF2_HMAC(kPassword, password_len, kSalt, salt_len, 0 , digest, key_len, key)\00", align 1
@@ -571,7 +572,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(10) %i.a, i8 0, i64 10, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #14
-  %i.d = call i32 @PKCS5_PBKDF2_HMAC(ptr noundef nonnull @.str.13, i64 noundef 8, ptr noundef nonnull @_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE5kSalt, i64 noundef 4, i32 noundef 1, ptr noundef %i.c, i64 noundef 10, ptr noundef nonnull %i.a)
+  %i.d = call i32 @PKCS5_PBKDF2_HMAC(ptr noundef nonnull @_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE9kPassword, i64 noundef 8, ptr noundef nonnull @_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE5kSalt, i64 noundef 4, i32 noundef 1, ptr noundef %i.c, i64 noundef 10, ptr noundef nonnull %i.a)
   %i.e = icmp ne i32 %i.d, 0                      ; 2 uses
   %i.f = zext i1 %i.e to i8
   store i8 %i.f, ptr %1, align 8, !tbaa !35
@@ -716,7 +717,7 @@ bb.m:                                             ; preds = %bb.a
   %i.al = xor i8 %i.ak, -1
   store i8 %i.al, ptr %i.a, align 1, !tbaa !41
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #14
-  %i.am = call i32 @PKCS5_PBKDF2_HMAC(ptr noundef nonnull @.str.13, i64 noundef 8, ptr noundef nonnull @_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE5kSalt, i64 noundef 4, i32 noundef 0, ptr noundef %i.c, i64 noundef 10, ptr noundef nonnull %i.a)
+  %i.am = call i32 @PKCS5_PBKDF2_HMAC(ptr noundef nonnull @_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE9kPassword, i64 noundef 8, ptr noundef nonnull @_ZZN29PBKDFTest_ZeroIterations_Test8TestBodyEvE5kSalt, i64 noundef 4, i32 noundef 0, ptr noundef %i.c, i64 noundef 10, ptr noundef nonnull %i.a)
   %.not = icmp eq i32 %i.am, 0                    ; 2 uses
   %i.an = zext i1 %.not to i8
   store i8 %i.an, ptr %5, align 8, !tbaa !35

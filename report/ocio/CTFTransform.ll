@@ -202,15 +202,15 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZN16OpenColorIO_v2_5L9ATTR_NAMEE = internal constant [5 x i8] c"name\00", align 1
 @_ZN16OpenColorIO_v2_5L15TAG_DESCRIPTIONE = internal constant [12 x i8] c"Description\00", align 1
 @.str.17 = private unnamed_addr constant [20 x i8] c"Exponent with alpha\00", align 1
-@.str.18 = private constant [17 x i8] c"ExposureContrast\00", align 16
-@.str.19 = private constant [14 x i8] c"FixedFunction\00", align 1
+@.str.18 = private unnamed_addr constant [17 x i8] c"ExposureContrast\00", align 1
+@.str.19 = private unnamed_addr constant [14 x i8] c"FixedFunction\00", align 1
 @.str.20 = private unnamed_addr constant [27 x i8] c"Gamma with alpha component\00", align 1
-@.str.21 = private constant [15 x i8] c"GradingPrimary\00", align 1
-@.str.22 = private constant [16 x i8] c"GradingRGBCurve\00", align 16
-@.str.23 = private constant [16 x i8] c"GradingHueCurve\00", align 16
-@.str.24 = private constant [12 x i8] c"GradingTone\00", align 1
-@.str.25 = private constant [13 x i8] c"InverseLUT1D\00", align 1
-@.str.26 = private constant [13 x i8] c"InverseLUT3D\00", align 1
+@.str.21 = private unnamed_addr constant [15 x i8] c"GradingPrimary\00", align 1
+@.str.22 = private unnamed_addr constant [16 x i8] c"GradingRGBCurve\00", align 1
+@.str.23 = private unnamed_addr constant [16 x i8] c"GradingHueCurve\00", align 1
+@.str.24 = private unnamed_addr constant [12 x i8] c"GradingTone\00", align 1
+@.str.25 = private unnamed_addr constant [13 x i8] c"InverseLUT1D\00", align 1
+@.str.26 = private unnamed_addr constant [13 x i8] c"InverseLUT3D\00", align 1
 @.str.27 = private unnamed_addr constant [28 x i8] c"Matrix with alpha component\00", align 1
 @.str.28 = private unnamed_addr constant [58 x i8] c"Reference ops should have been replaced by their content.\00", align 1
 @.str.29 = private unnamed_addr constant [35 x i8] c"Noop ops should have been removed.\00", align 1
@@ -241,7 +241,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZN16OpenColorIO_v2_5L24METADATA_SOP_DESCRIPTIONE = internal unnamed_addr constant [15 x i8] c"SOPDescription\00", align 1
 @.str.39 = private unnamed_addr constant [2 x i8] c" \00", align 1
 @_ZN16OpenColorIO_v2_5L9TAG_SLOPEE = internal unnamed_addr constant [6 x i8] c"Slope\00", align 1
-@_ZN16OpenColorIO_v2_5L10TAG_OFFSETE = internal constant [7 x i8] c"Offset\00", align 1
+@_ZN16OpenColorIO_v2_5L10TAG_OFFSETE = internal unnamed_addr constant [7 x i8] c"Offset\00", align 1
 @_ZN16OpenColorIO_v2_5L9TAG_POWERE = internal unnamed_addr constant [6 x i8] c"Power\00", align 1
 @_ZN16OpenColorIO_v2_5L11TAG_SATNODEE = internal unnamed_addr constant [8 x i8] c"SatNode\00", align 1
 @_ZN16OpenColorIO_v2_5L24METADATA_SAT_DESCRIPTIONE = internal unnamed_addr constant [15 x i8] c"SATDescription\00", align 1
@@ -271,6 +271,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterE = internal constant { [10 x ptr] } { [10 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter5writeEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriter5getOpEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriter10getTagNameEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriter13getAttributesERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ESaISA_EE, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriter12writeContentEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter19writeFormatMetadataEv] }, align 8
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterE = internal constant [59 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriterE\00", align 1
+@_ZN16OpenColorIO_v2_5L21TAG_EXPOSURE_CONTRASTE = internal constant [17 x i8] c"ExposureContrast\00", align 16
 @_ZN16OpenColorIO_v2_5L10ATTR_PIVOTE = internal unnamed_addr constant [6 x i8] c"pivot\00", align 1
 @_ZN16OpenColorIO_v2_5L20ATTR_LOGEXPOSURESTEPE = internal unnamed_addr constant [16 x i8] c"logExposureStep\00", align 16
 @_ZN16OpenColorIO_v2_5L15ATTR_LOGMIDGRAYE = internal unnamed_addr constant [11 x i8] c"logMidGray\00", align 1
@@ -285,10 +286,12 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterE = internal constant { [10 x ptr] } { [10 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter5writeEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriter5getOpEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriter10getTagNameEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriter13getAttributesERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ESaISA_EE, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriter12writeContentEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter19writeFormatMetadataEv] }, align 8
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterE = internal constant [56 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriterE\00", align 1
+@_ZN16OpenColorIO_v2_5L18TAG_FIXED_FUNCTIONE = internal constant [14 x i8] c"FixedFunction\00", align 1
 @_ZN16OpenColorIO_v2_5L11ATTR_PARAMSE = internal unnamed_addr constant [7 x i8] c"params\00", align 1
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterE = internal constant { [10 x ptr] } { [10 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter5writeEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter5getOpEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter10getTagNameEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter13getAttributesERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ESaISA_EE, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter12writeContentEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter19writeFormatMetadataEv] }, align 8
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterE = internal constant [57 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriterE\00", align 1
+@_ZN16OpenColorIO_v2_5L11TAG_PRIMARYE = internal constant [15 x i8] c"GradingPrimary\00", align 1
 @_ZN16OpenColorIO_v2_5L22TAG_PRIMARY_BRIGHTNESSE = internal constant [11 x i8] c"Brightness\00", align 1
 @_ZN16OpenColorIO_v2_5L20TAG_PRIMARY_CONTRASTE = internal constant [9 x i8] c"Contrast\00", align 1
 @_ZN16OpenColorIO_v2_5L17TAG_PRIMARY_GAMMAE = internal constant [6 x i8] c"Gamma\00", align 1
@@ -297,6 +300,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZN16OpenColorIO_v2_5L18ATTR_PRIMARY_BLACKE = internal constant [6 x i8] c"black\00", align 1
 @_ZN16OpenColorIO_v2_5L18ATTR_PRIMARY_WHITEE = internal constant [6 x i8] c"white\00", align 1
 @_ZN16OpenColorIO_v2_5L17TAG_PRIMARY_PIVOTE = internal unnamed_addr constant [6 x i8] c"Pivot\00", align 1
+@_ZN16OpenColorIO_v2_5L18TAG_PRIMARY_OFFSETE = internal constant [7 x i8] c"Offset\00", align 1
 @_ZN16OpenColorIO_v2_5L20TAG_PRIMARY_EXPOSUREE = internal constant [9 x i8] c"Exposure\00", align 1
 @_ZN16OpenColorIO_v2_5L16TAG_PRIMARY_LIFTE = internal constant [5 x i8] c"Lift\00", align 1
 @_ZN16OpenColorIO_v2_5L16TAG_PRIMARY_GAINE = internal constant [5 x i8] c"Gain\00", align 1
@@ -307,6 +311,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterE = internal constant { [10 x ptr] } { [10 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter5writeEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriter5getOpEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriter10getTagNameEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriter13getAttributesERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ESaISA_EE, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriter12writeContentEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter19writeFormatMetadataEv] }, align 8
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterE = internal constant [58 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriterE\00", align 1
+@_ZN16OpenColorIO_v2_5L13TAG_RGB_CURVEE = internal constant [16 x i8] c"GradingRGBCurve\00", align 16
 @_ZN16OpenColorIO_v2_5L22ATTR_BYPASS_LIN_TO_LOGE = internal constant [15 x i8] c"bypassLinToLog\00", align 1
 @.str.52 = private unnamed_addr constant [5 x i8] c"true\00", align 1
 @_ZN16OpenColorIO_v2_519GradingRGBCurveImpl10DefaultLinE = external global %"class.OpenColorIO_v2_5::GradingBSplineCurveImpl", align 8
@@ -324,6 +329,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterE = internal constant { [10 x ptr] } { [10 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter5writeEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriter5getOpEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriter10getTagNameEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriter13getAttributesERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ESaISA_EE, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriter12writeContentEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter19writeFormatMetadataEv] }, align 8
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterE = internal constant [58 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriterE\00", align 1
+@_ZN16OpenColorIO_v2_5L13TAG_HUE_CURVEE = internal constant [16 x i8] c"GradingHueCurve\00", align 16
 @_ZN16OpenColorIO_v2_5L15ATTR_RGB_TO_HSYE = internal constant [13 x i8] c"hsyTransform\00", align 1
 @.str.54 = private unnamed_addr constant [5 x i8] c"none\00", align 1
 @_ZN16OpenColorIO_v2_519GradingHueCurveImpl16DefaultCurvesLinE = external local_unnamed_addr global %"struct.std::array.142", align 8
@@ -343,6 +349,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterE = internal constant { [10 x ptr] } { [10 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter5writeEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriter5getOpEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriter10getTagNameEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriter13getAttributesERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ESaISA_EE, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriter12writeContentEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter19writeFormatMetadataEv] }, align 8
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterE = internal constant [54 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriterE\00", align 1
+@_ZN16OpenColorIO_v2_5L8TAG_TONEE = internal constant [12 x i8] c"GradingTone\00", align 1
 @_ZN16OpenColorIO_v2_5L15TAG_TONE_BLACKSE = internal constant [7 x i8] c"Blacks\00", align 1
 @_ZN16OpenColorIO_v2_5L16TAG_TONE_SHADOWSE = internal constant [8 x i8] c"Shadows\00", align 1
 @_ZN16OpenColorIO_v2_5L17TAG_TONE_MIDTONESE = internal constant [9 x i8] c"Midtones\00", align 1
@@ -377,6 +384,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_111Lut1DWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_111Lut1DWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_111Lut1DWriterE = internal constant [48 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_111Lut1DWriterE\00", align 1
 @_ZN16OpenColorIO_v2_5L9TAG_LUT1DE = internal constant [6 x i8] c"LUT1D\00", align 1
+@_ZN16OpenColorIO_v2_5L12TAG_INVLUT1DE = internal constant [13 x i8] c"InverseLUT1D\00", align 1
 @_ZN16OpenColorIO_v2_5L18ATTR_INTERPOLATIONE = internal constant [14 x i8] c"interpolation\00", align 1
 @_ZN16OpenColorIO_v2_5L16ATTR_HALF_DOMAINE = internal constant [11 x i8] c"halfDomain\00", align 1
 @_ZN16OpenColorIO_v2_5L14ATTR_RAW_HALFSE = internal constant [9 x i8] c"rawHalfs\00", align 1
@@ -395,6 +403,7 @@ $_ZTSSt23_Sp_counted_ptr_inplaceIN16OpenColorIO_v2_512MatrixOpDataESaIvELN9__gnu
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_111Lut3DWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_111Lut3DWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_111Lut3DWriterE = internal constant [48 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_111Lut3DWriterE\00", align 1
 @_ZN16OpenColorIO_v2_5L9TAG_LUT3DE = internal constant [6 x i8] c"LUT3D\00", align 1
+@_ZN16OpenColorIO_v2_5L12TAG_INVLUT3DE = internal constant [13 x i8] c"InverseLUT3D\00", align 1
 @_ZTVN16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterE = internal constant { [10 x ptr] } { [10 x ptr] [ptr null, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterE, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterD2Ev, ptr @_ZN16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterD0Ev, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter5writeEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriter5getOpEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriter10getTagNameEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter13getAttributesERSt6vectorISt4pairINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_ESaISA_EE, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriter12writeContentEv, ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_18OpWriter19writeFormatMetadataEv] }, align 8
 @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterE = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterE, ptr @_ZTIN16OpenColorIO_v2_512_GLOBAL__N_18OpWriterE }, align 8
 @_ZTSN16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterE = internal constant [49 x i8] c"N16OpenColorIO_v2_512_GLOBAL__N_112MatrixWriterE\00", align 1
@@ -797,7 +806,7 @@ _ZNSt10shared_ptrIKN16OpenColorIO_v2_56OpDataEEC2IKNS0_22ExposureContrastOpDataE
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define internal noundef nonnull ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_122ExposureContrastWriter10getTagNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #9 align 2 {
 bb.a:
-  ret ptr @.str.18
+  ret ptr @_ZN16OpenColorIO_v2_5L21TAG_EXPOSURE_CONTRASTE
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -1200,7 +1209,7 @@ _ZNSt10shared_ptrIKN16OpenColorIO_v2_56OpDataEEC2IKNS0_19FixedFunctionOpDataEvEE
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define internal noundef nonnull ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_119FixedFunctionWriter10getTagNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #9 align 2 {
 bb.a:
-  ret ptr @.str.19
+  ret ptr @_ZN16OpenColorIO_v2_5L18TAG_FIXED_FUNCTIONE
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -1603,7 +1612,7 @@ _ZNSt10shared_ptrIKN16OpenColorIO_v2_56OpDataEEC2IKNS0_20GradingPrimaryOpDataEvE
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define internal noundef nonnull ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter10getTagNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #9 align 2 {
 bb.a:
-  ret ptr @.str.21
+  ret ptr @_ZN16OpenColorIO_v2_5L11TAG_PRIMARYE
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -2006,7 +2015,7 @@ bb.n:                                             ; preds = %bb.a
   %i.ct = tail call noundef double @_ZN16OpenColorIO_v2_514GradingPrimary12NoClampWhiteEv()
   store double %i.ct, ptr %i.cs, align 8, !tbaa !592
   %i.cu = getelementptr inbounds nuw i8, ptr %i.k, i64 96
-  call fastcc void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter9writeRGBMEPKcRKNS_11GradingRGBMES6_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L10TAG_OFFSETE, ptr noundef nonnull align 8 dereferenceable(32) %i.ck, ptr noundef nonnull align 8 dereferenceable(32) %i.cu)
+  call fastcc void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter9writeRGBMEPKcRKNS_11GradingRGBMES6_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L18TAG_PRIMARY_OFFSETE, ptr noundef nonnull align 8 dereferenceable(32) %i.ck, ptr noundef nonnull align 8 dereferenceable(32) %i.cu)
   %i.cv = getelementptr inbounds nuw i8, ptr %4, i64 128
   %i.cw = getelementptr inbounds nuw i8, ptr %i.k, i64 128
   call fastcc void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter9writeRGBMEPKcRKNS_11GradingRGBMES6_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L20TAG_PRIMARY_EXPOSUREE, ptr noundef nonnull align 8 dereferenceable(32) %i.cv, ptr noundef nonnull align 8 dereferenceable(32) %i.cw)
@@ -2199,7 +2208,7 @@ bb.x:                                             ; preds = %bb.a
   %i.fl = getelementptr inbounds nuw i8, ptr %i.k, i64 192
   call fastcc void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter9writeRGBMEPKcRKNS_11GradingRGBMES6_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L16TAG_PRIMARY_GAINE, ptr noundef nonnull align 8 dereferenceable(32) %i.ez, ptr noundef nonnull align 8 dereferenceable(32) %i.fl)
   %i.fm = getelementptr inbounds nuw i8, ptr %i.k, i64 96
-  call fastcc void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter9writeRGBMEPKcRKNS_11GradingRGBMES6_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L10TAG_OFFSETE, ptr noundef nonnull align 8 dereferenceable(32) %i.ey, ptr noundef nonnull align 8 dereferenceable(32) %i.fm)
+  call fastcc void @_ZNK16OpenColorIO_v2_512_GLOBAL__N_120GradingPrimaryWriter9writeRGBMEPKcRKNS_11GradingRGBMES6_(ptr noundef nonnull align 8 dereferenceable(40) %0, ptr noundef nonnull @_ZN16OpenColorIO_v2_5L18TAG_PRIMARY_OFFSETE, ptr noundef nonnull align 8 dereferenceable(32) %i.ey, ptr noundef nonnull align 8 dereferenceable(32) %i.fm)
   %i.fn = load double, ptr %i.fb, align 8, !tbaa !593
   %i.fo = getelementptr inbounds nuw i8, ptr %i.k, i64 224
   %i.fp = load double, ptr %i.fo, align 8, !tbaa !593
@@ -2602,7 +2611,7 @@ _ZNSt10shared_ptrIKN16OpenColorIO_v2_56OpDataEEC2IKNS0_21GradingRGBCurveOpDataEv
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define internal noundef nonnull ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingRGBCurveWriter10getTagNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #9 align 2 {
 bb.a:
-  ret ptr @.str.22
+  ret ptr @_ZN16OpenColorIO_v2_5L13TAG_RGB_CURVEE
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -3005,7 +3014,7 @@ _ZNSt10shared_ptrIKN16OpenColorIO_v2_56OpDataEEC2IKNS0_21GradingHueCurveOpDataEv
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define internal noundef nonnull ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_121GradingHueCurveWriter10getTagNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #9 align 2 {
 bb.a:
-  ret ptr @.str.23
+  ret ptr @_ZN16OpenColorIO_v2_5L13TAG_HUE_CURVEE
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -3408,7 +3417,7 @@ _ZNSt10shared_ptrIKN16OpenColorIO_v2_56OpDataEEC2IKNS0_17GradingToneOpDataEvEERK
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define internal noundef nonnull ptr @_ZNK16OpenColorIO_v2_512_GLOBAL__N_117GradingToneWriter10getTagNameEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #9 align 2 {
 bb.a:
-  ret ptr @.str.24
+  ret ptr @_ZN16OpenColorIO_v2_5L8TAG_TONEE
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -3811,7 +3820,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 232
   %i.d = load i32, ptr %i.c, align 8, !tbaa !160
   %i.e = icmp eq i32 %i.d, 0
-  %_ZN16OpenColorIO_v2_5L9TAG_LUT1DE._ZN16OpenColorIO_v2_5L12TAG_INVLUT1DE = select i1 %i.e, ptr @_ZN16OpenColorIO_v2_5L9TAG_LUT1DE, ptr @.str.25
+  %_ZN16OpenColorIO_v2_5L9TAG_LUT1DE._ZN16OpenColorIO_v2_5L12TAG_INVLUT1DE = select i1 %i.e, ptr @_ZN16OpenColorIO_v2_5L9TAG_LUT1DE, ptr @_ZN16OpenColorIO_v2_5L12TAG_INVLUT1DE
   ret ptr %_ZN16OpenColorIO_v2_5L9TAG_LUT1DE._ZN16OpenColorIO_v2_5L12TAG_INVLUT1DE
 }
 
@@ -4214,7 +4223,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 224
   %i.d = load i32, ptr %i.c, align 8, !tbaa !165
   %i.e = icmp eq i32 %i.d, 0
-  %_ZN16OpenColorIO_v2_5L9TAG_LUT3DE._ZN16OpenColorIO_v2_5L12TAG_INVLUT3DE = select i1 %i.e, ptr @_ZN16OpenColorIO_v2_5L9TAG_LUT3DE, ptr @.str.26
+  %_ZN16OpenColorIO_v2_5L9TAG_LUT3DE._ZN16OpenColorIO_v2_5L12TAG_INVLUT3DE = select i1 %i.e, ptr @_ZN16OpenColorIO_v2_5L9TAG_LUT3DE, ptr @_ZN16OpenColorIO_v2_5L12TAG_INVLUT3DE
   ret ptr %_ZN16OpenColorIO_v2_5L9TAG_LUT3DE._ZN16OpenColorIO_v2_5L12TAG_INVLUT3DE
 }
 

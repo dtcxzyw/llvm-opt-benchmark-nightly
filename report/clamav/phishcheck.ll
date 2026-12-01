@@ -12,8 +12,9 @@ target triple = "x86_64-pc-linux-gnu"
 %struct.string = type { ptr, ptr, i32 }
 %struct.pre_fixup_info = type { %struct.string, i64, i64 }
 
+@href_text = internal constant [5 x i8] c"href\00", align 1
 @src_text = internal constant [4 x i8] c"src\00", align 1
-@.str = private constant [5 x i8] c"href\00", align 1
+@.str = private unnamed_addr constant [5 x i8] c"href\00", align 1
 @.str.1 = private unnamed_addr constant [38 x i8] c"Phishcheck: Phishing scan result: %s\0A\00", align 1
 @.str.2 = private unnamed_addr constant [44 x i8] c"Heuristics.Phishing.Email.Cloaked.NumericIP\00", align 1
 @.str.3 = private unnamed_addr constant [39 x i8] c"Heuristics.Phishing.Email.Cloaked.Null\00", align 1
@@ -416,7 +417,7 @@ bb.c:                                             ; preds = %.lr.ph, %select.unf
   %i.bc = load ptr, ptr %i.t, align 8, !tbaa !72
   %i.bd = getelementptr inbounds nuw [8 x i8], ptr %i.bc, i64 %indvars.iv ; 2 uses
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !37 ; 2 uses
-  %i.bf = call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %i.be, ptr noundef nonnull dereferenceable(5) @.str, i64 noundef 5) #15
+  %i.bf = call i32 @strncmp(ptr noundef nonnull dereferenceable(1) %i.be, ptr noundef nonnull dereferenceable(5) @href_text, i64 noundef 5) #15
   %.not41 = icmp eq i32 %i.bf, 0
   %i.bg = select i1 %.not41, i16 15, i16 14
   store i16 %i.bg, ptr %i.u, align 8, !tbaa !43

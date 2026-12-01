@@ -204,6 +204,7 @@ bb.a:
 .lr.ph.preheader:                                 ; preds = %.loopexit
   %i.al = sext i32 %i.ak to i64
   %i.am = sext i32 %2 to i64
+  %5 = add nsw i64 %i.am, 1
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph, %.lr.ph.preheader
@@ -216,8 +217,8 @@ bb.a:
   %i.aq = fmul double %i.f, %.0124                ; 2 uses
   %i.ar = fcmp olt double %i.aq, f0x3CB0000000000000
   %indvars.iv.next = add nsw i64 %indvars.iv, 1
-  %.not = icmp sgt i64 %indvars.iv, %i.am
-  %or.cond = or i1 %i.ar, %.not
+  %exitcond = icmp eq i64 %indvars.iv, %5
+  %or.cond = select i1 %i.ar, i1 true, i1 %exitcond
   br i1 %or.cond, label %._crit_edge, label %.lr.ph, !llvm.loop !180
 
 ._crit_edge:                                      ; preds = %.lr.ph, %.loopexit

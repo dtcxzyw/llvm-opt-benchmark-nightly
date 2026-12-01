@@ -85,7 +85,7 @@ $_ZTSN6icu_788CacheKeyINS_14SharedCalendarEEE = comdat any
 @_ZTIN6icu_788CalendarE = constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSN6icu_788CalendarE, ptr @_ZTIN6icu_787UObjectE }, align 8
 @_ZTVN10__cxxabiv120__si_class_type_infoE = external global [0 x ptr]
 @_ZTSN6icu_788CalendarE = constant [19 x i8] c"N6icu_788CalendarE\00", align 1
-@.str.1 = private constant [9 x i8] c"calendar\00", align 1
+@.str.1 = private unnamed_addr constant [9 x i8] c"calendar\00", align 1
 @.str.2 = private unnamed_addr constant [8 x i8] c"iso8601\00", align 1
 @_ZN6icu_78L15kCalendarLimitsE = internal unnamed_addr constant [24 x [4 x i32]] [[4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 1, i32 1, i32 7, i32 7], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 0, i32 0, i32 1, i32 1], [4 x i32] [i32 0, i32 0, i32 11, i32 11], [4 x i32] [i32 0, i32 0, i32 23, i32 23], [4 x i32] [i32 0, i32 0, i32 59, i32 59], [4 x i32] [i32 0, i32 0, i32 59, i32 59], [4 x i32] [i32 0, i32 0, i32 999, i32 999], [4 x i32] [i32 -86400000, i32 -57600000, i32 43200000, i32 108000000], [4 x i32] [i32 -3600000, i32 -3600000, i32 7200000, i32 7200000], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 1, i32 1, i32 7, i32 7], [4 x i32] [i32 -1, i32 -1, i32 -1, i32 -1], [4 x i32] [i32 -2130706432, i32 -2130706432, i32 2130706432, i32 2130706432], [4 x i32] [i32 0, i32 0, i32 86399999, i32 86399999], [4 x i32] [i32 0, i32 0, i32 1, i32 1], [4 x i32] [i32 0, i32 0, i32 11, i32 11]], align 16
 @_ZN6icu_78L19gTemporalMonthCodesE = internal unnamed_addr constant [13 x ptr] [ptr @.str.35, ptr @.str.36, ptr @.str.37, ptr @.str.38, ptr @.str.39, ptr @.str.40, ptr @.str.41, ptr @.str.42, ptr @.str.43, ptr @.str.44, ptr @.str.45, ptr @.str.46, ptr null], align 16
@@ -93,6 +93,8 @@ $_ZTSN6icu_788CacheKeyINS_14SharedCalendarEEE = comdat any
 @_ZN6icu_788Calendar16kMonthPrecedenceE = local_unnamed_addr constant <{ <{ [8 x i32], [8 x i32], [8 x i32], [9 x [8 x i32]] }>, <{ [8 x i32], [11 x [8 x i32]] }> }> <{ <{ [8 x i32], [8 x i32], [8 x i32], [9 x [8 x i32]] }> <{ [8 x i32] [i32 2, i32 -1, i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x i32] [i32 23, i32 -1, i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x i32] [i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [9 x [8 x i32]] zeroinitializer }>, <{ [8 x i32], [11 x [8 x i32]] }> <{ [8 x i32] [i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [11 x [8 x i32]] zeroinitializer }> }>, align 16
 @_ZN6icu_788Calendar14kDOWPrecedenceE = local_unnamed_addr constant <{ <{ [8 x i32], [8 x i32], [8 x i32], [9 x [8 x i32]] }>, <{ [8 x i32], [11 x [8 x i32]] }> }> <{ <{ [8 x i32], [8 x i32], [8 x i32], [9 x [8 x i32]] }> <{ [8 x i32] [i32 7, i32 -1, i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x i32] [i32 18, i32 -1, i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x i32] [i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [9 x [8 x i32]] zeroinitializer }>, <{ [8 x i32], [11 x [8 x i32]] }> <{ [8 x i32] [i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [11 x [8 x i32]] zeroinitializer }> }>, align 16
 @_ZN6icu_788Calendar15kYearPrecedenceE = constant <{ <{ [8 x i32], [8 x i32], [8 x i32], [8 x i32], [8 x [8 x i32]] }>, <{ [8 x i32], [11 x [8 x i32]] }> }> <{ <{ [8 x i32], [8 x i32], [8 x i32], [8 x i32], [8 x [8 x i32]] }> <{ [8 x i32] [i32 1, i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x i32] [i32 19, i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x i32] [i32 17, i32 3, i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x i32] [i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [8 x [8 x i32]] zeroinitializer }>, <{ [8 x i32], [11 x [8 x i32]] }> <{ [8 x i32] [i32 -1, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0], [11 x [8 x i32]] zeroinitializer }> }>, align 16
+@_ZN6icu_78L9gCalendarE = internal constant [9 x i8] c"calendar\00", align 1
+@_ZN6icu_78L10gGregorianE = internal constant [10 x i8] c"gregorian\00", align 1
 @_ZN6icu_78L11gMonthNamesE = internal constant [11 x i8] c"monthNames\00", align 1
 @.str.4 = private unnamed_addr constant [17 x i8] c"supplementalData\00", align 1
 @.str.5 = private unnamed_addr constant [9 x i8] c"weekData\00", align 1
@@ -123,7 +125,7 @@ $_ZTSN6icu_788CacheKeyINS_14SharedCalendarEEE = comdat any
 @.str.16 = private unnamed_addr constant [9 x i16] [i16 67, i16 97, i16 108, i16 101, i16 110, i16 100, i16 97, i16 114, i16 0], align 2
 @.str.17 = private unnamed_addr constant [23 x i8] c"calendarPreferenceData\00", align 1
 @_ZL9gCalTypes = internal unnamed_addr constant [19 x ptr] [ptr @.str.18, ptr @.str.19, ptr @.str.20, ptr @.str.21, ptr @.str.22, ptr @.str.23, ptr @.str.24, ptr @.str.25, ptr @.str.26, ptr @.str.27, ptr @.str.28, ptr @.str.29, ptr @.str.30, ptr @.str.2, ptr @.str.31, ptr @.str.32, ptr @.str.33, ptr @.str.34, ptr null], align 16
-@.str.18 = private constant [10 x i8] c"gregorian\00", align 1
+@.str.18 = private unnamed_addr constant [10 x i8] c"gregorian\00", align 1
 @.str.19 = private unnamed_addr constant [9 x i8] c"japanese\00", align 1
 @.str.20 = private unnamed_addr constant [9 x i8] c"buddhist\00", align 1
 @.str.21 = private unnamed_addr constant [4 x i8] c"roc\00", align 1
@@ -526,7 +528,7 @@ bb.z:                                             ; preds = %bb.y
 
 bb.aa:                                            ; preds = %bb.z
   store ptr %i.ad, ptr %8, align 8, !tbaa !43
-  %i.ae = invoke ptr @ures_getByKey_78(ptr noundef %i.ad, ptr noundef nonnull @.str.1, ptr noundef %i.ad, ptr noundef nonnull %3)
+  %i.ae = invoke ptr @ures_getByKey_78(ptr noundef %i.ad, ptr noundef nonnull @_ZN6icu_78L9gCalendarE, ptr noundef %i.ad, ptr noundef nonnull %3)
           to label %bb.ab unwind label %bb.ah     ; 0 uses
 
 bb.ab:                                            ; preds = %bb.aa
@@ -541,7 +543,7 @@ bb.ac:                                            ; preds = %bb.ab
   br i1 %.not89, label %.thread, label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.ag = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %2, ptr noundef nonnull dereferenceable(10) @.str.18) #21
+  %i.ag = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %2, ptr noundef nonnull dereferenceable(10) @_ZN6icu_78L10gGregorianE) #21
   %.not90 = icmp eq i32 %i.ag, 0
   br i1 %.not90, label %.thread, label %bb.ae
 
@@ -582,7 +584,7 @@ bb.ak:                                            ; preds = %bb.aj
   %i.ao = phi ptr [ null, %bb.aj ], [ %i.ah, %bb.ak ], [ null, %bb.ad ], [ null, %bb.ac ], [ null, %bb.ab ]
   store i32 0, ptr %3, align 4, !tbaa !25
   store ptr null, ptr %9, align 8, !tbaa !43
-  %i.ap = invoke ptr @ures_getByKeyWithFallback_78(ptr noundef %i.ad, ptr noundef nonnull @.str.18, ptr noundef %i.ao, ptr noundef nonnull %3)
+  %i.ap = invoke ptr @ures_getByKeyWithFallback_78(ptr noundef %i.ad, ptr noundef nonnull @_ZN6icu_78L10gGregorianE, ptr noundef %i.ao, ptr noundef nonnull %3)
           to label %bb.al unwind label %bb.ai     ; 4 uses
 
 bb.al:                                            ; preds = %.thread

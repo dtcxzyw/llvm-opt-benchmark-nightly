@@ -83,7 +83,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.67 = private unnamed_addr constant [24 x i8] c" baseline-shift=\22super\22\00", align 1
 @.str.68 = private unnamed_addr constant [22 x i8] c" baseline-shift=\22sub\22\00", align 1
 @.str.69 = private unnamed_addr constant [18 x i8] c" font-size=\22%.2f\22\00", align 1
-@.str.70 = private constant [6 x i8] c"black\00", align 1
+@.str.70 = private unnamed_addr constant [6 x i8] c"black\00", align 1
 @.str.71 = private unnamed_addr constant [11 x i8] c" fill=\22%s\22\00", align 1
 @.str.72 = private unnamed_addr constant [22 x i8] c" fill=\22#%02x%02x%02x\22\00", align 1
 @.str.73 = private unnamed_addr constant [19 x i8] c" fill-opacity=\22%f\22\00", align 1
@@ -115,9 +115,11 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.97 = private unnamed_addr constant [40 x i8] c"<stop offset=\22%.03f\22 style=\22stop-color:\00", align 1
 @.str.98 = private unnamed_addr constant [15 x i8] c";stop-opacity:\00", align 1
 @.str.99 = private unnamed_addr constant [3 x i8] c"%f\00", align 1
+@transparent = internal constant [12 x i8] c"transparent\00", align 1
 @.str.100 = private unnamed_addr constant [2 x i8] c"0\00", align 1
 @.str.101 = private unnamed_addr constant [3 x i8] c"1.\00", align 1
 @.str.102 = private unnamed_addr constant [6 x i8] c";\22/>\0A\00", align 1
+@black = internal constant [6 x i8] c"black\00", align 1
 @.str.103 = private unnamed_addr constant [14 x i8] c"#%02x%02x%02x\00", align 1
 @svg_rgradstyle.rgradId = internal unnamed_addr global i32 0, align 4
 @.str.104 = private unnamed_addr constant [28 x i8] c"<defs>\0A<radialGradient id=\22\00", align 1
@@ -128,13 +130,14 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.109 = private unnamed_addr constant [6 x i8] c"l_%d)\00", align 1
 @.str.110 = private unnamed_addr constant [6 x i8] c"r_%d)\00", align 1
 @.str.111 = private unnamed_addr constant [19 x i8] c"\22 fill-opacity=\22%f\00", align 1
-@.str.112 = private constant [5 x i8] c"none\00", align 1
+@.str.112 = private unnamed_addr constant [5 x i8] c"none\00", align 1
 @.str.113 = private unnamed_addr constant [11 x i8] c"\22 stroke=\22\00", align 1
 @.str.114 = private unnamed_addr constant [17 x i8] c"\22 stroke-width=\22\00", align 1
 @.str.115 = private unnamed_addr constant [23 x i8] c"\22 stroke-dasharray=\22%s\00", align 1
 @sdasharray = internal constant [4 x i8] c"5,2\00", align 1
 @sdotarray = internal constant [4 x i8] c"1,5\00", align 1
 @.str.116 = private unnamed_addr constant [21 x i8] c"\22 stroke-opacity=\22%f\00", align 1
+@none = internal constant [5 x i8] c"none\00", align 1
 @.str.117 = private unnamed_addr constant [9 x i8] c"<polygon\00", align 1
 @.str.118 = private unnamed_addr constant [10 x i8] c" points=\22\00", align 1
 @.str.119 = private unnamed_addr constant [6 x i8] c"<path\00", align 1
@@ -285,7 +288,7 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.263 = private unnamed_addr constant [5 x i8] c"teal\00", align 1
 @.str.264 = private unnamed_addr constant [8 x i8] c"thistle\00", align 1
 @.str.265 = private unnamed_addr constant [7 x i8] c"tomato\00", align 1
-@.str.266 = private constant [12 x i8] c"transparent\00", align 1
+@.str.266 = private unnamed_addr constant [12 x i8] c"transparent\00", align 1
 @.str.267 = private unnamed_addr constant [10 x i8] c"turquoise\00", align 1
 @.str.268 = private unnamed_addr constant [7 x i8] c"violet\00", align 1
 @.str.269 = private unnamed_addr constant [6 x i8] c"wheat\00", align 1
@@ -688,12 +691,12 @@ bb.f:                                             ; preds = %bb.d, %bb.e, %bb.b
   ]
 
 bb.g:                                             ; preds = %bb.f
-  %i.k = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %.sroa.0.0.copyload, ptr noundef nonnull dereferenceable(12) @.str.266) #12
+  %i.k = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %.sroa.0.0.copyload, ptr noundef nonnull dereferenceable(12) @transparent) #12
   %.not.i = icmp eq i32 %i.k, 0
   br i1 %.not.i, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.l = tail call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @.str.70) #11 ; 0 uses
+  %i.l = tail call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @black) #11 ; 0 uses
   br label %svg_print_gradient_color.exit
 
 bb.i:                                             ; preds = %bb.g
@@ -734,7 +737,7 @@ bb.m:                                             ; preds = %svg_print_gradient_
   br i1 %i.z, label %bb.n, label %bb.p
 
 bb.n:                                             ; preds = %bb.m
-  %i.aa = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %.sroa.0.0.copyload, ptr noundef nonnull dereferenceable(12) @.str.266) #12
+  %i.aa = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %.sroa.0.0.copyload, ptr noundef nonnull dereferenceable(12) @transparent) #12
   %.not = icmp eq i32 %i.aa, 0
   br i1 %.not, label %bb.o, label %bb.p
 
@@ -778,12 +781,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr %1, align 8, !tbaa !49     ; 2 uses
-  %i.d = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.c, ptr noundef nonnull dereferenceable(12) @.str.266) #12
+  %i.d = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.c, ptr noundef nonnull dereferenceable(12) @transparent) #12
   %.not = icmp eq i32 %i.d, 0
   br i1 %.not, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.e = tail call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @.str.112) #11 ; 0 uses
+  %i.e = tail call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @none) #11 ; 0 uses
   br label %bb.i
 
 bb.d:                                             ; preds = %bb.b
@@ -797,7 +800,7 @@ bb.e:                                             ; preds = %bb.a
   br i1 %i.i, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %i.j = tail call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @.str.112) #11 ; 0 uses
+  %i.j = tail call i32 @gvputs(ptr noundef %0, ptr noundef nonnull @none) #11 ; 0 uses
   br label %bb.i
 
 bb.g:                                             ; preds = %bb.e

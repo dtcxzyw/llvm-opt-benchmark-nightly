@@ -66,6 +66,7 @@ $_ZNSt3__116__pad_and_outputB8ne180100IcNS_11char_traitsIcEEEENS_19ostreambuf_it
 @__dso_handle = external hidden global i8
 @_ZN5Error13InternalErrorE = hidden global %class.Error zeroinitializer, align 8
 @.str.5 = private unnamed_addr constant [3 x i8] c": \00", align 1
+@.str.6 = private unnamed_addr constant [8 x i8] c"Success\00", align 1
 @.str.7 = private unnamed_addr constant [26 x i8] c"Input file does not exist\00", align 1
 @.str.8 = private unnamed_addr constant [14 x i8] c"Invalid input\00", align 1
 @.str.9 = private unnamed_addr constant [22 x i8] c"Unsupported file-type\00", align 1
@@ -168,7 +169,7 @@ $_ZNSt3__116__pad_and_outputB8ne180100IcNS_11char_traitsIcEEEENS_19ostreambuf_it
 @_ZTVNSt3__115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEEE = external constant { [16 x ptr] }, align 8
 @_ZNSt3__15ctypeIcE2idE = external global %"class.std::__1::locale::id", align 8
 @llvm.global_ctors = appending global [1 x { i32, ptr, ptr }] [{ i32, ptr, ptr } { i32 65535, ptr @_GLOBAL__sub_I_error.cc, ptr null }]
-@switch.table._ZNK5Error12error_structEP11ErrorBuffer = private unnamed_addr constant [14 x ptr] [ptr @_ZN5Error8kSuccessE, ptr @.str.7, ptr @.str.8, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.12, ptr @.str.13, ptr @.str.14, ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18, ptr @.str.19], align 8
+@switch.table._ZNK5Error12error_structEP11ErrorBuffer = private unnamed_addr constant [14 x ptr] [ptr @.str.6, ptr @.str.7, ptr @.str.8, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.12, ptr @.str.13, ptr @.str.14, ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18, ptr @.str.19], align 8
 
 @_ZN5ErrorC1Ev = hidden unnamed_addr alias void (ptr), ptr @_ZN5ErrorC2Ev
 @_ZN5ErrorC1E15heif_error_code18heif_suberror_codeRKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE = hidden unnamed_addr alias void (ptr, i32, i32, ptr), ptr @_ZN5ErrorC2E15heif_error_code18heif_suberror_codeRKNSt3__112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
@@ -571,7 +572,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 24
-  store ptr @_ZN5Error8kSuccessE, ptr %i.c, align 8, !tbaa !60
+  store ptr @.str.6, ptr %i.c, align 8, !tbaa !60
   br label %bb.ac
 
 bb.d:                                             ; preds = %bb.b

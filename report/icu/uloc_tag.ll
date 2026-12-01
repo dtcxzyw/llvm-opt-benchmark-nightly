@@ -61,7 +61,7 @@ $_ZN6icu_7810MemoryPoolINS_10CharStringELi8EE6createIJRPKcRiR10UErrorCodeEEEPS1_
 @_ZN12_GLOBAL__N_19POSIX_KEYE = internal constant [3 x i8] c"va\00", align 1
 @.str.3 = private unnamed_addr constant [3 x i8] c"-u\00", align 1
 @.str.4 = private unnamed_addr constant [5 x i8] c"true\00", align 1
-@.str.5 = private constant [4 x i8] c"yes\00", align 1
+@.str.5 = private unnamed_addr constant [4 x i8] c"yes\00", align 1
 @_ZN12_GLOBAL__N_114PRIVATEUSE_KEYE = internal constant [2 x i8] c"x\00", align 1
 @_ZN12_GLOBAL__N_122PRIVUSE_VARIANT_PREFIXE = internal constant [9 x i8] c"lvariant\00", align 1
 @_ZN12_GLOBAL__N_16LEGACYE = internal unnamed_addr constant [50 x ptr] [ptr @.str.6, ptr @.str.7, ptr @.str.8, ptr @.str.9, ptr @.str.10, ptr @.str.11, ptr @.str.12, ptr @.str.13, ptr @.str.14, ptr @.str.15, ptr @.str.16, ptr @.str.17, ptr @.str.18, ptr @.str.19, ptr @.str.20, ptr @.str.21, ptr @.str.22, ptr @.str.23, ptr @.str.24, ptr @.str.25, ptr @.str.26, ptr @.str.27, ptr @.str.28, ptr @.str.29, ptr @.str.30, ptr @.str.31, ptr @.str.32, ptr @.str.33, ptr @.str.34, ptr @.str.35, ptr @.str.36, ptr @.str.37, ptr @.str.38, ptr @.str.39, ptr @.str.40, ptr @.str.41, ptr @.str.42, ptr @.str.15, ptr @.str.43, ptr @.str.44, ptr @.str.45, ptr @.str.46, ptr @.str.47, ptr @.str.48, ptr @.str.49, ptr @.str.50, ptr @.str.51, ptr @.str.52, ptr @.str.53, ptr @.str.54], align 16
@@ -171,6 +171,7 @@ $_ZN6icu_7810MemoryPoolINS_10CharStringELi8EE6createIJRPKcRiR10UErrorCodeEEEPS1_
 @.str.106 = private unnamed_addr constant [2 x i8] c"@\00", align 1
 @.str.107 = private unnamed_addr constant [2 x i8] c";\00", align 1
 @.str.108 = private unnamed_addr constant [2 x i8] c"=\00", align 1
+@_ZN12_GLOBAL__N_115LOCALE_TYPE_YESE = internal constant [4 x i8] c"yes\00", align 1
 
 ; Function Attrs: mustprogress uwtable
 define noundef zeroext i1 @_Z25ultag_isLanguageSubtag_78PKci(ptr nofree noundef readonly captures(none) %0, i32 noundef %1) local_unnamed_addr #0 {
@@ -573,7 +574,7 @@ bb.ho:                                            ; preds = %.noexc94.i, %bb.hk
   br label %bb.hp
 
 bb.hp:                                            ; preds = %bb.ho, %bb.hi
-  %.3.i.i = phi ptr [ %.2.i.i, %bb.ho ], [ @.str.5, %bb.hi ] ; 2 uses
+  %.3.i.i = phi ptr [ %.2.i.i, %bb.ho ], [ @_ZN12_GLOBAL__N_115LOCALE_TYPE_YESE, %bb.hi ] ; 2 uses
   br i1 %i.oh, label %.tail.thread.i.i, label %sub_0.i.i
 
 sub_0.i.i:                                        ; preds = %bb.hp

@@ -90,8 +90,8 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.60 = private unnamed_addr constant [33 x i8] c"cert = X509_new_ex(libctx, NULL)\00", align 1
 @.str.61 = private unnamed_addr constant [25 x i8] c"d2i_X509_bio(bio, &cert)\00", align 1
 @__const.test_cipher_reinit.in = private unnamed_addr constant [16 x i8] c"\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\10", align 16
-@__const.test_cipher_reinit.key = private constant [64 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\01\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\02\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\03\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F", align 16
-@__const.test_cipher_reinit.iv = private constant [48 x i8] c"\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00", align 16
+@__const.test_cipher_reinit.key = private unnamed_addr constant [64 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\01\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\02\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\03\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F", align 16
+@__const.test_cipher_reinit.iv = private unnamed_addr constant [48 x i8] c"\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00", align 16
 @.str.63 = private unnamed_addr constant [27 x i8] c"ctx = EVP_CIPHER_CTX_new()\00", align 1
 @.str.64 = private unnamed_addr constant [13 x i8] c"Fetching %s\0A\00", align 1
 @.str.65 = private unnamed_addr constant [46 x i8] c"cipher = EVP_CIPHER_fetch(libctx, name, NULL)\00", align 1
@@ -111,6 +111,8 @@ target triple = "x86_64-pc-linux-gnu"
 @.str.79 = private unnamed_addr constant [5 x i8] c"out2\00", align 1
 @.str.80 = private unnamed_addr constant [5 x i8] c"out3\00", align 1
 @test_cipher_reinit_partialupdate.in = internal constant [32 x i8] c"\08\09\0A\0B\0C\0D\0E\0F\BA\BE\BA\BE\00\00\BA\BE\01\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F", align 16
+@test_cipher_reinit_partialupdate.key = internal constant [64 x i8] c"\00\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\01\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\02\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F\03\01\02\03\04\05\06\07\08\09\0A\0B\0C\0D\0E\0F", align 16
+@test_cipher_reinit_partialupdate.iv = internal constant [48 x i8] c"\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00\0F\0E\0D\0C\0B\0A\09\08\07\06\05\04\03\02\01\00", align 16
 @.str.81 = private unnamed_addr constant [7 x i8] c"in_len\00", align 1
 @.str.82 = private unnamed_addr constant [52 x i8] c"EVP_EncryptUpdate(ctx, out1, &out1_len, in, in_len)\00", align 1
 @.str.83 = private unnamed_addr constant [52 x i8] c"EVP_EncryptUpdate(ctx, out2, &out2_len, in, in_len)\00", align 1
@@ -513,7 +515,7 @@ bb.g:                                             ; preds = %bb.f
   br i1 %i.y, label %bb.t, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %i.z = tail call i32 @EVP_EncryptInit_ex(ptr noundef %i.i, ptr noundef %i.l, ptr noundef null, ptr noundef nonnull @__const.test_cipher_reinit.key, ptr noundef nonnull @__const.test_cipher_reinit.iv) #7
+  %i.z = tail call i32 @EVP_EncryptInit_ex(ptr noundef %i.i, ptr noundef %i.l, ptr noundef null, ptr noundef nonnull @test_cipher_reinit_partialupdate.key, ptr noundef nonnull @test_cipher_reinit_partialupdate.iv) #7
   %i.aa = icmp ne i32 %i.z, 0
   %i.ab = zext i1 %i.aa to i32
   %i.ac = tail call i32 @test_true(ptr noundef nonnull @.str.24, i32 noundef 497, ptr noundef nonnull @.str.70, i32 noundef %i.ab) #7
@@ -529,7 +531,7 @@ bb.i:                                             ; preds = %bb.h
   br i1 %.not33, label %bb.t, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.ah = call i32 @EVP_EncryptInit_ex(ptr noundef %i.i, ptr noundef null, ptr noundef null, ptr noundef nonnull @__const.test_cipher_reinit.key, ptr noundef nonnull @__const.test_cipher_reinit.iv) #7
+  %i.ah = call i32 @EVP_EncryptInit_ex(ptr noundef %i.i, ptr noundef null, ptr noundef null, ptr noundef nonnull @test_cipher_reinit_partialupdate.key, ptr noundef nonnull @test_cipher_reinit_partialupdate.iv) #7
   %i.ai = icmp ne i32 %i.ah, 0
   %i.aj = zext i1 %i.ai to i32
   %i.ak = call i32 @test_true(ptr noundef nonnull @.str.24, i32 noundef 499, ptr noundef nonnull @.str.72, i32 noundef %i.aj) #7
@@ -564,7 +566,7 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   br i1 %.not38, label %bb.s, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.aw = call i32 @EVP_EncryptInit_ex(ptr noundef %i.i, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef nonnull @__const.test_cipher_reinit.iv) #7
+  %i.aw = call i32 @EVP_EncryptInit_ex(ptr noundef %i.i, ptr noundef null, ptr noundef null, ptr noundef null, ptr noundef nonnull @test_cipher_reinit_partialupdate.iv) #7
   %i.ax = icmp ne i32 %i.aw, 0
   %i.ay = zext i1 %i.ax to i32
   %i.az = call i32 @test_true(ptr noundef nonnull @.str.24, i32 noundef 508, ptr noundef nonnull @.str.75, i32 noundef %i.ay) #7

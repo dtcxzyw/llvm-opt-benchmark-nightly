@@ -21,6 +21,7 @@ target triple = "x86_64-pc-linux-gnu"
 @lua_script_path = internal global ptr null, align 8
 @.str.3 = private unnamed_addr constant [15 x i8] c"cli_filter.lua\00", align 1
 @L = internal global ptr null, align 8
+@.str.4 = private unnamed_addr constant [15 x i8] c"cli_filter/lua\00", align 1
 @req_fxns = internal global [4 x ptr] [ptr @.str.5, ptr @.str.10, ptr @.str.13, ptr null], align 16
 @lua_script_last_loaded = internal global i64 0, align 8
 @stored_n = internal unnamed_addr global i64 0, align 8
@@ -87,7 +88,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.f = phi ptr [ %i.e, %bb.c ], [ %i.d, %bb.b ]
-  %i.g = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.f, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4
+  %i.g = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.4, ptr noundef %i.f, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.a, %bb.d
@@ -157,7 +158,7 @@ declare void @slurm_lua_fini() local_unnamed_addr #2
 define dso_local i32 @cli_filter_p_setup_defaults(ptr noundef %0, i1 noundef zeroext %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @lua_script_path, align 8
-  %i.b = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.a, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4 ; 2 uses
+  %i.b = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.4, ptr noundef %i.a, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4 ; 2 uses
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.b, label %bb.k
 
@@ -172,7 +173,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   tail call fastcc void @_push_options(ptr noundef %0, i1 noundef zeroext %1)
   %i.h = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.6, ptr noundef %i.h) #4
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.6, ptr noundef %i.h) #4
   %i.i = load ptr, ptr @L, align 8
   %i.j = tail call i32 @lua_pcallk(ptr noundef %i.i, i32 noundef 1, i32 noundef 1, i32 noundef 0, i64 noundef 0, ptr noundef null) #4
   %.not5 = icmp eq i32 %i.j, 0
@@ -216,7 +217,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
 bb.j:                                             ; preds = %bb.i, %bb.d
   %.1 = phi i32 [ 0, %bb.d ], [ %.0, %bb.i ]
   %i.x = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.9, ptr noundef %i.x) #4
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.9, ptr noundef %i.x) #4
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.b, %bb.a, %bb.j
@@ -279,7 +280,7 @@ declare void @lua_settop(ptr noundef, i32 noundef) local_unnamed_addr #2
 define dso_local i32 @cli_filter_p_pre_submit(ptr noundef %0, i32 noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @lua_script_path, align 8
-  %i.b = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.a, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4 ; 2 uses
+  %i.b = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.4, ptr noundef %i.a, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4 ; 2 uses
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.b, label %bb.k
 
@@ -297,7 +298,7 @@ bb.c:                                             ; preds = %bb.b
   %i.i = sitofp i32 %1 to double
   tail call void @lua_pushnumber(ptr noundef %i.h, double noundef %i.i) #4
   %i.j = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.11, ptr noundef %i.j) #4
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.11, ptr noundef %i.j) #4
   %i.k = load ptr, ptr @L, align 8
   %i.l = tail call i32 @lua_pcallk(ptr noundef %i.k, i32 noundef 2, i32 noundef 1, i32 noundef 0, i64 noundef 0, ptr noundef null) #4
   %.not5 = icmp eq i32 %i.l, 0
@@ -341,7 +342,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
 bb.j:                                             ; preds = %bb.i, %bb.d
   %.1 = phi i32 [ 0, %bb.d ], [ %.0, %bb.i ]
   %i.z = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.12, ptr noundef %i.z) #4
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.12, ptr noundef %i.z) #4
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.b, %bb.a, %bb.j
@@ -355,7 +356,7 @@ declare void @lua_pushnumber(ptr noundef, double noundef) local_unnamed_addr #2
 define dso_local void @cli_filter_p_post_submit(i32 noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 {
 bb.a:
   %i.a = load ptr, ptr @lua_script_path, align 8
-  %i.b = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @plugin_type, ptr noundef %i.a, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4
+  %i.b = tail call i32 @slurm_lua_loadscript(ptr noundef nonnull @L, ptr noundef nonnull @.str.4, ptr noundef %i.a, ptr noundef nonnull @req_fxns, ptr noundef nonnull @lua_script_last_loaded, ptr noundef nonnull @_loadscript_extra, ptr noundef null) #4
   %.not = icmp eq i32 %i.b, 0
   br i1 %.not, label %bb.b, label %bb.k
 
@@ -378,7 +379,7 @@ bb.c:                                             ; preds = %bb.b
   %i.m = uitofp i32 %2 to double
   tail call void @lua_pushnumber(ptr noundef %i.l, double noundef %i.m) #4
   %i.n = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.14, ptr noundef %i.n) #4
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.14, ptr noundef %i.n) #4
   %i.o = load ptr, ptr @L, align 8
   %i.p = tail call i32 @lua_pcallk(ptr noundef %i.o, i32 noundef 3, i32 noundef 1, i32 noundef 0, i64 noundef 0, ptr noundef null) #4
   %.not4 = icmp eq i32 %i.p, 0
@@ -419,7 +420,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h, %bb.f
 
 bb.j:                                             ; preds = %bb.i, %bb.d
   %i.ac = load ptr, ptr @L, align 8
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.15, ptr noundef %i.ac) #4
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.15, ptr noundef %i.ac) #4
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.b, %bb.a, %bb.j
@@ -818,7 +819,7 @@ declare void @lua_setfield(ptr noundef, i32 noundef, ptr noundef) local_unnamed_
 ; Function Attrs: nounwind uwtable
 define internal range(i32 0, 2) i32 @_set_option_field(ptr noundef %0) #0 {
 bb.a:
-  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @plugin_type, ptr noundef nonnull @.str.36, ptr noundef %0) #4
+  tail call void @slurm_lua_stack_dump(ptr noundef nonnull @.str.4, ptr noundef nonnull @.str.36, ptr noundef %0) #4
   %i.a = tail call ptr @luaL_checklstring(ptr noundef %0, i32 noundef -2, ptr noundef null) #4
   %i.b = tail call ptr @luaL_checklstring(ptr noundef %0, i32 noundef -1, ptr noundef null) #4
   %i.c = tail call i32 @lua_getmetatable(ptr noundef %0, i32 noundef -3) #4 ; 0 uses

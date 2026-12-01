@@ -204,7 +204,7 @@ $_ZTIFbvE = comdat any
 $_ZTSFbvE = comdat any
 
 @_ZL6stdstrB5cxx11 = internal global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str = private constant [4 x i8] c"abc\00", align 1
+@.str = private unnamed_addr constant [4 x i8] c"abc\00", align 1
 @__dso_handle = external hidden global i8
 @_ZL16staticStringView = internal global %"class.cm::static_string_view" zeroinitializer, align 8
 @_ZSt4cout = external global %"class.std::basic_ostream", align 8
@@ -220,6 +220,7 @@ $_ZTSFbvE = comdat any
 @.str.12 = private unnamed_addr constant [28 x i8] c"testConstructFromNullPtr()\0A\00", align 1
 @.str.13 = private unnamed_addr constant [29 x i8] c"testConstructFromCStrNull()\0A\00", align 1
 @.str.14 = private unnamed_addr constant [30 x i8] c"testConstructFromCharArray()\0A\00", align 1
+@_ZL9charArray = internal constant [4 x i8] c"abc\00", align 1
 @.str.15 = private unnamed_addr constant [59 x i8] c"ASSERT_TRUE(str_const.data() != charArray) failed on line \00", align 1
 @.str.16 = private unnamed_addr constant [71 x i8] c"ASSERT_TRUE(str_const.size() == sizeof(charArray) - 1) failed on line \00", align 1
 @.str.17 = private unnamed_addr constant [54 x i8] c"ASSERT_TRUE(str.c_str() != charArray) failed on line \00", align 1
@@ -622,7 +623,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #22
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 6 uses
   store ptr %i.b, ptr %0, align 8, !tbaa !20, !alias.scope !72
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.b, ptr noundef nonnull align 1 dereferenceable(4) @.str, i64 3, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(3) %i.b, ptr noundef nonnull align 1 dereferenceable(4) @_ZL9charArray, i64 3, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 3, ptr %i.c, align 8, !tbaa !26, !alias.scope !72
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 19
@@ -1025,7 +1026,7 @@ bb.a:
   %i.a = tail call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, ptr noundef nonnull @.str.67, i64 noundef 26) ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %0) #22
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(32) %0, i8 0, i64 32, i1 false)
-  %i.b = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN2cm6StringaSIRA4_KcEENSt9enable_ifIXsr10IntoStringIT_EE5valueERS0_E4typeEOS6_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 1 dereferenceable(4) @.str)
+  %i.b = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN2cm6StringaSIRA4_KcEENSt9enable_ifIXsr10IntoStringIT_EE5valueERS0_E4typeEOS6_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 1 dereferenceable(4) @_ZL9charArray)
           to label %bb.b unwind label %bb.s       ; 0 uses
 
 bb.b:                                             ; preds = %bb.a
@@ -1428,7 +1429,7 @@ bb.a:
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %0, i8 0, i64 32, i1 false)
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
-  %i.f = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN2cm6StringaSIRA4_KcEENSt9enable_ifIXsr10IntoStringIT_EE5valueERS0_E4typeEOS6_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 1 dereferenceable(4) @.str)
+  %i.f = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN2cm6StringaSIRA4_KcEENSt9enable_ifIXsr10IntoStringIT_EE5valueERS0_E4typeEOS6_(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull align 1 dereferenceable(4) @_ZL9charArray)
           to label %bb.c unwind label %bb.b       ; 0 uses
 
 bb.b:                                             ; preds = %.tail.thread, %bb.r, %bb.q, %bb.o, %bb.l, %bb.k, %bb.i, %bb.g, %bb.f, %bb.d, %bb.t, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit72, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit57, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit44, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit32, %bb.a
@@ -1438,7 +1439,7 @@ bb.b:                                             ; preds = %.tail.thread, %bb.r
 
 bb.c:                                             ; preds = %bb.a
   %.sroa.2.0.copyload.i28 = load ptr, ptr %.sroa.2.0..sroa_idx.i, align 8, !tbaa !38
-  %.not6 = icmp eq ptr %.sroa.2.0.copyload.i28, @.str
+  %.not6 = icmp eq ptr %.sroa.2.0.copyload.i28, @_ZL9charArray
   br i1 %.not6, label %bb.d, label %bb.h
 
 bb.d:                                             ; preds = %bb.c
@@ -1841,7 +1842,7 @@ bb.a:
   %1 = alloca %"class.cm::String", align 8        ; 11 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.g = load ptr, ptr %i.f, align 8, !tbaa !51
-  %.not = icmp eq ptr %i.g, @.str
+  %.not = icmp eq ptr %i.g, @_ZL9charArray
   br i1 %.not, label %bb.b, label %bb.e
 
 bb.b:                                             ; preds = %bb.a
@@ -1934,7 +1935,7 @@ _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.exit16: ; preds = %bb.k, %
 
 bb.m:                                             ; preds = %bb.i
   %i.ap = tail call noundef ptr @_ZN2cm6String5c_strEv(ptr noundef nonnull align 8 dereferenceable(32) %0)
-  %.not8 = icmp eq ptr %i.ap, @.str
+  %.not8 = icmp eq ptr %i.ap, @_ZL9charArray
   br i1 %.not8, label %bb.n, label %bb.q
 
 bb.n:                                             ; preds = %bb.m
@@ -1998,7 +1999,7 @@ bb.u:                                             ; preds = %bb.q
   call void @_ZNK2cm6String6substrEmm(ptr dead_on_unwind nonnull writable sret(%"class.cm::String") align 8 %1, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 noundef 1, i64 noundef -1)
   %i.bl = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !51
-  %.not9 = icmp eq ptr %i.bm, getelementptr inbounds nuw (i8, ptr @.str, i64 1)
+  %.not9 = icmp eq ptr %i.bm, getelementptr inbounds nuw (i8, ptr @_ZL9charArray, i64 1)
   br i1 %.not9, label %bb.v, label %bb.x
 
 bb.v:                                             ; preds = %bb.u
@@ -2038,7 +2039,7 @@ bb.ac:                                            ; preds = %bb.aa
           to label %bb.ad unwind label %bb.w
 
 bb.ad:                                            ; preds = %bb.ac
-  %.not10 = icmp eq ptr %i.bv, getelementptr inbounds nuw (i8, ptr @.str, i64 1)
+  %.not10 = icmp eq ptr %i.bv, getelementptr inbounds nuw (i8, ptr @_ZL9charArray, i64 1)
   br i1 %.not10, label %bb.ae, label %bb.af
 
 bb.ae:                                            ; preds = %bb.ad

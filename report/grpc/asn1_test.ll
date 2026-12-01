@@ -205,8 +205,8 @@ $_ZSt19piecewise_construct = comdat any
 @.str.36 = private unnamed_addr constant [5 x i8] c"-128\00", align 1
 @.str.37 = private unnamed_addr constant [5 x i8] c"-127\00", align 1
 @.str.38 = private unnamed_addr constant [3 x i8] c"-1\00", align 1
-@.str.39 = private constant [2 x i8] c"0\00", align 1
-@.str.40 = private constant [2 x i8] c"1\00", align 1
+@.str.39 = private unnamed_addr constant [2 x i8] c"0\00", align 1
+@.str.40 = private unnamed_addr constant [2 x i8] c"1\00", align 1
 @.str.41 = private unnamed_addr constant [4 x i8] c"127\00", align 1
 @.str.42 = private unnamed_addr constant [4 x i8] c"128\00", align 1
 @.str.43 = private unnamed_addr constant [4 x i8] c"129\00", align 1
@@ -287,6 +287,7 @@ $_ZSt19piecewise_construct = comdat any
 @_ZN38ASN1Test_SerializeEmbeddedBoolean_Test10test_info_E = hidden global ptr null, align 8
 @.str.118 = private unnamed_addr constant [25 x i8] c"SerializeEmbeddedBoolean\00", align 1
 @.str.119 = private unnamed_addr constant [4 x i8] c"val\00", align 1
+@_ZZN38ASN1Test_SerializeEmbeddedBoolean_Test8TestBodyEvE5kLeaf = internal constant [2 x i8] c"0\00", align 1
 @_ZZN38ASN1Test_SerializeEmbeddedBoolean_Test8TestBodyEvE3kCA = internal constant [5 x i8] c"0\03\01\01\FF", align 1
 @_ZN22ASN1Test_ASN1Type_Test10test_info_E = hidden global ptr null, align 8
 @.str.121 = private unnamed_addr constant [9 x i8] c"ASN1Type\00", align 1
@@ -634,6 +635,7 @@ $_ZSt19piecewise_construct = comdat any
 @.str.451 = private unnamed_addr constant [51 x i8] c"ASN1_STRING_set(str.get(), kValid, sizeof(kValid))\00", align 1
 @.str.452 = private unnamed_addr constant [8 x i8] c"val->ca\00", align 1
 @.str.453 = private unnamed_addr constant [13 x i8] c"val->pathlen\00", align 1
+@_ZZN20ASN1Test_Unpack_Test8TestBodyEvE8kInvalid = internal constant [2 x i8] c"1\00", align 1
 @.str.454 = private unnamed_addr constant [55 x i8] c"ASN1_STRING_set(str.get(), kInvalid, sizeof(kInvalid))\00", align 1
 @_ZZN20ASN1Test_Unpack_Test8TestBodyEvE14kTraiilingData = internal constant [3 x i8] c"0\00\00", align 1
 @.str.455 = private unnamed_addr constant [67 x i8] c"ASN1_STRING_set(str.get(), kTraiilingData, sizeof(kTraiilingData))\00", align 1
@@ -1036,7 +1038,7 @@ _ZN7testing7MessageD2Ev.exit18:                   ; preds = %_ZNKSt14default_del
 bb.m:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #22
   store i32 0, ptr %i.a, align 8, !tbaa !97
-  invoke void @_Z13TestSerializeIP20BASIC_CONSTRAINTS_stPKS0_EvT_PFiT0_PPhEN4bssl4SpanIKhEE(ptr noundef nonnull %i.a, ptr noundef nonnull @i2d_BASIC_CONSTRAINTS, ptr nonnull @.str.39, i64 2)
+  invoke void @_Z13TestSerializeIP20BASIC_CONSTRAINTS_stPKS0_EvT_PFiT0_PPhEN4bssl4SpanIKhEE(ptr noundef nonnull %i.a, ptr noundef nonnull @i2d_BASIC_CONSTRAINTS, ptr nonnull @_ZZN38ASN1Test_SerializeEmbeddedBoolean_Test8TestBodyEvE5kLeaf, i64 2)
           to label %bb.n unwind label %bb.t
 
 bb.n:                                             ; preds = %bb.m
@@ -1439,7 +1441,7 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit180:         ; preds = %bb.br, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i178
   call void @llvm.lifetime.end.p0(ptr nonnull %18) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #22
-  %i.fc = invoke i32 @ASN1_STRING_set(ptr noundef nonnull %i.c, ptr noundef nonnull @.str.40, i64 noundef 2)
+  %i.fc = invoke i32 @ASN1_STRING_set(ptr noundef nonnull %i.c, ptr noundef nonnull @_ZZN20ASN1Test_Unpack_Test8TestBodyEvE8kInvalid, i64 noundef 2)
           to label %bb.bt unwind label %bb.bv
 
 bb.bt:                                            ; preds = %_ZN7testing15AssertionResultD2Ev.exit180

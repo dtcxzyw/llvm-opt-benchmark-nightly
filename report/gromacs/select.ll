@@ -202,6 +202,7 @@ $_ZTSSt15_Sp_counted_ptrIPN3gmx22AnalysisDataPlotModuleELN9__gnu_cxx12_Lock_poli
 @.str.82 = private unnamed_addr constant [55 x i8] c"PDB file with occupied fraction for selected positions\00", align 1
 @.str.83 = private unnamed_addr constant [4 x i8] c"olt\00", align 1
 @.str.84 = private unnamed_addr constant [19 x i8] c"Lifetime histogram\00", align 1
+@.str.85 = private unnamed_addr constant [7 x i8] c"select\00", align 1
 @.str.86 = private unnamed_addr constant [22 x i8] c"Selections to analyze\00", align 1
 @.str.87 = private unnamed_addr constant [5 x i8] c"norm\00", align 1
 @.str.88 = private unnamed_addr constant [48 x i8] c"Normalize by total number of positions with -os\00", align 1
@@ -604,7 +605,7 @@ begin_hunk_1_@_ZN3gmx15analysismodules12_GLOBAL__N_16Select11initOptionsEPNS_17I
   store i32 1, ptr %i.eh, align 8, !tbaa !212
   %i.ei = getelementptr inbounds nuw i8, ptr %12, i64 12
   %i.ej = getelementptr inbounds nuw i8, ptr %12, i64 16
-  store ptr @_ZN3gmx15analysismodules10SelectInfo4nameE, ptr %i.ej, align 8, !tbaa !214
+  store ptr @.str.85, ptr %i.ej, align 8, !tbaa !214
   %i.ek = getelementptr inbounds nuw i8, ptr %12, i64 24
   %i.el = getelementptr inbounds nuw i8, ptr %12, i64 40
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.el, i8 0, i64 40, i1 false)

@@ -202,6 +202,7 @@ begin_hunk_0
 @.str.134 = private unnamed_addr constant [84 x i8] c"Length-delimited field %lu has length prefix %ld, but buffer is only %d bytes long.\00", align 1
 @.str.135 = private unnamed_addr constant [66 x i8] c"Expected wiretype %d (%s) for field %lu, but got %d (%s) instead.\00", align 1
 @protobuf_wiretype_names = internal unnamed_addr constant [6 x ptr] [ptr @.str.136, ptr @.str.137, ptr @.str.138, ptr @.str.139, ptr @.str.140, ptr @.str.141], align 16
+@protobuf_wiretype_name_unknown = internal constant [8 x i8] c"Unknown\00", align 1
 @.str.136 = private unnamed_addr constant [7 x i8] c"VarInt\00", align 1
 @.str.137 = private unnamed_addr constant [7 x i8] c"64-bit\00", align 1
 @.str.138 = private unnamed_addr constant [17 x i8] c"Length-delimited\00", align 1
@@ -217,7 +218,7 @@ begin_hunk_0
 @.str.148 = private unnamed_addr constant [18 x i8] c", Auth Key ID: %u\00", align 1
 @.str.149 = private unnamed_addr constant [9 x i8] c" from %s\00", align 1
 @.str.150 = private unnamed_addr constant [18 x i8] c"%s Result=%lu(%s)\00", align 1
-@.str.151 = private constant [8 x i8] c"Unknown\00", align 1
+@.str.151 = private unnamed_addr constant [8 x i8] c"Unknown\00", align 1
 @.str.152 = private unnamed_addr constant [11 x i8] c"%s ID=%08x\00", align 1
 @.str.153 = private unnamed_addr constant [12 x i8] c"%s, ID=%08x\00", align 1
 @.str.154 = private unnamed_addr constant [9 x i8] c" ID=%08x\00", align 1
@@ -378,7 +379,7 @@ bb.j:                                             ; preds = %bb.i
   br label %protobuf_verify_wiretype.exit.i
 
 protobuf_verify_wiretype.exit.i:                  ; preds = %bb.j, %bb.i
-  %.0.i.i.i = phi ptr [ %i.ba, %bb.j ], [ @.str.151, %bb.i ]
+  %.0.i.i.i = phi ptr [ %i.ba, %bb.j ], [ @protobuf_wiretype_name_unknown, %bb.i ]
   %i.bb = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.av, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 1, i32 noundef %i.aw, ptr noundef %.0.i.i.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #3
   %.not20.i = icmp eq i32 %i.au, 0
@@ -420,7 +421,7 @@ bb.n:                                             ; preds = %bb.m
   br label %protobuf_verify_wiretype.exit25.i
 
 protobuf_verify_wiretype.exit25.i:                ; preds = %bb.n, %bb.m
-  %.0.i.i23.i = phi ptr [ %i.bo, %bb.n ], [ @.str.151, %bb.m ]
+  %.0.i.i23.i = phi ptr [ %i.bo, %bb.n ], [ @protobuf_wiretype_name_unknown, %bb.m ]
   %i.bp = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.bj, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 2, i32 noundef %i.bk, ptr noundef %.0.i.i23.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #3
   %.not19.i = icmp eq i32 %i.bi, 0
@@ -462,7 +463,7 @@ bb.r:                                             ; preds = %bb.q
   br label %protobuf_verify_wiretype.exit30.i
 
 protobuf_verify_wiretype.exit30.i:                ; preds = %bb.r, %bb.q
-  %.0.i.i28.i = phi ptr [ %i.cc, %bb.r ], [ @.str.151, %bb.q ]
+  %.0.i.i28.i = phi ptr [ %i.cc, %bb.r ], [ @protobuf_wiretype_name_unknown, %bb.q ]
   %i.cd = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.bx, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 3, i32 noundef %i.by, ptr noundef %.0.i.i28.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #3
   %.not18.i = icmp eq i32 %i.bw, 0
@@ -711,7 +712,7 @@ bb.e:                                             ; preds = %bb.d
   br label %protobuf_verify_wiretype.exit
 
 protobuf_verify_wiretype.exit:                    ; preds = %bb.d, %bb.e
-  %.0.i.i = phi ptr [ %i.ad, %bb.e ], [ @.str.151, %bb.d ]
+  %.0.i.i = phi ptr [ %i.ad, %bb.e ], [ @protobuf_wiretype_name_unknown, %bb.d ]
   %i.ae = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.y, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 1, i32 noundef %i.z, ptr noundef %.0.i.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #3
   %.not15 = icmp eq i32 %i.x, 0
@@ -756,7 +757,7 @@ bb.i:                                             ; preds = %bb.h
   br label %protobuf_verify_wiretype.exit20
 
 protobuf_verify_wiretype.exit20:                  ; preds = %bb.h, %bb.i
-  %.0.i.i18 = phi ptr [ %i.at, %bb.i ], [ @.str.151, %bb.h ]
+  %.0.i.i18 = phi ptr [ %i.at, %bb.i ], [ @protobuf_wiretype_name_unknown, %bb.h ]
   %i.au = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ao, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 2, i32 noundef %i.ap, ptr noundef %.0.i.i18) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #3
   %.not14 = icmp eq i32 %i.an, 0
@@ -919,7 +920,7 @@ bb.e:                                             ; preds = %bb.d
   br label %protobuf_verify_wiretype.exit
 
 protobuf_verify_wiretype.exit:                    ; preds = %bb.d, %bb.e
-  %.0.i.i = phi ptr [ %i.bf, %bb.e ], [ @.str.151, %bb.d ]
+  %.0.i.i = phi ptr [ %i.bf, %bb.e ], [ @protobuf_wiretype_name_unknown, %bb.d ]
   %i.bg = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ba, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 1, i32 noundef %i.bb, ptr noundef %.0.i.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa) #3
   %.not94 = icmp eq i32 %i.az, 0
@@ -962,7 +963,7 @@ bb.i:                                             ; preds = %bb.h
   br label %protobuf_verify_wiretype.exit99
 
 protobuf_verify_wiretype.exit99:                  ; preds = %bb.h, %bb.i
-  %.0.i.i97 = phi ptr [ %i.bu, %bb.i ], [ @.str.151, %bb.h ]
+  %.0.i.i97 = phi ptr [ %i.bu, %bb.i ], [ @protobuf_wiretype_name_unknown, %bb.h ]
   %i.bv = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.bp, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 2, i32 noundef %i.bq, ptr noundef %.0.i.i97) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y) #3
   %.not93 = icmp eq i32 %i.bo, 0
@@ -1005,7 +1006,7 @@ bb.m:                                             ; preds = %bb.l
   br label %protobuf_verify_wiretype.exit104
 
 protobuf_verify_wiretype.exit104:                 ; preds = %bb.l, %bb.m
-  %.0.i.i102 = phi ptr [ %i.cj, %bb.m ], [ @.str.151, %bb.l ]
+  %.0.i.i102 = phi ptr [ %i.cj, %bb.m ], [ @protobuf_wiretype_name_unknown, %bb.l ]
   %i.ck = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ce, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 3, i32 noundef %i.cf, ptr noundef %.0.i.i102) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w) #3
   %.not92 = icmp eq i32 %i.cd, 0
@@ -1084,7 +1085,7 @@ bb.v:                                             ; preds = %bb.u
   br label %protobuf_verify_wiretype.exit110
 
 protobuf_verify_wiretype.exit110:                 ; preds = %bb.u, %bb.v
-  %.0.i.i108 = phi ptr [ %i.dk, %bb.v ], [ @.str.151, %bb.u ]
+  %.0.i.i108 = phi ptr [ %i.dk, %bb.v ], [ @protobuf_wiretype_name_unknown, %bb.u ]
   %i.dl = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.df, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 6, i32 noundef %i.dg, ptr noundef %.0.i.i108) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t) #3
   %.not88 = icmp eq i32 %i.de, 0
@@ -1127,7 +1128,7 @@ bb.z:                                             ; preds = %bb.y
   br label %protobuf_verify_wiretype.exit115
 
 protobuf_verify_wiretype.exit115:                 ; preds = %bb.y, %bb.z
-  %.0.i.i113 = phi ptr [ %i.dz, %bb.z ], [ @.str.151, %bb.y ]
+  %.0.i.i113 = phi ptr [ %i.dz, %bb.z ], [ @protobuf_wiretype_name_unknown, %bb.y ]
   %i.ea = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.du, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 7, i32 noundef %i.dv, ptr noundef %.0.i.i113) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r) #3
   %.not87 = icmp eq i32 %i.dt, 0
@@ -1170,7 +1171,7 @@ bb.ad:                                            ; preds = %bb.ac
   br label %protobuf_verify_wiretype.exit120
 
 protobuf_verify_wiretype.exit120:                 ; preds = %bb.ac, %bb.ad
-  %.0.i.i118 = phi ptr [ %i.eo, %bb.ad ], [ @.str.151, %bb.ac ]
+  %.0.i.i118 = phi ptr [ %i.eo, %bb.ad ], [ @protobuf_wiretype_name_unknown, %bb.ac ]
   %i.ep = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ej, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 8, i32 noundef %i.ek, ptr noundef %.0.i.i118) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p) #3
   %.not86 = icmp eq i32 %i.ei, 0
@@ -1266,7 +1267,7 @@ bb.ak:                                            ; preds = %bb.aj
   br label %protobuf_verify_wiretype.exit129
 
 protobuf_verify_wiretype.exit129:                 ; preds = %bb.aj, %bb.ak
-  %.0.i.i127 = phi ptr [ %i.fy, %bb.ak ], [ @.str.151, %bb.aj ]
+  %.0.i.i127 = phi ptr [ %i.fy, %bb.ak ], [ @protobuf_wiretype_name_unknown, %bb.aj ]
   %i.fz = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ft, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 1, ptr noundef @.str.137, i64 noundef 1, i32 noundef %i.fu, ptr noundef %.0.i.i127) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l) #3
   %.not85 = icmp eq i32 %i.fs, 0
@@ -1304,7 +1305,7 @@ bb.ao:                                            ; preds = %bb.an
   br label %protobuf_verify_wiretype.exit133
 
 protobuf_verify_wiretype.exit133:                 ; preds = %bb.an, %bb.ao
-  %.0.i.i131 = phi ptr [ %i.gl, %bb.ao ], [ @.str.151, %bb.an ]
+  %.0.i.i131 = phi ptr [ %i.gl, %bb.ao ], [ @protobuf_wiretype_name_unknown, %bb.an ]
   %i.gm = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.gg, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 2, i32 noundef %i.gh, ptr noundef %.0.i.i131) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #3
   %.not84 = icmp eq i32 %i.gf, 0
@@ -1362,7 +1363,7 @@ bb.au:                                            ; preds = %bb.at
   br label %protobuf_verify_wiretype.exit138
 
 protobuf_verify_wiretype.exit138:                 ; preds = %bb.at, %bb.au
-  %.0.i.i136 = phi ptr [ %i.hf, %bb.au ], [ @.str.151, %bb.at ]
+  %.0.i.i136 = phi ptr [ %i.hf, %bb.au ], [ @protobuf_wiretype_name_unknown, %bb.at ]
   %i.hg = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ha, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 11, i32 noundef %i.hb, ptr noundef %.0.i.i136) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #3
   %.not81 = icmp eq i32 %i.gz, 0
@@ -1405,7 +1406,7 @@ bb.ay:                                            ; preds = %bb.ax
   br label %protobuf_verify_wiretype.exit143
 
 protobuf_verify_wiretype.exit143:                 ; preds = %bb.ax, %bb.ay
-  %.0.i.i141 = phi ptr [ %i.hu, %bb.ay ], [ @.str.151, %bb.ax ]
+  %.0.i.i141 = phi ptr [ %i.hu, %bb.ay ], [ @protobuf_wiretype_name_unknown, %bb.ax ]
   %i.hv = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.hp, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 12, i32 noundef %i.hq, ptr noundef %.0.i.i141) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #3
   %.not80 = icmp eq i32 %i.ho, 0
@@ -1449,7 +1450,7 @@ bb.bc:                                            ; preds = %bb.bb
   br label %protobuf_verify_wiretype.exit148
 
 protobuf_verify_wiretype.exit148:                 ; preds = %bb.bb, %bb.bc
-  %.0.i.i146 = phi ptr [ %i.ii, %bb.bc ], [ @.str.151, %bb.bb ]
+  %.0.i.i146 = phi ptr [ %i.ii, %bb.bc ], [ @protobuf_wiretype_name_unknown, %bb.bb ]
   %i.ij = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.id, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 13, i32 noundef %i.ie, ptr noundef %.0.i.i146) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #3
   %.not79 = icmp eq i32 %i.ic, 0
@@ -1493,7 +1494,7 @@ bb.bg:                                            ; preds = %bb.bf
   br label %protobuf_verify_wiretype.exit153
 
 protobuf_verify_wiretype.exit153:                 ; preds = %bb.bf, %bb.bg
-  %.0.i.i151 = phi ptr [ %i.iy, %bb.bg ], [ @.str.151, %bb.bf ]
+  %.0.i.i151 = phi ptr [ %i.iy, %bb.bg ], [ @protobuf_wiretype_name_unknown, %bb.bf ]
   %i.iz = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.it, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 14, i32 noundef %i.iu, ptr noundef %.0.i.i151) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #3
   %.not78 = icmp eq i32 %i.is, 0
@@ -1781,7 +1782,7 @@ bb.e:                                             ; preds = %bb.d
   br label %protobuf_verify_wiretype.exit
 
 protobuf_verify_wiretype.exit:                    ; preds = %bb.d, %bb.e
-  %.0.i.i = phi ptr [ %i.ab, %bb.e ], [ @.str.151, %bb.d ]
+  %.0.i.i = phi ptr [ %i.ab, %bb.e ], [ @protobuf_wiretype_name_unknown, %bb.d ]
   %i.ac = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.w, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 1, i32 noundef %i.x, ptr noundef %.0.i.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #3
   %.not11 = icmp eq i32 %i.v, 0
@@ -1924,7 +1925,7 @@ bb.e:                                             ; preds = %bb.d
   br label %protobuf_verify_wiretype.exit
 
 protobuf_verify_wiretype.exit:                    ; preds = %bb.d, %bb.e
-  %.0.i.i = phi ptr [ %i.as, %bb.e ], [ @.str.151, %bb.d ]
+  %.0.i.i = phi ptr [ %i.as, %bb.e ], [ @protobuf_wiretype_name_unknown, %bb.d ]
   %i.at = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.an, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 1, i32 noundef %i.ao, ptr noundef %.0.i.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s) #3
   %.not63 = icmp eq i32 %i.am, 0
@@ -1969,7 +1970,7 @@ bb.i:                                             ; preds = %bb.h
   br label %protobuf_verify_wiretype.exit68
 
 protobuf_verify_wiretype.exit68:                  ; preds = %bb.h, %bb.i
-  %.0.i.i66 = phi ptr [ %i.bi, %bb.i ], [ @.str.151, %bb.h ]
+  %.0.i.i66 = phi ptr [ %i.bi, %bb.i ], [ @protobuf_wiretype_name_unknown, %bb.h ]
   %i.bj = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.bd, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 2, i32 noundef %i.be, ptr noundef %.0.i.i66) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q) #3
   %.not62 = icmp eq i32 %i.bc, 0
@@ -2012,7 +2013,7 @@ bb.m:                                             ; preds = %bb.l
   br label %protobuf_verify_wiretype.exit73
 
 protobuf_verify_wiretype.exit73:                  ; preds = %bb.l, %bb.m
-  %.0.i.i71 = phi ptr [ %i.bx, %bb.m ], [ @.str.151, %bb.l ]
+  %.0.i.i71 = phi ptr [ %i.bx, %bb.m ], [ @protobuf_wiretype_name_unknown, %bb.l ]
   %i.by = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.bs, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 3, i32 noundef %i.bt, ptr noundef %.0.i.i71) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o) #3
   %.not61 = icmp eq i32 %i.br, 0
@@ -2055,7 +2056,7 @@ bb.q:                                             ; preds = %bb.p
   br label %protobuf_verify_wiretype.exit78
 
 protobuf_verify_wiretype.exit78:                  ; preds = %bb.p, %bb.q
-  %.0.i.i76 = phi ptr [ %i.cm, %bb.q ], [ @.str.151, %bb.p ]
+  %.0.i.i76 = phi ptr [ %i.cm, %bb.q ], [ @protobuf_wiretype_name_unknown, %bb.p ]
   %i.cn = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ch, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 4, i32 noundef %i.ci, ptr noundef %.0.i.i76) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #3
   %.not60 = icmp eq i32 %i.cg, 0
@@ -2118,7 +2119,7 @@ bb.w:                                             ; preds = %bb.v
   br label %protobuf_verify_wiretype.exit84
 
 protobuf_verify_wiretype.exit84:                  ; preds = %bb.v, %bb.w
-  %.0.i.i82 = phi ptr [ %i.dk, %bb.w ], [ @.str.151, %bb.v ]
+  %.0.i.i82 = phi ptr [ %i.dk, %bb.w ], [ @protobuf_wiretype_name_unknown, %bb.v ]
   %i.dl = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.df, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 6, i32 noundef %i.dg, ptr noundef %.0.i.i82) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #3
   %.not58 = icmp eq i32 %i.de, 0
@@ -2202,7 +2203,7 @@ bb.ae:                                            ; preds = %bb.ad
   br label %protobuf_verify_wiretype.exit91
 
 protobuf_verify_wiretype.exit91:                  ; preds = %bb.ad, %bb.ae
-  %.0.i.i89 = phi ptr [ %i.es, %bb.ae ], [ @.str.151, %bb.ad ]
+  %.0.i.i89 = phi ptr [ %i.es, %bb.ae ], [ @protobuf_wiretype_name_unknown, %bb.ad ]
   %i.et = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.en, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 9, i32 noundef %i.eo, ptr noundef %.0.i.i89) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #3
   %.not55 = icmp eq i32 %i.em, 0
@@ -2246,7 +2247,7 @@ bb.ai:                                            ; preds = %bb.ah
   br label %protobuf_verify_wiretype.exit96
 
 protobuf_verify_wiretype.exit96:                  ; preds = %bb.ah, %bb.ai
-  %.0.i.i94 = phi ptr [ %i.fi, %bb.ai ], [ @.str.151, %bb.ah ]
+  %.0.i.i94 = phi ptr [ %i.fi, %bb.ai ], [ @protobuf_wiretype_name_unknown, %bb.ah ]
   %i.fj = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.fd, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 10, i32 noundef %i.fe, ptr noundef %.0.i.i94) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #3
   %.not54 = icmp eq i32 %i.fc, 0
@@ -2290,7 +2291,7 @@ bb.am:                                            ; preds = %bb.al
   br label %protobuf_verify_wiretype.exit101
 
 protobuf_verify_wiretype.exit101:                 ; preds = %bb.al, %bb.am
-  %.0.i.i99 = phi ptr [ %i.fy, %bb.am ], [ @.str.151, %bb.al ]
+  %.0.i.i99 = phi ptr [ %i.fy, %bb.am ], [ @protobuf_wiretype_name_unknown, %bb.al ]
   %i.fz = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ft, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 11, i32 noundef %i.fu, ptr noundef %.0.i.i99) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #3
   %.not53 = icmp eq i32 %i.fs, 0
@@ -2404,7 +2405,7 @@ bb.e:                                             ; preds = %bb.d
   br label %protobuf_verify_wiretype.exit
 
 protobuf_verify_wiretype.exit:                    ; preds = %bb.d, %bb.e
-  %.0.i.i = phi ptr [ %i.ab, %bb.e ], [ @.str.151, %bb.d ]
+  %.0.i.i = phi ptr [ %i.ab, %bb.e ], [ @protobuf_wiretype_name_unknown, %bb.d ]
   %i.ac = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.w, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 1, i32 noundef %i.x, ptr noundef %.0.i.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #3
   %.not10 = icmp eq i32 %i.v, 0
@@ -2531,7 +2532,7 @@ bb.e:                                             ; preds = %bb.d
   br label %protobuf_verify_wiretype.exit
 
 protobuf_verify_wiretype.exit:                    ; preds = %bb.d, %bb.e
-  %.0.i.i = phi ptr [ %i.ai, %bb.e ], [ @.str.151, %bb.d ]
+  %.0.i.i = phi ptr [ %i.ai, %bb.e ], [ @protobuf_wiretype_name_unknown, %bb.d ]
   %i.aj = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ad, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 1, i32 noundef %i.ae, ptr noundef %.0.i.i) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #3
   %.not36 = icmp eq i32 %i.ac, 0
@@ -2576,7 +2577,7 @@ bb.i:                                             ; preds = %bb.h
   br label %protobuf_verify_wiretype.exit41
 
 protobuf_verify_wiretype.exit41:                  ; preds = %bb.h, %bb.i
-  %.0.i.i39 = phi ptr [ %i.ay, %bb.i ], [ @.str.151, %bb.h ]
+  %.0.i.i39 = phi ptr [ %i.ay, %bb.i ], [ @protobuf_wiretype_name_unknown, %bb.h ]
   %i.az = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.at, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 2, i32 noundef %i.au, ptr noundef %.0.i.i39) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #3
   %.not35 = icmp eq i32 %i.as, 0
@@ -2621,7 +2622,7 @@ bb.m:                                             ; preds = %bb.l
   br label %protobuf_verify_wiretype.exit46
 
 protobuf_verify_wiretype.exit46:                  ; preds = %bb.l, %bb.m
-  %.0.i.i44 = phi ptr [ %i.bo, %bb.m ], [ @.str.151, %bb.l ]
+  %.0.i.i44 = phi ptr [ %i.bo, %bb.m ], [ @protobuf_wiretype_name_unknown, %bb.l ]
   %i.bp = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.bj, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 3, i32 noundef %i.bk, ptr noundef %.0.i.i44) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #3
   %.not34 = icmp eq i32 %i.bi, 0
@@ -2686,7 +2687,7 @@ bb.s:                                             ; preds = %bb.r
   br label %protobuf_verify_wiretype.exit52
 
 protobuf_verify_wiretype.exit52:                  ; preds = %bb.r, %bb.s
-  %.0.i.i50 = phi ptr [ %i.cn, %bb.s ], [ @.str.151, %bb.r ]
+  %.0.i.i50 = phi ptr [ %i.cn, %bb.s ], [ @protobuf_wiretype_name_unknown, %bb.r ]
   %i.co = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %1, ptr noundef %i.ci, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef 0, ptr noundef @.str.136, i64 noundef 5, i32 noundef %i.cj, ptr noundef %.0.i.i50) ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #3
   %.not32 = icmp eq i32 %i.ch, 0
@@ -3047,7 +3048,7 @@ bb.h:                                             ; preds = %bb.g
   br label %protobuf_get_wiretype_name.exit
 
 protobuf_get_wiretype_name.exit:                  ; preds = %bb.g, %bb.h
-  %.0.i = phi ptr [ %i.bb, %bb.h ], [ @.str.151, %bb.g ]
+  %.0.i = phi ptr [ %i.bb, %bb.h ], [ @protobuf_wiretype_name_unknown, %bb.g ]
   %i.bc = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %2, ptr noundef %i.aq, ptr noundef @ei_steam_ihs_discovery_invalid_wiretype, ptr noundef @.str.135, i32 noundef %i.ao, ptr noundef %i.at, i64 noundef %i.av, i32 noundef %i.ax, ptr noundef %.0.i) ; 0 uses
   br label %bb.i
 
@@ -3103,7 +3104,7 @@ bb.c:                                             ; preds = %bb.b
   br label %protobuf_get_wiretype_name.exit
 
 protobuf_get_wiretype_name.exit:                  ; preds = %bb.b, %bb.c
-  %.0.i = phi ptr [ %i.v, %bb.c ], [ @.str.151, %bb.b ]
+  %.0.i = phi ptr [ %i.v, %bb.c ], [ @protobuf_wiretype_name_unknown, %bb.b ]
   %i.w = call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %2, ptr noundef %i.p, ptr noundef @ei_steam_ihs_discovery_unknown_number, ptr noundef @.str.142, i32 noundef %i.r, ptr noundef %.0.i) ; 0 uses
   br label %bb.m
 
@@ -3126,7 +3127,7 @@ bb.e:                                             ; preds = %bb.d
   br label %protobuf_get_wiretype_name.exit60
 
 protobuf_get_wiretype_name.exit60:                ; preds = %bb.d, %bb.e
-  %.0.i59 = phi ptr [ %i.ai, %bb.e ], [ @.str.151, %bb.d ]
+  %.0.i59 = phi ptr [ %i.ai, %bb.e ], [ @protobuf_wiretype_name_unknown, %bb.d ]
   %i.aj = tail call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %2, ptr noundef %i.ac, ptr noundef @ei_steam_ihs_discovery_unknown_number, ptr noundef @.str.142, i32 noundef %i.ae, ptr noundef %.0.i59) ; 0 uses
   br label %bb.m
 
@@ -3194,7 +3195,7 @@ bb.k:                                             ; preds = %bb.j
   br label %protobuf_get_wiretype_name.exit63
 
 protobuf_get_wiretype_name.exit63:                ; preds = %bb.j, %bb.k
-  %.0.i62 = phi ptr [ %i.bw, %bb.k ], [ @.str.151, %bb.j ]
+  %.0.i62 = phi ptr [ %i.bw, %bb.k ], [ @protobuf_wiretype_name_unknown, %bb.j ]
   %i.bx = tail call ptr (ptr, ptr, ptr, ptr, ...) @expert_add_info_format(ptr noundef %2, ptr noundef %i.bq, ptr noundef @ei_steam_ihs_discovery_unknown_number, ptr noundef @.str.142, i32 noundef %i.bs, ptr noundef %.0.i62) ; 0 uses
   br label %bb.m
 

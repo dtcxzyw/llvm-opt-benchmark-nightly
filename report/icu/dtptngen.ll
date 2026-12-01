@@ -73,9 +73,11 @@ $_ZTSN6icu_787UMemoryE = comdat any
 @.str.3 = private unnamed_addr constant [4 x i8] c"001\00", align 1
 @.str.4 = private unnamed_addr constant [6 x i8] c"hours\00", align 1
 @.str.9 = private unnamed_addr constant [18 x i8] c"ja_JP_TRADITIONAL\00", align 1
-@.str.10 = private constant [10 x i8] c"gregorian\00", align 1
+@.str.10 = private unnamed_addr constant [10 x i8] c"gregorian\00", align 1
+@_ZN6icu_78L22DT_DateTimeCalendarTagE = internal constant [9 x i8] c"calendar\00", align 1
 @_ZN6icu_78L22DT_DateTimePatternsTagE = internal constant [17 x i8] c"DateTimePatterns\00", align 16
-@.str.11 = private constant [9 x i8] c"calendar\00", align 1
+@_ZN6icu_78L23DT_DateTimeGregorianTagE = internal constant [10 x i8] c"gregorian\00", align 1
+@.str.11 = private unnamed_addr constant [9 x i8] c"calendar\00", align 1
 @_ZTVN6icu_7824DateTimePatternGenerator20AvailableFormatsSinkE = hidden constant { [6 x ptr] } { [6 x ptr] [ptr null, ptr @_ZTIN6icu_7824DateTimePatternGenerator20AvailableFormatsSinkE, ptr @_ZN6icu_7824DateTimePatternGenerator20AvailableFormatsSinkD2Ev, ptr @_ZN6icu_7824DateTimePatternGenerator20AvailableFormatsSinkD0Ev, ptr @_ZNK6icu_787UObject17getDynamicClassIDEv, ptr @_ZN6icu_7824DateTimePatternGenerator20AvailableFormatsSink3putEPKcRNS_13ResourceValueEaR10UErrorCode] }, align 8
 @_ZN6icu_78L25DT_DateTimeAppendItemsTagE = internal constant [12 x i8] c"appendItems\00", align 1
 @_ZN6icu_78L20DT_DateTimeFieldsTagE = internal constant [7 x i8] c"fields\00", align 1
@@ -478,7 +480,7 @@ bb.h:                                             ; preds = %_ZN6icu_7810CharStr
   %i.y = getelementptr inbounds nuw i8, ptr %8, i64 56
   store i32 0, ptr %i.y, align 8, !tbaa !88
   store i8 0, ptr %i.v, align 1, !tbaa !32
-  invoke void @_ZN6icu_7811StringPieceC1EPKc(ptr noundef nonnull align 8 dereferenceable(12) %9, ptr noundef nonnull @.str.11)
+  invoke void @_ZN6icu_7811StringPieceC1EPKc(ptr noundef nonnull align 8 dereferenceable(12) %9, ptr noundef nonnull @_ZN6icu_78L22DT_DateTimeCalendarTagE)
           to label %bb.i unwind label %bb.s
 
 bb.i:                                             ; preds = %bb.h
@@ -881,7 +883,7 @@ bb.i:                                             ; preds = %bb.g
   store i32 0, ptr %i.j, align 8, !tbaa !88
   %i.x = load ptr, ptr %6, align 8, !tbaa !84
   store i8 0, ptr %i.x, align 1, !tbaa !32
-  invoke void @_ZN6icu_7811StringPieceC1EPKc(ptr noundef nonnull align 8 dereferenceable(12) %10, ptr noundef nonnull @.str.11)
+  invoke void @_ZN6icu_7811StringPieceC1EPKc(ptr noundef nonnull align 8 dereferenceable(12) %10, ptr noundef nonnull @_ZN6icu_78L22DT_DateTimeCalendarTagE)
           to label %bb.j unwind label %bb.n
 
 bb.j:                                             ; preds = %bb.i
@@ -975,7 +977,7 @@ bb.v:                                             ; preds = %bb.t
   store i32 0, ptr %i.j, align 8, !tbaa !88
   %i.aw = load ptr, ptr %6, align 8, !tbaa !84
   store i8 0, ptr %i.aw, align 1, !tbaa !32
-  invoke void @_ZN6icu_7811StringPieceC1EPKc(ptr noundef nonnull align 8 dereferenceable(12) %14, ptr noundef nonnull @.str.11)
+  invoke void @_ZN6icu_7811StringPieceC1EPKc(ptr noundef nonnull align 8 dereferenceable(12) %14, ptr noundef nonnull @_ZN6icu_78L22DT_DateTimeCalendarTagE)
           to label %bb.w unwind label %bb.aa
 
 bb.w:                                             ; preds = %bb.v
@@ -1179,7 +1181,7 @@ bb.c:                                             ; preds = %bb.d
   br label %bb.bk
 
 bb.d:                                             ; preds = %bb.b
-  %i.j = invoke ptr @ures_getByKey_78(ptr noundef %i.f, ptr noundef nonnull @.str.11, ptr noundef %i.f, ptr noundef nonnull %2)
+  %i.j = invoke ptr @ures_getByKey_78(ptr noundef %i.f, ptr noundef nonnull @_ZN6icu_78L22DT_DateTimeCalendarTagE, ptr noundef %i.f, ptr noundef nonnull %2)
           to label %bb.e unwind label %bb.c       ; 0 uses
 
 bb.e:                                             ; preds = %bb.d
@@ -1204,7 +1206,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   store i32 0, ptr %2, align 4, !tbaa !29
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(10) %i.b, ptr noundef nonnull align 1 dereferenceable(10) @.str.10, i64 10, i1 false) #28
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(10) %i.b, ptr noundef nonnull align 1 dereferenceable(10) @_ZN6icu_78L23DT_DateTimeGregorianTagE, i64 10, i1 false) #28
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.f
@@ -1253,7 +1255,7 @@ bb.n:                                             ; preds = %bb.m
   %i.ag = phi ptr [ null, %bb.m ], [ %i.ad, %bb.n ], [ null, %bb.j ]
   %i.ah = phi ptr [ %i.ac, %bb.m ], [ %i.ac, %bb.n ], [ null, %bb.j ] ; 2 uses
   store i32 0, ptr %2, align 4, !tbaa !29
-  %i.ai = invoke ptr @ures_getByKeyWithFallback_78(ptr noundef %i.f, ptr noundef nonnull @.str.10, ptr noundef null, ptr noundef nonnull %2)
+  %i.ai = invoke ptr @ures_getByKeyWithFallback_78(ptr noundef %i.f, ptr noundef nonnull @_ZN6icu_78L23DT_DateTimeGregorianTagE, ptr noundef null, ptr noundef nonnull %2)
           to label %bb.o unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.o:                                             ; preds = %.thread121
@@ -1343,7 +1345,7 @@ bb.ad:                                            ; preds = %bb.ac
   %i.ax = phi ptr [ null, %bb.ac ], [ %i.au, %bb.ad ], [ null, %bb.x ]
   store i32 0, ptr %2, align 4, !tbaa !29
   %i.ay = load ptr, ptr %3, align 8, !tbaa !81
-  %i.az = invoke ptr @ures_getByKeyWithFallback_78(ptr noundef %i.ay, ptr noundef nonnull @.str.10, ptr noundef null, ptr noundef nonnull %2)
+  %i.az = invoke ptr @ures_getByKeyWithFallback_78(ptr noundef %i.ay, ptr noundef nonnull @_ZN6icu_78L23DT_DateTimeGregorianTagE, ptr noundef null, ptr noundef nonnull %2)
           to label %bb.ae unwind label %.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.ae:                                            ; preds = %.thread124
@@ -1746,7 +1748,7 @@ bb.a:
   store i32 0, ptr %i.c, align 8, !tbaa !88
   %i.d = load ptr, ptr %2, align 8, !tbaa !84
   store i8 0, ptr %i.d, align 1, !tbaa !32
-  %i.e = tail call noundef nonnull align 8 dereferenceable(60) ptr @_ZN6icu_7810CharString6appendEPKciR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(60) %2, ptr noundef nonnull @.str.10, i32 noundef -1, ptr noundef nonnull align 4 dereferenceable(4) %3) ; 0 uses
+  %i.e = tail call noundef nonnull align 8 dereferenceable(60) ptr @_ZN6icu_7810CharString6appendEPKciR10UErrorCode(ptr noundef nonnull align 8 dereferenceable(60) %2, ptr noundef nonnull @_ZN6icu_78L23DT_DateTimeGregorianTagE, i32 noundef -1, ptr noundef nonnull align 4 dereferenceable(4) %3) ; 0 uses
   %i.f = load i32, ptr %3, align 4, !tbaa !29
   %i.g = icmp sgt i32 %i.f, 0
   br i1 %i.g, label %bb.i, label %bb.b

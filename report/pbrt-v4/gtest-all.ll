@@ -204,36 +204,36 @@ $_ZTVN7testing8internal11ThreadLocalIPNS_31TestPartResultReporterInterfaceEE11Va
 @_ZN7testing8internal17kStackTraceMarkerE = dso_local constant [15 x i8] c"\0AStack trace:\0A\00", align 1
 @_ZN7testing8internal11g_help_flagE = dso_local local_unnamed_addr global i8 0, align 1
 @_ZN7testing35FLAGS_gtest_also_run_disabled_testsE = dso_local local_unnamed_addr global i8 0, align 1
-@.str = private constant [24 x i8] c"also_run_disabled_tests\00", align 16
+@.str = private unnamed_addr constant [24 x i8] c"also_run_disabled_tests\00", align 1
 @_ZN7testing28FLAGS_gtest_break_on_failureE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.2 = private constant [17 x i8] c"break_on_failure\00", align 16
+@.str.2 = private unnamed_addr constant [17 x i8] c"break_on_failure\00", align 1
 @_ZN7testing28FLAGS_gtest_catch_exceptionsE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.4 = private constant [17 x i8] c"catch_exceptions\00", align 16
+@.str.4 = private unnamed_addr constant [17 x i8] c"catch_exceptions\00", align 1
 @_ZN7testing17FLAGS_gtest_colorB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.6 = private constant [6 x i8] c"color\00", align 1
+@.str.6 = private unnamed_addr constant [6 x i8] c"color\00", align 1
 @.str.7 = private unnamed_addr constant [5 x i8] c"auto\00", align 1
 @__dso_handle = external hidden global i8
 @_ZN7testing18FLAGS_gtest_filterB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.9 = private constant [7 x i8] c"filter\00", align 1
+@.str.9 = private unnamed_addr constant [7 x i8] c"filter\00", align 1
 @_ZN7testing22FLAGS_gtest_list_testsE = dso_local local_unnamed_addr global i8 0, align 1
 @_ZN7testing18FLAGS_gtest_outputB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.11 = private constant [7 x i8] c"output\00", align 1
+@.str.11 = private unnamed_addr constant [7 x i8] c"output\00", align 1
 @.str.12 = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @_ZN7testing22FLAGS_gtest_print_timeE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.14 = private constant [11 x i8] c"print_time\00", align 1
+@.str.14 = private unnamed_addr constant [11 x i8] c"print_time\00", align 1
 @_ZN7testing23FLAGS_gtest_random_seedE = dso_local global i32 0, align 4
-@.str.16 = private constant [12 x i8] c"random_seed\00", align 1
+@.str.16 = private unnamed_addr constant [12 x i8] c"random_seed\00", align 1
 @_ZN7testing18FLAGS_gtest_repeatE = dso_local global i32 0, align 4
-@.str.18 = private constant [7 x i8] c"repeat\00", align 1
+@.str.18 = private unnamed_addr constant [7 x i8] c"repeat\00", align 1
 @_ZN7testing38FLAGS_gtest_show_internal_stack_framesE = dso_local local_unnamed_addr global i8 0, align 1
 @_ZN7testing19FLAGS_gtest_shuffleE = dso_local global i8 0, align 1
-@.str.20 = private constant [8 x i8] c"shuffle\00", align 1
+@.str.20 = private unnamed_addr constant [8 x i8] c"shuffle\00", align 1
 @_ZN7testing29FLAGS_gtest_stack_trace_depthE = dso_local global i32 0, align 4
-@.str.22 = private constant [18 x i8] c"stack_trace_depth\00", align 16
+@.str.22 = private unnamed_addr constant [18 x i8] c"stack_trace_depth\00", align 1
 @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.24 = private constant [17 x i8] c"stream_result_to\00", align 16
+@.str.24 = private unnamed_addr constant [17 x i8] c"stream_result_to\00", align 1
 @_ZN7testing28FLAGS_gtest_throw_on_failureE = dso_local global i8 0, align 1
-@.str.26 = private constant [17 x i8] c"throw_on_failure\00", align 16
+@.str.26 = private unnamed_addr constant [17 x i8] c"throw_on_failure\00", align 1
 @.str.27 = private unnamed_addr constant [59 x i8] c"/opt-bench/work/pbrt-v4/pbrt-v4/src/ext/gtest/gtest-all.cc\00", align 1
 @.str.28 = private unnamed_addr constant [29 x i8] c"Condition range > 0 failed. \00", align 1
 @.str.29 = private unnamed_addr constant [46 x i8] c"Cannot generate a number in the range [0, 0).\00", align 1
@@ -475,10 +475,10 @@ $_ZTVN7testing8internal11ThreadLocalIPNS_31TestPartResultReporterInterfaceEE11Va
 @.str.241 = private unnamed_addr constant [7 x i8] c"gtest_\00", align 1
 @.str.242 = private unnamed_addr constant [21 x i8] c"The value of flag --\00", align 1
 @_ZN7testing28FLAGS_gtest_death_test_styleB5cxx11E = dso_local global %"class.std::__cxx11::basic_string" zeroinitializer, align 8
-@.str.244 = private constant [17 x i8] c"death_test_style\00", align 16
+@.str.244 = private unnamed_addr constant [17 x i8] c"death_test_style\00", align 1
 @_ZN7testingL22kDefaultDeathTestStyleE = internal constant [5 x i8] c"fast\00", align 1
 @_ZN7testing31FLAGS_gtest_death_test_use_forkE = dso_local local_unnamed_addr global i8 0, align 1
-@.str.246 = private constant [20 x i8] c"death_test_use_fork\00", align 16
+@.str.246 = private unnamed_addr constant [20 x i8] c"death_test_use_fork\00", align 1
 @_ZN7testing8internalL26g_in_fast_death_test_childE = internal unnamed_addr global i1 false, align 1
 @_ZTVN7testing8internal9DeathTestE = linkonce_odr dso_local constant { [8 x ptr] } { [8 x ptr] [ptr null, ptr @_ZTIN7testing8internal9DeathTestE, ptr @_ZN7testing8internal9DeathTestD2Ev, ptr @_ZN7testing8internal9DeathTestD0Ev, ptr @__cxa_pure_virtual, ptr @__cxa_pure_virtual, ptr @__cxa_pure_virtual, ptr @__cxa_pure_virtual] }, comdat, align 8
 @.str.249 = private unnamed_addr constant [62 x i8] c"Cannot run a death test outside of a TEST or TEST_F construct\00", align 1
@@ -510,6 +510,7 @@ $_ZTVN7testing8internal11ThreadLocalIPNS_31TestPartResultReporterInterfaceEE11Va
 @.str.274 = private unnamed_addr constant [18 x i8] c"close(pipe_fd[0])\00", align 1
 @.str.275 = private unnamed_addr constant [18 x i8] c"close(pipe_fd[1])\00", align 1
 @.str.276 = private unnamed_addr constant [36 x i8] c"fcntl(pipe_fd[1], F_SETFD, 0) != -1\00", align 1
+@_ZN7testing8internalL11kFilterFlagE = internal constant [7 x i8] c"filter\00", align 1
 @_ZN7testing8internalL25kInternalRunDeathTestFlagE = internal constant [24 x i8] c"internal_run_death_test\00", align 16
 @.str.277 = private unnamed_addr constant [2 x i8] c"|\00", align 1
 @.str.278 = private unnamed_addr constant [19 x i8] c"Death test count (\00", align 1
@@ -731,7 +732,21 @@ $_ZTVN7testing8internal11ThreadLocalIPNS_31TestPartResultReporterInterfaceEE11Va
 @.str.415 = private unnamed_addr constant [47 x i8] c"Condition begin <= end && end <= size failed. \00", align 1
 @.str.416 = private unnamed_addr constant [30 x i8] c"Invalid shuffle range finish \00", align 1
 @.str.417 = private unnamed_addr constant [21 x i8] c": must be in range [\00", align 1
+@_ZN7testing8internalL25kAlsoRunDisabledTestsFlagE = internal constant [24 x i8] c"also_run_disabled_tests\00", align 16
+@_ZN7testing8internalL19kBreakOnFailureFlagE = internal constant [17 x i8] c"break_on_failure\00", align 16
+@_ZN7testing8internalL20kCatchExceptionsFlagE = internal constant [17 x i8] c"catch_exceptions\00", align 16
+@_ZN7testing8internalL10kColorFlagE = internal constant [6 x i8] c"color\00", align 1
+@_ZN7testing8internalL19kDeathTestStyleFlagE = internal constant [17 x i8] c"death_test_style\00", align 16
+@_ZN7testing8internalL17kDeathTestUseForkE = internal constant [20 x i8] c"death_test_use_fork\00", align 16
 @_ZN7testing8internalL14kListTestsFlagE = internal constant [11 x i8] c"list_tests\00", align 1
+@_ZN7testing8internalL11kOutputFlagE = internal constant [7 x i8] c"output\00", align 1
+@_ZN7testing8internalL14kPrintTimeFlagE = internal constant [11 x i8] c"print_time\00", align 1
+@_ZN7testing8internalL15kRandomSeedFlagE = internal constant [12 x i8] c"random_seed\00", align 1
+@_ZN7testing8internalL11kRepeatFlagE = internal constant [7 x i8] c"repeat\00", align 1
+@_ZN7testing8internalL12kShuffleFlagE = internal constant [8 x i8] c"shuffle\00", align 1
+@_ZN7testing8internalL20kStackTraceDepthFlagE = internal constant [18 x i8] c"stack_trace_depth\00", align 16
+@_ZN7testing8internalL19kStreamResultToFlagE = internal constant [17 x i8] c"stream_result_to\00", align 16
+@_ZN7testing8internalL19kThrowOnFailureFlagE = internal constant [17 x i8] c"throw_on_failure\00", align 16
 @.str.418 = private unnamed_addr constant [7 x i8] c"--help\00", align 1
 @.str.419 = private unnamed_addr constant [3 x i8] c"-h\00", align 1
 @.str.420 = private unnamed_addr constant [3 x i8] c"-?\00", align 1
@@ -1134,7 +1149,7 @@ bb.b:                                             ; preds = %.lr.ph78, %_ZNSt7__
   %i.g = getelementptr inbounds [8 x i8], ptr %1, i64 %i.f
   call void @_ZN7testing8internal18StreamableToStringIPcEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKT_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %2, ptr noundef nonnull align 8 dereferenceable(8) %i.g)
   %i.h = load ptr, ptr %2, align 8, !tbaa !41     ; 18 uses
-  %i.i = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str, i1 noundef zeroext true)
+  %i.i = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL25kAlsoRunDisabledTestsFlagE, i1 noundef zeroext true)
           to label %.noexc unwind label %bb.z     ; 2 uses
 
 .noexc:                                           ; preds = %bb.b
@@ -1159,7 +1174,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit.thread: ; preds = %bb.c, %bb.c
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit: ; preds = %.noexc
-  %i.n = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.2, i1 noundef zeroext true)
+  %i.n = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL19kBreakOnFailureFlagE, i1 noundef zeroext true)
           to label %.noexc36 unwind label %bb.z   ; 2 uses
 
 .noexc36:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit
@@ -1184,7 +1199,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37.thread: ; preds = %bb.e, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37: ; preds = %.noexc36
-  %i.s = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.4, i1 noundef zeroext true)
+  %i.s = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL20kCatchExceptionsFlagE, i1 noundef zeroext true)
           to label %.noexc38 unwind label %bb.z   ; 2 uses
 
 .noexc38:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37
@@ -1209,7 +1224,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39.thread: ; preds = %bb.g, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39: ; preds = %.noexc38
-  %i.x = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.6, i1 noundef zeroext false)
+  %i.x = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL10kColorFlagE, i1 noundef zeroext false)
           to label %.noexc40 unwind label %bb.z   ; 2 uses
 
 .noexc40:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39
@@ -1217,7 +1232,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39: ; preds = %.noexc38
   br i1 %.not66, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %.invoke
 
 _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %.noexc40
-  %i.y = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.244, i1 noundef zeroext false)
+  %i.y = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL19kDeathTestStyleFlagE, i1 noundef zeroext false)
           to label %.noexc42 unwind label %bb.z   ; 2 uses
 
 .noexc42:                                         ; preds = %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
@@ -1225,7 +1240,7 @@ _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char
   br i1 %.not67, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44, label %.invoke
 
 _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44: ; preds = %.noexc42
-  %i.z = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.246, i1 noundef zeroext true)
+  %i.z = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL17kDeathTestUseForkE, i1 noundef zeroext true)
           to label %.noexc45 unwind label %bb.z   ; 2 uses
 
 .noexc45:                                         ; preds = %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44
@@ -1250,7 +1265,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46.thread: ; preds = %bb.i, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46: ; preds = %.noexc45
-  %i.ae = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.9, i1 noundef zeroext false)
+  %i.ae = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL11kFilterFlagE, i1 noundef zeroext false)
           to label %.noexc47 unwind label %bb.z   ; 2 uses
 
 .noexc47:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46
@@ -1291,7 +1306,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54.thread: ; preds = %bb.k, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54: ; preds = %.noexc53
-  %i.al = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.11, i1 noundef zeroext false)
+  %i.al = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL11kOutputFlagE, i1 noundef zeroext false)
           to label %.noexc55 unwind label %bb.z   ; 2 uses
 
 .noexc55:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54
@@ -1308,7 +1323,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54: ; preds = %.noexc53
           to label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread unwind label %bb.z ; 0 uses
 
 _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57: ; preds = %.noexc55
-  %i.aq = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.14, i1 noundef zeroext true)
+  %i.aq = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL14kPrintTimeFlagE, i1 noundef zeroext true)
           to label %.noexc58 unwind label %bb.z   ; 2 uses
 
 .noexc58:                                         ; preds = %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57
@@ -1333,42 +1348,42 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59.thread: ; preds = %bb.m, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59: ; preds = %.noexc58
-  %i.av = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @.str.16, ptr noundef nonnull @_ZN7testing23FLAGS_gtest_random_seedE)
+  %i.av = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL15kRandomSeedFlagE, ptr noundef nonnull @_ZN7testing23FLAGS_gtest_random_seedE)
           to label %bb.o unwind label %bb.z
 
 bb.o:                                             ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59
   br i1 %i.av, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.aw = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @.str.18, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_repeatE)
+  %i.aw = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL11kRepeatFlagE, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_repeatE)
           to label %bb.q unwind label %bb.z
 
 bb.q:                                             ; preds = %bb.p
   br i1 %i.aw, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.ax = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @.str.20, ptr noundef nonnull @_ZN7testing19FLAGS_gtest_shuffleE)
+  %i.ax = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL12kShuffleFlagE, ptr noundef nonnull @_ZN7testing19FLAGS_gtest_shuffleE)
           to label %bb.s unwind label %bb.z
 
 bb.s:                                             ; preds = %bb.r
   br i1 %i.ax, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.ay = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @.str.22, ptr noundef nonnull @_ZN7testing29FLAGS_gtest_stack_trace_depthE)
+  %i.ay = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL20kStackTraceDepthFlagE, ptr noundef nonnull @_ZN7testing29FLAGS_gtest_stack_trace_depthE)
           to label %bb.u unwind label %bb.z
 
 bb.u:                                             ; preds = %bb.t
   br i1 %i.ay, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.az = invoke noundef zeroext i1 @_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef %i.h, ptr noundef nonnull @.str.24, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E)
+  %i.az = invoke noundef zeroext i1 @_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL19kStreamResultToFlagE, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E)
           to label %bb.w unwind label %bb.z
 
 bb.w:                                             ; preds = %bb.v
   br i1 %i.az, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.ba = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @.str.26, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_throw_on_failureE)
+  %i.ba = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL19kThrowOnFailureFlagE, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_throw_on_failureE)
           to label %bb.y unwind label %bb.z
 
 bb.y:                                             ; preds = %bb.x
@@ -1583,7 +1598,7 @@ bb.b:                                             ; preds = %.lr.ph78, %_ZNSt7__
   %i.g = getelementptr inbounds [8 x i8], ptr %1, i64 %i.f
   call void @_ZN7testing8internal18StreamableToStringIPwEENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKT_(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %2, ptr noundef nonnull align 8 dereferenceable(8) %i.g)
   %i.h = load ptr, ptr %2, align 8, !tbaa !41     ; 18 uses
-  %i.i = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str, i1 noundef zeroext true)
+  %i.i = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL25kAlsoRunDisabledTestsFlagE, i1 noundef zeroext true)
           to label %.noexc unwind label %bb.z     ; 2 uses
 
 .noexc:                                           ; preds = %bb.b
@@ -1608,7 +1623,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit.thread: ; preds = %bb.c, %bb.c
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit: ; preds = %.noexc
-  %i.n = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.2, i1 noundef zeroext true)
+  %i.n = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL19kBreakOnFailureFlagE, i1 noundef zeroext true)
           to label %.noexc36 unwind label %bb.z   ; 2 uses
 
 .noexc36:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit
@@ -1633,7 +1648,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37.thread: ; preds = %bb.e, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37: ; preds = %.noexc36
-  %i.s = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.4, i1 noundef zeroext true)
+  %i.s = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL20kCatchExceptionsFlagE, i1 noundef zeroext true)
           to label %.noexc38 unwind label %bb.z   ; 2 uses
 
 .noexc38:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit37
@@ -1658,7 +1673,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39.thread: ; preds = %bb.g, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39: ; preds = %.noexc38
-  %i.x = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.6, i1 noundef zeroext false)
+  %i.x = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL10kColorFlagE, i1 noundef zeroext false)
           to label %.noexc40 unwind label %bb.z   ; 2 uses
 
 .noexc40:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39
@@ -1666,7 +1681,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit39: ; preds = %.noexc38
   br i1 %.not66, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit, label %.invoke
 
 _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit: ; preds = %.noexc40
-  %i.y = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.244, i1 noundef zeroext false)
+  %i.y = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL19kDeathTestStyleFlagE, i1 noundef zeroext false)
           to label %.noexc42 unwind label %bb.z   ; 2 uses
 
 .noexc42:                                         ; preds = %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit
@@ -1674,7 +1689,7 @@ _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char
   br i1 %.not67, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44, label %.invoke
 
 _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44: ; preds = %.noexc42
-  %i.z = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.246, i1 noundef zeroext true)
+  %i.z = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL17kDeathTestUseForkE, i1 noundef zeroext true)
           to label %.noexc45 unwind label %bb.z   ; 2 uses
 
 .noexc45:                                         ; preds = %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit44
@@ -1699,7 +1714,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46.thread: ; preds = %bb.i, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46: ; preds = %.noexc45
-  %i.ae = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.9, i1 noundef zeroext false)
+  %i.ae = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL11kFilterFlagE, i1 noundef zeroext false)
           to label %.noexc47 unwind label %bb.z   ; 2 uses
 
 .noexc47:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit46
@@ -1740,7 +1755,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54.thread: ; preds = %bb.k, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54: ; preds = %.noexc53
-  %i.al = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @.str.11, i1 noundef zeroext false)
+  %i.al = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL11kOutputFlagE, i1 noundef zeroext false)
           to label %.noexc55 unwind label %bb.z   ; 2 uses
 
 .noexc55:                                         ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54
@@ -1757,7 +1772,7 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit54: ; preds = %.noexc53
           to label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread unwind label %bb.z ; 0 uses
 
 _ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57: ; preds = %.noexc55
-  %i.aq = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @.str.14, i1 noundef zeroext true)
+  %i.aq = invoke noundef ptr @_ZN7testing8internal14ParseFlagValueEPKcS2_b(ptr noundef readonly %i.h, ptr noundef nonnull @_ZN7testing8internalL14kPrintTimeFlagE, i1 noundef zeroext true)
           to label %.noexc58 unwind label %bb.z   ; 2 uses
 
 .noexc58:                                         ; preds = %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit57
@@ -1782,42 +1797,42 @@ _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59.thread: ; preds = %bb.m, %bb
   br label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread
 
 _ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59: ; preds = %.noexc58
-  %i.av = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @.str.16, ptr noundef nonnull @_ZN7testing23FLAGS_gtest_random_seedE)
+  %i.av = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL15kRandomSeedFlagE, ptr noundef nonnull @_ZN7testing23FLAGS_gtest_random_seedE)
           to label %bb.o unwind label %bb.z
 
 bb.o:                                             ; preds = %_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb.exit59
   br i1 %i.av, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.aw = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @.str.18, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_repeatE)
+  %i.aw = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL11kRepeatFlagE, ptr noundef nonnull @_ZN7testing18FLAGS_gtest_repeatE)
           to label %bb.q unwind label %bb.z
 
 bb.q:                                             ; preds = %bb.p
   br i1 %i.aw, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
-  %i.ax = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @.str.20, ptr noundef nonnull @_ZN7testing19FLAGS_gtest_shuffleE)
+  %i.ax = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL12kShuffleFlagE, ptr noundef nonnull @_ZN7testing19FLAGS_gtest_shuffleE)
           to label %bb.s unwind label %bb.z
 
 bb.s:                                             ; preds = %bb.r
   br i1 %i.ax, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.ay = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @.str.22, ptr noundef nonnull @_ZN7testing29FLAGS_gtest_stack_trace_depthE)
+  %i.ay = invoke noundef zeroext i1 @_ZN7testing8internal14ParseInt32FlagEPKcS2_Pi(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL20kStackTraceDepthFlagE, ptr noundef nonnull @_ZN7testing29FLAGS_gtest_stack_trace_depthE)
           to label %bb.u unwind label %bb.z
 
 bb.u:                                             ; preds = %bb.t
   br i1 %i.ay, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.az = invoke noundef zeroext i1 @_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef %i.h, ptr noundef nonnull @.str.24, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E)
+  %i.az = invoke noundef zeroext i1 @_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL19kStreamResultToFlagE, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_stream_result_toB5cxx11E)
           to label %bb.w unwind label %bb.z
 
 bb.w:                                             ; preds = %bb.v
   br i1 %i.az, label %_ZN7testing8internal15ParseStringFlagEPKcS2_PNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE.exit.thread, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.ba = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @.str.26, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_throw_on_failureE)
+  %i.ba = invoke noundef zeroext i1 @_ZN7testing8internal13ParseBoolFlagEPKcS2_Pb(ptr noundef %i.h, ptr noundef nonnull @_ZN7testing8internalL19kThrowOnFailureFlagE, ptr noundef nonnull @_ZN7testing28FLAGS_gtest_throw_on_failureE)
           to label %bb.y unwind label %bb.z
 
 bb.y:                                             ; preds = %bb.x
@@ -2220,7 +2235,7 @@ bb.bo:                                            ; preds = %bb.bn
   unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i310: ; preds = %bb.bn
-  %i.oc = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %67, ptr noundef nonnull @.str.9, i64 noundef 6)
+  %i.oc = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %67, ptr noundef nonnull @_ZN7testing8internalL11kFilterFlagE, i64 noundef 6)
           to label %.noexc316 unwind label %bb.mp, !noalias !1248 ; 6 uses
 
 .noexc316:                                        ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i310

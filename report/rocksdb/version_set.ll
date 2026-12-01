@@ -205,7 +205,7 @@ $_ZTVN7rocksdb26FSWritableFileOwnerWrapperE = comdat any
 
 @_ZN7rocksdbL23kRangeTombstoneSentinelE = internal global i64 0, align 8
 @_ZN7rocksdbL22global_operation_tableE = internal global [12 x %"struct.rocksdb::OperationInfo"] zeroinitializer, align 16
-@.str = private constant [1 x i8] zeroinitializer, align 1
+@.str = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.2 = private unnamed_addr constant [11 x i8] c"Compaction\00", align 1
 @.str.3 = private unnamed_addr constant [6 x i8] c"Flush\00", align 1
 @.str.4 = private unnamed_addr constant [7 x i8] c"DBOpen\00", align 1
@@ -296,6 +296,7 @@ $_ZTVN7rocksdb26FSWritableFileOwnerWrapperE = comdat any
 @_ZN7rocksdb24kDefaultColumnFamilyNameB5cxx11E = external global %"class.std::__cxx11::basic_string", align 8
 @.str.96 = private unnamed_addr constant [62 x i8] c"Found at least two levels containing files: [%d:%d],[%d:%d].\0A\00", align 1
 @.str.97 = private unnamed_addr constant [25 x i8] c"checksum_list is nullptr\00", align 1
+@_ZN7rocksdbL20kUnknownFileChecksumE = internal constant [1 x i8] zeroinitializer, align 1
 @_ZN7rocksdbL28kUnknownFileChecksumFuncNameE = internal constant [8 x i8] c"Unknown\00", align 1
 @.str.98 = private unnamed_addr constant [30 x i8] c"Unable to Encode VersionEdit:\00", align 1
 @.str.99 = private unnamed_addr constant [31 x i8] c"Unable to Encode VersionEdit: \00", align 1
@@ -698,7 +699,7 @@ bb.v:                                             ; preds = %bb.u, %bb.t, %._cri
 
 bb.w:                                             ; preds = %bb.v
   %i.fp = load i64, ptr %i.ae, align 8, !tbaa !523
-  %i.fq = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef 0, i64 noundef %i.fp, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.fq = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef 0, i64 noundef %i.fp, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit.peel unwind label %.loopexit.split-lp759 ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit.peel: ; preds = %bb.w
@@ -945,7 +946,7 @@ bb.al:                                            ; preds = %._crit_edge.i.i98, 
 
 bb.am:                                            ; preds = %bb.al
   %i.ic = load i64, ptr %i.ae, align 8, !tbaa !523
-  %i.id = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef 0, i64 noundef %i.ic, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.id = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %7, i64 noundef 0, i64 noundef %i.ic, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit unwind label %.loopexit758 ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit: ; preds = %bb.am

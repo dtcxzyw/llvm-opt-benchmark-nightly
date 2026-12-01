@@ -75,7 +75,7 @@ $_ZNSt8_Rb_treeImSt4pairIKmmESt10_Select1stIS2_ESt4lessImESaIS2_EE8_M_eraseEPSt1
 
 @_ZN7rocksdbL23kRangeTombstoneSentinelE = internal global i64 0, align 8
 @_ZN7rocksdbL22global_operation_tableE = internal global [12 x %"struct.rocksdb::OperationInfo"] zeroinitializer, align 16
-@.str = private constant [1 x i8] zeroinitializer, align 1
+@.str = private unnamed_addr constant [1 x i8] zeroinitializer, align 1
 @.str.2 = private unnamed_addr constant [11 x i8] c"Compaction\00", align 1
 @.str.3 = private unnamed_addr constant [6 x i8] c"Flush\00", align 1
 @.str.4 = private unnamed_addr constant [7 x i8] c"DBOpen\00", align 1
@@ -117,6 +117,7 @@ $_ZNSt8_Rb_treeImSt4pairIKmmESt10_Select1stIS2_ESt4lessImESaIS2_EE8_M_eraseEPSt1
 @.str.46 = private unnamed_addr constant [93 x i8] c"[%s:268] Skipping FlushForGetLiveFiles while WAL is locked and all data is already persisted\00", align 1
 @.str.47 = private unnamed_addr constant [31 x i8] c"[%s:274] Cannot Flush data %s\0A\00", align 1
 @_ZN7rocksdbL28kUnknownFileChecksumFuncNameE = internal constant [8 x i8] c"Unknown\00", align 1
+@_ZN7rocksdbL20kUnknownFileChecksumE = internal constant [1 x i8] zeroinitializer, align 1
 @_ZN7rocksdb16kCurrentFileNameB5cxx11E = external global %"class.std::__cxx11::basic_string", align 8
 @.str.48 = private unnamed_addr constant [2 x i8] c"\0A\00", align 1
 @.str.50 = private unnamed_addr constant [24 x i8] c"basic_string::_M_create\00", align 1
@@ -519,14 +520,14 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i509
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i509: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_check_lengthEmmPKc.exit.i507, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i517
-  %i.qe = icmp ugt ptr %i.qa, @.str
+  %i.qe = icmp ugt ptr %i.qa, @_ZN7rocksdbL20kUnknownFileChecksumE
   %i.qf = getelementptr inbounds nuw i8, ptr %i.qa, i64 %i.pz
-  %i.qg = icmp ult ptr %i.qf, @.str
+  %i.qg = icmp ult ptr %i.qf, @_ZN7rocksdbL20kUnknownFileChecksumE
   %i.qh = select i1 %i.qe, i1 true, i1 %i.qg
   br i1 %i.qh, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit277, label %bb.cc, !prof !630
 
 bb.cc:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8capacityEv.exit.i509
-  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_replace_coldEPcmPKcmm(ptr noundef nonnull align 8 dereferenceable(32) %i.oi, ptr noundef %i.qa, i64 noundef %i.pz, ptr noundef nonnull @.str, i64 noundef 0, i64 noundef 0) #26
+  invoke void @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE15_M_replace_coldEPcmPKcmm(ptr noundef nonnull align 8 dereferenceable(32) %i.oi, ptr noundef %i.qa, i64 noundef %i.pz, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0, i64 noundef 0) #26
           to label %._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit277_crit_edge unwind label %.loopexit.split-lp656.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 ._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit277_crit_edge: ; preds = %bb.cc
@@ -929,7 +930,7 @@ bb.dt:                                            ; preds = %_ZNSt7__cxx1112basi
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit330: ; preds = %bb.dt
   %i.wx = getelementptr inbounds i8, ptr %i.re, i64 -96
   %i.wy = load i64, ptr %i.wx, align 8, !tbaa !282
-  %i.wz = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.vt, i64 noundef 0, i64 noundef %i.wy, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.wz = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.vt, i64 noundef 0, i64 noundef %i.wy, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit332 unwind label %.loopexit.split-lp656.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.du:                                            ; preds = %.noexc280
@@ -1048,7 +1049,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit344: ; preds = %
   %i.ym = getelementptr inbounds i8, ptr %i.xv, i64 -104
   %i.yn = getelementptr inbounds i8, ptr %i.xv, i64 -96
   %i.yo = load i64, ptr %i.yn, align 8, !tbaa !282
-  %i.yp = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.ym, i64 noundef 0, i64 noundef %i.yo, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.yp = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.ym, i64 noundef 0, i64 noundef %i.yo, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit346 unwind label %bb.fb ; 0 uses
 
 .loopexit.split-lp656.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i586, %bb.cc, %bb.cb, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i489, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i, %bb.aj, %bb.ch, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i322, %bb.dt, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit330, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i532, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i551, %.invoke1006, %.invoke, %bb.dv, %bb.p, %bb.l, %._crit_edge714, %bb.j, %bb.t, %bb.u, %_ZN7rocksdb6StatusD2Ev.exit, %bb.e
@@ -1246,7 +1247,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit369: ; preds = %
   %i.abe = getelementptr inbounds i8, ptr %i.zf, i64 -104
   %i.abf = getelementptr inbounds i8, ptr %i.zf, i64 -96
   %i.abg = load i64, ptr %i.abf, align 8, !tbaa !282
-  %i.abh = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.abe, i64 noundef 0, i64 noundef %i.abg, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.abh = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.abe, i64 noundef 0, i64 noundef %i.abg, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit371 unwind label %bb.fb ; 0 uses
 
 bb.en:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit354
@@ -1434,7 +1435,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit391: ; preds = %
   %i.adr = getelementptr inbounds i8, ptr %i.abx, i64 -104
   %i.ads = getelementptr inbounds i8, ptr %i.abx, i64 -96
   %i.adt = load i64, ptr %i.ads, align 8, !tbaa !282
-  %i.adu = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.adr, i64 noundef 0, i64 noundef %i.adt, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.adu = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.adr, i64 noundef 0, i64 noundef %i.adt, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit393 unwind label %bb.fb ; 0 uses
 
 bb.fa:                                            ; preds = %_ZNSt6vectorIN7rocksdb19LiveFileStorageInfoESaIS1_EE12emplace_backIJEEERS1_DpOT_.exit375
@@ -1837,7 +1838,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit440: ; preds = %
   %i.amc = getelementptr inbounds i8, ptr %i.aii, i64 -104
   %i.amd = getelementptr inbounds i8, ptr %i.aii, i64 -96
   %i.ame = load i64, ptr %i.amd, align 8, !tbaa !282
-  %i.amf = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.amc, i64 noundef 0, i64 noundef %i.ame, ptr noundef nonnull @.str, i64 noundef 0)
+  %i.amf = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm(ptr noundef nonnull align 8 dereferenceable(32) %i.amc, i64 noundef 0, i64 noundef %i.ame, ptr noundef nonnull @_ZN7rocksdbL20kUnknownFileChecksumE, i64 noundef 0)
           to label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit442 unwind label %bb.hb ; 0 uses
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit442: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEPKc.exit440, %bb.hc

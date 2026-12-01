@@ -205,7 +205,7 @@ $_ZZNKSt8__detail9_ExecutorIN3gsl7details13span_iteratorIcEESaINSt7__cxx119sub_m
 @_ZN37span_test_interop_with_std_regex_Test10test_info_E = dso_local global ptr null, align 8
 @.str.213 = private unnamed_addr constant [23 x i8] c"interop_with_std_regex\00", align 1
 @__const._ZN37span_test_interop_with_std_regex_Test8TestBodyEv.lat = private unnamed_addr constant [9 x i8] c"123456EFG", align 1
-@.str.214 = private constant [3 x i8] c".*\00", align 1
+@.str.214 = private unnamed_addr constant [3 x i8] c".*\00", align 1
 @.str.215 = private unnamed_addr constant [14 x i8] c"match.ready()\00", align 1
 @.str.216 = private unnamed_addr constant [14 x i8] c"match.empty()\00", align 1
 @.str.217 = private unnamed_addr constant [17 x i8] c"match[0].matched\00", align 1
@@ -362,6 +362,7 @@ $_ZZNKSt8__detail9_ExecutorIN3gsl7details13span_iteratorIcEESaINSt7__cxx119sub_m
 @_ZSt4cerr = external global %"class.std::basic_ostream", align 8
 @.str.263 = private unnamed_addr constant [46 x i8] c"Expected Death. from_nullptr_size_constructor\00", align 1
 @_ZL11deathstring = internal constant [15 x i8] c"Expected Death\00", align 1
+@_ZL32failed_set_terminate_deathstring = internal constant [3 x i8] c".*\00", align 1
 @__libc_single_threaded = external local_unnamed_addr global i8, align 1
 @_ZTVSt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE = linkonce_odr dso_local constant { [7 x ptr] } { [7 x ptr] [ptr null, ptr @_ZTISt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE, ptr @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EED2Ev, ptr @_ZNSt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EED0Ev, ptr @_ZNSt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv, ptr @_ZNSt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv, ptr @_ZNSt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info] }, comdat, align 8
 @_ZTISt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE = linkonce_odr dso_local constant { ptr, ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 2), ptr @_ZTSSt15_Sp_counted_ptrIPKN7testing8internal2REELN9__gnu_cxx12_Lock_policyE2EE, ptr @_ZTISt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE }, comdat, align 8
@@ -764,7 +765,7 @@ _ZN7testing15AssertionResultD2Ev.exit275:
   %20 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %i.f = tail call noundef ptr @_ZSt13set_terminatePFvvE(ptr noundef nonnull @"_ZZN44span_test_from_nullptr_size_constructor_Test8TestBodyEvEN3$_08__invokeEv") #32
   %.not.i = icmp eq ptr %i.f, null
-  %i.g = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring ; 5 uses
+  %i.g = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring ; 5 uses
   %i.h = tail call noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
   br i1 %i.h, label %bb.a, label %bb.ah
 
@@ -1167,7 +1168,7 @@ define dso_local void @_ZN46span_test_from_pointer_length_constructor_Test8TestB
   %4 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %i.b = tail call noundef ptr @_ZSt13set_terminatePFvvE(ptr noundef nonnull @"_ZZN46span_test_from_pointer_length_constructor_Test8TestBodyEvEN3$_08__invokeEv") #32
   %.not.i = icmp eq ptr %i.b, null
-  %i.c = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring
+  %i.c = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring
   br label %_ZNK3gsl4spanIiLm18446744073709551615EEixEm.exit255
 
 _ZNK3gsl4spanIiLm18446744073709551615EEixEm.exit255.1: ; preds = %_ZNK3gsl4spanIiLm18446744073709551615EEixEm.exit255, %_ZNK3gsl4spanIiLm18446744073709551615EEixEm.exit255.1
@@ -1570,7 +1571,7 @@ _ZN3gsl4spanIKN12_GLOBAL__N_112DerivedClassELm2EEC2IS2_Lm18446744073709551615ELm
   %8 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %i.c = tail call noundef ptr @_ZSt13set_terminatePFvvE(ptr noundef nonnull @"_ZZN48span_test_from_convertible_span_constructor_Test8TestBodyEvEN3$_08__invokeEv") #32
   %.not.i = icmp eq ptr %i.c, null
-  %i.d = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring ; 2 uses
+  %i.d = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring ; 2 uses
   %i.e = tail call noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
   br i1 %i.e, label %bb.a, label %bb.ah
 
@@ -1973,7 +1974,7 @@ _ZNK3gsl4spanIiLm5EE5firstEm.exit:
 
 bb.a:                                             ; preds = %_ZNK3gsl4spanIiLm5EE5firstEm.exit
   %.not.i = icmp eq ptr %i.b, null
-  %i.d = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring
+  %i.d = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #32
   call void @_ZN7testing8internal20MakeDeathTestMatcherB5cxx11EPKc(ptr dead_on_unwind nonnull writable sret(%"class.testing::Matcher") align 8 %1, ptr noundef nonnull %i.d)
   %i.e = invoke noundef zeroext i1 @_ZN7testing8internal9DeathTest6CreateEPKcNS_7MatcherIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_iPPS1_(ptr noundef nonnull @.str.92, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %1, ptr noundef nonnull @.str.2, i32 noundef 694, ptr noundef nonnull %i.a)
@@ -2328,7 +2329,7 @@ _ZNK3gsl4spanIiLm5EE4lastEm.exit:
 
 bb.a:                                             ; preds = %_ZNK3gsl4spanIiLm5EE4lastEm.exit
   %.not.i = icmp eq ptr %i.b, null
-  %i.d = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring
+  %i.d = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #32
   call void @_ZN7testing8internal20MakeDeathTestMatcherB5cxx11EPKc(ptr dead_on_unwind nonnull writable sret(%"class.testing::Matcher") align 8 %1, ptr noundef nonnull %i.d)
   %i.e = invoke noundef zeroext i1 @_ZN7testing8internal9DeathTest6CreateEPKcNS_7MatcherIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_iPPS1_(ptr noundef nonnull @.str.101, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %1, ptr noundef nonnull @.str.2, i32 noundef 737, ptr noundef nonnull %i.a)
@@ -2724,7 +2725,7 @@ _ZNK3gsl4spanIiLm5EE7subspanEmm.exit:
   %40 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %i.k = tail call noundef ptr @_ZSt13set_terminatePFvvE(ptr noundef nonnull @"_ZZN22span_test_subspan_Test8TestBodyEvEN3$_08__invokeEv") #32
   %.not.i = icmp eq ptr %i.k, null
-  %i.l = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring ; 10 uses
+  %i.l = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring ; 10 uses
   %i.m = tail call noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
   br i1 %i.m, label %bb.a, label %bb.ag
 
@@ -3127,7 +3128,7 @@ bb.a:
   %8 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %i.c = tail call noundef ptr @_ZSt13set_terminatePFvvE(ptr noundef nonnull @"_ZZN37span_test_incomparable_iterators_Test8TestBodyEvEN3$_08__invokeEv") #32
   %.not.i = icmp eq ptr %i.c, null
-  %i.d = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring ; 2 uses
+  %i.d = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring ; 2 uses
   %i.e = tail call noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
   br i1 %i.e, label %bb.b, label %bb.ai
 
@@ -3530,7 +3531,7 @@ define dso_local void @_ZN24span_test_begin_end_Test8TestBodyEv(ptr nofree nonnu
 
 bb.a:                                             ; preds = %.thread
   %.not.i = icmp eq ptr %i.b, null
-  %i.d = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring
+  %i.d = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #32
   call void @_ZN7testing8internal20MakeDeathTestMatcherB5cxx11EPKc(ptr dead_on_unwind nonnull writable sret(%"class.testing::Matcher") align 8 %1, ptr noundef nonnull %i.d)
   %i.e = invoke noundef zeroext i1 @_ZN7testing8internal9DeathTest6CreateEPKcNS_7MatcherIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_iPPS1_(ptr noundef nonnull @.str.178, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %1, ptr noundef nonnull @.str.2, i32 noundef 964, ptr noundef nonnull %i.a)
@@ -3885,7 +3886,7 @@ define dso_local void @_ZN26span_test_rbegin_rend_Test8TestBodyEv(ptr nofree non
 
 bb.a:                                             ; preds = %.thread
   %.not.i = icmp eq ptr %i.b, null
-  %i.d = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring
+  %i.d = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #32
   call void @_ZN7testing8internal20MakeDeathTestMatcherB5cxx11EPKc(ptr dead_on_unwind nonnull writable sret(%"class.testing::Matcher") align 8 %1, ptr noundef nonnull %i.d)
   %i.e = invoke noundef zeroext i1 @_ZN7testing8internal9DeathTest6CreateEPKcNS_7MatcherIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_iPPS1_(ptr noundef nonnull @.str.192, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %1, ptr noundef nonnull @.str.2, i32 noundef 1014, ptr noundef nonnull %i.a)
@@ -4252,7 +4253,7 @@ _ZNK3gsl4spanIiLm4EE5firstILm1EEENS0_IiXT_EEEv.exit:
 
 bb.a:                                             ; preds = %_ZNK3gsl4spanIiLm4EE5firstILm1EEENS0_IiXT_EEEv.exit
   %.not.i = icmp eq ptr %i.b, null
-  %i.d = select i1 %.not.i, ptr @.str.214, ptr @_ZL11deathstring
+  %i.d = select i1 %.not.i, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #32
   call void @_ZN7testing8internal20MakeDeathTestMatcherB5cxx11EPKc(ptr dead_on_unwind nonnull writable sret(%"class.testing::Matcher") align 8 %1, ptr noundef nonnull %i.d)
   %i.e = invoke noundef zeroext i1 @_ZN7testing8internal9DeathTest6CreateEPKcNS_7MatcherIRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEES3_iPPS1_(ptr noundef nonnull @.str.211, ptr nofreeobj noundef nonnull align 8 dereferenceable(24) %1, ptr noundef nonnull @.str.2, i32 noundef 1172, ptr noundef nonnull %i.a)
@@ -4655,7 +4656,7 @@ _ZN7testing15AssertionResultD2Ev.exit97:
   %8 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %i.c = tail call noundef ptr @_ZSt13set_terminatePFvvE(ptr noundef nonnull @"_ZZN25span_test_front_back_Test8TestBodyEvEN3$_08__invokeEv") #32
   %.not.i98 = icmp eq ptr %i.c, null
-  %i.d = select i1 %.not.i98, ptr @.str.214, ptr @_ZL11deathstring ; 2 uses
+  %i.d = select i1 %.not.i98, ptr @_ZL32failed_set_terminate_deathstring, ptr @_ZL11deathstring ; 2 uses
   %i.e = tail call noundef zeroext i1 @_ZN7testing8internal10AlwaysTrueEv()
   br i1 %i.e, label %bb.a, label %bb.ah
 

@@ -25,7 +25,7 @@ target triple = "x86_64-pc-linux-gnu"
 @__const.test_wc_IndexSequenceOf.int_seq = private unnamed_addr constant [12 x i8] c"0\0A\02\01\0A\02\02\00\F0\02\01\7F", align 1
 @__const.test_wc_IndexSequenceOf.bad_seq = private unnamed_addr constant [3 x i8] c"\A0\01\01", align 1
 @.str.12 = private unnamed_addr constant [71 x i8] c"wc_IndexSequenceOf(int_seq, sizeof(int_seq), 0U, &element, &elementSz)\00", align 1
-@.str.13 = private constant [2 x i8] c"0\00", align 1
+@.str.13 = private unnamed_addr constant [2 x i8] c"0\00", align 1
 @.str.14 = private unnamed_addr constant [8 x i8] c"element\00", align 1
 @.str.15 = private unnamed_addr constant [12 x i8] c"&int_seq[2]\00", align 1
 @.str.16 = private unnamed_addr constant [9 x i8] c"%p != %p\00", align 1
@@ -242,6 +242,7 @@ target triple = "x86_64-pc-linux-gnu"
 @test_wc_DecodeRsaPssParams.pssParamsHashOnly = internal constant [19 x i8] c"0\11\A0\0F0\0D\06\09`\86H\01e\03\04\02\01\05\00", align 16
 @test_wc_DecodeRsaPssParams.pssParamsSaltOnly = internal constant [7 x i8] c"0\05\A2\03\02\010", align 1
 @test_wc_DecodeRsaPssParams.pssParamsNull = internal constant [2 x i8] c"\05\00", align 1
+@test_wc_DecodeRsaPssParams.pssParamsEmptySeq = internal constant [2 x i8] c"0\00", align 1
 @.str.226 = private unnamed_addr constant [65 x i8] c"wc_DecodeRsaPssParams((const byte*)\22\22, 0, &hash, &mgf, &saltLen)\00", align 1
 @.str.227 = private unnamed_addr constant [10 x i8] c"(int)hash\00", align 1
 @.str.228 = private unnamed_addr constant [22 x i8] c"(int)WC_HASH_TYPE_SHA\00", align 1
@@ -644,7 +645,7 @@ bb.d:                                             ; preds = %.critedge1260
   store i32 0, ptr %i.a, align 4, !tbaa !10
   store i32 0, ptr %i.b, align 4, !tbaa !10
   store i32 0, ptr %i.c, align 4, !tbaa !10
-  %i.bh = call i32 @wc_DecodeRsaPssParams(ptr noundef nonnull @.str.13, i32 noundef 2, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #8 ; 2 uses
+  %i.bh = call i32 @wc_DecodeRsaPssParams(ptr noundef nonnull @test_wc_DecodeRsaPssParams.pssParamsEmptySeq, i32 noundef 2, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #8 ; 2 uses
   %i.bi = icmp eq i32 %i.bh, 0
   br i1 %i.bi, label %.critedge1274, label %bb.e
 
