@@ -205,14 +205,14 @@ begin_hunk_0_@tg3json__stringify_value_ex:bb.a
   %i.gm = uitofp nneg i32 %spec.store.select1.16.i to x86_fp80
   %i.gn = fsub x86_fp80 %i.gh, %i.gm
   %i.go = fmul x86_fp80 %i.gn, 1.000000e+01
-  %i.gp = fptosi x86_fp80 %i.go to i32
+  %i.gp = fptosi x86_fp80 %i.go to i32            ; 2 uses
   %spec.store.select.17.i = tail call i32 @llvm.smax.i32(i32 %i.gp, i32 0)
   %spec.store.select1.17.i = tail call i32 @llvm.umin.i32(i32 %spec.store.select.17.i, i32 9)
   %i.gq = trunc nuw nsw i32 %spec.store.select1.17.i to i8
-  %i.gr = or disjoint i8 %i.gq, 48                ; 2 uses
+  %i.gr = or disjoint i8 %i.gq, 48
   %i.gs = getelementptr inbounds nuw i8, ptr %i.a, i64 17
   store i8 %i.gr, ptr %i.gs, align 1, !tbaa !34
-  %5 = icmp samesign ugt i8 %i.gr, 52
+  %5 = icmp sgt i32 %i.gp, 4
   br i1 %5, label %.preheader.i141, label %bb.u
 
 .lr.ph122.i:                                      ; preds = %.preheader108.i, %.lr.ph122.i

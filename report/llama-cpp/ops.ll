@@ -205,7 +205,7 @@ begin_hunk_0_@ggml_compute_forward_flash_attn_ext:bb.a
   br i1 %i.adi, label %.preheader157.i.i.i, label %.preheader27.i.i.i, !llvm.loop !1415
 
 .preheader27.i.i.i:                               ; preds = %.preheader155.i.thread.i.i, %.preheader27.i.i.i
-  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i.1, %.preheader27.i.i.i ], [ 0, %.preheader155.i.thread.i.i ] ; 3 uses
+  %indvars.iv.i.i.i = phi i64 [ %indvars.iv.next.i.i.i.1, %.preheader27.i.i.i ], [ 0, %.preheader155.i.thread.i.i ] ; 4 uses
   %i.adj = getelementptr inbounds nuw [4 x i8], ptr %i.vr, i64 %indvars.iv.i.i.i ; 5 uses
   %i.adk = load <16 x float>, ptr %i.adj, align 1, !tbaa !55
   %i.adl = fmul <16 x float> %i.tg, %i.adk
@@ -222,25 +222,25 @@ begin_hunk_0_@ggml_compute_forward_flash_attn_ext:bb.a
   %i.adt = load <16 x float>, ptr %i.ads, align 1, !tbaa !55
   %i.adu = fmul <16 x float> %i.tg, %i.adt
   store <16 x float> %i.adu, ptr %i.ads, align 1, !tbaa !55
-  %indvars.iv.next.i.i.i = or disjoint i64 %indvars.iv.i.i.i, 64 ; 2 uses
-  %2 = getelementptr inbounds nuw [4 x i8], ptr %i.vr, i64 %indvars.iv.next.i.i.i ; 5 uses
-  %i.adv = load <16 x float>, ptr %2, align 1, !tbaa !55
+  %2 = getelementptr inbounds nuw [4 x i8], ptr %i.vr, i64 %indvars.iv.i.i.i ; 4 uses
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 256 ; 2 uses
+  %i.adv = load <16 x float>, ptr %3, align 1, !tbaa !55
   %i.adw = fmul <16 x float> %i.tg, %i.adv
-  store <16 x float> %i.adw, ptr %2, align 1, !tbaa !55
-  %i.adx = getelementptr inbounds nuw i8, ptr %2, i64 64 ; 2 uses
+  store <16 x float> %i.adw, ptr %3, align 1, !tbaa !55
+  %i.adx = getelementptr inbounds nuw i8, ptr %2, i64 320 ; 2 uses
   %i.ady = load <16 x float>, ptr %i.adx, align 1, !tbaa !55
   %i.adz = fmul <16 x float> %i.tg, %i.ady
   store <16 x float> %i.adz, ptr %i.adx, align 1, !tbaa !55
-  %i.aea = getelementptr inbounds nuw i8, ptr %2, i64 128 ; 2 uses
+  %i.aea = getelementptr inbounds nuw i8, ptr %2, i64 384 ; 2 uses
   %i.aeb = load <16 x float>, ptr %i.aea, align 1, !tbaa !55
   %i.aec = fmul <16 x float> %i.tg, %i.aeb
   store <16 x float> %i.aec, ptr %i.aea, align 1, !tbaa !55
-  %i.aed = getelementptr inbounds nuw i8, ptr %2, i64 192 ; 2 uses
+  %i.aed = getelementptr inbounds nuw i8, ptr %2, i64 448 ; 2 uses
   %i.aee = load <16 x float>, ptr %i.aed, align 1, !tbaa !55
   %i.aef = fmul <16 x float> %i.tg, %i.aee
   store <16 x float> %i.aef, ptr %i.aed, align 1, !tbaa !55
   %indvars.iv.next.i.i.i.1 = add nuw nsw i64 %indvars.iv.i.i.i, 128
-  %i.aeg = icmp samesign ult i64 %indvars.iv.next.i.i.i, 4032
+  %i.aeg = icmp samesign ult i64 %indvars.iv.i.i.i, 3968
   br i1 %i.aeg, label %.preheader27.i.i.i, label %_ZL18ggml_vec_scale_f32iPff.exit.i264.i, !llvm.loop !2
 
 _ZL18ggml_vec_scale_f32iPff.exit.i264.i:          ; preds = %.preheader27.i.i.i
@@ -611,7 +611,7 @@ vec.epilog.scalar.ph356:                          ; preds = %vec.epilog.scalar.p
   br i1 %exitcond.not.i519.i.i.7, label %.preheader27.i520.i.i, label %.preheader736.i.i, !llvm.loop !1430
 
 .preheader27.i520.i.i:                            ; preds = %.preheader736.i.i, %.preheader27.i520.i.i
-  %indvars.iv.i521.i.i = phi i64 [ %indvars.iv.next.i522.i.i.1, %.preheader27.i520.i.i ], [ 0, %.preheader736.i.i ] ; 3 uses
+  %indvars.iv.i521.i.i = phi i64 [ %indvars.iv.next.i522.i.i.1, %.preheader27.i520.i.i ], [ 0, %.preheader736.i.i ] ; 4 uses
   %i.aix = getelementptr inbounds nuw [4 x i8], ptr %i.vr, i64 %indvars.iv.i521.i.i ; 5 uses
   %i.aiy = load <16 x float>, ptr %i.aix, align 1, !tbaa !55
   %i.aiz = fmul <16 x float> %i.ti, %i.aiy
@@ -628,25 +628,25 @@ vec.epilog.scalar.ph356:                          ; preds = %vec.epilog.scalar.p
   %i.ajh = load <16 x float>, ptr %i.ajg, align 1, !tbaa !55
   %i.aji = fmul <16 x float> %i.ti, %i.ajh
   store <16 x float> %i.aji, ptr %i.ajg, align 1, !tbaa !55
-  %indvars.iv.next.i522.i.i = or disjoint i64 %indvars.iv.i521.i.i, 64 ; 2 uses
-  %3 = getelementptr inbounds nuw [4 x i8], ptr %i.vr, i64 %indvars.iv.next.i522.i.i ; 5 uses
-  %i.ajj = load <16 x float>, ptr %3, align 1, !tbaa !55
+  %4 = getelementptr inbounds nuw [4 x i8], ptr %i.vr, i64 %indvars.iv.i521.i.i ; 4 uses
+  %5 = getelementptr inbounds nuw i8, ptr %4, i64 256 ; 2 uses
+  %i.ajj = load <16 x float>, ptr %5, align 1, !tbaa !55
   %i.ajk = fmul <16 x float> %i.ti, %i.ajj
-  store <16 x float> %i.ajk, ptr %3, align 1, !tbaa !55
-  %i.ajl = getelementptr inbounds nuw i8, ptr %3, i64 64 ; 2 uses
+  store <16 x float> %i.ajk, ptr %5, align 1, !tbaa !55
+  %i.ajl = getelementptr inbounds nuw i8, ptr %4, i64 320 ; 2 uses
   %i.ajm = load <16 x float>, ptr %i.ajl, align 1, !tbaa !55
   %i.ajn = fmul <16 x float> %i.ti, %i.ajm
   store <16 x float> %i.ajn, ptr %i.ajl, align 1, !tbaa !55
-  %i.ajo = getelementptr inbounds nuw i8, ptr %3, i64 128 ; 2 uses
+  %i.ajo = getelementptr inbounds nuw i8, ptr %4, i64 384 ; 2 uses
   %i.ajp = load <16 x float>, ptr %i.ajo, align 1, !tbaa !55
   %i.ajq = fmul <16 x float> %i.ti, %i.ajp
   store <16 x float> %i.ajq, ptr %i.ajo, align 1, !tbaa !55
-  %i.ajr = getelementptr inbounds nuw i8, ptr %3, i64 192 ; 2 uses
+  %i.ajr = getelementptr inbounds nuw i8, ptr %4, i64 448 ; 2 uses
   %i.ajs = load <16 x float>, ptr %i.ajr, align 1, !tbaa !55
   %i.ajt = fmul <16 x float> %i.ti, %i.ajs
   store <16 x float> %i.ajt, ptr %i.ajr, align 1, !tbaa !55
   %indvars.iv.next.i522.i.i.1 = add nuw nsw i64 %indvars.iv.i521.i.i, 128
-  %i.aju = icmp samesign ult i64 %indvars.iv.next.i522.i.i, 4032
+  %i.aju = icmp samesign ult i64 %indvars.iv.i521.i.i, 3968
   br i1 %i.aju, label %.preheader27.i520.i.i, label %_ZL18ggml_vec_scale_f32iPff.exit524.i.i, !llvm.loop !2
 
 _ZL18ggml_vec_scale_f32iPff.exit524.i.i:          ; preds = %.preheader27.i520.i.i, %.loopexit738.i.i

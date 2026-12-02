@@ -205,10 +205,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit30:          ; preds = %bb.x, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i28
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #43
   %i.ba = load i64, ptr %i.a, align 8, !tbaa !171
-  %i.bb = shl i64 %i.ba, 1
-  %i.bc = or disjoint i64 %i.bb, 1                ; 3 uses
+  %i.bb = shl i64 %i.ba, 1                        ; 2 uses
+  %i.bc = or disjoint i64 %i.bb, 1                ; 2 uses
   store i64 %i.bc, ptr %i.a, align 8, !tbaa !171
-  %i.bd = icmp ult i64 %i.bc, 140737488355327
+  %i.bd = icmp ult i64 %i.bb, 140737488355326
   br i1 %i.bd, label %_ZN7testing8internal8EqHelper7CompareImmTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit, label %bb.z, !llvm.loop !9955
 
 bb.z:                                             ; preds = %_ZN7testing15AssertionResultD2Ev.exit30
@@ -508,10 +508,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit30:          ; preds = %bb.x, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i28
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #43
   %i.ba = load i64, ptr %i.a, align 8, !tbaa !171
-  %i.bb = shl i64 %i.ba, 1
-  %i.bc = or disjoint i64 %i.bb, 1                ; 3 uses
+  %i.bb = shl i64 %i.ba, 1                        ; 2 uses
+  %i.bc = or disjoint i64 %i.bb, 1                ; 2 uses
   store i64 %i.bc, ptr %i.a, align 8, !tbaa !171
-  %i.bd = icmp ult i64 %i.bc, 140737488355327
+  %i.bd = icmp ult i64 %i.bb, 140737488355326
   br i1 %i.bd, label %_ZN7testing8internal8EqHelper7CompareImmTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit, label %bb.z, !llvm.loop !9961
 
 bb.z:                                             ; preds = %_ZN7testing15AssertionResultD2Ev.exit30

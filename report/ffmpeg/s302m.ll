@@ -55,11 +55,10 @@ bb.c:                                             ; preds = %bb.a
   %i.l = and i32 %i.k, 6
   %i.m = add nuw nsw i32 %i.l, 2                  ; 3 uses
   %i.n = lshr i32 %i.i, 2
-  %i.o = and i32 %i.n, 12                         ; 2 uses
-  %4 = or disjoint i32 %i.o, 16                   ; 2 uses
+  %i.o = and i32 %i.n, 12                         ; 3 uses
   %i.p = add nuw nsw i32 %i.j, 4
   %i.q = icmp ne i32 %i.p, %i.f
-  %i.r = icmp samesign ugt i32 %4, 24
+  %i.r = icmp samesign ugt i32 %i.o, 8
   %or.cond.i = select i1 %i.q, i1 true, i1 %i.r
   br i1 %or.cond.i, label %bb.d, label %bb.e
 
@@ -68,6 +67,7 @@ bb.d:                                             ; preds = %bb.c
   br label %s302m_parse_frame_header.exit
 
 bb.e:                                             ; preds = %bb.c
+  %4 = or disjoint i32 %i.o, 16
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 652 ; 3 uses
   store i32 %4, ptr %i.s, align 4, !tbaa !39
   %.not.i = icmp eq i32 %i.o, 0

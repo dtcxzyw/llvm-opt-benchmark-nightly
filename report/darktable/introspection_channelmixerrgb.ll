@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %.loopexit.i.i.i.i, 
   %spec.select.i.i.i.i.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i.i.i.i ], [ %spec.select.i.i.i.i.prol, %.lr.ph.i.i.i.i.prol ]
   %indvars.iv124.i.i.i.i.unr = phi i64 [ %indvars.iv.i.i.i.i, %.lr.ph.preheader.i.i.i.i ], [ %indvars.iv.next125.i.i.i.i.prol, %.lr.ph.i.i.i.i.prol ]
   %.0100112.i.i.i.i.unr = phi i32 [ %i.ant, %.lr.ph.preheader.i.i.i.i ], [ %spec.select.i.i.i.i.prol, %.lr.ph.i.i.i.i.prol ]
-  %i.aoe = icmp ugt i64 %indvars.iv143.i.i.i.i, 4
+  %i.aoe = icmp samesign ugt i64 %indvars.iv143.i.i.i.i, 4
   br i1 %i.aoe, label %._crit_edge.i.i.i.i, label %.lr.ph.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i, %bb.t

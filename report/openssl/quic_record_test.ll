@@ -204,9 +204,9 @@ bb.ae:                                            ; preds = %.lr.ph.peel.newph
 
 bb.af:                                            ; preds = %bb.ae
   %i.gc = sub nuw i64 %.0102156, %i.fv
-  %i.gd = shl i64 %i.gc, 3
-  %i.ge = or disjoint i64 %i.gd, 5                ; 14 uses
-  %i.gf = icmp ult i64 %i.ge, 37
+  %i.gd = shl i64 %i.gc, 3                        ; 2 uses
+  %i.ge = or disjoint i64 %i.gd, 5                ; 13 uses
+  %i.gf = icmp ult i64 %i.gd, 32
   br i1 %i.gf, label %bb.ag, label %.loopexit213
 
 .loopexit213:                                     ; preds = %.sink.split199, %.sink.split195, %.sink.split, %bb.ah, %bb.ag, %bb.af

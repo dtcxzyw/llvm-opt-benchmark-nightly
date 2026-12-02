@@ -203,7 +203,7 @@ vector.body5333:                                  ; preds = %bb.w, %vector.body5
   br i1 %i.biw, label %.preheader.i1374, label %vector.body5333, !llvm.loop !235
 
 .preheader.i1374:                                 ; preds = %vector.body5333, %.preheader.i1374
-  %indvars.iv35.i1375 = phi i64 [ %indvars.iv.next36.i1376.7, %.preheader.i1374 ], [ 0, %vector.body5333 ] ; 9 uses
+  %indvars.iv35.i1375 = phi i64 [ %indvars.iv.next36.i1376.7, %.preheader.i1374 ], [ 0, %vector.body5333 ] ; 10 uses
   %i.bix = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128016), i64 %indvars.iv35.i1375
   store float 1.000000e+00, ptr %i.bix, align 16, !tbaa !174
   %i.biy = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128016), i64 %indvars.iv35.i1375
@@ -224,15 +224,15 @@ vector.body5333:                                  ; preds = %bb.w, %vector.body5
   %i.bji = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128016), i64 %indvars.iv35.i1375
   %i.bjj = getelementptr inbounds nuw i8, ptr %i.bji, i64 48
   store float 1.000000e+00, ptr %i.bjj, align 16, !tbaa !174
-  %indvars.iv.next36.i1376.6 = or disjoint i64 %indvars.iv35.i1375, 14 ; 2 uses
-  %1 = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128016), i64 %indvars.iv.next36.i1376.6
-  store float 1.000000e+00, ptr %1, align 8, !tbaa !174
+  %1 = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128016), i64 %indvars.iv35.i1375
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 56
+  store float 1.000000e+00, ptr %2, align 8, !tbaa !174
   %indvars.iv.next36.i1376.7 = add nuw nsw i64 %indvars.iv35.i1375, 16
-  %i.bjk = icmp samesign ult i64 %indvars.iv.next36.i1376.6, 31998
+  %i.bjk = icmp samesign ult i64 %indvars.iv35.i1375, 31984
   br i1 %i.bjk, label %.preheader.i1374, label %.preheader.i1378
 
 .preheader.i1378:                                 ; preds = %.preheader.i1374, %.preheader.i1378
-  %indvars.iv35.i1379 = phi i64 [ %indvars.iv.next36.i1380.7, %.preheader.i1378 ], [ 0, %.preheader.i1374 ] ; 9 uses
+  %indvars.iv35.i1379 = phi i64 [ %indvars.iv.next36.i1380.7, %.preheader.i1378 ], [ 0, %.preheader.i1374 ] ; 10 uses
   %i.bjl = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128020), i64 %indvars.iv35.i1379
   store float -1.000000e+00, ptr %i.bjl, align 4, !tbaa !174
   %i.bjm = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128020), i64 %indvars.iv35.i1379
@@ -253,11 +253,11 @@ vector.body5333:                                  ; preds = %bb.w, %vector.body5
   %i.bjw = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128020), i64 %indvars.iv35.i1379
   %i.bjx = getelementptr inbounds nuw i8, ptr %i.bjw, i64 48
   store float -1.000000e+00, ptr %i.bjx, align 4, !tbaa !174
-  %indvars.iv.next36.i1380.6 = or disjoint i64 %indvars.iv35.i1379, 14 ; 2 uses
-  %2 = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128020), i64 %indvars.iv.next36.i1380.6
-  store float -1.000000e+00, ptr %2, align 4, !tbaa !174
+  %3 = getelementptr inbounds nuw [4 x i8], ptr getelementptr inbounds nuw (i8, ptr @global_data, i64 128020), i64 %indvars.iv35.i1379
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 56
+  store float -1.000000e+00, ptr %4, align 4, !tbaa !174
   %indvars.iv.next36.i1380.7 = add nuw nsw i64 %indvars.iv35.i1379, 16
-  %i.bjy = icmp samesign ult i64 %indvars.iv.next36.i1380.6, 31998
+  %i.bjy = icmp samesign ult i64 %indvars.iv35.i1379, 31984
   br i1 %i.bjy, label %.preheader.i1378, label %vector.body5338
 
 vector.body5338:                                  ; preds = %.preheader.i1378, %vector.body5338

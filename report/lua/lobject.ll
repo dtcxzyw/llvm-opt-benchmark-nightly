@@ -65,9 +65,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.b = shl nuw nsw i32 %0, 7
-  %i.c = or disjoint i32 %i.b, 96                 ; 2 uses
+  %i.c = or disjoint i32 %i.b, 96
   %i.d = udiv i32 %i.c, 100                       ; 5 uses
-  %i.e = icmp samesign ult i32 %i.c, 1600
+  %i.e = icmp samesign ult i32 %0, 12
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b

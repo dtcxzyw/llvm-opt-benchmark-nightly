@@ -206,8 +206,8 @@ bb.a:
   %i.c = shl nsw i32 %i.b, 1                      ; 2 uses
   store i32 %i.c, ptr %i.a, align 4, !tbaa !2802
   %i.d = sext i32 %i.c to i64
-  %i.e = mul nsw i64 %i.d, 24
-  %i.f = or disjoint i64 %i.e, 8                  ; 3 uses
+  %i.e = mul nsw i64 %i.d, 24                     ; 2 uses
+  %i.f = or disjoint i64 %i.e, 8                  ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 512
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !2874
   %i.i = icmp ult ptr %1, %i.h
@@ -220,7 +220,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.l = icmp ult i64 %i.f, 129
+  %i.l = icmp ult i64 %i.e, 121
   br i1 %i.l, label %sqlite3DbRealloc.exit.thread, label %sqlite3DbRealloc.exit
 
 bb.d:                                             ; preds = %bb.b

@@ -205,7 +205,7 @@ _ZNK5boost10test_tools16assertion_result7messageEv.exit228: ; preds = %bb.af, %b
   br label %_ZNSt6vectorISt4pairIPKcPKN5boost9unit_test12lazy_ostreamEESaIS8_EED2Ev.exit
 
 bb.ah:                                            ; preds = %bb.a, %bb.a
-  %i.fn = load i32, ptr %6, align 8               ; 11 uses
+  %i.fn = load i32, ptr %6, align 8               ; 12 uses
   %i.fo = icmp ult i32 %i.fn, 41
   br i1 %i.fo, label %bb.ai, label %.thread501
 
@@ -285,10 +285,10 @@ bb.al:                                            ; preds = %bb.ak
   %i.hh = load ptr, ptr %i.hg, align 8
   %i.hi = zext nneg i32 %i.gw to i64
   %i.hj = getelementptr i8, ptr %i.hh, i64 %i.hi
-  %i.hk = or disjoint i32 %i.fn, 32               ; 2 uses
+  %i.hk = or disjoint i32 %i.fn, 32
   store i32 %i.hk, ptr %6, align 8
   %i.hl = load ptr, ptr %i.hj, align 8, !tbaa !52 ; 3 uses
-  %i.hm = icmp samesign ult i32 %i.hk, 41
+  %i.hm = icmp ult i32 %i.fn, 9
   br i1 %i.hm, label %bb.am, label %.thread512
 
 .thread512:                                       ; preds = %bb.al, %.thread510
@@ -691,7 +691,7 @@ _ZNK5boost10test_tools16assertion_result7messageEv.exit199: ; preds = %bb.ao, %b
   br label %_ZNSt6vectorISt4pairIPKcPKN5boost9unit_test12lazy_ostreamEESaIS8_EED2Ev.exit
 
 bb.aq:                                            ; preds = %bb.a, %bb.a
-  %i.hs = load i32, ptr %6, align 8               ; 11 uses
+  %i.hs = load i32, ptr %6, align 8               ; 12 uses
   %i.ht = icmp ult i32 %i.hs, 41
   br i1 %i.ht, label %bb.ar, label %.thread414
 
@@ -771,10 +771,10 @@ bb.au:                                            ; preds = %bb.at
   %i.jm = load ptr, ptr %i.jl, align 8
   %i.jn = zext nneg i32 %i.jb to i64
   %i.jo = getelementptr i8, ptr %i.jm, i64 %i.jn
-  %i.jp = or disjoint i32 %i.hs, 32               ; 2 uses
+  %i.jp = or disjoint i32 %i.hs, 32
   store i32 %i.jp, ptr %6, align 8
   %i.jq = load ptr, ptr %i.jo, align 8, !tbaa !52 ; 3 uses
-  %i.jr = icmp samesign ult i32 %i.jp, 41
+  %i.jr = icmp ult i32 %i.hs, 9
   br i1 %i.jr, label %bb.av, label %.thread425
 
 .thread425:                                       ; preds = %bb.au, %.thread423

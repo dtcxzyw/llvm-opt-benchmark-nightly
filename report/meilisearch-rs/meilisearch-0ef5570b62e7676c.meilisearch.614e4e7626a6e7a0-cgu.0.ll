@@ -205,8 +205,7 @@ bb.d:                                             ; preds = %bb.n
   br i1 %.not32, label %._crit_edge, label %.lr.ph31
 
 .preheader:                                       ; preds = %bb.n, %.preheader.preheader
-  %.sroa.012.029 = phi i64 [ 0, %.preheader.preheader ], [ %i.ae, %bb.n ] ; 6 uses
-  %5 = or disjoint i64 %.sroa.012.029, 1          ; 2 uses
+  %.sroa.012.029 = phi i64 [ 0, %.preheader.preheader ], [ %i.ae, %bb.n ] ; 7 uses
   %i.o = add nuw nsw i64 %.sroa.012.029, 11       ; 2 uses
   %i.p = icmp samesign ult i64 %.sroa.012.029, 245
   br i1 %i.p, label %bb.k, label %bb.j
@@ -264,7 +263,7 @@ bb.k:                                             ; preds = %.preheader
   store float %.sroa.06.0, ptr %i.ad, align 8
   %i.ae = add nuw nsw i64 %.sroa.012.029, 2       ; 2 uses
   %i.af = add nuw nsw i64 %.sroa.012.029, 12      ; 2 uses
-  %i.ag = icmp samesign ult i64 %5, 245
+  %i.ag = icmp samesign ult i64 %.sroa.012.029, 244
   br i1 %i.ag, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %.preheader.1
@@ -279,8 +278,9 @@ bb.m:                                             ; preds = %.preheader.1
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.sroa.06.0.1 = phi float [ %i.ak, %bb.m ], [ %i.ai, %bb.l ]
-  %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %5
-  store float %.sroa.06.0.1, ptr %i.al, align 4
+  %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.sroa.012.029
+  %5 = getelementptr inbounds nuw i8, ptr %i.al, i64 4
+  store float %.sroa.06.0.1, ptr %5, align 4
   %exitcond36.not.1 = icmp eq i64 %i.ae, 704
   br i1 %exitcond36.not.1, label %bb.d, label %.preheader
 

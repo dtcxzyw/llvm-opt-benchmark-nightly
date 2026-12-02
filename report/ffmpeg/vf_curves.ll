@@ -205,8 +205,8 @@ vector.memcheck:                                  ; preds = %.lr.ph279.preheader
   %i.el = mul i64 %indvar, 24
   %i.em = shl i64 %indvar, 4
   %diff.check479 = icmp ugt i64 %i.em, -24
-  %i.en = add i64 %i.el, 15
-  %i.eo = icmp ult i64 %i.en, 23
+  %i.en = add i64 %i.el, 8
+  %i.eo = icmp ult i64 %i.en, 16
   %conflict.rdx483 = or i1 %i.eo, %diff.check479
   br i1 %conflict.rdx483, label %.lr.ph279.i.preheader, label %vector.ph484
 

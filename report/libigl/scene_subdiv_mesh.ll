@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.e
   br i1 %exitcond.not.i.i.i, label %bb.c, label %.preheader55.i.i.i, !llvm.loop !190
 
 bb.e:                                             ; preds = %bb.e, %.preheader55.i.i.i
-  %.04458.i.i.i = phi i64 [ 0, %.preheader55.i.i.i ], [ %i.az, %bb.e ] ; 6 uses
+  %.04458.i.i.i = phi i64 [ 0, %.preheader55.i.i.i ], [ %i.az, %bb.e ] ; 7 uses
   %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.04458.i.i.i ; 2 uses
   %i.ad = load <4 x i32>, ptr %i.ac, align 64, !noalias !207
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %.04458.i.i.i
@@ -226,7 +226,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader55
   %i.ar = load <4 x i32>, ptr %i.aq, align 16, !noalias !208
   %i.as = add <4 x i32> %i.ar, %i.ap
   store <4 x i32> %i.as, ptr %i.ao, align 32, !noalias !206
-  %i.at = or disjoint i64 %.04458.i.i.i, 12       ; 3 uses
+  %i.at = or disjoint i64 %.04458.i.i.i, 12       ; 2 uses
   %i.au = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.at ; 2 uses
   %i.av = load <4 x i32>, ptr %i.au, align 16, !noalias !207
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %i.at
@@ -234,7 +234,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader55
   %i.ay = add <4 x i32> %i.ax, %i.av
   store <4 x i32> %i.ay, ptr %i.au, align 16, !noalias !206
   %i.az = add nuw nsw i64 %.04458.i.i.i, 16
-  %i.ba = icmp samesign ult i64 %i.at, 252
+  %i.ba = icmp samesign ult i64 %.04458.i.i.i, 240
   br i1 %i.ba, label %bb.e, label %bb.d, !llvm.loop !195
 
 .preheader54.i.i.i:                               ; preds = %bb.f
@@ -302,7 +302,7 @@ bb.g:                                             ; preds = %bb.h
   br i1 %exitcond65.not.i.i.i, label %.preheader.i.i.i, label %.preheader53.i.i.i, !llvm.loop !197
 
 bb.h:                                             ; preds = %bb.h, %.preheader53.i.i.i
-  %.04161.i.i.i = phi i64 [ 0, %.preheader53.i.i.i ], [ %i.dl, %bb.h ] ; 6 uses
+  %.04161.i.i.i = phi i64 [ 0, %.preheader53.i.i.i ], [ %i.dl, %bb.h ] ; 7 uses
   %i.co = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %.04161.i.i.i ; 2 uses
   %i.cp = load <4 x i32>, ptr %i.co, align 64, !noalias !209
   %i.cq = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %.04161.i.i.i
@@ -323,7 +323,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader53
   %i.dd = load <4 x i32>, ptr %i.dc, align 16, !noalias !210
   %i.de = add <4 x i32> %i.dd, %i.db
   store <4 x i32> %i.de, ptr %i.da, align 32, !noalias !206
-  %i.df = or disjoint i64 %.04161.i.i.i, 12       ; 3 uses
+  %i.df = or disjoint i64 %.04161.i.i.i, 12       ; 2 uses
   %i.dg = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.df ; 2 uses
   %i.dh = load <4 x i32>, ptr %i.dg, align 16, !noalias !209
   %i.di = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %i.df
@@ -331,7 +331,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader53
   %i.dk = add <4 x i32> %i.dj, %i.dh
   store <4 x i32> %i.dk, ptr %i.dg, align 16, !noalias !206
   %i.dl = add nuw nsw i64 %.04161.i.i.i, 16
-  %i.dm = icmp samesign ult i64 %i.df, 252
+  %i.dm = icmp samesign ult i64 %.04161.i.i.i, 240
   br i1 %i.dm, label %bb.h, label %bb.g, !llvm.loop !202
 
 .lr.ph.i.i.i:                                     ; preds = %.preheader.i.i.i, %.lr.ph.i.i.i
@@ -734,7 +734,7 @@ bb.d:                                             ; preds = %bb.e
   br i1 %exitcond.not.i.i.i, label %bb.c, label %.preheader56.i.i.i, !llvm.loop !299
 
 bb.e:                                             ; preds = %bb.e, %.preheader56.i.i.i
-  %.04459.i.i.i = phi i64 [ 0, %.preheader56.i.i.i ], [ %i.az, %bb.e ] ; 6 uses
+  %.04459.i.i.i = phi i64 [ 0, %.preheader56.i.i.i ], [ %i.az, %bb.e ] ; 7 uses
   %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.04459.i.i.i ; 2 uses
   %i.ad = load <4 x i32>, ptr %i.ac, align 64, !noalias !316
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %.04459.i.i.i
@@ -755,7 +755,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader56
   %i.ar = load <4 x i32>, ptr %i.aq, align 16, !noalias !317
   %i.as = add <4 x i32> %i.ar, %i.ap
   store <4 x i32> %i.as, ptr %i.ao, align 32, !noalias !315
-  %i.at = or disjoint i64 %.04459.i.i.i, 12       ; 3 uses
+  %i.at = or disjoint i64 %.04459.i.i.i, 12       ; 2 uses
   %i.au = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.at ; 2 uses
   %i.av = load <4 x i32>, ptr %i.au, align 16, !noalias !316
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %i.at
@@ -763,7 +763,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader56
   %i.ay = add <4 x i32> %i.ax, %i.av
   store <4 x i32> %i.ay, ptr %i.au, align 16, !noalias !315
   %i.az = add nuw nsw i64 %.04459.i.i.i, 16
-  %i.ba = icmp samesign ult i64 %i.at, 252
+  %i.ba = icmp samesign ult i64 %.04459.i.i.i, 240
   br i1 %i.ba, label %bb.e, label %bb.d, !llvm.loop !304
 
 .preheader55.i.i.i:                               ; preds = %bb.f
@@ -860,7 +860,7 @@ bb.g:                                             ; preds = %bb.h
   br i1 %exitcond66.not.i.i.i, label %.preheader.i.i.i, label %.preheader54.i.i.i, !llvm.loop !306
 
 bb.h:                                             ; preds = %bb.h, %.preheader54.i.i.i
-  %.04162.i.i.i = phi i64 [ 0, %.preheader54.i.i.i ], [ %i.dz, %bb.h ] ; 6 uses
+  %.04162.i.i.i = phi i64 [ 0, %.preheader54.i.i.i ], [ %i.dz, %bb.h ] ; 7 uses
   %i.dc = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %.04162.i.i.i ; 2 uses
   %i.dd = load <4 x i32>, ptr %i.dc, align 64, !noalias !318
   %i.de = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %.04162.i.i.i
@@ -881,7 +881,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader54
   %i.dr = load <4 x i32>, ptr %i.dq, align 16, !noalias !319
   %i.ds = add <4 x i32> %i.dr, %i.dp
   store <4 x i32> %i.ds, ptr %i.do, align 32, !noalias !315
-  %i.dt = or disjoint i64 %.04162.i.i.i, 12       ; 3 uses
+  %i.dt = or disjoint i64 %.04162.i.i.i, 12       ; 2 uses
   %i.du = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.dt ; 2 uses
   %i.dv = load <4 x i32>, ptr %i.du, align 16, !noalias !318
   %i.dw = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %i.dt
@@ -889,7 +889,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader54
   %i.dy = add <4 x i32> %i.dx, %i.dv
   store <4 x i32> %i.dy, ptr %i.du, align 16, !noalias !315
   %i.dz = add nuw nsw i64 %.04162.i.i.i, 16
-  %i.ea = icmp samesign ult i64 %i.dt, 252
+  %i.ea = icmp samesign ult i64 %.04162.i.i.i, 240
   br i1 %i.ea, label %bb.h, label %bb.g, !llvm.loop !311
 
 .lr.ph.i.i.i.new:                                 ; preds = %.prol.loopexit, %.lr.ph.i.i.i.new
@@ -1292,7 +1292,7 @@ bb.d:                                             ; preds = %bb.e
   br i1 %exitcond.not.i.i.i, label %bb.c, label %.preheader55.i.i.i, !llvm.loop !356
 
 bb.e:                                             ; preds = %bb.e, %.preheader55.i.i.i
-  %.04458.i.i.i = phi i64 [ 0, %.preheader55.i.i.i ], [ %i.az, %bb.e ] ; 6 uses
+  %.04458.i.i.i = phi i64 [ 0, %.preheader55.i.i.i ], [ %i.az, %bb.e ] ; 7 uses
   %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.04458.i.i.i ; 2 uses
   %i.ad = load <4 x i32>, ptr %i.ac, align 64, !noalias !373
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %.04458.i.i.i
@@ -1313,7 +1313,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader55
   %i.ar = load <4 x i32>, ptr %i.aq, align 16, !noalias !374
   %i.as = add <4 x i32> %i.ar, %i.ap
   store <4 x i32> %i.as, ptr %i.ao, align 32, !noalias !372
-  %i.at = or disjoint i64 %.04458.i.i.i, 12       ; 3 uses
+  %i.at = or disjoint i64 %.04458.i.i.i, 12       ; 2 uses
   %i.au = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.at ; 2 uses
   %i.av = load <4 x i32>, ptr %i.au, align 16, !noalias !373
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %i.at
@@ -1321,7 +1321,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader55
   %i.ay = add <4 x i32> %i.ax, %i.av
   store <4 x i32> %i.ay, ptr %i.au, align 16, !noalias !372
   %i.az = add nuw nsw i64 %.04458.i.i.i, 16
-  %i.ba = icmp samesign ult i64 %i.at, 252
+  %i.ba = icmp samesign ult i64 %.04458.i.i.i, 240
   br i1 %i.ba, label %bb.e, label %bb.d, !llvm.loop !361
 
 .preheader54.i.i.i:                               ; preds = %bb.f
@@ -1389,7 +1389,7 @@ bb.g:                                             ; preds = %bb.h
   br i1 %exitcond65.not.i.i.i, label %.preheader.i.i.i, label %.preheader53.i.i.i, !llvm.loop !363
 
 bb.h:                                             ; preds = %bb.h, %.preheader53.i.i.i
-  %.04161.i.i.i = phi i64 [ 0, %.preheader53.i.i.i ], [ %i.dl, %bb.h ] ; 6 uses
+  %.04161.i.i.i = phi i64 [ 0, %.preheader53.i.i.i ], [ %i.dl, %bb.h ] ; 7 uses
   %i.co = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %.04161.i.i.i ; 2 uses
   %i.cp = load <4 x i32>, ptr %i.co, align 64, !noalias !375
   %i.cq = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %.04161.i.i.i
@@ -1410,7 +1410,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader53
   %i.dd = load <4 x i32>, ptr %i.dc, align 16, !noalias !376
   %i.de = add <4 x i32> %i.dd, %i.db
   store <4 x i32> %i.de, ptr %i.da, align 32, !noalias !372
-  %i.df = or disjoint i64 %.04161.i.i.i, 12       ; 3 uses
+  %i.df = or disjoint i64 %.04161.i.i.i, 12       ; 2 uses
   %i.dg = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.df ; 2 uses
   %i.dh = load <4 x i32>, ptr %i.dg, align 16, !noalias !375
   %i.di = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %i.df
@@ -1418,7 +1418,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader53
   %i.dk = add <4 x i32> %i.dj, %i.dh
   store <4 x i32> %i.dk, ptr %i.dg, align 16, !noalias !372
   %i.dl = add nuw nsw i64 %.04161.i.i.i, 16
-  %i.dm = icmp samesign ult i64 %i.df, 252
+  %i.dm = icmp samesign ult i64 %.04161.i.i.i, 240
   br i1 %i.dm, label %bb.h, label %bb.g, !llvm.loop !368
 
 .lr.ph.i.i.i:                                     ; preds = %.preheader.i.i.i, %.lr.ph.i.i.i
@@ -1821,7 +1821,7 @@ bb.d:                                             ; preds = %bb.e
   br i1 %exitcond.not.i.i.i, label %bb.c, label %.preheader56.i.i.i, !llvm.loop !408
 
 bb.e:                                             ; preds = %bb.e, %.preheader56.i.i.i
-  %.04559.i.i.i = phi i64 [ 0, %.preheader56.i.i.i ], [ %i.az, %bb.e ] ; 6 uses
+  %.04559.i.i.i = phi i64 [ 0, %.preheader56.i.i.i ], [ %i.az, %bb.e ] ; 7 uses
   %i.ac = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %.04559.i.i.i ; 2 uses
   %i.ad = load <4 x i32>, ptr %i.ac, align 64, !noalias !425
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %.04559.i.i.i
@@ -1842,7 +1842,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader56
   %i.ar = load <4 x i32>, ptr %i.aq, align 16, !noalias !426
   %i.as = add <4 x i32> %i.ar, %i.ap
   store <4 x i32> %i.as, ptr %i.ao, align 32, !noalias !424
-  %i.at = or disjoint i64 %.04559.i.i.i, 12       ; 3 uses
+  %i.at = or disjoint i64 %.04559.i.i.i, 12       ; 2 uses
   %i.au = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.at ; 2 uses
   %i.av = load <4 x i32>, ptr %i.au, align 16, !noalias !425
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %i.aa, i64 %i.at
@@ -1850,7 +1850,7 @@ bb.e:                                             ; preds = %bb.e, %.preheader56
   %i.ay = add <4 x i32> %i.ax, %i.av
   store <4 x i32> %i.ay, ptr %i.au, align 16, !noalias !424
   %i.az = add nuw nsw i64 %.04559.i.i.i, 16
-  %i.ba = icmp samesign ult i64 %i.at, 252
+  %i.ba = icmp samesign ult i64 %.04559.i.i.i, 240
   br i1 %i.ba, label %bb.e, label %bb.d, !llvm.loop !413
 
 .preheader55.i.i.i:                               ; preds = %bb.f
@@ -1947,7 +1947,7 @@ bb.g:                                             ; preds = %bb.h
   br i1 %exitcond66.not.i.i.i, label %.preheader.i.i.i, label %.preheader54.i.i.i, !llvm.loop !415
 
 bb.h:                                             ; preds = %bb.h, %.preheader54.i.i.i
-  %.04262.i.i.i = phi i64 [ 0, %.preheader54.i.i.i ], [ %i.dz, %bb.h ] ; 6 uses
+  %.04262.i.i.i = phi i64 [ 0, %.preheader54.i.i.i ], [ %i.dz, %bb.h ] ; 7 uses
   %i.dc = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %.04262.i.i.i ; 2 uses
   %i.dd = load <4 x i32>, ptr %i.dc, align 64, !noalias !427
   %i.de = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %.04262.i.i.i
@@ -1968,7 +1968,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader54
   %i.dr = load <4 x i32>, ptr %i.dq, align 16, !noalias !428
   %i.ds = add <4 x i32> %i.dr, %i.dp
   store <4 x i32> %i.ds, ptr %i.do, align 32, !noalias !424
-  %i.dt = or disjoint i64 %.04262.i.i.i, 12       ; 3 uses
+  %i.dt = or disjoint i64 %.04262.i.i.i, 12       ; 2 uses
   %i.du = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.dt ; 2 uses
   %i.dv = load <4 x i32>, ptr %i.du, align 16, !noalias !427
   %i.dw = getelementptr inbounds nuw [4 x i8], ptr %i.cl, i64 %i.dt
@@ -1976,7 +1976,7 @@ bb.h:                                             ; preds = %bb.h, %.preheader54
   %i.dy = add <4 x i32> %i.dx, %i.dv
   store <4 x i32> %i.dy, ptr %i.du, align 16, !noalias !424
   %i.dz = add nuw nsw i64 %.04262.i.i.i, 16
-  %i.ea = icmp samesign ult i64 %i.dt, 252
+  %i.ea = icmp samesign ult i64 %.04262.i.i.i, 240
   br i1 %i.ea, label %bb.h, label %bb.g, !llvm.loop !420
 
 .lr.ph.i.i.i.new:                                 ; preds = %.prol.loopexit, %.lr.ph.i.i.i.new

@@ -204,7 +204,7 @@ bb.e:                                             ; preds = %bb.b
 
 .lr.ph:                                           ; preds = %bb.d, %bb.t
   %.sroa.04.054 = phi i64 [ %.sroa.04.0, %bb.t ], [ %.sroa.04.051, %bb.d ] ; 6 uses
-  %.sroa.0.053 = phi i64 [ %.sroa.04.1, %bb.t ], [ %3, %bb.d ] ; 3 uses
+  %.sroa.0.053 = phi i64 [ %.sroa.04.1, %bb.t ], [ %3, %bb.d ] ; 4 uses
   %i.q = icmp ult i64 %.sroa.0.053, 287
   br i1 %i.q, label %bb.f, label %bb.g
 
@@ -251,9 +251,9 @@ bb.l:                                             ; preds = %bb.r, %bb.j
   br i1 %.not31.a, label %bb.t, label %._crit_edge
 
 bb.m:                                             ; preds = %bb.j
-  %i.ag = or disjoint i64 %.sroa.04.054, 1        ; 3 uses
-  %4 = icmp samesign ult i64 %i.ag, 573
-  br i1 %4, label %bb.n, label %bb.o
+  %i.ag = or disjoint i64 %.sroa.04.054, 1        ; 2 uses
+  %.not30 = icmp eq i64 %.sroa.0.053, 286
+  br i1 %.not30, label %bb.o, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
   %i.ah = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.ag

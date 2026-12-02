@@ -204,7 +204,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.h, %bb.a
-  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next.1, %bb.h ] ; 3 uses
+  %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next.1, %bb.h ] ; 4 uses
   %i.n = getelementptr [8 x i8], ptr %i.m, i64 %indvars.iv
   br label %bb.c
 
@@ -221,12 +221,12 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.q, label %.thread239, label %bb.c, !llvm.loop !288
 
 bb.e:                                             ; preds = %bb.c
-  %indvars.iv.next = or disjoint i64 %indvars.iv, 1 ; 2 uses
-  %2 = getelementptr [8 x i8], ptr %i.m, i64 %indvars.iv.next
+  %2 = getelementptr [8 x i8], ptr %i.m, i64 %indvars.iv
+  %3 = getelementptr i8, ptr %2, i64 8
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.g, %bb.e
-  %.197.in.1 = phi ptr [ %2, %bb.e ], [ %.197.1, %bb.g ]
+  %.197.in.1 = phi ptr [ %3, %bb.e ], [ %.197.1, %bb.g ]
   %.197.1 = load ptr, ptr %.197.in.1, align 8     ; 3 uses
   %.not133.1 = icmp eq ptr %.197.1, null
   br i1 %.not133.1, label %bb.h, label %bb.g
@@ -239,7 +239,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2
-  %i.u = icmp samesign ult i64 %indvars.iv.next, 63
+  %i.u = icmp samesign ult i64 %indvars.iv, 62
   br i1 %i.u, label %bb.b, label %.loopexit, !llvm.loop !289
 
 .thread239:                                       ; preds = %bb.g, %bb.d
