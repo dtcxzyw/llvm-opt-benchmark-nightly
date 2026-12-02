@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.t
   br i1 %or.cond14, label %bb.y, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.cz = add i32 %.lcssa, -2049
+  %i.cz = add nsw i32 %.lcssa, -2049
   %or.cond16 = icmp ult i32 %i.cz, 63487
   %i.da = icmp samesign ugt i64 %.0.i167169, 3
   %or.cond18 = select i1 %or.cond16, i1 %i.da, i1 false

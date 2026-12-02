@@ -149,7 +149,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define i64 @compressBound_z(i64 noundef %0) local_unnamed_addr #3 {
+define noundef i64 @compressBound_z(i64 noundef %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = lshr i64 %0, 12
   %i.b = lshr i64 %0, 14
@@ -164,7 +164,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define i64 @compressBound(i64 noundef %0) local_unnamed_addr #3 {
+define noundef i64 @compressBound(i64 noundef %0) local_unnamed_addr #3 {
 bb.a:
   %i.a = lshr i64 %0, 12
   %i.b = lshr i64 %0, 14

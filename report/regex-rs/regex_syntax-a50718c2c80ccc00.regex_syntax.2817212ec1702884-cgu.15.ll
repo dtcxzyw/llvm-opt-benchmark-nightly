@@ -204,7 +204,7 @@ begin_hunk_0_@_RNvNvNtCs3roNzt6HBWW_12regex_syntax7unicode13bool_property3imp:bb
     #dbg_value(i64 %i.ai, !1316, !DIExpression(), !6482)
     #dbg_value(i64 5, !1315, !DIExpression(), !6481)
     #dbg_value(i64 2, !1317, !DIExpression(), !6483)
-  %3 = add nuw nsw i64 %i.ai, 2, !dbg !6605       ; 2 uses
+  %3 = or disjoint i64 %i.ai, 2, !dbg !6605       ; 2 uses
     #dbg_value(i64 %3, !1318, !DIExpression(), !6484)
     #dbg_value(i64 %3, !1329, !DIExpression(), !6468)
     #dbg_value(i64 %3, !1339, !DIExpression(), !6470)
@@ -246,7 +246,7 @@ begin_hunk_0_@_RNvNvNtCs3roNzt6HBWW_12regex_syntax7unicode13bool_property3imp:bb
     #dbg_value(i64 %i.aq, !1316, !DIExpression(), !6482)
     #dbg_value(i64 3, !1315, !DIExpression(), !6481)
     #dbg_value(i64 1, !1317, !DIExpression(), !6483)
-  %4 = add nuw nsw i64 %i.aq, 1, !dbg !6605       ; 2 uses
+  %4 = or disjoint i64 %i.aq, 1, !dbg !6605       ; 2 uses
     #dbg_value(i64 %4, !1318, !DIExpression(), !6484)
     #dbg_value(i64 %4, !1329, !DIExpression(), !6468)
     #dbg_value(i64 %4, !1339, !DIExpression(), !6470)

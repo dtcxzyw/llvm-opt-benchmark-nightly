@@ -204,7 +204,7 @@ bb.ec:                                            ; preds = %bb.eb
   call void @llvm.lifetime.end.p0(ptr nonnull %24) #14
   call void @llvm.lifetime.end.p0(ptr nonnull %23) #14
   %i.qa = icmp ne ptr %22, %.8382
-  %or.cond10.not = select i1 %.7409, i1 %i.qa, i1 false
+  %or.cond10.not = and i1 %.7409, %i.qa
   br i1 %or.cond10.not, label %.preheader1770, label %.loopexit1771
 
 .preheader1770:                                   ; preds = %.loopexit1773, %.preheader1770

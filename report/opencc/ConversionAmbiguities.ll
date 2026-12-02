@@ -205,7 +205,7 @@ select.unfold:                                    ; preds = %bb.i, %bb.h, %bb.d,
   br i1 %exitcond.not.i.2, label %_ZN6opencc8UTF8Util20CodePointNoExceptionEPKcm.exit, label %.lr.ph.i.3
 
 .lr.ph.i.3:                                       ; preds = %.lr.ph.i.2
-  %i.at = shl i32 %i.as, 6
+  %i.at = shl nuw nsw i32 %i.as, 6
   %i.au = getelementptr inbounds nuw i8, ptr %0, i64 4
   %i.av = load i8, ptr %i.au, align 1, !tbaa !21
   %i.aw = and i8 %i.av, 63

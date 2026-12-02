@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.c
   %i.p = sub nsw i64 0, %i.d
   %i.q = getelementptr inbounds [8 x i8], ptr %i.h, i64 %i.p ; 3 uses
-  %i.r = tail call noundef ptr @_ZSt16__do_uninit_copyISt13move_iteratorIPN4cvc58internal12NodeTemplateILb1EEEES5_ET0_T_S8_S7_(ptr %i.q, ptr %i.h, ptr noundef %i.h) ; 0 uses
+  %i.r = tail call noundef ptr @_ZSt16__do_uninit_copyISt13move_iteratorIPN4cvc58internal12NodeTemplateILb1EEEES5_ET0_T_S8_S7_(ptr nonnull %i.q, ptr %i.h, ptr noundef %i.h) ; 0 uses
   %i.s = load ptr, ptr %i.g, align 8, !tbaa !248
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.c
   store ptr %i.t, ptr %i.g, align 8, !tbaa !248

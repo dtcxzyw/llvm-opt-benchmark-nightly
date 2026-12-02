@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %_RNvMNtNtCshmPyUV8P
   %.sroa.04.0.i.i.i = select i1 %i.bj, i64 %i.bm, i64 %i.bl
   %i.bn = extractvalue { i64, i1 } %i.bh, 0
   %i.bo = call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %i.bn, i64 %.sroa.04.0.i.i.i) ; 2 uses
-  %5 = extractvalue { i64, i1 } %i.bo, 1
-  %6 = extractvalue { i64, i1 } %i.bo, 0
-  %not..i.i.i = xor i1 %5, true
+  %5 = extractvalue { i64, i1 } %i.bo, 0
+  %6 = extractvalue { i64, i1 } %i.bo, 1
+  %not..i.i.i = xor i1 %6, true
   br label %bb.e
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtNtCs2pqxYH9ZEk8_3std11collections4hash3map7HashMapRexEECs7p2uQeJxui2_9deltalake.exit77.i.i: ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.z, %bb.q
@@ -221,7 +221,7 @@ _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtNtCs2pqxYH9ZEk8_3std11collec
   br label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtNtCs2pqxYH9ZEk8_3std11collections4hash3map7HashMapRexEECs7p2uQeJxui2_9deltalake.exit77.i.i
 
 bb.e:                                             ; preds = %bb.d, %_RNvMNtNtCshmPyUV8PP35_6chrono5naive4dateNtB2_9NaiveDate16num_days_from_ce.exit.i.i.i
-  %.sroa.4.1.i.i.i = phi i64 [ %6, %bb.d ], [ undef, %_RNvMNtNtCshmPyUV8PP35_6chrono5naive4dateNtB2_9NaiveDate16num_days_from_ce.exit.i.i.i ]
+  %.sroa.4.1.i.i.i = phi i64 [ %5, %bb.d ], [ undef, %_RNvMNtNtCshmPyUV8PP35_6chrono5naive4dateNtB2_9NaiveDate16num_days_from_ce.exit.i.i.i ]
   %.sroa.0.1.i.i.i = phi i1 [ %not..i.i.i, %bb.d ], [ false, %_RNvMNtNtCshmPyUV8PP35_6chrono5naive4dateNtB2_9NaiveDate16num_days_from_ce.exit.i.i.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !6402
   call void @_RNvCs8mYq7K4qqSA_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #39, !noalias !6402

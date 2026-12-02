@@ -204,7 +204,7 @@ _ZNK8facebook4yoga5Style11aspectRatioEv.exit.thread76.i: ; preds = %bb.hl, %_ZNK
 bb.hm:                                            ; preds = %.noexc1958
   %i.bea = fcmp uno float %i.bdy, 0.000000e+00
   %i.beb = fcmp olt float %.sroa.06.0.i.i1933, %i.bdy
-  %or.cond82.i = select i1 %i.bea, i1 true, i1 %i.beb
+  %or.cond82.i = or i1 %i.bea, %i.beb
   br i1 %or.cond82.i, label %bb.hn, label %bb.hr
 
 bb.hn:                                            ; preds = %bb.hm
@@ -607,7 +607,7 @@ bb.ra:                                            ; preds = %bb.qz
   %i.dhc = and i8 %i.dhb, 3
   %i.dhd = icmp ne i8 %i.dhc, 2                   ; 2 uses
   %i.dhe = icmp eq i32 %spec.store.select, 2      ; 2 uses
-  %or.cond17 = select i1 %i.dhd, i1 %i.dhe, i1 false
+  %or.cond17 = and i1 %i.dhe, %i.dhd
   br i1 %or.cond17, label %bb.rb, label %bb.rc
 
 bb.rb:                                            ; preds = %bb.ra, %bb.qz

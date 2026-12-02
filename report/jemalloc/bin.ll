@@ -79,8 +79,8 @@ sz_size2index_compute.exit19:                     ; preds = %sz_size2index_compu
 
 .lr.ph:                                           ; preds = %sz_size2index_compute.exit19
   %i.ak = trunc nuw nsw i64 %3 to i32             ; 2 uses
-  %i.al = add i32 %.0.i.i18, 1
-  %i.am = sub i32 %i.al, %.0.i.i                  ; 3 uses
+  %i.al = add nsw i32 %.0.i.i18, 1
+  %i.am = sub nsw i32 %i.al, %.0.i.i              ; 3 uses
   %min.iters.check = icmp ult i32 %i.am, 8
   br i1 %min.iters.check, label %scalar.ph.preheader, label %vector.ph
 

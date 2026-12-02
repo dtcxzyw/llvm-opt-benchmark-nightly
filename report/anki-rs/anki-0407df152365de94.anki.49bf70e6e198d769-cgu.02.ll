@@ -205,9 +205,9 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.5.0.insert.insert.i.i.i = or disjoint i56 %.sroa.6.0.insert.insert.i.i.i, %.sroa.5.0.insert.shift.i.i.i
   %.sroa.4.0.insert.ext.i.i.i = zext nneg i8 %i.f to i56
   %.sroa.4.0.insert.shift.i.i.i = shl nuw nsw i56 %.sroa.4.0.insert.ext.i.i.i, 8
+  %.sroa.4.0.insert.insert.i.i.i = or disjoint i56 %.sroa.5.0.insert.insert.i.i.i, %.sroa.4.0.insert.shift.i.i.i
   %.sroa.0.0.insert.ext.i.i.i = zext nneg i8 %i.e to i56
-  %.sroa.0.0.insert.mask.i.i.i = or disjoint i56 %.sroa.5.0.insert.insert.i.i.i, %.sroa.4.0.insert.shift.i.i.i
-  %.sroa.0.0.insert.insert.i.i.i = or disjoint i56 %.sroa.0.0.insert.mask.i.i.i, %.sroa.0.0.insert.ext.i.i.i
+  %.sroa.0.0.insert.insert.i.i.i = or disjoint i56 %.sroa.4.0.insert.insert.i.i.i, %.sroa.0.0.insert.ext.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   ret i56 %.sroa.0.0.insert.insert.i.i.i
 }

@@ -100,10 +100,10 @@ bb.b:                                             ; preds = %bb.a
   %i.t = icmp samesign ugt i32 %i.o, 131041
   %i.u = add nsw i32 %i.o, -131042
   %.0.i = select i1 %i.t, i32 %i.u, i32 %i.o      ; 3 uses
-  %i.v = icmp ugt i32 %.0.i, 65520
+  %i.v = icmp samesign ugt i32 %.0.i, 65520
   %i.w = add nsw i32 %.0.i, -65521
   %.1.i = select i1 %i.v, i32 %i.w, i32 %.0.i     ; 3 uses
-  %i.x = icmp ult i32 %.1.i, 65536
+  %i.x = icmp samesign ult i32 %.1.i, 65536
   br i1 %i.x, label %bb.d, label %bb.c, !prof !16, !nosanitize !15
 
 bb.c:                                             ; preds = %bb.b

@@ -205,7 +205,7 @@ bb.ae:                                            ; preds = %bb.n, %bb.ad
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #23
   %i.ek = icmp eq ptr %0, %.731
-  %or.cond = select i1 %.8, i1 true, i1 %i.ek
+  %or.cond = or i1 %i.ek, %.8
   br i1 %or.cond, label %.loopexit, label %.preheader
 
 .preheader:                                       ; preds = %bb.ae, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit48
