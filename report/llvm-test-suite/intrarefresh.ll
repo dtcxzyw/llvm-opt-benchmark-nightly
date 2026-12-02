@@ -106,7 +106,7 @@ target triple = "x86_64-pc-linux-gnu"
 ; Function Attrs: nounwind uwtable
 define dso_local void @RandomIntraInit(i32 noundef %0, i32 noundef %1, i32 noundef %2) local_unnamed_addr #0 !guid !109 {
 bb.a:
-  tail call void @srand(i32 noundef 1) #10
+  tail call void @srand(i32 noundef 1) #13
   %i.a = mul nsw i32 %1, %0                       ; 2 uses
   store i32 %i.a, ptr @NumberOfMBs, align 4, !tbaa !7
   store i32 %2, ptr @NumberIntraPerPicture, align 4, !tbaa !7
@@ -116,25 +116,25 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.b = sext i32 %i.a to i64
   %i.c = shl nsw i64 %i.b, 2
-  %i.d = tail call noalias ptr @malloc(i64 noundef %i.c) #11 ; 2 uses
+  %i.d = tail call noalias ptr @malloc(i64 noundef %i.c) #14 ; 2 uses
   store ptr %i.d, ptr @RefreshPattern, align 8, !tbaa !105
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  tail call void @no_mem_exit(ptr noundef nonnull @.str) #10
+  tail call void @no_mem_exit(ptr noundef nonnull @.str) #13
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %i.f = sext i32 %2 to i64
   %i.g = shl nsw i64 %i.f, 2
-  %i.h = tail call noalias ptr @malloc(i64 noundef %i.g) #11 ; 2 uses
+  %i.h = tail call noalias ptr @malloc(i64 noundef %i.g) #14 ; 2 uses
   store ptr %i.h, ptr @IntraMBs, align 8, !tbaa !105
   %i.i = icmp eq ptr %i.h, null
   br i1 %i.i, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
-  tail call void @no_mem_exit(ptr noundef nonnull @.str.1) #10
+  tail call void @no_mem_exit(ptr noundef nonnull @.str.1) #13
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
@@ -154,7 +154,7 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br label %bb.g
 
 bb.g:                                             ; preds = %.preheader, %bb.g
-  %i.o = tail call i32 @rand() #10
+  %i.o = tail call i32 @rand() #13
   %i.p = load i32, ptr @NumberOfMBs, align 4, !tbaa !7 ; 2 uses
   %i.q = srem i32 %i.o, %i.p
   %i.r = load ptr, ptr @RefreshPattern, align 8, !tbaa !105 ; 2 uses
@@ -192,36 +192,70 @@ declare void @no_mem_exit(ptr noundef) local_unnamed_addr #3
 declare i32 @rand() local_unnamed_addr #1
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local range(i32 0, 2) i32 @RandomIntra(i32 noundef %0) local_unnamed_addr #4 !guid !111 {
+define dso_local range(i32 0, 2) i32 @RandomIntra(i32 noundef %0) local_unnamed_addr #4 !guid !112 {
 bb.a:
-  %i.a = load i32, ptr @NumberIntraPerPicture, align 4, !tbaa !7 ; 2 uses
+  %i.a = load i32, ptr @NumberIntraPerPicture, align 4, !tbaa !7 ; 3 uses
   %i.b = icmp sgt i32 %i.a, 0
   br i1 %i.b, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.c = load ptr, ptr @IntraMBs, align 8, !tbaa !105
-  %wide.trip.count = zext nneg i32 %i.a to i64
+  %i.c = load ptr, ptr @IntraMBs, align 8, !tbaa !105 ; 4 uses
+  %wide.trip.count = zext nneg i32 %i.a to i64    ; 3 uses
+  %min.iters.check = icmp ult i32 %i.a, 4
+  br i1 %min.iters.check, label %scalar.ph.preheader, label %spec.load.check
+
+spec.load.check:                                  ; preds = %.lr.ph
+  %1 = tail call i1 @llvm.can.load.speculatively.p0(ptr %i.c, i64 16)
+  br i1 %1, label %vector.ph, label %scalar.ph.preheader
+
+vector.ph:                                        ; preds = %spec.load.check
+  %n.vec = and i64 %wide.trip.count, 2147483644   ; 3 uses
+  %broadcast.splatinsert = insertelement <4 x i32> poison, i32 %0, i64 0
+  %broadcast.splat = shufflevector <4 x i32> %broadcast.splatinsert, <4 x i32> poison, <4 x i32> zeroinitializer
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body.interim, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body.interim ] ; 3 uses
+  %2 = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %index
+  %3 = tail call <4 x i32> (ptr, i1, ...) @llvm.speculative.load.v4i32.p0(ptr %2, i1 false, ptr nonnull @speculativeLoadOracle, ptr %i.c, i32 %0, i64 %index, i64 4)
+  %4 = freeze <4 x i32> %3
+  %5 = icmp eq <4 x i32> %4, %broadcast.splat
+  %6 = bitcast <4 x i1> %5 to i4
+  %.not = icmp eq i4 %6, 0
+  br i1 %.not, label %vector.body.interim, label %._crit_edge
+
+vector.body.interim:                              ; preds = %vector.body
+  %index.next = add nuw i64 %index, 4             ; 2 uses
+  %7 = icmp eq i64 %index.next, %n.vec
+  br i1 %7, label %middle.block, label %vector.body, !llvm.loop !110
+
+middle.block:                                     ; preds = %vector.body.interim
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %spec.load.check, %.lr.ph, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %spec.load.check ], [ 0, %.lr.ph ], [ %n.vec, %middle.block ]
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.c
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
-  br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !110
+  br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !111
 
-bb.c:                                             ; preds = %.lr.ph, %bb.b
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 2 uses
+bb.c:                                             ; preds = %scalar.ph.preheader, %bb.b
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ %indvars.iv.ph, %scalar.ph.preheader ] ; 2 uses
   %i.d = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %indvars.iv
   %i.e = load i32, ptr %i.d, align 4, !tbaa !7
   %i.f = icmp eq i32 %i.e, %0
   br i1 %i.f, label %._crit_edge, label %bb.b
 
-._crit_edge:                                      ; preds = %bb.c, %bb.b, %bb.a
-  %.05 = phi i32 [ 0, %bb.a ], [ 0, %bb.b ], [ 1, %bb.c ]
+._crit_edge:                                      ; preds = %vector.body, %bb.c, %bb.b, %middle.block, %bb.a
+  %.05 = phi i32 [ 0, %bb.a ], [ 0, %middle.block ], [ 0, %bb.b ], [ 1, %bb.c ], [ 1, %vector.body ]
   ret i32 %.05
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define dso_local void @RandomIntraNewPicture() local_unnamed_addr #5 !guid !113 {
+define dso_local void @RandomIntraNewPicture() local_unnamed_addr #5 !guid !116 {
 bb.a:
   %i.a = load i32, ptr @NumberIntraPerPicture, align 4, !tbaa !7 ; 5 uses
   %i.b = load i32, ptr @WalkAround, align 4, !tbaa !7
@@ -265,7 +299,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.new
   %i.u = add nsw i32 %.056, 2                     ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
-  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %bb.b, !llvm.loop !112
+  br i1 %niter.ncmp.1, label %._crit_edge.loopexit.unr-lcssa, label %bb.b, !llvm.loop !115
 
 ._crit_edge.loopexit.unr-lcssa:                   ; preds = %bb.b
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -289,7 +323,7 @@ bb.b:                                             ; preds = %bb.b, %.lr.ph.new
 }
 
 ; Function Attrs: mustprogress nounwind willreturn memory(readwrite, target_mem: none) uwtable
-define dso_local void @RandomIntraUninit() local_unnamed_addr #6 !guid !114 {
+define dso_local void @RandomIntraUninit() local_unnamed_addr #6 !guid !117 {
 bb.a:
   %i.a = load i32, ptr @NumberIntraPerPicture, align 4, !tbaa !7
   %i.b = icmp sgt i32 %i.a, 0
@@ -297,9 +331,9 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.c = load ptr, ptr @RefreshPattern, align 8, !tbaa !105
-  tail call void @free(ptr noundef %i.c) #10
+  tail call void @free(ptr noundef %i.c) #13
   %i.d = load ptr, ptr @IntraMBs, align 8, !tbaa !105
-  tail call void @free(ptr noundef %i.d) #10
+  tail call void @free(ptr noundef %i.d) #13
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.b, %bb.a
@@ -312,8 +346,39 @@ declare void @free(ptr allocptr noundef captures(none)) local_unnamed_addr #7
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #8
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i1 @llvm.can.load.speculatively.p0(ptr, i64) #9
+
+; Function Attrs: mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read)
+define internal i64 @speculativeLoadOracle(ptr %0, i32 %1, i64 %iv.start, i64 %vf) #10 {
+oracle.entry:
+  br label %2
+
+2:                                                ; preds = %8, %oracle.entry
+  %index = phi i64 [ 0, %oracle.entry ], [ %index.next, %8 ] ; 3 uses
+  %3 = mul i64 %index, 1
+  %4 = add i64 %iv.start, %3
+  %5 = getelementptr inbounds nuw [4 x i8], ptr %0, i64 %4
+  %6 = load i32, ptr %5, align 4, !tbaa !7
+  %7 = icmp eq i32 %6, %1
+  br i1 %7, label %oracle.exit, label %8
+
+8:                                                ; preds = %2
+  %index.next = add nuw i64 %index, 1             ; 2 uses
+  %9 = icmp eq i64 %index.next, %vf
+  br i1 %9, label %oracle.exit, label %2
+
+oracle.exit:                                      ; preds = %8, %2
+  %lanes = add i64 %index, 1
+  %bytes = mul i64 %lanes, 4
+  ret i64 %bytes
+}
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <4 x i32> @llvm.speculative.load.v4i32.p0(ptr captures(none), i1 immarg, ...) #11
+
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #9
+declare void @llvm.assume(i1 noundef) #12
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -324,9 +389,12 @@ attributes #5 = { nofree norecurse nosync nounwind memory(readwrite, inaccessibl
 attributes #6 = { mustprogress nounwind willreturn memory(readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #7 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #8 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
-attributes #9 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #10 = { nounwind }
-attributes #11 = { nounwind allocsize(0) }
+attributes #9 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #10 = { mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read) "oracle-function" }
+attributes #11 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #12 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #13 = { nounwind }
+attributes #14 = { nounwind allocsize(0) }
 
 !llvm.module.flags = !{!0, !1, !2}
 !llvm.ident = !{!3}
@@ -442,9 +510,12 @@ attributes #11 = { nounwind allocsize(0) }
 !107 = distinct !{!107, !106}
 !108 = distinct !{!108, !106}
 !109 = !{i64 -7510712536429530010}
-!110 = distinct !{!110, !106}
-!111 = !{i64 -2857816740790451067}
-!112 = distinct !{!112, !106}
-!113 = !{i64 3736289870468753598}
-!114 = !{i64 4352143114355052083}
+!110 = distinct !{!110, !106, !113, !114}
+!111 = distinct !{!111, !106, !114, !113}
+!112 = !{i64 -2857816740790451067}
+!113 = !{!"llvm.loop.isvectorized", i32 1}
+!114 = !{!"llvm.loop.unroll.runtime.disable"}
+!115 = distinct !{!115, !106}
+!116 = !{i64 3736289870468753598}
+!117 = !{i64 4352143114355052083}
 end_hunk_0

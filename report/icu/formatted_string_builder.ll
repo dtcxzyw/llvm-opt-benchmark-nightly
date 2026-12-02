@@ -66,7 +66,7 @@ bb.e:                                             ; preds = %bb.c, %bb.b
   %i.g = landingpad { ptr, i32 }
           catch ptr null
   %i.h = extractvalue { ptr, i32 } %i.g, 0
-  tail call void @__clang_call_terminate(ptr %i.h) #13
+  tail call void @__clang_call_terminate(ptr %i.h) #16
   unreachable
 }
 
@@ -77,8 +77,8 @@ declare i32 @__gxx_personality_v0(...)
 ; Function Attrs: noinline noreturn nounwind uwtable
 define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #3 comdat {
 bb.a:
-  %i.a = tail call ptr @__cxa_begin_catch(ptr %0) #14 ; 0 uses
-  tail call void @_ZSt9terminatev() #13
+  %i.a = tail call ptr @__cxa_begin_catch(ptr %0) #17 ; 0 uses
+  tail call void @_ZSt9terminatev() #16
   unreachable
 }
 
@@ -133,8 +133,8 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 bb.e:                                             ; preds = %bb.d
   %i.n = zext nneg i32 %i.l to i64                ; 2 uses
   %i.o = shl nuw nsw i64 %i.n, 1
-  %i.p = tail call noalias ptr @uprv_malloc_78(i64 noundef %i.o) #15 ; 3 uses
-  %i.q = tail call noalias ptr @uprv_malloc_78(i64 noundef %i.n) #15 ; 3 uses
+  %i.p = tail call noalias ptr @uprv_malloc_78(i64 noundef %i.o) #18 ; 3 uses
+  %i.q = tail call noalias ptr @uprv_malloc_78(i64 noundef %i.n) #18 ; 3 uses
   %i.r = icmp ne ptr %i.p, null
   %i.s = icmp ne ptr %i.q, null
   %or.cond.not = select i1 %i.r, i1 %i.s, i1 false
@@ -143,7 +143,7 @@ bb.e:                                             ; preds = %bb.d
 bb.f:                                             ; preds = %bb.e
   tail call void @uprv_free_78(ptr noundef %i.p)
   tail call void @uprv_free_78(ptr noundef %i.q)
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   call void @_ZN6icu_7822FormattedStringBuilderC1Ev(ptr noundef nonnull align 8 dereferenceable(136) %2)
   %i.t = invoke noundef nonnull align 8 dereferenceable(136) ptr @_ZN6icu_7822FormattedStringBuilderaSERKS0_(ptr noundef nonnull align 8 dereferenceable(136) %0, ptr noundef nonnull align 8 dereferenceable(136) %2)
           to label %bb.h unwind label %bb.g       ; 0 uses
@@ -151,8 +151,8 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %bb.f
   %i.u = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN6icu_7822FormattedStringBuilderD1Ev(ptr noundef nonnull align 8 dead_on_return(136) dereferenceable(136) %2) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
+  call void @_ZN6icu_7822FormattedStringBuilderD1Ev(ptr noundef nonnull align 8 dead_on_return(136) dereferenceable(136) %2) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
   resume { ptr, i32 } %i.u
 
 .thread37:                                        ; preds = %bb.e
@@ -168,8 +168,8 @@ bb.g:                                             ; preds = %bb.f
   br label %_ZN12_GLOBAL__N_112uprv_memcpy2EPvPKvm.exit
 
 bb.h:                                             ; preds = %bb.f
-  call void @_ZN6icu_7822FormattedStringBuilderD1Ev(ptr noundef nonnull align 8 dead_on_return(136) dereferenceable(136) %2) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
+  call void @_ZN6icu_7822FormattedStringBuilderD1Ev(ptr noundef nonnull align 8 dead_on_return(136) dereferenceable(136) %2) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
   br label %bb.j
 
 bb.i:                                             ; preds = %bb.d
@@ -572,7 +572,7 @@ bb.a:
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 3 uses
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = select i1 %i.c, ptr %i.m, ptr %i.l       ; 4 uses
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #14
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17
   %i.o = getelementptr inbounds nuw i8, ptr %0, i64 132 ; 7 uses
   %i.p = load i32, ptr %i.o, align 4, !tbaa !12
   %i.q = call signext i8 @uprv_add32_overflow_78(i32 noundef %i.p, i32 noundef %2, ptr noundef nonnull %i.a)
@@ -601,8 +601,8 @@ bb.f:                                             ; preds = %bb.d
   %i.v = sdiv i32 %i.r, 2                         ; 2 uses
   %i.w = sext i32 %i.u to i64                     ; 2 uses
   %i.x = shl nsw i64 %i.w, 1
-  %i.y = call noalias ptr @uprv_malloc_78(i64 noundef %i.x) #15 ; 4 uses
-  %i.z = call noalias ptr @uprv_malloc_78(i64 noundef %i.w) #15 ; 4 uses
+  %i.y = call noalias ptr @uprv_malloc_78(i64 noundef %i.x) #18 ; 4 uses
+  %i.z = call noalias ptr @uprv_malloc_78(i64 noundef %i.w) #18 ; 4 uses
   %i.aa = icmp ne ptr %i.y, null
   %i.ab = icmp ne ptr %i.z, null
   %or.cond.not = select i1 %i.aa, i1 %i.ab, i1 false
@@ -754,7 +754,7 @@ _ZN12_GLOBAL__N_113uprv_memmove2EPvPKvm.exit95:   ; preds = %bb.r, %_ZN12_GLOBAL
 
 bb.s:                                             ; preds = %bb.m, %bb.e, %_ZN12_GLOBAL__N_113uprv_memmove2EPvPKvm.exit95, %bb.b
   %.2 = phi i32 [ -1, %bb.b ], [ -1, %bb.e ], [ %i.bz, %_ZN12_GLOBAL__N_113uprv_memmove2EPvPKvm.exit95 ], [ -1, %bb.m ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   ret i32 %.2
 }
 
@@ -801,14 +801,14 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.l = load ptr, ptr %2, align 8, !tbaa !29
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.l) #14, !srcloc !22
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.l) #17, !srcloc !22
   ret void
 
 bb.c:                                             ; preds = %bb.a
   %i.m = landingpad { ptr, i32 }
           cleanup
   %i.n = load ptr, ptr %2, align 8, !tbaa !29
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.n) #14, !srcloc !22
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr %i.n) #17, !srcloc !22
   resume { ptr, i32 } %i.m
 }
 
@@ -827,8 +827,8 @@ bb.a:
           to label %_ZN6icu_7813UnicodeString6appendENS_14ConstChar16PtrEi.exit unwind label %bb.b ; 0 uses
 
 _ZN6icu_7813UnicodeString6appendENS_14ConstChar16PtrEi.exit: ; preds = %bb.a
-  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str) #14, !srcloc !22
-  call void @llvm.lifetime.start.p0(ptr nonnull %2) #14
+  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str) #17, !srcloc !22
+  call void @llvm.lifetime.start.p0(ptr nonnull %2) #17
   %i.e = load i8, ptr %1, align 8, !tbaa !10, !range !13, !noalias !35, !noundef !14
   %i.f = trunc nuw i8 %i.e to i1
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -856,13 +856,13 @@ _ZNK6icu_7822FormattedStringBuilder15toUnicodeStringEv.exit: ; preds = %_ZN6icu_
           to label %_ZN6icu_7813UnicodeString6appendERKS0_.exit unwind label %bb.d ; 0 uses
 
 _ZN6icu_7813UnicodeString6appendERKS0_.exit:      ; preds = %_ZNK6icu_7822FormattedStringBuilder15toUnicodeStringEv.exit
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #17
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
   %i.y = invoke noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendEPKDsii(ptr noundef nonnull align 8 dereferenceable(64) %0, ptr noundef nonnull @.str.1, i32 noundef 0, i32 noundef -1)
           to label %_ZN6icu_7813UnicodeString6appendENS_14ConstChar16PtrEi.exit20 unwind label %bb.f ; 0 uses
 
 _ZN6icu_7813UnicodeString6appendENS_14ConstChar16PtrEi.exit20: ; preds = %_ZN6icu_7813UnicodeString6appendERKS0_.exit
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.1) #14, !srcloc !22
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.1) #17, !srcloc !22
   %i.z = load i32, ptr %i.n, align 4, !tbaa !12
   %i.aa = icmp sgt i32 %i.z, 0
   br i1 %i.aa, label %.lr.ph, label %._crit_edge
@@ -878,7 +878,7 @@ _ZN6icu_7813UnicodeString6appendENS_14ConstChar16PtrEi.exit20: ; preds = %_ZN6ic
 bb.b:                                             ; preds = %bb.a
   %i.ad = landingpad { ptr, i32 }
           cleanup
-  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str) #14, !srcloc !22
+  tail call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str) #17, !srcloc !22
   br label %bb.q
 
 bb.c:                                             ; preds = %_ZN6icu_7813UnicodeString6appendENS_14ConstChar16PtrEi.exit
@@ -889,18 +889,18 @@ bb.c:                                             ; preds = %_ZN6icu_7813Unicode
 bb.d:                                             ; preds = %_ZNK6icu_7822FormattedStringBuilder15toUnicodeStringEv.exit
   %i.af = landingpad { ptr, i32 }
           cleanup
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #14
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %2) #17
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
   %.pn = phi { ptr, i32 } [ %i.af, %bb.d ], [ %i.ae, %bb.c ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %2) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %2) #17
   br label %bb.q
 
 bb.f:                                             ; preds = %_ZN6icu_7813UnicodeString6appendERKS0_.exit
   %i.ag = landingpad { ptr, i32 }
           cleanup
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.1) #14, !srcloc !22
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.1) #17, !srcloc !22
   br label %bb.q
 
 bb.g:                                             ; preds = %.lr.ph, %bb.o
@@ -977,18 +977,18 @@ bb.o:                                             ; preds = %bb.m, %_ZN6icu_7813
   br i1 %i.bf, label %bb.g, label %._crit_edge, !llvm.loop !32
 
 _ZN6icu_7813UnicodeString6appendENS_14ConstChar16PtrEi.exit21: ; preds = %._crit_edge
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.2) #14, !srcloc !22
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.2) #17, !srcloc !22
   ret void
 
 bb.p:                                             ; preds = %._crit_edge
   %i.bg = landingpad { ptr, i32 }
           cleanup
-  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.2) #14, !srcloc !22
+  call void asm sideeffect "", "rm,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull @.str.2) #17, !srcloc !22
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.n, %bb.p, %bb.f, %bb.e, %bb.b
   %.pn17.pn = phi { ptr, i32 } [ %i.ad, %bb.b ], [ %i.bg, %bb.p ], [ %i.ag, %bb.f ], [ %.pn, %bb.e ], [ %i.bc, %bb.n ]
-  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %0) #14
+  call void @_ZN6icu_7813UnicodeStringD1Ev(ptr noundef nonnull align 8 dead_on_return(64) dereferenceable(64) %0) #17
   resume { ptr, i32 } %.pn17.pn
 }
 
@@ -1085,7 +1085,7 @@ bb.d:                                             ; preds = %bb.c
 define noundef zeroext i1 @_ZNK6icu_7822FormattedStringBuilder13containsFieldENS0_5FieldE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(136) %0, i8 %1) local_unnamed_addr #9 align 2 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 132
-  %i.b = load i32, ptr %i.a, align 4, !tbaa !12   ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !12   ; 3 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %.lr.ph, label %._crit_edge
 
@@ -1098,22 +1098,57 @@ bb.a:
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 128
   %i.j = load i32, ptr %i.i, align 8, !tbaa !11
   %i.k = sext i32 %i.j to i64
-  %wide.trip.count = zext nneg i32 %i.b to i64
-  %invariant.gep = getelementptr i8, ptr %i.h, i64 %i.k
+  %wide.trip.count = zext nneg i32 %i.b to i64    ; 3 uses
+  %invariant.gep = getelementptr i8, ptr %i.h, i64 %i.k ; 4 uses
+  %min.iters.check = icmp ult i32 %i.b, 16
+  br i1 %min.iters.check, label %scalar.ph.preheader, label %spec.load.check
+
+spec.load.check:                                  ; preds = %.lr.ph
+  %2 = tail call i1 @llvm.can.load.speculatively.p0(ptr %invariant.gep, i64 16)
+  br i1 %2, label %vector.ph, label %scalar.ph.preheader
+
+vector.ph:                                        ; preds = %spec.load.check
+  %n.vec = and i64 %wide.trip.count, 2147483632   ; 3 uses
+  %broadcast.splatinsert = insertelement <16 x i8> poison, i8 %1, i64 0
+  %broadcast.splat = shufflevector <16 x i8> %broadcast.splatinsert, <16 x i8> poison, <16 x i32> zeroinitializer
+  %broadcast.splat.fr = freeze <16 x i8> %broadcast.splat
+  br label %vector.body
+
+vector.body:                                      ; preds = %vector.body.interim, %vector.ph
+  %index = phi i64 [ 0, %vector.ph ], [ %index.next, %vector.body.interim ] ; 3 uses
+  %3 = getelementptr i8, ptr %invariant.gep, i64 %index
+  %4 = tail call <16 x i8> (ptr, i1, ...) @llvm.speculative.load.v16i8.p0(ptr %3, i1 false, ptr nonnull @speculativeLoadOracle, ptr %invariant.gep, i8 %1, i64 %index, i64 16)
+  %5 = freeze <16 x i8> %4
+  %6 = icmp eq <16 x i8> %broadcast.splat.fr, %5
+  %7 = bitcast <16 x i1> %6 to i16
+  %.not = icmp eq i16 %7, 0
+  br i1 %.not, label %vector.body.interim, label %._crit_edge
+
+vector.body.interim:                              ; preds = %vector.body
+  %index.next = add nuw i64 %index, 16            ; 2 uses
+  %8 = icmp eq i64 %index.next, %n.vec
+  br i1 %8, label %middle.block, label %vector.body, !llvm.loop !37
+
+middle.block:                                     ; preds = %vector.body.interim
+  %cmp.n = icmp eq i64 %n.vec, %wide.trip.count
+  br i1 %cmp.n, label %._crit_edge, label %scalar.ph.preheader
+
+scalar.ph.preheader:                              ; preds = %spec.load.check, %.lr.ph, %middle.block
+  %indvars.iv.ph = phi i64 [ 0, %spec.load.check ], [ 0, %.lr.ph ], [ %n.vec, %middle.block ]
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.b, %.lr.ph
-  %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.b ] ; 2 uses
+bb.b:                                             ; preds = %scalar.ph.preheader, %bb.b
+  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.b ], [ %indvars.iv.ph, %scalar.ph.preheader ] ; 2 uses
   %gep = getelementptr i8, ptr %invariant.gep, i64 %indvars.iv
   %.sroa.0.0.copyload.i = load i8, ptr %gep, align 1, !tbaa !15
   %i.l = icmp eq i8 %1, %.sroa.0.0.copyload.i     ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   %or.cond = select i1 %i.l, i1 true, i1 %exitcond.not
-  br i1 %or.cond, label %._crit_edge, label %bb.b, !llvm.loop !37
+  br i1 %or.cond, label %._crit_edge, label %bb.b, !llvm.loop !38
 
-._crit_edge:                                      ; preds = %bb.b, %bb.a
-  %.lcssa = phi i1 [ false, %bb.a ], [ %i.l, %bb.b ]
+._crit_edge:                                      ; preds = %vector.body, %bb.b, %middle.block, %bb.a
+  %.lcssa = phi i1 [ false, %bb.a ], [ false, %middle.block ], [ %i.l, %bb.b ], [ true, %vector.body ]
   ret i1 %.lcssa
 }
 
@@ -1123,6 +1158,37 @@ declare void @llvm.memmove.p0.p0.i64(ptr writeonly captures(none), ptr readonly 
 declare noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendEPKDsii(ptr noundef nonnull align 8 dereferenceable(64), ptr noundef, i32 noundef, i32 noundef) local_unnamed_addr #2
 
 declare noundef nonnull align 8 dereferenceable(64) ptr @_ZN6icu_7813UnicodeString8doAppendERKS0_ii(ptr noundef nonnull align 8 dereferenceable(64), ptr noundef nonnull align 8 dereferenceable(64), i32 noundef, i32 noundef) local_unnamed_addr #2
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare i1 @llvm.can.load.speculatively.p0(ptr, i64) #13
+
+; Function Attrs: mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read)
+define internal i64 @speculativeLoadOracle(ptr %invariant.gep, i8 %0, i64 %iv.start, i64 %vf) #14 {
+oracle.entry:
+  br label %1
+
+1:                                                ; preds = %7, %oracle.entry
+  %index = phi i64 [ 0, %oracle.entry ], [ %index.next, %7 ] ; 3 uses
+  %2 = mul i64 %index, 1
+  %3 = add i64 %iv.start, %2
+  %4 = getelementptr i8, ptr %invariant.gep, i64 %3
+  %5 = load i8, ptr %4, align 1, !tbaa !15
+  %6 = icmp eq i8 %0, %5
+  br i1 %6, label %oracle.exit, label %7
+
+7:                                                ; preds = %1
+  %index.next = add nuw i64 %index, 1             ; 2 uses
+  %8 = icmp eq i64 %index.next, %vf
+  br i1 %8, label %oracle.exit, label %1
+
+oracle.exit:                                      ; preds = %7, %1
+  %lanes = add i64 %index, 1
+  %bytes = mul i64 %lanes, 1
+  ret i64 %bytes
+}
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: read)
+declare <16 x i8> @llvm.speculative.load.v16i8.p0(ptr captures(none), i1 immarg, ...) #15
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: write) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -1137,9 +1203,12 @@ attributes #9 = { mustprogress nofree norecurse nosync nounwind willreturn memor
 attributes #10 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: readwrite) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #11 = { mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #12 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #13 = { noreturn nounwind }
-attributes #14 = { nounwind }
-attributes #15 = { allocsize(0) }
+attributes #13 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #14 = { mustprogress noinline nosync nounwind optnone willreturn memory(argmem: read) "oracle-function" }
+attributes #15 = { nocallback nofree nosync nounwind willreturn memory(argmem: read) }
+attributes #16 = { noreturn nounwind }
+attributes #17 = { nounwind }
+attributes #18 = { allocsize(0) }
 
 !llvm.module.flags = !{!0, !1}
 !llvm.ident = !{!2}
@@ -1182,5 +1251,8 @@ attributes #15 = { allocsize(0) }
 !34 = !{!33, !33, i64 0}
 !35 = !{!31}
 !36 = distinct !{!36, !21}
-!37 = distinct !{!37, !21}
+!37 = distinct !{!37, !21, !39, !40}
+!38 = distinct !{!38, !21, !40, !39}
+!39 = !{!"llvm.loop.isvectorized", i32 1}
+!40 = !{!"llvm.loop.unroll.runtime.disable"}
 end_hunk_1
