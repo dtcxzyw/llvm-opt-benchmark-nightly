@@ -202,6 +202,7 @@ bb.c:                                             ; preds = %.split6
   %i.e = trunc nuw nsw i128 %i.d to i32           ; 3 uses
   %i.f = icmp samesign ugt i32 %i.e, 99999        ; 2 uses
   %i.g = udiv i32 %i.e, 100000
+  %.sroa.017.0.i = select i1 %i.f, i32 5, i32 0
   %.sroa.011.0.i = select i1 %i.f, i32 %i.g, i32 %i.e ; 4 uses
   %i.h = add nuw nsw i32 %.sroa.011.0.i, 393206
   %i.i = add nuw nsw i32 %.sroa.011.0.i, 524188
@@ -211,8 +212,8 @@ bb.c:                                             ; preds = %.split6
   %i.m = and i32 %i.k, %i.l
   %i.n = xor i32 %i.j, %i.m
   %i.o = lshr i32 %i.n, 17
-  %2 = select i1 %i.f, i32 37, i32 32
-  %3 = add nuw nsw i32 %i.o, %2
+  %2 = add nuw nsw i32 %i.o, %.sroa.017.0.i
+  %3 = or disjoint i32 %2, 32
   br label %_RNvNtNtNtCshzWfHUSfYae_4core3num3imp9int_log109u128_impl.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -509,6 +510,7 @@ bb.c:                                             ; preds = %.split8
   %i.g = trunc nuw nsw i128 %i.f to i32           ; 3 uses
   %i.h = icmp samesign ugt i32 %i.g, 99999        ; 2 uses
   %i.i = udiv i32 %i.g, 100000
+  %.sroa.017.0.i = select i1 %i.h, i32 5, i32 0
   %.sroa.011.0.i = select i1 %i.h, i32 %i.i, i32 %i.g ; 4 uses
   %i.j = add nuw nsw i32 %.sroa.011.0.i, 393206
   %i.k = add nuw nsw i32 %.sroa.011.0.i, 524188
@@ -518,8 +520,8 @@ bb.c:                                             ; preds = %.split8
   %i.o = and i32 %i.m, %i.n
   %i.p = xor i32 %i.l, %i.o
   %i.q = lshr i32 %i.p, 17
-  %2 = select i1 %i.h, i32 37, i32 32
-  %i.r = add nuw nsw i32 %i.q, %2
+  %2 = add nuw nsw i32 %i.q, %.sroa.017.0.i
+  %i.r = add nuw nsw i32 %2, 32
   br label %_RNvNtNtNtCshzWfHUSfYae_4core3num3imp9int_log109u128_impl.exit
 
 bb.d:                                             ; preds = %bb.b

@@ -202,7 +202,8 @@ bb.bg:                                            ; preds = %bb.bf, %bb.be
 bb.bh:                                            ; preds = %bb.bg
   %i.ev = load ptr, ptr %6, align 16, !tbaa !92
   %i.ew = call noundef zeroext i1 @_ZNK16OpenColorIO_v2_510ColorSpace6isDataEv(ptr noundef nonnull align 8 dereferenceable(8) %i.ev) #22
-  %i.ex = or i1 %i.eu, %i.ew                      ; 3 uses
+  %i.ex = or i1 %i.eu, %i.ew
+  %50 = zext i1 %i.ex to i8                       ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #22
   %i.ey = getelementptr inbounds nuw i8, ptr %1, i64 40
   call void @llvm.experimental.noalias.scope.decl(metadata !94)
@@ -268,8 +269,8 @@ bb.bm:                                            ; preds = %_ZN16OpenColorIO_v2
   %i.fv = load double, ptr %i.fu, align 8
   %i.fw = fcmp ogt double %i.fv, 0.000000e+00
   %or.cond5 = select i1 %or.cond, i1 true, i1 %i.fw
+  %spec.select = select i1 %or.cond5, i8 1, i8 %50
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #22
-  %50 = or i1 %i.ex, %or.cond5
   br label %bb.br
 
 bb.bn:                                            ; preds = %bb.au, %.noexc.i161, %bb.aw
@@ -296,7 +297,7 @@ bb.bq:                                            ; preds = %_ZN16OpenColorIO_v2
   br label %bb.oq
 
 bb.br:                                            ; preds = %_ZN16OpenColorIO_v2_514DynamicPtrCastIKNS_15MatrixTransformENS_9TransformEEESt10shared_ptrIT_ERKS4_IT0_E.exit.thread571, %bb.bm, %_ZN16OpenColorIO_v2_514DynamicPtrCastIKNS_15MatrixTransformENS_9TransformEEESt10shared_ptrIT_ERKS4_IT0_E.exit
-  %.140 = phi i1 [ %50, %bb.bm ], [ %i.ex, %_ZN16OpenColorIO_v2_514DynamicPtrCastIKNS_15MatrixTransformENS_9TransformEEESt10shared_ptrIT_ERKS4_IT0_E.exit ], [ %i.ex, %_ZN16OpenColorIO_v2_514DynamicPtrCastIKNS_15MatrixTransformENS_9TransformEEESt10shared_ptrIT_ERKS4_IT0_E.exit.thread571 ]
+  %.140 = phi i8 [ %spec.select, %bb.bm ], [ %50, %_ZN16OpenColorIO_v2_514DynamicPtrCastIKNS_15MatrixTransformENS_9TransformEEESt10shared_ptrIT_ERKS4_IT0_E.exit ], [ %50, %_ZN16OpenColorIO_v2_514DynamicPtrCastIKNS_15MatrixTransformENS_9TransformEEESt10shared_ptrIT_ERKS4_IT0_E.exit.thread571 ]
   %i.gb = getelementptr inbounds nuw i8, ptr %17, i64 8
   %i.gc = load ptr, ptr %i.gb, align 8, !tbaa !22 ; 8 uses
   %.not.i.i169 = icmp eq ptr %i.gc, null
@@ -351,7 +352,7 @@ _ZNSt12__shared_ptrIKN16OpenColorIO_v2_515MatrixTransformELN9__gnu_cxx12_Lock_po
   br label %bb.by
 
 bb.by:                                            ; preds = %bb.bg, %_ZNSt12__shared_ptrIKN16OpenColorIO_v2_515MatrixTransformELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
-  %.2 = phi i1 [ %.140, %_ZNSt12__shared_ptrIKN16OpenColorIO_v2_515MatrixTransformELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit ], [ false, %bb.bg ] ; 6 uses
+  %.2 = phi i8 [ %.140, %_ZNSt12__shared_ptrIKN16OpenColorIO_v2_515MatrixTransformELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit ], [ 0, %bb.bg ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #22
   %i.gs = getelementptr inbounds nuw i8, ptr %18, i64 16 ; 7 uses
   store ptr %i.gs, ptr %18, align 8, !tbaa !18
@@ -754,7 +755,8 @@ bb.dv:                                            ; preds = %bb.du, %bb.do
   br label %bb.fj
 
 bb.dw:                                            ; preds = %_ZNSt10shared_ptrIKN16OpenColorIO_v2_510ColorSpaceEEaSERKS3_.exit
-  br i1 %.2, label %bb.et, label %bb.dx
+  %51 = trunc nuw i8 %.2 to i1
+  br i1 %51, label %bb.et, label %bb.dx
 
 bb.dx:                                            ; preds = %bb.dw
   call void @llvm.lifetime.start.p0(ptr nonnull %28) #22
@@ -1157,7 +1159,8 @@ bb.hi:                                            ; preds = %bb.hh, %bb.hb
   br label %bb.iw
 
 bb.hj:                                            ; preds = %_ZNSt10shared_ptrIKN16OpenColorIO_v2_510ColorSpaceEEaSERKS3_.exit248
-  br i1 %.2, label %bb.ig, label %bb.hk
+  %52 = trunc nuw i8 %.2 to i1
+  br i1 %52, label %bb.ig, label %bb.hk
 
 bb.hk:                                            ; preds = %bb.hj
   call void @llvm.lifetime.start.p0(ptr nonnull %38) #22
@@ -1560,9 +1563,9 @@ bb.jr:                                            ; preds = %_ZSt20dynamic_point
 bb.js:                                            ; preds = %bb.jo
   %i.yo = getelementptr inbounds nuw i8, ptr %1, i64 88
   %i.yp = load i8, ptr %i.yo, align 8, !tbaa !47, !range !52, !noundef !53
-  %51 = trunc nuw i8 %i.yp to i1
-  %or.cond7 = select i1 %51, i1 true, i1 %.2
-  br i1 %or.cond7, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit, label %bb.jt
+  %53 = or i8 %i.yp, %.2
+  %or.cond7.not = icmp eq i8 %53, 0
+  br i1 %or.cond7.not, label %bb.jt, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
 
 bb.jt:                                            ; preds = %bb.js
   %i.yq = load ptr, ptr %4, align 16, !tbaa !58
@@ -1585,7 +1588,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %b
 bb.jv:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
   %i.yz = load ptr, ptr %19, align 16, !tbaa !92
   %i.za = call noundef ptr @_ZNK16OpenColorIO_v2_510ColorSpace7getNameEv(ptr noundef nonnull align 8 dereferenceable(8) %i.yz) #22 ; 2 uses
-  br i1 %.2, label %bb.jx, label %bb.jw
+  %54 = trunc nuw i8 %.2 to i1                    ; 2 uses
+  br i1 %54, label %bb.jx, label %bb.jw
 
 bb.jw:                                            ; preds = %bb.jv
   %i.zb = load ptr, ptr %43, align 8, !tbaa !55
@@ -1625,7 +1629,7 @@ bb.kc:                                            ; preds = %bb.kb
 
 bb.kd:                                            ; preds = %bb.kc
   %i.zj = load ptr, ptr %44, align 16, !tbaa !114
-  invoke void @_ZN16OpenColorIO_v2_513LookTransform27setSkipColorSpaceConversionEb(ptr noundef nonnull align 8 dereferenceable(16) %i.zj, i1 noundef zeroext %.2)
+  invoke void @_ZN16OpenColorIO_v2_513LookTransform27setSkipColorSpaceConversionEb(ptr noundef nonnull align 8 dereferenceable(16) %i.zj, i1 noundef zeroext %54)
           to label %bb.ke unwind label %bb.kx
 
 bb.ke:                                            ; preds = %bb.kd
@@ -1872,9 +1876,10 @@ bb.lj:                                            ; preds = %_ZN9__gnu_cxx27__ex
   br label %_ZNSt12__shared_ptrIN16OpenColorIO_v2_59TransformELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit322
 
 _ZNSt12__shared_ptrIN16OpenColorIO_v2_59TransformELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit322: ; preds = %bb.lj, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i320, %bb.lf, %_ZNSt10shared_ptrIN16OpenColorIO_v2_59TransformEEC2ERKS2_.exit317, %bb.kz
+  %55 = trunc nuw i8 %.2 to i1
   %i.acl = load ptr, ptr %16, align 8
   %i.acm = icmp ne ptr %i.acl, null
-  %or.cond447 = select i1 %.2, i1 %i.acm, i1 false
+  %or.cond447 = select i1 %55, i1 %i.acm, i1 false
   br i1 %or.cond447, label %_ZNSt12__shared_ptrIN16OpenColorIO_v2_59TransformELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit329, label %bb.lk
 
 bb.lk:                                            ; preds = %_ZNSt12__shared_ptrIN16OpenColorIO_v2_59TransformELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit322

@@ -205,20 +205,21 @@ bb.a:
   %i.j = insertelement <8 x i8> %i.i, i8 %i.c, i64 5
   %i.k = insertelement <8 x i8> %i.j, i8 %3, i64 6
   %i.l = insertelement <8 x i8> %i.k, i8 %i.d, i64 7
-  %6 = icmp ugt <8 x i8> %i.l, <i8 -97, i8 9, i8 -97, i8 9, i8 -97, i8 9, i8 -97, i8 9>
-  %7 = icmp ult i8 %4, -96
-  %i.m = and i8 %4, 14
-  %8 = icmp samesign ult i8 %i.m, 10
-  %9 = icmp ult i8 %5, -96
-  %10 = bitcast <8 x i1> %6 to i8
-  %11 = icmp eq i8 %10, 0
-  %op.rdx.not37 = and i1 %11, %9
-  %.not35 = and i1 %op.rdx.not37, %7
-  %op.rdx28.not = select i1 %.not35, i1 %8, i1 false
-  %12 = and i8 %5, 14
-  %13 = icmp samesign ult i8 %12, 10
-  %narrow = select i1 %op.rdx28.not, i1 %13, i1 false
-  %.0 = zext i1 %narrow to i16
+  %6 = icmp ult <8 x i8> %i.l, <i8 -96, i8 10, i8 -96, i8 10, i8 -96, i8 10, i8 -96, i8 10> ; 2 uses
+  %7 = and i8 %4, 14
+  %i.m = and i8 %5, 14
+  %8 = insertelement <4 x i8> poison, i8 %4, i64 0
+  %9 = insertelement <4 x i8> %8, i8 %7, i64 1
+  %10 = insertelement <4 x i8> %9, i8 %5, i64 2
+  %11 = insertelement <4 x i8> %10, i8 %i.m, i64 3
+  %12 = icmp ult <4 x i8> %11, <i8 -96, i8 10, i8 -96, i8 10>
+  %13 = shufflevector <8 x i1> %6, <8 x i1> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 3>
+  %rdx.op = select <4 x i1> %13, <4 x i1> %12, <4 x i1> zeroinitializer
+  %14 = shufflevector <4 x i1> %rdx.op, <4 x i1> poison, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 poison, i32 poison, i32 poison, i32 poison>
+  %15 = shufflevector <8 x i1> %14, <8 x i1> %6, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 12, i32 13, i32 14, i32 15>
+  %16 = bitcast <8 x i1> %15 to i8
+  %17 = icmp eq i8 %16, -1
+  %.0 = zext i1 %17 to i16
   ret i16 %.0
 }
 

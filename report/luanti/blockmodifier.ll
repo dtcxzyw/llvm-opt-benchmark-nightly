@@ -205,15 +205,18 @@ bb.h:                                             ; preds = %bb.g, %.thread322
   br label %.preheader
 
 .preheader:                                       ; preds = %.preheader370, %bb.bc
-  %indvars.iv503 = phi i64 [ 0, %.preheader370 ], [ %indvars.iv.next504, %bb.bc ] ; 5 uses
+  %indvars.iv508 = phi i64 [ 0, %.preheader370 ], [ %indvars.iv.next504, %bb.bc ] ; 6 uses
+  %indvars.iv503 = phi i64 [ -1, %.preheader370 ], [ %indvars.iv.next, %bb.bc ] ; 2 uses
   %.1114463 = phi i32 [ %.0113466, %.preheader370 ], [ %.8.ph, %bb.bc ]
   %.1122462 = phi i8 [ %.0121465, %.preheader370 ], [ %.3124, %bb.bc ]
-  %sext.i = shl nuw nsw i64 %indvars.iv503, 4
+  %sext.i = shl nuw nsw i64 %indvars.iv508, 4
   %i.au = add nuw nsw i64 %sext.i, %i.aq
-  %indvars.iv.next504 = add nuw nsw i64 %indvars.iv503, 1 ; 3 uses
-  %5 = trunc i64 %indvars.iv503 to i16
-  %6 = add i16 %5, -1
-  %i.av = trunc nuw nsw i64 %indvars.iv503 to i16
+  %indvars.iv.next504 = add nuw nsw i64 %indvars.iv508, 1 ; 3 uses
+  %5 = trunc nuw nsw i64 %indvars.iv.next504 to i32
+  %6 = trunc i64 %indvars.iv508 to i32
+  %7 = add i32 %6, -1
+  %.not142418 = icmp sgt i32 %7, %5
+  %i.av = trunc nuw nsw i64 %indvars.iv508 to i16
   br label %_ZN8MapBlock14getNodeNoCheckEN4core8vector3dIsEE.exit
 
 _ZN8MapBlock14getNodeNoCheckEN4core8vector3dIsEE.exit: ; preds = %.preheader, %.loopexit
@@ -458,6 +461,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.dx = add i32 %i.dw, -1
   %.not140425 = icmp slt i32 %i.dv, %i.dx
   %.sroa.0276.0.insert.ext279 = and i32 %.sroa.0.0.copyload.i.i, 65535
+  %brmerge = select i1 %.not140425, i1 true, i1 %.not142418
   br label %bb.ab
 
 bb.ab:                                            ; preds = %.lr.ph454, %select.unfold
@@ -496,7 +500,7 @@ bb.ad:                                            ; preds = %bb.ac
   br i1 %or.cond.not, label %.thread338, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
-  br i1 %.not140425, label %._crit_edge431, label %.lr.ph422
+  br i1 %brmerge, label %._crit_edge431, label %.lr.ph422
 
 .lr.ph422:                                        ; preds = %bb.ae, %._crit_edge423.split
   %indvars.iv485.a = phi i64 [ %indvars.iv.next486.a, %._crit_edge423.split ], [ %indvars.iv, %bb.ae ] ; 4 uses
@@ -506,15 +510,14 @@ bb.ae:                                            ; preds = %bb.ad
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph422, %._crit_edge
+  %indvars.iv485 = phi i64 [ %indvars.iv503, %.lr.ph422 ], [ %indvars.iv.next486, %._crit_edge ] ; 5 uses
   %.1126420 = phi i8 [ %.0125428, %.lr.ph422 ], [ %.5130, %._crit_edge ]
-  %storemerge141419 = phi i16 [ %6, %.lr.ph422 ], [ %10, %._crit_edge ] ; 4 uses
-  %7 = zext i16 %storemerge141419 to i64          ; 2 uses
-  %i.eu = icmp eq i64 %indvars.iv503, %7
+  %i.eu = icmp eq i64 %indvars.iv485, %indvars.iv508
   %or.cond362 = and i1 %i.es, %i.eu
-  %8 = or i16 %storemerge141419, %i.et
-  %sext.i156 = shl nuw i64 %7, 48
-  %9 = ashr exact i64 %sext.i156, 44
-  %invariant.op = add i64 %indvars.iv485.a, %9
+  %8 = trunc nsw i64 %indvars.iv485 to i16        ; 2 uses
+  %9 = or i16 %8, %i.et
+  %10 = shl nuw nsw i64 %indvars.iv485, 4
+  %invariant.op = add nsw i64 %10, %indvars.iv485.a
   br label %bb.af
 
 bb.af:                                            ; preds = %.lr.ph, %.thread335
@@ -526,7 +529,7 @@ bb.af:                                            ; preds = %.lr.ph, %.thread335
   br i1 %or.cond363, label %.thread335, label %_ZNK4core8vector3dIsEeqERKS1_.exit.thread
 
 _ZNK4core8vector3dIsEeqERKS1_.exit.thread:        ; preds = %bb.af
-  %i.ex = or i16 %8, %storemerge143413
+  %i.ex = or i16 %9, %storemerge143413
   %i.ey = icmp ult i16 %i.ex, 16
   br i1 %i.ey, label %_ZN8MapBlock14getNodeNoCheckEN4core8vector3dIsEE.exit159, label %bb.ag
 
@@ -536,7 +539,7 @@ _ZN8MapBlock14getNodeNoCheckEN4core8vector3dIsEE.exit159: ; preds = %_ZNK4core8v
   %i.fb = trunc nuw i8 %i.fa to i1
   %i.fc = shl nuw nsw i16 %storemerge143413, 8
   %i.fd = zext nneg i16 %i.fc to i64
-  %.reass = add i64 %invariant.op, %i.fd
+  %.reass = add nsw i64 %invariant.op, %i.fd
   %i.fe = and i64 %.reass, 4294967295
   %i.ff = select i1 %i.fb, i64 0, i64 %i.fe
   %i.fg = getelementptr inbounds nuw [4 x i8], ptr %i.ez, i64 %i.ff
@@ -551,7 +554,7 @@ bb.ag:                                            ; preds = %_ZNK4core8vector3dI
   %.sroa.5.0.extract.shift223 = lshr i48 %.sroa.0.0.copyload.i160, 32
   %.sroa.5.0.extract.trunc224 = trunc nuw i48 %.sroa.5.0.extract.shift223 to i16
   %i.fh = add i16 %i.et, %.sroa.0222.0.extract.trunc
-  %i.fi = add i16 %storemerge141419, %.sroa.4.0.extract.trunc
+  %i.fi = add i16 %8, %.sroa.4.0.extract.trunc
   %i.fj = add i16 %storemerge143413, %.sroa.5.0.extract.trunc224
   %.sroa.3.0.insert.ext.i161 = zext i16 %i.fj to i48
   %.sroa.3.0.insert.shift.i162 = shl nuw i48 %.sroa.3.0.insert.ext.i161, 32
@@ -792,9 +795,8 @@ _ZSt4findIN9__gnu_cxx17__normal_iteratorIPtSt6vectorItSaItEEEEtET_S7_S7_RKT0_.ex
   br i1 %.not144, label %._crit_edge, label %bb.af, !llvm.loop !335
 
 ._crit_edge:                                      ; preds = %.thread335
-  %10 = add nsw i16 %storemerge141419, 1          ; 2 uses
-  %11 = sext i16 %10 to i64
-  %.not142 = icmp slt i64 %indvars.iv.next504, %11
+  %indvars.iv.next486 = add nsw i64 %indvars.iv485, 1
+  %.not142 = icmp slt i64 %indvars.iv508, %indvars.iv485
   br i1 %.not142, label %._crit_edge423.split, label %.lr.ph, !llvm.loop !336
 
 ._crit_edge423.split:                             ; preds = %._crit_edge
@@ -878,6 +880,7 @@ select.unfold:                                    ; preds = %_ZSt4findIN9__gnu_c
   br i1 %exitcond.not, label %bb.bc, label %_ZN8MapBlock14getNodeNoCheckEN4core8vector3dIsEE.exit, !llvm.loop !338
 
 bb.bc:                                            ; preds = %.loopexit
+  %indvars.iv.next = add nsw i64 %indvars.iv503, 1
   %exitcond505.not = icmp eq i64 %indvars.iv.next504, 16
   br i1 %exitcond505.not, label %bb.bd, label %.preheader, !llvm.loop !339
 

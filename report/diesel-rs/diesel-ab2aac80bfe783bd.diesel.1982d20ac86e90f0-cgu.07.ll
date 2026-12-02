@@ -205,6 +205,7 @@ _RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeINtNtCscI6d9CVNmLh_4core6option6O
   %.sroa.3.0.i.i.i = phi ptr [ @58, %bb.r ], [ %i.ae, %bb.n ]
   %.sroa.0.0.i.i.i = phi ptr [ %i.aj, %bb.r ], [ %i.t, %bb.n ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
+  %2 = ptrtoint ptr %.sroa.3.0.i.i.i to i64
   br label %bb.w
 
 bb.u:                                             ; preds = %bb.o, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e
@@ -229,9 +230,10 @@ bb.v:                                             ; preds = %.body.i
           to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtNtNtCsjRvGck33osM_6diesel2pg10connection3row5PgRowECs2bNgeUs5Jlc_6diesel.exit.i unwind label %bb.z, !noalias !1775
 
 bb.w:                                             ; preds = %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtB8_16FromStaticSqlRowINtNtBa_9sql_types8NullableNtB2o_4TextENtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB32_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i, %bb.l
-  %.sroa.15.1.ph.i = phi ptr [ %.sroa.3.0.i.i.i, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtB8_16FromStaticSqlRowINtNtBa_9sql_types8NullableNtB2o_4TextENtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB32_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i ], [ @38, %bb.l ]
+  %.sroa.15.1.ph.i = phi i64 [ %2, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtB8_16FromStaticSqlRowINtNtBa_9sql_types8NullableNtB2o_4TextENtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB32_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i ], [ ptrtoint (ptr @38 to i64), %bb.l ] ; 2 uses
   %.sroa.950.1.ph.i = phi ptr [ %.sroa.0.0.i.i.i, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtB8_16FromStaticSqlRowINtNtBa_9sql_types8NullableNtB2o_4TextENtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB32_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i ], [ inttoptr (i64 1 to ptr), %bb.l ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !1776
+  %3 = inttoptr i64 %.sroa.15.1.ph.i to ptr
   br label %bb.x
 
 _RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i: ; preds = %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.i.i, %.noexc42.i
@@ -244,17 +246,17 @@ _RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6opt
   br label %bb.x
 
 bb.x:                                             ; preds = %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i, %bb.w
+  %.sroa.9.064.i = phi i64 [ %.sroa.15.1.ph.i, %bb.w ], [ %.sroa.15.1.i, %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i ]
   %.sroa.512.sroa.0.0.i = phi ptr [ %.sroa.950.1.ph.i, %bb.w ], [ %i.at, %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i ]
   %.sroa.010.0.i = phi i64 [ -9223372036854775805, %bb.w ], [ -1, %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i ]
-  %.sroa.512.sroa.5.0.i = phi ptr [ %.sroa.15.1.ph.i, %bb.w ], [ %.sroa.950.1.i, %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i ]
-  %.sroa.512.sroa.6.0.i = phi i64 [ undef, %bb.w ], [ %.sroa.15.1.i, %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i ]
+  %.sroa.512.sroa.5.0.i = phi ptr [ %3, %bb.w ], [ %.sroa.950.1.i, %_RNvXs0_NtNtCsjRvGck33osM_6diesel10type_impls6optionINtNtCscI6d9CVNmLh_4core6option6OptionNtNtCs40k4W9msRzi_5alloc6string6StringEINtNtB9_11deserialize7FromSqlINtNtB9_9sql_types8NullableNtB2y_4TextENtNtNtB9_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i ]
   store i64 %.sroa.010.0.i, ptr %0, align 8, !alias.scope !1773
   %.sroa.512.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.512.sroa.0.0.i, ptr %.sroa.512.0..sroa_idx13.i, align 8, !alias.scope !1773
   %.sroa.512.sroa.5.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.512.sroa.5.0.i, ptr %.sroa.512.sroa.5.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1773
   %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 %.sroa.512.sroa.6.0.i, ptr %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1773
+  store i64 %.sroa.9.064.i, ptr %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1773
   call void @llvm.experimental.noalias.scope.decl(metadata !1798)
   call void @llvm.experimental.noalias.scope.decl(metadata !1799)
   call void @llvm.experimental.noalias.scope.decl(metadata !1800)
@@ -533,7 +535,7 @@ bb.m:                                             ; preds = %_RNvYNtNtCs40k4W9ms
   %i.aj = load i128, ptr %i.a, align 16, !noalias !1870, !noundef !6
   %i.ak = icmp eq i128 %i.aj, -163709168045336727173992277504286119362
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !1870
-  br i1 %i.ak, label %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a, label %bb.n, !prof !16
+  br i1 %i.ak, label %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i, label %bb.n, !prof !16
 
 bb.n:                                             ; preds = %bb.m
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !1870
@@ -562,7 +564,7 @@ bb.p:                                             ; preds = %bb.o
 bb.q:                                             ; preds = %.noexc46.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.al, ptr noundef nonnull align 8 dereferenceable(40) %i.c, i64 40, i1 false), !noalias !1872
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !1870
-  br label %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a
+  br label %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i
 
 bb.r:                                             ; preds = %_RNvYNtNtCs40k4W9msRzi_5alloc6string6StringINtNtCsjRvGck33osM_6diesel11deserialize7FromSqlNtNtBJ_9sql_types4TextNtNtNtBJ_2pg7backend2PgE17from_nullable_sqlCs2bNgeUs5Jlc_6diesel.exit.thread.i.i
   %i.ao = landingpad { ptr, i32 }
@@ -575,6 +577,12 @@ bb.s:                                             ; preds = %bb.r
           filter [0 x ptr] zeroinitializer        ; 0 uses
   call void @_RNvNtCscI6d9CVNmLh_4core9panicking16panic_in_cleanup() #36, !noalias !1871
   unreachable
+
+_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i: ; preds = %bb.q, %bb.m
+  %.sroa.3.0.i.i.i = phi ptr [ @58, %bb.q ], [ %i.af, %bb.m ]
+  %.sroa.0.0.i.i.i = phi ptr [ %i.al, %bb.q ], [ %i.ag, %bb.m ]
+  %2 = ptrtoint ptr %.sroa.3.0.i.i.i to i64
+  br label %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a
 
 bb.t:                                             ; preds = %bb.n, %bb.i, %bb.h, %bb.g, %bb.f, %bb.e
   %i.aq = landingpad { ptr, i32 }
@@ -597,11 +605,12 @@ bb.u:                                             ; preds = %.body.i
   invoke void @_RNvMs6_NtCs40k4W9msRzi_5alloc2rcINtB5_2RcNtNtNtNtCsjRvGck33osM_6diesel2pg10connection6result8PgResultE9drop_slowBL_(ptr noalias noundef nonnull align 8 dereferenceable(16) %i.k)
           to label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtNtNtCsjRvGck33osM_6diesel2pg10connection3row5PgRowECs2bNgeUs5Jlc_6diesel.exit.i unwind label %bb.y, !noalias !1856
 
-_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a: ; preds = %bb.q, %bb.m, %bb.l
-  %.sroa.16.0.ph.i = phi ptr [ @38, %bb.l ], [ @58, %bb.q ], [ %i.af, %bb.m ]
-  %.sroa.950.0.ph.i = phi ptr [ inttoptr (i64 1 to ptr), %bb.l ], [ %i.al, %bb.q ], [ %i.ag, %bb.m ]
+_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a: ; preds = %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i, %bb.l
+  %.sroa.16.0.ph.i = phi i64 [ %2, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i ], [ ptrtoint (ptr @38 to i64), %bb.l ] ; 2 uses
+  %.sroa.950.0.ph.i = phi ptr [ %.sroa.0.0.i.i.i, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i ], [ inttoptr (i64 1 to ptr), %bb.l ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !1857
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
+  %3 = inttoptr i64 %.sroa.16.0.ph.i to ptr
   br label %bb.w
 
 bb.v:                                             ; preds = %bb.k, %bb.j
@@ -614,17 +623,17 @@ bb.v:                                             ; preds = %bb.k, %bb.j
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a
+  %.sroa.9.064.i = phi i64 [ %.sroa.16.0.ph.i, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a ], [ %i.w, %bb.v ]
   %.sroa.512.sroa.0.0.i = phi ptr [ %.sroa.950.0.ph.i, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a ], [ %i.av, %bb.v ]
   %.sroa.010.0.i = phi i64 [ -9223372036854775805, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a ], [ -1, %bb.v ]
-  %.sroa.512.sroa.5.0.i = phi ptr [ %.sroa.16.0.ph.i, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a ], [ %i.ad, %bb.v ]
-  %.sroa.512.sroa.6.0.i = phi i64 [ undef, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a ], [ %i.w, %bb.v ]
+  %.sroa.512.sroa.5.0.i = phi ptr [ %3, %_RNCINvXs2_NtCsjRvGck33osM_6diesel11deserializeNtNtCs40k4W9msRzi_5alloc6string6StringINtB8_16FromStaticSqlRowNtNtBa_9sql_types4TextNtNtNtBa_2pg7backend2PgE14build_from_rowNtNtNtB28_10connection3row5PgRowE0Cs2bNgeUs5Jlc_6diesel.exit.i.i.a ], [ %i.ad, %bb.v ]
   store i64 %.sroa.010.0.i, ptr %0, align 8, !alias.scope !1854
   %.sroa.512.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.512.sroa.0.0.i, ptr %.sroa.512.0..sroa_idx13.i, align 8, !alias.scope !1854
   %.sroa.512.sroa.5.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.512.sroa.5.0.i, ptr %.sroa.512.sroa.5.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1854
   %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 %.sroa.512.sroa.6.0.i, ptr %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1854
+  store i64 %.sroa.9.064.i, ptr %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1854
   call void @llvm.experimental.noalias.scope.decl(metadata !1879)
   call void @llvm.experimental.noalias.scope.decl(metadata !1880)
   call void @llvm.experimental.noalias.scope.decl(metadata !1881)
@@ -973,7 +982,7 @@ bb.a:
   %i.h = alloca [32 x i8], align 8                ; 8 uses
   %i.i = alloca [24 x i8], align 8                ; 6 uses
   %i.j = alloca [32 x i8], align 8                ; 6 uses
-  %i.k = alloca [32 x i8], align 8                ; 10 uses
+  %i.k = alloca [32 x i8], align 8                ; 9 uses
   %i.l = alloca [16 x i8], align 8                ; 8 uses
   %i.m = alloca [32 x i8], align 8                ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
@@ -1033,8 +1042,7 @@ bb.f:                                             ; preds = %.noexc41.i
 
 .noexc.thread.i:                                  ; preds = %.noexc41.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j), !noalias !2002
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !2002
-  br label %bb.ab
+  br label %3
 
 bb.g:                                             ; preds = %bb.f
   call void @llvm.experimental.noalias.scope.decl(metadata !2004), !noalias !2005
@@ -1229,9 +1237,9 @@ bb.y:                                             ; preds = %bb.x
   %.sroa.3.0.i.i.i = phi ptr [ @58, %bb.r ], [ %i.ah, %bb.n ], [ %i.ah, %bb.o ]
   %.sroa.0.0.i.i.i = phi ptr [ %i.an, %bb.r ], [ %i.ai, %bb.n ], [ %i.ai, %bb.o ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g), !noalias !2002
+  %2 = ptrtoint ptr %.sroa.3.0.i.i.i to i64
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !2002
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !2002
-  br label %bb.ab
+  br label %3
 
 bb.z:                                             ; preds = %bb.w, %bb.o, %.noexc6.i.i, %bb.e
   %i.bj = landingpad { ptr, i32 }
@@ -1243,24 +1251,31 @@ bb.z:                                             ; preds = %bb.w, %bb.o, %.noex
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtNtNtNtCsjRvGck33osM_6diesel5mysql10connection4stmt8iterator8MysqlRowECs2bNgeUs5Jlc_6diesel(ptr noalias noundef align 8 dereferenceable(16) %i.l) #35
           to label %common.resume.i unwind label %bb.ah, !noalias !2001
 
+3:                                                ; preds = %.noexc.i, %.noexc.thread.i
+  %.sroa.946.154.i = phi ptr [ inttoptr (i64 1 to ptr), %.noexc.thread.i ], [ %.sroa.0.0.i.i.i, %.noexc.i ]
+  %.sroa.16.152.i = phi i64 [ ptrtoint (ptr @38 to i64), %.noexc.thread.i ], [ %2, %.noexc.i ] ; 2 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !2002
+  %4 = inttoptr i64 %.sroa.16.152.i to ptr
+  br label %bb.ab
+
 bb.aa:                                            ; preds = %bb.w, %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !2002
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !2002
   %i.bk = inttoptr i64 %i.ac to ptr
   br label %bb.ab
 
-bb.ab:                                            ; preds = %bb.aa, %.noexc.i, %.noexc.thread.i
-  %.sroa.512.sroa.0.0.i = phi ptr [ %i.bk, %bb.aa ], [ inttoptr (i64 1 to ptr), %.noexc.thread.i ], [ %.sroa.0.0.i.i.i, %.noexc.i ]
-  %.sroa.010.0.i = phi i64 [ -1, %bb.aa ], [ -9223372036854775805, %.noexc.thread.i ], [ -9223372036854775805, %.noexc.i ]
-  %.sroa.512.sroa.5.0.i = phi ptr [ %i.af, %bb.aa ], [ @38, %.noexc.thread.i ], [ %.sroa.3.0.i.i.i, %.noexc.i ]
-  %.sroa.512.sroa.6.0.i = phi i64 [ %i.y, %bb.aa ], [ undef, %.noexc.thread.i ], [ undef, %.noexc.i ]
+bb.ab:                                            ; preds = %bb.aa, %3
+  %.sroa.9.067.i = phi i64 [ %.sroa.16.152.i, %3 ], [ %i.y, %bb.aa ]
+  %.sroa.512.sroa.0.0.i = phi ptr [ %.sroa.946.154.i, %3 ], [ %i.bk, %bb.aa ]
+  %.sroa.010.0.i = phi i64 [ -9223372036854775805, %3 ], [ -1, %bb.aa ]
+  %.sroa.512.sroa.5.0.i = phi ptr [ %4, %3 ], [ %i.af, %bb.aa ]
   store i64 %.sroa.010.0.i, ptr %0, align 8, !alias.scope !1999
   %.sroa.512.0..sroa_idx13.i = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.512.sroa.0.0.i, ptr %.sroa.512.0..sroa_idx13.i, align 8, !alias.scope !1999
   %.sroa.512.sroa.5.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.512.sroa.5.0.i, ptr %.sroa.512.sroa.5.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1999
   %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store i64 %.sroa.512.sroa.6.0.i, ptr %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1999
+  store i64 %.sroa.9.067.i, ptr %.sroa.512.sroa.6.0..sroa.512.0..sroa_idx13.sroa_idx.i, align 8, !alias.scope !1999
   call void @llvm.experimental.noalias.scope.decl(metadata !2037)
   call void @llvm.experimental.noalias.scope.decl(metadata !2038)
   call void @llvm.experimental.noalias.scope.decl(metadata !2039)

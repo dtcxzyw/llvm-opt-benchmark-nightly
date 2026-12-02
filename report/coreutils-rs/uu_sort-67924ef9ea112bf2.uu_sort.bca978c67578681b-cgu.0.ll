@@ -205,6 +205,7 @@ bb.eu:                                            ; preds = %bb.ed, %bb.ep, %_RI
 .thread:                                          ; preds = %bb.b, %..thread.loopexit_crit_edge, %bb.et
   %.sroa.527.0.copyload = phi i64 [ %i.du, %bb.et ], [ 0, %..thread.loopexit_crit_edge ], [ 0, %bb.b ] ; 3 uses
   %.sroa.426.0.copyload = phi ptr [ %i.dv, %bb.et ], [ %.sroa.426.0.copyload.pre.pre, %..thread.loopexit_crit_edge ], [ %i.dv, %bb.b ] ; 6 uses
+  %.sroa.6.037 = phi ptr [ @151, %bb.et ], [ null, %..thread.loopexit_crit_edge ], [ null, %bb.b ] ; 4 uses
   %.sroa.0.0 = phi ptr [ %i.rk, %bb.et ], [ null, %..thread.loopexit_crit_edge ], [ null, %bb.b ] ; 4 uses
   %.sroa.025.0.copyload = load i64, ptr %i.aj, align 8 ; 2 uses
   %i.rn = load i64, ptr %0, align 8, !range !32, !noundef !11
@@ -431,6 +432,7 @@ _RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5box
   br i1 %.not.i7, label %_RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit, label %bb.fh
 
 bb.fh:                                            ; preds = %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.037) ]
   %i.ty = icmp eq ptr %i.tv, null
   br i1 %i.ty, label %_RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit, label %bb.fi
 
@@ -458,7 +460,7 @@ _RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9All
 
 _RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit: ; preds = %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit, %bb.fh, %bb.fk, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i
   %.sroa.0.013.i = phi ptr [ %i.tv, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit ], [ %.sroa.0.0, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i ], [ %.sroa.0.0, %bb.fk ], [ %.sroa.0.0, %bb.fh ]
-  %.sroa.3.012.i = phi ptr [ %i.tx, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit ], [ @151, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i ], [ @151, %bb.fk ], [ @151, %bb.fh ]
+  %.sroa.3.012.i = phi ptr [ %i.tx, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit ], [ %.sroa.6.037, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i ], [ %.sroa.6.037, %bb.fk ], [ %.sroa.6.037, %bb.fh ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.426.0.copyload) ]
   %i.uf = icmp eq i64 %.sroa.025.0.copyload, 0
   br i1 %i.uf, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecNtNtCsgcf5BHVXlUt_7uu_sort5merge13MergeableFileEEB1c_.exit, label %bb.fl
@@ -861,6 +863,7 @@ bb.eu:                                            ; preds = %bb.ed, %bb.ep, %_RI
 .thread:                                          ; preds = %bb.b, %..thread.loopexit_crit_edge, %bb.et
   %.sroa.527.0.copyload = phi i64 [ %i.du, %bb.et ], [ 0, %..thread.loopexit_crit_edge ], [ 0, %bb.b ] ; 3 uses
   %.sroa.426.0.copyload = phi ptr [ %i.dv, %bb.et ], [ %.sroa.426.0.copyload.pre.pre, %..thread.loopexit_crit_edge ], [ %i.dv, %bb.b ] ; 6 uses
+  %.sroa.6.037 = phi ptr [ @151, %bb.et ], [ null, %..thread.loopexit_crit_edge ], [ null, %bb.b ] ; 4 uses
   %.sroa.0.0 = phi ptr [ %i.rk, %bb.et ], [ null, %..thread.loopexit_crit_edge ], [ null, %bb.b ] ; 4 uses
   %.sroa.025.0.copyload = load i64, ptr %i.aj, align 8 ; 2 uses
   %i.rn = load i64, ptr %0, align 8, !range !32, !noundef !11
@@ -1087,6 +1090,7 @@ _RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5box
   br i1 %.not.i7, label %_RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit, label %bb.fh
 
 bb.fh:                                            ; preds = %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.037) ]
   %i.ty = icmp eq ptr %i.tv, null
   br i1 %i.ty, label %_RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit, label %bb.fi
 
@@ -1114,7 +1118,7 @@ _RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9All
 
 _RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit: ; preds = %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit, %bb.fh, %bb.fk, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i
   %.sroa.0.013.i = phi ptr [ %i.tv, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit ], [ %.sroa.0.0, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i ], [ %.sroa.0.0, %bb.fk ], [ %.sroa.0.0, %bb.fh ]
-  %.sroa.3.012.i = phi ptr [ %i.tx, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit ], [ @151, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i ], [ @151, %bb.fk ], [ @151, %bb.fh ]
+  %.sroa.3.012.i = phi ptr [ %i.tx, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit ], [ %.sroa.6.037, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i ], [ %.sroa.6.037, %bb.fk ], [ %.sroa.6.037, %bb.fh ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.426.0.copyload) ]
   %i.uf = icmp eq i64 %.sroa.025.0.copyload, 0
   br i1 %i.uf, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecNtNtCsgcf5BHVXlUt_7uu_sort5merge13MergeableFileEEB1c_.exit, label %bb.fl
@@ -1517,6 +1521,7 @@ bb.ag:                                            ; preds = %_RINvNtCs6JMX4GRUq9
 .thread.i:                                        ; preds = %bb.b, %..thread.loopexit_crit_edge.i, %bb.af
   %.sroa.523.0.copyload.i = phi i64 [ %i.z, %bb.af ], [ 0, %..thread.loopexit_crit_edge.i ], [ 0, %bb.b ] ; 3 uses
   %.sroa.422.0.copyload.i = phi ptr [ %i.aa, %bb.af ], [ %.sroa.422.0.copyload.pre.pre.i, %..thread.loopexit_crit_edge.i ], [ %i.aa, %bb.b ] ; 6 uses
+  %.sroa.6.033.i = phi ptr [ @151, %bb.af ], [ null, %..thread.loopexit_crit_edge.i ], [ null, %bb.b ] ; 4 uses
   %.sroa.0.0.i = phi ptr [ %i.db, %bb.af ], [ null, %..thread.loopexit_crit_edge.i ], [ null, %bb.b ] ; 4 uses
   %.sroa.021.0.copyload.i = load i64, ptr %i.l, align 8, !alias.scope !12415 ; 2 uses
   %i.de = load i64, ptr %0, align 8, !range !32, !alias.scope !12415, !noundef !11
@@ -1743,6 +1748,7 @@ _RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5box
   br i1 %.not.i6.i, label %_RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit.i, label %bb.at
 
 bb.at:                                            ; preds = %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit.i
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.033.i) ]
   %i.fp = icmp eq ptr %i.fm, null
   br i1 %i.fp, label %_RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit.i, label %bb.au
 
@@ -1770,7 +1776,7 @@ _RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9All
 
 _RINvMNtCs6JMX4GRUq9U_4core6resultINtB3_6ResultuINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EE3anduECsgcf5BHVXlUt_7uu_sort.exit.i: ; preds = %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i, %bb.aw, %bb.at, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit.i
   %.sroa.0.013.i.i = phi ptr [ %i.fm, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit.i ], [ %.sroa.0.0.i, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i ], [ %.sroa.0.0.i, %bb.aw ], [ %.sroa.0.0.i, %bb.at ]
-  %.sroa.3.012.i.i = phi ptr [ %i.fo, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit.i ], [ @151, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i ], [ @151, %bb.aw ], [ @151, %bb.at ]
+  %.sroa.3.012.i.i = phi ptr [ %i.fo, %_RNvMNtCs6JMX4GRUq9U_4core6resultINtB2_6ResultIBv_uINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEIBN_DNtNtB4_3any3AnyNtNtB4_6marker4SendEL_EE6unwrapCsgcf5BHVXlUt_7uu_sort.exit.i ], [ %.sroa.6.033.i, %_RNvXs_NtCs7tKScEop1B6_5alloc5allocNtB4_6GlobalNtNtCs6JMX4GRUq9U_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i ], [ %.sroa.6.033.i, %bb.aw ], [ %.sroa.6.033.i, %bb.at ]
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.422.0.copyload.i) ]
   %i.fw = icmp eq i64 %.sroa.021.0.copyload.i, 0
   br i1 %i.fw, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecNtNtCsgcf5BHVXlUt_7uu_sort5merge13MergeableFileEEB1c_.exit.i, label %bb.ax

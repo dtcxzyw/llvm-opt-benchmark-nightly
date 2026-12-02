@@ -205,11 +205,32 @@ _Unpickler_ReadImpl.exit.i269:                    ; preds = %bb.dx
 
 calc_binsize.exit.i:                              ; preds = %_Unpickler_ReadImpl.exit.i269, %.critedge.i282
   %storemerge.i270 = phi i64 [ 8, %_Unpickler_ReadImpl.exit.i269 ], [ %i.nm, %.critedge.i282 ]
-  %.041.i = phi ptr [ %i.nt, %_Unpickler_ReadImpl.exit.i269 ], [ %i.nl, %.critedge.i282 ]
+  %.041.i = phi ptr [ %i.nt, %_Unpickler_ReadImpl.exit.i269 ], [ %i.nl, %.critedge.i282 ] ; 5 uses
   store i64 %storemerge.i270, ptr %i.as, align 8, !tbaa !329
-  %2 = load i64, ptr %.041.i, align 1             ; 2 uses
-  %..0.i.i = call range(i64 -1, -9223372036854775808) i64 @llvm.smax.i64(i64 %2, i64 -1) ; 3 uses
-  %i.nu = icmp slt i64 %2, 0
+  %2 = load i32, ptr %.041.i, align 1
+  %3 = zext i32 %2 to i64
+  %4 = getelementptr i8, ptr %.041.i, i64 4
+  %5 = load i8, ptr %4, align 1, !tbaa !301
+  %6 = zext i8 %5 to i64
+  %7 = shl nuw nsw i64 %6, 32
+  %8 = or disjoint i64 %7, %3
+  %9 = getelementptr i8, ptr %.041.i, i64 5
+  %10 = load i8, ptr %9, align 1, !tbaa !301
+  %11 = zext i8 %10 to i64
+  %12 = shl nuw nsw i64 %11, 40
+  %13 = or disjoint i64 %8, %12
+  %14 = getelementptr i8, ptr %.041.i, i64 6
+  %15 = load i8, ptr %14, align 1, !tbaa !301
+  %16 = zext i8 %15 to i64
+  %17 = shl nuw nsw i64 %16, 48
+  %18 = or disjoint i64 %13, %17
+  %19 = getelementptr i8, ptr %.041.i, i64 7
+  %20 = load i8, ptr %19, align 1, !tbaa !301
+  %21 = zext i8 %20 to i64
+  %22 = shl nuw i64 %21, 56                       ; 2 uses
+  %23 = or disjoint i64 %18, %22
+  %..0.i.i = call range(i64 -1, -9223372036854775808) i64 @llvm.smax.i64(i64 %23, i64 -1) ; 3 uses
+  %i.nu = icmp slt i64 %22, 0
   br i1 %i.nu, label %bb.dz, label %bb.ea
 
 bb.dz:                                            ; preds = %calc_binsize.exit.i
@@ -612,11 +633,32 @@ _Unpickler_ReadImpl.exit.i658:                    ; preds = %bb.wb
 
 calc_binsize.exit.i659:                           ; preds = %_Unpickler_ReadImpl.exit.i658, %.critedge.i666
   %i.bwq = phi i64 [ 8, %_Unpickler_ReadImpl.exit.i658 ], [ %i.bwi, %.critedge.i666 ] ; 4 uses
-  %.029.i = phi ptr [ %i.bwp, %_Unpickler_ReadImpl.exit.i658 ], [ %i.bwh, %.critedge.i666 ]
+  %.029.i = phi ptr [ %i.bwp, %_Unpickler_ReadImpl.exit.i658 ], [ %i.bwh, %.critedge.i666 ] ; 5 uses
   store i64 %i.bwq, ptr %i.as, align 8, !tbaa !329
-  %3 = load i64, ptr %.029.i, align 1             ; 3 uses
-  %..0.i.i660 = call range(i64 -1, -9223372036854775808) i64 @llvm.smax.i64(i64 %3, i64 -1) ; 6 uses
-  %i.bwr = icmp slt i64 %3, 0
+  %24 = load i32, ptr %.029.i, align 1
+  %25 = zext i32 %24 to i64
+  %26 = getelementptr i8, ptr %.029.i, i64 4
+  %27 = load i8, ptr %26, align 1, !tbaa !301
+  %28 = zext i8 %27 to i64
+  %29 = shl nuw nsw i64 %28, 32
+  %30 = or disjoint i64 %29, %25
+  %31 = getelementptr i8, ptr %.029.i, i64 5
+  %32 = load i8, ptr %31, align 1, !tbaa !301
+  %33 = zext i8 %32 to i64
+  %34 = shl nuw nsw i64 %33, 40
+  %35 = or disjoint i64 %30, %34
+  %36 = getelementptr i8, ptr %.029.i, i64 6
+  %37 = load i8, ptr %36, align 1, !tbaa !301
+  %38 = zext i8 %37 to i64
+  %39 = shl nuw nsw i64 %38, 48
+  %40 = or disjoint i64 %35, %39
+  %41 = getelementptr i8, ptr %.029.i, i64 7
+  %42 = load i8, ptr %41, align 1, !tbaa !301
+  %43 = zext i8 %42 to i64
+  %44 = shl nuw i64 %43, 56                       ; 2 uses
+  %45 = or disjoint i64 %40, %44                  ; 2 uses
+  %..0.i.i660 = call range(i64 -1, -9223372036854775808) i64 @llvm.smax.i64(i64 %45, i64 -1) ; 6 uses
+  %i.bwr = icmp slt i64 %44, 0
   br i1 %i.bwr, label %bb.wd, label %bb.we
 
 bb.wd:                                            ; preds = %calc_binsize.exit.i659
@@ -660,8 +702,8 @@ bb.wj:                                            ; preds = %bb.wh
   br i1 %i.bxc, label %load_binint.exit.thread, label %bb.wk
 
 bb.wk:                                            ; preds = %bb.wj
-  %4 = icmp samesign ugt i64 %3, %i.bxb
-  br i1 %4, label %bb.wl, label %load_frame.exit
+  %46 = icmp sgt i64 %45, %i.bxb
+  br i1 %46, label %bb.wl, label %load_frame.exit
 
 bb.wl:                                            ; preds = %bb.wk
   %.val.i26.i = load ptr, ptr %i.av, align 8, !tbaa !276
@@ -1064,7 +1106,7 @@ bb.n:                                             ; preds = %bb.m
   %i.av = load i8, ptr %i.au, align 1, !tbaa !301
   %i.aw = zext i8 %i.av to i64
   %i.ax = shl nuw nsw i64 %i.aw, 40
-  %i.ay = or i64 %i.ax, %i.at                     ; 2 uses
+  %i.ay = or disjoint i64 %i.ax, %i.at            ; 2 uses
   %exitcond.not.i.5 = icmp eq i32 %2, 6
   br i1 %exitcond.not.i.5, label %calc_binsize.exit, label %bb.o
 
@@ -1073,7 +1115,7 @@ bb.o:                                             ; preds = %bb.n
   %i.ba = load i8, ptr %i.az, align 1, !tbaa !301
   %i.bb = zext i8 %i.ba to i64
   %i.bc = shl nuw nsw i64 %i.bb, 48
-  %i.bd = or i64 %i.bc, %i.ay                     ; 2 uses
+  %i.bd = or disjoint i64 %i.bc, %i.ay            ; 2 uses
   %exitcond.not.i.6 = icmp eq i32 %2, 7
   br i1 %exitcond.not.i.6, label %calc_binsize.exit, label %bb.p
 
@@ -1082,7 +1124,7 @@ bb.p:                                             ; preds = %bb.o
   %i.bf = load i8, ptr %i.be, align 1, !tbaa !301
   %i.bg = zext i8 %i.bf to i64
   %i.bh = shl nuw i64 %i.bg, 56
-  %i.bi = or i64 %i.bh, %i.bd
+  %i.bi = or disjoint i64 %i.bh, %i.bd
   br label %calc_binsize.exit
 
 calc_binsize.exit:                                ; preds = %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i
@@ -1485,7 +1527,7 @@ bb.n:                                             ; preds = %bb.m
   %i.aw = load i8, ptr %i.av, align 1, !tbaa !301
   %i.ax = zext i8 %i.aw to i64
   %i.ay = shl nuw nsw i64 %i.ax, 40
-  %i.az = or i64 %i.ay, %i.au                     ; 2 uses
+  %i.az = or disjoint i64 %i.ay, %i.au            ; 2 uses
   %exitcond.not.i.5 = icmp eq i32 %2, 6
   br i1 %exitcond.not.i.5, label %calc_binsize.exit, label %bb.o
 
@@ -1494,7 +1536,7 @@ bb.o:                                             ; preds = %bb.n
   %i.bb = load i8, ptr %i.ba, align 1, !tbaa !301
   %i.bc = zext i8 %i.bb to i64
   %i.bd = shl nuw nsw i64 %i.bc, 48
-  %i.be = or i64 %i.bd, %i.az                     ; 2 uses
+  %i.be = or disjoint i64 %i.bd, %i.az            ; 2 uses
   %exitcond.not.i.6 = icmp eq i32 %2, 7
   br i1 %exitcond.not.i.6, label %calc_binsize.exit, label %bb.p
 
@@ -1503,7 +1545,7 @@ bb.p:                                             ; preds = %bb.o
   %i.bg = load i8, ptr %i.bf, align 1, !tbaa !301
   %i.bh = zext i8 %i.bg to i64
   %i.bi = shl nuw i64 %i.bh, 56
-  %i.bj = or i64 %i.bi, %i.be
+  %i.bj = or disjoint i64 %i.bi, %i.be
   br label %calc_binsize.exit
 
 calc_binsize.exit:                                ; preds = %bb.p, %bb.o, %bb.n, %bb.m, %bb.l, %bb.k, %bb.j, %bb.i
