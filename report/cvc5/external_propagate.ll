@@ -1,0 +1,669 @@
+Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/cvc5/original/external_propagate?download=true
+inline.NumInlined: 562
+inline.NumDeleted: 273
+loop-unroll.NumCompletelyUnrolled: 1
+loop-unroll.NumRuntimeUnrolled: 2
+loop-unroll.NumUnrolled: 3
+begin_hunk_0_@_ZN7CaDiCaL8Internal16add_observed_varEi:bb.a
+  ret void
+}
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
+
+declare void @_ZN7CaDiCaL8Internal9backtrackEi(ptr noundef nonnull align 8 dereferenceable(5704), i32 noundef) local_unnamed_addr #2
+
+; Function Attrs: mustprogress uwtable
+define void @_ZN7CaDiCaL8Internal19remove_observed_varEi(ptr noundef nonnull align 8 dereferenceable(5704) %0, i32 noundef %1) local_unnamed_addr #0 align 2 {
+bb.a:
+  %i.a = tail call noundef i32 @llvm.abs.i32(i32 %1, i1 true)
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 472 ; 2 uses
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !157
+  %i.d = zext nneg i32 %i.a to i64                ; 5 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %i.c, i64 %i.d
+  %i.f = load i8, ptr %i.e, align 1, !tbaa !158   ; 2 uses
+  %.not.i = icmp eq i8 %i.f, 0
+  br i1 %.not.i, label %_ZN7CaDiCaL8Internal5fixedEi.exit, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 712
+  %i.h = load ptr, ptr %i.g, align 8, !tbaa !160
+  %i.i = getelementptr inbounds nuw [16 x i8], ptr %i.h, i64 %i.d
+  %i.j = load i32, ptr %i.i, align 8, !tbaa !162
+  %.not9.i = icmp eq i32 %i.j, 0
+  br label %_ZN7CaDiCaL8Internal5fixedEi.exit
+
+_ZN7CaDiCaL8Internal5fixedEi.exit:                ; preds = %bb.a, %bb.b
+  %.0.i = phi i1 [ false, %bb.a ], [ %.not9.i, %bb.b ]
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 324
+  %i.l = load i32, ptr %i.k, align 4
+  %.not7 = icmp eq i32 %i.l, 0
+  %or.cond = select i1 %.0.i, i1 true, i1 %.not7
+  br i1 %or.cond, label %bb.d, label %bb.c
+
+bb.c:                                             ; preds = %_ZN7CaDiCaL8Internal5fixedEi.exit
+  tail call void @_ZN7CaDiCaL8Internal9backtrackEi(ptr noundef nonnull align 8 dereferenceable(5704) %0, i32 noundef 0)
+  %.pre = load ptr, ptr %i.b, align 8, !tbaa !157
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 %i.d
+  %.pre17 = load i8, ptr %.phi.trans.insert, align 1, !tbaa !158
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.c, %_ZN7CaDiCaL8Internal5fixedEi.exit
+  %i.m = phi i8 [ %.pre17, %bb.c ], [ %i.f, %_ZN7CaDiCaL8Internal5fixedEi.exit ]
+  %i.n = getelementptr inbounds nuw i8, ptr %0, i64 552
+  %i.o = load ptr, ptr %i.n, align 8, !tbaa !13
+  %i.p = getelementptr inbounds nuw [4 x i8], ptr %i.o, i64 %i.d ; 2 uses
+  %.not.i10 = icmp eq i8 %i.m, 0
+  br i1 %.not.i10, label %.critedge, label %_ZN7CaDiCaL8Internal5fixedEi.exit15
+
+_ZN7CaDiCaL8Internal5fixedEi.exit15:              ; preds = %bb.d
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 712
+  %i.r = load ptr, ptr %i.q, align 8, !tbaa !160
+  %i.s = getelementptr inbounds nuw [16 x i8], ptr %i.r, i64 %i.d
+  %i.t = load i32, ptr %i.s, align 8, !tbaa !162
+  %.not9.i11.not = icmp eq i32 %i.t, 0
+  br i1 %.not9.i11.not, label %.sink.split, label %.critedge
+
+.critedge:                                        ; preds = %bb.d, %_ZN7CaDiCaL8Internal5fixedEi.exit15
+  %i.u = load i32, ptr %i.p, align 4, !tbaa !14   ; 2 uses
+  %.not9 = icmp eq i32 %i.u, -1
+  br i1 %.not9, label %bb.f, label %bb.e
+
+bb.e:                                             ; preds = %.critedge
+  %i.v = add i32 %i.u, -1
+  br label %.sink.split
+
+.sink.split:                                      ; preds = %_ZN7CaDiCaL8Internal5fixedEi.exit15, %bb.e
+  %.sink = phi i32 [ %i.v, %bb.e ], [ 0, %_ZN7CaDiCaL8Internal5fixedEi.exit15 ]
+  store i32 %.sink, ptr %i.p, align 4, !tbaa !14
+  br label %bb.f
+
+bb.f:                                             ; preds = %.sink.split, %.critedge
+  ret void
+}
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
+define noundef zeroext i1 @_ZNK7CaDiCaL8Internal8observedEi(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(5704) %0, i32 noundef %1) local_unnamed_addr #3 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 552
+  %i.b = tail call noundef i32 @llvm.abs.i32(i32 %1, i1 true)
+  %i.c = zext nneg i32 %i.b to i64
+  %i.d = load ptr, ptr %i.a, align 8, !tbaa !13
+  %i.e = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %i.c
+  %i.f = load i32, ptr %i.e, align 4, !tbaa !14
+  %i.g = icmp ne i32 %i.f, 0
+  ret i1 %i.g
+}
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
+define void @_ZN7CaDiCaL8Internal19set_tainted_literalEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(5704) %0) local_unnamed_addr #4 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 3524
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !224
+  %.not = icmp eq i32 %i.b, 0
+  br i1 %.not, label %.loopexit, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 5688
+  %i.d = load ptr, ptr %i.c, align 8, !tbaa !225, !nonnull !163, !align !226
+  %i.e = load i32, ptr %i.d, align 4, !tbaa !14   ; 2 uses
+  %.not1314 = icmp eq i32 %i.e, 0
+  br i1 %.not1314, label %.loopexit, label %.lr.ph
+
+.lr.ph:                                           ; preds = %bb.b
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 472
+  %i.g = load ptr, ptr %i.f, align 8, !tbaa !157
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 712
+  %i.i = load ptr, ptr %i.h, align 8              ; 2 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 976
+  %i.k = load ptr, ptr %i.j, align 8
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 996 ; 2 uses
+  %.promoted = load i32, ptr %i.l, align 4
+  br label %bb.c
+
+bb.c:                                             ; preds = %.lr.ph, %bb.g
+  %i.m = phi i32 [ %.promoted, %.lr.ph ], [ %i.ab, %bb.g ] ; 5 uses
+  %.sroa.010.015 = phi i32 [ 1, %.lr.ph ], [ %i.ac, %bb.g ] ; 6 uses
+  %i.n = sext i32 %.sroa.010.015 to i64
+  %i.o = getelementptr inbounds i8, ptr %i.g, i64 %i.n
+  %i.p = load i8, ptr %i.o, align 1, !tbaa !158
+  %.not7 = icmp eq i8 %i.p, 0
+  br i1 %.not7, label %bb.g, label %bb.d
+
+bb.d:                                             ; preds = %bb.c
+  %i.q = tail call noundef i32 @llvm.abs.i32(i32 %.sroa.010.015, i1 true)
+  %i.r = zext nneg i32 %i.q to i64
+  %i.s = getelementptr inbounds nuw [16 x i8], ptr %i.i, i64 %i.r ; 2 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 8
+  %i.u = load ptr, ptr %i.t, align 8, !tbaa !164
+  %.not8 = icmp eq ptr %i.u, %i.k
+  br i1 %.not8, label %bb.e, label %bb.g
+
+bb.e:                                             ; preds = %bb.d
+  %.not9 = icmp eq i32 %i.m, 0
+  br i1 %.not9, label %.sink.split, label %bb.f
+
+bb.f:                                             ; preds = %bb.e
+  %i.v = load i32, ptr %i.s, align 8, !tbaa !162
+  %i.w = tail call noundef i32 @llvm.abs.i32(i32 %i.m, i1 true)
+  %i.x = zext nneg i32 %i.w to i64
+  %i.y = getelementptr inbounds nuw [16 x i8], ptr %i.i, i64 %i.x
+  %i.z = load i32, ptr %i.y, align 8, !tbaa !162
+  %i.aa = icmp slt i32 %i.v, %i.z
+  br i1 %i.aa, label %.sink.split, label %bb.g
+
+.sink.split:                                      ; preds = %bb.f, %bb.e
+  store i32 %.sroa.010.015, ptr %i.l, align 4, !tbaa !227
+  br label %bb.g
+
+bb.g:                                             ; preds = %.sink.split, %bb.f, %bb.d, %bb.c
+  %i.ab = phi i32 [ %i.m, %bb.f ], [ %i.m, %bb.c ], [ %i.m, %bb.d ], [ %.sroa.010.015, %.sink.split ]
+  %i.ac = add i32 %.sroa.010.015, 1
+  %.not13 = icmp eq i32 %.sroa.010.015, %i.e
+  br i1 %.not13, label %.loopexit, label %bb.c
+
+.loopexit:                                        ; preds = %bb.g, %bb.b, %bb.a
+  ret void
+}
+
+; Function Attrs: mustprogress uwtable
+define void @_ZN7CaDiCaL8Internal24renotify_trail_after_ilbEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(5704) %0) local_unnamed_addr #0 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 14
+  %i.b = load i8, ptr %i.a, align 2, !tbaa !165, !range !166, !noundef !163
+  %i.c = trunc nuw i8 %i.b to i1
+  %.not2 = xor i1 %i.c, true
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.e = load i8, ptr %i.d, align 8, !range !166
+  %i.f = trunc nuw i8 %i.e to i1
+  %or.cond = select i1 %.not2, i1 true, i1 %i.f
+  br i1 %or.cond, label %bb.d, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 1064
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1072
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !167
+  %i.j = load ptr, ptr %i.g, align 8, !tbaa !168
+  %.not = icmp eq ptr %i.i, %i.j
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 3524
+  %i.l = load i32, ptr %i.k, align 4
+  %.not1 = icmp eq i32 %i.l, 0
+  %or.cond6 = select i1 %.not, i1 true, i1 %.not1
+  br i1 %or.cond6, label %bb.d, label %bb.c
+
+bb.c:                                             ; preds = %bb.b
+  tail call void @_ZN7CaDiCaL8Internal19renotify_full_trailEv(ptr noundef nonnull align 8 dereferenceable(5704) %0)
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
+  ret void
+}
+
+; Function Attrs: mustprogress uwtable
+define void @_ZN7CaDiCaL8Internal19renotify_full_trailEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(5704) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
+bb.a:
+  %1 = alloca %"class.std::vector.20", align 8    ; 14 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 1064 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 1072
+  %i.c = load ptr, ptr %i.b, align 8, !tbaa !167
+  %i.d = load ptr, ptr %i.a, align 8, !tbaa !168
+  %i.e = ptrtoint ptr %i.c to i64
+  %i.f = ptrtoint ptr %i.d to i64
+  %i.g = sub i64 %i.e, %i.f
+  %i.h = ashr exact i64 %i.g, 2                   ; 2 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 324 ; 3 uses
+  %i.j = load i32, ptr %i.i, align 4, !tbaa !159
+  %.not = icmp eq i32 %i.j, 0
+  br i1 %.not, label %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 1000
+  store i64 0, ptr %i.k, align 8, !tbaa !169
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 14
+  %i.m = load i8, ptr %i.l, align 2, !tbaa !165, !range !166, !noundef !163
+  %i.n = trunc nuw i8 %i.m to i1
+  %.not.i = xor i1 %i.n, true
+  %i.o = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.p = load i8, ptr %i.o, align 8, !range !166
+  %i.q = trunc nuw i8 %i.p to i1
+  %or.cond.i = select i1 %.not.i, i1 true, i1 %i.q
+  %i.r = getelementptr inbounds nuw i8, ptr %0, i64 18
+  %i.s = load i8, ptr %i.r, align 2, !range !166
+  %i.t = trunc nuw i8 %i.s to i1
+  %or.cond5.i = select i1 %or.cond.i, i1 true, i1 %i.t
+  br i1 %or.cond5.i, label %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit, label %bb.c
+
+bb.c:                                             ; preds = %bb.b
+  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 5672
+  %i.v = load ptr, ptr %i.u, align 8, !tbaa !170
+  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 384
+  %i.x = load ptr, ptr %i.w, align 8, !tbaa !189  ; 2 uses
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !191
+  %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 32
+  %i.aa = load ptr, ptr %i.z, align 8
+  tail call void %i.aa(ptr noundef nonnull align 8 dereferenceable(10) %i.x, i64 noundef 0), !inline_history !231
+  br label %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit
+
+_ZN7CaDiCaL8Internal16notify_backtrackEm.exit:    ; preds = %bb.c, %bb.b, %bb.a
+  call void @llvm.lifetime.start.p0(ptr nonnull %1) #17
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %1, i8 0, i64 24, i1 false)
+  %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 1000 ; 3 uses
+  %i.ac = load i64, ptr %i.ab, align 8, !tbaa !169 ; 2 uses
+  %i.ad = icmp ult i64 %i.ac, %i.h
+  br i1 %i.ad, label %.lr.ph54, label %_ZNSt6vectorIiSaIiEE5clearEv.exit36
+
+.lr.ph54:                                         ; preds = %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit
+  %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 712
+  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
+  %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 5672 ; 2 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 552
+  %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 528
+  %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
+  br label %bb.d
+
+bb.d:                                             ; preds = %.lr.ph54, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+  %i.ak = phi ptr [ null, %.lr.ph54 ], [ %i.cs, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ]
+  %i.al = phi ptr [ null, %.lr.ph54 ], [ %i.ct, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
+  %i.am = phi ptr [ null, %.lr.ph54 ], [ %i.cu, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
+  %i.an = phi i64 [ %i.ac, %.lr.ph54 ], [ %i.cv, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
+  %.02053 = phi i32 [ 0, %.lr.ph54 ], [ %.2, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 3 uses
+  %.02352 = phi i32 [ 0, %.lr.ph54 ], [ %spec.select, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
+  %i.ao = add nuw i64 %i.an, 1
+  store i64 %i.ao, ptr %i.ab, align 8, !tbaa !169
+  %i.ap = load ptr, ptr %i.a, align 8, !tbaa !168
+  %i.aq = getelementptr inbounds nuw [4 x i8], ptr %i.ap, i64 %i.an
+  %i.ar = load i32, ptr %i.aq, align 4, !tbaa !14 ; 4 uses
+  %.not28 = icmp eq i32 %i.ar, 0
+  br i1 %.not28, label %bb.e, label %bb.f
+
+bb.e:                                             ; preds = %bb.d
+  %i.as = add nuw nsw i32 %.02352, 1
+  br label %bb.g
+
+bb.f:                                             ; preds = %bb.d
+  %i.at = call noundef i32 @llvm.abs.i32(i32 %i.ar, i1 true)
+  %i.au = zext nneg i32 %i.at to i64
+  %i.av = load ptr, ptr %i.ae, align 8, !tbaa !160
+  %i.aw = getelementptr inbounds nuw [16 x i8], ptr %i.av, i64 %i.au
+  %i.ax = load i32, ptr %i.aw, align 8, !tbaa !162
+  br label %bb.g
+
+bb.g:                                             ; preds = %bb.f, %bb.e
+  %.022 = phi i32 [ %i.ax, %bb.f ], [ %i.as, %bb.e ] ; 5 uses
+  %i.ay = icmp sgt i32 %.022, %.02053
+  br i1 %i.ay, label %bb.h, label %bb.k
+
+bb.h:                                             ; preds = %bb.g
+  %.not29 = icmp eq ptr %i.am, %i.al
+  br i1 %.not29, label %.lr.ph.preheader, label %bb.i
+
+bb.i:                                             ; preds = %bb.h
+  %i.az = load ptr, ptr %i.ag, align 8, !tbaa !170
+  %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 384
+  %i.bb = load ptr, ptr %i.ba, align 8, !tbaa !189 ; 2 uses
+  %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !191
+  %i.bd = getelementptr inbounds nuw i8, ptr %i.bc, i64 16
+  %i.be = load ptr, ptr %i.bd, align 8
+  invoke void %i.be(ptr noundef nonnull align 8 dereferenceable(10) %i.bb, ptr noundef nonnull align 8 dereferenceable(24) %1)
+          to label %.lr.ph.preheader unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.lr.ph.preheader:                                 ; preds = %bb.h, %bb.i
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.j
+  %.12151 = phi i32 [ %i.bl, %bb.j ], [ %.02053, %.lr.ph.preheader ]
+  %i.bf = load ptr, ptr %i.ag, align 8, !tbaa !170
+  %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 384
+  %i.bh = load ptr, ptr %i.bg, align 8, !tbaa !189 ; 2 uses
+  %i.bi = load ptr, ptr %i.bh, align 8, !tbaa !191
+  %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 24
+  %i.bk = load ptr, ptr %i.bj, align 8
+  invoke void %i.bk(ptr noundef nonnull align 8 dereferenceable(10) %i.bh)
+          to label %bb.j unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+bb.j:                                             ; preds = %.lr.ph
+  %i.bl = add nsw i32 %.12151, 1                  ; 2 uses
+  %exitcond.not = icmp eq i32 %i.bl, %.022
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !228
+
+._crit_edge:                                      ; preds = %bb.j
+  %i.bm = load ptr, ptr %1, align 8, !tbaa !168   ; 7 uses
+  %i.bn = load ptr, ptr %i.af, align 8, !tbaa !167 ; 2 uses
+  %.not.i.i = icmp eq ptr %i.bn, %i.bm
+  br i1 %.not.i.i, label %bb.k, label %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i
+
+_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %._crit_edge
+  store ptr %i.bm, ptr %i.af, align 8, !tbaa !167
+  br label %bb.k
+
+bb.k:                                             ; preds = %bb.g, %._crit_edge, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i
+  %i.bo = phi ptr [ %i.ak, %bb.g ], [ %i.bn, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 5 uses
+  %i.bp = phi ptr [ %i.al, %bb.g ], [ %i.bm, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 6 uses
+  %i.bq = phi ptr [ %i.am, %bb.g ], [ %i.bm, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ]
+  %.2 = phi i32 [ %.02053, %bb.g ], [ %.022, %._crit_edge ], [ %.022, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 4 uses
+  %spec.select = call i32 @llvm.smax.i32(i32 %.022, i32 %.02352)
+  %i.br = call i32 @llvm.abs.i32(i32 %i.ar, i1 true)
+  %i.bs = zext nneg i32 %i.br to i64              ; 2 uses
+  %i.bt = load ptr, ptr %i.ah, align 8, !tbaa !13
+  %i.bu = getelementptr inbounds nuw [4 x i8], ptr %i.bt, i64 %i.bs
+  %i.bv = load i32, ptr %i.bu, align 4, !tbaa !14
+  %.not41 = icmp eq i32 %i.bv, 0
+  br i1 %.not41, label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit, label %bb.l, !llvm.loop !229
+
+bb.l:                                             ; preds = %bb.k
+  %i.bw = load ptr, ptr %i.ai, align 8, !tbaa !168
+  %i.bx = getelementptr inbounds nuw [4 x i8], ptr %i.bw, i64 %i.bs
+  %i.by = load i32, ptr %i.bx, align 4, !tbaa !14 ; 2 uses
+  %i.bz = icmp slt i32 %i.ar, 0
+  %i.ca = sub nsw i32 0, %i.by
+  %spec.select.i = select i1 %i.bz, i32 %i.ca, i32 %i.by ; 2 uses
+  %i.cb = load ptr, ptr %i.aj, align 8, !tbaa !193
+  %.not.i32 = icmp eq ptr %i.bo, %i.cb
+  br i1 %.not.i32, label %bb.n, label %bb.m
+
+bb.m:                                             ; preds = %bb.l
+  store i32 %spec.select.i, ptr %i.bo, align 4, !tbaa !14
+  %i.cc = getelementptr inbounds nuw i8, ptr %i.bo, i64 4 ; 3 uses
+  store ptr %i.cc, ptr %i.af, align 8, !tbaa !167
+  br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+
+bb.n:                                             ; preds = %bb.l
+  %i.cd = ptrtoint ptr %i.bo to i64
+  %i.ce = ptrtoint ptr %i.bp to i64
+  %i.cf = sub i64 %i.cd, %i.ce                    ; 5 uses
+  %i.cg = icmp eq i64 %i.cf, 9223372036854775804
+  br i1 %i.cg, label %bb.o, label %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i
+
+bb.o:                                             ; preds = %bb.n
+  invoke void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str) #18
+          to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+.noexc:                                           ; preds = %bb.o
+  unreachable
+
+_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.n
+  %i.ch = ashr exact i64 %i.cf, 2                 ; 3 uses
+  %.sroa.speculated.i.i.i = call i64 @llvm.umax.i64(i64 %i.ch, i64 1)
+  %i.ci = add nsw i64 %.sroa.speculated.i.i.i, %i.ch ; 2 uses
+  %i.cj = icmp ult i64 %i.ci, %i.ch
+  %i.ck = call i64 @llvm.umin.i64(i64 %i.ci, i64 2305843009213693951)
+  %i.cl = select i1 %i.cj, i64 2305843009213693951, i64 %i.ck ; 3 uses
+  %.not.i.i.i = icmp ne i64 %i.cl, 0
+  call void @llvm.assume(i1 %.not.i.i.i)
+  %i.cm = shl nuw nsw i64 %i.cl, 2
+  %i.cn = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cm) #19
+          to label %.noexc33 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
+
+.noexc33:                                         ; preds = %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i
+  %i.co = getelementptr inbounds i8, ptr %i.cn, i64 %i.cf ; 2 uses
+  store i32 %spec.select.i, ptr %i.co, align 4, !tbaa !14
+  %i.cp = icmp sgt i64 %i.cf, 0
+  br i1 %i.cp, label %bb.p, label %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
+
+bb.p:                                             ; preds = %.noexc33
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.cn, ptr align 4 %i.bp, i64 %i.cf, i1 false)
+  br label %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
+
+_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i: ; preds = %bb.p, %.noexc33
+  %i.cq = getelementptr inbounds nuw i8, ptr %i.co, i64 4 ; 3 uses
+  %.not.i17.i.i = icmp eq ptr %i.bp, null
+  br i1 %.not.i17.i.i, label %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, label %bb.q
+
+bb.q:                                             ; preds = %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
+  call void @_ZdlPv(ptr noundef nonnull %i.bp) #20
+  br label %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i
+
+_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i: ; preds = %bb.q, %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
+  store ptr %i.cn, ptr %1, align 8, !tbaa !168
+  store ptr %i.cq, ptr %i.af, align 8, !tbaa !167
+  %i.cr = getelementptr inbounds nuw [4 x i8], ptr %i.cn, i64 %i.cl
+  store ptr %i.cr, ptr %i.aj, align 8, !tbaa !193
+  br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+
+_ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %bb.m, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.k
+  %i.cs = phi ptr [ %i.cc, %bb.m ], [ %i.cq, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bo, %bb.k ] ; 2 uses
+  %i.ct = phi ptr [ %i.bp, %bb.m ], [ %i.cn, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bp, %bb.k ] ; 3 uses
+  %i.cu = phi ptr [ %i.cc, %bb.m ], [ %i.cq, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bq, %bb.k ]
+  %i.cv = load i64, ptr %i.ab, align 8, !tbaa !169 ; 2 uses
+  %i.cw = icmp ult i64 %i.cv, %i.h
+  br i1 %i.cw, label %bb.d, label %._crit_edge55
+
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph, %bb.t, %bb.i, %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i, %bb.r, %bb.o
+  %lpad.loopexit.split-lp105 = landingpad { ptr, i32 }
+          cleanup
+  %i.cx = load ptr, ptr %1, align 8, !tbaa !168   ; 2 uses
+  %.not.i.i.i38 = icmp eq ptr %i.cx, null
+  br i1 %.not.i.i.i38, label %_ZNSt6vectorIiSaIiEED2Ev.exit39, label %bb.w
+
+._crit_edge55:                                    ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+  %i.cy = icmp eq ptr %i.cs, %i.ct
+  %i.cz = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  br i1 %i.cy, label %_ZNSt6vectorIiSaIiEE5clearEv.exit36, label %bb.r
+
+bb.r:                                             ; preds = %._crit_edge55
+  %i.da = getelementptr inbounds nuw i8, ptr %0, i64 5672
+  %i.db = load ptr, ptr %i.da, align 8, !tbaa !170
+  %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 384
+  %i.dd = load ptr, ptr %i.dc, align 8, !tbaa !189 ; 2 uses
+  %i.de = load ptr, ptr %i.dd, align 8, !tbaa !191
+  %i.df = getelementptr inbounds nuw i8, ptr %i.de, i64 16
+  %i.dg = load ptr, ptr %i.df, align 8
+  invoke void %i.dg(ptr noundef nonnull align 8 dereferenceable(10) %i.dd, ptr noundef nonnull align 8 dereferenceable(24) %1)
+          to label %bb.s unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+bb.s:                                             ; preds = %bb.r
+  %.pre = load ptr, ptr %1, align 8, !tbaa !168   ; 4 uses
+  %.pre68 = load ptr, ptr %i.cz, align 8, !tbaa !167
+  %i.dh = icmp eq ptr %.pre68, %.pre
+  br i1 %i.dh, label %_ZNSt6vectorIiSaIiEE5clearEv.exit36, label %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35
+
+_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35:      ; preds = %bb.s
+  store ptr %.pre, ptr %i.cz, align 8, !tbaa !167
+  br label %_ZNSt6vectorIiSaIiEE5clearEv.exit36
+
+_ZNSt6vectorIiSaIiEE5clearEv.exit36:              ; preds = %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit, %._crit_edge55, %bb.s, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35
+  %i.di = phi ptr [ %.pre, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35 ], [ %.pre, %bb.s ], [ %i.ct, %._crit_edge55 ], [ null, %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit ]
+  %.020.lcssa8791 = phi i32 [ %.2, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35 ], [ %.2, %bb.s ], [ %.2, %._crit_edge55 ], [ 0, %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit ] ; 2 uses
+  %i.dj = load i32, ptr %i.i, align 4, !tbaa !159
+  %i.dk = icmp sgt i32 %i.dj, %.020.lcssa8791
+  br i1 %i.dk, label %.lr.ph58, label %._crit_edge59
+
+.lr.ph58:                                         ; preds = %_ZNSt6vectorIiSaIiEE5clearEv.exit36
+  %i.dl = getelementptr inbounds nuw i8, ptr %0, i64 5672
+  br label %bb.t
+
+bb.t:                                             ; preds = %.lr.ph58, %bb.u
+  %.357 = phi i32 [ %.020.lcssa8791, %.lr.ph58 ], [ %i.ds, %bb.u ]
+  %i.dm = load ptr, ptr %i.dl, align 8, !tbaa !170
+  %i.dn = getelementptr inbounds nuw i8, ptr %i.dm, i64 384
+  %i.do = load ptr, ptr %i.dn, align 8, !tbaa !189 ; 2 uses
+  %i.dp = load ptr, ptr %i.do, align 8, !tbaa !191
+  %i.dq = getelementptr inbounds nuw i8, ptr %i.dp, i64 24
+  %i.dr = load ptr, ptr %i.dq, align 8
+  invoke void %i.dr(ptr noundef nonnull align 8 dereferenceable(10) %i.do)
+          to label %bb.u unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+
+bb.u:                                             ; preds = %bb.t
+  %i.ds = add nuw nsw i32 %.357, 1                ; 2 uses
+  %i.dt = load i32, ptr %i.i, align 4, !tbaa !159
+  %i.du = icmp sgt i32 %i.dt, %i.ds
+  br i1 %i.du, label %bb.t, label %._crit_edge59.loopexit, !llvm.loop !230
+
+._crit_edge59.loopexit:                           ; preds = %bb.u
+  %.pre69 = load ptr, ptr %1, align 8, !tbaa !168
+  br label %._crit_edge59
+
+._crit_edge59:                                    ; preds = %._crit_edge59.loopexit, %_ZNSt6vectorIiSaIiEE5clearEv.exit36
+  %i.dv = phi ptr [ %.pre69, %._crit_edge59.loopexit ], [ %i.di, %_ZNSt6vectorIiSaIiEE5clearEv.exit36 ] ; 2 uses
+  %.not.i.i.i37 = icmp eq ptr %i.dv, null
+  br i1 %.not.i.i.i37, label %_ZNSt6vectorIiSaIiEED2Ev.exit, label %bb.v
+
+bb.v:                                             ; preds = %._crit_edge59
+  call void @_ZdlPv(ptr noundef nonnull %i.dv) #20
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit
+
+_ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %._crit_edge59, %bb.v
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #17
+  ret void
+
+bb.w:                                             ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+  call void @_ZdlPv(ptr noundef nonnull %i.cx) #20
+  br label %_ZNSt6vectorIiSaIiEED2Ev.exit39
+
+_ZNSt6vectorIiSaIiEED2Ev.exit39:                  ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %bb.w
+  call void @llvm.lifetime.end.p0(ptr nonnull %1) #17
+  resume { ptr, i32 } %lpad.loopexit.split-lp105
+}
+
+; Function Attrs: mustprogress uwtable
+define void @_ZN7CaDiCaL8Internal33renotify_trail_after_local_searchEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(5704) %0) local_unnamed_addr #0 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 14
+  %i.b = load i8, ptr %i.a, align 2, !tbaa !165, !range !166, !noundef !163
+  %i.c = trunc nuw i8 %i.b to i1
+  %.not1 = xor i1 %i.c, true
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.e = load i8, ptr %i.d, align 8, !range !166
+  %i.f = trunc nuw i8 %i.e to i1
+  %or.cond = select i1 %.not1, i1 true, i1 %i.f
+  br i1 %or.cond, label %bb.d, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 1064
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 1072
+  %i.i = load ptr, ptr %i.h, align 8, !tbaa !167
+  %i.j = load ptr, ptr %i.g, align 8, !tbaa !168
+  %.not = icmp eq ptr %i.i, %i.j
+  br i1 %.not, label %bb.d, label %bb.c
+
+bb.c:                                             ; preds = %bb.b
+  tail call void @_ZN7CaDiCaL8Internal19renotify_full_trailEv(ptr noundef nonnull align 8 dereferenceable(5704) %0)
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
+  ret void
+}
+
+; Function Attrs: mustprogress uwtable
+define void @_ZN7CaDiCaL8Internal16notify_backtrackEm(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(5704) %0, i64 noundef %1) local_unnamed_addr #0 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 14
+  %i.b = load i8, ptr %i.a, align 2, !tbaa !165, !range !166, !noundef !163
+  %i.c = trunc nuw i8 %i.b to i1
+  %.not = xor i1 %i.c, true
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %i.e = load i8, ptr %i.d, align 8, !range !166
+  %i.f = trunc nuw i8 %i.e to i1
+  %or.cond = select i1 %.not, i1 true, i1 %i.f
+  %i.g = getelementptr inbounds nuw i8, ptr %0, i64 18
+  %i.h = load i8, ptr %i.g, align 2, !range !166
+  %i.i = trunc nuw i8 %i.h to i1
+  %or.cond5 = select i1 %or.cond, i1 true, i1 %i.i
+  br i1 %or.cond5, label %bb.c, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  %i.j = getelementptr inbounds nuw i8, ptr %0, i64 5672
+  %i.k = load ptr, ptr %i.j, align 8, !tbaa !170
+  %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 384
+  %i.m = load ptr, ptr %i.l, align 8, !tbaa !189  ; 2 uses
+  %i.n = load ptr, ptr %i.m, align 8, !tbaa !191
+  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 32
+  %i.p = load ptr, ptr %i.o, align 8
+  tail call void %i.p(ptr noundef nonnull align 8 dereferenceable(10) %i.m, i64 noundef %1)
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.a, %bb.b
+  ret void
+}
+
+declare i32 @__gxx_personality_v0(...)
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(read, inaccessiblemem: none, target_mem: none) uwtable
+define noundef zeroext i1 @_ZN7CaDiCaL8Internal11is_decisionEi(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(5704) %0, i32 noundef %1) local_unnamed_addr #3 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 324
+  %i.b = load i32, ptr %i.a, align 4, !tbaa !159
+  %.not = icmp eq i32 %i.b, 0
+  br i1 %.not, label %bb.d, label %bb.b
+
+bb.b:                                             ; preds = %bb.a
+  %i.c = tail call noundef i32 @llvm.abs.i32(i32 %1, i1 true)
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 472
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !157  ; 2 uses
+  %i.f = zext nneg i32 %i.c to i64                ; 3 uses
+  %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.f
+  %i.h = load i8, ptr %i.g, align 1, !tbaa !158
+  %.not.i = icmp eq i8 %i.h, 0
+  br i1 %.not.i, label %.critedge, label %_ZN7CaDiCaL8Internal5fixedEi.exit
+
+_ZN7CaDiCaL8Internal5fixedEi.exit:                ; preds = %bb.b
+  %i.i = getelementptr inbounds nuw i8, ptr %0, i64 712
+  %i.j = load ptr, ptr %i.i, align 8, !tbaa !160
+  %i.k = getelementptr inbounds nuw [16 x i8], ptr %i.j, i64 %i.f
+  %i.l = load i32, ptr %i.k, align 8, !tbaa !162
+  %.not9.i.not = icmp eq i32 %i.l, 0
+  br i1 %.not9.i.not, label %bb.d, label %.critedge
+
+.critedge:                                        ; preds = %bb.b, %_ZN7CaDiCaL8Internal5fixedEi.exit
+  %i.m = sext i32 %1 to i64
+  %i.n = getelementptr inbounds i8, ptr %i.e, i64 %i.m
+  %i.o = load i8, ptr %i.n, align 1, !tbaa !158
+  %.not8 = icmp eq i8 %i.o, 0
+  br i1 %.not8, label %bb.d, label %bb.c
+
+bb.c:                                             ; preds = %.critedge
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 712
+  %i.q = load ptr, ptr %i.p, align 8, !tbaa !160
+  %i.r = getelementptr inbounds nuw [16 x i8], ptr %i.q, i64 %i.f ; 2 uses
+  %i.s = load i32, ptr %i.r, align 8, !tbaa !162
+  %.not9 = icmp ne i32 %i.s, 0
+  %i.t = getelementptr inbounds nuw i8, ptr %i.r, i64 8
+  %i.u = load ptr, ptr %i.t, align 8
+  %.not10 = icmp eq ptr %i.u, null
+  %or.cond = select i1 %.not9, i1 %.not10, i1 false
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.c, %bb.a, %_ZN7CaDiCaL8Internal5fixedEi.exit, %.critedge
+  %.1 = phi i1 [ false, %bb.a ], [ false, %.critedge ], [ false, %_ZN7CaDiCaL8Internal5fixedEi.exit ], [ %or.cond, %bb.c ]
+  ret i1 %.1
+}
+
+; Function Attrs: mustprogress uwtable
+define void @_ZN7CaDiCaL8Internal15force_backtrackEm(ptr noundef nonnull align 8 dereferenceable(5704) %0, i64 noundef %1) local_unnamed_addr #0 align 2 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 17
+  %i.b = load i8, ptr %i.a, align 1, !tbaa !194, !range !166, !noundef !163
+  %i.c = trunc nuw i8 %i.b to i1
+  br i1 %i.c, label %bb.b, label %bb.d
+
+bb.b:                                             ; preds = %bb.a
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 324
+  %i.e = load i32, ptr %i.d, align 4, !tbaa !159  ; 2 uses
+  %i.f = icmp sgt i32 %i.e, 0
+  %i.g = zext nneg i32 %i.e to i64
+  %.not = icmp ult i64 %1, %i.g
+  %or.cond = select i1 %i.f, i1 %.not, i1 false
+  br i1 %or.cond, label %bb.c, label %bb.d
+
+bb.c:                                             ; preds = %bb.b
+  %i.h = trunc nuw nsw i64 %1 to i32
+  tail call void @_ZN7CaDiCaL8Internal9backtrackEi(ptr noundef nonnull align 8 dereferenceable(5704) %0, i32 noundef %i.h)
+  br label %bb.d
+
+bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
+  ret void
+}
+
+; Function Attrs: mustprogress uwtable
+define noundef zeroext i1 @_ZN7CaDiCaL8Internal18external_propagateEv(ptr noundef nonnull align 8 dereferenceable(5704) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
+bb.a:
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 324 ; 7 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 2152 ; 8 uses
+  %i.c = load i64, ptr %i.b, align 8, !tbaa !195
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 952 ; 11 uses
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 14
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16
+end_hunk_0
