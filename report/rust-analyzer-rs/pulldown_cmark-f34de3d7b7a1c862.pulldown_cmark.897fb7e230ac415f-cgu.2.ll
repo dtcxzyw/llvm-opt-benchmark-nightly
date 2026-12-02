@@ -202,9 +202,8 @@ bb.hd:                                            ; preds = %bb.hc
   unreachable
 
 bb.he:                                            ; preds = %.noexc339.i
-  %1 = and i64 %i.ue, 1
-  %or.cond5.not.i.i = icmp eq i64 %1, 0
-  br i1 %or.cond5.not.i.i, label %.thread706.i, label %bb.hf
+  %1 = trunc i64 %i.ue to i1
+  br i1 %1, label %bb.hf, label %.thread706.i
 
 bb.hf:                                            ; preds = %bb.he
   call void @llvm.experimental.noalias.scope.decl(metadata !401)
@@ -607,8 +606,8 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCsbNU0JlWw3cF_14pulldown_cmark7strin
 _RINvMNtCshzWfHUSfYae_4core6optionINtB3_6OptionTNtNtCsbNU0JlWw3cF_14pulldown_cmark9linklabel14ReferenceLabeljEE6filterNCNvMs1_NtBN_5parseNtB1Z_6Parser19handle_inline_pass1s0_0EBN_.exit.i: ; preds = %bb.iw
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.13493.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.6511.i, i64 7, i1 false), !noalias !318
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6511.i)
-  %or.cond.not.i = icmp eq i64 %i.zb, 0
-  br i1 %or.cond.not.i, label %.loopexit863.i, label %bb.iy
+  %2 = trunc nuw i64 %i.zb to i1
+  br i1 %2, label %bb.iy, label %.loopexit863.i
 
 bb.iy:                                            ; preds = %_RINvMNtCshzWfHUSfYae_4core6optionINtB3_6OptionTNtNtCsbNU0JlWw3cF_14pulldown_cmark9linklabel14ReferenceLabeljEE6filterNCNvMs1_NtBN_5parseNtB1Z_6Parser19handle_inline_pass1s0_0EBN_.exit.i
   %i.zh = load i64, ptr %i.bd, align 8, !alias.scope !318, !noundef !6 ; 2 uses

@@ -204,10 +204,9 @@ bb.eg:                                            ; preds = %bb.ef, %bb.ed
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ch)
   %i.lw = getelementptr inbounds nuw i8, ptr %i.cu, i64 213
   %i.lx = load i8, ptr %i.lw, align 1, !range !6, !noundef !7
-  %4 = and i8 %i.lx, 1
-  %.sroa.014.0.not = icmp eq i8 %4, 0             ; 2 uses
-  %..i = select i1 %.sroa.014.0.not, i64 26, i64 8
-  %.1.i = select i1 %.sroa.014.0.not, ptr @86, ptr @87
+  %4 = trunc i8 %i.lx to i1                       ; 2 uses
+  %..i = select i1 %4, i64 8, i64 26
+  %.1.i = select i1 %4, ptr @87, ptr @86
   store ptr %.1.i, ptr %i.ch, align 8
   %i.ly = getelementptr inbounds nuw i8, ptr %i.ch, i64 8
   store i64 %..i, ptr %i.ly, align 8

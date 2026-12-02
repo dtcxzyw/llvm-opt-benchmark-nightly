@@ -205,9 +205,8 @@ bb.r:                                             ; preds = %bb.q
   %i.bh = extractvalue { i64, ptr } %.merged.i.i.i, 1 ; 2 uses
   %i.bi = ptrtoint ptr %i.bh to i64               ; 2 uses
   %.not52 = icmp eq i64 %i.bg, 2                  ; 2 uses
-  %2 = and i64 %i.bg, 1
-  %.not51 = icmp eq i64 %2, 0
-  br i1 %.not51, label %bb.u, label %bb.t
+  %2 = trunc i64 %i.bg to i1
+  br i1 %2, label %bb.t, label %bb.u
 
 bb.s:                                             ; preds = %bb.i
   call void @_ZN4core5slice5index16slice_index_fail17hfe436548ecebea33E(i64 noundef %.sroa.03.086, i64 noundef %i.ah, i64 noundef %i.ah, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @94) #43
@@ -493,9 +492,8 @@ bb.e:                                             ; preds = %.lr.ph
   %i.ac = extractvalue { i64, ptr } %i.aa, 1      ; 2 uses
   %i.ad = ptrtoint ptr %i.ac to i64               ; 2 uses
   %.not51 = icmp eq i64 %i.ab, 2                  ; 2 uses
-  %2 = and i64 %i.ab, 1
-  %.not50 = icmp eq i64 %2, 0
-  br i1 %.not50, label %bb.h, label %bb.g
+  %2 = trunc i64 %i.ab to i1
+  br i1 %2, label %bb.g, label %bb.h
 
 bb.f:                                             ; preds = %.lr.ph
   tail call void @_ZN4core5slice5index16slice_index_fail17hfe436548ecebea33E(i64 noundef %.sroa.03.064, i64 noundef %i.t, i64 noundef %i.t, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @94) #43

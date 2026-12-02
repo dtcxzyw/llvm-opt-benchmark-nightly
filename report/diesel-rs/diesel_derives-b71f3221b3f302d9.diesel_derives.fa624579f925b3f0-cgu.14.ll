@@ -205,7 +205,6 @@ bb.a:
 
 .lr.ph.i:                                         ; preds = %bb.a
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %.sroa.7.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   %i.x = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   %.sroa.518.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 32
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.p, i64 32
@@ -222,6 +221,7 @@ bb.a:
   %i.ac = getelementptr inbounds nuw i8, ptr %i.k, i64 16
   %i.ad = getelementptr inbounds nuw i8, ptr %i.n, i64 24
   %.sroa.7.0..sroa_idx3.i.i.a = getelementptr inbounds nuw i8, ptr %i.j, i64 8
+  %.sroa.7.0..sroa_idx3.i.i = getelementptr inbounds nuw i8, ptr %i.s, i64 8
   %.val.i.i.pre = load ptr, ptr %i.w, align 8, !noalias !2172 ; 2 uses
   br label %bb.b
 
@@ -236,9 +236,8 @@ bb.b:                                             ; preds = %bb.ck, %.lr.ph.i
   call void @llvm.experimental.noalias.scope.decl(metadata !2174)
   %i.ag = getelementptr inbounds nuw i8, ptr %i.ae, i64 1432
   %i.ah = load i8, ptr %i.ag, align 8, !range !25, !alias.scope !2175, !noalias !2176, !noundef !14
-  %4 = and i8 %i.ah, 1
-  %or.cond.not.i.i.i = icmp eq i8 %4, 0
-  br i1 %or.cond.not.i.i.i, label %bb.c, label %bb.d
+  %4 = trunc i8 %i.ah to i1
+  br i1 %4, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !2177
@@ -641,7 +640,7 @@ bb.ce:                                            ; preds = %bb.cd
 
 bb.cf:                                            ; preds = %bb.ce
   %.sroa.01.0.copyload.i.i = load i64, ptr %i.s, align 8, !noalias !2179
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.0..sroa_idx.i.i, i64 24, i1 false), !noalias !2179
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.i.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.7.0..sroa_idx3.i.i, i64 24, i1 false), !noalias !2179
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !2177
   br label %_RNCNvNtCsluMP4ekZjHw_14diesel_derives17queryable_by_name6derives_0B5_.exit.i.i
 

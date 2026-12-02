@@ -205,12 +205,11 @@ _RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22pa
   %.sroa.81782.sroa.6.12148 = phi i8 [ %.sroa.81782.sroa.6.0.copyload, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743 ], [ undef, %bb.cy ]
   %.sroa.81782.sroa.0.12147 = phi i8 [ %.sroa.81782.sroa.0.0.copyload, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743 ], [ undef, %bb.cy ]
   %i.apy = icmp eq i8 %.sroa.81782.sroa.0.12147, 1
-  %7 = and i8 %.sroa.81782.sroa.6.12148, 1
-  %8 = icmp eq i8 %7, 0
+  %7 = trunc i8 %.sroa.81782.sroa.6.12148 to i1
   br label %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743.thread
 
 _RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743.thread: ; preds = %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i732, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743.thread2142
-  %.sroa.61774.0 = phi i1 [ %8, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743.thread2142 ], [ true, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743 ], [ true, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i732 ] ; 3 uses
+  %.sroa.61774.0 = phi i1 [ %7, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743.thread2142 ], [ undef, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743 ], [ undef, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i732 ] ; 3 uses
   %.sroa.51772.0 = phi i1 [ %i.apy, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743.thread2142 ], [ undef, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743 ], [ undef, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i732 ] ; 3 uses
   %.sroa.01771.0 = phi i32 [ %.sroa.07.0.copyload.i739, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743.thread2142 ], [ -1, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit743 ], [ -1, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i732 ] ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !16436)
@@ -292,12 +291,11 @@ _RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22pa
   %.sroa.81794.sroa.6.12158 = phi i8 [ %.sroa.81794.sroa.6.0.copyload, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759 ], [ undef, %bb.dc ]
   %.sroa.81794.sroa.0.12157 = phi i8 [ %.sroa.81794.sroa.0.0.copyload, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759 ], [ undef, %bb.dc ]
   %i.arg = icmp eq i8 %.sroa.81794.sroa.0.12157, 1
-  %9 = and i8 %.sroa.81794.sroa.6.12158, 1
-  %10 = icmp eq i8 %9, 0
+  %8 = trunc i8 %.sroa.81794.sroa.6.12158 to i1
   br label %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759.thread
 
 _RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759.thread: ; preds = %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i748, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759.thread2152
-  %.sroa.61786.0 = phi i1 [ %10, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759.thread2152 ], [ true, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759 ], [ true, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i748 ] ; 3 uses
+  %.sroa.61786.0 = phi i1 [ %8, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759.thread2152 ], [ undef, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759 ], [ undef, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i748 ] ; 3 uses
   %.sroa.51784.0 = phi i1 [ %i.arg, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759.thread2152 ], [ undef, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759 ], [ undef, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i748 ] ; 3 uses
   %.sroa.01783.0 = phi i32 [ %.sroa.07.0.copyload.i755, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759.thread2152 ], [ -1, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit759 ], [ -1, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i748 ] ; 3 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !16442)
@@ -379,21 +377,20 @@ _RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22pa
   %.sroa.81806.sroa.6.12168 = phi i8 [ %.sroa.81806.sroa.6.0.copyload, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.dg ]
   %.sroa.81806.sroa.0.12167 = phi i8 [ %.sroa.81806.sroa.0.0.copyload, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.dg ]
   %i.aso = icmp eq i8 %.sroa.81806.sroa.0.12167, 1
-  %11 = and i8 %.sroa.81806.sroa.6.12168, 1
-  %12 = icmp eq i8 %11, 0
+  %9 = trunc i8 %.sroa.81806.sroa.6.12168 to i1
   br label %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread
 
 _RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread: ; preds = %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764, %bb.bk, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162
   %.sroa.01783.02951 = phi i32 [ %.sroa.01783.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.01783.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ -1, %bb.bk ], [ %.sroa.01783.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ] ; 3 uses
   %.sroa.51784.02950 = phi i1 [ %.sroa.51784.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.51784.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ %.sroa.51784.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
-  %.sroa.61786.02949 = phi i1 [ %.sroa.61786.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.61786.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ true, %bb.bk ], [ %.sroa.61786.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
+  %.sroa.61786.02949 = phi i1 [ %.sroa.61786.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.61786.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ %.sroa.61786.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
   %.sroa.01759.0292129282948 = phi i32 [ %.sroa.01759.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.01759.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ -1, %bb.bk ], [ %.sroa.01759.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ] ; 3 uses
   %.sroa.51760.0292029292947 = phi i1 [ %.sroa.51760.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.51760.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ %.sroa.51760.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
   %.sroa.61762.0291929302946 = phi i1 [ %.sroa.61762.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.61762.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ %.sroa.61762.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
-  %.sroa.61774.029312945 = phi i1 [ %.sroa.61774.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.61774.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ true, %bb.bk ], [ %.sroa.61774.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
+  %.sroa.61774.029312945 = phi i1 [ %.sroa.61774.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.61774.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ %.sroa.61774.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
   %.sroa.51772.029322944 = phi i1 [ %.sroa.51772.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.51772.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ %.sroa.51772.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
   %.sroa.01771.029332943 = phi i32 [ %.sroa.01771.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ %.sroa.01771.0, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ -1, %bb.bk ], [ %.sroa.01771.0, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ] ; 3 uses
-  %.sroa.61798.0 = phi i1 [ %12, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ true, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ true, %bb.bk ], [ true, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
+  %.sroa.61798.0 = phi i1 [ %9, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ undef, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ undef, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
   %.sroa.51796.0 = phi i1 [ %i.aso, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ undef, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ undef, %bb.bk ], [ undef, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ]
   %.sroa.01795.0 = phi i32 [ %.sroa.07.0.copyload.i771, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775.thread2162 ], [ -1, %_RNvMse_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB5_7Binding22parameter_type_by_name.exit775 ], [ -1, %bb.bk ], [ -1, %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types10signatures9ParameteruINtNtNtBf_3ops12control_flow11ControlFlowTjB25_EENCINvNvB1e_4find5checkB3R_NCNvMs7_B28_NtB28_10Parameters15keyword_by_name0E0E0B2c_.exit.i.i.i764 ] ; 3 uses
   %.not.i.i776 = icmp eq i32 %.sroa.01759.0292129282948, -1
@@ -420,14 +417,13 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   call void @llvm.assume(i1 %i.asr)
   %i.ass = icmp eq i32 %.sroa.01771.029332943, 28
   %or.cond.i.i.i783 = select i1 %i.ass, i1 %.sroa.51772.029322944, i1 false
-  %not.or.cond.i.i.i783 = xor i1 %or.cond.i.i.i783, true
-  %or.cond9.not = select i1 %not.or.cond.i.i.i783, i1 true, i1 %.sroa.61774.029312945
+  %or.cond9.not = select i1 %or.cond.i.i.i783, i1 %.sroa.61774.029312945, i1 false
   %i.ast = or disjoint i8 %.sroa.01754.0, 2
-  %spec.select2411 = select i1 %or.cond9.not, i8 %.sroa.01754.0, i8 %i.ast
+  %spec.select2411 = select i1 %or.cond9.not, i8 %i.ast, i8 %.sroa.01754.0
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786, %bb.dj
-  %.sroa.01754.1 = phi i8 [ %spec.select2411, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786 ], [ %.sroa.01754.0, %bb.dj ] ; 3 uses
+  %.sroa.01754.1 = phi i8 [ %.sroa.01754.0, %bb.dj ], [ %spec.select2411, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786 ] ; 3 uses
   %.not.i.i787 = icmp eq i32 %.sroa.01783.02951, -1
   br i1 %.not.i.i787, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795.thread, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795
 
@@ -436,14 +432,13 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   call void @llvm.assume(i1 %i.asu)
   %i.asv = icmp eq i32 %.sroa.01783.02951, 28
   %or.cond.i.i.i792 = select i1 %i.asv, i1 %.sroa.51784.02950, i1 false
-  %not.or.cond.i.i.i792 = xor i1 %or.cond.i.i.i792, true
-  %or.cond11.not = select i1 %not.or.cond.i.i.i792, i1 true, i1 %.sroa.61786.02949
+  %or.cond11.not = select i1 %or.cond.i.i.i792, i1 %.sroa.61786.02949, i1 false
   %i.asw = or i8 %.sroa.01754.1, 4
-  %spec.select2412 = select i1 %or.cond11.not, i8 %.sroa.01754.1, i8 %i.asw
+  %spec.select2412 = select i1 %or.cond11.not, i8 %i.asw, i8 %.sroa.01754.1
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786.thread
-  %.sroa.01754.2 = phi i8 [ %spec.select2412, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795 ], [ %.sroa.01754.1, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786.thread ] ; 3 uses
+  %.sroa.01754.2 = phi i8 [ %.sroa.01754.1, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit786.thread ], [ %spec.select2412, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795 ] ; 3 uses
   %.not.i.i796 = icmp eq i32 %.sroa.01795.0, -1
   br i1 %.not.i.i796, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit804.thread, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit804
 
@@ -452,14 +447,13 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   call void @llvm.assume(i1 %i.asx)
   %i.asy = icmp eq i32 %.sroa.01795.0, 28
   %or.cond.i.i.i801 = select i1 %i.asy, i1 %.sroa.51796.0, i1 false
-  %not.or.cond.i.i.i801 = xor i1 %or.cond.i.i.i801, true
-  %or.cond13.not = select i1 %not.or.cond.i.i.i801, i1 true, i1 %.sroa.61798.0
+  %or.cond13.not = select i1 %or.cond.i.i.i801, i1 %.sroa.61798.0, i1 false
   %i.asz = or i8 %.sroa.01754.2, 8
-  %spec.select2413 = select i1 %or.cond13.not, i8 %.sroa.01754.2, i8 %i.asz
+  %spec.select2413 = select i1 %or.cond13.not, i8 %i.asz, i8 %.sroa.01754.2
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit804.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit804.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit804, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795.thread
-  %.sroa.01754.3 = phi i8 [ %spec.select2413, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit804 ], [ %.sroa.01754.2, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795.thread ]
+  %.sroa.01754.3 = phi i8 [ %.sroa.01754.2, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit795.thread ], [ %spec.select2413, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit804 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.61809)
   call void @llvm.experimental.noalias.scope.decl(metadata !16448)
   call void @llvm.experimental.noalias.scope.decl(metadata !16449)
@@ -758,13 +752,12 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i827 = load i8, ptr %.sroa.53.0..sroa_idx.i.i826, align 2, !alias.scope !16476
   %i.aww = icmp ne i32 %i.awv, 17
   call void @llvm.assume(i1 %i.aww)
-  %13 = icmp ne i32 %i.awv, 28
-  %14 = icmp ne i8 %.sroa.4.0.copyload.i.i825, 1
-  %or.cond.i.i.i828.not = select i1 %13, i1 true, i1 %14
-  %15 = and i8 %.sroa.53.0.copyload.i.i827, 1
-  %or.cond16.not2386 = icmp eq i8 %15, 0
-  %or.cond16.not = select i1 %or.cond.i.i.i828.not, i1 true, i1 %or.cond16.not2386
-  br i1 %or.cond16.not, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit831.thread, label %bb.ef
+  %10 = icmp eq i32 %i.awv, 28
+  %11 = icmp eq i8 %.sroa.4.0.copyload.i.i825, 1
+  %or.cond.i.i.i828.not = select i1 %10, i1 %11, i1 false
+  %12 = trunc i8 %.sroa.53.0.copyload.i.i827 to i1
+  %or.cond16.not = select i1 %or.cond.i.i.i828.not, i1 %12, i1 false
+  br i1 %or.cond16.not, label %bb.ef, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit831.thread
 
 bb.ef:                                            ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit831
   %i.awx = load i32, ptr %i.awr, align 4, !range !59, !alias.scope !16477, !noundef !45 ; 3 uses
@@ -875,18 +868,17 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i872 = load i8, ptr %.sroa.53.0..sroa_idx.i.i871, align 2, !alias.scope !16481
   %i.axr = icmp ne i32 %i.awv, 17
   call void @llvm.assume(i1 %i.axr)
-  %16 = icmp ne i32 %i.awv, 28
-  %17 = icmp ne i8 %.sroa.4.0.copyload.i.i870, 1
-  %or.cond.i.i.i873.not = select i1 %16, i1 true, i1 %17
-  %18 = and i8 %.sroa.53.0.copyload.i.i872, 1
-  %or.cond27.not2388 = icmp eq i8 %18, 0
-  %or.cond27.not = select i1 %or.cond.i.i.i873.not, i1 true, i1 %or.cond27.not2388
+  %13 = icmp eq i32 %i.awv, 28
+  %14 = icmp eq i8 %.sroa.4.0.copyload.i.i870, 1
+  %or.cond.i.i.i873.not = select i1 %13, i1 %14, i1 false
+  %15 = trunc i8 %.sroa.53.0.copyload.i.i872 to i1
+  %or.cond27.not = select i1 %or.cond.i.i.i873.not, i1 %15, i1 false
   %i.axs = or i16 %.sroa.01734.2, 8
-  %spec.select2414 = select i1 %or.cond27.not, i16 %.sroa.01734.2, i16 %i.axs
+  %spec.select2414 = select i1 %or.cond27.not, i16 %i.axs, i16 %.sroa.01734.2
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876, %bb.em
-  %.sroa.01734.3 = phi i16 [ %spec.select2414, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876 ], [ %.sroa.01734.2, %bb.em ] ; 3 uses
+  %.sroa.01734.3 = phi i16 [ %.sroa.01734.2, %bb.em ], [ %spec.select2414, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876 ] ; 3 uses
   %i.axt = load i32, ptr %i.awt, align 4, !range !59, !alias.scope !16482, !noundef !45 ; 3 uses
   %.not.i.i877 = icmp eq i32 %i.axt, -1
   br i1 %.not.i.i877, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885.thread, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885
@@ -898,18 +890,17 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i881 = load i8, ptr %.sroa.53.0..sroa_idx.i.i880, align 2, !alias.scope !16482
   %i.axu = icmp ne i32 %i.axt, 17
   call void @llvm.assume(i1 %i.axu)
-  %19 = icmp ne i32 %i.axt, 28
-  %20 = icmp ne i8 %.sroa.4.0.copyload.i.i879, 1
-  %or.cond.i.i.i882.not = select i1 %19, i1 true, i1 %20
-  %21 = and i8 %.sroa.53.0.copyload.i.i881, 1
-  %or.cond29.not2390 = icmp eq i8 %21, 0
-  %or.cond29.not = select i1 %or.cond.i.i.i882.not, i1 true, i1 %or.cond29.not2390
+  %16 = icmp eq i32 %i.axt, 28
+  %17 = icmp eq i8 %.sroa.4.0.copyload.i.i879, 1
+  %or.cond.i.i.i882.not = select i1 %16, i1 %17, i1 false
+  %18 = trunc i8 %.sroa.53.0.copyload.i.i881 to i1
+  %or.cond29.not = select i1 %or.cond.i.i.i882.not, i1 %18, i1 false
   %i.axv = or i16 %.sroa.01734.3, 16
-  %spec.select2415 = select i1 %or.cond29.not, i16 %.sroa.01734.3, i16 %i.axv
+  %spec.select2415 = select i1 %or.cond29.not, i16 %i.axv, i16 %.sroa.01734.3
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876.thread
-  %.sroa.01734.4 = phi i16 [ %spec.select2415, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885 ], [ %.sroa.01734.3, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876.thread ] ; 3 uses
+  %.sroa.01734.4 = phi i16 [ %.sroa.01734.3, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit876.thread ], [ %spec.select2415, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885 ] ; 3 uses
   %i.axw = load i32, ptr %i.awu, align 4, !range !59, !alias.scope !16483, !noundef !45 ; 3 uses
   %.not.i.i886 = icmp eq i32 %i.axw, -1
   br i1 %.not.i.i886, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894
@@ -921,26 +912,25 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i890 = load i8, ptr %.sroa.53.0..sroa_idx.i.i889, align 2, !alias.scope !16483
   %i.axx = icmp ne i32 %i.axw, 17
   call void @llvm.assume(i1 %i.axx)
-  %22 = icmp ne i32 %i.axw, 28
-  %23 = icmp ne i8 %.sroa.4.0.copyload.i.i888, 1
-  %or.cond.i.i.i891.not = select i1 %22, i1 true, i1 %23
-  %24 = and i8 %.sroa.53.0.copyload.i.i890, 1
-  %or.cond31.not2392 = icmp eq i8 %24, 0
-  %or.cond31.not = select i1 %or.cond.i.i.i891.not, i1 true, i1 %or.cond31.not2392
+  %19 = icmp eq i32 %i.axw, 28
+  %20 = icmp eq i8 %.sroa.4.0.copyload.i.i888, 1
+  %or.cond.i.i.i891.not = select i1 %19, i1 %20, i1 false
+  %21 = trunc i8 %.sroa.53.0.copyload.i.i890 to i1
+  %or.cond31.not = select i1 %or.cond.i.i.i891.not, i1 %21, i1 false
   %i.axy = or i16 %.sroa.01734.4, 32
-  %spec.select2416 = select i1 %or.cond31.not, i16 %.sroa.01734.4, i16 %i.axy
+  %spec.select2416 = select i1 %or.cond31.not, i16 %i.axy, i16 %.sroa.01734.4
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885.thread
-  %.sroa.01734.5 = phi i16 [ %spec.select2416, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894 ], [ %.sroa.01734.4, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885.thread ] ; 5 uses
+  %.sroa.01734.5 = phi i16 [ %.sroa.01734.4, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit885.thread ], [ %spec.select2416, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894 ] ; 5 uses
   switch i64 %.sroa.18.0, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921.thread [
     i64 10, label %bb.eq
     i64 9, label %bb.en
   ]
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit957, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921, %bb.et, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912.thread, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread
-  %.sroa.01734.6 = phi i16 [ %.sroa.01734.5, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread ], [ %spec.select2421, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit957 ], [ %.sroa.01734.11, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread ], [ %spec.select2421, %bb.et ], [ %.sroa.01734.8, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912.thread ], [ %spec.select2418, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921 ]
-  %.sroa.0206.0 = phi i1 [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread ], [ %not.or.cond50.not, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit957 ], [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread ], [ %i.azm, %bb.et ], [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912.thread ], [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921 ]
+  %.sroa.01734.6 = phi i16 [ %.sroa.01734.5, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread ], [ %.sroa.01734.11, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread ], [ %spec.select2421, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit957 ], [ %.sroa.01734.8, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912.thread ], [ %spec.select2421, %bb.et ], [ %spec.select2418, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921 ]
+  %.sroa.0206.0 = phi i1 [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread ], [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread ], [ %or.cond47.not, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit957 ], [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912.thread ], [ %i.azm, %bb.et ], [ false, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921 ]
   %i.axz = call { i32, i32 } @_RNvMsi_NtCsoTR8nlGN3X_18ty_python_semantic5typesNtB5_15DataclassParams10from_flags(ptr noundef nonnull %1, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %2, ptr noundef nonnull align 4 %3, i16 noundef %.sroa.01734.6) ; 2 uses
   %i.aya = extractvalue { i32, i32 } %i.axz, 0    ; 3 uses
   %i.ayb = extractvalue { i32, i32 } %i.axz, 1    ; 2 uses
@@ -986,18 +976,17 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i908 = load i8, ptr %.sroa.53.0..sroa_idx.i.i907, align 2, !alias.scope !16485
   %i.ayl = icmp ne i32 %i.ayk, 17
   call void @llvm.assume(i1 %i.ayl)
-  %25 = icmp ne i32 %i.ayk, 28
-  %26 = icmp ne i8 %.sroa.4.0.copyload.i.i906, 1
-  %or.cond.i.i.i909.not = select i1 %25, i1 true, i1 %26
-  %27 = and i8 %.sroa.53.0.copyload.i.i908, 1
-  %or.cond36.not2394 = icmp eq i8 %27, 0
-  %or.cond36.not = select i1 %or.cond.i.i.i909.not, i1 true, i1 %or.cond36.not2394
+  %22 = icmp eq i32 %i.ayk, 28
+  %23 = icmp eq i8 %.sroa.4.0.copyload.i.i906, 1
+  %or.cond.i.i.i909.not = select i1 %22, i1 %23, i1 false
+  %24 = trunc i8 %.sroa.53.0.copyload.i.i908 to i1
+  %or.cond36.not = select i1 %or.cond.i.i.i909.not, i1 %24, i1 false
   %i.aym = or i16 %.sroa.01734.7, 128
-  %spec.select2417 = select i1 %or.cond36.not, i16 %.sroa.01734.7, i16 %i.aym
+  %spec.select2417 = select i1 %or.cond36.not, i16 %i.aym, i16 %.sroa.01734.7
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912, %bb.ep
-  %.sroa.01734.8 = phi i16 [ %spec.select2417, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912 ], [ %.sroa.01734.7, %bb.ep ] ; 3 uses
+  %.sroa.01734.8 = phi i16 [ %.sroa.01734.7, %bb.ep ], [ %spec.select2417, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit912 ] ; 3 uses
   %i.ayn = load i32, ptr %i.aye, align 4, !range !59, !alias.scope !16486, !noundef !45 ; 3 uses
   %.not.i.i913 = icmp eq i32 %i.ayn, -1
   br i1 %.not.i.i913, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921.thread, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921
@@ -1009,14 +998,13 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i917 = load i8, ptr %.sroa.53.0..sroa_idx.i.i916, align 2, !alias.scope !16486
   %i.ayo = icmp ne i32 %i.ayn, 17
   call void @llvm.assume(i1 %i.ayo)
-  %28 = icmp ne i32 %i.ayn, 28
-  %29 = icmp ne i8 %.sroa.4.0.copyload.i.i915, 1
-  %or.cond.i.i.i918.not = select i1 %28, i1 true, i1 %29
-  %30 = and i8 %.sroa.53.0.copyload.i.i917, 1
-  %or.cond38.not2396 = icmp eq i8 %30, 0
-  %or.cond38.not = select i1 %or.cond.i.i.i918.not, i1 true, i1 %or.cond38.not2396
+  %25 = icmp eq i32 %i.ayn, 28
+  %26 = icmp eq i8 %.sroa.4.0.copyload.i.i915, 1
+  %or.cond.i.i.i918.not = select i1 %25, i1 %26, i1 false
+  %27 = trunc i8 %.sroa.53.0.copyload.i.i917 to i1
+  %or.cond38.not = select i1 %or.cond.i.i.i918.not, i1 %27, i1 false
   %i.ayp = or i16 %.sroa.01734.8, 256
-  %spec.select2418 = select i1 %or.cond38.not, i16 %.sroa.01734.8, i16 %i.ayp
+  %spec.select2418 = select i1 %or.cond38.not, i16 %i.ayp, i16 %.sroa.01734.8
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921.thread
 
 bb.eq:                                            ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit894.thread
@@ -1059,21 +1047,20 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i935 = load i8, ptr %.sroa.53.0..sroa_idx.i.i934, align 2, !alias.scope !16488
   %i.aza = icmp ne i32 %i.ayz, 17
   call void @llvm.assume(i1 %i.aza)
-  %31 = icmp ne i32 %i.ayz, 28
-  %32 = icmp ne i8 %.sroa.4.0.copyload.i.i933, 1
-  %or.cond.i.i.i936.not = select i1 %31, i1 true, i1 %32
-  %33 = and i8 %.sroa.53.0.copyload.i.i935, 1
-  %or.cond43.not2398 = icmp eq i8 %33, 0
-  %or.cond43.not = select i1 %or.cond.i.i.i936.not, i1 true, i1 %or.cond43.not2398
+  %28 = icmp eq i32 %i.ayz, 28
+  %29 = icmp eq i8 %.sroa.4.0.copyload.i.i933, 1
+  %or.cond.i.i.i936.not = select i1 %28, i1 %29, i1 false
+  %30 = trunc i8 %.sroa.53.0.copyload.i.i935 to i1
+  %or.cond43.not = select i1 %or.cond.i.i.i936.not, i1 %30, i1 false
   %i.azb = or i16 %.sroa.01734.9, 128
-  %spec.select2419 = select i1 %or.cond43.not, i16 %.sroa.01734.9, i16 %i.azb
+  %spec.select2419 = select i1 %or.cond43.not, i16 %i.azb, i16 %.sroa.01734.9
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939, %bb.es
-  %.sroa.01734.10 = phi i16 [ %spec.select2419, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939 ], [ %.sroa.01734.9, %bb.es ] ; 3 uses
+  %.sroa.01734.10 = phi i16 [ %.sroa.01734.9, %bb.es ], [ %spec.select2419, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939 ] ; 3 uses
   %i.azc = load i32, ptr %i.ays, align 4, !range !59, !alias.scope !16489, !noundef !45 ; 5 uses
-  %.not.i.i940 = icmp eq i32 %i.azc, -1           ; 2 uses
-  br i1 %.not.i.i940, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948
+  %.not.i.i940 = icmp ne i32 %i.azc, -1           ; 2 uses
+  br i1 %.not.i.i940, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939.thread
   %.sroa.4.0..sroa_idx.i.i941 = getelementptr inbounds nuw i8, ptr %.sroa.0161.0, i64 132
@@ -1082,18 +1069,17 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i944 = load i8, ptr %.sroa.53.0..sroa_idx.i.i943, align 2, !alias.scope !16489
   %i.azd = icmp ne i32 %i.azc, 17
   call void @llvm.assume(i1 %i.azd)
-  %34 = icmp ne i32 %i.azc, 28
-  %35 = icmp ne i8 %.sroa.4.0.copyload.i.i942, 1
-  %or.cond.i.i.i945.not = select i1 %34, i1 true, i1 %35
-  %36 = and i8 %.sroa.53.0.copyload.i.i944, 1
-  %or.cond45.not2400 = icmp eq i8 %36, 0
-  %or.cond45.not = select i1 %or.cond.i.i.i945.not, i1 true, i1 %or.cond45.not2400
+  %31 = icmp eq i32 %i.azc, 28
+  %32 = icmp eq i8 %.sroa.4.0.copyload.i.i942, 1
+  %or.cond.i.i.i945.not = select i1 %31, i1 %32, i1 false
+  %33 = trunc i8 %.sroa.53.0.copyload.i.i944 to i1
+  %or.cond45.not = select i1 %or.cond.i.i.i945.not, i1 %33, i1 false
   %i.aze = or i16 %.sroa.01734.10, 256
-  %spec.select2420 = select i1 %or.cond45.not, i16 %.sroa.01734.10, i16 %i.aze
+  %spec.select2420 = select i1 %or.cond45.not, i16 %i.aze, i16 %.sroa.01734.10
   br label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread
 
 _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948.thread: ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939.thread
-  %.sroa.01734.11 = phi i16 [ %spec.select2420, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948 ], [ %.sroa.01734.10, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939.thread ] ; 3 uses
+  %.sroa.01734.11 = phi i16 [ %.sroa.01734.10, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit939.thread ], [ %spec.select2420, %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit948 ] ; 3 uses
   %i.azf = load i32, ptr %i.ayt, align 4, !range !59, !alias.scope !16490, !noundef !45 ; 3 uses
   %.not.i.i949 = icmp eq i32 %i.azf, -1
   br i1 %.not.i.i949, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921.thread, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit957
@@ -1105,17 +1091,15 @@ _RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings2
   %.sroa.53.0.copyload.i.i953 = load i8, ptr %.sroa.53.0..sroa_idx.i.i952, align 2, !alias.scope !16490
   %i.azg = icmp ne i32 %i.azf, 17
   call void @llvm.assume(i1 %i.azg)
-  %37 = icmp ne i32 %i.azf, 28
-  %38 = icmp ne i8 %.sroa.4.0.copyload.i.i951, 1
-  %or.cond.i.i.i954.not = select i1 %37, i1 true, i1 %38
-  %39 = and i8 %.sroa.53.0.copyload.i.i953, 1
-  %or.cond47.not2402 = icmp eq i8 %39, 0
-  %or.cond47.not = select i1 %or.cond.i.i.i954.not, i1 true, i1 %or.cond47.not2402 ; 3 uses
+  %34 = icmp eq i32 %i.azf, 28
+  %35 = icmp eq i8 %.sroa.4.0.copyload.i.i951, 1
+  %or.cond.i.i.i954.not = select i1 %34, i1 %35, i1 false
+  %36 = trunc i8 %.sroa.53.0.copyload.i.i953 to i1
+  %or.cond47.not = select i1 %or.cond.i.i.i954.not, i1 %36, i1 false ; 3 uses
   %i.azh = or i16 %.sroa.01734.11, 512
-  %spec.select2421 = select i1 %or.cond47.not, i16 %.sroa.01734.11, i16 %i.azh ; 2 uses
-  %brmerge = or i1 %.not.i.i940, %or.cond47.not
-  %not.or.cond50.not = xor i1 %or.cond47.not, true
-  br i1 %brmerge, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921.thread, label %bb.et
+  %spec.select2421 = select i1 %or.cond47.not, i16 %i.azh, i16 %.sroa.01734.11 ; 2 uses
+  %brmerge.not = and i1 %.not.i.i940, %or.cond47.not
+  br i1 %brmerge.not, label %bb.et, label %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit921.thread
 
 bb.et:                                            ; preds = %_RNCNvMs3_NtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bindNtB7_8Bindings20evaluate_known_cases0Bd_.exit957
   %.sroa.4.0..sroa_idx.i.i968 = getelementptr inbounds nuw i8, ptr %.sroa.0161.0, i64 132

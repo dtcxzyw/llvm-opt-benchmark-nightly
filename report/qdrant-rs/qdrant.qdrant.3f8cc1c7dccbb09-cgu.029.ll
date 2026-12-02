@@ -202,9 +202,8 @@ bb.bq:                                            ; preds = %bb.bp
 
 bb.br:                                            ; preds = %bb.bs, %bb.bq, %bb.bp
   %.sroa.04.0.i = phi { i64, i1 } [ { i64 10240000, i1 false }, %bb.bp ], [ %i.kb, %bb.bs ], [ { i64 -1024, i1 true }, %bb.bq ] ; 2 uses
-  %3 = and i8 %i.ju, 1
-  %or.cond.not.i = icmp eq i8 %3, 0
-  br i1 %or.cond.not.i, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit, label %bb.bt
+  %3 = trunc i8 %i.ju to i1
+  br i1 %3, label %bb.bt, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit
 
 bb.bs:                                            ; preds = %bb.bq
   %i.kb = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %i.jy, i64 1024)
@@ -607,11 +606,10 @@ bb.gh:                                            ; preds = %bb.gg
   %i.yx = add i64 %i.yw, %..i134.i.i.i
   store i64 %i.yx, ptr %i.yv, align 8, !noalias !7731
   %.sroa.3.0.i137.i.i.i = select i1 %.not.i131.not.not.i.i.i, i64 undef, i64 %.sroa.7194.0.copyload.i.i.i ; 2 uses
-  %3 = and i64 %.sroa.0191.0.copyload.i.i.i, 1
-  %.not.i30.i.i = icmp eq i64 %3, 0
-  %.not63.i.i.i = icmp eq i64 %.sroa.3.0.i137.i.i.i, 0
-  %or.cond.i.i.i = select i1 %.not.i30.i.i, i1 true, i1 %.not63.i.i.i
-  br i1 %or.cond.i.i.i, label %bb.gk, label %bb.gi
+  %3 = trunc i64 %.sroa.0191.0.copyload.i.i.i to i1
+  %.not63.i.i.i = icmp ne i64 %.sroa.3.0.i137.i.i.i, 0
+  %or.cond.i.i.i = select i1 %3, i1 %.not63.i.i.i, i1 false
+  br i1 %or.cond.i.i.i, label %bb.gi, label %bb.gk
 
 bb.gi:                                            ; preds = %.cont.i.i.i
   %i.yy = getelementptr inbounds nuw i8, ptr %1, i64 1544 ; 3 uses
