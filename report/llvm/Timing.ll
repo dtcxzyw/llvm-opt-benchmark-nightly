@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZZN4llvm1
   %i.m = call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %.0.i110, i1 true)
   %i.n = or disjoint i32 %i.m, %i.l
   %i.o = zext i32 %i.n to i64
-  %i.p = getelementptr inbounds nuw [48 x i8], ptr %.val10, i64 %i.o ; 11 uses
+  %i.p = getelementptr inbounds nuw [48 x i8], ptr %.val10, i64 %i.o ; 12 uses
   %i.q = load i64, ptr %i.p, align 8, !tbaa !97   ; 2 uses
   %i.r = mul i64 %i.q, -4658895280553007687       ; 2 uses
   %i.s = lshr i64 %i.r, 31
@@ -280,11 +280,12 @@ bb.c:                                             ; preds = %._crit_edge.i
   br i1 %i.bg, label %_ZN4llvm15SmallVectorImplISt4pairIPKvSt10unique_ptrIN12_GLOBAL__N_19TimerImplESt14default_deleteIS6_EEEE5clearEv.exit39, label %_ZN4llvm15SmallVectorImplISt4pairIPKvSt10unique_ptrIN12_GLOBAL__N_19TimerImplESt14default_deleteIS6_EEEE12assignRemoteEOSB_.exit
 
 _ZN4llvm15SmallVectorImplISt4pairIPKvSt10unique_ptrIN12_GLOBAL__N_19TimerImplESt14default_deleteIS6_EEEE12assignRemoteEOSB_.exit: ; preds = %bb.c
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.p, i64 44
+  %.pre = load i32, ptr %.phi.trans.insert, align 4, !tbaa !28
   store ptr %.val.i.i.i.pre118, ptr %i.ay, align 8, !tbaa !26
   store i32 %i.bd, ptr %i.ba, align 8, !tbaa !27
-  %i.bh = getelementptr inbounds nuw i8, ptr %i.p, i64 44 ; 2 uses
-  %2 = load i32, ptr %i.bh, align 4, !tbaa !28
-  store i32 %2, ptr %i.bb, align 4, !tbaa !28
+  %i.bh = getelementptr inbounds nuw i8, ptr %i.p, i64 44
+  store i32 %.pre, ptr %i.bb, align 4, !tbaa !28
   store ptr %i.bf, ptr %i.az, align 8, !tbaa !26
   store i32 0, ptr %i.bh, align 4, !tbaa !28
   br label %_ZN4llvm9MapVectorIPKvSt10unique_ptrIN12_GLOBAL__N_19TimerImplESt14default_deleteIS5_EENS_8DenseMapIS2_jNS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_jEEEENS_11SmallVectorISt4pairIS2_S8_ELj0EEELj0EEC2EOSK_.exit.i.sink.split

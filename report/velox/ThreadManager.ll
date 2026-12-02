@@ -202,7 +202,7 @@ bb.a:
   %i.e = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.f = load ptr, ptr %i.e, align 8
   tail call void %i.f(ptr noundef nonnull align 8 dereferenceable(24) %i.c), !inline_history !0
-  %i.g = load ptr, ptr %i.a, align 8, !tbaa !103  ; 3 uses
+  %i.g = load ptr, ptr %i.a, align 8, !tbaa !103  ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %i.g, i64 8 ; 2 uses
   %i.i = load i64, ptr %i.h, align 8, !tbaa !151  ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.g, i64 16
@@ -605,7 +605,7 @@ bb.ay:                                            ; preds = %_ZN9__gnu_cxx27__ex
 
 _ZNSt12__shared_ptrIN6apache6thrift11concurrency13ThreadManager4TaskELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %bb.as, %bb.au, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i35, %bb.ay
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21
-  br i1 %.1.in6090, label %bb.d, label %._crit_edge, !llvm.loop !387
+  br i1 %.1.in6090, label %bb.d, label %._crit_edge.loopexit, !llvm.loop !387
 
 bb.az:                                            ; preds = %bb.ac, %bb.ab, %bb.aa, %.loopexit.split-lp53.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
   %.pn21 = phi { ptr, i32 } [ %i.ez, %bb.ab ], [ %i.fa, %bb.ac ], [ %i.ey, %bb.aa ], [ %lpad.loopexit.split-lp124, %.loopexit.split-lp53.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
@@ -613,8 +613,12 @@ bb.az:                                            ; preds = %bb.ac, %bb.ab, %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21
   br label %.loopexit.split-lp
 
-._crit_edge:                                      ; preds = %_ZNSt12__shared_ptrIN6apache6thrift11concurrency13ThreadManager4TaskELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit, %bb.a
-  %5 = load ptr, ptr %i.a, align 8, !tbaa !103    ; 4 uses
+._crit_edge.loopexit:                             ; preds = %_ZNSt12__shared_ptrIN6apache6thrift11concurrency13ThreadManager4TaskELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
+  %.pre72 = load ptr, ptr %i.a, align 8, !tbaa !103
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
+  %5 = phi ptr [ %i.g, %bb.a ], [ %.pre72, %._crit_edge.loopexit ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
   %i.hf = load ptr, ptr %0, align 8, !tbaa !90
   %i.hg = getelementptr inbounds nuw i8, ptr %i.hf, i64 24

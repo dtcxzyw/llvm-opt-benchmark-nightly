@@ -202,7 +202,7 @@ bb.aq:                                            ; preds = %bb.ap
 
 bb.ar:                                            ; preds = %bb.ap, %bb.aq
   %i.kk = phi i32 [ %i.ka, %bb.ap ], [ %.pre753, %bb.aq ] ; 2 uses
-  %i.kl = phi i32 [ %i.kb, %bb.ap ], [ %.pre751, %bb.aq ]
+  %i.kl = phi i32 [ %i.kb, %bb.ap ], [ %.pre751, %bb.aq ] ; 2 uses
   %indvars.iv.next717 = add nuw nsw i64 %indvars.iv716, 1
   %i.km = sext i32 %i.kk to i64
   %.not617.not = icmp slt i64 %indvars.iv716, %i.km
@@ -271,10 +271,11 @@ bb.at:                                            ; preds = %bb.as
   %i.me = sext i32 %i.md to i64
   %i.mf = getelementptr inbounds [8 x i8], ptr %i.s, i64 %i.me
   call void @drot_(ptr noundef nonnull %i.f, ptr noundef %i.mc, ptr noundef nonnull @c__1, ptr noundef %i.mf, ptr noundef nonnull @c__1, ptr noundef %i.lj, ptr noundef nonnull %i.ll) #5
+  %.pre754 = load i32, ptr %i.m, align 4, !tbaa !31
   br label %bb.au
 
 bb.au:                                            ; preds = %bb.at, %bb.as
-  %18 = load i32, ptr %i.m, align 4, !tbaa !31
+  %18 = phi i32 [ %.pre754, %bb.at ], [ %i.kl, %bb.as ]
   %i.mg = add nsw i32 %18, 1
   store i32 %i.mg, ptr %i.m, align 4, !tbaa !31
   %i.mh = load i32, ptr %i.o, align 4, !tbaa !31  ; 2 uses

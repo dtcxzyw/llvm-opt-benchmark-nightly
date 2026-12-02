@@ -202,7 +202,11 @@ bb.i:                                             ; preds = %.lr.ph
   %i.af = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
   %i.ag = load i64, ptr %i.af, align 8, !tbaa !64
   %.not26 = icmp eq i64 %i.ag, 0
-  br i1 %.not26, label %.loopexit, label %.lr.ph34
+  br i1 %.not26, label %.loopexit30..loopexit_crit_edge, label %.lr.ph34
+
+.loopexit30..loopexit_crit_edge:                  ; preds = %.loopexit30
+  %.pre37 = load ptr, ptr %i.d, align 8, !tbaa !12
+  br label %.loopexit
 
 .lr.ph34:                                         ; preds = %.loopexit30
   %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 8
@@ -261,15 +265,15 @@ bb.o:                                             ; preds = %bb.m
   call void @free(ptr noundef %i.bd) #7
   %i.be = load ptr, ptr %i.e, align 8, !tbaa !12
   call void @free(ptr noundef %i.be) #7
-  %i.bf = load ptr, ptr %i.f, align 8, !tbaa !12
+  %i.bf = load ptr, ptr %i.f, align 8, !tbaa !12  ; 2 uses
   store ptr %i.bf, ptr %i.d, align 8, !tbaa !12
   %i.bg = add nuw i64 %.133, 1                    ; 2 uses
   %i.bh = load i64, ptr %i.af, align 8, !tbaa !64
   %i.bi = icmp ult i64 %i.bg, %i.bh
   br i1 %i.bi, label %bb.j, label %.loopexit, !llvm.loop !60
 
-.loopexit:                                        ; preds = %bb.o, %.loopexit30
-  %4 = load ptr, ptr %i.d, align 8, !tbaa !12
+.loopexit:                                        ; preds = %bb.o, %.loopexit30..loopexit_crit_edge
+  %4 = phi ptr [ %.pre37, %.loopexit30..loopexit_crit_edge ], [ %i.bf, %bb.o ]
   store ptr %4, ptr %0, align 8, !tbaa !12
   br label %bb.p
 

@@ -205,13 +205,17 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 .critedge5:                                       ; preds = %.lr.ph117, %.lr.ph96, %bb.d
   %i.db = load ptr, ptr %i.p, align 8, !tbaa !176 ; 3 uses
   %.not7998 = icmp eq ptr %i.db, null
-  br i1 %.not7998, label %.critedge7, label %.lr.ph100
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
+  br i1 %.not7998, label %.critedge5..critedge7_crit_edge, label %.lr.ph100
+
+.critedge5..critedge7_crit_edge:                  ; preds = %.critedge5
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !177
+  br label %.critedge7
 
 .lr.ph100:                                        ; preds = %.critedge5
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 2 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.dd = load ptr, ptr %i.p, align 8, !tbaa !176
-  %i.de = load i32, ptr %2, align 8, !tbaa !177
+  %i.de = load i32, ptr %.phi.trans.insert, align 8, !tbaa !177 ; 2 uses
   %i.df = sext i32 %i.de to i64
   %i.dg = getelementptr inbounds [16 x i8], ptr %i.dd, i64 %i.df
   %.not80118 = icmp eq ptr %i.db, %i.dg
@@ -231,14 +235,13 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %.not78 = icmp eq ptr %i.dk, %i.do
   br i1 %.not78, label %.critedge5, label %.lr.ph117
 
-.critedge7:                                       ; preds = %bb.g, %.lr.ph100, %.critedge5
+.critedge7:                                       ; preds = %bb.g, %.lr.ph100, %.critedge5..critedge7_crit_edge
+  %2 = phi i32 [ %.pre, %.critedge5..critedge7_crit_edge ], [ %i.de, %.lr.ph100 ], [ %i.ek, %bb.g ]
   %or.cond = select i1 %.0.lcssa, i1 true, i1 %.069.lcssa
   %spec.store.select = select i1 %or.cond, i32 75, i32 74
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 56
-  %4 = load i32, ptr %3, align 8, !tbaa !177
   %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.dq = load i32, ptr %i.dp, align 8, !tbaa !175
-  %i.dr = shl i32 %4, 8
+  %i.dr = shl i32 %2, 8
   %i.ds = or i32 %i.dr, %i.dq
   %i.dt = trunc i32 %i.ds to i16
   %i.du = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -272,7 +275,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   tail call void %i.eh(ptr noundef nonnull %i.ef, ptr noundef %1) #12
   %i.ei = getelementptr inbounds nuw i8, ptr %.06799119, i64 16 ; 2 uses
   %i.ej = load ptr, ptr %i.p, align 8, !tbaa !176
-  %i.ek = load i32, ptr %2, align 8, !tbaa !177
+  %i.ek = load i32, ptr %.phi.trans.insert, align 8, !tbaa !177 ; 2 uses
   %i.el = sext i32 %i.ek to i64
   %i.em = getelementptr inbounds [16 x i8], ptr %i.ej, i64 %i.el
   %.not80 = icmp eq ptr %i.ei, %i.em

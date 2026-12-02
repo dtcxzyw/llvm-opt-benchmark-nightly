@@ -205,7 +205,7 @@ bb.a:
   %2 = alloca %"class.std::deque", align 8        ; 11 uses
   %3 = alloca %"class.std::deque", align 8        ; 11 uses
   %4 = alloca %"class.cv::MatExpr", align 8       ; 10 uses
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 8 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 10 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %i.c = load i32, ptr %i.b, align 8, !tbaa !113  ; 2 uses
   %i.d = icmp sgt i32 %i.c, 0
@@ -444,7 +444,7 @@ bb.x:                                             ; preds = %bb.w, %.lr.ph.split
 bb.y:                                             ; preds = %.lr.ph.split
   %i.cp = mul nuw nsw i32 %i.cn, %.0179212
   %i.cq = add nsw i32 %i.cp, %.0177206            ; 4 uses
-  %i.cr = load ptr, ptr %i.a, align 8, !tbaa !134 ; 4 uses
+  %i.cr = load ptr, ptr %i.a, align 8, !tbaa !134 ; 2 uses
   %i.cs = sext i32 %i.cq to i64
   %i.ct = getelementptr i8, ptr %i.cr, i64 %i.cs
   %i.cu = getelementptr i8, ptr %i.ct, i64 -1
@@ -458,17 +458,19 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.cx, label %bb.aa, label %bb.ab
 
 bb.aa:                                            ; preds = %bb.z
+  %5 = load ptr, ptr %i.a, align 8, !tbaa !134    ; 2 uses
   %i.cy = sext i32 %i.cq to i64
-  %i.cz = getelementptr i8, ptr %i.cr, i64 %i.cy
+  %i.cz = getelementptr i8, ptr %5, i64 %i.cy
   %i.da = getelementptr i8, ptr %i.cz, i64 1
   %i.db = load i8, ptr %i.da, align 1, !tbaa !73
   %.not193 = icmp eq i8 %i.co, %i.db
   br i1 %.not193, label %bb.ab, label %bb.af
 
 bb.ab:                                            ; preds = %bb.aa, %bb.z
+  %6 = phi ptr [ %5, %bb.aa ], [ %i.cr, %bb.z ]
   %i.dc = sub nsw i32 %i.cq, %i.cn
   %i.dd = sext i32 %i.dc to i64
-  %i.de = getelementptr inbounds i8, ptr %i.cr, i64 %i.dd
+  %i.de = getelementptr inbounds i8, ptr %6, i64 %i.dd
   %i.df = load i8, ptr %i.de, align 1, !tbaa !73
   %.not195 = icmp eq i8 %i.co, %i.df
   br i1 %.not195, label %bb.ac, label %bb.af
@@ -480,9 +482,10 @@ bb.ac:                                            ; preds = %bb.ab
   br i1 %i.di, label %bb.ad, label %bb.ae
 
 bb.ad:                                            ; preds = %bb.ac
+  %7 = load ptr, ptr %i.a, align 8, !tbaa !134
   %i.dj = add nsw i32 %i.cq, %i.cn
   %i.dk = sext i32 %i.dj to i64
-  %i.dl = getelementptr inbounds i8, ptr %i.cr, i64 %i.dk
+  %i.dl = getelementptr inbounds i8, ptr %7, i64 %i.dk
   %i.dm = load i8, ptr %i.dl, align 1, !tbaa !73
   %.not196 = icmp eq i8 %i.co, %i.dm
   br i1 %.not196, label %bb.ae, label %bb.af

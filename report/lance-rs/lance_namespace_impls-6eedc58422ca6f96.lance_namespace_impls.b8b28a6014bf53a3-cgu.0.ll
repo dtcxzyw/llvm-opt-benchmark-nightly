@@ -206,6 +206,7 @@ bb.j:                                             ; preds = %bb.n
   br label %bb.g
 
 bb.k:                                             ; preds = %.lr.ph426, %bb.ad
+  %4 = phi i64 [ 0, %.lr.ph426 ], [ %i.de, %bb.ad ]
   %i.bl = phi i64 [ 0, %.lr.ph426 ], [ %.lcssa326, %bb.ad ] ; 2 uses
   %.sroa.0181.0425 = phi i64 [ 0, %.lr.ph426 ], [ %.sroa.0181.1.lcssa, %bb.ad ] ; 2 uses
   %.sroa.0182.0424 = phi ptr [ %.sroa.10.0.i15.i.i.i.i499, %.lr.ph426 ], [ %i.bm, %bb.ad ] ; 2 uses
@@ -366,14 +367,19 @@ bb.t:                                             ; preds = %_RINvNtCscI6d9CVNmL
   %i.cg = icmp eq i64 %.val1.i, 0
   br i1 %i.cg, label %_RNvXso_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecNtNtCs9KQ7US1M400_11lance_table6rowids13RowIdSequenceENtNtNtCscI6d9CVNmLh_4core3ops4drop4Drop4dropCsfR8GmIBoxTX_21lance_namespace_impls.exit.i, label %.lr.ph.i.i.i
 
-.outer._crit_edge:                                ; preds = %.outer, %.outer.thread, %bb.k
-  %.sroa.0181.1.lcssa = phi i64 [ %.sroa.0181.0425, %bb.k ], [ %i.eh, %.outer.thread ], [ 0, %.outer ]
-  %.lcssa326 = phi i64 [ %i.bl, %bb.k ], [ %i.eh, %.outer.thread ], [ 0, %.outer ]
+.outer._crit_edge.loopexit:                       ; preds = %.outer, %.outer.thread
+  %.sroa.0181.2517 = phi i64 [ %i.eh, %.outer.thread ], [ 0, %.outer ] ; 2 uses
+  %.pre = load i64, ptr %i.bh, align 8, !alias.scope !12102
+  br label %.outer._crit_edge
+
+.outer._crit_edge:                                ; preds = %.outer._crit_edge.loopexit, %bb.k
+  %5 = phi i64 [ %.pre, %.outer._crit_edge.loopexit ], [ %4, %bb.k ] ; 3 uses
+  %.sroa.0181.1.lcssa = phi i64 [ %.sroa.0181.2517, %.outer._crit_edge.loopexit ], [ %.sroa.0181.0425, %bb.k ]
+  %.lcssa326 = phi i64 [ %.sroa.0181.2517, %.outer._crit_edge.loopexit ], [ %i.bl, %bb.k ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.q)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.q, ptr noundef nonnull align 8 dereferenceable(24) %i.x, i64 24, i1 false)
-  %4 = load i64, ptr %i.bh, align 8, !alias.scope !12102, !noundef !422 ; 3 uses
   %i.ch = load i64, ptr %i.z, align 8, !range !425, !alias.scope !12102, !noundef !422
-  %i.ci = icmp eq i64 %4, %i.ch
+  %i.ci = icmp eq i64 %5, %i.ch
   br i1 %i.ci, label %bb.u, label %bb.ad
 
 bb.u:                                             ; preds = %.outer._crit_edge
@@ -525,9 +531,9 @@ bb.ac:                                            ; preds = %_RNvXso_NtCs40k4W9m
 
 bb.ad:                                            ; preds = %bb.u, %.outer._crit_edge
   %i.dc = load ptr, ptr %i.bg, align 8, !alias.scope !12102, !nonnull !422, !noundef !422
-  %i.dd = getelementptr inbounds nuw [24 x i8], ptr %i.dc, i64 %4
+  %i.dd = getelementptr inbounds nuw [24 x i8], ptr %i.dc, i64 %5
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.dd, ptr noundef nonnull readonly align 8 dereferenceable(24) %i.q, i64 24, i1 false)
-  %i.de = add i64 %4, 1
+  %i.de = add i64 %5, 1                           ; 2 uses
   store i64 %i.de, ptr %i.bh, align 8, !alias.scope !12102
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x)
@@ -584,7 +590,7 @@ _RNvNtCs40k4W9msRzi_5alloc5boxed14box_new_uninit.exit: ; preds = %bb.ag
   %i.dk = sub nuw i64 %.sroa.05.0.ph414, %i.co    ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.t)
   %.not87.not = icmp eq i64 %i.dk, 0
-  br i1 %.not87.not, label %.outer._crit_edge, label %.lr.ph.split.preheader
+  br i1 %.not87.not, label %.outer._crit_edge.loopexit, label %.lr.ph.split.preheader
 
 bb.ai:                                            ; preds = %bb.ah
   %lpad.thr_comm = landingpad { ptr, i32 }
@@ -758,9 +764,9 @@ _RNvNtCs40k4W9msRzi_5alloc5boxed14box_new_uninit.exit169: ; preds = %bb.as
 
 .outer.thread:                                    ; preds = %_RNvNtCs40k4W9msRzi_5alloc5boxed14box_new_uninit.exit169
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u)
-  %i.eh = add i64 %.lcssa433, %.sroa.05.0.ph414   ; 2 uses
+  %i.eh = add i64 %.lcssa433, %.sroa.05.0.ph414
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v)
-  br label %.outer._crit_edge
+  br label %.outer._crit_edge.loopexit
 
 bb.au:                                            ; preds = %bb.at
   %i.ei = landingpad { ptr, i32 }
@@ -1163,15 +1169,15 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtCs40k4W9msRzi_5alloc3vec3VecjEECsfR
   invoke fastcc void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapxINtNtCs40k4W9msRzi_5alloc4sync3ArcDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_EEECsfR8GmIBoxTX_21lance_namespace_impls(ptr noalias noundef align 8 dereferenceable(48) %i.g) #73
           to label %bb.u unwind label %bb.al
 
-_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapxINtNtCs40k4W9msRzi_5alloc4sync3ArcDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_EEECsfR8GmIBoxTX_21lance_namespace_impls.exit: ; preds = %bb.ab, %bb.ac
+_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtNtNtCsgczF5crJ4sT_3std11collections4hash3map7HashMapxINtNtCs40k4W9msRzi_5alloc4sync3ArcDNtNtCs4ytUTZt2Gw9_11arrow_array5array5ArrayEL_EEECsfR8GmIBoxTX_21lance_namespace_impls.exit: ; preds = %bb.ac, %bb.ab
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
+  %.pre = load ptr, ptr %i.h, align 8, !alias.scope !217781
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
-  call void @llvm.experimental.noalias.scope.decl(metadata !217781)
   call void @llvm.experimental.noalias.scope.decl(metadata !217782)
   call void @llvm.experimental.noalias.scope.decl(metadata !217783)
   call void @llvm.experimental.noalias.scope.decl(metadata !217784)
-  %3 = load ptr, ptr %i.h, align 8, !alias.scope !217785, !nonnull !422, !noundef !422
-  %i.cv = atomicrmw add ptr %3, i64 -1 release, align 8, !noalias !217785
+  call void @llvm.experimental.noalias.scope.decl(metadata !217785)
+  %i.cv = atomicrmw add ptr %.pre, i64 -1 release, align 8, !noalias !217781
   %i.cw = icmp eq i64 %i.cv, 1
   br i1 %i.cw, label %bb.ai, label %bb.ak
 
@@ -1574,11 +1580,11 @@ begin_hunk_2_@llvm.vector.reduce.umax.v4i16
 !217778 = !{!217726}
 !217779 = !{!217728}
 !217780 = !{!217730}
-!217781 = !{!217732}
-!217782 = !{!217734}
-!217783 = !{!217736}
-!217784 = !{!217738}
-!217785 = !{!217738, !217736, !217734, !217732}
+!217781 = !{!217738, !217736, !217734, !217732}
+!217782 = !{!217732}
+!217783 = !{!217734}
+!217784 = !{!217736}
+!217785 = !{!217738}
 !217786 = !{!217740}
 !217787 = !{!217742}
 !217788 = !{!217744}

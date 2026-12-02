@@ -205,7 +205,8 @@ bb.y:                                             ; preds = %.lr.ph107.i
 .lr.ph103.peel.next.i.preheader:                  ; preds = %bb.y
   %i.mk = sext i32 %i.mg to i64
   %i.ml = getelementptr inbounds [8 x i8], ptr %i.mj, i64 %i.mk
-  %i.mm = load <2 x float>, ptr %i.ml, align 8
+  %10 = load <2 x float>, ptr %i.ml, align 8
+  %i.mm = load <2 x float>, ptr %i.mj, align 8
   br label %.lr.ph103.peel.next.i
 
 ._crit_edge104.loopexit.loopexit.i:               ; preds = %bb.ac
@@ -224,25 +225,25 @@ bb.y:                                             ; preds = %.lr.ph107.i
 .lr.ph103.peel.next.i:                            ; preds = %.lr.ph103.peel.next.i.preheader, %bb.ac
   %indvars.iv114.i = phi i64 [ %indvars.iv.next115.i, %bb.ac ], [ 1, %.lr.ph103.peel.next.i.preheader ] ; 4 uses
   %i.ms = phi i32 [ %i.ni, %bb.ac ], [ %i.mf, %.lr.ph103.peel.next.i.preheader ]
-  %.pn.i = phi ptr [ %i.mu, %bb.ac ], [ %i.mj, %.lr.ph103.peel.next.i.preheader ]
-  %i.mt = phi <2 x float> [ %i.nh, %bb.ac ], [ %i.mm, %.lr.ph103.peel.next.i.preheader ] ; 2 uses
+  %11 = phi <2 x float> [ %14, %bb.ac ], [ %i.mm, %.lr.ph103.peel.next.i.preheader ] ; 2 uses
+  %i.mt = phi <2 x float> [ %i.nh, %bb.ac ], [ %10, %.lr.ph103.peel.next.i.preheader ] ; 2 uses
   %i.mu = getelementptr inbounds nuw [8 x i8], ptr %i.mj, i64 %indvars.iv114.i ; 3 uses
   %i.mv = sext i32 %i.ms to i64
   %i.mw = getelementptr inbounds [8 x i8], ptr %i.mj, i64 %i.mv
   %i.mx = sub nsw i64 0, %indvars.iv114.i
   %i.my = getelementptr inbounds [8 x i8], ptr %i.mw, i64 %i.mx ; 2 uses
-  %i.mz = load <2 x float>, ptr %i.mu, align 8
+  %i.mz = load <2 x float>, ptr %i.mu, align 8    ; 2 uses
   %i.na = fcmp une <2 x float> %i.mz, zeroinitializer
   %i.nb = bitcast <2 x i1> %i.na to i2
   %i.nc = icmp eq i2 %i.nb, 0
   br i1 %i.nc, label %bb.z, label %bb.aa
 
 bb.z:                                             ; preds = %.lr.ph103.peel.next.i
-  %10 = load <2 x float>, ptr %.pn.i, align 4
-  store <2 x float> %10, ptr %i.mu, align 8
+  store <2 x float> %11, ptr %i.mu, align 8
   br label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %.lr.ph103.peel.next.i
+  %12 = phi <2 x float> [ %11, %bb.z ], [ %i.mz, %.lr.ph103.peel.next.i ]
   %i.nd = load <2 x float>, ptr %i.my, align 8    ; 2 uses
   %i.ne = fcmp une <2 x float> %i.nd, zeroinitializer
   %i.nf = bitcast <2 x i1> %i.ne to i2
@@ -251,9 +252,11 @@ bb.aa:                                            ; preds = %bb.z, %.lr.ph103.pe
 
 bb.ab:                                            ; preds = %bb.aa
   store <2 x float> %i.mt, ptr %i.my, align 8
+  %13 = load <2 x float>, ptr %i.mu, align 8
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa
+  %14 = phi <2 x float> [ %13, %bb.ab ], [ %12, %bb.aa ]
   %i.nh = phi <2 x float> [ %i.mt, %bb.ab ], [ %i.nd, %bb.aa ]
   %indvars.iv.next115.i = add nuw nsw i64 %indvars.iv114.i, 1
   %i.ni = load i32, ptr %i.ar, align 4, !tbaa !37 ; 4 uses

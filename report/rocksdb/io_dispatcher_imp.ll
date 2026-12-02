@@ -204,9 +204,9 @@ bb.e:                                             ; preds = %bb.d, %_ZN7rocksdb1
 ; Function Attrs: mustprogress uwtable
 define void @_ZN7rocksdb16IODispatcherImpl4Impl28TryDispatchPendingPrefetchesEv(ptr noundef nonnull align 8 dereferenceable(176) %0) local_unnamed_addr #4 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::shared_ptr.15", align 16 ; 17 uses
+  %1 = alloca %"class.std::shared_ptr.15", align 16 ; 16 uses
   %2 = alloca %"class.std::shared_ptr.281", align 8 ; 11 uses
-  %3 = alloca %"class.std::vector.3", align 8     ; 11 uses
+  %3 = alloca %"class.std::vector.3", align 8     ; 10 uses
   %4 = alloca %"class.std::shared_ptr", align 16  ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 5 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 3 uses
@@ -337,10 +337,10 @@ _ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader: ; preds = %bb.k
   br i1 %.not163290, label %.loopexit173, label %.lr.ph292
 
 .lr.ph292:                                        ; preds = %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader, %_ZNSt6vectorImSaImEED2Ev.exit
-  %i.at = phi ptr [ %i.jh, %_ZNSt6vectorImSaImEED2Ev.exit ], [ null, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 5 uses
-  %i.au = phi ptr [ %i.ji, %_ZNSt6vectorImSaImEED2Ev.exit ], [ null, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 2 uses
-  %i.av = phi ptr [ %i.jj, %_ZNSt6vectorImSaImEED2Ev.exit ], [ null, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 2 uses
-  %i.aw = phi ptr [ %i.jg, %_ZNSt6vectorImSaImEED2Ev.exit ], [ %i.an, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 4 uses
+  %i.at = phi ptr [ %i.jg, %_ZNSt6vectorImSaImEED2Ev.exit ], [ %i.an, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 9 uses
+  %i.au = phi ptr [ %i.jh, %_ZNSt6vectorImSaImEED2Ev.exit ], [ null, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 6 uses
+  %i.av = phi ptr [ %i.ji, %_ZNSt6vectorImSaImEED2Ev.exit ], [ null, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 2 uses
+  %i.aw = phi ptr [ %i.jj, %_ZNSt6vectorImSaImEED2Ev.exit ], [ null, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 2 uses
   %i.ax = phi ptr [ %i.jn, %_ZNSt6vectorImSaImEED2Ev.exit ], [ %i.as, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ] ; 7 uses
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !359 ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
@@ -349,10 +349,10 @@ _ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader: ; preds = %bb.k
   br i1 %i.bb, label %._crit_edge.thread, label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph292
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.aw, i64 136
-  %i.bd = getelementptr inbounds nuw i8, ptr %i.aw, i64 112
-  %i.be = getelementptr inbounds nuw i8, ptr %i.aw, i64 120
-  %i.bf = getelementptr inbounds nuw i8, ptr %i.aw, i64 128
+  %i.bc = getelementptr inbounds nuw i8, ptr %i.at, i64 136
+  %i.bd = getelementptr inbounds nuw i8, ptr %i.at, i64 112
+  %i.be = getelementptr inbounds nuw i8, ptr %i.at, i64 120
+  %i.bf = getelementptr inbounds nuw i8, ptr %i.at, i64 128
   %i.bg = load ptr, ptr %2, align 8
   %i.bh = getelementptr inbounds nuw i8, ptr %i.bg, i64 152
   br label %bb.l
@@ -505,10 +505,9 @@ _ZNSt6vectorImSaImEE9push_backERKm.exit:          ; preds = %_ZNSt6vectorImSaImE
 ._crit_edge.thread:                               ; preds = %.lr.ph292, %._crit_edge
   %.sroa.18.0.lcssa420 = phi ptr [ %.sroa.18.1, %._crit_edge ], [ null, %.lr.ph292 ]
   %.sroa.0132.0.lcssa418 = phi ptr [ %.sroa.0132.1, %._crit_edge ], [ null, %.lr.ph292 ]
-  %5 = load ptr, ptr %1, align 16, !tbaa !362     ; 5 uses
-  %i.cy = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 3 uses
+  %i.cy = getelementptr inbounds nuw i8, ptr %i.at, i64 48 ; 3 uses
   %i.cz = load ptr, ptr %i.cy, align 8, !tbaa !426 ; 5 uses
-  %i.da = getelementptr inbounds nuw i8, ptr %5, i64 64 ; 2 uses
+  %i.da = getelementptr inbounds nuw i8, ptr %i.at, i64 64 ; 2 uses
   %i.db = load ptr, ptr %i.da, align 8, !tbaa !629
   %i.dc = getelementptr inbounds i8, ptr %i.db, i64 -32
   %.not.i51 = icmp eq ptr %i.cz, %i.dc
@@ -547,10 +546,10 @@ bb.z:                                             ; preds = %bb.y
   br label %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE16_M_pop_front_auxEv.exit.i
 
 _ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE16_M_pop_front_auxEv.exit.i: ; preds = %bb.z, %bb.y
-  %i.dq = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 2 uses
+  %i.dq = getelementptr inbounds nuw i8, ptr %i.at, i64 56 ; 2 uses
   %i.dr = load ptr, ptr %i.dq, align 8, !tbaa !630
   tail call void @_ZdlPvm(ptr noundef %i.dr, i64 noundef 512) #25
-  %i.ds = getelementptr inbounds nuw i8, ptr %5, i64 72 ; 2 uses
+  %i.ds = getelementptr inbounds nuw i8, ptr %i.at, i64 72 ; 2 uses
   %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !427
   %i.du = getelementptr inbounds nuw i8, ptr %i.dt, i64 8 ; 2 uses
   store ptr %i.du, ptr %i.ds, align 8, !tbaa !428
@@ -688,9 +687,9 @@ _ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62: ; pre
   br label %bb.be
 
 bb.aj:                                            ; preds = %.lr.ph287, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit
-  %i.fy = phi ptr [ %i.at, %.lr.ph287 ], [ %i.gs, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit ] ; 7 uses
-  %i.fz = phi ptr [ %i.au, %.lr.ph287 ], [ %i.gt, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit ] ; 3 uses
-  %i.ga = phi ptr [ %i.av, %.lr.ph287 ], [ %i.gu, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit ] ; 3 uses
+  %i.fy = phi ptr [ %i.au, %.lr.ph287 ], [ %i.gs, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit ] ; 7 uses
+  %i.fz = phi ptr [ %i.av, %.lr.ph287 ], [ %i.gt, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit ] ; 3 uses
+  %i.ga = phi ptr [ %i.aw, %.lr.ph287 ], [ %i.gu, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit ] ; 3 uses
   %.sroa.0120.0285 = phi ptr [ %.sroa.0132.1, %.lr.ph287 ], [ %i.iw, %_ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit ] ; 2 uses
   %i.gb = load i64, ptr %.sroa.0120.0285, align 8, !tbaa !64 ; 8 uses
   %.not.i63 = icmp eq ptr %i.ga, %i.fz
@@ -937,7 +936,7 @@ _ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit: ; preds = %
   br label %.loopexit.split-lp
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.t, %bb.am
-  %.pr356 = phi ptr [ %i.at, %bb.t ], [ %i.fy, %bb.am ]
+  %.pr356 = phi ptr [ %i.au, %bb.t ], [ %i.fy, %bb.am ]
   %.sroa.0132.0216 = phi ptr [ %.sroa.0132.0277, %bb.t ], [ %.sroa.0132.1, %bb.am ]
   %.sroa.18.0197 = phi ptr [ %.sroa.18.0279, %bb.t ], [ %.sroa.18.1, %bb.am ]
   %lpad.loopexit.split-lp178 = landingpad { ptr, i32 }
@@ -945,7 +944,7 @@ _ZNSt13unordered_setImSt4hashImESt8equal_toImESaImEE5eraseERKm.exit: ; preds = %
   br label %.loopexit.split-lp
 
 .loopexit.split-lp:                               ; preds = %.loopexit.split-lp.loopexit, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.loopexit168
-  %.pr355 = phi ptr [ %i.fy, %.loopexit168 ], [ %i.at, %.loopexit.split-lp.loopexit ], [ %.pr356, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.at, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp ]
+  %.pr355 = phi ptr [ %i.fy, %.loopexit168 ], [ %i.au, %.loopexit.split-lp.loopexit ], [ %.pr356, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %i.au, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp ]
   %.sroa.0132.0212 = phi ptr [ %.sroa.0132.1, %.loopexit168 ], [ %.sroa.0132.0277, %.loopexit.split-lp.loopexit ], [ %.sroa.0132.0216, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.sroa.0132.1, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp ] ; 3 uses
   %.sroa.18.0193 = phi ptr [ %.sroa.18.1, %.loopexit168 ], [ %.sroa.18.0279, %.loopexit.split-lp.loopexit ], [ %.sroa.18.0197, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %.sroa.18.1, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp ]
   %lpad.phi = phi { ptr, i32 } [ %lpad.loopexit, %.loopexit168 ], [ %lpad.loopexit169, %.loopexit.split-lp.loopexit ], [ %lpad.loopexit.split-lp178, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp ]
@@ -978,10 +977,10 @@ bb.be:                                            ; preds = %_ZNSt5dequeIN7rocks
   %.sroa.18.0.lcssa419 = phi ptr [ %.sroa.18.1, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %.sroa.18.0.lcssa420, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ]
   %.sroa.0132.0.lcssa417 = phi ptr [ %.sroa.0132.1, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %.sroa.0132.0.lcssa418, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ] ; 3 uses
   %i.jf = phi ptr [ %storemerge.i60, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %storemerge.i, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ]
-  %i.jg = phi ptr [ %i.ey, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %5, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ] ; 3 uses
-  %i.jh = phi ptr [ %i.gs, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %i.at, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ]
-  %i.ji = phi ptr [ %i.gt, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %i.au, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ]
-  %i.jj = phi ptr [ %i.gu, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %i.av, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ]
+  %i.jg = phi ptr [ %i.ey, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %i.at, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ] ; 3 uses
+  %i.jh = phi ptr [ %i.gs, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %i.au, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ] ; 2 uses
+  %i.ji = phi ptr [ %i.gt, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %i.av, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ]
+  %i.jj = phi ptr [ %i.gu, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit62 ], [ %i.aw, %_ZNSt5dequeIN7rocksdb22CoalescedPrefetchGroupESaIS1_EE9pop_frontEv.exit ]
   %.not.i.i.i75 = icmp eq ptr %.sroa.0132.0.lcssa417, null
   br i1 %.not.i.i.i75, label %_ZNSt6vectorImSaImEED2Ev.exit, label %bb.bf
 
@@ -1020,6 +1019,7 @@ bb.bh:                                            ; preds = %_ZNSt6vectorImSaImE
   unreachable
 
 .loopexit173:                                     ; preds = %_ZNSt6vectorImSaImEED2Ev.exit, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader, %_ZNSt6vectorImSaImEED2Ev.exit.thread
+  %.pr359 = phi ptr [ %i.au, %_ZNSt6vectorImSaImEED2Ev.exit.thread ], [ null, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ], [ %i.jh, %_ZNSt6vectorImSaImEED2Ev.exit ] ; 2 uses
   %.not163235 = phi i1 [ false, %_ZNSt6vectorImSaImEED2Ev.exit.thread ], [ true, %_ZN7rocksdb9MutexLockC2EPNS_4port5MutexE.exit47.preheader ], [ true, %_ZNSt6vectorImSaImEED2Ev.exit ]
   invoke void @_ZN7rocksdb4port5Mutex6UnlockEv(ptr noundef nonnull align 8 dereferenceable(40) %i.ao)
           to label %_ZN7rocksdb9MutexLockD2Ev.exit79 unwind label %bb.bi
@@ -1226,7 +1226,7 @@ _ZN7rocksdb9MutexLockD2Ev.exit86:                 ; preds = %bb.ca, %_ZN9__gnu_c
   %i.mo = getelementptr inbounds nuw i8, ptr %i.mn, i64 232 ; 2 uses
   %i.mp = load ptr, ptr %i.mo, align 8, !tbaa !147
   %.not164 = icmp eq ptr %i.mp, null
-  %.pre352 = load ptr, ptr %3, align 8, !tbaa !359 ; 3 uses
+  %.pre352 = load ptr, ptr %3, align 8, !tbaa !359 ; 4 uses
   %.pre353 = load ptr, ptr %i.k, align 8, !tbaa !359 ; 3 uses
   %i.mq = icmp eq ptr %.pre352, %.pre353
   %or.cond = select i1 %.not164, i1 true, i1 %i.mq
@@ -1263,6 +1263,7 @@ bb.cd:                                            ; preds = %.loopexit172
           to label %bb.cf unwind label %bb.ce
 
 bb.ce:                                            ; preds = %bb.bm, %bb.cd
+  %.pr358 = phi ptr [ %.pr359, %bb.bm ], [ %.pre352, %bb.cd ]
   %i.na = landingpad { ptr, i32 }
           cleanup
   br label %_ZN7rocksdb9MutexLockD2Ev.exit87
@@ -1444,14 +1445,14 @@ _ZNSt12__shared_ptrIN7rocksdb22PendingPrefetchRequestELN9__gnu_cxx12_Lock_policy
   br i1 %.4, label %bb.dd, label %bb.b
 
 _ZN7rocksdb9MutexLockD2Ev.exit87:                 ; preds = %.loopexit.split-lp181.loopexit.split-lp.loopexit.split-lp, %bb.ce
+  %.pr357 = phi ptr [ %.pr358, %bb.ce ], [ %.pr359, %.loopexit.split-lp181.loopexit.split-lp.loopexit.split-lp ]
   %.pn39 = phi { ptr, i32 } [ %i.na, %bb.ce ], [ %lpad.loopexit.split-lp580, %.loopexit.split-lp181.loopexit.split-lp.loopexit.split-lp ]
   call void @_ZNSt12__shared_ptrIN7rocksdb5IOJobELN9__gnu_cxx12_Lock_policyE2EED2Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %4) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #22
-  %.pr.pre = load ptr, ptr %3, align 8, !tbaa !44
   br label %_ZN7rocksdb9MutexLockD2Ev.exit78
 
 _ZN7rocksdb9MutexLockD2Ev.exit78:                 ; preds = %_ZNSt6vectorImSaImEED2Ev.exit77, %_ZN7rocksdb9MutexLockD2Ev.exit87
-  %i.pc = phi ptr [ %.pr.pre, %_ZN7rocksdb9MutexLockD2Ev.exit87 ], [ %.pr355, %_ZNSt6vectorImSaImEED2Ev.exit77 ] ; 3 uses
+  %i.pc = phi ptr [ %.pr357, %_ZN7rocksdb9MutexLockD2Ev.exit87 ], [ %.pr355, %_ZNSt6vectorImSaImEED2Ev.exit77 ] ; 3 uses
   %.pn41.pn.pn = phi { ptr, i32 } [ %.pn39, %_ZN7rocksdb9MutexLockD2Ev.exit87 ], [ %lpad.phi, %_ZNSt6vectorImSaImEED2Ev.exit77 ] ; 2 uses
   %.not.i.i.i102 = icmp eq ptr %i.pc, null
   br i1 %.not.i.i.i102, label %_ZNSt6vectorImSaImEED2Ev.exit103, label %bb.db

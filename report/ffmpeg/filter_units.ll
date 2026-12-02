@@ -202,7 +202,7 @@ declare void @av_log(ptr noundef, i32 noundef, ptr noundef, ...) local_unnamed_a
 define internal fastcc range(i32 -22, 1) i32 @filter_units_make_type_list(ptr noundef %0, ptr nofree noundef writeonly captures(none) %1, ptr nofree noundef writeonly captures(none) %2) unnamed_addr #0 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
-  %i.b = alloca ptr, align 8                      ; 13 uses
+  %i.b = alloca ptr, align 8                      ; 14 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #4
   %i.c = load i8, ptr %0, align 1, !tbaa !58
@@ -263,13 +263,17 @@ bb.d:                                             ; preds = %bb.b
   %.134.lcssa = phi i64 [ 0, %bb.a ], [ %i.v, %._crit_edge.loopexit61 ]
   %i.w = tail call ptr @av_malloc_array(i64 noundef %.134.lcssa, i64 noundef 4) #4 ; 7 uses
   %.not42 = icmp eq ptr %i.w, null
+  br i1 %.not42, label %.thread44, label %bb.e
+
+.thread44:                                        ; preds = %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #4
-  br i1 %.not42, label %.thread44.a, label %bb.e
+  br label %.thread44.a
 
 bb.e:                                             ; preds = %._crit_edge
+  %.pre = load i8, ptr %0, align 1, !tbaa !58
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #4
-  %3 = load i8, ptr %0, align 1, !tbaa !58
-  %.not51.1 = icmp eq i8 %3, 0
+  %.not51.1 = icmp eq i8 %.pre, 0
   br i1 %.not51.1, label %._crit_edge.1, label %.lr.ph54.split.us.1
 
 .lr.ph54.split.us.1:                              ; preds = %bb.e, %.loopexit.us.1
@@ -384,8 +388,8 @@ middle.block:                                     ; preds = %vector.body
   call void @av_freep(ptr noundef nonnull %i.a) #4
   br label %.thread44.a
 
-.thread44.a:                                      ; preds = %._crit_edge, %.split.us, %._crit_edge.1
-  %.239 = phi i32 [ 0, %._crit_edge.1 ], [ -22, %.split.us ], [ -12, %._crit_edge ]
+.thread44.a:                                      ; preds = %.thread44, %.split.us, %._crit_edge.1
+  %.239 = phi i32 [ -12, %.thread44 ], [ -22, %.split.us ], [ 0, %._crit_edge.1 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #4
   ret i32 %.239
 }

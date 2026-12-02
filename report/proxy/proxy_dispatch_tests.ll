@@ -205,7 +205,12 @@ _ZNSt11char_traitsIcE6assignEPcmc.exit:           ; preds = %bb.e, %.thread
 
 .preheader.i:                                     ; preds = %_ZNSt11char_traitsIcE6assignEPcmc.exit
   %i.g = icmp ugt i64 %.0, %.sroa.0.091
-  br i1 %i.g, label %.lr.ph.preheader.i, label %._crit_edge.thread.i
+  br i1 %i.g, label %.lr.ph.preheader.i, label %.preheader.i.._crit_edge.thread.i_crit_edge
+
+.preheader.i.._crit_edge.thread.i_crit_edge:      ; preds = %.preheader.i
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %.pre130 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !170
+  br label %._crit_edge.thread.i
 
 .lr.ph.preheader.i:                               ; preds = %.preheader.i
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -278,7 +283,7 @@ _ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i: ; preds = 
   br label %_ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St17basic_string_viewIS4_St11char_traitsIS4_EE.exit.i
 
 _ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St17basic_string_viewIS4_St11char_traitsIS4_EE.exit.i: ; preds = %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i, %._crit_edge.i.i.i
-  %i.ak = phi ptr [ %i.aj, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i ], [ %i.ab, %._crit_edge.i.i.i ]
+  %i.ak = phi ptr [ %i.aj, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i ], [ %i.ab, %._crit_edge.i.i.i ] ; 2 uses
   %i.al = sub i64 %.039.i, %.sroa.0.091           ; 4 uses
   %i.am = icmp ugt i64 %i.al, %.sroa.0.091
   br i1 %i.am, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !878
@@ -287,24 +292,24 @@ _ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St
   %.not.i = icmp eq i64 %i.al, 0
   br i1 %.not.i, label %_ZZNSt8__format14__write_paddedINS_10_Sink_iterIcEEcEET_S3_St17basic_string_viewIT0_St11char_traitsIS5_EENS_6_AlignEmS5_ENKUlmRS2_E_clEmSA_.exit, label %._crit_edge.thread.i
 
-._crit_edge.thread.i:                             ; preds = %._crit_edge.i, %.preheader.i
-  %.0.lcssa64.i = phi i64 [ %i.al, %._crit_edge.i ], [ %.0, %.preheader.i ] ; 3 uses
+._crit_edge.thread.i:                             ; preds = %.preheader.i.._crit_edge.thread.i_crit_edge, %._crit_edge.i
+  %6 = phi ptr [ %i.ak, %._crit_edge.i ], [ %.pre130, %.preheader.i.._crit_edge.thread.i_crit_edge ] ; 2 uses
+  %.0.lcssa64.i = phi i64 [ %i.al, %._crit_edge.i ], [ %.0, %.preheader.i.._crit_edge.thread.i_crit_edge ] ; 3 uses
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 6 uses
-  %6 = load ptr, ptr %i.an, align 8, !tbaa !170   ; 2 uses
-  %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !170 ; 2 uses
-  %i.aq = ptrtoint ptr %i.ap to i64
-  %i.ar = ptrtoint ptr %6 to i64
+  %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
+  %i.ap = load ptr, ptr %i.an, align 8, !tbaa !170 ; 2 uses
+  %i.aq = ptrtoint ptr %6 to i64
+  %i.ar = ptrtoint ptr %i.ap to i64
   %i.as = sub i64 %i.aq, %i.ar                    ; 2 uses
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.au = load i64, ptr %i.at, align 8
   %i.av = sub i64 %i.au, %i.as                    ; 2 uses
-  %i.aw = getelementptr inbounds nuw i8, ptr %6, i64 %i.as ; 2 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.ap, i64 %i.as ; 2 uses
   %.not24.i.i17.i = icmp ugt i64 %i.av, %.0.lcssa64.i
   br i1 %.not24.i.i17.i, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i28.i, label %.lr.ph.i.i18.i
 
 .lr.ph.i.i18.i:                                   ; preds = %._crit_edge.thread.i, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i
-  %i.ax = phi ptr [ %i.bg, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i ], [ %i.ap, %._crit_edge.thread.i ]
+  %i.ax = phi ptr [ %i.bg, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i ], [ %6, %._crit_edge.thread.i ]
   %.pn2128.i.i19.i = phi i64 [ %i.bl, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i ], [ %i.av, %._crit_edge.thread.i ] ; 5 uses
   %.sroa.0.027.i.i20.i = phi ptr [ %i.bm, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i ], [ %i.aw, %._crit_edge.thread.i ]
   %.sroa.010.026.i.i21.i = phi i64 [ %i.bc, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i ], [ %.0.lcssa64.i, %._crit_edge.thread.i ]
@@ -424,7 +429,12 @@ _ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St
 
 .preheader.i26:                                   ; preds = %_ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St17basic_string_viewIS4_St11char_traitsIS4_EE.exit
   %i.ct = icmp ugt i64 %.021, %.sroa.0.091
-  br i1 %i.ct, label %.lr.ph.preheader.i47, label %._crit_edge.thread.i27
+  br i1 %i.ct, label %.lr.ph.preheader.i47, label %.preheader.i26.._crit_edge.thread.i27_crit_edge
+
+.preheader.i26.._crit_edge.thread.i27_crit_edge:  ; preds = %.preheader.i26
+  %.phi.trans.insert132 = getelementptr inbounds nuw i8, ptr %0, i64 24
+  %.pre133 = load ptr, ptr %.phi.trans.insert132, align 8, !tbaa !170
+  br label %._crit_edge.thread.i27
 
 .lr.ph.preheader.i47:                             ; preds = %.preheader.i26
   %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
@@ -497,7 +507,7 @@ _ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i65: ; preds 
   br label %_ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St17basic_string_viewIS4_St11char_traitsIS4_EE.exit.i69
 
 _ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St17basic_string_viewIS4_St11char_traitsIS4_EE.exit.i69: ; preds = %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i65, %._crit_edge.i.i.i63
-  %i.dx = phi ptr [ %i.dw, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i65 ], [ %i.do, %._crit_edge.i.i.i63 ]
+  %i.dx = phi ptr [ %i.dw, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i.i65 ], [ %i.do, %._crit_edge.i.i.i63 ] ; 2 uses
   %i.dy = sub i64 %.039.i50, %.sroa.0.091         ; 4 uses
   %i.dz = icmp ugt i64 %i.dy, %.sroa.0.091
   br i1 %i.dz, label %.lr.ph.i49, label %._crit_edge.i70, !llvm.loop !878
@@ -506,24 +516,24 @@ _ZNSt8__format7__writeINS_10_Sink_iterIcEEcQ15output_iteratorIT_RKT0_EEES3_S3_St
   %.not.i71 = icmp eq i64 %i.dy, 0
   br i1 %.not.i71, label %_ZZNSt8__format14__write_paddedINS_10_Sink_iterIcEEcEET_S3_St17basic_string_viewIT0_St11char_traitsIS5_EENS_6_AlignEmS5_ENKUlmRS2_E_clEmSA_.exit72, label %._crit_edge.thread.i27
 
-._crit_edge.thread.i27:                           ; preds = %._crit_edge.i70, %.preheader.i26
-  %.0.lcssa64.i29 = phi i64 [ %i.dy, %._crit_edge.i70 ], [ %.021, %.preheader.i26 ] ; 3 uses
+._crit_edge.thread.i27:                           ; preds = %.preheader.i26.._crit_edge.thread.i27_crit_edge, %._crit_edge.i70
+  %7 = phi ptr [ %i.dx, %._crit_edge.i70 ], [ %.pre133, %.preheader.i26.._crit_edge.thread.i27_crit_edge ] ; 2 uses
+  %.0.lcssa64.i29 = phi i64 [ %i.dy, %._crit_edge.i70 ], [ %.021, %.preheader.i26.._crit_edge.thread.i27_crit_edge ] ; 3 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 6 uses
-  %7 = load ptr, ptr %i.ea, align 8, !tbaa !170   ; 2 uses
-  %i.ec = load ptr, ptr %i.eb, align 8, !tbaa !170 ; 2 uses
-  %i.ed = ptrtoint ptr %i.ec to i64
-  %i.ee = ptrtoint ptr %7 to i64
+  %i.eb = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
+  %i.ec = load ptr, ptr %i.ea, align 8, !tbaa !170 ; 2 uses
+  %i.ed = ptrtoint ptr %7 to i64
+  %i.ee = ptrtoint ptr %i.ec to i64
   %i.ef = sub i64 %i.ed, %i.ee                    ; 2 uses
   %i.eg = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   %i.eh = load i64, ptr %i.eg, align 8
   %i.ei = sub i64 %i.eh, %i.ef                    ; 2 uses
-  %i.ej = getelementptr inbounds nuw i8, ptr %7, i64 %i.ef ; 2 uses
+  %i.ej = getelementptr inbounds nuw i8, ptr %i.ec, i64 %i.ef ; 2 uses
   %.not24.i.i17.i31 = icmp ugt i64 %i.ei, %.0.lcssa64.i29
   br i1 %.not24.i.i17.i31, label %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit5.i.i28.i42, label %.lr.ph.i.i18.i32
 
 .lr.ph.i.i18.i32:                                 ; preds = %._crit_edge.thread.i27, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i38
-  %i.ek = phi ptr [ %i.et, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i38 ], [ %i.ec, %._crit_edge.thread.i27 ]
+  %i.ek = phi ptr [ %i.et, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i38 ], [ %7, %._crit_edge.thread.i27 ]
   %.pn2128.i.i19.i33 = phi i64 [ %i.ey, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i38 ], [ %i.ei, %._crit_edge.thread.i27 ] ; 5 uses
   %.sroa.0.027.i.i20.i34 = phi ptr [ %i.ez, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i38 ], [ %i.ej, %._crit_edge.thread.i27 ]
   %.sroa.010.026.i.i21.i35 = phi i64 [ %i.ep, %_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4copyEPcmm.exit.i.i24.i38 ], [ %.0.lcssa64.i29, %._crit_edge.thread.i27 ]

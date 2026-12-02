@@ -202,7 +202,7 @@ bb.a:
 ; Function Attrs: nounwind uwtable
 define dso_local zeroext i16 @slurm_job_preempt_mode(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = alloca i16, align 2                      ; 6 uses
+  %i.a = alloca i16, align 2                      ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #9
   %i.b = load i32, ptr @plugin_inited, align 4
   %i.c = icmp eq i32 %i.b, 1
@@ -216,10 +216,10 @@ bb.b:                                             ; preds = %bb.a
   %.pre = load ptr, ptr %.phi.trans.insert, align 8 ; 3 uses
   %.not14 = icmp eq ptr %.pre, null
   %or.cond = select i1 %.not, i1 %.not14, i1 false
-  br i1 %or.cond, label %.preheader, label %._crit_edge.a
+  br i1 %or.cond, label %.preheader, label %.thread.sink.split
 
 bb.c:                                             ; preds = %.preheader
-  br i1 %i.f, label %.preheader, label %1, !llvm.loop !12
+  br i1 %i.f, label %.preheader, label %._crit_edge.a, !llvm.loop !12
 
 .preheader:                                       ; preds = %bb.b, %bb.c
   %i.f = phi i1 [ false, %bb.c ], [ true, %bb.b ]
@@ -233,37 +233,38 @@ bb.c:                                             ; preds = %.preheader
   %.not15 = icmp eq ptr %i.j, null
   br i1 %.not15, label %bb.c, label %.thread.a
 
-1:                                                ; preds = %bb.c
-  %2 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ops, i64 24), align 8
-  %3 = call zeroext i16 %2(ptr noundef nonnull %0) #9, !inline_history !0
-  br label %.thread.sink.split
+._crit_edge.a:                                    ; preds = %bb.c
+  %1 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ops, i64 24), align 8
+  %2 = call zeroext i16 %1(ptr noundef nonnull %0) #9, !inline_history !0 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1250
+  %4 = load i16, ptr %3, align 2
+  %5 = and i16 %4, 256
+  %6 = icmp ne i16 %5, 0
+  %7 = icmp ne i16 %2, 2
+  %or.cond.i = select i1 %6, i1 %7, i1 false
+  %spec.store.select.i = select i1 %or.cond.i, i16 8, i16 %2
+  br label %bb.d
 
-._crit_edge.a:                                    ; preds = %bb.b
+.thread.sink.split:                               ; preds = %bb.b
   %.not17 = icmp eq ptr %.pre, null
   %. = select i1 %.not17, ptr %0, ptr %.pre       ; 2 uses
-  %4 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ops, i64 24), align 8
-  %5 = tail call zeroext i16 %4(ptr noundef %.) #9, !inline_history !0
-  br label %.thread.sink.split
-
-.thread.sink.split:                               ; preds = %._crit_edge.a, %1
-  %.sink29 = phi ptr [ %0, %1 ], [ %., %._crit_edge.a ]
-  %.sink25 = phi i16 [ %3, %1 ], [ %5, %._crit_edge.a ] ; 2 uses
-  %i.k = getelementptr inbounds nuw i8, ptr %.sink29, i64 1250
+  %8 = load ptr, ptr getelementptr inbounds nuw (i8, ptr @ops, i64 24), align 8
+  %9 = tail call zeroext i16 %8(ptr noundef %.) #9, !inline_history !0 ; 2 uses
+  %i.k = getelementptr inbounds nuw i8, ptr %., i64 1250
   %i.l = load i16, ptr %i.k, align 2
   %i.m = and i16 %i.l, 256
   %i.n = icmp ne i16 %i.m, 0
-  %i.o = icmp ne i16 %.sink25, 2
+  %i.o = icmp ne i16 %9, 2
   %or.cond.i.a = select i1 %i.n, i1 %i.o, i1 false
-  %spec.store.select.i.a = select i1 %or.cond.i.a, i16 8, i16 %.sink25
-  store i16 %spec.store.select.i.a, ptr %i.a, align 2
-  br label %.thread.a
+  %spec.store.select.i.a = select i1 %or.cond.i.a, i16 8, i16 %9
+  br label %bb.d
 
-.thread.a:                                        ; preds = %.preheader, %.thread.sink.split
+.thread.a:                                        ; preds = %.preheader
   %i.p = load i16, ptr %i.a, align 2
   br label %bb.d
 
-bb.d:                                             ; preds = %bb.a, %.thread.a
-  %.012 = phi i16 [ %i.p, %.thread.a ], [ 0, %bb.a ]
+bb.d:                                             ; preds = %.thread.sink.split, %._crit_edge.a, %.thread.a, %bb.a
+  %.012 = phi i16 [ 0, %bb.a ], [ %spec.store.select.i.a, %.thread.sink.split ], [ %i.p, %.thread.a ], [ %spec.store.select.i, %._crit_edge.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #9
   ret i16 %.012
 }

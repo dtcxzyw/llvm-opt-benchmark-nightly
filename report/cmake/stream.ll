@@ -202,24 +202,25 @@ uv__write_req_finish.exit32:                      ; preds = %bb.l
   %i.bk = getelementptr inbounds nuw i8, ptr %i.d, i64 36
   store i32 %i.p, ptr %i.bk, align 4, !tbaa !45
   %i.bl = getelementptr inbounds i8, ptr %i.d, i64 -8
-  %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !80 ; 4 uses
+  %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !80 ; 5 uses
   %i.bn = load ptr, ptr %i.d, align 8, !tbaa !17  ; 2 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 2 uses
   %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !18 ; 2 uses
   store ptr %i.bn, ptr %i.bp, align 8, !tbaa !17
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bn, i64 8
   store ptr %i.bp, ptr %i.bq, align 8, !tbaa !18
-  %i.br = getelementptr inbounds nuw i8, ptr %i.bm, i64 208
-  store ptr %i.br, ptr %i.d, align 8, !tbaa !17
-  %i.bs = getelementptr inbounds nuw i8, ptr %i.bm, i64 216 ; 2 uses
+  %i.br = getelementptr inbounds nuw i8, ptr %i.bm, i64 8
+  %.pre55 = load ptr, ptr %i.br, align 8, !tbaa !48
+  %i.bs = getelementptr inbounds nuw i8, ptr %i.bm, i64 216
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !18 ; 2 uses
+  %1 = getelementptr inbounds nuw i8, ptr %i.bm, i64 208
+  store ptr %1, ptr %i.d, align 8, !tbaa !17
+  %2 = getelementptr inbounds nuw i8, ptr %i.bm, i64 216
   store ptr %i.bt, ptr %i.bo, align 8, !tbaa !18
   store ptr %i.d, ptr %i.bt, align 8, !tbaa !17
-  store ptr %i.d, ptr %i.bs, align 8, !tbaa !18
-  %1 = getelementptr inbounds nuw i8, ptr %i.bm, i64 8
-  %2 = load ptr, ptr %1, align 8, !tbaa !48
+  store ptr %i.d, ptr %2, align 8, !tbaa !18
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bm, i64 136
-  tail call void @uv__io_feed(ptr noundef %2, ptr noundef nonnull %i.bu) #11
+  tail call void @uv__io_feed(ptr noundef %.pre55, ptr noundef nonnull %i.bu) #11
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !48
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 136

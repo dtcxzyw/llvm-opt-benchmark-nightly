@@ -204,24 +204,26 @@ _RNvXs4_NtCsa9sSWSfjDbm_4jiff5errorNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4F
 ; Function Attrs: nonlazybind uwtable
 define noundef zeroext i1 @_RNvXs1_NtCsa9sSWSfjDbm_4jiff5errorNtB5_5ErrorNtNtCs3oUPovFnLWP_4core3fmt7Display3fmt(ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(8) %0, ptr noalias nofree noundef align 8 dereferenceable(24) %1) unnamed_addr #2 personality ptr @rust_eh_personality {
 _RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsa9sSWSfjDbm_4jiff5error5ErrorE7or_elseNCNvXs_NtNtNtB5_4iter8adapters5chainINtB1y_5ChainINtNtNtB1C_7sources4once4OnceBI_EINtNtB2j_7from_fn6FromFnNCNvMs_BL_BJ_5chain0EENtNtNtB1C_6traits8iterator8Iterator4next0EBN_.exit.thread33.peel:
-  %.sroa.01.0.val.peel = load ptr, ptr %0, align 8, !noundef !5 ; 4 uses
-  %.not.i8.peel = icmp eq ptr %.sroa.01.0.val.peel, null ; 2 uses
+  %.sroa.01.0.val.peel = load ptr, ptr %0, align 8 ; 2 uses
+  %.not.i8.peel = icmp eq ptr %.sroa.01.0.val.peel, null
   %i.a = getelementptr inbounds nuw i8, ptr %.sroa.01.0.val.peel, i64 32
   %.sroa.0.0.i9.peel = select i1 %.not.i8.peel, ptr @8, ptr %i.a
   %i.b = tail call noundef zeroext i1 @_RNvXs3_NtCsa9sSWSfjDbm_4jiff5errorNtB5_9ErrorKindNtNtCs3oUPovFnLWP_4core3fmt7Display3fmt(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(40) %.sroa.0.0.i9.peel, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1)
   br i1 %i.b, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsa9sSWSfjDbm_4jiff5error5ErrorE7or_elseNCNvXs_NtNtNtB5_4iter8adapters5chainINtB1y_5ChainINtNtNtB1C_7sources4once4OnceBI_EINtNtB2j_7from_fn6FromFnNCNvMs_BL_BJ_5chain0EENtNtNtB1C_6traits8iterator8Iterator4next0EBN_.exit.thread, label %bb.a
 
 bb.a:                                             ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsa9sSWSfjDbm_4jiff5error5ErrorE7or_elseNCNvXs_NtNtNtB5_4iter8adapters5chainINtB1y_5ChainINtNtNtB1C_7sources4once4OnceBI_EINtNtB2j_7from_fn6FromFnNCNvMs_BL_BJ_5chain0EENtNtNtB1C_6traits8iterator8Iterator4next0EBN_.exit.thread33.peel
-  br i1 %.not.i8.peel, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_RNtNtCsa9sSWSfjDbm_4jiff5error5ErrorEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Q_8PeekableINtNtB1S_5chain5ChainINtNtNtB1U_7sources4once4OnceBM_EINtNtB32_7from_fn6FromFnNCNvMs_BP_BN_5chain0EEE4peek0EBR_.exit.thread.peel, label %bb.b
+  %2 = load ptr, ptr %0, align 8, !noalias !735, !noundef !5 ; 3 uses
+  %.not.i.i.i.i.i.i.i.peel = icmp eq ptr %2, null
+  br i1 %.not.i.i.i.i.i.i.i.peel, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_RNtNtCsa9sSWSfjDbm_4jiff5error5ErrorEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Q_8PeekableINtNtB1S_5chain5ChainINtNtNtB1U_7sources4once4OnceBM_EINtNtB32_7from_fn6FromFnNCNvMs_BP_BN_5chain0EEE4peek0EBR_.exit.thread.peel, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %i.c = getelementptr inbounds nuw i8, ptr %.sroa.01.0.val.peel, i64 16
+  %i.c = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.d = load i64, ptr %i.c, align 8, !range !7, !noalias !735, !noundef !5
   %i.e = trunc nuw i64 %i.d to i1
   br i1 %i.e, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_RNtNtCsa9sSWSfjDbm_4jiff5error5ErrorEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Q_8PeekableINtNtB1S_5chain5ChainINtNtNtB1U_7sources4once4OnceBM_EINtNtB32_7from_fn6FromFnNCNvMs_BP_BN_5chain0EEE4peek0EBR_.exit.peel, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_RNtNtCsa9sSWSfjDbm_4jiff5error5ErrorEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Q_8PeekableINtNtB1S_5chain5ChainINtNtNtB1U_7sources4once4OnceBM_EINtNtB32_7from_fn6FromFnNCNvMs_BP_BN_5chain0EEE4peek0EBR_.exit.thread.peel
 
 _RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_RNtNtCsa9sSWSfjDbm_4jiff5error5ErrorEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Q_8PeekableINtNtB1S_5chain5ChainINtNtNtB1U_7sources4once4OnceBM_EINtNtB32_7from_fn6FromFnNCNvMs_BP_BN_5chain0EEE4peek0EBR_.exit.peel: ; preds = %bb.b
-  %i.f = getelementptr inbounds nuw i8, ptr %.sroa.01.0.val.peel, i64 24 ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %2, i64 24 ; 2 uses
   %i.g = tail call noundef zeroext i1 @_RNvMsa_NtCs3oUPovFnLWP_4core3fmtNtB5_9Formatter9write_str(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %1, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @95, i64 noundef 2)
   br i1 %i.g, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsa9sSWSfjDbm_4jiff5error5ErrorE7or_elseNCNvXs_NtNtNtB5_4iter8adapters5chainINtB1y_5ChainINtNtNtB1C_7sources4once4OnceBI_EINtNtB2j_7from_fn6FromFnNCNvMs_BL_BJ_5chain0EENtNtNtB1C_6traits8iterator8Iterator4next0EBN_.exit.thread, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionIBw_RNtNtCsa9sSWSfjDbm_4jiff5error5ErrorEE18get_or_insert_withNCNvMs3_NtNtNtB5_4iter8adapters8peekableINtB1Q_8PeekableINtNtB1S_5chain5ChainINtNtNtB1U_7sources4once4OnceBM_EINtNtB32_7from_fn6FromFnNCNvMs_BP_BN_5chain0EEE4peek0EBR_.exit.thread.peel
 
@@ -624,7 +626,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   tail call void @llvm.experimental.noalias.scope.decl(metadata !792)
-  %.sroa.01.0.val.peel.i = load ptr, ptr %0, align 8, !alias.scope !792, !noundef !5 ; 4 uses
+  %.sroa.01.0.val.peel.i = load ptr, ptr %0, align 8, !alias.scope !792 ; 4 uses
   %.not.i8.peel.i = icmp eq ptr %.sroa.01.0.val.peel.i, null ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %.sroa.01.0.val.peel.i, i64 32
   %.sroa.0.0.i9.peel.i = select i1 %.not.i8.peel.i, ptr @8, ptr %i.f

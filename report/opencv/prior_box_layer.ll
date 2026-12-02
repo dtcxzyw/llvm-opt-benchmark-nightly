@@ -205,7 +205,12 @@ bb.br:                                            ; preds = %_ZNSt7__cxx1112basi
 
 bb.bs:                                            ; preds = %bb.br
   %i.jk = invoke noundef nonnull align 8 dereferenceable(24) ptr @_ZNSt6vectorIfSaIfEEaSERKS1_(ptr noundef nonnull align 8 dereferenceable(24) %i.n, ptr noundef nonnull align 8 dereferenceable(24) %18)
-          to label %.loopexit1045 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %..loopexit1045_crit_edge unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+
+..loopexit1045_crit_edge:                         ; preds = %bb.bs
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 344
+  %.pre1139 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !65
+  br label %.loopexit1045
 
 bb.bt:                                            ; preds = %bb.aw
   %i.jl = load ptr, ptr %i.g, align 8, !tbaa !131 ; 2 uses
@@ -571,13 +576,14 @@ _ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIP
 
 _ZNSt6vectorIfSaIfEE9push_backERKf.exit419:       ; preds = %bb.ct, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i416, %_ZNSt6vectorIfSaIfEE9push_backERKf.exit399
   %i.of = phi ptr [ %i.nj, %bb.ct ], [ %i.oe, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i416 ], [ %i.mf, %_ZNSt6vectorIfSaIfEE9push_backERKf.exit399 ]
-  %i.og = phi ptr [ %i.nl, %bb.ct ], [ %i.oa, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i416 ], [ %i.mg, %_ZNSt6vectorIfSaIfEE9push_backERKf.exit399 ]
+  %i.og = phi ptr [ %i.nl, %bb.ct ], [ %i.oa, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJRKfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i416 ], [ %i.mg, %_ZNSt6vectorIfSaIfEE9push_backERKf.exit399 ] ; 2 uses
   %i.oh = load ptr, ptr %i.ju, align 8, !tbaa !65
   %i.oi = load ptr, ptr %i.i, align 8, !tbaa !66  ; 2 uses
   %.not1093 = icmp eq ptr %i.oh, %i.oi
   br i1 %.not1093, label %._crit_edge, label %.lr.ph1077
 
 ._crit_edge:                                      ; preds = %_ZNSt6vectorIfSaIfEE9push_backEOf.exit432, %_ZNSt6vectorIfSaIfEE9push_backERKf.exit419
+  %68 = phi ptr [ %i.og, %_ZNSt6vectorIfSaIfEE9push_backERKf.exit419 ], [ %i.qr, %_ZNSt6vectorIfSaIfEE9push_backEOf.exit432 ]
   %indvars.iv.next1110 = add nuw nsw i64 %indvars.iv1109, 1 ; 2 uses
   %i.oj = load ptr, ptr %i.jm, align 8, !tbaa !65
   %i.ok = load ptr, ptr %i.g, align 8, !tbaa !66  ; 2 uses
@@ -732,7 +738,7 @@ _ZNSt6vectorIfSaIfEE17_M_realloc_insertIJfEEEvN9__gnu_cxx17__normal_iteratorIPfS
 
 _ZNSt6vectorIfSaIfEE9push_backEOf.exit432:        ; preds = %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i.i429, %bb.db
   %i.qq = phi ptr [ %i.qp, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i.i429 ], [ %i.pt, %bb.db ]
-  %i.qr = phi ptr [ %i.ql, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i.i429 ], [ %i.pw, %bb.db ]
+  %i.qr = phi ptr [ %i.ql, %_ZNSt6vectorIfSaIfEE17_M_realloc_insertIJfEEEvN9__gnu_cxx17__normal_iteratorIPfS1_EEDpOT_.exit.i.i429 ], [ %i.pw, %bb.db ] ; 2 uses
   %i.qs = add nuw i64 %.0421076, 1                ; 2 uses
   %i.qt = load ptr, ptr %i.ju, align 8, !tbaa !65
   %i.qu = load ptr, ptr %i.i, align 8, !tbaa !66  ; 2 uses
@@ -743,15 +749,14 @@ _ZNSt6vectorIfSaIfEE9push_backEOf.exit432:        ; preds = %_ZNSt6vectorIfSaIfE
   %i.qz = icmp ult i64 %i.qs, %i.qy
   br i1 %i.qz, label %.lr.ph1077, label %._crit_edge, !llvm.loop !126
 
-.loopexit1045:                                    ; preds = %._crit_edge, %bb.bs
+.loopexit1045:                                    ; preds = %._crit_edge, %..loopexit1045_crit_edge
+  %69 = phi ptr [ %.pre1139, %..loopexit1045_crit_edge ], [ %68, %._crit_edge ]
   %i.ra = getelementptr inbounds nuw i8, ptr %0, i64 320
   %i.rb = load ptr, ptr %i.ra, align 8, !tbaa !65
   %i.rc = load ptr, ptr %i.m, align 8, !tbaa !66
   %i.rd = ptrtoint ptr %i.rb to i64
   %i.re = ptrtoint ptr %i.rc to i64
   %i.rf = sub i64 %i.rd, %i.re                    ; 2 uses
-  %68 = getelementptr inbounds nuw i8, ptr %0, i64 344
-  %69 = load ptr, ptr %68, align 8, !tbaa !65
   %i.rg = load ptr, ptr %i.n, align 8, !tbaa !66
   %i.rh = ptrtoint ptr %69 to i64
   %i.ri = ptrtoint ptr %i.rg to i64

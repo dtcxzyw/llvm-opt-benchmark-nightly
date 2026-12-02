@@ -205,7 +205,7 @@ bb.al:                                            ; preds = %_ZN6duckdb12_GLOBAL
 ; Function Attrs: mustprogress uwtable
 define internal void @_ZN6duckdb12_GLOBAL__N_121LeastGreatestFunctionINS_8string_tENS_8LessThanENS0_21StandardLeastGreatestILb1EEEEEvRNS_9DataChunkERNS_15ExpressionStateERNS_6VectorE(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noundef nonnull align 8 dereferenceable(104) %2) #0 personality ptr @__gxx_personality_v0 !guid !993 {
 bb.a:
-  %i.a = alloca [2048 x i8], align 16             ; 7 uses
+  %i.a = alloca [2048 x i8], align 16             ; 8 uses
   %3 = alloca %"struct.duckdb::UnifiedVectorFormat", align 8 ; 13 uses
   %4 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
   %5 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
@@ -381,7 +381,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %.lr.ph100, %bb.q
   %.pre114.a = phi i64 [ %i.bl, %.lr.ph100 ], [ %.pre115, %bb.q ] ; 3 uses
   %i.bo = phi i64 [ %i.bl, %.lr.ph100 ], [ %i.cy, %bb.q ]
-  %.05798 = phi i64 [ 0, %.lr.ph100 ], [ %i.cz, %bb.q ] ; 6 uses
+  %.05798 = phi i64 [ 0, %.lr.ph100 ], [ %i.cz, %bb.q ] ; 7 uses
   %i.bp = load ptr, ptr %i.bm, align 8, !tbaa !225 ; 2 uses
   %.not.i74 = icmp eq ptr %i.bp, null
   br i1 %.not.i74, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit, label %bb.m
@@ -404,12 +404,13 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit: ; preds = %bb.l, %bb.m
   br i1 %.not92, label %bb.q, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
 
 _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread: ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05798
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !230, !range !231
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   %i.ca = getelementptr inbounds nuw [16 x i8], ptr %i.bj, i64 %i.bt ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %i.ca, i64 16, i1 false), !tbaa.struct !196
-  %i.cb = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05798 ; 2 uses
-  %6 = load i8, ptr %i.cb, align 1, !tbaa !230, !range !231, !noundef !178
-  %i.cc = trunc nuw i8 %6 to i1
+  %i.cb = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05798
+  %i.cc = trunc nuw i8 %.pre to i1
   br i1 %i.cc, label %bb.n, label %_ZN6duckdb8LessThan9OperationINS_8string_tEEEbRKT_S5_.exit.thread
 
 bb.n:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
@@ -665,7 +666,7 @@ bb.ak:                                            ; preds = %_ZN6duckdb12_GLOBAL
 define internal void @_ZN6duckdb12_GLOBAL__N_121LeastGreatestFunctionINS_8string_tENS_8LessThanENS0_20SortKeyLeastGreatestEEEvRNS_9DataChunkERNS_15ExpressionStateERNS_6VectorE(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(184) %1, ptr noundef nonnull align 8 dereferenceable(104) %2) #0 personality ptr @__gxx_personality_v0 !guid !998 {
 bb.a:
   %3 = alloca %"class.duckdb::optional_ptr.699", align 8 ; 5 uses
-  %i.a = alloca [2048 x i8], align 16             ; 7 uses
+  %i.a = alloca [2048 x i8], align 16             ; 8 uses
   %4 = alloca %"struct.duckdb::UnifiedVectorFormat", align 8 ; 13 uses
   %5 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
   %6 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
@@ -809,7 +810,7 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %.lr.ph96, %bb.n
   %.pre110.a = phi i64 [ %i.bb, %.lr.ph96 ], [ %.pre111, %bb.n ] ; 3 uses
   %i.be = phi i64 [ %i.bb, %.lr.ph96 ], [ %i.co, %bb.n ]
-  %.05494 = phi i64 [ 0, %.lr.ph96 ], [ %i.cp, %bb.n ] ; 6 uses
+  %.05494 = phi i64 [ 0, %.lr.ph96 ], [ %i.cp, %bb.n ] ; 7 uses
   %i.bf = load ptr, ptr %i.bc, align 8, !tbaa !225 ; 2 uses
   %.not.i71 = icmp eq ptr %i.bf, null
   br i1 %.not.i71, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit, label %bb.j
@@ -832,12 +833,13 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit: ; preds = %bb.i, %bb.j
   br i1 %.not89, label %bb.n, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
 
 _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread: ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05494
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !230, !range !231
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
   %i.bq = getelementptr inbounds nuw [16 x i8], ptr %i.az, i64 %i.bj ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, ptr noundef nonnull align 8 dereferenceable(16) %i.bq, i64 16, i1 false), !tbaa.struct !196
-  %i.br = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05494 ; 2 uses
-  %7 = load i8, ptr %i.br, align 1, !tbaa !230, !range !231, !noundef !178
-  %i.bs = trunc nuw i8 %7 to i1
+  %i.br = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05494
+  %i.bs = trunc nuw i8 %.pre to i1
   br i1 %i.bs, label %bb.k, label %_ZN6duckdb8LessThan9OperationINS_8string_tEEEbRKT_S5_.exit.thread
 
 bb.k:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
@@ -1240,7 +1242,7 @@ bb.an:                                            ; preds = %_ZN6duckdb12_GLOBAL
 ; Function Attrs: mustprogress uwtable
 define internal void @_ZN6duckdb12_GLOBAL__N_121LeastGreatestFunctionINS_8string_tENS_11GreaterThanENS0_21StandardLeastGreatestILb1EEEEEvRNS_9DataChunkERNS_15ExpressionStateERNS_6VectorE(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr nofree nonnull readnone align 8 captures(none) %1, ptr noundef nonnull align 8 dereferenceable(104) %2) #0 personality ptr @__gxx_personality_v0 !guid !1063 {
 bb.a:
-  %i.a = alloca [2048 x i8], align 16             ; 7 uses
+  %i.a = alloca [2048 x i8], align 16             ; 8 uses
   %3 = alloca %"struct.duckdb::UnifiedVectorFormat", align 8 ; 13 uses
   %4 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
   %5 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
@@ -1416,7 +1418,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %.lr.ph100, %bb.q
   %.pre114.a = phi i64 [ %i.bl, %.lr.ph100 ], [ %.pre115, %bb.q ] ; 3 uses
   %i.bo = phi i64 [ %i.bl, %.lr.ph100 ], [ %i.cy, %bb.q ]
-  %.05798 = phi i64 [ 0, %.lr.ph100 ], [ %i.cz, %bb.q ] ; 6 uses
+  %.05798 = phi i64 [ 0, %.lr.ph100 ], [ %i.cz, %bb.q ] ; 7 uses
   %i.bp = load ptr, ptr %i.bm, align 8, !tbaa !225 ; 2 uses
   %.not.i74 = icmp eq ptr %i.bp, null
   br i1 %.not.i74, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit, label %bb.m
@@ -1439,12 +1441,13 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit: ; preds = %bb.l, %bb.m
   br i1 %.not92, label %bb.q, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
 
 _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread: ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05798
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !230, !range !231
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   %i.ca = getelementptr inbounds nuw [16 x i8], ptr %i.bj, i64 %i.bt ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %i.ca, i64 16, i1 false), !tbaa.struct !196
-  %i.cb = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05798 ; 2 uses
-  %6 = load i8, ptr %i.cb, align 1, !tbaa !230, !range !231, !noundef !178
-  %i.cc = trunc nuw i8 %6 to i1
+  %i.cb = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05798
+  %i.cc = trunc nuw i8 %.pre to i1
   br i1 %i.cc, label %bb.n, label %_ZN6duckdb11GreaterThan9OperationINS_8string_tEEEbRKT_S5_.exit.thread
 
 bb.n:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
@@ -1700,7 +1703,7 @@ bb.ak:                                            ; preds = %_ZN6duckdb12_GLOBAL
 define internal void @_ZN6duckdb12_GLOBAL__N_121LeastGreatestFunctionINS_8string_tENS_11GreaterThanENS0_20SortKeyLeastGreatestEEEvRNS_9DataChunkERNS_15ExpressionStateERNS_6VectorE(ptr noundef nonnull align 8 dereferenceable(72) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(184) %1, ptr noundef nonnull align 8 dereferenceable(104) %2) #0 personality ptr @__gxx_personality_v0 !guid !1068 {
 bb.a:
   %3 = alloca %"class.duckdb::optional_ptr.699", align 8 ; 5 uses
-  %i.a = alloca [2048 x i8], align 16             ; 7 uses
+  %i.a = alloca [2048 x i8], align 16             ; 8 uses
   %4 = alloca %"struct.duckdb::UnifiedVectorFormat", align 8 ; 13 uses
   %5 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
   %6 = alloca %"struct.duckdb::string_t", align 8 ; 6 uses
@@ -1844,7 +1847,7 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %.lr.ph96, %bb.n
   %.pre110.a = phi i64 [ %i.bb, %.lr.ph96 ], [ %.pre111, %bb.n ] ; 3 uses
   %i.be = phi i64 [ %i.bb, %.lr.ph96 ], [ %i.co, %bb.n ]
-  %.05494 = phi i64 [ 0, %.lr.ph96 ], [ %i.cp, %bb.n ] ; 6 uses
+  %.05494 = phi i64 [ 0, %.lr.ph96 ], [ %i.cp, %bb.n ] ; 7 uses
   %i.bf = load ptr, ptr %i.bc, align 8, !tbaa !225 ; 2 uses
   %.not.i71 = icmp eq ptr %i.bf, null
   br i1 %.not.i71, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit, label %bb.j
@@ -1867,12 +1870,13 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit: ; preds = %bb.i, %bb.j
   br i1 %.not89, label %bb.n, label %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread
 
 _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread: ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05494
+  %.pre = load i8, ptr %.phi.trans.insert, align 1, !tbaa !230, !range !231
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #23
   %i.bq = getelementptr inbounds nuw [16 x i8], ptr %i.az, i64 %i.bj ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %5, ptr noundef nonnull align 8 dereferenceable(16) %i.bq, i64 16, i1 false), !tbaa.struct !196
-  %i.br = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05494 ; 2 uses
-  %7 = load i8, ptr %i.br, align 1, !tbaa !230, !range !231, !noundef !178
-  %i.bs = trunc nuw i8 %7 to i1
+  %i.br = getelementptr inbounds nuw i8, ptr %i.a, i64 %.05494
+  %i.bs = trunc nuw i8 %.pre to i1
   br i1 %i.bs, label %bb.k, label %_ZN6duckdb11GreaterThan9OperationINS_8string_tEEEbRKT_S5_.exit.thread
 
 bb.k:                                             ; preds = %_ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread

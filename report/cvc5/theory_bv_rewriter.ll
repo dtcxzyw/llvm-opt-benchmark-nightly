@@ -204,7 +204,7 @@ bb.a:
   %i.i = icmp eq i32 %i.h, 2
   %spec.select.v.i.i = select i1 %i.i, i64 32, i64 24
   %spec.select.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %spec.select.v.i.i ; 2 uses
-  %i.j = load ptr, ptr %1, align 8, !tbaa !40     ; 2 uses
+  %i.j = load ptr, ptr %1, align 8, !tbaa !40     ; 3 uses
   %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 24
   %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %i.m = load i64, ptr %i.l, align 8
@@ -217,7 +217,7 @@ bb.a:
 bb.b:                                             ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit
   %i.q = getelementptr inbounds nuw i8, ptr %.sroa.034.041, i64 8 ; 2 uses
   %.not = icmp eq ptr %i.q, %i.p
-  br i1 %.not, label %.critedge, label %.lr.ph
+  br i1 %.not, label %.critedge.loopexit, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.a, %bb.b
   %.sroa.034.041 = phi ptr [ %i.q, %bb.b ], [ %spec.select.i.i, %bb.a ] ; 2 uses
@@ -292,9 +292,13 @@ bb.j:                                             ; preds = %_ZN4cvc58internal12
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24
   br label %bb.as
 
-.critedge:                                        ; preds = %bb.b, %bb.a
+.critedge.loopexit:                               ; preds = %bb.b
+  %.pre44 = load ptr, ptr %1, align 8, !tbaa !40
+  br label %.critedge
+
+.critedge:                                        ; preds = %.critedge.loopexit, %bb.a
+  %8 = phi ptr [ %i.j, %bb.a ], [ %.pre44, %.critedge.loopexit ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #24
-  %8 = load ptr, ptr %1, align 8, !tbaa !40       ; 8 uses
   store ptr %8, ptr %5, align 8, !tbaa !42
   %i.aq = load i64, ptr %8, align 8               ; 3 uses
   %i.ar = lshr i64 %i.aq, 40
@@ -697,13 +701,13 @@ _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit.1: ; preds = %bb.aq, %bb.ap, %.cr
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #24
   br i1 %i.ji, label %bb.m, label %.critedge84.thread.1
 
-.critedge84.thread.1:                             ; preds = %.critedge84.thread, %bb.ag, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit.1
+.critedge84.thread.1:                             ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit.1, %bb.ag, %.critedge84.thread
+  %.pre221 = load ptr, ptr @_ZN4cvc58internal12NodeTemplateILb1EE6s_nullE, align 8, !tbaa !42, !noalias !1005 ; 13 uses
+  %.pre222 = load i64, ptr %.pre221, align 8, !noalias !1005 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #24
   call void @llvm.experimental.noalias.scope.decl(metadata !1005)
-  %13 = load ptr, ptr @_ZN4cvc58internal12NodeTemplateILb1EE6s_nullE, align 8, !tbaa !42, !noalias !1005 ; 13 uses
-  store ptr %13, ptr %11, align 8, !tbaa !42, !alias.scope !1005
-  %14 = load i64, ptr %13, align 8, !noalias !1005 ; 3 uses
-  %i.jr = lshr i64 %14, 40
+  store ptr %.pre221, ptr %11, align 8, !tbaa !42, !alias.scope !1005
+  %i.jr = lshr i64 %.pre222, 40
   %i.js = trunc nuw nsw i64 %i.jr to i32
   %i.jt = and i32 %i.js, 1048575                  ; 3 uses
   %i.ju = icmp samesign ult i32 %i.jt, 1048574
@@ -713,9 +717,9 @@ bb.ar:                                            ; preds = %.critedge84.thread.
   %i.jv = add nuw nsw i32 %i.jt, 1
   %i.jw = zext nneg i32 %i.jv to i64
   %i.jx = shl nuw nsw i64 %i.jw, 40
-  %i.jy = and i64 %14, -1152920405095219201
+  %i.jy = and i64 %.pre222, -1152920405095219201
   %i.jz = or i64 %i.jx, %i.jy
-  store i64 %i.jz, ptr %13, align 8, !noalias !1005
+  store i64 %i.jz, ptr %.pre221, align 8, !noalias !1005
   br label %_ZN4cvc58internal12NodeTemplateILb1EE4nullEv.exit
 
 bb.as:                                            ; preds = %.critedge84.thread.1
@@ -723,9 +727,9 @@ bb.as:                                            ; preds = %.critedge84.thread.
   br i1 %i.ka, label %bb.at, label %_ZN4cvc58internal12NodeTemplateILb1EE4nullEv.exit, !prof !45
 
 bb.at:                                            ; preds = %bb.as
-  %i.kb = or i64 %14, 1152920405095219200
-  store i64 %i.kb, ptr %13, align 8, !noalias !1005
-  invoke void @_ZN4cvc58internal4expr9NodeValue20markRefCountMaxedOutEv(ptr noundef nonnull align 8 dereferenceable(24) %13)
+  %i.kb = or i64 %.pre222, 1152920405095219200
+  store i64 %i.kb, ptr %.pre221, align 8, !noalias !1005
+  invoke void @_ZN4cvc58internal4expr9NodeValue20markRefCountMaxedOutEv(ptr noundef nonnull align 8 dereferenceable(24) %.pre221)
           to label %_ZN4cvc58internal12NodeTemplateILb1EE4nullEv.exit unwind label %bb.bk, !noalias !1005
 
 _ZN4cvc58internal12NodeTemplateILb1EE4nullEv.exit: ; preds = %bb.as, %bb.ar, %bb.at
@@ -796,8 +800,8 @@ bb.az:                                            ; preds = %bb.ay
 
 _ZNSt11_Tuple_implILm1EJN4cvc58internal12NodeTemplateILb1EEEbEEC2IS3_JbEvEEOT_DpOT0_.exit.i.i.i: ; preds = %bb.az, %bb.ay, %bb.ax
   %i.lc = getelementptr inbounds nuw i8, ptr %0, i64 16
-  store ptr %13, ptr %i.lc, align 8, !tbaa !42, !alias.scope !1007
-  %i.ld = load i64, ptr %13, align 8, !noalias !1007 ; 3 uses
+  store ptr %.pre221, ptr %i.lc, align 8, !tbaa !42, !alias.scope !1007
+  %i.ld = load i64, ptr %.pre221, align 8, !noalias !1007 ; 3 uses
   %i.le = lshr i64 %i.ld, 40
   %i.lf = trunc nuw nsw i64 %i.le to i32
   %i.lg = and i32 %i.lf, 1048575                  ; 3 uses
@@ -810,7 +814,7 @@ bb.ba:                                            ; preds = %_ZNSt11_Tuple_implI
   %i.lk = shl nuw nsw i64 %i.lj, 40
   %i.ll = and i64 %i.ld, -1152920405095219201
   %i.lm = or i64 %i.lk, %i.ll
-  store i64 %i.lm, ptr %13, align 8, !noalias !1007
+  store i64 %i.lm, ptr %.pre221, align 8, !noalias !1007
   br label %_ZSt10make_tupleIJN4cvc58internal12NodeTemplateILb1EEES3_bEESt5tupleIJDpNSt25__strip_reference_wrapperINSt5decayIT_E4typeEE6__typeEEEDpOS7_.exit
 
 bb.bb:                                            ; preds = %_ZNSt11_Tuple_implILm1EJN4cvc58internal12NodeTemplateILb1EEEbEEC2IS3_JbEvEEOT_DpOT0_.exit.i.i.i
@@ -819,8 +823,8 @@ bb.bb:                                            ; preds = %_ZNSt11_Tuple_implI
 
 bb.bc:                                            ; preds = %bb.bb
   %i.lo = or i64 %i.ld, 1152920405095219200
-  store i64 %i.lo, ptr %13, align 8, !noalias !1007
-  invoke void @_ZN4cvc58internal4expr9NodeValue20markRefCountMaxedOutEv(ptr noundef nonnull align 8 dereferenceable(24) %13)
+  store i64 %i.lo, ptr %.pre221, align 8, !noalias !1007
+  invoke void @_ZN4cvc58internal4expr9NodeValue20markRefCountMaxedOutEv(ptr noundef nonnull align 8 dereferenceable(24) %.pre221)
           to label %_ZSt10make_tupleIJN4cvc58internal12NodeTemplateILb1EEES3_bEESt5tupleIJDpNSt25__strip_reference_wrapperINSt5decayIT_E4typeEE6__typeEEEDpOS7_.exit unwind label %bb.bd, !noalias !1007
 
 bb.bd:                                            ; preds = %bb.bc
@@ -857,7 +861,7 @@ bb.bg:                                            ; preds = %bb.bf
 
 _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit124: ; preds = %_ZSt10make_tupleIJN4cvc58internal12NodeTemplateILb1EEES3_bEESt5tupleIJDpNSt25__strip_reference_wrapperINSt5decayIT_E4typeEE6__typeEEEDpOS7_.exit, %bb.be, %bb.bf
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #24
-  %i.lz = load i64, ptr %13, align 8              ; 3 uses
+  %i.lz = load i64, ptr %.pre221, align 8         ; 3 uses
   %i.ma = and i64 %i.lz, 1152920405095219200
   %.not.i.i125 = icmp eq i64 %i.ma, 1152920405095219200
   br i1 %.not.i.i125, label %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit126, label %bb.bh, !prof !45
@@ -867,12 +871,12 @@ bb.bh:                                            ; preds = %_ZN4cvc58internal12
   %i.mc = and i64 %i.mb, 1152920405095219200      ; 2 uses
   %i.md = and i64 %i.lz, -1152920405095219201
   %i.me = or disjoint i64 %i.mc, %i.md
-  store i64 %i.me, ptr %13, align 8
+  store i64 %i.me, ptr %.pre221, align 8
   %i.mf = icmp eq i64 %i.mc, 0
   br i1 %i.mf, label %bb.bi, label %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit126, !prof !45
 
 bb.bi:                                            ; preds = %bb.bh
-  invoke void @_ZN4cvc58internal4expr9NodeValue15markForDeletionEv(ptr noundef nonnull align 8 dereferenceable(24) %13)
+  invoke void @_ZN4cvc58internal4expr9NodeValue15markForDeletionEv(ptr noundef nonnull align 8 dereferenceable(24) %.pre221)
           to label %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit126 unwind label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi

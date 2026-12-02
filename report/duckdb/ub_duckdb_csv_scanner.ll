@@ -205,8 +205,8 @@ bb.ad:                                            ; preds = %_ZNSt13unordered_ma
   %i.cw = ptrtoint ptr %i.cu to i64
   %i.cx = sub i64 %i.cv, %i.cw
   %i.cy = sdiv exact i64 %i.cx, 24
-  %i.cz = load ptr, ptr %i.cm, align 8, !tbaa !399 ; 3 uses
-  %i.da = load ptr, ptr %0, align 8, !tbaa !400   ; 3 uses
+  %i.cz = load ptr, ptr %i.cm, align 8, !tbaa !399 ; 4 uses
+  %i.da = load ptr, ptr %0, align 8, !tbaa !400   ; 4 uses
   %i.db = ptrtoint ptr %i.cz to i64
   %i.dc = ptrtoint ptr %i.da to i64
   %i.dd = sub i64 %i.db, %i.dc
@@ -221,7 +221,7 @@ bb.ad:                                            ; preds = %_ZNSt13unordered_ma
 bb.ae:                                            ; preds = %bb.ag
   %i.dg = getelementptr inbounds nuw i8, ptr %.sroa.0199.0248, i64 56 ; 2 uses
   %.not211 = icmp eq ptr %i.dg, %i.cz
-  br i1 %.not211, label %.critedge216, label %.lr.ph251
+  br i1 %.not211, label %.critedge216.loopexit, label %.lr.ph251
 
 .lr.ph251:                                        ; preds = %.preheader, %bb.ae
   %.049249 = phi i64 [ %i.dh, %bb.ae ], [ 0, %.preheader ] ; 2 uses
@@ -238,15 +238,20 @@ bb.af:                                            ; preds = %.lr.ph251
 bb.ag:                                            ; preds = %bb.af
   br i1 %i.dk, label %bb.ae, label %.critedge92
 
-.critedge216:                                     ; preds = %bb.ae, %.preheader
-  %13 = load ptr, ptr %0, align 8, !tbaa !430     ; 2 uses
-  %14 = load ptr, ptr %i.cm, align 8, !tbaa !430  ; 2 uses
-  %.not212252 = icmp eq ptr %13, %14
+.critedge216.loopexit:                            ; preds = %bb.ae
+  %.pre271 = load ptr, ptr %0, align 8, !tbaa !430
+  %.pre272 = load ptr, ptr %i.cm, align 8, !tbaa !430
+  br label %.critedge216
+
+.critedge216:                                     ; preds = %.critedge216.loopexit, %.preheader
+  %13 = phi ptr [ %i.cz, %.preheader ], [ %.pre272, %.critedge216.loopexit ] ; 2 uses
+  %14 = phi ptr [ %i.da, %.preheader ], [ %.pre271, %.critedge216.loopexit ] ; 2 uses
+  %.not212252 = icmp eq ptr %14, %13
   br i1 %.not212252, label %.critedge, label %.lr.ph255
 
 .lr.ph255:                                        ; preds = %.critedge216, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit
   %.0254 = phi i64 [ %i.dl, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit ], [ 0, %.critedge216 ] ; 2 uses
-  %.sroa.0195.0253 = phi ptr [ %i.dn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit ], [ %13, %.critedge216 ] ; 2 uses
+  %.sroa.0195.0253 = phi ptr [ %i.dn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit ], [ %14, %.critedge216 ] ; 2 uses
   %i.dl = add i64 %.0254, 1
   %i.dm = invoke noundef nonnull align 8 dereferenceable(32) ptr @_ZN6duckdb6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEELb1ESaIS6_EEixEm(ptr noundef nonnull align 8 dereferenceable(24) %i.f, i64 noundef %.0254)
           to label %bb.ah unwind label %.loopexit.split-lp218.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
@@ -257,7 +262,7 @@ bb.ah:                                            ; preds = %.lr.ph255
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit: ; preds = %bb.ah
   %i.dn = getelementptr inbounds nuw i8, ptr %.sroa.0195.0253, i64 56 ; 2 uses
-  %.not212 = icmp eq ptr %i.dn, %14
+  %.not212 = icmp eq ptr %i.dn, %13
   br i1 %.not212, label %.critedge, label %.lr.ph255
 
 .loopexit.split-lp218.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.lr.ph255, %bb.ah, %.lr.ph251, %bb.af, %.lr.ph246

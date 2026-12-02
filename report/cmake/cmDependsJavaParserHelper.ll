@@ -202,22 +202,25 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j, %bb.i
   %i.k = load ptr, ptr %3, align 8, !tbaa !57     ; 2 uses
   %.not31 = icmp eq ptr %i.k, null
-  br i1 %.not31, label %.thread, label %_ZN25cmDependsJavaParserHelper20DeallocateParserTypeEPPc.exit
+  br i1 %.not31, label %..thread_crit_edge34, label %_ZN25cmDependsJavaParserHelper20DeallocateParserTypeEPPc.exit
+
+..thread_crit_edge34:                             ; preds = %bb.k
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 204
+  %.pre = load i32, ptr %.phi.trans.insert, align 4, !tbaa !44
+  %5 = add nsw i32 %.pre, 1
+  br label %.thread
 
 _ZN25cmDependsJavaParserHelper20DeallocateParserTypeEPPc.exit: ; preds = %bb.k
   %i.l = tail call ptr @strcat(ptr noundef nonnull dereferenceable(1) %i.h, ptr noundef nonnull dereferenceable(1) %i.k) #27 ; 0 uses
   store ptr null, ptr %3, align 8, !tbaa !57
-  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 204 ; 2 uses
+  %i.m = getelementptr inbounds nuw i8, ptr %0, i64 204
   %i.n = load i32, ptr %i.m, align 4, !tbaa !44
-  %5 = add nsw i32 %i.n, -1
-  store i32 %5, ptr %i.m, align 4, !tbaa !44
   br label %.thread
 
-.thread:                                          ; preds = %bb.k, %_ZN25cmDependsJavaParserHelper20DeallocateParserTypeEPPc.exit
-  %6 = getelementptr inbounds nuw i8, ptr %0, i64 204 ; 2 uses
-  %7 = load i32, ptr %6, align 4, !tbaa !44
-  %8 = add nsw i32 %7, 1
-  store i32 %8, ptr %6, align 4, !tbaa !44
+.thread:                                          ; preds = %..thread_crit_edge34, %_ZN25cmDependsJavaParserHelper20DeallocateParserTypeEPPc.exit
+  %6 = phi i32 [ %5, %..thread_crit_edge34 ], [ %i.n, %_ZN25cmDependsJavaParserHelper20DeallocateParserTypeEPPc.exit ]
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 204
+  store i32 %6, ptr %7, align 4, !tbaa !44
   ret void
 }
 

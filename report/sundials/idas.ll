@@ -204,10 +204,11 @@ middle.block:                                     ; preds = %vector.body
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph141, !llvm.loop !241
 
 ._crit_edge:                                      ; preds = %.lr.ph141, %middle.block
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 1664
   %i.cc = mul nuw nsw i32 %i.b, 3
   %i.cd = zext nneg i32 %i.cc to i64
-  %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 1664 ; 2 uses
-  %i.cf = load <2 x i64>, ptr %i.ce, align 8, !tbaa !58
+  %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 1664
+  %i.cf = load <2 x i64>, ptr %.phi.trans.insert, align 8, !tbaa !58
   %i.cg = insertelement <2 x i64> poison, i64 %i.cd, i64 0
   %i.ch = shufflevector <2 x i64> %i.cg, <2 x i64> poison, <2 x i32> zeroinitializer
   %i.ci = add nsw <2 x i64> %i.cf, %i.ch
@@ -610,8 +611,8 @@ bb.k:                                             ; preds = %bb.j
   %i.aa = fsub double %1, %i.o
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 392 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 1204
-  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !82
-  %i.ae = sub i32 %i.ad, %2                       ; 4 uses
+  %i.ad = load i32, ptr %i.ac, align 4, !tbaa !82 ; 2 uses
+  %i.ae = sub i32 %i.ad, %2                       ; 3 uses
   %i.af = zext nneg i32 %i.ae to i64
   %i.ag = add nuw i32 %2, 1
   %wide.trip.count = zext i32 %i.ag to i64
@@ -703,7 +704,8 @@ bb.p:                                             ; preds = %.lr.ph, %bb.p
   br i1 %.not83.not, label %bb.p, label %.lr.ph92.preheader
 
 ._crit_edge:                                      ; preds = %.loopexit
-  %i.bs = add i32 %i.ae, 1
+  %reass.sub = sub i32 %i.ad, %2
+  %i.bs = add i32 %reass.sub, 1
   %i.bt = zext nneg i32 %2 to i64                 ; 2 uses
   %i.bu = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.bt
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 760

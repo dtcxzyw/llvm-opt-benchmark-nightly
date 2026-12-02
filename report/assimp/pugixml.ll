@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.f
 
 .lr.ph:                                           ; preds = %bb.h, %bb.j
   %.149 = phi ptr [ %i.ab, %bb.j ], [ %.0, %bb.h ] ; 4 uses
-  %i.w = load ptr, ptr %0, align 8
+  %i.w = load ptr, ptr %0, align 8                ; 3 uses
   %.not37 = icmp eq ptr %.149, %i.w
   br i1 %.not37, label %.critedge, label %bb.i
 
@@ -223,13 +223,17 @@ bb.j:                                             ; preds = %bb.i
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 48
   %i.ad = load ptr, ptr %i.ac, align 8            ; 2 uses
   %.not36 = icmp eq ptr %i.ad, null
-  br i1 %.not36, label %.lr.ph, label %.critedge, !llvm.loop !460
+  br i1 %.not36, label %.lr.ph, label %..critedge.loopexit_crit_edge, !llvm.loop !460
 
-.critedge:                                        ; preds = %bb.i, %bb.j, %.lr.ph
-  %.1.lcssa.ph.a = phi ptr [ %.149, %bb.i ], [ %i.ab, %bb.j ], [ %.149, %.lr.ph ] ; 2 uses
-  %.lcssa.ph.a = phi ptr [ null, %bb.i ], [ %i.ad, %bb.j ], [ null, %.lr.ph ]
-  %5 = load ptr, ptr %0, align 8                  ; 3 uses
-  %.not39 = icmp eq ptr %.1.lcssa.ph.a, %5
+..critedge.loopexit_crit_edge:                    ; preds = %bb.j
+  %.pre.pre = load ptr, ptr %0, align 8
+  br label %.critedge, !llvm.loop !460
+
+.critedge:                                        ; preds = %bb.i, %.lr.ph, %..critedge.loopexit_crit_edge
+  %.1.lcssa.ph.a = phi ptr [ %.pre.pre, %..critedge.loopexit_crit_edge ], [ %i.w, %.lr.ph ], [ %i.w, %bb.i ] ; 3 uses
+  %.lcssa.ph.a = phi ptr [ %i.ab, %..critedge.loopexit_crit_edge ], [ %.149, %.lr.ph ], [ %.149, %bb.i ] ; 2 uses
+  %.lcssa.ph = phi ptr [ %i.ad, %..critedge.loopexit_crit_edge ], [ null, %.lr.ph ], [ null, %bb.i ]
+  %.not39 = icmp eq ptr %.lcssa.ph.a, %.1.lcssa.ph.a
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #50
   br i1 %.not39, label %.thread, label %bb.k
 
@@ -240,14 +244,14 @@ bb.j:                                             ; preds = %bb.i
   br label %bb.k
 
 bb.k:                                             ; preds = %.critedge, %.thread45
-  %.pre.pre.a = phi ptr [ %.pre.pre.pre, %.thread45 ], [ %5, %.critedge ] ; 2 uses
-  %.347 = phi ptr [ %.3.ph, %.thread45 ], [ %.lcssa.ph.a, %.critedge ] ; 2 uses
+  %.pre.pre.a = phi ptr [ %.pre.pre.pre, %.thread45 ], [ %.1.lcssa.ph.a, %.critedge ] ; 2 uses
+  %.347 = phi ptr [ %.3.ph, %.thread45 ], [ %.lcssa.ph, %.critedge ] ; 2 uses
   %.not40 = icmp eq ptr %.347, null
   br i1 %.not40, label %.critedge2, label %.thread
 
 .thread:                                          ; preds = %.critedge, %bb.k
-  %.34767 = phi ptr [ %.347, %bb.k ], [ %.1.lcssa.ph.a, %.critedge ] ; 2 uses
-  %.pre.pre65 = phi ptr [ %.pre.pre.a, %bb.k ], [ %5, %.critedge ] ; 2 uses
+  %.34767 = phi ptr [ %.347, %bb.k ], [ %.lcssa.ph.a, %.critedge ] ; 2 uses
+  %.pre.pre65 = phi ptr [ %.pre.pre.a, %bb.k ], [ %.1.lcssa.ph.a, %.critedge ] ; 2 uses
   %.not41 = icmp eq ptr %.34767, %.pre.pre65
   br i1 %.not41, label %.critedge2, label %bb.e, !llvm.loop !461
 

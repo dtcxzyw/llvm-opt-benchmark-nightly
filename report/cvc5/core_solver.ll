@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.c
   %i.t = icmp ugt i32 %i.s, %.093.epil.init
   br i1 %i.t, label %bb.e, label %._crit_edge.loopexit.loopexit
 
-bb.e:                                             ; preds = %bb.d, %.peel.next.epil.preheader
+bb.e:                                             ; preds = %.peel.next.epil.preheader, %bb.d
   %i.u = trunc nuw i64 %indvars.iv.epil.init to i32
   br label %._crit_edge.loopexit.loopexit
 
@@ -228,7 +228,12 @@ bb.e:                                             ; preds = %bb.d, %.peel.next.e
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   %i.y = load i32, ptr %i.x, align 8, !tbaa !218  ; 3 uses
   %i.z = icmp slt i32 %i.y, %.01992
-  br i1 %i.z, label %bb.h, label %bb.f
+  br i1 %i.z, label %._crit_edge102, label %bb.f
+
+._crit_edge102:                                   ; preds = %.peel.next
+  %.phi.trans.insert103 = getelementptr inbounds nuw i8, ptr %i.w, i64 200
+  %.pre104 = load i32, ptr %.phi.trans.insert103, align 8, !tbaa !65
+  br label %bb.h
 
 bb.f:                                             ; preds = %.peel.next
   %i.aa = icmp eq i32 %i.y, %.01992
@@ -236,27 +241,26 @@ bb.f:                                             ; preds = %.peel.next
 
 bb.g:                                             ; preds = %bb.f
   %i.ab = getelementptr inbounds nuw i8, ptr %i.w, i64 200
-  %i.ac = load i32, ptr %i.ab, align 8, !tbaa !65
+  %i.ac = load i32, ptr %i.ab, align 8, !tbaa !65 ; 2 uses
   %i.ad = icmp ugt i32 %i.ac, %.093
   br i1 %i.ad, label %bb.h, label %.peel.next.1
 
-bb.h:                                             ; preds = %bb.g, %.peel.next
-  %i.ae = phi i32 [ %i.y, %.peel.next ], [ %.01992, %bb.g ]
-  %2 = getelementptr inbounds nuw i8, ptr %i.w, i64 200
-  %3 = load i32, ptr %2, align 8, !tbaa !65
+bb.h:                                             ; preds = %._crit_edge102, %bb.g
+  %i.ae = phi i32 [ %.pre104, %._crit_edge102 ], [ %i.ac, %bb.g ]
+  %2 = phi i32 [ %i.y, %._crit_edge102 ], [ %.01992, %bb.g ]
   %i.af = trunc nuw i64 %indvars.iv to i32
   br label %.peel.next.1
 
 .peel.next.1:                                     ; preds = %bb.h, %bb.g, %bb.f
   %.124 = phi i32 [ %i.af, %bb.h ], [ %.02390, %bb.g ], [ %.02390, %bb.f ] ; 2 uses
-  %.120 = phi i32 [ %i.ae, %bb.h ], [ %.01992, %bb.g ], [ %.01992, %bb.f ] ; 5 uses
-  %.1 = phi i32 [ %3, %bb.h ], [ %.093, %bb.g ], [ %.093, %bb.f ] ; 3 uses
+  %.120 = phi i32 [ %2, %bb.h ], [ %.01992, %bb.g ], [ %.01992, %bb.f ] ; 5 uses
+  %.1 = phi i32 [ %i.ae, %bb.h ], [ %.093, %bb.g ], [ %.093, %bb.f ] ; 3 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ag = getelementptr inbounds nuw [232 x i8], ptr %i.c, i64 %indvars.iv.next ; 3 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
   %i.ai = load i32, ptr %i.ah, align 8, !tbaa !218 ; 3 uses
   %i.aj = icmp slt i32 %i.ai, %.120
-  br i1 %i.aj, label %bb.k, label %bb.i
+  br i1 %i.aj, label %._crit_edge102.1, label %bb.i
 
 bb.i:                                             ; preds = %.peel.next.1
   %i.ak = icmp eq i32 %i.ai, %.120
@@ -264,21 +268,25 @@ bb.i:                                             ; preds = %.peel.next.1
 
 bb.j:                                             ; preds = %bb.i
   %i.al = getelementptr inbounds nuw i8, ptr %i.ag, i64 200
-  %i.am = load i32, ptr %i.al, align 8, !tbaa !65
+  %i.am = load i32, ptr %i.al, align 8, !tbaa !65 ; 2 uses
   %i.an = icmp ugt i32 %i.am, %.1
   br i1 %i.an, label %bb.k, label %bb.l
 
-bb.k:                                             ; preds = %bb.j, %.peel.next.1
-  %i.ao = phi i32 [ %i.ai, %.peel.next.1 ], [ %.120, %bb.j ]
-  %4 = getelementptr inbounds nuw i8, ptr %i.ag, i64 200
-  %5 = load i32, ptr %4, align 8, !tbaa !65
+._crit_edge102.1:                                 ; preds = %.peel.next.1
+  %.phi.trans.insert103.1 = getelementptr inbounds nuw i8, ptr %i.ag, i64 200
+  %.pre104.1 = load i32, ptr %.phi.trans.insert103.1, align 8, !tbaa !65
+  br label %bb.k
+
+bb.k:                                             ; preds = %._crit_edge102.1, %bb.j
+  %i.ao = phi i32 [ %.pre104.1, %._crit_edge102.1 ], [ %i.am, %bb.j ]
+  %3 = phi i32 [ %i.ai, %._crit_edge102.1 ], [ %.120, %bb.j ]
   %i.ap = trunc nuw i64 %indvars.iv.next to i32
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i
   %.124.1 = phi i32 [ %i.ap, %bb.k ], [ %.124, %bb.j ], [ %.124, %bb.i ] ; 3 uses
-  %.120.1 = phi i32 [ %i.ao, %bb.k ], [ %.120, %bb.j ], [ %.120, %bb.i ] ; 2 uses
-  %.1.1 = phi i32 [ %5, %bb.k ], [ %.1, %bb.j ], [ %.1, %bb.i ] ; 2 uses
+  %.120.1 = phi i32 [ %3, %bb.k ], [ %.120, %bb.j ], [ %.120, %bb.i ] ; 2 uses
+  %.1.1 = phi i32 [ %i.ao, %bb.k ], [ %.1, %bb.j ], [ %.1, %bb.i ] ; 2 uses
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter
@@ -582,7 +590,7 @@ bb.f:                                             ; preds = %bb.e
   %i.af = icmp ugt i32 %i.ae, %.093.i
   br i1 %i.af, label %bb.g, label %.peel.next.i.1
 
-bb.g:                                             ; preds = %.peel.next.i._crit_edge, %bb.f
+bb.g:                                             ; preds = %bb.f, %.peel.next.i._crit_edge
   %i.ag = phi i32 [ %.pre, %.peel.next.i._crit_edge ], [ %i.ae, %bb.f ]
   %i.ah = phi i32 [ %i.aa, %.peel.next.i._crit_edge ], [ %.01992.i, %bb.f ]
   %i.ai = trunc nuw i64 %indvars.iv.i to i32

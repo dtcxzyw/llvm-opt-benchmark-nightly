@@ -205,8 +205,8 @@ bb.a:
   %21 = alloca %"class.rocksdb::Status", align 8  ; 9 uses
   %22 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
   %23 = alloca %"class.rocksdb::Slice", align 8   ; 6 uses
-  %24 = alloca %"class.std::vector.1134", align 8 ; 9 uses
-  %25 = alloca %"class.std::vector.1139", align 8 ; 8 uses
+  %24 = alloca %"class.std::vector.1134", align 8 ; 10 uses
+  %25 = alloca %"class.std::vector.1139", align 8 ; 9 uses
   %.not = icmp eq ptr %4, null
   br i1 %.not, label %bb.b, label %bb.c
 
@@ -609,8 +609,8 @@ _ZNSt12_Vector_baseIN7rocksdb6StatusESaIS1_EEC2EmRKS2_.exit.i: ; preds = %.lr.ph
           to label %.lr.ph278 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .lr.ph278:                                        ; preds = %.unr-lcssa
-  %i.ge = load ptr, ptr %25, align 8              ; 6 uses
-  %i.gf = load ptr, ptr %24, align 8
+  %i.ge = load ptr, ptr %25, align 8              ; 4 uses
+  %i.gf = load ptr, ptr %24, align 8              ; 2 uses
   br label %bb.aw
 
 ._crit_edge:                                      ; preds = %_ZN7rocksdb22PinnableAttributeGroup9SetStatusERKNS_6StatusE.exit166
@@ -632,44 +632,55 @@ _ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_E
 _ZSt8_DestroyIN7rocksdb6StatusEEvPT_.exit.i.i.i:  ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i.i.i.i.i.i, %.lr.ph.i.i.i
   %i.gj = getelementptr inbounds nuw i8, ptr %.05.i.i.i, i64 16 ; 2 uses
   %.not.i.i.i148 = icmp eq ptr %i.gj, %i.gg
-  br i1 %.not.i.i.i148, label %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exit.i, label %.lr.ph.i.i.i, !llvm.loop !79
+  br i1 %.not.i.i.i148, label %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i, !llvm.loop !79
 
-_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIN7rocksdb6StatusEEvPT_.exit.i.i.i, %._crit_edge
-  %.not.i.i1.i = icmp eq ptr %i.ge, null
+_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i: ; preds = %_ZSt8_DestroyIN7rocksdb6StatusEEvPT_.exit.i.i.i
+  %.pr.i = load ptr, ptr %25, align 8, !tbaa !1498
+  br label %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exit.i
+
+_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, %._crit_edge
+  %26 = phi ptr [ %.pr.i, %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i ], [ %i.ge, %._crit_edge ] ; 3 uses
+  %.not.i.i1.i = icmp eq ptr %26, null
   br i1 %.not.i.i1.i, label %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit, label %bb.as
 
 bb.as:                                            ; preds = %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exit.i
   %i.gk = load ptr, ptr %i.fh, align 8, !tbaa !1499
   %i.gl = ptrtoint ptr %i.gk to i64
-  %i.gm = ptrtoint ptr %i.ge to i64
+  %i.gm = ptrtoint ptr %26 to i64
   %i.gn = sub i64 %i.gl, %i.gm
-  call void @_ZdlPvm(ptr noundef nonnull %i.ge, i64 noundef %i.gn) #40
+  call void @_ZdlPvm(ptr noundef nonnull %26, i64 noundef %i.gn) #40
+  %.pre321 = load ptr, ptr %24, align 8, !tbaa !1493
   br label %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit
 
 _ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit:  ; preds = %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exit.i, %bb.as
+  %27 = phi ptr [ %i.gf, %_ZSt8_DestroyIPN7rocksdb6StatusES1_EvT_S3_RSaIT0_E.exit.i ], [ %.pre321, %bb.as ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %25) #43
-  %26 = load ptr, ptr %24, align 8, !tbaa !1493   ; 5 uses
   %i.go = load ptr, ptr %i.fc, align 8, !tbaa !1495 ; 2 uses
-  %.not4.i.i.i149 = icmp eq ptr %26, %i.go
+  %.not4.i.i.i149 = icmp eq ptr %27, %i.go
   br i1 %.not4.i.i.i149, label %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exit.i, label %.lr.ph.i.i.i150
 
 .lr.ph.i.i.i150:                                  ; preds = %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit, %.lr.ph.i.i.i150
-  %.05.i.i.i151 = phi ptr [ %i.gp, %.lr.ph.i.i.i150 ], [ %26, %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit ] ; 2 uses
+  %.05.i.i.i151 = phi ptr [ %i.gp, %.lr.ph.i.i.i150 ], [ %27, %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit ] ; 2 uses
   call void @_ZN7rocksdb19PinnableWideColumnsD2Ev(ptr noundef nonnull align 8 dead_on_return(56) dereferenceable(56) %.05.i.i.i151) #43
   %i.gp = getelementptr inbounds nuw i8, ptr %.05.i.i.i151, i64 56 ; 2 uses
   %.not.i.i.i152 = icmp eq ptr %i.gp, %i.go
-  br i1 %.not.i.i.i152, label %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exit.i, label %.lr.ph.i.i.i150, !llvm.loop !80
+  br i1 %.not.i.i.i152, label %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, label %.lr.ph.i.i.i150, !llvm.loop !80
 
-_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exit.i: ; preds = %.lr.ph.i.i.i150, %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit
-  %.not.i.i1.i154 = icmp eq ptr %26, null
+_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i: ; preds = %.lr.ph.i.i.i150
+  %.pr.i153 = load ptr, ptr %24, align 8, !tbaa !1493
+  br label %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exit.i
+
+_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exit.i: ; preds = %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i, %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit
+  %28 = phi ptr [ %.pr.i153, %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exitthread-pre-split.i ], [ %27, %_ZNSt6vectorIN7rocksdb6StatusESaIS1_EED2Ev.exit ] ; 3 uses
+  %.not.i.i1.i154 = icmp eq ptr %28, null
   br i1 %.not.i.i1.i154, label %_ZNSt6vectorIN7rocksdb19PinnableWideColumnsESaIS1_EED2Ev.exit, label %bb.at
 
 bb.at:                                            ; preds = %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exit.i
   %i.gq = load ptr, ptr %i.fd, align 8, !tbaa !1494
   %i.gr = ptrtoint ptr %i.gq to i64
-  %i.gs = ptrtoint ptr %26 to i64
+  %i.gs = ptrtoint ptr %28 to i64
   %i.gt = sub i64 %i.gr, %i.gs
-  call void @_ZdlPvm(ptr noundef nonnull %26, i64 noundef %i.gt) #40
+  call void @_ZdlPvm(ptr noundef nonnull %28, i64 noundef %i.gt) #40
   br label %_ZNSt6vectorIN7rocksdb19PinnableWideColumnsESaIS1_EED2Ev.exit
 
 _ZNSt6vectorIN7rocksdb19PinnableWideColumnsESaIS1_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPN7rocksdb19PinnableWideColumnsES1_EvT_S3_RSaIT0_E.exit.i, %bb.at

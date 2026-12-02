@@ -204,7 +204,11 @@ bb.j:                                             ; preds = %_ZN13mpzzp_manager3
   %.032 = phi i32 [ 1, %._crit_edge ], [ %i.gw, %_ZN13mpzzp_manager3negER3mpz.exit ] ; 2 uses
   %i.cf = urem i32 %.032, %i.ai
   %i.cg = icmp eq i32 %i.cf, 1
-  br i1 %i.cg, label %bb.k, label %.loopexit117
+  br i1 %i.cg, label %bb.k, label %..loopexit117_crit_edge
+
+..loopexit117_crit_edge:                          ; preds = %bb.j
+  %.pre161 = load ptr, ptr %i.c, align 8, !tbaa !34
+  br label %.loopexit117
 
 bb.k:                                             ; preds = %bb.j
   %i.ch = add i32 %.033, 1                        ; 2 uses
@@ -260,7 +264,7 @@ bb.n:                                             ; preds = %.noexc73, %bb.l
   store i32 0, ptr %i.cu, align 4, !tbaa !37
   store ptr null, ptr %i.cy, align 8, !tbaa !45
   store i8 %i.cx, ptr %i.cv, align 4
-  %i.cz = load ptr, ptr %i.c, align 8, !tbaa !34  ; 2 uses
+  %i.cz = load ptr, ptr %i.c, align 8, !tbaa !34  ; 3 uses
   %i.da = getelementptr inbounds i8, ptr %i.cz, i64 -4 ; 2 uses
   %i.db = load i32, ptr %i.da, align 4, !tbaa !37
   %i.dc = add i32 %i.db, 1
@@ -270,14 +274,14 @@ bb.n:                                             ; preds = %.noexc73, %bb.l
   %i.df = icmp ult i32 %i.dd, %i.de
   br i1 %i.df, label %.lr.ph130, label %.loopexit117, !llvm.loop !102
 
-.loopexit117:                                     ; preds = %bb.n, %bb.j
-  %i.dg = phi i32 [ %.pre160, %bb.j ], [ %i.de, %bb.n ] ; 2 uses
-  %.1 = phi i32 [ %.033, %bb.j ], [ %i.ch, %bb.n ] ; 5 uses
+.loopexit117:                                     ; preds = %bb.n, %..loopexit117_crit_edge
+  %5 = phi ptr [ %.pre161, %..loopexit117_crit_edge ], [ %i.cz, %bb.n ]
+  %i.dg = phi i32 [ %.pre160, %..loopexit117_crit_edge ], [ %i.de, %bb.n ] ; 2 uses
+  %.1 = phi i32 [ %.033, %..loopexit117_crit_edge ], [ %i.ch, %bb.n ] ; 5 uses
   %i.dh = load ptr, ptr %i.a, align 8, !tbaa !66, !nonnull !19, !align !20 ; 3 uses
   %i.di = add i32 %i.dg, -1
   %i.dj = mul i32 %i.dg, %.033
   %i.dk = add i32 %i.di, %i.dj
-  %5 = load ptr, ptr %i.c, align 8, !tbaa !34
   %i.dl = zext i32 %i.dk to i64
   %i.dm = getelementptr inbounds nuw [16 x i8], ptr %5, i64 %i.dl ; 3 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %i.dm, i64 4

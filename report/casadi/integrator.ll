@@ -205,7 +205,7 @@ bb.a:
   %16 = alloca %"class.std::vector", align 8      ; 5 uses
   %17 = alloca %"class.std::vector.153", align 8  ; 22 uses
   %18 = alloca %"class.std::vector.153", align 8  ; 19 uses
-  %19 = alloca %"class.std::vector.194", align 8  ; 9 uses
+  %19 = alloca %"class.std::vector.194", align 8  ; 10 uses
   %20 = alloca %"class.std::vector.194", align 8  ; 8 uses
   %21 = alloca %"class.casadi::Matrix", align 8   ; 10 uses
   %22 = alloca %"class.std::vector.194", align 8  ; 16 uses
@@ -608,29 +608,34 @@ _ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit468: ; pr
   %i.aib = ptrtoint ptr %i.abq to i64
   %i.aic = sub i64 %i.aia, %i.aib
   call void @_ZdlPvm(ptr noundef nonnull %i.abq, i64 noundef %i.aic) #36
+  %.pre707 = load ptr, ptr %19, align 8, !tbaa !253 ; 3 uses
+  %i.aid = load ptr, ptr %i.dy, align 8, !tbaa !255 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #35
-  %i.aid = load ptr, ptr %19, align 8, !tbaa !253 ; 5 uses
-  %61 = load ptr, ptr %i.dy, align 8, !tbaa !255  ; 2 uses
-  %.not4.i.i.i469 = icmp eq ptr %i.aid, %61
+  %.not4.i.i.i469 = icmp eq ptr %.pre707, %i.aid
   br i1 %.not4.i.i.i469, label %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exit.i475, label %.lr.ph.i.i.i470
 
 .lr.ph.i.i.i470:                                  ; preds = %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit468, %.lr.ph.i.i.i470
-  %.05.i.i.i471 = phi ptr [ %i.aie, %.lr.ph.i.i.i470 ], [ %i.aid, %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit468 ] ; 2 uses
+  %.05.i.i.i471 = phi ptr [ %i.aie, %.lr.ph.i.i.i470 ], [ %.pre707, %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit468 ] ; 2 uses
   call void @_ZNSt6vectorIN6casadi6MatrixINS0_6SXElemEEESaIS3_EED2Ev(ptr noundef nonnull align 8 dead_on_return(24) dereferenceable(24) %.05.i.i.i471) #35
   %i.aie = getelementptr inbounds nuw i8, ptr %.05.i.i.i471, i64 24 ; 2 uses
-  %.not.i.i.i472 = icmp eq ptr %i.aie, %61
-  br i1 %.not.i.i.i472, label %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exit.i475, label %.lr.ph.i.i.i470, !llvm.loop !8
+  %.not.i.i.i472 = icmp eq ptr %i.aie, %i.aid
+  br i1 %.not.i.i.i472, label %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exitthread-pre-split.i473, label %.lr.ph.i.i.i470, !llvm.loop !8
 
-_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exit.i475: ; preds = %.lr.ph.i.i.i470, %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit468
-  %.not.i.i1.i476 = icmp eq ptr %i.aid, null
+_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exitthread-pre-split.i473: ; preds = %.lr.ph.i.i.i470
+  %.pr.i474 = load ptr, ptr %19, align 8, !tbaa !253
+  br label %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exit.i475
+
+_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exit.i475: ; preds = %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exitthread-pre-split.i473, %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit468
+  %61 = phi ptr [ %.pr.i474, %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exitthread-pre-split.i473 ], [ %.pre707, %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit468 ] ; 3 uses
+  %.not.i.i1.i476 = icmp eq ptr %61, null
   br i1 %.not.i.i1.i476, label %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit477, label %bb.ha
 
 bb.ha:                                            ; preds = %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exit.i475
   %i.aif = load ptr, ptr %i.dz, align 8, !tbaa !254
   %i.aig = ptrtoint ptr %i.aif to i64
-  %i.aih = ptrtoint ptr %i.aid to i64
+  %i.aih = ptrtoint ptr %61 to i64
   %i.aii = sub i64 %i.aig, %i.aih
-  call void @_ZdlPvm(ptr noundef nonnull %i.aid, i64 noundef %i.aii) #36
+  call void @_ZdlPvm(ptr noundef nonnull %61, i64 noundef %i.aii) #36
   br label %_ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit477
 
 _ZNSt6vectorIS_IN6casadi6MatrixINS0_6SXElemEEESaIS3_EESaIS5_EED2Ev.exit477: ; preds = %_ZSt8_DestroyIPSt6vectorIN6casadi6MatrixINS1_6SXElemEEESaIS4_EES6_EvT_S8_RSaIT0_E.exit.i475, %bb.ha

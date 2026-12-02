@@ -205,10 +205,11 @@ Ifd_ObjTruth.exit:                                ; preds = %Vec_WrdPush.exit.pe
   store i32 0, ptr %i.a, align 4, !tbaa !42
   %i.ag = shl nuw nsw i32 %.06, 1
   %i.ah = call i64 @Ifd_ObjTruth_rec(ptr noundef nonnull %0, i32 noundef %i.ag, ptr noundef nonnull %i.a)
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #29
-  %i.ai = load ptr, ptr %i.e, align 8, !tbaa !44  ; 6 uses
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 4 ; 3 uses
+  %i.ai = load ptr, ptr %i.e, align 8, !tbaa !44  ; 7 uses
+  %i.aj = getelementptr inbounds nuw i8, ptr %i.ai, i64 4
   %i.ak = load i32, ptr %i.aj, align 4, !tbaa !36 ; 7 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #29
+  %1 = getelementptr inbounds nuw i8, ptr %i.ai, i64 4 ; 2 uses
   %i.al = load i32, ptr %i.ai, align 8, !tbaa !37
   %i.am = icmp eq i32 %i.ak, %i.al
   br i1 %i.am, label %bb.k, label %Vec_WrdPush.exit
@@ -267,7 +268,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q
 Vec_WrdGrow.exit11.sink.split.i:                  ; preds = %bb.s, %Vec_WrdGrow.exit.i
   %spec.select.sink.i = phi i32 [ %spec.select.i, %bb.s ], [ 16, %Vec_WrdGrow.exit.i ]
   store i32 %spec.select.sink.i, ptr %i.ai, align 8, !tbaa !37
-  %.pre10 = load i32, ptr %i.aj, align 4, !tbaa !36
+  %.pre10 = load i32, ptr %1, align 4, !tbaa !36
   br label %Vec_WrdPush.exit
 
 Vec_WrdPush.exit:                                 ; preds = %Ifd_ObjTruth.exit, %bb.o, %Vec_WrdGrow.exit11.sink.split.i
@@ -275,7 +276,7 @@ Vec_WrdPush.exit:                                 ; preds = %Ifd_ObjTruth.exit, 
   %i.bd = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !38
   %i.bf = add nsw i32 %i.bc, 1
-  store i32 %i.bf, ptr %i.aj, align 4, !tbaa !36
+  store i32 %i.bf, ptr %1, align 4, !tbaa !36
   %i.bg = sext i32 %i.bc to i64
   %i.bh = getelementptr inbounds [8 x i8], ptr %i.be, i64 %i.bg
   store i64 %i.ah, ptr %i.bh, align 8, !tbaa !49

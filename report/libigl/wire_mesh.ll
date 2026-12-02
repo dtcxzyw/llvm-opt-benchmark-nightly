@@ -206,10 +206,11 @@ bb.d:                                             ; preds = %_ZN5Eigen9JacobiSVD
   store <2 x double> %i.bm, ptr %i.bk, align 16, !tbaa !55
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.bo = tail call noundef zeroext i1 @_ZN5Eigen8internal22qr_preconditioner_implINS_6MatrixIdLi2ELi3ELi0ELi2ELi3EEELi2ELi0ELb1EE3runERNS_9JacobiSVDIS3_Li2EEERKS3_(ptr noundef nonnull align 16 dereferenceable(264) %i.bn, ptr noundef nonnull align 16 dereferenceable(560) %0, ptr noundef nonnull align 16 dereferenceable(48) %i.be) ; 0 uses
-  %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 6 uses
-  %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 3 uses
-  %3 = load i64, ptr %i.bq, align 8, !tbaa !72    ; 5 uses
-  %i.br = icmp sgt i64 %3, 1
+  %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 168
+  %.pre230 = load i64, ptr %i.bp, align 8, !tbaa !72 ; 5 uses
+  %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 192 ; 6 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 168 ; 2 uses
+  %i.br = icmp sgt i64 %.pre230, 1
   %i.bs = getelementptr inbounds nuw i8, ptr %0, i64 135 ; 4 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %0, i64 136 ; 3 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %0, i64 137 ; 2 uses
@@ -257,7 +258,7 @@ bb.f:                                             ; preds = %bb.e
 bb.g:                                             ; preds = %._crit_edge221, %bb.f
   %i.ck = phi double [ %.pre224, %._crit_edge221 ], [ %i.ch, %bb.f ] ; 2 uses
   %i.cl = load double, ptr %i.ia, align 8, !tbaa !19 ; 3 uses
-  %i.cm = getelementptr [8 x i8], ptr %i.bp, i64 %.056205.us ; 4 uses
+  %i.cm = getelementptr [8 x i8], ptr %i.bq, i64 %.056205.us ; 4 uses
   %i.cn = getelementptr i8, ptr %i.cm, i64 %.idx.i.us ; 2 uses
   %i.co = load double, ptr %i.cn, align 8, !tbaa !19 ; 4 uses
   %i.cp = fsub double %i.ck, %i.ce                ; 2 uses
@@ -414,7 +415,7 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvl
   br i1 %or.cond.i.i67.us, label %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.us, label %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit71.thread.us
 
 _ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit71.thread.us: ; preds = %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.us
-  %i.gn = getelementptr inbounds i8, ptr %i.bp, i64 %.idx.i.us ; 2 uses
+  %i.gn = getelementptr inbounds i8, ptr %i.bq, i64 %.idx.i.us ; 2 uses
   %i.go = load <2 x double>, ptr %i.gn, align 16, !tbaa !19 ; 2 uses
   %i.gp = load <2 x double>, ptr %invariant.gep.us, align 16, !tbaa !19 ; 2 uses
   %i.gq = insertelement <2 x double> poison, double %i.ek, i64 0
@@ -476,7 +477,7 @@ bb.k:                                             ; preds = %_ZN5Eigen10MatrixBa
 
 bb.l:                                             ; preds = %bb.k
   %i.hy = add nuw nsw i64 %.057209.us, 1          ; 2 uses
-  %exitcond218.not = icmp eq i64 %i.hy, %3        ; 3 uses
+  %exitcond218.not = icmp eq i64 %i.hy, %.pre230  ; 3 uses
   %brmerge.not = select i1 %exitcond218.not, i1 %.3.us, i1 false
   %.mux = select i1 %exitcond218.not, i64 1, i64 %i.hy
   %.3.us.mux = select i1 %exitcond218.not, i1 true, i1 %.3.us
@@ -486,20 +487,20 @@ bb.l:                                             ; preds = %bb.k
   %.057209.us = phi i64 [ %.mux, %bb.l ], [ 1, %.preheader199.us.preheader ] ; 5 uses
   %.1208.us = phi i1 [ %.3.us.mux, %bb.l ], [ true, %.preheader199.us.preheader ]
   %.1183207.us = phi double [ %.3185.us, %bb.l ], [ %i.ca, %.preheader199.us.preheader ]
-  %i.hz = getelementptr [8 x i8], ptr %i.bp, i64 %.057209.us ; 5 uses
+  %i.hz = getelementptr [8 x i8], ptr %i.bq, i64 %.057209.us ; 5 uses
   %.idx.i64.us = shl i64 %.057209.us, 4           ; 4 uses
-  %invariant.gep.us = getelementptr i8, ptr %i.bp, i64 %.idx.i64.us ; 3 uses
+  %invariant.gep.us = getelementptr i8, ptr %i.bq, i64 %.idx.i64.us ; 3 uses
   %i.ia = getelementptr i8, ptr %i.hz, i64 %.idx.i64.us ; 2 uses
   %i.ib = getelementptr inbounds nuw i8, ptr %i.hz, i64 16 ; 2 uses
   %i.ic = getelementptr inbounds i8, ptr %0, i64 %.idx.i64.us ; 2 uses
   %.idx.i.i.i.i.i74.us = mul nuw nsw i64 %.057209.us, 24
   %i.id = getelementptr inbounds nuw i8, ptr %i.bw, i64 %.idx.i.i.i.i.i74.us ; 3 uses
   %i.ie = getelementptr inbounds nuw i8, ptr %i.id, i64 16 ; 2 uses
-  %invariant.gep = getelementptr i8, ptr %i.bp, i64 %.idx.i64.us
+  %invariant.gep = getelementptr i8, ptr %i.bq, i64 %.idx.i64.us
   br label %bb.e
 
 .preheader:                                       ; preds = %bb.l, %bb.d
-  %i.if = icmp sgt i64 %3, 0
+  %i.if = icmp sgt i64 %.pre230, 0
   %i.ig = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 3 uses
   br i1 %i.if, label %.lr.ph, label %._crit_edge.thread
 
@@ -510,7 +511,7 @@ bb.l:                                             ; preds = %bb.k
   %i.ik = fmul <2 x double> %i.ii, %i.ij
   store <2 x double> %i.ik, ptr %i.ig, align 16, !tbaa !55
   %i.il = getelementptr inbounds nuw i8, ptr %0, i64 144
-  store i64 %3, ptr %i.il, align 16, !tbaa !392
+  store i64 %.pre230, ptr %i.il, align 16, !tbaa !392
   br label %.loopexit
 
 .lr.ph:                                           ; preds = %.preheader
@@ -530,10 +531,10 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.is, label %.lr.ph215, label %.loopexit
 
 bb.m:                                             ; preds = %.lr.ph, %bb.o
-  %i.it = phi i64 [ %3, %.lr.ph ], [ %i.ji, %bb.o ]
+  %i.it = phi i64 [ %.pre230, %.lr.ph ], [ %i.ji, %bb.o ]
   %i.iu = phi i8 [ %.pre226, %.lr.ph ], [ %i.jj, %bb.o ] ; 2 uses
   %.055212 = phi i64 [ 0, %.lr.ph ], [ %i.jk, %bb.o ] ; 4 uses
-  %i.iv = getelementptr [8 x i8], ptr %i.bp, i64 %.055212
+  %i.iv = getelementptr [8 x i8], ptr %i.bq, i64 %.055212
   %.idx.i79 = shl i64 %.055212, 4                 ; 2 uses
   %i.iw = getelementptr i8, ptr %i.iv, i64 %.idx.i79
   %i.ix = load double, ptr %i.iw, align 8, !tbaa !19 ; 2 uses
@@ -554,7 +555,7 @@ bb.n:                                             ; preds = %bb.m
   %i.jh = fneg <2 x double> %i.jg
   store <2 x double> %i.jh, ptr %i.jf, align 16, !tbaa !55
   %.pre225 = load i8, ptr %i.bs, align 1, !tbaa !112, !range !111
-  %.pre227 = load i64, ptr %i.bq, align 8, !tbaa !72
+  %.pre227 = load i64, ptr %3, align 8, !tbaa !72
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %bb.m
@@ -699,7 +700,7 @@ _ZNK5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi1ELi0ELi2ELi1EEELin1ELi1ELb0EEE
 
 .thread192:                                       ; preds = %_ZNK5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi2ELi1ELi0ELi2ELi1EEELin1ELi1ELb0EEEE8maxCoeffIlEEdPT_.exit.thread188, %bb.p, %bb.t, %bb.s
   %i.lm = add nuw nsw i64 %.0213, 1               ; 2 uses
-  %i.ln = load i64, ptr %i.bq, align 8, !tbaa !72 ; 2 uses
+  %i.ln = load i64, ptr %3, align 8, !tbaa !72    ; 2 uses
   %i.lo = icmp slt i64 %i.lm, %i.ln
   br i1 %i.lo, label %.lr.ph215, label %.loopexit, !llvm.loop !384
 

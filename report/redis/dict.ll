@@ -205,18 +205,18 @@ bb.j:                                             ; preds = %bb.i, %_dictRehashS
   %.not.i64 = icmp eq ptr %.val63.val, null
   %dictDefaultCompare..i = select i1 %.not.i64, ptr @dictDefaultCompare, ptr %.val63.val ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.ab = load i64, ptr %i.l, align 8, !tbaa !52
+  %i.ab = load i64, ptr %i.l, align 8, !tbaa !52  ; 2 uses
   %i.ac = icmp slt i64 %i.k, %i.ab
   br i1 %i.ac, label %._crit_edge81, label %._crit_edge78
 
 ._crit_edge78:                                    ; preds = %bb.j
   %i.ad = load i8, ptr %i.d, align 4, !tbaa !50   ; 2 uses
   %i.ae = sext i8 %i.ad to i64
-  %4 = icmp eq i8 %i.ad, -1
   %i.af = and i64 %i.ae, 4294967295
   %notmask58 = shl nsw i64 -1, %i.af
   %i.ag = xor i64 %notmask58, -1
   %i.ah = and i64 %i.c, %i.ag
+  %4 = icmp eq i8 %i.ad, -1
   %i.ai = select i1 %4, i64 0, i64 %i.ah          ; 2 uses
   %i.aj = load ptr, ptr %i.aa, align 8, !tbaa !49
   %i.ak = getelementptr inbounds nuw [8 x i8], ptr %i.aj, i64 %i.ai
@@ -279,15 +279,19 @@ bb.p:                                             ; preds = %.loopexit
 bb.q:                                             ; preds = %bb.o
   %i.ay = and i64 %i.am, 3
   %.not.i68 = icmp eq i64 %i.ay, 0
-  br i1 %.not.i68, label %dictGetNext.exit, label %._crit_edge
+  br i1 %.not.i68, label %dictGetNext.exit, label %._crit_edge.loopexit
 
 dictGetNext.exit:                                 ; preds = %bb.q
   %i.az = load ptr, ptr %.04672, align 8, !tbaa !67 ; 2 uses
   %.not59 = icmp eq ptr %i.az, null
-  br i1 %.not59, label %._crit_edge, label %.lr.ph, !llvm.loop !133
+  br i1 %.not59, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !133
 
-._crit_edge:                                      ; preds = %bb.q, %dictGetNext.exit, %._crit_edge78
-  %5 = load i64, ptr %i.l, align 8, !tbaa !52
+._crit_edge.loopexit:                             ; preds = %bb.q, %dictGetNext.exit
+  %.pre79 = load i64, ptr %i.l, align 8, !tbaa !52
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %._crit_edge78
+  %5 = phi i64 [ %.pre79, %._crit_edge.loopexit ], [ %i.ab, %._crit_edge78 ]
   %.not60 = icmp eq i64 %5, -1
   br i1 %.not60, label %bb.x, label %._crit_edge81
 
@@ -690,18 +694,18 @@ bb.h:                                             ; preds = %bb.g, %bb.f, %bb.c,
   %.not.i70 = icmp eq ptr %.val69.val, null
   %dictDefaultCompare..i = select i1 %.not.i70, ptr @dictDefaultCompare, ptr %.val69.val ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %i.ad = load i64, ptr %i.r, align 8, !tbaa !52
+  %i.ad = load i64, ptr %i.r, align 8, !tbaa !52  ; 2 uses
   %i.ae = icmp slt i64 %i.q, %i.ad
   br i1 %i.ae, label %._crit_edge116, label %._crit_edge113
 
 ._crit_edge113:                                   ; preds = %bb.h
   %i.af = load i8, ptr %i.j, align 4, !tbaa !50   ; 2 uses
   %i.ag = sext i8 %i.af to i64
-  %4 = icmp eq i8 %i.af, -1
   %i.ah = and i64 %i.ag, 4294967295
   %notmask64 = shl nsw i64 -1, %i.ah
   %i.ai = xor i64 %notmask64, -1
   %i.aj = and i64 %i.i, %i.ai
+  %4 = icmp eq i8 %i.af, -1
   %i.ak = select i1 %4, i64 0, i64 %i.aj          ; 3 uses
   %i.al = load ptr, ptr %i.ac, align 8, !tbaa !49
   %i.am = getelementptr inbounds nuw [8 x i8], ptr %i.al, i64 %i.ak
@@ -890,15 +894,19 @@ bb.ac:                                            ; preds = %dictFreeUnlinkedEnt
 bb.ad:                                            ; preds = %bb.m
   %i.cg = and i64 %i.ao, 3
   %.not.i80 = icmp eq i64 %i.cg, 0
-  br i1 %.not.i80, label %_dictShrinkIfNeeded.exit, label %._crit_edge
+  br i1 %.not.i80, label %_dictShrinkIfNeeded.exit, label %._crit_edge.loopexit
 
 _dictShrinkIfNeeded.exit:                         ; preds = %bb.ad
   %i.ch = load ptr, ptr %.05493, align 8, !tbaa !67 ; 2 uses
   %.not = icmp eq ptr %i.ch, null
-  br i1 %.not, label %._crit_edge, label %.lr.ph, !llvm.loop !140
+  br i1 %.not, label %._crit_edge.loopexit, label %.lr.ph, !llvm.loop !140
 
-._crit_edge:                                      ; preds = %bb.ad, %_dictShrinkIfNeeded.exit, %._crit_edge113
-  %5 = load i64, ptr %i.r, align 8, !tbaa !52
+._crit_edge.loopexit:                             ; preds = %bb.ad, %_dictShrinkIfNeeded.exit
+  %.pre114 = load i64, ptr %i.r, align 8, !tbaa !52
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %._crit_edge113
+  %5 = phi i64 [ %.pre114, %._crit_edge.loopexit ], [ %i.ad, %._crit_edge113 ]
   %.not65 = icmp eq i64 %5, -1
   br i1 %.not65, label %_dictShrinkIfNeeded.exit.thread, label %._crit_edge116
 

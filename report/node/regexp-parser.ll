@@ -204,7 +204,7 @@ _ZN2v88internal12_GLOBAL__N_116RegExpParserImplIhE7AdvanceEv.exit52.i: ; preds =
   br i1 %i.acy, label %.loopexit392.i, label %_ZN2v88internal12_GLOBAL__N_116RegExpParserImplIhE7AdvanceEi.exit.i
 
 .loopexit392.i:                                   ; preds = %_ZN2v88internal12_GLOBAL__N_116RegExpParserImplIhE7AdvanceEv.exit52.i
-  %i.acz = load i8, ptr %i.ao, align 1, !range !36, !noundef !37
+  %i.acz = load i8, ptr %i.ao, align 1, !range !36
   %i.ada = trunc nuw i8 %i.acz to i1
   br i1 %i.ada, label %_ZN2v88internal12_GLOBAL__N_116RegExpParserImplIhE20ParseOpenParenthesisEPNS1_17RegExpParserStateE.exit, label %bb.ff
 
@@ -326,7 +326,7 @@ switch.lookup1662:                                ; preds = %switch.hole_check16
   br i1 %.not.i265, label %bb.fo, label %.loopexit389.i
 
 .loopexit389.i:                                   ; preds = %switch.lookup1662
-  %i.aee = load i8, ptr %i.ao, align 1, !range !36, !noundef !37
+  %i.aee = load i8, ptr %i.ao, align 1, !range !36
   %i.aef = trunc nuw i8 %i.aee to i1
   br i1 %i.aef, label %_ZN2v88internal12_GLOBAL__N_116RegExpParserImplIhE20ParseOpenParenthesisEPNS1_17RegExpParserStateE.exit, label %bb.fn
 
@@ -729,13 +729,14 @@ _ZN2v88internal12_GLOBAL__N_116RegExpParserImplItE11ReportErrorENS0_11RegExpErro
   br label %_ZN2v88internal12_GLOBAL__N_116RegExpParserImplItE11ReportErrorENS0_11RegExpErrorE.exit.peel, !llvm.loop !215
 
 .loopexit62:                                      ; preds = %.split43, %_ZN2v88internal16IsIdentifierPartEj.exit
-  %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 97 ; 2 uses
-  %i.cl = load i8, ptr %i.ck, align 1, !range !36, !noundef !37
+  %i.ck = getelementptr inbounds nuw i8, ptr %0, i64 97
+  %i.cl = load i8, ptr %i.ck, align 1, !range !36
   %i.cm = trunc nuw i8 %i.cl to i1
   br i1 %i.cm, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %.loopexit62
-  store i8 1, ptr %i.ck, align 1
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 97
+  store i8 1, ptr %1, align 1
   br label %.sink.split
 
 .sink.split:                                      ; preds = %bb.s, %bb.q, %bb.o, %bb.l

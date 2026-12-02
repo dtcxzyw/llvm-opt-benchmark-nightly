@@ -205,10 +205,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
   %i.rn = add i64 %reass.sub, -72
   %i.ro = sdiv exact i64 %i.rn, 24
   %i.rp = sdiv exact i64 %reass.sub, 24
-  %i.rq = load ptr, ptr %i.cf, align 8, !tbaa !107
-  %i.rr = load ptr, ptr %1, align 8, !tbaa !81    ; 3 uses
-  %i.rs = ptrtoint ptr %i.rq to i64               ; 2 uses
-  %i.rt = ptrtoint ptr %i.rr to i64               ; 2 uses
+  %i.rq = load ptr, ptr %i.cf, align 8, !tbaa !107 ; 2 uses
+  %i.rr = load ptr, ptr %1, align 8, !tbaa !81    ; 4 uses
+  %i.rs = ptrtoint ptr %i.rq to i64
+  %i.rt = ptrtoint ptr %i.rr to i64
   %i.ru = sub i64 %i.rs, %i.rt
   %i.rv = ashr exact i64 %i.ru, 3
   %i.rw = add nsw i64 %i.rv, -1                   ; 2 uses
@@ -294,7 +294,9 @@ _ZN4entt9dense_mapImmSt8identitySt8equal_toIvESaISt4pairIKmmEEE5eraseERS5_.exit.
 _ZN4entt9dense_mapImmSt8identitySt8equal_toIvESaISt4pairIKmmEEE5eraseENS_8internal18dense_map_iteratorIPKNS9_14dense_map_nodeImmEEEESF_.exit: ; preds = %_ZN4entt9dense_mapImmSt8identitySt8equal_toIvESaISt4pairIKmmEEE5eraseERS5_.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %35) #27
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u) #27
-  %i.th = sub i64 %i.rs, %i.rt                    ; 2 uses
+  %172 = ptrtoint ptr %i.rq to i64
+  %173 = ptrtoint ptr %i.rr to i64
+  %i.th = sub i64 %172, %173                      ; 2 uses
   %i.ti = ashr exact i64 %i.th, 3
   store i64 %i.ti, ptr %i.u, align 8, !tbaa !110
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v) #27

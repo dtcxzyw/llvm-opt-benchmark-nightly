@@ -202,11 +202,11 @@ thread-pre-split:                                 ; preds = %thread-pre-split.ba
     i32 6, label %bb.bi
     i32 7, label %bb.d
     i32 8, label %.loopexit1128
-    i32 9, label %._crit_edge821
+    i32 9, label %._crit_edge829
     i32 10, label %.loopexit1132
-    i32 11, label %._crit_edge829
+    i32 11, label %._crit_edge828
     i32 12, label %bb.dr
-    i32 13, label %._crit_edge828
+    i32 13, label %._crit_edge821
     i32 14, label %.loopexit1138
   ], !llvm.loop !94
 
@@ -221,24 +221,28 @@ bb.d:                                             ; preds = %.outer910
   br label %.loopexit1128
 
 ._crit_edge830:                                   ; preds = %.outer910
+  %.pre831 = load i64, ptr %i.r, align 8, !tbaa !73
   %.pre831.a = ptrtoint ptr %.0580792.ph912 to i64
   %.pre833.a = sub i64 %i.o, %.pre831.a
   br label %bb.ad
 
 ._crit_edge829:                                   ; preds = %.outer910
-  %.pre839 = ptrtoint ptr %.0580792.ph912 to i64
-  %.pre841 = sub i64 %i.o, %.pre839
-  br label %bb.dn
+  %.pre805.pre = load i64, ptr %i.ai, align 8, !tbaa !97
+  %.pre807.pre = load i64, ptr %i.ah, align 8, !tbaa !98
+  br label %bb.cw
 
 ._crit_edge828:                                   ; preds = %.outer910
+  %.pre823 = load i64, ptr %i.r, align 8, !tbaa !73
   %.pre843.a = ptrtoint ptr %.0580792.ph912 to i64
   %.pre845.a = sub i64 %i.o, %.pre843.a
-  br label %bb.dt
+  br label %bb.dn
 
 ._crit_edge821:                                   ; preds = %.outer910
-  %.pre805.pre.a = load i64, ptr %i.ai, align 8, !tbaa !97
-  %.pre807.pre.a = load i64, ptr %i.ah, align 8, !tbaa !98
-  br label %bb.cw
+  %.pre805.pre.a = load i64, ptr %i.n, align 8, !tbaa !72
+  %.pre807.pre.a = load i64, ptr %i.r, align 8, !tbaa !73
+  %.pre843 = ptrtoint ptr %.0580792.ph912 to i64
+  %.pre845 = sub i64 %i.o, %.pre843
+  br label %bb.dt
 
 ._crit_edge814:                                   ; preds = %.outer910
   %.pre815 = load i64, ptr %i.n, align 8, !tbaa !72
@@ -431,7 +435,7 @@ bb.ac:                                            ; preds = %.loopexit
 
 bb.ad:                                            ; preds = %._crit_edge830, %.thread716
   %.pre-phi834 = phi i64 [ %.pre833.a, %._crit_edge830 ], [ %i.ch, %.thread716 ]
-  %6 = load i64, ptr %i.r, align 8, !tbaa !73     ; 2 uses
+  %6 = phi i64 [ %.pre831, %._crit_edge830 ], [ 0, %.thread716 ] ; 2 uses
   %i.ck = sub i64 4, %6
   %i.cl = tail call i64 @llvm.umin.i64(i64 %i.ck, i64 %.pre-phi834) ; 3 uses
   %i.cm = load ptr, ptr %i.w, align 8, !tbaa !66
@@ -834,10 +838,10 @@ bb.cv:                                            ; preds = %bb.cu
   store i32 9, ptr %i.m, align 4, !tbaa !65
   br label %bb.cw
 
-bb.cw:                                            ; preds = %._crit_edge821, %.thread756
-  %.pre807 = phi i64 [ %.pre835, %.thread756 ], [ %.pre807.pre.a, %._crit_edge821 ] ; 2 uses
-  %.pre805 = phi i64 [ 0, %.thread756 ], [ %.pre805.pre.a, %._crit_edge821 ] ; 3 uses
-  %.9589 = phi ptr [ %.8588, %.thread756 ], [ %.0580792.ph912, %._crit_edge821 ] ; 2 uses
+bb.cw:                                            ; preds = %._crit_edge829, %.thread756
+  %.pre807 = phi i64 [ %.pre835, %.thread756 ], [ %.pre807.pre, %._crit_edge829 ] ; 2 uses
+  %.pre805 = phi i64 [ 0, %.thread756 ], [ %.pre805.pre, %._crit_edge829 ] ; 3 uses
+  %.9589 = phi ptr [ %.8588, %.thread756 ], [ %.0580792.ph912, %._crit_edge829 ] ; 2 uses
   %.not661 = icmp eq ptr %.0575793.ph908, null
   br i1 %.not661, label %bb.di, label %bb.cx
 
@@ -969,9 +973,9 @@ bb.dm:                                            ; preds = %bb.dl
   %i.mg = getelementptr inbounds nuw i8, ptr %.0580792.ph912, i64 4
   br label %bb.dp
 
-bb.dn:                                            ; preds = %._crit_edge829, %.thread759
-  %.pre-phi842 = phi i64 [ %.pre841, %._crit_edge829 ], [ %i.me, %.thread759 ]
-  %7 = load i64, ptr %i.r, align 8, !tbaa !73     ; 2 uses
+bb.dn:                                            ; preds = %._crit_edge828, %.thread759
+  %.pre-phi842 = phi i64 [ %.pre845.a, %._crit_edge828 ], [ %i.me, %.thread759 ]
+  %7 = phi i64 [ %.pre823, %._crit_edge828 ], [ 0, %.thread759 ] ; 2 uses
   %i.mh = sub i64 4, %7
   %i.mi = tail call i64 @llvm.umin.i64(i64 %i.mh, i64 %.pre-phi842) ; 3 uses
   %i.mj = load ptr, ptr %i.w, align 8, !tbaa !66
@@ -1028,22 +1032,22 @@ bb.ds:                                            ; preds = %bb.dr
   %i.mx = getelementptr inbounds nuw i8, ptr %.0580792.ph912, i64 4
   br label %.thread773
 
-bb.dt:                                            ; preds = %._crit_edge828, %.thread770
-  %.pre-phi846 = phi i64 [ %.pre845.a, %._crit_edge828 ], [ %i.mv, %.thread770 ]
-  %8 = load i64, ptr %i.n, align 8, !tbaa !72     ; 3 uses
-  %9 = load i64, ptr %i.r, align 8, !tbaa !73     ; 3 uses
-  %i.my = sub i64 %8, %9
+bb.dt:                                            ; preds = %._crit_edge821, %.thread770
+  %.pre-phi846 = phi i64 [ %.pre845, %._crit_edge821 ], [ %i.mv, %.thread770 ]
+  %8 = phi i64 [ %.pre807.pre.a, %._crit_edge821 ], [ 4, %.thread770 ] ; 3 uses
+  %9 = phi i64 [ %.pre805.pre.a, %._crit_edge821 ], [ 8, %.thread770 ] ; 3 uses
+  %i.my = sub i64 %9, %8
   %.680 = tail call i64 @llvm.umin.i64(i64 %i.my, i64 %.pre-phi846) ; 3 uses
-  %i.mz = getelementptr inbounds nuw i8, ptr %i.s, i64 %9
+  %i.mz = getelementptr inbounds nuw i8, ptr %i.s, i64 %8
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.mz, ptr align 1 %.0580792.ph912, i64 %.680, i1 false)
   %i.na = getelementptr inbounds nuw i8, ptr %.0580792.ph912, i64 %.680 ; 2 uses
-  %i.nb = add i64 %.680, %9                       ; 3 uses
+  %i.nb = add i64 %.680, %8                       ; 3 uses
   store i64 %i.nb, ptr %i.r, align 8, !tbaa !73
-  %i.nc = icmp ult i64 %i.nb, %8
+  %i.nc = icmp ult i64 %i.nb, %9
   br i1 %i.nc, label %bb.du, label %.thread773
 
 bb.du:                                            ; preds = %bb.dt
-  %i.nd = sub nuw i64 %8, %i.nb
+  %i.nd = sub nuw i64 %9, %i.nb
   br label %.thread725.thread
 
 .thread773:                                       ; preds = %bb.ds, %bb.dt

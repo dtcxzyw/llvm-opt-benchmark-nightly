@@ -204,7 +204,7 @@ _ZN2cv10softdoubleaSERKS0_.exit.us.preheader:     ; preds = %.preheader53
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #19
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %10, i64 4 ; 4 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 4 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %10, i64 8 ; 3 uses
   br label %.preheader
 
 bb.f:                                             ; preds = %bb.l
@@ -260,7 +260,7 @@ _ZN2cv9softfloataSERKS0_.exit.us.2:               ; preds = %.preheader
   store double %i.am, ptr %13, align 8, !tbaa !39
   call void @_ZNK2cv10softdoublemlERKS0_(ptr dead_on_unwind nonnull writable sret(%"struct.cv::softdouble") align 8 %12, ptr noundef nonnull align 8 dereferenceable(8) %i.y, ptr noundef nonnull align 8 dereferenceable(8) %13)
   call void @_ZNK2cv10softdoublecvNS_9softfloatEEv(ptr dead_on_unwind nonnull writable sret(%"struct.cv::softfloat") align 4 %11, ptr noundef nonnull align 8 dereferenceable(8) %12)
-  %i.an = load i32, ptr %11, align 4, !tbaa !131
+  %i.an = load i32, ptr %11, align 4, !tbaa !131  ; 2 uses
   store i32 %i.an, ptr %i.x, align 4, !tbaa !131
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #19
@@ -268,6 +268,8 @@ _ZN2cv9softfloataSERKS0_.exit.us.2:               ; preds = %.preheader
   br label %.split57.us
 
 .split57.us:                                      ; preds = %_ZN2cv9softfloataSERKS0_.exit50.2, %_ZN2cv9softfloataSERKS0_.exit.us.2
+  %.in = phi i32 [ %i.bl, %_ZN2cv9softfloataSERKS0_.exit50.2 ], [ %i.an, %_ZN2cv9softfloataSERKS0_.exit.us.2 ] ; 2 uses
+  %21 = bitcast i32 %.in to float
   %i.ao = load float, ptr %10, align 4, !tbaa !131 ; 2 uses
   %i.ap = load i32, ptr %i.c, align 4, !tbaa !126 ; 2 uses
   %i.aq = xor i32 %i.ap, 2
@@ -280,11 +282,10 @@ _ZN2cv9softfloataSERKS0_.exit.us.2:               ; preds = %.preheader
   %i.aw = getelementptr inbounds nuw [4 x i8], ptr %i.v, i64 %i.z
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 4
   store float %i.av, ptr %i.ax, align 4, !tbaa !41
-  %21 = load float, ptr %i.x, align 4, !tbaa !131 ; 2 uses
   %i.ay = add nsw i32 %i.ap, %i.ar
   %i.az = sext i32 %i.ay to i64
   %i.ba = getelementptr inbounds [4 x i8], ptr %i.v, i64 %i.az
-  store float %21, ptr %i.ba, align 4, !tbaa !41
+  store i32 %.in, ptr %i.ba, align 4, !tbaa !41
   %i.bb = fcmp ult float %i.ao, 0.000000e+00
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #19
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #19
@@ -321,7 +322,7 @@ _ZN2cv9softfloataSERKS0_.exit50.2:                ; preds = %.preheader
   %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 16
   call void @_ZNK2cv10softdoublemlERKS0_(ptr dead_on_unwind nonnull writable sret(%"struct.cv::softdouble") align 8 %15, ptr noundef nonnull align 8 dereferenceable(8) %i.y, ptr noundef nonnull align 8 dereferenceable(8) %i.bk)
   call void @_ZNK2cv10softdoublecvNS_9softfloatEEv(ptr dead_on_unwind nonnull writable sret(%"struct.cv::softfloat") align 4 %14, ptr noundef nonnull align 8 dereferenceable(8) %15)
-  %i.bl = load i32, ptr %14, align 4, !tbaa !131
+  %i.bl = load i32, ptr %14, align 4, !tbaa !131  ; 2 uses
   store i32 %i.bl, ptr %i.x, align 4, !tbaa !131
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #19
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #19

@@ -205,7 +205,12 @@ bb.d:                                             ; preds = %bb.c
 
 bb.e:                                             ; preds = %bb.c
   %i.ik = fcmp reassoc nsz arcp contract afn ule float %i.ii, %5
-  br i1 %i.ik, label %bb.f, label %.thread
+  br i1 %i.ik, label %bb.f, label %..thread_crit_edge
+
+..thread_crit_edge:                               ; preds = %bb.e
+  %.phi.trans.insert = getelementptr i8, ptr %.014721, i64 -4
+  %.pre = load float, ptr %.phi.trans.insert, align 4, !tbaa !12
+  br label %.thread
 
 bb.f:                                             ; preds = %bb.e
   %.not161 = icmp eq i32 %.1146, 0
@@ -396,7 +401,7 @@ bb.f:                                             ; preds = %bb.e
 
 .loopexit.1.2:                                    ; preds = %.loopexit.272
   %i.ok = getelementptr i8, ptr %.014721, i64 -4
-  %i.ol = load float, ptr %i.ok, align 4, !tbaa !12
+  %i.ol = load float, ptr %i.ok, align 4, !tbaa !12 ; 2 uses
   %i.om = getelementptr i8, ptr %.014721, i64 4
   %i.on = load float, ptr %i.om, align 4, !tbaa !12
   %i.oo = getelementptr [4 x i8], ptr %.014721, i64 %i.n ; 2 uses
@@ -447,7 +452,8 @@ bb.f:                                             ; preds = %bb.e
   %i.qc = icmp eq i8 %i.qb, 0
   br i1 %i.qc, label %.critedge, label %.thread
 
-.thread:                                          ; preds = %bb.e, %.loopexit.2.2
+.thread:                                          ; preds = %..thread_crit_edge, %.loopexit.2.2
+  %6 = phi float [ %.pre, %..thread_crit_edge ], [ %i.ol, %.loopexit.2.2 ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #33
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(16) %i.a, i8 0, i64 16, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #33
@@ -517,14 +523,12 @@ bb.f:                                             ; preds = %bb.e
   %i.sb = fcmp reassoc nsz arcp contract afn ogt float %i.sa, %i.rm
   %.167.2 = select reassoc nsz arcp contract afn i1 %i.sb, float %i.sa, float %i.rm
   store float %.167.2, ptr %i.rz, align 4, !tbaa !12
-  %6 = getelementptr i8, ptr %.014721, i64 -4
-  %7 = load float, ptr %6, align 4, !tbaa !12     ; 3 uses
   %i.sc = getelementptr inbounds i8, ptr %i.cm, i64 %i.qj
   %i.sd = load i8, ptr %i.sc, align 1, !tbaa !97
   %i.se = zext i8 %i.sd to i64                    ; 3 uses
   %i.sf = getelementptr inbounds nuw [4 x i8], ptr %i.a, i64 %i.se ; 2 uses
   %i.sg = load float, ptr %i.sf, align 4, !tbaa !12
-  %i.sh = fadd reassoc nsz arcp contract afn float %i.sg, %7
+  %i.sh = fadd reassoc nsz arcp contract afn float %i.sg, %6
   store float %i.sh, ptr %i.sf, align 4, !tbaa !12
   %i.si = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %i.se ; 2 uses
   %i.sj = load i32, ptr %i.si, align 4, !tbaa !15
@@ -532,8 +536,8 @@ bb.f:                                             ; preds = %bb.e
   store i32 %i.sk, ptr %i.si, align 4, !tbaa !15
   %i.sl = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.se ; 2 uses
   %i.sm = load float, ptr %i.sl, align 4, !tbaa !12 ; 2 uses
-  %i.sn = fcmp reassoc nsz arcp contract afn ogt float %i.sm, %7
-  %.167.175 = select reassoc nsz arcp contract afn i1 %i.sn, float %i.sm, float %7
+  %i.sn = fcmp reassoc nsz arcp contract afn ogt float %i.sm, %6
+  %.167.175 = select reassoc nsz arcp contract afn i1 %i.sn, float %i.sm, float %6
   store float %.167.175, ptr %i.sl, align 4, !tbaa !12
   %i.so = getelementptr inbounds i8, ptr %i.cm, i64 %i.qy
   %i.sp = load i8, ptr %i.so, align 1, !tbaa !97

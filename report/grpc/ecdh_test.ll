@@ -204,7 +204,7 @@ bb.a:
   %6 = alloca %"class.std::unique_ptr.69", align 8 ; 5 uses
   %7 = alloca %"class.std::unique_ptr.69", align 8 ; 5 uses
   %8 = alloca %"class.std::unique_ptr", align 8   ; 7 uses
-  %9 = alloca %"class.std::unique_ptr.101", align 8 ; 5 uses
+  %9 = alloca %"class.std::unique_ptr.101", align 8 ; 6 uses
   %10 = alloca %"class.std::vector.8", align 8    ; 15 uses
   %11 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %12 = alloca %"class.testing::Message", align 8 ; 7 uses
@@ -607,7 +607,7 @@ bb.aj:                                            ; preds = %bb.ab
 bb.ak:                                            ; preds = %bb.ad
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #20, !noalias !143
   %i.du = invoke ptr @EC_GROUP_new_curve_GFp(ptr noundef nonnull %i.db, ptr noundef nonnull %i.dc, ptr noundef nonnull %i.dd, ptr noundef nonnull %i.da)
-          to label %bb.al unwind label %bb.am, !noalias !143 ; 6 uses
+          to label %bb.al unwind label %bb.am, !noalias !143 ; 7 uses
 
 bb.al:                                            ; preds = %bb.ak
   store ptr %i.du, ptr %8, align 8, !tbaa !85, !noalias !143
@@ -636,7 +636,8 @@ bb.ao:                                            ; preds = %bb.an
 
 .thread:                                          ; preds = %bb.ao
   store ptr null, ptr %15, align 8, !tbaa !85
-  br label %.thread.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %9) #20, !noalias !143
+  br label %bb.ba
 
 bb.ap:                                            ; preds = %bb.ao
   %i.dy = invoke i32 @EC_POINT_set_affine_coordinates_GFp(ptr noundef nonnull %i.du, ptr noundef nonnull %i.dx, ptr noundef nonnull %i.de, ptr noundef nonnull %i.df, ptr noundef nonnull %i.da)
@@ -692,14 +693,15 @@ bb.az:                                            ; preds = %bb.av, %bb.au
   call void @_ZNSt10unique_ptrI11ec_group_stN4bssl8internal7DeleterEED2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %8) #20, !noalias !143
   br label %bb.bc
 
-.thread.i:                                        ; preds = %bb.ax, %.thread
+.thread.i:                                        ; preds = %bb.ax
+  %.pr281.pre = load ptr, ptr %8, align 8, !tbaa !85, !noalias !143 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #20, !noalias !143
-  %.pr281 = load ptr, ptr %8, align 8, !tbaa !85, !noalias !143 ; 2 uses
-  %.not.i253 = icmp eq ptr %.pr281, null
+  %.not.i253 = icmp eq ptr %.pr281.pre, null
   br i1 %.not.i253, label %_ZNSt10unique_ptrI11ec_group_stN4bssl8internal7DeleterEED2Ev.exit254, label %bb.ba
 
-bb.ba:                                            ; preds = %.thread.i
-  invoke void @EC_GROUP_free(ptr noundef nonnull %.pr281)
+bb.ba:                                            ; preds = %.thread, %.thread.i
+  %.pr281412 = phi ptr [ %i.du, %.thread ], [ %.pr281.pre, %.thread.i ]
+  invoke void @EC_GROUP_free(ptr noundef nonnull %.pr281412)
           to label %_ZNSt10unique_ptrI11ec_group_stN4bssl8internal7DeleterEED2Ev.exit254 unwind label %bb.bb, !noalias !143
 
 bb.bb:                                            ; preds = %bb.ba

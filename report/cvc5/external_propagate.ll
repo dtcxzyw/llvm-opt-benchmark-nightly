@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
 ; Function Attrs: mustprogress uwtable
 define void @_ZN7CaDiCaL8Internal19renotify_full_trailEv(ptr nofree noundef nonnull align 8 captures(none) dereferenceable(5704) %0) local_unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::vector.20", align 8    ; 14 uses
+  %1 = alloca %"class.std::vector.20", align 8    ; 15 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 1064 ; 2 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 1072
   %i.c = load ptr, ptr %i.b, align 8, !tbaa !167
@@ -257,7 +257,7 @@ _ZN7CaDiCaL8Internal16notify_backtrackEm.exit:    ; preds = %bb.c, %bb.b, %bb.a
 
 .lr.ph54:                                         ; preds = %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 712
-  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 4 uses
+  %i.af = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 5 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 5672 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 552
   %i.ai = getelementptr inbounds nuw i8, ptr %0, i64 528
@@ -265,6 +265,7 @@ _ZN7CaDiCaL8Internal16notify_backtrackEm.exit:    ; preds = %bb.c, %bb.b, %bb.a
   br label %bb.d
 
 bb.d:                                             ; preds = %.lr.ph54, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
+  %2 = phi ptr [ null, %.lr.ph54 ], [ %6, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ]
   %i.ak = phi ptr [ null, %.lr.ph54 ], [ %i.cs, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ]
   %i.al = phi ptr [ null, %.lr.ph54 ], [ %i.ct, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
   %i.am = phi ptr [ null, %.lr.ph54 ], [ %i.cu, %_ZNSt6vectorIiSaIiEE9push_backERKi.exit ] ; 2 uses
@@ -331,7 +332,7 @@ bb.j:                                             ; preds = %.lr.ph
 
 ._crit_edge:                                      ; preds = %bb.j
   %i.bm = load ptr, ptr %1, align 8, !tbaa !168   ; 7 uses
-  %i.bn = load ptr, ptr %i.af, align 8, !tbaa !167 ; 2 uses
+  %i.bn = load ptr, ptr %i.af, align 8, !tbaa !167 ; 4 uses
   %.not.i.i = icmp eq ptr %i.bn, %i.bm
   br i1 %.not.i.i, label %bb.k, label %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i
 
@@ -340,9 +341,10 @@ _ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %._crit_edge
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.g, %._crit_edge, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i
-  %i.bo = phi ptr [ %i.ak, %bb.g ], [ %i.bn, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 5 uses
-  %i.bp = phi ptr [ %i.al, %bb.g ], [ %i.bm, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 6 uses
-  %i.bq = phi ptr [ %i.am, %bb.g ], [ %i.bm, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ]
+  %3 = phi ptr [ %2, %bb.g ], [ %i.bn, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ]
+  %i.bo = phi ptr [ %i.ak, %bb.g ], [ %i.bm, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 2 uses
+  %i.bp = phi ptr [ %i.al, %bb.g ], [ %i.bn, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 2 uses
+  %i.bq = phi ptr [ %i.am, %bb.g ], [ %i.bn, %._crit_edge ], [ %i.bm, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ]
   %.2 = phi i32 [ %.02053, %bb.g ], [ %.022, %._crit_edge ], [ %.022, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i ] ; 4 uses
   %spec.select = call i32 @llvm.smax.i32(i32 %.022, i32 %.02352)
   %i.br = call i32 @llvm.abs.i32(i32 %i.ar, i1 true)
@@ -360,19 +362,21 @@ bb.l:                                             ; preds = %bb.k
   %i.bz = icmp slt i32 %i.ar, 0
   %i.ca = sub nsw i32 0, %i.by
   %spec.select.i = select i1 %i.bz, i32 %i.ca, i32 %i.by ; 2 uses
+  %4 = load ptr, ptr %i.af, align 8, !tbaa !167   ; 4 uses
   %i.cb = load ptr, ptr %i.aj, align 8, !tbaa !193
-  %.not.i32 = icmp eq ptr %i.bo, %i.cb
+  %.not.i32 = icmp eq ptr %4, %i.cb
   br i1 %.not.i32, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  store i32 %spec.select.i, ptr %i.bo, align 4, !tbaa !14
-  %i.cc = getelementptr inbounds nuw i8, ptr %i.bo, i64 4 ; 3 uses
+  store i32 %spec.select.i, ptr %4, align 4, !tbaa !14
+  %i.cc = getelementptr inbounds nuw i8, ptr %4, i64 4 ; 3 uses
   store ptr %i.cc, ptr %i.af, align 8, !tbaa !167
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 bb.n:                                             ; preds = %bb.l
-  %i.cd = ptrtoint ptr %i.bo to i64
-  %i.ce = ptrtoint ptr %i.bp to i64
+  %5 = load ptr, ptr %1, align 8, !tbaa !168      ; 4 uses
+  %i.cd = ptrtoint ptr %4 to i64
+  %i.ce = ptrtoint ptr %5 to i64
   %i.cf = sub i64 %i.cd, %i.ce                    ; 5 uses
   %i.cg = icmp eq i64 %i.cf, 9223372036854775804
   br i1 %i.cg, label %bb.o, label %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i
@@ -395,7 +399,7 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.n
   call void @llvm.assume(i1 %.not.i.i.i)
   %i.cm = shl nuw nsw i64 %i.cl, 2
   %i.cn = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.cm) #19
-          to label %.noexc33 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 5 uses
+          to label %.noexc33 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 6 uses
 
 .noexc33:                                         ; preds = %_ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i
   %i.co = getelementptr inbounds i8, ptr %i.cn, i64 %i.cf ; 2 uses
@@ -404,16 +408,16 @@ _ZNKSt6vectorIiSaIiEE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.n
   br i1 %i.cp, label %bb.p, label %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
 
 bb.p:                                             ; preds = %.noexc33
-  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.cn, ptr align 4 %i.bp, i64 %i.cf, i1 false)
+  call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.cn, ptr align 4 %5, i64 %i.cf, i1 false)
   br label %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
 
 _ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i: ; preds = %bb.p, %.noexc33
   %i.cq = getelementptr inbounds nuw i8, ptr %i.co, i64 4 ; 3 uses
-  %.not.i17.i.i = icmp eq ptr %i.bp, null
+  %.not.i17.i.i = icmp eq ptr %5, null
   br i1 %.not.i17.i.i, label %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, label %bb.q
 
 bb.q:                                             ; preds = %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
-  call void @_ZdlPv(ptr noundef nonnull %i.bp) #20
+  call void @_ZdlPv(ptr noundef nonnull %5) #20
   br label %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i
 
 _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i: ; preds = %bb.q, %_ZNSt6vectorIiSaIiEE11_S_relocateEPiS2_S2_RS0_.exit16.i.i
@@ -424,8 +428,9 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
 
 _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %bb.m, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i, %bb.k
-  %i.cs = phi ptr [ %i.cc, %bb.m ], [ %i.cq, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bo, %bb.k ] ; 2 uses
-  %i.ct = phi ptr [ %i.bp, %bb.m ], [ %i.cn, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bp, %bb.k ] ; 3 uses
+  %6 = phi ptr [ %i.cc, %bb.m ], [ %i.cq, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %3, %bb.k ] ; 2 uses
+  %i.cs = phi ptr [ %i.bo, %bb.m ], [ %i.cn, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bo, %bb.k ] ; 3 uses
+  %i.ct = phi ptr [ %i.bp, %bb.m ], [ %i.cn, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bp, %bb.k ]
   %i.cu = phi ptr [ %i.cc, %bb.m ], [ %i.cq, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i ], [ %i.bq, %bb.k ]
   %i.cv = load i64, ptr %i.ab, align 8, !tbaa !169 ; 2 uses
   %i.cw = icmp ult i64 %i.cv, %i.h
@@ -439,7 +444,7 @@ _ZNSt6vectorIiSaIiEE9push_backERKi.exit:          ; preds = %bb.m, %_ZNSt6vector
   br i1 %.not.i.i.i38, label %_ZNSt6vectorIiSaIiEED2Ev.exit39, label %bb.w
 
 ._crit_edge55:                                    ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit
-  %i.cy = icmp eq ptr %i.cs, %i.ct
+  %i.cy = icmp eq ptr %6, %i.cs
   %i.cz = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   br i1 %i.cy, label %_ZNSt6vectorIiSaIiEE5clearEv.exit36, label %bb.r
 
@@ -465,7 +470,7 @@ _ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35:      ; preds = %bb.s
   br label %_ZNSt6vectorIiSaIiEE5clearEv.exit36
 
 _ZNSt6vectorIiSaIiEE5clearEv.exit36:              ; preds = %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit, %._crit_edge55, %bb.s, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35
-  %i.di = phi ptr [ %.pre, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35 ], [ %.pre, %bb.s ], [ %i.ct, %._crit_edge55 ], [ null, %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit ]
+  %i.di = phi ptr [ %.pre, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35 ], [ %.pre, %bb.s ], [ %i.cs, %._crit_edge55 ], [ null, %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit ]
   %.020.lcssa8791 = phi i32 [ %.2, %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i35 ], [ %.2, %bb.s ], [ %.2, %._crit_edge55 ], [ 0, %_ZN7CaDiCaL8Internal16notify_backtrackEm.exit ] ; 2 uses
   %i.dj = load i32, ptr %i.i, align 4, !tbaa !159
   %i.dk = icmp sgt i32 %i.dj, %.020.lcssa8791

@@ -205,7 +205,7 @@ bb.a:
   %75 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %76 = alloca %"class.std::basic_string_view", align 8 ; 3 uses
   %77 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %78 = alloca %"struct.absl::lts_20260526::container_internal::InsertReturnType", align 8 ; 32 uses
+  %78 = alloca %"struct.absl::lts_20260526::container_internal::InsertReturnType", align 8 ; 33 uses
   %79 = alloca %"struct.testing::internal::AssertionResultExpectation", align 8 ; 8 uses
   %80 = alloca %"class.testing::Message", align 8 ; 7 uses
   %81 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -226,7 +226,7 @@ bb.a:
   %96 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %97 = alloca %"struct.std::pair.281", align 8   ; 6 uses
   %98 = alloca %"class.absl::lts_20260526::container_internal::node_handle", align 8 ; 15 uses
-  %99 = alloca %"struct.absl::lts_20260526::container_internal::InsertReturnType", align 8 ; 33 uses
+  %99 = alloca %"struct.absl::lts_20260526::container_internal::InsertReturnType", align 8 ; 34 uses
   %100 = alloca %"struct.testing::internal::AssertionResultExpectation", align 8 ; 8 uses
   %101 = alloca %"class.testing::Message", align 8 ; 7 uses
   %102 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -629,6 +629,7 @@ _ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__
 
 _ZN4absl12lts_2026052618container_internal16node_handle_baseINS1_18hash_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvEESaIiEE7destroyEv.exit.i.i.i: ; preds = %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE7destroyISaIiEEEDaPT_PNS4_9slot_typeE.exit.i.i.i.i, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS3_10StringHashENS3_8StringEqESaIiEEE6insertEONS1_11node_handleIS4_NS1_18hash_policy_traitsIS4_vEES7_vEE.exit382
   %.val.i.i.i384.pre = phi i8 [ %.val.i.i.i383.pre, %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE7destroyISaIiEEEDaPT_PNS4_9slot_typeE.exit.i.i.i.i ], [ %.val.i.i.i383834, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS3_10StringHashENS3_8StringEqESaIiEEE6insertEONS1_11node_handleIS4_NS1_18hash_policy_traitsIS4_vEES7_vEE.exit382 ]
+  %119 = getelementptr inbounds nuw i8, ptr %78, i64 25
   %i.yg = trunc nuw i8 %.val.i.i.i384.pre to i1
   br i1 %i.yg, label %_ZNSt8optionalISaIiEEaSERKS1_.exit.i.i.i, label %_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit
 
@@ -748,18 +749,19 @@ _ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__
   %i.zx = getelementptr inbounds nuw i8, ptr %45, i64 72
   store i64 %i.zi, ptr %i.zx, align 8, !tbaa !170
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
+  store i8 0, ptr %119, align 1, !tbaa !510
   br label %_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit
 
-_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit: ; preds = %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE8transferISaIiEEEvPT_PNS4_9slot_typeESB_.exit666, %_ZN4absl12lts_2026052618container_internal16node_handle_baseINS1_18hash_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvEESaIiEE7destroyEv.exit.i.i.i
+_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit: ; preds = %_ZN4absl12lts_2026052618container_internal16node_handle_baseINS1_18hash_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvEESaIiEE7destroyEv.exit.i.i.i, %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE8transferISaIiEEEvPT_PNS4_9slot_typeESB_.exit666
+  %.pre = load i8, ptr %i.kb, align 1, !tbaa !274, !range !185 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %78) #43
   call void @llvm.lifetime.start.p0(ptr nonnull %79) #43
-  %119 = load i8, ptr %i.kb, align 1, !tbaa !274, !range !185, !noundef !186 ; 2 uses
-  store i8 %119, ptr %79, align 8, !tbaa !184
+  store i8 %.pre, ptr %79, align 8, !tbaa !184
   %i.zy = getelementptr inbounds nuw i8, ptr %79, i64 8 ; 2 uses
   store ptr null, ptr %i.zy, align 8, !tbaa !194
   %i.zz = getelementptr inbounds nuw i8, ptr %79, i64 16
   store i8 0, ptr %i.zz, align 8, !tbaa !196
-  %i.aaa = icmp eq i8 %119, 0
+  %i.aaa = icmp eq i8 %.pre, 0
   br i1 %i.aaa, label %.thread808, label %bb.gn
 
 bb.gm:                                            ; preds = %bb.ga
@@ -1162,6 +1164,7 @@ _ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__
 
 _ZN4absl12lts_2026052618container_internal16node_handle_baseINS1_18hash_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvEESaIiEE7destroyEv.exit.i.i.i496: ; preds = %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE7destroyISaIiEEEDaPT_PNS4_9slot_typeE.exit.i.i.i.i502, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS3_10StringHashENS3_8StringEqESaIiEEE6insertEONS1_11node_handleIS4_NS1_18hash_policy_traitsIS4_vEES7_vEE.exit494
   %.val.i.i.i506.pre = phi i8 [ %.val.i.i.i497.pre, %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE7destroyISaIiEEEDaPT_PNS4_9slot_typeE.exit.i.i.i.i502 ], [ %.val.i.i.i497840, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS3_10StringHashENS3_8StringEqESaIiEEE6insertEONS1_11node_handleIS4_NS1_18hash_policy_traitsIS4_vEES7_vEE.exit494 ]
+  %120 = getelementptr inbounds nuw i8, ptr %99, i64 25
   %i.akj = trunc nuw i8 %.val.i.i.i506.pre to i1
   br i1 %i.akj, label %_ZNSt8optionalISaIiEEaSERKS1_.exit.i.i.i498, label %_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit512
 
@@ -1281,18 +1284,19 @@ _ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__
   %i.ama = getelementptr inbounds nuw i8, ptr %45, i64 72
   store i64 %i.all, ptr %i.ama, align 8, !tbaa !170
   call void @llvm.lifetime.end.p0(ptr nonnull %1)
+  store i8 0, ptr %120, align 1, !tbaa !510
   br label %_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit512
 
-_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit512: ; preds = %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE8transferISaIiEEEvPT_PNS4_9slot_typeESB_.exit723, %_ZN4absl12lts_2026052618container_internal16node_handle_baseINS1_18hash_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvEESaIiEE7destroyEv.exit.i.i.i496
+_ZN4absl12lts_2026052618container_internal16InsertReturnTypeINS1_12raw_hash_setINS1_12_GLOBAL__N_112StringPolicyEJNS4_10StringHashENS4_8StringEqESaIiEEE8iteratorENS1_11node_handleIS5_NS1_18hash_policy_traitsIS5_vEES8_vEEED2Ev.exit512: ; preds = %_ZN4absl12lts_2026052618container_internal16node_handle_baseINS1_18hash_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvEESaIiEE7destroyEv.exit.i.i.i496, %_ZN4absl12lts_2026052618container_internal20common_policy_traitsINS1_12_GLOBAL__N_112StringPolicyEvE8transferISaIiEEEvPT_PNS4_9slot_typeESB_.exit723
+  %.pre845 = load i8, ptr %i.kb, align 1, !tbaa !274, !range !185 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %99) #43
   call void @llvm.lifetime.start.p0(ptr nonnull %100) #43
-  %120 = load i8, ptr %i.kb, align 1, !tbaa !274, !range !185, !noundef !186 ; 2 uses
-  store i8 %120, ptr %100, align 8, !tbaa !184
+  store i8 %.pre845, ptr %100, align 8, !tbaa !184
   %i.amb = getelementptr inbounds nuw i8, ptr %100, i64 8 ; 2 uses
   store ptr null, ptr %i.amb, align 8, !tbaa !194
   %i.amc = getelementptr inbounds nuw i8, ptr %100, i64 16
   store i8 0, ptr %i.amc, align 8, !tbaa !196
-  %i.amd = icmp eq i8 %120, 0
+  %i.amd = icmp eq i8 %.pre845, 0
   br i1 %i.amd, label %.thread814, label %bb.jq
 
 bb.jm:                                            ; preds = %_ZN7testing7MessageD2Ev.exit457, %bb.if

@@ -144,7 +144,7 @@ bb.a:
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56
   store ptr %2, ptr %i.b, align 8, !tbaa !22
   %i.c = sext i32 %1 to i64                       ; 2 uses
-  %i.d = call ptr @ft_mem_realloc(ptr noundef %2, i64 noundef 8, i64 noundef 0, i64 noundef %i.c, ptr noundef null, ptr noundef nonnull %i.a) #19
+  %i.d = call ptr @ft_mem_realloc(ptr noundef %2, i64 noundef 8, i64 noundef 0, i64 noundef %i.c, ptr noundef null, ptr noundef nonnull %i.a) #19 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   store ptr %i.d, ptr %i.e, align 8, !tbaa !23
   %i.f = load i32, ptr %i.a, align 4, !tbaa !24
@@ -157,7 +157,11 @@ bb.b:                                             ; preds = %bb.a
   store ptr %i.g, ptr %i.h, align 8, !tbaa !25
   %i.i = load i32, ptr %i.a, align 4, !tbaa !24
   %.not17 = icmp eq i32 %i.i, 0
-  br i1 %.not17, label %bb.c, label %.thread
+  br i1 %.not17, label %bb.c, label %..thread_crit_edge20
+
+..thread_crit_edge20:                             ; preds = %bb.b
+  %.pre = load ptr, ptr %i.e, align 8, !tbaa !23
+  br label %.thread
 
 bb.c:                                             ; preds = %bb.b
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -169,8 +173,8 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.l, ptr noundef nonnull align 8 dereferenceable(32) @ps_table_funcs, i64 32, i1 false), !tbaa.struct !29
   br label %bb.d
 
-.thread:                                          ; preds = %bb.b, %bb.a
-  %3 = load ptr, ptr %i.e, align 8, !tbaa !23
+.thread:                                          ; preds = %..thread_crit_edge20, %bb.a
+  %3 = phi ptr [ %.pre, %..thread_crit_edge20 ], [ %i.d, %bb.a ]
   call void @ft_mem_free(ptr noundef %2, ptr noundef %3) #19
   store ptr null, ptr %i.e, align 8, !tbaa !23
   %.pre.a = load i32, ptr %i.a, align 4, !tbaa !24

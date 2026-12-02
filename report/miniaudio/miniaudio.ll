@@ -205,7 +205,7 @@ ma_context_get_log.exit.thread:                   ; preds = %ma_zero_memory_defa
   %.pr161 = load ptr, ptr %3, align 8, !tbaa !1251
   %.not107162 = icmp eq ptr %.pr161, null
   %.pre220 = load ptr, ptr %i.bb, align 8, !tbaa !275 ; 2 uses
-  br i1 %.not107162, label %ma_get_backend_name.exit142, label %ma_context_get_log.exit.thread163
+  br i1 %.not107162, label %ma_context_get_log.exit140.thread, label %ma_context_get_log.exit.thread163
 
 .thread164:                                       ; preds = %ma_zero_memory_default.exit113
   %.pre222 = load ptr, ptr %i.bb, align 8, !tbaa !275 ; 2 uses
@@ -217,7 +217,7 @@ ma_context_get_log.exit.thread163:                ; preds = %ma_context_get_log.
   %i.bh = zext nneg i32 %i.bd to i64
   %i.bi = getelementptr inbounds nuw [16 x i8], ptr @gBackendInfo, i64 %i.bh
   %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 8
-  %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !186
+  %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !186 ; 2 uses
   %i.bl = call i32 (ptr, i32, ptr, ...) @ma_log_postf(ptr noundef %i.bg, i32 noundef 4, ptr noundef nonnull @.str.14, ptr noundef %i.bk) ; 0 uses
   %i.bm = load ptr, ptr %3, align 8, !tbaa !1251
   %i.bn = call i32 %i.bm(ptr noundef nonnull %3, ptr noundef nonnull %.081, ptr noundef nonnull %3) #55
@@ -264,6 +264,13 @@ ma_context_get_log.exit124:                       ; preds = %ma_mutex_init.exit1
   %i.bx = call i32 (ptr, i32, ptr, ...) @ma_log_postf(ptr noundef %i.bw, i32 noundef 2, ptr noundef nonnull @.str.16) ; 0 uses
   br label %ma_mutex_init.exit122.thread
 
+ma_context_get_log.exit140.thread:                ; preds = %.thread160
+  %.phi.trans.insert = zext nneg i32 %i.bd to i64
+  %.phi.trans.insert221 = getelementptr inbounds nuw [16 x i8], ptr @gBackendInfo, i64 %.phi.trans.insert
+  %.phi.trans.insert222 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert221, i64 8
+  %.pre223 = load ptr, ptr %.phi.trans.insert222, align 8, !tbaa !186
+  br label %ma_get_backend_name.exit142
+
 bb.w:                                             ; preds = %ma_context_get_log.exit136.thread, %.thread164
   %i.by = phi ptr [ %.pre221, %ma_context_get_log.exit136.thread ], [ %.pre222, %.thread164 ]
   %i.bz = zext nneg i32 %i.bd to i64
@@ -282,13 +289,10 @@ ma_context_get_log.exit140:                       ; preds = %ma_context_get_log.
   %i.cf = load ptr, ptr %i.bb, align 8, !tbaa !275
   br label %ma_get_backend_name.exit142
 
-ma_get_backend_name.exit142:                      ; preds = %.thread160, %ma_context_get_log.exit140
-  %i.cg = phi ptr [ %i.cf, %ma_context_get_log.exit140 ], [ %.pre220, %.thread160 ]
-  %5 = zext nneg i32 %i.bd to i64
-  %6 = getelementptr inbounds nuw [16 x i8], ptr @gBackendInfo, i64 %5
-  %7 = getelementptr inbounds nuw i8, ptr %6, i64 8
-  %8 = load ptr, ptr %7, align 8, !tbaa !186
-  %i.ch = call i32 (ptr, i32, ptr, ...) @ma_log_postf(ptr noundef %i.cg, i32 noundef 4, ptr noundef nonnull @.str.27, ptr noundef %8) ; 0 uses
+ma_get_backend_name.exit142:                      ; preds = %ma_context_get_log.exit140.thread, %ma_context_get_log.exit140
+  %i.cg = phi ptr [ %.pre223, %ma_context_get_log.exit140.thread ], [ %i.bk, %ma_context_get_log.exit140 ]
+  %5 = phi ptr [ %.pre220, %ma_context_get_log.exit140.thread ], [ %i.cf, %ma_context_get_log.exit140 ]
+  %i.ch = call i32 (ptr, i32, ptr, ...) @ma_log_postf(ptr noundef %5, i32 noundef 4, ptr noundef nonnull @.str.27, ptr noundef %i.cg) ; 0 uses
   br label %bb.x
 
 ma_mutex_init.exit122.thread:                     ; preds = %ma_mutex_init.exit.thread, %ma_mutex_init.exit122, %ma_context_get_log.exit124
@@ -691,7 +695,7 @@ ma_data_converter_config_is_resampler_required.exit.i.i41: ; preds = %ma_data_co
 
 ma_data_converter_config_is_resampler_required.exit.thread.i.i31: ; preds = %ma_data_converter_config_is_resampler_required.exit.i.i41, %bb.h
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %i.ai = load i32, ptr %i.ah, align 8, !tbaa !243, !noalias !2147
+  %i.ai = load i32, ptr %i.ah, align 8, !tbaa !243, !noalias !2147 ; 3 uses
   %.not10.i.i32 = icmp eq i32 %i.ai, 0
   br i1 %.not10.i.i32, label %bb.i, label %ma_resampler_config_init_from_data_converter_config.exit
 
@@ -713,8 +717,6 @@ ma_resampler_config_init_from_data_converter_config.exit: ; preds = %ma_data_con
   %.0.i.i33 = phi i32 [ 5, %ma_data_converter_config_is_resampler_required.exit.thread.i.i31 ], [ %i.ak, %bb.i ], [ %switch.select13.i.i40, %bb.j ], [ %i.ak, %bb.i ]
   %..i = call i32 @llvm.umin.i32(i32 %i.d, i32 %i.g)
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %5 = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %6 = load i32, ptr %5, align 8, !tbaa !243, !noalias !2147 ; 2 uses
   %.sroa.9.0..sroa_idx.i34 = getelementptr inbounds nuw i8, ptr %4, i64 20
   store i32 0, ptr %.sroa.9.0..sroa_idx.i34, align 4, !alias.scope !2147
   store i32 %.0.i.i33, ptr %4, align 8, !tbaa !118, !alias.scope !2147
@@ -724,7 +726,7 @@ ma_resampler_config_init_from_data_converter_config.exit: ; preds = %ma_data_con
   %i.an = load <2 x i32>, ptr %i.am, align 8, !tbaa !118, !noalias !2147
   store <2 x i32> %i.an, ptr %.sroa.5.0..sroa_idx.i36, align 8, !tbaa !118, !alias.scope !2147
   %.sroa.7.0..sroa_idx.i37 = getelementptr inbounds nuw i8, ptr %4, i64 16
-  store i32 %6, ptr %.sroa.7.0..sroa_idx.i37, align 8, !tbaa !118, !alias.scope !2147
+  store i32 %i.ai, ptr %.sroa.7.0..sroa_idx.i37, align 8, !tbaa !118, !alias.scope !2147
   %.sroa.913.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 40
   %.sroa.10.0..sroa_idx.i38 = getelementptr inbounds nuw i8, ptr %4, i64 44
   store i32 0, ptr %.sroa.10.0..sroa_idx.i38, align 4, !alias.scope !2147
@@ -740,7 +742,7 @@ ma_resampler_config_init_from_data_converter_config.exit: ; preds = %ma_data_con
   %i.av = getelementptr inbounds nuw i8, ptr %4, i64 32
   store ptr %i.au, ptr %i.av, align 8, !tbaa !530, !alias.scope !2147
   store i64 0, ptr %i.a, align 8, !tbaa !154
-  switch i32 %6, label %.thread53 [
+  switch i32 %i.ai, label %.thread53 [
     i32 0, label %.thread.i
     i32 1, label %bb.k
   ]
@@ -1143,7 +1145,7 @@ bb.b:                                             ; preds = %bb.a
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 11 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 272
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 91
-  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 356 ; 5 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %0, i64 356 ; 6 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 4456 ; 4 uses
   %i.y = tail call i8 @llvm.umax.i8(i8 %i.q, i8 1)
   %wide.trip.count = zext i8 %i.y to i64
@@ -1494,15 +1496,16 @@ ma_dr_flac__decode_samples__lpc.exit:             ; preds = %bb.ad, %bb.t, %bb.w
   br i1 %exitcond.not, label %._crit_edge, label %bb.c, !llvm.loop !3233
 
 ._crit_edge:                                      ; preds = %.loopexit
+  %.pre = load i32, ptr %i.w, align 4, !tbaa !1197 ; 2 uses
   %i.do = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 4 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %0, i64 356 ; 9 uses
-  %1 = load i32, ptr %i.dp, align 4, !tbaa !1197  ; 4 uses
-  %i.dq = sub i32 0, %1
+  %i.dq = sub i32 0, %.pre
   %i.dr = and i32 %i.dq, 7                        ; 4 uses
   %.not29 = icmp eq i32 %i.dr, 0
   br i1 %.not29, label %ma_dr_flac__read_uint8.exit, label %bb.ae
 
 bb.ae:                                            ; preds = %._crit_edge
+  %1 = load i32, ptr %i.dp, align 4, !tbaa !739   ; 2 uses
   %i.ds = icmp eq i32 %1, 64
   br i1 %i.ds, label %bb.af, label %bb.ag
 
@@ -1557,7 +1560,7 @@ bb.ak:                                            ; preds = %bb.aj
   br label %ma_dr_flac__read_uint8.exit
 
 ma_dr_flac__read_uint8.exit:                      ; preds = %bb.ak, %bb.ah, %._crit_edge
-  %i.eo = phi i32 [ %i.em, %bb.ak ], [ %i.ea, %bb.ah ], [ %1, %._crit_edge ] ; 4 uses
+  %i.eo = phi i32 [ %i.em, %bb.ak ], [ %i.ea, %bb.ah ], [ %.pre, %._crit_edge ] ; 4 uses
   %i.ep = icmp eq i32 %i.eo, 64
   %i.eq = getelementptr inbounds nuw i8, ptr %0, i64 4464 ; 4 uses
   %i.er = load i16, ptr %i.eq, align 8, !tbaa !1198 ; 21 uses

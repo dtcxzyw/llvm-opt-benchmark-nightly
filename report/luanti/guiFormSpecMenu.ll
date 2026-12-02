@@ -205,7 +205,7 @@ _ZSt8_DestroyIPSt4pairIN16GUIInventoryList8ItemSpecE9ItemStackES4_EvT_S6_RSaIT0_
   br label %.critedge.thread
 
 bb.if:                                            ; preds = %bb.ee
-  %i.ajb = load i32, ptr %i.iv, align 8, !tbaa !590
+  %i.ajb = load i32, ptr %i.iv, align 8, !tbaa !590 ; 2 uses
   %.not1640 = icmp eq i32 %i.ajb, -1
   br i1 %.not1640, label %.critedge.thread, label %bb.ig
 
@@ -312,7 +312,7 @@ bb.iq:                                            ; preds = %bb.ip
 bb.ir:                                            ; preds = %bb.is
   %i.akr = getelementptr inbounds nuw i8, ptr %.sroa.01495.01726, i64 392 ; 2 uses
   %.not1642.not = icmp eq ptr %i.akr, %i.akk
-  br i1 %.not1642.not, label %.critedge, label %.lr.ph1728
+  br i1 %.not1642.not, label %.critedge.loopexit, label %.lr.ph1728
 
 .lr.ph1728:                                       ; preds = %.preheader1681, %bb.ir
   %.sroa.01495.01726 = phi ptr [ %i.akr, %bb.ir ], [ %i.akl, %.preheader1681 ] ; 2 uses
@@ -322,8 +322,12 @@ bb.ir:                                            ; preds = %bb.is
 bb.is:                                            ; preds = %.lr.ph1728
   br i1 %i.aks, label %.critedge.thread, label %bb.ir
 
-.critedge:                                        ; preds = %bb.ir, %.preheader1681
-  %42 = load i32, ptr %i.iv, align 8, !tbaa !590
+.critedge.loopexit:                               ; preds = %bb.ir
+  %.pre1809 = load i32, ptr %i.iv, align 8, !tbaa !590
+  br label %.critedge
+
+.critedge:                                        ; preds = %.critedge.loopexit, %.preheader1681
+  %42 = phi i32 [ %i.ajb, %.preheader1681 ], [ %.pre1809, %.critedge.loopexit ]
   %i.akt = zext i32 %42 to i64
   %i.aku = load ptr, ptr %.0558, align 8, !tbaa !593
   %i.akv = getelementptr inbounds nuw [296 x i8], ptr %i.aku, i64 %i.akt

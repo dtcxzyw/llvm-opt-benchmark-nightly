@@ -206,7 +206,7 @@ bb.j:                                             ; preds = %bb.h, %_RNvMs5_NtCs
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 80 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 72
-  %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 3 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   %i.al = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 4 uses
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 32 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -438,16 +438,23 @@ bb.ah:                                            ; preds = %bb.ag
 bb.ai:                                            ; preds = %.split, %bb.ah
   %i.da = load i64, ptr %i.al, align 8, !noundef !17 ; 2 uses
   %i.db = icmp eq i64 %i.da, 25
-  br i1 %i.db, label %bb.aj, label %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit
+  br i1 %i.db, label %bb.aj, label %._RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit_crit_edge107
 
-bb.aj:                                            ; preds = %bb.ai
-  store i64 24, ptr %i.al, align 8, !alias.scope !7556
+._RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit_crit_edge107: ; preds = %bb.ai
+  %.pre108 = load i64, ptr %i.ak, align 8, !range !21, !alias.scope !7556
   br label %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit
 
-_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit: ; preds = %bb.aj, %bb.ai
-  %i.dc = phi i64 [ %i.da, %bb.ai ], [ 24, %bb.aj ] ; 2 uses
+bb.aj:                                            ; preds = %bb.ai
+  store i64 24, ptr %i.al, align 8, !alias.scope !7557
   %2 = load i64, ptr %i.ak, align 8, !range !21, !alias.scope !7557, !noundef !17 ; 2 uses
-  %i.dd = icmp eq i64 %i.dc, %2
+  %3 = icmp samesign ugt i64 %2, 24
+  call void @llvm.assume(i1 %3)
+  br label %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit
+
+_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit: ; preds = %._RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit_crit_edge107, %bb.aj
+  %i.dc = phi i64 [ %.pre108, %._RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit_crit_edge107 ], [ %2, %bb.aj ] ; 2 uses
+  %4 = phi i64 [ %i.da, %._RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit_crit_edge107 ], [ 24, %bb.aj ] ; 2 uses
+  %i.dd = icmp eq i64 %4, %i.dc
   br i1 %i.dd, label %bb.ak, label %bb.al
 
 bb.ak:                                            ; preds = %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit
@@ -455,22 +462,22 @@ bb.ak:                                            ; preds = %_RNvMs4_NtNtCs1xwej
           to label %.noexc35 unwind label %.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 .noexc35:                                         ; preds = %bb.ak
-  %.pre.i = load i64, ptr %i.ak, align 8, !range !21, !alias.scope !7557
-  %.pre5.i = load i64, ptr %i.al, align 8, !alias.scope !7557
+  %.pre.i = load i64, ptr %i.ak, align 8, !range !21, !alias.scope !7556
+  %.pre5.i = load i64, ptr %i.al, align 8, !alias.scope !7556
   br label %bb.al
 
 bb.al:                                            ; preds = %.noexc35, %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit
-  %i.de = phi i64 [ %.pre5.i, %.noexc35 ], [ %i.dc, %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit ]
-  %i.df = phi i64 [ %.pre.i, %.noexc35 ], [ %2, %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit ] ; 2 uses
-  %i.dg = load i64, ptr %i.am, align 8, !alias.scope !7557, !noundef !17
+  %i.de = phi i64 [ %.pre5.i, %.noexc35 ], [ %4, %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit ]
+  %i.df = phi i64 [ %.pre.i, %.noexc35 ], [ %i.dc, %_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit.exit ] ; 2 uses
+  %i.dg = load i64, ptr %i.am, align 8, !alias.scope !7556, !noundef !17
   %i.dh = add i64 %i.dg, -1                       ; 2 uses
   %i.di = add i64 %i.dh, %i.df                    ; 2 uses
   %.not.i34 = icmp ult i64 %i.di, %i.df
   %..i = select i1 %.not.i34, i64 %i.di, i64 %i.dh ; 2 uses
-  store i64 %..i, ptr %i.am, align 8, !alias.scope !7557
+  store i64 %..i, ptr %i.am, align 8, !alias.scope !7556
   %i.dj = add i64 %i.de, 1
-  store i64 %i.dj, ptr %i.al, align 8, !alias.scope !7557
-  %i.dk = load ptr, ptr %i.an, align 8, !alias.scope !7557, !nonnull !17, !noundef !17
+  store i64 %i.dj, ptr %i.al, align 8, !alias.scope !7556
+  %i.dk = load ptr, ptr %i.an, align 8, !alias.scope !7556, !nonnull !17, !noundef !17
   %i.dl = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %..i
   store i64 %i.cq, ptr %i.dl, align 8
   %i.dm = load ptr, ptr %i.t, align 8, !nonnull !17, !noundef !17
@@ -873,10 +880,10 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !7535 = distinct !{!7535, !7534, !"_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE15append_elementsCsc4241EHy6Do_9typst_kit: argument 0"}
 !7536 = distinct !{!7536, i1 true, !"_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCsc4241EHy6Do_9typst_kit"}
 !7537 = distinct !{!7537, !7536, !"_RNvMs_NtCs1xwejQucwHj_5alloc3vecINtB4_3VechE7reserveCsc4241EHy6Do_9typst_kit: argument 0"}
-!7538 = distinct !{!7538, i1 true, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit"}
-!7539 = distinct !{!7539, !7538, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit: argument 0"}
-!7540 = distinct !{!7540, i1 true, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE14push_front_mutCsc4241EHy6Do_9typst_kit"}
-!7541 = distinct !{!7541, !7540, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE14push_front_mutCsc4241EHy6Do_9typst_kit: argument 0"}
+!7538 = distinct !{!7538, i1 true, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE14push_front_mutCsc4241EHy6Do_9typst_kit"}
+!7539 = distinct !{!7539, !7538, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE14push_front_mutCsc4241EHy6Do_9typst_kit: argument 0"}
+!7540 = distinct !{!7540, i1 true, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit"}
+!7541 = distinct !{!7541, !7540, !"_RNvMs4_NtNtCs1xwejQucwHj_5alloc11collections9vec_dequeINtB5_8VecDequejE8pop_backCsc4241EHy6Do_9typst_kit: argument 0"}
 !7542 = distinct !{!7542, i1 true, !"_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VechEECsc4241EHy6Do_9typst_kit"}
 !7543 = distinct !{!7543, !7542, !"_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VechEECsc4241EHy6Do_9typst_kit: argument 0"}
 !7544 = distinct !{!7544, i1 true, !"_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtNtB4_2io5error5ErrorECsc4241EHy6Do_9typst_kit"}

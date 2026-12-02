@@ -202,28 +202,29 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   br i1 %i.ai, label %bb.h, label %._crit_edge, !llvm.loop !13
 
 ._crit_edge:                                      ; preds = %bb.j
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ag, i64 4
-  %.pre131 = load i32, ptr %.phi.trans.insert, align 4 ; 2 uses
-  %.pre130.a = load i32, ptr %i.ag, align 4
-  %.not103 = icmp eq i32 %.pre130.a, %.pre131
+  %2 = load i32, ptr %i.ag, align 4               ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.ag, i64 4
+  %.pre130.a = load i32, ptr %3, align 4
+  %.not103 = icmp eq i32 %2, %.pre130.a
   br i1 %.not103, label %bb.k, label %bb.l
 
 bb.k:                                             ; preds = %._crit_edge
-  %i.aj = sitofp i32 %.pre131 to x86_fp80         ; 2 uses
+  %i.aj = sitofp i32 %2 to x86_fp80               ; 2 uses
   call void @g_assertion_message_cmpnum(ptr noundef null, ptr noundef nonnull @.str.11, i32 noundef 472, ptr noundef nonnull @__func__.test_io_channel_unix_fd_pass, ptr noundef nonnull @.str.38, x86_fp80 noundef %i.aj, ptr noundef nonnull @.str.37, x86_fp80 noundef %i.aj, i8 noundef signext 105) #10
-  %.pre132.a = load ptr, ptr %i.e, align 8
+  %.pre132.a = load ptr, ptr %i.e, align 8        ; 2 uses
+  %.pre130 = load i32, ptr %.pre132.a, align 4
   br label %bb.l
 
 bb.l:                                             ; preds = %._crit_edge, %bb.k
-  %2 = phi ptr [ %i.ag, %._crit_edge ], [ %.pre132.a, %bb.k ] ; 3 uses
-  %3 = load i32, ptr %2, align 4                  ; 2 uses
-  %i.ak = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %4 = phi i32 [ %2, %._crit_edge ], [ %.pre130, %bb.k ] ; 2 uses
+  %5 = phi ptr [ %i.ag, %._crit_edge ], [ %.pre132.a, %bb.k ] ; 2 uses
+  %i.ak = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.al = load i32, ptr %i.ak, align 4            ; 2 uses
-  %.not104 = icmp eq i32 %3, %i.al
+  %.not104 = icmp eq i32 %4, %i.al
   br i1 %.not104, label %bb.m, label %bb.n
 
 bb.m:                                             ; preds = %bb.l
-  %i.am = sitofp i32 %3 to x86_fp80               ; 2 uses
+  %i.am = sitofp i32 %4 to x86_fp80               ; 2 uses
   call void @g_assertion_message_cmpnum(ptr noundef null, ptr noundef nonnull @.str.11, i32 noundef 473, ptr noundef nonnull @__func__.test_io_channel_unix_fd_pass, ptr noundef nonnull @.str.39, x86_fp80 noundef %i.am, ptr noundef nonnull @.str.37, x86_fp80 noundef %i.am, i8 noundef signext 105) #10
   %.pre133 = load ptr, ptr %i.e, align 8          ; 2 uses
   %.phi.trans.insert134 = getelementptr inbounds nuw i8, ptr %.pre133, i64 8
@@ -232,7 +233,7 @@ bb.m:                                             ; preds = %bb.l
 
 bb.n:                                             ; preds = %bb.l, %bb.m
   %i.an = phi i32 [ %i.al, %bb.l ], [ %.pre135, %bb.m ] ; 2 uses
-  %i.ao = phi ptr [ %2, %bb.l ], [ %.pre133, %bb.m ]
+  %i.ao = phi ptr [ %5, %bb.l ], [ %.pre133, %bb.m ]
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 4
   %i.aq = load i32, ptr %i.ap, align 4
   %.not105 = icmp eq i32 %i.aq, %i.an

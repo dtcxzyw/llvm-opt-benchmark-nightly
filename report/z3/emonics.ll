@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.a
   %i.y = zext i32 %i.l to i64                     ; 2 uses
   %i.z = shl nuw nsw i64 %i.y, 2
   %i.aa = getelementptr inbounds nuw i8, ptr %i.i, i64 %i.z
-  %i.ab = load i32, ptr %i.a, align 4, !tbaa !59
+  %i.ab = load i32, ptr %i.a, align 4, !tbaa !59  ; 2 uses
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.h
@@ -229,17 +229,18 @@ bb.i:                                             ; preds = %.loopexit
   call void @_ZN6vectorIjLb0EjE13expand_vectorEv(ptr noundef nonnull align 8 dereferenceable(8) %i.d)
   %.pre.i11 = load ptr, ptr %i.d, align 8, !tbaa !65 ; 2 uses
   %.phi.trans.insert.i12 = getelementptr inbounds i8, ptr %.pre.i11, i64 -4
-  %.pre2.i13.a = load i32, ptr %.phi.trans.insert.i12, align 4, !tbaa !59 ; 2 uses
-  %.pre = zext i32 %.pre2.i13.a to i64
+  %.pre2.i13 = load i32, ptr %.phi.trans.insert.i12, align 4, !tbaa !59 ; 2 uses
+  %.pre2.i13.a = load i32, ptr %i.a, align 4, !tbaa !59
+  %.pre = zext i32 %.pre2.i13 to i64
   br label %_ZN6vectorIjLb0EjE9push_backERKj.exit14
 
 _ZN6vectorIjLb0EjE9push_backERKj.exit14:          ; preds = %.loopexit, %bb.i
   %.pre-phi = phi i64 [ %i.y, %.loopexit ], [ %.pre, %bb.i ]
-  %i.aj = phi i32 [ %i.l, %.loopexit ], [ %.pre2.i13.a, %bb.i ]
+  %3 = phi i32 [ %i.ab, %.loopexit ], [ %.pre2.i13.a, %bb.i ]
+  %i.aj = phi i32 [ %i.l, %.loopexit ], [ %.pre2.i13, %bb.i ]
   %i.ak = phi ptr [ %i.i, %.loopexit ], [ %.pre.i11, %bb.i ] ; 2 uses
   %i.al = getelementptr inbounds i8, ptr %i.ak, i64 -4
   %i.am = getelementptr inbounds nuw [4 x i8], ptr %i.ak, i64 %.pre-phi
-  %3 = load i32, ptr %i.a, align 4, !tbaa !59
   store i32 %3, ptr %i.am, align 4, !tbaa !59
   %i.an = add i32 %i.aj, 1
   store i32 %i.an, ptr %i.al, align 4, !tbaa !59

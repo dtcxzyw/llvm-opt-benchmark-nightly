@@ -206,23 +206,23 @@ bb.ah:                                            ; preds = %bb.a
   store ptr %i.eq, ptr %.sroa.4.0..sroa_idx.i27, align 8, !alias.scope !790, !noalias !789
   %.sroa.092.0.copyload = load i8, ptr %i.ep, align 8, !noalias !791 ; 2 uses
   %.not.i64 = icmp eq i8 %.sroa.092.0.copyload, 22
+  %.sroa.4.0.copyload.pre.pre.pre228 = load i64, ptr %i.el, align 8, !noalias !792 ; 2 uses
   br i1 %.not.i64, label %.loopexit242, label %bb.ai
 
 bb.ai:                                            ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h79c1c8500e58a543E.exit.i"
   %.sroa.894.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ep, i64 1
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !792
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !793
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %.sroa.497.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(31) %.sroa.894.0..sroa_idx, i64 31, i1 false)
-  %2 = load i64, ptr %i.el, align 8, !alias.scope !787, !noalias !789, !noundef !33
-  %i.er = add i64 %2, 1
+  %i.er = add i64 %.sroa.4.0.copyload.pre.pre.pre228, 1
   store i64 %i.er, ptr %i.el, align 8, !alias.scope !787, !noalias !789
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !792
-  store i8 %.sroa.092.0.copyload, ptr %i.h, align 8, !noalias !792
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !793
+  store i8 %.sroa.092.0.copyload, ptr %i.h, align 8, !noalias !793
   invoke fastcc void @"_ZN106_$LT$serde..private..de..content..ContentDeserializer$LT$E$GT$$u20$as$u20$serde_core..de..Deserializer$GT$15deserialize_any17h8daa3aec2f8a651eE"(ptr noalias noundef nonnull align 8 captures(address) dereferenceable(32) %i.i, ptr noalias noundef nonnull readonly align 8 captures(address) dereferenceable(32) %i.h)
-          to label %.noexc65 unwind label %bb.aj, !noalias !792, !inline_history !627
+          to label %.noexc65 unwind label %bb.aj, !noalias !793, !inline_history !627
 
 .noexc65:                                         ; preds = %bb.ai
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !792
-  %i.es = load i8, ptr %i.i, align 8, !range !53, !noalias !792, !noundef !33 ; 2 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h), !noalias !793
+  %i.es = load i8, ptr %i.i, align 8, !range !53, !noalias !793, !noundef !33 ; 2 uses
   %i.et = icmp eq i8 %i.es, 6
   br i1 %i.et, label %bb.ak, label %bb.an
 
@@ -234,34 +234,34 @@ bb.aj:                                            ; preds = %bb.ai
 .body.i:                                          ; preds = %bb.ap, %bb.aj
   %eh.lpad-body.i = phi { ptr, i32 } [ %i.eu, %bb.aj ], [ %i.fd, %bb.ap ]
   invoke fastcc void @"_ZN4core3ptr68drop_in_place$LT$alloc..vec..Vec$LT$serde_json..value..Value$GT$$GT$17hf8b14a53e81efd4aE"(ptr noalias noundef align 8 dereferenceable(24) %i.ag) #39
-          to label %.thread135 unwind label %bb.ar, !noalias !793, !inline_history !628
+          to label %.thread135 unwind label %bb.ar, !noalias !794, !inline_history !628
 
 bb.ak:                                            ; preds = %.noexc65
-  %i.ev = load ptr, ptr %.sroa.5103.0..sroa_idx, align 8, !noalias !792, !nonnull !33, !align !38, !noundef !33
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !792
+  %i.ev = load ptr, ptr %.sroa.5103.0..sroa_idx, align 8, !noalias !793, !nonnull !33, !align !38, !noundef !33
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !793
   %i.ew = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %i.ev, ptr %i.ew, align 8, !alias.scope !785, !noalias !794
-  store i8 6, ptr %0, align 8, !alias.scope !785, !noalias !794
+  store ptr %i.ev, ptr %i.ew, align 8, !alias.scope !785, !noalias !792
+  store i8 6, ptr %0, align 8, !alias.scope !785, !noalias !792
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11)
   invoke void @"_ZN70_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hf9750d99160565faE"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.ag)
-          to label %"_ZN4core3ptr68drop_in_place$LT$alloc..vec..Vec$LT$serde_json..value..Value$GT$$GT$17hf8b14a53e81efd4aE.exit.i" unwind label %bb.al, !noalias !793, !inline_history !628
+          to label %"_ZN4core3ptr68drop_in_place$LT$alloc..vec..Vec$LT$serde_json..value..Value$GT$$GT$17hf8b14a53e81efd4aE.exit.i" unwind label %bb.al, !noalias !794, !inline_history !628
 
 bb.al:                                            ; preds = %bb.ak
   %i.ex = landingpad { ptr, i32 }
           cleanup
   invoke void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h407a6598365e8f3aE"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.ag)
-          to label %.thread135 unwind label %bb.am, !noalias !793, !inline_history !628
+          to label %.thread135 unwind label %bb.am, !noalias !794, !inline_history !628
 
 bb.am:                                            ; preds = %bb.al
   %i.ey = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #40, !noalias !793, !inline_history !628
+  call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #40, !noalias !794, !inline_history !628
   unreachable
 
 "_ZN4core3ptr68drop_in_place$LT$alloc..vec..Vec$LT$serde_json..value..Value$GT$$GT$17hf8b14a53e81efd4aE.exit.i": ; preds = %bb.ak
   invoke void @"_ZN77_$LT$alloc..raw_vec..RawVec$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h407a6598365e8f3aE"(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.ag)
-          to label %bb.as unwind label %.thread139, !noalias !793, !inline_history !628
+          to label %bb.as unwind label %.thread139, !noalias !794, !inline_history !628
 
 .thread139:                                       ; preds = %"_ZN4core3ptr68drop_in_place$LT$alloc..vec..Vec$LT$serde_json..value..Value$GT$$GT$17hf8b14a53e81efd4aE.exit.i"
   %i.ez = landingpad { ptr, i32 }
@@ -270,9 +270,9 @@ bb.am:                                            ; preds = %bb.al
 
 bb.an:                                            ; preds = %.noexc65
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.8, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.4102.0..sroa_idx, i64 7, i1 false), !noalias !795
-  %.sroa.5103.0.copyload = load ptr, ptr %.sroa.5103.0..sroa_idx, align 8, !noalias !792
+  %.sroa.5103.0.copyload = load ptr, ptr %.sroa.5103.0..sroa_idx, align 8, !noalias !793
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.11, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6104.0..sroa_idx, i64 16, i1 false), !noalias !795
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !792
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !793
   store i8 %i.es, ptr %i.af, align 8, !noalias !786
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.3.0..sroa_idx2.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.8, i64 7, i1 false)
   store ptr %.sroa.5103.0.copyload, ptr %.sroa.3.i.sroa.4.0..sroa.3.0..sroa_idx2.i.sroa_idx, align 8, !noalias !786
@@ -290,18 +290,18 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fd = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @"_ZN4core3ptr45drop_in_place$LT$serde_json..value..Value$GT$17h2a481ac39e06688dE"(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.af) #39
-          to label %.body.i unwind label %bb.aq, !noalias !793, !inline_history !628
+          to label %.body.i unwind label %bb.aq, !noalias !794, !inline_history !628
 
 bb.aq:                                            ; preds = %bb.ap
   %i.fe = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #40, !noalias !793, !inline_history !628
+  call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #40, !noalias !794, !inline_history !628
   unreachable
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hec1b7bb7c42684c1E.exit.i": ; preds = %bb.ao, %bb.an
   %i.ff = load ptr, ptr %i.em, align 8, !alias.scope !796, !noalias !786, !nonnull !33, !noundef !33
   %i.fg = getelementptr inbounds nuw [32 x i8], ptr %i.ff, i64 %i.fa
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.fg, ptr noundef nonnull align 8 dereferenceable(32) %i.af, i64 32, i1 false), !noalias !793
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.fg, ptr noundef nonnull align 8 dereferenceable(32) %i.af, i64 32, i1 false), !noalias !794
   %i.fh = add i64 %i.fa, 1
   store i64 %i.fh, ptr %i.en, align 8, !alias.scope !796, !noalias !786
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8)
@@ -311,12 +311,16 @@ bb.aq:                                            ; preds = %bb.ap
   %i.fi = load ptr, ptr %.sroa.6.0..sroa_idx.i28, align 8, !alias.scope !798, !noalias !789, !nonnull !33, !noundef !33
   %i.fj = load ptr, ptr %.sroa.4.0..sroa_idx.i27, align 8, !alias.scope !798, !noalias !789, !nonnull !33, !noundef !33 ; 2 uses
   %i.fk = icmp eq ptr %i.fj, %i.fi
-  br i1 %i.fk, label %.loopexit242, label %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h79c1c8500e58a543E.exit.i"
+  br i1 %i.fk, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hec1b7bb7c42684c1E.exit.i..thread141.loopexit_crit_edge", label %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h79c1c8500e58a543E.exit.i"
+
+"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hec1b7bb7c42684c1E.exit.i..thread141.loopexit_crit_edge": ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hec1b7bb7c42684c1E.exit.i"
+  %.sroa.4.0.copyload.pre.pre.pre = load i64, ptr %i.el, align 8, !noalias !784
+  br label %.loopexit242
 
 bb.ar:                                            ; preds = %.body.i
   %i.fl = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #40, !noalias !793, !inline_history !628
+  call void @_ZN4core9panicking16panic_in_cleanup17h6ca8ea5ab49097b2E() #40, !noalias !794, !inline_history !628
   unreachable
 
 bb.as:                                            ; preds = %"_ZN4core3ptr68drop_in_place$LT$alloc..vec..Vec$LT$serde_json..value..Value$GT$$GT$17hf8b14a53e81efd4aE.exit.i"
@@ -326,22 +330,22 @@ bb.as:                                            ; preds = %"_ZN4core3ptr68drop
   call void @"_ZN86_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h1729fae17c83cb11E"(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.an), !noalias !784
   br label %bb.ax
 
-.loopexit242:                                     ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h79c1c8500e58a543E.exit.i", %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hec1b7bb7c42684c1E.exit.i", %bb.ah
+.loopexit242:                                     ; preds = %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h79c1c8500e58a543E.exit.i", %bb.ah, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hec1b7bb7c42684c1E.exit.i..thread141.loopexit_crit_edge"
+  %.sroa.4.0.copyload.pre = phi i64 [ 0, %bb.ah ], [ %.sroa.4.0.copyload.pre.pre.pre, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hec1b7bb7c42684c1E.exit.i..thread141.loopexit_crit_edge" ], [ %.sroa.4.0.copyload.pre.pre.pre228, %"_ZN103_$LT$alloc..vec..into_iter..IntoIter$LT$T$C$A$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4next17h79c1c8500e58a543E.exit.i" ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i38)
   %.sroa.4.8..sroa_idx.i41 = getelementptr inbounds nuw i8, ptr %.sroa.4.i38, i64 7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %.sroa.4.8..sroa_idx.i41, ptr noundef nonnull align 8 dereferenceable(24) %i.ag, i64 24, i1 false)
-  store i8 4, ptr %0, align 8, !alias.scope !785, !noalias !794
+  store i8 4, ptr %0, align 8, !alias.scope !785, !noalias !792
   %.sroa.4.0..sroa_idx.i42 = getelementptr inbounds nuw i8, ptr %0, i64 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %.sroa.4.0..sroa_idx.i42, ptr noundef nonnull align 1 dereferenceable(31) %.sroa.4.i38, i64 31, i1 false), !noalias !799
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i38)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !786
   call void @llvm.lifetime.end.p0(ptr nonnull %i.af)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.am, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false), !noalias !794
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.am, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false), !noalias !792
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ai), !noalias !800
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.ai, ptr noundef nonnull align 8 dereferenceable(32) %i.an, i64 32, i1 false), !noalias !784
-  %.sroa.4.0.copyload = load i64, ptr %i.el, align 8, !noalias !784 ; 2 uses
   %i.fm = getelementptr inbounds nuw i8, ptr %i.ai, i64 24
   %i.fn = load ptr, ptr %i.fm, align 8, !alias.scope !801, !noalias !800, !nonnull !33, !noundef !33 ; 2 uses
   %i.fo = getelementptr inbounds nuw i8, ptr %i.ai, i64 8
@@ -359,9 +363,9 @@ bb.at:                                            ; preds = %.noexc
   %i.fs = ptrtoint ptr %i.fn to i64
   %i.ft = sub nuw i64 %i.fs, %i.fr
   %i.fu = lshr exact i64 %i.ft, 5
-  %i.fv = add i64 %i.fu, %.sroa.4.0.copyload
+  %i.fv = add i64 %i.fu, %.sroa.4.0.copyload.pre
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ah), !noalias !800
-  store i64 %.sroa.4.0.copyload, ptr %i.ah, align 8, !noalias !800
+  store i64 %.sroa.4.0.copyload.pre, ptr %i.ah, align 8, !noalias !800
   %i.fw = invoke noundef nonnull align 8 ptr @_ZN10serde_core2de5Error14invalid_length17h7ff91b7624f309d1E(i64 noundef %i.fv, ptr noundef nonnull align 1 %i.ah, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @528)
           to label %bb.av unwind label %bb.au, !noalias !800
 
@@ -764,9 +768,9 @@ begin_hunk_1_@llvm.vector.reduce.add.v2i64
 !789 = !{!625, !618, !616}
 !790 = !{!623, !621}
 !791 = !{!623, !626, !621, !625, !618, !616}
-!792 = !{!626, !621, !625, !618, !616}
-!793 = !{!618, !616}
-!794 = !{!616}
+!792 = !{!616}
+!793 = !{!626, !621, !625, !618, !616}
+!794 = !{!618, !616}
 !795 = !{!621, !625, !618, !616}
 !796 = !{!630}
 !797 = !{!631, !618, !616}

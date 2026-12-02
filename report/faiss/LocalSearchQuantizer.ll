@@ -205,10 +205,11 @@ bb.h:                                             ; preds = %.lr.ph
   %i.ak = load ptr, ptr @stdout, align 8, !tbaa !189
   %i.al = call i32 @fflush(ptr noundef %i.ak)     ; 0 uses
   %putchar.peel = call i32 @putchar(i32 10)       ; 0 uses
+  %.pre74 = load i8, ptr %i.ac, align 1, !tbaa !86, !range !63
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %.lr.ph
-  %8 = load i8, ptr %i.ac, align 1, !tbaa !86, !range !63, !noundef !64
+  %8 = phi i8 [ 0, %.lr.ph ], [ %.pre74, %bb.h ]
   store i8 %8, ptr %i.ag, align 8, !tbaa !62
   %i.am = load ptr, ptr %.sroa.050.0, align 8, !tbaa !13
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 24

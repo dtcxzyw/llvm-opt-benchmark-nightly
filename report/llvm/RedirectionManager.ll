@@ -202,7 +202,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: mustprogress nounwind uwtable
 define linkonce_odr hidden void @_ZN4llvm3orc31RedirectableMaterializationUnit14convertToFlagsERKNS_8DenseMapINS0_15SymbolStringPtrENS0_17ExecutorSymbolDefENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEE(ptr dead_on_unwind noalias writable sret(%"struct.llvm::orc::MaterializationUnit::Interface") align 8 %0, ptr noundef nonnull align 8 dereferenceable(24) %1) local_unnamed_addr #1 comdat align 2 {
 bb.a:
-  %2 = alloca %"class.llvm::DenseMap.23", align 8 ; 9 uses
+  %2 = alloca %"class.llvm::DenseMap.23", align 8 ; 10 uses
   %3 = alloca %"struct.llvm::detail::DenseMapPair", align 8 ; 7 uses
   %4 = alloca %"class.llvm::DenseMap.23", align 16 ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #15
@@ -282,8 +282,9 @@ _ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfo
   store i32 0, ptr %i.af, align 4, !tbaa !22
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 24
   store ptr null, ptr %i.ah, align 8, !tbaa !24
-  %i.ai = getelementptr inbounds nuw i8, ptr %2, i64 20 ; 2 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %2, i64 20
   %i.aj = load i32, ptr %i.ai, align 4, !tbaa !84 ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 20
   %i.ak = icmp eq i32 %i.aj, 0
   br i1 %i.ak, label %_ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S3_EEED2Ev.exit18, label %.lr.ph7.preheader.i.i3
 
@@ -337,7 +338,7 @@ _ZZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlag
   br i1 %.not.i.i.i15, label %_ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEES3_S4_S6_S9_E10destroyAllEv.exit.i16, label %.lr.ph7.i.i4, !llvm.loop !1
 
 _ZN4llvm12DenseMapBaseINS_8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS3_vEENS_6detail12DenseMapPairIS3_S4_EEEES3_S4_S6_S9_E10destroyAllEv.exit.i16: ; preds = %._crit_edge.i.i13
-  %.pr.i17 = load i32, ptr %i.ai, align 4, !tbaa !84 ; 2 uses
+  %.pr.i17 = load i32, ptr %5, align 4, !tbaa !84 ; 2 uses
   %i.bf = icmp eq i32 %.pr.i17, 0
   br i1 %i.bf, label %_ZN4llvm8DenseMapINS_3orc15SymbolStringPtrENS_14JITSymbolFlagsENS_12DenseMapInfoIS2_vEENS_6detail12DenseMapPairIS2_S3_EEED2Ev.exit18, label %bb.e
 

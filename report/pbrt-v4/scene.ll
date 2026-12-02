@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.bo = getelementptr inbounds nuw i8, ptr %16, i64 120
   %i.bp = getelementptr inbounds nuw i8, ptr %4, i64 120 ; 2 uses
   store i64 0, ptr %i.bn, align 8
-  %i.bq = load i64, ptr %i.bp, align 8, !tbaa !110 ; 5 uses
+  %i.bq = load i64, ptr %i.bp, align 8, !tbaa !110 ; 6 uses
   %.not.i.i.i.i = icmp ugt i64 %i.bq, 8
   br i1 %.not.i.i.i.i, label %bb.m, label %_ZN4pbrt13InlinedVectorIPNS_15ParsedParameterELi8EN4pstd3pmr21polymorphic_allocatorIS2_EEE7reserveEm.exit.i.i.i
 
@@ -219,13 +219,14 @@ _ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectI
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bt, i64 16
   %i.bv = load ptr, ptr %i.bu, align 8
   %i.bw = call noundef ptr %i.bv(ptr noundef nonnull align 8 dereferenceable(8) %i.bk, i64 noundef %i.br, i64 noundef 8), !inline_history !11
+  %.pre12.i.i.i.pre = load i64, ptr %i.bp, align 8, !tbaa !110
   br label %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE17deallocate_objectIS4_EEvPT_m.exit.i.i.i.i
 
 _ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE17deallocate_objectIS4_EEvPT_m.exit.i.i.i.i: ; preds = %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectIS4_EEPT_m.exit.i.i.i.i, %bb.m
+  %.pre12.i.i.i = phi i64 [ %i.bq, %bb.m ], [ %.pre12.i.i.i.pre, %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectIS4_EEPT_m.exit.i.i.i.i ]
   %.0.i.i.i.i2024.i.i.i = phi ptr [ null, %bb.m ], [ %i.bw, %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectIS4_EEPT_m.exit.i.i.i.i ] ; 2 uses
   store i64 %i.bq, ptr %i.bn, align 8, !tbaa !111
   store ptr %.0.i.i.i.i2024.i.i.i, ptr %i.bm, align 8, !tbaa !104
-  %.pre12.i.i.i = load i64, ptr %i.bp, align 8, !tbaa !110
   %i.bx = shl i64 %i.bq, 3
   br label %_ZN4pbrt13InlinedVectorIPNS_15ParsedParameterELi8EN4pstd3pmr21polymorphic_allocatorIS2_EEE7reserveEm.exit.i.i.i
 
@@ -628,7 +629,7 @@ bb.a:
   %i.f = getelementptr inbounds nuw i8, ptr %4, i64 120 ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 2 uses
   store i64 0, ptr %i.e, align 8
-  %i.h = load i64, ptr %i.g, align 8, !tbaa !110  ; 5 uses
+  %i.h = load i64, ptr %i.g, align 8, !tbaa !110  ; 6 uses
   %.not.i.i.i.i.i = icmp ugt i64 %i.h, 8
   br i1 %.not.i.i.i.i.i, label %bb.b, label %_ZN4pbrt13InlinedVectorIPNS_15ParsedParameterELi8EN4pstd3pmr21polymorphic_allocatorIS2_EEE7reserveEm.exit.i.i.i.i
 
@@ -642,13 +643,14 @@ _ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectI
   %i.l = getelementptr inbounds nuw i8, ptr %i.k, i64 16
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = tail call noundef ptr %i.m(ptr noundef nonnull align 8 dereferenceable(8) %i.b, i64 noundef %i.i, i64 noundef 8), !inline_history !14
+  %.pre12.i.i.i.i.pre = load i64, ptr %i.g, align 8, !tbaa !110
   br label %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE17deallocate_objectIS4_EEvPT_m.exit.i.i.i.i.i
 
 _ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE17deallocate_objectIS4_EEvPT_m.exit.i.i.i.i.i: ; preds = %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectIS4_EEPT_m.exit.i.i.i.i.i, %bb.b
+  %.pre12.i.i.i.i = phi i64 [ %i.h, %bb.b ], [ %.pre12.i.i.i.i.pre, %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectIS4_EEPT_m.exit.i.i.i.i.i ]
   %.0.i.i.i.i2024.i.i.i.i = phi ptr [ null, %bb.b ], [ %i.n, %_ZN4pstd3pmr21polymorphic_allocatorIPN4pbrt15ParsedParameterEE15allocate_objectIS4_EEPT_m.exit.i.i.i.i.i ] ; 2 uses
   store i64 %i.h, ptr %i.e, align 8, !tbaa !111
   store ptr %.0.i.i.i.i2024.i.i.i.i, ptr %i.d, align 8, !tbaa !104
-  %.pre12.i.i.i.i = load i64, ptr %i.g, align 8, !tbaa !110
   %i.o = shl i64 %i.h, 3
   br label %_ZN4pbrt13InlinedVectorIPNS_15ParsedParameterELi8EN4pstd3pmr21polymorphic_allocatorIS2_EEE7reserveEm.exit.i.i.i.i
 

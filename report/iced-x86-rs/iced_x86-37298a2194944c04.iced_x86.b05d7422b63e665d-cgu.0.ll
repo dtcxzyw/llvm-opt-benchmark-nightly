@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %_RNvMs0_NtNtCsf8MNn
   store i8 1, ptr %.sroa.10.0..sroa_idx.us.peel, align 2, !noalias !5135
   %.sroa.11.0..sroa_idx.us.peel = getelementptr inbounds nuw i8, ptr %i.ao, i64 15
   store i8 %i.h, ptr %.sroa.11.0..sroa_idx.us.peel, align 1, !noalias !5135
-  %i.ap = add i64 %i.ak, 1
+  %i.ap = add i64 %i.ak, 1                        ; 3 uses
   store i64 %i.ap, ptr %i.w, align 8, !alias.scope !5135
   br i1 %i.l, label %bb.i, label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.peel23
 
@@ -233,9 +233,11 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %.thread.i.us.peel20
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre78.pre = load i64, ptr %i.w, align 8, !alias.scope !5140
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel22
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel22: ; preds = %bb.k, %.thread.i.us.peel20
+  %.pre78 = phi i64 [ %.pre78.pre, %bb.k ], [ %i.ap, %.thread.i.us.peel20 ]
   %i.ay = load ptr, ptr %i.s, align 8, !alias.scope !5139, !nonnull !21, !noundef !21
   %i.az = getelementptr inbounds nuw [2 x i8], ptr %i.ay, i64 %i.av ; 2 uses
   store i8 3, ptr %i.az, align 1, !noalias !5139
@@ -246,9 +248,9 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12a
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.peel23
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.peel23: ; preds = %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel22, %bb.h
+  %3 = phi i64 [ %.pre78, %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel22 ], [ %i.ap, %bb.h ] ; 3 uses
   %i.bc = and i64 %i.j, %i.y
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5140)
-  %3 = load i64, ptr %i.w, align 8, !alias.scope !5140, !noundef !21 ; 3 uses
   %i.bd = load i64, ptr %i.v, align 8, !range !22, !alias.scope !5140, !noundef !21
   %i.be = icmp eq i64 %3, %i.bd
   br i1 %i.be, label %bb.l, label %bb.m
@@ -277,7 +279,7 @@ bb.m:                                             ; preds = %_RNvMs0_NtNtCsf8MNn
   store i8 1, ptr %.sroa.10.0..sroa_idx.us.peel31, align 2, !noalias !5140
   %.sroa.11.0..sroa_idx.us.peel32 = getelementptr inbounds nuw i8, ptr %i.bg, i64 15
   store i8 %i.h, ptr %.sroa.11.0..sroa_idx.us.peel32, align 1, !noalias !5140
-  %i.bh = add i64 %3, 1
+  %i.bh = add i64 %3, 1                           ; 3 uses
   store i64 %i.bh, ptr %i.w, align 8, !alias.scope !5140
   br i1 %i.l, label %bb.n, label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.peel42
 
@@ -305,9 +307,11 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %.thread.i.us.peel39
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre80.pre = load i64, ptr %i.w, align 8, !alias.scope !5145
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel41
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel41: ; preds = %bb.p, %.thread.i.us.peel39
+  %.pre80 = phi i64 [ %.pre80.pre, %bb.p ], [ %i.bh, %.thread.i.us.peel39 ]
   %i.bq = load ptr, ptr %i.s, align 8, !alias.scope !5144, !nonnull !21, !noundef !21
   %i.br = getelementptr inbounds nuw [2 x i8], ptr %i.bq, i64 %i.bn ; 2 uses
   store i8 3, ptr %i.br, align 1, !noalias !5144
@@ -318,10 +322,10 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12a
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.peel42
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.peel42: ; preds = %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel41, %bb.m
+  %4 = phi i64 [ %.pre80, %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.peel41 ], [ %i.bh, %bb.m ] ; 3 uses
   %i.bu = shl nuw nsw i64 %i.y, 1
   %i.bv = and i64 %i.j, %i.bu
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5145)
-  %4 = load i64, ptr %i.w, align 8, !alias.scope !5145, !noundef !21 ; 3 uses
   %i.bw = load i64, ptr %i.v, align 8, !range !22, !alias.scope !5145, !noundef !21
   %i.bx = icmp eq i64 %4, %i.bw
   br i1 %i.bx, label %bb.q, label %.split.us.peel.next53
@@ -350,7 +354,7 @@ bb.q:                                             ; preds = %_RNvMs0_NtNtCsf8MNn
   store i8 1, ptr %.sroa.10.0..sroa_idx.us.peel50, align 2, !noalias !5145
   %.sroa.11.0..sroa_idx.us.peel51 = getelementptr inbounds nuw i8, ptr %i.bz, i64 15
   store i8 %i.h, ptr %.sroa.11.0..sroa_idx.us.peel51, align 1, !noalias !5145
-  %i.ca = add i64 %4, 1
+  %i.ca = add i64 %4, 1                           ; 3 uses
   store i64 %i.ca, ptr %i.w, align 8, !alias.scope !5145
   %i.cb = shufflevector <2 x i8> %i.f, <2 x i8> poison, <8 x i32> <i32 poison, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 0>
   %i.cc = shufflevector <8 x i8> <i8 73, i8 poison, i8 0, i8 1, i8 0, i8 poison, i8 1, i8 poison>, <8 x i8> %i.cb, <8 x i32> <i32 0, i32 9, i32 2, i32 3, i32 4, i32 poison, i32 6, i32 15>
@@ -371,9 +375,11 @@ bb.q:                                             ; preds = %_RNvMs0_NtNtCsf8MNn
 
 bb.r:                                             ; preds = %.thread.i.us
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre83.pre = load i64, ptr %i.w, align 8, !alias.scope !5150
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us: ; preds = %bb.r, %.thread.i.us
+  %.pre83 = phi i64 [ %.pre83.pre, %bb.r ], [ %i.ca, %.thread.i.us ]
   %i.cj = load ptr, ptr %i.s, align 8, !alias.scope !5149, !nonnull !21, !noundef !21
   %i.ck = getelementptr inbounds nuw [2 x i8], ptr %i.cj, i64 %i.cg ; 2 uses
   store i8 3, ptr %i.ck, align 1, !noalias !5149
@@ -384,10 +390,10 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12a
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us: ; preds = %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us, %.split.us.peel.next53
+  %5 = phi i64 [ %.pre83, %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us ], [ %i.ca, %.split.us.peel.next53 ] ; 3 uses
   %i.cn = shl nuw nsw i64 %i.y, 2
   %i.co = and i64 %i.j, %i.cn
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5150)
-  %5 = load i64, ptr %i.w, align 8, !alias.scope !5150, !noundef !21 ; 3 uses
   %i.cp = load i64, ptr %i.v, align 8, !range !22, !alias.scope !5150, !noundef !21
   %i.cq = icmp eq i64 %5, %i.cp
   br i1 %i.cq, label %bb.s, label %bb.t
@@ -402,7 +408,7 @@ bb.t:                                             ; preds = %_RNvMs0_NtNtCsf8MNn
   store i64 %i.co, ptr %i.cs, align 8, !noalias !5150
   %.sroa.4.0..sroa_idx.us = getelementptr inbounds nuw i8, ptr %i.cs, i64 8
   store <8 x i8> %i.cd, ptr %.sroa.4.0..sroa_idx.us, align 8, !noalias !5150
-  %i.ct = add i64 %5, 1
+  %i.ct = add i64 %5, 1                           ; 3 uses
   store i64 %i.ct, ptr %i.w, align 8, !alias.scope !5150
   br i1 %i.l, label %.thread.i.us.1, label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.1
 
@@ -420,9 +426,11 @@ bb.t:                                             ; preds = %_RNvMs0_NtNtCsf8MNn
 
 bb.u:                                             ; preds = %.thread.i.us.1
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre83.pre.1 = load i64, ptr %i.w, align 8, !alias.scope !5155
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.1
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.1: ; preds = %bb.u, %.thread.i.us.1
+  %.pre83.1 = phi i64 [ %.pre83.pre.1, %bb.u ], [ %i.ct, %.thread.i.us.1 ]
   %i.cz = load ptr, ptr %i.s, align 8, !alias.scope !5154, !nonnull !21, !noundef !21
   %i.da = getelementptr inbounds nuw [2 x i8], ptr %i.cz, i64 %i.cw ; 2 uses
   store i8 3, ptr %i.da, align 1, !noalias !5154
@@ -433,10 +441,10 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12a
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.1
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.1: ; preds = %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.1, %bb.t
+  %6 = phi i64 [ %.pre83.1, %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.1 ], [ %i.ct, %bb.t ] ; 3 uses
   %i.dd = mul nuw nsw i64 %i.y, 5
   %i.de = and i64 %i.j, %i.dd
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5155)
-  %6 = load i64, ptr %i.w, align 8, !alias.scope !5155, !noundef !21 ; 3 uses
   %i.df = load i64, ptr %i.v, align 8, !range !22, !alias.scope !5155, !noundef !21
   %i.dg = icmp eq i64 %6, %i.df
   br i1 %i.dg, label %bb.v, label %bb.w
@@ -451,7 +459,7 @@ bb.w:                                             ; preds = %bb.v, %_RNvMs0_NtNt
   store i64 %i.de, ptr %i.di, align 8, !noalias !5155
   %.sroa.4.0..sroa_idx.us.1 = getelementptr inbounds nuw i8, ptr %i.di, i64 8
   store <8 x i8> %i.cd, ptr %.sroa.4.0..sroa_idx.us.1, align 8, !noalias !5155
-  %i.dj = add i64 %6, 1
+  %i.dj = add i64 %6, 1                           ; 3 uses
   store i64 %i.dj, ptr %i.w, align 8, !alias.scope !5155
   br i1 %i.l, label %.thread.i.us.2, label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.2
 
@@ -469,9 +477,11 @@ bb.w:                                             ; preds = %bb.v, %_RNvMs0_NtNt
 
 bb.x:                                             ; preds = %.thread.i.us.2
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre83.pre.2 = load i64, ptr %i.w, align 8, !alias.scope !5160
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.2
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.2: ; preds = %bb.x, %.thread.i.us.2
+  %.pre83.2 = phi i64 [ %.pre83.pre.2, %bb.x ], [ %i.dj, %.thread.i.us.2 ]
   %i.dp = load ptr, ptr %i.s, align 8, !alias.scope !5159, !nonnull !21, !noundef !21
   %i.dq = getelementptr inbounds nuw [2 x i8], ptr %i.dp, i64 %i.dm ; 2 uses
   store i8 3, ptr %i.dq, align 1, !noalias !5159
@@ -482,10 +492,10 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12a
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.2
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.2: ; preds = %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.2, %bb.w
+  %7 = phi i64 [ %.pre83.2, %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.2 ], [ %i.dj, %bb.w ] ; 3 uses
   %i.dt = mul nuw nsw i64 %i.y, 6
   %i.du = and i64 %i.j, %i.dt
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5160)
-  %7 = load i64, ptr %i.w, align 8, !alias.scope !5160, !noundef !21 ; 3 uses
   %i.dv = load i64, ptr %i.v, align 8, !range !22, !alias.scope !5160, !noundef !21
   %i.dw = icmp eq i64 %7, %i.dv
   br i1 %i.dw, label %bb.y, label %bb.z
@@ -500,7 +510,7 @@ bb.z:                                             ; preds = %bb.y, %_RNvMs0_NtNt
   store i64 %i.du, ptr %i.dy, align 8, !noalias !5160
   %.sroa.4.0..sroa_idx.us.2 = getelementptr inbounds nuw i8, ptr %i.dy, i64 8
   store <8 x i8> %i.cd, ptr %.sroa.4.0..sroa_idx.us.2, align 8, !noalias !5160
-  %i.dz = add i64 %7, 1
+  %i.dz = add i64 %7, 1                           ; 3 uses
   store i64 %i.dz, ptr %i.w, align 8, !alias.scope !5160
   br i1 %i.l, label %.thread.i.us.3, label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.3
 
@@ -518,9 +528,11 @@ bb.z:                                             ; preds = %bb.y, %_RNvMs0_NtNt
 
 bb.aa:                                            ; preds = %.thread.i.us.3
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre83.pre.3 = load i64, ptr %i.w, align 8, !alias.scope !5165
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.3
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.3: ; preds = %bb.aa, %.thread.i.us.3
+  %.pre83.3 = phi i64 [ %.pre83.pre.3, %bb.aa ], [ %i.dz, %.thread.i.us.3 ]
   %i.ef = load ptr, ptr %i.s, align 8, !alias.scope !5164, !nonnull !21, !noundef !21
   %i.eg = getelementptr inbounds nuw [2 x i8], ptr %i.ef, i64 %i.ec ; 2 uses
   store i8 3, ptr %i.eg, align 1, !noalias !5164
@@ -531,10 +543,10 @@ _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12a
   br label %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.3
 
 _RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory10add_memory.exit.us.3: ; preds = %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.3, %bb.z
+  %8 = phi i64 [ %.pre83.3, %_RNvMs0_NtNtCsf8MNnN4IDbl_8iced_x864info7factoryNtB5_22InstructionInfoFactory12add_register.exit12.us.3 ], [ %i.dz, %bb.z ] ; 3 uses
   %i.ej = mul nuw nsw i64 %i.y, 7
   %i.ek = and i64 %i.j, %i.ej
   tail call void @llvm.experimental.noalias.scope.decl(metadata !5165)
-  %8 = load i64, ptr %i.w, align 8, !alias.scope !5165, !noundef !21 ; 3 uses
   %i.el = load i64, ptr %i.v, align 8, !range !22, !alias.scope !5165, !noundef !21
   %i.em = icmp eq i64 %8, %i.el
   br i1 %i.em, label %bb.ab, label %.split3.us.loopexit
@@ -578,7 +590,7 @@ bb.ac:                                            ; preds = %.thread.i.us7.us
   br label %.thread.i.us7.us.1
 
 .thread.i.us7.us.1:                               ; preds = %bb.ac, %.thread.i.us7.us
-  %i.ex = load ptr, ptr %i.s, align 8, !alias.scope !5149, !nonnull !21, !noundef !21
+  %i.ex = load ptr, ptr %i.s, align 8, !alias.scope !5149, !nonnull !21, !noundef !21 ; 2 uses
   %i.ey = getelementptr inbounds nuw [2 x i8], ptr %i.ex, i64 %i.eu ; 2 uses
   store i8 3, ptr %i.ey, align 1, !noalias !5149
   %i.ez = getelementptr inbounds nuw i8, ptr %i.ey, i64 1
@@ -600,10 +612,11 @@ bb.ac:                                            ; preds = %.thread.i.us7.us
 
 bb.ad:                                            ; preds = %.thread.i.us7.us.1
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre75 = load ptr, ptr %i.s, align 8, !alias.scope !5169
   br label %.thread.i.us7.us.2
 
 .thread.i.us7.us.2:                               ; preds = %bb.ad, %.thread.i.us7.us.1
-  %9 = load ptr, ptr %i.s, align 8, !alias.scope !5169, !nonnull !21, !noundef !21
+  %9 = phi ptr [ %.pre75, %bb.ad ], [ %i.ex, %.thread.i.us7.us.1 ]
   %i.fh = getelementptr inbounds nuw [2 x i8], ptr %9, i64 %i.fe ; 2 uses
   store i8 3, ptr %i.fh, align 1, !noalias !5169
   %i.fi = getelementptr inbounds nuw i8, ptr %i.fh, i64 1
@@ -628,7 +641,7 @@ bb.ae:                                            ; preds = %.thread.i.us7.us.2
   br label %.thread.i.us7.us.4
 
 .thread.i.us7.us.4:                               ; preds = %.thread.i.us7.us.2, %bb.ae
-  %i.fq = load ptr, ptr %i.s, align 8, !alias.scope !5172, !nonnull !21, !noundef !21
+  %i.fq = load ptr, ptr %i.s, align 8, !alias.scope !5172, !nonnull !21, !noundef !21 ; 2 uses
   %i.fr = getelementptr inbounds nuw [2 x i8], ptr %i.fq, i64 %i.fn ; 2 uses
   store i8 3, ptr %i.fr, align 1, !noalias !5172
   %i.fs = getelementptr inbounds nuw i8, ptr %i.fr, i64 1
@@ -648,10 +661,11 @@ bb.ae:                                            ; preds = %.thread.i.us7.us.2
 
 bb.af:                                            ; preds = %.thread.i.us7.us.4
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre76 = load ptr, ptr %i.s, align 8, !alias.scope !5175
   br label %.thread.i.us7.us.5
 
 .thread.i.us7.us.5:                               ; preds = %bb.af, %.thread.i.us7.us.4
-  %10 = load ptr, ptr %i.s, align 8, !alias.scope !5175, !nonnull !21, !noundef !21
+  %10 = phi ptr [ %.pre76, %bb.af ], [ %i.fq, %.thread.i.us7.us.4 ]
   %i.fy = getelementptr inbounds nuw [2 x i8], ptr %10, i64 %i.fv ; 2 uses
   store i8 3, ptr %i.fy, align 1, !noalias !5175
   %i.fz = getelementptr inbounds nuw i8, ptr %i.fy, i64 1
@@ -674,7 +688,7 @@ bb.ag:                                            ; preds = %.thread.i.us7.us.5
   br label %.thread.i.us7.us.6
 
 .thread.i.us7.us.6:                               ; preds = %bb.ag, %.thread.i.us7.us.5
-  %i.gf = load ptr, ptr %i.s, align 8, !alias.scope !5178, !nonnull !21, !noundef !21
+  %i.gf = load ptr, ptr %i.s, align 8, !alias.scope !5178, !nonnull !21, !noundef !21 ; 2 uses
   %i.gg = getelementptr inbounds nuw [2 x i8], ptr %i.gf, i64 %i.gc ; 2 uses
   store i8 3, ptr %i.gg, align 1, !noalias !5178
   %i.gh = getelementptr inbounds nuw i8, ptr %i.gg, i64 1
@@ -694,10 +708,11 @@ bb.ag:                                            ; preds = %.thread.i.us7.us.5
 
 bb.ah:                                            ; preds = %.thread.i.us7.us.6
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre77 = load ptr, ptr %i.s, align 8, !alias.scope !5181
   br label %.thread.i.us7.us.7
 
 .thread.i.us7.us.7:                               ; preds = %bb.ah, %.thread.i.us7.us.6
-  %11 = load ptr, ptr %i.s, align 8, !alias.scope !5181, !nonnull !21, !noundef !21
+  %11 = phi ptr [ %.pre77, %bb.ah ], [ %i.gf, %.thread.i.us7.us.6 ]
   %i.gn = getelementptr inbounds nuw [2 x i8], ptr %11, i64 %i.gk ; 2 uses
   store i8 3, ptr %i.gn, align 1, !noalias !5181
   %i.go = getelementptr inbounds nuw i8, ptr %i.gn, i64 1
@@ -727,7 +742,7 @@ bb.ai:                                            ; preds = %.thread.i.us7
   br label %.thread.i.us7.1
 
 .thread.i.us7.1:                                  ; preds = %bb.ai, %.thread.i.us7
-  %i.ha = load ptr, ptr %i.s, align 8, !alias.scope !5149, !nonnull !21, !noundef !21
+  %i.ha = load ptr, ptr %i.s, align 8, !alias.scope !5149, !nonnull !21, !noundef !21 ; 2 uses
   %i.hb = getelementptr inbounds nuw [2 x i8], ptr %i.ha, i64 %i.gx ; 2 uses
   store i8 3, ptr %i.hb, align 1, !noalias !5149
   %i.hc = getelementptr inbounds nuw i8, ptr %i.hb, i64 1
@@ -744,10 +759,11 @@ bb.ai:                                            ; preds = %.thread.i.us7
 
 bb.aj:                                            ; preds = %.thread.i.us7.1
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre = load ptr, ptr %i.s, align 8, !alias.scope !5185
   br label %.thread.i.us7.2
 
 .thread.i.us7.2:                                  ; preds = %bb.aj, %.thread.i.us7.1
-  %12 = load ptr, ptr %i.s, align 8, !alias.scope !5185, !nonnull !21, !noundef !21
+  %12 = phi ptr [ %.pre, %bb.aj ], [ %i.ha, %.thread.i.us7.1 ]
   %i.hi = getelementptr inbounds nuw [2 x i8], ptr %12, i64 %i.hd ; 2 uses
   store i8 3, ptr %i.hi, align 1, !noalias !5185
   %i.hj = getelementptr inbounds nuw i8, ptr %i.hi, i64 1
@@ -767,7 +783,7 @@ bb.ak:                                            ; preds = %.thread.i.us7.2
   br label %.thread.i.us7.4
 
 .thread.i.us7.4:                                  ; preds = %.thread.i.us7.2, %bb.ak
-  %i.hp = load ptr, ptr %i.s, align 8, !alias.scope !5188, !nonnull !21, !noundef !21
+  %i.hp = load ptr, ptr %i.s, align 8, !alias.scope !5188, !nonnull !21, !noundef !21 ; 2 uses
   %i.hq = getelementptr inbounds nuw [2 x i8], ptr %i.hp, i64 %i.hk ; 2 uses
   store i8 3, ptr %i.hq, align 1, !noalias !5188
   %i.hr = getelementptr inbounds nuw i8, ptr %i.hq, i64 1
@@ -784,10 +800,11 @@ bb.ak:                                            ; preds = %.thread.i.us7.2
 
 bb.al:                                            ; preds = %.thread.i.us7.4
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre73 = load ptr, ptr %i.s, align 8, !alias.scope !5191
   br label %.thread.i.us7.5
 
 .thread.i.us7.5:                                  ; preds = %bb.al, %.thread.i.us7.4
-  %13 = load ptr, ptr %i.s, align 8, !alias.scope !5191, !nonnull !21, !noundef !21
+  %13 = phi ptr [ %.pre73, %bb.al ], [ %i.hp, %.thread.i.us7.4 ]
   %i.hx = getelementptr inbounds nuw [2 x i8], ptr %13, i64 %i.hs ; 2 uses
   store i8 3, ptr %i.hx, align 1, !noalias !5191
   %i.hy = getelementptr inbounds nuw i8, ptr %i.hx, i64 1
@@ -807,7 +824,7 @@ bb.am:                                            ; preds = %.thread.i.us7.5
   br label %.thread.i.us7.6
 
 .thread.i.us7.6:                                  ; preds = %bb.am, %.thread.i.us7.5
-  %i.ie = load ptr, ptr %i.s, align 8, !alias.scope !5194, !nonnull !21, !noundef !21
+  %i.ie = load ptr, ptr %i.s, align 8, !alias.scope !5194, !nonnull !21, !noundef !21 ; 2 uses
   %i.if = getelementptr inbounds nuw [2 x i8], ptr %i.ie, i64 %i.hz ; 2 uses
   store i8 3, ptr %i.if, align 1, !noalias !5194
   %i.ig = getelementptr inbounds nuw i8, ptr %i.if, i64 1
@@ -824,10 +841,11 @@ bb.am:                                            ; preds = %.thread.i.us7.5
 
 bb.an:                                            ; preds = %.thread.i.us7.6
   tail call void @_RNvMs4_NtCsexYYUdYSQU6_5alloc7raw_vecINtB5_6RawVecNtNtCsf8MNnN4IDbl_8iced_x864info12UsedRegisterE8grow_oneBQ_(ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %0) #44
+  %.pre74 = load ptr, ptr %i.s, align 8, !alias.scope !5197
   br label %.thread.i.us7.7
 
 .thread.i.us7.7:                                  ; preds = %bb.an, %.thread.i.us7.6
-  %14 = load ptr, ptr %i.s, align 8, !alias.scope !5197, !nonnull !21, !noundef !21
+  %14 = phi ptr [ %.pre74, %bb.an ], [ %i.ie, %.thread.i.us7.6 ]
   %i.im = getelementptr inbounds nuw [2 x i8], ptr %14, i64 %i.ih ; 2 uses
   store i8 3, ptr %i.im, align 1, !noalias !5197
   %i.in = getelementptr inbounds nuw i8, ptr %i.im, i64 1

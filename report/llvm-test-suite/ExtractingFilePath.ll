@@ -204,16 +204,17 @@ declare void @llvm.lifetime.end.p0(ptr captures(none)) #1
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_Z21MakePathNameFromPartsRK13CObjectVectorI11CStringBaseIwEE(ptr dead_on_unwind noalias writable sret(%class.CStringBase) align 8 initializes((0, 16)) %0, ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %1) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 !guid !49 {
 _ZN11CStringBaseIwEC2Ev.exit:
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 0, ptr %i.a, align 8
   %i.b = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znam(i64 noundef 16) #11 ; 2 uses
-  %i.c = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.c = getelementptr inbounds nuw i8, ptr %1, i64 12
+  %.pre = load i32, ptr %i.c, align 4, !tbaa !20
   store ptr %i.b, ptr %0, align 8, !tbaa !25
   store i32 0, ptr %i.b, align 4, !tbaa !27
-  store i32 4, ptr %i.c, align 4, !tbaa !30
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 3 uses
-  %2 = load i32, ptr %i.d, align 4, !tbaa !20
-  %i.e = icmp sgt i32 %2, 0
+  store i32 4, ptr %2, align 4, !tbaa !30
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
+  %i.e = icmp sgt i32 %.pre, 0
   br i1 %i.e, label %bb.a, label %._crit_edge
 
 bb.a:                                             ; preds = %_ZN11CStringBaseIwEC2Ev.exit
@@ -602,11 +603,11 @@ bb.a:
 
 .noexc:                                           ; preds = %.preheader
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %.pre.i = load i32, ptr %i.c, align 4, !tbaa !20, !noalias !68
   store ptr %i.e, ptr %0, align 8, !tbaa !25, !alias.scope !68
   store i32 0, ptr %i.e, align 4, !tbaa !27, !noalias !68
   store i32 4, ptr %i.f, align 4, !tbaa !30, !alias.scope !68
-  %3 = load i32, ptr %i.c, align 4, !tbaa !20, !noalias !68
-  %i.g = icmp sgt i32 %3, 0
+  %i.g = icmp sgt i32 %.pre.i, 0
   br i1 %i.g, label %bb.b, label %_Z21MakePathNameFromPartsRK13CObjectVectorI11CStringBaseIwEE.exit
 
 bb.b:                                             ; preds = %.noexc

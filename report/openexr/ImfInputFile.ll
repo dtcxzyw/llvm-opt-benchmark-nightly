@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %_ZNSt10lock_guardIS
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 4 uses
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
   %i.i = load ptr, ptr %i.h, align 8, !tbaa !133  ; 3 uses
-  %i.j = load ptr, ptr %i.g, align 8, !tbaa !134  ; 2 uses
+  %i.j = load ptr, ptr %i.g, align 8, !tbaa !134  ; 3 uses
   %i.k = ptrtoint ptr %i.i to i64
   %i.l = ptrtoint ptr %i.j to i64
   %i.m = sub i64 %i.k, %i.l
@@ -274,7 +274,7 @@ bb.j:                                             ; preds = %bb.i
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
   %exitcond.not = icmp eq i32 %narrow, %lftr.wideiv
-  br i1 %exitcond.not, label %.loopexit, label %.lr.ph, !llvm.loop !181
+  br i1 %exitcond.not, label %.loopexit.loopexit, label %.lr.ph, !llvm.loop !181
 
 bb.k:                                             ; preds = %.lr.ph
   %i.ac = landingpad { ptr, i32 }
@@ -292,10 +292,14 @@ bb.m:                                             ; preds = %bb.l, %bb.k
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #25
   br label %bb.aa
 
-.loopexit:                                        ; preds = %bb.j, %bb.c
-  %4 = zext nneg i32 %1 to i64
-  %5 = load ptr, ptr %i.g, align 8, !tbaa !134
-  %i.ae = getelementptr inbounds nuw [56 x i8], ptr %5, i64 %4
+.loopexit.loopexit:                               ; preds = %bb.j
+  %.pre = load ptr, ptr %i.g, align 8, !tbaa !134
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.c
+  %4 = phi ptr [ %i.j, %bb.c ], [ %.pre, %.loopexit.loopexit ]
+  %5 = zext nneg i32 %1 to i64
+  %i.ae = getelementptr inbounds nuw [56 x i8], ptr %4, i64 %5
   %i.af = call noundef i32 @pthread_mutex_unlock(ptr noundef nonnull align 8 dereferenceable(40) %0) #25 ; 0 uses
   ret ptr %i.ae
 

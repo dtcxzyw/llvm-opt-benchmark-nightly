@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
 
 _ZN5Eigen8internal22qr_preconditioner_implINS_6MatrixIdLi2ELi1ELi0ELi2ELi1EEELi2ELi1ELb1EE3runERNS_9JacobiSVDIS3_Li2EEERKS3_.exit: ; preds = %bb.i, %bb.h
   %i.ca = phi i1 [ %i.bz, %bb.i ], [ false, %bb.h ]
-  %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 4 uses
+  %i.cb = getelementptr inbounds nuw i8, ptr %0, i64 104 ; 5 uses
   %i.cc = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 3 uses
   %i.cd = load i64, ptr %i.cc, align 8, !tbaa !25 ; 5 uses
   %i.ce = icmp sgt i64 %i.cd, 1
@@ -222,7 +222,7 @@ _ZN5Eigen8internal22qr_preconditioner_implINS_6MatrixIdLi2ELi1ELi0ELi2ELi1EEELi2
   br label %.preheader187.us
 
 bb.j:                                             ; preds = %.preheader187.us, %bb.o
-  %.056194.us = phi i64 [ 0, %.preheader187.us ], [ %i.hf, %bb.o ] ; 6 uses
+  %.056194.us = phi i64 [ 0, %.preheader187.us ], [ %i.hf, %bb.o ] ; 8 uses
   %.2193.us = phi i1 [ %.1197.us, %.preheader187.us ], [ %.3.us, %bb.o ]
   %.2173192.us = phi double [ %.1172196.us, %.preheader187.us ], [ %.3174.us, %bb.o ] ; 4 uses
   %i.cm = fmul double %.2173192.us, f0x3CC0000000000000 ; 2 uses
@@ -236,9 +236,11 @@ bb.j:                                             ; preds = %.preheader187.us, %
 
 bb.k:                                             ; preds = %bb.j
   %i.cs = load double, ptr %i.hi, align 8, !tbaa !49 ; 3 uses
-  %i.ct = getelementptr [8 x i8], ptr %i.cb, i64 %.056194.us ; 5 uses
-  %i.cu = getelementptr [8 x i8], ptr %i.ct, i64 %.056194.us ; 2 uses
+  %i.ct = getelementptr [8 x i8], ptr %i.cb, i64 %.056194.us
+  %i.cu = getelementptr [8 x i8], ptr %i.ct, i64 %.056194.us
   %i.cv = load double, ptr %i.cu, align 8, !tbaa !49 ; 4 uses
+  %5 = getelementptr [8 x i8], ptr %i.cb, i64 %.056194.us ; 5 uses
+  %6 = getelementptr [8 x i8], ptr %5, i64 %.056194.us
   %i.cw = fsub double %i.cp, %i.cp                ; 2 uses
   %i.cx = call noundef double @llvm.fabs.f64(double %i.cw)
   %i.cy = fcmp olt double %i.cx, f0x0010000000000000
@@ -336,7 +338,7 @@ _ZN5Eigen8internal19real_2x2_jacobi_svdINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEdlEEvR
 
 _ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE14applyOnTheLeftIdEEvllRKNS_14JacobiRotationIT_EE.exit.us: ; preds = %_ZN5Eigen8internal19real_2x2_jacobi_svdINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEdlEEvRKT_T1_S7_PNS_14JacobiRotationIT0_EESB_.exit.us
   %i.fe = load double, ptr %i.hh, align 8, !tbaa !49
-  %i.ff = load double, ptr %i.ct, align 8, !tbaa !49
+  %i.ff = load double, ptr %5, align 8, !tbaa !49
   %i.fg = insertelement <2 x double> poison, double %i.ff, i64 0
   %i.fh = shufflevector <2 x double> %i.fg, <2 x double> poison, <2 x i32> zeroinitializer
   %i.fi = fmul <2 x double> %i.ez, %i.fh
@@ -348,7 +350,7 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE14applyOnTheLeftIdEEvll
   %i.fo = extractelement <2 x double> %i.fn, i64 1
   store double %i.fo, ptr %i.hh, align 8, !tbaa !49
   %i.fp = extractelement <2 x double> %i.fn, i64 0
-  store double %i.fp, ptr %i.ct, align 8, !tbaa !49
+  store double %i.fp, ptr %5, align 8, !tbaa !49
   %i.fq = load i8, ptr %i.cf, align 1, !tbaa !230, !range !50, !noundef !51
   %i.fr = trunc nuw i8 %i.fq to i1
   %i.fs = load i8, ptr %i.cg, align 8, !range !50
@@ -382,13 +384,13 @@ _ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvl
 
 _ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.thread.us: ; preds = %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.us
   %i.gj = load double, ptr %i.hh, align 8, !tbaa !49 ; 2 uses
-  %i.gk = load double, ptr %i.ct, align 8, !tbaa !49 ; 2 uses
+  %i.gk = load double, ptr %5, align 8, !tbaa !49 ; 2 uses
   %i.gl = fmul double %i.gk, %i.er
   %i.gm = call double @llvm.fmuladd.f64(double %.sink.i.i.i.us, double %i.gj, double %i.gl)
   store double %i.gm, ptr %i.hh, align 8, !tbaa !49
   %i.gn = fmul double %.sink.i.i.i.us, %i.gk
   %i.go = call double @llvm.fmuladd.f64(double %.sink20.i.i.i.us, double %i.gj, double %i.gn)
-  store double %i.go, ptr %i.ct, align 8, !tbaa !49
+  store double %i.go, ptr %5, align 8, !tbaa !49
   %i.gp = load i8, ptr %i.ci, align 2, !range !50
   %i.gq = trunc nuw i8 %i.gp to i1
   %i.gr = select i1 %i.ca, i1 true, i1 %i.gq
@@ -409,7 +411,7 @@ _ZN5Eigen8internal36apply_rotation_in_the_plane_selectorIddLi1ELi0ELb0EE3runEPdl
 _ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit70.us: ; preds = %_ZN5Eigen8internal36apply_rotation_in_the_plane_selectorIddLi1ELi0ELb0EE3runEPdlS3_lldd.exit.loopexit.i.i69.us, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi1ELi1ELi0ELi1ELi1EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.thread.us, %_ZN5Eigen10MatrixBaseINS_6MatrixIdLi2ELi2ELi0ELi2ELi2EEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit.us
   %i.gz = load double, ptr %i.hi, align 8, !tbaa !49
   %i.ha = call noundef double @llvm.fabs.f64(double %i.gz) ; 2 uses
-  %i.hb = load double, ptr %i.cu, align 8, !tbaa !49
+  %i.hb = load double, ptr %6, align 8, !tbaa !49
   %i.hc = call noundef double @llvm.fabs.f64(double %i.hb) ; 2 uses
   %i.hd = fcmp olt double %i.ha, %i.hc
   %.sroa.speculated.us = select i1 %i.hd, double %i.hc, double %i.ha ; 2 uses

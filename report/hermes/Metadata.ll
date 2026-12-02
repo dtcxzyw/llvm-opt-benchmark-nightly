@@ -204,20 +204,21 @@ _ZN4llvh11raw_ostreamlsEPKc.exit42.peel:          ; preds = %bb.p, %bb.o
 
 bb.q:                                             ; preds = %.peel.next
   %i.bw = tail call noundef nonnull align 8 dereferenceable(36) ptr @_ZN4llvh11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(36) %0, ptr noundef nonnull @.str.1, i64 noundef 1) #14 ; 0 uses
+  %.pre73 = load ptr, ptr %i.c, align 8, !tbaa !68
   br label %_ZN4llvh11raw_ostreamlsEPKc.exit26
 
 bb.r:                                             ; preds = %.peel.next
   store i8 44, ptr %i.bu, align 1
   %i.bx = load ptr, ptr %i.c, align 8, !tbaa !68
-  %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 1
+  %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 1 ; 2 uses
   store ptr %i.by, ptr %i.c, align 8, !tbaa !68
   br label %_ZN4llvh11raw_ostreamlsEPKc.exit26
 
 _ZN4llvh11raw_ostreamlsEPKc.exit26:               ; preds = %bb.r, %bb.q
-  %2 = load ptr, ptr %i.a, align 8, !tbaa !67
-  %i.bz = load ptr, ptr %i.c, align 8, !tbaa !68  ; 2 uses
-  %i.ca = ptrtoint ptr %2 to i64
-  %i.cb = ptrtoint ptr %i.bz to i64
+  %2 = phi ptr [ %.pre73, %bb.q ], [ %i.by, %bb.r ] ; 2 uses
+  %i.bz = load ptr, ptr %i.a, align 8, !tbaa !67
+  %i.ca = ptrtoint ptr %i.bz to i64
+  %i.cb = ptrtoint ptr %2 to i64
   %i.cc = sub i64 %i.ca, %i.cb
   %i.cd = icmp ult i64 %i.cc, 3
   br i1 %i.cd, label %bb.s, label %bb.t
@@ -228,7 +229,7 @@ bb.s:                                             ; preds = %_ZN4llvh11raw_ostre
   br label %_ZN4llvh11raw_ostreamlsEPKc.exit29
 
 bb.t:                                             ; preds = %_ZN4llvh11raw_ostreamlsEPKc.exit26
-  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.bz, ptr noundef nonnull align 1 dereferenceable(3) @.str.2, i64 3, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %2, ptr noundef nonnull align 1 dereferenceable(3) @.str.2, i64 3, i1 false)
   %i.cf = load ptr, ptr %i.c, align 8, !tbaa !68
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 3 ; 2 uses
   store ptr %i.cg, ptr %i.c, align 8, !tbaa !68

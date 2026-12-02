@@ -202,13 +202,13 @@ _ZL14call_verify_cbiP17x509_store_ctx_st.exit73.peel: ; preds = %bb.e
   br i1 %.not63.peel, label %.critedge, label %._crit_edge124
 
 ._crit_edge124:                                   ; preds = %_ZL14call_verify_cbiP17x509_store_ctx_st.exit73.peel, %bb.d, %._crit_edge119
+  %.pre127 = load i32, ptr %i.e, align 8, !tbaa !34
   %.phi.trans.insert125 = getelementptr inbounds nuw i8, ptr %i.m, i64 48
   %.pre126 = load i32, ptr %.phi.trans.insert125, align 8, !tbaa !44
   %i.aa = lshr i32 %.pre126, 5
   %i.ab = and i32 %i.aa, 1
   %i.ac = xor i32 %i.ab, 1
-  %1 = load i32, ptr %i.e, align 8, !tbaa !34
-  %.not68.not.peel = icmp sgt i32 %1, 1
+  %.not68.not.peel = icmp sgt i32 %.pre127, 1
   br i1 %.not68.not.peel, label %.peel.next, label %.critedge
 
 .peel.next:                                       ; preds = %._crit_edge124
@@ -302,7 +302,7 @@ bb.m:                                             ; preds = %.peel.next91, %bb.x
   %indvars.iv = phi i64 [ 2, %.peel.next91 ], [ %indvars.iv.next, %bb.x ] ; 6 uses
   %.05083 = phi i32 [ %spec.select.peel111, %.peel.next91 ], [ %spec.select, %bb.x ] ; 2 uses
   %i.bc = load ptr, ptr %i.g, align 8, !tbaa !27
-  %i.bd = tail call ptr @OPENSSL_sk_value(ptr noundef %i.bc, i64 noundef %indvars.iv) #12 ; 10 uses
+  %i.bd = tail call ptr @OPENSSL_sk_value(ptr noundef %i.bc, i64 noundef %indvars.iv) #12 ; 9 uses
   %i.be = load ptr, ptr %i.a, align 8, !tbaa !24
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 8
   %i.bg = load i64, ptr %i.bf, align 8, !tbaa !33
@@ -389,8 +389,8 @@ _ZL14call_verify_cbiP17x509_store_ctx_st.exit73:  ; preds = %bb.t
   br i1 %.not63, label %.critedge, label %bb.u
 
 bb.u:                                             ; preds = %bb.r, %bb.s, %_ZL14call_verify_cbiP17x509_store_ctx_st.exit73
-  %i.ca = getelementptr inbounds nuw i8, ptr %i.bd, i64 48
-  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !44
+  %i.ca = getelementptr inbounds nuw i8, ptr %i.bd, i64 48 ; 2 uses
+  %i.cb = load i32, ptr %i.ca, align 8, !tbaa !44 ; 3 uses
   %i.cc = and i32 %i.cb, 32
   %.not64 = icmp eq i32 %i.cc, 0
   br i1 %.not64, label %bb.v, label %bb.x
@@ -421,12 +421,15 @@ bb.w:                                             ; preds = %bb.v
 
 _ZL14call_verify_cbiP17x509_store_ctx_st.exit75:  ; preds = %bb.w
   %.not66 = icmp eq i32 %i.ck, 0
-  br i1 %.not66, label %.critedge, label %bb.x
+  br i1 %.not66, label %.critedge, label %_ZL14call_verify_cbiP17x509_store_ctx_st.exit75._crit_edge
 
-bb.x:                                             ; preds = %_ZL14call_verify_cbiP17x509_store_ctx_st.exit75, %bb.v, %bb.u
-  %2 = getelementptr inbounds nuw i8, ptr %i.bd, i64 48
-  %3 = load i32, ptr %2, align 8, !tbaa !44
-  %i.cl = lshr i32 %3, 5
+_ZL14call_verify_cbiP17x509_store_ctx_st.exit75._crit_edge: ; preds = %_ZL14call_verify_cbiP17x509_store_ctx_st.exit75
+  %.pre139 = load i32, ptr %i.ca, align 8, !tbaa !44
+  br label %bb.x
+
+bb.x:                                             ; preds = %_ZL14call_verify_cbiP17x509_store_ctx_st.exit75._crit_edge, %bb.v, %bb.u
+  %1 = phi i32 [ %.pre139, %_ZL14call_verify_cbiP17x509_store_ctx_st.exit75._crit_edge ], [ %i.cb, %bb.u ], [ %i.cb, %bb.v ]
+  %i.cl = lshr i32 %1, 5
   %i.cm = and i32 %i.cl, 1
   %i.cn = xor i32 %i.cm, 1
   %spec.select = add nuw nsw i32 %i.cn, %.05083

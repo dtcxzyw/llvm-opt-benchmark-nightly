@@ -205,7 +205,7 @@ _ZNKSt4lessI10common_argEclERKS0_S3_.exit.thread: ; preds = %bb.c, %bb.d, %_ZNKS
 
 bb.e:                                             ; preds = %bb.a
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 96
-  %i.y = load ptr, ptr %i.x, align 8, !tbaa !73   ; 2 uses
+  %i.y = load ptr, ptr %i.x, align 8, !tbaa !73   ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %2, i64 104
   %i.aa = load ptr, ptr %i.z, align 8, !tbaa !73
   %i.ab = icmp eq ptr %i.y, %i.aa
@@ -220,7 +220,7 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.ag, label %_ZNKSt4lessI10common_argEclERKS0_S3_.exit15.thread, label %_ZNKSt4lessI10common_argEclERKS0_S3_.exit11
 
 _ZNKSt4lessI10common_argEclERKS0_S3_.exit11:      ; preds = %bb.f
-  %i.ah = load ptr, ptr %i.y, align 8, !tbaa !74  ; 4 uses
+  %i.ah = load ptr, ptr %i.y, align 8, !tbaa !74  ; 3 uses
   %i.ai = load ptr, ptr %i.ad, align 8, !tbaa !74 ; 2 uses
   %i.aj = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.ah, ptr noundef nonnull dereferenceable(1) %i.ai) #30
   %i.ak = icmp slt i32 %i.aj, 0
@@ -282,8 +282,9 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.bn, label %_ZNKSt4lessI10common_argEclERKS0_S3_.exit17.thread, label %_ZNKSt4lessI10common_argEclERKS0_S3_.exit17
 
 _ZNKSt4lessI10common_argEclERKS0_S3_.exit17:      ; preds = %bb.k
+  %3 = load ptr, ptr %i.y, align 8, !tbaa !74
   %i.bo = load ptr, ptr %i.bk, align 8, !tbaa !74
-  %i.bp = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %i.ah, ptr noundef nonnull dereferenceable(1) %i.bo) #30
+  %i.bp = tail call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %3, ptr noundef nonnull dereferenceable(1) %i.bo) #30
   %i.bq = icmp slt i32 %i.bp, 0
   br i1 %i.bq, label %bb.l, label %_ZNKSt4lessI10common_argEclERKS0_S3_.exit17.thread
 

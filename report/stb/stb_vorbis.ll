@@ -205,7 +205,12 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp slt i32 %i.b, %1
-  br i1 %i.d, label %bb.c, label %.loopexit32
+  br i1 %i.d, label %bb.c, label %..loopexit32_crit_edge34
+
+..loopexit32_crit_edge34:                         ; preds = %bb.b
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 1780
+  %.pre = load i32, ptr %.phi.trans.insert, align 4, !tbaa !88
+  br label %.loopexit32
 
 bb.c:                                             ; preds = %bb.b
   %i.e = icmp samesign ugt i32 %1, 24
@@ -290,22 +295,22 @@ bb.l:                                             ; preds = %bb.k
   %i.ae = load i32, ptr %i.a, align 8, !tbaa !84  ; 2 uses
   %i.af = shl i32 %i.ad, %i.ae
   %i.ag = load i32, ptr %i.ac, align 4, !tbaa !88
-  %i.ah = add i32 %i.ag, %i.af
+  %i.ah = add i32 %i.ag, %i.af                    ; 2 uses
   store i32 %i.ah, ptr %i.ac, align 4, !tbaa !88
   %i.ai = add nsw i32 %i.ae, 8                    ; 3 uses
   store i32 %i.ai, ptr %i.a, align 8, !tbaa !84
   %i.aj = icmp slt i32 %i.ai, %1
   br i1 %i.aj, label %bb.k, label %.loopexit32, !llvm.loop !7
 
-.loopexit32:                                      ; preds = %bb.l, %bb.b
-  %i.ak = phi i32 [ %i.b, %bb.b ], [ %i.ai, %bb.l ]
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 1780 ; 2 uses
-  %3 = load i32, ptr %2, align 4, !tbaa !88       ; 2 uses
+.loopexit32:                                      ; preds = %bb.l, %..loopexit32_crit_edge34
+  %i.ak = phi i32 [ %i.b, %..loopexit32_crit_edge34 ], [ %i.ai, %bb.l ]
+  %2 = phi i32 [ %.pre, %..loopexit32_crit_edge34 ], [ %i.ah, %bb.l ] ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 1780
   %notmask = shl nsw i32 -1, %1
   %i.al = xor i32 %notmask, -1
-  %i.am = and i32 %3, %i.al
-  %i.an = lshr i32 %3, %1
-  store i32 %i.an, ptr %2, align 4, !tbaa !88
+  %i.am = and i32 %2, %i.al
+  %i.an = lshr i32 %2, %1
+  store i32 %i.an, ptr %3, align 4, !tbaa !88
   %i.ao = sub nsw i32 %i.ak, %1
   store i32 %i.ao, ptr %i.a, align 8, !tbaa !84
   br label %common.ret42
@@ -708,12 +713,12 @@ bb.f:                                             ; preds = %bb.e
   br label %get_bits.exit.thread
 
 get_bits.exit:                                    ; preds = %bb.f, %.get_bits.exit_crit_edge
-  %i.af = phi i32 [ %.pre.a, %.get_bits.exit_crit_edge ], [ %i.ac, %bb.f ] ; 2 uses
-  %i.ag = phi i32 [ %i.v, %.get_bits.exit_crit_edge ], [ %i.ad, %bb.f ]
-  %i.ah = and i32 %i.af, 1
-  %i.ai = lshr i32 %i.af, 1
+  %i.af = phi i32 [ %i.v, %.get_bits.exit_crit_edge ], [ %i.ad, %bb.f ]
+  %i.ag = phi i32 [ %.pre.a, %.get_bits.exit_crit_edge ], [ %i.ac, %bb.f ] ; 2 uses
+  %i.ah = and i32 %i.ag, 1
+  %i.ai = lshr i32 %i.ag, 1
   store i32 %i.ai, ptr %i.f, align 4, !tbaa !88
-  %i.aj = add nsw i32 %i.ag, -1
+  %i.aj = add nsw i32 %i.af, -1
   store i32 %i.aj, ptr %i.e, align 8, !tbaa !84
   %.not55 = icmp eq i32 %i.ah, 0
   br i1 %.not55, label %get_bits.exit.thread, label %bb.g
@@ -997,12 +1002,12 @@ bb.ap:                                            ; preds = %bb.ao
   br label %bb.as
 
 get_bits.exit66:                                  ; preds = %bb.ap, %.get_bits.exit66_crit_edge
-  %i.ec = phi i32 [ %.pre93, %.get_bits.exit66_crit_edge ], [ %i.dz, %bb.ap ] ; 2 uses
-  %i.ed = phi i32 [ %i.ds, %.get_bits.exit66_crit_edge ], [ %i.ea, %bb.ap ]
-  %i.ee = and i32 %i.ec, 1                        ; 2 uses
-  %i.ef = lshr i32 %i.ec, 1                       ; 2 uses
+  %i.ec = phi i32 [ %i.ds, %.get_bits.exit66_crit_edge ], [ %i.ea, %bb.ap ]
+  %i.ed = phi i32 [ %.pre93, %.get_bits.exit66_crit_edge ], [ %i.dz, %bb.ap ] ; 2 uses
+  %i.ee = and i32 %i.ed, 1                        ; 2 uses
+  %i.ef = lshr i32 %i.ed, 1                       ; 2 uses
   store i32 %i.ef, ptr %i.f, align 4, !tbaa !88
-  %i.eg = add nsw i32 %i.ed, -1                   ; 3 uses
+  %i.eg = add nsw i32 %i.ec, -1                   ; 3 uses
   store i32 %i.eg, ptr %i.e, align 8, !tbaa !84
   %i.eh = icmp eq i32 %i.eg, 0
   br i1 %i.eh, label %.lr.ph.i69, label %.loopexit32.i67
@@ -1028,13 +1033,13 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %i.eo, label %bb.aq, label %.loopexit32.i67, !llvm.loop !7
 
 .loopexit32.i67:                                  ; preds = %bb.ar, %get_bits.exit66
-  %i.ep = phi i32 [ %i.ef, %get_bits.exit66 ], [ %i.em, %bb.ar ] ; 2 uses
-  %i.eq = phi i32 [ %i.eg, %get_bits.exit66 ], [ %i.en, %bb.ar ]
-  %i.er = lshr i32 %i.ep, 1
+  %i.ep = phi i32 [ %i.eg, %get_bits.exit66 ], [ %i.en, %bb.ar ]
+  %i.eq = phi i32 [ %i.ef, %get_bits.exit66 ], [ %i.em, %bb.ar ] ; 2 uses
+  %i.er = lshr i32 %i.eq, 1
   store i32 %i.er, ptr %i.f, align 4, !tbaa !88
-  %i.es = add nsw i32 %i.eq, -1
+  %i.es = add nsw i32 %i.ep, -1
   store i32 %i.es, ptr %i.e, align 8, !tbaa !84
-  %i.et = trunc i32 %i.ep to i1
+  %i.et = trunc i32 %i.eq to i1
   br label %bb.as
 
 .critedge.i71:                                    ; preds = %bb.aq
@@ -1229,12 +1234,12 @@ bb.f:                                             ; preds = %bb.e
   br label %get_bits.exit.thread
 
 get_bits.exit:                                    ; preds = %bb.f, %.get_bits.exit_crit_edge
-  %i.bo = phi i32 [ %.pre.a, %.get_bits.exit_crit_edge ], [ %i.bl, %bb.f ] ; 2 uses
-  %i.bp = phi i32 [ %i.be, %.get_bits.exit_crit_edge ], [ %i.bm, %bb.f ]
-  %i.bq = and i32 %i.bo, 1
-  %i.br = lshr i32 %i.bo, 1
+  %i.bo = phi i32 [ %i.be, %.get_bits.exit_crit_edge ], [ %i.bm, %bb.f ]
+  %i.bp = phi i32 [ %.pre.a, %.get_bits.exit_crit_edge ], [ %i.bl, %bb.f ] ; 2 uses
+  %i.bq = and i32 %i.bp, 1
+  %i.br = lshr i32 %i.bp, 1
   store i32 %i.br, ptr %i.aa, align 4, !tbaa !88
-  %i.bs = add nsw i32 %i.bp, -1
+  %i.bs = add nsw i32 %i.bo, -1
   store i32 %i.bs, ptr %i.z, align 8, !tbaa !84
   %.not396 = icmp eq i32 %i.bq, 0
   br i1 %.not396, label %get_bits.exit.thread, label %bb.g

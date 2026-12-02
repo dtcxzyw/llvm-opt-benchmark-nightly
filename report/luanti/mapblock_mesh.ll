@@ -205,7 +205,7 @@ bb.ae:                                            ; preds = %bb.ab, %_ZN5scene5S
   %indvars.iv = phi i64 [ 0, %bb.ab ], [ 1, %_ZN5scene5SMesh22setHardwareMappingHintENS_18E_HARDWARE_MAPPINGENS_13E_BUFFER_TYPEE.exit ] ; 3 uses
   %i.in = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv
   %i.io = load ptr, ptr %i.in, align 8, !tbaa !224 ; 9 uses
-  %i.ip = load ptr, ptr %indvars.iv.sroa.phi, align 8, !tbaa !231 ; 4 uses
+  %i.ip = load ptr, ptr %indvars.iv.sroa.phi, align 8, !tbaa !231 ; 6 uses
   %i.iq = getelementptr inbounds nuw i8, ptr %indvars.iv.sroa.phi, i64 8 ; 5 uses
   %i.ir = load ptr, ptr %i.iq, align 8, !tbaa !231 ; 2 uses
   %.not71.i = icmp eq ptr %i.ip, %i.ir
@@ -551,7 +551,7 @@ bb.as:                                            ; preds = %_ZN13PreMeshBuffera
   %.sroa.012.1.i.i.i = phi ptr [ %.sroa.012.024.i.i.i, %.lr.ph.i.i.i ], [ %i.ok, %_ZN13PreMeshBufferaSEOS_.exit.i.i.i ] ; 2 uses
   %.sroa.06.0.i.i.i = getelementptr inbounds nuw i8, ptr %.sroa.06.025.i.i.i, i64 96 ; 2 uses
   %.not.i.i.i169 = icmp eq ptr %.sroa.06.0.i.i.i, %i.wo
-  br i1 %.not.i.i.i169, label %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i", label %.lr.ph.i.i.i, !llvm.loop !379
+  br i1 %.not.i.i.i169, label %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.loopexit", label %.lr.ph.i.i.i, !llvm.loop !379
 
 .lr.ph75.ithread-pre-split:                       ; preds = %_ZN13PreMeshBufferD2Ev.exit.i
   %.pr = load i64, ptr %i.hj, align 8, !tbaa !250
@@ -949,8 +949,8 @@ bb.bs:                                            ; preds = %bb.bo
 
 _ZN13PreMeshBufferD2Ev.exit.i:                    ; preds = %_ZNSt6vectorItSaItEEaSEOS1_.exit.i.i, %bb.br, %bb.bs, %_ZNSt13unordered_mapI9TileLayermSt4hashIS0_ESt8equal_toIS0_ESaISt4pairIKS0_mEEEixERS6_.exit.i
   %i.wn = add nuw i64 %.073.i, 1                  ; 2 uses
-  %i.wo = load ptr, ptr %i.iq, align 8, !tbaa !257 ; 6 uses
-  %i.wp = load ptr, ptr %indvars.iv.sroa.phi, align 8, !tbaa !256 ; 5 uses
+  %i.wo = load ptr, ptr %i.iq, align 8, !tbaa !257 ; 8 uses
+  %i.wp = load ptr, ptr %indvars.iv.sroa.phi, align 8, !tbaa !256 ; 7 uses
   %i.wq = ptrtoint ptr %i.wo to i64               ; 2 uses
   %i.wr = ptrtoint ptr %i.wp to i64
   %i.ws = sub i64 %i.wq, %i.wr                    ; 2 uses
@@ -967,17 +967,22 @@ _ZN13PreMeshBufferD2Ev.exit.i:                    ; preds = %_ZNSt6vectorItSaItE
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.hi, i8 0, i64 16, i1 false)
   br label %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i"
 
-"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i": ; preds = %bb.as, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.critedge", %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEENS0_5__ops10_Iter_predIZL18applyColorAndMergeRS6_E3$_0EEET_SD_SD_T0_.exit.i.i.i", %._crit_edge.i.i.i.i.i
-  %.sroa.012.2.i.i.i.a = phi ptr [ %i.wo, %._crit_edge.i.i.i.i.i ], [ %.sroa.08.0.in.sroa.speculated.i.i.i.i.i, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEENS0_5__ops10_Iter_predIZL18applyColorAndMergeRS6_E3$_0EEET_SD_SD_T0_.exit.i.i.i" ], [ %i.ip, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.critedge" ], [ %.sroa.012.1.i.i.i, %bb.as ]
-  %11 = load ptr, ptr %i.iq, align 8, !tbaa !231
-  %12 = load ptr, ptr %indvars.iv.sroa.phi, align 8, !tbaa !231 ; 3 uses
-  %i.wv = ptrtoint ptr %.sroa.012.2.i.i.i.a to i64
-  %i.ww = ptrtoint ptr %12 to i64                 ; 2 uses
+"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.loopexit": ; preds = %bb.as
+  %.pre520 = load ptr, ptr %i.iq, align 8, !tbaa !231
+  %.pre521 = load ptr, ptr %indvars.iv.sroa.phi, align 8, !tbaa !231
+  br label %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i"
+
+"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i": ; preds = %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.loopexit", %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.critedge", %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEENS0_5__ops10_Iter_predIZL18applyColorAndMergeRS6_E3$_0EEET_SD_SD_T0_.exit.i.i.i", %._crit_edge.i.i.i.i.i
+  %.sroa.012.2.i.i.i.a = phi ptr [ %i.wp, %._crit_edge.i.i.i.i.i ], [ %i.wp, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEENS0_5__ops10_Iter_predIZL18applyColorAndMergeRS6_E3$_0EEET_SD_SD_T0_.exit.i.i.i" ], [ %.pre521, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.loopexit" ], [ %i.ip, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.critedge" ] ; 3 uses
+  %11 = phi ptr [ %i.wo, %._crit_edge.i.i.i.i.i ], [ %i.wo, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEENS0_5__ops10_Iter_predIZL18applyColorAndMergeRS6_E3$_0EEET_SD_SD_T0_.exit.i.i.i" ], [ %.pre520, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.loopexit" ], [ %i.ip, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.critedge" ]
+  %.sroa.012.2.i.i.i = phi ptr [ %i.wo, %._crit_edge.i.i.i.i.i ], [ %.sroa.08.0.in.sroa.speculated.i.i.i.i.i, %"_ZSt9__find_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEENS0_5__ops10_Iter_predIZL18applyColorAndMergeRS6_E3$_0EEET_SD_SD_T0_.exit.i.i.i" ], [ %.sroa.012.1.i.i.i, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.loopexit" ], [ %i.ip, %"_ZSt9remove_ifIN9__gnu_cxx17__normal_iteratorIP13PreMeshBufferSt6vectorIS2_SaIS2_EEEEZL18applyColorAndMergeRS6_E3$_0ET_SA_SA_T0_.exit.i.critedge" ]
+  %i.wv = ptrtoint ptr %.sroa.012.2.i.i.i to i64
+  %i.ww = ptrtoint ptr %.sroa.012.2.i.i.i.a to i64 ; 2 uses
   %i.wx = sub i64 %i.wv, %i.ww
-  %i.wy = getelementptr inbounds i8, ptr %12, i64 %i.wx
+  %i.wy = getelementptr inbounds i8, ptr %.sroa.012.2.i.i.i.a, i64 %i.wx
   %i.wz = ptrtoint ptr %11 to i64
   %i.xa = sub i64 %i.wz, %i.ww
-  %i.xb = getelementptr inbounds i8, ptr %12, i64 %i.xa
+  %i.xb = getelementptr inbounds i8, ptr %.sroa.012.2.i.i.i.a, i64 %i.xa
   %i.xc = invoke ptr @_ZNSt6vectorI13PreMeshBufferSaIS0_EE8_M_eraseEN9__gnu_cxx17__normal_iteratorIPS0_S2_EES6_(ptr noundef nonnull align 8 dereferenceable(24) %indvars.iv.sroa.phi, ptr %i.wy, ptr %i.xb)
           to label %_ZNSt6vectorI13PreMeshBufferSaIS0_EE5eraseEN9__gnu_cxx17__normal_iteratorIPKS0_S2_EES7_.exit.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 

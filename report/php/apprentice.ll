@@ -205,7 +205,7 @@ bb.af:                                            ; preds = %bb.ad, %bb.ac
   %.sroa.0.0.insert.insert.i151.us.i = call noundef i32 @llvm.bswap.i32(i32 %i.bz) ; 4 uses
   store i32 %.sroa.0.0.insert.insert.i151.us.i, ptr %i.bv, align 4, !tbaa !32
   %i.ca = zext i32 %.sroa.0.0.insert.insert.i151.us.i to i64
-  %i.cb = getelementptr inbounds nuw [432 x i8], ptr %i.bw, i64 %i.ca
+  %i.cb = getelementptr inbounds nuw [432 x i8], ptr %i.bw, i64 %i.ca ; 2 uses
   store ptr %i.cb, ptr %i.bu, align 8, !tbaa !30
   %i.cc = getelementptr inbounds nuw i8, ptr %i.az, i64 12
   %i.cd = load i32, ptr %i.cc, align 4, !tbaa !32
@@ -220,7 +220,7 @@ bb.af:                                            ; preds = %bb.ad, %bb.ac
   %i.ch = load i32, ptr %i.cg, align 4, !tbaa !32 ; 4 uses
   store i32 %i.ch, ptr %i.bs, align 8, !tbaa !32
   %i.ci = zext i32 %i.ch to i64
-  %i.cj = getelementptr inbounds nuw [432 x i8], ptr %i.bq, i64 %i.ci
+  %i.cj = getelementptr inbounds nuw [432 x i8], ptr %i.bq, i64 %i.ci ; 2 uses
   store ptr %i.cj, ptr %i.bt, align 8, !tbaa !30
   %i.ck = getelementptr inbounds nuw i8, ptr %i.az, i64 12
   %i.cl = load i32, ptr %i.ck, align 4, !tbaa !32 ; 3 uses
@@ -234,6 +234,7 @@ bb.af:                                            ; preds = %bb.ad, %bb.ac
   %.0127183.i = phi i32 [ %.0127184.i, %.split164.us.loopexit.i ], [ %.0127.i, %.split164.us.loopexit166.i ] ; 2 uses
   %i.cp = phi ptr [ %i.bx, %.split164.us.loopexit.i ], [ %i.az, %.split164.us.loopexit166.i ]
   %i.cq = phi i32 [ %.sroa.0.0.insert.insert.i151.us.1.i, %.split164.us.loopexit.i ], [ %i.cl, %.split164.us.loopexit166.i ]
+  %5 = phi ptr [ %i.cb, %.split164.us.loopexit.i ], [ %i.cj, %.split164.us.loopexit166.i ]
   %i.cr = phi i32 [ %.sroa.0.0.insert.insert.i151.us.i, %.split164.us.loopexit.i ], [ %i.ch, %.split164.us.loopexit166.i ] ; 2 uses
   %.us-phi.i = phi i32 [ %i.cf, %.split164.us.loopexit.i ], [ %i.cn, %.split164.us.loopexit166.i ]
   br i1 %i.ah, label %bb.ai, label %bb.ag
@@ -319,14 +320,15 @@ bs1.exit.i.i:                                     ; preds = %bb.ak, %bb.aj
   br i1 %exitcond.not.i.i, label %byteswap.exit.loopexit.i, label %.lr.ph.i.i, !llvm.loop !89
 
 byteswap.exit.loopexit.i:                         ; preds = %bs1.exit.i.i
+  %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.ag, i64 32
+  %.pre168.i = load ptr, ptr %.phi.trans.insert.i, align 8, !tbaa !30
   %.phi.trans.insert.i.a = getelementptr inbounds nuw i8, ptr %i.ag, i64 44
   %.pre168.i.a = load i32, ptr %.phi.trans.insert.i.a, align 4, !tbaa !32
   br label %byteswap.exit.i
 
 byteswap.exit.i:                                  ; preds = %byteswap.exit.loopexit.i, %.preheader.i45
   %i.dl = phi i32 [ %.pre168.i.a, %byteswap.exit.loopexit.i ], [ %i.cq, %.preheader.i45 ] ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.ag, i64 32
-  %6 = load ptr, ptr %5, align 8, !tbaa !30
+  %6 = phi ptr [ %.pre168.i, %byteswap.exit.loopexit.i ], [ %5, %.preheader.i45 ]
   %.not.i.1.i = icmp eq i32 %i.dl, 0
   br i1 %.not.i.1.i, label %.loopexit.i, label %.lr.ph.preheader.i.1.i
 

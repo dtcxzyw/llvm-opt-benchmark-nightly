@@ -204,7 +204,7 @@ _ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_E
 
 bb.hg:                                            ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i699, %_ZN7rocksdb8IOStatusaSEOS0_.exit697
   call void @llvm.lifetime.end.p0(ptr nonnull %92) #25
-  %i.ahs = load i8, ptr %43, align 8, !tbaa !150
+  %i.ahs = load i8, ptr %43, align 8, !tbaa !150  ; 2 uses
   %i.aht = icmp eq i8 %i.ahs, 0
   br i1 %i.aht, label %bb.hh, label %_ZN7rocksdb6StatusaSERKS0_.exit753
 
@@ -493,7 +493,7 @@ bb.if:                                            ; preds = %bb.ie, %bb.id
 
 bb.ig:                                            ; preds = %bb.ia, %bb.hz, %.thread12.i, %bb.hv
   call void @llvm.lifetime.end.p0(ptr nonnull %93) #25
-  %.pr1114.pre = load i8, ptr %43, align 8, !tbaa !150
+  %.pr1114.pre = load i8, ptr %43, align 8, !tbaa !150 ; 2 uses
   %i.ami = icmp eq i8 %.pr1114.pre, 0
   br i1 %i.ami, label %.thread1487, label %_ZN7rocksdb6StatusaSERKS0_.exit753
 
@@ -566,7 +566,7 @@ bb.ik:                                            ; preds = %bb.ih
 
 bb.il:                                            ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i722, %_ZN7rocksdb8IOStatusaSEOS0_.exit720
   call void @llvm.lifetime.end.p0(ptr nonnull %95) #25
-  %.pr1117.pre = load i8, ptr %43, align 8, !tbaa !150
+  %.pr1117.pre = load i8, ptr %43, align 8, !tbaa !150 ; 2 uses
   %i.ang = icmp eq i8 %.pr1117.pre, 0
   br i1 %i.ang, label %.thread1489, label %_ZN7rocksdb6StatusaSERKS0_.exit753
 
@@ -751,7 +751,7 @@ bb.ja:                                            ; preds = %bb.iw
   br label %bb.km
 
 .thread1119:                                      ; preds = %.thread1489, %_ZN7rocksdb6StatusD2Ev.exit738, %bb.iy, %bb.iv, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit734
-  %.pr1121.pr = load i8, ptr %43, align 8, !tbaa !150
+  %.pr1121.pr = load i8, ptr %43, align 8, !tbaa !150 ; 2 uses
   %i.apl = icmp ne i8 %.pr1121.pr, 0
   %.not.i743 = icmp eq ptr %43, %18
   %or.cond1150 = or i1 %.not.i743, %i.apl
@@ -800,16 +800,17 @@ _ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_E
 
 _ZNSt10unique_ptrIA_KcSt14default_deleteIS1_EED2Ev.exit.i751: ; preds = %_ZNKSt14default_deleteIA_KcEclIS0_EENSt9enable_ifIXsr14is_convertibleIPA_T_PS1_EE5valueEvE4typeEPS5_.exit.i.i750, %_ZNSt10unique_ptrIA_KcSt14default_deleteIS1_EEaSEOS4_.exit.i747, %bb.jd
   call void @llvm.lifetime.end.p0(ptr nonnull %35) #25
+  %.pre1254.pre = load i8, ptr %43, align 8, !tbaa !150
   br label %_ZN7rocksdb6StatusaSERKS0_.exit753
 
 _ZN7rocksdb6StatusaSERKS0_.exit753:               ; preds = %bb.ig, %bb.hg, %bb.il, %_ZNSt10unique_ptrIA_KcSt14default_deleteIS1_EED2Ev.exit.i751, %.thread1119
+  %.pre1254 = phi i8 [ %.pr1114.pre, %bb.ig ], [ %i.ahs, %bb.hg ], [ %.pr1117.pre, %bb.il ], [ %.pre1254.pre, %_ZNSt10unique_ptrIA_KcSt14default_deleteIS1_EED2Ev.exit.i751 ], [ %.pr1121.pr, %.thread1119 ] ; 2 uses
   %i.apv = load ptr, ptr %60, align 8, !tbaa !162 ; 5 uses
   %.not1153 = icmp eq ptr %i.apv, null
   br i1 %.not1153, label %bb.jj, label %bb.je
 
 bb.je:                                            ; preds = %_ZN7rocksdb6StatusaSERKS0_.exit753
-  %119 = load i8, ptr %43, align 8, !tbaa !150
-  %i.apw = icmp eq i8 %119, 0
+  %i.apw = icmp eq i8 %.pre1254, 0
   br i1 %i.apw, label %bb.jf, label %bb.ji
 
 bb.jf:                                            ; preds = %bb.je
@@ -865,11 +866,12 @@ _ZNKSt14default_deleteIN7rocksdb15BlobFileBuilderEEclEPS1_.exit.i.i: ; preds = %
   store ptr null, ptr %60, align 8, !tbaa !162
   call void @_ZN7rocksdb15BlobFileBuilderD1Ev(ptr noundef nonnull align 8 dead_on_return(304) dereferenceable(304) %i.apv) #25
   call void @_ZdlPvm(ptr noundef nonnull %i.apv, i64 noundef 304) #24
+  %.pre1253 = load i8, ptr %43, align 8, !tbaa !150
   br label %bb.jj
 
 bb.jj:                                            ; preds = %_ZN7rocksdb6StatusaSERKS0_.exit753, %_ZNKSt14default_deleteIN7rocksdb15BlobFileBuilderEEclEPS1_.exit.i.i
-  %120 = load i8, ptr %43, align 8, !tbaa !150
-  %i.aqg = icmp ne i8 %120, 0
+  %119 = phi i8 [ %.pre1253, %_ZNKSt14default_deleteIN7rocksdb15BlobFileBuilderEEclEPS1_.exit.i.i ], [ %.pre1254, %_ZN7rocksdb6StatusaSERKS0_.exit753 ]
+  %i.aqg = icmp ne i8 %119, 0
   %or.cond22 = or i1 %i.aaq, %i.aqg
   br i1 %or.cond22, label %bb.kk, label %bb.jk
 

@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %.outer63._crit_edge
 bb.l:                                             ; preds = %bb.k, %.outer63._crit_edge
   store ptr null, ptr @acct_gather_options_buf, align 8
   %i.ak = load i32, ptr %i.a, align 4             ; 6 uses
-  %i.al = tail call ptr @init_buf(i32 noundef %i.ak) #9 ; 2 uses
+  %i.al = tail call ptr @init_buf(i32 noundef %i.ak) #9 ; 3 uses
   store ptr %i.al, ptr @acct_gather_options_buf, align 8
   %i.am = sext i32 %i.ak to i64                   ; 5 uses
   %.not52168 = icmp eq i32 %i.ak, 0
@@ -213,9 +213,9 @@ bb.l:                                             ; preds = %bb.k, %.outer63._cr
   %i.ao = load ptr, ptr %i.an, align 8
   br label %.lr.ph121
 
-.lr.ph121:                                        ; preds = %.lr.ph121.backedge.a, %.lr.ph121.preheader
-  %.0.ph171 = phi ptr [ %i.ao, %.lr.ph121.preheader ], [ %i.bt, %.lr.ph121.backedge.a ] ; 5 uses
-  %.037.ph169 = phi i64 [ %i.am, %.lr.ph121.preheader ], [ %i.bu, %.lr.ph121.backedge.a ] ; 6 uses
+.lr.ph121:                                        ; preds = %.lr.ph121.backedge, %.lr.ph121.preheader
+  %.0.ph171 = phi ptr [ %i.ao, %.lr.ph121.preheader ], [ %i.bt, %.lr.ph121.backedge ] ; 5 uses
+  %.037.ph169 = phi i64 [ %i.am, %.lr.ph121.preheader ], [ %i.bu, %.lr.ph121.backedge ] ; 6 uses
   %i.ap = icmp eq i64 %.037.ph169, %i.am
   br i1 %i.ap, label %.lr.ph121.split.split, label %.lr.ph121.split.us.split
 
@@ -325,22 +325,26 @@ bb.s:                                             ; preds = %.split130.us
   %i.bt = getelementptr inbounds nuw i8, ptr %.0.ph171, i64 %i.bs
   %i.bu = sub i64 %.037.ph169, %i.bs              ; 3 uses
   %.not53 = icmp eq i64 %i.bu, 0
-  br i1 %.not53, label %.outer._crit_edge, label %bb.t
+  br i1 %.not53, label %.lr.ph121.backedge.a, label %bb.t
 
 bb.t:                                             ; preds = %.split127.us
   %i.bv = tail call i32 @get_log_level() #9
   %i.bw = icmp sgt i32 %i.bv, 6
-  br i1 %i.bw, label %bb.u, label %.lr.ph121.backedge.a
+  br i1 %i.bw, label %bb.u, label %.lr.ph121.backedge
 
 bb.u:                                             ; preds = %bb.t
   tail call void (i32, ptr, ...) @log_var(i32 noundef 7, ptr noundef nonnull @.str.12, ptr noundef nonnull @.str, i32 noundef 194, ptr noundef nonnull @__func__.acct_gather_read_conf, i64 noundef %i.bu, i32 noundef %i.ak) #9
-  br label %.lr.ph121.backedge.a
+  br label %.lr.ph121.backedge
 
-.lr.ph121.backedge.a:                             ; preds = %bb.u, %bb.t
+.lr.ph121.backedge:                               ; preds = %bb.u, %bb.t
   br label %.lr.ph121, !llvm.loop !14
 
-.outer._crit_edge:                                ; preds = %.split127.us, %bb.l
-  %1 = load ptr, ptr @acct_gather_options_buf, align 8
+.lr.ph121.backedge.a:                             ; preds = %.split127.us
+  %.pre = load ptr, ptr @acct_gather_options_buf, align 8
+  br label %.outer._crit_edge
+
+.outer._crit_edge:                                ; preds = %.lr.ph121.backedge.a, %bb.l
+  %1 = phi ptr [ %.pre, %.lr.ph121.backedge.a ], [ %i.al, %bb.l ]
   %i.bx = tail call ptr @s_p_unpack_hashtbl(ptr noundef %1) #9 ; 3 uses
   %.not54 = icmp eq ptr %i.bx, null
   br i1 %.not54, label %.thread, label %bb.v

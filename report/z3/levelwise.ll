@@ -204,8 +204,8 @@ _ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7ma
   br label %_ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEE4sizeEv.exit.thread
 
 _ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEE4sizeEv.exit.thread: ; preds = %_ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEE4sizeEv.exit.thread.lr.ph, %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit
+  %4 = phi ptr [ %i.l, %_ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEE4sizeEv.exit.thread.lr.ph ], [ %5, %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit ] ; 6 uses
   %indvars.iv = phi i64 [ 0, %_ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEE4sizeEv.exit.thread.lr.ph ], [ %indvars.iv.next, %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit ] ; 3 uses
-  %4 = phi ptr [ %i.l, %_ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEE4sizeEv.exit.thread.lr.ph ], [ %5, %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit ] ; 5 uses
   %i.p = getelementptr inbounds i8, ptr %4, i64 -4
   %i.q = load i32, ptr %i.p, align 4, !tbaa !123  ; 2 uses
   %i.r = zext i32 %i.q to i64                     ; 2 uses
@@ -309,7 +309,11 @@ bb.m:                                             ; preds = %_Z8is_constRK7obj_r
 
 bb.n:                                             ; preds = %_Z8is_constRK7obj_refIN10polynomial10polynomialENS0_7managerEE.exit, %_Z7is_zeroRK7obj_refIN10polynomial10polynomialENS0_7managerEE.exit, %bb.m
   invoke void @_ZN10polynomial7manager7dec_refEPNS_10polynomialE(ptr noundef nonnull align 8 dereferenceable(8) %i.ai, ptr noundef nonnull %i.ah)
-          to label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit unwind label %bb.o
+          to label %._ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit_crit_edge31 unwind label %bb.o
+
+._ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit_crit_edge31: ; preds = %bb.n
+  %.pre = load ptr, ptr %i.i, align 8, !tbaa !122
+  br label %_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit
 
 bb.o:                                             ; preds = %bb.n
   %i.ao = landingpad { ptr, i32 }
@@ -318,10 +322,10 @@ bb.o:                                             ; preds = %bb.n
   call void @__clang_call_terminate(ptr %i.ap) #22
   unreachable
 
-_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit: ; preds = %bb.h, %bb.n
+_ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit: ; preds = %._ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit_crit_edge31, %bb.h
+  %5 = phi ptr [ %.pre, %._ZN7obj_refIN10polynomial10polynomialENS0_7managerEED2Ev.exit_crit_edge31 ], [ %4, %bb.h ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #21
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
-  %5 = load ptr, ptr %i.i, align 8, !tbaa !122    ; 2 uses
   %i.aq = icmp eq ptr %5, null
   br i1 %i.aq, label %_ZN15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEED2Ev.exit, label %_ZNK15ref_vector_coreIN10polynomial10polynomialE19ref_manager_wrapperIS1_NS0_7managerEEE4sizeEv.exit.thread, !llvm.loop !236
 

@@ -33,15 +33,15 @@ _ZN11CStringBaseIwEC2Ev.exit:                     ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 0, ptr %i.g, align 8
   %i.h = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znam(i64 noundef 16) #4 ; 5 uses
+  %.pre = load i32, ptr %i.b, align 8, !tbaa !12  ; 3 uses
   store ptr %i.h, ptr %0, align 8, !tbaa !15
   store i32 0, ptr %i.h, align 4, !tbaa !17
   store i32 4, ptr %i.f, align 4, !tbaa !18
-  %3 = load i32, ptr %i.b, align 8, !tbaa !12     ; 3 uses
-  %.not.i = icmp slt i32 %3, 4
+  %.not.i = icmp slt i32 %.pre, 4
   br i1 %.not.i, label %_ZN11CStringBaseIwE9GetBufferEi.exit, label %bb.c
 
 bb.c:                                             ; preds = %_ZN11CStringBaseIwEC2Ev.exit
-  %i.i = add nuw nsw i32 %3, 1                    ; 2 uses
+  %i.i = add nuw nsw i32 %.pre, 1                 ; 2 uses
   %i.j = zext nneg i32 %i.i to i64
   %i.k = shl nuw nsw i64 %i.j, 2
   %i.l = invoke noalias noundef nonnull ptr @_Znam(i64 noundef %i.k) #4
@@ -56,7 +56,7 @@ bb.d:                                             ; preds = %bb.c
   br label %_ZN11CStringBaseIwE9GetBufferEi.exit
 
 _ZN11CStringBaseIwE9GetBufferEi.exit:             ; preds = %bb.d, %_ZN11CStringBaseIwEC2Ev.exit
-  %i.m = phi i32 [ %.pre.a, %bb.d ], [ %3, %_ZN11CStringBaseIwEC2Ev.exit ]
+  %i.m = phi i32 [ %.pre.a, %bb.d ], [ %.pre, %_ZN11CStringBaseIwEC2Ev.exit ]
   %i.n = phi ptr [ %i.l, %bb.d ], [ %i.h, %_ZN11CStringBaseIwEC2Ev.exit ] ; 3 uses
   %i.o = load ptr, ptr %1, align 8, !tbaa !19
   %i.p = add nsw i32 %i.m, 1
@@ -82,17 +82,18 @@ _ZN11CStringBaseIwED2Ev.exit31:                   ; preds = %_ZN11CStringBaseIwE
   store i32 %i.s, ptr %i.e, align 8, !tbaa !20
   br label %.loopexit
 
-_ZN11CStringBaseIwEC2Ev.exit43:                   ; preds = %bb.a, %bb.b, %.critedge
+_ZN11CStringBaseIwEC2Ev.exit43:                   ; preds = %.critedge, %bb.b, %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 0, ptr %i.x, align 8
   %i.y = tail call noalias noundef nonnull dereferenceable(16) ptr @_Znam(i64 noundef 16) #4 ; 2 uses
-  %i.z = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %.pre48 = load i32, ptr %i.z, align 8, !tbaa !12
   store ptr %i.y, ptr %0, align 8, !tbaa !15
   store i32 0, ptr %i.y, align 4, !tbaa !17
-  store i32 4, ptr %i.z, align 4, !tbaa !18
-  %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %4 = load i32, ptr %i.aa, align 8, !tbaa !12
-  %i.ab = icmp sgt i32 %4, 0
+  store i32 4, ptr %3, align 4, !tbaa !18
+  %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.ab = icmp sgt i32 %.pre48, 0
   br i1 %i.ab, label %.lr.ph, label %.loopexit
 
 bb.f:                                             ; preds = %.lr.ph
@@ -272,11 +273,11 @@ _ZN11CStringBaseIcEC2Ev.exit:                     ; preds = %bb.b
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 0, ptr %i.g, align 8
   %i.h = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znam(i64 noundef 4) #4 ; 5 uses
+  %.pre = load i32, ptr %i.b, align 8, !tbaa !20
   store ptr %i.h, ptr %0, align 8, !tbaa !19
   store i8 0, ptr %i.h, align 1, !tbaa !21
   store i32 4, ptr %i.f, align 4, !tbaa !25
-  %3 = load i32, ptr %i.b, align 8, !tbaa !20
-  %i.i = mul nsw i32 %3, 6                        ; 2 uses
+  %i.i = mul nsw i32 %.pre, 6                     ; 2 uses
   %i.j = or disjoint i32 %i.i, 1                  ; 2 uses
   %.not.i = icmp slt i32 %i.j, 4
   br i1 %.not.i, label %_ZN11CStringBaseIcE9GetBufferEi.exit, label %bb.c
@@ -319,17 +320,18 @@ _ZN11CStringBaseIcED2Ev.exit34:                   ; preds = %_ZN11CStringBaseIcE
   store i32 %i.r, ptr %i.e, align 8, !tbaa !12
   br label %.loopexit
 
-_ZN11CStringBaseIcEC2Ev.exit46:                   ; preds = %bb.a, %bb.b, %.critedge
+_ZN11CStringBaseIcEC2Ev.exit46:                   ; preds = %.critedge, %bb.b, %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 0, ptr %i.w, align 8
   %i.x = tail call noalias noundef nonnull dereferenceable(4) ptr @_Znam(i64 noundef 4) #4 ; 2 uses
-  %i.y = getelementptr inbounds nuw i8, ptr %0, i64 12
+  %i.y = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %.pre50 = load i32, ptr %i.y, align 8, !tbaa !20
   store ptr %i.x, ptr %0, align 8, !tbaa !19
   store i8 0, ptr %i.x, align 1, !tbaa !21
-  store i32 4, ptr %i.y, align 4, !tbaa !25
-  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
-  %4 = load i32, ptr %i.z, align 8, !tbaa !20
-  %i.aa = icmp sgt i32 %4, 0
+  store i32 4, ptr %3, align 4, !tbaa !25
+  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %i.aa = icmp sgt i32 %.pre50, 0
   br i1 %i.aa, label %.lr.ph, label %.loopexit
 
 bb.f:                                             ; preds = %.lr.ph

@@ -204,17 +204,18 @@ bb.j:                                             ; preds = %_ZN4llvm11raw_ostre
 
 bb.k:                                             ; preds = %bb.j
   %i.aq = tail call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %1, ptr noundef nonnull @.str.1, i64 noundef 2) #16 ; 0 uses
+  %.pre26 = load ptr, ptr %i.c, align 8, !tbaa !325
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit17
 
 bb.l:                                             ; preds = %bb.j
   store i16 8236, ptr %i.al, align 1
   %i.ar = load ptr, ptr %i.c, align 8, !tbaa !325
-  %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 2
+  %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 2 ; 2 uses
   store ptr %i.as, ptr %i.c, align 8, !tbaa !325
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit17
 
 _ZN4llvm11raw_ostreamlsEPKc.exit17:               ; preds = %bb.l, %bb.k
-  %2 = load ptr, ptr %i.c, align 8, !tbaa !325    ; 3 uses
+  %2 = phi ptr [ %.pre26, %bb.k ], [ %i.as, %bb.l ] ; 3 uses
   %i.at = load ptr, ptr %i.a, align 8, !tbaa !324
   %.not.i = icmp ult ptr %2, %i.at
   br i1 %.not.i, label %bb.n, label %bb.m

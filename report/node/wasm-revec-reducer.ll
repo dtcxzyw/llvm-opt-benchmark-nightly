@@ -205,7 +205,7 @@ _ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAlloca
   br label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph96, %.critedge.backedge
-  %i.aa = phi ptr [ %i.s, %.lr.ph96 ], [ %i.bx, %.critedge.backedge ] ; 3 uses
+  %i.aa = phi ptr [ %i.s, %.lr.ph96 ], [ %5, %.critedge.backedge ] ; 3 uses
   %.sroa.017.0.copyload = load i32, ptr %i.aa, align 4
   %i.ab = load ptr, ptr %0, align 8, !nonnull !151, !align !155
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 8
@@ -254,7 +254,7 @@ _ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAlloca
   br label %_ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE9pop_frontEv.exit
 
 _ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE9pop_frontEv.exit: ; preds = %bb.i, %_ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE16_M_pop_front_auxEv.exit.i
-  %storemerge.i = phi ptr [ %i.ak, %bb.i ], [ %i.at, %_ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE16_M_pop_front_auxEv.exit.i ]
+  %storemerge.i = phi ptr [ %i.ak, %bb.i ], [ %i.at, %_ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE16_M_pop_front_auxEv.exit.i ] ; 2 uses
   store ptr %storemerge.i, ptr %i.r, align 8
   %i.av = load i8, ptr %i.ah, align 4
   %i.aw = zext i8 %i.av to i64
@@ -319,17 +319,21 @@ select.unfold:                                    ; preds = %bb.q, %bb.p
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #21
   br label %bb.r
 
-.critedge.backedge:                               ; preds = %bb.r, %_ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE9pop_frontEv.exit
-  %5 = load ptr, ptr %i.j, align 8
-  %i.bx = load ptr, ptr %i.r, align 8             ; 2 uses
-  %.not97 = icmp eq ptr %5, %i.bx
+.critedge.backedge.loopexit:                      ; preds = %bb.r
+  %.pre98 = load ptr, ptr %i.r, align 8
+  br label %.critedge.backedge
+
+.critedge.backedge:                               ; preds = %.critedge.backedge.loopexit, %_ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE9pop_frontEv.exit
+  %5 = phi ptr [ %storemerge.i, %_ZNSt5dequeIN2v88internal8compiler10turboshaft7OpIndexENS1_22RecyclingZoneAllocatorIS4_EEE9pop_frontEv.exit ], [ %.pre98, %.critedge.backedge.loopexit ] ; 2 uses
+  %i.bx = load ptr, ptr %i.j, align 8
+  %.not97 = icmp eq ptr %i.bx, %5
   br i1 %.not97, label %.critedge._crit_edge, label %bb.h
 
 bb.r:                                             ; preds = %select.unfold, %bb.m
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21
   %i.by = getelementptr inbounds nuw i8, ptr %.05194, i64 4 ; 2 uses
   %.not.not = icmp eq ptr %i.by, %i.bd
-  br i1 %.not.not, label %.critedge.backedge, label %.lr.ph
+  br i1 %.not.not, label %.critedge.backedge.loopexit, label %.lr.ph
 
 .loopexit:                                        ; preds = %bb.n, %.lr.ph
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21

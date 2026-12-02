@@ -204,7 +204,7 @@ begin_hunk_0_@_ZN5boost5beast17multi_buffer_test11testMembersEv:_ZNK5boost5beast
   %i.by = alloca i8, align 1                      ; 5 uses
   %150 = alloca %"class.boost::beast::basic_multi_buffer<std::allocator<char>>::subrange", align 8 ; 4 uses
   %i.bz = alloca i8, align 1                      ; 5 uses
-  %151 = alloca %"class.boost::beast::basic_multi_buffer", align 8 ; 19 uses
+  %151 = alloca %"class.boost::beast::basic_multi_buffer", align 8 ; 20 uses
   %152 = alloca %"class.boost::beast::basic_multi_buffer<std::allocator<char>>::subrange", align 8 ; 4 uses
   %153 = alloca %"class.boost::beast::basic_multi_buffer<std::allocator<char>>::subrange", align 8 ; 4 uses
   %i.ca = alloca i8, align 1                      ; 5 uses
@@ -607,7 +607,7 @@ bb.bkk:                                           ; preds = %.lr.ph.i1596
   %i.hus = phi i64 [ %.pre31.i1615, %.lr.ph.i1596 ], [ %i.hun, %.peel.next.i1601 ]
   %.lcssa25.i1610 = phi i64 [ %.pre.i1613, %.lr.ph.i1596 ], [ 0, %.peel.next.i1601 ]
   %.020.lcssa.i1611 = phi i64 [ %i.hua, %.lr.ph.i1596 ], [ %.020.i1602, %.peel.next.i1601 ] ; 2 uses
-  %i.hut = add i64 %.020.lcssa.i1611, %.lcssa25.i1610
+  %i.hut = add i64 %.020.lcssa.i1611, %.lcssa25.i1610 ; 2 uses
   store i64 %i.hut, ptr %.phi.trans.insert.i1595, align 8, !tbaa !161
   %i.huu = add i64 %.020.lcssa.i1611, %i.hus      ; 2 uses
   store i64 %i.huu, ptr %i.hsb, align 8, !tbaa !160
@@ -630,7 +630,7 @@ bb.bkl:                                           ; preds = %.peel.next.i1601
   %i.hvb = load i64, ptr %i.hva, align 8, !tbaa !163
   %i.hvc = sub i64 %i.hvb, %i.huz
   %.sroa.speculated.i1608 = call i64 @llvm.umin.i64(i64 %i.hvc, i64 %.0.lcssa.i1606) ; 2 uses
-  %i.hvd = add i64 %.sroa.speculated.i1608, %i.huz ; 2 uses
+  %i.hvd = add i64 %.sroa.speculated.i1608, %i.huz ; 3 uses
   store i64 %i.hvd, ptr %.phi.trans.insert.i1595, align 8, !tbaa !161
   %i.hve = add i64 %.sroa.speculated.i1608, %i.huy ; 3 uses
   store i64 %i.hve, ptr %i.hsb, align 8, !tbaa !160
@@ -646,6 +646,7 @@ bb.bkm:                                           ; preds = %._crit_edge.i1605
   br label %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616
 
 _ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616: ; preds = %.thread.i1609, %._crit_edge.i1605, %bb.bkm
+  %209 = phi i64 [ %i.hut, %.thread.i1609 ], [ %i.hvd, %._crit_edge.i1605 ], [ 0, %bb.bkm ]
   %i.hvj = phi ptr [ %i.hur, %.thread.i1609 ], [ %.lcssa.i1607, %._crit_edge.i1605 ], [ %i.hvi, %bb.bkm ] ; 2 uses
   %i.hvk = phi i64 [ %i.huu, %.thread.i1609 ], [ %i.hve, %._crit_edge.i1605 ], [ %i.hve, %bb.bkm ] ; 4 uses
   %i.hvl = icmp eq ptr %i.hvj, %i.hry
@@ -655,20 +656,25 @@ _ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687: ; preds
   %i.hvm = load i64, ptr %i.hsb, align 8, !tbaa !160 ; 4 uses
   %i.hvn = load ptr, ptr %i.hsa, align 8, !tbaa !159 ; 2 uses
   %i.hvo = icmp eq ptr %i.hvn, %i.hry
-  br i1 %i.hvo, label %_ZNK5boost5beast18basic_multi_bufferISaIcEE8capacityEv.exit1624.thread3688, label %bb.bkn
+  br i1 %i.hvo, label %_ZNK5boost5beast18basic_multi_bufferISaIcEE8capacityEv.exit1624.thread3688, label %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687._crit_edge
+
+_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687._crit_edge: ; preds = %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %151, i64 48
+  %.pre4773 = load i64, ptr %.phi.trans.insert, align 8, !tbaa !161
+  br label %bb.bkn
 
 _ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread: ; preds = %bb.bki
   %i.hvp = load i64, ptr %i.hsb, align 8, !tbaa !160 ; 3 uses
   br label %_ZNK5boost5beast18basic_multi_bufferISaIcEE8capacityEv.exit1624.thread3688
 
-bb.bkn:                                           ; preds = %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616
-  %i.hvq = phi ptr [ %i.hvn, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687 ], [ %i.hvj, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616 ] ; 4 uses
-  %i.hvr = phi i64 [ %i.hvm, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687 ], [ %i.hvk, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616 ] ; 9 uses
+bb.bkn:                                           ; preds = %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687._crit_edge, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616
+  %210 = phi i64 [ %.pre4773, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687._crit_edge ], [ %209, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616 ]
+  %i.hvq = phi ptr [ %i.hvn, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687._crit_edge ], [ %i.hvj, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616 ] ; 4 uses
+  %i.hvr = phi i64 [ %i.hvm, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616.thread3687._crit_edge ], [ %i.hvk, %_ZN5boost5beast18basic_multi_bufferISaIcEE6commitEm.exit1616 ] ; 9 uses
   %i.hvs = getelementptr inbounds nuw i8, ptr %i.hvq, i64 16
-  %i.hvt = load i64, ptr %i.hvs, align 8, !tbaa !150
+  %i.hvt = load i64, ptr %i.hvs, align 8, !tbaa !150 ; 2 uses
   %i.hvu = getelementptr inbounds nuw i8, ptr %151, i64 48 ; 4 uses
-  %209 = load i64, ptr %i.hvu, align 8, !tbaa !161 ; 3 uses
-  %i.hvv = sub i64 %i.hvt, %209                   ; 5 uses
+  %i.hvv = sub i64 %i.hvt, %210                   ; 2 uses
   %i.hvw = load ptr, ptr %i.hvq, align 8, !tbaa !142 ; 6 uses
   %.not12.i1617 = icmp eq ptr %i.hvw, %i.hry
   br i1 %.not12.i1617, label %_ZNK5boost5beast18basic_multi_bufferISaIcEE8capacityEv.exit1624.thread, label %.lr.ph.i1618
@@ -691,16 +697,18 @@ _ZNK5boost5beast18basic_multi_bufferISaIcEE8capacityEv.exit1624.thread: ; preds 
 bb.bko:                                           ; preds = %_ZNK5boost5beast18basic_multi_bufferISaIcEE8capacityEv.exit1624.thread
   %i.hwd = load ptr, ptr %i.hrz, align 8, !tbaa !143 ; 3 uses
   %.not1419.i1626 = icmp eq ptr %i.hvq, %i.hwd
+  %.pre.i1645 = load i64, ptr %i.hvu, align 8, !tbaa !161 ; 3 uses
   br i1 %.not1419.i1626, label %._crit_edge.i1637, label %.lr.ph.i1628
 
 .lr.ph.i1628:                                     ; preds = %bb.bko
-  %.not.peel.i1631 = icmp ugt i64 %i.hvv, 1
+  %211 = sub i64 %i.hvt, %.pre.i1645              ; 3 uses
+  %.not.peel.i1631 = icmp ugt i64 %211, 1
   br i1 %.not.peel.i1631, label %.thread.i1641, label %bb.bkp
 
 bb.bkp:                                           ; preds = %.lr.ph.i1628
   store ptr %i.hvw, ptr %i.hsa, align 8, !tbaa !159
-  %i.hwe = sub nuw nsw i64 1, %i.hvv              ; 2 uses
-  %i.hwf = add i64 %i.hvv, %i.hvr                 ; 2 uses
+  %i.hwe = sub nuw nsw i64 1, %211                ; 2 uses
+  %i.hwf = add i64 %211, %i.hvr                   ; 2 uses
   %.not14.peel.i1632 = icmp eq ptr %i.hvw, %i.hwd
   br i1 %.not14.peel.i1632, label %._crit_edge.i1637, label %.peel.next.i1633
 
@@ -715,7 +723,7 @@ bb.bkp:                                           ; preds = %.lr.ph.i1628
 
 .thread.i1641:                                    ; preds = %.peel.next.i1633, %.lr.ph.i1628
   %i.hwk = phi i64 [ %i.hvr, %.lr.ph.i1628 ], [ %i.hwg, %.peel.next.i1633 ]
-  %.lcssa25.i1642 = phi i64 [ %209, %.lr.ph.i1628 ], [ 0, %.peel.next.i1633 ]
+  %.lcssa25.i1642 = phi i64 [ %.pre.i1645, %.lr.ph.i1628 ], [ 0, %.peel.next.i1633 ]
   %.020.lcssa.i1643 = phi i64 [ 1, %.lr.ph.i1628 ], [ %.020.i1634, %.peel.next.i1633 ] ; 2 uses
   %i.hwl = add i64 %.020.lcssa.i1643, %.lcssa25.i1642
   store i64 %i.hwl, ptr %i.hvu, align 8, !tbaa !161
@@ -733,7 +741,7 @@ bb.bkq:                                           ; preds = %.peel.next.i1633
 
 ._crit_edge.i1637:                                ; preds = %bb.bkq, %bb.bko, %bb.bkp
   %i.hwq = phi i64 [ %i.hvr, %bb.bko ], [ %i.hwf, %bb.bkp ], [ %i.hwp, %bb.bkq ]
-  %i.hwr = phi i64 [ %209, %bb.bko ], [ 0, %bb.bkp ], [ 0, %bb.bkq ] ; 2 uses
+  %i.hwr = phi i64 [ %.pre.i1645, %bb.bko ], [ 0, %bb.bkp ], [ 0, %bb.bkq ] ; 2 uses
   %.0.lcssa.i1638 = phi i64 [ 1, %bb.bko ], [ %i.hwe, %bb.bkp ], [ %i.hwo, %bb.bkq ]
   %.lcssa.i1639 = phi ptr [ %i.hvq, %bb.bko ], [ %i.hvw, %bb.bkp ], [ %i.hwn, %bb.bkq ] ; 2 uses
   %i.hws = getelementptr inbounds nuw i8, ptr %151, i64 56

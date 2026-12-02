@@ -204,7 +204,7 @@ _kmalloc_array_node_noprof.exit139:               ; preds = %xhci_find_next_ext_
   %i.dq = getelementptr i8, ptr %0, i64 624       ; 2 uses
   %i.dr = getelementptr i8, ptr %0, i64 68
   %i.ds = getelementptr i8, ptr %0, i64 608       ; 2 uses
-  %i.dt = getelementptr i8, ptr %0, i64 472
+  %i.dt = getelementptr i8, ptr %0, i64 472       ; 2 uses
   %i.du = getelementptr i8, ptr %0, i64 544
   br label %bb.j
 
@@ -519,7 +519,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj, %bb.
   br i1 %exitcond.not.i, label %xhci_add_in_port.exit, label %bb.ag, !llvm.loop !89
 
 xhci_add_in_port.exit:                            ; preds = %bb.al, %bb.m, %bb.n, %bb.o, %bb.p, %bb.af
-  %i.iz = load i32, ptr %i.dt, align 8
+  %i.iz = load i32, ptr %i.dt, align 8            ; 2 uses
   %i.ja = load i32, ptr %i.du, align 8
   %i.jb = add i32 %i.ja, %i.iz
   %i.jc = load i8, ptr %i.c, align 1
@@ -535,13 +535,13 @@ bb.am:                                            ; preds = %xhci_add_in_port.ex
 bb.an:                                            ; preds = %bb.am
   %i.jg = tail call i32 asm sideeffect "movl $1,$0", "=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.cb) #18, !srcloc !25 ; 2 uses
   %i.jh = icmp eq i32 %i.jg, -1
-  br i1 %i.jh, label %xhci_add_in_port.exit._crit_edge, label %bb.ao
+  br i1 %i.jh, label %xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
   %i.ji = lshr i32 %i.jg, 14
   %i.jj = and i32 %i.ji, 262140                   ; 2 uses
   %.not.i151 = icmp eq i32 %i.jj, 0
-  br i1 %.not.i151, label %xhci_add_in_port.exit._crit_edge, label %.preheader
+  br i1 %.not.i151, label %xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge, label %.preheader
 
 .preheader:                                       ; preds = %bb.ao, %bb.am
   %.1.i146.ph = phi i32 [ %.1177, %bb.am ], [ %i.jj, %bb.ao ]
@@ -553,7 +553,7 @@ bb.ap:                                            ; preds = %.preheader, %bb.ar
   %i.jl = getelementptr i8, ptr %i.ca, i64 %i.jk
   %i.jm = tail call i32 asm sideeffect "movl $1,$0", "=r,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.jl) #18, !srcloc !25 ; 3 uses
   %i.jn = icmp eq i32 %i.jm, -1
-  br i1 %i.jn, label %xhci_add_in_port.exit._crit_edge, label %bb.aq
+  br i1 %i.jn, label %xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge, label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap
   %.not27.i147 = icmp ne i32 %.1.i146, %.1177
@@ -568,16 +568,19 @@ bb.ar:                                            ; preds = %bb.aq
   %i.js = shl nuw nsw i32 %i.jr, 2
   %i.jt = add i32 %i.js, %.1.i146
   %.not28.i149 = icmp eq i32 %i.jr, 0
-  br i1 %.not28.i149, label %xhci_add_in_port.exit._crit_edge, label %bb.ap, !llvm.loop !85
+  br i1 %.not28.i149, label %xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge, label %bb.ap, !llvm.loop !85
 
 xhci_find_next_ext_cap.exit152:                   ; preds = %bb.aq
   %.not105 = icmp eq i32 %.1.i146, 0
-  br i1 %.not105, label %xhci_add_in_port.exit._crit_edge, label %bb.j, !llvm.loop !90
+  br i1 %.not105, label %xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge, label %bb.j, !llvm.loop !90
 
-xhci_add_in_port.exit._crit_edge:                 ; preds = %bb.ao, %bb.an, %xhci_find_next_ext_cap.exit152, %xhci_add_in_port.exit, %bb.ap, %bb.ar
-  %2 = getelementptr i8, ptr %0, i64 472
-  %3 = load i32, ptr %2, align 8                  ; 2 uses
-  %i.ju = icmp eq i32 %3, 0
+xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge: ; preds = %bb.ao, %bb.an, %xhci_find_next_ext_cap.exit152, %bb.ap, %bb.ar
+  %.pre.pre = load i32, ptr %i.dt, align 8
+  br label %xhci_add_in_port.exit._crit_edge, !llvm.loop !90
+
+xhci_add_in_port.exit._crit_edge:                 ; preds = %xhci_add_in_port.exit, %xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge
+  %.pre = phi i32 [ %.pre.pre, %xhci_find_next_ext_cap.exit152.xhci_add_in_port.exit._crit_edge.loopexit_crit_edge ], [ %i.iz, %xhci_add_in_port.exit ] ; 2 uses
+  %i.ju = icmp eq i32 %.pre, 0
   %i.jv = getelementptr i8, ptr %0, i64 544
   %i.jw = load i32, ptr %i.jv, align 8            ; 2 uses
   %i.jx = icmp eq i32 %i.jw, 0
@@ -593,7 +596,7 @@ bb.as:                                            ; preds = %xhci_add_in_port.ex
 xhci_add_in_port.exit._crit_edge._crit_edge:      ; preds = %xhci_add_in_port.exit._crit_edge
   %i.jz = getelementptr i8, ptr %0, i64 464
   %i.ka = getelementptr i8, ptr %0, i64 536
-  tail call void (ptr, ptr, ptr, ...) @xhci_dbg_trace(ptr noundef %0, ptr noundef @trace_xhci_dbg_init, ptr noundef @.str.37, i32 noundef %3, i32 noundef %i.jw) #19
+  tail call void (ptr, ptr, ptr, ...) @xhci_dbg_trace(ptr noundef %0, ptr noundef @trace_xhci_dbg_init, ptr noundef @.str.37, i32 noundef %.pre, i32 noundef %i.jw) #19
   tail call fastcc void @xhci_create_rhub_port_array(ptr noundef %0, ptr noundef %i.jz, i32 noundef 31, i32 noundef %1) #21, !srcloc !92
   tail call fastcc void @xhci_create_rhub_port_array(ptr noundef %0, ptr noundef %i.ka, i32 noundef 15, i32 noundef %1) #21, !srcloc !93
   br label %bb.at

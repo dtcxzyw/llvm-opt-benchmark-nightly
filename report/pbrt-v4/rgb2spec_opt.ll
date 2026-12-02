@@ -205,20 +205,19 @@ bb.a:
   %i.a = alloca [3 x double], align 16            ; 6 uses
   %i.b = alloca [3 x double], align 16            ; 5 uses
   %i.c = alloca [3 x double], align 16            ; 5 uses
-  %i.d = alloca [3 x ptr], align 16               ; 12 uses
+  %i.d = alloca [3 x ptr], align 16               ; 11 uses
   %i.e = alloca [3 x double], align 16            ; 9 uses
   %i.f = alloca [4 x i32], align 16               ; 9 uses
   %i.g = icmp sgt i32 %2, 0
   br i1 %i.g, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 6 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 3 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 7 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 5 uses
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.k = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 4 uses
   %i.l = getelementptr inbounds nuw i8, ptr %i.f, i64 4 ; 4 uses
   %i.m = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.e, i64 16
   br label %.lr.ph.i
 
@@ -258,7 +257,7 @@ bb.a:
 .loopexit.i:                                      ; preds = %bb.d, %bb.e
   %i.y = load ptr, ptr %i.d, align 16, !tbaa !20  ; 4 uses
   %i.z = load double, ptr %i.y, align 8, !tbaa !13
-  %i.aa = load ptr, ptr %i.h, align 8, !tbaa !20  ; 5 uses
+  %i.aa = load ptr, ptr %i.h, align 8, !tbaa !20  ; 4 uses
   %i.ab = load double, ptr %i.aa, align 8, !tbaa !13
   %i.ac = fdiv double %i.ab, %i.z                 ; 3 uses
   store double %i.ac, ptr %i.aa, align 8, !tbaa !13
@@ -310,26 +309,26 @@ bb.c:                                             ; preds = %bb.b
   %i.bi = load <2 x i32>, ptr %i.l, align 4, !tbaa !14
   %i.bj = shufflevector <2 x i32> %i.bi, <2 x i32> poison, <2 x i32> <i32 1, i32 0>
   store <2 x i32> %i.bj, ptr %i.l, align 4, !tbaa !14
-  %4 = load ptr, ptr %3, align 16, !tbaa !20
-  store ptr %4, ptr %i.h, align 8, !tbaa !20
-  store ptr %i.aa, ptr %3, align 16, !tbaa !20
+  %3 = load <2 x ptr>, ptr %i.h, align 8, !tbaa !20
+  %4 = shufflevector <2 x ptr> %3, <2 x ptr> poison, <2 x i32> <i32 1, i32 0>
+  store <2 x ptr> %4, ptr %i.h, align 8, !tbaa !20
   br label %.loopexit.i.1
 
 .loopexit.i.1:                                    ; preds = %bb.c, %bb.b
   %i.bk = load ptr, ptr %i.h, align 8, !tbaa !20  ; 2 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 8
   %i.bm = load double, ptr %i.bl, align 8, !tbaa !13
-  %i.bn = load ptr, ptr %i.i, align 16, !tbaa !20 ; 3 uses
+  %i.bn = load ptr, ptr %i.i, align 16, !tbaa !20 ; 2 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bn, i64 8 ; 2 uses
   %i.bp = load double, ptr %i.bo, align 8, !tbaa !13
-  %i.bq = fdiv double %i.bp, %i.bm                ; 3 uses
+  %i.bq = fdiv double %i.bp, %i.bm                ; 2 uses
   store double %i.bq, ptr %i.bo, align 8, !tbaa !13
   %i.br = getelementptr inbounds nuw i8, ptr %i.bk, i64 16
   %i.bs = load double, ptr %i.br, align 8, !tbaa !13
   %i.bt = fmul double %i.bq, %i.bs
   %i.bu = getelementptr inbounds nuw i8, ptr %i.bn, i64 16 ; 2 uses
   %i.bv = load double, ptr %i.bu, align 8, !tbaa !13
-  %i.bw = fsub double %i.bv, %i.bt                ; 4 uses
+  %i.bw = fsub double %i.bv, %i.bt                ; 3 uses
   store double %i.bw, ptr %i.bu, align 8, !tbaa !13
   %i.bx = call double @llvm.fabs.f64(double %i.bw)
   %i.by = fcmp ueq double %i.bw, 0.000000e+00
@@ -413,12 +412,18 @@ bb.h:                                             ; preds = %bb.f
   %i.dr = sext i32 %i.dq to i64
   %i.ds = getelementptr inbounds [8 x i8], ptr %i.e, i64 %i.dr
   %i.dt = load double, ptr %i.ds, align 8, !tbaa !13
-  %i.du = load double, ptr %i.bn, align 8, !tbaa !13
+  %5 = load ptr, ptr %i.i, align 16, !tbaa !20    ; 2 uses
+  %i.du = load double, ptr %5, align 8, !tbaa !13
   %i.dv = fmul double %i.du, %i.dh
   %i.dw = fsub double %i.dt, %i.dv
-  %i.dx = fmul double %i.bq, %i.dp
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %7 = load double, ptr %6, align 8, !tbaa !13
+  %i.dx = fmul double %7, %i.dp
   %i.dy = fsub double %i.dw, %i.dx
-  %i.dz = fdiv double %i.dy, %i.bw                ; 3 uses
+  %.pre68.i = load ptr, ptr %i.i, align 16, !tbaa !20
+  %8 = getelementptr inbounds nuw i8, ptr %.pre68.i, i64 16
+  %9 = load double, ptr %8, align 8, !tbaa !13
+  %i.dz = fdiv double %i.dy, %9                   ; 3 uses
   %i.ea = load ptr, ptr %i.h, align 8, !tbaa !20  ; 2 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 16
   %i.ec = load double, ptr %i.eb, align 8, !tbaa !13

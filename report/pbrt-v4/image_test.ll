@@ -205,7 +205,7 @@ bb.a:
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 4
   store i32 32, ptr %i.g, align 4, !tbaa !110
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #25
-  %.sroa.016.0.copyload = load i64, ptr %1, align 8
+  %.sroa.016.0.copyload = load i64, ptr %1, align 8 ; 2 uses
   call fastcc void @_ZL14GetFloatPixelsN4pbrt6Point2IiEEi(ptr dead_on_unwind noalias writable align 8 %2, i64 %.sroa.016.0.copyload, i32 noundef 3)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #25
   %i.h = tail call noundef ptr @_ZN4pstd3pmr19new_delete_resourceEv() #25 ; 3 uses
@@ -436,7 +436,7 @@ vector.body521:                                   ; preds = %vector.ph519, %vect
 
 middle.block528:                                  ; preds = %vector.body521
   %cmp.n529 = icmp eq i64 %i.n, %n.vec520
-  br i1 %cmp.n529, label %.loopexit, label %vec.epilog.iter.check531
+  br i1 %cmp.n529, label %.loopexit.loopexit, label %vec.epilog.iter.check531
 
 vec.epilog.iter.check531:                         ; preds = %middle.block528
   %min.epilog.iters.check533 = icmp eq i64 %i.bx, 0
@@ -459,7 +459,7 @@ vec.epilog.vector.body537:                        ; preds = %vec.epilog.vector.b
 
 vec.epilog.middle.block541:                       ; preds = %vec.epilog.vector.body537
   %cmp.n542 = icmp eq i64 %i.n, %n.vec536
-  br i1 %cmp.n542, label %.loopexit, label %vec.epilog.scalar.ph532.preheader
+  br i1 %cmp.n542, label %.loopexit.loopexit, label %vec.epilog.scalar.ph532.preheader
 
 vec.epilog.scalar.ph532.preheader:                ; preds = %iter.check530, %vec.epilog.iter.check531, %vec.epilog.middle.block541
   %.09.i.ph = phi i64 [ 0, %iter.check530 ], [ %n.vec520, %vec.epilog.iter.check531 ], [ %n.vec536, %vec.epilog.middle.block541 ] ; 4 uses
@@ -484,7 +484,7 @@ vec.epilog.scalar.ph532.prol.loopexit:            ; preds = %vec.epilog.scalar.p
   %.09.i.unr = phi i64 [ %.09.i.ph, %vec.epilog.scalar.ph532.preheader ], [ %i.co, %vec.epilog.scalar.ph532.prol ]
   %i.cp = sub i64 %.09.i.ph, %i.n
   %i.cq = icmp ugt i64 %i.cp, -8
-  br i1 %i.cq, label %.loopexit, label %vec.epilog.scalar.ph532
+  br i1 %i.cq, label %.loopexit.loopexit, label %vec.epilog.scalar.ph532
 
 vec.epilog.scalar.ph532:                          ; preds = %vec.epilog.scalar.ph532.prol.loopexit, %vec.epilog.scalar.ph532
   %.09.i = phi i64 [ %i.dw, %vec.epilog.scalar.ph532 ], [ %.09.i.unr, %vec.epilog.scalar.ph532.prol.loopexit ] ; 10 uses
@@ -529,11 +529,15 @@ vec.epilog.scalar.ph532:                          ; preds = %vec.epilog.scalar.p
   store float %i.dv, ptr %i.dt, align 4, !tbaa !82
   %i.dw = add nuw i64 %.09.i, 8                   ; 2 uses
   %exitcond.not.i.7 = icmp eq i64 %i.dw, %i.n
-  br i1 %exitcond.not.i.7, label %.loopexit, label %vec.epilog.scalar.ph532, !llvm.loop !367
+  br i1 %exitcond.not.i.7, label %.loopexit.loopexit, label %vec.epilog.scalar.ph532, !llvm.loop !367
 
-.loopexit:                                        ; preds = %vec.epilog.scalar.ph532.prol.loopexit, %vec.epilog.scalar.ph532, %middle.block528, %vec.epilog.middle.block541, %bb.a
+.loopexit.loopexit:                               ; preds = %vec.epilog.scalar.ph532.prol.loopexit, %vec.epilog.scalar.ph532, %vec.epilog.middle.block541, %middle.block528
+  %.sroa.014.0.copyload.pre = load i64, ptr %1, align 8
+  br label %.loopexit
+
+.loopexit:                                        ; preds = %.loopexit.loopexit, %bb.a
+  %.sroa.014.0.copyload = phi i64 [ %.sroa.016.0.copyload, %bb.a ], [ %.sroa.014.0.copyload.pre, %.loopexit.loopexit ]
   store i64 %i.n, ptr %i.l, align 8, !tbaa !69
-  %.sroa.014.0.copyload = load i64, ptr %1, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
   %i.dx = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   store ptr %i.dx, ptr %5, align 8, !tbaa !36

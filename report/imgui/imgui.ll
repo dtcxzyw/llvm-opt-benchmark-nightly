@@ -205,7 +205,7 @@ _ZN8ImVectorIP11ImFontAtlasE10find_eraseERKS1_.exit: ; preds = %_ZN8ImVectorIP11
 ; Function Attrs: mustprogress uwtable
 define void @_ZN5ImGui21SaveIniSettingsToDiskEPKc(ptr nofree noundef readonly captures(address_is_null) %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load ptr, ptr @GImGui, align 8, !tbaa !227 ; 9 uses
+  %i.a = load ptr, ptr @GImGui, align 8, !tbaa !227 ; 10 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 10068
   store float 0.000000e+00, ptr %i.b, align 4, !tbaa !573
   %.not = icmp eq ptr %0, null
@@ -350,12 +350,17 @@ _ZN8ImVectorIcE6resizeEi.exit.i.thread:           ; preds = %_ZN5ImGui7MemFreeEP
 _ZN8ImVectorIcE6resizeEi.exit.i:                  ; preds = %bb.b
   store i32 0, ptr %i.c, align 8, !tbaa !280
   %i.bo = icmp eq i32 %i.e, 0
-  br i1 %i.bo, label %_ZNK8ImVectorIcE14_grow_capacityEi.exit.i.i, label %_ZN8ImVectorIcE9push_backERKc.exit.i
+  br i1 %i.bo, label %_ZNK8ImVectorIcE14_grow_capacityEi.exit.i.i, label %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge
+
+_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge: ; preds = %_ZN8ImVectorIcE6resizeEi.exit.i
+  %.phi.trans.insert32 = getelementptr inbounds nuw i8, ptr %i.a, i64 10080
+  %.pre33 = load ptr, ptr %.phi.trans.insert32, align 8, !tbaa !281
+  br label %_ZN8ImVectorIcE9push_backERKc.exit.i
 
 _ZNK8ImVectorIcE14_grow_capacityEi.exit.i.i:      ; preds = %_ZN8ImVectorIcE6resizeEi.exit.i, %_ZN8ImVectorIcE6resizeEi.exit.i.thread
   %i.bp = load ptr, ptr @_ZL21GImAllocatorAllocFunc, align 8, !tbaa !226
   %i.bq = load ptr, ptr @_ZL20GImAllocatorUserData, align 8, !tbaa !226
-  %i.br = tail call noundef ptr %i.bp(i64 noundef 8, ptr noundef %i.bq), !inline_history !622 ; 2 uses
+  %i.br = tail call noundef ptr %i.bp(i64 noundef 8, ptr noundef %i.bq), !inline_history !622 ; 3 uses
   %i.bs = load ptr, ptr @GImGui, align 8, !tbaa !227 ; 5 uses
   %.not.i.i10 = icmp eq ptr %i.bs, null
   br i1 %.not.i.i10, label %_ZN5ImGui8MemAllocEm.exit.i, label %bb.k
@@ -482,10 +487,10 @@ _ZN8ImVectorIcE7reserveEi.exit:                   ; preds = %_ZN5ImGui8MemAllocE
   %i.dx = sext i32 %.pre.i.i.pre to i64
   br label %_ZN8ImVectorIcE9push_backERKc.exit.i
 
-_ZN8ImVectorIcE9push_backERKc.exit.i:             ; preds = %_ZN8ImVectorIcE7reserveEi.exit, %_ZN8ImVectorIcE6resizeEi.exit.i
-  %i.dy = phi i64 [ %i.dx, %_ZN8ImVectorIcE7reserveEi.exit ], [ 0, %_ZN8ImVectorIcE6resizeEi.exit.i ]
-  %i.dz = getelementptr inbounds nuw i8, ptr %i.a, i64 10080 ; 2 uses
-  %1 = load ptr, ptr %i.dz, align 8, !tbaa !281
+_ZN8ImVectorIcE9push_backERKc.exit.i:             ; preds = %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge, %_ZN8ImVectorIcE7reserveEi.exit
+  %1 = phi ptr [ %i.br, %_ZN8ImVectorIcE7reserveEi.exit ], [ %.pre33, %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge ]
+  %i.dy = phi i64 [ %i.dx, %_ZN8ImVectorIcE7reserveEi.exit ], [ 0, %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge ]
+  %i.dz = getelementptr inbounds nuw i8, ptr %i.a, i64 10080
   %i.ea = getelementptr inbounds i8, ptr %1, i64 %i.dy
   store i8 0, ptr %i.ea, align 1
   %i.eb = load i32, ptr %i.c, align 8, !tbaa !280
@@ -888,7 +893,7 @@ bb.jk:                                            ; preds = %_ZN5ImGui10GetKeyDa
   br i1 %i.biy, label %bb.jl, label %.loopexit.i.i
 
 bb.jl:                                            ; preds = %bb.jk
-  %i.biz = load i8, ptr %i.bic, align 4, !tbaa !548, !range !100, !noundef !236
+  %i.biz = load i8, ptr %i.bic, align 4, !tbaa !548, !range !100
   %i.bja = trunc nuw i8 %i.biz to i1
   br i1 %i.bja, label %bb.jm, label %_ZN5ImGui15GetKeyOwnerDataEP12ImGuiContext8ImGuiKey.exit.i.i.1.i.i
 
@@ -1291,12 +1296,17 @@ _ZN8ImVectorIcE6resizeEi.exit.i.thread:           ; preds = %_ZN5ImGui7MemFreeEP
 _ZN8ImVectorIcE6resizeEi.exit.i:                  ; preds = %bb.em
   store i32 0, ptr %i.alp, align 8, !tbaa !280
   %i.aob = icmp eq i32 %i.alr, 0
-  br i1 %i.aob, label %_ZNK8ImVectorIcE14_grow_capacityEi.exit.i.i, label %_ZN8ImVectorIcE9push_backERKc.exit.i
+  br i1 %i.aob, label %_ZNK8ImVectorIcE14_grow_capacityEi.exit.i.i, label %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge
+
+_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge: ; preds = %_ZN8ImVectorIcE6resizeEi.exit.i
+  %.phi.trans.insert1237 = getelementptr inbounds nuw i8, ptr %i.aln, i64 10080
+  %.pre1238 = load ptr, ptr %.phi.trans.insert1237, align 8, !tbaa !281
+  br label %_ZN8ImVectorIcE9push_backERKc.exit.i
 
 _ZNK8ImVectorIcE14_grow_capacityEi.exit.i.i:      ; preds = %_ZN8ImVectorIcE6resizeEi.exit.i, %_ZN8ImVectorIcE6resizeEi.exit.i.thread
   %i.aoc = load ptr, ptr @_ZL21GImAllocatorAllocFunc, align 8, !tbaa !226
   %i.aod = load ptr, ptr @_ZL20GImAllocatorUserData, align 8, !tbaa !226
-  %i.aoe = call noundef ptr %i.aoc(i64 noundef 8, ptr noundef %i.aod), !inline_history !622 ; 2 uses
+  %i.aoe = call noundef ptr %i.aoc(i64 noundef 8, ptr noundef %i.aod), !inline_history !622 ; 3 uses
   %i.aof = load ptr, ptr @GImGui, align 8, !tbaa !227 ; 5 uses
   %.not.i.i927 = icmp eq ptr %i.aof, null
   br i1 %.not.i.i927, label %_ZN5ImGui8MemAllocEm.exit.i, label %bb.ev
@@ -1423,11 +1433,10 @@ _ZN8ImVectorIcE7reserveEi.exit:                   ; preds = %_ZN5ImGui8MemAllocE
   %i.aqk = sext i32 %.pre.i.i.pre to i64
   br label %_ZN8ImVectorIcE9push_backERKc.exit.i
 
-_ZN8ImVectorIcE9push_backERKc.exit.i:             ; preds = %_ZN8ImVectorIcE7reserveEi.exit, %_ZN8ImVectorIcE6resizeEi.exit.i
-  %24 = phi i64 [ %i.aqk, %_ZN8ImVectorIcE7reserveEi.exit ], [ 0, %_ZN8ImVectorIcE6resizeEi.exit.i ]
-  %25 = getelementptr inbounds nuw i8, ptr %i.aln, i64 10080
-  %26 = load ptr, ptr %25, align 8, !tbaa !281
-  %i.aql = getelementptr inbounds i8, ptr %26, i64 %24
+_ZN8ImVectorIcE9push_backERKc.exit.i:             ; preds = %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge, %_ZN8ImVectorIcE7reserveEi.exit
+  %24 = phi ptr [ %i.aoe, %_ZN8ImVectorIcE7reserveEi.exit ], [ %.pre1238, %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge ]
+  %25 = phi i64 [ %i.aqk, %_ZN8ImVectorIcE7reserveEi.exit ], [ 0, %_ZN8ImVectorIcE6resizeEi.exit.i._ZN8ImVectorIcE9push_backERKc.exit.i_crit_edge ]
+  %i.aql = getelementptr inbounds i8, ptr %24, i64 %25
   store i8 0, ptr %i.aql, align 1
   %i.aqm = load i32, ptr %i.alp, align 8, !tbaa !280
   %i.aqn = add nsw i32 %i.aqm, 1
@@ -1830,7 +1839,7 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 4 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 3 uses
   %i.p = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 4 uses
   br i1 %3, label %.lr.ph.split.us.preheader, label %.lr.ph.split
 
@@ -1941,10 +1950,10 @@ _ZN6ImRect3AddERK6ImVec2.exit.us.2:               ; preds = %bb.d, %_ZN6ImRect3A
 .lr.ph.split:                                     ; preds = %.lr.ph
   %i.ca = load i32, ptr %i.m, align 8, !tbaa !1098
   %i.cb = icmp sgt i32 %i.ca, 0
+  %10 = load ptr, ptr %i.o, align 8, !tbaa !1100  ; 2 uses
   br i1 %i.cb, label %.lr.ph.split.split.us, label %.lr.ph.split.split.preheader
 
 .lr.ph.split.split.preheader:                     ; preds = %.lr.ph.split
-  %10 = load ptr, ptr %i.o, align 8, !tbaa !1100
   %i.cc = load i32, ptr %i.p, align 8, !tbaa !1101
   %i.cd = zext i32 %i.cc to i64
   %i.ce = getelementptr inbounds nuw [20 x i8], ptr %10, i64 %i.cd ; 3 uses
@@ -1952,10 +1961,9 @@ _ZN6ImRect3AddERK6ImVec2.exit.us.2:               ; preds = %bb.d, %_ZN6ImRect3A
 
 .lr.ph.split.split.us:                            ; preds = %.lr.ph.split
   %i.cf = load ptr, ptr %i.n, align 8, !tbaa !1099 ; 4 uses
-  %11 = load ptr, ptr %i.o, align 8, !tbaa !1100
   %i.cg = load i32, ptr %i.p, align 8, !tbaa !1101
   %i.ch = zext i32 %i.cg to i64
-  %i.ci = getelementptr inbounds nuw [20 x i8], ptr %11, i64 %i.ch ; 3 uses
+  %i.ci = getelementptr inbounds nuw [20 x i8], ptr %10, i64 %i.ch ; 3 uses
   %.not.us68 = icmp eq ptr %i.cf, null            ; 3 uses
   br label %.preheader.us67.preheader
 
@@ -2035,7 +2043,7 @@ _ZN6ImRect3AddERK6ImVec2.exit.us75.2:             ; preds = %bb.g, %_ZN6ImRect3A
   %i.ec = phi <4 x float> [ <float f0xFF7FFFFF, float f0xFF7FFFFF, float f0x7F7FFFFF, float f0x7F7FFFFF>, %bb.a ], [ %i.bx, %_ZN6ImRect3AddERK6ImVec2.exit.us.2 ], [ %i.eb, %._crit_edge.loopexit120 ], [ %i.dy, %_ZN6ImRect3AddERK6ImVec2.exit.us75.2 ]
   br i1 %4, label %bb.h, label %bb.i
 
-_ZN6ImRect3AddERK6ImVec2.exit.2:                  ; preds = %_ZN6ImRect3AddERK6ImVec2.exit.2, %.lr.ph.split.split.preheader
+_ZN6ImRect3AddERK6ImVec2.exit.2:                  ; preds = %.lr.ph.split.split.preheader, %_ZN6ImRect3AddERK6ImVec2.exit.2
   %.02752 = phi i32 [ %i.fb, %_ZN6ImRect3AddERK6ImVec2.exit.2 ], [ %i.h, %.lr.ph.split.split.preheader ] ; 4 uses
   %i.ed = phi <4 x float> [ %i.fa, %_ZN6ImRect3AddERK6ImVec2.exit.2 ], [ <float f0x7F7FFFFF, float f0x7F7FFFFF, float f0xFF7FFFFF, float f0xFF7FFFFF>, %.lr.ph.split.split.preheader ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #41

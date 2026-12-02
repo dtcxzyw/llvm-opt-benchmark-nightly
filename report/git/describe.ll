@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   br i1 %.not7686, label %.critedge3, label %.lr.ph88.preheader
 
 .lr.ph88.preheader:                               ; preds = %.critedge
-  %i.gj = load ptr, ptr @exclude_patterns, align 8, !tbaa !22
+  %i.gj = load ptr, ptr @exclude_patterns, align 8, !tbaa !22 ; 2 uses
   %i.gk = load i64, ptr getelementptr inbounds nuw (i8, ptr @exclude_patterns, i64 8), align 8, !tbaa !23
   %i.gl = getelementptr inbounds nuw [16 x i8], ptr %i.gj, i64 %i.gk
   %i.gm = icmp ult ptr %i.gi, %i.gl
@@ -216,13 +216,14 @@ bb.l:                                             ; preds = %bb.k, %bb.j
   %i.gn = load ptr, ptr %.187125, align 8, !tbaa !25
   %i.go = call ptr (ptr, ptr, ...) @strvec_pushf(ptr noundef nonnull %6, ptr noundef nonnull @.str.43, ptr noundef %i.gn) #15 ; 0 uses
   %i.gp = getelementptr inbounds nuw i8, ptr %.187125, i64 16 ; 2 uses
-  %i.gq = load ptr, ptr @exclude_patterns, align 8, !tbaa !22
+  %i.gq = load ptr, ptr @exclude_patterns, align 8, !tbaa !22 ; 2 uses
   %i.gr = load i64, ptr getelementptr inbounds nuw (i8, ptr @exclude_patterns, i64 8), align 8, !tbaa !23
   %i.gs = getelementptr inbounds nuw [16 x i8], ptr %i.gq, i64 %i.gr
   %i.gt = icmp ult ptr %i.gp, %i.gs
   br i1 %i.gt, label %.lr.ph88, label %.critedge3
 
 .critedge3:                                       ; preds = %.lr.ph88, %.lr.ph88.preheader, %.critedge
+  %.pre115 = phi ptr [ null, %.critedge ], [ %i.gj, %.lr.ph88.preheader ], [ %i.gq, %.lr.ph88 ]
   %i.gu = load i32, ptr @all, align 4, !tbaa !12
   %.not77 = icmp eq i32 %i.gu, 0
   br i1 %.not77, label %.critedge11, label %bb.m
@@ -233,60 +234,72 @@ bb.m:                                             ; preds = %.critedge3
   br i1 %.not7890, label %.critedge5, label %.lr.ph92.preheader
 
 .lr.ph92.preheader:                               ; preds = %bb.m
-  %i.gw = load ptr, ptr @patterns, align 8, !tbaa !22
+  %i.gw = load ptr, ptr @patterns, align 8, !tbaa !22 ; 2 uses
   %i.gx = load i64, ptr getelementptr inbounds nuw (i8, ptr @patterns, i64 8), align 8, !tbaa !23
   %i.gy = getelementptr inbounds nuw [16 x i8], ptr %i.gw, i64 %i.gx
   %i.gz = icmp ult ptr %i.gv, %i.gy
-  br i1 %i.gz, label %.lr.ph92, label %.critedge5
+  br i1 %i.gz, label %.lr.ph92, label %.critedge5.loopexit
 
 .lr.ph92:                                         ; preds = %.lr.ph92.preheader, %.lr.ph92
   %.291127 = phi ptr [ %i.hc, %.lr.ph92 ], [ %i.gv, %.lr.ph92.preheader ] ; 2 uses
   %i.ha = load ptr, ptr %.291127, align 8, !tbaa !25
   %i.hb = call ptr (ptr, ptr, ...) @strvec_pushf(ptr noundef nonnull %6, ptr noundef nonnull @.str.44, ptr noundef %i.ha) #15 ; 0 uses
   %i.hc = getelementptr inbounds nuw i8, ptr %.291127, i64 16 ; 2 uses
-  %i.hd = load ptr, ptr @patterns, align 8, !tbaa !22
+  %i.hd = load ptr, ptr @patterns, align 8, !tbaa !22 ; 2 uses
   %i.he = load i64, ptr getelementptr inbounds nuw (i8, ptr @patterns, i64 8), align 8, !tbaa !23
   %i.hf = getelementptr inbounds nuw [16 x i8], ptr %i.hd, i64 %i.he
   %i.hg = icmp ult ptr %i.hc, %i.hf
-  br i1 %i.hg, label %.lr.ph92, label %.critedge5
+  br i1 %i.hg, label %.lr.ph92, label %.critedge5.loopexit
 
-.critedge5:                                       ; preds = %.lr.ph92, %.lr.ph92.preheader, %bb.m
-  %10 = load ptr, ptr @exclude_patterns, align 8, !tbaa !22 ; 3 uses
-  %.not7994 = icmp eq ptr %10, null
+.critedge5.loopexit:                              ; preds = %.lr.ph92, %.lr.ph92.preheader
+  %.lcssa133 = phi ptr [ %i.gw, %.lr.ph92.preheader ], [ %i.hd, %.lr.ph92 ]
+  %.pre.pre = load ptr, ptr @exclude_patterns, align 8, !tbaa !22
+  br label %.critedge5
+
+.critedge5:                                       ; preds = %.critedge5.loopexit, %bb.m
+  %.pre113120 = phi ptr [ %.pre.pre, %.critedge5.loopexit ], [ %.pre115, %bb.m ] ; 3 uses
+  %.pre112117 = phi ptr [ %.lcssa133, %.critedge5.loopexit ], [ null, %bb.m ]
+  %.not7994 = icmp eq ptr %.pre113120, null
   br i1 %.not7994, label %.critedge7, label %.lr.ph96.preheader
 
 .lr.ph96.preheader:                               ; preds = %.critedge5
-  %i.hh = load ptr, ptr @exclude_patterns, align 8, !tbaa !22
+  %i.hh = load ptr, ptr @exclude_patterns, align 8, !tbaa !22 ; 2 uses
   %i.hi = load i64, ptr getelementptr inbounds nuw (i8, ptr @exclude_patterns, i64 8), align 8, !tbaa !23
   %i.hj = getelementptr inbounds nuw [16 x i8], ptr %i.hh, i64 %i.hi
-  %i.hk = icmp ult ptr %10, %i.hj
-  br i1 %i.hk, label %.lr.ph96, label %.critedge7
+  %i.hk = icmp ult ptr %.pre113120, %i.hj
+  br i1 %i.hk, label %.lr.ph96, label %.critedge7.loopexit
 
 .lr.ph96:                                         ; preds = %.lr.ph96.preheader, %.lr.ph96
-  %.395129 = phi ptr [ %i.hn, %.lr.ph96 ], [ %10, %.lr.ph96.preheader ] ; 2 uses
+  %.395129 = phi ptr [ %i.hn, %.lr.ph96 ], [ %.pre113120, %.lr.ph96.preheader ] ; 2 uses
   %i.hl = load ptr, ptr %.395129, align 8, !tbaa !25
   %i.hm = call ptr (ptr, ptr, ...) @strvec_pushf(ptr noundef nonnull %6, ptr noundef nonnull @.str.45, ptr noundef %i.hl) #15 ; 0 uses
   %i.hn = getelementptr inbounds nuw i8, ptr %.395129, i64 16 ; 2 uses
-  %i.ho = load ptr, ptr @exclude_patterns, align 8, !tbaa !22
+  %i.ho = load ptr, ptr @exclude_patterns, align 8, !tbaa !22 ; 2 uses
   %i.hp = load i64, ptr getelementptr inbounds nuw (i8, ptr @exclude_patterns, i64 8), align 8, !tbaa !23
   %i.hq = getelementptr inbounds nuw [16 x i8], ptr %i.ho, i64 %i.hp
   %i.hr = icmp ult ptr %i.hn, %i.hq
-  br i1 %i.hr, label %.lr.ph96, label %.critedge7
+  br i1 %i.hr, label %.lr.ph96, label %.critedge7.loopexit
 
-.critedge7:                                       ; preds = %.lr.ph96, %.lr.ph96.preheader, %.critedge5
-  %11 = load ptr, ptr @patterns, align 8, !tbaa !22 ; 3 uses
-  %.not8098 = icmp eq ptr %11, null
+.critedge7.loopexit:                              ; preds = %.lr.ph96, %.lr.ph96.preheader
+  %.lcssa = phi ptr [ %i.hh, %.lr.ph96.preheader ], [ %i.ho, %.lr.ph96 ]
+  %.pre112.pre = load ptr, ptr @patterns, align 8, !tbaa !22
+  br label %.critedge7
+
+.critedge7:                                       ; preds = %.critedge7.loopexit, %.critedge5
+  %.pre113119 = phi ptr [ %.lcssa, %.critedge7.loopexit ], [ null, %.critedge5 ]
+  %10 = phi ptr [ %.pre112.pre, %.critedge7.loopexit ], [ %.pre112117, %.critedge5 ] ; 3 uses
+  %.not8098 = icmp eq ptr %10, null
   br i1 %.not8098, label %.critedge9, label %.lr.ph100.preheader
 
 .lr.ph100.preheader:                              ; preds = %.critedge7
   %i.hs = load ptr, ptr @patterns, align 8, !tbaa !22
   %i.ht = load i64, ptr getelementptr inbounds nuw (i8, ptr @patterns, i64 8), align 8, !tbaa !23
   %i.hu = getelementptr inbounds nuw [16 x i8], ptr %i.hs, i64 %i.ht
-  %i.hv = icmp ult ptr %11, %i.hu
-  br i1 %i.hv, label %.lr.ph100, label %.critedge9
+  %i.hv = icmp ult ptr %10, %i.hu
+  br i1 %i.hv, label %.lr.ph100, label %.critedge9.loopexit
 
 .lr.ph100:                                        ; preds = %.lr.ph100.preheader, %.lr.ph100
-  %.499131 = phi ptr [ %i.hy, %.lr.ph100 ], [ %11, %.lr.ph100.preheader ] ; 2 uses
+  %.499131 = phi ptr [ %i.hy, %.lr.ph100 ], [ %10, %.lr.ph100.preheader ] ; 2 uses
   %i.hw = load ptr, ptr %.499131, align 8, !tbaa !25
   %i.hx = call ptr (ptr, ptr, ...) @strvec_pushf(ptr noundef nonnull %6, ptr noundef nonnull @.str.46, ptr noundef %i.hw) #15 ; 0 uses
   %i.hy = getelementptr inbounds nuw i8, ptr %.499131, i64 16 ; 2 uses
@@ -294,22 +307,26 @@ bb.m:                                             ; preds = %.critedge3
   %i.ia = load i64, ptr getelementptr inbounds nuw (i8, ptr @patterns, i64 8), align 8, !tbaa !23
   %i.ib = getelementptr inbounds nuw [16 x i8], ptr %i.hz, i64 %i.ia
   %i.ic = icmp ult ptr %i.hy, %i.ib
-  br i1 %i.ic, label %.lr.ph100, label %.critedge9
+  br i1 %i.ic, label %.lr.ph100, label %.critedge9.loopexit
 
-.critedge9:                                       ; preds = %.lr.ph100, %.lr.ph100.preheader, %.critedge7
-  %12 = load ptr, ptr @exclude_patterns, align 8, !tbaa !22 ; 3 uses
-  %.not81102 = icmp eq ptr %12, null
+.critedge9.loopexit:                              ; preds = %.lr.ph100, %.lr.ph100.preheader
+  %.pre113.pre = load ptr, ptr @exclude_patterns, align 8, !tbaa !22
+  br label %.critedge9
+
+.critedge9:                                       ; preds = %.critedge9.loopexit, %.critedge7
+  %11 = phi ptr [ %.pre113.pre, %.critedge9.loopexit ], [ %.pre113119, %.critedge7 ] ; 3 uses
+  %.not81102 = icmp eq ptr %11, null
   br i1 %.not81102, label %.critedge11, label %.lr.ph104.preheader
 
 .lr.ph104.preheader:                              ; preds = %.critedge9
   %i.id = load ptr, ptr @exclude_patterns, align 8, !tbaa !22
   %i.ie = load i64, ptr getelementptr inbounds nuw (i8, ptr @exclude_patterns, i64 8), align 8, !tbaa !23
   %i.if = getelementptr inbounds nuw [16 x i8], ptr %i.id, i64 %i.ie
-  %i.ig = icmp ult ptr %12, %i.if
+  %i.ig = icmp ult ptr %11, %i.if
   br i1 %i.ig, label %.lr.ph104, label %.critedge11
 
 .lr.ph104:                                        ; preds = %.lr.ph104.preheader, %.lr.ph104
-  %.5103133 = phi ptr [ %i.ij, %.lr.ph104 ], [ %12, %.lr.ph104.preheader ] ; 2 uses
+  %.5103133 = phi ptr [ %i.ij, %.lr.ph104 ], [ %11, %.lr.ph104.preheader ] ; 2 uses
   %i.ih = load ptr, ptr %.5103133, align 8, !tbaa !25
   %i.ii = call ptr (ptr, ptr, ...) @strvec_pushf(ptr noundef nonnull %6, ptr noundef nonnull @.str.47, ptr noundef %i.ih) #15 ; 0 uses
   %i.ij = getelementptr inbounds nuw i8, ptr %.5103133, i64 16 ; 2 uses

@@ -205,7 +205,7 @@ bb.ao:                                            ; preds = %bb.z, %replyIOVReac
 define internal fastcc void @processEncodedBufferForWrite(ptr nofree noundef nonnull captures(none) %0, ptr noundef %1, ptr nofree noundef readnone captures(address) %2, i64 noundef %3) unnamed_addr #28 !guid !851 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 9 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 7 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 8 uses
   %i.c = icmp ult ptr %1, %2
   br i1 %i.c, label %.lr.ph, label %.critedge
 
@@ -407,12 +407,13 @@ bb.r:                                             ; preds = %bb.q
   %i.cp = sext i32 %i.ci to i64
   %i.cq = getelementptr inbounds [16 x i8], ptr %i.co, i64 %i.cp ; 2 uses
   store ptr %i.cn, ptr %i.cq, align 8, !tbaa !558
-  %i.cr = load i64, ptr %.06894, align 1, !tbaa !449 ; 2 uses
+  %i.cr = load i64, ptr %.06894, align 1, !tbaa !449 ; 3 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cq, i64 8
   store i64 %i.cr, ptr %i.cs, align 8, !tbaa !559
   %i.ct = add nsw i32 %i.ci, 1                    ; 2 uses
   store i32 %i.ct, ptr %i.a, align 4, !tbaa !555
-  %i.cu = add i64 %i.ch, %i.cr
+  %i.cu = add i64 %i.ch, %i.cr                    ; 2 uses
+  store i64 %i.cu, ptr %i.b, align 8, !tbaa !556
   br label %bb.ac
 
 bb.s:                                             ; preds = %bb.q
@@ -523,14 +524,15 @@ bb.ab:                                            ; preds = %bb.aa
   store i64 2, ptr %i.en, align 8, !tbaa !559
   %i.eo = add nsw i32 %i.eh, 1                    ; 2 uses
   store i32 %i.eo, ptr %i.a, align 4, !tbaa !555
-  %i.ep = add nuw nsw i64 %i.eg, 2
+  %i.ep = add nuw nsw i64 %i.eg, 2                ; 2 uses
+  store i64 %i.ep, ptr %i.b, align 8, !tbaa !556
+  %.pre = load i64, ptr %.06894, align 1, !tbaa !449
   br label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.r
-  %i.eq = phi i64 [ %i.ep, %bb.ab ], [ %i.cu, %bb.r ] ; 2 uses
+  %4 = phi i64 [ %.pre, %bb.ab ], [ %i.cr, %bb.r ]
+  %i.eq = phi i64 [ %i.ep, %bb.ab ], [ %i.cu, %bb.r ]
   %i.er = phi i32 [ %i.eo, %bb.ab ], [ %i.ct, %bb.r ]
-  store i64 %i.eq, ptr %i.b, align 8, !tbaa !556
-  %4 = load i64, ptr %.06894, align 1, !tbaa !449
   %i.es = getelementptr i8, ptr %.06894, i64 %4
   %i.et = getelementptr i8, ptr %i.es, i64 9      ; 2 uses
   %i.eu = icmp ult ptr %i.et, %2

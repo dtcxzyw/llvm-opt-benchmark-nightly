@@ -138,7 +138,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g
   %.val = load ptr, ptr %i.k, align 8, !tbaa !80
-  %.val59 = load ptr, ptr %i.n, align 8, !tbaa !19 ; 5 uses
+  %.val59 = load ptr, ptr %i.n, align 8, !tbaa !19 ; 6 uses
   %.val.val = load ptr, ptr %.val, align 8, !tbaa !21 ; 11 uses
   %i.aq = getelementptr inbounds nuw i8, ptr %.val59, i64 32 ; 7 uses
   %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !84 ; 5 uses
@@ -223,26 +223,27 @@ bb.n:                                             ; preds = %.split.us.i
   br label %try_push_frame.exit
 
 .split.i:                                         ; preds = %bb.l
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.val59, i64 40
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !84 ; 3 uses
   %i.bx = load i64, ptr %i.ba, align 8            ; 2 uses
   %.sroa.01.0.insert.insert.i68.i = tail call i64 @llvm.fshl.i64(i64 %i.bx, i64 %i.bx, i64 32)
   %i.by = load i64, ptr %i.bb, align 8
   %i.bz = tail call i64 @av_rescale_q(i64 noundef 1, i64 %.sroa.01.0.insert.insert.i68.i, i64 %i.by) #7
   %i.ca = add nsw i64 %i.bz, %i.az
-  %1 = getelementptr inbounds nuw i8, ptr %.val59, i64 40 ; 3 uses
-  %2 = load ptr, ptr %1, align 8, !tbaa !84       ; 3 uses
-  %i.cb = getelementptr inbounds nuw i8, ptr %2, i64 136
+  %i.cb = getelementptr inbounds nuw i8, ptr %.pre, i64 136
   store i64 %i.ca, ptr %i.cb, align 8, !tbaa !90
   %i.cc = load i64, ptr %i.ba, align 8            ; 2 uses
   %.sroa.01.0.insert.insert.i.i = tail call i64 @llvm.fshl.i64(i64 %i.cc, i64 %i.cc, i64 32)
   %i.cd = load i64, ptr %i.bb, align 8
   %i.ce = tail call i64 @av_rescale_q(i64 noundef 1, i64 %.sroa.01.0.insert.insert.i.i, i64 %i.cd) #7
-  %i.cf = getelementptr inbounds nuw i8, ptr %2, i64 408
+  %i.cf = getelementptr inbounds nuw i8, ptr %.pre, i64 408
   store i64 %i.ce, ptr %i.cf, align 8, !tbaa !91
-  %i.cg = tail call ptr @av_stereo3d_create_side_data(ptr noundef %2) #6 ; 3 uses
+  %i.cg = tail call ptr @av_stereo3d_create_side_data(ptr noundef %.pre) #6 ; 3 uses
   %.not67.i = icmp eq ptr %i.cg, null
   br i1 %.not67.i, label %try_push_frame.exit, label %bb.o
 
 bb.o:                                             ; preds = %.split.i
+  %1 = getelementptr inbounds nuw i8, ptr %.val59, i64 40 ; 2 uses
   %i.ch = load i32, ptr %i.au, align 8, !tbaa !25
   store i32 %i.ch, ptr %i.cg, align 4, !tbaa !93
   %i.ci = getelementptr inbounds nuw i8, ptr %i.cg, i64 8

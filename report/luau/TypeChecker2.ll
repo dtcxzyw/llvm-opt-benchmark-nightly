@@ -204,7 +204,7 @@ bb.a:
   %6 = alloca %"struct.Luau::TypeIterator.680", align 8 ; 6 uses
   %7 = alloca %"struct.Luau::SimplifyResult", align 8 ; 6 uses
   %8 = alloca %"class.Luau::TypeIds", align 8     ; 9 uses
-  %9 = alloca %"class.Luau::Set.727", align 8     ; 30 uses
+  %9 = alloca %"class.Luau::Set.727", align 8     ; 31 uses
   %10 = alloca %"class.std::optional.137", align 8 ; 14 uses
   %11 = alloca %"struct.Luau::SubtypingResult", align 8 ; 7 uses
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 14 uses
@@ -607,10 +607,11 @@ _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE7reserv
   store ptr %i.rt, ptr %i.rr, align 8, !tbaa !450
   %i.so = getelementptr inbounds nuw [32 x i8], ptr %i.rt, i64 %i.iq
   store ptr %i.so, ptr %i.rq, align 16, !tbaa !451
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %.pre516 = load i64, ptr %.phi.trans.insert, align 8, !tbaa !617, !noalias !1182 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #31
-  %23 = getelementptr inbounds nuw i8, ptr %9, i64 8 ; 2 uses
-  %24 = load i64, ptr %23, align 8, !tbaa !617, !noalias !1182 ; 6 uses
-  %.not.i.i.i325 = icmp eq i64 %24, 0
+  %23 = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %.not.i.i.i325 = icmp eq i64 %.pre516, 0
   br i1 %.not.i.i.i325, label %_ZNK4Luau12DenseHashMapISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEbSt4hashIS8_ESt8equal_toIS8_EE5beginEv.exit.i, label %.lr.ph.i.i.i326
 
 .lr.ph.i.i.i326:                                  ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE7reserveEm.exit
@@ -644,7 +645,7 @@ bb.ds:                                            ; preds = %.lr.ph.i.split.us.i
 
 _ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.us.i.i: ; preds = %bb.ds, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.us.i.i
   %i.td = add nuw i64 %.05.i.us.i.i, 1            ; 2 uses
-  %exitcond.not.i.us.i.i = icmp eq i64 %i.td, %24
+  %exitcond.not.i.us.i.i = icmp eq i64 %i.td, %.pre516
   br i1 %exitcond.not.i.us.i.i, label %_ZNK4Luau12DenseHashMapISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEbSt4hashIS8_ESt8equal_toIS8_EE5beginEv.exit.i, label %.lr.ph.i.split.us.i.i, !llvm.loop !1165
 
 .lr.ph.i.split.i.i:                               ; preds = %.lr.ph.i.i.i326, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.i.i
@@ -674,12 +675,12 @@ _ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
 
 _ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.i.i: ; preds = %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.i.i, %.split.i.i.i
   %i.to = add nuw i64 %.05.i.i.i, 1               ; 2 uses
-  %exitcond.not.i.i.i = icmp eq i64 %i.to, %24
+  %exitcond.not.i.i.i = icmp eq i64 %i.to, %.pre516
   br i1 %exitcond.not.i.i.i, label %_ZNK4Luau12DenseHashMapISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEbSt4hashIS8_ESt8equal_toIS8_EE5beginEv.exit.i, label %.lr.ph.i.split.i.i, !llvm.loop !1165
 
 _ZNK4Luau12DenseHashMapISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEbSt4hashIS8_ESt8equal_toIS8_EE5beginEv.exit.i: ; preds = %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.i.i, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.i.i, %.split.i.i.i, %bb.dt, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.us.i.i, %bb.ds, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.us.i.i, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE7reserveEm.exit
-  %.0.lcssa.i.i.i = phi i64 [ 0, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE7reserveEm.exit ], [ %.05.i.us.i.i, %bb.ds ], [ %.05.i.us.i.i, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.us.i.i ], [ %24, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.us.i.i ], [ %.05.i.i.i, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.i.i ], [ %24, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.i.i ], [ %.05.i.i.i, %.split.i.i.i ], [ %.05.i.i.i, %bb.dt ]
-  invoke void @_ZN4Luau3SetISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt4hashIS8_EE14const_iteratorC2ENS_6detail14DenseHashTableIS8_St4pairIS8_bESF_IKS8_bENSD_16ItemInterfaceMapIS8_bEESA_St8equal_toIS8_EE14const_iteratorESO_(ptr noundef nonnull align 8 dereferenceable(32) %19, ptr nonnull align 8 dereferenceable(80) %9, i64 %.0.lcssa.i.i.i, ptr nonnull align 8 dereferenceable(80) %9, i64 %24)
+  %.0.lcssa.i.i.i = phi i64 [ 0, %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EE7reserveEm.exit ], [ %.05.i.us.i.i, %bb.ds ], [ %.05.i.us.i.i, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.us.i.i ], [ %.pre516, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.us.i.i ], [ %.05.i.i.i, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.i.i.i ], [ %.pre516, %_ZNKSt8equal_toISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEclERKS7_SA_.exit.thread.i.i.i ], [ %.05.i.i.i, %.split.i.i.i ], [ %.05.i.i.i, %bb.dt ]
+  invoke void @_ZN4Luau3SetISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt4hashIS8_EE14const_iteratorC2ENS_6detail14DenseHashTableIS8_St4pairIS8_bESF_IKS8_bENSD_16ItemInterfaceMapIS8_bEESA_St8equal_toIS8_EE14const_iteratorESO_(ptr noundef nonnull align 8 dereferenceable(32) %19, ptr nonnull align 8 dereferenceable(80) %9, i64 %.0.lcssa.i.i.i, ptr nonnull align 8 dereferenceable(80) %9, i64 %.pre516)
           to label %_ZNK4Luau3SetISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt4hashIS8_EE5beginEv.exit unwind label %bb.dw
 
 _ZNK4Luau3SetISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt4hashIS8_EE5beginEv.exit: ; preds = %_ZNK4Luau12DenseHashMapISt8optionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEbSt4hashIS8_ESt8equal_toIS8_EE5beginEv.exit.i

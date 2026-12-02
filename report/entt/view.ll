@@ -205,8 +205,8 @@ bb.dq:                                            ; preds = %_ZNKSt14default_del
   call void @llvm.lifetime.end.p0(ptr nonnull %38) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %11)
   store i32 1, ptr %11, align 4
-  %i.pv = load ptr, ptr %i.bw, align 8, !tbaa !80, !noalias !461 ; 2 uses
-  %i.pw = load ptr, ptr %i.ae, align 8, !tbaa !81, !noalias !461 ; 2 uses
+  %i.pv = load ptr, ptr %i.bw, align 8, !tbaa !80, !noalias !461 ; 3 uses
+  %i.pw = load ptr, ptr %i.ae, align 8, !tbaa !81, !noalias !461 ; 3 uses
   %i.px = icmp eq ptr %i.pv, %i.pw
   br i1 %i.px, label %_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i, label %.lr.ph.i.i.i274
 
@@ -517,20 +517,25 @@ bb.ev:                                            ; preds = %_ZN7testing15Assert
 
 _ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1ELm1EE7none_ofES2_.exit.i.i.i: ; preds = %bb.ev, %_ZN7testing15AssertionResultD2Ev.exit36.i.i.i.i.i.i.i.i, %_ZN7testing15AssertionResultD2Ev.exit.i.i.i.i.i.i.i.i, %_ZNK4entt16basic_sparse_setINS_6entityESaIS1_EE8containsES1_.exit.i.i.i.i.i277
   %i.tg = icmp eq i64 %i.qh, 0
-  br i1 %i.tg, label %_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i, label %bb.dr
+  br i1 %i.tg, label %"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEEEEENS_9exclude_tIJNS2_IdS3_SaIdEEEEEEE4eachILm0EZN27ViewSingleStorage_Each_Test8TestBodyEvE3$_0JLm0EEEEvT0_St16integer_sequenceImJXspT1_EEE.exit.i.i.loopexit", label %bb.dr
 
-_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i: ; preds = %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1ELm1EE7none_ofES2_.exit.i.i.i, %bb.dq
+"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEEEEENS_9exclude_tIJNS2_IdS3_SaIdEEEEEEE4eachILm0EZN27ViewSingleStorage_Each_Test8TestBodyEvE3$_0JLm0EEEEvT0_St16integer_sequenceImJXspT1_EEE.exit.i.i.loopexit": ; preds = %_ZNK4entt17basic_common_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELb0ELm1ELm1EE7none_ofES2_.exit.i.i.i
+  %.pre467.pre = load ptr, ptr %i.bw, align 8, !tbaa !80
+  %.pre468.pre = load ptr, ptr %i.ae, align 8, !tbaa !81
+  br label %_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i
+
+_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i: ; preds = %bb.dq, %"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEEEEENS_9exclude_tIJNS2_IdS3_SaIdEEEEEEE4eachILm0EZN27ViewSingleStorage_Each_Test8TestBodyEvE3$_0JLm0EEEEvT0_St16integer_sequenceImJXspT1_EEE.exit.i.i.loopexit"
+  %.pre468 = phi ptr [ %.pre468.pre, %"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEEEEENS_9exclude_tIJNS2_IdS3_SaIdEEEEEEE4eachILm0EZN27ViewSingleStorage_Each_Test8TestBodyEvE3$_0JLm0EEEEvT0_St16integer_sequenceImJXspT1_EEE.exit.i.i.loopexit" ], [ %i.pw, %bb.dq ] ; 3 uses
+  %.pre467 = phi ptr [ %.pre467.pre, %"_ZNK4entt10basic_viewINS_5get_tIJNS_13basic_storageIiNS_6entityESaIiEEEEEENS_9exclude_tIJNS2_IdS3_SaIdEEEEEEE4eachILm0EZN27ViewSingleStorage_Each_Test8TestBodyEvE3$_0JLm0EEEEvT0_St16integer_sequenceImJXspT1_EEE.exit.i.i.loopexit" ], [ %i.pv, %bb.dq ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %11)
   call void @llvm.lifetime.start.p0(ptr nonnull %4)
   store i32 1, ptr %4, align 4
-  %54 = load ptr, ptr %i.bw, align 8, !tbaa !80   ; 2 uses
-  %55 = load ptr, ptr %i.ae, align 8, !tbaa !81   ; 3 uses
-  %.not.i283 = icmp eq ptr %54, %55
+  %.not.i283 = icmp eq ptr %.pre467, %.pre468
   br i1 %.not.i283, label %.loopexit459, label %.lr.ph.i284
 
 .lr.ph.i284:                                      ; preds = %_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i
-  %i.th = ptrtoint ptr %54 to i64
-  %i.ti = ptrtoint ptr %55 to i64
+  %i.th = ptrtoint ptr %.pre467 to i64
+  %i.ti = ptrtoint ptr %.pre468 to i64
   %i.tj = sub i64 %i.th, %i.ti
   %i.tk = ashr exact i64 %i.tj, 2
   %i.tl = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -683,7 +688,7 @@ bb.fk:                                            ; preds = %_ZN7testing15Assert
   br label %.loopexit459
 
 .loopexit459:                                     ; preds = %.loopexit459.loopexit, %_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i
-  %i.uv = phi ptr [ %.pre467.a, %.loopexit459.loopexit ], [ %55, %_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i ]
+  %i.uv = phi ptr [ %.pre467.a, %.loopexit459.loopexit ], [ %.pre468, %_ZNK4entt18basic_storage_viewINS_16basic_sparse_setINS_6entityESaIS2_EEELNS_15deletion_policyE0EE4sizeEvQneT0_LS5_1E.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
   call void @llvm.lifetime.start.p0(ptr nonnull %43) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #26

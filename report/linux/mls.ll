@@ -166,19 +166,23 @@ bb.k:                                             ; preds = %._crit_edge
 ._crit_edge.thread:                               ; preds = %bb.b, %.preheader, %ebitmap_start_positive.exit, %._crit_edge, %bb.k
   %.4 = phi i32 [ %i.bw, %bb.k ], [ %.3, %._crit_edge ], [ %i.p, %ebitmap_start_positive.exit ], [ %i.p, %.preheader ], [ %i.p, %bb.b ] ; 2 uses
   %i.bx = load i32, ptr %i.b, align 8
-  %i.by = load i32, ptr %i.e, align 8
+  %i.by = load i32, ptr %i.e, align 8             ; 2 uses
   %i.bz = icmp eq i32 %i.bx, %i.by
   br i1 %i.bz, label %mls_level_eq.exit, label %select.unfold
 
 mls_level_eq.exit:                                ; preds = %._crit_edge.thread
   %i.ca = tail call zeroext i1 @ebitmap_equal(ptr noundef %i.f, ptr noundef %i.g) #9
-  br i1 %i.ca, label %.loopexit, label %select.unfold
+  br i1 %i.ca, label %.loopexit, label %mls_level_eq.exit.select.unfold_crit_edge
 
-select.unfold:                                    ; preds = %._crit_edge.thread, %mls_level_eq.exit
+mls_level_eq.exit.select.unfold_crit_edge:        ; preds = %mls_level_eq.exit
+  %.phi.trans.insert89 = getelementptr i8, ptr %1, i64 40
+  %.pre90 = load i32, ptr %.phi.trans.insert89, align 8
+  br label %select.unfold
+
+select.unfold:                                    ; preds = %._crit_edge.thread, %mls_level_eq.exit.select.unfold_crit_edge
+  %2 = phi i32 [ %.pre90, %mls_level_eq.exit.select.unfold_crit_edge ], [ %i.by, %._crit_edge.thread ]
   %.6.ph = add i32 %.4, 1
-  %2 = getelementptr i8, ptr %1, i64 40
-  %3 = load i32, ptr %2, align 8
-  %i.cb = add i32 %3, -1
+  %i.cb = add i32 %2, -1
   %i.cc = load ptr, ptr %i.c, align 8
   %i.cd = zext i32 %i.cb to i64
   %i.ce = getelementptr [8 x i8], ptr %i.cc, i64 %i.cd

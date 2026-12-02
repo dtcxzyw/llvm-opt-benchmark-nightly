@@ -206,7 +206,7 @@ bb.b:                                             ; preds = %bb.a
 .preheader:                                       ; preds = %bb.a, %bb.b
   %.1.i147 = phi i64 [ %i.n, %bb.b ], [ 4, %bb.a ] ; 2 uses
   %.193.i146 = phi i32 [ %i.o, %bb.b ], [ %0, %bb.a ] ; 3 uses
-  %i.q = load i64, ptr %1, align 8, !tbaa !434
+  %i.q = load i64, ptr %1, align 8, !tbaa !434    ; 2 uses
   store i64 %i.q, ptr %i.c, align 8, !tbaa !434
   %i.r = icmp samesign ugt i32 %.193.i146, 1
   br i1 %i.r, label %bb.c, label %.thread148
@@ -224,12 +224,16 @@ bb.c:                                             ; preds = %.preheader
   %.pre113150 = load i64, ptr %i.c, align 8, !tbaa !434
   %i.w = tail call i64 @rb_check_convert_type_with_id(i64 noundef %.pre113150, i32 noundef 11, ptr noundef nonnull @.str.5, i64 noundef 3345) #28 ; 2 uses
   %i.x = icmp eq i64 %i.w, 4
-  br i1 %i.x, label %io_reopen.exit, label %bb.d
+  br i1 %i.x, label %.io_reopen.exit_crit_edge, label %bb.d
 
 .thread:                                          ; preds = %rb_scan_args_n_opt.exit, %bb.c, %bb.b
   %.193.i95 = phi i32 [ 0, %bb.b ], [ %.193.i146, %bb.c ], [ %0, %rb_scan_args_n_opt.exit ]
   tail call void @rb_error_arity(i32 noundef %.193.i95, i32 noundef 1, i32 noundef 2) #30
   unreachable
+
+.io_reopen.exit_crit_edge:                        ; preds = %.thread148
+  %.pre = load i64, ptr %i.c, align 8, !tbaa !434
+  br label %io_reopen.exit
 
 bb.d:                                             ; preds = %.thread148
   %i.y = tail call i64 @rb_convert_type_with_id(i64 noundef %i.w, i32 noundef 11, ptr noundef nonnull @.str.5, i64 noundef 3345) #28 ; 6 uses
@@ -633,10 +637,10 @@ bb.bm:                                            ; preds = %bb.bl
   tail call void @rb_gc_writebarrier(i64 noundef %2, i64 noundef %i.gv) #28
   br label %io_reopen.exit.thread
 
-io_reopen.exit:                                   ; preds = %.thread148, %bb.c
-  %i.hb = phi i1 [ %i.u, %bb.c ], [ true, %.thread148 ]
-  %.pre113 = load i64, ptr %i.c, align 8, !tbaa !434
-  %i.hc = tail call i64 @rb_get_path(i64 noundef %.pre113) #28
+io_reopen.exit:                                   ; preds = %bb.c, %.io_reopen.exit_crit_edge
+  %i.hb = phi i1 [ true, %.io_reopen.exit_crit_edge ], [ %i.u, %bb.c ]
+  %4 = phi i64 [ %.pre, %.io_reopen.exit_crit_edge ], [ %i.q, %bb.c ]
+  %i.hc = tail call i64 @rb_get_path(i64 noundef %4) #28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f) #28
   store ptr %i.c, ptr %i.f, align 8, !tbaa !543
   call void asm sideeffect "", "*m,~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype(ptr) %i.f) #28, !srcloc !903

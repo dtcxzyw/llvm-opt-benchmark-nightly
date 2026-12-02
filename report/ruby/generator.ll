@@ -205,7 +205,7 @@ fbuffer_append_char.exit50:                       ; preds = %bb.s, %bb.t
   %i.bq = load i64, ptr %i.t, align 8, !tbaa !206
   %i.br = add i64 %i.bq, 1
   store i64 %i.br, ptr %i.t, align 8, !tbaa !206
-  %i.bs = load ptr, ptr %i.a, align 8, !tbaa !191
+  %i.bs = load ptr, ptr %i.a, align 8, !tbaa !191 ; 2 uses
   %i.bt = getelementptr inbounds nuw i8, ptr %i.bs, i64 32
   %i.bu = load i64, ptr %i.bt, align 8, !tbaa !172 ; 2 uses
   %.not42 = icmp eq i64 %i.bu, 0
@@ -213,10 +213,11 @@ fbuffer_append_char.exit50:                       ; preds = %bb.s, %bb.t
 
 bb.u:                                             ; preds = %fbuffer_append_char.exit50
   tail call fastcc void @fbuffer_append_str(ptr noundef nonnull %0, i64 noundef %i.bu)
+  %.pre60 = load ptr, ptr %i.a, align 8, !tbaa !191
   br label %bb.v
 
 bb.v:                                             ; preds = %fbuffer_append_char.exit50, %bb.u
-  %3 = load ptr, ptr %i.a, align 8, !tbaa !191
+  %3 = phi ptr [ %.pre60, %bb.u ], [ %i.bs, %fbuffer_append_char.exit50 ]
   %i.bv = load i64, ptr %3, align 8, !tbaa !166   ; 2 uses
   %.not43 = icmp eq i64 %i.bv, 0
   br i1 %.not43, label %bb.x, label %bb.w, !prof !154

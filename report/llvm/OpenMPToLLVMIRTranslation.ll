@@ -205,13 +205,14 @@ _ZN4llvm23SmallVectorTemplateBaseIPNS_10BasicBlockELb1EE9push_backES2_.exit56: ;
   br i1 %.not.i25, label %._crit_edge, label %.lr.ph24
 
 ._crit_edge:                                      ; preds = %.loopexit
-  call void @llvm.lifetime.start.p0(ptr nonnull %6) #31
-  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 128 ; 2 uses
+  %i.at = getelementptr inbounds nuw i8, ptr %0, i64 128
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !68
   %i.av = getelementptr inbounds nuw [8 x i8], ptr %i.au, i64 %3
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !198
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 16
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !2486 ; 3 uses
+  call void @llvm.lifetime.start.p0(ptr nonnull %6) #31
+  %7 = getelementptr inbounds nuw i8, ptr %0, i64 128
   %i.az = getelementptr inbounds nuw i8, ptr %6, i64 16 ; 4 uses
   store ptr %i.az, ptr %6, align 8, !tbaa !68
   %i.ba = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
@@ -352,7 +353,7 @@ _ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE8containsEPKS1_.exit: ; preds = %bb
   br i1 %.not18, label %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE8containsEPKS1_.exit.thread, label %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE8containsEPKS1_.exit.thread13
 
 _ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE8containsEPKS1_.exit.thread13: ; preds = %.lr.ph.i.i60, %_ZNK4llvm15SmallPtrSetImplIPNS_10BasicBlockEE8containsEPKS1_.exit
-  %i.cn = load ptr, ptr %i.at, align 8, !tbaa !68
+  %i.cn = load ptr, ptr %7, align 8, !tbaa !68
   %i.co = getelementptr inbounds nuw [8 x i8], ptr %i.cn, i64 %3
   %i.cp = load ptr, ptr %i.co, align 8, !tbaa !198
   %i.cq = load ptr, ptr %i.br, align 8, !tbaa !68

@@ -205,10 +205,10 @@ bb.c:                                             ; preds = %bb.b
 
 _ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit.peel: ; preds = %bb.c
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %5 = load ptr, ptr %i.f, align 8, !tbaa !241
   %i.j = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   %i.k = load i64, ptr %i.j, align 8, !tbaa !242
-  %i.l = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef %5, i64 noundef %i.k)
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !241
+  %i.l = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef %.pre, i64 noundef %i.k)
           to label %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit.peel unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 _ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit.peel: ; preds = %_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit.peel
@@ -543,11 +543,11 @@ bb.g:                                             ; preds = %._crit_edge
   %.sroa.013.018 = phi ptr [ %i.bh, %_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit12 ], [ %i.u, %_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit12.peel ] ; 3 uses
   %i.ao = load i64, ptr %i.i, align 8, !tbaa !232 ; 2 uses
   %.not = icmp eq i64 %i.ao, 0
+  %.pre32 = load ptr, ptr %3, align 8, !tbaa !283 ; 3 uses
   br i1 %.not, label %_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit, label %bb.h
 
 bb.h:                                             ; preds = %.peel.next
-  %5 = load ptr, ptr %3, align 8, !tbaa !283
-  %i.ap = getelementptr i8, ptr %5, i64 -24
+  %i.ap = getelementptr i8, ptr %.pre32, i64 -24
   %i.aq = load i64, ptr %i.ap, align 8
   %i.ar = getelementptr inbounds i8, ptr %3, i64 %i.aq
   %i.as = getelementptr inbounds nuw i8, ptr %i.ar, i64 32
@@ -558,11 +558,15 @@ bb.h:                                             ; preds = %.peel.next
 bb.i:                                             ; preds = %bb.h
   %i.av = load ptr, ptr %2, align 8, !tbaa !231
   %i.aw = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNSo5writeEPKcl(ptr noundef nonnull align 8 dereferenceable(8) %3, ptr noundef %i.av, i64 noundef %i.ao)
-          to label %_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
+          to label %._ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit_crit_edge30 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
-_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit: ; preds = %bb.h, %bb.i, %.peel.next
-  %6 = load ptr, ptr %3, align 8, !tbaa !283
-  %i.ax = getelementptr i8, ptr %6, i64 -24
+._ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit_crit_edge30: ; preds = %bb.i
+  %.pre31 = load ptr, ptr %3, align 8, !tbaa !283
+  br label %_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit
+
+_ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit: ; preds = %._ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit_crit_edge30, %bb.h, %.peel.next
+  %5 = phi ptr [ %.pre31, %._ZN11OpenImageIO4v3_1lsERSoRKNS0_17basic_string_viewIcSt11char_traitsIcEEE.exit_crit_edge30 ], [ %.pre32, %.peel.next ], [ %.pre32, %bb.h ]
+  %i.ax = getelementptr i8, ptr %5, i64 -24
   %i.ay = load i64, ptr %i.ax, align 8
   %i.az = getelementptr inbounds i8, ptr %3, i64 %i.ay
   %i.ba = getelementptr inbounds nuw i8, ptr %i.az, i64 32

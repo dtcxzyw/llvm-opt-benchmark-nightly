@@ -205,10 +205,11 @@ middle.block:                                     ; preds = %vector.body
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph141, !llvm.loop !258
 
 ._crit_edge:                                      ; preds = %.lr.ph141, %middle.block
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 1832
   %i.cc = mul nuw nsw i32 %i.b, 3
   %i.cd = zext nneg i32 %i.cc to i64
-  %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 1832 ; 2 uses
-  %i.cf = load <2 x i64>, ptr %i.ce, align 8, !tbaa !65
+  %i.ce = getelementptr inbounds nuw i8, ptr %0, i64 1832
+  %i.cf = load <2 x i64>, ptr %.phi.trans.insert, align 8, !tbaa !65
   %i.cg = insertelement <2 x i64> poison, i64 %i.cd, i64 0
   %i.ch = shufflevector <2 x i64> %i.cg, <2 x i64> poison, <2 x i32> zeroinitializer
   %i.ci = add nsw <2 x i64> %i.cf, %i.ch

@@ -204,7 +204,7 @@ _ZSt5countIPKccENSt15iterator_traitsIT_E15difference_typeES3_S3_RKT0_.exit: ; pr
 
 bb.cf:                                            ; preds = %_ZSt5countIPKccENSt15iterator_traitsIT_E15difference_typeES3_S3_RKT0_.exit, %_ZN5boost4urls15pct_string_viewC2EPKcm.exit251
   %i.ru = getelementptr inbounds nuw i8, ptr %1, i64 120 ; 4 uses
-  %i.rv = load ptr, ptr %i.ru, align 8, !tbaa !38 ; 2 uses
+  %i.rv = load ptr, ptr %i.ru, align 8, !tbaa !38 ; 6 uses
   %.not.i.i253 = icmp eq ptr %i.rv, null
   %i.rw = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 6 uses
   %i.rx = select i1 %.not.i.i253, ptr %i.rw, ptr %i.rv ; 2 uses
@@ -491,11 +491,15 @@ bb.dd:                                            ; preds = %.lr.ph, %bb.dc
   store i8 %.sink, ptr %.0169427, align 1, !tbaa !17
   %.1168 = getelementptr inbounds nuw i8, ptr %.0167428, i64 1 ; 2 uses
   %.not188 = icmp eq ptr %.1168, %.1170
-  br i1 %.not188, label %.critedge, label %.lr.ph, !llvm.loop !164
+  br i1 %.not188, label %.critedge.loopexit, label %.lr.ph, !llvm.loop !164
 
-.critedge:                                        ; preds = %bb.dd, %_ZNK5boost4urls21segments_encoded_base5frontEv.exit, %bb.cf, %_ZSt5countIPKccENSt15iterator_traitsIT_E15difference_typeES3_S3_RKT0_.exit265, %bb.cg
-  %.sroa.21.2 = phi i64 [ %.sroa.21.0, %bb.cg ], [ %.sroa.21.0, %_ZNK5boost4urls21segments_encoded_base5frontEv.exit ], [ %.sroa.21.0, %_ZSt5countIPKccENSt15iterator_traitsIT_E15difference_typeES3_S3_RKT0_.exit265 ], [ %.sroa.21.0, %bb.cf ], [ %i.vd, %bb.dd ] ; 2 uses
-  %35 = load ptr, ptr %i.ru, align 8, !tbaa !38   ; 2 uses
+.critedge.loopexit:                               ; preds = %bb.dd
+  %.pre432 = load ptr, ptr %i.ru, align 8, !tbaa !38
+  br label %.critedge
+
+.critedge:                                        ; preds = %.critedge.loopexit, %_ZNK5boost4urls21segments_encoded_base5frontEv.exit, %bb.cf, %_ZSt5countIPKccENSt15iterator_traitsIT_E15difference_typeES3_S3_RKT0_.exit265, %bb.cg
+  %35 = phi ptr [ %i.rv, %bb.cg ], [ %i.rv, %_ZNK5boost4urls21segments_encoded_base5frontEv.exit ], [ %i.rv, %_ZSt5countIPKccENSt15iterator_traitsIT_E15difference_typeES3_S3_RKT0_.exit265 ], [ %i.rv, %bb.cf ], [ %.pre432, %.critedge.loopexit ] ; 2 uses
+  %.sroa.21.2 = phi i64 [ %.sroa.21.0, %bb.cg ], [ %.sroa.21.0, %_ZNK5boost4urls21segments_encoded_base5frontEv.exit ], [ %.sroa.21.0, %_ZSt5countIPKccENSt15iterator_traitsIT_E15difference_typeES3_S3_RKT0_.exit265 ], [ %.sroa.21.0, %bb.cf ], [ %i.vd, %.critedge.loopexit ] ; 2 uses
   %.not.i.i274 = icmp eq ptr %35, null
   %i.vl = select i1 %.not.i.i274, ptr %i.rw, ptr %35 ; 5 uses
   %i.vm = getelementptr inbounds nuw i8, ptr %i.vl, i64 8

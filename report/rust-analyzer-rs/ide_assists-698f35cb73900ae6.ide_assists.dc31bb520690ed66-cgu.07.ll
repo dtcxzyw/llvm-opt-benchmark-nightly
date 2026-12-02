@@ -205,12 +205,13 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9genera
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes3AdtECsiU5vK8fN4ZC_11ide_assists.exit: ; preds = %bb.cq, %bb.cr
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac)
+  %.val = load ptr, ptr %i.ag, align 8            ; 3 uses
+  %i.ic = getelementptr inbounds nuw i8, ptr %.val, i64 48
+  %i.id = load i32, ptr %i.ic, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.af)
-  %.val = load ptr, ptr %i.ag, align 8, !nonnull !25, !noundef !25 ; 2 uses
-  %i.ic = getelementptr inbounds nuw i8, ptr %.val, i64 48 ; 2 uses
-  %i.id = load i32, ptr %i.ic, align 4, !noundef !25
+  %2 = getelementptr inbounds nuw i8, ptr %.val, i64 48
   %i.ie = add i32 %i.id, -1                       ; 2 uses
-  store i32 %i.ie, ptr %i.ic, align 4
+  store i32 %i.ie, ptr %2, align 4
   %i.if = icmp eq i32 %i.ie, 0
   br i1 %i.if, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4NameECsiU5vK8fN4ZC_11ide_assists.exit110.sink.split, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes4NameECsiU5vK8fN4ZC_11ide_assists.exit110
 

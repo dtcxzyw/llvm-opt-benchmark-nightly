@@ -205,7 +205,7 @@ bb.a:
   %6 = alloca %"class.Assimp::LWS::Element", align 8 ; 15 uses
   %i.f = alloca ptr, align 8                      ; 5 uses
   %7 = alloca %"class.Assimp::BatchLoader", align 8 ; 10 uses
-  %8 = alloca %"class.std::__cxx11::list.36", align 8 ; 58 uses
+  %8 = alloca %"class.std::__cxx11::list.36", align 8 ; 60 uses
   %9 = alloca %"struct.std::_List_const_iterator", align 8 ; 7 uses
   %i.g = alloca ptr, align 8                      ; 49 uses
   %i.h = alloca i32, align 4                      ; 5 uses
@@ -598,8 +598,13 @@ bb.r:                                             ; preds = %_ZN6Assimp9strtoul1
   %i.hs = getelementptr inbounds nuw i8, ptr %20, i64 152
   br label %bb.s
 
-.preheader601.a:                                  ; preds = %.loopexit602
-  %.sroa.0535.0759 = load ptr, ptr %8, align 8    ; 3 uses
+.preheader601:                                    ; preds = %.loopexit602
+  %.sroa.0535.0759.pre = load ptr, ptr %8, align 8 ; 3 uses
+  %.not586760 = icmp eq ptr %.sroa.0535.0759.pre, %8
+  br i1 %.not586760, label %.preheader, label %.preheader601.a
+
+.preheader601.a:                                  ; preds = %.preheader601
+  %.sroa.0535.0759 = load ptr, ptr %8, align 8    ; 2 uses
   %.not586760.a = icmp eq ptr %.sroa.0535.0759, %8
   br i1 %.not586760.a, label %.preheader, label %.preheader594
 
@@ -1002,7 +1007,7 @@ bb.ip:                                            ; preds = %.critedge.i.i480
   %i.agu = load ptr, ptr %i.agt, align 8          ; 3 uses
   store ptr %i.agu, ptr %9, align 8
   %.not585 = icmp eq ptr %i.agu, %i.ai
-  br i1 %.not585, label %.preheader601.a, label %bb.s, !llvm.loop !198
+  br i1 %.not585, label %.preheader601, label %bb.s, !llvm.loop !198
 
 bb.iq:                                            ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit434, %bb.fl, %bb.ex, %bb.dv, %bb.dc, %.body357, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit338, %bb.bk, %bb.v
   %.pn186.pn.pn.pn.pn.pn = phi { ptr, i32 } [ %.pn186.pn.pn.pn.pn, %bb.bk ], [ %.pn179.pn, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit338 ], [ %eh.lpad-body358, %.body357 ], [ %i.ja, %bb.v ], [ %i.wa, %bb.dc ], [ %i.xs, %bb.dv ], [ %.pn165, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit434 ], [ %i.aaf, %bb.ex ], [ %i.aav, %bb.fl ]
@@ -1015,7 +1020,7 @@ bb.iq:                                            ; preds = %_ZNSt7__cxx1112basi
   br i1 %.not586, label %.preheader.loopexit777, label %.preheader594, !llvm.loop !199
 
 .preheader594:                                    ; preds = %.preheader601.a, %.loopexit595
-  %.sroa.0535.0761 = phi ptr [ %.sroa.0535.0, %.loopexit595 ], [ %.sroa.0535.0759, %.preheader601.a ] ; 6 uses
+  %.sroa.0535.0761 = phi ptr [ %.sroa.0535.0, %.loopexit595 ], [ %.sroa.0535.0759.pre, %.preheader601.a ] ; 6 uses
   %.sroa.0527.0755 = load ptr, ptr %8, align 8    ; 2 uses
   %.not589756 = icmp eq ptr %.sroa.0527.0755, %8
   br i1 %.not589756, label %.loopexit595, label %.lr.ph758
@@ -1031,8 +1036,8 @@ bb.iq:                                            ; preds = %_ZNSt7__cxx1112basi
   %.sroa.0523.0762.pre = load ptr, ptr %8, align 8
   br label %.preheader
 
-.preheader:                                       ; preds = %.preheader.loopexit777, %.preheader601.a
-  %.sroa.0523.0762 = phi ptr [ %.sroa.0523.0762.pre, %.preheader.loopexit777 ], [ %.sroa.0535.0759, %.preheader601.a ] ; 2 uses
+.preheader:                                       ; preds = %.preheader601.a, %.preheader.loopexit777, %.preheader601
+  %.sroa.0523.0762 = phi ptr [ %.sroa.0523.0762.pre, %.preheader.loopexit777 ], [ %.sroa.0535.0759.pre, %.preheader601 ], [ %.sroa.0535.0759, %.preheader601.a ] ; 2 uses
   %.not587763 = icmp eq ptr %.sroa.0523.0762, %8
   br i1 %.not587763, label %._crit_edge.thread, label %.lr.ph766
 

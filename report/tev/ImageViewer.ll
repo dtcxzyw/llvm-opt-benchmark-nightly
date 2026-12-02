@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
 
 _ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37: ; preds = %bb.i, %._ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37.loopexit_crit_edge, %_ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit.thread
   %.not.i26107 = phi i1 [ %.not.i26105, %_ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit.thread ], [ %.not.i26, %._ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37.loopexit_crit_edge ], [ %.not.i26, %bb.i ]
-  %i.y = phi i64 [ %i.j, %_ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit.thread ], [ %i.t, %._ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37.loopexit_crit_edge ], [ %i.t, %bb.i ]
+  %i.y = phi i64 [ %i.j, %_ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit.thread ], [ %i.t, %._ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37.loopexit_crit_edge ], [ %i.t, %bb.i ] ; 2 uses
   %i.z = phi i64 [ %i.h, %_ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit.thread ], [ %i.p, %._ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37.loopexit_crit_edge ], [ %i.p, %bb.i ]
   %.0.lcssa.i.i.i.i106 = phi ptr [ %i.e, %_ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit.thread ], [ %.0.lcssa.i.i.i.i, %._ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37.loopexit_crit_edge ], [ %.0.lcssa.i.i.i.i, %bb.i ]
   %.pre-phi = phi i64 [ %i.h, %_ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit.thread ], [ %.pre81.a, %._ZNK3tev11ImageViewer7imageIdERKNSt3__110shared_ptrINS_5ImageEEE.exit37.loopexit_crit_edge ], [ %i.s, %bb.i ]
@@ -240,16 +240,17 @@ bb.k:                                             ; preds = %bb.j
   %i.ai = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   store ptr %i.ae, ptr %i.ai, align 8, !tbaa !509
   %i.aj = atomicrmw add ptr %i.ag, i64 1 monotonic, align 8 ; 0 uses
+  %.pre = load ptr, ptr %i.f, align 16, !tbaa !508
+  %.pre81 = load ptr, ptr %i.d, align 8, !tbaa !507
+  %.pre83 = ptrtoint ptr %.pre to i64
+  %.pre85 = ptrtoint ptr %.pre81 to i64
+  %.pre87 = sub i64 %.pre83, %.pre85
   br label %_ZNSt3__110shared_ptrIN3tev5ImageEEC2B8ne180100ERKS3_.exit.i
 
 _ZNSt3__110shared_ptrIN3tev5ImageEEC2B8ne180100ERKS3_.exit.i: ; preds = %_ZNSt3__110shared_ptrIN3tev5ImageEEC2B8ne180100ERKS3_.exit.thread, %bb.k
-  %9 = phi ptr [ %i.af, %_ZNSt3__110shared_ptrIN3tev5ImageEEC2B8ne180100ERKS3_.exit.thread ], [ %i.ai, %bb.k ]
-  %10 = load ptr, ptr %i.f, align 16, !tbaa !508
-  %11 = load ptr, ptr %i.d, align 8, !tbaa !507
-  %12 = ptrtoint ptr %10 to i64
-  %13 = ptrtoint ptr %11 to i64
-  %14 = sub i64 %12, %13
-  %i.ak = ashr exact i64 %14, 4
+  %.pre-phi88 = phi i64 [ %.pre87, %bb.k ], [ %i.y, %_ZNSt3__110shared_ptrIN3tev5ImageEEC2B8ne180100ERKS3_.exit.thread ]
+  %9 = phi ptr [ %i.ai, %bb.k ], [ %i.af, %_ZNSt3__110shared_ptrIN3tev5ImageEEC2B8ne180100ERKS3_.exit.thread ]
+  %i.ak = ashr exact i64 %.pre-phi88, 4
   invoke void @_ZN3tev11ImageViewer11insertImageENSt3__110shared_ptrINS_5ImageEEEmb(ptr noundef nonnull align 16 dereferenceable(1408) %0, ptr nofree noundef nonnull align 8 dereferenceable(16) %4, i64 noundef %i.ak, i1 noundef zeroext %3)
           to label %bb.l unwind label %.body
 

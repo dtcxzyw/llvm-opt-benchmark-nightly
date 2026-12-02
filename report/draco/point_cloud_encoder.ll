@@ -204,16 +204,17 @@ bb.x:                                             ; preds = %bb.w
 .split.us:                                        ; preds = %_ZNSt6vectorIiSaIiEE6resizeEm.exit166.split.us
   %i.ia = load ptr, ptr %i.b, align 8, !tbaa !29  ; 2 uses
   %i.ib = getelementptr inbounds nuw [8 x i8], ptr %i.ia, i64 %i.er
-  %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !32 ; 5 uses
+  %i.ic = load ptr, ptr %i.ib, align 8, !tbaa !32 ; 6 uses
   %i.id = getelementptr inbounds nuw i8, ptr %i.ic, i64 8
   %i.ie = load ptr, ptr %i.id, align 8, !tbaa !34 ; 2 uses
-  %i.if = getelementptr inbounds nuw i8, ptr %i.ic, i64 16 ; 2 uses
+  %i.if = getelementptr inbounds nuw i8, ptr %i.ic, i64 16
   %i.ig = load ptr, ptr %i.if, align 8, !tbaa !35
   %.not.i.i.i = icmp eq ptr %i.ig, %i.ie
   br i1 %.not.i.i.i, label %_ZNSt6vectorIiSaIiEE5clearEv.exit.i, label %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i.i
 
 _ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i.i:      ; preds = %.split.us
-  store ptr %i.ie, ptr %i.if, align 8, !tbaa !35
+  %1 = getelementptr inbounds nuw i8, ptr %i.ic, i64 16
+  store ptr %i.ie, ptr %1, align 8, !tbaa !35
   br label %_ZNSt6vectorIiSaIiEE5clearEv.exit.i
 
 _ZNSt6vectorIiSaIiEE5clearEv.exit.i:              ; preds = %_ZSt8_DestroyIPiiEvT_S1_RSaIT0_E.exit.i.i.i, %.split.us

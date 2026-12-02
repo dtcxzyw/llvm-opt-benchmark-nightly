@@ -204,20 +204,20 @@ bb.bj:                                            ; preds = %bb.bd
 bb.bk:                                            ; preds = %bb.bj
   %i.nm = load ptr, ptr %i.fj, align 8, !tbaa !140 ; 2 uses
   %.not259 = icmp eq ptr %i.nm, null
+  %.pre434 = load ptr, ptr %i.ee, align 8, !tbaa !120 ; 2 uses
   br i1 %.not259, label %.thread392, label %bb.bl
 
 bb.bl:                                            ; preds = %bb.bk
   %i.nn = load double, ptr %i.ei, align 8, !tbaa !119
-  %3 = load ptr, ptr %i.ee, align 8, !tbaa !120
   %i.no = load ptr, ptr %i.ep, align 8, !tbaa !109
-  %i.np = tail call i32 %i.nm(double noundef %i.nn, ptr noundef %3, ptr noundef %i.no) #14
+  %i.np = tail call i32 %i.nm(double noundef %i.nn, ptr noundef %.pre434, ptr noundef %i.no) #14
   %.not260 = icmp eq i32 %i.np, 0
   br i1 %.not260, label %bb.bm, label %.loopexit
 
 bb.bm:                                            ; preds = %bb.bl
   %i.nq = load ptr, ptr %i.ej, align 8, !tbaa !52 ; 4 uses
   %i.nr = load double, ptr %i.ei, align 8, !tbaa !119
-  %i.ns = load ptr, ptr %i.ee, align 8, !tbaa !120
+  %i.ns = load ptr, ptr %i.ee, align 8, !tbaa !120 ; 2 uses
   %i.nt = icmp eq ptr %i.nq, null
   br i1 %i.nt, label %mriStepInnerStepper_Reset.exit287.thread, label %bb.bn
 
@@ -238,7 +238,11 @@ mriStepInnerStepper_Reset.exit287:                ; preds = %bb.bo
   %i.oa = getelementptr inbounds nuw i8, ptr %i.nq, i64 48
   store i32 %i.nz, ptr %i.oa, align 8, !tbaa !106
   %.not261 = icmp eq i32 %i.nz, 0
-  br i1 %.not261, label %.thread392, label %mriStepInnerStepper_Reset.exit287.thread
+  br i1 %.not261, label %mriStepInnerStepper_Reset.exit287..thread392_crit_edge, label %mriStepInnerStepper_Reset.exit287.thread
+
+mriStepInnerStepper_Reset.exit287..thread392_crit_edge: ; preds = %mriStepInnerStepper_Reset.exit287
+  %.pre433 = load ptr, ptr %i.ee, align 8, !tbaa !120
+  br label %.thread392
 
 mriStepInnerStepper_Reset.exit287.thread:         ; preds = %bb.bm, %bb.bn, %mriStepInnerStepper_Reset.exit287
   tail call void (ptr, i32, i32, ptr, ptr, ptr, ...) @arkProcessError(ptr noundef nonnull %0, i32 noundef -34, i32 noundef 2727, ptr noundef nonnull @__func__.mriStep_TakeStepMRISR, ptr noundef nonnull @.str, ptr noundef nonnull @.str.16) #14
@@ -544,9 +548,9 @@ bb.cg:                                            ; preds = %bb.cf
   tail call void @N_VLinearSum(double noundef 1.000000e+00, ptr noundef %i.su, double noundef 1.000000e+00, ptr noundef %i.sx, ptr noundef %i.su) #14
   br label %.thread393
 
-.thread392:                                       ; preds = %bb.bk, %mriStepInnerStepper_Reset.exit287, %bb.bo
-  %4 = load ptr, ptr %i.ee, align 8, !tbaa !120
-  tail call void @N_VScale(double noundef 1.000000e+00, ptr noundef %4, ptr noundef %i.e) #14
+.thread392:                                       ; preds = %mriStepInnerStepper_Reset.exit287..thread392_crit_edge, %bb.bk, %bb.bo
+  %3 = phi ptr [ %.pre433, %mriStepInnerStepper_Reset.exit287..thread392_crit_edge ], [ %i.ns, %bb.bo ], [ %.pre434, %bb.bk ]
+  tail call void @N_VScale(double noundef 1.000000e+00, ptr noundef %3, ptr noundef %i.e) #14
   br label %.thread393
 
 .thread393:                                       ; preds = %bb.bq, %bb.cg, %bb.cf, %bb.ce, %bb.bj, %.thread392
