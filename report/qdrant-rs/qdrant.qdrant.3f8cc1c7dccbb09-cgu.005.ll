@@ -204,14 +204,14 @@ bb.z:                                             ; preds = %bb.x
   %.val48 = load ptr, ptr %i.au, align 8, !noundef !26 ; 2 uses
   %i.ce = getelementptr inbounds nuw i8, ptr %.val48, i64 208
   %i.cf = load i64, ptr %i.ce, align 8, !noundef !26
-  %.not110 = icmp eq i64 %i.bz, 0
-  %..i62 = select i1 %.not110, i64 %i.cf, i64 %.val3.i ; 2 uses
+  %3 = trunc nuw i64 %i.bz to i1
+  %..i62 = select i1 %3, i64 %.val3.i, i64 %i.cf  ; 2 uses
   %i.cg = getelementptr i8, ptr %i.by, i64 64
   %.val.i64 = load i64, ptr %i.cg, align 8, !range !34, !alias.scope !13652, !noundef !26
   %i.ch = getelementptr i8, ptr %i.by, i64 72
   %.val3.i65 = load i64, ptr %i.ch, align 8, !alias.scope !13652
-  %.not111 = icmp eq i64 %.val.i64, 0
-  br i1 %.not111, label %bb.aa, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvMNtNtNtCsPYQCUnoTxQ_10collection10operations12verification5queryNtNtNtB1b_15universal_query16collection_query5Query14check_fullscan0s2_0ECsl8OoimOLbh_6qdrant.exit
+  %4 = trunc nuw i64 %.val.i64 to i1
+  br i1 %4, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvMNtNtNtCsPYQCUnoTxQ_10collection10operations12verification5queryNtNtNtB1b_15universal_query16collection_query5Query14check_fullscan0s2_0ECsl8OoimOLbh_6qdrant.exit, label %bb.aa
 
 bb.aa:                                            ; preds = %.thread149, %bb.z
   %..i62136143156 = phi i64 [ %i.cc, %.thread149 ], [ %..i62, %bb.z ] ; 3 uses
@@ -614,11 +614,10 @@ bb.ia:                                            ; preds = %bb.hz
   %i.agg = add i64 %i.agf, %..i134.i.i.i.i.i.i.i
   store i64 %i.agg, ptr %i.age, align 8, !noalias !14963
   %.sroa.3.0.i137.i.i.i.i.i.i.i = select i1 %.not.i131.not.not.i.i.i.i.i.i.i, i64 undef, i64 %.sroa.7194.0.copyload.i.i.i.i.i.i.i ; 2 uses
-  %3 = and i64 %.sroa.0191.0.copyload.i.i.i.i.i.i.i, 1
-  %.not.i.i.i.i.i.i.i = icmp eq i64 %3, 0
-  %.not63.i.i.i.i.i.i.i = icmp eq i64 %.sroa.3.0.i137.i.i.i.i.i.i.i, 0
-  %or.cond.i.i.i.i.i.i.i = select i1 %.not.i.i.i.i.i.i.i, i1 true, i1 %.not63.i.i.i.i.i.i.i
-  br i1 %or.cond.i.i.i.i.i.i.i, label %bb.id, label %bb.ib
+  %3 = trunc i64 %.sroa.0191.0.copyload.i.i.i.i.i.i.i to i1
+  %.not63.i.i.i.i.i.i.i = icmp ne i64 %.sroa.3.0.i137.i.i.i.i.i.i.i, 0
+  %or.cond.i.i.i.i.i.i.i = select i1 %3, i1 %.not63.i.i.i.i.i.i.i, i1 false
+  br i1 %or.cond.i.i.i.i.i.i.i, label %bb.ib, label %bb.id
 
 bb.ib:                                            ; preds = %.cont.i.i.i.i.i.i.i
   %i.agh = getelementptr inbounds nuw i8, ptr %1, i64 3040 ; 3 uses

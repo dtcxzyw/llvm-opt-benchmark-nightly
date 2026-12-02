@@ -204,16 +204,16 @@ bb.v:                                             ; preds = %_RNvMNtCs1SQIzZDXHN
 bb.w:                                             ; preds = %bb.v, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtB4_4task4wake5WakerEECshnt8FRa5Rut_11native_ping.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ay)
   %i.cl = getelementptr inbounds nuw i8, ptr %1, i64 144 ; 2 uses
-  %i.cm = getelementptr inbounds nuw i8, ptr %i.aj, i64 8 ; 2 uses
-  %i.cn = getelementptr inbounds nuw i8, ptr %1, i64 288 ; 4 uses
-  %i.co = getelementptr inbounds nuw i8, ptr %i.ai, i64 32
-  %i.cp = getelementptr inbounds nuw i8, ptr %1, i64 296
-  %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 304
-  %i.cr = getelementptr inbounds nuw i8, ptr %1, i64 312
-  %i.cs = getelementptr inbounds nuw i8, ptr %i.ag, i64 136
-  %i.ct = getelementptr inbounds nuw i8, ptr %i.ah, i64 136 ; 2 uses
-  %i.cu = getelementptr inbounds nuw i8, ptr %i.ah, i64 120
-  %i.cv = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
+  %i.cm = getelementptr inbounds nuw i8, ptr %1, i64 312
+  %i.cn = getelementptr inbounds nuw i8, ptr %i.ag, i64 136
+  %i.co = getelementptr inbounds nuw i8, ptr %i.ah, i64 136 ; 2 uses
+  %i.cp = getelementptr inbounds nuw i8, ptr %i.ah, i64 120
+  %i.cq = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
+  %i.cr = getelementptr inbounds nuw i8, ptr %i.aj, i64 8 ; 2 uses
+  %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 288 ; 4 uses
+  %i.ct = getelementptr inbounds nuw i8, ptr %i.ai, i64 32
+  %i.cu = getelementptr inbounds nuw i8, ptr %1, i64 296
+  %i.cv = getelementptr inbounds nuw i8, ptr %1, i64 304
   br label %.backedge
 
 bb.x:                                             ; preds = %bb.v
@@ -616,19 +616,18 @@ bb.br:                                            ; preds = %bb.ei, %bb.ax
 
 bb.bs:                                            ; preds = %.backedge
   %i.il = load i64, ptr %i.aj, align 8, !range !18, !noundef !19
-  %3 = and i64 %i.il, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.bt, label %bb.bu
+  %3 = trunc i64 %i.il to i1
+  br i1 %3, label %bb.bu, label %bb.bt
 
 bb.bt:                                            ; preds = %bb.bs
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aj)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ah)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ag)
-  invoke void @_RNvXsu_NtCsgV0iE8Xkxiy_15futures_channel4mpscINtB5_8ReceiverNtNtNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4pool4task22PendingConnectionEventENtNtCsgtKVDLJNbYN_12futures_core6stream6Stream9poll_nextCshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef nonnull sret([160 x i8]) align 8 captures(address) dereferenceable(160) %i.ag, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.cr, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2)
+  invoke void @_RNvXsu_NtCsgV0iE8Xkxiy_15futures_channel4mpscINtB5_8ReceiverNtNtNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4pool4task22PendingConnectionEventENtNtCsgtKVDLJNbYN_12futures_core6stream6Stream9poll_nextCshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef nonnull sret([160 x i8]) align 8 captures(address) dereferenceable(160) %i.ag, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.cm, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.cc unwind label %.loopexit
 
 bb.bu:                                            ; preds = %bb.bs
-  %i.im = load ptr, ptr %i.cm, align 8, !noundef !19
+  %i.im = load ptr, ptr %i.cr, align 8, !noundef !19
   %i.in = icmp eq ptr %i.im, null
   br i1 %i.in, label %bb.bv, label %bb.bw
 
@@ -641,9 +640,9 @@ bb.bv:                                            ; preds = %_RINvMNtNtCs6b9j1MK
 
 bb.bw:                                            ; preds = %bb.bu
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ai)
-  %i.io = load <2 x ptr>, ptr %i.cm, align 8
+  %i.io = load <2 x ptr>, ptr %i.cr, align 8
   store <2 x ptr> %i.io, ptr %i.ai, align 16
-  store i8 0, ptr %i.co, align 16
+  store i8 0, ptr %i.ct, align 16
   call void @llvm.experimental.noalias.scope.decl(metadata !6853)
   call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #19, !noalias !6854
   %i.ip = call noundef align 8 dereferenceable_or_null(40) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 16, 13945) 40, i64 noundef 8) #19, !noalias !6854 ; 4 uses
@@ -671,17 +670,17 @@ bb.bz:                                            ; preds = %bb.by
 
 _RNvYNCNvMs2_NtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolINtBa_4PoolINtNtNtBe_7handler6select23ConnectionHandlerSelectNtNtCskAdJPD5N6XB_11libp2p_ping7handler7HandlerNtNtCsfY02lUNHLPc_15libp2p_identify7handler7HandlerEE4poll0NtNtNtCsl9hx9jpF0W9_12futures_util6future6future9FutureExt5boxedCshnt8FRa5Rut_11native_ping.exit.i: ; preds = %bb.bw
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %i.ip, ptr noundef nonnull readonly align 16 dereferenceable(40) %i.ai, i64 40, i1 false), !noalias !6853
-  %i.it = load ptr, ptr %i.cn, align 8, !alias.scope !6853, !noundef !19
+  %i.it = load ptr, ptr %i.cs, align 8, !alias.scope !6853, !noundef !19
   %.not.i187 = icmp eq ptr %i.it, null
   br i1 %.not.i187, label %bb.cb, label %bb.ca
 
 bb.ca:                                            ; preds = %_RNvYNCNvMs2_NtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolINtBa_4PoolINtNtNtBe_7handler6select23ConnectionHandlerSelectNtNtCskAdJPD5N6XB_11libp2p_ping7handler7HandlerNtNtCsfY02lUNHLPc_15libp2p_identify7handler7HandlerEE4poll0NtNtNtCsl9hx9jpF0W9_12futures_util6future6future9FutureExt5boxedCshnt8FRa5Rut_11native_ping.exit.i
-  invoke void @_RNvMs4_NtNtCsl9hx9jpF0W9_12futures_util6stream17futures_unorderedINtB5_16FuturesUnorderedINtNtCskKLDkoKarTP_4core3pin3PinINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtNtB1u_6future6future6Futurep6OutputuNtNtB1u_6marker4SendEL_EEE4pushCshnt8FRa5Rut_11native_ping(ptr noundef nonnull align 8 dereferenceable(24) %i.cn, ptr noundef nonnull %i.ip, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @754)
+  invoke void @_RNvMs4_NtNtCsl9hx9jpF0W9_12futures_util6stream17futures_unorderedINtB5_16FuturesUnorderedINtNtCskKLDkoKarTP_4core3pin3PinINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtNtB1u_6future6future6Futurep6OutputuNtNtB1u_6marker4SendEL_EEE4pushCshnt8FRa5Rut_11native_ping(ptr noundef nonnull align 8 dereferenceable(24) %i.cs, ptr noundef nonnull %i.ip, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @754)
           to label %_RINvMNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolNtB3_10ExecSwitch5spawnNCNvMs2_B3_INtB3_4PoolINtNtNtB7_7handler6select23ConnectionHandlerSelectNtNtCskAdJPD5N6XB_11libp2p_ping7handler7HandlerNtNtCsfY02lUNHLPc_15libp2p_identify7handler7HandlerEE4poll0ECshnt8FRa5Rut_11native_ping.exit unwind label %.loopexit, !noalias !6856
 
 bb.cb:                                            ; preds = %_RNvYNCNvMs2_NtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolINtBa_4PoolINtNtNtBe_7handler6select23ConnectionHandlerSelectNtNtCskAdJPD5N6XB_11libp2p_ping7handler7HandlerNtNtCsfY02lUNHLPc_15libp2p_identify7handler7HandlerEE4poll0NtNtNtCsl9hx9jpF0W9_12futures_util6future6future9FutureExt5boxedCshnt8FRa5Rut_11native_ping.exit.i
-  %i.iu = load ptr, ptr %i.cp, align 8, !alias.scope !6853, !nonnull !19, !noundef !19
-  %i.iv = load ptr, ptr %i.cq, align 8, !alias.scope !6853, !nonnull !19, !align !20, !noundef !19
+  %i.iu = load ptr, ptr %i.cu, align 8, !alias.scope !6853, !nonnull !19, !noundef !19
+  %i.iv = load ptr, ptr %i.cv, align 8, !alias.scope !6853, !nonnull !19, !align !20, !noundef !19
   %i.iw = getelementptr inbounds nuw i8, ptr %i.iv, i64 24
   %i.ix = load ptr, ptr %i.iw, align 8, !invariant.load !19, !noalias !6857, !nonnull !19
   invoke void %i.ix(ptr noundef nonnull %i.iu, ptr noundef nonnull %i.ip, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @754, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @158) #28
@@ -692,7 +691,7 @@ _RINvMNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolNtB3_10ExecSwitch5spawnNC
   br label %bb.bv
 
 bb.cc:                                            ; preds = %bb.bt
-  %i.iy = load i64, ptr %i.cs, align 8, !range !6858, !noundef !19
+  %i.iy = load i64, ptr %i.cn, align 8, !range !6858, !noundef !19
   switch i64 %i.iy, label %bb.ce [
     i64 -4, label %bb.cd
     i64 -3, label %bb.cf
@@ -701,13 +700,13 @@ bb.cc:                                            ; preds = %bb.bt
 bb.cd:                                            ; preds = %bb.cc
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ah)
-  invoke void @_RNvMNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolNtB2_10ExecSwitch13advance_local(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.cn, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2)
+  invoke void @_RNvMNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolNtB2_10ExecSwitch13advance_local(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.cs, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.ev unwind label %.loopexit.split-lp
 
 bb.ce:                                            ; preds = %bb.cc
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(160) %i.ah, ptr noundef nonnull align 8 dereferenceable(160) %i.ag, i64 160, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag)
-  %i.iz = load i64, ptr %i.ct, align 8, !range !50, !noundef !19
+  %i.iz = load i64, ptr %i.co, align 8, !range !50, !noundef !19
   %.not148 = icmp eq i64 %i.iz, -2                ; 2 uses
   br i1 %.not148, label %bb.cg, label %bb.ch
 
@@ -717,12 +716,12 @@ bb.cf:                                            ; preds = %bb.cc
 
 bb.cg:                                            ; preds = %bb.ce
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o)
-  %i.ja = load i64, ptr %i.cu, align 8, !noundef !19 ; 2 uses
+  %i.ja = load i64, ptr %i.cp, align 8, !noundef !19 ; 2 uses
   store i64 %i.ja, ptr %i.o, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.n, ptr noundef nonnull align 8 dereferenceable(120) %i.ah, i64 120, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
-  invoke void @_RINvMs1_NtCsjqcU1oJFKXj_9hashbrown3mapINtB6_7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdNtNtBQ_4pool17PendingConnectionNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE6removeBO_ECshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef nonnull sret([176 x i8]) align 8 captures(none) dereferenceable(176) %i.m, ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.cv, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.o)
+  invoke void @_RINvMs1_NtCsjqcU1oJFKXj_9hashbrown3mapINtB6_7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdNtNtBQ_4pool17PendingConnectionNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE6removeBO_ECshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef nonnull sret([176 x i8]) align 8 captures(none) dereferenceable(176) %i.m, ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.cq, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.o)
           to label %bb.dq unwind label %bb.ep
 
 bb.ch:                                            ; preds = %bb.ce
@@ -741,7 +740,7 @@ bb.ch:                                            ; preds = %bb.ce
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.ad, ptr noundef nonnull align 8 dereferenceable(56) %i.jh, i64 56, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.y)
-  invoke void @_RINvMs1_NtCsjqcU1oJFKXj_9hashbrown3mapINtB6_7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdNtNtBQ_4pool17PendingConnectionNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE6removeBO_ECshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef nonnull sret([176 x i8]) align 8 captures(none) dereferenceable(176) %i.y, ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.cv, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.af)
+  invoke void @_RINvMs1_NtCsjqcU1oJFKXj_9hashbrown3mapINtB6_7HashMapNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection12ConnectionIdNtNtBQ_4pool17PendingConnectionNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE6removeBO_ECshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef nonnull sret([176 x i8]) align 8 captures(none) dereferenceable(176) %i.y, ptr noalias nofree noundef nonnull align 8 dereferenceable(48) %i.cq, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(8) %i.af)
           to label %bb.cj unwind label %bb.ci
 
 bb.ci:                                            ; preds = %bb.cl, %bb.ch
@@ -923,7 +922,7 @@ bb.cz:                                            ; preds = %bb.cy
   store ptr %i.jg, ptr %.sroa.456.0..sroa_idx, align 8
   %.sroa.658.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.r, i64 96
   store i64 %i.kv, ptr %.sroa.658.0..sroa_idx, align 8
-  invoke fastcc void @_RINvMNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolNtB3_10ExecSwitch5spawnINtNtNtCsl9hx9jpF0W9_12futures_util6future7poll_fn6PollFnNCNvMs2_B3_INtB3_4PoolINtNtNtB7_7handler6select23ConnectionHandlerSelectNtNtCskAdJPD5N6XB_11libp2p_ping7handler7HandlerNtNtCsfY02lUNHLPc_15libp2p_identify7handler7HandlerEE4polls0_0EECshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef align 8 dereferenceable(24) %i.cn, ptr noalias nofree noundef align 8 captures(address) dereferenceable(104) %i.r)
+  invoke fastcc void @_RINvMNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolNtB3_10ExecSwitch5spawnINtNtNtCsl9hx9jpF0W9_12futures_util6future7poll_fn6PollFnNCNvMs2_B3_INtB3_4PoolINtNtNtB7_7handler6select23ConnectionHandlerSelectNtNtCskAdJPD5N6XB_11libp2p_ping7handler7HandlerNtNtCsfY02lUNHLPc_15libp2p_identify7handler7HandlerEE4polls0_0EECshnt8FRa5Rut_11native_ping(ptr noalias nofree noundef align 8 dereferenceable(24) %i.cs, ptr noalias nofree noundef align 8 captures(address) dereferenceable(104) %i.r)
           to label %bb.dc unwind label %bb.db
 
 bb.da:                                            ; preds = %bb.cy
@@ -1091,7 +1090,7 @@ bb.dp:                                            ; preds = %bb.dn, %bb.ci
 .thread263:                                       ; preds = %.loopexit277, %.loopexit.split-lp278, %bb.ee, %bb.ef, %.thread251, %bb.ep, %bb.do
   %.not148324 = phi i1 [ true, %bb.ep ], [ true, %bb.ef ], [ true, %bb.ee ], [ false, %.thread251 ], [ false, %bb.do ], [ true, %.loopexit277 ], [ %.not148, %.loopexit.split-lp278 ] ; 2 uses
   %.pn144.pn = phi { ptr, i32 } [ %i.oj, %bb.ep ], [ %i.mv, %bb.ef ], [ %i.mv, %bb.ee ], [ %.pn134.pn241254, %.thread251 ], [ %.pn130, %bb.do ], [ %lpad.loopexit279, %.loopexit277 ], [ %lpad.loopexit.split-lp280, %.loopexit.split-lp278 ] ; 4 uses
-  %i.mj = load i64, ptr %i.ct, align 8, !range !50, !noundef !19
+  %i.mj = load i64, ptr %i.co, align 8, !range !50, !noundef !19
   %.not147 = icmp eq i64 %i.mj, -2
   br i1 %.not147, label %bb.er, label %bb.eq
 

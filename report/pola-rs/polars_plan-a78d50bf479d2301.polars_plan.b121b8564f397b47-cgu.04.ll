@@ -205,12 +205,10 @@ bb.j:                                             ; preds = %bb.g
 bb.k:                                             ; preds = %bb.j
   %i.u = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
-  %i.v = load i8, ptr %i.k, align 16, !dbg !168310, !range !4448, !noundef !3965 ; 2 uses
-  %5 = icmp ne i8 %i.v, 37, !dbg !168310
+  %i.v = load i8, ptr %i.k, align 16, !dbg !168310, !range !4448, !noundef !3965
   %i.w = trunc nuw i8 %.sroa.016.0 to i1, !dbg !168310
-  %or.cond = and i1 %5, %i.w, !dbg !168310
   %i.x = icmp samesign ult i8 %i.v, 35
-  %or.cond32.not = select i1 %or.cond, i1 %i.x, i1 false, !dbg !168310
+  %or.cond32.not = select i1 %i.w, i1 %i.x, i1 false, !dbg !168310
   br i1 %or.cond32.not, label %bb.l, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionIBH_INtNtCsgZ49sUHp3tW_5alloc6borrow3CowNtNtNtCsfcROwRM8ZtH_11polars_plan5plans3lit12LiteralValueEEEEB1M_.exit, !dbg !168310
 
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionIBH_INtNtCsgZ49sUHp3tW_5alloc6borrow3CowNtNtNtCsfcROwRM8ZtH_11polars_plan5plans3lit12LiteralValueEEEEB1M_.exit: ; preds = %bb.l, %bb.b, %bb.c, %bb.k

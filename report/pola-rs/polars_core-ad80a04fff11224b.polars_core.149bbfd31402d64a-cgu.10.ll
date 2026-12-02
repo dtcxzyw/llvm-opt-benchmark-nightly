@@ -204,9 +204,8 @@ bb.at:                                            ; preds = %bb.as
 bb.au:                                            ; preds = %bb.c
   %i.jo = trunc i64 %1 to i32, !dbg !124914
   call void @_RNvXs_NtNtCsgZ49sUHp3tW_5alloc3vec21spec_from_iter_nestedINtB6_3VecmEINtB4_18SpecFromIterNestedmINtNtNtCscgRAwXFJnXP_4core3ops5range5RangemEE9from_iterCs1LHh8CLbVkQ_11polars_core(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.r, i32 noundef 0, i32 noundef %i.jo), !dbg !124915
-  %6 = and i8 %5, 1, !dbg !124916
-  %or.cond3.not = icmp eq i8 %6, 0, !dbg !124916
-  br i1 %or.cond3.not, label %bb.ay, label %bb.bd, !dbg !124916
+  %6 = trunc i8 %5 to i1, !dbg !124916
+  br i1 %6, label %bb.bd, label %bb.ay, !dbg !124916
 
 _RINvNtNtCsci2cbTAlhZn_4rand3seq6index_6sampleNtNtNtB6_4rngs5small8SmallRngECs1LHh8CLbVkQ_11polars_core.exit: ; preds = %bb.ai, %bb.at, %_RINvNtNtCsci2cbTAlhZn_4rand3seq6index_12sample_floydNtNtNtB6_4rngs5small8SmallRngECs1LHh8CLbVkQ_11polars_core.exit.i, %_RINvNtNtCsci2cbTAlhZn_4rand3seq6index_16sample_rejectionmNtNtNtB6_4rngs5small8SmallRngECs1LHh8CLbVkQ_11polars_core.exit.i, %_RINvNtNtCsci2cbTAlhZn_4rand3seq6index_16sample_rejectionyNtNtNtB6_4rngs5small8SmallRngECs1LHh8CLbVkQ_11polars_core.exit.i
   %i.jp = load i64, ptr %i.p, align 8, !dbg !124661, !range !5767, !noundef !5453

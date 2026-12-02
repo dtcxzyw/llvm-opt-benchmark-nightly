@@ -204,7 +204,7 @@ bb.ab:                                            ; preds = %bb.z, %bb.aa, %bb.f
   %i.dj = load ptr, ptr %i.di, align 8, !tbaa !25
   %i.dk = sext i32 %.2302 to i64
   %i.dl = getelementptr inbounds [2 x i8], ptr %i.dj, i64 %i.dk
-  %i.dm = load i16, ptr %i.dl, align 2, !tbaa !50 ; 19 uses
+  %i.dm = load i16, ptr %i.dl, align 2, !tbaa !50 ; 18 uses
   %i.dn = load i16, ptr %i.n, align 2, !tbaa !56
   %.not651 = icmp ult i16 %i.dm, %i.dn
   br i1 %.not651, label %bb.ac, label %bb.ad
@@ -235,11 +235,9 @@ bb.ag:                                            ; preds = %bb.af
   br i1 %.not.i477, label %_ZNK6icu_7815Normalizer2Impl26norm16HasCompBoundaryAfterEta.exit.thread, label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag
-  %.not.i.i = icmp eq i16 %i.dm, 1
-  %or.cond645 = or i1 %.not417, %.not.i.i
   %i.dt = and i16 %i.dm, 6
   %i.du = icmp samesign ult i16 %i.dt, 3
-  %or.cond696 = select i1 %or.cond645, i1 true, i1 %i.du
+  %or.cond696 = select i1 %.not417, i1 true, i1 %i.du
   br i1 %or.cond696, label %_ZNK6icu_7815Normalizer2Impl26norm16HasCompBoundaryAfterEta.exit.thread520, label %_ZNK6icu_7815Normalizer2Impl26norm16HasCompBoundaryAfterEta.exit.thread
 
 _ZNK6icu_7815Normalizer2Impl26norm16HasCompBoundaryAfterEta.exit.thread: ; preds = %bb.ah, %bb.ag
