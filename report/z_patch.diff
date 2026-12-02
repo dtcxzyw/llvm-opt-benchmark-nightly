@@ -1,0 +1,76 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineCompares.cpp b/llvm/lib/Transforms/InstCombine/InstCombineCompares.cpp
+index c76fb38c9c788a..73b3e2ed8dea83 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineCompares.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineCompares.cpp
+@@ -2168,6 +2168,18 @@ Instruction *InstCombinerImpl::foldICmpOrConstant(ICmpInst &Cmp,
+     return new ICmpInst(Pred, OrOp0, NewC);
+   }
+ 
++  // (icmp ult/ugt (or disjoint x, C0), C1)
++  //    -> (icmp ult/ugt x, C1-C0)
++  const APInt *C0;
++  if ((Pred == ICmpInst::ICMP_ULT || Pred == ICmpInst::ICMP_UGT) &&
++      match(OrOp1, m_APInt(C0)) &&
++      cast<PossiblyDisjointInst>(Or)->isDisjoint()) {
++    bool Overflow;
++    APInt NewC = C.usub_ov(*C0, Overflow);
++    if (!Overflow)
++      return new ICmpInst(Pred, OrOp0, ConstantInt::get(Or->getType(), NewC));
++  }
++
+   const APInt *MaskC;
+   if (match(OrOp1, m_APInt(MaskC)) && Cmp.isEquality()) {
+     if (*MaskC == C && (C + 1).isPowerOf2()) {
+diff --git a/llvm/test/Transforms/InstCombine/icmp-or.ll b/llvm/test/Transforms/InstCombine/icmp-or.ll
+index 6e054bd8d8839e..340401c4fbfa04 100644
+--- a/llvm/test/Transforms/InstCombine/icmp-or.ll
++++ b/llvm/test/Transforms/InstCombine/icmp-or.ll
+@@ -1004,3 +1004,34 @@ define i1 @or_disjoint_with_constants_fail_missing_const2(i8 %x, i8 %y) {
+   ret i1 %cmp
+ }
+ 
++define i1 @or_disjoint_ugt_with_constants(i8 %x) {
++; CHECK-LABEL: @or_disjoint_ugt_with_constants(
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ugt i8 [[X:%.*]], 84
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %or = or disjoint i8 %x, 16
++  %cmp = icmp ugt i8 %or, 100
++  ret i1 %cmp
++}
++
++define i1 @or_disjoint_ult_with_constants(i8 %x) {
++; CHECK-LABEL: @or_disjoint_ult_with_constants(
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ult i8 [[X:%.*]], 66
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %or = or disjoint i8 %x, 5
++  %cmp = icmp ult i8 %or, 71
++  ret i1 %cmp
++}
++
++define i1 @or_disjoint_ugt_with_constants_not_disjoint(i8 %x) {
++; CHECK-LABEL: @or_disjoint_ugt_with_constants_not_disjoint(
++; CHECK-NEXT:    [[OR:%.*]] = or i8 [[X:%.*]], 16
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ugt i8 [[OR]], 100
++; CHECK-NEXT:    ret i1 [[CMP]]
++;
++  %or = or i8 %x, 16
++  %cmp = icmp ugt i8 %or, 100
++  ret i1 %cmp
++}
++
+diff --git a/llvm/test/Transforms/InstCombine/known-bits.ll b/llvm/test/Transforms/InstCombine/known-bits.ll
+index 38f75d75e10d90..94e0d2cfdbc027 100644
+--- a/llvm/test/Transforms/InstCombine/known-bits.ll
++++ b/llvm/test/Transforms/InstCombine/known-bits.ll
+@@ -532,8 +532,7 @@ if.else:
+ define i1 @test_icmp_or_distjoint(i8 %n, i1 %other) {
+ ; CHECK-LABEL: @test_icmp_or_distjoint(
+ ; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[N_OR:%.*]] = or disjoint i8 [[N:%.*]], 16
+-; CHECK-NEXT:    [[CMP:%.*]] = icmp ugt i8 [[N_OR]], -111
++; CHECK-NEXT:    [[CMP:%.*]] = icmp ugt i8 [[N:%.*]], -127
+ ; CHECK-NEXT:    br i1 [[CMP]], label [[IF_THEN:%.*]], label [[IF_ELSE:%.*]]
+ ; CHECK:       if.then:
+ ; CHECK-NEXT:    ret i1 true
