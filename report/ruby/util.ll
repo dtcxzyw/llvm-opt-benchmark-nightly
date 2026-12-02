@@ -204,8 +204,8 @@ bb.ds:                                            ; preds = %bb.dr
   %i.qu = shl nuw i32 %.218.i.i.i, 2
   %.319.i.i.i = select i1 %.not23.i.i.i, i32 %i.qu, i32 %.218.i.i.i ; 2 uses
   %.3.i.i.i = select i1 %.not23.i.i.i, i32 %i.qt, i32 %.2.i.i.i ; 2 uses
-  %2 = add nuw nsw i32 %.3.i.i.i, 1
-  %.not25.i.i.i = icmp ult i32 %.319.i.i.i, 1073741824
+  %2 = or disjoint i32 %.3.i.i.i, 1
+  %.not25.i.i.i = icmp samesign ult i32 %.319.i.i.i, 1073741824
   %spec.select27.i.i.i = select i1 %.not25.i.i.i, i32 32, i32 %2
   %.not2428.i.i.i = icmp slt i32 %.319.i.i.i, 0
   %.020.i.i.i = select i1 %.not2428.i.i.i, i32 %.3.i.i.i, i32 %spec.select27.i.i.i ; 6 uses
@@ -294,8 +294,8 @@ b2d.exit.i:                                       ; preds = %bb.eb, %bb.dy, %bb.
   %i.sh = shl nuw i32 %.218.i.i15.i, 2
   %.319.i.i18.i = select i1 %.not23.i.i17.i, i32 %i.sh, i32 %.218.i.i15.i ; 2 uses
   %.3.i.i19.i = select i1 %.not23.i.i17.i, i32 %i.sg, i32 %.2.i.i16.i ; 2 uses
-  %3 = add nuw nsw i32 %.3.i.i19.i, 1
-  %.not25.i.i20.i = icmp ult i32 %.319.i.i18.i, 1073741824
+  %3 = or disjoint i32 %.3.i.i19.i, 1
+  %.not25.i.i20.i = icmp samesign ult i32 %.319.i.i18.i, 1073741824
   %spec.select27.i.i21.i = select i1 %.not25.i.i20.i, i32 32, i32 %3
   %.not2428.i.i22.i = icmp slt i32 %.319.i.i18.i, 0
   %.020.i.i23.i = select i1 %.not2428.i.i22.i, i32 %.3.i.i19.i, i32 %spec.select27.i.i21.i ; 6 uses
@@ -698,7 +698,7 @@ bb.b:                                             ; preds = %bb.a
   %.not37 = icmp eq i64 %sum.shift, 0             ; 2 uses
   %i.k = or disjoint i32 %i.h, 1048576
   %spec.select = select i1 %.not37, i32 %i.h, i32 %i.k ; 13 uses
-  %.sroa.0.0.extract.trunc = trunc i64 %.sroa.0.4.insert.insert to i32 ; 11 uses
+  %.sroa.0.0.extract.trunc = trunc i64 %.sroa.0.4.insert.insert to i32 ; 10 uses
   %.not38 = icmp eq i32 %.sroa.0.0.extract.trunc, 0
   br i1 %.not38, label %bb.k, label %bb.c
 
@@ -748,17 +748,14 @@ bb.h:                                             ; preds = %bb.c
   %i.z = or disjoint i32 %.228.i, 2
   %i.aa = lshr exact i32 %.2.i, 2
   %.329.i = select i1 %.not36.i, i32 %i.z, i32 %.228.i ; 3 uses
-  %.3.i = select i1 %.not36.i, i32 %i.aa, i32 %.2.i ; 5 uses
+  %.3.i = select i1 %.not36.i, i32 %i.aa, i32 %.2.i ; 4 uses
   %i.ab = and i32 %.3.i, 1
   %.not37.i = icmp eq i32 %i.ab, 0
   br i1 %.not37.i, label %bb.i, label %lo0bits.exit
 
 bb.i:                                             ; preds = %bb.h
-  %3 = add nuw nsw i32 %.329.i, 1
+  %3 = or disjoint i32 %.329.i, 1
   %i.ac = lshr exact i32 %.3.i, 1
-  %.not38.i = icmp eq i32 %.3.i, 0                ; 2 uses
-  %spec.select91 = select i1 %.not38.i, i32 32, i32 %3
-  %spec.select92 = select i1 %.not38.i, i32 %.sroa.0.0.extract.trunc, i32 %i.ac
   br label %lo0bits.exit.thread
 
 lo0bits.exit:                                     ; preds = %bb.h
@@ -766,8 +763,8 @@ lo0bits.exit:                                     ; preds = %bb.h
   br i1 %.not39, label %lo0bits.exit.thread85, label %lo0bits.exit.thread
 
 lo0bits.exit.thread:                              ; preds = %bb.i, %bb.g, %bb.f, %lo0bits.exit
-  %.031.i83 = phi i32 [ %.329.i, %lo0bits.exit ], [ %spec.select91, %bb.i ], [ 2, %bb.g ], [ 1, %bb.f ] ; 3 uses
-  %.07882 = phi i32 [ %.3.i, %lo0bits.exit ], [ %spec.select92, %bb.i ], [ %i.p, %bb.g ], [ %i.o, %bb.f ]
+  %.031.i83 = phi i32 [ %.329.i, %lo0bits.exit ], [ %3, %bb.i ], [ 2, %bb.g ], [ 1, %bb.f ] ; 3 uses
+  %.07882 = phi i32 [ %.3.i, %lo0bits.exit ], [ %i.ac, %bb.i ], [ %i.p, %bb.g ], [ %i.o, %bb.f ]
   %i.ad = sub nuw nsw i32 32, %.031.i83
   %i.ae = shl i32 %spec.select, %i.ad
   %i.af = or i32 %i.ae, %.07882
@@ -842,7 +839,7 @@ bb.p:                                             ; preds = %bb.k
   br i1 %.not37.i62, label %bb.q, label %lo0bits.exit64
 
 bb.q:                                             ; preds = %bb.p
-  %4 = add nuw nsw i32 %.329.i60, 1
+  %4 = or disjoint i32 %.329.i60, 1
   %i.ba = lshr exact i32 %.3.i61, 1
   %.not38.i63 = icmp eq i32 %.3.i61, 0            ; 2 uses
   %spec.select93 = select i1 %.not38.i63, i32 %spec.select, i32 %i.ba
@@ -894,8 +891,8 @@ bb.t:                                             ; preds = %bb.r
   %i.br = shl nuw i32 %.218.i, 2
   %.319.i = select i1 %.not23.i, i32 %i.br, i32 %.218.i ; 2 uses
   %.3.i69 = select i1 %.not23.i, i32 %i.bq, i32 %.2.i68 ; 2 uses
-  %5 = add nuw nsw i32 %.3.i69, 1
-  %.not25.i = icmp ult i32 %.319.i, 1073741824
+  %5 = or disjoint i32 %.3.i69, 1
+  %.not25.i = icmp samesign ult i32 %.319.i, 1073741824
   %spec.select27.i = select i1 %.not25.i, i32 32, i32 %5
   %.not2428.i = icmp slt i32 %.319.i, 0
   %.020.i = select i1 %.not2428.i, i32 %.3.i69, i32 %spec.select27.i
@@ -1298,15 +1295,14 @@ bb.j:                                             ; preds = %bb.g
   br i1 %.not491, label %nrv_alloc.exit, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.o = lshr i32 %.sroa.090.4.extract.trunc139, 20
-  %6 = and i32 %i.o, 2047                         ; 2 uses
-  %.not492.not = icmp eq i32 %6, 0                ; 2 uses
+  %i.o = lshr i32 %.sroa.090.4.extract.trunc139, 20 ; 2 uses
+  %.not492.not = icmp eq i32 %i.o, 0              ; 2 uses
   br i1 %.not492.not, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %.sroa.072.4.insert.ext78 = and i64 %.pre-phi, 4503599627370495
   %.sroa.072.4.insert.insert81 = or disjoint i64 %.sroa.072.4.insert.ext78, 4607182418800017408
-  %i.p = add nsw i32 %6, -1023
+  %i.p = add nsw i32 %i.o, -1023
   br label %bb.q
 
 bb.m:                                             ; preds = %bb.k
@@ -1709,8 +1705,8 @@ bb.a:
   %i.g = shl nuw i32 %.218, 2
   %.319 = select i1 %.not23, i32 %i.g, i32 %.218  ; 2 uses
   %.3 = select i1 %.not23, i32 %i.f, i32 %.2      ; 2 uses
-  %1 = add nuw nsw i32 %.3, 1
-  %.not25 = icmp ult i32 %.319, 1073741824
+  %1 = or disjoint i32 %.3, 1
+  %.not25 = icmp samesign ult i32 %.319, 1073741824
   %spec.select27 = select i1 %.not25, i32 32, i32 %1
   %.not2428 = icmp slt i32 %.319, 0
   %.020 = select i1 %.not2428, i32 %.3, i32 %spec.select27
@@ -2113,12 +2109,12 @@ bb.k:                                             ; preds = %bb.j
   %i.u = bitcast double %.sroa.0.1 to i64         ; 2 uses
   %.sroa.0.4.extract.shift37 = lshr i64 %i.u, 32
   %.sroa.0.4.extract.trunc38 = trunc nuw nsw i64 %.sroa.0.4.extract.shift37 to i32
-  %i.v = and i32 %.sroa.0.4.extract.trunc38, -2146435073
+  %i.v = and i32 %.sroa.0.4.extract.trunc38, 1048575
   %i.w = shl nuw nsw i32 %spec.store.select, 22
   %i.x = add nuw nsw i32 %i.w, 1013972992
   %i.y = or disjoint i32 %i.v, %i.x
-  %.sroa.0.4.insert.ext40 = zext i32 %i.y to i64
-  %.sroa.0.4.insert.shift41 = shl nuw i64 %.sroa.0.4.insert.ext40, 32
+  %.sroa.0.4.insert.ext40 = zext nneg i32 %i.y to i64
+  %.sroa.0.4.insert.shift41 = shl nuw nsw i64 %.sroa.0.4.insert.ext40, 32
   %.sroa.0.4.insert.mask42 = and i64 %i.u, 4294967295
   %.sroa.0.4.insert.insert43 = or disjoint i64 %.sroa.0.4.insert.shift41, %.sroa.0.4.insert.mask42
   %i.z = bitcast i64 %.sroa.0.4.insert.insert43 to double

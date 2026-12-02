@@ -205,22 +205,20 @@ bb.ae:                                            ; preds = %bb.ad
   %.053.i.i.i.i138 = phi i32 [ %i.ee, %.preheader.i.i.i.i137 ], [ %i.ea, %bb.ae ] ; 2 uses
   %i.ec = lshr i32 %.053.i.i.i.i138, 1
   %i.ed = add nuw i32 %.053.i.i.i.i138, 8
-  %i.ee = add nuw i32 %i.ed, %i.ec                ; 6 uses
+  %i.ee = add nuw i32 %i.ed, %i.ec                ; 5 uses
   %i.ef = icmp ugt i32 %i.dy, %i.ee
   br i1 %i.ef, label %.preheader.i.i.i.i137, label %.thread39.i.i.i.i139, !llvm.loop !0
 
 .thread39.i.i.i.i139:                             ; preds = %.preheader.i.i.i.i137
-  %.not8.i.i.i.i.i.i140.a = icmp eq i32 %i.ea, 0
+  %.not8.i.i.i.i.i.i140 = icmp ne i32 %i.ea, 0
   %3 = getelementptr inbounds nuw i8, ptr %1, i64 8
-  br i1 %.not8.i.i.i.i.i.i140.a, label %4, label %_ZN11hb_vector_tIcLb0EE14realloc_vectorIcTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPcj11hb_priorityILj0EE.exit.i.i.i.i141
+  %.not8.i.i.i.i.i.i140.a = icmp eq ptr %i.dt, null
+  %or.cond1417 = or i1 %.not8.i.i.i.i.i.i140, %.not8.i.i.i.i.i.i140.a
+  %4 = zext i32 %i.ee to i64                      ; 2 uses
+  br i1 %or.cond1417, label %_ZN11hb_vector_tIcLb0EE14realloc_vectorIcTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPcj11hb_priorityILj0EE.exit.i.i.i.i141, label %bb.af
 
-4:                                                ; preds = %.thread39.i.i.i.i139
-  %.not9.i.i.i.i.i.i148 = icmp eq ptr %i.dt, null
-  br i1 %.not9.i.i.i.i.i.i148, label %_ZN11hb_vector_tIcLb0EE14realloc_vectorIcTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPcj11hb_priorityILj0EE.exit.i.i.i.i141, label %bb.af
-
-bb.af:                                            ; preds = %4
-  %5 = zext i32 %i.ee to i64
-  %i.eg = tail call ptr @hb_malloc(i64 noundef %5) #12 ; 4 uses
+bb.af:                                            ; preds = %.thread39.i.i.i.i139
+  %i.eg = tail call ptr @hb_malloc(i64 noundef %4) #12 ; 4 uses
   %.not10.i.i.i.i.i.i149 = icmp eq ptr %i.eg, null
   br i1 %.not10.i.i.i.i.i.i149, label %_ZN11hb_vector_tIcLb0EE14realloc_vectorIcTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPcj11hb_priorityILj0EE.exit.thread63.i.i.i.i145, label %bb.ag, !prof !23
 
@@ -233,10 +231,8 @@ bb.ah:                                            ; preds = %bb.ag
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.eg, ptr nonnull readonly align 1 %i.dt, i64 range(i64 0, 103079215081) %i.eh, i1 false), !alias.scope !342
   br label %_ZN11hb_vector_tIcLb0EE5allocEjb.exit.thread4.i.i.i143
 
-_ZN11hb_vector_tIcLb0EE14realloc_vectorIcTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPcj11hb_priorityILj0EE.exit.i.i.i.i141: ; preds = %4, %.thread39.i.i.i.i139
-  %6 = phi ptr [ null, %4 ], [ %i.dt, %.thread39.i.i.i.i139 ]
-  %7 = zext i32 %i.ee to i64
-  %i.ei = tail call ptr @hb_realloc(ptr noundef %6, i64 noundef %7) #12 ; 2 uses
+_ZN11hb_vector_tIcLb0EE14realloc_vectorIcTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPcj11hb_priorityILj0EE.exit.i.i.i.i141: ; preds = %.thread39.i.i.i.i139
+  %i.ei = tail call ptr @hb_realloc(ptr noundef %i.dt, i64 noundef %4) #12 ; 2 uses
   %.not22.i.i.i.i142 = icmp eq ptr %i.ei, null
   br i1 %.not22.i.i.i.i142, label %_ZN11hb_vector_tIcLb0EE14realloc_vectorIcTnPN12hb_enable_ifIXsr3std28is_trivially_copy_assignableIT_EE5valueEvE4typeELPv0EEEPcj11hb_priorityILj0EE.exit.thread63.i.i.i.i145, label %_ZN11hb_vector_tIcLb0EE5allocEjb.exit.thread4.i.i.i143, !prof !59
 

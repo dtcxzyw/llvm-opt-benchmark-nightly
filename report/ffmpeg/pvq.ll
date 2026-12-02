@@ -205,31 +205,35 @@ celt_pulses2bits.exit:                            ; preds = %celt_bits2pulses.ex
   br i1 %i.adj, label %.lr.ph246.preheader, label %._crit_edge247.a
 
 .lr.ph246.preheader:                              ; preds = %celt_pulses2bits.exit
+  %16 = zext nneg i32 %i.adb to i64
   store i32 %i.adh, ptr %i.adg, align 4, !tbaa !34
-  %16 = add i32 %i.adb, -1                        ; 2 uses
-  %.not469496 = icmp eq i32 %16, 0
+  %indvars.iv.next330502 = add nsw i64 %16, -1    ; 2 uses
+  %.not469496 = icmp eq i64 %indvars.iv.next330502, 0
   br i1 %.not469496, label %celt_pulses2bits.exit.thread, label %celt_pulses2bits.exit95
 
 .lr.ph246:                                        ; preds = %celt_pulses2bits.exit95
   store i32 %i.adh, ptr %i.adg, align 4, !tbaa !34
-  %17 = add i32 %18, -1                           ; 2 uses
-  %.not469 = icmp eq i32 %17, 0
+  %indvars.iv.next330 = add nsw i64 %indvars.iv.next330504, -1 ; 2 uses
+  %.not469 = icmp eq i64 %indvars.iv.next330, 0
   br i1 %.not469, label %celt_pulses2bits.exit.thread, label %celt_pulses2bits.exit95, !llvm.loop !6
 
 celt_pulses2bits.exit95:                          ; preds = %.lr.ph246.preheader, %.lr.ph246
-  %18 = phi i32 [ %17, %.lr.ph246 ], [ %16, %.lr.ph246.preheader ] ; 3 uses
-  %19 = sext i32 %18 to i64
-  %i.adk = getelementptr inbounds i8, ptr %i.gh, i64 %19
+  %indvars.iv.next330504 = phi i64 [ %indvars.iv.next330, %.lr.ph246 ], [ %indvars.iv.next330502, %.lr.ph246.preheader ] ; 3 uses
+  %i.adk = getelementptr inbounds i8, ptr %i.gh, i64 %indvars.iv.next330504
   %i.adl = load i8, ptr %i.adk, align 1, !tbaa !41
   %i.adm = zext i8 %i.adl to i32
   %.neg744 = xor i32 %i.adm, -1
   %i.adn = add i32 %i.adh, %.neg744               ; 2 uses
   store i32 %i.adn, ptr %i.adg, align 4, !tbaa !34
   %i.ado = icmp slt i32 %i.adn, 0
-  br i1 %i.ado, label %.lr.ph246, label %._crit_edge247.a, !llvm.loop !6
+  br i1 %i.ado, label %.lr.ph246, label %._crit_edge247, !llvm.loop !6
 
-._crit_edge247.a:                                 ; preds = %celt_pulses2bits.exit95, %celt_pulses2bits.exit
-  %.0563.i.lcssa = phi i32 [ %i.adb, %celt_pulses2bits.exit ], [ %18, %celt_pulses2bits.exit95 ] ; 4 uses
+._crit_edge247:                                   ; preds = %celt_pulses2bits.exit95
+  %17 = trunc nsw i64 %indvars.iv.next330504 to i32
+  br label %._crit_edge247.a
+
+._crit_edge247.a:                                 ; preds = %._crit_edge247, %celt_pulses2bits.exit
+  %.0563.i.lcssa = phi i32 [ %17, %._crit_edge247 ], [ %i.adb, %celt_pulses2bits.exit ] ; 4 uses
   %i.adp = icmp ult i32 %.0563.i.lcssa, 8
   br i1 %i.adp, label %bb.ar, label %bb.aq
 
@@ -632,11 +636,11 @@ bb.av:                                            ; preds = %celt_pulses2bits.ex
   br label %celt_alg_quant.exit
 
 celt_alg_quant.exit:                              ; preds = %._crit_edge.us.i.i, %.lr.ph264, %middle.block565, %.preheader214, %.preheader216, %.preheader21.i.i, %celt_normalize_residual.exit.i, %bb.av, %bb.ao, %bb.an
-  %.0612.i160 = phi ptr [ null, %.preheader21.i.i ], [ %.0612.i174422, %bb.an ], [ %.0612.i174422, %bb.ao ], [ null, %.preheader214 ], [ null, %bb.av ], [ null, %celt_normalize_residual.exit.i ], [ null, %middle.block565 ], [ null, %.preheader216 ], [ null, %.lr.ph264 ], [ null, %._crit_edge.us.i.i ] ; 15 uses
-  %.0613.i158 = phi i32 [ %6, %.preheader21.i.i ], [ %.0613.i173424, %bb.an ], [ %.0613.i173424, %bb.ao ], [ %6, %.preheader214 ], [ %6, %bb.av ], [ %6, %celt_normalize_residual.exit.i ], [ %6, %middle.block565 ], [ %6, %.preheader216 ], [ %6, %.lr.ph264 ], [ %6, %._crit_edge.us.i.i ] ; 7 uses
-  %.2585.i = phi i1 [ true, %.preheader21.i.i ], [ %.1584.i, %bb.an ], [ %.1584.i, %bb.ao ], [ true, %.preheader214 ], [ true, %bb.av ], [ true, %celt_normalize_residual.exit.i ], [ true, %middle.block565 ], [ true, %.preheader216 ], [ true, %.lr.ph264 ], [ true, %._crit_edge.us.i.i ]
-  %.0582.i = phi nsz float [ 0.000000e+00, %.preheader21.i.i ], [ %.0596.i, %bb.an ], [ %.0596.i, %bb.ao ], [ 0.000000e+00, %.preheader214 ], [ 0.000000e+00, %bb.av ], [ 0.000000e+00, %celt_normalize_residual.exit.i ], [ 0.000000e+00, %middle.block565 ], [ 0.000000e+00, %.preheader216 ], [ 0.000000e+00, %.lr.ph264 ], [ 0.000000e+00, %._crit_edge.us.i.i ] ; 5 uses
-  %.5.i = phi i32 [ 0, %.preheader21.i.i ], [ %i.aaf, %bb.an ], [ %i.aaw, %bb.ao ], [ %i.ahh, %.preheader214 ], [ 0, %bb.av ], [ 1, %celt_normalize_residual.exit.i ], [ %.2581.i.ph, %middle.block565 ], [ %i.ahi, %.preheader216 ], [ %.2581.i.ph, %.lr.ph264 ], [ %.lcssa485, %._crit_edge.us.i.i ] ; 5 uses
+  %.0612.i160 = phi ptr [ null, %.preheader21.i.i ], [ %.0612.i174422, %bb.an ], [ %.0612.i174422, %bb.ao ], [ null, %middle.block565 ], [ null, %bb.av ], [ null, %celt_normalize_residual.exit.i ], [ null, %.preheader214 ], [ null, %.preheader216 ], [ null, %.lr.ph264 ], [ null, %._crit_edge.us.i.i ] ; 15 uses
+  %.0613.i158 = phi i32 [ %6, %.preheader21.i.i ], [ %.0613.i173424, %bb.an ], [ %.0613.i173424, %bb.ao ], [ %6, %middle.block565 ], [ %6, %bb.av ], [ %6, %celt_normalize_residual.exit.i ], [ %6, %.preheader214 ], [ %6, %.preheader216 ], [ %6, %.lr.ph264 ], [ %6, %._crit_edge.us.i.i ] ; 7 uses
+  %.2585.i = phi i1 [ true, %.preheader21.i.i ], [ %.1584.i, %bb.an ], [ %.1584.i, %bb.ao ], [ true, %middle.block565 ], [ true, %bb.av ], [ true, %celt_normalize_residual.exit.i ], [ true, %.preheader214 ], [ true, %.preheader216 ], [ true, %.lr.ph264 ], [ true, %._crit_edge.us.i.i ]
+  %.0582.i = phi nsz float [ 0.000000e+00, %.preheader21.i.i ], [ %.0596.i, %bb.an ], [ %.0596.i, %bb.ao ], [ 0.000000e+00, %middle.block565 ], [ 0.000000e+00, %bb.av ], [ 0.000000e+00, %celt_normalize_residual.exit.i ], [ 0.000000e+00, %.preheader214 ], [ 0.000000e+00, %.preheader216 ], [ 0.000000e+00, %.lr.ph264 ], [ 0.000000e+00, %._crit_edge.us.i.i ] ; 5 uses
+  %.5.i = phi i32 [ 0, %.preheader21.i.i ], [ %i.aaf, %bb.an ], [ %i.aaw, %bb.ao ], [ %.2581.i.ph, %middle.block565 ], [ 0, %bb.av ], [ 1, %celt_normalize_residual.exit.i ], [ %i.ahh, %.preheader214 ], [ %i.ahi, %.preheader216 ], [ %.2581.i.ph, %.lr.ph264 ], [ %.lcssa485, %._crit_edge.us.i.i ] ; 5 uses
   %.0612.i160716 = ptrtoaddr ptr %.0612.i160 to i64
   br i1 %i.f, label %bb.aw, label %bb.ba
 
@@ -1039,31 +1043,35 @@ celt_pulses2bits.exit:                            ; preds = %celt_bits2pulses.ex
   br i1 %i.vf, label %.lr.ph215.preheader, label %._crit_edge216.a
 
 .lr.ph215.preheader:                              ; preds = %celt_pulses2bits.exit
+  %16 = zext nneg i32 %i.ux to i64
   store i32 %i.vd, ptr %i.vc, align 4, !tbaa !34
-  %16 = add i32 %i.ux, -1                         ; 2 uses
-  %.not416440 = icmp eq i32 %16, 0
+  %indvars.iv.next295446 = add nsw i64 %16, -1    ; 2 uses
+  %.not416440 = icmp eq i64 %indvars.iv.next295446, 0
   br i1 %.not416440, label %celt_pulses2bits.exit.thread, label %celt_pulses2bits.exit67
 
 .lr.ph215:                                        ; preds = %celt_pulses2bits.exit67
   store i32 %i.vd, ptr %i.vc, align 4, !tbaa !34
-  %17 = add i32 %18, -1                           ; 2 uses
-  %.not416 = icmp eq i32 %17, 0
+  %indvars.iv.next295 = add nsw i64 %indvars.iv.next295448, -1 ; 2 uses
+  %.not416 = icmp eq i64 %indvars.iv.next295, 0
   br i1 %.not416, label %celt_pulses2bits.exit.thread, label %celt_pulses2bits.exit67, !llvm.loop !6
 
 celt_pulses2bits.exit67:                          ; preds = %.lr.ph215.preheader, %.lr.ph215
-  %18 = phi i32 [ %17, %.lr.ph215 ], [ %16, %.lr.ph215.preheader ] ; 3 uses
-  %19 = sext i32 %18 to i64
-  %i.vg = getelementptr inbounds i8, ptr %i.gc, i64 %19
+  %indvars.iv.next295448 = phi i64 [ %indvars.iv.next295, %.lr.ph215 ], [ %indvars.iv.next295446, %.lr.ph215.preheader ] ; 3 uses
+  %i.vg = getelementptr inbounds i8, ptr %i.gc, i64 %indvars.iv.next295448
   %i.vh = load i8, ptr %i.vg, align 1, !tbaa !41
   %i.vi = zext i8 %i.vh to i32
   %.neg602 = xor i32 %i.vi, -1
   %i.vj = add i32 %i.vd, %.neg602                 ; 2 uses
   store i32 %i.vj, ptr %i.vc, align 4, !tbaa !34
   %i.vk = icmp slt i32 %i.vj, 0
-  br i1 %i.vk, label %.lr.ph215, label %._crit_edge216.a, !llvm.loop !6
+  br i1 %i.vk, label %.lr.ph215, label %._crit_edge216, !llvm.loop !6
 
-._crit_edge216.a:                                 ; preds = %celt_pulses2bits.exit67, %celt_pulses2bits.exit
-  %.0563.i.lcssa = phi i32 [ %i.ux, %celt_pulses2bits.exit ], [ %18, %celt_pulses2bits.exit67 ] ; 4 uses
+._crit_edge216:                                   ; preds = %celt_pulses2bits.exit67
+  %17 = trunc nsw i64 %indvars.iv.next295448 to i32
+  br label %._crit_edge216.a
+
+._crit_edge216.a:                                 ; preds = %._crit_edge216, %celt_pulses2bits.exit
+  %.0563.i.lcssa = phi i32 [ %17, %._crit_edge216 ], [ %i.ux, %celt_pulses2bits.exit ] ; 4 uses
   %i.vl = icmp ult i32 %.0563.i.lcssa, 8
   br i1 %i.vl, label %bb.ay, label %bb.ax
 
@@ -1466,11 +1474,11 @@ bb.bj:                                            ; preds = %celt_pulses2bits.ex
   br label %celt_alg_unquant.exit
 
 celt_alg_unquant.exit:                            ; preds = %._crit_edge.us.i.i, %.lr.ph233, %middle.block511, %.preheader183, %.preheader185, %.preheader21.i.i, %celt_normalize_residual.exit.i, %bb.bj, %bb.av, %bb.au
-  %.0612.i132 = phi ptr [ null, %.preheader21.i.i ], [ %.0612.i146, %bb.au ], [ %.0612.i146, %bb.av ], [ null, %.preheader183 ], [ null, %bb.bj ], [ null, %celt_normalize_residual.exit.i ], [ null, %middle.block511 ], [ null, %.preheader185 ], [ null, %.lr.ph233 ], [ null, %._crit_edge.us.i.i ] ; 15 uses
-  %.0613.i130 = phi i32 [ %6, %.preheader21.i.i ], [ %.0613.i145, %bb.au ], [ %.0613.i145, %bb.av ], [ %6, %.preheader183 ], [ %6, %bb.bj ], [ %6, %celt_normalize_residual.exit.i ], [ %6, %middle.block511 ], [ %6, %.preheader185 ], [ %6, %.lr.ph233 ], [ %6, %._crit_edge.us.i.i ] ; 7 uses
-  %.2585.i = phi i1 [ true, %.preheader21.i.i ], [ %.1584.i, %bb.au ], [ %.1584.i, %bb.av ], [ true, %.preheader183 ], [ true, %bb.bj ], [ true, %celt_normalize_residual.exit.i ], [ true, %middle.block511 ], [ true, %.preheader185 ], [ true, %.lr.ph233 ], [ true, %._crit_edge.us.i.i ]
-  %.0582.i = phi nsz float [ 0.000000e+00, %.preheader21.i.i ], [ %.0596.i, %bb.au ], [ %.0596.i, %bb.av ], [ 0.000000e+00, %.preheader183 ], [ 0.000000e+00, %bb.bj ], [ 0.000000e+00, %celt_normalize_residual.exit.i ], [ 0.000000e+00, %middle.block511 ], [ 0.000000e+00, %.preheader185 ], [ 0.000000e+00, %.lr.ph233 ], [ 0.000000e+00, %._crit_edge.us.i.i ] ; 5 uses
-  %.5.i = phi i32 [ 0, %.preheader21.i.i ], [ %i.sb, %bb.au ], [ %i.ss, %bb.av ], [ %i.abe, %.preheader183 ], [ 0, %bb.bj ], [ 1, %celt_normalize_residual.exit.i ], [ %.2581.i.ph, %middle.block511 ], [ %i.abf, %.preheader185 ], [ %.2581.i.ph, %.lr.ph233 ], [ %.lcssa429, %._crit_edge.us.i.i ] ; 5 uses
+  %.0612.i132 = phi ptr [ null, %.preheader21.i.i ], [ %.0612.i146, %bb.au ], [ %.0612.i146, %bb.av ], [ null, %middle.block511 ], [ null, %bb.bj ], [ null, %celt_normalize_residual.exit.i ], [ null, %.preheader183 ], [ null, %.preheader185 ], [ null, %.lr.ph233 ], [ null, %._crit_edge.us.i.i ] ; 15 uses
+  %.0613.i130 = phi i32 [ %6, %.preheader21.i.i ], [ %.0613.i145, %bb.au ], [ %.0613.i145, %bb.av ], [ %6, %middle.block511 ], [ %6, %bb.bj ], [ %6, %celt_normalize_residual.exit.i ], [ %6, %.preheader183 ], [ %6, %.preheader185 ], [ %6, %.lr.ph233 ], [ %6, %._crit_edge.us.i.i ] ; 7 uses
+  %.2585.i = phi i1 [ true, %.preheader21.i.i ], [ %.1584.i, %bb.au ], [ %.1584.i, %bb.av ], [ true, %middle.block511 ], [ true, %bb.bj ], [ true, %celt_normalize_residual.exit.i ], [ true, %.preheader183 ], [ true, %.preheader185 ], [ true, %.lr.ph233 ], [ true, %._crit_edge.us.i.i ]
+  %.0582.i = phi nsz float [ 0.000000e+00, %.preheader21.i.i ], [ %.0596.i, %bb.au ], [ %.0596.i, %bb.av ], [ 0.000000e+00, %middle.block511 ], [ 0.000000e+00, %bb.bj ], [ 0.000000e+00, %celt_normalize_residual.exit.i ], [ 0.000000e+00, %.preheader183 ], [ 0.000000e+00, %.preheader185 ], [ 0.000000e+00, %.lr.ph233 ], [ 0.000000e+00, %._crit_edge.us.i.i ] ; 5 uses
+  %.5.i = phi i32 [ 0, %.preheader21.i.i ], [ %i.sb, %bb.au ], [ %i.ss, %bb.av ], [ %.2581.i.ph, %middle.block511 ], [ 0, %bb.bj ], [ 1, %celt_normalize_residual.exit.i ], [ %i.abe, %.preheader183 ], [ %i.abf, %.preheader185 ], [ %.2581.i.ph, %.lr.ph233 ], [ %.lcssa429, %._crit_edge.us.i.i ] ; 5 uses
   %.0612.i132574 = ptrtoaddr ptr %.0612.i132 to i64
   br i1 %i.f, label %bb.bk, label %bb.bo
 

@@ -205,19 +205,21 @@ bb.ba:                                            ; preds = %bb.az, %bb.ay
   %i.hc = add nsw i32 %1, -4
   %or.cond36 = icmp ult i32 %i.hc, 3
   %i.hd = icmp eq i32 %1, 8
-  %i.he = icmp eq i32 %1, 9
+  %i.he = icmp eq i32 %1, 9                       ; 2 uses
   %i.hf = and i32 %1, 2147483646
   %i.hg = icmp eq i32 %i.hf, 8                    ; 2 uses
   %i.hh = or i1 %or.cond36, %i.hg
   %i.hi = select i1 %i.hh, i64 8, i64 0           ; 2 uses
   %i.hj = icmp ne i32 %1, 3                       ; 3 uses
   %i.hk = icmp ne i32 %1, 7                       ; 4 uses
-  %i.hl = and i1 %i.hj, %i.hk
-  %i.hm = select i1 %i.he, i64 32768, i64 0       ; 2 uses
-  %i.hn = select i1 %i.hl, i64 1536, i64 0
-  %i.ho = or disjoint i64 %i.hn, %i.gy
-  %i.hp = or disjoint i64 %i.ho, %i.hb
-  %i.hq = or disjoint i64 %i.hp, %i.hm
+  %i.hl = and i1 %i.hj, %i.hk                     ; 2 uses
+  %9 = select i1 %i.hl, i64 512, i64 0
+  %i.hm = select i1 %i.hl, i64 1024, i64 0
+  %i.hn = select i1 %i.he, i64 32768, i64 0
+  %10 = or disjoint i64 %i.hm, %i.hn
+  %i.ho = or disjoint i64 %10, %9
+  %i.hp = or disjoint i64 %i.ho, %i.gy
+  %i.hq = or disjoint i64 %i.hp, %i.hb
   %i.hr = or disjoint i64 %i.hq, %i.hi            ; 4 uses
   store i64 %i.hr, ptr %i.gz, align 4
   br i1 %i.hj, label %bb.bc, label %bb.bb
@@ -256,9 +258,9 @@ bb.bd:                                            ; preds = %bb.bc
   br label %bb.bf
 
 bb.be:                                            ; preds = %bb.bc
-  %9 = lshr exact i64 %i.hm, 3
+  %11 = select i1 %i.he, i64 4096, i64 0
   %i.ij = and i64 %i.hr, -30721
-  %i.ik = or disjoint i64 %9, %i.ij
+  %i.ik = or disjoint i64 %11, %i.ij
   %i.il = shl nuw nsw i64 %i.hi, 10
   %i.im = or disjoint i64 %i.ik, %i.il
   %i.in = or disjoint i64 %i.im, 18432
@@ -661,7 +663,7 @@ bb.u:                                             ; preds = %bb.s
 
 from_hex.exit.thread.us.3:                        ; preds = %bb.u, %bb.t, %str8.exit.i.us.3
   %.0.i11.us.3 = phi i32 [ %i.bs, %bb.t ], [ %i.bq, %str8.exit.i.us.3 ], [ %i.bu, %bb.u ]
-  %i.bv = shl i32 %i.bf, 4
+  %i.bv = shl nsw i32 %i.bf, 4
   %i.bw = or i32 %.0.i11.us.3, %i.bv
   br label %from_hex.exit.thread12
 
@@ -786,7 +788,7 @@ bb.ag:                                            ; preds = %bb.ae
 
 from_hex.exit.thread.us23.3:                      ; preds = %bb.ag, %bb.af, %str16.exit.i.us.3
   %.0.i11.us24.3 = phi i32 [ %i.dj, %bb.af ], [ %i.dh, %str16.exit.i.us.3 ], [ %i.dl, %bb.ag ]
-  %i.dm = shl i32 %i.dc, 4
+  %i.dm = shl nsw i32 %i.dc, 4
   %i.dn = or i32 %.0.i11.us24.3, %i.dm
   br label %from_hex.exit.thread12
 
@@ -908,7 +910,7 @@ bb.as:                                            ; preds = %bb.aq
 
 from_hex.exit.thread.us35.3:                      ; preds = %bb.as, %bb.ar, %str16.exit.i.us30.3
   %.0.i11.us36.3 = phi i32 [ %i.ff, %bb.ar ], [ %i.fd, %str16.exit.i.us30.3 ], [ %i.fh, %bb.as ]
-  %i.fi = shl i32 %i.ey, 4
+  %i.fi = shl nsw i32 %i.ey, 4
   %i.fj = or i32 %.0.i11.us36.3, %i.fi
   br label %from_hex.exit.thread12
 
@@ -1037,7 +1039,7 @@ bb.bf:                                            ; preds = %bb.bd
 
 from_hex.exit.thread.3:                           ; preds = %bb.bf, %bb.be, %str16.exit.i.3
   %.0.i11.3 = phi i32 [ %i.gx, %bb.be ], [ %i.gv, %str16.exit.i.3 ], [ %i.gz, %bb.bf ]
-  %i.ha = shl i32 %i.gq, 4
+  %i.ha = shl nsw i32 %i.gq, 4
   %i.hb = or i32 %.0.i11.3, %i.ha
   br label %from_hex.exit.thread12
 
@@ -1440,8 +1442,10 @@ bb.ao:                                            ; preds = %bb.an
   br i1 %i.fp, label %bb.ad, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
+  %8 = shl i8 %i.eu, 6
   %i.fq = getelementptr inbounds nuw i8, ptr @b64_val, i64 %i.fk
   %i.fr = load i8, ptr %i.fq, align 1, !tbaa !218
+  %9 = or i8 %8, %i.fr
   %i.fs = lshr i32 %i.dy, 4
   %i.ft = trunc i32 %i.fs to i8
   %i.fu = getelementptr inbounds nuw i8, ptr %2, i64 %.3172.ph ; 3 uses
@@ -1450,8 +1454,6 @@ bb.ap:                                            ; preds = %bb.ao
   %i.fw = trunc i32 %i.fv to i8
   %i.fx = getelementptr i8, ptr %i.fu, i64 1
   store i8 %i.fw, ptr %i.fx, align 1, !tbaa !218
-  %8 = shl i8 %i.eu, 6
-  %9 = or i8 %8, %i.fr
   %i.fy = getelementptr i8, ptr %i.fu, i64 2
   store i8 %9, ptr %i.fy, align 1, !tbaa !218
   %i.fz = add i64 %.3172.ph, 3                    ; 3 uses

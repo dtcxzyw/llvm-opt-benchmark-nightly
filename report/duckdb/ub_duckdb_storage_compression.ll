@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ae = getelementptr inbounds nuw i8, ptr %i.ad, i64 16
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !826
   %i.ag = load i64, ptr %i.p, align 8, !tbaa !827
-  %i.ah = getelementptr inbounds nuw i8, ptr %i.af, i64 %i.ag ; 3 uses
+  %i.ah = getelementptr inbounds nuw i8, ptr %i.af, i64 %i.ag ; 4 uses
   %i.ai = load atomic i64, ptr %1 seq_cst, align 8 ; 3 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 112
   store i64 %i.ai, ptr %i.aj, align 8, !tbaa !951
@@ -221,12 +221,14 @@ bb.e:                                             ; preds = %bb.d
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 80
   store ptr %i.ar, ptr %i.as, align 8, !tbaa !953
   %i.at = mul nuw nsw i64 %i.ao, 12
-  %i.au = add nuw nsw i64 %i.at, 4
+  %i.au = add nuw nsw i64 %i.at, 4                ; 2 uses
   %i.av = and i64 %i.au, 576460752303423480
-  %i.aw = getelementptr inbounds nuw i8, ptr %i.ah, i64 %i.av ; 2 uses
+  %i.aw = getelementptr inbounds nuw i8, ptr %i.ah, i64 %i.av
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 88
   store ptr %i.aw, ptr %i.ax, align 8, !tbaa !954
-  %i.ay = getelementptr inbounds nuw i8, ptr %i.aw, i64 %i.aq
+  %4 = add nuw nsw i64 %i.au, %i.aq
+  %5 = and i64 %4, 1152921504606846968
+  %i.ay = getelementptr inbounds nuw i8, ptr %i.ah, i64 %5
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 96
   store ptr %i.ay, ptr %i.az, align 8, !tbaa !955
   store i64 0, ptr %i.t, align 8, !tbaa !949

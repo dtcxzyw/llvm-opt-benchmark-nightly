@@ -205,20 +205,18 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.i
   %i.bl = insertelement <8 x i32> <i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 poison>, i32 %0, i64 7 ; 2 uses
-  %i.bm = and <8 x i32> %i.bl, <i32 34, i32 11, i32 14, i32 3103, i32 1506, i32 716213, i32 196112, i32 -2> ; 2 uses
+  %i.bm = and <8 x i32> %i.bl, <i32 -34, i32 -11, i32 -14, i32 -3103, i32 -1506, i32 -716213, i32 918000, i32 -2> ; 2 uses
   %i.bn = shufflevector <8 x i32> %i.bl, <8 x i32> <i32 poison, i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>, <8 x i32> <i32 7, i32 7, i32 7, i32 7, i32 7, i32 7, i32 7, i32 9>
-  %i.bo = add <8 x i32> %i.bn, <i32 -173790, i32 -177973, i32 -183970, i32 -191457, i32 -195102, i32 -201547, i32 -918000, i32 178206> ; 2 uses
+  %i.bo = add <8 x i32> %i.bn, <i32 -173824, i32 -177984, i32 -183984, i32 -194560, i32 -196608, i32 -917760, i32 0, i32 178206> ; 2 uses
   %i.bp = icmp ult <8 x i32> %i.bo, %i.bm
-  %1 = icmp eq <8 x i32> %i.bo, %i.bm
+  %1 = icmp ne <8 x i32> %i.bo, %i.bm
   %i.bq = shufflevector <8 x i1> %i.bp, <8 x i1> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 15>
   %i.br = bitcast <8 x i1> %i.bq to i8
-  %.not = icmp eq i8 %i.br, 0
-  %2 = icmp ult i32 %0, 1114112
-  %spec.select = and i1 %2, %.not
+  %.not = icmp eq i8 %i.br, -1
   br label %_ZN3fmt3v126detail12is_printableEtPKNS1_9singletonEmPKhS6_m.exit
 
 _ZN3fmt3v126detail12is_printableEtPKNS1_9singletonEmPKhS6_m.exit: ; preds = %.lr.ph.i63, %bb.p, %bb.o, %.lr.ph.i, %bb.h, %bb.g, %bb.q
-  %.0 = phi i1 [ %spec.select, %bb.q ], [ false, %.lr.ph.i ], [ %.04175.i57, %bb.o ], [ %i.ac, %bb.h ], [ %.04175.i, %bb.g ], [ %i.bi, %bb.p ], [ false, %.lr.ph.i63 ]
+  %.0 = phi i1 [ %.not, %bb.q ], [ false, %.lr.ph.i ], [ %.04175.i57, %bb.o ], [ %i.ac, %bb.h ], [ %.04175.i, %bb.g ], [ %i.bi, %bb.p ], [ false, %.lr.ph.i63 ]
   ret i1 %.0
 }
 

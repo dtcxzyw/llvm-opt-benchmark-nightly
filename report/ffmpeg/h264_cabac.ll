@@ -204,15 +204,16 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.l, %bb.k
-  %.150 = phi i64 [ %spec.select60, %bb.l ], [ %.049, %bb.k ]
+  %.150 = phi i64 [ %spec.select60, %bb.l ], [ %.049, %bb.k ] ; 2 uses
   %i.ch = getelementptr inbounds nuw i8, ptr %1, i64 48
   %i.ci = load i32, ptr %i.ch, align 16, !tbaa !81
   %i.cj = icmp eq i32 %i.ci, 3
-  %4 = getelementptr inbounds nuw i8, ptr %1, i64 33648
-  %i.ck = select i1 %i.cj, i64 33704, i64 33691
-  %i.cl = getelementptr i8, ptr %1, i64 %i.ck
-  %i.cm = getelementptr i8, ptr %i.cl, i64 %.150
-  %i.cn = tail call fastcc i32 @get_cabac_noinline(ptr noundef nonnull %4, ptr noundef nonnull %i.cm)
+  %4 = add nuw nsw i64 %.150, 13
+  %i.ck = select i1 %i.cj, i64 %4, i64 %.150
+  %5 = getelementptr inbounds nuw i8, ptr %1, i64 33648
+  %i.cl = getelementptr i8, ptr %1, i64 33691
+  %i.cm = getelementptr i8, ptr %i.cl, i64 %i.ck
+  %i.cn = tail call fastcc i32 @get_cabac_noinline(ptr noundef nonnull %5, ptr noundef %i.cm)
   ret i32 %i.cn
 }
 

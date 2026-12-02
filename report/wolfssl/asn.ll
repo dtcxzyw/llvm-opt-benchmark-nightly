@@ -205,14 +205,13 @@ bb.j:                                             ; preds = %bb.i
   %i.am = add nsw i64 %i.al, %i.ai                ; 2 uses
   %i.an = sub nsw i64 0, %i.am
   %i.ao = select i1 %i.k, i64 %i.am, i64 %i.an
-  %sext = mul nsw i64 %i.ao, 257698037760
-  %7 = ashr exact i64 %sext, 32
+  %sext = mul nsw i64 %i.ao, -60
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.e, %bb.j
-  %.1 = phi i64 [ %7, %bb.j ], [ 0, %bb.e ]
-  %8 = sub nsw i64 %storemerge, %.1
-  store i64 %8, ptr %i.a, align 8, !tbaa !39
+  %.1 = phi i64 [ %sext, %bb.j ], [ 0, %bb.e ]
+  %7 = add i64 %.1, %storemerge
+  store i64 %7, ptr %i.a, align 8, !tbaa !39
   %i.ap = call ptr @gmtime_r(ptr noundef nonnull %i.a, ptr noundef nonnull %6) #24 ; 10 uses
   %.not.i36 = icmp eq ptr %i.ap, null
   br i1 %.not.i36, label %.critedge, label %bb.l

@@ -205,14 +205,12 @@ bb.c:                                             ; preds = %bb.a
   %i.q = or disjoint i8 %.sroa.011.1.i, 8
   %.sroa.011.2.i = select i1 %i.k, i8 %i.q, i8 %.sroa.011.1.i ; 2 uses
   %i.r = or disjoint i8 %.sroa.011.2.i, 16
-  %.sroa.011.3.i = select i1 %4, i8 %i.r, i8 %.sroa.011.2.i ; 5 uses
+  %.sroa.011.3.i = select i1 %4, i8 %i.r, i8 %.sroa.011.2.i ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !5003
   %.not21.i = icmp samesign ult i8 %.sroa.011.3.i, 16
   %..i = select i1 %.not21.i, i8 1, i8 2
-  %6 = and i8 %.sroa.011.3.i, 1
-  %7 = lshr i8 %.sroa.011.3.i, 1
-  %.lobit.i.a = and i8 %7, 1
-  %i.s = lshr i8 %.sroa.011.3.i, 2
+  %.lobit.i.a = and i8 %.sroa.011.3.i, 1
+  %i.s = lshr i8 %.sroa.011.3.i, 1
   %.lobit22.i = and i8 %i.s, 1
   %i.t = lshr i8 %.sroa.011.3.i, 3
   %.lobit23.i = and i8 %i.t, 1
@@ -246,11 +244,11 @@ bb.c:                                             ; preds = %bb.a
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 160
   store i8 1, ptr %.sroa.13.0..sroa_idx, align 8
   %.sroa.14.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 161
-  store i8 %6, ptr %.sroa.14.0..sroa_idx, align 1
+  store i8 %.lobit.i.a, ptr %.sroa.14.0..sroa_idx, align 1
   %.sroa.15.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 162
-  store i8 %.lobit.i.a, ptr %.sroa.15.0..sroa_idx, align 2
+  store i8 %.lobit22.i, ptr %.sroa.15.0..sroa_idx, align 2
   %.sroa.16.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 163
-  store i8 %.lobit22.i, ptr %.sroa.16.0..sroa_idx, align 1
+  store i8 0, ptr %.sroa.16.0..sroa_idx, align 1
   %.sroa.17.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 164
   store i8 %.lobit23.i, ptr %.sroa.17.0..sroa_idx, align 4
   %.sroa.18.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 165

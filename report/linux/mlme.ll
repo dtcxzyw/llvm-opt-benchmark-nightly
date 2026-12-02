@@ -204,22 +204,22 @@ bb.d:                                             ; preds = %bb.c
   %i.ae = load ptr, ptr %i.ad, align 8
   %.not196.6 = icmp eq ptr %i.ae, null
   %i.af = select i1 %.not196.6, i16 0, i16 64
-  %.1148.6 = or i16 %i.af, %.1148.5
+  %.1148.6 = or disjoint i16 %i.af, %.1148.5
   %i.ag = getelementptr i8, ptr %1, i64 224
   %i.ah = load ptr, ptr %i.ag, align 8
   %.not196.7 = icmp eq ptr %i.ah, null
   %i.ai = select i1 %.not196.7, i16 0, i16 128
-  %.1148.7 = or i16 %i.ai, %.1148.6
+  %.1148.7 = or disjoint i16 %i.ai, %.1148.6
   %i.aj = getelementptr i8, ptr %1, i64 256
   %i.ak = load ptr, ptr %i.aj, align 8
   %.not196.8 = icmp eq ptr %i.ak, null
   %i.al = select i1 %.not196.8, i16 0, i16 256
-  %.1148.8 = or i16 %i.al, %.1148.7
+  %.1148.8 = or disjoint i16 %i.al, %.1148.7
   %i.am = getelementptr i8, ptr %1, i64 288
   %i.an = load ptr, ptr %i.am, align 8
   %.not196.9 = icmp eq ptr %i.an, null
   %i.ao = select i1 %.not196.9, i16 0, i16 512
-  %.1148.9 = or i16 %i.ao, %.1148.8
+  %.1148.9 = or disjoint i16 %i.ao, %.1148.8
   %i.ap = getelementptr i8, ptr %1, i64 320
   %i.aq = load ptr, ptr %i.ap, align 8
   %.not196.10 = icmp eq ptr %i.aq, null
@@ -622,11 +622,11 @@ bb.e:                                             ; preds = %bb.d
   %i.s = zext i8 %i.r to i32
   %i.t = tail call i64 @llvm.read_register.i64(metadata !5)
   %i.u = tail call { i32, i64 } asm "# ALT: oldinstr\0A771:\0A\09call __sw_hweight32\0A772:\0A# ALT: padding\0A.skip -(((775f-774f)-(772b-771b)) > 0) * ((775f-774f)-(772b-771b)),0x90\0A773:\0A.pushsection .altinstructions, \22aM\22, @progbits, 14\0A .long 771b - .\0A .long 774f - .\0A .4byte ( 4*32+23)\0A .byte 773b-771b\0A .byte 775f-774f\0A.popsection\0A.pushsection .altinstr_replacement, \22ax\22\0A912: .pushsection .discard.annotate_data, \22M\22, @progbits, 8; .long 912b - ., 1; .popsection\0A# ALT: replacement\0A774:\0A\09popcntl $2, $0\0A775:\0A.popsection\0A", "={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags}"(i32 range(i32 0, 256) %i.s, i64 %i.t) #23, !srcloc !434 ; 2 uses
-  %4 = extractvalue { i32, i64 } %i.u, 1
-  tail call void @llvm.write_register.i64(metadata !5, i64 %4)
-  %5 = extractvalue { i32, i64 } %i.u, 0
+  %4 = extractvalue { i32, i64 } %i.u, 0          ; 2 uses
+  %5 = extractvalue { i32, i64 } %i.u, 1
+  tail call void @llvm.write_register.i64(metadata !5, i64 %5)
   %i.v = getelementptr i8, ptr %.04387.i.i, i64 2
-  %i.w = and i32 %5, 255                          ; 2 uses
+  %i.w = and i32 %4, 255
   %i.x = zext nneg i32 %i.w to i64
   %i.y = getelementptr i8, ptr %i.v, i64 %i.x
   %i.z = icmp ugt ptr %i.y, %i.j
@@ -671,7 +671,8 @@ default.unreachable:                              ; preds = %.lr.ph.i.i
   br i1 %i.ao, label %bb.o, label %.thread.thread.i.i
 
 bb.i:                                             ; preds = %bb.e
-  %i.ap = add nuw nsw i32 %i.w, 1
+  %6 = and i32 %4, 255
+  %i.ap = add nuw nsw i32 %6, 1
   %i.aq = icmp eq i8 %i.q, %i.d
   br i1 %i.aq, label %bb.j, label %.thread.thread.i.i
 

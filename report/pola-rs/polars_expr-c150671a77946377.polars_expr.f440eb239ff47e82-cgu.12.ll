@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n
   %..sroa.05.0 = select i1 %.not15, i8 0, i8 %.sroa.05.0, !dbg !125032
   %i.cq = trunc i32 %i.co to i8, !dbg !125033
   %i.cr = and i8 %i.cq, 7, !dbg !125033
-  %i.cs = shl i8 %..sroa.05.0, %i.cr, !dbg !125033
+  %i.cs = shl nuw i8 %..sroa.05.0, %i.cr, !dbg !125033
   %i.ct = load ptr, ptr %i.av, align 8, !dbg !125034, !nonnull !4429, !noundef !4429
   %i.cu = lshr i32 %i.co, 3, !dbg !125035
   %i.cv = zext nneg i32 %i.cu to i64, !dbg !125035
@@ -284,7 +284,7 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
   %i.eh = load i8, ptr %i.eg, align 1, !dbg !125074, !noundef !4429
   %i.ei = shl nuw i8 1, %i.di, !dbg !125075
   %i.ej = xor i8 %i.ei, -1, !dbg !125076
-  %i.ek = shl i8 %..sroa.05.016, %i.di, !dbg !125077
+  %i.ek = shl nuw i8 %..sroa.05.016, %i.di, !dbg !125077
   %i.el = and i8 %i.eh, %i.ej, !dbg !125078
   %i.em = or i8 %i.el, %i.ek, !dbg !125078
   store i8 %i.em, ptr %i.eg, align 1, !dbg !125079
@@ -687,7 +687,7 @@ bb.o:                                             ; preds = %bb.n
   %..sroa.05.0 = select i1 %.not19, i8 0, i8 %.sroa.05.0, !dbg !144993
   %i.cz = trunc i32 %i.cx to i8, !dbg !144994
   %i.da = and i8 %i.cz, 7, !dbg !144994           ; 2 uses
-  %i.db = shl i8 %..sroa.05.0, %i.da, !dbg !144994
+  %i.db = shl nuw i8 %..sroa.05.0, %i.da, !dbg !144994
   %i.dc = load ptr, ptr %i.av, align 8, !dbg !144995, !nonnull !4429, !noundef !4429
   %i.dd = lshr i32 %i.cx, 3, !dbg !144996
   %i.de = zext nneg i32 %i.dd to i64, !dbg !144996 ; 2 uses
@@ -825,7 +825,7 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
   %i.fx = load i8, ptr %i.fw, align 1, !dbg !145069, !noundef !4429
   %i.fy = shl nuw i8 1, %i.dx, !dbg !145070
   %i.fz = xor i8 %i.fy, -1, !dbg !145071          ; 2 uses
-  %i.ga = shl i8 %..sroa.05.020, %i.dx, !dbg !145072
+  %i.ga = shl nuw i8 %..sroa.05.020, %i.dx, !dbg !145072
   %i.gb = and i8 %i.fx, %i.fz, !dbg !145073
   %i.gc = or i8 %i.gb, %i.ga, !dbg !145073
   store i8 %i.gc, ptr %i.fw, align 1, !dbg !145074
@@ -1228,8 +1228,7 @@ bb.n:                                             ; preds = %_RNvYNtNtNtCs8774dF
 
 bb.o:                                             ; preds = %bb.n
   %.not19 = icmp eq i8 %.sroa.05.0, 2, !dbg !156311 ; 2 uses
-  %9 = and i8 %.sroa.05.0, 1, !dbg !156312
-  %i.cz = xor i8 %9, 1, !dbg !156312
+  %i.cz = xor i8 %.sroa.05.0, 1, !dbg !156312
   %.sroa.012.0 = select i1 %.not19, i8 0, i8 %i.cz, !dbg !156312
   %i.da = trunc i32 %i.cx to i8, !dbg !156313
   %i.db = and i8 %i.da, 7, !dbg !156313           ; 2 uses
@@ -1365,8 +1364,7 @@ bb.w:                                             ; preds = %bb.v
 
 _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_unchecked.exit: ; preds = %bb.v, %bb.w
   %.not18 = icmp eq i8 %.sroa.05.0, 2, !dbg !156384 ; 2 uses
-  %10 = and i8 %.sroa.05.0, 1, !dbg !156385
-  %i.fw = xor i8 %10, 1, !dbg !156385
+  %i.fw = xor i8 %.sroa.05.0, 1, !dbg !156385
   %.sroa.09.0 = select i1 %.not18, i8 0, i8 %i.fw, !dbg !156385
   %i.fx = load ptr, ptr %i.av, align 8, !dbg !156386, !nonnull !4429, !noundef !4429
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 %i.dt, !dbg !156387 ; 2 uses
@@ -1769,7 +1767,7 @@ bb.o:                                             ; preds = %bb.n
   %.sroa.05.0. = select i1 %i.cz, i8 %.sroa.05.0, i8 0, !dbg !157298
   %i.da = trunc i32 %i.cx to i8, !dbg !157299
   %i.db = and i8 %i.da, 7, !dbg !157299           ; 2 uses
-  %i.dc = shl i8 %.sroa.05.0., %i.db, !dbg !157299
+  %i.dc = shl nuw i8 %.sroa.05.0., %i.db, !dbg !157299
   %i.dd = load ptr, ptr %i.av, align 8, !dbg !157300, !nonnull !4429, !noundef !4429
   %i.de = lshr i32 %i.cx, 3, !dbg !157301
   %i.df = zext nneg i32 %i.de to i64, !dbg !157301 ; 2 uses
@@ -1907,7 +1905,7 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
   %i.fz = load i8, ptr %i.fy, align 1, !dbg !157374, !noundef !4429
   %i.ga = shl nuw i8 1, %i.dy, !dbg !157375
   %i.gb = xor i8 %i.ga, -1, !dbg !157376          ; 2 uses
-  %i.gc = shl i8 %.sroa.05.0.18, %i.dy, !dbg !157377
+  %i.gc = shl nuw i8 %.sroa.05.0.18, %i.dy, !dbg !157377
   %i.gd = and i8 %i.fz, %i.gb, !dbg !157378
   %i.ge = or i8 %i.gd, %i.gc, !dbg !157378
   store i8 %i.ge, ptr %i.fy, align 1, !dbg !157379
@@ -2310,7 +2308,7 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
   %i.ei = load i8, ptr %i.eh, align 1, !dbg !173400, !noundef !4429
   %i.ej = shl nuw i8 1, %i.dj, !dbg !173401
   %i.ek = xor i8 %i.ej, -1, !dbg !173402
-  %i.el = shl i8 %..sroa.05.0, %i.dj, !dbg !173403
+  %i.el = shl nuw i8 %..sroa.05.0, %i.dj, !dbg !173403
   %i.em = and i8 %i.ei, %i.ek, !dbg !173404
   %i.en = or i8 %i.em, %i.el, !dbg !173404
   store i8 %i.en, ptr %i.eh, align 1, !dbg !173405

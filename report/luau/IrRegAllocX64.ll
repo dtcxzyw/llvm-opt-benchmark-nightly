@@ -205,11 +205,11 @@ bb.a:
   %i.b = insertelement <8 x i8> poison, i8 %1, i64 0
   %i.c = shufflevector <8 x i8> %i.b, <8 x i8> poison, <8 x i32> zeroinitializer
   %i.d = xor <8 x i8> %i.c, <i8 0, i8 16, i8 8, i8 24, i8 48, i8 56, i8 64, i8 72>
+  %2 = icmp ult <8 x i8> %i.d, splat (i8 8)
   %.unshifted.8 = xor i8 %1, 80
   %i.e = icmp ult i8 %.unshifted.8, 8
   %.unshifted.9 = xor i8 %1, 88
   %i.f = icmp ult i8 %.unshifted.9, 8
-  %2 = icmp ult <8 x i8> %i.d, splat (i8 8)
   %i.g = bitcast <8 x i1> %2 to i8
   %i.h = icmp ne i8 %i.g, 0
   %op.rdx.not24 = or i1 %i.h, %i.e

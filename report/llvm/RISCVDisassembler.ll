@@ -204,9 +204,9 @@ _ZNK4llvm13FeatureBitset4noneEv.exit.thread.i.i62: ; preds = %bb.ay
   %i.md = zext i8 %i.mc to i64                    ; 2 uses
   %i.me = shl nuw nsw i64 %i.md, 8
   %i.mf = load i8, ptr %3, align 1, !tbaa !29
-  %i.mg = zext i8 %i.mf to i64
+  %i.mg = zext i8 %i.mf to i64                    ; 2 uses
   %i.mh = or disjoint i64 %i.me, %i.mg            ; 2 uses
-  %i.mi = or disjoint i64 %i.mh, %i.ma            ; 5 uses
+  %i.mi = or disjoint i64 %i.mh, %i.ma            ; 4 uses
   %i.mj = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 12 uses
   %i.mk = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
   %i.ml = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 6 uses
@@ -245,7 +245,7 @@ _ZNK4llvm13FeatureBitset4noneEv.exit.thread.i.i62: ; preds = %bb.ay
   %i.np = ashr exact i64 %i.no, 38                ; 4 uses
   %.not.i174.i.i.i = icmp eq i32 %i.mw, 0         ; 3 uses
   %i.nq = icmp eq i16 %i.lo, 0                    ; 2 uses
-  %i.nr = shl nuw nsw i64 %i.mi, 3
+  %i.nr = shl nuw nsw i64 %i.mg, 3
   %i.ns = and i64 %i.nr, 1024
   %i.nt = and i64 %i.md, 15
   %i.nu = shl nuw nsw i64 %i.lt, 3
@@ -263,8 +263,8 @@ _ZNK4llvm13FeatureBitset4noneEv.exit.thread.i.i62: ; preds = %bb.ay
   %i.og = shl nuw nsw i64 %i.lp, 15
   %i.oh = or disjoint i64 %i.og, %i.of
   %i.oi = or disjoint i64 %i.oh, %i.nv
-  %i.oj = or disjoint i64 %i.oi, %i.nw
-  %i.ok = or disjoint i64 %i.oj, %i.nx
+  %i.oj = or disjoint i64 %i.oi, %i.nx
+  %i.ok = or disjoint i64 %i.oj, %i.nw
   %i.ol = trunc nuw nsw i64 %i.ok to i32
   %i.om = shl nuw i32 %i.ol, 1
   %i.on = sext i32 %i.om to i64                   ; 2 uses
@@ -667,10 +667,11 @@ bb.gy:                                            ; preds = %_ZN4llvm25decodeULE
   %i.ahs = or disjoint i16 %i.ahr, %i.ahj
   %i.aht = or disjoint i16 %i.ahs, %i.ahl
   %i.ahu = or disjoint i16 %i.aht, %i.ahm
-  %i.ahv = or i16 %i.ahu, %i.aho
-  %i.ahw = or i16 %i.ahv, %i.ahp
-  %i.ahx = zext nneg i16 %i.ahw to i64
-  %i.ahy = shl nuw i64 %i.ahx, 53
+  %i.ahv = or disjoint i16 %i.ahu, %i.aho
+  %i.ahw = or disjoint i16 %i.ahv, %i.ahp
+  %6 = shl nuw nsw i16 %i.ahw, 1
+  %i.ahx = zext nneg i16 %6 to i64
+  %i.ahy = shl nuw i64 %i.ahx, 52
   %i.ahz = ashr exact i64 %i.ahy, 52              ; 2 uses
   %i.aia = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.aib = getelementptr inbounds nuw i8, ptr %1, i64 28
@@ -1073,7 +1074,7 @@ bb.vi:                                            ; preds = %bb.vh
   %i.csh = or disjoint i32 %i.cse, %i.csg
   %i.csi = lshr i32 %2, 15
   %i.csj = and i32 %i.csi, 65536
-  %i.csk = or i32 %i.csh, %i.csj
+  %i.csk = or disjoint i32 %i.csh, %i.csj
   tail call fastcc void @_ZL24decodeSImmOperandAndLslNILj19ELj2EEN4llvm14MCDisassembler12DecodeStatusERNS0_6MCInstEjlPKS1_(ptr noundef nonnull align 8 dereferenceable(128) %3, i32 noundef %i.csk)
   br label %bb.anu
 
@@ -1305,7 +1306,7 @@ bb.wc:                                            ; preds = %bb.wb
   %i.cxq = or disjoint i32 %i.cxp, %i.cxi
   %i.cxr = or disjoint i32 %i.cxq, %i.cxl
   %i.cxs = or disjoint i32 %i.cxr, %i.cxm
-  %i.cxt = or i32 %i.cxs, %i.cxn
+  %i.cxt = or disjoint i32 %i.cxs, %i.cxn
   tail call fastcc void @_ZL17decodeSImmOperandILj18EEN4llvm14MCDisassembler12DecodeStatusERNS0_6MCInstEjlPKS1_(ptr noundef nonnull align 8 dereferenceable(128) %3, i32 noundef %i.cxt)
   br label %bb.anu
 
@@ -1373,7 +1374,7 @@ bb.wg:                                            ; preds = %bb.wf
   %i.czm = or disjoint i32 %i.czj, %i.czl
   %i.czn = lshr i32 %2, 15
   %i.czo = and i32 %i.czn, 65536
-  %i.czp = or i32 %i.czm, %i.czo
+  %i.czp = or disjoint i32 %i.czm, %i.czo
   tail call fastcc void @_ZL24decodeSImmOperandAndLslNILj20ELj3EEN4llvm14MCDisassembler12DecodeStatusERNS0_6MCInstEjlPKS1_(ptr noundef nonnull align 8 dereferenceable(128) %3, i32 noundef %i.czp)
   br label %bb.anu
 

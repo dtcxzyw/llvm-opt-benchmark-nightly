@@ -204,9 +204,8 @@ bb.d:                                             ; preds = %bb.c
   %i.t = or disjoint i32 %.2.i, 2
   %.320.i = select i1 %i.r, i32 %i.s, i32 %.219.i
   %.3.i = select i1 %i.r, i32 %i.t, i32 %.2.i
-  %8 = icmp samesign ugt i32 %.320.i, 1
-  %9 = zext i1 %8 to i32
-  %.4.i = add nuw nsw i32 %.3.i, %9
+  %8 = lshr i32 %.320.i, 1
+  %.4.i = or disjoint i32 %8, %.3.i
   %i.u = freeze i32 %.4.i
   br label %floor_log2.exit
 
@@ -609,7 +608,7 @@ bb.z:                                             ; preds = %.critedge.i
   %.0.i = fadd float %i.ke, %i.jy                 ; 2 uses
   %i.kf = fcmp ogt float %.04059.i, 0.000000e+00
   %i.kg = extractelement <2 x float> %i.kc, i64 1
-  %i.kh = fadd float %i.kg, %.0.i
+  %i.kh = fadd nnan float %i.kg, %.0.i
   %.1.i = select i1 %i.kf, float %i.kh, float %.0.i
   %i.ki = fmul float %i.je, %.1.i
   br label %bb.ab

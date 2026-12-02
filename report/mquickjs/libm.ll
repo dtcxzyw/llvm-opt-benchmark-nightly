@@ -1,5 +1,5 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/mquickjs/original/libm?download=true
-inline.NumInlined: 96
+inline.NumInlined: 99
 inline.NumDeleted: 22
 loop-unroll.NumCompletelyUnrolled: 1
 loop-unroll.NumUnrolled: 1
@@ -204,7 +204,7 @@ declare double @llvm.sqrt.f64(double) #3
 define dso_local i32 @js_rem_pio2(double noundef %0, ptr nofree noundef writeonly captures(none) %1) local_unnamed_addr #4 {
 bb.a:
   %i.a = alloca [3 x i64], align 16               ; 6 uses
-  %i.b = alloca i64, align 8                      ; 13 uses
+  %i.b = alloca i64, align 8                      ; 7 uses
   %i.c = bitcast double %0 to i64                 ; 6 uses
   %i.d = lshr i64 %i.c, 32
   %i.e = trunc nuw i64 %i.d to i32
@@ -379,27 +379,88 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.0.i = phi i64 [ %i.bp, %bb.l ], [ %i.cm, %bb.m ]
   %.sroa.14.0.i = phi i64 [ %i.ck, %bb.l ], [ %spec.select.i, %bb.m ] ; 2 uses
-  %.sroa.0.0.i = phi i64 [ %i.cl, %bb.l ], [ %i.cn, %bb.m ]
-  %2 = call fastcc i64 @mul_u64(ptr noundef %i.b, i64 noundef %.sroa.0.0.i, i64 noundef -3958705157555305932) #8
-  %3 = load i64, ptr %i.b, align 8, !tbaa !17
-  %4 = call fastcc i64 @mul_u64(ptr noundef %i.b, i64 noundef %.sroa.14.0.i, i64 noundef -4267615245585081135) #8 ; 2 uses
-  %5 = load i64, ptr %i.b, align 8, !tbaa !17
-  %i.cq = xor i64 %5, -1
-  %i.cr = icmp ugt i64 %3, %i.cq
-  %i.cs = add i64 %4, %2                          ; 2 uses
-  %i.ct = icmp ult i64 %i.cs, %4
+  %.sroa.0.0.i = phi i64 [ %i.cl, %bb.l ], [ %i.cn, %bb.m ] ; 2 uses
+  %2 = lshr i64 %.sroa.0.0.i, 32                  ; 2 uses
+  %3 = and i64 %.sroa.0.0.i, 4294967295           ; 2 uses
+  %4 = mul nuw nsw i64 %3, 560513588              ; 2 uses
+  %5 = mul nuw i64 %3, 3373259426                 ; 2 uses
+  %6 = mul nuw nsw i64 %2, 560513588              ; 2 uses
+  %7 = mul nuw i64 %2, 3373259426                 ; 2 uses
+  %8 = lshr i64 %4, 32
+  %9 = and i64 %5, 4294967294
+  %10 = add nuw nsw i64 %8, %9
+  %11 = and i64 %6, 4294967292
+  %12 = add nuw nsw i64 %10, %11                  ; 2 uses
+  %13 = lshr i64 %12, 32
+  %14 = lshr i64 %5, 32
+  %15 = lshr i64 %6, 32
+  %16 = and i64 %7, 4294967294
+  %17 = and i64 %7, -4294967296
+  %18 = add nuw nsw i64 %15, %14
+  %19 = add nuw nsw i64 %18, %16
+  %20 = add nuw i64 %19, %17
+  %21 = add nuw i64 %20, %13
+  %22 = shl i64 %12, 32
+  %23 = and i64 %4, 4294967292
+  %24 = or disjoint i64 %22, %23
+  %25 = lshr i64 %.sroa.14.0.i, 32                ; 4 uses
+  %26 = and i64 %.sroa.14.0.i, 4294967295         ; 4 uses
+  %27 = mul nuw i64 %26, 2161908945               ; 2 uses
+  %28 = mul nuw i64 %26, 3301335691               ; 2 uses
+  %29 = mul nuw i64 %25, 2161908945               ; 2 uses
+  %30 = mul nuw i64 %25, 3301335691               ; 2 uses
+  %31 = lshr i64 %27, 32
+  %32 = and i64 %28, 4294967295
+  %33 = add nuw nsw i64 %31, %32
+  %34 = and i64 %29, 4294967295
+  %35 = add nuw nsw i64 %33, %34                  ; 2 uses
+  %36 = lshr i64 %35, 32
+  %37 = lshr i64 %28, 32
+  %38 = lshr i64 %29, 32
+  %39 = and i64 %30, 4294967295
+  %40 = and i64 %30, -4294967296
+  %41 = add nuw nsw i64 %38, %37
+  %42 = add nuw nsw i64 %41, %39
+  %43 = add nuw i64 %42, %40
+  %44 = add nuw i64 %43, %36                      ; 2 uses
+  %45 = shl i64 %35, 32
+  %46 = and i64 %27, 4294967295
+  %47 = or disjoint i64 %45, %46
+  %i.cq = xor i64 %47, -1
+  %i.cr = icmp ugt i64 %24, %i.cq
+  %i.cs = add i64 %21, %44                        ; 2 uses
+  %i.ct = icmp ult i64 %i.cs, %44
   %i.cu = zext i1 %i.cr to i64                    ; 2 uses
   %i.cv = add i64 %i.cs, %i.cu                    ; 2 uses
   %i.cw = icmp ult i64 %i.cv, %i.cu
   %i.cx = or i1 %i.ct, %i.cw
   %i.cy = zext i1 %i.cx to i64
-  %6 = call fastcc i64 @mul_u64(ptr noundef %i.b, i64 noundef %.sroa.14.0.i, i64 noundef -3958705157555305932) #8
-  %7 = load i64, ptr %i.b, align 8, !tbaa !17     ; 2 uses
-  %i.cz = add i64 %i.cv, %7                       ; 3 uses
-  %i.da = icmp ult i64 %i.cz, %7
+  %48 = mul nuw nsw i64 %26, 560513588            ; 2 uses
+  %49 = mul nuw i64 %26, 3373259426               ; 2 uses
+  %50 = mul nuw nsw i64 %25, 560513588            ; 2 uses
+  %51 = mul nuw i64 %25, 3373259426               ; 2 uses
+  %52 = lshr i64 %48, 32
+  %53 = and i64 %49, 4294967294
+  %54 = add nuw nsw i64 %52, %53
+  %55 = and i64 %50, 4294967292
+  %56 = add nuw nsw i64 %54, %55                  ; 2 uses
+  %57 = lshr i64 %56, 32
+  %58 = lshr i64 %49, 32
+  %59 = lshr i64 %50, 32
+  %60 = and i64 %51, 4294967294
+  %61 = and i64 %51, -4294967296
+  %62 = add nuw nsw i64 %59, %58
+  %63 = add nuw nsw i64 %62, %60
+  %64 = add nuw i64 %63, %61
+  %65 = add nuw i64 %64, %57
+  %66 = shl i64 %56, 32
+  %67 = and i64 %48, 4294967292
+  %68 = or disjoint i64 %66, %67                  ; 2 uses
+  %i.cz = add i64 %i.cv, %68                      ; 3 uses
+  %i.da = icmp ult i64 %i.cz, %68
   %i.db = zext i1 %i.da to i64
-  %i.dc = add i64 %6, %i.cy
-  %i.dd = add i64 %i.dc, %i.db                    ; 3 uses
+  %i.dc = add nuw i64 %65, %i.db
+  %i.dd = add nuw i64 %i.dc, %i.cy                ; 3 uses
   %i.de = icmp eq i64 %i.dd, 0
   br i1 %i.de, label %bb.o, label %bb.p
 
@@ -802,19 +863,16 @@ bb.a:
   %i.o = lshr i64 %i.f, 32
   %i.p = lshr i64 %i.g, 32
   %i.q = and i64 %i.h, 4294967295
-  %3 = add nuw nsw i64 %i.p, %i.o
-  %i.r = add nuw nsw i64 %3, %i.q
-  %i.s = add nuw nsw i64 %i.r, %i.n               ; 2 uses
-  %4 = and i64 %i.s, 30064771072
-  %5 = and i64 %i.h, -4294967296
-  %i.t = add i64 %4, %5
+  %3 = and i64 %i.h, -4294967296
+  %i.r = add nuw nsw i64 %i.p, %i.o
+  %i.s = add nuw nsw i64 %i.r, %i.q
+  %4 = add i64 %i.s, %3
+  %i.t = add i64 %4, %i.n
   %i.u = shl i64 %i.m, 32
   %i.v = and i64 %i.e, 4294967295
   %i.w = or disjoint i64 %i.u, %i.v
   store i64 %i.w, ptr %0, align 8, !tbaa !17
-  %6 = and i64 %i.s, 4294967295
-  %7 = or disjoint i64 %i.t, %6
-  ret i64 %7
+  ret i64 %i.t
 }
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)

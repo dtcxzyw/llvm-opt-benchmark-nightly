@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
   %sqrt.i = tail call noundef float @llvm.sqrt.f32(float %.sroa.speculated.i) ; 4 uses
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 64
   store float %sqrt.i, ptr %i.am, align 4, !tbaa !22
-  %i.an = fmul float %sqrt.i, 2.000000e+00
+  %i.an = fmul nnan float %sqrt.i, 2.000000e+00
   %i.ao = fmul float %i.an, %i.ah                 ; 4 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %0, i64 56
   store float %i.ao, ptr %i.ap, align 4, !tbaa !22
@@ -458,8 +458,7 @@ _ZN4pbrt12FrDielectricEff.exit.i:                 ; preds = %bb.b, %bb.a
   %i.ci = shufflevector <4 x float> %i.ch, <4 x float> poison, <2 x i32> <i32 0, i32 1>
   %i.cj = shufflevector <4 x float> %i.ch, <4 x float> poison, <2 x i32> <i32 2, i32 3>
   %i.ck = fmul <4 x float> %i.ca, %i.bu
-  %.fr215 = freeze <4 x float> %i.ck
-  %i.cl = fsub <4 x float> splat (float 1.000000e+00), %.fr215 ; 2 uses
+  %i.cl = fsub <4 x float> splat (float 1.000000e+00), %i.ck ; 2 uses
   %i.cm = fcmp une <4 x float> %i.cl, zeroinitializer
   %i.cn = bitcast <4 x i1> %i.cm to i4
   %.not = icmp eq i4 %i.cn, 0                     ; 2 uses

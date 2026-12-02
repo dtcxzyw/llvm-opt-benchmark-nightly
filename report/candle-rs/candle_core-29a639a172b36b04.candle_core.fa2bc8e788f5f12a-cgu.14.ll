@@ -205,13 +205,12 @@ _RNvXs3_NtNtNtCsf3Ta7LF998c_4core4iter8adapters3zipINtB5_3ZipINtNtNtBb_5slice4it
   %i.v = extractelement <16 x i16> %i.u, i64 0
   %i.w = extractelement <16 x i16> %i.u, i64 1
   %narrow = add nsw i16 %i.w, %i.v
-  %5 = sext i16 %narrow to i32
   %i.x = extractelement <16 x i16> %i.u, i64 3
-  %6 = sext i16 %i.x to i32
-  %7 = add nsw i32 %6, %5
+  %narrow40 = add nsw i16 %i.x, %narrow
+  %5 = sext i16 %narrow40 to i32
   %i.y = extractelement <16 x i16> %i.u, i64 2
   %i.z = sext i16 %i.y to i32
-  %i.aa = add nsw i32 %7, %i.z
+  %i.aa = add nsw i32 %5, %i.z
   %i.ab = extractelement <16 x i16> %i.u, i64 5
   %i.ac = sext i16 %i.ab to i32
   %i.ad = add nsw i32 %i.aa, %i.ac

@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %.lr.ph.i
 bb.e:                                             ; preds = %bb.d
   %i.ad = or disjoint i64 %i.p, 49280             ; 2 uses
   %i.ae = lshr i64 %i.ad, 8
-  %i.af = trunc i64 %i.ae to i8
+  %i.af = trunc nuw i64 %i.ae to i8
   %i.ag = load i64, ptr %i.b, align 8, !tbaa !69  ; 4 uses
   %i.ah = add i64 %i.ag, 1                        ; 3 uses
   %i.ai = load ptr, ptr %0, align 8, !tbaa !67    ; 2 uses
@@ -285,9 +285,9 @@ bb.h:                                             ; preds = %bb.d
   br i1 %i.bd, label %bb.i, label %bb.m
 
 bb.i:                                             ; preds = %bb.h
-  %i.bi = or i64 %i.p, 14712960                   ; 3 uses
+  %i.bi = or disjoint i64 %i.p, 14712960          ; 3 uses
   %i.bj = lshr i64 %i.bi, 16
-  %i.bk = trunc i64 %i.bj to i8
+  %i.bk = trunc nuw i64 %i.bj to i8
   br i1 %i.bh, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i45.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i42.i.i
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i45.i.i: ; preds = %bb.i

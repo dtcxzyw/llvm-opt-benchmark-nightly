@@ -205,17 +205,20 @@ bb.s:                                             ; preds = %bb.p, %bb.p
   %i.bk = zext nneg i8 %.sroa.012.0.i to i64
   br label %bb.t
 
-bb.t:                                             ; preds = %bb.s, %bb.r
-  %.sink252.i = phi i64 [ %i.bi, %bb.r ], [ %i.bk, %bb.s ] ; 3 uses
+bb.t:                                             ; preds = %bb.r, %bb.s
+  %.sink252.i = phi i64 [ %i.bi, %bb.r ], [ %i.bk, %bb.s ] ; 4 uses
   %.sink250.i = phi i64 [ %i.bj, %bb.r ], [ -72057594037927936, %bb.s ] ; 2 uses
-  %.sroa.019.0117210.i = phi i64 [ 0, %bb.r ], [ 1, %bb.s ] ; 2 uses
+  %.sroa.019.0117.i145 = phi i1 [ false, %bb.r ], [ true, %bb.s ] ; 2 uses
   %i.bl = phi i64 [ 0, %bb.r ], [ 65536, %bb.s ]  ; 2 uses
+  %3 = mul nuw nsw i64 %.sink252.i, 282574488338432
+  %4 = mul nuw nsw i64 %.sink252.i, 4311744512
+  %5 = or disjoint i64 %3, %4
   %.sroa.437.0.insert.shift.i = shl nuw nsw i64 %.sink252.i, 8
-  %3 = mul nuw nsw i64 %.sink252.i, 282578800082944
-  %i.bm = or disjoint i64 %.sroa.437.0.insert.shift.i, %3
-  %i.bn = or disjoint i64 %i.bm, %.sroa.019.0117210.i
-  %i.bo = or disjoint i64 %i.bn, %i.bl
-  %.sroa.036.0.insert.insert.i = or i64 %i.bo, %.sink250.i
+  %.sroa.036.0.insert.ext.i = zext i1 %.sroa.019.0117.i145 to i64
+  %i.bm = or disjoint i64 %.sroa.437.0.insert.shift.i, %.sroa.036.0.insert.ext.i
+  %i.bn = or disjoint i64 %5, %i.bm
+  %i.bo = or disjoint i64 %i.bn, %.sink250.i
+  %.sroa.036.0.insert.insert.i = or disjoint i64 %i.bo, %i.bl
   %i.bp = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 2 uses
   store i8 %.sroa.012.0.i, ptr %i.bp, align 8, !noalias !5708
   store i64 %.sroa.036.0.insert.insert.i, ptr %i.r, align 8, !noalias !5708
@@ -223,7 +226,7 @@ bb.t:                                             ; preds = %bb.s, %bb.r
   call void @_RINvXsf_NtCsgkljs906P5b_3nom8internalNCINvNtNtB8_6number8complete3u32RShINtNtB8_5error5ErrorB15_EE0INtB6_6ParserB15_E7processINtB6_7OutputMNtB6_4EmitB2d_NtB6_9StreamingEECs7gfv9tzbXmh_6yara_x(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(none) dereferenceable(32) %i.l, ptr noalias nofree noundef nonnull readonly dereferenceable(1) %i.bp, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.bh, i64 noundef range(i64 0, -9223372036854775808) %i.bg), !noalias !5710
   %i.bq = load i64, ptr %i.l, align 8, !range !12, !noalias !5709, !noundef !5 ; 2 uses
   %.not.i.i = icmp eq i64 %i.bq, -1
-  %4 = trunc nuw nsw i64 %.sroa.019.0117210.i to i8
+  %6 = zext i1 %.sroa.019.0117.i145 to i8
   %i.br = trunc nuw nsw i64 %.sink252.i to i8     ; 2 uses
   %i.bs = lshr exact i64 %i.bl, 16
   %i.bt = trunc nuw nsw i64 %i.bs to i8
@@ -351,7 +354,7 @@ bb.aa:                                            ; preds = %.noexc16.i.i
 bb.ab:                                            ; preds = %.noexc16.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !5715
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !5715
-  invoke fastcc void @_RINvXsf_NtCsgkljs906P5b_3nom8internalNCNvNtNtNtCs7gfv9tzbXmh_6yara_x7modules5macho6parser4uint0INtB6_6ParserRShE7processINtB6_7OutputMNtB6_4EmitB28_NtB6_9StreamingEEBJ_(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.e, i8 %4, i8 %i.br, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.0126.0.copyload.i.i.i.i, i64 noundef %.sroa.4127.0.copyload.i.i.i.i)
+  invoke fastcc void @_RINvXsf_NtCsgkljs906P5b_3nom8internalNCNvNtNtNtCs7gfv9tzbXmh_6yara_x7modules5macho6parser4uint0INtB6_6ParserRShE7processINtB6_7OutputMNtB6_4EmitB28_NtB6_9StreamingEEBJ_(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.e, i8 %6, i8 %i.br, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.sroa.0126.0.copyload.i.i.i.i, i64 noundef %.sroa.4127.0.copyload.i.i.i.i)
           to label %.noexc17.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !5717
 
 .noexc17.i.i:                                     ; preds = %bb.ab
@@ -754,8 +757,8 @@ bb.ic:                                            ; preds = %.lr.ph.i.i.i.i182.3
   br i1 %i.aio, label %bb.id, label %_RINvXsf_NtCsgkljs906P5b_3nom8internalNCNvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtBH_2PE13parse_section0INtB6_6ParserRShE7processINtB6_7OutputMNtB6_4EmitB2r_NtB6_9StreamingEEBN_.exit.i
 
 bb.id:                                            ; preds = %.lr.ph.i.i.i.i182.4
-  %i.aip = mul i32 %i.aij, 10
-  %i.aiq = add i32 %i.ain, %i.aip                 ; 2 uses
+  %i.aip = mul nuw nsw i32 %i.aij, 10
+  %i.aiq = add nuw nsw i32 %i.ain, %i.aip         ; 2 uses
   %.not56.i.i.i.i.4 = icmp eq i64 %.sroa.15.0.i.i.i.i, 5
   br i1 %.not56.i.i.i.i.4, label %.loopexit.i.i.i.i, label %.lr.ph.i.i.i.i182.5
 
@@ -768,8 +771,8 @@ bb.id:                                            ; preds = %.lr.ph.i.i.i.i182.4
   br i1 %i.aiv, label %bb.ie, label %_RINvXsf_NtCsgkljs906P5b_3nom8internalNCNvMs0_NtNtNtCs7gfv9tzbXmh_6yara_x7modules2pe6parserNtBH_2PE13parse_section0INtB6_6ParserRShE7processINtB6_7OutputMNtB6_4EmitB2r_NtB6_9StreamingEEBN_.exit.i
 
 bb.ie:                                            ; preds = %.lr.ph.i.i.i.i182.5
-  %i.aiw = mul i32 %i.aiq, 10
-  %i.aix = add i32 %i.aiu, %i.aiw                 ; 2 uses
+  %i.aiw = mul nuw i32 %i.aiq, 10
+  %i.aix = add nuw nsw i32 %i.aiu, %i.aiw         ; 2 uses
   %.not56.i.i.i.i.5 = icmp eq i64 %.sroa.15.0.i.i.i.i, 6
   br i1 %.not56.i.i.i.i.5, label %.loopexit.i.i.i.i, label %.lr.ph.i.i.i.i182.6
 

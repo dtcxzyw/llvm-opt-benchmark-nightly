@@ -204,7 +204,7 @@ _RNvMs_NtNtNtCsg6ZEkMtNi4J_8iceoryx27service13static_config20message_type_detail
   %i.dc = add i64 %i.db, %i.cx                    ; 2 uses
   %i.dd = urem i64 %i.dc, %i.cl                   ; 2 uses
   %i.de = icmp eq i64 %i.dd, 0
-  %i.df = sub i64 %i.cl, %i.dd
+  %i.df = sub nuw i64 %i.cl, %i.dd
   %i.dg = select i1 %i.de, i64 0, i64 %i.df
   %.sroa.0.0.i = add i64 %i.dg, %i.dc             ; 2 uses
   %i.dh = icmp ult i64 %i.cl, -9223372036854775807

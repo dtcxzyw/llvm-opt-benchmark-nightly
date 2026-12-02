@@ -205,8 +205,8 @@ define internal nonnull ptr @alloc_barray(ptr noundef %0, i32 noundef %1, i32 no
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !19
-  %i.c = zext i32 %2 to i64                       ; 6 uses
-  %i.d = shl nuw nsw i64 %i.c, 7                  ; 2 uses
+  %i.c = zext i32 %2 to i64                       ; 7 uses
+  %i.d = shl nuw nsw i64 %i.c, 7
   %i.e = udiv i64 999999976, %i.d
   %i.f = icmp ugt i32 %2, 7812499
   br i1 %i.f, label %bb.b, label %bb.c
@@ -246,9 +246,10 @@ bb.d:                                             ; preds = %.lr.ph48, %.loopexi
   %i.p = sub nuw i32 %3, %.03547
   %i.q = tail call i32 @llvm.umin.i32(i32 %.13746, i32 %i.p) ; 7 uses
   %i.r = zext nneg i32 %i.q to i64
-  %i.s = mul i64 %i.d, %i.r                       ; 3 uses
+  %i.s = mul nuw nsw i64 %i.r, %i.c               ; 2 uses
+  %4 = shl nuw nsw i64 %i.s, 7                    ; 2 uses
   %i.t = load ptr, ptr %i.a, align 8, !tbaa !19   ; 2 uses
-  %i.u = icmp ugt i64 %i.s, 999999976
+  %i.u = icmp samesign ugt i64 %i.s, 7812499
   br i1 %i.u, label %bb.e, label %bb.f
 
 bb.e:                                             ; preds = %bb.d
@@ -277,7 +278,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %i.af = or disjoint i64 %i.s, 24                ; 2 uses
+  %i.af = or disjoint i64 %4, 24                  ; 2 uses
   %i.ag = tail call ptr @jpeg_get_large(ptr noundef nonnull %0, i64 noundef %i.af) #7 ; 6 uses
   %i.ah = icmp eq ptr %i.ag, null
   br i1 %i.ah, label %bb.i, label %alloc_large.exit
@@ -303,7 +304,7 @@ alloc_large.exit:                                 ; preds = %bb.h, %bb.i
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !38
   store ptr %i.as, ptr %i.ag, align 8, !tbaa !27
   %i.at = getelementptr inbounds nuw i8, ptr %i.ag, i64 8
-  store i64 %i.s, ptr %i.at, align 8, !tbaa !27
+  store i64 %4, ptr %i.at, align 8, !tbaa !27
   %i.au = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
   store i64 0, ptr %i.au, align 8, !tbaa !27
   store ptr %i.ag, ptr %i.ar, align 8, !tbaa !38

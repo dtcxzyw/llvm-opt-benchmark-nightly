@@ -204,7 +204,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 .lr.ph3595.split.1:                               ; preds = %.lr.ph3595.split
   %i.fu = getelementptr inbounds nuw i8, ptr %i.bu, i64 %indvars.iv6621
-  store i8 0, ptr %i.fu, align 1, !tbaa !41
+  store i8 0, ptr %i.fu, align 4, !tbaa !41
   %indvars.iv.next6622 = or disjoint i64 %indvars.iv6621, 1 ; 2 uses
   %i.fv = add i64 %i.bs, %indvars.iv.next6622, !nosanitize !9 ; 2 uses
   %.not4005.1 = icmp ult i64 %i.fv, %i.bs, !nosanitize !9
@@ -220,7 +220,7 @@ bb.aj:                                            ; preds = %bb.ai
 
 .lr.ph3595.split.3:                               ; preds = %.lr.ph3595.split.2
   %i.fy = getelementptr inbounds nuw i8, ptr %i.bu, i64 %indvars.iv.next6622.1
-  store i8 0, ptr %i.fy, align 1, !tbaa !41
+  store i8 0, ptr %i.fy, align 2, !tbaa !41
   %indvars.iv.next6622.2 = or disjoint i64 %indvars.iv6621, 3 ; 2 uses
   %i.fz = add i64 %i.bs, %indvars.iv.next6622.2, !nosanitize !9 ; 2 uses
   %.not4005.3 = icmp ult i64 %i.fz, %i.bs, !nosanitize !9
@@ -623,17 +623,15 @@ bb.gc:                                            ; preds = %bb.gb
   unreachable, !nosanitize !9
 
 bb.gd:                                            ; preds = %bb.gb
-  store i8 %i.afh, ptr %i.afi, align 1, !tbaa !41
+  store i8 %i.afh, ptr %i.afi, align 2, !tbaa !41
   %i.afr = shl i64 %indvars.iv6626, 32
   %sext = ashr exact i64 %i.afr, 32
-  %i.afs = or i64 %sext, 1                        ; 2 uses
-  %i.aft = add i64 %i.bx, %i.afs, !nosanitize !9  ; 3 uses
-  %7 = icmp ne i64 %i.aft, 0
+  %i.afs = or disjoint i64 %sext, 1               ; 2 uses
+  %i.aft = add i64 %i.bx, %i.afs, !nosanitize !9  ; 2 uses
   %i.afu = icmp uge i64 %i.aft, %i.bx, !nosanitize !9
   %i.afv = icmp slt i64 %indvars.iv6626, 0
   %i.afw = xor i1 %i.afv, %i.afu
-  %8 = and i1 %7, %i.afw, !nosanitize !9
-  br i1 %8, label %bb.gf, label %bb.ge, !prof !10, !nosanitize !9
+  br i1 %i.afw, label %bb.gf, label %bb.ge, !prof !10, !nosanitize !9
 
 bb.ge:                                            ; preds = %bb.gd
   call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @106, i64 %i.bx, i64 %i.aft) #12, !nosanitize !9

@@ -204,9 +204,11 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.05.1.i.i = select i1 %i.w, i64 %i.x, i64 %i.v ; 2 uses
   %.lobit56.i.i = ashr i64 %i.v, 63
   %.sroa.024.0.i.i = add nsw i64 %.lobit56.i.i, %i.u
-  %3 = udiv i64 %.sroa.05.1.i.i, 36524
-  %4 = tail call i64 @llvm.umin.i64(i64 %3, i64 3) ; 2 uses
-  %.neg.i.i = mul nsw i64 %4, -36524
+  %.lhs.trunc.i.i = trunc nuw nsw i64 %.sroa.05.1.i.i to i32
+  %3 = udiv i32 %.lhs.trunc.i.i, 36524
+  %4 = tail call i32 @llvm.umin.i32(i32 %3, i32 3)
+  %5 = zext nneg i32 %4 to i64                    ; 2 uses
+  %.neg.i.i = mul nsw i64 %5, -36524
   %i.y = add nsw i64 %.neg.i.i, %.sroa.05.1.i.i   ; 2 uses
   %.lhs.trunc.i.i.a = trunc nsw i64 %i.y to i32
   %i.z = sdiv i32 %.lhs.trunc.i.i.a, 1461
@@ -221,7 +223,7 @@ bb.c:                                             ; preds = %bb.b
   %.neg51.i.i = mul nsw i64 %.sroa.0.0.i53.i.i, -365
   %i.ae = add nsw i64 %.neg51.i.i, %i.ab
   %i.af = shl nsw i64 %.sroa.0.0.i52.i.i, 2
-  %i.ag = mul nuw nsw i64 %4, 100
+  %i.ag = mul nuw nsw i64 %5, 100
   %i.ah = mul nsw i64 %.sroa.024.0.i.i, 400
   %or.cond33.i = icmp sgt i64 %i.ae, 305
   %spec.select.i = zext i1 %or.cond33.i to i64
@@ -624,7 +626,7 @@ declare { i64, i1 } @llvm.sadd.with.overflow.i64(i64, i64) #3
 declare void @llvm.experimental.noalias.scope.decl(metadata) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i64 @llvm.umin.i64(i64, i64) #3
+declare i32 @llvm.umin.i32(i32, i32) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #3

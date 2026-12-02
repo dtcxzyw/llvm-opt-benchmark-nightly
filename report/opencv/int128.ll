@@ -131,9 +131,9 @@ bb.n:                                             ; preds = %bb.m
   %i.aa = zext nneg i32 %i.z to i64
   %i.ab = lshr i64 3689348814455574784, %i.aa
   %i.ac = and i64 %i.ab, 3
-  %8 = add nuw nsw i64 %i.ac, %.3.i.i
+  %8 = or disjoint i64 %i.ac, %.3.i.i
   %i.ad = trunc nuw nsw i64 %8 to i32
-  %9 = add nuw nsw i32 %i.ad, 64
+  %9 = or disjoint i32 %i.ad, 64
   br label %_ZN6google8protobufL6Fls128ENS0_7uint128E.exit
 
 bb.o:                                             ; preds = %bb.m
@@ -161,7 +161,7 @@ bb.o:                                             ; preds = %bb.m
   %i.ar = zext nneg i32 %i.aq to i64
   %i.as = lshr i64 3689348814455574784, %i.ar
   %i.at = and i64 %i.as, 3
-  %10 = add nuw nsw i64 %i.at, %.3.i12.i
+  %10 = or disjoint i64 %i.at, %.3.i12.i
   %i.au = trunc nuw nsw i64 %10 to i32
   br label %_ZN6google8protobufL6Fls128ENS0_7uint128E.exit
 
@@ -194,9 +194,9 @@ bb.p:                                             ; preds = %_ZN6google8protobuf
   %i.bi = zext nneg i32 %i.bh to i64
   %i.bj = lshr i64 3689348814455574784, %i.bi
   %i.bk = and i64 %i.bj, 3
-  %11 = add nuw nsw i64 %i.bk, %.3.i.i22
+  %11 = or disjoint i64 %i.bk, %.3.i.i22
   %i.bl = trunc nuw nsw i64 %11 to i32
-  %12 = add nuw nsw i32 %i.bl, 64
+  %12 = or disjoint i32 %i.bl, 64
   br label %_ZN6google8protobufL6Fls128ENS0_7uint128E.exit33
 
 bb.q:                                             ; preds = %_ZN6google8protobufL6Fls128ENS0_7uint128E.exit
@@ -224,7 +224,7 @@ bb.q:                                             ; preds = %_ZN6google8protobuf
   %i.bz = zext nneg i32 %i.by to i64
   %i.ca = lshr i64 3689348814455574784, %i.bz
   %i.cb = and i64 %i.ca, 3
-  %13 = add nuw nsw i64 %i.cb, %.3.i12.i31
+  %13 = or disjoint i64 %i.cb, %.3.i12.i31
   %i.cc = trunc nuw nsw i64 %13 to i32
   br label %_ZN6google8protobufL6Fls128ENS0_7uint128E.exit33
 
@@ -239,7 +239,7 @@ _ZN6google8protobufL6Fls128ENS0_7uint128E.exit33: ; preds = %bb.p, %bb.q
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %.lr.ph.preheader, %_ZN6google8protobuf7uint128pLERKS1_.exit
-  %indvars.iv = phi i64 [ %i.cf, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZN6google8protobuf7uint128pLERKS1_.exit ] ; 8 uses
+  %indvars.iv = phi i64 [ %i.cf, %.lr.ph.preheader ], [ %indvars.iv.next, %_ZN6google8protobuf7uint128pLERKS1_.exit ] ; 7 uses
   %.sroa.037.069 = phi i64 [ 0, %.lr.ph.preheader ], [ %.sroa.037.1, %_ZN6google8protobuf7uint128pLERKS1_.exit ] ; 2 uses
   %.sroa.8.068 = phi i64 [ 0, %.lr.ph.preheader ], [ %i.cg, %_ZN6google8protobuf7uint128pLERKS1_.exit ]
   %.sroa.9.067 = phi i64 [ %1, %.lr.ph.preheader ], [ %.sroa.9.1, %_ZN6google8protobuf7uint128pLERKS1_.exit ] ; 4 uses
@@ -247,7 +247,7 @@ _ZN6google8protobufL6Fls128ENS0_7uint128E.exit33: ; preds = %bb.p, %bb.q
   %i.cg = tail call i64 @llvm.fshl.i64(i64 %.sroa.8.068, i64 %.sroa.037.069, i64 1) ; 2 uses
   %i.ch = shl i64 %.sroa.037.069, 1               ; 2 uses
   %i.ci = icmp samesign ult i64 %indvars.iv, 64
-  br i1 %i.ci, label %bb.r, label %14
+  br i1 %i.ci, label %bb.r, label %bb.t
 
 bb.r:                                             ; preds = %.lr.ph
   %i.cj = icmp eq i64 %indvars.iv, 0
@@ -258,18 +258,14 @@ bb.s:                                             ; preds = %bb.r
   %i.cl = shl i64 %2, %indvars.iv
   br label %_ZN6google8protobuflsERKNS0_7uint128Ei.exit
 
-14:                                               ; preds = %.lr.ph
-  %15 = icmp samesign ult i64 %indvars.iv, 128
-  br i1 %15, label %bb.t, label %_ZN6google8protobuflsERKNS0_7uint128Ei.exit
-
-bb.t:                                             ; preds = %14
+bb.t:                                             ; preds = %.lr.ph
   %i.cm = add nsw i64 %indvars.iv, -64
   %i.cn = shl i64 %2, %i.cm
   br label %_ZN6google8protobuflsERKNS0_7uint128Ei.exit
 
-_ZN6google8protobuflsERKNS0_7uint128Ei.exit:      ; preds = %bb.r, %bb.s, %14, %bb.t
-  %.sroa.5.0.i = phi i64 [ 0, %14 ], [ %i.ck, %bb.s ], [ %i.cn, %bb.t ], [ %3, %bb.r ] ; 3 uses
-  %.sroa.0.0.i = phi i64 [ 0, %14 ], [ %i.cl, %bb.s ], [ 0, %bb.t ], [ %2, %bb.r ] ; 2 uses
+_ZN6google8protobuflsERKNS0_7uint128Ei.exit:      ; preds = %bb.r, %bb.s, %bb.t
+  %.sroa.5.0.i = phi i64 [ %3, %bb.r ], [ %i.ck, %bb.s ], [ %i.cn, %bb.t ] ; 3 uses
+  %.sroa.0.0.i = phi i64 [ %2, %bb.r ], [ %i.cl, %bb.s ], [ 0, %bb.t ] ; 2 uses
   %i.co = icmp eq i64 %.sroa.5.0.i, %.sroa.9.067
   %i.cp = icmp ule i64 %.sroa.0.0.i, %.sroa.054.066 ; 2 uses
   %i.cq = icmp ule i64 %.sroa.5.0.i, %.sroa.9.067

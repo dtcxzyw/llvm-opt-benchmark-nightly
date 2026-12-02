@@ -202,10 +202,9 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 bb.j:                                             ; preds = %bb.i
   %i.z = getelementptr inbounds nuw i8, ptr %i.b, i64 120
   %i.aa = tail call fastcc noundef i32 @_ZL16set_ready_lockedP7grpc_fdPP12grpc_closure(ptr noundef nonnull %i.b, ptr noundef nonnull %i.z)
-  %.not43 = icmp eq i32 %i.aa, 0
-  %.not44 = icmp eq i32 %.4, 0
-  %or.cond = select i1 %.not43, i1 %.not44, i1 false
-  br i1 %or.cond, label %bb.k, label %.thread55
+  %5 = or i32 %i.aa, %.4
+  %.not44 = icmp eq i32 %5, 0
+  br i1 %.not44, label %bb.k, label %.thread55
 
 select.unfold:                                    ; preds = %bb.i
   %.not44.old = icmp eq i32 %.4, 0

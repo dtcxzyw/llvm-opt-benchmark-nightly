@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %bb.n
   %i.ba = and i8 %i.az, 127
   %i.bb = zext nneg i8 %i.ba to i64
   %i.bc = shl nuw nsw i64 %i.bb, 42
-  %i.bd = or i64 %i.bc, %i.av                     ; 2 uses
+  %i.bd = or disjoint i64 %i.bc, %i.av            ; 2 uses
   %i.be = icmp sgt i8 %i.az, -1
   br i1 %i.be, label %bb.z, label %bb.p
 
@@ -218,7 +218,7 @@ bb.q:                                             ; preds = %bb.p
   %i.bi = and i8 %i.bh, 127
   %i.bj = zext nneg i8 %i.bi to i64
   %i.bk = shl nuw nsw i64 %i.bj, 49
-  %i.bl = or i64 %i.bk, %i.bd                     ; 2 uses
+  %i.bl = or disjoint i64 %i.bk, %i.bd            ; 2 uses
   %i.bm = icmp sgt i8 %i.bh, -1
   br i1 %i.bm, label %bb.z, label %bb.r
 
@@ -232,7 +232,7 @@ bb.s:                                             ; preds = %bb.r
   %i.bq = and i8 %i.bp, 127
   %i.br = zext nneg i8 %i.bq to i64
   %i.bs = shl nuw nsw i64 %i.br, 56
-  %i.bt = or i64 %i.bs, %i.bl                     ; 2 uses
+  %i.bt = or disjoint i64 %i.bs, %i.bl            ; 2 uses
   %i.bu = icmp sgt i8 %i.bp, -1
   br i1 %i.bu, label %bb.z, label %bb.t
 
@@ -243,7 +243,7 @@ bb.t:                                             ; preds = %bb.s
 bb.u:                                             ; preds = %bb.e
   %i.bw = zext nneg i8 %i.k to i64
   %i.bx = shl nuw i64 %i.bw, 63
-  %i.by = or i64 %i.bx, %i.bt
+  %i.by = or disjoint i64 %i.bx, %i.bt
   br label %bb.z
 
 bb.v:                                             ; preds = %bb.b

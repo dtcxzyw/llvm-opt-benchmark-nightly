@@ -204,9 +204,9 @@ bb.d:                                             ; preds = %bb.c
   %i.q = icmp ult i32 %i.o, 1000000000
   call void @llvm.assume(i1 %i.q)
   %i.r = uitofp nneg i32 %i.o to double
-  %i.s = fdiv double %i.r, 1.000000e+09
-  %i.t = fadd double %i.s, %i.p
-  %i.u = call nsz double @llvm.maximumnum.f64(double %i.t, double 1.000000e+00)
+  %i.s = fdiv nnan double %i.r, 1.000000e+09
+  %i.t = fadd nnan double %i.s, %i.p
+  %i.u = call nnan nsz double @llvm.maximumnum.f64(double %i.t, double 1.000000e+00)
   %i.v = fdiv nnan double %i.u, -1.800000e+02
   %i.w = call nnan double @llvm.exp.f64(double %i.v)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)

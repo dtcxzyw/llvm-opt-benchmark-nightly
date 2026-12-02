@@ -205,11 +205,10 @@ bb.f:                                             ; preds = %bb.e, %bb.d, %bb.c
   br label %_ZNK4CGAL15Triangulation_2INS_5EpickENS_30Triangulation_data_structure_2INS_27Triangulation_vertex_base_2IS1_NS_30Triangulation_ds_vertex_base_2IvEEEENS_37Constrained_triangulation_face_base_2IS1_NS_25Triangulation_face_base_2IS1_NS_28Triangulation_ds_face_base_2IvEEEEEEEEE11orientationERKNS_7Point_2IS1_EESI_SI_.exit
 
 _ZNK4CGAL15Triangulation_2INS_5EpickENS_30Triangulation_data_structure_2INS_27Triangulation_vertex_base_2IS1_NS_30Triangulation_ds_vertex_base_2IvEEEENS_37Constrained_triangulation_face_base_2IS1_NS_25Triangulation_face_base_2IS1_NS_28Triangulation_ds_face_base_2IvEEEEEEEEE11orientationERKNS_7Point_2IS1_EESI_SI_.exit: ; preds = %bb.e, %bb.f
-  %.3.i.i = phi i32 [ %i.ba, %bb.f ], [ %.021.i.i, %bb.e ]
-  %.3.i.i.fr = freeze i32 %.3.i.i                 ; 2 uses
+  %.3.i.i = phi i32 [ %i.ba, %bb.f ], [ %.021.i.i, %bb.e ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #21
-  %i.bb = icmp eq i32 %.3.i.i.fr, -1
-  %i.bc = icmp eq i32 %.3.i.i.fr, 1
+  %i.bb = icmp eq i32 %.3.i.i, -1
+  %i.bc = icmp eq i32 %.3.i.i, 1
   %i.bd = zext i1 %i.bc to i32
   %spec.select = select i1 %i.bb, i32 -1, i32 %i.bd
   br label %bb.g
@@ -612,7 +611,7 @@ bb.c:                                             ; preds = %bb.a
 bb.d:                                             ; preds = %bb.c
   %i.bb = fmul double %i.aw, f0x3D0403802000000C
   %i.bc = fmul double %i.az, %i.bb
-  %i.bd = fmul double %i.az, %i.az
+  %i.bd = fmul nnan double %i.az, %i.az
   %i.be = fmul double %i.bd, %i.bc                ; 2 uses
   %i.bf = fcmp ule double %i.ab, %i.be            ; 2 uses
   %i.bg = fneg double %i.be

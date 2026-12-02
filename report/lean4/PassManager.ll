@@ -193,7 +193,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define nonnull ptr @l_Lean_Compiler_LCNF_Phase_toNat___boxed(ptr noundef %0) local_unnamed_addr #0 {
+define noundef nonnull ptr @l_Lean_Compiler_LCNF_Phase_toNat___boxed(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = lshr i64 %i.a, 1
@@ -216,7 +216,7 @@ bb.a:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define nonnull ptr @l_Lean_Compiler_LCNF_instToStringPhase___lam__0___boxed(ptr noundef %0) #0 {
+define noundef nonnull ptr @l_Lean_Compiler_LCNF_instToStringPhase___lam__0___boxed(ptr noundef %0) #0 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = lshr i64 %i.a, 1
@@ -399,8 +399,8 @@ lean_dec.exit:                                    ; preds = %bb.e, %bb.d, %bb.c,
 define noundef zeroext range(i8 0, 2) i8 @l_Lean_Compiler_LCNF_instDecidableLtPhase(i8 noundef zeroext %0, i8 noundef zeroext %1) local_unnamed_addr #0 {
 lean_nat_lt.exit:
   %switch.selectcmp4.i = icmp eq i8 %0, 0
-  %switch.selectcmp4.i14 = icmp ne i8 %1, 0
   %switch.selectcmp.i12 = icmp eq i8 %1, 1
+  %switch.selectcmp4.i14 = icmp ne i8 %1, 0
   %i.a = icmp ult i8 %0, 2
   %i.b = select i1 %switch.selectcmp.i12, i1 %switch.selectcmp4.i, i1 %i.a
   %i.c = and i1 %switch.selectcmp4.i14, %i.b
@@ -409,7 +409,7 @@ lean_nat_lt.exit:
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define nonnull ptr @l_Lean_Compiler_LCNF_instDecidableLtPhase___boxed(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
+define noundef nonnull ptr @l_Lean_Compiler_LCNF_instDecidableLtPhase___boxed(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = lshr i64 %i.a, 1
@@ -418,8 +418,8 @@ bb.a:
   %i.e = lshr i64 %i.d, 1
   %i.f = trunc i64 %i.e to i8                     ; 2 uses
   %switch.selectcmp4.i.i = icmp eq i8 %i.c, 0
-  %switch.selectcmp4.i14.i = icmp ne i8 %i.f, 0
   %switch.selectcmp.i12.i = icmp eq i8 %i.f, 1
+  %switch.selectcmp4.i14.i = icmp ne i8 %i.f, 0
   %i.g = icmp ult i8 %i.c, 2
   %i.h = select i1 %switch.selectcmp.i12.i, i1 %switch.selectcmp4.i.i, i1 %i.g
   %i.i = and i1 %switch.selectcmp4.i14.i, %i.h
@@ -430,18 +430,19 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
 define noundef zeroext range(i8 0, 2) i8 @l_Lean_Compiler_LCNF_instDecidableLePhase(i8 noundef zeroext %0, i8 noundef zeroext %1) local_unnamed_addr #0 {
 lean_nat_le.exit:
-  %switch.selectcmp4.i.a = icmp eq i8 %0, 0
-  %switch.selectcmp4.i14.a = icmp eq i8 %1, 0
+  %switch.selectcmp4.i.a = icmp eq i8 %0, 1
+  %switch.selectcmp4.i14.a = icmp eq i8 %0, 0
   %switch.selectcmp.i12 = icmp ne i8 %1, 1
-  %2 = icmp ult i8 %0, 2
-  %i.a = or i1 %2, %switch.selectcmp.i12
-  %3 = select i1 %switch.selectcmp4.i14.a, i1 %switch.selectcmp4.i.a, i1 %i.a
+  %switch.selectcmp4.i14 = icmp ne i8 %1, 0
+  %i.a = or i1 %switch.selectcmp4.i.a, %switch.selectcmp.i12
+  %2 = and i1 %switch.selectcmp4.i14, %i.a
+  %3 = or i1 %switch.selectcmp4.i14.a, %2
   %i.b = zext i1 %3 to i8
   ret i8 %i.b
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable
-define nonnull ptr @l_Lean_Compiler_LCNF_instDecidableLePhase___boxed(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
+define noundef nonnull ptr @l_Lean_Compiler_LCNF_instDecidableLePhase___boxed(ptr noundef %0, ptr noundef %1) local_unnamed_addr #0 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = lshr i64 %i.a, 1
@@ -449,12 +450,13 @@ bb.a:
   %i.d = ptrtoint ptr %1 to i64
   %i.e = lshr i64 %i.d, 1
   %i.f = trunc i64 %i.e to i8                     ; 2 uses
-  %switch.selectcmp4.i.i.a = icmp eq i8 %i.c, 0
-  %switch.selectcmp4.i14.i.a = icmp eq i8 %i.f, 0
+  %switch.selectcmp4.i.i.a = icmp eq i8 %i.c, 1
+  %switch.selectcmp4.i14.i.a = icmp eq i8 %i.c, 0
   %switch.selectcmp.i12.i = icmp ne i8 %i.f, 1
-  %2 = icmp ult i8 %i.c, 2
-  %i.g = or i1 %2, %switch.selectcmp.i12.i
-  %3 = select i1 %switch.selectcmp4.i14.i.a, i1 %switch.selectcmp4.i.i.a, i1 %i.g
+  %switch.selectcmp4.i14.i = icmp ne i8 %i.f, 0
+  %i.g = or i1 %switch.selectcmp4.i.i.a, %switch.selectcmp.i12.i
+  %2 = and i1 %switch.selectcmp4.i14.i, %i.g
+  %3 = or i1 %switch.selectcmp4.i14.i.a, %2
   %i.h = select i1 %3, ptr inttoptr (i64 3 to ptr), ptr inttoptr (i64 1 to ptr)
   ret ptr %i.h
 }

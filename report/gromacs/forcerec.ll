@@ -205,12 +205,11 @@ vec.epilog.ph735:                                 ; preds = %vector.main.loop.it
   %i.aiv = xor i1 %bc.merge.rdx, %.1151352.us.us.us.i
   %broadcast.splatinsert738 = insertelement <8 x i1> poison, i1 %i.aiv, i64 0
   %broadcast.splat739 = shufflevector <8 x i1> %broadcast.splatinsert738, <8 x i1> poison, <8 x i32> zeroinitializer
-  %47 = freeze <8 x i1> %broadcast.splat739
   br label %vec.epilog.vector.body740
 
 vec.epilog.vector.body740:                        ; preds = %vec.epilog.vector.body740, %vec.epilog.ph735
   %index741 = phi i64 [ %vec.epilog.resume.val736, %vec.epilog.ph735 ], [ %index.next745, %vec.epilog.vector.body740 ] ; 3 uses
-  %vec.phi742 = phi <8 x i1> [ %47, %vec.epilog.ph735 ], [ %i.ajb, %vec.epilog.vector.body740 ]
+  %vec.phi742 = phi <8 x i1> [ %broadcast.splat739, %vec.epilog.ph735 ], [ %i.ajb, %vec.epilog.vector.body740 ]
   %i.aiw = getelementptr i8, ptr %gep482.i, i64 %index741
   %wide.load743 = load <8 x i8>, ptr %i.aiw, align 1, !tbaa !20
   %i.aix = getelementptr i8, ptr %invariant.gep481.i, i64 %index741

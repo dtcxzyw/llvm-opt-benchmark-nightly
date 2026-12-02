@@ -205,20 +205,18 @@ bb.p:                                             ; preds = %bb.o
 
 bb.q:                                             ; preds = %bb.i
   %i.bl = insertelement <8 x i32> <i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 -1, i32 poison>, i32 %0, i64 7 ; 2 uses
-  %i.bm = and <8 x i32> %i.bl, <i32 34, i32 11, i32 14, i32 3103, i32 1506, i32 716213, i32 196112, i32 -2> ; 2 uses
+  %i.bm = and <8 x i32> %i.bl, <i32 -34, i32 -11, i32 -14, i32 -3103, i32 -1506, i32 -716213, i32 918000, i32 -2> ; 2 uses
   %i.bn = shufflevector <8 x i32> %i.bl, <8 x i32> <i32 poison, i32 0, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>, <8 x i32> <i32 7, i32 7, i32 7, i32 7, i32 7, i32 7, i32 7, i32 9>
-  %i.bo = add <8 x i32> %i.bn, <i32 -173790, i32 -177973, i32 -183970, i32 -191457, i32 -195102, i32 -201547, i32 -918000, i32 178206> ; 2 uses
+  %i.bo = add <8 x i32> %i.bn, <i32 -173824, i32 -177984, i32 -183984, i32 -194560, i32 -196608, i32 -917760, i32 0, i32 178206> ; 2 uses
   %i.bp = icmp ult <8 x i32> %i.bo, %i.bm
-  %1 = icmp eq <8 x i32> %i.bo, %i.bm
+  %1 = icmp ne <8 x i32> %i.bo, %i.bm
   %i.bq = shufflevector <8 x i1> %i.bp, <8 x i1> %1, <8 x i32> <i32 0, i32 1, i32 2, i32 3, i32 4, i32 5, i32 6, i32 15>
   %i.br = bitcast <8 x i1> %i.bq to i8
-  %.not = icmp eq i8 %i.br, 0
-  %2 = icmp ult i32 %0, 1114112
-  %spec.select = and i1 %2, %.not
+  %.not = icmp eq i8 %i.br, -1
   br label %_ZN3fmt3v126detail12is_printableEtPKNS1_9singletonEmPKhS6_m.exit
 
 _ZN3fmt3v126detail12is_printableEtPKNS1_9singletonEmPKhS6_m.exit: ; preds = %.lr.ph.i63, %bb.p, %bb.o, %.lr.ph.i, %bb.h, %bb.g, %bb.q
-  %.0 = phi i1 [ %spec.select, %bb.q ], [ false, %.lr.ph.i ], [ %.04175.i57, %bb.o ], [ %i.ac, %bb.h ], [ %.04175.i, %bb.g ], [ %i.bi, %bb.p ], [ false, %.lr.ph.i63 ]
+  %.0 = phi i1 [ %.not, %bb.q ], [ false, %.lr.ph.i ], [ %.04175.i57, %bb.o ], [ %i.ac, %bb.h ], [ %.04175.i, %bb.g ], [ %i.bi, %bb.p ], [ false, %.lr.ph.i63 ]
   ret i1 %.0
 }
 
@@ -621,7 +619,7 @@ bb.a:
   %i.ag = load i32, ptr %i.af, align 4, !tbaa !102
   %i.ah = icmp ult i32 %i.ae, %i.ag
   %i.ai = select i1 %i.ah, i32 64, i32 0
-  %.mask.i = and i32 %i.ae, 2147481600
+  %.mask.i = and i32 %i.ae, 67106816
   %i.aj = icmp eq i32 %.mask.i, 55296
   %i.ak = select i1 %i.aj, i32 128, i32 0
   %i.al = icmp samesign ugt i32 %i.ae, 1114111
@@ -1024,7 +1022,7 @@ bb.d:                                             ; preds = %bb.c
   %i.aq = load i32, ptr %i.ap, align 4, !tbaa !102
   %i.ar = icmp ult i32 %i.ao, %i.aq
   %i.as = select i1 %i.ar, i32 64, i32 0
-  %.mask.i.i = and i32 %i.ao, 2147481600
+  %.mask.i.i = and i32 %i.ao, 67106816
   %i.at = icmp eq i32 %.mask.i.i, 55296
   %i.au = select i1 %i.at, i32 128, i32 0
   %i.av = icmp samesign ugt i32 %i.ao, 1114111
@@ -1238,7 +1236,7 @@ _ZN3fmt3v126detail4copyIcPKcPcTnNSt9enable_ifIXntaasr23is_back_insert_iteratorIT
   %i.ew = load i32, ptr %i.ev, align 4, !tbaa !102
   %i.ex = icmp ult i32 %i.eu, %i.ew
   %i.ey = select i1 %i.ex, i32 64, i32 0
-  %.mask.i.i35 = and i32 %i.eu, 2147481600
+  %.mask.i.i35 = and i32 %i.eu, 67106816
   %i.ez = icmp eq i32 %.mask.i.i35, 55296
   %i.fa = select i1 %i.ez, i32 128, i32 0
   %i.fb = icmp samesign ugt i32 %i.eu, 1114111
@@ -1582,7 +1580,7 @@ bb.b:                                             ; preds = %bb.a
   %i.aq = load i32, ptr %i.ap, align 4, !tbaa !102
   %i.ar = icmp ult i32 %i.ao, %i.aq
   %i.as = select i1 %i.ar, i32 64, i32 0
-  %.mask.i.i = and i32 %i.ao, 2147481600
+  %.mask.i.i = and i32 %i.ao, 67106816
   %i.at = icmp eq i32 %.mask.i.i, 55296
   %i.au = select i1 %i.at, i32 128, i32 0
   %i.av = icmp samesign ugt i32 %i.ao, 1114111
@@ -1822,7 +1820,7 @@ _ZN3fmt3v126detail4copyIcPKcPcTnNSt9enable_ifIXntaasr23is_back_insert_iteratorIT
   %i.ey = load i32, ptr %i.ex, align 4, !tbaa !102
   %i.ez = icmp ult i32 %i.ew, %i.ey
   %i.fa = select i1 %i.ez, i32 64, i32 0
-  %.mask.i.i35 = and i32 %i.ew, 2147481600
+  %.mask.i.i35 = and i32 %i.ew, 67106816
   %i.fb = icmp eq i32 %.mask.i.i35, 55296
   %i.fc = select i1 %i.fb, i32 128, i32 0
   %i.fd = icmp samesign ugt i32 %i.ew, 1114111

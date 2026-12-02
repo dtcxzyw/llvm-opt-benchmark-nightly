@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %.thread92
   %i.t = add nsw i32 %storemerge9096, 127
-  %i.u = fadd double %.0689195, -1.000000e+00
+  %i.u = fadd nnan double %.0689195, -1.000000e+00
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %.thread92, %bb.h
@@ -377,7 +377,7 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %.thread93
   %i.t = add nsw i32 %storemerge9197, 1023
-  %i.u = fadd double %.0739296, -1.000000e+00
+  %i.u = fadd nnan double %.0739296, -1.000000e+00
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.g, %.thread93, %bb.h
@@ -728,44 +728,9 @@ bb.e:                                             ; preds = %bb.a
   br i1 %or.cond70, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e
-  %2 = getelementptr i8, ptr %0, i64 1
-  %3 = load i8, ptr %0, align 1, !tbaa !127
-  %.sroa.0.7.insert.ext = zext i8 %3 to i64
-  %.sroa.0.7.insert.shift = shl nuw i64 %.sroa.0.7.insert.ext, 56
-  %4 = getelementptr i8, ptr %0, i64 2
-  %5 = load i8, ptr %2, align 1, !tbaa !127
-  %.sroa.0.6.insert.ext = zext i8 %5 to i64
-  %.sroa.0.6.insert.shift = shl nuw nsw i64 %.sroa.0.6.insert.ext, 48
-  %.sroa.0.6.insert.insert = or disjoint i64 %.sroa.0.7.insert.shift, %.sroa.0.6.insert.shift
-  %6 = getelementptr i8, ptr %0, i64 3
-  %7 = load i8, ptr %4, align 1, !tbaa !127
-  %.sroa.0.5.insert.ext = zext i8 %7 to i64
-  %.sroa.0.5.insert.shift = shl nuw nsw i64 %.sroa.0.5.insert.ext, 40
-  %.sroa.0.5.insert.insert = or disjoint i64 %.sroa.0.6.insert.insert, %.sroa.0.5.insert.shift
-  %8 = getelementptr i8, ptr %0, i64 4
-  %9 = load i8, ptr %6, align 1, !tbaa !127
-  %.sroa.0.4.insert.ext = zext i8 %9 to i64
-  %.sroa.0.4.insert.shift = shl nuw nsw i64 %.sroa.0.4.insert.ext, 32
-  %.sroa.0.4.insert.insert = or disjoint i64 %.sroa.0.5.insert.insert, %.sroa.0.4.insert.shift
-  %10 = getelementptr i8, ptr %0, i64 5
-  %11 = load i8, ptr %8, align 1, !tbaa !127
-  %.sroa.0.3.insert.ext = zext i8 %11 to i64
-  %.sroa.0.3.insert.shift = shl nuw nsw i64 %.sroa.0.3.insert.ext, 24
-  %.sroa.0.3.insert.insert = or disjoint i64 %.sroa.0.4.insert.insert, %.sroa.0.3.insert.shift
-  %12 = getelementptr i8, ptr %0, i64 6
-  %13 = load i8, ptr %10, align 1, !tbaa !127
-  %.sroa.0.2.insert.ext = zext i8 %13 to i64
-  %.sroa.0.2.insert.shift = shl nuw nsw i64 %.sroa.0.2.insert.ext, 16
-  %14 = getelementptr i8, ptr %0, i64 7
-  %15 = load i8, ptr %12, align 1, !tbaa !127
-  %.sroa.0.1.insert.ext = zext i8 %15 to i64
-  %.sroa.0.1.insert.shift = shl nuw nsw i64 %.sroa.0.1.insert.ext, 8
-  %.sroa.0.1.insert.mask = or disjoint i64 %.sroa.0.3.insert.insert, %.sroa.0.2.insert.shift
-  %16 = load i8, ptr %14, align 1, !tbaa !127
-  %.sroa.0.0.insert.ext = zext i8 %16 to i64
-  %.sroa.0.0.insert.mask = or i64 %.sroa.0.1.insert.mask, %.sroa.0.1.insert.shift
-  %.sroa.0.0.insert.insert = or i64 %.sroa.0.0.insert.mask, %.sroa.0.0.insert.ext
-  %i.ba = bitcast i64 %.sroa.0.0.insert.insert to double
+  %2 = load i64, ptr %0, align 1
+  %3 = tail call i64 @llvm.bswap.i64(i64 %2)
+  %i.ba = bitcast i64 %3 to double
   br label %bb.h
 
 bb.g:                                             ; preds = %bb.e
@@ -1167,6 +1132,9 @@ declare i32 @llvm.smax.i32(i32, i32) #7
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.bswap.i32(i32) #7
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.bswap.i64(i64) #7
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

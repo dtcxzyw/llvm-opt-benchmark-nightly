@@ -204,8 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.v = load i32, ptr %i.r, align 8, !range !2042, !noundef !11
   %i.w = zext nneg i32 %i.v to i128
   %i.x = add nuw nsw i128 %i.u, %i.w
-  %.fr42 = freeze i128 %i.x
-  %i.y = uitofp i128 %.fr42 to double             ; 2 uses
+  %i.y = uitofp nneg i128 %i.x to double          ; 2 uses
   %i.z = uitofp i64 %3 to double
   %i.aa = fdiv double %i.y, %i.z
   %i.ab = fdiv double %i.aa, %2
@@ -255,7 +254,7 @@ bb.d:                                             ; preds = %bb.c
   %i.bb = fmul double %i.ba, 5.000000e-01
   %i.bc = tail call i64 @llvm.fptoui.sat.i64.f64(double %i.bb) ; 2 uses
   %i.bd = urem i64 %i.bc, 10
-  %i.be = sub i64 %i.bc, %i.bd
+  %i.be = sub nuw i64 %i.bc, %i.bd
   %spec.store.select = tail call i64 @llvm.umax.i64(i64 %i.be, i64 10) ; 2 uses
   store i64 %spec.store.select, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)

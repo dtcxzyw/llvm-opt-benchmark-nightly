@@ -202,7 +202,7 @@ bb.av:                                            ; preds = %bb.at, %bb.au, %bb.
   %i.dp = zext i1 %i.do to i32
   %i.dq = or disjoint i32 %i.dl, %i.dp
   %i.dr = trunc nuw nsw i32 %i.dq to i8
-  %i.ds = or i8 %i.dr, 64
+  %i.ds = or disjoint i8 %i.dr, 64
   %i.dt = getelementptr inbounds nuw i8, ptr %1, i64 5
   store i8 %i.ds, ptr %i.cu, align 1, !tbaa !22
   %i.du = load i32, ptr %i.c, align 8, !tbaa !86

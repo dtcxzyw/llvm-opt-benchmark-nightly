@@ -204,7 +204,7 @@ bb.ab:                                            ; preds = %bb.aa
   %i.ci = and i8 %i.cg, 127
   %i.cj = zext nneg i8 %i.ci to i64
   %i.ck = shl nuw nsw i64 %i.cj, 35
-  %i.cl = or i64 %i.ck, %i.cd                     ; 2 uses
+  %i.cl = or disjoint i64 %i.ck, %i.cd            ; 2 uses
   %i.cm = icmp sgt i8 %i.cg, -1
   br i1 %i.cm, label %bb.m, label %bb.ac
 
@@ -224,7 +224,7 @@ bb.ae:                                            ; preds = %bb.ad
   %i.cq = and i8 %i.co, 127
   %i.cr = zext nneg i8 %i.cq to i64
   %i.cs = shl nuw nsw i64 %i.cr, 42
-  %i.ct = or i64 %i.cs, %i.cl                     ; 2 uses
+  %i.ct = or disjoint i64 %i.cs, %i.cl            ; 2 uses
   %i.cu = icmp sgt i8 %i.co, -1
   br i1 %i.cu, label %bb.m, label %bb.af
 
@@ -244,7 +244,7 @@ bb.ah:                                            ; preds = %bb.ag
   %i.cy = and i8 %i.cw, 127
   %i.cz = zext nneg i8 %i.cy to i64
   %i.da = shl nuw nsw i64 %i.cz, 49
-  %i.db = or i64 %i.da, %i.ct                     ; 2 uses
+  %i.db = or disjoint i64 %i.da, %i.ct            ; 2 uses
   %i.dc = icmp sgt i8 %i.cw, -1
   br i1 %i.dc, label %bb.m, label %bb.ai
 
@@ -264,7 +264,7 @@ bb.ak:                                            ; preds = %bb.aj
   %i.dg = and i8 %i.de, 127
   %i.dh = zext nneg i8 %i.dg to i64
   %i.di = shl nuw nsw i64 %i.dh, 56
-  %i.dj = or i64 %i.di, %i.db                     ; 2 uses
+  %i.dj = or disjoint i64 %i.di, %i.db            ; 2 uses
   %i.dk = icmp sgt i8 %i.de, -1
   br i1 %i.dk, label %bb.m, label %bb.al
 
@@ -283,7 +283,7 @@ bb.an:                                            ; preds = %bb.am
   store i64 %i.dn, ptr %i.e, align 8
   %i.do = zext nneg i8 %i.dm to i64
   %i.dp = shl i64 %i.do, 63
-  %i.dq = or i64 %i.dp, %i.dj
+  %i.dq = or disjoint i64 %i.dp, %i.dj
   %i.dr = icmp sgt i8 %i.dm, -1
   br i1 %i.dr, label %bb.m, label %bb.ao
 

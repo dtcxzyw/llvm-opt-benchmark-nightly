@@ -204,7 +204,7 @@ bb.kr:                                            ; preds = %bb.kq, %bb.kp
   %i.axx = load i32, ptr %i.q, align 4, !tbaa !27
   %i.axy = shl i32 %i.axx, 8
   %i.axz = and i32 %i.axy, 256
-  %i.aya = or i32 %i.axw, %i.axz                  ; 4 uses
+  %i.aya = or disjoint i32 %i.axw, %i.axz         ; 4 uses
   %i.ayb = load i32, ptr %i.ho, align 8, !tbaa !121 ; 2 uses
   switch i32 %i.ayb, label %bb.me [
     i32 0, label %bb.ks
@@ -528,8 +528,7 @@ bb.ly:                                            ; preds = %bb.lv
 
 bb.lz:                                            ; preds = %bb.ly
   %i.bcd = load ptr, ptr @the_repository, align 8, !tbaa !40
-  %34 = and i32 %i.aya, 509
-  %i.bce = call i32 @todo_list_write_to_file(ptr noundef %i.bcd, ptr noundef nonnull %9, ptr noundef %i.bbu, ptr noundef null, ptr noundef null, i32 noundef -1, i32 noundef %34) #17
+  %i.bce = call i32 @todo_list_write_to_file(ptr noundef %i.bcd, ptr noundef nonnull %9, ptr noundef %i.bbu, ptr noundef null, ptr noundef null, i32 noundef -1, i32 noundef %i.aya) #17
   %.not11.i.i.i = icmp eq i32 %i.bce, 0
   br i1 %.not11.i.i.i, label %bb.mc, label %bb.ma
 

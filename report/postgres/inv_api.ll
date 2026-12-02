@@ -202,7 +202,6 @@ bb.k:                                             ; preds = %bb.j, %bb.i
   %i.ba = add i64 %i.as, 8
   %i.bb = add i64 %i.as, 4
   %i.bc = add nuw i64 %i.as, 12
-  %invariant.op = sub i64 -5, %i.as
   br label %bb.l
 
 bb.l:                                             ; preds = %.lr.ph168, %bb.ad
@@ -391,13 +390,12 @@ bb.ac:                                            ; preds = %bb.ab
 .lr.ph161.preheader:                              ; preds = %bb.ac
   %i.dz = add i64 %i.bb, %.pre174
   %umax171 = call i64 @llvm.umax.i64(i64 %i.dz, i64 %i.bc)
-  %.reass.reass = add i64 %umax171, %invariant.op
-  %i.ea = and i64 %.reass.reass, -8
-  %5 = add i64 %i.ea, 8
+  %reass.sub = sub i64 %umax171, %i.as
+  %i.ea = and i64 %reass.sub, -8
   br label %.loopexit.sink.split
 
 .loopexit.sink.split:                             ; preds = %bb.aa, %bb.ab, %.lr.ph161.preheader
-  %.sink182 = phi i64 [ %5, %.lr.ph161.preheader ], [ %.pre174, %bb.ab ], [ %.pre174, %bb.aa ]
+  %.sink182 = phi i64 [ %i.ea, %.lr.ph161.preheader ], [ %.pre174, %bb.ab ], [ %.pre174, %bb.aa ]
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %i.h, i8 0, i64 %.sink182, i1 false)
   br label %.loopexit
 
@@ -705,7 +703,7 @@ bb.y:                                             ; preds = %bb.x
   %i.cu = add i64 %i.ct, 4
   %i.cv = add nuw i64 %i.a, 12
   %umax109 = call i64 @llvm.umax.i64(i64 %i.cu, i64 %i.cv)
-  %i.cw = add i64 %umax109, -5
+  %i.cw = add i64 %umax109, -8
   %i.cx = sub i64 %i.cw, %i.a
   %i.cy = and i64 %i.cx, -8
   %i.cz = add i64 %i.cy, 8

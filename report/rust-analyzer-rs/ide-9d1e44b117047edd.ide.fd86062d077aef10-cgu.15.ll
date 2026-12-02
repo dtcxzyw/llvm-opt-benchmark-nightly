@@ -204,7 +204,7 @@ bb.hk:                                            ; preds = %.noexc210.i
   %i.nw = lshr i64 %i.nv, 25
   %i.nx = trunc i64 %i.nw to i32
   %i.ny = and i32 %i.nx, 1024
-  %spec.select147.i = or i32 %i.ny, %spec.select146.i
+  %spec.select147.i = or disjoint i32 %i.ny, %spec.select146.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ah), !noalias !747
   br label %bb.hc
 
@@ -607,7 +607,7 @@ bb.dd:                                            ; preds = %bb.dc
           to label %.noexc42.i.i.i unwind label %bb.db, !noalias !2221
 
 bb.de:                                            ; preds = %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECslLuZgPVt6hg_3ide.exit.sink.split.i40.i.i.i, %_RNCNCNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB22_9generated5nodes5ParamENCNvB8_8fn_hints0ENCB3f_s_0Es_00s0_0Bc_.exit.i.i.i, %bb.ba
-  %.sroa.7.0.i = phi ptr [ undef, %bb.ba ], [ %.sroa.0.0.i3179.i.i.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECslLuZgPVt6hg_3ide.exit.sink.split.i40.i.i.i ], [ %.sroa.0.0.i3179.i.i.i, %_RNCNCNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB22_9generated5nodes5ParamENCNvB8_8fn_hints0ENCB3f_s_0Es_00s0_0Bc_.exit.i.i.i ]
+  %.sroa.7.0.i = phi ptr [ undef, %bb.ba ], [ %.sroa.0.0.i3179.i.i.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECslLuZgPVt6hg_3ide.exit.sink.split.i40.i.i.i ], [ %.sroa.0.0.i3179.i.i.i, %_RNCNCNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB22_9generated5nodes5ParamENCNvB8_8fn_hints0ENCB3f_s_0Es_00s0_0Bc_.exit.i.i.i ] ; 2 uses
   %.sroa.4.0.i = phi ptr [ undef, %bb.ba ], [ %.sroa.03.0.i.i.i, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtNtNtCsjJXvCMGntp8_6syntax3ast9generated5nodes9TupleTypeECslLuZgPVt6hg_3ide.exit.sink.split.i40.i.i.i ], [ %.sroa.03.0.i.i.i, %_RNCNCNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB22_9generated5nodes5ParamENCNvB8_8fn_hints0ENCB3f_s_0Es_00s0_0Bc_.exit.i.i.i ] ; 2 uses
   %i.kr = getelementptr inbounds nuw i8, ptr %i.fh, i64 48 ; 2 uses
   %i.ks = load i32, ptr %i.kr, align 4, !noalias !2222, !noundef !11
@@ -690,6 +690,7 @@ bb.do:                                            ; preds = %bb.ok, %bb.mk, %bb.
 
 .thread.i:                                        ; preds = %bb.dn, %_RNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB1Y_9generated5nodes5ParamENCNvB4_8fn_hints0ENCB3b_s_0Es_0B8_.exit.i, %_RNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB1Y_9generated5nodes5ParamENCNvB4_8fn_hints0ENCB3b_s_0Es_0B8_.exit.thread55.i
   %.sroa.4.252.ph.i = phi ptr [ undef, %_RNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB1Y_9generated5nodes5ParamENCNvB4_8fn_hints0ENCB3b_s_0Es_0B8_.exit.thread55.i ], [ null, %bb.dn ], [ %.sroa.4.0.i, %_RNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB1Y_9generated5nodes5ParamENCNvB4_8fn_hints0ENCB3b_s_0Es_0B8_.exit.i ]
+  %.sroa.7.251.ph.i = phi ptr [ undef, %_RNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB1Y_9generated5nodes5ParamENCNvB4_8fn_hints0ENCB3b_s_0Es_0B8_.exit.thread55.i ], [ null, %bb.dn ], [ %.sroa.7.0.i, %_RNCINvNtNtCslLuZgPVt6hg_3ide11inlay_hints8lifetime6hints_INtNtNtNtCshzWfHUSfYae_4core4iter8adapters10filter_map9FilterMapINtNtCsjJXvCMGntp8_6syntax3ast11AstChildrenNtNtNtB1Y_9generated5nodes5ParamENCNvB4_8fn_hints0ENCB3b_s_0Es_0B8_.exit.i ]
   store i64 0, ptr %i.bp, align 8, !alias.scope !2237, !noalias !2220
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bo), !noalias !2220
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bn), !noalias !2220
@@ -778,7 +779,7 @@ bb.dw:                                            ; preds = %bb.dv
 
 bb.dx:                                            ; preds = %bb.ft, %.thread.i
   %.not86.i = phi i1 [ true, %.thread.i ], [ false, %bb.ft ] ; 4 uses
-  %i.me = phi ptr [ undef, %.thread.i ], [ %.sroa.7.250.i, %bb.ft ] ; 12 uses
+  %i.me = phi ptr [ %.sroa.7.251.ph.i, %.thread.i ], [ %.sroa.7.250.i, %bb.ft ] ; 12 uses
   %.sroa.4.25261.i = phi ptr [ %.sroa.4.252.ph.i, %.thread.i ], [ %.sroa.4.251.i, %bb.ft ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ah), !noalias !2239
   store ptr %i.ei, ptr %i.ah, align 8, !noalias !2240
