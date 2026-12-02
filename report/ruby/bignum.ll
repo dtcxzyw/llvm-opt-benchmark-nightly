@@ -205,7 +205,7 @@ bb.ba:                                            ; preds = %bary_small_rshift.e
   br i1 %i.bbc, label %.loopexit74.i.i1299, label %.lr.ph.i1319
 
 .loopexit74.i.i1299:                              ; preds = %bb.ba, %.lr.ph82.i.i1310, %.loopexit71.i.i1292
-  %.5.i.i1300 = phi i64 [ %i.l, %.loopexit71.i.i1292 ], [ %i.j, %.lr.ph82.i.i1310 ], [ %i.j, %bb.ba ] ; 6 uses
+  %.5.i.i1300 = phi i64 [ %i.l, %.loopexit71.i.i1292 ], [ %i.j, %.lr.ph82.i.i1310 ], [ %i.j, %bb.ba ] ; 5 uses
   %i.bbd = icmp ne ptr %i.ah, %i.al
   %i.bbe = icmp ule i64 %.5.i.i1300, %i.j
   %or.cond1990 = and i1 %i.bbd, %i.bbe
@@ -215,15 +215,12 @@ bb.ba:                                            ; preds = %bary_small_rshift.e
   %i.bbf = or disjoint i64 %i.j, 1
   %i.bbg = sub nuw i64 %i.bbf, %.5.i.i1300        ; 3 uses
   %min.iters.check3043 = icmp ult i64 %i.bbg, 12
-  br i1 %min.iters.check3043, label %.lr.ph93.i.i1307.preheader3244, label %vector.memcheck3044
+  %.mask = and i64 %i.g, 576460752303423487
+  %diff.check3045 = icmp eq i64 %.mask, 0
+  %or.cond3190 = or i1 %min.iters.check3043, %diff.check3045
+  br i1 %or.cond3190, label %.lr.ph93.i.i1307.preheader3244, label %vector.ph3046
 
-vector.memcheck3044:                              ; preds = %.lr.ph93.i.i1307.preheader
-  %8 = shl i64 %i.g, 5
-  %9 = or disjoint i64 %8, 19
-  %diff.check3045 = icmp ult i64 %9, 31
-  br i1 %diff.check3045, label %.lr.ph93.i.i1307.preheader3244, label %vector.ph3046
-
-vector.ph3046:                                    ; preds = %vector.memcheck3044
+vector.ph3046:                                    ; preds = %.lr.ph93.i.i1307.preheader
   %n.vec3047 = and i64 %i.bbg, -8                 ; 3 uses
   %i.bbh = add i64 %.5.i.i1300, %n.vec3047
   br label %vector.body3048
@@ -247,8 +244,8 @@ middle.block3053:                                 ; preds = %vector.body3048
   %cmp.n3054 = icmp eq i64 %i.bbg, %n.vec3047
   br i1 %cmp.n3054, label %bary_2comp.exit1329, label %.lr.ph93.i.i1307.preheader3244
 
-.lr.ph93.i.i1307.preheader3244:                   ; preds = %vector.memcheck3044, %.lr.ph93.i.i1307.preheader, %middle.block3053
-  %.692.i.i1308.ph = phi i64 [ %.5.i.i1300, %vector.memcheck3044 ], [ %.5.i.i1300, %.lr.ph93.i.i1307.preheader ], [ %i.bbh, %middle.block3053 ] ; 4 uses
+.lr.ph93.i.i1307.preheader3244:                   ; preds = %.lr.ph93.i.i1307.preheader, %middle.block3053
+  %.692.i.i1308.ph = phi i64 [ %.5.i.i1300, %.lr.ph93.i.i1307.preheader ], [ %i.bbh, %middle.block3053 ] ; 4 uses
   %i.bbo = or disjoint i64 %i.j, 1
   %i.bbp = sub i64 %i.bbo, %.692.i.i1308.ph
   %i.bbq = sub i64 %i.j, %.692.i.i1308.ph

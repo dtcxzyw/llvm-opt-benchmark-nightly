@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit85: ; preds = %bb.
   br label %bb.n
 
 bb.m:                                             ; preds = %bb.g
-  %i.u = load i32, ptr %0, align 8, !tbaa !32     ; 5 uses
+  %i.u = load i32, ptr %0, align 8, !tbaa !32     ; 6 uses
   %i.v = getelementptr inbounds nuw i8, ptr %2, i64 12
   %i.w = load i32, ptr %i.v, align 4, !tbaa !56
   %i.x = add nsw i32 %i.u, 1                      ; 9 uses
@@ -242,7 +242,7 @@ bb.m:                                             ; preds = %bb.g
   %wide.trip.count115 = zext i32 %i.z to i64      ; 3 uses
   %wide.trip.count = zext nneg i32 %i.x to i64    ; 8 uses
   %i.as = shl nuw i32 %i.u, 1
-  %i.at = zext i32 %i.as to i64                   ; 2 uses
+  %i.at = zext i32 %i.as to i64
   %i.au = add nuw nsw i64 %i.at, 2
   %i.av = add nuw nsw i64 %wide.trip.count115, 1
   %i.aw = mul nuw i64 %i.av, %i.al
@@ -252,8 +252,7 @@ bb.m:                                             ; preds = %bb.g
   %i.ba = mul nuw nsw i64 %i.al, %wide.trip.count115
   %i.bb = shl nuw i64 %i.ba, 1
   %min.iters.check = icmp ult i32 %i.x, 4
-  %7 = or disjoint i64 %i.at, 1
-  %diff.check154 = icmp samesign ult i64 %7, 31
+  %diff.check154 = icmp ult i32 %i.u, 15
   %min.iters.check155 = icmp ult i32 %i.x, 16
   %i.bc = and i64 %wide.trip.count, 12
   %n.vec = and i64 %wide.trip.count, 2147483632   ; 4 uses

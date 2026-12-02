@@ -202,7 +202,7 @@ _ZN4absl12lts_2026052618container_internal12CommonFields5infozEv.exit:
   %notmask.i.i = shl nsw i64 -1, %i.b             ; 2 uses
   %i.c = xor i64 %notmask.i.i, -1                 ; 5 uses
   %i.d = shl nuw i64 %i.c, 1                      ; 4 uses
-  %i.e = or disjoint i64 %i.d, 1                  ; 4 uses
+  %i.e = or disjoint i64 %i.d, 1                  ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 4 uses
   %.sroa.0.0.copyload.i.i = load ptr, ptr %i.f, align 8, !tbaa !14 ; 3 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -264,14 +264,12 @@ _ZN4absl12lts_2026052618container_internal12_GLOBAL__N_117AllocBackingArrayERNS1
   store ptr %i.an, ptr %i.g, align 8, !tbaa !14
   %i.ao = lshr i64 %2, 57
   %i.ap = trunc nuw nsw i64 %i.ao to i8           ; 4 uses
-  %3 = icmp ult i64 %i.e, 17
+  %3 = icmp samesign ugt i64 %notmask.i.i, -9
   br i1 %3, label %bb.c, label %bb.d, !prof !13
 
 bb.c:                                             ; preds = %_ZN4absl12lts_2026052618container_internal12_GLOBAL__N_117AllocBackingArrayERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEmbPv.exit
   tail call void @llvm.experimental.noalias.scope.decl(metadata !166)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !167)
-  %4 = icmp samesign ugt i64 %notmask.i.i, -9
-  tail call void @llvm.assume(i1 %4)
   tail call void @llvm.assume(i1 %.not81)
   %i.aq = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i.i, i64 %i.c
   %.0.copyload.i.i.i = load i64, ptr %i.aq, align 1, !alias.scope !166

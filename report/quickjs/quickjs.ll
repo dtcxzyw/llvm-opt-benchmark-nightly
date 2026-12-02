@@ -205,10 +205,10 @@ bb.k:                                             ; preds = %bb.j
   br label %js_get_length32.exit
 
 .thread:                                          ; preds = %bb.g, %bb.j
-  %.051.ph57 = phi i32 [ %.051.ph, %bb.j ], [ 0, %bb.g ] ; 7 uses
+  %.051.ph57 = phi i32 [ %.051.ph, %bb.j ], [ 0, %bb.g ] ; 8 uses
   %..i = tail call noundef i32 @llvm.umax.i32(i32 %.051.ph57, i32 1)
   %i.ad = shl nuw nsw i32 %..i, 4
-  %i.ae = zext nneg i32 %i.ad to i64              ; 5 uses
+  %i.ae = zext nneg i32 %i.ad to i64              ; 4 uses
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.ag = load ptr, ptr %i.af, align 8, !tbaa !232 ; 8 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 40 ; 2 uses
@@ -222,8 +222,7 @@ bb.k:                                             ; preds = %bb.j
   br i1 %i.ao, label %bb.r, label %bb.l, !prof !192
 
 bb.l:                                             ; preds = %.thread
-  %4 = or disjoint i64 %i.ae, 8
-  %i.ap = icmp samesign ult i64 %4, 513
+  %i.ap = icmp samesign ult i32 %.051.ph57, 32
   br i1 %i.ap, label %bb.m, label %js_arena_calloc.exit.i.i
 
 bb.m:                                             ; preds = %bb.l

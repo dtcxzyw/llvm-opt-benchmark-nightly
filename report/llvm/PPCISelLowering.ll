@@ -205,8 +205,7 @@ bb.b:                                             ; preds = %bb.a, %.critedge.us
 
 bb.c:                                             ; preds = %bb.a
   %i.bd = icmp ugt i32 %i.am, 3
-  %.off = or disjoint i32 %i.c, 3
-  %i.be = icmp ult i32 %.off, 7                   ; 4 uses
+  %i.be = icmp ult i32 %i.c, 4                    ; 4 uses
   %or.cond13 = and i1 %i.be, %i.bd
   %or.cond15 = and i1 %or.cond13, %i.ar
   %or.cond17 = and i1 %or.cond15, %i.as
@@ -362,7 +361,7 @@ define dso_local noundef zeroext i1 @_ZN4llvm3PPC20isXXSLDWIShuffleMaskEPNS_19Sh
 .lr.ph.split.us.i:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 88
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !457  ; 16 uses
-  %i.c = load i32, ptr %i.b, align 4, !tbaa !332  ; 7 uses
+  %i.c = load i32, ptr %i.b, align 4, !tbaa !332  ; 8 uses
   %i.d = and i32 %i.c, 3
   %.not.us.i = icmp eq i32 %i.d, 0
   br i1 %.not.us.i, label %.preheader.i.preheader, label %_ZL22isNByteElemShuffleMaskPN4llvm19ShuffleVectorSDNodeEji.exit.thread
@@ -531,11 +530,10 @@ bb.g:                                             ; preds = %bb.f
   br i1 %.not81, label %bb.h, label %_ZL22isNByteElemShuffleMaskPN4llvm19ShuffleVectorSDNodeEji.exit.thread
 
 bb.h:                                             ; preds = %bb.g
-  %.off = or disjoint i32 %i.c, 3                 ; 2 uses
   br i1 %3, label %bb.i, label %bb.m
 
 bb.i:                                             ; preds = %bb.h
-  %i.bk = icmp ult i32 %.off, 7
+  %i.bk = icmp ult i32 %i.c, 4
   %i.bl = add i32 %i.c, -20
   %i.bm = icmp ult i32 %i.bl, 12
   %or.cond5 = or i1 %i.bk, %i.bm
@@ -561,7 +559,7 @@ bb.l:                                             ; preds = %bb.k
   br label %_ZL22isNByteElemShuffleMaskPN4llvm19ShuffleVectorSDNodeEji.exit.thread
 
 bb.m:                                             ; preds = %bb.h
-  %or.cond17 = icmp ult i32 %.off, 19
+  %or.cond17 = icmp ult i32 %i.c, 16
   br i1 %or.cond17, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m

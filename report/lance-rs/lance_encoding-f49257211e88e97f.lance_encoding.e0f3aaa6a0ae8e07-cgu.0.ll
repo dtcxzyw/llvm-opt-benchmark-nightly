@@ -205,17 +205,14 @@ bb.bk:                                            ; preds = %_RNvXs_NtNtNtCscI6d
 _RNvXs_NtNtNtCscI6d9CVNmLh_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_5array4iter8IntoItermKj1_EINtNtB6_3map3MapINtNtNtBa_5slice4iter4ItermENCNCNvMs8_NtCsjjpCCFGI3ul_14lance_encoding7decoderNtB2r_20DecodeBatchScheduler7try_new00EENtNtNtB8_6traits8iterator8Iterator9size_hintB2t_.exit.thread.i.i.i.i.i.i: ; preds = %bb.bk
   store i32 0, ptr %i.gk, align 4, !noalias !25335
   %i.gn = icmp eq i64 %i.ae, 0
-  br i1 %i.gn, label %.loopexit, label %.preheader.preheader
+  br i1 %i.gn, label %.loopexit, label %vector.memcheck
 
-.preheader.preheader:                             ; preds = %_RNvXs_NtNtNtCscI6d9CVNmLh_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_5array4iter8IntoItermKj1_EINtNtB6_3map3MapINtNtNtBa_5slice4iter4ItermENCNCNvMs8_NtCsjjpCCFGI3ul_14lance_encoding7decoderNtB2r_20DecodeBatchScheduler7try_new00EENtNtNtB8_6traits8iterator8Iterator9size_hintB2t_.exit.thread.i.i.i.i.i.i
+vector.memcheck:                                  ; preds = %_RNvXs_NtNtNtCscI6d9CVNmLh_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_5array4iter8IntoItermKj1_EINtNtB6_3map3MapINtNtNtBa_5slice4iter4ItermENCNCNvMs8_NtCsjjpCCFGI3ul_14lance_encoding7decoderNtB2r_20DecodeBatchScheduler7try_new00EENtNtNtB8_6traits8iterator8Iterator9size_hintB2t_.exit.thread.i.i.i.i.i.i
   %min.iters.check = icmp ult i64 %i.ae, 8
-  br i1 %min.iters.check, label %.preheader.preheader493, label %vector.memcheck
-
-vector.memcheck:                                  ; preds = %.preheader.preheader
   %i.go = sub i64 %i.gl, %i.ac
-  %3 = or disjoint i64 %i.go, 3
-  %diff.check = icmp ult i64 %3, 31
-  br i1 %diff.check, label %.preheader.preheader493, label %vector.ph
+  %diff.check = icmp ult i64 %i.go, 28
+  %or.cond = or i1 %min.iters.check, %diff.check
+  br i1 %or.cond, label %.preheader.preheader493, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.ae, 4611686018427387896     ; 4 uses
@@ -243,9 +240,9 @@ middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.ae, %n.vec
   br i1 %cmp.n, label %.loopexit, label %.preheader.preheader493
 
-.preheader.preheader493:                          ; preds = %vector.memcheck, %.preheader.preheader, %middle.block
-  %.ph494 = phi i64 [ 1, %vector.memcheck ], [ 1, %.preheader.preheader ], [ %i.gp, %middle.block ] ; 3 uses
-  %.sroa.01.0.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.preheader.preheader ], [ %n.vec, %middle.block ] ; 4 uses
+.preheader.preheader493:                          ; preds = %vector.memcheck, %middle.block
+  %.ph494 = phi i64 [ 1, %vector.memcheck ], [ %i.gp, %middle.block ] ; 3 uses
+  %.sroa.01.0.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ 0, %vector.memcheck ], [ %n.vec, %middle.block ] ; 4 uses
   %.neg = or disjoint i64 %.sroa.01.0.i.i.i.i.i.i.i.i.i.i.ph, 1
   %xtraiter = and i64 %i.ae, 1
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0

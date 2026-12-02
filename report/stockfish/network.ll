@@ -205,7 +205,7 @@ _ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIsLm23068672EEEEEvRSiDpRT_.exit: 
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.l, %_ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIsLm23068672EEEEEvRSiDpRT_.exit
-  %.01416.i.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIsLm23068672EEEEEvRSiDpRT_.exit ], [ %i.ch, %bb.l ] ; 3 uses
+  %.01416.i.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIsLm23068672EEEEEvRSiDpRT_.exit ], [ %i.ch, %bb.l ] ; 4 uses
   %i.br = getelementptr inbounds nuw i8, ptr %0, i64 %.01416.i.i ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i.i, ptr noundef nonnull align 64 dereferenceable(16) %i.br, i64 16, i1 false)
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 32
@@ -223,26 +223,26 @@ bb.l:                                             ; preds = %bb.l, %_ZN9Stockfis
   %i.by = getelementptr inbounds nuw i8, ptr %i.br, i64 112
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.by, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.br, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i.i, i64 128, i1 false)
-  %4 = or disjoint i64 %.01416.i.i, 128           ; 2 uses
-  %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 9 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 %.01416.i.i ; 8 uses
+  %i.bz = getelementptr inbounds nuw i8, ptr %4, i64 128 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i.i, ptr noundef nonnull align 64 dereferenceable(16) %i.bz, i64 16, i1 false)
-  %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 32
+  %i.ca = getelementptr inbounds nuw i8, ptr %4, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.16..sroa_idx.i.i, ptr noundef nonnull align 32 dereferenceable(16) %i.ca, i64 16, i1 false)
-  %i.cb = getelementptr inbounds nuw i8, ptr %i.bz, i64 64
+  %i.cb = getelementptr inbounds nuw i8, ptr %4, i64 192
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.32..sroa_idx.i.i, ptr noundef nonnull align 64 dereferenceable(16) %i.cb, i64 16, i1 false)
-  %i.cc = getelementptr inbounds nuw i8, ptr %i.bz, i64 96
+  %i.cc = getelementptr inbounds nuw i8, ptr %4, i64 224
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.48..sroa_idx.i.i, ptr noundef nonnull align 32 dereferenceable(16) %i.cc, i64 16, i1 false)
-  %i.cd = getelementptr inbounds nuw i8, ptr %i.bz, i64 16
+  %i.cd = getelementptr inbounds nuw i8, ptr %4, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.64..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cd, i64 16, i1 false)
-  %i.ce = getelementptr inbounds nuw i8, ptr %i.bz, i64 48
+  %i.ce = getelementptr inbounds nuw i8, ptr %4, i64 176
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.80..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ce, i64 16, i1 false)
-  %i.cf = getelementptr inbounds nuw i8, ptr %i.bz, i64 80
+  %i.cf = getelementptr inbounds nuw i8, ptr %4, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.96..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cf, i64 16, i1 false)
-  %i.cg = getelementptr inbounds nuw i8, ptr %i.bz, i64 112
+  %i.cg = getelementptr inbounds nuw i8, ptr %4, i64 240
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cg, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.bz, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i.i, i64 128, i1 false)
   %i.ch = add nuw nsw i64 %.01416.i.i, 256
-  %i.ci = icmp samesign ult i64 %4, 1920
+  %i.ci = icmp samesign ult i64 %.01416.i.i, 1792
   br i1 %i.ci, label %bb.l, label %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i, !llvm.loop !5
 
 _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i: ; preds = %bb.l
@@ -258,7 +258,7 @@ _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.m, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i
-  %.01416.i9.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.cz, %bb.m ] ; 3 uses
+  %.01416.i9.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.cz, %bb.m ] ; 4 uses
   %i.cj = getelementptr inbounds nuw i8, ptr %i.ak, i64 %.01416.i9.i ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.cj, i64 16, i1 false)
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 32
@@ -276,26 +276,26 @@ bb.m:                                             ; preds = %bb.m, %_ZN9Stockfis
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cj, i64 112
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cq, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.cj, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
-  %5 = or disjoint i64 %.01416.i9.i, 128          ; 2 uses
-  %i.cr = getelementptr inbounds nuw i8, ptr %i.ak, i64 %5 ; 9 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.ak, i64 %.01416.i9.i ; 8 uses
+  %i.cr = getelementptr inbounds nuw i8, ptr %5, i64 128 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.cr, i64 16, i1 false)
-  %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 32
+  %i.cs = getelementptr inbounds nuw i8, ptr %5, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.16..sroa_idx.i2.i, ptr noundef nonnull align 32 dereferenceable(16) %i.cs, i64 16, i1 false)
-  %i.ct = getelementptr inbounds nuw i8, ptr %i.cr, i64 64
+  %i.ct = getelementptr inbounds nuw i8, ptr %5, i64 192
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.32..sroa_idx.i3.i, ptr noundef nonnull align 64 dereferenceable(16) %i.ct, i64 16, i1 false)
-  %i.cu = getelementptr inbounds nuw i8, ptr %i.cr, i64 96
+  %i.cu = getelementptr inbounds nuw i8, ptr %5, i64 224
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.48..sroa_idx.i4.i, ptr noundef nonnull align 32 dereferenceable(16) %i.cu, i64 16, i1 false)
-  %i.cv = getelementptr inbounds nuw i8, ptr %i.cr, i64 16
+  %i.cv = getelementptr inbounds nuw i8, ptr %5, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.64..sroa_idx.i5.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cv, i64 16, i1 false)
-  %i.cw = getelementptr inbounds nuw i8, ptr %i.cr, i64 48
+  %i.cw = getelementptr inbounds nuw i8, ptr %5, i64 176
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.80..sroa_idx.i6.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cw, i64 16, i1 false)
-  %i.cx = getelementptr inbounds nuw i8, ptr %i.cr, i64 80
+  %i.cx = getelementptr inbounds nuw i8, ptr %5, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.96..sroa_idx.i7.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cx, i64 16, i1 false)
-  %i.cy = getelementptr inbounds nuw i8, ptr %i.cr, i64 112
+  %i.cy = getelementptr inbounds nuw i8, ptr %5, i64 240
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.cy, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.cr, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
   %i.cz = add nuw nsw i64 %.01416.i9.i, 256
-  %i.da = icmp samesign ult i64 %5, 46137216
+  %i.da = icmp samesign ult i64 %.01416.i9.i, 46137088
   br i1 %i.da, label %bb.m, label %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i, !llvm.loop !6
 
 _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i: ; preds = %bb.m
@@ -303,7 +303,7 @@ _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_
   br label %bb.n
 
 bb.n:                                             ; preds = %bb.n, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i
-  %.01416.i10.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.fv, %bb.n ] ; 9 uses
+  %.01416.i10.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.fv, %bb.n ] ; 10 uses
   %i.db = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.01416.i10.i ; 4 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 48
   %i.dd = getelementptr inbounds nuw i8, ptr %i.db, i64 8 ; 2 uses
@@ -388,13 +388,12 @@ bb.n:                                             ; preds = %bb.n, %_ZN9Stockfis
   store <4 x i64> %i.fl, ptr %i.ff, align 8
   store i64 %i.fh, ptr %i.fi, align 8
   store i64 %i.fj, ptr %i.fe, align 16
-  %6 = or disjoint i64 %.01416.i10.i, 448         ; 2 uses
-  %i.fm = getelementptr inbounds nuw i8, ptr %i.ai, i64 %6 ; 4 uses
-  %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 48
-  %i.fo = getelementptr inbounds nuw i8, ptr %i.fm, i64 8 ; 2 uses
-  %i.fp = getelementptr inbounds nuw i8, ptr %i.fm, i64 24
+  %i.fm = getelementptr inbounds nuw i8, ptr %i.ai, i64 %.01416.i10.i ; 4 uses
+  %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 496
+  %i.fo = getelementptr inbounds nuw i8, ptr %i.fm, i64 456 ; 2 uses
+  %i.fp = getelementptr inbounds nuw i8, ptr %i.fm, i64 472
   %i.fq = load i64, ptr %i.fp, align 8
-  %i.fr = getelementptr inbounds nuw i8, ptr %i.fm, i64 40 ; 2 uses
+  %i.fr = getelementptr inbounds nuw i8, ptr %i.fm, i64 488 ; 2 uses
   %i.fs = load i64, ptr %i.fr, align 8
   %i.ft = call <6 x i64> @llvm.masked.load.v6i64.p0(ptr nonnull align 8 %i.fo, <6 x i1> <i1 true, i1 true, i1 false, i1 true, i1 false, i1 true>, <6 x i64> poison)
   %i.fu = shufflevector <6 x i64> %i.ft, <6 x i64> poison, <4 x i32> <i32 1, i32 3, i32 5, i32 0>
@@ -402,7 +401,7 @@ bb.n:                                             ; preds = %bb.n, %_ZN9Stockfis
   store i64 %i.fq, ptr %i.fr, align 8
   store i64 %i.fs, ptr %i.fn, align 16
   %i.fv = add nuw nsw i64 %.01416.i10.i, 512
-  %i.fw = icmp samesign ult i64 %6, 81772480
+  %i.fw = icmp samesign ult i64 %.01416.i10.i, 81772032
   br i1 %i.fw, label %bb.n, label %_ZN9Stockfish4Eval4NNUE18FeatureTransformerILj1024EE15permute_weightsEv.exit, !llvm.loop !7
 
 _ZN9Stockfish4Eval4NNUE18FeatureTransformerILj1024EE15permute_weightsEv.exit: ; preds = %bb.n
@@ -805,7 +804,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %.01416.i.i = phi i64 [ 0, %bb.a ], [ %i.r, %bb.b ] ; 3 uses
+  %.01416.i.i = phi i64 [ 0, %bb.a ], [ %i.r, %bb.b ] ; 4 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 %.01416.i.i ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i.i, ptr noundef nonnull align 64 dereferenceable(16) %i.b, i64 16, i1 false)
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 64
@@ -823,26 +822,26 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %i.b, i64 112
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.i, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.b, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i.i, i64 128, i1 false)
-  %2 = or disjoint i64 %.01416.i.i, 128           ; 2 uses
-  %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 %2 ; 9 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.a, i64 %.01416.i.i ; 8 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 128 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i.i, ptr noundef nonnull align 64 dereferenceable(16) %i.j, i64 16, i1 false)
-  %i.k = getelementptr inbounds nuw i8, ptr %i.j, i64 64
+  %i.k = getelementptr inbounds nuw i8, ptr %2, i64 192
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.16..sroa_idx.i.i, ptr noundef nonnull align 64 dereferenceable(16) %i.k, i64 16, i1 false)
-  %i.l = getelementptr inbounds nuw i8, ptr %i.j, i64 16
+  %i.l = getelementptr inbounds nuw i8, ptr %2, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.32..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.l, i64 16, i1 false)
-  %i.m = getelementptr inbounds nuw i8, ptr %i.j, i64 80
+  %i.m = getelementptr inbounds nuw i8, ptr %2, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.48..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.m, i64 16, i1 false)
-  %i.n = getelementptr inbounds nuw i8, ptr %i.j, i64 32
+  %i.n = getelementptr inbounds nuw i8, ptr %2, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.64..sroa_idx.i.i, ptr noundef nonnull align 32 dereferenceable(16) %i.n, i64 16, i1 false)
-  %i.o = getelementptr inbounds nuw i8, ptr %i.j, i64 96
+  %i.o = getelementptr inbounds nuw i8, ptr %2, i64 224
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.80..sroa_idx.i.i, ptr noundef nonnull align 32 dereferenceable(16) %i.o, i64 16, i1 false)
-  %i.p = getelementptr inbounds nuw i8, ptr %i.j, i64 48
+  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 176
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.96..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.p, i64 16, i1 false)
-  %i.q = getelementptr inbounds nuw i8, ptr %i.j, i64 112
+  %i.q = getelementptr inbounds nuw i8, ptr %2, i64 240
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i.i, ptr noundef nonnull align 16 dereferenceable(16) %i.q, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.j, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i.i, i64 128, i1 false)
   %i.r = add nuw nsw i64 %.01416.i.i, 256
-  %i.s = icmp samesign ult i64 %2, 1920
+  %i.s = icmp samesign ult i64 %.01416.i.i, 1792
   br i1 %i.s, label %bb.b, label %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i, !llvm.loop !5
 
 _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i: ; preds = %bb.b
@@ -859,7 +858,7 @@ _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT
   br label %bb.c
 
 bb.c:                                             ; preds = %bb.c, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i
-  %.01416.i9.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.ak, %bb.c ] ; 3 uses
+  %.01416.i9.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm1024ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.ak, %bb.c ] ; 4 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 %.01416.i9.i ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.u, i64 16, i1 false)
   %i.v = getelementptr inbounds nuw i8, ptr %i.u, i64 64
@@ -877,26 +876,26 @@ bb.c:                                             ; preds = %bb.c, %_ZN9Stockfis
   %i.ab = getelementptr inbounds nuw i8, ptr %i.u, i64 112
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ab, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.u, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
-  %3 = or disjoint i64 %.01416.i9.i, 128          ; 2 uses
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.t, i64 %3 ; 9 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.t, i64 %.01416.i9.i ; 8 uses
+  %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 128 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.ac, i64 16, i1 false)
-  %i.ad = getelementptr inbounds nuw i8, ptr %i.ac, i64 64
+  %i.ad = getelementptr inbounds nuw i8, ptr %3, i64 192
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.16..sroa_idx.i2.i, ptr noundef nonnull align 64 dereferenceable(16) %i.ad, i64 16, i1 false)
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.ac, i64 16
+  %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.32..sroa_idx.i3.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ae, i64 16, i1 false)
-  %i.af = getelementptr inbounds nuw i8, ptr %i.ac, i64 80
+  %i.af = getelementptr inbounds nuw i8, ptr %3, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.48..sroa_idx.i4.i, ptr noundef nonnull align 16 dereferenceable(16) %i.af, i64 16, i1 false)
-  %i.ag = getelementptr inbounds nuw i8, ptr %i.ac, i64 32
+  %i.ag = getelementptr inbounds nuw i8, ptr %3, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.64..sroa_idx.i5.i, ptr noundef nonnull align 32 dereferenceable(16) %i.ag, i64 16, i1 false)
-  %i.ah = getelementptr inbounds nuw i8, ptr %i.ac, i64 96
+  %i.ah = getelementptr inbounds nuw i8, ptr %3, i64 224
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.80..sroa_idx.i6.i, ptr noundef nonnull align 32 dereferenceable(16) %i.ah, i64 16, i1 false)
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.ac, i64 48
+  %i.ai = getelementptr inbounds nuw i8, ptr %3, i64 176
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.96..sroa_idx.i7.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ai, i64 16, i1 false)
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.ac, i64 112
+  %i.aj = getelementptr inbounds nuw i8, ptr %3, i64 240
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.aj, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.ac, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
   %i.ak = add nuw nsw i64 %.01416.i9.i, 256
-  %i.al = icmp samesign ult i64 %3, 46137216
+  %i.al = icmp samesign ult i64 %.01416.i9.i, 46137088
   br i1 %i.al, label %bb.c, label %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i, !llvm.loop !6
 
 _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i: ; preds = %bb.c
@@ -905,7 +904,7 @@ _ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.d, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i
-  %.01416.i10.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.dh, %bb.d ] ; 9 uses
+  %.01416.i10.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE7permuteILm16EsLm23068672ELm8EEEvRSt5arrayIT0_XT1_EERKS3_ImXT2_EE.exit.i ], [ %i.dh, %bb.d ] ; 10 uses
   %i.an = getelementptr inbounds nuw i8, ptr %i.am, i64 %.01416.i10.i ; 4 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 8 ; 2 uses
   %i.ap = getelementptr inbounds nuw i8, ptr %i.an, i64 40
@@ -990,13 +989,12 @@ bb.d:                                             ; preds = %bb.d, %_ZN9Stockfis
   store <4 x i64> %i.cx, ptr %i.cq, align 8
   store i64 %i.ct, ptr %i.cr, align 8
   store i64 %i.cv, ptr %i.cs, align 16
-  %4 = or disjoint i64 %.01416.i10.i, 448         ; 2 uses
-  %i.cy = getelementptr inbounds nuw i8, ptr %i.am, i64 %4 ; 4 uses
-  %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 8 ; 2 uses
-  %i.da = getelementptr inbounds nuw i8, ptr %i.cy, i64 40
-  %i.db = getelementptr inbounds nuw i8, ptr %i.cy, i64 48 ; 2 uses
+  %i.cy = getelementptr inbounds nuw i8, ptr %i.am, i64 %.01416.i10.i ; 4 uses
+  %i.cz = getelementptr inbounds nuw i8, ptr %i.cy, i64 456 ; 2 uses
+  %i.da = getelementptr inbounds nuw i8, ptr %i.cy, i64 488
+  %i.db = getelementptr inbounds nuw i8, ptr %i.cy, i64 496 ; 2 uses
   %i.dc = load i64, ptr %i.db, align 16
-  %i.dd = getelementptr inbounds nuw i8, ptr %i.cy, i64 24
+  %i.dd = getelementptr inbounds nuw i8, ptr %i.cy, i64 472
   %i.de = load i64, ptr %i.dd, align 8
   %i.df = tail call <5 x i64> @llvm.masked.load.v5i64.p0(ptr nonnull align 8 %i.cz, <5 x i1> <i1 true, i1 true, i1 false, i1 true, i1 true>, <5 x i64> poison)
   %i.dg = shufflevector <5 x i64> %i.df, <5 x i64> poison, <4 x i32> <i32 3, i32 0, i32 4, i32 1>
@@ -1004,7 +1002,7 @@ bb.d:                                             ; preds = %bb.d, %_ZN9Stockfis
   store i64 %i.dc, ptr %i.da, align 8
   store i64 %i.de, ptr %i.db, align 16
   %i.dh = add nuw nsw i64 %.01416.i10.i, 512
-  %i.di = icmp samesign ult i64 %4, 81772480
+  %i.di = icmp samesign ult i64 %.01416.i10.i, 81772032
   br i1 %i.di, label %bb.d, label %_ZNSt10unique_ptrIN9Stockfish4Eval4NNUE18FeatureTransformerILj1024EEESt14default_deleteIS4_EED2Ev.exit, !llvm.loop !7
 
 _ZNSt10unique_ptrIN9Stockfish4Eval4NNUE18FeatureTransformerILj1024EEESt14default_deleteIS4_EED2Ev.exit: ; preds = %bb.d
@@ -1407,7 +1405,7 @@ _ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIiLm180224EEEEEvRSiDpRT_.exit: ; 
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.q, %_ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIiLm180224EEEEEvRSiDpRT_.exit
-  %.01416.i.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIiLm180224EEEEEvRSiDpRT_.exit ], [ %i.dx, %bb.q ] ; 3 uses
+  %.01416.i.i = phi i64 [ 0, %_ZN9Stockfish4Eval4NNUE12read_leb_128IJSt5arrayIiLm180224EEEEEvRSiDpRT_.exit ], [ %i.dx, %bb.q ] ; 4 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %i.ak, i64 %.01416.i.i ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.dh, i64 16, i1 false)
   %i.di = getelementptr inbounds nuw i8, ptr %i.dh, i64 32
@@ -1425,26 +1423,26 @@ bb.q:                                             ; preds = %bb.q, %_ZN9Stockfis
   %i.do = getelementptr inbounds nuw i8, ptr %i.dh, i64 112
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.do, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.dh, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
-  %5 = or disjoint i64 %.01416.i.i, 128           ; 2 uses
-  %i.dp = getelementptr inbounds nuw i8, ptr %i.ak, i64 %5 ; 9 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.ak, i64 %.01416.i.i ; 8 uses
+  %i.dp = getelementptr inbounds nuw i8, ptr %5, i64 128 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.dp, i64 16, i1 false)
-  %i.dq = getelementptr inbounds nuw i8, ptr %i.dp, i64 32
+  %i.dq = getelementptr inbounds nuw i8, ptr %5, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.16..sroa_idx.i2.i, ptr noundef nonnull align 32 dereferenceable(16) %i.dq, i64 16, i1 false)
-  %i.dr = getelementptr inbounds nuw i8, ptr %i.dp, i64 64
+  %i.dr = getelementptr inbounds nuw i8, ptr %5, i64 192
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.32..sroa_idx.i3.i, ptr noundef nonnull align 64 dereferenceable(16) %i.dr, i64 16, i1 false)
-  %i.ds = getelementptr inbounds nuw i8, ptr %i.dp, i64 96
+  %i.ds = getelementptr inbounds nuw i8, ptr %5, i64 224
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.48..sroa_idx.i4.i, ptr noundef nonnull align 32 dereferenceable(16) %i.ds, i64 16, i1 false)
-  %i.dt = getelementptr inbounds nuw i8, ptr %i.dp, i64 16
+  %i.dt = getelementptr inbounds nuw i8, ptr %5, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.64..sroa_idx.i5.i, ptr noundef nonnull align 16 dereferenceable(16) %i.dt, i64 16, i1 false)
-  %i.du = getelementptr inbounds nuw i8, ptr %i.dp, i64 48
+  %i.du = getelementptr inbounds nuw i8, ptr %5, i64 176
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.80..sroa_idx.i6.i, ptr noundef nonnull align 16 dereferenceable(16) %i.du, i64 16, i1 false)
-  %i.dv = getelementptr inbounds nuw i8, ptr %i.dp, i64 80
+  %i.dv = getelementptr inbounds nuw i8, ptr %5, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.96..sroa_idx.i7.i, ptr noundef nonnull align 16 dereferenceable(16) %i.dv, i64 16, i1 false)
-  %i.dw = getelementptr inbounds nuw i8, ptr %i.dp, i64 112
+  %i.dw = getelementptr inbounds nuw i8, ptr %5, i64 240
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.dw, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.dp, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
   %i.dx = add nuw nsw i64 %.01416.i.i, 256
-  %i.dy = icmp samesign ult i64 %5, 5767040
+  %i.dy = icmp samesign ult i64 %.01416.i.i, 5766912
   br i1 %i.dy, label %bb.q, label %_ZN9Stockfish4Eval4NNUE18FeatureTransformerILj128EE15permute_weightsEv.exit, !llvm.loop !11
 
 _ZN9Stockfish4Eval4NNUE18FeatureTransformerILj128EE15permute_weightsEv.exit: ; preds = %bb.q
@@ -1704,7 +1702,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.b, %bb.a
-  %.01416.i.i = phi i64 [ 0, %bb.a ], [ %i.ai, %bb.b ] ; 3 uses
+  %.01416.i.i = phi i64 [ 0, %bb.a ], [ %i.ai, %bb.b ] ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.r, i64 %.01416.i.i ; 9 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.s, i64 16, i1 false)
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 64
@@ -1722,26 +1720,26 @@ bb.b:                                             ; preds = %bb.b, %bb.a
   %i.z = getelementptr inbounds nuw i8, ptr %i.s, i64 112
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.z, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.s, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
-  %2 = or disjoint i64 %.01416.i.i, 128           ; 2 uses
-  %i.aa = getelementptr inbounds nuw i8, ptr %i.r, i64 %2 ; 9 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.r, i64 %.01416.i.i ; 8 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %2, i64 128 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.i1.i, ptr noundef nonnull align 64 dereferenceable(16) %i.aa, i64 16, i1 false)
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.aa, i64 64
+  %i.ab = getelementptr inbounds nuw i8, ptr %2, i64 192
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.16..sroa_idx.i2.i, ptr noundef nonnull align 64 dereferenceable(16) %i.ab, i64 16, i1 false)
-  %i.ac = getelementptr inbounds nuw i8, ptr %i.aa, i64 16
+  %i.ac = getelementptr inbounds nuw i8, ptr %2, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.32..sroa_idx.i3.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ac, i64 16, i1 false)
-  %i.ad = getelementptr inbounds nuw i8, ptr %i.aa, i64 80
+  %i.ad = getelementptr inbounds nuw i8, ptr %2, i64 208
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.48..sroa_idx.i4.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ad, i64 16, i1 false)
-  %i.ae = getelementptr inbounds nuw i8, ptr %i.aa, i64 32
+  %i.ae = getelementptr inbounds nuw i8, ptr %2, i64 160
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.64..sroa_idx.i5.i, ptr noundef nonnull align 32 dereferenceable(16) %i.ae, i64 16, i1 false)
-  %i.af = getelementptr inbounds nuw i8, ptr %i.aa, i64 96
+  %i.af = getelementptr inbounds nuw i8, ptr %2, i64 224
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.80..sroa_idx.i6.i, ptr noundef nonnull align 32 dereferenceable(16) %i.af, i64 16, i1 false)
-  %i.ag = getelementptr inbounds nuw i8, ptr %i.aa, i64 48
+  %i.ag = getelementptr inbounds nuw i8, ptr %2, i64 176
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.96..sroa_idx.i7.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ag, i64 16, i1 false)
-  %i.ah = getelementptr inbounds nuw i8, ptr %i.aa, i64 112
+  %i.ah = getelementptr inbounds nuw i8, ptr %2, i64 240
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(16) %.sroa.0.112..sroa_idx.i8.i, ptr noundef nonnull align 16 dereferenceable(16) %i.ah, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 64 dereferenceable(128) %i.aa, ptr noundef nonnull align 1 dereferenceable(128) %.sroa.0.i1.i, i64 128, i1 false)
   %i.ai = add nuw nsw i64 %.01416.i.i, 256
-  %i.aj = icmp samesign ult i64 %2, 5767040
+  %i.aj = icmp samesign ult i64 %.01416.i.i, 5766912
   br i1 %i.aj, label %bb.b, label %_ZN9Stockfish4Eval4NNUE18FeatureTransformerILj128EE17unpermute_weightsEv.exit, !llvm.loop !11
 
 _ZN9Stockfish4Eval4NNUE18FeatureTransformerILj128EE17unpermute_weightsEv.exit: ; preds = %bb.b

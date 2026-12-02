@@ -38,7 +38,7 @@ bb.b:                                             ; preds = %.thread561.i, %bb.a
   %.0484.i = phi ptr [ %3, %bb.a ], [ %.3487.i, %.thread561.i ] ; 4 uses
   %.0460.i = phi ptr [ %1, %bb.a ], [ %.23483.i, %.thread561.i ] ; 8 uses
   %.0436.i = phi i64 [ 0, %bb.a ], [ %.27.i, %.thread561.i ] ; 4 uses
-  %.0413.i = phi i32 [ 0, %bb.a ], [ %.22435.i, %.thread561.i ] ; 6 uses
+  %.0413.i = phi i32 [ 0, %bb.a ], [ %.22435.i, %.thread561.i ] ; 7 uses
   %.0403.i = phi i64 [ 0, %bb.a ], [ %.23.i, %.thread561.i ] ; 4 uses
   %i.j = icmp ugt i32 %.0413.i, 16
   br i1 %i.j, label %.loopexit592.i, label %bb.c
@@ -141,7 +141,7 @@ bb.l:                                             ; preds = %.preheader591.i.3
   %.2462.i.3 = phi ptr [ %i.an, %bb.k ], [ %.2462.i.2, %bb.l ] ; 4 uses
   %.2438.i.3 = phi i64 [ %i.ar, %bb.k ], [ %.2438.i.2, %bb.l ] ; 2 uses
   %.2405.i.3 = phi i64 [ %.2405.i.2, %bb.k ], [ %i.as, %bb.l ] ; 2 uses
-  %indvars.iv.next.i.3 = or disjoint i64 %i.n, 32 ; 2 uses
+  %indvars.iv.next.i.3 = or disjoint i64 %i.n, 32
   %.not.i.4 = icmp eq ptr %.2462.i.3, %i.b
   br i1 %.not.i.4, label %bb.n, label %bb.m, !prof !9
 
@@ -162,8 +162,8 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   %.2438.i.4 = phi i64 [ %i.ax, %bb.m ], [ %.2438.i.3, %bb.n ] ; 3 uses
   %.2405.i.4 = phi i64 [ %.2405.i.3, %bb.m ], [ %i.ay, %bb.n ] ; 3 uses
   %indvars.iv.next.i.4 = add nuw nsw i64 %i.n, 40 ; 2 uses
-  %7 = icmp samesign ult i64 %indvars.iv.next.i.3, 48
-  br i1 %7, label %.preheader591.i.5, label %.loopexit592.loopexit.i
+  %.not156 = icmp eq i32 %.0413.i, 16
+  br i1 %.not156, label %.loopexit592.loopexit.i, label %.preheader591.i.5
 
 .preheader591.i.5:                                ; preds = %bb.o
   %.not.i.5 = icmp eq ptr %.2462.i.4, %i.b
@@ -285,7 +285,7 @@ bb.v:                                             ; preds = %.loopexit592.i
 bb.w:                                             ; preds = %.loopexit581.i, %bb.v
   %indvars.iv675.i = phi i64 [ 0, %bb.v ], [ %indvars.iv.next676.i, %.loopexit581.i ] ; 3 uses
   %.4407620.i = phi i64 [ %.3406.i, %bb.v ], [ %.7410.i, %.loopexit581.i ] ; 4 uses
-  %.3416619.i = phi i32 [ %i.bv, %bb.v ], [ %i.ep, %.loopexit581.i ] ; 5 uses
+  %.3416619.i = phi i32 [ %i.bv, %bb.v ], [ %i.ep, %.loopexit581.i ] ; 6 uses
   %.4440618.i = phi i64 [ %i.bu, %bb.v ], [ %i.eo, %.loopexit581.i ] ; 4 uses
   %.4464617.i = phi ptr [ %.3463.i, %bb.v ], [ %.7467.i, %.loopexit581.i ] ; 8 uses
   %i.cm = icmp ugt i32 %.3416619.i, 2
@@ -298,7 +298,7 @@ bb.x:                                             ; preds = %bb.w
   br i1 %i.cp, label %bb.y, label %.preheader580.preheader.i, !prof !29
 
 .preheader580.preheader.i:                        ; preds = %bb.x
-  %i.cq = zext nneg i32 %.3416619.i to i64        ; 8 uses
+  %i.cq = zext nneg i32 %.3416619.i to i64        ; 7 uses
   %.not529.i = icmp eq ptr %.4464617.i, %i.b
   br i1 %.not529.i, label %bb.aa, label %bb.z, !prof !9
 
@@ -347,7 +347,7 @@ bb.ac:                                            ; preds = %.preheader580.i.1
   %.6466.i.1 = phi ptr [ %i.dc, %bb.ab ], [ %.6466.i, %bb.ac ] ; 4 uses
   %.6442.i.1 = phi i64 [ %i.dg, %bb.ab ], [ %.6442.i, %bb.ac ] ; 2 uses
   %.6409.i.1 = phi i64 [ %.6409.i, %bb.ab ], [ %i.dh, %bb.ac ] ; 2 uses
-  %indvars.iv.next673.i.1 = or disjoint i64 %i.cq, 16 ; 2 uses
+  %indvars.iv.next673.i.1 = or disjoint i64 %i.cq, 16
   %.not529.i.2 = icmp eq ptr %.6466.i.1, %i.b
   br i1 %.not529.i.2, label %bb.ae, label %bb.ad, !prof !9
 
@@ -364,18 +364,14 @@ bb.ae:                                            ; preds = %.preheader580.i.2
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.ae, %bb.ad
-  %.6466.i.2 = phi ptr [ %i.di, %bb.ad ], [ %.6466.i.1, %bb.ae ] ; 5 uses
-  %.6442.i.2 = phi i64 [ %i.dm, %bb.ad ], [ %.6442.i.1, %bb.ae ] ; 3 uses
-  %.6409.i.2 = phi i64 [ %.6409.i.1, %bb.ad ], [ %i.dn, %bb.ae ] ; 3 uses
-  %indvars.iv.next673.i.2 = or disjoint i64 %i.cq, 24 ; 3 uses
-  %8 = icmp samesign ult i64 %indvars.iv.next673.i.1, 48
-  br i1 %8, label %.preheader580.i.3, label %.loopexit581.loopexit.i
-
-.preheader580.i.3:                                ; preds = %bb.af
+  %.6466.i.2 = phi ptr [ %i.di, %bb.ad ], [ %.6466.i.1, %bb.ae ] ; 4 uses
+  %.6442.i.2 = phi i64 [ %i.dm, %bb.ad ], [ %.6442.i.1, %bb.ae ] ; 2 uses
+  %.6409.i.2 = phi i64 [ %.6409.i.1, %bb.ad ], [ %i.dn, %bb.ae ] ; 2 uses
+  %indvars.iv.next673.i.2 = or disjoint i64 %i.cq, 24
   %.not529.i.3 = icmp eq ptr %.6466.i.2, %i.b
   br i1 %.not529.i.3, label %bb.ah, label %bb.ag, !prof !9
 
-bb.ag:                                            ; preds = %.preheader580.i.3
+bb.ag:                                            ; preds = %bb.af
   %i.do = getelementptr inbounds nuw i8, ptr %.6466.i.2, i64 1
   %i.dp = load i8, ptr %.6466.i.2, align 1, !tbaa !10, !alias.scope !27
   %i.dq = zext i8 %i.dp to i64
@@ -383,23 +379,19 @@ bb.ag:                                            ; preds = %.preheader580.i.3
   %i.ds = or i64 %i.dr, %.6442.i.2
   br label %bb.ai
 
-bb.ah:                                            ; preds = %.preheader580.i.3
+bb.ah:                                            ; preds = %bb.af
   %i.dt = add i64 %.6409.i.2, 1
   br label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah, %bb.ag
-  %.6466.i.3 = phi ptr [ %i.do, %bb.ag ], [ %.6466.i.2, %bb.ah ] ; 5 uses
-  %.6442.i.3 = phi i64 [ %i.ds, %bb.ag ], [ %.6442.i.2, %bb.ah ] ; 3 uses
-  %.6409.i.3 = phi i64 [ %.6409.i.2, %bb.ag ], [ %i.dt, %bb.ah ] ; 3 uses
-  %indvars.iv.next673.i.3 = or disjoint i64 %i.cq, 32 ; 3 uses
-  %9 = icmp samesign ult i64 %indvars.iv.next673.i.2, 48
-  br i1 %9, label %.preheader580.i.4, label %.loopexit581.loopexit.i
-
-.preheader580.i.4:                                ; preds = %bb.ai
+  %.6466.i.3 = phi ptr [ %i.do, %bb.ag ], [ %.6466.i.2, %bb.ah ] ; 4 uses
+  %.6442.i.3 = phi i64 [ %i.ds, %bb.ag ], [ %.6442.i.2, %bb.ah ] ; 2 uses
+  %.6409.i.3 = phi i64 [ %.6409.i.2, %bb.ag ], [ %i.dt, %bb.ah ] ; 2 uses
+  %indvars.iv.next673.i.3 = or disjoint i64 %i.cq, 32
   %.not529.i.4 = icmp eq ptr %.6466.i.3, %i.b
   br i1 %.not529.i.4, label %bb.ak, label %bb.aj, !prof !9
 
-bb.aj:                                            ; preds = %.preheader580.i.4
+bb.aj:                                            ; preds = %bb.ai
   %i.du = getelementptr inbounds nuw i8, ptr %.6466.i.3, i64 1
   %i.dv = load i8, ptr %.6466.i.3, align 1, !tbaa !10, !alias.scope !27
   %i.dw = zext i8 %i.dv to i64
@@ -407,23 +399,19 @@ bb.aj:                                            ; preds = %.preheader580.i.4
   %i.dy = or i64 %i.dx, %.6442.i.3
   br label %bb.al
 
-bb.ak:                                            ; preds = %.preheader580.i.4
+bb.ak:                                            ; preds = %bb.ai
   %i.dz = add i64 %.6409.i.3, 1
   br label %bb.al
 
 bb.al:                                            ; preds = %bb.ak, %bb.aj
-  %.6466.i.4 = phi ptr [ %i.du, %bb.aj ], [ %.6466.i.3, %bb.ak ] ; 5 uses
-  %.6442.i.4 = phi i64 [ %i.dy, %bb.aj ], [ %.6442.i.3, %bb.ak ] ; 3 uses
-  %.6409.i.4 = phi i64 [ %.6409.i.3, %bb.aj ], [ %i.dz, %bb.ak ] ; 3 uses
-  %indvars.iv.next673.i.4 = or disjoint i64 %i.cq, 40 ; 3 uses
-  %10 = icmp samesign ult i64 %indvars.iv.next673.i.3, 48
-  br i1 %10, label %.preheader580.i.5, label %.loopexit581.loopexit.i
-
-.preheader580.i.5:                                ; preds = %bb.al
+  %.6466.i.4 = phi ptr [ %i.du, %bb.aj ], [ %.6466.i.3, %bb.ak ] ; 4 uses
+  %.6442.i.4 = phi i64 [ %i.dy, %bb.aj ], [ %.6442.i.3, %bb.ak ] ; 2 uses
+  %.6409.i.4 = phi i64 [ %.6409.i.3, %bb.aj ], [ %i.dz, %bb.ak ] ; 2 uses
+  %indvars.iv.next673.i.4 = or disjoint i64 %i.cq, 40
   %.not529.i.5 = icmp eq ptr %.6466.i.4, %i.b
   br i1 %.not529.i.5, label %bb.an, label %bb.am, !prof !9
 
-bb.am:                                            ; preds = %.preheader580.i.5
+bb.am:                                            ; preds = %bb.al
   %i.ea = getelementptr inbounds nuw i8, ptr %.6466.i.4, i64 1
   %i.eb = load i8, ptr %.6466.i.4, align 1, !tbaa !10, !alias.scope !27
   %i.ec = zext i8 %i.eb to i64
@@ -431,23 +419,19 @@ bb.am:                                            ; preds = %.preheader580.i.5
   %i.ee = or i64 %i.ed, %.6442.i.4
   br label %bb.ao
 
-bb.an:                                            ; preds = %.preheader580.i.5
+bb.an:                                            ; preds = %bb.al
   %i.ef = add i64 %.6409.i.4, 1
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an, %bb.am
-  %.6466.i.5 = phi ptr [ %i.ea, %bb.am ], [ %.6466.i.4, %bb.an ] ; 5 uses
-  %.6442.i.5 = phi i64 [ %i.ee, %bb.am ], [ %.6442.i.4, %bb.an ] ; 3 uses
-  %.6409.i.5 = phi i64 [ %.6409.i.4, %bb.am ], [ %i.ef, %bb.an ] ; 3 uses
-  %indvars.iv.next673.i.5 = or disjoint i64 %i.cq, 48 ; 2 uses
-  %11 = icmp samesign ult i64 %indvars.iv.next673.i.4, 48
-  br i1 %11, label %.preheader580.i.6, label %.loopexit581.loopexit.i
-
-.preheader580.i.6:                                ; preds = %bb.ao
+  %.6466.i.5 = phi ptr [ %i.ea, %bb.am ], [ %.6466.i.4, %bb.an ] ; 4 uses
+  %.6442.i.5 = phi i64 [ %i.ee, %bb.am ], [ %.6442.i.4, %bb.an ] ; 2 uses
+  %.6409.i.5 = phi i64 [ %.6409.i.4, %bb.am ], [ %i.ef, %bb.an ] ; 2 uses
+  %indvars.iv.next673.i.5 = or disjoint i64 %i.cq, 48
   %.not529.i.6 = icmp eq ptr %.6466.i.5, %i.b
   br i1 %.not529.i.6, label %bb.aq, label %bb.ap, !prof !9
 
-bb.ap:                                            ; preds = %.preheader580.i.6
+bb.ap:                                            ; preds = %bb.ao
   %i.eg = getelementptr inbounds nuw i8, ptr %.6466.i.5, i64 1
   %i.eh = load i8, ptr %.6466.i.5, align 1, !tbaa !10, !alias.scope !27
   %i.ei = zext i8 %i.eh to i64
@@ -455,7 +439,7 @@ bb.ap:                                            ; preds = %.preheader580.i.6
   %i.ek = or i64 %i.ej, %.6442.i.5
   br label %bb.ar
 
-bb.aq:                                            ; preds = %.preheader580.i.6
+bb.aq:                                            ; preds = %bb.ao
   %i.el = add i64 %.6409.i.5, 1
   br label %bb.ar
 
@@ -463,22 +447,14 @@ bb.ar:                                            ; preds = %bb.aq, %bb.ap
   %.6466.i.6 = phi ptr [ %i.eg, %bb.ap ], [ %.6466.i.5, %bb.aq ]
   %.6442.i.6 = phi i64 [ %i.ek, %bb.ap ], [ %.6442.i.5, %bb.aq ]
   %.6409.i.6 = phi i64 [ %.6409.i.5, %bb.ap ], [ %i.el, %bb.aq ]
-  %indvars.iv.next673.i.6 = or disjoint i64 %i.cq, 56
-  br label %.loopexit581.loopexit.i
-
-.loopexit581.loopexit.i:                          ; preds = %bb.ar, %bb.ao, %bb.al, %bb.ai, %bb.af
-  %.6466.i.lcssa = phi ptr [ %.6466.i.6, %bb.ar ], [ %.6466.i.5, %bb.ao ], [ %.6466.i.2, %bb.af ], [ %.6466.i.3, %bb.ai ], [ %.6466.i.4, %bb.al ]
-  %.6442.i.lcssa = phi i64 [ %.6442.i.6, %bb.ar ], [ %.6442.i.5, %bb.ao ], [ %.6442.i.2, %bb.af ], [ %.6442.i.3, %bb.ai ], [ %.6442.i.4, %bb.al ]
-  %.6409.i.lcssa = phi i64 [ %.6409.i.6, %bb.ar ], [ %.6409.i.5, %bb.ao ], [ %.6409.i.2, %bb.af ], [ %.6409.i.3, %bb.ai ], [ %.6409.i.4, %bb.al ]
-  %indvars.iv.next673.i.lcssa = phi i64 [ %indvars.iv.next673.i.6, %bb.ar ], [ %indvars.iv.next673.i.5, %bb.ao ], [ %indvars.iv.next673.i.2, %bb.af ], [ %indvars.iv.next673.i.3, %bb.ai ], [ %indvars.iv.next673.i.4, %bb.al ]
-  %12 = trunc nuw nsw i64 %indvars.iv.next673.i.lcssa to i32
+  %indvars.iv.next673.i.6 = or disjoint i32 %.3416619.i, 56
   br label %.loopexit581.i
 
-.loopexit581.i:                                   ; preds = %.loopexit581.loopexit.i, %bb.y, %bb.w
-  %.7467.i = phi ptr [ %.4464617.i, %bb.w ], [ %i.cu, %bb.y ], [ %.6466.i.lcssa, %.loopexit581.loopexit.i ] ; 2 uses
-  %.7443.i = phi i64 [ %.4440618.i, %bb.w ], [ %i.ct, %bb.y ], [ %.6442.i.lcssa, %.loopexit581.loopexit.i ] ; 2 uses
-  %.5418.i = phi i32 [ %.3416619.i, %bb.w ], [ %i.cv, %bb.y ], [ %12, %.loopexit581.loopexit.i ]
-  %.7410.i = phi i64 [ %.4407620.i, %bb.w ], [ %.4407620.i, %bb.y ], [ %.6409.i.lcssa, %.loopexit581.loopexit.i ] ; 2 uses
+.loopexit581.i:                                   ; preds = %bb.ar, %bb.y, %bb.w
+  %.7467.i = phi ptr [ %.4464617.i, %bb.w ], [ %i.cu, %bb.y ], [ %.6466.i.6, %bb.ar ] ; 2 uses
+  %.7443.i = phi i64 [ %.4440618.i, %bb.w ], [ %i.ct, %bb.y ], [ %.6442.i.6, %bb.ar ] ; 2 uses
+  %.5418.i = phi i32 [ %.3416619.i, %bb.w ], [ %i.cv, %bb.y ], [ %indvars.iv.next673.i.6, %bb.ar ]
+  %.7410.i = phi i64 [ %.4407620.i, %bb.w ], [ %.4407620.i, %bb.y ], [ %.6409.i.6, %bb.ar ] ; 2 uses
   %i.em = trunc i64 %.7443.i to i8
   %i.en = and i8 %i.em, 7
   %i.eo = lshr i64 %.7443.i, 3                    ; 2 uses
@@ -596,7 +572,7 @@ bb.ay:                                            ; preds = %.preheader578.i.1
   %.10470.i.1 = phi ptr [ %i.gi, %bb.ax ], [ %.10470.i, %bb.ay ] ; 4 uses
   %.10446.i.1 = phi i64 [ %i.gm, %bb.ax ], [ %.10446.i, %bb.ay ] ; 2 uses
   %.10.i.1 = phi i64 [ %.10.i, %bb.ax ], [ %i.gn, %bb.ay ] ; 2 uses
-  %indvars.iv.next684.i.1 = or disjoint i64 %i.fu, 16 ; 2 uses
+  %indvars.iv.next684.i.1 = or disjoint i64 %i.fu, 16
   %.not510.i.2 = icmp eq ptr %.10470.i.1, %i.b
   br i1 %.not510.i.2, label %bb.ba, label %bb.az, !prof !9
 
@@ -613,18 +589,14 @@ bb.ba:                                            ; preds = %.preheader578.i.2
   br label %bb.bb
 
 bb.bb:                                            ; preds = %bb.ba, %bb.az
-  %.10470.i.2 = phi ptr [ %i.go, %bb.az ], [ %.10470.i.1, %bb.ba ] ; 5 uses
-  %.10446.i.2 = phi i64 [ %i.gs, %bb.az ], [ %.10446.i.1, %bb.ba ] ; 3 uses
-  %.10.i.2 = phi i64 [ %.10.i.1, %bb.az ], [ %i.gt, %bb.ba ] ; 3 uses
-  %indvars.iv.next684.i.2 = add nuw nsw i64 %i.fu, 24 ; 2 uses
-  %13 = icmp samesign ult i64 %indvars.iv.next684.i.1, 48
-  br i1 %13, label %.preheader578.i.3, label %.loopexit579.loopexit.i
-
-.preheader578.i.3:                                ; preds = %bb.bb
+  %.10470.i.2 = phi ptr [ %i.go, %bb.az ], [ %.10470.i.1, %bb.ba ] ; 4 uses
+  %.10446.i.2 = phi i64 [ %i.gs, %bb.az ], [ %.10446.i.1, %bb.ba ] ; 2 uses
+  %.10.i.2 = phi i64 [ %.10.i.1, %bb.az ], [ %i.gt, %bb.ba ] ; 2 uses
+  %indvars.iv.next684.i.2 = add nuw nsw i64 %i.fu, 24
   %.not510.i.3 = icmp eq ptr %.10470.i.2, %i.b
   br i1 %.not510.i.3, label %bb.bd, label %bb.bc, !prof !9
 
-bb.bc:                                            ; preds = %.preheader578.i.3
+bb.bc:                                            ; preds = %bb.bb
   %i.gu = getelementptr inbounds nuw i8, ptr %.10470.i.2, i64 1
   %i.gv = load i8, ptr %.10470.i.2, align 1, !tbaa !10, !alias.scope !27
   %i.gw = zext i8 %i.gv to i64
@@ -632,7 +604,7 @@ bb.bc:                                            ; preds = %.preheader578.i.3
   %i.gy = or i64 %i.gx, %.10446.i.2
   br label %.preheader578.i.4
 
-bb.bd:                                            ; preds = %.preheader578.i.3
+bb.bd:                                            ; preds = %bb.bb
   %i.gz = add i64 %.10.i.2, 1
   br label %.preheader578.i.4
 
@@ -640,7 +612,7 @@ bb.bd:                                            ; preds = %.preheader578.i.3
   %.10470.i.3 = phi ptr [ %i.gu, %bb.bc ], [ %.10470.i.2, %bb.bd ] ; 4 uses
   %.10446.i.3 = phi i64 [ %i.gy, %bb.bc ], [ %.10446.i.2, %bb.bd ] ; 2 uses
   %.10.i.3 = phi i64 [ %.10.i.2, %bb.bc ], [ %i.gz, %bb.bd ] ; 2 uses
-  %indvars.iv.next684.i.3 = or disjoint i64 %i.fu, 32 ; 2 uses
+  %indvars.iv.next684.i.3 = or disjoint i64 %i.fu, 32
   %.not510.i.4 = icmp eq ptr %.10470.i.3, %i.b
   br i1 %.not510.i.4, label %bb.bf, label %bb.be, !prof !9
 
@@ -657,18 +629,14 @@ bb.bf:                                            ; preds = %.preheader578.i.4
   br label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bf, %bb.be
-  %.10470.i.4 = phi ptr [ %i.ha, %bb.be ], [ %.10470.i.3, %bb.bf ] ; 5 uses
-  %.10446.i.4 = phi i64 [ %i.he, %bb.be ], [ %.10446.i.3, %bb.bf ] ; 3 uses
-  %.10.i.4 = phi i64 [ %.10.i.3, %bb.be ], [ %i.hf, %bb.bf ] ; 3 uses
-  %indvars.iv.next684.i.4 = add nuw nsw i64 %i.fu, 40 ; 2 uses
-  %14 = icmp samesign ult i64 %indvars.iv.next684.i.3, 48
-  br i1 %14, label %.preheader578.i.5, label %.loopexit579.loopexit.i
-
-.preheader578.i.5:                                ; preds = %bb.bg
+  %.10470.i.4 = phi ptr [ %i.ha, %bb.be ], [ %.10470.i.3, %bb.bf ] ; 4 uses
+  %.10446.i.4 = phi i64 [ %i.he, %bb.be ], [ %.10446.i.3, %bb.bf ] ; 2 uses
+  %.10.i.4 = phi i64 [ %.10.i.3, %bb.be ], [ %i.hf, %bb.bf ] ; 2 uses
+  %indvars.iv.next684.i.4 = add nuw nsw i64 %i.fu, 40
   %.not510.i.5 = icmp eq ptr %.10470.i.4, %i.b
   br i1 %.not510.i.5, label %bb.bi, label %bb.bh, !prof !9
 
-bb.bh:                                            ; preds = %.preheader578.i.5
+bb.bh:                                            ; preds = %bb.bg
   %i.hg = getelementptr inbounds nuw i8, ptr %.10470.i.4, i64 1
   %i.hh = load i8, ptr %.10470.i.4, align 1, !tbaa !10, !alias.scope !27
   %i.hi = zext i8 %i.hh to i64
@@ -676,7 +644,7 @@ bb.bh:                                            ; preds = %.preheader578.i.5
   %i.hk = or i64 %i.hj, %.10446.i.4
   br label %bb.bj
 
-bb.bi:                                            ; preds = %.preheader578.i.5
+bb.bi:                                            ; preds = %bb.bg
   %i.hl = add i64 %.10.i.4, 1
   br label %bb.bj
 
@@ -711,11 +679,11 @@ bb.bm:                                            ; preds = %bb.bl, %bb.bk
   %indvars.iv.next684.i.6 = or disjoint i64 %i.fu, 56
   br label %.loopexit579.loopexit.i
 
-.loopexit579.loopexit.i:                          ; preds = %bb.bm, %bb.bj, %bb.bg, %bb.bb
-  %.10470.i.lcssa = phi ptr [ %.10470.i.6, %bb.bm ], [ %.10470.i.5, %bb.bj ], [ %.10470.i.2, %bb.bb ], [ %.10470.i.4, %bb.bg ]
-  %.10446.i.lcssa = phi i64 [ %.10446.i.6, %bb.bm ], [ %.10446.i.5, %bb.bj ], [ %.10446.i.2, %bb.bb ], [ %.10446.i.4, %bb.bg ]
-  %.10.i.lcssa = phi i64 [ %.10.i.6, %bb.bm ], [ %.10.i.5, %bb.bj ], [ %.10.i.2, %bb.bb ], [ %.10.i.4, %bb.bg ]
-  %indvars.iv.next684.i.lcssa = phi i64 [ %indvars.iv.next684.i.6, %bb.bm ], [ %indvars.iv.next684.i.5, %bb.bj ], [ %indvars.iv.next684.i.2, %bb.bb ], [ %indvars.iv.next684.i.4, %bb.bg ]
+.loopexit579.loopexit.i:                          ; preds = %bb.bm, %bb.bj
+  %.10470.i.lcssa = phi ptr [ %.10470.i.6, %bb.bm ], [ %.10470.i.5, %bb.bj ]
+  %.10446.i.lcssa = phi i64 [ %.10446.i.6, %bb.bm ], [ %.10446.i.5, %bb.bj ]
+  %.10.i.lcssa = phi i64 [ %.10.i.6, %bb.bm ], [ %.10.i.5, %bb.bj ]
+  %indvars.iv.next684.i.lcssa = phi i64 [ %indvars.iv.next684.i.6, %bb.bm ], [ %indvars.iv.next684.i.5, %bb.bj ]
   %i.ht = trunc nuw nsw i64 %indvars.iv.next684.i.lcssa to i32
   br label %.loopexit579.i
 
@@ -957,7 +925,7 @@ bb.ci:                                            ; preds = %.preheader576.i.1
   %.17477.i.1 = phi ptr [ %i.lb, %bb.ch ], [ %.17477.i, %bb.ci ] ; 4 uses
   %.19455.i.1 = phi i64 [ %i.lf, %bb.ch ], [ %.19455.i, %bb.ci ] ; 2 uses
   %.17.i.1 = phi i64 [ %.17.i, %bb.ch ], [ %i.lg, %bb.ci ] ; 2 uses
-  %indvars.iv.next687.i.1 = or disjoint i64 %i.kn, 16 ; 2 uses
+  %indvars.iv.next687.i.1 = or disjoint i64 %i.kn, 16
   %.not512.i.2 = icmp eq ptr %.17477.i.1, %i.b
   br i1 %.not512.i.2, label %bb.ck, label %bb.cj, !prof !9
 
@@ -974,18 +942,14 @@ bb.ck:                                            ; preds = %.preheader576.i.2
   br label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck, %bb.cj
-  %.17477.i.2 = phi ptr [ %i.lh, %bb.cj ], [ %.17477.i.1, %bb.ck ] ; 5 uses
-  %.19455.i.2 = phi i64 [ %i.ll, %bb.cj ], [ %.19455.i.1, %bb.ck ] ; 3 uses
-  %.17.i.2 = phi i64 [ %.17.i.1, %bb.cj ], [ %i.lm, %bb.ck ] ; 3 uses
-  %indvars.iv.next687.i.2 = add nuw nsw i64 %i.kn, 24 ; 2 uses
-  %15 = icmp samesign ult i64 %indvars.iv.next687.i.1, 48
-  br i1 %15, label %.preheader576.i.3, label %.loopexit577.loopexit.i
-
-.preheader576.i.3:                                ; preds = %bb.cl
+  %.17477.i.2 = phi ptr [ %i.lh, %bb.cj ], [ %.17477.i.1, %bb.ck ] ; 4 uses
+  %.19455.i.2 = phi i64 [ %i.ll, %bb.cj ], [ %.19455.i.1, %bb.ck ] ; 2 uses
+  %.17.i.2 = phi i64 [ %.17.i.1, %bb.cj ], [ %i.lm, %bb.ck ] ; 2 uses
+  %indvars.iv.next687.i.2 = add nuw nsw i64 %i.kn, 24
   %.not512.i.3 = icmp eq ptr %.17477.i.2, %i.b
   br i1 %.not512.i.3, label %bb.cn, label %bb.cm, !prof !9
 
-bb.cm:                                            ; preds = %.preheader576.i.3
+bb.cm:                                            ; preds = %bb.cl
   %i.ln = getelementptr inbounds nuw i8, ptr %.17477.i.2, i64 1
   %i.lo = load i8, ptr %.17477.i.2, align 1, !tbaa !10, !alias.scope !27
   %i.lp = zext i8 %i.lo to i64
@@ -993,7 +957,7 @@ bb.cm:                                            ; preds = %.preheader576.i.3
   %i.lr = or i64 %i.lq, %.19455.i.2
   br label %.preheader576.i.4
 
-bb.cn:                                            ; preds = %.preheader576.i.3
+bb.cn:                                            ; preds = %bb.cl
   %i.ls = add i64 %.17.i.2, 1
   br label %.preheader576.i.4
 
@@ -1001,7 +965,7 @@ bb.cn:                                            ; preds = %.preheader576.i.3
   %.17477.i.3 = phi ptr [ %i.ln, %bb.cm ], [ %.17477.i.2, %bb.cn ] ; 4 uses
   %.19455.i.3 = phi i64 [ %i.lr, %bb.cm ], [ %.19455.i.2, %bb.cn ] ; 2 uses
   %.17.i.3 = phi i64 [ %.17.i.2, %bb.cm ], [ %i.ls, %bb.cn ] ; 2 uses
-  %indvars.iv.next687.i.3 = or disjoint i64 %i.kn, 32 ; 2 uses
+  %indvars.iv.next687.i.3 = or disjoint i64 %i.kn, 32
   %.not512.i.4 = icmp eq ptr %.17477.i.3, %i.b
   br i1 %.not512.i.4, label %bb.cp, label %bb.co, !prof !9
 
@@ -1018,18 +982,14 @@ bb.cp:                                            ; preds = %.preheader576.i.4
   br label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cp, %bb.co
-  %.17477.i.4 = phi ptr [ %i.lt, %bb.co ], [ %.17477.i.3, %bb.cp ] ; 5 uses
-  %.19455.i.4 = phi i64 [ %i.lx, %bb.co ], [ %.19455.i.3, %bb.cp ] ; 3 uses
-  %.17.i.4 = phi i64 [ %.17.i.3, %bb.co ], [ %i.ly, %bb.cp ] ; 3 uses
-  %indvars.iv.next687.i.4 = add nuw nsw i64 %i.kn, 40 ; 2 uses
-  %16 = icmp samesign ult i64 %indvars.iv.next687.i.3, 48
-  br i1 %16, label %.preheader576.i.5, label %.loopexit577.loopexit.i
-
-.preheader576.i.5:                                ; preds = %bb.cq
+  %.17477.i.4 = phi ptr [ %i.lt, %bb.co ], [ %.17477.i.3, %bb.cp ] ; 4 uses
+  %.19455.i.4 = phi i64 [ %i.lx, %bb.co ], [ %.19455.i.3, %bb.cp ] ; 2 uses
+  %.17.i.4 = phi i64 [ %.17.i.3, %bb.co ], [ %i.ly, %bb.cp ] ; 2 uses
+  %indvars.iv.next687.i.4 = add nuw nsw i64 %i.kn, 40
   %.not512.i.5 = icmp eq ptr %.17477.i.4, %i.b
   br i1 %.not512.i.5, label %bb.cs, label %bb.cr, !prof !9
 
-bb.cr:                                            ; preds = %.preheader576.i.5
+bb.cr:                                            ; preds = %bb.cq
   %i.lz = getelementptr inbounds nuw i8, ptr %.17477.i.4, i64 1
   %i.ma = load i8, ptr %.17477.i.4, align 1, !tbaa !10, !alias.scope !27
   %i.mb = zext i8 %i.ma to i64
@@ -1037,7 +997,7 @@ bb.cr:                                            ; preds = %.preheader576.i.5
   %i.md = or i64 %i.mc, %.19455.i.4
   br label %bb.ct
 
-bb.cs:                                            ; preds = %.preheader576.i.5
+bb.cs:                                            ; preds = %bb.cq
   %i.me = add i64 %.17.i.4, 1
   br label %bb.ct
 
@@ -1072,11 +1032,11 @@ bb.cw:                                            ; preds = %bb.cv, %bb.cu
   %indvars.iv.next687.i.6 = or disjoint i64 %i.kn, 56
   br label %.loopexit577.loopexit.i
 
-.loopexit577.loopexit.i:                          ; preds = %bb.cw, %bb.ct, %bb.cq, %bb.cl
-  %.17477.i.lcssa = phi ptr [ %.17477.i.6, %bb.cw ], [ %.17477.i.5, %bb.ct ], [ %.17477.i.2, %bb.cl ], [ %.17477.i.4, %bb.cq ]
-  %.19455.i.lcssa = phi i64 [ %.19455.i.6, %bb.cw ], [ %.19455.i.5, %bb.ct ], [ %.19455.i.2, %bb.cl ], [ %.19455.i.4, %bb.cq ]
-  %.17.i.lcssa = phi i64 [ %.17.i.6, %bb.cw ], [ %.17.i.5, %bb.ct ], [ %.17.i.2, %bb.cl ], [ %.17.i.4, %bb.cq ]
-  %indvars.iv.next687.i.lcssa = phi i64 [ %indvars.iv.next687.i.6, %bb.cw ], [ %indvars.iv.next687.i.5, %bb.ct ], [ %indvars.iv.next687.i.2, %bb.cl ], [ %indvars.iv.next687.i.4, %bb.cq ]
+.loopexit577.loopexit.i:                          ; preds = %bb.cw, %bb.ct
+  %.17477.i.lcssa = phi ptr [ %.17477.i.6, %bb.cw ], [ %.17477.i.5, %bb.ct ]
+  %.19455.i.lcssa = phi i64 [ %.19455.i.6, %bb.cw ], [ %.19455.i.5, %bb.ct ]
+  %.17.i.lcssa = phi i64 [ %.17.i.6, %bb.cw ], [ %.17.i.5, %bb.ct ]
+  %indvars.iv.next687.i.lcssa = phi i64 [ %indvars.iv.next687.i.6, %bb.cw ], [ %indvars.iv.next687.i.5, %bb.ct ]
   %i.mm = trunc nuw nsw i64 %indvars.iv.next687.i.lcssa to i32
   br label %.loopexit577.i
 
@@ -1114,7 +1074,7 @@ bb.cy:                                            ; preds = %bb.cx, %.loopexit57
   %i.nc = and i32 %.0392.i, 255                   ; 2 uses
   %i.nd = zext nneg i32 %i.nc to i64
   %i.ne = lshr i64 %.21457.i, %i.nd               ; 5 uses
-  %i.nf = sub i32 %.17430.i, %i.nc                ; 10 uses
+  %i.nf = sub i32 %.17430.i, %i.nc                ; 11 uses
   %i.ng = and i32 %.0392.i, 1073741824
   %.not514.i = icmp eq i32 %i.ng, 0
   br i1 %.not514.i, label %bb.db, label %bb.cz
@@ -1244,7 +1204,7 @@ bb.dp:                                            ; preds = %bb.do, %bb.dn
   %.20480.i.3 = phi ptr [ %i.os, %bb.dn ], [ %.20480.i.2, %bb.do ] ; 5 uses
   %.23459.i.3 = phi i64 [ %i.ow, %bb.dn ], [ %.23459.i.2, %bb.do ] ; 3 uses
   %.20.i.3 = phi i64 [ %.20.i.2, %bb.dn ], [ %i.ox, %bb.do ] ; 3 uses
-  %indvars.iv.next690.i.3 = or disjoint i64 %i.nm, 32 ; 3 uses
+  %indvars.iv.next690.i.3 = or disjoint i64 %i.nm, 32 ; 2 uses
   %i.oy = icmp ult i32 %i.nf, 24
   br i1 %i.oy, label %.preheader.i.4, label %.loopexit575.loopexit.i
 
@@ -1269,7 +1229,7 @@ bb.ds:                                            ; preds = %bb.dr, %bb.dq
   %.23459.i.4 = phi i64 [ %i.pd, %bb.dq ], [ %.23459.i.3, %bb.dr ] ; 3 uses
   %.20.i.4 = phi i64 [ %.20.i.3, %bb.dq ], [ %i.pe, %bb.dr ] ; 3 uses
   %indvars.iv.next690.i.4 = add nuw nsw i64 %i.nm, 40 ; 2 uses
-  %i.pf = icmp samesign ult i64 %indvars.iv.next690.i.3, 48
+  %i.pf = icmp ult i32 %i.nf, 16
   br i1 %i.pf, label %.preheader.i.5, label %.loopexit575.loopexit.i
 
 .preheader.i.5:                                   ; preds = %bb.ds
@@ -1292,7 +1252,7 @@ bb.dv:                                            ; preds = %bb.du, %bb.dt
   %.20480.i.5 = phi ptr [ %i.pg, %bb.dt ], [ %.20480.i.4, %bb.du ] ; 5 uses
   %.23459.i.5 = phi i64 [ %i.pk, %bb.dt ], [ %.23459.i.4, %bb.du ] ; 3 uses
   %.20.i.5 = phi i64 [ %.20.i.4, %bb.dt ], [ %i.pl, %bb.du ] ; 3 uses
-  %indvars.iv.next690.i.5 = add nuw nsw i64 %i.nm, 48 ; 2 uses
+  %indvars.iv.next690.i.5 = or disjoint i64 %i.nm, 48 ; 2 uses
   %i.pm = icmp ult i32 %i.nf, 8
   br i1 %i.pm, label %.preheader.i.6, label %.loopexit575.loopexit.i
 
