@@ -202,8 +202,8 @@ bb.be:                                            ; preds = %bb.bg, %bb.bf
 
 bb.bf:                                            ; preds = %bb.ba
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac), !noalias !1770
-  %4 = icmp eq i64 %.sroa.03.0.i.i, 0
-  %.sroa.5.0.i121.i = select i1 %4, i64 undef, i64 %.sroa.5.0.i.i
+  %4 = trunc nuw i64 %.sroa.03.0.i.i to i1
+  %.sroa.5.0.i121.i = select i1 %4, i64 %.sroa.5.0.i.i, i64 undef
   %i.gb = getelementptr inbounds nuw i8, ptr %i.ac, i64 18
   store i8 %.sroa.02.0.i.i, ptr %i.gb, align 2, !alias.scope !1780, !noalias !1770
   %i.gc = getelementptr inbounds nuw i8, ptr %i.ac, i64 19
