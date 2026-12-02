@@ -1,0 +1,199 @@
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineShifts.cpp b/llvm/lib/Transforms/InstCombine/InstCombineShifts.cpp
+index d9710a282b8458..06520b81ab3e36 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineShifts.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineShifts.cpp
+@@ -928,8 +928,10 @@ Instruction *InstCombinerImpl::FoldShiftByConstant(Value *Op0, Constant *C1,
+     return CastInst::Create(ExtOpcode, Cmp, Ty);
+   }
+ 
+-  // (ext(A) * ext(B)) >> (Width / 2)  -->  ext([su]mulh(A, B))
+-  // A and B must be equally extended to double their original width.
++  // (ext(A) * ext(B)) >> (Width / 2)  -->  ext([su]mulh(A, ext(B)))
++  // A and B must use the same extension, and the wider of the two
++  // must be exactly half the multiply width. The narrower one is
++  // extended to the wider type first.
+   // The result is sign/zero-extended for an arithmetic/logical shift.
+   Value *A, *B;
+   Instruction *ExtA, *ExtB;
+@@ -937,14 +939,20 @@ Instruction *InstCombinerImpl::FoldShiftByConstant(Value *Op0, Constant *C1,
+       match(Op0,
+             m_OneUse(m_Mul(m_Instruction(ExtA, m_ZExtOrSExt(m_Value(A))),
+                            m_Instruction(ExtB, m_ZExtOrSExt(m_Value(B)))))) &&
+-      ExtA->getOpcode() == ExtB->getOpcode() && A->getType() == B->getType() &&
+-      TypeBits == 2 * A->getType()->getScalarSizeInBits()) {
+-    auto IID = ExtA->getOpcode() == Instruction::SExt ? Intrinsic::smulh
+-                                                      : Intrinsic::umulh;
+-    Value *MulHigh = Builder.CreateBinaryIntrinsic(IID, A, B);
+-    auto ExtOp = I.getOpcode() == Instruction::LShr ? Instruction::ZExt
+-                                                    : Instruction::SExt;
+-    return CastInst::Create(ExtOp, MulHigh, Ty);
++      ExtA->getOpcode() == ExtB->getOpcode()) {
++    // Make A the wider operand, so that we can use it for the mulh intrinsic.
++    if (A->getType()->getScalarSizeInBits() <
++        B->getType()->getScalarSizeInBits())
++      std::swap(A, B);
++    if (TypeBits == 2 * A->getType()->getScalarSizeInBits()) {
++      bool IsSigned = ExtA->getOpcode() == Instruction::SExt;
++      B = Builder.CreateIntCast(B, A->getType(), IsSigned);
++      auto IID = IsSigned ? Intrinsic::smulh : Intrinsic::umulh;
++      Value *MulHigh = Builder.CreateBinaryIntrinsic(IID, A, B);
++      auto ExtOp = I.getOpcode() == Instruction::LShr ? Instruction::ZExt
++                                                      : Instruction::SExt;
++      return CastInst::Create(ExtOp, MulHigh, Ty);
++    }
+   }
+ 
+   const APInt *Op1C;
+diff --git a/llvm/test/Transforms/InstCombine/mulh.ll b/llvm/test/Transforms/InstCombine/mulh.ll
+index e7a3012e9dda54..86be506828c9cd 100644
+--- a/llvm/test/Transforms/InstCombine/mulh.ll
++++ b/llvm/test/Transforms/InstCombine/mulh.ll
+@@ -326,10 +326,9 @@ define i32 @not_half_source_width(i12 %a, i12 %b) {
+ define i16 @different_source_widths(i8 %a, i4 %b) {
+ ; CHECK-LABEL: define i16 @different_source_widths(
+ ; CHECK-SAME: i8 [[A:%.*]], i4 [[B:%.*]]) {
+-; CHECK-NEXT:    [[EA:%.*]] = zext i8 [[A]] to i16
+-; CHECK-NEXT:    [[EB:%.*]] = zext i4 [[B]] to i16
+-; CHECK-NEXT:    [[MUL:%.*]] = mul nuw nsw i16 [[EA]], [[EB]]
+-; CHECK-NEXT:    [[SHR:%.*]] = lshr i16 [[MUL]], 8
++; CHECK-NEXT:    [[TMP1:%.*]] = zext i4 [[B]] to i8
++; CHECK-NEXT:    [[TMP2:%.*]] = call i8 @llvm.umulh.i8(i8 [[A]], i8 [[TMP1]])
++; CHECK-NEXT:    [[SHR:%.*]] = zext nneg i8 [[TMP2]] to i16
+ ; CHECK-NEXT:    ret i16 [[SHR]]
+ ;
+   %ea = zext i8 %a to i16
+@@ -416,3 +415,134 @@ define i16 @constant_operand_too_wide(i8 %a) {
+   %shr = lshr i16 %mul, 8
+   ret i16 %shr
+ }
++
++define i16 @different_source_widths_commuted(i8 %a, i4 %b) {
++; CHECK-LABEL: define i16 @different_source_widths_commuted(
++; CHECK-SAME: i8 [[A:%.*]], i4 [[B:%.*]]) {
++; CHECK-NEXT:    [[TMP1:%.*]] = zext i4 [[B]] to i8
++; CHECK-NEXT:    [[TMP2:%.*]] = call i8 @llvm.umulh.i8(i8 [[A]], i8 [[TMP1]])
++; CHECK-NEXT:    [[SHR:%.*]] = zext nneg i8 [[TMP2]] to i16
++; CHECK-NEXT:    ret i16 [[SHR]]
++;
++  %ea = zext i8 %a to i16
++  %eb = zext i4 %b to i16
++  %mul = mul i16 %eb, %ea
++  %shr = lshr i16 %mul, 8
++  ret i16 %shr
++}
++
++define i8 @umulh_different_source_widths_trunc(i8 %a, i4 %b) {
++; CHECK-LABEL: define i8 @umulh_different_source_widths_trunc(
++; CHECK-SAME: i8 [[A:%.*]], i4 [[B:%.*]]) {
++; CHECK-NEXT:    [[TMP1:%.*]] = zext i4 [[B]] to i8
++; CHECK-NEXT:    [[RES:%.*]] = call i8 @llvm.umulh.i8(i8 [[A]], i8 [[TMP1]])
++; CHECK-NEXT:    ret i8 [[RES]]
++;
++  %ea = zext i8 %a to i16
++  %eb = zext i4 %b to i16
++  %mul = mul i16 %ea, %eb
++  %shr = lshr i16 %mul, 8
++  %res = trunc i16 %shr to i8
++  ret i8 %res
++}
++
++define i16 @smulh_different_source_widths(i8 %a, i4 %b) {
++; CHECK-LABEL: define i16 @smulh_different_source_widths(
++; CHECK-SAME: i8 [[A:%.*]], i4 [[B:%.*]]) {
++; CHECK-NEXT:    [[TMP1:%.*]] = sext i4 [[B]] to i8
++; CHECK-NEXT:    [[TMP2:%.*]] = call i8 @llvm.smulh.i8(i8 [[A]], i8 [[TMP1]])
++; CHECK-NEXT:    [[SHR:%.*]] = sext i8 [[TMP2]] to i16
++; CHECK-NEXT:    ret i16 [[SHR]]
++;
++  %ea = sext i8 %a to i16
++  %eb = sext i4 %b to i16
++  %mul = mul i16 %ea, %eb
++  %shr = ashr i16 %mul, 8
++  ret i16 %shr
++}
++
++define <2 x i16> @umulh_different_source_widths_vec(<2 x i8> %a, <2 x i4> %b) {
++; CHECK-LABEL: define <2 x i16> @umulh_different_source_widths_vec(
++; CHECK-SAME: <2 x i8> [[A:%.*]], <2 x i4> [[B:%.*]]) {
++; CHECK-NEXT:    [[TMP1:%.*]] = zext <2 x i4> [[B]] to <2 x i8>
++; CHECK-NEXT:    [[TMP2:%.*]] = call <2 x i8> @llvm.umulh.v2i8(<2 x i8> [[A]], <2 x i8> [[TMP1]])
++; CHECK-NEXT:    [[SHR:%.*]] = zext nneg <2 x i8> [[TMP2]] to <2 x i16>
++; CHECK-NEXT:    ret <2 x i16> [[SHR]]
++;
++  %ea = zext <2 x i8> %a to <2 x i16>
++  %eb = zext <2 x i4> %b to <2 x i16>
++  %mul = mul <2 x i16> %ea, %eb
++  %shr = lshr <2 x i16> %mul, splat (i16 8)
++  ret <2 x i16> %shr
++}
++
++define i16 @different_source_widths_operands_multiuse(i8 %a, i4 %b) {
++; CHECK-LABEL: define i16 @different_source_widths_operands_multiuse(
++; CHECK-SAME: i8 [[A:%.*]], i4 [[B:%.*]]) {
++; CHECK-NEXT:    [[EA:%.*]] = zext i8 [[A]] to i16
++; CHECK-NEXT:    [[EB:%.*]] = zext i4 [[B]] to i16
++; CHECK-NEXT:    call void (...) @llvm.fake.use(i16 [[EA]])
++; CHECK-NEXT:    call void (...) @llvm.fake.use(i16 [[EB]])
++; CHECK-NEXT:    [[TMP1:%.*]] = zext i4 [[B]] to i8
++; CHECK-NEXT:    [[TMP2:%.*]] = call i8 @llvm.umulh.i8(i8 [[A]], i8 [[TMP1]])
++; CHECK-NEXT:    [[SHR:%.*]] = zext nneg i8 [[TMP2]] to i16
++; CHECK-NEXT:    ret i16 [[SHR]]
++;
++  %ea = zext i8 %a to i16
++  %eb = zext i4 %b to i16
++  call void (...) @llvm.fake.use(i16 %ea)
++  call void (...) @llvm.fake.use(i16 %eb)
++  %mul = mul i16 %ea, %eb
++  %shr = lshr i16 %mul, 8
++  ret i16 %shr
++}
++
++define i16 @different_source_widths_mixed_extends(i8 %a, i4 %b) {
++; CHECK-LABEL: define i16 @different_source_widths_mixed_extends(
++; CHECK-SAME: i8 [[A:%.*]], i4 [[B:%.*]]) {
++; CHECK-NEXT:    [[EA:%.*]] = zext i8 [[A]] to i16
++; CHECK-NEXT:    [[EB:%.*]] = sext i4 [[B]] to i16
++; CHECK-NEXT:    [[MUL:%.*]] = mul nsw i16 [[EA]], [[EB]]
++; CHECK-NEXT:    [[SHR:%.*]] = lshr i16 [[MUL]], 8
++; CHECK-NEXT:    ret i16 [[SHR]]
++;
++  %ea = zext i8 %a to i16
++  %eb = sext i4 %b to i16
++  %mul = mul i16 %ea, %eb
++  %shr = lshr i16 %mul, 8
++  ret i16 %shr
++}
++
++define i16 @different_source_widths_mul_multiuse(i8 %a, i4 %b) {
++; CHECK-LABEL: define i16 @different_source_widths_mul_multiuse(
++; CHECK-SAME: i8 [[A:%.*]], i4 [[B:%.*]]) {
++; CHECK-NEXT:    [[EA:%.*]] = zext i8 [[A]] to i16
++; CHECK-NEXT:    [[EB:%.*]] = zext i4 [[B]] to i16
++; CHECK-NEXT:    [[MUL:%.*]] = mul nuw nsw i16 [[EA]], [[EB]]
++; CHECK-NEXT:    call void (...) @llvm.fake.use(i16 [[MUL]])
++; CHECK-NEXT:    [[SHR:%.*]] = lshr i16 [[MUL]], 8
++; CHECK-NEXT:    ret i16 [[SHR]]
++;
++  %ea = zext i8 %a to i16
++  %eb = zext i4 %b to i16
++  %mul = mul i16 %ea, %eb
++  call void (...) @llvm.fake.use(i16 %mul)
++  %shr = lshr i16 %mul, 8
++  ret i16 %shr
++}
++
++define i16 @different_source_widths_not_half(i6 %a, i4 %b) {
++; CHECK-LABEL: define i16 @different_source_widths_not_half(
++; CHECK-SAME: i6 [[A:%.*]], i4 [[B:%.*]]) {
++; CHECK-NEXT:    [[EA:%.*]] = zext i6 [[A]] to i16
++; CHECK-NEXT:    [[EB:%.*]] = zext i4 [[B]] to i16
++; CHECK-NEXT:    [[MUL:%.*]] = mul nuw nsw i16 [[EA]], [[EB]]
++; CHECK-NEXT:    [[SHR:%.*]] = lshr i16 [[MUL]], 8
++; CHECK-NEXT:    ret i16 [[SHR]]
++;
++  %ea = zext i6 %a to i16
++  %eb = zext i4 %b to i16
++  %mul = mul i16 %ea, %eb
++  %shr = lshr i16 %mul, 8
++  ret i16 %shr
++}
