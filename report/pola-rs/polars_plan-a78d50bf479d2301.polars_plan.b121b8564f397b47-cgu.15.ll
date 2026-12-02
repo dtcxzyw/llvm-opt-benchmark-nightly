@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.h
 
 bb.k:                                             ; preds = %bb.j
   %i.aj = tail call noundef i8 @_RNvMs7_NtNtCsfcROwRM8ZtH_11polars_plan5plans3litNtB5_12LiteralValue4bool(ptr noalias noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(96) %i.ac), !dbg !139134, !noalias !139033
-  %or.cond.not.i = trunc i8 %i.aj to i1, !dbg !139135
+  %or.cond.not.i = trunc i8 %i.aj to i1
   %brmerge.not.i = and i1 %i.y, %or.cond.not.i, !dbg !139135
   br i1 %brmerge.not.i, label %bb.m, label %bb.l, !dbg !139135
 
@@ -223,9 +223,8 @@ bb.m:                                             ; preds = %bb.k
 
 bb.n:                                             ; preds = %bb.l
   %i.ao = tail call noundef i8 @_RNvMs7_NtNtCsfcROwRM8ZtH_11polars_plan5plans3litNtB5_12LiteralValue4bool(ptr noalias noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(96) %i.ae), !dbg !139140, !noalias !139033
-  %6 = and i8 %i.ao, 1, !dbg !139141
-  %or.cond5.not.i = icmp eq i8 %6, 0, !dbg !139141
-  br i1 %or.cond5.not.i, label %bb.o, label %bb.p, !dbg !139141
+  %6 = trunc i8 %i.ao to i1
+  br i1 %6, label %bb.p, label %bb.o, !dbg !139141
 
 bb.o:                                             ; preds = %bb.n, %bb.l
   %i.ap = tail call noundef zeroext i1 @_RNvNtNtNtCsfcROwRM8ZtH_11polars_plan5plans5aexpr6scalar12is_scalar_ae(i64 noundef %i.q, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %2), !dbg !139142, !noalias !139029
@@ -443,9 +442,8 @@ bb.ay:                                            ; preds = %bb.az, %bb.ax, %bb.
 
 bb.az:                                            ; preds = %bb.ax
   %i.cz = tail call noundef i8 @_RNvMs7_NtNtCsfcROwRM8ZtH_11polars_plan5plans3litNtB5_12LiteralValue4bool(ptr noalias noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(96) %i.cg), !dbg !139208, !noalias !139029
-  %7 = and i8 %i.cz, 1, !dbg !139209
-  %or.cond17.not.i = icmp eq i8 %7, 0, !dbg !139209
-  br i1 %or.cond17.not.i, label %bb.ay, label %bb.ba, !dbg !139209
+  %7 = trunc i8 %i.cz to i1
+  br i1 %7, label %bb.ba, label %bb.ay, !dbg !139209
 
 bb.ba:                                            ; preds = %bb.az
   store i8 0, ptr %i.d, align 16, !dbg !139210, !alias.scope !139029
@@ -459,9 +457,8 @@ bb.ba:                                            ; preds = %bb.az
 
 bb.bb:                                            ; preds = %bb.ay
   %i.da = tail call noundef i8 @_RNvMs7_NtNtCsfcROwRM8ZtH_11polars_plan5plans3litNtB5_12LiteralValue4bool(ptr noalias noundef nonnull readonly align 16 captures(address, read_provenance) dereferenceable(96) %i.ce), !dbg !139211, !noalias !139029
-  %8 = and i8 %i.da, 1, !dbg !139212
-  %or.cond20.not.i = icmp eq i8 %8, 0, !dbg !139212
-  br i1 %or.cond20.not.i, label %.thread.i, label %bb.bc, !dbg !139212
+  %8 = trunc i8 %i.da to i1
+  br i1 %8, label %bb.bc, label %.thread.i, !dbg !139212
 
 bb.bc:                                            ; preds = %bb.bb
   %i.db = tail call noundef zeroext i1 @_RNvNtNtNtCsfcROwRM8ZtH_11polars_plan5plans5aexpr6scalar12is_scalar_ae(i64 noundef %i.u, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(32) %2), !dbg !139213, !noalias !139029

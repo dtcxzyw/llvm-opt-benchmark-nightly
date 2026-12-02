@@ -204,16 +204,14 @@ bb.g:                                             ; preds = %"_ZN68_$LT$core..op
   %i.an = load i64, ptr %i.am, align 16, !range !17, !alias.scope !247, !noalias !245, !noundef !7 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 56
   %.val30.i.i = load i64, ptr %i.ao, align 8, !alias.scope !247, !noalias !245
-  %3 = and i64 %i.an, 1
-  %4 = icmp eq i64 %3, 0
-  %.sroa.512.0.i.i = select i1 %4, i64 undef, i64 %.val30.i.i
+  %3 = trunc i64 %i.an to i1
+  %.sroa.512.0.i.i = select i1 %3, i64 %.val30.i.i, i64 undef
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.aq = load i64, ptr %i.ap, align 16, !range !17, !alias.scope !247, !noalias !245, !noundef !7 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 72
   %.val28.i.i = load i64, ptr %i.ar, align 8, !alias.scope !247, !noalias !245
-  %5 = and i64 %i.aq, 1
-  %6 = icmp eq i64 %5, 0
-  %.sroa.514.0.i.i = select i1 %6, i64 undef, i64 %.val28.i.i
+  %4 = trunc i64 %i.aq to i1
+  %.sroa.514.0.i.i = select i1 %4, i64 %.val28.i.i, i64 undef
   %i.as = getelementptr inbounds nuw i8, ptr %i.b, i64 112
   store i8 %i.r, ptr %i.as, align 16, !alias.scope !246, !noalias !245
   %i.at = getelementptr inbounds nuw i8, ptr %i.b, i64 80
@@ -616,13 +614,12 @@ _ZN14regex_automata4util8alphabet7ByteSet14contains_range17hdee24ce7497e20fdE.ex
   call fastcc void @_ZN14regex_automata6hybrid3dfa6Config21byte_classes_from_nfa17he9a3a44425ade353E(ptr noalias noundef align 1 captures(address) dereferenceable(256) %i.c, i8 %.val17, ptr nonnull %.val, ptr noalias noundef readonly align 16 captures(address, read_provenance) dereferenceable(32) %i.d)
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 129
   %i.au = load i8, ptr %i.at, align 1, !range !18, !noundef !7
-  %3 = and i8 %i.au, 1
-  %.sroa.06.0.not = icmp eq i8 %3, 0
+  %3 = trunc i8 %i.au to i1
   %i.av = getelementptr inbounds nuw i8, ptr %i.c, i64 255
   %.val20 = load i8, ptr %i.av, align 1, !noundef !7
   %i.aw = getelementptr inbounds nuw i8, ptr %.val, i64 336
   %i.ax = load i64, ptr %i.aw, align 16, !noundef !7 ; 2 uses
-  br i1 %.sroa.06.0.not, label %bb.f, label %bb.h
+  br i1 %3, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %bb.h, %.loopexit
   %.sroa.0.0.i = phi i64 [ %i.bi, %bb.h ], [ 24, %.loopexit ]
@@ -1025,14 +1022,13 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %.loopexit
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 129 ; 2 uses
   %i.bb = load i8, ptr %i.ba, align 1, !range !18, !noundef !7
-  %3 = and i8 %i.bb, 1
-  %.sroa.06.0.not = icmp eq i8 %3, 0
+  %3 = trunc i8 %i.bb to i1
   %.val48 = load ptr, ptr %i.f, align 8, !nonnull !7, !noundef !7 ; 3 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.d, i64 255
   %.val49 = load i8, ptr %i.bc, align 1, !noundef !7
   %i.bd = getelementptr inbounds nuw i8, ptr %.val48, i64 336
   %i.be = load i64, ptr %i.bd, align 16, !noundef !7 ; 2 uses
-  br i1 %.sroa.06.0.not, label %bb.i, label %bb.k
+  br i1 %3, label %bb.k, label %bb.i
 
 bb.i:                                             ; preds = %bb.k, %bb.h
   %.sroa.0.0.i = phi i64 [ %i.bp, %bb.k ], [ 24, %bb.h ]
@@ -1203,16 +1199,14 @@ bb.y:                                             ; preds = %bb.x, %"_ZN68_$LT$c
   %i.dz = load i64, ptr %i.dy, align 16, !range !17, !alias.scope !1371, !noundef !7 ; 2 uses
   %i.ea = getelementptr inbounds nuw i8, ptr %1, i64 72
   %.val28.i = load i64, ptr %i.ea, align 8, !alias.scope !1371
-  %4 = and i64 %i.dz, 1
-  %5 = icmp eq i64 %4, 0
-  %.sroa.512.0.i = select i1 %5, i64 undef, i64 %.val28.i
+  %4 = trunc i64 %i.dz to i1
+  %.sroa.512.0.i = select i1 %4, i64 %.val28.i, i64 undef
   %i.eb = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.ec = load i64, ptr %i.eb, align 16, !range !17, !alias.scope !1371, !noundef !7 ; 2 uses
   %i.ed = getelementptr inbounds nuw i8, ptr %1, i64 88
   %.val26.i = load i64, ptr %i.ed, align 8, !alias.scope !1371
-  %6 = and i64 %i.ec, 1
-  %7 = icmp eq i64 %6, 0
-  %.sroa.514.0.i = select i1 %7, i64 undef, i64 %.val26.i
+  %5 = trunc i64 %i.ec to i1
+  %.sroa.514.0.i = select i1 %5, i64 %.val26.i, i64 undef
   %i.ee = trunc nuw i64 %i.dt to i1
   %.sroa.59.0.i = select i1 %i.ee, i64 %i.dv, i64 undef
   %i.ef = load ptr, ptr %i.f, align 8, !nonnull !7, !noundef !7
@@ -1615,16 +1609,14 @@ bb.g:                                             ; preds = %"_ZN68_$LT$core..op
   %i.at = load i64, ptr %i.as, align 16, !range !17, !alias.scope !1600, !noalias !1598, !noundef !7 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %1, i64 72
   %.val28.i.i.i = load i64, ptr %i.au, align 8, !alias.scope !1600, !noalias !1598
-  %4 = and i64 %i.at, 1
-  %5 = icmp eq i64 %4, 0
-  %.sroa.512.0.i.i.i = select i1 %5, i64 undef, i64 %.val28.i.i.i
+  %4 = trunc i64 %i.at to i1
+  %.sroa.512.0.i.i.i = select i1 %4, i64 %.val28.i.i.i, i64 undef
   %i.av = getelementptr inbounds nuw i8, ptr %1, i64 80
   %i.aw = load i64, ptr %i.av, align 16, !range !17, !alias.scope !1600, !noalias !1598, !noundef !7 ; 2 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 88
   %.val26.i.i.i = load i64, ptr %i.ax, align 8, !alias.scope !1600, !noalias !1598
-  %6 = and i64 %i.aw, 1
-  %7 = icmp eq i64 %6, 0
-  %.sroa.514.0.i.i.i = select i1 %7, i64 undef, i64 %.val26.i.i.i
+  %5 = trunc i64 %i.aw to i1
+  %.sroa.514.0.i.i.i = select i1 %5, i64 %.val26.i.i.i, i64 undef
   %i.ay = trunc nuw i64 %i.an to i1
   %.sroa.59.0.i.i.i = select i1 %i.ay, i64 %i.ap, i64 undef
   %i.az = getelementptr inbounds nuw i8, ptr %i.b, i64 128
@@ -2027,9 +2019,8 @@ bb.at:                                            ; preds = %bb.aq
 bb.au:                                            ; preds = %bb.ar
   %i.eq = trunc nuw i8 %i.aa to i1
   %.sroa.56.0.i = select i1 %i.eq, i8 %i.ac, i8 undef
-  %2 = and i64 %i.w, 1
-  %3 = icmp eq i64 %2, 0
-  %.sroa.5.0.i = select i1 %3, i64 undef, i64 %.val12.i
+  %2 = trunc i64 %i.w to i1
+  %.sroa.5.0.i = select i1 %2, i64 %.val12.i, i64 undef
   %i.er = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   store i16 %i.ej, ptr %i.er, align 8, !alias.scope !2216, !noalias !2215
   %i.es = getelementptr inbounds nuw i8, ptr %i.a, i64 24

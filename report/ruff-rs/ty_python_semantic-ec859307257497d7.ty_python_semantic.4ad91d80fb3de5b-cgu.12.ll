@@ -205,11 +205,11 @@ _RNvMs0_NtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5infer7builder8functionNt
   %.sroa.0.0.i = phi i8 [ %i.ag, %bb.d ], [ 2, %_RINvMNtCs4NRVxsYgnAr_4core6optionINtB3_6OptionRNtNtCskLngH8kgpZI_15ruff_python_ast5nodes20ParameterWithDefaultE7or_elseNCNvMs0_NtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5infer7builder8functionNtB23_20TypeInferenceBuilder32infer_method_receiver_annotation0EB29_.exit.thread18.i ], [ 2, %bb.b ], [ 2, %bb.c ] ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 312 ; 13 uses
   %.not51 = icmp eq i8 %.sroa.0.0.i, 2
-  %4 = load i16, ptr %i.ah, align 8, !alias.scope !12496, !noundef !27 ; 2 uses
-  %5 = and i16 %4, 32767
-  %6 = zext nneg i8 %.sroa.0.0.i to i16
-  %masksel = shl i16 %6, 15
-  %storemerge.i = or disjoint i16 %5, %masksel    ; 3 uses
+  %4 = trunc i8 %.sroa.0.0.i to i1
+  %5 = load i16, ptr %i.ah, align 8, !alias.scope !12496, !noundef !27 ; 2 uses
+  %6 = and i16 %5, 32767
+  %masksel = select i1 %4, i16 -32768, i16 0
+  %storemerge.i = or disjoint i16 %6, %masksel    ; 3 uses
   store i16 %storemerge.i, ptr %i.ah, align 8, !alias.scope !12496
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 72
   %i.aj = load ptr, ptr %i.ai, align 8, !align !28, !noundef !27 ; 2 uses
@@ -529,7 +529,7 @@ _RNvMs0_NtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types5infer7builder8functionNt
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0.i)
   %i.cx = and i16 %i.cv, 32735
   %i.cy = or disjoint i16 %i.cw, -32768
-  %.not3940 = icmp slt i16 %4, 0
+  %.not3940 = icmp slt i16 %5, 0
   %storemerge.i.i = select i1 %.not3940, i16 %i.cy, i16 %i.cx
   store i16 %storemerge.i.i, ptr %i.ah, align 8, !alias.scope !12519
   ret void

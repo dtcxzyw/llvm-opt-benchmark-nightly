@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g
   %i.bv = add nsw i64 %i.bs, -1                   ; 2 uses
-  %.not.i.i1.i = icmp eq i64 %i.bv, 12
+  %.not.i.i1.i = icmp samesign eq i64 %i.bv, 12
   br i1 %.not.i.i1.i, label %_ZNSt6vectorIhSaIhEE6resizeEmRKh.exit.i, label %bb.j
 
 bb.j:                                             ; preds = %bb.i, %.thread.i

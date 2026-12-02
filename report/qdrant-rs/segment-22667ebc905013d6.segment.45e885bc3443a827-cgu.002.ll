@@ -205,10 +205,9 @@ _RNCNvNtNtNtCs607s0NAIaWN_7segment10id_tracker15disk_id_tracker8mappings11live_f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !1708
   %.val.i.i.i.i.i.i = load i64, ptr %i.aa, align 8, !noalias !1709, !noundef !5
   %i.ab = and i64 %i.y, 63
-  %2 = shl nuw i64 1, %i.ab
-  %3 = and i64 %.val.i.i.i.i.i.i, %2
-  %4 = icmp eq i64 %3, 0
-  br i1 %4, label %_RNCNvNtNtNtCs607s0NAIaWN_7segment10id_tracker15disk_id_tracker8mappings11live_filter0B9_.exit.thread.i.i.i, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters6filter11filter_foldTNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdmEuNCNvNtNtNtB16_10id_tracker15disk_id_tracker8mappings11live_filter0NCINvNtB6_3map8map_foldB11_B12_uNCNvMs0_B1W_INtB1W_15DiskMappingsRefNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE13iter_external0NCIB2_B12_uNCINvMNtNtNtNtB16_5index20struct_payload_index9read_view19condition_converterINtB5v_26StructPayloadIndexReadViewNtNtNtB16_15payload_storage20payload_storage_enum18PayloadStorageEnumNtNtNtB20_15id_tracker_base12tracker_enum13IdTrackerEnumNtNtNtB16_14vector_storage19vector_storage_base17VectorStorageEnumNtNtNtNtB5z_11field_index16field_index_base11field_index10FieldIndexE19condition_converterB7b_Es3_0NCINvNtB6_10filter_map15filter_map_foldB12_muNCB5p_s4_0NCIB2Z_mTmuEuNCINvXs8_NtCsjqcU1oJFKXj_9hashbrown3setINtBd6_7HashSetmNtNtCsyIGusAaLFh_5ahash12random_state11RandomStateEINtNtNtB8_6traits7collect6ExtendmE6extendINtBbW_9FilterMapINtB4_6FilterINtCsgNzSnKyKfuE_6either6EitherINtNtB6_52
+  %2 = lshr i64 %.val.i.i.i.i.i.i, %i.ab
+  %3 = trunc i64 %2 to i1
+  br i1 %3, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters6filter11filter_foldTNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdmEuNCNvNtNtNtB16_10id_tracker15disk_id_tracker8mappings11live_filter0NCINvNtB6_3map8map_foldB11_B12_uNCNvMs0_B1W_INtB1W_15DiskMappingsRefNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE13iter_external0NCIB2_B12_uNCINvMNtNtNtNtB16_5index20struct_payload_index9read_view19condition_converterINtB5v_26StructPayloadIndexReadViewNtNtNtB16_15payload_storage20payload_storage_enum18PayloadStorageEnumNtNtNtB20_15id_tracker_base12tracker_enum13IdTrackerEnumNtNtNtB16_14vector_storage19vector_storage_base17VectorStorageEnumNtNtNtNtB5z_11field_index16field_index_base11field_index10FieldIndexE19condition_converterB7b_Es3_0NCINvNtB6_10filter_map15filter_map_foldB12_muNCB5p_s4_0NCIB2Z_mTmuEuNCINvXs8_NtCsjqcU1oJFKXj_9hashbrown3setINtBd6_7HashSetmNtNtCsyIGusAaLFh_5ahash12random_state11RandomStateEINtNtNtB8_6traits7collect6ExtendmE6extendINtBbW_9FilterMapINtB4_6FilterINtCsgNzSnKyKfuE_6either6EitherINtNtB6_52, label %_RNCNvNtNtNtCs607s0NAIaWN_7segment10id_tracker15disk_id_tracker8mappings11live_filter0B9_.exit.thread.i.i.i
 
 _RNCNvNtNtNtCs607s0NAIaWN_7segment10id_tracker15disk_id_tracker8mappings11live_filter0B9_.exit.thread.i.i.i: ; preds = %.noexc.i.i, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !1710
@@ -611,10 +610,9 @@ _RNvXNtCslmvYCXbQjWR_6common6bitvecINtNtCsinALYEoamBN_6bitvec5slice8BitSliceyENt
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !5982
   %.val.i.i.i.i.i.i = load i64, ptr %i.ak, align 8, !noalias !5984, !noundef !5
   %i.al = and i64 %i.ai, 63
-  %3 = shl nuw i64 1, %i.al
-  %4 = and i64 %.val.i.i.i.i.i.i, %3
-  %or.cond.not.i.i.i.i = icmp eq i64 %4, 0
-  br i1 %or.cond.not.i.i.i.i, label %_RNCNvYNtNtNtNtCs607s0NAIaWN_7segment10id_tracker15id_tracker_base12tracker_enum13IdTrackerEnumNtNtB8_9trait_def13IdTrackerRead10sample_idss_0Bc_.exit.i.i.i, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map12map_try_foldmmINtNtNtBa_3num7nonzero7NonZerojEINtNtBa_6option6OptionB11_ENCNvYNtNtNtNtCs607s0NAIaWN_7segment10id_tracker15id_tracker_base12tracker_enum13IdTrackerEnumNtNtB27_9trait_def13IdTrackerRead10sample_ids0NCINvNtB6_6filter15filter_try_foldmB11_B1x_NCB20_s_0NCNvXs_NvNtNtNtB8_6traits8iterator8Iterator10advance_byINtB4i_6FilterINtB4_3MapINtNtNtBa_3ops5range5RangemEB1Y_EB4U_ENtB5a_13SpecAdvanceBy15spec_advance_by0E0E0B2b_.exit.i
+  %3 = lshr i64 %.val.i.i.i.i.i.i, %i.al
+  %4 = trunc i64 %3 to i1
+  br i1 %4, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters3map12map_try_foldmmINtNtNtBa_3num7nonzero7NonZerojEINtNtBa_6option6OptionB11_ENCNvYNtNtNtNtCs607s0NAIaWN_7segment10id_tracker15id_tracker_base12tracker_enum13IdTrackerEnumNtNtB27_9trait_def13IdTrackerRead10sample_ids0NCINvNtB6_6filter15filter_try_foldmB11_B1x_NCB20_s_0NCNvXs_NvNtNtNtB8_6traits8iterator8Iterator10advance_byINtB4i_6FilterINtB4_3MapINtNtNtBa_3ops5range5RangemEB1Y_EB4U_ENtB5a_13SpecAdvanceBy15spec_advance_by0E0E0B2b_.exit.i, label %_RNCNvYNtNtNtNtCs607s0NAIaWN_7segment10id_tracker15id_tracker_base12tracker_enum13IdTrackerEnumNtNtB8_9trait_def13IdTrackerRead10sample_idss_0Bc_.exit.i.i.i
 
 _RNCNvYNtNtNtNtCs607s0NAIaWN_7segment10id_tracker15id_tracker_base12tracker_enum13IdTrackerEnumNtNtB8_9trait_def13IdTrackerRead10sample_idss_0Bc_.exit.i.i.i: ; preds = %_RNvXNtCslmvYCXbQjWR_6common6bitvecINtNtCsinALYEoamBN_6bitvec5slice8BitSliceyENtB2_11BitSliceExt7get_bitCs607s0NAIaWN_7segment.exit.i.i.i.i, %.lr.ph
   %i.am = call noundef zeroext i1 @_RNvXNtNtNtCs607s0NAIaWN_7segment10id_tracker15id_tracker_base12tracker_enumNtB2_13IdTrackerEnumNtNtB4_9trait_def13IdTrackerRead16is_deleted_point(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(504) %i.t, i32 noundef %i.af), !noalias !5981
@@ -1017,9 +1015,8 @@ bb.g:                                             ; preds = %bb.f, %bb.e
   %.sroa.512.0..sroa_idx.i.sink.i.i.i = phi ptr [ %.sroa.512.0..sroa_idx.i.i.i.i, %bb.f ], [ %.sroa.53.0..sroa_idx.i.i.i, %bb.e ]
   %.sroa.010.0.i.i.i.i = phi i64 [ %.sroa.010.0.copyload.i.i.i.i, %bb.f ], [ %.sroa.42.0.copyload.i.i.i, %bb.e ]
   %i.k = load i32, ptr %.sroa.42.0.copyload, align 4, !range !10969, !noalias !10968, !noundef !5
-  %2 = and i8 %.sroa.97.0.copyload.i.i.i, 1
-  %or.cond.not.i.i.i.i = icmp eq i8 %2, 0
-  br i1 %or.cond.not.i.i.i.i, label %bb.h, label %_RNCNvXNtCs607s0NAIaWN_7segment6compatNtNtB6_5types13SegmentConfigINtNtCskKLDkoKarTP_4core7convert4FromNtB4_15SegmentConfigV5E4from0B6_.exit.i.i.i
+  %2 = trunc i8 %.sroa.97.0.copyload.i.i.i to i1
+  br i1 %2, label %_RNCNvXNtCs607s0NAIaWN_7segment6compatNtNtB6_5types13SegmentConfigINtNtCskKLDkoKarTP_4core7convert4FromNtB4_15SegmentConfigV5E4from0B6_.exit.i.i.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.l = load i8, ptr %.sroa.5.0.copyload, align 1, !range !22, !noalias !10968, !noundef !5
@@ -1422,10 +1419,9 @@ _RNCNvNtNtNtCs607s0NAIaWN_7segment10id_tracker15disk_id_tracker8mappings11live_f
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !12097
   %.val.i.i.i.i.i.i.i = load i64, ptr %i.t, align 8, !noalias !12098, !noundef !5
   %i.u = and i64 %i.r, 63
-  %2 = shl nuw i64 1, %i.u
-  %3 = and i64 %.val.i.i.i.i.i.i.i, %2
-  %4 = icmp eq i64 %3, 0
-  br i1 %4, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters6filter15filter_try_foldTNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdmEINtNtNtBa_3num7nonzero7NonZerojEINtNtBa_6option6OptionB1V_ENCNvNtNtNtB1a_10id_tracker15disk_id_tracker8mappings11live_filter0NCINvNtB6_3map12map_try_foldB15_B16_B1V_B2r_NCNvMs0_B2W_INtB2W_15DiskMappingsRefNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE13iter_external0NCNvXs_NvNtNtNtB8_6traits8iterator8Iterator10advance_byINtB41_3MapINtB4_6FilterINtNtNtB2Y_6reader4iter7E2iIterB5e_EB2S_EB4E_ENtB6v_13SpecAdvanceBy15spec_advance_by0E0E0B1a_.exit.i.i.i, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters6filter15filter_try_foldTNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdmEINtNtNtBa_3num7nonzero7NonZerojEINtNtBa_6option6OptionB1V_ENCNvNtNtNtB1a_10id_tracker15disk_id_tracker8mappings11live_filter0NCINvNtB6_3map12map_try_foldB15_B16_B1V_B2r_NCNvMs0_B2W_INtB2W_15DiskMappingsRefNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE13iter_external0NCNvXs_NvNtNtNtB8_6traits8iterator8Iterator10advance_byINtB41_3MapINtB4_6FilterINtNtNtB2Y_6reader4iter7E2iIterB5e_EB2S_EB4E_ENtB6v_13SpecAdvanceBy15spec_advance_by0E0E0B1a_.exit.thread.i.i.i
+  %2 = lshr i64 %.val.i.i.i.i.i.i.i, %i.u
+  %3 = trunc i64 %2 to i1
+  br i1 %3, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters6filter15filter_try_foldTNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdmEINtNtNtBa_3num7nonzero7NonZerojEINtNtBa_6option6OptionB1V_ENCNvNtNtNtB1a_10id_tracker15disk_id_tracker8mappings11live_filter0NCINvNtB6_3map12map_try_foldB15_B16_B1V_B2r_NCNvMs0_B2W_INtB2W_15DiskMappingsRefNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE13iter_external0NCNvXs_NvNtNtNtB8_6traits8iterator8Iterator10advance_byINtB41_3MapINtB4_6FilterINtNtNtB2Y_6reader4iter7E2iIterB5e_EB2S_EB4E_ENtB6v_13SpecAdvanceBy15spec_advance_by0E0E0B1a_.exit.thread.i.i.i, label %_RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters6filter15filter_try_foldTNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdmEINtNtNtBa_3num7nonzero7NonZerojEINtNtBa_6option6OptionB1V_ENCNvNtNtNtB1a_10id_tracker15disk_id_tracker8mappings11live_filter0NCINvNtB6_3map12map_try_foldB15_B16_B1V_B2r_NCNvMs0_B2W_INtB2W_15DiskMappingsRefNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE13iter_external0NCNvXs_NvNtNtNtB8_6traits8iterator8Iterator10advance_byINtB41_3MapINtB4_6FilterINtNtNtB2Y_6reader4iter7E2iIterB5e_EB2S_EB4E_ENtB6v_13SpecAdvanceBy15spec_advance_by0E0E0B1a_.exit.i.i.i
 
 _RNCINvNtNtNtCskKLDkoKarTP_4core4iter8adapters6filter15filter_try_foldTNtNtCs607s0NAIaWN_7segment5types15ExtendedPointIdmEINtNtNtBa_3num7nonzero7NonZerojEINtNtBa_6option6OptionB1V_ENCNvNtNtNtB1a_10id_tracker15disk_id_tracker8mappings11live_filter0NCINvNtB6_3map12map_try_foldB15_B16_B1V_B2r_NCNvMs0_B2W_INtB2W_15DiskMappingsRefNtNtNtCslmvYCXbQjWR_6common12universal_io4mmap8MmapFileE13iter_external0NCNvXs_NvNtNtNtB8_6traits8iterator8Iterator10advance_byINtB41_3MapINtB4_6FilterINtNtNtB2Y_6reader4iter7E2iIterB5e_EB2S_EB4E_ENtB6v_13SpecAdvanceBy15spec_advance_by0E0E0B1a_.exit.i.i.i: ; preds = %_RNCNvNtNtNtCs607s0NAIaWN_7segment10id_tracker15disk_id_tracker8mappings11live_filter0B9_.exit.i.i.i.i, %bb.c
   %i.v = add i64 %.sroa.01.013.i.i.i, -1          ; 2 uses
