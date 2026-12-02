@@ -1,0 +1,202 @@
+diff --git a/llvm/lib/Transforms/Scalar/GVN.cpp b/llvm/lib/Transforms/Scalar/GVN.cpp
+index 91bf67fd902013..ec5367d28fdec4 100644
+--- a/llvm/lib/Transforms/Scalar/GVN.cpp
++++ b/llvm/lib/Transforms/Scalar/GVN.cpp
+@@ -1248,9 +1248,12 @@ enum class AvailabilityState : char {
+ ///   1) we know the block *is* fully available.
+ ///   2) we do not know whether the block is fully available or not, but we are
+ ///      currently speculating that it will be.
++/// Blocks in \p DeadBlocks never execute, so they are treated as fully
++/// available.
+ static bool isValueFullyAvailableInBlock(
+     const ScalarOptions &Opts, BasicBlock *BB,
+-    DenseMap<BasicBlock *, AvailabilityState> &FullyAvailableBlocks) {
++    DenseMap<BasicBlock *, AvailabilityState> &FullyAvailableBlocks,
++    const SetVector<BasicBlock *> &DeadBlocks) {
+   SmallVector<BasicBlock *, 32> Worklist;
+   std::optional<BasicBlock *> UnavailableBB;
+ 
+@@ -1286,6 +1289,14 @@ static bool isValueFullyAvailableInBlock(
+       continue; // Don't recurse further, but continue processing worklist.
+     }
+ 
++    if (DeadBlocks.contains(CurrBB)) {
++      State = AvailabilityState::Available;
++#ifndef NDEBUG
++      AvailableBBs.emplace_back(CurrBB);
++#endif
++      continue;
++    }
++
+     // No entry found for block.
+     ++NumNewNewSpeculativelyAvailableBBs;
+     bool OutOfBudget =
+@@ -2083,7 +2094,8 @@ bool GVNPassImpl::performLoadPRE(LoadInst *Load,
+       return false;
+     }
+ 
+-    if (isValueFullyAvailableInBlock(*Opts, Pred, FullyAvailableBlocks)) {
++    if (isValueFullyAvailableInBlock(*Opts, Pred, FullyAvailableBlocks,
++                                     DeadBlocks)) {
+       continue;
+     }
+ 
+@@ -2126,7 +2138,7 @@ bool GVNPassImpl::performLoadPRE(LoadInst *Load,
+   unsigned NumInsertPreds = PredLoads.size() + CriticalEdgePredSplit.size();
+   unsigned NumUnavailablePreds = NumInsertPreds +
+       CriticalEdgePredAndLoad.size();
+-  assert(NumUnavailablePreds != 0 &&
++  assert((NumUnavailablePreds != 0 || !DeadBlocks.empty()) &&
+          "Fully available value should already be eliminated!");
+   (void)NumUnavailablePreds;
+ 
+diff --git a/llvm/test/Transforms/GVN/PRE/load-pre-num-unavailable-preds-crash.ll b/llvm/test/Transforms/GVN/PRE/load-pre-num-unavailable-preds-crash.ll
+index 769f3db85f979e..3daed341bd0fc2 100644
+--- a/llvm/test/Transforms/GVN/PRE/load-pre-num-unavailable-preds-crash.ll
++++ b/llvm/test/Transforms/GVN/PRE/load-pre-num-unavailable-preds-crash.ll
+@@ -10,25 +10,18 @@ define void @e() {
+ ; CHECK-NEXT:  [[ENTRY:.*:]]
+ ; CHECK-NEXT:    br i1 true, label %[[FOR_END4:.*]], label %[[ENTRY_C_CRIT_EDGE:.*]]
+ ; CHECK:       [[ENTRY_C_CRIT_EDGE]]:
+-; CHECK-NEXT:    [[DOTPRE1:%.*]] = load i32, ptr null, align 4
+ ; CHECK-NEXT:    br label %[[C:.*]]
+ ; CHECK:       [[FOR_END4]]:
+ ; CHECK-NEXT:    store i32 0, ptr getelementptr inbounds nuw (i8, ptr @b, i64 4), align 4
+ ; CHECK-NEXT:    [[DOTPRE:%.*]] = load i32, ptr null, align 4
+ ; CHECK-NEXT:    br label %[[FOR_COND5:.*]]
+ ; CHECK:       [[FOR_COND5]]:
+-; CHECK-NEXT:    [[TMP0:%.*]] = phi i32 [ [[TMP1:%.*]], %[[C]] ], [ [[DOTPRE]], %[[FOR_END4]] ]
++; CHECK-NEXT:    [[TMP2:%.*]] = phi i32 [ [[TMP1:%.*]], %[[C]] ], [ 0, %[[FOR_END4]] ]
++; CHECK-NEXT:    [[TMP0:%.*]] = phi i32 [ [[TMP1]], %[[C]] ], [ [[DOTPRE]], %[[FOR_END4]] ]
+ ; CHECK-NEXT:    [[CMP6:%.*]] = icmp eq i32 [[TMP0]], 0
+-; CHECK-NEXT:    br i1 [[CMP6]], label %[[FOR_COND5_C_CRIT_EDGE:.*]], label %[[FOR_END8:.*]]
+-; CHECK:       [[FOR_COND5_C_CRIT_EDGE]]:
+-; CHECK-NEXT:    [[DOTPRE2:%.*]] = load i32, ptr getelementptr inbounds nuw (i8, ptr @b, i64 4), align 4
+-; CHECK-NEXT:    br label %[[C]]
++; CHECK-NEXT:    br i1 [[CMP6]], label %[[C]], label %[[FOR_END8:.*]]
+ ; CHECK:       [[C]]:
+-; CHECK-NEXT:    [[TMP1]] = phi i32 [ poison, %[[ENTRY_C_CRIT_EDGE]] ], [ [[DOTPRE2]], %[[FOR_COND5_C_CRIT_EDGE]] ]
+-; CHECK-NEXT:    [[TMP2:%.*]] = phi i32 [ [[DOTPRE1]], %[[ENTRY_C_CRIT_EDGE]] ], [ 0, %[[FOR_COND5_C_CRIT_EDGE]] ]
+-; CHECK-NEXT:    [[ADD:%.*]] = add i32 [[TMP2]], 1
+-; CHECK-NEXT:    [[IDXPROM:%.*]] = zext i32 [[ADD]] to i64
+-; CHECK-NEXT:    [[ARRAYIDX:%.*]] = getelementptr [4 x i8], ptr @b, i64 [[IDXPROM]]
++; CHECK-NEXT:    [[TMP1]] = phi i32 [ poison, %[[ENTRY_C_CRIT_EDGE]] ], [ [[TMP2]], %[[FOR_COND5]] ]
+ ; CHECK-NEXT:    store i32 [[TMP1]], ptr null, align 4
+ ; CHECK-NEXT:    br label %[[FOR_COND5]]
+ ; CHECK:       [[FOR_END8]]:
+diff --git a/llvm/test/Transforms/GVN/load-dead-block.ll b/llvm/test/Transforms/GVN/load-dead-block.ll
+index e2454f669002b0..50b3fcacadf81a 100644
+--- a/llvm/test/Transforms/GVN/load-dead-block.ll
++++ b/llvm/test/Transforms/GVN/load-dead-block.ll
+@@ -34,3 +34,65 @@ merge:
+ }
+ 
+ declare void @clobber(ptr %p)
++
++define i32 @dead_pred_fully_redundant(ptr %p) {
++; CHECK-LABEL: @dead_pred_fully_redundant(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 true, label [[STORE:%.*]], label [[ENTRY_MERGE_CRIT_EDGE:%.*]]
++; CHECK:       entry.merge_crit_edge:
++; CHECK-NEXT:    br label [[MERGE:%.*]]
++; CHECK:       store:
++; CHECK-NEXT:    store i32 1, ptr [[P:%.*]], align 4
++; CHECK-NEXT:    br label [[MERGE]]
++; CHECK:       merge:
++; CHECK-NEXT:    ret i32 1
++;
++entry:
++  br i1 true, label %store, label %merge
++
++store:
++  store i32 1, ptr %p
++  br label %merge
++
++merge:
++  %v = load i32, ptr %p
++  ret i32 %v
++}
++
++define i32 @dead_pred_single_live_insertion(i1 %c, ptr %p) {
++; CHECK-LABEL: @dead_pred_single_live_insertion(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    br i1 true, label [[IF:%.*]], label [[ENTRY_MERGE_CRIT_EDGE:%.*]]
++; CHECK:       entry.merge_crit_edge:
++; CHECK-NEXT:    br label [[MERGE:%.*]]
++; CHECK:       if:
++; CHECK-NEXT:    br i1 [[C:%.*]], label [[STORE:%.*]], label [[CALL:%.*]]
++; CHECK:       store:
++; CHECK-NEXT:    store i32 1, ptr [[P:%.*]], align 4
++; CHECK-NEXT:    br label [[MERGE]]
++; CHECK:       call:
++; CHECK-NEXT:    call void @clobber(ptr [[P]])
++; CHECK-NEXT:    [[V_PRE:%.*]] = load i32, ptr [[P]], align 4
++; CHECK-NEXT:    br label [[MERGE]]
++; CHECK:       merge:
++; CHECK-NEXT:    [[V:%.*]] = phi i32 [ poison, [[ENTRY_MERGE_CRIT_EDGE]] ], [ [[V_PRE]], [[CALL]] ], [ 1, [[STORE]] ]
++; CHECK-NEXT:    ret i32 [[V]]
++;
++entry:
++  br i1 true, label %if, label %merge
++
++if:
++  br i1 %c, label %store, label %call
++
++store:
++  store i32 1, ptr %p
++  br label %merge
++
++call:
++  call void @clobber(ptr %p)
++  br label %merge
++
++merge:
++  %v = load i32, ptr %p
++  ret i32 %v
++}
+diff --git a/llvm/test/Transforms/GVN/pr17852.ll b/llvm/test/Transforms/GVN/pr17852.ll
+index c464cf2783762f..774002a3e7e638 100644
+--- a/llvm/test/Transforms/GVN/pr17852.ll
++++ b/llvm/test/Transforms/GVN/pr17852.ll
+@@ -24,6 +24,7 @@ define void @fn1(ptr byval(%struct.S0) align 8 %p1) {
+ ; CHECK:       [[IF_THEN6]]:
+ ; CHECK-NEXT:    [[F3:%.*]] = getelementptr inbounds [[STRUCT_S0]], ptr [[P1]], i64 0, i32 2
+ ; CHECK-NEXT:    [[F5:%.*]] = getelementptr inbounds [[STRUCT_S0]], ptr [[P1]], i64 0, i32 3
++; CHECK-NEXT:    [[BF_LOAD38_PRE:%.*]] = load i16, ptr [[F5]], align 8
+ ; CHECK-NEXT:    br label %[[IF_END36:.*]]
+ ; CHECK:       [[FOR_COND18]]:
+ ; CHECK-NEXT:    call void @fn4()
+@@ -37,12 +38,12 @@ define void @fn1(ptr byval(%struct.S0) align 8 %p1) {
+ ; CHECK-NEXT:    [[BF_LOAD27:%.*]] = load i16, ptr [[F526]], align 8
+ ; CHECK-NEXT:    br label %[[IF_END36]]
+ ; CHECK:       [[IF_END36]]:
++; CHECK-NEXT:    [[BF_LOAD38:%.*]] = phi i16 [ poison, %[[FOR_COND18_IF_END36_CRIT_EDGE]] ], [ poison, %[[IF_END]] ], [ [[BF_LOAD38_PRE]], %[[IF_THEN6]] ]
+ ; CHECK-NEXT:    [[F537:%.*]] = getelementptr inbounds [[STRUCT_S0]], ptr [[P1]], i64 0, i32 3
+-; CHECK-NEXT:    [[BF_LOAD38:%.*]] = load i16, ptr [[F537]], align 8
+ ; CHECK-NEXT:    [[BF_CLEAR39:%.*]] = and i16 [[BF_LOAD38]], -16384
+ ; CHECK-NEXT:    br label %[[IF_END40]]
+ ; CHECK:       [[IF_END40]]:
+-; CHECK-NEXT:    [[BF_LOAD522:%.*]] = phi i16 [ [[BF_LOAD38]], %[[IF_END36]] ], [ poison, %[[IF_THEN]] ]
++; CHECK-NEXT:    [[BF_LOAD52:%.*]] = phi i16 [ [[BF_LOAD38]], %[[IF_END36]] ], [ poison, %[[IF_THEN]] ]
+ ; CHECK-NEXT:    [[F6:%.*]] = getelementptr inbounds [[STRUCT_S0]], ptr [[P1]], i64 0, i32 4
+ ; CHECK-NEXT:    [[TMP18:%.*]] = load i32, ptr [[F6]], align 4
+ ; CHECK-NEXT:    call void @fn2(i32 [[TMP18]])
+@@ -50,16 +51,11 @@ define void @fn1(ptr byval(%struct.S0) align 8 %p1) {
+ ; CHECK-NEXT:    [[TMP19:%.*]] = load i32, ptr [[F8]], align 4
+ ; CHECK-NEXT:    [[TOBOOL41:%.*]] = icmp eq i32 [[TMP19]], 0
+ ; CHECK-NEXT:    br i1 true, label %[[IF_END40_IF_END50_CRIT_EDGE:.*]], label %[[IF_THEN42:.*]]
+-; CHECK:       [[IF_END40_IF_END50_CRIT_EDGE]]:
+-; CHECK-NEXT:    [[F551_PHI_TRANS_INSERT:%.*]] = getelementptr inbounds [[STRUCT_S0]], ptr [[P1]], i64 0, i32 3
+-; CHECK-NEXT:    [[BF_LOAD52_PRE:%.*]] = load i16, ptr [[F551_PHI_TRANS_INSERT]], align 8
+-; CHECK-NEXT:    br label %[[IF_END50:.*]]
+ ; CHECK:       [[IF_THEN42]]:
+ ; CHECK-NEXT:    [[F547:%.*]] = getelementptr inbounds [[STRUCT_S0]], ptr [[P1]], i64 0, i32 3
+ ; CHECK-NEXT:    [[BF_LOAD48:%.*]] = load i16, ptr [[F547]], align 8
+-; CHECK-NEXT:    br label %[[IF_END50]]
+-; CHECK:       [[IF_END50]]:
+-; CHECK-NEXT:    [[BF_LOAD52:%.*]] = phi i16 [ [[BF_LOAD52_PRE]], %[[IF_END40_IF_END50_CRIT_EDGE]] ], [ [[BF_LOAD522]], %[[IF_THEN42]] ]
++; CHECK-NEXT:    br label %[[IF_END40_IF_END50_CRIT_EDGE]]
++; CHECK:       [[IF_END40_IF_END50_CRIT_EDGE]]:
+ ; CHECK-NEXT:    [[F551:%.*]] = getelementptr inbounds [[STRUCT_S0]], ptr [[P1]], i64 0, i32 3
+ ; CHECK-NEXT:    [[BF_CLEAR53:%.*]] = and i16 [[BF_LOAD52]], -16384
+ ; CHECK-NEXT:    ret void
