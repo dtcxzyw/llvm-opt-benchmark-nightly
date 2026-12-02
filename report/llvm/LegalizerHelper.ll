@@ -205,8 +205,7 @@ bb.g:                                             ; preds = %bb.f
 
 _ZNK4llvm3LLT14getNumElementsEv.exit:             ; preds = %bb.f
   %i.ah = trunc i64 %i.t to i32
-  %13 = lshr i32 %i.ah, 4
-  %i.ai = and i32 %13, 65535
+  %i.ai = and i32 %i.ah, 1048560
   %i.aj = tail call range(i32 0, 17) i32 @llvm.ctpop.i32(i32 %i.ai)
   %or.cond = icmp eq i32 %i.aj, 1
   br i1 %or.cond, label %bb.h, label %_ZN4llvm13isPowerOf2_32Ej.exit.thread
@@ -235,8 +234,7 @@ bb.j:                                             ; preds = %bb.i
 
 _ZNK4llvm3LLT14getNumElementsEv.exit43:           ; preds = %bb.i
   %i.ar = trunc i64 %.sroa.04.0.i39 to i32
-  %14 = lshr i32 %i.ar, 4
-  %i.as = and i32 %14, 65535
+  %i.as = and i32 %i.ar, 1048560
   %i.at = tail call range(i32 0, 17) i32 @llvm.ctpop.i32(i32 %i.as)
   %or.cond98 = icmp eq i32 %i.at, 1
   br i1 %or.cond98, label %bb.k, label %_ZN4llvm13isPowerOf2_32Ej.exit.thread
@@ -639,8 +637,7 @@ bb.ad:                                            ; preds = %._crit_edge
 
 _ZNK4llvm3LLT14getNumElementsEv.exit122:          ; preds = %._crit_edge
   %i.dz = trunc i64 %i.dx to i32
-  %23 = lshr i32 %i.dz, 4
-  %i.ea = and i32 %23, 65535
+  %i.ea = and i32 %i.dz, 1048560
   %i.eb = call range(i32 0, 17) i32 @llvm.ctpop.i32(i32 %i.ea)
   %or.cond174 = icmp eq i32 %i.eb, 1
   br i1 %or.cond174, label %bb.ah, label %_ZN4llvm13isPowerOf2_32Ej.exit124.thread
@@ -705,8 +702,7 @@ bb.ai:                                            ; preds = %bb.ah
 
 _ZNK4llvm3LLT14getNumElementsEv.exit126:          ; preds = %bb.ah
   %i.ey = trunc i64 %i.ew to i32
-  %24 = lshr i32 %i.ey, 4
-  %i.ez = and i32 %24, 65535
+  %i.ez = and i32 %i.ey, 1048560
   %i.fa = call range(i32 0, 17) i32 @llvm.ctpop.i32(i32 %i.ez)
   %or.cond176 = icmp eq i32 %i.fa, 1
   br i1 %or.cond176, label %bb.aj, label %_ZN4llvm13isPowerOf2_32Ej.exit124.thread
@@ -1036,8 +1032,7 @@ bb.e:                                             ; preds = %bb.d
 
 _ZNK4llvm3LLT14getNumElementsEv.exit:             ; preds = %bb.d
   %i.m = trunc i64 %i.k to i32
-  %25 = lshr i32 %i.m, 4
-  %i.n = and i32 %25, 65535
+  %i.n = and i32 %i.m, 1048560
   %i.o = call range(i32 0, 17) i32 @llvm.ctpop.i32(i32 %i.n)
   %or.cond = icmp eq i32 %i.o, 1
   br i1 %or.cond, label %bb.f, label %_ZN4llvm13isPowerOf2_32Ej.exit.thread
