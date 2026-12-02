@@ -205,8 +205,10 @@ _ZL14stbi__zreceiveP10stbi__zbufi.exit.i:         ; preds = %bb.g
 bb.l:                                             ; preds = %_ZL14stbi__zreceiveP10stbi__zbufi.exit.i
   %i.cb = load ptr, ptr %i.aa, align 8, !tbaa !59 ; 3 uses
   %.promoted.i.i26.i = load ptr, ptr %0, align 8, !tbaa !58 ; 5 uses
-  %lcmp.mod.not.not.not = icmp eq i32 %i.ar, 1
-  br i1 %lcmp.mod.not.not.not, label %.new, label %.prol.preheader
+  %6 = sub nuw nsw i32 9, %i.ar
+  %7 = and i32 %6, 8
+  %lcmp.mod.not.not.not = icmp eq i32 %7, 0
+  br i1 %lcmp.mod.not.not.not, label %.prol.preheader, label %.new
 
 .prol.preheader:                                  ; preds = %bb.l
   %.not.i.i.i28.i.prol = icmp ult ptr %.promoted.i.i26.i, %i.cb
@@ -567,7 +569,9 @@ bb.af:                                            ; preds = %_ZL14stbi__zreceive
 bb.ag:                                            ; preds = %bb.af
   %i.gr = load ptr, ptr %i.aa, align 8, !tbaa !59 ; 3 uses
   %.promoted.i.i.i49.i = load ptr, ptr %0, align 8, !tbaa !58 ; 5 uses
-  %lcmp.mod287.not.not = icmp ugt i32 %i.db, 2
+  %8 = sub nuw nsw i32 10, %i.db
+  %9 = and i32 %8, 8
+  %lcmp.mod287.not.not = icmp eq i32 %9, 0
   br i1 %lcmp.mod287.not.not, label %.prol.preheader283, label %.new285
 
 .prol.preheader283:                               ; preds = %bb.ag
@@ -839,8 +843,10 @@ bb.av:                                            ; preds = %_ZL14stbi__zreceive
 bb.aw:                                            ; preds = %bb.av
   %i.kn = load ptr, ptr %i.aa, align 8, !tbaa !59 ; 3 uses
   %.promoted.i.i82.i.i = load ptr, ptr %0, align 8, !tbaa !58 ; 5 uses
-  %lcmp.mod311.not.not.not = icmp eq i32 %i.kl, 0
-  br i1 %lcmp.mod311.not.not.not, label %.new309, label %.prol.preheader307
+  %10 = sub nuw nsw i32 8, %i.kl
+  %11 = and i32 %10, 8
+  %lcmp.mod311.not.not.not = icmp eq i32 %11, 0
+  br i1 %lcmp.mod311.not.not.not, label %.prol.preheader307, label %.new309
 
 .prol.preheader307:                               ; preds = %bb.aw
   %.not.i.i.i84.i.i.prol = icmp ult ptr %.promoted.i.i82.i.i, %i.kn
