@@ -204,7 +204,7 @@ _RINvYNtNtNtCshhqnaxk4GqT_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt6randomtE
   br label %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResulttNtNtNtCshhqnaxk4GqT_4rand5distr7uniform5ErrorE6unwrapCs2Bxje7pdMIr_13libp2p_server.exit
 
 bb.g:                                             ; preds = %bb.b
-  %i.p = zext i16 %i.b to i32
+  %i.p = zext i16 %i.b to i32                     ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val10) ]
   %i.q = getelementptr inbounds nuw i8, ptr %.val10, i64 16 ; 9 uses
   %i.r = load i32, ptr %i.q, align 4, !alias.scope !2926, !noalias !2927, !noundef !13 ; 3 uses
@@ -238,7 +238,7 @@ _RINvYNtNtNtCshhqnaxk4GqT_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt6randommE
   %i.aa = load i32, ptr %.in.i.i.i.i12.i.i, align 4, !alias.scope !2926, !noalias !2927, !noundef !13
   store i32 %.sroa.6.0.extract.trunc.i.i.i.i.i.i11.i.i, ptr %i.q, align 4, !alias.scope !2926, !noalias !2927
   %i.ab = zext i32 %i.aa to i64
-  %i.ac = zext i16 %i.b to i64                    ; 2 uses
+  %i.ac = zext i16 %i.b to i64
   %i.ad = mul nuw nsw i64 %i.ab, %i.ac            ; 2 uses
   %i.ae = lshr i64 %i.ad, 32
   %i.af = trunc nuw i64 %i.ae to i16              ; 2 uses
@@ -277,12 +277,9 @@ _RINvYNtNtNtCshhqnaxk4GqT_4rand4rngs6thread9ThreadRngNtNtB9_3rng6RngExt6randommE
   %.in.i.i.i.i15.i.i = phi ptr [ %i.q, %.thread.i.i.i.i16.i.i ], [ %i.ap, %bb.n ]
   %i.ar = load i32, ptr %.in.i.i.i.i15.i.i, align 4, !alias.scope !2933, !noalias !2931, !noundef !13
   store i32 %.sroa.6.0.extract.trunc.i.i.i.i.i.i14.i.i, ptr %i.q, align 4, !alias.scope !2933, !noalias !2931
-  %3 = zext i32 %i.ar to i64
-  %4 = mul nuw nsw i64 %3, %i.ac
-  %5 = lshr i64 %4, 32
-  %6 = trunc nuw nsw i64 %5 to i32
+  %3 = tail call i32 @llvm.umulh.i32(i32 %i.ar, i32 %i.p)
   %i.as = xor i32 %i.ag, -1
-  %.not8.i.i = icmp samesign ult i32 %i.as, %6
+  %.not8.i.i = icmp ugt i32 %3, %i.as
   %i.at = zext i1 %.not8.i.i to i16
   %i.au = add nuw i16 %i.at, %i.af
   br label %bb.o
@@ -683,6 +680,9 @@ declare hidden noundef zeroext i1 @_RNvXs1g_NtCskKLDkoKarTP_4core3fmtRINtNtCsexY
 
 ; Function Attrs: noinline nonlazybind uwtable
 declare void @_RNvMs6_NtCsexYYUdYSQU6_5alloc2rcINtB5_2RcINtNtCskKLDkoKarTP_4core4cell10UnsafeCellINtNtCsenQHu2qVDfv_9rand_core5block8BlockRngNtNtNtCshhqnaxk4GqT_4rand4rngs6thread13ReseedingCoreEEE9drop_slowB26_(ptr noalias nofree noundef align 8 dereferenceable(8)) unnamed_addr #20
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i32 @llvm.umulh.i32(i32, i32) #19
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umulh.i64(i64, i64) #19
