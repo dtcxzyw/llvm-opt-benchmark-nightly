@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %_ZNK5boost9unordere
   %i.cj = and i64 %i.ce, 4294967295
   %i.ck = mul i64 %i.cg, %i.cj
   %.mask.i.i = and i64 %i.ci, 4294967295
-  %i.cl = tail call i64 @llvm.umulh.i64(i64 %.mask.i.i, i64 %i.ck)
+  %i.cl = tail call noundef i64 @llvm.umulh.i64(i64 %i.ck, i64 %.mask.i.i)
   br label %_ZNK5boost9unordered6detail20grouped_bucket_arrayINS1_6bucketINS1_4nodeINS_9typeindex15ctti_type_indexEPvEES7_EESaIS6_ENS1_15prime_fmod_sizeIvEEE8positionEm.exit
 
 bb.f:                                             ; preds = %_ZNK5boost9unordered6detail5tableINS1_3setISaINS_9typeindex15ctti_type_indexEES5_NS_4hashIS5_EESt8equal_toIS5_EEEE4hashIS5_EEmRKT_.exit
@@ -311,7 +311,7 @@ bb.i:                                             ; preds = %_ZN5boost9unordered
   %i.er = and i64 %i.em, 4294967295
   %i.es = mul i64 %i.eo, %i.er
   %.mask.i.i25 = and i64 %i.eq, 4294967295
-  %i.et = tail call i64 @llvm.umulh.i64(i64 %.mask.i.i25, i64 %i.es)
+  %i.et = tail call noundef i64 @llvm.umulh.i64(i64 %i.es, i64 %.mask.i.i25)
   br label %bb.k
 
 bb.j:                                             ; preds = %_ZN5boost9unordered6detail5tableINS1_3setISaINS_9typeindex15ctti_type_indexEES5_NS_4hashIS5_EESt8equal_toIS5_EEEE7reserveEm.exit
@@ -676,7 +676,7 @@ bb.f:                                             ; preds = %_ZNK5boost9unordere
   %i.cv = and i64 %i.cq, 4294967295
   %i.cw = mul i64 %i.cs, %i.cv
   %.mask.i.i.i = and i64 %i.cu, 4294967295
-  %i.cx = call i64 @llvm.umulh.i64(i64 %.mask.i.i.i, i64 %i.cw)
+  %i.cx = call noundef i64 @llvm.umulh.i64(i64 %i.cw, i64 %.mask.i.i.i)
   br label %_ZNK5boost9unordered6detail20grouped_bucket_arrayINS1_6bucketINS1_4nodeINS_9typeindex15ctti_type_indexEPvEES7_EESaIS6_ENS1_15prime_fmod_sizeIvEEE8positionEm.exit.i
 
 bb.g:                                             ; preds = %_ZNK5boost9unordered6detail5tableINS1_3setISaINS_9typeindex15ctti_type_indexEES5_NS_4hashIS5_EESt8equal_toIS5_EEEE4hashIS5_EEmRKT_.exit.i
@@ -1079,7 +1079,7 @@ bb.e:                                             ; preds = %_ZNK5boost9unordere
   %i.cj = and i64 %i.ce, 4294967295
   %i.ck = mul i64 %i.cg, %i.cj
   %.mask.i.i = and i64 %i.ci, 4294967295
-  %i.cl = tail call i64 @llvm.umulh.i64(i64 %.mask.i.i, i64 %i.ck)
+  %i.cl = tail call noundef i64 @llvm.umulh.i64(i64 %i.ck, i64 %.mask.i.i)
   br label %_ZNK5boost9unordered6detail20grouped_bucket_arrayINS1_6bucketINS1_4nodeINS_9typeindex15ctti_type_indexEPvEES7_EESaIS6_ENS1_15prime_fmod_sizeIvEEE8positionEm.exit
 
 bb.f:                                             ; preds = %_ZNK5boost9unordered6detail5tableINS1_3setISaINS_9typeindex15ctti_type_indexEES5_NS_4hashIS5_EESt8equal_toIS5_EEEE4hashIS5_EEmRKT_.exit
@@ -1179,11 +1179,11 @@ _ZN5boost9unordered6detail5tableINS1_3setISaINS_9typeindex15ctti_type_indexEES5_
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.smin.i32(i32, i32) #16
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #17
-
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umulh.i64(i64, i64) #16
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
+declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immarg) #17
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #16
