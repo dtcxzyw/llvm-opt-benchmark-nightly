@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %.split, %._crit_edg
   br i1 %or.cond7.not, label %bb.x, label %.thread259
 
 bb.x:                                             ; preds = %bb.w
-  %i.df = load i8, ptr %6, align 8, !tbaa !277, !range !93, !noundef !94
+  %i.df = load i8, ptr %6, align 8, !tbaa !277, !range !93, !noundef !94 ; 2 uses
   %i.dg = trunc nuw i8 %i.df to i1                ; 2 uses
   br i1 %i.dg, label %.critedge186, label %bb.y
 
@@ -338,7 +338,11 @@ bb.ak:                                            ; preds = %bb.aj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #28, !noalias !657
   %i.ez = add nuw i64 %.sroa.5.034.i, 1           ; 2 uses
   %.not32.i = icmp eq i64 %i.ez, %i.ek
-  br i1 %.not32.i, label %.thread265, label %bb.ah
+  br i1 %.not32.i, label %.thread265.loopexit, label %bb.ah
+
+.thread265.loopexit:                              ; preds = %.critedge.i
+  %.pre307.pre = load i8, ptr %6, align 8, !tbaa !277, !range !93
+  br label %.thread265
 
 bb.al:                                            ; preds = %bb.ak, %bb.aj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #28, !noalias !657
@@ -351,9 +355,9 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   store i32 0, ptr %i.fc, align 2
   br label %_ZN7rocksdb6StatusD2Ev.exit
 
-.thread265:                                       ; preds = %.critedge.i, %bb.ag
-  %17 = load i8, ptr %6, align 8, !tbaa !277, !range !93, !noundef !94
-  %i.fd = trunc nuw i8 %17 to i1
+.thread265:                                       ; preds = %bb.ag, %.thread265.loopexit
+  %.pre307 = phi i8 [ %.pre307.pre, %.thread265.loopexit ], [ %i.df, %bb.ag ]
+  %i.fd = trunc nuw i8 %.pre307 to i1
   %i.fe = load ptr, ptr %i.cq, align 8, !tbaa !189 ; 4 uses
   %.sroa.0230.0292 = load ptr, ptr %i.fe, align 8, !tbaa !52 ; 3 uses
   %i.ff = icmp eq ptr %.sroa.0230.0292, %i.fe     ; 2 uses

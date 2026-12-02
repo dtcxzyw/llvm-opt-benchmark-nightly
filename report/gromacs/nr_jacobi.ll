@@ -204,7 +204,7 @@ define noundef i32 @_ZN9NR_Jacobi6eigsrtEPdPA4_d(ptr nofree noundef captures(non
 ._crit_edge:
   %i.a = load double, ptr %0, align 8, !tbaa !10  ; 3 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.c = load double, ptr %i.b, align 8, !tbaa !10 ; 2 uses
+  %i.c = load double, ptr %i.b, align 8, !tbaa !10 ; 3 uses
   %i.d = fcmp oge double %i.c, %i.a               ; 2 uses
   %.1 = select i1 %i.d, double %i.c, double %i.a  ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 16
@@ -248,15 +248,16 @@ define noundef i32 @_ZN9NR_Jacobi6eigsrtEPdPA4_d(ptr nofree noundef captures(non
   %i.ac = load double, ptr %i.ab, align 8, !tbaa !10
   store double %i.ac, ptr %i.z, align 8, !tbaa !10
   store double %i.aa, ptr %i.ab, align 8, !tbaa !10
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 8
+  %.pre = load double, ptr %.phi.trans.insert, align 8, !tbaa !10
   br label %._crit_edge.1
 
 ._crit_edge.1:                                    ; preds = %.loopexit.loopexit, %._crit_edge
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
-  %3 = load double, ptr %2, align 8, !tbaa !10    ; 3 uses
+  %2 = phi double [ %.pre, %.loopexit.loopexit ], [ %i.c, %._crit_edge ] ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.ae = load double, ptr %i.ad, align 8, !tbaa !10 ; 2 uses
-  %i.af = fcmp ult double %i.ae, %3               ; 3 uses
-  %.1.1 = select i1 %i.af, double %3, double %i.ae ; 2 uses
+  %i.ae = load double, ptr %i.ad, align 8, !tbaa !10 ; 3 uses
+  %i.af = fcmp ult double %i.ae, %2               ; 3 uses
+  %.1.1 = select i1 %i.af, double %2, double %i.ae ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.ah = load double, ptr %i.ag, align 8, !tbaa !10 ; 2 uses
   %i.ai = fcmp ult double %i.ah, %.1.1            ; 3 uses
@@ -265,11 +266,12 @@ define noundef i32 @_ZN9NR_Jacobi6eigsrtEPdPA4_d(ptr nofree noundef captures(non
 
 .loopexit.loopexit.1:                             ; preds = %._crit_edge.1
   %.1.1.1 = select i1 %i.ai, double %.1.1, double %i.ah
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.aj = select i1 %i.af, i64 1, i64 2
   %i.ak = select i1 %i.ai, i64 %i.aj, i64 3       ; 5 uses
   %i.al = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %i.ak
-  store double %3, ptr %i.al, align 8, !tbaa !10
-  store double %.1.1.1, ptr %2, align 8, !tbaa !10
+  store double %2, ptr %i.al, align 8, !tbaa !10
+  store double %.1.1.1, ptr %3, align 8, !tbaa !10
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   %i.an = load double, ptr %i.am, align 8, !tbaa !10
   %i.ao = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.ak ; 2 uses
@@ -297,20 +299,22 @@ define noundef i32 @_ZN9NR_Jacobi6eigsrtEPdPA4_d(ptr nofree noundef captures(non
   %i.be = load double, ptr %i.bd, align 8, !tbaa !10
   store double %i.be, ptr %i.bb, align 8, !tbaa !10
   store double %i.bc, ptr %i.bd, align 8, !tbaa !10
+  %.phi.trans.insert64 = getelementptr inbounds nuw i8, ptr %0, i64 16
+  %.pre65 = load double, ptr %.phi.trans.insert64, align 8, !tbaa !10
   br label %._crit_edge.2
 
 ._crit_edge.2:                                    ; preds = %.loopexit.loopexit.1, %._crit_edge.1
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %5 = load double, ptr %4, align 8, !tbaa !10    ; 2 uses
+  %4 = phi double [ %.pre65, %.loopexit.loopexit.1 ], [ %i.ae, %._crit_edge.1 ] ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bg = load double, ptr %i.bf, align 8, !tbaa !10 ; 2 uses
-  %i.bh = fcmp ult double %i.bg, %5
+  %i.bh = fcmp ult double %i.bg, %4
   br i1 %i.bh, label %.loopexit.3, label %.loopexit.loopexit.2
 
 .loopexit.loopexit.2:                             ; preds = %._crit_edge.2
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.bi = getelementptr inbounds nuw i8, ptr %0, i64 24
-  store double %5, ptr %i.bi, align 8, !tbaa !10
-  store double %i.bg, ptr %4, align 8, !tbaa !10
+  store double %4, ptr %i.bi, align 8, !tbaa !10
+  store double %i.bg, ptr %5, align 8, !tbaa !10
   %i.bj = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.bk = load <2 x double>, ptr %i.bj, align 8, !tbaa !10
   %i.bl = shufflevector <2 x double> %i.bk, <2 x double> poison, <2 x i32> <i32 1, i32 0>

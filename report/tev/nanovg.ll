@@ -205,21 +205,19 @@ bb.d:                                             ; preds = %bb.a
   %i.ab = fcmp olt float %i.aa, 4.000000e+00
   %i.ac = select i1 %i.ab, float %i.aa, float 4.000000e+00
   %i.ad = and i32 %.fr143, 120
-  %i.ae = fmul float %i.l, %i.ac                  ; 4 uses
+  %i.ae = fmul float %i.l, %i.ac                  ; 5 uses
   %i.af = fdiv float 1.000000e+00, %i.ae          ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 8872
   %i.ah = load ptr, ptr %i.ag, align 8, !tbaa !236 ; 5 uses
   %i.ai = getelementptr i8, ptr %i.f, i64 112
-  %i.aj = load float, ptr %i.ai, align 4, !tbaa !285
-  %i.ak = fmul float %i.ae, %i.aj                 ; 2 uses
+  %i.aj = load float, ptr %i.ai, align 4, !tbaa !285 ; 2 uses
+  %i.ak = fmul float %i.ae, %i.aj
   %i.al = getelementptr inbounds nuw i8, ptr %i.ah, i64 21100
   %i.am = load i32, ptr %i.al, align 4, !tbaa !148
   %i.an = getelementptr i8, ptr %i.f, i64 116
   %i.ao = load float, ptr %i.an, align 4, !tbaa !287
-  %8 = fmul float %i.ae, %i.ao
   %i.ap = getelementptr i8, ptr %i.f, i64 124
   %i.aq = load float, ptr %i.ap, align 4, !tbaa !286
-  %9 = fmul float %i.ae, %i.aq
   %i.ar = icmp slt i32 %i.p, 0
   br i1 %i.ar, label %nvgTextMetrics.exit, label %bb.e
 
@@ -255,14 +253,17 @@ nvgTextMetrics.exit:                              ; preds = %bb.d, %bb.e, %bb.f,
   %i.bj = fmul float %i.af, %.096                 ; 4 uses
   %i.bk = or disjoint i32 %i.ad, 1                ; 2 uses
   store i32 %i.bk, ptr %i.m, align 4, !tbaa !233
+  %8 = fmul float %i.ae, %i.aj
   %i.bl = sext i32 %i.am to i64
   %i.bm = getelementptr [24 x i8], ptr %i.ah, i64 %i.bl ; 5 uses
   %i.bn = getelementptr i8, ptr %i.bm, i64 20604
-  store float %i.ak, ptr %i.bn, align 4, !tbaa !150
+  store float %8, ptr %i.bn, align 4, !tbaa !150
+  %9 = fmul float %i.ae, %i.ao
   %i.bo = getelementptr i8, ptr %i.bm, i64 20616
-  store float %8, ptr %i.bo, align 4, !tbaa !163
+  store float %9, ptr %i.bo, align 4, !tbaa !163
+  %10 = fmul float %i.ae, %i.aq
   %i.bp = getelementptr i8, ptr %i.bm, i64 20612
-  store float %9, ptr %i.bp, align 4, !tbaa !164
+  store float %10, ptr %i.bp, align 4, !tbaa !164
   %i.bq = getelementptr i8, ptr %i.bm, i64 20600
   store i32 %i.bk, ptr %i.bq, align 4, !tbaa !153
   %i.br = getelementptr i8, ptr %i.bm, i64 20596

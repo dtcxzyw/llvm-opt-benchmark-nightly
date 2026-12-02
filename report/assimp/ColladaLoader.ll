@@ -205,7 +205,7 @@ define hidden noundef ptr @_ZN6Assimp13ColladaLoader10CreateMeshERKNS_13ColladaP
 bb.a:
   %i.a = alloca i64, align 8                      ; 6 uses
   %i.b = alloca i64, align 8                      ; 6 uses
-  %7 = alloca %"class.std::unique_ptr", align 8   ; 12 uses
+  %7 = alloca %"class.std::unique_ptr", align 8   ; 13 uses
   %8 = alloca %"class.std::vector.257", align 8   ; 10 uses
   %9 = alloca %"class.std::vector.262", align 8   ; 11 uses
   %10 = alloca %"class.__gnu_cxx::__normal_iterator.267", align 8 ; 6 uses
@@ -608,7 +608,7 @@ bb.dm:                                            ; preds = %._crit_edge910
   br i1 %i.sy, label %.lr.ph922, label %_ZNSt6vectorIP10aiAnimMeshSaIS1_EED2Ev.exit
 
 ._crit_edge923:                                   ; preds = %_ZNSt6vectorIP10aiAnimMeshSaIS1_EE9push_backERKS1_.exit
-  %i.sz = load ptr, ptr %7, align 8               ; 3 uses
+  %i.sz = load ptr, ptr %7, align 8
   %i.ta = getelementptr inbounds nuw i8, ptr %i.sz, i64 1280
   store i32 %i.nf, ptr %i.ta, align 8
   %i.tb = ptrtoint ptr %.sroa.12.1 to i64
@@ -741,10 +741,11 @@ bb.du:                                            ; preds = %.loopexit.split-lp6
   br i1 %.not.i.i.i514, label %.body, label %bb.dw
 
 bb.dv:                                            ; preds = %._crit_edge923
-  %i.up = getelementptr inbounds nuw i8, ptr %i.sz, i64 1272 ; 2 uses
+  %14 = load ptr, ptr %7, align 8                 ; 2 uses
+  %i.up = getelementptr inbounds nuw i8, ptr %14, i64 1272 ; 2 uses
   store ptr %i.th, ptr %i.up, align 8
   %i.uq = trunc i64 %i.te to i32
-  %i.ur = getelementptr inbounds nuw i8, ptr %i.sz, i64 1264
+  %i.ur = getelementptr inbounds nuw i8, ptr %14, i64 1264
   store i32 %i.uq, ptr %i.ur, align 8
   %.not957 = icmp eq ptr %.sroa.12.1, %.sroa.0576.1
   br i1 %.not957, label %._crit_edge930, label %.lr.ph929

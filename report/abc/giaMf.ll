@@ -205,7 +205,11 @@ Vec_IntPush.exit:                                 ; preds = %.lr.ph246.Vec_IntPu
   %i.fv = add nsw i32 %i.fu, 1                    ; 4 uses
   %i.fw = load i32, ptr %i.w, align 4, !tbaa !37  ; 3 uses
   %.not.i.not.i = icmp slt i32 %i.fu, %i.fw
-  br i1 %.not.i.not.i, label %Vec_IntSetEntry.exit, label %bb.v
+  br i1 %.not.i.not.i, label %._crit_edge.Vec_IntSetEntry.exit_crit_edge, label %bb.v
+
+._crit_edge.Vec_IntSetEntry.exit_crit_edge:       ; preds = %._crit_edge
+  %.val.i.pre = load ptr, ptr %i.cq, align 8, !tbaa !36
+  br label %Vec_IntSetEntry.exit
 
 bb.v:                                             ; preds = %._crit_edge
   %i.fx = load i32, ptr %i.u, align 8, !tbaa !35  ; 4 uses
@@ -264,7 +268,7 @@ Vec_IntGrow.exit.sink.split.i.i:                  ; preds = %bb.ad, %bb.ae, %bb.
   br label %._crit_edge.i.i
 
 ._crit_edge.i.i:                                  ; preds = %Vec_IntGrow.exit.sink.split.i.i, %bb.ab, %bb.aa, %bb.w
-  %i.gk = load ptr, ptr %i.cq, align 8, !tbaa !36
+  %i.gk = load ptr, ptr %i.cq, align 8, !tbaa !36 ; 2 uses
   %i.gl = sext i32 %i.fw to i64
   %i.gm = shl nsw i64 %i.gl, 2
   %scevgep.i.i = getelementptr i8, ptr %i.gk, i64 %i.gm
@@ -276,8 +280,8 @@ Vec_IntGrow.exit.sink.split.i.i:                  ; preds = %bb.ad, %bb.ae, %bb.
   store i32 %i.fv, ptr %i.w, align 4, !tbaa !37
   br label %Vec_IntSetEntry.exit
 
-Vec_IntSetEntry.exit:                             ; preds = %._crit_edge, %._crit_edge.i.i
-  %.val.i = load ptr, ptr %i.cq, align 8, !tbaa !36
+Vec_IntSetEntry.exit:                             ; preds = %._crit_edge.Vec_IntSetEntry.exit_crit_edge, %._crit_edge.i.i
+  %.val.i = phi ptr [ %.val.i.pre, %._crit_edge.Vec_IntSetEntry.exit_crit_edge ], [ %i.gk, %._crit_edge.i.i ]
   %i.gr = sext i32 %i.fu to i64
   %i.gs = getelementptr inbounds [4 x i8], ptr %.val.i, i64 %i.gr
   store i32 %.val134, ptr %i.gs, align 4, !tbaa !24

@@ -204,13 +204,14 @@ _ZNSt8functionIFvvEEC2EOS1_.exit.i:               ; preds = %bb.s
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #17
   %i.di = getelementptr inbounds nuw i8, ptr %7, i64 16
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.di, i8 0, i64 16, i1 false)
+  %.phi.trans.insert91 = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %6, ptr noundef nonnull align 8 dereferenceable(32) %4, i64 16, i1 false), !tbaa.struct !621
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, ptr noundef nonnull align 8 dereferenceable(16) %7, i64 16, i1 false)
   %i.dj = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %i.dk = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 3 uses
+  %i.dk = getelementptr inbounds nuw i8, ptr %4, i64 16
   %i.dl = getelementptr inbounds nuw i8, ptr %4, i64 24
-  %i.dm = load <2 x ptr>, ptr %i.dk, align 8, !tbaa !473
-  %i.dn = load ptr, ptr %i.dk, align 8, !tbaa !473 ; 2 uses
+  %i.dm = load <2 x ptr>, ptr %.phi.trans.insert91, align 8, !tbaa !473
+  %i.dn = load ptr, ptr %.phi.trans.insert91, align 8, !tbaa !473 ; 2 uses
   store ptr %i.dg, ptr %i.dk, align 8, !tbaa !473
   store <2 x ptr> %i.dm, ptr %i.dj, align 8, !tbaa !473
   store ptr %i.dh, ptr %i.dl, align 8, !tbaa !473

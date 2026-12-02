@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %._crit_edge
 
 .lr.ph.i56.preheader:                             ; preds = %bb.i
   %i.dw = getelementptr inbounds nuw i8, ptr %1, i64 56
-  %i.dx = load ptr, ptr %i.dw, align 8, !nonnull !50, !align !54 ; 3 uses
+  %i.dx = load ptr, ptr %i.dw, align 8, !nonnull !50, !align !54 ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !330)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #17, !noalias !330
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17, !noalias !330
@@ -279,11 +279,12 @@ bb.h:                                             ; preds = %._crit_edge
 "_ZZN6embree4sse217rtcBuildBVHMortonEPK17RTCBuildArgumentsENK3$_4clEPvPKSt4pairIS5_NS_4BBoxINS_6Vec3faEEEEm.exit": ; preds = %"_ZZN6embree4sse217rtcBuildBVHMortonEPK17RTCBuildArgumentsENK3$_4clEPvPKSt4pairIS5_NS_4BBoxINS_6Vec3faEEEEm.exit.unr-lcssa", %.lr.ph.i56.epil.preheader
   %.lcssa110 = phi <4 x float> [ %i.en, %"_ZZN6embree4sse217rtcBuildBVHMortonEPK17RTCBuildArgumentsENK3$_4clEPvPKSt4pairIS5_NS_4BBoxINS_6Vec3faEEEEm.exit.unr-lcssa" ], [ %i.ey, %.lr.ph.i56.epil.preheader ]
   %.lcssa = phi <4 x float> [ %i.eq, %"_ZZN6embree4sse217rtcBuildBVHMortonEPK17RTCBuildArgumentsENK3$_4clEPvPKSt4pairIS5_NS_4BBoxINS_6Vec3faEEEEm.exit.unr-lcssa" ], [ %i.fb, %.lr.ph.i56.epil.preheader ]
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.dx, i64 8
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !noalias !330
   %i.ff = load ptr, ptr %i.dx, align 8, !noalias !330, !nonnull !50, !align !54
   %i.fg = load ptr, ptr %i.ff, align 8, !noalias !330
-  %i.fh = getelementptr inbounds nuw i8, ptr %i.dx, i64 8 ; 2 uses
-  %11 = load ptr, ptr %i.fh, align 8, !noalias !330, !nonnull !50, !align !54
-  %i.fi = load ptr, ptr %11, align 8, !noalias !330
+  %i.fh = getelementptr inbounds nuw i8, ptr %i.dx, i64 8
+  %i.fi = load ptr, ptr %.pre, align 8, !noalias !330
   call void %i.fg(ptr noundef %i.ds, ptr noundef nonnull %i.b, i32 noundef %i.dr, ptr noundef %i.fi), !noalias !330, !inline_history !7
   %i.fj = getelementptr inbounds nuw i8, ptr %i.dx, i64 16
   %i.fk = load ptr, ptr %i.fj, align 8, !noalias !330, !nonnull !50, !align !54

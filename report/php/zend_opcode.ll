@@ -205,7 +205,7 @@ declare void @zend_hash_destroy(ptr noundef) local_unnamed_addr #1
 ; Function Attrs: nounwind uwtable
 define dso_local void @destroy_zend_class(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
 bb.a:
-  %i.a = load ptr, ptr %0, align 8, !tbaa !30     ; 62 uses
+  %i.a = load ptr, ptr %0, align 8, !tbaa !30     ; 61 uses
   %i.b = getelementptr inbounds nuw i8, ptr %i.a, i64 28 ; 3 uses
   %i.c = load i32, ptr %i.b, align 4, !tbaa !103  ; 4 uses
   %i.d = and i32 %i.c, 128
@@ -487,7 +487,7 @@ bb.ae:                                            ; preds = %zend_hash_release.e
   br i1 %.not284, label %.lr.ph409, label %bb.ak
 
 .lr.ph409:                                        ; preds = %bb.ae
-  %i.da = getelementptr inbounds nuw i8, ptr %i.a, i64 440 ; 2 uses
+  %i.da = getelementptr inbounds nuw i8, ptr %i.a, i64 440 ; 3 uses
   br label %bb.af
 
 bb.af:                                            ; preds = %.lr.ph409, %zend_string_release_ex.exit320
@@ -546,8 +546,7 @@ zend_string_release_ex.exit320:                   ; preds = %zend_string_release
   br i1 %i.dy, label %bb.af, label %._crit_edge410, !llvm.loop !155
 
 ._crit_edge410:                                   ; preds = %zend_string_release_ex.exit320
-  %1 = getelementptr inbounds nuw i8, ptr %i.a, i64 440
-  %i.dz = load ptr, ptr %1, align 8, !tbaa !30
+  %i.dz = load ptr, ptr %i.da, align 8, !tbaa !30
   tail call void @_efree(ptr noundef %i.dz) #13
   br label %bb.ak
 

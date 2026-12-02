@@ -204,7 +204,7 @@ bb.o:                                             ; preds = %_ZN17QArrayDataPoin
 
 _ZN7QStringD2Ev.exit.i23:                         ; preds = %bb.o, %_ZN17QArrayDataPointerIDsE5derefEv.exit.i.i.i21, %bb.n
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #49
-  %i.av = load ptr, ptr %1, align 8               ; 2 uses
+  %i.av = load ptr, ptr %1, align 8               ; 3 uses
   %i.aw = getelementptr i8, ptr %i.av, i64 48
   %i.ax = load i8, ptr %i.aw, align 8, !range !174, !noundef !175
   %i.ay = trunc nuw i8 %i.ax to i1
@@ -212,6 +212,7 @@ _ZN7QStringD2Ev.exit.i23:                         ; preds = %bb.o, %_ZN17QArrayD
 
 bb.p:                                             ; preds = %_ZN7QStringD2Ev.exit.i23
   %i.az = call noundef align 8 dereferenceable(16) ptr @_ZN11QTextStreamlsEc(ptr noundef align 8 dereferenceable_or_null(16) %i.av, i8 noundef signext 32) ; 0 uses
+  %.pre33 = load ptr, ptr %1, align 8
   br label %_ZN6QDebuglsEPKc.exit24
 
 bb.q:                                             ; preds = %.lr.ph.peel.next
@@ -236,7 +237,7 @@ _ZN7QStringD2Ev.exit5.i19:                        ; preds = %bb.r, %_ZN17QArrayD
   br label %common.resume
 
 _ZN6QDebuglsEPKc.exit24:                          ; preds = %bb.p, %_ZN7QStringD2Ev.exit.i23
-  %9 = load ptr, ptr %1, align 8                  ; 2 uses
+  %9 = phi ptr [ %i.av, %_ZN7QStringD2Ev.exit.i23 ], [ %.pre33, %bb.p ] ; 2 uses
   store ptr %9, ptr %7, align 8
   %i.bc = getelementptr i8, ptr %9, i64 40        ; 2 uses
   %i.bd = load i32, ptr %i.bc, align 8
@@ -639,12 +640,12 @@ bb.t:                                             ; preds = %bb.s
 
 ._crit_edge:                                      ; preds = %_ZNK8QCPRange8containsEd.exit.thread
   %i.dy = load ptr, ptr %i.g, align 8             ; 2 uses
-  %i.dz = getelementptr i8, ptr %i.dy, i64 24
-  %10 = load i64, ptr %i.dz, align 8
-  %i.ea = getelementptr i8, ptr %i.dy, i64 32
-  %11 = load i32, ptr %i.ea, align 8
-  %i.eb = trunc i64 %10 to i32
-  %i.ec = sub i32 %i.eb, %11
+  %i.dz = getelementptr i8, ptr %i.dy, i64 32
+  %.pre133 = load i32, ptr %i.dz, align 8
+  %i.ea = getelementptr i8, ptr %i.dy, i64 24
+  %.pre131 = load i64, ptr %i.ea, align 8
+  %i.eb = trunc i64 %.pre131 to i32
+  %i.ec = sub i32 %i.eb, %.pre133
   %.not42 = icmp eq i32 %.229, %i.ec
   br i1 %.not42, label %bb.ae, label %bb.aa
 
@@ -1047,12 +1048,12 @@ bb.t:                                             ; preds = %bb.s
 
 ._crit_edge:                                      ; preds = %_ZNK8QCPRange8containsEd.exit.thread
   %i.dy = load ptr, ptr %i.g, align 8             ; 2 uses
-  %i.dz = getelementptr i8, ptr %i.dy, i64 24
-  %10 = load i64, ptr %i.dz, align 8
-  %i.ea = getelementptr i8, ptr %i.dy, i64 32
-  %11 = load i32, ptr %i.ea, align 8
-  %i.eb = trunc i64 %10 to i32
-  %i.ec = sub i32 %i.eb, %11
+  %i.dz = getelementptr i8, ptr %i.dy, i64 32
+  %.pre133 = load i32, ptr %i.dz, align 8
+  %i.ea = getelementptr i8, ptr %i.dy, i64 24
+  %.pre131 = load i64, ptr %i.ea, align 8
+  %i.eb = trunc i64 %.pre131 to i32
+  %i.ec = sub i32 %i.eb, %.pre133
   %.not42 = icmp eq i32 %.229, %i.ec
   br i1 %.not42, label %bb.ae, label %bb.aa
 
@@ -1455,12 +1456,12 @@ bb.t:                                             ; preds = %bb.s
 
 ._crit_edge:                                      ; preds = %_ZNK8QCPRange8containsEd.exit.thread
   %i.dy = load ptr, ptr %i.g, align 8             ; 2 uses
-  %i.dz = getelementptr i8, ptr %i.dy, i64 24
-  %10 = load i64, ptr %i.dz, align 8
-  %i.ea = getelementptr i8, ptr %i.dy, i64 32
-  %11 = load i32, ptr %i.ea, align 8
-  %i.eb = trunc i64 %10 to i32
-  %i.ec = sub i32 %i.eb, %11
+  %i.dz = getelementptr i8, ptr %i.dy, i64 32
+  %.pre134 = load i32, ptr %i.dz, align 8
+  %i.ea = getelementptr i8, ptr %i.dy, i64 24
+  %.pre132 = load i64, ptr %i.ea, align 8
+  %i.eb = trunc i64 %.pre132 to i32
+  %i.ec = sub i32 %i.eb, %.pre134
   %.not42 = icmp eq i32 %.229, %i.ec
   br i1 %.not42, label %bb.ae, label %bb.aa
 

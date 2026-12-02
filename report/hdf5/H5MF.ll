@@ -197,13 +197,19 @@ select.unfold.thread:                             ; preds = %.critedge
   br label %bb.k
 
 bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f, %bb.e, %bb.d, %bb.c
-  %i.y = phi i32 [ %i.l, %bb.c ], [ %i.j, %bb.h ], [ %i.j, %bb.g ], [ %i.j, %bb.f ], [ %i.j, %bb.e ], [ %i.j, %bb.d ] ; 5 uses
+  %i.y = phi i32 [ %i.l, %bb.c ], [ %i.j, %bb.h ], [ %i.j, %bb.g ], [ %i.j, %bb.f ], [ %i.j, %bb.e ], [ %i.j, %bb.d ] ; 6 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 1880
-  %i.aa = load i32, ptr %i.z, align 4, !tbaa !14  ; 4 uses
+  %i.aa = load i32, ptr %i.z, align 4, !tbaa !14  ; 5 uses
   %i.ab = icmp eq i32 %i.aa, %i.y
-  br i1 %i.ab, label %select.unfold, label %.preheader.1
+  br i1 %i.ab, label %select.unfold, label %.preheader.preheader
 
-.preheader.1:                                     ; preds = %bb.i
+.preheader.preheader:                             ; preds = %bb.i
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 1872
+  %2 = load i32, ptr %1, align 4, !tbaa !14
+  %.not35 = icmp eq i32 %2, %i.y
+  br i1 %.not35, label %.preheader.1, label %select.unfold
+
+.preheader.1:                                     ; preds = %.preheader.preheader
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 1876
   %i.ad = load i32, ptr %i.ac, align 4, !tbaa !14
   %.not35.1 = icmp eq i32 %i.ad, %i.y
@@ -230,11 +236,11 @@ bb.j:                                             ; preds = %.preheader.5
   store i32 2, ptr %i.ak, align 8, !tbaa !14
   br label %bb.m
 
-select.unfold:                                    ; preds = %.preheader.1, %.preheader.4, %.preheader.5, %bb.i
-  %1 = phi i32 [ %i.y, %bb.i ], [ %i.aa, %.preheader.1 ], [ %i.aa, %.preheader.5 ], [ %i.aa, %.preheader.4 ]
+select.unfold:                                    ; preds = %.preheader.preheader, %.preheader.1, %.preheader.4, %.preheader.5, %bb.i
+  %3 = phi i32 [ %i.y, %bb.i ], [ %i.aa, %.preheader.preheader ], [ %i.aa, %.preheader.5 ], [ %i.aa, %.preheader.4 ], [ %i.aa, %.preheader.1 ]
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 1840
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %i.al, i8 0, i64 28, i1 false)
-  switch i32 %1, label %bb.m [
+  switch i32 %3, label %bb.m [
     i32 3, label %bb.k
     i32 0, label %bb.k
   ]

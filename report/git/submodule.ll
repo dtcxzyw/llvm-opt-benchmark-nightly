@@ -204,7 +204,7 @@ bb.a:
   %4 = alloca %struct.child_process, align 8      ; 12 uses
   %5 = alloca %struct.strbuf, align 8             ; 5 uses
   %i.a = alloca i32, align 4                      ; 3 uses
-  %6 = alloca %struct.string_list, align 8        ; 12 uses
+  %6 = alloca %struct.string_list, align 8        ; 13 uses
   %7 = alloca %struct.strvec, align 8             ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #18
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %6, i8 0, i64 40, i1 false)
@@ -336,15 +336,17 @@ bb.i:                                             ; preds = %submodule_needs_pus
   br i1 %i.bi, label %.lr.ph43, label %.critedge
 
 .critedge:                                        ; preds = %.thread, %.lr.ph
-  %.lcssa = phi ptr [ %i.m, %.lr.ph ], [ %i.bf, %.thread ] ; 2 uses
+  %.lcssa = phi ptr [ %i.m, %.lr.ph ], [ %i.bf, %.thread ] ; 3 uses
   %.not8.i = icmp eq ptr %.lcssa, null
   br i1 %.not8.i, label %free_submodules_data.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.critedge
   %i.bj = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
+  %8 = load ptr, ptr %6, align 8, !tbaa !75
   %i.bk = load i64, ptr %i.bj, align 8, !tbaa !76
-  %.not = icmp eq i64 %i.bk, 0
-  br i1 %.not, label %free_submodules_data.exit, label %.lr.ph32
+  %9 = getelementptr inbounds nuw [16 x i8], ptr %8, i64 %i.bk
+  %10 = icmp ult ptr %.lcssa, %9
+  br i1 %10, label %.lr.ph32, label %free_submodules_data.exit
 
 .lr.ph32:                                         ; preds = %.lr.ph.i, %.lr.ph32
   %.09.i31 = phi ptr [ %i.bq, %.lr.ph32 ], [ %.lcssa, %.lr.ph.i ] ; 2 uses

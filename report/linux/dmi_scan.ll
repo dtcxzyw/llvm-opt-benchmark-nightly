@@ -204,7 +204,7 @@ declare dso_local ptr @memremap(i64 noundef, i64 noundef, i64 noundef) local_unn
 define internal fastcc void @dmi_decode_table(ptr noundef nonnull %0, ptr nofree noundef readonly captures(none) %1, ptr noundef %2) unnamed_addr #6 align 16 prefalign(16) {
 .lr.ph54:
   %i.a = ptrtoint ptr %0 to i64                   ; 5 uses
-  %.pre66 = load i32, ptr @dmi_len, align 4       ; 2 uses
+  %.pre66 = load i32, ptr @dmi_len, align 4       ; 3 uses
   %.not3780 = icmp ult i32 %.pre66, 4
   br i1 %.not3780, label %.critedge, label %.lr.ph83
 
@@ -225,6 +225,7 @@ bb.a:                                             ; preds = %.lr.ph83, %.backedg
 
 bb.b:                                             ; preds = %bb.a
   %i.i = tail call i32 (ptr, ...) @_printk(ptr noundef @.str.28, i64 noundef %i.c, i32 noundef %.0335282) #17 ; 0 uses
+  %.pre67 = load i32, ptr @dmi_len, align 4
   br label %.critedge
 
 bb.c:                                             ; preds = %bb.a
@@ -268,7 +269,7 @@ bb.e:                                             ; preds = %bb.d
   br label %.critedge2
 
 .critedge2:                                       ; preds = %.critedge4, %bb.c, %bb.e
-  %i.y = phi i32 [ %.pre, %bb.e ], [ %i.e, %bb.c ], [ %i.e, %.critedge4 ] ; 2 uses
+  %i.y = phi i32 [ %.pre, %bb.e ], [ %i.e, %bb.c ], [ %i.e, %.critedge4 ] ; 5 uses
   %.146 = phi ptr [ %.149, %bb.e ], [ %i.k, %bb.c ], [ %scevgep65, %.critedge4 ]
   %i.z = getelementptr i8, ptr %.146, i64 2       ; 5 uses
   %i.aa = add i32 %.0335282, 1                    ; 2 uses
@@ -295,8 +296,8 @@ bb.g:                                             ; preds = %.critedge2
   br i1 %.not37, label %.critedge, label %bb.a
 
 .critedge:                                        ; preds = %bb.f, %bb.g, %.backedge, %.lr.ph54, %bb.b
+  %3 = phi i32 [ %.pre67, %bb.b ], [ %.pre66, %.lr.ph54 ], [ %i.y, %.backedge ], [ %i.y, %bb.g ], [ %i.y, %bb.f ]
   %.3 = phi ptr [ %.0325381, %bb.b ], [ %0, %.lr.ph54 ], [ %i.z, %.backedge ], [ %i.z, %bb.g ], [ %i.z, %bb.f ]
-  %3 = load i32, ptr @dmi_len, align 4
   %i.ah = zext i32 %3 to i64
   %i.ai = ptrtoint ptr %.3 to i64
   %i.aj = sub i64 %i.ai, %i.a                     ; 2 uses

@@ -205,11 +205,12 @@ bb.s:                                             ; preds = %bb.r
 
 .thread:                                          ; preds = %_ZN5NBitl8CDecoderI9CInBufferE8GetValueEj.exit, %bb.e, %bb.f, %bb.g, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r, %bb.s
   %.023.lcssa = phi i32 [ 16, %_ZN5NBitl8CDecoderI9CInBufferE8GetValueEj.exit ], [ 15, %bb.e ], [ 14, %bb.f ], [ 13, %bb.g ], [ 12, %bb.h ], [ 11, %bb.i ], [ 10, %bb.j ], [ 9, %bb.k ], [ 8, %bb.l ], [ 7, %bb.m ], [ 6, %bb.n ], [ 5, %bb.o ], [ 4, %bb.p ], [ 3, %bb.q ], [ 2, %bb.r ], [ 1, %bb.s ] ; 5 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 60
+  %.pre = load i32, ptr %.phi.trans.insert, align 4, !tbaa !37
   %i.cf = add nuw nsw i32 %i.ad, %.023.lcssa
   store i32 %i.cf, ptr %1, align 8, !tbaa !31
-  %i.cg = getelementptr inbounds nuw i8, ptr %1, i64 60 ; 2 uses
-  %2 = load i32, ptr %i.cg, align 4, !tbaa !37
-  %i.ch = lshr i32 %2, %.023.lcssa
+  %i.cg = getelementptr inbounds nuw i8, ptr %1, i64 60
+  %i.ch = lshr i32 %.pre, %.023.lcssa
   store i32 %i.ch, ptr %i.cg, align 4, !tbaa !37
   %i.ci = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.cj = zext nneg i32 %.023.lcssa to i64

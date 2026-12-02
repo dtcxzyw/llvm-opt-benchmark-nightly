@@ -204,7 +204,7 @@ _ZN4llvh23SmallVectorTemplateBaseIjLb1EE9push_backERKj.exit: ; preds = %.thread,
   br label %_ZNSt3setIjSt4lessIjESaIjEE6insertERKj.exit
 
 .lr.ph:                                           ; preds = %bb.j
-  %i.au = getelementptr inbounds nuw i8, ptr %0, i64 64
+  %i.au = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 72
   br label %bb.l
@@ -290,10 +290,9 @@ _ZNSt3setIjSt4lessIjESaIjEE6insertERKj.exit41:    ; preds = %bb.o, %_ZNSt8_Rb_tr
   br i1 %.not.i17, label %._crit_edge, label %bb.l, !llvm.loop !474
 
 ._crit_edge:                                      ; preds = %_ZNSt3setIjSt4lessIjESaIjEE6insertERKj.exit41
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 64
+  %.02022.i.i.i42.pre = load ptr, ptr %i.au, align 8, !tbaa !359 ; 2 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
-  %.02022.i.i.i42 = load ptr, ptr %2, align 8, !tbaa !359 ; 2 uses
-  %.not23.i.i.i43 = icmp eq ptr %.02022.i.i.i42, null
+  %.not23.i.i.i43 = icmp eq ptr %.02022.i.i.i42.pre, null
   br i1 %.not23.i.i.i43, label %._crit_edge.thread.i.i.i60, label %.lr.ph.i.i.i44
 
 .lr.ph.i.i.i44:                                   ; preds = %._crit_edge
@@ -301,7 +300,7 @@ _ZNSt3setIjSt4lessIjESaIjEE6insertERKj.exit41:    ; preds = %bb.o, %_ZNSt8_Rb_tr
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.q, %.lr.ph.i.i.i44
-  %.02024.i.i.i45 = phi ptr [ %.02022.i.i.i42, %.lr.ph.i.i.i44 ], [ %.020.i.i.i48, %bb.q ] ; 4 uses
+  %.02024.i.i.i45 = phi ptr [ %.02022.i.i.i42.pre, %.lr.ph.i.i.i44 ], [ %.020.i.i.i48, %bb.q ] ; 4 uses
   %i.cb = getelementptr inbounds nuw i8, ptr %.02024.i.i.i45, i64 32
   %i.cc = load i32, ptr %i.cb, align 4, !tbaa !7  ; 2 uses
   %i.cd = icmp ult i32 %i.ca, %i.cc               ; 2 uses

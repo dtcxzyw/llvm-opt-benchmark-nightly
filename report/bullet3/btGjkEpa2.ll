@@ -204,14 +204,14 @@ define linkonce_odr dso_local noundef float @_ZN12gjkepa2_impl3GJK13projectorigi
 bb.a:
   %i.a = alloca [3 x float], align 8              ; 10 uses
   %i.b = alloca i32, align 4                      ; 9 uses
-  %i.c = load float, ptr %3, align 4, !tbaa !29   ; 4 uses
+  %i.c = load float, ptr %3, align 4, !tbaa !29   ; 5 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 2 uses
   %i.e = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 6 uses
-  %i.f = load float, ptr %i.e, align 4, !tbaa !29 ; 4 uses
+  %i.f = load float, ptr %i.e, align 4, !tbaa !29 ; 5 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.h = load float, ptr %i.g, align 4, !tbaa !29 ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 6 uses
-  %i.j = load float, ptr %i.i, align 4, !tbaa !29 ; 4 uses
+  %i.j = load float, ptr %i.i, align 4, !tbaa !29 ; 5 uses
   %i.k = fsub float %i.h, %i.j                    ; 5 uses
   %i.l = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 3 uses
@@ -321,9 +321,15 @@ bb.c:                                             ; preds = %bb.b
   store float 0.000000e+00, ptr %i.cy, align 4, !tbaa !29
   %i.cz = load float, ptr %i.ch, align 8, !tbaa !29
   store float %i.cz, ptr %i.ci, align 4, !tbaa !29
+  %.pre = load float, ptr %3, align 4, !tbaa !29
+  %.pre145 = load float, ptr %i.e, align 4, !tbaa !29
+  %.pre146 = load float, ptr %i.i, align 4, !tbaa !29
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
+  %6 = phi float [ %i.j, %bb.b ], [ %.pre146, %bb.c ]
+  %7 = phi float [ %i.f, %bb.b ], [ %.pre145, %bb.c ]
+  %8 = phi float [ %i.c, %bb.b ], [ %.pre, %bb.c ]
   %.2 = phi float [ -1.000000e+00, %bb.b ], [ %i.cr, %bb.c ] ; 4 uses
   %i.da = fneg float %i.ai
   %i.db = fmul float %i.o, %i.da
@@ -334,12 +340,9 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   %i.dg = fneg float %i.ag
   %i.dh = fmul float %i.ad, %i.dg
   %i.di = call float @llvm.fmuladd.f32(float %i.ab, float %i.ai, float %i.dh)
-  %6 = load float, ptr %3, align 4, !tbaa !29
-  %7 = load float, ptr %i.e, align 4, !tbaa !29
   %i.dj = fmul float %7, %i.df
-  %i.dk = call float @llvm.fmuladd.f32(float %6, float %i.dc, float %i.dj)
-  %8 = load float, ptr %i.i, align 4, !tbaa !29
-  %i.dl = call noundef float @llvm.fmuladd.f32(float %8, float %i.di, float %i.dk)
+  %i.dk = call float @llvm.fmuladd.f32(float %8, float %i.dc, float %i.dj)
+  %i.dl = call noundef float @llvm.fmuladd.f32(float %6, float %i.di, float %i.dk)
   %i.dm = fmul float %i.cc, %i.dl
   %i.dn = fcmp ogt float %i.dm, 0.000000e+00
   br i1 %i.dn, label %bb.e, label %bb.g

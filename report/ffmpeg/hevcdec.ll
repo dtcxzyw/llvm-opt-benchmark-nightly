@@ -205,11 +205,11 @@ bb.cm:                                            ; preds = %bb.cl
 bb.cn:                                            ; preds = %bb.cm, %bb.cl
   %i.nf = load i32, ptr %i.bm, align 4, !tbaa !180
   %i.ng = icmp eq i32 %i.nf, 2
+  %.pre46 = load i32, ptr %i.dc, align 4, !tbaa !268 ; 2 uses
   br i1 %i.ng, label %.peel.next, label %.preheader.i.preheader
 
 .peel.next:                                       ; preds = %bb.cn
-  %14 = load i32, ptr %i.dc, align 4, !tbaa !268
-  %i.nh = icmp eq i32 %14, 1
+  %i.nh = icmp eq i32 %.pre46, 1
   br i1 %i.nh, label %bb.co, label %bb.cp
 
 bb.co:                                            ; preds = %.peel.next
@@ -223,17 +223,21 @@ bb.co:                                            ; preds = %.peel.next
 
 bb.cp:                                            ; preds = %bb.co, %.peel.next
   %.not417.i = icmp eq i32 %i.er, 0
-  br i1 %.not417.i, label %.preheader.i.preheader, label %bb.cq
+  br i1 %.not417.i, label %.preheader.i.preheader.loopexit, label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cp
   %i.nm = shl nuw nsw i32 1, %11
   %i.nn = add nsw i32 %i.nm, %7
   tail call void @ff_hevc_hls_residual_coding(ptr noundef nonnull %0, ptr noundef nonnull %2, i32 noundef %6, i32 noundef %i.nn, i32 noundef %11, i32 noundef %.0386.i, i32 noundef 1) #15
+  br label %.preheader.i.preheader.loopexit
+
+.preheader.i.preheader.loopexit:                  ; preds = %bb.cp, %bb.cq
+  %.pre45 = load i32, ptr %i.dc, align 4, !tbaa !268
   br label %.preheader.i.preheader
 
-.preheader.i.preheader:                           ; preds = %bb.cq, %bb.cp, %bb.cn
-  %15 = load i32, ptr %i.dc, align 4, !tbaa !268
-  %i.no = icmp eq i32 %15, 1
+.preheader.i.preheader:                           ; preds = %.preheader.i.preheader.loopexit, %bb.cn
+  %14 = phi i32 [ %.pre45, %.preheader.i.preheader.loopexit ], [ %.pre46, %bb.cn ]
+  %i.no = icmp eq i32 %14, 1
   br i1 %i.no, label %bb.cr, label %bb.cs
 
 bb.cr:                                            ; preds = %.preheader.i.preheader

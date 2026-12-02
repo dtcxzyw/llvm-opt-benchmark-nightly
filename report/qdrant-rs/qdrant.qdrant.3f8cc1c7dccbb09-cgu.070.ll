@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.di)
   store ptr @12, ptr %i.di, align 8, !captures !687
   store i64 7, ptr %i.dm, align 8
-  %i.dr = load i64, ptr %i.dj, align 8, !range !5, !noundef !6 ; 2 uses
+  %i.dr = load i64, ptr %i.dj, align 8, !range !5, !noundef !6 ; 3 uses
   %.not132 = icmp ne i64 %i.dr, -1
   %i.ds = getelementptr inbounds nuw i8, ptr %0, i64 1336
   %i.dt = load i64, ptr %i.ds, align 8
@@ -215,16 +215,16 @@ bb.a:
 
 _RNvMs8_NtNtNtCskKLDkoKarTP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitTReRINtNtBb_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEEEE4nextCsl8OoimOLbh_6qdrant.exit.thread: ; preds = %bb.in, %bb.io, %bb.ip
   call void @llvm.lifetime.end.p0(ptr nonnull %i.di)
-  %.not127 = icmp eq i64 %i.dr, -1                ; 5 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %0, i64 1336
   %i.dw = load i64, ptr %i.dv, align 8
-  %i.dx = icmp eq i64 %i.dw, 0
-  %.sroa.3.0 = select i1 %.not127, i1 true, i1 %i.dx
-  %.pre149 = load i64, ptr %i.dk, align 8, !range !5 ; 2 uses
+  %i.dx = icmp eq i64 %i.dr, -1                   ; 4 uses
+  %1 = icmp eq i64 %i.dw, 0
+  %.sroa.3.0 = select i1 %i.dx, i1 true, i1 %1
   br i1 %.sroa.3.0, label %bb.b, label %.split.preheader.i.i.i.i
 
 bb.b:                                             ; preds = %_RNvMs8_NtNtNtCskKLDkoKarTP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitTReRINtNtBb_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEEEE4nextCsl8OoimOLbh_6qdrant.exit.thread
-  %.not128 = icmp eq i64 %.pre149, -1
+  %2 = load i64, ptr %i.dk, align 8, !range !5, !noundef !6 ; 2 uses
+  %.not128 = icmp eq i64 %2, -1
   %i.dy = getelementptr inbounds nuw i8, ptr %0, i64 1360
   %i.dz = load i64, ptr %i.dy, align 8
   %i.ea = icmp eq i64 %i.dz, 0
@@ -232,10 +232,11 @@ bb.b:                                             ; preds = %_RNvMs8_NtNtNtCskKL
   br label %.split.preheader.i.i.i.i
 
 .split.preheader.i.i.i.i:                         ; preds = %bb.b, %_RNvMs8_NtNtNtCskKLDkoKarTP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitTReRINtNtBb_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEEEE4nextCsl8OoimOLbh_6qdrant.exit.thread
+  %3 = phi i64 [ %2, %bb.b ], [ %i.pd, %_RNvMs8_NtNtNtCskKLDkoKarTP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitTReRINtNtBb_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEEEE4nextCsl8OoimOLbh_6qdrant.exit.thread ] ; 2 uses
   %.sroa.013.0 = phi i1 [ %.sroa.318.0, %bb.b ], [ false, %_RNvMs8_NtNtNtCskKLDkoKarTP_4core5array4iter10iter_innerINtB5_15PolymorphicIterSINtNtNtBb_3mem12maybe_uninit11MaybeUninitTReRINtNtBb_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEEEE4nextCsl8OoimOLbh_6qdrant.exit.thread ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.df)
-  %. = select i1 %.not127, ptr null, ptr %i.dj
-  %.not130 = icmp eq i64 %.pre149, -1             ; 2 uses
+  %. = select i1 %i.dx, ptr null, ptr %i.dj
+  %.not130 = icmp eq i64 %3, -1
   %.sroa.028.0 = select i1 %.not130, ptr null, ptr %i.dk
   store i64 1, ptr %i.df, align 8
   %.sroa.0105.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.df, i64 16
@@ -250,12 +251,13 @@ bb.b:                                             ; preds = %_RNvMs8_NtNtNtCskKL
   store i64 0, ptr %.sroa.6108.0..sroa_idx, align 8
   call void @llvm.experimental.noalias.scope.decl(metadata !688)
   call void @llvm.experimental.noalias.scope.decl(metadata !689)
-  %brmerge.not = select i1 %.not127, i1 %.not130, i1 false
+  %4 = and i64 %3, %i.dr
+  %brmerge.not = icmp eq i64 %4, -1
   br i1 %brmerge.not, label %_RINvYINtNtNtNtCskKLDkoKarTP_4core4iter8adapters3map3MapINtNtB8_7flatten7FlattenINtNtNtBc_5array4iter8IntoIterINtNtBc_6option6OptionRNtNtCsexYYUdYSQU6_5alloc6string6StringEKj2_EENCNvMs1_NtCsl8OoimOLbh_6qdrant8settingsNtB2X_8Settings17validate_and_warn0ENtNtNtBa_6traits8iterator8Iterator6reduceNvYjNtNtBc_3cmp3Ord3minEB2Z_.exit, label %bb.c
 
 bb.c:                                             ; preds = %.split.preheader.i.i.i.i
-  %.mux158 = select i1 %.not127, ptr %i.dk, ptr %i.dj
-  %.mux = select i1 %.not127, i64 2, i64 1
+  %.mux158 = select i1 %i.dx, ptr %i.dk, ptr %i.dj
+  %.mux = select i1 %i.dx, i64 2, i64 1
   %.sroa.0105.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.df, i64 8
   store i64 %.mux, ptr %.sroa.0105.sroa.4.0..sroa_idx, align 8, !alias.scope !690
   %i.eb = getelementptr i8, ptr %.mux158, i64 16
@@ -658,7 +660,7 @@ bb.ik:                                            ; preds = %bb.iq, %bb.ir, %bb.
   call void @llvm.lifetime.start.p0(ptr nonnull %i.di)
   store ptr @13, ptr %i.di, align 8, !captures !687
   store i64 11, ptr %i.dm, align 8
-  %i.pd = load i64, ptr %i.dk, align 8, !range !5, !noundef !6
+  %i.pd = load i64, ptr %i.dk, align 8, !range !5, !noundef !6 ; 2 uses
   %.not132.1 = icmp ne i64 %i.pd, -1
   %i.pe = getelementptr inbounds nuw i8, ptr %0, i64 1360
   %i.pf = load i64, ptr %i.pe, align 8

@@ -202,10 +202,10 @@ _ZNK2v88internal8compiler4Node4Uses14const_iteratordeEv.exit284: ; preds = %.lr.
   %i.nx = phi ptr [ %i.nw, %bb.bm ], [ %i.nu, %.lr.ph438 ] ; 13 uses
   %i.ny = load ptr, ptr %i.nx, align 8            ; 2 uses
   %i.nz = getelementptr inbounds nuw i8, ptr %i.ny, i64 16
-  %i.oa = load i16, ptr %i.nz, align 8            ; 2 uses
+  %i.oa = load i16, ptr %i.nz, align 8            ; 3 uses
   %i.ob = and i16 %i.oa, -2
   %i.oc = icmp eq i16 %i.ob, 36
-  br i1 %i.oc, label %bb.bn, label %.loopexit376.a
+  br i1 %i.oc, label %bb.bn, label %.loopexit376
 
 bb.bn:                                            ; preds = %_ZNK2v88internal8compiler4Node4Uses14const_iteratordeEv.exit284
   %i.od = icmp eq i16 %i.oa, 36
@@ -457,15 +457,19 @@ bb.cc:                                            ; preds = %.lr.ph432, %bb.cc
   %i.sd = icmp samesign ult i32 %i.sc, %.sroa.speculated
   br i1 %i.sd, label %bb.cc, label %.loopexit376.a, !llvm.loop !25
 
-.loopexit376.a:                                   ; preds = %bb.cc, %_ZNK2v88internal8compiler4Node4Uses14const_iteratordeEv.exit284
+.loopexit376.a:                                   ; preds = %bb.cc
   %i.se = load ptr, ptr %i.nx, align 8
   %i.sf = getelementptr inbounds nuw i8, ptr %i.se, i64 16
   %i.sg = load i16, ptr %i.sf, align 8
-  %.not521 = icmp eq i16 %i.sg, 53
-  br i1 %.not521, label %.lr.ph434, label %.loopexit
+  br label %.loopexit376
 
-.lr.ph434:                                        ; preds = %.loopexit376.a, %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329
-  %.0433 = phi i32 [ %i.ta, %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329 ], [ 0, %.loopexit376.a ] ; 2 uses
+.loopexit376:                                     ; preds = %.loopexit376.a, %_ZNK2v88internal8compiler4Node4Uses14const_iteratordeEv.exit284
+  %10 = phi i16 [ %i.oa, %_ZNK2v88internal8compiler4Node4Uses14const_iteratordeEv.exit284 ], [ %i.sg, %.loopexit376.a ]
+  %.not523 = icmp eq i16 %10, 53
+  br i1 %.not523, label %.lr.ph434, label %.loopexit
+
+.lr.ph434:                                        ; preds = %.loopexit376, %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329
+  %.0433 = phi i32 [ %i.ta, %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329 ], [ 0, %.loopexit376 ] ; 2 uses
   %i.sh = call noundef ptr @_ZN2v88internal8compiler10NodeCopier3mapEPNS1_4NodeEj(ptr noundef nonnull align 8 dereferenceable(20) %9, ptr noundef nonnull %i.nx, i32 noundef %.0433) #7 ; 3 uses
   %i.si = getelementptr inbounds nuw i8, ptr %i.sh, i64 20
   %i.sj = load i32, ptr %i.si, align 4
@@ -514,7 +518,7 @@ _ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329: ; preds = %_ZN2v88int
   %i.tb = icmp samesign ult i32 %i.ta, %.sroa.speculated
   br i1 %i.tb, label %.lr.ph434, label %.loopexit, !llvm.loop !26
 
-.loopexit:                                        ; preds = %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329, %.loopexit376.a
+.loopexit:                                        ; preds = %_ZN2v88internal8compiler4Node12ReplaceInputEiPS2_.exit329, %.loopexit376
   %.sroa.0330.0 = load ptr, ptr %.sroa.0330.0437, align 8 ; 2 uses
   %.not370 = icmp eq ptr %.sroa.0330.0, null
   br i1 %.not370, label %._crit_edge439, label %.lr.ph438

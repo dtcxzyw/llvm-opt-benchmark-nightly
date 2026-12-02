@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.preheader108, %bb.
 skip_slashes.exit.preheader:                      ; preds = %bb.b
   %.not81 = icmp eq ptr %2, null
   %i.y = ptrtoint ptr %.057.lcssa to i64
-  br i1 %.not81, label %skip_slashes.exit.us.outer, label %skip_slashes.exit
+  br i1 %.not81, label %skip_slashes.exit.us.outer, label %skip_slashes.exit.outer
 
 skip_slashes.exit.us.outer.backedge:              ; preds = %.preheader.us.preheader, %.preheader.us, %.lr.ph118.us
   %.ph.be = phi i8 [ %i.av, %.lr.ph118.us ], [ %.pr.us137, %.preheader.us ], [ %.pr.us137, %.preheader.us.preheader ]
@@ -316,24 +316,17 @@ bb.j:                                             ; preds = %bb.i
   %.not106.us = icmp eq i8 %i.av, 47
   br i1 %.not106.us, label %.lr.ph118.us, label %skip_slashes.exit.us.outer.backedge, !llvm.loop !4
 
-thread-pre-split:                                 ; preds = %bb.m, %.lr.ph118, %.critedge2, %bb.s
-  %.562.ph = phi ptr [ %.461.lcssa, %.critedge2 ], [ %.461.lcssa, %bb.s ], [ %i.bl, %.lr.ph118 ], [ %.158, %bb.m ]
-  %.7.ph = phi ptr [ %.6, %.critedge2 ], [ %.6, %bb.s ], [ %.4117, %.lr.ph118 ], [ %.0.i84, %bb.m ] ; 2 uses
-  %.pr = load i8, ptr %.7.ph, align 1, !tbaa !17
-  br label %skip_slashes.exit
-
-skip_slashes.exit:                                ; preds = %skip_slashes.exit.preheader, %thread-pre-split
-  %i.aw = phi i8 [ %.pr, %thread-pre-split ], [ %i.w, %skip_slashes.exit.preheader ]
-  %.158 = phi ptr [ %.562.ph, %thread-pre-split ], [ %.057.lcssa, %skip_slashes.exit.preheader ] ; 3 uses
-  %.155 = phi ptr [ %.7.ph, %thread-pre-split ], [ %.0.i, %skip_slashes.exit.preheader ] ; 7 uses
+skip_slashes.exit:                                ; preds = %bb.m, %skip_slashes.exit.outer
+  %i.aw = phi i8 [ %.ph225, %skip_slashes.exit.outer ], [ %i.bb, %bb.m ]
+  %.155 = phi ptr [ %.155.ph, %skip_slashes.exit.outer ], [ %.0.i84, %bb.m ] ; 8 uses
   %i.ax = icmp eq i8 %i.aw, 46
   br i1 %i.ax, label %bb.k, label %.preheader204
 
 bb.k:                                             ; preds = %skip_slashes.exit
-  %i.ay = getelementptr inbounds nuw i8, ptr %.155, i64 1 ; 2 uses
+  %i.ay = getelementptr inbounds nuw i8, ptr %.155, i64 1
   %i.az = load i8, ptr %i.ay, align 1, !tbaa !17
-  switch i8 %i.az, label %.fold.split [
-    i8 0, label %.preheader204
+  switch i8 %i.az, label %.preheader204 [
+    i8 0, label %.fold.split
     i8 47, label %bb.l
     i8 46, label %bb.n
   ]
@@ -344,14 +337,14 @@ bb.l:                                             ; preds = %bb.k
 
 bb.m:                                             ; preds = %bb.m, %bb.l
   %.0.i84 = phi ptr [ %i.ba, %bb.l ], [ %i.bc, %bb.m ] ; 3 uses
-  %i.bb = load i8, ptr %.0.i84, align 1, !tbaa !17
+  %i.bb = load i8, ptr %.0.i84, align 1, !tbaa !17 ; 2 uses
   %.not.i85 = icmp eq i8 %i.bb, 47
   %i.bc = getelementptr inbounds nuw i8, ptr %.0.i84, i64 1
-  br i1 %.not.i85, label %bb.m, label %thread-pre-split, !llvm.loop !1
+  br i1 %.not.i85, label %bb.m, label %skip_slashes.exit, !llvm.loop !1
 
 bb.n:                                             ; preds = %bb.k
   %i.bd = getelementptr inbounds nuw i8, ptr %.155, i64 2 ; 2 uses
-  %i.be = load i8, ptr %i.bd, align 1, !tbaa !17
+  %i.be = load i8, ptr %i.bd, align 1, !tbaa !17  ; 2 uses
   switch i8 %i.be, label %.preheader204 [
     i8 0, label %skip_slashes.exit89
     i8 47, label %bb.o
@@ -363,20 +356,21 @@ bb.o:                                             ; preds = %bb.n
 
 bb.p:                                             ; preds = %bb.p, %bb.o
   %.0.i87 = phi ptr [ %i.bf, %bb.o ], [ %i.bh, %bb.p ] ; 3 uses
-  %i.bg = load i8, ptr %.0.i87, align 1, !tbaa !17
+  %i.bg = load i8, ptr %.0.i87, align 1, !tbaa !17 ; 2 uses
   %.not.i88 = icmp eq i8 %i.bg, 47
   %i.bh = getelementptr inbounds nuw i8, ptr %.0.i87, i64 1
   br i1 %.not.i88, label %bb.p, label %skip_slashes.exit89, !llvm.loop !1
 
 .fold.split:                                      ; preds = %bb.k
+  %3 = getelementptr inbounds nuw i8, ptr %.155, i64 1
   br label %.preheader204
 
-.preheader204:                                    ; preds = %bb.n, %bb.k, %.fold.split, %skip_slashes.exit
-  %.3.ph = phi ptr [ %.155, %skip_slashes.exit ], [ %.155, %.fold.split ], [ %i.ay, %bb.k ], [ %.155, %bb.n ]
+.preheader204:                                    ; preds = %.fold.split, %skip_slashes.exit, %bb.k, %bb.n
+  %.3.ph = phi ptr [ %.155, %bb.n ], [ %.155, %bb.k ], [ %3, %.fold.split ], [ %.155, %skip_slashes.exit ]
   br label %bb.q
 
 bb.q:                                             ; preds = %.preheader204, %bb.r
-  %.259 = phi ptr [ %i.bk, %bb.r ], [ %.158, %.preheader204 ] ; 5 uses
+  %.259 = phi ptr [ %i.bk, %bb.r ], [ %.158.ph, %.preheader204 ] ; 5 uses
   %.3 = phi ptr [ %i.bi, %bb.r ], [ %.3.ph, %.preheader204 ] ; 2 uses
   %i.bi = getelementptr inbounds nuw i8, ptr %.3, i64 1 ; 2 uses
   %i.bj = load i8, ptr %.3, align 1, !tbaa !17    ; 2 uses
@@ -398,13 +392,14 @@ bb.r:                                             ; preds = %bb.q
 .lr.ph118:                                        ; preds = %.lr.ph118.preheader, %.lr.ph118
   %.4117 = phi ptr [ %i.bm, %.lr.ph118 ], [ %i.bi, %.lr.ph118.preheader ] ; 3 uses
   %i.bm = getelementptr inbounds nuw i8, ptr %.4117, i64 1
-  %i.bn = load i8, ptr %.4117, align 1, !tbaa !17
+  %i.bn = load i8, ptr %.4117, align 1, !tbaa !17 ; 2 uses
   %.not106 = icmp eq i8 %i.bn, 47
-  br i1 %.not106, label %.lr.ph118, label %thread-pre-split, !llvm.loop !4
+  br i1 %.not106, label %.lr.ph118, label %skip_slashes.exit.outer.backedge, !llvm.loop !4
 
 skip_slashes.exit89:                              ; preds = %bb.p, %bb.n
-  %.6 = phi ptr [ %i.bd, %bb.n ], [ %.0.i87, %bb.p ] ; 2 uses
-  %i.bo = getelementptr inbounds i8, ptr %.158, i64 -1 ; 2 uses
+  %.pr140 = phi i8 [ %i.be, %bb.n ], [ %i.bg, %bb.p ]
+  %.6 = phi ptr [ %i.bd, %bb.n ], [ %.0.i87, %bb.p ] ; 3 uses
+  %i.bo = getelementptr inbounds i8, ptr %.158.ph, i64 -1 ; 2 uses
   %.not79 = icmp ugt ptr %i.bo, %.057.lcssa
   br i1 %.not79, label %.preheader.preheader, label %skip_slashes.exit86
 
@@ -426,12 +421,25 @@ skip_slashes.exit89:                              ; preds = %bb.p, %bb.n
   %i.bu = ptrtoint ptr %.461.lcssa to i64
   %i.bv = sub i64 %i.bu, %i.y                     ; 2 uses
   %i.bw = icmp slt i64 %i.bv, %i.bt
-  br i1 %i.bw, label %bb.s, label %thread-pre-split
+  br i1 %i.bw, label %bb.s, label %skip_slashes.exit.outer.backedge
+
+skip_slashes.exit.outer.backedge:                 ; preds = %.lr.ph118, %.critedge2, %bb.s
+  %.ph225.be = phi i8 [ %.pr140, %.critedge2 ], [ %.pr.pre, %bb.s ], [ %i.bn, %.lr.ph118 ]
+  %.158.ph.be = phi ptr [ %.461.lcssa, %.critedge2 ], [ %.461.lcssa, %bb.s ], [ %i.bl, %.lr.ph118 ]
+  %.155.ph.be = phi ptr [ %.6, %.critedge2 ], [ %.6, %bb.s ], [ %.4117, %.lr.ph118 ]
+  br label %skip_slashes.exit.outer
+
+skip_slashes.exit.outer:                          ; preds = %skip_slashes.exit.preheader, %skip_slashes.exit.outer.backedge
+  %.ph225 = phi i8 [ %.ph225.be, %skip_slashes.exit.outer.backedge ], [ %i.w, %skip_slashes.exit.preheader ]
+  %.158.ph = phi ptr [ %.158.ph.be, %skip_slashes.exit.outer.backedge ], [ %.057.lcssa, %skip_slashes.exit.preheader ] ; 2 uses
+  %.155.ph = phi ptr [ %.155.ph.be, %skip_slashes.exit.outer.backedge ], [ %.0.i, %skip_slashes.exit.preheader ]
+  br label %skip_slashes.exit
 
 bb.s:                                             ; preds = %.critedge2
   %i.bx = trunc i64 %i.bv to i32
   store i32 %i.bx, ptr %2, align 4, !tbaa !56
-  br label %thread-pre-split
+  %.pr.pre = load i8, ptr %.6, align 1, !tbaa !17
+  br label %skip_slashes.exit.outer.backedge
 
 .split.us:                                        ; preds = %bb.q, %bb.i
   %.us-phi = phi ptr [ %.259.us, %bb.i ], [ %.259, %bb.q ]

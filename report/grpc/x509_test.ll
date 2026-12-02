@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: mustprogress uwtable
 define internal void @_ZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.std::unique_ptr.82", align 8 ; 26 uses
+  %1 = alloca %"class.std::unique_ptr.82", align 8 ; 27 uses
   %2 = alloca %"class.testing::AssertionResult", align 8 ; 8 uses
   %3 = alloca %"class.testing::Message", align 8  ; 7 uses
   %4 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
@@ -608,7 +608,7 @@ _ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit886: ; p
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v) #25
   store i32 0, ptr %i.v, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w) #25
-  %i.xx = load ptr, ptr %6, align 8, !tbaa !594   ; 4 uses
+  %i.xx = load ptr, ptr %6, align 8, !tbaa !594   ; 3 uses
   %i.xy = invoke i32 @X509_add1_ext_i2d(ptr noundef %i.pn, i32 noundef 87, ptr noundef %i.xx, i32 noundef 1, i64 noundef 3)
           to label %bb.jj unwind label %bb.jq     ; 2 uses
 
@@ -1011,14 +1011,14 @@ bb.le:                                            ; preds = %_ZSt8_DestroyIPZN12
 _ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit974.1: ; preds = %_ZSt8_DestroyIPZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvE9ExtensionS2_EvT_S4_RSaIT0_E.exit.i968, %bb.le
   call void @_ZdlPvm(ptr noundef nonnull %i.abk, i64 noundef 2) #27
   call void @_ZdlPvm(ptr noundef nonnull %i.abc, i64 noundef 3) #27
+  %.pre = load ptr, ptr %1, align 8, !tbaa !67
   call void @llvm.lifetime.end.p0(ptr nonnull %72) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %71) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %73) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z) #25
   store i32 1, ptr %i.z, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aa) #25
-  %108 = load ptr, ptr %1, align 8, !tbaa !67     ; 6 uses
-  %i.acd = invoke i32 @X509_add1_ext_i2d(ptr noundef %108, i32 noundef 87, ptr noundef null, i32 noundef 0, i64 noundef 5)
+  %i.acd = invoke i32 @X509_add1_ext_i2d(ptr noundef %.pre, i32 noundef 87, ptr noundef null, i32 noundef 0, i64 noundef 5)
           to label %bb.lf unwind label %bb.ll     ; 2 uses
 
 bb.lf:                                            ; preds = %_ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit974.1
@@ -1253,13 +1253,14 @@ bb.mb:                                            ; preds = %_ZSt8_DestroyIPZN12
 
 _ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit1017: ; preds = %_ZSt8_DestroyIPZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvE9ExtensionS2_EvT_S4_RSaIT0_E.exit.i1011, %bb.mb
   call void @_ZdlPvm(ptr noundef nonnull %i.adj, i64 noundef 3) #27
+  %.pre1571 = load ptr, ptr %1, align 8, !tbaa !67
   call void @llvm.lifetime.end.p0(ptr nonnull %77) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %76) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %78) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ab) #25
   store i32 1, ptr %i.ab, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ac) #25
-  %i.aeb = invoke i32 @X509_add1_ext_i2d(ptr noundef %108, i32 noundef 87, ptr noundef %i.xx, i32 noundef 1, i64 noundef 4)
+  %i.aeb = invoke i32 @X509_add1_ext_i2d(ptr noundef %.pre1571, i32 noundef 87, ptr noundef %i.xx, i32 noundef 1, i64 noundef 4)
           to label %bb.mc unwind label %bb.mj     ; 2 uses
 
 bb.mc:                                            ; preds = %_ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit1017
@@ -1521,6 +1522,7 @@ _ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit1064.1: 
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ad) #25
   store i32 1, ptr %i.ad, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ae) #25
+  %108 = load ptr, ptr %1, align 8, !tbaa !67     ; 7 uses
   %i.agi = invoke i32 @X509_add1_ext_i2d(ptr noundef %108, i32 noundef 87, ptr noundef null, i32 noundef 0, i64 noundef 5)
           to label %bb.na unwind label %bb.ng     ; 2 uses
 
@@ -1762,7 +1764,8 @@ _ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit1107: ; 
   call void @llvm.lifetime.start.p0(ptr nonnull %i.af) #25
   store i32 1, ptr %i.af, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ag) #25
-  %i.aig = invoke i32 @X509_add1_ext_i2d(ptr noundef %108, i32 noundef 87, ptr noundef %i.xx, i32 noundef 1, i64 noundef 1)
+  %109 = load ptr, ptr %6, align 8, !tbaa !594    ; 3 uses
+  %i.aig = invoke i32 @X509_add1_ext_i2d(ptr noundef %108, i32 noundef 87, ptr noundef %109, i32 noundef 1, i64 noundef 1)
           to label %bb.nx unwind label %bb.oe     ; 2 uses
 
 bb.nx:                                            ; preds = %_ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit1107
@@ -2165,8 +2168,7 @@ _ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit1258.1: 
   call void @llvm.lifetime.start.p0(ptr nonnull %i.al) #25
   store i32 1, ptr %i.al, align 4, !tbaa !94
   call void @llvm.lifetime.start.p0(ptr nonnull %i.am) #25
-  %109 = load ptr, ptr %1, align 8, !tbaa !67     ; 3 uses
-  %i.apq = invoke i32 @X509_add1_ext_i2d(ptr noundef %109, i32 noundef 87, ptr noundef null, i32 noundef 0, i64 noundef 5)
+  %i.apq = invoke i32 @X509_add1_ext_i2d(ptr noundef %108, i32 noundef 87, ptr noundef null, i32 noundef 0, i64 noundef 5)
           to label %bb.qs unwind label %bb.qy     ; 2 uses
 
 bb.qs:                                            ; preds = %_ZZN12_GLOBAL__N_120X509Test_AddExt_Test8TestBodyEvEN9ExtensionD2Ev.exit1258.1
@@ -2456,12 +2458,11 @@ bb.ru:                                            ; preds = %bb.rt
 _ZNSt6vectorIhSaIhEED2Ev.exit1312:                ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit1308, %bb.rt
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #25
   call void @_ZdlPvm(ptr noundef nonnull %i.da, i64 noundef 5) #27
-  %110 = load ptr, ptr %6, align 8, !tbaa !594    ; 2 uses
-  %.not.i1313 = icmp eq ptr %110, null
+  %.not.i1313 = icmp eq ptr %109, null
   br i1 %.not.i1313, label %bb.rx, label %bb.rv
 
 bb.rv:                                            ; preds = %_ZNSt6vectorIhSaIhEED2Ev.exit1312
-  invoke void @BASIC_CONSTRAINTS_free(ptr noundef nonnull %110)
+  invoke void @BASIC_CONSTRAINTS_free(ptr noundef nonnull %109)
           to label %bb.rx unwind label %bb.rw
 
 bb.rw:                                            ; preds = %bb.rv
@@ -2475,11 +2476,11 @@ bb.rx:                                            ; preds = %bb.rv, %_ZNSt6vecto
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #25
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #25
   call void @_ZdlPvm(ptr noundef nonnull %i.bu, i64 noundef 2) #27
-  %.not.i1318 = icmp eq ptr %109, null
+  %.not.i1318 = icmp eq ptr %108, null
   br i1 %.not.i1318, label %_ZNSt10unique_ptrI7x509_stN4bssl8internal7DeleterEED2Ev.exit, label %bb.ry
 
 bb.ry:                                            ; preds = %bb.rx
-  invoke void @X509_free(ptr noundef nonnull %109)
+  invoke void @X509_free(ptr noundef nonnull %108)
           to label %_ZNSt10unique_ptrI7x509_stN4bssl8internal7DeleterEED2Ev.exit unwind label %bb.rz
 
 bb.rz:                                            ; preds = %bb.ry

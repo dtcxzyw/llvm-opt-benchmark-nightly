@@ -205,7 +205,7 @@ define linkonce_odr dso_local void @_ZN5Eigen11EigenSolverINS_6MatrixIdLi3ELi3EL
 
 .preheader599:                                    ; preds = %.lr.ph.i.i.i
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 80 ; 3 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 464 ; 11 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %0, i64 464 ; 12 uses
   %i.v = fmul double %i.r, f0x3CB0000000000000    ; 2 uses
   br label %bb.a
 
@@ -608,6 +608,8 @@ _ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELin1ELin1ELb0EEE
   %i.qe = getelementptr inbounds nuw i8, ptr %0, i64 544 ; 3 uses
   %i.qf = getelementptr inbounds nuw i8, ptr %0, i64 512 ; 2 uses
   %i.qg = load double, ptr %0, align 16, !tbaa !59 ; 3 uses
+  %.phi.trans.insert633 = getelementptr inbounds nuw i8, ptr %0, i64 488
+  %.pre634 = load double, ptr %.phi.trans.insert633, align 8, !tbaa !59
   %i.qh = load double, ptr %i.qf, align 16, !tbaa !59
   %i.qi = fmul double %i.qg, %i.qh
   %i.qj = load double, ptr %i.a, align 8, !tbaa !59
@@ -647,9 +649,9 @@ _ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELin1ELin1ELb0EEE
   %i.ro = getelementptr inbounds nuw i8, ptr %0, i64 64
   %i.rp = extractelement <2 x double> %i.rl, i64 1
   store double %i.rp, ptr %i.ro, align 16, !tbaa !59
-  %i.rq = getelementptr inbounds nuw i8, ptr %0, i64 488 ; 2 uses
-  %i.rr = load double, ptr %i.rq, align 8, !tbaa !59
-  %i.rs = fmul double %i.qg, %i.rr
+  %i.rq = getelementptr inbounds nuw i8, ptr %0, i64 488
+  %i.rr = load double, ptr %i.u, align 16, !tbaa !59
+  %i.rs = fmul double %i.qg, %.pre634
   %i.rt = load double, ptr %i.a, align 8, !tbaa !59
   %i.ru = getelementptr inbounds nuw i8, ptr %0, i64 496
   %i.rv = load double, ptr %i.ru, align 16, !tbaa !59
@@ -671,11 +673,10 @@ _ZN5Eigen9DenseBaseINS_5BlockINS_6MatrixIdLi3ELi3ELi0ELi3ELi3EEELin1ELin1ELb0EEE
   %i.si = getelementptr inbounds nuw i8, ptr %0, i64 40
   %i.sj = extractelement <2 x double> %i.sg, i64 1
   store double %i.sj, ptr %i.si, align 8, !tbaa !59
-  %1 = load double, ptr %i.u, align 16, !tbaa !59 ; 2 uses
-  %i.sk = fmul double %i.qg, %1
+  %i.sk = fmul double %i.qg, %i.rr
   store double %i.sk, ptr %i.qd, align 8, !tbaa !59
-  %.cast = bitcast double %1 to <1 x double>
-  %i.sl = shufflevector <1 x double> %.cast, <1 x double> poison, <2 x i32> zeroinitializer
+  %1 = load <1 x double>, ptr %i.u, align 16
+  %i.sl = shufflevector <1 x double> %1, <1 x double> poison, <2 x i32> zeroinitializer
   %i.sm = fmul <2 x double> %i.qu, %i.sl
   %i.sn = fadd <2 x double> %i.sm, zeroinitializer ; 2 uses
   store <2 x double> %i.sn, ptr %i.qe, align 16, !tbaa !77

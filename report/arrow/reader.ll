@@ -204,7 +204,7 @@ _ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arro
   %.pre = load i32, ptr %0, align 4, !tbaa !95
   %.pre48.a = sext i32 %.pre to i64
   %.pre49 = sub nsw i64 0, %.pre48.a
-  %i.bo = getelementptr inbounds i8, ptr %0, i64 %.pre49 ; 3 uses
+  %i.bo = getelementptr inbounds i8, ptr %0, i64 %.pre49 ; 4 uses
   %i.bp = load i16, ptr %i.bo, align 2, !tbaa !541 ; 2 uses
   %i.bq = icmp ugt i16 %i.bp, 6
   br i1 %i.bq, label %_ZNK22arrow_vendored_private11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i16, label %_ZNK22arrow_vendored_private11flatbuffers5Table16VerifyTableStartERNS0_8VerifierE.exit.thread
@@ -286,11 +286,12 @@ _ZNK22arrow_vendored_private11flatbuffers8Verifier12VerifyVectorITpTnRiJEN3org6a
 _ZNK22arrow_vendored_private11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i28: ; preds = %_ZNK22arrow_vendored_private11flatbuffers8Verifier12VerifyVectorITpTnRiJEN3org6apache5arrow7flatbuf6BufferEjEEbPKNS0_6VectorIPKT0_T1_EE.exit
   %i.dh = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   %i.di = load i16, ptr %i.dh, align 2, !tbaa !541 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %i.bo, i64 8
   %.not.i29 = icmp eq i16 %i.di, 0
   br i1 %.not.i29, label %_ZNK22arrow_vendored_private11flatbuffers5Table16VerifyTableStartERNS0_8VerifierE.exit.thread, label %bb.j
 
 bb.j:                                             ; preds = %_ZNK22arrow_vendored_private11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i28
-  %i.dj = zext i16 %i.di to i64                   ; 2 uses
+  %i.dj = zext i16 %i.di to i64
   %i.dk = add i64 %i.bv, %i.dj                    ; 4 uses
   %i.dl = and i64 %i.dk, 3
   %i.dm = icmp ne i64 %i.dl, 0
@@ -307,17 +308,23 @@ bb.k:                                             ; preds = %bb.j
   %i.dq = add i64 %i.dk, %i.dp
   %.not.i.i.i33.not = icmp ugt i64 %i.dq, %i.cl
   %or.cond77 = select i1 %or.cond.i.i.i32, i1 true, i1 %.not.i.i.i33.not
-  br i1 %or.cond77, label %_ZNK22arrow_vendored_private11flatbuffers5Table16VerifyTableStartERNS0_8VerifierE.exit.thread, label %_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38
+  br i1 %or.cond77, label %_ZNK22arrow_vendored_private11flatbuffers5Table16VerifyTableStartERNS0_8VerifierE.exit.thread, label %_ZNK22arrow_vendored_private11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i35
 
-_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38: ; preds = %bb.k
-  %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 %i.dj ; 2 uses
+_ZNK22arrow_vendored_private11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i35: ; preds = %bb.k
+  %3 = load i16, ptr %2, align 2, !tbaa !541      ; 2 uses
+  %.not.i.i.i36 = icmp eq i16 %3, 0
+  br i1 %.not.i.i.i36, label %_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38.thread, label %_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38
+
+_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38: ; preds = %_ZNK22arrow_vendored_private11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i35
+  %4 = zext i16 %3 to i64
+  %i.dr = getelementptr inbounds nuw i8, ptr %0, i64 %4 ; 2 uses
   %i.ds = load i32, ptr %i.dr, align 4, !tbaa !95
   %i.dt = zext i32 %i.ds to i64
   %i.du = getelementptr inbounds nuw i8, ptr %i.dr, i64 %i.dt
   %i.dv = tail call noundef zeroext i1 @_ZNK3org6apache5arrow7flatbuf3Int6VerifyERN22arrow_vendored_private11flatbuffers8VerifierE(ptr noundef nonnull align 1 dereferenceable(1) %i.du, ptr noundef nonnull align 8 dereferenceable(72) %1)
   br i1 %i.dv, label %_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38.thread, label %_ZNK22arrow_vendored_private11flatbuffers5Table16VerifyTableStartERNS0_8VerifierE.exit.thread
 
-_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38.thread: ; preds = %_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38
+_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38.thread: ; preds = %_ZNK22arrow_vendored_private11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i35, %_ZN22arrow_vendored_private11flatbuffers8Verifier11VerifyTableIN3org6apache5arrow7flatbuf3IntEEEbPKT_.exit38
   %i.dw = tail call noundef zeroext i1 @_ZNK22arrow_vendored_private11flatbuffers5Table20VerifyOffsetRequiredIjEEbRKNS0_8VerifierEt(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(72) %1, i16 noundef zeroext 10)
   br i1 %i.dw, label %bb.l, label %_ZNK22arrow_vendored_private11flatbuffers5Table16VerifyTableStartERNS0_8VerifierE.exit.thread
 

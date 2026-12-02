@@ -202,13 +202,15 @@ _ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit: ; preds = %bb.a, %bb.b
   br i1 %.not17, label %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit.._crit_edge_crit_edge, label %bb.c
 
 _ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit.._crit_edge_crit_edge: ; preds = %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit
-  %.fca.0.load.pre.a = load double, ptr %3, align 8
+  %.fca.0.load.pre = load double, ptr %3, align 8
+  %.fca.1.gep.phi.trans.insert = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %.fca.0.load.pre.a = load double, ptr %.fca.1.gep.phi.trans.insert, align 8
   br label %._crit_edge
 
 bb.c:                                             ; preds = %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit
   %i.g = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.h = getelementptr i8, ptr %.sroa.0.0.i.i, i64 32
-  %i.i = load double, ptr %i.h, align 8           ; 4 uses
+  %i.i = load double, ptr %i.h, align 8           ; 6 uses
   store double %i.i, ptr %i.g, align 8
   store double %i.i, ptr %3, align 8
   %.pre = load ptr, ptr %i.b, align 8             ; 2 uses
@@ -220,10 +222,11 @@ bb.c:                                             ; preds = %_ZNK9QMultiMapId11W
   br i1 %.not.peel, label %._crit_edge, label %.peel.next
 
 .peel.next:                                       ; preds = %bb.c, %bb.g
+  %.fca.1.load26 = phi double [ %.fca.1.load25, %bb.g ], [ %i.i, %bb.c ]
   %i.l = phi double [ %i.r, %bb.g ], [ %i.i, %bb.c ] ; 3 uses
   %.sroa.012.018 = phi ptr [ %i.s, %bb.g ], [ %i.j, %bb.c ] ; 2 uses
   %i.m = getelementptr i8, ptr %.sroa.012.018, i64 32
-  %i.n = load double, ptr %i.m, align 8           ; 5 uses
+  %i.n = load double, ptr %i.m, align 8           ; 6 uses
   %i.o = fcmp olt double %i.n, %i.l
   br i1 %i.o, label %bb.d, label %bb.e
 
@@ -232,7 +235,7 @@ bb.d:                                             ; preds = %.peel.next
   br label %bb.g
 
 bb.e:                                             ; preds = %.peel.next
-  %i.p = load double, ptr %i.g, align 8
+  %i.p = load double, ptr %i.g, align 8           ; 2 uses
   %i.q = fcmp ogt double %i.n, %i.p
   br i1 %i.q, label %bb.f, label %bb.g
 
@@ -241,6 +244,7 @@ bb.f:                                             ; preds = %bb.e
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.d, %bb.f, %bb.e
+  %.fca.1.load25 = phi double [ %.fca.1.load26, %bb.d ], [ %i.n, %bb.f ], [ %i.p, %bb.e ] ; 2 uses
   %i.r = phi double [ %i.n, %bb.d ], [ %i.l, %bb.f ], [ %i.l, %bb.e ] ; 2 uses
   %i.s = call noundef ptr @_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base(ptr noundef %.sroa.012.018) #27 ; 2 uses
   %i.t = load ptr, ptr %i.b, align 8              ; 2 uses
@@ -251,12 +255,11 @@ bb.g:                                             ; preds = %bb.d, %bb.f, %bb.e
   br i1 %.not, label %._crit_edge, label %.peel.next, !llvm.loop !71
 
 ._crit_edge:                                      ; preds = %bb.g, %bb.c, %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit.._crit_edge_crit_edge
-  %.fca.0.load = phi double [ %.fca.0.load.pre.a, %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit.._crit_edge_crit_edge ], [ %i.i, %bb.c ], [ %i.r, %bb.g ]
+  %.fca.1.load = phi double [ %.fca.0.load.pre.a, %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit.._crit_edge_crit_edge ], [ %i.i, %bb.c ], [ %.fca.1.load25, %bb.g ]
+  %.fca.0.load = phi double [ %.fca.0.load.pre, %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit.._crit_edge_crit_edge ], [ %i.i, %bb.c ], [ %i.r, %bb.g ]
   %.0.lcssa = phi i8 [ 0, %_ZNK9QMultiMapId11WSCPSeqDataE10constBeginEv.exit.._crit_edge_crit_edge ], [ 1, %bb.c ], [ 1, %bb.g ]
   store i8 %.0.lcssa, ptr %1, align 1
   %.fca.0.insert = insertvalue { double, double } poison, double %.fca.0.load, 0
-  %.fca.1.gep = getelementptr inbounds nuw i8, ptr %3, i64 8
-  %.fca.1.load = load double, ptr %.fca.1.gep, align 8
   %.fca.1.insert = insertvalue { double, double } %.fca.0.insert, double %.fca.1.load, 1
   ret { double, double } %.fca.1.insert
 }

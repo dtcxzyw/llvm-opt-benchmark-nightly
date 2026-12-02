@@ -205,10 +205,11 @@ _ZN11ast_manager7inc_refEP3ast.exit.i:            ; preds = %bb.p
   br label %._crit_edge83
 
 ._crit_edge83:                                    ; preds = %_ZN11ast_manager7inc_refEP3ast.exit.i, %bb.p
-  %i.bh = load ptr, ptr %0, align 8, !tbaa !85, !nonnull !86, !align !87
-  %i.bi = load ptr, ptr %1, align 8, !tbaa !280   ; 2 uses
-  %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 88 ; 2 uses
+  %i.bh = load ptr, ptr %0, align 8, !tbaa !85
+  %i.bi = load ptr, ptr %1, align 8, !tbaa !280   ; 3 uses
+  %i.bj = getelementptr inbounds nuw i8, ptr %i.bi, i64 88
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !107 ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %i.bi, i64 88
   %i.bl = icmp eq ptr %i.bk, null
   br i1 %i.bl, label %_ZNK4goal2prEj.exit, label %.preheader.i.i.i37
 
@@ -253,7 +254,7 @@ _ZNK11ast_manager4sizeERKN14parray_managerINS_17expr_array_configEE3refE.exit.i:
 bb.u:                                             ; preds = %_ZNK11ast_manager4sizeERKN14parray_managerINS_17expr_array_configEE3refE.exit.i
   %i.bz = load ptr, ptr %i.bi, align 8, !tbaa !289, !nonnull !86, !align !87
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 616
-  %i.cb = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNK14parray_managerIN11ast_manager17expr_array_configEE3getERKNS2_3refEj(ptr noundef nonnull align 8 dereferenceable(32) %i.ca, ptr noundef nonnull align 8 dereferenceable(12) %i.bj, i32 noundef %.070)
+  %i.cb = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZNK14parray_managerIN11ast_manager17expr_array_configEE3getERKNS2_3refEj(ptr noundef nonnull align 8 dereferenceable(32) %i.ca, ptr noundef nonnull align 8 dereferenceable(12) %6, i32 noundef %.070)
           to label %.noexc41 unwind label %.loopexit
 
 .noexc41:                                         ; preds = %bb.u

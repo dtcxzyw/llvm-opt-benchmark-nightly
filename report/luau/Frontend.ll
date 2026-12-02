@@ -204,7 +204,7 @@ _ZSt10__distanceIN4Luau6detail14DenseHashTableINSt7__cxx1112basic_stringIcSt11ch
   %i.aa = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 3 uses
   %i.ab = load ptr, ptr %i.aa, align 8, !tbaa !246
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 8 uses
-  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !245 ; 13 uses
+  %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !245 ; 14 uses
   %i.ae = ptrtoint ptr %i.ab to i64
   %i.af = ptrtoint ptr %i.ad to i64               ; 3 uses
   %i.ag = sub i64 %i.ae, %i.af
@@ -261,10 +261,14 @@ _ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_D
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.08.012.i.i.i.i.i, i64 32 ; 2 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %.013.i.i.i.i.i, i64 32
   %.not.i.i.i.i.i = icmp eq ptr %i.az, %i.ad
-  br i1 %.not.i.i.i.i.i, label %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit, label %.lr.ph.i.i.i.i.i, !llvm.loop !67
+  br i1 %.not.i.i.i.i.i, label %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit.loopexit, label %.lr.ph.i.i.i.i.i, !llvm.loop !67
 
-_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit: ; preds = %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i, %bb.c
-  %6 = load ptr, ptr %i.ac, align 8, !tbaa !245
+_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit.loopexit: ; preds = %_ZSt10_ConstructINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEJS5_EEvPT_DpOT0_.exit.i.i.i.i.i
+  %.pre145 = load ptr, ptr %i.ac, align 8, !tbaa !245
+  br label %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit
+
+_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit: ; preds = %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit.loopexit, %bb.c
+  %6 = phi ptr [ %.pre145, %_ZSt22__uninitialized_move_aIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES6_SaIS5_EET0_T_S9_S8_RT1_.exit.loopexit ], [ %i.ad, %bb.c ]
   %i.bb = getelementptr inbounds nuw [32 x i8], ptr %6, i64 %i.z
   store ptr %i.bb, ptr %i.ac, align 8, !tbaa !245
   %i.bc = ptrtoint ptr %i.am to i64

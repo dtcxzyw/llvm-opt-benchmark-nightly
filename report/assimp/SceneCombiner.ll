@@ -205,12 +205,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit136: ; preds = %_Z
   br i1 %.not, label %_ZNK6aiMesh15HasVertexColorsEj.exit.thread, label %bb.t
 
 bb.t:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit136
-  %i.cn = load ptr, ptr %2, align 8               ; 2 uses
+  %i.cn = load ptr, ptr %2, align 8               ; 3 uses
   %i.co = getelementptr inbounds nuw i8, ptr %i.cn, i64 16
   %i.cp = load ptr, ptr %i.co, align 8
   %.not.i = icmp ne ptr %i.cp, null
   %i.cq = getelementptr inbounds nuw i8, ptr %i.cn, i64 4
-  %i.cr = load i32, ptr %i.cq, align 4
+  %i.cr = load i32, ptr %i.cq, align 4            ; 2 uses
   %i.cs = icmp ne i32 %i.cr, 0
   %i.ct = select i1 %.not.i, i1 %i.cs, i1 false
   br i1 %i.ct, label %bb.u, label %.loopexit257
@@ -273,16 +273,21 @@ bb.z:                                             ; preds = %._crit_edge360, %bb
   %i.do = getelementptr inbounds nuw [12 x i8], ptr %.080280, i64 %i.dn
   %i.dp = getelementptr inbounds nuw i8, ptr %.sroa.0182.0279, i64 8 ; 2 uses
   %.not226 = icmp eq ptr %i.dp, %3
-  br i1 %.not226, label %.loopexit257, label %.lr.ph, !llvm.loop !135
+  br i1 %.not226, label %.loopexit257.loopexit, label %.lr.ph, !llvm.loop !135
 
-.loopexit257:                                     ; preds = %bb.z, %bb.t
-  %7 = load ptr, ptr %2, align 8                  ; 2 uses
-  %i.dq = getelementptr inbounds nuw i8, ptr %7, i64 24
+.loopexit257.loopexit:                            ; preds = %bb.z
+  %.pre362 = load ptr, ptr %2, align 8            ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre362, i64 4
+  %.pre363 = load i32, ptr %.phi.trans.insert, align 4
+  br label %.loopexit257
+
+.loopexit257:                                     ; preds = %.loopexit257.loopexit, %bb.t
+  %7 = phi i32 [ %i.cr, %bb.t ], [ %.pre363, %.loopexit257.loopexit ]
+  %8 = phi ptr [ %i.cn, %bb.t ], [ %.pre362, %.loopexit257.loopexit ] ; 2 uses
+  %i.dq = getelementptr inbounds nuw i8, ptr %8, i64 24
   %i.dr = load ptr, ptr %i.dq, align 8
   %.not.i137 = icmp ne ptr %i.dr, null
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 4
-  %9 = load i32, ptr %8, align 4
-  %i.ds = icmp ne i32 %9, 0
+  %i.ds = icmp ne i32 %7, 0
   %i.dt = select i1 %.not.i137, i1 %i.ds, i1 false
   br i1 %i.dt, label %bb.aa, label %.loopexit252
 
@@ -347,21 +352,25 @@ bb.af:                                            ; preds = %._crit_edge362, %bb
   %i.eq = getelementptr inbounds nuw [12 x i8], ptr %.181283, i64 %i.ep
   %i.er = getelementptr inbounds nuw i8, ptr %.sroa.0176.0282, i64 8 ; 2 uses
   %.not227 = icmp eq ptr %i.er, %3
-  br i1 %.not227, label %.loopexit252, label %.lr.ph284, !llvm.loop !136
+  br i1 %.not227, label %.loopexit252.loopexit, label %.lr.ph284, !llvm.loop !136
 
-.loopexit252:                                     ; preds = %bb.af, %.loopexit257
-  %10 = load ptr, ptr %2, align 8                 ; 3 uses
-  %i.es = getelementptr inbounds nuw i8, ptr %10, i64 32
+.loopexit252.loopexit:                            ; preds = %bb.af
+  %.pre366 = load ptr, ptr %2, align 8
+  br label %.loopexit252
+
+.loopexit252:                                     ; preds = %.loopexit252.loopexit, %.loopexit257
+  %9 = phi ptr [ %8, %.loopexit257 ], [ %.pre366, %.loopexit252.loopexit ] ; 3 uses
+  %i.es = getelementptr inbounds nuw i8, ptr %9, i64 32
   %i.et = load ptr, ptr %i.es, align 8
   %.not.i138 = icmp eq ptr %i.et, null
-  %i.eu = getelementptr inbounds nuw i8, ptr %10, i64 40
+  %i.eu = getelementptr inbounds nuw i8, ptr %9, i64 40
   %i.ev = load ptr, ptr %i.eu, align 8
   %.not1.i = icmp eq ptr %i.ev, null
   %or.cond.i = select i1 %.not.i138, i1 true, i1 %.not1.i
   br i1 %or.cond.i, label %_ZNK6aiMesh24HasTangentsAndBitangentsEv.exit.thread, label %_ZNK6aiMesh24HasTangentsAndBitangentsEv.exit
 
 _ZNK6aiMesh24HasTangentsAndBitangentsEv.exit:     ; preds = %.loopexit252
-  %i.ew = getelementptr inbounds nuw i8, ptr %10, i64 4
+  %i.ew = getelementptr inbounds nuw i8, ptr %9, i64 4
   %i.ex = load i32, ptr %i.ew, align 4
   %.not228 = icmp eq i32 %i.ex, 0
   br i1 %.not228, label %_ZNK6aiMesh24HasTangentsAndBitangentsEv.exit.thread, label %bb.ag

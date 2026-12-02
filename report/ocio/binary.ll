@@ -202,7 +202,7 @@ bb.i:                                             ; preds = %bb.h
   %i.ai = trunc i32 %i.ah to i8
   %i.aj = getelementptr inbounds nuw i8, ptr %.03676, i64 1 ; 2 uses
   store i8 %i.ai, ptr %.03676, align 1, !tbaa !14
-  %i.ak = load ptr, ptr %1, align 8, !tbaa !15
+  %i.ak = load ptr, ptr %1, align 8, !tbaa !15    ; 2 uses
   %i.al = getelementptr i8, ptr %i.ak, i64 %.03278
   %i.am = getelementptr i8, ptr %i.al, i64 -1
   %i.an = load i8, ptr %i.am, align 1, !tbaa !14
@@ -214,24 +214,25 @@ bb.j:                                             ; preds = %bb.i
   %i.ap = trunc i32 %i.ao to i8
   %i.aq = getelementptr inbounds nuw i8, ptr %.03676, i64 2
   store i8 %i.ap, ptr %i.aj, align 1, !tbaa !14
+  %.pre = load ptr, ptr %1, align 8, !tbaa !15
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
-  %.137.a = phi ptr [ %i.aq, %bb.j ], [ %i.aj, %bb.i ] ; 3 uses
-  %2 = load ptr, ptr %1, align 8, !tbaa !15
-  %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 %.03278
+  %.137.a = phi ptr [ %.pre, %bb.j ], [ %i.ak, %bb.i ]
+  %.137 = phi ptr [ %i.aq, %bb.j ], [ %i.aj, %bb.i ] ; 3 uses
+  %i.ar = getelementptr inbounds nuw i8, ptr %.137.a, i64 %.03278
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !14
   %.not44 = icmp eq i8 %i.as, 61
   br i1 %.not44, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
   %i.at = trunc i32 %i.ae to i8
-  %i.au = getelementptr inbounds nuw i8, ptr %.137.a, i64 1
-  store i8 %i.at, ptr %.137.a, align 1, !tbaa !14
+  %i.au = getelementptr inbounds nuw i8, ptr %.137, i64 1
+  store i8 %i.at, ptr %.137, align 1, !tbaa !14
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.h, %bb.l, %bb.k
-  %.238 = phi ptr [ %i.au, %bb.l ], [ %.137.a, %bb.k ], [ %.03676, %bb.h ]
+  %.238 = phi ptr [ %i.au, %bb.l ], [ %.137, %bb.k ], [ %.03676, %bb.h ]
   %i.av = add i64 %.03080, 1
   %.pre.a = load i64, ptr %i.a, align 8, !tbaa !13
   br label %bb.n

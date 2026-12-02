@@ -205,7 +205,7 @@ bb.a:
   %31 = alloca %class.obj_ref, align 8            ; 7 uses
   %32 = alloca %class.ref.68, align 8             ; 10 uses
   %33 = alloca %class.vector.26, align 8          ; 12 uses
-  %34 = alloca %class.obj_ref, align 8            ; 7 uses
+  %34 = alloca %class.obj_ref, align 8            ; 8 uses
   %35 = alloca %class.obj_ref, align 8            ; 5 uses
   %36 = alloca %"struct.std::pair", align 8       ; 14 uses
   %37 = alloca %class.rational, align 8           ; 13 uses
@@ -608,7 +608,7 @@ _ZN16check_sat_result9get_modelER3refI5modelE.exit: ; preds = %bb.jm, %.noexc436
   br i1 %.not10791615, label %._crit_edge1074, label %.lr.ph1073
 
 .lr.ph1073:                                       ; preds = %_ZN16check_sat_result9get_modelER3refI5modelE.exit
-  %i.apf = getelementptr inbounds nuw i8, ptr %34, i64 8
+  %i.apf = getelementptr inbounds nuw i8, ptr %34, i64 8 ; 2 uses
   %i.apg = getelementptr inbounds nuw i8, ptr %7, i64 4 ; 2 uses
   %i.aph = getelementptr inbounds nuw i8, ptr %7, i64 8
   %i.api = getelementptr inbounds nuw i8, ptr %7, i64 16 ; 2 uses
@@ -706,7 +706,7 @@ bb.ju:                                            ; preds = %.lr.ph1073, %_ZN6ve
 .lr.ph1070:                                       ; preds = %bb.ju, %_ZN7obj_refI4expr11ast_managerED2Ev.exit457
   %indvars.iv1344 = phi i64 [ %indvars.iv.next1345, %_ZN7obj_refI4expr11ast_managerED2Ev.exit457 ], [ 0, %bb.ju ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %34) #21
-  %i.aqs = load ptr, ptr %i.jr, align 8, !tbaa !55, !nonnull !43, !align !44 ; 2 uses
+  %i.aqs = load ptr, ptr %i.jr, align 8, !tbaa !55, !nonnull !43, !align !44
   store ptr null, ptr %34, align 8, !tbaa !170
   store ptr %i.aqs, ptr %i.apf, align 8, !tbaa !45
   call void @llvm.lifetime.start.p0(ptr nonnull %35) #21
@@ -721,7 +721,7 @@ bb.ju:                                            ; preds = %.lr.ph1073, %_ZN6ve
           to label %_ZN7obj_refI4expr11ast_managerED2Ev.exit445 unwind label %bb.kg
 
 _ZN7obj_refI4expr11ast_managerED2Ev.exit445:      ; preds = %.lr.ph1070
-  %i.ara = load ptr, ptr %35, align 8, !tbaa !170 ; 5 uses
+  %i.ara = load ptr, ptr %35, align 8, !tbaa !170 ; 2 uses
   store ptr %i.ara, ptr %34, align 8, !tbaa !170
   call void @llvm.lifetime.end.p0(ptr nonnull %35) #21
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #21
@@ -984,11 +984,13 @@ bb.kj:                                            ; preds = %bb.ki, %bb.kh
   br label %.body447
 
 bb.kk:                                            ; preds = %_ZN8rationalD2Ev.exit, %bb.jy
-  %.not.i.i456 = icmp eq ptr %i.ara, null
+  %39 = load ptr, ptr %34, align 8, !tbaa !170    ; 3 uses
+  %.not.i.i456 = icmp eq ptr %39, null
   br i1 %.not.i.i456, label %_ZN7obj_refI4expr11ast_managerED2Ev.exit457, label %bb.kl
 
 bb.kl:                                            ; preds = %bb.kk
-  %i.ave = getelementptr inbounds nuw i8, ptr %i.ara, i64 8 ; 2 uses
+  %40 = load ptr, ptr %i.apf, align 8, !tbaa !181, !nonnull !43, !align !44
+  %i.ave = getelementptr inbounds nuw i8, ptr %39, i64 8 ; 2 uses
   %i.avf = load i32, ptr %i.ave, align 4, !tbaa !180
   %i.avg = add i32 %i.avf, -1                     ; 2 uses
   store i32 %i.avg, ptr %i.ave, align 4, !tbaa !180
@@ -996,7 +998,7 @@ bb.kl:                                            ; preds = %bb.kk
   br i1 %i.avh, label %bb.km, label %_ZN7obj_refI4expr11ast_managerED2Ev.exit457
 
 bb.km:                                            ; preds = %bb.kl
-  invoke void @_ZN11ast_manager11delete_nodeEP3ast(ptr noundef nonnull align 8 dereferenceable(952) %i.aqs, ptr noundef nonnull %i.ara)
+  invoke void @_ZN11ast_manager11delete_nodeEP3ast(ptr noundef nonnull align 8 dereferenceable(952) %40, ptr noundef nonnull %39)
           to label %_ZN7obj_refI4expr11ast_managerED2Ev.exit457 unwind label %bb.kn
 
 bb.kn:                                            ; preds = %bb.km

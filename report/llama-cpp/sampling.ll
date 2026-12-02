@@ -205,7 +205,7 @@ bb.cb:                                            ; preds = %bb.by
           to label %bb.cc unwind label %.loopexit.split-lp1146
 
 bb.cc:                                            ; preds = %.lr.ph994
-  %i.jy = load ptr, ptr %8, align 8, !tbaa !85
+  %i.jy = load ptr, ptr %8, align 8, !tbaa !85    ; 2 uses
   %i.jz = load i8, ptr %i.jy, align 1, !tbaa !86
   %i.ka = sext i8 %i.jz to i32
   %i.kb = call i32 @isspace(i32 noundef %i.ka) #32
@@ -248,19 +248,20 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIP
   %i.ko = load i32, ptr %i.km, align 4, !tbaa !98
   store i32 %i.ko, ptr %i.kn, align 4, !tbaa !98
   %i.kp = getelementptr inbounds nuw i8, ptr %i.kn, i64 4
+  %.pre1160.pre = load ptr, ptr %8, align 8, !tbaa !85
   br label %_ZNSt6vectorIiSaIiEE9push_backERKi.exit286.peel
 
 _ZNSt6vectorIiSaIiEE9push_backERKi.exit286.peel:  ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i283.peel, %bb.cd
-  %.sroa.0604.1.peel.a = phi ptr [ null, %bb.cd ], [ %i.kn, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i283.peel ] ; 2 uses
-  %.sroa.10.1.peel.a = phi ptr [ null, %bb.cd ], [ %i.kp, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i283.peel ] ; 4 uses
-  %11 = load ptr, ptr %8, align 8, !tbaa !85      ; 2 uses
-  %i.kq = icmp eq ptr %11, %i.jw
+  %.sroa.0604.1.peel.a = phi ptr [ %i.jy, %bb.cd ], [ %.pre1160.pre, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i283.peel ] ; 2 uses
+  %.sroa.10.1.peel.a = phi ptr [ null, %bb.cd ], [ %i.kn, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i283.peel ] ; 2 uses
+  %.sroa.10.1.peel = phi ptr [ null, %bb.cd ], [ %i.kp, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i283.peel ] ; 4 uses
+  %i.kq = icmp eq ptr %.sroa.0604.1.peel.a, %i.jw
   br i1 %i.kq, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i287.peel
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i287.peel: ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit286.peel
   %i.kr = load i64, ptr %i.jw, align 8, !tbaa !86
   %i.ks = add i64 %i.kr, 1
-  call void @_ZdlPvm(ptr noundef %11, i64 noundef %i.ks) #31
+  call void @_ZdlPvm(ptr noundef %.sroa.0604.1.peel.a, i64 noundef %i.ks) #31
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel: ; preds = %_ZNSt6vectorIiSaIiEE9push_backERKi.exit286.peel, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i287.peel
@@ -274,9 +275,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel: ; preds 
   br i1 %i.ky, label %.peel.next, label %._crit_edge995
 
 ._crit_edge995:                                   ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel, %.preheader753
-  %.sroa.0604.0.lcssa = phi ptr [ null, %.preheader753 ], [ %.sroa.0604.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %.sroa.0604.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ]
-  %.sroa.10.0.lcssa = phi ptr [ null, %.preheader753 ], [ %.sroa.10.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %.sroa.10.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ]
-  %.sroa.15.0.lcssa = phi ptr [ null, %.preheader753 ], [ %.sroa.10.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %.sroa.15.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ]
+  %.sroa.0604.0.lcssa = phi ptr [ null, %.preheader753 ], [ %.sroa.10.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %.sroa.0604.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ]
+  %.sroa.10.0.lcssa = phi ptr [ null, %.preheader753 ], [ %.sroa.10.1.peel, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %.sroa.10.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ]
+  %.sroa.15.0.lcssa = phi ptr [ null, %.preheader753 ], [ %.sroa.10.1.peel, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %.sroa.15.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ]
   %.lcssa880 = phi ptr [ %i.ju, %.preheader753 ], [ %i.ku, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %i.mq, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ] ; 2 uses
   %.lcssa = phi i64 [ %i.jv, %.preheader753 ], [ %i.kw, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ], [ %i.ms, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ]
   %.not.i.i.i272 = icmp eq ptr %.lcssa880, null
@@ -302,9 +303,9 @@ bb.cj:                                            ; preds = %bb.cb
 .peel.next:                                       ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289
   %i.le = phi ptr [ %i.mq, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %i.ku, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ]
   %.0179993 = phi i64 [ %i.mo, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ 1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ] ; 4 uses
-  %.sroa.15.0992 = phi ptr [ %.sroa.15.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.sroa.10.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ] ; 5 uses
-  %.sroa.10.0991 = phi ptr [ %.sroa.10.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.sroa.10.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ] ; 3 uses
-  %.sroa.0604.0990 = phi ptr [ %.sroa.0604.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.sroa.0604.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ] ; 7 uses
+  %.sroa.15.0992 = phi ptr [ %.sroa.15.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.sroa.10.1.peel, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ] ; 5 uses
+  %.sroa.10.0991 = phi ptr [ %.sroa.10.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.sroa.10.1.peel, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ] ; 3 uses
+  %.sroa.0604.0990 = phi ptr [ %.sroa.0604.1, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289 ], [ %.sroa.10.1.peel.a, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit289.peel ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #28
   %i.lf = getelementptr inbounds nuw [4 x i8], ptr %i.le, i64 %.0179993
   %i.lg = load i32, ptr %i.lf, align 4, !tbaa !98

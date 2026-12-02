@@ -205,13 +205,13 @@ bb.a:
   %i.a = alloca ptr, align 8                      ; 5 uses
   %i.b = alloca [65 x i8], align 16               ; 8 uses
   %i.c = alloca [32 x i8], align 16               ; 7 uses
-  %i.d = alloca ptr, align 8                      ; 6 uses
-  %i.e = alloca ptr, align 8                      ; 6 uses
-  %i.f = alloca i64, align 8                      ; 6 uses
-  %i.g = alloca i64, align 8                      ; 6 uses
-  %i.h = alloca [5 x ptr], align 16               ; 10 uses
-  %i.i = alloca [6 x i64], align 16               ; 9 uses
-  %i.j = alloca [1027 x i8], align 16             ; 5 uses
+  %i.d = alloca ptr, align 8                      ; 7 uses
+  %i.e = alloca ptr, align 8                      ; 7 uses
+  %i.f = alloca i64, align 8                      ; 7 uses
+  %i.g = alloca i64, align 8                      ; 7 uses
+  %i.h = alloca [5 x ptr], align 16               ; 11 uses
+  %i.i = alloca [6 x i64], align 16               ; 10 uses
+  %i.j = alloca [1027 x i8], align 16             ; 6 uses
   %2 = alloca %struct.url_check, align 8          ; 16 uses
   %3 = alloca %struct.url_check, align 8          ; 14 uses
   %i.k = alloca i32, align 4                      ; 11 uses
@@ -246,7 +246,7 @@ bb.b:                                             ; preds = %bb.a
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.z = getelementptr inbounds nuw i8, ptr %4, i64 16
-  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 15 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 16 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %4, i64 24 ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.ad = getelementptr inbounds nuw i8, ptr %4, i64 40
@@ -373,7 +373,7 @@ bb.g:                                             ; preds = %bb.e
   %i.cf = load ptr, ptr %i.l, align 8, !tbaa !68
   %i.cg = getelementptr inbounds nuw i8, ptr %i.cf, i64 160
   %i.ch = load ptr, ptr %i.cg, align 8, !tbaa !84 ; 3 uses
-  %i.ci = load ptr, ptr %i.aa, align 8, !tbaa !82 ; 2 uses
+  %i.ci = load ptr, ptr %i.aa, align 8, !tbaa !82 ; 4 uses
   %i.cj = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ci) #15
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #14
@@ -383,13 +383,13 @@ bb.g:                                             ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i) #14
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j) #14
   %.not.i.i = icmp eq ptr %i.ch, null
-  br i1 %.not.i.i, label %.loopexit.thread.i.a, label %bb.h
+  br i1 %.not.i.i, label %.thread.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
   %i.ck = getelementptr inbounds nuw i8, ptr %i.ch, i64 536 ; 2 uses
   %i.cl = load i32, ptr %i.ck, align 8, !tbaa !105
   %.not71.i.i = icmp eq i32 %i.cl, 0
-  br i1 %.not71.i.i, label %.loopexit.thread.i.a, label %bb.i
+  br i1 %.not71.i.i, label %.thread.i, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %i.cm = call i32 @cli_url_canon(ptr noundef nonnull readonly %i.ci, i64 noundef %i.cj, ptr noundef nonnull %i.j, i64 noundef 1027, ptr noundef nonnull %i.d, ptr noundef nonnull %i.g, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f)
@@ -520,7 +520,7 @@ bb.u:                                             ; preds = %bb.t
 
 .split.i.i:                                       ; preds = %._crit_edge.i.i
   %i.dv = icmp eq ptr %.fr110.i.i, null
-  br i1 %i.dv, label %.loopexit.thread.i.a, label %.lr.ph.i.preheader.i
+  br i1 %i.dv, label %.thread.loopexit.i, label %.lr.ph.i.preheader.i
 
 .lr.ph.i.preheader.i:                             ; preds = %bb.u, %bb.t, %.split.i.i
   %.257.i216.i = phi i64 [ 1, %.split.i.i ], [ %.15696.i.i, %bb.t ], [ 6, %bb.u ]
@@ -532,7 +532,18 @@ bb.u:                                             ; preds = %bb.t
 
 ..loopexit_crit_edge.split.i.i:                   ; preds = %.sink.split.i.i
   %.not75.i.i = icmp eq i64 %i.dy, 0
-  br i1 %.not75.i.i, label %.loopexit.thread.i.a, label %.lr.ph.i.i
+  br i1 %.not75.i.i, label %.loopexit.thread.i, label %.lr.ph.i.i
+
+.loopexit.thread.i:                               ; preds = %..loopexit_crit_edge.split.i.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #14
+  %.pre185220.i = load ptr, ptr %i.aa, align 8, !tbaa !82
+  br label %.loopexit.thread.i.a
 
 .lr.ph.i.i:                                       ; preds = %..loopexit_crit_edge.split.i.i, %.lr.ph.i.preheader.i
   %.053101.i.i = phi i64 [ %i.dy, %..loopexit_crit_edge.split.i.i ], [ %.257.i216.i, %.lr.ph.i.preheader.i ]
@@ -646,6 +657,21 @@ bb.ab:                                            ; preds = %bb.aa
   %i.ft = icmp samesign ugt i64 %i.ec, %.058.lcssa.i.i
   br i1 %i.ft, label %.lr.ph.split.i.i, label %..loopexit_crit_edge.split.i.i
 
+.thread.loopexit.i:                               ; preds = %.split.i.i
+  %.pre.pre.i = load ptr, ptr %i.aa, align 8, !tbaa !82
+  br label %.thread.i
+
+.thread.i:                                        ; preds = %.thread.loopexit.i, %bb.h, %bb.g
+  %.pre.i = phi ptr [ %i.ci, %bb.h ], [ %.pre.pre.i, %.thread.loopexit.i ], [ %i.ci, %bb.g ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #14
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #14
+  br label %.loopexit.thread.i.a
+
 .thread134.i.loopexit.i.loopexit:                 ; preds = %bb.aa
   br label %.thread134.i.loopexit.i
 
@@ -668,17 +694,10 @@ bb.ab:                                            ; preds = %bb.aa
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.26, ptr noundef %.pre185.i) #14
   br label %.thread139.i
 
-.loopexit.thread.i.a:                             ; preds = %..loopexit_crit_edge.split.i.i, %.split.i.i, %bb.h, %bb.g
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.i) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #14
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #14
-  %.pre185219.i = load ptr, ptr %i.aa, align 8, !tbaa !82 ; 2 uses
+.loopexit.thread.i.a:                             ; preds = %.thread.i, %.loopexit.thread.i
+  %5 = phi ptr [ %.pre185220.i, %.loopexit.thread.i ], [ %.pre.i, %.thread.i ] ; 2 uses
   %i.fu = load ptr, ptr %i.ae, align 8, !tbaa !83 ; 3 uses
-  %i.fv = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %.pre185219.i, ptr noundef nonnull dereferenceable(1) %i.fu) #15
+  %i.fv = call i32 @strcmp(ptr noundef nonnull dereferenceable(1) %5, ptr noundef nonnull dereferenceable(1) %i.fu) #15
   %.not66.i = icmp eq i32 %i.fv, 0
   br i1 %.not66.i, label %.thread161.i, label %bb.ac
 
@@ -712,7 +731,7 @@ bb.ag:                                            ; preds = %bb.af
 
 bb.ah:                                            ; preds = %bb.ad, %bb.ag, %bb.ae, %bb.af
   %i.gc = phi ptr [ %i.fu, %bb.ad ], [ %i.ga, %bb.ag ], [ null, %bb.ae ], [ %i.ga, %bb.af ]
-  %i.gd = phi ptr [ %.pre185219.i, %bb.ad ], [ %.pre, %bb.ag ], [ %.pre, %bb.ae ], [ null, %bb.af ]
+  %i.gd = phi ptr [ %5, %bb.ad ], [ %.pre, %bb.ag ], [ %.pre, %bb.ae ], [ null, %bb.af ]
   call void (ptr, ...) @cli_dbgmsg(ptr noundef nonnull @.str.27, ptr noundef %i.gd, ptr noundef %i.gc) #14
   %i.ge = load ptr, ptr %i.ae, align 8, !tbaa !83
   %i.gf = call fastcc i32 @isURL(ptr noundef %i.ge, i32 noundef 1)

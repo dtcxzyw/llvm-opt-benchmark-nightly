@@ -205,8 +205,8 @@ bb.p:                                             ; preds = %_ZN2cv8MatShapeixEm
   br i1 %i.ak, label %.lr.ph, label %bb.aj
 
 .lr.ph:                                           ; preds = %bb.p
-  %i.al = load i32, ptr %i.k, align 8, !tbaa !39
-  %narrow.i74 = call i32 @llvm.smax.i32(i32 %i.al, i32 1) ; 3 uses
+  %i.al = load i32, ptr %i.k, align 8, !tbaa !39  ; 2 uses
+  %narrow.i74 = call i32 @llvm.smax.i32(i32 %i.al, i32 1)
   %i.am = zext i32 %i.x to i64                    ; 3 uses
   %i.an = add nsw i32 %i.b, -3
   %.not.not = icmp samesign ugt i32 %narrow.i74, %i.an
@@ -248,7 +248,8 @@ _ZN2cv8MatShapeixEm.exit79.preheader179:          ; preds = %_ZN2cv8MatShapeixEm
 ._crit_edge:                                      ; preds = %_ZN2cv8MatShapeixEm.exit79, %middle.block
   %.lcssa = phi i32 [ %i.at, %middle.block ], [ %i.br, %_ZN2cv8MatShapeixEm.exit79 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #21
-  %i.au = icmp samesign ult i32 %i.x, %narrow.i74
+  %narrow.i62 = call i32 @llvm.smax.i32(i32 %i.al, i32 1) ; 2 uses
+  %i.au = icmp samesign ult i32 %i.x, %narrow.i62
   br i1 %i.au, label %_ZN2cv8MatShapeixEm.exit67, label %bb.q
 
 bb.q:                                             ; preds = %._crit_edge
@@ -282,7 +283,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i65: ; preds = %b
 
 _ZN2cv8MatShapeixEm.exit67:                       ; preds = %._crit_edge
   %i.bb = load i32, ptr %i.aa, align 4, !tbaa !40
-  %i.bc = icmp samesign ult i32 %i.l, %narrow.i74
+  %i.bc = icmp samesign ult i32 %i.l, %narrow.i62
   br i1 %i.bc, label %_ZN2cv8MatShapeixEm.exit73, label %bb.t
 
 bb.t:                                             ; preds = %_ZN2cv8MatShapeixEm.exit67
@@ -685,8 +686,8 @@ bb.p:                                             ; preds = %_ZN2cv8MatShapeixEm
   br i1 %i.ak, label %.lr.ph, label %bb.aj
 
 .lr.ph:                                           ; preds = %bb.p
-  %i.al = load i32, ptr %i.k, align 8, !tbaa !39
-  %narrow.i74 = call i32 @llvm.smax.i32(i32 %i.al, i32 1) ; 3 uses
+  %i.al = load i32, ptr %i.k, align 8, !tbaa !39  ; 2 uses
+  %narrow.i74 = call i32 @llvm.smax.i32(i32 %i.al, i32 1)
   %i.am = zext i32 %i.x to i64                    ; 3 uses
   %i.an = add nsw i32 %i.b, -3
   %.not.not = icmp samesign ugt i32 %narrow.i74, %i.an
@@ -728,7 +729,8 @@ _ZN2cv8MatShapeixEm.exit79.preheader154:          ; preds = %_ZN2cv8MatShapeixEm
 ._crit_edge:                                      ; preds = %_ZN2cv8MatShapeixEm.exit79, %middle.block
   %.lcssa = phi i32 [ %i.at, %middle.block ], [ %i.br, %_ZN2cv8MatShapeixEm.exit79 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %19) #21
-  %i.au = icmp samesign ult i32 %i.x, %narrow.i74
+  %narrow.i62 = call i32 @llvm.smax.i32(i32 %i.al, i32 1) ; 2 uses
+  %i.au = icmp samesign ult i32 %i.x, %narrow.i62
   br i1 %i.au, label %_ZN2cv8MatShapeixEm.exit67, label %bb.q
 
 bb.q:                                             ; preds = %._crit_edge
@@ -762,7 +764,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i65: ; preds = %b
 
 _ZN2cv8MatShapeixEm.exit67:                       ; preds = %._crit_edge
   %i.bb = load i32, ptr %i.aa, align 4, !tbaa !40
-  %i.bc = icmp samesign ult i32 %i.l, %narrow.i74
+  %i.bc = icmp samesign ult i32 %i.l, %narrow.i62
   br i1 %i.bc, label %_ZN2cv8MatShapeixEm.exit73, label %bb.t
 
 bb.t:                                             ; preds = %_ZN2cv8MatShapeixEm.exit67

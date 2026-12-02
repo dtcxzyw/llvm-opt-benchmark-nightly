@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %.preheader194, %bb.
   br label %.thread
 
 .thread:                                          ; preds = %bb.b, %.loopexit
-  %i.ba = phi ptr [ %i.ao, %.loopexit ], [ %.pre244.a, %bb.b ] ; 4 uses
+  %i.ba = phi ptr [ %i.ao, %.loopexit ], [ %.pre244.a, %bb.b ] ; 2 uses
   %.0138 = phi i32 [ %i.az, %.loopexit ], [ 16, %bb.b ] ; 2 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 21 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 7 uses
@@ -240,9 +240,10 @@ bb.f:                                             ; preds = %.thread, %bb.f
   br i1 %exitcond216.not, label %bb.e, label %bb.f, !llvm.loop !202
 
 bb.g:                                             ; preds = %bb.e
+  %2 = load ptr, ptr %1, align 8, !tbaa !45       ; 2 uses
   %i.bs = lshr i32 %.promoted.pre, 3
   %i.bt = zext nneg i32 %i.bs to i64
-  %i.bu = getelementptr inbounds nuw i8, ptr %i.ba, i64 %i.bt
+  %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 %i.bt
   %i.bv = load i32, ptr %i.bu, align 1, !tbaa !49
   %i.bw = tail call i32 @llvm.bswap.i32(i32 %i.bv)
   %i.bx = and i32 %.promoted.pre, 7
@@ -256,6 +257,7 @@ bb.g:                                             ; preds = %bb.e
 
 bb.h:                                             ; preds = %bb.e, %bb.g
   %.promoted = phi i32 [ %i.cb, %bb.g ], [ %.promoted.pre, %bb.e ]
+  %3 = phi ptr [ %2, %bb.g ], [ %i.ba, %bb.e ]
   %.1139 = phi i32 [ %i.cc, %bb.g ], [ 16, %bb.e ] ; 2 uses
   %i.cd = sub nuw nsw i32 32, %.1139
   %i.ce = getelementptr inbounds nuw i8, ptr %i.b, i64 992
@@ -270,7 +272,7 @@ bb.j:                                             ; preds = %bb.h, %bb.j
   %i.cg = phi i32 [ %.promoted, %bb.h ], [ %i.cq, %bb.j ] ; 3 uses
   %i.ch = lshr i32 %i.cg, 3
   %i.ci = zext nneg i32 %i.ch to i64
-  %i.cj = getelementptr inbounds nuw i8, ptr %i.ba, i64 %i.ci
+  %i.cj = getelementptr inbounds nuw i8, ptr %3, i64 %i.ci
   %i.ck = load i32, ptr %i.cj, align 1, !tbaa !49
   %i.cl = tail call i32 @llvm.bswap.i32(i32 %i.ck)
   %i.cm = and i32 %i.cg, 7
@@ -289,9 +291,10 @@ bb.j:                                             ; preds = %bb.h, %bb.j
   br i1 %exitcond220.not, label %bb.i, label %bb.j, !llvm.loop !203
 
 bb.k:                                             ; preds = %bb.i
+  %4 = load ptr, ptr %1, align 8, !tbaa !45
   %i.cu = lshr i32 %i.cq, 3
   %i.cv = zext nneg i32 %i.cu to i64
-  %i.cw = getelementptr inbounds nuw i8, ptr %i.ba, i64 %i.cv
+  %i.cw = getelementptr inbounds nuw i8, ptr %4, i64 %i.cv
   %i.cx = load i32, ptr %i.cw, align 1, !tbaa !49
   %i.cy = tail call i32 @llvm.bswap.i32(i32 %i.cx)
   %i.cz = and i32 %i.cq, 7

@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.d, %.thread.peel
   %i.av = load i8, ptr %i.at, align 1, !tbaa !25  ; 3 uses
   store i8 %i.av, ptr %i.t, align 1, !tbaa !37
   %i.aw = load i64, ptr %i.y, align 8, !tbaa !35
-  %i.ax = add i64 %i.aw, 1
+  %i.ax = add i64 %i.aw, 1                        ; 2 uses
   store i64 %i.ax, ptr %i.y, align 8, !tbaa !35
   store i32 8, ptr %i.q, align 4, !tbaa !42
   %i.ay = icmp sgt i32 %i.ac, 8
@@ -227,6 +227,7 @@ bb.f:                                             ; preds = %bb.d, %.thread.peel
   br label %._crit_edge
 
 .lr.ph.split:                                     ; preds = %bb.f, %bb.k
+  %2 = phi i64 [ %4, %bb.k ], [ %i.ax, %bb.f ]    ; 2 uses
   %i.bc = phi i8 [ %i.cb, %bb.k ], [ %i.av, %bb.f ]
   %.03559 = phi i32 [ %i.be, %bb.k ], [ %i.ac, %bb.f ] ; 2 uses
   %i.bd = zext i8 %i.bc to i32
@@ -246,14 +247,14 @@ bb.g:                                             ; preds = %.lr.ph.split
   %i.bl = load ptr, ptr %i.v, align 8, !tbaa !95  ; 2 uses
   %i.bm = load ptr, ptr %i.w, align 8, !tbaa !96
   %i.bn = icmp eq ptr %i.bl, %i.bm
-  %.pre73 = load i64, ptr %i.y, align 8, !tbaa !35 ; 4 uses
   br i1 %i.bn, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
   %i.bo = load ptr, ptr %i.x, align 8, !tbaa !34  ; 3 uses
+  %3 = load i64, ptr %i.y, align 8, !tbaa !35     ; 3 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 88
   %i.bq = load i64, ptr %i.bp, align 8, !tbaa !21 ; 2 uses
-  %.not.i = icmp ult i64 %.pre73, %i.bq
+  %.not.i = icmp ult i64 %3, %i.bq
   br i1 %.not.i, label %fmap_need_off_once_len.exit, label %fmap_need_off_once_len.exit.thread
 
 fmap_need_off_once_len.exit.thread:               ; preds = %bb.h, %bb.e
@@ -261,11 +262,11 @@ fmap_need_off_once_len.exit.thread:               ; preds = %bb.h, %bb.e
   br label %.loopexit
 
 fmap_need_off_once_len.exit:                      ; preds = %bb.h
-  %i.br = sub nuw i64 %i.bq, %.pre73
+  %i.br = sub nuw i64 %i.bq, %3
   %spec.select.i = tail call i64 @llvm.umin.i64(i64 %i.br, i64 8192) ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.bo, i64 104
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !20
-  %i.bu = tail call ptr %i.bt(ptr noundef nonnull %i.bo, i64 noundef %.pre73, i64 noundef %spec.select.i, i32 noundef 0) #11, !inline_history !1 ; 4 uses
+  %i.bu = tail call ptr %i.bt(ptr noundef nonnull %i.bo, i64 noundef %3, i64 noundef %spec.select.i, i32 noundef 0) #11, !inline_history !1 ; 4 uses
   %.not20.i = icmp eq ptr %i.bu, null
   store ptr %i.bu, ptr %i.v, align 8, !tbaa !95
   br i1 %.not20.i, label %.loopexit, label %.thread
@@ -281,13 +282,13 @@ fmap_need_off_once_len.exit:                      ; preds = %bb.h
   br label %bb.l
 
 bb.i:                                             ; preds = %.thread, %bb.g
-  %i.bw = phi i64 [ %.pre, %.thread ], [ %.pre73, %bb.g ]
+  %i.bw = phi i64 [ %.pre, %.thread ], [ %2, %bb.g ]
   %i.bx = phi ptr [ %i.bu, %.thread ], [ %i.bl, %bb.g ] ; 2 uses
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 1
   store ptr %i.by, ptr %i.v, align 8, !tbaa !95
   %i.bz = load i8, ptr %i.bx, align 1, !tbaa !25  ; 2 uses
   store i8 %i.bz, ptr %i.t, align 1, !tbaa !37
-  %i.ca = add i64 %i.bw, 1
+  %i.ca = add i64 %i.bw, 1                        ; 2 uses
   store i64 %i.ca, ptr %i.y, align 8, !tbaa !35
   br label %bb.k
 
@@ -296,6 +297,7 @@ bb.j:                                             ; preds = %.lr.ph.split
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
+  %4 = phi i64 [ %2, %bb.j ], [ %i.ca, %bb.i ]
   %i.cb = phi i8 [ 0, %bb.j ], [ %i.bz, %bb.i ]   ; 2 uses
   store i32 8, ptr %i.q, align 4, !tbaa !42
   %i.cc = icmp samesign ugt i32 %.03559, 16

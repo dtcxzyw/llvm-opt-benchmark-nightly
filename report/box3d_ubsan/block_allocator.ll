@@ -200,7 +200,11 @@ bb.k:                                             ; preds = %bb.i
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.aa = load i32, ptr %i.z, align 8, !tbaa !19  ; 2 uses
   %.not45 = icmp slt i32 %i.x, %i.aa
-  br i1 %.not45, label %.loopexit, label %bb.l
+  br i1 %.not45, label %..loopexit_crit_edge72, label %bb.l
+
+..loopexit_crit_edge72:                           ; preds = %bb.k
+  %.pre = load ptr, ptr %0, align 8, !tbaa !17
+  br label %.loopexit
 
 bb.l:                                             ; preds = %bb.k
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
@@ -238,7 +242,7 @@ bb.o:                                             ; preds = %.lr.ph.split
   %i.am = shl nsw i32 %i.ai, 8
   %i.an = sext i32 %i.am to i64
   %i.ao = tail call ptr @b3Alloc(i64 noundef %i.an) #6
-  %i.ap = load ptr, ptr %0, align 8, !tbaa !17    ; 3 uses
+  %i.ap = load ptr, ptr %0, align 8, !tbaa !17    ; 4 uses
   %i.aq = sext i32 %.060 to i64                   ; 2 uses
   %i.ar = getelementptr inbounds [8 x i8], ptr %i.ap, i64 %i.aq ; 2 uses
   %i.as = shl nsw i64 %i.aq, 3
@@ -274,15 +278,15 @@ bb.s:                                             ; preds = %bb.q
   %exitcond = icmp eq i32 %.060, %i.x
   br i1 %exitcond, label %.loopexit, label %.lr.ph.split, !llvm.loop !32
 
-.loopexit:                                        ; preds = %bb.s, %bb.k
-  %1 = and i32 %i.s, 255                          ; 2 uses
-  %2 = load ptr, ptr %0, align 8, !tbaa !17       ; 3 uses
+.loopexit:                                        ; preds = %bb.s, %..loopexit_crit_edge72
+  %1 = phi ptr [ %.pre, %..loopexit_crit_edge72 ], [ %i.ap, %bb.s ] ; 3 uses
+  %2 = and i32 %i.s, 255                          ; 2 uses
   %i.bh = sext i32 %i.x to i64                    ; 2 uses
-  %i.bi = getelementptr inbounds [8 x i8], ptr %2, i64 %i.bh ; 2 uses
+  %i.bi = getelementptr inbounds [8 x i8], ptr %1, i64 %i.bh ; 2 uses
   %i.bj = shl nsw i64 %i.bh, 3
-  %i.bk = ptrtoint ptr %2 to i64, !nosanitize !9  ; 3 uses
+  %i.bk = ptrtoint ptr %1 to i64, !nosanitize !9  ; 3 uses
   %i.bl = add i64 %i.bj, %i.bk, !nosanitize !9    ; 3 uses
-  %i.bm = icmp ne ptr %2, null, !nosanitize !9    ; 2 uses
+  %i.bm = icmp ne ptr %1, null, !nosanitize !9    ; 2 uses
   %i.bn = icmp eq i64 %i.bl, 0
   %i.bo = xor i1 %i.bm, %i.bn
   %i.bp = icmp uge i64 %i.bl, %i.bk, !nosanitize !9
@@ -310,12 +314,12 @@ bb.w:                                             ; preds = %bb.u
   %i.bx = load ptr, ptr %i.bi, align 8, !tbaa !23 ; 3 uses
   %i.by = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.bz = load i32, ptr %i.by, align 8, !tbaa !15 ; 2 uses
-  %i.ca = tail call { i32, i1 } @llvm.smul.with.overflow.i32(i32 %1, i32 %i.bz), !nosanitize !9 ; 2 uses
+  %i.ca = tail call { i32, i1 } @llvm.smul.with.overflow.i32(i32 %2, i32 %i.bz), !nosanitize !9 ; 2 uses
   %i.cb = extractvalue { i32, i1 } %i.ca, 1, !nosanitize !9
   br i1 %i.cb, label %bb.x, label %bb.y, !prof !10, !nosanitize !9
 
 bb.x:                                             ; preds = %bb.w
-  %i.cc = zext nneg i32 %1 to i64, !nosanitize !9
+  %i.cc = zext nneg i32 %2 to i64, !nosanitize !9
   %i.cd = zext i32 %i.bz to i64, !nosanitize !9
   tail call void @__ubsan_handle_mul_overflow_abort(ptr nonnull @23, i64 %i.cc, i64 %i.cd) #5, !nosanitize !9
   unreachable, !nosanitize !9

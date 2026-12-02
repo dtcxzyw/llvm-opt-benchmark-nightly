@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.d
   br i1 %i.n, label %bb.f, label %.loopexit
 
 bb.f:                                             ; preds = %bb.e
-  %calloc3500 = tail call dereferenceable_or_null(320) ptr @calloc(i64 1, i64 320) ; 114 uses
+  %calloc3500 = tail call dereferenceable_or_null(320) ptr @calloc(i64 1, i64 320) ; 115 uses
   %.not2164 = icmp eq ptr %calloc3500, null
   br i1 %.not2164, label %.loopexit, label %bb.g
 
@@ -608,7 +608,7 @@ bb.tn:                                            ; preds = %bb.tm
 .lr.ph2991:                                       ; preds = %bb.tn
   %i.dmf = getelementptr inbounds nuw i8, ptr %calloc3500, i64 120 ; 3 uses
   %i.dmg = load i32, ptr %i.dmf, align 8          ; 10 uses
-  %i.dmh = getelementptr inbounds nuw i8, ptr %calloc3500, i64 128
+  %i.dmh = getelementptr inbounds nuw i8, ptr %calloc3500, i64 128 ; 2 uses
   br label %bb.to
 
 bb.to:                                            ; preds = %.lr.ph2991, %bb.tq
@@ -713,18 +713,19 @@ bb.tq:                                            ; preds = %bb.to, %bb.tp
   br i1 %i.dpm, label %bb.to, label %._crit_edge2992
 
 ._crit_edge2992:                                  ; preds = %bb.tq
+  %.pre3339 = load ptr, ptr %i.dmh, align 8
   %.pre3335 = load i32, ptr %i.dmf, align 8
-  %i.dpn = getelementptr inbounds nuw i8, ptr %calloc3500, i64 8 ; 2 uses
+  %i.dpn = getelementptr inbounds nuw i8, ptr %calloc3500, i64 8
   %i.dpo = load i8, ptr %i.dpn, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %calloc3500, i64 8
   %i.dpp = or i8 %i.dpo, 8
-  store i8 %i.dpp, ptr %i.dpn, align 8
+  store i8 %i.dpp, ptr %4, align 8
   %i.dpq = shl i32 %.pre3335, 1                   ; 2 uses
   store i32 %i.dpq, ptr %i.dmf, align 8
-  %i.dpr = getelementptr inbounds nuw i8, ptr %calloc3500, i64 128 ; 6 uses
-  %4 = load ptr, ptr %i.dpr, align 8
+  %i.dpr = getelementptr inbounds nuw i8, ptr %calloc3500, i64 128 ; 5 uses
   %i.dps = zext i32 %i.dpq to i64
   %i.dpt = mul nuw nsw i64 %i.dps, 24
-  %i.dpu = call ptr @realloc(ptr noundef %4, i64 noundef %i.dpt) #52 ; 4 uses
+  %i.dpu = call ptr @realloc(ptr noundef %.pre3339, i64 noundef %i.dpt) #52 ; 4 uses
   store ptr %i.dpu, ptr %i.dpr, align 8
   %.not2271 = icmp eq ptr %i.dpu, null
   br i1 %.not2271, label %.loopexit2719, label %bb.tr

@@ -205,7 +205,12 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.d = load i64, ptr %i.c, align 8, !tbaa !312  ; 2 uses
   %i.e = icmp eq i64 %i.b, %i.d
-  br i1 %i.e, label %_ZNK8facebook5velox19HashStringAllocator11InputStream5atEndEv.exit, label %_ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit
+  br i1 %i.e, label %_ZNK8facebook5velox19HashStringAllocator11InputStream5atEndEv.exit, label %._ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit_crit_edge6
+
+._ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit_crit_edge6: ; preds = %bb.a
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 32
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !311
+  br label %_ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit
 
 _ZNK8facebook5velox19HashStringAllocator11InputStream5atEndEv.exit: ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -222,7 +227,7 @@ bb.b:                                             ; preds = %_ZNK8facebook5velox
   %i.m = getelementptr inbounds i8, ptr %i.l, i64 -4
   %i.n = load ptr, ptr %i.m, align 8, !tbaa !212  ; 3 uses
   store ptr %i.n, ptr %i.f, align 8, !tbaa !310
-  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 4
+  %i.o = getelementptr inbounds nuw i8, ptr %i.n, i64 4 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 32
   store ptr %i.o, ptr %i.p, align 8, !tbaa !311
   %i.q = load i32, ptr %i.n, align 4, !tbaa !209  ; 2 uses
@@ -235,14 +240,13 @@ bb.b:                                             ; preds = %_ZNK8facebook5velox
   store i64 %i.v, ptr %i.c, align 8, !tbaa !312
   br label %_ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit
 
-_ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit: ; preds = %bb.a, %bb.b
-  %i.w = phi i64 [ 0, %bb.b ], [ %i.b, %bb.a ]    ; 3 uses
-  %i.x = phi i64 [ %i.v, %bb.b ], [ %i.d, %bb.a ]
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 32
+_ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit: ; preds = %._ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit_crit_edge6, %bb.b
+  %2 = phi ptr [ %i.o, %bb.b ], [ %.pre, %._ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit_crit_edge6 ]
+  %i.w = phi i64 [ 0, %bb.b ], [ %i.b, %._ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit_crit_edge6 ] ; 3 uses
+  %i.x = phi i64 [ %i.v, %bb.b ], [ %i.d, %._ZN8facebook5velox19HashStringAllocator11InputStream16nextHeaderIfNeedEv.exit_crit_edge6 ]
   %i.y = sub nsw i64 %i.x, %i.w
   %.sroa.speculated = tail call i64 @llvm.smin.i64(i64 %i.y, i64 %1) ; 2 uses
-  %3 = load ptr, ptr %2, align 8, !tbaa !311
-  %i.z = getelementptr inbounds i8, ptr %3, i64 %i.w
+  %i.z = getelementptr inbounds i8, ptr %2, i64 %i.w
   %i.aa = add nsw i64 %.sroa.speculated, %i.w
   store i64 %i.aa, ptr %i.a, align 8, !tbaa !313
   br label %bb.c

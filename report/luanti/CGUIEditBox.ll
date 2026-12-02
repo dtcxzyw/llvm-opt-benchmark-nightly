@@ -204,11 +204,16 @@ bb.db:                                            ; preds = %bb.da
   %i.rg = getelementptr inbounds nuw i8, ptr %0, i64 433
   %i.rh = load i8, ptr %i.rg, align 1, !tbaa !120, !range !96, !noundef !97
   %i.ri = trunc nuw i8 %i.rh to i1
-  br i1 %i.ri, label %.preheader.i283, label %bb.dh
+  br i1 %i.ri, label %.preheader.i283, label %._crit_edge495
+
+._crit_edge495:                                   ; preds = %bb.db
+  %.phi.trans.insert496 = getelementptr inbounds nuw i8, ptr %0, i64 400
+  %.pre497 = load i32, ptr %.phi.trans.insert496, align 8, !tbaa !119
+  br label %bb.dh
 
 .preheader.i283:                                  ; preds = %bb.db, %bb.da
   %.in = getelementptr inbounds nuw i8, ptr %0, i64 400
-  %i.rj = load i32, ptr %.in, align 8, !tbaa !119
+  %i.rj = load i32, ptr %.in, align 8, !tbaa !119 ; 2 uses
   %i.rk = getelementptr inbounds nuw i8, ptr %0, i64 488
   %i.rl = getelementptr inbounds nuw i8, ptr %0, i64 496
   %i.rm = load ptr, ptr %i.rl, align 8, !tbaa !114
@@ -291,13 +296,13 @@ _ZN4core5arrayIiEixEj.exit297:                    ; preds = %_ZN4core5arrayINS_6
   %i.su = load i32, ptr %i.st, align 4, !tbaa !72
   br label %bb.dh
 
-bb.dh:                                            ; preds = %_ZN4core5arrayIiEixEj.exit297, %bb.db
-  %.0155 = phi i32 [ %.06.i286, %_ZN4core5arrayIiEixEj.exit297 ], [ 0, %bb.db ]
-  %.4154 = phi ptr [ %i.ss, %_ZN4core5arrayIiEixEj.exit297 ], [ %.3153, %bb.db ] ; 2 uses
-  %.4149 = phi i32 [ %i.su, %_ZN4core5arrayIiEixEj.exit297 ], [ %.3148, %bb.db ] ; 2 uses
+bb.dh:                                            ; preds = %._crit_edge495, %_ZN4core5arrayIiEixEj.exit297
+  %16 = phi i32 [ %i.rj, %_ZN4core5arrayIiEixEj.exit297 ], [ %.pre497, %._crit_edge495 ]
+  %.0155 = phi i32 [ %.06.i286, %_ZN4core5arrayIiEixEj.exit297 ], [ 0, %._crit_edge495 ]
+  %.4154 = phi ptr [ %i.ss, %_ZN4core5arrayIiEixEj.exit297 ], [ %.3153, %._crit_edge495 ] ; 2 uses
+  %.4149 = phi i32 [ %i.su, %_ZN4core5arrayIiEixEj.exit297 ], [ %.3148, %._crit_edge495 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #26
-  %i.sv = getelementptr inbounds nuw i8, ptr %0, i64 400 ; 3 uses
-  %16 = load i32, ptr %i.sv, align 8, !tbaa !119
+  %i.sv = getelementptr inbounds nuw i8, ptr %0, i64 400 ; 2 uses
   %i.sw = sub nsw i32 %16, %.4149
   invoke void @_ZNK4core6stringIwE9subStringEjib(ptr dead_on_unwind nonnull writable sret(%"class.core::string") align 8 %12, ptr noundef nonnull align 8 dereferenceable(32) %.4154, i32 noundef 0, i32 noundef %i.sw, i1 noundef zeroext false)
           to label %bb.di unwind label %bb.dx
@@ -700,38 +705,37 @@ bb.c:                                             ; preds = %bb.a, %bb.b
 .thread60:                                        ; preds = %bb.b, %bb.c
   %i.t = phi i32 [ %i.s, %bb.c ], [ 1, %bb.b ]    ; 3 uses
   %i.u = add nsw i32 %1, 3
-  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 524 ; 3 uses
+  %i.v = getelementptr inbounds nuw i8, ptr %0, i64 524 ; 2 uses
   %i.w = add i32 %i.t, -1                         ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 532 ; 4 uses
   tail call void @_ZN3gui11CGUIEditBox11setTextRectEi(ptr noundef nonnull align 8 dereferenceable(552) %0, i32 noundef 0)
-  %i.y = load i32, ptr %i.v, align 4, !tbaa !127
-  %spec.select.peel = tail call i32 @llvm.smax.i32(i32 %2, i32 %i.y) ; 2 uses
+  %i.y = load i32, ptr %i.v, align 4, !tbaa !127  ; 2 uses
+  %spec.select.peel = tail call i32 @llvm.smax.i32(i32 %2, i32 %i.y) ; 3 uses
   %i.z = icmp eq i32 %i.w, 0
+  %3 = load i32, ptr %i.x, align 4, !tbaa !128    ; 3 uses
   br i1 %i.z, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %.thread60
-  %3 = load i32, ptr %i.x, align 4, !tbaa !128
+  %.not.peel = icmp slt i32 %3, %i.y
+  br i1 %.not.peel, label %.thread44, label %bb.f
+
+bb.e:                                             ; preds = %.thread60
+  %.not37.peel = icmp sgt i32 %spec.select.peel, %3
+  br i1 %.not37.peel, label %bb.g, label %bb.k
+
+bb.f:                                             ; preds = %bb.d
   %spec.select40.peel = tail call i32 @llvm.smin.i32(i32 %spec.select.peel, i32 %3)
-  br label %bb.e
-
-bb.e:                                             ; preds = %bb.d, %.thread60
-  %.2.peel = phi i32 [ %spec.select.peel, %.thread60 ], [ %spec.select40.peel, %bb.d ] ; 3 uses
-  %4 = load i32, ptr %i.v, align 4, !tbaa !127
-  %.not.peel = icmp slt i32 %.2.peel, %4
-  br i1 %.not.peel, label %bb.g, label %bb.f
-
-bb.f:                                             ; preds = %bb.e
   %i.aa = load i32, ptr %i.x, align 4, !tbaa !128
-  %.not37.peel.a = icmp sgt i32 %.2.peel, %i.aa
-  br i1 %.not37.peel.a, label %bb.g, label %bb.k
+  %.not37.peel.a = icmp sgt i32 %spec.select40.peel, %i.aa
+  br i1 %.not37.peel.a, label %.thread44, label %bb.k
 
-bb.g:                                             ; preds = %bb.f, %bb.e
+bb.g:                                             ; preds = %bb.e
   %exitcond.peel.not = icmp eq i32 %i.t, 1
   br i1 %exitcond.peel.not, label %.thread44, label %.peel.next
 
 .peel.next:                                       ; preds = %bb.g, %bb.p
   %.052 = phi i32 [ %i.bn, %bb.p ], [ 1, %bb.g ]  ; 4 uses
-  %.02751 = phi i32 [ %.2, %bb.p ], [ %.2.peel, %bb.g ] ; 2 uses
+  %.02751 = phi i32 [ %.2, %bb.p ], [ %spec.select.peel, %bb.g ] ; 2 uses
   tail call void @_ZN3gui11CGUIEditBox11setTextRectEi(ptr noundef nonnull align 8 dereferenceable(552) %0, i32 noundef %.052)
   %i.ab = icmp eq i32 %.052, %i.w
   br i1 %i.ab, label %bb.h, label %bb.i
@@ -756,8 +760,8 @@ bb.j:                                             ; preds = %bb.i
   %i.af = zext i32 %.052 to i64
   br label %bb.k
 
-bb.k:                                             ; preds = %.loopexit, %bb.f
-  %.052.lcssa = phi i64 [ 0, %bb.f ], [ %i.af, %.loopexit ] ; 5 uses
+bb.k:                                             ; preds = %bb.f, %.loopexit, %bb.e
+  %.052.lcssa = phi i64 [ 0, %bb.e ], [ %i.af, %.loopexit ], [ 0, %bb.f ] ; 5 uses
   %i.ag = load i8, ptr %i.e, align 8, !tbaa !110, !range !96, !noundef !97
   %i.ah = trunc nuw i8 %i.ag to i1
   br i1 %i.ah, label %bb.m, label %bb.l
@@ -855,8 +859,8 @@ bb.t:                                             ; preds = %bb.r, %bb.s
   %.029 = add i32 %.pn, %.02568
   br label %.thread44
 
-.thread44:                                        ; preds = %bb.p, %bb.g, %bb.c, %bb.q, %bb.t
-  %.130 = phi i32 [ %.029, %bb.t ], [ 0, %bb.q ], [ 0, %bb.c ], [ 0, %bb.g ], [ 0, %bb.p ]
+.thread44:                                        ; preds = %bb.p, %bb.f, %bb.d, %bb.g, %bb.c, %bb.q, %bb.t
+  %.130 = phi i32 [ %.029, %bb.t ], [ 0, %bb.q ], [ 0, %bb.c ], [ 0, %bb.f ], [ 0, %bb.d ], [ 0, %bb.g ], [ 0, %bb.p ]
   ret i32 %.130
 }
 

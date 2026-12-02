@@ -141,7 +141,11 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 304 ; 3 uses
   %i.e = load i32, ptr %i.d, align 8              ; 3 uses
   %.not = icmp slt i32 %1, %i.e
-  br i1 %.not, label %evmap_make_space.exit, label %bb.c
+  br i1 %.not, label %.evmap_make_space.exit_crit_edge115, label %bb.c
+
+.evmap_make_space.exit_crit_edge115:              ; preds = %bb.b
+  %.pre = load ptr, ptr %i.b, align 8
+  br label %evmap_make_space.exit
 
 bb.c:                                             ; preds = %bb.b
   %i.f = icmp samesign ugt i32 %1, 1073741823
@@ -166,7 +170,7 @@ bb.e:                                             ; preds = %bb.d
   %i.i = load ptr, ptr %i.b, align 8
   %i.j = shl nuw nsw i32 %.024.i, 3
   %i.k = zext nneg i32 %i.j to i64
-  %i.l = tail call ptr @event_mm_realloc_(ptr noundef %i.i, i64 noundef %i.k) #7 ; 3 uses
+  %i.l = tail call ptr @event_mm_realloc_(ptr noundef %i.i, i64 noundef %i.k) #7 ; 4 uses
   %i.m = icmp eq ptr %i.l, null
   br i1 %i.m, label %evmap_make_space.exit.thread, label %bb.f
 
@@ -182,8 +186,8 @@ bb.f:                                             ; preds = %bb.e
   store ptr %i.l, ptr %i.b, align 8
   br label %evmap_make_space.exit
 
-evmap_make_space.exit:                            ; preds = %bb.f, %bb.b
-  %3 = load ptr, ptr %i.b, align 8
+evmap_make_space.exit:                            ; preds = %.evmap_make_space.exit_crit_edge115, %bb.f
+  %3 = phi ptr [ %.pre, %.evmap_make_space.exit_crit_edge115 ], [ %i.l, %bb.f ]
   %i.t = zext nneg i32 %1 to i64                  ; 4 uses
   %i.u = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.t
   %i.v = load ptr, ptr %i.u, align 8              ; 2 uses
@@ -514,7 +518,11 @@ bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 320 ; 3 uses
   %i.e = load i32, ptr %i.d, align 8              ; 3 uses
   %.not = icmp slt i32 %1, %i.e
-  br i1 %.not, label %evmap_make_space.exit, label %.preheader.preheader.i
+  br i1 %.not, label %.evmap_make_space.exit_crit_edge37, label %.preheader.preheader.i
+
+.evmap_make_space.exit_crit_edge37:               ; preds = %bb.b
+  %.pre = load ptr, ptr %i.c, align 8
+  br label %evmap_make_space.exit
 
 .preheader.preheader.i:                           ; preds = %bb.b
   %.not29.i = icmp eq i32 %i.e, 0
@@ -535,7 +543,7 @@ bb.d:                                             ; preds = %bb.c
   %i.h = load ptr, ptr %i.c, align 8
   %i.i = shl nuw nsw i32 %.024.i, 3
   %i.j = zext nneg i32 %i.i to i64
-  %i.k = tail call ptr @event_mm_realloc_(ptr noundef %i.h, i64 noundef %i.j) #7 ; 3 uses
+  %i.k = tail call ptr @event_mm_realloc_(ptr noundef %i.h, i64 noundef %i.j) #7 ; 4 uses
   %i.l = icmp eq ptr %i.k, null
   br i1 %i.l, label %evmap_make_space.exit.thread, label %bb.e
 
@@ -551,8 +559,8 @@ bb.e:                                             ; preds = %bb.d
   store ptr %i.k, ptr %i.c, align 8
   br label %evmap_make_space.exit
 
-evmap_make_space.exit:                            ; preds = %bb.e, %bb.b
-  %3 = load ptr, ptr %i.c, align 8
+evmap_make_space.exit:                            ; preds = %.evmap_make_space.exit_crit_edge37, %bb.e
+  %3 = phi ptr [ %.pre, %.evmap_make_space.exit_crit_edge37 ], [ %i.k, %bb.e ]
   %i.s = zext nneg i32 %1 to i64                  ; 4 uses
   %i.t = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %i.s
   %i.u = load ptr, ptr %i.t, align 8              ; 2 uses

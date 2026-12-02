@@ -202,14 +202,18 @@ bb.ip:                                            ; preds = %bb.io, %bb.in
   call void @dtrsm_(ptr noundef nonnull @.str.17, ptr noundef nonnull @.str, ptr noundef nonnull @.str.9, ptr noundef nonnull @.str.9, ptr noundef nonnull %i.o, ptr noundef nonnull %i.o, ptr noundef nonnull @c_b35, ptr noundef %i.bsq, ptr noundef nonnull %7, ptr noundef %11, ptr noundef nonnull %12) #8
   %i.bsr = load i32, ptr %i.o, align 4, !tbaa !114 ; 17 uses
   %.not22212774 = icmp slt i32 %i.bsr, 1
-  br i1 %.not22212774, label %bb.ir, label %.lr.ph2777
+  br i1 %.not22212774, label %._crit_edge2759._crit_edge, label %.lr.ph2777
+
+._crit_edge2759._crit_edge:                       ; preds = %._crit_edge2759
+  %.pre3176 = load i32, ptr %7, align 4, !tbaa !114
+  br label %bb.ir
 
 .lr.ph2777:                                       ; preds = %._crit_edge2759
   %i.bss = add nuw i32 %i.bsr, 2                  ; 2 uses
   %i.bst = add nuw i32 %i.bsr, 1                  ; 2 uses
   %i.bsu = sext i32 %i.v to i64                   ; 3 uses
   %wide.trip.count3115 = zext i32 %i.bst to i64   ; 4 uses
-  %i.bsv = load i32, ptr %7, align 4, !tbaa !114  ; 3 uses
+  %i.bsv = load i32, ptr %7, align 4, !tbaa !114  ; 4 uses
   %i.bsw = mul i32 %i.bsv, %i.bss
   %i.bsx = add nsw i32 %i.bsw, %i.bsr             ; 5 uses
   %i.bsy = sext i32 %i.bsv to i64
@@ -505,8 +509,8 @@ vec.epilog.scalar.ph3792:                         ; preds = %vec.epilog.scalar.p
   store i32 %i.bst, ptr %i.k, align 4, !tbaa !114
   br label %bb.ir
 
-bb.ir:                                            ; preds = %._crit_edge2778, %._crit_edge2759
-  %19 = load i32, ptr %7, align 4, !tbaa !114     ; 3 uses
+bb.ir:                                            ; preds = %._crit_edge2759._crit_edge, %._crit_edge2778
+  %19 = phi i32 [ %.pre3176, %._crit_edge2759._crit_edge ], [ %i.bsv, %._crit_edge2778 ] ; 3 uses
   %i.bxi = icmp slt i32 %i.bsr, %19
   br i1 %i.bxi, label %bb.is, label %bb.it
 

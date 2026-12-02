@@ -202,23 +202,23 @@ _RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_
   store ptr %i.cy, ptr %.sroa.4.0..sroa_idx.i9, align 8, !alias.scope !4586, !noalias !4587
   %.sroa.037.0.copyload = load i8, ptr %i.cx, align 8, !noalias !4588 ; 2 uses
   %.not.i.i23 = icmp eq i8 %.sroa.037.0.copyload, -1
+  %.sroa.434.0.copyload.pre.pre.pre80 = load i64, ptr %i.ct, align 8, !noalias !4589 ; 2 uses
   br i1 %.not.i.i23, label %.loopexit, label %bb.ai
 
 bb.ai:                                            ; preds = %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_10serde_core7private7content7ContentENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextCsjNt1Wzngcv_9ty_server.exit.i
   %.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cx, i64 1
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !4589
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !4590
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %.sroa.441.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(31) %.sroa.7.0..sroa_idx, i64 31, i1 false)
-  %2 = load i64, ptr %i.ct, align 8, !alias.scope !4590, !noalias !4584, !noundef !7
-  %i.cz = add i64 %2, 1
-  store i64 %i.cz, ptr %i.ct, align 8, !alias.scope !4590, !noalias !4584
-  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !4589
-  store i8 %.sroa.037.0.copyload, ptr %i.a, align 8, !noalias !4589
+  %i.cz = add i64 %.sroa.434.0.copyload.pre.pre.pre80, 1
+  store i64 %i.cz, ptr %i.ct, align 8, !alias.scope !4591, !noalias !4584
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !4590
+  store i8 %.sroa.037.0.copyload, ptr %i.a, align 8, !noalias !4590
   invoke fastcc void @_RINvXsr_NtNtNtCsjjJOMqlcxxG_5serde7private2de7contentINtB6_19ContentDeserializerNtNtCscvBHLZPbXnS_10serde_json5error5ErrorENtNtCs6nZeqdiIoCH_10serde_core2de12Deserializer15deserialize_anyNtNvXNtNtB1k_5value2deNtB36_5ValueNtB1Z_11Deserialize11deserialize12ValueVisitorECsjNt1Wzngcv_9ty_server(ptr noalias noundef nonnull align 8 captures(address) dereferenceable(32) %i.b, ptr noalias noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.a)
-          to label %.noexc24 unwind label %bb.aj, !noalias !4589, !inline_history !4532
+          to label %.noexc24 unwind label %bb.aj, !noalias !4590, !inline_history !4532
 
 .noexc24:                                         ; preds = %bb.ai
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !4589
-  %i.da = load i8, ptr %i.b, align 8, !range !25, !noalias !4589, !noundef !7 ; 2 uses
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !4590
+  %i.da = load i8, ptr %i.b, align 8, !range !25, !noalias !4590, !noundef !7 ; 2 uses
   %i.db = icmp eq i8 %i.da, -1
   br i1 %i.db, label %bb.ak, label %bb.an
 
@@ -230,34 +230,34 @@ bb.aj:                                            ; preds = %bb.ai
 .body.i:                                          ; preds = %bb.ap, %bb.aj
   %eh.lpad-body.i = phi { ptr, i32 } [ %i.dc, %bb.aj ], [ %i.dl, %bb.ap ]
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueEECsjNt1Wzngcv_9ty_server(ptr noalias noundef align 8 dereferenceable(24) %i.d) #20
-          to label %.thread66 unwind label %bb.ar, !noalias !4591, !inline_history !4533
+          to label %.thread66 unwind label %bb.ar, !noalias !4592, !inline_history !4533
 
 bb.ak:                                            ; preds = %.noexc24
-  %i.dd = load ptr, ptr %.sroa.547.0..sroa_idx, align 8, !noalias !4589, !nonnull !7, !align !18, !noundef !7
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !4589
+  %i.dd = load ptr, ptr %.sroa.547.0..sroa_idx, align 8, !noalias !4590, !nonnull !7, !align !18, !noundef !7
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !4590
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 8
-  store ptr %i.dd, ptr %i.de, align 8, !alias.scope !4580, !noalias !4592
-  store i8 -1, ptr %0, align 8, !alias.scope !4580, !noalias !4592
+  store ptr %i.dd, ptr %i.de, align 8, !alias.scope !4580, !noalias !4589
+  store i8 -1, ptr %0, align 8, !alias.scope !4580, !noalias !4589
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11)
   invoke void @_RNvXso_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsjNt1Wzngcv_9ty_server(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.d)
-          to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueEECsjNt1Wzngcv_9ty_server.exit.i unwind label %bb.al, !noalias !4591, !inline_history !4533
+          to label %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueEECsjNt1Wzngcv_9ty_server.exit.i unwind label %bb.al, !noalias !4592, !inline_history !4533
 
 bb.al:                                            ; preds = %bb.ak
   %i.df = landingpad { ptr, i32 }
           cleanup
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtCscvBHLZPbXnS_10serde_json5value5ValueENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsjNt1Wzngcv_9ty_server(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.d)
-          to label %.thread66 unwind label %bb.am, !noalias !4591, !inline_history !4533
+          to label %.thread66 unwind label %bb.am, !noalias !4592, !inline_history !4533
 
 bb.am:                                            ; preds = %bb.al
   %i.dg = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #19, !noalias !4591, !inline_history !4533
+  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #19, !noalias !4592, !inline_history !4533
   unreachable
 
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueEECsjNt1Wzngcv_9ty_server.exit.i: ; preds = %bb.ak
   invoke void @_RNvXs1_NtCscdodAO9FK5_5alloc7raw_vecINtB5_6RawVecNtNtCscvBHLZPbXnS_10serde_json5value5ValueENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsjNt1Wzngcv_9ty_server(ptr noalias noundef nonnull align 8 dereferenceable(24) %i.d)
-          to label %bb.as unwind label %.thread70, !noalias !4591, !inline_history !4533
+          to label %bb.as unwind label %.thread70, !noalias !4592, !inline_history !4533
 
 .thread70:                                        ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueEECsjNt1Wzngcv_9ty_server.exit.i
   %i.dh = landingpad { ptr, i32 }
@@ -266,9 +266,9 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCscv
 
 bb.an:                                            ; preds = %.noexc24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.8, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.446.0..sroa_idx, i64 7, i1 false), !noalias !4593
-  %.sroa.547.0.copyload = load ptr, ptr %.sroa.547.0..sroa_idx, align 8, !noalias !4589
+  %.sroa.547.0.copyload = load ptr, ptr %.sroa.547.0..sroa_idx, align 8, !noalias !4590
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.11, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.648.0..sroa_idx, i64 16, i1 false), !noalias !4593
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !4589
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !4590
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !4581
   store i8 %i.da, ptr %i.c, align 8, !noalias !4581
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.3.0..sroa_idx2.i, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.8, i64 7, i1 false)
@@ -287,18 +287,18 @@ bb.ap:                                            ; preds = %bb.ao
   %i.dl = landingpad { ptr, i32 }
           cleanup
   invoke fastcc void @_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCscvBHLZPbXnS_10serde_json5value5ValueECsjNt1Wzngcv_9ty_server(ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c) #20
-          to label %.body.i unwind label %bb.aq, !noalias !4591, !inline_history !4533
+          to label %.body.i unwind label %bb.aq, !noalias !4592, !inline_history !4533
 
 bb.aq:                                            ; preds = %bb.ap
   %i.dm = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #19, !noalias !4591, !inline_history !4533
+  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #19, !noalias !4592, !inline_history !4533
   unreachable
 
 _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueE8push_mutCsjNt1Wzngcv_9ty_server.exit.i: ; preds = %bb.ao, %bb.an
   %i.dn = load ptr, ptr %i.cu, align 8, !alias.scope !4594, !noalias !4581, !nonnull !7, !noundef !7
   %i.do = getelementptr inbounds nuw [32 x i8], ptr %i.dn, i64 %i.di
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.do, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 32, i1 false), !noalias !4591
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.do, ptr noundef nonnull align 8 dereferenceable(32) %i.c, i64 32, i1 false), !noalias !4592
   %i.dp = add i64 %i.di, 1
   store i64 %i.dp, ptr %i.cv, align 8, !alias.scope !4594, !noalias !4581
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !4581
@@ -309,12 +309,16 @@ _RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5
   %i.dq = load ptr, ptr %.sroa.6.0..sroa_idx.i10, align 8, !alias.scope !4596, !noalias !4597, !nonnull !7, !noundef !7
   %i.dr = load ptr, ptr %.sroa.4.0..sroa_idx.i9, align 8, !alias.scope !4596, !noalias !4597, !nonnull !7, !noundef !7 ; 2 uses
   %i.ds = icmp eq ptr %i.dr, %i.dq
-  br i1 %i.ds, label %.loopexit, label %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_10serde_core7private7content7ContentENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextCsjNt1Wzngcv_9ty_server.exit.i
+  br i1 %i.ds, label %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueE8push_mutCsjNt1Wzngcv_9ty_server.exit.i..thread72.loopexit_crit_edge, label %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_10serde_core7private7content7ContentENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextCsjNt1Wzngcv_9ty_server.exit.i
+
+_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueE8push_mutCsjNt1Wzngcv_9ty_server.exit.i..thread72.loopexit_crit_edge: ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueE8push_mutCsjNt1Wzngcv_9ty_server.exit.i
+  %.sroa.434.0.copyload.pre.pre.pre = load i64, ptr %i.ct, align 8, !noalias !4579
+  br label %.loopexit
 
 bb.ar:                                            ; preds = %.body.i
   %i.dt = landingpad { ptr, i32 }
           filter [0 x ptr] zeroinitializer        ; 0 uses
-  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #19, !noalias !4591, !inline_history !4533
+  call void @_RNvNtCs4NRVxsYgnAr_4core9panicking16panic_in_cleanup() #19, !noalias !4592, !inline_history !4533
   unreachable
 
 bb.as:                                            ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtCscdodAO9FK5_5alloc3vec3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueEECsjNt1Wzngcv_9ty_server.exit.i
@@ -323,21 +327,21 @@ bb.as:                                            ; preds = %_RINvNtCs4NRVxsYgnA
   call void @_RNvXse_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_10serde_core7private7content7ContentENtNtNtCs4NRVxsYgnAr_4core3ops4drop4Drop4dropCsjNt1Wzngcv_9ty_server(ptr noalias noundef nonnull align 8 dereferenceable(40) %i.k), !noalias !4579
   br label %bb.ax
 
-.loopexit:                                        ; preds = %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_10serde_core7private7content7ContentENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextCsjNt1Wzngcv_9ty_server.exit.i, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueE8push_mutCsjNt1Wzngcv_9ty_server.exit.i, %bb.ah
+.loopexit:                                        ; preds = %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_10serde_core7private7content7ContentENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextCsjNt1Wzngcv_9ty_server.exit.i, %bb.ah, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueE8push_mutCsjNt1Wzngcv_9ty_server.exit.i..thread72.loopexit_crit_edge
+  %.sroa.434.0.copyload.pre = phi i64 [ 0, %bb.ah ], [ %.sroa.434.0.copyload.pre.pre.pre, %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecNtNtCscvBHLZPbXnS_10serde_json5value5ValueE8push_mutCsjNt1Wzngcv_9ty_server.exit.i..thread72.loopexit_crit_edge ], [ %.sroa.434.0.copyload.pre.pre.pre80, %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterNtNtNtCs6nZeqdiIoCH_10serde_core7private7content7ContentENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextCsjNt1Wzngcv_9ty_server.exit.i ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.11)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4.i17)
   %.sroa.4.8..sroa_idx.i20 = getelementptr inbounds nuw i8, ptr %.sroa.4.i17, i64 7
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(24) %.sroa.4.8..sroa_idx.i20, ptr noundef nonnull align 8 dereferenceable(24) %i.d, i64 24, i1 false)
-  store i8 4, ptr %0, align 8, !alias.scope !4580, !noalias !4592
+  store i8 4, ptr %0, align 8, !alias.scope !4580, !noalias !4589
   %.sroa.4.0..sroa_idx.i21 = getelementptr inbounds nuw i8, ptr %0, i64 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(31) %.sroa.4.0..sroa_idx.i21, ptr noundef nonnull align 1 dereferenceable(31) %.sroa.4.i17, i64 31, i1 false), !noalias !4598
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4.i17)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !4581
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false), !noalias !4592
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.j, ptr noundef nonnull align 8 dereferenceable(32) %0, i64 32, i1 false), !noalias !4589
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !4599
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.f, ptr noundef nonnull align 8 dereferenceable(32) %i.k, i64 32, i1 false), !noalias !4579
-  %.sroa.434.0.copyload = load i64, ptr %i.ct, align 8, !noalias !4579 ; 2 uses
   %i.du = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   %.val.i.i = load ptr, ptr %i.du, align 8, !alias.scope !4600, !noalias !4599, !nonnull !7, !noundef !7 ; 2 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %i.f, i64 24
@@ -355,9 +359,9 @@ bb.at:                                            ; preds = %.noexc
   %i.dy = ptrtoint ptr %.val3.i.i to i64
   %i.dz = sub nuw i64 %i.dy, %i.dx
   %i.ea = lshr exact i64 %i.dz, 5
-  %i.eb = add i64 %i.ea, %.sroa.434.0.copyload
+  %i.eb = add i64 %i.ea, %.sroa.434.0.copyload.pre
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !4599
-  store i64 %.sroa.434.0.copyload, ptr %i.e, align 8, !noalias !4599
+  store i64 %.sroa.434.0.copyload.pre, ptr %i.e, align 8, !noalias !4599
   %i.ec = invoke noundef nonnull align 8 ptr @_RNvYNtNtCscvBHLZPbXnS_10serde_json5error5ErrorNtNtCs6nZeqdiIoCH_10serde_core2de5Error14invalid_lengthCsjNt1Wzngcv_9ty_server(i64 noundef %i.eb, ptr noundef nonnull %i.e, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(32) @146)
           to label %bb.av unwind label %bb.au, !noalias !4599
 
@@ -760,10 +764,10 @@ begin_hunk_1_@llvm.abs.i64
 !4586 = !{!4529, !4523}
 !4587 = !{!4530, !4527, !4520, !4518}
 !4588 = !{!4529, !4530, !4531, !4523, !4527, !4520, !4518}
-!4589 = !{!4530, !4525, !4531, !4523, !4527, !4520, !4518}
-!4590 = !{!4525, !4523}
-!4591 = !{!4520, !4518}
-!4592 = !{!4518}
+!4589 = !{!4518}
+!4590 = !{!4530, !4525, !4531, !4523, !4527, !4520, !4518}
+!4591 = !{!4525, !4523}
+!4592 = !{!4520, !4518}
 !4593 = !{!4525, !4523, !4527, !4520, !4518}
 !4594 = !{!4535}
 !4595 = !{!4536, !4520, !4518}

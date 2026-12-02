@@ -205,7 +205,7 @@ define internal fastcc void @_ZN5ImGuiL12TabBarLayoutEP11ImGuiTabBar(ptr noundef
   %4 = alloca %struct.ImVec4, align 4             ; 4 uses
   %5 = alloca %struct.ImVec2, align 8             ; 4 uses
   %6 = alloca %struct.ImGuiTabItem, align 4       ; 4 uses
-  %7 = alloca [3 x %struct.ImGuiTabBarSection], align 16 ; 17 uses
+  %7 = alloca [3 x %struct.ImGuiTabBarSection], align 16 ; 18 uses
   %i.b = alloca [3 x i32], align 4                ; 6 uses
   %8 = alloca %struct.ImVec2, align 4             ; 5 uses
   %i.c = load ptr, ptr @GImGui, align 8, !tbaa !29 ; 16 uses
@@ -608,7 +608,7 @@ bb.au:                                            ; preds = %_ZN8ImVectorI20ImGu
   %i.iz = insertelement <2 x float> poison, float %i.cz, i64 0
   %i.ja = shufflevector <2 x float> %i.iz, <2 x float> poison, <2 x i32> zeroinitializer
   %i.jb = fadd <2 x float> %i.is, %i.ja           ; 2 uses
-  %i.jc = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 2 uses
+  %i.jc = getelementptr inbounds nuw i8, ptr %7, i64 36
   %i.jd = fadd <2 x float> %i.ix, zeroinitializer
   %i.je = fadd <2 x float> %i.jd, %i.jb
   %i.jf = fadd <2 x float> %i.je, %i.iq           ; 2 uses
@@ -957,6 +957,7 @@ bb.bt:                                            ; preds = %bb.bs
 
 bb.bu:                                            ; preds = %bb.bt, %bb.bs
   %.10 = phi i32 [ %i.pq, %bb.bt ], [ %.9, %bb.bs ] ; 2 uses
+  %9 = getelementptr inbounds nuw i8, ptr %7, i64 36 ; 2 uses
   %foldExtExtBinop = fadd <2 x float> %i.ix, %i.iq
   %i.pr = extractelement <2 x float> %foldExtExtBinop, i64 0 ; 2 uses
   %i.ps = load float, ptr %i.g, align 8, !tbaa !237
@@ -1235,14 +1236,14 @@ bb.cl:                                            ; preds = %.epil.preheader615
   %i.uj = fcmp oge float %i.ui, 0.000000e+00
   %i.uk = select i1 %i.uj, float %i.ui, float 0.000000e+00
   %i.ul = fadd float %i.sz, %i.uk
+  %10 = load float, ptr %i.jc, align 4, !tbaa !894 ; 10 uses
   br i1 %i.cy, label %.lr.ph468.2, label %._crit_edge469.2
 
 .lr.ph468.2:                                      ; preds = %.loopexit
   %i.um = load float, ptr %i.h, align 8, !tbaa !238
   %i.un = load float, ptr %i.g, align 8, !tbaa !237
   %i.uo = fsub float %i.um, %i.un
-  %9 = load float, ptr %i.jc, align 4, !tbaa !894
-  %i.up = fsub float %i.uo, %9                    ; 2 uses
+  %i.up = fsub float %i.uo, %10                   ; 2 uses
   %i.uq = fcmp ole float %i.up, 0.000000e+00
   %i.ur = select i1 %i.uq, float 0.000000e+00, float %i.up ; 2 uses
   %i.us = fadd float %.2.lcssa.1, %i.cz           ; 2 uses
@@ -1327,7 +1328,6 @@ bb.cq:                                            ; preds = %bb.cp, %bb.co
   br label %._crit_edge469.2
 
 ._crit_edge469.2:                                 ; preds = %.epil.preheader622, %._crit_edge469.2.loopexit.unr-lcssa, %.loopexit
-  %10 = load float, ptr %i.jc, align 4, !tbaa !894 ; 5 uses
   %i.vw = fadd float %10, 0.000000e+00
   %i.vx = fcmp oge float %10, 0.000000e+00
   %i.vy = select i1 %i.vx, float %i.vw, float 0.000000e+00
@@ -1454,7 +1454,8 @@ bb.dd:                                            ; preds = %_ZN5ImGui17TabBarFi
   %.val47.i = load float, ptr %i.h, align 8, !tbaa !238
   %i.xt = fsub float %.val47.i, %.val.i
   %i.xu = fsub float %i.xt, %i.sv
-  %i.xv = fsub float %i.xu, %10
+  %11 = load float, ptr %9, align 4, !tbaa !894   ; 3 uses
+  %i.xv = fsub float %i.xu, %11
   %i.xw = fsub float %i.xv, %i.cz                 ; 3 uses
   %i.xx = getelementptr inbounds nuw i8, ptr %i.xj, i64 16
   %i.xy = load float, ptr %i.xx, align 4, !tbaa !610
@@ -1543,7 +1544,8 @@ bb.dl:                                            ; preds = %bb.dk
   %.val387 = load float, ptr %i.h, align 8, !tbaa !238
   %i.zr = fsub float %.val387, %.val386           ; 2 uses
   %i.zs = fsub float %i.zr, %i.sv
-  %i.zt = fsub float %i.zs, %10
+  %12 = load float, ptr %9, align 4, !tbaa !894   ; 2 uses
+  %i.zt = fsub float %i.zs, %12
   %i.zu = fsub float %i.zt, %i.cz
   %i.zv = fmul float %i.zl, %i.zu
   %i.zw = fdiv float %i.zv, 3.000000e+00
@@ -1562,11 +1564,13 @@ bb.dl:                                            ; preds = %bb.dk
   br label %bb.dm
 
 bb.dm:                                            ; preds = %bb.dl, %bb.dk
+  %13 = phi float [ %12, %bb.dl ], [ %10, %bb.dk ]
   %i.aah = load i32, ptr %i.zn, align 4, !tbaa !567
   call void @_ZN5ImGui11SetKeyOwnerE8ImGuiKeyji(i32 noundef %i.zm, i32 noundef %i.aah, i32 noundef 0)
   br label %_ZN5ImGuiL17TabBarScrollToTabEP11ImGuiTabBarjP18ImGuiTabBarSection.exit
 
 _ZN5ImGuiL17TabBarScrollToTabEP11ImGuiTabBarjP18ImGuiTabBarSection.exit: ; preds = %bb.db, %_ZN5ImGui17TabBarFindTabByIDEP11ImGuiTabBarj.exit.thread.sink.split.i, %bb.df, %_ZN5ImGui17TabBarFindTabByIDEP11ImGuiTabBarj.exit.i420, %bb.da, %bb.dh, %bb.di, %bb.dj, %bb.dm
+  %14 = phi float [ %13, %bb.dm ], [ %11, %_ZN5ImGui17TabBarFindTabByIDEP11ImGuiTabBarj.exit.thread.sink.split.i ], [ %11, %bb.df ], [ %10, %_ZN5ImGui17TabBarFindTabByIDEP11ImGuiTabBarj.exit.i420 ], [ %10, %bb.da ], [ %10, %bb.dh ], [ %10, %bb.di ], [ %10, %bb.dj ], [ %10, %bb.db ]
   %i.aai = getelementptr inbounds nuw i8, ptr %0, i64 92 ; 3 uses
   %i.aaj = load float, ptr %i.aai, align 4, !tbaa !612 ; 2 uses
   %i.aak = load float, ptr %i.sf, align 4, !tbaa !890
@@ -1653,7 +1657,7 @@ bb.du:                                            ; preds = %bb.dt, %.critedge
   %i.ach = fadd float %i.cw, %i.acg
   %i.aci = getelementptr inbounds nuw i8, ptr %0, i64 108
   store float %i.ach, ptr %i.aci, align 4, !tbaa !613
-  %i.acj = fsub float %i.aal, %10
+  %i.acj = fsub float %i.aal, %14
   %i.ack = fsub float %i.acj, %i.cz
   %i.acl = getelementptr inbounds nuw i8, ptr %0, i64 112
   store float %i.ack, ptr %i.acl, align 8, !tbaa !614

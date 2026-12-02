@@ -115,7 +115,7 @@ bb.d:                                             ; preds = %bb.b
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 96 ; 2 uses
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !44
   %i.v = load ptr, ptr %i.u, align 8, !tbaa !45   ; 2 uses
-  %i.w = load i64, ptr %i.m, align 8, !tbaa !26
+  %i.w = load i64, ptr %i.m, align 8, !tbaa !26   ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.y = load double, ptr %i.x, align 8, !tbaa !29
   %i.z = load i32, ptr %i.j, align 8, !tbaa !25
@@ -190,8 +190,12 @@ sincf.exit51:                                     ; preds = %sincf.exit, %bb.g
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count
   br i1 %exitcond.not, label %.preheader, label %bb.e, !llvm.loop !34
 
-._crit_edge:                                      ; preds = %bb.h, %.preheader
-  %1 = load i64, ptr %i.m, align 8, !tbaa !26     ; 2 uses
+._crit_edge.loopexit:                             ; preds = %bb.h
+  %.pre = load i64, ptr %i.m, align 8, !tbaa !26
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader
+  %1 = phi i64 [ %.pre, %._crit_edge.loopexit ], [ %i.w, %.preheader ] ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.s, i64 136
   store i64 %1, ptr %i.bp, align 8, !tbaa !50
   %i.bq = and i64 %i.p, 2147483647
@@ -210,7 +214,7 @@ bb.h:                                             ; preds = %.lr.ph54, %bb.h
   %i.bw = load i32, ptr %i.ad, align 4, !tbaa !46
   %i.bx = sext i32 %i.bw to i64
   %i.by = icmp slt i64 %indvars.iv.next57, %i.bx
-  br i1 %i.by, label %bb.h, label %._crit_edge, !llvm.loop !35
+  br i1 %i.by, label %bb.h, label %._crit_edge.loopexit, !llvm.loop !35
 
 bb.i:                                             ; preds = %bb.d, %bb.a, %._crit_edge, %bb.c
   %.043 = phi i32 [ 0, %bb.c ], [ %i.bs, %._crit_edge ], [ -1497649742, %bb.a ], [ -12, %bb.d ]

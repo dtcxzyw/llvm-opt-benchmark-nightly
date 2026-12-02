@@ -205,7 +205,13 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.b = load i64, ptr %i.a, align 8, !tbaa !24   ; 2 uses
   %.not = icmp ugt i64 %1, %i.b
-  br i1 %.not, label %bb.b, label %.critedge.sink.split
+  br i1 %.not, label %bb.b, label %2
+
+2:                                                ; preds = %bb.a
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %4 = load ptr, ptr %3, align 8, !tbaa !17
+  %5 = getelementptr inbounds nuw [16 x i8], ptr %4, i64 %1
+  br label %.critedge
 
 bb.b:                                             ; preds = %bb.a
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
@@ -230,7 +236,7 @@ bb.d:                                             ; preds = %bb.c
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %bb.d
-  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 88
+  %i.l = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
   br label %bb.e
 
 bb.e:                                             ; preds = %.lr.ph, %bb.e
@@ -289,20 +295,16 @@ bb.e:                                             ; preds = %.lr.ph, %bb.e
   store i8 %i.bb, ptr %i.s, align 1, !tbaa !23
   %i.bc = add nuw i64 %.02736, 1                  ; 2 uses
   %exitcond.not = icmp eq i64 %i.bc, %1
-  br i1 %exitcond.not, label %._crit_edge, label %bb.e, !llvm.loop !30
+  br i1 %exitcond.not, label %.critedge.sink.split, label %bb.e, !llvm.loop !30
 
-._crit_edge:                                      ; preds = %bb.e
+.critedge.sink.split:                             ; preds = %bb.e
+  %.pre = load ptr, ptr %i.l, align 8, !tbaa !17
   store i64 %1, ptr %i.a, align 8, !tbaa !24
-  br label %.critedge.sink.split
-
-.critedge.sink.split:                             ; preds = %bb.a, %._crit_edge
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 88
-  %3 = load ptr, ptr %2, align 8, !tbaa !17
-  %i.bd = getelementptr inbounds nuw [16 x i8], ptr %3, i64 %1
+  %i.bd = getelementptr inbounds nuw [16 x i8], ptr %.pre, i64 %1
   br label %.critedge
 
-.critedge:                                        ; preds = %.critedge.sink.split, %bb.c
-  %.1 = phi ptr [ null, %bb.c ], [ %i.bd, %.critedge.sink.split ]
+.critedge:                                        ; preds = %bb.c, %.critedge.sink.split, %2
+  %.1 = phi ptr [ %5, %2 ], [ %i.bd, %.critedge.sink.split ], [ null, %bb.c ]
   ret ptr %.1
 }
 

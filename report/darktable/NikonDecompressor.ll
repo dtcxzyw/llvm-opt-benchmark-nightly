@@ -205,6 +205,7 @@ iter.check:                                       ; preds = %bb.h
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.af, i8 0, i64 24, i1 false), !alias.scope !268
   %i.ag = zext i32 %i.z to i64
   %i.ah = getelementptr inbounds nuw [32 x i8], ptr @_ZN8rawspeed17NikonDecompressor10nikon_treeE, i64 %i.ag ; 10 uses
+  %11 = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 3 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %7, i64 12
   store i32 0, ptr %i.ai, align 4, !tbaa !33, !alias.scope !268
   %i.aj = getelementptr inbounds nuw i8, ptr %7, i64 16
@@ -261,6 +262,7 @@ iter.check:                                       ; preds = %bb.h
   %i.bz = getelementptr inbounds nuw i8, ptr %7, i64 52
   store i32 %i.by, ptr %i.bz, align 4, !tbaa !33, !alias.scope !268
   %i.ca = getelementptr inbounds nuw i8, ptr %7, i64 56
+  store i32 0, ptr %11, align 8, !tbaa !33, !alias.scope !268
   %i.cb = getelementptr inbounds nuw i8, ptr %i.ah, i64 16 ; 3 uses
   %i.cc = add nuw nsw i32 %i.bn, %i.bq            ; 3 uses
   %i.cd = add nuw nsw i32 %i.cc, %i.bu            ; 4 uses
@@ -350,7 +352,6 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   br i1 %exitcond.not.i.i.i, label %.lr.ph.split.i.2.i.i.i, label %vec.epilog.scalar.ph, !llvm.loop !252
 
 .lr.ph.split.i.2.i.i.i:                           ; preds = %vec.epilog.scalar.ph, %vec.epilog.middle.block, %middle.block
-  %11 = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25, !noalias !268
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #25, !noalias !268
   store i8 2, ptr %5, align 1, !noalias !268

@@ -202,7 +202,7 @@ bb.a:
   %1 = alloca %"class.std::unique_ptr.161", align 8 ; 9 uses
   %2 = alloca %"class.std::unique_ptr.161", align 8 ; 10 uses
   %3 = alloca %"class.std::unique_ptr.167", align 8 ; 14 uses
-  %4 = alloca %"class.std::unique_ptr.167", align 8 ; 14 uses
+  %4 = alloca %"class.std::unique_ptr.167", align 8 ; 15 uses
   %5 = alloca %"class.std::unique_ptr.167", align 8 ; 10 uses
   %6 = alloca %"class.std::unique_ptr.167", align 8 ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #15
@@ -362,11 +362,11 @@ bb.k:                                             ; preds = %_ZNK4bssl8internal1
   br i1 %.not101, label %.split161.us, label %bb.m
 
 .split161.us:                                     ; preds = %bb.k, %bb.h
-  %.us-phi163 = phi ptr [ %i.n, %bb.h ], [ %i.y, %bb.k ] ; 2 uses
+  %.us-phi163 = phi ptr [ %i.n, %bb.h ], [ %i.y, %bb.k ] ; 3 uses
   store ptr %.us-phi163, ptr %3, align 8
   store ptr null, ptr %5, align 8
   invoke void @ERR_put_error(i32 noundef 16, i32 noundef 0, i32 noundef 137, ptr noundef nonnull @.str.1, i32 noundef 146)
-          to label %.critedge unwind label %.loopexit.split-lp104
+          to label %bb.x unwind label %.loopexit.split-lp104
 
 .split:                                           ; preds = %_ZNK4bssl8internal17StackIteratorImplI22stack_st_CRYPTO_BUFFEREdeEv.exit
   %i.ac = landingpad { ptr, i32 }
@@ -493,15 +493,14 @@ bb.u:                                             ; preds = %bb.t, %bb.l
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #15
   br label %bb.aa
 
-.critedge:                                        ; preds = %bb.o, %.split161.us
-  %.pr93262 = phi ptr [ %.us-phi163, %.split161.us ], [ %i.y, %bb.o ] ; 2 uses
+.critedge:                                        ; preds = %bb.o
   %i.ap = load ptr, ptr %4, align 8, !tbaa !39    ; 2 uses
   %.not.i71 = icmp eq ptr %i.ap, null
-  br i1 %.not.i71, label %bb.x, label %bb.v
+  br i1 %.not.i71, label %.thread283, label %bb.v
 
 bb.v:                                             ; preds = %.critedge
   invoke void @X509_free(ptr noundef nonnull %i.ap)
-          to label %bb.x unwind label %bb.w
+          to label %.thread283 unwind label %bb.w
 
 bb.w:                                             ; preds = %bb.v
   %i.aq = landingpad { ptr, i32 }
@@ -565,14 +564,18 @@ sk_X509_pop_free.exit75:                          ; preds = %sk_X509_pop_free.ex
   store ptr null, ptr %5, align 8
   br label %bb.y
 
-bb.x:                                             ; preds = %bb.v, %.critedge
+.thread283:                                       ; preds = %.critedge, %bb.v
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #15
-  %.not.i76 = icmp eq ptr %.pr93262, null
+  br label %bb.y
+
+bb.x:                                             ; preds = %.split161.us
+  call void @llvm.lifetime.end.p0(ptr nonnull %4) #15
+  %.not.i76 = icmp eq ptr %.us-phi163, null
   br i1 %.not.i76, label %bb.ab, label %bb.y
 
-bb.y:                                             ; preds = %.thread, %bb.x
-  %.pr93277 = phi ptr [ %.us-phi189, %.thread ], [ %.pr93262, %bb.x ]
-  invoke void @X509_free(ptr noundef nonnull %.pr93277)
+bb.y:                                             ; preds = %.thread283, %.thread, %bb.x
+  %.pr93282 = phi ptr [ %.us-phi189, %.thread ], [ %.us-phi163, %bb.x ], [ %i.y, %.thread283 ]
+  invoke void @X509_free(ptr noundef nonnull %.pr93282)
           to label %bb.ab unwind label %bb.z
 
 bb.z:                                             ; preds = %bb.y

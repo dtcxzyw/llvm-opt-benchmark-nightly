@@ -204,7 +204,7 @@ bb.a:
   %i.j = alloca i64, align 8                      ; 6 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 20 uses
   %4 = alloca %"class.std::optional.12", align 8  ; 27 uses
-  %5 = alloca %"class.std::vector.20", align 8    ; 7 uses
+  %5 = alloca %"class.std::vector.20", align 8    ; 8 uses
   %6 = alloca [1 x %struct.cmCommandLineArgument], align 8 ; 14 uses
   %7 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %8 = alloca %"class.std::function.26", align 8  ; 12 uses
@@ -213,7 +213,7 @@ bb.a:
   %10 = alloca %"struct.cmsys::SystemTools::CopyStatus", align 8 ; 6 uses
   %11 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %12 = alloca %"class.std::optional.12", align 8 ; 18 uses
-  %13 = alloca %"class.std::vector.20", align 8   ; 7 uses
+  %13 = alloca %"class.std::vector.20", align 8   ; 8 uses
   %14 = alloca [1 x %struct.cmCommandLineArgument], align 8 ; 14 uses
   %15 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %16 = alloca %"class.std::function.26", align 8 ; 12 uses
@@ -601,18 +601,18 @@ bb.h:                                             ; preds = %bb.e, %bb.g, %_ZSte
 
 bb.i:                                             ; preds = %bb.h
   %i.dk = invoke noalias noundef nonnull dereferenceable(136) ptr @_Znwm(i64 noundef 136) #30
-          to label %.noexc2546 unwind label %.body2547.thread ; 10 uses
+          to label %.noexc2546 unwind label %.body2547.thread ; 8 uses
 
 .noexc2546:                                       ; preds = %bb.i
   store ptr %i.dk, ptr %5, align 8, !tbaa !66
-  %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 136 ; 3 uses
-  %i.dm = getelementptr inbounds nuw i8, ptr %5, i64 16
+  %i.dl = getelementptr inbounds nuw i8, ptr %i.dk, i64 136 ; 2 uses
+  %i.dm = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
   store ptr %i.dl, ptr %i.dm, align 8, !tbaa !67
   invoke void @_ZN21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ERKS9_(ptr noundef nonnull align 8 dereferenceable(136) %i.dk, ptr noundef nonnull align 8 dereferenceable(136) %6)
           to label %_ZSt10_ConstructI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEJRKSA_EEvPT_DpOT0_.exit.i.i.i.i.i unwind label %bb.j
 
 _ZSt10_ConstructI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEJRKSA_EEvPT_DpOT0_.exit.i.i.i.i.i: ; preds = %.noexc2546
-  %i.dn = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.dn = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
   store ptr %i.dl, ptr %i.dn, align 8, !tbaa !68
   %i.do = getelementptr inbounds nuw i8, ptr %6, i64 120
   %i.dp = load ptr, ptr %i.do, align 8, !tbaa !19 ; 2 uses
@@ -1015,8 +1015,22 @@ bb.bb:                                            ; preds = %_ZSt8_DestroyIPNSt7
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i, %bb.bb
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #28
-  invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvT_SE_(ptr noundef nonnull %i.dk, ptr noundef nonnull %i.dl)
-          to label %_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit unwind label %bb.bc
+  %194 = load ptr, ptr %5, align 8, !tbaa !66     ; 4 uses
+  %195 = load ptr, ptr %i.dn, align 8, !tbaa !68
+  invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvT_SE_(ptr noundef %194, ptr noundef %195)
+          to label %_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i unwind label %bb.bc
+
+_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
+  %.not.i.i.i1415 = icmp eq ptr %194, null
+  br i1 %.not.i.i.i1415, label %_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit, label %196
+
+196:                                              ; preds = %_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i
+  %197 = load ptr, ptr %i.dm, align 8, !tbaa !67
+  %198 = ptrtoint ptr %197 to i64
+  %199 = ptrtoint ptr %194 to i64
+  %200 = sub i64 %198, %199
+  call void @_ZdlPvm(ptr noundef nonnull %194, i64 noundef %200) #29
+  br label %_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit
 
 bb.bc:                                            ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
   %i.md = landingpad { ptr, i32 }
@@ -1025,8 +1039,7 @@ bb.bc:                                            ; preds = %_ZNSt6vectorINSt7__
   call void @__clang_call_terminate(ptr %i.me) #31
   unreachable
 
-_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit
-  call void @_ZdlPvm(ptr noundef nonnull %i.dk, i64 noundef 136) #29
+_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit: ; preds = %_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i, %196
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #28
   %i.mf = load i8, ptr %i.dc, align 8, !tbaa !59, !range !38, !noundef !39
   %i.mg = trunc nuw i8 %i.mf to i1
@@ -1149,18 +1162,18 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
 
 bb.bi:                                            ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit1435
   %i.nm = invoke noalias noundef nonnull dereferenceable(136) ptr @_Znwm(i64 noundef 136) #30
-          to label %.noexc2556 unwind label %.body2557.thread ; 17 uses
+          to label %.noexc2556 unwind label %.body2557.thread ; 15 uses
 
 .noexc2556:                                       ; preds = %bb.bi
   store ptr %i.nm, ptr %13, align 8, !tbaa !66
-  %i.nn = getelementptr inbounds nuw i8, ptr %i.nm, i64 136 ; 3 uses
-  %i.no = getelementptr inbounds nuw i8, ptr %13, i64 16
+  %i.nn = getelementptr inbounds nuw i8, ptr %i.nm, i64 136 ; 2 uses
+  %i.no = getelementptr inbounds nuw i8, ptr %13, i64 16 ; 2 uses
   store ptr %i.nn, ptr %i.no, align 8, !tbaa !67
   invoke void @_ZN21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEC2ERKS9_(ptr noundef nonnull align 8 dereferenceable(136) %i.nm, ptr noundef nonnull align 8 dereferenceable(136) %14)
           to label %_ZSt10_ConstructI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEJRKSA_EEvPT_DpOT0_.exit.i.i.i.i.i2554 unwind label %bb.bj
 
 _ZSt10_ConstructI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEJRKSA_EEvPT_DpOT0_.exit.i.i.i.i.i2554: ; preds = %.noexc2556
-  %i.np = getelementptr inbounds nuw i8, ptr %13, i64 8
+  %i.np = getelementptr inbounds nuw i8, ptr %13, i64 8 ; 2 uses
   store ptr %i.nn, ptr %i.np, align 8, !tbaa !68
   %i.nq = getelementptr inbounds nuw i8, ptr %14, i64 120
   %i.nr = load ptr, ptr %i.nq, align 8, !tbaa !19 ; 2 uses
@@ -1563,8 +1576,22 @@ bb.cz:                                            ; preds = %_ZSt8_DestroyIPNSt7
 
 _ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit1532: ; preds = %_ZSt8_DestroyIPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_EvT_S7_RSaIT0_E.exit.i1529, %bb.cz
   call void @llvm.lifetime.end.p0(ptr nonnull %17) #28
-  invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvT_SE_(ptr noundef nonnull %i.nm, ptr noundef nonnull %i.nn)
-          to label %_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit1536 unwind label %bb.da
+  %201 = load ptr, ptr %13, align 8, !tbaa !66    ; 4 uses
+  %202 = load ptr, ptr %i.np, align 8, !tbaa !68
+  invoke void @_ZNSt12_Destroy_auxILb0EE9__destroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEEEvT_SE_(ptr noundef %201, ptr noundef %202)
+          to label %_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i1533 unwind label %bb.da
+
+_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i1533: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit1532
+  %.not.i.i.i1534 = icmp eq ptr %201, null
+  br i1 %.not.i.i.i1534, label %_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit1536, label %203
+
+203:                                              ; preds = %_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i1533
+  %204 = load ptr, ptr %i.no, align 8, !tbaa !67
+  %205 = ptrtoint ptr %204 to i64
+  %206 = ptrtoint ptr %201 to i64
+  %207 = sub i64 %205, %206
+  call void @_ZdlPvm(ptr noundef nonnull %201, i64 noundef %207) #29
+  br label %_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit1536
 
 bb.da:                                            ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit1532
   %i.vz = landingpad { ptr, i32 }
@@ -1573,8 +1600,7 @@ bb.da:                                            ; preds = %_ZNSt6vectorINSt7__
   call void @__clang_call_terminate(ptr %i.wa) #31
   unreachable
 
-_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit1536: ; preds = %_ZNSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaIS5_EED2Ev.exit1532
-  call void @_ZdlPvm(ptr noundef nonnull %i.nm, i64 noundef 136) #29
+_ZNSt6vectorI21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESaISA_EED2Ev.exit1536: ; preds = %_ZSt8_DestroyIP21cmCommandLineArgumentIFbRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEESA_EvT_SC_RSaIT0_E.exit.i1533, %203
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #28
   %i.wb = load i8, ptr %i.ne, align 8, !tbaa !59, !range !38, !noundef !39
   %i.wc = trunc nuw i8 %i.wb to i1

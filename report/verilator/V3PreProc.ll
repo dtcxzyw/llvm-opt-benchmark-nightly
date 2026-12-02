@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %_ZSt4endlIcSt11char
 
 _ZN8V3PreLex10curStreampEv.exit14:                ; preds = %bb.h
   %i.bb = getelementptr inbounds nuw i8, ptr %1, i64 80
-  %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !55, !noalias !1072 ; 3 uses
+  %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !55, !noalias !1072
   %i.bd = getelementptr inbounds i8, ptr %i.bc, i64 -8
   %i.be = load ptr, ptr %i.bd, align 8, !tbaa !56 ; 2 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %i.be, i64 504
@@ -217,7 +217,7 @@ _ZN8V3PreLex10curStreampEv.exit14:                ; preds = %bb.h
 
 _ZN8V3PreLex10curStreampEv.exit14.thread:         ; preds = %bb.h
   %i.bk = getelementptr inbounds i8, ptr %i.ax, i64 -8
-  %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !58 ; 8 uses
+  %i.bl = load ptr, ptr %i.bk, align 8, !tbaa !58 ; 10 uses
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 104
   %i.bn = load i8, ptr %i.bm, align 8, !tbaa !197, !range !87, !noundef !88
   %i.bo = trunc nuw i8 %i.bn to i1
@@ -290,20 +290,19 @@ bb.m:                                             ; preds = %bb.l, %bb.k
 
 _ZN8V3PreLex10curStreampEv.exit21:                ; preds = %_ZN8V3PreLex10curStreampEv.exit15.thread
   %i.co = getelementptr inbounds nuw i8, ptr %i.bg, i64 100
-  %i.cp = load i32, ptr %i.co, align 4, !tbaa !1070
-  switch i32 %i.cp, label %bb.p [
+  %i.cp = load i32, ptr %i.co, align 4, !tbaa !1070 ; 2 uses
+  switch i32 %i.cp, label %bb.o [
     i32 0, label %.thread52
     i32 1, label %.thread54
-    i32 2, label %bb.o
   ]
 
 _ZN8V3PreLex10curStreampEv.exit21.thread:         ; preds = %_ZN8V3PreLex10curStreampEv.exit15
   %i.cq = getelementptr inbounds nuw i8, ptr %i.bl, i64 100
   %i.cr = load i32, ptr %i.cq, align 4, !tbaa !1070
-  switch i32 %i.cr, label %_ZN8V3PreLex12curFilelinepEv.exit37 [
+  switch i32 %i.cr, label %bb.p [
     i32 0, label %.thread52
     i32 1, label %bb.n
-    i32 2, label %_ZN8V3PreLex12curFilelinepEv.exit35
+    i32 2, label %_ZN8V3PreLex10curStreampEv.exit34.thread
   ]
 
 .thread52:                                        ; preds = %_ZN8V3PreLex10curStreampEv.exit21.thread, %_ZN8V3PreLex10curStreampEv.exit21
@@ -336,31 +335,42 @@ bb.n:                                             ; preds = %_ZN8V3PreLex10curSt
   br label %bb.r
 
 bb.o:                                             ; preds = %_ZN8V3PreLex10curStreampEv.exit21
-  %i.db = getelementptr inbounds i8, ptr %i.bc, i64 -8
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 80
+  %5 = icmp eq i32 %i.cp, 2
+  %6 = load ptr, ptr %4, align 8, !tbaa !55, !noalias !88
+  %i.db = getelementptr inbounds i8, ptr %6, i64 -8
   %i.dc = load ptr, ptr %i.db, align 8, !tbaa !56
   %i.dd = getelementptr inbounds nuw i8, ptr %i.dc, i64 504
-  %i.de = load ptr, ptr %i.dd, align 8, !tbaa !58
+  %i.de = load ptr, ptr %i.dd, align 8, !tbaa !58 ; 3 uses
+  %7 = getelementptr inbounds nuw i8, ptr %i.de, i64 100 ; 2 uses
+  br i1 %5, label %9, label %10
+
+_ZN8V3PreLex10curStreampEv.exit34.thread:         ; preds = %_ZN8V3PreLex10curStreampEv.exit21.thread
+  %8 = getelementptr inbounds nuw i8, ptr %i.bl, i64 100
+  store i32 3, ptr %8, align 4, !tbaa !1070
   br label %_ZN8V3PreLex12curFilelinepEv.exit35
 
-_ZN8V3PreLex12curFilelinepEv.exit35:              ; preds = %_ZN8V3PreLex10curStreampEv.exit21.thread, %bb.o
-  %.sink109 = phi ptr [ %i.de, %bb.o ], [ %i.bl, %_ZN8V3PreLex10curStreampEv.exit21.thread ] ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %.sink109, i64 100
-  store i32 3, ptr %4, align 4, !tbaa !1070
+9:                                                ; preds = %bb.o
+  store i32 3, ptr %7, align 4, !tbaa !1070
+  br label %_ZN8V3PreLex12curFilelinepEv.exit35
+
+_ZN8V3PreLex12curFilelinepEv.exit35:              ; preds = %_ZN8V3PreLex10curStreampEv.exit34.thread, %9
+  %.sink109 = phi ptr [ %i.de, %9 ], [ %i.bl, %_ZN8V3PreLex10curStreampEv.exit34.thread ]
   %i.df = load ptr, ptr %.sink109, align 8, !tbaa !69
   tail call void @_ZNK8FileLine17lineDirectiveStrgB5cxx11Ei(ptr dead_on_unwind writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(48) %i.df, i32 noundef 0)
   br label %bb.r
 
-bb.p:                                             ; preds = %_ZN8V3PreLex10curStreampEv.exit21
-  %5 = getelementptr inbounds i8, ptr %i.bc, i64 -8
-  %6 = load ptr, ptr %5, align 8, !tbaa !56
-  %i.dg = getelementptr inbounds nuw i8, ptr %6, i64 504
-  %7 = load ptr, ptr %i.dg, align 8, !tbaa !58
+bb.p:                                             ; preds = %_ZN8V3PreLex10curStreampEv.exit21.thread
+  %i.dg = getelementptr inbounds nuw i8, ptr %i.bl, i64 100
+  store i32 0, ptr %i.dg, align 4, !tbaa !1070
   br label %_ZN8V3PreLex12curFilelinepEv.exit37
 
-_ZN8V3PreLex12curFilelinepEv.exit37:              ; preds = %_ZN8V3PreLex10curStreampEv.exit21.thread, %bb.p
-  %.sink110 = phi ptr [ %7, %bb.p ], [ %i.bl, %_ZN8V3PreLex10curStreampEv.exit21.thread ] ; 5 uses
-  %8 = getelementptr inbounds nuw i8, ptr %.sink110, i64 100
-  store i32 0, ptr %8, align 4, !tbaa !1070
+10:                                               ; preds = %bb.o
+  store i32 0, ptr %7, align 4, !tbaa !1070
+  br label %_ZN8V3PreLex12curFilelinepEv.exit37
+
+_ZN8V3PreLex12curFilelinepEv.exit37:              ; preds = %bb.p, %10
+  %.sink110 = phi ptr [ %i.de, %10 ], [ %i.bl, %bb.p ] ; 4 uses
   %i.dh = load ptr, ptr %.sink110, align 8, !tbaa !69 ; 2 uses
   %i.di = getelementptr inbounds nuw i8, ptr %.sink110, i64 8
   %i.dj = load ptr, ptr %i.di, align 8, !tbaa !173

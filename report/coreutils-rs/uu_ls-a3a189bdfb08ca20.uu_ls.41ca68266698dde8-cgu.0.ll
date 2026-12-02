@@ -205,12 +205,12 @@ bb.az:                                            ; preds = %_RNvYINtNtNtNtCs7tK
   %i.gq = extractvalue { ptr, ptr } %i.go, 1
   br label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtNtCs7tKScEop1B6_5alloc3vec9into_iter8IntoIterNtNtCs5EcwQX7phGK_5uu_ls7display16DisplayWithQuoteEEB1t_.exit46
 
-bb.ba:                                            ; preds = %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36.thread, %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36
+bb.ba:                                            ; preds = %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36._crit_edge, %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36.thread
+  %6 = phi i64 [ %.pre124, %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36._crit_edge ], [ %i.hg, %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36.thread ] ; 4 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.8.sroa.0.0.copyload) ]
   tail call void @llvm.experimental.noalias.scope.decl(metadata !707)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !708)
   %i.gr = load i64, ptr %3, align 8, !range !5, !alias.scope !709, !noundef !4
-  %6 = load i64, ptr %i.l, align 8, !alias.scope !709, !noundef !4 ; 4 uses
   %i.gs = icmp sgt i64 %6, -1
   tail call void @llvm.assume(i1 %i.gs)
   %i.gt = sub nsw i64 %i.gr, %6
@@ -247,14 +247,18 @@ _RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLq
   %i.he = load ptr, ptr %i.m, align 8, !alias.scope !716, !nonnull !4, !noundef !4
   %i.hf = getelementptr inbounds nuw i8, ptr %i.he, i64 %i.ha
   store i16 8224, ptr %i.hf, align 1, !noalias !716
-  %i.hg = add nuw i64 %i.ha, 2
+  %i.hg = add nuw i64 %i.ha, 2                    ; 2 uses
   store i64 %i.hg, ptr %i.l, align 8, !alias.scope !716
   br label %bb.ba
 
 _RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36: ; preds = %bb.bb
   %i.hh = tail call noundef ptr @_RNvMs_NtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriterINtB4_9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutE14write_all_coldCs5EcwQX7phGK_5uu_ls(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %3, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @31, i64 noundef range(i64 0, -9223372036854775808) 2) #36 ; 2 uses
   %.not21 = icmp eq ptr %i.hh, null
-  br i1 %.not21, label %bb.ba, label %.loopexit
+  br i1 %.not21, label %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36._crit_edge, label %.loopexit
+
+_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36._crit_edge: ; preds = %_RNvYINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutENtNtNtCs6JMX4GRUq9U_4core2io5write5Write9write_fmtCs5EcwQX7phGK_5uu_ls.exit36
+  %.pre124 = load i64, ptr %i.l, align 8, !alias.scope !709
+  br label %bb.ba
 
 bb.bc:                                            ; preds = %_RINvNtCs5EcwQX7phGK_5uu_ls7display12write_os_strINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutEEB4_.exit.thread, %_RINvNtCs5EcwQX7phGK_5uu_ls7display12write_os_strINtNtNtNtCs7tKScEop1B6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCs2vKOLqTMYjT_3std2io5stdio6StdoutEEB4_.exit
   %i.hi = icmp eq i64 %.sroa.049.0.copyload50, 0

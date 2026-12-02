@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   br label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit"
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit": ; preds = %"._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit_crit_edge", %bb.a
-  %i.f = phi i64 [ %.pre17, %"._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit_crit_edge" ], [ %i.d, %bb.a ]
+  %i.f = phi i64 [ %.pre17, %"._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit_crit_edge" ], [ %i.d, %bb.a ] ; 2 uses
   %i.g = phi i64 [ %.pre, %"._ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit_crit_edge" ], [ 0, %bb.a ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 32, i1 false)
@@ -249,6 +249,7 @@ bb.c:                                             ; preds = %"_ZN5alloc3vec16Vec
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i.thread": ; preds = %bb.c
   %.phi.trans.insert.i10 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.pre.i.pre = load i64, ptr %i.b, align 8, !alias.scope !10659
+  %.pre20.pre = load i64, ptr %0, align 8, !range !21, !alias.scope !10659
   br label %bb.d
 
 "_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i": ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit"
@@ -289,12 +290,12 @@ bb.c:                                             ; preds = %"_ZN5alloc3vec16Vec
   ret void
 
 bb.d:                                             ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i", %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i.thread"
+  %.pre20 = phi i64 [ %.pre20.pre, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i.thread" ], [ %i.f, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i" ]
   %.pre.i = phi i64 [ %.pre.i.pre, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i.thread" ], [ %i.g, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i" ] ; 3 uses
   %.phi.trans.insert.i11 = phi ptr [ %.phi.trans.insert.i10, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i.thread" ], [ %.phi.trans.insert.i, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17ha04814356e46461eE.exit.i" ] ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 8
   %.val1.pre.i = load ptr, ptr %.phi.trans.insert.i11, align 8, !alias.scope !10655 ; 2 uses
-  %2 = load i64, ptr %0, align 8, !range !21, !alias.scope !10659, !noundef !13
-  %i.ae = sub i64 %2, %.pre.i
+  %i.ae = sub i64 %.pre20, %.pre.i
   %i.af = icmp ugt i64 %.val.i, %i.ae
   br i1 %i.af, label %bb.e, label %._crit_edge.i.loopexit, !prof !20
 

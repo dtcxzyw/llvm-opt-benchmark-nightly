@@ -204,15 +204,16 @@ bb.c:                                             ; preds = %netif_running.exit
 bb.d:                                             ; preds = %._crit_edge
   %i.v = getelementptr i8, ptr %1, i64 8
   %i.w = load i32, ptr %i.v, align 4
-  %.not = icmp eq i32 %i.w, 0
+  %.not = icmp eq i32 %i.w, 0                     ; 2 uses
   %i.x = getelementptr i8, ptr %1, i64 12
   %i.y = load i32, ptr %i.x, align 4
   %.not37 = icmp eq i32 %i.y, 0                   ; 2 uses
   %i.z = getelementptr i8, ptr %0, i64 4964
-  %..a = select i1 %.not37, i32 1, i32 3
-  %.47 = select i1 %.not37, i32 0, i32 2
-  %.sink = select i1 %.not, i32 %.47, i32 %..a    ; 2 uses
-  store i32 %.sink, ptr %i.z, align 4
+  %. = select i1 %.not37, i32 1, i32 3            ; 2 uses
+  %..a = select i1 %.not37, i32 0, i32 2          ; 2 uses
+  %.47 = select i1 %.not, i32 %..a, i32 %.
+  %.sink = select i1 %.not, i32 %..a, i32 %.
+  store i32 %.47, ptr %i.z, align 4
   %i.aa = getelementptr i8, ptr %0, i64 4960
   store i32 %.sink, ptr %i.aa, align 8
   %i.ab = getelementptr i8, ptr %0, i64 5192

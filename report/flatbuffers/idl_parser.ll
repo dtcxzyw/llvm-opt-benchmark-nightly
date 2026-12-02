@@ -205,14 +205,21 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i339: ; preds = %.cri
   br i1 %.not.i.i.i340, label %.critedge179, label %_ZNK10reflection6Schema8servicesEv.exit343
 
 _ZNK10reflection6Schema8servicesEv.exit343:       ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i339
-  %i.yh = zext i16 %i.yg to i64
+  %i.yh = zext i16 %i.yg to i64                   ; 3 uses
   %i.yi = getelementptr inbounds nuw i8, ptr %1, i64 %i.yh ; 2 uses
-  %i.yj = load i32, ptr %i.yi, align 4, !tbaa !221
-  %i.yk = zext i32 %i.yj to i64
+  %i.yj = load i32, ptr %i.yi, align 4, !tbaa !221 ; 2 uses
+  %i.yk = zext i32 %i.yj to i64                   ; 2 uses
   %i.yl = getelementptr inbounds nuw i8, ptr %i.yi, i64 %i.yk ; 2 uses
   %.pre631.a = load i32, ptr %i.yl, align 4, !tbaa !523, !noalias !2149
-  %.mask = and i32 %.pre631.a, 1073741823
-  %.not505589 = icmp eq i32 %.mask, 0
+  %17 = zext i32 %i.yj to i64
+  %18 = add nuw nsw i64 %i.yh, %17
+  %19 = add nuw nsw i64 %18, 4
+  %20 = shl i32 %.pre631.a, 2
+  %21 = zext i32 %20 to i64
+  %22 = add nuw nsw i64 %19, %21
+  %23 = add nuw nsw i64 %i.yh, %i.yk
+  %24 = add nuw nsw i64 %23, 4
+  %.not505589 = icmp samesign eq i64 %24, %22
   br i1 %.not505589, label %.critedge179, label %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i347.lr.ph
 
 _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i347.lr.ph: ; preds = %_ZNK10reflection6Schema8servicesEv.exit343
@@ -463,14 +470,21 @@ _ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i364: ; preds = %_ZNK
   br i1 %.not.i.i.i365, label %_ZNK10reflection6Schema9fbs_filesEv.exit.thread, label %_ZNK10reflection6Schema9fbs_filesEv.exit368
 
 _ZNK10reflection6Schema9fbs_filesEv.exit368:      ; preds = %_ZNK11flatbuffers5Table22GetOptionalFieldOffsetEt.exit.i.i.i364
-  %i.ack = zext i16 %i.acj to i64
+  %i.ack = zext i16 %i.acj to i64                 ; 3 uses
   %i.acl = getelementptr inbounds nuw i8, ptr %1, i64 %i.ack ; 2 uses
-  %i.acm = load i32, ptr %i.acl, align 4, !tbaa !221
-  %i.acn = zext i32 %i.acm to i64
+  %i.acm = load i32, ptr %i.acl, align 4, !tbaa !221 ; 2 uses
+  %i.acn = zext i32 %i.acm to i64                 ; 2 uses
   %i.aco = getelementptr inbounds nuw i8, ptr %i.acl, i64 %i.acn ; 2 uses
   %.pre637.a = load i32, ptr %i.aco, align 4, !tbaa !525, !noalias !2151
-  %.mask758 = and i32 %.pre637.a, 1073741823
-  %.not507597 = icmp eq i32 %.mask758, 0
+  %25 = zext i32 %i.acm to i64
+  %26 = add nuw nsw i64 %i.ack, %25
+  %27 = add nuw nsw i64 %26, 4
+  %28 = shl i32 %.pre637.a, 2
+  %29 = zext i32 %28 to i64
+  %30 = add nuw nsw i64 %27, %29
+  %31 = add nuw nsw i64 %i.ack, %i.acn
+  %32 = add nuw nsw i64 %31, 4
+  %.not507597 = icmp samesign eq i64 %32, %30
   br i1 %.not507597, label %_ZNK10reflection6Schema9fbs_filesEv.exit.thread, label %.lr.ph599
 
 .lr.ph599:                                        ; preds = %_ZNK10reflection6Schema9fbs_filesEv.exit368

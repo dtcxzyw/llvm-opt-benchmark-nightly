@@ -204,10 +204,10 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph62
   %i.j = load i64, ptr %.fr.us61, align 2         ; 2 uses
   %.not12.not.us = icmp eq i64 %i.j, 0
+  %1 = load ptr, ptr %0, align 8, !tbaa !127      ; 7 uses
   br i1 %.not12.not.us, label %bb.c, label %.split46.us
 
 bb.c:                                             ; preds = %bb.b
-  %1 = load ptr, ptr %0, align 8, !tbaa !127      ; 4 uses
   %i.k = ptrtoint ptr %1 to i64, !nosanitize !12  ; 2 uses
   %i.l = add i64 %i.k, 64, !nosanitize !12        ; 2 uses
   %i.m = icmp ne ptr %1, null, !nosanitize !12
@@ -247,11 +247,10 @@ bb.f:                                             ; preds = %bb.a
 .split46.us:                                      ; preds = %bb.b
   %i.v = tail call range(i64 0, 65) i64 @llvm.cttz.i64(i64 range(i64 1, 0) %i.j, i1 true) ; 2 uses
   %.0.i = lshr i64 %i.v, 4                        ; 3 uses
-  %2 = load ptr, ptr %0, align 8, !tbaa !127      ; 3 uses
   %i.w = and i64 %i.v, 48
-  %i.x = ptrtoint ptr %2 to i64, !nosanitize !12  ; 3 uses
+  %i.x = ptrtoint ptr %1 to i64, !nosanitize !12  ; 3 uses
   %i.y = add i64 %i.w, %i.x, !nosanitize !12      ; 3 uses
-  %i.z = icmp ne ptr %2, null, !nosanitize !12
+  %i.z = icmp ne ptr %1, null, !nosanitize !12
   %i.aa = icmp eq i64 %i.y, 0
   %i.ab = xor i1 %i.z, %i.aa
   %i.ac = icmp uge i64 %i.y, %i.x, !nosanitize !12
@@ -263,7 +262,7 @@ bb.g:                                             ; preds = %.split46.us
   unreachable, !nosanitize !12
 
 bb.h:                                             ; preds = %.split46.us
-  %i.ae = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %.0.i
+  %i.ae = getelementptr inbounds nuw [16 x i8], ptr %1, i64 %.0.i
   store ptr %i.ae, ptr %0, align 8, !tbaa !127
   %i.af = shl nuw nsw i64 %.0.i, 1
   %i.ag = add i64 %i.af, %i.g, !nosanitize !12    ; 2 uses

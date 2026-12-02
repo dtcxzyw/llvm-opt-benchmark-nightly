@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 1528
   %i.c = zext nneg i32 %4 to i64
-  %i.d = getelementptr inbounds nuw [48 x i8], ptr %i.b, i64 %i.c ; 22 uses
+  %i.d = getelementptr inbounds nuw [48 x i8], ptr %i.b, i64 %i.c ; 23 uses
   %trunc = trunc nuw i64 %1 to i8
   switch i8 %trunc, label %bb.ae [
     i8 0, label %bb.d
@@ -346,7 +346,16 @@ bb.n:                                             ; preds = %bb.m
   %i.bx = load i32, ptr @qemu_loglevel, align 4
   %i.by = and i32 %i.bx, 1024
   %.not92.i = icmp eq i32 %i.by, 0
-  br i1 %.not92.i, label %.critedge.sink.split.i, label %.critedge.sink.split.sink.split.i, !prof !7
+  br i1 %.not92.i, label %6, label %5, !prof !7
+
+5:                                                ; preds = %bb.n
+  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.10, ptr noundef nonnull @__func__.bcm2835_dma_update) #3
+  br label %6
+
+6:                                                ; preds = %5, %bb.n
+  %7 = load i32, ptr %i.d, align 8
+  %8 = or i32 %7, 256
+  br label %.critedge.i
 
 bb.o:                                             ; preds = %bb.m
   %i.bz = and i32 %.074.i, 3
@@ -379,7 +388,16 @@ bb.p:                                             ; preds = %bb.o
   %i.ch = load i32, ptr @qemu_loglevel, align 4
   %i.ci = and i32 %i.ch, 2048
   %.not93.i = icmp eq i32 %i.ci, 0
-  br i1 %.not93.i, label %.critedge.sink.split.i, label %.critedge.sink.split.sink.split.i, !prof !7
+  br i1 %.not93.i, label %10, label %9, !prof !7
+
+9:                                                ; preds = %bb.p
+  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull @.str.11, ptr noundef nonnull @__func__.bcm2835_dma_update) #3
+  br label %10
+
+10:                                               ; preds = %9, %bb.p
+  %11 = load i32, ptr %i.d, align 8
+  %12 = or i32 %11, 256
+  br label %.critedge.i
 
 .preheader.i:                                     ; preds = %.preheader.preheader.i, %bb.z
   %i.cj = phi i32 [ %i.cx, %bb.z ], [ %i.bj, %.preheader.preheader.i ]
@@ -486,23 +504,13 @@ bb.ab:                                            ; preds = %bb.aa, %.split.us
   %.not78.i = icmp eq i32 %i.dq, 0
   br i1 %.not78.i, label %.critedge.i.loopexit, label %bb.j, !llvm.loop !9
 
-.critedge.sink.split.sink.split.i:                ; preds = %bb.p, %bb.n
-  %.str.11.sink.i = phi ptr [ @.str.10, %bb.n ], [ @.str.11, %bb.p ]
-  tail call void (ptr, ...) @qemu_log(ptr noundef nonnull %.str.11.sink.i, ptr noundef nonnull @__func__.bcm2835_dma_update) #3
-  br label %.critedge.sink.split.i
-
-.critedge.sink.split.i:                           ; preds = %.critedge.sink.split.sink.split.i, %bb.p, %bb.n
-  %5 = load i32, ptr %i.d, align 8
-  %6 = or i32 %5, 256
-  br label %.critedge.i
-
-.critedge.i.loopexit:                             ; preds = %bb.j, %bb.ab
+.critedge.i.loopexit:                             ; preds = %bb.ab, %bb.j
   %.pre39 = load i32, ptr %i.d, align 8
   br label %.critedge.i
 
-.critedge.i:                                      ; preds = %.critedge.i.loopexit, %.critedge.sink.split.i
-  %7 = phi i32 [ %.pre39, %.critedge.i.loopexit ], [ %6, %.critedge.sink.split.i ]
-  %i.dr = and i32 %7, -18
+.critedge.i:                                      ; preds = %.critedge.i.loopexit, %10, %6
+  %13 = phi i32 [ %8, %6 ], [ %.pre39, %.critedge.i.loopexit ], [ %12, %10 ]
+  %i.dr = and i32 %13, -18
   %i.ds = or disjoint i32 %i.dr, 16
   store i32 %i.ds, ptr %i.d, align 8
   br label %bcm2835_dma_update.exit

@@ -204,8 +204,8 @@ bb.h:                                             ; preds = %bb.f
 
 .thread:                                          ; preds = %bb.h, %bb.e, %bb.d
   %i.p = phi ptr [ %i.c, %bb.d ], [ %i.b, %bb.e ], [ %i.m, %bb.h ] ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 3 uses
-  %i.r = load i64, ptr %i.q, align 8
+  %i.q = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 4 uses
+  %i.r = load i64, ptr %i.q, align 8              ; 2 uses
   %i.s = getelementptr inbounds nuw [8 x i8], ptr %i.p, i64 %i.r
   %i.t = load ptr, ptr %i.s, align 8              ; 2 uses
   %i.u = icmp eq ptr %i.t, %0
@@ -237,12 +237,13 @@ bb.j:                                             ; preds = %bb.i
   %i.al = getelementptr inbounds nuw i8, ptr %i.ak, i64 28
   store i32 %i.ag, ptr %i.al, align 4
   %.pre = load ptr, ptr %i.a, align 8
+  %.pre28 = load i64, ptr %i.q, align 8
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
+  %2 = phi i64 [ %i.r, %bb.i ], [ %.pre28, %bb.j ]
   %i.am = phi ptr [ %i.p, %bb.i ], [ %.pre, %bb.j ]
-  %i.an = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %2 = load i64, ptr %i.an, align 8
+  %i.an = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.ao = getelementptr inbounds nuw [8 x i8], ptr %i.am, i64 %2
   store ptr %0, ptr %i.ao, align 8
   %i.ap = load ptr, ptr %i.a, align 8

@@ -204,7 +204,7 @@ bb.cc:                                            ; preds = %bb.cb
 
 .lr.ph687:                                        ; preds = %bb.cc, %bb.cb
   %i.qq = phi i32 [ %i.qp, %bb.cc ], [ %i.qn, %bb.cb ] ; 3 uses
-  %i.qr = sext i32 %i.qq to i64                   ; 5 uses
+  %i.qr = sext i32 %i.qq to i64                   ; 6 uses
   %i.qs = mul i64 %spec.select548, %i.qr
   %invariant.gep = getelementptr [4 x i8], ptr %i.da, i64 %i.qs
   %.pre849 = load ptr, ptr %i.t, align 8, !tbaa !132
@@ -397,13 +397,14 @@ bb.cw:                                            ; preds = %bb.cu, %bb.co
   br i1 %exitcond836.not, label %._crit_edge688, label %bb.cd, !llvm.loop !179
 
 ._crit_edge688:                                   ; preds = %bb.cw
+  %.pre850 = load ptr, ptr %i.gt, align 8, !tbaa !47 ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw [4 x i8], ptr %.pre850, i64 %i.qr
+  %.pre852 = load float, ptr %.phi.trans.insert, align 4, !tbaa !133
   %20 = fsub double %.1127, %.1
   %21 = fptrunc double %20 to float
-  %22 = load ptr, ptr %i.gt, align 8, !tbaa !47
-  %23 = getelementptr inbounds nuw [4 x i8], ptr %22, i64 %i.qr ; 2 uses
-  %24 = load float, ptr %23, align 4, !tbaa !133
-  %i.ue = fadd float %24, %21
-  store float %i.ue, ptr %23, align 4, !tbaa !133
+  %22 = getelementptr inbounds nuw [4 x i8], ptr %.pre850, i64 %i.qr
+  %i.ue = fadd float %.pre852, %21
+  store float %i.ue, ptr %22, align 4, !tbaa !133
   %indvars.iv.next838 = add nuw nsw i64 %indvars.iv837, 1 ; 2 uses
   %exitcond841.not = icmp eq i64 %indvars.iv.next838, %wide.trip.count840
   br i1 %exitcond841.not, label %._crit_edge692, label %bb.cb, !llvm.loop !180

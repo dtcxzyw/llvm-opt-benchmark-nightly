@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %_ZSt10__pop_heapIN9
   %i.bm = getelementptr inbounds i8, ptr %i.bl, i64 -8
   store ptr %i.bm, ptr %i.a, align 8, !tbaa !32
   %i.bn = load ptr, ptr %2, align 8, !tbaa !38    ; 2 uses
-  %i.bo = load ptr, ptr %i.d, align 8, !tbaa !38  ; 2 uses
+  %i.bo = load ptr, ptr %i.d, align 8, !tbaa !38  ; 3 uses
   %i.bp = icmp eq ptr %i.bn, %i.bo
   br i1 %i.bp, label %.critedge112, label %.lr.ph
 
@@ -216,7 +216,7 @@ bb.g:                                             ; preds = %_ZSt10__pop_heapIN9
 bb.h:                                             ; preds = %bb.j
   %i.br = getelementptr inbounds nuw i8, ptr %.sroa.080.0149, i64 8 ; 2 uses
   %i.bs = icmp eq ptr %i.br, %i.bo
-  br i1 %i.bs, label %.critedge112, label %bb.i
+  br i1 %i.bs, label %.critedge112.loopexit, label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph, %bb.h
   %.sroa.080.0149 = phi ptr [ %i.bn, %.lr.ph ], [ %i.br, %bb.h ] ; 2 uses
@@ -233,8 +233,12 @@ bb.j:                                             ; preds = %bb.i
   %i.by = fcmp olt float %i.bx, %i.y
   br i1 %i.by, label %bb.n, label %bb.h
 
-.critedge112:                                     ; preds = %bb.h, %bb.g
-  %5 = load ptr, ptr %i.d, align 8, !tbaa !32     ; 6 uses
+.critedge112.loopexit:                            ; preds = %bb.h
+  %.pre = load ptr, ptr %i.d, align 8, !tbaa !32
+  br label %.critedge112
+
+.critedge112:                                     ; preds = %.critedge112.loopexit, %bb.g
+  %5 = phi ptr [ %i.bo, %bb.g ], [ %.pre, %.critedge112.loopexit ] ; 6 uses
   %i.bz = load ptr, ptr %i.e, align 8, !tbaa !42
   %.not.i = icmp eq ptr %5, %i.bz
   br i1 %.not.i, label %bb.l, label %bb.k
@@ -637,7 +641,7 @@ bb.g:                                             ; preds = %_ZSt10__pop_heapIN9
   %i.bm = getelementptr inbounds i8, ptr %i.bl, i64 -8
   store ptr %i.bm, ptr %i.a, align 8, !tbaa !47
   %i.bn = load ptr, ptr %2, align 8, !tbaa !51    ; 2 uses
-  %i.bo = load ptr, ptr %i.d, align 8, !tbaa !51  ; 2 uses
+  %i.bo = load ptr, ptr %i.d, align 8, !tbaa !51  ; 3 uses
   %i.bp = icmp eq ptr %i.bn, %i.bo
   br i1 %i.bp, label %.critedge112, label %.lr.ph
 
@@ -648,7 +652,7 @@ bb.g:                                             ; preds = %_ZSt10__pop_heapIN9
 bb.h:                                             ; preds = %bb.j
   %i.br = getelementptr inbounds nuw i8, ptr %.sroa.080.0149, i64 8 ; 2 uses
   %i.bs = icmp eq ptr %i.br, %i.bo
-  br i1 %i.bs, label %.critedge112, label %bb.i
+  br i1 %i.bs, label %.critedge112.loopexit, label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph, %bb.h
   %.sroa.080.0149 = phi ptr [ %i.bn, %.lr.ph ], [ %i.br, %bb.h ] ; 2 uses
@@ -665,8 +669,12 @@ bb.j:                                             ; preds = %bb.i
   %i.by = fcmp ogt float %i.bx, %i.y
   br i1 %i.by, label %bb.n, label %bb.h
 
-.critedge112:                                     ; preds = %bb.h, %bb.g
-  %5 = load ptr, ptr %i.d, align 8, !tbaa !47     ; 6 uses
+.critedge112.loopexit:                            ; preds = %bb.h
+  %.pre = load ptr, ptr %i.d, align 8, !tbaa !47
+  br label %.critedge112
+
+.critedge112:                                     ; preds = %.critedge112.loopexit, %bb.g
+  %5 = phi ptr [ %i.bo, %bb.g ], [ %.pre, %.critedge112.loopexit ] ; 6 uses
   %i.bz = load ptr, ptr %i.e, align 8, !tbaa !52
   %.not.i = icmp eq ptr %5, %i.bz
   br i1 %.not.i, label %bb.l, label %bb.k

@@ -205,7 +205,7 @@ _ZNSt10unique_ptrIN8facebook5velox6common6FilterESt14default_deleteIS3_EED2Ev.ex
   br i1 %.not41.i.i, label %.lr.ph.i.preheader.i, label %.critedge30.i.i
 
 .lr.ph.i.preheader.i:                             ; preds = %_ZNSt10unique_ptrIN8facebook5velox6common6FilterESt14default_deleteIS3_EED2Ev.exit.i.i
-  %i.nz = load ptr, ptr %14, align 8, !noalias !1137 ; 2 uses
+  %i.nz = load ptr, ptr %14, align 8, !noalias !1137 ; 3 uses
   %i.oa = ptrtoint ptr %i.nz to i64
   %i.ob = sub i64 %i.nw, %i.oa
   %i.oc = ashr exact i64 %i.ob, 3
@@ -219,15 +219,15 @@ _ZNSt10unique_ptrIN8facebook5velox6common6FilterESt14default_deleteIS3_EED2Ev.ex
   br label %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit67.i.i
 
 .lr.ph.i.i:                                       ; preds = %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i, %.lr.ph.i.preheader.i
-  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i ], [ 1, %.lr.ph.i.preheader.i ] ; 2 uses
+  %indvars.iv.i.i = phi i64 [ %indvars.iv.next.i.i, %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i ], [ 1, %.lr.ph.i.preheader.i ] ; 3 uses
   %i.oe = phi ptr [ %i.nz, %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i ], [ %.pre.i, %.lr.ph.i.preheader.i ]
   %i.of = phi ptr [ %i.ry, %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i ], [ %i.nv, %.lr.ph.i.preheader.i ] ; 14 uses
   %i.og = phi ptr [ %i.rx, %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i ], [ %i.nv, %.lr.ph.i.preheader.i ] ; 9 uses
   %i.oh = phi ptr [ %i.rw, %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i ], [ %i.nt, %.lr.ph.i.preheader.i ] ; 19 uses
   %i.oi = getelementptr inbounds i8, ptr %i.of, i64 -8 ; 3 uses
   %i.oj = load ptr, ptr %i.oi, align 8, !tbaa !340, !noalias !1151 ; 2 uses
-  %i.ok = getelementptr inbounds nuw [8 x i8], ptr %i.oe, i64 %indvars.iv.i.i ; 4 uses
-  %i.ol = load ptr, ptr %i.ok, align 8, !noalias !1151 ; 3 uses
+  %i.ok = getelementptr inbounds nuw [8 x i8], ptr %i.oe, i64 %indvars.iv.i.i
+  %i.ol = load ptr, ptr %i.ok, align 8, !tbaa !340, !noalias !1151 ; 2 uses
   %i.om = getelementptr i8, ptr %i.oj, i64 16
   %.val.i.i = load i64, ptr %i.om, align 8, !noalias !1151 ; 8 uses
   %i.on = getelementptr i8, ptr %i.oj, i64 24
@@ -235,7 +235,6 @@ _ZNSt10unique_ptrIN8facebook5velox6common6FilterESt14default_deleteIS3_EED2Ev.ex
   %i.oo = getelementptr i8, ptr %i.ol, i64 24
   %.val33.i.i = load i64, ptr %i.oo, align 8, !noalias !1151 ; 2 uses
   %i.op = icmp eq i64 %.val31.i.i, 9223372036854775807
-  %17 = ptrtoint ptr %i.ol to i64
   br i1 %i.op, label %bb.bv, label %bb.bu
 
 bb.bu:                                            ; preds = %.lr.ph.i.i
@@ -360,12 +359,14 @@ _ZNSt10unique_ptrIN8facebook5velox6common9IsNotNullESt14default_deleteIS3_EED2Ev
   br label %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit70.i.i
 
 bb.cd:                                            ; preds = %bb.bu
+  %17 = getelementptr inbounds nuw [8 x i8], ptr %i.nz, i64 %indvars.iv.i.i ; 4 uses
   %.not.i58.i.i = icmp eq ptr %i.of, %i.og
   br i1 %.not.i58.i.i, label %bb.cf, label %bb.ce
 
 bb.ce:                                            ; preds = %bb.cd
-  store i64 %17, ptr %i.of, align 8, !tbaa !340, !noalias !1151
-  store ptr null, ptr %i.ok, align 8, !tbaa !340, !noalias !1151
+  %18 = load i64, ptr %17, align 8, !tbaa !340, !noalias !1151
+  store i64 %18, ptr %i.of, align 8, !tbaa !340, !noalias !1151
+  store ptr null, ptr %17, align 8, !tbaa !340, !noalias !1151
   %i.qc = getelementptr inbounds nuw i8, ptr %i.of, i64 8
   br label %_ZNSt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS3_EED2Ev.exit64.i.i
 
@@ -401,9 +402,9 @@ _ZNKSt6vectorISt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_de
 
 .noexc97.i.i:                                     ; preds = %_ZNKSt6vectorISt10unique_ptrIN8facebook5velox6common11BigintRangeESt14default_deleteIS4_EESaIS7_EE12_M_check_lenEmPKc.exit.i78.i.i
   %i.qo = getelementptr inbounds nuw i8, ptr %i.qn, i64 %i.qf
-  %i.qp = load i64, ptr %i.ok, align 8, !tbaa !340, !noalias !1151
+  %i.qp = load i64, ptr %17, align 8, !tbaa !340, !noalias !1151
   store i64 %i.qp, ptr %i.qo, align 8, !tbaa !340, !noalias !1151
-  store ptr null, ptr %i.ok, align 8, !tbaa !340, !noalias !1151
+  store ptr null, ptr %17, align 8, !tbaa !340, !noalias !1151
   %.not10.i.i.i.i81.i.i = icmp eq ptr %i.oh, %i.of
   br i1 %.not10.i.i.i.i81.i.i, label %.noexc60.i.i, label %iter.check1578
 

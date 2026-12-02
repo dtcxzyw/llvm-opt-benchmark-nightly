@@ -205,11 +205,11 @@ _ZNSt6vectorISt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EESaIS6_EE7rese
   br label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph43, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35
-  %i.cj = phi ptr [ %i.ch, %.lr.ph43 ], [ %4, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ] ; 3 uses
-  %1 = phi i64 [ %i.ci, %.lr.ph43 ], [ %i.eb, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ]
-  %2 = phi ptr [ %i.cg, %.lr.ph43 ], [ %5, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ] ; 2 uses
-  %i.ck = phi i64 [ 0, %.lr.ph43 ], [ %3, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ] ; 3 uses
-  %i.cl = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.ck ; 2 uses
+  %i.cj = phi ptr [ %i.cg, %.lr.ph43 ], [ %3, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ] ; 3 uses
+  %1 = phi ptr [ %i.ch, %.lr.ph43 ], [ %4, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ] ; 4 uses
+  %2 = phi i64 [ %i.ci, %.lr.ph43 ], [ %i.eb, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ]
+  %i.ck = phi i64 [ 0, %.lr.ph43 ], [ %5, %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35 ] ; 3 uses
+  %i.cl = getelementptr inbounds nuw [8 x i8], ptr %i.cj, i64 %i.ck ; 2 uses
   %i.cm = load ptr, ptr %i.cl, align 8            ; 6 uses
   %i.cn = load ptr, ptr %i.cm, align 8, !tbaa !76
   %i.co = getelementptr inbounds nuw i8, ptr %i.cn, i64 152
@@ -219,7 +219,7 @@ bb.h:                                             ; preds = %.lr.ph43, %_ZNSt10u
   br i1 %.not29, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  %i.cr = add nuw i64 %i.ck, 1
+  %i.cr = add nuw i64 %i.ck, 1                    ; 2 uses
   store i64 %i.cr, ptr %i.a, align 8, !tbaa !125
   br label %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35, !llvm.loop !559
 
@@ -232,8 +232,8 @@ bb.j:                                             ; preds = %bb.h
 bb.k:                                             ; preds = %bb.j
   %i.cu = add nuw i64 %i.ck, 1                    ; 2 uses
   %i.cv = add i64 %i.cs, -1                       ; 2 uses
-  %i.cw = ptrtoint ptr %i.cj to i64
-  %i.cx = sub i64 %i.cw, %1
+  %i.cw = ptrtoint ptr %1 to i64
+  %i.cx = sub i64 %i.cw, %2
   %i.cy = ashr exact i64 %i.cx, 3                 ; 5 uses
   %i.cz = add i64 %i.cy, %i.cv                    ; 4 uses
   %i.da = icmp ugt i64 %i.cz, %i.cy
@@ -248,8 +248,8 @@ bb.m:                                             ; preds = %bb.k
   br i1 %i.db, label %bb.n, label %_ZNSt6vectorISt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EESaIS6_EE6resizeEm.exit.i
 
 bb.n:                                             ; preds = %bb.m
-  %i.dc = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.cz ; 3 uses
-  %.not.i.i.i32 = icmp eq ptr %i.cj, %i.dc
+  %i.dc = getelementptr inbounds nuw [8 x i8], ptr %i.cj, i64 %i.cz ; 3 uses
+  %.not.i.i.i32 = icmp eq ptr %1, %i.dc
   br i1 %.not.i.i.i32, label %_ZNSt6vectorISt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EESaIS6_EE6resizeEm.exit.i, label %.lr.ph.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i:                                 ; preds = %bb.n, %_ZSt8_DestroyISt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EEEvPT_.exit.i.i.i.i.i
@@ -267,7 +267,7 @@ _ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i.i.i.i.i.i.i: ; preds = %.l
 
 _ZSt8_DestroyISt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EEEvPT_.exit.i.i.i.i.i: ; preds = %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i
   %i.dh = getelementptr inbounds nuw i8, ptr %.05.i.i.i.i.i, i64 8 ; 2 uses
-  %.not.i.i.i.i.i = icmp eq ptr %i.dh, %i.cj
+  %.not.i.i.i.i.i = icmp eq ptr %i.dh, %1
   br i1 %.not.i.i.i.i.i, label %_ZSt8_DestroyIPSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EES6_EvT_S8_RSaIT0_E.exit.i.i.i, label %.lr.ph.i.i.i.i.i, !llvm.loop !16
 
 _ZSt8_DestroyIPSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EES6_EvT_S8_RSaIT0_E.exit.i.i.i: ; preds = %_ZSt8_DestroyISt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EEEvPT_.exit.i.i.i.i.i
@@ -320,17 +320,20 @@ _ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i34: ; preds = %_ZNSt10uniqu
   %i.dy = getelementptr inbounds nuw i8, ptr %i.dx, i64 8
   %i.dz = load ptr, ptr %i.dy, align 8
   tail call void %i.dz(ptr noundef nonnull align 8 dereferenceable(40) %i.cm) #50, !inline_history !19
+  %.pre47 = load i64, ptr %i.a, align 8, !tbaa !125
+  %.pre48 = load ptr, ptr %i.d, align 8, !tbaa !174
+  %.pre49 = load ptr, ptr %i.b, align 8, !tbaa !175
   br label %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35
 
 _ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35: ; preds = %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i34, %bb.i
-  %3 = load i64, ptr %i.a, align 8, !tbaa !125    ; 2 uses
-  %4 = load ptr, ptr %i.d, align 8, !tbaa !174    ; 2 uses
-  %5 = load ptr, ptr %i.b, align 8, !tbaa !175    ; 2 uses
+  %3 = phi ptr [ %i.cj, %bb.i ], [ %.pre49, %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i34 ] ; 2 uses
+  %4 = phi ptr [ %1, %bb.i ], [ %.pre48, %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i34 ] ; 2 uses
+  %5 = phi i64 [ %i.cr, %bb.i ], [ %.pre47, %_ZNKSt14default_deleteIN4toml2v34nodeEEclEPS2_.exit.i34 ] ; 2 uses
   %i.ea = ptrtoint ptr %4 to i64
-  %i.eb = ptrtoint ptr %5 to i64                  ; 2 uses
+  %i.eb = ptrtoint ptr %3 to i64                  ; 2 uses
   %i.ec = sub i64 %i.ea, %i.eb
   %i.ed = ashr exact i64 %i.ec, 3
-  %i.ee = icmp ult i64 %3, %i.ed
+  %i.ee = icmp ult i64 %5, %i.ed
   br i1 %i.ee, label %bb.h, label %._crit_edge44
 
 ._crit_edge44:                                    ; preds = %_ZNSt10unique_ptrIN4toml2v34nodeESt14default_deleteIS2_EED2Ev.exit35, %_ZNSt6vectorISt10unique_ptrIN4toml2v34nodeESt14default_deleteIS3_EESaIS6_EE7reserveEm.exit

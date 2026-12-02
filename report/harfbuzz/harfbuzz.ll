@@ -205,8 +205,9 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.m
 
 ._crit_edge:                                      ; preds = %bb.d
-  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.q = load i32, ptr %i.p, align 4, !tbaa !1780 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 28
   %.not.i42 = icmp eq i32 %i.q, 0
   %i.r = add i32 %i.q, 1
   %spec.select.i = select i1 %.not.i42, i32 0, i32 %i.r ; 3 uses
@@ -216,7 +217,7 @@ bb.e:                                             ; preds = %bb.d
   store i32 0, ptr %i.u, align 8, !tbaa !1779
   store i32 0, ptr %i.i, align 4, !tbaa !1781
   %i.v = add i32 %i.m, -1
-  store i32 %i.v, ptr %i.p, align 4, !tbaa !1780
+  store i32 %i.v, ptr %2, align 4, !tbaa !1780
   %i.w = icmp eq i32 %i.l, 0
   br i1 %i.w, label %_ZN12hb_hashmap_tIjN2hb10unique_ptrI8hb_set_tEELb0EE9prime_forEj.exit, label %bb.f, !prof !265
 
@@ -619,8 +620,9 @@ bb.e:                                             ; preds = %bb.d
   br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.lr.ph
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 28
   %i.r = load i32, ptr %i.q, align 4, !tbaa !1806 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 28
   %.not.i42 = icmp eq i32 %i.r, 0
   %i.s = add i32 %i.r, 1
   %spec.select.i = select i1 %.not.i42, i32 0, i32 %i.s ; 3 uses
@@ -631,7 +633,7 @@ bb.e:                                             ; preds = %bb.d
   store i32 0, ptr %i.i, align 4, !tbaa !1807
   %notmask = shl nsw i32 -1, %narrow.i
   %i.w = xor i32 %notmask, -1
-  store i32 %i.w, ptr %i.q, align 4, !tbaa !1806
+  store i32 %i.w, ptr %2, align 4, !tbaa !1806
   %i.x = icmp eq i32 %i.l, 0
   br i1 %i.x, label %_ZN12hb_hashmap_tIj8hb_set_tLb0EE9prime_forEj.exit, label %bb.f, !prof !265
 

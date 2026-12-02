@@ -205,20 +205,24 @@ define internal fastcc noundef ptr @_ZL6fgets3P8_IO_FILEPPcPii(ptr nofree nounde
 .peel.begin:
   %i.a = load i32, ptr %2, align 4, !tbaa !24     ; 3 uses
   %i.b = icmp slt i32 %i.a, 2
-  br i1 %i.b, label %bb.a, label %bb.b
+  br i1 %i.b, label %bb.a, label %.peel.begin._crit_edge
+
+.peel.begin._crit_edge:                           ; preds = %.peel.begin
+  %.pre = load ptr, ptr %1, align 8, !tbaa !23
+  br label %bb.b
 
 bb.a:                                             ; preds = %.peel.begin
   %i.c = add nsw i32 %i.a, 4096                   ; 3 uses
   store i32 %i.c, ptr %2, align 4, !tbaa !24
   %i.d = sext i32 %i.c to i64
   %i.e = load ptr, ptr %1, align 8, !tbaa !23
-  %i.f = tail call noundef ptr @_Z12save_reallocPKcS0_iPvmm(ptr noundef nonnull @.str.77, ptr noundef nonnull @.str.22, i32 noundef 456, ptr noundef %i.e, i64 noundef range(i64 -2147483647, 2147483648) %i.d, i64 noundef 1)
+  %i.f = tail call noundef ptr @_Z12save_reallocPKcS0_iPvmm(ptr noundef nonnull @.str.77, ptr noundef nonnull @.str.22, i32 noundef 456, ptr noundef %i.e, i64 noundef range(i64 -2147483647, 2147483648) %i.d, i64 noundef 1) ; 2 uses
   store ptr %i.f, ptr %1, align 8, !tbaa !23
   br label %bb.b
 
-bb.b:                                             ; preds = %bb.a, %.peel.begin
-  %.126.peel = phi i32 [ %i.c, %bb.a ], [ %i.a, %.peel.begin ] ; 2 uses
-  %3 = load ptr, ptr %1, align 8, !tbaa !23
+bb.b:                                             ; preds = %.peel.begin._crit_edge, %bb.a
+  %3 = phi ptr [ %i.f, %bb.a ], [ %.pre, %.peel.begin._crit_edge ]
+  %.126.peel = phi i32 [ %i.c, %bb.a ], [ %i.a, %.peel.begin._crit_edge ] ; 2 uses
   %i.g = tail call ptr @fgets(ptr noundef %3, i32 noundef %.126.peel, ptr noundef %0)
   %i.h = icmp eq ptr %i.g, null
   br i1 %i.h, label %.loopexit, label %bb.c

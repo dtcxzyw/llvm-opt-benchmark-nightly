@@ -205,12 +205,13 @@ bb.p:                                             ; preds = %bb.l
 _ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25: ; preds = %bb.o, %bb.p
   %.pn19 = phi { ptr, i32 } [ %i.bi, %bb.p ], [ %i.bh, %bb.o ]
   call void @_ZdaPv(ptr noundef nonnull %i.aj) #40
+  %.pre = load ptr, ptr %11, align 8, !tbaa !114
   br label %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EED2Ev.exit26
 
 _ZNSt10unique_ptrIA_fSt14default_deleteIS0_EED2Ev.exit26: ; preds = %_ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25, %bb.n
+  %13 = phi ptr [ null, %bb.n ], [ %.pre, %_ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25 ]
   %.pn19.pn = phi { ptr, i32 } [ %i.bg, %bb.n ], [ %.pn19, %_ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #27
-  %13 = load ptr, ptr %11, align 8, !tbaa !114
   call void @free(ptr noundef %13) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #27
   %i.bj = load ptr, ptr %10, align 8, !tbaa !85
@@ -414,12 +415,13 @@ bb.p:                                             ; preds = %bb.l
 _ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25: ; preds = %bb.o, %bb.p
   %.pn19 = phi { ptr, i32 } [ %i.bi, %bb.p ], [ %i.bh, %bb.o ]
   call void @_ZdaPv(ptr noundef nonnull %i.aj) #40
+  %.pre = load ptr, ptr %11, align 8, !tbaa !114
   br label %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EED2Ev.exit26
 
 _ZNSt10unique_ptrIA_fSt14default_deleteIS0_EED2Ev.exit26: ; preds = %_ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25, %bb.n
+  %13 = phi ptr [ null, %bb.n ], [ %.pre, %_ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25 ]
   %.pn19.pn = phi { ptr, i32 } [ %i.bg, %bb.n ], [ %.pn19, %_ZNKSt14default_deleteIA_fEclIfEENSt9enable_ifIXsr14is_convertibleIPA_T_PS0_EE5valueEvE4typeEPS4_.exit.i25 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %12) #27
-  %13 = load ptr, ptr %11, align 8, !tbaa !114
   call void @free(ptr noundef %13) #27
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #27
   %i.bj = load ptr, ptr %10, align 8, !tbaa !85

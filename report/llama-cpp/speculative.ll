@@ -205,7 +205,7 @@ _ZSt4fillIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEEiEvT_S7_RKT0_.exit
   %i.ab = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.ad = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.ae = load i32, ptr %i.ab, align 4, !tbaa !318 ; 2 uses
+  %i.ae = load i32, ptr %i.ab, align 4, !tbaa !318 ; 3 uses
   %i.af = icmp sgt i32 %i.ae, 0
   br i1 %i.af, label %.preheader121.preheader, label %._crit_edge129
 
@@ -226,6 +226,7 @@ _ZSt4fillIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEEiEvT_S7_RKT0_.exit
   br label %bb.d
 
 ._crit_edge129:                                   ; preds = %._crit_edge, %.preheader121.lr.ph
+  %3 = phi i32 [ %i.ae, %.preheader121.lr.ph ], [ %i.aw, %._crit_edge ]
   %i.al = getelementptr inbounds nuw i8, ptr %0, i64 320
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !443 ; 2 uses
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 328
@@ -240,7 +241,7 @@ _ZSt4fillIN9__gnu_cxx17__normal_iteratorIPiSt6vectorIiSaIiEEEEiEvT_S7_RKT0_.exit
   br i1 %i.av, label %bb.aa, label %.lr.ph132
 
 ._crit_edge:                                      ; preds = %bb.i, %.preheader121
-  %i.aw = phi i32 [ %i.ag, %.preheader121 ], [ %i.bj, %bb.i ]
+  %i.aw = phi i32 [ %i.ag, %.preheader121 ], [ %i.bj, %bb.i ] ; 2 uses
   %indvars.iv.next158 = add nuw nsw i64 %indvars.iv157, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next158, %wide.trip.count
   br i1 %exitcond.not, label %._crit_edge129, label %.preheader121, !llvm.loop !953
@@ -304,7 +305,7 @@ bb.i:                                             ; preds = %bb.f, %bb.h, %bb.g
   %i.by = zext nneg i32 %i.bx to i64
   %i.bz = mul i64 %i.as, %i.by
   call void @llvm.memcpy.p0.p0.i64(ptr align 4 %i.bw, ptr align 4 %i.br, i64 %i.bz, i1 false)
-  %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 4 uses
+  %i.ca = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 5 uses
   %i.cb = load i32, ptr %i.ca, align 4, !tbaa !318 ; 2 uses
   %i.cc = icmp sgt i32 %i.cb, 0
   br i1 %i.cc, label %.lr.ph136, label %._crit_edge137
@@ -494,11 +495,15 @@ bb.y:                                             ; preds = %.thread
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.y, %.thread
-  br i1 %.not120123, label %.loopexit, label %bb.aa
+  br i1 %.not120123, label %.loopexit, label %._crit_edge182
 
-bb.aa:                                            ; preds = %bb.z, %._crit_edge129
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %4 = load i32, ptr %3, align 4, !tbaa !318      ; 2 uses
+._crit_edge182:                                   ; preds = %bb.z
+  %.pre183 = load i32, ptr %i.ca, align 4, !tbaa !318
+  br label %bb.aa
+
+bb.aa:                                            ; preds = %._crit_edge182, %._crit_edge129
+  %4 = phi i32 [ %.pre183, %._crit_edge182 ], [ %3, %._crit_edge129 ] ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %0, i64 12
   %i.fb = icmp sgt i32 %4, 0
   br i1 %i.fb, label %.lr.ph152, label %.loopexit
 
@@ -583,7 +588,7 @@ _ZNSt6vectorIfSaIfEE6resizeEm.exit:               ; preds = %bb.ad, %bb.ae, %bb.
   %i.gt = mul nsw i64 %i.gs, %i.gq
   %i.gu = getelementptr inbounds nuw [4 x i8], ptr %i.gp, i64 %i.gt
   call void @llvm.memcpy.p0.p0.i64(ptr align 4 %i.gm, ptr align 4 %i.gu, i64 %i.as, i1 false)
-  %.pre182 = load i32, ptr %3, align 4, !tbaa !318
+  %.pre182 = load i32, ptr %5, align 4, !tbaa !318
   br label %bb.ag
 
 .lr.ph148:                                        ; preds = %.lr.ph148.preheader, %.lr.ph148

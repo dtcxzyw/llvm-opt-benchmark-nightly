@@ -159,17 +159,21 @@ bb.b:                                             ; preds = %._crit_edge616
 
 bb.c:                                             ; preds = %bb.b
   %i.ap = icmp sgt i32 %4, 2
-  br i1 %i.ap, label %bb.d, label %.loopexit608
+  %9 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
+  br i1 %i.ap, label %bb.d, label %..loopexit608_crit_edge
+
+..loopexit608_crit_edge:                          ; preds = %bb.c
+  %.pre = load ptr, ptr %9, align 8, !tbaa !68
+  br label %.loopexit608
 
 bb.d:                                             ; preds = %bb.c
-  %9 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   %i.aq = add nsw i32 %4, -1                      ; 2 uses
   %i.ar = tail call i32 @stress_majorization_kD_mkernel(ptr noundef nonnull %0, i32 noundef %1, ptr noundef nonnull %9, ptr noundef %3, i32 noundef %i.aq, i32 noundef %5, i32 noundef %6, i32 noundef 15) #11
   %i.as = icmp slt i32 %i.ar, 0
   br i1 %i.as, label %bb.bi, label %.lr.ph619
 
 .lr.ph619:                                        ; preds = %bb.d
-  %i.at = load ptr, ptr %9, align 8, !tbaa !68    ; 7 uses
+  %i.at = load ptr, ptr %9, align 8, !tbaa !68    ; 10 uses
   %i.au = zext nneg i32 %i.aq to i64
   %i.av = getelementptr inbounds nuw [8 x i8], ptr %2, i64 %i.au
   %i.aw = load ptr, ptr %i.av, align 8, !tbaa !68 ; 7 uses
@@ -252,16 +256,15 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
   %exitcond759.not.3 = icmp eq i64 %indvars.iv.next756.3, %wide.trip.count
   br i1 %exitcond759.not.3, label %.loopexit608, label %scalar.ph, !llvm.loop !14
 
-.loopexit608:                                     ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block991, %bb.c
-  %10 = load ptr, ptr %2, align 8, !tbaa !68
-  %11 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %i.bw = load ptr, ptr %11, align 8, !tbaa !68   ; 10 uses
-  %i.bx = tail call i32 @compute_y_coords(ptr noundef nonnull %0, i32 noundef %1, ptr noundef %i.bw, i32 noundef %1) #11
+.loopexit608:                                     ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block991, %..loopexit608_crit_edge
+  %10 = phi ptr [ %.pre, %..loopexit608_crit_edge ], [ %i.at, %middle.block991 ], [ %i.at, %scalar.ph ], [ %i.at, %scalar.ph.prol.loopexit ] ; 10 uses
+  %i.bw = load ptr, ptr %2, align 8, !tbaa !68
+  %i.bx = tail call i32 @compute_y_coords(ptr noundef nonnull %0, i32 noundef %1, ptr noundef %10, i32 noundef %1) #11
   %.not496 = icmp eq i32 %i.bx, 0
   br i1 %.not496, label %bb.e, label %.thread581
 
 bb.e:                                             ; preds = %.loopexit608
-  %i.by = call i32 @compute_hierarchy(ptr noundef nonnull %0, i32 noundef %1, double noundef 1.000000e-02, double noundef 1.000000e-01, ptr noundef %i.bw, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #11
+  %i.by = call i32 @compute_hierarchy(ptr noundef nonnull %0, i32 noundef %1, double noundef 1.000000e-02, double noundef 1.000000e-01, ptr noundef %10, ptr noundef nonnull %i.a, ptr noundef nonnull %i.b, ptr noundef nonnull %i.c) #11
   %.not497 = icmp eq i32 %i.by, 0
   br i1 %.not497, label %bb.f, label %.thread581
 
@@ -297,13 +300,13 @@ bb.h:                                             ; preds = %.lr.ph626, %._crit_
   %i.cl = getelementptr inbounds [4 x i8], ptr %i.ce, i64 %i.ck ; 2 uses
   %i.cm = load i32, ptr %i.cl, align 4, !tbaa !72
   %i.cn = sext i32 %i.cm to i64
-  %i.co = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.cn
+  %i.co = getelementptr inbounds [8 x i8], ptr %10, i64 %i.cn
   %i.cp = load double, ptr %i.co, align 8, !tbaa !70
   %i.cq = fadd double %.0469624, %i.cp
   %i.cr = getelementptr i8, ptr %i.cl, i64 -4
   %i.cs = load i32, ptr %i.cr, align 4, !tbaa !72
   %i.ct = sext i32 %i.cs to i64
-  %i.cu = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.ct
+  %i.cu = getelementptr inbounds [8 x i8], ptr %10, i64 %i.ct
   %i.cv = load double, ptr %i.cu, align 8, !tbaa !70
   %i.cw = fsub double %i.cv, %i.cq
   %i.cx = fadd double %8, %i.cw                   ; 2 uses
@@ -336,7 +339,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   %i.dh = getelementptr inbounds [4 x i8], ptr %i.ce, i64 %indvars.iv760.prol
   %i.di = load i32, ptr %i.dh, align 4, !tbaa !72
   %i.dj = sext i32 %i.di to i64
-  %i.dk = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.dj ; 2 uses
+  %i.dk = getelementptr inbounds [8 x i8], ptr %10, i64 %i.dj ; 2 uses
   %i.dl = load double, ptr %i.dk, align 8, !tbaa !70
   %i.dm = fadd double %i.da, %i.dl
   store double %i.dm, ptr %i.dk, align 8, !tbaa !70
@@ -361,7 +364,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   %i.dp = getelementptr inbounds [4 x i8], ptr %i.ce, i64 %indvars.iv760
   %i.dq = load i32, ptr %i.dp, align 4, !tbaa !72
   %i.dr = sext i32 %i.dq to i64
-  %i.ds = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.dr ; 2 uses
+  %i.ds = getelementptr inbounds [8 x i8], ptr %10, i64 %i.dr ; 2 uses
   %i.dt = load double, ptr %i.ds, align 8, !tbaa !70
   %i.du = fadd double %i.da, %i.dt
   store double %i.du, ptr %i.ds, align 8, !tbaa !70
@@ -369,7 +372,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   %i.dw = getelementptr i8, ptr %i.dv, i64 4
   %i.dx = load i32, ptr %i.dw, align 4, !tbaa !72
   %i.dy = sext i32 %i.dx to i64
-  %i.dz = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.dy ; 2 uses
+  %i.dz = getelementptr inbounds [8 x i8], ptr %10, i64 %i.dy ; 2 uses
   %i.ea = load double, ptr %i.dz, align 8, !tbaa !70
   %i.eb = fadd double %i.da, %i.ea
   store double %i.eb, ptr %i.dz, align 8, !tbaa !70
@@ -377,7 +380,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   %i.ed = getelementptr i8, ptr %i.ec, i64 8
   %i.ee = load i32, ptr %i.ed, align 4, !tbaa !72
   %i.ef = sext i32 %i.ee to i64
-  %i.eg = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.ef ; 2 uses
+  %i.eg = getelementptr inbounds [8 x i8], ptr %10, i64 %i.ef ; 2 uses
   %i.eh = load double, ptr %i.eg, align 8, !tbaa !70
   %i.ei = fadd double %i.da, %i.eh
   store double %i.ei, ptr %i.eg, align 8, !tbaa !70
@@ -385,7 +388,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
   %i.ek = getelementptr i8, ptr %i.ej, i64 12
   %i.el = load i32, ptr %i.ek, align 4, !tbaa !72
   %i.em = sext i32 %i.el to i64
-  %i.en = getelementptr inbounds [8 x i8], ptr %i.bw, i64 %i.em ; 2 uses
+  %i.en = getelementptr inbounds [8 x i8], ptr %10, i64 %i.em ; 2 uses
   %i.eo = load double, ptr %i.en, align 8, !tbaa !70
   %i.ep = fadd double %i.da, %i.eo
   store double %i.ep, ptr %i.en, align 8, !tbaa !70
@@ -399,7 +402,7 @@ bb.j:                                             ; preds = %bb.h, %bb.i
 
 bb.k:                                             ; preds = %.loopexit606
   %i.er = load double, ptr @Epsilon, align 8, !tbaa !70
-  %i.es = call i32 @IMDS_given_dim(ptr noundef nonnull %0, i32 noundef %1, ptr noundef %i.bw, ptr noundef %10, double noundef %i.er) #11
+  %i.es = call i32 @IMDS_given_dim(ptr noundef nonnull %0, i32 noundef %1, ptr noundef %10, ptr noundef %i.bw, double noundef %i.er) #11
   %.not498 = icmp eq i32 %i.es, 0
   br i1 %.not498, label %bb.m, label %.thread581
 

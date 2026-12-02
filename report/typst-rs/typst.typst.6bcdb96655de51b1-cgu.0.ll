@@ -206,6 +206,11 @@ bb.ch:                                            ; preds = %_RNvMNtCs89doag9UmM
   store i64 2, ptr %i.dm, align 8, !alias.scope !15619, !noalias !15596
   br label %bb.ap
 
+2:                                                ; preds = %bb.df
+  %3 = landingpad { ptr, i32 }
+          cleanup
+  br label %.body65.i.i.i.i.i.i
+
 _RNvMNtCs89doag9UmMt_9toml_edit4reprINtB2_9FormattedNtNtCs8IjO4zI3km7_13toml_datetime8datetime8DatetimeE10into_valueCs9fPPV5zPXBl_5typst.exit.i.i.i.i.i.i: ; preds = %bb.by, %bb.bx, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs89doag9UmMt_9toml_edit10raw_string9RawStringEECs9fPPV5zPXBl_5typst.exit.i.i58.i.i.i.i.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(24) %i.dl, ptr noundef nonnull readonly align 8 dereferenceable(24) %i.hl, i64 24, i1 false), !noalias !15595
   call void @llvm.experimental.noalias.scope.decl(metadata !15621)
@@ -314,7 +319,7 @@ bb.cp:                                            ; preds = %bb.ck
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cu)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cv), !noalias !15623
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6192.i.i.i.i.i.i.i)
-  br label %.invoke.i.i.i.i.i.i.i
+  br label %bb.df
 
 bb.cq:                                            ; preds = %.body995.i.i.i.i.i.i.i, %bb.dj, %bb.di, %bb.dh, %bb.dg, %.body934.i.i.i.i.i.i.i, %.body925.i.i.i.i.i.i.i, %.body916.i.i.i.i.i.i.i, %.body908.i.i.i.i.i.i.i, %bb.dc, %bb.ct, %bb.ci, %.body.i.i.i.i.i.i.i
   %i.mp = landingpad { ptr, i32 }
@@ -348,7 +353,7 @@ bb.cs:                                            ; preds = %_RINvXNvNtNtCs4OFxt
 
 _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsakL8LGkl72C_4ecow6string9EcoStringECs9fPPV5zPXBl_5typst.exit.i.i.i.i.i.i.i: ; preds = %.noexc903.i.i.i.i.i.i.i, %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orbNCNvXs7_BL_INtBL_6EcoVechENtNtNtB5_3ops4drop4Drop4drop0ECs9fPPV5zPXBl_5typst.exit.i.i.i.i.i.i.i.i.i.i.i, %bb.cy, %bb.cx, %bb.cr
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cr), !noalias !15623
-  br label %.invoke.i.i.i.i.i.i.i
+  br label %bb.df
 
 bb.ct:                                            ; preds = %.loopexit.split-lp385.loopexit.split-lp, %.body995.i.i.i.i.i.i.i
   %.pn474.i.i.i.i.i.i.i = phi { ptr, i32 } [ %i.mx, %.body995.i.i.i.i.i.i.i ], [ %lpad.loopexit.split-lp1219, %.loopexit.split-lp385.loopexit.split-lp ]
@@ -531,12 +536,11 @@ bb.de:                                            ; preds = %bb.dd
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cl), !noalias !15623
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cn), !noalias !15623
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cr), !noalias !15623
-  br label %.invoke.i.i.i.i.i.i.i
+  br label %bb.df
 
-bb.df:                                            ; preds = %.invoke.i.i.i.i.i.i.i
-  %2 = landingpad { ptr, i32 }
-          cleanup
-  br label %.body65.i.i.i.i.i.i
+bb.df:                                            ; preds = %bb.de, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsakL8LGkl72C_4ecow6string9EcoStringECs9fPPV5zPXBl_5typst.exit.i.i.i.i.i.i.i, %bb.cp
+  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecINtNtB4_6option6OptionTNtNtNtCs7PiwjADO7TO_10serde_core7private7content7ContentB1v_EEEECs9fPPV5zPXBl_5typst(ptr noalias nofree noundef align 8 dereferenceable(24) %i.cw)
+          to label %bb.dm unwind label %2, !noalias !15624
 
 .body908.i.i.i.i.i.i.i:                           ; preds = %bb.dc
   invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtCsakL8LGkl72C_4ecow6string9EcoStringEECs9fPPV5zPXBl_5typst(ptr noalias nofree noundef align 8 dereferenceable(24) %i.ce) #62
@@ -634,11 +638,7 @@ _RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVechE4sizeCs9fPPV5zPXBl_5typst.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ca), !noalias !15634
   br label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsakL8LGkl72C_4ecow6string9EcoStringECs9fPPV5zPXBl_5typst.exit1010.i.i.i.i.i.i.i
 
-.invoke.i.i.i.i.i.i.i:                            ; preds = %bb.de, %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueNtNtCsakL8LGkl72C_4ecow6string9EcoStringECs9fPPV5zPXBl_5typst.exit.i.i.i.i.i.i.i, %bb.cp
-  invoke fastcc void @_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecINtNtB4_6option6OptionTNtNtNtCs7PiwjADO7TO_10serde_core7private7content7ContentB1v_EEEECs9fPPV5zPXBl_5typst(ptr noalias nofree noundef align 8 dereferenceable(24) %i.cw)
-          to label %bb.dm unwind label %bb.df, !noalias !15624
-
-bb.dm:                                            ; preds = %.invoke.i.i.i.i.i.i.i
+bb.dm:                                            ; preds = %bb.df
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cw), !noalias !15623
   call void @llvm.lifetime.end.p0(ptr nonnull %i.co)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dl), !noalias !15596
@@ -710,17 +710,17 @@ bb.dx:                                            ; preds = %bb.dw
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.db, ptr noundef nonnull align 8 dereferenceable(24) %i.de, i64 24, i1 false), !noalias !15596
   br label %bb.es
 
-.body65.i.i.i.i.i.i:                              ; preds = %bb.dv, %bb.df, %.body.i.i.i.i.i.i.i, %bb.cg, %bb.ce, %bb.cc, %bb.cb, %bb.ai
-  %.pn.i.i.i.i.i.i = phi { ptr, i32 } [ %i.ni, %bb.dv ], [ %i.mb, %bb.cb ], [ %i.mc, %bb.cc ], [ %i.md, %bb.ce ], [ %i.me, %bb.cg ], [ %i.kh, %bb.ai ], [ %.pn502.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i ], [ %2, %bb.df ] ; 19 uses
-  %.sroa.014.2.i.i.i.i.i.i = phi i1 [ %.sroa.014.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.014.0.i.i.i.i.i.i, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
-  %.sroa.013.2.i.i.i.i.i.i = phi i1 [ %.sroa.013.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.013.0.i.i.i.i.i.i, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
-  %.sroa.012.2.i.i.i.i.i.i = phi i1 [ %.sroa.012.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.012.0.i.i.i.i.i.i, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
-  %.sroa.011.2.i.i.i.i.i.i = phi i1 [ %.sroa.011.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.011.0.i.i.i.i.i.i, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
-  %.sroa.010.2.i.i.i.i.i.i = phi i1 [ %.sroa.010.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ false, %.body.i.i.i.i.i.i.i ], [ false, %bb.df ]
-  %.sroa.09.2.i.i.i.i.i.i = phi i1 [ %.sroa.09.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ false, %bb.cg ], [ true, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
-  %.sroa.08.2.i.i.i.i.i.i = phi i1 [ %.sroa.08.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ false, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
-  %.sroa.07.2.i.i.i.i.i.i = phi i1 [ %.sroa.07.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ false, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
-  %.sroa.06.2.i.i.i.i.i.i = phi i1 [ %.sroa.06.1.i.i.i.i.i.i, %bb.dv ], [ false, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ true, %.body.i.i.i.i.i.i.i ], [ true, %bb.df ]
+.body65.i.i.i.i.i.i:                              ; preds = %bb.dv, %.body.i.i.i.i.i.i.i, %2, %bb.cg, %bb.ce, %bb.cc, %bb.cb, %bb.ai
+  %.pn.i.i.i.i.i.i = phi { ptr, i32 } [ %i.ni, %bb.dv ], [ %i.mb, %bb.cb ], [ %i.mc, %bb.cc ], [ %i.md, %bb.ce ], [ %i.me, %bb.cg ], [ %i.kh, %bb.ai ], [ %3, %2 ], [ %.pn502.i.i.i.i.i.i.i, %.body.i.i.i.i.i.i.i ] ; 19 uses
+  %.sroa.014.2.i.i.i.i.i.i = phi i1 [ %.sroa.014.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.014.0.i.i.i.i.i.i, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
+  %.sroa.013.2.i.i.i.i.i.i = phi i1 [ %.sroa.013.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.013.0.i.i.i.i.i.i, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
+  %.sroa.012.2.i.i.i.i.i.i = phi i1 [ %.sroa.012.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.012.0.i.i.i.i.i.i, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
+  %.sroa.011.2.i.i.i.i.i.i = phi i1 [ %.sroa.011.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ %.sroa.011.0.i.i.i.i.i.i, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
+  %.sroa.010.2.i.i.i.i.i.i = phi i1 [ %.sroa.010.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ false, %2 ], [ false, %.body.i.i.i.i.i.i.i ]
+  %.sroa.09.2.i.i.i.i.i.i = phi i1 [ %.sroa.09.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ false, %bb.cg ], [ true, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
+  %.sroa.08.2.i.i.i.i.i.i = phi i1 [ %.sroa.08.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ true, %bb.cc ], [ false, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
+  %.sroa.07.2.i.i.i.i.i.i = phi i1 [ %.sroa.07.1.i.i.i.i.i.i, %bb.dv ], [ true, %bb.cb ], [ false, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
+  %.sroa.06.2.i.i.i.i.i.i = phi i1 [ %.sroa.06.1.i.i.i.i.i.i, %bb.dv ], [ false, %bb.cb ], [ true, %bb.cc ], [ true, %bb.ce ], [ true, %bb.cg ], [ true, %bb.ai ], [ true, %2 ], [ true, %.body.i.i.i.i.i.i.i ]
   %i.nk = load i64, ptr %i.do, align 8, !range !90, !alias.scope !15597, !noalias !15584, !noundef !28 ; 5 uses
   %i.nl = icmp ne i64 %i.nk, 9
   call void @llvm.assume(i1 %i.nl)
@@ -1123,9 +1123,9 @@ bb.aw:                                            ; preds = %_RINvCs8P8NHUiFzuE_
 
 bb.ax:                                            ; preds = %_RINvCs8P8NHUiFzuE_4open13that_detachedRNtNtNtCsaL1QbXo9JQH_3std3ffi6os_str5OsStrECs9fPPV5zPXBl_5typst.exit
   %i.ck = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 3 uses
-  %i.cl = load ptr, ptr %i.ck, align 8, !noalias !37278, !nonnull !28, !noundef !28
+  %i.cl = load ptr, ptr %i.ck, align 8, !noalias !37278, !nonnull !28, !noundef !28 ; 3 uses
   %i.cm = getelementptr inbounds nuw i8, ptr %i.i, i64 16 ; 3 uses
-  %i.cn = load i64, ptr %i.cm, align 8, !noalias !37278, !noundef !28 ; 8 uses
+  %i.cn = load i64, ptr %i.cm, align 8, !noalias !37278, !noundef !28 ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !37282
   %i.co = mul nuw i64 %i.cn, 24                   ; 6 uses
   %i.cp = icmp eq i64 %i.cn, 0
@@ -1182,10 +1182,10 @@ bb.az:                                            ; preds = %.noexc.i.i.i.i.i.i.
   br label %.body.i
 
 .body.i:                                          ; preds = %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecINtNtB7_6borrow3CoweEENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs9fPPV5zPXBl_5typst.exit.i, %bb.bg, %.body.i.i
+  %.val1.i23 = phi i64 [ %i.cn, %.body.i.i ], [ %i.cn, %bb.bg ], [ %.val1.i23.pre, %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecINtNtB7_6borrow3CoweEENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs9fPPV5zPXBl_5typst.exit.i ] ; 4 uses
+  %.val.i22 = phi ptr [ %i.cl, %.body.i.i ], [ %i.cl, %bb.bg ], [ %.val.i22.pre, %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecINtNtB7_6borrow3CoweEENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs9fPPV5zPXBl_5typst.exit.i ] ; 4 uses
   %.pn.i11 = phi { ptr, i32 } [ %i.db, %.body.i.i ], [ %i.dq, %bb.bg ], [ %eh.lpad-body36.i, %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecINtNtB7_6borrow3CoweEENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs9fPPV5zPXBl_5typst.exit.i ] ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !37292)
-  %.val.i22 = load ptr, ptr %i.ck, align 8, !alias.scope !37292, !noalias !37278, !nonnull !28, !noundef !28 ; 4 uses
-  %.val1.i23 = load i64, ptr %i.cm, align 8, !alias.scope !37292, !noalias !37278, !noundef !28 ; 4 uses
   %i.dc = icmp eq i64 %.val1.i23, 0
   br i1 %i.dc, label %_RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecNtNtCsaL1QbXo9JQH_3std7process7CommandENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs9fPPV5zPXBl_5typst.exit.i, label %.lr.ph134
 
@@ -1450,6 +1450,8 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc6borrow3CoweEEC
 
 _RNvXsp_NtCs1xwejQucwHj_5alloc3vecINtB5_3VecINtNtB7_6borrow3CoweEENtNtNtCs3oUPovFnLWP_4core3ops4drop4Drop4dropCs9fPPV5zPXBl_5typst.exit.i: ; preds = %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc6borrow3CoweEECs9fPPV5zPXBl_5typst.exit.i.i.i
   call void @_RNvCsjHpjAFo4bi0_7___rustc14___rust_dealloc(ptr noundef nonnull %i.cq, i64 noundef %i.co, i64 noundef range(i64 1, -9223372036854775807) 8) #56, !noalias !37312
+  %.val.i22.pre = load ptr, ptr %i.ck, align 8, !alias.scope !37292, !noalias !37278
+  %.val1.i23.pre = load i64, ptr %i.cm, align 8, !alias.scope !37292, !noalias !37278
   br label %.body.i
 
 _RINvNtCs1xwejQucwHj_5alloc3str17join_generic_copyehINtNtB4_6borrow3CoweEECs9fPPV5zPXBl_5typst.exit.i: ; preds = %._crit_edge.i.loopexit.i, %bb.bn

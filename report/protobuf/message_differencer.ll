@@ -205,7 +205,7 @@ _ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE7reserveEm.exit
 .preheader372:                                    ; preds = %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE9push_backEOS6_.exit, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE7reserveEm.exit192
   %.sroa.25.0.lcssa = phi ptr [ %.sroa.25.1, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE7reserveEm.exit192 ], [ %.sroa.25.2, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE9push_backEOS6_.exit ] ; 2 uses
   %.sroa.36.0.lcssa = phi ptr [ %.sroa.36.3, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE7reserveEm.exit192 ], [ %.sroa.36.4, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE9push_backEOS6_.exit ] ; 4 uses
-  %.sroa.0294.0.lcssa = phi ptr [ %.sroa.25.1, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE7reserveEm.exit192 ], [ %.sroa.0294.4, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE9push_backEOS6_.exit ] ; 12 uses
+  %.sroa.0294.0.lcssa = phi ptr [ %.sroa.25.1, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE7reserveEm.exit192 ], [ %.sroa.0294.4, %_ZNSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE9push_backEOS6_.exit ] ; 11 uses
   %i.z = load i32, ptr %i.o, align 4, !tbaa !692
   %i.aa = icmp sgt i32 %i.z, 0
   br i1 %i.aa, label %.lr.ph428, label %._crit_edge
@@ -454,7 +454,7 @@ bb.s:                                             ; preds = %.backedge, %.prehea
   %.0161 = phi ptr [ null, %.preheader ], [ %.2163489, %.backedge ] ; 5 uses
   %.0158 = phi i32 [ 0, %.preheader ], [ %.2160490, %.backedge ] ; 2 uses
   %.0155 = phi i32 [ 0, %.preheader ], [ %.2157491, %.backedge ] ; 2 uses
-  %.0150 = phi i64 [ 0, %.preheader ], [ %.4154492, %.backedge ] ; 17 uses
+  %.0150 = phi i64 [ 0, %.preheader ], [ %.4154492, %.backedge ] ; 16 uses
   %.0145 = phi i64 [ 0, %.preheader ], [ %.4149493, %.backedge ] ; 19 uses
   %.0124 = phi i1 [ false, %.preheader ], [ %.5494, %.backedge ] ; 5 uses
   %i.df = icmp ult i64 %.0150, %i.ch
@@ -466,19 +466,24 @@ bb.t:                                             ; preds = %bb.s
 
 .critedge:                                        ; preds = %bb.s
   %i.dh = icmp eq i64 %.0145, %i.cl
-  br i1 %i.dh, label %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread, label %bb.u
+  %.phi.trans.insert457 = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0294.0.lcssa, i64 %.0150 ; 2 uses
+  br i1 %i.dh, label %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge, label %bb.u
+
+.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge: ; preds = %.critedge
+  %.phi.trans.insert458 = getelementptr inbounds nuw i8, ptr %.phi.trans.insert457, i64 8
+  %.pre459 = load ptr, ptr %.phi.trans.insert458, align 8, !tbaa !338
+  br label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread
 
 bb.u:                                             ; preds = %.critedge
-  %7 = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0294.0.lcssa, i64 %.0150
   %i.di = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0266.0.lcssa, i64 %.0145
-  %i.dj = getelementptr i8, ptr %7, i64 8
-  %.val178 = load ptr, ptr %i.dj, align 8, !tbaa !338 ; 2 uses
+  %i.dj = getelementptr i8, ptr %.phi.trans.insert457, i64 8
+  %.val178 = load ptr, ptr %i.dj, align 8, !tbaa !338 ; 4 uses
   %i.dk = getelementptr i8, ptr %i.di, i64 8
   %.val179 = load ptr, ptr %i.dk, align 8, !tbaa !338 ; 2 uses
   %i.dl = load i32, ptr %.val178, align 8, !tbaa !340 ; 2 uses
   %i.dm = load i32, ptr %.val179, align 8, !tbaa !340 ; 2 uses
   %i.dn = icmp slt i32 %i.dl, %i.dm
-  br i1 %i.dn, label %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread, label %bb.v
+  br i1 %i.dn, label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
   %i.do = icmp sgt i32 %i.dl, %i.dm
@@ -490,13 +495,7 @@ _ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0
   %i.dr = getelementptr inbounds nuw i8, ptr %.val179, i64 4
   %i.ds = load i32, ptr %i.dr, align 4, !tbaa !341
   %i.dt = icmp slt i32 %i.dq, %i.ds
-  br i1 %i.dt, label %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread, label %.thread325
-
-_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread: ; preds = %bb.u, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit, %.critedge
-  %8 = getelementptr inbounds nuw [16 x i8], ptr %.sroa.0294.0.lcssa, i64 %.0150
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 8
-  %10 = load ptr, ptr %9, align 8, !tbaa !338
-  br label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread
+  br i1 %i.dt, label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread, label %.thread325
 
 .loopexit373:                                     ; preds = %_ZNKSt6vectorISt4pairIiPKN6google8protobuf12UnknownFieldEESaIS6_EE12_M_check_lenEmPKc.exit.i.i.i200
   %lpad.loopexit375 = landingpad { ptr, i32 }
@@ -624,13 +623,13 @@ _ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit: ; preds = %_ZN
 _ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i, %bb.ab, %.split340, %.split, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit
   br label %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread
 
-_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread: ; preds = %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i, %bb.aa, %bb.ac, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit, %.split, %.split340, %bb.z, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread
-  %11 = phi i1 [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread ], [ false, %bb.z ], [ true, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ false, %.split340 ], [ false, %.split ], [ false, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ false, %bb.aa ], [ false, %bb.ac ], [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ]
-  %.not167 = phi i1 [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread ], [ true, %bb.z ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ false, %.split340 ], [ false, %.split ], [ false, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ false, %bb.aa ], [ false, %bb.ac ], [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ] ; 2 uses
-  %.not168 = phi i1 [ true, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread ], [ false, %bb.z ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ false, %.split340 ], [ false, %.split ], [ false, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ false, %bb.aa ], [ false, %bb.ac ], [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ] ; 2 uses
-  %or.cond5 = phi i1 [ true, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread ], [ true, %bb.z ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ true, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ true, %.split340 ], [ true, %.split ], [ true, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ true, %bb.aa ], [ false, %bb.ac ], [ true, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ]
-  %.1144 = phi i32 [ 1, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread ], [ 0, %bb.z ], [ 4, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ 2, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ 2, %.split340 ], [ 2, %.split ], [ 2, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ 2, %bb.aa ], [ 3, %bb.ac ], [ 2, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ]
-  %.0142 = phi ptr [ %10, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread ], [ %i.en, %bb.z ], [ %.val177, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ %.val177, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ %.val177, %.split340 ], [ %.val177, %.split ], [ %.val177, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ %.val177, %bb.aa ], [ %.val177, %bb.ac ], [ %.val177, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ] ; 4 uses
+_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread: ; preds = %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit, %bb.u, %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i, %bb.aa, %bb.ac, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit, %.split, %.split340, %bb.z
+  %7 = phi i1 [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ], [ false, %bb.z ], [ true, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ false, %.split340 ], [ false, %.split ], [ false, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ false, %bb.aa ], [ false, %bb.ac ], [ false, %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge ], [ false, %bb.u ], [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit ]
+  %.not167 = phi i1 [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ], [ true, %bb.z ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ false, %.split340 ], [ false, %.split ], [ false, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ false, %bb.aa ], [ false, %bb.ac ], [ false, %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge ], [ false, %bb.u ], [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit ] ; 2 uses
+  %.not168 = phi i1 [ false, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ], [ false, %bb.z ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ false, %.split340 ], [ false, %.split ], [ false, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ false, %bb.aa ], [ false, %bb.ac ], [ true, %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge ], [ true, %bb.u ], [ true, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit ] ; 2 uses
+  %or.cond5 = phi i1 [ true, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ], [ true, %bb.z ], [ false, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ true, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ true, %.split340 ], [ true, %.split ], [ true, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ true, %bb.aa ], [ false, %bb.ac ], [ true, %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge ], [ true, %bb.u ], [ true, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit ]
+  %.1144 = phi i32 [ 2, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ], [ 0, %bb.z ], [ 4, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ 2, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ 2, %.split340 ], [ 2, %.split ], [ 2, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ 2, %bb.aa ], [ 3, %bb.ac ], [ 1, %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge ], [ 1, %bb.u ], [ 1, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit ]
+  %.0142 = phi ptr [ %.val177, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit216.thread330 ], [ %i.en, %bb.z ], [ %.val177, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit.thread335 ], [ %.val177, %_ZSteqIcSt11char_traitsIcEEbSt17basic_string_viewIT_T0_ES5_.exit ], [ %.val177, %.split340 ], [ %.val177, %.split ], [ %.val177, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i.i ], [ %.val177, %bb.aa ], [ %.val177, %bb.ac ], [ %.pre459, %.critedge._ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit.thread_crit_edge ], [ %.val178, %bb.u ], [ %.val178, %_ZNK6google8protobuf4util12_GLOBAL__N_120UnknownFieldOrderingclERKSt4pairIiPKNS0_12UnknownFieldEESA_.exit ] ; 4 uses
   %i.fr = icmp eq ptr %.0161, null
   br i1 %i.fr, label %bb.af, label %bb.ad
 
@@ -657,7 +656,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.ae
   %.1162 = phi ptr [ %.0142, %bb.af ], [ %.0161, %bb.ae ] ; 2 uses
   %.1159 = phi i32 [ %i.fy, %bb.af ], [ %.0158, %bb.ae ] ; 3 uses
   %.1156 = phi i32 [ %i.fz, %bb.af ], [ %.0155, %bb.ae ] ; 4 uses
-  br i1 %11, label %bb.ah, label %bb.aj
+  br i1 %7, label %bb.ah, label %bb.aj
 
 bb.ah:                                            ; preds = %bb.ag
   %i.ga = load ptr, ptr %0, align 8, !tbaa !242

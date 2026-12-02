@@ -202,10 +202,10 @@ bb.aq:                                            ; preds = %.split527
   %i.fh = getelementptr inbounds nuw i8, ptr %.0161.ph567, i64 %i.fg
   %i.fi = sub i64 %.0162.ph565, %i.fg             ; 3 uses
   %.not217 = icmp eq i64 %i.fi, 0
-  %3 = tail call i32 @get_log_level() #11         ; 2 uses
   br i1 %.not217, label %.outer272._crit_edge, label %bb.ar
 
 bb.ar:                                            ; preds = %.split524
+  %3 = tail call i32 @get_log_level() #11
   %i.fj = icmp sgt i32 %3, 6
   br i1 %i.fj, label %bb.as, label %.lr.ph518.backedge
 
@@ -268,20 +268,21 @@ bb.at:                                            ; preds = %.lr.ph1013, %.lr.ph
   br label %.lr.ph1015
 
 .outer272._crit_edge:                             ; preds = %.split524
-  %4 = icmp sgt i32 %3, 4
-  %.pre765 = load i32, ptr %i.d, align 4          ; 4 uses
-  br i1 %4, label %bb.au, label %bb.av
+  %.pre766.pre = load i32, ptr %i.d, align 4      ; 4 uses
+  %4 = tail call i32 @get_log_level() #11
+  %5 = icmp sgt i32 %4, 4
+  br i1 %5, label %bb.au, label %bb.av
 
 bb.au:                                            ; preds = %.outer272._crit_edge
   %i.ga = load ptr, ptr @step, align 8
   %i.gb = getelementptr inbounds nuw i8, ptr %i.ga, i64 112
   %i.gc = load i32, ptr %i.g, align 4
   %i.gd = load i32, ptr %i.c, align 4
-  tail call void (i32, ptr, ...) @log_var(i32 noundef 5, ptr noundef nonnull @.str.53, ptr noundef nonnull %i.gb, i32 noundef %i.gc, i32 noundef %i.gd, i32 noundef %.pre765) #11
+  tail call void (i32, ptr, ...) @log_var(i32 noundef 5, ptr noundef nonnull @.str.53, ptr noundef nonnull %i.gb, i32 noundef %i.gc, i32 noundef %i.gd, i32 noundef %.pre766.pre) #11
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.au, %.outer272._crit_edge
-  %i.ge = and i32 %.pre765, 1024
+  %i.ge = and i32 %.pre766.pre, 1024
   %.not218 = icmp eq i32 %i.ge, 0
   br i1 %.not218, label %bb.ax, label %bb.aw
 
@@ -596,13 +597,13 @@ bb.cg:                                            ; preds = %bb.cd, %bb.cf
   %i.kp = getelementptr inbounds nuw i8, ptr %i.ko, i64 128
   %i.kq = load i32, ptr %i.kp, align 8
   %i.kr = icmp ne i32 %i.kq, -5
-  %i.ks = and i32 %.pre765, 9
+  %i.ks = and i32 %.pre766.pre, 9
   %or.cond245 = icmp eq i32 %i.ks, 0
   %or.cond267 = or i1 %or.cond245, %i.kr
   br i1 %or.cond267, label %bb.cr, label %bb.ch
 
 bb.ch:                                            ; preds = %bb.cg
-  %i.kt = and i32 %.pre765, 8
+  %i.kt = and i32 %.pre766.pre, 8
   %.not225 = icmp eq i32 %i.kt, 0
   %i.ku = getelementptr inbounds nuw i8, ptr %i.ko, i64 684
   %i.kv = load i32, ptr %i.ku, align 4            ; 2 uses
@@ -1005,10 +1006,10 @@ bb.aw:                                            ; preds = %.lr.ph1761, %.lr.ph
 
 .outer457._crit_edge:                             ; preds = %.split746
   %i.gi = load i32, ptr %i.e, align 4             ; 5 uses
+  %.pre1342 = load ptr, ptr %i.a, align 8
   %3 = zext i32 %i.gi to i64                      ; 6 uses
   %4 = tail call ptr @slurm_xcalloc(i64 noundef 1, i64 noundef %3, i1 noundef zeroext true, i1 noundef zeroext false, ptr noundef nonnull @.str.6, i32 noundef 1359, ptr noundef nonnull @__func__._handle_attach) #11
-  %5 = load ptr, ptr %i.a, align 8
-  store ptr %4, ptr %5, align 8
+  store ptr %4, ptr %.pre1342, align 8
   %i.gj = load ptr, ptr %i.a, align 8             ; 5 uses
   %.not346839 = icmp eq i32 %i.gi, 0
   br i1 %.not346839, label %.outer455._crit_edge, label %.lr.ph792.preheader
@@ -1411,11 +1412,11 @@ bb.k:                                             ; preds = %bb.j
   br label %.lr.ph, !llvm.loop !58
 
 .outer51._crit_edge:                              ; preds = %.split62.us
+  %.pre = load i32, ptr %i.b, align 4
   %i.ao = load ptr, ptr @step, align 8
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 704
   %i.aq = load i64, ptr %i.ap, align 8
-  %3 = load i32, ptr %i.b, align 4
-  %i.ar = tail call zeroext i1 @proctrack_g_has_pid(i64 noundef %i.aq, i32 noundef %3) #11
+  %i.ar = tail call zeroext i1 @proctrack_g_has_pid(i64 noundef %i.aq, i32 noundef %.pre) #11
   %i.as = zext i1 %i.ar to i8
   store i8 %i.as, ptr %i.a, align 1
   br label %.lr.ph106.split
@@ -1818,10 +1819,10 @@ bb.ag:                                            ; preds = %bb.af
   br label %.lr.ph273.split, !llvm.loop !84
 
 ._crit_edge274.split.us:                          ; preds = %.split276.us
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ct = load ptr, ptr @step, align 8            ; 2 uses
   %i.cu = getelementptr inbounds nuw i8, ptr %i.ct, i64 156
   %i.cv = load i32, ptr %i.cu, align 4
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.cw = zext i32 %i.cv to i64
   %i.cx = icmp samesign ult i64 %indvars.iv.next, %i.cw
   br i1 %i.cx, label %.lr.ph293, label %.thread, !llvm.loop !85
@@ -2224,14 +2225,14 @@ bb.m:                                             ; preds = %bb.l
   br label %.lr.ph72.split, !llvm.loop !89
 
 ._crit_edge.split.us:                             ; preds = %.split74.us
+  %.pre = load i32, ptr %i.b, align 4             ; 2 uses
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
-  %3 = load i32, ptr %i.b, align 4                ; 2 uses
-  %i.aq = sext i32 %3 to i64
+  %i.aq = sext i32 %.pre to i64
   %i.ar = icmp slt i64 %indvars.iv.next, %i.aq
   br i1 %i.ar, label %.lr.ph91, label %._crit_edge, !llvm.loop !90
 
 ._crit_edge:                                      ; preds = %._crit_edge.split.us
-  %i.as = icmp sgt i32 %3, 0
+  %i.as = icmp sgt i32 %.pre, 0
   br i1 %i.as, label %._crit_edge.thread.sink.split, label %._crit_edge.thread
 
 .thread:                                          ; preds = %bb.f, %.split60.us, %bb.k, %.split77.us
@@ -2634,20 +2635,20 @@ bb.cm:                                            ; preds = %bb.cl
   br label %.lr.ph878.split, !llvm.loop !115
 
 .outer467._crit_edge:                             ; preds = %.split881.us
+  %.pre1173 = load ptr, ptr @step, align 8        ; 2 uses
   %sext460 = shl i64 %i.jq, 32                    ; 2 uses
   %.not377911 = icmp eq i64 %sext460, 0
   br i1 %.not377911, label %.outer466._crit_edge, label %.lr.ph897.preheader
 
 .lr.ph897.preheader:                              ; preds = %.outer467._crit_edge
-  %3 = load ptr, ptr @step, align 8
-  %i.kf = getelementptr inbounds nuw i8, ptr %3, i64 400
+  %i.kf = getelementptr inbounds nuw i8, ptr %.pre1173, i64 400
   %i.kg = load ptr, ptr %i.kf, align 8
   %i.kh = ashr exact i64 %sext460, 32
   br label %.lr.ph897.split
 
-.lr.ph897.split:                                  ; preds = %.lr.ph897.split.backedge.a, %.lr.ph897.preheader
-  %.0254.ph914 = phi ptr [ %i.kg, %.lr.ph897.preheader ], [ %i.kr, %.lr.ph897.split.backedge.a ] ; 3 uses
-  %.0255.ph912 = phi i64 [ %i.kh, %.lr.ph897.preheader ], [ %i.ks, %.lr.ph897.split.backedge.a ] ; 4 uses
+.lr.ph897.split:                                  ; preds = %.lr.ph897.split.backedge, %.lr.ph897.preheader
+  %.0254.ph914 = phi ptr [ %i.kg, %.lr.ph897.preheader ], [ %i.kr, %.lr.ph897.split.backedge ] ; 3 uses
+  %.0255.ph912 = phi i64 [ %i.kh, %.lr.ph897.preheader ], [ %i.ks, %.lr.ph897.split.backedge ] ; 4 uses
   %i.ki = call i64 @write(i32 noundef %0, ptr noundef %.0254.ph914, i64 noundef %.0255.ph912) #11 ; 2 uses
   %i.kj = and i64 %i.ki, 2147483648
   %.not378908 = icmp eq i64 %i.kj, 0
@@ -2685,23 +2686,27 @@ bb.cp:                                            ; preds = %.split903.us
   %i.kr = getelementptr inbounds nuw i8, ptr %.0254.ph914, i64 %i.kq
   %i.ks = sub i64 %.0255.ph912, %i.kq             ; 3 uses
   %.not379 = icmp eq i64 %i.ks, 0
-  br i1 %.not379, label %.outer466._crit_edge, label %bb.cq
+  br i1 %.not379, label %.lr.ph897.split.backedge.a, label %bb.cq
 
 bb.cq:                                            ; preds = %.split900.us
   %i.kt = call i32 @get_log_level() #11
   %i.ku = icmp sgt i32 %i.kt, 6
-  br i1 %i.ku, label %bb.cr, label %.lr.ph897.split.backedge.a
+  br i1 %i.ku, label %bb.cr, label %.lr.ph897.split.backedge
 
 bb.cr:                                            ; preds = %bb.cq
   call void (i32, ptr, ...) @log_var(i32 noundef 7, ptr noundef nonnull @.str.41, ptr noundef nonnull @.str.6, i32 noundef 1876, ptr noundef nonnull @__func__._handle_getpw, i64 noundef %i.ks, i32 noundef %i.jr) #11
-  br label %.lr.ph897.split.backedge.a
+  br label %.lr.ph897.split.backedge
 
-.lr.ph897.split.backedge.a:                       ; preds = %bb.cr, %bb.cq
+.lr.ph897.split.backedge:                         ; preds = %bb.cr, %bb.cq
   br label %.lr.ph897.split, !llvm.loop !116
 
-.outer466._crit_edge:                             ; preds = %.split900.us, %.outer467._crit_edge
-  %4 = load ptr, ptr @step, align 8
-  %i.kv = getelementptr inbounds nuw i8, ptr %4, i64 408
+.lr.ph897.split.backedge.a:                       ; preds = %.split900.us
+  %.pre1177 = load ptr, ptr @step, align 8
+  br label %.outer466._crit_edge
+
+.outer466._crit_edge:                             ; preds = %.lr.ph897.split.backedge.a, %.outer467._crit_edge
+  %3 = phi ptr [ %.pre1173, %.outer467._crit_edge ], [ %.pre1177, %.lr.ph897.split.backedge.a ]
+  %i.kv = getelementptr inbounds nuw i8, ptr %3, i64 408
   %i.kw = load ptr, ptr %i.kv, align 8
   %i.kx = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.kw) #14 ; 2 uses
   %i.ky = trunc i64 %i.kx to i32                  ; 3 uses
@@ -2763,20 +2768,20 @@ bb.cw:                                            ; preds = %bb.cv
   br label %.lr.ph917.split, !llvm.loop !117
 
 .outer465._crit_edge:                             ; preds = %.split920.us
+  %.pre1179 = load ptr, ptr @step, align 8        ; 2 uses
   %sext461 = shl i64 %i.kx, 32                    ; 2 uses
   %.not383950 = icmp eq i64 %sext461, 0
   br i1 %.not383950, label %.outer464._crit_edge, label %.lr.ph936.preheader
 
 .lr.ph936.preheader:                              ; preds = %.outer465._crit_edge
-  %5 = load ptr, ptr @step, align 8
-  %i.lm = getelementptr inbounds nuw i8, ptr %5, i64 408
+  %i.lm = getelementptr inbounds nuw i8, ptr %.pre1179, i64 408
   %i.ln = load ptr, ptr %i.lm, align 8
   %i.lo = ashr exact i64 %sext461, 32
   br label %.lr.ph936.split
 
-.lr.ph936.split:                                  ; preds = %.lr.ph936.split.backedge.a, %.lr.ph936.preheader
-  %.0250.ph953 = phi ptr [ %i.ln, %.lr.ph936.preheader ], [ %i.ly, %.lr.ph936.split.backedge.a ] ; 3 uses
-  %.0251.ph951 = phi i64 [ %i.lo, %.lr.ph936.preheader ], [ %i.lz, %.lr.ph936.split.backedge.a ] ; 4 uses
+.lr.ph936.split:                                  ; preds = %.lr.ph936.split.backedge, %.lr.ph936.preheader
+  %.0250.ph953 = phi ptr [ %i.ln, %.lr.ph936.preheader ], [ %i.ly, %.lr.ph936.split.backedge ] ; 3 uses
+  %.0251.ph951 = phi i64 [ %i.lo, %.lr.ph936.preheader ], [ %i.lz, %.lr.ph936.split.backedge ] ; 4 uses
   %i.lp = call i64 @write(i32 noundef %0, ptr noundef %.0250.ph953, i64 noundef %.0251.ph951) #11 ; 2 uses
   %i.lq = and i64 %i.lp, 2147483648
   %.not384947 = icmp eq i64 %i.lq, 0
@@ -2814,23 +2819,27 @@ bb.cz:                                            ; preds = %.split942.us
   %i.ly = getelementptr inbounds nuw i8, ptr %.0250.ph953, i64 %i.lx
   %i.lz = sub i64 %.0251.ph951, %i.lx             ; 3 uses
   %.not385 = icmp eq i64 %i.lz, 0
-  br i1 %.not385, label %.outer464._crit_edge, label %bb.da
+  br i1 %.not385, label %.lr.ph936.split.backedge.a, label %bb.da
 
 bb.da:                                            ; preds = %.split939.us
   %i.ma = call i32 @get_log_level() #11
   %i.mb = icmp sgt i32 %i.ma, 6
-  br i1 %i.mb, label %bb.db, label %.lr.ph936.split.backedge.a
+  br i1 %i.mb, label %bb.db, label %.lr.ph936.split.backedge
 
 bb.db:                                            ; preds = %bb.da
   call void (i32, ptr, ...) @log_var(i32 noundef 7, ptr noundef nonnull @.str.41, ptr noundef nonnull @.str.6, i32 noundef 1880, ptr noundef nonnull @__func__._handle_getpw, i64 noundef %i.lz, i32 noundef %i.ky) #11
-  br label %.lr.ph936.split.backedge.a
+  br label %.lr.ph936.split.backedge
 
-.lr.ph936.split.backedge.a:                       ; preds = %bb.db, %bb.da
+.lr.ph936.split.backedge:                         ; preds = %bb.db, %bb.da
   br label %.lr.ph936.split, !llvm.loop !118
 
-.outer464._crit_edge:                             ; preds = %.split939.us, %.outer465._crit_edge
-  %6 = load ptr, ptr @step, align 8
-  %i.mc = getelementptr inbounds nuw i8, ptr %6, i64 416
+.lr.ph936.split.backedge.a:                       ; preds = %.split939.us
+  %.pre1183 = load ptr, ptr @step, align 8
+  br label %.outer464._crit_edge
+
+.outer464._crit_edge:                             ; preds = %.lr.ph936.split.backedge.a, %.outer465._crit_edge
+  %4 = phi ptr [ %.pre1179, %.outer465._crit_edge ], [ %.pre1183, %.lr.ph936.split.backedge.a ]
+  %i.mc = getelementptr inbounds nuw i8, ptr %4, i64 416
   %i.md = load ptr, ptr %i.mc, align 8
   %i.me = call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.md) #14 ; 2 uses
   %i.mf = trunc i64 %i.me to i32                  ; 3 uses

@@ -204,11 +204,12 @@ bb.e:                                             ; preds = %bb.d
   br i1 %.not, label %.lr.ph, label %bb.f
 
 .lr.ph:                                           ; preds = %bb.e
-  %i.k = load ptr, ptr %3, align 8
+  %i.k = load ptr, ptr %3, align 8                ; 2 uses
   br label %bb.g
 
 bb.f:                                             ; preds = %bb.e
   %i.l = getelementptr inbounds [4 x i8], ptr %i.c, i64 %2
+  %.pre167.pre = load ptr, ptr %3, align 8
   br label %.loopexit146
 
 bb.g:                                             ; preds = %.lr.ph, %bb.g
@@ -235,18 +236,18 @@ bb.g:                                             ; preds = %.lr.ph, %bb.g
   br i1 %.not137, label %.loopexit146, label %bb.g, !llvm.loop !193
 
 .loopexit146:                                     ; preds = %bb.g, %bb.f
-  %.sroa.0112.2.a = phi ptr [ %i.l, %bb.f ], [ %.sroa.0112.1, %bb.g ] ; 4 uses
-  %7 = icmp eq ptr %.sroa.0112.2.a, %i.e
-  %.pre167 = load ptr, ptr %3, align 8            ; 2 uses
+  %.sroa.0112.2.a = phi ptr [ %.pre167.pre, %bb.f ], [ %i.k, %bb.g ] ; 2 uses
+  %.sroa.0112.2 = phi ptr [ %i.l, %bb.f ], [ %.sroa.0112.1, %bb.g ] ; 4 uses
+  %7 = icmp eq ptr %.sroa.0112.2, %i.e
   br i1 %7, label %bb.as, label %bb.h
 
 bb.h:                                             ; preds = %.loopexit146
-  %i.aa = load i32, ptr %.sroa.0112.2.a, align 4  ; 4 uses
+  %i.aa = load i32, ptr %.sroa.0112.2, align 4    ; 4 uses
   %i.ab = zext i32 %i.aa to i64                   ; 3 uses
-  %i.ac = ptrtoint ptr %.sroa.0112.2.a to i64
+  %i.ac = ptrtoint ptr %.sroa.0112.2 to i64
   %i.ad = sub i64 %i.ac, %i.h
   %i.ae = ashr exact i64 %i.ad, 2
-  %i.af = getelementptr inbounds nuw [24 x i8], ptr %.pre167, i64 %i.ae
+  %i.af = getelementptr inbounds nuw [24 x i8], ptr %.sroa.0112.2.a, i64 %i.ae
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false)
   %i.ag = load ptr, ptr %i.d, align 8
@@ -269,7 +270,7 @@ bb.i:                                             ; preds = %.lr.ph157, %_ZN6Ass
   %.sroa.0109.0156 = phi ptr [ null, %.lr.ph157 ], [ %.sroa.0109.1, %_ZN6Assimp12LogFunctionsINS_11IFCImporterEE7LogWarnIJRA55_KcEEEvDpOT_.exit ] ; 3 uses
   %.sroa.0110.0155 = phi ptr [ %i.an, %.lr.ph157 ], [ %i.ex, %_ZN6Assimp12LogFunctionsINS_11IFCImporterEE7LogWarnIJRA55_KcEEEvDpOT_.exit ] ; 4 uses
   %.sroa.0115.1154 = phi ptr [ %i.c, %.lr.ph157 ], [ %i.eu, %_ZN6Assimp12LogFunctionsINS_11IFCImporterEE7LogWarnIJRA55_KcEEEvDpOT_.exit ] ; 8 uses
-  %i.aq = icmp eq ptr %.sroa.0115.1154, %.sroa.0112.2.a
+  %i.aq = icmp eq ptr %.sroa.0115.1154, %.sroa.0112.2
   br i1 %i.aq, label %_ZN6Assimp12LogFunctionsINS_11IFCImporterEE7LogWarnIJRA55_KcEEEvDpOT_.exit, label %bb.k
 
 bb.j:                                             ; preds = %bb.d
@@ -672,7 +673,7 @@ _ZNSt6vectorIN6Assimp3IFC11TempOpeningESaIS2_EED2Ev.exit: ; preds = %_ZSt8_Destr
   br label %bb.as
 
 bb.as:                                            ; preds = %.loopexit146, %_ZNSt6vectorIN6Assimp3IFC11TempOpeningESaIS2_EED2Ev.exit
-  %i.iu = phi ptr [ %.pre167, %.loopexit146 ], [ %.pre166, %_ZNSt6vectorIN6Assimp3IFC11TempOpeningESaIS2_EED2Ev.exit ] ; 3 uses
+  %i.iu = phi ptr [ %.sroa.0112.2.a, %.loopexit146 ], [ %.pre166, %_ZNSt6vectorIN6Assimp3IFC11TempOpeningESaIS2_EED2Ev.exit ] ; 3 uses
   %.not.i.i.i98 = icmp eq ptr %i.iu, null
   br i1 %.not.i.i.i98, label %_ZNSt6vectorI10aiVector3tIdESaIS1_EED2Ev.exit, label %bb.at
 

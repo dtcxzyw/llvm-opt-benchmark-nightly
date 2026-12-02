@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #23
   tail call void @llvm.experimental.noalias.scope.decl(metadata !20898)
   %i.g = invoke noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #24
-          to label %bb.c unwind label %bb.r, !noalias !20898 ; 22 uses
+          to label %bb.c unwind label %bb.r, !noalias !20898 ; 24 uses
 
 bb.c:                                             ; preds = %bb.b
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.g, i8 0, i64 32, i1 false), !noalias !20898
@@ -603,11 +603,13 @@ bb.ab:                                            ; preds = %bb.aa, %._crit_edge
   store i64 %i.ee, ptr %i.dq, align 8, !tbaa !520
   br label %_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit135
 
-_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit135: ; preds = %bb.ab, %bb.z
-  %i.ef = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 4 uses
+_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit135: ; preds = %bb.z, %bb.ab
+  %i.ef = getelementptr inbounds nuw i8, ptr %i.g, i64 24
   %i.eg = load i64, ptr %i.ef, align 8, !tbaa !520 ; 2 uses
-  %i.eh = getelementptr inbounds nuw i8, ptr %i.g, i64 16 ; 4 uses
+  %i.eh = getelementptr inbounds nuw i8, ptr %i.g, i64 16
   %i.ei = load i64, ptr %i.eh, align 8, !tbaa !519 ; 2 uses
+  %28 = getelementptr inbounds nuw i8, ptr %i.g, i64 24 ; 3 uses
+  %29 = getelementptr inbounds nuw i8, ptr %i.g, i64 16 ; 3 uses
   %i.ej = icmp eq i64 %i.eg, %i.ei
   br i1 %i.ej, label %_ZN5boost9container13flat_multimapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit, label %_ZNK5boost9container10deque_baseINS0_13new_allocatorISt4pairIiiEEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit.i.i.i136
 
@@ -642,8 +644,8 @@ bb.ac:                                            ; preds = %._crit_edge.i.i.i14
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac, %._crit_edge.i.i.i141
-  %i.et = load i64, ptr %i.eh, align 8, !tbaa !519
-  store i64 %i.et, ptr %i.ef, align 8, !tbaa !520
+  %i.et = load i64, ptr %29, align 8, !tbaa !519
+  store i64 %i.et, ptr %28, align 8, !tbaa !520
   br label %_ZN5boost9container13flat_multimapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit
 
 _ZN5boost9container13flat_multimapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit: ; preds = %_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit135, %bb.ad
@@ -862,9 +864,9 @@ bb.av:                                            ; preds = %bb.au, %._crit_edge
   store i64 %i.gs, ptr %i.dq, align 8, !tbaa !520
   br label %_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit208
 
-_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit208: ; preds = %bb.av, %bb.at
-  %i.gt = load i64, ptr %i.ef, align 8, !tbaa !520 ; 2 uses
-  %i.gu = load i64, ptr %i.eh, align 8, !tbaa !519 ; 2 uses
+_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit208: ; preds = %bb.at, %bb.av
+  %i.gt = load i64, ptr %28, align 8, !tbaa !520  ; 2 uses
+  %i.gu = load i64, ptr %29, align 8, !tbaa !519  ; 2 uses
   %i.gv = icmp eq i64 %i.gt, %i.gu
   br i1 %i.gv, label %_ZN5boost9container13flat_multimapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit219, label %_ZNK5boost9container10deque_baseINS0_13new_allocatorISt4pairIiiEEENS0_9deque_optILm0ELm0EmLb0EEELb0EE14prot_off_to_itEm.exit.i.i.i209
 
@@ -899,8 +901,8 @@ bb.aw:                                            ; preds = %._crit_edge.i.i.i21
   br label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw, %._crit_edge.i.i.i214
-  %i.hf = load i64, ptr %i.eh, align 8, !tbaa !519
-  store i64 %i.hf, ptr %i.ef, align 8, !tbaa !520
+  %i.hf = load i64, ptr %29, align 8, !tbaa !519
+  store i64 %i.hf, ptr %28, align 8, !tbaa !520
   br label %_ZN5boost9container13flat_multimapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit219
 
 _ZN5boost9container13flat_multimapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit219: ; preds = %_ZN5boost9container8flat_mapIiiSt4lessIiENS0_5dequeISt4pairIiiEvvEEE5clearEv.exit208, %bb.ax

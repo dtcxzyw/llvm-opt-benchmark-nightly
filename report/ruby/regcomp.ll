@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u
 
 bb.w:                                             ; preds = %bb.v, %bb.u
   %i.cw = getelementptr inbounds nuw i8, ptr %6, i64 24 ; 5 uses
-  %i.cx = getelementptr inbounds nuw i8, ptr %6, i64 56 ; 3 uses
+  %i.cx = getelementptr inbounds nuw i8, ptr %6, i64 56 ; 4 uses
   %i.cy = load i32, ptr %i.cx, align 8, !tbaa !89
   %i.cz = icmp sgt i32 %i.cy, 0
   %i.da = getelementptr inbounds nuw i8, ptr %6, i64 120
@@ -221,16 +221,20 @@ bb.x:                                             ; preds = %bb.w
   %i.df = getelementptr inbounds nuw i8, ptr %6, i64 240
   %i.dg = load i32, ptr %i.df, align 16, !tbaa !90 ; 3 uses
   %i.dh = icmp sgt i32 %i.dg, 0
-  %.pre = load i32, ptr %i.cx, align 8, !tbaa !91 ; 3 uses
-  br i1 %i.dh, label %bb.y, label %comp_opt_exact_or_map_info.exit.thread.i
+  br i1 %i.dh, label %bb.y, label %.comp_opt_exact_or_map_info.exit.thread_crit_edge34.i
+
+.comp_opt_exact_or_map_info.exit.thread_crit_edge34.i: ; preds = %bb.x
+  %.pre.i = load i32, ptr %i.cx, align 8, !tbaa !91
+  br label %comp_opt_exact_or_map_info.exit.thread.i
 
 bb.y:                                             ; preds = %bb.x
   %i.di = getelementptr inbounds nuw i8, ptr %6, i64 216 ; 2 uses
+  %10 = load i32, ptr %i.cx, align 8, !tbaa !91   ; 4 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %6, i64 52
   %i.dk = load i32, ptr %i.dj, align 4, !tbaa !92
   %.inv.i.i = icmp slt i32 %i.dk, 1
   %i.dl = select i1 %.inv.i.i, i32 40, i32 20
-  %i.dm = mul i32 %i.dl, %.pre                    ; 3 uses
+  %i.dm = mul i32 %i.dl, %10                      ; 3 uses
   %i.dn = udiv i32 200, %i.dg                     ; 2 uses
   %i.do = icmp samesign ugt i32 %i.dg, 200
   br i1 %i.do, label %comp_opt_exact_or_map_info.exit.thread.i, label %bb.z
@@ -293,12 +297,13 @@ bb.ag:                                            ; preds = %bb.af
   %i.eo = icmp ult i64 %i.em, %i.en
   br i1 %i.eo, label %comp_opt_exact_or_map_info.exit.i, label %comp_opt_exact_or_map_info.exit.thread.i
 
-comp_opt_exact_or_map_info.exit.thread.i:         ; preds = %bb.ag, %bb.af, %bb.y, %bb.x
-  %i.ep = icmp eq i32 %.pre, 0
+comp_opt_exact_or_map_info.exit.thread.i:         ; preds = %bb.ag, %bb.af, %bb.y, %.comp_opt_exact_or_map_info.exit.thread_crit_edge34.i
+  %11 = phi i32 [ %.pre.i, %.comp_opt_exact_or_map_info.exit.thread_crit_edge34.i ], [ %10, %bb.y ], [ %10, %bb.ag ], [ %10, %bb.af ] ; 2 uses
+  %i.ep = icmp eq i32 %11, 0
   br i1 %i.ep, label %set_optimize_info_from_tree.exit, label %bb.ah
 
 bb.ah:                                            ; preds = %comp_opt_exact_or_map_info.exit.thread.i
-  %i.eq = sext i32 %.pre to i64                   ; 3 uses
+  %i.eq = sext i32 %11 to i64                     ; 3 uses
   %i.er = call noalias ptr @malloc(i64 noundef %i.eq) #21 ; 5 uses
   store ptr %i.er, ptr %i.by, align 8, !tbaa !35
   %i.es = icmp eq ptr %i.er, null

@@ -205,14 +205,15 @@ bb.db:                                            ; preds = %bb.da
   unreachable
 
 _ZN9grpc_core16ValidationErrors11ScopedFieldD2Ev.exit283: ; preds = %bb.da
-  call void @llvm.lifetime.end.p0(ptr nonnull %30) #38
-  %i.mg = getelementptr inbounds nuw i8, ptr %0, i64 112 ; 2 uses
+  %i.mg = getelementptr inbounds nuw i8, ptr %0, i64 112
   %i.mh = load i64, ptr %i.mg, align 8, !tbaa !565
+  call void @llvm.lifetime.end.p0(ptr nonnull %30) #38
   %i.mi = icmp sgt i64 %i.mh, 5242880
   br i1 %i.mi, label %bb.dc, label %bb.de
 
 bb.dc:                                            ; preds = %_ZN9grpc_core16ValidationErrors11ScopedFieldD2Ev.exit283
-  store i64 5242880, ptr %i.mg, align 8, !tbaa !565
+  %33 = getelementptr inbounds nuw i8, ptr %0, i64 112
+  store i64 5242880, ptr %33, align 8, !tbaa !565
   br label %bb.de
 
 bb.dd:                                            ; preds = %bb.cz, %bb.cy
@@ -363,9 +364,9 @@ bb.dm:                                            ; preds = %.critedge144.thread
   unreachable
 
 _ZN9grpc_core16ValidationErrors11ScopedFieldD2Ev.exit336: ; preds = %.critedge144.thread
+  %.pre412 = load i8, ptr %i.at, align 8, !tbaa !86, !range !110
   call void @llvm.lifetime.end.p0(ptr nonnull %31) #38
-  %33 = load i8, ptr %i.at, align 8, !tbaa !86, !range !110, !noundef !111
-  %i.no = trunc nuw i8 %33 to i1
+  %i.no = trunc nuw i8 %.pre412 to i1
   br i1 %i.no, label %bb.dn, label %_ZNSt14_Optional_baseISt6vectorIN9grpc_core12_GLOBAL__N_114GrpcKeyBuilderESaIS3_EELb0ELb0EED2Ev.exit
 
 bb.dn:                                            ; preds = %_ZN9grpc_core16ValidationErrors11ScopedFieldD2Ev.exit336
@@ -768,12 +769,12 @@ bb.aa:                                            ; preds = %bb.z
   unreachable
 
 _ZN9grpc_core16ValidationErrors11ScopedFieldD2Ev.exit37.i: ; preds = %bb.z
+  %.pre.i = load ptr, ptr %i.q, align 8, !tbaa !160
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #38
   %i.bf = add nuw i64 %.02315.i, 1                ; 2 uses
   %i.bg = load ptr, ptr %i.r, align 8, !tbaa !161
-  %13 = load ptr, ptr %i.q, align 8, !tbaa !160
   %i.bh = ptrtoint ptr %i.bg to i64
-  %i.bi = ptrtoint ptr %13 to i64
+  %i.bi = ptrtoint ptr %.pre.i to i64
   %i.bj = sub i64 %i.bh, %i.bi
   %i.bk = ashr exact i64 %i.bj, 5
   %i.bl = icmp ult i64 %i.bf, %i.bk

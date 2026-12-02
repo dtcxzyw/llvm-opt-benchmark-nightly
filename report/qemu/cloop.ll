@@ -181,27 +181,31 @@ bb.t:                                             ; preds = %.preheader
   %i.am = load i32, ptr %i.s, align 4
   %i.an = add i32 %i.am, -1
   %i.ao = icmp ult i32 %i.an, -2
-  br i1 %i.ao, label %.lr.ph.peel.next.a, label %._crit_edge
+  br i1 %i.ao, label %.lr.ph.peel.next, label %._crit_edge
 
-.lr.ph.peel.next.a:                               ; preds = %bb.t, %bb.v
-  %indvars.iv = phi i64 [ %indvars.iv.next, %bb.v ], [ 1, %bb.t ] ; 6 uses
-  %.092118.a = phi i64 [ %spec.select113, %bb.v ], [ 1, %bb.t ]
-  %4 = load ptr, ptr %i.ad, align 8
-  %i.ap = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %indvars.iv ; 2 uses
+.lr.ph.peel.next:                                 ; preds = %bb.t
+  %.pre = load ptr, ptr %i.ad, align 8
+  br label %.lr.ph.peel.next.a
+
+.lr.ph.peel.next.a:                               ; preds = %bb.v, %.lr.ph.peel.next
+  %4 = phi ptr [ %.pre, %.lr.ph.peel.next ], [ %i.as, %bb.v ]
+  %.092118.a = phi i64 [ 1, %.lr.ph.peel.next ], [ %indvars.iv.next, %bb.v ] ; 6 uses
+  %.092118 = phi i64 [ 1, %.lr.ph.peel.next ], [ %spec.select113, %bb.v ]
+  %i.ap = getelementptr inbounds nuw [8 x i8], ptr %4, i64 %.092118.a ; 2 uses
   %i.aq = load i64, ptr %i.ap, align 8
   %i.ar = tail call noundef i64 @llvm.bswap.i64(i64 %i.aq)
   store i64 %i.ar, ptr %i.ap, align 8
-  %i.as = load ptr, ptr %i.ad, align 8            ; 2 uses
-  %i.at = getelementptr inbounds nuw [8 x i8], ptr %i.as, i64 %indvars.iv
+  %i.as = load ptr, ptr %i.ad, align 8            ; 3 uses
+  %i.at = getelementptr inbounds nuw [8 x i8], ptr %i.as, i64 %.092118.a
   %i.au = load i64, ptr %i.at, align 8            ; 2 uses
-  %i.av = getelementptr [8 x i8], ptr %i.as, i64 %indvars.iv
+  %i.av = getelementptr [8 x i8], ptr %i.as, i64 %.092118.a
   %i.aw = getelementptr i8, ptr %i.av, i64 -8
   %i.ax = load i64, ptr %i.aw, align 8            ; 2 uses
   %i.ay = icmp ult i64 %i.au, %i.ax
   br i1 %i.ay, label %.loopexit, label %bb.u
 
 .loopexit:                                        ; preds = %.lr.ph.peel.next.a
-  %i.az = trunc nuw i64 %indvars.iv to i32
+  %i.az = trunc nuw i64 %.092118.a to i32
   tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %3, ptr noundef nonnull @.str.3, i32 noundef 159, ptr noundef nonnull @__func__.cloop_open, ptr noundef nonnull @.str.11, i32 noundef %i.az) #10
   br label %.thread
 
@@ -211,13 +215,13 @@ bb.u:                                             ; preds = %.lr.ph.peel.next.a
   br i1 %i.bb, label %.loopexit125, label %bb.v
 
 .loopexit125:                                     ; preds = %bb.u
-  %i.bc = trunc nuw i64 %indvars.iv to i32
+  %i.bc = trunc nuw i64 %.092118.a to i32
   tail call void (ptr, ptr, i32, ptr, ptr, ...) @error_setg_internal(ptr noundef %3, ptr noundef nonnull @.str.3, i32 noundef 173, ptr noundef nonnull @__func__.cloop_open, ptr noundef nonnull @.str.12, i32 noundef %i.bc) #10
   br label %.thread
 
 bb.v:                                             ; preds = %bb.u
-  %spec.select113 = tail call i64 @llvm.umax.i64(i64 %i.ba, i64 %.092118.a) ; 2 uses
-  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
+  %spec.select113 = tail call i64 @llvm.umax.i64(i64 %i.ba, i64 %.092118) ; 2 uses
+  %indvars.iv.next = add nuw nsw i64 %.092118.a, 1 ; 2 uses
   %i.bd = load i32, ptr %i.s, align 4
   %i.be = add i32 %i.bd, 1
   %i.bf = zext i32 %i.be to i64

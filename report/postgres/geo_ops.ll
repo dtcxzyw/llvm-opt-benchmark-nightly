@@ -202,7 +202,7 @@ bb.a:
   %2 = alloca %struct.LSEG, align 16              ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 4 ; 4 uses
-  %i.b = load i32, ptr %i.a, align 4              ; 2 uses
+  %i.b = load i32, ptr %i.a, align 4              ; 3 uses
   %i.c = icmp sgt i32 %i.b, 0
   br i1 %i.c, label %bb.b, label %._crit_edge
 
@@ -223,11 +223,12 @@ bb.c:                                             ; preds = %bb.b
   %i.l = load <2 x double>, ptr %i.d, align 8
   store <2 x double> %i.l, ptr %i.e, align 16
   %i.m = call fastcc double @lseg_closept_point(ptr noundef null, ptr noundef nonnull %2, ptr noundef %0)
+  %.pre = load i32, ptr %i.a, align 4
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
+  %3 = phi i32 [ %i.b, %bb.b ], [ %.pre, %bb.c ]
   %.220.peel = phi double [ 0.000000e+00, %bb.b ], [ %i.m, %bb.c ] ; 4 uses
-  %3 = load i32, ptr %i.a, align 4
   %i.n = icmp sgt i32 %3, 1
   br i1 %i.n, label %.peel.next.peel, label %._crit_edge
 
@@ -630,14 +631,14 @@ bb.au:                                            ; preds = %bb.at
   br i1 %exitcond.not, label %._crit_edge, label %bb.n, !llvm.loop !70
 
 ._crit_edge:                                      ; preds = %.critedge
+  %.pre91 = load i32, ptr %i.aa, align 4          ; 2 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %i.y, i64 40 ; 2 uses
   %i.dy = load <2 x double>, ptr %i.dx, align 8   ; 4 uses
-  %3 = load i32, ptr %i.aa, align 4               ; 2 uses
-  %i.dz = icmp sgt i32 %3, 1
+  %i.dz = icmp sgt i32 %.pre91, 1
   br i1 %i.dz, label %.lr.ph.preheader.i, label %make_bound_box.exit
 
 .lr.ph.preheader.i:                               ; preds = %._crit_edge
-  %wide.trip.count.i = zext nneg i32 %3 to i64
+  %wide.trip.count.i = zext nneg i32 %.pre91 to i64
   br label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i

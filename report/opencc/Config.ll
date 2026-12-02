@@ -205,9 +205,9 @@ _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEED2Ev.exit: ; pred
 ; Function Attrs: mustprogress uwtable
 define linkonce_odr { i32, i64 } @_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE5ParseILj160ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEENS_11ParseResultERT0_RT1_(ptr noundef nonnull align 8 dereferenceable(68) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 8 dereferenceable(96) %2) local_unnamed_addr #1 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 4 uses
+  %i.a = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 7 uses
   store i32 0, ptr %i.a, align 8, !tbaa !101
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 3 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 6 uses
   store i64 0, ptr %i.b, align 8, !tbaa !102
   %.sroa.0.0.copyload.i.i = load ptr, ptr %1, align 8, !tbaa !169
   br label %bb.b
@@ -243,7 +243,7 @@ _ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit
   %i.i = getelementptr inbounds nuw i8, ptr %storemerge28.i, i64 1 ; 2 uses
   store ptr %i.i, ptr %1, align 8, !tbaa !120
   %i.j = load i8, ptr %i.i, align 1, !tbaa !60
-  switch i8 %i.j, label %.thread.loopexit87 [
+  switch i8 %i.j, label %.critedge.i21.i.a [
     i8 42, label %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit17.i
     i8 47, label %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit.i
   ], !prof !295
@@ -261,7 +261,7 @@ _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19Gen
   %i.l = phi ptr [ %i.n, %bb.c ], [ %.sink, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i.sink.split ] ; 5 uses
   %i.m = load i8, ptr %i.l, align 1, !tbaa !60
   switch i8 %i.m, label %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit16.i [
-    i8 0, label %.sink.split
+    i8 0, label %.thread.loopexit87
     i8 42, label %bb.c
   ], !prof !296
 
@@ -303,23 +303,34 @@ bb.e:                                             ; preds = %bb.d
   %.sroa.0.0.i20.i.ph = phi ptr [ %i.q, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.thread.i ], [ %i.v, %bb.e ], [ %i.t, %bb.d ]
   br label %.critedge.i
 
-.critedge.i:                                      ; preds = %.critedge.i.preheader, %.critedge.i21.i.a
-  %.sroa.0.0.i20.i = phi ptr [ %i.y, %.critedge.i21.i.a ], [ %.sroa.0.0.i20.i.ph, %.critedge.i.preheader ] ; 6 uses
+.critedge.i:                                      ; preds = %.critedge.i.preheader, %.critedge.i21.i
+  %.sroa.0.0.i20.i = phi ptr [ %3, %.critedge.i21.i ], [ %.sroa.0.0.i20.i.ph, %.critedge.i.preheader ] ; 6 uses
   %i.x = load i8, ptr %.sroa.0.0.i20.i, align 1, !tbaa !60
   switch i8 %i.x, label %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.loopexit.i [
-    i8 32, label %.critedge.i21.i.a
-    i8 13, label %.critedge.i21.i.a
-    i8 10, label %.critedge.i21.i.a
-    i8 9, label %.critedge.i21.i.a
+    i8 32, label %.critedge.i21.i
+    i8 13, label %.critedge.i21.i
+    i8 10, label %.critedge.i21.i
+    i8 9, label %.critedge.i21.i
   ]
 
-.critedge.i21.i.a:                                ; preds = %.critedge.i, %.critedge.i, %.critedge.i, %.critedge.i
-  %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i20.i, i64 1
+.critedge.i21.i:                                  ; preds = %.critedge.i, %.critedge.i, %.critedge.i, %.critedge.i
+  %3 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i20.i, i64 1
   br label %.critedge.i, !llvm.loop !23
 
-.thread.loopexit87:                               ; preds = %.lr.ph.i
-  %i.z = getelementptr inbounds nuw i8, ptr %storemerge28.i, i64 1
-  br label %.sink.split
+.critedge.i21.i.a:                                ; preds = %.lr.ph.i
+  %i.y = getelementptr inbounds nuw i8, ptr %storemerge28.i, i64 1
+  br label %.thread.loopexit87
+
+.thread.loopexit87:                               ; preds = %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i, %.critedge.i21.i.a
+  %.sink38.i = phi ptr [ %i.y, %.critedge.i21.i.a ], [ %i.l, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i ]
+  %i.z = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %4 = load ptr, ptr %i.z, align 8, !tbaa !121
+  %5 = ptrtoint ptr %.sink38.i to i64
+  %6 = ptrtoint ptr %4 to i64
+  %7 = sub i64 %5, %6
+  store i32 17, ptr %i.a, align 8, !tbaa !101
+  store i64 %7, ptr %i.b, align 8, !tbaa !102
+  br label %bb.n
 
 bb.f:                                             ; preds = %bb.g
   %i.aa = landingpad { ptr, i32 }
@@ -334,14 +345,24 @@ bb.f:                                             ; preds = %bb.g
   %i.ae = phi i8 [ %i.d, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.preheader.i ], [ %i.g, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.loopexit.i ]
   %i.af = phi ptr [ %.sroa.0.0.i.i, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.preheader.i ], [ %.sroa.0.0.i20.i, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.loopexit.i ]
   %i.ag = icmp eq i8 %i.ae, 0
-  br i1 %i.ag, label %.sink.split, label %bb.g, !prof !76
+  br i1 %i.ag, label %8, label %bb.g, !prof !76
+
+8:                                                ; preds = %.loopexit66
+  %9 = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %10 = load ptr, ptr %9, align 8, !tbaa !121
+  %11 = ptrtoint ptr %i.af to i64
+  %12 = ptrtoint ptr %10 to i64
+  %13 = sub i64 %11, %12
+  store i32 1, ptr %i.a, align 8, !tbaa !101
+  store i64 %13, ptr %i.b, align 8, !tbaa !102
+  br label %bb.n
 
 bb.g:                                             ; preds = %.loopexit66
   invoke void @_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE10ParseValueILj160ENS_19GenericStringStreamIS2_EENS_15GenericDocumentIS2_NS_19MemoryPoolAllocatorIS3_EES3_EEEEvRT0_RT1_(ptr noundef nonnull align 8 dereferenceable(68) %0, ptr noundef nonnull align 8 dereferenceable(16) %1, ptr noundef nonnull align 8 dereferenceable(96) %2)
           to label %bb.h unwind label %bb.f
 
 bb.h:                                             ; preds = %bb.g
-  %i.ah = load i32, ptr %i.a, align 8, !tbaa !101
+  %i.ah = load i32, ptr %i.a, align 8, !tbaa !101 ; 2 uses
   %.not62 = icmp eq i32 %i.ah, 0
   br i1 %.not62, label %bb.i, label %bb.n, !prof !198
 
@@ -380,7 +401,7 @@ _ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit
   %i.ao = getelementptr inbounds nuw i8, ptr %storemerge28.i41, i64 1 ; 2 uses
   store ptr %i.ao, ptr %1, align 8, !tbaa !120
   %i.ap = load i8, ptr %i.ao, align 1, !tbaa !60
-  switch i8 %i.ap, label %.thread60.loopexit86 [
+  switch i8 %i.ap, label %.critedge.i21.i48.a [
     i8 42, label %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit17.i50
     i8 47, label %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit.i42
   ], !prof !295
@@ -398,7 +419,7 @@ _ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19Gen
   %i.ar = phi ptr [ %i.at, %bb.k ], [ %.sink114, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i51.sink.split ] ; 5 uses
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !60
   switch i8 %i.as, label %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit16.i55 [
-    i8 0, label %.sink.split
+    i8 0, label %.thread60.loopexit86
     i8 42, label %bb.k
   ], !prof !296
 
@@ -440,45 +461,58 @@ bb.m:                                             ; preds = %bb.l
   %.sroa.0.0.i20.i47.ph = phi ptr [ %i.aw, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.thread.i52 ], [ %i.bb, %bb.m ], [ %i.az, %bb.l ]
   br label %.critedge.i45
 
-.critedge.i45:                                    ; preds = %.critedge.i45.preheader, %.critedge.i21.i48.a
-  %.sroa.0.0.i20.i47 = phi ptr [ %i.be, %.critedge.i21.i48.a ], [ %.sroa.0.0.i20.i47.ph, %.critedge.i45.preheader ] ; 6 uses
+.critedge.i45:                                    ; preds = %.critedge.i45.preheader, %.critedge.i21.i48
+  %.sroa.0.0.i20.i47 = phi ptr [ %14, %.critedge.i21.i48 ], [ %.sroa.0.0.i20.i47.ph, %.critedge.i45.preheader ] ; 6 uses
   %i.bd = load i8, ptr %.sroa.0.0.i20.i47, align 1, !tbaa !60
   switch i8 %i.bd, label %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.loopexit.i49 [
-    i8 32, label %.critedge.i21.i48.a
-    i8 13, label %.critedge.i21.i48.a
-    i8 10, label %.critedge.i21.i48.a
-    i8 9, label %.critedge.i21.i48.a
+    i8 32, label %.critedge.i21.i48
+    i8 13, label %.critedge.i21.i48
+    i8 10, label %.critedge.i21.i48
+    i8 9, label %.critedge.i21.i48
   ]
 
-.critedge.i21.i48.a:                              ; preds = %.critedge.i45, %.critedge.i45, %.critedge.i45, %.critedge.i45
-  %i.be = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i20.i47, i64 1
+.critedge.i21.i48:                                ; preds = %.critedge.i45, %.critedge.i45, %.critedge.i45, %.critedge.i45
+  %14 = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i20.i47, i64 1
   br label %.critedge.i45, !llvm.loop !23
 
-.thread60.loopexit86:                             ; preds = %.lr.ph.i40
-  %i.bf = getelementptr inbounds nuw i8, ptr %storemerge28.i41, i64 1
-  br label %.sink.split
+.critedge.i21.i48.a:                              ; preds = %.lr.ph.i40
+  %i.be = getelementptr inbounds nuw i8, ptr %storemerge28.i41, i64 1
+  br label %.thread60.loopexit86
+
+.thread60.loopexit86:                             ; preds = %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i51, %.critedge.i21.i48.a
+  %.sink38.i54 = phi ptr [ %i.be, %.critedge.i21.i48.a ], [ %i.ar, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i51 ]
+  %i.bf = getelementptr inbounds nuw i8, ptr %1, i64 8
+  %15 = load ptr, ptr %i.bf, align 8, !tbaa !121
+  %16 = ptrtoint ptr %.sink38.i54 to i64
+  %17 = ptrtoint ptr %15 to i64
+  %18 = sub i64 %16, %17
+  store i32 17, ptr %i.a, align 8, !tbaa !101
+  store i64 %18, ptr %i.b, align 8, !tbaa !102
+  br label %bb.n
 
 .loopexit:                                        ; preds = %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.loopexit.i49, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.preheader.i39
   %i.bg = phi i8 [ %i.aj, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.preheader.i39 ], [ %i.am, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.loopexit.i49 ]
   %i.bh = phi ptr [ %.sroa.0.0.i.i37, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.preheader.i39 ], [ %.sroa.0.0.i20.i47, %_ZN9rapidjson14SkipWhitespaceINS_19GenericStringStreamINS_4UTF8IcEEEEEEvRT_.exit.loopexit.i49 ]
   %.not = icmp eq i8 %i.bg, 0
-  br i1 %.not, label %bb.n, label %.sink.split, !prof !198
+  br i1 %.not, label %._crit_edge, label %.sink.split, !prof !198
 
-.sink.split:                                      ; preds = %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i51, %.loopexit, %.thread60.loopexit86, %.loopexit66, %.thread.loopexit87
-  %.sink38.i54.sink = phi ptr [ %i.af, %.loopexit66 ], [ %i.ar, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i51 ], [ %i.bh, %.loopexit ], [ %i.z, %.thread.loopexit87 ], [ %i.bf, %.thread60.loopexit86 ], [ %i.l, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i ]
-  %.sink99 = phi i32 [ 1, %.loopexit66 ], [ 17, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i51 ], [ 2, %.loopexit ], [ 17, %.thread.loopexit87 ], [ 17, %.thread60.loopexit86 ], [ 17, %_ZN9rapidjson13GenericReaderINS_4UTF8IcEES2_NS_12CrtAllocatorEE7ConsumeINS_19GenericStringStreamIS2_EEEEbRT_NS8_2ChE.exit15.i ]
+._crit_edge:                                      ; preds = %.loopexit
+  %.sroa.0.0.pre = load i32, ptr %i.a, align 8, !tbaa !292
+  br label %bb.n
+
+.sink.split:                                      ; preds = %.loopexit
   %i.bi = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.bj = load ptr, ptr %i.bi, align 8, !tbaa !121
-  %i.bk = ptrtoint ptr %.sink38.i54.sink to i64
+  %i.bk = ptrtoint ptr %i.bh to i64
   %i.bl = ptrtoint ptr %i.bj to i64
   %i.bm = sub i64 %i.bk, %i.bl
-  store i32 %.sink99, ptr %i.a, align 8, !tbaa !101
+  store i32 2, ptr %i.a, align 8, !tbaa !101
   store i64 %i.bm, ptr %i.b, align 8, !tbaa !102
   br label %bb.n
 
-bb.n:                                             ; preds = %.sink.split, %.loopexit, %bb.h
+bb.n:                                             ; preds = %._crit_edge, %.thread60.loopexit86, %.thread.loopexit87, %.sink.split, %8, %bb.h
+  %.sroa.0.0 = phi i32 [ %.sroa.0.0.pre, %._crit_edge ], [ 1, %8 ], [ %i.ah, %bb.h ], [ 17, %.thread60.loopexit86 ], [ 17, %.thread.loopexit87 ], [ 2, %.sink.split ]
   %.sroa.725.0 = load i64, ptr %i.b, align 8, !tbaa !57
-  %.sroa.0.0 = load i32, ptr %i.a, align 8, !tbaa !292
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.bo = load ptr, ptr %i.bn, align 8, !tbaa !149
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 24

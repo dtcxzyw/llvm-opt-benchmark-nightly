@@ -205,10 +205,11 @@ bb.i:                                             ; preds = %bb.h
 
 trace_pci_nvme_post_load_restore_sq.exit.peel:    ; preds = %nvme_restore_sq.exit.peel, %bb.g, %bb.h, %bb.i
   tail call void @g_free(ptr noundef nonnull %i.ad) #23
+  %.pre = load i32, ptr %i.e, align 8
   br label %bb.j
 
 bb.j:                                             ; preds = %trace_pci_nvme_post_load_restore_sq.exit.peel, %.lr.ph246
-  %4 = load i32, ptr %i.e, align 8                ; 3 uses
+  %4 = phi i32 [ %i.da, %.lr.ph246 ], [ %.pre, %trace_pci_nvme_post_load_restore_sq.exit.peel ] ; 3 uses
   %i.bg = icmp ugt i32 %4, 1
   br i1 %i.bg, label %.peel.next, label %.preheader241
 
@@ -339,7 +340,7 @@ bb.w:                                             ; preds = %bb.l
 
 bb.x:                                             ; preds = %bb.k, %bb.v, %trace_pci_nvme_post_load_restore_cq.exit
   %i.cz = add nuw i32 %.0186244, 1                ; 2 uses
-  %i.da = load i32, ptr %i.e, align 8             ; 2 uses
+  %i.da = load i32, ptr %i.e, align 8             ; 3 uses
   %i.db = icmp ult i32 %i.cz, %i.da
   br i1 %i.db, label %bb.k, label %.preheader242, !llvm.loop !108
 

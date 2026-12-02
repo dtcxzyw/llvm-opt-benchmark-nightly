@@ -121,7 +121,11 @@ bb.c:                                             ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   %i.m = load i32, ptr %i.l, align 8, !tbaa !16   ; 2 uses
   %.not41 = icmp slt i32 %i.j, %i.m
-  br i1 %.not41, label %.loopexit, label %bb.d
+  br i1 %.not41, label %..loopexit_crit_edge47, label %bb.d
+
+..loopexit_crit_edge47:                           ; preds = %bb.c
+  %.pre = load ptr, ptr %0, align 8, !tbaa !14
+  br label %.loopexit
 
 bb.d:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
@@ -150,7 +154,7 @@ bb.f:                                             ; preds = %.lr.ph, %bb.f
   %i.w = shl nsw i32 %i.v, 8
   %i.x = sext i32 %i.w to i64
   %i.y = tail call ptr @b3Alloc(i64 noundef %i.x) #4
-  %i.z = load ptr, ptr %0, align 8, !tbaa !14
+  %i.z = load ptr, ptr %0, align 8, !tbaa !14     ; 2 uses
   %i.aa = getelementptr inbounds [8 x i8], ptr %i.z, i64 %indvars.iv
   store ptr %i.y, ptr %i.aa, align 8, !tbaa !19
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
@@ -158,15 +162,15 @@ bb.f:                                             ; preds = %.lr.ph, %bb.f
   %exitcond.not = icmp eq i32 %i.k, %lftr.wideiv
   br i1 %exitcond.not, label %.loopexit, label %bb.f, !llvm.loop !26
 
-.loopexit:                                        ; preds = %bb.f, %bb.c
-  %1 = and i32 %i.h, 255
-  %2 = load ptr, ptr %0, align 8, !tbaa !14
+.loopexit:                                        ; preds = %bb.f, %..loopexit_crit_edge47
+  %1 = phi ptr [ %.pre, %..loopexit_crit_edge47 ], [ %i.z, %bb.f ]
+  %2 = and i32 %i.h, 255
   %i.ab = sext i32 %i.j to i64
-  %i.ac = getelementptr inbounds [8 x i8], ptr %2, i64 %i.ab
+  %i.ac = getelementptr inbounds [8 x i8], ptr %1, i64 %i.ab
   %i.ad = load ptr, ptr %i.ac, align 8, !tbaa !19
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.af = load i32, ptr %i.ae, align 8, !tbaa !12
-  %i.ag = mul nsw i32 %i.af, %1
+  %i.ag = mul nsw i32 %i.af, %2
   %i.ah = sext i32 %i.ag to i64
   %i.ai = getelementptr inbounds i8, ptr %i.ad, i64 %i.ah
   br label %bb.g

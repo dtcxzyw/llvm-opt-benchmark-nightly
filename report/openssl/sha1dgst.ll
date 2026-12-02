@@ -201,11 +201,11 @@ bb.b:                                             ; preds = %bb.a
   br i1 %or.cond, label %bb.c, label %bb.v
 
 bb.c:                                             ; preds = %bb.b
-  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 8 uses
+  %i.d = getelementptr inbounds nuw i8, ptr %0, i64 20 ; 9 uses
   %i.e = load i32, ptr %i.d, align 4, !tbaa !10   ; 2 uses
   %i.f = add i32 %i.e, 384
   %i.g = icmp ugt i32 %i.e, -385
-  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 7 uses
+  %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 8 uses
   %i.i = load i32, ptr %i.h, align 4, !tbaa !11   ; 2 uses
   br i1 %i.g, label %bb.d, label %._crit_edge.i.i, !prof !8
 
@@ -336,7 +336,7 @@ bb.o:                                             ; preds = %bb.n, %bb.m
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.aw, ptr noundef nonnull align 1 dereferenceable(1) %.1.i.i2371, i64 %.155.i.i2270, i1 false)
   br label %SHA1_Update.exit43
 
-SHA1_Update.exit43:                               ; preds = %.thread66, %bb.o, %bb.l
+SHA1_Update.exit43:                               ; preds = %bb.l, %bb.o, %.thread66
   %i.ay = call i32 @SHA1_Final(ptr noundef nonnull %i.b, ptr noundef nonnull %0) ; 0 uses
   %i.az = getelementptr inbounds nuw i8, ptr %0, i64 24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(68) %i.az, i8 0, i64 68, i1 false)
@@ -357,36 +357,39 @@ SHA1_Update.exit43:                               ; preds = %.thread66, %bb.o, %
   %i.be = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %i.bf = getelementptr inbounds nuw i8, ptr %0, i64 52
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(40) %i.bf, i8 0, i64 40, i1 false)
+  %.pre.pre = load i32, ptr %i.d, align 4, !tbaa !10 ; 2 uses
+  %.pre102.pre = load i32, ptr %i.h, align 4, !tbaa !11 ; 2 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %0, i64 28
   store i32 24, ptr %i.l, align 4, !tbaa !12
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(24) %i.bg, ptr noundef nonnull align 16 dereferenceable(24) %i.be, i64 24, i1 false)
-  %4 = load i32, ptr %i.d, align 4, !tbaa !10     ; 2 uses
-  %i.bh = add i32 %4, 160
-  %i.bi = icmp ugt i32 %4, -161
-  %5 = load i32, ptr %i.h, align 4, !tbaa !11     ; 2 uses
-  br i1 %i.bi, label %bb.p, label %._crit_edge.i.i44, !prof !8
+  %i.bh = add i32 %.pre.pre, 160                  ; 2 uses
+  %i.bi = icmp ugt i32 %.pre.pre, -161
+  br i1 %i.bi, label %._crit_edge.i.i44, label %bb.p, !prof !8
 
 bb.p:                                             ; preds = %SHA1_Update.exit43
-  %6 = add i32 %5, 1
-  br label %._crit_edge.i.i44
-
-._crit_edge.i.i44:                                ; preds = %bb.p, %SHA1_Update.exit43
-  %7 = phi i32 [ %6, %bb.p ], [ %5, %SHA1_Update.exit43 ]
-  store i32 %7, ptr %i.h, align 4, !tbaa !11
+  store i32 %.pre102.pre, ptr %i.h, align 4, !tbaa !11
   store i32 %i.bh, ptr %i.d, align 4, !tbaa !10
-  %8 = load i32, ptr %i.l, align 4, !tbaa !12     ; 3 uses
-  %i.bj = zext i32 %8 to i64                      ; 3 uses
-  %.not.i.i45 = icmp eq i32 %8, 0
-  br i1 %.not.i.i45, label %.thread96, label %bb.q, !prof !8
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 52
+  br label %bb.r
+
+._crit_edge.i.i44:                                ; preds = %SHA1_Update.exit43
+  %5 = add i32 %.pre102.pre, 1
+  %.pr = load i32, ptr %i.l, align 4, !tbaa !12   ; 3 uses
+  store i32 %5, ptr %i.h, align 4, !tbaa !11
+  store i32 %i.bh, ptr %i.d, align 4, !tbaa !10
+  %i.bj = zext i32 %.pr to i64                    ; 3 uses
+  %.not.i.i45 = icmp eq i32 %.pr, 0
+  br i1 %.not.i.i45, label %.thread96, label %bb.q, !prof !20
 
 bb.q:                                             ; preds = %._crit_edge.i.i44
   %i.bk = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 3 uses
-  %i.bl = icmp ugt i32 %8, 43
+  %i.bl = icmp ugt i32 %.pr, 43
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bk, i64 %i.bj ; 2 uses
   br i1 %i.bl, label %bb.s, label %bb.r
 
-bb.r:                                             ; preds = %bb.q
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(20) %i.bm, ptr noundef nonnull align 16 dereferenceable(20) %i.b, i64 20, i1 false)
+bb.r:                                             ; preds = %bb.p, %bb.q
+  %6 = phi ptr [ %4, %bb.p ], [ %i.bm, %bb.q ]
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(20) %6, ptr noundef nonnull align 16 dereferenceable(20) %i.b, i64 20, i1 false)
   %i.bn = load i32, ptr %i.l, align 4, !tbaa !12
   %i.bo = add i32 %i.bn, 20
   store i32 %i.bo, ptr %i.l, align 4, !tbaa !12
@@ -420,7 +423,7 @@ bb.u:                                             ; preds = %bb.t, %bb.s
   %.1.i.i50101 = phi ptr [ %.1.i.i50, %bb.u ], [ %i.b, %._crit_edge.i.i44 ]
   %.155.i.i49100 = phi i64 [ %.155.i.i49, %bb.u ], [ 20, %._crit_edge.i.i44 ] ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 28
-  %i.bx = trunc nuw i64 %.155.i.i49100 to i32
+  %i.bx = trunc i64 %.155.i.i49100 to i32
   store i32 %i.bx, ptr %i.l, align 4, !tbaa !12
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(1) %i.bw, ptr noundef nonnull align 1 dereferenceable(1) %.1.i.i50101, i64 %.155.i.i49100, i1 false)
   br label %SHA1_Update.exit52
@@ -471,4 +474,5 @@ attributes #6 = { nounwind }
 !17 = !{!9, !5, i64 4}
 !18 = !{!9, !5, i64 8}
 !19 = !{!9, !5, i64 12}
+!20 = !{!"branch_weights", !"expected", i32 -2147483648, i32 0}
 end_hunk_0

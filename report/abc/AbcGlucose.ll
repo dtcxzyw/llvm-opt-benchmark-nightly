@@ -205,12 +205,12 @@ _ZL16Vec_IntFillExtraP10Vec_Int_t_ii.exit:        ; preds = %_ZL11Vec_IntGrowP10
   store i32 %.val39, ptr %i.i, align 4, !tbaa !118
   br label %_ZL11Vec_IntPushP10Vec_Int_t_i.exit
 
-_ZL11Vec_IntPushP10Vec_Int_t_i.exit:              ; preds = %bb.a, %_ZL16Vec_IntFillExtraP10Vec_Int_t_ii.exit
+_ZL11Vec_IntPushP10Vec_Int_t_i.exit:              ; preds = %_ZL16Vec_IntFillExtraP10Vec_Int_t_ii.exit, %bb.a
+  %.phi.trans.insert = getelementptr i8, ptr %1, i64 408
+  %.val45.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !120
   store i32 1, ptr %i.e, align 4, !tbaa !118
   store i32 0, ptr %i.f, align 4, !tbaa !16
-  %5 = getelementptr i8, ptr %1, i64 408          ; 2 uses
-  %.val45 = load ptr, ptr %5, align 8, !tbaa !120
-  store i32 0, ptr %.val45, align 4, !tbaa !16
+  store i32 0, ptr %.val45.pre, align 4, !tbaa !16
   %i.ao = ashr i32 %2, 1
   %i.ap = tail call noundef i32 @_Z24Gia_ManSatAndCollect_recP10Gia_Man_t_iP10Vec_Int_t_S2_(ptr noundef nonnull %1, i32 noundef %i.ao, ptr noundef nonnull %i.d, ptr noundef null)
   %i.aq = ashr i32 %3, 1
@@ -228,6 +228,7 @@ _ZL11Vec_IntPushP10Vec_Int_t_i.exit:              ; preds = %bb.a, %_ZL16Vec_Int
   br i1 %i.ay, label %.lr.ph, label %.critedge
 
 .lr.ph:                                           ; preds = %_ZL11Vec_IntPushP10Vec_Int_t_i.exit
+  %5 = getelementptr i8, ptr %1, i64 408
   %.val44 = load ptr, ptr %5, align 8, !tbaa !120
   br label %bb.n
 

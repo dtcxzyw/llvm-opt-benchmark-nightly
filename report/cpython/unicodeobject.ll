@@ -205,9 +205,9 @@ bb.ae:                                            ; preds = %bb.ab, %.thread209,
   br i1 %i.cp, label %.loopexit233.loopexit, label %.thread217.loopexit.loopexit
 
 .loopexit476:                                     ; preds = %bb.o
+  %.pre = load i32, ptr %i.k, align 4, !tbaa !668
   store ptr %i.ar, ptr %i.a, align 8
-  %5 = load i32, ptr %i.k, align 4, !tbaa !668
-  %.not.i144 = icmp ugt i32 %.0104.ph, %5
+  %.not.i144 = icmp ugt i32 %.0104.ph, %.pre
   br i1 %.not.i144, label %bb.ag, label %bb.af
 
 bb.af:                                            ; preds = %.loopexit476
@@ -610,7 +610,7 @@ bb.a:
   br i1 %.not, label %.lr.ph, label %parse_field.exit
 
 .lr.ph:                                           ; preds = %bb.a
-  %i.k = load ptr, ptr %0, align 8, !tbaa !1725   ; 9 uses
+  %i.k = load ptr, ptr %0, align 8, !tbaa !1725   ; 17 uses
   %i.l = getelementptr i8, ptr %i.k, i64 32
   %i.m = getelementptr i8, ptr %i.k, i64 56       ; 6 uses
   br label %bb.c
@@ -804,11 +804,10 @@ bb.aa:                                            ; preds = %.thread158, %bb.z
   br label %parse_field.exit
 
 bb.ab:                                            ; preds = %bb.z
-  %.pre138 = load ptr, ptr %0, align 8, !tbaa !1725 ; 3 uses
   br i1 %i.ae, label %bb.an, label %..thread109_crit_edge
 
 ..thread109_crit_edge:                            ; preds = %bb.ab
-  %.phi.trans.insert = getelementptr i8, ptr %.pre138, i64 32
+  %.phi.trans.insert = getelementptr i8, ptr %i.k, i64 32
   %.pre137.a = load i32, ptr %.phi.trans.insert, align 8 ; 2 uses
   %.pre = lshr i32 %.pre137.a, 2
   br label %.thread109
@@ -816,7 +815,6 @@ bb.ab:                                            ; preds = %bb.z
 .thread109:                                       ; preds = %..thread109_crit_edge, %PyUnicode_READ_CHAR.exit75
   %.pre-phi = phi i32 [ %.pre, %..thread109_crit_edge ], [ %i.q, %PyUnicode_READ_CHAR.exit75 ]
   %i.aw = phi i32 [ %.pre137.a, %..thread109_crit_edge ], [ %i.p, %PyUnicode_READ_CHAR.exit75 ] ; 4 uses
-  %7 = phi ptr [ %.pre138, %..thread109_crit_edge ], [ %i.k, %PyUnicode_READ_CHAR.exit75 ] ; 8 uses
   %i.ax = and i32 %.pre-phi, 7
   %i.ay = and i32 %i.aw, 32
   %.not.i19.i76 = icmp eq i32 %i.ay, 0            ; 3 uses
@@ -832,11 +830,11 @@ bb.ad:                                            ; preds = %bb.ac
   %i.az = and i32 %i.aw, 64
   %.not.i.i.i84 = icmp eq i32 %i.az, 0
   %.0.v.i.i.i85 = select i1 %.not.i.i.i84, i64 56, i64 40
-  %.0.i.i.i86 = getelementptr i8, ptr %7, i64 %.0.v.i.i.i85
+  %.0.i.i.i86 = getelementptr i8, ptr %i.k, i64 %.0.v.i.i.i85
   br label %_PyUnicode_DATA.exit.i87
 
 bb.ae:                                            ; preds = %bb.ac
-  %i.ba = getelementptr i8, ptr %7, i64 56
+  %i.ba = getelementptr i8, ptr %i.k, i64 56
   %.val4.i.i89 = load ptr, ptr %i.ba, align 8, !tbaa !658
   br label %_PyUnicode_DATA.exit.i87
 
@@ -854,11 +852,11 @@ bb.ag:                                            ; preds = %bb.af
   %i.be = and i32 %i.aw, 64
   %.not.i.i12.i77 = icmp eq i32 %i.be, 0
   %.0.v.i.i13.i78 = select i1 %.not.i.i12.i77, i64 56, i64 40
-  %.0.i.i14.i79 = getelementptr i8, ptr %7, i64 %.0.v.i.i13.i78
+  %.0.i.i14.i79 = getelementptr i8, ptr %i.k, i64 %.0.v.i.i13.i78
   br label %_PyUnicode_DATA.exit17.i80
 
 bb.ah:                                            ; preds = %bb.af
-  %i.bf = getelementptr i8, ptr %7, i64 56
+  %i.bf = getelementptr i8, ptr %i.k, i64 56
   %.val4.i16.i83 = load ptr, ptr %i.bf, align 8, !tbaa !658
   br label %_PyUnicode_DATA.exit17.i80
 
@@ -876,11 +874,11 @@ bb.aj:                                            ; preds = %bb.ai
   %i.bj = and i32 %i.aw, 64
   %.not.i.i20.i90 = icmp eq i32 %i.bj, 0
   %.0.v.i.i21.i91 = select i1 %.not.i.i20.i90, i64 56, i64 40
-  %.0.i.i22.i92 = getelementptr i8, ptr %7, i64 %.0.v.i.i21.i91
+  %.0.i.i22.i92 = getelementptr i8, ptr %i.k, i64 %.0.v.i.i21.i91
   br label %_PyUnicode_DATA.exit25.i93
 
 bb.ak:                                            ; preds = %bb.ai
-  %i.bk = getelementptr i8, ptr %7, i64 56
+  %i.bk = getelementptr i8, ptr %i.k, i64 56
   %.val4.i24.i95 = load ptr, ptr %i.bk, align 8, !tbaa !658
   br label %_PyUnicode_DATA.exit25.i93
 
@@ -898,6 +896,7 @@ PyUnicode_READ_CHAR.exit96:                       ; preds = %_PyUnicode_DATA.exi
 .thread114:                                       ; preds = %PyUnicode_READ_CHAR.exit96
   %i.bo = add i64 %i.n, 2
   store i64 %i.bo, ptr %i.g, align 8, !tbaa !744
+  %7 = load ptr, ptr %0, align 8, !tbaa !1725
   store ptr %7, ptr %1, align 8, !tbaa !740
   store i64 %i.h, ptr %i.a, align 8, !tbaa !741
   store i64 %i.o, ptr %i.b, align 8, !tbaa !742
@@ -908,16 +907,14 @@ bb.al:                                            ; preds = %PyUnicode_READ_CHAR
   br label %bb.an
 
 bb.am:                                            ; preds = %.thread158
-  %.pre138164 = load ptr, ptr %0, align 8, !tbaa !1725
-  store ptr %.pre138164, ptr %1, align 8, !tbaa !740
+  store ptr %i.k, ptr %1, align 8, !tbaa !740
   store i64 %i.h, ptr %i.a, align 8, !tbaa !741
   store i64 %i.j, ptr %i.b, align 8, !tbaa !742
   br label %parse_field.exit
 
 bb.an:                                            ; preds = %bb.ab, %bb.al
-  %.ph165 = phi ptr [ %7, %bb.al ], [ %.pre138, %bb.ab ]
   %.045.ph = phi i64 [ %i.bp, %bb.al ], [ %i.af, %bb.ab ]
-  store ptr %.ph165, ptr %1, align 8, !tbaa !740
+  store ptr %i.k, ptr %1, align 8, !tbaa !740
   store i64 %i.h, ptr %i.a, align 8, !tbaa !741
   %i.bq = add i64 %.045.ph, %i.h
   store i64 %i.bq, ptr %i.b, align 8, !tbaa !742

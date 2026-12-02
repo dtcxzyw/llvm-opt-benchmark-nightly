@@ -205,7 +205,7 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4
 
 _RNvXsp_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6result6ResultNtNtCsgcf5BHVXlUt_7uu_sort5merge23CompressedTmpMergeInputINtNtB7_5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEENtNtNtBK_3ops4drop4Drop4dropB1l_.exit.i: ; preds = %bb.l
   call void @llvm.experimental.noalias.scope.decl(metadata !4263)
-  %.val.i189 = load i64, ptr %i.z, align 8, !range !22, !alias.scope !4263, !noundef !11 ; 2 uses
+  %.val.i189 = load i64, ptr %i.z, align 8, !range !22, !alias.scope !4263 ; 2 uses
   %i.ff = icmp eq i64 %.val.i189, 0
   br i1 %i.ff, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4_6result6ResultNtNtCsgcf5BHVXlUt_7uu_sort5merge23CompressedTmpMergeInputINtNtBG_5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEEEB1y_.exit, label %bb.ae
 
@@ -608,7 +608,7 @@ bb.z:                                             ; preds = %_RINvNtCs6JMX4GRUq9
   br i1 %i.ir, label %bb.ab, label %bb.ak
 
 bb.aa:                                            ; preds = %bb.as, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtNtCs2vKOLqTMYjT_3std6thread11join_handle10JoinHandleuEECsgcf5BHVXlUt_7uu_sort.exit
-  %i.is = getelementptr inbounds nuw i8, ptr %i.fe, i64 48 ; 4 uses
+  %i.is = getelementptr inbounds nuw i8, ptr %i.fe, i64 48 ; 5 uses
   %i.it = load i64, ptr %i.is, align 8, !range !10, !noundef !11
   %.not12 = icmp eq i64 %i.it, -1
   %i.iu = getelementptr inbounds nuw i8, ptr %i.fe, i64 156 ; 2 uses
@@ -1011,6 +1011,11 @@ bb.nm:                                            ; preds = %bb.lf, %bb.le
   unreachable
 
 _RNvMs5_NtCs7tKScEop1B6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsgcf5BHVXlUt_7uu_sort.exit.i.i192: ; preds = %bb.lf
+  %.phi.trans.insert256.i = getelementptr inbounds nuw i8, ptr %i.fe, i64 64 ; 2 uses
+  %.pre257.i = load i64, ptr %.phi.trans.insert256.i, align 8, !alias.scope !6960
+  %.phi.trans.insert254.i = getelementptr inbounds nuw i8, ptr %i.fe, i64 56 ; 2 uses
+  %.pre255.i = load ptr, ptr %.phi.trans.insert254.i, align 8, !alias.scope !6960
+  %.pre.i = load i64, ptr %i.is, align 8, !range !10, !alias.scope !6960
   store i64 %i.ark, ptr %i.aw, align 8, !noalias !6959
   %i.azs = getelementptr inbounds nuw i8, ptr %i.aw, i64 8 ; 5 uses
   store ptr %i.arp, ptr %i.azs, align 8, !noalias !6959
@@ -1031,14 +1036,9 @@ _RNvMs5_NtCs7tKScEop1B6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsgcf5B
   %.sroa.6143.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ao, i64 24
   %.sroa.535.0..sroa_idx36.i.i = getelementptr inbounds nuw i8, ptr %i.an, i64 8
   %.sroa.638.0..sroa_idx39.i.i = getelementptr inbounds nuw i8, ptr %i.an, i64 16
-  %4 = load i64, ptr %i.is, align 8, !range !10, !alias.scope !6960
-  %.not177.i.i = icmp eq i64 %4, -1               ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.fe, i64 56
-  %6 = load ptr, ptr %5, align 8, !alias.scope !6960, !nonnull !11
-  %7 = getelementptr inbounds nuw i8, ptr %i.fe, i64 64
-  %8 = load i64, ptr %7, align 8, !alias.scope !6960
-  %.sroa.545.0.i.i = select i1 %.not177.i.i, i64 undef, i64 %8 ; 2 uses
-  %.sroa.044.0.i.i = select i1 %.not177.i.i, ptr null, ptr %6 ; 2 uses
+  %.not177.i.i = icmp eq i64 %.pre.i, -1          ; 2 uses
+  %.sroa.545.0.i.i = select i1 %.not177.i.i, i64 undef, i64 %.pre257.i
+  %.sroa.044.0.i.i = select i1 %.not177.i.i, ptr null, ptr %.pre255.i
   %.sroa.4145.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 8
   %.sroa.5146.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 16
   %.sroa.6147.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.ap, i64 24
@@ -1259,7 +1259,13 @@ bb.nz:                                            ; preds = %bb.nx
   store i64 %.sroa.0158.0.copyload.i.i, ptr %i.ad, align 8, !noalias !6959
   store i64 %i.bbz, ptr %.sroa.592.0..sroa_idx93.i.i, align 8, !noalias !6959
   store <2 x ptr> %i.bcf, ptr %.sroa.695.0..sroa_idx96.i.i, align 8, !noalias !6959
-  call void @_RNvXs3_NtCsgcf5BHVXlUt_7uu_sort5mergeNtB5_26WriteableCompressedTmpFileNtB5_16WriteableTmpFile6create(ptr noalias nofree noundef nonnull sret([112 x i8]) align 8 captures(none) dereferenceable(112) %i.af, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.ad, ptr noalias nofree noundef readonly captures(address, read_provenance) %.sroa.044.0.i.i, i64 %.sroa.545.0.i.i) #34, !noalias !7018
+  %4 = load i64, ptr %i.is, align 8, !range !10, !alias.scope !6960, !noundef !11
+  %.not174.i.i = icmp eq i64 %4, -1               ; 2 uses
+  %5 = load ptr, ptr %.phi.trans.insert254.i, align 8, !alias.scope !6960, !nonnull !11
+  %6 = load i64, ptr %.phi.trans.insert256.i, align 8, !alias.scope !6960
+  %.sroa.0101.0.i.i = select i1 %.not174.i.i, ptr null, ptr %5
+  %.sroa.5102.0.i.i = select i1 %.not174.i.i, i64 undef, i64 %6
+  call void @_RNvXs3_NtCsgcf5BHVXlUt_7uu_sort5mergeNtB5_26WriteableCompressedTmpFileNtB5_16WriteableTmpFile6create(ptr noalias nofree noundef nonnull sret([112 x i8]) align 8 captures(none) dereferenceable(112) %i.af, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(32) %i.ad, ptr noalias nofree noundef readonly captures(address, read_provenance) %.sroa.0101.0.i.i, i64 %.sroa.5102.0.i.i) #34, !noalias !7018
   %i.bcg = load i64, ptr %i.af, align 8, !range !10, !noalias !6959, !noundef !11 ; 2 uses
   %i.bch = icmp eq i64 %i.bcg, -1
   %i.bci = getelementptr inbounds nuw i8, ptr %i.af, i64 8
@@ -1426,7 +1432,7 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4
 
 _RNvXsp_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6result6ResultNtNtCsgcf5BHVXlUt_7uu_sort5merge23CompressedTmpMergeInputINtNtB7_5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEENtNtNtBK_3ops4drop4Drop4dropB1l_.exit.i.i.i: ; preds = %bb.nt
   call void @llvm.experimental.noalias.scope.decl(metadata !7092)
-  %.val.i195.i.i = load i64, ptr %i.aw, align 8, !range !22, !alias.scope !7092, !noalias !6959, !noundef !11 ; 2 uses
+  %.val.i195.i.i = load i64, ptr %i.aw, align 8, !range !22, !alias.scope !7092, !noalias !6959 ; 2 uses
   %i.bdm = icmp eq i64 %.val.i195.i.i, 0
   br i1 %i.bdm, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4_6result6ResultNtNtCsgcf5BHVXlUt_7uu_sort5merge23CompressedTmpMergeInputINtNtBG_5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEEEB1y_.exit.i.i, label %bb.om
 
@@ -1829,7 +1835,7 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4
 
 _RNvXsp_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6result6ResultINtNtCsgcf5BHVXlUt_7uu_sort5merge15PlainMergeInputINtNtB7_5boxed3BoxDNtNtNtB7_2io4read4ReadNtNtBK_6marker4SendEL_EEIB26_DNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEENtNtNtBK_3ops4drop4Drop4dropB1m_.exit.i.i.i: ; preds = %._crit_edge._crit_edge.i.i
   call void @llvm.experimental.noalias.scope.decl(metadata !11306)
-  %.val.i188.i.i = load i64, ptr %i.bt, align 8, !range !22, !alias.scope !11306, !noalias !11279, !noundef !11 ; 2 uses
+  %.val.i188.i.i = load i64, ptr %i.bt, align 8, !range !22, !alias.scope !11306, !noalias !11279 ; 2 uses
   %i.lp = icmp eq i64 %.val.i188.i.i, 0
   br i1 %i.lp, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4_6result6ResultINtNtCsgcf5BHVXlUt_7uu_sort5merge15PlainMergeInputINtNtBG_5boxed3BoxDNtNtNtBG_2io4read4ReadNtNtB4_6marker4SendEL_EEIB2j_DNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEEEB1z_.exit.i.i, label %bb.bx
 
@@ -2232,7 +2238,7 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4
 
 _RNvXsp_NtCs7tKScEop1B6_5alloc3vecINtB5_3VecINtNtCs6JMX4GRUq9U_4core6result6ResultINtNtCsgcf5BHVXlUt_7uu_sort5merge15PlainMergeInputINtNtB7_5boxed3BoxDNtNtNtB7_2io4read4ReadNtNtBK_6marker4SendEL_EEIB26_DNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEENtNtNtBK_3ops4drop4Drop4dropB1m_.exit.i.i59.i: ; preds = %._crit_edge._crit_edge.i60.i
   call void @llvm.experimental.noalias.scope.decl(metadata !11342)
-  %.val.i181.i.i = load i64, ptr %i.ar, align 8, !range !22, !alias.scope !11342, !noalias !11321, !noundef !11 ; 2 uses
+  %.val.i181.i.i = load i64, ptr %i.ar, align 8, !range !22, !alias.scope !11342, !noalias !11321 ; 2 uses
   %i.qs = icmp eq i64 %.val.i181.i.i, 0
   br i1 %i.qs, label %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc3vec3VecINtNtB4_6result6ResultINtNtCsgcf5BHVXlUt_7uu_sort5merge15PlainMergeInputINtNtBG_5boxed3BoxDNtNtNtBG_2io4read4ReadNtNtB4_6marker4SendEL_EEIB2j_DNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EEEEB1z_.exit.i58.i, label %bb.do
 

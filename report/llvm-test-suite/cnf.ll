@@ -205,7 +205,7 @@ define dso_local noundef ptr @cnf_HandleDefinition(ptr nofree noundef captures(n
 bb.a:
   %i.a = alloca ptr, align 8                      ; 12 uses
   %i.b = alloca ptr, align 8                      ; 5 uses
-  %i.c = alloca i32, align 4                      ; 7 uses
+  %i.c = alloca i32, align 4                      ; 8 uses
   %i.d = alloca ptr, align 8                      ; 11 uses
   %i.e = alloca ptr, align 8                      ; 9 uses
   %i.f = alloca ptr, align 8                      ; 7 uses
@@ -286,7 +286,7 @@ bb.h:                                             ; preds = %bb.g, %list_Nconc.e
   %i.t = load ptr, ptr %i.a, align 8
   %i.u = call ptr @cnf_DefConvert(ptr noundef %.val71, ptr noundef %i.t, ptr noundef nonnull %i.b) ; 5 uses
   %i.v = load ptr, ptr %i.b, align 8
-  %.fr114 = freeze ptr %i.v                       ; 2 uses
+  %.fr114 = freeze ptr %i.v                       ; 3 uses
   %i.w = icmp eq ptr %.fr114, null                ; 2 uses
   %i.x = call ptr @term_Copy(ptr noundef %i.u) #19
   %.val74 = load ptr, ptr %0, align 8
@@ -342,6 +342,7 @@ bb.l:                                             ; preds = %bb.k
   %.val69.us = load ptr, ptr %.0.val.us, align 8
   store ptr null, ptr %i.g, align 8
   store ptr null, ptr %i.d, align 8
+  store i32 0, ptr %i.c, align 4
   %i.ai = load ptr, ptr %i.a, align 8
   %.val.us = load i32, ptr %i.ai, align 8
   %i.aj = call fastcc range(i32 0, 2) i32 @cnf_ContainsPredicateIntern(ptr noundef %.val69.us, i32 noundef %.val.us, i32 noundef 1, ptr noundef nonnull %i.e, ptr noundef nonnull %i.f, ptr noundef nonnull %i.d, ptr noundef nonnull %i.g)
@@ -554,10 +555,14 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   %i.ct = load ptr, ptr getelementptr inbounds nuw (i8, ptr @memory_ARRAY, i64 128), align 8
   store ptr %.07.i104, ptr %i.ct, align 8
   %.not.i106 = icmp eq ptr %.0.val.i105, null
-  br i1 %.not.i106, label %list_Delete.exit107, label %.lr.ph.i103, !llvm.loop !0
+  br i1 %.not.i106, label %list_Delete.exit107.loopexit, label %.lr.ph.i103, !llvm.loop !0
 
-list_Delete.exit107:                              ; preds = %.lr.ph.i103, %bb.j
-  %5 = load ptr, ptr %i.b, align 8                ; 2 uses
+list_Delete.exit107.loopexit:                     ; preds = %.lr.ph.i103
+  %.pre = load ptr, ptr %i.b, align 8
+  br label %list_Delete.exit107
+
+list_Delete.exit107:                              ; preds = %list_Delete.exit107.loopexit, %bb.j
+  %5 = phi ptr [ %.fr114, %bb.j ], [ %.pre, %list_Delete.exit107.loopexit ] ; 2 uses
   %.not53 = icmp eq ptr %5, null
   br i1 %.not53, label %bb.z, label %bb.y
 

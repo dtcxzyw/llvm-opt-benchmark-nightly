@@ -204,7 +204,7 @@ _ZN11ast_manager7inc_refEP3ast.exit.i.i32:        ; preds = %bb.u
   store i32 %i.cl, ptr %i.cj, align 4, !tbaa !97
   br label %_ZNK9term_enum10production7is_leafEv.exit.thread.i
 
-_ZNK9term_enum10production7is_leafEv.exit.thread.i: ; preds = %_ZN11ast_manager7inc_refEP3ast.exit.i.i32, %bb.u
+_ZNK9term_enum10production7is_leafEv.exit.thread.i: ; preds = %bb.u, %_ZN11ast_manager7inc_refEP3ast.exit.i.i32
   %i.cm = getelementptr inbounds nuw i8, ptr %i.bu, i64 48
   store i64 %i.az, ptr %i.cm, align 8, !tbaa !82
   %i.cn = getelementptr inbounds nuw i8, ptr %i.bu, i64 56
@@ -217,8 +217,9 @@ _ZNK9term_enum10production7is_leafEv.exit.thread.i: ; preds = %_ZN11ast_manager7
   store ptr %1, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !128
   store ptr @_ZNSt17_Function_handlerIF7obj_refI4expr11ast_managerERK10ref_vectorIS1_S2_EEZN9term_enum7grammar8add_exprEPS1_EUlS7_E_E9_M_invokeERKSt9_Any_dataS7_, ptr %i.cq, align 8, !tbaa !184
   store ptr @_ZNSt17_Function_handlerIF7obj_refI4expr11ast_managerERK10ref_vectorIS1_S2_EEZN9term_enum7grammar8add_exprEPS1_EUlS7_E_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation, ptr %i.cp, align 8, !tbaa !121
-  %i.cr = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
+  %i.cr = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.cs = load ptr, ptr %i.cr, align 8, !tbaa !185 ; 4 uses
+  %6 = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   %i.ct = icmp eq ptr %i.cs, null
   br i1 %i.ct, label %bb.w, label %bb.v
 
@@ -231,11 +232,11 @@ bb.v:                                             ; preds = %_ZNK9term_enum10pro
   br i1 %i.cy, label %bb.w, label %bb.x
 
 bb.w:                                             ; preds = %bb.v, %_ZNK9term_enum10production7is_leafEv.exit.thread.i
-  invoke void @_ZN6vectorIPN9term_enum10productionELb0EjE13expand_vectorEv(ptr noundef nonnull align 8 dereferenceable(8) %i.cr)
+  invoke void @_ZN6vectorIPN9term_enum10productionELb0EjE13expand_vectorEv(ptr noundef nonnull align 8 dereferenceable(8) %6)
           to label %_ZN17scoped_ptr_vectorIN9term_enum10productionEE9push_backEPS1_.exit.sink.split.i unwind label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit44
 
 _ZN17scoped_ptr_vectorIN9term_enum10productionEE9push_backEPS1_.exit.sink.split.i: ; preds = %bb.w
-  %.pre.i.i4.sink.i.pre = load ptr, ptr %i.cr, align 8, !tbaa !185 ; 2 uses
+  %.pre.i.i4.sink.i.pre = load ptr, ptr %6, align 8, !tbaa !185 ; 2 uses
   %.phi.trans.insert.i.i5.i.phi.trans.insert = getelementptr inbounds i8, ptr %.pre.i.i4.sink.i.pre, i64 -4
   %.pre2.i.i6.i.pre = load i32, ptr %.phi.trans.insert.i.i5.i.phi.trans.insert, align 4, !tbaa !99
   br label %bb.x

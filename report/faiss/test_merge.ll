@@ -204,7 +204,7 @@ bb.u:                                             ; preds = %bb.t
           to label %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EED2Ev.exit unwind label %bb.aa
 
 _ZNKSt6vectorIPKN5faiss13InvertedListsESaIS3_EE12_M_check_lenEmPKc.exit.i.i: ; preds = %bb.m
-  %i.bm = call ptr @__dynamic_cast(ptr nonnull %i.ap, ptr nonnull @_ZTIN5faiss5IndexE, ptr nonnull @_ZTIN5faiss8IndexIVFE, i64 0) #26 ; 5 uses
+  %i.bm = call ptr @__dynamic_cast(ptr nonnull %i.ap, ptr nonnull @_ZTIN5faiss5IndexE, ptr nonnull @_ZTIN5faiss8IndexIVFE, i64 0) #26 ; 6 uses
   %i.bn = invoke noalias noundef nonnull dereferenceable(8) ptr @_Znwm(i64 noundef 8) #28
           to label %_ZNKSt6vectorIPKN5faiss13InvertedListsESaIS3_EE12_M_check_lenEmPKc.exit.i.i.1 unwind label %bb.aa ; 5 uses
 
@@ -212,12 +212,13 @@ _ZNKSt6vectorIPKN5faiss13InvertedListsESaIS3_EE12_M_check_lenEmPKc.exit.i.i.1: ;
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bm, i64 152
   %i.bp = load ptr, ptr %i.bo, align 8, !tbaa !186
   store ptr %i.bp, ptr %i.bn, align 8, !tbaa !186
+  %.phi.trans.insert.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.bm, i64 16
+  %.pre.pre = load i64, ptr %.phi.trans.insert.phi.trans.insert, align 8, !tbaa !54
   %.pre.pre.a = load ptr, ptr %i.an, align 8, !tbaa !109
   %.phi.trans.insert.phi.trans.insert.a = getelementptr inbounds nuw i8, ptr %.pre.pre.a, i64 16
   %.pre177.pre = load ptr, ptr %.phi.trans.insert.phi.trans.insert.a, align 8, !tbaa !118
   %i.bq = getelementptr inbounds nuw i8, ptr %i.bn, i64 8
-  %i.br = getelementptr inbounds nuw i8, ptr %i.bm, i64 16 ; 2 uses
-  %5 = load i64, ptr %i.br, align 8, !tbaa !54
+  %i.br = getelementptr inbounds nuw i8, ptr %i.bm, i64 16
   %i.bs = call ptr @__dynamic_cast(ptr nonnull %.pre177.pre, ptr nonnull @_ZTIN5faiss5IndexE, ptr nonnull @_ZTIN5faiss8IndexIVFE, i64 0) #26 ; 2 uses
   %i.bt = invoke noalias noundef nonnull dereferenceable(16) ptr @_Znwm(i64 noundef 16) #28
           to label %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit.1 unwind label %.thread202 ; 6 uses
@@ -242,7 +243,7 @@ _ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit.1: ; preds =
 
 .noexc79.2:                                       ; preds = %_ZNSt6vectorIPKN5faiss13InvertedListsESaIS3_EE9push_backERKS3_.exit.1
   %i.cf = getelementptr inbounds nuw i8, ptr %i.cd, i64 152
-  %i.cg = add i64 %i.ca, %5
+  %i.cg = add i64 %i.ca, %.pre.pre
   %i.ch = getelementptr inbounds nuw i8, ptr %i.ce, i64 16
   %i.ci = load ptr, ptr %i.cf, align 8, !tbaa !186
   store ptr %i.ci, ptr %i.ch, align 8, !tbaa !186

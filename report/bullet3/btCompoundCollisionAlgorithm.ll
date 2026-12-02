@@ -204,13 +204,14 @@ _ZN20btAlignedObjectArrayIPK10btDbvtNodeE8allocateEi.exit.i.i: ; preds = %_ZN20b
   %i.bg = shl nuw nsw i64 %i.bf, 3
   %i.bh = tail call noundef ptr @_Z22btAlignedAllocInternalmi(i64 noundef %i.bg, i32 noundef 16) ; 8 uses
   %.pre.i = load i32, ptr %i.a, align 4, !tbaa !20 ; 5 uses
+  %.phi.trans.insert71 = getelementptr inbounds nuw i8, ptr %3, i64 16
+  %.pre72 = load ptr, ptr %.phi.trans.insert71, align 8, !tbaa !19 ; 9 uses
   %i.bi = icmp sgt i32 %.pre.i, 0
-  %i.bj = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
-  %5 = load ptr, ptr %i.bj, align 8, !tbaa !19    ; 9 uses
+  %i.bj = getelementptr inbounds nuw i8, ptr %3, i64 16
   br i1 %i.bi, label %.lr.ph.i.i.i20, label %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i16
 
 .lr.ph.i.i.i20:                                   ; preds = %_ZN20btAlignedObjectArrayIPK10btDbvtNodeE8allocateEi.exit.i.i
-  %i.bk = ptrtoaddr ptr %5 to i64
+  %i.bk = ptrtoaddr ptr %.pre72 to i64
   %i.bl = ptrtoaddr ptr %i.bh to i64
   %wide.trip.count.i.i.i21 = zext nneg i32 %.pre.i to i64 ; 5 uses
   %min.iters.check100 = icmp ult i32 %.pre.i, 8
@@ -226,7 +227,7 @@ vector.ph103:                                     ; preds = %.lr.ph.i.i.i20
 vector.body105:                                   ; preds = %vector.body105, %vector.ph103
   %index106 = phi i64 [ 0, %vector.ph103 ], [ %index.next109, %vector.body105 ] ; 3 uses
   %i.bn = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %index106 ; 2 uses
-  %i.bo = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %index106 ; 2 uses
+  %i.bo = getelementptr inbounds nuw [8 x i8], ptr %.pre72, i64 %index106 ; 2 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bo, i64 16
   %wide.load107 = load <2 x ptr>, ptr %i.bo, align 8, !tbaa !157
   %wide.load108 = load <2 x ptr>, ptr %i.bp, align 8, !tbaa !157
@@ -251,7 +252,7 @@ scalar.ph99.prol:                                 ; preds = %scalar.ph99.prehead
   %indvars.iv.i.i.i22.prol = phi i64 [ %indvars.iv.next.i.i.i23.prol, %scalar.ph99.prol ], [ %indvars.iv.i.i.i22.ph, %scalar.ph99.preheader ] ; 3 uses
   %prol.iter155 = phi i64 [ %prol.iter155.next, %scalar.ph99.prol ], [ 0, %scalar.ph99.preheader ]
   %i.bs = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %indvars.iv.i.i.i22.prol
-  %i.bt = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv.i.i.i22.prol
+  %i.bt = getelementptr inbounds nuw [8 x i8], ptr %.pre72, i64 %indvars.iv.i.i.i22.prol
   %i.bu = load ptr, ptr %i.bt, align 8, !tbaa !157
   store ptr %i.bu, ptr %i.bs, align 8, !tbaa !157
   %indvars.iv.next.i.i.i23.prol = add nuw nsw i64 %indvars.iv.i.i.i22.prol, 1 ; 2 uses
@@ -268,22 +269,22 @@ scalar.ph99.prol.loopexit:                        ; preds = %scalar.ph99.prol, %
 scalar.ph99:                                      ; preds = %scalar.ph99.prol.loopexit, %scalar.ph99
   %indvars.iv.i.i.i22 = phi i64 [ %indvars.iv.next.i.i.i23.3, %scalar.ph99 ], [ %indvars.iv.i.i.i22.unr, %scalar.ph99.prol.loopexit ] ; 6 uses
   %i.bx = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %indvars.iv.i.i.i22
-  %i.by = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv.i.i.i22
+  %i.by = getelementptr inbounds nuw [8 x i8], ptr %.pre72, i64 %indvars.iv.i.i.i22
   %i.bz = load ptr, ptr %i.by, align 8, !tbaa !157
   store ptr %i.bz, ptr %i.bx, align 8, !tbaa !157
   %indvars.iv.next.i.i.i23 = add nuw nsw i64 %indvars.iv.i.i.i22, 1 ; 2 uses
   %i.ca = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %indvars.iv.next.i.i.i23
-  %i.cb = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv.next.i.i.i23
+  %i.cb = getelementptr inbounds nuw [8 x i8], ptr %.pre72, i64 %indvars.iv.next.i.i.i23
   %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !157
   store ptr %i.cc, ptr %i.ca, align 8, !tbaa !157
   %indvars.iv.next.i.i.i23.1 = add nuw nsw i64 %indvars.iv.i.i.i22, 2 ; 2 uses
   %i.cd = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %indvars.iv.next.i.i.i23.1
-  %i.ce = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv.next.i.i.i23.1
+  %i.ce = getelementptr inbounds nuw [8 x i8], ptr %.pre72, i64 %indvars.iv.next.i.i.i23.1
   %i.cf = load ptr, ptr %i.ce, align 8, !tbaa !157
   store ptr %i.cf, ptr %i.cd, align 8, !tbaa !157
   %indvars.iv.next.i.i.i23.2 = add nuw nsw i64 %indvars.iv.i.i.i22, 3 ; 2 uses
   %i.cg = getelementptr inbounds nuw [8 x i8], ptr %i.bh, i64 %indvars.iv.next.i.i.i23.2
-  %i.ch = getelementptr inbounds nuw [8 x i8], ptr %5, i64 %indvars.iv.next.i.i.i23.2
+  %i.ch = getelementptr inbounds nuw [8 x i8], ptr %.pre72, i64 %indvars.iv.next.i.i.i23.2
   %i.ci = load ptr, ptr %i.ch, align 8, !tbaa !157
   store ptr %i.ci, ptr %i.cg, align 8, !tbaa !157
   %indvars.iv.next.i.i.i23.3 = add nuw nsw i64 %indvars.iv.i.i.i22, 4 ; 2 uses
@@ -291,7 +292,7 @@ scalar.ph99:                                      ; preds = %scalar.ph99.prol.lo
   br i1 %exitcond.not.i.i.i24.3, label %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i18, label %scalar.ph99, !llvm.loop !149
 
 _ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i16: ; preds = %_ZN20btAlignedObjectArrayIPK10btDbvtNodeE8allocateEi.exit.i.i
-  %.not.i5.i.i17 = icmp eq ptr %5, null
+  %.not.i5.i.i17 = icmp eq ptr %.pre72, null
   br i1 %.not.i5.i.i17, label %_ZN20btAlignedObjectArrayIPK10btDbvtNodeE10deallocateEv.exit.i.i19, label %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i18
 
 _ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i18: ; preds = %scalar.ph99.prol.loopexit, %scalar.ph99, %middle.block110, %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.i.i16
@@ -301,7 +302,7 @@ _ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i18: ; pred
   br i1 %i.cl, label %bb.g, label %_ZN20btAlignedObjectArrayIPK10btDbvtNodeE10deallocateEv.exit.i.i19
 
 bb.g:                                             ; preds = %_ZNK20btAlignedObjectArrayIPK10btDbvtNodeE4copyEiiPS2_.exit.thread.i.i18
-  tail call void @_Z21btAlignedFreeInternalPv(ptr noundef nonnull %5)
+  tail call void @_Z21btAlignedFreeInternalPv(ptr noundef nonnull %.pre72)
   %.pre2.pre.pre.i = load i32, ptr %i.a, align 4, !tbaa !20
   br label %_ZN20btAlignedObjectArrayIPK10btDbvtNodeE10deallocateEv.exit.i.i19
 

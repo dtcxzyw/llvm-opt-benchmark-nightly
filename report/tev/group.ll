@@ -204,7 +204,7 @@ bb.a:
   br i1 %.not, label %new_grp_stack.exit, label %bb.v
 
 new_grp_stack.exit:                               ; preds = %bb.a
-  %calloc.i = tail call dereferenceable_or_null(16) ptr @calloc(i64 1, i64 16) ; 10 uses
+  %calloc.i = tail call dereferenceable_or_null(16) ptr @calloc(i64 1, i64 16) ; 11 uses
   %.not.i = icmp eq ptr %calloc.i, null           ; 3 uses
   store i8 0, ptr %1, align 1, !tbaa !22
   %i.c = tail call ptr @strstr(ptr noundef nonnull dereferenceable(1) %0, ptr noundef nonnull dereferenceable(1) @.str.105) #15 ; 2 uses
@@ -422,7 +422,7 @@ shift_grp_stack.exit:                             ; preds = %.lr.ph, %bb.s
   store i8 0, ptr %1, align 1, !tbaa !22
   call void @ffpmsg(ptr noundef nonnull @.str.128) #14
   store i32 125, ptr %2, align 4, !tbaa !15
-  br i1 %i.bt, label %.sink.split.sink.split, label %.lr.ph.i
+  br i1 %i.bt, label %delete_grp_stack.exit, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %.preheader.i, %.lr.ph.i.backedge
   %i.bz = phi ptr [ %.be, %.lr.ph.i.backedge ], [ %i.bd, %.preheader.i ] ; 4 uses
@@ -447,7 +447,16 @@ bb.r:                                             ; preds = %.lr.ph.i
   %i.ch = add i64 %i.cg, -1                       ; 2 uses
   store i64 %i.ch, ptr %calloc.i, align 8, !tbaa !71
   %i.ci = icmp eq i64 %i.ch, 0
-  br i1 %i.ci, label %.sink.split.sink.split, label %.lr.ph.i.backedge
+  br i1 %i.ci, label %pop_grp_stack.exit.i.thread, label %.lr.ph.i.backedge
+
+pop_grp_stack.exit.i.thread:                      ; preds = %bb.r
+  %.pre = load i32, ptr %2, align 4, !tbaa !15
+  br label %delete_grp_stack.exit
+
+delete_grp_stack.exit:                            ; preds = %.preheader.i, %pop_grp_stack.exit.i.thread
+  %3 = phi i32 [ %.pre, %pop_grp_stack.exit.i.thread ], [ 125, %.preheader.i ]
+  call void @free(ptr noundef nonnull %calloc.i) #14
+  br label %bb.v
 
 bb.s:                                             ; preds = %shift_grp_stack.exit
   %i.cj = call ptr @strcat(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %i.bl) #14 ; 0 uses
@@ -471,16 +480,16 @@ bb.u:                                             ; preds = %bb.b
   %i.cn = tail call ptr @strcpy(ptr noundef nonnull dereferenceable(1) %1, ptr noundef nonnull dereferenceable(1) %0) #14 ; 0 uses
   br i1 %.not.i, label %.sink.split, label %.sink.split.sink.split
 
-.sink.split.sink.split:                           ; preds = %bb.r, %.preheader.thread, %bb.t, %bb.u, %.preheader.i
+.sink.split.sink.split:                           ; preds = %bb.u, %bb.t, %.preheader.thread
   call void @free(ptr noundef nonnull %calloc.i) #14
   br label %.sink.split
 
-.sink.split:                                      ; preds = %.sink.split.sink.split, %bb.u
+.sink.split:                                      ; preds = %bb.u, %.sink.split.sink.split
   %i.co = load i32, ptr %2, align 4, !tbaa !15
   br label %bb.v
 
-bb.v:                                             ; preds = %.sink.split, %bb.a
-  %.0 = phi i32 [ %i.b, %bb.a ], [ %i.co, %.sink.split ]
+bb.v:                                             ; preds = %bb.a, %.sink.split, %delete_grp_stack.exit
+  %.0 = phi i32 [ %i.co, %.sink.split ], [ %3, %delete_grp_stack.exit ], [ %i.b, %bb.a ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #14
   ret i32 %.0
 }
