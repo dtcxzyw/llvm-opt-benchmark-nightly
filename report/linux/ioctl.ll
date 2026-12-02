@@ -202,7 +202,7 @@ bb.ah:                                            ; preds = %bb.a
   %i.dr = getelementptr i8, ptr %i.b, i64 16
   %i.ds = tail call { ptr, i16, i64 } asm sideeffect "call __get_user_${4:c}", "={ax},={rdx},={rsp},0,i,{rsp},~{dirflag},~{fpsr},~{flags}"(ptr %i.dr, i64 2, i64 %i.dq) #9, !srcloc !26 ; 3 uses
   %i.dt = extractvalue { ptr, i16, i64 } %i.ds, 0
-  %i.du = extractvalue { ptr, i16, i64 } %i.ds, 1 ; 2 uses
+  %i.du = extractvalue { ptr, i16, i64 } %i.ds, 1 ; 3 uses
   %i.dv = extractvalue { ptr, i16, i64 } %i.ds, 2
   %i.dw = ptrtoint ptr %i.dt to i64
   tail call void @llvm.write_register.i64(metadata !1, i64 %i.dv)
@@ -213,8 +213,8 @@ bb.ah:                                            ; preds = %bb.a
 bb.ai:                                            ; preds = %bb.ah
   %i.dx = zext i16 %i.du to i64
   %i.dy = shl nuw nsw i64 %i.dx, 5
-  %i.dz = or disjoint i64 %i.dy, 24               ; 3 uses
-  %i.ea = icmp samesign ugt i64 %i.dz, 4096
+  %i.dz = or disjoint i64 %i.dy, 24               ; 2 uses
+  %i.ea = icmp ugt i16 %i.du, 127
   br i1 %i.ea, label %ioctl_file_dedupe_range.exit, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai

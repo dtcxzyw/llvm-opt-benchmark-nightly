@@ -205,8 +205,8 @@ bb.l:                                             ; preds = %bb.k
   %.03449.i.i = phi ptr [ %i.be, %_ZN9hb_utf8_t6encodeEPhPKhj.exit.i.i ], [ %i.ap, %bb.l ] ; 4 uses
   %i.bc = load i8, ptr %.03449.i.i, align 1, !tbaa !278 ; 4 uses
   %i.bd = zext i8 %i.bc to i32
-  %5 = icmp slt i8 %i.bc, 0                       ; 2 uses
-  %spec.select.i.i.i = select i1 %5, i32 65533, i32 %i.bd ; 2 uses
+  %5 = icmp sgt i8 %i.bc, -1                      ; 2 uses
+  %spec.select.i.i.i = select i1 %5, i32 %i.bd, i32 65533 ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.03449.i.i, i64 1 ; 3 uses
   %i.bf = icmp samesign ult i32 %spec.select.i.i.i, 128
   br i1 %i.bf, label %bb.m, label %bb.n
@@ -220,7 +220,7 @@ bb.m:                                             ; preds = %.lr.ph.i.i
 bb.n:                                             ; preds = %.lr.ph.i.i
   %i.bi = ptrtoint ptr %.03350.i.i to i64
   %i.bj = sub i64 %i.ay, %i.bi                    ; 2 uses
-  br i1 %5, label %.thread39.i.i.i, label %bb.o
+  br i1 %5, label %bb.o, label %.thread39.i.i.i
 
 bb.o:                                             ; preds = %bb.n
   %i.bk = icmp sgt i64 %i.bj, 1
@@ -623,26 +623,26 @@ bb.t:                                             ; preds = %bb.s
 
 _ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i: ; preds = %bb.t, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i
   %.03348.i.i = phi ptr [ %i.dj, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i ], [ %4, %bb.t ] ; 2 uses
-  %.03447.i.i = phi ptr [ %5, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i ], [ %i.ap, %bb.t ] ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.03447.i.i, i64 1 ; 4 uses
-  %6 = load i8, ptr %.03447.i.i, align 1, !tbaa !278 ; 2 uses
-  %i.di = icmp slt i8 %6, 0
-  %7 = zext i8 %6 to i32
-  %spec.select.i.i.i = select i1 %i.di, i32 65533, i32 %7
+  %.03447.i.i = phi ptr [ %7, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i ], [ %i.ap, %bb.t ] ; 2 uses
+  %5 = load i8, ptr %.03447.i.i, align 1, !tbaa !278 ; 2 uses
+  %6 = zext i8 %5 to i32
+  %i.di = icmp slt i8 %5, 0
+  %spec.select.i.i.i = select i1 %i.di, i32 65533, i32 %6
+  %7 = getelementptr inbounds nuw i8, ptr %.03447.i.i, i64 1 ; 4 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %.03348.i.i, i64 4 ; 3 uses
   store i32 %spec.select.i.i.i, ptr %.03348.i.i, align 4, !tbaa !322
-  %i.dk = icmp ult ptr %5, %i.da
+  %i.dk = icmp ult ptr %7, %i.da
   %i.dl = icmp ult ptr %i.dj, %i.de
   %i.dm = select i1 %i.dk, i1 %i.dl, i1 false
   br i1 %i.dm, label %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i, label %._crit_edge.loopexit.i.i
 
 ._crit_edge.loopexit.i.i:                         ; preds = %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i
-  %.pre59.i.i = ptrtoaddr ptr %5 to i64
+  %.pre59.i.i = ptrtoaddr ptr %7 to i64
   br label %._crit_edge.i34.i
 
 ._crit_edge.i34.i:                                ; preds = %._crit_edge.loopexit.i.i, %bb.t
   %.pre.pre-phi.i.i = phi i64 [ %.pre59.i.i, %._crit_edge.loopexit.i.i ], [ %i.cz, %bb.t ]
-  %.034.lcssa.i35.i = phi ptr [ %5, %._crit_edge.loopexit.i.i ], [ %i.ap, %bb.t ]
+  %.034.lcssa.i35.i = phi ptr [ %7, %._crit_edge.loopexit.i.i ], [ %i.ap, %bb.t ]
   %.033.lcssa.i36.i = phi ptr [ %i.dj, %._crit_edge.loopexit.i.i ], [ %4, %bb.t ] ; 3 uses
   %i.dn = ptrtoint ptr %.033.lcssa.i36.i to i64
   %i.do = ptrtoint ptr %4 to i64

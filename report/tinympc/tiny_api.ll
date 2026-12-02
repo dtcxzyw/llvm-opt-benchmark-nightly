@@ -205,15 +205,15 @@ _ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i61:
   br label %.lr.ph.i.i.i.i.i.i.i.i
 
 .lr.ph.i.i.i.i.i.i.i.i:                           ; preds = %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i.1, %.lr.ph.i.preheader.i.i.i.i.i.i.i
-  %.011.i.i.i.i.i.i.i.i = phi i64 [ 0, %.lr.ph.i.preheader.i.i.i.i.i.i.i ], [ %i.eb, %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i.1 ] ; 4 uses
+  %.011.i.i.i.i.i.i.i.i = phi i64 [ 0, %.lr.ph.i.preheader.i.i.i.i.i.i.i ], [ %i.eb, %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i.1 ] ; 6 uses
   %i.dp = getelementptr [4 x i8], ptr @__const.tiny_initialize_sensitivity_matrices.dPinf_drho, i64 %.011.i.i.i.i.i.i.i.i
   %i.dq = load <4 x float>, ptr %i.dp, align 16, !tbaa !24
   %i.dr = shufflevector <4 x float> %i.dq, <4 x float> poison, <2 x i32> <i32 0, i32 1>
   %i.ds = fpext <2 x float> %i.dr to <2 x double>
   %i.dt = getelementptr inbounds nuw [8 x i8], ptr %i.do, i64 %.011.i.i.i.i.i.i.i.i
   store <2 x double> %i.ds, ptr %i.dt, align 16, !tbaa !24
-  %i.du = or disjoint i64 %.011.i.i.i.i.i.i.i.i, 2 ; 4 uses
-  %i.dv = icmp samesign ult i64 %i.du, 141
+  %i.du = or disjoint i64 %.011.i.i.i.i.i.i.i.i, 2 ; 2 uses
+  %i.dv = icmp samesign ult i64 %.011.i.i.i.i.i.i.i.i, 139
   %i.dw = getelementptr [4 x i8], ptr @__const.tiny_initialize_sensitivity_matrices.dPinf_drho, i64 %i.du ; 2 uses
   br i1 %i.dv, label %bb.r, label %.preheader.preheader.i.i.i.i.i.i.i.i.i.i.1, !prof !400
 
@@ -232,7 +232,7 @@ _ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdL
   %i.ea = fpext <2 x float> %.011.i.i.i.i.i.i.i.i.i.i.1 to <2 x double>
   store <2 x double> %i.ea, ptr %i.dz, align 16, !tbaa !24
   %i.eb = add nuw nsw i64 %.011.i.i.i.i.i.i.i.i, 4
-  %i.ec = icmp samesign ult i64 %i.du, 142
+  %i.ec = icmp samesign ult i64 %.011.i.i.i.i.i.i.i.i, 140
   br i1 %i.ec, label %.lr.ph.i.i.i.i.i.i.i.i, label %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit, !llvm.loop !399
 
 _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit: ; preds = %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i.1
@@ -334,15 +334,15 @@ _ZN5Eigen12DenseStorageIdLin1ELin1ELin1ELi0EE6resizeElll.exit.i.i.i.i.i.i.i.i76:
   br label %.lr.ph.i.i.i.i.i.i.i.i78
 
 .lr.ph.i.i.i.i.i.i.i.i78:                         ; preds = %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i82.1, %.lr.ph.i.preheader.i.i.i.i.i.i.i77
-  %.011.i.i.i.i.i.i.i.i79 = phi i64 [ 0, %.lr.ph.i.preheader.i.i.i.i.i.i.i77 ], [ %i.fu, %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i82.1 ] ; 4 uses
+  %.011.i.i.i.i.i.i.i.i79 = phi i64 [ 0, %.lr.ph.i.preheader.i.i.i.i.i.i.i77 ], [ %i.fu, %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i82.1 ] ; 6 uses
   %i.fi = getelementptr [4 x i8], ptr @__const.tiny_initialize_sensitivity_matrices.dC2_drho, i64 %.011.i.i.i.i.i.i.i.i79
   %i.fj = load <4 x float>, ptr %i.fi, align 16, !tbaa !24
   %i.fk = shufflevector <4 x float> %i.fj, <4 x float> poison, <2 x i32> <i32 0, i32 1>
   %i.fl = fpext <2 x float> %i.fk to <2 x double>
   %i.fm = getelementptr inbounds nuw [8 x i8], ptr %i.fh, i64 %.011.i.i.i.i.i.i.i.i79
   store <2 x double> %i.fl, ptr %i.fm, align 16, !tbaa !24
-  %i.fn = or disjoint i64 %.011.i.i.i.i.i.i.i.i79, 2 ; 4 uses
-  %i.fo = icmp samesign ult i64 %i.fn, 141
+  %i.fn = or disjoint i64 %.011.i.i.i.i.i.i.i.i79, 2 ; 2 uses
+  %i.fo = icmp samesign ult i64 %.011.i.i.i.i.i.i.i.i79, 139
   %i.fp = getelementptr [4 x i8], ptr @__const.tiny_initialize_sensitivity_matrices.dC2_drho, i64 %i.fn ; 2 uses
   br i1 %i.fo, label %bb.w, label %.preheader.preheader.i.i.i.i.i.i.i.i.i.i80.1, !prof !400
 
@@ -361,7 +361,7 @@ _ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdL
   %i.ft = fpext <2 x float> %.011.i.i.i.i.i.i.i.i.i.i83.1 to <2 x double>
   store <2 x double> %i.ft, ptr %i.fs, align 16, !tbaa !24
   %i.fu = add nuw nsw i64 %.011.i.i.i.i.i.i.i.i79, 4
-  %i.fv = icmp samesign ult i64 %i.fn, 142
+  %i.fv = icmp samesign ult i64 %.011.i.i.i.i.i.i.i.i79, 140
   br i1 %i.fv, label %.lr.ph.i.i.i.i.i.i.i.i78, label %_ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit85, !llvm.loop !399
 
 _ZN5Eigen6MatrixIdLin1ELin1ELi0ELin1ELin1EEaSINS_12CwiseUnaryOpINS_8internal12core_cast_opIfdEEKNS_3MapIKNS0_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEERS1_RKNS_9DenseBaseIT_EE.exit85: ; preds = %_ZN5Eigen8internal31generic_dense_assignment_kernelINS0_9evaluatorINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEEENS2_INS_12CwiseUnaryOpINS0_12core_cast_opIfdEEKNS_3MapIKNS3_IfLi12ELi12ELi0ELi12ELi12EEELi0ENS_6StrideILi0ELi0EEEEEEEEENS0_9assign_opIddEELi0EE12assignPacketILi16ELi0EDv2_dEEvl.exit.i.i.i.i.i.i.i.i82.1

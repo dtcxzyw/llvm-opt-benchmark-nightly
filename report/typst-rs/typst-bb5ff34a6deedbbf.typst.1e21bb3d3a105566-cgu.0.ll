@@ -202,23 +202,21 @@ _RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6Head
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   %i.f = getelementptr i8, ptr %.0.val, i64 -8
   %.val.i.i = load i64, ptr %i.f, align 8, !noundef !6 ; 2 uses
-  %0 = icmp ult i64 %.val.i.i, 576460752303423488
-  %1 = shl nuw i64 %.val.i.i, 5
-  %2 = or disjoint i64 %1, 16                     ; 2 uses
-  %i.g = icmp ult i64 %2, 9223372036854775799
-  %narrow.i.i.i = select i1 %0, i1 %i.g, i1 false
-  br i1 %narrow.i.i.i, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit.i, label %bb.b, !prof !8
+  %i.g = icmp ult i64 %.val.i.i, 288230376151711744
+  br i1 %i.g, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit.i, label %bb.b, !prof !8
 
 bb.b:                                             ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtBN_6string9EcoStringNtB1O_8DiagSpanEE8capacity0ECs2AodJlUx5rK_5typst.exit.i
   tail call void @_RNvNtCsakL8LGkl72C_4ecow3vec17capacity_overflow() #25
   unreachable
 
 _RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit.i: ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtBN_6string9EcoStringNtB1O_8DiagSpanEE8capacity0ECs2AodJlUx5rK_5typst.exit.i
+  %0 = shl nuw nsw i64 %.val.i.i, 5
+  %1 = or disjoint i64 %0, 16
   %i.h = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   store ptr %i.d, ptr %i.h, align 8
   store i64 8, ptr %i.c, align 8
   %i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  store i64 %2, ptr %i.i, align 8
+  store i64 %1, ptr %i.i, align 8
   tail call void @llvm.experimental.noalias.scope.decl(metadata !101)
   %i.j = icmp eq i64 %.8.val, 0
   br i1 %i.j, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueSINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtCsakL8LGkl72C_4ecow6string9EcoStringNtBF_8DiagSpanEECs2AodJlUx5rK_5typst.exit.i, label %.lr.ph.i.i
@@ -392,23 +390,21 @@ _RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6Head
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.d = getelementptr i8, ptr %.0.val, i64 -8
   %.val.i.i = load i64, ptr %i.d, align 8, !noundef !6 ; 2 uses
-  %0 = icmp ult i64 %.val.i.i, 576460752303423488
-  %1 = shl nuw i64 %.val.i.i, 5
-  %2 = or disjoint i64 %1, 16                     ; 2 uses
-  %i.e = icmp ult i64 %2, 9223372036854775799
-  %narrow.i.i.i = select i1 %0, i1 %i.e, i1 false
-  br i1 %narrow.i.i.i, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtCsdaEETE4DqmE_13typst_library4diag10TracepointEE4sizeCs2AodJlUx5rK_5typst.exit.i, label %bb.b, !prof !8
+  %i.e = icmp ult i64 %.val.i.i, 288230376151711744
+  br i1 %i.e, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtCsdaEETE4DqmE_13typst_library4diag10TracepointEE4sizeCs2AodJlUx5rK_5typst.exit.i, label %bb.b, !prof !8
 
 bb.b:                                             ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtCsdaEETE4DqmE_13typst_library4diag10TracepointEE8capacity0ECs2AodJlUx5rK_5typst.exit.i
   tail call void @_RNvNtCsakL8LGkl72C_4ecow3vec17capacity_overflow() #25
   unreachable
 
 _RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtCsdaEETE4DqmE_13typst_library4diag10TracepointEE4sizeCs2AodJlUx5rK_5typst.exit.i: ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtCsdaEETE4DqmE_13typst_library4diag10TracepointEE8capacity0ECs2AodJlUx5rK_5typst.exit.i
+  %0 = shl nuw nsw i64 %.val.i.i, 5
+  %1 = or disjoint i64 %0, 16
   %i.f = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   store ptr %i.b, ptr %i.f, align 8
   store i64 8, ptr %i.a, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 %2, ptr %i.g, align 8
+  store i64 %1, ptr %i.g, align 8
   %i.h = icmp eq i64 %.8.val, 0
   br i1 %i.h, label %_RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueSINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtCsdaEETE4DqmE_13typst_library4diag10TracepointEECs2AodJlUx5rK_5typst.exit.i, label %.lr.ph
 
@@ -811,37 +807,31 @@ bb.b:                                             ; preds = %bb.a
   unreachable
 
 bb.c:                                             ; preds = %bb.a
-  %2 = icmp samesign ult i64 %1, 576460752303423488
-  %3 = shl nuw i64 %1, 5
-  %4 = or disjoint i64 %3, 16                     ; 4 uses
-  %i.b = icmp ult i64 %4, 9223372036854775799
-  %narrow.i.i = select i1 %2, i1 %i.b, i1 false
-  br i1 %narrow.i.i, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit, label %bb.d, !prof !8
+  %i.b = icmp samesign ult i64 %1, 288230376151711744
+  br i1 %i.b, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit, label %bb.d, !prof !8
 
 bb.d:                                             ; preds = %bb.c
   tail call void @_RNvNtCsakL8LGkl72C_4ecow3vec17capacity_overflow() #25
   unreachable
 
 _RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit: ; preds = %bb.c
+  %2 = shl nuw nsw i64 %1, 5
+  %3 = or disjoint i64 %2, 16                     ; 3 uses
   %i.c = load ptr, ptr %0, align 8, !nonnull !6, !noundef !6 ; 3 uses
   %.not = icmp eq ptr %i.c, inttoptr (i64 16 to ptr)
   br i1 %.not, label %bb.e, label %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtBN_6string9EcoStringNtB1O_8DiagSpanEE8capacity0ECs2AodJlUx5rK_5typst.exit
 
 bb.e:                                             ; preds = %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit
   tail call void @_RNvCsjHpjAFo4bi0_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #26
-  %i.d = tail call noundef align 8 ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef %4, i64 noundef 8) #26 ; 2 uses
+  %i.d = tail call noundef align 8 ptr @_RNvCsjHpjAFo4bi0_7___rustc12___rust_alloc(i64 noundef %3, i64 noundef 8) #26 ; 2 uses
   %i.e = icmp eq ptr %i.d, null
   br i1 %i.e, label %bb.g, label %bb.h, !prof !9
 
 _RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtBN_6string9EcoStringNtB1O_8DiagSpanEE8capacity0ECs2AodJlUx5rK_5typst.exit: ; preds = %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit
   %i.f = getelementptr i8, ptr %i.c, i64 -8
   %.val.i = load i64, ptr %i.f, align 8, !noundef !6 ; 2 uses
-  %5 = icmp ult i64 %.val.i, 576460752303423488
-  %6 = shl nuw i64 %.val.i, 5
-  %7 = or disjoint i64 %6, 16                     ; 2 uses
-  %i.g = icmp ult i64 %7, 9223372036854775799
-  %narrow.i.i34 = select i1 %5, i1 %i.g, i1 false
-  br i1 %narrow.i.i34, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit37, label %bb.f, !prof !8
+  %i.g = icmp ult i64 %.val.i, 288230376151711744
+  br i1 %i.g, label %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit37, label %bb.f, !prof !8
 
 bb.f:                                             ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtBN_6string9EcoStringNtB1O_8DiagSpanEE8capacity0ECs2AodJlUx5rK_5typst.exit
   tail call void @_RNvNtCsakL8LGkl72C_4ecow3vec17capacity_overflow() #25
@@ -849,12 +839,14 @@ bb.f:                                             ; preds = %_RINvMNtCs3oUPovFnL
 
 _RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit37: ; preds = %_RINvMNtCs3oUPovFnLWP_4core6optionINtB3_6OptionRNtNtCsakL8LGkl72C_4ecow3vec6HeaderE6map_orjNCNvMBL_INtBL_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtBN_6string9EcoStringNtB1O_8DiagSpanEE8capacity0ECs2AodJlUx5rK_5typst.exit
   %i.h = getelementptr inbounds i8, ptr %i.c, i64 -16
-  %i.i = tail call noundef align 8 ptr @_RNvCsjHpjAFo4bi0_7___rustc14___rust_realloc(ptr noundef nonnull %i.h, i64 noundef %7, i64 noundef 8, i64 noundef %4) #26 ; 2 uses
+  %4 = shl nuw nsw i64 %.val.i, 5
+  %5 = or disjoint i64 %4, 16
+  %i.i = tail call noundef align 8 ptr @_RNvCsjHpjAFo4bi0_7___rustc14___rust_realloc(ptr noundef nonnull %i.h, i64 noundef %5, i64 noundef 8, i64 noundef %3) #26 ; 2 uses
   %i.j = icmp eq ptr %i.i, null
   br i1 %i.j, label %bb.g, label %bb.h, !prof !9
 
 bb.g:                                             ; preds = %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit37, %bb.e
-  tail call void @_RNvNtCs1xwejQucwHj_5alloc5alloc18handle_alloc_error(i64 noundef 8, i64 noundef %4) #25
+  tail call void @_RNvNtCs1xwejQucwHj_5alloc5alloc18handle_alloc_error(i64 noundef 8, i64 noundef %3) #25
   unreachable
 
 bb.h:                                             ; preds = %_RNvMs0_NtCsakL8LGkl72C_4ecow3vecINtB5_6EcoVecINtNtCs5PEMdK7bMAG_12typst_syntax4span7SpannedNtNtB7_6string9EcoStringNtBK_8DiagSpanEE4sizeCs2AodJlUx5rK_5typst.exit37, %bb.e

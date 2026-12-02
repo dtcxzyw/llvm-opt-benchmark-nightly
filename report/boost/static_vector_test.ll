@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %._crit_edge174, %_Z
 
 bb.x:                                             ; preds = %bb.w
   %gepdiff = sub nsw i64 20, %.idx123             ; 2 uses
-  %i.dn = ashr exact i64 %gepdiff, 2              ; 5 uses
+  %i.dn = ashr exact i64 %gepdiff, 2              ; 4 uses
   %.not.i.i.i.i.i = icmp ult i64 %i.dn, 3
   br i1 %.not.i.i.i.i.i, label %.lr.ph.i39.i.i.i.i.i, label %bb.y
 
@@ -234,7 +234,7 @@ bb.z:                                             ; preds = %bb.y
 .lr.ph.i39.i.i.i.i.i:                             ; preds = %bb.x
   %i.dt = getelementptr inbounds nuw i8, ptr %i.dl, i64 12
   call void @llvm.memmove.p0.p0.i64(ptr nonnull align 4 %i.dt, ptr nonnull align 4 %i.dl, i64 %gepdiff, i1 false), !noalias !726
-  %.pre.i40.i.i.i.i.i = load i32, ptr %0, align 4, !tbaa !41, !noalias !726 ; 11 uses
+  %.pre.i40.i.i.i.i.i = load i32, ptr %0, align 4, !tbaa !41, !noalias !726 ; 3 uses
   %min.iters.check.not = icmp eq i64 %.062175, 3
   br i1 %min.iters.check.not, label %vector.ph, label %scalar.ph
 
@@ -262,48 +262,19 @@ scalar.ph:                                        ; preds = %.lr.ph.i39.i.i.i.i.
   br i1 %.not.i43.i.i.i.i.i, label %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorIiLm10ELm0ELb1EEEE17copy_n_and_updateIPiEEvRS4_T_m.exit44.i.i.i.i.i, label %scalar.ph, !llvm.loop !716
 
 _ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorIiLm10ELm0ELb1EEEE17copy_n_and_updateIPiEEvRS4_T_m.exit44.i.i.i.i.i: ; preds = %scalar.ph, %vector.body
-  %i.dy = sub nuw nsw i64 3, %i.dn                ; 2 uses
+  %i.dy = sub nuw nsw i64 3, %i.dn
   br label %.lr.ph.i.i.i.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.i.i.i.prol:                        ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorIiLm10ELm0ELb1EEEE17copy_n_and_updateIPiEEvRS4_T_m.exit44.i.i.i.i.i
-  %.017.i.i.i.i.i.i.i.prol = phi i64 [ %8, %.lr.ph.i.i.i.i.i.i.i.prol ], [ %i.dy, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorIiLm10ELm0ELb1EEEE17copy_n_and_updateIPiEEvRS4_T_m.exit44.i.i.i.i.i ]
   %.01416.i.i.i.i.i.i.i.prol = phi ptr [ %i.dz, %.lr.ph.i.i.i.i.i.i.i.prol ], [ %i.ca, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorIiLm10ELm0ELb1EEEE17copy_n_and_updateIPiEEvRS4_T_m.exit44.i.i.i.i.i ] ; 2 uses
   %prol.iter = phi i64 [ %prol.iter.next, %.lr.ph.i.i.i.i.i.i.i.prol ], [ 0, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorIiLm10ELm0ELb1EEEE17copy_n_and_updateIPiEEvRS4_T_m.exit44.i.i.i.i.i ]
-  %8 = add nsw i64 %.017.i.i.i.i.i.i.i.prol, -1   ; 2 uses
   store i32 %.pre.i40.i.i.i.i.i, ptr %.01416.i.i.i.i.i.i.i.prol, align 4, !tbaa !41, !noalias !726
-  %i.dz = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i.prol, i64 4 ; 2 uses
+  %i.dz = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i.prol, i64 4
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
   %prol.iter.cmp.not = icmp eq i64 %prol.iter.next, %i.dy
-  br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !717
+  br i1 %prol.iter.cmp.not, label %.loopexit135, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !717
 
-.lr.ph.i.i.i.i.i.i.i.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i.i.prol
-  %9 = icmp ult i64 %i.dn, 3
-  br i1 %9, label %.loopexit135, label %.lr.ph.i.i.i.i.i.i.i
-
-.lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i
-  %.017.i.i.i.i.i.i.i = phi i64 [ %17, %.lr.ph.i.i.i.i.i.i.i ], [ %8, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ]
-  %.01416.i.i.i.i.i.i.i = phi ptr [ %18, %.lr.ph.i.i.i.i.i.i.i ], [ %i.dz, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ] ; 9 uses
-  store i32 %.pre.i40.i.i.i.i.i, ptr %.01416.i.i.i.i.i.i.i, align 4, !tbaa !41, !noalias !726
-  %10 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 4
-  store i32 %.pre.i40.i.i.i.i.i, ptr %10, align 4, !tbaa !41, !noalias !726
-  %11 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 8
-  store i32 %.pre.i40.i.i.i.i.i, ptr %11, align 4, !tbaa !41, !noalias !726
-  %12 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 12
-  store i32 %.pre.i40.i.i.i.i.i, ptr %12, align 4, !tbaa !41, !noalias !726
-  %13 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 16
-  store i32 %.pre.i40.i.i.i.i.i, ptr %13, align 4, !tbaa !41, !noalias !726
-  %14 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 20
-  store i32 %.pre.i40.i.i.i.i.i, ptr %14, align 4, !tbaa !41, !noalias !726
-  %15 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 24
-  store i32 %.pre.i40.i.i.i.i.i, ptr %15, align 4, !tbaa !41, !noalias !726
-  %16 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 28
-  %17 = add nsw i64 %.017.i.i.i.i.i.i.i, -8       ; 2 uses
-  store i32 %.pre.i40.i.i.i.i.i, ptr %16, align 4, !tbaa !41, !noalias !726
-  %18 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 32
-  %.not.i.i45.i.i.i.i.i.7 = icmp eq i64 %17, 0
-  br i1 %.not.i.i45.i.i.i.i.i.7, label %.loopexit135, label %.lr.ph.i.i.i.i.i.i.i, !llvm.loop !1
-
-.loopexit135:                                     ; preds = %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i, %.lr.ph.i.i11.i.i.i.i, %.lr.ph.i.i.i.i.i.i
+.loopexit135:                                     ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %.lr.ph.i.i11.i.i.i.i, %.lr.ph.i.i.i.i.i.i
   %i.ea = load i64, ptr %i.bz, align 8, !tbaa !93, !noalias !726
   %i.eb = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.76, ptr noundef nonnull @.str.1, i32 noundef 400, ptr noundef nonnull @__PRETTY_FUNCTION__._Z14test_insert_ndIiLm10EEvRKT_, i1 noundef zeroext true)
           to label %bb.aa unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
@@ -706,7 +677,7 @@ _ZN5boost9container13static_vectorI8value_ndLm10EvEC2ERKS3_.exit101: ; preds = %
 
 bb.v:                                             ; preds = %_ZN5boost9container13static_vectorI8value_ndLm10EvEC2ERKS3_.exit101
   %gepdiff = sub nsw i64 20, %.idx135
-  %i.dr = ashr exact i64 %gepdiff, 2              ; 5 uses
+  %i.dr = ashr exact i64 %gepdiff, 2              ; 4 uses
   %.not.i.i.i.i.i = icmp ult i64 %i.dr, 3
   br i1 %.not.i.i.i.i.i, label %.lr.ph.i40.preheader.i.i.i.i.i, label %.lr.ph.i.i10.i.i.i.i.preheader
 
@@ -809,7 +780,7 @@ bb.w:                                             ; preds = %.lr.ph.i.i10.i.i.i.
   br label %.lr.ph.i40.i.i.i.i.i, !llvm.loop !14
 
 .lr.ph.i43.i.i.i.i.i:                             ; preds = %.lr.ph.i40.i.i.i.i.i.prol.loopexit
-  %.pre.i44.i.i.i.i.i = load i32, ptr %0, align 4, !tbaa !41, !noalias !752 ; 11 uses
+  %.pre.i44.i.i.i.i.i = load i32, ptr %0, align 4, !tbaa !41, !noalias !752 ; 3 uses
   %min.iters.check.not = icmp eq i64 %.062186, 3
   br i1 %min.iters.check.not, label %vector.ph, label %scalar.ph
 
@@ -837,54 +808,25 @@ scalar.ph:                                        ; preds = %.lr.ph.i43.i.i.i.i.
   br i1 %.not.i47.i.i.i.i.i, label %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorI8value_ndLm10ELm0ELb1EEEE17copy_n_and_updateIPS4_EEvRS5_T_m.exit48.i.i.i.i.i, label %scalar.ph, !llvm.loop !742
 
 _ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorI8value_ndLm10ELm0ELb1EEEE17copy_n_and_updateIPS4_EEvRS5_T_m.exit48.i.i.i.i.i: ; preds = %scalar.ph, %vector.body
-  %i.ff = sub nuw nsw i64 3, %i.dr                ; 2 uses
+  %i.ff = sub nuw nsw i64 3, %i.dr
   br label %.lr.ph.i.i.i.i.i.i.i.prol
 
 .lr.ph.i.i.i.i.i.i.i.prol:                        ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorI8value_ndLm10ELm0ELb1EEEE17copy_n_and_updateIPS4_EEvRS5_T_m.exit48.i.i.i.i.i
-  %.017.i.i.i.i.i.i.i.prol = phi i64 [ %9, %.lr.ph.i.i.i.i.i.i.i.prol ], [ %i.ff, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorI8value_ndLm10ELm0ELb1EEEE17copy_n_and_updateIPS4_EEvRS5_T_m.exit48.i.i.i.i.i ]
   %.01416.i.i.i.i.i.i.i.prol = phi ptr [ %i.fg, %.lr.ph.i.i.i.i.i.i.i.prol ], [ %i.bz, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorI8value_ndLm10ELm0ELb1EEEE17copy_n_and_updateIPS4_EEvRS5_T_m.exit48.i.i.i.i.i ] ; 2 uses
   %prol.iter284 = phi i64 [ %prol.iter284.next, %.lr.ph.i.i.i.i.i.i.i.prol ], [ 0, %_ZNK5boost9container3dtl21insert_n_copies_proxyINS1_24static_storage_allocatorI8value_ndLm10ELm0ELb1EEEE17copy_n_and_updateIPS4_EEvRS5_T_m.exit48.i.i.i.i.i ]
-  %9 = add nsw i64 %.017.i.i.i.i.i.i.i.prol, -1   ; 2 uses
   store i32 %.pre.i44.i.i.i.i.i, ptr %.01416.i.i.i.i.i.i.i.prol, align 4, !tbaa !41, !noalias !752
-  %i.fg = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i.prol, i64 4 ; 2 uses
+  %i.fg = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i.prol, i64 4
   %prol.iter284.next = add i64 %prol.iter284, 1   ; 2 uses
   %prol.iter284.cmp.not = icmp eq i64 %prol.iter284.next, %i.ff
-  br i1 %prol.iter284.cmp.not, label %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !743
+  br i1 %prol.iter284.cmp.not, label %.loopexit147, label %.lr.ph.i.i.i.i.i.i.i.prol, !llvm.loop !743
 
-.lr.ph.i.i.i.i.i.i.i.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i.i.prol
-  %10 = icmp ult i64 %i.dr, 3
-  br i1 %10, label %.loopexit147, label %.lr.ph.i.i.i.i.i.i.i
-
-.lr.ph.i.i.i.i.i.i.i:                             ; preds = %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i
-  %.017.i.i.i.i.i.i.i = phi i64 [ %18, %.lr.ph.i.i.i.i.i.i.i ], [ %9, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ]
-  %.01416.i.i.i.i.i.i.i = phi ptr [ %19, %.lr.ph.i.i.i.i.i.i.i ], [ %i.fg, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ] ; 9 uses
-  store i32 %.pre.i44.i.i.i.i.i, ptr %.01416.i.i.i.i.i.i.i, align 4, !tbaa !41, !noalias !752
-  %11 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 4
-  store i32 %.pre.i44.i.i.i.i.i, ptr %11, align 4, !tbaa !41, !noalias !752
-  %12 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 8
-  store i32 %.pre.i44.i.i.i.i.i, ptr %12, align 4, !tbaa !41, !noalias !752
-  %13 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 12
-  store i32 %.pre.i44.i.i.i.i.i, ptr %13, align 4, !tbaa !41, !noalias !752
-  %14 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 16
-  store i32 %.pre.i44.i.i.i.i.i, ptr %14, align 4, !tbaa !41, !noalias !752
-  %15 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 20
-  store i32 %.pre.i44.i.i.i.i.i, ptr %15, align 4, !tbaa !41, !noalias !752
-  %16 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 24
-  store i32 %.pre.i44.i.i.i.i.i, ptr %16, align 4, !tbaa !41, !noalias !752
-  %17 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 28
-  %18 = add nsw i64 %.017.i.i.i.i.i.i.i, -8       ; 2 uses
-  store i32 %.pre.i44.i.i.i.i.i, ptr %17, align 4, !tbaa !41, !noalias !752
-  %19 = getelementptr inbounds nuw i8, ptr %.01416.i.i.i.i.i.i.i, i64 32
-  %.not.i.i.i.i.i.i.i.7 = icmp eq i64 %18, 0
-  br i1 %.not.i.i.i.i.i.i.i.7, label %.loopexit147, label %.lr.ph.i.i.i.i.i.i.i, !llvm.loop !2
-
-.loopexit147:                                     ; preds = %.lr.ph.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i, %.lr.ph.i38.i.i.i.i.i
-  %20 = phi i1 [ %.pre.i.i.i, %.lr.ph.i38.i.i.i.i.i ], [ true, %.lr.ph.i.i.i.i.i.i ], [ true, %.lr.ph.i.i.i.i.i.i.i ], [ true, %.lr.ph.i.i.i.i.i.i.i.prol.loopexit ]
+.loopexit147:                                     ; preds = %.lr.ph.i.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i, %.lr.ph.i38.i.i.i.i.i
+  %9 = phi i1 [ %.pre.i.i.i, %.lr.ph.i38.i.i.i.i.i ], [ true, %.lr.ph.i.i.i.i.i.i ], [ true, %.lr.ph.i.i.i.i.i.i.i.prol ]
   %i.fh = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.76, ptr noundef nonnull @.str.1, i32 noundef 400, ptr noundef nonnull @__PRETTY_FUNCTION__._Z14test_insert_ndI8value_ndLm10EEvRKT_, i1 noundef zeroext true)
           to label %bb.x unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 bb.x:                                             ; preds = %.loopexit147
-  %i.fi = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.85, ptr noundef nonnull @.str.1, i32 noundef 401, ptr noundef nonnull @__PRETTY_FUNCTION__._Z14test_insert_ndI8value_ndLm10EEvRKT_, i1 noundef zeroext %20)
+  %i.fi = invoke noundef zeroext i1 @_ZN5boost6detail9test_implEPKcS2_iS2_b(ptr noundef nonnull @.str.85, ptr noundef nonnull @.str.1, i32 noundef 401, ptr noundef nonnull @__PRETTY_FUNCTION__._Z14test_insert_ndI8value_ndLm10EEvRKT_, i1 noundef zeroext %9)
           to label %.preheader144 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 0 uses
 
 .preheader144:                                    ; preds = %bb.x

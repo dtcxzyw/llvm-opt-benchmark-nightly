@@ -119,7 +119,7 @@ bb.b:                                             ; preds = %.lr.ph, %.loopexit
   %i.y = inttoptr i64 %i.x to ptr
   %i.z = getelementptr inbounds nuw i8, ptr %i.y, i64 %.sroa.03.014
   %i.aa = atomicrmw xchg ptr %i.z, i8 0 monotonic, align 1 ; 8 uses
-  %i.ab = shl i64 %.sroa.03.014, 3                ; 7 uses
+  %i.ab = shl i64 %.sroa.03.014, 3                ; 10 uses
   %i.ac = and i8 %i.aa, 1
   %i.ad = icmp eq i8 %i.ac, 0
   br i1 %i.ad, label %bb.e, label %bb.c
@@ -281,14 +281,14 @@ bb.f:                                             ; preds = %bb.e
   br i1 %i.bi, label %bb.i, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.bj = or disjoint i64 %i.ab, 2                ; 3 uses
+  %i.bj = or disjoint i64 %i.ab, 2                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   store i64 %i.bj, ptr %i.r, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.r, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @26, ptr %i.j, align 8, !captures !5
-  %i.bk = icmp ult i64 %i.bj, 122
+  %i.bk = icmp ult i64 %i.ab, 120
   br i1 %i.bk, label %bb.h, label %split17, !prof !6
 
 bb.h:                                             ; preds = %bb.g
@@ -326,14 +326,14 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.bs, label %bb.m, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %i.bt = or disjoint i64 %i.ab, 4                ; 3 uses
+  %i.bt = or disjoint i64 %i.ab, 4                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   store i64 %i.bt, ptr %i.r, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.r, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @26, ptr %i.j, align 8, !captures !5
-  %i.bu = icmp ult i64 %i.bt, 122
+  %i.bu = icmp ult i64 %i.ab, 118
   br i1 %i.bu, label %bb.l, label %split17, !prof !6
 
 bb.l:                                             ; preds = %bb.k
@@ -371,14 +371,14 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.cc, label %bb.q, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
-  %i.cd = or disjoint i64 %i.ab, 6                ; 3 uses
+  %i.cd = or disjoint i64 %i.ab, 6                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r)
   store i64 %i.cd, ptr %i.r, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.r, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @26, ptr %i.j, align 8, !captures !5
-  %i.ce = icmp ult i64 %i.cd, 122
+  %i.ce = icmp ult i64 %i.ab, 116
   br i1 %i.ce, label %bb.p, label %split17, !prof !6
 
 bb.p:                                             ; preds = %bb.o
@@ -465,18 +465,30 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load i64, ptr %i.a, align 8, !noundef !4 ; 2 uses
   %.not = icmp eq i64 %i.b, 0
-  br i1 %.not, label %._crit_edge, label %.lr.ph
+  br i1 %.not, label %._crit_edge, label %.lr.ph.preheader
+
+.lr.ph.preheader:                                 ; preds = %bb.a
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
+  %.promoted = load i64, ptr %2, align 8
+  %.promoted48 = load i64, ptr %3, align 8
+  %.promoted49 = load i64, ptr %4, align 8
+  br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.loopexit, %bb.a
   ret void
 
-.lr.ph:                                           ; preds = %bb.a, %.loopexit
-  %.sroa.03.09 = phi i64 [ %i.c, %.loopexit ], [ 0, %bb.a ] ; 3 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit
+  %5 = phi i64 [ %32, %.loopexit ], [ %.promoted49, %.lr.ph.preheader ] ; 3 uses
+  %6 = phi i64 [ %25, %.loopexit ], [ %.promoted48, %.lr.ph.preheader ] ; 3 uses
+  %7 = phi i64 [ %16, %.loopexit ], [ %.promoted, %.lr.ph.preheader ] ; 3 uses
+  %.sroa.03.09 = phi i64 [ %i.c, %.loopexit ], [ 0, %.lr.ph.preheader ] ; 3 uses
   %i.c = add nuw i64 %.sroa.03.09, 1              ; 2 uses
   %.val = load ptr, ptr %0, align 8, !noundef !4
   %i.d = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.03.09
-  %i.e = atomicrmw xchg ptr %i.d, i8 0 monotonic, align 1 ; 8 uses
-  %i.f = shl i64 %.sroa.03.09, 3                  ; 11 uses
+  %i.e = atomicrmw xchg ptr %i.d, i8 0 monotonic, align 1 ; 11 uses
+  %i.f = shl i64 %.sroa.03.09, 3                  ; 15 uses
   %i.g = and i8 %i.e, 1
   %i.h = icmp eq i8 %i.g, 0
   br i1 %i.h, label %bb.d, label %bb.b
@@ -485,8 +497,13 @@ bb.b:                                             ; preds = %.lr.ph
   %i.i = icmp ult i64 %i.f, 10
   br i1 %i.i, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit, label %bb.c
 
-bb.c:                                             ; preds = %bb.p, %bb.o, %bb.m, %bb.k, %bb.i, %bb.g, %bb.e, %bb.b
-  %.lcssa = phi i64 [ %i.f, %bb.b ], [ %i.o, %bb.e ], [ %i.v, %bb.g ], [ %4, %bb.i ], [ %10, %bb.k ], [ %13, %bb.m ], [ %19, %bb.o ], [ %23, %bb.p ]
+.split.loop.exit31.sink.split:                    ; preds = %bb.h, %bb.l, %bb.p
+  %.sink = phi i64 [ 5, %bb.l ], [ 7, %bb.p ], [ 3, %bb.h ]
+  %8 = or disjoint i64 %i.f, %.sink
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.b, %bb.e, %bb.g, %bb.j, %bb.n, %.split.loop.exit31.sink.split
+  %.lcssa = phi i64 [ %8, %.split.loop.exit31.sink.split ], [ %i.v, %bb.g ], [ %19, %bb.j ], [ %i.o, %bb.e ], [ %28, %bb.n ], [ %i.f, %bb.b ]
   tail call void @_RNvNtCs8Chj7Szqq0n_4core9panicking18panic_bounds_check(i64 noundef %.lcssa, i64 noundef 10, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @11) #14
   unreachable
 
@@ -517,105 +534,104 @@ _RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30co
 bb.f:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.1, %bb.d
   %i.t = and i8 %i.e, 4
   %i.u = icmp eq i8 %i.t, 0
-  br i1 %i.u, label %bb.h, label %bb.g
+  br i1 %i.u, label %10, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.v = or disjoint i64 %i.f, 2                  ; 3 uses
-  %2 = icmp ult i64 %i.v, 10
-  br i1 %2, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.2, label %bb.c
+  %i.v = or disjoint i64 %i.f, 2                  ; 2 uses
+  %9 = icmp eq i64 %i.f, 0
+  br i1 %9, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.2, label %bb.c
+
+10:                                               ; preds = %bb.f
+  %11 = and i8 %i.e, 8
+  %12 = icmp eq i8 %11, 0
+  br i1 %12, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3, label %bb.h
 
 _RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.2: ; preds = %bb.g
   %i.w = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.v ; 2 uses
   %i.x = load i64, ptr %i.w, align 8, !noundef !4
   %i.y = add i64 %i.x, 1
   store i64 %i.y, ptr %i.w, align 8
-  br label %bb.h
+  %13 = and i8 %i.e, 8
+  %14 = icmp eq i8 %13, 0
+  br i1 %14, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3, label %bb.i
 
-bb.h:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.2, %bb.f
-  %3 = and i8 %i.e, 8
-  %i.z = icmp eq i8 %3, 0
-  br i1 %i.z, label %bb.j, label %bb.i
+bb.h:                                             ; preds = %10
+  %i.z = icmp eq i64 %i.f, 0
+  br i1 %i.z, label %bb.i, label %.split.loop.exit31.sink.split
 
-bb.i:                                             ; preds = %bb.h
-  %4 = or disjoint i64 %i.f, 3                    ; 3 uses
-  %5 = icmp ult i64 %4, 10
-  br i1 %5, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3, label %bb.c
+bb.i:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.2, %bb.h
+  %15 = add i64 %7, 1                             ; 2 uses
+  store i64 %15, ptr %2, align 8
+  br label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3: ; preds = %bb.i
-  %6 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %4 ; 2 uses
-  %7 = load i64, ptr %6, align 8, !noundef !4
-  %8 = add i64 %7, 1
-  store i64 %8, ptr %6, align 8
-  br label %bb.j
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3: ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.2, %bb.i, %10
+  %16 = phi i64 [ %7, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.2 ], [ %15, %bb.i ], [ %7, %10 ]
+  %17 = and i8 %i.e, 16
+  %18 = icmp eq i8 %17, 0
+  br i1 %18, label %bb.k, label %bb.j
 
-bb.j:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3, %bb.h
-  %9 = and i8 %i.e, 16
-  %i.aa = icmp eq i8 %9, 0
-  br i1 %i.aa, label %bb.l, label %bb.k
+bb.j:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3
+  %19 = or disjoint i64 %i.f, 4                   ; 2 uses
+  %i.aa = icmp eq i64 %i.f, 0
+  br i1 %i.aa, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4, label %bb.c
 
-bb.k:                                             ; preds = %bb.j
-  %10 = or disjoint i64 %i.f, 4                   ; 3 uses
-  %11 = icmp ult i64 %10, 10
-  br i1 %11, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4, label %bb.c
+bb.k:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.3
+  %20 = and i8 %i.e, 32
+  %21 = icmp eq i8 %20, 0
+  br i1 %21, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5, label %bb.l
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4: ; preds = %bb.k
-  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %10 ; 2 uses
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4: ; preds = %bb.j
+  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %19 ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 8, !noundef !4
   %i.ad = add i64 %i.ac, 1
   store i64 %i.ad, ptr %i.ab, align 8
-  br label %bb.l
+  %22 = and i8 %i.e, 32
+  %23 = icmp eq i8 %22, 0
+  br i1 %23, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5, label %bb.m
 
-bb.l:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4, %bb.j
-  %12 = and i8 %i.e, 32
-  %i.ae = icmp eq i8 %12, 0
-  br i1 %i.ae, label %bb.n, label %bb.m
+bb.l:                                             ; preds = %bb.k
+  %i.ae = icmp eq i64 %i.f, 0
+  br i1 %i.ae, label %bb.m, label %.split.loop.exit31.sink.split
 
-bb.m:                                             ; preds = %bb.l
-  %13 = or disjoint i64 %i.f, 5                   ; 3 uses
-  %14 = icmp ult i64 %13, 10
-  br i1 %14, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5, label %bb.c
+bb.m:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4, %bb.l
+  %24 = add i64 %6, 1                             ; 2 uses
+  store i64 %24, ptr %3, align 8
+  br label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5: ; preds = %bb.m
-  %15 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %13 ; 2 uses
-  %16 = load i64, ptr %15, align 8, !noundef !4
-  %17 = add i64 %16, 1
-  store i64 %17, ptr %15, align 8
-  br label %bb.n
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5: ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4, %bb.m, %bb.k
+  %25 = phi i64 [ %6, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.4 ], [ %24, %bb.m ], [ %6, %bb.k ]
+  %26 = and i8 %i.e, 64
+  %27 = icmp eq i8 %26, 0
+  br i1 %27, label %bb.o, label %bb.n
 
-bb.n:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5, %bb.l
-  %18 = and i8 %i.e, 64
-  %i.af = icmp eq i8 %18, 0
-  br i1 %i.af, label %21, label %bb.o
+bb.n:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5
+  %28 = or disjoint i64 %i.f, 6                   ; 2 uses
+  %i.af = icmp eq i64 %i.f, 0
+  br i1 %i.af, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6, label %bb.c
 
-bb.o:                                             ; preds = %bb.n
-  %19 = or disjoint i64 %i.f, 6                   ; 3 uses
-  %20 = icmp ult i64 %19, 10
-  br i1 %20, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6, label %bb.c
+bb.o:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.5
+  %29 = icmp sgt i8 %i.e, -1
+  br i1 %29, label %.loopexit, label %bb.p
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6: ; preds = %bb.o
-  %i.ag = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %19 ; 2 uses
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6: ; preds = %bb.n
+  %i.ag = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %28 ; 2 uses
   %i.ah = load i64, ptr %i.ag, align 8, !noundef !4
   %i.ai = add i64 %i.ah, 1
   store i64 %i.ai, ptr %i.ag, align 8
-  br label %21
+  %30 = icmp sgt i8 %i.e, -1
+  br i1 %30, label %.loopexit, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7
 
-21:                                               ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6, %bb.n
-  %22 = icmp sgt i8 %i.e, -1
-  br i1 %22, label %.loopexit, label %bb.p
+bb.p:                                             ; preds = %bb.o
+  %31 = icmp eq i64 %i.f, 0
+  br i1 %31, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7, label %.split.loop.exit31.sink.split
 
-bb.p:                                             ; preds = %21
-  %23 = or disjoint i64 %i.f, 7                   ; 3 uses
-  %24 = icmp ult i64 %23, 10
-  br i1 %24, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7, label %bb.c
-
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7: ; preds = %bb.p
-  %25 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %23 ; 2 uses
-  %26 = load i64, ptr %25, align 8, !noundef !4
-  %i.aj = add i64 %26, 1
-  store i64 %i.aj, ptr %25, align 8
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7: ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6, %bb.p
+  %i.aj = add i64 %5, 1                           ; 2 uses
+  store i64 %i.aj, ptr %4, align 8
   br label %.loopexit
 
-.loopexit:                                        ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7, %21
+.loopexit:                                        ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7, %bb.o
+  %32 = phi i64 [ %5, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.6 ], [ %i.aj, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_00B9_.exit.7 ], [ %5, %bb.o ]
   %exitcond.not = icmp eq i64 %i.c, %i.b
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph
 }
@@ -626,18 +642,30 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.b = load i64, ptr %i.a, align 8, !noundef !4 ; 2 uses
   %.not = icmp eq i64 %i.b, 0
-  br i1 %.not, label %._crit_edge, label %.lr.ph
+  br i1 %.not, label %._crit_edge, label %.lr.ph.preheader
+
+.lr.ph.preheader:                                 ; preds = %bb.a
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 56 ; 2 uses
+  %.promoted = load i64, ptr %2, align 8
+  %.promoted48 = load i64, ptr %3, align 8
+  %.promoted49 = load i64, ptr %4, align 8
+  br label %.lr.ph
 
 ._crit_edge:                                      ; preds = %.loopexit, %bb.a
   ret void
 
-.lr.ph:                                           ; preds = %bb.a, %.loopexit
-  %.sroa.03.09 = phi i64 [ %i.c, %.loopexit ], [ 0, %bb.a ] ; 3 uses
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %.loopexit
+  %5 = phi i64 [ %32, %.loopexit ], [ %.promoted49, %.lr.ph.preheader ] ; 3 uses
+  %6 = phi i64 [ %25, %.loopexit ], [ %.promoted48, %.lr.ph.preheader ] ; 3 uses
+  %7 = phi i64 [ %16, %.loopexit ], [ %.promoted, %.lr.ph.preheader ] ; 3 uses
+  %.sroa.03.09 = phi i64 [ %i.c, %.loopexit ], [ 0, %.lr.ph.preheader ] ; 3 uses
   %i.c = add nuw i64 %.sroa.03.09, 1              ; 2 uses
   %.val = load ptr, ptr %0, align 8, !noundef !4
   %i.d = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.03.09
-  %i.e = atomicrmw xchg ptr %i.d, i8 0 monotonic, align 1 ; 8 uses
-  %i.f = shl i64 %.sroa.03.09, 3                  ; 11 uses
+  %i.e = atomicrmw xchg ptr %i.d, i8 0 monotonic, align 1 ; 11 uses
+  %i.f = shl i64 %.sroa.03.09, 3                  ; 15 uses
   %i.g = and i8 %i.e, 1
   %i.h = icmp eq i8 %i.g, 0
   br i1 %i.h, label %bb.d, label %bb.b
@@ -646,8 +674,13 @@ bb.b:                                             ; preds = %.lr.ph
   %i.i = icmp ult i64 %i.f, 10
   br i1 %i.i, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit, label %bb.c
 
-bb.c:                                             ; preds = %bb.p, %bb.o, %bb.m, %bb.k, %bb.i, %bb.g, %bb.e, %bb.b
-  %.lcssa = phi i64 [ %i.f, %bb.b ], [ %i.o, %bb.e ], [ %i.v, %bb.g ], [ %4, %bb.i ], [ %10, %bb.k ], [ %13, %bb.m ], [ %19, %bb.o ], [ %23, %bb.p ]
+.split.loop.exit31.sink.split:                    ; preds = %bb.h, %bb.l, %bb.p
+  %.sink = phi i64 [ 5, %bb.l ], [ 7, %bb.p ], [ 3, %bb.h ]
+  %8 = or disjoint i64 %i.f, %.sink
+  br label %bb.c
+
+bb.c:                                             ; preds = %bb.b, %bb.e, %bb.g, %bb.j, %bb.n, %.split.loop.exit31.sink.split
+  %.lcssa = phi i64 [ %8, %.split.loop.exit31.sink.split ], [ %i.v, %bb.g ], [ %19, %bb.j ], [ %i.o, %bb.e ], [ %28, %bb.n ], [ %i.f, %bb.b ]
   tail call void @_RNvNtCs8Chj7Szqq0n_4core9panicking18panic_bounds_check(i64 noundef %.lcssa, i64 noundef 10, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @12) #14
   unreachable
 
@@ -678,105 +711,104 @@ _RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30co
 bb.f:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.1, %bb.d
   %i.t = and i8 %i.e, 4
   %i.u = icmp eq i8 %i.t, 0
-  br i1 %i.u, label %bb.h, label %bb.g
+  br i1 %i.u, label %10, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.v = or disjoint i64 %i.f, 2                  ; 3 uses
-  %2 = icmp ult i64 %i.v, 10
-  br i1 %2, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.2, label %bb.c
+  %i.v = or disjoint i64 %i.f, 2                  ; 2 uses
+  %9 = icmp eq i64 %i.f, 0
+  br i1 %9, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.2, label %bb.c
+
+10:                                               ; preds = %bb.f
+  %11 = and i8 %i.e, 8
+  %12 = icmp eq i8 %11, 0
+  br i1 %12, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3, label %bb.h
 
 _RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.2: ; preds = %bb.g
   %i.w = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %i.v ; 2 uses
   %i.x = load i64, ptr %i.w, align 8, !noundef !4
   %i.y = add i64 %i.x, 1
   store i64 %i.y, ptr %i.w, align 8
-  br label %bb.h
+  %13 = and i8 %i.e, 8
+  %14 = icmp eq i8 %13, 0
+  br i1 %14, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3, label %bb.i
 
-bb.h:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.2, %bb.f
-  %3 = and i8 %i.e, 8
-  %i.z = icmp eq i8 %3, 0
-  br i1 %i.z, label %bb.j, label %bb.i
+bb.h:                                             ; preds = %10
+  %i.z = icmp eq i64 %i.f, 0
+  br i1 %i.z, label %bb.i, label %.split.loop.exit31.sink.split
 
-bb.i:                                             ; preds = %bb.h
-  %4 = or disjoint i64 %i.f, 3                    ; 3 uses
-  %5 = icmp ult i64 %4, 10
-  br i1 %5, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3, label %bb.c
+bb.i:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.2, %bb.h
+  %15 = add i64 %7, 1                             ; 2 uses
+  store i64 %15, ptr %2, align 8
+  br label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3: ; preds = %bb.i
-  %6 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %4 ; 2 uses
-  %7 = load i64, ptr %6, align 8, !noundef !4
-  %8 = add i64 %7, 1
-  store i64 %8, ptr %6, align 8
-  br label %bb.j
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3: ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.2, %bb.i, %10
+  %16 = phi i64 [ %7, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.2 ], [ %15, %bb.i ], [ %7, %10 ]
+  %17 = and i8 %i.e, 16
+  %18 = icmp eq i8 %17, 0
+  br i1 %18, label %bb.k, label %bb.j
 
-bb.j:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3, %bb.h
-  %9 = and i8 %i.e, 16
-  %i.aa = icmp eq i8 %9, 0
-  br i1 %i.aa, label %bb.l, label %bb.k
+bb.j:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3
+  %19 = or disjoint i64 %i.f, 4                   ; 2 uses
+  %i.aa = icmp eq i64 %i.f, 0
+  br i1 %i.aa, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4, label %bb.c
 
-bb.k:                                             ; preds = %bb.j
-  %10 = or disjoint i64 %i.f, 4                   ; 3 uses
-  %11 = icmp ult i64 %10, 10
-  br i1 %11, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4, label %bb.c
+bb.k:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.3
+  %20 = and i8 %i.e, 32
+  %21 = icmp eq i8 %20, 0
+  br i1 %21, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5, label %bb.l
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4: ; preds = %bb.k
-  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %10 ; 2 uses
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4: ; preds = %bb.j
+  %i.ab = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %19 ; 2 uses
   %i.ac = load i64, ptr %i.ab, align 8, !noundef !4
   %i.ad = add i64 %i.ac, 1
   store i64 %i.ad, ptr %i.ab, align 8
-  br label %bb.l
+  %22 = and i8 %i.e, 32
+  %23 = icmp eq i8 %22, 0
+  br i1 %23, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5, label %bb.m
 
-bb.l:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4, %bb.j
-  %12 = and i8 %i.e, 32
-  %i.ae = icmp eq i8 %12, 0
-  br i1 %i.ae, label %bb.n, label %bb.m
+bb.l:                                             ; preds = %bb.k
+  %i.ae = icmp eq i64 %i.f, 0
+  br i1 %i.ae, label %bb.m, label %.split.loop.exit31.sink.split
 
-bb.m:                                             ; preds = %bb.l
-  %13 = or disjoint i64 %i.f, 5                   ; 3 uses
-  %14 = icmp ult i64 %13, 10
-  br i1 %14, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5, label %bb.c
+bb.m:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4, %bb.l
+  %24 = add i64 %6, 1                             ; 2 uses
+  store i64 %24, ptr %3, align 8
+  br label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5: ; preds = %bb.m
-  %15 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %13 ; 2 uses
-  %16 = load i64, ptr %15, align 8, !noundef !4
-  %17 = add i64 %16, 1
-  store i64 %17, ptr %15, align 8
-  br label %bb.n
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5: ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4, %bb.m, %bb.k
+  %25 = phi i64 [ %6, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.4 ], [ %24, %bb.m ], [ %6, %bb.k ]
+  %26 = and i8 %i.e, 64
+  %27 = icmp eq i8 %26, 0
+  br i1 %27, label %bb.o, label %bb.n
 
-bb.n:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5, %bb.l
-  %18 = and i8 %i.e, 64
-  %i.af = icmp eq i8 %18, 0
-  br i1 %i.af, label %21, label %bb.o
+bb.n:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5
+  %28 = or disjoint i64 %i.f, 6                   ; 2 uses
+  %i.af = icmp eq i64 %i.f, 0
+  br i1 %i.af, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6, label %bb.c
 
-bb.o:                                             ; preds = %bb.n
-  %19 = or disjoint i64 %i.f, 6                   ; 3 uses
-  %20 = icmp ult i64 %19, 10
-  br i1 %20, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6, label %bb.c
+bb.o:                                             ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.5
+  %29 = icmp sgt i8 %i.e, -1
+  br i1 %29, label %.loopexit, label %bb.p
 
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6: ; preds = %bb.o
-  %i.ag = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %19 ; 2 uses
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6: ; preds = %bb.n
+  %i.ag = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %28 ; 2 uses
   %i.ah = load i64, ptr %i.ag, align 8, !noundef !4
   %i.ai = add i64 %i.ah, 1
   store i64 %i.ai, ptr %i.ag, align 8
-  br label %21
+  %30 = icmp sgt i8 %i.e, -1
+  br i1 %30, label %.loopexit, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7
 
-21:                                               ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6, %bb.n
-  %22 = icmp sgt i8 %i.e, -1
-  br i1 %22, label %.loopexit, label %bb.p
+bb.p:                                             ; preds = %bb.o
+  %31 = icmp eq i64 %i.f, 0
+  br i1 %31, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7, label %.split.loop.exit31.sink.split
 
-bb.p:                                             ; preds = %21
-  %23 = or disjoint i64 %i.f, 7                   ; 3 uses
-  %24 = icmp ult i64 %23, 10
-  br i1 %24, label %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7, label %bb.c
-
-_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7: ; preds = %bb.p
-  %25 = getelementptr inbounds nuw [8 x i8], ptr %1, i64 %23 ; 2 uses
-  %26 = load i64, ptr %25, align 8, !noundef !4
-  %i.aj = add i64 %26, 1
-  store i64 %i.aj, ptr %25, align 8
+_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7: ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6, %bb.p
+  %i.aj = add i64 %5, 1                           ; 2 uses
+  store i64 %i.aj, ptr %4, align 8
   br label %.loopexit
 
-.loopexit:                                        ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7, %21
+.loopexit:                                        ; preds = %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7, %bb.o
+  %32 = phi i64 [ %5, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.6 ], [ %i.aj, %_RNCNCNCNvNtCs2DtSBlS0wts_34iceoryx2_bb_lock_free_tests_common12bitset_tests30concurrent_set_and_reset_works0s_0s_0B9_.exit.7 ], [ %5, %bb.o ]
   %exitcond.not = icmp eq i64 %i.c, %i.b
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph
 }
@@ -990,7 +1022,7 @@ bb.a:
   %.val = load ptr, ptr %0, align 8, !noundef !4
   %i.p = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.03.015
   %i.q = atomicrmw xchg ptr %i.p, i8 0 monotonic, align 1 ; 8 uses
-  %i.r = shl i64 %.sroa.03.015, 3                 ; 11 uses
+  %i.r = shl i64 %.sroa.03.015, 3                 ; 17 uses
   %i.s = and i8 %i.q, 1
   %i.t = icmp eq i8 %i.s, 0
   br i1 %i.t, label %bb.f, label %bb.b
@@ -1143,14 +1175,14 @@ bb.i:                                             ; preds = %_RNCNvNtCs2DtSBlS0w
   br i1 %i.aw, label %bb.l, label %bb.j
 
 bb.j:                                             ; preds = %bb.i
-  %i.ax = or disjoint i64 %i.r, 2                 ; 3 uses
+  %i.ax = or disjoint i64 %i.r, 2                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i64 %i.ax, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.l, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @18, ptr %i.j, align 8, !captures !5
-  %i.ay = icmp ult i64 %i.ax, 1234
+  %i.ay = icmp ult i64 %i.r, 1232
   br i1 %i.ay, label %bb.k, label %bb.c, !prof !6
 
 bb.k:                                             ; preds = %bb.j
@@ -1183,14 +1215,14 @@ bb.l:                                             ; preds = %_RNCNvNtCs2DtSBlS0w
   br i1 %i.be, label %bb.o, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
-  %i.bf = or disjoint i64 %i.r, 3                 ; 3 uses
+  %i.bf = or disjoint i64 %i.r, 3                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i64 %i.bf, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.l, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @18, ptr %i.j, align 8, !captures !5
-  %i.bg = icmp ult i64 %i.bf, 1234
+  %i.bg = icmp ult i64 %i.r, 1231
   br i1 %i.bg, label %bb.n, label %bb.c, !prof !6
 
 bb.n:                                             ; preds = %bb.m
@@ -1223,14 +1255,14 @@ bb.o:                                             ; preds = %_RNCNvNtCs2DtSBlS0w
   br i1 %i.bm, label %bb.r, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.bn = or disjoint i64 %i.r, 4                 ; 3 uses
+  %i.bn = or disjoint i64 %i.r, 4                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i64 %i.bn, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.l, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @18, ptr %i.j, align 8, !captures !5
-  %i.bo = icmp ult i64 %i.bn, 1234
+  %i.bo = icmp ult i64 %i.r, 1230
   br i1 %i.bo, label %bb.q, label %bb.c, !prof !6
 
 bb.q:                                             ; preds = %bb.p
@@ -1263,14 +1295,14 @@ bb.r:                                             ; preds = %_RNCNvNtCs2DtSBlS0w
   br i1 %i.bu, label %bb.u, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.bv = or disjoint i64 %i.r, 5                 ; 3 uses
+  %i.bv = or disjoint i64 %i.r, 5                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i64 %i.bv, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.l, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @18, ptr %i.j, align 8, !captures !5
-  %i.bw = icmp ult i64 %i.bv, 1234
+  %i.bw = icmp ult i64 %i.r, 1229
   br i1 %i.bw, label %bb.t, label %bb.c, !prof !6
 
 bb.t:                                             ; preds = %bb.s
@@ -1303,14 +1335,14 @@ bb.u:                                             ; preds = %_RNCNvNtCs2DtSBlS0w
   br i1 %i.cc, label %bb.x, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
-  %i.cd = or disjoint i64 %i.r, 6                 ; 3 uses
+  %i.cd = or disjoint i64 %i.r, 6                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i64 %i.cd, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.l, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @18, ptr %i.j, align 8, !captures !5
-  %i.ce = icmp ult i64 %i.cd, 1234
+  %i.ce = icmp ult i64 %i.r, 1228
   br i1 %i.ce, label %bb.w, label %bb.c, !prof !6
 
 bb.w:                                             ; preds = %bb.v
@@ -1342,14 +1374,14 @@ bb.x:                                             ; preds = %_RNCNvNtCs2DtSBlS0w
   br i1 %i.cj, label %.loopexit, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
-  %i.ck = or disjoint i64 %i.r, 7                 ; 3 uses
+  %i.ck = or disjoint i64 %i.r, 7                 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i64 %i.ck, ptr %i.l, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k)
   store ptr %i.l, ptr %i.k, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   store ptr @18, ptr %i.j, align 8, !captures !5
-  %i.cl = icmp ult i64 %i.ck, 1234
+  %i.cl = icmp ult i64 %i.r, 1227
   br i1 %i.cl, label %bb.z, label %bb.c, !prof !6
 
 bb.z:                                             ; preds = %bb.y

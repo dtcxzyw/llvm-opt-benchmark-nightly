@@ -204,7 +204,7 @@ bb.r:                                             ; preds = %bb.q
 
 curses2foo.exit.thread:                           ; preds = %bb.n, %console_getch.exit97.thread132, %console_getch.exit97.thread, %console_getch.exit97, %bb.p, %curses2foo.exit103, %bb.j, %curses2foo.exit
   %.2122 = phi i32 [ 1, %bb.n ], [ %.3123126, %curses2foo.exit ], [ 1, %bb.j ], [ %.3123126, %console_getch.exit97 ], [ %.3123126, %console_getch.exit97.thread132 ], [ %.3123126, %console_getch.exit97.thread ], [ %.0119.ph136142, %bb.p ], [ %.0119.ph136142, %curses2foo.exit103 ] ; 2 uses
-  %.276 = phi i32 [ %.pr129, %bb.n ], [ %.pr, %curses2foo.exit ], [ %.pr, %bb.j ], [ %.pr, %console_getch.exit97 ], [ %.pr, %console_getch.exit97.thread132 ], [ %.pr, %console_getch.exit97.thread ], [ %.pr129134.sink, %bb.p ], [ %.pr129134.sink, %curses2foo.exit103 ] ; 16 uses
+  %.276 = phi i32 [ %.pr129, %bb.n ], [ %.pr, %curses2foo.exit ], [ %.pr, %bb.j ], [ %.pr, %console_getch.exit97 ], [ %.pr, %console_getch.exit97.thread132 ], [ %.pr, %console_getch.exit97.thread ], [ %.pr129134.sink, %bb.p ], [ %.pr129134.sink, %curses2foo.exit103 ] ; 15 uses
   %.270 = phi i32 [ -1, %bb.n ], [ %.1.i, %curses2foo.exit ], [ -1, %bb.j ], [ 1, %console_getch.exit97 ], [ 1, %console_getch.exit97.thread132 ], [ 1, %console_getch.exit97.thread ], [ %i.ar, %bb.p ], [ -1, %curses2foo.exit103 ]
   %.2 = phi i32 [ 1024, %bb.n ], [ 0, %curses2foo.exit ], [ 0, %bb.j ], [ 0, %console_getch.exit97 ], [ 0, %console_getch.exit97.thread132 ], [ 0, %console_getch.exit97.thread ], [ 1024, %bb.p ], [ 1024, %curses2foo.exit103 ] ; 5 uses
   %i.az = load ptr, ptr @kbd_layout, align 8      ; 6 uses
@@ -250,13 +250,11 @@ bb.v:                                             ; preds = %curses2foo.exit109
   br i1 %i.bi, label %bb.w, label %.thread155
 
 bb.w:                                             ; preds = %bb.v
-  %2 = or disjoint i32 %.276, 64                  ; 2 uses
-  %3 = icmp ne i32 %.276, 0
-  %i.bj = icmp samesign ult i32 %2, 91
-  %or.cond5 = select i1 %3, i1 %i.bj, i1 false
-  %i.bk = or disjoint i32 %.276, 96
-  %spec.select = select i1 %or.cond5, i32 %i.bk, i32 %2
-  %i.bl = or disjoint i32 %spec.select, 33554432
+  %2 = add nsw i32 %.276, -1
+  %i.bj = icmp ult i32 %2, 26
+  %spec.select.v = select i1 %i.bj, i32 96, i32 64
+  %i.bk = or disjoint i32 %.276, %spec.select.v
+  %i.bl = or disjoint i32 %i.bk, 33554432
   br label %.thread155
 
 .thread155:                                       ; preds = %curses2foo.exit.thread.thread194, %curses2foo.exit.thread.thread, %bb.t, %bb.u, %bb.v, %bb.w, %curses2foo.exit109

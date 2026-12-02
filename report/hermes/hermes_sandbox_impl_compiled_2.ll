@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %bb.l, %bb.k, %bb.j,
   %.not2864 = icmp eq i32 %i.cg, 0                ; 5 uses
   %i.cn = icmp eq i32 %4, 0                       ; 2 uses
   %i.co = add nuw nsw i64 %i.u, 56                ; 4 uses
-  %invariant.op = select i1 %.not2864, i32 61, i32 60
+  %invariant.op = select i1 %.not2864, i32 62, i32 60
   br label %.backedge
 
 .backedge:                                        ; preds = %.backedge.backedge, %bb.n

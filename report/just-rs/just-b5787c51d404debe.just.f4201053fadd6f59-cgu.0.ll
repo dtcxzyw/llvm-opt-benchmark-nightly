@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %.loopexit133
           to label %bb.af unwind label %bb.l
 
 bb.i:                                             ; preds = %bb.k, %.lr.ph95.new
-  %.sroa.7.093 = phi i64 [ 0, %.lr.ph95.new ], [ %i.ao, %bb.k ] ; 5 uses
+  %.sroa.7.093 = phi i64 [ 0, %.lr.ph95.new ], [ %i.ao, %bb.k ] ; 6 uses
   %niter = phi i64 [ 0, %.lr.ph95.new ], [ %niter.next.1, %bb.k ]
   %i.ac = icmp samesign ult i64 %.sroa.7.093, 11
   tail call void @llvm.assume(i1 %i.ac)
@@ -225,13 +225,13 @@ bb.i:                                             ; preds = %bb.k, %.lr.ph95.new
 bb.j:                                             ; preds = %bb.i
   %i.af = getelementptr inbounds nuw [4 x i8], ptr %i.r, i64 %.sroa.7.093
   %.val63 = load i32, ptr %i.af, align 4, !range !109, !noundef !27
-  %i.ag = or disjoint i64 %.sroa.7.093, 1         ; 3 uses
+  %i.ag = or disjoint i64 %.sroa.7.093, 1         ; 2 uses
   %i.ah = zext nneg i16 %i.ad to i64
   %i.ai = add nuw nsw i16 %i.ad, 1
   store i16 %i.ai, ptr %i.l, align 2, !noalias !27463
   %i.aj = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.ah
   store i32 %.val63, ptr %i.aj, align 4, !noalias !27463
-  %i.ak = icmp samesign ult i64 %i.ag, 11
+  %i.ak = icmp samesign ult i64 %.sroa.7.093, 10
   tail call void @llvm.assume(i1 %i.ak)
   %i.al = load i16, ptr %i.l, align 2, !noalias !27463, !noundef !27 ; 3 uses
   %i.am = icmp ult i16 %i.al, 11

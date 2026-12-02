@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %.loopexit.i, %bb.q
   %.0162.i = phi i32 [ 0, %bb.q ], [ %spec.select216.i, %.loopexit.i ] ; 2 uses
   %i.dk = icmp ne i32 %.0162.i, 0
   %i.dl = icmp ne i32 %.0176.i, 4
-  %or.cond.not.i = and i1 %i.dl, %i.dk
+  %or.cond.not.i = and i1 %i.dl, %i.dk            ; 2 uses
   br i1 %or.cond.not.i, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
@@ -347,7 +347,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %.not208.i.3, label %.preheader255.i.3, label %.thread230.i, !llvm.loop !37
 
 .preheader255.i.3:                                ; preds = %bb.aa
-  %i.gb = or disjoint i32 %.1.peel.i, 16          ; 2 uses
+  %i.gb = or disjoint i32 %.1.peel.i, 16
   %i.gc = icmp uge ptr %i.fy, %i.cn
   %.not206.i.4 = icmp ult ptr %i.fy, %i.cx
   %or.cond215.i.4 = select i1 %i.gc, i1 %.not206.i.4, i1 false
@@ -378,8 +378,7 @@ bb.ac:                                            ; preds = %bb.ab
 
 .preheader255.i.4:                                ; preds = %bb.ac
   %i.gr = add nuw nsw i32 %.1.peel.i, 20
-  %4 = icmp samesign ugt i32 %i.gb, 18
-  br i1 %4, label %.loopexit, label %.preheader255.i.preheader.5
+  br i1 %or.cond.not.i, label %.loopexit, label %.preheader255.i.preheader.5
 
 .preheader255.i.preheader.5:                      ; preds = %.preheader255.i.4
   %i.gs = icmp uge ptr %i.go, %i.cn

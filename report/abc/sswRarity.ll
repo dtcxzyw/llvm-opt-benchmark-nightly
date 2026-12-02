@@ -205,7 +205,7 @@ bb.a:                                             ; preds = %.preheader, %bb.a
   br i1 %i.ca, label %.preheader.4, label %.preheader.5, !llvm.loop !1
 
 .preheader.5:                                     ; preds = %.preheader.4, %.preheader.5
-  %indvars.iv = phi i64 [ %indvars.iv.next.1, %.preheader.5 ], [ 0, %.preheader.4 ] ; 4 uses
+  %indvars.iv = phi i64 [ %indvars.iv.next.1, %.preheader.5 ], [ 0, %.preheader.4 ] ; 5 uses
   %i.cb = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv ; 2 uses
   %i.cc = load i64, ptr %i.cb, align 8, !tbaa !50 ; 2 uses
   %i.cd = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv
@@ -219,7 +219,7 @@ bb.a:                                             ; preds = %.preheader, %bb.a
   %i.ck = shl nuw i64 %i.ci, 1
   %i.cl = xor i64 %i.ck, %i.cf
   store i64 %i.cl, ptr %i.ce, align 8, !tbaa !50
-  %indvars.iv.next = or disjoint i64 %indvars.iv, 2 ; 3 uses
+  %indvars.iv.next = or disjoint i64 %indvars.iv, 2 ; 2 uses
   %i.cm = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.next ; 2 uses
   %i.cn = load i64, ptr %i.cm, align 8, !tbaa !50 ; 2 uses
   %i.co = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.next
@@ -234,7 +234,7 @@ bb.a:                                             ; preds = %.preheader, %bb.a
   %i.cw = xor i64 %i.cv, %i.cq
   store i64 %i.cw, ptr %i.cp, align 8, !tbaa !50
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 4
-  %i.cx = icmp samesign ult i64 %indvars.iv.next, 62
+  %i.cx = icmp samesign ult i64 %indvars.iv, 60
   br i1 %i.cx, label %.preheader.5, label %bb.b, !llvm.loop !1
 
 bb.b:                                             ; preds = %.preheader.5
@@ -637,7 +637,7 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   br i1 %i.ef, label %.preheader.4.i, label %.preheader.5.i, !llvm.loop !1
 
 .preheader.5.i:                                   ; preds = %.preheader.4.i, %.preheader.5.i
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i.1, %.preheader.5.i ], [ 0, %.preheader.4.i ] ; 3 uses
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i.1, %.preheader.5.i ], [ 0, %.preheader.4.i ] ; 4 uses
   %i.eg = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv.i ; 3 uses
   %i.eh = load i64, ptr %i.eg, align 16, !tbaa !50 ; 2 uses
   %i.ei = getelementptr inbounds nuw i8, ptr %i.eg, i64 8 ; 2 uses
@@ -650,21 +650,21 @@ bb.d:                                             ; preds = %bb.b, %bb.c
   %i.eo = shl nuw i64 %i.em, 1
   %i.ep = xor i64 %i.eo, %i.ej
   store i64 %i.ep, ptr %i.ei, align 8, !tbaa !50
-  %indvars.iv.next.i = or disjoint i64 %indvars.iv.i, 2 ; 2 uses
-  %1 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv.next.i ; 3 uses
-  %i.eq = load i64, ptr %1, align 16, !tbaa !50   ; 2 uses
-  %i.er = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
+  %1 = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv.i ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
+  %i.eq = load i64, ptr %2, align 16, !tbaa !50   ; 2 uses
+  %i.er = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
   %i.es = load i64, ptr %i.er, align 8, !tbaa !50 ; 2 uses
   %i.et = lshr i64 %i.es, 1
   %i.eu = xor i64 %i.et, %i.eq
   %i.ev = and i64 %i.eu, 6148914691236517205      ; 2 uses
   %i.ew = xor i64 %i.ev, %i.eq
-  store i64 %i.ew, ptr %1, align 16, !tbaa !50
+  store i64 %i.ew, ptr %2, align 16, !tbaa !50
   %i.ex = shl nuw i64 %i.ev, 1
   %i.ey = xor i64 %i.ex, %i.es
   store i64 %i.ey, ptr %i.er, align 8, !tbaa !50
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 4
-  %i.ez = icmp samesign ult i64 %indvars.iv.next.i, 62
+  %i.ez = icmp samesign ult i64 %indvars.iv.i, 60
   br i1 %i.ez, label %.preheader.5.i, label %transpose64.exit.preheader, !llvm.loop !1
 
 transpose64.exit.preheader:                       ; preds = %.preheader.5.i

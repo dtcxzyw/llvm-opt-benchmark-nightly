@@ -13,7 +13,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 7 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 8 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 9 uses
-  %.promoted = load i64, ptr %i.e, align 8, !tbaa !15 ; 16 uses
+  %.promoted = load i64, ptr %i.e, align 8, !tbaa !15 ; 17 uses
   %i.f = icmp ult i64 %.promoted, 56
   br i1 %i.f, label %.lr.ph.preheader, label %._crit_edge
 
@@ -76,7 +76,7 @@ bb.e:                                             ; preds = %bb.d
   %i.ae = shl nuw nsw i64 %i.ad, %i.z
   %i.af = or i64 %i.ae, %i.y                      ; 2 uses
   store i64 %i.af, ptr %0, align 8, !tbaa !18
-  %i.ag = or disjoint i64 %.promoted, 32          ; 4 uses
+  %i.ag = or disjoint i64 %.promoted, 32          ; 3 uses
   store i64 %i.ag, ptr %i.e, align 8, !tbaa !15
   %i.ah = icmp ult i64 %.promoted, 24
   %.not.4 = icmp ult ptr %i.ab, %i.c
@@ -93,7 +93,7 @@ bb.f:                                             ; preds = %bb.e
   store i64 %i.am, ptr %0, align 8, !tbaa !18
   %i.an = add nuw nsw i64 %.promoted, 40          ; 3 uses
   store i64 %i.an, ptr %i.e, align 8, !tbaa !15
-  %i.ao = icmp ult i64 %i.ag, 48
+  %i.ao = icmp ult i64 %.promoted, 16
   %.not.5 = icmp ult ptr %i.ai, %i.c
   %or.cond13 = select i1 %i.ao, i1 %.not.5, i1 false
   br i1 %or.cond13, label %bb.g, label %._crit_edge
@@ -106,7 +106,7 @@ bb.g:                                             ; preds = %bb.f
   %i.as = shl nuw nsw i64 %i.ar, %i.an
   %i.at = or i64 %i.as, %i.am                     ; 2 uses
   store i64 %i.at, ptr %0, align 8, !tbaa !18
-  %1 = add nuw nsw i64 %.promoted, 48             ; 3 uses
+  %1 = or disjoint i64 %.promoted, 48             ; 3 uses
   store i64 %1, ptr %i.e, align 8, !tbaa !15
   %i.au = icmp ult i64 %.promoted, 8
   %.not.6 = icmp ult ptr %i.ap, %i.c

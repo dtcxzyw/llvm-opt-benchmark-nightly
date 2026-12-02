@@ -132,7 +132,7 @@ bb.a:
   %8 = alloca %"class.std::allocator", align 1    ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   call void @_ZN2cv5utils5trace7details6RegionC1ERKNS3_21LocationStaticStorageE(ptr noundef nonnull align 8 dereferenceable(12) %4, ptr noundef nonnull align 8 dereferenceable(32) @_ZZN2cv15scalarToRawDataERKNS_7Scalar_IdEEPviiE24__cv_trace_location_fn68)
-  %i.a = lshr i32 %2, 5                           ; 15 uses
+  %i.a = lshr i32 %2, 5                           ; 11 uses
   %i.b = and i32 %i.a, 127                        ; 15 uses
   %i.c = add nuw nsw i32 %i.b, 1                  ; 52 uses
   %i.d = icmp samesign ult i32 %i.b, 4
@@ -390,7 +390,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.dg, label %.lr.ph.i84, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !63
 
 bb.t:                                             ; preds = %bb.g
-  %wide.trip.count.i87 = zext nneg i32 %i.c to i64 ; 8 uses
+  %wide.trip.count.i87 = zext nneg i32 %i.c to i64 ; 7 uses
   %i.dh = load double, ptr %0, align 8, !tbaa !16
   %i.di = insertelement <2 x double> poison, double %i.dh, i64 0
   %i.dj = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.di)
@@ -413,17 +413,13 @@ iter.check440:                                    ; preds = %.preheader.i93
   %umax424 = call i64 @llvm.umax.i64(i64 %i.dr, i64 %i.do)
   %i.ds = xor i64 %i.dq, -1
   %i.dt = add nsw i64 %umax424, %i.ds             ; 7 uses
-  %min.iters.check426.a = icmp ult i64 %i.dt, 4
-  br i1 %min.iters.check426.a, label %.lr.ph.i95.preheader, label %vector.memcheck427
+  %min.iters.check426 = icmp ult i64 %i.dt, 4
+  %9 = and i32 %2, 4064
+  %min.iters.check426.a = icmp samesign ult i32 %9, 480
+  %or.cond = select i1 %min.iters.check426, i1 true, i1 %min.iters.check426.a
+  br i1 %or.cond, label %.lr.ph.i95.preheader, label %vector.main.loop.iter.check429
 
-vector.memcheck427:                               ; preds = %iter.check440
-  %9 = shl nuw nsw i32 %i.a, 1
-  %10 = and i32 %9, 254
-  %11 = or disjoint i32 %10, 1
-  %diff.check428 = icmp samesign ult i32 %11, 31
-  br i1 %diff.check428, label %.lr.ph.i95.preheader, label %vector.main.loop.iter.check429
-
-vector.main.loop.iter.check429:                   ; preds = %vector.memcheck427
+vector.main.loop.iter.check429:                   ; preds = %iter.check440
   %min.iters.check430 = icmp ult i64 %i.dt, 16
   br i1 %min.iters.check430, label %vec.epilog.ph444, label %vector.ph431
 
@@ -478,8 +474,8 @@ vec.epilog.middle.block451:                       ; preds = %vec.epilog.vector.b
   %cmp.n452 = icmp eq i64 %i.dt, %n.vec446
   br i1 %cmp.n452, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i95.preheader
 
-.lr.ph.i95.preheader:                             ; preds = %iter.check440, %vector.memcheck427, %vec.epilog.iter.check441, %vec.epilog.middle.block451
-  %indvars.iv19.i96.ph = phi i64 [ %wide.trip.count.i87, %iter.check440 ], [ %wide.trip.count.i87, %vector.memcheck427 ], [ %i.dv, %vec.epilog.iter.check441 ], [ %i.ed, %vec.epilog.middle.block451 ]
+.lr.ph.i95.preheader:                             ; preds = %iter.check440, %vec.epilog.iter.check441, %vec.epilog.middle.block451
+  %indvars.iv19.i96.ph = phi i64 [ %wide.trip.count.i87, %iter.check440 ], [ %i.dv, %vec.epilog.iter.check441 ], [ %i.ed, %vec.epilog.middle.block451 ]
   br label %.lr.ph.i95
 
 bb.u:                                             ; preds = %bb.t
@@ -532,7 +528,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.fi, label %.lr.ph.i95, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !66
 
 bb.x:                                             ; preds = %bb.g
-  %wide.trip.count.i98 = zext nneg i32 %i.c to i64 ; 8 uses
+  %wide.trip.count.i98 = zext nneg i32 %i.c to i64 ; 7 uses
   %i.fj = load double, ptr %0, align 8, !tbaa !16
   %i.fk = insertelement <2 x double> poison, double %i.fj, i64 0
   %i.fl = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.fk)
@@ -555,17 +551,13 @@ iter.check408:                                    ; preds = %.preheader.i104
   %umax392 = call i64 @llvm.umax.i64(i64 %i.ft, i64 %i.fq)
   %i.fu = xor i64 %i.fs, -1
   %i.fv = add nsw i64 %umax392, %i.fu             ; 7 uses
-  %min.iters.check394.a = icmp ult i64 %i.fv, 4
-  br i1 %min.iters.check394.a, label %.lr.ph.i106.preheader, label %vector.memcheck395
+  %min.iters.check394 = icmp ult i64 %i.fv, 4
+  %10 = and i32 %2, 4064
+  %min.iters.check394.a = icmp samesign ult i32 %10, 480
+  %or.cond550 = select i1 %min.iters.check394, i1 true, i1 %min.iters.check394.a
+  br i1 %or.cond550, label %.lr.ph.i106.preheader, label %vector.main.loop.iter.check397
 
-vector.memcheck395:                               ; preds = %iter.check408
-  %12 = shl nuw nsw i32 %i.a, 1
-  %13 = and i32 %12, 254
-  %14 = or disjoint i32 %13, 1
-  %diff.check396 = icmp samesign ult i32 %14, 31
-  br i1 %diff.check396, label %.lr.ph.i106.preheader, label %vector.main.loop.iter.check397
-
-vector.main.loop.iter.check397:                   ; preds = %vector.memcheck395
+vector.main.loop.iter.check397:                   ; preds = %iter.check408
   %min.iters.check398 = icmp ult i64 %i.fv, 16
   br i1 %min.iters.check398, label %vec.epilog.ph412, label %vector.ph399
 
@@ -620,8 +612,8 @@ vec.epilog.middle.block419:                       ; preds = %vec.epilog.vector.b
   %cmp.n420 = icmp eq i64 %i.fv, %n.vec414
   br i1 %cmp.n420, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i106.preheader
 
-.lr.ph.i106.preheader:                            ; preds = %iter.check408, %vector.memcheck395, %vec.epilog.iter.check409, %vec.epilog.middle.block419
-  %indvars.iv19.i107.ph = phi i64 [ %wide.trip.count.i98, %iter.check408 ], [ %wide.trip.count.i98, %vector.memcheck395 ], [ %i.fx, %vec.epilog.iter.check409 ], [ %i.gf, %vec.epilog.middle.block419 ]
+.lr.ph.i106.preheader:                            ; preds = %iter.check408, %vec.epilog.iter.check409, %vec.epilog.middle.block419
+  %indvars.iv19.i107.ph = phi i64 [ %wide.trip.count.i98, %iter.check408 ], [ %i.fx, %vec.epilog.iter.check409 ], [ %i.gf, %vec.epilog.middle.block419 ]
   br label %.lr.ph.i106
 
 bb.y:                                             ; preds = %bb.x
@@ -674,7 +666,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %i.hk, label %.lr.ph.i106, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !69
 
 bb.ab:                                            ; preds = %bb.g
-  %wide.trip.count.i109 = zext nneg i32 %i.c to i64 ; 8 uses
+  %wide.trip.count.i109 = zext nneg i32 %i.c to i64 ; 7 uses
   %i.hl = load double, ptr %0, align 8, !tbaa !16
   %i.hm = fptrunc double %i.hl to float           ; 2 uses
   %i.hn = call float @llvm.fabs.f32(float %i.hm)  ; 2 uses
@@ -694,17 +686,13 @@ iter.check376:                                    ; preds = %.preheader.i115
   %umax360 = call i64 @llvm.umax.i64(i64 %i.hu, i64 %i.hr)
   %i.hv = xor i64 %i.ht, -1
   %i.hw = add nsw i64 %umax360, %i.hv             ; 7 uses
-  %min.iters.check362.a = icmp ult i64 %i.hw, 4
-  br i1 %min.iters.check362.a, label %.lr.ph.i117.preheader, label %vector.memcheck363
+  %min.iters.check362 = icmp ult i64 %i.hw, 4
+  %11 = and i32 %2, 4064
+  %min.iters.check362.a = icmp samesign ult i32 %11, 480
+  %or.cond551 = select i1 %min.iters.check362, i1 true, i1 %min.iters.check362.a
+  br i1 %or.cond551, label %.lr.ph.i117.preheader, label %vector.main.loop.iter.check365
 
-vector.memcheck363:                               ; preds = %iter.check376
-  %15 = shl nuw nsw i32 %i.a, 1
-  %16 = and i32 %15, 254
-  %17 = or disjoint i32 %16, 1
-  %diff.check364 = icmp samesign ult i32 %17, 31
-  br i1 %diff.check364, label %.lr.ph.i117.preheader, label %vector.main.loop.iter.check365
-
-vector.main.loop.iter.check365:                   ; preds = %vector.memcheck363
+vector.main.loop.iter.check365:                   ; preds = %iter.check376
   %min.iters.check366 = icmp ult i64 %i.hw, 16
   br i1 %min.iters.check366, label %vec.epilog.ph380, label %vector.ph367
 
@@ -759,8 +747,8 @@ vec.epilog.middle.block387:                       ; preds = %vec.epilog.vector.b
   %cmp.n388 = icmp eq i64 %i.hw, %n.vec382
   br i1 %cmp.n388, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i117.preheader
 
-.lr.ph.i117.preheader:                            ; preds = %iter.check376, %vector.memcheck363, %vec.epilog.iter.check377, %vec.epilog.middle.block387
-  %indvars.iv19.i118.ph = phi i64 [ %wide.trip.count.i109, %iter.check376 ], [ %wide.trip.count.i109, %vector.memcheck363 ], [ %i.hy, %vec.epilog.iter.check377 ], [ %i.ig, %vec.epilog.middle.block387 ]
+.lr.ph.i117.preheader:                            ; preds = %iter.check376, %vec.epilog.iter.check377, %vec.epilog.middle.block387
+  %indvars.iv19.i118.ph = phi i64 [ %wide.trip.count.i109, %iter.check376 ], [ %i.hy, %vec.epilog.iter.check377 ], [ %i.ig, %vec.epilog.middle.block387 ]
   br label %.lr.ph.i117
 
 bb.ac:                                            ; preds = %bb.ab
@@ -944,7 +932,7 @@ _ZN2cvL13saturate_castINS_6hfloatEEET_d.exit.i.3: ; preds = %bb.au, %bb.at, %bb.
   br i1 %i.mc, label %.lr.ph.i117, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !72
 
 bb.av:                                            ; preds = %bb.g
-  %wide.trip.count.i120 = zext nneg i32 %i.c to i64 ; 8 uses
+  %wide.trip.count.i120 = zext nneg i32 %i.c to i64 ; 7 uses
   %i.md = load double, ptr %0, align 8, !tbaa !16
   %i.me = fptrunc double %i.md to float           ; 2 uses
   %i.mf = bitcast float %i.me to i32
@@ -971,17 +959,13 @@ iter.check:                                       ; preds = %.preheader.i126
   %umax = call i64 @llvm.umax.i64(i64 %i.mr, i64 %i.mo)
   %i.ms = xor i64 %i.mq, -1
   %i.mt = add nsw i64 %umax, %i.ms                ; 7 uses
-  %min.iters.check339.a = icmp ult i64 %i.mt, 4
-  br i1 %min.iters.check339.a, label %.lr.ph.i128.preheader, label %vector.memcheck340
+  %min.iters.check339 = icmp ult i64 %i.mt, 4
+  %12 = and i32 %2, 4064
+  %min.iters.check339.a = icmp samesign ult i32 %12, 480
+  %or.cond552 = select i1 %min.iters.check339, i1 true, i1 %min.iters.check339.a
+  br i1 %or.cond552, label %.lr.ph.i128.preheader, label %vector.main.loop.iter.check
 
-vector.memcheck340:                               ; preds = %iter.check
-  %18 = shl nuw nsw i32 %i.a, 1
-  %19 = and i32 %18, 254
-  %20 = or disjoint i32 %19, 1
-  %diff.check341 = icmp samesign ult i32 %20, 31
-  br i1 %diff.check341, label %.lr.ph.i128.preheader, label %vector.main.loop.iter.check
-
-vector.main.loop.iter.check:                      ; preds = %vector.memcheck340
+vector.main.loop.iter.check:                      ; preds = %iter.check
   %min.iters.check342 = icmp ult i64 %i.mt, 16
   br i1 %min.iters.check342, label %vec.epilog.ph, label %vector.ph343
 
@@ -1036,8 +1020,8 @@ vec.epilog.middle.block:                          ; preds = %vec.epilog.vector.b
   %cmp.n356 = icmp eq i64 %i.mt, %n.vec352
   br i1 %cmp.n356, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i128.preheader
 
-.lr.ph.i128.preheader:                            ; preds = %iter.check, %vector.memcheck340, %vec.epilog.iter.check, %vec.epilog.middle.block
-  %indvars.iv19.i129.ph = phi i64 [ %wide.trip.count.i120, %iter.check ], [ %wide.trip.count.i120, %vector.memcheck340 ], [ %i.mv, %vec.epilog.iter.check ], [ %i.nd, %vec.epilog.middle.block ]
+.lr.ph.i128.preheader:                            ; preds = %iter.check, %vec.epilog.iter.check, %vec.epilog.middle.block
+  %indvars.iv19.i129.ph = phi i64 [ %wide.trip.count.i120, %iter.check ], [ %i.mv, %vec.epilog.iter.check ], [ %i.nd, %vec.epilog.middle.block ]
   br label %.lr.ph.i128
 
 bb.aw:                                            ; preds = %bb.av
@@ -1102,7 +1086,7 @@ bb.ay:                                            ; preds = %bb.ax
   br i1 %i.ou, label %.lr.ph.i128, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !75
 
 bb.az:                                            ; preds = %bb.g
-  %wide.trip.count.i131 = zext nneg i32 %i.c to i64 ; 6 uses
+  %wide.trip.count.i131 = zext nneg i32 %i.c to i64 ; 5 uses
   %i.ov = load double, ptr %0, align 8, !tbaa !16 ; 2 uses
   %i.ow = fcmp olt double %i.ov, 0.000000e+00
   %.sroa.speculated.i.i = select i1 %i.ow, double 0.000000e+00, double %i.ov
@@ -1118,22 +1102,18 @@ bb.az:                                            ; preds = %bb.g
 
 .lr.ph.preheader.i138:                            ; preds = %.preheader.i137
   %i.pa = zext nneg i32 %3 to i64                 ; 2 uses
-  %i.pb = and i32 %i.a, 127
-  %i.pc = zext nneg i32 %i.pb to i64              ; 3 uses
+  %i.pb = and i32 %i.a, 127                       ; 2 uses
+  %i.pc = zext nneg i32 %i.pb to i64              ; 2 uses
   %i.pd = add nuw nsw i64 %i.pc, 2
   %i.pe = call i64 @llvm.umax.i64(i64 %i.pd, i64 %i.pa)
   %i.pf = xor i64 %i.pc, -1
   %i.pg = add nsw i64 %i.pe, %i.pf                ; 3 uses
-  %min.iters.check323.a = icmp ult i64 %i.pg, 12
-  br i1 %min.iters.check323.a, label %.lr.ph.i139.preheader, label %vector.memcheck324
+  %min.iters.check323 = icmp ult i64 %i.pg, 12
+  %min.iters.check323.a = icmp samesign ult i32 %i.pb, 7
+  %or.cond553 = select i1 %min.iters.check323, i1 true, i1 %min.iters.check323.a
+  br i1 %or.cond553, label %.lr.ph.i139.preheader, label %vector.ph326
 
-vector.memcheck324:                               ; preds = %.lr.ph.preheader.i138
-  %21 = shl nuw nsw i64 %i.pc, 2
-  %22 = or disjoint i64 %21, 3
-  %diff.check325 = icmp samesign ult i64 %22, 31
-  br i1 %diff.check325, label %.lr.ph.i139.preheader, label %vector.ph326
-
-vector.ph326:                                     ; preds = %vector.memcheck324
+vector.ph326:                                     ; preds = %.lr.ph.preheader.i138
   %n.vec327 = and i64 %i.pg, -8                   ; 3 uses
   %i.ph = or disjoint i64 %n.vec327, %wide.trip.count.i131
   br label %vector.body328
@@ -1158,8 +1138,8 @@ middle.block333:                                  ; preds = %vector.body328
   %cmp.n334 = icmp eq i64 %i.pg, %n.vec327
   br i1 %cmp.n334, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i139.preheader
 
-.lr.ph.i139.preheader:                            ; preds = %vector.memcheck324, %.lr.ph.preheader.i138, %middle.block333
-  %indvars.iv19.i140.ph = phi i64 [ %wide.trip.count.i131, %vector.memcheck324 ], [ %wide.trip.count.i131, %.lr.ph.preheader.i138 ], [ %i.ph, %middle.block333 ]
+.lr.ph.i139.preheader:                            ; preds = %.lr.ph.preheader.i138, %middle.block333
+  %indvars.iv19.i140.ph = phi i64 [ %wide.trip.count.i131, %.lr.ph.preheader.i138 ], [ %i.ph, %middle.block333 ]
   br label %.lr.ph.i139
 
 bb.ba:                                            ; preds = %bb.az
@@ -1209,7 +1189,7 @@ bb.bc:                                            ; preds = %bb.bb
   br i1 %i.ql, label %.lr.ph.i139, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !77
 
 bb.bd:                                            ; preds = %bb.g
-  %wide.trip.count.i142 = zext nneg i32 %i.c to i64 ; 6 uses
+  %wide.trip.count.i142 = zext nneg i32 %i.c to i64 ; 5 uses
   %i.qm = load double, ptr %0, align 8, !tbaa !16
   %i.qn = insertelement <2 x double> poison, double %i.qm, i64 0
   %i.qo = call noundef i32 @llvm.x86.sse2.cvtsd2si(<2 x double> %i.qn)
@@ -1223,22 +1203,18 @@ bb.bd:                                            ; preds = %bb.g
 
 .lr.ph.preheader.i149:                            ; preds = %.preheader.i148
   %i.qq = zext nneg i32 %3 to i64                 ; 2 uses
-  %i.qr = and i32 %i.a, 127
-  %i.qs = zext nneg i32 %i.qr to i64              ; 3 uses
+  %i.qr = and i32 %i.a, 127                       ; 2 uses
+  %i.qs = zext nneg i32 %i.qr to i64              ; 2 uses
   %i.qt = add nuw nsw i64 %i.qs, 2
   %i.qu = call i64 @llvm.umax.i64(i64 %i.qt, i64 %i.qq)
   %i.qv = xor i64 %i.qs, -1
   %i.qw = add nsw i64 %i.qu, %i.qv                ; 3 uses
-  %min.iters.check307.a = icmp ult i64 %i.qw, 12
-  br i1 %min.iters.check307.a, label %.lr.ph.i150.preheader, label %vector.memcheck308
+  %min.iters.check307 = icmp ult i64 %i.qw, 12
+  %min.iters.check307.a = icmp samesign ult i32 %i.qr, 7
+  %or.cond554 = select i1 %min.iters.check307, i1 true, i1 %min.iters.check307.a
+  br i1 %or.cond554, label %.lr.ph.i150.preheader, label %vector.ph310
 
-vector.memcheck308:                               ; preds = %.lr.ph.preheader.i149
-  %23 = shl nuw nsw i64 %i.qs, 2
-  %24 = or disjoint i64 %23, 3
-  %diff.check309 = icmp samesign ult i64 %24, 31
-  br i1 %diff.check309, label %.lr.ph.i150.preheader, label %vector.ph310
-
-vector.ph310:                                     ; preds = %vector.memcheck308
+vector.ph310:                                     ; preds = %.lr.ph.preheader.i149
   %n.vec311 = and i64 %i.qw, -8                   ; 3 uses
   %i.qx = or disjoint i64 %n.vec311, %wide.trip.count.i142
   br label %vector.body312
@@ -1263,8 +1239,8 @@ middle.block317:                                  ; preds = %vector.body312
   %cmp.n318 = icmp eq i64 %i.qw, %n.vec311
   br i1 %cmp.n318, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i150.preheader
 
-.lr.ph.i150.preheader:                            ; preds = %vector.memcheck308, %.lr.ph.preheader.i149, %middle.block317
-  %indvars.iv19.i151.ph = phi i64 [ %wide.trip.count.i142, %vector.memcheck308 ], [ %wide.trip.count.i142, %.lr.ph.preheader.i149 ], [ %i.qx, %middle.block317 ]
+.lr.ph.i150.preheader:                            ; preds = %.lr.ph.preheader.i149, %middle.block317
+  %indvars.iv19.i151.ph = phi i64 [ %wide.trip.count.i142, %.lr.ph.preheader.i149 ], [ %i.qx, %middle.block317 ]
   br label %.lr.ph.i150
 
 bb.be:                                            ; preds = %bb.bd
@@ -1308,7 +1284,7 @@ bb.bg:                                            ; preds = %bb.bf
   br i1 %i.ry, label %.lr.ph.i150, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !79
 
 bb.bh:                                            ; preds = %bb.g
-  %wide.trip.count.i153 = zext nneg i32 %i.c to i64 ; 6 uses
+  %wide.trip.count.i153 = zext nneg i32 %i.c to i64 ; 5 uses
   %i.rz = load double, ptr %0, align 8, !tbaa !16
   %i.sa = fptrunc double %i.rz to float
   store float %i.sa, ptr %1, align 4, !tbaa !94
@@ -1321,22 +1297,18 @@ bb.bh:                                            ; preds = %bb.g
 
 .lr.ph.preheader.i160:                            ; preds = %.preheader.i159
   %i.sc = zext nneg i32 %3 to i64                 ; 2 uses
-  %i.sd = and i32 %i.a, 127
-  %i.se = zext nneg i32 %i.sd to i64              ; 3 uses
+  %i.sd = and i32 %i.a, 127                       ; 2 uses
+  %i.se = zext nneg i32 %i.sd to i64              ; 2 uses
   %i.sf = add nuw nsw i64 %i.se, 2
   %i.sg = call i64 @llvm.umax.i64(i64 %i.sf, i64 %i.sc)
   %i.sh = xor i64 %i.se, -1
   %i.si = add nsw i64 %i.sg, %i.sh                ; 3 uses
-  %min.iters.check291.a = icmp ult i64 %i.si, 12
-  br i1 %min.iters.check291.a, label %.lr.ph.i161.preheader, label %vector.memcheck292
+  %min.iters.check291 = icmp ult i64 %i.si, 12
+  %min.iters.check291.a = icmp samesign ult i32 %i.sd, 7
+  %or.cond555 = select i1 %min.iters.check291, i1 true, i1 %min.iters.check291.a
+  br i1 %or.cond555, label %.lr.ph.i161.preheader, label %vector.ph294
 
-vector.memcheck292:                               ; preds = %.lr.ph.preheader.i160
-  %25 = shl nuw nsw i64 %i.se, 2
-  %26 = or disjoint i64 %25, 3
-  %diff.check293 = icmp samesign ult i64 %26, 31
-  br i1 %diff.check293, label %.lr.ph.i161.preheader, label %vector.ph294
-
-vector.ph294:                                     ; preds = %vector.memcheck292
+vector.ph294:                                     ; preds = %.lr.ph.preheader.i160
   %n.vec295 = and i64 %i.si, -8                   ; 3 uses
   %i.sj = or disjoint i64 %n.vec295, %wide.trip.count.i153
   br label %vector.body296
@@ -1361,8 +1333,8 @@ middle.block301:                                  ; preds = %vector.body296
   %cmp.n302 = icmp eq i64 %i.si, %n.vec295
   br i1 %cmp.n302, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i161.preheader
 
-.lr.ph.i161.preheader:                            ; preds = %vector.memcheck292, %.lr.ph.preheader.i160, %middle.block301
-  %indvars.iv19.i162.ph = phi i64 [ %wide.trip.count.i153, %vector.memcheck292 ], [ %wide.trip.count.i153, %.lr.ph.preheader.i160 ], [ %i.sj, %middle.block301 ]
+.lr.ph.i161.preheader:                            ; preds = %.lr.ph.preheader.i160, %middle.block301
+  %indvars.iv19.i162.ph = phi i64 [ %wide.trip.count.i153, %.lr.ph.preheader.i160 ], [ %i.sj, %middle.block301 ]
   br label %.lr.ph.i161
 
 bb.bi:                                            ; preds = %bb.bh
@@ -1403,7 +1375,7 @@ bb.bk:                                            ; preds = %bb.bj
   br i1 %i.th, label %.lr.ph.i161, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !81
 
 bb.bl:                                            ; preds = %bb.g
-  %wide.trip.count.i164 = zext nneg i32 %i.c to i64 ; 5 uses
+  %wide.trip.count.i164 = zext nneg i32 %i.c to i64 ; 4 uses
   %i.ti = load double, ptr %0, align 8, !tbaa !16 ; 2 uses
   %i.tj = fcmp olt double %i.ti, 0.000000e+00
   %.sroa.speculated.i.i167 = select i1 %i.tj, double 0.000000e+00, double %i.ti
@@ -1419,22 +1391,18 @@ bb.bl:                                            ; preds = %bb.g
 
 .lr.ph.preheader.i172:                            ; preds = %.preheader.i171
   %i.tn = zext nneg i32 %3 to i64                 ; 2 uses
-  %i.to = and i32 %i.a, 127
-  %i.tp = zext nneg i32 %i.to to i64              ; 3 uses
+  %i.to = and i32 %i.a, 127                       ; 2 uses
+  %i.tp = zext nneg i32 %i.to to i64              ; 2 uses
   %i.tq = add nuw nsw i64 %i.tp, 2
   %i.tr = call i64 @llvm.umax.i64(i64 %i.tq, i64 %i.tn)
   %i.ts = xor i64 %i.tp, -1
   %i.tt = add nsw i64 %i.tr, %i.ts                ; 3 uses
-  %min.iters.check275.a = icmp ult i64 %i.tt, 10
-  br i1 %min.iters.check275.a, label %.lr.ph.i173.preheader, label %vector.memcheck276
+  %min.iters.check275 = icmp ult i64 %i.tt, 10
+  %min.iters.check275.a = icmp samesign ult i32 %i.to, 3
+  %or.cond556 = select i1 %min.iters.check275, i1 true, i1 %min.iters.check275.a
+  br i1 %or.cond556, label %.lr.ph.i173.preheader, label %vector.ph278
 
-vector.memcheck276:                               ; preds = %.lr.ph.preheader.i172
-  %27 = shl nuw nsw i64 %i.tp, 3
-  %28 = or disjoint i64 %27, 7
-  %diff.check277 = icmp samesign ult i64 %28, 31
-  br i1 %diff.check277, label %.lr.ph.i173.preheader, label %vector.ph278
-
-vector.ph278:                                     ; preds = %vector.memcheck276
+vector.ph278:                                     ; preds = %.lr.ph.preheader.i172
   %n.vec279 = and i64 %i.tt, -4                   ; 3 uses
   %i.tu = add nsw i64 %n.vec279, %wide.trip.count.i164
   %invariant.gep564 = getelementptr [8 x i8], ptr %1, i64 %wide.trip.count.i164
@@ -1458,8 +1426,8 @@ middle.block285:                                  ; preds = %vector.body280
   %cmp.n286 = icmp eq i64 %i.tt, %n.vec279
   br i1 %cmp.n286, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i173.preheader
 
-.lr.ph.i173.preheader:                            ; preds = %vector.memcheck276, %.lr.ph.preheader.i172, %middle.block285
-  %indvars.iv19.i174.ph = phi i64 [ %wide.trip.count.i164, %vector.memcheck276 ], [ %wide.trip.count.i164, %.lr.ph.preheader.i172 ], [ %i.tu, %middle.block285 ]
+.lr.ph.i173.preheader:                            ; preds = %.lr.ph.preheader.i172, %middle.block285
+  %indvars.iv19.i174.ph = phi i64 [ %wide.trip.count.i164, %.lr.ph.preheader.i172 ], [ %i.tu, %middle.block285 ]
   br label %.lr.ph.i173
 
 bb.bm:                                            ; preds = %bb.bl
@@ -1509,7 +1477,7 @@ bb.bo:                                            ; preds = %bb.bn
   br i1 %i.uv, label %.lr.ph.i173, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !83
 
 bb.bp:                                            ; preds = %bb.g
-  %wide.trip.count.i176 = zext nneg i32 %i.c to i64 ; 5 uses
+  %wide.trip.count.i176 = zext nneg i32 %i.c to i64 ; 4 uses
   %i.uw = load double, ptr %0, align 8, !tbaa !16
   %i.ux = call double @llvm.round.f64(double %i.uw)
   %i.uy = fptosi double %i.ux to i64
@@ -1523,22 +1491,18 @@ bb.bp:                                            ; preds = %bb.g
 
 .lr.ph.preheader.i183:                            ; preds = %.preheader.i182
   %i.va = zext nneg i32 %3 to i64                 ; 2 uses
-  %i.vb = and i32 %i.a, 127
-  %i.vc = zext nneg i32 %i.vb to i64              ; 3 uses
+  %i.vb = and i32 %i.a, 127                       ; 2 uses
+  %i.vc = zext nneg i32 %i.vb to i64              ; 2 uses
   %i.vd = add nuw nsw i64 %i.vc, 2
   %i.ve = call i64 @llvm.umax.i64(i64 %i.vd, i64 %i.va)
   %i.vf = xor i64 %i.vc, -1
   %i.vg = add nsw i64 %i.ve, %i.vf                ; 3 uses
-  %min.iters.check259.a = icmp ult i64 %i.vg, 10
-  br i1 %min.iters.check259.a, label %.lr.ph.i184.preheader, label %vector.memcheck260
+  %min.iters.check259 = icmp ult i64 %i.vg, 10
+  %min.iters.check259.a = icmp samesign ult i32 %i.vb, 3
+  %or.cond557 = select i1 %min.iters.check259, i1 true, i1 %min.iters.check259.a
+  br i1 %or.cond557, label %.lr.ph.i184.preheader, label %vector.ph262
 
-vector.memcheck260:                               ; preds = %.lr.ph.preheader.i183
-  %29 = shl nuw nsw i64 %i.vc, 3
-  %30 = or disjoint i64 %29, 7
-  %diff.check261 = icmp samesign ult i64 %30, 31
-  br i1 %diff.check261, label %.lr.ph.i184.preheader, label %vector.ph262
-
-vector.ph262:                                     ; preds = %vector.memcheck260
+vector.ph262:                                     ; preds = %.lr.ph.preheader.i183
   %n.vec263 = and i64 %i.vg, -4                   ; 3 uses
   %i.vh = add nsw i64 %n.vec263, %wide.trip.count.i176
   %invariant.gep562 = getelementptr [8 x i8], ptr %1, i64 %wide.trip.count.i176
@@ -1562,8 +1526,8 @@ middle.block269:                                  ; preds = %vector.body264
   %cmp.n270 = icmp eq i64 %i.vg, %n.vec263
   br i1 %cmp.n270, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i184.preheader
 
-.lr.ph.i184.preheader:                            ; preds = %vector.memcheck260, %.lr.ph.preheader.i183, %middle.block269
-  %indvars.iv19.i185.ph = phi i64 [ %wide.trip.count.i176, %vector.memcheck260 ], [ %wide.trip.count.i176, %.lr.ph.preheader.i183 ], [ %i.vh, %middle.block269 ]
+.lr.ph.i184.preheader:                            ; preds = %.lr.ph.preheader.i183, %middle.block269
+  %indvars.iv19.i185.ph = phi i64 [ %wide.trip.count.i176, %.lr.ph.preheader.i183 ], [ %i.vh, %middle.block269 ]
   br label %.lr.ph.i184
 
 bb.bq:                                            ; preds = %bb.bp
@@ -1607,7 +1571,7 @@ bb.bs:                                            ; preds = %bb.br
   br i1 %i.wf, label %.lr.ph.i184, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, !llvm.loop !85
 
 bb.bt:                                            ; preds = %bb.g
-  %wide.trip.count.i187 = zext nneg i32 %i.c to i64 ; 5 uses
+  %wide.trip.count.i187 = zext nneg i32 %i.c to i64 ; 4 uses
   %i.wg = load double, ptr %0, align 8, !tbaa !16
   store double %i.wg, ptr %1, align 8, !tbaa !16
   %exitcond.not.i191 = icmp eq i32 %i.b, 0
@@ -1619,22 +1583,18 @@ bb.bt:                                            ; preds = %bb.g
 
 .lr.ph.preheader.i194:                            ; preds = %.preheader.i193
   %i.wi = zext nneg i32 %3 to i64                 ; 2 uses
-  %i.wj = and i32 %i.a, 127
-  %i.wk = zext nneg i32 %i.wj to i64              ; 3 uses
+  %i.wj = and i32 %i.a, 127                       ; 2 uses
+  %i.wk = zext nneg i32 %i.wj to i64              ; 2 uses
   %i.wl = add nuw nsw i64 %i.wk, 2
   %i.wm = call i64 @llvm.umax.i64(i64 %i.wl, i64 %i.wi)
   %i.wn = xor i64 %i.wk, -1
   %i.wo = add nsw i64 %i.wm, %i.wn                ; 3 uses
-  %min.iters.check.a = icmp ult i64 %i.wo, 10
-  br i1 %min.iters.check.a, label %.lr.ph.i195.preheader, label %vector.memcheck
+  %min.iters.check = icmp ult i64 %i.wo, 10
+  %min.iters.check.a = icmp samesign ult i32 %i.wj, 3
+  %or.cond558 = select i1 %min.iters.check, i1 true, i1 %min.iters.check.a
+  br i1 %or.cond558, label %.lr.ph.i195.preheader, label %vector.ph
 
-vector.memcheck:                                  ; preds = %.lr.ph.preheader.i194
-  %31 = shl nuw nsw i64 %i.wk, 3
-  %32 = or disjoint i64 %31, 7
-  %diff.check = icmp samesign ult i64 %32, 31
-  br i1 %diff.check, label %.lr.ph.i195.preheader, label %vector.ph
-
-vector.ph:                                        ; preds = %vector.memcheck
+vector.ph:                                        ; preds = %.lr.ph.preheader.i194
   %n.vec = and i64 %i.wo, -4                      ; 3 uses
   %i.wp = add nsw i64 %n.vec, %wide.trip.count.i187
   %invariant.gep = getelementptr [8 x i8], ptr %1, i64 %wide.trip.count.i187
@@ -1658,8 +1618,8 @@ middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.wo, %n.vec
   br i1 %cmp.n, label %_ZN2cvL16scalarToRawData_IhEEvRKNS_7Scalar_IdEEPT_ii.exit, label %.lr.ph.i195.preheader
 
-.lr.ph.i195.preheader:                            ; preds = %vector.memcheck, %.lr.ph.preheader.i194, %middle.block
-  %indvars.iv19.i196.ph = phi i64 [ %wide.trip.count.i187, %vector.memcheck ], [ %wide.trip.count.i187, %.lr.ph.preheader.i194 ], [ %i.wp, %middle.block ]
+.lr.ph.i195.preheader:                            ; preds = %.lr.ph.preheader.i194, %middle.block
+  %indvars.iv19.i196.ph = phi i64 [ %wide.trip.count.i187, %.lr.ph.preheader.i194 ], [ %i.wp, %middle.block ]
   br label %.lr.ph.i195
 
 bb.bu:                                            ; preds = %bb.bt

@@ -205,7 +205,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.n, %bb.a
   %.019 = phi ptr [ %0, %bb.a ], [ %i.ce, %bb.n ] ; 3 uses
   %.0 = phi i32 [ 0, %bb.a ], [ %i.cf, %bb.n ]    ; 5 uses
-  %i.c = load i32, ptr %1, align 16               ; 10 uses
+  %i.c = load i32, ptr %1, align 16               ; 11 uses
   %i.d = icmp ult i32 %i.c, 41
   br i1 %i.d, label %bb.c, label %.thread60
 
@@ -277,10 +277,10 @@ bb.f:                                             ; preds = %bb.e
   %i.ao = load ptr, ptr %i.b, align 16
   %i.ap = zext nneg i32 %i.af to i64
   %i.aq = getelementptr i8, ptr %i.ao, i64 %i.ap
-  %i.ar = or disjoint i32 %i.c, 32                ; 3 uses
+  %i.ar = or disjoint i32 %i.c, 32                ; 2 uses
   store i32 %i.ar, ptr %1, align 16
   %i.as = load i32, ptr %i.aq, align 4, !tbaa !107 ; 2 uses
-  %i.at = icmp samesign ult i32 %i.ar, 41
+  %i.at = icmp ult i32 %i.c, 9
   br i1 %i.at, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f

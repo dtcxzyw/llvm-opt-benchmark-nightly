@@ -204,7 +204,7 @@ bb.a:
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal void @_logger_log_item_get(ptr nofree noundef writeonly captures(none) initializes((32, 39), (40, 48)) %0, ptr nofree readnone captures(none) %1, ptr nofree readnone captures(none) %2, ptr nofree noundef captures(none) %3) #15 {
 bb.a:
-  %i.a = load i32, ptr %3, align 8                ; 11 uses
+  %i.a = load i32, ptr %3, align 8                ; 12 uses
   %i.b = icmp ult i32 %i.a, 41
   br i1 %i.b, label %bb.b, label %.thread
 
@@ -284,10 +284,10 @@ bb.e:                                             ; preds = %bb.d
   %i.au = load ptr, ptr %i.at, align 8
   %i.av = zext nneg i32 %i.aj to i64
   %i.aw = getelementptr i8, ptr %i.au, i64 %i.av
-  %i.ax = or disjoint i32 %i.a, 32                ; 3 uses
+  %i.ax = or disjoint i32 %i.a, 32                ; 2 uses
   store i32 %i.ax, ptr %3, align 8
   %i.ay = load i32, ptr %i.aw, align 4, !tbaa !15 ; 3 uses
-  %i.az = icmp samesign ult i32 %i.ax, 41
+  %i.az = icmp ult i32 %i.a, 9
   br i1 %i.az, label %bb.f, label %.thread41
 
 .thread41:                                        ; preds = %bb.e, %.thread39
@@ -402,7 +402,7 @@ bb.a:
 ; Function Attrs: nofree norecurse nosync nounwind memory(readwrite, target_mem: none) uwtable
 define internal void @_logger_log_item_store(ptr nofree noundef writeonly captures(none) initializes((32, 50), (52, 60)) %0, ptr nofree readnone captures(none) %1, ptr nofree readnone captures(none) %2, ptr nofree noundef captures(none) %3) #14 {
 bb.a:
-  %i.a = load i32, ptr %3, align 8                ; 11 uses
+  %i.a = load i32, ptr %3, align 8                ; 12 uses
   %i.b = icmp ult i32 %i.a, 41
   br i1 %i.b, label %bb.b, label %.thread
 
@@ -482,10 +482,10 @@ bb.e:                                             ; preds = %bb.d
   %i.au = load ptr, ptr %i.at, align 8
   %i.av = zext nneg i32 %i.aj to i64
   %i.aw = getelementptr i8, ptr %i.au, i64 %i.av
-  %i.ax = or disjoint i32 %i.a, 32                ; 3 uses
+  %i.ax = or disjoint i32 %i.a, 32                ; 2 uses
   store i32 %i.ax, ptr %3, align 8
   %i.ay = load i32, ptr %i.aw, align 4, !tbaa !15 ; 3 uses
-  %i.az = icmp samesign ult i32 %i.ax, 41
+  %i.az = icmp ult i32 %i.a, 9
   br i1 %i.az, label %bb.f, label %.thread55
 
 .thread55:                                        ; preds = %bb.e, %.thread53
@@ -637,7 +637,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(readwrite, inaccessiblemem: none, target_mem: none) uwtable
 define internal void @_logger_log_conn_event(ptr nofree noundef writeonly captures(none) initializes((32, 48)) %0, ptr nofree readnone captures(none) %1, ptr nofree readnone captures(none) %2, ptr nofree noundef captures(none) %3) #15 {
 bb.a:
-  %i.a = load i32, ptr %3, align 8                ; 10 uses
+  %i.a = load i32, ptr %3, align 8                ; 11 uses
   %i.b = icmp ult i32 %i.a, 41
   br i1 %i.b, label %bb.b, label %.thread
 
@@ -717,10 +717,10 @@ bb.e:                                             ; preds = %bb.d
   %i.au = load ptr, ptr %i.at, align 8
   %i.av = zext nneg i32 %i.aj to i64
   %i.aw = getelementptr i8, ptr %i.au, i64 %i.av
-  %i.ax = or disjoint i32 %i.a, 32                ; 3 uses
+  %i.ax = or disjoint i32 %i.a, 32                ; 2 uses
   store i32 %i.ax, ptr %3, align 8
   %i.ay = load i32, ptr %i.aw, align 4, !tbaa !15 ; 2 uses
-  %i.az = icmp samesign ult i32 %i.ax, 41
+  %i.az = icmp ult i32 %i.a, 9
   br i1 %i.az, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %bb.e

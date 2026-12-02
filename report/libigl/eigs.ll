@@ -205,7 +205,7 @@ scalar.ph:                                        ; preds = %scalar.ph.prol.loop
 _ZN5Eigen12SparseMatrixIdLi0EiE10uncompressEv.exit: ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block, %bb.b, %bb.c
   %i.bn = phi ptr [ %i.k, %bb.c ], [ %i.g, %bb.b ], [ %i.k, %middle.block ], [ %i.k, %scalar.ph ], [ %i.k, %scalar.ph.prol.loopexit ] ; 3 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %1, i64 8
-  %i.bp = load i64, ptr %i.bo, align 8, !tbaa !147 ; 13 uses
+  %i.bp = load i64, ptr %i.bo, align 8, !tbaa !147 ; 14 uses
   %i.bq = add nsw i64 %i.bp, 1                    ; 4 uses
   %i.br = icmp ugt i64 %i.bq, 4611686018427387903
   br i1 %i.br, label %bb.d, label %_ZN5Eigen8internal23check_size_for_overflowIiEEvm.exit
@@ -226,21 +226,26 @@ bb.e:                                             ; preds = %_ZN5Eigen8internal2
   %i.bw = getelementptr inbounds nuw i8, ptr %1, i64 24
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !172 ; 2 uses
   %i.by = icmp eq ptr %i.bx, null
-  br i1 %i.by, label %.critedge, label %_ZN5Eigen3MapINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEaSERKS5_.exit
+  br i1 %i.by, label %.critedge, label %..thread_crit_edge
+
+..thread_crit_edge:                               ; preds = %bb.e
+  %.pre118 = and i64 %i.bp, 4611686018427355136
+  br label %_ZN5Eigen3MapINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEaSERKS5_.exit
 
 .critedge:                                        ; preds = %_ZN5Eigen8internal23check_size_for_overflowIiEEvm.exit, %bb.e
-  %5 = shl i64 %i.bp, 2                           ; 2 uses
-  %6 = or disjoint i64 %5, 1                      ; 2 uses
-  %7 = icmp ult i64 %6, 131073
-  br i1 %7, label %bb.f, label %bb.g
+  %5 = and i64 %i.bp, 4611686018427355136         ; 6 uses
+  %6 = icmp eq i64 %5, 0
+  %7 = shl i64 %i.bp, 2                           ; 2 uses
+  br i1 %6, label %bb.f, label %bb.g
 
 bb.f:                                             ; preds = %.critedge
-  %i.bz = add nuw nsw i64 %5, 16
+  %i.bz = add nuw nsw i64 %7, 16
   %i.ca = alloca i8, i64 %i.bz, align 16
   br label %_ZN5Eigen8internal14aligned_mallocEm.exit
 
 bb.g:                                             ; preds = %.critedge
-  %i.cb = call noalias ptr @malloc(i64 noundef %6) #35 ; 2 uses
+  %8 = or disjoint i64 %7, 1
+  %i.cb = call noalias ptr @malloc(i64 noundef %8) #35 ; 2 uses
   %i.cc = icmp eq ptr %i.cb, null
   br i1 %i.cc, label %bb.h, label %_ZN5Eigen8internal14aligned_mallocEm.exit
 
@@ -467,11 +472,11 @@ middle.block178:                                  ; preds = %vector.body173
   %i.fk = icmp slt i64 %i.fj, %i.ct
   br i1 %i.fk, label %.lr.ph.i.i.i.i.i.i.i.i.i, label %._crit_edge.i.i.i.i.i.i.i.i.i, !llvm.loop !402
 
-_ZN5Eigen3MapINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEaSERKS5_.exit: ; preds = %.lr.ph.i17.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i17.i.i.i.i.i.i.i.i.i, %middle.block178, %bb.e, %_ZN5Eigen8internal14aligned_mallocEm.exit..thread_crit_edge, %._crit_edge.i.i.i.i.i.i.i.i.i
-  %8 = phi ptr [ null, %bb.e ], [ %i.ce, %._crit_edge.i.i.i.i.i.i.i.i.i ], [ %i.cg, %_ZN5Eigen8internal14aligned_mallocEm.exit..thread_crit_edge ], [ %i.ce, %middle.block178 ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.prol.loopexit ]
-  %i.fl = phi ptr [ %i.bx, %bb.e ], [ %i.ce, %._crit_edge.i.i.i.i.i.i.i.i.i ], [ %i.ce, %_ZN5Eigen8internal14aligned_mallocEm.exit..thread_crit_edge ], [ %i.ce, %middle.block178 ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 6 uses
-  %.in = and i64 %i.bp, 4611686018427355136
-  %.not104 = icmp eq i64 %.in, 0
+_ZN5Eigen3MapINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEaSERKS5_.exit: ; preds = %.lr.ph.i17.i.i.i.i.i.i.i.i.i.prol.loopexit, %.lr.ph.i17.i.i.i.i.i.i.i.i.i, %middle.block178, %_ZN5Eigen8internal14aligned_mallocEm.exit..thread_crit_edge, %..thread_crit_edge, %._crit_edge.i.i.i.i.i.i.i.i.i
+  %.in.pre-phi = phi i64 [ %5, %_ZN5Eigen8internal14aligned_mallocEm.exit..thread_crit_edge ], [ %5, %._crit_edge.i.i.i.i.i.i.i.i.i ], [ %.pre118, %..thread_crit_edge ], [ %5, %middle.block178 ], [ %5, %.lr.ph.i17.i.i.i.i.i.i.i.i.i ], [ %5, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.prol.loopexit ]
+  %i.fl = phi ptr [ %i.cg, %_ZN5Eigen8internal14aligned_mallocEm.exit..thread_crit_edge ], [ %i.ce, %._crit_edge.i.i.i.i.i.i.i.i.i ], [ null, %..thread_crit_edge ], [ %i.ce, %middle.block178 ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.prol.loopexit ]
+  %9 = phi ptr [ %i.ce, %_ZN5Eigen8internal14aligned_mallocEm.exit..thread_crit_edge ], [ %i.ce, %._crit_edge.i.i.i.i.i.i.i.i.i ], [ %i.bx, %..thread_crit_edge ], [ %i.ce, %middle.block178 ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i ], [ %i.ce, %.lr.ph.i17.i.i.i.i.i.i.i.i.i.prol.loopexit ] ; 6 uses
+  %.not104 = icmp eq i64 %.in.pre-phi, 0
   %i.fm = icmp sgt i64 %i.bp, 0
   br i1 %i.fm, label %.lr.ph, label %._crit_edge
 
@@ -495,14 +500,14 @@ _ZN5Eigen3MapINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEaSER
   %.044105.epil.init = phi i64 [ 0, %.lr.ph ], [ %i.gx, %._crit_edge.loopexit.unr-lcssa ] ; 3 uses
   %lcmp.mod193 = trunc i64 %i.bp to i1
   call void @llvm.assume(i1 %lcmp.mod193)
-  %i.fr = getelementptr inbounds nuw [4 x i8], ptr %i.fl, i64 %.044105.epil.init
+  %i.fr = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %.044105.epil.init
   %i.fs = load i32, ptr %i.fr, align 4, !tbaa !142 ; 2 uses
   %i.ft = getelementptr inbounds nuw [4 x i8], ptr %i.fp, i64 %.044105.epil.init ; 2 uses
   %i.fu = load i32, ptr %i.ft, align 4, !tbaa !142
   %i.fv = sext i32 %i.fu to i64
   %i.fw = getelementptr inbounds [4 x i8], ptr %i.fo, i64 %i.fv
   store i32 %i.fs, ptr %i.fw, align 4, !tbaa !142
-  %i.fx = getelementptr inbounds nuw [4 x i8], ptr %i.fl, i64 %.044105.epil.init
+  %i.fx = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %.044105.epil.init
   %i.fy = getelementptr inbounds nuw i8, ptr %i.fx, i64 4
   %i.fz = load i32, ptr %i.fy, align 4, !tbaa !142
   %i.ga = sub nsw i32 %i.fz, %i.fs
@@ -516,13 +521,13 @@ _ZN5Eigen3MapINS_6MatrixIiLin1ELi1ELi0ELin1ELi1EEELi0ENS_6StrideILi0ELi0EEEEaSER
   br i1 %.not104, label %_ZN5Eigen8internal28aligned_stack_memory_handlerIiED2Ev.exit, label %bb.k
 
 bb.k:                                             ; preds = %._crit_edge
-  call void @free(ptr noundef %8) #33
+  call void @free(ptr noundef %i.fl) #33
   br label %_ZN5Eigen8internal28aligned_stack_memory_handlerIiED2Ev.exit
 
 bb.l:                                             ; preds = %bb.l, %.lr.ph.new
   %.044105 = phi i64 [ 0, %.lr.ph.new ], [ %i.gx, %bb.l ] ; 4 uses
   %niter = phi i64 [ 0, %.lr.ph.new ], [ %niter.next.1, %bb.l ]
-  %i.ge = getelementptr inbounds nuw [4 x i8], ptr %i.fl, i64 %.044105
+  %i.ge = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %.044105
   %i.gf = load i32, ptr %i.ge, align 4, !tbaa !142 ; 2 uses
   %i.gg = getelementptr inbounds nuw [4 x i8], ptr %i.fp, i64 %.044105 ; 2 uses
   %i.gh = load i32, ptr %i.gg, align 4, !tbaa !142
@@ -530,14 +535,14 @@ bb.l:                                             ; preds = %bb.l, %.lr.ph.new
   %i.gj = getelementptr inbounds [4 x i8], ptr %i.fo, i64 %i.gi
   store i32 %i.gf, ptr %i.gj, align 4, !tbaa !142
   %i.gk = or disjoint i64 %.044105, 1             ; 3 uses
-  %i.gl = getelementptr inbounds nuw [4 x i8], ptr %i.fl, i64 %i.gk
+  %i.gl = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %i.gk
   %i.gm = load i32, ptr %i.gl, align 4, !tbaa !142
   %i.gn = sub nsw i32 %i.gm, %i.gf
   %i.go = load i32, ptr %i.gg, align 4, !tbaa !142
   %i.gp = sext i32 %i.go to i64
   %i.gq = getelementptr inbounds [4 x i8], ptr %i.bn, i64 %i.gp
   store i32 %i.gn, ptr %i.gq, align 4, !tbaa !142
-  %i.gr = getelementptr inbounds nuw [4 x i8], ptr %i.fl, i64 %i.gk
+  %i.gr = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %i.gk
   %i.gs = load i32, ptr %i.gr, align 4, !tbaa !142 ; 2 uses
   %i.gt = getelementptr inbounds nuw [4 x i8], ptr %i.fp, i64 %i.gk ; 2 uses
   %i.gu = load i32, ptr %i.gt, align 4, !tbaa !142
@@ -545,7 +550,7 @@ bb.l:                                             ; preds = %bb.l, %.lr.ph.new
   %i.gw = getelementptr inbounds [4 x i8], ptr %i.fo, i64 %i.gv
   store i32 %i.gs, ptr %i.gw, align 4, !tbaa !142
   %i.gx = add nuw nsw i64 %.044105, 2             ; 3 uses
-  %i.gy = getelementptr inbounds nuw [4 x i8], ptr %i.fl, i64 %i.gx
+  %i.gy = getelementptr inbounds nuw [4 x i8], ptr %9, i64 %i.gx
   %i.gz = load i32, ptr %i.gy, align 4, !tbaa !142
   %i.ha = sub nsw i32 %i.gz, %i.gs
   %i.hb = load i32, ptr %i.gt, align 4, !tbaa !142

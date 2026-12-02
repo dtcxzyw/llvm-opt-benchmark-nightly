@@ -202,22 +202,22 @@ bb.am:                                            ; preds = %bb.al, %bb.ak
   %i.hl = icmp eq i32 %i.hk, 0
   %i.hm = lshr i32 %i.hj, 1
   %i.hn = add i32 %i.hh, %i.hm
-  %i.ho = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.hn) ; 2 uses
+  %i.ho = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.hn) ; 3 uses
   %i.hp = getelementptr i8, ptr %i.hi, i64 %indvars.iv.i ; 3 uses
   br i1 %i.hl, label %bb.an, label %bb.ao
 
 bb.an:                                            ; preds = %.lr.ph.i
   %i.hq = lshr i8 %i.ho, 4                        ; 2 uses
-  %i.hr = or disjoint i8 %i.hq, 48                ; 2 uses
+  %i.hr = or disjoint i8 %i.hq, 48
   store i8 %i.hr, ptr %i.hp, align 1
-  %i.hs = icmp samesign ugt i8 %i.hr, 57
+  %i.hs = icmp ugt i8 %i.ho, -97
   br i1 %i.hs, label %.sink.split.i, label %bb.ap
 
 bb.ao:                                            ; preds = %.lr.ph.i
-  %i.ht = and i8 %i.ho, 15                        ; 2 uses
-  %i.hu = or disjoint i8 %i.ht, 48                ; 2 uses
+  %i.ht = and i8 %i.ho, 15                        ; 3 uses
+  %i.hu = or disjoint i8 %i.ht, 48
   store i8 %i.hu, ptr %i.hp, align 1
-  %i.hv = icmp samesign ugt i8 %i.hu, 57
+  %i.hv = icmp samesign ugt i8 %i.ht, 9
   br i1 %i.hv, label %.sink.split.i, label %bb.ap
 
 .sink.split.i:                                    ; preds = %bb.ao, %bb.an
@@ -291,22 +291,22 @@ bb.as:                                            ; preds = %bb.ar
   %i.iz = icmp eq i32 %i.iy, 0
   %i.ja = lshr i32 %i.ix, 1
   %i.jb = add i32 %i.iv, %i.ja
-  %i.jc = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.jb) ; 2 uses
+  %i.jc = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.jb) ; 3 uses
   %i.jd = getelementptr i8, ptr %i.iw, i64 %indvars.iv.i409 ; 3 uses
   br i1 %i.iz, label %bb.at, label %bb.au
 
 bb.at:                                            ; preds = %.lr.ph.i408
   %i.je = lshr i8 %i.jc, 4                        ; 2 uses
-  %i.jf = or disjoint i8 %i.je, 48                ; 2 uses
+  %i.jf = or disjoint i8 %i.je, 48
   store i8 %i.jf, ptr %i.jd, align 1
-  %i.jg = icmp samesign ugt i8 %i.jf, 57
+  %i.jg = icmp ugt i8 %i.jc, -97
   br i1 %i.jg, label %.sink.split.i414, label %bb.av
 
 bb.au:                                            ; preds = %.lr.ph.i408
-  %i.jh = and i8 %i.jc, 15                        ; 2 uses
-  %i.ji = or disjoint i8 %i.jh, 48                ; 2 uses
+  %i.jh = and i8 %i.jc, 15                        ; 3 uses
+  %i.ji = or disjoint i8 %i.jh, 48
   store i8 %i.ji, ptr %i.jd, align 1
-  %i.jj = icmp samesign ugt i8 %i.ji, 57
+  %i.jj = icmp samesign ugt i8 %i.jh, 9
   br i1 %i.jj, label %.sink.split.i414, label %bb.av
 
 .sink.split.i414:                                 ; preds = %bb.au, %bb.at
@@ -377,22 +377,22 @@ bb.az:                                            ; preds = %bb.ay
   %i.kn = icmp eq i32 %i.km, 0
   %i.ko = lshr i32 %i.kl, 1
   %i.kp = add i32 %i.kj, %i.ko
-  %i.kq = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.kp) ; 2 uses
+  %i.kq = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.kp) ; 3 uses
   %i.kr = getelementptr i8, ptr %i.kk, i64 %indvars.iv.i422 ; 3 uses
   br i1 %i.kn, label %bb.ba, label %bb.bb
 
 bb.ba:                                            ; preds = %.lr.ph.i421
   %i.ks = lshr i8 %i.kq, 4                        ; 2 uses
-  %i.kt = or disjoint i8 %i.ks, 48                ; 2 uses
+  %i.kt = or disjoint i8 %i.ks, 48
   store i8 %i.kt, ptr %i.kr, align 1
-  %i.ku = icmp samesign ugt i8 %i.kt, 57
+  %i.ku = icmp ugt i8 %i.kq, -97
   br i1 %i.ku, label %.sink.split.i427, label %bb.bc
 
 bb.bb:                                            ; preds = %.lr.ph.i421
-  %i.kv = and i8 %i.kq, 15                        ; 2 uses
-  %i.kw = or disjoint i8 %i.kv, 48                ; 2 uses
+  %i.kv = and i8 %i.kq, 15                        ; 3 uses
+  %i.kw = or disjoint i8 %i.kv, 48
   store i8 %i.kw, ptr %i.kr, align 1
-  %i.kx = icmp samesign ugt i8 %i.kw, 57
+  %i.kx = icmp samesign ugt i8 %i.kv, 9
   br i1 %i.kx, label %.sink.split.i427, label %bb.bc
 
 .sink.split.i427:                                 ; preds = %bb.bb, %bb.ba
@@ -486,22 +486,22 @@ bb.bi:                                            ; preds = %bb.bh
   %i.ms = icmp eq i32 %i.mr, 0
   %i.mt = lshr i32 %i.mq, 1
   %i.mu = add i32 %i.mo, %i.mt
-  %i.mv = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.mu) ; 2 uses
+  %i.mv = tail call zeroext i8 @tvb_get_uint8(ptr noundef %2, i32 noundef %i.mu) ; 3 uses
   %i.mw = getelementptr i8, ptr %i.mp, i64 %indvars.iv.i435 ; 3 uses
   br i1 %i.ms, label %bb.bj, label %bb.bk
 
 bb.bj:                                            ; preds = %.lr.ph.i434
   %i.mx = lshr i8 %i.mv, 4                        ; 2 uses
-  %i.my = or disjoint i8 %i.mx, 48                ; 2 uses
+  %i.my = or disjoint i8 %i.mx, 48
   store i8 %i.my, ptr %i.mw, align 1
-  %i.mz = icmp samesign ugt i8 %i.my, 57
+  %i.mz = icmp ugt i8 %i.mv, -97
   br i1 %i.mz, label %.sink.split.i440, label %bb.bl
 
 bb.bk:                                            ; preds = %.lr.ph.i434
-  %i.na = and i8 %i.mv, 15                        ; 2 uses
-  %i.nb = or disjoint i8 %i.na, 48                ; 2 uses
+  %i.na = and i8 %i.mv, 15                        ; 3 uses
+  %i.nb = or disjoint i8 %i.na, 48
   store i8 %i.nb, ptr %i.mw, align 1
-  %i.nc = icmp samesign ugt i8 %i.nb, 57
+  %i.nc = icmp samesign ugt i8 %i.na, 9
   br i1 %i.nc, label %.sink.split.i440, label %bb.bl
 
 .sink.split.i440:                                 ; preds = %bb.bk, %bb.bj

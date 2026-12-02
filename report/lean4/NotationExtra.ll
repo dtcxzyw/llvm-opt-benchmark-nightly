@@ -204,12 +204,12 @@ bb.be:                                            ; preds = %bb.bd
 lean_nat_lt.exit353:                              ; preds = %lean_dec_ref_known.exit, %bb.bc, %bb.bd, %bb.be
   %i.cf = getelementptr i8, ptr %i.bm, i64 8
   %.val362 = load i64, ptr %i.cf, align 8, !tbaa !18 ; 3 uses
-  %i.cg = shl i64 %.val362, 1                     ; 2 uses
-  %3 = or disjoint i64 %i.cg, 1                   ; 2 uses
-  %i.ch = icmp ult i64 %3, 17
+  %i.cg = shl i64 %.val362, 1                     ; 3 uses
+  %i.ch = icmp ult i64 %i.cg, 16
   br i1 %i.ch, label %lean_nat_lt.exit357, label %lean_inc.exit305
 
 lean_inc.exit305:                                 ; preds = %lean_nat_lt.exit353
+  %3 = or disjoint i64 %i.cg, 1
   %i.ci = inttoptr i64 %3 to ptr
   %i.cj = and i64 %.val362, 9223372036854775806
   %i.ck = or disjoint i64 %i.cj, 1

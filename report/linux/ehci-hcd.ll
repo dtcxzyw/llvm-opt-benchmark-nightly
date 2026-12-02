@@ -205,16 +205,14 @@ define internal void @ehci_endpoint_reset(ptr noundef %0, ptr nofree noundef rea
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 584        ; 2 uses
   %i.b = getelementptr i8, ptr %1, i64 3
-  %.val = load i8, ptr %i.b, align 1              ; 2 uses
-  %i.c = and i8 %.val, 3
-  %2 = zext i8 %.val to i32
+  %.val = load i8, ptr %i.b, align 1
+  %i.c = and i8 %.val, 3                          ; 2 uses
   %i.d = getelementptr i8, ptr %1, i64 2
   %.val31 = load i8, ptr %i.d, align 1            ; 2 uses
   %i.e = and i8 %.val31, 15
   %i.f = zext nneg i8 %i.e to i32
   %i.g = icmp sgt i8 %.val31, -1
-  %3 = or i32 %2, -4
-  %or.cond = icmp samesign ult i32 %3, -2
+  %or.cond = icmp samesign ult i8 %i.c, 2
   br i1 %or.cond, label %bb.l, label %bb.b
 
 bb.b:                                             ; preds = %bb.a

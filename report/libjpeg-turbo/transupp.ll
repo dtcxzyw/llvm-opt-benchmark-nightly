@@ -205,7 +205,7 @@ scalar.ph:                                        ; preds = %vector.memcheck, %s
   %i.bx = getelementptr inbounds nuw i8, ptr %.070.us.us.us, i64 8
   store i16 %i.bw, ptr %i.br, align 2, !tbaa !23
   %i.by = add nuw nsw i32 %.06068.us.us.us, 4
-  %i.bz = icmp ult i32 %.06068.us.us.us, 60
+  %i.bz = icmp samesign ult i32 %.06068.us.us.us, 60
   br i1 %i.bz, label %scalar.ph, label %middle.block, !llvm.loop !230
 
 middle.block:                                     ; preds = %vector.body, %scalar.ph
@@ -313,7 +313,7 @@ scalar.ph224:                                     ; preds = %vector.memcheck225,
   %i.dk = getelementptr inbounds nuw i8, ptr %.070.us.us, i64 8
   store i16 %i.dj, ptr %i.de, align 2, !tbaa !23
   %i.dl = add nuw nsw i32 %.06068.us.us, 4
-  %i.dm = icmp ult i32 %.06068.us.us, 60
+  %i.dm = icmp samesign ult i32 %.06068.us.us, 60
   br i1 %i.dm, label %scalar.ph224, label %middle.block255, !llvm.loop !234
 
 middle.block255:                                  ; preds = %vector.body242, %scalar.ph224

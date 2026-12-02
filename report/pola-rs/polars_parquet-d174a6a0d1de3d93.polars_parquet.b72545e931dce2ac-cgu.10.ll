@@ -205,82 +205,82 @@ bb.d:                                             ; preds = %bb.n
   br i1 %.not32, label %._crit_edge, label %.lr.ph31, !dbg !34756
 
 .preheader:                                       ; preds = %bb.n, %.preheader.preheader
-  %.sroa.012.029 = phi i64 [ 0, %.preheader.preheader ], [ %i.ae, %bb.n ] ; 6 uses
-  %5 = or disjoint i64 %.sroa.012.029, 1, !dbg !34757 ; 2 uses
-  %i.o = add nuw nsw i64 %.sroa.012.029, 11, !dbg !34758 ; 2 uses
+  %.sroa.012.029 = phi i64 [ 0, %.preheader.preheader ], [ %i.ae, %bb.n ] ; 7 uses
+  %i.o = add nuw nsw i64 %.sroa.012.029, 11, !dbg !34757 ; 2 uses
   %i.p = icmp samesign ult i64 %.sroa.012.029, 245, !dbg !34750
   br i1 %i.p, label %bb.k, label %bb.j, !dbg !34750
 
 ._crit_edge:                                      ; preds = %bb.h, %bb.d
-  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 2860, !dbg !34759
-  store float f0x405D6754, ptr %i.q, align 4, !dbg !34759
-  ret void, !dbg !34760
+  %i.q = getelementptr inbounds nuw i8, ptr %0, i64 2860, !dbg !34758
+  store float f0x405D6754, ptr %i.q, align 4, !dbg !34758
+  ret void, !dbg !34759
 
 .lr.ph31:                                         ; preds = %bb.d, %bb.h
   %.sroa.014.030 = phi i64 [ %i.r, %bb.h ], [ 0, %bb.d ] ; 5 uses
-  %i.r = add nuw nsw i64 %.sroa.014.030, 1, !dbg !34761 ; 2 uses
-  %i.s = add nuw nsw i64 %.sroa.014.030, 20, !dbg !34762 ; 2 uses
-  %i.t = icmp samesign ult i64 %.sroa.014.030, 236, !dbg !34763
-  br i1 %i.t, label %bb.g, label %bb.e, !dbg !34763
+  %i.r = add nuw nsw i64 %.sroa.014.030, 1, !dbg !34760 ; 2 uses
+  %i.s = add nuw nsw i64 %.sroa.014.030, 20, !dbg !34761 ; 2 uses
+  %i.t = icmp samesign ult i64 %.sroa.014.030, 236, !dbg !34762
+  br i1 %i.t, label %bb.g, label %bb.e, !dbg !34762
 
 bb.e:                                             ; preds = %.lr.ph31
-  %i.u = uitofp nneg i64 %i.s to float, !dbg !34764
-  %i.v = tail call float @llvm.log2.f32(float %i.u), !dbg !34765
-  br label %bb.f, !dbg !34766
+  %i.u = uitofp nneg i64 %i.s to float, !dbg !34763
+  %i.v = tail call float @llvm.log2.f32(float %i.u), !dbg !34764
+  br label %bb.f, !dbg !34765
 
 bb.f:                                             ; preds = %bb.g, %bb.e
-  %.sroa.09.0 = phi float [ %i.x, %bb.g ], [ %i.v, %bb.e ], !dbg !34767
-  %exitcond37.not = icmp eq i64 %.sroa.014.030, %.val23, !dbg !34768
-  br i1 %exitcond37.not, label %bb.i, label %bb.h, !dbg !34768
+  %.sroa.09.0 = phi float [ %i.x, %bb.g ], [ %i.v, %bb.e ], !dbg !34766
+  %exitcond37.not = icmp eq i64 %.sroa.014.030, %.val23, !dbg !34767
+  br i1 %exitcond37.not, label %bb.i, label %bb.h, !dbg !34767
 
 bb.g:                                             ; preds = %.lr.ph31
-  %i.w = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsk4ZPsEfLtLH_6brotli3enc11log_table_86logs_8, i64 %i.s, !dbg !34769
-  %i.x = load float, ptr %i.w, align 4, !dbg !34769, !noundef !665
-  br label %bb.f, !dbg !34766
+  %i.w = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsk4ZPsEfLtLH_6brotli3enc11log_table_86logs_8, i64 %i.s, !dbg !34768
+  %i.x = load float, ptr %i.w, align 4, !dbg !34768, !noundef !665
+  br label %bb.f, !dbg !34765
 
 bb.h:                                             ; preds = %bb.f
-  %i.y = getelementptr inbounds nuw [4 x i8], ptr %.val, i64 %.sroa.014.030, !dbg !34768
-  store float %.sroa.09.0, ptr %i.y, align 4, !dbg !34768
+  %i.y = getelementptr inbounds nuw [4 x i8], ptr %.val, i64 %.sroa.014.030, !dbg !34767
+  store float %.sroa.09.0, ptr %i.y, align 4, !dbg !34767
   %exitcond38.not = icmp eq i64 %i.r, %i.n, !dbg !34755
   br i1 %exitcond38.not, label %._crit_edge, label %.lr.ph31, !dbg !34756
 
 bb.i:                                             ; preds = %bb.f
-  tail call void @_RNvNtCscgRAwXFJnXP_4core9panicking18panic_bounds_check(i64 noundef %.val23, i64 noundef %.val23, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @422) #18, !dbg !34768
-  unreachable, !dbg !34768
+  tail call void @_RNvNtCscgRAwXFJnXP_4core9panicking18panic_bounds_check(i64 noundef %.val23, i64 noundef %.val23, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @422) #18, !dbg !34767
+  unreachable, !dbg !34767
 
 bb.j:                                             ; preds = %.preheader
-  %i.z = uitofp nneg i64 %i.o to float, !dbg !34770
-  %i.aa = tail call float @llvm.log2.f32(float %i.z), !dbg !34771
-  br label %.preheader.1, !dbg !34772
+  %i.z = uitofp nneg i64 %i.o to float, !dbg !34769
+  %i.aa = tail call float @llvm.log2.f32(float %i.z), !dbg !34770
+  br label %.preheader.1, !dbg !34771
 
 bb.k:                                             ; preds = %.preheader
-  %i.ab = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsk4ZPsEfLtLH_6brotli3enc11log_table_86logs_8, i64 %i.o, !dbg !34773
-  %i.ac = load float, ptr %i.ab, align 4, !dbg !34773, !noundef !665
-  br label %.preheader.1, !dbg !34772
+  %i.ab = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsk4ZPsEfLtLH_6brotli3enc11log_table_86logs_8, i64 %i.o, !dbg !34772
+  %i.ac = load float, ptr %i.ab, align 4, !dbg !34772, !noundef !665
+  br label %.preheader.1, !dbg !34771
 
 .preheader.1:                                     ; preds = %bb.j, %bb.k
-  %.sroa.06.0 = phi float [ %i.ac, %bb.k ], [ %i.aa, %bb.j ], !dbg !34774
-  %i.ad = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.sroa.012.029, !dbg !34775
-  store float %.sroa.06.0, ptr %i.ad, align 8, !dbg !34775
-  %i.ae = add nuw nsw i64 %.sroa.012.029, 2, !dbg !34757 ; 2 uses
-  %i.af = add nuw nsw i64 %.sroa.012.029, 12, !dbg !34758 ; 2 uses
-  %i.ag = icmp samesign ult i64 %5, 245, !dbg !34750
+  %.sroa.06.0 = phi float [ %i.ac, %bb.k ], [ %i.aa, %bb.j ], !dbg !34773
+  %i.ad = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.sroa.012.029, !dbg !34774
+  store float %.sroa.06.0, ptr %i.ad, align 8, !dbg !34774
+  %i.ae = add nuw nsw i64 %.sroa.012.029, 2, !dbg !34775 ; 2 uses
+  %i.af = add nuw nsw i64 %.sroa.012.029, 12, !dbg !34757 ; 2 uses
+  %i.ag = icmp samesign ult i64 %.sroa.012.029, 244, !dbg !34750
   br i1 %i.ag, label %bb.m, label %bb.l, !dbg !34750
 
 bb.l:                                             ; preds = %.preheader.1
-  %i.ah = uitofp nneg i64 %i.af to float, !dbg !34770
-  %i.ai = tail call float @llvm.log2.f32(float %i.ah), !dbg !34771
-  br label %bb.n, !dbg !34772
+  %i.ah = uitofp nneg i64 %i.af to float, !dbg !34769
+  %i.ai = tail call float @llvm.log2.f32(float %i.ah), !dbg !34770
+  br label %bb.n, !dbg !34771
 
 bb.m:                                             ; preds = %.preheader.1
-  %i.aj = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsk4ZPsEfLtLH_6brotli3enc11log_table_86logs_8, i64 %i.af, !dbg !34773
-  %i.ak = load float, ptr %i.aj, align 4, !dbg !34773, !noundef !665
-  br label %bb.n, !dbg !34772
+  %i.aj = getelementptr inbounds nuw [4 x i8], ptr @_RNvNtNtCsk4ZPsEfLtLH_6brotli3enc11log_table_86logs_8, i64 %i.af, !dbg !34772
+  %i.ak = load float, ptr %i.aj, align 4, !dbg !34772, !noundef !665
+  br label %bb.n, !dbg !34771
 
 bb.n:                                             ; preds = %bb.m, %bb.l
-  %.sroa.06.0.1 = phi float [ %i.ak, %bb.m ], [ %i.ai, %bb.l ], !dbg !34774
-  %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %5, !dbg !34775
-  store float %.sroa.06.0.1, ptr %i.al, align 4, !dbg !34775
+  %.sroa.06.0.1 = phi float [ %i.ak, %bb.m ], [ %i.ai, %bb.l ], !dbg !34773
+  %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.sroa.012.029, !dbg !34774
+  %5 = getelementptr inbounds nuw i8, ptr %i.al, i64 4, !dbg !34774
+  store float %.sroa.06.0.1, ptr %5, align 4, !dbg !34774
   %exitcond36.not.1 = icmp eq i64 %i.ae, 704, !dbg !34776
   br i1 %exitcond36.not.1, label %bb.d, label %.preheader, !dbg !34777
 
@@ -683,10 +683,10 @@ begin_hunk_1_@llvm.vector.reduce.fmin.v4f32
 !34695 = distinct !DILexicalBlock(scope: !34686, file: !892, line: 241, column: 9)
 !34696 = distinct !DILexicalBlock(scope: !34680, file: !892, line: 249, column: 9)
 !34697 = distinct !DILexicalBlock(scope: !34688, file: !702, line: 782, column: 13)
-!34698 = distinct !DILexicalBlock(scope: !34688, file: !702, line: 782, column: 13)
-!34699 = distinct !DISubprogram(name: "wrapping_add", linkageName: "_RNvMs7_NtCscgRAwXFJnXP_4core3numy12wrapping_add", scope: !717, file: !678, line: 2510, type: !666, scopeLine: 2510, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !665)
-!34700 = distinct !DILexicalBlock(scope: !34696, file: !892, line: 249, column: 9)
-!34701 = distinct !DISubprogram(name: "log2", linkageName: "_RNvMNtCsh8eZTKRCwoO_3std3f32f4log2", scope: !832, file: !830, line: 541, type: !666, scopeLine: 541, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !665)
+!34698 = distinct !DISubprogram(name: "wrapping_add", linkageName: "_RNvMs7_NtCscgRAwXFJnXP_4core3numy12wrapping_add", scope: !717, file: !678, line: 2510, type: !666, scopeLine: 2510, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !665)
+!34699 = distinct !DILexicalBlock(scope: !34696, file: !892, line: 249, column: 9)
+!34700 = distinct !DISubprogram(name: "log2", linkageName: "_RNvMNtCsh8eZTKRCwoO_3std3f32f4log2", scope: !832, file: !830, line: 541, type: !666, scopeLine: 541, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !665)
+!34701 = distinct !DILexicalBlock(scope: !34688, file: !702, line: 782, column: 13)
 !34702 = !{i64 -5488845179531262341}
 !34703 = !DILexicalBlockFile(scope: !34681, file: !708, discriminator: 2)
 !34704 = !DILocation(line: 238, column: 31, scope: !34680)
@@ -705,25 +705,25 @@ begin_hunk_1_@llvm.vector.reduce.fmin.v4f32
 !34717 = !DILocation(line: 249, column: 18, scope: !34716)
 !34718 = !DILocation(line: 866, column: 14, scope: !34715, inlinedAt: !34717)
 !34719 = !DILocation(line: 781, column: 12, scope: !34714, inlinedAt: !34718)
-!34720 = !DILexicalBlockFile(scope: !34694, file: !702, discriminator: 2)
-!34721 = !DILexicalBlockFile(scope: !34697, file: !702, discriminator: 2)
-!34722 = !DILexicalBlockFile(scope: !34687, file: !702, discriminator: 2)
-!34723 = !DILexicalBlockFile(scope: !34690, file: !892, discriminator: 2)
-!34724 = !DILocation(line: 246, column: 18, scope: !34723)
-!34725 = !DILocation(line: 866, column: 14, scope: !34722, inlinedAt: !34724)
-!34726 = !DILocation(line: 784, column: 35, scope: !34721, inlinedAt: !34725)
-!34727 = !DILocation(line: 214, column: 28, scope: !34720, inlinedAt: !34726)
-!34728 = !DILexicalBlockFile(scope: !34694, file: !702, discriminator: 4)
-!34729 = !DILexicalBlockFile(scope: !34698, file: !702, discriminator: 4)
-!34730 = !DILocation(line: 784, column: 35, scope: !34729, inlinedAt: !34718)
-!34731 = !DILocation(line: 214, column: 28, scope: !34728, inlinedAt: !34730)
-!34732 = !DILocation(line: 250, column: 45, scope: !34700)
-!34733 = !DILocation(line: 250, column: 28, scope: !34700)
-!34734 = !DILexicalBlockFile(scope: !34689, file: !828, discriminator: 4)
-!34735 = !DILocation(line: 23, column: 20, scope: !34734, inlinedAt: !34733)
-!34736 = !DILocation(line: 23, column: 20, scope: !34689, inlinedAt: !34711)
+!34720 = !DILexicalBlockFile(scope: !34694, file: !702, discriminator: 4)
+!34721 = !DILexicalBlockFile(scope: !34697, file: !702, discriminator: 4)
+!34722 = !DILocation(line: 784, column: 35, scope: !34721, inlinedAt: !34718)
+!34723 = !DILocation(line: 214, column: 28, scope: !34720, inlinedAt: !34722)
+!34724 = !DILocation(line: 250, column: 45, scope: !34699)
+!34725 = !DILocation(line: 250, column: 28, scope: !34699)
+!34726 = !DILexicalBlockFile(scope: !34689, file: !828, discriminator: 4)
+!34727 = !DILocation(line: 23, column: 20, scope: !34726, inlinedAt: !34725)
+!34728 = !DILocation(line: 23, column: 20, scope: !34689, inlinedAt: !34711)
+!34729 = !DILexicalBlockFile(scope: !34694, file: !702, discriminator: 2)
+!34730 = !DILexicalBlockFile(scope: !34701, file: !702, discriminator: 2)
+!34731 = !DILexicalBlockFile(scope: !34687, file: !702, discriminator: 2)
+!34732 = !DILexicalBlockFile(scope: !34690, file: !892, discriminator: 2)
+!34733 = !DILocation(line: 246, column: 18, scope: !34732)
+!34734 = !DILocation(line: 866, column: 14, scope: !34731, inlinedAt: !34733)
+!34735 = !DILocation(line: 784, column: 35, scope: !34730, inlinedAt: !34734)
+!34736 = !DILocation(line: 214, column: 28, scope: !34729, inlinedAt: !34735)
 !34737 = !DILexicalBlockFile(scope: !34688, file: !702, discriminator: 2)
-!34738 = !DILocation(line: 781, column: 12, scope: !34737, inlinedAt: !34725)
+!34738 = !DILocation(line: 781, column: 12, scope: !34737, inlinedAt: !34734)
 !34739 = !DILocation(line: 228, column: 29, scope: !34674)
 !34740 = !DILocation(line: 228, column: 49, scope: !34674)
 !34741 = !DILocation(line: 230, column: 41, scope: !34676)
@@ -742,27 +742,27 @@ begin_hunk_1_@llvm.vector.reduce.fmin.v4f32
 !34754 = !DILocation(line: 249, column: 26, scope: !34680)
 !34755 = !DILocation(line: 1917, column: 50, scope: !34685, inlinedAt: !34719)
 !34756 = !DILocation(line: 781, column: 12, scope: !34688, inlinedAt: !34718)
-!34757 = !DILocation(line: 898, column: 17, scope: !34692, inlinedAt: !34727)
-!34758 = !DILocation(line: 247, column: 36, scope: !34691)
-!34759 = !DILocation(line: 252, column: 9, scope: !34680)
-!34760 = !DILocation(line: 253, column: 6, scope: !34674)
-!34761 = !DILocation(line: 898, column: 17, scope: !34692, inlinedAt: !34731)
-!34762 = !DILocation(line: 2511, column: 13, scope: !34699, inlinedAt: !34732)
-!34763 = !DILocation(line: 20, column: 8, scope: !34689, inlinedAt: !34733)
-!34764 = !DILocation(line: 23, column: 9, scope: !34689, inlinedAt: !34733)
-!34765 = !DILocation(line: 542, column: 9, scope: !34701, inlinedAt: !34735)
-!34766 = !DILocation(line: 20, column: 5, scope: !34689, inlinedAt: !34733)
-!34767 = !DILocation(line: 0, scope: !34689, inlinedAt: !34733)
-!34768 = !DILocation(line: 250, column: 13, scope: !34700)
-!34769 = !DILocation(line: 21, column: 9, scope: !34689, inlinedAt: !34733)
-!34770 = !DILocation(line: 23, column: 9, scope: !34689, inlinedAt: !34711)
-!34771 = !DILocation(line: 542, column: 9, scope: !34701, inlinedAt: !34736)
-!34772 = !DILocation(line: 20, column: 5, scope: !34689, inlinedAt: !34711)
-!34773 = !DILocation(line: 21, column: 9, scope: !34689, inlinedAt: !34711)
-!34774 = !DILocation(line: 0, scope: !34689, inlinedAt: !34711)
-!34775 = !DILocation(line: 247, column: 13, scope: !34691)
+!34757 = !DILocation(line: 247, column: 36, scope: !34691)
+!34758 = !DILocation(line: 252, column: 9, scope: !34680)
+!34759 = !DILocation(line: 253, column: 6, scope: !34674)
+!34760 = !DILocation(line: 898, column: 17, scope: !34692, inlinedAt: !34723)
+!34761 = !DILocation(line: 2511, column: 13, scope: !34698, inlinedAt: !34724)
+!34762 = !DILocation(line: 20, column: 8, scope: !34689, inlinedAt: !34725)
+!34763 = !DILocation(line: 23, column: 9, scope: !34689, inlinedAt: !34725)
+!34764 = !DILocation(line: 542, column: 9, scope: !34700, inlinedAt: !34727)
+!34765 = !DILocation(line: 20, column: 5, scope: !34689, inlinedAt: !34725)
+!34766 = !DILocation(line: 0, scope: !34689, inlinedAt: !34725)
+!34767 = !DILocation(line: 250, column: 13, scope: !34699)
+!34768 = !DILocation(line: 21, column: 9, scope: !34689, inlinedAt: !34725)
+!34769 = !DILocation(line: 23, column: 9, scope: !34689, inlinedAt: !34711)
+!34770 = !DILocation(line: 542, column: 9, scope: !34700, inlinedAt: !34728)
+!34771 = !DILocation(line: 20, column: 5, scope: !34689, inlinedAt: !34711)
+!34772 = !DILocation(line: 21, column: 9, scope: !34689, inlinedAt: !34711)
+!34773 = !DILocation(line: 0, scope: !34689, inlinedAt: !34711)
+!34774 = !DILocation(line: 247, column: 13, scope: !34691)
+!34775 = !DILocation(line: 898, column: 17, scope: !34692, inlinedAt: !34736)
 !34776 = !DILocation(line: 1917, column: 50, scope: !34685, inlinedAt: !34738)
-!34777 = !DILocation(line: 781, column: 12, scope: !34688, inlinedAt: !34725)
+!34777 = !DILocation(line: 781, column: 12, scope: !34688, inlinedAt: !34734)
 !34778 = !DILocation(line: 242, column: 13, scope: !34695)
 !34779 = !DILocation(line: 243, column: 13, scope: !34695)
 !34780 = !DILocation(line: 244, column: 30, scope: !34695)
