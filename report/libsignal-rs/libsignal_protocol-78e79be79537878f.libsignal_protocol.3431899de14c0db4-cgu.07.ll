@@ -205,10 +205,10 @@ bb.a:
   store ptr %i.y, ptr %i.v, align 8, !noalias !687
   %i.af = getelementptr inbounds nuw i8, ptr %i.q, i64 8 ; 2 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %i.q, i64 16
-  %i.ah = getelementptr inbounds nuw i8, ptr %i.x, i64 24 ; 5 uses
-  %i.ai = getelementptr inbounds nuw i8, ptr %i.h, i64 8
-  %i.aj = getelementptr inbounds nuw i8, ptr %i.h, i64 16
-  %i.ak = getelementptr inbounds nuw i8, ptr %i.g, i64 24
+  %i.ah = getelementptr inbounds nuw i8, ptr %i.h, i64 8
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.h, i64 16
+  %i.aj = getelementptr inbounds nuw i8, ptr %i.g, i64 24
+  %i.ak = getelementptr inbounds nuw i8, ptr %i.x, i64 24 ; 5 uses
   %.sroa.412.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 8
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   %i.al = getelementptr inbounds nuw i8, ptr %i.i, i64 24
@@ -611,9 +611,8 @@ bb.aw:                                            ; preds = %bb.av
   br i1 %or.cond.not.i.i.i, label %bb.az, label %bb.ay
 
 bb.ax:                                            ; preds = %bb.av
-  %3 = and i64 %i.dg, 1
-  %or.cond3.not.i.i.i = icmp eq i64 %3, 0
-  br i1 %or.cond3.not.i.i.i, label %bb.bi, label %bb.bj
+  %3 = trunc i64 %i.dg to i1
+  br i1 %3, label %bb.bj, label %bb.bi
 
 bb.ay:                                            ; preds = %bb.aw
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !715
@@ -624,7 +623,7 @@ bb.ay:                                            ; preds = %bb.aw
           to label %bb.ba unwind label %bb.bg, !noalias !716 ; 2 uses
 
 bb.az:                                            ; preds = %bb.aw
-  %i.di = invoke noundef align 8 ptr @_RINvNtNtCs43OB2dM8s8d_5prost8encoding6string5mergeQRShECs4tP8yUXWbFU_18libsignal_protocol(i8 noundef range(i8 0, 6) %.sroa.11.8.extract.trunc.i, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ah, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.v, i32 noundef 100)
+  %i.di = invoke noundef align 8 ptr @_RINvNtNtCs43OB2dM8s8d_5prost8encoding6string5mergeQRShECs4tP8yUXWbFU_18libsignal_protocol(i8 noundef range(i8 0, 6) %.sroa.11.8.extract.trunc.i, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ak, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.v, i32 noundef 100)
           to label %_RINvMs3_NtNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto13sealed_sender18sender_certificate11certificateNtB6_10SenderUuid5mergeQRShEBe_.exit.i.i unwind label %.body.thread32.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ba:                                            ; preds = %bb.ay
@@ -667,7 +666,7 @@ bb.be:                                            ; preds = %bb.ba
 
 bb.bf:                                            ; preds = %bb.be
   store i64 0, ptr %i.ad, align 8, !alias.scope !713
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.517.i.i.i, i64 24, i1 false), !noalias !717
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ak, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.517.i.i.i, i64 24, i1 false), !noalias !717
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.517.i.i.i), !noalias !715
   br label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNCINvMs3_NtNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto13sealed_sender18sender_certificate11certificateNtBK_10SenderUuid5mergeQRShE0EBS_.exit.i.i.i
 
@@ -681,7 +680,7 @@ _RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNCINvMs3_NtNtNtNtCs4tP8yUXWbFU_18libsign
   %.sroa.523.sink.i.i.i = phi ptr [ %.sroa.523.i.i.i, %.thread41.i.i.i ], [ %.sroa.517.i.i.i, %.thread.i24.i.i ]
   %.pn29.pn.ph.i.i.i = phi { ptr, i32 } [ %i.ds, %.thread41.i.i.i ], [ %i.dl, %.thread.i24.i.i ]
   store i64 %.sink.i.i.i, ptr %i.ad, align 8, !alias.scope !713
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.523.sink.i.i.i, i64 24, i1 false), !noalias !717
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ak, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.523.sink.i.i.i, i64 24, i1 false), !noalias !717
   br label %.body.thread
 
 bb.bg:                                            ; preds = %bb.ay
@@ -699,18 +698,18 @@ bb.bh:                                            ; preds = %bb.bq, %bb.bg
 bb.bi:                                            ; preds = %bb.ax
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !715
   store i64 0, ptr %i.h, align 8, !noalias !715
-  store ptr inttoptr (i64 1 to ptr), ptr %i.ai, align 8, !noalias !715
-  store i64 0, ptr %i.aj, align 8, !noalias !715
+  store ptr inttoptr (i64 1 to ptr), ptr %i.ah, align 8, !noalias !715
+  store i64 0, ptr %i.ai, align 8, !noalias !715
   %i.do = invoke noundef align 8 ptr @_RINvNtNtCs43OB2dM8s8d_5prost8encoding5bytes5mergeINtNtCs6i54tJFfzR_5alloc3vec3VechEQRShECs4tP8yUXWbFU_18libsignal_protocol(i8 noundef range(i8 0, 6) %.sroa.11.8.extract.trunc.i, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.h, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.v, i32 noundef 100)
           to label %bb.bk unwind label %bb.bq, !noalias !716 ; 2 uses
 
 bb.bj:                                            ; preds = %bb.ax
-  %i.dp = invoke noundef align 8 ptr @_RINvNtNtCs43OB2dM8s8d_5prost8encoding5bytes5mergeINtNtCs6i54tJFfzR_5alloc3vec3VechEQRShECs4tP8yUXWbFU_18libsignal_protocol(i8 noundef range(i8 0, 6) %.sroa.11.8.extract.trunc.i, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ah, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.v, i32 noundef 100)
+  %i.dp = invoke noundef align 8 ptr @_RINvNtNtCs43OB2dM8s8d_5prost8encoding5bytes5mergeINtNtCs6i54tJFfzR_5alloc3vec3VechEQRShECs4tP8yUXWbFU_18libsignal_protocol(i8 noundef range(i8 0, 6) %.sroa.11.8.extract.trunc.i, ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.ak, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.v, i32 noundef 100)
           to label %_RINvMs3_NtNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto13sealed_sender18sender_certificate11certificateNtB6_10SenderUuid5mergeQRShEBe_.exit.i.i unwind label %.body.thread32.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.bk:                                            ; preds = %bb.bi
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g), !noalias !715
-  store ptr %i.ad, ptr %i.ak, align 8, !noalias !715
+  store ptr %i.ad, ptr %i.aj, align 8, !noalias !715
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.g, ptr noundef nonnull align 8 dereferenceable(24) %i.h, i64 24, i1 false), !noalias !715
   %.not26.i.i.i = icmp eq ptr %i.do, null
   br i1 %.not26.i.i.i, label %bb.bo, label %bb.bl
@@ -748,7 +747,7 @@ bb.bo:                                            ; preds = %bb.bk
 
 bb.bp:                                            ; preds = %bb.bo
   store i64 1, ptr %i.ad, align 8, !alias.scope !713
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ah, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.523.i.i.i, i64 24, i1 false), !noalias !717
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ak, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.523.i.i.i, i64 24, i1 false), !noalias !717
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.523.i.i.i), !noalias !715
   br label %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNCINvMs3_NtNtNtNtCs4tP8yUXWbFU_18libsignal_protocol5proto13sealed_sender18sender_certificate11certificateNtBK_10SenderUuid5mergeQRShEs_0EBS_.exit.i.i.i
 

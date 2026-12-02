@@ -1,0 +1,693 @@
+diff --git a/llvm/include/llvm/Analysis/InstructionSimplify.h b/llvm/include/llvm/Analysis/InstructionSimplify.h
+index 48f2f7e0a9a55..d13a360b22702 100644
+--- a/llvm/include/llvm/Analysis/InstructionSimplify.h
++++ b/llvm/include/llvm/Analysis/InstructionSimplify.h
+@@ -165,8 +165,12 @@ LLVM_ABI Value *simplifyFCmpInst(CmpPredicate Predicate, Value *LHS, Value *RHS,
+                                  FastMathFlags FMF, const SimplifyQuery &Q);
+ 
+ /// Given operands for a SelectInst, fold the result or return null.
+-LLVM_ABI Value *simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
+-                                   FastMathFlags FMF, const SimplifyQuery &Q);
++/// If \p DropAnnotations is passed, then the replacement result is only valid
++/// if poison-generating annotations on those instructions are dropped.
++LLVM_ABI Value *
++simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
++                   FastMathFlags FMF, const SimplifyQuery &Q,
++                   SmallVectorImpl<Instruction *> *DropAnnotations = nullptr);
+ 
+ /// Given operands for a GetElementPtrInst, fold the result or return null.
+ LLVM_ABI Value *simplifyGEPInst(Type *SrcTy, Value *Ptr,
+@@ -270,7 +274,11 @@ LLVM_ABI Value *simplifyLoadInst(LoadInst *LI, Value *PtrOp,
+ 
+ /// See if we can compute a simplified version of this instruction. If not,
+ /// return null.
+-LLVM_ABI Value *simplifyInstruction(Instruction *I, const SimplifyQuery &Q);
++/// If \p DropAnnotations is passed, then the replacement result is only valid
++/// if poison-generating annotations on those instructions are dropped.
++LLVM_ABI Value *
++simplifyInstruction(Instruction *I, const SimplifyQuery &Q,
++                    SmallVectorImpl<Instruction *> *DropAnnotations = nullptr);
+ 
+ /// Like \p simplifyInstruction but the operands of \p I are replaced with
+ /// \p NewOps. Returns a simplified value, or null if none was found.
+diff --git a/llvm/lib/Analysis/InstructionSimplify.cpp b/llvm/lib/Analysis/InstructionSimplify.cpp
+index 8b2bf1e138fe2..75a5834b04f72 100644
+--- a/llvm/lib/Analysis/InstructionSimplify.cpp
++++ b/llvm/lib/Analysis/InstructionSimplify.cpp
+@@ -79,12 +79,13 @@ static Value *simplifyCastInst(unsigned, Value *, Type *, const SimplifyQuery &,
+                                unsigned);
+ static Value *simplifyGEPInst(Type *, Value *, ArrayRef<Value *>,
+                               GEPNoWrapFlags, const SimplifyQuery &, unsigned);
+-static Value *simplifySelectInst(Value *, Value *, Value *, FastMathFlags,
+-                                 const SimplifyQuery &, unsigned);
+-static Value *simplifyInstructionWithOperands(Instruction *I,
+-                                              ArrayRef<Value *> NewOps,
+-                                              const SimplifyQuery &SQ,
+-                                              unsigned MaxRecurse);
++static Value *
++simplifySelectInst(Value *, Value *, Value *, FastMathFlags,
++                   const SimplifyQuery &,
++                   SmallVectorImpl<Instruction *> *DropAnnotations, unsigned);
++static Value *simplifyInstructionWithOperands(
++    Instruction *I, ArrayRef<Value *> NewOps, const SimplifyQuery &SQ,
++    SmallVectorImpl<Instruction *> *DropAnnotations, unsigned MaxRecurse);
+ 
+ /// For a boolean type or a vector of boolean type, return false or a vector
+ /// with every element false.
+@@ -4607,8 +4608,8 @@ static Value *simplifyWithOpsReplaced(Value *V,
+       return Simplified != V ? Simplified : nullptr;
+     };
+ 
+-    return PreventSelfSimplify(
+-        ::simplifyInstructionWithOperands(I, NewOps, Q, MaxRecurse));
++    return PreventSelfSimplify(::simplifyInstructionWithOperands(
++        I, NewOps, Q, /*DropAnnotations=*/nullptr, MaxRecurse));
+   }
+ 
+   // If all operands are constant after substituting Op for RepOp then we can
+@@ -4632,17 +4633,32 @@ static Value *simplifyWithOpsReplaced(Value *V,
+   // refinement.
+   if (!AllowRefinement) {
+     auto *II = dyn_cast<IntrinsicInst>(I);
+-    if (canCreatePoison(cast<Operator>(I), !DropFlags)) {
++
++    auto CanNotCreatePoisonSpecialCases = [&]() {
+       // abs cannot create poison if the value is known to never be int_min,
+-      // and it has not poison-generating attributes.
+-      if (II && II->getIntrinsicID() == Intrinsic::abs) {
+-        if (!ConstOps[0]->isNotMinSignedValue() ||
+-            II->hasPoisonGeneratingAttributes() ||
+-            II->hasPoisonGeneratingMetadata())
+-          return nullptr;
+-      } else
+-        return nullptr;
+-    }
++      // and it has no poison-generating attributes.
++      if (II && II->getIntrinsicID() == Intrinsic::abs &&
++          ConstOps[0]->isNotMinSignedValue() &&
++          !II->hasPoisonGeneratingAttributes() &&
++          !II->hasPoisonGeneratingMetadata())
++        return true;
++
++      if (auto *Cmp = dyn_cast<ICmpInst>(I)) {
++        // icmp can only create poison via samesign with different signs.
++        const APInt *C1, *C2;
++        return !Cmp->hasSameSign() ||
++               (match(ConstOps[0], m_APInt(C1)) &&
++                match(ConstOps[1], m_APInt(C2)) &&
++                C1->isNonNegative() == C2->isNonNegative());
++      }
++      return false;
++    };
++    if (CanNotCreatePoisonSpecialCases())
++      return ConstantFoldInstOperands(I, ConstOps, Q.DL, Q.TLI,
++                                      /*AllowNonDeterministic=*/false);
++
++    if (canCreatePoison(cast<Operator>(I), !DropFlags))
++      return nullptr;
+ 
+     if (DropFlags && II) {
+       // If we're going to change the poison flag of abs/ctz to false, also
+@@ -4814,33 +4830,36 @@ static Value *simplifySelectWithBitTest(Value *CondVal, Value *TrueVal,
+ /// integer equality or floating-point equivalence comparison.
+ static Value *simplifySelectWithEquivalence(
+     ArrayRef<std::pair<Value *, Value *>> Replacements, Value *TrueVal,
+-    Value *FalseVal, const SimplifyQuery &Q, unsigned MaxRecurse) {
+-  Value *SimplifiedFalseVal =
+-      simplifyWithOpsReplaced(FalseVal, Replacements, Q.getWithoutUndef(),
+-                              /* AllowRefinement */ false,
+-                              /* DropFlags */ nullptr, MaxRecurse);
++    Value *FalseVal, const SimplifyQuery &Q,
++    SmallVectorImpl<Instruction *> *DropAnnotations, unsigned MaxRecurse) {
++  unsigned OrigDropAnnotationsSize =
++      DropAnnotations ? DropAnnotations->size() : 0;
++  Value *SimplifiedFalseVal = simplifyWithOpsReplaced(
++      FalseVal, Replacements, Q.getWithoutUndef(),
++      /*AllowRefinement=*/false, DropAnnotations, MaxRecurse);
+   if (!SimplifiedFalseVal)
+     SimplifiedFalseVal = FalseVal;
+ 
+-  Value *SimplifiedTrueVal =
+-      simplifyWithOpsReplaced(TrueVal, Replacements, Q,
+-                              /* AllowRefinement */ true,
+-                              /* DropFlags */ nullptr, MaxRecurse);
++  Value *SimplifiedTrueVal = simplifyWithOpsReplaced(
++      TrueVal, Replacements, Q,
++      /*AllowRefinement=*/true, /*DropFlags=*/nullptr, MaxRecurse);
+   if (!SimplifiedTrueVal)
+     SimplifiedTrueVal = TrueVal;
+ 
+   if (SimplifiedFalseVal == SimplifiedTrueVal)
+     return FalseVal;
+ 
++  // Don't drop annotations if we did not fold.
++  if (DropAnnotations)
++    DropAnnotations->truncate(OrigDropAnnotationsSize);
+   return nullptr;
+ }
+ 
+ /// Try to simplify a select instruction when its condition operand is an
+ /// integer comparison.
+-static Value *simplifySelectWithICmpCond(Value *CondVal, Value *TrueVal,
+-                                         Value *FalseVal,
+-                                         const SimplifyQuery &Q,
+-                                         unsigned MaxRecurse) {
++static Value *simplifySelectWithICmpCond(
++    Value *CondVal, Value *TrueVal, Value *FalseVal, const SimplifyQuery &Q,
++    SmallVectorImpl<Instruction *> *DropAnnotations, unsigned MaxRecurse) {
+   CmpPredicate Pred;
+   Value *CmpLHS, *CmpRHS;
+   if (!match(CondVal, m_ICmp(Pred, m_Value(CmpLHS), m_Value(CmpRHS))))
+@@ -4928,12 +4947,14 @@ static Value *simplifySelectWithICmpCond(Value *CondVal, Value *TrueVal,
+     if (CmpLHS->getType()->isIntOrIntVectorTy() ||
+         canReplacePointersIfEqual(CmpLHS, CmpRHS, Q.DL))
+       if (Value *V = simplifySelectWithEquivalence({{CmpLHS, CmpRHS}}, TrueVal,
+-                                                   FalseVal, Q, MaxRecurse))
++                                                   FalseVal, Q, DropAnnotations,
++                                                   MaxRecurse))
+         return V;
+     if (CmpLHS->getType()->isIntOrIntVectorTy() ||
+         canReplacePointersIfEqual(CmpRHS, CmpLHS, Q.DL))
+       if (Value *V = simplifySelectWithEquivalence({{CmpRHS, CmpLHS}}, TrueVal,
+-                                                   FalseVal, Q, MaxRecurse))
++                                                   FalseVal, Q, DropAnnotations,
++                                                   MaxRecurse))
+         return V;
+ 
+     Value *X;
+@@ -4942,8 +4963,9 @@ static Value *simplifySelectWithICmpCond(Value *CondVal, Value *TrueVal,
+     if (match(CmpLHS, m_Or(m_Value(X), m_Value(Y))) &&
+         match(CmpRHS, m_Zero())) {
+       // (X | Y) == 0 implies X == 0 and Y == 0.
+-      if (Value *V = simplifySelectWithEquivalence(
+-              {{X, CmpRHS}, {Y, CmpRHS}}, TrueVal, FalseVal, Q, MaxRecurse))
++      if (Value *V = simplifySelectWithEquivalence({{X, CmpRHS}, {Y, CmpRHS}},
++                                                   TrueVal, FalseVal, Q,
++                                                   DropAnnotations, MaxRecurse))
+         return V;
+     }
+ 
+@@ -4951,8 +4973,9 @@ static Value *simplifySelectWithICmpCond(Value *CondVal, Value *TrueVal,
+     if (match(CmpLHS, m_And(m_Value(X), m_Value(Y))) &&
+         match(CmpRHS, m_AllOnes())) {
+       // (X & Y) == -1 implies X == -1 and Y == -1.
+-      if (Value *V = simplifySelectWithEquivalence(
+-              {{X, CmpRHS}, {Y, CmpRHS}}, TrueVal, FalseVal, Q, MaxRecurse))
++      if (Value *V = simplifySelectWithEquivalence({{X, CmpRHS}, {Y, CmpRHS}},
++                                                   TrueVal, FalseVal, Q,
++                                                   DropAnnotations, MaxRecurse))
+         return V;
+     }
+   }
+@@ -4962,9 +4985,9 @@ static Value *simplifySelectWithICmpCond(Value *CondVal, Value *TrueVal,
+ 
+ /// Try to simplify a select instruction when its condition operand is a
+ /// floating-point comparison.
+-static Value *simplifySelectWithFCmp(Value *Cond, Value *T, Value *F,
+-                                     FastMathFlags FMF, const SimplifyQuery &Q,
+-                                     unsigned MaxRecurse) {
++static Value *simplifySelectWithFCmp(
++    Value *Cond, Value *T, Value *F, FastMathFlags FMF, const SimplifyQuery &Q,
++    SmallVectorImpl<Instruction *> *DropAnnotations, unsigned MaxRecurse) {
+   CmpPredicate Pred;
+   Value *CmpLHS, *CmpRHS;
+   if (!match(Cond, m_FCmp(Pred, m_Value(CmpLHS), m_Value(CmpRHS))))
+@@ -4982,10 +5005,10 @@ static Value *simplifySelectWithFCmp(Value *Cond, Value *T, Value *F,
+   // Otherwise, the select can change the sign of a zero operand.
+   if (IsEquiv) {
+     if (Value *V = simplifySelectWithEquivalence({{CmpLHS, CmpRHS}}, T, F, Q,
+-                                                 MaxRecurse))
++                                                 DropAnnotations, MaxRecurse))
+       return V;
+     if (Value *V = simplifySelectWithEquivalence({{CmpRHS, CmpLHS}}, T, F, Q,
+-                                                 MaxRecurse))
++                                                 DropAnnotations, MaxRecurse))
+       return V;
+   }
+ 
+@@ -5095,9 +5118,11 @@ bool isSelectWithIdenticalPHI(PHINode &PN, PHINode &IdenticalPN) {
+ 
+ /// Given operands for a SelectInst, see if we can fold the result.
+ /// If not, this returns null.
+-static Value *simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
+-                                 FastMathFlags FMF, const SimplifyQuery &Q,
+-                                 unsigned MaxRecurse) {
++static Value *
++simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
++                   FastMathFlags FMF, const SimplifyQuery &Q,
++                   SmallVectorImpl<Instruction *> *DropAnnotations,
++                   unsigned MaxRecurse) {
+   if (auto *CondC = dyn_cast<Constant>(Cond)) {
+     if (auto *TrueC = dyn_cast<Constant>(TrueVal))
+       if (auto *FalseC = dyn_cast<Constant>(FalseVal))
+@@ -5256,15 +5281,15 @@ static Value *simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
+       return ConstantVector::get(NewC);
+   }
+ 
+-  if (Value *V =
+-          simplifySelectWithICmpCond(Cond, TrueVal, FalseVal, Q, MaxRecurse))
++  if (Value *V = simplifySelectWithICmpCond(Cond, TrueVal, FalseVal, Q,
++                                            DropAnnotations, MaxRecurse))
+     return V;
+ 
+   if (Value *V = simplifySelectWithBitTest(Cond, TrueVal, FalseVal))
+     return V;
+ 
+-  if (Value *V =
+-          simplifySelectWithFCmp(Cond, TrueVal, FalseVal, FMF, Q, MaxRecurse))
++  if (Value *V = simplifySelectWithFCmp(Cond, TrueVal, FalseVal, FMF, Q,
++                                        DropAnnotations, MaxRecurse))
+     return V;
+ 
+   std::optional<bool> Imp = isImpliedByDomCondition(Cond, Q.CtxI, Q.DL);
+@@ -5281,9 +5306,12 @@ static Value *simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
+   return nullptr;
+ }
+ 
+-Value *llvm::simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
+-                                FastMathFlags FMF, const SimplifyQuery &Q) {
+-  return ::simplifySelectInst(Cond, TrueVal, FalseVal, FMF, Q, RecursionLimit);
++Value *
++llvm::simplifySelectInst(Value *Cond, Value *TrueVal, Value *FalseVal,
++                         FastMathFlags FMF, const SimplifyQuery &Q,
++                         SmallVectorImpl<Instruction *> *DropAnnotations) {
++  return ::simplifySelectInst(Cond, TrueVal, FalseVal, FMF, Q, DropAnnotations,
++                              RecursionLimit);
+ }
+ 
+ /// Given operands for an GetElementPtrInst, see if we can fold the result.
+@@ -7892,10 +7920,9 @@ Value *llvm::simplifyLoadInst(LoadInst *LI, Value *PtrOp,
+ /// See if we can compute a simplified version of this instruction.
+ /// If not, this returns null.
+ 
+-static Value *simplifyInstructionWithOperands(Instruction *I,
+-                                              ArrayRef<Value *> NewOps,
+-                                              const SimplifyQuery &SQ,
+-                                              unsigned MaxRecurse) {
++static Value *simplifyInstructionWithOperands(
++    Instruction *I, ArrayRef<Value *> NewOps, const SimplifyQuery &SQ,
++    SmallVectorImpl<Instruction *> *DropAnnotations, unsigned MaxRecurse) {
+   assert(I->getFunction() && "instruction should be inserted in a function");
+   assert((!SQ.getFunction() || SQ.getFunction() == I->getFunction()) &&
+          "context instruction should be in the same function");
+@@ -7981,7 +8008,7 @@ static Value *simplifyInstructionWithOperands(Instruction *I,
+     if (auto *FPMO = dyn_cast<FPMathOperator>(I))
+       FMF = FPMO->getFastMathFlags();
+     return simplifySelectInst(NewOps[0], NewOps[1], NewOps[2], FMF, Q,
+-                              MaxRecurse);
++                              DropAnnotations, MaxRecurse);
+   }
+   case Instruction::GetElementPtr: {
+     auto *GEPI = cast<GetElementPtrInst>(I);
+@@ -8049,12 +8076,16 @@ Value *llvm::simplifyInstructionWithOperands(Instruction *I,
+                                              const SimplifyQuery &SQ) {
+   assert(NewOps.size() == I->getNumOperands() &&
+          "Number of operands should match the instruction!");
+-  return ::simplifyInstructionWithOperands(I, NewOps, SQ, RecursionLimit);
++  return ::simplifyInstructionWithOperands(
++      I, NewOps, SQ, /*DropAnnotations=*/nullptr, RecursionLimit);
+ }
+ 
+-Value *llvm::simplifyInstruction(Instruction *I, const SimplifyQuery &SQ) {
++Value *
++llvm::simplifyInstruction(Instruction *I, const SimplifyQuery &SQ,
++                          SmallVectorImpl<Instruction *> *DropAnnotations) {
+   SmallVector<Value *, 8> Ops(I->operands());
+-  Value *Result = ::simplifyInstructionWithOperands(I, Ops, SQ, RecursionLimit);
++  Value *Result = ::simplifyInstructionWithOperands(I, Ops, SQ, DropAnnotations,
++                                                    RecursionLimit);
+ 
+   /// If called on unreachable code, the instruction may simplify to itself.
+   /// Make life easier for users by detecting that case here, and returning a
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp b/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp
+index 851aba86a54d4..5819bc12f0900 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineSelect.cpp
+@@ -1862,31 +1862,6 @@ Instruction *InstCombinerImpl::foldSelectValueEquivalence(SelectInst &Sel,
+   if (!FalseInst)
+     return nullptr;
+ 
+-  // InstSimplify already performed this fold if it was possible subject to
+-  // current poison-generating flags. Check whether dropping poison-generating
+-  // flags enables the transform.
+-
+-  // Try each equivalence substitution possibility.
+-  // We have an 'EQ' comparison, so the select's false value will propagate.
+-  // Example:
+-  // (X == 42) ? 43 : (X + 1) --> (X == 42) ? (X + 1) : (X + 1) --> X + 1
+-  SmallVector<Instruction *> DropFlags;
+-  if ((CanReplaceCmpLHSWithRHS &&
+-       simplifyWithOpReplaced(FalseVal, CmpLHS, CmpRHS, SQ,
+-                              /* AllowRefinement */ false,
+-                              &DropFlags) == TrueVal) ||
+-      (CanReplaceCmpRHSWithLHS &&
+-       simplifyWithOpReplaced(FalseVal, CmpRHS, CmpLHS, SQ,
+-                              /* AllowRefinement */ false,
+-                              &DropFlags) == TrueVal)) {
+-    for (Instruction *I : DropFlags) {
+-      I->dropPoisonGeneratingAnnotations();
+-      Worklist.add(I);
+-    }
+-
+-    return replaceInstUsesWith(Sel, FalseVal);
+-  }
+-
+   Constant *CmpC;
+   if (FalseVal->getType()->isIntOrIntVectorTy(1) &&
+       match(FalseVal, m_NUWTrunc(m_Specific(CmpLHS))) &&
+@@ -4747,9 +4722,16 @@ Instruction *InstCombinerImpl::visitSelectInst(SelectInst &SI) {
+   if (auto *FPMO = dyn_cast_if_present<FPMathOperator>(&SI))
+     FMF = FPMO->getFastMathFlags();
+ 
+-  if (Value *V = simplifySelectInst(CondVal, TrueVal, FalseVal, FMF,
+-                                    SQ.getWithInstruction(&SI)))
++  SmallVector<Instruction *> DropAnnotations;
++  if (Value *V =
++          simplifySelectInst(CondVal, TrueVal, FalseVal, FMF,
++                             SQ.getWithInstruction(&SI), &DropAnnotations)) {
++    for (Instruction *I : DropAnnotations) {
++      I->dropPoisonGeneratingAnnotations();
++      addToWorklist(I);
++    }
+     return replaceInstUsesWith(SI, V);
++  }
+ 
+   if (Instruction *I = canonicalizeSelectToShuffle(SI))
+     return I;
+diff --git a/llvm/lib/Transforms/Scalar/InstSimplifyPass.cpp b/llvm/lib/Transforms/Scalar/InstSimplifyPass.cpp
+index fb6e589374257..5e47b16b671b2 100644
+--- a/llvm/lib/Transforms/Scalar/InstSimplifyPass.cpp
++++ b/llvm/lib/Transforms/Scalar/InstSimplifyPass.cpp
+@@ -7,6 +7,7 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "llvm/Transforms/Scalar/InstSimplifyPass.h"
++#include "ScalarOptions.h"
+ #include "llvm/ADT/SmallPtrSet.h"
+ #include "llvm/ADT/Statistic.h"
+ #include "llvm/Analysis/AssumptionCache.h"
+@@ -26,6 +27,8 @@ using namespace llvm;
+ STATISTIC(NumSimplified, "Number of redundant instructions removed");
+ 
+ static bool runImpl(Function &F, const SimplifyQuery &SQ) {
++  bool DropPoisonAnnotations =
++      getScalarOptions(F).instsimplify_drop_poison_annotations;
+   SmallPtrSet<const Instruction *, 8> S1, S2, *ToSimplify = &S1, *Next = &S2;
+   bool Changed = false;
+ 
+@@ -49,10 +52,14 @@ static bool runImpl(Function &F, const SimplifyQuery &SQ) {
+           DeadInstsInBB.push_back(&I);
+           Changed = true;
+         } else if (!I.use_empty()) {
+-          if (Value *V = simplifyInstruction(&I, SQ)) {
++          SmallVector<Instruction *> DropAnnotations;
++          if (Value *V = simplifyInstruction(
++                  &I, SQ, DropPoisonAnnotations ? &DropAnnotations : nullptr)) {
+             // Mark all uses for resimplification next time round the loop.
+             for (Instruction *U : I.users())
+               Next->insert(U);
++            for (Instruction *DropI : DropAnnotations)
++              DropI->dropPoisonGeneratingAnnotations();
+             I.replaceAllUsesWith(V);
+             ++NumSimplified;
+             Changed = true;
+diff --git a/llvm/lib/Transforms/Scalar/ScalarOptions.td b/llvm/lib/Transforms/Scalar/ScalarOptions.td
+index 6035a9521fac9..992d042b60a69 100644
+--- a/llvm/lib/Transforms/Scalar/ScalarOptions.td
++++ b/llvm/lib/Transforms/Scalar/ScalarOptions.td
+@@ -173,6 +173,10 @@ defm : EnumField<"replexitval", "ReplaceExitVal", "OnlyCheapRepl",
+   ["NeverRepl", "OnlyCheapRepl", "UnusedIndVarInLoop", "NoHardUse", "AlwaysRepl"],
+   "Choose the strategy to replace exit value in IndVarSimplify">;
+ 
++// InstSimplifyPass.cpp
++defm : BoolField<"instsimplify-drop-poison-annotations", "true",
++  "Whether to drop poison-generating annotations during simplification">;
++
+ // JumpTableToSwitch.cpp
+ // TODO: Consider adding a cost model for profitability analysis of this
+ // transformation. Currently we replace a jump table with a switch if all the
+diff --git a/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll b/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll
+index 5986a56dd7b2f..a611e19962417 100644
+--- a/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll
++++ b/llvm/test/Transforms/InstCombine/create-class-from-logic-fcmp.ll
+@@ -1905,7 +1905,8 @@ define i1 @issubnormal_or_inf_nnan_logical_select(half %x) {
+ 
+ define i1 @issubnormal_and_ninf_nnan_logical_select(half %x) {
+ ; CHECK-LABEL: @issubnormal_and_ninf_nnan_logical_select(
+-; CHECK-NEXT:    [[CLASS:%.*]] = call i1 @llvm.is.fpclass.f16(half [[X:%.*]], /* (zero sub) */ i32 240)
++; CHECK-NEXT:    [[FABS:%.*]] = call nnan half @llvm.fabs.f16(half [[X:%.*]])
++; CHECK-NEXT:    [[CLASS:%.*]] = fcmp olt half [[FABS]], 6.103520e-05
+ ; CHECK-NEXT:    ret i1 [[CLASS]]
+ ;
+   %fabs = call nnan half @llvm.fabs.f16(half %x)
+diff --git a/llvm/test/Transforms/InstCombine/select-cmp.ll b/llvm/test/Transforms/InstCombine/select-cmp.ll
+index a59024ad34c8d..a4ffccb02412a 100644
+--- a/llvm/test/Transforms/InstCombine/select-cmp.ll
++++ b/llvm/test/Transforms/InstCombine/select-cmp.ll
+@@ -917,5 +917,27 @@ define i8 @fold_ucmp_recursive_poison_propagation(i8 %x, i8 %z) {
+   ret i8 %res
+ }
+ 
++define i1 @select_icmp_samesign_can_preserve(i64 %x) {
++; CHECK-LABEL: @select_icmp_samesign_can_preserve(
++; CHECK-NEXT:    [[C:%.*]] = icmp samesign ult i64 [[X:%.*]], 2
++; CHECK-NEXT:    ret i1 [[C]]
++;
++  %eq = icmp eq i64 %x, 5
++  %c = icmp samesign ult i64 %x, 2
++  %r = select i1 %eq, i1 false, i1 %c
++  ret i1 %r
++}
++
++define i1 @select_icmp_samesign_must_drop(i64 %x) {
++; CHECK-LABEL: @select_icmp_samesign_must_drop(
++; CHECK-NEXT:    [[C:%.*]] = icmp ult i64 [[X:%.*]], 2
++; CHECK-NEXT:    ret i1 [[C]]
++;
++  %eq = icmp eq i64 %x, -5
++  %c = icmp samesign ult i64 %x, 2
++  %r = select i1 %eq, i1 false, i1 %c
++  ret i1 %r
++}
++
+ declare void @use(i1)
+ declare void @use.i8(i8)
+diff --git a/llvm/test/Transforms/InstSimplify/abs_intrinsic.ll b/llvm/test/Transforms/InstSimplify/abs_intrinsic.ll
+index b350658491537..ec0c5da550ec7 100644
+--- a/llvm/test/Transforms/InstSimplify/abs_intrinsic.ll
++++ b/llvm/test/Transforms/InstSimplify/abs_intrinsic.ll
+@@ -1,5 +1,6 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+-; RUN: opt < %s -passes=instsimplify -S | FileCheck %s
++; RUN: opt < %s -passes=instsimplify -S | FileCheck %s --check-prefixes=CHECK,DROP
++; RUN: opt < %s -passes=instsimplify -instsimplify-drop-poison-annotations=false -S | FileCheck %s --check-prefixes=CHECK,NO-DROP
+ 
+ declare i1 @llvm.abs.i1(i1, i1)
+ declare i8 @llvm.abs.i8(i8, i1)
+@@ -292,16 +293,20 @@ define i32 @select_nabs_of_abs_ne(i32 %x) {
+   ret i32 %sel
+ }
+ 
+-; Can't be folded in InstSimplify because it requires dropping the range
+-; attribute.
++; Can be folded only by dropping attributes.
+ define i32 @select_abs_of_abs_eq_range(i32 %x) {
+-; CHECK-LABEL: @select_abs_of_abs_eq_range(
+-; CHECK-NEXT:    [[ABS1:%.*]] = call i32 @llvm.abs.i32(i32 [[X:%.*]], i1 false)
+-; CHECK-NEXT:    [[ABS2:%.*]] = call range(i32 1, 123) i32 @llvm.abs.i32(i32 [[X]], i1 false)
+-; CHECK-NEXT:    [[ABS:%.*]] = sub i32 0, [[ABS2]]
+-; CHECK-NEXT:    [[CMP:%.*]] = icmp eq i32 [[X]], 0
+-; CHECK-NEXT:    [[SEL:%.*]] = select i1 [[CMP]], i32 [[ABS1]], i32 [[ABS]]
+-; CHECK-NEXT:    ret i32 [[SEL]]
++; DROP-LABEL: @select_abs_of_abs_eq_range(
++; DROP-NEXT:    [[ABS2:%.*]] = call i32 @llvm.abs.i32(i32 [[X:%.*]], i1 false)
++; DROP-NEXT:    [[NEG:%.*]] = sub i32 0, [[ABS2]]
++; DROP-NEXT:    ret i32 [[NEG]]
++;
++; NO-DROP-LABEL: @select_abs_of_abs_eq_range(
++; NO-DROP-NEXT:    [[ABS:%.*]] = call i32 @llvm.abs.i32(i32 [[X:%.*]], i1 false)
++; NO-DROP-NEXT:    [[ABS2:%.*]] = call range(i32 1, 123) i32 @llvm.abs.i32(i32 [[X]], i1 false)
++; NO-DROP-NEXT:    [[NEG:%.*]] = sub i32 0, [[ABS2]]
++; NO-DROP-NEXT:    [[CMP:%.*]] = icmp eq i32 [[X]], 0
++; NO-DROP-NEXT:    [[SEL:%.*]] = select i1 [[CMP]], i32 [[ABS]], i32 [[NEG]]
++; NO-DROP-NEXT:    ret i32 [[SEL]]
+ ;
+   %abs = call i32 @llvm.abs.i32(i32 %x, i1 false)
+   %abs2 = call range(i32 1, 123) i32 @llvm.abs.i32(i32 %x, i1 false)
+diff --git a/llvm/test/Transforms/InstSimplify/select-abs.ll b/llvm/test/Transforms/InstSimplify/select-abs.ll
+index dad2dc620c7c7..96df24872a00b 100644
+--- a/llvm/test/Transforms/InstSimplify/select-abs.ll
++++ b/llvm/test/Transforms/InstSimplify/select-abs.ll
+@@ -1,5 +1,6 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+-; RUN: opt -S -passes=instsimplify < %s | FileCheck %s
++; RUN: opt < %s -passes=instsimplify -S | FileCheck %s --check-prefixes=CHECK,DROP
++; RUN: opt < %s -passes=instsimplify -instsimplify-drop-poison-annotations=false -S | FileCheck %s --check-prefixes=CHECK,NO-DROP
+ 
+ declare <4 x i16> @llvm.abs.v4i16(<4 x i16>, i1 immarg)
+ declare i32 @llvm.abs.i32(i32, i1 immarg)
+@@ -48,14 +49,19 @@ entry:
+   ret i32 %res
+ }
+ 
+-; should not transform
++; Can be folded only by dropping attributes.
+ define i32 @select_i32_eqINTMIN_abs_t(i32 %a) {
+-; CHECK-LABEL: @select_i32_eqINTMIN_abs_t(
+-; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[COND:%.*]] = icmp eq i32 [[A:%.*]], -2147483648
+-; CHECK-NEXT:    [[ABS:%.*]] = tail call i32 @llvm.abs.i32(i32 [[A]], i1 true)
+-; CHECK-NEXT:    [[RES:%.*]] = select i1 [[COND]], i32 -2147483648, i32 [[ABS]]
+-; CHECK-NEXT:    ret i32 [[RES]]
++; DROP-LABEL: @select_i32_eqINTMIN_abs_t(
++; DROP-NEXT:  entry:
++; DROP-NEXT:    [[ABS:%.*]] = tail call i32 @llvm.abs.i32(i32 [[A:%.*]], i1 false)
++; DROP-NEXT:    ret i32 [[ABS]]
++;
++; NO-DROP-LABEL: @select_i32_eqINTMIN_abs_t(
++; NO-DROP-NEXT:  entry:
++; NO-DROP-NEXT:    [[COND:%.*]] = icmp eq i32 [[A:%.*]], -2147483648
++; NO-DROP-NEXT:    [[ABS:%.*]] = tail call i32 @llvm.abs.i32(i32 [[A]], i1 true)
++; NO-DROP-NEXT:    [[RES:%.*]] = select i1 [[COND]], i32 -2147483648, i32 [[ABS]]
++; NO-DROP-NEXT:    ret i32 [[RES]]
+ ;
+ entry:
+   %cond = icmp eq i32 %a, -2147483648
+diff --git a/llvm/test/Transforms/InstSimplify/select-icmp.ll b/llvm/test/Transforms/InstSimplify/select-icmp.ll
+index 5ee10bb954766..7af7869d32039 100755
+--- a/llvm/test/Transforms/InstSimplify/select-icmp.ll
++++ b/llvm/test/Transforms/InstSimplify/select-icmp.ll
+@@ -1,6 +1,8 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+ ; RUN: opt < %s -passes=instsimplify -S | FileCheck %s
+ 
++declare void @use(i32)
++
+ ; TODO: https://alive2.llvm.org/ce/z/3ybZRl
+ define i32 @pr54735_slt(i32 %x, i32 %y) {
+ ; CHECK-LABEL: @pr54735_slt(
+@@ -309,3 +311,30 @@ define <2 x ptr> @ptr_eq_replace_vector_constant(<2 x ptr> %a) {
+   %sel = select <2 x i1> %cmp, <2 x ptr> %a, <2 x ptr> <ptr inttoptr (i64 42 to ptr), ptr inttoptr (i64 88 to ptr)>
+   ret <2 x ptr> %sel
+ }
++
++; Make sure the add nsw flag is not dropped unnecessarily.
++define i32 @no_drop_flags(i32 %x) {
++; CHECK-LABEL: @no_drop_flags(
++; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[CMP:%.*]] = icmp eq i32 [[X:%.*]], 2147483647
++; CHECK-NEXT:    br i1 [[CMP]], label [[IF:%.*]], label [[ELSE:%.*]]
++; CHECK:       if:
++; CHECK-NEXT:    [[ADD:%.*]] = add nsw i32 [[X]], 1
++; CHECK-NEXT:    call void @use(i32 [[ADD]])
++; CHECK-NEXT:    ret i32 0
++; CHECK:       else:
++; CHECK-NEXT:    ret i32 -1
++;
++entry:
++  %cmp = icmp eq i32 %x, 2147483647
++  br i1 %cmp, label %if, label %else
++
++if:
++  %add = add nsw i32 %x, 1
++  call void @use(i32 %add)
++  %sel = select i1 %cmp, i32 0, i32 %add
++  ret i32 %sel
++
++else:
++  ret i32 -1
++}
+diff --git a/llvm/test/Transforms/InstSimplify/select-maxmin.ll b/llvm/test/Transforms/InstSimplify/select-maxmin.ll
+index e46d103a45c7a..eed236a0adb8f 100644
+--- a/llvm/test/Transforms/InstSimplify/select-maxmin.ll
++++ b/llvm/test/Transforms/InstSimplify/select-maxmin.ll
+@@ -1,5 +1,6 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+-; RUN: opt < %s -passes=instsimplify -S | FileCheck %s
++; RUN: opt < %s -passes=instsimplify -S | FileCheck %s --check-prefixes=CHECK,DROP
++; RUN: opt < %s -passes=instsimplify -instsimplify-drop-poison-annotations=false -S | FileCheck %s --check-prefixes=CHECK,NO-DROP
+ 
+ declare i8 @llvm.smin.i8(i8, i8)
+ declare i8 @llvm.smax.i8(i8, i8)
+@@ -117,14 +118,17 @@ define i8 @eq_xy_smin_fval(i8 %x, i8 %y) {
+   ret i8 %r
+ }
+ 
+-; Can't be folded in InstSimplify because it requires dropping the range
+-; attribute.
++; Can be folded only by dropping attributes.
+ define i8 @eq_xy_smin_fval_range(i8 %x, i8 %y) {
+-; CHECK-LABEL: @eq_xy_smin_fval_range(
+-; CHECK-NEXT:    [[I:%.*]] = icmp eq i8 [[X:%.*]], [[Y:%.*]]
+-; CHECK-NEXT:    [[M:%.*]] = call range(i8 0, 10) i8 @llvm.smin.i8(i8 [[X]], i8 [[Y]])
+-; CHECK-NEXT:    [[R:%.*]] = select i1 [[I]], i8 [[X]], i8 [[M]]
+-; CHECK-NEXT:    ret i8 [[R]]
++; DROP-LABEL: @eq_xy_smin_fval_range(
++; DROP-NEXT:    [[M:%.*]] = call i8 @llvm.smin.i8(i8 [[X:%.*]], i8 [[Y:%.*]])
++; DROP-NEXT:    ret i8 [[M]]
++;
++; NO-DROP-LABEL: @eq_xy_smin_fval_range(
++; NO-DROP-NEXT:    [[I:%.*]] = icmp eq i8 [[X:%.*]], [[Y:%.*]]
++; NO-DROP-NEXT:    [[M:%.*]] = call range(i8 0, 10) i8 @llvm.smin.i8(i8 [[X]], i8 [[Y]])
++; NO-DROP-NEXT:    [[R:%.*]] = select i1 [[I]], i8 [[X]], i8 [[M]]
++; NO-DROP-NEXT:    ret i8 [[R]]
+ ;
+   %i = icmp eq i8 %x, %y
+   %m = call range(i8 0, 10) i8 @llvm.smin.i8(i8 %x, i8 %y)
+diff --git a/llvm/test/Transforms/InstSimplify/select.ll b/llvm/test/Transforms/InstSimplify/select.ll
+index 1b5703a46cf68..2004a292eb825 100644
+--- a/llvm/test/Transforms/InstSimplify/select.ll
++++ b/llvm/test/Transforms/InstSimplify/select.ll
+@@ -1,5 +1,6 @@
+ ; NOTE: Assertions have been autogenerated by utils/update_test_checks.py
+-; RUN: opt < %s -passes=instsimplify -S | FileCheck %s
++; RUN: opt < %s -passes=instsimplify -S | FileCheck %s --check-prefixes=CHECK,DROP
++; RUN: opt < %s -passes=instsimplify -instsimplify-drop-poison-annotations=false -S | FileCheck %s --check-prefixes=CHECK,NO-DROP
+ 
+ define i1 @bool_true_or_false(i1 %cond) {
+ ; CHECK-LABEL: @bool_true_or_false(
+@@ -1423,12 +1424,17 @@ define i8 @replace_false_op_eq_shl_or(i8 %x) {
+ }
+ 
+ define i8 @replace_false_op_eq_shl_or_disjoint(i8 %x) {
+-; CHECK-LABEL: @replace_false_op_eq_shl_or_disjoint(
+-; CHECK-NEXT:    [[EQ0:%.*]] = icmp eq i8 [[X:%.*]], -1
+-; CHECK-NEXT:    [[SHL:%.*]] = shl i8 [[X]], 3
+-; CHECK-NEXT:    [[OR:%.*]] = or disjoint i8 [[X]], [[SHL]]
+-; CHECK-NEXT:    [[SEL:%.*]] = select i1 [[EQ0]], i8 -1, i8 [[OR]]
+-; CHECK-NEXT:    ret i8 [[SEL]]
++; DROP-LABEL: @replace_false_op_eq_shl_or_disjoint(
++; DROP-NEXT:    [[SHL:%.*]] = shl i8 [[X:%.*]], 3
++; DROP-NEXT:    [[OR:%.*]] = or i8 [[X]], [[SHL]]
++; DROP-NEXT:    ret i8 [[OR]]
++;
++; NO-DROP-LABEL: @replace_false_op_eq_shl_or_disjoint(
++; NO-DROP-NEXT:    [[EQ0:%.*]] = icmp eq i8 [[X:%.*]], -1
++; NO-DROP-NEXT:    [[SHL:%.*]] = shl i8 [[X]], 3
++; NO-DROP-NEXT:    [[OR:%.*]] = or disjoint i8 [[X]], [[SHL]]
++; NO-DROP-NEXT:    [[SEL:%.*]] = select i1 [[EQ0]], i8 -1, i8 [[OR]]
++; NO-DROP-NEXT:    ret i8 [[SEL]]
+ ;
+   %eq0 = icmp eq i8 %x, -1
+   %shl = shl i8 %x, 3
+@@ -1719,11 +1725,15 @@ define i8 @select_or_eq(i8 %x, i8 %y) {
+ }
+ 
+ define i8 @select_or_disjoint_eq(i8 %x, i8 %y) {
+-; CHECK-LABEL: @select_or_disjoint_eq(
+-; CHECK-NEXT:    [[CMP:%.*]] = icmp eq i8 [[X:%.*]], [[Y:%.*]]
+-; CHECK-NEXT:    [[OR:%.*]] = or disjoint i8 [[X]], [[Y]]
+-; CHECK-NEXT:    [[SEL:%.*]] = select i1 [[CMP]], i8 [[X]], i8 [[OR]]
+-; CHECK-NEXT:    ret i8 [[SEL]]
++; DROP-LABEL: @select_or_disjoint_eq(
++; DROP-NEXT:    [[OR:%.*]] = or i8 [[X:%.*]], [[Y:%.*]]
++; DROP-NEXT:    ret i8 [[OR]]
++;
++; NO-DROP-LABEL: @select_or_disjoint_eq(
++; NO-DROP-NEXT:    [[CMP:%.*]] = icmp eq i8 [[X:%.*]], [[Y:%.*]]
++; NO-DROP-NEXT:    [[OR:%.*]] = or disjoint i8 [[X]], [[Y]]
++; NO-DROP-NEXT:    [[SEL:%.*]] = select i1 [[CMP]], i8 [[X]], i8 [[OR]]
++; NO-DROP-NEXT:    ret i8 [[SEL]]
+ ;
+   %cmp = icmp eq i8 %x, %y
+   %or = or disjoint i8 %x, %y

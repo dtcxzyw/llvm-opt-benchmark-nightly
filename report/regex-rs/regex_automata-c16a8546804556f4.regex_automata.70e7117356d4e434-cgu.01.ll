@@ -202,8 +202,8 @@ bb.bf:                                            ; preds = %bb.ba
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z), !dbg !20747, !noalias !19556
     #dbg_value(ptr undef, !18784, !DIExpression(), !16760)
     #dbg_value(ptr undef, !18772, !DIExpression(), !16759)
-  %4 = icmp eq i64 %.sroa.03.0.i.i, 0, !dbg !20748
-  %.sroa.5.0.i129.i = select i1 %4, i64 undef, i64 %.sroa.5.0.i.i, !dbg !20748
+  %4 = trunc nuw i64 %.sroa.03.0.i.i to i1, !dbg !20748
+  %.sroa.5.0.i129.i = select i1 %4, i64 %.sroa.5.0.i.i, i64 undef, !dbg !20748
   %i.fx = getelementptr inbounds nuw i8, ptr %i.z, i64 18, !dbg !20749
   store i8 %.sroa.02.0.i.i, ptr %i.fx, align 2, !dbg !20749, !alias.scope !19733, !noalias !19556
   %i.fy = getelementptr inbounds nuw i8, ptr %i.z, i64 19, !dbg !20749
@@ -606,9 +606,8 @@ bb.em:                                            ; preds = %bb.ek
   %i.kx = load i8, ptr %i.kw, align 8, !dbg !21008, !range !4000, !alias.scope !19883, !noundef !1995
     #dbg_value(ptr poison, !19915, !DIExpression(), !17845)
     #dbg_value(i1 false, !19923, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !17845)
-  %5 = and i8 %i.kx, 1, !dbg !21009
-  %or.cond68.not.i = icmp eq i8 %5, 0, !dbg !21009
-  br i1 %or.cond68.not.i, label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter9PrefilterE6map_orbNCNvMs5_NtNtBP_4meta8strategyNtB1Z_13ReverseSuffix3new0EBP_.exit.thread.i, label %bb.ep, !dbg !21009
+  %5 = trunc i8 %i.kx to i1
+  br i1 %5, label %bb.ep, label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter9PrefilterE6map_orbNCNvMs5_NtNtBP_4meta8strategyNtB1Z_13ReverseSuffix3new0EBP_.exit.thread.i, !dbg !21009
 
 bb.en:                                            ; preds = %bb.ek
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(120) %.sroa.15.sroa.16.sroa.17, ptr noundef nonnull align 16 dereferenceable(120) %.sroa.11.sroa.12, i64 120, i1 false), !dbg !21010
@@ -1011,7 +1010,7 @@ bb.gc:                                            ; preds = %bb.gb
   call void @_RNvMsn_NtCs4wP2HXfJTCR_5alloc4syncINtB5_3ArcDNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter10PrefilterIEL_E9drop_slowBN_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.au) #25, !dbg !21121
   br label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter9PrefilterEEB13_.exit129, !dbg !21121
 
-bb.gd:                                            ; preds = %bb.el, %bb.en, %bb.ep, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs3roNzt6HBWW_12regex_syntax3hir7literal3SeqECs9GYDdpCSJ4S_14regex_automata.exit.i, %bb.ej, %bb.eh
+bb.gd:                                            ; preds = %bb.el, %bb.en, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs3roNzt6HBWW_12regex_syntax3hir7literal3SeqECs9GYDdpCSJ4S_14regex_automata.exit.i, %bb.ep, %bb.ej, %bb.eh
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ar), !dbg !21122
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(120) %.sroa.11.sroa.12, ptr noundef nonnull align 16 dereferenceable(120) %.sroa.15.sroa.16.sroa.17, i64 120, i1 false), !dbg !21123
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(1800) %.sroa.12.sroa.0, ptr noundef nonnull align 8 dereferenceable(1800) %.sroa.15.sroa.17, i64 1800, i1 false), !dbg !21123
@@ -1136,9 +1135,8 @@ bb.gm:                                            ; preds = %bb.gk
   %i.og = load i8, ptr %i.of, align 8, !dbg !21146, !range !4000, !alias.scope !20430, !noundef !1995
     #dbg_value(ptr poison, !20473, !DIExpression(), !18333)
     #dbg_value(i1 false, !20481, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !18333)
-  %6 = and i8 %i.og, 1, !dbg !21147
-  %or.cond70.not.i = icmp eq i8 %6, 0, !dbg !21147
-  br i1 %or.cond70.not.i, label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter9PrefilterE6map_orbNCNvMs7_NtNtBP_4meta8strategyNtB1Z_12ReverseInner3new0EBP_.exit.thread.i, label %bb.gn, !dbg !21147
+  %6 = trunc i8 %i.og to i1
+  br i1 %6, label %bb.gn, label %_RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter9PrefilterE6map_orbNCNvMs7_NtNtBP_4meta8strategyNtB1Z_12ReverseInner3new0EBP_.exit.thread.i, !dbg !21147
 
 _RINvMNtCsj6eKBz9Db1c_4core6optionINtB3_6OptionRNtNtNtCs9GYDdpCSJ4S_14regex_automata4util9prefilter9PrefilterE6map_orbNCNvMs7_NtNtBP_4meta8strategyNtB1Z_12ReverseInner3new0EBP_.exit.thread.i: ; preds = %bb.gm
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !dbg !21148, !noalias !20461
@@ -1541,7 +1539,7 @@ bb.ih:                                            ; preds = %bb.id
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.26223), !dbg !21124
   br label %bb.ga, !dbg !21113
 
-.thread608:                                       ; preds = %bb.gf, %bb.gh, %bb.gj, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata4meta13reverse_inner14InnerPrefilterEBH_.exit.i, %bb.gn, %bb.gl
+.thread608:                                       ; preds = %bb.gf, %bb.gh, %bb.gj, %bb.gn, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtNtCs9GYDdpCSJ4S_14regex_automata4meta13reverse_inner14InnerPrefilterEBH_.exit.i, %bb.gl
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !21250
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aq), !dbg !21251
   br label %bb.ij, !dbg !21252

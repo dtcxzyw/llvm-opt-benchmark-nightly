@@ -204,13 +204,11 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
           to label %bb.f unwind label %.thread30, !dbg !202045 ; 2 uses
 
 bb.f:                                             ; preds = %_RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_unchecked.exit
-  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202045 ; 4 uses
+  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202045 ; 3 uses
   %i.ae = extractvalue { i64, double } %i.ac, 1, !dbg !202046
-  %2 = fmul double %i.ae, 8.640000e+10, !dbg !202046
-  %3 = call i64 @llvm.fptosi.sat.i64.f64(double %2), !dbg !202046
-  %4 = and i64 %i.ad, 1, !dbg !202046
-  %5 = icmp eq i64 %4, 0, !dbg !202046
-  %.sroa.3.0.i = select i1 %5, i64 undef, i64 %3, !dbg !202046
+  %2 = trunc i64 %i.ad to i1, !dbg !202046
+  %3 = fmul double %i.ae, 8.640000e+10, !dbg !202046
+  %4 = call i64 @llvm.fptosi.sat.i64.f64(double %3), !dbg !202046
   %.not = icmp eq i64 %i.ad, 2, !dbg !202047
   br i1 %.not, label %bb.h, label %bb.g, !dbg !202047
 
@@ -330,8 +328,7 @@ bb.t:                                             ; preds = %bb.g
 
 bb.u:                                             ; preds = %._crit_edge, %bb.g, %bb.v
   %i.ba = phi i64 [ %.pre, %._crit_edge ], [ %i.af, %bb.g ], [ %i.bs, %bb.v ], !dbg !202082 ; 2 uses
-  %6 = trunc nuw i64 %i.ad to i1, !dbg !202083
-  %spec.select = select i1 %6, i64 %.sroa.3.0.i, i64 0, !dbg !202083
+  %spec.select = select i1 %2, i64 %4, i64 0, !dbg !202083
   %i.bb = load ptr, ptr %i.t, align 8, !dbg !202084, !nonnull !3468, !noundef !3468
   %i.bc = icmp ult i64 %i.ba, 1152921504606846976, !dbg !202085
   call void @llvm.assume(i1 %i.bc), !dbg !202086
@@ -483,12 +480,10 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
           to label %bb.f unwind label %.thread30, !dbg !202262 ; 2 uses
 
 bb.f:                                             ; preds = %_RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_unchecked.exit
-  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202262 ; 4 uses
+  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202262 ; 3 uses
   %i.ae = extractvalue { i64, double } %i.ac, 1, !dbg !202263
-  %2 = call i64 @llvm.fptosi.sat.i64.f64(double %i.ae), !dbg !202263
-  %3 = and i64 %i.ad, 1, !dbg !202263
-  %4 = icmp eq i64 %3, 0, !dbg !202263
-  %.sroa.3.0.i = select i1 %4, i64 undef, i64 %2, !dbg !202263
+  %2 = trunc i64 %i.ad to i1, !dbg !202263
+  %3 = call i64 @llvm.fptosi.sat.i64.f64(double %i.ae), !dbg !202263
   %.not = icmp eq i64 %i.ad, 2, !dbg !202264
   br i1 %.not, label %bb.h, label %bb.g, !dbg !202264
 
@@ -608,8 +603,7 @@ bb.t:                                             ; preds = %bb.g
 
 bb.u:                                             ; preds = %._crit_edge, %bb.g, %bb.v
   %i.ba = phi i64 [ %.pre, %._crit_edge ], [ %i.af, %bb.g ], [ %i.bs, %bb.v ], !dbg !202299 ; 2 uses
-  %5 = trunc nuw i64 %i.ad to i1, !dbg !202300
-  %spec.select = select i1 %5, i64 %.sroa.3.0.i, i64 0, !dbg !202300
+  %spec.select = select i1 %2, i64 %3, i64 0, !dbg !202300
   %i.bb = load ptr, ptr %i.t, align 8, !dbg !202301, !nonnull !3468, !noundef !3468
   %i.bc = icmp ult i64 %i.ba, 1152921504606846976, !dbg !202302
   call void @llvm.assume(i1 %i.bc), !dbg !202303
@@ -761,12 +755,10 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
           to label %bb.f unwind label %.thread30, !dbg !202479 ; 2 uses
 
 bb.f:                                             ; preds = %_RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_unchecked.exit
-  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202479 ; 4 uses
+  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202479 ; 3 uses
   %i.ae = extractvalue { i64, double } %i.ac, 1, !dbg !202480
-  %2 = call i64 @llvm.fptosi.sat.i64.f64(double %i.ae), !dbg !202480
-  %3 = and i64 %i.ad, 1, !dbg !202480
-  %4 = icmp eq i64 %3, 0, !dbg !202480
-  %.sroa.3.0.i = select i1 %4, i64 undef, i64 %2, !dbg !202480
+  %2 = trunc i64 %i.ad to i1, !dbg !202480
+  %3 = call i64 @llvm.fptosi.sat.i64.f64(double %i.ae), !dbg !202480
   %.not = icmp eq i64 %i.ad, 2, !dbg !202481
   br i1 %.not, label %bb.h, label %bb.g, !dbg !202481
 
@@ -886,8 +878,7 @@ bb.t:                                             ; preds = %bb.g
 
 bb.u:                                             ; preds = %._crit_edge, %bb.g, %bb.v
   %i.ba = phi i64 [ %.pre, %._crit_edge ], [ %i.af, %bb.g ], [ %i.bs, %bb.v ], !dbg !202516 ; 2 uses
-  %5 = trunc nuw i64 %i.ad to i1, !dbg !202517
-  %spec.select = select i1 %5, i64 %.sroa.3.0.i, i64 0, !dbg !202517
+  %spec.select = select i1 %2, i64 %3, i64 0, !dbg !202517
   %i.bb = load ptr, ptr %i.t, align 8, !dbg !202518, !nonnull !3468, !noundef !3468
   %i.bc = icmp ult i64 %i.ba, 1152921504606846976, !dbg !202519
   call void @llvm.assume(i1 %i.bc), !dbg !202520
@@ -1039,12 +1030,10 @@ _RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_u
           to label %bb.f unwind label %.thread30, !dbg !202696 ; 2 uses
 
 bb.f:                                             ; preds = %_RNvMNtNtCs8774dFTUdNv_12polars_arrow6bitmap7builderNtB2_13BitmapBuilder14push_unchecked.exit
-  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202696 ; 4 uses
+  %i.ad = extractvalue { i64, double } %i.ac, 0, !dbg !202696 ; 3 uses
   %i.ae = extractvalue { i64, double } %i.ac, 1, !dbg !202697
-  %2 = call i64 @llvm.fptosi.sat.i64.f64(double %i.ae), !dbg !202697
-  %3 = and i64 %i.ad, 1, !dbg !202697
-  %4 = icmp eq i64 %3, 0, !dbg !202697
-  %.sroa.3.0.i = select i1 %4, i64 undef, i64 %2, !dbg !202697
+  %2 = trunc i64 %i.ad to i1, !dbg !202697
+  %3 = call i64 @llvm.fptosi.sat.i64.f64(double %i.ae), !dbg !202697
   %.not = icmp eq i64 %i.ad, 2, !dbg !202698
   br i1 %.not, label %bb.h, label %bb.g, !dbg !202698
 
@@ -1164,8 +1153,7 @@ bb.t:                                             ; preds = %bb.g
 
 bb.u:                                             ; preds = %._crit_edge, %bb.g, %bb.v
   %i.ba = phi i64 [ %.pre, %._crit_edge ], [ %i.af, %bb.g ], [ %i.bs, %bb.v ], !dbg !202733 ; 2 uses
-  %5 = trunc nuw i64 %i.ad to i1, !dbg !202734
-  %spec.select = select i1 %5, i64 %.sroa.3.0.i, i64 0, !dbg !202734
+  %spec.select = select i1 %2, i64 %3, i64 0, !dbg !202734
   %i.bb = load ptr, ptr %i.t, align 8, !dbg !202735, !nonnull !3468, !noundef !3468
   %i.bc = icmp ult i64 %i.ba, 1152921504606846976, !dbg !202736
   call void @llvm.assume(i1 %i.bc), !dbg !202737

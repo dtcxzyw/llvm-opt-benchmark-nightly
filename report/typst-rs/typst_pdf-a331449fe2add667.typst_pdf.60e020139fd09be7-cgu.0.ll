@@ -205,9 +205,8 @@ bb.ra:                                            ; preds = %bb.qx
 
 _RNvMs1_NvNtNtCsdaEETE4DqmE_13typst_library5model4links1_1__NtB5_15___ComemoSurface7resolve.exit.i: ; preds = %bb.qv, %bb.qz
   %i.cgm = load i64, ptr %i.ej, align 8, !range !29, !noalias !16480, !noundef !10 ; 2 uses
-  %6 = and i64 %i.cgm, 1
-  %or.cond.not.i = icmp eq i64 %6, 0
-  br i1 %or.cond.not.i, label %bb.rf, label %bb.rg
+  %6 = trunc i64 %i.cgm to i1
+  br i1 %6, label %bb.rg, label %bb.rf
 
 .noexc137:                                        ; preds = %bb.rk, %bb.rj, %bb.rf, %bb.qh
   call void @llvm.experimental.noalias.scope.decl(metadata !16516)
@@ -610,9 +609,8 @@ bb.ck:                                            ; preds = %bb.cj
 bb.cl:                                            ; preds = %bb.dq, %bb.cj
   %i.if = getelementptr inbounds nuw i8, ptr %4, i64 56
   %i.ig = load i8, ptr %i.if, align 8, !range !64, !alias.scope !19233, !noundef !10
-  %5 = and i8 %i.ig, 1
-  %or.cond5.not.i = icmp eq i8 %5, 0
-  br i1 %or.cond5.not.i, label %bb.dr, label %bb.ds
+  %5 = trunc i8 %i.ig to i1
+  br i1 %5, label %bb.ds, label %bb.dr
 
 bb.cm:                                            ; preds = %bb.ck
   %.sroa.2.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %4, i64 44
@@ -870,9 +868,8 @@ bb.dq:                                            ; preds = %bb.dp
 bb.dr:                                            ; preds = %bb.cl
   %i.iw = getelementptr inbounds nuw i8, ptr %4, i64 57
   %i.ix = load i8, ptr %i.iw, align 1, !range !64, !alias.scope !19233, !noundef !10
-  %6 = and i8 %i.ix, 1
-  %or.cond9.not.i = icmp eq i8 %6, 0
-  br i1 %or.cond9.not.i, label %bb.dt, label %bb.du
+  %6 = trunc i8 %i.ix to i1
+  br i1 %6, label %bb.du, label %bb.dt
 
 .thread117:                                       ; preds = %bb.ds
   %.sroa.5106.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.q, i64 64
@@ -882,9 +879,8 @@ bb.dr:                                            ; preds = %bb.cl
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %i.hy, i8 0, i64 56, i1 false), !noalias !19234
   %i.iy = getelementptr inbounds nuw i8, ptr %4, i64 57
   %i.iz = load i8, ptr %i.iy, align 1, !range !64, !alias.scope !19233, !noundef !10
-  %7 = and i8 %i.iz, 1
-  %or.cond9.not.i118 = icmp eq i8 %7, 0
-  br i1 %or.cond9.not.i118, label %.thread119, label %bb.du
+  %7 = trunc i8 %i.iz to i1
+  br i1 %7, label %bb.du, label %.thread119
 
 bb.ds:                                            ; preds = %bb.cl
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !19234

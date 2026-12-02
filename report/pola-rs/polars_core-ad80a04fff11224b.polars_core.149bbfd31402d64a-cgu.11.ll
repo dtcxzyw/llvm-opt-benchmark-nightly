@@ -205,9 +205,8 @@ bb.i:                                             ; preds = %bb.b
 
 bb.j:                                             ; preds = %bb.h
   %i.w = tail call fastcc noundef i8 @_RNvMs_NtCs1LHh8CLbVkQ_11polars_core13chunked_arrayINtB4_12ChunkedArrayNtNtB6_9datatypes11BooleanTypeE3getB6_(ptr noundef nonnull align 8 %2) #46, !dbg !212957
-  %3 = and i8 %i.w, 1, !dbg !212958
-  %or.cond.not = icmp eq i8 %3, 0, !dbg !212958
-  br i1 %or.cond.not, label %bb.l, label %bb.m, !dbg !212958
+  %3 = trunc i8 %i.w to i1, !dbg !212958
+  br i1 %3, label %bb.m, label %bb.l, !dbg !212958
 
 bb.k:                                             ; preds = %bb.h
   %i.x = tail call { i32, i32 } @_RNvMs_NtNtNtCs1LHh8CLbVkQ_11polars_core13chunked_array3ops9aggregateINtB8_12ChunkedArrayNtNtBa_9datatypes11BooleanTypeE3sum(ptr noundef nonnull align 8 %2), !dbg !212959 ; 2 uses
@@ -610,9 +609,8 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.h = tail call fastcc noundef i8 @_RNvMs_NtCs1LHh8CLbVkQ_11polars_core13chunked_arrayINtB4_12ChunkedArrayNtNtB6_9datatypes11BooleanTypeE3getB6_(ptr noundef nonnull align 8 %2) #46, !dbg !245558
-  %3 = and i8 %i.h, 1, !dbg !245559
-  %or.cond.not = icmp eq i8 %3, 0, !dbg !245559
-  %.sroa.0.0 = select i1 %or.cond.not, i64 0, i64 %1, !dbg !245559
+  %3 = trunc i8 %i.h to i1, !dbg !245559
+  %.sroa.0.0 = select i1 %3, i64 %1, i64 0, !dbg !245559
   br label %bb.d, !dbg !245560
 
 bb.c:                                             ; preds = %bb.a

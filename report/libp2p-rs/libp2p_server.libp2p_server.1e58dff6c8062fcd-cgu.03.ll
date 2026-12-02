@@ -202,12 +202,12 @@ begin_hunk_0_@_RNvMs0_Cs6b9j1MKPRPC_12libp2p_swarmINtB5_5SwarmNtNtCs2Bxje7pdMIr_
   %i.vf = getelementptr inbounds nuw i8, ptr %1, i64 4640 ; 5 uses
   %i.vg = getelementptr inbounds nuw i8, ptr %1, i64 4648 ; 4 uses
   %i.vh = getelementptr inbounds nuw i8, ptr %1, i64 4464 ; 2 uses
-  %i.vi = getelementptr inbounds nuw i8, ptr %i.lg, i64 8 ; 2 uses
-  %i.vj = getelementptr inbounds nuw i8, ptr %i.lf, i64 32
-  %i.vk = getelementptr inbounds nuw i8, ptr %1, i64 4632
-  %i.vl = getelementptr inbounds nuw i8, ptr %i.ld, i64 136
-  %i.vm = getelementptr inbounds nuw i8, ptr %i.le, i64 136 ; 2 uses
-  %i.vn = getelementptr inbounds nuw i8, ptr %i.le, i64 120
+  %i.vi = getelementptr inbounds nuw i8, ptr %1, i64 4632
+  %i.vj = getelementptr inbounds nuw i8, ptr %i.ld, i64 136
+  %i.vk = getelementptr inbounds nuw i8, ptr %i.le, i64 136 ; 2 uses
+  %i.vl = getelementptr inbounds nuw i8, ptr %i.le, i64 120
+  %i.vm = getelementptr inbounds nuw i8, ptr %i.lg, i64 8 ; 2 uses
+  %i.vn = getelementptr inbounds nuw i8, ptr %i.lf, i64 32
   %i.vo = getelementptr inbounds nuw i8, ptr %i.ka, i64 8
   %.sroa.43.0..sroa_idx.i.i.i207.i = getelementptr inbounds nuw i8, ptr %i.jz, i64 8
   %i.vp = getelementptr inbounds nuw i8, ptr %i.le, i64 96
@@ -610,19 +610,18 @@ bb.ji:                                            ; preds = %bb.mw, %bb.ip
 
 bb.jj:                                            ; preds = %.backedge.i
   %i.bba = load i64, ptr %i.lg, align 8, !range !24, !noalias !7270, !noundef !25
-  %3 = and i64 %i.bba, 1
-  %or.cond.not.i = icmp eq i64 %3, 0
-  br i1 %or.cond.not.i, label %bb.jk, label %bb.jl
+  %3 = trunc i64 %i.bba to i1
+  br i1 %3, label %bb.jl, label %bb.jk
 
 bb.jk:                                            ; preds = %bb.jj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.lg), !noalias !7270
   call void @llvm.lifetime.start.p0(ptr nonnull %i.le), !noalias !7270
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ld), !noalias !7270
-  invoke void @_RNvXsu_NtCsgV0iE8Xkxiy_15futures_channel4mpscINtB5_8ReceiverNtNtNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4pool4task22PendingConnectionEventENtNtCsgtKVDLJNbYN_12futures_core6stream6Stream9poll_nextCs2Bxje7pdMIr_13libp2p_server(ptr noalias nofree noundef nonnull sret([160 x i8]) align 8 captures(address) dereferenceable(160) %i.ld, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.vk, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2)
+  invoke void @_RNvXsu_NtCsgV0iE8Xkxiy_15futures_channel4mpscINtB5_8ReceiverNtNtNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4pool4task22PendingConnectionEventENtNtCsgtKVDLJNbYN_12futures_core6stream6Stream9poll_nextCs2Bxje7pdMIr_13libp2p_server(ptr noalias nofree noundef nonnull sret([160 x i8]) align 8 captures(address) dereferenceable(160) %i.ld, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.vi, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2)
           to label %bb.jt unwind label %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !7271
 
 bb.jl:                                            ; preds = %bb.jj
-  %i.bbb = load ptr, ptr %i.vi, align 8, !noalias !7270, !noundef !25
+  %i.bbb = load ptr, ptr %i.vm, align 8, !noalias !7270, !noundef !25
   %i.bbc = icmp eq ptr %i.bbb, null
   br i1 %i.bbc, label %bb.jm, label %bb.jn
 
@@ -632,9 +631,9 @@ bb.jm:                                            ; preds = %_RINvMNtNtCs6b9j1MK
 
 bb.jn:                                            ; preds = %bb.jl
   call void @llvm.lifetime.start.p0(ptr nonnull %i.lf), !noalias !7270
-  %i.bbd = load <2 x ptr>, ptr %i.vi, align 8, !noalias !7270
+  %i.bbd = load <2 x ptr>, ptr %i.vm, align 8, !noalias !7270
   store <2 x ptr> %i.bbd, ptr %i.lf, align 16, !noalias !7270
-  store i8 0, ptr %i.vj, align 16, !noalias !7270
+  store i8 0, ptr %i.vn, align 16, !noalias !7270
   call void @llvm.experimental.noalias.scope.decl(metadata !7286)
   call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #26, !noalias !7287
   %i.bbe = call noundef align 8 dereferenceable_or_null(40) ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 16, 17785) 40, i64 noundef 8) #26, !noalias !7287 ; 4 uses
@@ -683,7 +682,7 @@ _RINvMNtNtCs6b9j1MKPRPC_12libp2p_swarm10connection4poolNtB3_10ExecSwitch5spawnNC
   br label %bb.jm
 
 bb.jt:                                            ; preds = %bb.jk
-  %i.bbn = load i64, ptr %i.vl, align 8, !range !7293, !noalias !7270, !noundef !25
+  %i.bbn = load i64, ptr %i.vj, align 8, !range !7293, !noalias !7270, !noundef !25
   switch i64 %i.bbn, label %bb.jv [
     i64 -4, label %bb.ju
     i64 -3, label %bb.jw
@@ -698,7 +697,7 @@ bb.ju:                                            ; preds = %bb.jt
 bb.jv:                                            ; preds = %bb.jt
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(160) %i.le, ptr noundef nonnull align 8 dereferenceable(160) %i.ld, i64 160, i1 false), !noalias !7270
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ld), !noalias !7270
-  %i.bbo = load i64, ptr %i.vm, align 8, !range !51, !noalias !7270, !noundef !25
+  %i.bbo = load i64, ptr %i.vk, align 8, !range !51, !noalias !7270, !noundef !25
   %.not148.i = icmp eq i64 %i.bbo, -2             ; 2 uses
   br i1 %.not148.i, label %bb.jx, label %bb.jy
 
@@ -708,7 +707,7 @@ bb.jw:                                            ; preds = %bb.jt
 
 bb.jx:                                            ; preds = %bb.jv
   call void @llvm.lifetime.start.p0(ptr nonnull %i.kn), !noalias !7270
-  %i.bbp = load i64, ptr %i.vn, align 8, !noalias !7270, !noundef !25 ; 3 uses
+  %i.bbp = load i64, ptr %i.vl, align 8, !noalias !7270, !noundef !25 ; 3 uses
   store i64 %i.bbp, ptr %i.kn, align 8, !noalias !7270
   call void @llvm.lifetime.start.p0(ptr nonnull %i.km), !noalias !7270
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(120) %i.km, ptr noundef nonnull align 8 dereferenceable(120) %i.le, i64 120, i1 false), !noalias !7270
@@ -1111,7 +1110,7 @@ bb.ly:                                            ; preds = %.loopexit.split-lp6
 .thread263.i:                                     ; preds = %bb.ms, %bb.mr, %bb.lo, %.loopexit.split-lp278.i, %bb.nc, %.loopexit277.i, %bb.mo, %bb.mn, %.thread251.i, %bb.lx
   %.not148.i3032 = phi i1 [ true, %bb.nc ], [ true, %bb.mo ], [ true, %bb.mn ], [ false, %.thread251.i ], [ false, %bb.lx ], [ true, %.loopexit277.i ], [ %.not148.i, %.loopexit.split-lp278.i ], [ false, %bb.lo ], [ true, %bb.mr ], [ true, %bb.ms ] ; 2 uses
   %.pn144.pn.i = phi { ptr, i32 } [ %i.bjl, %bb.nc ], [ %i.bhm, %bb.mo ], [ %i.bhm, %bb.mn ], [ %.pn134.pn241254.i, %.thread251.i ], [ %.pn130.i, %bb.lx ], [ %lpad.loopexit279.i, %.loopexit277.i ], [ %lpad.loopexit.split-lp280.i, %.loopexit.split-lp278.i ], [ %i.bfe, %bb.lo ], [ %i.biq, %bb.mr ], [ %i.biq, %bb.ms ] ; 4 uses
-  %i.bhc = load i64, ptr %i.vm, align 8, !range !51, !noalias !7270, !noundef !25
+  %i.bhc = load i64, ptr %i.vk, align 8, !range !51, !noalias !7270, !noundef !25
   %.not147.i = icmp eq i64 %i.bhc, -2
   br i1 %.not147.i, label %bb.ne, label %bb.nd
 

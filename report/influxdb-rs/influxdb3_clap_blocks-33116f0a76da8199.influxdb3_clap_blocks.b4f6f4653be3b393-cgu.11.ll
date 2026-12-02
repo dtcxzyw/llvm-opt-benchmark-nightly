@@ -204,9 +204,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB1s_6result6ResultNtNtCs1LivM9IBWqb_12object_store4path4PathNtB3J_5ErrorENtNtB1s_6marker4SendEL_EENCNvYINtNtB3J_8throttle14ThrottledStoreNtNtB3J_6memory8InMemoryENtB3J_11ObjectStore13delete_stream0EEB2s_9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([136 x i8]) align 8 captures(address) dereferenceable(136) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
   %i.q = load i64, ptr %i.b, align 8, !range !12, !noundef !5
-  %3 = and i64 %i.q, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.c, label %bb.d
+  %3 = trunc i64 %i.q to i1
+  br i1 %3, label %bb.d, label %bb.c
 
 .loopexit:                                        ; preds = %bb.d, %bb.a, %bb.c
   call void @_RNvXs6_NtNtCs5SRHcsv2kA9_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNCNvYINtNtCs1LivM9IBWqb_12object_store8throttle14ThrottledStoreNtNtB1x_6memory8InMemoryENtB1x_11ObjectStore13delete_stream00ENtNtCsi0Uwx9p0WRp_12futures_core6stream6Stream9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(64) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
@@ -340,9 +339,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB1s_6result6ResultNtNtCs1LivM9IBWqb_12object_store4path4PathNtB3J_5ErrorENtNtB1s_6marker4SendEL_EENCNvYNtNtB3J_3gcp18GoogleCloudStorageNtB3J_11ObjectStore13delete_stream0EEB2s_9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([136 x i8]) align 8 captures(address) dereferenceable(136) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
   %i.q = load i64, ptr %i.b, align 8, !range !12, !noundef !5
-  %3 = and i64 %i.q, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.c, label %bb.d
+  %3 = trunc i64 %i.q to i1
+  br i1 %3, label %bb.d, label %bb.c
 
 .loopexit:                                        ; preds = %bb.d, %bb.a, %bb.c
   call void @_RNvXs6_NtNtCs5SRHcsv2kA9_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNCNvYNtNtCs1LivM9IBWqb_12object_store3gcp18GoogleCloudStorageNtB1w_11ObjectStore13delete_stream00ENtNtCsi0Uwx9p0WRp_12futures_core6stream6Stream9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(64) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
@@ -476,9 +474,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB1s_6result6ResultNtNtCs1LivM9IBWqb_12object_store4path4PathNtB3J_5ErrorENtNtB1s_6marker4SendEL_EENCNvYNtNtB3J_5local15LocalFileSystemNtB3J_11ObjectStore13delete_stream0EEB2s_9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([136 x i8]) align 8 captures(address) dereferenceable(136) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
   %i.q = load i64, ptr %i.b, align 8, !range !12, !noundef !5
-  %3 = and i64 %i.q, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.c, label %bb.d
+  %3 = trunc i64 %i.q to i1
+  br i1 %3, label %bb.d, label %bb.c
 
 .loopexit:                                        ; preds = %bb.d, %bb.a, %bb.c
   call void @_RNvXs6_NtNtCs5SRHcsv2kA9_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNCNvYNtNtCs1LivM9IBWqb_12object_store5local15LocalFileSystemNtB1w_11ObjectStore13delete_stream00ENtNtCsi0Uwx9p0WRp_12futures_core6stream6Stream9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(64) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
@@ -612,9 +609,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB1s_6result6ResultNtNtCs1LivM9IBWqb_12object_store4path4PathNtB3J_5ErrorENtNtB1s_6marker4SendEL_EENCNvYNtNtB3J_6memory8InMemoryNtB3J_11ObjectStore13delete_stream0EEB2s_9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([136 x i8]) align 8 captures(address) dereferenceable(136) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
   %i.q = load i64, ptr %i.b, align 8, !range !12, !noundef !5
-  %3 = and i64 %i.q, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.c, label %bb.d
+  %3 = trunc i64 %i.q to i1
+  br i1 %3, label %bb.d, label %bb.c
 
 .loopexit:                                        ; preds = %bb.d, %bb.a, %bb.c
   call void @_RNvXs6_NtNtCs5SRHcsv2kA9_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNCNvYNtNtCs1LivM9IBWqb_12object_store6memory8InMemoryNtB1w_11ObjectStore13delete_stream00ENtNtCsi0Uwx9p0WRp_12futures_core6stream6Stream9poll_nextCsfxgMthLVlAZ_21influxdb3_clap_blocks(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(64) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
@@ -748,9 +744,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   call void @_RNvXs0_NtNtNtCs5SRHcsv2kA9_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtCs4NRVxsYgnAr_4core3pin3PinINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtNtCsi0Uwx9p0WRp_12futures_core6stream6Streamp4ItemINtNtB1s_6result6ResultNtNtCs1LivM9IBWqb_12object_store4path4PathNtB3J_5ErrorENtNtB1s_6marker4SendEL_EENCNvYNtNtCsfxgMthLVlAZ_21influxdb3_clap_blocks12object_store20ReauthingObjectStoreNtB3J_11ObjectStore13delete_stream0EEB2s_9poll_nextB56_(ptr noalias noundef nonnull sret([136 x i8]) align 8 captures(address) dereferenceable(136) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(32) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
   %i.q = load i64, ptr %i.b, align 8, !range !12, !noundef !5
-  %3 = and i64 %i.q, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.c, label %bb.d
+  %3 = trunc i64 %i.q to i1
+  br i1 %3, label %bb.d, label %bb.c
 
 .loopexit:                                        ; preds = %bb.d, %bb.a, %bb.c
   call void @_RNvXs6_NtNtCs5SRHcsv2kA9_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNCNvYNtNtCsfxgMthLVlAZ_21influxdb3_clap_blocks12object_store20ReauthingObjectStoreNtCs1LivM9IBWqb_12object_store11ObjectStore13delete_stream00ENtNtCsi0Uwx9p0WRp_12futures_core6stream6Stream9poll_nextB1w_(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(64) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
