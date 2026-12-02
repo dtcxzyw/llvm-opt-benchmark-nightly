@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %.loopexit.i.i, %.loopexit81.i.i
   %.sroa.011.0.i = phi i64 [ 0, %.loopexit81.i.i ], [ %i.gl, %.loopexit.i.i ] ; 2 uses
   %.sroa.8.0.i = phi i64 [ 0, %.loopexit81.i.i ], [ %.sroa.8.2.i, %.loopexit.i.i ] ; 6 uses
-  %.sroa.0.0.i = phi ptr [ %i.c, %.loopexit81.i.i ], [ %.sroa.0.2.i, %.loopexit.i.i ] ; 10 uses
+  %.sroa.0.0.i = phi ptr [ %i.c, %.loopexit81.i.i ], [ %.sroa.0.2.i, %.loopexit.i.i ] ; 9 uses
   %.promoted.i.i.i = phi i64 [ -9223372036854775807, %.loopexit81.i.i ], [ %.promoted.i.pre135.i82.i, %.loopexit.i.i ]
   %.sroa.0.070.i.i = phi ptr [ %i.c, %.loopexit81.i.i ], [ %.sroa.0.1.i.i, %.loopexit.i.i ] ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !23380)
@@ -366,15 +366,11 @@ bb.l:                                             ; preds = %"_ZN4core3ptr52drop
 "_ZN4core3ptr447drop_in_place$LT$alloc..collections..btree..dedup_sorted_iter..DedupSortedIter$LT$alloc..string..String$C$alloc..collections..btree..set_val..SetValZST$C$core..iter..adapters..map..Map$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$C$alloc..collections..btree..set..BTreeSet$LT$alloc..string..String$GT$..from_sorted_iter$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$GT$..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$$GT$17hd451880c6e26889fE.exit.i.i": ; preds = %bb.l, %"_ZN4core3ptr52drop_in_place$LT$$u5b$alloc..string..String$u5d$$GT$17he7981b1f2e627a9aE.exit.i.i.i.i.i.i.i"
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !23379
   %i.ak = icmp eq i64 %.sroa.8.0.i, 0
-  br i1 %i.ak, label %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$27bulk_build_from_sorted_iter17h123d9a9ecc2ad12cE.exit", label %.lr.ph.i16.preheader.i.i
+  br i1 %i.ak, label %"_ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$27bulk_build_from_sorted_iter17h123d9a9ecc2ad12cE.exit", label %.lr.ph.i16.i.i
 
-.lr.ph.i16.preheader.i.i:                         ; preds = %"_ZN4core3ptr447drop_in_place$LT$alloc..collections..btree..dedup_sorted_iter..DedupSortedIter$LT$alloc..string..String$C$alloc..collections..btree..set_val..SetValZST$C$core..iter..adapters..map..Map$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$C$alloc..collections..btree..set..BTreeSet$LT$alloc..string..String$GT$..from_sorted_iter$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$GT$..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$$GT$17hd451880c6e26889fE.exit.i.i"
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.0.0.i) ]
-  br label %.lr.ph.i16.i.i
-
-.lr.ph.i16.i.i:                                   ; preds = %"_ZN5alloc11collections5btree4node29BalancingContext$LT$K$C$V$GT$15bulk_steal_left17he7fb483450147a16E.exit.i.i.i", %.lr.ph.i16.preheader.i.i
-  %.sroa.02.010.i.i.i = phi i64 [ %i.as, %"_ZN5alloc11collections5btree4node29BalancingContext$LT$K$C$V$GT$15bulk_steal_left17he7fb483450147a16E.exit.i.i.i" ], [ %.sroa.8.0.i, %.lr.ph.i16.preheader.i.i ]
-  %.sroa.03.09.i.i.i = phi ptr [ %i.av, %"_ZN5alloc11collections5btree4node29BalancingContext$LT$K$C$V$GT$15bulk_steal_left17he7fb483450147a16E.exit.i.i.i" ], [ %.sroa.0.0.i, %.lr.ph.i16.preheader.i.i ] ; 3 uses
+.lr.ph.i16.i.i:                                   ; preds = %"_ZN4core3ptr447drop_in_place$LT$alloc..collections..btree..dedup_sorted_iter..DedupSortedIter$LT$alloc..string..String$C$alloc..collections..btree..set_val..SetValZST$C$core..iter..adapters..map..Map$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$C$alloc..collections..btree..set..BTreeSet$LT$alloc..string..String$GT$..from_sorted_iter$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$GT$..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$$GT$17hd451880c6e26889fE.exit.i.i", %"_ZN5alloc11collections5btree4node29BalancingContext$LT$K$C$V$GT$15bulk_steal_left17he7fb483450147a16E.exit.i.i.i"
+  %.sroa.02.010.i.i.i = phi i64 [ %i.as, %"_ZN5alloc11collections5btree4node29BalancingContext$LT$K$C$V$GT$15bulk_steal_left17he7fb483450147a16E.exit.i.i.i" ], [ %.sroa.8.0.i, %"_ZN4core3ptr447drop_in_place$LT$alloc..collections..btree..dedup_sorted_iter..DedupSortedIter$LT$alloc..string..String$C$alloc..collections..btree..set_val..SetValZST$C$core..iter..adapters..map..Map$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$C$alloc..collections..btree..set..BTreeSet$LT$alloc..string..String$GT$..from_sorted_iter$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$GT$..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$$GT$17hd451880c6e26889fE.exit.i.i" ]
+  %.sroa.03.09.i.i.i = phi ptr [ %i.av, %"_ZN5alloc11collections5btree4node29BalancingContext$LT$K$C$V$GT$15bulk_steal_left17he7fb483450147a16E.exit.i.i.i" ], [ %.sroa.0.0.i, %"_ZN4core3ptr447drop_in_place$LT$alloc..collections..btree..dedup_sorted_iter..DedupSortedIter$LT$alloc..string..String$C$alloc..collections..btree..set_val..SetValZST$C$core..iter..adapters..map..Map$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$C$alloc..collections..btree..set..BTreeSet$LT$alloc..string..String$GT$..from_sorted_iter$LT$alloc..vec..into_iter..IntoIter$LT$alloc..string..String$GT$$GT$..$u7b$$u7b$closure$u7d$$u7d$$GT$$GT$$GT$17hd451880c6e26889fE.exit.i.i" ] ; 3 uses
   %i.al = getelementptr inbounds nuw i8, ptr %.sroa.03.09.i.i.i, i64 274
   %i.am = load i16, ptr %i.al, align 2, !noalias !23379, !noundef !23 ; 3 uses
   %.not.i17.i.i = icmp eq i16 %i.am, 0

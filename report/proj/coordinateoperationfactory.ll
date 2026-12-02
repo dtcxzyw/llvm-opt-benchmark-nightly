@@ -204,7 +204,7 @@ bb.adx:                                           ; preds = %bb.adw
   %i.cfe = getelementptr inbounds nuw i8, ptr %90, i64 16 ; 2 uses
   %i.cff = getelementptr inbounds nuw i8, ptr %89, i64 16 ; 3 uses
   %i.cfg = getelementptr inbounds nuw i8, ptr %89, i64 8 ; 2 uses
-  %i.cfh = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %i.cfh = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.cfi = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.cfj = getelementptr inbounds nuw i8, ptr %88, i64 8 ; 2 uses
   %i.cfk = getelementptr inbounds nuw i8, ptr %90, i64 24
@@ -214,10 +214,9 @@ bb.adx:                                           ; preds = %bb.adw
   br label %bb.aei
 
 ._crit_edge1571:                                  ; preds = %._crit_edge1567
-  %i.cfo = load ptr, ptr %5, align 8, !tbaa !154
-  %115 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.cfp = load ptr, ptr %115, align 8, !tbaa !154
-  %i.cfq = icmp eq ptr %i.cfo, %i.cfp
+  %i.cfo = load ptr, ptr %i.cfh, align 8, !tbaa !154
+  %i.cfp = load ptr, ptr %5, align 8, !tbaa !154
+  %i.cfq = icmp eq ptr %i.cfp, %i.cfo
   br i1 %i.cfq, label %._crit_edge1571..critedge524_crit_edge, label %bb.agx
 
 ._crit_edge1571..critedge524_crit_edge:           ; preds = %._crit_edge1571
@@ -620,7 +619,7 @@ bb.akp:                                           ; preds = %bb.ako
   %i.cxy = getelementptr inbounds nuw i8, ptr %111, i64 16 ; 2 uses
   %i.cxz = getelementptr inbounds nuw i8, ptr %110, i64 16 ; 3 uses
   %i.cya = getelementptr inbounds nuw i8, ptr %110, i64 8 ; 2 uses
-  %i.cyb = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %i.cyb = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.cyc = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.cyd = getelementptr inbounds nuw i8, ptr %109, i64 8 ; 2 uses
   %i.cye = getelementptr inbounds nuw i8, ptr %111, i64 24
@@ -630,10 +629,9 @@ bb.akp:                                           ; preds = %bb.ako
   br label %bb.akv
 
 ._crit_edge1580:                                  ; preds = %._crit_edge1576
-  %i.cyi = load ptr, ptr %5, align 8, !tbaa !154
-  %116 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.cyj = load ptr, ptr %116, align 8, !tbaa !154
-  %i.cyk = icmp eq ptr %i.cyi, %i.cyj
+  %i.cyi = load ptr, ptr %i.cyb, align 8, !tbaa !154
+  %i.cyj = load ptr, ptr %5, align 8, !tbaa !154
+  %i.cyk = icmp eq ptr %i.cyj, %i.cyi
   br i1 %i.cyk, label %.critedge526.critedge, label %bb.amv
 
 bb.akq:                                           ; preds = %bb.akn
@@ -1036,7 +1034,7 @@ bb.fp:                                            ; preds = %bb.fo
   %i.tg = getelementptr inbounds nuw i8, ptr %32, i64 16 ; 3 uses
   %i.th = getelementptr inbounds nuw i8, ptr %32, i64 8 ; 2 uses
   %i.ti = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.tj = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %i.tj = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 3 uses
   %i.tk = getelementptr inbounds nuw i8, ptr %5, i64 16
   %i.tl = getelementptr inbounds nuw i8, ptr %31, i64 8 ; 2 uses
   %i.tm = getelementptr inbounds nuw i8, ptr %33, i64 24
@@ -1047,10 +1045,9 @@ bb.fp:                                            ; preds = %bb.fo
 
 ._crit_edge537:                                   ; preds = %._crit_edge533
   %.pre545.pre = load ptr, ptr %28, align 8, !tbaa !157 ; 4 uses
-  %i.tq = load ptr, ptr %5, align 8, !tbaa !154
-  %37 = getelementptr inbounds nuw i8, ptr %5, i64 8
-  %i.tr = load ptr, ptr %37, align 8, !tbaa !154
-  %i.ts = icmp eq ptr %i.tq, %i.tr
+  %i.tq = load ptr, ptr %i.tj, align 8, !tbaa !154
+  %i.tr = load ptr, ptr %5, align 8, !tbaa !154
+  %i.ts = icmp eq ptr %i.tr, %i.tq
   br i1 %i.ts, label %.critedge179, label %bb.in
 
 bb.fq:                                            ; preds = %.thread499

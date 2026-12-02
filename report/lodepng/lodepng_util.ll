@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.critedge
 
 bb.c:                                             ; preds = %.lr.ph401, %bb.b
   %.0214400 = phi i64 [ 0, %.lr.ph401 ], [ %i.dw, %bb.b ]
-  %.0363399 = phi i64 [ 132, %.lr.ph401 ], [ %i.ee, %bb.b ] ; 10 uses
+  %.0363399 = phi i64 [ 132, %.lr.ph401 ], [ %i.ee, %bb.b ] ; 9 uses
   %i.dx = add nuw nsw i64 %.0363399, 8            ; 2 uses
   %i.dy = icmp samesign ugt i64 %i.dx, %2
   br i1 %i.dy, label %_ZN7lodepngL15decodeICCUint32EPKhmPm.exit257, label %bb.d
@@ -247,7 +247,7 @@ bb.f:                                             ; preds = %_ZN7lodepngL15decod
 
 bb.g:                                             ; preds = %bb.f
   %i.en = getelementptr inbounds nuw i8, ptr %1, i64 %.0363399 ; 13 uses
-  %i.eo = load i8, ptr %i.en, align 1, !tbaa !21
+  %i.eo = load i8, ptr %i.en, align 1, !tbaa !21  ; 2 uses
   switch i8 %i.eo, label %_ZN7lodepngL9isICCwordEPKhmmPKc.exit284.thread [
     i8 119, label %bb.h
     i8 114, label %bb.n
@@ -528,6 +528,7 @@ _ZN7lodepngL18decodeICC15Fixed16EPKhmPm.exit290:  ; preds = %_ZN7lodepngL18decod
   br label %.critedge
 
 _ZN7lodepngL9isICCwordEPKhmmPKc.exit284.thread:   ; preds = %bb.g, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit, %bb.i, %bb.h, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit268, %bb.o, %bb.n, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit276, %bb.u, %bb.t, %bb.z, %bb.aa, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit284
+  %3 = phi i8 [ 98, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit284 ], [ %i.eo, %bb.g ], [ 98, %bb.z ], [ 98, %bb.aa ], [ 103, %bb.t ], [ 103, %bb.u ], [ 103, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit276 ], [ 114, %bb.n ], [ 114, %bb.o ], [ 114, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit268 ], [ 119, %bb.h ], [ 119, %bb.i ], [ 119, %_ZN7lodepngL9isICCwordEPKhmmPKc.exit ] ; 2 uses
   %i.jf = tail call fastcc noundef i32 @_ZN7lodepngL9isICCwordEPKhmmPKc(ptr noundef nonnull %1, i64 noundef %2, i64 noundef %.0363399, ptr noundef nonnull @.str.8)
   %.not232 = icmp eq i32 %i.jf, 0
   br i1 %.not232, label %bb.ap, label %bb.af
@@ -693,10 +694,8 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %.not236, label %.critedge, label %bb.at
 
 bb.at:                                            ; preds = %bb.as, %bb.ar, %bb.aq, %bb.ap
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 %.0363399
-  %4 = load i8, ptr %3, align 1, !tbaa !21        ; 2 uses
-  %i.lw = icmp eq i8 %4, 98
-  %i.lx = icmp eq i8 %4, 103
+  %i.lw = icmp eq i8 %3, 98
+  %i.lx = icmp eq i8 %3, 103
   %i.ly = zext i1 %i.lx to i32
   %i.lz = select i1 %i.lw, i32 2, i32 %i.ly       ; 2 uses
   %i.ma = tail call fastcc noundef i32 @_ZN7lodepngL9isICCwordEPKhmmPKc(ptr noundef %1, i64 noundef %2, i64 noundef %.0.i256, ptr noundef nonnull @.str.13)

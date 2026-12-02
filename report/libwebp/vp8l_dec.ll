@@ -205,7 +205,6 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %.thread
   %.pre208 = load i8, ptr %i.bp, align 2, !tbaa !34
-  %7 = zext i8 %.pre208 to i32
   %i.bq = load ptr, ptr %i.u, align 8, !tbaa !31
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 8 ; 2 uses
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !102
@@ -262,10 +261,8 @@ middle.block270:                                  ; preds = %vector.body263
   br i1 %.not145.1, label %.loopexit, label %.lr.ph.preheader.1
 
 .lr.ph.preheader.1:                               ; preds = %.thread158
-  %i.ck = load i8, ptr %i.ci, align 2, !tbaa !34  ; 2 uses
-  %.not227 = icmp eq i8 %i.ck, 0
-  %8 = zext i8 %i.ck to i32
-  %9 = add nuw nsw i32 %7, %8
+  %i.ck = load i8, ptr %i.ci, align 2, !tbaa !34
+  %.not230 = icmp ne i8 %i.ck, 0
   %i.cl = load ptr, ptr %i.u, align 8, !tbaa !31
   %i.cm = getelementptr inbounds nuw i8, ptr %i.cl, i64 8 ; 2 uses
   %i.cn = load ptr, ptr %i.cm, align 8, !tbaa !102
@@ -323,25 +320,16 @@ vector.body250.1:                                 ; preds = %vector.body250
   %i.dl = tail call fastcc i32 @ReadHuffmanCode(i32 noundef 256, ptr noundef %4, ptr noundef %i.l, ptr noundef nonnull %5) ; 2 uses
   %i.dm = load ptr, ptr %i.u, align 8, !tbaa !31
   %i.dn = getelementptr inbounds nuw i8, ptr %i.dm, i64 8
-  %i.do = load ptr, ptr %i.dn, align 8, !tbaa !102 ; 3 uses
+  %i.do = load ptr, ptr %i.dn, align 8, !tbaa !102 ; 2 uses
   %i.dp = getelementptr inbounds nuw i8, ptr %i.bl, i64 16 ; 3 uses
   store ptr %i.do, ptr %i.dp, align 8, !tbaa !32
   %.not145.2 = icmp eq i32 %i.dl, 0
-  br i1 %.not145.2, label %.loopexit, label %10
+  br i1 %.not145.2, label %.loopexit, label %.lr.ph.preheader.2
 
-10:                                               ; preds = %.lr.ph.1
-  br i1 %.not227, label %11, label %.lr.ph.preheader.2
-
-11:                                               ; preds = %10
-  %12 = load i8, ptr %i.do, align 2, !tbaa !34
-  %13 = icmp ne i8 %12, 0
-  br label %.lr.ph.preheader.2
-
-.lr.ph.preheader.2:                               ; preds = %11, %10
-  %.1117.2 = phi i1 [ %13, %11 ], [ true, %10 ]
+.lr.ph.preheader.2:                               ; preds = %.lr.ph.1
   %i.dq = load i8, ptr %i.do, align 2, !tbaa !34
-  %14 = zext i8 %i.dq to i32
-  %15 = add nuw nsw i32 %9, %14
+  %7 = icmp ne i8 %i.dq, 0
+  %.1117.2 = select i1 %.not230, i1 true, i1 %7
   %i.dr = load ptr, ptr %i.u, align 8, !tbaa !31
   %i.ds = getelementptr inbounds nuw i8, ptr %i.dr, i64 8 ; 2 uses
   %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !102
@@ -399,25 +387,16 @@ vector.body237.1:                                 ; preds = %vector.body237
   %i.er = tail call fastcc i32 @ReadHuffmanCode(i32 noundef 256, ptr noundef %4, ptr noundef %i.l, ptr noundef nonnull %5) ; 2 uses
   %i.es = load ptr, ptr %i.u, align 8, !tbaa !31
   %i.et = getelementptr inbounds nuw i8, ptr %i.es, i64 8
-  %i.eu = load ptr, ptr %i.et, align 8, !tbaa !102 ; 3 uses
+  %i.eu = load ptr, ptr %i.et, align 8, !tbaa !102 ; 2 uses
   %i.ev = getelementptr inbounds nuw i8, ptr %i.bl, i64 24 ; 3 uses
   store ptr %i.eu, ptr %i.ev, align 8, !tbaa !32
   %.not145.3 = icmp eq i32 %i.er, 0
-  br i1 %.not145.3, label %.loopexit, label %16
+  br i1 %.not145.3, label %.loopexit, label %.lr.ph.preheader.3
 
-16:                                               ; preds = %.lr.ph.2
-  br i1 %.1117.2, label %.lr.ph.preheader.3, label %17
-
-17:                                               ; preds = %16
-  %18 = load i8, ptr %i.eu, align 2, !tbaa !34
-  %19 = icmp ne i8 %18, 0
-  br label %.lr.ph.preheader.3
-
-.lr.ph.preheader.3:                               ; preds = %17, %16
-  %.1117.3 = phi i1 [ %19, %17 ], [ true, %16 ]
+.lr.ph.preheader.3:                               ; preds = %.lr.ph.2
   %i.ew = load i8, ptr %i.eu, align 2, !tbaa !34
-  %20 = zext i8 %i.ew to i32
-  %21 = add nuw nsw i32 %15, %20
+  %8 = icmp ne i8 %i.ew, 0
+  %spec.select = select i1 %.1117.2, i1 true, i1 %8
   %i.ex = load ptr, ptr %i.u, align 8, !tbaa !31
   %i.ey = getelementptr inbounds nuw i8, ptr %i.ex, i64 8 ; 2 uses
   %i.ez = load ptr, ptr %i.ey, align 8, !tbaa !102
@@ -482,7 +461,7 @@ vector.body.1:                                    ; preds = %vector.body
   br i1 %.not145.4, label %.loopexit, label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph.3
-  br i1 %.1117.3, label %.thread158.4.thread, label %bb.k
+  br i1 %spec.select, label %.thread158.4.thread, label %bb.k
 
 .thread158.4.thread:                              ; preds = %bb.j
   %i.gc = load ptr, ptr %i.u, align 8, !tbaa !31
@@ -499,7 +478,6 @@ bb.j:                                             ; preds = %.lr.ph.3
 
 bb.k:                                             ; preds = %bb.j
   %i.gj = load i8, ptr %i.ga, align 2, !tbaa !34
-  %22 = zext i8 %i.gj to i32
   %i.gk = load ptr, ptr %i.u, align 8, !tbaa !31
   %i.gl = getelementptr inbounds nuw i8, ptr %i.gk, i64 8 ; 2 uses
   %i.gm = load ptr, ptr %i.gl, align 8, !tbaa !102
@@ -528,8 +506,8 @@ bb.k:                                             ; preds = %bb.j
   %i.hg = or i32 %i.hf, %i.hd                     ; 2 uses
   %i.hh = getelementptr inbounds nuw i8, ptr %i.bl, i64 44 ; 2 uses
   store i32 %i.hg, ptr %i.hh, align 4, !tbaa !42
-  %23 = or i32 %21, %22
-  %i.hi = icmp eq i32 %23, 0
+  %9 = or i8 %.pre208, %i.gj
+  %i.hi = icmp eq i8 %9, 0
   br i1 %i.hi, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k

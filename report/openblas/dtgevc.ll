@@ -203,7 +203,7 @@ bb.cu:                                            ; preds = %bb.ct
   %.not1512163916541655 = phi i1 [ false, %bb.cr ], [ true, %.thread1648 ], [ true, %bb.ct ], [ false, %.thread1635 ], [ false, %.thread2416 ] ; 3 uses
   %i.awb = add nsw i32 %i.awa, -1
   store i32 %i.awb, ptr %i.e, align 4, !tbaa !105
-  %i.awc = load i32, ptr %3, align 4, !tbaa !105  ; 3 uses
+  %i.awc = load i32, ptr %3, align 4, !tbaa !105  ; 4 uses
   %.not15431837 = icmp slt i32 %i.awc, 1
   br i1 %.not15431837, label %._crit_edge1845.split, label %.lr.ph1840.preheader
 
@@ -339,8 +339,7 @@ bb.cw:                                            ; preds = %bb.cv
   %i.azu = fcmp oge <2 x double> %i.azt, zeroinitializer
   %i.azv = fneg <2 x double> %i.azt
   %i.azw = select <2 x i1> %i.azu, <2 x double> %i.azt, <2 x double> %i.azv ; 5 uses
-  %16 = load i32, ptr %3, align 4, !tbaa !105
-  %i.azx = shl i32 %16, 1
+  %i.azx = shl i32 %i.awc, 1
   %i.azy = sext i32 %i.azx to i64                 ; 3 uses
   %i.azz = getelementptr [8 x i8], ptr %i.ak, i64 %indvars.iv2292
   %i.baa = getelementptr [8 x i8], ptr %i.azz, i64 %i.azy

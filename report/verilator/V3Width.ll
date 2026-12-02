@@ -205,7 +205,7 @@ define linkonce_odr dso_local void @_ZN12WidthVisitor12patternBasicEP10AstPatter
 bb.a:
   %4 = alloca %class.WidthVP, align 8             ; 5 uses
   %5 = alloca %class.VNumRange, align 8           ; 12 uses
-  %6 = alloca %"class.std::map.508", align 8      ; 11 uses
+  %6 = alloca %"class.std::map.508", align 8      ; 10 uses
   %7 = alloca %"class.std::__cxx11::basic_ostringstream", align 8 ; 12 uses
   %8 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %9 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
@@ -511,7 +511,7 @@ bb.y:                                             ; preds = %bb.x, %bb.n
   %..i92 = call noundef i32 @llvm.smax.i32(i32 %i.cq, i32 %i.cp)
   %i.cr = getelementptr inbounds nuw i8, ptr %6, i64 16
   %i.cs = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 3 uses
-  %i.ct = getelementptr inbounds nuw i8, ptr %6, i64 40 ; 2 uses
+  %i.ct = getelementptr inbounds nuw i8, ptr %6, i64 40 ; 3 uses
   %.not59 = icmp eq ptr %3, null
   %i.cu = getelementptr inbounds nuw i8, ptr %4, i64 8
   %i.cv = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 4 uses
@@ -522,8 +522,7 @@ bb.y:                                             ; preds = %bb.x, %bb.n
   br label %bb.z
 
 ._crit_edge:                                      ; preds = %_ZN9VNVisitor11pushDeletepEP7AstNode.exit
-  %12 = getelementptr inbounds nuw i8, ptr %6, i64 40
-  %i.da = load i64, ptr %12, align 8, !tbaa !183
+  %i.da = load i64, ptr %i.ct, align 8, !tbaa !183
   %i.db = icmp eq i64 %i.da, 0
   br i1 %i.db, label %bb.bm, label %bb.bf
 

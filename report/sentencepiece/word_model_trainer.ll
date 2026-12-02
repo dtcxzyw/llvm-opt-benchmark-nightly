@@ -202,8 +202,7 @@ bb.k:                                             ; preds = %bb.j
 
 _ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit.thread: ; preds = %bb.k
   call void @llvm.lifetime.end.p0(ptr nonnull %9)
-  %i.z = getelementptr inbounds nuw i8, ptr %15, i64 16 ; 2 uses
-  store ptr null, ptr %i.z, align 8, !tbaa !20
+  %i.z = getelementptr inbounds nuw i8, ptr %15, i64 16
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #22
   br label %_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit
 
@@ -211,7 +210,7 @@ bb.l:                                             ; preds = %bb.k
   store i64 %i.x, ptr %9, align 8, !tbaa !14
   store i64 55, ptr %10, align 8, !tbaa !14
   %i.aa = invoke noundef ptr @_ZN4absl12lts_2026052613StatusBuilder11InitRepImplENS0_6StatusE(ptr nofreeobj noundef nonnull align 8 dereferenceable(8) %9)
-          to label %bb.m unwind label %.body.i    ; 10 uses
+          to label %bb.m unwind label %.body.i    ; 11 uses
 
 bb.m:                                             ; preds = %bb.l
   %i.ab = load i64, ptr %9, align 8, !tbaa !14    ; 2 uses
@@ -333,13 +332,13 @@ bb.v:                                             ; preds = %_ZNO4absl12lts_2026
   %i.bh = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.bg, ptr noundef nonnull align 1 dereferenceable(3) @.str.4, i64 noundef 2)
           to label %_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit unwind label %bb.y ; 0 uses
 
-_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit: ; preds = %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit.thread, %.noexc123
-  %i.bi = phi ptr [ %i.z, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit.thread ], [ %i.ah, %.noexc123 ] ; 2 uses
+_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit: ; preds = %.noexc123, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit.thread
+  %i.bi = phi ptr [ null, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit.thread ], [ %i.aa, %.noexc123 ]
+  %24 = phi ptr [ %i.z, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit.thread ], [ %i.ah, %.noexc123 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %8)
-  %24 = load ptr, ptr %i.bi, align 8, !noalias !109
-  %i.bj = ptrtoint ptr %24 to i64
+  %i.bj = ptrtoint ptr %i.bi to i64
   store i64 %i.bj, ptr %8, align 8, !tbaa !20, !noalias !109
-  store ptr null, ptr %i.bi, align 8, !tbaa !20, !noalias !109
+  store ptr null, ptr %24, align 8, !tbaa !20, !noalias !109
   invoke void @_ZN4absl12lts_2026052613StatusBuilder31CreateStatusAndConditionallyLogENS0_14SourceLocationESt10unique_ptrINS1_3RepESt14default_deleteIS4_EE(ptr dead_on_unwind writable sret(%"class.absl::lts_20260526::Status") align 8 %0, i64 32, ptr nonnull @.str, ptr nofreeobj noundef nonnull align 8 dereferenceable(8) %8)
           to label %bb.w unwind label %bb.x
 
@@ -394,8 +393,7 @@ bb.aa:                                            ; preds = %bb.z
 
 _ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit151.thread: ; preds = %bb.aa
   call void @llvm.lifetime.end.p0(ptr nonnull %6)
-  %i.bs = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 2 uses
-  store ptr null, ptr %i.bs, align 8, !tbaa !20
+  %i.bs = getelementptr inbounds nuw i8, ptr %16, i64 16
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #22
   br label %_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit175
 
@@ -403,7 +401,7 @@ bb.ab:                                            ; preds = %bb.aa
   store i64 %i.bq, ptr %6, align 8, !tbaa !14
   store i64 55, ptr %7, align 8, !tbaa !14
   %i.bt = invoke noundef ptr @_ZN4absl12lts_2026052613StatusBuilder11InitRepImplENS0_6StatusE(ptr nofreeobj noundef nonnull align 8 dereferenceable(8) %6)
-          to label %bb.ac unwind label %.body.i143 ; 10 uses
+          to label %bb.ac unwind label %.body.i143 ; 11 uses
 
 bb.ac:                                            ; preds = %bb.ab
   %i.bu = load i64, ptr %6, align 8, !tbaa !14    ; 2 uses
@@ -521,13 +519,13 @@ bb.al:                                            ; preds = %_ZNO4absl12lts_2026
   %i.da = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.cz, ptr noundef nonnull align 1 dereferenceable(3) @.str.4, i64 noundef 2)
           to label %_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit175 unwind label %bb.ao ; 0 uses
 
-_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit175: ; preds = %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit151.thread, %.noexc173
-  %i.db = phi ptr [ %i.bs, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit151.thread ], [ %i.ca, %.noexc173 ] ; 2 uses
+_ZNO4absl12lts_2026052613StatusBuilderlsIA3_cEEOS1_RKT_.exit175: ; preds = %.noexc173, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit151.thread
+  %i.db = phi ptr [ null, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit151.thread ], [ %i.bt, %.noexc173 ]
+  %25 = phi ptr [ %i.bs, %_ZNO4absl12lts_2026052613StatusBuilderlsIA26_cEEOS1_RKT_.exit151.thread ], [ %i.ca, %.noexc173 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5)
-  %25 = load ptr, ptr %i.db, align 8, !noalias !111
-  %i.dc = ptrtoint ptr %25 to i64
+  %i.dc = ptrtoint ptr %i.db to i64
   store i64 %i.dc, ptr %5, align 8, !tbaa !20, !noalias !111
-  store ptr null, ptr %i.db, align 8, !tbaa !20, !noalias !111
+  store ptr null, ptr %25, align 8, !tbaa !20, !noalias !111
   invoke void @_ZN4absl12lts_2026052613StatusBuilder31CreateStatusAndConditionallyLogENS0_14SourceLocationESt10unique_ptrINS1_3RepESt14default_deleteIS4_EE(ptr dead_on_unwind writable sret(%"class.absl::lts_20260526::Status") align 8 %0, i64 33, ptr nonnull @.str, ptr nofreeobj noundef nonnull align 8 dereferenceable(8) %5)
           to label %bb.am unwind label %bb.an
 

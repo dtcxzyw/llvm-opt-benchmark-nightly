@@ -205,49 +205,44 @@ bb.er:                                            ; preds = %.backedge.i201, %.l
   br i1 %i.aag, label %.backedge.i201, label %bb.fv
 
 ._crit_edge127.i:                                 ; preds = %.backedge.i201
+  %.pre211.i = load i64, ptr %i.un, align 8, !noalias !1889 ; 4 uses
   %i.aah = uitofp nneg i64 %i.uz to double
   %i.aai = fmul double %i.rg, %i.aah
   %i.aaj = call i64 @llvm.fptoui.sat.i64.f64(double %i.aai)
   %.sroa.0.0.i89.i = call noundef i64 @llvm.umax.i64(i64 %i.aaj, i64 %i.qx)
-  %i.aak = load ptr, ptr %i.um, align 8, !noalias !1889, !nonnull !6, !noundef !6 ; 3 uses
-  %4 = load i64, ptr %i.un, align 8, !noalias !1889, !noundef !6 ; 5 uses
+  %i.aak = load ptr, ptr %i.um, align 8, !noalias !1889, !nonnull !6, !noundef !6 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n), !noalias !1896
   store ptr %i.a, ptr %i.n, align 8, !noalias !1897
-  %i.aal = icmp samesign ult i64 %4, 2
+  %i.aal = icmp samesign ult i64 %.pre211.i, 2
   br i1 %i.aal, label %bb.ev, label %bb.es, !prof !23
 
 bb.es:                                            ; preds = %._crit_edge127.i
-  %i.aam = icmp samesign ult i64 %4, 21
+  %i.aam = icmp samesign ult i64 %.pre211.i, 21
   br i1 %i.aam, label %bb.eu, label %bb.et, !prof !23
 
 bb.et:                                            ; preds = %bb.es
-  invoke void @_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable14driftsort_mainTjdENCINvMNtCscdodAO9FK5_5alloc5sliceSBZ_7sort_byNCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1T_14UnigramTrainer21prune_sentence_piecess1_0E0INtNtB1b_3vec3VecBZ_EEB1Z_(ptr noalias noundef nonnull align 8 %i.aak, i64 noundef range(i64 0, 576460752303423488) %4, ptr noalias noundef nonnull align 8 dereferenceable(8) %i.n)
-          to label %thread-pre-split.i unwind label %.loopexit.split-lp27.i.loopexit, !noalias !1893
+  invoke void @_RINvNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable14driftsort_mainTjdENCINvMNtCscdodAO9FK5_5alloc5sliceSBZ_7sort_byNCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB1T_14UnigramTrainer21prune_sentence_piecess1_0E0INtNtB1b_3vec3VecBZ_EEB1Z_(ptr noalias noundef nonnull align 8 %i.aak, i64 noundef range(i64 0, 576460752303423488) %.pre211.i, ptr noalias noundef nonnull align 8 dereferenceable(8) %i.n)
+          to label %bb.ev unwind label %.loopexit.split-lp27.i.loopexit, !noalias !1893
 
 bb.eu:                                            ; preds = %bb.es
-  invoke void @_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort25insertion_sort_shift_leftTjdENCINvMNtCscdodAO9FK5_5alloc5sliceSB1m_7sort_byNCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2h_14UnigramTrainer21prune_sentence_piecess1_0E0EB2n_(ptr noalias noundef nonnull align 8 %i.aak, i64 noundef range(i64 0, 576460752303423488) %4, i64 noundef 1, ptr noalias noundef nonnull align 8 dereferenceable(8) %i.n)
-          to label %thread-pre-split.i unwind label %.loopexit.split-lp27.i.loopexit, !noalias !1893
+  invoke void @_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6shared9smallsort25insertion_sort_shift_leftTjdENCINvMNtCscdodAO9FK5_5alloc5sliceSB1m_7sort_byNCNvMs_NtNtNtCs2JiOgHzbbc7_10tokenizers6models7unigram7trainerNtB2h_14UnigramTrainer21prune_sentence_piecess1_0E0EB2n_(ptr noalias noundef nonnull align 8 %i.aak, i64 noundef range(i64 0, 576460752303423488) %.pre211.i, i64 noundef 1, ptr noalias noundef nonnull align 8 dereferenceable(8) %i.n)
+          to label %bb.ev unwind label %.loopexit.split-lp27.i.loopexit, !noalias !1893
 
-thread-pre-split.i:                               ; preds = %bb.eu, %bb.et
-  %.pr.i = load i64, ptr %i.un, align 8, !noalias !1889
-  %.pre = load ptr, ptr %i.um, align 8, !noalias !1889
-  br label %bb.ev
-
-bb.ev:                                            ; preds = %thread-pre-split.i, %._crit_edge127.i
-  %5 = phi ptr [ %.pre, %thread-pre-split.i ], [ %i.aak, %._crit_edge127.i ] ; 4 uses
-  %6 = phi i64 [ %.pr.i, %thread-pre-split.i ], [ %4, %._crit_edge127.i ] ; 3 uses
+bb.ev:                                            ; preds = %bb.eu, %bb.et, %._crit_edge127.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !1896
-  %i.aan = load i64, ptr %i.x, align 8, !range !11, !noalias !1889, !noundef !6
-  %i.aao = icmp ult i64 %6, 576460752303423488
+  %4 = load ptr, ptr %i.um, align 8, !noalias !1889, !nonnull !6, !noundef !6 ; 4 uses
+  %5 = load i64, ptr %i.x, align 8, !range !11, !noalias !1889, !noundef !6
+  %i.aan = load i64, ptr %i.un, align 8, !noalias !1889, !noundef !6 ; 3 uses
+  %i.aao = icmp ult i64 %i.aan, 576460752303423488
   call void @llvm.assume(i1 %i.aao)
-  %.idx135.i = shl nuw nsw i64 %6, 4
-  %i.aap = getelementptr inbounds nuw i8, ptr %5, i64 %.idx135.i
+  %.idx135.i = shl nuw nsw i64 %i.aan, 4
+  %i.aap = getelementptr inbounds nuw i8, ptr %4, i64 %.idx135.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !1889
-  store ptr %5, ptr %i.t, align 8, !noalias !1889
-  store ptr %5, ptr %.sroa.4.0..sroa_idx.i202, align 8, !noalias !1889
-  store i64 %i.aan, ptr %.sroa.5.0..sroa_idx.i203, align 8, !noalias !1889
+  store ptr %4, ptr %i.t, align 8, !noalias !1889
+  store ptr %4, ptr %.sroa.4.0..sroa_idx.i202, align 8, !noalias !1889
+  store i64 %5, ptr %.sroa.5.0..sroa_idx.i203, align 8, !noalias !1889
   store ptr %i.aap, ptr %.sroa.6.0..sroa_idx.i204, align 8, !noalias !1889
-  %i.aaq = icmp eq i64 %6, 0
+  %i.aaq = icmp eq i64 %i.aan, 0
   br i1 %i.aaq, label %_RNvXs4_NtNtCscdodAO9FK5_5alloc3vec9into_iterINtB5_8IntoIterTjdEENtNtNtNtCs4NRVxsYgnAr_4core4iter6traits8iterator8Iterator4nextCs2JiOgHzbbc7_10tokenizers.exit.i, label %.lr.ph129.i
 
 .lr.ph129.i:                                      ; preds = %bb.ev
@@ -266,7 +261,7 @@ bb.ev:                                            ; preds = %thread-pre-split.i,
 
 bb.ew:                                            ; preds = %bb.fe, %.lr.ph129.i
   %i.aar = phi i64 [ %.pre211.i.a, %.lr.ph129.i ], [ %i.abk, %bb.fe ]
-  %i.aas = phi ptr [ %5, %.lr.ph129.i ], [ %i.abm, %bb.fe ] ; 2 uses
+  %i.aas = phi ptr [ %4, %.lr.ph129.i ], [ %i.abm, %bb.fe ] ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !1898)
   %i.aat = getelementptr inbounds nuw i8, ptr %i.aas, i64 16
   store ptr %i.aat, ptr %.sroa.4.0..sroa_idx.i202, align 8, !alias.scope !1898, !noalias !1889
