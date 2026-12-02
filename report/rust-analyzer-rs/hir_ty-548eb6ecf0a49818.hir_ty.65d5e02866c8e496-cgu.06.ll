@@ -205,13 +205,13 @@ bb.f:                                             ; preds = %_RNvMs8_NtNtNtCshzW
   %i.ac = load i64, ptr %i.ab, align 8, !alias.scope !12278, !noundef !245
   call fastcc void @_RNvMs6_NtNtCs8K4cjrcxBsw_6hir_ty17method_resolution5probeINtB5_12ProbeContextNtB5_18ProbeForNameChoiceE19consider_candidatesB9_(ptr noalias nofree noundef align 8 captures(address) dereferenceable(112) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(280) %1, ptr noundef nonnull %i.x, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) %3, i64 noundef range(i64 0, 288230376151711744) %4, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) %i.aa, i64 noundef %i.ac, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable_or_null(40) null)
   %i.ad = load i64, ptr %i.a, align 8, !range !243, !noalias !12279, !noundef !245 ; 2 uses
-  %or.cond.not.i = icmp eq i64 %i.ad, 0
-  br i1 %or.cond.not.i, label %bb.h, label %bb.g
+  %or.cond.not.i = icmp eq i64 %i.ad, 2
+  %6 = trunc i64 %i.ad to i1                      ; 2 uses
+  %or.cond.i = or i1 %or.cond.not.i, %6
+  br i1 %or.cond.i, label %bb.g, label %bb.h
 
 bb.g:                                             ; preds = %bb.f
-  %6 = and i64 %i.ad, 1
-  %or.cond7.not.i = icmp eq i64 %6, 0
-  br i1 %or.cond7.not.i, label %.sink.split.i, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtNtCs8K4cjrcxBsw_6hir_ty17method_resolution5probe4PickNtB11_11MethodErrorEEB13_.exit14.i
+  br i1 %6, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtNtCs8K4cjrcxBsw_6hir_ty17method_resolution5probe4PickNtB11_11MethodErrorEEB13_.exit14.i, label %.sink.split.i
 
 bb.h:                                             ; preds = %bb.f
   %i.ae = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -614,13 +614,13 @@ bb.c:                                             ; preds = %bb.a
   %i.f = load i64, ptr %i.e, align 8, !noundef !245
   call fastcc void @_RNvMs6_NtNtCs8K4cjrcxBsw_6hir_ty17method_resolution5probeINtB5_12ProbeContextNtB5_18ProbeForNameChoiceE19consider_candidatesB9_(ptr noalias nofree noundef align 8 captures(address) dereferenceable(112) %i.a, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(280) %0, ptr noundef nonnull %1, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) %2, i64 noundef %3, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) %i.d, i64 noundef %i.f, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable_or_null(40) null)
   %i.g = load i64, ptr %i.a, align 8, !range !243, !noundef !245 ; 2 uses
-  %or.cond.not = icmp eq i64 %i.g, 0
-  br i1 %or.cond.not, label %bb.e, label %bb.d
+  %or.cond.not = icmp eq i64 %i.g, 2
+  %4 = trunc i64 %i.g to i1                       ; 2 uses
+  %or.cond = or i1 %or.cond.not, %4
+  br i1 %or.cond, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
-  %4 = and i64 %i.g, 1
-  %or.cond7.not = icmp eq i64 %4, 0
-  br i1 %or.cond7.not, label %.sink.split, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtNtCs8K4cjrcxBsw_6hir_ty17method_resolution5probe4PickNtB11_11MethodErrorEEB13_.exit14
+  br i1 %4, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtNtCs8K4cjrcxBsw_6hir_ty17method_resolution5probe4PickNtB11_11MethodErrorEEB13_.exit14, label %.sink.split
 
 bb.e:                                             ; preds = %bb.c
   %i.h = getelementptr inbounds nuw i8, ptr %i.a, i64 8

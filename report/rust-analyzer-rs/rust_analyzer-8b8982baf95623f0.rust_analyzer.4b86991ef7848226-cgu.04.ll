@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %bb.e
           to label %bb.g unwind label %bb.d       ; 2 uses
 
 bb.g:                                             ; preds = %bb.f
-  %i.o = extractvalue { i32, i8 } %i.n, 1         ; 2 uses
+  %i.o = extractvalue { i32, i8 } %i.n, 1         ; 3 uses
   %.not = icmp eq i8 %i.o, 2
   %i.p = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.q = load ptr, ptr %i.p, align 8, !nonnull !81, !noundef !81 ; 2 uses
@@ -255,11 +255,11 @@ bb.m:                                             ; preds = %bb.l
   unreachable
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs4sl5YdnrCxp_3vfs8vfs_path7VfsPathECs6u1mgJOKDyY_13rust_analyzer.exit: ; preds = %bb.h, %bb.k
-  %.mask = and i8 %i.o, 1                         ; 2 uses
+  %.mask = and i8 %i.o, 1
   %.6 = zext nneg i8 %.mask to i32
   %i.ab = extractvalue { i32, i8 } %i.n, 0
-  %3 = icmp eq i8 %.mask, 0
-  %.sroa.4.0 = select i1 %3, i32 undef, i32 %i.ab
+  %3 = trunc i8 %i.o to i1
+  %.sroa.4.0 = select i1 %3, i32 %i.ab, i32 undef
   call void @_RNvXs1_NtCsbSS6DM8SDEO_5alloc7raw_vecINtB5_6RawVechENtNtNtCshzWfHUSfYae_4core3ops4drop4Drop4dropCs6u1mgJOKDyY_13rust_analyzer(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.w)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   %i.ac = insertvalue { i32, i32 } poison, i32 %.6, 0
