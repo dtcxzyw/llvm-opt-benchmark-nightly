@@ -202,8 +202,8 @@ bb.as:                                            ; preds = %bb.aq
   br label %bb.ay
 
 bb.at:                                            ; preds = %bb.aq
-  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 26
-  %i.bm = load i8, ptr %i.bl, align 2, !tbaa !110 ; 2 uses
+  %i.bl = getelementptr inbounds nuw i8, ptr %0, i64 26 ; 2 uses
+  %i.bm = load i8, ptr %i.bl, align 2, !tbaa !110
   %i.bn = icmp slt i8 %i.bm, 0
   br i1 %i.bn, label %bb.au, label %bb.av
 
@@ -212,42 +212,8 @@ bb.au:                                            ; preds = %bb.at
   br label %bb.ax
 
 bb.av:                                            ; preds = %bb.at
-  %5 = zext nneg i8 %i.bm to i64
-  %6 = shl nuw nsw i64 %5, 56
-  %7 = getelementptr inbounds nuw i8, ptr %0, i64 27
-  %8 = load i8, ptr %7, align 1, !tbaa !110
-  %9 = zext i8 %8 to i64
-  %10 = shl nuw nsw i64 %9, 48
-  %11 = or disjoint i64 %10, %6
-  %12 = getelementptr inbounds nuw i8, ptr %0, i64 28
-  %13 = load i8, ptr %12, align 4, !tbaa !110
-  %14 = zext i8 %13 to i64
-  %15 = shl nuw nsw i64 %14, 40
-  %16 = or disjoint i64 %11, %15
-  %17 = getelementptr inbounds nuw i8, ptr %0, i64 29
-  %18 = load i8, ptr %17, align 1, !tbaa !110
-  %19 = zext i8 %18 to i64
-  %20 = shl nuw nsw i64 %19, 32
-  %21 = or disjoint i64 %16, %20
-  %22 = getelementptr inbounds nuw i8, ptr %0, i64 30
-  %23 = load i8, ptr %22, align 2, !tbaa !110
-  %24 = zext i8 %23 to i64
-  %25 = shl nuw nsw i64 %24, 24
-  %26 = or disjoint i64 %21, %25
-  %27 = getelementptr inbounds nuw i8, ptr %0, i64 31
-  %28 = load i8, ptr %27, align 1, !tbaa !110
-  %29 = zext i8 %28 to i64
-  %30 = shl nuw nsw i64 %29, 16
-  %31 = or disjoint i64 %26, %30
-  %32 = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %33 = load i8, ptr %32, align 8, !tbaa !110
-  %34 = zext i8 %33 to i64
-  %35 = shl nuw nsw i64 %34, 8
-  %36 = or i64 %31, %35
-  %37 = getelementptr inbounds nuw i8, ptr %0, i64 33
-  %38 = load i8, ptr %37, align 1, !tbaa !110
-  %39 = zext i8 %38 to i64
-  %40 = or i64 %36, %39
+  %5 = load i64, ptr %i.bl, align 2, !tbaa !110
+  %6 = call i64 @llvm.bswap.i64(i64 %5)
   br label %bb.ay
 
 bb.aw:                                            ; preds = %bb.aq
@@ -266,7 +232,7 @@ bb.ax:                                            ; preds = %.loopexit87.i, %bb.
   br label %bb.bp
 
 bb.ay:                                            ; preds = %bb.av, %bb.as, %bb.ar
-  %.sink.i = phi i64 [ %40, %bb.av ], [ %i.bk, %bb.as ], [ %i.bc, %bb.ar ]
+  %.sink.i = phi i64 [ %6, %bb.av ], [ %i.bk, %bb.as ], [ %i.bc, %bb.ar ]
   %i.bo = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
   store i64 %.sink.i, ptr %i.bo, align 8, !tbaa !107
   store i32 0, ptr %0, align 8, !tbaa !141
@@ -668,6 +634,9 @@ declare i32 @Curl_http_setup_conn(ptr noundef, ptr noundef) local_unnamed_addr #
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umin.i64(i64, i64) #6
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare i64 @llvm.bswap.i64(i64) #6
 
 attributes #0 = { nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }

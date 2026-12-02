@@ -205,8 +205,7 @@ _ZN4time4date4Date12previous_day17hc52982cc18842e31E.exit.i: ; preds = %bb.h
   %.sroa.3.0.insert.shift.i.i.i = shl nuw nsw i64 %.sroa.016.1.i.i59, 40
   %.sroa.3.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.4.0.insert.shift.i.i.i, %.sroa.3.0.insert.shift.i.i.i
   %.sroa.2.0.insert.ext.i.i.i = shl nuw nsw i64 %.sroa.09.150.i.i4855, 32
-  %.sroa.2.0.insert.shift.i.i.i = and i64 %.sroa.2.0.insert.ext.i.i.i, 1095216660480
-  %.sroa.2.0.insert.insert.i.i.i = or disjoint i64 %.sroa.2.0.insert.shift.i.i.i, %.sroa.3.0.insert.insert.i.i.i
+  %.sroa.2.0.insert.insert.i.i.i = add nuw nsw i64 %.sroa.2.0.insert.ext.i.i.i, %.sroa.3.0.insert.insert.i.i.i
   br label %bb.o
 
 _ZN4time4time4Time17adjusting_add_std17hf0195822e7fec443E.exit.i.thread: ; preds = %bb.a
@@ -609,7 +608,7 @@ bb.e:                                             ; preds = %bb.b
   %.lhs.trunc20.i.i = trunc nuw nsw i32 %i.bd to i16
   %i.be = udiv i16 %.lhs.trunc20.i.i, 60
   %i.bf = urem i32 %.lhs.trunc.i.i, 60
-  %i.bg = icmp ult i64 %spec.select.i.i.i, 86400
+  %i.bg = icmp samesign ult i64 %spec.select.i.i.i, 86400
   tail call void @llvm.assume(i1 %i.bg)
   %.sroa.0.sroa.2.0.extract.trunc21.i = zext nneg i32 %i.bf to i64
   %.sroa.0.sroa.3.0.extract.trunc23.i = zext nneg i16 %i.be to i64

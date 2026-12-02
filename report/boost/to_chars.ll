@@ -206,7 +206,7 @@ bb.dz:                                            ; preds = %_ZN5boost8charconv6
   %i.zd = lshr i64 %i.zc, 20
   %i.ze = add nuw nsw i64 %i.zd, 1                ; 2 uses
   %sh.diff2414 = lshr i64 %i.ze, 31
-  %i.zf = and i64 %sh.diff2414, 8190
+  %i.zf = and i64 %sh.diff2414, 1022
   %i.zg = getelementptr inbounds nuw i8, ptr @_ZN5boost8charconv6detail34additional_static_data_holder_implILb1EE15radix_100_tableE, i64 %i.zf
   %i.zh = load i16, ptr %i.zg, align 2
   store i16 %i.zh, ptr %.222065, align 1
@@ -259,9 +259,9 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.aal = add nuw nsw i64 %i.aak, %i.aag         ; 2 uses
   %i.aam = tail call noundef i64 @llvm.umulh.i64(i64 %i.aal, i64 3022314549036573)
   %i.aan = lshr i64 %i.aam, 14                    ; 2 uses
-  %i.aao = trunc i64 %i.aan to i32
-  %.neg1112 = mul i64 %i.aan, 4194967296
-  %i.aap = add i64 %.neg1112, %i.aal
+  %i.aao = trunc nuw nsw i64 %i.aan to i32
+  %.neg1112 = mul nuw nsw i64 %i.aan, 4194967296
+  %i.aap = add nuw nsw i64 %.neg1112, %i.aal
   tail call void @_ZN5boost8charconv6detail14print_8_digitsEjPc(i32 noundef %i.aao, ptr noundef nonnull %.222065) #14
   %i.aaq = getelementptr inbounds nuw i8, ptr %.222065, i64 8
   %i.aar = and i64 %i.aap, 4294967295
@@ -366,7 +366,7 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.adk = add nuw nsw i64 %i.adj, %i.adf         ; 2 uses
   %i.adl = tail call noundef i64 @llvm.umulh.i64(i64 %i.adk, i64 3022314549036573)
   %i.adm = lshr i64 %i.adl, 14
-  %i.adn = trunc i64 %i.adm to i32                ; 2 uses
+  %i.adn = trunc nuw nsw i64 %i.adm to i32        ; 2 uses
   %i.ado = trunc i64 %i.adk to i32
   %.neg1111 = mul i32 %i.adn, -100000000
   %i.adp = add i32 %.neg1111, %i.ado
@@ -401,7 +401,7 @@ bb.ef:                                            ; preds = %_ZN5boost8charconv6
 bb.eg:                                            ; preds = %_ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lowerImEET_S5_Pmm.exit1253
   %i.adx = mul nuw nsw i64 %i.aco, 429497         ; 2 uses
   %sh.diff2410 = lshr i64 %i.adx, 31
-  %i.ady = and i64 %sh.diff2410, 4294967294
+  %i.ady = and i64 %sh.diff2410, 510
   %i.adz = getelementptr inbounds nuw i8, ptr @_ZN5boost8charconv6detail34additional_static_data_holder_implILb1EE15radix_100_tableE, i64 %i.ady
   %i.aea = load i16, ptr %i.adz, align 2
   store i16 %i.aea, ptr %.222065, align 1
@@ -804,8 +804,8 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE8generateImEET_S5_Pmm.exi
   store i64 %i.aox, ptr %i.e, align 16, !tbaa !15
   %i.apa = trunc i64 %i.aoz to i1                 ; 2 uses
   %i.apb = lshr i64 %i.aoz, 1                     ; 2 uses
-  %i.apc = tail call noundef i64 @llvm.umulh.i64(i64 %i.apb, i64 1844674407371) ; 5 uses
-  %i.apd = trunc i64 %i.apc to i32                ; 3 uses
+  %i.apc = tail call noundef i64 @llvm.umulh.i64(i64 %i.apb, i64 1844674407371) ; 8 uses
+  %i.apd = trunc nuw nsw i64 %i.apc to i32
   %i.ape = trunc i64 %i.apb to i32
   %.neg1102 = mul i32 %i.apd, -10000000
   %i.apf = add i32 %.neg1102, %i.ape              ; 10 uses
@@ -820,14 +820,13 @@ bb.fp:                                            ; preds = %_ZN5boost8charconv6
 bb.fq:                                            ; preds = %bb.fp
   %i.apj = sub nuw nsw i32 %.910062063, %i.aph    ; 5 uses
   %i.apk = icmp eq i32 %i.aph, 6
-  %6 = and i64 %i.apc, 4294967295                 ; 2 uses
   br i1 %i.apk, label %.thread2797, label %bb.fr
 
 .thread2797:                                      ; preds = %bb.fq
-  %i.apl = mul nuw nsw i64 %6, 429497
+  %i.apl = mul nuw nsw i64 %i.apc, 429497
   %i.apm = add nuw nsw i64 %i.apl, 1              ; 2 uses
   %sh.diff2396 = lshr i64 %i.apm, 31
-  %i.apn = and i64 %sh.diff2396, 2097150
+  %i.apn = and i64 %sh.diff2396, 268435454
   %i.apo = getelementptr inbounds nuw i8, ptr @_ZN5boost8charconv6detail34additional_static_data_holder_implILb1EE15radix_100_tableE, i64 %i.apn
   %i.app = load i16, ptr %i.apo, align 2
   store i16 %i.app, ptr %.222065, align 1
@@ -835,7 +834,7 @@ bb.fq:                                            ; preds = %bb.fp
   br label %.lr.ph2497.preheader
 
 bb.fr:                                            ; preds = %bb.fq
-  %i.apr = mul nuw nsw i64 %6, 687195
+  %i.apr = mul nuw nsw i64 %i.apc, 687195
   %i.aps = lshr i64 %i.apr, 4
   %i.apt = add nuw nsw i64 %i.aps, 1              ; 2 uses
   %i.apu = icmp samesign ult i32 %i.qb, 21
@@ -912,8 +911,7 @@ bb.fu:                                            ; preds = %bb.fp
   br i1 %.not1103, label %bb.fz, label %bb.fv
 
 bb.fv:                                            ; preds = %bb.fu
-  %7 = and i64 %i.apc, 4294967295
-  %i.aqs = mul nuw nsw i64 %7, 687195
+  %i.aqs = mul nuw nsw i64 %i.apc, 687195
   %i.aqt = lshr i64 %i.aqs, 4
   %i.aqu = add nuw nsw i64 %i.aqt, 1              ; 3 uses
   %i.aqv = icmp samesign ult i32 %i.qb, 22
@@ -990,11 +988,11 @@ bb.gd:                                            ; preds = %bb.gc
 
 _ZN5boost8charconv6detail18has_further_digitsILj1ELj16ENS1_24extended_cache_long_implILb1EEEEEbmiRiNS1_6uconstIXT_EEENS6_IXT0_EEE.exit: ; preds = %bb.gb, %bb.gc, %bb.gd
   %.0.i.i1423 = phi i32 [ %i.arr, %bb.gd ], [ 1, %bb.gb ], [ 0, %bb.gc ]
-  %i.ars = icmp ugt i32 %i.apd, 500000
+  %i.ars = icmp samesign ugt i64 %i.apc, 500000
   br i1 %i.ars, label %.thread2010.sink.split, label %_ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_next_subsegmentINS1_32uint_with_known_number_of_digitsILj6ELb1EEEbJETnNSt9enable_ifIXsr3std7is_sameIT0_bEE5valueEbE4typeELb1EEEbjT_S6_DpT1_.exit
 
 _ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_next_subsegmentINS1_32uint_with_known_number_of_digitsILj6ELb1EEEbJETnNSt9enable_ifIXsr3std7is_sameIT0_bEE5valueEbE4typeELb1EEEbjT_S6_DpT1_.exit: ; preds = %_ZN5boost8charconv6detail18has_further_digitsILj1ELj16ENS1_24extended_cache_long_implILb1EEEEEbmiRiNS1_6uconstIXT_EEENS6_IXT0_EEE.exit
-  %i.art = icmp eq i32 %i.apd, 500000
+  %i.art = icmp eq i64 %i.apc, 500000
   %i.aru = and i32 %.69382064, 1
   %i.arv = or i32 %.0.i.i1423, %i.aru
   %.fr2395 = freeze i32 %i.arv
@@ -1003,14 +1001,12 @@ _ZN5boost8charconv6detailL65check_rounding_condition_subsegment_boundary_with_ne
   br i1 %i.arx, label %.thread2010.sink.split, label %.thread2095.sink.split
 
 bb.ge:                                            ; preds = %bb.ga
-  %8 = and i64 %i.apc, 4294967295
-  %i.ary = mul nuw nsw i64 %8, 429497
+  %i.ary = mul nuw nsw i64 %i.apc, 429497
   %i.arz = add nuw nsw i64 %i.ary, 1
   br label %bb.gh
 
 bb.gf:                                            ; preds = %bb.fz
-  %9 = and i64 %i.apc, 4294967295
-  %i.asa = mul nuw nsw i64 %9, 687195
+  %i.asa = mul nuw nsw i64 %i.apc, 687195
   %i.asb = lshr i64 %i.asa, 4
   %i.asc = add nuw nsw i64 %i.asb, 1              ; 2 uses
   %i.asd = icmp samesign ult i32 %i.qb, 21
@@ -1413,10 +1409,9 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE8generateImEET_S5_Pmm.exi
   store i64 %i.bkr, ptr %i.e, align 16, !tbaa !15
   %i.bku = tail call noundef i64 @llvm.umulh.i64(i64 %i.bkt, i64 3022314549036573)
   %i.bkv = lshr i64 %i.bku, 14                    ; 2 uses
-  %.neg1120 = mul i64 %i.bkv, 4194967296
-  %i.bkw = add i64 %.neg1120, %i.bkt
-  %10 = and i64 %i.bkv, 4294967295
-  %i.bkx = mul nuw nsw i64 %10, 140737489
+  %.neg1120 = mul nuw nsw i64 %i.bkv, 4194967296
+  %i.bkw = add nuw nsw i64 %.neg1120, %i.bkt
+  %i.bkx = mul nuw nsw i64 %i.bkv, 140737489
   %i.bky = lshr i64 %i.bkx, 15
   %i.bkz = add nuw nsw i64 %i.bky, 1              ; 2 uses
   %sh.diff.i = lshr i64 %i.bkz, 31
@@ -1714,7 +1709,7 @@ bb.ju:                                            ; preds = %_ZN5boost8charconv6
   %i.brz = mul nuw nsw i64 %i.brx, 429497
   %i.bsa = add nuw nsw i64 %i.brz, 1              ; 2 uses
   %sh.diff.i1511 = lshr i64 %i.bsa, 31
-  %i.bsb = and i64 %sh.diff.i1511, 2097150
+  %i.bsb = and i64 %sh.diff.i1511, 1022
   %i.bsc = getelementptr inbounds nuw i8, ptr @_ZN5boost8charconv6detail34additional_static_data_holder_implILb1EE15radix_100_tableE, i64 %i.bsb
   %i.bsd = load i16, ptr %i.bsc, align 2
   store i16 %i.bsd, ptr %i.bry, align 1
@@ -1769,9 +1764,9 @@ _ZN5boost8charconv6detail22fixed_point_calculatorILm3EE26generate_and_discard_lo
   %i.btq = lshr i64 %i.bto, 1                     ; 2 uses
   %i.btr = tail call noundef i64 @llvm.umulh.i64(i64 %i.btq, i64 3022314549036573)
   %i.bts = lshr i64 %i.btr, 14                    ; 2 uses
-  %i.btt = trunc i64 %i.bts to i32
-  %.neg1117 = mul i64 %i.bts, 4194967296
-  %i.btu = add i64 %.neg1117, %i.btq
+  %i.btt = trunc nuw nsw i64 %i.bts to i32
+  %.neg1117 = mul nuw nsw i64 %i.bts, 4194967296
+  %i.btu = add nuw nsw i64 %.neg1117, %i.btq
   tail call void @_ZN5boost8charconv6detail14print_8_digitsEjPc(i32 noundef %i.btt, ptr noundef nonnull %.59) #14
   %i.btv = getelementptr inbounds nuw i8, ptr %.59, i64 8 ; 6 uses
   %i.btw = add nsw i32 %.221019, -8               ; 4 uses
@@ -2174,7 +2169,7 @@ bb.f:                                             ; preds = %bb.e
   %i.ah = shl i32 %spec.select, 2
   %i.ai = sub i32 24, %i.ah
   %i.aj = shl nuw nsw i32 %.083, 1                ; 2 uses
-  %i.ak = add nuw nsw i32 %i.aj, 33554430
+  %i.ak = add nuw nsw i32 %i.aj, 33554428
   %i.al = or i32 %i.ak, %.083
   %i.am = shl nuw i32 1, %i.ai
   %i.an = and i32 %i.am, %i.al

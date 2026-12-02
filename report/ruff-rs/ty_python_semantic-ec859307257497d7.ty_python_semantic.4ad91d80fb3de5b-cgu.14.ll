@@ -205,11 +205,10 @@ bb.a:
   %i.h = and i64 %i.f, 3
   %.not.i.i = icmp ne i64 %i.h, 0
   %i.i = zext i1 %.not.i.i to i64
-  %.sroa.0.0.i.i = add nuw nsw i64 %i.g, %i.i     ; 3 uses
+  %.sroa.0.0.i.i = add nuw nsw i64 %i.g, %i.i     ; 2 uses
   %i.j = lshr i64 %.sroa.0.0.i.i, 1
-  %3 = and i64 %.sroa.0.0.i.i, 1
-  %.sroa.0.1 = add nuw nsw i64 %i.j, %3
-  %.sroa.0.0 = select i1 %i.c, i64 %.sroa.0.0.i.i, i64 %.sroa.0.1
+  %.sroa.0.1 = select i1 %i.c, i64 0, i64 %i.j
+  %.sroa.0.0 = sub nsw i64 %.sroa.0.0.i.i, %.sroa.0.1
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 32
   tail call void @_RINvMs6_NtCsgQfI1edjipl_9hashbrown3rawINtB6_8RawTableTcuEE7reserveNCINvNtB8_3map11make_hashercuNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherE0ECsoTR8nlGN3X_18ty_python_semantic(ptr noalias noundef nonnull align 8 dereferenceable(32) %0, i64 noundef %.sroa.0.0, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.k)
   tail call void @_RINvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters3mapINtB6_3MapNtNtNtBc_3str4iter5CharsNCINvXs8_NtCsgQfI1edjipl_9hashbrown3setINtB1u_7HashSetcNtCsjp5HOZs6k8V_10rustc_hash13FxBuildHasherEINtNtNtBa_6traits7collect6ExtendcE6extendBX_E0ENtNtB31_8iterator8Iterator4folduNCINvNvB3H_8for_each4callTcuENCINvXs1i_NtB1w_3mapINtB4Q_7HashMapcuB2e_EIB2X_B4C_E6extendBN_E0E0ECsoTR8nlGN3X_18ty_python_semantic(ptr noundef nonnull %1, ptr noundef nonnull %2, ptr noalias noundef nonnull align 8 dereferenceable(32) %0)

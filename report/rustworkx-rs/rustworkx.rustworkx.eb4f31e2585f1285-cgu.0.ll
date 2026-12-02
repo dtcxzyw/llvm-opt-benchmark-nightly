@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.f
   br i1 %i.af, label %.outer, label %bb.i
 
 .outer:                                           ; preds = %bb.h
-  %i.ag = fmul nnan double %i.ae, %i.ae
+  %i.ag = fmul double %i.ae, %i.ae
   %i.ah = fdiv nnan double 1.000000e+00, %i.ag
   %i.ai = load double, ptr %i.q, align 8, !noundef !58
   %i.aj = fdiv double %i.ae, %i.ai
@@ -608,8 +608,7 @@ _RINvNtCshByAT0BfsDP_7ndarray12numeric_util13unrolled_folddNvYdNtNtCshraTNsj1HhH
 .lr.ph119.i24.us.6:                               ; preds = %.lr.ph119.i24.us.5
   %i.el = getelementptr inbounds nuw i8, ptr %i.bm, i64 48
   %i.em = load double, ptr %i.el, align 8, !alias.scope !57674, !noundef !58
-  %1 = fadd double %i.ek, %i.em
-  %i.en = fadd double %1, 0.000000e+00
+  %i.en = fadd double %i.ek, %i.em
   br label %_RINvNtCshByAT0BfsDP_7ndarray12numeric_util13unrolled_folddNvYdNtNtCshraTNsj1HhH_10num_traits10identities4Zero4zeroNvYdNtNtNtCslwFuT2d6ECx_4core3ops5arith3Add3addECskcxRuJ53GpR_9rustworkx.exit
 
 _RINvNtCshByAT0BfsDP_7ndarray12numeric_util13unrolled_folddNvYdNtNtCshraTNsj1HhH_10num_traits10identities4Zero4zeroNvYdNtNtNtCslwFuT2d6ECx_4core3ops5arith3Add3addECskcxRuJ53GpR_9rustworkx.exit: ; preds = %.lr.ph119.preheader.i, %.lr.ph119.i.1, %.lr.ph119.i.2, %.lr.ph119.i.3, %.lr.ph119.i.4, %.lr.ph119.i.5, %.lr.ph119.i.6, %.lr.ph119.i24.us.preheader, %.lr.ph119.i24.us.1, %.lr.ph119.i24.us.2, %.lr.ph119.i24.us.3, %.lr.ph119.i24.us.4, %.lr.ph119.i24.us.5, %.lr.ph119.i24.us.6, %._crit_edge.loopexit.i41.us.us, %_RINvNtCshByAT0BfsDP_7ndarray12numeric_util13unrolled_folddNvYdNtNtCshraTNsj1HhH_10num_traits10identities4Zero4zeroNvYdNtNtNtCslwFuT2d6ECx_4core3ops5arith3Add3addECskcxRuJ53GpR_9rustworkx.exit42.us.us.loopexit, %_RINvNtCshByAT0BfsDP_7ndarray12numeric_util13unrolled_folddNvYdNtNtCshraTNsj1HhH_10num_traits10identities4Zero4zeroNvYdNtNtNtCslwFuT2d6ECx_4core3ops5arith3Add3addECskcxRuJ53GpR_9rustworkx.exit42.loopexit76, %._crit_edge.i
@@ -1012,7 +1011,7 @@ bb.ee:                                            ; preds = %bb.eg, %.split.i, %
   %.sroa.023.13.i = phi i1 [ %.not71.i, %.split.i ], [ %.sroa.023.11381.i, %bb.eg ], [ %.sroa.023.0.i, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB12_5types3any5PyAnyEEECskcxRuJ53GpR_9rustworkx.exit ]
   %.pn82.i = phi { ptr, i32 } [ %i.vk, %.split.i ], [ %.pn80382.i, %bb.eg ], [ %.pn78.i, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB12_5types3any5PyAnyEEECskcxRuJ53GpR_9rustworkx.exit ]
   %.not71.not.i = xor i1 %.not71.i, true
-  %or.cond4.i = select i1 %.not71.not.i, i1 %.sroa.023.13.i, i1 false
+  %or.cond4.i = and i1 %.sroa.023.13.i, %.not71.not.i
   br i1 %or.cond4.i, label %bb.ei, label %bb.eh
 
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs3sCKvcUjPpt_9hashbrown3set7HashSetjEEECskcxRuJ53GpR_9rustworkx.exit.i: ; preds = %bb.ed, %_RNvMs1_NtCs3sCKvcUjPpt_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB12_5types3any5PyAnyEEECskcxRuJ53GpR_9rustworkx.exit.i
@@ -1415,7 +1414,7 @@ bb.ee:                                            ; preds = %bb.eg, %.split.i, %
   %.sroa.023.13.i = phi i1 [ %.not71.i, %.split.i ], [ %.sroa.023.11381.i, %bb.eg ], [ %.sroa.023.0.i, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB12_5types3any5PyAnyEEECskcxRuJ53GpR_9rustworkx.exit ]
   %.pn82.i = phi { ptr, i32 } [ %i.vk, %.split.i ], [ %.pn80382.i, %bb.eg ], [ %.pn78.i, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB12_5types3any5PyAnyEEECskcxRuJ53GpR_9rustworkx.exit ]
   %.not71.not.i = xor i1 %.not71.i, true
-  %or.cond4.i = select i1 %.not71.not.i, i1 %.sroa.023.13.i, i1 false
+  %or.cond4.i = and i1 %.sroa.023.13.i, %.not71.not.i
   br i1 %or.cond4.i, label %bb.ei, label %bb.eh
 
 _RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCs3sCKvcUjPpt_9hashbrown3set7HashSetjEEECskcxRuJ53GpR_9rustworkx.exit.i: ; preds = %bb.ed, %_RNvMs1_NtCs3sCKvcUjPpt_9hashbrown3rawNtB5_11TableLayout20calculate_layout_for.exit.i.i.i.i.i.i.i, %_RINvNtCslwFuT2d6ECx_4core3ptr9drop_glueINtNtB4_6option6OptionINtNtCsi0YPOvDEjiZ_4pyo38instance2PyNtNtNtB12_5types3any5PyAnyEEECskcxRuJ53GpR_9rustworkx.exit.i
@@ -1818,7 +1817,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.fi, label %.outer.i, label %.invoke
 
 .outer.i:                                         ; preds = %bb.w
-  %i.fj = fmul nnan double %i.fh, %i.fh
+  %i.fj = fmul double %i.fh, %i.fh
   %i.fk = fdiv nnan double 1.000000e+00, %i.fj
   %i.fl = fdiv double %i.fh, %i.eq
   %i.fm = getelementptr inbounds nuw [16 x i8], ptr %2, i64 %i.fc

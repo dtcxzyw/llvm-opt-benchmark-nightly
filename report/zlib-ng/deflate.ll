@@ -26,10 +26,13 @@ bb.a:
   %i.f = add nsw i32 %i.e, %i.a                   ; 2 uses
   %i.g = sub i32 0, %i.f
   %i.h = and i32 %i.g, 62
-  %i.i = add i32 %i.h, %i.f                       ; 2 uses
-  %i.j = add i32 %i.i, 131134                     ; 2 uses
-  %3 = or i32 %i.j, 63
-  %i.k = add i32 %i.b, %3
+  %3 = add i32 %i.h, %i.f                         ; 3 uses
+  %i.i = add nsw i32 %3, 131072
+  %4 = sub i32 0, %3
+  %5 = and i32 %4, 62
+  %i.j = add i32 %i.i, %5                         ; 2 uses
+  %6 = add i32 %i.b, 63
+  %i.k = add i32 %6, %i.j
   %i.l = and i32 %i.k, -64                        ; 2 uses
   %i.m = add i32 %i.l, 6272
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 64
@@ -41,7 +44,6 @@ bb.a:
   br i1 %i.s, label %bb.c, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
-  %4 = and i32 %i.j, -64
   %i.t = sext i32 %i.a to i64
   %i.u = ptrtoint ptr %i.r to i64
   %i.v = sub i64 0, %i.u
@@ -63,13 +65,14 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.assume(i1 true) [ "align"(ptr %i.ag, i64 64) ]
   %i.ah = getelementptr i8, ptr %i.z, i64 6184
   store ptr %i.ag, ptr %i.ah, align 8, !tbaa !21
-  %i.ai = sext i32 %i.i to i64
+  %i.ai = sext i32 %3 to i64
   %i.aj = getelementptr inbounds i8, ptr %i.x, i64 %i.ai ; 2 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.aj, i64 64) ]
   %i.ak = getelementptr i8, ptr %i.z, i64 6192
   store ptr %i.aj, ptr %i.ak, align 16, !tbaa !22
-  %i.al = sext i32 %4 to i64
-  %i.am = getelementptr inbounds i8, ptr %i.x, i64 %i.al
+  %i.al = sext i32 %i.j to i64
+  %i.am = getelementptr inbounds i8, ptr %i.x, i64 %i.al ; 2 uses
+  call void @llvm.assume(i1 true) [ "align"(ptr %i.am, i64 64) ]
   %i.an = getelementptr i8, ptr %i.z, i64 6176
   store ptr %i.am, ptr %i.an, align 32, !tbaa !23
   %i.ao = getelementptr i8, ptr %i.z, i64 6160
@@ -170,20 +173,12 @@ bb.m:                                             ; preds = %bb.l
   br i1 %or.cond17, label %alloc_deflate.exit.thread, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %spec.store.select18 = select i1 %i.z, i32 9, i32 %.094 ; 3 uses
-  %6 = shl nuw nsw i32 2, %spec.store.select18    ; 4 uses
+  %spec.store.select18 = select i1 %i.z, i32 9, i32 %.094 ; 4 uses
   %i.aa = shl nuw nsw i32 320, %4
-  %7 = sub nsw i32 0, %6
-  %8 = and i32 %7, 62
-  %9 = or disjoint i32 %8, %6                     ; 2 uses
-  %10 = add nuw nsw i32 %9, %6                    ; 2 uses
-  %11 = sub nsw i32 0, %10
-  %12 = and i32 %11, 62
-  %13 = add nuw nsw i32 %12, %10                  ; 2 uses
-  %i.ab = add nuw nsw i32 %13, 131134             ; 2 uses
-  %i.ac = add nuw nsw i32 %i.ab, %i.aa
-  %14 = and i32 %i.ac, -64                        ; 2 uses
-  %i.ad = add nuw nsw i32 %14, 6272
+  %6 = shl nuw nsw i32 4, %spec.store.select18    ; 2 uses
+  %i.ab = add nuw nsw i32 %6, 131072              ; 2 uses
+  %i.ac = add nuw nsw i32 %i.ab, %i.aa            ; 2 uses
+  %i.ad = add nuw nsw i32 %i.ac, 6272
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 80
   %i.af = load ptr, ptr %i.ae, align 8, !tbaa !14
   %i.ag = tail call ptr %i.i(ptr noundef %i.af, i32 noundef 1, i32 noundef %i.ad) #11, !inline_history !27 ; 4 uses
@@ -192,13 +187,13 @@ bb.n:                                             ; preds = %bb.m
 
 alloc_deflate.exit:                               ; preds = %bb.n
   %i.ai = shl nuw nsw i32 64, %4                  ; 2 uses
-  %15 = and i32 %i.ab, 2147483584
-  %i.aj = zext nneg i32 %6 to i64
+  %7 = shl nuw nsw i32 2, %spec.store.select18
+  %i.aj = zext nneg i32 %7 to i64                 ; 2 uses
   %i.ak = ptrtoint ptr %i.ag to i64
   %i.al = sub i64 0, %i.ak
   %i.am = and i64 %i.al, 63
   %i.an = getelementptr inbounds nuw i8, ptr %i.ag, i64 %i.am ; 6 uses
-  %i.ao = zext nneg i32 %14 to i64
+  %i.ao = zext nneg i32 %i.ac to i64
   %i.ap = getelementptr i8, ptr %i.an, i64 %i.ao  ; 8 uses
   %i.aq = getelementptr i8, ptr %i.ap, i64 6144   ; 2 uses
   store ptr %i.ag, ptr %i.aq, align 64, !tbaa !17
@@ -208,17 +203,14 @@ alloc_deflate.exit:                               ; preds = %bb.n
   call void @llvm.assume(i1 true) [ "align"(ptr %i.an, i64 64) ]
   %i.at = getelementptr i8, ptr %i.ap, i64 6168   ; 2 uses
   store ptr %i.an, ptr %i.at, align 8, !tbaa !20
-  %16 = zext nneg i32 %9 to i64
-  %i.au = getelementptr inbounds nuw i8, ptr %i.an, i64 %16 ; 3 uses
-  call void @llvm.assume(i1 true) [ "align"(ptr %i.au, i64 64) ]
+  %i.au = getelementptr inbounds nuw i8, ptr %i.an, i64 %i.aj ; 2 uses
   %i.av = getelementptr i8, ptr %i.ap, i64 6184   ; 2 uses
   store ptr %i.au, ptr %i.av, align 8, !tbaa !21
-  %i.aw = zext nneg i32 %13 to i64
-  %i.ax = getelementptr inbounds nuw i8, ptr %i.an, i64 %i.aw ; 2 uses
-  call void @llvm.assume(i1 true) [ "align"(ptr %i.ax, i64 64) ]
+  %i.aw = zext nneg i32 %6 to i64
+  %i.ax = getelementptr inbounds nuw i8, ptr %i.an, i64 %i.aw
   %i.ay = getelementptr i8, ptr %i.ap, i64 6192
   store ptr %i.ax, ptr %i.ay, align 16, !tbaa !22
-  %i.az = zext nneg i32 %15 to i64
+  %i.az = zext nneg i32 %i.ab to i64
   %i.ba = getelementptr inbounds nuw i8, ptr %i.an, i64 %i.az
   %i.bb = getelementptr i8, ptr %i.ap, i64 6176   ; 2 uses
   store ptr %i.ba, ptr %i.bb, align 32, !tbaa !23
@@ -621,10 +613,13 @@ bb.g:                                             ; preds = %deflateStateCheck.e
   %i.ab = add nsw i32 %i.aa, %i.w                 ; 2 uses
   %i.ac = sub i32 0, %i.ab
   %i.ad = and i32 %i.ac, 62
-  %i.ae = add i32 %i.ad, %i.ab                    ; 2 uses
-  %i.af = add i32 %i.ae, 131134                   ; 2 uses
-  %2 = or i32 %i.af, 63
-  %i.ag = add i32 %2, %i.x
+  %2 = add i32 %i.ad, %i.ab                       ; 3 uses
+  %i.ae = add nsw i32 %2, 131072
+  %3 = sub i32 0, %2
+  %4 = and i32 %3, 62
+  %i.af = add i32 %i.ae, %4                       ; 2 uses
+  %5 = add i32 %i.x, 63
+  %i.ag = add i32 %5, %i.af
   %i.ah = and i32 %i.ag, -64                      ; 2 uses
   %i.ai = add i32 %i.ah, 6272
   %i.aj = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
@@ -636,7 +631,6 @@ bb.g:                                             ; preds = %deflateStateCheck.e
   br i1 %i.ao, label %zng_deflateEnd.exit, label %alloc_deflate.exit
 
 alloc_deflate.exit:                               ; preds = %bb.g
-  %3 = and i32 %i.af, -64
   %i.ap = sext i32 %i.w to i64
   %i.aq = ptrtoint ptr %i.an to i64
   %i.ar = sub i64 0, %i.aq
@@ -658,13 +652,14 @@ alloc_deflate.exit:                               ; preds = %bb.g
   call void @llvm.assume(i1 true) [ "align"(ptr %i.bc, i64 64) ]
   %i.bd = getelementptr i8, ptr %i.av, i64 6184   ; 2 uses
   store ptr %i.bc, ptr %i.bd, align 8, !tbaa !21
-  %i.be = sext i32 %i.ae to i64
+  %i.be = sext i32 %2 to i64
   %i.bf = getelementptr inbounds i8, ptr %i.at, i64 %i.be ; 2 uses
   call void @llvm.assume(i1 true) [ "align"(ptr %i.bf, i64 64) ]
   %i.bg = getelementptr i8, ptr %i.av, i64 6192   ; 2 uses
   store ptr %i.bf, ptr %i.bg, align 16, !tbaa !22
-  %i.bh = sext i32 %3 to i64
-  %i.bi = getelementptr inbounds i8, ptr %i.at, i64 %i.bh
+  %i.bh = sext i32 %i.af to i64
+  %i.bi = getelementptr inbounds i8, ptr %i.at, i64 %i.bh ; 2 uses
+  call void @llvm.assume(i1 true) [ "align"(ptr %i.bi, i64 64) ]
   %i.bj = getelementptr i8, ptr %i.av, i64 6176   ; 2 uses
   store ptr %i.bi, ptr %i.bj, align 32, !tbaa !23
   %i.bk = getelementptr i8, ptr %i.av, i64 6160   ; 2 uses

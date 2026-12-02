@@ -205,7 +205,7 @@ vector.main.loop.iter.check:                      ; preds = %iter.check
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.aw = and i64 %i.ai, 28
-  %n.vec = and i64 %i.ai, 9223372036854775776     ; 4 uses
+  %n.vec = and i64 %i.ai, 8589934560              ; 4 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -608,7 +608,7 @@ vector.main.loop.iter.check:                      ; preds = %vector.memcheck
 
 vector.ph:                                        ; preds = %vector.main.loop.iter.check
   %i.bf = and i64 %i.ao, 28
-  %n.vec = and i64 %i.ao, 9223372036854775776     ; 4 uses
+  %n.vec = and i64 %i.ao, 8589934560              ; 4 uses
   br label %vector.body
 
 vector.body:                                      ; preds = %vector.ph, %vector.body
@@ -1011,9 +1011,8 @@ bb.j:                                             ; preds = %bb.i
   %i.jl = lshr i64 %.217.i.i, 2
   %.318.i.i = select i1 %i.jj, i64 %i.jl, i64 %.217.i.i
   %.3.i.i = select i1 %i.jj, i64 %i.jk, i64 %.2.i.i
-  %6 = icmp samesign ugt i64 %.318.i.i, 1
-  %7 = zext i1 %6 to i64
-  %.4.i.i = add nuw nsw i64 %.3.i.i, %7           ; 2 uses
+  %6 = lshr i64 %.318.i.i, 1
+  %.4.i.i = or disjoint i64 %6, %.3.i.i           ; 2 uses
   %i.jm = mul nuw nsw i64 %.4.i.i, %i.ja
   %.neg.i = shl nsw i64 -1, %.4.i.i
   %i.jn = add nsw i64 %.neg.i, %i.ja

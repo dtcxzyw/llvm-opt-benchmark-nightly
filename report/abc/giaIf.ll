@@ -205,22 +205,22 @@ begin_hunk_0_@Gia_ManFromIfGetConfig2:bb.a
   %i.mi = lshr i64 %i.f, %i.mh
   %i.mj = shl i64 %i.mi, 6
   %i.mk = and i64 %i.mj, 64
-  %i.ml = or i64 %i.mg, %i.mk
+  %i.ml = or disjoint i64 %i.mg, %i.mk
   %i.mm = zext nneg i32 %.lcssa548 to i64
   %i.mn = lshr i64 %i.f, %i.mm
   %i.mo = shl i64 %i.mn, 7
   %i.mp = and i64 %i.mo, 128
-  %i.mq = or i64 %i.ml, %i.mp
+  %i.mq = or disjoint i64 %i.ml, %i.mp
   %i.mr = zext nneg i32 %.lcssa547 to i64
   %i.ms = lshr i64 %i.f, %i.mr
   %i.mt = shl i64 %i.ms, 8
   %i.mu = and i64 %i.mt, 256
-  %i.mv = or i64 %i.mq, %i.mu
+  %i.mv = or disjoint i64 %i.mq, %i.mu
   %i.mw = zext nneg i32 %.lcssa546 to i64
   %i.mx = lshr i64 %i.f, %i.mw
   %i.my = shl i64 %i.mx, 9
   %i.mz = and i64 %i.my, 512
-  %i.na = or i64 %i.mv, %i.mz
+  %i.na = or disjoint i64 %i.mv, %i.mz
   %i.nb = zext nneg i32 %.lcssa545 to i64
   %i.nc = lshr i64 %i.f, %i.nb
   %i.nd = shl i64 %i.nc, 10
@@ -254,17 +254,14 @@ begin_hunk_0_@Gia_ManFromIfGetConfig2:bb.a
   br label %Gia_ManFromIfPermuteTruth4.exit
 
 .split.i:                                         ; preds = %bb.ab
-  %5 = trunc i64 %i.f to i16
-  %6 = and i16 %5, 1
-  %7 = insertelement <3 x i16> poison, i16 %6, i64 0
-  %8 = shufflevector <3 x i16> %7, <3 x i16> poison, <6 x i32> zeroinitializer
-  %9 = mul nuw <6 x i16> %8, <i16 8192, i16 4096, i16 16384, i16 -32768, i16 126, i16 3969>
-  %10 = tail call i16 @llvm.vector.reduce.or.v6i16(<6 x i16> %9)
-  %11 = zext i16 %10 to i64
+  %5 = and i64 %i.f, 1                            ; 2 uses
+  %6 = mul nuw nsw i64 %5, 2046
+  %7 = mul nuw nsw i64 %5, 63489
+  %8 = or i64 %7, %6
   br label %Gia_ManFromIfPermuteTruth4.exit
 
 Gia_ManFromIfPermuteTruth4.exit:                  ; preds = %.split.i, %._crit_edge.us.15.i, %._crit_edge327
-  %.0110 = phi i64 [ %i.f, %._crit_edge327 ], [ %i.oe, %._crit_edge.us.15.i ], [ %11, %.split.i ] ; 2 uses
+  %.0110 = phi i64 [ %i.f, %._crit_edge327 ], [ %i.oe, %._crit_edge.us.15.i ], [ %8, %.split.i ] ; 2 uses
   %i.of = lshr i64 %.0110, 8
   %i.og = trunc i64 %i.of to i8
   %i.oh = load i32, ptr %i.b, align 4, !tbaa !67  ; 7 uses
@@ -665,9 +662,6 @@ declare i64 @llvm.umax.i64(i64, i64) #24
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.vector.reduce.or.v2i64(<2 x i64>) #24
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i16 @llvm.vector.reduce.or.v6i16(<6 x i16>) #24
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x i32> @llvm.smax.v2i32(<2 x i32>, <2 x i32>) #24

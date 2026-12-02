@@ -205,16 +205,10 @@ bb.kq:                                            ; preds = %bb.kp
   call void @llvm.lifetime.end.p0(ptr nonnull %114) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %113) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t) #29
-  %i.th = load ptr, ptr %106, align 8, !tbaa !83  ; 2 uses
-  %3724 = getelementptr i8, ptr %i.th, i64 5
-  %3725 = load i32, ptr %3724, align 1
-  %3726 = zext i32 %3725 to i64
-  %3727 = shl nuw i64 %3726, 32
-  %i.ti = getelementptr inbounds nuw i8, ptr %i.th, i64 1
-  %3728 = load i32, ptr %i.ti, align 1
-  %3729 = zext i32 %3728 to i64
-  %op.rdx27667 = or disjoint i64 %3727, %3729
-  store i64 %op.rdx27667, ptr %i.t, align 8, !tbaa !67
+  %i.th = load ptr, ptr %106, align 8, !tbaa !83
+  %i.ti = getelementptr i8, ptr %i.th, i64 1
+  %3724 = load i64, ptr %i.ti, align 1
+  store i64 %3724, ptr %i.t, align 8, !tbaa !67
   call void @llvm.lifetime.start.p0(ptr nonnull %116) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %117) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %118) #29
@@ -617,16 +611,10 @@ bb.avl:                                           ; preds = %bb.avk
   call void @llvm.lifetime.end.p0(ptr nonnull %429) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %428) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bl) #29
-  %i.bks = load ptr, ptr %421, align 8, !tbaa !83 ; 2 uses
-  %3730 = getelementptr i8, ptr %i.bks, i64 5
-  %3731 = load i32, ptr %3730, align 1
-  %3732 = zext i32 %3731 to i64
-  %3733 = shl nuw i64 %3732, 32
-  %i.bkt = getelementptr inbounds nuw i8, ptr %i.bks, i64 1
-  %3734 = load i32, ptr %i.bkt, align 1
-  %3735 = zext i32 %3734 to i64
-  %op.rdx27666 = or disjoint i64 %3733, %3735
-  store i64 %op.rdx27666, ptr %i.bl, align 8, !tbaa !67
+  %i.bks = load ptr, ptr %421, align 8, !tbaa !83
+  %i.bkt = getelementptr i8, ptr %i.bks, i64 1
+  %3725 = load i64, ptr %i.bkt, align 1
+  store i64 %3725, ptr %i.bl, align 8, !tbaa !67
   call void @llvm.lifetime.start.p0(ptr nonnull %431) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %432) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %433) #29
@@ -1029,16 +1017,10 @@ bb.ayv:                                           ; preds = %bb.ayu
   call void @llvm.lifetime.end.p0(ptr nonnull %458) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %457) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bp) #29
-  %i.bop = load ptr, ptr %450, align 8, !tbaa !83 ; 2 uses
-  %3736 = getelementptr i8, ptr %i.bop, i64 5
-  %3737 = load i32, ptr %3736, align 1
-  %3738 = zext i32 %3737 to i64
-  %3739 = shl nuw i64 %3738, 32
-  %i.boq = getelementptr inbounds nuw i8, ptr %i.bop, i64 1
-  %3740 = load i32, ptr %i.boq, align 1
-  %3741 = zext i32 %3740 to i64
-  %op.rdx27665 = or disjoint i64 %3739, %3741
-  store i64 %op.rdx27665, ptr %i.bp, align 8, !tbaa !67
+  %i.bop = load ptr, ptr %450, align 8, !tbaa !83
+  %i.boq = getelementptr i8, ptr %i.bop, i64 1
+  %3726 = load i64, ptr %i.boq, align 1
+  store i64 %3726, ptr %i.bp, align 8, !tbaa !67
   call void @llvm.lifetime.start.p0(ptr nonnull %460) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %461) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %462) #29
@@ -1441,16 +1423,10 @@ bb.bww:                                           ; preds = %bb.bwv
   call void @llvm.lifetime.end.p0(ptr nonnull %663) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %662) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cu) #29
-  %i.cqk = load ptr, ptr %655, align 8, !tbaa !83 ; 2 uses
-  %3742 = getelementptr i8, ptr %i.cqk, i64 5
-  %3743 = load i32, ptr %3742, align 1
-  %3744 = zext i32 %3743 to i64
-  %3745 = shl nuw i64 %3744, 32
-  %i.cql = getelementptr inbounds nuw i8, ptr %i.cqk, i64 1
-  %3746 = load i32, ptr %i.cql, align 1
-  %3747 = zext i32 %3746 to i64
-  %op.rdx27664 = or disjoint i64 %3745, %3747
-  store i64 %op.rdx27664, ptr %i.cu, align 8, !tbaa !67
+  %i.cqk = load ptr, ptr %655, align 8, !tbaa !83
+  %i.cql = getelementptr i8, ptr %i.cqk, i64 1
+  %3727 = load i64, ptr %i.cql, align 1
+  store i64 %3727, ptr %i.cu, align 8, !tbaa !67
   call void @llvm.lifetime.start.p0(ptr nonnull %665) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %666) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %667) #29
@@ -1853,16 +1829,10 @@ bb.caf:                                           ; preds = %bb.cae
   call void @llvm.lifetime.end.p0(ptr nonnull %692) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %691) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cy) #29
-  %i.cug = load ptr, ptr %684, align 8, !tbaa !83 ; 2 uses
-  %3748 = getelementptr i8, ptr %i.cug, i64 5
-  %3749 = load i32, ptr %3748, align 1
-  %3750 = zext i32 %3749 to i64
-  %3751 = shl nuw i64 %3750, 32
-  %i.cuh = getelementptr inbounds nuw i8, ptr %i.cug, i64 1
-  %3752 = load i32, ptr %i.cuh, align 1
-  %3753 = zext i32 %3752 to i64
-  %op.rdx = or disjoint i64 %3751, %3753
-  store i64 %op.rdx, ptr %i.cy, align 8, !tbaa !67
+  %i.cug = load ptr, ptr %684, align 8, !tbaa !83
+  %i.cuh = getelementptr i8, ptr %i.cug, i64 1
+  %3728 = load i64, ptr %i.cuh, align 1
+  store i64 %3728, ptr %i.cy, align 8, !tbaa !67
   call void @llvm.lifetime.start.p0(ptr nonnull %694) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %695) #29
   call void @llvm.lifetime.start.p0(ptr nonnull %696) #29

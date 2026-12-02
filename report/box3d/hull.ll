@@ -205,11 +205,10 @@ bb.a:
   %i.ag = shl nuw nsw i64 %i.af, 3
   %i.ah = add nuw nsw i64 %i.ae, %i.ag            ; 2 uses
   %i.ai = shl nuw nsw i64 %i.af, 5
-  %i.aj = add nuw nsw i64 %i.ah, %i.ai
-  %4 = and i64 %i.aj, -8                          ; 2 uses
+  %i.aj = add nuw nsw i64 %i.ah, %i.ai            ; 2 uses
   %i.ak = zext nneg i32 %1 to i64                 ; 8 uses
   %i.al = mul nuw nsw i64 %i.ak, 12
-  %i.am = add nuw nsw i64 %4, %i.al               ; 6 uses
+  %i.am = add nuw nsw i64 %i.aj, %i.al            ; 6 uses
   %i.an = tail call ptr @b3Alloc(i64 noundef %i.am) #24 ; 25 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #24
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(384) %3, i8 0, i64 384, i1 false)
@@ -259,7 +258,7 @@ bb.a:
   store ptr %i.bl, ptr %i.bm, align 8, !tbaa !188
   %i.bn = getelementptr inbounds nuw i8, ptr %3, i64 368
   store i32 %i.s, ptr %i.bn, align 8, !tbaa !189
-  %i.bo = getelementptr inbounds nuw i8, ptr %i.an, i64 %4 ; 17 uses
+  %i.bo = getelementptr inbounds nuw i8, ptr %i.an, i64 %i.aj ; 17 uses
   %xtraiter = and i64 %i.ak, 1
   %unroll_iter = and i64 %i.ak, 2147483646
   br label %bb.aa
@@ -662,7 +661,7 @@ bb.ci:                                            ; preds = %bb.cg
   %i.ajq = trunc i64 %i.ajp to i32                ; 2 uses
   %i.ajr = mul nuw nsw i32 %i.aip, 12
   %i.ajs = zext nneg i32 %i.ajr to i64
-  %i.ajt = add i64 %i.ajp, %i.ajs                 ; 3 uses
+  %i.ajt = add nsw i64 %i.ajp, %i.ajs             ; 3 uses
   %i.aju = call ptr @b3Alloc(i64 noundef %i.ajt) #24 ; 23 uses
   call void @llvm.memset.p0.i64(ptr align 8 %i.aju, i8 0, i64 %i.ajt, i1 false)
   store i64 5353818467820062812, ptr %i.aju, align 8, !tbaa !213

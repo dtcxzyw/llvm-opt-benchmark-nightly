@@ -205,18 +205,17 @@ bb.w:                                             ; preds = %Vec_IntPush.exit517
   %i.wf = trunc <2 x i64> %i.we to <2 x i16>
   %i.wg = mul nuw <2 x i16> %i.vp, %i.wf          ; 2 uses
   %i.wh = extractelement <2 x i16> %i.wg, i64 0
-  %8 = zext i16 %i.wh to i32
   %i.wi = extractelement <2 x i16> %i.wg, i64 1
-  %9 = zext i16 %i.wi to i32
-  %10 = add nuw nsw i32 %8, %9
-  %11 = load i64, ptr %i.ue, align 8
-  %12 = and i32 %10, 4095                         ; 3 uses
-  %i.wj = zext nneg i32 %12 to i64
+  %narrow = add nuw nsw i16 %i.wh, %i.wi
+  %8 = load i64, ptr %i.ue, align 8
+  %9 = and i16 %narrow, 4095                      ; 3 uses
+  %10 = zext nneg i16 %9 to i32
+  %i.wj = zext nneg i16 %9 to i64
   %i.wk = shl nuw i64 %i.wj, 52
-  %i.wl = and i64 %11, 4503599627370495
+  %i.wl = and i64 %8, 4503599627370495
   %i.wm = or disjoint i64 %i.wk, %i.wl
   store i64 %i.wm, ptr %i.ue, align 8
-  %i.wn = icmp samesign ugt i32 %12, 300
+  %i.wn = icmp samesign ugt i16 %9, 300
   br i1 %i.wn, label %bb.x, label %bb.y
 
 bb.x:                                             ; preds = %.lr.ph623
@@ -241,7 +240,7 @@ bb.x:                                             ; preds = %.lr.ph623
   br label %bb.y
 
 bb.y:                                             ; preds = %bb.x, %.lr.ph623
-  %i.wz = phi i32 [ %i.wy, %bb.x ], [ %12, %.lr.ph623 ]
+  %i.wz = phi i32 [ %i.wy, %bb.x ], [ %10, %.lr.ph623 ]
   %i.xa = load i32, ptr %i.bi, align 4, !tbaa !24 ; 7 uses
   %i.xb = load i32, ptr %i.bh, align 8, !tbaa !22
   %i.xc = icmp eq i32 %i.xa, %i.xb
@@ -644,17 +643,16 @@ bb.z:                                             ; preds = %.preheader.us, %Bdc
   %.val172353 = phi ptr [ %.val172351, %.preheader.us ], [ %.val172354, %Bdc_SpfdHashLookup.exit216.us ] ; 2 uses
   %.val173343 = phi ptr [ %.val173341, %.preheader.us ], [ %.val173344, %Bdc_SpfdHashLookup.exit216.us ] ; 2 uses
   %.7291.us = phi ptr [ %.6292.us, %.preheader.us ], [ %.8.us, %Bdc_SpfdHashLookup.exit216.us ] ; 7 uses
-  %.0154290.us = phi i32 [ 0, %.preheader.us ], [ %i.if, %Bdc_SpfdHashLookup.exit216.us ] ; 5 uses
+  %.0154290.us = phi i32 [ 0, %.preheader.us ], [ %i.if, %Bdc_SpfdHashLookup.exit216.us ] ; 6 uses
   %i.et = load i64, ptr %i.en, align 8, !tbaa !33
   %i.eu = and i32 %.0154290.us, 1
   %sext = sub nsw i32 0, %i.eu
   %i.ev = sext i32 %sext to i64
   %i.ew = xor i64 %i.et, %i.ev                    ; 2 uses
-  %i.ex = lshr i32 %.0154290.us, 1                ; 2 uses
-  %5 = and i32 %i.ex, 1
+  %i.ex = lshr i32 %.0154290.us, 1
   %i.ey = load i64, ptr %i.ii, align 8, !tbaa !33
-  %6 = and i32 %i.ex, 1
-  %sext372 = sub nsw i32 0, %6
+  %5 = shl i32 %.0154290.us, 30
+  %sext372 = ashr i32 %5, 31
   %i.ez = sext i32 %sext372 to i64
   %i.fa = xor i64 %i.ey, %i.ez                    ; 2 uses
   %i.fb = lshr i32 %.0154290.us, 2                ; 2 uses
@@ -705,23 +703,23 @@ bb.ab:                                            ; preds = %.preheader.i210.us
   %.013.i215.ph.us = phi ptr [ %i.fp, %bb.aa ], [ %i.fy, %.loopexit.us.loopexit ]
   %i.fz = load i64, ptr %.7291.us, align 8
   %i.ga = and i64 %i.fz, -9223372034707292160
-  %7 = or disjoint i64 %i.ga, %i.er
   %i.gb = shl i32 %.0154290.us, 29
   %i.gc = and i32 %i.gb, 536870912
   %i.gd = zext nneg i32 %i.gc to i64
-  %i.ge = zext nneg i32 %5 to i64
+  %i.ge = zext nneg i32 %i.ex to i64
   %i.gf = shl nuw nsw i64 %i.ge, 61
   %i.gg = zext nneg i32 %i.fb to i64
   %i.gh = shl nuw nsw i64 %i.gg, 62
-  %i.gi = or disjoint i64 %i.in, %i.gd
-  %i.gj = or disjoint i64 %i.gi, %i.gh
-  %i.gk = or disjoint i64 %i.gj, %i.gf
+  %.masked.us = and i64 %i.gf, 2305843009213693952
+  %6 = or disjoint i64 %7, %i.gd
+  %i.gi = or disjoint i64 %6, %.masked.us
+  %i.gj = or disjoint i64 %i.gi, %i.ga
+  %i.gk = or disjoint i64 %i.gj, %i.gh
   %i.gl = getelementptr inbounds nuw i8, ptr %.7291.us, i64 16
   store i64 %.0.us, ptr %i.gl, align 8, !tbaa !33
   %i.gm = shl i64 %i.fe, 30
   %i.gn = and i64 %i.gm, 1073741824
-  %8 = or disjoint i64 %i.gk, %7
-  %i.go = or disjoint i64 %8, %i.gn
+  %i.go = or disjoint i64 %i.gk, %i.gn
   store i64 %i.go, ptr %.7291.us, align 8
   %i.gp = ptrtoint ptr %.7291.us to i64
   %i.gq = sub i64 %i.gp, %i.ac
@@ -881,6 +879,7 @@ Bdc_SpfdHashLookup.exit216.us:                    ; preds = %.preheader.i210.us,
   %i.il = sdiv exact i64 %i.ik, 24
   %i.im = shl i64 %i.il, 32
   %i.in = and i64 %i.im, 2305843004918726656
+  %7 = or disjoint i64 %i.in, %i.er
   br label %bb.z
 
 ._crit_edge.us:                                   ; preds = %.loopexit256.us

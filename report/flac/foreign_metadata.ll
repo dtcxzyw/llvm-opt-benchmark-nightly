@@ -204,7 +204,7 @@ declare noundef i32 @fclose(ptr noundef captures(none)) local_unnamed_addr #6
 define dso_local range(i32 0, 2) i32 @flac__foreign_metadata_read_from_wave(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef writeonly captures(address_is_null) %2) local_unnamed_addr #5 {
 bb.a:
   %i.a = alloca [12 x i8], align 1                ; 14 uses
-  %i.b = alloca [28 x i8], align 16               ; 8 uses
+  %i.b = alloca [28 x i8], align 16               ; 7 uses
   %i.c = tail call noalias ptr @fopen64(ptr noundef %1, ptr noundef nonnull @.str.3) ; 13 uses
   %.not = icmp eq ptr %i.c, null
   br i1 %.not, label %bb.b, label %bb.d
@@ -347,7 +347,6 @@ bb.s:                                             ; preds = %safe_realloc_nofree
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 3 uses
   %i.au = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 12
   %i.av = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   br label %bb.t
 
@@ -576,13 +575,8 @@ bb.bf:                                            ; preds = %fread.inline.exit.i
   br i1 %.not172.i, label %.thread.i, label %.thread.sink.split.i
 
 bb.bg:                                            ; preds = %fread.inline.exit.i
-  %4 = load i32, ptr %i.au, align 8
-  %5 = zext i32 %4 to i64                         ; 2 uses
-  %6 = load i32, ptr %3, align 4
-  %7 = zext i32 %6 to i64
-  %8 = shl nuw i64 %7, 32
-  %9 = or disjoint i64 %8, %5                     ; 2 uses
-  %i.cr = icmp eq i64 %9, -1
+  %3 = load i64, ptr %i.au, align 8               ; 3 uses
+  %i.cr = icmp eq i64 %3, -1
   br i1 %i.cr, label %bb.bh, label %bb.bi
 
 bb.bh:                                            ; preds = %bb.bg
@@ -590,8 +584,8 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %.not171.i, label %.thread.i, label %.thread.sink.split.i
 
 bb.bi:                                            ; preds = %bb.bg
-  %i.cs = and i64 %5, 1
-  %spec.select189.i = add nuw nsw i64 %9, %i.cs   ; 2 uses
+  %i.cs = and i64 %3, 1
+  %spec.select189.i = add nuw nsw i64 %i.cs, %3   ; 2 uses
   %i.ct = icmp slt i64 %spec.select189.i, 0
   br i1 %i.ct, label %bb.bj, label %bb.bk
 
@@ -745,7 +739,7 @@ bb.ch:                                            ; preds = %bb.b, %bb.c, %read_
 ; Function Attrs: nounwind sspstrong uwtable
 define dso_local range(i32 0, 2) i32 @flac__foreign_metadata_read_from_wave64(ptr nofree noundef captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef writeonly captures(address_is_null) %2) local_unnamed_addr #5 {
 bb.a:
-  %i.a = alloca [40 x i8], align 16               ; 11 uses
+  %i.a = alloca [40 x i8], align 16               ; 10 uses
   %i.b = tail call noalias ptr @fopen64(ptr noundef %1, ptr noundef nonnull @.str.3) ; 10 uses
   %.not = icmp eq ptr %i.b, null
   br i1 %.not, label %bb.b, label %bb.d
@@ -835,7 +829,6 @@ bb.l:                                             ; preds = %safe_realloc_nofree
   store ptr %i.y, ptr %i.s, align 8, !tbaa !14
   %i.ad = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
   %i.ae = load i64, ptr %i.ad, align 16
-  %3 = getelementptr inbounds nuw i8, ptr %i.a, i64 20
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 4 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 4 uses
   br label %bb.m
@@ -873,18 +866,10 @@ bb.r:                                             ; preds = %bb.q, %bb.p
   br i1 %.not89.i, label %read_from_wave64_.exit, label %append_block_.exit.thread.sink.split.i
 
 bb.s:                                             ; preds = %fread.inline.exit.i
-  %4 = load i32, ptr %i.ad, align 16
-  %5 = zext i32 %4 to i64                         ; 2 uses
-  %6 = load i32, ptr %3, align 4
-  %7 = zext i32 %6 to i64
-  %8 = shl nuw i64 %7, 32
-  %9 = or disjoint i64 %8, %5                     ; 2 uses
-  %10 = and i64 %5, 7
-  %.not70.i = icmp eq i64 %10, 0
-  %i.ao = add i64 %9, 7
-  %i.ap = and i64 %i.ao, -8
-  %.0.i = select i1 %.not70.i, i64 %9, i64 %i.ap  ; 3 uses
-  %i.aq = icmp ult i64 %.0.i, 24
+  %3 = load i64, ptr %i.ad, align 16
+  %i.ao = add i64 %3, 7                           ; 2 uses
+  %i.ap = and i64 %i.ao, -8                       ; 2 uses
+  %i.aq = icmp ult i64 %i.ao, 24
   br i1 %i.aq, label %bb.t, label %bb.u
 
 bb.t:                                             ; preds = %bb.s
@@ -956,7 +941,7 @@ bb.ag:                                            ; preds = %bb.af, %bb.aa, %bb.
   %i.be = icmp ne i128 %i.bd, -155708904069990277143796280266939145884
   %i.bf = zext i1 %i.be to i32
   %.not84.i = icmp eq i32 %i.bf, 0
-  %i.bg = trunc i64 %.0.i to i32
+  %i.bg = trunc i64 %i.ap to i32
   %i.bh = select i1 %.not84.i, i32 24, i32 %i.bg  ; 2 uses
   %.not.i107.i = icmp ult i32 %i.bh, %i.r
   br i1 %.not.i107.i, label %bb.ai, label %bb.ah
@@ -991,7 +976,7 @@ bb.aj:                                            ; preds = %safe_realloc_nofree
   %i.bq = add i64 %i.bn, 1
   store i64 %i.bq, ptr %i.t, align 8, !tbaa !18
   store ptr %i.bm, ptr %i.s, align 8, !tbaa !14
-  %i.br = add i64 %.0.i, -24
+  %i.br = add i64 %i.ap, -24
   %i.bs = call i32 @fseeko64(ptr noundef nonnull %i.b, i64 noundef %i.br, i32 noundef 1)
   %i.bt = icmp slt i32 %i.bs, 0
   br i1 %i.bt, label %bb.ak, label %bb.m

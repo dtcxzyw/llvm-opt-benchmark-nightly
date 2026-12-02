@@ -204,20 +204,18 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %i.bn, label %bb.i, label %bb.j
 
 bb.i:                                             ; preds = %bb.h
-  %i.bo = add i32 %.0866, -1
-  %6 = zext i32 %i.bo to i64                      ; 2 uses
-  %7 = lshr i64 %6, 1
-  %8 = or i64 %7, %6                              ; 2 uses
-  %9 = lshr i64 %8, 2
-  %10 = or i64 %9, %8                             ; 2 uses
-  %11 = lshr i64 %10, 4
-  %12 = or i64 %11, %10                           ; 2 uses
-  %13 = lshr i64 %12, 8
-  %14 = or i64 %13, %12                           ; 2 uses
-  %15 = lshr i64 %14, 16
-  %16 = or i64 %15, %14
-  %17 = trunc nuw i64 %16 to i32
-  %i.bp = add i32 %17, 1                          ; 2 uses
+  %i.bo = add i32 %.0866, -1                      ; 2 uses
+  %6 = lshr i32 %i.bo, 1
+  %7 = or i32 %6, %i.bo                           ; 2 uses
+  %8 = lshr i32 %7, 2
+  %9 = or i32 %8, %7                              ; 2 uses
+  %10 = lshr i32 %9, 4
+  %11 = or i32 %10, %9                            ; 2 uses
+  %12 = lshr i32 %11, 8
+  %13 = or i32 %12, %11                           ; 2 uses
+  %14 = lshr i32 %13, 16
+  %15 = or i32 %14, %13
+  %i.bp = add i32 %15, 1                          ; 2 uses
   %i.bq = icmp ult i32 %i.bp, 65
   %i.br = select i1 %i.bq, i32 64, i32 %i.bp
   br label %bb.j

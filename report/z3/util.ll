@@ -97,8 +97,7 @@ bb.a:
   %.319 = select i1 %.not22, i32 %.218, i32 %i.f
   %.3 = select i1 %.not22, i32 %.2, i32 %i.g
   %i.h = lshr i32 %.319, 1
-  %1 = and i32 %i.h, 1
-  %.4 = or i32 %1, %.3
+  %.4 = or disjoint i32 %i.h, %.3
   ret i32 %.4
 }
 
@@ -124,16 +123,14 @@ bb.a:
   %i.g = or disjoint i32 %.2, 4
   %.322 = select i1 %.not26, i64 %.221, i64 %i.f  ; 3 uses
   %.3 = select i1 %.not26, i32 %.2, i32 %i.g      ; 2 uses
-  %1 = and i64 %.322, 12
-  %.not27 = icmp eq i64 %1, 0                     ; 2 uses
+  %.not27 = icmp samesign ult i64 %.322, 4        ; 2 uses
   %i.h = lshr i64 %.322, 2
-  %i.i = or i32 %.3, 2
+  %i.i = or disjoint i32 %.3, 2
   %.423 = select i1 %.not27, i64 %.322, i64 %i.h
   %.4 = select i1 %.not27, i32 %.3, i32 %i.i
-  %2 = trunc nuw nsw i64 %.423 to i32
-  %3 = lshr i32 %2, 1
-  %4 = and i32 %3, 1
-  %.5 = or i32 %4, %.4
+  %.not28 = icmp samesign ugt i64 %.423, 1
+  %1 = zext i1 %.not28 to i32
+  %.5 = or disjoint i32 %.4, %1
   ret i32 %.5
 }
 

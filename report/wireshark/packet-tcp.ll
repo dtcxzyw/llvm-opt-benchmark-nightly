@@ -205,7 +205,7 @@ bb.le:                                            ; preds = %bb.lc, %bb.ld
 bb.lf:                                            ; preds = %tcp_dissect_options.exit, %bb.le, %bb.lb, %bb.ka
   %i.atm = load i8, ptr @tcp_analyze_seq, align 1, !range !7, !noundef !8
   %i.atn = trunc nuw i8 %i.atm to i1
-  br i1 %i.atn, label %bb.lg, label %.thread1630
+  br i1 %i.atn, label %bb.lg, label %bb.mh
 
 bb.lg:                                            ; preds = %bb.lf
   %i.ato = load i8, ptr %i.zi, align 2, !range !7, !noundef !8
@@ -568,12 +568,11 @@ tcp_detect_duplicate_packet.exit:                 ; preds = %bb.li, %bb.ll, %bb.
   %.pre1443 = load i8, ptr @tcp_analyze_seq, align 1, !range !7
   br label %bb.mh
 
-bb.mh:                                            ; preds = %tcp_detect_duplicate_packet.exit, %bb.lh, %bb.lg
-  %15 = phi i8 [ %.pre1443, %tcp_detect_duplicate_packet.exit ], [ 1, %bb.lh ], [ 1, %bb.lg ] ; 2 uses
-  %16 = trunc nuw i8 %15 to i1
-  %17 = trunc nuw i8 %.51369 to i1
-  %or.cond33 = select i1 %16, i1 %17, i1 false
-  br i1 %or.cond33, label %bb.mi, label %.thread1630
+bb.mh:                                            ; preds = %tcp_detect_duplicate_packet.exit, %bb.lh, %bb.lg, %bb.lf
+  %15 = phi i8 [ %.pre1443, %tcp_detect_duplicate_packet.exit ], [ 1, %bb.lh ], [ 1, %bb.lg ], [ 0, %bb.lf ] ; 3 uses
+  %16 = and i8 %15, %.51369
+  %or.cond33.not = icmp eq i8 %16, 0
+  br i1 %or.cond33.not, label %.thread1630, label %bb.mi
 
 bb.mi:                                            ; preds = %bb.mh
   %i.bab = load ptr, ptr %i.ek, align 8
@@ -615,8 +614,7 @@ bb.mm:                                            ; preds = %bb.mk
   store i16 %.sink1687, ptr %i.ban, align 2
   br label %.thread1630
 
-.thread1630:                                      ; preds = %.thread1630.sink.split, %bb.lf, %bb.mj, %bb.mi, %bb.mh
-  %18 = phi i8 [ %15, %bb.mh ], [ 1, %bb.mi ], [ 0, %bb.lf ], [ 1, %bb.mj ], [ 1, %.thread1630.sink.split ] ; 2 uses
+.thread1630:                                      ; preds = %.thread1630.sink.split, %bb.mj, %bb.mi, %bb.mh
   %i.bao = load i8, ptr %i.zi, align 2, !range !7, !noundef !8
   %i.bap = trunc nuw i8 %i.bao to i1
   br i1 %i.bap, label %bb.mn, label %bb.mp
@@ -638,7 +636,7 @@ bb.mo:                                            ; preds = %bb.mn
   br label %bb.mp
 
 bb.mp:                                            ; preds = %bb.mo, %bb.mn, %.thread1630
-  %i.baz = phi i8 [ %.pre1444, %bb.mo ], [ %18, %bb.mn ], [ %18, %.thread1630 ]
+  %i.baz = phi i8 [ %.pre1444, %bb.mo ], [ %15, %bb.mn ], [ %15, %.thread1630 ]
   %i.bba = trunc nuw i8 %i.baz to i1
   br i1 %i.bba, label %bb.mq, label %tcp_sequence_number_analysis_print_contiguous_flow.exit
 

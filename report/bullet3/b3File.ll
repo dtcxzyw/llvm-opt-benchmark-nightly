@@ -205,11 +205,10 @@ bb.f:                                             ; preds = %bb.e
 
 bb.g:                                             ; preds = %bb.e
   %i.q = load i64, ptr %2, align 8, !tbaa !117    ; 8 uses
-  %.sroa.6.0.extract.shift = lshr i64 %i.q, 8
-  %.sroa.8.0.extract.shift.a = lshr i64 %i.q, 16
-  %.sroa.10.0.extract.shift.a = lshr i64 %i.q, 24 ; 2 uses
-  %.sroa.12.0.extract.shift.a = lshr i64 %i.q, 32 ; 2 uses
-  %.sroa.18.0.extract.shift.a = lshr i64 %i.q, 56 ; 2 uses
+  %.sroa.8.0.extract.shift.a = lshr i64 %i.q, 8
+  %.sroa.10.0.extract.shift.a = lshr i64 %i.q, 16
+  %.sroa.12.0.extract.shift.a = lshr i64 %i.q, 24 ; 2 uses
+  %.sroa.18.0.extract.shift.a = lshr i64 %i.q, 32 ; 2 uses
   %i.r = getelementptr inbounds nuw i8, ptr %0, i64 536
   %i.s = load i32, ptr %i.r, align 8, !tbaa !68
   %i.t = and i32 %i.s, 4
@@ -217,32 +216,29 @@ bb.g:                                             ; preds = %bb.e
   br i1 %.not, label %bb.i, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
+  %.sroa.18.0.extract.shift = lshr i64 %i.q, 56
   %.sroa.16.0.extract.shift = lshr i64 %i.q, 48
   %.sroa.14.0.extract.shift = lshr i64 %i.q, 40
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
-  %.sroa.18.0 = phi i64 [ 0, %bb.h ], [ %.sroa.18.0.extract.shift.a, %bb.g ]
-  %.sroa.12.0 = phi i64 [ %.sroa.10.0.extract.shift.a, %bb.h ], [ %.sroa.12.0.extract.shift.a, %bb.g ]
-  %.sroa.10.0.in = phi i64 [ %.sroa.12.0.extract.shift.a, %bb.h ], [ %.sroa.10.0.extract.shift.a, %bb.g ]
-  %.sroa.8.0.in = phi i64 [ %.sroa.14.0.extract.shift, %bb.h ], [ %.sroa.8.0.extract.shift.a, %bb.g ]
-  %.sroa.6.0.in = phi i64 [ %.sroa.16.0.extract.shift, %bb.h ], [ %.sroa.6.0.extract.shift, %bb.g ]
-  %.sroa.0.0.in = phi i64 [ %.sroa.18.0.extract.shift.a, %bb.h ], [ %i.q, %bb.g ]
-  %.sroa.18.0.insert.shift = shl nuw i64 %.sroa.18.0, 56
-  %.sroa.12.0.insert.ext = shl i64 %.sroa.12.0, 32
-  %.sroa.12.0.insert.shift = and i64 %.sroa.12.0.insert.ext, 1095216660480
-  %.sroa.12.0.insert.insert = or disjoint i64 %.sroa.18.0.insert.shift, %.sroa.12.0.insert.shift
-  %.sroa.10.0.insert.ext = shl nuw i64 %.sroa.10.0.in, 24
-  %.sroa.10.0.insert.shift = and i64 %.sroa.10.0.insert.ext, 4278190080
+  %.sroa.12.0 = phi i64 [ %.sroa.12.0.extract.shift.a, %bb.h ], [ %.sroa.18.0.extract.shift.a, %bb.g ]
+  %.sroa.10.0.in = phi i64 [ %.sroa.18.0.extract.shift.a, %bb.h ], [ %.sroa.12.0.extract.shift.a, %bb.g ]
+  %.sroa.8.0.in = phi i64 [ %.sroa.14.0.extract.shift, %bb.h ], [ %.sroa.10.0.extract.shift.a, %bb.g ]
+  %.sroa.6.0.in = phi i64 [ %.sroa.16.0.extract.shift, %bb.h ], [ %.sroa.8.0.extract.shift.a, %bb.g ]
+  %.sroa.0.0.in = phi i64 [ %.sroa.18.0.extract.shift, %bb.h ], [ %i.q, %bb.g ]
+  %.sroa.18.0.insert.shift = shl i64 %.sroa.12.0, 32
+  %.sroa.12.0.insert.ext = shl nuw i64 %.sroa.10.0.in, 24
+  %.sroa.12.0.insert.shift = and i64 %.sroa.12.0.insert.ext, 4278190080
+  %.sroa.12.0.insert.insert = or disjoint i64 %.sroa.12.0.insert.shift, %.sroa.18.0.insert.shift
+  %.sroa.10.0.insert.ext = shl nuw i64 %.sroa.8.0.in, 16
+  %.sroa.10.0.insert.shift = and i64 %.sroa.10.0.insert.ext, 16711680
   %.sroa.10.0.insert.insert = or disjoint i64 %.sroa.12.0.insert.insert, %.sroa.10.0.insert.shift
-  %.sroa.8.0.insert.ext = shl nuw i64 %.sroa.8.0.in, 16
-  %.sroa.8.0.insert.shift = and i64 %.sroa.8.0.insert.ext, 16711680
   %.sroa.6.0.insert.ext = shl nuw i64 %.sroa.6.0.in, 8
   %.sroa.6.0.insert.shift = and i64 %.sroa.6.0.insert.ext, 65280
-  %.sroa.6.0.insert.mask = or disjoint i64 %.sroa.10.0.insert.insert, %.sroa.8.0.insert.shift
+  %.sroa.6.0.insert.mask = or disjoint i64 %.sroa.10.0.insert.insert, %.sroa.6.0.insert.shift
   %.sroa.0.0.insert.ext = and i64 %.sroa.0.0.in, 248
-  %.sroa.0.0.insert.mask = or disjoint i64 %.sroa.6.0.insert.mask, %.sroa.6.0.insert.shift
-  %.sroa.0.0.insert.insert = or disjoint i64 %.sroa.0.0.insert.mask, %.sroa.0.0.insert.ext
+  %.sroa.0.0.insert.insert = or disjoint i64 %.sroa.6.0.insert.mask, %.sroa.0.0.insert.ext
   %i.u = lshr exact i64 %.sroa.0.0.insert.insert, 3
   %i.v = trunc i64 %i.u to i32
   store i32 %i.v, ptr %1, align 4, !tbaa !82
@@ -645,43 +641,39 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.s
   %i.ff = load i64, ptr %.03994, align 8, !tbaa !117 ; 8 uses
-  %.sroa.6.0.extract.shift.i = lshr i64 %i.ff, 8
-  %.sroa.8.0.extract.shift.i.a = lshr i64 %i.ff, 16
-  %.sroa.10.0.extract.shift.i.a = lshr i64 %i.ff, 24 ; 2 uses
-  %.sroa.12.0.extract.shift.i.a = lshr i64 %i.ff, 32 ; 2 uses
-  %.sroa.18.0.extract.shift.i.a = lshr i64 %i.ff, 56 ; 2 uses
+  %.sroa.8.0.extract.shift.i.a = lshr i64 %i.ff, 8
+  %.sroa.10.0.extract.shift.i.a = lshr i64 %i.ff, 16
+  %.sroa.12.0.extract.shift.i.a = lshr i64 %i.ff, 24 ; 2 uses
+  %.sroa.18.0.extract.shift.i.a = lshr i64 %i.ff, 32 ; 2 uses
   %i.fg = load i32, ptr %i.af, align 8, !tbaa !68
   %i.fh = and i32 %i.fg, 4
   %.not.i61 = icmp eq i32 %i.fh, 0
   br i1 %.not.i61, label %bb.w, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
+  %.sroa.18.0.extract.shift.i = lshr i64 %i.ff, 56
   %.sroa.16.0.extract.shift.i = lshr i64 %i.ff, 48
   %.sroa.14.0.extract.shift.i = lshr i64 %i.ff, 40
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.v, %bb.u
-  %.sroa.18.0.i = phi i64 [ 0, %bb.v ], [ %.sroa.18.0.extract.shift.i.a, %bb.u ]
-  %.sroa.12.0.i = phi i64 [ %.sroa.10.0.extract.shift.i.a, %bb.v ], [ %.sroa.12.0.extract.shift.i.a, %bb.u ]
-  %.sroa.10.0.in.i = phi i64 [ %.sroa.12.0.extract.shift.i.a, %bb.v ], [ %.sroa.10.0.extract.shift.i.a, %bb.u ]
-  %.sroa.8.0.in.i = phi i64 [ %.sroa.14.0.extract.shift.i, %bb.v ], [ %.sroa.8.0.extract.shift.i.a, %bb.u ]
-  %.sroa.6.0.in.i = phi i64 [ %.sroa.16.0.extract.shift.i, %bb.v ], [ %.sroa.6.0.extract.shift.i, %bb.u ]
-  %.sroa.0.0.in.i = phi i64 [ %.sroa.18.0.extract.shift.i.a, %bb.v ], [ %i.ff, %bb.u ]
-  %.sroa.18.0.insert.shift.i = shl nuw i64 %.sroa.18.0.i, 56
-  %.sroa.12.0.insert.ext.i = shl i64 %.sroa.12.0.i, 32
-  %.sroa.12.0.insert.shift.i = and i64 %.sroa.12.0.insert.ext.i, 1095216660480
+  %.sroa.12.0.i = phi i64 [ %.sroa.12.0.extract.shift.i.a, %bb.v ], [ %.sroa.18.0.extract.shift.i.a, %bb.u ]
+  %.sroa.10.0.in.i = phi i64 [ %.sroa.18.0.extract.shift.i.a, %bb.v ], [ %.sroa.12.0.extract.shift.i.a, %bb.u ]
+  %.sroa.8.0.in.i = phi i64 [ %.sroa.14.0.extract.shift.i, %bb.v ], [ %.sroa.10.0.extract.shift.i.a, %bb.u ]
+  %.sroa.6.0.in.i = phi i64 [ %.sroa.16.0.extract.shift.i, %bb.v ], [ %.sroa.8.0.extract.shift.i.a, %bb.u ]
+  %.sroa.0.0.in.i = phi i64 [ %.sroa.18.0.extract.shift.i, %bb.v ], [ %i.ff, %bb.u ]
+  %.sroa.18.0.insert.shift.i = shl i64 %.sroa.12.0.i, 32
+  %.sroa.12.0.insert.ext.i = shl nuw i64 %.sroa.10.0.in.i, 24
+  %.sroa.12.0.insert.shift.i = and i64 %.sroa.12.0.insert.ext.i, 4278190080
   %.sroa.12.0.insert.insert.i = or disjoint i64 %.sroa.12.0.insert.shift.i, %.sroa.18.0.insert.shift.i
-  %.sroa.10.0.insert.ext.i = shl nuw i64 %.sroa.10.0.in.i, 24
-  %.sroa.10.0.insert.shift.i = and i64 %.sroa.10.0.insert.ext.i, 4278190080
+  %.sroa.10.0.insert.ext.i = shl nuw i64 %.sroa.8.0.in.i, 16
+  %.sroa.10.0.insert.shift.i = and i64 %.sroa.10.0.insert.ext.i, 16711680
   %.sroa.10.0.insert.insert.i = or disjoint i64 %.sroa.12.0.insert.insert.i, %.sroa.10.0.insert.shift.i
-  %.sroa.8.0.insert.ext.i = shl nuw i64 %.sroa.8.0.in.i, 16
-  %.sroa.8.0.insert.shift.i = and i64 %.sroa.8.0.insert.ext.i, 16711680
   %.sroa.6.0.insert.ext.i = shl nuw i64 %.sroa.6.0.in.i, 8
   %.sroa.6.0.insert.shift.i = and i64 %.sroa.6.0.insert.ext.i, 65280
-  %.sroa.6.0.insert.mask.i = or disjoint i64 %.sroa.10.0.insert.insert.i, %.sroa.8.0.insert.shift.i
+  %.sroa.6.0.insert.mask.i = or disjoint i64 %.sroa.10.0.insert.insert.i, %.sroa.6.0.insert.shift.i
   %.sroa.0.0.insert.ext.i = and i64 %.sroa.0.0.in.i, 248
-  %.sroa.0.0.insert.mask.i = or disjoint i64 %.sroa.6.0.insert.mask.i, %.sroa.6.0.insert.shift.i
-  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.0.0.insert.mask.i, %.sroa.0.0.insert.ext.i
+  %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.6.0.insert.mask.i, %.sroa.0.0.insert.ext.i
   %i.fi = lshr exact i64 %.sroa.0.0.insert.insert.i, 3
   %i.fj = trunc i64 %i.fi to i32
   store i32 %i.fj, ptr %.sroa.0, align 8, !tbaa !82

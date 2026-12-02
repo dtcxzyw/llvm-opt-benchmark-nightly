@@ -202,6 +202,8 @@ bb.m:                                             ; preds = %.lr.ph
   %i.ea = add nsw <4 x i16> %i.dy, <i16 -123, i16 -91, i16 -58, i16 -44>
   %i.eb = and <4 x i16> %i.dz, %i.ea
   %i.ec = lshr <4 x i16> %i.eb, splat (i16 8)
+  %5 = trunc nuw <4 x i16> %i.ec to <4 x i8>
+  %6 = and <4 x i8> %i.dx, %5
   %i.ed = add i8 %i.cp, 17
   %i.ee = tail call i64 asm sideeffect "", "=r,0,~{dirflag},~{fpsr},~{flags}"(i64 range(i64 0, 256) %i.cs) #6, !srcloc !11
   %i.ef = trunc i64 %i.ee to i16
@@ -215,10 +217,8 @@ bb.m:                                             ; preds = %.lr.ph
   %i.en = lshr i16 %i.em, 8
   %i.eo = zext nneg i16 %i.en to i32
   %i.ep = and i32 %i.eo, %i.ei
-  %5 = zext <4 x i8> %i.dx to <4 x i16>
-  %6 = and <4 x i16> %i.ec, %5
-  %7 = tail call i16 @llvm.vector.reduce.or.v4i16(<4 x i16> %6)
-  %i.eq = zext nneg i16 %7 to i32
+  %7 = tail call i8 @llvm.vector.reduce.or.v4i8(<4 x i8> %6)
+  %i.eq = zext i8 %7 to i32
   %op.rdx = or i32 %i.ep, %i.eq
   %i.er = shl nuw i32 %op.rdx, 24
   %sext = add i32 %i.er, -16777216
@@ -368,9 +368,6 @@ declare noundef i32 @puts(ptr noundef readonly captures(none)) local_unnamed_add
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i64 @llvm.umax.i64(i64, i64) #5
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare i16 @llvm.vector.reduce.or.v4i16(<4 x i16>) #5
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i8 @llvm.vector.reduce.or.v4i8(<4 x i8>) #5

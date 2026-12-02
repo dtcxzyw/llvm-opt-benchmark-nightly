@@ -204,9 +204,8 @@ vector.body:                                      ; preds = %vector.body, %.noex
   %i.cb = or <8 x i1> %i.ca, %i.bp
   %i.cc = and <8 x i32> %vec.ind, splat (i32 128)
   %i.cd = icmp eq <8 x i32> %i.cc, zeroinitializer
-  %2 = and <8 x i8> %i.by, splat (i8 -3)
   %i.ce = select <8 x i1> %i.cd, <8 x i8> zeroinitializer, <8 x i8> splat (i8 6)
-  %i.cf = add nuw nsw <8 x i8> %i.ce, %2
+  %i.cf = add nuw nsw <8 x i8> %i.ce, %i.by
   %i.cg = and <8 x i32> %vec.ind, splat (i32 192)
   %i.ch = icmp eq <8 x i32> %i.cg, splat (i32 64) ; 2 uses
   %i.ci = or <8 x i1> %i.ch, %i.cb
@@ -609,7 +608,7 @@ bb.g:                                             ; preds = %bb.f
   %i.ag = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.af
   %i.ah = load i8, ptr %i.ag, align 1, !tbaa !222, !range !255, !noundef !124
   %i.ai = shl nuw nsw i8 %i.ah, 5
-  %i.aj = or i8 %i.ae, %i.ai                      ; 2 uses
+  %i.aj = or disjoint i8 %i.ae, %i.ai             ; 2 uses
   %i.ak = or disjoint i64 %.04.ph.i, 6            ; 2 uses
   %exitcond.not.i.5 = icmp eq i64 %i.ak, %2
   br i1 %exitcond.not.i.5, label %._crit_edge.i, label %.lr.ph.i.6
@@ -618,7 +617,7 @@ bb.g:                                             ; preds = %bb.f
   %i.al = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.ak
   %i.am = load i8, ptr %i.al, align 1, !tbaa !222, !range !255, !noundef !124
   %i.an = shl nuw nsw i8 %i.am, 6
-  %i.ao = or i8 %i.aj, %i.an                      ; 2 uses
+  %i.ao = or disjoint i8 %i.aj, %i.an             ; 2 uses
   %i.ap = or disjoint i64 %.04.ph.i, 7            ; 2 uses
   %exitcond.not.i.6 = icmp eq i64 %i.ap, %2
   br i1 %exitcond.not.i.6, label %._crit_edge.i, label %.thread.i
@@ -627,7 +626,7 @@ bb.g:                                             ; preds = %bb.f
   %i.aq = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.ap
   %i.ar = load i8, ptr %i.aq, align 1, !tbaa !222, !range !255, !noundef !124
   %i.as = shl nuw i8 %i.ar, 7
-  %i.at = or i8 %i.ao, %i.as
+  %i.at = or disjoint i8 %i.ao, %i.as
   %i.au = getelementptr inbounds nuw i8, ptr %.0171.ph.i, i64 1
   store i8 %i.at, ptr %.0171.ph.i, align 1, !tbaa !186
   %i.av = add nuw i64 %.04.ph.i, 8                ; 2 uses
@@ -720,7 +719,7 @@ bb.j:                                             ; preds = %bb.f
   %i.cc = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.cb
   %i.cd = load i8, ptr %i.cc, align 1, !tbaa !222, !range !255, !noundef !124
   %i.ce = shl nuw nsw i8 %i.cd, 5
-  %i.cf = or i8 %i.ca, %i.ce                      ; 2 uses
+  %i.cf = or disjoint i8 %i.ca, %i.ce             ; 2 uses
   %i.cg = add nuw i64 %.010.ph.i, 6               ; 2 uses
   %exitcond.not.i32.us.5 = icmp eq i64 %i.cg, %2
   br i1 %exitcond.not.i32.us.5, label %._crit_edge.i33, label %.lr.ph.i31.us.6
@@ -729,7 +728,7 @@ bb.j:                                             ; preds = %bb.f
   %i.ch = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.cg
   %i.ci = load i8, ptr %i.ch, align 1, !tbaa !222, !range !255, !noundef !124
   %i.cj = shl nuw nsw i8 %i.ci, 6
-  %i.ck = or i8 %i.cf, %i.cj                      ; 2 uses
+  %i.ck = or disjoint i8 %i.cf, %i.cj             ; 2 uses
   %i.cl = add nuw i64 %.010.ph.i, 7               ; 3 uses
   %exitcond.not.i32.us.6 = icmp eq i64 %i.cl, %2
   br i1 %exitcond.not.i32.us.6, label %._crit_edge.i33, label %.thread.i34.split.us
@@ -738,7 +737,7 @@ bb.j:                                             ; preds = %bb.f
   %i.cm = getelementptr inbounds nuw i8, ptr %i.g, i64 %i.cl
   %i.cn = load i8, ptr %i.cm, align 1, !tbaa !222, !range !255, !noundef !124 ; 3 uses
   %i.co = shl nuw i8 %i.cn, 7
-  %i.cp = or i8 %i.ck, %i.co
+  %i.cp = or disjoint i8 %i.ck, %i.co
   %i.cq = zext nneg i8 %i.cn to i32
   %i.cr = icmp ne i8 %i.cn, 0
   br label %.thread.i34
@@ -792,7 +791,7 @@ bb.l:                                             ; preds = %_ZNK6duckdb21Templa
   %i.dp = or i32 %i.dm, %i.do
   %.tr = trunc nuw nsw i32 %i.dp to i8
   %i.dq = shl nuw nsw i8 %.tr, 1
-  %i.dr = or i8 %i.dq, %i.da                      ; 2 uses
+  %i.dr = or disjoint i8 %i.dq, %i.da             ; 2 uses
   %.not116 = icmp eq i32 %i.dl, 0
   %i.ds = add nuw i64 %.010.ph.i, 2               ; 4 uses
   %exitcond.not.i32.1 = icmp eq i64 %i.ds, %2
@@ -823,7 +822,7 @@ bb.m:                                             ; preds = %_ZNK6duckdb21Templa
   %i.eg = or i32 %i.ed, %i.ef
   %.tr117 = trunc nuw nsw i32 %i.eg to i8
   %i.eh = shl nuw nsw i8 %.tr117, 2
-  %i.ei = or i8 %i.dr, %i.eh                      ; 2 uses
+  %i.ei = or disjoint i8 %i.dr, %i.eh             ; 2 uses
   %.not118 = icmp eq i32 %i.ec, 0
   %i.ej = add nuw i64 %.010.ph.i, 3               ; 4 uses
   %exitcond.not.i32.2 = icmp eq i64 %i.ej, %2
@@ -854,7 +853,7 @@ bb.n:                                             ; preds = %_ZNK6duckdb21Templa
   %i.ex = or i32 %i.eu, %i.ew
   %.tr119 = trunc nuw nsw i32 %i.ex to i8
   %i.ey = shl nuw nsw i8 %.tr119, 3
-  %i.ez = or i8 %i.ei, %i.ey                      ; 2 uses
+  %i.ez = or disjoint i8 %i.ei, %i.ey             ; 2 uses
   %.not120 = icmp eq i32 %i.et, 0
   %i.fa = add nuw i64 %.010.ph.i, 4               ; 4 uses
   %exitcond.not.i32.3 = icmp eq i64 %i.fa, %2
@@ -1257,7 +1256,7 @@ bb.l:                                             ; preds = %bb.k
   %.in6.sroa.speculated.i.i.i.i.5 = select i1 %i.bq, i8 %i.bl, i8 %.in6.sroa.speculated.i.i.i.i.4 ; 3 uses
   store i8 %.in6.sroa.speculated.i.i.i.i.5, ptr %i.n, align 1, !tbaa !222
   %i.br = shl nuw nsw i8 %i.bl, 5
-  %i.bs = or i8 %i.bi, %i.br                      ; 2 uses
+  %i.bs = or disjoint i8 %i.bi, %i.br             ; 2 uses
   %i.bt = or disjoint i64 %.04.ph.i, 6            ; 2 uses
   %exitcond.not.i.5 = icmp eq i64 %i.bt, %2
   br i1 %exitcond.not.i.5, label %._crit_edge.i, label %bb.m
@@ -1277,7 +1276,7 @@ bb.m:                                             ; preds = %bb.l
   %.in6.sroa.speculated.i.i.i.i.6 = select i1 %i.ca, i8 %i.bv, i8 %.in6.sroa.speculated.i.i.i.i.5 ; 3 uses
   store i8 %.in6.sroa.speculated.i.i.i.i.6, ptr %i.n, align 1, !tbaa !222
   %i.cb = shl nuw nsw i8 %i.bv, 6
-  %i.cc = or i8 %i.bs, %i.cb                      ; 2 uses
+  %i.cc = or disjoint i8 %i.bs, %i.cb             ; 2 uses
   %i.cd = or disjoint i64 %.04.ph.i, 7            ; 2 uses
   %exitcond.not.i.6 = icmp eq i64 %i.cd, %2
   br i1 %exitcond.not.i.6, label %._crit_edge.i, label %.thread.i
@@ -1297,7 +1296,7 @@ bb.m:                                             ; preds = %bb.l
   %.in6.sroa.speculated.i.i.i.i.7 = select i1 %i.ck, i8 %i.cf, i8 %.in6.sroa.speculated.i.i.i.i.6
   store i8 %.in6.sroa.speculated.i.i.i.i.7, ptr %i.n, align 1, !tbaa !222
   %i.cl = shl nuw i8 %i.cf, 7
-  %i.cm = or i8 %i.cc, %i.cl
+  %i.cm = or disjoint i8 %i.cc, %i.cl
   %i.cn = getelementptr inbounds nuw i8, ptr %.0201.ph.i, i64 1
   store i8 %i.cm, ptr %.0201.ph.i, align 1, !tbaa !186
   %i.co = add nuw i64 %.04.ph.i, 8                ; 2 uses
@@ -1449,7 +1448,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i.us.5: ; preds 
   %i.eu = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.et
   %i.ev = load i8, ptr %i.eu, align 1, !tbaa !222, !range !255, !noundef !124 ; 4 uses
   %i.ew = shl nuw nsw i8 %i.ev, 5
-  %i.ex = or i8 %i.eo, %i.ew                      ; 2 uses
+  %i.ex = or disjoint i8 %i.eo, %i.ew             ; 2 uses
   %i.ey = icmp eq i8 %i.ev, 0                     ; 2 uses
   %i.ez = trunc nuw i8 %.in.sroa.speculated.i.i.i.i33.us.4 to i1
   %i.fa = select i1 %i.ey, i1 %i.ez, i1 false
@@ -1468,7 +1467,7 @@ _ZNK6duckdb21TemplatedValidityMaskImE10RowIsValidEm.exit.thread.i.us.6: ; preds 
   %i.fd = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.fc
   %i.fe = load i8, ptr %i.fd, align 1, !tbaa !222, !range !255, !noundef !124 ; 4 uses
   %i.ff = shl nuw nsw i8 %i.fe, 6
-  %i.fg = or i8 %i.ex, %i.ff                      ; 2 uses
+  %i.fg = or disjoint i8 %i.ex, %i.ff             ; 2 uses
   %i.fh = icmp eq i8 %i.fe, 0                     ; 2 uses
   %i.fi = trunc nuw i8 %.in.sroa.speculated.i.i.i.i33.us.5 to i1
   %i.fj = select i1 %i.fh, i1 %i.fi, i1 false
@@ -1602,7 +1601,7 @@ bb.y:                                             ; preds = %_ZNK6duckdb21Templa
   %i.hq = or i32 %i.hp, %i.hn
   %.tr120 = trunc nuw nsw i32 %i.hq to i8
   %i.hr = shl nuw nsw i8 %.tr120, 2
-  %i.hs = or i8 %i.gs, %i.hr                      ; 2 uses
+  %i.hs = or disjoint i8 %i.gs, %i.hr             ; 2 uses
   %i.ht = icmp ne i32 %i.hl, 0                    ; 4 uses
   br i1 %.not39.i.2, label %bb.aa, label %bb.z
 
@@ -1657,7 +1656,7 @@ bb.ac:                                            ; preds = %_ZNK6duckdb21Templa
   %i.iq = or i32 %i.ip, %i.in
   %.tr121 = trunc nuw nsw i32 %i.iq to i8
   %i.ir = shl nuw nsw i8 %.tr121, 3
-  %i.is = or i8 %i.hs, %i.ir                      ; 2 uses
+  %i.is = or disjoint i8 %i.hs, %i.ir             ; 2 uses
   %i.it = icmp ne i32 %i.il, 0                    ; 4 uses
   br i1 %.not39.i.3, label %bb.ae, label %bb.ad
 
@@ -1712,7 +1711,7 @@ bb.ag:                                            ; preds = %_ZNK6duckdb21Templa
   %i.jq = or i32 %i.jp, %i.jn
   %.tr122 = trunc nuw nsw i32 %i.jq to i8
   %i.jr = shl nuw nsw i8 %.tr122, 4
-  %i.js = or i8 %i.is, %i.jr                      ; 2 uses
+  %i.js = or disjoint i8 %i.is, %i.jr             ; 2 uses
   %i.jt = icmp ne i32 %i.jl, 0                    ; 4 uses
   br i1 %.not39.i.4, label %bb.ai, label %bb.ah
 
@@ -1877,7 +1876,7 @@ bb.as:                                            ; preds = %_ZNK6duckdb21Templa
   %i.mq = or i32 %i.mp, %i.mn
   %.tr125 = trunc nuw nsw i32 %i.mq to i8
   %i.mr = shl nuw i8 %.tr125, 7
-  %i.ms = or i8 %i.ls, %i.mr                      ; 2 uses
+  %i.ms = or disjoint i8 %i.ls, %i.mr             ; 2 uses
   %i.mt = icmp ne i32 %i.ml, 0                    ; 5 uses
   br i1 %.not39.i.7, label %bb.au, label %bb.at
 
@@ -1918,7 +1917,7 @@ bb.au:                                            ; preds = %bb.as
   store i8 %.in6.sroa.speculated.i.i.i.i35.us.7, ptr %i.cu, align 1, !tbaa !222
   store i8 1, ptr %i.cv, align 1, !tbaa !318
   %i.ni = shl nuw i8 %i.nc, 7
-  %i.nj = or i8 %i.fg, %i.ni
+  %i.nj = or disjoint i8 %i.fg, %i.ni
   %i.nk = zext nneg i8 %i.nc to i32
   br label %.thread.i31
 

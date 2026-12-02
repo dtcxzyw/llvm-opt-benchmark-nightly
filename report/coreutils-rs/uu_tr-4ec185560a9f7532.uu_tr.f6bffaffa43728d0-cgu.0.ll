@@ -205,7 +205,7 @@ _RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3o
   br i1 %.not7, label %_RNvYINtNtNtCs6JMX4GRUq9U_4core3ops5range14RangeInclusivehENtNtNtNtB9_4iter6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit, label %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit.thread13
 
 bb.s:                                             ; preds = %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit.thread13, %bb.a
-  %.sroa.0.0 = phi i64 [ %2, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit.thread13 ], [ %1, %bb.a ] ; 7 uses
+  %.sroa.0.0 = phi i64 [ %.sroa.03.0.i16, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit.thread13 ], [ %1, %bb.a ] ; 7 uses
   %i.cd = load i8, ptr %0, align 1, !range !33, !noundef !11 ; 2 uses
   %.not8 = icmp eq i8 %i.cd, 2
   br i1 %.not8, label %_RNvYINtNtNtCs6JMX4GRUq9U_4core3ops5range14RangeInclusivehENtNtNtNtB9_4iter6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit, label %bb.t
@@ -213,7 +213,6 @@ bb.s:                                             ; preds = %_RNvXs_NtNtNtCs6JMX
 _RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit.thread13: ; preds = %bb.p, %bb.o, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit
   %.sroa.03.0.i16 = phi i64 [ %.sroa.03.0.i, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit ], [ %.sroa.0.0.i, %bb.o ], [ %.sroa.0.0.i, %bb.p ]
   store i8 -1, ptr %i.a, align 1
-  %2 = freeze i64 %.sroa.03.0.i16
   br label %bb.s
 
 _RNvYINtNtNtCs6JMX4GRUq9U_4core3ops5range14RangeInclusivehENtNtNtNtB9_4iter6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit: ; preds = %bb.f, %bb.l, %bb.r, %bb.x, %bb.c, %bb.h, %_RNvYINtNtNtCs6JMX4GRUq9U_4core3ops5range14RangeInclusivehENtNtNtNtB9_4iter6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit.i.i, %bb.n, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_3ops5range14RangeInclusivehEBZ_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit.i, %bb.s, %bb.w, %bb.v, %bb.u, %bb.t, %_RNvXs_NtNtNtCs6JMX4GRUq9U_4core4iter8adapters5chainINtB4_5ChainIBO_INtNtNtBa_3ops5range14RangeInclusivehEB13_EB13_ENtNtNtB8_6traits8iterator8Iterator10advance_byCslbrwWrVtb7E_5uu_tr.exit
