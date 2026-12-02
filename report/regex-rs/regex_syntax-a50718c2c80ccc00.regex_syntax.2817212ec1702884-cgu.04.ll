@@ -202,8 +202,7 @@ bb.ar:                                            ; preds = %bb.a
   %.sroa.312.0.copyload.i = load i8, ptr %.sroa.312.0..sroa_idx.i, align 1, !dbg !8944, !noalias !8244
     #dbg_value(ptr undef, !8212, !DIExpression(), !6664)
     #dbg_value(i8 %.sroa.312.0.copyload.i, !8219, !DIExpression(), !6682)
-  %3 = and i8 %.sroa.312.0.copyload.i, 1, !dbg !8945
-  %.sroa.07.0.not1.i = icmp eq i8 %3, 0, !dbg !8945 ; 6 uses
+  %3 = trunc i8 %.sroa.312.0.copyload.i to i1, !dbg !8945 ; 6 uses
     #dbg_value(i8 poison, !8209, !DIExpression(), !6708)
     #dbg_value(ptr %.val222, !8242, !DIExpression(DW_OP_plus_uconst, 32, DW_OP_stack_value), !6710)
   %.sroa.417.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.val222, i64 37, !dbg !8946
@@ -252,10 +251,10 @@ default.unreachable.i248:                         ; preds = %bb.at, %bb.as
   unreachable
 
 bb.au:                                            ; preds = %bb.at
-  br i1 %.sroa.07.0.not1.i, label %bb.cd, label %bb.bd, !dbg !8951
+  br i1 %3, label %bb.bd, label %bb.cd, !dbg !8951
 
 bb.av:                                            ; preds = %bb.at
-  br i1 %.sroa.07.0.not1.i, label %bb.cd, label %bb.be, !dbg !8952
+  br i1 %3, label %bb.be, label %bb.cd, !dbg !8952
 
 bb.aw:                                            ; preds = %bb.at, %bb.as
   br label %bb.cd, !dbg !8953
@@ -311,13 +310,15 @@ bb.be:                                            ; preds = %bb.bg, %bb.av
   br label %bb.cd, !dbg !8967
 
 bb.bf:                                            ; preds = %bb.as
-  %brmerge.i = select i1 %.sroa.07.0.not1.i, i1 true, i1 %i.hj, !dbg !8951
-  %.mux.i = select i1 %.sroa.07.0.not1.i, i32 1, i32 16, !dbg !8951
+  %.sroa.07.0.not.i = xor i1 %3, true, !dbg !8951
+  %brmerge.i = select i1 %.sroa.07.0.not.i, i1 true, i1 %i.hj, !dbg !8951
+  %.mux.i = select i1 %3, i32 16, i32 1, !dbg !8951
   br i1 %brmerge.i, label %bb.cd, label %bb.bd, !dbg !8951
 
 bb.bg:                                            ; preds = %bb.as
-  %brmerge127.i = select i1 %.sroa.07.0.not1.i, i1 true, i1 %i.hj, !dbg !8952
-  %.mux128.i = select i1 %.sroa.07.0.not1.i, i32 2, i32 32, !dbg !8952
+  %.sroa.07.0.not126.i = xor i1 %3, true, !dbg !8952
+  %brmerge127.i = select i1 %.sroa.07.0.not126.i, i1 true, i1 %i.hj, !dbg !8952
+  %.mux128.i = select i1 %3, i32 32, i32 2, !dbg !8952
   br i1 %brmerge127.i, label %bb.cd, label %bb.be, !dbg !8952
 
 bb.bh:                                            ; preds = %bb.a
