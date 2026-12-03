@@ -1,0 +1,40 @@
+diff --git a/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp b/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
+index b373924a7d2bf0..1412668feab0b6 100644
+--- a/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
++++ b/llvm/lib/Transforms/Scalar/ConstraintElimination.cpp
+@@ -647,6 +647,10 @@ static bool isKnownNoWrap(Instruction::BinaryOps Opcode, Value *Op0, Value *Op1,
+       if (!*Op1Sign && Info.doesHold(CmpInst::ICMP_SGE, Op0, Op1))
+         return true;
+ 
++      // Op0 - Op1 does not wrap signed if Op0 <=s Op1 <=s 0.
++      if (*Op1Sign && Info.doesHold(CmpInst::ICMP_SLE, Op0, Op1))
++        return true;
++
+       // A signed sub of operands with the same sign cannot wrap. Only Op0 must
+       // be strictly negative, as 0 - INT_MIN wraps but INT_MIN - 0 does not.
+       if (Info.getKnownSign(Op0, /*StrictlyNegative=*/true) == Op1Sign)
+diff --git a/llvm/test/Transforms/ConstraintElimination/ssub-with-overflow.ll b/llvm/test/Transforms/ConstraintElimination/ssub-with-overflow.ll
+index 0e577e192362d8..42f6d23b04e3df 100644
+--- a/llvm/test/Transforms/ConstraintElimination/ssub-with-overflow.ll
++++ b/llvm/test/Transforms/ConstraintElimination/ssub-with-overflow.ll
+@@ -728,3 +728,20 @@ define i1 @ssub_negative_minus_negative_constant(i64 %x) {
+   %ovf = extractvalue { i64, i1 } %op, 1
+   ret i1 %ovf
+ }
++
++define i1 @ssub_le_non_positive(i64 %a, i64 %b) {
++; CHECK-LABEL: @ssub_le_non_positive(
++; CHECK-NEXT:    [[AB:%.*]] = icmp sle i64 [[A:%.*]], [[B:%.*]]
++; CHECK-NEXT:    call void @llvm.assume(i1 [[AB]])
++; CHECK-NEXT:    [[B_NONPOS:%.*]] = icmp sle i64 [[B]], 0
++; CHECK-NEXT:    call void @llvm.assume(i1 [[B_NONPOS]])
++; CHECK-NEXT:    ret i1 false
++;
++  %ab = icmp sle i64 %a, %b
++  call void @llvm.assume(i1 %ab)
++  %b.nonpos = icmp sle i64 %b, 0
++  call void @llvm.assume(i1 %b.nonpos)
++  %op = call { i64, i1 } @llvm.ssub.with.overflow.i64(i64 %a, i64 %b)
++  %ovf = extractvalue { i64, i1 } %op, 1
++  ret i1 %ovf
++}
