@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.g
   br i1 %i.ae, label %.preheader.preheader, label %.loopexit
 
 .preheader.preheader:                             ; preds = %bb.i
-  %i.af = add nsw i64 %i.e, 1                     ; 2 uses
+  %i.af = add nuw nsw i64 %i.e, 1                 ; 2 uses
   %i.ag = icmp ult i64 %i.af, %i.y
   br i1 %i.ag, label %.lr.ph, label %.critedge
 

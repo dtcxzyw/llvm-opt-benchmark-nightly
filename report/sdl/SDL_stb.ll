@@ -205,8 +205,8 @@ stbi__mad3sizes_valid.exit.i.i:                   ; preds = %stbi__mul2sizes_val
   br i1 %.not9.i.i, label %stbi__malloc_mad3.exit.thread.i, label %stbi__malloc_mad3.exit.i
 
 stbi__malloc_mad3.exit.i:                         ; preds = %stbi__mad3sizes_valid.exit.i.i
-  %i.atq = add nsw i32 %i.atp, 1
-  %7 = sext i32 %i.atq to i64
+  %i.atq = add nuw nsw i32 %i.atp, 1
+  %7 = zext nneg i32 %i.atq to i64
   %i.atr = call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %7) #13 ; 4 uses
   %.not299.i = icmp eq ptr %i.atr, null
   %.pre583.i = load ptr, ptr %i.d, align 8        ; 4 uses
@@ -609,14 +609,14 @@ stbi__mul2sizes_valid.exit12.i:                   ; preds = %bb.c
   br i1 %.not.i, label %stbi__mad3sizes_valid.exit.thread, label %stbi__mad3sizes_valid.exit
 
 stbi__mad3sizes_valid.exit:                       ; preds = %bb.c, %stbi__mul2sizes_valid.exit12.i
-  %i.h = mul nsw i32 %i.d, %2                     ; 2 uses
+  %i.h = mul nuw nsw i32 %i.d, %2                 ; 2 uses
   %i.i = xor i32 %3, 2147483647
   %.not9 = icmp sgt i32 %i.h, %i.i
   br i1 %.not9, label %stbi__mad3sizes_valid.exit.thread, label %bb.d
 
 bb.d:                                             ; preds = %stbi__mad3sizes_valid.exit
-  %i.j = add nsw i32 %i.h, %3
-  %4 = sext i32 %i.j to i64
+  %i.j = add nuw nsw i32 %i.h, %3
+  %4 = zext nneg i32 %i.j to i64
   %i.k = tail call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %4) #13
   br label %stbi__mad3sizes_valid.exit.thread
 
@@ -1019,8 +1019,8 @@ stbi__mad2sizes_valid.exit:                       ; preds = %bb.b, %stbi__mul2si
   br i1 %.not7, label %stbi__mad2sizes_valid.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %stbi__mad2sizes_valid.exit
-  %i.f = add nsw i32 %i.d, %2
-  %3 = sext i32 %i.f to i64
+  %i.f = add nuw nsw i32 %i.d, %2
+  %3 = zext nneg i32 %i.f to i64
   %i.g = tail call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %3) #13
   br label %stbi__mad2sizes_valid.exit.thread
 
@@ -1423,13 +1423,13 @@ stbi__mul2sizes_valid.exit12.i.i.i.i.i.i:         ; preds = %bb.lo
 
 stbi__malloc_mad3.exit.i.i.i.i:                   ; preds = %stbi__mul2sizes_valid.exit12.i.i.i.i.i.i, %bb.lo
   %i.axd = mul nuw nsw i32 %i.awr, %i.awz
-  %11 = sext i32 %i.axd to i64
+  %11 = zext nneg i32 %i.axd to i64
   %i.axe = tail call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %11) #13 ; 6 uses
   %.not92.i.i.i.i = icmp eq ptr %i.axe, null
   br i1 %.not92.i.i.i.i, label %stbi__malloc_mad3.exit.thread.i.i.i.i, label %.preheader100.i.i.i.i
 
 .preheader100.i.i.i.i:                            ; preds = %stbi__malloc_mad3.exit.i.i.i.i
-  %12 = sext i32 %i.awr to i64                    ; 9 uses
+  %12 = zext nneg i32 %i.awr to i64               ; 9 uses
   br label %bb.lp
 
 stbi__malloc_mad3.exit.thread.i.i.i.i:            ; preds = %stbi__malloc_mad3.exit.i.i.i.i, %stbi__mul2sizes_valid.exit12.i.i.i.i.i.i, %stbi__mul2sizes_valid.exit.thread15.i.i.i.i.i.i, %stbi__mul2sizes_valid.exit.i.i.i.i.i.i, %bb.lm
@@ -1524,7 +1524,7 @@ bb.lq:                                            ; preds = %bb.lp
   %i.aze = getelementptr inbounds i8, ptr %i.azc, i64 %i.azd
   %i.azf = add nuw nsw i64 %indvars.iv.i380.i.i.i, %i.ayw
   %i.azg = mul nuw nsw i64 %i.azf, %12
-  %i.azh = getelementptr inbounds i8, ptr %.pre.i378.i.i.i, i64 %i.azg
+  %i.azh = getelementptr inbounds nuw i8, ptr %.pre.i378.i.i.i, i64 %i.azg
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.aze, ptr align 1 %i.azh, i64 %12, i1 false)
   %indvars.iv.next.i381.i.i.i = or disjoint i64 %indvars.iv.i380.i.i.i, 1 ; 2 uses
   %i.azi = mul nsw i64 %indvars.iv.next.i381.i.i.i, %i.ayn
@@ -1537,7 +1537,7 @@ bb.lq:                                            ; preds = %bb.lp
   %i.azp = getelementptr inbounds i8, ptr %i.azn, i64 %i.azo
   %i.azq = add nuw nsw i64 %indvars.iv.next.i381.i.i.i, %i.ayw
   %i.azr = mul nuw nsw i64 %i.azq, %12
-  %i.azs = getelementptr inbounds i8, ptr %.pre.i378.i.i.i, i64 %i.azr
+  %i.azs = getelementptr inbounds nuw i8, ptr %.pre.i378.i.i.i, i64 %i.azr
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.azp, ptr align 1 %i.azs, i64 %12, i1 false)
   %indvars.iv.next.i381.i.i.i.1 = add nuw nsw i64 %indvars.iv.i380.i.i.i, 2 ; 2 uses
   %niter800.next.1 = add i64 %niter800, 2         ; 2 uses
@@ -1560,7 +1560,7 @@ bb.lq:                                            ; preds = %bb.lp
   %i.baa = getelementptr inbounds i8, ptr %i.azy, i64 %i.azz
   %i.bab = add nuw nsw i64 %indvars.iv.i380.i.i.i.epil.init, %i.ayw
   %i.bac = mul nuw nsw i64 %i.bab, %12
-  %i.bad = getelementptr inbounds i8, ptr %.pre.i378.i.i.i, i64 %i.bac
+  %i.bad = getelementptr inbounds nuw i8, ptr %.pre.i378.i.i.i, i64 %i.bac
   tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.baa, ptr align 1 %i.bad, i64 %12, i1 false)
   br label %._crit_edge.i.i.i.i
 
@@ -1963,7 +1963,7 @@ stbi__mul2sizes_valid.exit12.i.i:                 ; preds = %bb.e
 
 stbi__malloc_mad3.exit:                           ; preds = %bb.e, %stbi__mul2sizes_valid.exit12.i.i
   %i.i = mul nuw nsw i32 %i.e, %4
-  %5 = sext i32 %i.i to i64
+  %5 = zext nneg i32 %i.i to i64
   %i.j = tail call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %5) #13 ; 4 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %stbi__malloc_mad3.exit.thread, label %.preheader201
@@ -2366,17 +2366,17 @@ bb.d:                                             ; preds = %stbi__mul2sizes_val
 
 stbi__mul2sizes_valid.exit18.i.i:                 ; preds = %bb.d
   %i.g = udiv i32 2147483647, %4
-  %.not.i.i = icmp samesign ule i32 %i.d, %i.g
+  %.not.i.i = icmp samesign ugt i32 %i.d, %i.g
   %i.h = mul nuw nsw i32 %i.d, %4
-  %or.cond.not.i = icmp ult i32 %i.h, 1073741824
-  %or.cond.i = select i1 %.not.i.i, i1 %or.cond.not.i, i1 false
-  br i1 %or.cond.i, label %stbi__malloc_mad4.exit, label %stbi__malloc_mad4.exit.thread
+  %5 = icmp sgt i32 %i.h, 1073741823
+  %or.cond.i = select i1 %.not.i.i, i1 true, i1 %5
+  br i1 %or.cond.i, label %stbi__malloc_mad4.exit.thread, label %stbi__malloc_mad4.exit
 
 stbi__malloc_mad4.exit:                           ; preds = %bb.d, %stbi__mul2sizes_valid.exit18.i.i
   %i.i = shl nuw i32 %i.d, 1
   %i.j = mul i32 %i.i, %4
-  %5 = sext i32 %i.j to i64
-  %i.k = tail call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %5) #13 ; 4 uses
+  %6 = zext nneg i32 %i.j to i64
+  %i.k = tail call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %6) #13 ; 4 uses
   %i.l = icmp eq ptr %i.k, null
   br i1 %i.l, label %stbi__malloc_mad4.exit.thread, label %.preheader197
 
@@ -2459,7 +2459,7 @@ stbi__malloc_mad4.exit:                           ; preds = %bb.d, %stbi__mul2si
   %i.al = icmp ult i32 %.11167198, 3
   br label %bb.e
 
-stbi__malloc_mad4.exit.thread:                    ; preds = %stbi__mul2sizes_valid.exit.thread24.i.i, %stbi__mul2sizes_valid.exit.i.i, %stbi__mul2sizes_valid.exit18.i.i, %bb.b, %stbi__malloc_mad4.exit
+stbi__malloc_mad4.exit.thread:                    ; preds = %bb.b, %stbi__mul2sizes_valid.exit.i.i, %stbi__mul2sizes_valid.exit18.i.i, %stbi__mul2sizes_valid.exit.thread24.i.i, %stbi__malloc_mad4.exit
   tail call void @SDL_free_REAL(ptr noundef %0) #13
   %i.am = tail call zeroext i1 (ptr, ...) @SDL_SetError_REAL(ptr noundef nonnull @.str.11, ptr noundef nonnull @.str.10) #13 ; 0 uses
   br label %bb.f
@@ -2862,7 +2862,7 @@ stbi__malloc_mad3.exit.thread:                    ; preds = %stbi__mul2sizes_val
 
 stbi__malloc_mad3.exit:                           ; preds = %bb.c, %stbi__mul2sizes_valid.exit12.i.i
   %i.r = mul nuw nsw i32 %i.h, %i.m
-  %8 = sext i32 %i.r to i64
+  %8 = zext nneg i32 %i.r to i64
   %i.s = tail call noalias ptr @SDL_malloc_REAL(i64 noundef range(i64 -2147483648, 4294967296) %8) #13 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
   store ptr %i.s, ptr %i.t, align 8
@@ -2968,14 +2968,14 @@ bb.l:                                             ; preds = %bb.j
   %i.bb = icmp eq i32 %i.g, %3                    ; 3 uses
   %i.bc = icmp eq i32 %i.g, 1                     ; 3 uses
   %.not404 = icmp eq i32 %i.y, 0                  ; 4 uses
-  %.030.i305 = add i32 %4, -1                     ; 4 uses
+  %.030.i305 = add nsw i32 %4, -1                 ; 4 uses
   %i.bd = icmp sgt i32 %4, 0                      ; 4 uses
   %i.be = zext i32 %.030.i305 to i64              ; 19 uses
-  %i.bf = zext i32 %i.y to i64
+  %i.bf = zext nneg i32 %i.y to i64
   %i.bg = icmp eq i32 %7, 0
-  %9 = sext i32 %6 to i64
-  %i.bh = getelementptr inbounds i8, ptr @stbi__depth_scale_table, i64 %9
-  %wide.trip.count460 = zext i32 %5 to i64
+  %9 = zext nneg i32 %6 to i64
+  %i.bh = getelementptr inbounds nuw i8, ptr @stbi__depth_scale_table, i64 %9
+  %wide.trip.count460 = zext nneg i32 %5 to i64
   %i.bi = zext nneg i32 %i.ag to i64
   %wide.trip.count424 = zext i32 %spec.select to i64 ; 15 uses
   %wide.trip.count434 = zext nneg i32 %spec.select to i64
@@ -2983,7 +2983,7 @@ bb.l:                                             ; preds = %bb.j
   %i.bj = getelementptr i8, ptr %i.ar, i64 %i.be
   %scevgep = getelementptr i8, ptr %i.bj, i64 1
   %i.bk = shl nuw nsw i64 %i.be, 1
-  %i.bl = add i32 %i.y, -1                        ; 4 uses
+  %i.bl = add nsw i32 %i.y, -1                    ; 4 uses
   %i.bm = zext i32 %i.bl to i64
   %i.bn = shl nuw nsw i64 %i.bm, 1
   %i.bo = add nuw nsw i64 %i.bn, 2                ; 2 uses
@@ -3076,14 +3076,14 @@ bb.l:                                             ; preds = %bb.j
   %i.cn = add nsw i64 %i.az, -1
   %xtraiter813 = and i32 %4, 1
   %i.co = icmp eq i32 %.030.i305, 0
-  %unroll_iter = and i32 %4, -2
+  %unroll_iter = and i32 %4, 2147483646
   %lcmp.mod814.not = icmp eq i32 %xtraiter813, 0
   %lcmp.mod815 = trunc i32 %4 to i1
-  %i.cp = zext i32 %i.y to i64                    ; 2 uses
+  %i.cp = zext nneg i32 %i.y to i64               ; 2 uses
   %min.iters.check518 = icmp ult i32 %i.y, 16
-  %n.vec524 = and i64 %i.cp, 4294967288           ; 4 uses
+  %n.vec524 = and i64 %i.cp, 2147483640           ; 4 uses
   %i.cq = shl nuw nsw i64 %n.vec524, 1            ; 2 uses
-  %i.cr = trunc nuw i64 %n.vec524 to i32
+  %i.cr = trunc nuw nsw i64 %n.vec524 to i32
   %cmp.n537 = icmp eq i64 %n.vec524, %i.cp
   %i.cs = and i64 %i.be, 1
   %lcmp.mod820.not.not = icmp eq i64 %i.cs, 0
@@ -3098,17 +3098,17 @@ bb.l:                                             ; preds = %bb.j
   %cmp.n = icmp eq i64 %n.vec, %i.cw
   %xtraiter825 = and i32 %i.y, 1
   %i.cy = icmp eq i32 %i.bl, 0
-  %unroll_iter828 = and i32 %i.y, -2
+  %unroll_iter828 = and i32 %i.y, 2147483646
   %lcmp.mod826.not = icmp eq i32 %xtraiter825, 0
   %lcmp.mod827 = trunc i32 %i.y to i1
   %xtraiter830 = and i32 %i.y, 1
   %i.cz = icmp eq i32 %i.bl, 0
-  %unroll_iter833 = and i32 %i.y, -2
+  %unroll_iter833 = and i32 %i.y, 2147483646
   %lcmp.mod831.not = icmp eq i32 %xtraiter830, 0
   %lcmp.mod832 = trunc i32 %i.y to i1
   %xtraiter835 = and i32 %i.y, 1
   %i.da = icmp eq i32 %i.bl, 0
-  %unroll_iter838 = and i32 %i.y, -2
+  %unroll_iter838 = and i32 %i.y, 2147483646
   %lcmp.mod836.not = icmp eq i32 %xtraiter835, 0
   %lcmp.mod837 = trunc i32 %i.y to i1
   %i.db = and i64 %i.be, 1
