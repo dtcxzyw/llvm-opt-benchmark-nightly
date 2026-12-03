@@ -204,9 +204,8 @@ bb.ab:                                            ; preds = %bb.aa
 
 bb.ac:                                            ; preds = %bb.ad, %bb.ab, %bb.aa
   %.sroa.04.0.i = phi { i64, i1 } [ { i64 10240000, i1 false }, %bb.aa ], [ %i.hz, %bb.ad ], [ { i64 -1024, i1 true }, %bb.ab ] ; 2 uses
-  %3 = and i8 %i.hs, 1
-  %or.cond.not.i = icmp eq i8 %3, 0
-  br i1 %or.cond.not.i, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit, label %bb.ae
+  %3 = trunc i8 %i.hs to i1
+  br i1 %3, label %bb.ae, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit
 
 bb.ad:                                            ; preds = %bb.ab
   %i.hz = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %i.hw, i64 1024)
@@ -609,9 +608,8 @@ bb.br:                                            ; preds = %bb.bq
 
 bb.bs:                                            ; preds = %bb.bt, %bb.br, %bb.bq
   %.sroa.04.0.i = phi { i64, i1 } [ { i64 10240000, i1 false }, %bb.bq ], [ %i.hu, %bb.bt ], [ { i64 -1024, i1 true }, %bb.br ] ; 2 uses
-  %3 = and i8 %i.hn, 1
-  %or.cond.not.i = icmp eq i8 %3, 0
-  br i1 %or.cond.not.i, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit, label %bb.bu
+  %3 = trunc i8 %i.hn to i1
+  br i1 %3, label %bb.bu, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit
 
 bb.bt:                                            ; preds = %bb.br
   %i.hu = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %i.hr, i64 1024)
@@ -1014,9 +1012,8 @@ bb.ai:                                            ; preds = %bb.ah
 
 bb.aj:                                            ; preds = %bb.ak, %bb.ai, %bb.ah
   %.sroa.04.0.i = phi { i64, i1 } [ { i64 10240000, i1 false }, %bb.ah ], [ %i.df, %bb.ak ], [ { i64 -1024, i1 true }, %bb.ai ] ; 2 uses
-  %3 = and i8 %i.cy, 1
-  %or.cond.not.i = icmp eq i8 %3, 0
-  br i1 %or.cond.not.i, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit, label %bb.al
+  %3 = trunc i8 %i.cy to i1
+  br i1 %3, label %bb.al, label %_RNvMNtCsPYQCUnoTxQ_10collection18optimizers_builderNtB2_16OptimizersConfig35get_deferred_points_threshold_bytes.exit
 
 bb.ak:                                            ; preds = %bb.ai
   %i.df = call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %i.dc, i64 1024)
@@ -1419,9 +1416,8 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvMNtNtNtCsPYQCUnoTxQ_10collection6sha
   br i1 %.not.i, label %bb.p, label %bb.w
 
 bb.p:                                             ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNCNvMNtNtNtCsPYQCUnoTxQ_10collection6shards11local_shard18disk_usage_watcherNtBG_16DiskUsageWatcher12is_disk_full0ECsl8OoimOLbh_6qdrant.exit
-  %3 = and i8 %.sroa.3.0.copyload, 1
-  %.sroa.02.0.i.not = icmp eq i8 %3, 0
-  br i1 %.sroa.02.0.i.not, label %bb.s, label %bb.q
+  %3 = trunc i8 %.sroa.3.0.copyload to i1
+  br i1 %3, label %bb.q, label %bb.s
 
 bb.q:                                             ; preds = %bb.p
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
@@ -1824,10 +1820,9 @@ bb.fl:                                            ; preds = %bb.fk, %bb.fi
   br label %.body.i
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsjZG7hsAZr3B_5tokio4sync6rwlock10read_guard15RwLockReadGuardNtNtCsPYQCUnoTxQ_10collection6config24CollectionConfigInternalEECsl8OoimOLbh_6qdrant.exit33.i: ; preds = %bb.fk
-  %3 = and i8 %i.oa, 1
-  %.sroa.02.0.i.not.i = icmp eq i8 %3, 0
+  %3 = trunc i8 %i.oa to i1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !31214
-  br i1 %.sroa.02.0.i.not.i, label %bb.fn, label %bb.fm
+  br i1 %3, label %bb.fm, label %bb.fn
 
 bb.fm:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtNtCsjZG7hsAZr3B_5tokio4sync6rwlock10read_guard15RwLockReadGuardNtNtCsPYQCUnoTxQ_10collection6config24CollectionConfigInternalEECsl8OoimOLbh_6qdrant.exit33.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !31214
@@ -2230,14 +2225,14 @@ bb.au:                                            ; preds = %bb.as
   %.val46.i.i = load ptr, ptr %i.dx, align 8, !noalias !45623, !noundef !69 ; 2 uses
   %i.fh = getelementptr inbounds nuw i8, ptr %.val46.i.i, i64 208
   %i.fi = load i64, ptr %i.fh, align 8, !noalias !45624, !noundef !69
-  %.not111.i.i = icmp eq i64 %i.fc, 0
-  %..i63.i.i = select i1 %.not111.i.i, i64 %i.fi, i64 %.val3.i.i.i ; 2 uses
+  %3 = trunc nuw i64 %i.fc to i1
+  %..i63.i.i = select i1 %3, i64 %.val3.i.i.i, i64 %i.fi ; 2 uses
   %i.fj = getelementptr i8, ptr %i.fb, i64 64
   %.val.i65.i.i = load i64, ptr %i.fj, align 8, !range !68, !alias.scope !45628, !noalias !45624, !noundef !69
   %i.fk = getelementptr i8, ptr %i.fb, i64 72
   %.val3.i66.i.i = load i64, ptr %i.fk, align 8, !alias.scope !45628, !noalias !45624
-  %.not112.i.i = icmp eq i64 %.val.i65.i.i, 0
-  br i1 %.not112.i.i, label %bb.av, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvMNtNtNtCsPYQCUnoTxQ_10collection10operations12verification5queryNtNtNtB1b_15universal_query16collection_query5Query14check_fullscan0s2_0ECsl8OoimOLbh_6qdrant.exit.i.i
+  %4 = trunc nuw i64 %.val.i65.i.i to i1
+  br i1 %4, label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionjE14unwrap_or_elseNCNCNvMNtNtNtCsPYQCUnoTxQ_10collection10operations12verification5queryNtNtNtB1b_15universal_query16collection_query5Query14check_fullscan0s2_0ECsl8OoimOLbh_6qdrant.exit.i.i, label %bb.av
 
 bb.av:                                            ; preds = %bb.au, %.thread150.i.i
   %..i63137144157.i.i = phi i64 [ %i.ff, %.thread150.i.i ], [ %..i63.i.i, %bb.au ] ; 3 uses

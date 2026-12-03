@@ -202,16 +202,14 @@ bb.a:
   %8 = alloca %"struct.cv::softdouble", align 8   ; 5 uses
   %9 = alloca %"struct.cv::softdouble", align 8   ; 7 uses
   %i.a = load i64, ptr %0, align 8, !tbaa !13     ; 5 uses
-  %i.b = and i64 %i.a, 9223372036854775807        ; 2 uses
+  %i.b = and i64 %i.a, 9223372036854775800
   %i.c = and i64 %i.a, 9218868437227405312
   %i.d = icmp ne i64 %i.c, 9218868437227405312
   %i.e = and i64 %i.a, 4503599627370495
   %.not.i.i = icmp eq i64 %i.e, 0
   %or.cond.i.i.not65.not67 = or i1 %i.d, %.not.i.i
-  %.not22.i.i = icmp ne i64 %i.b, 4605249457297304856
-  %or.cond.not66 = and i1 %.not22.i.i, %or.cond.i.i.not65.not67
   %i.f = icmp samesign ult i64 %i.b, 4605249457297304856
-  %or.cond63 = select i1 %or.cond.not66, i1 %i.f, i1 false
+  %or.cond63 = select i1 %or.cond.i.i.not65.not67, i1 %i.f, i1 false
   br i1 %or.cond63, label %bb.b, label %_ZNK2cv10softdoubleltERKS0_.exit.thread
 
 bb.b:                                             ; preds = %bb.a

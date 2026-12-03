@@ -205,11 +205,10 @@ _RNvMs_NtCs1LHh8CLbVkQ_11polars_core13chunked_arrayINtB4_12ChunkedArrayNtNtB6_9d
   %i.ce = load i8, ptr %i.cd, align 1, !dbg !82707, !noundef !3603
   %i.cf = trunc i64 %.val1.i.i to i8, !dbg !82708
   %i.cg = and i8 %i.cf, 7, !dbg !82708
+  %3 = lshr i8 %i.ce, %i.cg, !dbg !82708
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !dbg !82698
-  %3 = shl nuw i8 1, %i.cg, !dbg !82699
-  %4 = and i8 %i.ce, %3, !dbg !82699
-  %or.cond.not = icmp eq i8 %4, 0, !dbg !82699
-  br i1 %or.cond.not, label %bb.k, label %bb.l, !dbg !82699
+  %4 = trunc i8 %3 to i1, !dbg !82699
+  br i1 %4, label %bb.l, label %bb.k, !dbg !82699
 
 bb.j:                                             ; preds = %bb.a
   %i.ch = getelementptr i8, ptr %1, i64 32, !dbg !82709

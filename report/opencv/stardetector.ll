@@ -205,15 +205,14 @@ bb.dw:                                            ; preds = %._crit_edge246.us.i
 
 .lr.ph.us.preheader.i:                            ; preds = %bb.dw
   %i.dih = add i32 %.sroa.10216.2.us.i, %i.dgl
-  %i.dii = add i32 %.sroa.0211.2.us.i, %i.dgl
-  %i.dij = sub i32 %.sroa.0211.2.us.i, %i.dgl     ; 2 uses
+  %i.dii = add nuw nsw i32 %.sroa.0211.2.us.i, %i.dgl
+  %i.dij = sub nsw i32 %.sroa.0211.2.us.i, %i.dgl
   %i.dik = sub i32 %.sroa.10216.2.us.i, %i.dgl    ; 2 uses
-  %i.dil = sext i32 %i.dij to i64                 ; 2 uses
+  %31 = sext i32 %i.dij to i64                    ; 2 uses
+  %i.dil = sext i32 %i.dii to i64                 ; 2 uses
   %i.dim = sext i32 %i.dik to i64
   %sext334.i = sext i32 %.sroa.10216.2.us.i to i64
   %sext.i107 = zext nneg i32 %.sroa.0211.2.us.i to i64
-  %31 = call i32 @llvm.smax.i32(i32 %i.dii, i32 %i.dij)
-  %smax = sext i32 %31 to i64                     ; 2 uses
   %i.din = call i32 @llvm.smax.i32(i32 %i.dih, i32 %i.dik)
   %smax191 = sext i32 %i.din to i64
   br label %.lr.ph.us.i
@@ -227,7 +226,7 @@ bb.dw:                                            ; preds = %._crit_edge246.us.i
   br i1 %.not136.fr.us.i, label %.lr.ph.split.us290.i, label %.lr.ph.split.us.us.i
 
 .lr.ph.split.us.us.i:                             ; preds = %.lr.ph.us.i, %bb.dx
-  %indvars.iv326.i = phi i64 [ %indvars.iv.next327.i, %bb.dx ], [ %i.dil, %.lr.ph.us.i ] ; 3 uses
+  %indvars.iv326.i = phi i64 [ %indvars.iv.next327.i, %bb.dx ], [ %31, %.lr.ph.us.i ] ; 3 uses
   %gep385.i = getelementptr [4 x i8], ptr %invariant.gep386.i, i64 %indvars.iv326.i
   %i.diq = load float, ptr %gep385.i, align 4, !tbaa !36
   %i.dir = fcmp ult float %i.diq, %.2117.us.i
@@ -235,11 +234,11 @@ bb.dw:                                            ; preds = %._crit_edge246.us.i
 
 bb.dx:                                            ; preds = %.lr.ph.split.us.us.i
   %indvars.iv.next327.i = add nsw i64 %indvars.iv326.i, 1
-  %exitcond.not = icmp eq i64 %indvars.iv326.i, %smax
-  br i1 %exitcond.not, label %._crit_edge261.us.i, label %.lr.ph.split.us.us.i, !llvm.loop !108
+  %.not135.us.us.not.i = icmp slt i64 %indvars.iv326.i, %i.dil
+  br i1 %.not135.us.us.not.i, label %.lr.ph.split.us.us.i, label %._crit_edge261.us.i, !llvm.loop !108
 
 .lr.ph.split.us290.i:                             ; preds = %.lr.ph.us.i, %bb.dy
-  %indvars.iv329.i = phi i64 [ %indvars.iv.next330.i, %bb.dy ], [ %i.dil, %.lr.ph.us.i ] ; 4 uses
+  %indvars.iv329.i = phi i64 [ %indvars.iv.next330.i, %bb.dy ], [ %31, %.lr.ph.us.i ] ; 4 uses
   %gep387.i = getelementptr [4 x i8], ptr %invariant.gep386.i, i64 %indvars.iv329.i
   %i.dis = load float, ptr %gep387.i, align 4, !tbaa !36
   %i.dit = fcmp ult float %i.dis, %.2117.us.i
@@ -249,8 +248,8 @@ bb.dx:                                            ; preds = %.lr.ph.split.us.us.
 
 bb.dy:                                            ; preds = %.lr.ph.split.us290.i
   %indvars.iv.next330.i = add nsw i64 %indvars.iv329.i, 1
-  %exitcond190.not = icmp eq i64 %indvars.iv329.i, %smax
-  br i1 %exitcond190.not, label %._crit_edge261.us.i, label %.lr.ph.split.us290.i, !llvm.loop !108
+  %.not135.us292.not.i = icmp slt i64 %indvars.iv329.i, %i.dil
+  br i1 %.not135.us292.not.i, label %.lr.ph.split.us290.i, label %._crit_edge261.us.i, !llvm.loop !108
 
 ._crit_edge261.us.i:                              ; preds = %bb.dx, %bb.dy
   %indvars.iv.next333.i = add nsw i64 %indvars.iv332.i, 1
@@ -382,15 +381,14 @@ bb.ee:                                            ; preds = %_ZNSt6vectorIN2cv8K
 
 .lr.ph270.us.preheader.i:                         ; preds = %bb.ee
   %i.dkd = add i32 %.sroa.10207.2.us.i, %i.dgl
-  %i.dke = add i32 %.sroa.0202.2.us.i, %i.dgl
-  %i.dkf = sub i32 %.sroa.0202.2.us.i, %i.dgl     ; 2 uses
+  %i.dke = add nuw nsw i32 %.sroa.0202.2.us.i, %i.dgl
+  %i.dkf = sub nsw i32 %.sroa.0202.2.us.i, %i.dgl
   %i.dkg = sub i32 %.sroa.10207.2.us.i, %i.dgl    ; 2 uses
-  %i.dkh = sext i32 %i.dkf to i64                 ; 2 uses
+  %32 = sext i32 %i.dkf to i64                    ; 2 uses
+  %i.dkh = sext i32 %i.dke to i64                 ; 2 uses
   %i.dki = sext i32 %i.dkg to i64
   %sext345.i = sext i32 %.sroa.10207.2.us.i to i64
   %sext341.i = zext nneg i32 %.sroa.0202.2.us.i to i64
-  %32 = call i32 @llvm.smax.i32(i32 %i.dke, i32 %i.dkf)
-  %smax193 = sext i32 %32 to i64                  ; 2 uses
   %i.dkj = call i32 @llvm.smax.i32(i32 %i.dkd, i32 %i.dkg)
   %smax197 = sext i32 %i.dkj to i64
   br label %.lr.ph270.us.i
@@ -404,7 +402,7 @@ bb.ee:                                            ; preds = %_ZNSt6vectorIN2cv8K
   br i1 %.not140.fr.us.i, label %.lr.ph270.split.us299.i, label %.lr.ph270.split.us.us.i
 
 .lr.ph270.split.us.us.i:                          ; preds = %.lr.ph270.us.i, %bb.ef
-  %indvars.iv336.i = phi i64 [ %indvars.iv.next337.i, %bb.ef ], [ %i.dkh, %.lr.ph270.us.i ] ; 3 uses
+  %indvars.iv336.i = phi i64 [ %indvars.iv.next337.i, %bb.ef ], [ %32, %.lr.ph270.us.i ] ; 3 uses
   %gep389.i = getelementptr [4 x i8], ptr %invariant.gep390.i, i64 %indvars.iv336.i
   %i.dkm = load float, ptr %gep389.i, align 4, !tbaa !36
   %i.dkn = fcmp ugt float %i.dkm, %.2.us.i
@@ -412,11 +410,11 @@ bb.ee:                                            ; preds = %_ZNSt6vectorIN2cv8K
 
 bb.ef:                                            ; preds = %.lr.ph270.split.us.us.i
   %indvars.iv.next337.i = add nsw i64 %indvars.iv336.i, 1
-  %exitcond194.not = icmp eq i64 %indvars.iv336.i, %smax193
-  br i1 %exitcond194.not, label %._crit_edge271.us.i, label %.lr.ph270.split.us.us.i, !llvm.loop !114
+  %.not139.us.us.not.i = icmp slt i64 %indvars.iv336.i, %i.dkh
+  br i1 %.not139.us.us.not.i, label %.lr.ph270.split.us.us.i, label %._crit_edge271.us.i, !llvm.loop !114
 
 .lr.ph270.split.us299.i:                          ; preds = %.lr.ph270.us.i, %bb.eg
-  %indvars.iv339.i = phi i64 [ %indvars.iv.next340.i, %bb.eg ], [ %i.dkh, %.lr.ph270.us.i ] ; 4 uses
+  %indvars.iv339.i = phi i64 [ %indvars.iv.next340.i, %bb.eg ], [ %32, %.lr.ph270.us.i ] ; 4 uses
   %gep391.i = getelementptr [4 x i8], ptr %invariant.gep390.i, i64 %indvars.iv339.i
   %i.dko = load float, ptr %gep391.i, align 4, !tbaa !36
   %i.dkp = fcmp ugt float %i.dko, %.2.us.i
@@ -426,8 +424,8 @@ bb.ef:                                            ; preds = %.lr.ph270.split.us.
 
 bb.eg:                                            ; preds = %.lr.ph270.split.us299.i
   %indvars.iv.next340.i = add nsw i64 %indvars.iv339.i, 1
-  %exitcond196.not = icmp eq i64 %indvars.iv339.i, %smax193
-  br i1 %exitcond196.not, label %._crit_edge271.us.i, label %.lr.ph270.split.us299.i, !llvm.loop !114
+  %.not139.us301.not.i = icmp slt i64 %indvars.iv339.i, %i.dkh
+  br i1 %.not139.us301.not.i, label %.lr.ph270.split.us299.i, label %._crit_edge271.us.i, !llvm.loop !114
 
 ._crit_edge271.us.i:                              ; preds = %bb.ef, %bb.eg
   %indvars.iv.next344.i = add nsw i64 %indvars.iv343.i, 1

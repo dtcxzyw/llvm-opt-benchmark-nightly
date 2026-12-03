@@ -205,7 +205,7 @@ bb.ajp:                                           ; preds = %bb.ajo
 
 switch.early.test:                                ; preds = %.thread4784, %bb.ajr, %bb.ajp
   %i.cwt = phi i64 [ %i.cws, %bb.ajp ], [ %.pre4563, %bb.ajr ], [ %i.cux, %.thread4784 ] ; 2 uses
-  %switch.maskindex = trunc nuw i64 %i.cwt to i16, !dbg !76852
+  %switch.maskindex = trunc nuw nsw i64 %i.cwt to i16, !dbg !76852
   %switch.shifted = lshr i16 623, %switch.maskindex, !dbg !76852
   %switch.lobit = trunc i16 %switch.shifted to i1, !dbg !76852
   br i1 %switch.lobit, label %.thread3968, label %bb.ajs, !dbg !76852
@@ -608,7 +608,7 @@ bb.d:                                             ; preds = %bb.b
 
 switch.lookup:                                    ; preds = %bb.d, %bb.c
   %i.n = load i64, ptr %i.a, align 8, !dbg !91103, !range !3228, !noalias !91085, !noundef !2145
-  %switch.cast = trunc nuw i64 %i.n to i16, !dbg !91104
+  %switch.cast = trunc nuw nsw i64 %i.n to i16, !dbg !91104
   %switch.downshift = lshr i16 32671, %switch.cast, !dbg !91104
   %switch.masked = trunc i16 %switch.downshift to i1, !dbg !91104
   %i.o = lshr i64 %i.c, 5, !dbg !91105
@@ -982,7 +982,7 @@ bb.ah:                                            ; preds = %bb.af
 
 switch.lookup:                                    ; preds = %bb.ah, %bb.ag
   %i.bz = load i64, ptr %i.a, align 8, !dbg !91356, !range !3228, !noalias !91258, !noundef !2145
-  %switch.cast = trunc nuw i64 %i.bz to i16, !dbg !91357
+  %switch.cast = trunc nuw nsw i64 %i.bz to i16, !dbg !91357
   %switch.downshift = lshr i16 32671, %switch.cast, !dbg !91357
   %switch.masked = trunc i16 %switch.downshift to i1, !dbg !91357
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !91358, !noalias !91258
@@ -1184,7 +1184,7 @@ bb.c:                                             ; preds = %bb.a
 
 switch.lookup:                                    ; preds = %bb.c, %bb.b
   %i.l = load i64, ptr %i.a, align 8, !dbg !91490, !range !3228, !noalias !91477, !noundef !2145
-  %switch.cast = trunc nuw i64 %i.l to i16, !dbg !91491
+  %switch.cast = trunc nuw nsw i64 %i.l to i16, !dbg !91491
   %switch.downshift = lshr i16 32671, %switch.cast, !dbg !91491
   %switch.masked = trunc i16 %switch.downshift to i1, !dbg !91491
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !91492, !noalias !91477
@@ -1226,7 +1226,7 @@ bb.c:                                             ; preds = %bb.a
 
 switch.lookup:                                    ; preds = %bb.c, %bb.b
   %i.l = load i64, ptr %i.a, align 8, !dbg !91529, !range !3228, !noalias !91516, !noundef !2145
-  %switch.cast = trunc nuw i64 %i.l to i16, !dbg !91530
+  %switch.cast = trunc nuw nsw i64 %i.l to i16, !dbg !91530
   %switch.downshift = lshr i16 32671, %switch.cast, !dbg !91530
   %switch.masked = trunc i16 %switch.downshift to i1, !dbg !91530
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !91531, !noalias !91516
@@ -1629,9 +1629,8 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !108687, !noalias !108676
   call void @_RNvXs0_NtNtNtCslt8cbK4E2O5_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtB9_4iter4IterINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters6cloned6ClonedINtNtNtB1O_5slice4iter4IterINtNtNtB1O_3ops5range5RangeyEEEENCNCNvYNtNtCs8RKTHBS4OBx_12object_store3aws8AmazonS3NtB3H_11ObjectStore10get_ranges00EENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([904 x i8]) align 8 captures(address) dereferenceable(904) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(40) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108688, !noalias !108672
   %i.q = load i64, ptr %i.b, align 8, !dbg !108687, !range !2147, !noalias !108676, !noundef !2145
-  %3 = and i64 %i.q, 1, !dbg !108689
-  %or.cond.not.i = icmp eq i64 %3, 0, !dbg !108689
-  br i1 %or.cond.not.i, label %bb.c, label %bb.d, !dbg !108689
+  %3 = trunc i64 %i.q to i1, !dbg !108689
+  br i1 %3, label %bb.d, label %bb.c, !dbg !108689
 
 .loopexit.i:                                      ; preds = %bb.d, %bb.c, %bb.a
   call void @_RNvXs6_NtNtCslt8cbK4E2O5_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNvXCs8RKTHBS4OBx_12object_storeNtNtB1q_3aws8AmazonS3NtB1q_14ObjectStoreExt9get_range0ENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(112) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108690
@@ -1712,9 +1711,8 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !108751, !noalias !108740
   call void @_RNvXs0_NtNtNtCslt8cbK4E2O5_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtB9_4iter4IterINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters6cloned6ClonedINtNtNtB1O_5slice4iter4IterINtNtNtB1O_3ops5range5RangeyEEEENCNCNvYNtNtCs8RKTHBS4OBx_12object_store3gcp18GoogleCloudStorageNtB3H_11ObjectStore10get_ranges00EENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([904 x i8]) align 8 captures(address) dereferenceable(904) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(40) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108752, !noalias !108736
   %i.q = load i64, ptr %i.b, align 8, !dbg !108751, !range !2147, !noalias !108740, !noundef !2145
-  %3 = and i64 %i.q, 1, !dbg !108753
-  %or.cond.not.i = icmp eq i64 %3, 0, !dbg !108753
-  br i1 %or.cond.not.i, label %bb.c, label %bb.d, !dbg !108753
+  %3 = trunc i64 %i.q to i1, !dbg !108753
+  br i1 %3, label %bb.d, label %bb.c, !dbg !108753
 
 .loopexit.i:                                      ; preds = %bb.d, %bb.c, %bb.a
   call void @_RNvXs6_NtNtCslt8cbK4E2O5_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNvXCs8RKTHBS4OBx_12object_storeNtNtB1q_3gcp18GoogleCloudStorageNtB1q_14ObjectStoreExt9get_range0ENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(112) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108754
@@ -1795,9 +1793,8 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !108815, !noalias !108804
   call void @_RNvXs0_NtNtNtCslt8cbK4E2O5_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtB9_4iter4IterINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters6cloned6ClonedINtNtNtB1O_5slice4iter4IterINtNtNtB1O_3ops5range5RangeyEEEENCNCNvYNtNtCs8RKTHBS4OBx_12object_store4http9HttpStoreNtB3H_11ObjectStore10get_ranges00EENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([904 x i8]) align 8 captures(address) dereferenceable(904) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(40) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108816, !noalias !108800
   %i.q = load i64, ptr %i.b, align 8, !dbg !108815, !range !2147, !noalias !108804, !noundef !2145
-  %3 = and i64 %i.q, 1, !dbg !108817
-  %or.cond.not.i = icmp eq i64 %3, 0, !dbg !108817
-  br i1 %or.cond.not.i, label %bb.c, label %bb.d, !dbg !108817
+  %3 = trunc i64 %i.q to i1, !dbg !108817
+  br i1 %3, label %bb.d, label %bb.c, !dbg !108817
 
 .loopexit.i:                                      ; preds = %bb.d, %bb.c, %bb.a
   call void @_RNvXs6_NtNtCslt8cbK4E2O5_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNvXCs8RKTHBS4OBx_12object_storeNtNtB1q_4http9HttpStoreNtB1q_14ObjectStoreExt9get_range0ENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(112) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108818
@@ -1878,9 +1875,8 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !108879, !noalias !108868
   call void @_RNvXs0_NtNtNtCslt8cbK4E2O5_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB7_3map3MapINtNtB9_4iter4IterINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters6cloned6ClonedINtNtNtB1O_5slice4iter4IterINtNtNtB1O_3ops5range5RangeyEEEENCNCNvYNtNtCs8RKTHBS4OBx_12object_store5azure14MicrosoftAzureNtB3H_11ObjectStore10get_ranges00EENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([904 x i8]) align 8 captures(address) dereferenceable(904) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(40) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108880, !noalias !108864
   %i.q = load i64, ptr %i.b, align 8, !dbg !108879, !range !2147, !noalias !108868, !noundef !2145
-  %3 = and i64 %i.q, 1, !dbg !108881
-  %or.cond.not.i = icmp eq i64 %3, 0, !dbg !108881
-  br i1 %or.cond.not.i, label %bb.c, label %bb.d, !dbg !108881
+  %3 = trunc i64 %i.q to i1, !dbg !108881
+  br i1 %3, label %bb.d, label %bb.c, !dbg !108881
 
 .loopexit.i:                                      ; preds = %bb.d, %bb.c, %bb.a
   call void @_RNvXs6_NtNtCslt8cbK4E2O5_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNvXCs8RKTHBS4OBx_12object_storeNtNtB1q_5azure14MicrosoftAzureNtB1q_14ObjectStoreExt9get_range0ENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(112) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108882
@@ -1961,9 +1957,8 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !108943, !noalias !108932
   call void @_RNvXs0_NtNtNtCslt8cbK4E2O5_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB9_4iter4IterINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters3map3MapIB1q_INtNtNtB1y_3ops5range5RangejENCNvNtNtCslpwjCj2YNBy_9polars_io5cloud19polars_object_store11split_ranges_0ENCINvMs4_B2P_NtNtB2P_5inner17PolarsObjectStore28build_buffered_ranges_streamB2d_E0EEENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([4680 x i8]) align 8 captures(address) dereferenceable(4680) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(80) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108944, !noalias !108928
   %i.q = load i64, ptr %i.b, align 8, !dbg !108943, !range !2147, !noalias !108932, !noundef !2145
-  %3 = and i64 %i.q, 1, !dbg !108945
-  %or.cond.not.i = icmp eq i64 %3, 0, !dbg !108945
-  br i1 %or.cond.not.i, label %bb.c, label %bb.d, !dbg !108945
+  %3 = trunc i64 %i.q to i1, !dbg !108945
+  br i1 %3, label %bb.d, label %bb.c, !dbg !108945
 
 .loopexit.i:                                      ; preds = %bb.d, %bb.c, %bb.a
   call void @_RNvXs6_NtNtCslt8cbK4E2O5_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNCINvMs4_NtNtCslpwjCj2YNBy_9polars_io5cloud19polars_object_storeNtNtB1w_5inner17PolarsObjectStore28build_buffered_ranges_streamINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters3map3MapINtNtNtB3z_3ops5range5RangejENCNvB1w_11split_ranges_0EE00ENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(152) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !108946
@@ -2366,9 +2361,8 @@ bb.b:                                             ; preds = %bb.d, %.lr.ph.i.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !dbg !119164, !noalias !119151
   call void @_RNvXs0_NtNtNtCslt8cbK4E2O5_12futures_util6stream6stream4fuseINtB5_4FuseINtNtB9_4iter4IterINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters3map3MapINtNtB1u_6cloned6ClonedINtNtNtB1y_5slice4iter4IterINtNtNtB1y_3ops5range5RangejEEENCINvMs4_NtNtCslpwjCj2YNBy_9polars_io5cloud19polars_object_storeNtNtB3F_5inner17PolarsObjectStore28build_buffered_ranges_streamB2d_E0EEENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([4680 x i8]) align 8 captures(address) dereferenceable(4680) %i.b, ptr noalias noundef nonnull align 8 dereferenceable(48) %i.c, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !119165, !noalias !119152
   %i.q = load i64, ptr %i.b, align 8, !dbg !119164, !range !2147, !noalias !119151, !noundef !2145
-  %3 = and i64 %i.q, 1, !dbg !119166
-  %or.cond.not.i.i = icmp eq i64 %3, 0, !dbg !119166
-  br i1 %or.cond.not.i.i, label %bb.c, label %bb.d, !dbg !119166
+  %3 = trunc i64 %i.q to i1, !dbg !119166
+  br i1 %3, label %bb.d, label %bb.c, !dbg !119166
 
 .loopexit.i.i:                                    ; preds = %bb.d, %bb.c, %bb.a
   call void @_RNvXs6_NtNtCslt8cbK4E2O5_12futures_util6stream15futures_orderedINtB5_14FuturesOrderedNCNCINvMs4_NtNtCslpwjCj2YNBy_9polars_io5cloud19polars_object_storeNtNtB1w_5inner17PolarsObjectStore28build_buffered_ranges_streamINtNtNtNtCscgRAwXFJnXP_4core4iter8adapters6cloned6ClonedINtNtNtB3z_5slice4iter4IterINtNtNtB3z_3ops5range5RangejEEEE00ENtNtCsakNx6c7aNgo_12futures_core6stream6Stream9poll_nextCs2g09Ig8GZd6_13polars_stream(ptr noalias noundef nonnull sret([72 x i8]) align 8 captures(none) dereferenceable(72) %0, ptr noalias noundef nonnull align 8 dereferenceable(120) %1, ptr noalias noundef nonnull align 8 dereferenceable(32) %2), !dbg !119167

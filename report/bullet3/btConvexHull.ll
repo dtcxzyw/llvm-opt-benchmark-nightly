@@ -205,9 +205,9 @@ _Z14maxdirfilteredI9btVector3EiPKT_iRS2_R20btAlignedObjectArrayIiE.exit: ; preds
   br label %bb.h
 
 bb.h:                                             ; preds = %.preheader, %.thread194
-  %.063230.int = phi i32 [ 0, %.preheader ], [ %.int, %.thread194 ] ; 5 uses
+  %.063230.int = phi i32 [ 0, %.preheader ], [ %.int, %.thread194 ] ; 3 uses
   %.064229 = phi i32 [ -1, %.preheader ], [ %.013.lcssa.i101, %.thread194 ] ; 4 uses
-  %indvar.conv = uitofp nneg i32 %.063230.int to float ; 5 uses
+  %indvar.conv = uitofp nneg i32 %.063230.int to float ; 6 uses
   %i.ci = fmul nnan float %indvar.conv, f0x3C8EFA35 ; 2 uses
   %i.cj = tail call noundef float @sinf(float noundef %i.ci) #19
   %i.ck = tail call noundef float @cosf(float noundef %i.ci) #19
@@ -286,25 +286,23 @@ bb.m:                                             ; preds = %_Z14maxdirfilteredI
   br i1 %or.cond78, label %.thread194, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %4 = add nsw i32 %.063230.int, -40
-  %5 = sitofp i32 %4 to float                     ; 3 uses
-  %i.dw = fcmp ugt float %5, %indvar.conv
+  %4 = fadd float %indvar.conv, -4.000000e+01     ; 4 uses
+  %i.dw = fcmp ugt float %4, %indvar.conv
   br i1 %i.dw, label %.thread194, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.n
   br i1 %i.a, label %.lr.ph.i137.us, label %bb.o
 
 bb.o:                                             ; preds = %.lr.ph
-  %i.dx = fmul nnan float %5, f0x3C8EFA35         ; 2 uses
+  %i.dx = fmul nnan float %4, f0x3C8EFA35         ; 2 uses
   %i.dy = tail call noundef float @sinf(float noundef %i.dx) #19 ; 0 uses
   %i.dz = tail call noundef float @cosf(float noundef %i.dx) #19 ; 0 uses
-  %6 = add nsw i32 %.063230.int, -35
-  %7 = sitofp i32 %6 to float                     ; 2 uses
-  %i.ea = fcmp ugt float %7, %indvar.conv
+  %5 = fadd float %4, 5.000000e+00                ; 2 uses
+  %i.ea = fcmp ugt float %5, %indvar.conv
   br i1 %i.ea, label %.thread194, label %_Z14maxdirfilteredI9btVector3EiPKT_iRS2_R20btAlignedObjectArrayIiE.exit145.thread
 
 .lr.ph.i137.us:                                   ; preds = %.lr.ph, %bb.u
-  %.0227.us = phi float [ %i.fp, %bb.u ], [ %5, %.lr.ph ] ; 2 uses
+  %.0227.us = phi float [ %i.fp, %bb.u ], [ %4, %.lr.ph ] ; 2 uses
   %.062226.us = phi i32 [ %.1.i142.us, %bb.u ], [ %.064229, %.lr.ph ]
   %i.eb = fmul float %.0227.us, f0x3C8EFA35       ; 2 uses
   %i.ec = tail call noundef float @sinf(float noundef %i.eb) #19
@@ -379,7 +377,7 @@ bb.u:                                             ; preds = %_Z14maxdirfilteredI
   br i1 %i.fq, label %.thread194, label %.lr.ph.i137.us, !llvm.loop !100
 
 _Z14maxdirfilteredI9btVector3EiPKT_iRS2_R20btAlignedObjectArrayIiE.exit145.thread: ; preds = %bb.o, %bb.v
-  %.0227 = phi float [ %i.fu, %bb.v ], [ %7, %bb.o ] ; 2 uses
+  %.0227 = phi float [ %i.fu, %bb.v ], [ %5, %bb.o ] ; 2 uses
   %i.fr = fmul float %.0227, f0x3C8EFA35          ; 2 uses
   %i.fs = tail call noundef float @sinf(float noundef %i.fr) #19 ; 0 uses
   %i.ft = tail call noundef float @cosf(float noundef %i.fr) #19 ; 0 uses

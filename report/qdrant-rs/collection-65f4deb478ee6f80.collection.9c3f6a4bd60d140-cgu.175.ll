@@ -202,11 +202,10 @@ bb.a:
   store ptr %5, ptr %i.e, align 8
   %i.h = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i64 %6, ptr %i.h, align 8
-  %cond = icmp ne i8 %2, 0
-  %7 = and i8 %1, 1
-  %or.cond.not = icmp eq i8 %7, 0
-  %or.cond = or i1 %cond, %or.cond.not
-  br i1 %or.cond, label %bb.b, label %.split
+  %cond = icmp eq i8 %2, 0
+  %7 = trunc i8 %1 to i1
+  %or.cond = and i1 %cond, %7
+  br i1 %or.cond, label %.split, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   store i64 -1, ptr %0, align 8

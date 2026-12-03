@@ -204,9 +204,8 @@ bb.az:                                            ; preds = %bb.ax
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y), !noalias !571
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !571
   %i.fg = load i64, ptr %i.aa, align 8, !range !9, !noalias !571, !noundef !5
-  %8 = and i64 %i.fg, 1
-  %or.cond.not.i = icmp eq i64 %8, 0
-  br i1 %or.cond.not.i, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowNtNtCshVVPy9isBpn_6webpki5error5ErrorB1g_EECs7ZUl82OSlxp_6rustls.exit.i, label %bb.ba
+  %8 = trunc i64 %i.fg to i1
+  br i1 %8, label %bb.ba, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowNtNtCshVVPy9isBpn_6webpki5error5ErrorB1g_EECs7ZUl82OSlxp_6rustls.exit.i
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowNtNtCshVVPy9isBpn_6webpki5error5ErrorB1g_EECs7ZUl82OSlxp_6rustls.exit.i: ; preds = %bb.ba, %bb.az
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa), !noalias !571
@@ -609,9 +608,8 @@ bb.cl:                                            ; preds = %bb.cj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !590
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !590
   %i.ig = load i64, ptr %i.m, align 8, !range !9, !noalias !590, !noundef !5
-  %9 = and i64 %i.ig, 1
-  %or.cond.not.i8 = icmp eq i64 %9, 0
-  br i1 %or.cond.not.i8, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowNtNtCshVVPy9isBpn_6webpki5error5ErrorB1g_EECs7ZUl82OSlxp_6rustls.exit18, label %bb.cm
+  %9 = trunc i64 %i.ig to i1
+  br i1 %9, label %bb.cm, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowNtNtCshVVPy9isBpn_6webpki5error5ErrorB1g_EECs7ZUl82OSlxp_6rustls.exit18
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtNtB4_3ops12control_flow11ControlFlowNtNtCshVVPy9isBpn_6webpki5error5ErrorB1g_EECs7ZUl82OSlxp_6rustls.exit18: ; preds = %bb.cm, %bb.cl
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !590
@@ -652,9 +650,8 @@ bb.cp:                                            ; preds = %bb.ch
 _RINvNtCshVVPy9isBpn_6webpki11verify_cert26loop_while_non_fatal_errorRSNtCseO5Jl7W60Eg_16rustls_pki_types14CertificateDerNCNvMB2_INtB2_12ChainOptionsNtB2_8KeyUsageE17build_chain_inners_0ECs7ZUl82OSlxp_6rustls.exit: ; preds = %bb.ch, %bb.cf
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n), !noalias !590
   %i.im = load i64, ptr %i.ao, align 8, !range !9, !noundef !5
-  %10 = and i64 %i.im, 1
-  %or.cond.not = icmp eq i64 %10, 0
-  br i1 %or.cond.not, label %bb.cq, label %bb.cr
+  %10 = trunc i64 %i.im to i1
+  br i1 %10, label %bb.cr, label %bb.cq
 
 bb.cq:                                            ; preds = %bb.cr, %_RINvNtCshVVPy9isBpn_6webpki11verify_cert26loop_while_non_fatal_errorRSNtCseO5Jl7W60Eg_16rustls_pki_types14CertificateDerNCNvMB2_INtB2_12ChainOptionsNtB2_8KeyUsageE17build_chain_inners_0ECs7ZUl82OSlxp_6rustls.exit
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ao)

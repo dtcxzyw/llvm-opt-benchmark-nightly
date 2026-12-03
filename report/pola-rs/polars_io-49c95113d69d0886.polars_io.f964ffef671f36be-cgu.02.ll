@@ -205,13 +205,12 @@ bb.da:                                            ; preds = %bb.u
   br i1 %i.kv, label %bb.ds, label %bb.dt, !dbg !29285
 
 bb.db:                                            ; preds = %bb.cz
-  %7 = and i8 %i.ku, 1, !dbg !29285
-  %or.cond.not = icmp eq i8 %7, 0, !dbg !29285
+  %7 = trunc i8 %i.ku to i1, !dbg !29285
   %i.qs = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
   %i.qt = extractvalue { ptr, ptr } %i.qs, 0, !dbg !29222 ; 10 uses
   %i.qu = extractvalue { ptr, ptr } %i.qs, 1, !dbg !29222
   %i.qv = getelementptr inbounds nuw i8, ptr %i.qu, i64 24, !dbg !29523 ; 2 uses
-  br i1 %or.cond.not, label %bb.dm, label %bb.dn, !dbg !29285
+  br i1 %7, label %bb.dn, label %bb.dm, !dbg !29285
 
 bb.dc:                                            ; preds = %bb.cz
   %i.qw = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
@@ -378,13 +377,12 @@ bb.dr:                                            ; preds = %bb.dm
   br label %bb.aq, !dbg !29600
 
 bb.ds:                                            ; preds = %bb.da
-  %8 = and i8 %i.ku, 1, !dbg !29285
-  %or.cond3.not = icmp eq i8 %8, 0, !dbg !29285
+  %8 = trunc i8 %i.ku to i1, !dbg !29285
   %i.tf = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
   %i.tg = extractvalue { ptr, ptr } %i.tf, 0, !dbg !29222 ; 6 uses
   %i.th = extractvalue { ptr, ptr } %i.tf, 1, !dbg !29222
   %i.ti = getelementptr inbounds nuw i8, ptr %i.th, i64 24, !dbg !29523 ; 2 uses
-  br i1 %or.cond3.not, label %bb.ep, label %bb.eq, !dbg !29285
+  br i1 %8, label %bb.eq, label %bb.ep, !dbg !29285
 
 bb.dt:                                            ; preds = %bb.da
   %i.tj = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
@@ -681,13 +679,12 @@ bb.fi:                                            ; preds = %bb.v
   br i1 %i.le, label %bb.ga, label %bb.gb, !dbg !29289
 
 bb.fj:                                            ; preds = %bb.fh
-  %9 = and i8 %i.ld, 1, !dbg !29289
-  %or.cond5.not = icmp eq i8 %9, 0, !dbg !29289
+  %9 = trunc i8 %i.ld to i1, !dbg !29289
   %i.vi = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
   %i.vj = extractvalue { ptr, ptr } %i.vi, 0, !dbg !29222 ; 10 uses
   %i.vk = extractvalue { ptr, ptr } %i.vi, 1, !dbg !29222
   %i.vl = getelementptr inbounds nuw i8, ptr %i.vk, i64 24, !dbg !29700 ; 2 uses
-  br i1 %or.cond5.not, label %bb.fu, label %bb.fv, !dbg !29289
+  br i1 %9, label %bb.fv, label %bb.fu, !dbg !29289
 
 bb.fk:                                            ; preds = %bb.fh
   %i.vm = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
@@ -854,13 +851,12 @@ bb.fz:                                            ; preds = %bb.fu
   br label %bb.aq, !dbg !29777
 
 bb.ga:                                            ; preds = %bb.fi
-  %10 = and i8 %i.ld, 1, !dbg !29289
-  %or.cond7.not = icmp eq i8 %10, 0, !dbg !29289
+  %10 = trunc i8 %i.ld to i1, !dbg !29289
   %i.xv = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
   %i.xw = extractvalue { ptr, ptr } %i.xv, 0, !dbg !29222 ; 6 uses
   %i.xx = extractvalue { ptr, ptr } %i.xv, 1, !dbg !29222
   %i.xy = getelementptr inbounds nuw i8, ptr %i.xx, i64 24, !dbg !29700 ; 2 uses
-  br i1 %or.cond7.not, label %bb.gx, label %bb.gy, !dbg !29289
+  br i1 %10, label %bb.gy, label %bb.gx, !dbg !29289
 
 bb.gb:                                            ; preds = %bb.fi
   %i.xz = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
@@ -1153,13 +1149,12 @@ bb.hq:                                            ; preds = %bb.w
   br i1 %i.ln, label %bb.ii, label %bb.ij, !dbg !29293
 
 bb.hr:                                            ; preds = %bb.hp
-  %11 = and i8 %i.lm, 1, !dbg !29293
-  %or.cond9.not = icmp eq i8 %11, 0, !dbg !29293
+  %11 = trunc i8 %i.lm to i1, !dbg !29293
   %i.zy = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
   %i.zz = extractvalue { ptr, ptr } %i.zy, 0, !dbg !29222 ; 10 uses
   %i.aaa = extractvalue { ptr, ptr } %i.zy, 1, !dbg !29222
   %i.aab = getelementptr inbounds nuw i8, ptr %i.aaa, i64 24, !dbg !29875 ; 2 uses
-  br i1 %or.cond9.not, label %bb.ic, label %bb.id, !dbg !29293
+  br i1 %11, label %bb.id, label %bb.ic, !dbg !29293
 
 bb.hs:                                            ; preds = %bb.hp
   %i.aac = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
@@ -1326,13 +1321,12 @@ bb.ih:                                            ; preds = %bb.ic
   br label %bb.aq, !dbg !29952
 
 bb.ii:                                            ; preds = %bb.hq
-  %12 = and i8 %i.lm, 1, !dbg !29293
-  %or.cond11.not = icmp eq i8 %12, 0, !dbg !29293
+  %12 = trunc i8 %i.lm to i1, !dbg !29293
   %i.acl = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses
   %i.acm = extractvalue { ptr, ptr } %i.acl, 0, !dbg !29222 ; 6 uses
   %i.acn = extractvalue { ptr, ptr } %i.acl, 1, !dbg !29222
   %i.aco = getelementptr inbounds nuw i8, ptr %i.acn, i64 24, !dbg !29875 ; 2 uses
-  br i1 %or.cond11.not, label %bb.jf, label %bb.jg, !dbg !29293
+  br i1 %12, label %bb.jg, label %bb.jf, !dbg !29293
 
 bb.ij:                                            ; preds = %bb.hq
   %i.acp = tail call { ptr, ptr } %.32.val(ptr noundef nonnull %1) #38, !dbg !29222 ; 2 uses

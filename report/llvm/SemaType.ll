@@ -205,8 +205,7 @@ _ZNK5clang4Type5getAsINS_10BitIntTypeEEEPKT_v.exit.thread69: ; preds = %bb.f, %_
   %.val = load i32, ptr %i.ap, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i8 0, ptr %i.a, align 1, !tbaa !1176
-  %19 = lshr i32 %.val, 1
-  %i.aq = and i32 %19, 16777215
+  %i.aq = and i32 %.val, 33554430
   %i.ar = tail call range(i32 0, 25) i32 @llvm.ctpop.i32(i32 %i.aq)
   %or.cond.i = icmp eq i32 %i.ar, 1
   br i1 %or.cond.i, label %_ZL22CheckBitIntElementTypeRN5clang4SemaENS_14SourceLocationEPKNS_10BitIntTypeEb.exit.thread, label %_ZL22CheckBitIntElementTypeRN5clang4SemaENS_14SourceLocationEPKNS_10BitIntTypeEb.exit
@@ -609,8 +608,7 @@ _ZNK5clang4Type5getAsINS_10BitIntTypeEEEPKT_v.exit.thread44: ; preds = %_ZNK5cla
   %.val = load i32, ptr %i.ch, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i8 0, ptr %i.a, align 1, !tbaa !1176
-  %15 = lshr i32 %.val, 1
-  %i.ci = and i32 %15, 16777215
+  %i.ci = and i32 %.val, 33554430
   %i.cj = tail call range(i32 0, 25) i32 @llvm.ctpop.i32(i32 %i.ci)
   %or.cond.i = icmp eq i32 %i.cj, 1
   br i1 %or.cond.i, label %_ZL22CheckBitIntElementTypeRN5clang4SemaENS_14SourceLocationEPKNS_10BitIntTypeEb.exit.thread, label %_ZL22CheckBitIntElementTypeRN5clang4SemaENS_14SourceLocationEPKNS_10BitIntTypeEb.exit
@@ -1013,8 +1011,7 @@ _ZNK5clang4Type5getAsINS_10BitIntTypeEEEPKT_v.exit.thread65: ; preds = %_ZN5clan
   %.val = load i32, ptr %i.au, align 16
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   store i8 1, ptr %i.a, align 1, !tbaa !1176
-  %21 = lshr i32 %.val, 1
-  %i.av = and i32 %21, 16777215
+  %i.av = and i32 %.val, 33554430
   %i.aw = tail call range(i32 0, 25) i32 @llvm.ctpop.i32(i32 %i.av)
   %or.cond.i = icmp eq i32 %i.aw, 1
   br i1 %or.cond.i, label %_ZL22CheckBitIntElementTypeRN5clang4SemaENS_14SourceLocationEPKNS_10BitIntTypeEb.exit.thread, label %_ZL22CheckBitIntElementTypeRN5clang4SemaENS_14SourceLocationEPKNS_10BitIntTypeEb.exit
