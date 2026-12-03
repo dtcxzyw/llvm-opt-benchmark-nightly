@@ -205,7 +205,7 @@ define dso_local void @_ZN5clang6Parser15ParseAttributesEjRNS_16ParsedAttributes
 bb.a:
   %i.a = and i32 %1, 4
   %.not = icmp eq i32 %i.a, 0                     ; 2 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 13 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 14 uses
   %.not11 = trunc i32 %1 to i1                    ; 4 uses
   %i.c = and i32 %1, 2
   %.not12 = icmp eq i32 %i.c, 0
@@ -286,15 +286,18 @@ _ZN5clang6Parser25MaybeParseCXX11AttributesERNS_16ParsedAttributesEb.exit.us16.u
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !399, !nonnull !81, !align !82
   %i.t = load i64, ptr %i.s, align 8
   %i.u = and i64 %i.t, 8589934592
-  %.not.i13.us.us56.a = icmp eq i64 %i.u, 0
-  br i1 %.not.i13.us.us56.a, label %.split15.us, label %.lr.ph
+  %.not.i13.us.us56 = icmp ne i64 %i.u, 0
+  %4 = load i16, ptr %i.b, align 8
+  %.not.i13.us.us56.a = icmp eq i16 %4, 327
+  %or.cond58 = select i1 %.not.i13.us.us56, i1 %.not.i13.us.us56.a, i1 false
+  br i1 %or.cond58, label %.critedge.us.us, label %.split15.us
 
-.lr.ph:                                           ; preds = %_ZN5clang6Parser25MaybeParseCXX11AttributesERNS_16ParsedAttributesEb.exit.us16.us.preheader, %.critedge.us.us
+.lr.ph:                                           ; preds = %.critedge.us.us
   %i.v = load i16, ptr %i.b, align 8, !tbaa !171
   %i.w = icmp eq i16 %i.v, 327
   br i1 %i.w, label %.critedge.us.us, label %.split15.us
 
-.critedge.us.us:                                  ; preds = %.lr.ph
+.critedge.us.us:                                  ; preds = %_ZN5clang6Parser25MaybeParseCXX11AttributesERNS_16ParsedAttributesEb.exit.us16.us.preheader, %.lr.ph
   tail call void @_ZN5clang6Parser23ParseMicrosoftDeclSpecsERNS_16ParsedAttributesE(ptr noundef nonnull align 8 dereferenceable(2960) %0, ptr noundef nonnull align 8 dereferenceable(80) %2), !inline_history !1424
   %i.x = load ptr, ptr %i.d, align 8, !tbaa !172, !nonnull !81, !align !82
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 64

@@ -202,7 +202,10 @@ _ZNK5clang6interp7Pointer8isStaticEv.exit.thread: ; preds = %bb.a
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %0, i64 16
   %.pre = load ptr, ptr %.phi.trans.insert, align 8 ; 2 uses
   %.old14 = icmp eq i32 %.old10, 8
-  br i1 %.old14, label %1, label %bb.c
+  %1 = load i64, ptr %0, align 8
+  %2 = icmp eq i64 %1, 8
+  %or.cond18 = select i1 %.old14, i1 %2, i1 false
+  br i1 %or.cond18, label %bb.b, label %bb.c
 
 _ZNK5clang6interp7Pointer6isRootEv.exit:          ; preds = %_ZNK5clang6interp7Pointer8isStaticEv.exit
   %i.k = load ptr, ptr %i.d, align 8, !tbaa !20
@@ -211,25 +214,23 @@ _ZNK5clang6interp7Pointer6isRootEv.exit:          ; preds = %_ZNK5clang6interp7P
   %i.n = icmp eq i32 %i.i, 8
   %i.o = icmp eq i32 %i.m, 8
   %or.cond15 = and i1 %i.n, %i.o
-  br i1 %or.cond15, label %1, label %bb.c
+  %.old16 = load i64, ptr %0, align 8
+  %.old17 = icmp eq i64 %.old16, 8
+  %or.cond19 = select i1 %or.cond15, i1 %.old17, i1 false
+  br i1 %or.cond19, label %bb.b, label %bb.c
 
-1:                                                ; preds = %_ZNK5clang6interp7Pointer6isRootEv.exit, %.thread
-  %2 = phi ptr [ %i.d, %_ZNK5clang6interp7Pointer6isRootEv.exit ], [ %.pre, %.thread ] ; 2 uses
-  %3 = load i64, ptr %0, align 8, !tbaa !34
-  %4 = icmp eq i64 %3, 8
-  br i1 %4, label %bb.b, label %bb.c
-
-bb.b:                                             ; preds = %1
-  %i.p = getelementptr inbounds nuw i8, ptr %2, i64 40
+bb.b:                                             ; preds = %_ZNK5clang6interp7Pointer6isRootEv.exit, %.thread
+  %3 = phi ptr [ %i.d, %_ZNK5clang6interp7Pointer6isRootEv.exit ], [ %.pre, %.thread ]
+  %i.p = getelementptr inbounds nuw i8, ptr %3, i64 40
   %i.q = load i32, ptr %i.p, align 8, !tbaa !128
   %i.r = icmp eq i32 %i.q, 0
   br label %bb.e
 
-bb.c:                                             ; preds = %1, %.thread, %_ZNK5clang6interp7Pointer6isRootEv.exit
-  %5 = phi ptr [ %2, %1 ], [ %.pre, %.thread ], [ %i.d, %_ZNK5clang6interp7Pointer6isRootEv.exit ]
-  %6 = phi i32 [ 8, %1 ], [ %.old10, %.thread ], [ %i.i, %_ZNK5clang6interp7Pointer6isRootEv.exit ]
-  %i.s = getelementptr inbounds nuw i8, ptr %5, i64 40
-  %i.t = zext i32 %6 to i64
+bb.c:                                             ; preds = %.thread, %_ZNK5clang6interp7Pointer6isRootEv.exit
+  %4 = phi ptr [ %.pre, %.thread ], [ %i.d, %_ZNK5clang6interp7Pointer6isRootEv.exit ]
+  %5 = phi i32 [ %.old10, %.thread ], [ %i.i, %_ZNK5clang6interp7Pointer6isRootEv.exit ]
+  %i.s = getelementptr inbounds nuw i8, ptr %4, i64 40
+  %i.t = zext i32 %5 to i64
   %i.u = getelementptr inbounds nuw i8, ptr %i.s, i64 %i.t
   %i.v = load i64, ptr %i.u, align 8, !tbaa !131  ; 2 uses
   switch i64 %i.v, label %bb.d [

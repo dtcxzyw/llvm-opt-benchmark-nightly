@@ -202,16 +202,20 @@ _ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit: ; preds = %bb.c
   %i.r = getelementptr inbounds nuw i8, ptr %i.q, i64 16
   %i.s = load i64, ptr %i.r, align 8, !tbaa !263
   %i.t = and i64 %i.s, 1048576
-  %.not45 = icmp eq i64 %i.t, 0
-  br i1 %.not45, label %.thread, label %_ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit.thread
+  %3 = icmp ne i64 %i.t, 0
+  %4 = getelementptr inbounds nuw i8, ptr %1, i64 52
+  %5 = load i32, ptr %4, align 4
+  %.not45 = icmp eq i32 %5, 2142
+  %or.cond = select i1 %3, i1 %.not45, i1 false
+  br i1 %or.cond, label %bb.d, label %.thread
 
-_ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit.thread: ; preds = %bb.b, %.split, %_ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit
+_ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit.thread: ; preds = %bb.b, %.split
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 52
   %i.v = load i32, ptr %i.u, align 4, !tbaa !264
   %i.w = icmp eq i32 %i.v, 2142
   br i1 %i.w, label %bb.d, label %.thread
 
-bb.d:                                             ; preds = %_ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit.thread
+bb.d:                                             ; preds = %_ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit, %_ZNK4llvm12MachineInstr8mayStoreENS0_9QueryTypeE.exit.thread
   %i.x = getelementptr inbounds nuw i8, ptr %2, i64 32
   %i.y = load ptr, ptr %i.x, align 8, !tbaa !265  ; 2 uses
   %i.z = load i32, ptr %i.y, align 8

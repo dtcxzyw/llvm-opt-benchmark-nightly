@@ -202,20 +202,24 @@ bb.b:                                             ; preds = %bb.a
   %i.m = getelementptr inbounds nuw i8, ptr %i.l, i64 16
   %i.n = load i64, ptr %i.m, align 8, !tbaa !269
   %i.o = and i64 %i.n, 512
-  %.not20 = icmp eq i64 %i.o, 0
-  br i1 %.not20, label %bb.c, label %bb.g
+  %4 = icmp eq i64 %i.o, 0
+  %5 = getelementptr inbounds nuw i8, ptr %3, i64 8
+  %6 = load i32, ptr %5, align 8
+  %.not20 = icmp eq i32 %6, 1
+  %or.cond = select i1 %4, i1 %.not20, i1 false
+  br i1 %or.cond, label %bb.d, label %bb.g
 
 _ZNK4llvm12MachineInstr12isTerminatorENS0_9QueryTypeE.exit: ; preds = %bb.b
   %i.p = tail call noundef zeroext i1 @_ZNK4llvm12MachineInstr19hasPropertyInBundleEmNS0_9QueryTypeE(ptr noundef nonnull align 8 dereferenceable(80) %i.b, i64 noundef 512, i32 noundef 1) #23
   br i1 %i.p, label %bb.g, label %bb.c
 
-bb.c:                                             ; preds = %.split, %_ZNK4llvm12MachineInstr12isTerminatorENS0_9QueryTypeE.exit
+bb.c:                                             ; preds = %_ZNK4llvm12MachineInstr12isTerminatorENS0_9QueryTypeE.exit
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.r = load i32, ptr %i.q, align 8, !tbaa !209
   %i.s = icmp eq i32 %i.r, 1
   br i1 %i.s, label %bb.d, label %bb.g
 
-bb.d:                                             ; preds = %bb.c
+bb.d:                                             ; preds = %.split, %bb.c
   store i32 2, ptr %1, align 8, !tbaa !270
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.u = load ptr, ptr %i.t, align 8, !tbaa !19   ; 2 uses
