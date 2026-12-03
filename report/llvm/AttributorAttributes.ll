@@ -205,7 +205,7 @@ define internal noundef i32 @_ZN12_GLOBAL__N_133AAPotentialValuesCallSiteReturne
 bb.a:
   %2 = alloca %"struct.llvm::IRPosition", align 8 ; 6 uses
   %3 = alloca %"struct.llvm::PotentialValuesState.94", align 8 ; 17 uses
-  %i.a = alloca ptr, align 8                      ; 5 uses
+  %i.a = alloca ptr, align 8                      ; 6 uses
   %i.b = alloca i8, align 1                       ; 5 uses
   %i.c = alloca ptr, align 8                      ; 6 uses
   %4 = alloca %"struct.llvm::IRPosition", align 8 ; 6 uses
@@ -312,12 +312,12 @@ bb.f:                                             ; preds = %_ZN4llvm8dyn_castIN
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !390
   %i.an = call noundef ptr @_ZNK4llvm5Value17stripPointerCastsEv(ptr noundef nonnull align 8 dereferenceable(24) %i.am) #39 ; 3 uses
   %.not.i.i = icmp eq ptr %i.an, null
-  br i1 %.not.i.i, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread.a, label %bb.g
+  br i1 %.not.i.i, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %i.ao = load i8, ptr %i.an, align 8, !tbaa !209
   %i.ap = icmp eq i8 %i.ao, 14
-  br i1 %i.ap, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread10, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread.a
+  br i1 %i.ap, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread10, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread
 
 _ZN4llvm19dyn_cast_if_presentINS_8FunctionENS_5ValueEEEDaPT0_.exit.i: ; preds = %bb.d, %_ZNK4llvm10IRPosition14getAnchorValueEv.exit.i
   br i1 %i.ab, label %bb.h, label %_ZNK4llvm10IRPosition14getAnchorValueEv.exit.i.i
@@ -342,11 +342,15 @@ bb.i:                                             ; preds = %_ZNK4llvm10IRPositi
 
 bb.j:                                             ; preds = %_ZNK4llvm10IRPosition14getAnchorValueEv.exit.i.i
   %i.av = icmp ugt i8 %i.as, 29
-  br i1 %i.av, label %bb.k, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread.a
+  br i1 %i.av, label %bb.k, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread
 
 bb.k:                                             ; preds = %bb.j
   %i.aw = call noundef ptr @_ZNK4llvm11Instruction11getFunctionEv(ptr noundef nonnull align 8 dereferenceable(72) %.0.i.i13.i) #39
   br label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit
+
+_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread: ; preds = %bb.j, %bb.f, %bb.g
+  store ptr null, ptr %i.a, align 8, !tbaa !468
+  br label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread.a
 
 _ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread10: ; preds = %_ZNK4llvm10IRPosition14getAnchorValueEv.exit.i.i, %bb.g
   %.2.i.ph = phi ptr [ %.0.i.i13.i, %_ZNK4llvm10IRPosition14getAnchorValueEv.exit.i.i ], [ %i.an, %bb.g ]
@@ -359,7 +363,7 @@ _ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit: ; preds = %bb.e, %bb.i, %bb
   %.not = icmp eq ptr %.2.i, null
   br i1 %.not, label %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread.a, label %bb.l
 
-_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread.a: ; preds = %bb.g, %bb.f, %bb.j, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit
+_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread.a: ; preds = %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit.thread, %_ZNK4llvm10IRPosition21getAssociatedFunctionEv.exit
   %i.ax = load ptr, ptr %0, align 8, !tbaa !134
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 128
   %i.az = load ptr, ptr %i.ay, align 8

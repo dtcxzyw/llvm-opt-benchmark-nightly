@@ -204,7 +204,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit210: ; preds = %bb
 define hidden void @_ZN6hermes3hbc20BytecodeDisassembler23disassembleObjectBufferERN4llvh11raw_ostreamE(ptr nofree noundef nonnull readonly align 8 captures(none) dereferenceable(20) %0, ptr noundef nonnull align 8 dereferenceable(36) %1) local_unnamed_addr #2 align 2 !guid !440 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 5 uses
-  %i.b = alloca i32, align 4                      ; 5 uses
+  %i.b = alloca i32, align 4                      ; 6 uses
   %2 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %3 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %i.c = load ptr, ptr %0, align 8, !tbaa !167    ; 4 uses
@@ -222,6 +222,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #18
+  store i32 0, ptr %i.b, align 4, !tbaa !16
   %i.g = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 2 uses
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !171
   %i.i = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 6 uses

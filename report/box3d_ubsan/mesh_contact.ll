@@ -205,11 +205,13 @@ bb.lm:                                            ; preds = %._crit_edge.thread.
 
 bb.ln:                                            ; preds = %._crit_edge.thread.i.i
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %.fr257.i, ptr noundef nonnull align 16 dereferenceable(16) %11, i64 16, i1 false), !tbaa.struct !186
-  %.not221.i.i = icmp ugt ptr %.fr257.i, inttoptr (i64 -17 to ptr)
-  br i1 %.not221.i.i, label %bb.lo, label %bb.lp, !prof !19, !nosanitize !9
+  %25 = add i64 %i.bdu, 16, !nosanitize !9        ; 2 uses
+  %26 = icmp ne i64 %25, 0, !nosanitize !9
+  %27 = icmp ult ptr %.fr257.i, inttoptr (i64 -16 to ptr)
+  %28 = and i1 %27, %26, !nosanitize !9
+  br i1 %28, label %bb.lp, label %bb.lo, !prof !10, !nosanitize !9
 
 bb.lo:                                            ; preds = %bb.ln
-  %25 = add i64 %i.bdu, 16, !nosanitize !9
   call void @__ubsan_handle_pointer_overflow_abort(ptr nonnull @266, i64 %i.bdu, i64 %25) #8, !nosanitize !9
   unreachable, !nosanitize !9
 

@@ -205,7 +205,7 @@ bb.a:
   %i.k = alloca [24 x i8], align 8                ; 8 uses
   %i.l = alloca [32 x i8], align 8                ; 14 uses
   %.sroa.6 = alloca [7 x i8], align 1             ; 5 uses
-  %.sroa.04.sroa.6.sroa.0 = alloca [7 x i8], align 1 ; 4 uses
+  %.sroa.04.sroa.6.sroa.0 = alloca [7 x i8], align 1 ; 5 uses
   %i.m = alloca [32 x i8], align 8                ; 4 uses
   %i.n = alloca [32 x i8], align 8                ; 15 uses
   %i.o = alloca [32 x i8], align 8                ; 4 uses
@@ -213,7 +213,7 @@ bb.a:
   %i.q = alloca [32 x i8], align 8                ; 4 uses
   %i.r = alloca [32 x i8], align 8                ; 4 uses
   %i.s = alloca [20 x i8], align 4                ; 4 uses
-  %.sroa.0.sroa.5.sroa.0 = alloca [7 x i8], align 1 ; 5 uses
+  %.sroa.0.sroa.5.sroa.0 = alloca [7 x i8], align 1 ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0.sroa.5.sroa.0)
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 2 uses
   %i.u = load i32, ptr %i.t, align 8, !range !32, !noundef !23
@@ -426,6 +426,7 @@ bb.q:                                             ; preds = %bb.a, %bb.p
   %.sroa.0.sroa.0.0 = phi i8 [ 0, %bb.a ], [ %.sroa.0.sroa.0.0.copyload, %bb.p ] ; 3 uses
   %.sroa.5.0 = phi ptr [ %2, %bb.a ], [ %.sroa.5.0.copyload, %bb.p ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.04.sroa.6.sroa.0)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.04.sroa.6.sroa.0, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.0.sroa.5.sroa.0, i64 7, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   store i8 %.sroa.0.sroa.0.0, ptr %i.l, align 8

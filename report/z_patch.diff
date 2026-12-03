@@ -1,0 +1,68 @@
+diff --git a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+index e96d1aa81b0cc6..da54951c1bd914 100644
+--- a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
++++ b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+@@ -98,11 +98,8 @@ using namespace PatternMatch;
+ namespace llvm {
+ 
+ cl::opt<bool> RequireAndPreserveDomTree(
+-    "simplifycfg-require-and-preserve-domtree", cl::Hidden,
+-
+-    cl::desc(
+-        "Temporary development switch used to gradually uplift SimplifyCFG "
+-        "into preserving DomTree,"));
++    "simplifycfg-require-and-preserve-domtree", cl::Hidden, cl::init(true),
++    cl::desc("Require and preserve the DomTree in SimplifyCFG"));
+ 
+ // Chosen as 2 so as to be cheap, but still to have enough power to fold
+ // a select, so the "clamp" idiom (of a min followed by a max) will be caught.
+@@ -3848,7 +3845,8 @@ static std::optional<bool> foldCondBranchOnValueKnownInPredecessorImpl(
+                        RF_IgnoreMissingLocals | RF_NoModuleLevelChanges);
+ 
+       // Check for trivial simplification.
+-      if (Value *V = simplifyInstruction(N, {DL, nullptr, nullptr, AC})) {
++      if (Value *V = simplifyInstruction(
++              N, {DL, nullptr, DTU ? &DTU->getDomTree() : nullptr, AC})) {
+         if (!BBI->use_empty())
+           TranslateMap[&*BBI] = V;
+         if (!N->mayHaveSideEffects()) {
+@@ -5639,7 +5637,8 @@ bool SimplifyCFGOpt::simplifyBranchOnICmpChain(CondBrInst *BI,
+     // UB. It can be solved by adding freeze instruction to extra values.
+     AssumptionCache *AC = Options.AC;
+ 
+-    if (!isGuaranteedNotToBeUndefOrPoison(ExtraCase, AC, BI, nullptr))
++    if (!isGuaranteedNotToBeUndefOrPoison(ExtraCase, AC, BI,
++                                          DTU ? &DTU->getDomTree() : nullptr))
+       ExtraCase = Builder.CreateFreeze(ExtraCase);
+ 
+     // We don't have any info about this condition.
+@@ -6455,15 +6454,16 @@ static bool eliminateDeadSwitchCases(SwitchInst *SI, DomTreeUpdater *DTU,
+                                      AssumptionCache *AC,
+                                      const DataLayout &DL) {
+   Value *Cond = SI->getCondition();
+-  KnownBits Known = computeKnownBits(Cond, DL, AC, SI);
++  KnownBits Known =
++      computeKnownBits(Cond, DL, AC, SI, DTU ? &DTU->getDomTree() : nullptr);
+   SmallPtrSet<const Constant *, 4> KnownValues;
+   bool IsKnownValuesValid = collectPossibleValues(Cond, KnownValues, 4);
+ 
+   // We can also eliminate cases by determining that their values are outside of
+   // the limited range of the condition based on how many significant (non-sign)
+   // bits are in the condition value.
+-  unsigned MaxSignificantBitsInCond =
+-      ComputeMaxSignificantBits(Cond, DL, AC, SI);
++  unsigned MaxSignificantBitsInCond = ComputeMaxSignificantBits(
++      Cond, DL, AC, SI, DTU ? &DTU->getDomTree() : nullptr);
+ 
+   // Gather dead cases.
+   SmallVector<ConstantInt *, 8> DeadCases;
+@@ -8192,7 +8192,8 @@ static bool simplifySwitchDefaultBranch(SwitchInst *SI, DomTreeUpdater *DTU,
+   const Instruction *CtxI = &*Default->getFirstNonPHIIt();
+   const KnownBits Known = computeKnownBits(
+       SI->getCondition(),
+-      SimplifyQuery(DL, /*DT=*/nullptr, AC, CtxI).allowEphemerals(true));
++      SimplifyQuery(DL, DTU ? &DTU->getDomTree() : nullptr, AC, CtxI)
++          .allowEphemerals(true));
+   if (!Known.isConstant())
+     return false;
+ 

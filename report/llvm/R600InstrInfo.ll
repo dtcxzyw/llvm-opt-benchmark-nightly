@@ -204,8 +204,7 @@ $_ZTVSt23_Sp_counted_ptr_inplaceISt3mapISt4pairImmES1_ImjESt4lessIS2_ESaIS1_IKS2
 @_ZZNSt19_Sp_make_shared_tag5_S_tiEvE5__tag = linkonce_odr constant [16 x i8] zeroinitializer, comdat, align 8
 @_ZTVSt23_Sp_counted_ptr_inplaceISt3mapISt4pairImmES1_ImjESt4lessIS2_ESaIS1_IKS2_S3_EEESaIvELN9__gnu_cxx12_Lock_policyE2EE = linkonce_odr unnamed_addr constant { [7 x ptr] } { [7 x ptr] [ptr null, ptr null, ptr @_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EED2Ev, ptr @_ZNSt23_Sp_counted_ptr_inplaceISt3mapISt4pairImmES1_ImjESt4lessIS2_ESaIS1_IKS2_S3_EEESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev, ptr @_ZNSt23_Sp_counted_ptr_inplaceISt3mapISt4pairImmES1_ImjESt4lessIS2_ESaIS1_IKS2_S3_EEESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv, ptr @_ZNSt23_Sp_counted_ptr_inplaceISt3mapISt4pairImmES1_ImjESt4lessIS2_ESaIS1_IKS2_S3_EEESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv, ptr @_ZNSt23_Sp_counted_ptr_inplaceISt3mapISt4pairImmES1_ImjESt4lessIS2_ESaIS1_IKS2_S3_EEESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info] }, comdat, align 8
 @.str.4 = private unnamed_addr constant [26 x i8] c"vector::_M_realloc_insert\00", align 1
-@switch.table._ZNK4llvm13R600InstrInfo11isLegalUpToERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERKS1_INS0_11BankSwizzleESaISA_EERKS5_SA_ = private unnamed_addr constant [4 x ptr] [ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.1, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.2, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.3], align 8
-@switch.table._ZNK4llvm13R600InstrInfo23fitsReadPortLimitationsERKSt6vectorIPNS_12MachineInstrESaIS3_EERKNS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEERS1_INS0_11BankSwizzleESaISH_EEb = private unnamed_addr constant [3 x ptr] [ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.1, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.2], align 8
+@switch.table._ZNK4llvm13R600InstrInfo23fitsReadPortLimitationsERKSt6vectorIPNS_12MachineInstrESaIS3_EERKNS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEERS1_INS0_11BankSwizzleESaISH_EEb = private unnamed_addr constant [4 x ptr] [ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.1, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.2, ptr @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.3], align 8
 @switch.table._ZNK4llvm13R600InstrInfo22reverseBranchConditionERNS_15SmallVectorImplINS_14MachineOperandEEE = private unnamed_addr constant [8 x i16] [i16 562, i16 563, i16 poison, i16 poison, i16 poison, i16 poison, i16 556, i16 557], align 8
 @switch.table._ZNK4llvm13R600InstrInfo18buildIndirectWriteEPNS_17MachineBasicBlockENS_26MachineInstrBundleIteratorINS_12MachineInstrELb0EEEjjjj = private unnamed_addr constant [4 x ptr] [ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm26R600MCRegisterClassStorageE, i64 192), ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm26R600MCRegisterClassStorageE, i64 1344), ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm26R600MCRegisterClassStorageE, i64 1408), ptr getelementptr inbounds nuw (i8, ptr @_ZN4llvm26R600MCRegisterClassStorageE, i64 1280)], align 8
 
@@ -608,7 +607,7 @@ select.unfold.2:                                  ; preds = %bb.t, %bb.s, %selec
   %i.dx = lshr exact i64 %i.dv, 3
   %wide.trip.count116 = and i64 %i.dx, 4294967295
   %i.dy = zext nneg i32 %4 to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK4llvm13R600InstrInfo11isLegalUpToERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERKS1_INS0_11BankSwizzleESaISA_EERKS5_SA_, i64 %i.dy
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK4llvm13R600InstrInfo23fitsReadPortLimitationsERKSt6vectorIPNS_12MachineInstrESaIS3_EERKNS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEERS1_INS0_11BankSwizzleESaISH_EEb, i64 %i.dy
   br label %.lr.ph106
 
 .lr.ph106:                                        ; preds = %.lr.ph106.preheader, %bb.v
@@ -1011,35 +1010,27 @@ _ZNSt6vectorIS_ISt4pairIijESaIS1_EESaIS3_EE8pop_backEv.exit: ; preds = %_ZNSt6ve
 _ZNSt6vectorIS_ISt4pairIijESaIS1_EESaIS3_EE8pop_backEv.exit.split: ; preds = %_ZNSt6vectorIS_ISt4pairIijESaIS1_EESaIS3_EE8pop_backEv.exit, %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47
   %.0.idx77 = phi i64 [ %.0.add, %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47 ], [ 0, %_ZNSt6vectorIS_ISt4pairIijESaIS1_EESaIS3_EE8pop_backEv.exit ] ; 2 uses
   %.0.ptr = getelementptr inbounds nuw i8, ptr @_ZZNK4llvm13R600InstrInfo23fitsReadPortLimitationsERKSt6vectorIPNS_12MachineInstrESaIS3_EERKNS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEERS1_INS0_11BankSwizzleESaISH_EEbE8TransSwz, i64 %.0.idx77
-  %i.du = load i32, ptr %.0.ptr, align 4, !tbaa !369 ; 7 uses
-  br i1 %i.dr, label %.loopexit.preheader, label %.lr.ph.i
+  %i.du = load i32, ptr %.0.ptr, align 4, !tbaa !369 ; 6 uses
+  br i1 %i.dr, label %default.unreachable.a, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %_ZNSt6vectorIS_ISt4pairIijESaIS1_EESaIS3_EE8pop_backEv.exit.split
   %switch.i = icmp ult i32 %i.du, 4
   call void @llvm.assume(i1 %switch.i)
   switch i32 %i.dk, label %.lr.ph.split.split.split.us.i.preheader [
-    i32 0, label %.loopexit.preheader
+    i32 0, label %default.unreachable.a
     i32 2, label %.lr.ph.split.split.split.i
   ]
 
 .lr.ph.split.split.split.us.i.preheader:          ; preds = %.lr.ph.i
-  %.not = icmp eq i32 %i.du, 3
   %i.dv = zext nneg i32 %i.du to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK4llvm13R600InstrInfo23fitsReadPortLimitationsERKSt6vectorIPNS_12MachineInstrESaIS3_EERKNS_8DenseMapIjjNS_12DenseMapInfoIjvEENS_6detail12DenseMapPairIjjEEEERS1_INS0_11BankSwizzleESaISH_EEb, i64 %i.dv
-  br label %.lr.ph.split.split.split.us.i
-
-.lr.ph.split.split.split.us.i:                    ; preds = %.lr.ph.split.split.split.us.i.preheader, %bb.m
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.m ], [ 0, %.lr.ph.split.split.split.us.i.preheader ] ; 3 uses
-  %8 = getelementptr inbounds nuw [8 x i8], ptr %i.cv, i64 %indvars.iv.i
-  br i1 %.not, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us9.i, label %switch.lookup
-
-switch.lookup:                                    ; preds = %.lr.ph.split.split.split.us.i
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us9.i
 
-_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us9.i: ; preds = %.lr.ph.split.split.split.us.i, %switch.lookup
-  %__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.3.sink.i.us10.i = phi ptr [ %switch.load, %switch.lookup ], [ @__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.3, %.lr.ph.split.split.split.us.i ]
-  %i.dw = getelementptr inbounds nuw [4 x i8], ptr %__const._ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.Cycles.3.sink.i.us10.i, i64 %indvars.iv.i
+_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us9.i: ; preds = %.lr.ph.split.split.split.us.i.preheader, %bb.m
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i, %bb.m ], [ 0, %.lr.ph.split.split.split.us.i.preheader ] ; 3 uses
+  %8 = getelementptr inbounds nuw [8 x i8], ptr %i.cv, i64 %indvars.iv.i
+  %i.dw = getelementptr inbounds nuw [4 x i8], ptr %switch.load, i64 %indvars.iv.i
   %.0.i.us11.i = load i32, ptr %i.dw, align 4, !tbaa !29
   %i.dx = load i32, ptr %8, align 4, !tbaa !355
   %i.dy = icmp slt i32 %i.dx, 0
@@ -1047,13 +1038,16 @@ _ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us9.i: ; preds = %
   %or.cond50.not.i = select i1 %i.dy, i1 true, i1 %i.dz
   br i1 %or.cond50.not.i, label %bb.m, label %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47
 
+default.unreachable:                              ; preds = %.lr.ph.split.split.split.i
+  unreachable
+
 bb.m:                                             ; preds = %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us9.i
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %wide.trip.count114.i
-  br i1 %exitcond.not.i, label %.loopexit.preheader, label %.lr.ph.split.split.split.us.i, !llvm.loop !617
+  br i1 %exitcond.not.i, label %default.unreachable.a, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us9.i, !llvm.loop !617
 
 .lr.ph.split.split.split.i:                       ; preds = %.lr.ph.i
-  switch i32 %i.du, label %default.unreachable.a [
+  switch i32 %i.du, label %default.unreachable [
     i32 0, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us17.i
     i32 1, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us28.preheader.i
     i32 2, label %bb.o
@@ -1061,28 +1055,25 @@ bb.m:                                             ; preds = %_ZL15getTransSwizzl
   ]
 
 bb.n:                                             ; preds = %.lr.ph.split.split.split.i
-  br i1 %switch125.i, label %.loopexit.preheader, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.peel.next80.i
-
-.loopexit.preheader:                              ; preds = %bb.p, %bb.m, %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us28.preheader.i, %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us39.peel.next.i, %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.peel.next80.i, %.lr.ph.i, %_ZNSt6vectorIS_ISt4pairIijESaIS1_EESaIS3_EE8pop_backEv.exit.split, %bb.o, %bb.n
-  br label %.loopexit
+  br i1 %switch125.i, label %default.unreachable.a, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.peel.next80.i
 
 _ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.peel.next80.i: ; preds = %bb.n
   %i.ea = load i32, ptr %i.ds, align 4, !tbaa !355
   %i.eb = icmp sgt i32 %i.ea, -1
-  br i1 %i.eb, label %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47, label %.loopexit.preheader
+  br i1 %i.eb, label %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47, label %default.unreachable.a
 
 bb.o:                                             ; preds = %.lr.ph.split.split.split.i
-  br i1 %exitcond97.peel.not.i, label %.loopexit.preheader, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us39.peel.next.i
+  br i1 %exitcond97.peel.not.i, label %default.unreachable.a, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us39.peel.next.i
 
 _ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us39.peel.next.i: ; preds = %bb.o
   %i.ec = load i32, ptr %i.dt, align 4, !tbaa !355
   %i.ed = icmp sgt i32 %i.ec, -1
-  br i1 %i.ed, label %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47, label %.loopexit.preheader
+  br i1 %i.ed, label %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47, label %default.unreachable.a
 
 _ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us28.preheader.i: ; preds = %.lr.ph.split.split.split.i
   %i.ee = load i32, ptr %i.cv, align 4, !tbaa !355
   %i.ef = icmp slt i32 %i.ee, 0
-  br i1 %i.ef, label %.loopexit.preheader, label %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47
+  br i1 %i.ef, label %default.unreachable.a, label %_ZNK4llvm13R600InstrInfo24FindSwizzleForVectorSlotERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERS1_INS0_11BankSwizzleESaISA_EERKS5_SA_.exit47
 
 _ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us17.i: ; preds = %.lr.ph.split.split.split.i, %bb.p
   %indvars.iv111.i = phi i64 [ %indvars.iv.next112.i, %bb.p ], [ 0, %.lr.ph.split.split.split.i ] ; 3 uses
@@ -1098,12 +1089,12 @@ _ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us17.i: ; preds = 
 bb.p:                                             ; preds = %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us17.i
   %indvars.iv.next112.i = add nuw nsw i64 %indvars.iv111.i, 1 ; 2 uses
   %exitcond115.not.i = icmp eq i64 %indvars.iv.next112.i, %wide.trip.count114.i
-  br i1 %exitcond115.not.i, label %.loopexit.preheader, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us17.i, !llvm.loop !617
+  br i1 %exitcond115.not.i, label %default.unreachable.a, label %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us17.i, !llvm.loop !617
 
-default.unreachable.a:                            ; preds = %.lr.ph.split.split.split.i
-  unreachable
+default.unreachable.a:                            ; preds = %bb.p, %bb.m, %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us28.preheader.i, %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.us39.peel.next.i, %_ZL15getTransSwizzleN4llvm13R600InstrInfo11BankSwizzleEj.exit.peel.next80.i, %.lr.ph.i, %_ZNSt6vectorIS_ISt4pairIijESaIS1_EESaIS3_EE8pop_backEv.exit.split, %bb.o, %bb.n
+  br label %.loopexit
 
-.loopexit:                                        ; preds = %.loopexit.preheader, %_ZL20NextPossibleSolutionRSt6vectorIN4llvm13R600InstrInfo11BankSwizzleESaIS2_EEj.exit.i42
+.loopexit:                                        ; preds = %default.unreachable.a, %_ZL20NextPossibleSolutionRSt6vectorIN4llvm13R600InstrInfo11BankSwizzleESaIS2_EEj.exit.i42
   %i.ek = call noundef i32 @_ZNK4llvm13R600InstrInfo11isLegalUpToERKSt6vectorIS1_ISt4pairIijESaIS3_EESaIS5_EERKS1_INS0_11BankSwizzleESaISA_EERKS5_SA_(ptr noundef nonnull readonly align 8 dereferenceable(440) %0, ptr noundef nonnull readonly align 8 dereferenceable(24) %5, ptr noundef nonnull readonly align 8 dereferenceable(24) %3, ptr noundef nonnull readonly align 8 dereferenceable(24) %7, i32 noundef %i.du) ; 3 uses
   %i.el = zext i32 %i.ek to i64                   ; 2 uses
   %i.em = load ptr, ptr %i.l, align 8, !tbaa !362

@@ -205,7 +205,7 @@ bb.t:                                             ; preds = %bb.s
   %i.do = mul i64 %i.cr, %.0626
   %i.dp = add i64 %i.do, %.0627
   %i.dq = add i64 %i.dp, %i.dn
-  %i.dr = call ptr @archive_string_ensure(ptr noundef nonnull %0, i64 noundef %i.dq)
+  %i.dr = call ptr @archive_string_ensure(ptr noundef %0, i64 noundef %i.dq)
   %i.ds = icmp eq ptr %i.dr, null
   br i1 %i.ds, label %.thread826, label %bb.u
 
@@ -608,7 +608,7 @@ bb.bx:                                            ; preds = %bb.bw
   %i.mf = mul i64 %i.cr, %.0626
   %i.mg = add i64 %i.mf, %.0627
   %i.mh = add i64 %i.mg, %i.me
-  %i.mi = call ptr @archive_string_ensure(ptr noundef %0, i64 noundef %i.mh)
+  %i.mi = call ptr @archive_string_ensure(ptr noundef nonnull %0, i64 noundef %i.mh)
   %i.mj = icmp eq ptr %i.mi, null
   br i1 %i.mj, label %.thread826, label %bb.by
 
@@ -672,7 +672,7 @@ bb.ce:                                            ; preds = %.lr.ph, %bb.cf
   store i64 %i.ne, ptr %i.s, align 8, !tbaa !18
   %i.nf = load i64, ptr %i.ac, align 8, !tbaa !26
   %i.ng = add i64 %i.lw, %i.nf
-  %i.nh = call ptr @archive_string_ensure(ptr noundef %0, i64 noundef %i.ng)
+  %i.nh = call ptr @archive_string_ensure(ptr noundef nonnull %0, i64 noundef %i.ng)
   %i.ni = icmp eq ptr %i.nh, null
   br i1 %i.ni, label %.thread826, label %bb.cf
 

@@ -202,7 +202,7 @@ bb.a:
   %2 = alloca %"class.cv::Mat", align 8           ; 8 uses
   %3 = alloca %"class.cv::_InputOutputArray", align 8 ; 7 uses
   %4 = alloca %"class.cv::_InputOutputArray", align 8 ; 7 uses
-  %i.a = alloca double, align 8                   ; 5 uses
+  %i.a = alloca double, align 8                   ; 7 uses
   %5 = alloca %"class.cv::_InputArray", align 8   ; 8 uses
   %6 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %7 = alloca %"class.cv::_InputArray", align 8   ; 7 uses
@@ -239,7 +239,7 @@ bb.c:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #28
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #28
   %i.n = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZN4perf8TestBase14_declareHelper4timeEd(ptr noundef nonnull align 8 dereferenceable(8) %i.h, double noundef 1.000000e+02)
-          to label %bb.d unwind label %bb.m       ; 0 uses
+          to label %bb.d unwind label %8          ; 0 uses
 
 bb.d:                                             ; preds = %bb.c
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #28
@@ -253,16 +253,16 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.preheader, %bb.j
-  %i.s = phi double [ undef, %.preheader ], [ %i.v, %bb.j ]
+  %i.s = phi double [ undef, %.preheader ], [ %i.v, %bb.j ] ; 4 uses
   %i.t = invoke noundef zeroext i1 @_ZN4perf8TestBase4nextEv(ptr noundef nonnull align 8 dereferenceable(248) %0)
-          to label %bb.f unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.f unwind label %bb.m
 
 bb.f:                                             ; preds = %bb.e
   br i1 %i.t, label %bb.g, label %bb.o
 
 bb.g:                                             ; preds = %bb.f
   %i.u = invoke noundef zeroext i1 @_ZN4perf8TestBase10startTimerEv(ptr noundef nonnull align 8 dereferenceable(248) %0)
-          to label %bb.h unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
+          to label %bb.h unwind label %bb.m
 
 bb.h:                                             ; preds = %bb.g
   br i1 %i.u, label %bb.i, label %bb.o
@@ -274,12 +274,12 @@ bb.i:                                             ; preds = %bb.h
   store i32 16842752, ptr %5, align 8, !tbaa !203
   store ptr %2, ptr %i.r, align 8, !tbaa !204
   %i.v = invoke noundef double @_ZNK2cv3Mat3dotERKNS_11_InputArrayE(ptr noundef nonnull align 8 dereferenceable(208) %1, ptr noundef nonnull align 8 dereferenceable(24) %5)
-          to label %bb.j unwind label %bb.n
+          to label %bb.j unwind label %bb.n       ; 2 uses
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #28
   invoke void @_ZN4perf8TestBase9stopTimerEv(ptr noundef nonnull align 8 dereferenceable(248) %0)
-          to label %bb.e unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !llvm.loop !200
+          to label %bb.e unwind label %bb.m, !llvm.loop !200
 
 bb.k:                                             ; preds = %bb.a
   %i.w = landingpad { ptr, i32 }
@@ -293,12 +293,19 @@ bb.l:                                             ; preds = %bb.b
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #28
   br label %bb.s
 
-bb.m:                                             ; preds = %bb.c
-  %i.y = landingpad { ptr, i32 }
+8:                                                ; preds = %bb.c
+  %9 = landingpad { ptr, i32 }
           cleanup
   br label %bb.s
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.j, %bb.g, %bb.e, %bb.d
+bb.m:                                             ; preds = %bb.e, %bb.g, %bb.j
+  %10 = phi double [ %i.s, %bb.e ], [ %i.s, %bb.g ], [ %i.v, %bb.j ]
+  %i.y = landingpad { ptr, i32 }
+          cleanup
+  store double %10, ptr %i.a, align 8
+  br label %bb.r
+
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.d
   %lpad.loopexit.split-lp = landingpad { ptr, i32 }
           cleanup
   br label %bb.r
@@ -306,6 +313,7 @@ bb.m:                                             ; preds = %bb.c
 bb.n:                                             ; preds = %bb.i
   %i.z = landingpad { ptr, i32 }
           cleanup
+  store double %i.s, ptr %i.a, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #28
   br label %bb.r
 
@@ -367,13 +375,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #28
   br label %bb.r
 
-bb.r:                                             ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29, %bb.n
-  %.pn23 = phi { ptr, i32 } [ %i.ak, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29 ], [ %i.z, %bb.n ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
+bb.r:                                             ; preds = %bb.m, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29, %bb.n
+  %.pn23 = phi { ptr, i32 } [ %i.ak, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit29 ], [ %i.z, %bb.n ], [ %i.y, %bb.m ], [ %lpad.loopexit.split-lp, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #28
   br label %bb.s
 
-bb.s:                                             ; preds = %bb.r, %bb.m, %bb.l
-  %.pn23.pn = phi { ptr, i32 } [ %.pn23, %bb.r ], [ %i.y, %bb.m ], [ %i.x, %bb.l ]
+bb.s:                                             ; preds = %bb.r, %8, %bb.l
+  %.pn23.pn = phi { ptr, i32 } [ %.pn23, %bb.r ], [ %9, %8 ], [ %i.x, %bb.l ]
   call void @_ZN2cv3MatD1Ev(ptr noundef nonnull align 8 dead_on_return(208) dereferenceable(208) %2) #28
   br label %bb.t
 

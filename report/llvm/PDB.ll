@@ -204,7 +204,7 @@ _ZN4llvm8ExpectedIRNS_3pdb26DbiModuleDescriptorBuilderEED2Ev.exit.i: ; preds = %
   %i.pm = load i64, ptr %i.mi, align 8, !tbaa !31
   call void @_ZN4llvm3pdb26DbiModuleDescriptorBuilder14setObjFileNameENS_9StringRefE(ptr noundef nonnull align 8 dereferenceable(256) %.pre.i.i22, ptr %i.pl, i64 %i.pm) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %73) #22
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %i.ml, i8 0, i64 22, i1 false), !alias.scope !867
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(26) %i.ml, i8 0, i64 22, i1 false), !alias.scope !867
   store i16 -1, ptr %73, align 2, !alias.scope !867
   store i32 -1, ptr %i.mm, align 2, !alias.scope !867
   store i16 -1, ptr %i.mn, align 2, !alias.scope !867
@@ -560,7 +560,7 @@ _ZNK3lld4coff17COFFLinkerContext16getOutputSectionEPKNS0_5ChunkE.exit.i.i: ; pre
   br label %.split.i.i
 
 .thread15.i.i:                                    ; preds = %_ZNK3lld4coff5Chunk7getSizeEv.exit.i
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %i.nj, i8 0, i64 22, i1 false), !alias.scope !897
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(26) %i.nj, i8 0, i64 22, i1 false), !alias.scope !897
   store i16 -1, ptr %80, align 2, !alias.scope !897
   store i32 -1, ptr %i.nk, align 2, !alias.scope !897
   br label %bb.bt
@@ -963,7 +963,7 @@ _ZN12_GLOBAL__N_19PDBLinker28addCommonLinkerModuleSymbolsEN4llvm9StringRefERNS1_
 ._crit_edge103.i:                                 ; preds = %._crit_edge.i47, %_ZN12_GLOBAL__N_19PDBLinker28addCommonLinkerModuleSymbolsEN4llvm9StringRefERNS1_3pdb26DbiModuleDescriptorBuilderE.exit.i
   call void @llvm.lifetime.start.p0(ptr nonnull %57) #22
   %i.afz = getelementptr inbounds nuw i8, ptr %57, i64 2
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %i.afz, i8 0, i64 22, i1 false), !alias.scope !908
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(26) %i.afz, i8 0, i64 22, i1 false), !alias.scope !908
   store i16 -1, ptr %57, align 2, !alias.scope !908
   %i.aga = getelementptr inbounds nuw i8, ptr %57, i64 8
   store i32 -1, ptr %i.aga, align 2, !alias.scope !908
