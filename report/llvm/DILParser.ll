@@ -204,28 +204,28 @@ _ZN12lldb_private3dil9DILParser8CurTokenEv.exit2: ; preds = %._crit_edge.i.i.i.i
   %i.br = call noalias noundef nonnull dereferenceable(32) ptr @_Znwm(i64 noundef 32) #23, !noalias !56 ; 6 uses
   %i.bs = load i64, ptr %4, align 8, !tbaa !98, !noalias !56
   switch i32 %i.bq, label %bb.i [
-    i32 24, label %_ZNSt10unique_ptrIN12lldb_private3dil7ASTNodeESt14default_deleteIS2_EED2Ev.exit
-    i32 0, label %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit6.a
-    i32 15, label %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit9
+    i32 24, label %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit6.a
+    i32 0, label %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit9
+    i32 15, label %_ZNSt10unique_ptrIN12lldb_private3dil7ASTNodeESt14default_deleteIS2_EED2Ev.exit
     i32 19, label %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit12
   ]
 
 _ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit6.a: ; preds = %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2
-  br label %_ZNSt10unique_ptrIN12lldb_private3dil7ASTNodeESt14default_deleteIS2_EED2Ev.exit
-
-_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit9: ; preds = %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2
   store ptr null, ptr %4, align 8, !tbaa !98, !noalias !346
   br label %_ZNSt10unique_ptrIN12lldb_private3dil7ASTNodeESt14default_deleteIS2_EED2Ev.exit
 
-_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit12: ; preds = %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2
+_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit9: ; preds = %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2
   store ptr null, ptr %4, align 8, !tbaa !98, !noalias !347
+  br label %_ZNSt10unique_ptrIN12lldb_private3dil7ASTNodeESt14default_deleteIS2_EED2Ev.exit
+
+_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit12: ; preds = %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2
   br label %_ZNSt10unique_ptrIN12lldb_private3dil7ASTNodeESt14default_deleteIS2_EED2Ev.exit
 
 bb.i:                                             ; preds = %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2
   unreachable
 
 _ZNSt10unique_ptrIN12lldb_private3dil7ASTNodeESt14default_deleteIS2_EED2Ev.exit: ; preds = %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit12, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit9, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit6.a
-  %.sink = phi i32 [ 3, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit12 ], [ 2, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit9 ], [ 0, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit6.a ], [ 1, %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2 ]
+  %.sink = phi i32 [ 3, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit12 ], [ 1, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit6.a ], [ 0, %_ZNSt10unique_ptrIN12lldb_private3dil11UnaryOpNodeESt14default_deleteIS2_EED2Ev.exit9 ], [ 2, %_ZN12lldb_private3dil9DILParser8CurTokenEv.exit2 ]
   %i.bt = getelementptr inbounds nuw i8, ptr %i.br, i64 8
   store i32 %i.bd, ptr %i.bt, align 8, !tbaa !117, !noalias !56
   %i.bu = getelementptr inbounds nuw i8, ptr %i.br, i64 12

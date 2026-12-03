@@ -205,7 +205,7 @@ bb.p:                                             ; preds = %bb.p, %.lr.ph177.ne
   %i.mb = getelementptr inbounds nuw i8, ptr %gep185, i64 16
   %i.mc = load <4 x float>, ptr %i.mb, align 16, !noalias !1568
   %i.md = call noundef <4 x float> @llvm.x86.sse.max.ps(<4 x float> %.sroa.6.0174, <4 x float> %i.mc)
-  %i.me = add nuw nsw i64 %.0.i11176, 1           ; 2 uses
+  %i.me = add nuw i64 %.0.i11176, 1               ; 2 uses
   %gep183.1 = getelementptr [16 x i8], ptr %invariant.gep182, i64 %i.me
   %i.mf = load i32, ptr %gep183.1, align 4
   %i.mg = zext i32 %i.mf to i64
@@ -216,7 +216,7 @@ bb.p:                                             ; preds = %bb.p, %.lr.ph177.ne
   %i.mk = getelementptr inbounds nuw i8, ptr %gep185.1, i64 16
   %i.ml = load <4 x float>, ptr %i.mk, align 16, !noalias !1568
   %i.mm = call noundef <4 x float> @llvm.x86.sse.max.ps(<4 x float> %i.md, <4 x float> %i.ml) ; 3 uses
-  %i.mn = add nuw nsw i64 %.0.i11176, 2           ; 2 uses
+  %i.mn = add nuw i64 %.0.i11176, 2               ; 2 uses
   %niter240.next.1 = add i64 %niter240, 2         ; 2 uses
   %niter240.ncmp.1 = icmp eq i64 %niter240.next.1, %unroll_iter239
   br i1 %niter240.ncmp.1, label %._crit_edge178.loopexit.unr-lcssa, label %bb.p, !llvm.loop !31
