@@ -205,11 +205,11 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f
   %i.ao = getelementptr inbounds nuw i8, ptr %i.ai, i64 48 ; 2 uses
-  %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !73, !noalias !694 ; 2 uses
+  %i.ap = load ptr, ptr %i.ao, align 8, !tbaa !73, !noalias !694 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
   %i.aq = getelementptr inbounds nuw i8, ptr %i.ai, i64 56 ; 2 uses
   store i64 0, ptr %i.a, align 8, !tbaa !103
-  %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !203 ; 2 uses
+  %i.ar = load ptr, ptr %i.aq, align 8, !tbaa !203 ; 3 uses
   %.not39 = icmp eq ptr %i.ar, %i.ap
   br i1 %.not39, label %._crit_edge38, label %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph
 
@@ -224,10 +224,12 @@ _ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14defau
   br label %_ZNK4LIEF2PE16ResourcesManager13get_node_typeENS1_4TYPEE.exit.thread
 
 _ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit: ; preds = %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph, %bb.s
-  %i.av = phi ptr [ %i.ar, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph ], [ %i.ep, %bb.s ]
-  %i.aw = phi ptr [ %i.ap, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph ], [ %5, %bb.s ]
+  %.pre4651 = phi ptr [ %i.ap, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph ], [ %.pre4652, %bb.s ] ; 2 uses
+  %.pre4548 = phi ptr [ %i.ar, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph ], [ %.pre4549, %bb.s ] ; 2 uses
+  %i.av = phi ptr [ %i.ap, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph ], [ %5, %bb.s ] ; 2 uses
+  %i.aw = phi ptr [ %i.ar, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph ], [ %i.ep, %bb.s ]
   %storemerge37 = phi i64 [ 0, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit.lr.ph ], [ %i.er, %bb.s ] ; 3 uses
-  %i.ax = getelementptr inbounds [8 x i8], ptr %i.aw, i64 %storemerge37
+  %i.ax = getelementptr inbounds [8 x i8], ptr %i.av, i64 %storemerge37
   %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !74 ; 4 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 8
   %i.ba = load i32, ptr %i.az, align 8, !tbaa !94
@@ -248,12 +250,15 @@ bb.i:                                             ; preds = %_ZN4LIEF12ref_itera
 
 ._crit_edge.loopexit:                             ; preds = %bb.r
   %.pre44.pre = load i64, ptr %i.a, align 8, !tbaa !103
+  %.pre45.pre = load ptr, ptr %i.aq, align 8, !tbaa !203
+  %.pre46.pre = load ptr, ptr %i.ao, align 8, !tbaa !204
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.i
+  %.pre46 = phi ptr [ %.pre46.pre, %._crit_edge.loopexit ], [ %.pre4651, %bb.i ] ; 2 uses
+  %.pre45 = phi ptr [ %.pre45.pre, %._crit_edge.loopexit ], [ %.pre4548, %bb.i ] ; 2 uses
   %.pre44 = phi i64 [ %.pre44.pre, %._crit_edge.loopexit ], [ %storemerge37, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #25
-  %.pre45 = load ptr, ptr %i.aq, align 8, !tbaa !203
   br label %bb.s
 
 _ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit22: ; preds = %bb.i, %bb.r
@@ -502,11 +507,13 @@ bb.r:                                             ; preds = %_ZNSt6vectorISt10un
   br i1 %i.eo, label %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit22, label %._crit_edge.loopexit, !llvm.loop !690
 
 bb.s:                                             ; preds = %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit, %._crit_edge
-  %i.ep = phi ptr [ %i.av, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit ], [ %.pre45, %._crit_edge ] ; 2 uses
+  %.pre4652 = phi ptr [ %.pre4651, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit ], [ %.pre46, %._crit_edge ]
+  %.pre4549 = phi ptr [ %.pre4548, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit ], [ %.pre45, %._crit_edge ]
+  %5 = phi ptr [ %i.av, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit ], [ %.pre46, %._crit_edge ] ; 2 uses
+  %i.ep = phi ptr [ %i.aw, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit ], [ %.pre45, %._crit_edge ] ; 2 uses
   %i.eq = phi i64 [ %storemerge37, %_ZN4LIEF12ref_iteratorIRKSt6vectorISt10unique_ptrINS_2PE12ResourceNodeESt14default_deleteIS4_EESaIS7_EEPS4_N9__gnu_cxx17__normal_iteratorIPKS7_S9_EEEixEm.exit ], [ %.pre44, %._crit_edge ]
   %i.er = add i64 %i.eq, 1                        ; 3 uses
   store i64 %i.er, ptr %i.a, align 8, !tbaa !103
-  %5 = load ptr, ptr %i.ao, align 8, !tbaa !204   ; 2 uses
   %i.es = ptrtoint ptr %i.ep to i64
   %i.et = ptrtoint ptr %5 to i64
   %i.eu = sub i64 %i.es, %i.et

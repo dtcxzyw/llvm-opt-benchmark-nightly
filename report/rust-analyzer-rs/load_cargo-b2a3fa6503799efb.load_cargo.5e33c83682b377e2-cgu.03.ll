@@ -202,6 +202,8 @@ _RNvXsC_NtCsbSS6DM8SDEO_5alloc6stringNtCsJo5RpJFzwk_14proc_macro_api14ProtocolFo
   call void @llvm.lifetime.end.p0(ptr nonnull %i.s), !noalias !88
   %.pr.i.i.i = load i64, ptr %i.w, align 8, !noalias !88
   %i.en = icmp eq i64 %.pr.i.i.i, -1
+  %.pre.i.i.i = load ptr, ptr %i.dm, align 8, !noalias !88
+  %.pre79.i.i.i = load i64, ptr %i.dn, align 8, !noalias !88
   br label %bb.ad
 
 bb.ac:                                            ; preds = %bb.x
@@ -209,9 +211,9 @@ bb.ac:                                            ; preds = %bb.x
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac, %_RNvXsC_NtCsbSS6DM8SDEO_5alloc6stringNtCsJo5RpJFzwk_14proc_macro_api14ProtocolFormatNtB5_12SpecToString14spec_to_stringCs85r3Sry2XhC_10load_cargo.exit.i.i.i
+  %5 = phi i64 [ %.pre79.i.i.i, %_RNvXsC_NtCsbSS6DM8SDEO_5alloc6stringNtCsJo5RpJFzwk_14proc_macro_api14ProtocolFormatNtB5_12SpecToString14spec_to_stringCs85r3Sry2XhC_10load_cargo.exit.i.i.i ], [ undef, %bb.ac ]
+  %6 = phi ptr [ %.pre.i.i.i, %_RNvXsC_NtCsbSS6DM8SDEO_5alloc6stringNtCsJo5RpJFzwk_14proc_macro_api14ProtocolFormatNtB5_12SpecToString14spec_to_stringCs85r3Sry2XhC_10load_cargo.exit.i.i.i ], [ undef, %bb.ac ]
   %.not22.i.i.i = phi i1 [ %i.en, %_RNvXsC_NtCsbSS6DM8SDEO_5alloc6stringNtCsJo5RpJFzwk_14proc_macro_api14ProtocolFormatNtB5_12SpecToString14spec_to_stringCs85r3Sry2XhC_10load_cargo.exit.i.i.i ], [ true, %bb.ac ]
-  %5 = load ptr, ptr %i.dm, align 8, !noalias !88, !nonnull !5
-  %6 = load i64, ptr %i.dn, align 8, !noalias !88
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !92
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !93
   invoke void @_RINvMsi_NtCscAsMj0W7j8b_3std7processNtB6_7Command3newRNtCs9R0CJ7nmiec_5paths7AbsPathECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull sret([200 x i8]) align 8 captures(none) dereferenceable(200) %i.o, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %1, i64 noundef %2)
@@ -263,7 +265,7 @@ bb.ai:                                            ; preds = %bb.aj, %bb.ag
           to label %bb.ak unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !96
 
 bb.aj:                                            ; preds = %bb.ah
-  %i.eu = invoke noundef nonnull align 8 ptr @_RINvMsi_NtCscAsMj0W7j8b_3std7processNtB6_7Command3argReECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(200) %i.o, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %5, i64 noundef %6)
+  %i.eu = invoke noundef nonnull align 8 ptr @_RINvMsi_NtCscAsMj0W7j8b_3std7processNtB6_7Command3argReECs85r3Sry2XhC_10load_cargo(ptr noalias nofree noundef nonnull align 8 dereferenceable(200) %i.o, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %5)
           to label %bb.ai unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !96 ; 0 uses
 
 bb.ak:                                            ; preds = %bb.ai

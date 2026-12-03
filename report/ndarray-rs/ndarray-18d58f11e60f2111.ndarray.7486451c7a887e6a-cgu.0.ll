@@ -205,7 +205,7 @@ _RINvXs2J_NtNtCsf3Ta7LF998c_4core5slice4iterINtB7_4IterjENtNtNtNtBb_4iter6traits
 define void @_RNvXsg_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtNtB7_3dim3DimNtB5_9IxDynImplENtNtB7_11remove_axis10RemoveAxis11remove_axis(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([40 x i8]) align 8 captures(none) dereferenceable(40) %0, ptr noalias nofree noundef readonly align 8 captures(none) dereferenceable(40) %1, i64 noundef %2) unnamed_addr #3 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 5 uses
-  %i.b = alloca [40 x i8], align 8                ; 15 uses
+  %i.b = alloca [40 x i8], align 8                ; 14 uses
   %.sroa.10.sroa.7.i = alloca [24 x i8], align 8  ; 5 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !230)
   %i.c = load i32, ptr %1, align 8, !range !9, !alias.scope !230, !noundef !5
@@ -287,7 +287,7 @@ bb.k:                                             ; preds = %bb.h
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, i8 0, i64 32, i1 false), !noalias !236
   %i.v = shl nuw nsw i64 %i.j, 3
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 8 %i.a, ptr nonnull readonly align 8 %.sroa.018.0.i, i64 %i.v, i1 false), !noalias !237
-  %i.w = trunc nuw nsw i64 %i.j to i32
+  %i.w = trunc nuw nsw i64 %i.j to i32            ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   store i32 %i.w, ptr %i.x, align 4, !alias.scope !232, !noalias !231
   %i.y = getelementptr inbounds nuw i8, ptr %i.b, i64 8
@@ -295,6 +295,7 @@ bb.k:                                             ; preds = %bb.h
   br label %_RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9copy_fromB9_.exit.i
 
 _RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9copy_fromB9_.exit.i: ; preds = %bb.k, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecjE16into_boxed_sliceCsa0fWqW2HhWg_7ndarray.exit.i.i
+  %.sroa.7.0.copyload647.i = phi i32 [ %i.w, %bb.k ], [ undef, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecjE16into_boxed_sliceCsa0fWqW2HhWg_7ndarray.exit.i.i ]
   %.sink.i.i = phi i32 [ 0, %bb.k ], [ 1, %_RNvMs_NtCsgCecv3eZDcN_5alloc3vecINtB4_3VecjE16into_boxed_sliceCsa0fWqW2HhWg_7ndarray.exit.i.i ] ; 2 uses
   store i32 %.sink.i.i, ptr %i.b, align 8, !alias.scope !232, !noalias !231
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
@@ -303,7 +304,7 @@ _RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9cop
 
 .lr.ph.i:                                         ; preds = %_RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9copy_fromB9_.exit.i
   %i.aa = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %i.ab = getelementptr inbounds nuw i8, ptr %i.b, i64 4
+  %i.ab = getelementptr inbounds nuw i8, ptr %i.b, i64 4 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 3 uses
   br label %bb.m
 
@@ -313,12 +314,12 @@ bb.l:                                             ; preds = %._crit_edge44.i
 
 ._crit_edge.loopexit.i:                           ; preds = %bb.p
   %.sroa.03.0.copyload4.pre.i = load i32, ptr %i.b, align 8, !noalias !231
+  %.sroa.7.0.copyload6.pre.i = load i32, ptr %i.ab, align 4, !noalias !231
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %_RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9copy_fromB9_.exit.i
-  %.sroa.03.0.copyload4.i.a = phi i32 [ %.sroa.03.0.copyload4.pre.i, %._crit_edge.loopexit.i ], [ %.sink.i.i, %_RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9copy_fromB9_.exit.i ]
-  %.sroa.7.0..sroa_idx5.i = getelementptr inbounds nuw i8, ptr %i.b, i64 4
-  %.sroa.7.0.copyload6.i = load i32, ptr %.sroa.7.0..sroa_idx5.i, align 4, !noalias !231
+  %.sroa.03.0.copyload4.i.a = phi i32 [ %.sroa.7.0.copyload6.pre.i, %._crit_edge.loopexit.i ], [ %.sroa.7.0.copyload647.i, %_RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9copy_fromB9_.exit.i ]
+  %.sroa.03.0.copyload4.i = phi i32 [ %.sroa.03.0.copyload4.pre.i, %._crit_edge.loopexit.i ], [ %.sink.i.i, %_RNvMs1_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplINtB5_9IxDynReprjE9copy_fromB9_.exit.i ]
   %.sroa.10.0..sroa_idx7.i = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %.sroa.10.sroa.0.0.copyload9.i = load i64, ptr %.sroa.10.0..sroa_idx7.i, align 8, !noalias !231
   %.sroa.10.sroa.7.0..sroa.10.0..sroa_idx7.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
@@ -375,8 +376,8 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtNtCsa0fWqW2HhWg_7ndarray9dimension1
 
 _RNvMs8_NtNtCsa0fWqW2HhWg_7ndarray9dimension12dynindeximplNtB5_9IxDynImpl6remove.exit: ; preds = %bb.c, %bb.d, %bb.f, %._crit_edge.i
   %.sroa.10.sroa.0.0.i = phi i64 [ %.sroa.10.sroa.0.0.copyload9.i, %._crit_edge.i ], [ 0, %bb.c ], [ 0, %bb.d ], [ %i.o, %bb.f ]
-  %.sroa.7.0.i = phi i32 [ %.sroa.7.0.copyload6.i, %._crit_edge.i ], [ 0, %bb.c ], [ 0, %bb.d ], [ 1, %bb.f ]
-  %.sroa.03.0.i = phi i32 [ %.sroa.03.0.copyload4.i.a, %._crit_edge.i ], [ 0, %bb.c ], [ 0, %bb.d ], [ 0, %bb.f ]
+  %.sroa.7.0.i = phi i32 [ %.sroa.03.0.copyload4.i.a, %._crit_edge.i ], [ 0, %bb.c ], [ 0, %bb.d ], [ 1, %bb.f ]
+  %.sroa.03.0.i = phi i32 [ %.sroa.03.0.copyload4.i, %._crit_edge.i ], [ 0, %bb.c ], [ 0, %bb.d ], [ 0, %bb.f ]
   store i32 %.sroa.03.0.i, ptr %0, align 8
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 4
   store i32 %.sroa.7.0.i, ptr %.sroa.4.0..sroa_idx, align 4

@@ -202,7 +202,7 @@ _ZL9schubfachim.exit:                             ; preds = %bb.i, %bb.k, %bb.l
   %i.ey = shl nuw nsw i16 %i.ex, 1
   %i.ez = zext nneg i16 %i.ey to i64
   %i.fa = getelementptr inbounds nuw i8, ptr @_ZL11kDigitTable, i64 %i.ez
-  %i.fb = load i16, ptr %i.fa, align 2
+  %i.fb = load i16, ptr %i.fa, align 2            ; 2 uses
   store i16 %i.fb, ptr %i.ew, align 4
   %i.fc = getelementptr inbounds i8, ptr %.01823.i, i64 -2
   %i.fd = urem i16 %.lhs.trunc.i, 100
@@ -213,11 +213,16 @@ _ZL9schubfachim.exit:                             ; preds = %bb.i, %bb.k, %bb.l
   store i16 %i.fh, ptr %i.fc, align 2
   %i.fi = udiv i64 %.01922.i, 10000               ; 2 uses
   %i.fj = icmp samesign ugt i64 %.01922.i, 99999999
-  br i1 %i.fj, label %.lr.ph.i, label %._crit_edge.i78, !llvm.loop !11
+  br i1 %i.fj, label %.lr.ph.i, label %._crit_edge.i78.loopexit, !llvm.loop !11
 
-._crit_edge.i78:                                  ; preds = %.lr.ph.i, %_ZL9schubfachim.exit
-  %.019.lcssa.i = phi i64 [ %.sroa.0.2.i, %_ZL9schubfachim.exit ], [ %i.fi, %.lr.ph.i ] ; 2 uses
-  %.018.lcssa.i = phi ptr [ %i.et, %_ZL9schubfachim.exit ], [ %i.ew, %.lr.ph.i ] ; 2 uses
+._crit_edge.i78.loopexit:                         ; preds = %.lr.ph.i
+  %2 = trunc i16 %i.fb to i8
+  br label %._crit_edge.i78
+
+._crit_edge.i78:                                  ; preds = %._crit_edge.i78.loopexit, %_ZL9schubfachim.exit
+  %3 = phi i8 [ undef, %_ZL9schubfachim.exit ], [ %2, %._crit_edge.i78.loopexit ]
+  %.019.lcssa.i = phi i64 [ %.sroa.0.2.i, %_ZL9schubfachim.exit ], [ %i.fi, %._crit_edge.i78.loopexit ] ; 2 uses
+  %.018.lcssa.i = phi ptr [ %i.et, %_ZL9schubfachim.exit ], [ %i.ew, %._crit_edge.i78.loopexit ] ; 2 uses
   %i.fk = trunc nuw nsw i64 %.019.lcssa.i to i32  ; 2 uses
   %i.fl = icmp samesign ugt i64 %.019.lcssa.i, 9
   br i1 %i.fl, label %.lr.ph28.i, label %._crit_edge29.i
@@ -230,27 +235,33 @@ _ZL9schubfachim.exit:                             ; preds = %bb.i, %bb.k, %bb.l
   %i.fo = shl nuw nsw i32 %i.fn, 1
   %i.fp = zext nneg i32 %i.fo to i64
   %i.fq = getelementptr inbounds nuw i8, ptr @_ZL11kDigitTable, i64 %i.fp
-  %i.fr = load i16, ptr %i.fq, align 2
+  %i.fr = load i16, ptr %i.fq, align 2            ; 2 uses
   store i16 %i.fr, ptr %i.fm, align 1
   %i.fs = udiv i32 %.026.i, 100                   ; 2 uses
   %i.ft = icmp ugt i32 %.026.i, 999
-  br i1 %i.ft, label %.lr.ph28.i, label %._crit_edge29.i, !llvm.loop !12
+  br i1 %i.ft, label %.lr.ph28.i, label %._crit_edge29.i.loopexit, !llvm.loop !12
 
-._crit_edge29.i:                                  ; preds = %.lr.ph28.i, %._crit_edge.i78
-  %.1.lcssa.i = phi ptr [ %.018.lcssa.i, %._crit_edge.i78 ], [ %i.fm, %.lr.ph28.i ] ; 2 uses
-  %.0.lcssa.i = phi i32 [ %i.fk, %._crit_edge.i78 ], [ %i.fs, %.lr.ph28.i ] ; 2 uses
+._crit_edge29.i.loopexit:                         ; preds = %.lr.ph28.i
+  %4 = trunc i16 %i.fr to i8
+  br label %._crit_edge29.i
+
+._crit_edge29.i:                                  ; preds = %._crit_edge29.i.loopexit, %._crit_edge.i78
+  %5 = phi i8 [ %3, %._crit_edge.i78 ], [ %4, %._crit_edge29.i.loopexit ]
+  %.1.lcssa.i = phi ptr [ %.018.lcssa.i, %._crit_edge.i78 ], [ %i.fm, %._crit_edge29.i.loopexit ] ; 2 uses
+  %.0.lcssa.i = phi i32 [ %i.fk, %._crit_edge.i78 ], [ %i.fs, %._crit_edge29.i.loopexit ] ; 2 uses
   %.not.i79 = icmp eq i32 %.0.lcssa.i, 0
   br i1 %.not.i79, label %_ZL16printunsignedrevPcm.exit, label %bb.m
 
 bb.m:                                             ; preds = %._crit_edge29.i
   %i.fu = trunc nuw nsw i32 %.0.lcssa.i to i8
-  %i.fv = or disjoint i8 %i.fu, 48
+  %i.fv = or disjoint i8 %i.fu, 48                ; 2 uses
   %i.fw = getelementptr inbounds i8, ptr %.1.lcssa.i, i64 -1 ; 2 uses
   store i8 %i.fv, ptr %i.fw, align 1, !tbaa !9
   br label %_ZL16printunsignedrevPcm.exit
 
 _ZL16printunsignedrevPcm.exit:                    ; preds = %._crit_edge29.i, %bb.m
-  %.2.i = phi ptr [ %i.fw, %bb.m ], [ %.1.lcssa.i, %._crit_edge29.i ] ; 8 uses
+  %6 = phi i8 [ %i.fv, %bb.m ], [ %5, %._crit_edge29.i ]
+  %.2.i = phi ptr [ %i.fw, %bb.m ], [ %.1.lcssa.i, %._crit_edge29.i ] ; 7 uses
   %i.fx = ptrtoint ptr %i.et to i64
   %i.fy = ptrtoint ptr %.2.i to i64
   %i.fz = sub i64 %i.fx, %i.fy                    ; 5 uses
@@ -331,8 +342,7 @@ bb.v:                                             ; preds = %bb.s
   br label %_Z8trimzeroPc.exit
 
 bb.w:                                             ; preds = %_ZL16printunsignedrevPcm.exit
-  %2 = load i8, ptr %.2.i, align 1, !tbaa !9
-  store i8 %2, ptr %i.p, align 1, !tbaa !9
+  store i8 %6, ptr %i.p, align 1, !tbaa !9
   %i.hg = getelementptr inbounds nuw i8, ptr %i.p, i64 1
   store i8 46, ptr %i.hg, align 1, !tbaa !9
   %i.hh = getelementptr inbounds nuw i8, ptr %i.p, i64 2

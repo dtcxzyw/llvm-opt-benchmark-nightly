@@ -204,7 +204,7 @@ bb.a:
   %.sroa.3.sroa.5.i.sroa.5 = alloca [16 x i8], align 8 ; 7 uses
   %.sroa.569.i = alloca [24 x i8], align 8        ; 6 uses
   %i.aa = alloca [72 x i8], align 8               ; 11 uses
-  %i.ab = alloca [40 x i8], align 8               ; 17 uses
+  %i.ab = alloca [40 x i8], align 8               ; 16 uses
   %i.ac = alloca [32 x i8], align 8               ; 4 uses
   %.sroa.22.sroa.5 = alloca [40 x i8], align 8    ; 6 uses
   %.sroa.26 = alloca [176 x i8], align 8          ; 2 uses
@@ -586,7 +586,7 @@ bb.aa:                                            ; preds = %bb.y
   %.sroa.3.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 8
   %.sroa.3.sroa.0.0.copyload.i = load i64, ptr %.sroa.3.0..sroa_idx.i, align 8, !noalias !1419 ; 3 uses
   %.sroa.3.sroa.3.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 16
-  %.sroa.3.sroa.3.0.copyload.i = load ptr, ptr %.sroa.3.sroa.3.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !1419 ; 2 uses
+  %.sroa.3.sroa.3.0.copyload.i = load ptr, ptr %.sroa.3.sroa.3.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !1419 ; 4 uses
   %.sroa.3.sroa.5.0..sroa.3.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 24
   %.sroa.3.sroa.5.i.sroa.0.0.copyload = load i64, ptr %.sroa.3.sroa.5.0..sroa.3.0..sroa_idx.sroa_idx.i, align 8, !noalias !1419 ; 2 uses
   %.sroa.3.sroa.5.i.sroa.5.0..sroa.3.sroa.5.0..sroa.3.0..sroa_idx.sroa_idx.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.aa, i64 32
@@ -840,8 +840,8 @@ bb.au:                                            ; preds = %_RINvNtCsbvkFyIu7lg
   br label %bb.ce
 
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtCs4j34XAPZOn0_4http6header5value11HeaderValueECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i: ; preds = %bb.v, %bb.w, %bb.ac, %bb.cc, %bb.be
-  %i.gc = phi ptr [ %i.gv, %bb.cc ], [ %i.gv, %bb.be ], [ %i.eg, %bb.ac ], [ %i.eg, %bb.v ], [ %i.eg, %bb.w ]
-  %i.gd = phi ptr [ %i.gw, %bb.cc ], [ %i.gw, %bb.be ], [ %i.eh, %bb.ac ], [ %i.eh, %bb.v ], [ %i.eh, %bb.w ]
+  %i.gc = phi ptr [ %4, %bb.cc ], [ %4, %bb.be ], [ %i.eg, %bb.ac ], [ %i.eg, %bb.v ], [ %i.eg, %bb.w ]
+  %i.gd = phi ptr [ %i.gv, %bb.cc ], [ %i.gv, %bb.be ], [ %i.eh, %bb.ac ], [ %i.eh, %bb.v ], [ %i.eh, %bb.w ]
   %.pn29.pn.i = phi { ptr, i32 } [ %.pn26.pn.i, %bb.cc ], [ %.pn26.pn.i, %bb.be ], [ %i.eo, %bb.ac ], [ %i.ec, %bb.v ], [ %i.ec, %bb.w ]
   %i.ge = getelementptr inbounds nuw i8, ptr %1, i64 505
   store i8 0, ptr %i.ge, align 1, !noalias !1419
@@ -859,6 +859,7 @@ bb.av:                                            ; preds = %bb.aw
 bb.aw:                                            ; preds = %bb.ar, %bb.r
   %i.gg = phi ptr [ %i.dc, %bb.r ], [ %i.eg, %bb.ar ] ; 5 uses
   %i.gh = phi ptr [ %i.db, %bb.r ], [ %i.eh, %bb.ar ] ; 4 uses
+  %3 = phi ptr [ undef, %bb.r ], [ %.sroa.3.sroa.3.0.copyload.i, %bb.ar ] ; 3 uses
   %i.gi = phi ptr [ undef, %bb.r ], [ %i.et, %bb.ar ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p), !noalias !1419
   %i.gj = getelementptr inbounds nuw i8, ptr %1, i64 512 ; 5 uses
@@ -932,9 +933,10 @@ bb.bd:                                            ; preds = %bb.bb, %bb.ca
   br label %bb.ce
 
 bb.be:                                            ; preds = %bb.as, %bb.av, %bb.ba, %bb.cb, %bb.bc
-  %i.gv = phi ptr [ %i.hd, %bb.bc ], [ %i.hd, %bb.cb ], [ %i.gg, %bb.ba ], [ %i.gg, %bb.av ], [ %i.eg, %bb.as ] ; 2 uses
-  %i.gw = phi ptr [ %i.he, %bb.bc ], [ %i.he, %bb.cb ], [ %i.gh, %bb.ba ], [ %i.gh, %bb.av ], [ %i.eh, %bb.as ] ; 2 uses
-  %i.gx = phi ptr [ %i.hg, %bb.bc ], [ %i.hg, %bb.cb ], [ %i.gi, %bb.ba ], [ %i.gi, %bb.av ], [ %i.et, %bb.as ]
+  %4 = phi ptr [ %5, %bb.bc ], [ %5, %bb.cb ], [ %i.gg, %bb.ba ], [ %i.gg, %bb.av ], [ %i.eg, %bb.as ] ; 2 uses
+  %i.gv = phi ptr [ %i.hd, %bb.bc ], [ %i.hd, %bb.cb ], [ %i.gh, %bb.ba ], [ %i.gh, %bb.av ], [ %i.eh, %bb.as ] ; 2 uses
+  %i.gw = phi ptr [ %i.hg, %bb.bc ], [ %i.hg, %bb.cb ], [ %3, %bb.ba ], [ %3, %bb.av ], [ %.sroa.3.sroa.3.0.copyload.i, %bb.as ]
+  %i.gx = phi ptr [ %i.hf, %bb.bc ], [ %i.hf, %bb.cb ], [ %i.gi, %bb.ba ], [ %i.gi, %bb.av ], [ %i.et, %bb.as ]
   %.pn26.pn.i = phi { ptr, i32 } [ %eh.lpad-body56.i, %bb.bc ], [ %eh.lpad-body56.i, %bb.cb ], [ %i.gm, %bb.ba ], [ %i.gf, %bb.av ], [ %.pn16.i, %bb.as ] ; 2 uses
   %i.gy = getelementptr inbounds nuw i8, ptr %1, i64 504
   store i8 0, ptr %i.gy, align 8, !noalias !1419
@@ -950,12 +952,13 @@ bb.bf:                                            ; preds = %bb.bk, %bb.bj
   br label %.body55.i
 
 .body55.i:                                        ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i, %bb.bf
-  %i.hd = phi ptr [ %i.dc, %bb.bf ], [ %i.ho, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
-  %i.he = phi ptr [ %i.db, %bb.bf ], [ %i.hp, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
-  %i.hf = phi ptr [ %i.hh, %bb.bf ], [ %i.hr, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ]
-  %i.hg = phi ptr [ undef, %bb.bf ], [ %i.hs, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
+  %5 = phi ptr [ %i.dc, %bb.bf ], [ %i.ho, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
+  %i.hd = phi ptr [ %i.db, %bb.bf ], [ %i.hp, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
+  %i.he = phi ptr [ %i.hh, %bb.bf ], [ %i.hr, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ]
+  %i.hf = phi ptr [ undef, %bb.bf ], [ %i.hs, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
+  %i.hg = phi ptr [ undef, %bb.bf ], [ %7, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
   %eh.lpad-body56.i = phi { ptr, i32 } [ %i.hc, %bb.bf ], [ %.pn4.pn.i.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtCs9Ct3XQYJhun_5bytes5bytes5BytesECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i.i ] ; 2 uses
-  invoke fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNCINvMNtNtCsgO6CtM78C4N_7reqwest10async_impl8responseNtBM_8Response4jsonNtNtCsgO8S5jLFugx_23deltalake_catalog_unity6models16GetTableResponseE0EB1U_(ptr noundef nonnull align 8 %i.hf) #20
+  invoke fastcc void @_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNCINvMNtNtCsgO6CtM78C4N_7reqwest10async_impl8responseNtBM_8Response4jsonNtNtCsgO8S5jLFugx_23deltalake_catalog_unity6models16GetTableResponseE0EB1U_(ptr noundef nonnull align 8 %i.he) #20
           to label %bb.bc unwind label %bb.at, !noalias !1420
 
 bb.bg:                                            ; preds = %bb.p
@@ -984,6 +987,7 @@ bb.bi:                                            ; preds = %bb.bg, %.thread.i
   %i.hk = phi ptr [ %.sroa.8118.0..sroa_idx.i, %.thread.i ], [ %.phi.trans.insert.i, %bb.bg ]
   %i.hl = phi ptr [ %i.gj, %.thread.i ], [ %i.hh, %bb.bg ] ; 2 uses
   %i.hm = phi ptr [ %i.gi, %.thread.i ], [ undef, %bb.bg ]
+  %6 = phi ptr [ %3, %.thread.i ], [ undef, %bb.bg ]
   %i.hn = getelementptr inbounds nuw i8, ptr %1, i64 648
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(136) %i.hn, ptr noundef nonnull align 8 dereferenceable(136) %i.hl, i64 136, i1 false), !noalias !1429
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !noalias !1429
@@ -1011,6 +1015,7 @@ bb.bl:                                            ; preds = %bb.bi, %bb.bh
   %i.hq = phi ptr [ %i.hk, %bb.bi ], [ %.phi.trans.insert.i, %bb.bh ] ; 4 uses
   %i.hr = phi ptr [ %i.hl, %bb.bi ], [ %i.hh, %bb.bh ]
   %i.hs = phi ptr [ %i.hm, %bb.bi ], [ undef, %bb.bh ]
+  %7 = phi ptr [ %6, %bb.bi ], [ undef, %bb.bh ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !1429
   %i.ht = getelementptr inbounds nuw i8, ptr %1, i64 648 ; 3 uses
   invoke fastcc void @_RNCNvMNtNtCsgO6CtM78C4N_7reqwest10async_impl8responseNtB4_8Response5bytes0CsgO8S5jLFugx_23deltalake_catalog_unity(ptr noalias noundef align 8 captures(address) dereferenceable(40) %i.j, ptr noundef nonnull align 8 %i.ht, ptr noalias noundef nonnull align 8 dereferenceable(32) %2)
@@ -1193,11 +1198,9 @@ bb.cc:                                            ; preds = %bb.be
   %i.iw = getelementptr inbounds nuw i8, ptr %i.gx, i64 32
   %i.ix = load ptr, ptr %i.iw, align 8, !noalias !1449, !nonnull !9, !noundef !9
   %i.iy = getelementptr inbounds nuw i8, ptr %i.ab, i64 24
-  %3 = getelementptr inbounds nuw i8, ptr %i.ab, i64 8
-  %4 = load ptr, ptr %3, align 8, !alias.scope !1450, !noalias !1419, !noundef !9
   %i.iz = getelementptr inbounds nuw i8, ptr %i.ab, i64 16
   %i.ja = load i64, ptr %i.iz, align 8, !alias.scope !1450, !noalias !1419, !noundef !9
-  invoke void %i.ix(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.iy, ptr noundef %4, i64 noundef %i.ja)
+  invoke void %i.ix(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.iy, ptr noundef %i.gw, i64 noundef %i.ja)
           to label %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeNtNtNtCs4j34XAPZOn0_4http6header5value11HeaderValueECsgO8S5jLFugx_23deltalake_catalog_unity.exit.i unwind label %bb.at, !noalias !1420, !inline_history !1
 
 bb.cd:                                            ; preds = %bb.z, %bb.ay, %bb.bx

@@ -204,7 +204,7 @@ _ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13cmSbomBuilder8
 bb.d:                                             ; preds = %_ZNKSt3mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEN13cmSbomBuilder8LinkInfoESt4lessIS5_ESaISt4pairIKS5_S7_EEE4findERSB_.exit.i
   %i.dv = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i, i64 64 ; 2 uses
   %i.dw = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i, i64 72 ; 3 uses
-  %i.dx = load i64, ptr %i.dw, align 8, !tbaa !70
+  %i.dx = load i64, ptr %i.dw, align 8, !tbaa !70 ; 2 uses
   %i.dy = icmp eq i64 %i.dx, 0
   br i1 %i.dy, label %bb.e, label %.loopexit.i
 
@@ -246,14 +246,18 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.
 .critedge37.i:                                    ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.i, %bb.f
   %i.eq = getelementptr inbounds nuw i8, ptr %.sroa.0144.0161.i, i64 64 ; 2 uses
   %.not157.i = icmp eq ptr %i.eq, %i.ec
-  br i1 %.not157.i, label %.loopexit.i, label %bb.f
+  br i1 %.not157.i, label %.critedge39.loopexit.i, label %bb.f
 
-.loopexit.i:                                      ; preds = %.critedge37.i, %bb.e, %bb.d
+.critedge39.loopexit.i:                           ; preds = %.critedge37.i
+  %.pre.i = load i64, ptr %i.dw, align 8, !tbaa !70, !noalias !332
+  br label %.loopexit.i
+
+.loopexit.i:                                      ; preds = %.critedge39.loopexit.i, %bb.e, %bb.d
+  %12 = phi i64 [ %.pre.i, %.critedge39.loopexit.i ], [ 0, %bb.e ], [ %i.dx, %bb.d ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #25
   %i.er = getelementptr inbounds nuw i8, ptr %.19.i.i.i.i, i64 96 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #25, !noalias !332
   %i.es = load ptr, ptr %i.dv, align 8, !tbaa !69, !noalias !332
-  %12 = load i64, ptr %i.dw, align 8, !tbaa !70, !noalias !332
   store i64 %12, ptr %4, align 8, !tbaa !72, !alias.scope !333, !noalias !332
   store ptr %i.es, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !tbaa !73, !alias.scope !333, !noalias !332
   store ptr null, ptr %i.d, align 8, !tbaa !77, !alias.scope !333, !noalias !332

@@ -204,9 +204,9 @@ bb.fc:                                            ; preds = %bb.ed
 
 bb.fd:                                            ; preds = %.lr.ph
   call void @llvm.lifetime.start.p0(ptr nonnull %34) #15
-  %i.kh = load ptr, ptr %33, align 8, !tbaa !28   ; 4 uses
+  %i.kh = load ptr, ptr %33, align 8, !tbaa !28
   %i.ki = getelementptr inbounds nuw i8, ptr %i.kh, i64 8
-  %i.kj = load ptr, ptr %i.ki, align 8, !tbaa !28 ; 5 uses
+  %i.kj = load ptr, ptr %i.ki, align 8, !tbaa !28 ; 8 uses
   store ptr %i.kj, ptr %34, align 8, !tbaa !28
   %i.kk = ptrtoint ptr %i.kj to i64
   %i.kl = and i64 %i.kk, 1
@@ -229,15 +229,15 @@ bb.fg:                                            ; preds = %bb.fe
 
 bb.fh:                                            ; preds = %bb.fg
   %i.ko = atomicrmw add ptr %i.kj, i32 -1 monotonic, align 4 ; 0 uses
-  %.pre260.a = load ptr, ptr %33, align 8, !tbaa !28
+  %.pre260 = load ptr, ptr %33, align 8, !tbaa !28
+  %.phi.trans.insert261 = getelementptr inbounds nuw i8, ptr %.pre260, i64 8
+  %.pre260.a = load ptr, ptr %.phi.trans.insert261, align 8, !tbaa !28
   br label %bb.fi
 
 bb.fi:                                            ; preds = %bb.fd, %bb.ff, %bb.fg, %bb.fh
-  %i.kp = phi ptr [ %i.kh, %bb.fd ], [ %i.kh, %bb.ff ], [ %i.kh, %bb.fg ], [ %.pre260.a, %bb.fh ]
+  %i.kp = phi ptr [ %i.kj, %bb.fd ], [ %i.kj, %bb.ff ], [ %i.kj, %bb.fg ], [ %.pre260.a, %bb.fh ]
   call void @llvm.lifetime.start.p0(ptr nonnull %35) #15
-  %44 = getelementptr inbounds nuw i8, ptr %i.kp, i64 8
-  %45 = load ptr, ptr %44, align 8, !tbaa !28
-  %i.kq = getelementptr inbounds nuw i8, ptr %45, i64 8
+  %i.kq = getelementptr inbounds nuw i8, ptr %i.kp, i64 8
   %i.kr = load ptr, ptr %i.kq, align 8, !tbaa !28
   %i.ks = getelementptr inbounds nuw i8, ptr %i.kr, i64 24
   %i.kt = load ptr, ptr %i.ks, align 8, !tbaa !28 ; 5 uses
@@ -640,7 +640,7 @@ bb.hl:                                            ; preds = %.lr.ph2203, %_ZN4le
   store i64 0, ptr %i.ai, align 8, !tbaa !45
   store i64 16, ptr %i.aj, align 8, !tbaa !46
   call void @llvm.lifetime.start.p0(ptr nonnull %43) #15
-  %i.oo = load ptr, ptr %i.on, align 8, !tbaa !28
+  %i.oo = load ptr, ptr %i.on, align 8, !tbaa !28 ; 4 uses
   %i.op = getelementptr inbounds nuw i8, ptr %i.oo, i64 8
   %i.oq = load ptr, ptr %i.op, align 8, !tbaa !28 ; 5 uses
   store ptr %i.oq, ptr %43, align 8, !tbaa !28
@@ -665,11 +665,12 @@ bb.ho:                                            ; preds = %bb.hm
 
 bb.hp:                                            ; preds = %bb.ho
   %i.ov = atomicrmw add ptr %i.oq, i32 -1 monotonic, align 4 ; 0 uses
+  %.pre2216 = load ptr, ptr %i.on, align 8, !tbaa !28
   br label %bb.hq
 
 bb.hq:                                            ; preds = %bb.hl, %bb.hn, %bb.ho, %bb.hp
+  %76 = phi ptr [ %i.oo, %bb.hl ], [ %i.oo, %bb.hn ], [ %i.oo, %bb.ho ], [ %.pre2216, %bb.hp ]
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #15
-  %76 = load ptr, ptr %i.on, align 8, !tbaa !28
   %i.ow = getelementptr inbounds nuw i8, ptr %76, i64 16
   %i.ox = load ptr, ptr %i.ow, align 8, !tbaa !28 ; 8 uses
   store ptr %i.ox, ptr %44, align 8, !tbaa !28

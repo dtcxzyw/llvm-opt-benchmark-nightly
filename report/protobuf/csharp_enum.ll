@@ -204,7 +204,7 @@ bb.k:                                             ; preds = %bb.j
 bb.l:                                             ; preds = %bb.k
   %i.bv = load ptr, ptr %i.f, align 8, !tbaa !38  ; 2 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %i.bv, i64 56
-  %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !183
+  %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !183 ; 2 uses
   %i.by = getelementptr inbounds nuw [48 x i8], ptr %i.bx, i64 %indvars.iv
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 24
   %i.ca = load ptr, ptr %i.bz, align 8, !tbaa !188
@@ -249,15 +249,16 @@ bb.q:                                             ; preds = %bb.p
 
 _ZN6google8protobuf2io7Printer5PrintIJEEEvSt17basic_string_viewIcSt11char_traitsIcEEDpRKT_.exit55: ; preds = %bb.o, %bb.p
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #24
-  %.pre = load ptr, ptr %i.f, align 8, !tbaa !38
+  %.pre = load ptr, ptr %i.f, align 8, !tbaa !38  ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 56
+  %.pre199 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !183
   br label %bb.r
 
 bb.r:                                             ; preds = %bb.l, %_ZN6google8protobuf2io7Printer5PrintIJEEEvSt17basic_string_viewIcSt11char_traitsIcEEDpRKT_.exit55
-  %i.cn = phi ptr [ %i.bv, %bb.l ], [ %.pre, %_ZN6google8protobuf2io7Printer5PrintIJEEEvSt17basic_string_viewIcSt11char_traitsIcEEDpRKT_.exit55 ] ; 2 uses
+  %i.cn = phi ptr [ %i.bx, %bb.l ], [ %.pre199, %_ZN6google8protobuf2io7Printer5PrintIJEEEvSt17basic_string_viewIcSt11char_traitsIcEEDpRKT_.exit55 ]
+  %20 = phi ptr [ %i.bv, %bb.l ], [ %.pre, %_ZN6google8protobuf2io7Printer5PrintIJEEEvSt17basic_string_viewIcSt11char_traitsIcEEDpRKT_.exit55 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #24
-  %20 = getelementptr inbounds nuw i8, ptr %i.cn, i64 56
-  %21 = load ptr, ptr %20, align 8, !tbaa !183
-  %i.co = getelementptr inbounds nuw [48 x i8], ptr %21, i64 %indvars.iv
+  %i.co = getelementptr inbounds nuw [48 x i8], ptr %i.cn, i64 %indvars.iv
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 8 ; 2 uses
   %i.cq = load ptr, ptr %i.cp, align 8, !tbaa !189 ; 2 uses
   %i.cr = load ptr, ptr %i.cq, align 8, !tbaa !51
@@ -266,7 +267,7 @@ bb.r:                                             ; preds = %bb.l, %_ZN6google8p
   store i64 %i.ct, ptr %11, align 8
   store ptr %i.cr, ptr %i.at, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #24
-  %i.cu = getelementptr inbounds nuw i8, ptr %i.cn, i64 8
+  %i.cu = getelementptr inbounds nuw i8, ptr %20, i64 8
   %i.cv = load ptr, ptr %i.cu, align 8, !tbaa !143 ; 2 uses
   %.0.copyload.i.i.i56 = load i16, ptr %i.cv, align 1
   %i.cw = zext i16 %.0.copyload.i.i.i56 to i64    ; 2 uses

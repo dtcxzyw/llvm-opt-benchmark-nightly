@@ -205,7 +205,7 @@ bb.eu:                                            ; preds = %bb.ep
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #18
   %i.aap = load ptr, ptr %i.bp, align 8, !tbaa !150, !nonnull !38, !align !39
   %i.aaq = load i32, ptr %i.xl, align 4, !tbaa !92
-  %i.aar = zext i32 %i.aaq to i64                 ; 2 uses
+  %i.aar = zext i32 %i.aaq to i64                 ; 3 uses
   %i.aas = getelementptr inbounds nuw [8 x i8], ptr %i.ze, i64 %i.aar
   %i.aat = getelementptr inbounds nuw [8 x i8], ptr %i.aas, i64 %i.aar ; 2 uses
   %i.aau = ptrtoint ptr %i.aap to i64             ; 2 uses
@@ -274,16 +274,17 @@ bb.ey:                                            ; preds = %bb.ex
 
 .loopexit991.loopexit:                            ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i.i286
   %.pre1151 = load ptr, ptr %i.bp, align 8, !tbaa !150
+  %.pre1153 = load i32, ptr %i.xl, align 4, !tbaa !92
+  %.pre1172 = zext i32 %.pre1153 to i64
   %.pre1170 = ptrtoint ptr %.pre1151 to i64
   br label %.loopexit991
 
 .loopexit991:                                     ; preds = %.loopexit991.loopexit, %bb.eu
   %.pre-phi.a = phi i64 [ %.pre1170, %.loopexit991.loopexit ], [ %i.aau, %bb.eu ]
+  %.pre-phi = phi i64 [ %.pre1172, %.loopexit991.loopexit ], [ %i.aar, %bb.eu ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #18
-  %27 = load i32, ptr %i.xl, align 4, !tbaa !92
-  %28 = zext i32 %27 to i64                       ; 2 uses
-  %i.abs = getelementptr inbounds nuw [8 x i8], ptr %i.ze, i64 %28
-  %i.abt = getelementptr inbounds nuw [8 x i8], ptr %i.abs, i64 %28 ; 2 uses
+  %i.abs = getelementptr inbounds nuw [8 x i8], ptr %i.ze, i64 %.pre-phi
+  %i.abt = getelementptr inbounds nuw [8 x i8], ptr %i.abs, i64 %.pre-phi ; 2 uses
   store i64 %.pre-phi.a, ptr %13, align 8, !tbaa !13
   store ptr null, ptr %i.dp, align 8, !tbaa !106
   %i.abu = zext i32 %i.aao to i64                 ; 2 uses
@@ -686,7 +687,7 @@ bb.ox:                                            ; preds = %bb.os
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #18
   %i.btq = load ptr, ptr %i.att, align 8, !tbaa !150, !nonnull !38, !align !39
   %i.btr = load i32, ptr %i.bqm, align 4, !tbaa !92
-  %i.bts = zext i32 %i.btr to i64                 ; 2 uses
+  %i.bts = zext i32 %i.btr to i64                 ; 3 uses
   %i.btt = getelementptr inbounds nuw [8 x i8], ptr %i.bsf, i64 %i.bts
   %i.btu = getelementptr inbounds nuw [8 x i8], ptr %i.btt, i64 %i.bts ; 2 uses
   %i.btv = ptrtoint ptr %i.btq to i64             ; 2 uses
@@ -755,16 +756,17 @@ bb.pb:                                            ; preds = %bb.pa
 
 .loopexit1020.loopexit:                           ; preds = %_ZN15ref_vector_coreI4expr19ref_manager_wrapperIS0_11ast_managerEE9push_backEPS0_.exit.i.i684
   %.pre1136 = load ptr, ptr %i.att, align 8, !tbaa !150
+  %.pre1137 = load i32, ptr %i.bqm, align 4, !tbaa !92
+  %.pre1175 = zext i32 %.pre1137 to i64
   %.pre1171 = ptrtoint ptr %.pre1136 to i64
   br label %.loopexit1020
 
 .loopexit1020:                                    ; preds = %.loopexit1020.loopexit, %bb.ox
   %.pre-phi1172 = phi i64 [ %.pre1171, %.loopexit1020.loopexit ], [ %i.btv, %bb.ox ]
+  %.pre-phi1176 = phi i64 [ %.pre1175, %.loopexit1020.loopexit ], [ %i.bts, %bb.ox ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #18
-  %29 = load i32, ptr %i.bqm, align 4, !tbaa !92
-  %30 = zext i32 %29 to i64                       ; 2 uses
-  %i.but = getelementptr inbounds nuw [8 x i8], ptr %i.bsf, i64 %30
-  %i.buu = getelementptr inbounds nuw [8 x i8], ptr %i.but, i64 %30 ; 2 uses
+  %i.but = getelementptr inbounds nuw [8 x i8], ptr %i.bsf, i64 %.pre-phi1176
+  %i.buu = getelementptr inbounds nuw [8 x i8], ptr %i.but, i64 %.pre-phi1176 ; 2 uses
   store i64 %.pre-phi1172, ptr %5, align 8, !tbaa !13
   store ptr null, ptr %i.avr, align 8, !tbaa !106
   %i.buv = zext i32 %i.btp to i64                 ; 2 uses

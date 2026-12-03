@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.m = load ptr, ptr %1, align 8, !tbaa !152    ; 3 uses
   %i.n = getelementptr inbounds nuw i8, ptr %i.m, i64 24
   %i.o = getelementptr inbounds nuw i8, ptr %i.m, i64 8
-  %i.p = load i64, ptr %i.o, align 8
+  %i.p = load i64, ptr %i.o, align 8              ; 2 uses
   %i.q = lshr i64 %i.p, 32
   %i.r = and i64 %i.q, 67108863
   %i.s = getelementptr inbounds nuw [8 x i8], ptr %i.n, i64 %i.r ; 2 uses
@@ -218,16 +218,17 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 ._crit_edge.loopexit:                             ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit72
-  %.pre = load ptr, ptr %1, align 8, !tbaa !152
+  %.pre = load ptr, ptr %1, align 8, !tbaa !152   ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 8
+  %.pre238 = load i64, ptr %.phi.trans.insert, align 8
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.b
-  %i.w = phi ptr [ %.pre, %._crit_edge.loopexit ], [ %i.m, %bb.b ] ; 2 uses
+  %38 = phi i64 [ %.pre238, %._crit_edge.loopexit ], [ %i.p, %bb.b ]
+  %i.w = phi ptr [ %.pre, %._crit_edge.loopexit ], [ %i.m, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %24) #25
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #25
-  %38 = getelementptr inbounds nuw i8, ptr %i.w, i64 8
-  %39 = load i64, ptr %38, align 8
-  %i.x = trunc i64 %39 to i32
+  %i.x = trunc i64 %38 to i32
   %i.y = and i32 %i.x, 1023                       ; 3 uses
   store i32 %i.y, ptr %i.a, align 4, !tbaa !141
   %i.z = getelementptr inbounds nuw i8, ptr %2, i64 16

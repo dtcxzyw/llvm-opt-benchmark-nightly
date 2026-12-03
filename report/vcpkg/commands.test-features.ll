@@ -205,13 +205,17 @@ bb.fy:                                            ; preds = %bb.fx
   %i.pl = getelementptr inbounds nuw i8, ptr %.sroa.0985.01220, i64 112
   %i.pm = load ptr, ptr %i.pl, align 8, !tbaa !141 ; 2 uses
   %i.pn = getelementptr inbounds nuw i8, ptr %.sroa.0985.01220, i64 120 ; 2 uses
-  %i.po = load ptr, ptr %i.pn, align 8, !tbaa !141 ; 2 uses
+  %i.po = load ptr, ptr %i.pn, align 8, !tbaa !141 ; 3 uses
   %.not10811214 = icmp eq ptr %i.pm, %i.po
   br i1 %.not10811214, label %._crit_edge1218, label %.lr.ph1217
 
-._crit_edge1218:                                  ; preds = %bb.ga, %bb.fy
+._crit_edge1218.loopexit:                         ; preds = %bb.ga
+  %.pre1280 = load ptr, ptr %i.pn, align 8, !tbaa !141
+  br label %._crit_edge1218
+
+._crit_edge1218:                                  ; preds = %._crit_edge1218.loopexit, %bb.fy
+  %129 = phi ptr [ %.pre1280, %._crit_edge1218.loopexit ], [ %i.po, %bb.fy ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #23
-  %129 = load ptr, ptr %i.pn, align 8, !tbaa !141
   %i.pp = getelementptr inbounds i8, ptr %129, i64 -440
   store ptr %i.pp, ptr %i.b, align 8, !tbaa !141
   invoke void @_ZNSt6vectorIPKN5vcpkg17InstallPlanActionESaIS3_EE9push_backEOS3_(ptr noundef nonnull align 8 dereferenceable(24) %74, ptr noundef nonnull align 8 dereferenceable(8) %i.b)
@@ -232,7 +236,7 @@ bb.fz:                                            ; preds = %.lr.ph1222
 bb.ga:                                            ; preds = %.lr.ph1217
   %i.pt = getelementptr inbounds nuw i8, ptr %.sroa.0978.01215, i64 440 ; 2 uses
   %.not1081 = icmp eq ptr %i.pt, %i.po
-  br i1 %.not1081, label %._crit_edge1218, label %.lr.ph1217
+  br i1 %.not1081, label %._crit_edge1218.loopexit, label %.lr.ph1217
 
 bb.gb:                                            ; preds = %._crit_edge1218
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #23

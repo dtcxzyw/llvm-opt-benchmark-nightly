@@ -204,7 +204,7 @@ bb.x:                                             ; preds = %.thread
 .thread.thread:                                   ; preds = %bb.v, %bb.x, %.thread
   %i.dh = phi ptr [ %.pre175, %bb.x ], [ %.pre179.a, %.thread ], [ %.pre178.a, %bb.v ] ; 6 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.dh, i64 1136
-  %i.dj = load ptr, ptr %i.di, align 8, !tbaa !121
+  %i.dj = load ptr, ptr %i.di, align 8, !tbaa !121 ; 3 uses
   %.not130 = icmp eq ptr %i.dj, null
   br i1 %.not130, label %bb.ae, label %bb.y
 
@@ -228,18 +228,19 @@ bb.z:                                             ; preds = %bb.y
 
 bb.aa:                                            ; preds = %bb.z
   %i.ds = call i32 @cli_genhash_pe(ptr noundef nonnull %0, i32 noundef 0, i32 noundef 1, ptr noundef nonnull %2) #12 ; 0 uses
-  %.pre176 = load ptr, ptr %i.j, align 8, !tbaa !26
+  %.pre176 = load ptr, ptr %i.j, align 8, !tbaa !26 ; 2 uses
+  %.phi.trans.insert177 = getelementptr inbounds nuw i8, ptr %.pre176, i64 1136
+  %.pre178 = load ptr, ptr %.phi.trans.insert177, align 8, !tbaa !121
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa, %bb.z, %bb.y
-  %i.dt = phi ptr [ %.pre176, %bb.aa ], [ %i.dh, %bb.z ], [ %i.dh, %bb.y ] ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.dt, i64 1136
-  %4 = load ptr, ptr %3, align 8, !tbaa !121
+  %i.dt = phi ptr [ %.pre178, %bb.aa ], [ %i.dj, %bb.z ], [ %i.dj, %bb.y ]
+  %3 = phi ptr [ %.pre176, %bb.aa ], [ %i.dh, %bb.z ], [ %i.dh, %bb.y ]
   %i.du = load ptr, ptr %i.b, align 8, !tbaa !11
   %i.dv = load i64, ptr %i.z, align 8, !tbaa !77
-  %i.dw = getelementptr inbounds nuw i8, ptr %i.dt, i64 1128
+  %i.dw = getelementptr inbounds nuw i8, ptr %3, i64 1128
   %i.dx = load ptr, ptr %i.dw, align 8, !tbaa !125
-  call void %4(ptr noundef nonnull %i.o, ptr noundef %i.du, i64 noundef %i.dv, ptr noundef nonnull %2, ptr noundef %i.dx) #12
+  call void %i.dt(ptr noundef nonnull %i.o, ptr noundef %i.du, i64 noundef %i.dv, ptr noundef nonnull %2, ptr noundef %i.dx) #12
   %i.dy = load ptr, ptr %i.q, align 8, !tbaa !128 ; 2 uses
   %.not134 = icmp eq ptr %i.dy, null
   br i1 %.not134, label %bb.ad, label %bb.ac

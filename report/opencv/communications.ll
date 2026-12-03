@@ -204,9 +204,9 @@ middle.block2376:                                 ; preds = %vector.body2372
   br i1 %.not.i.i.i.i253, label %.loopexit1097, label %.lr.ph.i.i.i.i, !llvm.loop !291
 
 .loopexit1097:                                    ; preds = %.lr.ph.i.i.i.i, %middle.block2376, %bb.iz
-  %i.any = load ptr, ptr %i.amy, align 8, !tbaa !372 ; 2 uses
+  %i.any = load ptr, ptr %i.amy, align 8, !tbaa !372 ; 4 uses
   %i.anz = load ptr, ptr %i.amz, align 8, !tbaa !372 ; 2 uses
-  %i.aoa = load ptr, ptr %i.ana, align 8, !tbaa !372 ; 2 uses
+  %i.aoa = load ptr, ptr %i.ana, align 8, !tbaa !372 ; 4 uses
   %i.aob = load ptr, ptr %i.anb, align 8, !tbaa !372 ; 2 uses
   %i.aoc = icmp eq ptr %i.any, %i.anz             ; 2 uses
   %i.aod = icmp eq ptr %i.aoa, %i.aob
@@ -592,7 +592,7 @@ _ZN3ade6HandleINS_4NodeEED2Ev.exit314:            ; preds = %_ZNSt12__shared_ptr
   %i.asp = icmp eq ptr %.sroa.0930.1, %i.anz      ; 2 uses
   %i.asq = icmp eq ptr %.sroa.11936.1, %i.aob
   %i.asr = select i1 %i.asp, i1 %i.asq, i1 false
-  br i1 %i.asr, label %._crit_edge1427, label %.lr.ph1426
+  br i1 %i.asr, label %._crit_edge1427.loopexit, label %.lr.ph1426
 
 .loopexit.split-lp1088.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.jr, %_ZNKSt8__detail15_Hashtable_baseIN3ade7details10MetadataIdESt4pairIKS3_St10unique_ptrINS2_8Metadata18MetadataHolderBaseESt14default_deleteIS8_EEENS_10_Select1stESt8equal_toIS3_ENS7_6IdHashENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_17_Hashtable_traitsILb1ELb0ELb1EEEE9_M_equalsERS5_mRKNS_16_Hash_node_valueISC_Lb1EEE.exit.i.i.i.i.i.i294, %bb.js
   %lpad.loopexit.split-lp2470.a = landingpad { ptr, i32 }
@@ -655,22 +655,29 @@ bb.km:                                            ; preds = %_ZN9__gnu_cxx27__ex
   call void %i.ath(ptr noundef nonnull align 8 dereferenceable(16) %i.aoj) #23, !inline_history !5
   br label %_ZN3ade6HandleINS_4NodeEED2Ev.exit320
 
-._crit_edge1427:                                  ; preds = %_ZN3ade6HandleINS_4NodeEED2Ev.exit314, %.loopexit1097
+._crit_edge1427.loopexit:                         ; preds = %_ZN3ade6HandleINS_4NodeEED2Ev.exit314
+  %.pre1695 = load ptr, ptr %i.amy, align 8, !tbaa !372
+  %.pre1696 = load ptr, ptr %i.amz, align 8, !tbaa !372
+  %.pre1697 = load ptr, ptr %i.ana, align 8, !tbaa !372
+  %.pre1698 = load ptr, ptr %i.anb, align 8, !tbaa !372
+  br label %._crit_edge1427
+
+._crit_edge1427:                                  ; preds = %._crit_edge1427.loopexit, %.loopexit1097
+  %75 = phi ptr [ %.pre1698, %._crit_edge1427.loopexit ], [ %i.aoa, %.loopexit1097 ] ; 2 uses
+  %76 = phi ptr [ %.pre1697, %._crit_edge1427.loopexit ], [ %i.aoa, %.loopexit1097 ] ; 2 uses
+  %77 = phi ptr [ %.pre1696, %._crit_edge1427.loopexit ], [ %i.any, %.loopexit1097 ] ; 2 uses
+  %78 = phi ptr [ %.pre1695, %._crit_edge1427.loopexit ], [ %i.any, %.loopexit1097 ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %57) #23
   store ptr null, ptr %57, align 8, !tbaa !400
-  %75 = load ptr, ptr %i.amy, align 8, !tbaa !372 ; 2 uses
-  %76 = load ptr, ptr %i.amz, align 8, !tbaa !372 ; 2 uses
-  %77 = load ptr, ptr %i.ana, align 8, !tbaa !372 ; 2 uses
-  %78 = load ptr, ptr %i.anb, align 8, !tbaa !372 ; 2 uses
-  %i.ati = icmp eq ptr %75, %76                   ; 2 uses
-  %i.atj = icmp eq ptr %77, %78
+  %i.ati = icmp eq ptr %78, %77                   ; 2 uses
+  %i.atj = icmp eq ptr %76, %75
   %i.atk = select i1 %i.ati, i1 %i.atj, i1 false
   br i1 %i.atk, label %_ZNK3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorneERKSJ_.exit328.thread, label %.lr.ph1431
 
 .lr.ph1431:                                       ; preds = %._crit_edge1427, %_ZN3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorppEv.exit383
   %i.atl = phi i1 [ %i.axw, %_ZN3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorppEv.exit383 ], [ %i.ati, %._crit_edge1427 ] ; 3 uses
-  %.sroa.0892.01429 = phi ptr [ %.sroa.0892.1, %_ZN3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorppEv.exit383 ], [ %75, %._crit_edge1427 ] ; 2 uses
-  %.sroa.11898.01428 = phi ptr [ %.sroa.11898.1, %_ZN3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorppEv.exit383 ], [ %77, %._crit_edge1427 ] ; 2 uses
+  %.sroa.0892.01429 = phi ptr [ %.sroa.0892.1, %_ZN3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorppEv.exit383 ], [ %78, %._crit_edge1427 ] ; 2 uses
+  %.sroa.11898.01428 = phi ptr [ %.sroa.11898.1, %_ZN3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorppEv.exit383 ], [ %76, %._crit_edge1427 ] ; 2 uses
   %.0.i.i329 = select i1 %i.atl, ptr %.sroa.11898.01428, ptr %.sroa.0892.01429 ; 2 uses
   %i.atm = load ptr, ptr %.0.i.i329, align 8, !tbaa !58 ; 3 uses
   %i.atn = getelementptr inbounds nuw i8, ptr %.0.i.i329, i64 8
@@ -1044,8 +1051,8 @@ _ZN3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17_
   %.sroa.11898.1 = getelementptr inbounds nuw i8, ptr %.sroa.11898.01428, i64 %.sroa.11898.1.idx ; 2 uses
   %.sroa.0892.1.idx = select i1 %i.atl, i64 0, i64 16
   %.sroa.0892.1 = getelementptr inbounds nuw i8, ptr %.sroa.0892.01429, i64 %.sroa.0892.1.idx ; 2 uses
-  %i.axw = icmp eq ptr %.sroa.0892.1, %76         ; 2 uses
-  %i.axx = icmp eq ptr %.sroa.11898.1, %78
+  %i.axw = icmp eq ptr %.sroa.0892.1, %77         ; 2 uses
+  %i.axx = icmp eq ptr %.sroa.11898.1, %75
   %i.axy = select i1 %i.axw, i1 %i.axx, i1 false
   br i1 %i.axy, label %_ZNK3ade4util5Range13IterableRangeINS1_10ChainRangeINS1_9IterRangeIN9__gnu_cxx17__normal_iteratorIPKNS_6HandleINS_4NodeEEESt6vectorIS9_SaIS9_EEEESF_EESG_EEE8iteratorneERKSJ_.exit328, label %.lr.ph1431
 

@@ -205,8 +205,8 @@ _ZN4cvc58internal6theory7strings10CoreSolver13getNormalFormERKNS0_12NodeTemplate
   %.0.i245 = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i.pn.i244, i64 40 ; 2 uses
   %i.bk = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i.pn.i977, i64 48 ; 3 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i.pn.i977, i64 56 ; 2 uses
-  %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !78 ; 2 uses
-  %i.bn = load ptr, ptr %i.bk, align 8, !tbaa !77 ; 2 uses
+  %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !78 ; 3 uses
+  %i.bn = load ptr, ptr %i.bk, align 8, !tbaa !77 ; 3 uses
   %i.bo = ptrtoint ptr %i.bm to i64
   %i.bp = ptrtoint ptr %i.bn to i64
   %i.bq = sub i64 %i.bo, %i.bp                    ; 4 uses
@@ -609,9 +609,13 @@ bb.ew:                                            ; preds = %bb.ev
 
 _ZNSt15__new_allocatorIN4cvc58internal12NodeTemplateILb1EEEE8allocateEmPKv.exit.i.i.i.i: ; preds = %bb.ew
   %i.sc = call noalias noundef nonnull ptr @_Znwm(i64 noundef %i.bq) #27
+  %.pre822 = load ptr, ptr %i.bk, align 8, !tbaa !144
+  %.pre823 = load ptr, ptr %i.bl, align 8, !tbaa !144
   br label %bb.ex
 
 bb.ex:                                            ; preds = %_ZNSt15__new_allocatorIN4cvc58internal12NodeTemplateILb1EEEE8allocateEmPKv.exit.i.i.i.i, %bb.ev
+  %113 = phi ptr [ %i.bm, %bb.ev ], [ %.pre823, %_ZNSt15__new_allocatorIN4cvc58internal12NodeTemplateILb1EEEE8allocateEmPKv.exit.i.i.i.i ]
+  %114 = phi ptr [ %i.bn, %bb.ev ], [ %.pre822, %_ZNSt15__new_allocatorIN4cvc58internal12NodeTemplateILb1EEEE8allocateEmPKv.exit.i.i.i.i ]
   %i.sd = phi ptr [ null, %bb.ev ], [ %i.sc, %_ZNSt15__new_allocatorIN4cvc58internal12NodeTemplateILb1EEEE8allocateEmPKv.exit.i.i.i.i ] ; 4 uses
   store ptr %i.sd, ptr %46, align 8, !tbaa !77
   %i.se = getelementptr inbounds nuw i8, ptr %46, i64 8 ; 4 uses
@@ -619,9 +623,7 @@ bb.ex:                                            ; preds = %_ZNSt15__new_alloca
   %i.sf = getelementptr inbounds nuw i8, ptr %i.sd, i64 %i.bq
   %i.sg = getelementptr inbounds nuw i8, ptr %46, i64 16 ; 3 uses
   store ptr %i.sf, ptr %i.sg, align 8, !tbaa !80
-  %113 = load ptr, ptr %i.bk, align 8, !tbaa !144
-  %114 = load ptr, ptr %i.bl, align 8, !tbaa !144
-  %i.sh = invoke noundef ptr @_ZSt16__do_uninit_copyIN9__gnu_cxx17__normal_iteratorIPKN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEPS5_ET0_T_SE_SD_(ptr %113, ptr %114, ptr noundef %i.sd)
+  %i.sh = invoke noundef ptr @_ZSt16__do_uninit_copyIN9__gnu_cxx17__normal_iteratorIPKN4cvc58internal12NodeTemplateILb1EEESt6vectorIS5_SaIS5_EEEEPS5_ET0_T_SE_SD_(ptr %114, ptr %113, ptr noundef %i.sd)
           to label %_ZNSt6vectorIN4cvc58internal12NodeTemplateILb1EEESaIS3_EEC2ERKS5_.exit unwind label %bb.ey
 
 bb.ey:                                            ; preds = %bb.ex

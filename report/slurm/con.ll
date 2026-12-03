@@ -202,15 +202,15 @@ bb.au:                                            ; preds = %bb.at
   br label %bb.av
 
 bb.av:                                            ; preds = %bb.ap, %bb.aq, %bb.ao, %bb.as, %bb.au, %bb.at, %bb.ar, %bb.al, %bb.ak
+  %.pre198 = load i32, ptr %.sroa.5.0..sroa_idx, align 4 ; 2 uses
   br i1 %i.h, label %bb.aw, label %bb.az
 
 bb.aw:                                            ; preds = %bb.av
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #13
   store i32 -1, ptr %i.e, align 4
-  %16 = load i32, ptr %.sroa.5.0..sroa_idx, align 4
   %i.ee = getelementptr inbounds nuw i8, ptr %i.ci, i64 32
   %i.ef = load ptr, ptr %i.ee, align 8
-  %i.eg = call i32 @fd_get_buffered_output_bytes(i32 noundef %16, ptr noundef nonnull %i.e, ptr noundef %i.ef) #13
+  %i.eg = call i32 @fd_get_buffered_output_bytes(i32 noundef %.pre198, ptr noundef nonnull %i.e, ptr noundef %i.ef) #13
   %.not172 = icmp eq i32 %i.eg, 0
   br i1 %.not172, label %bb.ax, label %bb.ay
 
@@ -222,18 +222,19 @@ bb.ax:                                            ; preds = %bb.aw
 
 bb.ay:                                            ; preds = %bb.ax, %bb.aw
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #13
+  %.pre197 = load i32, ptr %.sroa.5.0..sroa_idx, align 4
   br label %bb.az
 
 bb.az:                                            ; preds = %bb.ay, %bb.av
+  %16 = phi i32 [ %.pre197, %bb.ay ], [ %.pre198, %bb.av ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #13
   store ptr null, ptr %i.c, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #13
   store ptr null, ptr %i.d, align 8
   %i.ej = load i32, ptr %.sroa.424.0..sroa_idx, align 8 ; 2 uses
   %i.ek = icmp sgt i32 %i.ej, -1                  ; 4 uses
-  %17 = load i32, ptr %.sroa.5.0..sroa_idx, align 4 ; 4 uses
-  %i.el = icmp sgt i32 %17, -1                    ; 6 uses
-  %i.em = icmp eq i32 %i.ej, %17
+  %i.el = icmp sgt i32 %16, -1                    ; 6 uses
+  %i.em = icmp eq i32 %i.ej, %16
   %or.cond.i = select i1 %i.ek, i1 true, i1 %i.el
   br i1 %or.cond.i, label %bb.bb, label %bb.ba
 
@@ -257,11 +258,11 @@ bb.bc:                                            ; preds = %bb.bb
   br i1 %.not50.i, label %bb.be, label %bb.bd
 
 bb.bd:                                            ; preds = %bb.bc
-  %i.eu = call ptr @fd_resolve_peer(i32 noundef %17) #13
+  %i.eu = call ptr @fd_resolve_peer(i32 noundef %16) #13
   br label %.sink.split.i
 
 bb.be:                                            ; preds = %bb.bc
-  %i.ev = call ptr @fd_get_peer(i32 noundef %17) #13
+  %i.ev = call ptr @fd_get_peer(i32 noundef %16) #13
   br label %.sink.split.i
 
 .sink.split.i:                                    ; preds = %bb.be, %bb.bd

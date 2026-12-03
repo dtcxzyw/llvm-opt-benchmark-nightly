@@ -204,11 +204,11 @@ bb.f:                                             ; preds = %.lr.ph, %_ZNSt6vect
   %i.br = load i32, ptr %i.bq, align 4, !tbaa !47
   %i.bs = call noundef i32 @_ZN7Imf_3_413pixelTypeSizeENS_9PixelTypeE(i32 noundef %i.br)
   %i.bt = getelementptr inbounds nuw i8, ptr %.sroa.037.051, i64 292 ; 2 uses
-  %i.bu = load i32, ptr %i.bt, align 4, !tbaa !154
+  %i.bu = load i32, ptr %i.bt, align 4, !tbaa !154 ; 4 uses
   %i.bv = sext i32 %i.bu to i64
   %i.bw = udiv i64 %i.k, %i.bv
   %i.bx = getelementptr inbounds nuw i8, ptr %.sroa.037.051, i64 296 ; 2 uses
-  %i.by = load i32, ptr %i.bx, align 4, !tbaa !155
+  %i.by = load i32, ptr %i.bx, align 4, !tbaa !155 ; 4 uses
   %i.bz = sext i32 %i.by to i64
   %i.ca = udiv i64 %i.m, %i.bz
   %i.cb = sext i32 %i.bs to i64                   ; 5 uses
@@ -231,6 +231,8 @@ bb.g:                                             ; preds = %bb.f
   %i.cp = sub nuw i64 %i.ch, %i.cn
   call void @_ZNSt6vectorIcSaIcEE17_M_default_appendEm(ptr noundef nonnull align 8 dereferenceable(24) %i.cg, i64 noundef %i.cp)
   %.pre = load ptr, ptr %1, align 8, !tbaa !35
+  %.pre57 = load i32, ptr %i.bt, align 4, !tbaa !154
+  %.pre58 = load i32, ptr %i.bx, align 4, !tbaa !155
   br label %_ZNSt6vectorIcSaIcEE6resizeEm.exit
 
 bb.h:                                             ; preds = %bb.f
@@ -247,6 +249,8 @@ _ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %bb.i
   br label %_ZNSt6vectorIcSaIcEE6resizeEm.exit
 
 _ZNSt6vectorIcSaIcEE6resizeEm.exit:               ; preds = %bb.g, %bb.h, %bb.i, %_ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i
+  %6 = phi i32 [ %.pre58, %bb.g ], [ %i.by, %bb.h ], [ %i.by, %bb.i ], [ %i.by, %_ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i ]
+  %7 = phi i32 [ %.pre57, %bb.g ], [ %i.bu, %bb.h ], [ %i.bu, %bb.i ], [ %i.bu, %_ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i ]
   %i.cs = phi ptr [ %.pre, %bb.g ], [ %i.cf, %bb.h ], [ %i.cf, %bb.i ], [ %i.cf, %_ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i ]
   %i.ct = getelementptr inbounds nuw i8, ptr %.sroa.037.051, i64 32
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
@@ -257,9 +261,7 @@ _ZNSt6vectorIcSaIcEE6resizeEm.exit:               ; preds = %bb.g, %bb.h, %bb.i,
   %i.cy = sub i64 0, %i.cx
   %i.cz = getelementptr inbounds i8, ptr %i.cw, i64 %i.cy
   %i.da = mul nsw i64 %i.cb, %i.k
-  %6 = load i32, ptr %i.bt, align 4, !tbaa !154
-  %7 = load i32, ptr %i.bx, align 4, !tbaa !155
-  call void @_ZN7Imf_3_45SliceC1ENS_9PixelTypeEPcmmiidbb(ptr noundef nonnull align 8 dereferenceable(50) %5, i32 noundef %i.cu, ptr noundef %i.cz, i64 noundef %i.cb, i64 noundef %i.da, i32 noundef %6, i32 noundef %7, double noundef 0.000000e+00, i1 noundef zeroext false, i1 noundef zeroext false)
+  call void @_ZN7Imf_3_45SliceC1ENS_9PixelTypeEPcmmiidbb(ptr noundef nonnull align 8 dereferenceable(50) %5, i32 noundef %i.cu, ptr noundef %i.cz, i64 noundef %i.cb, i64 noundef %i.da, i32 noundef %7, i32 noundef %6, double noundef 0.000000e+00, i1 noundef zeroext false, i1 noundef zeroext false)
   call void @_ZN7Imf_3_411FrameBuffer6insertEPKcRKNS_5SliceE(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull %i.ct, ptr noundef nonnull align 8 dereferenceable(50) %5)
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #27
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1

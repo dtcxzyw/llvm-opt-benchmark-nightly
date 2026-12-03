@@ -205,21 +205,24 @@ bb.cp:                                            ; preds = %bb.co
   %i.fn = getelementptr inbounds nuw i8, ptr %i.fm, i64 180
   %i.fo = load i32, ptr %i.fn, align 4, !tbaa !107
   %i.fp = icmp sgt i32 %i.fo, 0
-  br i1 %i.fp, label %.lr.ph, label %_ZNSt6vectorIcSaIcEED2Ev.exit99
+  br i1 %i.fp, label %.lr.ph.preheader, label %_ZNSt6vectorIcSaIcEED2Ev.exit99
 
-.lr.ph:                                           ; preds = %bb.cp, %bb.db
-  %8 = phi ptr [ %i.hj, %bb.db ], [ %i.fm, %bb.cp ]
-  %.sroa.26.0130 = phi ptr [ %.sroa.26.1, %bb.db ], [ %i.fl, %bb.cp ] ; 6 uses
-  %.sroa.18.0129 = phi ptr [ %.sroa.18.1, %bb.db ], [ %i.fl, %bb.cp ] ; 6 uses
-  %.sroa.0102.0128 = phi ptr [ %.sroa.0102.1, %bb.db ], [ %i.fk, %bb.cp ] ; 11 uses
+.lr.ph.preheader:                                 ; preds = %bb.cp
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.fm, i64 176
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !102
+  br label %.lr.ph
+
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.db
+  %8 = phi i32 [ %i.ht, %bb.db ], [ %.pre, %.lr.ph.preheader ]
+  %.sroa.26.0130 = phi ptr [ %.sroa.26.1, %bb.db ], [ %i.fl, %.lr.ph.preheader ] ; 6 uses
+  %.sroa.18.0129 = phi ptr [ %.sroa.18.1, %bb.db ], [ %i.fl, %.lr.ph.preheader ] ; 6 uses
+  %.sroa.0102.0128 = phi ptr [ %.sroa.0102.1, %bb.db ], [ %i.fk, %.lr.ph.preheader ] ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   %i.fq = ptrtoint ptr %.sroa.18.0129 to i64      ; 2 uses
   %i.fr = ptrtoint ptr %.sroa.0102.0128 to i64    ; 3 uses
   %i.fs = sub i64 %i.fq, %i.fr                    ; 9 uses
   store i64 %i.fs, ptr %i.a, align 8, !tbaa !122
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 176
-  %10 = load i32, ptr %9, align 8, !tbaa !102
-  invoke void @_ZN7Imf_3_421DeepScanLineInputFile12rawPixelDataEiPcRm(ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef %10, ptr noundef nonnull %.sroa.0102.0128, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
+  invoke void @_ZN7Imf_3_421DeepScanLineInputFile12rawPixelDataEiPcRm(ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef %8, ptr noundef nonnull %.sroa.0102.0128, ptr noundef nonnull align 8 dereferenceable(8) %i.a)
           to label %bb.cq unwind label %_ZNSt6vectorIcSaIcEED2Ev.exit.loopexit
 
 bb.cq:                                            ; preds = %.lr.ph
@@ -340,7 +343,7 @@ bb.da:                                            ; preds = %bb.cz
           to label %bb.db unwind label %_ZNSt6vectorIcSaIcEED2Ev.exit.loopexit
 
 bb.db:                                            ; preds = %bb.da
-  %i.hj = load ptr, ptr %i.b, align 8, !tbaa !90  ; 5 uses
+  %i.hj = load ptr, ptr %i.b, align 8, !tbaa !90  ; 4 uses
   %i.hk = getelementptr inbounds nuw i8, ptr %i.hj, i64 184
   %i.hl = load i32, ptr %i.hk, align 8, !tbaa !108
   %i.hm = icmp eq i32 %i.hl, 0
@@ -350,7 +353,7 @@ bb.db:                                            ; preds = %bb.da
   %i.hq = select i1 %i.hm, i32 %i.ho, i32 %i.hp
   %i.hr = getelementptr inbounds nuw i8, ptr %i.hj, i64 176 ; 2 uses
   %i.hs = load i32, ptr %i.hr, align 8, !tbaa !102
-  %i.ht = add nsw i32 %i.hs, %i.hq
+  %i.ht = add nsw i32 %i.hs, %i.hq                ; 2 uses
   store i32 %i.ht, ptr %i.hr, align 8, !tbaa !102
   %i.hu = getelementptr inbounds nuw i8, ptr %i.hj, i64 180 ; 2 uses
   %i.hv = load i32, ptr %i.hu, align 4, !tbaa !107

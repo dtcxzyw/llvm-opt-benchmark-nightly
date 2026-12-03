@@ -205,7 +205,7 @@ bb.a:
   %i.m = alloca [64 x i8], align 8                ; 6 uses
   %i.n = alloca [40 x i8], align 8                ; 8 uses
   %i.o = alloca [32 x i8], align 8                ; 7 uses
-  %i.p = alloca [16 x i8], align 8                ; 5 uses
+  %i.p = alloca [16 x i8], align 8                ; 4 uses
   %i.q = alloca [8 x i8], align 8                 ; 4 uses
   %i.r = alloca [64 x i8], align 8                ; 5 uses
   %i.s = alloca [64 x i8], align 8                ; 5 uses
@@ -253,7 +253,7 @@ bb.a:
   %.sroa.16.i = alloca [64 x i8], align 8         ; 11 uses
   %.sroa.24.i = alloca [208 x i8], align 8        ; 6 uses
   %.sroa.6.sroa.7.i = alloca [64 x i8], align 8   ; 8 uses
-  %i.aw = alloca [376 x i8], align 8              ; 21 uses
+  %i.aw = alloca [376 x i8], align 8              ; 20 uses
   %i.ax = alloca [24 x i8], align 8               ; 6 uses
   %i.ay = alloca [32 x i8], align 8               ; 8 uses
   %i.az = alloca [40 x i8], align 8               ; 4 uses
@@ -503,7 +503,6 @@ bb.u:                                             ; preds = %bb.s
   %i.ds = getelementptr inbounds nuw i8, ptr %i.w, i64 8
   %.sroa.584.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.w, i64 72
   %i.dt = icmp eq i64 %i.dl, 0                    ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   %i.du = getelementptr inbounds nuw i8, ptr %1, i64 96
   %i.dv = load i8, ptr %i.du, align 8, !range !19
   %i.dw = getelementptr inbounds nuw i8, ptr %1, i64 64
@@ -531,7 +530,6 @@ bb.u:                                             ; preds = %bb.s
   %.sroa.5.sroa.8.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aw, i64 328
   %.sroa.5.sroa.9.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aw, i64 336
   %.sroa.5.sroa.10.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aw, i64 344
-  %.sroa.5.sroa.11.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aw, i64 352
   %.sroa.5.sroa.12.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aw, i64 360
   %.sroa.5.sroa.13.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.aw, i64 368
   %i.ea = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -934,7 +932,6 @@ bb.ch:                                            ; preds = %bb.ci, %bb.ca
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.039.i.sroa.8.i, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.039.i.sroa.8.64..sroa_idx.i, i64 40, i1 false), !noalias !21079
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.039.i.sroa.8.128..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(64) %i.s, i64 64, i1 false), !noalias !21079
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.039.i.sroa.8.192..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(64) %i.r, i64 64, i1 false), !noalias !21079
-  %4 = load ptr, ptr %3, align 8, !noalias !21079
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.039.i.sroa.8.256..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(40) %i.n, i64 40, i1 false), !noalias !21079
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !21079
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !21079
@@ -1097,7 +1094,6 @@ bb.dc:                                            ; preds = %bb.da
   store i64 %i.fy, ptr %.sroa.5.sroa.8.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !21077
   store i64 %i.bz, ptr %.sroa.5.sroa.9.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !21077
   store ptr null, ptr %.sroa.5.sroa.10.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !21077
-  store ptr %4, ptr %.sroa.5.sroa.11.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !21077
   store i64 %i.gn, ptr %.sroa.5.sroa.12.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !21077
   store i8 %i.dv, ptr %.sroa.5.sroa.13.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !21077
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.7.i)
@@ -1500,7 +1496,7 @@ bb.a:
   %i.m = alloca [64 x i8], align 8                ; 8 uses
   %i.n = alloca [40 x i8], align 8                ; 7 uses
   %i.o = alloca [32 x i8], align 8                ; 7 uses
-  %i.p = alloca [16 x i8], align 8                ; 5 uses
+  %i.p = alloca [16 x i8], align 8                ; 4 uses
   %i.q = alloca [64 x i8], align 8                ; 10 uses
   %i.r = alloca [64 x i8], align 8                ; 7 uses
   %.sroa.019.i.sroa.5.i.sroa.0.sroa.0 = alloca [48 x i8], align 8 ; 4 uses
@@ -1535,7 +1531,7 @@ bb.a:
   %.sroa.12.i.sroa.0.sroa.0 = alloca [48 x i8], align 8 ; 8 uses
   %.sroa.16.i = alloca [80 x i8], align 8         ; 6 uses
   %.sroa.6.sroa.7.i.sroa.0.sroa.0 = alloca [48 x i8], align 8 ; 7 uses
-  %i.al = alloca [224 x i8], align 8              ; 20 uses
+  %i.al = alloca [224 x i8], align 8              ; 19 uses
   %i.am = alloca [24 x i8], align 8               ; 4 uses
   %i.an = alloca [24 x i8], align 8               ; 6 uses
   %i.ao = alloca [40 x i8], align 8               ; 4 uses
@@ -1779,7 +1775,6 @@ bb.t:                                             ; preds = %bb.r
   %.sroa.538.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.v, i64 72
   %i.dm = getelementptr inbounds nuw i8, ptr %i.t, i64 8
   %.sroa.547.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.t, i64 72
-  %3 = getelementptr inbounds nuw i8, ptr %i.p, i64 8
   %.sroa.453.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 8
   %.sroa.554.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %i.dn = getelementptr inbounds nuw i8, ptr %i.o, i64 24
@@ -1799,7 +1794,6 @@ bb.t:                                             ; preds = %bb.r
   %.sroa.5.sroa.7.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.al, i64 192
   %.sroa.5.sroa.8.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.al, i64 200
   %.sroa.5.sroa.9.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.al, i64 208
-  %.sroa.5.sroa.10.0..sroa.5.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.al, i64 216
   %i.dp = getelementptr inbounds nuw i8, ptr %i.l, i64 8
   %.sroa.544.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 72
   %i.dq = getelementptr inbounds nuw i8, ptr %i.i, i64 8
@@ -2202,7 +2196,6 @@ bb.co:                                            ; preds = %bb.cp, %bb.ch
   %.sroa.019.i.sroa.5.i.sroa.5.48.copyload = load i64, ptr %.sroa.019.i.sroa.5.i.sroa.5.48..sroa_idx, align 8, !noalias !22645
   %.sroa.019.i.sroa.7.64.copyload.i = load i64, ptr %.sroa.019.i.sroa.7.64..sroa_idx.i, align 8, !noalias !22645
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.019.i.sroa.8.i, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.019.i.sroa.8.64..sroa_idx.i, i64 40, i1 false), !noalias !22645
-  %4 = load ptr, ptr %3, align 8, !noalias !22645
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.019.i.sroa.8.128..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(40) %i.n, i64 40, i1 false), !noalias !22645
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !22645
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !22645
@@ -2220,7 +2213,6 @@ bb.cp:                                            ; preds = %bb.cn
 bb.cq:                                            ; preds = %bb.co, %bb.ce, %bb.ca
   %.sroa.12.i.sroa.0.sroa.8.0 = phi i64 [ %i.gw, %bb.co ], [ %.sroa.611.i.i.sroa.0.sroa.6.0.copyload, %bb.ce ], [ %.sroa.6.i.i.sroa.0.sroa.6.0.copyload, %bb.ca ] ; 2 uses
   %.sroa.12.i.sroa.9.0 = phi i64 [ %.sroa.019.i.sroa.5.i.sroa.5.48.copyload, %bb.co ], [ %.sroa.611.i.i.sroa.6.0.copyload, %bb.ce ], [ %.sroa.6.i.i.sroa.6.0.copyload, %bb.ca ] ; 2 uses
-  %.sroa.23.0.i = phi ptr [ %4, %bb.co ], [ undef, %bb.ce ], [ undef, %bb.ca ]
   %.sroa.19.0.i = phi i64 [ %.sroa.0.0.i.i, %bb.co ], [ undef, %bb.ce ], [ undef, %bb.ca ]
   %.sroa.18.0.i = phi i64 [ %i.gn, %bb.co ], [ undef, %bb.ce ], [ undef, %bb.ca ]
   %.sroa.14.0.i = phi i64 [ %.sroa.019.i.sroa.7.64.copyload.i, %bb.co ], [ %.sroa.547.0.copyload.i.i, %bb.ce ], [ %.sroa.538.0.copyload.i.i, %bb.ca ] ; 2 uses
@@ -2280,7 +2272,6 @@ bb.cx:                                            ; preds = %bb.cv
   store i64 %i.gi, ptr %.sroa.5.sroa.7.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !22632
   store i64 %.val69.i.i.fr, ptr %.sroa.5.sroa.8.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !22632
   store ptr null, ptr %.sroa.5.sroa.9.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !22632
-  store ptr %.sroa.23.0.i, ptr %.sroa.5.sroa.10.0..sroa.5.0..sroa_idx.sroa_idx.i, align 8, !noalias !22632
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.7.i.sroa.0.sroa.0)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aj), !noalias !22632
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.67.sroa.7.i.sroa.0.sroa.0)
@@ -2683,14 +2674,13 @@ bb.p:                                             ; preds = %bb.o
           to label %bb.r unwind label %bb.h, !noalias !25353
 
 bb.q:                                             ; preds = %bb.r, %bb.j
+  %.sroa.4213.0.copyload = phi i64 [ %.sroa.4213.0.copyload.pre, %bb.r ], [ undef, %bb.j ]
   %.sroa.0212.0.copyload = phi i64 [ %.sroa.0212.0.copyload.pre, %bb.r ], [ 2, %bb.j ]
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5214)
   %.sroa.5214.40..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.5214, i64 24
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %.sroa.5214.40..sroa_idx, ptr noundef nonnull align 8 dereferenceable(48) %i.ai, i64 48, i1 false), !noalias !25352
   %.sroa.8.40..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ai, i64 48
-  %.sroa.8.40.copyload = load i64, ptr %.sroa.8.40..sroa_idx, align 8, !noalias !25352
-  %.sroa.4213.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
-  %.sroa.4213.0.copyload.a = load i64, ptr %.sroa.4213.0..sroa_idx, align 8, !noalias !25352
+  %.sroa.4213.0.copyload.a = load i64, ptr %.sroa.8.40..sroa_idx, align 8, !noalias !25352
   %.sroa.5214.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ae, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5214, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.5214.0..sroa_idx, i64 24, i1 false), !noalias !25352
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(56) %.sroa.10, ptr noundef nonnull align 8 dereferenceable(56) %.sroa.5214, i64 56, i1 false), !noalias !25354
@@ -2702,11 +2692,13 @@ bb.q:                                             ; preds = %bb.r, %bb.j
 bb.r:                                             ; preds = %bb.p
   call void @llvm.lifetime.end.p0(ptr nonnull %i.af), !noalias !25352
   %.sroa.0212.0.copyload.pre = load i64, ptr %i.ae, align 8, !noalias !25352
+  %.sroa.4213.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ae, i64 8
+  %.sroa.4213.0.copyload.pre = load i64, ptr %.sroa.4213.0..sroa_idx.phi.trans.insert, align 8, !noalias !25352
   br label %bb.q
 
 bb.s:                                             ; preds = %bb.q, %bb.g
-  %.sroa.12.0 = phi i64 [ %.sroa.8.40.copyload, %bb.q ], [ undef, %bb.g ]
-  %.sroa.7.0 = phi i64 [ %.sroa.4213.0.copyload.a, %bb.q ], [ %i.bp, %bb.g ] ; 2 uses
+  %.sroa.12.0 = phi i64 [ %.sroa.4213.0.copyload.a, %bb.q ], [ undef, %bb.g ]
+  %.sroa.7.0 = phi i64 [ %.sroa.4213.0.copyload, %bb.q ], [ %i.bp, %bb.g ] ; 2 uses
   %.sroa.0.0 = phi i64 [ %.sroa.0212.0.copyload, %bb.q ], [ -1, %bb.g ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai), !noalias !25352
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aj), !noalias !25352
@@ -3109,15 +3101,12 @@ bb.cl:                                            ; preds = %bb.ck
           to label %bb.cn unwind label %bb.ce, !noalias !26221
 
 bb.cm:                                            ; preds = %bb.cn, %bb.ck, %bb.cj, %bb.cg, %bb.cf
-  %3 = phi i64 [ %.pre.i, %bb.cn ], [ 0, %bb.ck ], [ 0, %bb.cj ], [ 0, %bb.cg ], [ 0, %bb.cf ]
-  %.sroa.018.i.sroa.0.0.copyload.i.a = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.pre.i, %bb.cn ], [ 2, %bb.ck ], [ 2, %bb.cj ], [ 2, %bb.cg ], [ 2, %bb.cf ]
+  %.sroa.018.i.sroa.0.0.copyload.i.a = phi i64 [ %.pre.i, %bb.cn ], [ 0, %bb.ck ], [ 0, %bb.cj ], [ 0, %bb.cg ], [ 0, %bb.cf ]
+  %.sroa.018.i.sroa.6.0.copyload.i = phi ptr [ %.sroa.018.i.sroa.6.0.copyload.pre.i, %bb.cn ], [ undef, %bb.ck ], [ undef, %bb.cj ], [ undef, %bb.cg ], [ undef, %bb.cf ]
+  %.sroa.018.i.sroa.5.0.copyload.i = phi ptr [ %.sroa.018.i.sroa.5.0.copyload.pre.i, %bb.cn ], [ undef, %bb.ck ], [ undef, %bb.cj ], [ undef, %bb.cg ], [ undef, %bb.cf ]
+  %.sroa.018.i.sroa.4.0.copyload.i = phi i64 [ %.sroa.018.i.sroa.4.0.copyload.pre.i, %bb.cn ], [ undef, %bb.ck ], [ undef, %bb.cj ], [ undef, %bb.cg ], [ undef, %bb.cf ]
+  %.sroa.018.i.sroa.0.0.copyload.i = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.pre.i, %bb.cn ], [ 2, %bb.ck ], [ 2, %bb.cj ], [ 2, %bb.cg ], [ 2, %bb.cf ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.15.sroa.8.sroa.8.i, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.611.i.sroa.7.0..sroa_idx132.i, i64 24, i1 false), !noalias !26222
-  %.sroa.018.i.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  %.sroa.018.i.sroa.4.0.copyload.i = load i64, ptr %.sroa.018.i.sroa.4.0..sroa_idx.i, align 8, !noalias !26220
-  %.sroa.018.i.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.o, i64 16
-  %.sroa.018.i.sroa.5.0.copyload.i = load ptr, ptr %.sroa.018.i.sroa.5.0..sroa_idx.i, align 8, !noalias !26220
-  %.sroa.018.i.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.o, i64 24
-  %.sroa.018.i.sroa.6.0.copyload.i = load ptr, ptr %.sroa.018.i.sroa.6.0..sroa_idx.i, align 8, !noalias !26220
   call void @llvm.lifetime.end.p0(ptr nonnull %i.q), !noalias !26220
   call void @llvm.lifetime.end.p0(ptr nonnull %i.r), !noalias !26220
   %i.gb = bitcast float %i.bo to i32
@@ -3126,12 +3115,18 @@ bb.cm:                                            ; preds = %bb.cn, %bb.ck, %bb.
 bb.cn:                                            ; preds = %bb.cl
   call void @llvm.lifetime.end.p0(ptr nonnull %i.p), !noalias !26220
   %.sroa.018.i.sroa.0.0.copyload.pre.i = load i64, ptr %i.o, align 8, !noalias !26220
+  %.sroa.018.i.sroa.4.0..sroa_idx.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.o, i64 8
+  %.sroa.018.i.sroa.4.0.copyload.pre.i = load i64, ptr %.sroa.018.i.sroa.4.0..sroa_idx.phi.trans.insert.i, align 8, !noalias !26220
+  %.sroa.018.i.sroa.5.0..sroa_idx.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.o, i64 16
+  %.sroa.018.i.sroa.5.0.copyload.pre.i = load ptr, ptr %.sroa.018.i.sroa.5.0..sroa_idx.phi.trans.insert.i, align 8, !noalias !26220
+  %.sroa.018.i.sroa.6.0..sroa_idx.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.o, i64 24
+  %.sroa.018.i.sroa.6.0.copyload.pre.i = load ptr, ptr %.sroa.018.i.sroa.6.0..sroa_idx.phi.trans.insert.i, align 8, !noalias !26220
   %.sroa.018.i.sroa.7.0..sroa_idx.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.o, i64 32
   %.pre.i = load i64, ptr %.sroa.018.i.sroa.7.0..sroa_idx.phi.trans.insert.i, align 8, !noalias !26220
   br label %bb.cm
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs3NyA1pFSltE_9candle_nn6linear6LinearECs1dZk1kIfPhr_19candle_transformers.exit.i40.i: ; preds = %bb.cm, %bb.cc, %bb.cb, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i, %bb.bs
-  %.sroa.15.sroa.0.0.i = phi i64 [ %3, %bb.cm ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload147.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload147.i, %bb.cc ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload147.i, %bb.cb ], [ %.sroa.15.sroa.0.0.copyload.i, %bb.bs ] ; 2 uses
+  %.sroa.15.sroa.0.0.i = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.i.a, %bb.cm ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload147.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload147.i, %bb.cc ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload147.i, %bb.cb ], [ %.sroa.15.sroa.0.0.copyload.i, %bb.bs ] ; 2 uses
   %.sroa.15.sroa.8.sroa.0.0.i = phi i64 [ %i.ft, %bb.cm ], [ %.sroa.611.i.sroa.8.sroa.7.0.copyload149.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ %.sroa.611.i.sroa.8.sroa.7.0.copyload149.i, %bb.cc ], [ %.sroa.611.i.sroa.8.sroa.7.0.copyload149.i, %bb.cb ], [ %.sroa.15.sroa.8.sroa.0.0.copyload.i, %bb.bs ] ; 2 uses
   %.sroa.19.0.i = phi i32 [ %i.gb, %bb.cm ], [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ undef, %bb.cc ], [ undef, %bb.cb ], [ undef, %bb.bs ]
   %.sroa.18.0.i = phi ptr [ %i.fp, %bb.cm ], [ %.sroa.18.48.copyload.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ %.sroa.18.48.copyload.i, %bb.cc ], [ %.sroa.18.48.copyload.i, %bb.cb ], [ %.sroa.18.32.copyload.i, %bb.bs ] ; 2 uses
@@ -3139,7 +3134,7 @@ _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs3NyA1pFSltE_9candle_nn6linear6Line
   %.sroa.1457.0.i = phi ptr [ %.sroa.018.i.sroa.6.0.copyload.i, %bb.cm ], [ %.sroa.611.i.sroa.7.0.copyload131.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ %.sroa.611.i.sroa.7.0.copyload131.i, %bb.cc ], [ %.sroa.611.i.sroa.7.0.copyload131.i, %bb.cb ], [ %i.eu, %bb.bs ] ; 2 uses
   %.sroa.12.0.i = phi ptr [ %.sroa.018.i.sroa.5.0.copyload.i, %bb.cm ], [ %.sroa.611.i.sroa.0.0.copyload129.i, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ %.sroa.611.i.sroa.0.0.copyload129.i, %bb.cc ], [ %.sroa.611.i.sroa.0.0.copyload129.i, %bb.cb ], [ %i.es, %bb.bs ] ; 2 uses
   %.sroa.854.0.i = phi i64 [ %.sroa.018.i.sroa.4.0.copyload.i, %bb.cm ], [ %i.ey, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ %i.ey, %bb.cc ], [ %i.ey, %bb.cb ], [ %i.eq, %bb.bs ] ; 2 uses
-  %.sroa.053.0.i = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.i.a, %bb.cm ], [ -1, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ -1, %bb.cc ], [ -1, %bb.cb ], [ -1, %bb.bs ] ; 2 uses
+  %.sroa.053.0.i = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.i, %bb.cm ], [ -1, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i41.i ], [ -1, %bb.cc ], [ -1, %bb.cb ], [ -1, %bb.bs ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !noalias !26220
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3NyA1pFSltE_9candle_nn11var_builder14VarBuilderArgsINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDNtBE_13SimpleBackendEL_EEECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.aq)
           to label %bb.cr unwind label %bb.bn, !noalias !26221
@@ -3497,9 +3492,8 @@ bb.dz:                                            ; preds = %bb.dy
           to label %bb.eb unwind label %bb.dr, !noalias !26238
 
 bb.ea:                                            ; preds = %bb.eb, %bb.dt
-  %.sroa.7.8.copyload82.a = phi ptr [ %.sroa.7.8.copyload82.pre, %bb.eb ], [ inttoptr (i64 2 to ptr), %bb.dt ]
-  %.sroa.11.8..sroa_idx84 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
-  %.sroa.11.8.copyload85 = load ptr, ptr %.sroa.11.8..sroa_idx84, align 8, !noalias !26239
+  %.sroa.7.8.copyload82.a = phi ptr [ %.sroa.11.8.copyload85.pre, %bb.eb ], [ undef, %bb.dt ]
+  %.sroa.7.8.copyload82 = phi ptr [ %.sroa.7.8.copyload82.pre, %bb.eb ], [ inttoptr (i64 2 to ptr), %bb.dt ]
   %.sroa.1286.8..sroa_idx87 = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.1286, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.1286.8..sroa_idx87, i64 24, i1 false), !noalias !26239
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !26237
@@ -3508,6 +3502,8 @@ bb.ea:                                            ; preds = %bb.eb, %bb.dt
 bb.eb:                                            ; preds = %bb.dz
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !26237
   %.sroa.7.8.copyload82.pre = load ptr, ptr %i.j, align 8, !noalias !26239
+  %.sroa.11.8..sroa_idx84.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.j, i64 8
+  %.sroa.11.8.copyload85.pre = load ptr, ptr %.sroa.11.8..sroa_idx84.phi.trans.insert, align 8, !noalias !26239
   br label %bb.ea
 
 bb.ec:                                            ; preds = %bb.ea, %bb.dq
@@ -3515,8 +3511,8 @@ bb.ec:                                            ; preds = %bb.ea, %bb.dq
   %.sroa.15.0 = phi i8 [ %i.hf, %bb.ea ], [ %.sroa.15.24.copyload, %bb.dq ] ; 2 uses
   %.sroa.1489.0 = phi ptr [ %i.hb, %bb.ea ], [ %.sroa.1489.24.copyload, %bb.dq ] ; 2 uses
   %.sroa.13.0 = phi ptr [ %i.gz, %bb.ea ], [ %.sroa.13.24.copyload, %bb.dq ] ; 2 uses
-  %.sroa.11.0 = phi ptr [ %.sroa.11.8.copyload85, %bb.ea ], [ %i.hb, %bb.dq ] ; 2 uses
-  %.sroa.7.0 = phi ptr [ %.sroa.7.8.copyload82.a, %bb.ea ], [ %i.gz, %bb.dq ] ; 2 uses
+  %.sroa.11.0 = phi ptr [ %.sroa.7.8.copyload82.a, %bb.ea ], [ %i.hb, %bb.dq ] ; 2 uses
+  %.sroa.7.0 = phi ptr [ %.sroa.7.8.copyload82, %bb.ea ], [ %i.gz, %bb.dq ] ; 2 uses
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3NyA1pFSltE_9candle_nn11var_builder14VarBuilderArgsINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDNtBE_13SimpleBackendEL_EEECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.ba)
           to label %bb.ee unwind label %bb.dk, !noalias !26238
 
@@ -3792,15 +3788,12 @@ bb.ff:                                            ; preds = %bb.fe
           to label %bb.fh unwind label %bb.ey, !noalias !26243
 
 bb.fg:                                            ; preds = %bb.ez, %bb.fa, %bb.fd, %bb.fe, %bb.fh
-  %4 = phi i64 [ %.pre, %bb.fh ], [ 0, %bb.fe ], [ 0, %bb.fd ], [ 0, %bb.fa ], [ 0, %bb.ez ]
-  %.sroa.018.i.sroa.0.0.copyload.a = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.pre, %bb.fh ], [ 2, %bb.fe ], [ 2, %bb.fd ], [ 2, %bb.fa ], [ 2, %bb.ez ]
+  %.sroa.018.i.sroa.0.0.copyload.a = phi i64 [ %.pre, %bb.fh ], [ 0, %bb.fe ], [ 0, %bb.fd ], [ 0, %bb.fa ], [ 0, %bb.ez ]
+  %.sroa.018.i.sroa.6.0.copyload = phi ptr [ %.sroa.018.i.sroa.6.0.copyload.pre, %bb.fh ], [ undef, %bb.fe ], [ undef, %bb.fd ], [ undef, %bb.fa ], [ undef, %bb.ez ]
+  %.sroa.018.i.sroa.5.0.copyload = phi ptr [ %.sroa.018.i.sroa.5.0.copyload.pre, %bb.fh ], [ undef, %bb.fe ], [ undef, %bb.fd ], [ undef, %bb.fa ], [ undef, %bb.ez ]
+  %.sroa.018.i.sroa.4.0.copyload = phi i64 [ %.sroa.018.i.sroa.4.0.copyload.pre, %bb.fh ], [ undef, %bb.fe ], [ undef, %bb.fd ], [ undef, %bb.fa ], [ undef, %bb.ez ]
+  %.sroa.018.i.sroa.0.0.copyload = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.pre, %bb.fh ], [ 2, %bb.fe ], [ 2, %bb.fd ], [ 2, %bb.fa ], [ 2, %bb.ez ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.15103.sroa.8.sroa.8, ptr noundef nonnull align 8 dereferenceable(24) %.sroa.611.i.sroa.7.0..sroa_idx246, i64 24, i1 false), !noalias !26244
-  %.sroa.018.i.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %.sroa.018.i.sroa.4.0.copyload = load i64, ptr %.sroa.018.i.sroa.4.0..sroa_idx, align 8, !noalias !26242
-  %.sroa.018.i.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %.sroa.018.i.sroa.5.0.copyload = load ptr, ptr %.sroa.018.i.sroa.5.0..sroa_idx, align 8, !noalias !26242
-  %.sroa.018.i.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %.sroa.018.i.sroa.6.0.copyload = load ptr, ptr %.sroa.018.i.sroa.6.0..sroa_idx, align 8, !noalias !26242
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !26242
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !26242
   %i.jf = bitcast float %i.bo to i32
@@ -3809,20 +3802,26 @@ bb.fg:                                            ; preds = %bb.ez, %bb.fa, %bb.
 bb.fh:                                            ; preds = %bb.ff
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !26242
   %.sroa.018.i.sroa.0.0.copyload.pre = load i64, ptr %i.a, align 8, !noalias !26242
+  %.sroa.018.i.sroa.4.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %.sroa.018.i.sroa.4.0.copyload.pre = load i64, ptr %.sroa.018.i.sroa.4.0..sroa_idx.phi.trans.insert, align 8, !noalias !26242
+  %.sroa.018.i.sroa.5.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %.sroa.018.i.sroa.5.0.copyload.pre = load ptr, ptr %.sroa.018.i.sroa.5.0..sroa_idx.phi.trans.insert, align 8, !noalias !26242
+  %.sroa.018.i.sroa.6.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 24
+  %.sroa.018.i.sroa.6.0.copyload.pre = load ptr, ptr %.sroa.018.i.sroa.6.0..sroa_idx.phi.trans.insert, align 8, !noalias !26242
   %.sroa.018.i.sroa.7.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 32
   %.pre = load i64, ptr %.sroa.018.i.sroa.7.0..sroa_idx.phi.trans.insert, align 8, !noalias !26242
   br label %bb.fg
 
 _RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCs3NyA1pFSltE_9candle_nn6linear6LinearECs1dZk1kIfPhr_19candle_transformers.exit.i: ; preds = %bb.fg, %bb.ew, %bb.ev, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i, %bb.em
   %.sroa.15103.sroa.8.sroa.0.0 = phi i64 [ %i.ix, %bb.fg ], [ %.sroa.611.i.sroa.8.sroa.7.0.copyload261, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %.sroa.611.i.sroa.8.sroa.7.0.copyload261, %bb.ew ], [ %.sroa.611.i.sroa.8.sroa.7.0.copyload261, %bb.ev ], [ %.sroa.15103.sroa.8.sroa.0.0.copyload, %bb.em ] ; 2 uses
-  %.sroa.15103.sroa.0.0 = phi i64 [ %4, %bb.fg ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload259, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload259, %bb.ew ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload259, %bb.ev ], [ %.sroa.15103.sroa.0.0.copyload, %bb.em ] ; 2 uses
+  %.sroa.15103.sroa.0.0 = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.a, %bb.fg ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload259, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload259, %bb.ew ], [ %.sroa.611.i.sroa.8.sroa.0.0.copyload259, %bb.ev ], [ %.sroa.15103.sroa.0.0.copyload, %bb.em ] ; 2 uses
   %.sroa.19.0 = phi i32 [ %i.jf, %bb.fg ], [ undef, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ undef, %bb.ew ], [ undef, %bb.ev ], [ undef, %bb.em ]
   %.sroa.18105.0 = phi ptr [ %i.it, %bb.fg ], [ %.sroa.18105.48.copyload, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %.sroa.18105.48.copyload, %bb.ew ], [ %.sroa.18105.48.copyload, %bb.ev ], [ %.sroa.18105.32.copyload, %bb.em ] ; 2 uses
   %.sroa.17.0 = phi ptr [ %i.is, %bb.fg ], [ %.sroa.17.48.copyload, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %.sroa.17.48.copyload, %bb.ew ], [ %.sroa.17.48.copyload, %bb.ev ], [ %.sroa.17.32.copyload, %bb.em ] ; 2 uses
   %.sroa.14101.0 = phi ptr [ %.sroa.018.i.sroa.6.0.copyload, %bb.fg ], [ %.sroa.611.i.sroa.7.0.copyload245, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %.sroa.611.i.sroa.7.0.copyload245, %bb.ew ], [ %.sroa.611.i.sroa.7.0.copyload245, %bb.ev ], [ %i.hy, %bb.em ] ; 2 uses
   %.sroa.1299.0 = phi ptr [ %.sroa.018.i.sroa.5.0.copyload, %bb.fg ], [ %.sroa.611.i.sroa.0.0.copyload243, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %.sroa.611.i.sroa.0.0.copyload243, %bb.ew ], [ %.sroa.611.i.sroa.0.0.copyload243, %bb.ev ], [ %i.hw, %bb.em ] ; 2 uses
   %.sroa.897.0 = phi i64 [ %.sroa.018.i.sroa.4.0.copyload, %bb.fg ], [ %i.ic, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ %i.ic, %bb.ew ], [ %i.ic, %bb.ev ], [ %i.hu, %bb.em ] ; 2 uses
-  %.sroa.096.0 = phi i64 [ %.sroa.018.i.sroa.0.0.copyload.a, %bb.fg ], [ -1, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ -1, %bb.ew ], [ -1, %bb.ev ], [ -1, %bb.em ] ; 2 uses
+  %.sroa.096.0 = phi i64 [ %.sroa.018.i.sroa.0.0.copyload, %bb.fg ], [ -1, %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueNtNtCsltEA4u8Pgfu_11candle_core6tensor6TensorECs1dZk1kIfPhr_19candle_transformers.exit.i.i ], [ -1, %bb.ew ], [ -1, %bb.ev ], [ -1, %bb.em ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i), !noalias !26242
   invoke fastcc void @_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCs3NyA1pFSltE_9candle_nn11var_builder14VarBuilderArgsINtNtCsgCecv3eZDcN_5alloc5boxed3BoxDNtBE_13SimpleBackendEL_EEECs1dZk1kIfPhr_19candle_transformers(ptr noalias nofree noundef nonnull align 8 dereferenceable(40) %i.az)
           to label %bb.fl unwind label %bb.eh, !noalias !26243
@@ -4225,12 +4224,12 @@ bb.gp:                                            ; preds = %bb.go
           to label %bb.gr unwind label %bb.gh, !noalias !31491
 
 bb.gq:                                            ; preds = %bb.gr, %bb.gj
+  %.sroa.5267.0.copyload = phi ptr [ %.sroa.5267.0.copyload.pre, %bb.gr ], [ undef, %bb.gj ]
+  %.sroa.4266.0.copyload = phi i64 [ %.sroa.4266.0.copyload.pre, %bb.gr ], [ undef, %bb.gj ]
   %.sroa.0265.0.copyload = phi i64 [ %.sroa.0265.0.copyload.pre, %bb.gr ], [ 2, %bb.gj ]
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6268)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %.sroa.6268.552..sroa_idx, ptr noundef nonnull align 8 dereferenceable(24) %i.bj, i64 24, i1 false), !noalias !31490
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(512) %.sroa.6268.40..sroa_idx, ptr noundef nonnull align 8 dereferenceable(512) %i.bg, i64 512, i1 false), !noalias !31490
-  %.sroa.4266.0.copyload = load i64, ptr %.sroa.4266.0..sroa_idx, align 8, !noalias !31490
-  %.sroa.5267.0.copyload = load ptr, ptr %.sroa.5267.0..sroa_idx, align 8, !noalias !31490
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6268, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6268.0..sroa_idx, i64 16, i1 false), !noalias !31490
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %.sroa.13, ptr noundef nonnull align 8 dereferenceable(64) %.sroa.6268, i64 64, i1 false), !noalias !31493
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(488) %.sroa.14, ptr noundef nonnull align 8 dereferenceable(488) %.sroa.6268.88..sroa_idx, i64 488, i1 false), !noalias !31493
@@ -4241,6 +4240,8 @@ bb.gq:                                            ; preds = %bb.gr, %bb.gj
 bb.gr:                                            ; preds = %bb.gp
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bd), !noalias !31490
   %.sroa.0265.0.copyload.pre = load i64, ptr %i.bc, align 8, !noalias !31490
+  %.sroa.4266.0.copyload.pre = load i64, ptr %.sroa.4266.0..sroa_idx, align 8, !noalias !31490
+  %.sroa.5267.0.copyload.pre = load ptr, ptr %.sroa.5267.0..sroa_idx, align 8, !noalias !31490
   br label %bb.gq
 
 bb.gs:                                            ; preds = %_RINvNtCsf3Ta7LF998c_4core3ptr9drop_glueINtNtCsgCecv3eZDcN_5alloc3vec3VecNtNtNtNtCs1dZk1kIfPhr_19candle_transformers6models16segment_anything8tiny_vit12TinyViTBlockEEB1g_.exit.invoke.i

@@ -204,9 +204,9 @@ bb.j:                                             ; preds = %bb.h
 ; Function Attrs: nonlazybind uwtable
 define { i1, i8 } @_RNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks(ptr noundef nonnull align 8 %0, i1 noundef zeroext %1) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
-  %i.a = alloca [32 x i8], align 8                ; 7 uses
-  %i.b = alloca [24 x i8], align 8                ; 12 uses
-  %i.c = alloca [24 x i8], align 8                ; 14 uses
+  %i.a = alloca [32 x i8], align 8                ; 8 uses
+  %i.b = alloca [24 x i8], align 8                ; 14 uses
+  %i.c = alloca [24 x i8], align 8                ; 17 uses
   %i.d = load i64, ptr %0, align 8, !range !8, !noundef !5
   %i.e = trunc nuw i64 %i.d to i1
   br i1 %i.e, label %bb.b, label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks20opt_tendril_as_slice.exit
@@ -399,20 +399,25 @@ _RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks1
   %.sroa.033.0114 = phi i1 [ %.sroa.033.0115, %bb.aa ], [ %.sroa.033.0121, %bb.ab ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b)
   %.not.i93 = icmp eq ptr %.sroa.0.0.i90, null
-  br i1 %.not.i93, label %3, label %bb.ac
+  br i1 %.not.i93, label %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge, label %bb.ac
 
 bb.ac:                                            ; preds = %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit
   %i.bt = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i90, i64 %.sroa.3.0.i89
   invoke void @_RNvXs_NtNtCsexYYUdYSQU6_5alloc3vec21spec_from_iter_nestedINtB6_3VechEINtB4_18SpecFromIterNestedhINtNtNtNtCskKLDkoKarTP_4core4iter8adapters3map3MapINtNtNtB1F_5slice4iter4IterhENCNvMs_NtB8_5sliceSh18to_ascii_lowercase0EE9from_iterCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noundef nonnull readonly %.sroa.0.0.i90, ptr noundef nonnull readonly %i.bt)
-          to label %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge unwind label %bb.aw
+          to label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 unwind label %bb.aw
 
-._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge: ; preds = %bb.ac
-  %.pre.a = load i64, ptr %i.b, align 8, !range !4
-  %2 = icmp ne i64 %.pre.a, -1
-  br label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94.a
-
-3:                                                ; preds = %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit
+._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge: ; preds = %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit
   store i64 -1, ptr %i.b, align 8, !alias.scope !96
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
+  %2 = load i64, ptr %i.c, align 8, !range !4, !noundef !5
+  %.not72156 = icmp eq i64 %2, -1                 ; 3 uses
+  %3 = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
+  %4 = load ptr, ptr %3, align 8, !nonnull !5     ; 2 uses
+  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %.pre.a = load i64, ptr %5, align 8
+  %.sroa.5.0157 = select i1 %.not72156, i64 undef, i64 %.pre.a
+  %.sroa.042.0158 = select i1 %.not72156, ptr null, ptr %4
+  %6 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   br label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94.a
 
 bb.ad:                                            ; preds = %bb.w
@@ -583,29 +588,44 @@ bb.aw:                                            ; preds = %bb.ac
           cleanup
   br label %.body
 
-_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94.a: ; preds = %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge, %3
-  %.not73 = phi i1 [ %2, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ false, %3 ] ; 4 uses
+_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94: ; preds = %bb.ac
+  %.pre = load i64, ptr %i.b, align 8, !range !4
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %.pre150 = load ptr, ptr %.phi.trans.insert, align 8
+  %.phi.trans.insert151 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  %.pre152 = load i64, ptr %.phi.trans.insert151, align 8
+  %.pre.fr = freeze i64 %.pre
+  %7 = icmp ne i64 %.pre.fr, -1                   ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %4 = load i64, ptr %i.c, align 8, !range !4, !noundef !5
-  %.not72 = icmp eq i64 %4, -1                    ; 4 uses
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 3 uses
-  %6 = load ptr, ptr %5, align 8, !nonnull !5     ; 6 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  %8 = load i64, ptr %7, align 8
-  %.sroa.5.0 = select i1 %.not72, i64 undef, i64 %8 ; 6 uses
-  %.sroa.042.0 = select i1 %.not72, ptr null, ptr %6
-  %9 = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 3 uses
-  %10 = load ptr, ptr %9, align 8, !nonnull !5
-  %11 = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  %8 = load i64, ptr %i.c, align 8, !range !4, !noundef !5
+  %.not72 = icmp eq i64 %8, -1                    ; 3 uses
+  %9 = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
+  %10 = load ptr, ptr %9, align 8, !nonnull !5    ; 2 uses
+  %11 = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %12 = load i64, ptr %11, align 8
-  %.sroa.043.0 = select i1 %.not73, ptr %10, ptr null
-  store ptr %.sroa.042.0, ptr %i.a, align 8
+  %.sroa.5.0 = select i1 %.not72, i64 undef, i64 %12
+  %.sroa.042.0 = select i1 %.not72, ptr null, ptr %10
+  %13 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %spec.select = select i1 %7, ptr %.pre150, ptr null
+  br label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94.a
+
+_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94.a: ; preds = %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge
+  %14 = phi i64 [ undef, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %.pre152, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ]
+  %.not73160174 = phi i1 [ false, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %7, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ] ; 3 uses
+  %.not72161173 = phi i1 [ %.not72156, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %.not72, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ] ; 2 uses
+  %15 = phi ptr [ %3, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %9, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ] ; 2 uses
+  %16 = phi ptr [ %4, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %10, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ] ; 5 uses
+  %.sroa.5.0162172 = phi i64 [ %.sroa.5.0157, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %.sroa.5.0, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ] ; 6 uses
+  %.sroa.042.0163171 = phi ptr [ %.sroa.042.0158, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %.sroa.042.0, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ]
+  %17 = phi ptr [ %6, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %13, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ] ; 2 uses
+  %18 = phi ptr [ null, %._RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94_crit_edge ], [ %spec.select, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks18opt_to_ascii_lower.exit94 ]
+  store ptr %.sroa.042.0163171, ptr %i.a, align 8
   %i.fd = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  store i64 %.sroa.5.0, ptr %i.fd, align 8
+  store i64 %.sroa.5.0162172, ptr %i.fd, align 8
   %i.fe = getelementptr inbounds nuw i8, ptr %i.a, i64 16 ; 2 uses
-  store ptr %.sroa.043.0, ptr %i.fe, align 8
+  store ptr %18, ptr %i.fe, align 8
   %i.ff = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  store i64 %12, ptr %i.ff, align 8
+  store i64 %14, ptr %i.ff, align 8
   %i.fg = getelementptr inbounds nuw i8, ptr %0, i64 72
   %i.fh = load i8, ptr %i.fg, align 8, !range !97, !noundef !5
   %i.fi = trunc nuw i8 %i.fh to i1
@@ -623,17 +643,17 @@ bb.ax:                                            ; preds = %_RNvNvNtNtCsbmOI1VU
   br i1 %brmerge81, label %.critedge, label %bb.ay
 
 bb.ay:                                            ; preds = %bb.ax
-  br i1 %.not72, label %bb.ba, label %bb.az
+  br i1 %.not72161173, label %bb.ba, label %bb.az
 
 bb.az:                                            ; preds = %bb.ay
   %i.fo = invoke noundef zeroext i1 @_RNvXsf_NtNtCskKLDkoKarTP_4core5slice3cmpReNtB5_13SliceContains14slice_containsCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.a, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) @5, i64 noundef 3)
           to label %bb.bb unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ba:                                            ; preds = %bb.ay
-  br i1 %.not73, label %bb.bh, label %.critedge
+  br i1 %.not73160174, label %bb.bh, label %.critedge
 
 .thread122:                                       ; preds = %bb.bb
-  br i1 %.not73, label %bb.bh, label %.thread123
+  br i1 %.not73160174, label %bb.bh, label %.thread123
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.bk, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit, %bb.bl, %bb.bm, %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit100, %bb.bh, %bb.az
   %lpad.loopexit.split-lp155 = landingpad { ptr, i32 }
@@ -663,7 +683,7 @@ bb.bd:                                            ; preds = %bb.bc
   br i1 %i.fs, label %.body, label %bb.be
 
 bb.be:                                            ; preds = %bb.bd
-  %.val3.i.i.i = load ptr, ptr %9, align 8, !alias.scope !100, !nonnull !5, !noundef !5
+  %.val3.i.i.i = load ptr, ptr %17, align 8, !alias.scope !100, !nonnull !5, !noundef !5
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i.i.i, i64 noundef %.val2.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !101
   br label %.body
 
@@ -673,7 +693,7 @@ bb.bf:                                            ; preds = %bb.bc
   br i1 %i.ft, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEECsbmOI1VUejFP_9html5ever.exit, label %bb.bg
 
 bb.bg:                                            ; preds = %bb.bf
-  %.val1.i.i.i = load ptr, ptr %9, align 8, !alias.scope !100, !nonnull !5, !noundef !5
+  %.val1.i.i.i = load ptr, ptr %17, align 8, !alias.scope !100, !nonnull !5, !noundef !5
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i, i64 noundef %.val.i.i.i, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !102
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEECsbmOI1VUejFP_9html5ever.exit
 
@@ -682,7 +702,7 @@ bb.bh:                                            ; preds = %.thread122, %bb.ba
           to label %bb.bi unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.bi:                                            ; preds = %bb.bh
-  %brmerge82 = or i1 %.not72, %i.fu
+  %brmerge82 = or i1 %.not72161173, %i.fu
   %.mux83 = select i1 %i.fu, i8 0, i8 2
   br i1 %brmerge82, label %.critedge, label %.thread123
 
@@ -701,42 +721,42 @@ bb.bk:                                            ; preds = %.thread123, %bb.bj
   %.val3.i.i = load ptr, ptr %.ptr, align 8, !alias.scope !103, !noalias !104, !nonnull !5, !noundef !5
   %i.fv = getelementptr i8, ptr %.ptr, i64 8
   %.val4.i.i = load i64, ptr %i.fv, align 8, !alias.scope !103, !noalias !104, !noundef !5
-  %i.fw = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %.sroa.5.0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val3.i.i, i64 noundef %.val4.i.i)
+  %i.fw = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %16, i64 noundef %.sroa.5.0162172, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %.val3.i.i, i64 noundef %.val4.i.i)
           to label %.noexc95 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !105
 
 .noexc95:                                         ; preds = %bb.bk
   br i1 %i.fw, label %.critedge, label %bb.bj
 
 _RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit: ; preds = %bb.bj
-  %i.fx = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %.sroa.5.0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @67, i64 noundef 32)
+  %i.fx = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %16, i64 noundef %.sroa.5.0162172, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @67, i64 noundef 32)
           to label %.noexc99 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !106
 
 .noexc99:                                         ; preds = %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit
   br i1 %i.fx, label %.critedge, label %bb.bl
 
 bb.bl:                                            ; preds = %.noexc99
-  %i.fy = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %.sroa.5.0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @68, i64 noundef 36)
+  %i.fy = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %16, i64 noundef %.sroa.5.0162172, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @68, i64 noundef 36)
           to label %.noexc99.1 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !106
 
 .noexc99.1:                                       ; preds = %bb.bl
   br i1 %i.fy, label %.critedge, label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit100
 
 _RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit100: ; preds = %.noexc99.1
-  %i.fz = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %.sroa.5.0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @0, i64 noundef 32)
+  %i.fz = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %16, i64 noundef %.sroa.5.0162172, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @0, i64 noundef 32)
           to label %.noexc104 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !107
 
 .noexc104:                                        ; preds = %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit100
   br i1 %i.fz, label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit105.thread, label %bb.bm
 
 bb.bm:                                            ; preds = %.noexc104
-  %i.ga = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %6, i64 noundef %.sroa.5.0, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @1, i64 noundef 36)
+  %i.ga = invoke noundef zeroext i1 @_RNvMNtCskKLDkoKarTP_4core5sliceSh11starts_withCsbmOI1VUejFP_9html5ever(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %16, i64 noundef %.sroa.5.0162172, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @1, i64 noundef 36)
           to label %.noexc104.1 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !107
 
 .noexc104.1:                                      ; preds = %bb.bm
   br i1 %i.ga, label %_RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit105.thread, label %.critedge
 
 _RNvNvNtNtCsbmOI1VUejFP_9html5ever12tree_builder4data24doctype_error_and_quirks12contains_pfx.exit105.thread: ; preds = %.noexc104, %.noexc104.1
-  %.153 = zext i1 %.not73 to i8
+  %.153 = zext i1 %.not73160174 to i8
   br label %.critedge
 
 bb.bn:                                            ; preds = %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, %.body
@@ -763,7 +783,7 @@ bb.bp:                                            ; preds = %bb.bo
   br i1 %i.gf, label %common.resume, label %bb.bq
 
 bb.bq:                                            ; preds = %bb.bp
-  %.val3.i.i.i107 = load ptr, ptr %5, align 8, !alias.scope !110, !nonnull !5, !noundef !5
+  %.val3.i.i.i107 = load ptr, ptr %15, align 8, !alias.scope !110, !nonnull !5, !noundef !5
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i.i.i107, i64 noundef %.val2.i.i.i106, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !111
   br label %common.resume
 
@@ -773,7 +793,7 @@ bb.br:                                            ; preds = %bb.bo
   br i1 %i.gg, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEECsbmOI1VUejFP_9html5ever.exit111, label %bb.bs
 
 bb.bs:                                            ; preds = %bb.br
-  %.val1.i.i.i110 = load ptr, ptr %5, align 8, !alias.scope !110, !nonnull !5, !noundef !5
+  %.val1.i.i.i110 = load ptr, ptr %15, align 8, !alias.scope !110, !nonnull !5, !noundef !5
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i.i.i110, i64 noundef %.val.i.i.i109, i64 noundef range(i64 1, -9223372036854775807) 1) #20, !noalias !112
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsexYYUdYSQU6_5alloc6string6StringEECsbmOI1VUejFP_9html5ever.exit111
 

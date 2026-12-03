@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.i
   %i.an = lshr i64 %.sroa.6.0.i.i103.i, 32
   %i.ao = trunc nuw i64 %i.an to i32              ; 2 uses
   store i32 %i.ao, ptr %i.c, align 16, !tbaa !6
-  %i.ap = trunc i64 %.sroa.6.0.i.i103.i to i32
+  %i.ap = trunc i64 %.sroa.6.0.i.i103.i to i32    ; 2 uses
   store i32 %i.ap, ptr %i.am, align 4, !tbaa !6
   %i.aq = lshr i64 %.sroa.0.0.i.i104.i, 32
   %i.ar = trunc nuw i64 %i.aq to i32
@@ -220,7 +220,7 @@ bb.k:                                             ; preds = %bb.i
   %i.av = trunc nuw i64 %.sroa.6.0.i.i103.i to i32 ; 2 uses
   store i32 %i.av, ptr %i.c, align 16, !tbaa !6
   %i.aw = lshr i64 %.sroa.0.0.i.i104.i, 32
-  %i.ax = trunc nuw i64 %i.aw to i32
+  %i.ax = trunc nuw i64 %i.aw to i32              ; 2 uses
   store i32 %i.ax, ptr %i.am, align 4, !tbaa !6
   %i.ay = trunc i64 %.sroa.0.0.i.i104.i to i32
   %i.az = getelementptr inbounds nuw i8, ptr %i.c, i64 8
@@ -235,7 +235,7 @@ bb.m:                                             ; preds = %bb.l
   %i.bb = lshr i64 %.sroa.0.0.i.i104.i, 32
   %i.bc = trunc nuw i64 %i.bb to i32              ; 2 uses
   store i32 %i.bc, ptr %i.c, align 16, !tbaa !6
-  %i.bd = trunc i64 %.sroa.0.0.i.i104.i to i32
+  %i.bd = trunc i64 %.sroa.0.0.i.i104.i to i32    ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   store i32 %i.bd, ptr %i.be, align 4, !tbaa !6
   br label %_ZN5arrowL11FillInArrayERKNS_15BasicDecimal128EPjRb.exit108.i
@@ -249,6 +249,7 @@ bb.o:                                             ; preds = %bb.n
   br label %_ZN5arrowL11FillInArrayERKNS_15BasicDecimal128EPjRb.exit108.i
 
 _ZN5arrowL11FillInArrayERKNS_15BasicDecimal128EPjRb.exit108.i: ; preds = %bb.o, %bb.n, %bb.m, %bb.k, %bb.j
+  %4 = phi i32 [ %i.ap, %bb.j ], [ %i.ax, %bb.k ], [ %i.bd, %bb.m ], [ undef, %bb.o ], [ undef, %bb.n ]
   %i.bg = phi i32 [ %i.ao, %bb.j ], [ %i.av, %bb.k ], [ %i.bc, %bb.m ], [ %i.bf, %bb.o ], [ undef, %bb.n ] ; 7 uses
   %i.bh = phi i1 [ true, %bb.j ], [ true, %bb.k ], [ true, %bb.m ], [ true, %bb.o ], [ false, %bb.n ]
   %i.bi = phi i1 [ true, %bb.j ], [ true, %bb.k ], [ true, %bb.m ], [ false, %bb.o ], [ false, %bb.n ] ; 2 uses
@@ -538,6 +539,8 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   %i.fx = shl i32 %i.fw, %i.eq
   store i32 %i.fx, ptr %.0.i.sroa.phi.i, align 4, !tbaa !6
   %.pre = load i32, ptr %i.c, align 16, !tbaa !6
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 4
+  %.pre11 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !6
   br label %.lr.ph34.i
 
 .lr.ph.i113.i:                                    ; preds = %.lr.ph.i113.i.preheader38, %.lr.ph.i113.i
@@ -555,11 +558,10 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
   br i1 %exitcond.not.i116.i, label %._crit_edge.i112.loopexit.i, label %.lr.ph.i113.i, !llvm.loop !163
 
 .lr.ph34.i:                                       ; preds = %bb.ac, %._crit_edge.i112.i
-  %i.gg = phi i32 [ %.pre, %._crit_edge.i112.i ], [ %i.bg, %bb.ac ] ; 5 uses
-  %4 = zext i32 %i.gg to i64
-  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 4
-  %6 = load i32, ptr %5, align 4, !tbaa !6
-  %i.gh = zext i32 %6 to i64
+  %i.gg = phi i32 [ %.pre11, %._crit_edge.i112.i ], [ %4, %bb.ac ]
+  %5 = phi i32 [ %.pre, %._crit_edge.i112.i ], [ %i.bg, %bb.ac ] ; 5 uses
+  %6 = zext i32 %5 to i64
+  %i.gh = zext i32 %i.gg to i64
   %i.gi = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %.pre11.a
   %i.gj = add nsw i64 %.0.i107.i, -2              ; 2 uses
   %i.gk = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %i.gj
@@ -704,7 +706,7 @@ bb.ah:                                            ; preds = %._crit_edge.thread.
   %i.jl = add nuw nsw i64 %.09033.i, 1            ; 3 uses
   %i.jm = getelementptr inbounds nuw [4 x i8], ptr %i.b, i64 %i.jl
   %i.jn = load i32, ptr %i.jm, align 4, !tbaa !6  ; 2 uses
-  %.not98.i = icmp eq i32 %i.jk, %i.gg
+  %.not98.i = icmp eq i32 %i.jk, %5
   br i1 %.not98.i, label %bb.aj, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
@@ -712,13 +714,13 @@ bb.ai:                                            ; preds = %bb.ah
   %i.jp = zext i32 %i.jk to i64
   %i.jq = shl nuw i64 %i.jp, 32
   %i.jr = or disjoint i64 %i.jq, %i.jo
-  %i.js = udiv i64 %i.jr, %4
+  %i.js = udiv i64 %i.jr, %6
   %i.jt = trunc i64 %i.js to i32
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai, %bb.ah
   %.088.i = phi i32 [ %i.jt, %bb.ai ], [ -1, %bb.ah ] ; 2 uses
-  %i.ju = mul i32 %.088.i, %i.gg
+  %i.ju = mul i32 %.088.i, %5
   %i.jv = sub i32 %i.jn, %i.ju
   %i.jw = getelementptr inbounds nuw i8, ptr %i.jj, i64 8
   %i.jx = load i32, ptr %i.jw, align 4, !tbaa !6
@@ -738,8 +740,8 @@ bb.ak:                                            ; preds = %bb.al, %bb.aj
 
 bb.al:                                            ; preds = %bb.ak
   %i.kf = add i32 %.189.i, -1                     ; 2 uses
-  %i.kg = add i32 %.087.i, %i.gg                  ; 2 uses
-  %i.kh = icmp ult i32 %i.kg, %i.gg
+  %i.kg = add i32 %.087.i, %5                     ; 2 uses
+  %i.kh = icmp ult i32 %i.kg, %5
   br i1 %i.kh, label %bb.am, label %bb.ak, !llvm.loop !164
 
 bb.am:                                            ; preds = %bb.al, %bb.ak

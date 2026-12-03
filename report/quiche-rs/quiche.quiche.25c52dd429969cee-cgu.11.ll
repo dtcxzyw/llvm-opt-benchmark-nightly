@@ -204,7 +204,7 @@ _RNvXs1_NtNtNtCsexYYUdYSQU6_5alloc11collections9vec_deque8iter_mutINtB5_7IterMut
     #dbg_value(ptr %.sink16.i129.i, !9701, !DIExpression(), !9363)
     #dbg_value(ptr %.sink16.i129.i, !10190, !DIExpression(), !9366)
     #dbg_value(ptr %.sink16.i129.i, !10193, !DIExpression(), !9369)
-  %i.dd = load i64, ptr %i.dc, align 8, !dbg !10525, !noalias !10002, !noundef !1030 ; 2 uses
+  %i.dd = load i64, ptr %i.dc, align 8, !dbg !10525, !noalias !10002, !noundef !1030 ; 3 uses
   %i.de = icmp ult i64 %i.dd, %i.bi, !dbg !10525
   br i1 %i.de, label %bb.n, label %bb.m, !dbg !10525
 
@@ -271,7 +271,7 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionyE18get_or_insert_withNCNvB2_13ge
   %.sroa.0.2.i = phi i64 [ %.sroa.0.1.i, %bb.w ], [ %.sroa.0.1.i, %bb.n ], [ 1, %bb.q ], !dbg !10467
   %.sroa.06.2.i = phi i8 [ %i.dz, %bb.w ], [ %.sroa.06.1.i, %bb.n ], [ %.sroa.06.1.i, %bb.q ], !dbg !10518
   %.sroa.04.2.i = phi i64 [ %.sroa.04.1.i, %bb.w ], [ %.sroa.04.1.i, %bb.n ], [ %i.dn, %bb.q ], !dbg !10536
-  %.sroa.02.2.i = phi i64 [ %.sroa.02.3.i.a, %bb.w ], [ %.sroa.02.1.i, %bb.n ], [ %.sroa.02.1.i, %bb.q ], !dbg !10519
+  %.sroa.02.2.i = phi i64 [ %.sroa.02.3.i, %bb.w ], [ %.sroa.02.1.i, %bb.n ], [ %.sroa.02.1.i, %bb.q ], !dbg !10519
     #dbg_value(i64 %.sroa.0.2.i, !9692, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9160)
     #dbg_value(i64 %.sroa.798.2.i, !9692, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9160)
     #dbg_value(i64 %.sroa.02.2.i, !9690, !DIExpression(), !9158)
@@ -295,13 +295,13 @@ bb.q:                                             ; preds = %bb.n
   br label %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionyE18get_or_insert_withNCNvB2_13get_or_insert0ECs3f36owOmepS_6quiche.exit.i, !dbg !10540
 
 bb.r:                                             ; preds = %bb.t, %bb.p
-  %.sroa.02.3.i.a = phi i64 [ %i.dv, %bb.t ], [ %.sroa.02.1.i, %bb.p ], !dbg !10519
-    #dbg_value(i64 %.sroa.02.3.i.a, !9690, !DIExpression(), !9158)
+  %.sroa.02.3.i.a = phi i64 [ %.pre198.i, %bb.t ], [ %i.dd, %bb.p ], !dbg !10541
+  %.sroa.02.3.i = phi i64 [ %i.dv, %bb.t ], [ %.sroa.02.1.i, %bb.p ], !dbg !10519
+    #dbg_value(i64 %.sroa.02.3.i, !9690, !DIExpression(), !9158)
     #dbg_value(ptr %i.dc, !9700, !DIExpression(), !9362)
-  %12 = load i64, ptr %i.dc, align 8, !dbg !10541, !noalias !10002, !noundef !1030
-    #dbg_value(i64 %12, !9947, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9108)
-    #dbg_value(i64 %12, !10199, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9376)
-    #dbg_value(i64 %12, !10209, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9379)
+    #dbg_value(i64 %.sroa.02.3.i.a, !9947, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9108)
+    #dbg_value(i64 %.sroa.02.3.i.a, !10199, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9376)
+    #dbg_value(i64 %.sroa.02.3.i.a, !10209, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !9379)
     #dbg_value(i64 %.sroa.021.0.copyload.i, !9947, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9108)
     #dbg_value(i64 %.sroa.021.0.copyload.i, !10199, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9376)
     #dbg_value(i64 %.sroa.021.0.copyload.i, !10209, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !9379)
@@ -329,6 +329,7 @@ bb.t:                                             ; preds = %bb.p
   store i64 %i.du, ptr %i.az, align 8, !dbg !10546, !alias.scope !9923
   %i.dv = add i64 %.sroa.624.0.copyload.i, %.sroa.02.1.i, !dbg !10547
     #dbg_value(i64 %i.dv, !9690, !DIExpression(), !9158)
+  %.pre198.i = load i64, ptr %i.dc, align 8, !dbg !10541, !noalias !10002
   br label %bb.r, !dbg !10548
 
 bb.u:                                             ; preds = %bb.s, %bb.r
@@ -337,7 +338,7 @@ bb.u:                                             ; preds = %bb.s, %bb.r
   %i.dx = getelementptr inbounds nuw [24 x i8], ptr %i.dw, i64 %i.dq, !dbg !10550 ; 3 uses
     #dbg_value(ptr %i.dx, !10207, !DIExpression(), !9404)
     #dbg_value(ptr %i.dx, !10212, !DIExpression(), !9405)
-  store i64 %12, ptr %i.dx, align 8, !dbg !10551, !noalias !10002
+  store i64 %.sroa.02.3.i.a, ptr %i.dx, align 8, !dbg !10551, !noalias !10002
   %.sroa.4107.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.dx, i64 8, !dbg !10551
   store i64 %.sroa.021.0.copyload.i, ptr %.sroa.4107.0..sroa_idx.i, align 8, !dbg !10551, !noalias !10002
   %.sroa.5.0..sroa_idx108.i = getelementptr inbounds nuw i8, ptr %i.dx, i64 16, !dbg !10551

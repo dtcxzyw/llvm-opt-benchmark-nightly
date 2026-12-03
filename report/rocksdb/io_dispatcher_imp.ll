@@ -204,9 +204,9 @@ bb.v:                                             ; preds = %_ZNSt10shared_ptrIN
   %i.ci = getelementptr inbounds nuw i8, ptr %i.by, i64 152 ; 2 uses
   %i.cj = load ptr, ptr %2, align 8, !tbaa !166   ; 5 uses
   %i.ck = getelementptr inbounds nuw i8, ptr %i.cj, i64 8
-  %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !377
+  %i.cl = load ptr, ptr %i.ck, align 8, !tbaa !377 ; 4 uses
   %i.cm = load ptr, ptr %i.cj, align 8, !tbaa !356
-  %i.cn = ptrtoint ptr %i.cl to i64
+  %i.cn = ptrtoint ptr %i.cl to i64               ; 4 uses
   %i.co = ptrtoint ptr %i.cm to i64
   %i.cp = sub i64 %i.cn, %i.co
   %i.cq = ashr exact i64 %i.cp, 4                 ; 4 uses
@@ -228,7 +228,10 @@ bb.w:                                             ; preds = %bb.v
           to label %._ZNSt6vectorImSaImEE6resizeEmRKm.exit_crit_edge unwind label %bb.ad
 
 ._ZNSt6vectorImSaImEE6resizeEmRKm.exit_crit_edge: ; preds = %bb.w
-  %.pre317 = load ptr, ptr %2, align 8, !tbaa !166
+  %.pre317 = load ptr, ptr %2, align 8, !tbaa !166 ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre317, i64 8
+  %.pre318 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !377 ; 2 uses
+  %.pre332 = ptrtoint ptr %.pre318 to i64
   br label %_ZNSt6vectorImSaImEE6resizeEmRKm.exit
 
 bb.x:                                             ; preds = %bb.v
@@ -245,15 +248,14 @@ _ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i:        ; preds = %bb.y
   br label %_ZNSt6vectorImSaImEE6resizeEmRKm.exit
 
 _ZNSt6vectorImSaImEE6resizeEmRKm.exit:            ; preds = %._ZNSt6vectorImSaImEE6resizeEmRKm.exit_crit_edge, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i, %bb.y, %bb.x
-  %i.dc = phi ptr [ %.pre317, %._ZNSt6vectorImSaImEE6resizeEmRKm.exit_crit_edge ], [ %i.cj, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i ], [ %i.cj, %bb.y ], [ %i.cj, %bb.x ] ; 5 uses
+  %.pre-phi = phi i64 [ %.pre332, %._ZNSt6vectorImSaImEE6resizeEmRKm.exit_crit_edge ], [ %i.cn, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i ], [ %i.cn, %bb.y ], [ %i.cn, %bb.x ]
+  %13 = phi ptr [ %.pre318, %._ZNSt6vectorImSaImEE6resizeEmRKm.exit_crit_edge ], [ %i.cl, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i ], [ %i.cl, %bb.y ], [ %i.cl, %bb.x ] ; 3 uses
+  %i.dc = phi ptr [ %.pre317, %._ZNSt6vectorImSaImEE6resizeEmRKm.exit_crit_edge ], [ %i.cj, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i ], [ %i.cj, %bb.y ], [ %i.cj, %bb.x ] ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #22
   %i.dd = getelementptr inbounds nuw i8, ptr %i.by, i64 56 ; 4 uses
-  %13 = getelementptr inbounds nuw i8, ptr %i.dc, i64 8
-  %14 = load ptr, ptr %13, align 8, !tbaa !377    ; 4 uses
   %i.de = load ptr, ptr %i.dc, align 8, !tbaa !356 ; 4 uses
-  %15 = ptrtoint ptr %14 to i64
   %i.df = ptrtoint ptr %i.de to i64
-  %i.dg = sub i64 %15, %i.df
+  %i.dg = sub i64 %.pre-phi, %i.df
   %i.dh = ashr exact i64 %i.dg, 4                 ; 7 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.by, i64 64 ; 3 uses
   %i.dj = load ptr, ptr %i.di, align 8, !tbaa !43 ; 2 uses
@@ -297,7 +299,7 @@ _ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i107:     ; preds = %bb.ab
 _ZNSt6vectorImSaImEE6resizeEm.exit:               ; preds = %._ZNSt6vectorImSaImEE6resizeEm.exit_crit_edge, %bb.aa, %bb.ab, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i107
   %.pre-phi336 = phi i64 [ %.pre335, %._ZNSt6vectorImSaImEE6resizeEm.exit_crit_edge ], [ %i.dh, %bb.aa ], [ %i.dh, %bb.ab ], [ %i.dh, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i107 ] ; 5 uses
   %i.dt = phi ptr [ %.pre320, %._ZNSt6vectorImSaImEE6resizeEm.exit_crit_edge ], [ %i.de, %bb.aa ], [ %i.de, %bb.ab ], [ %i.de, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i107 ]
-  %i.du = phi ptr [ %.pre319, %._ZNSt6vectorImSaImEE6resizeEm.exit_crit_edge ], [ %14, %bb.aa ], [ %14, %bb.ab ], [ %14, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i107 ]
+  %i.du = phi ptr [ %.pre319, %._ZNSt6vectorImSaImEE6resizeEm.exit_crit_edge ], [ %13, %bb.aa ], [ %13, %bb.ab ], [ %13, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i107 ]
   %i.dv = phi ptr [ %.pre318.a, %._ZNSt6vectorImSaImEE6resizeEm.exit_crit_edge ], [ %i.dc, %bb.aa ], [ %i.dc, %bb.ab ], [ %i.dc, %_ZSt8_DestroyIPmmEvT_S1_RSaIT0_E.exit.i.i107 ] ; 3 uses
   %.not302 = icmp eq ptr %i.du, %i.dt
   br i1 %.not302, label %._crit_edge, label %iter.check

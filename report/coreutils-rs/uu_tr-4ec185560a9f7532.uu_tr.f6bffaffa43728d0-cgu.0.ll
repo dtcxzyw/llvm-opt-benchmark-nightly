@@ -205,6 +205,10 @@ _RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEEC
   %.sroa.529.8.copyload.i.i.i.i.i = load i8, ptr %i.ay, align 8, !noalias !1573
   %.sroa.730.8.copyload.i.i.i.i.i = load i8, ptr %.sroa.730.8..sroa_idx.i.i.i.i.i, align 1, !noalias !1573
   %.sroa.9.8.copyload.i.i.i.i.i = load i64, ptr %.sroa.9.8..sroa_idx.i.i.i.i.i, align 8, !noalias !1573
+  %.sroa.18.sroa.11.sroa.0.0.copyload43.pre.i.i = load i48, ptr %i.cm, align 2, !noalias !1574
+  %.sroa.25.34.copyload.pre.i.i = load i64, ptr %.sroa.25.34..sroa_idx.i.i, align 8, !noalias !1574
+  %3 = zext i48 %.sroa.18.sroa.11.sroa.0.0.copyload43.pre.i.i to i64
+  %4 = shl nuw i64 %3, 16
   %i.qp = zext i8 %.sroa.730.8.copyload.i.i.i.i.i to i64
   %i.qq = zext i8 %.sroa.529.8.copyload.i.i.i.i.i to i64
   br label %_RINvXsf_NtCsiBsA9HK2Eg7_3nom8internalNvMs2_NtCslbrwWrVtb7E_5uu_tr9operationNtBF_8Sequence16parse_char_equalINtB6_6ParserRShE7processINtB6_7OutputMNtB6_4EmitNtB6_5CheckNtB6_9StreamingEEBH_.exit.i
@@ -225,21 +229,19 @@ bb.cw:                                            ; preds = %.loopexit360.i.i.i.
   ]
 
 _RINvXsf_NtCsiBsA9HK2Eg7_3nom8internalNvMs2_NtCslbrwWrVtb7E_5uu_tr9operationNtBF_8Sequence16parse_char_equalINtB6_6ParserRShE7processINtB6_7OutputMNtB6_4EmitNtB6_5CheckNtB6_9StreamingEEBH_.exit.i: ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEECslbrwWrVtb7E_5uu_tr.exit50.i.i.i.i.i, %bb.ct, %bb.cs
+  %.sroa.25.34.copyload.i.i = phi i64 [ undef, %bb.cs ], [ %.sroa.25.34.copyload.pre.i.i, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEECslbrwWrVtb7E_5uu_tr.exit50.i.i.i.i.i ], [ undef, %bb.ct ]
+  %.sroa.18.sroa.11.sroa.0.0.copyload43.i.i = phi i64 [ 0, %bb.cs ], [ %4, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEECslbrwWrVtb7E_5uu_tr.exit50.i.i.i.i.i ], [ 0, %bb.ct ]
   %.sroa.6.sroa.6.0.i.i.i.i.i = phi i64 [ 0, %bb.cs ], [ %i.qp, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEECslbrwWrVtb7E_5uu_tr.exit50.i.i.i.i.i ], [ %.sroa.690.17.extract.shift.i.i.i.i, %bb.ct ]
   %.sroa.6.sroa.5.0.i.i.i.i.i = phi i64 [ 0, %bb.cs ], [ %i.qq, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEECslbrwWrVtb7E_5uu_tr.exit50.i.i.i.i.i ], [ 0, %bb.ct ]
   %.sroa.7.0.i.i.i.i.i = phi i64 [ undef, %bb.cs ], [ %.sroa.9.8.copyload.i.i.i.i.i, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEECslbrwWrVtb7E_5uu_tr.exit50.i.i.i.i.i ], [ undef, %bb.ct ] ; 2 uses
   %.sroa.06.0.i.i.i.i.i = phi i32 [ 2, %bb.cs ], [ 12, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc6borrow3CoweEECslbrwWrVtb7E_5uu_tr.exit50.i.i.i.i.i ], [ -1, %bb.ct ]
-  %.sroa.18.sroa.11.sroa.0.0.copyload43.i.i = load i48, ptr %i.cm, align 2, !noalias !1574
-  %.sroa.25.34.copyload.i.i = load i64, ptr %.sroa.25.34..sroa_idx.i.i, align 8, !noalias !1574
   %.sroa.26.sroa.0.0.extract.trunc.i.i = trunc i64 %.sroa.7.0.i.i.i.i.i to i8
   %.sroa.26.sroa.5.0.extract.shift.i.i = lshr i64 %.sroa.7.0.i.i.i.i.i, 8
   %.sroa.26.sroa.5.0.extract.trunc.i.i = trunc nuw i64 %.sroa.26.sroa.5.0.extract.shift.i.i to i56
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ay), !noalias !1537
-  %.sroa.18.sroa.11.0.insert.ext.i.i = zext i48 %.sroa.18.sroa.11.sroa.0.0.copyload43.i.i to i64
-  %.sroa.18.sroa.11.0.insert.shift.i.i = shl nuw i64 %.sroa.18.sroa.11.0.insert.ext.i.i, 16
   %.sroa.18.sroa.8.0.insert.shift.i94.i = shl nuw nsw i64 %.sroa.6.sroa.6.0.i.i.i.i.i, 8
-  %.sroa.18.sroa.8.0.insert.insert.i95.i = or disjoint i64 %.sroa.6.sroa.5.0.i.i.i.i.i, %.sroa.18.sroa.8.0.insert.shift.i94.i
-  %.sroa.18.sroa.0.0.insert.insert.i96.i = or i64 %.sroa.18.sroa.11.0.insert.shift.i.i, %.sroa.18.sroa.8.0.insert.insert.i95.i
+  %.sroa.18.sroa.8.0.insert.insert.i95.i = or i64 %.sroa.18.sroa.8.0.insert.shift.i94.i, %.sroa.18.sroa.11.sroa.0.0.copyload43.i.i
+  %.sroa.18.sroa.0.0.insert.insert.i96.i = or disjoint i64 %.sroa.18.sroa.8.0.insert.insert.i95.i, %.sroa.6.sroa.5.0.i.i.i.i.i
   br label %_RINvXs5_NtCsiBsA9HK2Eg7_3nom6branchINtB6_6ChoiceTNvMs2_NtCslbrwWrVtb7E_5uu_tr9operationNtBR_8Sequence16parse_char_rangeNvBN_15parse_char_starNvBN_17parse_char_repeatNvBN_11parse_classNvBN_16parse_char_equalINtNtB8_8internal3MapNvBN_36parse_backslash_or_char_with_warningNCNvBN_8from_str0EEEINtB3l_6ParserRShE7processINtB3l_7OutputMNtB3l_4EmitNtB3l_5CheckNtB3l_9StreamingEEBT_.exit.i
 
 bb.cx:                                            ; preds = %bb.cw

@@ -204,7 +204,11 @@ bb.ec:                                            ; preds = %bb.eb
   %i.aby = getelementptr inbounds nuw i8, ptr %i.abw, i64 8
   %i.abz = load i64, ptr %i.aby, align 8, !tbaa !28
   %i.aca = icmp eq i64 %i.abx, %i.abz
-  br i1 %i.aca, label %bb.ed, label %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread
+  br i1 %i.aca, label %bb.ed, label %._ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread_crit_edge
+
+._ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread_crit_edge: ; preds = %bb.ec
+  %.pre1406 = load ptr, ptr %i.ub, align 8, !tbaa !27, !noalias !796
+  br label %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread
 
 bb.ed:                                            ; preds = %bb.ec
   %i.acb = icmp eq i64 %i.abx, 0
@@ -212,15 +216,15 @@ bb.ed:                                            ; preds = %bb.ec
 
 _ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit: ; preds = %bb.ed
   %i.acc = load ptr, ptr %i.abw, align 8, !tbaa !27
-  %i.acd = load ptr, ptr %i.ub, align 8, !tbaa !27
+  %i.acd = load ptr, ptr %i.ub, align 8, !tbaa !27 ; 2 uses
   %bcmp.i.i = call i32 @bcmp(ptr %i.acd, ptr %i.acc, i64 %i.abx)
   %.not833 = icmp eq i32 %bcmp.i.i, 0
   br i1 %.not833, label %_ZNSt3setI18FastbuildTargetDepSt4lessIS0_ESaIS0_EE7emplaceIJRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEESt4pairISt23_Rb_tree_const_iteratorIS0_EbEDpOT_.exit, label %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread
 
-_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread: ; preds = %bb.ec, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
+_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread: ; preds = %._ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread_crit_edge, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
+  %58 = phi ptr [ %.pre1406, %._ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread_crit_edge ], [ %i.acd, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %48) #26
   call void @llvm.experimental.noalias.scope.decl(metadata !796)
-  %58 = load ptr, ptr %i.ub, align 8, !tbaa !27, !noalias !796
   store ptr %i.ki, ptr %48, align 8, !tbaa !24, !alias.scope !797
   store i64 0, ptr %i.kj, align 8, !tbaa !28, !alias.scope !797
   store i8 0, ptr %i.ki, align 8, !tbaa !29, !alias.scope !797

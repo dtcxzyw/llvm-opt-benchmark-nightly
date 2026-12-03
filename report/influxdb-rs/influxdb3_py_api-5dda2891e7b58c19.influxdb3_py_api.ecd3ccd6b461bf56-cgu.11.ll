@@ -202,7 +202,7 @@ define internal noundef i32 @_RNvNvNtNtCskkCPRT7oCWw_16influxdb3_py_api9system_p
 bb.a:
   %i.a = alloca [56 x i8], align 8                ; 5 uses
   %i.b = alloca [48 x i8], align 8                ; 6 uses
-  %i.c = alloca [56 x i8], align 8                ; 10 uses
+  %i.c = alloca [56 x i8], align 8                ; 9 uses
   %i.d = alloca [48 x i8], align 8                ; 5 uses
   %i.e = alloca [56 x i8], align 8                ; 5 uses
   %i.f = alloca [4 x i8], align 4                 ; 5 uses
@@ -250,7 +250,7 @@ bb.e:                                             ; preds = %.noexc12.i
 
 .noexc13.i:                                       ; preds = %bb.e, %bb.d
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !119
-  %.sroa.6.8.copyload.i.i.i.i = load ptr, ptr %i.b, align 8, !noalias !120
+  %.sroa.6.8.copyload.i.i.i.i = load ptr, ptr %i.b, align 8, !noalias !120 ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   store ptr %.sroa.6.8.copyload.i.i.i.i, ptr %i.p, align 8, !noalias !117
   %.sroa.414.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
@@ -279,9 +279,13 @@ bb.g:                                             ; preds = %bb.f
   br label %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i
 
 _RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i: ; preds = %bb.g, %bb.f
-  %i.w = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  %i.w = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
   invoke void @_RNvXs1_NtNtCs9xaRPakndqT_4pyo33err10cast_errorNtB7_5PyErrINtNtCs4NRVxsYgnAr_4core7convert4FromNtB5_9CastErrorE4from(ptr noalias noundef nonnull sret([48 x i8]) align 8 captures(none) dereferenceable(48) %i.w, ptr noundef nonnull %0, ptr noundef nonnull @PyModule_Type)
-          to label %bb.k unwind label %bb.i, !noalias !117
+          to label %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i._crit_edge unwind label %bb.i, !noalias !117
+
+_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i._crit_edge: ; preds = %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i
+  %.sroa.8.0.copyload19.i.pre = load ptr, ptr %i.w, align 8, !noalias !117
+  br label %bb.k
 
 bb.h:                                             ; preds = %_RINvMNtCs4NRVxsYgnAr_4core6optionINtB3_6OptionINtNtNtB5_3ptr8non_null7NonNullNtNtCs6xk7itoKRsk_8pyo3_ffi6object8PyObjectEE11map_or_elseINtNtB5_6result6ResultINtNtCs9xaRPakndqT_4pyo38instance8BorrowedNtNtNtB2A_5types3any5PyAnyENtNtB2A_3err5PyErrENCNvMsd_B2y_B2v_15from_ptr_or_err0NCB3X_s_0ECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i, %_RNvXNtCs9xaRPakndqT_4pyo311type_objectNtNtNtB4_5types6module8PyModuleNtB2_11PyTypeCheck10type_checkCskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i.i
   %i.x = getelementptr inbounds nuw i8, ptr %i.c, i64 4
@@ -309,13 +313,12 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !117
   br label %bb.l
 
-bb.k:                                             ; preds = %bb.h, %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i, %.noexc13.i
-  %.sink.i.i.i = phi i32 [ 1, %.noexc13.i ], [ 0, %bb.h ], [ 1, %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i ]
+bb.k:                                             ; preds = %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i._crit_edge, %bb.h, %.noexc13.i
+  %.sroa.8.0.copyload19.i = phi ptr [ %.sroa.6.8.copyload.i.i.i.i, %.noexc13.i ], [ undef, %bb.h ], [ %.sroa.8.0.copyload19.i.pre, %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i._crit_edge ] ; 2 uses
+  %.sink.i.i.i = phi i32 [ 1, %.noexc13.i ], [ 0, %bb.h ], [ 1, %_RINvNvMsb_NtCs9xaRPakndqT_4pyo38instanceINtB8_8BorrowedpE4cast5innerNtNtNtBa_5types6module8PyModuleECskkCPRT7oCWw_16influxdb3_py_api.exit.i.i.i.i._crit_edge ]
   store i32 %.sink.i.i.i, ptr %i.c, align 8, !noalias !117
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !118
   %.sroa.0.0.copyload17.i = load ptr, ptr %i.c, align 8, !noalias !117 ; 2 uses
-  %.sroa.8.0..sroa_idx18.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.8.0.copyload19.i = load ptr, ptr %.sroa.8.0..sroa_idx18.i, align 8, !noalias !117 ; 2 uses
   %.sroa.12.0..sroa_idx21.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.sroa.525.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(40) %.sroa.525.0..sroa_idx.i, ptr noundef nonnull align 8 dereferenceable(40) %.sroa.12.0..sroa_idx21.i, i64 40, i1 false), !noalias !117

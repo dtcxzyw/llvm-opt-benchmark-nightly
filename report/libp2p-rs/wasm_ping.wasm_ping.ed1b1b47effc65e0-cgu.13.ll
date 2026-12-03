@@ -202,7 +202,7 @@ bb.e:                                             ; preds = %_RINvMsl_NtNtCsexYY
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.p = phi ptr [ %i.h, %bb.d ], [ %.pre, %bb.e ]
+  %i.p = phi ptr [ %i.h, %bb.d ], [ %.pre, %bb.e ] ; 2 uses
   %.sroa.3.0 = phi ptr [ %i.f, %bb.d ], [ %i.o, %bb.e ] ; 2 uses
   %.sroa.08.0 = phi ptr [ %i.e, %bb.d ], [ %i.m, %bb.e ] ; 6 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !99)
@@ -231,18 +231,19 @@ _RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5Er
 bb.i:                                             ; preds = %_RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5ErrorEL_8downcastNtNtCsf7xb2awyBix_9axum_core5error5ErrorECskm6LeB9lWb4_9wasm_ping.exit15
   %i.u = load ptr, ptr %.sroa.08.0, align 8, !nonnull !18, !noundef !18
   %i.v = getelementptr inbounds nuw i8, ptr %.sroa.08.0, i64 8
-  %i.w = load ptr, ptr %i.v, align 8, !nonnull !18, !align !19, !noundef !18
+  %i.w = load ptr, ptr %i.v, align 8, !nonnull !18, !align !19, !noundef !18 ; 2 uses
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.sroa.08.0, i64 noundef 16, i64 noundef 8) #26
+  %.phi.trans.insert26 = getelementptr inbounds nuw i8, ptr %i.w, i64 56
+  %.pre27 = load ptr, ptr %.phi.trans.insert26, align 8, !invariant.load !18, !alias.scope !102
   br label %bb.j
 
 bb.j:                                             ; preds = %_RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5ErrorEL_8downcastNtNtCsf7xb2awyBix_9axum_core5error5ErrorECskm6LeB9lWb4_9wasm_ping.exit15, %bb.i
-  %.sroa.310.0 = phi ptr [ %i.w, %bb.i ], [ %.sroa.3.0, %_RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5ErrorEL_8downcastNtNtCsf7xb2awyBix_9axum_core5error5ErrorECskm6LeB9lWb4_9wasm_ping.exit15 ] ; 3 uses
+  %3 = phi ptr [ %.pre27, %bb.i ], [ %i.p, %_RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5ErrorEL_8downcastNtNtCsf7xb2awyBix_9axum_core5error5ErrorECskm6LeB9lWb4_9wasm_ping.exit15 ]
+  %.sroa.310.0 = phi ptr [ %i.w, %bb.i ], [ %.sroa.3.0, %_RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5ErrorEL_8downcastNtNtCsf7xb2awyBix_9axum_core5error5ErrorECskm6LeB9lWb4_9wasm_ping.exit15 ] ; 2 uses
   %.sroa.09.0 = phi ptr [ %i.u, %bb.i ], [ %.sroa.08.0, %_RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5ErrorEL_8downcastNtNtCsf7xb2awyBix_9axum_core5error5ErrorECskm6LeB9lWb4_9wasm_ping.exit15 ] ; 4 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !102)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !103
-  %3 = getelementptr inbounds nuw i8, ptr %.sroa.310.0, i64 56
-  %4 = load ptr, ptr %3, align 8, !invariant.load !18, !alias.scope !102, !nonnull !18
-  invoke void %4(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.a, ptr noundef nonnull %.sroa.09.0)
+  invoke void %3(ptr noalias nofree noundef nonnull sret([16 x i8]) align 8 captures(address) dereferenceable(16) %i.a, ptr noundef nonnull %.sroa.09.0)
           to label %_RINvMsl_NtNtCsexYYUdYSQU6_5alloc5boxed7convertDNtNtCskKLDkoKarTP_4core5error5ErrorEL_8downcastNtNtCskeGg2ZMtKzB_14http_body_util7limited16LengthLimitErrorECskm6LeB9lWb4_9wasm_ping.exit unwind label %bb.k, !noalias !103
 
 bb.k:                                             ; preds = %bb.j

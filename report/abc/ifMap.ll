@@ -205,7 +205,7 @@ bb.y:                                             ; preds = %.epil.preheader
   br i1 %i.et, label %.lr.ph18.i.us.preheader.i, label %Abc_TtCopy.exit.us.i.preheader
 
 Abc_TtCopy.exit.us.us.i:                          ; preds = %.split.us.i85
-  %i.sx = load i64, ptr %0, align 8, !tbaa !83    ; 3 uses
+  %i.sx = load i64, ptr %0, align 8, !tbaa !83    ; 4 uses
   br label %bb.z
 
 bb.z:                                             ; preds = %bb.aa, %Abc_TtCopy.exit.us.us.i
@@ -249,6 +249,7 @@ bb.aa:                                            ; preds = %Abc_TtCofactor0p.ex
   br label %bb.ab
 
 bb.ab:                                            ; preds = %bb.ac, %._crit_edge.split.us.us.us.i
+  %3 = phi i64 [ %4, %bb.ac ], [ %i.sx, %._crit_edge.split.us.us.us.i ]
   %i.tr = phi i64 [ %i.uh, %bb.ac ], [ %i.sx, %._crit_edge.split.us.us.us.i ] ; 3 uses
   %indvars.iv54.1.i = phi i64 [ %indvars.iv.next55.1.i, %bb.ac ], [ 0, %._crit_edge.split.us.us.us.i ] ; 4 uses
   %i.ts = trunc nuw nsw i64 %indvars.iv54.1.i to i32
@@ -271,13 +272,14 @@ Abc_TtCofactor0p.exit.thread24.i.us.us.us.1.i:    ; preds = %bb.ab
   %i.ud = lshr i64 %i.uc, %i.ty
   %i.ue = or i64 %i.tz, %i.ud
   %i.uf = or i64 %i.ue, %i.tx
-  %i.ug = or i64 %i.uf, %i.uc
+  %i.ug = or i64 %i.uf, %i.uc                     ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #22
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #22
   br label %bb.ac
 
 bb.ac:                                            ; preds = %Abc_TtCofactor0p.exit.thread24.i.us.us.us.1.i, %bb.ab
-  %i.uh = phi i64 [ %i.ug, %Abc_TtCofactor0p.exit.thread24.i.us.us.us.1.i ], [ %i.tr, %bb.ab ] ; 2 uses
+  %4 = phi i64 [ %i.ug, %Abc_TtCofactor0p.exit.thread24.i.us.us.us.1.i ], [ %3, %bb.ab ] ; 2 uses
+  %i.uh = phi i64 [ %i.ug, %Abc_TtCofactor0p.exit.thread24.i.us.us.us.1.i ], [ %i.tr, %bb.ab ]
   %indvars.iv.next55.1.i = add nuw nsw i64 %indvars.iv54.1.i, 1 ; 2 uses
   %exitcond58.1.not.i = icmp eq i64 %indvars.iv.next55.1.i, %wide.trip.count190.i
   br i1 %exitcond58.1.not.i, label %.preheader.loopexit.i, label %bb.ab, !llvm.loop !268
@@ -680,7 +682,7 @@ bb.ak:                                            ; preds = %Abc_TtExist.exit.us
   br i1 %exitcond.1.not.i, label %.preheader.i, label %Abc_TtCopy.exit.us.1.i, !llvm.loop !268
 
 .preheader.loopexit.i:                            ; preds = %bb.ac
-  store i64 %i.uh, ptr %i.ff, align 16
+  store i64 %4, ptr %i.ff, align 16
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %bb.ak, %.preheader.loopexit.i

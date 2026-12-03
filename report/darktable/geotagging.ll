@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %.lr.ph71, %bb.o
 
 bb.j:                                             ; preds = %bb.i
   %i.ao = getelementptr inbounds nuw i8, ptr %i.ak, i64 40 ; 2 uses
-  %i.ap = getelementptr inbounds nuw i8, ptr %i.ak, i64 48
+  %i.ap = getelementptr inbounds nuw i8, ptr %i.ak, i64 48 ; 2 uses
   %i.aq = add nsw i32 %.05269, 1                  ; 4 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %.070, i64 8
   %i.as = load ptr, ptr %i.ar, align 8, !tbaa !132 ; 2 uses
@@ -223,17 +223,21 @@ bb.k:                                             ; preds = %bb.j
   %i.aw = getelementptr inbounds nuw i8, ptr %i.ak, i64 64 ; 2 uses
   %i.ax = load ptr, ptr %i.aw, align 8, !tbaa !134
   %.not5862 = icmp eq ptr %i.ax, null
-  br i1 %.not5862, label %.thread63, label %bb.o
+  br i1 %.not5862, label %.thread..thread63_crit_edge, label %bb.o
+
+.thread..thread63_crit_edge:                      ; preds = %.thread
+  %.pre = load double, ptr %i.ap, align 8, !tbaa !167
+  br label %.thread63
 
 bb.l:                                             ; preds = %bb.k
   %.not59 = icmp eq ptr %i.at, null
+  %.pre75 = load double, ptr %i.ap, align 8, !tbaa !167 ; 4 uses
   br i1 %.not59, label %.thread63, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.ay = getelementptr inbounds nuw i8, ptr %i.at, i64 48
-  %4 = load double, ptr %i.ay, align 8, !tbaa !167
-  %i.az = load double, ptr %i.ap, align 8, !tbaa !167
-  %i.ba = fcmp reassoc nsz arcp contract afn oeq double %4, %i.az
+  %i.az = load double, ptr %i.ay, align 8, !tbaa !167
+  %i.ba = fcmp reassoc nsz arcp contract afn oeq double %i.az, %.pre75
   br i1 %i.ba, label %bb.n, label %.thread63
 
 bb.n:                                             ; preds = %bb.m
@@ -243,18 +247,20 @@ bb.n:                                             ; preds = %bb.m
   %i.be = fcmp reassoc nsz arcp contract afn oeq double %i.bc, %i.bd
   br i1 %i.be, label %bb.o, label %.thread63
 
-.thread63:                                        ; preds = %.thread, %bb.n, %bb.m, %bb.l
-  %i.bf = phi ptr [ %i.au, %bb.l ], [ %i.au, %bb.n ], [ %i.au, %bb.m ], [ %i.aw, %.thread ]
+.thread63:                                        ; preds = %.thread..thread63_crit_edge, %bb.n, %bb.m, %bb.l
+  %4 = phi double [ %.pre75, %bb.l ], [ %.pre75, %bb.n ], [ %.pre75, %bb.m ], [ %.pre, %.thread..thread63_crit_edge ]
+  %i.bf = phi ptr [ %i.au, %bb.l ], [ %i.au, %bb.n ], [ %i.au, %bb.m ], [ %i.aw, %.thread..thread63_crit_edge ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #17
   %i.bg = load i32, ptr %i.ak, align 8, !tbaa !138
   store i32 %i.bg, ptr %3, align 4, !tbaa !170
-  %5 = load <2 x double>, ptr %i.ao, align 8, !tbaa !171
-  %6 = shufflevector <2 x double> %5, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.bh = fptrunc reassoc nsz arcp contract afn <2 x double> %6 to <2 x float>
+  %5 = load double, ptr %i.ao, align 8, !tbaa !168
+  %6 = insertelement <2 x double> poison, double %4, i64 0
+  %7 = insertelement <2 x double> %6, double %5, i64 1
+  %i.bh = fptrunc reassoc nsz arcp contract afn <2 x double> %7 to <2 x float>
   store <2 x float> %i.bh, ptr %i.s, align 4, !tbaa !136
   %i.bi = icmp eq i32 %.05269, 0
   %i.bj = select i1 %i.bi, i32 0, i32 %i.aq
-  store i32 %i.bj, ptr %i.t, align 4, !tbaa !172
+  store i32 %i.bj, ptr %i.t, align 4, !tbaa !171
   %i.bk = call ptr @g_list_prepend(ptr noundef null, ptr noundef nonnull %3) #17 ; 2 uses
   %i.bl = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 80), align 8, !tbaa !79
   %i.bm = call ptr @dt_view_map_add_marker(ptr noundef %i.bl, i32 noundef 4, ptr noundef %i.bk) #17
@@ -496,14 +502,14 @@ declare void @gtk_file_filter_add_custom(ptr noundef, i32 noundef, ptr noundef, 
 define internal range(i32 0, 2) i32 @_lib_geotagging_filter_gpx(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #1 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %i.b = load ptr, ptr %i.a, align 8, !tbaa !174
+  %i.b = load ptr, ptr %i.a, align 8, !tbaa !173
   %i.c = tail call i32 @g_ascii_strcasecmp(ptr noundef %i.b, ptr noundef nonnull @.str.91) #17
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.e, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.e = load ptr, ptr %i.d, align 8, !tbaa !175  ; 3 uses
+  %i.e = load ptr, ptr %i.d, align 8, !tbaa !174  ; 3 uses
   %i.f = tail call i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.e) #19
   %i.g = getelementptr inbounds nuw i8, ptr %i.e, i64 %i.f
   br label %bb.c
@@ -584,28 +590,28 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.d
-  %i.o = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 136), align 8, !tbaa !176
+  %i.o = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 136), align 8, !tbaa !175
   %i.p = tail call ptr @dt_database_get(ptr noundef %i.o) #17
   %i.q = call i32 @sqlite3_prepare_v2(ptr noundef %i.p, ptr noundef nonnull @.str.94, i32 noundef -1, ptr noundef nonnull %i.a, ptr noundef null) #17
   %.not20 = icmp eq i32 %i.q, 0
   br i1 %.not20, label %bb.h, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %i.r = load ptr, ptr @stderr, align 8, !tbaa !178
-  %i.s = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 136), align 8, !tbaa !176
+  %i.r = load ptr, ptr @stderr, align 8, !tbaa !177
+  %i.s = load ptr, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 136), align 8, !tbaa !175
   %i.t = call ptr @dt_database_get(ptr noundef %i.s) #17
   %i.u = call ptr @sqlite3_errmsg(ptr noundef %i.t) #17
   %i.v = call i32 (ptr, ptr, ...) @fprintf(ptr noundef %i.r, ptr noundef nonnull @.str.95, ptr noundef nonnull @.str.51, i32 noundef 924, ptr noundef nonnull @__FUNCTION__._setup_selected_images_list, ptr noundef nonnull @.str.94, ptr noundef %i.u) #21 ; 0 uses
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.g, %bb.f
-  %i.w = load ptr, ptr %i.a, align 8, !tbaa !180
+  %i.w = load ptr, ptr %i.a, align 8, !tbaa !179
   %i.x = call i32 @sqlite3_step(ptr noundef %i.w) #17
   %i.y = icmp eq i32 %i.x, 100
   br i1 %i.y, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %bb.h, %bb.k
-  %i.z = load ptr, ptr %i.a, align 8, !tbaa !180
+  %i.z = load ptr, ptr %i.a, align 8, !tbaa !179
   %i.aa = call i32 @sqlite3_column_int(ptr noundef %i.z, i32 noundef 0) #17 ; 2 uses
   %i.ab = call ptr @dt_image_cache_get(i32 noundef %i.aa, i8 noundef signext 114) #17 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #17
@@ -633,13 +639,13 @@ bb.j:                                             ; preds = %bb.i
 
 bb.k:                                             ; preds = %bb.j, %bb.i, %.lr.ph
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #17
-  %i.aj = load ptr, ptr %i.a, align 8, !tbaa !180
+  %i.aj = load ptr, ptr %i.a, align 8, !tbaa !179
   %i.ak = call i32 @sqlite3_step(ptr noundef %i.aj) #17
   %i.al = icmp eq i32 %i.ak, 100
   br i1 %i.al, label %.lr.ph, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.k, %bb.h
-  %i.am = load ptr, ptr %i.a, align 8, !tbaa !180
+  %i.am = load ptr, ptr %i.a, align 8, !tbaa !179
   %i.an = call i32 @sqlite3_finalize(ptr noundef %i.am) #17 ; 0 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #17
   ret void
@@ -903,14 +909,14 @@ bb.c:                                             ; preds = %bb.b, %bb.k
   %spec.select1121112 = phi float [ 9.000000e+01, %bb.b ], [ %spec.select11210, %bb.k ] ; 2 uses
   %i.i = load ptr, ptr %.09316, align 8, !tbaa !84 ; 2 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 4
-  %i.k = load float, ptr %i.j, align 4, !tbaa !182 ; 6 uses
+  %i.k = load float, ptr %i.j, align 4, !tbaa !181 ; 6 uses
   %i.l = fcmp reassoc nsz arcp contract afn olt float %i.k, %spec.select215
   br i1 %i.l, label %bb.d, label %bb.e
 
 bb.d:                                             ; preds = %bb.c
   %i.m = fcmp reassoc nsz arcp contract afn olt float %i.k, -1.800000e+02
   %spec.select = select i1 %i.m, float -1.800000e+02, float %i.k ; 2 uses
-  store float %spec.select, ptr %i.e, align 8, !tbaa !183
+  store float %spec.select, ptr %i.e, align 8, !tbaa !182
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -921,19 +927,19 @@ bb.e:                                             ; preds = %bb.d, %bb.c
 bb.f:                                             ; preds = %bb.e
   %i.o = fcmp reassoc nsz arcp contract afn ogt float %i.k, 1.800000e+02
   %spec.select110 = select i1 %i.o, float 1.800000e+02, float %i.k ; 2 uses
-  store float %spec.select110, ptr %i.f, align 8, !tbaa !184
+  store float %spec.select110, ptr %i.f, align 8, !tbaa !183
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.e
   %spec.select1104 = phi float [ %spec.select110, %bb.f ], [ %spec.select110514, %bb.e ]
-  %i.p = load float, ptr %i.i, align 4, !tbaa !185 ; 6 uses
+  %i.p = load float, ptr %i.i, align 4, !tbaa !184 ; 6 uses
   %i.q = fcmp reassoc nsz arcp contract afn ogt float %i.p, %spec.select111813
   br i1 %i.q, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
   %i.r = fcmp reassoc nsz arcp contract afn ogt float %i.p, 9.000000e+01
   %spec.select111 = select i1 %i.r, float 9.000000e+01, float %i.p ; 2 uses
-  store float %spec.select111, ptr %i.g, align 4, !tbaa !186
+  store float %spec.select111, ptr %i.g, align 4, !tbaa !185
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.g
@@ -944,7 +950,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g
 bb.j:                                             ; preds = %bb.i
   %i.t = fcmp reassoc nsz arcp contract afn olt float %i.p, -9.000000e+01
   %spec.select112 = select i1 %i.t, float -9.000000e+01, float %i.p ; 2 uses
-  store float %spec.select112, ptr %i.h, align 4, !tbaa !187
+  store float %spec.select112, ptr %i.h, align 4, !tbaa !186
   br label %bb.k
 
 bb.k:                                             ; preds = %bb.j, %bb.i
@@ -1006,7 +1012,7 @@ bb.l:                                             ; preds = %.epil.preheader
   %i.aq = phi <2 x float> [ <float 1.800000e+02, float -9.000000e+01>, %.loopexit ], [ %i.cf, %._crit_edge.loopexit.unr-lcssa ], [ %.epil.init, %.epil.preheader ], [ %i.ak, %bb.l ] ; 3 uses
   %i.ar = phi <2 x float> [ <float -1.800000e+02, float 9.000000e+01>, %.loopexit ], [ %i.cg, %._crit_edge.loopexit.unr-lcssa ], [ %.epil.init34, %.epil.preheader ], [ %i.ap, %bb.l ] ; 3 uses
   %i.as = getelementptr inbounds nuw i8, ptr %.288.val, i64 352 ; 2 uses
-  %i.at = load float, ptr %i.as, align 8, !tbaa !188 ; 2 uses
+  %i.at = load float, ptr %i.as, align 8, !tbaa !187 ; 2 uses
   %i.au = extractelement <2 x float> %i.aq, i64 0
   %i.av = fcmp reassoc nsz arcp contract afn olt float %i.au, %i.at
   %i.aw = extractelement <2 x float> %i.ar, i64 0
@@ -1073,14 +1079,14 @@ bb.q:                                             ; preds = %bb.p, %bb.o
 
 bb.r:                                             ; preds = %._crit_edge
   %i.ch = getelementptr inbounds nuw i8, ptr %.288.val, i64 356
-  %i.ci = load float, ptr %i.ch, align 4, !tbaa !189
+  %i.ci = load float, ptr %i.ch, align 4, !tbaa !188
   %i.cj = extractelement <2 x float> %i.aq, i64 1
   %i.ck = fcmp reassoc nsz arcp contract afn ogt float %i.cj, %i.ci
   br i1 %i.ck, label %bb.t, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
   %i.cl = getelementptr inbounds nuw i8, ptr %.288.val, i64 364
-  %i.cm = load float, ptr %i.cl, align 4, !tbaa !190
+  %i.cm = load float, ptr %i.cl, align 4, !tbaa !189
   %i.cn = extractelement <2 x float> %i.ar, i64 1
   %i.co = fcmp reassoc nsz arcp contract afn olt float %i.cn, %i.cm
   %i.cp = zext i1 %i.co to i32
@@ -1436,24 +1442,23 @@ attributes #21 = { cold nounwind }
 !168 = !{!125, !72, i64 40}
 !169 = !{!"", !9, i64 0, !27, i64 4, !27, i64 8, !9, i64 12}
 !170 = !{!169, !9, i64 0}
-!171 = !{!72, !72, i64 0}
-!172 = !{!169, !9, i64 12}
-!173 = !{!"_GtkFileFilterInfo", !9, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32}
-!174 = !{!173, !13, i64 32}
-!175 = !{!173, !13, i64 8}
-!176 = !{!78, !52, i64 136}
-!177 = !{!"p1 _ZTS8_IO_FILE", !12, i64 0}
-!178 = !{!177, !177, i64 0}
-!179 = !{!"p1 _ZTS12sqlite3_stmt", !12, i64 0}
-!180 = !{!179, !179, i64 0}
-!181 = !{!"dt_geo_map_display_point_t", !27, i64 0, !27, i64 4}
-!182 = !{!181, !27, i64 4}
-!183 = !{!38, !27, i64 8}
-!184 = !{!38, !27, i64 16}
-!185 = !{!181, !27, i64 0}
-!186 = !{!38, !27, i64 12}
-!187 = !{!38, !27, i64 20}
-!188 = !{!31, !27, i64 352}
-!189 = !{!31, !27, i64 356}
-!190 = !{!31, !27, i64 364}
+!171 = !{!169, !9, i64 12}
+!172 = !{!"_GtkFileFilterInfo", !9, i64 0, !13, i64 8, !13, i64 16, !13, i64 24, !13, i64 32}
+!173 = !{!172, !13, i64 32}
+!174 = !{!172, !13, i64 8}
+!175 = !{!78, !52, i64 136}
+!176 = !{!"p1 _ZTS8_IO_FILE", !12, i64 0}
+!177 = !{!176, !176, i64 0}
+!178 = !{!"p1 _ZTS12sqlite3_stmt", !12, i64 0}
+!179 = !{!178, !178, i64 0}
+!180 = !{!"dt_geo_map_display_point_t", !27, i64 0, !27, i64 4}
+!181 = !{!180, !27, i64 4}
+!182 = !{!38, !27, i64 8}
+!183 = !{!38, !27, i64 16}
+!184 = !{!180, !27, i64 0}
+!185 = !{!38, !27, i64 12}
+!186 = !{!38, !27, i64 20}
+!187 = !{!31, !27, i64 352}
+!188 = !{!31, !27, i64 356}
+!189 = !{!31, !27, i64 364}
 end_hunk_0

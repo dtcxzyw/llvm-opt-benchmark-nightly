@@ -205,7 +205,7 @@ bb.e:                                             ; preds = %bb.a
   %i.dl = add i64 %i.dk, %9
   %i.dm = udiv i64 %i.dl, %9
   %i.dn = tail call i64 @llvm.umin.i64(i64 %i.dj, i64 %i.dm) ; 2 uses
-  %i.do = tail call i64 @llvm.umin.i64(i64 %i.dn, i64 64) ; 2 uses
+  %i.do = tail call i64 @llvm.umin.i64(i64 %i.dn, i64 64) ; 3 uses
   store i64 %i.do, ptr %i.di, align 16
   store ptr %i.db, ptr %18, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #17
@@ -264,6 +264,7 @@ bb.l:                                             ; preds = %bb.k
   br label %_ZNSt15__exception_ptr13exception_ptrD2Ev.exit46
 
 _ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit: ; preds = %_ZNSt15__exception_ptr13exception_ptrD2Ev.exit
+  %.pre.pre = load i64, ptr %i.di, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #17
   br label %.noexc31
 
@@ -282,11 +283,11 @@ _ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit48: ; preds = %_ZNSt15__exce
   br label %.body
 
 .noexc31:                                         ; preds = %_ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit, %.noexc
+  %19 = phi i64 [ %.pre.pre, %_ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit ], [ %i.do, %.noexc ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %15)
   call void @llvm.lifetime.end.p0(ptr nonnull %16) #17
   %i.dv = load i64, ptr %i.dd, align 8
   %i.dw = getelementptr inbounds nuw i8, ptr %i.db, i64 64 ; 3 uses
-  %19 = load i64, ptr %i.di, align 16             ; 3 uses
   %i.dx = getelementptr inbounds nuw [8 x i8], ptr %i.dw, i64 %19
   store i64 %i.dv, ptr %i.dx, align 8
   %i.dy = getelementptr inbounds nuw i8, ptr %i.db, i64 640 ; 6 uses
@@ -689,7 +690,7 @@ bb.e:                                             ; preds = %bb.a
   %i.db = add i64 %i.d, 127
   %i.dc = lshr i64 %i.db, 7
   %i.dd = tail call i64 @llvm.umin.i64(i64 %i.da, i64 %i.dc) ; 2 uses
-  %i.de = tail call i64 @llvm.umin.i64(i64 %i.dd, i64 64) ; 2 uses
+  %i.de = tail call i64 @llvm.umin.i64(i64 %i.dd, i64 64) ; 3 uses
   store i64 %i.de, ptr %i.cz, align 16
   store ptr %i.cs, ptr %15, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #17
@@ -740,6 +741,7 @@ bb.k:                                             ; preds = %bb.j
   br label %_ZNSt15__exception_ptr13exception_ptrD2Ev.exit51
 
 _ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit: ; preds = %_ZNSt15__exception_ptr13exception_ptrD2Ev.exit
+  %.pre.pre = load i64, ptr %i.cz, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #17
   br label %.noexc33
 
@@ -758,11 +760,11 @@ _ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit53: ; preds = %_ZNSt15__exce
   br label %.body
 
 .noexc33:                                         ; preds = %_ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit, %.noexc
+  %16 = phi i64 [ %.pre.pre, %_ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit ], [ %i.de, %.noexc ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12)
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #17
   %i.dl = load i64, ptr %i.cu, align 8
   %i.dm = getelementptr inbounds nuw i8, ptr %i.cs, i64 64 ; 3 uses
-  %16 = load i64, ptr %i.cz, align 16             ; 3 uses
   %i.dn = getelementptr inbounds nuw [8 x i8], ptr %i.dm, i64 %16
   store i64 %i.dl, ptr %i.dn, align 8
   %i.do = getelementptr inbounds nuw i8, ptr %i.cs, i64 640 ; 6 uses
@@ -1165,7 +1167,7 @@ bb.e:                                             ; preds = %bb.a
   %i.cz = add i64 %i.d, 127
   %i.da = lshr i64 %i.cz, 7
   %i.db = tail call i64 @llvm.umin.i64(i64 %i.cy, i64 %i.da) ; 2 uses
-  %i.dc = tail call i64 @llvm.umin.i64(i64 %i.db, i64 64) ; 2 uses
+  %i.dc = tail call i64 @llvm.umin.i64(i64 %i.db, i64 64) ; 3 uses
   store i64 %i.dc, ptr %i.cx, align 16
   store ptr %i.cq, ptr %15, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #17
@@ -1216,6 +1218,7 @@ bb.k:                                             ; preds = %bb.j
   br label %_ZNSt15__exception_ptr13exception_ptrD2Ev.exit48
 
 _ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit: ; preds = %_ZNSt15__exception_ptr13exception_ptrD2Ev.exit
+  %.pre.pre = load i64, ptr %i.cx, align 16
   call void @llvm.lifetime.end.p0(ptr nonnull %11) #17
   br label %.noexc31
 
@@ -1234,11 +1237,11 @@ _ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit50: ; preds = %_ZNSt15__exce
   br label %.body
 
 .noexc31:                                         ; preds = %_ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit, %.noexc
+  %16 = phi i64 [ %.pre.pre, %_ZN6embree13TaskScheduler16TaskGroupContextD2Ev.exit ], [ %i.dc, %.noexc ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %12)
   call void @llvm.lifetime.end.p0(ptr nonnull %13) #17
   %i.dj = load i64, ptr %i.cs, align 8
   %i.dk = getelementptr inbounds nuw i8, ptr %i.cq, i64 64 ; 3 uses
-  %16 = load i64, ptr %i.cx, align 16             ; 3 uses
   %i.dl = getelementptr inbounds nuw [8 x i8], ptr %i.dk, i64 %16
   store i64 %i.dj, ptr %i.dl, align 8
   %i.dm = getelementptr inbounds nuw i8, ptr %i.cq, i64 640 ; 6 uses

@@ -205,9 +205,9 @@ bb.p:                                             ; preds = %bb.o
   br i1 %i.cr, label %.thread.i, label %.split.i.i
 
 .thread156.i:                                     ; preds = %.loopexit148.i.i.i, %bb.bo, %bb.bl, %bb.bh, %bb.x, %bb.u
-  %.sroa.21.i.i.sroa.0.0 = phi i8 [ %.sroa.21.i.i.sroa.0.0.copyload420, %.loopexit148.i.i.i ], [ %.sroa.21.i.i.sroa.0.0.copyload, %bb.u ], [ %.sroa.21.i.i.sroa.0.0.copyload426, %bb.bh ], [ %.sroa.21.i.i.sroa.0.0.copyload416, %bb.x ], [ %.sroa.21.i.i.sroa.0.0.copyload423, %bb.bo ], [ %.sroa.21.i.i.sroa.0.0.copyload417.a, %bb.bl ]
+  %.sroa.21.i.i.sroa.0.0 = phi i8 [ %.sroa.21.i.i.sroa.0.0.copyload420, %.loopexit148.i.i.i ], [ %.sroa.21.i.i.sroa.0.0.copyload, %bb.u ], [ %.sroa.21.i.i.sroa.0.0.copyload426, %bb.bh ], [ %.sroa.21.i.i.sroa.0.0.copyload416, %bb.x ], [ %.sroa.21.i.i.sroa.0.0.copyload423, %bb.bo ], [ %.sroa.21.i.i.sroa.0.0.copyload417, %bb.bl ]
   %.sroa.21.i.i.sroa.19.0 = phi i8 [ %.sroa.21.i.i.sroa.19.0.copyload434, %.loopexit148.i.i.i ], [ %.sroa.21.i.i.sroa.19.0.copyload, %bb.u ], [ %.sroa.21.i.i.sroa.19.0.copyload440, %bb.bh ], [ %.sroa.21.i.i.sroa.19.0.copyload430, %bb.x ], [ %.sroa.21.i.i.sroa.19.0.copyload437, %bb.bo ], [ %.sroa.21.i.i.sroa.19.0.copyload431, %bb.bl ]
-  %.sroa.21.i.i.sroa.21.0 = phi i8 [ %.sroa.21.i.i.sroa.21.0.copyload448, %.loopexit148.i.i.i ], [ %.sroa.21.i.i.sroa.21.0.copyload, %bb.u ], [ %.sroa.21.i.i.sroa.21.0.copyload454, %bb.bh ], [ %.sroa.21.i.i.sroa.21.0.copyload444, %bb.x ], [ %.sroa.21.i.i.sroa.21.0.copyload451, %bb.bo ], [ %.sroa.21.i.i.sroa.21.0.copyload445, %bb.bl ]
+  %.sroa.21.i.i.sroa.21.0 = phi i8 [ %.sroa.21.i.i.sroa.21.0.copyload448, %.loopexit148.i.i.i ], [ %.sroa.21.i.i.sroa.21.0.copyload, %bb.u ], [ %.sroa.21.i.i.sroa.21.0.copyload454, %bb.bh ], [ %.sroa.21.i.i.sroa.21.0.copyload444, %bb.x ], [ %.sroa.21.i.i.sroa.21.0.copyload451, %bb.bo ], [ %.sroa.21.i.i.sroa.0.0.copyload417.a, %bb.bl ]
   %.sroa.0.090.i.ph.i = phi i64 [ %.sroa.0.0.copyload56.i.i, %.loopexit148.i.i.i ], [ %i.dx, %bb.u ], [ %.sroa.0.0.copyload61.i.i, %bb.bh ], [ %i.ea, %bb.x ], [ %i.ip, %bb.bo ], [ %.sroa.0.0.copyload52.i.i, %bb.bl ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.au), !noalias !6998
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %.sroa.25, ptr noundef nonnull align 1 dereferenceable(13) %.sroa.21.i.i.sroa.23, i64 13, i1 false), !noalias !6999
@@ -610,7 +610,9 @@ bb.an:                                            ; preds = %bb.am
           to label %.noexc35.i.i unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !7031
 
 .noexc35.i.i:                                     ; preds = %bb.an
-  %i.hk = ptrtoint ptr %i.hj to i64               ; 2 uses
+  %i.hk = ptrtoint ptr %i.hj to i64               ; 3 uses
+  %8 = lshr i64 %i.hk, 16
+  %9 = trunc i64 %8 to i8
   %i.hl = lshr i64 %i.hk, 8
   %i.hm = trunc i64 %i.hl to i8
   %i.hn = trunc i64 %i.hk to i8
@@ -663,9 +665,11 @@ bb.av:                                            ; preds = %bb.aq
   %.sroa.4100.0..sroa_idx.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.ar, i64 8
   store ptr %i.ho, ptr %.sroa.4100.0..sroa_idx.i.i.i.i, align 8, !alias.scope !7019, !noalias !6998
   call void @llvm.lifetime.end.p0(ptr nonnull %i.al), !noalias !7020
-  %i.hs = ptrtoint ptr %i.ho to i64               ; 2 uses
-  %i.ht = trunc i64 %i.hs to i8
-  %i.hu = lshr i64 %i.hs, 8
+  %i.hs = ptrtoint ptr %i.ho to i64               ; 3 uses
+  %10 = trunc i64 %i.hs to i8
+  %11 = lshr i64 %i.hs, 8
+  %i.ht = trunc i64 %11 to i8
+  %i.hu = lshr i64 %i.hs, 16
   %i.hv = trunc i64 %i.hu to i8
   br label %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i
 
@@ -754,8 +758,9 @@ bb.bg:                                            ; preds = %bb.bf
   br label %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.i.i.i
 
 _RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i: ; preds = %.noexc36.i.i, %.noexc35.i.i, %bb.ab
-  %.sroa.21.i.i.sroa.19.0.copyload440720 = phi i8 [ %i.hv, %.noexc36.i.i ], [ %i.hm, %.noexc35.i.i ], [ %i.ee, %bb.ab ]
-  %.sroa.21.i.i.sroa.0.0.copyload426718 = phi i8 [ %i.ht, %.noexc36.i.i ], [ %i.hn, %.noexc35.i.i ], [ 12, %bb.ab ]
+  %.sroa.21.i.i.sroa.21.0.copyload454722 = phi i8 [ %i.hv, %.noexc36.i.i ], [ %9, %.noexc35.i.i ], [ undef, %bb.ab ]
+  %.sroa.21.i.i.sroa.19.0.copyload440720 = phi i8 [ %i.ht, %.noexc36.i.i ], [ %i.hm, %.noexc35.i.i ], [ %i.ee, %bb.ab ]
+  %.sroa.21.i.i.sroa.0.0.copyload426718 = phi i8 [ %10, %.noexc36.i.i ], [ %i.hn, %.noexc35.i.i ], [ 12, %bb.ab ]
   %.sroa.0.0.copyload61197.i.i = phi i64 [ 3, %.noexc36.i.i ], [ 3, %.noexc35.i.i ], [ 4, %bb.ab ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ak), !noalias !6998
   br label %bb.bh
@@ -770,15 +775,16 @@ _RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3
   %.sroa.21.0..sroa_idx76.i.i.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ar, i64 8
   %.sroa.21.i.i.sroa.0.0.copyload426.pre = load i8, ptr %.sroa.21.0..sroa_idx76.i.i.phi.trans.insert, align 8, !noalias !7018
   %.sroa.21.i.i.sroa.19.0..sroa.21.0..sroa_idx76.i.i.sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ar, i64 9
-  %.sroa.21.i.i.sroa.19.0.copyload440.pre.a = load i8, ptr %.sroa.21.i.i.sroa.19.0..sroa.21.0..sroa_idx76.i.i.sroa_idx.phi.trans.insert, align 1, !noalias !7018
+  %.sroa.21.i.i.sroa.19.0.copyload440.pre = load i8, ptr %.sroa.21.i.i.sroa.19.0..sroa.21.0..sroa_idx76.i.i.sroa_idx.phi.trans.insert, align 1, !noalias !7018
+  %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx76.i.i.sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ar, i64 10
+  %.sroa.21.i.i.sroa.19.0.copyload440.pre.a = load i8, ptr %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx76.i.i.sroa_idx.phi.trans.insert, align 2, !noalias !7018
   br label %bb.bh
 
 bb.bh:                                            ; preds = %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.i.i.i._crit_edge, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i
-  %.sroa.21.i.i.sroa.19.0.copyload440 = phi i8 [ %.sroa.21.i.i.sroa.19.0.copyload440.pre.a, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.i.i.i._crit_edge ], [ %.sroa.21.i.i.sroa.19.0.copyload440720, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
+  %.sroa.21.i.i.sroa.21.0.copyload454 = phi i8 [ %.sroa.21.i.i.sroa.19.0.copyload440.pre.a, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.i.i.i._crit_edge ], [ %.sroa.21.i.i.sroa.21.0.copyload454722, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
+  %.sroa.21.i.i.sroa.19.0.copyload440 = phi i8 [ %.sroa.21.i.i.sroa.19.0.copyload440.pre, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.i.i.i._crit_edge ], [ %.sroa.21.i.i.sroa.19.0.copyload440720, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
   %.sroa.21.i.i.sroa.0.0.copyload426 = phi i8 [ %.sroa.21.i.i.sroa.0.0.copyload426.pre, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.i.i.i._crit_edge ], [ %.sroa.21.i.i.sroa.0.0.copyload426718, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
   %.sroa.0.0.copyload61.i.i = phi i64 [ %.pr.i.i.i, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.i.i.i._crit_edge ], [ %.sroa.0.0.copyload61197.i.i, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE16write_iccp_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
-  %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx76.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 10
-  %.sroa.21.i.i.sroa.21.0.copyload454 = load i8, ptr %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx76.i.i.sroa_idx, align 2, !noalias !7018
   %.sroa.21.i.i.sroa.23.0..sroa.21.0..sroa_idx76.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ar, i64 11
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %.sroa.21.i.i.sroa.23, ptr noundef nonnull align 1 dereferenceable(13) %.sroa.21.i.i.sroa.23.0..sroa.21.0..sroa_idx76.i.i.sroa_idx, i64 13, i1 false), !noalias !7018
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ar), !noalias !6998
@@ -810,7 +816,11 @@ _RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3
 
 .noexc38.i.i._crit_edge:                          ; preds = %.noexc38.i.i
   %.sroa.21.0..sroa_idx67.i.i.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.aq, i64 8
-  %.sroa.21.i.i.sroa.0.0.copyload417.pre.a = load i8, ptr %.sroa.21.0..sroa_idx67.i.i.phi.trans.insert, align 8, !noalias !7018
+  %.sroa.21.i.i.sroa.0.0.copyload417.pre = load i8, ptr %.sroa.21.0..sroa_idx67.i.i.phi.trans.insert, align 8, !noalias !7018
+  %.sroa.21.i.i.sroa.19.0..sroa.21.0..sroa_idx67.i.i.sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.aq, i64 9
+  %.sroa.21.i.i.sroa.19.0.copyload431.pre = load i8, ptr %.sroa.21.i.i.sroa.19.0..sroa.21.0..sroa_idx67.i.i.sroa_idx.phi.trans.insert, align 1, !noalias !7018
+  %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx67.i.i.sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.aq, i64 10
+  %.sroa.21.i.i.sroa.0.0.copyload417.pre.a = load i8, ptr %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx67.i.i.sroa_idx.phi.trans.insert, align 2, !noalias !7018
   br label %bb.bl
 
 bb.bk:                                            ; preds = %bb.bm, %_RNvXs1u_NtCs75Nu06PSjCb_3png6commonNtB6_20SourceChromaticitiesNtNtCs3oUPovFnLWP_4core3cmp9PartialEq2eq.exit.thread.i.i.i
@@ -819,12 +829,10 @@ bb.bk:                                            ; preds = %bb.bm, %_RNvXs1u_Nt
   br i1 %i.ih, label %bb.bn, label %._crit_edge.i.i.i
 
 bb.bl:                                            ; preds = %.noexc38.i.i._crit_edge, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE11write_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i
-  %.sroa.21.i.i.sroa.0.0.copyload417.a = phi i8 [ %.sroa.21.i.i.sroa.0.0.copyload417.pre.a, %.noexc38.i.i._crit_edge ], [ 4, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE11write_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
+  %.sroa.21.i.i.sroa.0.0.copyload417.a = phi i8 [ %.sroa.21.i.i.sroa.0.0.copyload417.pre.a, %.noexc38.i.i._crit_edge ], [ undef, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE11write_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
+  %.sroa.21.i.i.sroa.19.0.copyload431 = phi i8 [ %.sroa.21.i.i.sroa.19.0.copyload431.pre, %.noexc38.i.i._crit_edge ], [ undef, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE11write_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
+  %.sroa.21.i.i.sroa.0.0.copyload417 = phi i8 [ %.sroa.21.i.i.sroa.0.0.copyload417.pre, %.noexc38.i.i._crit_edge ], [ 4, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE11write_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
   %.sroa.0.0.copyload52.i.i = phi i64 [ %.pr110.i.i.i, %.noexc38.i.i._crit_edge ], [ 4, %_RNvMs7_NtCs75Nu06PSjCb_3png7encoderINtB5_6WriterQINtNtCs1xwejQucwHj_5alloc3vec3VechEE11write_chunkCsl4q486LaARA_9typst_svg.exit.thread.i.i.i ]
-  %.sroa.21.i.i.sroa.19.0..sroa.21.0..sroa_idx67.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.aq, i64 9
-  %.sroa.21.i.i.sroa.19.0.copyload431 = load i8, ptr %.sroa.21.i.i.sroa.19.0..sroa.21.0..sroa_idx67.i.i.sroa_idx, align 1, !noalias !7018
-  %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx67.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.aq, i64 10
-  %.sroa.21.i.i.sroa.21.0.copyload445 = load i8, ptr %.sroa.21.i.i.sroa.21.0..sroa.21.0..sroa_idx67.i.i.sroa_idx, align 2, !noalias !7018
   %.sroa.21.i.i.sroa.23.0..sroa.21.0..sroa_idx67.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.aq, i64 11
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %.sroa.21.i.i.sroa.23, ptr noundef nonnull align 1 dereferenceable(13) %.sroa.21.i.i.sroa.23.0..sroa.21.0..sroa_idx67.i.i.sroa_idx, i64 13, i1 false), !noalias !7018
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aq), !noalias !6998
@@ -1227,14 +1235,15 @@ _RINvXs1_NtCs75Nu06PSjCb_3png13text_metadataNtB6_9ZTXtChunkNtB6_18EncodableTextC
 .loopexit148.i.i.i.loopexit:                      ; preds = %_RINvXs1_NtCs75Nu06PSjCb_3png13text_metadataNtB6_9ZTXtChunkNtB6_18EncodableTextChunk6encodeQINtNtCs1xwejQucwHj_5alloc3vec3VechEECsl4q486LaARA_9typst_svg.exit.i.i.i
   %.sroa.21.i.i.sroa.0.0.copyload420.pre = load i8, ptr %.sroa.480.0..sroa_idx.i.i.i.i, align 8, !noalias !7018
   %.sroa.21.i.i.sroa.19.0.copyload434.pre = load i8, ptr %.sroa.581.0..sroa_idx.i.i.i.i, align 1, !noalias !7018
+  %.sroa.21.i.i.sroa.21.0..sroa.480.0..sroa_idx.i.i.i.i.sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ao, i64 10
+  %.sroa.21.i.i.sroa.21.0.copyload448.pre = load i8, ptr %.sroa.21.i.i.sroa.21.0..sroa.480.0..sroa_idx.i.i.i.i.sroa_idx.phi.trans.insert, align 2, !noalias !7018
   br label %.loopexit148.i.i.i
 
 .loopexit148.i.i.i:                               ; preds = %.loopexit148.i.i.i.loopexit, %_RINvXs1_NtCs75Nu06PSjCb_3png13text_metadataNtB6_9ZTXtChunkNtB6_18EncodableTextChunk6encodeQINtNtCs1xwejQucwHj_5alloc3vec3VechEECsl4q486LaARA_9typst_svg.exit.thread.i.i.i
+  %.sroa.21.i.i.sroa.21.0.copyload448 = phi i8 [ undef, %_RINvXs1_NtCs75Nu06PSjCb_3png13text_metadataNtB6_9ZTXtChunkNtB6_18EncodableTextChunk6encodeQINtNtCs1xwejQucwHj_5alloc3vec3VechEECsl4q486LaARA_9typst_svg.exit.thread.i.i.i ], [ %.sroa.21.i.i.sroa.21.0.copyload448.pre, %.loopexit148.i.i.i.loopexit ]
   %.sroa.21.i.i.sroa.19.0.copyload434 = phi i8 [ %i.je, %_RINvXs1_NtCs75Nu06PSjCb_3png13text_metadataNtB6_9ZTXtChunkNtB6_18EncodableTextChunk6encodeQINtNtCs1xwejQucwHj_5alloc3vec3VechEECsl4q486LaARA_9typst_svg.exit.thread.i.i.i ], [ %.sroa.21.i.i.sroa.19.0.copyload434.pre, %.loopexit148.i.i.i.loopexit ]
   %.sroa.21.i.i.sroa.0.0.copyload420 = phi i8 [ 12, %_RINvXs1_NtCs75Nu06PSjCb_3png13text_metadataNtB6_9ZTXtChunkNtB6_18EncodableTextChunk6encodeQINtNtCs1xwejQucwHj_5alloc3vec3VechEECsl4q486LaARA_9typst_svg.exit.thread.i.i.i ], [ %.sroa.21.i.i.sroa.0.0.copyload420.pre, %.loopexit148.i.i.i.loopexit ]
   %.sroa.0.0.copyload56.i.i = phi i64 [ 4, %_RINvXs1_NtCs75Nu06PSjCb_3png13text_metadataNtB6_9ZTXtChunkNtB6_18EncodableTextChunk6encodeQINtNtCs1xwejQucwHj_5alloc3vec3VechEECsl4q486LaARA_9typst_svg.exit.thread.i.i.i ], [ %.pr118.i.i.i, %.loopexit148.i.i.i.loopexit ]
-  %.sroa.21.i.i.sroa.21.0..sroa.480.0..sroa_idx.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ao, i64 10
-  %.sroa.21.i.i.sroa.21.0.copyload448 = load i8, ptr %.sroa.21.i.i.sroa.21.0..sroa.480.0..sroa_idx.i.i.i.i.sroa_idx, align 2, !noalias !7018
   %.sroa.21.i.i.sroa.23.0..sroa.480.0..sroa_idx.i.i.i.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.ao, i64 11
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(13) %.sroa.21.i.i.sroa.23, ptr noundef nonnull align 1 dereferenceable(13) %.sroa.21.i.i.sroa.23.0..sroa.480.0..sroa_idx.i.i.i.i.sroa_idx, i64 13, i1 false), !noalias !7018
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ao), !noalias !6998

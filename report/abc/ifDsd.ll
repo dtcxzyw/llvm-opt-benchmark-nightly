@@ -205,22 +205,24 @@ bb.c:                                             ; preds = %bb.b
 
 If_DsdManGetSuppSizes.exit.loopexit:              ; preds = %bb.c, %bb.b
   %.pre = load i32, ptr %i.e, align 16, !tbaa !55
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.e, i64 4
+  %.pre57 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !55
+  %.phi.trans.insert67 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  %.pre63.pre = load i32, ptr %.phi.trans.insert67, align 8, !tbaa !55
   br label %If_DsdManGetSuppSizes.exit
 
 If_DsdManGetSuppSizes.exit:                       ; preds = %If_DsdManGetSuppSizes.exit.loopexit, %bb.a
+  %.pre63 = phi i32 [ %.pre63.pre, %If_DsdManGetSuppSizes.exit.loopexit ], [ undef, %bb.a ]
+  %8 = phi i32 [ %.pre57, %If_DsdManGetSuppSizes.exit.loopexit ], [ undef, %bb.a ]
   %i.v = phi i32 [ %.pre, %If_DsdManGetSuppSizes.exit.loopexit ], [ undef, %bb.a ] ; 2 uses
   %i.w = lshr i32 %.val11.i, 3
   %i.x = and i32 %i.w, 31
   %i.y = xor i32 %4, -1
   %.neg = add i32 %5, %i.y
   %i.z = add i32 %.neg, %i.x                      ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %i.e, i64 4
-  %9 = load i32, ptr %8, align 4, !tbaa !55
-  %i.aa = add nsw i32 %9, %i.v                    ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
+  %i.aa = add nsw i32 %8, %i.v                    ; 2 uses
   %.not = icmp sle i32 %i.aa, %5
-  %.pre59 = load i32, ptr %10, align 8, !tbaa !55
-  %.pre63.a = add nsw i32 %.pre59, %i.v           ; 2 uses
+  %.pre63.a = add nsw i32 %.pre63, %i.v           ; 2 uses
   %.not37.not = icmp slt i32 %.pre63.a, %i.z
   %or.cond68 = select i1 %.not, i1 %.not37.not, i1 false
   br i1 %or.cond68, label %bb.d, label %If_DsdManGetSuppSizes.exit._crit_edge
@@ -298,9 +300,12 @@ If_DsdManComputeFirst.exit.loopexit.unr-lcssa:    ; preds = %bb.f
 
 If_DsdManComputeFirst.exit.loopexit:              ; preds = %If_DsdManComputeFirst.exit.loopexit.unr-lcssa, %.epil.preheader
   %.pre57.a = load i32, ptr %i.f, align 16, !tbaa !55
+  %.phi.trans.insert61 = getelementptr inbounds nuw i8, ptr %i.f, i64 4
+  %.pre62 = load i32, ptr %.phi.trans.insert61, align 4, !tbaa !55
   br label %If_DsdManComputeFirst.exit
 
 If_DsdManComputeFirst.exit:                       ; preds = %bb.e, %If_DsdManComputeFirst.exit.loopexit
+  %9 = phi i32 [ %.pre62, %If_DsdManComputeFirst.exit.loopexit ], [ undef, %bb.e ]
   %i.bd = phi i32 [ %.pre57.a, %If_DsdManComputeFirst.exit.loopexit ], [ undef, %bb.e ] ; 2 uses
   %i.be = add nsw i32 %i.bd, %1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
@@ -314,9 +319,7 @@ If_DsdManComputeFirst.exit:                       ; preds = %bb.e, %If_DsdManCom
   %i.bl = call i32 @If_DsdSign_rec(ptr noundef nonnull readonly %0, ptr noundef %i.bk, ptr noundef nonnull %i.d) ; 2 uses
   %i.bm = shl i32 %i.bl, 1
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
-  %11 = getelementptr inbounds nuw i8, ptr %i.f, i64 4
-  %12 = load i32, ptr %11, align 4, !tbaa !55
-  %i.bn = add nsw i32 %12, %1
+  %i.bn = add nsw i32 %9, %1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   store i32 %i.bn, ptr %i.c, align 4, !tbaa !55
   %.val.i44 = load ptr, ptr %i.bf, align 8, !tbaa !38
@@ -719,12 +722,13 @@ bb.d:                                             ; preds = %.lr.ph143
 
 .critedge.loopexit:                               ; preds = %bb.d, %.lr.ph143
   %.pre = load i64, ptr %i.a, align 16, !tbaa !63
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %.pre181 = load i64, ptr %.phi.trans.insert, align 8, !tbaa !63
   br label %.critedge
 
 .critedge:                                        ; preds = %.critedge.loopexit, %bb.c
-  %i.ai = phi i64 [ %.pre, %.critedge.loopexit ], [ undef, %bb.c ] ; 2 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %8 = load i64, ptr %7, align 8, !tbaa !63
+  %i.ai = phi i64 [ %.pre181, %.critedge.loopexit ], [ undef, %bb.c ]
+  %7 = phi i64 [ %.pre, %.critedge.loopexit ], [ undef, %bb.c ] ; 2 uses
   %i.aj = icmp sgt i32 %5, 0
   br i1 %i.aj, label %.lr.ph.preheader.i, label %If_CutPinDelayMax.exit112
 
@@ -737,10 +741,10 @@ bb.d:                                             ; preds = %.lr.ph143
   %.01213.i = phi i64 [ 0, %.lr.ph.preheader.i ], [ %.1.i, %bb.f ] ; 2 uses
   %i.ak = shl nuw nsw i64 %indvars.iv.i, 2
   %i.al = and i64 %i.ak, 4294967292               ; 3 uses
-  %i.am = lshr i64 %i.ai, %i.al
+  %i.am = lshr i64 %7, %i.al
   %i.an = trunc i64 %i.am to i32
   %i.ao = and i32 %i.an, 15
-  %i.ap = lshr i64 %8, %i.al
+  %i.ap = lshr i64 %i.ai, %i.al
   %i.aq = trunc i64 %i.ap to i32
   %i.ar = and i32 %i.aq, 15
   %i.as = call i32 @llvm.umax.i32(i32 %i.ao, i32 %i.ar) ; 2 uses
@@ -771,7 +775,7 @@ If_CutPinDelayMax.exit:                           ; preds = %bb.f
   %.01213.i96 = phi i64 [ 0, %If_CutPinDelayMax.exit ], [ %.1.i98, %bb.h ] ; 2 uses
   %i.ba = shl nuw nsw i64 %indvars.iv.i95, 2
   %i.bb = and i64 %i.ba, 4294967292               ; 3 uses
-  %i.bc = lshr i64 %i.ai, %i.bb
+  %i.bc = lshr i64 %7, %i.bb
   %i.bd = trunc i64 %i.bc to i32
   %i.be = and i32 %i.bd, 15
   %i.bf = lshr i64 %i.az, %i.bb

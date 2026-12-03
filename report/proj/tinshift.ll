@@ -204,7 +204,7 @@ tailrecurse.loopexit:                             ; preds = %_ZNK5osgeo4proj8Qua
 .preheader:                                       ; preds = %.preheader.lr.ph, %tailrecurse.loopexit
   %i.o = phi ptr [ %i.d, %.preheader.lr.ph ], [ %i.m, %tailrecurse.loopexit ]
   %i.p = phi ptr [ %i.b, %.preheader.lr.ph ], [ %i.k, %tailrecurse.loopexit ]
-  %.tr153163 = phi ptr [ %1, %.preheader.lr.ph ], [ %.sroa.063.0161, %tailrecurse.loopexit ]
+  %.tr153163 = phi ptr [ %1, %.preheader.lr.ph ], [ %.sroa.063.0161, %tailrecurse.loopexit ] ; 2 uses
   br label %bb.ac
 
 tailrecurse._crit_edge:                           ; preds = %tailrecurse.loopexit, %bb.a
@@ -212,7 +212,7 @@ tailrecurse._crit_edge:                           ; preds = %tailrecurse.loopexi
   %i.q = getelementptr inbounds nuw i8, ptr %.tr153.lcssa162, i64 56 ; 5 uses
   %i.r = getelementptr inbounds nuw i8, ptr %.tr153.lcssa162, i64 32 ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %.tr153.lcssa162, i64 40 ; 2 uses
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !439
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !439  ; 10 uses
   %i.u = load ptr, ptr %i.r, align 8, !tbaa !127
   %i.v = ptrtoint ptr %i.t to i64
   %i.w = ptrtoint ptr %i.u to i64
@@ -598,17 +598,22 @@ _ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit58: ; preds = %bb.ae
 .critedge:                                        ; preds = %bb.ac, %bb.ad, %bb.ae, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit58
   %i.ex = getelementptr inbounds nuw i8, ptr %.sroa.063.0161, i64 80 ; 2 uses
   %.not151 = icmp eq ptr %i.ex, %i.o
-  br i1 %.not151, label %_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread, label %bb.ac
+  br i1 %.not151, label %_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread.loopexit, label %bb.ac
 
-_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread: ; preds = %.critedge, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit51.thread, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit50.thread, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit.thread, %_ZN5osgeo4proj8QuadTree8QuadTreeIjE11splitBoundsERKNS1_7RectObjERS4_S7_.exit49, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit54.thread, %bb.o, %bb.p, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit55, %tailrecurse._crit_edge
-  %.tr153160 = phi ptr [ %.tr153.lcssa162, %tailrecurse._crit_edge ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit51.thread ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit50.thread ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit.thread ], [ %.tr153.lcssa162, %_ZN5osgeo4proj8QuadTree8QuadTreeIjE11splitBoundsERKNS1_7RectObjERS4_S7_.exit49 ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit54.thread ], [ %.tr153.lcssa162, %bb.o ], [ %.tr153.lcssa162, %bb.p ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit55 ], [ %.tr153163, %.critedge ] ; 3 uses
+_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread.loopexit: ; preds = %.critedge
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.tr153163, i64 40
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !439
+  br label %_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread
+
+_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread: ; preds = %_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread.loopexit, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit51.thread, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit50.thread, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit.thread, %_ZN5osgeo4proj8QuadTree8QuadTreeIjE11splitBoundsERKNS1_7RectObjERS4_S7_.exit49, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit54.thread, %bb.o, %bb.p, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit55, %tailrecurse._crit_edge
+  %8 = phi ptr [ %i.t, %tailrecurse._crit_edge ], [ %i.t, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit51.thread ], [ %i.t, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit50.thread ], [ %i.t, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit.thread ], [ %i.t, %_ZN5osgeo4proj8QuadTree8QuadTreeIjE11splitBoundsERKNS1_7RectObjERS4_S7_.exit49 ], [ %i.t, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit54.thread ], [ %i.t, %bb.o ], [ %i.t, %bb.p ], [ %i.t, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit55 ], [ %.pre, %_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread.loopexit ] ; 6 uses
+  %.tr153160 = phi ptr [ %.tr153.lcssa162, %tailrecurse._crit_edge ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit51.thread ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit50.thread ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObjneERKS2_.exit.thread ], [ %.tr153.lcssa162, %_ZN5osgeo4proj8QuadTree8QuadTreeIjE11splitBoundsERKNS1_7RectObjERS4_S7_.exit49 ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit54.thread ], [ %.tr153.lcssa162, %bb.o ], [ %.tr153.lcssa162, %bb.p ], [ %.tr153.lcssa162, %_ZNK5osgeo4proj8QuadTree7RectObj13isContainedByERKS2_.exit55 ], [ %.tr153163, %_ZNSt6vectorISt4pairIjN5osgeo4proj8QuadTree7RectObjEESaIS5_EED2Ev.exit.thread.loopexit ] ; 3 uses
   %i.ey = getelementptr inbounds nuw i8, ptr %.tr153160, i64 32 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.5)
   %i.ez = load i32, ptr %2, align 4, !tbaa !96    ; 2 uses
   %.sroa.5.8..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.5, i64 4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(32) %.sroa.5.8..sroa_idx, ptr noundef nonnull align 8 dereferenceable(32) %3, i64 32, i1 false), !tbaa.struct !187
-  %i.fa = getelementptr inbounds nuw i8, ptr %.tr153160, i64 40 ; 4 uses
-  %8 = load ptr, ptr %i.fa, align 8, !tbaa !439   ; 6 uses
+  %i.fa = getelementptr inbounds nuw i8, ptr %.tr153160, i64 40 ; 3 uses
   %i.fb = getelementptr inbounds nuw i8, ptr %.tr153160, i64 48 ; 3 uses
   %i.fc = load ptr, ptr %i.fb, align 8, !tbaa !128
   %.not.i.i59 = icmp eq ptr %8, %i.fc

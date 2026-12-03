@@ -80,7 +80,7 @@ _ZNK4ncnn3Mat8elembitsEv.exit244:                 ; preds = %bb.a, %bb.b
   %i.h = phi i32 [ %i.g, %bb.b ], [ 0, %bb.a ]
   %i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 72 ; 7 uses
   %i.j = getelementptr inbounds nuw i8, ptr %i.a, i64 96 ; 8 uses
-  %i.k = load i32, ptr %i.j, align 8, !tbaa !18   ; 2 uses
+  %i.k = load i32, ptr %i.j, align 8, !tbaa !18   ; 3 uses
   %.not.i = icmp eq i32 %i.k, 0
   br i1 %.not.i, label %_ZNK4ncnn3Mat8elembitsEv.exit, label %bb.c
 
@@ -110,7 +110,7 @@ bb.e:                                             ; preds = %_ZNK4ncnn3Mat8elemb
   %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 6 uses
   %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 112 ; 6 uses
   %i.x = load i32, ptr %i.v, align 8, !tbaa !25
-  %i.y = load i32, ptr %i.w, align 8, !tbaa !25
+  %i.y = load i32, ptr %i.w, align 8, !tbaa !25   ; 2 uses
   %i.z = tail call i32 @llvm.smax.i32(i32 %i.x, i32 %i.y) ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #10
   %i.aa = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 8 uses
@@ -150,9 +150,13 @@ bb.e:                                             ; preds = %_ZNK4ncnn3Mat8elemb
 
 bb.f:                                             ; preds = %bb.e
   %i.az = atomicrmw add ptr %i.ac, i32 1 acq_rel, align 4 ; 0 uses
+  %.pre = load i32, ptr %i.j, align 8, !tbaa !18
+  %.pre562 = load i32, ptr %i.w, align 8, !tbaa !31
   br label %_ZN4ncnn3Mat6addrefEv.exit
 
 _ZN4ncnn3Mat6addrefEv.exit:                       ; preds = %bb.e, %bb.f
+  %18 = phi i32 [ %i.y, %bb.e ], [ %.pre562, %bb.f ]
+  %19 = phi i32 [ %i.k, %bb.e ], [ %.pre, %bb.f ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #10
   %i.ba = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.a, i64 80
@@ -164,24 +168,22 @@ _ZN4ncnn3Mat6addrefEv.exit:                       ; preds = %bb.e, %bb.f
   %i.bg = load i64, ptr %i.bf, align 8, !tbaa !19
   store i64 %i.bg, ptr %i.be, align 16, !tbaa !19
   %i.bh = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 12 uses
-  %18 = load i32, ptr %i.j, align 8, !tbaa !18
-  store i32 %18, ptr %i.bh, align 8, !tbaa !18
+  store i32 %19, ptr %i.bh, align 8, !tbaa !18
   %i.bi = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 15 uses
   %i.bj = getelementptr inbounds nuw i8, ptr %i.a, i64 104
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !28
   store ptr %i.bk, ptr %i.bi, align 16, !tbaa !28
   %i.bl = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 10 uses
-  %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 44 ; 5 uses
-  %i.bn = getelementptr inbounds nuw i8, ptr %i.a, i64 116 ; 6 uses
+  store i32 %18, ptr %i.bl, align 8, !tbaa !31
+  %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 44 ; 6 uses
+  %i.bn = getelementptr inbounds nuw i8, ptr %i.a, i64 116 ; 7 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 48
   %i.bp = getelementptr inbounds nuw i8, ptr %i.a, i64 120 ; 4 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %5, i64 52
-  %19 = load <4 x i32>, ptr %i.w, align 8, !tbaa !25
-  store <4 x i32> %19, ptr %i.bl, align 8, !tbaa !25
-  %i.br = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 8 uses
-  %i.bs = getelementptr inbounds nuw i8, ptr %i.a, i64 128 ; 4 uses
-  %20 = load i32, ptr %i.bs, align 8, !tbaa !29
-  store i32 %20, ptr %i.br, align 8, !tbaa !29
+  %i.br = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 7 uses
+  %i.bs = getelementptr inbounds nuw i8, ptr %i.a, i64 128 ; 3 uses
+  %20 = load <4 x i32>, ptr %i.bn, align 4, !tbaa !25
+  store <4 x i32> %20, ptr %i.bm, align 4, !tbaa !25
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 64 ; 10 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %i.a, i64 136 ; 4 uses
   %i.bv = load i64, ptr %i.bu, align 8, !tbaa !30
@@ -584,7 +586,7 @@ bb.a:
   %i.c = getelementptr inbounds nuw i8, ptr %i.a, i64 40 ; 6 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.a, i64 112 ; 6 uses
   %i.e = load i32, ptr %i.c, align 4, !tbaa !25
-  %i.f = load i32, ptr %i.d, align 4, !tbaa !25
+  %i.f = load i32, ptr %i.d, align 4, !tbaa !25   ; 2 uses
   %i.g = tail call i32 @llvm.smax.i32(i32 %i.e, i32 %i.f) ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #10
   %i.h = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 8 uses
@@ -625,9 +627,11 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.ah = atomicrmw add ptr %i.j, i32 1 acq_rel, align 4 ; 0 uses
+  %.pre = load i32, ptr %i.d, align 8, !tbaa !31
   br label %_ZN4ncnn3Mat6addrefEv.exit
 
 _ZN4ncnn3Mat6addrefEv.exit:                       ; preds = %bb.a, %bb.b
+  %18 = phi i32 [ %i.f, %bb.a ], [ %.pre, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #10
   %i.ai = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.a, i64 80
@@ -647,17 +651,16 @@ _ZN4ncnn3Mat6addrefEv.exit:                       ; preds = %bb.a, %bb.b
   %i.au = load ptr, ptr %i.at, align 8, !tbaa !28
   store ptr %i.au, ptr %i.as, align 16, !tbaa !28
   %i.av = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 10 uses
-  %i.aw = getelementptr inbounds nuw i8, ptr %5, i64 44 ; 5 uses
-  %i.ax = getelementptr inbounds nuw i8, ptr %i.a, i64 116 ; 6 uses
+  store i32 %18, ptr %i.av, align 8, !tbaa !31
+  %i.aw = getelementptr inbounds nuw i8, ptr %5, i64 44 ; 6 uses
+  %i.ax = getelementptr inbounds nuw i8, ptr %i.a, i64 116 ; 7 uses
   %i.ay = getelementptr inbounds nuw i8, ptr %5, i64 48
   %i.az = getelementptr inbounds nuw i8, ptr %i.a, i64 120 ; 4 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %5, i64 52
-  %18 = load <4 x i32>, ptr %i.d, align 8, !tbaa !25
-  store <4 x i32> %18, ptr %i.av, align 8, !tbaa !25
-  %i.bb = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 8 uses
-  %i.bc = getelementptr inbounds nuw i8, ptr %i.a, i64 128 ; 4 uses
-  %19 = load i32, ptr %i.bc, align 8, !tbaa !29
-  store i32 %19, ptr %i.bb, align 8, !tbaa !29
+  %i.bb = getelementptr inbounds nuw i8, ptr %5, i64 56 ; 7 uses
+  %i.bc = getelementptr inbounds nuw i8, ptr %i.a, i64 128 ; 3 uses
+  %19 = load <4 x i32>, ptr %i.ax, align 4, !tbaa !25
+  store <4 x i32> %19, ptr %i.aw, align 4, !tbaa !25
   %i.bd = getelementptr inbounds nuw i8, ptr %5, i64 64 ; 10 uses
   %i.be = getelementptr inbounds nuw i8, ptr %i.a, i64 136 ; 4 uses
   %i.bf = load i64, ptr %i.be, align 8, !tbaa !30

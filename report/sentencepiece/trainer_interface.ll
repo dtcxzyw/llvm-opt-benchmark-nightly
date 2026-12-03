@@ -205,7 +205,7 @@ bb.a:
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEaSERKj.exit.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i
@@ -241,12 +241,13 @@ _ZNSt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEaSE
 
 _ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit: ; preds = %_ZNSt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEaSERKj.exit.i.i.i.i.i.i
   %.pre = load i64, ptr %2, align 8, !tbaa !168
+  %.pre5 = load ptr, ptr %i.j, align 8
   br label %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit
 
 _ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit: ; preds = %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit, %bb.a
+  %3 = phi ptr [ %.pre5, %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit ], [ undef, %bb.a ]
   %i.v = phi i64 [ %.pre, %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit ], [ 0, %bb.a ] ; 2 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
-  %3 = load ptr, ptr %i.w, align 8
+  %i.w = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !761)
   %i.x = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #32
           to label %.noexc2 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !761 ; 3 uses

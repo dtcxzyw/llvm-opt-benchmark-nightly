@@ -202,7 +202,7 @@ bb.l:                                             ; preds = %_ZSteqIcSt11char_tr
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit: ; preds = %bb.l
   %i.az = load ptr, ptr %3, align 8, !tbaa !110
-  %i.ba = load ptr, ptr %i.at, align 8, !tbaa !110
+  %i.ba = load ptr, ptr %i.at, align 8, !tbaa !110 ; 2 uses
   %bcmp.i27 = call i32 @bcmp(ptr %i.ba, ptr %i.az, i64 %i.av)
   %i.bb = icmp eq i32 %bcmp.i27, 0
   br i1 %i.bb, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSERKS4_.exit, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread76.thread
@@ -212,13 +212,14 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.
   br label %.preheader.i.preheader
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread76: ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread75
+  %.val24.pre = load ptr, ptr %i.at, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #22
   call void @llvm.experimental.noalias.scope.decl(metadata !168)
   %.not.i.i = icmp eq i64 %i.av, 0
   br i1 %.not.i.i, label %._crit_edge.i.i.i.thread.i, label %.preheader.i.preheader
 
 .preheader.i.preheader:                           ; preds = %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread76.thread, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread76
-  %.val24143 = load ptr, ptr %i.at, align 8       ; 3 uses
+  %.val24144 = phi ptr [ %i.ba, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread76.thread ], [ %.val24.pre, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread76 ] ; 3 uses
   %.not13.i.i147 = icmp eq i64 %i.av, 0
   br i1 %.not13.i.i147, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEcm.exit.i, label %.lr.ph149
 
@@ -233,7 +234,7 @@ _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.
 .lr.ph149:                                        ; preds = %.preheader.i.preheader, %.preheader.i
   %.1.i.i148 = phi i64 [ %i.bc, %.preheader.i ], [ %i.av, %.preheader.i.preheader ]
   %i.bc = add i64 %.1.i.i148, -1                  ; 4 uses
-  %i.bd = getelementptr inbounds nuw i8, ptr %.val24143, i64 %i.bc
+  %i.bd = getelementptr inbounds nuw i8, ptr %.val24144, i64 %i.bc
   %i.be = load i8, ptr %i.bd, align 1, !tbaa !111, !noalias !168
   %i.bf = icmp eq i8 %i.be, 47
   br i1 %i.bf, label %._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE5rfindEcm.exit.i_crit_edge, label %.preheader.i, !llvm.loop !2
@@ -288,12 +289,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i.i.i
   ]
 
 bb.o:                                             ; preds = %._crit_edge.i.i.i.i
-  %i.bn = load i8, ptr %.val24143, align 1, !tbaa !111, !noalias !168
+  %i.bn = load i8, ptr %.val24144, align 1, !tbaa !111, !noalias !168
   store i8 %i.bn, ptr %i.bm, align 1, !tbaa !111
   br label %bb.q
 
 bb.p:                                             ; preds = %._crit_edge.i.i.i.i
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bm, ptr readonly align 1 %.val24143, i64 %.ph.i, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bm, ptr readonly align 1 %.val24144, i64 %.ph.i, i1 false)
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o, %._crit_edge.i.i.i.i, %._crit_edge.i.i.i.thread.i

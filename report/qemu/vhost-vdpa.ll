@@ -202,7 +202,7 @@ bb.a:
   %7 = alloca %struct.vhost_vring_addr, align 8   ; 8 uses
   %8 = alloca %struct.vhost_vring_file, align 4   ; 7 uses
   %9 = alloca %struct.vhost_vring_state, align 4  ; 6 uses
-  %i.a = alloca ptr, align 8                      ; 17 uses
+  %i.a = alloca ptr, align 8                      ; 19 uses
   %10 = alloca %struct.vhost_vring_addr, align 8  ; 11 uses
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 536 ; 9 uses
   %i.c = load ptr, ptr %i.b, align 8              ; 2 uses
@@ -234,7 +234,12 @@ bb.e:                                             ; preds = %trace_vhost_vdpa_de
   %i.j = getelementptr inbounds nuw i8, ptr %i.i, i64 16
   %i.k = load i8, ptr %i.j, align 16, !range !10, !noundef !11
   %i.l = trunc nuw i8 %i.k to i1
-  br i1 %i.l, label %vhost_vdpa_host_notifiers_init.exit, label %bb.f
+  br i1 %i.l, label %vhost_vdpa_host_notifiers_init.exit.thread, label %bb.f
+
+vhost_vdpa_host_notifiers_init.exit.thread:       ; preds = %bb.e
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
+  store ptr null, ptr %i.a, align 8
+  br label %.preheader.i
 
 bb.f:                                             ; preds = %bb.e
   tail call void @memory_region_transaction_begin() #12
@@ -244,7 +249,7 @@ bb.f:                                             ; preds = %bb.e
   %i.p = load i32, ptr %i.o, align 8
   %i.q = add i32 %i.p, %i.n
   %i.r = icmp ult i32 %i.n, %i.q
-  br i1 %i.r, label %.lr.ph.i, label %.loopexit.i
+  br i1 %i.r, label %.lr.ph.i, label %vhost_vdpa_host_notifiers_init.exit
 
 .lr.ph.i:                                         ; preds = %bb.f
   %i.s = tail call i32 @getpagesize() #13
@@ -297,7 +302,7 @@ bb.j:                                             ; preds = %bb.i
   %i.al = load i32, ptr %i.m, align 4
   %i.am = sub i32 %.023.i, %i.al
   tail call fastcc void @vhost_vdpa_host_notifiers_uninit(ptr noundef nonnull readonly %0, i32 noundef %i.am)
-  br label %.loopexit.i
+  br label %vhost_vdpa_host_notifiers_init.exit
 
 bb.k:                                             ; preds = %bb.i
   store ptr %i.ag, ptr %i.aa, align 16
@@ -306,23 +311,20 @@ bb.k:                                             ; preds = %bb.i
   %i.ap = load i32, ptr %i.o, align 8
   %i.aq = add i32 %i.ap, %i.ao
   %i.ar = icmp ult i32 %i.an, %i.aq
-  br i1 %i.ar, label %bb.g, label %.loopexit.i, !llvm.loop !19
+  br i1 %i.ar, label %bb.g, label %vhost_vdpa_host_notifiers_init.exit, !llvm.loop !19
 
-.loopexit.i:                                      ; preds = %bb.k, %.loopexit14.i, %bb.f
+vhost_vdpa_host_notifiers_init.exit:              ; preds = %bb.k, %bb.f, %.loopexit14.i
   tail call void @memory_region_transaction_commit() #12
-  %.pre = load ptr, ptr %i.b, align 8
-  br label %vhost_vdpa_host_notifiers_init.exit
-
-vhost_vdpa_host_notifiers_init.exit:              ; preds = %bb.e, %.loopexit.i
-  %11 = phi ptr [ %i.i, %bb.e ], [ %.pre, %.loopexit.i ] ; 3 uses
+  %.pre = load ptr, ptr %i.b, align 8             ; 2 uses
+  %i.as = getelementptr inbounds nuw i8, ptr %.pre, i64 16
+  %i.at = load i8, ptr %i.as, align 16, !range !10
+  %i.au = trunc nuw i8 %i.at to i1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   store ptr null, ptr %i.a, align 8
-  %i.as = getelementptr inbounds nuw i8, ptr %11, i64 16
-  %i.at = load i8, ptr %i.as, align 16, !range !10, !noundef !11
-  %i.au = trunc nuw i8 %i.at to i1
   br i1 %i.au, label %.preheader.i, label %.loopexit
 
-.preheader.i:                                     ; preds = %vhost_vdpa_host_notifiers_init.exit
+.preheader.i:                                     ; preds = %vhost_vdpa_host_notifiers_init.exit.thread, %vhost_vdpa_host_notifiers_init.exit
+  %11 = phi ptr [ %i.i, %vhost_vdpa_host_notifiers_init.exit.thread ], [ %.pre, %vhost_vdpa_host_notifiers_init.exit ] ; 2 uses
   %i.av = getelementptr inbounds nuw i8, ptr %11, i64 32 ; 6 uses
   %i.aw = load ptr, ptr %i.av, align 16
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 8

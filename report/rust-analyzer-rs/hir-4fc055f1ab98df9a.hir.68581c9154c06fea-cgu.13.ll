@@ -205,14 +205,14 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %.backedge, %bb.a
-  %4 = phi i64 [ %.pre, %.backedge ], [ 0, %bb.a ]
-  %5 = load ptr, ptr %i.u, align 8                ; 2 uses
+  %4 = phi ptr [ %.pre81, %.backedge ], [ undef, %bb.a ] ; 2 uses
+  %5 = phi i64 [ %.pre, %.backedge ], [ 0, %bb.a ]
   store i64 0, ptr %i.i, align 8
-  %i.ab = trunc nuw i64 %4 to i1
+  %i.ab = trunc nuw i64 %5 to i1
   br i1 %i.ab, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %.not = icmp eq ptr %5, null
+  %.not = icmp eq ptr %4, null
   br i1 %.not, label %.loopexit, label %bb.f
 
 bb.d:                                             ; preds = %bb.b
@@ -227,7 +227,7 @@ bb.e:                                             ; preds = %bb.d
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.c
-  %.sroa.01.0 = phi ptr [ %5, %bb.c ], [ %i.ac, %bb.e ] ; 9 uses
+  %.sroa.01.0 = phi ptr [ %4, %bb.c ], [ %i.ac, %bb.e ] ; 9 uses
   %i.ag = load i32, ptr %.sroa.01.0, align 8, !range !27, !noundef !9
   %i.ah = trunc nuw i32 %i.ag to i1
   br i1 %i.ah, label %_RNCNvNtCs8Xq8PKFYOms_3hir7display22write_where_predicates0B5_.exit.thread, label %bb.g
@@ -290,6 +290,7 @@ _RNCNvNtCs8Xq8PKFYOms_3hir7display22write_where_predicates0B5_.exit: ; preds = %
 
 .backedge:                                        ; preds = %_RNCNvNtCs8Xq8PKFYOms_3hir7display22write_where_predicates0B5_.exit, %._crit_edge
   %.pre = load i64, ptr %i.i, align 8, !range !30
+  %.pre81 = load ptr, ptr %i.u, align 8
   br label %bb.b
 
 bb.m:                                             ; preds = %_RNCNvNtCs8Xq8PKFYOms_3hir7display22write_where_predicates0B5_.exit.thread

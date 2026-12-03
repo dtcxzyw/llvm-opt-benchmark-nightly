@@ -204,7 +204,7 @@ bb.bo:                                            ; preds = %bb.bn
 
 bb.bp:                                            ; preds = %bb.bn
   %i.hu = getelementptr inbounds nuw i8, ptr %i.bl, i64 280 ; 4 uses
-  %i.hv = load i64, ptr %i.hu, align 8, !tbaa !69 ; 3 uses
+  %i.hv = load i64, ptr %i.hu, align 8, !tbaa !69 ; 4 uses
   %.not325 = icmp eq i64 %i.hv, -1
   br i1 %.not325, label %bb.ey, label %bb.bq
 
@@ -231,7 +231,11 @@ bb.bt:                                            ; preds = %bb.bs
   %i.id = add i64 %i.hv, 1024
   %i.ie = call i32 @H5F__set_eoa(ptr noundef nonnull %0, i32 noundef 6, i64 noundef %i.id) #6
   %i.if = icmp slt i32 %i.ie, 0
-  br i1 %i.if, label %bb.bu, label %bb.bv
+  br i1 %i.if, label %bb.bu, label %._crit_edge398
+
+._crit_edge398:                                   ; preds = %bb.bt
+  %.pre399 = load i64, ptr %i.hu, align 8, !tbaa !69
+  br label %bb.bv
 
 bb.bu:                                            ; preds = %bb.bt
   %i.ig = load i64, ptr @H5E_FILE_g, align 8, !tbaa !19
@@ -239,8 +243,8 @@ bb.bu:                                            ; preds = %bb.bt
   %i.ii = call i32 (ptr, ptr, i32, i64, i64, ptr, ...) @H5E_printf_stack(ptr noundef nonnull @.str.1, ptr noundef nonnull @__func__.H5F__super_read, i32 noundef 662, i64 noundef %i.ig, i64 noundef %i.ih, ptr noundef nonnull @.str.34) #6 ; 0 uses
   br label %.thread375
 
-bb.bv:                                            ; preds = %bb.bt, %bb.bs
-  %11 = load i64, ptr %i.hu, align 8, !tbaa !69
+bb.bv:                                            ; preds = %._crit_edge398, %bb.bs
+  %11 = phi i64 [ %.pre399, %._crit_edge398 ], [ %i.hv, %bb.bs ]
   %i.ij = call i32 @H5F__super_ext_open(ptr noundef nonnull %0, i64 noundef %11, ptr noundef nonnull %5)
   %i.ik = icmp slt i32 %i.ij, 0
   br i1 %i.ik, label %bb.bw, label %bb.bx

@@ -205,6 +205,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i._crit_edge: ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i
   %.sroa.6.i.7..sroa.6.i.7..sroa.6.i.7..sroa.10.1.copyload30.pre = load i64, ptr %.sroa.6.i.7.i.7.i.7.i.sroa_idx, align 1, !noalias !2674
   %.sroa.6.i.15..sroa.6.i.15..sroa.6.i.15..sroa.14.1.copyload31.pre = load i64, ptr %.sroa.6.i.15.i.15.i.15.i.sroa_idx, align 1, !noalias !2674
+  %.sroa.6.i.23..sroa.6.i.23..sroa.6.i.23..sroa.18.1.copyload32.pre = load ptr, ptr %.sroa.6.i.23.i.23.i.23.i.sroa_idx, align 1, !noalias !2674
   br label %_RNvMsc_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecAhj18_E6tripleCsa5QsYiPB8Gl_5image.exit
 
 ._crit_edge.thread:                               ; preds = %bb.c, %._crit_edge
@@ -283,11 +284,11 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VecNtNtNtC
 
 _RNvMsc_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecAhj18_E6tripleCsa5QsYiPB8Gl_5image.exit: ; preds = %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i._crit_edge, %bb.s
   %.sroa.6.i.31..sroa.6.i.31..sroa.20.1.copyload33 = phi i64 [ %.sroa.8.8.copyload74.i, %bb.s ], [ %.sroa.15.8.copyload80.i, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i._crit_edge ] ; 3 uses
+  %.sroa.6.i.23..sroa.6.i.23..sroa.18.1.copyload32 = phi ptr [ undef, %bb.s ], [ %.sroa.6.i.23..sroa.6.i.23..sroa.6.i.23..sroa.18.1.copyload32.pre, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i._crit_edge ]
   %.sroa.6.i.15..sroa.6.i.15..sroa.14.1.copyload31 = phi i64 [ %i.ay, %bb.s ], [ %.sroa.6.i.15..sroa.6.i.15..sroa.6.i.15..sroa.14.1.copyload31.pre, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i._crit_edge ]
   %.sroa.6.i.7..sroa.6.i.7..sroa.10.1.copyload30 = phi i64 [ %.sroa.15.8.copyload80.i, %bb.s ], [ %.sroa.6.i.7..sroa.6.i.7..sroa.6.i.7..sroa.10.1.copyload30.pre, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i._crit_edge ] ; 2 uses
   %.sroa.0.0.i = phi i8 [ 1, %bb.s ], [ 0, %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueINtNtCs4wP2HXfJTCR_5alloc3vec3VechEECsa5QsYiPB8Gl_5image.exit.i62.i._crit_edge ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.6.i, i64 7, i1 false)
-  %.sroa.6.i.23..sroa.6.i.23..sroa.6.i.23..sroa.18.1.copyload32 = load ptr, ptr %.sroa.6.i.23.i.23.i.23.i.sroa_idx, align 1, !noalias !2674
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   %i.be = icmp ugt i64 %.sroa.6.i.31..sroa.6.i.31..sroa.20.1.copyload33, 24
@@ -297,7 +298,7 @@ _RNvMsc_Cs8zlGlznUR0G_8smallvecINtB5_8SmallVecAhj18_E6tripleCsa5QsYiPB8Gl_5image
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.5, i64 7, i1 false)
   store i64 %.sroa.6.i.7..sroa.6.i.7..sroa.10.1.copyload30, ptr %.sroa.6.0..sroa_idx, align 8
   store i64 %.sroa.6.i.15..sroa.6.i.15..sroa.14.1.copyload31, ptr %.sroa.8134.0..sroa_idx, align 8
-  store ptr %.sroa.6.i.23..sroa.6.i.23..sroa.6.i.23..sroa.18.1.copyload32, ptr %.sroa.9.0..sroa_idx, align 8
+  store ptr %.sroa.6.i.23..sroa.6.i.23..sroa.18.1.copyload32, ptr %.sroa.9.0..sroa_idx, align 8
   store i64 %.sroa.6.i.31..sroa.6.i.31..sroa.20.1.copyload33, ptr %.sroa.10.0..sroa_idx, align 8
   %i.bf = load i64, ptr %i.s, align 8, !alias.scope !2687, !noundef !5 ; 3 uses
   %i.bg = load i64, ptr %i.i, align 8, !range !14, !alias.scope !2687, !noundef !5

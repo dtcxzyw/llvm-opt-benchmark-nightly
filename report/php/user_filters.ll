@@ -202,21 +202,22 @@ bb.k:                                             ; preds = %.critedge, %bb.b
 
 bb.l:                                             ; preds = %bb.k
   %i.bg = getelementptr inbounds nuw i8, ptr %8, i64 32
-  %i.bh = load i64, ptr %4, align 8, !tbaa !152
+  %i.bh = load i64, ptr %4, align 8, !tbaa !152   ; 2 uses
   store i64 %i.bh, ptr %i.bg, align 16, !tbaa !12
+  %10 = inttoptr i64 %i.bh to ptr
   br label %bb.m
 
 bb.m:                                             ; preds = %bb.k, %bb.l
+  %11 = phi ptr [ %10, %bb.l ], [ undef, %bb.k ]
   %i.bi = phi i32 [ 4, %bb.l ], [ 1, %bb.k ]
   %i.bj = getelementptr inbounds nuw i8, ptr %8, i64 40 ; 2 uses
-  %i.bk = getelementptr inbounds nuw i8, ptr %8, i64 32 ; 5 uses
+  %i.bk = getelementptr inbounds nuw i8, ptr %8, i64 32 ; 4 uses
   %i.bl = call noalias ptr @_emalloc_32() #11     ; 6 uses
   store i32 1, ptr %i.bl, align 4, !tbaa !35
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 4
   store i32 26, ptr %i.bm, align 4, !tbaa !12
   %i.bn = getelementptr inbounds nuw i8, ptr %i.bl, i64 8
-  %10 = load ptr, ptr %i.bk, align 16, !tbaa !12
-  store ptr %10, ptr %i.bn, align 8, !tbaa !12
+  store ptr %11, ptr %i.bn, align 8, !tbaa !12
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bl, i64 16
   store i32 %i.bi, ptr %i.bo, align 8, !tbaa !12
   %i.bp = getelementptr inbounds nuw i8, ptr %i.bl, i64 24

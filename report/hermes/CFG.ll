@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %bb.b
   %i.ac = load ptr, ptr %i.ab, align 8
   %i.ad = select i1 %.not.i.i.i28, ptr %i.ac, ptr %i.ab ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  %i.af = load i32, ptr %i.ae, align 8
+  %i.af = load i32, ptr %i.ae, align 8            ; 2 uses
   %i.ag = select i1 %.not.i.i.i28, i32 %i.af, i32 4 ; 7 uses
   %i.ah = icmp eq i32 %i.ag, 0
   br i1 %i.ah, label %_ZNK4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E15LookupBucketForIS6_EEbRKT_RPKSB_.exit38, label %bb.h
@@ -365,11 +365,14 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4
   store ptr %i.dy, ptr %i.dq, align 8, !tbaa !216
   %i.dz = getelementptr inbounds nuw i8, ptr %.0.i23, i64 16
   store i32 0, ptr %i.dz, align 8, !tbaa !36
-  %.pre67 = load ptr, ptr %5, align 8, !tbaa !225
+  %.pre67 = load ptr, ptr %5, align 8, !tbaa !225 ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre67, i64 16
+  %.pre68 = load i32, ptr %.phi.trans.insert, align 8
   br label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit.i.i
 
 _ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit.i.i: ; preds = %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit27, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i
-  %i.ea = phi ptr [ %.pre67, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit27 ], [ %i.u, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ] ; 12 uses
+  %9 = phi i32 [ %.pre68, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit27 ], [ %i.af, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ]
+  %i.ea = phi ptr [ %.pre67, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit27 ], [ %i.u, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ] ; 11 uses
   %i.eb = phi i32 [ 0, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit27 ], [ %.pre.i.i, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #14
   %i.ec = load ptr, ptr %.0.i, align 8, !tbaa !191 ; 4 uses
@@ -385,9 +388,7 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4
   %i.ej = getelementptr inbounds nuw i8, ptr %i.ea, i64 8 ; 2 uses
   %i.ek = load ptr, ptr %i.ej, align 8
   %i.el = select i1 %.not.i.i.i18, ptr %i.ek, ptr %i.ej ; 3 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.ea, i64 16
-  %10 = load i32, ptr %9, align 8
-  %i.em = select i1 %.not.i.i.i18, i32 %10, i32 4 ; 7 uses
+  %i.em = select i1 %.not.i.i.i18, i32 %9, i32 4  ; 7 uses
   %i.en = icmp eq i32 %i.em, 0
   br i1 %i.en, label %_ZNK4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E15LookupBucketForIS6_EEbRKT_RPKSB_.exit, label %bb.p
 
@@ -630,7 +631,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZSt25__un
   %i.q = load ptr, ptr %i.p, align 8
   %i.r = select i1 %.not.i.i.i18, ptr %i.q, ptr %i.p ; 3 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.i, i64 16
-  %i.t = load i32, ptr %i.s, align 8
+  %i.t = load i32, ptr %i.s, align 8              ; 2 uses
   %i.u = select i1 %.not.i.i.i18, i32 %i.t, i32 4 ; 7 uses
   %i.v = icmp eq i32 %i.u, 0
   br i1 %i.v, label %_ZNK4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E15LookupBucketForIS6_EEbRKT_RPKSB_.exit28, label %bb.c
@@ -790,11 +791,14 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4
   store ptr %i.dm, ptr %i.de, align 8, !tbaa !216
   %i.dn = getelementptr inbounds nuw i8, ptr %.0.i13, i64 16
   store i32 0, ptr %i.dn, align 8, !tbaa !36
-  %.pre54 = load ptr, ptr %5, align 8, !tbaa !225
+  %.pre54 = load ptr, ptr %5, align 8, !tbaa !225 ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre54, i64 16
+  %.pre55 = load i32, ptr %.phi.trans.insert, align 8
   br label %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit.i.i
 
 _ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit.i.i: ; preds = %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit17, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i
-  %i.do = phi ptr [ %.pre54, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit17 ], [ %i.i, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ] ; 12 uses
+  %7 = phi i32 [ %.pre55, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit17 ], [ %i.t, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ]
+  %i.do = phi ptr [ %.pre54, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit17 ], [ %i.i, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ] ; 11 uses
   %i.dp = phi i32 [ 0, %_ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E20InsertIntoBucketImplIS6_EEPSB_RKS6_RKT_SF_.exit17 ], [ %.pre.i.i, %._ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_EixEOS6_.exit_crit_edge.i.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #14
   %i.dq = load ptr, ptr %.0.i, align 8, !tbaa !191 ; 4 uses
@@ -810,9 +814,7 @@ _ZN4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4
   %i.dx = getelementptr inbounds nuw i8, ptr %i.do, i64 8 ; 2 uses
   %i.dy = load ptr, ptr %i.dx, align 8
   %i.dz = select i1 %.not.i.i.i8, ptr %i.dy, ptr %i.dx ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %i.do, i64 16
-  %8 = load i32, ptr %7, align 8
-  %i.ea = select i1 %.not.i.i.i8, i32 %8, i32 4   ; 7 uses
+  %i.ea = select i1 %.not.i.i.i8, i32 %7, i32 4   ; 7 uses
   %i.eb = icmp eq i32 %i.ea, 0
   br i1 %i.eb, label %_ZNK4llvh12DenseMapBaseINS_13SmallDenseMapISt4pairIPN6hermes10BasicBlockES5_EiLj4ENS_12DenseMapInfoIS6_EENS_6detail12DenseMapPairIS6_iEEEES6_iS8_SB_E15LookupBucketForIS6_EEbRKT_RPKSB_.exit, label %bb.k
 

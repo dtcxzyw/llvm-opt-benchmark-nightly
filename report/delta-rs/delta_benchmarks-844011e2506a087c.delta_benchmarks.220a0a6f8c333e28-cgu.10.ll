@@ -204,8 +204,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog5table13TableProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i, %bb.a
+  %.pre.i = phi i64 [ %.pre.pre.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog5table13TableProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i ], [ undef, %bb.a ] ; 2 uses
   %.pre.i.i = phi ptr [ %.pre.i.pre.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog5table13TableProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i ], [ null, %bb.a ] ; 3 uses
-  %.pre.i = load i64, ptr %i.e, align 8, !noalias !9258 ; 2 uses
   %.not.i.i31 = icmp eq ptr %.pre.i.i, null       ; 2 uses
   %i.f = icmp eq i64 %.pre.i, 0
   %or.cond.i32 = select i1 %.not.i.i31, i1 true, i1 %i.f
@@ -569,6 +569,7 @@ bb.v:                                             ; preds = %bb.u
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog5table13TableProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i: ; preds = %bb.v, %bb.u
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !9258
   %.pre.i.pre.i = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !9261, !noalias !9258
+  %.pre.pre.i = load i64, ptr %i.e, align 8, !noalias !9258
   br label %bb.b
 
 bb.w:                                             ; preds = %bb.t, %bb.p
@@ -611,8 +612,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog6schema14SchemaProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i, %bb.a
+  %.pre.i = phi i64 [ %.pre.pre.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog6schema14SchemaProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i ], [ undef, %bb.a ] ; 2 uses
   %.pre.i.i = phi ptr [ %.pre.i.pre.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog6schema14SchemaProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i ], [ null, %bb.a ] ; 3 uses
-  %.pre.i = load i64, ptr %i.e, align 8, !noalias !9350 ; 2 uses
   %.not.i.i31 = icmp eq ptr %.pre.i.i, null       ; 2 uses
   %i.f = icmp eq i64 %.pre.i, 0
   %or.cond.i32 = select i1 %.not.i.i31, i1 true, i1 %i.f
@@ -976,6 +977,7 @@ bb.v:                                             ; preds = %bb.u
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_4sync3ArcDNtNtCsanCXJAiNsO_18datafusion_catalog6schema14SchemaProviderEL_EEECs2VbMhdeEr66_16delta_benchmarks.exit11.i: ; preds = %bb.v, %bb.u
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !9350
   %.pre.i.pre.i = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !9353, !noalias !9350
+  %.pre.pre.i = load i64, ptr %i.e, align 8, !noalias !9350
   br label %bb.b
 
 bb.w:                                             ; preds = %bb.t, %bb.p
@@ -1378,7 +1380,7 @@ bb.a:
   %i.be = alloca [24 x i8], align 8               ; 4 uses
   %i.bf = alloca [24 x i8], align 8               ; 4 uses
   %i.bg = alloca [16 x i8], align 16              ; 8 uses
-  %i.bh = alloca [16 x i8], align 8               ; 8 uses
+  %i.bh = alloca [16 x i8], align 8               ; 7 uses
   %i.bi = alloca [8 x i8], align 8                ; 5 uses
   %i.bj = alloca [48 x i8], align 8               ; 5 uses
   %i.bk = alloca [72 x i8], align 8               ; 9 uses
@@ -1781,7 +1783,7 @@ bb.fe:                                            ; preds = %bb.fc
 
 bb.ff:                                            ; preds = %bb.fd
   %i.nc = getelementptr inbounds nuw i8, ptr %1, i64 1656
-  %i.nd = load ptr, ptr %i.nc, align 8, !nonnull !15, !align !30, !noundef !15
+  %i.nd = load ptr, ptr %i.nc, align 8, !nonnull !15, !align !30, !noundef !15 ; 2 uses
   %i.ne = atomicrmw add ptr %i.nb, i64 1 monotonic, align 8
   %i.nf = icmp slt i64 %i.ne, 0
   br i1 %i.nf, label %bb.fj, label %bb.fi
@@ -1791,6 +1793,7 @@ bb.fg:                                            ; preds = %bb.fd
   br label %bb.fh
 
 bb.fh:                                            ; preds = %bb.fi, %bb.fg
+  %2 = phi ptr [ %i.nd, %bb.fi ], [ undef, %bb.fg ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bg)
   %i.ng = getelementptr inbounds nuw i8, ptr %1, i64 1664
   %i.nh = load ptr, ptr %i.ng, align 8, !noundef !15 ; 3 uses
@@ -1899,12 +1902,10 @@ bb.fs:                                            ; preds = %bb.fm
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(48) %i.oq, ptr noundef nonnull align 8 dereferenceable(48) %i.bj, i64 48, i1 false)
   %i.or = getelementptr inbounds nuw i8, ptr %0, i64 1576
   store ptr %i.mx, ptr %i.or, align 8
-  %2 = getelementptr inbounds nuw i8, ptr %i.bh, i64 8
-  %3 = load ptr, ptr %2, align 8
   %i.os = getelementptr inbounds nuw i8, ptr %0, i64 1648
   store ptr %i.nb, ptr %i.os, align 8
   %i.ot = getelementptr inbounds nuw i8, ptr %0, i64 1656
-  store ptr %3, ptr %i.ot, align 8
+  store ptr %2, ptr %i.ot, align 8
   %i.ou = getelementptr inbounds nuw i8, ptr %0, i64 1664
   %i.ov = load <2 x ptr>, ptr %i.bg, align 16
   store <2 x ptr> %i.ov, ptr %i.ou, align 8

@@ -204,7 +204,7 @@ bb.a:
 
 .lr.ph.i.i.i.i.i.i:                               ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %2, i64 16
-  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
+  %i.j = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
   br label %bb.b
 
 bb.b:                                             ; preds = %_ZNSt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEaSERKj.exit.i.i.i.i.i.i, %.lr.ph.i.i.i.i.i.i
@@ -240,12 +240,13 @@ _ZNSt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEaSE
 
 _ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit: ; preds = %_ZNSt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEaSERKj.exit.i.i.i.i.i.i
   %.pre = load i64, ptr %2, align 8, !tbaa !45
+  %.pre5 = load ptr, ptr %i.j, align 8
   br label %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit
 
 _ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit: ; preds = %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit, %bb.a
+  %3 = phi ptr [ %.pre5, %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit ], [ undef, %bb.a ]
   %i.v = phi i64 [ %.pre, %_ZNKSt8seed_seq5paramISt20back_insert_iteratorIN4absl12lts_2026052613InlinedVectorIjLm8ESaIjEEEEEEvT_.exit.loopexit ], [ 0, %bb.a ] ; 2 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
-  %3 = load ptr, ptr %i.w, align 8
+  %i.w = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !243)
   %i.x = invoke noalias noundef nonnull dereferenceable(24) ptr @_Znwm(i64 noundef 24) #24
           to label %.noexc2 unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !243 ; 3 uses
@@ -648,7 +649,7 @@ _ZN7testing8internal11MatcherBaseIRA4_KlED2Ev.exit: ; preds = %bb.ak, %_ZNK7test
 define linkonce_odr dso_local void @_ZN4absl12lts_2026052615random_internal13SaltedSeedSeqISt8seed_seqE13generate_implIPmEEvNS4_10DefaultTagET_S8_m(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %4 = alloca %"class.absl::lts_20260526::InlinedVector", align 8 ; 12 uses
+  %4 = alloca %"class.absl::lts_20260526::InlinedVector", align 8 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
   %i.b = icmp ugt i64 %3, 8
   br i1 %i.b, label %bb.b, label %bb.d
@@ -689,16 +690,18 @@ bb.d:                                             ; preds = %bb.a
   %.010.i.i = phi ptr [ %i.f, %.thread.i.i ], [ %i.i, %bb.d ]
   %i.k = shl nuw nsw i64 %3, 2
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %.010.i.i, i8 0, i64 %i.k, i1 false), !tbaa !66
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph.i.i.i, %bb.d
+  %5 = phi ptr [ undef, %bb.d ], [ %.pre, %.lr.ph.i.i.i ]
   %i.l = phi i64 [ 0, %bb.d ], [ %i.j, %.lr.ph.i.i.i ] ; 2 uses
   %i.m = shl nuw nsw i64 %3, 1
   %i.n = add nuw nsw i64 %i.l, %i.m               ; 2 uses
   store i64 %i.n, ptr %4, align 8, !tbaa !45
   %i.o = trunc nuw i64 %i.l to i1
-  %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 5 uses
-  %5 = load ptr, ptr %i.p, align 8
+  %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %i.q = select i1 %i.o, ptr %5, ptr %i.p         ; 3 uses
   %i.r = lshr i64 %i.n, 1
   %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %i.r
@@ -1101,7 +1104,7 @@ bb.c:                                             ; preds = %_ZN7testing8interna
 define linkonce_odr dso_local void @_ZN4absl12lts_2026052615random_internal13SaltedSeedSeqISt8seed_seqE13generate_implIPlEEvNS4_10DefaultTagET_S8_m(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef %1, ptr noundef %2, i64 noundef %3) local_unnamed_addr #2 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
-  %4 = alloca %"class.absl::lts_20260526::InlinedVector", align 8 ; 12 uses
+  %4 = alloca %"class.absl::lts_20260526::InlinedVector", align 8 ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #21
   %i.b = icmp ugt i64 %3, 8
   br i1 %i.b, label %bb.b, label %bb.d
@@ -1142,16 +1145,18 @@ bb.d:                                             ; preds = %bb.a
   %.010.i.i = phi ptr [ %i.f, %.thread.i.i ], [ %i.i, %bb.d ]
   %i.k = shl nuw nsw i64 %3, 2
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %.010.i.i, i8 0, i64 %i.k, i1 false), !tbaa !66
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %4, i64 8
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8
   br label %.loopexit
 
 .loopexit:                                        ; preds = %.lr.ph.i.i.i, %bb.d
+  %5 = phi ptr [ undef, %bb.d ], [ %.pre, %.lr.ph.i.i.i ]
   %i.l = phi i64 [ 0, %bb.d ], [ %i.j, %.lr.ph.i.i.i ] ; 2 uses
   %i.m = shl nuw nsw i64 %3, 1
   %i.n = add nuw nsw i64 %i.l, %i.m               ; 2 uses
   store i64 %i.n, ptr %4, align 8, !tbaa !45
   %i.o = trunc nuw i64 %i.l to i1
-  %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 5 uses
-  %5 = load ptr, ptr %i.p, align 8
+  %i.p = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 4 uses
   %i.q = select i1 %i.o, ptr %5, ptr %i.p         ; 3 uses
   %i.r = lshr i64 %i.n, 1
   %i.s = getelementptr inbounds nuw [4 x i8], ptr %i.q, i64 %i.r

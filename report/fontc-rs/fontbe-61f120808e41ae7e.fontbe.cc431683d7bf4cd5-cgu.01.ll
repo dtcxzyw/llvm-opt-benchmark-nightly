@@ -204,7 +204,7 @@ bb.i:                                             ; preds = %.noexc.i
   unreachable
 
 _RNvMs5_NtCsgCecv3eZDcN_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCshxhuDJfZv4T_6fontbe.exit.i.i.i.i.i: ; preds = %.noexc.i
-  %i.aw = load ptr, ptr %i.w, align 8, !noalias !15043, !nonnull !4, !noundef !4 ; 2 uses
+  %i.aw = load ptr, ptr %i.w, align 8, !noalias !15043, !nonnull !4, !noundef !4 ; 3 uses
   %i.ax = icmp ule i64 %i.ar, %i.au
   tail call void @llvm.assume(i1 %i.ax)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !15043
@@ -221,16 +221,22 @@ _RNvXsb_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VectENtNtCsf3Ta7LF998c_4core5clone5Clon
   store i64 %i.ar, ptr %.sroa.0.sroa.5.0..sroa_idx.i.i.i, align 8, !alias.scope !15038, !noalias !15037
   store <2 x i16> %i.an, ptr %.sroa.4.0..sroa_idx.i.i.i, align 8, !alias.scope !15038, !noalias !15037
   store i16 %i.al, ptr %.sroa.6.0..sroa_idx.i.i.i, align 4, !alias.scope !15038, !noalias !15037
+  %2 = ptrtoint ptr %i.aw to i64
+  %3 = trunc i64 %2 to i16
   br label %_RNvXsz_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core5clone5Clone5clone.exit.i.i
 
 bb.k:                                             ; preds = %bb.f
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.014.049.i, i64 8
   invoke void @_RNvXsb_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VecTNtNtNtCs6WnK4nVnpEz_11write_fonts6tables10variations15VariationRegionsEENtNtCsf3Ta7LF998c_4core5clone5Clone5cloneCshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.u, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %i.az)
-          to label %_RNvXsz_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core5clone5Clone5clone.exit.i.i unwind label %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !15045
+          to label %.noexc13.i unwind label %.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp, !noalias !15045
 
-_RNvXsz_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core5clone5Clone5clone.exit.i.i: ; preds = %bb.k, %_RNvXsb_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VectENtNtCsf3Ta7LF998c_4core5clone5Clone5cloneCshxhuDJfZv4T_6fontbe.exit.i.i.i, %bb.f
-  %.sroa.015.0.copyload16.i = phi i64 [ -9223372036854775808, %bb.k ], [ %i.au, %_RNvXsb_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VectENtNtCsf3Ta7LF998c_4core5clone5Clone5cloneCshxhuDJfZv4T_6fontbe.exit.i.i.i ], [ -9223372036854775807, %bb.f ]
-  %.sroa.517.0.copyload19.i = load i16, ptr %i.u, align 8, !noalias !15046
+.noexc13.i:                                       ; preds = %bb.k
+  %.sroa.517.0.copyload19.pre.i = load i16, ptr %i.u, align 8, !noalias !15046
+  br label %_RNvXsz_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core5clone5Clone5clone.exit.i.i
+
+_RNvXsz_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_14DeviceOrDeltasNtNtCsf3Ta7LF998c_4core5clone5Clone5clone.exit.i.i: ; preds = %.noexc13.i, %_RNvXsb_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VectENtNtCsf3Ta7LF998c_4core5clone5Clone5cloneCshxhuDJfZv4T_6fontbe.exit.i.i.i, %bb.f
+  %.sroa.517.0.copyload19.i = phi i16 [ %3, %_RNvXsb_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VectENtNtCsf3Ta7LF998c_4core5clone5Clone5cloneCshxhuDJfZv4T_6fontbe.exit.i.i.i ], [ %.sroa.517.0.copyload19.pre.i, %.noexc13.i ], [ undef, %bb.f ]
+  %.sroa.015.0.copyload16.i = phi i64 [ %i.au, %_RNvXsb_NtCsgCecv3eZDcN_5alloc3vecINtB5_3VectENtNtCsf3Ta7LF998c_4core5clone5Clone5cloneCshxhuDJfZv4T_6fontbe.exit.i.i.i ], [ -9223372036854775808, %.noexc13.i ], [ -9223372036854775807, %bb.f ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(22) %.sroa.6.i, ptr noundef nonnull align 2 dereferenceable(22) %.sroa.6.0..sroa_idx20.i, i64 22, i1 false), !noalias !15046
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !15037
   br label %_RNvXsH_NtNtNtCs6WnK4nVnpEz_11write_fonts6tables6layout8buildersNtB5_17CaretValueBuilderNtNtCsf3Ta7LF998c_4core5clone5Clone5clone.exit.i

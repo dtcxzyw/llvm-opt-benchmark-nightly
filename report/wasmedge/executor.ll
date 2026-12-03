@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !108, !nonnull !27, !align !109 ; 5 uses
-  %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24 ; 4 uses
+  %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24 ; 5 uses
   %i.j = load ptr, ptr %2, align 8, !tbaa !409    ; 3 uses
   %.not = icmp eq ptr %i.j, null
   br i1 %.not, label %bb.e, label %bb.d
@@ -547,8 +547,8 @@ bb.ac:                                            ; preds = %_ZTWN8WasmEdge8Exec
 
 .critedge69:                                      ; preds = %bb.w
   call void @llvm.lifetime.end.p0(ptr nonnull %14) #24
-  %i.dp = getelementptr inbounds nuw i8, ptr %i.h, i64 32 ; 2 uses
-  %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !117 ; 2 uses
+  %i.dp = getelementptr inbounds nuw i8, ptr %i.h, i64 32 ; 3 uses
+  %i.dq = load ptr, ptr %i.dp, align 8, !tbaa !117 ; 3 uses
   %i.dr = load ptr, ptr %i.i, align 8, !tbaa !116 ; 3 uses
   %i.ds = ptrtoint ptr %i.dq to i64
   %i.dt = ptrtoint ptr %i.dr to i64
@@ -662,8 +662,9 @@ bb.ae:                                            ; preds = %_ZNSt12_Vector_base
   br label %bb.av
 
 bb.af:                                            ; preds = %.lr.ph155, %bb.aq
-  %16 = phi i64 [ %i.du, %.lr.ph155 ], [ %i.gw, %bb.aq ]
-  %i.fa = phi ptr [ %i.dr, %.lr.ph155 ], [ %18, %bb.aq ]
+  %16 = phi ptr [ %i.dr, %.lr.ph155 ], [ %.sink200, %bb.aq ] ; 2 uses
+  %i.fa = phi ptr [ %i.dq, %.lr.ph155 ], [ %.sink201, %bb.aq ]
+  %17 = phi i64 [ %i.du, %.lr.ph155 ], [ %i.gw, %bb.aq ]
   %i.fb = phi i64 [ 0, %.lr.ph155 ], [ %i.hc, %bb.aq ]
   %.0154 = phi i32 [ 0, %.lr.ph155 ], [ %i.hb, %bb.aq ]
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #24
@@ -673,7 +674,7 @@ bb.af:                                            ; preds = %.lr.ph155, %bb.aq
   store ptr %i.fd, ptr %i.cy, align 8, !tbaa !123
   store i128 %.sroa.0.0.copyload.i, ptr %15, align 16
   %i.fe = xor i64 %i.fb, -1                       ; 2 uses
-  %i.ff = getelementptr i8, ptr %i.fa, i64 %16
+  %i.ff = getelementptr i8, ptr %16, i64 %17
   %i.fg = getelementptr [8 x i8], ptr %i.ff, i64 %i.fe ; 3 uses
   %i.fh = getelementptr inbounds nuw i8, ptr %i.fg, i64 2
   %i.fi = load i8, ptr %i.fh, align 2, !tbaa !31
@@ -773,9 +774,13 @@ _ZNK8WasmEdge7Runtime8Instance14ModuleInstance7getTypeEj.exit: ; preds = %_ZNSt1
   %.sroa.4.0.insert.shift = shl nuw nsw i64 %.sroa.4.0.insert.ext, 16
   %.sroa.4.0.insert.insert = or disjoint i64 %.sroa.4.0.insert.shift, %switch.ext
   store i64 %.sroa.4.0.insert.insert, ptr %15, align 16, !tbaa !31
+  %.pre = load ptr, ptr %i.dp, align 8, !tbaa !117
+  %.pre159 = load ptr, ptr %i.i, align 8, !tbaa !116
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.ai, %_ZNK8WasmEdge7Runtime8Instance14ModuleInstance7getTypeEj.exit
+  %18 = phi ptr [ %16, %bb.ai ], [ %.pre159, %_ZNK8WasmEdge7Runtime8Instance14ModuleInstance7getTypeEj.exit ]
+  %19 = phi ptr [ %i.fa, %bb.ai ], [ %.pre, %_ZNK8WasmEdge7Runtime8Instance14ModuleInstance7getTypeEj.exit ]
   %.sroa.097.0.copyload = load i128, ptr %15, align 16 ; 2 uses
   %i.gs = trunc i128 %.sroa.097.0.copyload to i64
   br label %bb.aq
@@ -784,15 +789,17 @@ bb.ap:                                            ; preds = %bb.af
   call void @_ZNK8WasmEdge8Executor8Executor15cleanNumericValERNS_7VariantIJjimlfdonDv2_mDv2_lDv4_jDv4_iDv8_tDv8_sDv16_hDv16_aDv4_fDv2_dNS_10RefVariantEEEERKNS_7ValTypeE(ptr noundef nonnull align 8 dereferenceable(328) %1, ptr noundef nonnull align 16 dereferenceable(16) %15, ptr noundef nonnull align 4 dereferenceable(8) %i.fg) #24
   %.sroa.0.0.copyload = load i128, ptr %15, align 16, !tbaa !31
   %i.gt = load i64, ptr %i.fg, align 4, !tbaa !31, !noalias !416
+  %20 = load ptr, ptr %i.dp, align 8, !tbaa !117
+  %21 = load ptr, ptr %i.i, align 8, !tbaa !116
   br label %bb.aq
 
 bb.aq:                                            ; preds = %bb.ap, %bb.ao
+  %.sink201 = phi ptr [ %20, %bb.ap ], [ %19, %bb.ao ] ; 2 uses
+  %.sink200 = phi ptr [ %21, %bb.ap ], [ %18, %bb.ao ] ; 2 uses
   %.sroa.0.0.copyload.sink = phi i128 [ %.sroa.0.0.copyload, %bb.ap ], [ %.sroa.097.0.copyload, %bb.ao ]
   %.sink = phi i64 [ %i.gt, %bb.ap ], [ %i.gs, %bb.ao ]
-  %17 = load ptr, ptr %i.dp, align 8, !tbaa !117
-  %18 = load ptr, ptr %i.i, align 8, !tbaa !116   ; 2 uses
-  %i.gu = ptrtoint ptr %17 to i64
-  %i.gv = ptrtoint ptr %18 to i64
+  %i.gu = ptrtoint ptr %.sink201 to i64
+  %i.gv = ptrtoint ptr %.sink200 to i64
   %i.gw = sub i64 %i.gu, %i.gv                    ; 2 uses
   %i.gx = ashr exact i64 %i.gw, 3                 ; 2 uses
   %i.gy = getelementptr [32 x i8], ptr %i.dy, i64 %i.gx

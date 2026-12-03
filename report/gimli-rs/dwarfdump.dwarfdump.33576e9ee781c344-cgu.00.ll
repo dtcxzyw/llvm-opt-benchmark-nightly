@@ -204,7 +204,7 @@ bb.a:
   %i.ct = alloca [56 x i8], align 16              ; 10 uses
   %i.cu = alloca [40 x i8], align 8               ; 4 uses
   %i.cv = alloca [56 x i8], align 16              ; 10 uses
-  %i.cw = alloca [24 x i8], align 8               ; 12 uses
+  %i.cw = alloca [24 x i8], align 8               ; 11 uses
   %i.cx = alloca [24 x i8], align 8               ; 11 uses
   %i.cy = alloca [24 x i8], align 8               ; 6 uses
   %i.cz = alloca [24 x i8], align 8               ; 6 uses
@@ -607,7 +607,7 @@ bb.dy:                                            ; preds = %bb.dx
   %.sroa.459.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %.sroa.464.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 24
   %i.nh = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 2 uses
-  %.sroa.454.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.cx, i64 8 ; 3 uses
+  %.sroa.454.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.cx, i64 8 ; 2 uses
   %i.ni = getelementptr inbounds nuw i8, ptr %i.df, i64 144
   %i.nj = getelementptr inbounds nuw i8, ptr %i.o, i64 8 ; 2 uses
   %i.nk = getelementptr inbounds nuw i8, ptr %i.ad, i64 72 ; 2 uses
@@ -645,7 +645,7 @@ bb.dy:                                            ; preds = %bb.dx
   %i.ns = getelementptr inbounds nuw i8, ptr %i.t, i64 16
   %.sroa.4110.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   %i.nt = getelementptr inbounds nuw i8, ptr %i.m, i64 8 ; 2 uses
-  %.sroa.4101.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.cw, i64 8 ; 4 uses
+  %.sroa.4101.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.cw, i64 8 ; 3 uses
   %i.nu = getelementptr inbounds nuw i8, ptr %i.n, i64 8 ; 2 uses
   %i.nv = getelementptr inbounds nuw i8, ptr %i.cv, i64 48
   %.sroa.6292.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cv, i64 16
@@ -1048,7 +1048,6 @@ _RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate
   %i.um = load <2 x i64>, ptr %i.k, align 16, !noalias !2969
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k), !noalias !2969
   store i64 0, ptr %i.cx, align 8, !alias.scope !2964, !noalias !2954
-  store <2 x i64> %i.um, ptr %.sroa.454.0..sroa_idx.i, align 8, !alias.scope !2964, !noalias !2954
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !2969
   br label %bb.hu
 
@@ -1249,11 +1248,15 @@ _RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate
   %.pr.pr = load i64, ptr %i.cx, align 8, !noalias !2953 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !2969
   %.not63.i = icmp eq i64 %.pr.pr, -1
-  br i1 %.not63.i, label %bb.hv, label %bb.hu
+  br i1 %.not63.i, label %bb.hv, label %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge
 
-bb.hu:                                            ; preds = %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread388, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread386, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit
-  %i.vn = phi i64 [ 2, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread386 ], [ %.pr.pr, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit ], [ 0, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread388 ]
+_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge: ; preds = %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit
   %0 = load <2 x i64>, ptr %.sroa.454.0..sroa_idx.i, align 8, !noalias !2963
+  br label %bb.hu
+
+bb.hu:                                            ; preds = %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread388, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread386
+  %i.vn = phi i64 [ 2, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread386 ], [ %.pr.pr, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge ], [ 0, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread388 ]
+  %1 = phi <2 x i64> [ undef, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread386 ], [ %0, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge ], [ %i.um, %_RINvCs4phXRVW1pDQ_9dwarfdump9dump_addrINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBF_12endian_slice11EndianSliceNtNtBH_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread388 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cx), !noalias !2953
   br label %bb.lw
 
@@ -1308,7 +1311,6 @@ bb.ia:                                            ; preds = %bb.hy
 
 _RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread392: ; preds = %bb.hy, %bb.hy, %bb.hz, %bb.ia
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o), !noalias !2976
-  store i64 2, ptr %i.cw, align 8, !alias.scope !2974, !noalias !2954
   br label %bb.it
 
 bb.ib:                                            ; preds = %.noexc200
@@ -1330,7 +1332,6 @@ _RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relo
   %i.wb = load <2 x i64>, ptr %i.ad, align 16, !noalias !2979
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ad), !noalias !2979
   store i64 0, ptr %i.cw, align 8, !alias.scope !2974, !noalias !2954
-  store <2 x i64> %i.wb, ptr %.sroa.4101.0..sroa_idx.i, align 8, !alias.scope !2974, !noalias !2954
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ae), !noalias !2979
   br label %bb.it
 
@@ -1583,7 +1584,7 @@ _RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relo
   %.pr.pr394694 = phi i64 [ 2, %_RNvXs0_Cs4phXRVW1pDQ_9dwarfdumpNtB5_5ErrorINtNtCskKLDkoKarTP_4core7convert4FromNtNtNtBJ_2io5error5ErrorE4from.exit126.i ], [ 2, %_RNvXs0_Cs4phXRVW1pDQ_9dwarfdumpNtB5_5ErrorINtNtCskKLDkoKarTP_4core7convert4FromNtNtNtBJ_2io5error5ErrorE4from.exit124.i ], [ 0, %bb.ih ], [ 0, %._crit_edge.i199 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.x), !noalias !2979
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ae), !noalias !2979
-  br label %bb.it
+  br label %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge
 
 _RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit: ; preds = %bb.id
   call void @llvm.lifetime.end.p0(ptr nonnull %i.y), !noalias !2979
@@ -1594,11 +1595,16 @@ _RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relo
   %.pr.pr394.pre = load i64, ptr %i.cw, align 8, !noalias !2953 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ae), !noalias !2979
   %.not64.i = icmp eq i64 %.pr.pr394.pre, -1
-  br i1 %.not64.i, label %bb.iu, label %bb.it
+  br i1 %.not64.i, label %bb.iu, label %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge
 
-bb.it:                                            ; preds = %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread762, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread395, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread392, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit
-  %1 = phi i64 [ 2, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread392 ], [ %.pr.pr394.pre, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit ], [ 0, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread395 ], [ %.pr.pr394694, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread762 ]
+_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge: ; preds = %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread762, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit
+  %.pr.pr394769 = phi i64 [ %.pr.pr394694, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread762 ], [ %.pr.pr394.pre, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit ]
   %2 = load <2 x i64>, ptr %.sroa.4101.0..sroa_idx.i, align 8, !noalias !2963
+  br label %bb.it
+
+bb.it:                                            ; preds = %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread395, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread392
+  %3 = phi i64 [ 2, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread392 ], [ %.pr.pr394769, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge ], [ 0, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread395 ]
+  %4 = phi <2 x i64> [ undef, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread392 ], [ %2, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit._crit_edge ], [ %i.wb, %_RINvCs4phXRVW1pDQ_9dwarfdump12dump_arangesINtNtNtCsi68uqYEhoRA_5gimli4read8relocate14RelocateReaderINtNtBJ_12endian_slice11EndianSliceNtNtBL_9endianity13RunTimeEndianERNtB2_13RelocationMapEINtNtNtNtCsexYYUdYSQU6_5alloc2io8buffered9bufwriter9BufWriterNtNtNtCsG258MDvU3F_3std2io5stdio6StdoutEEB2_.exit.thread395 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cw), !noalias !2953
   br label %bb.lw
 
@@ -2001,8 +2007,8 @@ bb.lv:                                            ; preds = %bb.lp
   br label %bb.lw
 
 bb.lw:                                            ; preds = %bb.lv, %bb.lm, %bb.le, %bb.kz, %bb.kr, %bb.kj, %bb.jo, %bb.it, %bb.hu, %bb.gy, %bb.gt, %bb.go, %bb.gi
-  %.sroa.0245.0 = phi i64 [ %.sroa.0245.0.copyload247, %bb.lv ], [ %i.abm, %bb.lm ], [ %i.abg, %bb.le ], [ %i.aba, %bb.kz ], [ %i.aaq, %bb.kr ], [ %.sroa.0357.3.ph, %bb.kj ], [ %.sroa.0295.3.ph, %bb.jo ], [ %1, %bb.it ], [ %i.vn, %bb.hu ], [ %i.tx, %bb.gy ], [ %i.tr, %bb.gt ], [ %i.tl, %bb.go ], [ %i.tb, %bb.gi ]
-  %i.abr = phi <2 x i64> [ %i.abq, %bb.lv ], [ %i.abn, %bb.lm ], [ %i.abh, %bb.le ], [ %i.abb, %bb.kz ], [ %i.aar, %bb.kr ], [ %i.aaj, %bb.kj ], [ %i.yt, %bb.jo ], [ %2, %bb.it ], [ %0, %bb.hu ], [ %i.ty, %bb.gy ], [ %i.ts, %bb.gt ], [ %i.tm, %bb.go ], [ %i.tc, %bb.gi ]
+  %.sroa.0245.0 = phi i64 [ %.sroa.0245.0.copyload247, %bb.lv ], [ %i.abm, %bb.lm ], [ %i.abg, %bb.le ], [ %i.aba, %bb.kz ], [ %i.aaq, %bb.kr ], [ %.sroa.0357.3.ph, %bb.kj ], [ %.sroa.0295.3.ph, %bb.jo ], [ %3, %bb.it ], [ %i.vn, %bb.hu ], [ %i.tx, %bb.gy ], [ %i.tr, %bb.gt ], [ %i.tl, %bb.go ], [ %i.tb, %bb.gi ]
+  %i.abr = phi <2 x i64> [ %i.abq, %bb.lv ], [ %i.abn, %bb.lm ], [ %i.abh, %bb.le ], [ %i.abb, %bb.kz ], [ %i.aar, %bb.kr ], [ %i.aaj, %bb.kj ], [ %i.yt, %bb.jo ], [ %4, %bb.it ], [ %1, %bb.hu ], [ %i.ty, %bb.gy ], [ %i.ts, %bb.gt ], [ %i.tm, %bb.go ], [ %i.tc, %bb.gi ]
   call void @llvm.experimental.noalias.scope.decl(metadata !3026)
   call void @llvm.experimental.noalias.scope.decl(metadata !3027)
   %i.abs = load ptr, ptr %i.df, align 8, !alias.scope !3028, !noalias !2953, !noundef !7 ; 2 uses

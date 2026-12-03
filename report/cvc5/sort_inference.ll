@@ -205,7 +205,7 @@ bb.ee:                                            ; preds = %bb.ed
   %i.ux = getelementptr inbounds nuw i8, ptr %i.uw, i64 8
   %i.uy = load i64, ptr %i.ux, align 8            ; 3 uses
   %i.uz = trunc i64 %i.uy to i32                  ; 2 uses
-  %i.va = and i32 %i.uz, 1023
+  %i.va = and i32 %i.uz, 1023                     ; 2 uses
   %.off923 = add nsw i32 %i.va, -369
   %switch924 = icmp ult i32 %.off923, 2           ; 2 uses
   br i1 %i.uv, label %bb.eg, label %bb.ef
@@ -232,19 +232,20 @@ bb.ei:                                            ; preds = %bb.eh
   br i1 %i.vj, label %..critedge_crit_edge, label %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit429
 
 ..critedge_crit_edge:                             ; preds = %bb.ei
-  %.pre1053 = load ptr, ptr %1, align 8, !tbaa !107, !noalias !496
+  %.pre1053 = load ptr, ptr %1, align 8, !tbaa !107, !noalias !496 ; 2 uses
+  %.phi.trans.insert1054 = getelementptr inbounds nuw i8, ptr %.pre1053, i64 8
+  %.pre1055 = load i64, ptr %.phi.trans.insert1054, align 8, !noalias !496
+  %.pre1061 = trunc i64 %.pre1055 to i32
+  %.pre1062 = and i32 %.pre1061, 1023
   br label %.critedge
 
 .critedge:                                        ; preds = %..critedge_crit_edge, %bb.eg
-  %i.vk = phi ptr [ %.pre1053, %..critedge_crit_edge ], [ %i.uw, %bb.eg ] ; 2 uses
+  %.pre-phi1063 = phi i32 [ %.pre1062, %..critedge_crit_edge ], [ %i.va, %bb.eg ] ; 2 uses
+  %i.vk = phi ptr [ %.pre1053, %..critedge_crit_edge ], [ %i.uw, %bb.eg ]
   call void @llvm.lifetime.start.p0(ptr nonnull %44) #25
   call void @llvm.experimental.noalias.scope.decl(metadata !496)
-  %63 = getelementptr inbounds nuw i8, ptr %i.vk, i64 8
-  %64 = load i64, ptr %63, align 8, !noalias !496
-  %65 = trunc i64 %64 to i32
-  %66 = and i32 %65, 1023                         ; 2 uses
-  %i.vl = icmp eq i32 %66, 1023
-  %i.vm = select i1 %i.vl, i32 -1, i32 %66
+  %i.vl = icmp eq i32 %.pre-phi1063, 1023
+  %i.vm = select i1 %i.vl, i32 -1, i32 %.pre-phi1063
   %i.vn = invoke noundef i32 @_ZN4cvc58internal4kind10metaKindOfENS1_6Kind_tE(i32 noundef %i.vm)
           to label %.noexc410 unwind label %bb.fg, !noalias !496
 

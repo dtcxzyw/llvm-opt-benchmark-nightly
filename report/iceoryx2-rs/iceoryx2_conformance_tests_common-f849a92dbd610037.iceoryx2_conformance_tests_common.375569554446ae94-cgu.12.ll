@@ -204,22 +204,24 @@ bb.c:                                             ; preds = %bb.b
   call void @_RNvMs5_NtNtNtNtCsbqH9stoieM8_5alloc11collections5btree3map5entryINtB5_13OccupiedEntryNtNtCs8tG85QUCESg_24iceoryx2_bb_system_types9file_path8FilePathNtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local12StorageEntryE9remove_kvCs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common(ptr noalias nofree noundef nonnull sret([280 x i8]) align 8 captures(none) dereferenceable(280) %i.c, ptr noalias nofree noundef nonnull align 8 captures(address) dereferenceable(32) %i.a) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !51
   %.phi.trans.insert.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 264
-  %.pre.pre.a = load ptr, ptr %.phi.trans.insert.phi.trans.insert, align 8
+  %.pre.pre = load ptr, ptr %.phi.trans.insert.phi.trans.insert, align 8
+  %.sroa.5.0..sroa_idx.phi.trans.insert.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 272
+  %.pre.pre.a = load ptr, ptr %.sroa.5.0..sroa_idx.phi.trans.insert.phi.trans.insert, align 8
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c
-  %.pre = phi ptr [ %.pre.pre.a, %bb.c ], [ null, %bb.b ]
+  %.sroa.5.0.copyload.pre = phi ptr [ %.pre.pre.a, %bb.c ], [ undef, %bb.b ]
+  %.pre = phi ptr [ %.pre.pre, %bb.c ], [ null, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !51
   br label %_RINvMsi_NtNtNtCsbqH9stoieM8_5alloc11collections5btree3mapINtB6_8BTreeMapNtNtCs8tG85QUCESg_24iceoryx2_bb_system_types9file_path8FilePathNtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local12StorageEntryE12remove_entryB18_ECs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit
 
 _RINvMsi_NtNtNtCsbqH9stoieM8_5alloc11collections5btree3mapINtB6_8BTreeMapNtNtCs8tG85QUCESg_24iceoryx2_bb_system_types9file_path8FilePathNtNtNtCs7gufeB8TUC6_12iceoryx2_cal15dynamic_storage13process_local12StorageEntryE12remove_entryB18_ECs4KxsrW0yyQ2_33iceoryx2_conformance_tests_common.exit: ; preds = %bb.a, %bb.d
-  %i.k = phi ptr [ %.pre, %bb.d ], [ null, %bb.a ] ; 2 uses
-  %.not = icmp eq ptr %i.k, null
-  %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 272
-  %.sroa.5.0.copyload = load ptr, ptr %.sroa.5.0..sroa_idx, align 8, !nonnull !7
-  %.sroa.3.0 = select i1 %.not, ptr undef, ptr %.sroa.5.0.copyload
+  %i.k = phi ptr [ %.sroa.5.0.copyload.pre, %bb.d ], [ undef, %bb.a ]
+  %2 = phi ptr [ %.pre, %bb.d ], [ null, %bb.a ]  ; 2 uses
+  %.not = icmp eq ptr %2, null
+  %.sroa.3.0 = select i1 %.not, ptr undef, ptr %i.k
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  %i.l = insertvalue { ptr, ptr } poison, ptr %i.k, 0
+  %i.l = insertvalue { ptr, ptr } poison, ptr %2, 0
   %i.m = insertvalue { ptr, ptr } %i.l, ptr %.sroa.3.0, 1
   ret { ptr, ptr } %i.m
 }

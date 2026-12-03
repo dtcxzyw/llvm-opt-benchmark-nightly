@@ -204,7 +204,7 @@ bb.a:
   %i.c = alloca [4 x i8], align 4                 ; 4 uses
   %i.d = alloca [16 x i8], align 8                ; 6 uses
   %i.e = alloca [1 x i8], align 1                 ; 4 uses
-  %i.f = alloca [24 x i8], align 8                ; 15 uses
+  %i.f = alloca [24 x i8], align 8                ; 18 uses
   %i.g = alloca [8 x i8], align 8                 ; 4 uses
   %i.h = load ptr, ptr %1, align 8, !nonnull !4, !noundef !4 ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 24
@@ -243,7 +243,7 @@ bb.c:                                             ; preds = %bb.b
 bb.d:                                             ; preds = %bb.b
   %i.t = load ptr, ptr %1, align 8, !nonnull !4, !noundef !4 ; 2 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 56
-  %i.v = load i64, ptr %i.u, align 8, !noundef !4 ; 2 uses
+  %i.v = load i64, ptr %i.u, align 8, !noundef !4 ; 3 uses
   %i.w = icmp ult i64 %i.v, 576460752303423488
   call void @llvm.assume(i1 %i.w)
   %i.x = icmp eq i64 %i.v, 0
@@ -255,9 +255,9 @@ bb.d:                                             ; preds = %bb.b
   %i.z = icmp eq ptr %i.y, null
   br i1 %i.z, label %.invoke, label %bb.e
 
-.invoke:                                          ; preds = %bb.p, %bb.n, %bb.l, %._crit_edge
-  %i.aa = phi i64 [ 0, %bb.l ], [ 1, %._crit_edge ], [ 1, %bb.n ], [ 1, %bb.p ]
-  %i.ab = phi i64 [ %i.aq, %bb.l ], [ 34, %._crit_edge ], [ %i.aq, %bb.n ], [ 23, %bb.p ]
+.invoke:                                          ; preds = %bb.p, %bb.o, %bb.l, %._crit_edge
+  %i.aa = phi i64 [ 0, %bb.l ], [ 1, %._crit_edge ], [ 1, %bb.o ], [ 1, %bb.p ]
+  %i.ab = phi i64 [ %i.aq, %bb.l ], [ 34, %._crit_edge ], [ %i.aq, %bb.o ], [ 23, %bb.p ]
   invoke void @_RNvNtCsexYYUdYSQU6_5alloc7raw_vec12handle_error(i64 noundef %i.aa, i64 %i.ab) #24
           to label %.cont unwind label %.thread89.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
@@ -333,24 +333,31 @@ common.resume:                                    ; preds = %bb.as, %bb.at, %bb.
 
 bb.l:                                             ; preds = %bb.d
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f)
-  %i.aq = load i64, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtNtCshPShd8ZVvJf_6rustls4msgs9handshake27ALL_KEY_EXCHANGE_ALGORITHMS, i64 8), align 8, !noundef !4 ; 6 uses
+  %i.aq = load i64, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtNtCshPShd8ZVvJf_6rustls4msgs9handshake27ALL_KEY_EXCHANGE_ALGORITHMS, i64 8), align 8, !noundef !4 ; 7 uses
   %.not.i = icmp slt i64 %i.aq, 0
   br i1 %.not.i, label %.invoke, label %bb.m, !prof !13
 
 bb.m:                                             ; preds = %bb.l
   %i.ar = icmp eq i64 %i.aq, 0
-  br i1 %i.ar, label %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55, label %bb.n
+  br i1 %i.ar, label %bb.n, label %bb.o
 
 bb.n:                                             ; preds = %bb.m
-  call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !noalias !823
-  %4 = call noundef ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 0, -9223372036854775808) %i.aq, i64 noundef range(i64 1, -9223372036854775807) 1) #23, !noalias !823 ; 2 uses
-  %5 = icmp eq ptr %4, null
-  br i1 %5, label %.invoke, label %bb.o
+  store i64 %i.aq, ptr %i.f, align 8
+  %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 2 uses
+  store ptr inttoptr (i64 1 to ptr), ptr %4, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
+  store i64 0, ptr %5, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.t, i64 48
+  %7 = load ptr, ptr %6, align 8, !nonnull !4, !noundef !4 ; 2 uses
+  %.idx122146 = shl nuw nsw i64 %i.v, 4
+  %8 = getelementptr inbounds nuw i8, ptr %7, i64 %.idx122146
+  br label %.lr.ph117.preheader
 
-bb.o:                                             ; preds = %bb.n
-  %6 = ptrtoint ptr %4 to i64
-  %.pre = load ptr, ptr %1, align 8
-  br label %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55
+bb.o:                                             ; preds = %bb.m
+  call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !noalias !823
+  %9 = call noundef ptr @_RNvCsbkii2mvYdKU_7___rustc12___rust_alloc(i64 noundef range(i64 0, -9223372036854775808) %i.aq, i64 noundef range(i64 1, -9223372036854775807) 1) #23, !noalias !823 ; 2 uses
+  %10 = icmp eq ptr %9, null
+  br i1 %10, label %.invoke, label %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55
 
 bb.p:                                             ; preds = %bb.d
   call void @_RNvCsbkii2mvYdKU_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #23, !noalias !824
@@ -358,26 +365,31 @@ bb.p:                                             ; preds = %bb.d
   %i.at = icmp eq ptr %i.as, null
   br i1 %i.at, label %.invoke, label %bb.ax
 
-_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55: ; preds = %bb.m, %bb.o
-  %7 = phi ptr [ %.pre, %bb.o ], [ %i.t, %bb.m ]  ; 2 uses
-  %.sroa.10.0 = phi i64 [ %6, %bb.o ], [ 1, %bb.m ]
-  %8 = inttoptr i64 %.sroa.10.0 to ptr
+_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55: ; preds = %bb.o
+  %.pre = load ptr, ptr %1, align 8               ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 56
+  %.pre133 = load i64, ptr %.phi.trans.insert, align 8 ; 2 uses
   store i64 %i.aq, ptr %i.f, align 8
-  %i.au = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 8 uses
-  store ptr %8, ptr %i.au, align 8
-  %i.av = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 4 uses
+  %i.au = getelementptr inbounds nuw i8, ptr %i.f, i64 8 ; 3 uses
+  store ptr %9, ptr %i.au, align 8
+  %i.av = getelementptr inbounds nuw i8, ptr %i.f, i64 16 ; 2 uses
   store i64 0, ptr %i.av, align 8
-  %i.aw = getelementptr inbounds nuw i8, ptr %7, i64 48
+  %i.aw = getelementptr inbounds nuw i8, ptr %.pre, i64 48
   %i.ax = load ptr, ptr %i.aw, align 8, !nonnull !4, !noundef !4 ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %7, i64 56
-  %10 = load i64, ptr %9, align 8, !noundef !4    ; 2 uses
-  %.idx122 = shl nuw nsw i64 %10, 4
+  %.idx122 = shl nuw nsw i64 %.pre133, 4
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 %.idx122
-  %i.az = icmp eq i64 %10, 0
-  br i1 %i.az, label %.loopexit108, label %.lr.ph117
+  %i.az = icmp eq i64 %.pre133, 0
+  br i1 %i.az, label %.loopexit108, label %.lr.ph117.preheader
 
-.lr.ph117:                                        ; preds = %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55, %bb.v
-  %.sroa.07.0116 = phi ptr [ %i.ba, %bb.v ], [ %i.ax, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55 ] ; 3 uses
+.lr.ph117.preheader:                              ; preds = %bb.n, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55
+  %11 = phi ptr [ %8, %bb.n ], [ %i.ay, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55 ]
+  %12 = phi ptr [ %7, %bb.n ], [ %i.ax, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55 ]
+  %13 = phi ptr [ %5, %bb.n ], [ %i.av, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55 ] ; 3 uses
+  %14 = phi ptr [ %4, %bb.n ], [ %i.au, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55 ] ; 3 uses
+  br label %.lr.ph117
+
+.lr.ph117:                                        ; preds = %bb.v, %.lr.ph117.preheader
+  %.sroa.07.0116 = phi ptr [ %i.ba, %bb.v ], [ %12, %.lr.ph117.preheader ] ; 3 uses
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.07.0116, i64 16 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   %i.bb = load ptr, ptr %.sroa.07.0116, align 8, !nonnull !4, !noundef !4
@@ -403,13 +415,13 @@ bb.q:                                             ; preds = %.lr.ph117
 bb.r:                                             ; preds = %bb.q
   %i.bk = zext i1 %i.bj to i8                     ; 2 uses
   store i8 %i.bk, ptr %i.e, align 1
-  %i.bl = load ptr, ptr %i.au, align 8, !nonnull !4, !noundef !4
-  %i.bm = load i64, ptr %i.av, align 8, !noundef !4
+  %i.bl = load ptr, ptr %14, align 8, !nonnull !4, !noundef !4
+  %i.bm = load i64, ptr %13, align 8, !noundef !4
   %i.bn = invoke noundef zeroext i1 @_RNvXsf_NtNtCskKLDkoKarTP_4core5slice3cmpNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmNtB5_13SliceContains14slice_containsCsknXHD0xsxtc_16libp2p_websocket(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) dereferenceable(1) %i.e, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.bl, i64 noundef %i.bm)
           to label %bb.s unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.s:                                             ; preds = %bb.r
-  %.pre133.a = load i64, ptr %i.av, align 8       ; 4 uses
+  %.pre133.a = load i64, ptr %13, align 8         ; 4 uses
   br i1 %i.bn, label %bb.v, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
@@ -422,11 +434,11 @@ bb.u:                                             ; preds = %bb.t
           to label %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmE8push_mutCsknXHD0xsxtc_16libp2p_websocket.exit unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 _RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmE8push_mutCsknXHD0xsxtc_16libp2p_websocket.exit: ; preds = %bb.u, %bb.t
-  %i.bq = load ptr, ptr %i.au, align 8, !alias.scope !825, !nonnull !4, !noundef !4
+  %i.bq = load ptr, ptr %14, align 8, !alias.scope !825, !nonnull !4, !noundef !4
   %i.br = getelementptr inbounds nuw i8, ptr %i.bq, i64 %.pre133.a
   store i8 %i.bk, ptr %i.br, align 1
   %i.bs = add i64 %.pre133.a, 1                   ; 2 uses
-  store i64 %i.bs, ptr %i.av, align 8, !alias.scope !825
+  store i64 %i.bs, ptr %13, align 8, !alias.scope !825
   br label %bb.v
 
 bb.v:                                             ; preds = %_RNvMsG_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VecNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmE8push_mutCsknXHD0xsxtc_16libp2p_websocket.exit, %bb.s
@@ -436,11 +448,12 @@ bb.v:                                             ; preds = %_RNvMsG_NtCsexYYUdY
   %i.bv = load i64, ptr getelementptr inbounds nuw (i8, ptr @_RNvNtNtCshPShd8ZVvJf_6rustls4msgs9handshake27ALL_KEY_EXCHANGE_ALGORITHMS, i64 8), align 8, !noundef !4
   %i.bw = icmp eq i64 %i.bt, %i.bv
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
-  %i.bx = icmp eq ptr %i.ba, %i.ay
+  %i.bx = icmp eq ptr %i.ba, %11
   %or.cond = select i1 %i.bw, i1 true, i1 %i.bx
   br i1 %or.cond, label %.loopexit108, label %.lr.ph117
 
 .loopexit108:                                     ; preds = %bb.v, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55
+  %15 = phi ptr [ %i.au, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55 ], [ %14, %bb.v ] ; 5 uses
   %i.by = phi i64 [ 0, %_RNvMs5_NtCsexYYUdYSQU6_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCsknXHD0xsxtc_16libp2p_websocket.exit55 ], [ %i.bt, %bb.v ]
   %i.bz = load ptr, ptr %1, align 8, !nonnull !4, !noundef !4 ; 2 uses
   %i.ca = getelementptr inbounds nuw i8, ptr %i.bz, i64 24
@@ -454,7 +467,7 @@ bb.v:                                             ; preds = %_RNvMsG_NtCsexYYUdY
 
 .lr.ph120:                                        ; preds = %.loopexit108
   %i.cg = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %i.ch = load ptr, ptr %i.au, align 8, !alias.scope !826, !nonnull !4
+  %i.ch = load ptr, ptr %15, align 8, !alias.scope !826, !nonnull !4
   br label %bb.w
 
 bb.w:                                             ; preds = %.lr.ph120, %bb.an
@@ -670,7 +683,7 @@ bb.ao:                                            ; preds = %_RINvMNtCskKLDkoKar
   br i1 %i.dy, label %.thread, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
-  %.val3.i = load ptr, ptr %i.au, align 8, !alias.scope !830, !nonnull !4, !noundef !4
+  %.val3.i = load ptr, ptr %15, align 8, !alias.scope !830, !nonnull !4, !noundef !4
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i, i64 noundef %.val2.i, i64 noundef range(i64 1, -9223372036854775807) 1) #23
   br label %.thread
 
@@ -680,7 +693,7 @@ bb.aq:                                            ; preds = %_RINvMNtCskKLDkoKar
   br i1 %i.dz, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmEECsknXHD0xsxtc_16libp2p_websocket.exit, label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq
-  %.val1.i = load ptr, ptr %i.au, align 8, !alias.scope !830, !nonnull !4, !noundef !4
+  %.val1.i = load ptr, ptr %15, align 8, !alias.scope !830, !nonnull !4, !noundef !4
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i, i64 noundef %.val.i, i64 noundef range(i64 1, -9223372036854775807) 1) #23
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmEECsknXHD0xsxtc_16libp2p_websocket.exit
 
@@ -714,7 +727,7 @@ bb.as:                                            ; preds = %.loopexit
   br i1 %i.ee, label %common.resume, label %bb.at
 
 bb.at:                                            ; preds = %bb.as
-  %.val3.i61 = load ptr, ptr %i.au, align 8, !alias.scope !831, !nonnull !4, !noundef !4
+  %.val3.i61 = load ptr, ptr %15, align 8, !alias.scope !831, !nonnull !4, !noundef !4
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val3.i61, i64 noundef %.val2.i60, i64 noundef range(i64 1, -9223372036854775807) 1) #23
   br label %common.resume
 
@@ -724,7 +737,7 @@ bb.au:                                            ; preds = %.loopexit
   br i1 %i.ef, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmEECsknXHD0xsxtc_16libp2p_websocket.exit68, label %bb.av
 
 bb.av:                                            ; preds = %bb.au
-  %.val1.i64 = load ptr, ptr %i.au, align 8, !alias.scope !831, !nonnull !4, !noundef !4
+  %.val1.i64 = load ptr, ptr %15, align 8, !alias.scope !831, !nonnull !4, !noundef !4
   call void @_RNvCsbkii2mvYdKU_7___rustc14___rust_dealloc(ptr noundef nonnull %.val1.i64, i64 noundef %.val.i63, i64 noundef range(i64 1, -9223372036854775807) 1) #23
   br label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VecNtNtNtCshPShd8ZVvJf_6rustls4msgs9handshake20KeyExchangeAlgorithmEECsknXHD0xsxtc_16libp2p_websocket.exit68
 

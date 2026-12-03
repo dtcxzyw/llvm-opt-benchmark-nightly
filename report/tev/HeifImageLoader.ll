@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %_ZNSt3__112basic_st
   %.sroa.9.0.copyload = phi i64 [ %.sroa.9.0.copyload.pre, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6resizeEmc.exit.i._crit_edge ], [ %i.bu, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2ERKS5_.exit ] ; 2 uses
   %.sroa.089.0.copyload = load i64, ptr %11, align 8 ; 4 uses
   %.sroa.994.0..sroa_idx = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 2 uses
-  %.sroa.994.0.copyload = load ptr, ptr %.sroa.994.0..sroa_idx, align 8 ; 2 uses
+  %.sroa.994.0.copyload = load ptr, ptr %.sroa.994.0..sroa_idx, align 8 ; 4 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %11, i8 0, i64 24, i1 false), !noalias !1936
   %i.cb = load i8, ptr %10, align 8
   %i.cc = trunc i8 %i.cb to i1
@@ -229,7 +229,7 @@ _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit55: ; pr
   %i.ci = trunc i8 %.pre to i1
   store i64 %.sroa.089.0.copyload, ptr %10, align 8, !tbaa !112
   store i64 %.sroa.9.0.copyload, ptr %.sink31.i.sroa.gep112, align 8, !tbaa !112
-  %.sroa.994.0..sroa_idx95 = getelementptr inbounds nuw i8, ptr %10, i64 16
+  %.sroa.994.0..sroa_idx95 = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
   store ptr %.sroa.994.0.copyload, ptr %.sroa.994.0..sroa_idx95, align 8, !tbaa !112
   %i.cj = trunc i64 %.sroa.089.0.copyload to i8
   br i1 %i.ci, label %bb.r, label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit56
@@ -240,6 +240,7 @@ bb.r:                                             ; preds = %_ZNSt3__112basic_st
   %i.cm = and i64 %i.cl, -2
   call void @_ZdlPvm(ptr noundef %i.ck, i64 noundef %i.cm) #41
   %.pre118 = load i8, ptr %10, align 8
+  %.pre119 = load ptr, ptr %.sroa.994.0..sroa_idx95, align 8
   br label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit56
 
 bb.s:                                             ; preds = %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6resizeEmc.exit.i
@@ -258,10 +259,10 @@ bb.t:                                             ; preds = %bb.s
   br label %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit57
 
 _ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit56: ; preds = %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit55.thread, %bb.r, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit55, %bb.p
+  %13 = phi ptr [ %.pre119, %bb.r ], [ %.sroa.994.0.copyload, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit55 ], [ undef, %bb.p ], [ %.sroa.994.0.copyload, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit55.thread ]
   %i.cu = phi i8 [ %.pre118, %bb.r ], [ %i.cj, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit55 ], [ %i.bq, %bb.p ], [ %i.cd, %_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev.exit55.thread ] ; 2 uses
   %i.cv = trunc i8 %i.cu to i1                    ; 2 uses
-  %i.cw = getelementptr inbounds nuw i8, ptr %10, i64 16 ; 2 uses
-  %13 = load ptr, ptr %i.cw, align 8
+  %i.cw = getelementptr inbounds nuw i8, ptr %10, i64 16
   %i.cx = select i1 %i.cv, ptr %13, ptr %.sink31.i.sroa.gep
   %i.cy = load i64, ptr %.sink31.i.sroa.gep112, align 8
   %i.cz = lshr i8 %i.cu, 1

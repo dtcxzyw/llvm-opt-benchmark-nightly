@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.bm, %bb.as, %_RN
 bb.i:                                             ; preds = %bb.a
   %i.ap = load i8, ptr %1, align 1, !noundef !5   ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z)
-  %i.aq = and i8 %i.ap, 15                        ; 4 uses
+  %i.aq = and i8 %i.ap, 15                        ; 3 uses
   store i8 %i.aq, ptr %i.z, align 1
   %i.ar = lshr i8 %i.ap, 4                        ; 2 uses
   %i.as = icmp ult i8 %i.ap, -64
@@ -583,7 +583,7 @@ bb.ay:                                            ; preds = %bb.at
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v)
   switch i8 %i.aq, label %.split [
     i8 0, label %bb.bm
-    i8 1, label %.sink.split
+    i8 1, label %3
     i8 2, label %bb.bb
     i8 3, label %bb.bc
     i8 4, label %bb.bd
@@ -625,8 +625,15 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   br label %bb.ce
 
+3:                                                ; preds = %bb.ay
+  %.sroa.433.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 1
+  store i8 1, ptr %.sroa.433.0..sroa_idx, align 1
+  br label %bb.bm
+
 bb.bb:                                            ; preds = %bb.ay
-  br label %.sink.split
+  %.sroa.436.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 1
+  store i8 0, ptr %.sroa.436.0..sroa_idx, align 1
+  br label %bb.bm
 
 bb.bc:                                            ; preds = %bb.ay
   call fastcc void @_RNvNtNtNtNtCsjRvGck33osM_6diesel6sqlite5types4json5jsonb14read_jsonb_int(ptr noalias noundef align 8 captures(none) dereferenceable(32) %i.v, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.dz, i64 noundef %.sroa.010.0, i64 noundef %.sroa.010.0)
@@ -692,25 +699,20 @@ bb.bl:                                            ; preds = %bb.ay
   call fastcc void @_RNvNtNtNtNtCsjRvGck33osM_6diesel6sqlite5types4json5jsonb17read_jsonb_object(ptr noalias noundef align 8 captures(none) dereferenceable(32) %i.v, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.dz, i64 noundef %.sroa.010.0, i64 noundef %.sroa.010.0)
   br label %bb.bn
 
-.sink.split:                                      ; preds = %bb.ay, %bb.bb
-  %.sink = phi i8 [ 0, %bb.bb ], [ %i.aq, %bb.ay ]
-  %.sroa.433.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 1
-  store i8 %.sink, ptr %.sroa.433.0..sroa_idx, align 1
-  br label %bb.bm
-
-bb.bm:                                            ; preds = %.sink.split, %bb.ay, %bb.bn
-  %.sroa.0128.0.copyload = phi i8 [ %i.ex, %bb.bn ], [ %i.aq, %bb.ay ], [ 1, %.sink.split ]
+bb.bm:                                            ; preds = %bb.ay, %._crit_edge, %3, %bb.bb
+  %.sroa.7132.0.copyload = phi i64 [ %.sroa.7132.0.copyload.pre, %._crit_edge ], [ undef, %3 ], [ undef, %bb.bb ], [ undef, %bb.ay ]
+  %.sroa.6131.0.copyload = phi ptr [ %.pre180, %._crit_edge ], [ undef, %3 ], [ undef, %bb.bb ], [ undef, %bb.ay ]
+  %.sroa.5130.0.copyload = phi ptr [ %.pre, %._crit_edge ], [ undef, %3 ], [ undef, %bb.bb ], [ undef, %bb.ay ]
+  %.sroa.0128.0.copyload = phi i8 [ %i.ex, %._crit_edge ], [ 1, %3 ], [ 1, %bb.bb ], [ %i.aq, %bb.ay ]
   %.sroa.4129.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 1
   %.sroa.443.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.443.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.4129.0..sroa_idx, i64 7, i1 false)
-  %.sroa.5130.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 8
-  %.sroa.7132.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.v, i64 24
-  %.sroa.7132.0.copyload = load i64, ptr %.sroa.7132.0..sroa_idx, align 8
-  %.sroa.544.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load <2 x ptr>, ptr %.sroa.5130.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v)
   store i8 %.sroa.0128.0.copyload, ptr %0, align 8
-  store <2 x ptr> %3, ptr %.sroa.544.0..sroa_idx, align 8
+  %.sroa.544.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store ptr %.sroa.5130.0.copyload, ptr %.sroa.544.0..sroa_idx, align 8
+  %.sroa.645.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store ptr %.sroa.6131.0.copyload, ptr %.sroa.645.0..sroa_idx, align 8
   %.sroa.746.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
   store i64 %.sroa.7132.0.copyload, ptr %.sroa.746.0..sroa_idx, align 8
   %.sroa.847.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 32
@@ -722,14 +724,16 @@ bb.bm:                                            ; preds = %.sink.split, %bb.ay
 bb.bn:                                            ; preds = %bb.bl, %bb.bk, %bb.bh, %bb.bg, %bb.be, %bb.bc
   %i.ex = load i8, ptr %i.v, align 8, !range !13, !noundef !5 ; 2 uses
   %i.ey = icmp eq i8 %i.ex, -1
-  br i1 %i.ey, label %._crit_edge, label %bb.bm
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.v, i64 8
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8 ; 2 uses
+  %.phi.trans.insert179 = getelementptr inbounds nuw i8, ptr %i.v, i64 16
+  %.pre180 = load ptr, ptr %.phi.trans.insert179, align 8 ; 2 uses
+  br i1 %i.ey, label %bb.ce, label %._crit_edge
 
 ._crit_edge:                                      ; preds = %bb.bn
-  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.v, i64 8
-  %.pre = load ptr, ptr %.phi.trans.insert, align 8
-  %.phi.trans.insert175 = getelementptr inbounds nuw i8, ptr %i.v, i64 16
-  %.pre176 = load ptr, ptr %.phi.trans.insert175, align 8
-  br label %bb.ce
+  %.phi.trans.insert175 = getelementptr inbounds nuw i8, ptr %i.v, i64 24
+  %.sroa.7132.0.copyload.pre = load i64, ptr %.phi.trans.insert175, align 8
+  br label %bb.bm
 
 bb.bo:                                            ; preds = %bb.bd
   %i.ez = load i64, ptr %i.eh, align 8
@@ -879,9 +883,9 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.i)
   br label %bb.ce
 
-bb.ce:                                            ; preds = %._crit_edge, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit153, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit152, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit151, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit150, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit149
-  %i.fx = phi ptr [ %.pre176, %._crit_edge ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit153 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit152 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit151 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit150 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit149 ]
-  %i.fy = phi ptr [ %.pre, %._crit_edge ], [ %i.fc, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit153 ], [ %i.fi, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit152 ], [ %i.fo, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit151 ], [ %i.fu, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit150 ], [ %i.ea, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit149 ]
+bb.ce:                                            ; preds = %bb.bn, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit153, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit152, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit151, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit150, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit149
+  %i.fx = phi ptr [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit149 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit153 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit152 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit151 ], [ @11, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit150 ], [ %.pre180, %bb.bn ]
+  %i.fy = phi ptr [ %i.ea, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit149 ], [ %i.fc, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit153 ], [ %i.fi, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit152 ], [ %i.fo, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit151 ], [ %i.fu, %_RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9CVNmLh_4core5error5ErrorNtNtB18_6marker4SyncNtB1F_4SendEL_EINtNtB18_7convert4FromNtNtB4_6string6StringE4from11StringErrorE3newCsjRvGck33osM_6diesel.exit150 ], [ %.pre, %bb.bn ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v)
   br label %bb.cf
 

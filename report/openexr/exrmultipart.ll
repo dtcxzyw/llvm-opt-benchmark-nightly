@@ -204,7 +204,7 @@ bb.bn:                                            ; preds = %bb.bm
           to label %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit unwind label %bb.br
 
 _ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit: ; preds = %bb.bm, %bb.bn
-  %i.hp = load i32, ptr %i.hi, align 4, !tbaa !184
+  %i.hp = load i32, ptr %i.hi, align 4, !tbaa !184 ; 4 uses
   %i.hq = icmp eq i32 %i.hp, 1                    ; 2 uses
   %spec.select = select i1 %i.hq, i64 2, i64 4    ; 2 uses
   %i.hr = getelementptr inbounds nuw [24 x i8], ptr %.pr.i150, i64 %.054255 ; 5 uses
@@ -225,6 +225,7 @@ bb.bo:                                            ; preds = %_ZStneIcSt11char_tr
           to label %._ZNSt6vectorIcSaIcEE6resizeEm.exit_crit_edge unwind label %bb.br
 
 ._ZNSt6vectorIcSaIcEE6resizeEm.exit_crit_edge:    ; preds = %bb.bo
+  %.pre272 = load i32, ptr %i.hi, align 4, !tbaa !184
   %.pre272.a = load ptr, ptr %i.hr, align 8, !tbaa !87
   br label %_ZNSt6vectorIcSaIcEE6resizeEm.exit
 
@@ -248,17 +249,17 @@ bb.br:                                            ; preds = %bb.bo, %bb.bk, %bb.
 
 _ZNSt6vectorIcSaIcEE6resizeEm.exit:               ; preds = %._ZNSt6vectorIcSaIcEE6resizeEm.exit_crit_edge, %_ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i, %bb.bq, %bb.bp
   %i.if = phi ptr [ %.pre272.a, %._ZNSt6vectorIcSaIcEE6resizeEm.exit_crit_edge ], [ %i.hw, %_ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i ], [ %i.hw, %bb.bq ], [ %i.hw, %bb.bp ]
-  %23 = load ptr, ptr %8, align 8, !tbaa !82
+  %23 = phi i32 [ %.pre272, %._ZNSt6vectorIcSaIcEE6resizeEm.exit_crit_edge ], [ %i.hp, %_ZSt8_DestroyIPccEvT_S1_RSaIT0_E.exit.i.i ], [ %i.hp, %bb.bq ], [ %i.hp, %bb.bp ]
+  %24 = load ptr, ptr %8, align 8, !tbaa !82
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #26
-  %24 = load i32, ptr %i.hi, align 4, !tbaa !184
   %.neg91 = shl i64 %.neg90, %i.hs                ; 2 uses
   %i.ig = getelementptr inbounds i8, ptr %i.if, i64 %.neg91
   %i.ih = shl nsw i64 %i.ge, %i.hs                ; 2 uses
-  invoke void @_ZN7Imf_3_45SliceC1ENS_9PixelTypeEPcmmiidbb(ptr noundef nonnull align 8 dereferenceable(50) %18, i32 noundef %24, ptr noundef nonnull %i.ig, i64 noundef %spec.select, i64 noundef %i.ih, i32 noundef 1, i32 noundef 1, double noundef 0.000000e+00, i1 noundef zeroext false, i1 noundef zeroext false)
+  invoke void @_ZN7Imf_3_45SliceC1ENS_9PixelTypeEPcmmiidbb(ptr noundef nonnull align 8 dereferenceable(50) %18, i32 noundef %23, ptr noundef nonnull %i.ig, i64 noundef %spec.select, i64 noundef %i.ih, i32 noundef 1, i32 noundef 1, double noundef 0.000000e+00, i1 noundef zeroext false, i1 noundef zeroext false)
           to label %bb.bs unwind label %bb.bw
 
 bb.bs:                                            ; preds = %_ZNSt6vectorIcSaIcEE6resizeEm.exit
-  %i.ii = getelementptr inbounds nuw [104 x i8], ptr %23, i64 %.054255
+  %i.ii = getelementptr inbounds nuw [104 x i8], ptr %24, i64 %.054255
   %i.ij = getelementptr inbounds nuw [48 x i8], ptr %.pr.i156332, i64 %i.hd
   invoke void @_ZN7Imf_3_411FrameBuffer6insertERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS_5SliceE(ptr noundef nonnull align 8 dereferenceable(48) %i.ij, ptr noundef nonnull align 8 dereferenceable(32) %i.ii, ptr noundef nonnull align 8 dereferenceable(50) %18)
           to label %bb.bt unwind label %bb.bw
@@ -661,7 +662,11 @@ bb.h:                                             ; preds = %_ZNK7Imf_3_420Multi
   %i.au = load i64, ptr %i.ac, align 8, !tbaa !25 ; 6 uses
   %i.av = load i64, ptr %i.v, align 8, !tbaa !25
   %i.aw = icmp eq i64 %i.au, %i.av
-  br i1 %i.aw, label %bb.i, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373
+  br i1 %i.aw, label %bb.i, label %._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373_crit_edge
+
+._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373_crit_edge: ; preds = %bb.h
+  %.pre572 = load ptr, ptr %i.ab, align 8, !tbaa !24, !noalias !232
+  br label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373
 
 bb.i:                                             ; preds = %bb.h
   %i.ax = icmp eq i64 %i.au, 0
@@ -669,7 +674,7 @@ bb.i:                                             ; preds = %bb.h
 
 _ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit: ; preds = %bb.i
   %i.ay = load ptr, ptr %3, align 8, !tbaa !24
-  %i.az = load ptr, ptr %i.ab, align 8, !tbaa !24
+  %i.az = load ptr, ptr %i.ab, align 8, !tbaa !24 ; 2 uses
   %bcmp.i67 = call i32 @bcmp(ptr %i.az, ptr %i.ay, i64 %i.au)
   %i.ba = icmp eq i32 %bcmp.i67, 0
   br i1 %i.ba, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread, label %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373
@@ -684,11 +689,11 @@ bb.j:                                             ; preds = %_ZSteqIcSt11char_tr
           cleanup
   br label %bb.ao
 
-_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373: ; preds = %bb.h, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
+_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373: ; preds = %._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373_crit_edge, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit
+  %27 = phi ptr [ %.pre572, %._ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit.thread373_crit_edge ], [ %i.az, %_ZSteqIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EESA_.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #26
   call void @llvm.lifetime.start.p0(ptr nonnull %14) #26
   call void @llvm.experimental.noalias.scope.decl(metadata !232)
-  %27 = load ptr, ptr %i.ab, align 8, !tbaa !24, !noalias !232
   store ptr %i.w, ptr %14, align 8, !tbaa !28, !alias.scope !233
   store i64 0, ptr %i.x, align 8, !tbaa !25, !alias.scope !233
   store i8 0, ptr %i.w, align 8, !tbaa !26, !alias.scope !233

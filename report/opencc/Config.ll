@@ -205,13 +205,13 @@ bb.q:                                             ; preds = %bb.p
   store ptr %i.ds, ptr %i.dn, align 8, !tbaa !60
   store i32 4, ptr %2, align 8, !tbaa !60
   %i.dt = load i16, ptr %i.db, align 2, !tbaa !60
-  %i.du = and i16 %i.dt, 4096
+  %i.du = and i16 %i.dt, 4096                     ; 2 uses
   %.not.i.i = icmp eq i16 %i.du, 0                ; 2 uses
   %i.dv = getelementptr inbounds nuw i8, ptr %.sroa.062.0, i64 29 ; 2 uses
   %i.dw = load i8, ptr %i.dv, align 1
   %i.dx = sext i8 %i.dw to i32
-  %i.dy = sub nsw i32 13, %i.dx
-  %i.dz = load i32, ptr %i.da, align 8
+  %i.dy = sub nsw i32 13, %i.dx                   ; 2 uses
+  %i.dz = load i32, ptr %i.da, align 8            ; 2 uses
   %i.ea = select i1 %.not.i.i, i32 %i.dz, i32 %i.dy
   %i.eb = load i32, ptr @_ZZN9rapidjson21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES5_E17GetOpenApiVersionERKS7_E3len, align 4, !tbaa !75 ; 3 uses
   %i.ec = icmp ugt i32 %i.ea, %i.eb
@@ -244,11 +244,20 @@ bb.q:                                             ; preds = %bb.p
   br i1 %i.es, label %bb.r, label %.critedge..critedge.thread_crit_edge
 
 .critedge..critedge.thread_crit_edge:             ; preds = %.critedge
+  %.pre = load i16, ptr %i.db, align 2, !tbaa !60
+  %.pre73 = load i8, ptr %i.dv, align 1
+  %.pre74 = load i32, ptr %i.da, align 8
   %.pre.a = load i32, ptr @_ZZN9rapidjson21GenericSchemaDocumentINS_12GenericValueINS_4UTF8IcEENS_19MemoryPoolAllocatorINS_12CrtAllocatorEEEEES5_E17GetOpenApiVersionERKS7_E3len, align 4, !tbaa !75
+  %.pre78 = and i16 %.pre, 4096
+  %.pre80 = sext i8 %.pre73 to i32
+  %.pre82 = sub nsw i32 13, %.pre80
   br label %.critedge.thread
 
 .critedge.thread:                                 ; preds = %.critedge..critedge.thread_crit_edge, %bb.q
+  %.pre-phi83 = phi i32 [ %.pre82, %.critedge..critedge.thread_crit_edge ], [ %i.dy, %bb.q ]
+  %.pre-phi79 = phi i16 [ %.pre78, %.critedge..critedge.thread_crit_edge ], [ %i.du, %bb.q ]
   %i.et = phi i32 [ %.pre.a, %.critedge..critedge.thread_crit_edge ], [ %i.eb, %bb.q ] ; 2 uses
+  %6 = phi i32 [ %.pre74, %.critedge..critedge.thread_crit_edge ], [ %i.dz, %bb.q ]
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #33
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %4, i8 0, i64 16, i1 false)
   %i.eu = getelementptr inbounds nuw i8, ptr %4, i64 14
@@ -261,14 +270,8 @@ bb.q:                                             ; preds = %bb.p
   %i.fa = inttoptr i64 %i.ez to ptr
   store ptr %i.fa, ptr %i.ev, align 8, !tbaa !60
   store i32 4, ptr %4, align 8, !tbaa !60
-  %6 = load i16, ptr %i.db, align 2, !tbaa !60
-  %7 = and i16 %6, 4096
-  %.not.i.i53 = icmp eq i16 %7, 0                 ; 2 uses
-  %8 = load i8, ptr %i.dv, align 1
-  %9 = sext i8 %8 to i32
-  %10 = sub nsw i32 13, %9
-  %11 = load i32, ptr %i.da, align 8
-  %i.fb = select i1 %.not.i.i53, i32 %11, i32 %10
+  %.not.i.i53 = icmp eq i16 %.pre-phi79, 0        ; 2 uses
+  %i.fb = select i1 %.not.i.i53, i32 %6, i32 %.pre-phi83
   %i.fc = icmp ugt i32 %i.fb, %i.et
   br i1 %i.fc, label %.critedge36, label %.critedge36.thread
 

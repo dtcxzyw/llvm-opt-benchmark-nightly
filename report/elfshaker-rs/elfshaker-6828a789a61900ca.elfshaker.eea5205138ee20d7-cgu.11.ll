@@ -204,13 +204,14 @@ _RNCNCINvNtNtCskuiImRAV2ip_9elfshaker4repo4pack13extract_filesRRNtNtCsaL1QbXo9JQ
 .loopexit.loopexit.i:                             ; preds = %.noexc108.i
   %.sroa.48.0..sroa_idx.i104.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.sroa.6145.8.copyload.pre.i = load i64, ptr %.sroa.48.0..sroa_idx.i104.phi.trans.insert.i, align 8, !noalias !144
+  %.sroa.10146.8..sroa.48.0..sroa_idx.i104.sroa_idx.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
+  %.sroa.10146.8.copyload.pre.i = load i32, ptr %.sroa.10146.8..sroa.48.0..sroa_idx.i104.sroa_idx.phi.trans.insert.i, align 8, !noalias !144
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %.loopexit.loopexit.i, %_RNCNCINvNtNtCskuiImRAV2ip_9elfshaker4repo4pack13extract_filesRRNtNtCsaL1QbXo9JQH_3std4path4PathEs_0s1_0Ba_.exit.thread12.i.i
+  %.sroa.10146.8.copyload.i = phi i32 [ undef, %_RNCNCINvNtNtCskuiImRAV2ip_9elfshaker4repo4pack13extract_filesRRNtNtCsaL1QbXo9JQH_3std4path4PathEs_0s1_0Ba_.exit.thread12.i.i ], [ %.sroa.10146.8.copyload.pre.i, %.loopexit.loopexit.i ]
   %.sroa.6145.8.copyload.i = phi i64 [ %i.cu, %_RNCNCINvNtNtCskuiImRAV2ip_9elfshaker4repo4pack13extract_filesRRNtNtCsaL1QbXo9JQH_3std4path4PathEs_0s1_0Ba_.exit.thread12.i.i ], [ %.sroa.6145.8.copyload.pre.i, %.loopexit.loopexit.i ]
   %i.df = phi i64 [ -9223372036854775808, %_RNCNCINvNtNtCskuiImRAV2ip_9elfshaker4repo4pack13extract_filesRRNtNtCsaL1QbXo9JQH_3std4path4PathEs_0s1_0Ba_.exit.thread12.i.i ], [ %.pr.i.i, %.loopexit.loopexit.i ]
-  %.sroa.10146.8..sroa.48.0..sroa_idx.i104.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 16
-  %.sroa.10146.8.copyload.i = load i32, ptr %.sroa.10146.8..sroa.48.0..sroa_idx.i104.sroa_idx.i, align 8, !noalias !144
   %.sroa.13147.8..sroa.48.0..sroa_idx.i104.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 20
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(36) %.sroa.17, ptr noundef nonnull align 4 dereferenceable(36) %.sroa.13147.8..sroa.48.0..sroa_idx.i104.sroa_idx.i, i64 36, i1 false), !noalias !140
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !141

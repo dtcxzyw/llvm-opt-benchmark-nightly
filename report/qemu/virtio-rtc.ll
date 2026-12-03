@@ -202,19 +202,20 @@ bb.w:                                             ; preds = %bb.v
 iov_to_buf.exit64.thread:                         ; preds = %bb.w
   %i.be = load ptr, ptr %i.ba, align 8
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(16) %6, ptr noundef nonnull align 1 dereferenceable(16) %i.be, i64 noundef range(i64 8, 17) 16, i1 noundef false) #5
+  %.pre111 = load i32, ptr %i.l, align 8
   br label %bb.ab
 
 iov_to_buf.exit64:                                ; preds = %bb.v, %bb.w
   %i.bf = call i64 @iov_to_buf_full(ptr noundef %i.ba, i32 noundef %i.bb, i64 noundef 0, ptr noundef nonnull %6, i64 noundef 16) #5
   %.not47 = icmp eq i64 %i.bf, 16
+  %.pre112 = load i32, ptr %i.l, align 8          ; 3 uses
   br i1 %.not47, label %bb.ab, label %bb.x
 
 bb.x:                                             ; preds = %iov_to_buf.exit64
   store i8 4, ptr %7, align 8
   %i.bg = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   %i.bh = load ptr, ptr %i.bg, align 8            ; 3 uses
-  %11 = load i32, ptr %i.l, align 8               ; 2 uses
-  %.not99 = icmp eq i32 %11, 0
+  %.not99 = icmp eq i32 %.pre112, 0
   br i1 %.not99, label %bb.aa, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
@@ -230,18 +231,18 @@ bb.z:                                             ; preds = %bb.y
   br label %iov_from_buf.exit67
 
 bb.aa:                                            ; preds = %bb.y, %bb.x
-  %i.bm = call i64 @iov_from_buf_full(ptr noundef %i.bh, i32 noundef %11, i64 noundef 0, ptr noundef nonnull %7, i64 noundef 8) #5
+  %i.bm = call i64 @iov_from_buf_full(ptr noundef %i.bh, i32 noundef %.pre112, i64 noundef 0, ptr noundef nonnull %7, i64 noundef 8) #5
   br label %iov_from_buf.exit67
 
 bb.ab:                                            ; preds = %iov_to_buf.exit64.thread, %iov_to_buf.exit64
+  %11 = phi i32 [ %.pre111, %iov_to_buf.exit64.thread ], [ %.pre112, %iov_to_buf.exit64 ] ; 2 uses
   %i.bn = load i16, ptr %i.d, align 2
   %.not48 = icmp eq i16 %i.bn, 0
   %. = select i1 %.not48, i8 0, i8 3
   store i8 %., ptr %7, align 8
   %i.bo = getelementptr inbounds nuw i8, ptr %i.h, i64 40
   %i.bp = load ptr, ptr %i.bo, align 8            ; 3 uses
-  %12 = load i32, ptr %i.l, align 8               ; 2 uses
-  %.not100 = icmp eq i32 %12, 0
+  %.not100 = icmp eq i32 %11, 0
   br i1 %.not100, label %bb.ae, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
@@ -256,7 +257,7 @@ bb.ad:                                            ; preds = %bb.ac
   br label %iov_from_buf.exit67
 
 bb.ae:                                            ; preds = %bb.ac, %bb.ab
-  %i.bt = call i64 @iov_from_buf_full(ptr noundef %i.bp, i32 noundef %12, i64 noundef 0, ptr noundef nonnull %7, i64 noundef 16) #5
+  %i.bt = call i64 @iov_from_buf_full(ptr noundef %i.bp, i32 noundef %11, i64 noundef 0, ptr noundef nonnull %7, i64 noundef 16) #5
   br label %iov_from_buf.exit67
 
 iov_from_buf.exit67:                              ; preds = %bb.ae, %bb.ad, %bb.aa, %bb.z

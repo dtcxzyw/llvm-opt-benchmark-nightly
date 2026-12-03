@@ -204,17 +204,18 @@ bb.q:                                             ; preds = %.noexc52
 bb.r:                                             ; preds = %bb.q
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !417
   %.pre.pre.i = load ptr, ptr %.phi.trans.insert.phi.trans.insert.i, align 16, !noalias !414 ; 3 uses
+  %.sroa.5.0.copyload.pre.pre.i = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !414 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !417
   %.not.i50 = icmp eq ptr %.pre.pre.i, null
-  %.sroa.5.0.copyload.i = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !414, !nonnull !5 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !414
   call void @llvm.lifetime.start.p0(ptr nonnull %i.g)
   br i1 %.not.i50, label %.loopexit83, label %bb.s, !prof !419
 
 bb.s:                                             ; preds = %bb.r
+  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.5.0.copyload.pre.pre.i) ]
   store ptr %.pre.pre.i, ptr %i.g, align 8
-  store ptr %.sroa.5.0.copyload.i, ptr %i.q, align 8
-  %i.br = getelementptr inbounds nuw i8, ptr %.sroa.5.0.copyload.i, i64 16
+  store ptr %.sroa.5.0.copyload.pre.pre.i, ptr %i.q, align 8
+  %i.br = getelementptr inbounds nuw i8, ptr %.sroa.5.0.copyload.pre.pre.i, i64 16
   store atomic i8 1, ptr %i.br seq_cst, align 1, !noalias !420
   %i.bs = getelementptr inbounds nuw i8, ptr %.pre.pre.i, i64 16
   invoke void @_RNvMs5_NtNtCs2awuzAz5vY4_5tokio4sync6notifyNtB5_6Notify14notify_waiters(ptr noundef nonnull align 8 %i.bs)

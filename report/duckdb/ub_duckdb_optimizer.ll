@@ -205,7 +205,7 @@ bb.hz:                                            ; preds = %.body366
 bb.ia:                                            ; preds = %._crit_edge2615
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ax) #33
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aw) #33
-  %i.aub = load ptr, ptr %i.lz, align 8, !tbaa !870
+  %i.aub = load ptr, ptr %i.lz, align 8, !tbaa !870 ; 2 uses
   %i.auc = load ptr, ptr %i.ly, align 8, !tbaa !879 ; 2 uses
   %.not2659 = icmp eq ptr %i.aub, %i.auc
   br i1 %.not2659, label %._crit_edge2621, label %.lr.ph2620
@@ -255,9 +255,9 @@ bb.ib:                                            ; preds = %._crit_edge2615
 bb.ic:                                            ; preds = %_ZN6duckdb10unique_ptrINS_15LogicalOperatorESt14default_deleteIS1_ELb1EEaSEOS4_.exit569
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ah)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ai)
-  store i64 %50, ptr %i.ah, align 8, !tbaa !588
+  store i64 %53, ptr %i.ah, align 8, !tbaa !588
   store i64 %i.aug, ptr %i.ai, align 8, !tbaa !588
-  %exitcond3458.not = icmp eq i64 %50, %i.aug
+  %exitcond3458.not = icmp eq i64 %53, %i.aug
   br i1 %exitcond3458.not, label %.noexc.i962, label %.lr.ph5456, !prof !901, !llvm.loop !2339
 
 .noexc.i962:                                      ; preds = %.lr.ph2620, %bb.ic
@@ -319,8 +319,9 @@ bb.ih:                                            ; preds = %bb.ie
   unreachable
 
 .lr.ph5456:                                       ; preds = %.lr.ph2620, %bb.ic
-  %.026185455 = phi i64 [ %50, %bb.ic ], [ 0, %.lr.ph2620 ] ; 3 uses
-  %i.ava = phi ptr [ %52, %bb.ic ], [ %i.auc, %.lr.ph2620 ]
+  %.026185455 = phi i64 [ %53, %bb.ic ], [ 0, %.lr.ph2620 ] ; 3 uses
+  %50 = phi ptr [ %52, %bb.ic ], [ %i.aub, %.lr.ph2620 ]
+  %i.ava = phi ptr [ %51, %bb.ic ], [ %i.auc, %.lr.ph2620 ] ; 2 uses
   %i.avb = getelementptr inbounds nuw [40 x i8], ptr %i.ava, i64 %.026185455
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ah)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ai)
@@ -338,17 +339,19 @@ _ZNKSt14default_deleteIN6duckdb15LogicalOperatorEEclEPS1_.exit.i.i.i.i.i568: ; p
   %i.avh = getelementptr inbounds nuw i8, ptr %i.avg, i64 8
   %i.avi = load ptr, ptr %i.avh, align 8
   call void %i.avi(ptr noundef nonnull align 8 dead_on_return(97) dereferenceable(97) %i.avf) #33, !inline_history !12
+  %.pre3476 = load ptr, ptr %i.lz, align 8, !tbaa !870
+  %.pre3477 = load ptr, ptr %i.ly, align 8, !tbaa !879
   br label %_ZN6duckdb10unique_ptrINS_15LogicalOperatorESt14default_deleteIS1_ELb1EEaSEOS4_.exit569
 
 _ZN6duckdb10unique_ptrINS_15LogicalOperatorESt14default_deleteIS1_ELb1EEaSEOS4_.exit569: ; preds = %.lr.ph5456, %_ZNKSt14default_deleteIN6duckdb15LogicalOperatorEEclEPS1_.exit.i.i.i.i.i568
-  %50 = add nuw i64 %.026185455, 1                ; 4 uses
-  %51 = load ptr, ptr %i.lz, align 8, !tbaa !870
-  %52 = load ptr, ptr %i.ly, align 8, !tbaa !879  ; 2 uses
-  %i.avj = ptrtoint ptr %51 to i64
-  %i.avk = ptrtoint ptr %52 to i64
+  %51 = phi ptr [ %i.ava, %.lr.ph5456 ], [ %.pre3477, %_ZNKSt14default_deleteIN6duckdb15LogicalOperatorEEclEPS1_.exit.i.i.i.i.i568 ] ; 2 uses
+  %52 = phi ptr [ %50, %.lr.ph5456 ], [ %.pre3476, %_ZNKSt14default_deleteIN6duckdb15LogicalOperatorEEclEPS1_.exit.i.i.i.i.i568 ] ; 2 uses
+  %53 = add nuw i64 %.026185455, 1                ; 4 uses
+  %i.avj = ptrtoint ptr %52 to i64
+  %i.avk = ptrtoint ptr %51 to i64
   %i.avl = sub i64 %i.avj, %i.avk
   %i.avm = sdiv exact i64 %i.avl, 40
-  %i.avn = icmp ult i64 %50, %i.avm
+  %i.avn = icmp ult i64 %53, %i.avm
   br i1 %i.avn, label %bb.ic, label %._crit_edge2621, !llvm.loop !2339
 
 bb.ii:                                            ; preds = %_ZNSt10unique_ptrIN6duckdb15LogicalOperatorESt14default_deleteIS1_EED2Ev.exit547

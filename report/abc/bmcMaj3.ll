@@ -205,6 +205,8 @@ bb.u:                                             ; preds = %bb.s
   br label %bb.ac
 
 .lr.ph.i41:                                       ; preds = %bb.u, %Abc_TtMaj.exit.i
+  %8 = phi i32 [ %10, %Abc_TtMaj.exit.i ], [ undef, %bb.u ]
+  %9 = phi i32 [ %11, %Abc_TtMaj.exit.i ], [ undef, %bb.u ]
   %i.du = phi i32 [ %i.ez, %Abc_TtMaj.exit.i ], [ undef, %bb.u ]
   %.04465.i = phi i32 [ %i.hx, %Abc_TtMaj.exit.i ], [ %i.dm, %bb.u ] ; 4 uses
   store i32 0, ptr %i.ad, align 8, !tbaa !30
@@ -281,9 +283,13 @@ bb.ab:                                            ; preds = %bb.aa, %bb.z, %bb.x
 
 Maj3_ManFindFanin.exit.loopexit.i:                ; preds = %bb.ab
   %.pre.i50 = load i32, ptr %i.b, align 4, !tbaa !30
+  %.pre73.i = load i32, ptr %i.aj, align 4, !tbaa !30
+  %.pre75.i = load i32, ptr %i.ak, align 4, !tbaa !30
   br label %Maj3_ManFindFanin.exit.i42
 
 Maj3_ManFindFanin.exit.i42:                       ; preds = %Maj3_ManFindFanin.exit.loopexit.i, %.lr.ph.i41
+  %10 = phi i32 [ %.pre75.i, %Maj3_ManFindFanin.exit.loopexit.i ], [ %8, %.lr.ph.i41 ] ; 2 uses
+  %11 = phi i32 [ %.pre73.i, %Maj3_ManFindFanin.exit.loopexit.i ], [ %9, %.lr.ph.i41 ] ; 2 uses
   %i.ez = phi i32 [ %.pre.i50, %Maj3_ManFindFanin.exit.loopexit.i ], [ %i.du, %.lr.ph.i41 ] ; 2 uses
   %.val55.i = load i32, ptr %i.s, align 4, !tbaa !16 ; 7 uses
   %.val56.i = load ptr, ptr %i.w, align 8, !tbaa !23
@@ -292,12 +298,10 @@ Maj3_ManFindFanin.exit.i42:                       ; preds = %Maj3_ManFindFanin.e
   %i.fb = mul i32 %.val55.i, %i.ez
   %i.fc = sext i32 %i.fb to i64                   ; 2 uses
   %i.fd = getelementptr inbounds [8 x i8], ptr %.val56.val.i, i64 %i.fc ; 4 uses
-  %8 = load i32, ptr %i.aj, align 4, !tbaa !30
-  %i.fe = mul i32 %8, %.val55.i
+  %i.fe = mul i32 %.val55.i, %11
   %i.ff = sext i32 %i.fe to i64                   ; 2 uses
   %i.fg = getelementptr inbounds [8 x i8], ptr %.val56.val.i, i64 %i.ff ; 4 uses
-  %9 = load i32, ptr %i.ak, align 4, !tbaa !30
-  %i.fh = mul i32 %9, %.val55.i
+  %i.fh = mul i32 %.val55.i, %10
   %i.fi = sext i32 %i.fh to i64                   ; 2 uses
   %i.fj = getelementptr inbounds [8 x i8], ptr %.val56.val.i, i64 %i.fi ; 4 uses
   %i.fk = mul i32 %.val55.i, %.04465.i

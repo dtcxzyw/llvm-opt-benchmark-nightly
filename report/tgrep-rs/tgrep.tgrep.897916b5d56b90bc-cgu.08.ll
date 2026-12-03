@@ -204,17 +204,18 @@ _RINvMNtCsf3Ta7LF998c_4core5sliceSj16binary_search_byNCNvB2_13binary_search0ECsb
 ._crit_edge.loopexit:                             ; preds = %.loopexit
   %.pre149 = load ptr, ptr %i.f, align 8
   %.pre150 = load i64, ptr %i.g, align 8
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.f, i64 8
+  %.pre151 = load i64, ptr %.phi.trans.insert, align 8
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
+  %4 = phi i64 [ %.pre151, %._crit_edge.loopexit ], [ undef, %bb.a ]
   %i.ai = phi i64 [ %.pre150, %._crit_edge.loopexit ], [ 0, %bb.a ]
   %i.aj = phi ptr [ %.pre149, %._crit_edge.loopexit ], [ null, %bb.a ] ; 3 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.f, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   %.not = icmp ne ptr %i.aj, null                 ; 3 uses
-  %5 = load i64, ptr %4, align 8
   %.sroa.08.sroa.0.0 = zext i1 %.not to i64       ; 2 uses
-  %.sroa.08.sroa.5.sroa.6.0 = select i1 %.not, i64 %5, i64 undef ; 2 uses
+  %.sroa.08.sroa.5.sroa.6.0 = select i1 %.not, i64 %4, i64 undef ; 2 uses
   %.sroa.59.0 = select i1 %.not, i64 %i.ai, i64 0
   store i64 %.sroa.08.sroa.0.0, ptr %i.d, align 8
   %.sroa.08.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8

@@ -205,13 +205,14 @@ bb.e:                                             ; preds = %.lr.ph, %.backedge
 ._crit_edge.loopexit:                             ; preds = %.backedge
   %.pre = load ptr, ptr %i.ag, align 8
   %.pre259 = load i64, ptr %i.ao, align 8
+  %.pre260 = load i64, ptr %i.an, align 8
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.d
+  %2 = phi i64 [ %.pre260, %._crit_edge.loopexit ], [ undef, %bb.d ]
   %i.bf = phi i64 [ %.pre259, %._crit_edge.loopexit ], [ 0, %bb.d ]
   %i.bg = phi ptr [ %.pre, %._crit_edge.loopexit ], [ null, %bb.d ] ; 3 uses
   %.not120 = icmp ne ptr %i.bg, null              ; 3 uses
-  %2 = load i64, ptr %i.an, align 8
   %.sroa.04.sroa.5.sroa.6.0 = select i1 %.not120, i64 %2, i64 undef ; 2 uses
   %.sroa.04.sroa.0.0 = zext i1 %.not120 to i64    ; 2 uses
   %.sroa.5.0 = select i1 %.not120, i64 %i.bf, i64 0
@@ -614,13 +615,14 @@ bb.i:                                             ; preds = %bb.h
 ._crit_edge.loopexit:                             ; preds = %.thread207
   %.pre = load ptr, ptr %i.ab, align 8
   %.pre305 = load i64, ptr %i.ai, align 8
+  %.pre306 = load i64, ptr %i.ah, align 8
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.d
+  %2 = phi i64 [ %.pre306, %._crit_edge.loopexit ], [ undef, %bb.d ]
   %i.bk = phi i64 [ %.pre305, %._crit_edge.loopexit ], [ 0, %bb.d ]
   %i.bl = phi ptr [ %.pre, %._crit_edge.loopexit ], [ null, %bb.d ] ; 3 uses
   %.not86 = icmp ne ptr %i.bl, null               ; 3 uses
-  %2 = load i64, ptr %i.ah, align 8
   %.sroa.08.sroa.6.0 = zext i1 %.not86 to i64     ; 2 uses
   %.sroa.08.sroa.5.sroa.6.0 = select i1 %.not86, i64 %2, i64 undef ; 2 uses
   %.sroa.5.0 = select i1 %.not86, i64 %i.bk, i64 0

@@ -205,9 +205,9 @@ bb.a:
   %i.b = alloca [48 x i8], align 8                ; 10 uses
   %.sroa.13 = alloca [16 x i8], align 8           ; 5 uses
   %.sroa.14136 = alloca [16 x i8], align 8        ; 3 uses
-  %.sroa.10118.sroa.9 = alloca [16 x i8], align 8 ; 4 uses
-  %.sroa.4.sroa.6 = alloca [16 x i8], align 8     ; 2 uses
-  %i.c = alloca [64 x i8], align 8                ; 12 uses
+  %.sroa.10118.sroa.9 = alloca [16 x i8], align 8 ; 5 uses
+  %.sroa.4.sroa.6 = alloca [16 x i8], align 8     ; 3 uses
+  %i.c = alloca [64 x i8], align 8                ; 13 uses
   %i.d = alloca [32 x i8], align 8                ; 5 uses
   %i.e = alloca [32 x i8], align 8                ; 5 uses
   %i.f = alloca [8 x i8], align 8                 ; 8 uses
@@ -610,8 +610,8 @@ bb.at:                                            ; preds = %bb.ar
   %i.ct = getelementptr inbounds nuw i8, ptr %i.b, i64 40
   %.sroa.7116.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 3 uses
   %.sroa.10118.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 16 ; 2 uses
-  %.sroa.10118.sroa.9.0..sroa.10118.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 2 uses
-  %.sroa.10118.sroa.10.0..sroa.10118.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 48
+  %.sroa.10118.sroa.9.0..sroa.10118.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 32 ; 3 uses
+  %.sroa.10118.sroa.10.0..sroa.10118.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 48 ; 2 uses
   br label %bb.av
 
 ._crit_edge:                                      ; preds = %_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager17ChunkCacheElementINtNtNtB1a_10merklehash18passthrough_hasher15U64DirectHasheryEE3getyECsjHtSR7YjKD4_8xet_data.exit.thread, %bb.at
@@ -863,7 +863,10 @@ bb.bq:                                            ; preds = %bb.bp
 .thread159:                                       ; preds = %bb.bp
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.0.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.9.i)
-  br label %bb.bw
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10118.sroa.9, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10118.sroa.9.0..sroa.10118.0..sroa_idx.sroa_idx, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.sroa.6, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10118.sroa.10.0..sroa.10118.0..sroa_idx.sroa_idx, i64 16, i1 false)
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
+  br label %_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager17ChunkCacheElementINtNtNtB1a_10merklehash18passthrough_hasher15U64DirectHasheryEE3getyECsjHtSR7YjKD4_8xet_data.exit.thread
 
 bb.br:                                            ; preds = %bb.bq
   %i.fl = landingpad { ptr, i32 }
@@ -903,15 +906,14 @@ bb.bv:                                            ; preds = %bb.bs, %bb.bt
   %i.fp = icmp eq i64 %.pr, 2
   br i1 %i.fp, label %.loopexit174, label %bb.bw
 
-bb.bw:                                            ; preds = %.thread159, %bb.bv
-  %3 = phi i64 [ 0, %.thread159 ], [ %.pr, %bb.bv ]
+bb.bw:                                            ; preds = %bb.bv
   %.sroa.7116.0.copyload = load i64, ptr %.sroa.7116.0..sroa_idx, align 8, !alias.scope !1300
   %i.fq = load <2 x ptr>, ptr %.sroa.10118.0..sroa_idx, align 8, !alias.scope !1300
+  %3 = trunc nuw i64 %.pr to i1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10118.sroa.9, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10118.sroa.9.0..sroa.10118.0..sroa_idx.sroa_idx, i64 16, i1 false)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.4.sroa.6, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10118.sroa.10.0..sroa.10118.0..sroa_idx.sroa_idx, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
-  %4 = trunc nuw i64 %3 to i1
-  br i1 %4, label %bb.bx, label %_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager17ChunkCacheElementINtNtNtB1a_10merklehash18passthrough_hasher15U64DirectHasheryEE3getyECsjHtSR7YjKD4_8xet_data.exit.thread
+  br i1 %3, label %bb.bx, label %_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager17ChunkCacheElementINtNtNtB1a_10merklehash18passthrough_hasher15U64DirectHasheryEE3getyECsjHtSR7YjKD4_8xet_data.exit.thread
 
 bb.bx:                                            ; preds = %bb.bw
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.13, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.10118.sroa.9, i64 16, i1 false)
@@ -926,7 +928,7 @@ bb.by:                                            ; preds = %.loopexit174, %bb.b
   invoke void @_RNvXs2_NtNtNtCsUrhh0HcRih_5tokio4sync6rwlock10read_guardINtB5_15RwLockReadGuardINtNtNtCsarFSTFZzLuM_11xet_runtime5utils12rw_task_lock15RwTaskLockStateNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager15ShardBookkeeperNtNtB2u_5error9CoreErrorEENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCsjHtSR7YjKD4_8xet_data(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.h)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsarFSTFZzLuM_11xet_runtime5utils12rw_task_lock19RwTaskLockReadGuardNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager15ShardBookkeeperNtNtB1U_5error9CoreErrorEECsjHtSR7YjKD4_8xet_data.exit79 unwind label %bb.au
 
-_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager17ChunkCacheElementINtNtNtB1a_10merklehash18passthrough_hasher15U64DirectHasheryEE3getyECsjHtSR7YjKD4_8xet_data.exit.thread: ; preds = %._crit_edge.i.i.i, %bb.bw, %bb.bi
+_RINvMs2_NtNtNtCsG258MDvU3F_3std11collections4hash3mapINtB6_7HashMapyNtNtNtCs31YAwBA1AlL_19xet_core_structures14metadata_shard18shard_file_manager17ChunkCacheElementINtNtNtB1a_10merklehash18passthrough_hasher15U64DirectHasheryEE3getyECsjHtSR7YjKD4_8xet_data.exit.thread: ; preds = %._crit_edge.i.i.i, %bb.bw, %.thread159, %bb.bi
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)
   %i.fs = icmp eq ptr %i.cv, %i.cn
   br i1 %i.fs, label %._crit_edge, label %bb.av

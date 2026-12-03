@@ -204,7 +204,7 @@ bb.ao:                                            ; preds = %bb.an
   %i.dq = load ptr, ptr %14, align 8, !tbaa !685  ; 3 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %2, i64 152 ; 2 uses
   %i.ds = getelementptr inbounds nuw i8, ptr %i.dq, i64 336 ; 2 uses
-  %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !1785
+  %i.dt = load ptr, ptr %i.ds, align 8, !tbaa !1785 ; 2 uses
   %.not = icmp eq ptr %i.dt, null
   br i1 %.not, label %bb.ap, label %bb.bg
 
@@ -409,7 +409,12 @@ bb.bg:                                            ; preds = %bb.ao
   %i.fq = getelementptr inbounds nuw i8, ptr %26, i64 120
   br label %.noexc.i202
 
-._crit_edge:                                      ; preds = %_ZN6duckdb14ConstantBinderD2Ev.exit, %bb.bg
+._crit_edge.loopexit:                             ; preds = %_ZN6duckdb14ConstantBinderD2Ev.exit
+  %.pre = load ptr, ptr %i.ds, align 8, !tbaa !1785
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.bg
+  %39 = phi ptr [ %.pre, %._crit_edge.loopexit ], [ %i.dt, %bb.bg ]
   call void @llvm.lifetime.start.p0(ptr nonnull %35) #23
   %i.fr = load ptr, ptr %i.ah, align 8, !tbaa !322, !nonnull !320, !align !321
   store ptr %i.fr, ptr %35, align 8, !tbaa !1788
@@ -419,7 +424,6 @@ bb.bg:                                            ; preds = %bb.ao
   %i.fu = getelementptr inbounds nuw i8, ptr %35, i64 16
   store ptr %25, ptr %i.fu, align 8, !tbaa !1790
   call void @llvm.lifetime.start.p0(ptr nonnull %36) #23
-  %39 = load ptr, ptr %i.ds, align 8, !tbaa !1785
   invoke void %39(ptr dead_on_unwind nonnull writable sret(%"struct.duckdb::LogicalType") align 8 %36, ptr noundef nonnull align 8 dereferenceable(24) %35)
           to label %bb.cw unwind label %bb.dd
 
@@ -792,7 +796,7 @@ _ZN6duckdb14ConstantBinderD2Ev.exit:              ; preds = %_ZNSt10unique_ptrIN
   call void @llvm.lifetime.end.p0(ptr nonnull %26) #23
   %i.iy = getelementptr inbounds nuw i8, ptr %.sroa.0281.0345, i64 8 ; 2 uses
   %.not308 = icmp eq ptr %i.iy, %i.fg
-  br i1 %.not308, label %._crit_edge, label %.noexc.i202
+  br i1 %.not308, label %._crit_edge.loopexit, label %.noexc.i202
 
 bb.cs:                                            ; preds = %bb.cn, %bb.cm
   %i.iz = landingpad { ptr, i32 }

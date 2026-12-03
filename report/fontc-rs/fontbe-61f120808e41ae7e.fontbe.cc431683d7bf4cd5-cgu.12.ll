@@ -204,14 +204,15 @@ bb.a:
 
 ._crit_edge.loopexit:                             ; preds = %bb.h
   %.pre = load ptr, ptr %i.ba, align 8
+  %.pre149 = load i64, ptr %i.bh, align 8
   %.pre149.a = load i64, ptr %i.bi, align 8
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
   %i.bn = phi i64 [ %.pre149.a, %._crit_edge.loopexit ], [ 0, %bb.a ]
+  %4 = phi i64 [ %.pre149, %._crit_edge.loopexit ], [ undef, %bb.a ]
   %i.bo = phi ptr [ %.pre, %._crit_edge.loopexit ], [ null, %bb.a ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ax)
-  %4 = load i64, ptr %i.bh, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.as), !noalias !1626
   %i.bp = invoke { i64, i64 } @_RINvMs2_NtNtCs5Xr050g3D4S_3std6thread5localINtB6_8LocalKeyINtNtCsf3Ta7LF998c_4core4cell4CellTyyEEE4withNCNvMNtNtBa_4hash6randomNtB1I_11RandomState3new0B21_ECshxhuDJfZv4T_6fontbe(ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(8) @42)
           to label %.noexc unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !1626 ; 2 uses
