@@ -205,7 +205,7 @@ _ZL21stbi__mul2sizes_validii.exit12.i.i.i:        ; preds = %_ZL21stbi__mul2size
 
 _ZL17stbi__malloc_mad3iiii.exit.i:                ; preds = %_ZL21stbi__mul2sizes_validii.exit12.i.i.i, %_ZL21stbi__mul2sizes_validii.exit.thread15.i.i.i
   %i.mr = mul nuw nsw i32 %i.ml, %i.mi
-  %9 = sext i32 %i.mr to i64
+  %9 = zext nneg i32 %i.mr to i64
   %i.ms = tail call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %9) #37 ; 29 uses
   %.not369.i = icmp eq ptr %i.ms, null
   br i1 %.not369.i, label %_ZL17stbi__malloc_mad3iiii.exit.thread.i, label %bb.cr
@@ -608,8 +608,8 @@ _ZL21stbi__mad3sizes_validiiii.exit.i.i.i:        ; preds = %_ZL21stbi__mul2size
   br i1 %.not9.i.i.i, label %_ZL17stbi__malloc_mad3iiii.exit.thread.i.i, label %_ZL17stbi__malloc_mad3iiii.exit.i.i
 
 _ZL17stbi__malloc_mad3iiii.exit.i.i:              ; preds = %_ZL21stbi__mad3sizes_validiiii.exit.i.i.i
-  %i.cbz = add nsw i32 %i.cby, 1
-  %10 = sext i32 %i.cbz to i64
+  %i.cbz = add nuw nsw i32 %i.cby, 1
+  %10 = zext nneg i32 %i.cbz to i64
   %i.cca = call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %10) #37 ; 4 uses
   %.not286.i.i = icmp eq ptr %i.cca, null
   br i1 %.not286.i.i, label %_ZL17stbi__malloc_mad3iiii.exit.thread.i.i, label %.preheader364.i.i
@@ -1012,8 +1012,8 @@ _ZL21stbi__mul2sizes_validii.exit21.i.i.i:        ; preds = %_ZL21stbi__mul2size
   br i1 %.not38.i.i.i, label %_ZL17stbi__malloc_mad4iiiii.exit.thread.i, label %_ZL17stbi__malloc_mad4iiiii.exit.i
 
 _ZL17stbi__malloc_mad4iiiii.exit.i:               ; preds = %_ZL21stbi__mul2sizes_validii.exit21.i.i.i, %_ZL21stbi__mul2sizes_validii.exit18.thread29.i.i.i
-  %i.cro = mul i32 %i.cqz, %i.crh                 ; 3 uses
-  %11 = sext i32 %i.cro to i64                    ; 3 uses
+  %i.cro = mul i32 %i.cqz, %i.crh                 ; 4 uses
+  %11 = zext nneg i32 %i.cro to i64
   %i.crp = tail call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %11) #37 ; 9 uses
   %.not55.i = icmp eq ptr %i.crp, null
   br i1 %.not55.i, label %_ZL17stbi__malloc_mad4iiiii.exit.thread.i, label %bb.rb
@@ -1045,12 +1045,13 @@ bb.rc:                                            ; preds = %bb.rb
 .thread.i.i76:                                    ; preds = %bb.rc, %..thread_crit_edge.i.i
   %i.cry = phi ptr [ %.pre35.i.i, %..thread_crit_edge.i.i ], [ %i.crr, %bb.rc ]
   %i.crz = phi ptr [ %.pre.i.i77, %..thread_crit_edge.i.i ], [ %i.crs, %bb.rc ] ; 2 uses
-  %i.csa = getelementptr inbounds i8, ptr %i.crz, i64 %11 ; 2 uses
+  %12 = sext i32 %i.cro to i64                    ; 2 uses
+  %i.csa = getelementptr inbounds i8, ptr %i.crz, i64 %12 ; 2 uses
   %.not32.i.i = icmp ugt ptr %i.csa, %i.cry
   br i1 %.not32.i.i, label %_ZL10stbi__getnP13stbi__contextPhi.exit.thread.i, label %_ZL10stbi__getnP13stbi__contextPhi.exit.thread65.i
 
 _ZL10stbi__getnP13stbi__contextPhi.exit.thread65.i: ; preds = %.thread.i.i76
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.crp, ptr align 1 %i.crz, i64 %11, i1 false)
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.crp, ptr align 1 %i.crz, i64 %12, i1 false)
   store ptr %i.csa, ptr %i.g, align 8, !tbaa !33
   br label %bb.rd
 
@@ -1453,13 +1454,13 @@ _ZL21stbi__mul2sizes_validii.exit12.i.i.i:        ; preds = %bb.fk
 
 _ZL17stbi__malloc_mad3iiii.exit.i:                ; preds = %_ZL21stbi__mul2sizes_validii.exit12.i.i.i, %bb.fk
   %i.tl = mul nuw nsw i32 %i.th, %i.sz
-  %4 = sext i32 %i.tl to i64
+  %4 = zext nneg i32 %i.tl to i64
   %i.tm = call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %4) #37 ; 4 uses
   %.not92.i = icmp eq ptr %i.tm, null
   br i1 %.not92.i, label %_ZL17stbi__malloc_mad3iiii.exit.thread.i, label %.preheader100.i
 
 .preheader100.i:                                  ; preds = %_ZL17stbi__malloc_mad3iiii.exit.i
-  %5 = sext i32 %i.sz to i64                      ; 9 uses
+  %5 = zext nneg i32 %i.sz to i64                 ; 9 uses
   br label %bb.fl
 
 _ZL17stbi__malloc_mad3iiii.exit.thread.i:         ; preds = %_ZL17stbi__malloc_mad3iiii.exit.i, %_ZL21stbi__mul2sizes_validii.exit12.i.i.i, %_ZL21stbi__mul2sizes_validii.exit.thread15.i.i.i, %_ZL21stbi__mul2sizes_validii.exit.i.i.i, %bb.fi
@@ -1554,7 +1555,7 @@ bb.fm:                                            ; preds = %bb.fl
   %i.vk = getelementptr inbounds i8, ptr %i.vf, i64 %i.vj
   %i.vl = add nuw nsw i64 %indvars.iv.i349, %i.vg
   %i.vm = mul nuw nsw i64 %i.vl, %5
-  %i.vn = getelementptr inbounds i8, ptr %.pre.i348, i64 %i.vm
+  %i.vn = getelementptr inbounds nuw i8, ptr %.pre.i348, i64 %i.vm
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.vk, ptr align 1 %i.vn, i64 %5, i1 false)
   %indvars.iv.next.i350 = or disjoint i64 %indvars.iv.i349, 1 ; 2 uses
   %i.vo = mul nsw i64 %indvars.iv.next.i350, %i.uw
@@ -1563,7 +1564,7 @@ bb.fm:                                            ; preds = %bb.fl
   %i.vr = getelementptr inbounds i8, ptr %i.vf, i64 %i.vq
   %i.vs = add nuw nsw i64 %indvars.iv.next.i350, %i.vg
   %i.vt = mul nuw nsw i64 %i.vs, %5
-  %i.vu = getelementptr inbounds i8, ptr %.pre.i348, i64 %i.vt
+  %i.vu = getelementptr inbounds nuw i8, ptr %.pre.i348, i64 %i.vt
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.vr, ptr align 1 %i.vu, i64 %5, i1 false)
   %indvars.iv.next.i350.1 = add nuw nsw i64 %indvars.iv.i349, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
@@ -1582,7 +1583,7 @@ bb.fm:                                            ; preds = %bb.fl
   %i.vy = getelementptr inbounds i8, ptr %i.vf, i64 %i.vx
   %i.vz = add nuw nsw i64 %indvars.iv.i349.epil.init, %i.vg
   %i.wa = mul nuw nsw i64 %i.vz, %5
-  %i.wb = getelementptr inbounds i8, ptr %.pre.i348, i64 %i.wa
+  %i.wb = getelementptr inbounds nuw i8, ptr %.pre.i348, i64 %i.wa
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.vy, ptr align 1 %i.wb, i64 %5, i1 false)
   br label %._crit_edge.i
 
@@ -1985,7 +1986,7 @@ _ZL21stbi__mul2sizes_validii.exit12.i.i:          ; preds = %bb.d
 
 _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %bb.d, %_ZL21stbi__mul2sizes_validii.exit12.i.i
   %i.i = mul nuw nsw i32 %i.e, %4
-  %5 = sext i32 %i.i to i64
+  %5 = zext nneg i32 %i.i to i64
   %i.j = tail call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %5) #37 ; 4 uses
   %i.k = icmp eq ptr %i.j, null
   br i1 %i.k, label %_ZL17stbi__malloc_mad3iiii.exit.thread, label %.preheader197
@@ -1997,8 +1998,8 @@ _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %bb.d, %_ZL21stbi__m
 .lr.ph258:                                        ; preds = %.preheader197
   %i.m = shl nsw i32 %1, 3
   %i.n = add nsw i32 %i.m, %2                     ; 2 uses
-  %.11167198 = add i32 %3, -1                     ; 32 uses
-  %i.o = icmp sgt i32 %.11167198, -1              ; 12 uses
+  %.11167198 = add nsw i32 %3, -1                 ; 31 uses
+  %i.o = icmp sgt i32 %3, 0                       ; 12 uses
   switch i32 %i.n, label %.critedge [
     i32 10, label %.lr.ph258.split
     i32 11, label %.lr.ph258.split
@@ -2016,10 +2017,10 @@ _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %bb.d, %_ZL21stbi__m
 
 .lr.ph258.split:                                  ; preds = %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258, %.lr.ph258
   %wide.trip.count = zext nneg i32 %4 to i64
-  %i.p = zext i32 %3 to i64                       ; 22 uses
+  %i.p = zext nneg i32 %3 to i64                  ; 22 uses
   %min.iters.check495 = icmp ult i32 %3, 8
-  %n.vec497 = and i64 %i.p, 4294967288            ; 5 uses
-  %i.q = trunc nuw i64 %n.vec497 to i32
+  %n.vec497 = and i64 %i.p, 2147483640            ; 5 uses
+  %i.q = trunc nuw nsw i64 %n.vec497 to i32
   %i.r = sub i32 %.11167198, %i.q
   %i.s = shl nuw nsw i64 %n.vec497, 1
   %i.t = shl nuw nsw i64 %n.vec497, 2
@@ -2042,8 +2043,8 @@ _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %bb.d, %_ZL21stbi__m
   %i.ae = sub i32 %.11167198, %i.ad
   %i.af = shl nsw i64 %n.vec477, 2
   %min.iters.check423 = icmp ult i32 %3, 8
-  %n.vec425 = and i64 %i.p, 4294967288            ; 5 uses
-  %i.ag = trunc nuw i64 %n.vec425 to i32
+  %n.vec425 = and i64 %i.p, 2147483640            ; 5 uses
+  %i.ag = trunc nuw nsw i64 %n.vec425 to i32
   %i.ah = sub i32 %.11167198, %i.ag
   %i.ai = shl nuw nsw i64 %n.vec425, 1
   %i.aj = mul nuw nsw i64 %n.vec425, 3
@@ -2051,24 +2052,24 @@ _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %bb.d, %_ZL21stbi__m
   %min.iters.check372 = icmp ult i32 %3, 8
   %min.iters.check374 = icmp ult i32 %3, 16
   %i.ak = and i64 %i.p, 8
-  %n.vec376 = and i64 %i.p, 4294967280            ; 6 uses
-  %i.al = trunc nuw i64 %n.vec376 to i32
+  %n.vec376 = and i64 %i.p, 2147483632            ; 6 uses
+  %i.al = trunc nuw nsw i64 %n.vec376 to i32
   %i.am = sub i32 %.11167198, %i.al
   %i.an = mul nuw nsw i64 %n.vec376, 3
   %cmp.n398 = icmp eq i64 %n.vec376, %i.p
   %min.epilog.iters.check402.not.not = icmp eq i64 %i.ak, 0
-  %n.vec405 = and i64 %i.p, 4294967288            ; 5 uses
-  %i.ao = trunc nuw i64 %n.vec405 to i32
+  %n.vec405 = and i64 %i.p, 2147483640            ; 5 uses
+  %i.ao = trunc nuw nsw i64 %n.vec405 to i32
   %i.ap = sub i32 %.11167198, %i.ao
   %i.aq = mul nuw nsw i64 %n.vec405, 3
   %cmp.n419 = icmp eq i64 %n.vec405, %i.p
   %xtraiter = and i32 %3, 1
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
-  %.6162.prol = add i32 %3, -2
+  %.6162.prol = add nsw i32 %3, -2
   %i.ar = icmp eq i32 %.11167198, 0
   %xtraiter529 = and i32 %3, 1
   %lcmp.mod530.not = icmp eq i32 %xtraiter529, 0
-  %.5161.prol = add i32 %3, -2
+  %.5161.prol = add nsw i32 %3, -2
   %i.as = icmp eq i32 %.11167198, 0
   %xtraiter531 = and i32 %3, 3                    ; 2 uses
   %lcmp.mod532.not = icmp eq i32 %xtraiter531, 0
@@ -2099,20 +2100,20 @@ _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %bb.d, %_ZL21stbi__m
   %min.iters.check = icmp ult i32 %3, 4
   %min.iters.check308 = icmp ult i32 %3, 16
   %i.bi = and i64 %i.p, 12
-  %n.vec = and i64 %i.p, 4294967280               ; 6 uses
-  %i.bj = trunc nuw i64 %n.vec to i32
+  %n.vec = and i64 %i.p, 2147483632               ; 6 uses
+  %i.bj = trunc nuw nsw i64 %n.vec to i32
   %i.bk = sub i32 %.11167198, %i.bj
   %i.bl = shl nuw nsw i64 %n.vec, 1
   %cmp.n = icmp eq i64 %n.vec, %i.p
   %min.epilog.iters.check = icmp eq i64 %i.bi, 0
-  %n.vec313 = and i64 %i.p, 4294967292            ; 5 uses
-  %i.bm = trunc nuw i64 %n.vec313 to i32
+  %n.vec313 = and i64 %i.p, 2147483644            ; 5 uses
+  %i.bm = trunc nuw nsw i64 %n.vec313 to i32
   %i.bn = sub i32 %.11167198, %i.bm
   %i.bo = shl nuw nsw i64 %n.vec313, 1
   %cmp.n320 = icmp eq i64 %n.vec313, %i.p
   %xtraiter539 = and i32 %3, 1
   %lcmp.mod540.not = icmp eq i32 %xtraiter539, 0
-  %.11167.prol = add i32 %3, -2
+  %.11167.prol = add nsw i32 %3, -2
   %i.bp = icmp eq i32 %.11167198, 0
   br label %bb.e
 
@@ -2515,7 +2516,7 @@ bb.a:
   %i.e = shl i32 %i.c, %i.d                       ; 6 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.g = load i32, ptr %i.f, align 8, !tbaa !53   ; 8 uses
-  %i.h = shl i32 %3, %i.d                         ; 12 uses
+  %i.h = shl i32 %3, %i.d                         ; 6 uses
   %i.i = shl i32 %i.g, %i.d
   %i.j = or i32 %5, %4
   %or.cond.not.i.i.i = icmp sgt i32 %i.j, -1
@@ -2552,7 +2553,7 @@ _ZL17stbi__malloc_mad3iiii.exit.thread:           ; preds = %_ZL21stbi__mul2size
 
 _ZL17stbi__malloc_mad3iiii.exit:                  ; preds = %bb.c, %_ZL21stbi__mul2sizes_validii.exit12.i.i
   %i.r = mul nuw nsw i32 %i.h, %i.m
-  %8 = sext i32 %i.r to i64
+  %8 = zext nneg i32 %i.r to i64
   %i.s = tail call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %8) #37 ; 2 uses
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 6 uses
   store ptr %i.s, ptr %i.t, align 8, !tbaa !48
@@ -2608,65 +2609,59 @@ _ZL21stbi__mad3sizes_validiiii.exit._crit_edge:   ; preds = %bb.f, %_ZL21stbi__m
   %i.aj = icmp ugt i32 %i.ae, %4
   %i.ak = sub i32 %i.c, %i.ae
   %i.al = zext i32 %i.ak to i64
-  %i.am = zext i32 %i.e to i64                    ; 7 uses
-  %i.an = sub nsw i64 0, %i.am
+  %i.am = zext i32 %i.e to i64                    ; 6 uses
+  %i.an = sub nsw i64 0, %i.am                    ; 2 uses
   %i.ao = icmp eq i32 %6, 8
   %.not606 = icmp eq i32 %i.g, %3                 ; 3 uses
-  %9 = sext i32 %i.h to i64                       ; 59 uses
-  %10 = sext i32 %i.g to i64                      ; 2 uses
+  %9 = zext nneg i32 %i.h to i64                  ; 37 uses
+  %10 = zext nneg i32 %i.g to i64                 ; 2 uses
   %i.ap = sext i32 %3 to i64
   %or.cond = select i1 %i.ai, i1 true, i1 %.not606
-  %.6567743 = add i32 %4, -1                      ; 8 uses
+  %.6567743 = add nsw i32 %4, -1                  ; 8 uses
   %.not608744 = icmp eq i32 %.6567743, 0          ; 7 uses
-  %wide.trip.count966 = zext i32 %5 to i64
-  %i.aq = add i32 %4, -2                          ; 2 uses
+  %11 = zext nneg i32 %i.h to i64                 ; 23 uses
+  %wide.trip.count966 = zext nneg i32 %5 to i64
+  %i.aq = add nsw i32 %4, -2                      ; 2 uses
   %i.ar = zext i32 %i.aq to i64                   ; 2 uses
-  %i.as = mul nsw i64 %9, %i.ar
+  %i.as = mul nuw nsw i64 %9, %i.ar
   %i.at = zext i32 %i.aq to i64                   ; 3 uses
   %i.au = add nsw i64 %i.at, -1
-  %i.av = mul i64 %i.au, %9
+  %i.av = mul nsw i64 %i.au, %9
   %i.aw = sub nsw i64 0, %9
-  %i.ax = mul nsw i64 %9, %i.at
-  %i.ay = add i32 %4, -2                          ; 2 uses
+  %i.ax = mul nuw nsw i64 %9, %i.at
+  %i.ay = add nsw i32 %4, -2                      ; 2 uses
   %i.az = zext i32 %i.ay to i64                   ; 2 uses
-  %i.ba = mul nsw i64 %9, %i.az                   ; 2 uses
-  %i.bb = sub i64 %i.ba, %i.am
+  %i.ba = mul nuw nsw i64 %9, %i.az               ; 2 uses
+  %i.bb = sub nsw i64 %i.ba, %i.am
   %i.bc = zext i32 %i.ay to i64                   ; 3 uses
   %i.bd = add nsw i64 %i.bc, -1
-  %i.be = mul i64 %i.bd, %9
+  %i.be = mul nsw i64 %i.bd, %9
   %i.bf = sub nsw i64 0, %9
-  %i.bg = mul nsw i64 %9, %i.bc                   ; 2 uses
-  %i.bh = sub i64 %i.bg, %i.am
-  %i.bi = add i32 %4, -2
+  %i.bg = mul nuw nsw i64 %9, %i.bc               ; 2 uses
+  %i.bh = sub nsw i64 %i.bg, %i.am
+  %i.bi = add nsw i32 %4, -2
   %i.bj = zext i32 %i.bi to i64                   ; 3 uses
   %i.bk = add nsw i64 %i.bj, -1
-  %i.bl = mul i64 %i.bk, %9                       ; 2 uses
+  %i.bl = mul nsw i64 %i.bk, %9                   ; 2 uses
   %i.bm = sub i64 %i.bl, %i.am
-  %i.bn = sub nsw i64 0, %9                       ; 2 uses
-  %11 = sub nsw i64 %i.bn, %i.am
-  %12 = mul nsw i64 %9, %i.bj                     ; 2 uses
-  %i.bo = sub i64 %12, %i.am
-  %i.bp = add i32 %4, -2                          ; 2 uses
+  %i.bn = sub nsw i64 %i.an, %9
+  %12 = mul nuw nsw i64 %9, %i.bj                 ; 2 uses
+  %13 = sub nsw i64 %12, %i.am
+  %i.bo = sub nsw i64 0, %9                       ; 2 uses
+  %i.bp = add nsw i32 %4, -2                      ; 2 uses
   %i.bq = zext i32 %i.bp to i64                   ; 3 uses
   %i.br = add nsw i64 %i.bq, -1
-  %i.bs = mul i64 %i.br, %9
-  %13 = sub nsw i64 0, %9                         ; 2 uses
-  %i.bt = mul nsw i64 %9, %i.bq
+  %i.bs = mul nsw i64 %i.br, %9
+  %i.bt = mul nuw nsw i64 %9, %i.bq
   %i.bu = zext i32 %i.bp to i64                   ; 3 uses
   %i.bv = add nsw i64 %i.bu, -1
-  %14 = mul i64 %i.bv, %9
-  %i.bw = mul nsw i64 %9, %i.bu
-  %stride.check1704 = icmp slt i32 %i.h, 0
-  %stride.check1641 = icmp slt i32 %i.h, 0
-  %stride.check1568 = icmp slt i32 %i.h, 0
-  %stride.check1478 = icmp slt i32 %i.h, 0
-  %stride.check1407 = icmp slt i32 %i.h, 0
-  %stride.check1348 = icmp slt i32 %i.h, 0
-  %stride.check = icmp slt i32 %i.h, 0
+  %i.bw = mul nsw i64 %i.bv, %9
+  %14 = sub nsw i64 0, %9
+  %15 = mul nuw nsw i64 %9, %i.bu
   %brmerge.not = and i1 %i.v, %i.a
   %xtraiter1798 = and i32 %4, 7                   ; 3 uses
   %i.bx = icmp ult i32 %4, 8
-  %unroll_iter = and i32 %4, -8
+  %unroll_iter = and i32 %4, 2147483640
   %lcmp.mod1799.not = icmp eq i32 %xtraiter1798, 0
   %lcmp.mod1800 = icmp ne i32 %xtraiter1798, 0
   %i.by = add i32 %i.e, -1
@@ -2802,12 +2797,12 @@ bb.v:                                             ; preds = %._crit_edge
   br i1 %.not606, label %bb.x, label %bb.w
 
 bb.w:                                             ; preds = %bb.v
-  %i.dm = getelementptr inbounds i8, ptr %.0531, i64 %10
+  %i.dm = getelementptr inbounds nuw i8, ptr %.0531, i64 %10
   store i8 -1, ptr %i.dm, align 1, !tbaa !35
   br label %bb.x
 
 bb.x:                                             ; preds = %bb.w, %bb.v
-  %i.dn = getelementptr inbounds i8, ptr %i.cg, i64 %10
+  %i.dn = getelementptr inbounds nuw i8, ptr %i.cg, i64 %10
   br label %bb.ac
 
 bb.y:                                             ; preds = %._crit_edge
@@ -2841,7 +2836,7 @@ bb.ac:                                            ; preds = %._crit_edge980, %bb
   br i1 %or.cond, label %bb.ad, label %bb.af
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.du = add i32 %.1543, -1
+  %i.du = add nsw i32 %.1543, -1
   %i.dv = mul i32 %i.du, %.1546                   ; 26 uses
   switch i8 %.0522.in, label %.loopexit712 [
     i8 0, label %bb.ae
@@ -3244,25 +3239,24 @@ bb.af:                                            ; preds = %bb.ac
 .preheader710.lr.ph:                              ; preds = %.preheader736
   %i.qu = sext i32 %.1546 to i64                  ; 3 uses
   %wide.trip.count900 = zext i32 %.1546 to i64    ; 10 uses
-  %scevgep1692 = getelementptr i8, ptr %.0531, i64 %14
+  %scevgep1692 = getelementptr i8, ptr %.0531, i64 %i.bw
   %i.qv = add nsw i64 %.sink1032, %wide.trip.count900 ; 2 uses
   %scevgep1693 = getelementptr i8, ptr %scevgep1692, i64 %i.qv
-  %scevgep1694 = getelementptr i8, ptr %.0531, i64 %13
+  %scevgep1694 = getelementptr i8, ptr %.0531, i64 %14
   %scevgep1695 = getelementptr i8, ptr %scevgep1694, i64 %.sink1032
   %i.qw = mul nsw i64 %i.bu, %i.qu
   %i.qx = getelementptr i8, ptr %.1574, i64 %i.qw
   %scevgep1696 = getelementptr i8, ptr %i.qx, i64 %wide.trip.count900
-  %scevgep1697 = getelementptr i8, ptr %.0531, i64 %i.bw
+  %scevgep1697 = getelementptr i8, ptr %.0531, i64 %15
   %scevgep1698 = getelementptr i8, ptr %scevgep1697, i64 %i.qv ; 2 uses
   %min.iters.check1699 = icmp ult i32 %.1546, 4
   %bound01701 = icmp ult ptr %i.ds, %scevgep1696
   %bound11702 = icmp ult ptr %.1574, %scevgep1698
   %found.conflict1703 = and i1 %bound01701, %bound11702
-  %15 = or i1 %found.conflict1703, %stride.check1704
   %bound01706 = icmp ult ptr %i.ds, %scevgep1693
   %bound11707 = icmp ult ptr %scevgep1695, %scevgep1698
   %found.conflict1708 = and i1 %bound01706, %bound11707
-  %conflict.rdx1709 = or i1 %15, %found.conflict1708
+  %conflict.rdx1709 = or i1 %found.conflict1703, %found.conflict1708
   %min.iters.check1711 = icmp ult i32 %.1546, 32
   %i.qy = and i64 %wide.trip.count900, 28
   %n.vec1713 = and i64 %wide.trip.count900, 2147483616 ; 4 uses
@@ -3284,7 +3278,7 @@ bb.af:                                            ; preds = %bb.ac
   %scevgep1629 = getelementptr i8, ptr %.0531, i64 %i.bs
   %i.rb = add nsw i64 %.sink1032, %wide.trip.count905 ; 2 uses
   %scevgep1630 = getelementptr i8, ptr %scevgep1629, i64 %i.rb
-  %scevgep1631 = getelementptr i8, ptr %.0531, i64 %13
+  %scevgep1631 = getelementptr i8, ptr %.0531, i64 %i.bo
   %scevgep1632 = getelementptr i8, ptr %scevgep1631, i64 %.sink1032
   %i.rc = mul nsw i64 %i.bq, %i.ra
   %i.rd = getelementptr i8, ptr %.1574, i64 %i.rc
@@ -3295,11 +3289,10 @@ bb.af:                                            ; preds = %bb.ac
   %bound01638 = icmp ult ptr %i.ds, %scevgep1633
   %bound11639 = icmp ult ptr %.1574, %scevgep1635
   %found.conflict1640 = and i1 %bound01638, %bound11639
-  %16 = or i1 %found.conflict1640, %stride.check1641
   %bound01643 = icmp ult ptr %i.ds, %scevgep1630
   %bound11644 = icmp ult ptr %scevgep1632, %scevgep1635
   %found.conflict1645 = and i1 %bound01643, %bound11644
-  %conflict.rdx1646 = or i1 %16, %found.conflict1645
+  %conflict.rdx1646 = or i1 %found.conflict1640, %found.conflict1645
   %min.iters.check1648 = icmp ult i32 %.1546, 32
   %i.re = and i64 %wide.trip.count905, 28
   %n.vec1650 = and i64 %wide.trip.count905, 2147483616 ; 4 uses
@@ -3321,13 +3314,13 @@ bb.af:                                            ; preds = %bb.ac
   %scevgep1550.a = getelementptr i8, ptr %.0531, i64 %i.bm
   %i.rh = add nsw i64 %.sink1032, %wide.trip.count910 ; 4 uses
   %scevgep1551.a = getelementptr i8, ptr %scevgep1550.a, i64 %i.rh
-  %scevgep1552.a = getelementptr i8, ptr %.0531, i64 %11
+  %scevgep1552.a = getelementptr i8, ptr %.0531, i64 %i.bn
   %scevgep1553.a = getelementptr i8, ptr %scevgep1552.a, i64 %.sink1032
-  %scevgep1554 = getelementptr i8, ptr %.0531, i64 %i.bo
+  %scevgep1554 = getelementptr i8, ptr %.0531, i64 %13
   %scevgep1555 = getelementptr i8, ptr %scevgep1554, i64 %i.rh
   %scevgep1556 = getelementptr i8, ptr %.0531, i64 %i.bl
   %scevgep1557 = getelementptr i8, ptr %scevgep1556, i64 %i.rh
-  %scevgep1558 = getelementptr i8, ptr %.0531, i64 %i.bn
+  %scevgep1558 = getelementptr i8, ptr %.0531, i64 %i.bo
   %scevgep1559 = getelementptr i8, ptr %scevgep1558, i64 %.sink1032
   %i.ri = mul nsw i64 %i.bj, %i.rg
   %i.rj = getelementptr i8, ptr %.1574, i64 %i.ri
@@ -3338,11 +3331,10 @@ bb.af:                                            ; preds = %bb.ac
   %bound01565 = icmp ult ptr %i.ds, %scevgep1560
   %bound11566 = icmp ult ptr %.1574, %scevgep1562
   %found.conflict1567 = and i1 %bound01565, %bound11566
-  %17 = or i1 %found.conflict1567, %stride.check1568
   %bound01570 = icmp ult ptr %i.ds, %scevgep1557
   %bound11571 = icmp ult ptr %scevgep1559, %scevgep1562
   %found.conflict1572 = and i1 %bound01570, %bound11571
-  %conflict.rdx1573 = or i1 %17, %found.conflict1572
+  %conflict.rdx1573 = or i1 %found.conflict1567, %found.conflict1572
   %bound01574 = icmp ult ptr %i.ds, %scevgep1555
   %bound11575 = icmp ult ptr %i.dt, %scevgep1562
   %found.conflict1576 = and i1 %bound01574, %bound11575
@@ -3382,11 +3374,10 @@ bb.af:                                            ; preds = %bb.ac
   %bound01475 = icmp ult ptr %i.ds, %scevgep1470
   %bound11476 = icmp ult ptr %.1574, %scevgep1472
   %found.conflict1477 = and i1 %bound01475, %bound11476
-  %18 = or i1 %found.conflict1477, %stride.check1478
   %bound01480 = icmp ult ptr %i.ds, %scevgep1469
   %bound11481 = icmp ult ptr %i.dt, %scevgep1472
   %found.conflict1482 = and i1 %bound01480, %bound11481
-  %conflict.rdx1483 = or i1 %18, %found.conflict1482
+  %conflict.rdx1483 = or i1 %found.conflict1477, %found.conflict1482
   %bound01484 = icmp ult ptr %i.ds, %scevgep1465.a
   %bound11485 = icmp ult ptr %scevgep1467, %scevgep1472
   %found.conflict1486 = and i1 %bound01484, %bound11485
@@ -3421,11 +3412,10 @@ bb.af:                                            ; preds = %bb.ac
   %bound01404 = icmp ult ptr %i.ds, %scevgep1399
   %bound11405 = icmp ult ptr %.1574, %scevgep1401
   %found.conflict1406 = and i1 %bound01404, %bound11405
-  %19 = or i1 %found.conflict1406, %stride.check1407
   %bound01409 = icmp ult ptr %i.ds, %scevgep1398
   %bound11410 = icmp ult ptr %i.dt, %scevgep1401
   %found.conflict1411 = and i1 %bound01409, %bound11410
-  %conflict.rdx1412 = or i1 %19, %found.conflict1411
+  %conflict.rdx1412 = or i1 %found.conflict1406, %found.conflict1411
   %min.iters.check1414 = icmp ult i32 %.1546, 32
   %i.rv = and i64 %wide.trip.count920, 28
   %n.vec1416 = and i64 %wide.trip.count920, 2147483616 ; 4 uses
@@ -3457,11 +3447,10 @@ bb.af:                                            ; preds = %bb.ac
   %bound01345 = icmp ult ptr %i.ds, %scevgep1340
   %bound11346 = icmp ult ptr %.1574, %scevgep1342
   %found.conflict1347 = and i1 %bound01345, %bound11346
-  %20 = or i1 %found.conflict1347, %stride.check1348
   %bound01350 = icmp ult ptr %i.ds, %scevgep1337.a
   %bound11351 = icmp ult ptr %scevgep1339.a, %scevgep1342
   %found.conflict1352 = and i1 %bound01350, %bound11351
-  %conflict.rdx1353 = or i1 %20, %found.conflict1352
+  %conflict.rdx1353 = or i1 %found.conflict1347, %found.conflict1352
   %min.iters.check1355 = icmp ult i32 %.1546, 32
   %i.sa = and i64 %wide.trip.count925, 28
   %n.vec1357 = and i64 %wide.trip.count925, 2147483616 ; 4 uses
@@ -3490,7 +3479,6 @@ bb.af:                                            ; preds = %bb.ac
   %bound0 = icmp ult ptr %i.ds, %scevgep
   %bound1 = icmp ult ptr %.1574, %scevgep1290
   %found.conflict = and i1 %bound0, %bound1
-  %21 = or i1 %found.conflict, %stride.check
   %min.iters.check1295 = icmp ult i32 %.1546, 32
   %i.sg = and i64 %wide.trip.count930, 28
   %n.vec1297 = and i64 %wide.trip.count930, 2147483616 ; 4 uses
@@ -3509,7 +3497,7 @@ bb.af:                                            ; preds = %bb.ac
   br i1 %i.cp, label %iter.check1305, label %._crit_edge798
 
 iter.check1305:                                   ; preds = %.preheader704
-  %brmerge = select i1 %min.iters.check1291, i1 true, i1 %21
+  %brmerge = select i1 %min.iters.check1291, i1 true, i1 %found.conflict
   br i1 %brmerge, label %.lr.ph797.preheader, label %vector.main.loop.iter.check1294
 
 vector.main.loop.iter.check1294:                  ; preds = %iter.check1305
@@ -3603,7 +3591,7 @@ vec.epilog.middle.block1316:                      ; preds = %vec.epilog.vector.b
   %i.tg = getelementptr inbounds i8, ptr %.2533802, i64 %i.sc
   store i8 -1, ptr %i.tg, align 1, !tbaa !35
   %i.th = getelementptr inbounds i8, ptr %.2575801, i64 %i.sc ; 2 uses
-  %i.ti = getelementptr inbounds i8, ptr %.2533802, i64 %9
+  %i.ti = getelementptr inbounds nuw i8, ptr %.2533802, i64 %9
   %.0561 = add i32 %.0561803, -1                  ; 2 uses
   %.not624 = icmp eq i32 %.0561, 0
   br i1 %.not624, label %.loopexit725, label %.preheader704, !llvm.loop !333
@@ -3627,7 +3615,7 @@ vector.body1358:                                  ; preds = %vector.main.loop.it
   %i.tk = getelementptr inbounds nuw i8, ptr %i.tj, i64 16
   %wide.load1360 = load <16 x i8>, ptr %i.tj, align 1, !tbaa !35, !alias.scope !400
   %wide.load1361 = load <16 x i8>, ptr %i.tk, align 1, !tbaa !35, !alias.scope !400
-  %i.tl = sub nsw i64 %index1359, %9
+  %i.tl = sub nsw i64 %index1359, %11
   %i.tm = getelementptr inbounds i8, ptr %.3534793, i64 %i.tl ; 2 uses
   %i.tn = getelementptr inbounds nuw i8, ptr %i.tm, i64 16
   %wide.load1362 = load <16 x i8>, ptr %i.tm, align 1, !tbaa !35, !alias.scope !401
@@ -3656,7 +3644,7 @@ vec.epilog.vector.body1374:                       ; preds = %vec.epilog.vector.b
   %index1375 = phi i64 [ %vec.epilog.resume.val1372, %vec.epilog.ph1371 ], [ %index.next1378, %vec.epilog.vector.body1374 ] ; 4 uses
   %i.tt = getelementptr inbounds nuw i8, ptr %.3576792, i64 %index1375
   %wide.load1376 = load <4 x i8>, ptr %i.tt, align 1, !tbaa !35, !alias.scope !400
-  %i.tu = sub nsw i64 %index1375, %9
+  %i.tu = sub nsw i64 %index1375, %11
   %i.tv = getelementptr inbounds i8, ptr %.3534793, i64 %i.tu
   %wide.load1377 = load <4 x i8>, ptr %i.tv, align 1, !tbaa !35, !alias.scope !401
   %i.tw = add <4 x i8> %wide.load1377, %wide.load1376
@@ -3676,7 +3664,7 @@ vec.epilog.middle.block1379:                      ; preds = %vec.epilog.vector.b
 .lr.ph788.prol:                                   ; preds = %.lr.ph788.preheader
   %i.tz = getelementptr inbounds nuw i8, ptr %.3576792, i64 %indvars.iv922.ph
   %i.ua = load i8, ptr %i.tz, align 1, !tbaa !35
-  %i.ub = sub nsw i64 %indvars.iv922.ph, %9
+  %i.ub = sub nsw i64 %indvars.iv922.ph, %11
   %i.uc = getelementptr inbounds i8, ptr %.3534793, i64 %i.ub
   %i.ud = load i8, ptr %i.uc, align 1, !tbaa !35
   %.narrow623.prol = add i8 %i.ud, %i.ua
@@ -3694,7 +3682,7 @@ vec.epilog.middle.block1379:                      ; preds = %vec.epilog.vector.b
   %indvars.iv922 = phi i64 [ %indvars.iv.next923.1, %.lr.ph788 ], [ %indvars.iv922.unr, %.lr.ph788.prol.loopexit ] ; 5 uses
   %i.ug = getelementptr inbounds nuw i8, ptr %.3576792, i64 %indvars.iv922
   %i.uh = load i8, ptr %i.ug, align 1, !tbaa !35
-  %i.ui = sub nsw i64 %indvars.iv922, %9
+  %i.ui = sub nsw i64 %indvars.iv922, %11
   %i.uj = getelementptr inbounds i8, ptr %.3534793, i64 %i.ui
   %i.uk = load i8, ptr %i.uj, align 1, !tbaa !35
   %.narrow623 = add i8 %i.uk, %i.uh
@@ -3703,7 +3691,7 @@ vec.epilog.middle.block1379:                      ; preds = %vec.epilog.vector.b
   %indvars.iv.next923 = add nuw nsw i64 %indvars.iv922, 1 ; 3 uses
   %i.um = getelementptr inbounds nuw i8, ptr %.3576792, i64 %indvars.iv.next923
   %i.un = load i8, ptr %i.um, align 1, !tbaa !35
-  %i.uo = sub nsw i64 %indvars.iv.next923, %9
+  %i.uo = sub nsw i64 %indvars.iv.next923, %11
   %i.up = getelementptr inbounds i8, ptr %.3534793, i64 %i.uo
   %i.uq = load i8, ptr %i.up, align 1, !tbaa !35
   %.narrow623.1 = add i8 %i.uq, %i.un
@@ -3717,7 +3705,7 @@ vec.epilog.middle.block1379:                      ; preds = %vec.epilog.vector.b
   %i.us = getelementptr inbounds i8, ptr %.3534793, i64 %i.rw
   store i8 -1, ptr %i.us, align 1, !tbaa !35
   %i.ut = getelementptr inbounds i8, ptr %.3576792, i64 %i.rw ; 2 uses
-  %i.uu = getelementptr inbounds i8, ptr %.3534793, i64 %9
+  %i.uu = getelementptr inbounds nuw i8, ptr %.3534793, i64 %9
   %.1562 = add i32 %.1562794, -1                  ; 2 uses
   %.not621 = icmp eq i32 %.1562, 0
   br i1 %.not621, label %.loopexit725, label %.preheader705, !llvm.loop !341
@@ -3848,8 +3836,8 @@ vec.epilog.middle.block1438:                      ; preds = %vec.epilog.vector.b
   %i.wk = getelementptr inbounds i8, ptr %.4535783, i64 %i.rr
   store i8 -1, ptr %i.wk, align 1, !tbaa !35
   %i.wl = getelementptr inbounds i8, ptr %.4577782, i64 %i.rr ; 2 uses
-  %i.wm = getelementptr inbounds i8, ptr %.4535783, i64 %9
-  %i.wn = getelementptr inbounds i8, ptr %.3526784, i64 %9
+  %i.wm = getelementptr inbounds nuw i8, ptr %.4535783, i64 %9
+  %i.wn = getelementptr inbounds nuw i8, ptr %.3526784, i64 %9
   %.2563 = add i32 %.2563785, -1                  ; 2 uses
   %.not618 = icmp eq i32 %.2563, 0
   br i1 %.not618, label %.loopexit725, label %.preheader706, !llvm.loop !350
@@ -3880,7 +3868,7 @@ vector.body1492:                                  ; preds = %vector.main.loop.it
   %wide.load1497 = load <16 x i8>, ptr %i.wr, align 1, !tbaa !35, !alias.scope !409
   %i.ws = zext <16 x i8> %wide.load1496 to <16 x i16>
   %i.wt = zext <16 x i8> %wide.load1497 to <16 x i16>
-  %i.wu = sub nsw i64 %index1493, %9
+  %i.wu = sub nsw i64 %index1493, %11
   %i.wv = getelementptr inbounds i8, ptr %.5536773, i64 %i.wu ; 2 uses
   %i.ww = getelementptr inbounds nuw i8, ptr %i.wv, i64 16
   %wide.load1498 = load <16 x i8>, ptr %i.wv, align 1, !tbaa !35, !alias.scope !410
@@ -3920,7 +3908,7 @@ vec.epilog.vector.body1510:                       ; preds = %vec.epilog.vector.b
   %i.xl = getelementptr inbounds nuw i8, ptr %.4527774, i64 %index1511
   %wide.load1513 = load <8 x i8>, ptr %i.xl, align 1, !tbaa !35, !alias.scope !409
   %i.xm = zext <8 x i8> %wide.load1513 to <8 x i16>
-  %i.xn = sub nsw i64 %index1511, %9
+  %i.xn = sub nsw i64 %index1511, %11
   %i.xo = getelementptr inbounds i8, ptr %.5536773, i64 %i.xn
   %wide.load1514 = load <8 x i8>, ptr %i.xo, align 1, !tbaa !35, !alias.scope !410
   %i.xp = zext <8 x i8> %wide.load1514 to <8 x i16>
@@ -3947,7 +3935,7 @@ vec.epilog.middle.block1516:                      ; preds = %vec.epilog.vector.b
   %i.xy = getelementptr inbounds nuw i8, ptr %.4527774, i64 %indvars.iv912.ph
   %i.xz = load i8, ptr %i.xy, align 1, !tbaa !35
   %i.ya = zext i8 %i.xz to i16
-  %i.yb = sub nsw i64 %indvars.iv912.ph, %9
+  %i.yb = sub nsw i64 %indvars.iv912.ph, %11
   %i.yc = getelementptr inbounds i8, ptr %.5536773, i64 %i.yb
   %i.yd = load i8, ptr %i.yc, align 1, !tbaa !35
   %i.ye = zext i8 %i.yd to i16
@@ -3972,7 +3960,7 @@ vec.epilog.middle.block1516:                      ; preds = %vec.epilog.vector.b
   %i.yl = getelementptr inbounds nuw i8, ptr %.4527774, i64 %indvars.iv912
   %i.ym = load i8, ptr %i.yl, align 1, !tbaa !35
   %i.yn = zext i8 %i.ym to i16
-  %i.yo = sub nsw i64 %indvars.iv912, %9
+  %i.yo = sub nsw i64 %indvars.iv912, %11
   %i.yp = getelementptr inbounds i8, ptr %.5536773, i64 %i.yo
   %i.yq = load i8, ptr %i.yp, align 1, !tbaa !35
   %i.yr = zext i8 %i.yq to i16
@@ -3988,7 +3976,7 @@ vec.epilog.middle.block1516:                      ; preds = %vec.epilog.vector.b
   %i.yx = getelementptr inbounds nuw i8, ptr %.4527774, i64 %indvars.iv.next913
   %i.yy = load i8, ptr %i.yx, align 1, !tbaa !35
   %i.yz = zext i8 %i.yy to i16
-  %i.za = sub nsw i64 %indvars.iv.next913, %9
+  %i.za = sub nsw i64 %indvars.iv.next913, %11
   %i.zb = getelementptr inbounds i8, ptr %.5536773, i64 %i.za
   %i.zc = load i8, ptr %i.zb, align 1, !tbaa !35
   %i.zd = zext i8 %i.zc to i16
@@ -4006,8 +3994,8 @@ vec.epilog.middle.block1516:                      ; preds = %vec.epilog.vector.b
   %i.zh = getelementptr inbounds i8, ptr %.5536773, i64 %i.rl
   store i8 -1, ptr %i.zh, align 1, !tbaa !35
   %i.zi = getelementptr inbounds i8, ptr %.5578772, i64 %i.rl ; 2 uses
-  %i.zj = getelementptr inbounds i8, ptr %.5536773, i64 %9
-  %i.zk = getelementptr inbounds i8, ptr %.4527774, i64 %9
+  %i.zj = getelementptr inbounds nuw i8, ptr %.5536773, i64 %9
+  %i.zk = getelementptr inbounds nuw i8, ptr %.4527774, i64 %9
   %.3564 = add i32 %.3564775, -1                  ; 2 uses
   %.not615 = icmp eq i32 %.3564, 0
   br i1 %.not615, label %.loopexit725, label %.preheader707, !llvm.loop !359
@@ -4030,7 +4018,7 @@ vector.body1586:                                  ; preds = %vector.main.loop.it
   %index1587 = phi i64 [ %index.next1592, %vector.body1586 ], [ 0, %vector.main.loop.iter.check1582 ] ; 5 uses
   %i.zl = getelementptr inbounds nuw i8, ptr %.6579762, i64 %index1587
   %wide.load1588 = load <16 x i8>, ptr %i.zl, align 1, !tbaa !35, !alias.scope !413
-  %i.zm = sub nsw i64 %index1587, %9              ; 2 uses
+  %i.zm = sub nsw i64 %index1587, %11             ; 2 uses
   %i.zn = getelementptr inbounds i8, ptr %.6537763, i64 %i.zm
   %wide.load1589 = load <16 x i8>, ptr %i.zn, align 1, !tbaa !35, !alias.scope !414 ; 2 uses
   %i.zo = zext <16 x i8> %wide.load1589 to <16 x i32> ; 2 uses
@@ -4075,7 +4063,7 @@ vec.epilog.vector.body1602:                       ; preds = %vec.epilog.vector.b
   %index1603 = phi i64 [ %vec.epilog.resume.val1600, %vec.epilog.ph1599 ], [ %index.next1608, %vec.epilog.vector.body1602 ] ; 5 uses
   %i.aak = getelementptr inbounds nuw i8, ptr %.6579762, i64 %index1603
   %wide.load1604 = load <4 x i8>, ptr %i.aak, align 1, !tbaa !35, !alias.scope !413
-  %i.aal = sub nsw i64 %index1603, %9             ; 2 uses
+  %i.aal = sub nsw i64 %index1603, %11            ; 2 uses
   %i.aam = getelementptr inbounds i8, ptr %.6537763, i64 %i.aal
   %wide.load1605 = load <4 x i8>, ptr %i.aam, align 1, !tbaa !35, !alias.scope !414 ; 2 uses
   %i.aan = zext <4 x i8> %wide.load1605 to <4 x i32> ; 2 uses
@@ -4117,7 +4105,7 @@ vec.epilog.middle.block1609:                      ; preds = %vec.epilog.vector.b
   %indvars.iv907 = phi i64 [ %indvars.iv.next908, %.lr.ph758 ], [ %indvars.iv907.ph, %.lr.ph758.preheader ] ; 5 uses
   %i.abj = getelementptr inbounds nuw i8, ptr %.6579762, i64 %indvars.iv907
   %i.abk = load i8, ptr %i.abj, align 1, !tbaa !35
-  %i.abl = sub nsw i64 %indvars.iv907, %9         ; 2 uses
+  %i.abl = sub nsw i64 %indvars.iv907, %11        ; 2 uses
   %i.abm = getelementptr inbounds i8, ptr %.6537763, i64 %i.abl
   %i.abn = load i8, ptr %i.abm, align 1, !tbaa !35 ; 2 uses
   %i.abo = zext i8 %i.abn to i32                  ; 2 uses
@@ -4152,8 +4140,8 @@ vec.epilog.middle.block1609:                      ; preds = %vec.epilog.vector.b
   %i.acf = getelementptr inbounds i8, ptr %.6537763, i64 %i.rg
   store i8 -1, ptr %i.acf, align 1, !tbaa !35
   %i.acg = getelementptr inbounds i8, ptr %.6579762, i64 %i.rg ; 2 uses
-  %i.ach = getelementptr inbounds i8, ptr %.6537763, i64 %9
-  %i.aci = getelementptr inbounds i8, ptr %.5528764, i64 %9
+  %i.ach = getelementptr inbounds nuw i8, ptr %.6537763, i64 %9
+  %i.aci = getelementptr inbounds nuw i8, ptr %.5528764, i64 %9
   %.4565 = add i32 %.4565765, -1                  ; 2 uses
   %.not612 = icmp eq i32 %.4565, 0
   br i1 %.not612, label %.loopexit725, label %.preheader708, !llvm.loop !369
@@ -4177,7 +4165,7 @@ vector.body1651:                                  ; preds = %vector.main.loop.it
   %i.ack = getelementptr inbounds nuw i8, ptr %i.acj, i64 16
   %wide.load1653 = load <16 x i8>, ptr %i.acj, align 1, !tbaa !35, !alias.scope !419
   %wide.load1654 = load <16 x i8>, ptr %i.ack, align 1, !tbaa !35, !alias.scope !419
-  %i.acl = sub nsw i64 %index1652, %9
+  %i.acl = sub nsw i64 %index1652, %11
   %i.acm = getelementptr inbounds i8, ptr %.7538754, i64 %i.acl ; 2 uses
   %i.acn = getelementptr inbounds nuw i8, ptr %i.acm, i64 16
   %wide.load1655 = load <16 x i8>, ptr %i.acm, align 1, !tbaa !35, !alias.scope !420
@@ -4208,7 +4196,7 @@ vec.epilog.vector.body1667:                       ; preds = %vec.epilog.vector.b
   %index1668 = phi i64 [ %vec.epilog.resume.val1665, %vec.epilog.ph1664 ], [ %index.next1671, %vec.epilog.vector.body1667 ] ; 4 uses
   %i.acv = getelementptr inbounds nuw i8, ptr %.7580753, i64 %index1668
   %wide.load1669 = load <4 x i8>, ptr %i.acv, align 1, !tbaa !35, !alias.scope !419
-  %i.acw = sub nsw i64 %index1668, %9
+  %i.acw = sub nsw i64 %index1668, %11
   %i.acx = getelementptr inbounds i8, ptr %.7538754, i64 %i.acw
   %wide.load1670 = load <4 x i8>, ptr %i.acx, align 1, !tbaa !35, !alias.scope !420
   %i.acy = lshr <4 x i8> %wide.load1670, splat (i8 1)
@@ -4229,7 +4217,7 @@ vec.epilog.middle.block1672:                      ; preds = %vec.epilog.vector.b
 .lr.ph749.prol:                                   ; preds = %.lr.ph749.preheader
   %i.adc = getelementptr inbounds nuw i8, ptr %.7580753, i64 %indvars.iv902.ph
   %i.add = load i8, ptr %i.adc, align 1, !tbaa !35
-  %i.ade = sub nsw i64 %indvars.iv902.ph, %9
+  %i.ade = sub nsw i64 %indvars.iv902.ph, %11
   %i.adf = getelementptr inbounds i8, ptr %.7538754, i64 %i.ade
   %i.adg = load i8, ptr %i.adf, align 1, !tbaa !35
   %i.adh = lshr i8 %i.adg, 1
@@ -4248,7 +4236,7 @@ vec.epilog.middle.block1672:                      ; preds = %vec.epilog.vector.b
   %indvars.iv902 = phi i64 [ %indvars.iv.next903.1, %.lr.ph749 ], [ %indvars.iv902.unr, %.lr.ph749.prol.loopexit ] ; 5 uses
   %i.adk = getelementptr inbounds nuw i8, ptr %.7580753, i64 %indvars.iv902
   %i.adl = load i8, ptr %i.adk, align 1, !tbaa !35
-  %i.adm = sub nsw i64 %indvars.iv902, %9
+  %i.adm = sub nsw i64 %indvars.iv902, %11
   %i.adn = getelementptr inbounds i8, ptr %.7538754, i64 %i.adm
   %i.ado = load i8, ptr %i.adn, align 1, !tbaa !35
   %i.adp = lshr i8 %i.ado, 1
@@ -4258,7 +4246,7 @@ vec.epilog.middle.block1672:                      ; preds = %vec.epilog.vector.b
   %indvars.iv.next903 = add nuw nsw i64 %indvars.iv902, 1 ; 3 uses
   %i.adr = getelementptr inbounds nuw i8, ptr %.7580753, i64 %indvars.iv.next903
   %i.ads = load i8, ptr %i.adr, align 1, !tbaa !35
-  %i.adt = sub nsw i64 %indvars.iv.next903, %9
+  %i.adt = sub nsw i64 %indvars.iv.next903, %11
   %i.adu = getelementptr inbounds i8, ptr %.7538754, i64 %i.adt
   %i.adv = load i8, ptr %i.adu, align 1, !tbaa !35
   %i.adw = lshr i8 %i.adv, 1
@@ -4273,7 +4261,7 @@ vec.epilog.middle.block1672:                      ; preds = %vec.epilog.vector.b
   %i.ady = getelementptr inbounds i8, ptr %.7538754, i64 %i.ra
   store i8 -1, ptr %i.ady, align 1, !tbaa !35
   %i.adz = getelementptr inbounds i8, ptr %.7580753, i64 %i.ra ; 2 uses
-  %i.aea = getelementptr inbounds i8, ptr %.7538754, i64 %9
+  %i.aea = getelementptr inbounds nuw i8, ptr %.7538754, i64 %9
   %.5566 = add i32 %.5566755, -1                  ; 2 uses
   %.not609 = icmp eq i32 %.5566, 0
   br i1 %.not609, label %.loopexit725, label %.preheader709, !llvm.loop !377
@@ -4297,7 +4285,7 @@ vector.body1714:                                  ; preds = %vector.main.loop.it
   %i.aec = getelementptr inbounds nuw i8, ptr %i.aeb, i64 16
   %wide.load1716 = load <16 x i8>, ptr %i.aeb, align 1, !tbaa !35, !alias.scope !423
   %wide.load1717 = load <16 x i8>, ptr %i.aec, align 1, !tbaa !35, !alias.scope !423
-  %i.aed = sub nsw i64 %index1715, %9
+  %i.aed = sub nsw i64 %index1715, %11
   %i.aee = getelementptr inbounds i8, ptr %.8539746, i64 %i.aed ; 2 uses
   %i.aef = getelementptr inbounds nuw i8, ptr %i.aee, i64 16
   %wide.load1718.a = load <16 x i8>, ptr %i.aee, align 1, !tbaa !35, !alias.scope !424
@@ -4326,7 +4314,7 @@ vec.epilog.vector.body1730:                       ; preds = %vec.epilog.vector.b
   %index1731 = phi i64 [ %vec.epilog.resume.val1728, %vec.epilog.ph1727 ], [ %index.next1734, %vec.epilog.vector.body1730 ] ; 4 uses
   %i.ael = getelementptr inbounds nuw i8, ptr %.8581745, i64 %index1731
   %wide.load1732 = load <4 x i8>, ptr %i.ael, align 1, !tbaa !35, !alias.scope !423
-  %i.aem = sub nsw i64 %index1731, %9
+  %i.aem = sub nsw i64 %index1731, %11
   %i.aen = getelementptr inbounds i8, ptr %.8539746, i64 %i.aem
   %wide.load1733 = load <4 x i8>, ptr %i.aen, align 1, !tbaa !35, !alias.scope !424
   %i.aeo = add <4 x i8> %wide.load1733, %wide.load1732
@@ -4346,7 +4334,7 @@ vec.epilog.middle.block1735:                      ; preds = %vec.epilog.vector.b
 .lr.ph741.prol:                                   ; preds = %.lr.ph741.preheader
   %i.aer = getelementptr inbounds nuw i8, ptr %.8581745, i64 %indvars.iv897.ph
   %i.aes = load i8, ptr %i.aer, align 1, !tbaa !35
-  %i.aet = sub nsw i64 %indvars.iv897.ph, %9
+  %i.aet = sub nsw i64 %indvars.iv897.ph, %11
   %i.aeu = getelementptr inbounds i8, ptr %.8539746, i64 %i.aet
   %i.aev = load i8, ptr %i.aeu, align 1, !tbaa !35
   %.narrow.prol = add i8 %i.aev, %i.aes
@@ -4364,7 +4352,7 @@ vec.epilog.middle.block1735:                      ; preds = %vec.epilog.vector.b
   %indvars.iv897 = phi i64 [ %indvars.iv.next898.1, %.lr.ph741 ], [ %indvars.iv897.unr, %.lr.ph741.prol.loopexit ] ; 5 uses
   %i.aey = getelementptr inbounds nuw i8, ptr %.8581745, i64 %indvars.iv897
   %i.aez = load i8, ptr %i.aey, align 1, !tbaa !35
-  %i.afa = sub nsw i64 %indvars.iv897, %9
+  %i.afa = sub nsw i64 %indvars.iv897, %11
   %i.afb = getelementptr inbounds i8, ptr %.8539746, i64 %i.afa
   %i.afc = load i8, ptr %i.afb, align 1, !tbaa !35
   %.narrow = add i8 %i.afc, %i.aez
@@ -4373,7 +4361,7 @@ vec.epilog.middle.block1735:                      ; preds = %vec.epilog.vector.b
   %indvars.iv.next898 = add nuw nsw i64 %indvars.iv897, 1 ; 3 uses
   %i.afe = getelementptr inbounds nuw i8, ptr %.8581745, i64 %indvars.iv.next898
   %i.aff = load i8, ptr %i.afe, align 1, !tbaa !35
-  %i.afg = sub nsw i64 %indvars.iv.next898, %9
+  %i.afg = sub nsw i64 %indvars.iv.next898, %11
   %i.afh = getelementptr inbounds i8, ptr %.8539746, i64 %i.afg
   %i.afi = load i8, ptr %i.afh, align 1, !tbaa !35
   %.narrow.1 = add i8 %i.afi, %i.aff
@@ -4387,7 +4375,7 @@ vec.epilog.middle.block1735:                      ; preds = %vec.epilog.vector.b
   %i.afk = getelementptr inbounds i8, ptr %.8539746, i64 %i.qu
   store i8 -1, ptr %i.afk, align 1, !tbaa !35
   %i.afl = getelementptr inbounds i8, ptr %.8581745, i64 %i.qu ; 2 uses
-  %i.afm = getelementptr inbounds i8, ptr %.8539746, i64 %9
+  %i.afm = getelementptr inbounds nuw i8, ptr %.8539746, i64 %9
   %.6567 = add i32 %.6567747, -1                  ; 2 uses
   %.not608 = icmp eq i32 %.6567, 0
   br i1 %.not608, label %.loopexit725, label %.preheader710, !llvm.loop !385
@@ -4408,35 +4396,35 @@ vec.epilog.middle.block1735:                      ; preds = %vec.epilog.vector.b
   %i.afq = getelementptr i8, ptr %.9540806, i64 %i.afp
   %i.afr = getelementptr i8, ptr %i.afq, i64 1
   store i8 -1, ptr %i.afr, align 1, !tbaa !35
-  %i.afs = getelementptr inbounds i8, ptr %.9540806, i64 %9 ; 2 uses
+  %i.afs = getelementptr inbounds nuw i8, ptr %.9540806, i64 %9 ; 2 uses
   %i.aft = getelementptr i8, ptr %i.afs, i64 %i.afp
   %i.afu = getelementptr i8, ptr %i.aft, i64 1
   store i8 -1, ptr %i.afu, align 1, !tbaa !35
-  %i.afv = getelementptr inbounds i8, ptr %i.afs, i64 %9 ; 2 uses
+  %i.afv = getelementptr inbounds nuw i8, ptr %i.afs, i64 %9 ; 2 uses
   %i.afw = getelementptr i8, ptr %i.afv, i64 %i.afp
   %i.afx = getelementptr i8, ptr %i.afw, i64 1
   store i8 -1, ptr %i.afx, align 1, !tbaa !35
-  %i.afy = getelementptr inbounds i8, ptr %i.afv, i64 %9 ; 2 uses
+  %i.afy = getelementptr inbounds nuw i8, ptr %i.afv, i64 %9 ; 2 uses
   %i.afz = getelementptr i8, ptr %i.afy, i64 %i.afp
   %i.aga = getelementptr i8, ptr %i.afz, i64 1
   store i8 -1, ptr %i.aga, align 1, !tbaa !35
-  %i.agb = getelementptr inbounds i8, ptr %i.afy, i64 %9 ; 2 uses
+  %i.agb = getelementptr inbounds nuw i8, ptr %i.afy, i64 %9 ; 2 uses
   %i.agc = getelementptr i8, ptr %i.agb, i64 %i.afp
   %i.agd = getelementptr i8, ptr %i.agc, i64 1
   store i8 -1, ptr %i.agd, align 1, !tbaa !35
-  %i.age = getelementptr inbounds i8, ptr %i.agb, i64 %9 ; 2 uses
+  %i.age = getelementptr inbounds nuw i8, ptr %i.agb, i64 %9 ; 2 uses
   %i.agf = getelementptr i8, ptr %i.age, i64 %i.afp
   %i.agg = getelementptr i8, ptr %i.agf, i64 1
   store i8 -1, ptr %i.agg, align 1, !tbaa !35
-  %i.agh = getelementptr inbounds i8, ptr %i.age, i64 %9 ; 2 uses
+  %i.agh = getelementptr inbounds nuw i8, ptr %i.age, i64 %9 ; 2 uses
   %i.agi = getelementptr i8, ptr %i.agh, i64 %i.afp
   %i.agj = getelementptr i8, ptr %i.agi, i64 1
   store i8 -1, ptr %i.agj, align 1, !tbaa !35
-  %i.agk = getelementptr inbounds i8, ptr %i.agh, i64 %9 ; 2 uses
+  %i.agk = getelementptr inbounds nuw i8, ptr %i.agh, i64 %9 ; 2 uses
   %i.agl = getelementptr i8, ptr %i.agk, i64 %i.afp
   %i.agm = getelementptr i8, ptr %i.agl, i64 1
   store i8 -1, ptr %i.agm, align 1, !tbaa !35
-  %i.agn = getelementptr inbounds i8, ptr %i.agk, i64 %9 ; 2 uses
+  %i.agn = getelementptr inbounds nuw i8, ptr %i.agk, i64 %9 ; 2 uses
   %niter.next.7 = add nuw i32 %niter, 8           ; 2 uses
   %niter.ncmp.7 = icmp eq i32 %niter.next.7, %unroll_iter
   br i1 %niter.ncmp.7, label %.loopexit723.loopexit.unr-lcssa, label %.lr.ph808.new, !llvm.loop !386
@@ -4455,7 +4443,7 @@ bb.ag:                                            ; preds = %bb.ag, %.epil.prehe
   %i.ago = getelementptr i8, ptr %.9540806.epil, i64 %i.afp
   %i.agp = getelementptr i8, ptr %i.ago, i64 1
   store i8 -1, ptr %i.agp, align 1, !tbaa !35
-  %i.agq = getelementptr inbounds i8, ptr %.9540806.epil, i64 %9
+  %i.agq = getelementptr inbounds nuw i8, ptr %.9540806.epil, i64 %9
   %epil.iter.next = add i32 %epil.iter, 1         ; 2 uses
   %epil.iter.cmp.not = icmp eq i32 %epil.iter.next, %xtraiter1798
   br i1 %epil.iter.cmp.not, label %.loopexit723, label %bb.ag, !llvm.loop !387
@@ -4478,18 +4466,18 @@ bb.ag:                                            ; preds = %bb.ag, %.epil.prehe
   %i.agt = zext nneg i32 %i.ae to i64
   %i.agu = sub nsw i64 0, %i.agt
   %i.agv = icmp eq i32 %7, 0
-  %22 = sext i32 %6 to i64
-  %i.agw = getelementptr inbounds i8, ptr @_ZL23stbi__depth_scale_table, i64 %22
+  %16 = zext nneg i32 %6 to i64
+  %i.agw = getelementptr inbounds nuw i8, ptr @_ZL23stbi__depth_scale_table, i64 %16
   %i.agx = icmp sgt i32 %i.x, 7
   %i.agy = icmp sgt i32 %i.x, 3
   %i.agz = icmp sgt i32 %i.x, 1
   %.not605 = icmp eq i32 %i.g, %3
   %i.aha = icmp eq i32 %i.g, 1
-  %.1856 = add i32 %4, -1                         ; 4 uses
-  %i.ahb = icmp sgt i32 %.1856, -1                ; 2 uses
+  %.1856 = add nsw i32 %4, -1                     ; 2 uses
+  %i.ahb = icmp sgt i32 %4, 0                     ; 2 uses
   %i.ahc = zext i32 %.1856 to i64                 ; 8 uses
-  %wide.trip.count978 = zext i32 %5 to i64
-  %i.ahd = add i32 %i.x, -2                       ; 2 uses
+  %wide.trip.count978 = zext nneg i32 %5 to i64
+  %i.ahd = add nsw i32 %i.x, -2                   ; 2 uses
   %i.ahe = add nuw nsw i64 %i.ahc, 1
   %i.ahf = and i32 %i.ahd, 2
   %lcmp.mod1817.not.not = icmp eq i32 %i.ahf, 0
@@ -4503,7 +4491,7 @@ bb.ag:                                            ; preds = %bb.ag, %.epil.prehe
   %i.ahl = icmp eq i32 %.1856, 0
   %xtraiter1822 = and i64 %i.ahe, 3               ; 2 uses
   %lcmp.mod1823.not = icmp eq i64 %xtraiter1822, 0
-  %i.ahm = icmp ult i32 %.1856, 3
+  %i.ahm = icmp ult i32 %4, 4
   br label %bb.ah
 
 bb.ah:                                            ; preds = %.lr.ph863, %.loopexit
@@ -4906,14 +4894,14 @@ _ZL21stbi__mul2sizes_validii.exit12.i:            ; preds = %bb.c
   br i1 %.not.i, label %_ZL21stbi__mad3sizes_validiiii.exit.thread, label %_ZL21stbi__mad3sizes_validiiii.exit
 
 _ZL21stbi__mad3sizes_validiiii.exit:              ; preds = %bb.c, %_ZL21stbi__mul2sizes_validii.exit12.i
-  %i.h = mul nsw i32 %i.d, %2                     ; 2 uses
+  %i.h = mul nuw nsw i32 %i.d, %2                 ; 2 uses
   %i.i = xor i32 %3, 2147483647
   %.not9 = icmp sgt i32 %i.h, %i.i
   br i1 %.not9, label %_ZL21stbi__mad3sizes_validiiii.exit.thread, label %bb.d
 
 bb.d:                                             ; preds = %_ZL21stbi__mad3sizes_validiiii.exit
-  %i.j = add nsw i32 %i.h, %3
-  %4 = sext i32 %i.j to i64
+  %i.j = add nuw nsw i32 %i.h, %3
+  %4 = zext nneg i32 %i.j to i64
   %i.k = tail call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %4) #37
   br label %_ZL21stbi__mad3sizes_validiiii.exit.thread
 
@@ -4994,8 +4982,8 @@ _ZL21stbi__mad2sizes_validiii.exit:               ; preds = %bb.b, %_ZL21stbi__m
   br i1 %.not7, label %_ZL21stbi__mad2sizes_validiii.exit.thread, label %bb.c
 
 bb.c:                                             ; preds = %_ZL21stbi__mad2sizes_validiii.exit
-  %i.f = add nsw i32 %i.d, %2
-  %3 = sext i32 %i.f to i64
+  %i.f = add nuw nsw i32 %i.d, %2
+  %3 = zext nneg i32 %i.f to i64
   %i.g = tail call noalias noundef ptr @malloc(i64 noundef range(i64 -2147483648, 4294967296) %3) #37
   br label %_ZL21stbi__mad2sizes_validiii.exit.thread
 
@@ -5398,8 +5386,8 @@ _ZL21stbi__mul2sizes_validii.exit18.i.i.i:        ; preds = %bb.f
 
 _ZL21stbi__mul2sizes_validii.exit18.thread29.i.i.i: ; preds = %_ZL21stbi__mul2sizes_validii.exit18.i.i.i, %bb.f
   %i.m = mul nuw nsw i32 %i.e, %i.i               ; 2 uses
-  %or.cond.i = icmp ugt i32 %i.m, 536870911
-  br i1 %or.cond.i, label %_ZL17stbi__malloc_mad4iiiii.exit.thread.i, label %_ZL17stbi__malloc_mad4iiiii.exit.i
+  %.not38.i.i.i = icmp sgt i32 %i.m, 536870911
+  br i1 %.not38.i.i.i, label %_ZL17stbi__malloc_mad4iiiii.exit.thread.i, label %_ZL17stbi__malloc_mad4iiiii.exit.i
 
 _ZL17stbi__malloc_mad4iiiii.exit.i:               ; preds = %_ZL21stbi__mul2sizes_validii.exit18.thread29.i.i.i
   %i.n = shl nuw nsw i32 %i.m, 2
@@ -5417,7 +5405,7 @@ bb.g:                                             ; preds = %_ZL17stbi__malloc_m
   %i.r = and i32 %i.e, 1
   %.not.i = icmp eq i32 %i.r, 0                   ; 2 uses
   %i.s = sext i1 %.not.i to i32
-  %.0.i = add i32 %i.e, %i.s                      ; 5 uses
+  %.0.i = add nsw i32 %i.e, %i.s                  ; 5 uses
   %i.t = icmp sgt i32 %i.i, 0
   br i1 %i.t, label %.preheader48.lr.ph.i, label %.loopexit.i
 
@@ -5428,7 +5416,7 @@ bb.g:                                             ; preds = %_ZL17stbi__malloc_m
   br i1 %i.u, label %.preheader48.preheader.i, label %._crit_edge51.split.i
 
 .preheader48.preheader.i:                         ; preds = %.preheader48.lr.ph.i
-  %5 = sext i32 %i.e to i64
+  %5 = zext nneg i32 %i.e to i64
   %wide.trip.count58.i = zext nneg i32 %i.i to i64
   %wide.trip.count.i = zext nneg i32 %.0.i to i64 ; 2 uses
   %xtraiter = and i64 %wide.trip.count.i, 1
@@ -5446,24 +5434,24 @@ bb.g:                                             ; preds = %_ZL17stbi__malloc_m
 .preheader48.i.new:                               ; preds = %.preheader48.i, %.preheader48.i.new
   %indvars.iv.i = phi i64 [ %indvars.iv.next.i.1, %.preheader48.i.new ], [ 0, %.preheader48.i ] ; 3 uses
   %niter = phi i64 [ %niter.next.1, %.preheader48.i.new ], [ 0, %.preheader48.i ]
-  %i.z = add nsw i64 %indvars.iv.i, %i.y          ; 2 uses
-  %i.aa = getelementptr inbounds i8, ptr %i.a, i64 %i.z
+  %i.z = add nuw nsw i64 %indvars.iv.i, %i.y      ; 2 uses
+  %i.aa = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.z
   %i.ab = load i8, ptr %i.aa, align 1, !tbaa !35
   %i.ac = uitofp i8 %i.ab to float
   %i.ad = fdiv float %i.ac, 2.550000e+02
   %i.ae = tail call float @powf(float noundef %i.ad, float noundef %i.v) #36
   %i.af = fmul float %i.w, %i.ae
-  %i.ag = getelementptr inbounds [4 x i8], ptr %i.p, i64 %i.z
+  %i.ag = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.z
   store float %i.af, ptr %i.ag, align 4, !tbaa !112
   %indvars.iv.next.i = or disjoint i64 %indvars.iv.i, 1
-  %i.ah = add nsw i64 %indvars.iv.next.i, %i.y    ; 2 uses
-  %i.ai = getelementptr inbounds i8, ptr %i.a, i64 %i.ah
+  %i.ah = add nuw nsw i64 %indvars.iv.next.i, %i.y ; 2 uses
+  %i.ai = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.ah
   %i.aj = load i8, ptr %i.ai, align 1, !tbaa !35
   %i.ak = uitofp i8 %i.aj to float
   %i.al = fdiv float %i.ak, 2.550000e+02
   %i.am = tail call float @powf(float noundef %i.al, float noundef %i.v) #36
   %i.an = fmul float %i.w, %i.am
-  %i.ao = getelementptr inbounds [4 x i8], ptr %i.p, i64 %i.ah
+  %i.ao = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.ah
   store float %i.an, ptr %i.ao, align 4, !tbaa !112
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
@@ -5476,14 +5464,14 @@ bb.g:                                             ; preds = %_ZL17stbi__malloc_m
 .epil.preheader:                                  ; preds = %._crit_edge.i.unr-lcssa, %.preheader48.i
   %indvars.iv.i.epil.init = phi i64 [ 0, %.preheader48.i ], [ %indvars.iv.next.i.1, %._crit_edge.i.unr-lcssa ]
   tail call void @llvm.assume(i1 %lcmp.mod22)
-  %i.ap = add nsw i64 %indvars.iv.i.epil.init, %i.y ; 2 uses
-  %i.aq = getelementptr inbounds i8, ptr %i.a, i64 %i.ap
+  %i.ap = add nuw nsw i64 %indvars.iv.i.epil.init, %i.y ; 2 uses
+  %i.aq = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.ap
   %i.ar = load i8, ptr %i.aq, align 1, !tbaa !35
   %i.as = uitofp i8 %i.ar to float
   %i.at = fdiv float %i.as, 2.550000e+02
   %i.au = tail call float @powf(float noundef %i.at, float noundef %i.v) #36
   %i.av = fmul float %i.w, %i.au
-  %i.aw = getelementptr inbounds [4 x i8], ptr %i.p, i64 %i.ap
+  %i.aw = getelementptr inbounds nuw [4 x i8], ptr %i.p, i64 %i.ap
   store float %i.av, ptr %i.aw, align 4, !tbaa !112
   br label %._crit_edge.i
 
@@ -5496,7 +5484,7 @@ bb.g:                                             ; preds = %_ZL17stbi__malloc_m
   br i1 %.not.i, label %.lr.ph.preheader.i, label %.loopexit.i
 
 .lr.ph.preheader.i:                               ; preds = %._crit_edge51.split.i
-  %6 = sext i32 %i.e to i64                       ; 3 uses
+  %6 = zext nneg i32 %i.e to i64                  ; 3 uses
   %i.ax = sext i32 %.0.i to i64                   ; 3 uses
   %wide.trip.count63.i = zext nneg i32 %i.i to i64 ; 2 uses
   %xtraiter23 = and i64 %wide.trip.count63.i, 1
