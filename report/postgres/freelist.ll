@@ -202,10 +202,9 @@ bb.d:                                             ; preds = %bb.a
   %i.g = shl i32 %i.f, 3
   %i.h = load i32, ptr @effective_io_concurrency, align 4
   %i.i = mul i32 %i.g, %i.h
-  %i.j = add i32 %i.i, 256
-  %spec.select = tail call i32 @llvm.smin.i32(i32 %i.j, i32 %i.e) ; 2 uses
-  %.off.i = or disjoint i32 %spec.select, 7
-  %1 = icmp ult i32 %.off.i, 15
+  %i.j = add i32 %i.i, 256                        ; 2 uses
+  %spec.select = tail call i32 @llvm.smin.i32(i32 %i.j, i32 %i.e)
+  %1 = icmp eq i32 %i.j, 0
   br i1 %1, label %GetAccessStrategyWithSize.exit, label %.thread
 
 .thread:                                          ; preds = %bb.a, %bb.b, %bb.d

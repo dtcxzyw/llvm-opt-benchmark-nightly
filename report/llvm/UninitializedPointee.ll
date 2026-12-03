@@ -202,7 +202,7 @@ bb.q:                                             ; preds = %_ZN5clang4ento20isD
   %.fca.1.extract.i = extractvalue { ptr, i8 } %i.cy, 1
   store ptr %.fca.0.extract.i, ptr %6, align 8, !noalias !109
   store i8 %.fca.1.extract.i, ptr %.sroa.2.0..sroa_idx.i, align 8, !noalias !109
-  %i.cz = call noundef ptr @_ZNK5clang4ento4SVal11getAsRegionEv(ptr noundef nonnull align 8 dereferenceable(9) %6) #10, !noalias !109 ; 9 uses
+  %i.cz = call noundef ptr @_ZNK5clang4ento4SVal11getAsRegionEv(ptr noundef nonnull align 8 dereferenceable(9) %6) #10, !noalias !109 ; 14 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #10, !noalias !109
   %.not21.i = icmp eq ptr %i.cz, null
   br i1 %.not21.i, label %.preheader.i, label %bb.r
@@ -211,8 +211,7 @@ bb.r:                                             ; preds = %bb.q
   %i.da = getelementptr inbounds nuw i8, ptr %i.cz, i64 16
   %i.db = load i32, ptr %i.da, align 8, !tbaa !124, !noalias !109
   %i.dc = add i32 %i.db, -14
-  %i.dd = icmp ult i32 %i.dc, 13                  ; 4 uses
-  %spec.select.i25.i = select i1 %i.dd, ptr %i.cz, ptr null ; 5 uses
+  %i.dd = icmp ult i32 %i.dc, 13                  ; 3 uses
   br i1 %i.dd, label %bb.s, label %.thread.i
 
 bb.s:                                             ; preds = %bb.r
@@ -232,7 +231,7 @@ bb.t:                                             ; preds = %bb.s
 .lr.ph.i.i43.i:                                   ; preds = %bb.t, %.critedge.i.i46.i
   %.023.i.i44.i = phi ptr [ %i.dl, %.critedge.i.i46.i ], [ %i.dg, %bb.t ] ; 2 uses
   %i.dk = load ptr, ptr %.023.i.i44.i, align 8, !tbaa !52, !noalias !126
-  %.not15.i.i45.i = icmp eq ptr %i.dk, %spec.select.i25.i
+  %.not15.i.i45.i = icmp eq ptr %i.dk, %i.cz
   br i1 %.not15.i.i45.i, label %.thread.i, label %.critedge.i.i46.i
 
 .critedge.i.i46.i:                                ; preds = %.lr.ph.i.i43.i
@@ -248,11 +247,11 @@ bb.t:                                             ; preds = %bb.s
 _ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i.thread: ; preds = %._crit_edge.i.i48.i
   %i.do = add nuw i32 %i.dh, 1
   store i32 %i.do, ptr %i.av, align 4, !tbaa !113, !noalias !126
-  store ptr %spec.select.i25.i, ptr %i.dj, align 8, !tbaa !52, !noalias !126
+  store ptr %i.cz, ptr %i.dj, align 8, !tbaa !52, !noalias !126
   br label %bb.u
 
 _ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i: ; preds = %bb.s, %._crit_edge.i.i48.i
-  %i.dp = call { ptr, i8 } @_ZN4llvm19SmallPtrSetImplBase14insert_imp_bigEPKv(ptr noundef nonnull align 8 dereferenceable(17) %4, ptr noundef %spec.select.i25.i) #10, !noalias !126
+  %i.dp = call { ptr, i8 } @_ZN4llvm19SmallPtrSetImplBase14insert_imp_bigEPKv(ptr noundef nonnull align 8 dereferenceable(17) %4, ptr noundef nonnull %i.cz) #10, !noalias !126
   %i.dq = extractvalue { ptr, i8 } %i.dp, 1
   %i.dr = trunc nuw i8 %i.dq to i1
   br i1 %i.dr, label %bb.u, label %.thread.i
@@ -312,7 +311,7 @@ bb.v:                                             ; preds = %.lr.ph.i
 .thread.i:                                        ; preds = %_ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i, %bb.r, %.lr.ph.i.i43.i, %bb.v, %.lr.ph.i, %.preheader.i, %_ZL13isVoidPointerN5clang8QualTypeE.exit.i
   %.sroa.6.0 = phi i1 [ undef, %_ZL13isVoidPointerN5clang8QualTypeE.exit.i ], [ true, %.lr.ph.i.i43.i ], [ false, %bb.v ], [ false, %.preheader.i ], [ false, %.lr.ph.i ], [ true, %bb.r ], [ true, %_ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i ]
   %.sroa.4.0 = phi i1 [ undef, %_ZL13isVoidPointerN5clang8QualTypeE.exit.i ], [ %i.bv, %.lr.ph.i.i43.i ], [ true, %bb.v ], [ %i.bv, %.preheader.i ], [ true, %.lr.ph.i ], [ %i.bv, %_ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i ], [ undef, %bb.r ] ; 3 uses
-  %.sroa.078.0 = phi ptr [ undef, %_ZL13isVoidPointerN5clang8QualTypeE.exit.i ], [ %spec.select.i25.i, %.lr.ph.i.i43.i ], [ %i.ep, %bb.v ], [ %.177.ph.i, %.preheader.i ], [ %.291.i, %.lr.ph.i ], [ %spec.select.i25.i, %_ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i ], [ null, %bb.r ] ; 10 uses
+  %.sroa.078.0 = phi ptr [ undef, %_ZL13isVoidPointerN5clang8QualTypeE.exit.i ], [ %i.cz, %.lr.ph.i.i43.i ], [ %i.ep, %bb.v ], [ %.177.ph.i, %.preheader.i ], [ %.291.i, %.lr.ph.i ], [ %i.cz, %bb.r ], [ %i.cz, %_ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i ] ; 10 uses
   %.sink.i = phi i1 [ false, %_ZL13isVoidPointerN5clang8QualTypeE.exit.i ], [ true, %.lr.ph.i.i43.i ], [ true, %bb.v ], [ true, %.preheader.i ], [ true, %.lr.ph.i ], [ %i.dd, %bb.r ], [ %i.dd, %_ZN4llvm15SmallPtrSetImplIPKN5clang4ento16TypedValueRegionEE6insertES5_.exit53.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #10, !noalias !109
   %i.eu = load i8, ptr %i.aw, align 8, !tbaa !114, !range !53, !noalias !109, !noundef !54

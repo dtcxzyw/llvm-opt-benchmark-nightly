@@ -205,15 +205,15 @@ bb.a:
   %i.d = shl i32 %3, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %.v.i = add nuw nsw i32 %.v.v.i, 8
   %i.g = zext nneg i32 %.v.i to i64               ; 2 uses
   %.not = icmp ult i32 %3, 1024
-  %i.h = or disjoint i32 %.v.v.i, 7               ; 2 uses
+  %i.h = or disjoint i32 %.v.v.i, 7
   %i.i = zext nneg i32 %i.h to i64                ; 3 uses
   %i.j = lshr i64 %i.i, 2
   %i.k = add nuw nsw i64 %i.j, 1                  ; 4 uses
-  %min.iters.check74 = icmp samesign ult i32 %i.h, 44 ; 2 uses
+  %min.iters.check74 = icmp samesign ult i32 %.v.v.i, 37 ; 2 uses
   br i1 %.not, label %.preheader.preheader, label %.preheader44.preheader
 
 .preheader44.preheader:                           ; preds = %bb.a
@@ -616,15 +616,15 @@ bb.a:
   %i.d = shl i32 %3, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %.v.i = add nuw nsw i32 %.v.v.i, 8
   %i.g = zext nneg i32 %.v.i to i64               ; 2 uses
   %.not = icmp ult i32 %3, 1024
-  %i.h = or disjoint i32 %.v.v.i, 7               ; 2 uses
+  %i.h = or disjoint i32 %.v.v.i, 7
   %i.i = zext nneg i32 %i.h to i64                ; 3 uses
   %i.j = lshr i64 %i.i, 1
   %i.k = add nuw nsw i64 %i.j, 1                  ; 4 uses
-  %min.iters.check110 = icmp samesign ult i32 %i.h, 14 ; 2 uses
+  %min.iters.check110 = icmp eq i32 %.v.v.i, 0    ; 2 uses
   br i1 %.not, label %.preheader.preheader, label %.preheader84.preheader
 
 .preheader84.preheader:                           ; preds = %bb.a
@@ -990,15 +990,15 @@ bb.a:
   %i.d = shl i32 %3, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %.v.i = add nuw nsw i32 %.v.v.i, 8
   %i.g = zext nneg i32 %.v.i to i64               ; 2 uses
   %.not = icmp ult i32 %3, 1024
-  %i.h = or disjoint i32 %.v.v.i, 7               ; 2 uses
+  %i.h = or disjoint i32 %.v.v.i, 7
   %i.i = zext nneg i32 %i.h to i64                ; 3 uses
   %i.j = lshr i64 %i.i, 2
   %i.k = add nuw nsw i64 %i.j, 1                  ; 4 uses
-  %min.iters.check114 = icmp samesign ult i32 %i.h, 28 ; 2 uses
+  %min.iters.check114 = icmp samesign ult i32 %.v.v.i, 21 ; 2 uses
   br i1 %.not, label %.preheader.preheader, label %.preheader84.preheader
 
 .preheader84.preheader:                           ; preds = %bb.a
@@ -1401,14 +1401,13 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c
-  %i.g = lshr exact i32 %.v.v.i, 2                ; 2 uses
-  %3 = or disjoint i32 %i.g, 1
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %i.g = lshr exact i32 %.v.v.i, 2
   %narrow = add nuw nsw i32 %i.g, 2
   %i.h = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.h, 2                     ; 2 uses
-  %4 = icmp samesign ult i32 %3, 3
-  br i1 %4, label %.epil.preheader, label %.new
+  %3 = icmp eq i32 %.v.v.i, 0
+  br i1 %3, label %.epil.preheader, label %.new
 
 .new:                                             ; preds = %bb.a
   %unroll_iter = and i64 %i.h, 1073741820
@@ -1811,15 +1810,14 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
   %i.g = ashr i32 %2, 10                          ; 5 uses
-  %i.h = lshr exact i32 %.v.v.i, 2                ; 2 uses
-  %3 = or disjoint i32 %i.h, 1
+  %i.h = lshr exact i32 %.v.v.i, 2
   %narrow = add nuw nsw i32 %i.h, 2
   %i.i = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.i, 2                     ; 2 uses
-  %4 = icmp samesign ult i32 %3, 3
-  br i1 %4, label %.epil.preheader, label %.new
+  %3 = icmp eq i32 %.v.v.i, 0
+  br i1 %3, label %.epil.preheader, label %.new
 
 .new:                                             ; preds = %bb.a
   %unroll_iter = and i64 %i.i, 1073741820
@@ -2222,7 +2220,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -2231,13 +2229,12 @@ bb.a:
   br i1 %i.h, label %do_urshr.exit.us.preheader.new, label %do_urshr.exit.preheader, !prof !82
 
 do_urshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 1                ; 2 uses
-  %3 = or disjoint i32 %i.l, 3
+  %i.l = lshr exact i32 %.v.v.i, 1
   %narrow = add nuw nsw i32 %i.l, 4
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 4                     ; 2 uses
-  %4 = icmp samesign ult i32 %3, 7
-  br i1 %4, label %do_urshr.exit.epil.preheader, label %do_urshr.exit.preheader.new
+  %3 = icmp eq i32 %.v.v.i, 0
+  br i1 %3, label %do_urshr.exit.epil.preheader, label %do_urshr.exit.preheader.new
 
 do_urshr.exit.preheader.new:                      ; preds = %do_urshr.exit.preheader
   %unroll_iter = and i64 %i.m, 2147483640
@@ -2346,7 +2343,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -2355,12 +2352,11 @@ bb.a:
   br i1 %i.h, label %do_urshr.exit.us.preheader.new, label %do_urshr.exit.preheader, !prof !82
 
 do_urshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 2                ; 2 uses
-  %3 = or disjoint i32 %i.l, 1
+  %i.l = lshr exact i32 %.v.v.i, 2
   %narrow = add nuw nsw i32 %i.l, 2
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 6                     ; 3 uses
-  %i.n = icmp samesign ult i32 %3, 7
+  %i.n = icmp samesign ult i32 %.v.v.i, 24
   br i1 %i.n, label %do_urshr.exit.epil.preheader, label %do_urshr.exit.preheader.new
 
 do_urshr.exit.preheader.new:                      ; preds = %do_urshr.exit.preheader
@@ -2763,7 +2759,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -2772,13 +2768,12 @@ bb.a:
   br i1 %i.h, label %do_srshr.exit.us.preheader.new, label %do_srshr.exit.preheader, !prof !82
 
 do_srshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 1                ; 2 uses
-  %3 = or disjoint i32 %i.l, 3
+  %i.l = lshr exact i32 %.v.v.i, 1
   %narrow = add nuw nsw i32 %i.l, 4
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 4                     ; 2 uses
-  %4 = icmp samesign ult i32 %3, 7
-  br i1 %4, label %do_srshr.exit.epil.preheader, label %do_srshr.exit.preheader.new
+  %3 = icmp eq i32 %.v.v.i, 0
+  br i1 %3, label %do_srshr.exit.epil.preheader, label %do_srshr.exit.preheader.new
 
 do_srshr.exit.preheader.new:                      ; preds = %do_srshr.exit.preheader
   %unroll_iter = and i64 %i.m, 2147483640
@@ -2891,7 +2886,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -2900,12 +2895,11 @@ bb.a:
   br i1 %i.h, label %do_srshr.exit.us.preheader.new, label %do_srshr.exit.preheader, !prof !82
 
 do_srshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 2                ; 2 uses
-  %3 = or disjoint i32 %i.l, 1
+  %i.l = lshr exact i32 %.v.v.i, 2
   %narrow = add nuw nsw i32 %i.l, 2
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 6                     ; 3 uses
-  %i.n = icmp samesign ult i32 %3, 7
+  %i.n = icmp samesign ult i32 %.v.v.i, 24
   br i1 %i.n, label %do_srshr.exit.epil.preheader, label %do_srshr.exit.preheader.new
 
 do_srshr.exit.preheader.new:                      ; preds = %do_srshr.exit.preheader
@@ -3308,7 +3302,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -3317,13 +3311,12 @@ bb.a:
   br i1 %i.h, label %do_srshr.exit.us.preheader.new, label %do_srshr.exit.preheader, !prof !82
 
 do_srshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 1                ; 2 uses
-  %3 = or disjoint i32 %i.l, 3
+  %i.l = lshr exact i32 %.v.v.i, 1
   %narrow = add nuw nsw i32 %i.l, 4
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 4                     ; 2 uses
-  %4 = icmp samesign ult i32 %3, 7
-  br i1 %4, label %do_srshr.exit.epil.preheader, label %do_srshr.exit.preheader.new
+  %3 = icmp eq i32 %.v.v.i, 0
+  br i1 %3, label %do_srshr.exit.epil.preheader, label %do_srshr.exit.preheader.new
 
 do_srshr.exit.preheader.new:                      ; preds = %do_srshr.exit.preheader
   %unroll_iter = and i64 %i.m, 2147483640
@@ -3436,7 +3429,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -3445,12 +3438,11 @@ bb.a:
   br i1 %i.h, label %do_srshr.exit.us.preheader.new, label %do_srshr.exit.preheader, !prof !82
 
 do_srshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 2                ; 2 uses
-  %3 = or disjoint i32 %i.l, 1
+  %i.l = lshr exact i32 %.v.v.i, 2
   %narrow = add nuw nsw i32 %i.l, 2
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 6                     ; 3 uses
-  %i.n = icmp samesign ult i32 %3, 7
+  %i.n = icmp samesign ult i32 %.v.v.i, 24
   br i1 %i.n, label %do_srshr.exit.epil.preheader, label %do_srshr.exit.preheader.new
 
 do_srshr.exit.preheader.new:                      ; preds = %do_srshr.exit.preheader
@@ -3853,15 +3845,14 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
   %i.g = ashr i32 %2, 10                          ; 5 uses
-  %i.h = lshr exact i32 %.v.v.i, 2                ; 2 uses
-  %3 = or disjoint i32 %i.h, 1
+  %i.h = lshr exact i32 %.v.v.i, 2
   %narrow = add nuw nsw i32 %i.h, 2
   %i.i = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.i, 2                     ; 2 uses
-  %4 = icmp samesign ult i32 %3, 3
-  br i1 %4, label %.epil.preheader, label %.new
+  %3 = icmp eq i32 %.v.v.i, 0
+  br i1 %3, label %.epil.preheader, label %.new
 
 .new:                                             ; preds = %bb.a
   %unroll_iter = and i64 %i.i, 1073741820
@@ -4264,7 +4255,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -4273,13 +4264,12 @@ bb.a:
   br i1 %i.h, label %do_urshr.exit.us.preheader.new, label %do_urshr.exit.preheader, !prof !82
 
 do_urshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 1                ; 2 uses
-  %3 = or disjoint i32 %i.l, 3
+  %i.l = lshr exact i32 %.v.v.i, 1
   %narrow = add nuw nsw i32 %i.l, 4
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 4                     ; 2 uses
-  %4 = icmp samesign ult i32 %3, 7
-  br i1 %4, label %do_urshr.exit.epil.preheader, label %do_urshr.exit.preheader.new
+  %3 = icmp eq i32 %.v.v.i, 0
+  br i1 %3, label %do_urshr.exit.epil.preheader, label %do_urshr.exit.preheader.new
 
 do_urshr.exit.preheader.new:                      ; preds = %do_urshr.exit.preheader
   %unroll_iter = and i64 %i.m, 2147483640
@@ -4390,7 +4380,7 @@ bb.a:
   %i.d = shl i32 %2, 3
   %i.e = and i32 %i.d, 2040
   %i.f = icmp eq i32 %i.b, 2
-  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 2 uses
+  %.v.v.i = select i1 %i.f, i32 %i.e, i32 %i.c    ; 3 uses
   %i.g = ashr i32 %2, 10                          ; 3 uses
   %i.h = icmp ult i32 %i.g, 64
   %i.i = zext nneg i32 %i.g to i64                ; 2 uses
@@ -4399,12 +4389,11 @@ bb.a:
   br i1 %i.h, label %do_urshr.exit.us.preheader.new, label %do_urshr.exit.preheader, !prof !82
 
 do_urshr.exit.preheader:                          ; preds = %bb.a
-  %i.l = lshr exact i32 %.v.v.i, 2                ; 2 uses
-  %3 = or disjoint i32 %i.l, 1
+  %i.l = lshr exact i32 %.v.v.i, 2
   %narrow = add nuw nsw i32 %i.l, 2
   %i.m = zext nneg i32 %narrow to i64             ; 2 uses
   %xtraiter = and i64 %i.m, 6                     ; 3 uses
-  %i.n = icmp samesign ult i32 %3, 7
+  %i.n = icmp samesign ult i32 %.v.v.i, 24
   br i1 %i.n, label %do_urshr.exit.epil.preheader, label %do_urshr.exit.preheader.new
 
 do_urshr.exit.preheader.new:                      ; preds = %do_urshr.exit.preheader

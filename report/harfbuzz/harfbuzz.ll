@@ -205,7 +205,7 @@ _ZNK2OT4GDEF13accelerator_t21sanitize_lookup_propsEj.exit.i.i: ; preds = %bb.r, 
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, i8 0, i64 24, i1 false)
   store i32 %.0.i.i.i, ptr %i.ah, align 8, !tbaa !1287
   %i.gd = load i32, ptr %i.aj, align 8, !tbaa !1288 ; 2 uses
-  %i.ge = icmp eq i32 %i.gd, 1                    ; 3 uses
+  %i.ge = icmp eq i32 %i.gd, 1                    ; 2 uses
   %.mux.i.i.i.i.i = zext i1 %i.ge to i8           ; 3 uses
   store i8 %.mux.i.i.i.i.i, ptr %i.ak, align 8, !tbaa !1289
   %i.gf = load i8, ptr %i.y, align 2, !tbaa !1266, !range !378, !noundef !291
@@ -222,13 +222,12 @@ _ZNK2OT4GDEF13accelerator_t21sanitize_lookup_propsEj.exit.i.i: ; preds = %bb.r, 
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.at, i8 0, i64 24, i1 false)
   store i32 %.0.i.i.i, ptr %i.as, align 8, !tbaa !1287
   %i.gj = load i8, ptr %i.z, align 1, !range !378
-  %spec.select = select i1 %i.ge, i8 1, i8 %i.gj
-  %spec.select83 = select i1 %i.ge, i8 0, i8 %i.gi
-  store i8 %spec.select, ptr %i.au, align 8, !tbaa !1289
+  %spec.select83 = select i1 %i.ge, i8 1, i8 %i.gj
+  store i8 %spec.select83, ptr %i.au, align 8, !tbaa !1289
   store i8 1, ptr %i.av, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i.i, ptr %i.aw, align 2, !tbaa !1291
   store i32 -1, ptr %i.ax, align 4, !tbaa !1292
-  store i8 %spec.select83, ptr %i.ay, align 1, !tbaa !1293
+  store i8 %i.gi, ptr %i.ay, align 1, !tbaa !1293
   store i8 0, ptr %i.az, align 4, !tbaa !1294
   %i.gk = getelementptr inbounds nuw i8, ptr %i.fe, i64 92
   store i32 0, ptr %i.gk, align 4, !tbaa !651
@@ -631,8 +630,8 @@ bb.l:                                             ; preds = %bb.k
   %.03449.i.i = phi ptr [ %i.be, %_ZN9hb_utf8_t6encodeEPhPKhj.exit.i.i ], [ %i.ap, %bb.l ] ; 4 uses
   %i.bc = load i8, ptr %.03449.i.i, align 1, !tbaa !278 ; 4 uses
   %i.bd = zext i8 %i.bc to i32
-  %5 = icmp slt i8 %i.bc, 0                       ; 2 uses
-  %spec.select.i.i.i = select i1 %5, i32 65533, i32 %i.bd ; 2 uses
+  %5 = icmp sgt i8 %i.bc, -1                      ; 2 uses
+  %spec.select.i.i.i = select i1 %5, i32 %i.bd, i32 65533 ; 2 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.03449.i.i, i64 1 ; 3 uses
   %i.bf = icmp samesign ult i32 %spec.select.i.i.i, 128
   br i1 %i.bf, label %bb.m, label %bb.n
@@ -646,7 +645,7 @@ bb.m:                                             ; preds = %.lr.ph.i.i
 bb.n:                                             ; preds = %.lr.ph.i.i
   %i.bi = ptrtoint ptr %.03350.i.i to i64
   %i.bj = sub i64 %i.ay, %i.bi                    ; 2 uses
-  br i1 %5, label %.thread39.i.i.i, label %bb.o
+  br i1 %5, label %bb.o, label %.thread39.i.i.i
 
 bb.o:                                             ; preds = %bb.n
   %i.bk = icmp sgt i64 %i.bj, 1
@@ -1049,26 +1048,26 @@ bb.t:                                             ; preds = %bb.s
 
 _ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i: ; preds = %bb.t, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i
   %.03348.i.i = phi ptr [ %i.dj, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i ], [ %4, %bb.t ] ; 2 uses
-  %.03447.i.i = phi ptr [ %5, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i ], [ %i.ap, %bb.t ] ; 2 uses
-  %5 = getelementptr inbounds nuw i8, ptr %.03447.i.i, i64 1 ; 4 uses
-  %6 = load i8, ptr %.03447.i.i, align 1, !tbaa !278 ; 2 uses
-  %i.di = icmp slt i8 %6, 0
-  %7 = zext i8 %6 to i32
-  %spec.select.i.i.i = select i1 %i.di, i32 65533, i32 %7
+  %.03447.i.i = phi ptr [ %7, %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i ], [ %i.ap, %bb.t ] ; 2 uses
+  %5 = load i8, ptr %.03447.i.i, align 1, !tbaa !278 ; 2 uses
+  %6 = zext i8 %5 to i32
+  %i.di = icmp slt i8 %5, 0
+  %spec.select.i.i.i = select i1 %i.di, i32 65533, i32 %6
+  %7 = getelementptr inbounds nuw i8, ptr %.03447.i.i, i64 1 ; 4 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %.03348.i.i, i64 4 ; 3 uses
   store i32 %spec.select.i.i.i, ptr %.03348.i.i, align 4, !tbaa !322
-  %i.dk = icmp ult ptr %5, %i.da
+  %i.dk = icmp ult ptr %7, %i.da
   %i.dl = icmp ult ptr %i.dj, %i.de
   %i.dm = select i1 %i.dk, i1 %i.dl, i1 false
   br i1 %i.dm, label %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i, label %._crit_edge.loopexit.i.i
 
 ._crit_edge.loopexit.i.i:                         ; preds = %_ZN13hb_utf32_xe_tIjLb1EE6encodeEPjPKjj.exit.i40.i
-  %.pre59.i.i = ptrtoaddr ptr %5 to i64
+  %.pre59.i.i = ptrtoaddr ptr %7 to i64
   br label %._crit_edge.i34.i
 
 ._crit_edge.i34.i:                                ; preds = %._crit_edge.loopexit.i.i, %bb.t
   %.pre.pre-phi.i.i = phi i64 [ %.pre59.i.i, %._crit_edge.loopexit.i.i ], [ %i.cz, %bb.t ]
-  %.034.lcssa.i35.i = phi ptr [ %5, %._crit_edge.loopexit.i.i ], [ %i.ap, %bb.t ]
+  %.034.lcssa.i35.i = phi ptr [ %7, %._crit_edge.loopexit.i.i ], [ %i.ap, %bb.t ]
   %.033.lcssa.i36.i = phi ptr [ %i.dj, %._crit_edge.loopexit.i.i ], [ %4, %bb.t ] ; 3 uses
   %i.dn = ptrtoint ptr %.033.lcssa.i36.i to i64
   %i.do = ptrtoint ptr %4 to i64
@@ -1471,7 +1470,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -1492,8 +1491,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -1516,11 +1514,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 56
@@ -1923,7 +1921,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -1944,8 +1942,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -1968,11 +1965,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -2375,7 +2372,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -2396,8 +2393,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -2420,11 +2416,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -2827,7 +2823,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -2848,8 +2844,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -2872,11 +2867,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 56
@@ -3279,7 +3274,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -3300,8 +3295,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -3324,11 +3318,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -3731,7 +3725,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -3752,8 +3746,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -3776,11 +3769,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -4183,7 +4176,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -4204,8 +4197,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -4228,11 +4220,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 4 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 56
@@ -4635,7 +4627,7 @@ _ZN2OT21hb_ot_apply_context_t15set_lookup_maskEjb.exit.i: ; preds = %bb.b
   %i.az = load i32, ptr %i.v, align 4, !tbaa !1284 ; 2 uses
   store i32 %i.az, ptr %i.t, align 8, !tbaa !1287
   %i.ba = load i32, ptr %i.w, align 8, !tbaa !1288 ; 2 uses
-  %i.bb = icmp eq i32 %i.ba, 1                    ; 3 uses
+  %i.bb = icmp eq i32 %i.ba, 1                    ; 2 uses
   %.mux.i.i.i.i.i = zext i1 %i.bb to i8           ; 3 uses
   store i8 %.mux.i.i.i.i.i, ptr %i.x, align 8, !tbaa !1289
   %i.bc = load i8, ptr %i.y, align 2, !tbaa !1266, !range !378, !noundef !291
@@ -4652,13 +4644,12 @@ _ZN2OT21hb_ot_apply_context_t15set_lookup_maskEjb.exit.i: ; preds = %bb.b
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, i8 0, i64 24, i1 false)
   store i32 %i.az, ptr %i.ah, align 8, !tbaa !1287
   %i.bg = load i8, ptr %i.aj, align 1, !range !378
-  %.sink.i.i = select i1 %i.bb, i8 1, i8 %i.bg
-  %i.bh = select i1 %i.bb, i8 0, i8 %i.bf
-  store i8 %.sink.i.i, ptr %i.ak, align 8, !tbaa !1289
+  %i.bh = select i1 %i.bb, i8 1, i8 %i.bg
+  store i8 %i.bh, ptr %i.ak, align 8, !tbaa !1289
   store i8 1, ptr %i.al, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i.i, ptr %i.am, align 2, !tbaa !1291
   store i32 -1, ptr %i.an, align 4, !tbaa !1292
-  store i8 %i.bh, ptr %i.ao, align 1, !tbaa !1293
+  store i8 %i.bf, ptr %i.ao, align 1, !tbaa !1293
   store i8 0, ptr %i.ap, align 4, !tbaa !1294
   %i.bi = getelementptr inbounds nuw [8 x i8], ptr %i.aq, i64 %indvars.iv.i
   %i.bj = load ptr, ptr %i.bi, align 8, !tbaa !1398 ; 2 uses
@@ -5061,7 +5052,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -5082,8 +5073,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -5106,11 +5096,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -5513,7 +5503,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -5534,8 +5524,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -5558,11 +5547,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 96
@@ -5965,7 +5954,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   %i.ap = getelementptr inbounds nuw i8, ptr %5, i64 292
   %i.aq = getelementptr inbounds nuw i8, ptr %5, i64 136
   %i.ar = load i32, ptr %i.aq, align 8, !tbaa !1288 ; 2 uses
-  %i.as = icmp eq i32 %i.ar, 1                    ; 3 uses
+  %i.as = icmp eq i32 %i.ar, 1                    ; 2 uses
   %.mux.i.i.i.i = zext i1 %i.as to i8             ; 3 uses
   %i.at = getelementptr inbounds nuw i8, ptr %5, i64 32
   %i.au = getelementptr inbounds nuw i8, ptr %5, i64 302
@@ -5986,8 +5975,7 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   %i.bj = getelementptr inbounds nuw i8, ptr %5, i64 301
   %i.bk = load i8, ptr %i.bj, align 1, !range !378
-  %.sink.i = select i1 %i.as, i8 1, i8 %i.bk
-  %i.bl = select i1 %i.as, i8 0, i8 %i.bc
+  %i.bl = select i1 %i.as, i8 1, i8 %i.bk
   %i.bm = getelementptr inbounds nuw i8, ptr %5, i64 96
   %i.bn = getelementptr inbounds nuw i8, ptr %5, i64 97
   %i.bo = getelementptr inbounds nuw i8, ptr %5, i64 98
@@ -6010,11 +5998,11 @@ _ZN11hb_buffer_t16unsafe_to_concatEjj.exit:       ; preds = %_ZN11hb_buffer_t16u
   store i32 %i.bs, ptr %i.bg, align 8, !tbaa !1286
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.bi, i8 0, i64 24, i1 false)
   store i32 8, ptr %i.bh, align 8, !tbaa !1287
-  store i8 %.sink.i, ptr %i.bm, align 8, !tbaa !1289
+  store i8 %i.bl, ptr %i.bm, align 8, !tbaa !1289
   store i8 1, ptr %i.bn, align 1, !tbaa !1290
   store i8 %.mux.i.i.i.i, ptr %i.bo, align 2, !tbaa !1291
   store i32 -1, ptr %i.bp, align 4, !tbaa !1292
-  store i8 %i.bl, ptr %i.bq, align 1, !tbaa !1293
+  store i8 %i.bc, ptr %i.bq, align 1, !tbaa !1293
   store i8 0, ptr %i.br, align 4, !tbaa !1294
   %i.bt = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 8 uses
   %i.bu = getelementptr inbounds nuw i8, ptr %2, i64 96

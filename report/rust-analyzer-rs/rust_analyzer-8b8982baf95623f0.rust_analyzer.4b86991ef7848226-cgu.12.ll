@@ -204,28 +204,26 @@ _RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilitie
   store i64 %.sink, ptr %i.dy, align 8
   %i.ep = load i64, ptr %i.dz, align 8, !range !22, !alias.scope !15369, !noundef !14
   %.not.i329 = icmp eq i64 %i.ep, -2              ; 6 uses
-  br i1 %.not.i329, label %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit.thread, label %2
+  br i1 %.not.i329, label %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit.thread, label %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit
 
-2:                                                ; preds = %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities19negotiated_encoding.exit
-  %3 = getelementptr inbounds nuw i8, ptr %1, i64 4164
-  %.sroa.03.0.copyload.i = load i8, ptr %3, align 4, !alias.scope !15369 ; 3 uses
-  %.not11.i = icmp eq i8 %.sroa.03.0.copyload.i, -1
-  br i1 %.not11.i, label %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit.thread, label %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit
-
-_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit: ; preds = %2
+_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit: ; preds = %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities19negotiated_encoding.exit
+  %2 = getelementptr inbounds nuw i8, ptr %1, i64 4164
+  %.sroa.03.0.copyload.i = load i8, ptr %2, align 4, !alias.scope !15369 ; 3 uses
+  %.not11.i = icmp ne i8 %.sroa.03.0.copyload.i, -1
   %.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %1, i64 4167
   %.sroa.8.0.copyload.i = load i8, ptr %.sroa.8.0..sroa_idx.i, align 1, !alias.scope !15369
   %or.cond.not.i = trunc i8 %.sroa.8.0.copyload.i to i1
+  %or.cond.i = select i1 %.not11.i, i1 %or.cond.not.i, i1 false
   %.not12.i = icmp ne i8 %.sroa.03.0.copyload.i, 2
-  %or.cond.not13.i = and i1 %.not12.i, %or.cond.not.i
+  %or.cond.not13.i = and i1 %.not12.i, %or.cond.i
   %i.eq = trunc nuw i8 %.sroa.03.0.copyload.i to i1
   %spec.select.i = select i1 %or.cond.not13.i, i1 %i.eq, i1 false
   %cond.fr = freeze i1 %spec.select.i
   %spec.select = select i1 %cond.fr, i8 2, i8 1
   br label %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit.thread
 
-_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit.thread: ; preds = %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit, %2, %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities19negotiated_encoding.exit
-  %4 = phi i8 [ 1, %2 ], [ %spec.select, %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit ], [ 1, %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities19negotiated_encoding.exit ]
+_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit.thread: ; preds = %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit, %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities19negotiated_encoding.exit
+  %3 = phi i8 [ 1, %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities19negotiated_encoding.exit ], [ %spec.select, %_RNvMNtNtCs6u1mgJOKDyY_13rust_analyzer3lsp12capabilitiesNtB2_18ClientCapabilities43did_save_text_document_dynamic_registration.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dx)
   store i64 -2, ptr %i.dx, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %i.dw)
@@ -628,7 +626,7 @@ _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs8yjYO7b73r2_
   %.sroa.519.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1578
   store i8 2, ptr %.sroa.519.0..sroa_idx, align 2
   %.sroa.620.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1579
-  store i8 %4, ptr %.sroa.620.0..sroa_idx, align 1
+  store i8 %3, ptr %.sroa.620.0..sroa_idx, align 1
   %.sroa.721.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1580
   store i8 2, ptr %.sroa.721.0..sroa_idx, align 4
   %.sroa.822.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 1581

@@ -205,8 +205,7 @@ _RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_
   %i.bc = getelementptr inbounds nuw i8, ptr %1, i64 129, !dbg !15778
   %i.bd = load i8, ptr %i.bc, align 1, !dbg !15778, !range !2648, !noundef !1285
     #dbg_value(i8 %i.bd, !15725, !DIExpression(), !15729)
-  %3 = and i8 %i.bd, 1, !dbg !15784
-  %.sroa.06.0.not = icmp eq i8 %3, 0, !dbg !15784
+  %3 = trunc i8 %i.bd to i1, !dbg !15784
     #dbg_value(i8 poison, !15695, !DIExpression(), !15742)
   %i.be = getelementptr inbounds nuw i8, ptr %i.d, i64 255, !dbg !15785
   %.val25 = load i8, ptr %i.be, align 1, !dbg !15785, !noundef !1285
@@ -215,7 +214,7 @@ _RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_
     #dbg_value(ptr poison, !4786, !DIExpression(), !15621)
     #dbg_value(ptr poison, !4786, !DIExpression(), !15623)
     #dbg_value(ptr poison, !4769, !DIExpression(), !15617)
-    #dbg_value(i1 %.sroa.06.0.not, !4770, !DIExpression(DW_OP_not, DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !15617)
+    #dbg_value(i1 %3, !4770, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !15617)
     #dbg_value(i64 100, !4780, !DIExpression(), !15624)
     #dbg_value(ptr poison, !4788, !DIExpression(), !15626)
     #dbg_value(ptr poison, !4795, !DIExpression(), !15628)
@@ -233,7 +232,7 @@ _RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_
     #dbg_value(i64 %i.bg, !4773, !DIExpression(DW_OP_constu, 1, DW_OP_shl, DW_OP_constu, 4, DW_OP_mul, DW_OP_stack_value), !15644)
     #dbg_value(!DIArgList(i64 poison, i64 poison, i64 poison), !4774, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_LLVM_arg, 2, DW_OP_minus, DW_OP_constu, 63, DW_OP_and, DW_OP_shl, DW_OP_constu, 4, DW_OP_mul, DW_OP_stack_value), !15645)
     #dbg_value(i64 24, !4775, !DIExpression(), !15646)
-  br i1 %.sroa.06.0.not, label %bb.k, label %bb.m, !dbg !15787
+  br i1 %3, label %bb.m, label %bb.k, !dbg !15787
 
 bb.k:                                             ; preds = %bb.m, %_RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_from_nfa.exit
   %.sroa.0.0.i = phi i64 [ %i.br, %bb.m ], [ 24, %_RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_from_nfa.exit ], !dbg !15788
@@ -636,8 +635,7 @@ _RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_
   %i.bj = getelementptr inbounds nuw i8, ptr %1, i64 129, !dbg !16714 ; 2 uses
   %i.bk = load i8, ptr %i.bj, align 1, !dbg !16714, !range !2648, !noundef !1285
     #dbg_value(i8 %i.bk, !16528, !DIExpression(), !16534)
-  %3 = and i8 %i.bk, 1, !dbg !16720
-  %.sroa.06.0.not = icmp eq i8 %3, 0, !dbg !16720
+  %3 = trunc i8 %i.bk to i1, !dbg !16720
   %i.bl = getelementptr inbounds nuw i8, ptr %i.e, i64 255, !dbg !16718
   %.val59 = load i8, ptr %i.bl, align 1, !dbg !16718, !noundef !1285
     #dbg_value(ptr poison, !4766, !DIExpression(), !16278)
@@ -645,7 +643,7 @@ _RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_
     #dbg_value(ptr poison, !4786, !DIExpression(), !16282)
     #dbg_value(ptr poison, !4786, !DIExpression(), !16284)
     #dbg_value(ptr poison, !4769, !DIExpression(), !16278)
-    #dbg_value(i1 %.sroa.06.0.not, !4770, !DIExpression(DW_OP_not, DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !16278)
+    #dbg_value(i1 %3, !4770, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !16278)
     #dbg_value(i64 100, !4780, !DIExpression(), !16285)
     #dbg_value(ptr poison, !4788, !DIExpression(), !16287)
     #dbg_value(ptr poison, !4795, !DIExpression(), !16289)
@@ -663,7 +661,7 @@ _RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_
     #dbg_value(i64 %i.bn, !4773, !DIExpression(DW_OP_constu, 1, DW_OP_shl, DW_OP_constu, 4, DW_OP_mul, DW_OP_stack_value), !16305)
     #dbg_value(!DIArgList(i64 poison, i64 poison, i64 poison), !4774, !DIExpression(DW_OP_LLVM_arg, 0, DW_OP_LLVM_arg, 1, DW_OP_LLVM_arg, 2, DW_OP_minus, DW_OP_constu, 63, DW_OP_and, DW_OP_shl, DW_OP_constu, 4, DW_OP_mul, DW_OP_stack_value), !16306)
     #dbg_value(i64 24, !4775, !DIExpression(), !16307)
-  br i1 %.sroa.06.0.not, label %bb.l, label %bb.n, !dbg !16722
+  br i1 %3, label %bb.n, label %bb.l, !dbg !16722
 
 bb.l:                                             ; preds = %bb.n, %_RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_from_nfa.exit
   %.sroa.0.0.i = phi i64 [ %i.by, %bb.n ], [ 24, %_RNvMs6_NtNtCs9GYDdpCSJ4S_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_from_nfa.exit ], !dbg !16723
@@ -970,17 +968,15 @@ bb.ac:                                            ; preds = %bb.ab, %_RNvXs4_NtC
   %i.en = load i64, ptr %i.em, align 16, !dbg !16810, !range !2651, !alias.scope !16621, !noundef !1285 ; 2 uses
   %i.eo = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !16811
   %.val30.i = load i64, ptr %i.eo, align 8, !dbg !16811, !alias.scope !16621
-  %4 = and i64 %i.en, 1, !dbg !16811
-  %5 = icmp eq i64 %4, 0, !dbg !16811
-  %.sroa.510.0.i = select i1 %5, i64 undef, i64 %.val30.i, !dbg !16811
+  %4 = trunc i64 %i.en to i1, !dbg !16811
+  %.sroa.510.0.i = select i1 %4, i64 %.val30.i, i64 undef, !dbg !16811
     #dbg_value(ptr %1, !16665, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !16488)
   %i.ep = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !16812
   %i.eq = load i64, ptr %i.ep, align 16, !dbg !16812, !range !2651, !alias.scope !16621, !noundef !1285 ; 2 uses
   %i.er = getelementptr inbounds nuw i8, ptr %1, i64 88, !dbg !16813
   %.val28.i = load i64, ptr %i.er, align 8, !dbg !16813, !alias.scope !16621
-  %6 = and i64 %i.eq, 1, !dbg !16813
-  %7 = icmp eq i64 %6, 0, !dbg !16813
-  %.sroa.512.0.i = select i1 %7, i64 undef, i64 %.val28.i, !dbg !16813
+  %5 = trunc i64 %i.eq to i1, !dbg !16813
+  %.sroa.512.0.i = select i1 %5, i64 %.val28.i, i64 undef, !dbg !16813
   %.sroa.57.0.i = select i1 %i.cv, i64 %i.ej, i64 undef, !dbg !16808
   %i.es = load ptr, ptr %i.g, align 8, !dbg !16814, !nonnull !1285, !noundef !1285
   %.sroa.011.sroa.23.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144, !dbg !16815

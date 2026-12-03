@@ -206,9 +206,8 @@ bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @_RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.e, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %i.n, i64 noundef %i.o, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.g, i1 noundef zeroext true, ptr noalias nofree noundef nonnull dereferenceable_or_null(1) %i.f, ptr noalias nofree noundef dereferenceable_or_null(1) null)
   %i.al = load i64, ptr %i.e, align 8, !range !39, !noundef !11
-  %3 = and i64 %i.al, 1
-  %or.cond.not69 = icmp eq i64 %3, 0
-  br i1 %or.cond.not69, label %._crit_edge, label %.lr.ph
+  %3 = trunc i64 %i.al to i1
+  br i1 %3, label %.lr.ph, label %._crit_edge
 
 .lr.ph:                                           ; preds = %.split
   %i.am = getelementptr inbounds nuw i8, ptr %i.e, i64 8 ; 3 uses
@@ -415,9 +414,8 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtC
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @_RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.e, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %i.n, i64 noundef %i.o, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.g, i1 noundef zeroext true, ptr noalias nofree noundef nonnull dereferenceable_or_null(1) %i.f, ptr noalias nofree noundef dereferenceable_or_null(1) null)
   %i.ct = load i64, ptr %i.e, align 8, !range !39, !noundef !11
-  %4 = and i64 %i.ct, 1
-  %or.cond.not.us = icmp eq i64 %4, 0
-  br i1 %or.cond.not.us, label %._crit_edge, label %.lr.ph.split.split.us
+  %4 = trunc i64 %i.ct to i1
+  br i1 %4, label %.lr.ph.split.split.us, label %._crit_edge
 
 bb.n:                                             ; preds = %_RNvYNtNtCslLGyqsphxMB_10widestring6utfstr8Utf32StrNtCskr4qsHYS30i_15fish_widestring4WExt7char_atCs8frGy5WneL6_4fish.exit.thread
   tail call void @_RNvNtNtCs3oUPovFnLWP_4core5slice5index16slice_index_fail(i64 noundef %i.s, i64 noundef %i.t, i64 noundef %i.v, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @91) #54
@@ -678,9 +676,8 @@ _RINvNtCs3oUPovFnLWP_4core3ptr9drop_glueINtNtCs1xwejQucwHj_5alloc3vec3VecNtNtNtC
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @_RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.e, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %i.n, i64 noundef %i.o, ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.g, i1 noundef zeroext true, ptr noalias nofree noundef nonnull dereferenceable_or_null(1) %i.f, ptr noalias nofree noundef dereferenceable_or_null(1) null)
   %i.eg = load i64, ptr %i.e, align 8, !range !39, !noundef !11
-  %5 = and i64 %i.eg, 1
-  %or.cond.not = icmp eq i64 %5, 0
-  br i1 %or.cond.not, label %._crit_edge, label %.lr.ph.split.split, !llvm.loop !1569
+  %5 = trunc i64 %i.eg to i1
+  br i1 %5, label %.lr.ph.split.split, label %._crit_edge, !llvm.loop !1569
 
 bb.ae:                                            ; preds = %bb.x, %.body69
   %i.eh = landingpad { ptr, i32 }
@@ -1083,13 +1080,13 @@ _RNvNtNtCs8frGy5WneL6_4fish9highlight9highlight25contains_pending_variable.exit:
 
 bb.ad:                                            ; preds = %_RNvNtNtCs8frGy5WneL6_4fish9highlight9highlight25contains_pending_variable.exit
   %.not85 = icmp eq i8 %i.eh, 2
+  %2 = trunc i8 %i.eh to i1
   %spec.select = select i1 %.not85, i32 65536, i32 917504
-  %spec.select25 = trunc i8 %i.eh to i1
   br label %_RNvMs0_NtNtCs8frGy5WneL6_4fish9highlight9highlightNtB5_11Highlighter11io_still_ok.exit.thread
 
 _RNvMs0_NtNtCs8frGy5WneL6_4fish9highlight9highlightNtB5_11Highlighter11io_still_ok.exit.thread: ; preds = %.noexc67, %bb.aa, %bb.p, %_RNvMs0_NtNtCs8frGy5WneL6_4fish9highlight9highlightNtB5_11Highlighter11io_still_ok.exit, %bb.ad
   %.sroa.014.0 = phi i32 [ 917504, %_RNvMs0_NtNtCs8frGy5WneL6_4fish9highlight9highlightNtB5_11Highlighter11io_still_ok.exit ], [ 917504, %bb.p ], [ %spec.select, %bb.ad ], [ 917504, %bb.aa ], [ 917504, %.noexc67 ] ; 2 uses
-  %.sroa.06.0 = phi i1 [ false, %_RNvMs0_NtNtCs8frGy5WneL6_4fish9highlight9highlightNtB5_11Highlighter11io_still_ok.exit ], [ false, %bb.p ], [ %spec.select25, %bb.ad ], [ false, %bb.aa ], [ false, %.noexc67 ]
+  %.sroa.06.0 = phi i1 [ false, %_RNvMs0_NtNtCs8frGy5WneL6_4fish9highlight9highlightNtB5_11Highlighter11io_still_ok.exit ], [ false, %bb.p ], [ %2, %bb.ad ], [ false, %bb.aa ], [ false, %.noexc67 ]
   %.val = load ptr, ptr %i.ae, align 8            ; 2 uses
   %.val26 = load i64, ptr %i.af, align 8          ; 4 uses
   %i.ei = invoke { i32, i32 } @_RNvYNtNtCs8frGy5WneL6_4fish3ast7String_NtB4_4Node12source_rangeB6_(ptr noundef nonnull %i.q) #52

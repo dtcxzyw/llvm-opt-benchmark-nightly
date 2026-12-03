@@ -205,7 +205,7 @@ bb.au:                                            ; preds = %_ZN7testing15Assert
   br label %bb.cn
 
 bb.av:                                            ; preds = %bb.av, %bb.ar
-  %.0169 = phi i64 [ 0, %bb.ar ], [ %i.cv, %bb.av ] ; 5 uses
+  %.0169 = phi i64 [ 0, %bb.ar ], [ %i.cv, %bb.av ] ; 6 uses
   %i.ch = trunc i64 %.0169 to i8
   %i.ci = and i8 %i.ch, 4
   %i.cj = shl nuw nsw i8 1, %i.ci
@@ -214,17 +214,16 @@ bb.av:                                            ; preds = %bb.av, %bb.ar
   %i.cm = load i8, ptr %i.cl, align 1, !tbaa !53
   %i.cn = or i8 %i.cm, %i.cj
   store i8 %i.cn, ptr %i.cl, align 1, !tbaa !53
-  %17 = or disjoint i64 %.0169, 2                 ; 2 uses
-  %i.co = trunc i64 %17 to i8
-  %i.cp = and i8 %i.co, 6
-  %i.cq = shl nuw nsw i8 1, %i.cp
+  %i.co = trunc i64 %.0169 to i8
+  %i.cp = and i8 %i.co, 4
+  %i.cq = shl nuw nsw i8 4, %i.cp
   %i.cr = lshr i64 %.0169, 3
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cf, i64 %i.cr ; 2 uses
   %i.ct = load i8, ptr %i.cs, align 1, !tbaa !53
   %i.cu = or i8 %i.ct, %i.cq
   store i8 %i.cu, ptr %i.cs, align 1, !tbaa !53
   %i.cv = add nuw nsw i64 %.0169, 4
-  %i.cw = icmp samesign ult i64 %17, 498
+  %i.cw = icmp samesign ult i64 %.0169, 496
   br i1 %i.cw, label %bb.av, label %bb.as, !llvm.loop !237
 
 bb.aw:                                            ; preds = %bb.as
@@ -627,7 +626,7 @@ bb.ar:                                            ; preds = %_ZN7testing15Assert
   br label %bb.cl
 
 bb.as:                                            ; preds = %bb.as, %bb.ao
-  %.0134 = phi i64 [ 0, %bb.ao ], [ %i.cp, %bb.as ] ; 5 uses
+  %.0134 = phi i64 [ 0, %bb.ao ], [ %i.cp, %bb.as ] ; 6 uses
   %i.cb = trunc i64 %.0134 to i8
   %i.cc = and i8 %i.cb, 4
   %i.cd = shl nuw nsw i8 1, %i.cc
@@ -636,17 +635,16 @@ bb.as:                                            ; preds = %bb.as, %bb.ao
   %i.cg = load i8, ptr %i.cf, align 1, !tbaa !53
   %i.ch = or i8 %i.cg, %i.cd
   store i8 %i.ch, ptr %i.cf, align 1, !tbaa !53
-  %19 = or disjoint i64 %.0134, 2                 ; 2 uses
-  %i.ci = trunc i64 %19 to i8
-  %i.cj = and i8 %i.ci, 6
-  %i.ck = shl nuw nsw i8 1, %i.cj
+  %i.ci = trunc i64 %.0134 to i8
+  %i.cj = and i8 %i.ci, 4
+  %i.ck = shl nuw nsw i8 4, %i.cj
   %i.cl = lshr i64 %.0134, 3
   %i.cm = getelementptr inbounds nuw i8, ptr %i.bz, i64 %i.cl ; 2 uses
   %i.cn = load i8, ptr %i.cm, align 1, !tbaa !53
   %i.co = or i8 %i.cn, %i.ck
   store i8 %i.co, ptr %i.cm, align 1, !tbaa !53
   %i.cp = add nuw nsw i64 %.0134, 4
-  %i.cq = icmp samesign ult i64 %19, 498
+  %i.cq = icmp samesign ult i64 %.0134, 496
   br i1 %i.cq, label %bb.as, label %bb.ap, !llvm.loop !241
 
 bb.at:                                            ; preds = %bb.ap

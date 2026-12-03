@@ -204,10 +204,10 @@ define linkonce_odr hidden void @_ZNK2cv20ParallelStackBlurRowIhiEclERKNS_5Range
 bb.a:
   %2 = alloca %"class.cv::AutoBuffer", align 8    ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 14 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !30   ; 5 uses
-  %i.c = shl nsw i32 %i.b, 1                      ; 3 uses
-  %i.d = or disjoint i32 %i.c, 1                  ; 4 uses
-  %i.e = icmp slt i32 %i.d, 10
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !30   ; 4 uses
+  %i.c = shl i32 %i.b, 1                          ; 5 uses
+  %i.d = or disjoint i32 %i.c, 1                  ; 3 uses
+  %i.e = icmp slt i32 %i.b, 5
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 4 uses
   %i.g = load i32, ptr %i.f, align 4, !tbaa !31   ; 3 uses
   %i.h = icmp sgt i32 %i.g, %i.d
@@ -240,12 +240,11 @@ bb.a:
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 7 uses
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %smax552 = tail call i32 @llvm.smax.i32(i32 %i.c, i32 0)
   %i.v = sext i32 %i.m to i64
   %.pre583.pre = load i32, ptr %i.s, align 4, !tbaa !34
-  %i.w = zext nneg i32 %smax552 to i64            ; 2 uses
-  %i.x = icmp eq i32 %i.b, 0
-  %i.y = icmp eq i32 %i.b, 0
+  %i.w = zext i32 %i.c to i64                     ; 2 uses
+  %i.x = icmp eq i32 %i.c, 0
+  %i.y = icmp eq i32 %i.c, 0
   br label %bb.n
 
 .lr.ph459:                                        ; preds = %.preheader375, %_ZNSt6vectorItSaItEE9push_backEOt.exit
@@ -648,10 +647,10 @@ define linkonce_odr hidden void @_ZNK2cv20ParallelStackBlurRowIsiEclERKNS_5Range
 bb.a:
   %2 = alloca %"class.cv::AutoBuffer", align 8    ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 10 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !45   ; 5 uses
-  %i.c = shl nsw i32 %i.b, 1                      ; 3 uses
-  %i.d = or disjoint i32 %i.c, 1                  ; 4 uses
-  %i.e = icmp slt i32 %i.d, 10
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !45   ; 4 uses
+  %i.c = shl i32 %i.b, 1                          ; 5 uses
+  %i.d = or disjoint i32 %i.c, 1                  ; 3 uses
+  %i.e = icmp slt i32 %i.b, 5
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   %i.g = load i32, ptr %i.f, align 4, !tbaa !46   ; 3 uses
   %i.h = icmp sgt i32 %i.g, %i.d
@@ -704,7 +703,6 @@ bb.a:
   %.not314477 = icmp slt i32 %i.ac, 1
   %i.am = icmp slt i32 %i.ai, 1
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %smax551 = tail call i32 @llvm.smax.i32(i32 %i.c, i32 0)
   %i.ao = zext i32 %i.ac to i64                   ; 2 uses
   %i.ap = shl nuw nsw i64 %i.ao, 1
   %i.aq = sext i32 %i.ai to i64                   ; 4 uses
@@ -719,9 +717,9 @@ bb.a:
   %wide.trip.count575 = sext i32 %i.aj to i64
   %wide.trip.count570 = zext i32 %i.ar to i64     ; 4 uses
   %wide.trip.count590 = sext i32 %i.ag to i64
-  %i.ay = zext nneg i32 %smax551 to i64           ; 2 uses
+  %i.ay = zext i32 %i.c to i64                    ; 2 uses
   %brmerge691 = select i1 %i.ad, i1 true, i1 %i.aw
-  %i.az = icmp eq i32 %i.b, 0
+  %i.az = icmp eq i32 %i.c, 0
   %i.ba = add nsw i64 %wide.trip.count570, -1     ; 2 uses
   %min.iters.check727 = icmp ugt i32 %i.ar, 8
   %ident.check.not = icmp eq i32 %i.ai, 1
@@ -732,7 +730,7 @@ bb.a:
   %i.bc = and i64 %wide.trip.count570, 1
   %lcmp.mod777.not.not = icmp eq i64 %i.bc, 0
   %i.bd = add nsw i64 %wide.trip.count570, -1
-  %i.be = icmp eq i32 %i.b, 0
+  %i.be = icmp eq i32 %i.c, 0
   br label %bb.n
 
 .lr.ph458:                                        ; preds = %.preheader374, %_ZNSt6vectorItSaItEE9push_backEOt.exit
@@ -1135,10 +1133,10 @@ define linkonce_odr hidden void @_ZNK2cv20ParallelStackBlurRowItiEclERKNS_5Range
 bb.a:
   %2 = alloca %"class.cv::AutoBuffer", align 8    ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 10 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !58   ; 5 uses
-  %i.c = shl nsw i32 %i.b, 1                      ; 3 uses
-  %i.d = or disjoint i32 %i.c, 1                  ; 4 uses
-  %i.e = icmp slt i32 %i.d, 10
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !58   ; 4 uses
+  %i.c = shl i32 %i.b, 1                          ; 5 uses
+  %i.d = or disjoint i32 %i.c, 1                  ; 3 uses
+  %i.e = icmp slt i32 %i.b, 5
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   %i.g = load i32, ptr %i.f, align 4, !tbaa !59   ; 3 uses
   %i.h = icmp sgt i32 %i.g, %i.d
@@ -1191,7 +1189,6 @@ bb.a:
   %.not314477 = icmp slt i32 %i.ac, 1
   %i.am = icmp slt i32 %i.ai, 1
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %smax551 = tail call i32 @llvm.smax.i32(i32 %i.c, i32 0)
   %i.ao = zext i32 %i.ac to i64                   ; 2 uses
   %i.ap = shl nuw nsw i64 %i.ao, 1
   %i.aq = sext i32 %i.ai to i64                   ; 4 uses
@@ -1206,9 +1203,9 @@ bb.a:
   %wide.trip.count575 = sext i32 %i.aj to i64
   %wide.trip.count570 = zext i32 %i.ar to i64     ; 4 uses
   %wide.trip.count590 = sext i32 %i.ag to i64
-  %i.ay = zext nneg i32 %smax551 to i64           ; 2 uses
+  %i.ay = zext i32 %i.c to i64                    ; 2 uses
   %brmerge691 = select i1 %i.ad, i1 true, i1 %i.aw
-  %i.az = icmp eq i32 %i.b, 0
+  %i.az = icmp eq i32 %i.c, 0
   %i.ba = add nsw i64 %wide.trip.count570, -1     ; 2 uses
   %min.iters.check727 = icmp ugt i32 %i.ar, 8
   %ident.check.not = icmp eq i32 %i.ai, 1
@@ -1219,7 +1216,7 @@ bb.a:
   %i.bc = and i64 %wide.trip.count570, 1
   %lcmp.mod777.not.not = icmp eq i64 %i.bc, 0
   %i.bd = add nsw i64 %wide.trip.count570, -1
-  %i.be = icmp eq i32 %i.b, 0
+  %i.be = icmp eq i32 %i.c, 0
   br label %bb.n
 
 .lr.ph458:                                        ; preds = %.preheader374, %_ZNSt6vectorItSaItEE9push_backEOt.exit
@@ -1622,10 +1619,10 @@ define linkonce_odr hidden void @_ZNK2cv20ParallelStackBlurRowIffEclERKNS_5Range
 bb.a:
   %2 = alloca %"class.cv::AutoBuffer", align 8    ; 7 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 5 uses
-  %i.b = load i32, ptr %i.a, align 8, !tbaa !71   ; 5 uses
-  %i.c = shl nsw i32 %i.b, 1                      ; 3 uses
-  %i.d = or disjoint i32 %i.c, 1                  ; 4 uses
-  %i.e = icmp slt i32 %i.d, 10
+  %i.b = load i32, ptr %i.a, align 8, !tbaa !71   ; 4 uses
+  %i.c = shl i32 %i.b, 1                          ; 5 uses
+  %i.d = or disjoint i32 %i.c, 1                  ; 3 uses
+  %i.e = icmp slt i32 %i.b, 5
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 28 ; 2 uses
   %i.g = load i32, ptr %i.f, align 4, !tbaa !72   ; 3 uses
   %i.h = icmp sgt i32 %i.g, %i.d
@@ -1678,7 +1675,6 @@ bb.a:
   %.not309448 = icmp slt i32 %i.ac, 1
   %i.am = icmp slt i32 %i.ai, 1
   %i.an = getelementptr inbounds nuw i8, ptr %0, i64 32
-  %smax540 = tail call i32 @llvm.smax.i32(i32 %i.c, i32 0)
   %i.ao = sext i32 %i.ai to i64                   ; 7 uses
   %i.ap = add i32 %i.ac, 1                        ; 2 uses
   %i.aq = sext i32 %i.ak to i64                   ; 6 uses
@@ -1722,7 +1718,7 @@ bb.a:
   %scevgep1087 = getelementptr inbounds nuw i8, ptr %0, i64 44
   %i.bm = mul nuw i64 %wide.trip.count551, %i.at
   %i.bn = shl i64 %i.bm, 2
-  %i.bo = zext nneg i32 %smax540 to i64           ; 2 uses
+  %i.bo = zext i32 %i.c to i64                    ; 2 uses
   %i.bp = add nsw i64 %wide.trip.count566, -1     ; 3 uses
   %i.bq = getelementptr i8, ptr %i.z, i64 %i.bn
   %i.br = getelementptr i8, ptr %i.bq, i64 %i.bk
@@ -1730,7 +1726,7 @@ bb.a:
   %i.bt = getelementptr i8, ptr %i.bs, i64 %i.ay
   %i.bu = getelementptr i8, ptr %i.bt, i64 %i.az
   %brmerge669 = select i1 %i.ad, i1 true, i1 %i.as
-  %i.bv = icmp eq i32 %i.b, 0
+  %i.bv = icmp eq i32 %i.c, 0
   %min.iters.check1090 = icmp ult i32 %i.ai, 8
   %n.vec1096 = and i64 %i.at, 2147483640          ; 3 uses
   %cmp.n1103 = icmp eq i64 %n.vec1096, %i.at
@@ -1757,7 +1753,7 @@ bb.a:
   %i.cb = add nsw i64 %n.vec1068, %i.aq
   %cmp.n1079 = icmp eq i64 %i.bx, %n.vec1068
   %i.cc = add nsw i64 %wide.trip.count571, -1
-  %i.cd = icmp eq i32 %i.b, 0
+  %i.cd = icmp eq i32 %i.c, 0
   %min.iters.check1022 = icmp ult i32 %i.ai, 8
   %n.vec1028 = and i64 %i.at, 2147483640          ; 3 uses
   %cmp.n1035 = icmp eq i64 %n.vec1028, %i.at

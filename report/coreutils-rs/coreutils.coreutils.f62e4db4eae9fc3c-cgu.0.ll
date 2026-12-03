@@ -205,9 +205,8 @@ bb.i:                                             ; preds = %bb.f
   %i.dc = extractvalue { i64, i8 } %i.db, 1       ; 2 uses
   %.not159.not.i = icmp eq i8 %i.dc, 2
   %i.dd = extractvalue { i64, i8 } %i.db, 0
+  %4 = trunc i8 %i.dc to i1                       ; 2 uses
   %.sroa.0143.0.i = select i1 %.not159.not.i, i64 0, i64 %i.dd
-  %4 = and i8 %i.dc, 1
-  %.sroa.0144.0.not.i = icmp eq i8 %4, 0          ; 2 uses
   %i.de = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.df = load i64, ptr %i.de, align 8, !range !26, !alias.scope !18785, !noundef !12
   %i.dg = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -230,9 +229,8 @@ bb.j:                                             ; preds = %bb.f
   %i.du = extractvalue { i64, i8 } %i.dt, 1       ; 2 uses
   %.not156.not.i = icmp eq i8 %i.du, 2
   %i.dv = extractvalue { i64, i8 } %i.dt, 0
+  %5 = trunc i8 %i.du to i1
   %.sroa.0145.0.i = select i1 %.not156.not.i, i64 0, i64 %i.dv
-  %5 = and i8 %i.du, 1
-  %.sroa.0146.0.not.i = icmp eq i8 %5, 0
   %i.dw = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.dx = load i64, ptr %i.dw, align 8, !range !26, !alias.scope !18785, !noundef !12
   %i.dy = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -255,9 +253,8 @@ bb.k:                                             ; preds = %bb.f
   %i.em = extractvalue { i64, i8 } %i.el, 1       ; 2 uses
   %.not.not.i = icmp eq i8 %i.em, 2
   %i.en = extractvalue { i64, i8 } %i.el, 0
+  %6 = trunc i8 %i.em to i1
   %.sroa.0147.0.i = select i1 %.not.not.i, i64 0, i64 %i.en ; 2 uses
-  %6 = and i8 %i.em, 1
-  %.sroa.0148.0.not.i = icmp eq i8 %6, 0
   %i.eo = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.ep = load i64, ptr %i.eo, align 8, !range !26, !alias.scope !18785, !noundef !12
   %i.eq = getelementptr inbounds nuw i8, ptr %1, i64 40
@@ -591,7 +588,7 @@ bb.aj:                                            ; preds = %bb.ai
   %i.hn = load i8, ptr %i.hm, align 1, !range !37, !alias.scope !18785, !noundef !12 ; 2 uses
   %i.ho = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.hp = load i8, ptr %i.ho, align 2, !range !37, !alias.scope !18785
-  %.sroa.081.0317.i = select i1 %.sroa.0144.0.not.i, i8 %i.hp, i8 0 ; 2 uses
+  %.sroa.081.0317.i = select i1 %4, i8 0, i8 %i.hp ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z), !noalias !18786
   %i.hq = icmp eq i64 %i.dn, 0
   %i.hr = icmp eq i64 %i.dk, 0
@@ -603,7 +600,7 @@ bb.ak:                                            ; preds = %bb.i
   %i.ht = load i8, ptr %i.hs, align 1, !range !37, !alias.scope !18785, !noundef !12
   %i.hu = getelementptr inbounds nuw i8, ptr %1, i64 2
   %i.hv = load i8, ptr %i.hu, align 2, !range !37, !alias.scope !18785
-  %.sroa.081.0.i = select i1 %.sroa.0144.0.not.i, i8 %i.hv, i8 0
+  %.sroa.081.0.i = select i1 %4, i8 0, i8 %i.hv
   call void @llvm.lifetime.start.p0(ptr nonnull %i.z), !noalias !18786
   %i.hw = tail call i64 @llvm.abs.i64(i64 %i.dn, i1 false)
   %storemerge.i.i = zext i64 %i.hw to i128
@@ -673,7 +670,7 @@ bb.aq:                                            ; preds = %bb.bl, %bb.j
   %.sroa.094.0.copyload.i = load i16, ptr %i.ij, align 2, !alias.scope !18785 ; 5 uses
   %i.ik = getelementptr inbounds nuw i8, ptr %1, i64 1
   %i.il = load i8, ptr %i.ik, align 1, !range !37, !alias.scope !18785
-  %.sroa.096.0.i = select i1 %.sroa.0146.0.not.i, i8 %i.il, i8 0
+  %.sroa.096.0.i = select i1 %5, i8 0, i8 %i.il
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m), !noalias !18786
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w), !noalias !18786
   store i64 %i.ef, ptr %i.w, align 8, !noalias !18830
@@ -975,7 +972,7 @@ bb.bn:                                            ; preds = %bb.da, %bb.k
   %i.jt = load i8, ptr %i.js, align 2, !range !37, !alias.scope !18785, !noundef !12 ; 2 uses
   %i.ju = getelementptr inbounds nuw i8, ptr %1, i64 3
   %i.jv = load i8, ptr %i.ju, align 1, !range !37, !alias.scope !18785
-  %.sroa.0109.0.i = select i1 %.sroa.0148.0.not.i, i8 %i.jv, i8 0 ; 5 uses
+  %.sroa.0109.0.i = select i1 %6, i8 0, i8 %i.jv  ; 5 uses
   %i.jw = load ptr, ptr %i.ao, align 8, !noalias !18786, !nonnull !12, !align !23, !noundef !12 ; 2 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !18838)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !18786

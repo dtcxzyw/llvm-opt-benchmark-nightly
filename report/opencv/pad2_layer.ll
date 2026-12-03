@@ -205,7 +205,7 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #22
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(120) %12, i8 0, i64 120, i1 false)
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 4
-  %i.m = load i32, ptr %i.l, align 4, !tbaa !193  ; 6 uses
+  %i.m = load i32, ptr %i.l, align 4, !tbaa !193  ; 5 uses
   %i.n = load i32, ptr %0, align 8, !tbaa !68     ; 4 uses
   %i.o = lshr i32 %i.n, 5
   %i.p = and i32 %i.o, 127
@@ -573,7 +573,7 @@ bb.av:                                            ; preds = %bb.ap
 .lr.ph274:                                        ; preds = %.preheader267
   %i.dd = getelementptr inbounds nuw i8, ptr %9, i64 12
   %i.de = getelementptr inbounds nuw i8, ptr %10, i64 12
-  %i.df = zext nneg i32 %i.m to i64
+  %i.df = zext nneg i32 %i.m to i64               ; 2 uses
   %wide.trip.count285 = zext nneg i32 %i.m to i64
   br label %bb.aw
 
@@ -620,11 +620,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
 bb.ba:                                            ; preds = %bb.aw
   %i.dp = getelementptr inbounds nuw [4 x i8], ptr %i.dd, i64 %indvars.iv281
   %i.dq = load i32, ptr %i.dp, align 4, !tbaa !36 ; 2 uses
-  %37 = trunc nuw nsw i64 %indvars.iv281 to i32
-  %38 = sub i32 %37, %i.m                         ; 2 uses
-  %39 = add i32 %38, 5
-  %40 = sext i32 %39 to i64                       ; 4 uses
-  %i.dr = getelementptr inbounds [4 x i8], ptr %i.c, i64 %40
+  %37 = sub nsw i64 %indvars.iv281, %i.df         ; 2 uses
+  %38 = add nsw i64 %37, 5                        ; 4 uses
+  %i.dr = getelementptr inbounds nuw [4 x i8], ptr %i.c, i64 %38
   store i32 %i.dq, ptr %i.dr, align 4, !tbaa !36
   %i.ds = load i32, ptr %10, align 4, !tbaa !163
   %narrow.i174 = call i32 @llvm.smax.i32(i32 %i.ds, i32 1)
@@ -667,21 +665,20 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i177: ; preds = %
 bb.be:                                            ; preds = %bb.ba
   %i.eb = getelementptr inbounds nuw [4 x i8], ptr %i.de, i64 %indvars.iv281
   %i.ec = load i32, ptr %i.eb, align 4, !tbaa !36 ; 4 uses
-  %i.ed = getelementptr inbounds [4 x i8], ptr %i.d, i64 %40
+  %i.ed = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %38
   store i32 %i.ec, ptr %i.ed, align 4, !tbaa !36
   %i.ee = load ptr, ptr %1, align 8, !tbaa !35    ; 5 uses
   %i.ef = getelementptr inbounds nuw [4 x i8], ptr %i.ee, i64 %indvars.iv281
   %i.eg = load i32, ptr %i.ef, align 4, !tbaa !36
-  %i.eh = getelementptr inbounds [4 x i8], ptr %i.e, i64 %40
+  %i.eh = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %38
   store i32 %i.eg, ptr %i.eh, align 4, !tbaa !36
   %i.ei = getelementptr inbounds nuw [4 x i8], ptr %i.ee, i64 %indvars.iv281
   %i.ej = getelementptr inbounds nuw [4 x i8], ptr %i.ei, i64 %i.df
   %i.ek = load i32, ptr %i.ej, align 4, !tbaa !36
-  %41 = add i32 %38, 10
-  %42 = sext i32 %41 to i64
-  %43 = getelementptr inbounds [4 x i8], ptr %i.e, i64 %42
-  store i32 %i.ek, ptr %43, align 4, !tbaa !36
-  %i.el = getelementptr inbounds [24 x i8], ptr %12, i64 %40 ; 4 uses
+  %39 = getelementptr [4 x i8], ptr %i.e, i64 %37
+  %40 = getelementptr i8, ptr %39, i64 40
+  store i32 %i.ek, ptr %40, align 4, !tbaa !36
+  %i.el = getelementptr inbounds nuw [24 x i8], ptr %12, i64 %38 ; 4 uses
   %i.em = sext i32 %i.ec to i64                   ; 4 uses
   %i.en = getelementptr inbounds nuw i8, ptr %i.el, i64 8 ; 2 uses
   %i.eo = load ptr, ptr %i.en, align 8, !tbaa !34 ; 2 uses

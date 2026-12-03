@@ -205,8 +205,7 @@ bb.m:                                             ; preds = %_ZNK4llvm16BasicTTI
   %i.af = load i32, ptr %i.b, align 4, !tbaa !315
   %.sroa.0389.0.copyload = load i64, ptr %9, align 8
   %.sroa.0388.0.copyload = load i64, ptr %10, align 8
-  %32 = or disjoint i32 %i.ad, -104
-  %i.ag = icmp samesign ult i32 %32, -2
+  %i.ag = icmp samesign ult i32 %i.ad, 102
   %i.ah = getelementptr inbounds nuw i8, ptr %12, i64 16 ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %12, i64 24
   %i.aj = getelementptr inbounds nuw i8, ptr %12, i64 8
@@ -609,10 +608,10 @@ _ZN4llvmmlERKNS_15InstructionCostES2_.exit756:    ; preds = %bb.bb, %bb.ba
   %i.kg = icmp eq i32 %.fca.1.extract278, 1
   %i.kh = icmp eq i32 %.fca.1.extract290, 1
   %.0.i.i761 = call i64 @llvm.sadd.sat.i64(i64 %.0.i.i750, i64 %.fca.0.extract289)
+  %32 = select i1 %i.hq, i1 true, i1 %i.kh
+  %i.ki = select i1 %32, i1 true, i1 %i.kg
+  %spec.select.i767 = zext i1 %i.ki to i32
   %.0.i.i768 = call i64 @llvm.sadd.sat.i64(i64 %.0.i.i761, i64 %.fca.0.extract283)
-  %i.ki = select i1 %i.hq, i1 true, i1 %i.kh
-  %narrow = select i1 %i.ki, i1 true, i1 %i.kg
-  %spec.select.i774 = zext i1 %narrow to i32
   %.0.i.i775 = call i64 @llvm.sadd.sat.i64(i64 %.0.i.i768, i64 %.0.i.i648)
   br label %.critedge449
 
@@ -1015,7 +1014,7 @@ bb.cw:                                            ; preds = %bb.cv
 
 .critedge449:                                     ; preds = %_ZN4llvmmlERKNS_15InstructionCostES2_.exit712, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit722, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit756, %_ZN4llvm15InstructionCostpLERKS0_.exit696, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit664, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit594, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit611, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit635
   %.sroa.01409.7 = phi i64 [ %.0.i.i616, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit611 ], [ %.0.i.i640, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit635 ], [ %.0.i.i599, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit594 ], [ %.0.i665, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit664 ], [ %.0.i695, %_ZN4llvm15InstructionCostpLERKS0_.exit696 ], [ %.0.i.i706, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit712 ], [ %.0.i.i744, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit722 ], [ %.0.i.i775, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit756 ]
-  %.sroa.42.7 = phi i32 [ %spec.select.i615, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit611 ], [ %spec.select.i639, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit635 ], [ %spec.select.i598, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit594 ], [ %spec.select1489, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit664 ], [ %spec.select1492, %_ZN4llvm15InstructionCostpLERKS0_.exit696 ], [ %spec.select.i707, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit712 ], [ %spec.select.i743, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit722 ], [ %spec.select.i774, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit756 ]
+  %.sroa.42.7 = phi i32 [ %spec.select.i615, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit611 ], [ %spec.select.i639, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit635 ], [ %spec.select.i598, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit594 ], [ %spec.select1489, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit664 ], [ %spec.select1492, %_ZN4llvm15InstructionCostpLERKS0_.exit696 ], [ %spec.select.i707, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit712 ], [ %spec.select.i743, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit722 ], [ %spec.select.i767, %_ZN4llvmmlERKNS_15InstructionCostES2_.exit756 ]
   call void @llvm.lifetime.end.p0(ptr nonnull %19) #30
   br label %.critedge27
 

@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.j
   %i.ac = load i64, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 16), align 8, !tbaa !365
   %i.ad = trunc i64 %i.ac to i32
   tail call void @zend_accel_hash_init(ptr noundef nonnull %i.ab, i32 noundef %i.ad) #28
-  %i.ae = load i64, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 128), align 8, !tbaa !230 ; 3 uses
+  %i.ae = load i64, ptr getelementptr inbounds nuw (i8, ptr @accel_globals, i64 128), align 8, !tbaa !230 ; 4 uses
   %.not22.i = icmp eq i64 %i.ae, 0
   br i1 %.not22.i, label %bb.n, label %bb.m
 
@@ -239,12 +239,11 @@ bb.m:                                             ; preds = %bb.l
   %i.ba = getelementptr inbounds nuw i8, ptr %i.ar, i64 192
   store ptr %i.ay, ptr %i.ba, align 8, !tbaa !67
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ar, i64 216 ; 2 uses
-  %i.bc = shl nuw nsw i64 %i.ae, 20               ; 2 uses
+  %i.bc = shl nuw nsw i64 %i.ae, 20
   %i.bd = getelementptr inbounds nuw i8, ptr %i.bb, i64 %i.bc
   %i.be = getelementptr inbounds nuw i8, ptr %i.ar, i64 200
   store ptr %i.bd, ptr %i.be, align 8, !tbaa !74
-  %gepdiff.i = or disjoint i64 %i.bc, 40
-  %i.bf = icmp samesign ult i64 %gepdiff.i, 34359738360
+  %i.bf = icmp ult i64 %i.ae, 32768
   tail call void @llvm.assume(i1 %i.bf)
   %i.bg = getelementptr inbounds nuw i8, ptr %i.ar, i64 208
   store ptr null, ptr %i.bg, align 8, !tbaa !236

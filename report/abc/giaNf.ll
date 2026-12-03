@@ -205,8 +205,7 @@ bb.y:                                             ; preds = %.loopexit179
   %i.dv = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.dw = load i32, ptr %i.dv, align 8
   %i.dx = and i32 %i.dw, 67108863
-  %11 = lshr i32 %.sroa.015.0.lcssa, 1
-  %i.dy = and i32 %11, 127
+  %i.dy = and i32 %.sroa.015.0.lcssa, 254
   %i.dz = tail call range(i32 0, 8) i32 @llvm.ctpop.i32(i32 %i.dy)
   br label %.critedge4
 
@@ -231,8 +230,7 @@ bb.y:                                             ; preds = %.loopexit179
 bb.z:                                             ; preds = %.critedge4
   %i.eh = getelementptr inbounds nuw i8, ptr %i.ee, i64 4
   %i.ei = load i32, ptr %i.eh, align 4, !tbaa !23
-  %12 = lshr i32 %i.ei, 1
-  %i.ej = and i32 %12, 127
+  %i.ej = and i32 %i.ei, 254
   %i.ek = tail call range(i32 0, 8) i32 @llvm.ctpop.i32(i32 %i.ej)
   %i.el = icmp eq i32 %i.ek, %i.dz
   br i1 %i.el, label %Nf_StoCellIsDominated.exit, label %.critedge6
