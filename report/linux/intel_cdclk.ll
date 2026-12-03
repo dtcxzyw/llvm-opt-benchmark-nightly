@@ -204,7 +204,7 @@ bb.av:                                            ; preds = %bb.au
 bb.aw:                                            ; preds = %bb.av, %bb.at, %bb.as
   %i.fl = load i8, ptr %i.a, align 1, !range !16, !noundef !17
   %i.fm = trunc nuw i8 %i.fl to i1
-  br i1 %i.fm, label %bb.ax, label %intel_cdclk_modeset_checks.exit.thread59
+  br i1 %i.fm, label %bb.ax, label %intel_modeset_calc_cdclk.exit.thread67
 
 bb.ax:                                            ; preds = %bb.aw
   %i.fn = load ptr, ptr %i.b, align 8             ; 2 uses
@@ -365,7 +365,7 @@ intel_cdclk_changed.exit.i:                       ; preds = %intel_cdclk_clock_c
   %i.ih = getelementptr i8, ptr %i.ft, i64 48
   %i.ii = load i8, ptr %i.ih, align 4
   %.not151.i = icmp eq i8 %i.ig, %i.ii
-  br i1 %.not151.i, label %intel_cdclk_modeset_checks.exit.thread59, label %intel_cdclk_changed.exit.thread.i
+  br i1 %.not151.i, label %intel_modeset_calc_cdclk.exit.thread67, label %intel_cdclk_changed.exit.thread.i
 
 intel_cdclk_changed.exit.thread.i:                ; preds = %intel_cdclk_changed.exit.i, %intel_cdclk_clock_changed.exit.i.i, %bb.bh, %.intel_cdclk_need_serialize.exit_crit_edge.i
   %i.ij = call i32 @intel_atomic_lock_global_state(ptr noundef %i.ft) #14 ; 2 uses
@@ -742,16 +742,20 @@ __drm_to_dev.exit134.i:                           ; preds = %bb.cp, %__drm_to_de
   %i.of = load i8, ptr %i.oe, align 4
   %i.og = zext i8 %i.of to i32
   call void (ptr, ptr, i32, ptr, ...) @__drm_dev_dbg(ptr noundef null, ptr noundef %i.oa, i32 noundef 2, ptr noundef @.str.53, i32 noundef %i.od, i32 noundef %i.og) #14
-  br label %intel_cdclk_modeset_checks.exit.thread59
+  br label %intel_modeset_calc_cdclk.exit.thread67
 
 intel_modeset_calc_cdclk.exit:                    ; preds = %fls.exit.i, %intel_atomic_get_cdclk_state.exit.i52
   %.3.i.in.in = phi ptr [ %i.ft, %intel_atomic_get_cdclk_state.exit.i52 ], [ %i.jq, %fls.exit.i ]
   %.3.i.in = ptrtoint ptr %.3.i.in.in to i64
-  %.3.i = trunc nsw i64 %.3.i.in to i32
+  %.3.i = trunc i64 %.3.i.in to i32               ; 2 uses
+  %.not43 = icmp eq i32 %.3.i, 0
+  br i1 %.not43, label %intel_modeset_calc_cdclk.exit.thread67, label %intel_cdclk_modeset_checks.exit.thread59
+
+intel_modeset_calc_cdclk.exit.thread67:           ; preds = %__drm_to_dev.exit134.i, %intel_cdclk_changed.exit.i, %intel_modeset_calc_cdclk.exit, %bb.aw
   br label %intel_cdclk_modeset_checks.exit.thread59
 
-intel_cdclk_modeset_checks.exit.thread59:         ; preds = %bb.al, %bb.ac, %intel_cdclk_update_crtc_min_cdclk.exit.i, %intel_cdclk_update_crtc_min_voltage_level.exit.i, %bb.aw, %intel_cdclk_changed.exit.i, %__drm_to_dev.exit134.i, %intel_modeset_calc_cdclk.exit, %intel_cdclk_clock_changed.exit.thread.i, %intel_cdclk_need_serialize.exit.thread.i, %intel_mdclk_cdclk_ratio.exit130.i, %intel_cdclk_modeset_calc_cdclk.exit.i, %intel_cdclk_changed.exit.thread.i, %bb.i, %bb.au, %intel_crtcs_calc_min_cdclk.exit, %intel_cdclk_modeset_checks.exit
-  %.0 = phi i32 [ 0, %bb.aw ], [ %i.bk, %intel_cdclk_modeset_checks.exit ], [ %i.aa, %bb.i ], [ %i.ev, %intel_crtcs_calc_min_cdclk.exit ], [ %i.fk, %bb.au ], [ %.3.i, %intel_modeset_calc_cdclk.exit ], [ %i.hs, %intel_cdclk_need_serialize.exit.thread.i ], [ %i.np, %intel_mdclk_cdclk_ratio.exit130.i ], [ %i.gh, %intel_cdclk_modeset_calc_cdclk.exit.i ], [ %i.ij, %intel_cdclk_changed.exit.thread.i ], [ %i.mw, %intel_cdclk_clock_changed.exit.thread.i ], [ 0, %__drm_to_dev.exit134.i ], [ 0, %intel_cdclk_changed.exit.i ], [ %i.dj, %intel_cdclk_update_crtc_min_cdclk.exit.i ], [ %i.cz, %bb.ac ], [ %i.ek, %bb.al ], [ %i.eu, %intel_cdclk_update_crtc_min_voltage_level.exit.i ]
+intel_cdclk_modeset_checks.exit.thread59:         ; preds = %bb.al, %bb.ac, %intel_cdclk_update_crtc_min_cdclk.exit.i, %intel_cdclk_update_crtc_min_voltage_level.exit.i, %intel_cdclk_clock_changed.exit.thread.i, %intel_cdclk_need_serialize.exit.thread.i, %intel_mdclk_cdclk_ratio.exit130.i, %intel_cdclk_modeset_calc_cdclk.exit.i, %intel_cdclk_changed.exit.thread.i, %bb.i, %intel_modeset_calc_cdclk.exit, %bb.au, %intel_crtcs_calc_min_cdclk.exit, %intel_cdclk_modeset_checks.exit, %intel_modeset_calc_cdclk.exit.thread67
+  %.0 = phi i32 [ 0, %intel_modeset_calc_cdclk.exit.thread67 ], [ %i.bk, %intel_cdclk_modeset_checks.exit ], [ %i.aa, %bb.i ], [ %i.ev, %intel_crtcs_calc_min_cdclk.exit ], [ %i.fk, %bb.au ], [ %.3.i, %intel_modeset_calc_cdclk.exit ], [ %i.hs, %intel_cdclk_need_serialize.exit.thread.i ], [ %i.np, %intel_mdclk_cdclk_ratio.exit130.i ], [ %i.gh, %intel_cdclk_modeset_calc_cdclk.exit.i ], [ %i.ij, %intel_cdclk_changed.exit.thread.i ], [ %i.mw, %intel_cdclk_clock_changed.exit.thread.i ], [ %i.dj, %intel_cdclk_update_crtc_min_cdclk.exit.i ], [ %i.cz, %bb.ac ], [ %i.ek, %bb.al ], [ %i.eu, %intel_cdclk_update_crtc_min_voltage_level.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   ret i32 %.0
 }

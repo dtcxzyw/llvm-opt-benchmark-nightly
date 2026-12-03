@@ -204,8 +204,6 @@ bb.f:                                             ; preds = %bb.b
 .lr.ph145.split.preheader:                        ; preds = %.lr.ph145
   %i.cr = trunc nsw i64 %indvars.iv160 to i32
   %i.cs = sub i32 %i.cr, %i.d
-  %4 = sext i32 %i.cs to i64
-  %invariant.gep = getelementptr [4 x i8], ptr %i.u, i64 %4
   br label %.lr.ph145.split
 
 .lr.ph145.split:                                  ; preds = %.lr.ph145.split.preheader, %bb.j
@@ -250,9 +248,12 @@ bb.i:                                             ; preds = %bb.h
   %i.df = getelementptr inbounds nuw [4 x i8], ptr %i.an, i64 %i.de
   %i.dg = load float, ptr %i.df, align 4, !tbaa !14 ; 2 uses
   %i.dh = icmp sge i64 %indvars.iv155, %i.bu
-  %5 = zext i1 %i.dh to i64
-  %gep = getelementptr [4 x i8], ptr %invariant.gep, i64 %indvars.iv155
-  %i.di = getelementptr [4 x i8], ptr %gep, i64 %5
+  %4 = zext i1 %i.dh to i32
+  %5 = trunc i64 %indvars.iv155 to i32
+  %6 = add i32 %i.cs, %5
+  %7 = add nuw nsw i32 %6, %4
+  %8 = sext i32 %7 to i64
+  %i.di = getelementptr inbounds [4 x i8], ptr %i.u, i64 %8
   %i.dj = load float, ptr %i.di, align 4, !tbaa !14
   %i.dk = tail call nsz float @llvm.fmuladd.f32(float %i.dg, float %i.dj, float %.0131142)
   %i.dl = fadd nsz float %.0129143, %i.dg

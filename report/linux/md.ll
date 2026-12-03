@@ -205,7 +205,7 @@ bb.a:
   %i.c = load ptr, ptr getelementptr inbounds nuw (i8, ptr @kmalloc_caches, i64 88), align 8
   %i.d = tail call noalias align 8 dereferenceable_or_null(1904) ptr @__kmalloc_cache_noprof(ptr noundef %i.c, i32 noundef range(i32 3264, 3584) 3520, i64 noundef range(i64 24, 4097) 1904) #33 ; 16 uses
   %.not40.i = icmp eq ptr %i.d, null
-  br i1 %.not40.i, label %mddev_alloc.exit.thread.a, label %bb.b
+  br i1 %.not40.i, label %mddev_alloc.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
   %i.e = tail call i32 @mddev_init(ptr noundef nonnull %i.d) #30 ; 2 uses
@@ -333,7 +333,13 @@ bb.l:                                             ; preds = %bb.k, %bb.b
 mddev_alloc.exit:                                 ; preds = %bb.j, %bb.l
   %.0.i = phi ptr [ %i.ak, %bb.l ], [ %i.d, %bb.j ] ; 27 uses
   %i.al = icmp ugt ptr %.0.i, inttoptr (i64 -4096 to ptr)
-  br i1 %i.al, label %mddev_alloc.exit.thread.a, label %bb.m
+  br i1 %i.al, label %mddev_alloc.exit.thread, label %bb.m
+
+mddev_alloc.exit.thread:                          ; preds = %bb.a, %mddev_alloc.exit
+  %.0.i126 = phi ptr [ %.0.i, %mddev_alloc.exit ], [ inttoptr (i64 -12 to ptr), %bb.a ]
+  %2 = ptrtoint ptr %.0.i126 to i64
+  %3 = trunc i64 %2 to i32
+  br label %mddev_alloc.exit.thread.a
 
 bb.m:                                             ; preds = %mddev_alloc.exit
   %i.am = getelementptr i8, ptr %.0.i, i64 16     ; 2 uses
@@ -561,17 +567,17 @@ bb.al:                                            ; preds = %bb.q, %bb.ak, %bb.u
   %i.dg = getelementptr i8, ptr %.0.i, i64 832
   tail call void @percpu_ref_exit(ptr noundef %i.dg) #29
   tail call void @kfree(ptr noundef %.0.i) #29
-  %2 = sext i32 %.1 to i64
-  %3 = inttoptr i64 %2 to ptr
   br label %mddev_alloc.exit.thread.a
 
-mddev_alloc.exit.thread.a:                        ; preds = %mddev_alloc.exit, %bb.a, %bb.al
-  %.2 = phi ptr [ %3, %bb.al ], [ %.0.i, %mddev_alloc.exit ], [ inttoptr (i64 -12 to ptr), %bb.a ]
+mddev_alloc.exit.thread.a:                        ; preds = %bb.al, %mddev_alloc.exit.thread
+  %.2 = phi i32 [ %3, %mddev_alloc.exit.thread ], [ %.1, %bb.al ]
   tail call void @mutex_unlock(ptr noundef @md_alloc.disks_mutex) #29
+  %4 = sext i32 %.2 to i64
+  %5 = inttoptr i64 %4 to ptr
   br label %bb.am
 
 bb.am:                                            ; preds = %mddev_alloc.exit.thread.a, %sysfs_get_dirent_safe.exit124, %mddev_put.exit
-  %.0 = phi ptr [ %.2, %mddev_alloc.exit.thread.a ], [ %i.co, %mddev_put.exit ], [ %.0.i, %sysfs_get_dirent_safe.exit124 ]
+  %.0 = phi ptr [ %5, %mddev_alloc.exit.thread.a ], [ %i.co, %mddev_put.exit ], [ %.0.i, %sysfs_get_dirent_safe.exit124 ]
   ret ptr %.0
 }
 

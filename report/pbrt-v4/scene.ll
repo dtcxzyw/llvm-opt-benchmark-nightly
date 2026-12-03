@@ -205,7 +205,7 @@ bb.a:
   %i.bc = tail call <2 x float> @llvm.fma.v2f32(<2 x float> %i.ba, <2 x float> %i.bb, <2 x float> %i.az)
   %i.bd = fneg <2 x float> %i.aw                  ; 3 uses
   %i.be = tail call <2 x float> @llvm.fma.v2f32(<2 x float> %i.bd, <2 x float> %i.ax, <2 x float> %i.ay)
-  %i.bf = fadd <2 x float> %i.bc, %i.be           ; 3 uses
+  %i.bf = fadd <2 x float> %i.bc, %i.be           ; 4 uses
   %i.bg = extractelement <8 x float> %i.av, i64 7 ; 2 uses
   %i.bh = fneg float %i.bg                        ; 2 uses
   %i.bi = extractelement <8 x float> %i.av, i64 2
@@ -287,7 +287,7 @@ bb.b:                                             ; preds = %bb.a
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %i.ec = shufflevector <2 x float> %i.bf, <2 x float> poison, <8 x i32> <i32 0, i32 0, i32 1, i32 1, i32 0, i32 0, i32 1, i32 1> ; 2 uses
+  %i.ec = shufflevector <2 x float> %i.bf, <2 x float> poison, <8 x i32> <i32 0, i32 0, i32 1, i32 1, i32 0, i32 0, i32 1, i32 1>
   %i.ed = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.ee = load float, ptr %i.ed, align 4, !tbaa !108
   %i.ef = getelementptr inbounds nuw i8, ptr %1, i64 12
@@ -306,10 +306,11 @@ bb.c:                                             ; preds = %bb.a
   %i.es = extractelement <2 x float> %i.ae, i64 0 ; 2 uses
   %i.et = getelementptr inbounds nuw i8, ptr %0, i64 64
   store i8 1, ptr %i.et, align 4, !tbaa !349
-  %2 = shufflevector <8 x float> %i.af, <8 x float> %i.ec, <4 x i32> <i32 2, i32 8, i32 10, i32 poison> ; 2 uses
+  %2 = shufflevector <2 x float> %i.bf, <2 x float> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %3 = shufflevector <8 x float> %i.af, <8 x float> %2, <4 x i32> <i32 2, i32 8, i32 9, i32 poison> ; 2 uses
   %i.eu = shufflevector <2 x float> %i.n, <2 x float> poison, <4 x i32> <i32 poison, i32 1, i32 poison, i32 poison>
-  %i.ev = shufflevector <4 x float> %2, <4 x float> %i.eu, <8 x i32> <i32 0, i32 1, i32 2, i32 2, i32 1, i32 1, i32 5, i32 2>
-  %i.ew = shufflevector <4 x float> %2, <4 x float> %i.r, <8 x i32> <i32 1, i32 poison, i32 4, i32 poison, i32 poison, i32 poison, i32 2, i32 poison>
+  %i.ev = shufflevector <4 x float> %3, <4 x float> %i.eu, <8 x i32> <i32 0, i32 1, i32 2, i32 2, i32 1, i32 1, i32 5, i32 2>
+  %i.ew = shufflevector <4 x float> %3, <4 x float> %i.r, <8 x i32> <i32 1, i32 poison, i32 4, i32 poison, i32 poison, i32 poison, i32 2, i32 poison>
   %i.ex = shufflevector <2 x float> %i.el, <2 x float> poison, <8 x i32> <i32 0, i32 1, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses
   %i.ey = shufflevector <8 x float> %i.ew, <8 x float> %i.ex, <8 x i32> <i32 0, i32 8, i32 2, i32 10, i32 poison, i32 poison, i32 6, i32 poison>
   %i.ez = shufflevector <2 x float> %i.j, <2 x float> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison> ; 2 uses

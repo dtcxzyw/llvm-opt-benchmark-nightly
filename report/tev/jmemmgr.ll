@@ -205,7 +205,7 @@ bb.z:                                             ; preds = %bb.y, %bb.x
   %i.ei = sub nuw i32 %i.ds, %.03547.i
   %i.ej = tail call i32 @llvm.umin.i32(i32 %.13746.i, i32 %i.ei) ; 7 uses
   %i.ek = zext nneg i32 %i.ej to i64
-  %i.el = mul i64 %i.dx, %i.ek                    ; 3 uses
+  %i.el = mul i64 %i.dx, %i.ek                    ; 5 uses
   %i.em = load ptr, ptr %i.a, align 8, !tbaa !17  ; 2 uses
   %i.en = icmp ugt i64 %i.el, 1000000000
   br i1 %i.en, label %bb.aa, label %bb.ab
@@ -219,14 +219,16 @@ bb.aa:                                            ; preds = %.lr.ph48.i
   %i.er = load ptr, ptr %0, align 8, !tbaa !20
   %i.es = load ptr, ptr %i.er, align 8, !tbaa !26
   tail call void %i.es(ptr noundef nonnull %0) #9, !inline_history !113
-  br label %bb.ab
+  %1 = or disjoint i64 %i.el, 55
+  br label %bb.ac
 
-bb.ab:                                            ; preds = %bb.aa, %.lr.ph48.i
-  %i.et = or disjoint i64 %i.el, 55               ; 3 uses
-  %i.eu = icmp ugt i64 %i.et, 1000000000
+bb.ab:                                            ; preds = %.lr.ph48.i
+  %i.et = or disjoint i64 %i.el, 55               ; 2 uses
+  %i.eu = icmp samesign ugt i64 %i.el, 999999945
   br i1 %i.eu, label %bb.ac, label %bb.ad
 
-bb.ac:                                            ; preds = %bb.ab
+bb.ac:                                            ; preds = %bb.aa, %bb.ab
+  %2 = phi i64 [ %1, %bb.aa ], [ %i.et, %bb.ab ]
   %i.ev = load ptr, ptr %0, align 8, !tbaa !20    ; 2 uses
   %i.ew = getelementptr inbounds nuw i8, ptr %i.ev, i64 40
   store i32 56, ptr %i.ew, align 8, !tbaa !24
@@ -238,7 +240,8 @@ bb.ac:                                            ; preds = %bb.ab
   br label %bb.ad
 
 bb.ad:                                            ; preds = %bb.ac, %bb.ab
-  %i.fa = tail call ptr @jpeg_get_large(ptr noundef nonnull %0, i64 noundef %i.et) #9 ; 6 uses
+  %3 = phi i64 [ %2, %bb.ac ], [ %i.et, %bb.ab ]  ; 2 uses
+  %i.fa = tail call ptr @jpeg_get_large(ptr noundef nonnull %0, i64 noundef %3) #9 ; 6 uses
   %i.fb = icmp eq ptr %i.fa, null
   br i1 %i.fb, label %bb.ae, label %alloc_large.exit
 
@@ -256,7 +259,7 @@ bb.ae:                                            ; preds = %bb.ad
 alloc_large.exit:                                 ; preds = %bb.ad, %bb.ae
   %i.fh = getelementptr inbounds nuw i8, ptr %i.em, i64 152 ; 2 uses
   %i.fi = load i64, ptr %i.fh, align 8, !tbaa !31
-  %i.fj = add i64 %i.fi, %i.et
+  %i.fj = add i64 %i.fi, %3
   store i64 %i.fj, ptr %i.fh, align 8, !tbaa !31
   %i.fk = getelementptr inbounds nuw i8, ptr %i.em, i64 128 ; 2 uses
   %i.fl = load ptr, ptr %i.fk, align 8, !tbaa !40
