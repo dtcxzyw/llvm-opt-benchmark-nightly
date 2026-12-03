@@ -1,0 +1,152 @@
+diff --git a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+index e96d1aa81b0cc6..aff7043c298d29 100644
+--- a/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
++++ b/llvm/lib/Transforms/Utils/SimplifyCFG.cpp
+@@ -4397,11 +4397,6 @@ bool llvm::foldBranchToCommonDest(CondBrInst *BI, DomTreeUpdater *DTU,
+   // each predecessor does not exceed a certain threshold.
+   unsigned NumBonusInsts = 0;
+   bool SawVectorOp = false;
+-  const unsigned PredCount = Preds.size();
+-  // Speculated instructions will be inserted before the terminator of the
+-  // predecessor. Only handle the simple case of one predecessor.
+-  const Instruction *CtxI =
+-      PredCount == 1 ? Preds[0]->getTerminator() : nullptr;
+   for (Instruction &I : *BB) {
+     // Don't check the branch condition comparison itself.
+     if (&I == Cond)
+@@ -4412,8 +4407,24 @@ bool llvm::foldBranchToCommonDest(CondBrInst *BI, DomTreeUpdater *DTU,
+     // Pseudo probes aren't speculatable but can be dropped on fold.
+     if (isa<PseudoProbeInst>(I))
+       continue;
+-    // I must be safe to execute unconditionally.
+-    if (!isSafeToSpeculativelyExecute(&I, CtxI, AC))
++
++    auto IsBCSSAUse = [BB, &I](Use &U) {
++      auto *UI = cast<Instruction>(U.getUser());
++      if (auto *PN = dyn_cast<PHINode>(UI))
++        return PN->getIncomingBlock(U) == BB;
++      return UI->getParent() == BB && I.comesBefore(UI);
++    };
++
++    // Abort if this instruction requires rewriting uses.
++    if (!all_of(I.uses(), IsBCSSAUse))
++      return false;
++
++    // I must be safe to execute unconditionally in the predecessors we fold
++    // into.
++    erase_if(Preds, [&](BasicBlock *PredBlock) {
++      return !isSafeToSpeculativelyExecute(&I, PredBlock->getTerminator(), AC);
++    });
++    if (Preds.empty())
+       return false;
+     SawVectorOp |= isVectorOp(I);
+ 
+@@ -4421,36 +4432,23 @@ bool llvm::foldBranchToCommonDest(CondBrInst *BI, DomTreeUpdater *DTU,
+     // predecessor. Ignore free instructions.
+     if (!TTI || TTI->getInstructionCost(&I, CostKind) !=
+                     TargetTransformInfo::TCC_Free) {
+-      NumBonusInsts += PredCount;
++      ++NumBonusInsts;
+ 
+-      // Early exits once we reach the limit.
+-      if (NumBonusInsts >
++      // Early exit once we reach the limit.
++      if (NumBonusInsts * Preds.size() >
+           BonusInstThreshold * BranchFoldToCommonDestVectorMultiplier)
+         return false;
+     }
+-
+-    auto IsBCSSAUse = [BB, &I](Use &U) {
+-      auto *UI = cast<Instruction>(U.getUser());
+-      if (auto *PN = dyn_cast<PHINode>(UI))
+-        return PN->getIncomingBlock(U) == BB;
+-      return UI->getParent() == BB && I.comesBefore(UI);
+-    };
+-
+-    // Does this instruction require rewriting of uses?
+-    if (!all_of(I.uses(), IsBCSSAUse))
+-      return false;
+   }
+-  if (NumBonusInsts >
++  if (NumBonusInsts * Preds.size() >
+       BonusInstThreshold *
+           (SawVectorOp ? BranchFoldToCommonDestVectorMultiplier : 1))
+     return false;
+ 
+-  // Ok, we have the budget. Perform the transformation.
+-  for (BasicBlock *PredBlock : Preds) {
+-    auto *PBI = cast<CondBrInst>(PredBlock->getTerminator());
+-    return performBranchToCommonDestFolding(BI, PBI, DTU, MSSAU, TTI);
+-  }
+-  return false;
++  // Ok, we have the budget. Perform the transformation. Fold into a single
++  // predecessor: the caller is expected to revisit BB for the remaining ones.
++  auto *PBI = cast<CondBrInst>(Preds.front()->getTerminator());
++  return performBranchToCommonDestFolding(BI, PBI, DTU, MSSAU, TTI);
+ }
+ 
+ // If there is only one store in BB1 and BB2, return it, otherwise return
+diff --git a/llvm/test/Transforms/SimplifyCFG/fold-branch-to-common-dest.ll b/llvm/test/Transforms/SimplifyCFG/fold-branch-to-common-dest.ll
+index fe83c786e5ba5f..4f85f44987b4eb 100644
+--- a/llvm/test/Transforms/SimplifyCFG/fold-branch-to-common-dest.ll
++++ b/llvm/test/Transforms/SimplifyCFG/fold-branch-to-common-dest.ll
+@@ -1296,14 +1296,16 @@ define void @load_derefable_two_preds(i8 %v0, i8 %v1, i8 %v2, ptr dereferenceabl
+ ; CHECK-NEXT:    br i1 [[C0]], label [[PRED0:%.*]], label [[PRED1:%.*]]
+ ; CHECK:       pred0:
+ ; CHECK-NEXT:    [[C3_OLD:%.*]] = icmp eq i8 [[V3_OLD:%.*]], 0
+-; CHECK-NEXT:    br i1 [[C3_OLD]], label [[FINAL_LEFT:%.*]], label [[DISPATCH:%.*]]
++; CHECK-NEXT:    [[V3_OLD1:%.*]] = load i8, ptr [[P:%.*]], align 1
++; CHECK-NEXT:    [[C3_OLD1:%.*]] = icmp eq i8 [[V3_OLD1]], 0
++; CHECK-NEXT:    [[OR_COND1:%.*]] = select i1 [[C3_OLD]], i1 true, i1 [[C3_OLD1]]
++; CHECK-NEXT:    br i1 [[OR_COND1]], label [[FINAL_LEFT:%.*]], label [[FINAL_RIGHT:%.*]]
+ ; CHECK:       pred1:
+ ; CHECK-NEXT:    [[C2:%.*]] = icmp eq i8 [[V2:%.*]], 0
+-; CHECK-NEXT:    br i1 [[C2]], label [[DISPATCH]], label [[FINAL_RIGHT:%.*]]
+-; CHECK:       dispatch:
+-; CHECK-NEXT:    [[V3:%.*]] = load i8, ptr [[P:%.*]], align 1
++; CHECK-NEXT:    [[V3:%.*]] = load i8, ptr [[P]], align 1
+ ; CHECK-NEXT:    [[C3:%.*]] = icmp eq i8 [[V3]], 0
+-; CHECK-NEXT:    br i1 [[C3]], label [[FINAL_LEFT]], label [[FINAL_RIGHT]]
++; CHECK-NEXT:    [[OR_COND:%.*]] = select i1 [[C2]], i1 [[C3]], i1 false
++; CHECK-NEXT:    br i1 [[OR_COND]], label [[FINAL_LEFT]], label [[FINAL_RIGHT]]
+ ; CHECK:       common.ret:
+ ; CHECK-NEXT:    ret void
+ ; CHECK:       final_left:
+@@ -1343,10 +1345,13 @@ define void @load_derefable_two_preds_assume_one(i8 %v0, i8 %v1, i8 %v2, ptr %p)
+ ; CHECK:       pred0:
+ ; CHECK-NEXT:    call void @llvm.assume(i1 true) [ "dereferenceable"(ptr [[P:%.*]], i64 1) ]
+ ; CHECK-NEXT:    [[C1:%.*]] = icmp eq i8 [[V1:%.*]], 0
+-; CHECK-NEXT:    br i1 [[C1]], label [[FINAL_LEFT:%.*]], label [[DISPATCH:%.*]]
++; CHECK-NEXT:    [[V4:%.*]] = load i8, ptr [[P]], align 1
++; CHECK-NEXT:    [[C4:%.*]] = icmp eq i8 [[V4]], 0
++; CHECK-NEXT:    [[OR_COND:%.*]] = select i1 [[C1]], i1 true, i1 [[C4]]
++; CHECK-NEXT:    br i1 [[OR_COND]], label [[FINAL_LEFT:%.*]], label [[FINAL_RIGHT:%.*]]
+ ; CHECK:       pred1:
+ ; CHECK-NEXT:    [[C2:%.*]] = icmp eq i8 [[V2:%.*]], 0
+-; CHECK-NEXT:    br i1 [[C2]], label [[DISPATCH]], label [[FINAL_RIGHT:%.*]]
++; CHECK-NEXT:    br i1 [[C2]], label [[DISPATCH:%.*]], label [[FINAL_RIGHT]]
+ ; CHECK:       dispatch:
+ ; CHECK-NEXT:    [[V3:%.*]] = load i8, ptr [[P]], align 1
+ ; CHECK-NEXT:    [[C3:%.*]] = icmp eq i8 [[V3]], 0
+@@ -1391,15 +1396,17 @@ define void @load_derefable_two_preds_assume_both(i8 %v0, i8 %v1, i8 %v2, ptr %p
+ ; CHECK:       pred0:
+ ; CHECK-NEXT:    call void @llvm.assume(i1 true) [ "dereferenceable"(ptr [[P:%.*]], i64 1) ]
+ ; CHECK-NEXT:    [[C1:%.*]] = icmp eq i8 [[V1:%.*]], 0
+-; CHECK-NEXT:    br i1 [[C1]], label [[FINAL_LEFT:%.*]], label [[DISPATCH:%.*]]
++; CHECK-NEXT:    [[V3_OLD:%.*]] = load i8, ptr [[P]], align 1
++; CHECK-NEXT:    [[C3_OLD:%.*]] = icmp eq i8 [[V3_OLD]], 0
++; CHECK-NEXT:    [[OR_COND1:%.*]] = select i1 [[C1]], i1 true, i1 [[C3_OLD]]
++; CHECK-NEXT:    br i1 [[OR_COND1]], label [[FINAL_LEFT:%.*]], label [[FINAL_RIGHT:%.*]]
+ ; CHECK:       pred1:
+ ; CHECK-NEXT:    call void @llvm.assume(i1 true) [ "dereferenceable"(ptr [[P]], i64 1) ]
+ ; CHECK-NEXT:    [[C2:%.*]] = icmp eq i8 [[V2:%.*]], 0
+-; CHECK-NEXT:    br i1 [[C2]], label [[DISPATCH]], label [[FINAL_RIGHT:%.*]]
+-; CHECK:       dispatch:
+ ; CHECK-NEXT:    [[V3:%.*]] = load i8, ptr [[P]], align 1
+ ; CHECK-NEXT:    [[C3:%.*]] = icmp eq i8 [[V3]], 0
+-; CHECK-NEXT:    br i1 [[C3]], label [[FINAL_LEFT]], label [[FINAL_RIGHT]]
++; CHECK-NEXT:    [[OR_COND:%.*]] = select i1 [[C2]], i1 [[C3]], i1 false
++; CHECK-NEXT:    br i1 [[OR_COND]], label [[FINAL_LEFT]], label [[FINAL_RIGHT]]
+ ; CHECK:       common.ret:
+ ; CHECK-NEXT:    ret void
+ ; CHECK:       final_left:
