@@ -205,22 +205,21 @@ _ZNK4llvm3EVT14is128BitVectorEv.exit:             ; preds = %bb.b
   %i.n = load i32, ptr %i.m, align 8              ; 2 uses
   %i.o = icmp sgt i32 %i.n, 1
   %or.cond141 = select i1 %i.l, i1 %i.o, i1 false
-  br i1 %or.cond141, label %bb.d, label %_ZNK4llvm3EVT14is256BitVectorEv.exit
+  br i1 %or.cond141, label %bb.d, label %bb.c
 
 .split135:                                        ; preds = %.split
   %i.p = call noundef zeroext i1 @_ZNK4llvm3EVT22isExtended256BitVectorEv(ptr noundef nonnull align 8 dereferenceable(16) %7) #40
-  br i1 %i.p, label %bb.c, label %_ZNK4llvm3EVT14is256BitVectorEv.exit.thread
+  %12 = icmp sgt i32 %i.g, 7
+  %or.cond144 = select i1 %i.p, i1 %12, i1 false
+  br i1 %or.cond144, label %bb.d, label %_ZNK4llvm3EVT14is256BitVectorEv.exit.thread
 
-_ZNK4llvm3EVT14is256BitVectorEv.exit:             ; preds = %_ZNK4llvm3EVT14is128BitVectorEv.exit
-  %12 = icmp eq i64 %.sroa.0.0.copyload.i.i.i.i, 256
-  br i1 %12, label %bb.c, label %_ZNK4llvm3EVT14is256BitVectorEv.exit.thread
+bb.c:                                             ; preds = %_ZNK4llvm3EVT14is128BitVectorEv.exit
+  %13 = icmp eq i64 %.sroa.0.0.copyload.i.i.i.i, 256
+  %i.q = icmp sgt i32 %i.n, 7
+  %or.cond147 = select i1 %13, i1 %i.q, i1 false
+  br i1 %or.cond147, label %bb.d, label %_ZNK4llvm3EVT14is256BitVectorEv.exit.thread
 
-bb.c:                                             ; preds = %.split135, %_ZNK4llvm3EVT14is256BitVectorEv.exit
-  %13 = phi i32 [ %i.g, %.split135 ], [ %i.n, %_ZNK4llvm3EVT14is256BitVectorEv.exit ]
-  %i.q = icmp sgt i32 %13, 7
-  br i1 %i.q, label %bb.d, label %_ZNK4llvm3EVT14is256BitVectorEv.exit.thread
-
-bb.d:                                             ; preds = %_ZNK4llvm3EVT14is128BitVectorEv.exit, %.split, %bb.c
+bb.d:                                             ; preds = %bb.c, %.split135, %_ZNK4llvm3EVT14is128BitVectorEv.exit, %.split
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #39
   store ptr null, ptr %8, align 8, !tbaa !472
   %i.r = getelementptr inbounds nuw i8, ptr %8, i64 8 ; 6 uses
@@ -465,9 +464,9 @@ bb.p:                                             ; preds = %bb.d, %bb.o
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #39
   br label %_ZNK4llvm3EVT14is256BitVectorEv.exit.thread
 
-_ZNK4llvm3EVT14is256BitVectorEv.exit.thread:      ; preds = %bb.b, %_ZNK4llvm3EVT14is256BitVectorEv.exit, %bb.c, %.split135, %bb.p
-  %.sroa.14.2 = phi i32 [ %.sroa.14.1, %bb.p ], [ 0, %.split135 ], [ 0, %_ZNK4llvm3EVT14is256BitVectorEv.exit ], [ 0, %bb.c ], [ 0, %bb.b ]
-  %.sroa.0127.2 = phi ptr [ %.sroa.0127.1, %bb.p ], [ null, %.split135 ], [ null, %_ZNK4llvm3EVT14is256BitVectorEv.exit ], [ null, %bb.c ], [ null, %bb.b ]
+_ZNK4llvm3EVT14is256BitVectorEv.exit.thread:      ; preds = %bb.b, %bb.c, %.split135, %bb.p
+  %.sroa.14.2 = phi i32 [ %.sroa.14.1, %bb.p ], [ 0, %.split135 ], [ 0, %bb.c ], [ 0, %bb.b ]
+  %.sroa.0127.2 = phi ptr [ %.sroa.0127.1, %bb.p ], [ null, %.split135 ], [ null, %bb.c ], [ null, %bb.b ]
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #39
   %.fca.0.insert = insertvalue { ptr, i32 } poison, ptr %.sroa.0127.2, 0
   %.fca.1.insert = insertvalue { ptr, i32 } %.fca.0.insert, i32 %.sroa.14.2, 1
