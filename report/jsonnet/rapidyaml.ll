@@ -205,9 +205,9 @@ begin_hunk_0_@_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE17_handle_map_bloc
 
 _ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE29_maybe_skip_whitespace_tokensEv.exit536: ; preds = %_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE29_maybe_skip_whitespace_tokensEv.exit536.backedge, %bb.a
   call void @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE19_maybe_skip_commentEv(ptr noundef nonnull align 8 dereferenceable(256) %0)
-  %i.cv = load ptr, ptr %i.ag, align 8, !tbaa !169 ; 5 uses
-  %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 2488 ; 3 uses
-  %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !206 ; 56 uses
+  %i.cv = load ptr, ptr %i.ag, align 8, !tbaa !169 ; 2 uses
+  %i.cw = getelementptr inbounds nuw i8, ptr %i.cv, i64 2488
+  %i.cx = load ptr, ptr %i.cw, align 8, !tbaa !206 ; 58 uses
   %.sroa.01182.0.copyload = load ptr, ptr %i.cx, align 8, !tbaa !101 ; 30 uses
   %.sroa.27.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.cx, i64 8 ; 11 uses
   %.sroa.27.0.copyload = load i64, ptr %.sroa.27.0..sroa_idx, align 8, !tbaa !102 ; 24 uses
@@ -610,8 +610,7 @@ bb.hh:                                            ; preds = %_ZNK2c415basic_subs
 bb.hi:                                            ; preds = %bb.fb
   call void @llvm.lifetime.start.p0(ptr nonnull %65) #59
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %65, i8 0, i64 16, i1 false)
-  %74 = load ptr, ptr %i.cw, align 8, !tbaa !206
-  %i.bhv = getelementptr inbounds nuw i8, ptr %74, i64 104
+  %i.bhv = getelementptr inbounds nuw i8, ptr %i.cx, i64 104
   %i.bhw = load i64, ptr %i.bhv, align 8, !tbaa !215
   %i.bhx = add i64 %i.bhw, 1
   call void @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE11_scan_blockEPNS3_12ScannedBlockEm(ptr noundef nonnull align 8 dereferenceable(256) %0, ptr noundef nonnull %65, i64 noundef %i.bhx)
@@ -689,8 +688,7 @@ _ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE32_maybe_filter_val_scalar_liter
 bb.hm:                                            ; preds = %bb.fb
   call void @llvm.lifetime.start.p0(ptr nonnull %66) #59
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %66, i8 0, i64 16, i1 false)
-  %75 = load ptr, ptr %i.cw, align 8, !tbaa !206
-  %i.biw = getelementptr inbounds nuw i8, ptr %75, i64 104
+  %i.biw = getelementptr inbounds nuw i8, ptr %i.cx, i64 104
   %i.bix = load i64, ptr %i.biw, align 8, !tbaa !215
   %i.biy = add i64 %i.bix, 1
   call void @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE11_scan_blockEPNS3_12ScannedBlockEm(ptr noundef nonnull align 8 dereferenceable(256) %0, ptr noundef nonnull %66, i64 noundef %i.biy)
@@ -1093,7 +1091,7 @@ bb.ly:                                            ; preds = %bb.lw
 
 bb.lz:                                            ; preds = %bb.ly
   call void @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE38_handle_indentation_pop_from_block_mapEv(ptr noundef nonnull align 8 dereferenceable(256) %0)
-  %i.cpx = load ptr, ptr %i.ag, align 8, !tbaa !169 ; 2 uses
+  %i.cpx = load ptr, ptr %i.ag, align 8, !tbaa !169
   %i.cpy = getelementptr inbounds nuw i8, ptr %i.cpx, i64 2488
   %i.cpz = load ptr, ptr %i.cpy, align 8, !tbaa !206 ; 9 uses
   %i.cqa = getelementptr inbounds nuw i8, ptr %i.cpz, i64 16
@@ -1146,12 +1144,10 @@ bb.mb:                                            ; preds = %bb.ly
 
 bb.mc:                                            ; preds = %._crit_edge, %bb.lx, %bb.mb, %bb.lv
   %i.cqz = phi ptr [ %.sroa.01182.0.copyload, %bb.lx ], [ %.pre1611, %._crit_edge ], [ %.sroa.01182.0.copyload, %bb.mb ], [ %i.cpf, %bb.lv ]
-  %i.cra = phi ptr [ %i.cx, %bb.lx ], [ %i.cpz, %._crit_edge ], [ %i.cx, %bb.mb ], [ %i.cx, %bb.lv ]
-  %76 = phi ptr [ %i.cv, %bb.lx ], [ %i.cpx, %._crit_edge ], [ %i.cv, %bb.mb ], [ %i.cv, %bb.lv ]
+  %i.cra = phi ptr [ %i.cx, %bb.lx ], [ %i.cpz, %._crit_edge ], [ %i.cx, %bb.mb ], [ %i.cx, %bb.lv ] ; 3 uses
   %i.crb = phi ptr [ %i.cpt, %bb.lx ], [ %i.cqj, %._crit_edge ], [ %i.cqx, %bb.mb ], [ %.sroa.01182.0.copyload, %bb.lv ] ; 8 uses
   %.sroa.27.3 = phi i64 [ %i.cpu, %bb.lx ], [ %i.cqm, %._crit_edge ], [ %i.cqy, %bb.mb ], [ %.sroa.27.0.copyload, %bb.lv ] ; 4 uses
   %i.crc = load i8, ptr %i.crb, align 1, !tbaa !87 ; 2 uses
-  %77 = getelementptr inbounds nuw i8, ptr %76, i64 2488 ; 2 uses
   %i.crd = getelementptr inbounds nuw i8, ptr %i.cra, i64 64
   %i.cre = load i64, ptr %i.crd, align 8, !tbaa !211 ; 3 uses
   %i.crf = ptrtoint ptr %i.crb to i64
@@ -1554,8 +1550,7 @@ _ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE47_handle_annotations_before_sta
 bb.nd:                                            ; preds = %bb.mc
   call void @llvm.lifetime.start.p0(ptr nonnull %70) #59
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %70, i8 0, i64 16, i1 false)
-  %78 = load ptr, ptr %77, align 8, !tbaa !206
-  %i.cya = getelementptr inbounds nuw i8, ptr %78, i64 104
+  %i.cya = getelementptr inbounds nuw i8, ptr %i.cra, i64 104
   %i.cyb = load i64, ptr %i.cya, align 8, !tbaa !215
   %i.cyc = add i64 %i.cyb, 1
   call void @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE11_scan_blockEPNS3_12ScannedBlockEm(ptr noundef nonnull align 8 dereferenceable(256) %0, ptr noundef nonnull %70, i64 noundef %i.cyc)
@@ -1630,8 +1625,7 @@ _ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE32_maybe_filter_key_scalar_liter
 bb.nh:                                            ; preds = %bb.mc
   call void @llvm.lifetime.start.p0(ptr nonnull %71) #59
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(28) %71, i8 0, i64 16, i1 false)
-  %79 = load ptr, ptr %77, align 8, !tbaa !206
-  %i.cze = getelementptr inbounds nuw i8, ptr %79, i64 104
+  %i.cze = getelementptr inbounds nuw i8, ptr %i.cra, i64 104
   %i.czf = load i64, ptr %i.cze, align 8, !tbaa !215
   %i.czg = add i64 %i.czf, 1
   call void @_ZN2c43yml11ParseEngineINS0_16EventHandlerTreeEE11_scan_blockEPNS3_12ScannedBlockEm(ptr noundef nonnull align 8 dereferenceable(256) %0, ptr noundef nonnull %71, i64 noundef %i.czg)

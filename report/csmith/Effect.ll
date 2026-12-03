@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNKSt7__c
   %i.q = load ptr, ptr %0, align 8, !tbaa !28
   %i.r = getelementptr inbounds nuw [8 x i8], ptr %i.q, i64 %.028172
   %i.s = load ptr, ptr %i.r, align 8, !tbaa !34   ; 2 uses
-  %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 32 ; 4 uses
+  %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 32 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %i.s, i64 40 ; 3 uses
   %i.v = load i64, ptr %i.u, align 8, !tbaa !85   ; 7 uses
   %i.w = load i64, ptr %i.h, align 8, !tbaa !85   ; 12 uses
@@ -537,7 +537,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit.thread: ; 
   br i1 %.not.i.i56.not, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit69.thread, label %.lr.ph.i.i59
 
 .lr.ph.i.i59:                                     ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit.thread
-  %i.cq = load ptr, ptr %i.t, align 8, !tbaa !86  ; 3 uses
+  %i.cq = load ptr, ptr %i.t, align 8, !tbaa !86  ; 5 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 %i.cp
   %i.cs = ptrtoint ptr %i.cr to i64
   br label %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i64
@@ -571,7 +571,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit69: ; preds
 bb.z:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit69
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
   store ptr %i.m, ptr %4, align 8, !tbaa !87
-  %6 = load ptr, ptr %i.t, align 8, !tbaa !86     ; 2 uses
   %i.db = icmp ugt i64 %i.cp, 15
   br i1 %i.db, label %bb.aa, label %._crit_edge.i.i70
 
@@ -604,12 +603,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i71: 
   br i1 %cond247, label %bb.ac, label %bb.ad
 
 bb.ac:                                            ; preds = %._crit_edge.i.i70
-  %i.dh = load i8, ptr %6, align 1, !tbaa !88
+  %i.dh = load i8, ptr %i.cq, align 1, !tbaa !88
   store i8 %i.dh, ptr %i.dg, align 1, !tbaa !88
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit74
 
 bb.ad:                                            ; preds = %._crit_edge.i.i70
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dg, ptr align 1 %6, i64 %i.cp, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dg, ptr align 1 %i.cq, i64 %i.cp, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit74
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit74: ; preds = %bb.ac, %bb.ad
@@ -919,7 +918,7 @@ bb.b:                                             ; preds = %.lr.ph, %_ZNKSt7__c
   %i.r = load ptr, ptr %i.a, align 8, !tbaa !28
   %i.s = getelementptr inbounds nuw [8 x i8], ptr %i.r, i64 %.028172
   %i.t = load ptr, ptr %i.s, align 8, !tbaa !34   ; 2 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 32 ; 4 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 32 ; 3 uses
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 40 ; 3 uses
   %i.w = load i64, ptr %i.v, align 8, !tbaa !85   ; 7 uses
   %i.x = load i64, ptr %i.i, align 8, !tbaa !85   ; 12 uses
@@ -1254,7 +1253,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit.thread: ; 
   br i1 %.not.i.i56.not, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit69.thread, label %.lr.ph.i.i59
 
 .lr.ph.i.i59:                                     ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit.thread
-  %i.cr = load ptr, ptr %i.u, align 8, !tbaa !86  ; 3 uses
+  %i.cr = load ptr, ptr %i.u, align 8, !tbaa !86  ; 5 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 %i.cq
   %i.ct = ptrtoint ptr %i.cs to i64
   br label %_ZNSt11char_traitsIcE4findEPKcmRS1_.exit.i.i64
@@ -1288,7 +1287,6 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit69: ; preds
 bb.z:                                             ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE4findEPKcm.exit69
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #26
   store ptr %i.n, ptr %4, align 8, !tbaa !87
-  %6 = load ptr, ptr %i.u, align 8, !tbaa !86     ; 2 uses
   %i.dc = icmp ugt i64 %i.cq, 15
   br i1 %i.dc, label %bb.aa, label %._crit_edge.i.i70
 
@@ -1321,12 +1319,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm.exit.i.i71: 
   br i1 %cond247, label %bb.ac, label %bb.ad
 
 bb.ac:                                            ; preds = %._crit_edge.i.i70
-  %i.di = load i8, ptr %6, align 1, !tbaa !88
+  %i.di = load i8, ptr %i.cr, align 1, !tbaa !88
   store i8 %i.di, ptr %i.dh, align 1, !tbaa !88
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit74
 
 bb.ad:                                            ; preds = %._crit_edge.i.i70
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dh, ptr align 1 %6, i64 %i.cq, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.dh, ptr align 1 %i.cr, i64 %i.cq, i1 false)
   br label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit74
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2ERKS4_.exit74: ; preds = %bb.ac, %bb.ad

@@ -205,10 +205,10 @@ bb.a:
 define void @_RNvXsg_NtCs342JT7D9NXi_13lance_datagen9generatorNtB5_19PseudoUuidGeneratorNtB5_14ArrayGenerator8generate(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree nonnull readnone captures(none) %1, i64 noundef %2, ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %3) unnamed_addr #0 personality ptr @rust_eh_personality !guid !17170 {
 bb.a:
   %i.a = alloca [56 x i8], align 8                ; 10 uses
-  %i.b = alloca [24 x i8], align 8                ; 7 uses
+  %i.b = alloca [24 x i8], align 8                ; 6 uses
   %i.c = alloca [32 x i8], align 8                ; 8 uses
   %i.d = alloca [32 x i8], align 16               ; 13 uses
-  %i.e = alloca [128 x i8], align 8               ; 14 uses
+  %i.e = alloca [128 x i8], align 8               ; 13 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !17171
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 16 ; 4 uses
   store ptr inttoptr (i64 128 to ptr), ptr %i.f, align 16, !alias.scope !17172, !noalias !17171
@@ -512,18 +512,14 @@ bb.u:                                             ; preds = %bb.n
   %.sroa.2.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 17
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.2.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(7) %.sroa.7.0..sroa_idx, i64 7, i1 false)
-  %.sroa.810.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %4 = ptrtoint ptr %i.bi to i64
-  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %6 = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
-  %.sroa.2.sroa.2.0..sroa.2.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 24
-  %7 = load <2 x i64>, ptr %.sroa.810.0..sroa_idx, align 8, !noalias !17185
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !17171
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !17171
+  %4 = ptrtoint ptr %i.bi to i64
   store i64 1, ptr %i.e, align 8
+  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store i64 1, ptr %5, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
   store i8 21, ptr %6, align 8
-  store <2 x i64> %7, ptr %.sroa.2.sroa.2.0..sroa.2.0..sroa_idx.sroa_idx, align 8
   %.sroa.2.sroa.4.0..sroa.2.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 40
   store ptr %i.bn, ptr %.sroa.2.sroa.4.0..sroa.2.0..sroa_idx.sroa_idx, align 8
   %.sroa.2.sroa.5.0..sroa.2.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 48

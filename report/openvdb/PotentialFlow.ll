@@ -205,7 +205,7 @@ bb.a:
 ; Function Attrs: inlinehint mustprogress uwtable
 define linkonce_odr noundef zeroext i1 @_ZN7openvdb5v13_04tree21TreeValueIteratorBaseINS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS5_INS1_8LeafNodeINS0_4math4Vec3IiEELj3EEELj4EEELj5EEEEEEENSD_9ValueIterISD_St17_Rb_tree_iteratorISt4pairIKNS7_5CoordENSD_10NodeStructEEENSD_11ValueOnPredES9_EEE7advanceEb(ptr noundef nonnull align 8 dereferenceable(272) %0, i1 noundef zeroext %1) local_unnamed_addr #0 comdat align 2 {
 bb.a:
-  %2 = alloca %"struct.openvdb::v13_0::tree::LeafNode<openvdb::v13_0::math::Vec3<int>, 3>::ValueIter.3114", align 8 ; 7 uses
+  %2 = alloca %"struct.openvdb::v13_0::tree::LeafNode<openvdb::v13_0::math::Vec3<int>, 3>::ValueIter.3114", align 8 ; 6 uses
   %i.a = zext i1 %1 to i8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 120 ; 5 uses
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 248 ; 12 uses
@@ -231,8 +231,6 @@ bb.a:
   %.phi.trans.insert.i = getelementptr inbounds nuw i8, ptr %2, i64 8
   %.phi.trans.insert11.i = getelementptr inbounds nuw i8, ptr %2, i64 16
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 136
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 24
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 144
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 64 ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 2 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
@@ -635,18 +633,16 @@ bb.cb:                                            ; preds = %bb.ca
   call void @_ZN7openvdb5v13_04tree8LeafNodeINS0_4math4Vec3IiEELj3EE12beginValueOnEv(ptr dead_on_unwind nonnull writable sret(%"struct.openvdb::v13_0::tree::LeafNode<openvdb::v13_0::math::Vec3<int>, 3>::ValueIter.3114") align 8 %2, ptr noundef nonnull align 8 dereferenceable(96) %i.jx)
   %.pre.i = load ptr, ptr %2, align 8, !tbaa !3995
   %.pre10.i = load i32, ptr %.phi.trans.insert.i, align 8, !tbaa !1449
-  %.pre12.i = load ptr, ptr %.phi.trans.insert11.i, align 8, !tbaa !1450
+  %3 = load <2 x ptr>, ptr %.phi.trans.insert11.i, align 8, !tbaa !1018
   br label %bb.cc
 
 bb.cc:                                            ; preds = %bb.cb, %bb.ca
-  %5 = phi ptr [ %.pre12.i, %bb.cb ], [ null, %bb.ca ]
   %i.jz = phi i32 [ %.pre10.i, %bb.cb ], [ 512, %bb.ca ]
   %i.ka = phi ptr [ %.pre.i, %bb.cb ], [ null, %bb.ca ]
+  %4 = phi <2 x ptr> [ %3, %bb.cb ], [ <ptr null, ptr undef>, %bb.ca ]
   store ptr %i.ka, ptr %i.b, align 8, !tbaa !3995
   store i32 %i.jz, ptr %i.j, align 8, !tbaa !1449
-  store ptr %5, ptr %i.w, align 8, !tbaa !1450
-  %6 = load ptr, ptr %3, align 8, !tbaa !4562
-  store ptr %6, ptr %4, align 8, !tbaa !4562
+  store <2 x ptr> %4, ptr %i.w, align 8, !tbaa !1018
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #26
   br label %_ZN7openvdb5v13_04tree12IterListItemINS1_21TreeValueIteratorBaseINS1_4TreeINS1_8RootNodeINS1_12InternalNodeINS6_INS1_8LeafNodeINS0_4math4Vec3IiEELj3EEELj4EEELj5EEEEEEENSE_9ValueIterISE_St17_Rb_tree_iteratorISt4pairIKNS8_5CoordENSE_10NodeStructEEENSE_11ValueOnPredESA_EEE13PrevValueItemENS0_8TypeListIJSB_SC_SD_SE_EEELm4ELj0EE9initLevelINS2_INSQ_13PrevChildItemEST_Lm4ELj0EEEEEvjRT_.exitthread-pre-split
 

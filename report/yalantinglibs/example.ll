@@ -205,11 +205,9 @@ bb.bk:                                            ; preds = %bb.ai
   %i.hg = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   %i.hh = load ptr, ptr %i.hg, align 8, !tbaa !331
   store ptr null, ptr %i.hg, align 8, !tbaa !331
-  %i.hi = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  %i.hj = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
-  %16 = load ptr, ptr %i.hi, align 8, !tbaa !331
-  %i.hk = load ptr, ptr %i.hj, align 8, !tbaa !331
-  store ptr %i.hk, ptr %i.hi, align 8, !tbaa !331
+  %i.hi = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.hj = getelementptr inbounds nuw i8, ptr %5, i64 24
+  %i.hk = load ptr, ptr %i.hi, align 8, !tbaa !331
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %5, ptr noundef nonnull align 8 dereferenceable(32) %i.he, i64 16, i1 false), !tbaa.struct !618
   call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.he, ptr noundef nonnull align 8 dereferenceable(32) %3, i64 16, i1 false)
   %i.hl = getelementptr inbounds nuw i8, ptr %i.he, i64 16 ; 2 uses
@@ -219,7 +217,7 @@ bb.bk:                                            ; preds = %bb.ai
   %i.hn = getelementptr inbounds nuw i8, ptr %i.he, i64 24 ; 2 uses
   %i.ho = load ptr, ptr %i.hn, align 8, !tbaa !331
   store ptr %i.ho, ptr %i.hj, align 8, !tbaa !331
-  store ptr %16, ptr %i.hn, align 8, !tbaa !331
+  store ptr %i.hk, ptr %i.hn, align 8, !tbaa !331
   %.not.i.i.i97 = icmp eq ptr %i.hm, null
   br i1 %.not.i.i.i97, label %_ZN7coro_io6detail13circle_bufferIN12async_simple4util18move_only_functionIFvSt4pairISt10error_codemEEEEE4pushEOS9_.exit, label %bb.bl
 
@@ -622,15 +620,13 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %3, ptr noundef nonnull align 8 dereferenceable(32) %1, i64 16, i1 false)
   store ptr null, ptr %i.a, align 8, !tbaa !331
   store ptr %i.b, ptr %i.c, align 8, !tbaa !331
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24 ; 2 uses
-  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  %4 = load ptr, ptr %i.d, align 8, !tbaa !331    ; 2 uses
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !331
-  store ptr %i.f, ptr %i.d, align 8, !tbaa !331
-  store ptr %4, ptr %i.e, align 8, !tbaa !331
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24
+  %i.e = getelementptr inbounds nuw i8, ptr %3, i64 24
+  %i.f = load ptr, ptr %i.d, align 8, !tbaa !331  ; 2 uses
+  store ptr %i.f, ptr %i.e, align 8, !tbaa !331
   call void @llvm.lifetime.start.p0(ptr nonnull %2)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %2, ptr noundef nonnull align 8 dereferenceable(24) %0, i64 24, i1 false)
-  invoke void %4(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(24) %2)
+  invoke void %i.f(ptr noundef nonnull align 8 dereferenceable(32) %3, ptr noundef nonnull align 8 dereferenceable(24) %2)
           to label %bb.c unwind label %bb.f, !inline_history !5647
 
 bb.c:                                             ; preds = %bb.b

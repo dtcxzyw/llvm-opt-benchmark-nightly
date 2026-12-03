@@ -204,10 +204,8 @@ bb.c:                                             ; preds = %bb.a
 
 bb.d:                                             ; preds = %bb.a
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %3, i8 0, i64 24, i1 false)
-  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 24 ; 2 uses
-  %4 = load i8, ptr %i.g, align 8
-  %5 = or i8 %4, 1
-  store i8 %5, ptr %i.g, align 8
+  %i.g = getelementptr inbounds nuw i8, ptr %3, i64 24
+  store i8 -1, ptr %i.g, align 8
   %i.h = load ptr, ptr @the_repository, align 8, !tbaa !19
   %i.i = call ptr @get_main_ref_store(ptr noundef %i.h) #26
   %i.j = load ptr, ptr %i.b, align 8, !tbaa !66

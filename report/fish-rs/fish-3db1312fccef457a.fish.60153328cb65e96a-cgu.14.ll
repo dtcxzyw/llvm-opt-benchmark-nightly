@@ -205,7 +205,7 @@ bb.ap:                                            ; preds = %bb.al
 _RNvXsK_NtNtCs3oUPovFnLWP_4core5slice3cmpcNtB5_13SliceContains14slice_contains.exit87: ; preds = %bb.ao, %_RINvXs2J_NtNtCs3oUPovFnLWP_4core5slice4iterINtB7_4ItercENtNtNtNtBb_4iter6traits8iterator8Iterator4foldbNCNvXsK_NtB9_3cmpcNtB1L_13SliceContains14slice_contains0ECs8frGy5WneL6_4fish.exit.i, %.lr.ph302, %._crit_edge
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !3017
   store i8 0, ptr %i.c, align 1, !noalias !3017
-  %i.gx = getelementptr inbounds nuw i8, ptr %i.b, i64 16 ; 2 uses
+  %i.gx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %i.gy = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %.sroa.593.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
   %i.gz = getelementptr inbounds nuw i8, ptr %i.a, i64 8
@@ -319,7 +319,7 @@ _RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range.exit: ; preds = %_R
   call fastcc void @_RNvNtCs8frGy5WneL6_4fish10parse_util13locate_cmdsub(ptr noalias nofree noundef align 8 captures(none) dereferenceable(32) %i.b, ptr noalias nofree noundef nonnull readonly align 4 captures(address, read_provenance) %i.gk, i64 noundef %i.gj, i64 noundef %.sroa.089.0304, i1 noundef zeroext true, ptr noalias nofree noundef nonnull dereferenceable_or_null(1) %i.c, ptr noalias nofree noundef dereferenceable_or_null(1) null), !noalias !3025
   %i.ih = load i64, ptr %i.b, align 8, !range !18, !alias.scope !3026, !noundef !8 ; 2 uses
   %i.ii = trunc i64 %i.ih to i1
-  %i.ij = load i64, ptr %i.gx, align 8
+  %i.ij = load i64, ptr %i.gx, align 8            ; 3 uses
   %spec.select142 = select i1 %i.ii, i64 %i.ij, i64 %.sroa.089.0304 ; 2 uses
   %.pre = load i8, ptr %i.c, align 1, !range !11, !noalias !3017
   %i.ik = trunc i64 %i.ih to i1
@@ -335,14 +335,13 @@ _RNvMs0_NtCs8frGy5WneL6_4fish15parse_constantsNtB5_11SourceRange3end.exit53: ; p
 
 bb.at:                                            ; preds = %_RNvNtCs8frGy5WneL6_4fish10parse_util21locate_cmdsubst_range.exit
   %.sroa.092.0.copyload = load i64, ptr %i.gy, align 8, !noalias !3017 ; 3 uses
-  %.sroa.4.0.copyload = load i64, ptr %i.gx, align 8, !noalias !3017 ; 2 uses
   %.sroa.593.0.copyload = load i64, ptr %.sroa.593.0..sroa_idx, align 8, !noalias !3017 ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !3017
   %i.il = icmp eq i64 %.sroa.092.0.copyload, -1
   br i1 %i.il, label %bb.av, label %bb.au
 
 bb.au:                                            ; preds = %bb.at
-  %i.im = icmp ult i64 %.sroa.4.0.copyload, %.sroa.593.0.copyload
+  %i.im = icmp ult i64 %i.ij, %.sroa.593.0.copyload
   br i1 %i.im, label %bb.aw, label %_RNvMNtCs8frGy5WneL6_4fish10parse_utilNtB2_19CommandSubstitution13command_range.exit
 
 bb.av:                                            ; preds = %bb.at
@@ -354,7 +353,7 @@ bb.aw:                                            ; preds = %bb.au
   unreachable
 
 _RNvMNtCs8frGy5WneL6_4fish10parse_utilNtB2_19CommandSubstitution13command_range.exit: ; preds = %bb.au
-  %i.in = sub nuw i64 %.sroa.4.0.copyload, %.sroa.593.0.copyload ; 4 uses
+  %i.in = sub nuw i64 %i.ij, %.sroa.593.0.copyload ; 4 uses
   %i.io = add nuw i64 %.sroa.092.0.copyload, 1    ; 3 uses
   %i.ip = add i64 %i.io, %i.fa                    ; 5 uses
   %i.iq = icmp ult i64 %i.ip, %i.fa

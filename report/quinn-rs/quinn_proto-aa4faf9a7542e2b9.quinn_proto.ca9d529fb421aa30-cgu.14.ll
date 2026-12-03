@@ -205,7 +205,7 @@ bb.a:
   %i.j = alloca [48 x i8], align 8                ; 9 uses
   %i.k = alloca [32 x i8], align 8                ; 9 uses
   %i.l = alloca [48 x i8], align 8                ; 8 uses
-  %i.m = alloca [16 x i8], align 8                ; 8 uses
+  %i.m = alloca [16 x i8], align 8                ; 7 uses
   %i.n = alloca [32 x i8], align 8                ; 8 uses
   %i.o = alloca [32 x i8], align 8                ; 4 uses
   %i.p = alloca [32 x i8], align 8                ; 5 uses
@@ -608,6 +608,7 @@ bb.bb:                                            ; preds = %bb.ai
   br i1 %i.gp, label %bb.bh, label %bb.bi, !dbg !25627, !prof !3989
 
 bb.bc:                                            ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc11collections9vec_deque8VecDequeNtNtCsdIYt8sV98we_5bytes5bytes5BytesEECshovLROGBtMy_11quinn_proto.exit.i, %bb.ba
+  %4 = phi i64 [ %i.hf, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc11collections9vec_deque8VecDequeNtNtCsdIYt8sV98we_5bytes5bytes5BytesEECshovLROGBtMy_11quinn_proto.exit.i ], [ undef, %bb.ba ]
   %i.gq = phi ptr [ %i.hd, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtNtCsexYYUdYSQU6_5alloc11collections9vec_deque8VecDequeNtNtCsdIYt8sV98we_5bytes5bytes5BytesEECshovLROGBtMy_11quinn_proto.exit.i ], [ null, %bb.ba ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.k), !dbg !25628, !noalias !25165
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, ptr noundef nonnull align 8 dereferenceable(32) %i.n, i64 32, i1 false), !dbg !25628, !noalias !25165
@@ -687,7 +688,7 @@ bb.bk:                                            ; preds = %bb.bi
   %i.hc = getelementptr inbounds nuw i8, ptr %i.l, i64 32, !dbg !25626
   %i.hd = load ptr, ptr %i.hc, align 8, !dbg !25626, !noalias !25165, !nonnull !1871, !noundef !1871 ; 2 uses
   %i.he = getelementptr inbounds nuw i8, ptr %i.l, i64 40, !dbg !25626
-  %i.hf = load i64, ptr %i.he, align 8, !dbg !25626, !noalias !25165, !noundef !1871
+  %i.hf = load i64, ptr %i.he, align 8, !dbg !25626, !noalias !25165, !noundef !1871 ; 2 uses
   store ptr %i.hd, ptr %i.m, align 8, !dbg !25643, !noalias !25165
   %i.hg = getelementptr inbounds nuw i8, ptr %i.m, i64 8, !dbg !25643
   store i64 %i.hf, ptr %i.hg, align 8, !dbg !25643, !noalias !25165
@@ -1082,12 +1083,10 @@ bb.cm:                                            ; preds = %bb.cl
   br i1 %.not74.i, label %bb.co, label %bb.cn, !dbg !25705
 
 bb.cn:                                            ; preds = %bb.cm
-  %4 = getelementptr inbounds nuw i8, ptr %i.m, i64 8, !dbg !25704
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !dbg !25706, !noalias !25165
-  %5 = load i64, ptr %4, align 8, !dbg !25706, !noalias !25165, !noundef !1871
   store ptr %i.gq, ptr %i.h, align 8, !dbg !25706, !noalias !25165
   %i.jy = getelementptr inbounds nuw i8, ptr %i.h, i64 8, !dbg !25706
-  store i64 %5, ptr %i.jy, align 8, !dbg !25706, !noalias !25165
+  store i64 %4, ptr %i.jy, align 8, !dbg !25706, !noalias !25165
     #dbg_value(ptr %i.di, !25434, !DIExpression(), !24660)
     #dbg_value(ptr %i.h, !25440, !DIExpression(), !24661)
   %i.jz = invoke { i32, i32 } @_RINvMs1_NtCsjqcU1oJFKXj_9hashbrown3mapINtB6_7HashMapINtNtCsexYYUdYSQU6_5alloc4sync3ArceEmNtNtNtCsG258MDvU3F_3std4hash6random11RandomStateE6removeBO_ECshovLROGBtMy_11quinn_proto(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.di, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(16) %i.h)

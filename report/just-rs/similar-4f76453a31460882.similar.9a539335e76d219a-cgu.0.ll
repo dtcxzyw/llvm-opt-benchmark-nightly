@@ -205,7 +205,7 @@ bb.ae:                                            ; preds = %bb.ac
   %i.fy = load i8, ptr %i.bk, align 8, !range !10753, !alias.scope !10761
   %.not38.i.i = icmp eq i8 %i.fy, -1
   %or.cond.i.i = select i1 %i.fx, i1 true, i1 %.not38.i.i
-  br i1 %or.cond.i.i, label %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit, label %bb.ad
+  br i1 %or.cond.i.i, label %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i, label %bb.ad
 
 bb.af:                                            ; preds = %bb.ad
   %i.fz = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -608,14 +608,13 @@ bb.cb:                                            ; preds = %bb.m
   store i8 %i.ks, ptr %i.bk, align 8, !alias.scope !10748
   br label %bb.ab
 
-_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit: ; preds = %bb.ae, %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.i
-  %.ph = phi i64 [ 3, %bb.ae ], [ %.pr.i, %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.i ]
+_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit: ; preds = %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.i
   %.pre = load i64, ptr %i.bq, align 8, !noalias !10758
   br label %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i
 
-_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i: ; preds = %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit, %.loopexit.i, %bb.af
-  %1 = phi i64 [ %i.ga, %bb.af ], [ 0, %.loopexit.i ], [ %.pre, %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit ]
-  %2 = phi i64 [ 0, %bb.af ], [ 0, %.loopexit.i ], [ %.ph, %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit ]
+_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i: ; preds = %bb.ae, %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit, %.loopexit.i, %bb.af
+  %1 = phi i64 [ %i.ga, %bb.af ], [ %.pre, %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit ], [ 0, %.loopexit.i ], [ undef, %bb.ae ]
+  %2 = phi i64 [ 0, %bb.af ], [ %.pr.i, %_RNvMs4_NtCs96hDHc8Uzvz_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread57.i.loopexit ], [ 0, %.loopexit.i ], [ 3, %bb.ae ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10758
   br label %bb.cd
 

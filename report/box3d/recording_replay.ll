@@ -204,7 +204,7 @@ b3RecGrowFrameHits.exit:                          ; preds = %b3RecGrowFrameQueri
 define internal fastcc void @b3RecComputeQueryBounds(ptr nofree noundef captures(none) %0) unnamed_addr #16 {
 bb.a:
   %1 = alloca [128 x %struct.b3Vec3], align 16    ; 7 uses
-  %2 = alloca [256 x %struct.b3Vec3], align 16    ; 7 uses
+  %2 = alloca [256 x %struct.b3Vec3], align 16    ; 6 uses
   %i.a = load i32, ptr %0, align 8, !tbaa !157    ; 2 uses
   %i.b = icmp eq i32 %i.a, 0
   br i1 %i.b, label %bb.f, label %bb.b
@@ -269,12 +269,7 @@ bb.d:                                             ; preds = %._crit_edge.thread,
   %i.v = fadd float %.sroa.245.0.copyload, %.sroa.243.0.copyload
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
   %i.w = icmp sgt i32 %.1, 0
-  br i1 %i.w, label %.lr.ph108.preheader, label %._crit_edge109.thread
-
-._crit_edge109.thread:                            ; preds = %bb.d
-  %.sroa.6.0..sroa_idx93123 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  %.sroa.6.0.copyload94124 = load float, ptr %.sroa.6.0..sroa_idx93123, align 8, !tbaa !30 ; 2 uses
-  br label %b3MakeAABB.exit
+  br i1 %i.w, label %.lr.ph108.preheader, label %b3MakeAABB.exit
 
 .lr.ph108.preheader:                              ; preds = %bb.d
   %wide.trip.count = zext nneg i32 %.1 to i64
@@ -306,27 +301,30 @@ bb.e:                                             ; preds = %bb.e, %._crit_edge1
   %i.ag = select i1 %i.af, float %.sroa.226.0.copyload73.i, float %.sroa.234.0.copyload.i ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, %indvars.iv.next
-  br i1 %exitcond.not.i, label %b3MakeAABB.exit, label %bb.e, !llvm.loop !542
+  br i1 %exitcond.not.i, label %b3MakeAABB.exit.loopexit, label %bb.e, !llvm.loop !542
 
-b3MakeAABB.exit:                                  ; preds = %bb.e, %._crit_edge109.thread
-  %.sroa.24.0.copyload.i = phi float [ %.sroa.6.0.copyload94124, %._crit_edge109.thread ], [ %i.ag, %bb.e ]
-  %.sroa.03.0.copyload.i = phi <2 x float> [ undef, %._crit_edge109.thread ], [ %i.ae, %bb.e ]
-  %.sroa.213.0.copyload.i = phi float [ %.sroa.6.0.copyload94124, %._crit_edge109.thread ], [ %i.ac, %bb.e ]
-  %.sroa.012.0.copyload.i = phi <2 x float> [ undef, %._crit_edge109.thread ], [ %i.aa, %bb.e ]
+b3MakeAABB.exit.loopexit:                         ; preds = %bb.e
+  %3 = fadd float %.06798, %i.ag
+  br label %b3MakeAABB.exit
+
+b3MakeAABB.exit:                                  ; preds = %bb.d, %b3MakeAABB.exit.loopexit
+  %.sroa.24.0.copyload.i = phi float [ %3, %b3MakeAABB.exit.loopexit ], [ +qnan, %bb.d ]
+  %.sroa.03.0.copyload.i = phi <2 x float> [ %i.ae, %b3MakeAABB.exit.loopexit ], [ undef, %bb.d ]
+  %.sroa.213.0.copyload.i = phi float [ %i.ac, %b3MakeAABB.exit.loopexit ], [ undef, %bb.d ]
+  %.sroa.012.0.copyload.i = phi <2 x float> [ %i.aa, %b3MakeAABB.exit.loopexit ], [ undef, %bb.d ]
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 48
   %i.ai = insertelement <2 x float> poison, float %.06798, i64 0
   %i.aj = shufflevector <2 x float> %i.ai, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
   %i.ak = fsub <2 x float> %.sroa.012.0.copyload.i, %i.aj
   %i.al = fsub float %.sroa.213.0.copyload.i, %.06798
   %i.am = fadd <2 x float> %i.aj, %.sroa.03.0.copyload.i
-  %3 = fadd float %.06798, %.sroa.24.0.copyload.i
   store <2 x float> %i.ak, ptr %i.ah, align 8, !tbaa !30
   %.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
   store float %i.al, ptr %.sroa.6.0..sroa_idx, align 8, !tbaa !30
   %.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 60
   store <2 x float> %i.am, ptr %.sroa.9.0..sroa_idx, align 4, !tbaa !30
   %.sroa.13.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 68
-  store float %3, ptr %.sroa.13.0..sroa_idx, align 4, !tbaa !30
+  store float %.sroa.24.0.copyload.i, ptr %.sroa.13.0..sroa_idx, align 4, !tbaa !30
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #23
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #23
   br label %bb.f

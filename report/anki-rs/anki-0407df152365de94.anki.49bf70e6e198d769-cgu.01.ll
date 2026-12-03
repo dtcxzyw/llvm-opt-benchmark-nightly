@@ -205,9 +205,9 @@ define internal fastcc void @"_ZN7matchit4tree13Node$LT$T$GT$12insert_route17h6f
 bb.a:
   %i.a = alloca [136 x i8], align 8               ; 18 uses
   %i.b = alloca [40 x i8], align 8                ; 4 uses
-  %i.c = alloca [136 x i8], align 8               ; 22 uses
+  %i.c = alloca [136 x i8], align 8               ; 21 uses
   %i.d = alloca [40 x i8], align 8                ; 4 uses
-  %i.e = alloca [136 x i8], align 8               ; 14 uses
+  %i.e = alloca [136 x i8], align 8               ; 13 uses
   %i.f = alloca [40 x i8], align 8                ; 4 uses
   %i.g = alloca [40 x i8], align 8                ; 4 uses
   %i.h = alloca [48 x i8], align 8                ; 5 uses
@@ -250,7 +250,6 @@ bb.a:
   %.sroa.4103.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 80
   %.sroa.5104.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 88
   %i.ac = getelementptr inbounds nuw i8, ptr %i.c, i64 120
-  %4 = getelementptr inbounds nuw i8, ptr %i.c, i64 124
   %i.ad = getelementptr inbounds nuw i8, ptr %i.c, i64 96
   %.sroa.388.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 104
   %.sroa.491.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 112
@@ -260,7 +259,6 @@ bb.a:
   %i.ah = getelementptr inbounds nuw i8, ptr %i.e, i64 133
   %i.ai = getelementptr inbounds nuw i8, ptr %i.e, i64 72
   %i.aj = getelementptr inbounds nuw i8, ptr %i.e, i64 120
-  %5 = getelementptr inbounds nuw i8, ptr %i.e, i64 124
   %i.ak = getelementptr inbounds nuw i8, ptr %i.e, i64 96
   %.sroa.3110.0..sroa_idx111 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %.sroa.4113.0..sroa_idx114 = getelementptr inbounds nuw i8, ptr %i.a, i64 16
@@ -532,9 +530,7 @@ bb.ab:                                            ; preds = %bb.ae, %bb.z
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ag, ptr noundef nonnull align 8 dereferenceable(24) %i.z, i64 24, i1 false)
   store i8 1, ptr %i.ah, align 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ai, ptr noundef nonnull align 8 dereferenceable(24) %i.ab, i64 24, i1 false)
-  %6 = load i32, ptr %4, align 4
   store i32 0, ptr %i.aj, align 8
-  store i32 %6, ptr %5, align 4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.ak, ptr noundef nonnull align 8 dereferenceable(24) %i.ad, i64 24, i1 false)
   invoke fastcc void @"_ZN4core3ptr52drop_in_place$LT$matchit..escape..UnescapedRoute$GT$17h6094b72f9c7f61b9E"(ptr noalias noundef align 8 dereferenceable(48) %i.c)
           to label %bb.af unwind label %bb.am

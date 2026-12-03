@@ -205,12 +205,12 @@ bb.bp:                                            ; preds = %bb.bo
 define hidden void @_RNvMs4_NtNtNtNtCsexYYUdYSQU6_5alloc11collections5btree3map5entryINtB5_11VacantEntryNtNtNtCsefoF4u9kbII_5wasmi4func2ty8FuncTypeINtNtB1p_6handle9RawHandleNtNtNtB1p_6engine10func_types13DedupFuncTypeEE12insert_entryB1p_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([32 x i8]) align 8 captures(none) dereferenceable(32) %0, ptr noalias nofree noundef align 8 captures(address) dead_on_return dereferenceable(56) %1, i32 noundef %2) unnamed_addr #0 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
-  %i.b = alloca [32 x i8], align 8                ; 9 uses
+  %i.b = alloca [32 x i8], align 8                ; 8 uses
   %.sroa.0.i23.sroa.4.sroa.0.i = alloca [23 x i8], align 1 ; 5 uses
   %i.c = alloca [24 x i8], align 8                ; 5 uses
   %i.d = alloca [24 x i8], align 8                ; 7 uses
   %.sroa.0.i.sroa.4.i = alloca [23 x i8], align 1 ; 5 uses
-  %i.e = alloca [64 x i8], align 8                ; 13 uses
+  %i.e = alloca [64 x i8], align 8                ; 12 uses
   %i.f = alloca [24 x i8], align 8                ; 11 uses
   %.sroa.717.sroa.0.i = alloca [23 x i8], align 1 ; 5 uses
   %i.g = alloca [24 x i8], align 8                ; 6 uses
@@ -551,7 +551,6 @@ bb.ag:                                            ; preds = %bb.af
   %.sroa.0.i23.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 1
   %i.dh = icmp eq i64 %.sroa.416.0.copyload, 0
   %.sroa.7256.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.f, i64 1
-  %.sroa.0.i23.sroa.4.sroa.6.0..sroa.0.i23.sroa.4.0..sroa_idx.sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 28
   br label %bb.az
 
 bb.ah:                                            ; preds = %bb.af, %.thread.i
@@ -562,7 +561,6 @@ bb.ah:                                            ; preds = %bb.af, %.thread.i
   br label %_RINvMsN_NtNtNtCsexYYUdYSQU6_5alloc11collections5btree4nodeINtB6_6HandleINtB6_7NodeRefNtNtB6_6marker3MutNtNtNtCsefoF4u9kbII_5wasmi4func2ty8FuncTypeINtNtB1J_6handle9RawHandleNtNtNtB1J_6engine10func_types13DedupFuncTypeENtB1n_4LeafENtB1n_4EdgeE16insert_recursingNtNtBc_5alloc6GlobalNCNvMs4_NtNtB8_3map5entryINtB4B_11VacantEntryB1D_B2k_E12insert_entry0EB1J_.exit
 
 ._crit_edge.i:                                    ; preds = %bb.ch, %bb.ag
-  %.sroa.11.0.i = phi i32 [ undef, %bb.ag ], [ %.sroa.0.i23.sroa.4.sroa.6.0.copyload.i, %bb.ch ]
   %i.di = phi i32 [ %i.bw, %bb.ag ], [ %i.hz, %bb.ch ] ; 2 uses
   %i.dj = phi i8 [ %.sroa.0.i.sroa.0.0.copyload.i, %bb.ag ], [ %.sroa.0.i23.sroa.0.0.copyload.i, %bb.ch ] ; 2 uses
   %.lcssa141.i = phi i64 [ 0, %bb.ag ], [ %i.eu, %bb.ch ] ; 2 uses
@@ -575,8 +573,6 @@ bb.ah:                                            ; preds = %bb.af, %.thread.i
   store i8 %i.dj, ptr %i.e, align 8, !noalias !1094
   %.sroa.02.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 24
   store i32 %i.di, ptr %.sroa.02.sroa.5.0..sroa_idx.i, align 8, !noalias !1094
-  %.sroa.02.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 28
-  store i32 %.sroa.11.0.i, ptr %.sroa.02.sroa.6.0..sroa_idx.i, align 4, !noalias !1094
   %.sroa.43.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 32
   store ptr %.lcssa.i, ptr %.sroa.43.0..sroa_idx.i, align 8, !noalias !1094
   %.sroa.54.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.e, i64 40
@@ -979,7 +975,6 @@ bb.cc:                                            ; preds = %bb.cc, %.epil.prehe
 .epilog-lcssa:                                    ; preds = %bb.cc, %.unr-lcssa
   %.sroa.0.i23.sroa.0.0.copyload.i = load i8, ptr %i.b, align 8, !noalias !1152 ; 3 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(23) %.sroa.0.i23.sroa.4.sroa.0.i, ptr noundef nonnull align 1 dereferenceable(23) %.sroa.0.i23.sroa.4.0..sroa_idx.i, i64 23, i1 false), !noalias !1152
-  %.sroa.0.i23.sroa.4.sroa.6.0.copyload.i = load i32, ptr %.sroa.0.i23.sroa.4.sroa.6.0..sroa.0.i23.sroa.4.0..sroa_idx.sroa_idx.i, align 4, !noalias !1152
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !1158
   %spec.select.i28.i = select i1 %.sroa.03.0.i.i, ptr %i.hf, ptr %i.ep ; 11 uses
   %i.kc = getelementptr inbounds nuw i8, ptr %spec.select.i28.i, i64 318 ; 2 uses

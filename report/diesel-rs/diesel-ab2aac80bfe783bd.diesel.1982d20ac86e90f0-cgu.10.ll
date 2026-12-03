@@ -205,8 +205,8 @@ bb.a:
   %i.a = alloca [24 x i8], align 8                ; 9 uses
   %i.b = alloca [32 x i8], align 8                ; 7 uses
   %i.c = alloca [24 x i8], align 8                ; 5 uses
-  %i.d = alloca [32 x i8], align 8                ; 6 uses
-  %i.e = alloca [32 x i8], align 8                ; 6 uses
+  %i.d = alloca [32 x i8], align 8                ; 5 uses
+  %i.e = alloca [32 x i8], align 8                ; 5 uses
   %i.f = alloca [24 x i8], align 8                ; 6 uses
   %i.g = alloca [24 x i8], align 8                ; 13 uses
   %i.h = alloca [24 x i8], align 8                ; 6 uses
@@ -297,13 +297,9 @@ bb.h:                                             ; preds = %bb.f
   br i1 %.not, label %bb.i, label %bb.m
 
 bb.i:                                             ; preds = %bb.h
-  %.sroa.462.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %.sroa.462.0.copyload = load ptr, ptr %.sroa.462.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
   store i64 4, ptr %i.d, align 8
-  %.sroa.434.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  store ptr %.sroa.462.0.copyload, ptr %.sroa.434.0..sroa_idx, align 8
   tail call void @_RNvCs9hJ03s5DiqP_7___rustc35___rust_no_alloc_shim_is_unstable_v2() #32, !noalias !1677
   %i.ad = tail call noundef align 8 dereferenceable_or_null(32) ptr @_RNvCs9hJ03s5DiqP_7___rustc12___rust_alloc(i64 noundef range(i64 0, 89) 32, i64 noundef range(i64 1, 9) 8) #32, !noalias !1677 ; 3 uses
   %i.ae = icmp eq ptr %i.ad, null

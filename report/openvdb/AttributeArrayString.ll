@@ -204,7 +204,7 @@ _ZNSt13unordered_mapINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEjSt4has
 
 bb.b:                                             ; preds = %.lr.ph, %.thread
   %.sroa.016.032 = phi ptr [ %i.q, %.lr.ph ], [ %i.bh, %.thread ] ; 4 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %.sroa.016.032, i64 32 ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %.sroa.016.032, i64 32
   %i.v = getelementptr inbounds nuw i8, ptr %.sroa.016.032, i64 64
   %i.w = load ptr, ptr %i.v, align 8, !tbaa !50   ; 2 uses
   %i.x = icmp eq ptr %i.w, null
@@ -223,7 +223,7 @@ bb.d:                                             ; preds = %bb.c
 
 _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i:     ; preds = %bb.d
   %spec.select.i.i = call noundef i64 @llvm.umin.i64(i64 %i.aa, i64 7)
-  %i.ac = load ptr, ptr %i.u, align 8, !tbaa !39
+  %i.ac = load ptr, ptr %i.u, align 8, !tbaa !39  ; 2 uses
   %bcmp = call i32 @bcmp(ptr %i.ac, ptr nonnull @.str, i64 %spec.select.i.i)
   %.not.i = icmp eq i32 %bcmp, 0
   %.not12 = icmp ugt i64 %i.aa, 6
@@ -235,8 +235,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE8_M_checkEmPKc.exit.i.i: ;
   call void @llvm.experimental.noalias.scope.decl(metadata !217)
   %i.ad = add i64 %i.aa, -7                       ; 4 uses
   store ptr %i.s, ptr %2, align 8, !tbaa !52, !alias.scope !217
-  %3 = load ptr, ptr %i.u, align 8, !tbaa !39, !noalias !217
-  %i.ae = getelementptr inbounds nuw i8, ptr %3, i64 7 ; 2 uses
+  %i.ae = getelementptr inbounds nuw i8, ptr %i.ac, i64 7 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #26, !noalias !217
   store i64 %i.ad, ptr %i.b, align 8, !tbaa !53, !noalias !217
   %i.af = icmp ugt i64 %i.ad, 15

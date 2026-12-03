@@ -205,13 +205,12 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.519.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.n, i64 16 ; 2 uses
   %.sroa.513.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 16
   %.sroa.4.0..sroa_idx.i.i.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.o, i64 8
-  %.sroa.5.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 34 uses
+  %.sroa.5.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 33 uses
   %.sroa.613.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.r, i64 16
-  %.sroa.5.0..sroa_idx.promoted.i.i.i.i.i = load ptr, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i, align 8, !noalias !5348
   br label %bb.d
 
 bb.d:                                             ; preds = %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i, %.lr.ph.i.i.i.i.i
-  %i.am = phi ptr [ %.sroa.5.0..sroa_idx.promoted.i.i.i.i.i, %.lr.ph.i.i.i.i.i ], [ %i.dx, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 35 uses
+  %i.am = phi ptr [ undef, %.lr.ph.i.i.i.i.i ], [ %i.dx, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 35 uses
   %.sroa.014.0535.i.i.i.i.i = phi i64 [ 2, %.lr.ph.i.i.i.i.i ], [ %.sroa.014.1.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 5 uses
   %.sroa.7.sroa.0.0534.i.i.i.i.i = phi ptr [ undef, %.lr.ph.i.i.i.i.i ], [ %.sroa.7.sroa.0.1.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 3 uses
   %.sroa.7.sroa.3.0533.i.i.i.i.i = phi i64 [ undef, %.lr.ph.i.i.i.i.i ], [ %.sroa.7.sroa.3.1.i.i.i.i.i, %_RINvYNtNtCseuwcdgGPBeX_5json52de9MapAccessNtNtCs2d6kDCn68sB_10serde_core2de9MapAccess10next_valueNtNtCsat9HgdBb3qc_16shadowsocks_rust6config13RuntimeConfigEB1B_.exit.i.i.i.i.i ] ; 3 uses

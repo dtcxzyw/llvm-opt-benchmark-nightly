@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.a, %bb.b
   %.0 = phi i32 [ 0, %bb.a ], [ %i.l, %bb.b ]
-  br i1 %or.cond5.not, label %bb.d, label %.critedge
+  br i1 %or.cond5.not, label %bb.d, label %.thread
 
 bb.d:                                             ; preds = %bb.c
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(320) %4, i8 0, i64 320, i1 false)
@@ -215,25 +215,20 @@ bb.d:                                             ; preds = %bb.c
   store ptr %i.b, ptr %i.n, align 16, !tbaa !15
   %i.o = getelementptr inbounds nuw i8, ptr %4, i64 180
   store i32 3, ptr %i.o, align 4, !tbaa !15
-  %i.p = call i32 @GetASN_Items(ptr noundef nonnull @eccKeyASN, ptr noundef nonnull %4, i32 noundef 8, i32 noundef 1, ptr noundef nonnull %0, ptr noundef nonnull %1, i32 noundef %3)
+  %i.p = call i32 @GetASN_Items(ptr noundef nonnull @eccKeyASN, ptr noundef nonnull %4, i32 noundef 8, i32 noundef 1, ptr noundef nonnull %0, ptr noundef nonnull %1, i32 noundef %3) ; 2 uses
   %.pre = load i8, ptr %i.b, align 1
-  %i.q = icmp ne i8 %.pre, 1
-  br label %.critedge
-
-.critedge:                                        ; preds = %bb.c, %bb.d
-  %5 = phi i1 [ %i.q, %bb.d ], [ true, %bb.c ]
-  %.132 = phi i32 [ %i.p, %bb.d ], [ -173, %bb.c ] ; 2 uses
-  %6 = icmp eq i32 %.132, 0
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %4, i64 153
+  %.pre47 = load i8, ptr %.phi.trans.insert, align 1
+  %5 = icmp ne i8 %.pre, 1
+  %i.q = icmp ne i8 %.pre47, 0
+  %6 = icmp eq i32 %i.p, 0
   %or.cond13 = select i1 %6, i1 %5, i1 false
-  %spec.store.select = select i1 %or.cond13, i32 -140, i32 %.132 ; 2 uses
+  %spec.store.select = select i1 %or.cond13, i32 -140, i32 %i.p ; 2 uses
   %7 = icmp eq i32 %spec.store.select, 0          ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %4, i64 153
-  %9 = load i8, ptr %8, align 1
-  %10 = icmp ne i8 %9, 0
-  %or.cond10 = select i1 %7, i1 %10, i1 false
+  %or.cond10 = select i1 %7, i1 %i.q, i1 false
   br i1 %or.cond10, label %bb.e, label %bb.g
 
-bb.e:                                             ; preds = %.critedge
+bb.e:                                             ; preds = %bb.d
   %i.r = getelementptr inbounds nuw i8, ptr %4, i64 193
   %i.s = load i8, ptr %i.r, align 1, !tbaa !32
   %.not = icmp eq i8 %i.s, 0
@@ -251,7 +246,7 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #24
   br i1 %or.cond.i, label %.thread, label %.thread43
 
-bb.g:                                             ; preds = %.critedge
+bb.g:                                             ; preds = %bb.d
   br i1 %7, label %.thread43, label %.thread
 
 .thread43:                                        ; preds = %bb.f, %bb.g
@@ -264,11 +259,11 @@ bb.g:                                             ; preds = %.critedge
   %i.ae = load ptr, ptr %i.ad, align 16, !tbaa !15
   %i.af = getelementptr inbounds nuw i8, ptr %4, i64 296
   %i.ag = load i32, ptr %i.af, align 8, !tbaa !15
-  %i.ah = call i32 @wc_ecc_import_private_key_ex(ptr noundef %i.aa, i32 noundef %i.ac, ptr noundef %i.ae, i32 noundef %i.ag, ptr noundef %2, i32 noundef %.146) #24
+  %i.ah = call i32 @wc_ecc_import_private_key_ex(ptr noundef %i.aa, i32 noundef %i.ac, ptr noundef %i.ae, i32 noundef %i.ag, ptr noundef nonnull %2, i32 noundef %.146) #24
   br label %.thread
 
-.thread:                                          ; preds = %bb.f, %bb.e, %.thread43, %bb.g
-  %.3 = phi i32 [ %i.ah, %.thread43 ], [ %spec.store.select, %bb.g ], [ -140, %bb.e ], [ -172, %bb.f ]
+.thread:                                          ; preds = %bb.c, %bb.f, %bb.e, %.thread43, %bb.g
+  %.3 = phi i32 [ %i.ah, %.thread43 ], [ %spec.store.select, %bb.g ], [ -140, %bb.e ], [ -172, %bb.f ], [ -173, %bb.c ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #24
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #24

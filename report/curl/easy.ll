@@ -204,11 +204,8 @@ bb.c:                                             ; preds = %bb.b
   %i.f = lshr i64 %i.e, 32
   %i.g = trunc i64 %i.f to i8
   %i.h = and i8 %i.g, 1
-  %i.i = getelementptr inbounds nuw i8, ptr %2, i64 152 ; 3 uses
-  %3 = load i8, ptr %i.i, align 8
-  %4 = and i8 %3, -2
-  %5 = or disjoint i8 %i.h, %4
-  store i8 %5, ptr %i.i, align 8
+  %i.i = getelementptr inbounds nuw i8, ptr %2, i64 152 ; 2 uses
+  store i8 %i.h, ptr %i.i, align 8
   %i.j = and i64 %i.e, 4294967296
   %.not.i = icmp eq i64 %i.j, 0
   br i1 %.not.i, label %bb.d, label %sigpipe_ignore.exit
@@ -611,11 +608,8 @@ bb.e:                                             ; preds = %bb.d, %easy_connect
   %i.k = lshr i64 %i.j, 32
   %i.l = trunc i64 %i.k to i8
   %i.m = and i8 %i.l, 1
-  %i.n = getelementptr inbounds nuw i8, ptr %5, i64 152 ; 3 uses
-  %6 = load i8, ptr %i.n, align 8
-  %7 = and i8 %6, -2
-  %8 = or disjoint i8 %i.m, %7
-  store i8 %8, ptr %i.n, align 8
+  %i.n = getelementptr inbounds nuw i8, ptr %5, i64 152 ; 2 uses
+  store i8 %i.m, ptr %i.n, align 8
   %i.o = and i64 %i.j, 4294967296
   %.not.i19 = icmp eq i64 %i.o, 0
   br i1 %.not.i19, label %bb.f, label %sigpipe_ignore.exit

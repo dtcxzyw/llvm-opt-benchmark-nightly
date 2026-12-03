@@ -202,14 +202,14 @@ _RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5Sta
   %i.t = load ptr, ptr %1, align 8, !nonnull !1213 ; 8 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.v = load ptr, ptr %i.u, align 8, !nonnull !1213, !align !4844 ; 6 uses
-  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 24 ; 3 uses
+  %i.w = getelementptr inbounds nuw i8, ptr %i.v, i64 24 ; 2 uses
   %.sroa.453.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8 ; 4 uses
   br label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread, !dbg !19896
 
-_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread: ; preds = %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit
-  %.sroa.17.0 = phi i64 [ 0, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit ], [ %i.af, %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge ], !dbg !19897 ; 2 uses
-  %.sroa.12.0 = phi ptr [ %i.s, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit ], [ %.sroa.12.1, %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge ], !dbg !19897 ; 3 uses
-  %.sroa.7140.0 = phi ptr [ %i.k, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit ], [ %.sroa.7140.1, %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge ], !dbg !19897 ; 4 uses
+_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread: ; preds = %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit
+  %.sroa.17.0 = phi i64 [ 0, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit ], [ %i.af, %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a ], !dbg !19897 ; 2 uses
+  %.sroa.12.0 = phi ptr [ %i.s, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit ], [ %.sroa.12.1, %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a ], !dbg !19897 ; 3 uses
+  %.sroa.7140.0 = phi ptr [ %i.k, %_RNvMs1_NtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trieNtB5_5State6chunks.exit ], [ %.sroa.7140.1, %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a ], !dbg !19897 ; 4 uses
     #dbg_value(ptr %.sroa.7140.0, !19687, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !19805)
     #dbg_value(ptr %.sroa.12.0, !19687, !DIExpression(DW_OP_LLVM_fragment, 256, 64), !19805)
     #dbg_value(i64 %.sroa.17.0, !19687, !DIExpression(DW_OP_LLVM_fragment, 384, 64), !19805)
@@ -328,7 +328,7 @@ bb.f:                                             ; preds = %bb.e
     #dbg_value(ptr poison, !19848, !DIExpression(), !19668)
     #dbg_value(ptr poison, !19849, !DIExpression(), !19669)
   %i.ah = icmp eq i64 %.sroa.6.0.i16.i, 0, !dbg !19915
-  br i1 %i.ah, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge, label %bb.j, !dbg !19916
+  br i1 %i.ah, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, label %bb.j, !dbg !19916
 
 .thread:                                          ; preds = %bb.o
   store ptr inttoptr (i64 1 to ptr), ptr %i.d, align 8, !dbg !19913, !captures !4970
@@ -351,7 +351,7 @@ bb.f:                                             ; preds = %bb.e
     #dbg_value(ptr poison, !19848, !DIExpression(), !19668)
     #dbg_value(ptr poison, !19849, !DIExpression(), !19669)
   %i.aj = icmp eq i64 %.sroa.6.0.i16.i, 0, !dbg !19915
-  br i1 %i.aj, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge, label %bb.g, !dbg !19916
+  br i1 %i.aj, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, label %bb.g, !dbg !19916
 
 bb.g:                                             ; preds = %.thread
     #dbg_value(i64 0, !19697, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !19844)
@@ -369,7 +369,7 @@ bb.g:                                             ; preds = %.thread
     #dbg_value(ptr inttoptr (i64 3 to ptr), !19784, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !19795)
     #dbg_value(ptr @18, !19786, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !19852)
     #dbg_value(i64 1, !19786, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !19852)
-  %i.al = load ptr, ptr %i.w, align 8, !dbg !19920, !invariant.load !1213, !nonnull !1213
+  %i.al = load ptr, ptr %i.w, align 8, !dbg !19920, !invariant.load !1213, !nonnull !1213 ; 2 uses
   %i.am = call noundef zeroext i1 %i.al(ptr noundef nonnull %i.t, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @18, i64 noundef 1) #28, !dbg !19921
     #dbg_value(i1 %i.am, !19853, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !19864)
   br i1 %i.am, label %.loopexit, label %bb.h, !dbg !19922
@@ -399,14 +399,10 @@ bb.i:                                             ; preds = %bb.h
     #dbg_value(ptr poison, !19848, !DIExpression(), !19668)
     #dbg_value(ptr poison, !19849, !DIExpression(), !19669)
   %i.ao = icmp eq i64 %.sroa.6.0.i16.i, 1, !dbg !19915
-  br i1 %i.ao, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, !dbg !19916
+  br i1 %i.ao, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, label %bb.p, !dbg !19916
 
-_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge: ; preds = %bb.r, %bb.n, %bb.i, %bb.k, %.thread, %bb.f
+_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a: ; preds = %bb.r, %bb.n, %bb.i, %bb.k, %.thread, %bb.f
   br label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread, !dbg !19898
-
-_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a: ; preds = %bb.i
-  %2 = load ptr, ptr %i.w, align 8, !invariant.load !1213, !nonnull !1213
-  br label %bb.p, !dbg !19928
 
 bb.j:                                             ; preds = %bb.f
     #dbg_value(i64 0, !19697, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !19844)
@@ -444,7 +440,7 @@ bb.k:                                             ; preds = %bb.j
     #dbg_value(ptr poison, !19848, !DIExpression(), !19668)
     #dbg_value(ptr poison, !19849, !DIExpression(), !19669)
   %i.ar = icmp eq i64 %.sroa.6.0.i16.i, 1, !dbg !19915
-  br i1 %i.ar, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.us.peel.next, !dbg !19916
+  br i1 %i.ar, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.us.peel.next, !dbg !19916
 
 _RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.us.peel.next: ; preds = %bb.k
   %i.as = load ptr, ptr %i.w, align 8, !invariant.load !1213, !nonnull !1213
@@ -496,7 +492,7 @@ bb.n:                                             ; preds = %bb.m
     #dbg_value(ptr poison, !19848, !DIExpression(), !19668)
     #dbg_value(ptr poison, !19849, !DIExpression(), !19669)
   %i.aw = icmp eq ptr %i.at, %i.ag, !dbg !19915
-  br i1 %i.aw, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge, label %bb.l, !dbg !19916, !llvm.loop !19679
+  br i1 %i.aw, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, label %bb.l, !dbg !19916, !llvm.loop !19679
 
 bb.o:                                             ; preds = %bb.e
     #dbg_value(ptr %i.d, !19691, !DIExpression(), !19874)
@@ -510,8 +506,8 @@ bb.o:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !dbg !19933
   br i1 %i.ax, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie15StateChunksIterENtNtNtB8_6traits8iterator8Iterator4nextB1f_.exit, label %.thread, !dbg !19934
 
-bb.p:                                             ; preds = %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, %bb.r
-  %.sroa.0143.0167 = phi ptr [ %i.ay, %bb.r ], [ %i.ak, %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a ] ; 2 uses
+bb.p:                                             ; preds = %bb.i, %bb.r
+  %.sroa.0143.0167 = phi ptr [ %i.ay, %bb.r ], [ %i.ak, %bb.i ] ; 2 uses
     #dbg_value(i64 poison, !19697, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !19844)
     #dbg_value(ptr %.sroa.0143.0167, !19697, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !19844)
   %i.ay = getelementptr inbounds nuw i8, ptr %.sroa.0143.0167, i64 8, !dbg !19917 ; 2 uses
@@ -527,7 +523,7 @@ bb.p:                                             ; preds = %_RNvXs_NtNtNtCsj6eK
     #dbg_value(ptr inttoptr (i64 5 to ptr), !19784, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !19797)
     #dbg_value(ptr @20, !19787, !DIExpression(DW_OP_LLVM_fragment, 0, 64), !19870)
     #dbg_value(i64 2, !19787, !DIExpression(DW_OP_LLVM_fragment, 64, 64), !19870)
-  %i.az = call noundef zeroext i1 %2(ptr noundef nonnull %i.t, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @20, i64 noundef 2) #28, !dbg !19929
+  %i.az = call noundef zeroext i1 %i.al(ptr noundef nonnull %i.t, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @20, i64 noundef 2) #28, !dbg !19929
     #dbg_value(i1 %i.az, !19853, !DIExpression(DW_OP_LLVM_convert, 1, DW_ATE_unsigned, DW_OP_LLVM_convert, 8, DW_ATE_unsigned, DW_OP_stack_value), !19872)
   br i1 %i.az, label %.loopexit, label %bb.q, !dbg !19930
 
@@ -560,7 +556,7 @@ bb.r:                                             ; preds = %bb.q
     #dbg_value(ptr poison, !19848, !DIExpression(), !19668)
     #dbg_value(ptr poison, !19849, !DIExpression(), !19669)
   %i.bb = icmp eq ptr %i.ay, %i.ai, !dbg !19915
-  br i1 %i.bb, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.thread.backedge, label %bb.p, !dbg !19916, !llvm.loop !19680
+  br i1 %i.bb, label %_RNvXs_NtNtNtCsj6eKBz9Db1c_4core4iter8adapters9enumerateINtB4_9EnumerateINtNtNtBa_5slice4iter4IterNtNtNtNtCs9GYDdpCSJ4S_14regex_automata3nfa8thompson12literal_trie10TransitionEENtNtNtB8_6traits8iterator8Iterator4nextB1F_.exit.peel.next.a, label %bb.p, !dbg !19916, !llvm.loop !19680
 
 .loopexit:                                        ; preds = %bb.g, %bb.p, %bb.l, %.split.us
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !dbg !19927

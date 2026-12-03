@@ -204,7 +204,7 @@ bb.aj:                                            ; preds = %_RINvNtCsgxBkk5gSRh
   %i.da = phi ptr [ %i.am, %bb.j ], [ %i.ar, %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs5XgW7KoffLW_12opendal_core5types6buffer6BufferEBH_.exit.i.i ] ; 2 uses
   %i.db = phi ptr [ %i.ak, %bb.j ], [ %.pre.i.i, %_RINvNtCsgxBkk5gSRhY_4core3ptr9drop_glueNtNtNtCs5XgW7KoffLW_12opendal_core5types6buffer6BufferEBH_.exit.i.i ] ; 4 uses
   %i.dc = getelementptr inbounds nuw i8, ptr %i.db, i64 40
-  %.val25.i.i = load ptr, ptr %i.dc, align 8, !noalias !983, !noundef !6
+  %.val25.i.i = load ptr, ptr %i.dc, align 8, !noalias !983, !noundef !6 ; 2 uses
   %.not.i.i.i = icmp eq ptr %.val25.i.i, null
   br i1 %.not.i.i.i, label %.thread.i.i, label %.thread165.i.i
 
@@ -607,7 +607,7 @@ bb.by:                                            ; preds = %bb.bv, %bb.bu, %bb.
   store <2 x ptr> %i.hc, ptr %i.hx, align 8, !noalias !983
   %.pre147.i.i = load ptr, ptr %i.hd, align 8, !noalias !982 ; 2 uses
   %.phi.trans.insert148.i.i = getelementptr inbounds nuw i8, ptr %.pre147.i.i, i64 40
-  %.pre149.i.i = load ptr, ptr %.phi.trans.insert148.i.i, align 8, !alias.scope !999, !noalias !983
+  %.pre149.i.i = load ptr, ptr %.phi.trans.insert148.i.i, align 8, !alias.scope !999, !noalias !983 ; 2 uses
   %i.hy = icmp eq ptr %.pre149.i.i, null
   br i1 %i.hy, label %bb.cg, label %.thread165.i.i
 
@@ -616,15 +616,14 @@ bb.by:                                            ; preds = %bb.bv, %bb.bu, %bb.
   %i.ia = phi ptr [ %i.gz, %bb.by ], [ %i.cy, %bb.aj ] ; 2 uses
   %i.ib = phi ptr [ %i.ha, %bb.by ], [ %i.cz, %bb.aj ] ; 2 uses
   %i.ic = phi ptr [ %i.hb, %bb.by ], [ %i.da, %bb.aj ] ; 2 uses
-  %i.id = phi ptr [ %.pre147.i.i, %bb.by ], [ %i.db, %bb.aj ] ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %i.id, i64 40
+  %i.id = phi ptr [ %.pre147.i.i, %bb.by ], [ %i.db, %bb.aj ]
+  %3 = phi ptr [ %.pre149.i.i, %bb.by ], [ %.val25.i.i, %bb.aj ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !982
-  %4 = load ptr, ptr %3, align 8, !noalias !983, !nonnull !6, !noundef !6
   %i.ie = getelementptr inbounds nuw i8, ptr %i.id, i64 48
   %i.if = load ptr, ptr %i.ie, align 8, !noalias !983, !nonnull !6, !align !15, !noundef !6
   %i.ig = getelementptr inbounds nuw i8, ptr %i.if, i64 24
   %i.ih = load ptr, ptr %i.ig, align 8, !invariant.load !6, !noalias !983, !nonnull !6
-  %i.ii = invoke { ptr, ptr } %i.ih(ptr noundef nonnull %4)
+  %i.ii = invoke { ptr, ptr } %i.ih(ptr noundef nonnull %3)
           to label %bb.ca unwind label %bb.bz, !noalias !983 ; 2 uses
 
 bb.bz:                                            ; preds = %.thread165.i.i, %bb.ai, %bb.ag

@@ -205,9 +205,8 @@ _m3dstbi__get8.exit.7.i.i.i:                      ; preds = %_m3dstbi__get8.exit
 
 _m3dstbi__check_png_header.exit.preheader.i.i:    ; preds = %_m3dstbi__get8.exit.7.i.i.i
   %i.am = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 8 uses
-  %i.an = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 4 uses
+  %i.an = getelementptr inbounds nuw i8, ptr %5, i64 32 ; 3 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 4 ; 3 uses
-  %.promoted28 = load i32, ptr %i.an, align 8
   br label %_m3dstbi__check_png_header.exit.i.i
 
 _m3dstbi__get8.exit.i.i.i:                        ; preds = %bb.a
@@ -222,7 +221,7 @@ _m3dstbi__get8.exit.i.i.i:                        ; preds = %bb.a
 _m3dstbi__check_png_header.exit.i.i:              ; preds = %_m3dstbi__check_png_header.exit.i.i.backedge, %_m3dstbi__check_png_header.exit.preheader.i.i
   %i.at = phi ptr [ %i.j, %_m3dstbi__check_png_header.exit.preheader.i.i ], [ %i.aad, %_m3dstbi__check_png_header.exit.i.i.backedge ] ; 21 uses
   %i.au = phi ptr [ %i.aj, %_m3dstbi__check_png_header.exit.preheader.i.i ], [ %.be, %_m3dstbi__check_png_header.exit.i.i.backedge ]
-  %i.av = phi i32 [ %.promoted28, %_m3dstbi__check_png_header.exit.preheader.i.i ], [ %i.aaf, %_m3dstbi__check_png_header.exit.i.i.backedge ] ; 19 uses
+  %i.av = phi i32 [ undef, %_m3dstbi__check_png_header.exit.preheader.i.i ], [ %i.aaf, %_m3dstbi__check_png_header.exit.i.i.backedge ] ; 19 uses
   %i.aw = phi ptr [ null, %_m3dstbi__check_png_header.exit.preheader.i.i ], [ %i.aag, %_m3dstbi__check_png_header.exit.i.i.backedge ] ; 14 uses
   %i.ax = phi ptr [ %i.j, %_m3dstbi__check_png_header.exit.preheader.i.i ], [ %i.aah, %_m3dstbi__check_png_header.exit.i.i.backedge ] ; 51 uses
   %i.ay = phi ptr [ %i.aj, %_m3dstbi__check_png_header.exit.preheader.i.i ], [ %.be44, %_m3dstbi__check_png_header.exit.i.i.backedge ] ; 4 uses
@@ -625,8 +624,8 @@ bb.as:                                            ; preds = %bb.ar
   br i1 %i.jo, label %.lr.ph582.preheader.i.i, label %_m3dstbi__skip.exit.i.i
 
 .lr.ph582.preheader.i.i:                          ; preds = %.preheader396.i.i
-  %6 = sext i32 %i.av to i64
-  %i.jp = getelementptr inbounds i8, ptr @_m3dstbi__depth_scale_table, i64 %6
+  %6 = zext nneg i32 %i.av to i64
+  %i.jp = getelementptr inbounds nuw i8, ptr @_m3dstbi__depth_scale_table, i64 %6
   %i.jq = load i8, ptr %i.jp, align 1             ; 3 uses
   %i.jr = icmp eq i32 %i.jl, 1
   br i1 %i.jr, label %.lr.ph582.i.i.epil, label %.lr.ph582.preheader.i.i.new

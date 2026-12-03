@@ -205,7 +205,7 @@ bb.dc:                                            ; preds = %bb.bq, %bb.bp, %bb.
   %i.ajr = getelementptr inbounds nuw i8, ptr %.0349.i, i64 64
   %i.ajs = getelementptr inbounds nuw i8, ptr %.0349.i, i64 40
   %i.ajt = getelementptr inbounds nuw i8, ptr %.0349.i, i64 24 ; 3 uses
-  %i.aju = getelementptr inbounds nuw i8, ptr %.0349.i, i64 36 ; 2 uses
+  %i.aju = getelementptr inbounds nuw i8, ptr %.0349.i, i64 36
   %i.ajv = getelementptr inbounds nuw i8, ptr %.0349.i, i64 56 ; 2 uses
   %i.ajw = getelementptr inbounds nuw i8, ptr %56, i64 36
   %i.ajx = getelementptr inbounds nuw i8, ptr %56, i64 40
@@ -373,7 +373,6 @@ bb.do:                                            ; preds = %.lr.ph.i.i183.i
 _ZNK13hb_bit_page_t4nextEPj.exit.i.i:             ; preds = %bb.do
   store i32 -1, ptr %i.am, align 4, !tbaa !156
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa)
-  %.pre58.i.pre.i = load i32, ptr %i.aju, align 4, !tbaa !250
   br label %bb.dq
 
 bb.dp:                                            ; preds = %.lr.ph.i.i183.i
@@ -391,20 +390,18 @@ bb.dp:                                            ; preds = %.lr.ph.i.i183.i
   br label %_ZNK12hb_bit_set_t4nextEPj.exit.thread.i
 
 bb.dq:                                            ; preds = %_ZNK13hb_bit_page_t4nextEPj.exit.i.i, %_ZNK13hb_bit_page_t4nextEPj.exit.thread.i.i
-  %.pre58.i.i = phi i32 [ %.pre58.i.pre.i, %_ZNK13hb_bit_page_t4nextEPj.exit.i.i ], [ %i.akr, %_ZNK13hb_bit_page_t4nextEPj.exit.thread.i.i ]
   %i.amn = add i32 %.078.i.i, 1
   br label %bb.dr
 
 bb.dr:                                            ; preds = %bb.dq, %bb.dm
   %i.amo = phi ptr [ %i.ali, %bb.dq ], [ %i.alh, %bb.dm ]
-  %63 = phi i32 [ %.pre58.i.i, %bb.dq ], [ %i.akr, %bb.dm ] ; 2 uses
   %.1.i.i = phi i32 [ %i.amn, %bb.dq ], [ %storemerge.i.i.ph.sink.i.i.i.i, %bb.dm ] ; 2 uses
-  %i.amp = icmp ult i32 %.1.i.i, %63
+  %i.amp = icmp ult i32 %.1.i.i, %i.akr
   br i1 %i.amp, label %.lr.ph.preheader.i.i, label %_ZNK14hb_sparseset_tI23hb_bit_set_invertible_tE10next_rangeEPjS2_.exit.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.dr
   %i.amq = zext i32 %.1.i.i to i64
-  %wide.trip.count.i.i = zext i32 %63 to i64
+  %wide.trip.count.i.i = zext i32 %i.akr to i64
   br label %.lr.ph.i181.i
 
 .lr.ph.i181.i:                                    ; preds = %.critedge31.i.i, %.lr.ph.preheader.i.i

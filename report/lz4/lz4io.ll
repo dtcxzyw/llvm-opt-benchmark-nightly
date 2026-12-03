@@ -202,7 +202,7 @@ define internal fastcc range(i32 0, 2) i32 @LZ4IO_decompressDstFile(ptr nofree n
 bb.a:
   %5 = alloca %struct.stat, align 8               ; 4 uses
   %6 = alloca [2 x %struct.timespec], align 16    ; 6 uses
-  %7 = alloca %struct.stat, align 8               ; 8 uses
+  %7 = alloca %struct.stat, align 8               ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #25
   %i.a = tail call fastcc ptr @LZ4IO_openDstFile(ptr noundef %3, ptr noundef %4) ; 3 uses
   %i.b = icmp eq ptr %i.a, null
@@ -221,13 +221,15 @@ LZ4IO_isStdin.exit.thread:                        ; preds = %bb.b, %LZ4IO_isStdi
   %i.e = call i32 @stat(ptr noundef readonly %2, ptr noundef nonnull %7) #25
   %.not.i = icmp ne i32 %i.e, 0
   %i.f = getelementptr inbounds nuw i8, ptr %7, i64 24
-  %i.g = load i32, ptr %i.f, align 8
+  %i.g = load i32, ptr %i.f, align 8              ; 2 uses
   %i.h = and i32 %i.g, 61440
   %i.i = icmp ne i32 %i.h, 32768
   %narrow.not = select i1 %.not.i, i1 true, i1 %i.i
+  %8 = and i32 %i.g, 4095
   br label %bb.c
 
 bb.c:                                             ; preds = %LZ4IO_isStdin.exit.thread, %LZ4IO_isStdin.exit
+  %9 = phi i32 [ 0, %LZ4IO_isStdin.exit ], [ %8, %LZ4IO_isStdin.exit.thread ]
   %.not19 = phi i1 [ true, %LZ4IO_isStdin.exit ], [ %narrow.not, %LZ4IO_isStdin.exit.thread ]
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 32
   store ptr %i.a, ptr %i.j, align 8, !tbaa !111
@@ -277,10 +279,7 @@ bb.e:                                             ; preds = %LZ4IO_isDevNull.exi
   %i.ab = getelementptr inbounds nuw i8, ptr %7, i64 32
   %i.ac = load i32, ptr %i.ab, align 8, !tbaa !105
   %i.ad = call i32 @chown(ptr noundef %3, i32 noundef %i.aa, i32 noundef %i.ac) #25 ; 0 uses
-  %8 = getelementptr inbounds nuw i8, ptr %7, i64 24
-  %9 = load i32, ptr %8, align 8, !tbaa !71
-  %10 = and i32 %9, 4095
-  %i.ae = call i32 @chmod(ptr noundef %3, i32 noundef %10) #25 ; 0 uses
+  %i.ae = call i32 @chmod(ptr noundef %3, i32 noundef %9) #25 ; 0 uses
   %i.af = tail call ptr @__errno_location() #32
   store i32 0, ptr %i.af, align 4, !tbaa !11
   br label %UTIL_setFileStat.exit

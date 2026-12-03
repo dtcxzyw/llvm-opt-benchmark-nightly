@@ -205,8 +205,8 @@ bb.q:                                             ; preds = %CC_ESC_WARN.exit327
 
 bb.r:                                             ; preds = %bb.p
   %i.ci = load ptr, ptr %i.bl, align 8, !tbaa !125 ; 3 uses
-  %i.cj = getelementptr inbounds nuw i8, ptr %i.ci, i64 16 ; 2 uses
-  %i.ck = load i32, ptr %i.cj, align 8, !tbaa !161
+  %i.cj = getelementptr inbounds nuw i8, ptr %i.ci, i64 16
+  %i.ck = load i32, ptr %i.cj, align 8, !tbaa !161 ; 2 uses
   %i.cl = icmp eq i32 %i.ck, 1
   br i1 %i.cl, label %bb.ab, label %bb.s
 
@@ -220,8 +220,7 @@ bb.t:                                             ; preds = %bb.s
   %i.cn = load ptr, ptr %i.k, align 8, !tbaa !131
   %i.co = load i8, ptr %i.bt, align 8, !tbaa !28
   store i8 %i.co, ptr %i.o, align 1, !tbaa !28
-  %6 = load i32, ptr %i.cj, align 8, !tbaa !161
-  %i.cp = icmp sgt i32 %6, 1
+  %i.cp = icmp sgt i32 %i.ck, 1
   br i1 %i.cp, label %.lr.ph, label %._crit_edge.thread
 
 .lr.ph:                                           ; preds = %bb.t, %bb.w

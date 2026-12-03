@@ -205,7 +205,7 @@ bb.l:                                             ; preds = %bb.j
 
 .preheader1048:                                   ; preds = %bb.l, %._crit_edge
   %.sroa.0.0.copyload.i187.pre = phi i64 [ %.sroa.0.0.copyload.i187.pre1122, %._crit_edge ], [ %.sroa.0.0.copyload.i1871055, %bb.l ] ; 3 uses
-  %i.bq = phi ptr [ %i.cm, %._crit_edge ], [ %i.bj, %bb.l ] ; 3 uses
+  %i.bq = phi ptr [ %i.cm, %._crit_edge ], [ %i.bj, %bb.l ] ; 2 uses
   %i.br = phi i32 [ %.pre-phi1128, %._crit_edge ], [ %i.bi, %bb.l ]
   %indvars.iv1085 = phi i64 [ %indvars.iv.next1086, %._crit_edge ], [ 0, %bb.l ] ; 5 uses
   %.sroa.096.0.extract.trunc1052 = trunc i64 %.sroa.0.0.copyload.i187.pre to i32 ; 2 uses
@@ -213,7 +213,6 @@ bb.l:                                             ; preds = %bb.j
   br i1 %i.bs, label %.preheader.preheader.i.lr.ph, label %._crit_edge
 
 .preheader.preheader.i.lr.ph:                     ; preds = %.preheader1048
-  %15 = getelementptr inbounds nuw i8, ptr %i.bq, i64 340
   %.sroa.2819.0.insert.shift = shl nuw nsw i64 %indvars.iv1085, 32
   %i.bt = trunc nuw nsw i64 %indvars.iv1085 to i32 ; 4 uses
   br label %.preheader.preheader.i
@@ -254,10 +253,9 @@ bb.l:                                             ; preds = %bb.j
   br i1 %i.co, label %.preheader1048, label %._crit_edge1059.loopexit, !llvm.loop !190
 
 .preheader.preheader.i:                           ; preds = %.preheader.preheader.i.lr.ph, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213
-  %i.cp = phi i32 [ %i.br, %.preheader.preheader.i.lr.ph ], [ %.sroa.096.0.extract.trunc, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213 ] ; 2 uses
+  %i.cp = phi i32 [ %i.br, %.preheader.preheader.i.lr.ph ], [ %.sroa.096.0.extract.trunc, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213 ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %.preheader.preheader.i.lr.ph ], [ %indvars.iv.next, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213 ] ; 6 uses
   %.sroa.0.0.copyload.i1881054 = phi i64 [ %.sroa.0.0.copyload.i187.pre, %.preheader.preheader.i.lr.ph ], [ %.sroa.0.0.copyload.i188, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213 ] ; 2 uses
-  %16 = phi ptr [ %15, %.preheader.preheader.i.lr.ph ], [ %i.hu, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213 ]
   %i.cq = phi ptr [ %i.bq, %.preheader.preheader.i.lr.ph ], [ %i.ht, %_ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213 ] ; 8 uses
   %i.cr = getelementptr inbounds nuw i8, ptr %i.cq, i64 336 ; 2 uses
   %.sroa.0818.0.insert.insert = or disjoint i64 %.sroa.2819.0.insert.shift, %indvars.iv
@@ -281,8 +279,7 @@ bb.m:                                             ; preds = %.preheader.preheade
   %i.cx = getelementptr inbounds nuw i8, ptr %i.cq, i64 376
   %i.cy = load i64, ptr %i.cx, align 8, !tbaa !76
   %i.cz = trunc i64 %i.cy to i32
-  %17 = load i32, ptr %16, align 4, !tbaa !45
-  %i.da = mul nsw i32 %17, %.sroa.14.2
+  %i.da = mul nsw i32 %i.cp, %.sroa.14.2
   %i.db = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
   %i.dc = add nsw i32 %i.da, %i.db
   %i.dd = mul nsw i32 %i.dc, %i.cz
@@ -387,9 +384,9 @@ bb.u:                                             ; preds = %.preheader.preheade
   %.pre-phi1127 = phi i32 [ %i.ew, %bb.t ], [ %i.dv, %_ZNK4pbrt4HalfcvfEv.exit.i ], [ %i.db, %_ZNK4pbrt13ColorEncoding8ToLinearEN4pstd4spanIKhEENS2_IfEE.exit.i ] ; 2 uses
   %.0.i = phi float [ %i.fd, %bb.t ], [ %i.er, %_ZNK4pbrt4HalfcvfEv.exit.i ], [ %i.dq, %_ZNK4pbrt13ColorEncoding8ToLinearEN4pstd4spanIKhEENS2_IfEE.exit.i ]
   %i.fe = load ptr, ptr %1, align 8, !tbaa !50    ; 9 uses
-  %i.ff = getelementptr inbounds nuw i8, ptr %i.fe, i64 4 ; 2 uses
+  %i.ff = getelementptr inbounds nuw i8, ptr %i.fe, i64 4
   %.sroa.04.0.copyload.i194 = load i64, ptr %i.ff, align 4 ; 4 uses
-  %.sroa.0.0.extract.trunc.i493 = trunc i64 %.sroa.04.0.copyload.i194 to i32 ; 3 uses
+  %.sroa.0.0.extract.trunc.i493 = trunc i64 %.sroa.04.0.copyload.i194 to i32 ; 4 uses
   %.sroa.9.0.extract.shift.i494 = lshr i64 %.sroa.04.0.copyload.i194, 32
   %.sroa.9.0.extract.trunc.i495 = trunc nuw i64 %.sroa.9.0.extract.shift.i494 to i32
   %sext = shl i64 %.sroa.04.0.copyload.i194, 32
@@ -416,8 +413,7 @@ bb.v:                                             ; preds = %.preheader.preheade
   %i.fo = getelementptr inbounds nuw i8, ptr %i.fe, i64 40
   %i.fp = load i64, ptr %i.fo, align 8, !tbaa !76
   %i.fq = trunc i64 %i.fp to i32
-  %18 = load i32, ptr %i.ff, align 4, !tbaa !45
-  %i.fr = mul nsw i32 %18, %.sroa.14858.2
+  %i.fr = mul nsw i32 %.sroa.14858.2, %.sroa.0.0.extract.trunc.i493
   %i.fs = add nsw i32 %i.fr, %.sroa.0850.0
   %i.ft = mul nsw i32 %i.fs, %i.fq
   %i.fu = sext i32 %i.ft to i64
@@ -521,7 +517,7 @@ _ZNK4pbrt5Image10GetChannelENS_6Point2IiEEiNS_10WrapMode2DE.exit213: ; preds = %
   call void @_ZN4pbrt5Image10SetChannelENS_6Point2IiEEif(ptr noundef nonnull align 8 dereferenceable(152) %i.cr, i64 %.sroa.0818.0.insert.insert, i32 noundef 0, float noundef %i.hs)
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.ht = load ptr, ptr %0, align 8, !tbaa !63    ; 3 uses
-  %i.hu = getelementptr inbounds nuw i8, ptr %i.ht, i64 340 ; 2 uses
+  %i.hu = getelementptr inbounds nuw i8, ptr %i.ht, i64 340
   %.sroa.0.0.copyload.i188 = load i64, ptr %i.hu, align 4 ; 4 uses
   %.sroa.096.0.extract.trunc = trunc i64 %.sroa.0.0.copyload.i188 to i32 ; 2 uses
   %sext1200 = shl i64 %.sroa.0.0.copyload.i188, 32

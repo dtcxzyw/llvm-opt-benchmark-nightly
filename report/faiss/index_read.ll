@@ -204,7 +204,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit5109: ; preds = %b
   br label %_ZNKSt14default_deleteIN5faiss8IndexNSGEEclEPS1_.exit.i5123
 
 bb.cmd:                                           ; preds = %bb.clt
-  %i.hxp = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 40 ; 4 uses
+  %i.hxp = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 40 ; 3 uses
   invoke fastcc void @_ZN5faissL8read_NSGERNS_3NSGEPNS_8IOReaderE(ptr noundef nonnull align 8 dereferenceable(5056) %i.hxp, ptr noundef nonnull %1)
           to label %bb.cme unwind label %bb.clx
 
@@ -215,7 +215,7 @@ bb.cme:                                           ; preds = %bb.cmd
   br i1 %i.hxs, label %bb.cmf, label %bb.cmo
 
 bb.cmf:                                           ; preds = %bb.cme
-  %i.hxt = load i32, ptr %i.hxp, align 8, !tbaa !762
+  %i.hxt = load i32, ptr %i.hxp, align 8, !tbaa !762 ; 2 uses
   %i.hxu = sext i32 %i.hxt to i64
   %i.hxv = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 16 ; 3 uses
   %i.hxw = load i64, ptr %i.hxv, align 8, !tbaa !214
@@ -229,9 +229,8 @@ bb.cmg:                                           ; preds = %bb.cmf
   %i.hxz = getelementptr inbounds nuw i8, ptr %257, i64 8 ; 2 uses
   store i64 0, ptr %i.hxz, align 8, !tbaa !38
   store i8 0, ptr %i.hxy, align 8, !tbaa !39
-  %365 = load i32, ptr %i.hxp, align 8, !tbaa !762
   %i.hya = load i64, ptr %i.hxv, align 8, !tbaa !214
-  %i.hyb = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.418, ptr noundef nonnull @.str.419, i32 noundef %365, i64 noundef %i.hya) #29 ; 2 uses
+  %i.hyb = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.418, ptr noundef nonnull @.str.419, i32 noundef %i.hxt, i64 noundef %i.hya) #29 ; 2 uses
   %i.hyc = icmp sgt i32 %i.hyb, 0
   br i1 %i.hyc, label %bb.cmh, label %bb.cmk
 
@@ -294,7 +293,7 @@ bb.cmo:                                           ; preds = %bb.cmf, %bb.cme
 bb.cmp:                                           ; preds = %bb.cmo
   %i.hyr = load ptr, ptr %6, align 8, !tbaa !208  ; 4 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #29
-  %i.hys = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 5104 ; 5 uses
+  %i.hys = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 5104 ; 3 uses
   store ptr %i.hyr, ptr %i.hys, align 8, !tbaa !763
   %i.hyt = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 5096
   store i8 1, ptr %i.hyt, align 8, !tbaa !764
@@ -303,7 +302,7 @@ bb.cmp:                                           ; preds = %bb.cmo
 
 bb.cmq:                                           ; preds = %bb.cmp
   %i.hyu = getelementptr inbounds nuw i8, ptr %i.hyr, i64 16
-  %i.hyv = load i64, ptr %i.hyu, align 8, !tbaa !214
+  %i.hyv = load i64, ptr %i.hyu, align 8, !tbaa !214 ; 2 uses
   %i.hyw = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 16 ; 3 uses
   %i.hyx = load i64, ptr %i.hyw, align 8, !tbaa !214
   %i.hyy = icmp eq i64 %i.hyv, %i.hyx
@@ -316,11 +315,8 @@ bb.cmr:                                           ; preds = %bb.cmq
   %i.hza = getelementptr inbounds nuw i8, ptr %258, i64 8 ; 2 uses
   store i64 0, ptr %i.hza, align 8, !tbaa !38
   store i8 0, ptr %i.hyz, align 8, !tbaa !39
-  %366 = load ptr, ptr %i.hys, align 8, !tbaa !763
-  %367 = getelementptr inbounds nuw i8, ptr %366, i64 16
-  %368 = load i64, ptr %367, align 8, !tbaa !214
   %i.hzb = load i64, ptr %i.hyw, align 8, !tbaa !214
-  %i.hzc = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.420, ptr noundef nonnull @.str.421, i64 noundef %368, i64 noundef %i.hzb) #29 ; 2 uses
+  %i.hzc = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.420, ptr noundef nonnull @.str.421, i64 noundef %i.hyv, i64 noundef %i.hzb) #29 ; 2 uses
   %i.hzd = icmp sgt i32 %i.hzc, 0
   br i1 %i.hzd, label %bb.cms, label %bb.cmv
 
@@ -379,7 +375,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit5115: ; preds = %b
 
 bb.cmz:                                           ; preds = %bb.cmq
   %i.hzu = getelementptr inbounds nuw i8, ptr %i.hyr, i64 8
-  %i.hzv = load i32, ptr %i.hzu, align 8, !tbaa !195
+  %i.hzv = load i32, ptr %i.hzu, align 8, !tbaa !195 ; 2 uses
   %i.hzw = getelementptr inbounds nuw i8, ptr %.sroa.0.2, i64 8 ; 3 uses
   %i.hzx = load i32, ptr %i.hzw, align 8, !tbaa !195
   %i.hzy = icmp eq i32 %i.hzv, %i.hzx
@@ -392,11 +388,8 @@ bb.cna:                                           ; preds = %bb.cmz
   %i.iaa = getelementptr inbounds nuw i8, ptr %259, i64 8 ; 2 uses
   store i64 0, ptr %i.iaa, align 8, !tbaa !38
   store i8 0, ptr %i.hzz, align 8, !tbaa !39
-  %369 = load ptr, ptr %i.hys, align 8, !tbaa !763
-  %370 = getelementptr inbounds nuw i8, ptr %369, i64 8
-  %371 = load i32, ptr %370, align 8, !tbaa !195
   %i.iab = load i32, ptr %i.hzw, align 8, !tbaa !195
-  %i.iac = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.422, ptr noundef nonnull @.str.423, i32 noundef %371, i32 noundef %i.iab) #29 ; 2 uses
+  %i.iac = call i32 (ptr, i64, ptr, ...) @snprintf(ptr noundef null, i64 noundef 0, ptr noundef nonnull @.str.422, ptr noundef nonnull @.str.423, i32 noundef %i.hzv, i32 noundef %i.iab) #29 ; 2 uses
   %i.iad = icmp sgt i32 %i.iac, 0
   br i1 %i.iad, label %bb.cnb, label %bb.cne
 
