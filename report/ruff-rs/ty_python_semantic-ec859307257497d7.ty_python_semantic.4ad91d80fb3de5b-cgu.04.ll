@@ -205,7 +205,7 @@ bb.a:
   %i.f = alloca [48 x i8], align 8                ; 10 uses
   %i.g = alloca [8 x i8], align 4                 ; 6 uses
   %i.h = alloca [8 x i8], align 4                 ; 5 uses
-  %i.i = alloca [12 x i8], align 4                ; 7 uses
+  %i.i = alloca [12 x i8], align 4                ; 6 uses
   %i.j = alloca [8 x i8], align 4                 ; 6 uses
   %i.k = alloca [16 x i8], align 4                ; 7 uses
   %i.l = alloca [16 x i8], align 4                ; 4 uses
@@ -226,20 +226,19 @@ bb.b:                                             ; preds = %bb.a
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
-  call void @llvm.experimental.noalias.scope.decl(metadata !13016)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d)
-  %.sroa.032.0.copyload = load i32, ptr %i.m, align 8, !alias.scope !13017, !noalias !13018 ; 2 uses
+  %.sroa.032.0.copyload = load i32, ptr %i.m, align 8, !alias.scope !13016, !noalias !13017 ; 2 uses
   %i.o = icmp ne i32 %.sroa.032.0.copyload, 17
   call void @llvm.assume(i1 %i.o)
   %i.p = icmp eq i32 %.sroa.032.0.copyload, 24
   br i1 %i.p, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  call void @_RNvMs39_NtCsoTR8nlGN3X_18ty_python_semantic5typesNtB6_4Type16flatten_typevars(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(address) dereferenceable(16) %i.d, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(16) %i.m, ptr noundef nonnull %1, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %2, ptr noundef nonnull align 4 %3), !noalias !13016
+  call void @_RNvMs39_NtCsoTR8nlGN3X_18ty_python_semantic5typesNtB6_4Type16flatten_typevars(ptr noalias noundef nonnull sret([16 x i8]) align 4 captures(address) dereferenceable(16) %i.d, ptr noalias noundef nonnull readonly align 4 captures(none) dereferenceable(16) %i.m, ptr noundef nonnull %1, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(272) %2, ptr noundef nonnull align 4 %3), !noalias !13018
   br label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.d, ptr noundef nonnull readonly align 8 dereferenceable(16) %i.m, i64 16, i1 false), !noalias !13018
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %i.d, ptr noundef nonnull readonly align 8 dereferenceable(16) %i.m, i64 16, i1 false), !noalias !13017
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.d, %bb.c
@@ -257,7 +256,6 @@ _RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types8instanceNtB4_4Type19as_nominal_
   br i1 %.not.i, label %_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal.exit.thread, label %_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal.exit
 
 _RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal.exit.thread: ; preds = %bb.e, %_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types8instanceNtB4_4Type19as_nominal_instance.exit.i
-  store i32 -1, ptr %i.i, align 4, !alias.scope !13016
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d)
   br label %bb.i
 
@@ -660,16 +658,16 @@ begin_hunk_1_@llvm.umax.i8
 !12954 = distinct !{!12954, i1 true, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type"}
 !12955 = distinct !{!12955, !12954, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type: argument 1"}
 !12956 = distinct !{!12956, !12954, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type: argument 0"}
-!12957 = distinct !{!12957, i1 true, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal"}
-!12958 = distinct !{!12958, !12957, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal: argument 0"}
-!12959 = distinct !{!12959, i1 true, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type"}
-!12960 = distinct !{!12960, !12959, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type: argument 1"}
-!12961 = distinct !{!12961, !12959, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type: argument 0"}
-!12962 = distinct !{!12962, !12957, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal: argument 2"}
+!12957 = distinct !{!12957, i1 true, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type"}
+!12958 = distinct !{!12958, !12957, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type: argument 1"}
+!12959 = distinct !{!12959, !12957, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_instance_type: argument 0"}
+!12960 = distinct !{!12960, i1 true, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal"}
+!12961 = distinct !{!12961, !12960, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal: argument 2"}
+!12962 = distinct !{!12962, !12960, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal: argument 0"}
 !12963 = distinct !{!12963, i1 true, !"_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types8instanceNtB4_4Type19as_nominal_instance"}
 !12964 = distinct !{!12964, !12963, !"_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types8instanceNtB4_4Type19as_nominal_instance: argument 0"}
 !12965 = distinct !{!12965, !12963, !"_RNvMNtNtCsoTR8nlGN3X_18ty_python_semantic5types8instanceNtB4_4Type19as_nominal_instance: argument 1"}
-!12966 = distinct !{!12966, !12957, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal: argument 1"}
+!12966 = distinct !{!12966, !12960, !"_RNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB2_18ConstructorBinding25constructed_class_literal: argument 1"}
 !12967 = distinct !{!12967, i1 true, !"_RNCNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB4_18ConstructorBinding25constructed_class_literal0Bc_"}
 !12968 = distinct !{!12968, !12967, !"_RNCNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB4_18ConstructorBinding25constructed_class_literal0Bc_: argument 2"}
 !12969 = distinct !{!12969, !12967, !"_RNCNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB4_18ConstructorBinding25constructed_class_literal0Bc_: argument 1"}
@@ -719,15 +717,15 @@ begin_hunk_1_@llvm.umax.i8
 !13013 = distinct !{!13013, !13012, !"_RNCNvMNtNtNtNtCsoTR8nlGN3X_18ty_python_semantic5types4call4bind11constructorNtB4_18ConstructorBinding30instance_return_specializations_0Bc_: argument 0"}
 !13014 = !{i64 -2453513316868746202}
 !13015 = !{!12956, !12955}
-!13016 = !{!12958}
-!13017 = !{!12961, !12960}
-!13018 = !{!12958, !12962}
+!13016 = !{!12959, !12958}
+!13017 = !{!12962, !12961}
+!13018 = !{!12962}
 !13019 = !{!12964}
 !13020 = !{!12965}
-!13021 = !{!12958, !12966, !12962}
+!13021 = !{!12962, !12966, !12961}
 !13022 = !{!12964, !12965}
-!13023 = !{!12970, !12969, !12968, !12958, !12966, !12962}
-!13024 = !{!12970, !12969, !12958, !12966}
+!13023 = !{!12970, !12969, !12968, !12962, !12966, !12961}
+!13024 = !{!12970, !12969, !12962, !12966}
 !13025 = !{!12966}
 !13026 = !{!12974, !12972}
 !13027 = !{!12976}

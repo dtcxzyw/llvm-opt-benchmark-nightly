@@ -202,7 +202,7 @@ bb.a:
   %i.f = alloca ptr, align 8                      ; 7 uses
   %i.g = alloca ptr, align 8                      ; 15 uses
   %i.h = alloca i32, align 4                      ; 17 uses
-  %i.i = alloca i32, align 4                      ; 17 uses
+  %i.i = alloca i32, align 4                      ; 18 uses
   %i.j = alloca i32, align 4                      ; 7 uses
   %i.k = alloca i32, align 4                      ; 7 uses
   %i.l = alloca ptr, align 8                      ; 8 uses
@@ -605,29 +605,23 @@ bb.cs:                                            ; preds = %get_length.exit352
   %.val112.i = load i32, ptr %2, align 4          ; 2 uses
   %i.wz = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %.val112.i) ; 2 uses
   %.not.i.i361 = icmp sgt i8 %i.wz, -1
-  br i1 %.not.i.i361, label %get_length.exit.i366, label %.preheader.i.i362.preheader
+  br i1 %.not.i.i361, label %get_length.exit.i366, label %.preheader.i.i362
 
-.preheader.i.i362.preheader:                      ; preds = %bb.cs
-  %4 = zext i8 %i.wz to i32
-  br label %.preheader.i.i362
-
-.preheader.i.i362:                                ; preds = %.preheader.i.i362.preheader, %.preheader.i.i362
-  %i.xa = phi i32 [ %i.xc, %.preheader.i.i362 ], [ 0, %.preheader.i.i362.preheader ]
-  %.02.i.i363 = phi i32 [ %i.xd, %.preheader.i.i362 ], [ %.val112.i, %.preheader.i.i362.preheader ]
-  %.0301.i.i364 = phi i32 [ %6, %.preheader.i.i362 ], [ %4, %.preheader.i.i362.preheader ]
-  %5 = and i32 %.0301.i.i364, 15
-  %i.xb = or disjoint i32 %5, %i.xa
+.preheader.i.i362:                                ; preds = %bb.cs, %.preheader.i.i362
+  %i.xa = phi i32 [ %i.xc, %.preheader.i.i362 ], [ 0, %bb.cs ]
+  %.02.i.i363 = phi i32 [ %i.xd, %.preheader.i.i362 ], [ %.val112.i, %bb.cs ]
+  %.0301.i.in.i = phi i8 [ %i.xe, %.preheader.i.i362 ], [ %i.wz, %bb.cs ]
+  %4 = and i8 %.0301.i.in.i, 15
+  %5 = zext nneg i8 %4 to i32
+  %i.xb = or disjoint i32 %i.xa, %5
   %i.xc = shl i32 %i.xb, 4                        ; 2 uses
   %i.xd = add i32 %.02.i.i363, 1                  ; 2 uses
   %i.xe = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.xd) ; 2 uses
-  %6 = zext i8 %i.xe to i32                       ; 2 uses
   %.not32.i.i365 = icmp sgt i8 %i.xe, -1
   br i1 %.not32.i.i365, label %bb.ct, label %.preheader.i.i362, !llvm.loop !0
 
 bb.ct:                                            ; preds = %.preheader.i.i362
-  %7 = and i32 %6, 15
-  %8 = or disjoint i32 %7, %i.xc
-  store i32 %8, ptr %i.aa, align 4
+  store i32 %i.xc, ptr %i.aa, align 4
   br label %get_length.exit.i366
 
 get_length.exit.i366:                             ; preds = %bb.ct, %bb.cs
@@ -1030,7 +1024,7 @@ bb.fh:                                            ; preds = %bb.fg
   %i.alb = and i32 %.0301.i.i402, 15
   %i.alc = or disjoint i32 %i.alb, %i.ala
   %i.ald = shl i32 %i.alc, 4                      ; 2 uses
-  %i.ale = add i32 %i.akz, 1
+  %i.ale = add i32 %i.akz, 1                      ; 2 uses
   %i.alf = add i32 %.02.i.i401, 1                 ; 2 uses
   %i.alg = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.alf) ; 2 uses
   %i.alh = zext i8 %i.alg to i32                  ; 2 uses
@@ -1038,16 +1032,17 @@ bb.fh:                                            ; preds = %bb.fg
   br i1 %.not32.i.i403, label %bb.fi, label %.preheader.i.i400, !llvm.loop !0
 
 bb.fi:                                            ; preds = %.preheader.i.i400
+  store i32 %i.ale, ptr %i.i, align 4
   %i.ali = and i32 %i.alh, 15
   %i.alj = or disjoint i32 %i.ali, %i.ald         ; 2 uses
   store i32 %i.alj, ptr %i.h, align 4
-  %i.alk = add i32 %i.akz, 2                      ; 3 uses
-  store i32 %i.alk, ptr %i.i, align 4
+  %i.alk = add i32 %i.akz, 2                      ; 2 uses
   %i.all = sub i32 %i.alj, %i.alk
   br label %get_length.exit.i404
 
 bb.fj:                                            ; preds = %bb.fh
   %i.alm = and i32 %i.akx, 15
+  store i32 1, ptr %i.i, align 4
   %i.aln = add nsw i32 %i.alm, -1
   br label %get_length.exit.i404
 
@@ -1450,31 +1445,25 @@ bb.a:
   %.val267 = load i32, ptr %3, align 4            ; 2 uses
   %i.h = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %.val267) ; 2 uses
   %.not.i = icmp sgt i8 %i.h, -1
-  br i1 %.not.i, label %get_length.exit, label %.preheader.i.preheader
+  br i1 %.not.i, label %get_length.exit, label %.preheader.i
 
-.preheader.i.preheader:                           ; preds = %bb.a
-  %4 = zext i8 %i.h to i32
-  br label %.preheader.i
-
-.preheader.i:                                     ; preds = %.preheader.i.preheader, %.preheader.i
-  %i.i = phi i32 [ %i.m, %.preheader.i ], [ 0, %.preheader.i.preheader ] ; 2 uses
-  %i.j = phi i32 [ %i.l, %.preheader.i ], [ 0, %.preheader.i.preheader ]
-  %.02.i = phi i32 [ %i.n, %.preheader.i ], [ %.val267, %.preheader.i.preheader ]
-  %.0301.i = phi i32 [ %6, %.preheader.i ], [ %4, %.preheader.i.preheader ]
-  %5 = and i32 %.0301.i, 15
+.preheader.i:                                     ; preds = %bb.a, %.preheader.i
+  %i.i = phi i32 [ %i.m, %.preheader.i ], [ 0, %bb.a ] ; 2 uses
+  %i.j = phi i32 [ %i.l, %.preheader.i ], [ 0, %bb.a ]
+  %.02.i = phi i32 [ %i.n, %.preheader.i ], [ %.val267, %bb.a ]
+  %.0301.i.in = phi i8 [ %i.o, %.preheader.i ], [ %i.h, %bb.a ]
+  %4 = and i8 %.0301.i.in, 15
+  %5 = zext nneg i8 %4 to i32
   %i.k = or disjoint i32 %i.j, %5
   %i.l = shl i32 %i.k, 4                          ; 2 uses
   %i.m = add i32 %i.i, 1
   %i.n = add i32 %.02.i, 1                        ; 2 uses
   %i.o = call zeroext i8 @tvb_get_uint8(ptr noundef %0, i32 noundef %i.n) ; 2 uses
-  %6 = zext i8 %i.o to i32                        ; 2 uses
   %.not32.i = icmp sgt i8 %i.o, -1
   br i1 %.not32.i, label %bb.b, label %.preheader.i, !llvm.loop !0
 
 bb.b:                                             ; preds = %.preheader.i
-  %7 = and i32 %6, 15
-  %8 = or disjoint i32 %7, %i.l
-  store i32 %8, ptr %i.c, align 4
+  store i32 %i.l, ptr %i.c, align 4
   %i.p = add i32 %i.i, 2
   br label %get_length.exit
 

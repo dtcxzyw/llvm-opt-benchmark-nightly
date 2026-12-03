@@ -205,9 +205,8 @@ bb.gd:                                            ; preds = %.lr.ph818, %bb.gq
   %i.abo = load ptr, ptr %i.abm, align 8, !tbaa !709
   %i.abp = getelementptr inbounds nuw [8 x i8], ptr %i.abo, i64 %indvars.iv ; 2 uses
   %i.abq = getelementptr inbounds nuw i8, ptr %i.abp, i64 4
-  %i.abr = load i32, ptr %i.abq, align 4, !tbaa !545
-  %.fr768 = freeze i32 %i.abr                     ; 5 uses
-  %.not520 = icmp eq i32 %2, %.fr768
+  %i.abr = load i32, ptr %i.abq, align 4, !tbaa !545 ; 5 uses
+  %.not520 = icmp eq i32 %2, %i.abr
   br i1 %.not520, label %bb.ge, label %bb.gg
 
 bb.ge:                                            ; preds = %bb.gd
@@ -227,12 +226,12 @@ bb.gf:                                            ; preds = %bb.ge
   br label %.thread751
 
 bb.gg:                                            ; preds = %bb.gd
-  %i.acc = and i32 %.fr768, -2
+  %i.acc = and i32 %i.abr, -2
   %switch = icmp eq i32 %i.acc, 86
   br i1 %switch, label %bb.gi, label %bb.gh
 
 bb.gh:                                            ; preds = %bb.gg
-  %.not769 = icmp eq i32 %.fr768, 88
+  %.not769 = icmp eq i32 %i.abr, 88
   br i1 %.not769, label %switch.early.test543, label %bb.gq
 
 switch.early.test543:                             ; preds = %bb.gh
@@ -252,12 +251,12 @@ bb.gi:                                            ; preds = %bb.gg
   ]
 
 bb.gj:                                            ; preds = %bb.gi, %switch.early.test543
-  %i.acd = icmp eq i32 %.fr768, 88
+  %i.acd = icmp eq i32 %i.abr, 88
   %i.ace = trunc nuw nsw i64 %indvars.iv to i32   ; 2 uses
   br i1 %.not518, label %bb.gl, label %bb.gk
 
 bb.gk:                                            ; preds = %bb.gj
-  %i.acf = tail call fastcc i32 @get_closure_var(ptr noundef %0, ptr noundef %1, ptr noundef %.1471, i32 noundef 2, i32 noundef %i.ace, i32 noundef %.fr768, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0)
+  %i.acf = tail call fastcc i32 @get_closure_var(ptr noundef %0, ptr noundef %1, ptr noundef %.1471, i32 noundef 2, i32 noundef %i.ace, i32 noundef %i.abr, i1 noundef zeroext false, i1 noundef zeroext false, i32 noundef 0)
   br label %bb.gl
 
 bb.gl:                                            ; preds = %bb.gj, %bb.gk
