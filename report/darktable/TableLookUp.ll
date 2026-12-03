@@ -204,12 +204,12 @@ vec.epilog.scalar.ph195.prol:                     ; preds = %vec.epilog.scalar.p
   %indvars.iv99.prol = phi i64 [ %indvars.iv.next100.prol, %vec.epilog.scalar.ph195.prol ], [ %indvars.iv99.ph, %vec.epilog.scalar.ph195.preheader ] ; 3 uses
   %prol.iter = phi i64 [ %prol.iter.next, %vec.epilog.scalar.ph195.prol ], [ 0, %vec.epilog.scalar.ph195.preheader ]
   %i.je = load i16, ptr %i.hv, align 2, !tbaa !22
-  %3 = icmp samesign ult i64 %indvars.iv99.prol, 65536
-  tail call void @llvm.assume(i1 %3)
   %.idx105.prol = shl nuw nsw i64 %indvars.iv99.prol, 2
-  %4 = getelementptr inbounds nuw i8, ptr %i.s, i64 %.idx105.prol ; 2 uses
-  store i16 %i.je, ptr %4, align 2, !tbaa !22
-  %i.jf = getelementptr inbounds nuw i8, ptr %4, i64 2
+  %3 = getelementptr inbounds nuw i8, ptr %i.s, i64 %.idx105.prol ; 2 uses
+  store i16 %i.je, ptr %3, align 2, !tbaa !22
+  %4 = icmp samesign ult i64 %indvars.iv99.prol, 65536
+  tail call void @llvm.assume(i1 %4)
+  %i.jf = getelementptr inbounds nuw i8, ptr %3, i64 2
   store i16 0, ptr %i.jf, align 2, !tbaa !22
   %indvars.iv.next100.prol = add nuw nsw i64 %indvars.iv99.prol, 1 ; 2 uses
   %prol.iter.next = add i64 %prol.iter, 1         ; 2 uses
@@ -351,12 +351,12 @@ vec.epilog.scalar.ph195:                          ; preds = %vec.epilog.scalar.p
   store i16 0, ptr %i.ma, align 2, !tbaa !22
   %indvars.iv.next100.6 = add nuw nsw i64 %indvars.iv99, 7 ; 2 uses
   %i.mb = load i16, ptr %i.hv, align 2, !tbaa !22
-  %5 = icmp ult i64 %indvars.iv99, 65529
-  tail call void @llvm.assume(i1 %5)
   %.idx105.7 = shl nuw nsw i64 %indvars.iv.next100.6, 2
-  %6 = getelementptr inbounds nuw i8, ptr %i.s, i64 %.idx105.7 ; 2 uses
-  store i16 %i.mb, ptr %6, align 2, !tbaa !22
-  %i.mc = getelementptr inbounds nuw i8, ptr %6, i64 2
+  %5 = getelementptr inbounds nuw i8, ptr %i.s, i64 %.idx105.7 ; 2 uses
+  store i16 %i.mb, ptr %5, align 2, !tbaa !22
+  %6 = icmp ult i64 %indvars.iv99, 65529
+  tail call void @llvm.assume(i1 %6)
+  %i.mc = getelementptr inbounds nuw i8, ptr %5, i64 2
   store i16 0, ptr %i.mc, align 2, !tbaa !22
   %indvars.iv.next100.7 = add nuw nsw i64 %indvars.iv99, 8
   %.not91.7 = icmp eq i64 %indvars.iv.next100.6, 65535

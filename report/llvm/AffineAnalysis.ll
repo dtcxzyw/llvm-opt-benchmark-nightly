@@ -202,8 +202,8 @@ bb.b:                                             ; preds = %.lr.ph19, %bb.c
   %i.t = phi ptr [ %i.o, %.lr.ph19 ], [ %i.x, %bb.c ] ; 2 uses
   %.0518 = phi i32 [ %.01, %.lr.ph19 ], [ %.0, %bb.c ]
   %.010617 = phi i32 [ %.0102, %.lr.ph19 ], [ %.010, %bb.c ]
-  %.0 = add i32 %.0518, -1                        ; 3 uses
-  %.010 = add i32 %.010617, -1                    ; 3 uses
+  %.0 = add nsw i32 %.0518, -1                    ; 3 uses
+  %.010 = add nsw i32 %.010617, -1                ; 3 uses
   %i.u = or i32 %.010, %.0
   %or.cond = icmp sgt i32 %i.u, -1
   br i1 %or.cond, label %bb.c, label %.critedge, !llvm.loop !147

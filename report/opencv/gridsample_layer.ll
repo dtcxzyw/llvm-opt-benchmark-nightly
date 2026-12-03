@@ -205,8 +205,8 @@ _ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch2DILi0EEEfPKfiiiimb.exit.us
   br i1 %exitcond.not.i.i.i.3, label %._crit_edge.us.us.i.i.i, label %_ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch2DILi0EEEfPKfiiiimb.exit.us20.us.i.i.i, !llvm.loop !1578
 
 .lr.ph.split.us.us.us.i.i.i:                      ; preds = %.lr.ph.us.us.i.i.i
-  %2 = sext i32 %i.cn to i64                      ; 2 uses
-  %3 = sext i32 %i.cp to i64                      ; 2 uses
+  %2 = zext nneg i32 %i.cn to i64                 ; 2 uses
+  %3 = zext nneg i32 %i.cp to i64                 ; 2 uses
   %i.dh = load ptr, ptr %i.an, align 8, !tbaa !1603, !nonnull !79, !align !114
   %i.di = load i64, ptr %i.dh, align 8, !tbaa !18 ; 2 uses
   %i.dj = mul i64 %i.di, %3
@@ -609,8 +609,8 @@ _ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch2DILi1EEEfPKfiiiimb.exit.us
   br i1 %exitcond36.not.i.i.i.3, label %._crit_edge.us.us.i.i.i, label %_ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch2DILi1EEEfPKfiiiimb.exit.us3.us.us.i.i.i, !llvm.loop !1609
 
 .lr.ph.split.us.us.us.i.i.i:                      ; preds = %.lr.ph.us.us.i.i.i
-  %2 = sext i32 %i.cx to i64                      ; 2 uses
-  %3 = sext i32 %i.cz to i64                      ; 2 uses
+  %2 = zext nneg i32 %i.cx to i64                 ; 2 uses
+  %3 = zext nneg i32 %i.cz to i64                 ; 2 uses
   %i.ff = load ptr, ptr %i.an, align 8, !tbaa !1634, !nonnull !79, !align !114
   %i.fg = load i64, ptr %i.ff, align 8, !tbaa !18 ; 2 uses
   %i.fh = mul i64 %i.fg, %3
@@ -1013,7 +1013,7 @@ _ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch3DILi0EEEfPKfiiiiiimmb.exit
   br i1 %exitcond.not.i.i.i.3, label %._crit_edge.us.us.i.i.i, label %_ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch3DILi0EEEfPKfiiiiiimmb.exit.us24.us.i.i.i, !llvm.loop !1877
 
 .lr.ph.split.split.us.us.us.i.i.i:                ; preds = %.lr.ph.split.us22.us.i.i.i
-  %i.fm = zext i32 %i.ej to i64                   ; 2 uses
+  %i.fm = zext nneg i32 %i.ej to i64              ; 2 uses
   %i.fn = zext i32 %i.eh to i64                   ; 2 uses
   %i.fo = zext i32 %i.ef to i64                   ; 2 uses
   %i.fp = load ptr, ptr %i.aw, align 8, !tbaa !1912, !nonnull !79, !align !114
@@ -1119,7 +1119,7 @@ _ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch3DILi0EEEfPKfiiiiiimmb.exit
 .lr.ph.split.us.us.us.i.i.i:                      ; preds = %.lr.ph.us.us.i.i.i
   %i.hb = sext i32 %i.ef to i64                   ; 2 uses
   %i.hc = sext i32 %i.eh to i64                   ; 2 uses
-  %2 = sext i32 %i.ej to i64                      ; 2 uses
+  %2 = zext nneg i32 %i.ej to i64                 ; 2 uses
   %i.hd = load ptr, ptr %i.ax, align 8, !tbaa !1913, !nonnull !79, !align !114
   %i.he = load i64, ptr %i.hd, align 8, !tbaa !18 ; 2 uses
   %i.hf = mul i64 %i.he, %2
@@ -1135,8 +1135,8 @@ _ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch3DILi0EEEfPKfiiiiiimmb.exit
 vector.memcheck:                                  ; preds = %.lr.ph.split.us.us.us.i.i.i
   %i.hj = shl nuw nsw i64 %indvars.iv46.i.i.i, 2
   %i.hk = add i64 %i.df, %i.hj
-  %i.hl = mul i64 %i.he, %2
-  %i.hm = mul i64 %i.hh, %i.hc
+  %i.hl = mul i64 %i.hh, %i.hc
+  %i.hm = mul i64 %i.he, %2
   %i.hn = add i64 %i.hl, %i.hm
   %i.ho = add i64 %i.hn, %i.hb
   %i.hp = shl i64 %i.ho, 2
@@ -1539,7 +1539,7 @@ _ZN2cv3dnn12cpu_baseline16gs_simd_internalL10gs_fetch3DILi1EEEfPKfiiiiiimmb.exit
 .lr.ph.split.us.us.us.i.i.i:                      ; preds = %.lr.ph.us.us.i.i.i
   %i.hc = sext i32 %i.ef to i64                   ; 2 uses
   %i.hd = sext i32 %i.eh to i64                   ; 2 uses
-  %2 = sext i32 %i.ej to i64                      ; 2 uses
+  %2 = zext nneg i32 %i.ej to i64                 ; 2 uses
   %i.he = load ptr, ptr %i.ax, align 8, !tbaa !1952, !nonnull !79, !align !114
   %i.hf = load i64, ptr %i.he, align 8, !tbaa !18 ; 2 uses
   %i.hg = mul i64 %i.hf, %2
