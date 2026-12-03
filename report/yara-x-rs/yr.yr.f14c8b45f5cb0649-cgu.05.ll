@@ -205,7 +205,7 @@ _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceEr
   %.sroa.020.0 = phi i64 [ 1, %bb.e ], [ 3, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit35 ], [ 5, %bb.g ] ; 2 uses
   %.sroa.09.0 = phi i32 [ %i.e, %bb.e ], [ %i.g, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit35 ], [ %spec.select, %bb.g ]
   %i.i = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.020.0
-  %.sroa.3.0.i38 = sub nuw i64 %.val37, %.sroa.020.0
+  %.sroa.3.0.i38 = sub nuw nsw i64 %.val37, %.sroa.020.0
   store ptr %i.i, ptr %1, align 8, !alias.scope !263, !captures !18
   store i64 %.sroa.3.0.i38, ptr %i.a, align 8, !alias.scope !263
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 4
@@ -280,7 +280,7 @@ _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceEr
   %.sroa.027.0 = phi i64 [ 1, %bb.e ], [ 3, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit44 ], [ 5, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit45 ], [ 9, %bb.g ] ; 2 uses
   %.sroa.016.0 = phi i64 [ %i.e, %bb.e ], [ %i.g, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit44 ], [ %i.i, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit45 ], [ %spec.select, %bb.g ]
   %i.k = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.027.0
-  %.sroa.3.0.i53 = sub nuw i64 %.val48, %.sroa.027.0
+  %.sroa.3.0.i53 = sub nuw nsw i64 %.val48, %.sroa.027.0
   store ptr %i.k, ptr %1, align 8, !alias.scope !266, !captures !18
   store i64 %.sroa.3.0.i53, ptr %i.a, align 8, !alias.scope !266
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -683,7 +683,7 @@ _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceEr
   %.sroa.027.0.i = phi i64 [ 1, %bb.e ], [ 3, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit44.i ], [ 5, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit45.i ], [ 9, %bb.g ] ; 2 uses
   %.sroa.016.0.i = phi i64 [ %i.f, %bb.e ], [ %i.g, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit44.i ], [ %i.h, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit45.i ], [ %.sroa.023.0.copyload.i, %bb.g ]
   %i.i = getelementptr inbounds nuw i8, ptr %.val.i, i64 %.sroa.027.0.i
-  %.sroa.3.0.i53.i = sub nuw i64 %.val48.i, %.sroa.027.0.i
+  %.sroa.3.0.i53.i = sub nuw nsw i64 %.val48.i, %.sroa.027.0.i
   store ptr %i.i, ptr %i.a, align 8, !alias.scope !1522, !captures !18
   store i64 %.sroa.3.0.i53.i, ptr %i.b, align 8, !alias.scope !1522
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -746,7 +746,7 @@ bb.h:                                             ; preds = %_RNvMNtCskKLDkoKarT
   %.sroa.028.0.i = phi i64 [ 1, %bb.e ], [ 3, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit.i ], [ 5, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit.i ], [ 9, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit.i ] ; 2 uses
   %.sroa.019.0.i = phi i64 [ %i.f, %bb.e ], [ %i.g, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit.i ], [ %i.j, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit.i ], [ %.sroa.026.0.copyload.i, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceErrorE6unwrapCskIqAKC4t9Ft_2yr.exit.i ]
   %i.h = getelementptr inbounds nuw i8, ptr %.val.i, i64 %.sroa.028.0.i
-  %.sroa.3.0.i48.i = sub nuw i64 %.val45.i, %.sroa.028.0.i
+  %.sroa.3.0.i48.i = sub nuw nsw i64 %.val45.i, %.sroa.028.0.i
   store ptr %i.h, ptr %i.a, align 8, !alias.scope !1531, !captures !18
   store i64 %.sroa.3.0.i48.i, ptr %i.b, align 8, !alias.scope !1531
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 8

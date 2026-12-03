@@ -205,10 +205,6 @@ _RNvXs8_NtNtCsj6eKBz9Db1c_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB
   %i.db = getelementptr inbounds nuw i8, ptr %i.am, i64 24
   %i.dc = getelementptr inbounds nuw i8, ptr %i.ae, i64 8 ; 4 uses
   %i.dd = getelementptr inbounds nuw i8, ptr %i.ae, i64 16 ; 4 uses
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 360
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 560 ; 3 uses
   %i.df = getelementptr inbounds nuw i8, ptr %0, i64 152
   %.sroa.5.0..sroa_idx.i.i518 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
@@ -248,6 +244,10 @@ _RNvXs8_NtNtCsj6eKBz9Db1c_4core3str6traitsINtNtNtB9_3ops5range7RangeTojEINtNtNtB
   %.sroa.54.32..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.54.i, i64 7
   %.sroa.8622.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ag, i64 1
   %.sroa.10.32..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.10, i64 7
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 360
   %i.dm = getelementptr inbounds nuw i8, ptr %i.am, i64 16 ; 2 uses
   %i.dn = getelementptr inbounds nuw i8, ptr %i.av, i64 24
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.av, i64 1
@@ -650,7 +650,7 @@ bb.pn:                                            ; preds = %bb.pw
   store i64 %.sroa.7629.0.copyload, ptr %.sroa.715.0..sroa_idx.i, align 8, !alias.scope !62657
   store i64 %i.aur, ptr %.sroa.8.0..sroa_idx.i, align 8, !alias.scope !62657
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6616)
-  %5 = icmp eq i64 %i.avl, 0
+  %5 = trunc nuw i64 %i.avl to i1
   br label %bb.pz
 
 bb.po:                                            ; preds = %.thread706
@@ -754,7 +754,7 @@ _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strin
   br label %.thread3873
 
 bb.py:                                            ; preds = %bb.pz
-  br i1 %or.cond4.not, label %bb.rd, label %bb.qb
+  br i1 %or.cond4.not, label %bb.qb, label %bb.rd
 
 bb.pz:                                            ; preds = %bb.pn, %.thread3861
   %i.avr = phi i64 [ %i.aur, %bb.pn ], [ %i.atl, %.thread3861 ] ; 3 uses
@@ -762,13 +762,13 @@ bb.pz:                                            ; preds = %bb.pn, %.thread3861
   %.sroa.0198.13870 = phi i8 [ 1, %bb.pn ], [ 0, %.thread3861 ] ; 10 uses
   %.sroa.0154.07093868 = phi i64 [ %.sroa.0154.0.ph, %bb.pn ], [ %i.aue, %.thread3861 ]
   %.sroa.0237.07113866 = phi i8 [ %.sroa.0237.0.ph, %bb.pn ], [ 3, %.thread3861 ] ; 5 uses
-  %or.cond4.not = phi i1 [ %5, %bb.pn ], [ true, %.thread3861 ] ; 5 uses
+  %or.cond4.not = phi i1 [ %5, %bb.pn ], [ false, %.thread3861 ] ; 5 uses
   invoke void @_RNvXs7_NtCse6cJcrsIENc_14pulldown_cmark7stringsNtB5_6CowStrNtNtCsj6eKBz9Db1c_4core5clone5Clone5clone(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.ae, ptr noalias nofree noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %.sroa.4.0..sroa_idx.i504)
           to label %bb.py unwind label %bb.qa
 
 _RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strings6CowStrECskXtk6F4WjxZ_4just.exit545: ; preds = %.loopexit.split-lp792.loopexit.split-lp, %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i543, %bb.ss, %.thread732, %bb.qa
-  %.sroa.0202.1 = phi i1 [ true, %bb.qa ], [ %or.cond4.not, %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i543 ], [ %or.cond4.not, %.thread732 ], [ %or.cond4.not, %bb.ss ], [ true, %.loopexit.split-lp792.loopexit.split-lp ]
-  %.sroa.0201.1 = phi i1 [ true, %bb.qa ], [ %.sroa.0201.3738, %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i543 ], [ %.sroa.0201.3738, %.thread732 ], [ %.sroa.0201.3738, %bb.ss ], [ false, %.loopexit.split-lp792.loopexit.split-lp ]
+  %.sroa.0202.1 = phi i1 [ true, %bb.qa ], [ %.sroa.0201.3738, %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i543 ], [ %.sroa.0201.3738, %.thread732 ], [ %.sroa.0201.3738, %bb.ss ], [ true, %.loopexit.split-lp792.loopexit.split-lp ]
+  %.sroa.0201.1 = phi i1 [ true, %bb.qa ], [ %or.cond4.not, %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i543 ], [ %or.cond4.not, %.thread732 ], [ %or.cond4.not, %bb.ss ], [ false, %.loopexit.split-lp792.loopexit.split-lp ]
   %.pn368 = phi { ptr, i32 } [ %i.avt, %bb.qa ], [ %.pn739, %_RNvXs1_NtCs4wP2HXfJTCR_5alloc5allocNtB5_6GlobalNtNtCsj6eKBz9Db1c_4core5alloc9Allocator10deallocate.exit.i.i.i543 ], [ %.pn739, %.thread732 ], [ %.pn739, %bb.ss ], [ %lpad.loopexit.split-lp6607, %.loopexit.split-lp792.loopexit.split-lp ] ; 9 uses
   switch i64 %i.avs, label %bb.su [
     i64 2, label %_RINvNtCsj6eKBz9Db1c_4core3ptr9drop_glueNtNtCse6cJcrsIENc_14pulldown_cmark7strings6CowStrECskXtk6F4WjxZ_4just.exit549

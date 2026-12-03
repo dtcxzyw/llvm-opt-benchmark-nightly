@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not12.i.i, label %_ZNK2OT8OffsetToINS_6Layout6Common8CoverageENS_7NumTypeILb1EtLj2EEEvLb1EE8sanitizeIJEEEbP21hb_sanitize_context_tPKvDpOT_.exit.thread11, label %_ZNK21hb_sanitize_context_t11check_rangeEPKvj.exit.i, !prof !709
 
 _ZNK21hb_sanitize_context_t11check_rangeEPKvj.exit.i: ; preds = %bb.o
-  %i.gz = sub i32 %i.ga, %i.gp                    ; 2 uses
+  %i.gz = sub nsw i32 %i.ga, %i.gp                ; 2 uses
   store i32 %i.gz, ptr %i.fw, align 4, !tbaa !506
   %i.ha = icmp sgt i32 %i.gz, 0
   br i1 %i.ha, label %bb.p, label %_ZNK2OT8OffsetToINS_6Layout6Common8CoverageENS_7NumTypeILb1EtLj2EEEvLb1EE8sanitizeIJEEEbP21hb_sanitize_context_tPKvDpOT_.exit.thread11, !prof !670

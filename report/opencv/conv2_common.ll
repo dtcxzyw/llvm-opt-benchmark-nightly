@@ -205,7 +205,7 @@ bb.bq:                                            ; preds = %.lr.ph, %_ZN2cv8Mat
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN2cv8MatShapeixEm.exit212 ] ; 6 uses
   %i.fx = phi i32 [ %i.fk, %.lr.ph ], [ %i.kz, %_ZN2cv8MatShapeixEm.exit212 ]
   %i.fy = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
-  %reass.sub = sub i32 %i.fy, %i.fx               ; 2 uses
+  %reass.sub = sub nsw i32 %i.fy, %i.fx           ; 2 uses
   %i.fz = add nuw nsw i64 %indvars.iv, 2          ; 6 uses
   %i.ga = load i32, ptr %2, align 4, !tbaa !22
   %i.gb = sext i32 %i.ga to i64
@@ -242,7 +242,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i178: ; preds = %
   br label %common.resume
 
 _ZNK2cv8MatShapeixEm.exit180:                     ; preds = %bb.bq
-  %i.gj = add i32 %reass.sub, 3
+  %i.gj = add nsw i32 %reass.sub, 3
   %i.gk = getelementptr inbounds nuw [4 x i8], ptr %i.ek, i64 %i.fz
   %i.gl = load i32, ptr %i.gk, align 4, !tbaa !25 ; 3 uses
   %i.gm = sext i32 %i.gj to i64                   ; 9 uses
@@ -519,7 +519,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit195: ; preds = %bb
 bb.cy:                                            ; preds = %bb.cs
   %i.jg = getelementptr inbounds [4 x i8], ptr %i.fb, i64 %i.gm
   store i32 %i.io, ptr %i.jg, align 4, !tbaa !25
-  %i.jh = add i32 %reass.sub, 6
+  %i.jh = add nsw i32 %reass.sub, 6
   %i.ji = sext i32 %i.jh to i64                   ; 2 uses
   %i.jj = getelementptr inbounds [4 x i8], ptr %i.fb, i64 %i.ji
   store i32 %i.ix, ptr %i.jj, align 4, !tbaa !25
@@ -922,8 +922,8 @@ bb.an:                                            ; preds = %.lr.ph, %_ZN2cv8Mat
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %_ZN2cv8MatShapeixEm.exit150 ] ; 7 uses
   %i.dk = phi i32 [ %i.dg, %.lr.ph ], [ %i.id, %_ZN2cv8MatShapeixEm.exit150 ]
   %i.dl = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
-  %reass.sub = sub i32 %i.dl, %i.dk               ; 2 uses
-  %i.dm = add i32 %reass.sub, 3
+  %reass.sub = sub nsw i32 %i.dl, %i.dk           ; 2 uses
+  %i.dm = add nsw i32 %reass.sub, 3
   %i.dn = load ptr, ptr %3, align 8, !tbaa !54
   %i.do = getelementptr inbounds nuw [4 x i8], ptr %i.dn, i64 %indvars.iv
   %i.dp = load i32, ptr %i.do, align 4, !tbaa !25 ; 3 uses
@@ -1201,7 +1201,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit138: ; preds = %bb
 bb.bs:                                            ; preds = %bb.bm
   %i.gk = getelementptr inbounds [4 x i8], ptr %i.cx, i64 %i.dq
   store i32 %i.fs, ptr %i.gk, align 4, !tbaa !25
-  %i.gl = add i32 %reass.sub, 6
+  %i.gl = add nsw i32 %reass.sub, 6
   %i.gm = sext i32 %i.gl to i64                   ; 2 uses
   %i.gn = getelementptr inbounds [4 x i8], ptr %i.cx, i64 %i.gm
   store i32 %i.gb, ptr %i.gn, align 4, !tbaa !25
@@ -1604,7 +1604,7 @@ _ZNSt6vectorIfSaIfEE5clearEv.exit:                ; preds = %bb.an, %_ZSt8_Destr
   %i.ct = getelementptr inbounds nuw i8, ptr %0, i64 36
   %i.cu = getelementptr inbounds nuw i8, ptr %0, i64 24
   %i.cv = getelementptr inbounds nuw i8, ptr %0, i64 12 ; 2 uses
-  %i.cw = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 3 uses
+  %i.cw = getelementptr inbounds nuw i8, ptr %0, i64 48 ; 2 uses
   %i.cx = getelementptr inbounds nuw i8, ptr %0, i64 228
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 60
   store i32 0, ptr %i.cy, align 4, !tbaa !25
@@ -1640,7 +1640,7 @@ bb.ao:                                            ; preds = %.lr.ph, %bb.ax
   %indvars.iv = phi i64 [ 0, %.lr.ph ], [ %indvars.iv.next, %bb.ax ] ; 6 uses
   %i.dl = phi i32 [ %i.df, %.lr.ph ], [ %i.fd, %bb.ax ]
   %i.dm = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
-  %reass.sub = sub i32 %i.dm, %i.dl               ; 2 uses
+  %reass.sub = sub nsw i32 %i.dm, %i.dl           ; 2 uses
   %i.dn = add nuw nsw i64 %indvars.iv, 2          ; 2 uses
   %i.do = load i32, ptr %2, align 4, !tbaa !22
   %i.dp = sext i32 %i.do to i64
@@ -1681,7 +1681,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %bb.
   br label %common.resume
 
 _ZNK2cv8MatShapeixEm.exit:                        ; preds = %bb.ao
-  %i.dx = add i32 %reass.sub, 3
+  %i.dx = add nsw i32 %reass.sub, 3
   %i.dy = getelementptr inbounds nuw [4 x i8], ptr %i.dh, i64 %i.dn
   %i.dz = load i32, ptr %i.dy, align 4, !tbaa !25
   %i.ea = sext i32 %i.dx to i64                   ; 5 uses
@@ -1739,9 +1739,9 @@ bb.aw:                                            ; preds = %bb.av
 
 bb.ax:                                            ; preds = %.thread, %bb.aw
   %i.fc = phi i32 [ %i.fb, %bb.aw ], [ 0, %.thread ]
-  %25 = add i32 %reass.sub, 6
-  %26 = sext i32 %25 to i64
-  %27 = getelementptr inbounds [4 x i8], ptr %i.cw, i64 %26
+  %25 = sext i32 %reass.sub to i64
+  %26 = getelementptr [4 x i8], ptr %0, i64 %25
+  %27 = getelementptr i8, ptr %26, i64 72
   store i32 %i.fc, ptr %27, align 4, !tbaa !25
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %i.fd = load i32, ptr %i.c, align 8, !tbaa !41  ; 2 uses

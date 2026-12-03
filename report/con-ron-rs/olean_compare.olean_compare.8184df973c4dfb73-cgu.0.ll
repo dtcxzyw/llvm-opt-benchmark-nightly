@@ -205,7 +205,7 @@ bb.bg:                                            ; preds = %bb.bf
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i.i: ; preds = %bb.bg, %bb.bf
   call void @llvm.lifetime.end.p0(ptr nonnull %i.fl), !noalias !3829
   %i.ou = load i64, ptr %i.fy, align 8, !range !32, !alias.scope !3828, !noalias !3821, !noundef !15
-  %switch.cast = trunc nuw i64 %i.ou to i32
+  %switch.cast = trunc nuw nsw i64 %i.ou to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -608,7 +608,7 @@ bb.ck:                                            ; preds = %bb.cj
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i150.i: ; preds = %bb.ck, %bb.cj
   call void @llvm.lifetime.end.p0(ptr nonnull %i.fj), !noalias !3837
   %i.te = load i64, ptr %i.gj, align 8, !range !32, !alias.scope !3836, !noalias !3821, !noundef !15
-  %switch.cast2778 = trunc nuw i64 %i.te to i32
+  %switch.cast2778 = trunc nuw nsw i64 %i.te to i32
   %switch.shiftamt2779 = shl nuw nsw i32 %switch.cast2778, 3
   %switch.downshift2780 = lshr i32 33751298, %switch.shiftamt2779
   %switch.masked2781 = trunc i32 %switch.downshift2780 to i8
@@ -689,7 +689,7 @@ bb.cs:                                            ; preds = %bb.cr
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i163.i: ; preds = %bb.cs, %bb.cr
   call void @llvm.lifetime.end.p0(ptr nonnull %i.fh), !noalias !3840
   %i.tt = load i64, ptr %i.gg, align 8, !range !32, !alias.scope !3839, !noalias !3821, !noundef !15
-  %switch.cast2783 = trunc nuw i64 %i.tt to i32
+  %switch.cast2783 = trunc nuw nsw i64 %i.tt to i32
   %switch.shiftamt2784 = shl nuw nsw i32 %switch.cast2783, 3
   %switch.downshift2785 = lshr i32 33751298, %switch.shiftamt2784
   %switch.masked2786 = trunc i32 %switch.downshift2785 to i8
@@ -1092,7 +1092,7 @@ bb.ey:                                            ; preds = %bb.ex
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i.i133: ; preds = %bb.ey, %bb.ex
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cv), !noalias !3871
   %i.zo = load i64, ptr %i.ew, align 8, !range !32, !alias.scope !3870, !noalias !3863, !noundef !15
-  %switch.cast2787 = trunc nuw i64 %i.zo to i32
+  %switch.cast2787 = trunc nuw nsw i64 %i.zo to i32
   %switch.shiftamt2788 = shl nuw nsw i32 %switch.cast2787, 3
   %switch.downshift2789 = lshr i32 33751298, %switch.shiftamt2788
   %switch.masked2790 = trunc i32 %switch.downshift2789 to i8
@@ -1218,7 +1218,7 @@ bb.fl:                                            ; preds = %bb.fk
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i238.i: ; preds = %bb.fl, %bb.fk
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cr), !noalias !3879
   %i.aaj = load i64, ptr %i.et, align 8, !range !32, !alias.scope !3878, !noalias !3863, !noundef !15
-  %switch.cast2792 = trunc nuw i64 %i.aaj to i32
+  %switch.cast2792 = trunc nuw nsw i64 %i.aaj to i32
   %switch.shiftamt2793 = shl nuw nsw i32 %switch.cast2792, 3
   %switch.downshift2794 = lshr i32 33751298, %switch.shiftamt2793
   %switch.masked2795 = trunc i32 %switch.downshift2794 to i8
@@ -1296,7 +1296,7 @@ bb.ft:                                            ; preds = %bb.fs
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i251.i: ; preds = %bb.ft, %bb.fs
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cp), !noalias !3882
   %i.aav = load i64, ptr %i.eq, align 8, !range !32, !alias.scope !3881, !noalias !3863, !noundef !15
-  %switch.cast2797 = trunc nuw i64 %i.aav to i32
+  %switch.cast2797 = trunc nuw nsw i64 %i.aav to i32
   %switch.shiftamt2798 = shl nuw nsw i32 %switch.cast2797, 3
   %switch.downshift2799 = lshr i32 33751298, %switch.shiftamt2798
   %switch.masked2800 = trunc i32 %switch.downshift2799 to i8
@@ -1699,7 +1699,7 @@ _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kerne
 
 bb.ko:                                            ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel10core_types10CheckErrorECsb7qsANtpkGd_13olean_compare.exit373.i, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel10core_types10CheckErrorECsb7qsANtpkGd_13olean_compare.exit365.i
   %switch.shiftamt2803.pn.in.in = phi i64 [ %i.aek, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel10core_types10CheckErrorECsb7qsANtpkGd_13olean_compare.exit373.i ], [ %i.aet, %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel10core_types10CheckErrorECsb7qsANtpkGd_13olean_compare.exit365.i ]
-  %switch.shiftamt2803.pn.in = trunc nuw i64 %switch.shiftamt2803.pn.in.in to i32
+  %switch.shiftamt2803.pn.in = trunc nuw nsw i64 %switch.shiftamt2803.pn.in.in to i32
   %switch.shiftamt2803.pn = shl nuw nsw i32 %switch.shiftamt2803.pn.in, 3
   %.sroa.0.6.i.in = lshr i32 33751298, %switch.shiftamt2803.pn
   %.sroa.0.6.i = trunc i32 %.sroa.0.6.i.in to i8
@@ -2102,7 +2102,7 @@ bb.nc:                                            ; preds = %bb.nb
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i.i189: ; preds = %bb.nc, %bb.nb
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bs), !noalias !3989
   %i.aww = load i64, ptr %i.cb, align 8, !range !32, !alias.scope !3988, !noalias !3980, !noundef !15
-  %switch.cast2811 = trunc nuw i64 %i.aww to i32
+  %switch.cast2811 = trunc nuw nsw i64 %i.aww to i32
   %switch.shiftamt2812 = shl nuw nsw i32 %switch.cast2811, 3
   %switch.downshift2813 = lshr i32 33751298, %switch.shiftamt2812
   %switch.masked2814 = trunc i32 %switch.downshift2813 to i8
@@ -2505,7 +2505,7 @@ bb.op:                                            ; preds = %bb.oo
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i.i301: ; preds = %bb.op, %bb.oo
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !4008
   %i.bab = load i64, ptr %i.bj, align 8, !range !32, !alias.scope !4007, !noalias !4006, !noundef !15
-  %switch.cast2815 = trunc nuw i64 %i.bab to i32
+  %switch.cast2815 = trunc nuw nsw i64 %i.bab to i32
   %switch.shiftamt2816 = shl nuw nsw i32 %switch.cast2815, 3
   %switch.downshift2817 = lshr i32 33751298, %switch.shiftamt2816
   %switch.masked2818 = trunc i32 %switch.downshift2817 to i8
@@ -2606,7 +2606,7 @@ bb.oz:                                            ; preds = %bb.oy
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i165.i: ; preds = %bb.oz, %bb.oy
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ae), !noalias !4011
   %i.baq = load i64, ptr %i.bg, align 8, !range !32, !alias.scope !4010, !noalias !4006, !noundef !15
-  %switch.cast2820 = trunc nuw i64 %i.baq to i32
+  %switch.cast2820 = trunc nuw nsw i64 %i.baq to i32
   %switch.shiftamt2821 = shl nuw nsw i32 %switch.cast2820, 3
   %switch.downshift2822 = lshr i32 33751298, %switch.shiftamt2821
   %switch.masked2823 = trunc i32 %switch.downshift2822 to i8
@@ -2673,7 +2673,7 @@ bb.pg:                                            ; preds = %bb.pf
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i178.i: ; preds = %bb.pg, %bb.pf
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ac), !noalias !4014
   %i.bba = load i64, ptr %i.be, align 8, !range !32, !alias.scope !4013, !noalias !4006, !noundef !15
-  %switch.cast2825 = trunc nuw i64 %i.bba to i32
+  %switch.cast2825 = trunc nuw nsw i64 %i.bba to i32
   %switch.shiftamt2826 = shl nuw nsw i32 %switch.cast2825, 3
   %switch.downshift2827 = lshr i32 33751298, %switch.shiftamt2826
   %switch.masked2828 = trunc i32 %switch.downshift2827 to i8
@@ -3076,7 +3076,7 @@ bb.as:                                            ; preds = %bb.ar
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i: ; preds = %bb.as, %bb.ar
   call void @llvm.lifetime.end.p0(ptr nonnull %i.bk), !noalias !4412
   %i.gk = load i64, ptr %i.cy, align 8, !range !32, !alias.scope !4412, !noundef !15
-  %switch.cast = trunc nuw i64 %i.gk to i32
+  %switch.cast = trunc nuw nsw i64 %i.gk to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -3479,7 +3479,7 @@ bb.j:                                             ; preds = %bb.i
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i: ; preds = %bb.j, %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f), !noalias !4809
   %i.aa = load i64, ptr %i.k, align 8, !range !32, !alias.scope !4809, !noundef !15
-  %switch.cast = trunc nuw i64 %i.aa to i32
+  %switch.cast = trunc nuw nsw i64 %i.aa to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -3590,7 +3590,7 @@ bb.s:                                             ; preds = %bb.r
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i28: ; preds = %bb.s, %bb.r
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !noalias !4812
   %i.au = load i64, ptr %i.i, align 8, !range !32, !alias.scope !4812, !noundef !15
-  %switch.cast88 = trunc nuw i64 %i.au to i32
+  %switch.cast88 = trunc nuw nsw i64 %i.au to i32
   %switch.shiftamt89 = shl nuw nsw i32 %switch.cast88, 3
   %switch.downshift90 = lshr i32 33751298, %switch.shiftamt89
   %switch.masked91 = trunc i32 %switch.downshift90 to i8
@@ -3693,7 +3693,7 @@ bb.ac:                                            ; preds = %bb.ab
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9.i41: ; preds = %bb.ac, %bb.ab
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !4814
   %i.bk = load i64, ptr %i.g, align 8, !range !32, !alias.scope !4814, !noundef !15
-  %switch.cast93 = trunc nuw i64 %i.bk to i32
+  %switch.cast93 = trunc nuw nsw i64 %i.bk to i32
   %switch.shiftamt94 = shl nuw nsw i32 %switch.cast93, 3
   %switch.downshift95 = lshr i32 33751298, %switch.shiftamt94
   %switch.masked96 = trunc i32 %switch.downshift95 to i8
@@ -4096,7 +4096,7 @@ bb.e:                                             ; preds = %bb.d
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtCs8bmpqCyVStp_5alloc6string6StringECsb7qsANtpkGd_13olean_compare.exit9: ; preds = %bb.d, %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b)
   %i.h = load i64, ptr %0, align 8, !range !32, !noundef !15
-  %switch.cast = trunc nuw i64 %i.h to i32
+  %switch.cast = trunc nuw nsw i64 %i.h to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8

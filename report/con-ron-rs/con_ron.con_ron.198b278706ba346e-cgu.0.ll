@@ -204,7 +204,7 @@ switch.lookup:                                    ; preds = %bb.a
   %i.l = getelementptr inbounds nuw i8, ptr %4, i64 40
   %i.m = load i64, ptr %i.l, align 8, !noundef !16
   %i.n = load i64, ptr %i.d, align 8, !range !34, !noundef !16
-  %switch.cast = trunc nuw i64 %i.n to i32
+  %switch.cast = trunc nuw nsw i64 %i.n to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -607,7 +607,7 @@ bb.c:                                             ; preds = %bb.b
           to label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel10core_types10CheckErrorECs2bY0lTlZCcA_7con_ron.exit unwind label %bb.e
 
 bb.d:                                             ; preds = %bb.b
-  %switch.cast = trunc nuw i64 %i.c to i32
+  %switch.cast = trunc nuw nsw i64 %i.c to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -1010,7 +1010,7 @@ switch.lookup:                                    ; preds = %bb.a
   %i.aa = getelementptr inbounds nuw i8, ptr %7, i64 40
   %i.ab = load i64, ptr %i.aa, align 8, !noundef !16
   %i.ac = load i64, ptr %i.w, align 8, !range !34, !noundef !16
-  %switch.cast = trunc nuw i64 %i.ac to i32
+  %switch.cast = trunc nuw nsw i64 %i.ac to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -1371,7 +1371,7 @@ _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kerne
   br i1 %cond, label %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel10core_types10CheckErrorECs2bY0lTlZCcA_7con_ron.exit.thread, label %bb.e
 
 _RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueNtNtNtCs14oev6PcGN6_12con_ron_core6kernel10core_types10CheckErrorECs2bY0lTlZCcA_7con_ron.exit8: ; preds = %_RINvNtCs7Pmzcgb9ET7_4core3ptr9drop_glueINtNtCs8bmpqCyVStp_5alloc3vec3VecmEECs2bY0lTlZCcA_7con_ron.exit.sink.split.i6, %bb.c
-  %switch.cast = trunc nuw i64 %i.d to i32
+  %switch.cast = trunc nuw nsw i64 %i.d to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -1774,7 +1774,7 @@ bb.a:                                             ; preds = %switch.lookup
           to label %bb.d unwind label %bb.c
 
 bb.b:                                             ; preds = %switch.lookup
-  %switch.cast = trunc nuw i64 %i.b to i32
+  %switch.cast = trunc nuw nsw i64 %i.b to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -2177,7 +2177,7 @@ switch.lookup:                                    ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %6, i64 40
   %i.g = load i64, ptr %i.f, align 8, !noundef !16
   %i.h = load i64, ptr %i.b, align 8, !range !34, !noundef !16
-  %switch.cast = trunc nuw i64 %i.h to i32
+  %switch.cast = trunc nuw nsw i64 %i.h to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8
@@ -2307,7 +2307,7 @@ bb.a:                                             ; preds = %switch.lookup
           to label %bb.d unwind label %bb.c
 
 bb.b:                                             ; preds = %switch.lookup
-  %switch.cast = trunc nuw i64 %i.b to i32
+  %switch.cast = trunc nuw nsw i64 %i.b to i32
   %switch.shiftamt = shl nuw nsw i32 %switch.cast, 3
   %switch.downshift = lshr i32 33751298, %switch.shiftamt
   %switch.masked = trunc i32 %switch.downshift to i8

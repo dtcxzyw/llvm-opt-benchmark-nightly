@@ -205,7 +205,7 @@ switch.lookup:                                    ; preds = %bb.ga
           to label %bb.gg unwind label %bb.hl, !noalias !77281, !inline_history !76831 ; 2 uses
 
 bb.gg:                                            ; preds = %switch.lookup
-  %switch.cast = trunc nuw i8 %i.jd to i6
+  %switch.cast = trunc nuw nsw i8 %i.jd to i6
   %switch.downshift = lshr i6 -10, %switch.cast
   %switch.masked = trunc i6 %switch.downshift to i1
   %i.tg = extractvalue { ptr, i1 } %i.tf, 0

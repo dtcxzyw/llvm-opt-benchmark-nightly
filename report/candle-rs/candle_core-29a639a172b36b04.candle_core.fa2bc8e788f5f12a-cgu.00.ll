@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.a
 
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %switch.idx.cast = trunc nuw i64 %i.b to i8
-  %switch.idx.cast5 = trunc nuw i64 %i.c to i8
+  %switch.idx.cast = trunc nuw nsw i64 %i.b to i8
+  %switch.idx.cast5 = trunc nuw nsw i64 %i.c to i8
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i8 %switch.idx.cast, ptr %i.l, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 25
@@ -608,8 +608,8 @@ bb.b:                                             ; preds = %bb.a
 
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %switch.idx.cast = trunc nuw i64 %i.b to i8
-  %switch.idx.cast5 = trunc nuw i64 %i.c to i8
+  %switch.idx.cast = trunc nuw nsw i64 %i.b to i8
+  %switch.idx.cast5 = trunc nuw nsw i64 %i.c to i8
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 24
   store i8 %switch.idx.cast, ptr %i.l, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 25
@@ -1012,7 +1012,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bq)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bp)
-  %i.bs = trunc nuw i64 %i.br to i8
+  %i.bs = trunc nuw nsw i64 %i.br to i8
   br label %thread-pre-split
 
 bb.b:                                             ; preds = %bb.a
@@ -1415,7 +1415,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bq)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bp)
-  %i.bs = trunc nuw i64 %i.br to i8
+  %i.bs = trunc nuw nsw i64 %i.br to i8
   br label %thread-pre-split
 
 bb.b:                                             ; preds = %bb.a
@@ -1818,7 +1818,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bq)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bp)
-  %i.bs = trunc nuw i64 %i.br to i8
+  %i.bs = trunc nuw nsw i64 %i.br to i8
   br label %thread-pre-split
 
 bb.b:                                             ; preds = %bb.a
@@ -2221,7 +2221,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bq)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bp)
-  %i.bs = trunc nuw i64 %i.br to i8
+  %i.bs = trunc nuw nsw i64 %i.br to i8
   br label %thread-pre-split
 
 bb.b:                                             ; preds = %bb.a
@@ -2624,7 +2624,7 @@ bb.a:
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bq)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bp)
-  %i.bs = trunc nuw i64 %i.br to i8
+  %i.bs = trunc nuw nsw i64 %i.br to i8
   br label %thread-pre-split
 
 bb.b:                                             ; preds = %bb.a
@@ -3027,7 +3027,7 @@ begin_hunk_7_@_RNvYNtNtCsltEA4u8Pgfu_11candle_core11cpu_backend15ConvTranspose2D
 switch.lookup:                                    ; preds = %bb.a
   call void @llvm.lifetime.start.p0(ptr nonnull %i.hh)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.hg)
-  %i.hj = trunc nuw i64 %i.hi to i8
+  %i.hj = trunc nuw nsw i64 %i.hi to i8
   br label %thread-pre-split
 
 bb.b:                                             ; preds = %bb.a

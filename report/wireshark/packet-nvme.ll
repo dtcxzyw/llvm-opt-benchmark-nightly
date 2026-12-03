@@ -204,9 +204,9 @@ bb.dd:                                            ; preds = %bb.dc
   %i.pl = load i32, ptr @ett_data, align 4
   %i.pm = tail call ptr @proto_item_add_subtree(ptr noundef %i.pk, i32 noundef %i.pl) ; 7 uses
   %.not.i.i104 = icmp samesign ugt i32 %i.od, 8
-  %i.pn = sub nsw i32 16, %i.od                   ; 2 uses
+  %i.pn = sub nuw nsw i32 16, %i.od               ; 2 uses
   %.not36.i.i105 = icmp ugt i32 %i.pn, %4
-  %or.cond39.i.i106 = or i1 %.not.i.i104, %.not36.i.i105
+  %or.cond39.i.i106 = select i1 %.not.i.i104, i1 true, i1 %.not36.i.i105
   br i1 %or.cond39.i.i106, label %bb.df, label %bb.de
 
 bb.de:                                            ; preds = %bb.dd
@@ -216,9 +216,9 @@ bb.de:                                            ; preds = %bb.dd
 
 bb.df:                                            ; preds = %bb.de, %bb.dd
   %.not.1.i.i107 = icmp samesign ugt i32 %i.od, 16
-  %i.pq = sub nsw i32 24, %i.od                   ; 2 uses
+  %i.pq = sub nuw nsw i32 24, %i.od               ; 2 uses
   %.not36.1.i.i108 = icmp ugt i32 %i.pq, %4
-  %or.cond39.1.i.i109 = or i1 %.not.1.i.i107, %.not36.1.i.i108
+  %or.cond39.1.i.i109 = select i1 %.not.1.i.i107, i1 true, i1 %.not36.1.i.i108
   br i1 %or.cond39.1.i.i109, label %bb.dh, label %bb.dg
 
 bb.dg:                                            ; preds = %bb.df
@@ -228,9 +228,9 @@ bb.dg:                                            ; preds = %bb.df
 
 bb.dh:                                            ; preds = %bb.dg, %bb.df
   %.not.2.i.i110 = icmp samesign ugt i32 %i.od, 24
-  %i.pt = sub nsw i32 32, %i.od                   ; 2 uses
+  %i.pt = sub nuw nsw i32 32, %i.od               ; 2 uses
   %.not36.2.i.i111 = icmp ugt i32 %i.pt, %4
-  %or.cond39.2.i.i112 = or i1 %.not.2.i.i110, %.not36.2.i.i111
+  %or.cond39.2.i.i112 = select i1 %.not.2.i.i110, i1 true, i1 %.not36.2.i.i111
   br i1 %or.cond39.2.i.i112, label %bb.dj, label %bb.di
 
 bb.di:                                            ; preds = %bb.dh
@@ -240,9 +240,9 @@ bb.di:                                            ; preds = %bb.dh
 
 bb.dj:                                            ; preds = %bb.di, %bb.dh
   %.not.3.i.i113 = icmp samesign ugt i32 %i.od, 32
-  %i.pw = sub nsw i32 40, %i.od                   ; 2 uses
+  %i.pw = sub nuw nsw i32 40, %i.od               ; 2 uses
   %.not36.3.i.i114 = icmp ugt i32 %i.pw, %4
-  %or.cond39.3.i.i115 = or i1 %.not.3.i.i113, %.not36.3.i.i114
+  %or.cond39.3.i.i115 = select i1 %.not.3.i.i113, i1 true, i1 %.not36.3.i.i114
   br i1 %or.cond39.3.i.i115, label %bb.dl, label %bb.dk
 
 bb.dk:                                            ; preds = %bb.dj
@@ -252,9 +252,9 @@ bb.dk:                                            ; preds = %bb.dj
 
 bb.dl:                                            ; preds = %bb.dk, %bb.dj
   %.not.4.i.i116 = icmp samesign ugt i32 %i.od, 40
-  %i.pz = sub nsw i32 48, %i.od                   ; 2 uses
+  %i.pz = sub nuw nsw i32 48, %i.od               ; 2 uses
   %.not36.4.i.i117 = icmp ugt i32 %i.pz, %4
-  %or.cond39.4.i.i118 = or i1 %.not.4.i.i116, %.not36.4.i.i117
+  %or.cond39.4.i.i118 = select i1 %.not.4.i.i116, i1 true, i1 %.not36.4.i.i117
   br i1 %or.cond39.4.i.i118, label %bb.dn, label %bb.dm
 
 bb.dm:                                            ; preds = %bb.dl
@@ -266,7 +266,7 @@ bb.dn:                                            ; preds = %bb.dm, %bb.dl
   %.not.5.i.i119 = icmp samesign ugt i32 %i.od, 48
   %i.qc = sub nuw nsw i32 56, %i.od               ; 2 uses
   %.not36.5.i.i120 = icmp ugt i32 %i.qc, %4
-  %or.cond39.5.i.i121 = or i1 %.not.5.i.i119, %.not36.5.i.i120
+  %or.cond39.5.i.i121 = select i1 %.not.5.i.i119, i1 true, i1 %.not36.5.i.i120
   br i1 %or.cond39.5.i.i121, label %bb.dp, label %bb.do
 
 bb.do:                                            ; preds = %bb.dn

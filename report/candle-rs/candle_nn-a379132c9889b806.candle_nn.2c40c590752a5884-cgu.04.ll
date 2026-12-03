@@ -204,11 +204,11 @@ switch.lookup:                                    ; preds = %switch.lookup404, %
   store i8 %.sink, ptr %i.cx, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cw)
   %i.agl = load i64, ptr %4, align 8, !range !8, !noundef !5
-  %switch.idx.cast = trunc nuw i64 %i.agl to i8
+  %switch.idx.cast = trunc nuw nsw i64 %i.agl to i8
   store i8 %switch.idx.cast, ptr %i.cw, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cv)
   %i.agm = load i64, ptr %6, align 8, !range !8, !noundef !5
-  %switch.idx.cast377 = trunc nuw i64 %i.agm to i8
+  %switch.idx.cast377 = trunc nuw nsw i64 %i.agm to i8
   store i8 %switch.idx.cast377, ptr %i.cv, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cu)
   store ptr %i.cx, ptr %i.cu, align 8
@@ -611,11 +611,11 @@ switch.lookup:                                    ; preds = %switch.lookup180, %
   store i8 %.sink, ptr %i.cx, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cw)
   %i.su = load i64, ptr %4, align 8, !range !8, !noundef !5
-  %switch.idx.cast = trunc nuw i64 %i.su to i8
+  %switch.idx.cast = trunc nuw nsw i64 %i.su to i8
   store i8 %switch.idx.cast, ptr %i.cw, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cv)
   %i.sv = load i64, ptr %6, align 8, !range !8, !noundef !5
-  %switch.idx.cast179 = trunc nuw i64 %i.sv to i8
+  %switch.idx.cast179 = trunc nuw nsw i64 %i.sv to i8
   store i8 %switch.idx.cast179, ptr %i.cv, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cu)
   store ptr %i.cx, ptr %i.cu, align 8
@@ -1018,11 +1018,11 @@ switch.lookup:                                    ; preds = %switch.lookup458, %
   store i8 %.sink, ptr %i.cx, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cw)
   %i.amm = load i64, ptr %4, align 8, !range !8, !noundef !5
-  %switch.idx.cast = trunc nuw i64 %i.amm to i8
+  %switch.idx.cast = trunc nuw nsw i64 %i.amm to i8
   store i8 %switch.idx.cast, ptr %i.cw, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cv)
   %i.amn = load i64, ptr %6, align 8, !range !8, !noundef !5
-  %switch.idx.cast377 = trunc nuw i64 %i.amn to i8
+  %switch.idx.cast377 = trunc nuw nsw i64 %i.amn to i8
   store i8 %switch.idx.cast377, ptr %i.cv, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cu)
   store ptr %i.cx, ptr %i.cu, align 8

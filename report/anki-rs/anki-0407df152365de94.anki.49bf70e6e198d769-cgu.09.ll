@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10659
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10660
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -324,7 +324,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10677
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10678
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.036.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.036.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17h56de82196b4948deE.exit"
 
@@ -444,7 +444,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10695
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10696
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -568,7 +568,7 @@ bb.k:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10713
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.x, ptr nonnull readonly align 1 %i.o, i64 %i.q, i1 false), !noalias !10714
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.037.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.037.0.copyload to i8
   %i.z = ptrtoint ptr %i.x to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.436.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -679,7 +679,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10731
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10732
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -812,7 +812,7 @@ bb.k:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.ae)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10756
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.ad, ptr nonnull readonly align 1 %i.u, i64 %i.w, i1 false), !noalias !10757
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.046.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.046.0.copyload to i8
   %i.af = ptrtoint ptr %i.ad to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.445.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -976,7 +976,7 @@ bb.n:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.an)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10790
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.am, ptr nonnull readonly align 1 %i.ad, i64 %i.af, i1 false), !noalias !10791
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.046.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.046.0.copyload to i8
   %i.ao = ptrtoint ptr %i.am to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17h6a289f04e381fc0dE.exit"
 
@@ -1117,7 +1117,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10809
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.x, ptr nonnull readonly align 1 %i.o, i64 %i.q, i1 false), !noalias !10810
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.039.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.039.0.copyload to i8
   %i.z = ptrtoint ptr %i.x to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.438.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1227,7 +1227,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10827
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10828
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1339,7 +1339,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10845
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10846
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1451,7 +1451,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10863
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10864
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -1569,7 +1569,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10881
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.x, ptr nonnull readonly align 1 %i.o, i64 %i.q, i1 false), !noalias !10882
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.037.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.037.0.copyload to i8
   %i.z = ptrtoint ptr %i.x to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17hbddb703f817ecfe6E.exit"
 
@@ -1700,7 +1700,7 @@ bb.k:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10899
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10900
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.037.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.037.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17h6dc7040b6e0cca72E.exit"
 
@@ -1830,7 +1830,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10917
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.x, ptr nonnull readonly align 1 %i.o, i64 %i.q, i1 false), !noalias !10918
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.036.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.036.0.copyload to i8
   %i.z = ptrtoint ptr %i.x to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17ha219910f045796d9E.exit"
 
@@ -1950,7 +1950,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10935
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10936
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2071,7 +2071,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10953
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.x, ptr nonnull readonly align 1 %i.o, i64 %i.q, i1 false), !noalias !10954
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.039.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.039.0.copyload to i8
   %i.z = ptrtoint ptr %i.x to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.438.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2181,7 +2181,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10971
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10972
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2299,7 +2299,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !10989
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !10990
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.036.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.036.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17h06e8b59882e25d52E.exit"
 
@@ -2425,7 +2425,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !11007
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.x, ptr nonnull readonly align 1 %i.o, i64 %i.q, i1 false), !noalias !11008
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.037.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.037.0.copyload to i8
   %i.z = ptrtoint ptr %i.x to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17h64bd8d677caf57e6E.exit"
 
@@ -2552,7 +2552,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.y)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !11025
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.x, ptr nonnull readonly align 1 %i.o, i64 %i.q, i1 false), !noalias !11026
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.039.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.039.0.copyload to i8
   %i.z = ptrtoint ptr %i.x to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.438.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2662,7 +2662,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !11043
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !11044
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -2961,7 +2961,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !11082
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !11083
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -3073,7 +3073,7 @@ bb.i:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !11100
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !11101
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.038.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.038.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   store i64 -9223372036854775795, ptr %0, align 8
   %.sroa.437.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -3191,7 +3191,7 @@ bb.j:                                             ; preds = %"_ZN4core6result19R
   call void @llvm.assume(i1 %i.x)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !11118
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.w, ptr nonnull readonly align 1 %i.n, i64 %i.p, i1 false), !noalias !11119
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.036.0.copyload to i8
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.036.0.copyload to i8
   %i.y = ptrtoint ptr %i.w to i64
   br label %"_ZN8rusqlite3row3Row3get28_$u7b$$u7b$closure$u7d$$u7d$17hddd85f9e3fdb47cfE.exit"
 

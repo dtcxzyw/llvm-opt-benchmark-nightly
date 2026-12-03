@@ -205,22 +205,22 @@ bb.u:                                             ; preds = %bb.s
   %i.db = add nsw i8 %i.da, %i.cy
   %i.dc = zext i8 %i.db to i16                    ; 2 uses
   %i.dd = icmp eq i8 %i.cb, 0
-  br i1 %i.dd, label %bb.w, label %bb.v
+  br i1 %i.dd, label %bb.v, label %bb.w
 
 bb.v:                                             ; preds = %bb.u
-  %2 = mul nsw i16 %i.ce, 7
-  %3 = add nsw i16 %i.dc, -7
-  %4 = add nsw i16 %3, %2
-  %5 = add nsw i16 %4, %.sroa.05.0.i
-  br label %bb.y
+  %2 = xor i16 %.sroa.05.0.i, 7
+  %3 = sub nsw i16 %i.dc, %2                      ; 2 uses
+  %4 = icmp eq i16 %3, 0
+  br i1 %4, label %bb.x, label %bb.y
 
 bb.w:                                             ; preds = %bb.u
-  %6 = xor i16 %.sroa.05.0.i, 7
-  %7 = sub nsw i16 %i.dc, %6                      ; 2 uses
-  %8 = icmp eq i16 %7, 0
-  br i1 %8, label %bb.x, label %bb.y
+  %5 = mul nsw i16 %i.ce, 7
+  %6 = add nsw i16 %i.dc, -7
+  %7 = add nsw i16 %6, %5
+  %8 = add nsw i16 %7, %.sroa.05.0.i
+  br label %bb.y
 
-bb.x:                                             ; preds = %bb.w
+bb.x:                                             ; preds = %bb.v
   call void @llvm.lifetime.start.p0(ptr nonnull %i.j), !noalias !3425
   %i.de = getelementptr inbounds nuw i8, ptr %i.j, i64 1
   store i8 %i.cd, ptr %i.de, align 1, !noalias !3425
@@ -230,7 +230,7 @@ bb.x:                                             ; preds = %bb.w
   br label %bb.aa
 
 bb.y:                                             ; preds = %bb.w, %bb.v
-  %.sroa.015.0.i = phi i16 [ %5, %bb.v ], [ %7, %bb.w ]
+  %.sroa.015.0.i = phi i16 [ %8, %bb.w ], [ %3, %bb.v ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i), !noalias !3425
   call void @llvm.lifetime.start.p0(ptr nonnull %i.h), !noalias !3425
   %.sroa.468.0.insert.ext.i = zext i16 %.sroa.015.0.i to i32
@@ -326,22 +326,22 @@ bb.ae:                                            ; preds = %bb.ac
   %i.et = add nsw i8 %i.es, %i.eq
   %i.eu = zext i8 %i.et to i16                    ; 2 uses
   %i.ev = icmp eq i8 %i.du, 0
-  br i1 %i.ev, label %bb.ag, label %bb.af
+  br i1 %i.ev, label %bb.af, label %bb.ag
 
 bb.af:                                            ; preds = %bb.ae
-  %9 = mul nsw i16 %i.dv, 7
   %i.ew = add nsw i16 %i.eu, -7
-  %i.ex = add nsw i16 %i.ew, %9
-  %10 = add nsw i16 %i.ex, %i.dx
-  br label %bb.ai
+  %i.ex = add nsw i16 %i.ew, %i.dx                ; 2 uses
+  %9 = icmp eq i16 %i.ex, 0
+  br i1 %9, label %bb.ah, label %bb.ai
 
 bb.ag:                                            ; preds = %bb.ae
+  %10 = mul nsw i16 %i.dv, 7
   %.neg.i = add nsw i16 %i.eu, -7
-  %i.ey = add nsw i16 %.neg.i, %i.dx              ; 2 uses
-  %11 = icmp eq i16 %i.ey, 0
-  br i1 %11, label %bb.ah, label %bb.ai
+  %i.ey = add nsw i16 %.neg.i, %10
+  %11 = add nsw i16 %i.ey, %i.dx
+  br label %bb.ai
 
-bb.ah:                                            ; preds = %bb.ag
+bb.ah:                                            ; preds = %bb.af
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !3431
   %i.ez = getelementptr inbounds nuw i8, ptr %i.e, i64 1
   store i8 %i.cd, ptr %i.ez, align 1, !noalias !3431
@@ -351,7 +351,7 @@ bb.ah:                                            ; preds = %bb.ag
   br label %bb.ak
 
 bb.ai:                                            ; preds = %bb.ag, %bb.af
-  %.sroa.014.0.i = phi i16 [ %10, %bb.af ], [ %i.ey, %bb.ag ]
+  %.sroa.014.0.i = phi i16 [ %11, %bb.ag ], [ %i.ex, %bb.af ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d), !noalias !3431
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !3431
   %.sroa.467.0.insert.ext.i = zext i16 %.sroa.014.0.i to i32
@@ -754,7 +754,7 @@ _ZN4jiff4util5round9Increment8for_span17h16700c16bec14c55E.exit.thread: ; preds 
 
 _ZN4jiff4util5round9Increment8for_span17h16700c16bec14c55E.exit.thread141: ; preds = %bb.c
   %.sroa.6.0.extract.shift.i.i = lshr i64 %.sroa.0.0.insert.insert.i.i, 32
-  %.sroa.6.0.extract.trunc.i.i = trunc nuw i64 %.sroa.6.0.extract.shift.i.i to i32
+  %.sroa.6.0.extract.trunc.i.i = trunc nuw nsw i64 %.sroa.6.0.extract.shift.i.i to i32
   br label %bb.f
 
 _ZN4jiff4util5round9Increment8for_span17h16700c16bec14c55E.exit: ; preds = %bb.d
@@ -1157,7 +1157,7 @@ bb.c:                                             ; preds = %bb.a
   %i.h = shl nuw nsw i64 %2, 32
   %.sroa.0.0.insert.insert.i = select i1 %or.cond.i, i64 2561, i64 %i.h ; 2 uses
   %.sroa.618.0.extract.shift = lshr i64 %.sroa.0.0.insert.insert.i, 32
-  %.sroa.618.0.extract.trunc = trunc nuw i64 %.sroa.618.0.extract.shift to i32
+  %.sroa.618.0.extract.trunc = trunc nuw nsw i64 %.sroa.618.0.extract.shift to i32
   %i.i = trunc i64 %.sroa.0.0.insert.insert.i to i1
   br i1 %i.i, label %bb.e, label %switch.lookup
 

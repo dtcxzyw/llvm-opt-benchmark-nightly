@@ -205,9 +205,9 @@ bb.al:                                            ; preds = %bb.ak
 
 _ZN12_GLOBAL__N_118HexagonBitSimplify17isTransparentCopyERKN4llvm10BitTracker11RegisterRefES5_RNS1_19MachineRegisterInfoE.exit134: ; preds = %_ZN12_GLOBAL__N_118HexagonBitSimplify17getFinalVRegClassERKN4llvm10BitTracker11RegisterRefERNS1_19MachineRegisterInfoE.exit.thread.i124, %bb.ak, %bb.al
   %.2.i13.i127 = phi ptr [ null, %_ZN12_GLOBAL__N_118HexagonBitSimplify17getFinalVRegClassERKN4llvm10BitTracker11RegisterRefERNS1_19MachineRegisterInfoE.exit.thread.i124 ], [ %i.jw, %bb.ak ], [ %switch.select2.i18.i133, %bb.al ]
-  %4 = icmp eq ptr %.2.i3.i, %.2.i13.i127
-  %cond.fr = freeze i1 %4
-  br i1 %cond.fr, label %_ZN12_GLOBAL__N_118HexagonBitSimplify13getSubregMaskERKN4llvm10BitTracker11RegisterRefERjS6_RNS1_19MachineRegisterInfoE.exit, label %_ZNK4llvm10BitTracker3hasEj.exit79.thread
+  %.2.i13.i127.fr = freeze ptr %.2.i13.i127
+  %4 = icmp eq ptr %.2.i3.i, %.2.i13.i127.fr
+  br i1 %4, label %_ZN12_GLOBAL__N_118HexagonBitSimplify13getSubregMaskERKN4llvm10BitTracker11RegisterRefERjS6_RNS1_19MachineRegisterInfoE.exit, label %_ZNK4llvm10BitTracker3hasEj.exit79.thread
 
 _ZNK4llvm10BitTracker3hasEj.exit79.thread:        ; preds = %bb.ae, %bb.ag, %bb.ah, %_ZNK4llvm10BitTracker6BitRefeqERKS1_.exit.i.i.i117, %bb.ai, %bb.r, %bb.t, %bb.u, %_ZNK4llvm10BitTracker6BitRefeqERKS1_.exit.i.i.i, %bb.v, %bb.aj, %_ZN12_GLOBAL__N_118HexagonBitSimplify7isEqualERKN4llvm10BitTracker12RegisterCellEtS5_tt.exit106, %bb.n, %_ZN12_GLOBAL__N_118HexagonBitSimplify17isTransparentCopyERKN4llvm10BitTracker11RegisterRefES5_RNS1_19MachineRegisterInfoE.exit134, %bb.w, %_ZN12_GLOBAL__N_118HexagonBitSimplify17isTransparentCopyERKN4llvm10BitTracker11RegisterRefES5_RNS1_19MachineRegisterInfoE.exit, %bb.m, %bb.x, %_ZNSt8_Rb_treeIjSt4pairIKjN4llvm10BitTracker12RegisterCellEESt10_Select1stIS5_ESt4lessIjESaIS5_EE14_M_lower_boundEPSt13_Rb_tree_nodeIS5_EPSt18_Rb_tree_node_baseRS1_.exit.i.i.i77, %_ZNK12_GLOBAL__N_111RegisterSet9find_nextEj.exit, %_ZNK4llvm10BitTracker3hasEj.exit79, %_ZNK12_GLOBAL__N_111RegisterSetixEj.exit
   %.val37 = load ptr, ptr %3, align 8             ; 2 uses

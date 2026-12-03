@@ -205,7 +205,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not147.i372, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.du = trunc nuw nsw i64 %.0125.i314626 to i32
+  %i.du = trunc nuw i64 %.0125.i314626 to i32
   %i.dv = and i32 %i.du, 14
   %i.dw = lshr i32 117264, %i.dv
   %i.dx = and i32 %i.dw, 14
@@ -608,7 +608,7 @@ bb.cz:                                            ; preds = %bb.cy
   br i1 %.not147.i306, label %bb.db, label %bb.da
 
 bb.da:                                            ; preds = %bb.cz
-  %i.yr = trunc nuw nsw i64 %.0125.i282775 to i32
+  %i.yr = trunc nuw i64 %.0125.i282775 to i32
   %i.ys = and i32 %i.yr, 14
   %i.yt = lshr i32 117264, %i.ys
   %i.yu = and i32 %i.yt, 14
@@ -1011,7 +1011,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not147.i372, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.dx = trunc nuw nsw i64 %.0125.i314626 to i32
+  %i.dx = trunc nuw i64 %.0125.i314626 to i32
   %i.dy = and i32 %i.dx, 14
   %i.dz = lshr i32 117264, %i.dy
   %i.ea = and i32 %i.dz, 14
@@ -1414,7 +1414,7 @@ bb.cy:                                            ; preds = %bb.cx
   br i1 %.not147.i306, label %bb.da, label %bb.cz
 
 bb.cz:                                            ; preds = %bb.cy
-  %i.yy = trunc nuw nsw i64 %.0125.i282772 to i32
+  %i.yy = trunc nuw i64 %.0125.i282772 to i32
   %i.yz = and i32 %i.yy, 14
   %i.za = lshr i32 117264, %i.yz
   %i.zb = and i32 %i.za, 14
@@ -1817,7 +1817,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not147.i264, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.dr = trunc nuw nsw i64 %.0125.i206473 to i32
+  %i.dr = trunc nuw i64 %.0125.i206473 to i32
   %i.ds = and i32 %i.dr, 14
   %i.dt = lshr i32 117264, %i.ds
   %i.du = and i32 %i.dt, 14
@@ -2220,7 +2220,7 @@ bb.bi:                                            ; preds = %bb.bh
   br i1 %.not147.i, label %bb.bk, label %bb.bj
 
 bb.bj:                                            ; preds = %bb.bi
-  %i.pn = trunc nuw nsw i64 %.0125.i549 to i32
+  %i.pn = trunc nuw i64 %.0125.i549 to i32
   %i.po = and i32 %i.pn, 14
   %i.pp = lshr i32 117264, %i.po
   %i.pq = and i32 %i.pp, 14
@@ -2623,7 +2623,7 @@ bb.o:                                             ; preds = %bb.n
   br i1 %.not147.i264, label %bb.q, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
-  %i.du = trunc nuw nsw i64 %.0125.i206473 to i32
+  %i.du = trunc nuw i64 %.0125.i206473 to i32
   %i.dv = and i32 %i.du, 14
   %i.dw = lshr i32 117264, %i.dv
   %i.dx = and i32 %i.dw, 14
@@ -3026,7 +3026,7 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %.not147.i, label %bb.bj, label %bb.bi
 
 bb.bi:                                            ; preds = %bb.bh
-  %i.pu = trunc nuw nsw i64 %.0125.i549 to i32
+  %i.pu = trunc nuw i64 %.0125.i549 to i32
   %i.pv = and i32 %i.pu, 14
   %i.pw = lshr i32 117264, %i.pv
   %i.px = and i32 %i.pw, 14

@@ -205,8 +205,8 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.26.0.copyload = load i64, ptr %.sroa.26.0..sroa_idx, align 8 ; 17 uses
   %.sroa.41.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.x, i64 32
   %.sroa.41.0.copyload = load i64, ptr %.sroa.41.0..sroa_idx, align 8 ; 3 uses
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.0241.0.copyload to i8
-  %switch.idx.cast.i78 = trunc nuw i64 %.sroa.0.0.copyload to i8 ; 2 uses
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.0241.0.copyload to i8
+  %switch.idx.cast.i78 = trunc nuw nsw i64 %.sroa.0.0.copyload to i8 ; 2 uses
   switch i8 %switch.idx.cast.i, label %bb.e [
     i8 1, label %bb.f
     i8 2, label %bb.g
@@ -609,8 +609,8 @@ bb.c:                                             ; preds = %bb.b
   %.sroa.26.0.copyload = load i64, ptr %.sroa.26.0..sroa_idx, align 8 ; 19 uses
   %.sroa.41.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.l, i64 32
   %.sroa.41.0.copyload = load i64, ptr %.sroa.41.0..sroa_idx, align 8 ; 3 uses
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.0229.0.copyload to i8
-  %switch.idx.cast.i78 = trunc nuw i64 %.sroa.0.0.copyload to i8 ; 2 uses
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.0229.0.copyload to i8
+  %switch.idx.cast.i78 = trunc nuw nsw i64 %.sroa.0.0.copyload to i8 ; 2 uses
   switch i8 %switch.idx.cast.i, label %bb.e [
     i8 1, label %bb.f
     i8 2, label %bb.g
@@ -1013,8 +1013,8 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.22.0.copyload = load i64, ptr %.sroa.22.0..sroa_idx, align 8 ; 12 uses
   %.sroa.36.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.w, i64 32 ; 3 uses
   %.sroa.36.0.copyload = load i64, ptr %.sroa.36.0..sroa_idx, align 8 ; 3 uses
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.0260.0.copyload to i8
-  %switch.idx.cast.i80 = trunc nuw i64 %.sroa.0.0.copyload to i8 ; 2 uses
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.0260.0.copyload to i8
+  %switch.idx.cast.i80 = trunc nuw nsw i64 %.sroa.0.0.copyload to i8 ; 2 uses
   switch i8 %switch.idx.cast.i, label %bb.c [
     i8 1, label %bb.d
     i8 2, label %bb.e
@@ -1417,8 +1417,8 @@ bb.b:                                             ; preds = %bb.a
   %.sroa.22.0.copyload = load i64, ptr %.sroa.22.0..sroa_idx, align 8 ; 14 uses
   %.sroa.36.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.k, i64 32 ; 3 uses
   %.sroa.36.0.copyload = load i64, ptr %.sroa.36.0..sroa_idx, align 8 ; 3 uses
-  %switch.idx.cast.i = trunc nuw i64 %.sroa.0238.0.copyload to i8
-  %switch.idx.cast.i80 = trunc nuw i64 %.sroa.0.0.copyload to i8 ; 2 uses
+  %switch.idx.cast.i = trunc nuw nsw i64 %.sroa.0238.0.copyload to i8
+  %switch.idx.cast.i80 = trunc nuw nsw i64 %.sroa.0.0.copyload to i8 ; 2 uses
   switch i8 %switch.idx.cast.i, label %bb.c [
     i8 1, label %bb.d
     i8 2, label %bb.e
@@ -1821,7 +1821,7 @@ _RNvMs1_NtCsdftwklc2oBO_7similar5typesNtB5_6DiffOp6adjust.exit: ; preds = %bb.b,
 define noundef range(i8 0, 4) i8 @_RNvMs1_NtCsdftwklc2oBO_7similar5typesNtB5_6DiffOp3tag(ptr noalias nofree noundef readonly align 8 captures(none) dead_on_return dereferenceable(40) %0) unnamed_addr #10 {
 switch.lookup:
   %i.a = load i64, ptr %0, align 8, !range !4, !alias.scope !9979, !noundef !5
-  %switch.idx.cast = trunc nuw i64 %i.a to i8
+  %switch.idx.cast = trunc nuw nsw i64 %i.a to i8
   ret i8 %switch.idx.cast
 }
 

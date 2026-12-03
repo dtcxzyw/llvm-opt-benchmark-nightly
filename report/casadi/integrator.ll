@@ -205,7 +205,7 @@ bb.ct:                                            ; preds = %bb.cs
   br i1 %or.cond.i575, label %_ZNK6casadi10Integrator10next_stopBExPKd.exit.thread, label %.preheader.i576
 
 .preheader.i576:                                  ; preds = %bb.ct
-  %i.ako = sub i64 0, %.fr.i574
+  %i.ako = sub nsw i64 0, %.fr.i574
   %.not.not24.i = icmp sgt i64 %.fr.i574, 0
   %smin.i = call i64 @llvm.smin.i64(i64 %i.akf, i64 0)
   %i.akp = add i64 %smin.i, -1                    ; 3 uses
@@ -608,7 +608,7 @@ bb.ct:                                            ; preds = %bb.cp, %_ZNSt6vecto
   br i1 %i.nm, label %.lr.ph1002, label %._crit_edge1003
 
 .lr.ph1002:                                       ; preds = %bb.ct
-  %i.nn = trunc nuw nsw i64 %.01381004 to i32
+  %i.nn = trunc nuw i64 %.01381004 to i32
   %i.no = getelementptr inbounds nuw [24 x i8], ptr %i.kw, i64 %.01381004 ; 3 uses
   %i.np = getelementptr inbounds nuw i8, ptr %i.no, i64 8 ; 3 uses
   %i.nq = getelementptr inbounds nuw i8, ptr %i.no, i64 16
@@ -1011,7 +1011,7 @@ bb.dz:                                            ; preds = %bb.dv, %_ZNSt6vecto
   br i1 %i.rc, label %.lr.ph1399, label %._crit_edge1400
 
 .lr.ph1399:                                       ; preds = %bb.dz
-  %i.rd = trunc nuw nsw i64 %.01911401 to i32
+  %i.rd = trunc nuw i64 %.01911401 to i32
   %i.re = getelementptr inbounds nuw [24 x i8], ptr %i.om, i64 %.01911401 ; 3 uses
   %i.rf = getelementptr inbounds nuw i8, ptr %i.re, i64 8 ; 3 uses
   %i.rg = getelementptr inbounds nuw i8, ptr %i.re, i64 16

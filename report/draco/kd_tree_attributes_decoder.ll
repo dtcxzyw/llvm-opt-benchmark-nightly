@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u
   store i32 %i.gv, ptr %i.bi, align 8, !tbaa !208
   store ptr %i.gq, ptr %i.bj, align 8, !tbaa !209
   %i.gw = load i32, ptr %i.gq, align 4, !tbaa !90
-  %i.gx = sub i32 32, %i.gv                       ; 2 uses
+  %i.gx = sub nsw i32 32, %i.gv                   ; 2 uses
   %i.gy = lshr i32 %i.gw, %i.gx
   %i.gz = sub i32 %i.gx, %i.gd
   %i.ha = lshr i32 %i.gu, %i.gz
@@ -608,7 +608,7 @@ bb.u:                                             ; preds = %bb.t
   store i32 %i.gy, ptr %i.bi, align 8, !tbaa !208
   store ptr %i.gt, ptr %i.bj, align 8, !tbaa !209
   %i.gz = load i32, ptr %i.gt, align 4, !tbaa !90
-  %i.ha = sub i32 32, %i.gy                       ; 2 uses
+  %i.ha = sub nsw i32 32, %i.gy                   ; 2 uses
   %i.hb = lshr i32 %i.gz, %i.ha
   %i.hc = sub i32 %i.ha, %i.gg
   %i.hd = lshr i32 %i.gx, %i.hc
@@ -1011,7 +1011,7 @@ bb.v:                                             ; preds = %bb.u
   store i32 %i.gu, ptr %i.bh, align 8, !tbaa !208
   store ptr %i.gp, ptr %i.bi, align 8, !tbaa !209
   %i.gv = load i32, ptr %i.gp, align 4, !tbaa !90
-  %i.gw = sub i32 32, %i.gu                       ; 2 uses
+  %i.gw = sub nsw i32 32, %i.gu                   ; 2 uses
   %i.gx = lshr i32 %i.gv, %i.gw
   %i.gy = sub i32 %i.gw, %i.gc
   %i.gz = lshr i32 %i.gt, %i.gy
@@ -1414,7 +1414,7 @@ bb.u:                                             ; preds = %bb.t
   store i32 %i.gx, ptr %i.bh, align 8, !tbaa !208
   store ptr %i.gs, ptr %i.bi, align 8, !tbaa !209
   %i.gy = load i32, ptr %i.gs, align 4, !tbaa !90
-  %i.gz = sub i32 32, %i.gx                       ; 2 uses
+  %i.gz = sub nsw i32 32, %i.gx                   ; 2 uses
   %i.ha = lshr i32 %i.gy, %i.gz
   %i.hb = sub i32 %i.gz, %i.gf
   %i.hc = lshr i32 %i.gw, %i.hb
@@ -1817,7 +1817,7 @@ bb.w:                                             ; preds = %bb.v
   store i32 %i.go, ptr %i.bg, align 8, !tbaa !208
   store ptr %i.gj, ptr %i.bh, align 8, !tbaa !209
   %i.gp = load i32, ptr %i.gj, align 4, !tbaa !90
-  %i.gq = sub i32 32, %i.go                       ; 2 uses
+  %i.gq = sub nsw i32 32, %i.go                   ; 2 uses
   %i.gr = lshr i32 %i.gp, %i.gq
   %i.gs = sub i32 %i.gq, %i.fw
   %i.gt = lshr i32 %i.gn, %i.gs
@@ -2220,7 +2220,7 @@ bb.v:                                             ; preds = %bb.u
   store i32 %i.gr, ptr %i.bg, align 8, !tbaa !208
   store ptr %i.gm, ptr %i.bh, align 8, !tbaa !209
   %i.gs = load i32, ptr %i.gm, align 4, !tbaa !90
-  %i.gt = sub i32 32, %i.gr                       ; 2 uses
+  %i.gt = sub nsw i32 32, %i.gr                   ; 2 uses
   %i.gu = lshr i32 %i.gs, %i.gt
   %i.gv = sub i32 %i.gt, %i.fz
   %i.gw = lshr i32 %i.gq, %i.gv
@@ -2623,7 +2623,7 @@ bb.w:                                             ; preds = %bb.v
   store i32 %i.go, ptr %i.bg, align 8, !tbaa !208
   store ptr %i.gj, ptr %i.bh, align 8, !tbaa !209
   %i.gp = load i32, ptr %i.gj, align 4, !tbaa !90
-  %i.gq = sub i32 32, %i.go                       ; 2 uses
+  %i.gq = sub nsw i32 32, %i.go                   ; 2 uses
   %i.gr = lshr i32 %i.gp, %i.gq
   %i.gs = sub i32 %i.gq, %i.fw
   %i.gt = lshr i32 %i.gn, %i.gs

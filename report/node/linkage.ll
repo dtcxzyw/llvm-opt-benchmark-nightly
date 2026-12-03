@@ -205,12 +205,12 @@ _ZN2v88internal16SignatureBuilderINS0_9SignatureINS0_15LinkageLocationEEES3_EC2E
   br i1 %i.f, label %bb.k, label %bb.l
 
 bb.c:                                             ; preds = %.lr.ph162, %bb.j
-  %.sroa.13.0159 = phi i64 [ 0, %.lr.ph162 ], [ %.sroa.13.2, %bb.j ] ; 9 uses
+  %.sroa.13.0159 = phi i64 [ 0, %.lr.ph162 ], [ %.sroa.13.2, %bb.j ] ; 10 uses
   %i.aq = icmp slt i64 %.sroa.13.0159, %i.ae
+  %6 = load ptr, ptr %1, align 8                  ; 7 uses
   br i1 %i.aq, label %bb.d, label %bb.g
 
 bb.d:                                             ; preds = %bb.c
-  %6 = load ptr, ptr %1, align 8                  ; 4 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %6, i64 72
   %i.as = load ptr, ptr %i.ar, align 8
   %i.at = getelementptr inbounds nuw i8, ptr %6, i64 4
@@ -256,20 +256,18 @@ bb.f:                                             ; preds = %bb.d
   br label %bb.j
 
 bb.g:                                             ; preds = %bb.c
-  %7 = trunc nuw nsw i64 %.sroa.13.0159 to i32    ; 2 uses
-  %8 = sub i32 %7, %i.c
-  %9 = load ptr, ptr %1, align 8                  ; 3 uses
-  %i.bl = getelementptr inbounds nuw i8, ptr %9, i64 8
+  %i.bl = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.bm = load i32, ptr %i.bl, align 8
   %i.bn = sext i32 %i.bm to i64
   %i.bo = icmp slt i64 %.sroa.13.0159, %i.bn
   br i1 %i.bo, label %bb.h, label %bb.i
 
 bb.h:                                             ; preds = %bb.g
-  %i.bp = getelementptr inbounds nuw i8, ptr %9, i64 72
+  %i.bp = getelementptr inbounds nuw i8, ptr %6, i64 72
   %i.bq = load ptr, ptr %i.bp, align 8
-  %i.br = getelementptr inbounds nuw i8, ptr %9, i64 4
+  %i.br = getelementptr inbounds nuw i8, ptr %6, i64 4
   %i.bs = load i32, ptr %i.br, align 4
+  %7 = trunc nuw nsw i64 %.sroa.13.0159 to i32
   %i.bt = add nsw i32 %i.bs, %7
   %i.bu = sext i32 %i.bt to i64
   %i.bv = getelementptr inbounds [2 x i8], ptr %i.bq, i64 %i.bu
@@ -280,7 +278,9 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g, %bb.h
   %.sroa.07.0 = phi i64 [ %i.bx, %bb.h ], [ 11033770983424, %bb.g ]
-  %i.by = shl i32 %8, 1
+  %8 = trunc i64 %.sroa.13.0159 to i32
+  %9 = sub i32 %8, %i.c
+  %i.by = shl i32 %9, 1
   %i.bz = or disjoint i32 %i.by, 1
   %.sroa.0.0.insert.ext.i = zext i32 %i.bz to i64
   %.sroa.0.0.insert.insert.i = or disjoint i64 %.sroa.07.0, %.sroa.0.0.insert.ext.i

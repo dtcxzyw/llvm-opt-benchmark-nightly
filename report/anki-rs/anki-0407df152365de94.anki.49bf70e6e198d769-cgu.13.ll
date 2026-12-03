@@ -205,7 +205,7 @@ bb.af:                                            ; preds = %bb.ae
   %i.cp = add nsw i64 %i.co, -24
   %switch.tableidx = select i1 %i.cn, i64 %i.cp, i64 -2 ; 2 uses
   %i.cq = icmp ult i64 %switch.tableidx, 7
-  %switch.maskindex = trunc i64 %switch.tableidx to i8
+  %switch.maskindex = trunc nsw i64 %switch.tableidx to i8
   %switch.shifted = lshr i8 111, %switch.maskindex
   %switch.lobit = trunc i8 %switch.shifted to i1
   %or.cond = select i1 %i.cq, i1 %switch.lobit, i1 false
@@ -608,10 +608,6 @@ bb.f:                                             ; preds = %bb.e
   %i.df = getelementptr inbounds nuw i8, ptr %i.aq, i64 24
   %i.dg = getelementptr inbounds nuw i8, ptr %i.an, i64 8 ; 4 uses
   %i.dh = getelementptr inbounds nuw i8, ptr %i.an, i64 16 ; 4 uses
-  %1 = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
-  %2 = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
-  %3 = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 360
   %i.di = getelementptr inbounds nuw i8, ptr %0, i64 560 ; 3 uses
   %i.dj = getelementptr inbounds nuw i8, ptr %0, i64 152
   %.sroa.5.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
@@ -651,6 +647,10 @@ bb.f:                                             ; preds = %bb.e
   %.sroa.54.32..sroa_idx.i = getelementptr inbounds nuw i8, ptr %.sroa.54.i, i64 7
   %.sroa.7536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.aj, i64 1
   %.sroa.9539.32..sroa_idx = getelementptr inbounds nuw i8, ptr %.sroa.9539, i64 7
+  %1 = getelementptr inbounds nuw i8, ptr %0, i64 200 ; 2 uses
+  %2 = getelementptr inbounds nuw i8, ptr %0, i64 88 ; 2 uses
+  %3 = getelementptr inbounds nuw i8, ptr %0, i64 96 ; 2 uses
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 360
   %i.dq = getelementptr inbounds nuw i8, ptr %i.aq, i64 16 ; 2 uses
   %i.dr = getelementptr inbounds nuw i8, ptr %i.bc, i64 24
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.bc, i64 1
@@ -1053,7 +1053,7 @@ bb.ny:                                            ; preds = %bb.ol
   store i64 %.sroa.5542.0.copyload, ptr %.sroa.715.0..sroa_idx.i, align 8, !alias.scope !1278
   store i64 %i.agr, ptr %.sroa.8.0..sroa_idx.i, align 8, !alias.scope !1278
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6531)
-  %5 = icmp eq i64 %i.ahk, 0
+  %5 = trunc nuw i64 %i.ahk to i1
   br label %bb.oo
 
 bb.nz:                                            ; preds = %bb.nx
@@ -1166,7 +1166,7 @@ bb.om:                                            ; preds = %bb.ol
   br label %.thread3451
 
 bb.on:                                            ; preds = %bb.oo
-  br i1 %or.cond8.not, label %bb.pu, label %bb.oq
+  br i1 %or.cond8.not, label %bb.oq, label %bb.pu
 
 bb.oo:                                            ; preds = %bb.ny, %.thread3439
   %i.ahq = phi i64 [ %i.agr, %bb.ny ], [ %i.afo, %.thread3439 ] ; 3 uses
@@ -1174,14 +1174,14 @@ bb.oo:                                            ; preds = %bb.ny, %.thread3439
   %.sroa.0208.23448 = phi i8 [ 1, %bb.ny ], [ 0, %.thread3439 ] ; 10 uses
   %.sroa.0162.06253446 = phi i64 [ %.sroa.0162.0.ph, %bb.ny ], [ %i.agf, %.thread3439 ]
   %.sroa.0239.06273444 = phi i8 [ %.sroa.0239.0.ph, %bb.ny ], [ 3, %.thread3439 ] ; 5 uses
-  %or.cond8.not = phi i1 [ %5, %bb.ny ], [ true, %.thread3439 ] ; 5 uses
+  %or.cond8.not = phi i1 [ %5, %bb.ny ], [ false, %.thread3439 ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.an)
   invoke void @"_ZN70_$LT$pulldown_cmark..strings..CowStr$u20$as$u20$core..clone..Clone$GT$5clone17hb70f454d1e0f2cc8E"(ptr noalias noundef nonnull sret([24 x i8]) align 8 captures(address) dereferenceable(24) %i.an, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) %.sroa.4.0..sroa_idx.i446)
           to label %bb.on unwind label %bb.op
 
 "_ZN4core3ptr52drop_in_place$LT$pulldown_cmark..strings..CowStr$GT$17hd41f98d1e7ed693aE.exit479": ; preds = %.loopexit.split-lp714.loopexit.split-lp, %bb.rt, %bb.rs, %.thread649, %bb.op
-  %.sroa.0212.1 = phi i1 [ true, %bb.op ], [ %or.cond8.not, %bb.rt ], [ %or.cond8.not, %.thread649 ], [ %or.cond8.not, %bb.rs ], [ true, %.loopexit.split-lp714.loopexit.split-lp ]
-  %.sroa.0211.1 = phi i1 [ true, %bb.op ], [ %.sroa.0211.3655, %bb.rt ], [ %.sroa.0211.3655, %.thread649 ], [ %.sroa.0211.3655, %bb.rs ], [ false, %.loopexit.split-lp714.loopexit.split-lp ]
+  %.sroa.0212.1 = phi i1 [ true, %bb.op ], [ %.sroa.0211.3655, %bb.rt ], [ %.sroa.0211.3655, %.thread649 ], [ %.sroa.0211.3655, %bb.rs ], [ true, %.loopexit.split-lp714.loopexit.split-lp ]
+  %.sroa.0211.1 = phi i1 [ true, %bb.op ], [ %or.cond8.not, %bb.rt ], [ %or.cond8.not, %.thread649 ], [ %or.cond8.not, %bb.rs ], [ false, %.loopexit.split-lp714.loopexit.split-lp ]
   %.pn370 = phi { ptr, i32 } [ %i.ahs, %bb.op ], [ %.pn656, %bb.rt ], [ %.pn656, %.thread649 ], [ %.pn656, %bb.rs ], [ %lpad.loopexit.split-lp5945, %.loopexit.split-lp714.loopexit.split-lp ] ; 9 uses
   switch i64 %i.ahr, label %bb.rx [
     i64 2, label %"_ZN4core3ptr52drop_in_place$LT$pulldown_cmark..strings..CowStr$GT$17hd41f98d1e7ed693aE.exit485"
