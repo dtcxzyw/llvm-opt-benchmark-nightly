@@ -205,10 +205,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit30:          ; preds = %bb.x, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i28
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #43
   %i.ba = load i64, ptr %i.a, align 8, !tbaa !171
-  %i.bb = shl i64 %i.ba, 1
-  %i.bc = or disjoint i64 %i.bb, 1                ; 3 uses
+  %i.bb = shl i64 %i.ba, 1                        ; 2 uses
+  %i.bc = or disjoint i64 %i.bb, 1                ; 2 uses
   store i64 %i.bc, ptr %i.a, align 8, !tbaa !171
-  %i.bd = icmp ult i64 %i.bc, 140737488355327
+  %i.bd = icmp ult i64 %i.bb, 140737488355326
   br i1 %i.bd, label %_ZN7testing8internal8EqHelper7CompareImmTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit, label %bb.z, !llvm.loop !9955
 
 bb.z:                                             ; preds = %_ZN7testing15AssertionResultD2Ev.exit30
@@ -508,10 +508,10 @@ _ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEP
 _ZN7testing15AssertionResultD2Ev.exit30:          ; preds = %bb.x, %_ZNKSt14default_deleteINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEclEPS5_.exit.i.i28
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #43
   %i.ba = load i64, ptr %i.a, align 8, !tbaa !171
-  %i.bb = shl i64 %i.ba, 1
-  %i.bc = or disjoint i64 %i.bb, 1                ; 3 uses
+  %i.bb = shl i64 %i.ba, 1                        ; 2 uses
+  %i.bc = or disjoint i64 %i.bb, 1                ; 2 uses
   store i64 %i.bc, ptr %i.a, align 8, !tbaa !171
-  %i.bd = icmp ult i64 %i.bc, 140737488355327
+  %i.bd = icmp ult i64 %i.bb, 140737488355326
   br i1 %i.bd, label %_ZN7testing8internal8EqHelper7CompareImmTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit, label %bb.z, !llvm.loop !9961
 
 bb.z:                                             ; preds = %_ZN7testing15AssertionResultD2Ev.exit30
@@ -914,7 +914,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i194 = phi i64 [ %.val.i194278, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 6 uses
   %.039255 = phi i64 [ %i.bi, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039255 to i32
+  %i.q = trunc i64 %.039255 to i32
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i194, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -1317,7 +1317,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph262:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit158
   %.0260 = phi i64 [ %i.jy, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.dt = trunc nsw i64 %.0260 to i32             ; 2 uses
+  %i.dt = trunc i64 %.0260 to i32                 ; 2 uses
   %.val.i = load i64, ptr %9, align 8             ; 6 uses
   %i.du = and i64 %.val.i, 254
   %i.dv = icmp eq i64 %i.du, 0
@@ -1720,7 +1720,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i194 = phi i64 [ %.val.i194278, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb0EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 6 uses
   %.039255 = phi i64 [ %i.bi, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb0EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039255 to i32
+  %i.q = trunc i64 %.039255 to i32
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i194, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -2123,7 +2123,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph262:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit158
   %.0260 = phi i64 [ %i.jy, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.dt = trunc nsw i64 %.0260 to i32             ; 2 uses
+  %i.dt = trunc i64 %.0260 to i32                 ; 2 uses
   %.val.i = load i64, ptr %9, align 8             ; 6 uses
   %i.du = and i64 %.val.i, 254
   %i.dv = icmp eq i64 %i.du, 0
@@ -2526,7 +2526,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bs
   %.val.i183 = phi i64 [ %.val.i183263, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 7 uses
   %.039242 = phi i64 [ %i.bh, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.o = trunc nsw i64 %.039242 to i32
+  %i.o = trunc i64 %.039242 to i32
   store i32 %i.o, ptr %i.a, align 4, !tbaa !193
   %i.p = and i64 %.val.i183, 254
   %i.q = icmp eq i64 %i.p, 0
@@ -2929,7 +2929,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i183 = phi i64 [ %.val.i183260, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 8 uses
   %.039239 = phi i64 [ %i.bn, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.r = trunc nsw i64 %.039239 to i32
+  %i.r = trunc i64 %.039239 to i32
   store i32 %i.r, ptr %i.a, align 4, !tbaa !193
   %i.s = and i64 %.val.i183, 254
   %i.t = icmp eq i64 %i.s, 0
@@ -2948,7 +2948,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i8, ptr %i.e, align 8, !tbaa !166, !noalias !14509
-  %i.w = trunc nsw i64 %.039239 to i8
+  %i.w = trunc i64 %.039239 to i8
   %i.x = icmp eq i8 %.val8.i.i.i, %i.w
   br i1 %i.x, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit, label %bb.e
 
@@ -2984,7 +2984,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.val5.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !14510 ; 2 uses
   %i.am = insertelement <16 x i8> poison, i8 %i.al, i64 0
   %i.an = shufflevector <16 x i8> %i.am, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.ao = trunc nsw i64 %.039239 to i8
+  %i.ao = trunc i64 %.039239 to i8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -3346,10 +3346,10 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
   br i1 %.not247, label %.critedge68, label %.lr.ph244
 
 .lr.ph244:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
-  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 6 uses
+  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.ea = trunc nsw i64 %.0242 to i32
-  %i.eb = trunc nsw i64 %.0242 to i8              ; 3 uses
+  %i.ea = trunc i64 %.0242 to i32                 ; 2 uses
+  %i.eb = trunc i64 %.0242 to i8                  ; 3 uses
   %.val.i = load i64, ptr %9, align 8             ; 7 uses
   %i.ec = and i64 %.val.i, 254
   %i.ed = icmp eq i64 %i.ec, 0
@@ -3668,8 +3668,8 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   store i32 %i.ea, ptr %i.d, align 4, !tbaa !193
   %i.im = load i8, ptr %.pn.i131, align 1, !tbaa !166, !noalias !14515
-  %21 = sext i8 %i.im to i64
-  %i.in = icmp eq i64 %.0242, %21
+  %21 = sext i8 %i.im to i32
+  %i.in = icmp eq i32 %i.ea, %21
   br i1 %i.in, label %bb.bb, label %bb.bc
 
 bb.bb:                                            ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb1ELb1EEEJEE10find_largeIaEENS6_8iteratorERKam.exit.i126
@@ -4072,7 +4072,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i183 = phi i64 [ %.val.i183260, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb0ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 8 uses
   %.039239 = phi i64 [ %i.bn, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb0ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.r = trunc nsw i64 %.039239 to i32
+  %i.r = trunc i64 %.039239 to i32
   store i32 %i.r, ptr %i.a, align 4, !tbaa !193
   %i.s = and i64 %.val.i183, 254
   %i.t = icmp eq i64 %i.s, 0
@@ -4091,7 +4091,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i8, ptr %i.e, align 8, !tbaa !166, !noalias !14553
-  %i.w = trunc nsw i64 %.039239 to i8
+  %i.w = trunc i64 %.039239 to i8
   %i.x = icmp eq i8 %.val8.i.i.i, %i.w
   br i1 %i.x, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb0ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit, label %bb.e
 
@@ -4127,7 +4127,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.val5.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !14554 ; 2 uses
   %i.am = insertelement <16 x i8> poison, i8 %i.al, i64 0
   %i.an = shufflevector <16 x i8> %i.am, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.ao = trunc nsw i64 %.039239 to i8
+  %i.ao = trunc i64 %.039239 to i8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -4489,10 +4489,10 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
   br i1 %.not247, label %.critedge68, label %.lr.ph244
 
 .lr.ph244:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
-  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 6 uses
+  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.ea = trunc nsw i64 %.0242 to i32
-  %i.eb = trunc nsw i64 %.0242 to i8              ; 3 uses
+  %i.ea = trunc i64 %.0242 to i32                 ; 2 uses
+  %i.eb = trunc i64 %.0242 to i8                  ; 3 uses
   %.val.i = load i64, ptr %9, align 8             ; 7 uses
   %i.ec = and i64 %.val.i, 254
   %i.ed = icmp eq i64 %i.ec, 0
@@ -4811,8 +4811,8 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   store i32 %i.ea, ptr %i.d, align 4, !tbaa !193
   %i.im = load i8, ptr %.pn.i131, align 1, !tbaa !166, !noalias !14559
-  %21 = sext i8 %i.im to i64
-  %i.in = icmp eq i64 %.0242, %21
+  %21 = sext i8 %i.im to i32
+  %i.in = icmp eq i32 %i.ea, %21
   br i1 %i.in, label %bb.bb, label %bb.bc
 
 bb.bb:                                            ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb0ELb1EEEJEE10find_largeIaEENS6_8iteratorERKam.exit.i126
@@ -5215,7 +5215,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i183 = phi i64 [ %.val.i183260, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 8 uses
   %.039239 = phi i64 [ %i.bn, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.r = trunc nsw i64 %.039239 to i32
+  %i.r = trunc i64 %.039239 to i32
   store i32 %i.r, ptr %i.a, align 4, !tbaa !193
   %i.s = and i64 %.val.i183, 254
   %i.t = icmp eq i64 %i.s, 0
@@ -5234,7 +5234,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i16, ptr %i.e, align 8, !tbaa !609, !noalias !14597
-  %i.w = trunc nsw i64 %.039239 to i16
+  %i.w = trunc i64 %.039239 to i16
   %i.x = icmp eq i16 %.val8.i.i.i, %i.w
   br i1 %i.x, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb1ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit, label %bb.e
 
@@ -5270,7 +5270,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.val5.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !14598 ; 2 uses
   %i.am = insertelement <16 x i8> poison, i8 %i.al, i64 0
   %i.an = shufflevector <16 x i8> %i.am, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.ao = trunc nsw i64 %.039239 to i16
+  %i.ao = trunc i64 %.039239 to i16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -5632,10 +5632,10 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
   br i1 %.not247, label %.critedge68, label %.lr.ph244
 
 .lr.ph244:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
-  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 6 uses
+  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.ea = trunc nsw i64 %.0242 to i32
-  %i.eb = trunc nsw i64 %.0242 to i16             ; 3 uses
+  %i.ea = trunc i64 %.0242 to i32                 ; 2 uses
+  %i.eb = trunc i64 %.0242 to i16                 ; 3 uses
   %.val.i = load i64, ptr %9, align 8             ; 7 uses
   %i.ec = and i64 %.val.i, 254
   %i.ed = icmp eq i64 %i.ec, 0
@@ -5954,8 +5954,8 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   store i32 %i.ea, ptr %i.d, align 4, !tbaa !193
   %i.im = load i16, ptr %.pn.i131, align 2, !tbaa !609, !noalias !14603
-  %21 = sext i16 %i.im to i64
-  %i.in = icmp eq i64 %.0242, %21
+  %21 = sext i16 %i.im to i32
+  %i.in = icmp eq i32 %i.ea, %21
   br i1 %i.in, label %bb.bb, label %bb.bc
 
 bb.bb:                                            ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb1ELb1EEEJEE10find_largeIsEENS6_8iteratorERKsm.exit.i126
@@ -6358,7 +6358,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i183 = phi i64 [ %.val.i183260, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb0ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 8 uses
   %.039239 = phi i64 [ %i.bn, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb0ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.r = trunc nsw i64 %.039239 to i32
+  %i.r = trunc i64 %.039239 to i32
   store i32 %i.r, ptr %i.a, align 4, !tbaa !193
   %i.s = and i64 %.val.i183, 254
   %i.t = icmp eq i64 %i.s, 0
@@ -6377,7 +6377,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i16, ptr %i.e, align 8, !tbaa !609, !noalias !14641
-  %i.w = trunc nsw i64 %.039239 to i16
+  %i.w = trunc i64 %.039239 to i16
   %i.x = icmp eq i16 %.val8.i.i.i, %i.w
   br i1 %i.x, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb0ELb1EEEJEE6insertIiLi0EEESt4pairINS6_8iteratorEbEOT_.exit, label %bb.e
 
@@ -6413,7 +6413,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.val5.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !14642 ; 2 uses
   %i.am = insertelement <16 x i8> poison, i8 %i.al, i64 0
   %i.an = shufflevector <16 x i8> %i.am, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.ao = trunc nsw i64 %.039239 to i16
+  %i.ao = trunc i64 %.039239 to i16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -6775,10 +6775,10 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
   br i1 %.not247, label %.critedge68, label %.lr.ph244
 
 .lr.ph244:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
-  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 6 uses
+  %.0242 = phi i64 [ %i.kj, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.ea = trunc nsw i64 %.0242 to i32
-  %i.eb = trunc nsw i64 %.0242 to i16             ; 3 uses
+  %i.ea = trunc i64 %.0242 to i32                 ; 2 uses
+  %i.eb = trunc i64 %.0242 to i16                 ; 3 uses
   %.val.i = load i64, ptr %9, align 8             ; 7 uses
   %i.ec = and i64 %.val.i, 254
   %i.ed = icmp eq i64 %i.ec, 0
@@ -7097,8 +7097,8 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   store i32 %i.ea, ptr %i.d, align 4, !tbaa !193
   %i.im = load i16, ptr %.pn.i131, align 2, !tbaa !609, !noalias !14647
-  %21 = sext i16 %i.im to i64
-  %i.in = icmp eq i64 %.0242, %21
+  %21 = sext i16 %i.im to i32
+  %i.in = icmp eq i32 %i.ea, %21
   br i1 %i.in, label %bb.bb, label %bb.bc
 
 bb.bb:                                            ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb0ELb1EEEJEE10find_largeIsEENS6_8iteratorERKsm.exit.i126
@@ -7501,7 +7501,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bu
   %.val.i183 = phi i64 [ %.val.i183249, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi16EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 7 uses
   %.039228 = phi i64 [ %i.bi, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi16EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.p = trunc nsw i64 %.039228 to i32
+  %i.p = trunc i64 %.039228 to i32
   store i32 %i.p, ptr %i.a, align 4, !tbaa !193
   %i.q = and i64 %.val.i183, 254
   %i.r = icmp eq i64 %i.q, 0
@@ -7904,7 +7904,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph233:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
   %.0230 = phi i64 [ %i.jh, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.dv = trunc nsw i64 %.0230 to i32
+  %i.dv = trunc i64 %.0230 to i32
   %.val.i = load i64, ptr %7, align 8             ; 6 uses
   %i.dw = and i64 %.val.i, 254
   %i.dx = icmp eq i64 %i.dw, 0
@@ -8307,7 +8307,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bu
   %.val.i = phi i64 [ %.val.i248, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi16EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 7 uses
   %.039227 = phi i64 [ %i.bi, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi16EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.p = trunc nsw i64 %.039227 to i32
+  %i.p = trunc i64 %.039227 to i32
   store i32 %i.p, ptr %i.a, align 4, !tbaa !193
   %i.q = and i64 %.val.i, 254
   %i.r = icmp eq i64 %i.q, 0
@@ -8710,7 +8710,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph232:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
   %.0229 = phi i64 [ %i.jh, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.dv = trunc nsw i64 %.0229 to i32
+  %i.dv = trunc i64 %.0229 to i32
   %.val8.i = load i64, ptr %7, align 8            ; 6 uses
   %i.dw = and i64 %.val8.i, 254
   %i.dx = icmp eq i64 %i.dw, 0
@@ -9113,7 +9113,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i = phi i64 [ %.val.i267, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 6 uses
   %.039245 = phi i64 [ %i.bi, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039245 to i32
+  %i.q = trunc i64 %.039245 to i32
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -9516,7 +9516,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph251:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit160
   %.0249 = phi i64 [ %i.jy, %_ZN7testing15AssertionResultD2Ev.exit160 ], [ 0, %bb.ah ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.dt = trunc nsw i64 %.0249 to i32             ; 2 uses
+  %i.dt = trunc i64 %.0249 to i32                 ; 2 uses
   %.val7.i = load i64, ptr %9, align 8            ; 6 uses
   %i.du = and i64 %.val7.i, 254
   %i.dv = icmp eq i64 %i.du, 0
@@ -9919,7 +9919,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i = phi i64 [ %.val.i267, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 6 uses
   %.039245 = phi i64 [ %i.bi, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039245 to i32
+  %i.q = trunc i64 %.039245 to i32
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -10322,7 +10322,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph251:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit160
   %.0249 = phi i64 [ %i.jy, %_ZN7testing15AssertionResultD2Ev.exit160 ], [ 0, %bb.ah ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.dt = trunc nsw i64 %.0249 to i32             ; 2 uses
+  %i.dt = trunc i64 %.0249 to i32                 ; 2 uses
   %.val7.i = load i64, ptr %9, align 8            ; 6 uses
   %i.du = and i64 %.val7.i, 254
   %i.dv = icmp eq i64 %i.du, 0
@@ -10725,7 +10725,7 @@ bb.b:                                             ; preds = %.preheader, %bb.cc
   %.val.i194 = phi i64 [ %.val.i194275, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIhLb0ELb0EEEJNS0_13hash_internal4HashIhEESt8equal_toIhENS1_21MinimumAlignmentAllocIhEEEE6insertIiLi0EEESt4pairINSD_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 7 uses
   %.039252 = phi i64 [ %i.bl, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIhLb0ELb0EEEJNS0_13hash_internal4HashIhEESt8equal_toIhENS1_21MinimumAlignmentAllocIhEEEE6insertIiLi0EEESt4pairINSD_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039252 to i32
+  %i.q = trunc i64 %.039252 to i32
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i194, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -10740,7 +10740,7 @@ bb.c:                                             ; preds = %.lr.ph
 bb.d:                                             ; preds = %bb.c
   %.val3.i.i200 = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !14914
   %.val5.i.i = load i8, ptr %.val3.i.i200, align 1, !tbaa !166, !noalias !14914
-  %i.u = trunc nsw i64 %.039252 to i8
+  %i.u = trunc i64 %.039252 to i8
   %i.v = icmp eq i8 %.val5.i.i, %i.u
   br i1 %i.v, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIhLb0ELb0EEEJNS0_13hash_internal4HashIhEESt8equal_toIhENS1_21MinimumAlignmentAllocIhEEEE6insertIiLi0EEESt4pairINSD_8iteratorEbEOT_.exit, label %bb.e
 
@@ -10775,7 +10775,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.val3.i4.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !14915 ; 2 uses
   %i.ak = insertelement <16 x i8> poison, i8 %i.aj, i64 0
   %i.al = shufflevector <16 x i8> %i.ak, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.am = trunc nsw i64 %.039252 to i8
+  %i.am = trunc i64 %.039252 to i8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -11131,10 +11131,10 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
   br i1 %.not262, label %.critedge68, label %.lr.ph259
 
 .lr.ph259:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit158
-  %.0257 = phi i64 [ %i.kf, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 6 uses
+  %.0257 = phi i64 [ %i.kf, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.dw = trunc nsw i64 %.0257 to i32
-  %i.dx = trunc nsw i64 %.0257 to i8              ; 3 uses
+  %i.dw = trunc i64 %.0257 to i32                 ; 2 uses
+  %i.dx = trunc i64 %.0257 to i8                  ; 3 uses
   %.val.i = load i64, ptr %9, align 8             ; 7 uses
   %i.dy = and i64 %.val.i, 254
   %i.dz = icmp eq i64 %i.dy, 0
@@ -11453,8 +11453,8 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   call void @llvm.lifetime.start.p0(ptr nonnull %i.d) #43
   store i32 %i.dw, ptr %i.d, align 4, !tbaa !193
   %i.ii = load i8, ptr %.pn.i131, align 1, !tbaa !166, !noalias !14920
-  %21 = zext i8 %i.ii to i64
-  %i.ij = icmp eq i64 %.0257, %21
+  %21 = zext i8 %i.ii to i32
+  %i.ij = icmp eq i32 %i.dw, %21
   br i1 %i.ij, label %bb.bb, label %bb.bc
 
 bb.bb:                                            ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIhLb0ELb0EEEJNS0_13hash_internal4HashIhEESt8equal_toIhENS1_21MinimumAlignmentAllocIhEEEE10find_largeIhEENSD_8iteratorERKhm.exit.i126
@@ -11857,7 +11857,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i194 = phi i64 [ %.val.i194279, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_11CustomAllocIlEEEE6insertIiLi0EEESt4pairINSD_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 6 uses
   %.039256 = phi i64 [ %i.bi, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_11CustomAllocIlEEEE6insertIiLi0EEESt4pairINSD_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039256 to i32
+  %i.q = trunc i64 %.039256 to i32
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i194, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -12260,7 +12260,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph263:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit158
   %.0261 = phi i64 [ %i.jy, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.dt = trunc nsw i64 %.0261 to i32             ; 2 uses
+  %i.dt = trunc i64 %.0261 to i32                 ; 2 uses
   %.val.i = load i64, ptr %9, align 8             ; 6 uses
   %i.du = and i64 %.val.i, 254
   %i.dv = icmp eq i64 %i.du, 0
@@ -12663,7 +12663,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ce
   %.val.i177 = phi i64 [ %.val.i177278, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE6insertIiLi0EEESt4pairINSD_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 6 uses
   %.039255 = phi i64 [ %i.bu, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEE6insertIiLi0EEESt4pairINSD_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.ac = trunc nsw i64 %.039255 to i32
+  %i.ac = trunc i64 %.039255 to i32
   store i32 %i.ac, ptr %i.a, align 4, !tbaa !193
   %i.ad = and i64 %.val.i177, 254
   %i.ae = icmp eq i64 %i.ad, 0
@@ -13066,7 +13066,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph262:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit159
   %.0260 = phi i64 [ %i.kk, %_ZN7testing15AssertionResultD2Ev.exit159 ], [ 0, %bb.ah ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #43
-  %i.ef = trunc nsw i64 %.0260 to i32             ; 2 uses
+  %i.ef = trunc i64 %.0260 to i32                 ; 2 uses
   %.val.i = load i64, ptr %11, align 8            ; 6 uses
   %i.eg = and i64 %.val.i, 254
   %i.eh = icmp eq i64 %i.eg, 0
@@ -13469,7 +13469,7 @@ bb.b:                                             ; preds = %.preheader, %bb.ca
   %.val.i194 = phi i64 [ %.val.i194279, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJNS3_11BadFastHashESt8equal_toIlESaIiEEE6insertIiLi0EEESt4pairINSA_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 6 uses
   %.039256 = phi i64 [ %i.ay, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb0EEEJNS3_11BadFastHashESt8equal_toIlESaIiEEE6insertIiLi0EEESt4pairINSA_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039256 to i32
+  %i.q = trunc i64 %.039256 to i32
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i194, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -13863,7 +13863,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph263:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit158
   %.0261 = phi i64 [ %i.iu, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %13) #43
-  %i.dj = trunc nsw i64 %.0261 to i32             ; 2 uses
+  %i.dj = trunc i64 %.0261 to i32                 ; 2 uses
   %.val.i = load i64, ptr %9, align 8             ; 6 uses
   %i.dk = and i64 %.val.i, 254
   %i.dl = icmp eq i64 %i.dk, 0
@@ -14266,7 +14266,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bw
   %.val.i181 = phi i64 [ %.val.i181245, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi2EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 8 uses
   %.039224 = phi i64 [ %i.bl, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi2EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.p = trunc nsw i64 %.039224 to i32
+  %i.p = trunc i64 %.039224 to i32
   store i32 %i.p, ptr %i.a, align 4, !tbaa !193
   %i.q = and i64 %.val.i181, 254
   %i.r = icmp eq i64 %i.q, 0
@@ -14285,7 +14285,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i16, ptr %i.e, align 8, !noalias !15153
-  %i.u = trunc nsw i64 %.039224 to i16
+  %i.u = trunc i64 %.039224 to i16
   %i.v = icmp eq i16 %.val8.i.i.i, %i.u
   br i1 %i.v, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi2EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit, label %bb.e
 
@@ -14321,7 +14321,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.val8.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !15154 ; 2 uses
   %i.ak = insertelement <16 x i8> poison, i8 %i.aj, i64 0
   %i.al = shufflevector <16 x i8> %i.ak, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.am = trunc nsw i64 %.039224 to i16
+  %i.am = trunc i64 %.039224 to i16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -14685,8 +14685,8 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph229:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit155
   %.0227 = phi i64 [ %i.jp, %_ZN7testing15AssertionResultD2Ev.exit155 ], [ 0, %bb.ah ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.dy = trunc nsw i64 %.0227 to i32
-  %i.dz = trunc nsw i64 %.0227 to i16             ; 3 uses
+  %i.dy = trunc i64 %.0227 to i32
+  %i.dz = trunc i64 %.0227 to i16                 ; 3 uses
   %.val.i = load i64, ptr %7, align 8             ; 7 uses
   %i.ea = and i64 %.val.i, 254
   %i.eb = icmp eq i64 %i.ea, 0
@@ -15089,7 +15089,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bw
   %.val.i = phi i64 [ %.val.i244, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi2EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 8 uses
   %.039223 = phi i64 [ %i.bl, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi2EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.p = trunc nsw i64 %.039223 to i32
+  %i.p = trunc i64 %.039223 to i32
   store i32 %i.p, ptr %i.a, align 4, !tbaa !193
   %i.q = and i64 %.val.i, 254
   %i.r = icmp eq i64 %i.q, 0
@@ -15108,7 +15108,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i16, ptr %i.e, align 8, !noalias !15189
-  %i.u = trunc nsw i64 %.039223 to i16
+  %i.u = trunc i64 %.039223 to i16
   %i.v = icmp eq i16 %.val8.i.i.i, %i.u
   br i1 %i.v, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi2EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit, label %bb.e
 
@@ -15144,7 +15144,7 @@ bb.f:                                             ; preds = %.lr.ph
   %.val8.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !15190 ; 2 uses
   %i.ak = insertelement <16 x i8> poison, i8 %i.aj, i64 0
   %i.al = shufflevector <16 x i8> %i.ak, <16 x i8> poison, <16 x i32> zeroinitializer
-  %i.am = trunc nsw i64 %.039223 to i16
+  %i.am = trunc i64 %.039223 to i16
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -15508,8 +15508,8 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph228:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit155
   %.0226 = phi i64 [ %i.jp, %_ZN7testing15AssertionResultD2Ev.exit155 ], [ 0, %bb.ah ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.dy = trunc nsw i64 %.0226 to i32
-  %i.dz = trunc nsw i64 %.0226 to i16             ; 3 uses
+  %i.dy = trunc i64 %.0226 to i32
+  %i.dz = trunc i64 %.0226 to i16                 ; 3 uses
   %.val7.i = load i64, ptr %7, align 8            ; 7 uses
   %i.ea = and i64 %.val7.i, 254
   %i.eb = icmp eq i64 %i.ea, 0
@@ -15912,7 +15912,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bo
 .lr.ph:                                           ; preds = %bb.b, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi7EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit
   %.039247 = phi i64 [ %i.ab, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi7EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.r = trunc nsw i64 %.039247 to i32
+  %i.r = trunc i64 %.039247 to i32
   store i32 %i.r, ptr %i.a, align 4, !tbaa !193
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #43
   call void @llvm.experimental.noalias.scope.decl(metadata !15292)
@@ -16241,7 +16241,7 @@ bb.ab:                                            ; preds = %_ZN7testing15Assert
 .lr.ph251:                                        ; preds = %bb.ab, %_ZN7testing15AssertionResultD2Ev.exit152
   %.0249 = phi i64 [ %i.jp, %_ZN7testing15AssertionResultD2Ev.exit152 ], [ 0, %bb.ab ] ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.co = trunc nsw i64 %.0249 to i32
+  %i.co = trunc i64 %.0249 to i32
   %i.cp = lshr i64 %.0249, 24                     ; 3 uses
   %i.cq = lshr i64 %.0249, 32                     ; 3 uses
   %i.cr = lshr i64 %.0249, 40                     ; 3 uses
@@ -16644,7 +16644,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bo
 .lr.ph:                                           ; preds = %bb.b, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi7EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit
   %.039247 = phi i64 [ %i.ab, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueIhLi7EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.r = trunc nsw i64 %.039247 to i32
+  %i.r = trunc i64 %.039247 to i32
   store i32 %i.r, ptr %i.a, align 4, !tbaa !193
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #43
   call void @llvm.experimental.noalias.scope.decl(metadata !15323)
@@ -16973,7 +16973,7 @@ bb.ab:                                            ; preds = %_ZN7testing15Assert
 .lr.ph251:                                        ; preds = %bb.ab, %_ZN7testing15AssertionResultD2Ev.exit152
   %.0249 = phi i64 [ %i.jp, %_ZN7testing15AssertionResultD2Ev.exit152 ], [ 0, %bb.ab ] ; 9 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.co = trunc nsw i64 %.0249 to i32
+  %i.co = trunc i64 %.0249 to i32
   %i.cp = lshr i64 %.0249, 24                     ; 3 uses
   %i.cq = lshr i64 %.0249, 32                     ; 3 uses
   %i.cr = lshr i64 %.0249, 40                     ; 3 uses
@@ -17376,7 +17376,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bu
   %.val.i184 = phi i64 [ %.val.i184266, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi3EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 7 uses
   %.039246 = phi i64 [ %i.bu, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi3EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039246 to i32
+  %i.q = trunc i64 %.039246 to i32                ; 5 uses
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i184, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -17394,11 +17394,18 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i16, ptr %i.e, align 8, !tbaa !609, !noalias !15362
   %.val9.i.i.i = load i32, ptr %i.g, align 2, !noalias !15362
+  %19 = lshr i32 %i.q, 16
+  %isneg.i.i.i.i.i.i.i = icmp slt i32 %i.q, 0
+  %.sroa.4.4.insert.ext.i.i.i.i.i.i.i = select i1 %isneg.i.i.i.i.i.i.i, i32 -65536, i32 0
+  %.sroa.4.4.insert.insert.i.i.i.i.i.i.i = or disjoint i32 %.sroa.4.4.insert.ext.i.i.i.i.i.i.i, %19
   %i.u = zext i32 %.val9.i.i.i to i64
   %i.v = shl nuw nsw i64 %i.u, 16
-  %i.w = zext i16 %.val8.i.i.i to i64
-  %i.x = or disjoint i64 %i.v, %i.w
-  %i.y = icmp eq i64 %i.x, %.039246
+  %20 = zext i16 %.val8.i.i.i to i64
+  %21 = or disjoint i64 %i.v, %20
+  %i.w = zext i32 %.sroa.4.4.insert.insert.i.i.i.i.i.i.i to i64
+  %22 = shl nuw nsw i64 %i.w, 16
+  %i.x = or disjoint i64 %22, %.039246
+  %i.y = icmp eq i64 %21, %i.x
   br i1 %i.y, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi3EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -17421,7 +17428,10 @@ bb.f:                                             ; preds = %.lr.ph
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i.i, i32 0, i32 1, i32 1), !noalias !15363
   %i.ac = lshr i64 %.val.i184, 8
   %i.ad = and i64 %i.ac, 255
-  %i.ae = xor i64 %i.ad, %.039246
+  %isneg.i.i.i.i = icmp slt i32 %i.q, 0           ; 2 uses
+  %.mask.i.i.i.i = select i1 %isneg.i.i.i.i, i64 281470681743360, i64 0
+  %.sroa.0.0.insert.insert.i.i.i.i = or disjoint i64 %.039246, %.mask.i.i.i.i
+  %i.ae = xor i64 %i.ad, %.sroa.0.0.insert.insert.i.i.i.i
   %i.af = zext nneg i64 %i.ae to i128
   %i.ag = mul nuw nsw i128 %i.af, 8779197792823184629 ; 2 uses
   %i.ah = lshr i128 %i.ag, 64
@@ -17433,6 +17443,12 @@ bb.f:                                             ; preds = %.lr.ph
   %.val8.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !15363 ; 2 uses
   %i.an = insertelement <16 x i8> poison, i8 %i.am, i64 0
   %i.ao = shufflevector <16 x i8> %i.an, <16 x i8> poison, <16 x i32> zeroinitializer
+  %23 = lshr i32 %i.q, 16
+  %.sroa.4.4.insert.ext.i.i.i.i.i.i = select i1 %isneg.i.i.i.i, i32 -65536, i32 0
+  %.sroa.4.4.insert.insert.i.i.i.i.i.i = or disjoint i32 %.sroa.4.4.insert.ext.i.i.i.i.i.i, %23
+  %24 = zext i32 %.sroa.4.4.insert.insert.i.i.i.i.i.i to i64
+  %25 = shl nuw nsw i64 %24, 16
+  %26 = or disjoint i64 %25, %.039246
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -17464,7 +17480,7 @@ bb.g:                                             ; preds = %bb.i, %bb.f
   %i.bd = shl nuw nsw i64 %i.bc, 16
   %i.be = zext i16 %.val3.i.i to i64
   %i.bf = or disjoint i64 %i.bd, %i.be
-  %i.bg = icmp eq i64 %i.bf, %.039246
+  %i.bg = icmp eq i64 %i.bf, %26
   br i1 %i.bg, label %.noexc, label %.critedge.i.i.i, !prof !246
 
 .critedge.i.i.i:                                  ; preds = %.lr.ph.i.i185
@@ -17805,7 +17821,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph250:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit158
   %.0248 = phi i64 [ %i.km, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.eh = trunc nsw i64 %.0248 to i32
+  %i.eh = trunc i64 %.0248 to i32
   %i.ei = lshr i64 %.0248, 16                     ; 3 uses
   %i.ej = lshr i64 %.0248, 32                     ; 3 uses
   %.val.i = load i64, ptr %7, align 8             ; 6 uses
@@ -18208,7 +18224,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bu
   %.val.i = phi i64 [ %.val.i265, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi3EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 7 uses
   %.039245 = phi i64 [ %i.bu, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi3EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.q = trunc nsw i64 %.039245 to i32
+  %i.q = trunc i64 %.039245 to i32                ; 5 uses
   store i32 %i.q, ptr %i.a, align 4, !tbaa !193
   %i.r = and i64 %.val.i, 254
   %i.s = icmp eq i64 %i.r, 0
@@ -18226,11 +18242,18 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i16, ptr %i.e, align 8, !tbaa !609, !noalias !15398
   %.val9.i.i.i = load i32, ptr %i.g, align 2, !noalias !15398
+  %19 = lshr i32 %i.q, 16
+  %isneg.i.i.i.i.i.i.i = icmp slt i32 %i.q, 0
+  %.sroa.4.4.insert.ext.i.i.i.i.i.i.i = select i1 %isneg.i.i.i.i.i.i.i, i32 -65536, i32 0
+  %.sroa.4.4.insert.insert.i.i.i.i.i.i.i = or disjoint i32 %.sroa.4.4.insert.ext.i.i.i.i.i.i.i, %19
   %i.u = zext i32 %.val9.i.i.i to i64
   %i.v = shl nuw nsw i64 %i.u, 16
-  %i.w = zext i16 %.val8.i.i.i to i64
-  %i.x = or disjoint i64 %i.v, %i.w
-  %i.y = icmp eq i64 %i.x, %.039245
+  %20 = zext i16 %.val8.i.i.i to i64
+  %21 = or disjoint i64 %i.v, %20
+  %i.w = zext i32 %.sroa.4.4.insert.insert.i.i.i.i.i.i.i to i64
+  %22 = shl nuw nsw i64 %i.w, 16
+  %i.x = or disjoint i64 %22, %.039245
+  %i.y = icmp eq i64 %21, %i.x
   br i1 %i.y, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi3EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -18253,7 +18276,10 @@ bb.f:                                             ; preds = %.lr.ph
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i.i, i32 0, i32 1, i32 1), !noalias !15399
   %i.ac = lshr i64 %.val.i, 8
   %i.ad = and i64 %i.ac, 255
-  %i.ae = xor i64 %i.ad, %.039245
+  %isneg.i.i.i.i = icmp slt i32 %i.q, 0           ; 2 uses
+  %.mask.i.i.i.i = select i1 %isneg.i.i.i.i, i64 281470681743360, i64 0
+  %.sroa.0.0.insert.insert.i.i.i.i = or disjoint i64 %.039245, %.mask.i.i.i.i
+  %i.ae = xor i64 %i.ad, %.sroa.0.0.insert.insert.i.i.i.i
   %i.af = zext nneg i64 %i.ae to i128
   %i.ag = mul nuw nsw i128 %i.af, 8779197792823184629 ; 2 uses
   %i.ah = lshr i128 %i.ag, 64
@@ -18265,6 +18291,12 @@ bb.f:                                             ; preds = %.lr.ph
   %.val8.i.i = load ptr, ptr %i.f, align 8, !tbaa !166, !noalias !15399 ; 2 uses
   %i.an = insertelement <16 x i8> poison, i8 %i.am, i64 0
   %i.ao = shufflevector <16 x i8> %i.an, <16 x i8> poison, <16 x i32> zeroinitializer
+  %23 = lshr i32 %i.q, 16
+  %.sroa.4.4.insert.ext.i.i.i.i.i.i = select i1 %isneg.i.i.i.i, i32 -65536, i32 0
+  %.sroa.4.4.insert.insert.i.i.i.i.i.i = or disjoint i32 %.sroa.4.4.insert.ext.i.i.i.i.i.i, %23
+  %24 = zext i32 %.sroa.4.4.insert.insert.i.i.i.i.i.i to i64
+  %25 = shl nuw nsw i64 %24, 16
+  %26 = or disjoint i64 %25, %.039245
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.i, %bb.f
@@ -18296,7 +18328,7 @@ bb.g:                                             ; preds = %bb.i, %bb.f
   %i.bd = shl nuw nsw i64 %i.bc, 16
   %i.be = zext i16 %.val5.i.i185 to i64
   %i.bf = or disjoint i64 %i.bd, %i.be
-  %i.bg = icmp eq i64 %i.bf, %.039245
+  %i.bg = icmp eq i64 %i.bf, %26
   br i1 %i.bg, label %.noexc, label %.critedge.i.i.i, !prof !246
 
 .critedge.i.i.i:                                  ; preds = %.lr.ph.i.i184
@@ -18637,7 +18669,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph249:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit158
   %.0247 = phi i64 [ %i.km, %_ZN7testing15AssertionResultD2Ev.exit158 ], [ 0, %bb.ah ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.eh = trunc nsw i64 %.0247 to i32
+  %i.eh = trunc i64 %.0247 to i32
   %i.ei = lshr i64 %.0247, 16                     ; 3 uses
   %i.ej = lshr i64 %.0247, 32                     ; 3 uses
   %.val7.i = load i64, ptr %7, align 8            ; 6 uses
@@ -19040,7 +19072,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bu
   %.val.i183 = phi i64 [ %.val.i183248, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi5EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 7 uses
   %.039228 = phi i64 [ %i.br, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi5EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.p = trunc nsw i64 %.039228 to i32
+  %i.p = trunc i64 %.039228 to i32                ; 3 uses
   store i32 %i.p, ptr %i.a, align 4, !tbaa !193
   %i.q = and i64 %.val.i183, 254
   %i.r = icmp eq i64 %i.q, 0
@@ -19057,8 +19089,11 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i64, ptr %i.e, align 8, !noalias !15434
+  %isneg.i.i.i.i.i.i.i = icmp slt i32 %i.p, 0
+  %.sroa.0.4.insert.ext.i.i.i.i.i.i.i = select i1 %isneg.i.i.i.i.i.i.i, i64 281470681743360, i64 0
   %.sroa.0.6.insert.insert.i.i.i.i.i.i.i.a = and i64 %.039228, 9223090566173032447
-  %i.t = icmp eq i64 %.val8.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.i.i.i.a
+  %.sroa.0.6.insert.insert.i.i.i.i.i.i.i = or disjoint i64 %.sroa.0.4.insert.ext.i.i.i.i.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.i.i.i.a
+  %i.t = icmp eq i64 %.val8.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.i.i.i
   br i1 %i.t, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi5EEELb1ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -19081,8 +19116,11 @@ bb.f:                                             ; preds = %.lr.ph
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i.i, i32 0, i32 1, i32 1), !noalias !15435
   %i.x = lshr i64 %.val.i183, 8
   %i.y = and i64 %i.x, 255
-  %.sroa.0.6.insert.insert.i.i.i.i.a = and i64 %.039228, 9223090566173032447 ; 2 uses
-  %i.z = xor i64 %i.y, %.sroa.0.6.insert.insert.i.i.i.i.a
+  %isneg.i.i.i.i = icmp slt i32 %i.p, 0
+  %.sroa.0.4.insert.ext.i.i.i.i = select i1 %isneg.i.i.i.i, i64 281470681743360, i64 0
+  %.sroa.0.6.insert.insert.i.i.i.i.a = and i64 %.039228, 9223090566173032447
+  %.sroa.0.6.insert.insert.i.i.i.i = or disjoint i64 %.sroa.0.4.insert.ext.i.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.a ; 2 uses
+  %i.z = xor i64 %i.y, %.sroa.0.6.insert.insert.i.i.i.i
   %i.aa = zext nneg i64 %i.z to i128
   %i.ab = mul nuw nsw i128 %i.aa, 8779197792823184629 ; 2 uses
   %i.ac = lshr i128 %i.ab, 64
@@ -19119,7 +19157,7 @@ bb.g:                                             ; preds = %bb.i, %bb.f
   %i.au = and i64 %i.at, %i.af
   %i.av = getelementptr inbounds nuw [10 x i8], ptr %.val7.i.i, i64 %i.au
   %.val3.i.i = load i64, ptr %i.av, align 2, !noalias !15435
-  %i.aw = icmp eq i64 %.val3.i.i, %.sroa.0.6.insert.insert.i.i.i.i.a
+  %i.aw = icmp eq i64 %.val3.i.i, %.sroa.0.6.insert.insert.i.i.i.i
   br i1 %i.aw, label %.noexc, label %.critedge.i.i.i, !prof !246
 
 .critedge.i.i.i:                                  ; preds = %.lr.ph.i.i184
@@ -19469,7 +19507,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph232:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
   %.0230 = phi i64 [ %i.jq, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.ee = trunc nsw i64 %.0230 to i32
+  %i.ee = trunc i64 %.0230 to i32
   %.val.i = load i64, ptr %7, align 8             ; 6 uses
   %i.ef = and i64 %.val.i, 254
   %i.eg = icmp eq i64 %i.ef, 0
@@ -19872,7 +19910,7 @@ bb.b:                                             ; preds = %.preheader, %bb.bu
   %.val.i = phi i64 [ %.val.i247, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi5EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 1, %bb.b ] ; 7 uses
   %.039227 = phi i64 [ %i.br, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi5EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit ], [ 0, %bb.b ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %i.p = trunc nsw i64 %.039227 to i32
+  %i.p = trunc i64 %.039227 to i32                ; 3 uses
   store i32 %i.p, ptr %i.a, align 4, !tbaa !193
   %i.q = and i64 %.val.i, 254
   %i.r = icmp eq i64 %i.q, 0
@@ -19889,8 +19927,11 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
 
 bb.d:                                             ; preds = %bb.c
   %.val8.i.i.i = load i64, ptr %i.e, align 8, !noalias !15470
+  %isneg.i.i.i.i.i.i.i = icmp slt i32 %i.p, 0
+  %.sroa.0.4.insert.ext.i.i.i.i.i.i.i = select i1 %isneg.i.i.i.i.i.i.i, i64 281470681743360, i64 0
   %.sroa.0.6.insert.insert.i.i.i.i.i.i.i.a = and i64 %.039227, 9223090566173032447
-  %i.t = icmp eq i64 %.val8.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.i.i.i.a
+  %.sroa.0.6.insert.insert.i.i.i.i.i.i.i = or disjoint i64 %.sroa.0.4.insert.ext.i.i.i.i.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.i.i.i.a
+  %i.t = icmp eq i64 %.val8.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.i.i.i
   br i1 %i.t, label %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_12AlignedValueItLi5EEELb0ELb1EEEJEE6insertIiLi0EEESt4pairINS8_8iteratorEbEOT_.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
@@ -19913,8 +19954,11 @@ bb.f:                                             ; preds = %.lr.ph
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i.i, i32 0, i32 1, i32 1), !noalias !15471
   %i.x = lshr i64 %.val.i, 8
   %i.y = and i64 %i.x, 255
-  %.sroa.0.6.insert.insert.i.i.i.i.a = and i64 %.039227, 9223090566173032447 ; 2 uses
-  %i.z = xor i64 %i.y, %.sroa.0.6.insert.insert.i.i.i.i.a
+  %isneg.i.i.i.i = icmp slt i32 %i.p, 0
+  %.sroa.0.4.insert.ext.i.i.i.i = select i1 %isneg.i.i.i.i, i64 281470681743360, i64 0
+  %.sroa.0.6.insert.insert.i.i.i.i.a = and i64 %.039227, 9223090566173032447
+  %.sroa.0.6.insert.insert.i.i.i.i = or disjoint i64 %.sroa.0.4.insert.ext.i.i.i.i, %.sroa.0.6.insert.insert.i.i.i.i.a ; 2 uses
+  %i.z = xor i64 %i.y, %.sroa.0.6.insert.insert.i.i.i.i
   %i.aa = zext nneg i64 %i.z to i128
   %i.ab = mul nuw nsw i128 %i.aa, 8779197792823184629 ; 2 uses
   %i.ac = lshr i128 %i.ab, 64
@@ -19951,7 +19995,7 @@ bb.g:                                             ; preds = %bb.i, %bb.f
   %i.au = and i64 %i.at, %i.af
   %i.av = getelementptr inbounds nuw [10 x i8], ptr %.val7.i.i, i64 %i.au
   %.val5.i.i = load i64, ptr %i.av, align 2, !noalias !15471
-  %i.aw = icmp eq i64 %.val5.i.i, %.sroa.0.6.insert.insert.i.i.i.i.a
+  %i.aw = icmp eq i64 %.val5.i.i, %.sroa.0.6.insert.insert.i.i.i.i
   br i1 %i.aw, label %.noexc, label %.critedge.i.i.i, !prof !246
 
 .critedge.i.i.i:                                  ; preds = %.lr.ph.i.i183
@@ -20301,7 +20345,7 @@ bb.ah:                                            ; preds = %_ZN7testing15Assert
 .lr.ph231:                                        ; preds = %bb.ah, %_ZN7testing15AssertionResultD2Ev.exit157
   %.0229 = phi i64 [ %i.jq, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %bb.ah ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %11) #43
-  %i.ee = trunc nsw i64 %.0229 to i32
+  %i.ee = trunc i64 %.0229 to i32
   %.val8.i = load i64, ptr %7, align 8            ; 6 uses
   %i.ef = and i64 %.val8.i, 254
   %i.eg = icmp eq i64 %i.ef, 0
@@ -20704,7 +20748,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.bk
-  %storemerge289 = phi i32 [ 1, %bb.a ], [ %i.lh, %bb.bk ] ; 7 uses
+  %storemerge289 = phi i32 [ 1, %bb.a ], [ %i.lh, %bb.bk ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #43
   store i64 1, ptr %10, align 8
   %.not265 = icmp eq i32 %storemerge289, 1
@@ -21107,8 +21151,8 @@ bb.bj:                                            ; preds = %.noexc.i203, %bb.bi
 bb.bk:                                            ; preds = %.noexc.i203, %.critedge62
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #43
   %i.lg = shl nsw i32 %storemerge289, 1
-  %i.lh = or disjoint i32 %i.lg, 1                ; 2 uses
-  %i.li = icmp slt i32 %i.lh, 100
+  %i.lh = or disjoint i32 %i.lg, 1
+  %i.li = icmp slt i32 %storemerge289, 50
   br i1 %i.li, label %bb.b, label %.loopexit, !llvm.loop !18679
 
 bb.bl:                                            ; preds = %bb.bh, %bb.d
@@ -21232,7 +21276,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.br
-  %storemerge324 = phi i32 [ 1, %bb.a ], [ %i.lk, %bb.br ] ; 6 uses
+  %storemerge324 = phi i32 [ 1, %bb.a ], [ %i.lk, %bb.br ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #43
   store i64 0, ptr %10, align 8
   %i.k = sext i32 %storemerge324 to i64
@@ -21635,8 +21679,8 @@ bb.bq:                                            ; preds = %_ZN4absl12lts_20260
 bb.br:                                            ; preds = %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyINS3_10SizedValueILi24EEELb0ELb0EEEJEE7deallocEv.exit.i.i235, %.critedge62
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #43
   %i.lj = shl nsw i32 %storemerge324, 1
-  %i.lk = or disjoint i32 %i.lj, 1                ; 2 uses
-  %i.ll = icmp slt i32 %i.lk, 100
+  %i.lk = or disjoint i32 %i.lj, 1
+  %i.ll = icmp slt i32 %storemerge324, 50
   br i1 %i.ll, label %bb.b, label %.loopexit, !llvm.loop !18702
 
 bb.bs:                                            ; preds = %bb.bn, %bb.c
@@ -21773,7 +21817,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %bb.bk
-  %storemerge289 = phi i32 [ 1, %bb.a ], [ %i.lh, %bb.bk ] ; 7 uses
+  %storemerge289 = phi i32 [ 1, %bb.a ], [ %i.lh, %bb.bk ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #43
   store i64 1, ptr %10, align 8
   %.not265 = icmp eq i32 %storemerge289, 1
@@ -22176,8 +22220,8 @@ bb.bj:                                            ; preds = %.noexc.i203, %bb.bi
 bb.bk:                                            ; preds = %.noexc.i203, %.critedge62
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #43
   %i.lg = shl nsw i32 %storemerge289, 1
-  %i.lh = or disjoint i32 %i.lg, 1                ; 2 uses
-  %i.li = icmp slt i32 %i.lh, 100
+  %i.lh = or disjoint i32 %i.lg, 1
+  %i.li = icmp slt i32 %storemerge289, 50
   br i1 %i.li, label %bb.b, label %.loopexit, !llvm.loop !18727
 
 bb.bl:                                            ; preds = %bb.bh, %bb.d
@@ -22307,7 +22351,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge
-  %storemerge235 = phi i32 [ 1, %bb.a ], [ %i.jr, %._crit_edge ] ; 7 uses
+  %storemerge235 = phi i32 [ 1, %bb.a ], [ %i.jr, %._crit_edge ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #43
   %i.n = load i8, ptr %i.b, align 1, !tbaa !166
   %i.o = icmp eq i8 %i.n, 42
@@ -22710,8 +22754,8 @@ bb.bh:                                            ; preds = %.body, %bb.m
   call fastcc void @_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb1ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEED2Ev(ptr noundef nonnull align 8 dead_on_return(48) dereferenceable(48) %10) #43
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #43
   %i.jq = shl nsw i32 %storemerge235, 1
-  %i.jr = or disjoint i32 %i.jq, 1                ; 2 uses
-  %i.js = icmp slt i32 %i.jr, 100
+  %i.jr = or disjoint i32 %i.jq, 1
+  %i.js = icmp slt i32 %storemerge235, 50
   br i1 %i.js, label %bb.b, label %.loopexit, !llvm.loop !18754
 
 bb.bi:                                            ; preds = %bb.bh, %bb.d
@@ -22800,7 +22844,7 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %bb.a, %._crit_edge
-  %storemerge235 = phi i32 [ 1, %bb.a ], [ %i.jr, %._crit_edge ] ; 7 uses
+  %storemerge235 = phi i32 [ 1, %bb.a ], [ %i.jr, %._crit_edge ] ; 8 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %10) #43
   %i.n = load i8, ptr %i.b, align 1, !tbaa !166
   %i.o = icmp eq i8 %i.n, 42
@@ -23203,8 +23247,8 @@ bb.bh:                                            ; preds = %.body, %bb.m
   call fastcc void @_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIlLb0ELb1EEEJNS0_13hash_internal4HashIlEESt8equal_toIlENS3_32ChangingSizeAndTrackingTypeAllocIlEEEED2Ev(ptr noundef nonnull align 8 dead_on_return(48) dereferenceable(48) %10) #43
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #43
   %i.jq = shl nsw i32 %storemerge235, 1
-  %i.jr = or disjoint i32 %i.jq, 1                ; 2 uses
-  %i.js = icmp slt i32 %i.jr, 100
+  %i.jr = or disjoint i32 %i.jq, 1
+  %i.js = icmp slt i32 %storemerge235, 50
   br i1 %i.js, label %bb.b, label %.loopexit, !llvm.loop !18782
 
 bb.bi:                                            ; preds = %bb.bh, %bb.d

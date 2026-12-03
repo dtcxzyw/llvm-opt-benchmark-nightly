@@ -204,7 +204,7 @@ bb.a:
   br label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.b, %.lr.ph.preheader.new
-  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader.new ], [ %indvars.iv.next.1, %bb.b ] ; 5 uses
+  %indvars.iv = phi i64 [ 0, %.lr.ph.preheader.new ], [ %indvars.iv.next.1, %bb.b ] ; 6 uses
   %niter = phi i64 [ 0, %.lr.ph.preheader.new ], [ %niter.next.1, %bb.b ]
   %i.c = trunc nuw nsw i64 %indvars.iv to i32     ; 2 uses
   %i.d = and i32 %i.c, 2147483642
@@ -226,8 +226,7 @@ switch.lookup:                                    ; preds = %switch.early.test
   %.sink = phi i64 [ -1, %.lr.ph ], [ %switch.load, %switch.lookup ], [ 0, %switch.early.test ]
   %i.h = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv
   store i64 %.sink, ptr %i.h, align 8, !tbaa !14
-  %indvars.iv.next = or disjoint i64 %indvars.iv, 1 ; 2 uses
-  %i.i = icmp samesign ult i64 %indvars.iv.next, 21
+  %i.i = icmp samesign ult i64 %indvars.iv, 20
   br i1 %i.i, label %switch.lookup.1, label %bb.b
 
 switch.lookup.1:                                  ; preds = %.lr.ph.1
@@ -237,8 +236,9 @@ switch.lookup.1:                                  ; preds = %.lr.ph.1
 
 bb.b:                                             ; preds = %switch.lookup.1, %.lr.ph.1
   %.sink.1 = phi i64 [ 0, %.lr.ph.1 ], [ %switch.load.1, %switch.lookup.1 ]
-  %i.j = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv.next
-  store i64 %.sink.1, ptr %i.j, align 8, !tbaa !14
+  %i.j = getelementptr inbounds nuw [8 x i8], ptr %0, i64 %indvars.iv
+  %2 = getelementptr inbounds nuw i8, ptr %i.j, i64 8
+  store i64 %.sink.1, ptr %2, align 8, !tbaa !14
   %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2 ; 2 uses
   %niter.next.1 = add i64 %niter, 2               ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter

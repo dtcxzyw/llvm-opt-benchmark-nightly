@@ -205,7 +205,7 @@ bb.kr:                                            ; preds = %bb.kq
   br i1 %i.aik, label %bb.ks, label %.noexc579
 
 bb.ks:                                            ; preds = %.noexc578
-  %i.ail = sub i64 %i.aie, %i.ahd                 ; 3 uses
+  %i.ail = sub nsw i64 %i.aie, %i.ahd             ; 3 uses
   store i64 %i.ail, ptr %i.et, align 8, !alias.scope !919
   %i.aim = getelementptr inbounds nuw i8, ptr %i.aed, i64 %i.ail
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.aim, ptr align 1 %i.ahf, i64 %i.ahd, i1 false), !noalias !920
@@ -227,7 +227,7 @@ bb.ks:                                            ; preds = %.noexc578
   br i1 %i.aiv, label %bb.kt, label %.noexc580
 
 bb.kt:                                            ; preds = %.noexc579
-  %i.aiw = sub i64 %i.aip, %i.ahd                 ; 3 uses
+  %i.aiw = sub nsw i64 %i.aip, %i.ahd             ; 3 uses
   store i64 %i.aiw, ptr %i.et, align 8, !alias.scope !922
   %i.aix = getelementptr inbounds nuw i8, ptr %i.aed, i64 %i.aiw
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.aix, ptr align 1 %i.ahf, i64 %i.ahd, i1 false), !noalias !923
@@ -250,7 +250,7 @@ bb.kt:                                            ; preds = %.noexc579
   br i1 %i.ajg, label %bb.ku, label %.noexc581
 
 bb.ku:                                            ; preds = %.noexc580
-  %i.ajh = sub i64 %i.aja, %i.ahd                 ; 3 uses
+  %i.ajh = sub nsw i64 %i.aja, %i.ahd             ; 3 uses
   store i64 %i.ajh, ptr %i.et, align 8, !alias.scope !925
   %i.aji = getelementptr inbounds nuw i8, ptr %i.aed, i64 %i.ajh
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.aji, ptr align 1 %i.ahf, i64 %i.ahd, i1 false), !noalias !926
@@ -313,7 +313,7 @@ bb.kw:                                            ; preds = %bb.kv
   br i1 %i.akj, label %bb.kx, label %.noexc583
 
 bb.kx:                                            ; preds = %.noexc582
-  %i.akk = sub i64 %i.akd, %i.ahd                 ; 3 uses
+  %i.akk = sub nsw i64 %i.akd, %i.ahd             ; 3 uses
   store i64 %i.akk, ptr %i.et, align 8, !alias.scope !931
   %i.akl = getelementptr inbounds nuw i8, ptr %i.aed, i64 %i.akk
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.akl, ptr align 1 %i.ahf, i64 %i.ahd, i1 false), !noalias !932
@@ -386,7 +386,7 @@ bb.lb:                                            ; preds = %bb.la
   br i1 %i.alm, label %bb.lc, label %.noexc586
 
 bb.lc:                                            ; preds = %.noexc585
-  %i.aln = sub i64 %i.alg, %i.ahd                 ; 3 uses
+  %i.aln = sub nsw i64 %i.alg, %i.ahd             ; 3 uses
   store i64 %i.aln, ptr %i.et, align 8, !alias.scope !940
   %i.alo = getelementptr inbounds nuw i8, ptr %i.aed, i64 %i.aln
   call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.alo, ptr align 1 %i.ahf, i64 %i.ahd, i1 false), !noalias !941

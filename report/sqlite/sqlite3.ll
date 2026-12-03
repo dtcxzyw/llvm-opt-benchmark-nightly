@@ -206,7 +206,7 @@ bb.by:                                            ; preds = %.lr.ph14.i
 
 .loopexit.loopexit35.i:                           ; preds = %.critedge2.i, %whereScanInit.exit.i
   %indvars.iv.next.lcssa.sink.i = phi i64 [ %indvars.iv.i480, %whereScanInit.exit.i ], [ %indvars.iv.next.i481, %.critedge2.i ]
-  %indvars.le.i = trunc nsw i64 %indvars.iv.next.lcssa.sink.i to i32
+  %indvars.le.i = trunc i64 %indvars.iv.next.lcssa.sink.i to i32
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %.loopexit.loopexit35.i, %.loopexit.loopexit.i, %bb.bs
@@ -609,7 +609,7 @@ bb.ab:                                            ; preds = %.split, %bb.m, %ind
   br i1 %i.db, label %bb.m, label %findIndexCol.exit.thread.loopexit102.split.loop.exit115, !llvm.loop !5188
 
 findIndexCol.exit.thread.loopexit102.split.loop.exit115: ; preds = %bb.ab
-  %indvars.le = trunc nsw i64 %indvars.iv.next90 to i32
+  %indvars.le = trunc i64 %indvars.iv.next90 to i32
   br label %findIndexCol.exit.thread
 
 findIndexCol.exit.thread:                         ; preds = %bb.n, %indexColumnNotNull.exit, %.split, %.thread.i, %findIndexCol.exit.thread.loopexit102.split.loop.exit115, %.preheader
@@ -1012,8 +1012,8 @@ bb.a:
   %i.c = shl nsw i32 %i.b, 1                      ; 2 uses
   store i32 %i.c, ptr %i.a, align 4, !tbaa !566
   %i.d = sext i32 %i.c to i64
-  %i.e = mul nsw i64 %i.d, 24
-  %i.f = or disjoint i64 %i.e, 8                  ; 3 uses
+  %i.e = mul nsw i64 %i.d, 24                     ; 2 uses
+  %i.f = or disjoint i64 %i.e, 8                  ; 2 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 488
   %i.h = load ptr, ptr %i.g, align 8, !tbaa !637
   %i.i = icmp ult ptr %1, %i.h
@@ -1026,7 +1026,7 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not.i, label %bb.d, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.l = icmp ult i64 %i.f, 129
+  %i.l = icmp ult i64 %i.e, 121
   br i1 %i.l, label %sqlite3DbRealloc.exit.thread, label %sqlite3DbRealloc.exit
 
 bb.d:                                             ; preds = %bb.b
@@ -1429,10 +1429,10 @@ select.unfold:                                    ; preds = %.lr.ph255, %bb.cz
   %.not135 = icmp eq i32 %.9, 267
   %i.wq = icmp eq i32 %.9, 0
   %i.wr = icmp eq i64 %.257134, %.7
+  %4 = select i1 %i.wq, i1 %i.wr, i1 false
+  %5 = zext i1 %4 to i32
   %.10 = select i1 %.not135, i32 0, i32 %.9
-  %narrow = select i1 %i.wq, i1 %i.wr, i1 false
-  %storemerge = zext i1 %narrow to i32
-  store i32 %storemerge, ptr %1, align 4, !tbaa !566
+  store i32 %5, ptr %1, align 4, !tbaa !566
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #57
   ret i32 %.10
 }

@@ -205,13 +205,9 @@ _RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRu
   br i1 %i.s, label %.loopexit73.thread.i, label %bb.f
 
 bb.f:                                             ; preds = %_RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRuJ53GpR_9rustworkx.exit.i
-  %8 = and i8 %7, 1
-  %or.cond.not.i = icmp eq i8 %8, 0
+  %8 = trunc i8 %7 to i1
   %.not90.i = icmp eq i64 %i.g, 0                 ; 3 uses
-  br i1 %or.cond.not.i, label %.preheader.i.a, label %.preheader75.i
-
-.preheader75.i:                                   ; preds = %bb.f
-  br i1 %.not90.i, label %.loopexit73.i, label %.lr.ph.i
+  br i1 %8, label %.preheader.i, label %.preheader.i.a
 
 .preheader.i.a:                                   ; preds = %bb.f
   br i1 %.not90.i, label %.loopexit73.i, label %.lr.ph88.i.preheader
@@ -220,7 +216,10 @@ bb.f:                                             ; preds = %_RNvMs5_NtCs87CvPiU
   %i.t = insertelement <2 x double> <double poison, double 1.000000e+00>, double %..i, i64 0
   br label %.lr.ph88.i.a
 
-.loopexit73.i:                                    ; preds = %bb.aa, %bb.h, %.preheader.i.a, %.preheader75.i
+.preheader.i:                                     ; preds = %bb.f
+  br i1 %.not90.i, label %.loopexit73.i, label %.lr.ph.i
+
+.loopexit73.i:                                    ; preds = %bb.h, %bb.aa, %.preheader.i, %.preheader.i.a
   %i.u = trunc nuw i64 %2 to i1
   %.sroa.456.0.copyload.pre.pre.i = load ptr, ptr %i.p, align 8, !noalias !138584 ; 3 uses
   br i1 %i.u, label %bb.j, label %bb.m
@@ -271,10 +270,10 @@ bb.h:                                             ; preds = %._crit_edge100.i.a,
   %exitcond99.not.i.a = icmp eq i64 %i.ah, %i.g
   br i1 %exitcond99.not.i.a, label %.loopexit73.i, label %.lr.ph88.i.a
 
-.lr.ph.i:                                         ; preds = %.preheader75.i, %bb.aa
-  %i.aj = phi ptr [ %i.di, %bb.aa ], [ %i.n, %.preheader75.i ]
-  %i.ak = phi i64 [ %i.dk, %bb.aa ], [ 0, %.preheader75.i ] ; 3 uses
-  %.sroa.09.183.i = phi double [ %i.an, %bb.aa ], [ %..i, %.preheader75.i ] ; 2 uses
+.lr.ph.i:                                         ; preds = %.preheader.i, %bb.aa
+  %i.aj = phi ptr [ %i.di, %bb.aa ], [ %i.n, %.preheader.i ]
+  %i.ak = phi i64 [ %i.dk, %bb.aa ], [ 0, %.preheader.i ] ; 3 uses
+  %.sroa.09.183.i = phi double [ %i.an, %bb.aa ], [ %..i, %.preheader.i ] ; 2 uses
   %i.al = fmul double %.sroa.09.183.i, 5.000000e-01 ; 3 uses
   %i.am = fdiv double 1.000000e+00, %i.al
   %i.an = fadd double %.sroa.09.183.i, %i.am      ; 2 uses
@@ -585,7 +584,7 @@ bb.aa:                                            ; preds = %._crit_edge.i, %.lr
   %eh.lpad-body69.i = phi { ptr, i32 } [ %i.df, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i4.i.i.i.i.i ], [ %eh.lpad-body8.i.i, %.body7.i.i ], [ %i.df, %.thread.i.i ], [ %lpad.loopexit.split-lp58, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %lpad.loopexit.split-lp58, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i.i.i4.i.i ]
   resume { ptr, i32 } %eh.lpad-body69.i
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.g, %bb.i, %.loopexit72.i, %bb.l
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.i, %bb.g, %.loopexit72.i, %bb.l
   %lpad.loopexit.split-lp58 = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %.val.i = load i64, ptr %i.e, align 8, !noalias !138584 ; 2 uses
@@ -988,13 +987,9 @@ _RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRu
   br i1 %i.s, label %.loopexit73.thread.i, label %bb.f
 
 bb.f:                                             ; preds = %_RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRuJ53GpR_9rustworkx.exit.i
-  %8 = and i8 %7, 1
-  %or.cond.not.i = icmp eq i8 %8, 0
+  %8 = trunc i8 %7 to i1
   %.not90.i = icmp eq i64 %i.g, 0                 ; 3 uses
-  br i1 %or.cond.not.i, label %.preheader.i.a, label %.preheader75.i
-
-.preheader75.i:                                   ; preds = %bb.f
-  br i1 %.not90.i, label %.loopexit73.i, label %.lr.ph.i
+  br i1 %8, label %.preheader.i, label %.preheader.i.a
 
 .preheader.i.a:                                   ; preds = %bb.f
   br i1 %.not90.i, label %.loopexit73.i, label %.lr.ph88.i.preheader
@@ -1003,7 +998,10 @@ bb.f:                                             ; preds = %_RNvMs5_NtCs87CvPiU
   %i.t = insertelement <2 x double> <double poison, double 1.000000e+00>, double %..i, i64 0
   br label %.lr.ph88.i.a
 
-.loopexit73.i:                                    ; preds = %bb.aa, %bb.h, %.preheader.i.a, %.preheader75.i
+.preheader.i:                                     ; preds = %bb.f
+  br i1 %.not90.i, label %.loopexit73.i, label %.lr.ph.i
+
+.loopexit73.i:                                    ; preds = %bb.h, %bb.aa, %.preheader.i, %.preheader.i.a
   %i.u = trunc nuw i64 %2 to i1
   %.sroa.456.0.copyload.pre.pre.i = load ptr, ptr %i.p, align 8, !noalias !139190 ; 3 uses
   br i1 %i.u, label %bb.j, label %bb.m
@@ -1054,10 +1052,10 @@ bb.h:                                             ; preds = %._crit_edge100.i.a,
   %exitcond99.not.i.a = icmp eq i64 %i.ah, %i.g
   br i1 %exitcond99.not.i.a, label %.loopexit73.i, label %.lr.ph88.i.a
 
-.lr.ph.i:                                         ; preds = %.preheader75.i, %bb.aa
-  %i.aj = phi ptr [ %i.di, %bb.aa ], [ %i.n, %.preheader75.i ]
-  %i.ak = phi i64 [ %i.dk, %bb.aa ], [ 0, %.preheader75.i ] ; 3 uses
-  %.sroa.09.183.i = phi double [ %i.an, %bb.aa ], [ %..i, %.preheader75.i ] ; 2 uses
+.lr.ph.i:                                         ; preds = %.preheader.i, %bb.aa
+  %i.aj = phi ptr [ %i.di, %bb.aa ], [ %i.n, %.preheader.i ]
+  %i.ak = phi i64 [ %i.dk, %bb.aa ], [ 0, %.preheader.i ] ; 3 uses
+  %.sroa.09.183.i = phi double [ %i.an, %bb.aa ], [ %..i, %.preheader.i ] ; 2 uses
   %i.al = fmul double %.sroa.09.183.i, 5.000000e-01 ; 3 uses
   %i.am = fdiv double 1.000000e+00, %i.al
   %i.an = fadd double %.sroa.09.183.i, %i.am      ; 2 uses
@@ -1368,7 +1366,7 @@ bb.aa:                                            ; preds = %._crit_edge.i, %.lr
   %eh.lpad-body69.i = phi { ptr, i32 } [ %i.df, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i.i.i.i.i4.i.i.i.i.i ], [ %eh.lpad-body8.i.i, %.body7.i.i ], [ %i.df, %.thread.i.i ], [ %lpad.loopexit.split-lp58, %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ], [ %lpad.loopexit.split-lp58, %_RNvXs1_NtCs87CvPiUlf0m_5alloc5allocNtB5_6GlobalNtNtCslwFuT2d6ECx_4core5alloc9Allocator10deallocate.exit.i.i.i4.i.i ]
   resume { ptr, i32 } %eh.lpad-body69.i
 
-.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.g, %bb.i, %.loopexit72.i, %bb.l
+.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.i, %bb.g, %.loopexit72.i, %bb.l
   %lpad.loopexit.split-lp58 = landingpad { ptr, i32 }
           cleanup                                 ; 2 uses
   %.val.i = load i64, ptr %i.e, align 8, !noalias !139190 ; 2 uses
@@ -1771,12 +1769,11 @@ _RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRu
   store ptr %i.q, ptr %i.at, align 8, !noalias !139698
   %i.au = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
   store i64 0, ptr %i.au, align 8, !noalias !139698
-  %9 = and i8 %3, 1
-  %or.cond.not.i = icmp eq i8 %9, 0               ; 3 uses
+  %9 = trunc i8 %3 to i1                          ; 3 uses
   %i.av = trunc nuw i64 %7 to i1
   %..i = select i1 %i.av, double %8, double f0x3FF5555555555555 ; 2 uses
-  %...i = select i1 %or.cond.not.i, double %..i, double 1.000000e+00 ; 2 uses
-  %..157.i = select i1 %or.cond.not.i, double 1.000000e+00, double %..i ; 2 uses
+  %...i = select i1 %9, double 1.000000e+00, double %..i ; 2 uses
+  %..157.i = select i1 %9, double %..i, double 1.000000e+00 ; 2 uses
   %i.aw = fmul double %...i, 5.000000e-01         ; 2 uses
   %i.ax = fmul double %..157.i, 5.000000e-01
   %switch.i = icmp ult i64 %i.m, 2
@@ -2179,40 +2176,36 @@ bb.al:                                            ; preds = %_RINvMs3_NtCs3sCKvc
   %.sroa.026.1.i = phi double [ %i.fy, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjuE9get_innerjECskcxRuJ53GpR_9rustworkx.exit.i ], [ %.sroa.026.0.i, %select.unfold.i ]
   %.sroa.032.0.i = phi double [ %i.br, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjuE9get_innerjECskcxRuJ53GpR_9rustworkx.exit.i ], [ %i.bs, %select.unfold.i ] ; 3 uses
   %.pn.i = phi double [ %i.fx, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjuE9get_innerjECskcxRuJ53GpR_9rustworkx.exit.i ], [ %i.fv, %select.unfold.i ]
-  %.sroa.034.0.i = fsub double %.pn.i, %i.ax      ; 2 uses
-  br i1 %or.cond.not.i, label %bb.am, label %bb.ao
+  %.sroa.034.0.i = fsub double %.pn.i, %i.ax      ; 3 uses
+  br i1 %9, label %bb.ao, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
   %i.fz = load i64, ptr %i.e, align 8, !range !61, !alias.scope !139719, !noalias !139698, !noundef !58
   %i.ga = icmp eq i64 %.sroa.597.0.copyload.i, %i.fz
-  br i1 %i.ga, label %bb.an, label %10
+  br i1 %i.ga, label %bb.an, label %bb.aq
 
 bb.an:                                            ; preds = %bb.am
   invoke fastcc void @_RNvMs4_NtCs87CvPiUlf0m_5alloc7raw_vecINtB5_6RawVecAdj2_E8grow_oneCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e) #62
-          to label %10 unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139720
+          to label %._crit_edge.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139720
+
+._crit_edge.i:                                    ; preds = %bb.an
+  %.pre.i = load ptr, ptr %i.at, align 8, !alias.scope !139719, !noalias !139698
+  br label %bb.aq
 
 bb.ao:                                            ; preds = %bb.al
-  %i.gb = fneg double %.sroa.034.0.i              ; 2 uses
+  %i.gb = fneg double %.sroa.034.0.i
   %i.gc = load i64, ptr %i.e, align 8, !range !61, !alias.scope !139721, !noalias !139698, !noundef !58
   %i.gd = icmp eq i64 %.sroa.597.0.copyload.i, %i.gc
-  br i1 %i.gd, label %bb.ap, label %bb.aq
+  br i1 %i.gd, label %bb.ap, label %10
 
 bb.ap:                                            ; preds = %bb.ao
   invoke fastcc void @_RNvMs4_NtCs87CvPiUlf0m_5alloc7raw_vecINtB5_6RawVecAdj2_E8grow_oneCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e) #62
-          to label %._crit_edge.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139722
+          to label %10 unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139722
 
-._crit_edge.i:                                    ; preds = %bb.ap
-  %.pre.i = load ptr, ptr %i.at, align 8, !alias.scope !139721, !noalias !139698
-  br label %bb.aq
-
-10:                                               ; preds = %bb.an, %bb.am
-  %11 = load ptr, ptr %i.at, align 8, !alias.scope !139719, !noalias !139698, !nonnull !58, !noundef !58
-  br label %bb.aq
-
-bb.aq:                                            ; preds = %10, %._crit_edge.i, %bb.ao
-  %.sink160.i = phi ptr [ %11, %10 ], [ %.pre.i, %._crit_edge.i ], [ %i.bt, %bb.ao ] ; 2 uses
-  %.sink158.i = phi double [ %.sroa.032.0.i, %10 ], [ %i.gb, %._crit_edge.i ], [ %i.gb, %bb.ao ]
-  %.sroa.032.0.sink.i = phi double [ %.sroa.034.0.i, %10 ], [ %.sroa.032.0.i, %._crit_edge.i ], [ %.sroa.032.0.i, %bb.ao ]
+bb.aq:                                            ; preds = %10, %._crit_edge.i, %bb.am
+  %.sink160.i = phi ptr [ %11, %10 ], [ %.pre.i, %._crit_edge.i ], [ %i.bt, %bb.am ] ; 2 uses
+  %.sink158.i = phi double [ %i.gb, %10 ], [ %.sroa.032.0.i, %._crit_edge.i ], [ %.sroa.032.0.i, %bb.am ]
+  %.sroa.032.0.sink.i = phi double [ %.sroa.032.0.i, %10 ], [ %.sroa.034.0.i, %._crit_edge.i ], [ %.sroa.034.0.i, %bb.am ]
   %i.ge = getelementptr inbounds nuw [16 x i8], ptr %.sink160.i, i64 %.sroa.597.0.copyload.i ; 2 uses
   store double %.sink158.i, ptr %i.ge, align 8, !noalias !139698
   %.sroa.483.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ge, i64 8
@@ -2220,6 +2213,10 @@ bb.aq:                                            ; preds = %10, %._crit_edge.i,
   %storemerge.i = add i64 %.sroa.597.0.copyload.i, 1 ; 2 uses
   store i64 %storemerge.i, ptr %i.au, align 8, !noalias !139698
   br label %bb.k
+
+10:                                               ; preds = %bb.ap, %bb.ao
+  %11 = load ptr, ptr %i.at, align 8, !alias.scope !139721, !noalias !139698, !nonnull !58, !noundef !58
+  br label %bb.aq
 
 .loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ap, %bb.an, %.loopexit, %bb.u
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -2375,12 +2372,11 @@ _RNvMs5_NtCs87CvPiUlf0m_5alloc7raw_vecNtB5_11RawVecInner15try_allocate_inCskcxRu
   store ptr %i.q, ptr %i.at, align 8, !noalias !139814
   %i.au = getelementptr inbounds nuw i8, ptr %i.e, i64 16 ; 2 uses
   store i64 0, ptr %i.au, align 8, !noalias !139814
-  %9 = and i8 %3, 1
-  %or.cond.not.i = icmp eq i8 %9, 0               ; 3 uses
+  %9 = trunc i8 %3 to i1                          ; 3 uses
   %i.av = trunc nuw i64 %7 to i1
   %..i = select i1 %i.av, double %8, double f0x3FF5555555555555 ; 2 uses
-  %...i = select i1 %or.cond.not.i, double %..i, double 1.000000e+00 ; 2 uses
-  %..157.i = select i1 %or.cond.not.i, double 1.000000e+00, double %..i ; 2 uses
+  %...i = select i1 %9, double 1.000000e+00, double %..i ; 2 uses
+  %..157.i = select i1 %9, double %..i, double 1.000000e+00 ; 2 uses
   %i.aw = fmul double %...i, 5.000000e-01         ; 2 uses
   %i.ax = fmul double %..157.i, 5.000000e-01
   %switch.i = icmp ult i64 %i.m, 2
@@ -2783,40 +2779,36 @@ bb.al:                                            ; preds = %_RINvMs3_NtCs3sCKvc
   %.sroa.026.1.i = phi double [ %i.fy, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjuE9get_innerjECskcxRuJ53GpR_9rustworkx.exit.i ], [ %.sroa.026.0.i, %select.unfold.i ]
   %.sroa.032.0.i = phi double [ %i.br, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjuE9get_innerjECskcxRuJ53GpR_9rustworkx.exit.i ], [ %i.bs, %select.unfold.i ] ; 3 uses
   %.pn.i = phi double [ %i.fx, %_RINvMs3_NtCs3sCKvcUjPpt_9hashbrown3mapINtB6_7HashMapjuE9get_innerjECskcxRuJ53GpR_9rustworkx.exit.i ], [ %i.fv, %select.unfold.i ]
-  %.sroa.034.0.i = fsub double %.pn.i, %i.ax      ; 2 uses
-  br i1 %or.cond.not.i, label %bb.am, label %bb.ao
+  %.sroa.034.0.i = fsub double %.pn.i, %i.ax      ; 3 uses
+  br i1 %9, label %bb.ao, label %bb.am
 
 bb.am:                                            ; preds = %bb.al
   %i.fz = load i64, ptr %i.e, align 8, !range !61, !alias.scope !139835, !noalias !139814, !noundef !58
   %i.ga = icmp eq i64 %.sroa.597.0.copyload.i, %i.fz
-  br i1 %i.ga, label %bb.an, label %10
+  br i1 %i.ga, label %bb.an, label %bb.aq
 
 bb.an:                                            ; preds = %bb.am
   invoke fastcc void @_RNvMs4_NtCs87CvPiUlf0m_5alloc7raw_vecINtB5_6RawVecAdj2_E8grow_oneCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e) #62
-          to label %10 unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139836
+          to label %._crit_edge.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139836
+
+._crit_edge.i:                                    ; preds = %bb.an
+  %.pre.i = load ptr, ptr %i.at, align 8, !alias.scope !139835, !noalias !139814
+  br label %bb.aq
 
 bb.ao:                                            ; preds = %bb.al
-  %i.gb = fneg double %.sroa.034.0.i              ; 2 uses
+  %i.gb = fneg double %.sroa.034.0.i
   %i.gc = load i64, ptr %i.e, align 8, !range !61, !alias.scope !139837, !noalias !139814, !noundef !58
   %i.gd = icmp eq i64 %.sroa.597.0.copyload.i, %i.gc
-  br i1 %i.gd, label %bb.ap, label %bb.aq
+  br i1 %i.gd, label %bb.ap, label %10
 
 bb.ap:                                            ; preds = %bb.ao
   invoke fastcc void @_RNvMs4_NtCs87CvPiUlf0m_5alloc7raw_vecINtB5_6RawVecAdj2_E8grow_oneCskcxRuJ53GpR_9rustworkx(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.e) #62
-          to label %._crit_edge.i unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139838
+          to label %10 unwind label %.loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !noalias !139838
 
-._crit_edge.i:                                    ; preds = %bb.ap
-  %.pre.i = load ptr, ptr %i.at, align 8, !alias.scope !139837, !noalias !139814
-  br label %bb.aq
-
-10:                                               ; preds = %bb.an, %bb.am
-  %11 = load ptr, ptr %i.at, align 8, !alias.scope !139835, !noalias !139814, !nonnull !58, !noundef !58
-  br label %bb.aq
-
-bb.aq:                                            ; preds = %10, %._crit_edge.i, %bb.ao
-  %.sink160.i = phi ptr [ %11, %10 ], [ %.pre.i, %._crit_edge.i ], [ %i.bt, %bb.ao ] ; 2 uses
-  %.sink158.i = phi double [ %.sroa.032.0.i, %10 ], [ %i.gb, %._crit_edge.i ], [ %i.gb, %bb.ao ]
-  %.sroa.032.0.sink.i = phi double [ %.sroa.034.0.i, %10 ], [ %.sroa.032.0.i, %._crit_edge.i ], [ %.sroa.032.0.i, %bb.ao ]
+bb.aq:                                            ; preds = %10, %._crit_edge.i, %bb.am
+  %.sink160.i = phi ptr [ %11, %10 ], [ %.pre.i, %._crit_edge.i ], [ %i.bt, %bb.am ] ; 2 uses
+  %.sink158.i = phi double [ %i.gb, %10 ], [ %.sroa.032.0.i, %._crit_edge.i ], [ %.sroa.032.0.i, %bb.am ]
+  %.sroa.032.0.sink.i = phi double [ %.sroa.032.0.i, %10 ], [ %.sroa.034.0.i, %._crit_edge.i ], [ %.sroa.034.0.i, %bb.am ]
   %i.ge = getelementptr inbounds nuw [16 x i8], ptr %.sink160.i, i64 %.sroa.597.0.copyload.i ; 2 uses
   store double %.sink158.i, ptr %i.ge, align 8, !noalias !139814
   %.sroa.483.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ge, i64 8
@@ -2824,6 +2816,10 @@ bb.aq:                                            ; preds = %10, %._crit_edge.i,
   %storemerge.i = add i64 %.sroa.597.0.copyload.i, 1 ; 2 uses
   store i64 %storemerge.i, ptr %i.au, align 8, !noalias !139814
   br label %bb.k
+
+10:                                               ; preds = %bb.ap, %bb.ao
+  %11 = load ptr, ptr %i.at, align 8, !alias.scope !139837, !noalias !139814, !nonnull !58, !noundef !58
+  br label %bb.aq
 
 .loopexit.split-lp.loopexit.split-lp.i.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %bb.ap, %bb.an, %.loopexit, %bb.u
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }

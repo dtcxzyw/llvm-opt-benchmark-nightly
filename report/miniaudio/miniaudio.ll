@@ -205,7 +205,7 @@ bb.ec:                                            ; preds = %._crit_edge.i146
   br i1 %i.aze, label %.lr.ph.i80.i, label %ma_dr_mp3_L3_midside_stereo.exit.i
 
 .lr.ph.i80.i:                                     ; preds = %bb.ec, %.lr.ph.i80.i
-  %indvars.iv.i81.i = phi i64 [ %indvars.iv.next.i82.i.1, %.lr.ph.i80.i ], [ 0, %bb.ec ] ; 4 uses
+  %indvars.iv.i81.i = phi i64 [ %indvars.iv.next.i82.i.1, %.lr.ph.i80.i ], [ 0, %bb.ec ] ; 5 uses
   %i.azf = getelementptr inbounds nuw [4 x i8], ptr %i.nx, i64 %indvars.iv.i81.i ; 2 uses
   %i.azg = load <4 x float>, ptr %i.azf, align 1, !tbaa !119 ; 2 uses
   %i.azh = getelementptr inbounds nuw [4 x i8], ptr %i.oi, i64 %indvars.iv.i81.i ; 2 uses
@@ -214,7 +214,7 @@ bb.ec:                                            ; preds = %._crit_edge.i146
   store <4 x float> %i.azj, ptr %i.azf, align 1, !tbaa !119
   %i.azk = fsub <4 x float> %i.azg, %i.azi
   store <4 x float> %i.azk, ptr %i.azh, align 1, !tbaa !119
-  %indvars.iv.next.i82.i = or disjoint i64 %indvars.iv.i81.i, 4 ; 3 uses
+  %indvars.iv.next.i82.i = or disjoint i64 %indvars.iv.i81.i, 4 ; 2 uses
   %i.azl = getelementptr inbounds nuw [4 x i8], ptr %i.nx, i64 %indvars.iv.next.i82.i ; 2 uses
   %i.azm = load <4 x float>, ptr %i.azl, align 1, !tbaa !119 ; 2 uses
   %i.azn = getelementptr inbounds nuw [4 x i8], ptr %i.oi, i64 %indvars.iv.next.i82.i ; 2 uses
@@ -224,7 +224,7 @@ bb.ec:                                            ; preds = %._crit_edge.i146
   %i.azq = fsub <4 x float> %i.azm, %i.azo
   store <4 x float> %i.azq, ptr %i.azn, align 1, !tbaa !119
   %indvars.iv.next.i82.i.1 = add nuw nsw i64 %indvars.iv.i81.i, 8
-  %i.azr = icmp samesign ult i64 %indvars.iv.next.i82.i, 569
+  %i.azr = icmp samesign ult i64 %indvars.iv.i81.i, 565
   br i1 %i.azr, label %.lr.ph.i80.i, label %ma_dr_mp3_L3_midside_stereo.exit.i, !llvm.loop !3000
 
 ma_dr_mp3_L3_midside_stereo.exit.i:               ; preds = %.lr.ph.i80.i, %bb.ec, %ma_dr_mp3_L3_intensity_stereo.exit.i

@@ -1,9 +1,9 @@
 Download link: https://huggingface.co/buckets/llvm-opt-benchmark/llvm-opt-benchmark/resolve/darktable/original/introspection_denoiseprofile?download=true
 inline.NumInlined: 157
 inline.NumDeleted: 53
-loop-unroll.NumCompletelyUnrolled: 79
+loop-unroll.NumCompletelyUnrolled: 81
 loop-unroll.NumRuntimeUnrolled: 1
-loop-unroll.NumUnrolled: 80
+loop-unroll.NumUnrolled: 82
 begin_hunk_0_@backtransform_v2:bb.a
   %i.av = shufflevector <8 x float> %broadcast.splatinsert74, <8 x float> poison, <16 x i32> zeroinitializer
   %i.aw = shufflevector <8 x float> %broadcast.splatinsert79, <8 x float> %broadcast.splatinsert81, <16 x i32> <i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 0, i32 8, i32 8, i32 8, i32 8, i32 8, i32 8, i32 8, i32 8>
@@ -205,12 +205,44 @@ bb.a:
 .preheader37.preheader:                           ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !12
   %.not = icmp eq i64 %0, 0
-  br i1 %.not, label %common.ret, label %.preheader.preheader.a
+  br i1 %.not, label %common.ret, label %.preheader.preheader
 
-.preheader.preheader.a:                           ; preds = %.preheader37.preheader
-  %3 = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 3 uses
-  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 3 uses
+.preheader.preheader:                             ; preds = %.preheader37.preheader
+  %3 = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 4 uses
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 4 uses
+  %6 = getelementptr i8, ptr %2, i64 16
+  %7 = shl nuw nsw i64 %0, 4
+  %8 = getelementptr i8, ptr %1, i64 %7
+  %bound0 = icmp ult ptr %2, %8
+  %bound1 = icmp ult ptr %1, %6
+  %found.conflict = and i1 %bound0, %bound1
+  br i1 %found.conflict, label %.preheader.preheader.a, label %vector.body
+
+vector.body:                                      ; preds = %.preheader.preheader
+  %trip.count.minus.1 = add nsw i64 %0, -1
+  %broadcast.splatinsert = insertelement <4 x i64> poison, i64 %trip.count.minus.1, i64 0
+  %broadcast.splat = shufflevector <4 x i64> %broadcast.splatinsert, <4 x i64> poison, <4 x i32> zeroinitializer
+  %9 = icmp uge <4 x i64> %broadcast.splat, <i64 0, i64 1, i64 2, i64 3> ; 4 uses
+  %wide.gep = getelementptr inbounds nuw i8, ptr %1, <4 x i64> <i64 0, i64 16, i64 32, i64 48> ; 4 uses
+  %wide.masked.gather = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep, <4 x i1> %9, <4 x float> zeroinitializer), !tbaa !12, !alias.scope !402
+  %wide.gep48 = getelementptr inbounds nuw i8, <4 x ptr> %wide.gep, i64 4
+  %wide.masked.gather49 = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep48, <4 x i1> %9, <4 x float> zeroinitializer), !tbaa !12, !alias.scope !402
+  %wide.gep50 = getelementptr inbounds nuw i8, <4 x ptr> %wide.gep, i64 8
+  %wide.masked.gather51 = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep50, <4 x i1> %9, <4 x float> zeroinitializer), !tbaa !12, !alias.scope !402
+  %wide.gep52 = getelementptr inbounds nuw i8, <4 x ptr> %wide.gep, i64 12
+  %wide.masked.gather53 = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep52, <4 x i1> %9, <4 x float> zeroinitializer), !tbaa !12, !alias.scope !402
+  %10 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %wide.masked.gather53)
+  %11 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %wide.masked.gather51)
+  %12 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %wide.masked.gather49)
+  %13 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %wide.masked.gather)
+  store float %13, ptr %2, align 4, !tbaa !12, !alias.scope !403, !noalias !402
+  store float %12, ptr %3, align 4, !tbaa !12, !alias.scope !403, !noalias !402
+  store float %11, ptr %4, align 4, !tbaa !12, !alias.scope !403, !noalias !402
+  store float %10, ptr %5, align 4, !tbaa !12, !alias.scope !403, !noalias !402
+  br label %common.ret
+
+.preheader.preheader.a:                           ; preds = %.preheader.preheader
   %i.b = load float, ptr %1, align 4, !tbaa !12   ; 2 uses
   store float %i.b, ptr %2, align 4, !tbaa !12
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 4
@@ -264,7 +296,7 @@ bb.a:
   store float %i.af, ptr %5, align 4, !tbaa !12
   br label %common.ret
 
-common.ret:                                       ; preds = %.preheader37.preheader, %.preheader.2, %.preheader.1, %.preheader.preheader.a, %.loopexit.loopexit43
+common.ret:                                       ; preds = %.preheader37.preheader, %vector.body, %.preheader.2, %.preheader.1, %.preheader.preheader.a, %.loopexit.loopexit43
   ret void
 
 .loopexit.loopexit43:                             ; preds = %bb.a
@@ -291,15 +323,76 @@ bb.a:
 .preheader43.preheader:                           ; preds = %bb.a
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(16) %2, i8 0, i64 16, i1 false), !tbaa !12
   %.not = icmp eq i64 %0, 0
-  br i1 %.not, label %common.ret, label %.preheader.preheader.a
+  br i1 %.not, label %common.ret, label %.preheader.preheader
 
-.preheader.preheader.a:                           ; preds = %.preheader43.preheader
-  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 3 uses
-  %5 = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 3 uses
-  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
-  %7 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
-  %8 = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 3 uses
-  %9 = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 3 uses
+.preheader.preheader:                             ; preds = %.preheader43.preheader
+  %4 = getelementptr inbounds nuw i8, ptr %3, i64 4 ; 4 uses
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 4 ; 4 uses
+  %6 = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
+  %8 = getelementptr inbounds nuw i8, ptr %3, i64 12 ; 4 uses
+  %9 = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 4 uses
+  %10 = getelementptr i8, ptr %2, i64 16          ; 2 uses
+  %11 = shl nuw nsw i64 %0, 4
+  %12 = getelementptr i8, ptr %1, i64 %11
+  %13 = getelementptr i8, ptr %3, i64 16
+  %bound0 = icmp ult ptr %2, %12
+  %bound1 = icmp ult ptr %1, %10
+  %found.conflict = and i1 %bound0, %bound1
+  %bound055 = icmp ult ptr %2, %13
+  %bound156 = icmp ult ptr %3, %10
+  %found.conflict57 = and i1 %bound055, %bound156
+  %conflict.rdx = or i1 %found.conflict, %found.conflict57
+  br i1 %conflict.rdx, label %.preheader.preheader.a, label %vector.body
+
+vector.body:                                      ; preds = %.preheader.preheader
+  %trip.count.minus.1 = add nsw i64 %0, -1
+  %broadcast.splatinsert = insertelement <4 x i64> poison, i64 %trip.count.minus.1, i64 0
+  %broadcast.splat = shufflevector <4 x i64> %broadcast.splatinsert, <4 x i64> poison, <4 x i32> zeroinitializer
+  %14 = load float, ptr %8, align 4, !tbaa !12, !alias.scope !408
+  %broadcast.splatinsert73 = insertelement <4 x float> poison, float %14, i64 0
+  %broadcast.splat74 = shufflevector <4 x float> %broadcast.splatinsert73, <4 x float> poison, <4 x i32> zeroinitializer
+  %15 = load float, ptr %6, align 4, !tbaa !12, !alias.scope !408
+  %broadcast.splatinsert69 = insertelement <4 x float> poison, float %15, i64 0
+  %broadcast.splat70 = shufflevector <4 x float> %broadcast.splatinsert69, <4 x float> poison, <4 x i32> zeroinitializer
+  %16 = load float, ptr %4, align 4, !tbaa !12, !alias.scope !408
+  %broadcast.splatinsert65 = insertelement <4 x float> poison, float %16, i64 0
+  %broadcast.splat66 = shufflevector <4 x float> %broadcast.splatinsert65, <4 x float> poison, <4 x i32> zeroinitializer
+  %17 = load float, ptr %3, align 4, !tbaa !12, !alias.scope !408
+  %broadcast.splatinsert61 = insertelement <4 x float> poison, float %17, i64 0
+  %broadcast.splat62 = shufflevector <4 x float> %broadcast.splatinsert61, <4 x float> poison, <4 x i32> zeroinitializer
+  %18 = icmp uge <4 x i64> %broadcast.splat, <i64 0, i64 1, i64 2, i64 3> ; 8 uses
+  %wide.gep = getelementptr inbounds nuw i8, ptr %1, <4 x i64> <i64 0, i64 16, i64 32, i64 48> ; 4 uses
+  %wide.masked.gather = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep, <4 x i1> %18, <4 x float> poison), !tbaa !12, !alias.scope !409
+  %19 = fsub reassoc nsz arcp contract afn <4 x float> %wide.masked.gather, %broadcast.splat62 ; 2 uses
+  %20 = fmul reassoc nsz arcp contract afn <4 x float> %19, %19
+  %wide.gep63 = getelementptr inbounds nuw i8, <4 x ptr> %wide.gep, i64 4
+  %wide.masked.gather64 = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep63, <4 x i1> %18, <4 x float> poison), !tbaa !12, !alias.scope !409
+  %21 = fsub reassoc nsz arcp contract afn <4 x float> %wide.masked.gather64, %broadcast.splat66 ; 2 uses
+  %22 = fmul reassoc nsz arcp contract afn <4 x float> %21, %21
+  %wide.gep67 = getelementptr inbounds nuw i8, <4 x ptr> %wide.gep, i64 8
+  %wide.masked.gather68 = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep67, <4 x i1> %18, <4 x float> poison), !tbaa !12, !alias.scope !409
+  %23 = fsub reassoc nsz arcp contract afn <4 x float> %wide.masked.gather68, %broadcast.splat70 ; 2 uses
+  %24 = fmul reassoc nsz arcp contract afn <4 x float> %23, %23
+  %wide.gep71 = getelementptr inbounds nuw i8, <4 x ptr> %wide.gep, i64 12
+  %wide.masked.gather72 = tail call <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr> align 4 %wide.gep71, <4 x i1> %18, <4 x float> poison), !tbaa !12, !alias.scope !409
+  %25 = fsub reassoc nsz arcp contract afn <4 x float> %wide.masked.gather72, %broadcast.splat74 ; 2 uses
+  %26 = fmul reassoc nsz arcp contract afn <4 x float> %25, %25
+  %27 = select reassoc nsz arcp contract afn <4 x i1> %18, <4 x float> %26, <4 x float> zeroinitializer
+  %28 = select reassoc nsz arcp contract afn <4 x i1> %18, <4 x float> %24, <4 x float> zeroinitializer
+  %29 = select reassoc nsz arcp contract afn <4 x i1> %18, <4 x float> %22, <4 x float> zeroinitializer
+  %30 = select reassoc nsz arcp contract afn <4 x i1> %18, <4 x float> %20, <4 x float> zeroinitializer
+  %31 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %27)
+  %32 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %28)
+  %33 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %29)
+  %34 = tail call reassoc nsz arcp contract afn float @llvm.vector.reduce.fadd.v4f32(float 0.000000e+00, <4 x float> %30)
+  store float %34, ptr %2, align 4, !tbaa !12, !alias.scope !410, !noalias !411
+  store float %33, ptr %5, align 4, !tbaa !12, !alias.scope !410, !noalias !411
+  store float %32, ptr %7, align 4, !tbaa !12, !alias.scope !410, !noalias !411
+  store float %31, ptr %9, align 4, !tbaa !12, !alias.scope !410, !noalias !411
+  br label %common.ret
+
+.preheader.preheader.a:                           ; preds = %.preheader.preheader
   %i.b = load float, ptr %1, align 4, !tbaa !12
   %i.c = load float, ptr %3, align 4, !tbaa !12
   %i.d = fsub reassoc nsz arcp contract afn float %i.b, %i.c ; 2 uses
@@ -389,7 +482,7 @@ bb.a:
   store float %i.bp, ptr %9, align 4, !tbaa !12
   br label %common.ret
 
-common.ret:                                       ; preds = %.preheader43.preheader, %.preheader.2, %.preheader.1, %.preheader.preheader.a, %.loopexit.loopexit49
+common.ret:                                       ; preds = %.preheader43.preheader, %vector.body, %.preheader.2, %.preheader.1, %.preheader.preheader.a, %.loopexit.loopexit49
   ret void
 
 .loopexit.loopexit49:                             ; preds = %bb.a
@@ -654,6 +747,9 @@ declare <8 x float> @llvm.masked.gather.v8f32.v8p0(<8 x ptr>, <8 x i1>, <8 x flo
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare float @llvm.vector.reduce.fadd.v4f32(float, <4 x float>) #8
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(read)
+declare <4 x float> @llvm.masked.gather.v4f32.v4p0(<4 x ptr>, <4 x i1>, <4 x float>) #25
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <4 x float> @llvm.exp.v4f32(<4 x float>) #8
@@ -1057,4 +1153,17 @@ begin_hunk_1_@llvm.exp.v2f32
 !396 = distinct !{!396, !135}
 !397 = !{!393}
 !398 = !{!394}
+!399 = distinct !{!399, i1 false, !"LVerDomain"}
+!400 = distinct !{!400, !399}
+!401 = distinct !{!401, !399}
+!402 = !{!400}
+!403 = !{!401}
+!404 = distinct !{!404, i1 false, !"LVerDomain"}
+!405 = distinct !{!405, !404}
+!406 = distinct !{!406, !404}
+!407 = distinct !{!407, !404}
+!408 = !{!405}
+!409 = !{!406}
+!410 = !{!407}
+!411 = !{!406, !405}
 end_hunk_1

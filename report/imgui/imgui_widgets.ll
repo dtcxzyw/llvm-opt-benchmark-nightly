@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %_ZN5ImGui9Separator
 bb.e:                                             ; preds = %_ZN5ImGui9SeparatorEv.exit, %bb.d
   call void @_ZN5ImGui18SetCursorScreenPosERK6ImVec2(ptr noundef nonnull align 4 dereferenceable(8) %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #41
-  %.not30 = icmp eq i32 %i.c, 0                   ; 5 uses
-  %i.z = select i1 %.not30, i64 16, i64 12        ; 2 uses
-  %5 = select i1 %.not30, i64 0, i64 4
+  %.not30 = icmp eq i32 %i.c, 0                   ; 3 uses
+  %i.z = select i1 %.not30, i64 16, i64 12        ; 4 uses
+  %5 = sub nuw nsw i64 16, %i.z
   %.sroa.sel.v = select i1 %.not30, i64 16, i64 12
   %.sroa.sel = getelementptr inbounds nuw i8, ptr %4, i64 %.sroa.sel.v
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %.sroa.sel, i8 0, i64 %5, i1 false)
@@ -260,7 +260,7 @@ bb.g:                                             ; preds = %_ZN5ImGui9Separator
 bb.h:                                             ; preds = %bb.g, %_ZN5ImGui9SeparatorEv.exit.1
   call void @_ZN5ImGui18SetCursorScreenPosERK6ImVec2(ptr noundef nonnull align 4 dereferenceable(8) %3)
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #41
-  %6 = select i1 %.not30, i64 0, i64 4
+  %6 = sub nuw nsw i64 16, %i.z
   %.sroa.sel39.v = select i1 %.not30, i64 16, i64 12
   %.sroa.sel39 = getelementptr inbounds nuw i8, ptr %4, i64 %.sroa.sel39.v
   call void @llvm.memset.p0.i64(ptr nonnull align 4 %.sroa.sel39, i8 0, i64 %6, i1 false)

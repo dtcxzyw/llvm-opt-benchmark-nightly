@@ -205,7 +205,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   %i.eg = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.eh = add i64 %i.eg, 1
   store i64 %i.eh, ptr %i.k, align 8, !tbaa !990
-  %i.ei = trunc nsw i64 %.03084 to i32
+  %i.ei = trunc i64 %.03084 to i32
   %i.ej = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.ek = getelementptr inbounds nuw [4 x i8], ptr %i.ej, i64 %i.eg
   store i32 %i.ei, ptr %i.ek, align 4, !tbaa !118
@@ -608,7 +608,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   %i.ff = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.fg = add i64 %i.ff, 1
   store i64 %i.fg, ptr %i.k, align 8, !tbaa !990
-  %i.fh = trunc nsw i64 %.03098 to i32
+  %i.fh = trunc i64 %.03098 to i32
   %i.fi = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.fj = getelementptr inbounds nuw [4 x i8], ptr %i.fi, i64 %i.ff
   store i32 %i.fh, ptr %i.fj, align 4, !tbaa !118
@@ -1011,7 +1011,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao
   %i.gv = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.gw = add i64 %i.gv, 1
   store i64 %i.gw, ptr %i.k, align 8, !tbaa !990
-  %i.gx = trunc nsw i64 %.030118 to i32
+  %i.gx = trunc i64 %.030118 to i32
   %i.gy = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.gz = getelementptr inbounds nuw [4 x i8], ptr %i.gy, i64 %i.gv
   store i32 %i.gx, ptr %i.gz, align 4, !tbaa !118
@@ -1414,7 +1414,7 @@ bb.bc:                                            ; preds = %bb.bb, %bb.ba
   %i.if = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.ig = add i64 %i.if, 1
   store i64 %i.ig, ptr %i.k, align 8, !tbaa !990
-  %i.ih = trunc nsw i64 %.030118 to i32
+  %i.ih = trunc i64 %.030118 to i32
   %i.ii = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.ij = getelementptr inbounds nuw [4 x i8], ptr %i.ii, i64 %i.if
   store i32 %i.ih, ptr %i.ij, align 4, !tbaa !118
@@ -1817,7 +1817,7 @@ bb.ar:                                            ; preds = %bb.aq, %bb.ap
   %i.jf = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.jg = add i64 %i.jf, 1
   store i64 %i.jg, ptr %i.k, align 8, !tbaa !990
-  %i.jh = trunc nsw i64 %.030129 to i32
+  %i.jh = trunc i64 %.030129 to i32
   %i.ji = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.jj = getelementptr inbounds nuw [4 x i8], ptr %i.ji, i64 %i.jf
   store i32 %i.jh, ptr %i.jj, align 4, !tbaa !118
@@ -2195,7 +2195,7 @@ bb.y:                                             ; preds = %bb.x, %bb.w
   %i.eg = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.eh = add i64 %i.eg, 1
   store i64 %i.eh, ptr %i.k, align 8, !tbaa !990
-  %i.ei = trunc nsw i64 %.03084 to i32
+  %i.ei = trunc i64 %.03084 to i32
   %i.ej = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.ek = getelementptr inbounds nuw [4 x i8], ptr %i.ej, i64 %i.eg
   store i32 %i.ei, ptr %i.ek, align 4, !tbaa !118
@@ -2598,7 +2598,7 @@ bb.x:                                             ; preds = %bb.w, %bb.v
   %i.ff = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.fg = add i64 %i.ff, 1
   store i64 %i.fg, ptr %i.k, align 8, !tbaa !990
-  %i.fh = trunc nsw i64 %.03098 to i32
+  %i.fh = trunc i64 %.03098 to i32
   %i.fi = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.fj = getelementptr inbounds nuw [4 x i8], ptr %i.fi, i64 %i.ff
   store i32 %i.fh, ptr %i.fj, align 4, !tbaa !118
@@ -3001,7 +3001,7 @@ bb.aq:                                            ; preds = %bb.ap, %bb.ao
   %i.gv = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.gw = add i64 %i.gv, 1
   store i64 %i.gw, ptr %i.k, align 8, !tbaa !990
-  %i.gx = trunc nsw i64 %.030118 to i32
+  %i.gx = trunc i64 %.030118 to i32
   %i.gy = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.gz = getelementptr inbounds nuw [4 x i8], ptr %i.gy, i64 %i.gv
   store i32 %i.gx, ptr %i.gz, align 4, !tbaa !118
@@ -3404,7 +3404,7 @@ bb.al:                                            ; preds = %bb.ak, %bb.aj
   %i.hj = load i64, ptr %i.k, align 8, !tbaa !990 ; 2 uses
   %i.hk = add i64 %i.hj, 1
   store i64 %i.hk, ptr %i.k, align 8, !tbaa !990
-  %i.hl = trunc nsw i64 %.030129 to i32
+  %i.hl = trunc i64 %.030129 to i32
   %i.hm = load ptr, ptr %i.am, align 8, !tbaa !470
   %i.hn = getelementptr inbounds nuw [4 x i8], ptr %i.hm, i64 %i.hj
   store i32 %i.hl, ptr %i.hn, align 4, !tbaa !118

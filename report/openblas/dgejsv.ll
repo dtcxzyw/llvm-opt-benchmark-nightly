@@ -202,7 +202,7 @@ bb.z:                                             ; preds = %bb.y
   br i1 %i.bv, label %bb.am, label %bb.aa
 
 bb.aa:                                            ; preds = %bb.z, %bb.y
-  %i.bw = shl i32 %i.bp, 2                        ; 2 uses
+  %i.bw = shl i32 %i.bp, 2                        ; 3 uses
   %i.bx = or disjoint i32 %i.bw, 1                ; 3 uses
   %i.by = shl nuw i32 %i.bn, 1
   %i.bz = add nsw i32 %i.bp, %i.by                ; 5 uses
@@ -220,10 +220,11 @@ bb.aa:                                            ; preds = %bb.z, %bb.y
   br i1 %or.cond13, label %bb.ac, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %19 = load i32, ptr %16, align 4, !tbaa !114
-  %20 = tail call i32 @llvm.smax.i32(i32 %i.bx, i32 %i.bz)
-  %i.ci = tail call i32 @llvm.smax.i32(i32 %20, i32 7)
-  %i.cj = icmp slt i32 %19, %i.ci
+  %19 = icmp slt i32 %i.bw, 7
+  %20 = select i1 %19, i32 7, i32 %i.bx
+  %21 = load i32, ptr %16, align 4, !tbaa !114
+  %i.ci = tail call i32 @llvm.smax.i32(i32 %20, i32 %i.bz)
+  %i.cj = icmp slt i32 %21, %i.ci
   br i1 %i.cj, label %bb.am, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab, %bb.aa

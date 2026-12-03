@@ -205,9 +205,9 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 _ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE4rankEv.exit: ; preds = %scalar.ph, %middle.block, %_ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE9thresholdEv.exit.i._ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE4rankEv.exit_crit_edge
   %i.bm = phi i64 [ %.pre, %_ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE9thresholdEv.exit.i._ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE4rankEv.exit_crit_edge ], [ %i.v, %middle.block ], [ %i.v, %scalar.ph ]
-  %.07.lcssa.i = phi i64 [ 0, %_ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE9thresholdEv.exit.i._ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE4rankEv.exit_crit_edge ], [ %i.bc, %middle.block ], [ %i.bk, %scalar.ph ] ; 10 uses
+  %.07.lcssa.i = phi i64 [ 0, %_ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE9thresholdEv.exit.i._ZNK5Eigen19ColPivHouseholderQRINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEEE4rankEv.exit_crit_edge ], [ %i.bc, %middle.block ], [ %i.bk, %scalar.ph ] ; 11 uses
   %i.bn = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 2 uses
-  %i.bo = load i64, ptr %i.bn, align 8, !tbaa !33 ; 13 uses
+  %i.bo = load i64, ptr %i.bn, align 8, !tbaa !33 ; 14 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 3 uses
   %i.bq = getelementptr inbounds nuw i8, ptr %0, i64 160 ; 3 uses
   %.sroa.speculated = tail call i64 @llvm.smin.i64(i64 %i.bo, i64 %i.bm) ; 5 uses
@@ -301,10 +301,9 @@ bb.l:                                             ; preds = %_ZN5Eigen15PlainObj
   br i1 %i.co, label %.lr.ph, label %.loopexit
 
 .lr.ph:                                           ; preds = %bb.l
-  %i.cp = sub i64 %i.bo, %.07.lcssa.i             ; 13 uses
+  %i.cp = sub i64 %i.bo, %.07.lcssa.i             ; 12 uses
   %i.cq = add nuw nsw i64 %i.cp, 1                ; 2 uses
   %i.cr = icmp sgt i64 %i.cp, 1
-  %3 = add i64 %i.cp, -1                          ; 2 uses
   %i.cs = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.ct = getelementptr inbounds nuw i8, ptr %1, i64 16
   %i.cu = getelementptr inbounds nuw i8, ptr %1, i64 24
@@ -321,12 +320,14 @@ bb.l:                                             ; preds = %_ZN5Eigen15PlainObj
   %.sroa.1294.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 88
   %.sroa.1395.0..sroa_idx = getelementptr inbounds nuw i8, ptr %2, i64 96
   %i.cy = shl i64 %.07.lcssa.i, 3                 ; 3 uses
-  %i.cz = add i64 %i.cy, -8                       ; 4 uses
+  %3 = add i64 %i.cy, -8                          ; 4 uses
+  %4 = xor i64 %.07.lcssa.i, -1
+  %i.cz = add i64 %i.bo, %4                       ; 2 uses
   %i.da = add i64 %i.bo, -2
   %i.db = sub i64 %i.da, %.07.lcssa.i
-  %xtraiter308 = and i64 %3, 3                    ; 3 uses
+  %xtraiter308 = and i64 %i.cz, 3                 ; 3 uses
   %i.dc = icmp ult i64 %i.db, 3
-  %unroll_iter = and i64 %3, -4
+  %unroll_iter = and i64 %i.cz, -4
   %lcmp.mod309.not = icmp eq i64 %xtraiter308, 0
   %lcmp.mod311 = icmp ne i64 %xtraiter308, 0
   %min.iters.check239 = icmp ugt i64 %i.cp, 3
@@ -375,7 +376,7 @@ _ZN5Eigen8internal13first_alignedILi16EdlEET1_PKT0_S2_.exit.i.i.i.i.i.i: ; preds
 
 vector.memcheck281:                               ; preds = %.lr.ph.i.i.i.i.i.i.i.preheader
   %i.dv = shl i64 %indvar, 3
-  %i.dw = sub i64 %i.cz, %i.dv
+  %i.dw = sub i64 %3, %i.dv
   %i.dx = mul i64 %i.dh, %i.dw
   %i.dy = shl i64 %.0.i.i.i.i.i.i.i, 3
   %i.dz = getelementptr i8, ptr %i.dg, i64 %i.dx
@@ -472,7 +473,7 @@ _ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dens
 
 vector.memcheck258:                               ; preds = %.lr.ph.i17.i.i.i.i.i.i.preheader
   %i.fd = mul i64 %indvar, -8                     ; 2 uses
-  %i.fe = add i64 %i.cz, %i.fd                    ; 2 uses
+  %i.fe = add i64 %3, %i.fd                       ; 2 uses
   %i.ff = mul i64 %i.dh, %i.fe
   %i.fg = shl i64 %i.ds, 4                        ; 2 uses
   %i.fh = shl i64 %.0.i.i.i.i.i.i.i, 3            ; 2 uses
@@ -875,7 +876,7 @@ _ZN5Eigen8internal13first_alignedILi16EdlEET1_PKT0_S2_.exit.i.i.i.i.i.i36: ; pre
 
 vector.memcheck207:                               ; preds = %.lr.ph.i.i.i.i.i.i.i45.preheader
   %i.ma = shl i64 %indvar, 3
-  %i.mb = sub i64 %i.cz, %i.ma
+  %i.mb = sub i64 %3, %i.ma
   %i.mc = mul i64 %i.lk, %i.mb
   %i.md = shl i64 %.0.i.i.i.i.i.i.i37, 3
   %i.me = getelementptr i8, ptr %i.lj, i64 %i.mc
@@ -972,7 +973,7 @@ _ZN5Eigen8internal31unaligned_dense_assignment_loopILb0EE3runINS0_31generic_dens
 
 vector.memcheck:                                  ; preds = %.lr.ph.i17.i.i.i.i.i.i40.preheader
   %i.ni = mul i64 %indvar, -8                     ; 2 uses
-  %i.nj = add i64 %i.cz, %i.ni                    ; 2 uses
+  %i.nj = add i64 %3, %i.ni                       ; 2 uses
   %i.nk = mul i64 %i.lk, %i.nj
   %i.nl = shl i64 %i.lw, 4                        ; 2 uses
   %i.nm = shl i64 %.0.i.i.i.i.i.i.i37, 3          ; 2 uses
@@ -1375,12 +1376,12 @@ _ZN5Eigen15PermutationBaseINS_17PermutationMatrixILin1ELin1EiEEE11setIdentityEv.
 define linkonce_odr dso_local void @_ZNK5Eigen10MatrixBaseINS_5BlockINS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEEE15makeHouseholderINS_11VectorBlockIS5_Lin1EEEEEvRT_RdSC_(ptr noundef nonnull align 1 dereferenceable(1) %0, ptr noundef nonnull align 8 dereferenceable(152) %1, ptr noundef nonnull align 8 dereferenceable(8) %2, ptr noundef nonnull align 8 dereferenceable(8) %3) local_unnamed_addr #0 comdat align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %i.b = load i64, ptr %i.a, align 8, !tbaa !38   ; 7 uses
-  %i.c = add nsw i64 %i.b, -1                     ; 4 uses
+  %i.b = load i64, ptr %i.a, align 8, !tbaa !38   ; 4 uses
+  %i.c = add i64 %i.b, -1                         ; 7 uses
   %i.d = load ptr, ptr %0, align 8, !tbaa !132    ; 5 uses
   %i.e = ptrtoaddr ptr %i.d to i64                ; 2 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 23 uses
-  %or.cond = icmp eq i64 %i.b, 1
+  %or.cond = icmp eq i64 %i.c, 0
   br i1 %or.cond, label %_ZNK5Eigen10MatrixBaseINS_5BlockIKNS1_INS1_INS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELin1ELi1ELb1EEELin1ELi1ELb0EEELin1ELi1ELb0EEEE11squaredNormEv.exit.thread, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -1394,14 +1395,14 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.k = load <2 x double>, ptr %i.f, align 1, !tbaa !123 ; 2 uses
   %i.l = fmul <2 x double> %i.k, %i.k             ; 3 uses
-  %i.m = icmp sgt i64 %i.b, 4
+  %i.m = icmp sgt i64 %i.c, 3
   br i1 %i.m, label %bb.d, label %bb.f
 
 bb.d:                                             ; preds = %bb.c
   %i.n = getelementptr inbounds nuw i8, ptr %i.d, i64 24
   %i.o = load <2 x double>, ptr %i.n, align 1, !tbaa !123 ; 2 uses
   %i.p = fmul <2 x double> %i.o, %i.o             ; 2 uses
-  %i.q = icmp samesign ugt i64 %i.b, 8
+  %i.q = icmp samesign ugt i64 %i.c, 7
   br i1 %i.q, label %.lr.ph.i.i.i.i, label %._crit_edge.i.i.i.i
 
 ._crit_edge.i.i.i.i:                              ; preds = %.lr.ph.i.i.i.i, %bb.d

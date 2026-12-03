@@ -202,10 +202,6 @@ bb.a:
   %i.c = icmp slt i32 %i.b, 0
   br i1 %i.c, label %4, label %bb.b
 
-4:                                                ; preds = %bb.a
-  %5 = tail call i32 (ptr, ...) @error(ptr noundef nonnull @.str.3, ptr noundef nonnull @__func__.common_file_write_uints, ptr noundef %0) #8 ; 0 uses
-  br label %.thread67
-
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp sgt i32 %2, 0
   br i1 %i.d, label %.lr.ph90, label %._crit_edge
@@ -220,6 +216,10 @@ bb.b:                                             ; preds = %bb.a
   %wide.trip.count = zext nneg i32 %2 to i64
   %cond = icmp eq i32 %3, 32
   br label %bb.c
+
+4:                                                ; preds = %bb.a
+  %5 = tail call i32 (ptr, ...) @error(ptr noundef nonnull @.str.3, ptr noundef nonnull @__func__.common_file_write_uints, ptr noundef %0) #8 ; 0 uses
+  br label %.thread67
 
 bb.c:                                             ; preds = %.lr.ph90.split, %._crit_edge.split.us
   %indvars.iv = phi i64 [ 0, %.lr.ph90.split ], [ %indvars.iv.next, %._crit_edge.split.us ] ; 3 uses

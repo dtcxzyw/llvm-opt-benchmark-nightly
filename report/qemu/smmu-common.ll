@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %.preheader, %trace_
   %.091 = phi i64 [ %i.eb, %trace_smmu_ptw_invalid_pte.exit ], [ %i.aj, %.preheader ] ; 7 uses
   %i.av = sub i32 3, %.092
   %i.aw = mul i32 %i.av, %i.g
-  %i.ax = add i32 %i.aw, %i.e                     ; 4 uses
+  %i.ax = add i32 %i.aw, %i.e                     ; 2 uses
   %i.ay = zext i32 %i.ax to i64                   ; 3 uses
   %i.az = shl nuw i64 1, %i.ay                    ; 4 uses
   %i.ba = lshr i64 %i.am, %i.ay
@@ -328,14 +328,8 @@ bb.s:                                             ; preds = %bb.r
   unreachable
 
 .split97:                                         ; preds = %bb.q
-  %5 = sub i32 48, %i.ax                          ; 2 uses
-  %6 = icmp slt i32 %i.ax, 0
-  %7 = icmp slt i32 %5, 1
-  %or.cond.not12.i.i = or i1 %6, %7
-  %8 = sub nsw i32 64, %i.ax
-  %.not.i.i114 = icmp sgt i32 %5, %8
-  %or.cond9.i.i = select i1 %or.cond.not12.i.i, i1 true, i1 %.not.i.i114
-  br i1 %or.cond9.i.i, label %bb.t, label %get_block_pte_address.exit
+  %or.cond.not12.i.i = icmp ugt i32 %i.ax, 47
+  br i1 %or.cond.not12.i.i, label %bb.t, label %get_block_pte_address.exit
 
 bb.t:                                             ; preds = %.split97
   call void @__assert_fail(ptr noundef nonnull @.str.10, ptr noundef nonnull @.str.11, i32 noundef 574, ptr noundef nonnull @__PRETTY_FUNCTION__.extract64) #12

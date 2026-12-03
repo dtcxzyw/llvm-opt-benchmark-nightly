@@ -205,19 +205,20 @@ bb.g:                                             ; preds = %.thread107, %bb.d
   br i1 %.not77, label %bb.o, label %bb.h
 
 bb.h:                                             ; preds = %bb.g
-  %.not.i = icmp samesign ult i32 %spec.select113, 65536 ; 2 uses
+  %.not.i = icmp samesign ult i32 %spec.select113, 65536 ; 3 uses
   %i.ao = lshr i32 %spec.select113, 16
   %spec.select.i = select i1 %.not.i, i32 %spec.select113, i32 %i.ao ; 3 uses
   %spec.select12.i.neg = select i1 %.not.i, i32 0, i32 -16
   %.not11.i = icmp samesign ult i32 %spec.select.i, 256 ; 2 uses
   %i.ap = lshr i32 %spec.select.i, 8
-  %.110.i.a = select i1 %.not11.i, i32 %spec.select.i, i32 %i.ap
-  %i.aq = zext nneg i32 %.110.i.a to i64
+  %.neg102 = select i1 %.not.i, i32 -8, i32 -24
+  %.110.i = select i1 %.not11.i, i32 %spec.select.i, i32 %i.ap
+  %.110.i.a = select i1 %.not11.i, i32 %spec.select12.i.neg, i32 %.neg102
+  %i.aq = zext nneg i32 %.110.i to i64
   %i.ar = getelementptr inbounds nuw i8, ptr @ff_log2_tab, i64 %i.aq
   %i.as = load i8, ptr %i.ar, align 1, !tbaa !41
   %i.at = zext i8 %i.as to i32
-  %3 = select i1 %.not11.i, i32 23, i32 15
-  %.neg100 = add nsw i32 %3, %spec.select12.i.neg
+  %.neg100 = add nsw i32 %.110.i.a, 23
   %i.au = sub nsw i32 %.neg100, %i.at             ; 2 uses
   %.not78 = icmp sgt i32 %i.b, %i.au
   %i.av = add nsw i32 %i.b, -1                    ; 2 uses

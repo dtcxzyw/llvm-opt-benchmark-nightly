@@ -205,16 +205,12 @@ bb.r:                                             ; preds = %bb.p
 
 bb.s:                                             ; preds = %._crit_edge
   tail call void @llvm.experimental.noalias.scope.decl(metadata !7654)
-  %i.ce = add nsw i64 %i.ca, %i.bx                ; 4 uses
+  %i.ce = add nsw i64 %i.ca, %i.bx                ; 3 uses
   %i.cf = icmp ult i64 %i.ce, %i.bx
-  br i1 %i.cf, label %bb.v, label %2, !prof !147
+  br i1 %i.cf, label %bb.v, label %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32, !prof !147
 
-2:                                                ; preds = %bb.s
-  %3 = mul nuw nsw i64 %i.ce, 104
-  %or.cond.i.i.i.i31 = icmp ugt i64 %i.ce, 88686269585142075
-  br i1 %or.cond.i.i.i.i31, label %bb.v, label %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32, !prof !164
-
-_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32: ; preds = %2
+_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32: ; preds = %bb.s
+  %2 = mul nuw nsw i64 %i.ce, 104
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !7655
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !7655
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
@@ -233,7 +229,7 @@ bb.t:                                             ; preds = %_ZN4core5alloc6layo
   %.sink.i.i.i.i = phi i64 [ 8, %bb.t ], [ 0, %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32 ]
   %i.cj = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 %.sink.i.i.i.i, ptr %i.cj, align 8, !alias.scope !7656, !noalias !7655
-  call fastcc void @_ZN5alloc7raw_vec11finish_grow17hf07e9cb553df11ecE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.b, i64 noundef 8, i64 noundef %3, ptr noalias noundef readonly align 8 captures(address) dereferenceable(24) %i.a), !noalias !7655
+  call fastcc void @_ZN5alloc7raw_vec11finish_grow17hf07e9cb553df11ecE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.b, i64 noundef 8, i64 noundef %2, ptr noalias noundef readonly align 8 captures(address) dereferenceable(24) %i.a), !noalias !7655
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !7655
   %i.ck = load i64, ptr %i.b, align 8, !range !167, !noalias !7655, !noundef !138
   %i.cl = trunc nuw i64 %i.ck to i1
@@ -254,9 +250,9 @@ bb.u:                                             ; preds = %"_ZN5alloc7raw_vec2
   store i64 %i.ce, ptr %i.bv, align 8, !alias.scope !7655
   br label %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$13reserve_exact17h276db0f150d5213cE.exit"
 
-bb.v:                                             ; preds = %bb.u, %2, %bb.s
-  %.sroa.3.0.i.ph.i = phi i64 [ undef, %bb.s ], [ undef, %2 ], [ %i.cp, %bb.u ]
-  %.sroa.0.0.i.ph.i = phi i64 [ 0, %bb.s ], [ 0, %2 ], [ %i.cn, %bb.u ]
+bb.v:                                             ; preds = %bb.u, %bb.s
+  %.sroa.3.0.i.ph.i = phi i64 [ undef, %bb.s ], [ %i.cp, %bb.u ]
+  %.sroa.0.0.i.ph.i = phi i64 [ 0, %bb.s ], [ %i.cn, %bb.u ]
   invoke void @_ZN5alloc7raw_vec12handle_error17h5794e6eba25188a7E(i64 noundef %.sroa.0.0.i.ph.i, i64 %.sroa.3.0.i.ph.i, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @567) #46
           to label %.noexc unwind label %bb.w, !noalias !7651
 
@@ -659,8 +655,7 @@ bb.d:                                             ; preds = %bb.n
   br i1 %.not32, label %._crit_edge, label %.lr.ph31
 
 .preheader:                                       ; preds = %bb.n, %.preheader.preheader
-  %.sroa.012.029 = phi i64 [ 0, %.preheader.preheader ], [ %i.ae, %bb.n ] ; 6 uses
-  %5 = or disjoint i64 %.sroa.012.029, 1          ; 2 uses
+  %.sroa.012.029 = phi i64 [ 0, %.preheader.preheader ], [ %i.ae, %bb.n ] ; 7 uses
   %i.o = add nuw nsw i64 %.sroa.012.029, 11       ; 2 uses
   %i.p = icmp samesign ult i64 %.sroa.012.029, 245
   br i1 %i.p, label %bb.k, label %bb.j
@@ -718,7 +713,7 @@ bb.k:                                             ; preds = %.preheader
   store float %.sroa.06.0, ptr %i.ad, align 8
   %i.ae = add nuw nsw i64 %.sroa.012.029, 2       ; 2 uses
   %i.af = add nuw nsw i64 %.sroa.012.029, 12      ; 2 uses
-  %i.ag = icmp samesign ult i64 %5, 245
+  %i.ag = icmp samesign ult i64 %.sroa.012.029, 244
   br i1 %i.ag, label %bb.m, label %bb.l
 
 bb.l:                                             ; preds = %.preheader.1
@@ -733,8 +728,9 @@ bb.m:                                             ; preds = %.preheader.1
 
 bb.n:                                             ; preds = %bb.m, %bb.l
   %.sroa.06.0.1 = phi float [ %i.ak, %bb.m ], [ %i.ai, %bb.l ]
-  %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %5
-  store float %.sroa.06.0.1, ptr %i.al, align 4
+  %i.al = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %.sroa.012.029
+  %5 = getelementptr inbounds nuw i8, ptr %i.al, i64 4
+  store float %.sroa.06.0.1, ptr %5, align 4
   %exitcond36.not.1 = icmp eq i64 %i.ae, 704
   br i1 %exitcond36.not.1, label %bb.d, label %.preheader
 

@@ -72,7 +72,7 @@ bb.b:                                             ; preds = %thread-pre-split
 
 bb.c:                                             ; preds = %bb.b
   %i.k = call i32 @GetVbrTag(ptr noundef nonnull %5, ptr noundef nonnull @buf) #8
-  %i.l = icmp ne i32 %i.k, 0                      ; 3 uses
+  %i.l = icmp ne i32 %i.k, 0                      ; 2 uses
   %i.m = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.n = load i32, ptr %i.m, align 4
   %narrow = select i1 %i.l, i32 %i.n, i32 0       ; 2 uses
@@ -113,12 +113,11 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.ak = load i32, ptr %i.aj, align 4, !tbaa !7
   store i32 %i.ak, ptr %3, align 4, !tbaa !7
   %i.al = load i32, ptr getelementptr inbounds nuw (i8, ptr @mp, i64 40), align 8, !tbaa !35
-  %6 = icmp ne i32 %narrow, 0
-  %or.cond3 = select i1 %i.l, i1 %6, i1 false
+  %.not = icmp eq i32 %narrow, 0
   %i.am = icmp eq i32 %i.al, 0
   %i.an = select i1 %i.am, i64 1152, i64 576
   %i.ao = mul nsw i64 %i.an, %.0
-  %storemerge = select i1 %or.cond3, i64 %i.ao, i64 4294967295
+  %storemerge = select i1 %.not, i64 4294967295, i64 %i.ao
   store i64 %storemerge, ptr %4, align 8, !tbaa !34
   br label %.loopexit
 

@@ -204,7 +204,7 @@ bb.aw:                                            ; preds = %effect_is_periodic.
   br label %effect_is_periodic.exit136.i.i
 
 effect_is_periodic.exit136.i.i:                   ; preds = %.split.i133.thread.i.i, %.split.i133.i.thread97.i, %.split.i133.i.thread94.i, %bb.aw, %effect_is_periodic.exit.split.i117.i.i, %get_effect_replay_delay.exit112.i.i, %get_effect_replay_length.exit.thread.i.i
-  %.val.i = phi i16 [ %.val.i113.i.i, %get_effect_replay_delay.exit112.i.i ], [ %.pr.pre.i.i, %get_effect_replay_length.exit.thread.i.i ], [ %.val.i113.i.i, %.split.i133.thread.i.i ], [ %.val.i113.i.i, %.split.i133.i.thread97.i ], [ %.val.i113.i.i, %effect_is_periodic.exit.split.i117.i.i ], [ %.val.i113.i.i, %.split.i133.i.thread94.i ], [ %.val.i113.i.i, %bb.aw ] ; 7 uses
+  %.val.i = phi i16 [ %.val.i113.i.i, %get_effect_replay_delay.exit112.i.i ], [ %.pr.pre.i.i, %get_effect_replay_length.exit.thread.i.i ], [ %.val.i113.i.i, %.split.i133.thread.i.i ], [ %.val.i113.i.i, %.split.i133.i.thread97.i ], [ %.val.i113.i.i, %effect_is_periodic.exit.split.i117.i.i ], [ %.val.i113.i.i, %.split.i133.i.thread94.i ], [ %.val.i113.i.i, %bb.aw ] ; 6 uses
   %i.kh = load i32, ptr %i.bh, align 8            ; 2 uses
   %i.ki = and i32 %i.kh, -9                       ; 5 uses
   store i32 %i.ki, ptr %i.bh, align 8
@@ -312,7 +312,7 @@ bb.bg:                                            ; preds = %bb.bf
   br i1 %i.lw, label %.split.i147.i.i, label %effect_is_periodic.exit.i
 
 .split.i147.i.i:                                  ; preds = %bb.bg
-  %i.lx = tail call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.val.i, i1 true)
+  %i.lx = tail call range(i16 0, 17) i16 @llvm.cttz.i16(i16 %.val.i, i1 true) ; 2 uses
   %.off.i148.i.i = add nsw i16 %i.lx, -1
   %switch.i149.i.i = icmp ult i16 %.off.i148.i.i, 5
   br i1 %switch.i149.i.i, label %bb.bh, label %effect_is_periodic.exit.i
@@ -342,7 +342,7 @@ bb.bh:                                            ; preds = %.split.i147.i.i
   %i.mq = select i1 %i.mp, i32 -1, i32 1          ; 2 uses
   %i.mr = getelementptr inbounds nuw i8, ptr %i.bg, i64 34
   %i.ms = load i16, ptr %i.mr, align 2
-  %i.mt = sext i16 %i.ms to i32                   ; 7 uses
+  %i.mt = sext i16 %i.ms to i32                   ; 5 uses
   %i.mu = getelementptr inbounds nuw i8, ptr %i.bg, i64 38
   %i.mv = load i16, ptr %i.mu, align 2
   %i.mw = zext i16 %i.mv to i64                   ; 2 uses
@@ -399,23 +399,15 @@ bb.bl:                                            ; preds = %get_effect_replay_l
 
 bb.bm:                                            ; preds = %bb.bl, %get_effect_replay_length.exit.i.i, %bb.bk, %bb.bj, %bb.bi
   %.048.i.i = phi i32 [ %i.nh, %bb.bi ], [ %i.oa, %bb.bl ], [ %i.mo, %get_effect_replay_length.exit.i.i ], [ %i.mo, %bb.bk ], [ %i.mo, %bb.bj ] ; 9 uses
-  %2 = sub i32 0, %.048.i.i
-  %3 = zext i16 %.val.i to i32                    ; 2 uses
-  %4 = tail call range(i32 0, 17) i32 @llvm.ctpop.i32(i32 %3)
-  %5 = icmp eq i32 %4, 1
-  br i1 %5, label %.split.i84.i, label %lg4ff_calculate_periodic.exit.i
-
-.split.i84.i:                                     ; preds = %bb.bm
-  %6 = tail call range(i32 0, 33) i32 @llvm.cttz.i32(i32 %3, i1 true)
-  switch i32 %6, label %lg4ff_calculate_periodic.exit.i [
-    i32 1, label %bb.bn
-    i32 2, label %bb.bo
-    i32 3, label %bb.bp
-    i32 4, label %bb.bq
-    i32 5, label %bb.br
+  switch i16 %i.lx, label %default.unreachable.i [
+    i16 1, label %bb.bn
+    i16 2, label %bb.bo
+    i16 3, label %bb.bp
+    i16 4, label %bb.bq
+    i16 5, label %bb.br
   ]
 
-bb.bn:                                            ; preds = %.split.i84.i
+bb.bn:                                            ; preds = %bb.bm
   %i.ob = getelementptr inbounds nuw i8, ptr %i.bg, i64 120
   %i.oc = load i32, ptr %i.ob, align 8
   %i.od = uitofp i32 %i.oc to double
@@ -428,7 +420,8 @@ bb.bn:                                            ; preds = %.split.i84.i
   %i.ok = add nsw i32 %i.oj, %i.mt
   br label %lg4ff_calculate_periodic.exit.i
 
-bb.bo:                                            ; preds = %.split.i84.i
+bb.bo:                                            ; preds = %bb.bm
+  %2 = sub i32 0, %.048.i.i
   %i.ol = getelementptr inbounds nuw i8, ptr %i.bg, i64 120
   %i.om = load i32, ptr %i.ol, align 8
   %i.on = icmp ult i32 %i.om, 180
@@ -436,7 +429,7 @@ bb.bo:                                            ; preds = %.split.i84.i
   %i.op = add nsw i32 %i.oo, %i.mt
   br label %lg4ff_calculate_periodic.exit.i
 
-bb.bp:                                            ; preds = %.split.i84.i
+bb.bp:                                            ; preds = %bb.bm
   %i.oq = getelementptr inbounds nuw i8, ptr %i.bg, i64 120
   %i.or = load i32, ptr %i.oq, align 8
   %i.os = zext i32 %i.or to i64
@@ -451,7 +444,7 @@ bb.bp:                                            ; preds = %.split.i84.i
   %i.pa = add i32 %i.oz, %i.oy
   br label %lg4ff_calculate_periodic.exit.i
 
-bb.bq:                                            ; preds = %.split.i84.i
+bb.bq:                                            ; preds = %bb.bm
   %i.pb = getelementptr inbounds nuw i8, ptr %i.bg, i64 120
   %i.pc = load i32, ptr %i.pb, align 8
   %i.pd = shl i32 %.048.i.i, 1
@@ -461,7 +454,7 @@ bb.bq:                                            ; preds = %.split.i84.i
   %i.ph = add i32 %i.pg, %i.pf
   br label %lg4ff_calculate_periodic.exit.i
 
-bb.br:                                            ; preds = %.split.i84.i
+bb.br:                                            ; preds = %bb.bm
   %i.pi = getelementptr inbounds nuw i8, ptr %i.bg, i64 120
   %i.pj = load i32, ptr %i.pi, align 8
   %i.pk = shl i32 %.048.i.i, 1
@@ -471,8 +464,11 @@ bb.br:                                            ; preds = %.split.i84.i
   %i.po = sub i32 %i.pn, %i.pm
   br label %lg4ff_calculate_periodic.exit.i
 
-lg4ff_calculate_periodic.exit.i:                  ; preds = %bb.br, %bb.bq, %bb.bp, %bb.bo, %bb.bn, %.split.i84.i, %bb.bm
-  %.0.i83.i = phi i32 [ %i.mt, %.split.i84.i ], [ %i.ok, %bb.bn ], [ %i.op, %bb.bo ], [ %i.pa, %bb.bp ], [ %i.ph, %bb.bq ], [ %i.po, %bb.br ], [ %i.mt, %bb.bm ]
+default.unreachable.i:                            ; preds = %bb.bm
+  unreachable
+
+lg4ff_calculate_periodic.exit.i:                  ; preds = %bb.br, %bb.bq, %bb.bp, %bb.bo, %bb.bn
+  %.0.i83.i = phi i32 [ %i.po, %bb.br ], [ %i.ok, %bb.bn ], [ %i.op, %bb.bo ], [ %i.pa, %bb.bp ], [ %i.ph, %bb.bq ]
   %i.pp = getelementptr inbounds nuw i8, ptr %i.bg, i64 136
   %i.pq = load double, ptr %i.pp, align 8
   %i.pr = sitofp i32 %.0.i83.i to double

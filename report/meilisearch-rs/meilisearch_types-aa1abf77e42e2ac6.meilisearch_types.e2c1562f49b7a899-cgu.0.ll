@@ -205,21 +205,16 @@ bb.dg:                                            ; preds = %bb.m
 
 bb.dh:                                            ; preds = %bb.de, %bb.cx
   %.sroa.017.0.i = phi i64 [ %.sroa.017.0.copyload.i, %bb.de ], [ 3, %bb.cx ]
-  %2 = and i64 %i.cy, 1
-  %3 = icmp eq i64 %2, 0
-  %.sroa.514.0.i = select i1 %3, i64 undef, i64 %.val96.i
-  %4 = and i64 %i.cv, 1
-  %5 = icmp eq i64 %4, 0
-  %.sroa.512.0.i = select i1 %5, i64 undef, i64 %.val98.i
-  %6 = and i64 %i.co, 1
-  %7 = icmp eq i64 %6, 0
-  %.sroa.58.0.i = select i1 %7, i64 undef, i64 %.val100.i
-  %8 = and i64 %i.cf, 1
-  %9 = icmp eq i64 %8, 0
-  %.sroa.54.0.i = select i1 %9, i64 undef, i64 %.val102.i
-  %10 = and i64 %i.cc, 1
-  %11 = icmp eq i64 %10, 0
-  %.sroa.52.0.i = select i1 %11, i64 undef, i64 %.val104.i
+  %2 = trunc i64 %i.cy to i1
+  %.sroa.514.0.i = select i1 %2, i64 %.val96.i, i64 undef
+  %3 = trunc i64 %i.cv to i1
+  %.sroa.512.0.i = select i1 %3, i64 %.val98.i, i64 undef
+  %4 = trunc i64 %i.co to i1
+  %.sroa.58.0.i = select i1 %4, i64 %.val100.i, i64 undef
+  %5 = trunc i64 %i.cf to i1
+  %.sroa.54.0.i = select i1 %5, i64 %.val102.i, i64 undef
+  %6 = trunc i64 %i.cc to i1
+  %.sroa.52.0.i = select i1 %6, i64 %.val104.i, i64 undef
   %i.gk = trunc nuw i64 %i.fy to i1
   %.sroa.516.0.i = select i1 %i.gk, i64 %i.ga, i64 undef
   %i.gl = trunc nuw i64 %i.cr to i1
@@ -622,7 +617,7 @@ bb.h:                                             ; preds = %.loopexit171
           to label %bb.ab unwind label %bb.l
 
 bb.i:                                             ; preds = %bb.k, %.lr.ph134.new
-  %.sroa.6.0132 = phi i64 [ 0, %.lr.ph134.new ], [ %i.aw, %bb.k ] ; 6 uses
+  %.sroa.6.0132 = phi i64 [ 0, %.lr.ph134.new ], [ %i.aw, %bb.k ] ; 7 uses
   %niter = phi i64 [ 0, %.lr.ph134.new ], [ %niter.next.1, %bb.k ]
   %i.af = icmp samesign ult i64 %.sroa.6.0132, 11
   tail call void @llvm.assume(i1 %i.af)
@@ -644,7 +639,7 @@ bb.j:                                             ; preds = %bb.i
   %i.aj = load i32, ptr %i.ai, align 4, !alias.scope !42372, !noundef !23
   %i.ak = getelementptr inbounds nuw i8, ptr %i.q, i64 %.sroa.6.0132
   %.val96 = load i8, ptr %i.ak, align 1, !range !80, !noundef !23
-  %i.al = or disjoint i64 %.sroa.6.0132, 1        ; 4 uses
+  %i.al = or disjoint i64 %.sroa.6.0132, 1        ; 3 uses
   %i.am = zext nneg i16 %i.ag to i64              ; 2 uses
   %i.an = add nuw nsw i16 %i.ag, 1
   store i16 %i.an, ptr %i.k, align 2, !noalias !42371
@@ -652,7 +647,7 @@ bb.j:                                             ; preds = %bb.i
   store i8 %.val96, ptr %i.ao, align 1, !noalias !42371
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.am
   store i32 %i.aj, ptr %i.ap, align 4, !noalias !42371
-  %i.aq = icmp samesign ult i64 %i.al, 11
+  %i.aq = icmp samesign ult i64 %.sroa.6.0132, 10
   tail call void @llvm.assume(i1 %i.aq)
   %i.ar = load i16, ptr %i.k, align 2, !noalias !42371, !noundef !23 ; 3 uses
   %i.as = icmp ult i16 %i.ar, 11
@@ -1055,7 +1050,7 @@ bb.h:                                             ; preds = %.loopexit171
           to label %bb.ab unwind label %bb.l
 
 bb.i:                                             ; preds = %bb.k, %.lr.ph134.new
-  %.sroa.6.0132 = phi i64 [ 0, %.lr.ph134.new ], [ %i.aw, %bb.k ] ; 6 uses
+  %.sroa.6.0132 = phi i64 [ 0, %.lr.ph134.new ], [ %i.aw, %bb.k ] ; 7 uses
   %niter = phi i64 [ 0, %.lr.ph134.new ], [ %niter.next.1, %bb.k ]
   %i.af = icmp samesign ult i64 %.sroa.6.0132, 11
   tail call void @llvm.assume(i1 %i.af)
@@ -1077,7 +1072,7 @@ bb.j:                                             ; preds = %bb.i
   %i.aj = load i32, ptr %i.ai, align 4, !alias.scope !43004, !noundef !23
   %i.ak = getelementptr inbounds nuw i8, ptr %i.q, i64 %.sroa.6.0132
   %.val96 = load i8, ptr %i.ak, align 1, !range !79, !noundef !23
-  %i.al = or disjoint i64 %.sroa.6.0132, 1        ; 4 uses
+  %i.al = or disjoint i64 %.sroa.6.0132, 1        ; 3 uses
   %i.am = zext nneg i16 %i.ag to i64              ; 2 uses
   %i.an = add nuw nsw i16 %i.ag, 1
   store i16 %i.an, ptr %i.k, align 2, !noalias !43003
@@ -1085,7 +1080,7 @@ bb.j:                                             ; preds = %bb.i
   store i8 %.val96, ptr %i.ao, align 1, !noalias !43003
   %i.ap = getelementptr inbounds nuw [4 x i8], ptr %i.s, i64 %i.am
   store i32 %i.aj, ptr %i.ap, align 4, !noalias !43003
-  %i.aq = icmp samesign ult i64 %i.al, 11
+  %i.aq = icmp samesign ult i64 %.sroa.6.0132, 10
   tail call void @llvm.assume(i1 %i.aq)
   %i.ar = load i16, ptr %i.k, align 2, !noalias !43003, !noundef !23 ; 3 uses
   %i.as = icmp ult i16 %i.ar, 11

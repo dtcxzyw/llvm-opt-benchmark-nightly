@@ -205,25 +205,28 @@ increase_top.exit.thread.i:                       ; preds = %bb.w
   call void @_raw_spin_unlock_irqrestore(ptr noundef %i.ex, i64 noundef %i.ey) #16
   br label %.sink.split.i
 
-check_map_range.exit.thread85:                    ; preds = %pt_check_range.exit.thread.i.i, %bb.r
+check_map_range.exit.thread85:                    ; preds = %bb.r, %pt_check_range.exit.thread.i.i
   call void @iommu_put_pages_list(ptr noundef nonnull %7) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #13
   br label %make_range_ul.exit.thread
 
 increase_top.exit.i:                              ; preds = %bb.s
   %i.fl = ptrtoint ptr %spec.select.i.i.i.i to i64
-  %i.fm = trunc i64 %i.fl to i32                  ; 2 uses
+  %i.fm = trunc i64 %i.fl to i32                  ; 3 uses
   call void @iommu_put_pages_list(ptr noundef nonnull %7) #16
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #13
-  %cond = icmp eq i32 %i.fm, -11
-  br i1 %cond, label %bb.x, label %make_range_ul.exit.thread
+  %11 = icmp ne i32 %i.fm, 0                      ; 2 uses
+  switch i32 %i.fm, label %make_range_ul.exit.thread [
+    i32 -11, label %bb.x
+    i32 0, label %bb.x
+  ]
 
 .sink.split.i:                                    ; preds = %increase_top.exit.thread.i, %increase_top.exit.thread41.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #13
   br label %bb.x
 
-bb.x:                                             ; preds = %increase_top.exit.i, %.sink.split.i
-  %11 = phi i1 [ true, %increase_top.exit.i ], [ %or.cond.i.i, %.sink.split.i ]
+bb.x:                                             ; preds = %.sink.split.i, %increase_top.exit.i, %increase_top.exit.i
+  %12 = phi i1 [ %11, %increase_top.exit.i ], [ %11, %increase_top.exit.i ], [ %or.cond.i.i, %.sink.split.i ]
   %i.fn = load volatile i64, ptr %i.c, align 8, !noalias !75 ; 2 uses
   %i.fo = and i64 %i.fn, -8
   %i.fp = inttoptr i64 %i.fo to ptr               ; 2 uses
@@ -242,7 +245,7 @@ bb.y:                                             ; preds = %bb.x
 _pt_top_range.exit.i73:                           ; preds = %bb.y, %bb.x
   %.0.i.in.i74 = phi i8 [ %i.ft, %bb.y ], [ %i.fs, %bb.x ] ; 2 uses
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.17.0..sroa_idx.i, i8 0, i64 6, i1 false)
-  br i1 %11, label %bb.m, label %check_map_range.exit.thread.loopexit, !llvm.loop !67
+  br i1 %12, label %bb.m, label %check_map_range.exit.thread.loopexit, !llvm.loop !67
 
 check_map_range.exit.thread.loopexit:             ; preds = %bb.n, %_pt_top_range.exit.i73
   %i.fu = phi i8 [ %.0.i.in.i74, %_pt_top_range.exit.i73 ], [ %i.by, %bb.n ] ; 11 uses
@@ -528,7 +531,7 @@ bb.an:                                            ; preds = %bb.am, %do_map.exit
   br label %make_range_ul.exit.thread
 
 make_range_ul.exit.thread:                        ; preds = %increase_top.exit.i, %bb.d, %bb.c, %check_map_range.exit.thread85, %bb.b, %fls64.exit35.i, %bb.h, %.critedge, %bb.an
-  %.0 = phi i32 [ %.014.i, %bb.an ], [ -22, %bb.b ], [ -6, %bb.h ], [ -34, %.critedge ], [ -34, %check_map_range.exit.thread85 ], [ -6, %fls64.exit35.i ], [ -22, %bb.c ], [ -75, %bb.d ], [ %i.fm, %increase_top.exit.i ]
+  %.0 = phi i32 [ %.014.i, %bb.an ], [ -22, %bb.b ], [ -6, %bb.h ], [ -34, %.critedge ], [ -22, %bb.c ], [ -6, %fls64.exit35.i ], [ -34, %check_map_range.exit.thread85 ], [ -75, %bb.d ], [ %i.fm, %increase_top.exit.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %10) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #13
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #13

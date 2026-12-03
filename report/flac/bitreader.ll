@@ -183,7 +183,7 @@ bb.a:
 
 bb.b:                                             ; preds = %bb.a
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 2 uses
-  %i.g = load i32, ptr %i.f, align 4, !tbaa !23   ; 8 uses
+  %i.g = load i32, ptr %i.f, align 4, !tbaa !23   ; 10 uses
   %.not.i = icmp eq i32 %i.g, 0
   br i1 %.not.i, label %bb.d, label %bb.c
 
@@ -200,7 +200,7 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.o, label %.lr.ph.preheader.i.i, label %crc16_update_word_.exit.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.c
-  %i.p = zext nneg i32 %i.g to i64                ; 10 uses
+  %i.p = zext nneg i32 %i.g to i64                ; 8 uses
   %i.q = sub nsw i64 56, %i.p                     ; 2 uses
   %i.r = shl i32 %i.n, 8
   %i.s = and i32 %i.r, 65280
@@ -277,7 +277,6 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.cb, label %.lr.ph.i.i.4, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.4:                                     ; preds = %.lr.ph.i.i.3
-  %indvars.iv.next.i.i.3 = or disjoint i64 %i.p, 32
   %i.cc = sub nsw i64 24, %i.p                    ; 2 uses
   %i.cd = shl nuw nsw i32 %i.bz, 8
   %i.ce = and i32 %i.cd, 65280
@@ -293,7 +292,7 @@ bb.c:                                             ; preds = %bb.b
   %i.co = load i16, ptr %i.cn, align 2, !tbaa !27
   %i.cp = zext i16 %i.co to i32                   ; 2 uses
   %i.cq = xor i32 %i.ce, %i.cp                    ; 2 uses
-  %i.cr = icmp samesign ult i64 %indvars.iv.next.i.i.3, 56
+  %i.cr = icmp ult i32 %i.g, 24
   br i1 %i.cr, label %.lr.ph.i.i.5, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.5:                                     ; preds = %.lr.ph.i.i.4
@@ -316,7 +315,6 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.dh, label %.lr.ph.i.i.6, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.6:                                     ; preds = %.lr.ph.i.i.5
-  %indvars.iv.next.i.i.5 = or disjoint i64 %i.p, 48
   %i.di = sub nsw i64 8, %i.p                     ; 2 uses
   %i.dj = shl nuw nsw i32 %i.df, 8
   %i.dk = and i32 %i.dj, 65280
@@ -332,7 +330,7 @@ bb.c:                                             ; preds = %bb.b
   %i.du = load i16, ptr %i.dt, align 2, !tbaa !27
   %i.dv = zext i16 %i.du to i32                   ; 2 uses
   %i.dw = xor i32 %i.dk, %i.dv                    ; 2 uses
-  %i.dx = icmp samesign ult i64 %indvars.iv.next.i.i.5, 56
+  %i.dx = icmp ult i32 %i.g, 8
   br i1 %i.dx, label %.lr.ph.i.i.7, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.7:                                     ; preds = %.lr.ph.i.i.6
@@ -735,7 +733,7 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 36 ; 2 uses
-  %i.i = load i32, ptr %i.h, align 4, !tbaa !23   ; 8 uses
+  %i.i = load i32, ptr %i.h, align 4, !tbaa !23   ; 10 uses
   %.not.i = icmp eq i32 %i.i, 0
   %.pre56.pre61 = load ptr, ptr %0, align 8, !tbaa !11 ; 3 uses
   br i1 %.not.i, label %bb.e, label %bb.d
@@ -752,7 +750,7 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.p, label %.lr.ph.preheader.i.i, label %crc16_update_word_.exit.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.d
-  %i.q = zext nneg i32 %i.i to i64                ; 10 uses
+  %i.q = zext nneg i32 %i.i to i64                ; 8 uses
   %i.r = sub nsw i64 56, %i.q                     ; 2 uses
   %i.s = shl i32 %i.o, 8
   %i.t = and i32 %i.s, 65280
@@ -829,7 +827,6 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.cc, label %.lr.ph.i.i.4, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.4:                                     ; preds = %.lr.ph.i.i.3
-  %indvars.iv.next.i.i.3 = or disjoint i64 %i.q, 32
   %i.cd = sub nsw i64 24, %i.q                    ; 2 uses
   %i.ce = shl nuw nsw i32 %i.ca, 8
   %i.cf = and i32 %i.ce, 65280
@@ -845,7 +842,7 @@ bb.d:                                             ; preds = %bb.c
   %i.cp = load i16, ptr %i.co, align 2, !tbaa !27
   %i.cq = zext i16 %i.cp to i32                   ; 2 uses
   %i.cr = xor i32 %i.cf, %i.cq                    ; 2 uses
-  %i.cs = icmp samesign ult i64 %indvars.iv.next.i.i.3, 56
+  %i.cs = icmp ult i32 %i.i, 24
   br i1 %i.cs, label %.lr.ph.i.i.5, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.5:                                     ; preds = %.lr.ph.i.i.4
@@ -868,7 +865,6 @@ bb.d:                                             ; preds = %bb.c
   br i1 %i.di, label %.lr.ph.i.i.6, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.6:                                     ; preds = %.lr.ph.i.i.5
-  %indvars.iv.next.i.i.5 = or disjoint i64 %i.q, 48
   %i.dj = sub nsw i64 8, %i.q                     ; 2 uses
   %i.dk = shl nuw nsw i32 %i.dg, 8
   %i.dl = and i32 %i.dk, 65280
@@ -884,7 +880,7 @@ bb.d:                                             ; preds = %bb.c
   %i.dv = load i16, ptr %i.du, align 2, !tbaa !27
   %i.dw = zext i16 %i.dv to i32                   ; 2 uses
   %i.dx = xor i32 %i.dl, %i.dw                    ; 2 uses
-  %i.dy = icmp samesign ult i64 %indvars.iv.next.i.i.5, 56
+  %i.dy = icmp ult i32 %i.i, 8
   br i1 %i.dy, label %.lr.ph.i.i.7, label %crc16_update_word_.exit.i
 
 .lr.ph.i.i.7:                                     ; preds = %.lr.ph.i.i.6

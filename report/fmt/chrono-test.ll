@@ -205,9 +205,9 @@ bb.i:                                             ; preds = %_ZN3fmt3v1214basic_
 define linkonce_odr hidden void @_ZN3fmt3v126detail24write_fractional_secondsIcNS0_14basic_appenderIcEENSt6chrono8durationIxSt5ratioILl1ELl3EEEEEEvRT0_T1_i(ptr noundef nonnull align 8 dereferenceable(8) %0, i64 %1, i32 noundef %2) local_unnamed_addr #2 comdat {
 _ZN3fmt3v126detail13duration_castINSt6chrono8durationIxSt5ratioILl1ELl1000000EEEExS5_ILl1ELl3EETnNSt9enable_ifIXaasr3std11is_integralIT0_EE5valuesr3std11is_integralINT_3repEEE5valueEiE4typeELi0EEESB_NS4_ISA_T1_EE.exit:
   %.fr = freeze i64 %1
-  %i.a = srem i64 %.fr, 3
-  %3 = mul nsw i64 %i.a, 1000000                  ; 2 uses
-  %.lhs.trunc = trunc nsw i64 %3 to i32
+  %i.a = srem i64 %.fr, 3                         ; 2 uses
+  %3 = trunc nsw i64 %i.a to i32
+  %.lhs.trunc = mul nsw i32 %3, 1000000
   %i.b = sdiv i32 %.lhs.trunc, 3
   %.sext = sext i32 %i.b to i64                   ; 6 uses
   %i.c = or i64 %.sext, 1
@@ -419,8 +419,7 @@ bb.k:                                             ; preds = %_ZN3fmt3v126detail5
   br label %.sink.split
 
 bb.l:                                             ; preds = %_ZN3fmt3v126detail6fill_nINS0_14basic_appenderIcEEicEET_S5_T0_RKT1_.exit78
-  %.off = or disjoint i64 %3, 2
-  %.not63 = icmp ult i64 %.off, 5
+  %.not63 = icmp eq i64 %i.a, 0
   br i1 %.not63, label %bb.n, label %bb.m
 
 bb.m:                                             ; preds = %bb.l

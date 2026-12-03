@@ -205,8 +205,7 @@ bb.a:
   %conflict.rdx = or i1 %diff.check, %diff.check267
   %i.br = add nsw i64 %i.bk, %i.bm
   %i.bs = shl nsw i64 %i.br, 1
-  %2 = or disjoint i64 %i.bs, 1
-  %diff.check268 = icmp ult i64 %2, 31
+  %diff.check268 = icmp ult i64 %i.bs, 30
   %conflict.rdx269 = or i1 %conflict.rdx, %diff.check268
   %i.bt = sub nsw i64 %i.bp, %i.bn
   %diff.check270 = icmp ugt i64 %i.bt, -32

@@ -204,9 +204,8 @@ bb.af:                                            ; preds = %._crit_edge
   br i1 %.not337, label %bb.ah, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  %3 = and i64 %i.fs, 1
-  %4 = icmp eq i64 %3, 0
-  %.sroa.670.0.in.v = select i1 %4, i64 8, i64 40
+  %3 = trunc i64 %i.fs to i1
+  %.sroa.670.0.in.v = select i1 %3, i64 40, i64 8
   %.sroa.670.0.in = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.670.0.in.v
   %.sroa.670.0 = load double, ptr %.sroa.670.0.in, align 8
   br label %bb.ah

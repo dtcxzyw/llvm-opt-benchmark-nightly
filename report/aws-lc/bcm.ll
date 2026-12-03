@@ -205,8 +205,8 @@ bb.ac:                                            ; preds = %._crit_edge314
   br i1 %i.em, label %.lr.ph320.preheader, label %._crit_edge321
 
 .lr.ph320.preheader:                              ; preds = %bb.ac
-  %i.en = add i32 %i.w, -64                       ; 3 uses
-  %i.eo = or disjoint i32 %i.en, 63               ; 5 uses
+  %i.en = add i32 %i.w, -64                       ; 7 uses
+  %i.eo = or disjoint i32 %i.en, 63
   %i.ep = zext i32 %i.eo to i64                   ; 5 uses
   %.not387 = icmp sgt i32 %i.en, -1
   br i1 %.not387, label %bb.ad, label %BN_is_bit_set.exit
@@ -234,7 +234,7 @@ BN_is_bit_set.exit:                               ; preds = %.lr.ph320.preheader
 
 .lr.ph320.1:                                      ; preds = %BN_is_bit_set.exit
   %i.ey = shl nsw i32 %.0.i277, 1                 ; 3 uses
-  %.not387.1 = icmp ult i32 %i.eo, -2147483647
+  %.not387.1 = icmp ult i32 %i.en, 2147483586
   br i1 %.not387.1, label %bb.af, label %BN_is_bit_set.exit.1
 
 bb.af:                                            ; preds = %.lr.ph320.1
@@ -262,7 +262,7 @@ BN_is_bit_set.exit.1:                             ; preds = %bb.ag, %bb.af, %.lr
 
 .lr.ph320.2:                                      ; preds = %BN_is_bit_set.exit.1
   %i.fk = shl nsw i32 %.0.i277.1, 1               ; 3 uses
-  %.not387.2 = icmp ult i32 %i.eo, -2147483646
+  %.not387.2 = icmp ult i32 %i.en, 2147483587
   br i1 %.not387.2, label %bb.ah, label %BN_is_bit_set.exit.2
 
 bb.ah:                                            ; preds = %.lr.ph320.2
@@ -290,7 +290,7 @@ BN_is_bit_set.exit.2:                             ; preds = %bb.ai, %bb.ah, %.lr
 
 .lr.ph320.3:                                      ; preds = %BN_is_bit_set.exit.2
   %i.fv = shl i32 %.0.i277.2, 1                   ; 3 uses
-  %.not387.3 = icmp ult i32 %i.eo, -2147483645
+  %.not387.3 = icmp ult i32 %i.en, 2147483588
   br i1 %.not387.3, label %bb.aj, label %BN_is_bit_set.exit.3
 
 bb.aj:                                            ; preds = %.lr.ph320.3
@@ -318,7 +318,7 @@ BN_is_bit_set.exit.3:                             ; preds = %bb.ak, %bb.aj, %.lr
 
 .lr.ph320.4:                                      ; preds = %BN_is_bit_set.exit.3
   %i.gh = shl i32 %.0.i277.3, 1                   ; 3 uses
-  %.not387.4 = icmp ult i32 %i.eo, -2147483644
+  %.not387.4 = icmp ult i32 %i.en, 2147483589
   br i1 %.not387.4, label %bb.al, label %._crit_edge321.loopexit
 
 bb.al:                                            ; preds = %.lr.ph320.4
@@ -578,8 +578,8 @@ bb.be:                                            ; preds = %bb.bd
   br i1 %i.kz, label %.lr.ph.preheader, label %._crit_edge
 
 .lr.ph.preheader:                                 ; preds = %bb.be
-  %i.la = add i32 %i.w, -64                       ; 3 uses
-  %i.lb = or disjoint i32 %i.la, 63               ; 5 uses
+  %i.la = add i32 %i.w, -64                       ; 7 uses
+  %i.lb = or disjoint i32 %i.la, 63
   %i.lc = zext i32 %i.lb to i64                   ; 5 uses
   %.not386 = icmp sgt i32 %i.la, -1
   br i1 %.not386, label %bb.bf, label %BN_is_bit_set.exit283
@@ -607,7 +607,7 @@ BN_is_bit_set.exit283:                            ; preds = %.lr.ph.preheader, %
 
 .lr.ph.1:                                         ; preds = %BN_is_bit_set.exit283
   %i.ll = shl nsw i32 %.0.i282, 1                 ; 3 uses
-  %.not386.1 = icmp ult i32 %i.lb, -2147483647
+  %.not386.1 = icmp ult i32 %i.la, 2147483586
   br i1 %.not386.1, label %bb.bh, label %BN_is_bit_set.exit283.1
 
 bb.bh:                                            ; preds = %.lr.ph.1
@@ -635,7 +635,7 @@ BN_is_bit_set.exit283.1:                          ; preds = %bb.bi, %bb.bh, %.lr
 
 .lr.ph.2:                                         ; preds = %BN_is_bit_set.exit283.1
   %i.lx = shl nsw i32 %.0.i282.1, 1               ; 3 uses
-  %.not386.2 = icmp ult i32 %i.lb, -2147483646
+  %.not386.2 = icmp ult i32 %i.la, 2147483587
   br i1 %.not386.2, label %bb.bj, label %BN_is_bit_set.exit283.2
 
 bb.bj:                                            ; preds = %.lr.ph.2
@@ -663,7 +663,7 @@ BN_is_bit_set.exit283.2:                          ; preds = %bb.bk, %bb.bj, %.lr
 
 .lr.ph.3:                                         ; preds = %BN_is_bit_set.exit283.2
   %i.mi = shl i32 %.0.i282.2, 1                   ; 3 uses
-  %.not386.3 = icmp ult i32 %i.lb, -2147483645
+  %.not386.3 = icmp ult i32 %i.la, 2147483588
   br i1 %.not386.3, label %bb.bl, label %BN_is_bit_set.exit283.3
 
 bb.bl:                                            ; preds = %.lr.ph.3
@@ -691,7 +691,7 @@ BN_is_bit_set.exit283.3:                          ; preds = %bb.bm, %bb.bl, %.lr
 
 .lr.ph.4:                                         ; preds = %BN_is_bit_set.exit283.3
   %i.mu = shl i32 %.0.i282.3, 1                   ; 3 uses
-  %.not386.4 = icmp ult i32 %i.lb, -2147483644
+  %.not386.4 = icmp ult i32 %i.la, 2147483589
   br i1 %.not386.4, label %bb.bn, label %._crit_edge.loopexit
 
 bb.bn:                                            ; preds = %.lr.ph.4

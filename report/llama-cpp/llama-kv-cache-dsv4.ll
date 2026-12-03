@@ -205,12 +205,10 @@ bb.f:                                             ; preds = %bb.d
   br i1 %i.aq, label %bb.m, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
-  %reass.sub = sub nsw i32 %i.k, %2               ; 3 uses
-  %i.ar = add nuw nsw i32 %reass.sub, 1
-  %4 = icmp ugt i32 %reass.sub, 2147483646
-  %5 = icmp sge i32 %reass.sub, %i.ap
-  %or.cond47 = or i1 %4, %5
-  br i1 %or.cond47, label %bb.m, label %bb.h
+  %reass.sub = sub nsw i32 %i.k, %2               ; 2 uses
+  %i.ar = add nsw i32 %reass.sub, 1
+  %.not54 = icmp slt i32 %reass.sub, %i.ap
+  br i1 %.not54, label %bb.h, label %bb.m
 
 bb.h:                                             ; preds = %bb.g
   %i.as = getelementptr inbounds nuw i8, ptr %0, i64 144240 ; 2 uses

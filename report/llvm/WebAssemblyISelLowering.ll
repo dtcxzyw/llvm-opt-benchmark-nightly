@@ -205,7 +205,7 @@ bb.v:                                             ; preds = %bb.u, %_ZN4llvm7Bui
 bb.w:                                             ; preds = %bb.v, %bb.s
   %i.bt = phi ptr [ %i.bd, %bb.v ], [ %i.bb, %bb.s ] ; 7 uses
   %.0213229238.i = phi i1 [ %.0213229.ph.i, %bb.v ], [ false, %bb.s ] ; 2 uses
-  %i.bu = phi i1 [ true, %bb.v ], [ false, %bb.s ]
+  %i.bu = phi i1 [ true, %bb.v ], [ false, %bb.s ] ; 2 uses
   %i.bv = phi ptr [ %.ph232.i, %bb.v ], [ %i.ai, %bb.s ] ; 3 uses
   %i.bw = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !194 ; 2 uses
@@ -306,7 +306,8 @@ bb.ad:                                            ; preds = %bb.ac, %bb.ab, %._c
   %i.de = call ptr @_ZN4llvm17MachineBasicBlock6insertENS_14ilist_iteratorINS_12ilist_detail12node_optionsINS_12MachineInstrELb1ELb1EvLb0EvEELb0ELb0EEEPS4_(ptr noundef nonnull align 8 dereferenceable(360) %2, ptr nonnull align 8 dereferenceable(80) %1, ptr noundef %i.bt) #23 ; 0 uses
   %i.df = call ptr @_ZN4llvm12MachineInstr15eraseFromParentEv(ptr noundef nonnull align 8 dereferenceable(80) %i.y) #23 ; 0 uses
   %i.dg = call ptr @_ZN4llvm12MachineInstr15eraseFromParentEv(ptr noundef nonnull align 8 dereferenceable(80) %1) #23 ; 0 uses
-  br i1 %.0213229238.i, label %_ZN4llvm7BuildMIERNS_15MachineFunctionERKNS_10MIMetadataERKNS_11MCInstrDescE.exit.i, label %_ZL16LowerCallResultsRN4llvm12MachineInstrENS_8DebugLocEPNS_17MachineBasicBlockEPKNS_20WebAssemblySubtargetERKNS_15TargetInstrInfoE.exit
+  %or.cond3.i = and i1 %.0213229238.i, %i.bu
+  br i1 %or.cond3.i, label %_ZN4llvm7BuildMIERNS_15MachineFunctionERKNS_10MIMetadataERKNS_11MCInstrDescE.exit.i, label %_ZL16LowerCallResultsRN4llvm12MachineInstrENS_8DebugLocEPNS_17MachineBasicBlockEPKNS_20WebAssemblySubtargetERKNS_15TargetInstrInfoE.exit
 
 .lr.ph223.i:                                      ; preds = %.lr.ph223.i, %.lr.ph223.preheader.i
   %.0117221.i = phi ptr [ %i.dh, %.lr.ph223.i ], [ %i.dd, %.lr.ph223.preheader.i ] ; 2 uses

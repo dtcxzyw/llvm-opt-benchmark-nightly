@@ -204,10 +204,9 @@ bb.x:                                             ; preds = %bb.w, %_RNvMs_NtCs4
   %.sroa.05.0.i.sroa.phi250 = getelementptr inbounds nuw i8, ptr %.sroa.05.0.i, i64 72
   %.sroa.05.0.i.sroa.phi248 = getelementptr inbounds nuw i8, ptr %.sroa.05.0.i, i64 80
   %i.ce = load i8, ptr %.sroa.05.0.i.sroa.phi, align 1, !range !19, !noalias !625, !noundef !6
-  %7 = shl nuw nsw i8 %i.ce, 1
-  %8 = and i8 %7, 2
-  %9 = xor i8 %8, %.val65.i
-  %i.cf = icmp eq i8 %9, 2
+  %7 = trunc i8 %i.ce to i1
+  %.v.i.i = select i1 %7, i8 0, i8 2
+  %i.cf = icmp eq i8 %.val65.i, %.v.i.i
   br i1 %i.cf, label %bb.y, label %bb.z
 
 bb.y:                                             ; preds = %bb.x

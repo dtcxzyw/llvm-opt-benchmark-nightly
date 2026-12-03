@@ -204,8 +204,7 @@ bb.t:                                             ; preds = %bb.r
   %i.ft = add i32 %i.fs, 12
   store i32 %i.ft, ptr @offset, align 4, !tbaa !17
   %i.fu = load i64, ptr @consumed_bytes, align 8, !tbaa !21 ; 2 uses
-  %notsub.i = or disjoint i64 %i.fu, -9223372036854775808
-  %i.fv = icmp samesign ugt i64 %notsub.i, -13
+  %i.fv = icmp ugt i64 %i.fu, 9223372036854775795
   br i1 %i.fv, label %bb.u, label %bb.v
 
 bb.u:                                             ; preds = %bb.t
@@ -213,7 +212,7 @@ bb.u:                                             ; preds = %bb.t
   unreachable
 
 bb.v:                                             ; preds = %bb.t
-  %i.fw = add nsw i64 %i.fu, 12                   ; 3 uses
+  %i.fw = add nuw nsw i64 %i.fu, 12               ; 3 uses
   store i64 %i.fw, ptr @consumed_bytes, align 8, !tbaa !21
   %i.fx = load i64, ptr @max_input_size, align 8, !tbaa !21 ; 2 uses
   %.not.i13.i = icmp ne i64 %i.fx, 0

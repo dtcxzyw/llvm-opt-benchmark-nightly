@@ -205,7 +205,7 @@ bb.al:                                            ; preds = %bb.ak
   br i1 %i.jl, label %.preheader.4.i, label %.preheader.5.i, !llvm.loop !126
 
 .preheader.5.i:                                   ; preds = %.preheader.4.i, %.preheader.5.i
-  %indvars.iv.i = phi i64 [ %indvars.iv.next.i.1, %.preheader.5.i ], [ 0, %.preheader.4.i ] ; 3 uses
+  %indvars.iv.i = phi i64 [ %indvars.iv.next.i.1, %.preheader.5.i ], [ 0, %.preheader.4.i ] ; 4 uses
   %i.jm = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv.i ; 3 uses
   %i.jn = load i64, ptr %i.jm, align 8, !tbaa !75 ; 2 uses
   %i.jo = getelementptr inbounds nuw i8, ptr %i.jm, i64 8 ; 2 uses
@@ -218,21 +218,21 @@ bb.al:                                            ; preds = %bb.ak
   %i.ju = shl nuw i64 %i.js, 1
   %i.jv = xor i64 %i.ju, %i.jp
   store i64 %i.jv, ptr %i.jo, align 8, !tbaa !75
-  %indvars.iv.next.i = or disjoint i64 %indvars.iv.i, 2 ; 2 uses
-  %5 = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv.next.i ; 3 uses
-  %i.jw = load i64, ptr %5, align 8, !tbaa !75    ; 2 uses
-  %i.jx = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  %5 = getelementptr inbounds nuw [8 x i8], ptr %3, i64 %indvars.iv.i ; 2 uses
+  %6 = getelementptr inbounds nuw i8, ptr %5, i64 16 ; 2 uses
+  %i.jw = load i64, ptr %6, align 8, !tbaa !75    ; 2 uses
+  %i.jx = getelementptr inbounds nuw i8, ptr %5, i64 24 ; 2 uses
   %i.jy = load i64, ptr %i.jx, align 8, !tbaa !75 ; 2 uses
   %i.jz = lshr i64 %i.jy, 1
   %i.ka = xor i64 %i.jz, %i.jw
   %i.kb = and i64 %i.ka, 6148914691236517205      ; 2 uses
   %i.kc = xor i64 %i.kb, %i.jw
-  store i64 %i.kc, ptr %5, align 8, !tbaa !75
+  store i64 %i.kc, ptr %6, align 8, !tbaa !75
   %i.kd = shl nuw i64 %i.kb, 1
   %i.ke = xor i64 %i.kd, %i.jy
   store i64 %i.ke, ptr %i.jx, align 8, !tbaa !75
   %indvars.iv.next.i.1 = add nuw nsw i64 %indvars.iv.i, 4
-  %i.kf = icmp samesign ult i64 %indvars.iv.next.i, 62
+  %i.kf = icmp samesign ult i64 %indvars.iv.i, 60
   br i1 %i.kf, label %.preheader.5.i, label %transpose64.exit, !llvm.loop !126
 
 transpose64.exit:                                 ; preds = %.preheader.5.i

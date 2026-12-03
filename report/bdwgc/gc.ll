@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %tailr
 
 bb.j:                                             ; preds = %.lr.ph109
   %i.u = getelementptr inbounds nuw i8, ptr %.tr, i64 4096 ; 2 uses
-  %i.v = icmp samesign ult ptr %i.u, inttoptr (i64 4097 to ptr)
+  %i.v = icmp ult ptr %i.u, inttoptr (i64 4097 to ptr)
   br i1 %i.v, label %.lr.ph109.1, label %._crit_edge110
 
 .lr.ph109.1:                                      ; preds = %bb.j
@@ -215,7 +215,7 @@ bb.j:                                             ; preds = %.lr.ph109
 
 bb.k:                                             ; preds = %.lr.ph109.1
   %i.y = getelementptr inbounds nuw i8, ptr %.tr, i64 8192 ; 2 uses
-  %i.z = icmp samesign ult ptr %i.y, inttoptr (i64 4097 to ptr)
+  %i.z = icmp ult ptr %i.y, inttoptr (i64 4097 to ptr)
   br i1 %i.z, label %.lr.ph109.2, label %._crit_edge110
 
 .lr.ph109.2:                                      ; preds = %bb.k

@@ -202,8 +202,8 @@ bb.a:
   %i.s = sext i32 %.017 to i64
   %i.t = getelementptr inbounds [2 x i8], ptr %i.r, i64 %i.s
   %i.u = sext i32 %4 to i64
-  %6 = getelementptr inbounds [2 x i8], ptr %3, i64 %i.u
-  %7 = select i1 %i.m, ptr null, ptr %6
+  %6 = select i1 %i.m, i64 0, i64 %i.u
+  %7 = getelementptr inbounds [2 x i8], ptr %3, i64 %6
   %i.v = tail call i32 @uprv_strCompare_78(ptr noundef %i.t, i32 noundef %.0, ptr noundef %7, i32 noundef %spec.select13, i8 noundef signext 0, i8 noundef signext 1) ; 2 uses
   %.not12 = icmp eq i32 %i.v, 0
   %i.w = lshr i32 %i.v, 15

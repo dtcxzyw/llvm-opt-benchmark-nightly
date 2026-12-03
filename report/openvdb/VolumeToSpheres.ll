@@ -205,7 +205,7 @@ _ZN7openvdb5v13_04tree10LeafBufferIsLj3EE4dataEv.exit: ; preds = %_ZNK7openvdb5v
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.i, %_ZN7openvdb5v13_04tree10LeafBufferIsLj3EE4dataEv.exit
-  %.0.idx17 = phi i64 [ 0, %_ZN7openvdb5v13_04tree10LeafBufferIsLj3EE4dataEv.exit ], [ %.0.add.3, %bb.i ] ; 5 uses
+  %.0.idx17 = phi i64 [ 0, %_ZN7openvdb5v13_04tree10LeafBufferIsLj3EE4dataEv.exit ], [ %.0.add.3, %bb.i ] ; 6 uses
   %.01416 = phi i32 [ 0, %_ZN7openvdb5v13_04tree10LeafBufferIsLj3EE4dataEv.exit ], [ %i.bh, %bb.i ]
   %.0.ptr = getelementptr inbounds nuw i8, ptr %i.ad, i64 %.0.idx17
   %i.ae = load i16, ptr %.0.ptr, align 2, !tbaa !720
@@ -233,8 +233,8 @@ bb.i:                                             ; preds = %bb.i, %_ZN7openvdb5
   %i.ay = load i8, ptr %i.ax, align 1, !tbaa !548
   %i.az = zext i8 %i.ay to i32
   %i.ba = add i32 %i.as, %i.az
-  %.0.add.2 = or disjoint i64 %.0.idx17, 6        ; 2 uses
-  %.0.ptr.3 = getelementptr inbounds nuw i8, ptr %i.ad, i64 %.0.add.2
+  %2 = getelementptr inbounds nuw i8, ptr %i.ad, i64 %.0.idx17
+  %.0.ptr.3 = getelementptr inbounds nuw i8, ptr %2, i64 6
   %i.bb = load i16, ptr %.0.ptr.3, align 2, !tbaa !720
   %i.bc = and i16 %i.bb, 255
   %i.bd = zext nneg i16 %i.bc to i64
@@ -243,7 +243,7 @@ bb.i:                                             ; preds = %bb.i, %_ZN7openvdb5
   %i.bg = zext i8 %i.bf to i32
   %i.bh = add i32 %i.ba, %i.bg                    ; 2 uses
   %.0.add.3 = add nuw nsw i64 %.0.idx17, 8
-  %i.bi = icmp samesign ult i64 %.0.add.2, 1022
+  %i.bi = icmp samesign ult i64 %.0.idx17, 1016
   br i1 %i.bi, label %bb.i, label %bb.j, !llvm.loop !9893
 
 bb.j:                                             ; preds = %bb.i

@@ -205,17 +205,14 @@ bb.bk:                                            ; preds = %_RNvXs_NtNtNtCscI6d
 _RNvXs_NtNtNtCscI6d9CVNmLh_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_5array4iter8IntoItermKj1_EINtNtB6_3map3MapINtNtNtBa_5slice4iter4ItermENCNCNvMs8_NtCsjjpCCFGI3ul_14lance_encoding7decoderNtB2r_20DecodeBatchScheduler7try_new00EENtNtNtB8_6traits8iterator8Iterator9size_hintB2t_.exit.thread.i.i.i.i.i.i: ; preds = %bb.bk
   store i32 0, ptr %i.gk, align 4, !noalias !25335
   %i.gn = icmp eq i64 %i.ae, 0
-  br i1 %i.gn, label %.loopexit, label %.preheader.preheader
+  br i1 %i.gn, label %.loopexit, label %vector.memcheck
 
-.preheader.preheader:                             ; preds = %_RNvXs_NtNtNtCscI6d9CVNmLh_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_5array4iter8IntoItermKj1_EINtNtB6_3map3MapINtNtNtBa_5slice4iter4ItermENCNCNvMs8_NtCsjjpCCFGI3ul_14lance_encoding7decoderNtB2r_20DecodeBatchScheduler7try_new00EENtNtNtB8_6traits8iterator8Iterator9size_hintB2t_.exit.thread.i.i.i.i.i.i
+vector.memcheck:                                  ; preds = %_RNvXs_NtNtNtCscI6d9CVNmLh_4core4iter8adapters5chainINtB4_5ChainINtNtNtBa_5array4iter8IntoItermKj1_EINtNtB6_3map3MapINtNtNtBa_5slice4iter4ItermENCNCNvMs8_NtCsjjpCCFGI3ul_14lance_encoding7decoderNtB2r_20DecodeBatchScheduler7try_new00EENtNtNtB8_6traits8iterator8Iterator9size_hintB2t_.exit.thread.i.i.i.i.i.i
   %min.iters.check = icmp ult i64 %i.ae, 8
-  br i1 %min.iters.check, label %.preheader.preheader493, label %vector.memcheck
-
-vector.memcheck:                                  ; preds = %.preheader.preheader
   %i.go = sub i64 %i.gl, %i.ac
-  %3 = or disjoint i64 %i.go, 3
-  %diff.check = icmp ult i64 %3, 31
-  br i1 %diff.check, label %.preheader.preheader493, label %vector.ph
+  %diff.check = icmp ult i64 %i.go, 28
+  %or.cond = or i1 %min.iters.check, %diff.check
+  br i1 %or.cond, label %.preheader.preheader493, label %vector.ph
 
 vector.ph:                                        ; preds = %vector.memcheck
   %n.vec = and i64 %i.ae, 4611686018427387896     ; 4 uses
@@ -243,9 +240,9 @@ middle.block:                                     ; preds = %vector.body
   %cmp.n = icmp eq i64 %i.ae, %n.vec
   br i1 %cmp.n, label %.loopexit, label %.preheader.preheader493
 
-.preheader.preheader493:                          ; preds = %vector.memcheck, %.preheader.preheader, %middle.block
-  %.ph494 = phi i64 [ 1, %vector.memcheck ], [ 1, %.preheader.preheader ], [ %i.gp, %middle.block ] ; 3 uses
-  %.sroa.01.0.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ 0, %vector.memcheck ], [ 0, %.preheader.preheader ], [ %n.vec, %middle.block ] ; 4 uses
+.preheader.preheader493:                          ; preds = %vector.memcheck, %middle.block
+  %.ph494 = phi i64 [ 1, %vector.memcheck ], [ %i.gp, %middle.block ] ; 3 uses
+  %.sroa.01.0.i.i.i.i.i.i.i.i.i.i.ph = phi i64 [ 0, %vector.memcheck ], [ %n.vec, %middle.block ] ; 4 uses
   %.neg = or disjoint i64 %.sroa.01.0.i.i.i.i.i.i.i.i.i.i.ph, 1
   %xtraiter = and i64 %i.ae, 1
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
@@ -648,7 +645,7 @@ switch.lookup:                                    ; preds = %bb.q
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 16
   %i.av = getelementptr inbounds nuw i8, ptr %i.au, i64 %i.aq
   %i.aw = load i8, ptr %i.av, align 1, !range !113, !noundef !102
-  %switch.cast = trunc nuw i8 %i.aw to i6
+  %switch.cast = trunc nuw nsw i8 %i.aw to i6
   %switch.downshift = lshr i6 19, %switch.cast
   %switch.masked = trunc i6 %switch.downshift to i1
   br label %_RNvMs5_NtNtNtNtCsjjpCCFGI3ul_14lance_encoding9encodings7logical9primitive6sparseNtB5_25SparseStructuralUnraveler12is_all_valid.exit
@@ -1051,7 +1048,7 @@ _RNvMNtCs40k4W9msRzi_5alloc5boxedINtB2_3BoxNtNvXsf_NtB2_7convertIBv_DNtNtCscI6d9
 .preheader:                                       ; preds = %bb.j, %bb.ae
   %.sroa.0242.045 = phi i64 [ %i.am, %bb.ae ], [ 1, %bb.j ] ; 3 uses
   %.sroa.3206.044 = phi i64 [ %storemerge, %bb.ae ], [ %storemerge.peel, %bb.j ]
-  %i.am = add i64 %.sroa.0242.045, 1
+  %i.am = add nuw i64 %.sroa.0242.045, 1
   %i.an = tail call { i64, i1 } @llvm.umul.with.overflow.i64(i64 %.sroa.0242.045, i64 %i.v) ; 2 uses
   %i.ao = extractvalue { i64, i1 } %i.an, 0       ; 3 uses
   %i.ap = extractvalue { i64, i1 } %i.an, 1
@@ -1454,7 +1451,7 @@ bb.o:                                             ; preds = %_RNvXso_NtCs40k4W9m
 
 _RINvNtNtNtCsjjpCCFGI3ul_14lance_encoding9encodings8physical6binary22search_next_offset_idxlEB8_.exit.i.i: ; preds = %bb.m, %.split42.us.i.i.i, %bb.h
   %.sroa.0.0.i.i.i = phi i64 [ %i.cb, %.split42.us.i.i.i ], [ %.sroa.0.1.i.i.i, %bb.m ], [ %i.ba, %bb.h ] ; 7 uses
-  %i.ct = sub i64 %.sroa.0.0.i.i.i, %.sroa.0.0.i.i ; 2 uses
+  %i.ct = sub nsw i64 %.sroa.0.0.i.i.i, %.sroa.0.0.i.i ; 2 uses
   %i.cu = icmp ult i64 %.sroa.0.0.i.i.i, %i.ar
   br i1 %i.cu, label %bb.p, label %.preheader.split.i.invoke.i.i
 
@@ -1857,7 +1854,7 @@ bb.ca:                                            ; preds = %_RNvXso_NtCs40k4W9m
 
 _RINvNtNtNtCsjjpCCFGI3ul_14lance_encoding9encodings8physical6binary22search_next_offset_idxxEB8_.exit.i.i: ; preds = %.split41.us.i.i.i, %.split.us.i.i52.i, %bb.bu
   %.sroa.0.0.i.i55.i = phi i64 [ %i.lr, %.split41.us.i.i.i ], [ %.sroa.0.1.i.i54.i, %.split.us.i.i52.i ], [ %i.km, %bb.bu ] ; 7 uses
-  %i.mb = sub i64 %.sroa.0.0.i.i55.i, %.sroa.0.0.i28.i ; 2 uses
+  %i.mb = sub nsw i64 %.sroa.0.0.i.i55.i, %.sroa.0.0.i28.i ; 2 uses
   %i.mc = icmp ult i64 %.sroa.0.0.i.i55.i, %i.kd
   br i1 %i.mc, label %bb.cb, label %.preheader.split.i.invoke.i30.i
 

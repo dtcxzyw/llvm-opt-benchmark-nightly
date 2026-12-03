@@ -204,7 +204,7 @@ _RNvMNtNtNtCsa9sSWSfjDbm_4jiff3fmt7strtime5parseNtB2_6Parser1f.exit531: ; preds 
 _RNvMNtNtNtCsa9sSWSfjDbm_4jiff3fmt7strtime5parseNtB2_6Parser1f.exit533: ; preds = %._crit_edge.thread.i
   %i.lb = getelementptr inbounds nuw i8, ptr %.sroa.1234.0.i, i64 %.sroa.0.0.i25.lcssa97.i ; 28 uses
   %i.lc = sub nuw nsw i64 %.sroa.19.0.i, %.sroa.0.0.i25.lcssa97.i ; 27 uses
-  %.sroa.07.0.extract.trunc.i = trunc nuw nsw i64 %.sroa.0.0.i25.lcssa97.i to i32
+  %.sroa.07.0.extract.trunc.i = trunc i64 %.sroa.0.0.i25.lcssa97.i to i32
   store ptr %i.lb, ptr %0, align 8, !alias.scope !1393, !captures !5
   store i64 %i.lc, ptr %i.gx, align 8, !alias.scope !1393
   %.sroa.5.3.insert.ext = and i32 %.sroa.0.0.ph.i, 16711680

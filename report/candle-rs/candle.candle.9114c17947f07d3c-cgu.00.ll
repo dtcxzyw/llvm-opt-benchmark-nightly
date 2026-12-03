@@ -202,6 +202,7 @@ bb.b:                                             ; preds = %bb.a
   store ptr %1, ptr %i.bi, align 8, !noalias !3186
   store ptr %2, ptr %i.bh, align 8, !noalias !3186
   %.not.i = icmp eq ptr %2, null
+  %..i = select i1 %.not.i, ptr null, ptr %i.bh
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bg), !noalias !3186
   store ptr null, ptr %i.bg, align 8, !noalias !3186
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bf), !noalias !3186
@@ -267,8 +268,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.h
   call void @llvm.lifetime.end.p0(ptr nonnull %i.be), !noalias !3186
   call void @llvm.lifetime.start.p0(ptr nonnull %i.bd), !noalias !3186
-  %...i = select i1 %.not.i, ptr null, ptr %i.bh
-  invoke void @_RINvNtNtCs4dfyxXSEGwW_4pyo35impl_16extract_argument29extract_argument_with_defaultINtNtCsf3Ta7LF998c_4core6option6OptionRINtNtB6_8instance5BoundNtNtNtB6_5types4dict6PyDictEEKb0_ECscsgjCEAuSgO_6candle(ptr noalias nofree noundef nonnull sret([56 x i8]) align 8 captures(address) dereferenceable(56) %i.bd, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable_or_null(8) %...i, ptr noalias nofree noundef nonnull %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @99, i64 noundef 6, ptr noundef nonnull @_RNvYNCNvMs13_CscsgjCEAuSgO_6candleNtBb_8PyTensor15___pymethod_to__0INtNtNtCsf3Ta7LF998c_4core3ops8function6FnOnceuE9call_onceBb_)
+  invoke void @_RINvNtNtCs4dfyxXSEGwW_4pyo35impl_16extract_argument29extract_argument_with_defaultINtNtCsf3Ta7LF998c_4core6option6OptionRINtNtB6_8instance5BoundNtNtNtB6_5types4dict6PyDictEEKb0_ECscsgjCEAuSgO_6candle(ptr noalias nofree noundef nonnull sret([56 x i8]) align 8 captures(address) dereferenceable(56) %i.bd, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable_or_null(8) %..i, ptr noalias nofree noundef nonnull %i.a, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @99, i64 noundef 6, ptr noundef nonnull @_RNvYNCNvMs13_CscsgjCEAuSgO_6candleNtBb_8PyTensor15___pymethod_to__0INtNtNtCsf3Ta7LF998c_4core3ops8function6FnOnceuE9call_onceBb_)
           to label %bb.k unwind label %bb.c, !noalias !3186
 
 bb.k:                                             ; preds = %bb.j

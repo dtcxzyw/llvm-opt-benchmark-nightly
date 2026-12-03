@@ -205,10 +205,10 @@ _ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37.i: ; preds = %_ZN6d
   %i.ga = getelementptr inbounds nuw [16 x i8], ptr %i.eh, i64 %.03765.i.i ; 3 uses
   %i.gb = getelementptr inbounds nuw i8, ptr %i.ga, i64 8
   %i.gc = load i64, ptr %i.gb, align 8, !tbaa !1089 ; 4 uses
-  %i.gd = shl i64 %i.gc, 4
-  %i.ge = or disjoint i64 %i.gd, 9                ; 4 uses
+  %i.gd = shl i64 %i.gc, 4                        ; 2 uses
+  %i.ge = or disjoint i64 %i.gd, 9                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %128) #46
-  %137 = icmp ult i64 %i.ge, 13
+  %137 = icmp eq i64 %i.gd, 0
   br i1 %137, label %_ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i.i, label %bb.r
 
 bb.r:                                             ; preds = %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37.i
@@ -223,7 +223,7 @@ bb.r:                                             ; preds = %_ZN6duckdb10FlatVec
 _ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i.i: ; preds = %bb.r, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37.i
   %.sroa.34.0.i.i.i = phi ptr [ %i.gj, %bb.r ], [ undef, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37.i ] ; 2 uses
   %.sroa.3.0.i.i.i = phi i64 [ %.sroa.3.0.extract.shift.i.i.i, %bb.r ], [ 0, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37.i ]
-  %.sroa.0.0.in.i.i.i = phi i64 [ %i.gi, %bb.r ], [ %i.ge, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37.i ] ; 2 uses
+  %.sroa.0.0.in.i.i.i = phi i64 [ %i.gi, %bb.r ], [ 9, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37.i ] ; 2 uses
   %.sroa.0.0.insert.ext.i.i.i = and i64 %.sroa.0.0.in.i.i.i, 4294967295
   %.sroa.0.0.insert.insert.i.i38.i = or disjoint i64 %.sroa.0.0.insert.ext.i.i.i, %.sroa.3.0.i.i.i
   store i64 %.sroa.0.0.insert.insert.i.i38.i, ptr %128, align 8
@@ -626,10 +626,10 @@ _ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37: ; preds = %_ZN6duc
   %i.fh = getelementptr inbounds nuw [16 x i8], ptr %i.dg, i64 %.03765.i ; 5 uses
   %i.fi = getelementptr inbounds nuw i8, ptr %i.fh, i64 8
   %i.fj = load i64, ptr %i.fi, align 8, !tbaa !1089 ; 4 uses
-  %i.fk = shl i64 %i.fj, 5
-  %i.fl = or disjoint i64 %i.fk, 9                ; 4 uses
+  %i.fk = shl i64 %i.fj, 5                        ; 2 uses
+  %i.fl = or disjoint i64 %i.fk, 9                ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %41) #46
-  %48 = icmp ult i64 %i.fl, 13
+  %48 = icmp eq i64 %i.fk, 0
   br i1 %48, label %_ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i, label %bb.q
 
 bb.q:                                             ; preds = %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37
@@ -644,7 +644,7 @@ bb.q:                                             ; preds = %_ZN6duckdb10FlatVec
 _ZN6duckdb12StringVector11EmptyStringERNS_6VectorEm.exit.i: ; preds = %bb.q, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37
   %.sroa.34.0.i.i = phi ptr [ %i.fq, %bb.q ], [ undef, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37 ] ; 2 uses
   %.sroa.3.0.i.i = phi i64 [ %.sroa.3.0.extract.shift.i.i, %bb.q ], [ 0, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37 ]
-  %.sroa.0.0.in.i.i = phi i64 [ %i.fp, %bb.q ], [ %i.fl, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37 ] ; 2 uses
+  %.sroa.0.0.in.i.i = phi i64 [ %i.fp, %bb.q ], [ 9, %_ZN6duckdb10FlatVector6IsNullERKNS_6VectorEm.exit.thread.i37 ] ; 2 uses
   %.sroa.0.0.insert.ext.i.i = and i64 %.sroa.0.0.in.i.i, 4294967295
   %.sroa.0.0.insert.insert.i.i38 = or disjoint i64 %.sroa.0.0.insert.ext.i.i, %.sroa.3.0.i.i
   store i64 %.sroa.0.0.insert.insert.i.i38, ptr %41, align 8

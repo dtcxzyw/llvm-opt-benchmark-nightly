@@ -204,12 +204,13 @@ check_for_old_linux.exit:                         ; preds = %bb.b, %bb.c, %bb.d,
   %i.hm = getelementptr i8, ptr %0, i64 %i.hl
   %i.hn = lshr i8 %i.hj, 6                        ; 2 uses
   %i.ho = load i8, ptr %i.hm, align 1
-  %i.hp = and i8 %i.ho, -128                      ; 2 uses
+  %.fr122 = freeze i8 %i.ho
+  %i.hp = and i8 %.fr122, -128                    ; 3 uses
   %i.hq = add i32 %i.hf, 14
   %i.hr = sext i32 %i.hq to i64
   %i.hs = getelementptr i8, ptr %0, i64 %i.hr
   %i.ht = load i8, ptr %i.hs, align 1             ; 2 uses
-  %i.hu = and i8 %i.ht, 31                        ; 4 uses
+  %i.hu = and i8 %i.ht, 31                        ; 7 uses
   %i.hv = load i8, ptr @fix_linux_botches, align 1, !range !6, !noundef !7
   %i.hw = trunc nuw i8 %i.hv to i1
   %i.hx = icmp eq i8 %i.hp, 0                     ; 2 uses
@@ -219,7 +220,13 @@ bb.t:                                             ; preds = %check_for_old_linux
   %i.hy = zext nneg i8 %i.hu to i32               ; 2 uses
   %i.hz = icmp ne i8 %i.hu, 0
   %or.cond = select i1 %i.hx, i1 %i.hz, i1 false
-  br i1 %or.cond, label %bb.u, label %bb.z
+  br i1 %or.cond, label %bb.u, label %.thread126
+
+.thread126:                                       ; preds = %bb.t
+  %.not123127 = icmp eq i8 %i.hp, 0
+  %spec.select128 = select i1 %.not123127, i8 0, i8 %i.hu
+  %5 = icmp eq i8 %i.hp, 0
+  br label %bb.z
 
 bb.u:                                             ; preds = %bb.t
   %i.ia = add i32 %i.hf, 15
@@ -227,7 +234,7 @@ bb.u:                                             ; preds = %bb.t
   %i.ic = getelementptr i8, ptr %0, i64 %i.ib
   %i.id = load i8, ptr %i.ic, align 1
   %.not95 = icmp eq i8 %i.ht, %i.id
-  br i1 %.not95, label %bb.z, label %bb.v
+  br i1 %.not95, label %bb.x, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
   %i.ie = add i32 %i.hf, 224
@@ -241,10 +248,10 @@ bb.v:                                             ; preds = %bb.u
   %i.ik = shl nuw i16 %i.ij, 8
   %i.il = zext i8 %.val101 to i16
   %i.im = or disjoint i16 %i.ik, %i.il
-  switch i16 %i.im, label %bb.z [
+  switch i16 %i.im, label %bb.x [
     i16 -21846, label %bb.w
-    i16 -7968, label %bb.x
-    i16 -8022, label %bb.x
+    i16 -7968, label %bb.z
+    i16 -8022, label %bb.z
   ]
 
 bb.w:                                             ; preds = %bb.v
@@ -254,23 +261,22 @@ bb.w:                                             ; preds = %bb.v
   %i.iq = getelementptr i8, ptr %0, i64 %i.ip
   %i.ir = load i8, ptr %i.iq, align 1
   %i.is = icmp eq i8 %i.ir, 3
-  br i1 %i.is, label %bb.x, label %bb.z
+  br i1 %i.is, label %bb.z, label %bb.x
 
-bb.x:                                             ; preds = %bb.v, %bb.v, %bb.w
+bb.x:                                             ; preds = %bb.w, %bb.u, %bb.v
   br label %bb.z
 
 bb.y:                                             ; preds = %check_for_old_linux.exit
   %. = select i1 %i.hx, i8 0, i8 %i.hu
   br label %bb.ai
 
-bb.z:                                             ; preds = %bb.w, %bb.v, %bb.t, %bb.x, %bb.u
-  %.083.shrunk.ph = phi i8 [ 0, %bb.v ], [ %i.hp, %bb.t ], [ 0, %bb.u ], [ 0, %bb.w ], [ 1, %bb.x ]
-  %.not116 = icmp eq i8 %.083.shrunk.ph, 0        ; 2 uses
-  %.103 = select i1 %.not116, i8 0, i8 %i.hu      ; 7 uses
-  %i.it = icmp eq i8 %.103, 2
+bb.z:                                             ; preds = %.thread126, %bb.v, %bb.v, %bb.w, %bb.x
+  %.083.shrunk.ph = phi i8 [ %spec.select128, %.thread126 ], [ 0, %bb.x ], [ %i.hu, %bb.w ], [ %i.hu, %bb.v ], [ %i.hu, %bb.v ] ; 7 uses
+  %.083.shrunk104112 = phi i1 [ %5, %.thread126 ], [ true, %bb.x ], [ false, %bb.w ], [ false, %bb.v ], [ false, %bb.v ]
+  %i.it = icmp eq i8 %.083.shrunk.ph, 2
   %i.iu = icmp eq i8 %i.hn, 1
-  %5 = select i1 %.not116, i1 true, i1 %i.it
-  %or.cond98 = select i1 %5, i1 %i.iu, i1 false
+  %6 = or i1 %i.it, %.083.shrunk104112
+  %or.cond98 = select i1 %6, i1 %i.iu, i1 false
   br i1 %or.cond98, label %bb.aa, label %bb.ai
 
 bb.aa:                                            ; preds = %bb.z
@@ -346,16 +352,16 @@ bb.ah:                                            ; preds = %bb.ag
   %i.kl = load i8, ptr %i.kk, align 1
   %i.km = icmp eq i8 %i.kl, 17                    ; 2 uses
   %spec.select99 = select i1 %i.km, i32 %i.hk, i32 %i.hf
-  %spec.select100 = select i1 %i.km, i8 18, i8 %.103
+  %spec.select100 = select i1 %i.km, i8 18, i8 %.083.shrunk.ph
   br label %.thread109
 
 bb.ai:                                            ; preds = %bb.y, %bb.z
-  %.1 = phi i8 [ %., %bb.y ], [ %.103, %bb.z ]
+  %.1 = phi i8 [ %., %bb.y ], [ %.083.shrunk.ph, %bb.z ]
   %cond = icmp eq i8 %i.hn, 1
   br i1 %cond, label %.thread109, label %bb.aj
 
 .thread109:                                       ; preds = %bb.ag, %bb.af, %bb.ae, %.thread107, %bb.ad, %bb.ac, %bb.ah, %bb.ai
-  %.1114 = phi i8 [ %.1, %bb.ai ], [ 18, %bb.ad ], [ %.103, %.thread107 ], [ %.103, %bb.ae ], [ %.103, %bb.af ], [ %.103, %bb.ag ], [ %spec.select100, %bb.ah ], [ 18, %bb.ac ]
+  %.1114 = phi i8 [ %.1, %bb.ai ], [ 18, %bb.ad ], [ %.083.shrunk.ph, %.thread107 ], [ %.083.shrunk.ph, %bb.ae ], [ %.083.shrunk.ph, %bb.af ], [ %.083.shrunk.ph, %bb.ag ], [ %spec.select100, %bb.ah ], [ 18, %bb.ac ]
   %.186113 = phi i32 [ %i.hf, %bb.ai ], [ %i.hf, %bb.ad ], [ %i.hf, %.thread107 ], [ %i.hf, %bb.ae ], [ %i.hf, %bb.af ], [ %i.hf, %bb.ag ], [ %spec.select99, %bb.ah ], [ %i.hf, %bb.ac ]
   %i.kn = zext nneg i8 %.1114 to i32
   %i.ko = add nuw nsw i32 %i.kn, 14

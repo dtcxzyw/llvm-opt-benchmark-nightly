@@ -204,21 +204,19 @@ bb.o:                                             ; preds = %stbhw__draw_clipped
   %i.vf = load i32, ptr %i.g, align 8, !tbaa !68
   %i.vg = or disjoint i32 %i.jq, 1
   %i.vh = add nsw i32 %i.vg, %1
-  %i.vi = sext i32 %i.vh to i64                   ; 3 uses
+  %i.vi = sext i32 %i.vh to i64                   ; 2 uses
   %i.vj = sext i32 %i.vf to i64                   ; 2 uses
   %i.vk = icmp slt i32 %i.d, 1
   br i1 %i.vk, label %stbhw__draw_clipped_corner.exit253, label %.split.us.2.i249
 
 .split.us.2.i249:                                 ; preds = %bb.o
   %i.vl = mul nsw i64 %i.vj, %i.iv
-  %i.vm = getelementptr inbounds i8, ptr %i.ve, i64 %i.vl ; 2 uses
+  %i.vm = getelementptr inbounds i8, ptr %i.ve, i64 %i.vl
   %i.vn = mul nsw i64 %i.vi, 3
-  %i.vo = getelementptr i8, ptr %i.vm, i64 %i.vn
+  %i.vo = getelementptr i8, ptr %i.vm, i64 %i.vn  ; 2 uses
   %i.vp = getelementptr i8, ptr %i.vo, i64 -6
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.vp, ptr noundef nonnull readonly align 1 dereferenceable(3) @__const.stbhw__draw_clipped_corner.template_color, i64 3, i1 false)
-  %9 = mul nsw i64 %i.vi, 3
-  %10 = getelementptr i8, ptr %i.vm, i64 %9
-  %i.vq = getelementptr i8, ptr %10, i64 -3
+  %i.vq = getelementptr i8, ptr %i.vo, i64 -3
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.vq, ptr noundef nonnull readonly align 1 dereferenceable(3) @__const.stbhw__draw_clipped_corner.template_color, i64 3, i1 false)
   %i.vr = icmp eq i32 %i.d, 1
   br i1 %i.vr, label %stbhw__draw_clipped_corner.exit253, label %bb.p
@@ -367,7 +365,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 7 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !34
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 4
-  %i.d = load i32, ptr %i.c, align 4, !tbaa !36   ; 47 uses
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !36   ; 48 uses
   %i.e = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 18 uses
   %i.f = load ptr, ptr %i.e, align 8, !tbaa !67   ; 4 uses
   %i.g = getelementptr inbounds nuw i8, ptr %0, i64 40 ; 18 uses
@@ -770,16 +768,14 @@ stbhw__draw_clipped_corner.exit248:               ; preds = %.preheader.split.sp
   %i.qp = getelementptr inbounds [4 x i8], ptr %i.qo, i64 %i.hi
   %i.qq = load i32, ptr %i.qp, align 4, !tbaa !40
   %.not140 = icmp eq i32 %i.qq, 0
-  br i1 %.not140, label %stbhw__draw_clipped_corner.exit262, label %9
+  %9 = icmp slt i32 %i.d, 1
+  %or.cond = or i1 %.not140, %9
+  br i1 %or.cond, label %stbhw__draw_clipped_corner.exit262, label %.split.us.i251.thread
 
-9:                                                ; preds = %stbhw__draw_clipped_corner.exit248
-  %10 = or disjoint i32 %i.kj, 1                  ; 2 uses
-  %11 = icmp slt i32 %10, 3
-  br i1 %11, label %stbhw__draw_clipped_corner.exit262, label %.split.us.i251.thread
-
-.split.us.i251.thread:                            ; preds = %9
+.split.us.i251.thread:                            ; preds = %stbhw__draw_clipped_corner.exit248
   %i.qr = load i32, ptr %i.g, align 8, !tbaa !68
   %i.qs = sext i32 %i.qr to i64                   ; 2 uses
+  %10 = or disjoint i32 %i.kj, 1
   %i.qt = add nsw i32 %10, %2
   %i.qu = sext i32 %i.qt to i64                   ; 2 uses
   %i.qv = load ptr, ptr %i.e, align 8, !tbaa !67  ; 2 uses
@@ -795,15 +791,15 @@ stbhw__draw_clipped_corner.exit248:               ; preds = %.preheader.split.sp
   %i.re = mul nsw i64 %i.au, 3
   %i.rf = getelementptr i8, ptr %i.rd, i64 %i.re  ; 2 uses
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.rf, ptr noundef nonnull readonly align 1 dereferenceable(3) @__const.stbhw__draw_clipped_corner.template_color, i64 3, i1 false)
-  %12 = icmp slt i32 %i.d, 2
-  br i1 %12, label %stbhw__draw_clipped_corner.exit262, label %bb.q
+  %11 = icmp eq i32 %i.d, 1
+  br i1 %11, label %stbhw__draw_clipped_corner.exit262, label %bb.q
 
 bb.q:                                             ; preds = %.split.us.i251.thread
   %i.rg = getelementptr i8, ptr %i.rf, i64 3
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.rg, ptr noundef nonnull readonly align 1 dereferenceable(3) @__const.stbhw__draw_clipped_corner.template_color, i64 3, i1 false)
   br label %stbhw__draw_clipped_corner.exit262
 
-stbhw__draw_clipped_corner.exit262:               ; preds = %9, %bb.q, %.split.us.i251.thread, %stbhw__draw_clipped_corner.exit248
+stbhw__draw_clipped_corner.exit262:               ; preds = %bb.q, %.split.us.i251.thread, %stbhw__draw_clipped_corner.exit248
   %i.rh = load ptr, ptr %i.a, align 8, !tbaa !34
   %i.ri = getelementptr inbounds nuw i8, ptr %i.rh, i64 56
   %i.rj = getelementptr inbounds [4 x i8], ptr %i.ri, i64 %i.l

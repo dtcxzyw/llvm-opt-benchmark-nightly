@@ -205,9 +205,8 @@ bb.a:
   %i.v = fadd <2 x double> %i.u, splat (double 1.000000e-10) ; 2 uses
   %i.w = extractelement <2 x double> %i.v, i64 0
   %i.x = tail call double @llvm.floor.f64(double %i.w)
-  %i.y = fptosi double %i.x to i32                ; 2 uses
+  %i.y = fptosi double %i.x to i32                ; 3 uses
   %i.z = shl nsw i32 %i.y, 1
-  %0 = or disjoint i32 %i.z, 1                    ; 2 uses
   %i.aa = add nsw i32 %i.y, 1
   %notmask = shl nsw i32 -1, %i.aa
   %i.ab = xor i32 %notmask, -1
@@ -357,11 +356,11 @@ bb.o:                                             ; preds = %bb.n, %bb.m
 ._crit_edge118:                                   ; preds = %._crit_edge, %bb.o
   %i.ch = load ptr, ptr @refbits, align 8, !tbaa !206 ; 3 uses
   store i32 1, ptr %i.ch, align 4, !tbaa !7
-  %.not106123 = icmp slt i32 %0, 3
+  %.not106123 = icmp slt i32 %i.y, 1
   br i1 %.not106123, label %._crit_edge127, label %.lr.ph126
 
 .lr.ph126:                                        ; preds = %._crit_edge118, %._crit_edge122
-  %.1102124 = phi i32 [ %i.de, %._crit_edge122 ], [ 3, %._crit_edge118 ] ; 4 uses
+  %.1102124 = phi i32 [ %i.de, %._crit_edge122 ], [ 3, %._crit_edge118 ] ; 5 uses
   %i.ci = lshr i32 %.1102124, 1
   %i.cj = shl nuw i32 2, %i.ci                    ; 3 uses
   %i.ck = add i32 %i.cj, -1                       ; 2 uses
@@ -418,9 +417,9 @@ middle.block:                                     ; preds = %vector.body
   br i1 %i.dd, label %.lr.ph121, label %._crit_edge122, !llvm.loop !247
 
 ._crit_edge122:                                   ; preds = %.lr.ph121, %middle.block, %.lr.ph126
-  %i.de = add nuw nsw i32 %.1102124, 2            ; 2 uses
-  %.not106 = icmp sgt i32 %i.de, %0
-  br i1 %.not106, label %._crit_edge127, label %.lr.ph126, !llvm.loop !248
+  %i.de = add nuw nsw i32 %.1102124, 2
+  %.not106.not = icmp slt i32 %.1102124, %i.z
+  br i1 %.not106.not, label %.lr.ph126, label %._crit_edge127, !llvm.loop !248
 
 ._crit_edge127:                                   ; preds = %._crit_edge122, %._crit_edge118
   store i32 0, ptr %i.bw, align 4, !tbaa !7

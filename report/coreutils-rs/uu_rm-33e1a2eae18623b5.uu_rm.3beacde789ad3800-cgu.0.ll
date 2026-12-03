@@ -204,9 +204,8 @@ bb.d:                                             ; preds = %_RINvNtCs6JMX4GRUq9
   br i1 %.not70.i, label %bb.bu, label %_RNvCs58W9blM4WiW_5uu_rm11prompt_file.exit.thread
 
 bb.e:                                             ; preds = %bb.c
-  %4 = and i8 %.val28, 1
-  %or.cond3.not.i.i = icmp eq i8 %4, 0
-  br i1 %or.cond3.not.i.i, label %bb.f, label %bb.g
+  %4 = trunc i8 %.val28 to i1
+  br i1 %4, label %bb.g, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.dq = call noundef nonnull align 8 ptr @_RNvNtNtCs2vKOLqTMYjT_3std2io5stdio5stdin() #21 ; 0 uses
@@ -609,8 +608,7 @@ bb.a:
   %.val27.i.i = load i8, ptr %i.fb, align 1, !range !18 ; 3 uses
   %i.fc = icmp eq i8 %.val27.i.i, 0
   %.sroa.12.sroa.5.0..sroa.12.0..sroa_idx4.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.cm, i64 56
-  %3 = and i8 %.val26.i.i, 1
-  %or.cond.not.i.i.i.i = icmp eq i8 %3, 0
+  %3 = trunc i8 %.val26.i.i to i1
   %cond.i.i.i = icmp eq i8 %.val27.i.i, 3
   %i.fd = icmp eq i8 %.val27.i.i, 2               ; 2 uses
   %i.fe = getelementptr inbounds nuw i8, ptr %i.bh, i64 8
@@ -1013,7 +1011,7 @@ bb.bx:                                            ; preds = %bb.bw
   %.sroa.12.sroa.5.0.copyload.i.i.i = load i32, ptr %.sroa.12.sroa.5.0..sroa.12.0..sroa_idx4.sroa_idx.i.i.i, align 8, !noalias !1786 ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.cm), !noalias !1784
   %i.qa = and i32 %.sroa.12.sroa.5.0.copyload.i.i.i, 256
-  br i1 %or.cond.not.i.i.i.i, label %bb.by, label %bb.bz
+  br i1 %3, label %bb.bz, label %bb.by
 
 bb.by:                                            ; preds = %bb.bx
   %i.qb = call noundef nonnull align 8 ptr @_RNvNtNtCs2vKOLqTMYjT_3std2io5stdio5stdin() #21, !noalias !1787 ; 0 uses
@@ -1416,9 +1414,8 @@ bb.b:                                             ; preds = %bb.a
   %.not = icmp eq i32 %i.bs, 0
   %i.bt = and i32 %2, 128
   %.not95 = icmp eq i32 %i.bt, 0                  ; 2 uses
-  %3 = and i8 %.8.val, 1
-  %or.cond.not = icmp eq i8 %3, 0
-  br i1 %or.cond.not, label %bb.d, label %bb.e
+  %3 = trunc i8 %.8.val to i1
+  br i1 %3, label %bb.e, label %bb.d
 
 .sink.split:                                      ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit184, %bb.ck, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit163, %bb.bq, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit142, %bb.aw, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit, %bb.ac
   %i.bu = call noundef zeroext i1 @_RNvCsh036I4OHgIr_6uucore8read_yes() #21
@@ -1821,9 +1818,8 @@ bb.b:                                             ; preds = %bb.a
   %i.ce = icmp eq i32 %i.cd, 40960                ; 2 uses
   %i.cf = and i32 %.24.val, 128
   %.not = icmp ne i32 %i.cf, 0                    ; 4 uses
-  %2 = and i8 %.8.val, 1
-  %or.cond.not = icmp eq i8 %2, 0
-  br i1 %or.cond.not, label %bb.d, label %bb.e
+  %2 = trunc i8 %.8.val to i1
+  br i1 %2, label %bb.e, label %bb.d
 
 .sink.split:                                      ; preds = %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit218, %bb.cr, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit197, %bb.by, %bb.be, %bb.bf, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit176, %bb.bb, %_RINvNtCs6JMX4GRUq9U_4core3ptr9drop_glueINtNtCs7tKScEop1B6_5alloc5boxed3BoxDNtNtNtCsh036I4OHgIr_6uucore4mods5error6UErrorEL_EECs58W9blM4WiW_5uu_rm.exit, %bb.ai
   %i.cg = call noundef zeroext i1 @_RNvCsh036I4OHgIr_6uucore8read_yes() #21

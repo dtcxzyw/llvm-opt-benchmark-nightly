@@ -204,10 +204,10 @@ begin_hunk_0_@Gsm_RPE_Encoding:bb.a
 .lr.ph.i.i:                                       ; preds = %.preheader.i.i, %.lr.ph.i.i
   %.018.i.i = phi i16 [ %i.mz, %.lr.ph.i.i ], [ %i.mv, %.preheader.i.i ]
   %.11317.i.i = phi i16 [ %i.na, %.lr.ph.i.i ], [ %.012.i.i, %.preheader.i.i ]
-  %i.my = shl i16 %.018.i.i, 1
-  %i.mz = or disjoint i16 %i.my, 1                ; 3 uses
+  %i.my = shl i16 %.018.i.i, 1                    ; 2 uses
+  %i.mz = or disjoint i16 %i.my, 1                ; 2 uses
   %i.na = add i16 %.11317.i.i, -1                 ; 2 uses
-  %i.nb = icmp slt i16 %i.mz, 8
+  %i.nb = icmp slt i16 %i.my, 7
   br i1 %i.nb, label %.lr.ph.i.i, label %._crit_edge.i.i, !llvm.loop !0
 
 ._crit_edge.i.i:                                  ; preds = %.lr.ph.i.i, %.preheader.i.i
@@ -610,10 +610,10 @@ bb.a:
 .lr.ph.i:                                         ; preds = %.preheader.i, %.lr.ph.i
   %.018.i = phi i16 [ %i.j, %.lr.ph.i ], [ %i.f, %.preheader.i ]
   %.11317.i = phi i16 [ %i.k, %.lr.ph.i ], [ %.012.i, %.preheader.i ]
-  %i.i = shl i16 %.018.i, 1
-  %i.j = or disjoint i16 %i.i, 1                  ; 3 uses
+  %i.i = shl i16 %.018.i, 1                       ; 2 uses
+  %i.j = or disjoint i16 %i.i, 1                  ; 2 uses
   %i.k = add i16 %.11317.i, -1                    ; 2 uses
-  %i.l = icmp slt i16 %i.j, 8
+  %i.l = icmp slt i16 %i.i, 7
   br i1 %i.l, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !0
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i, %.preheader.i

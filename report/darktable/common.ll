@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.loopexit.i.i, %bb.
   %i.eo = mul nuw nsw i64 %indvars.iv143.i.i, 72
   %i.ep = getelementptr nuw i8, ptr %i.a, i64 %i.eo
   %scevgep = getelementptr nuw i8, ptr %i.ep, i64 72
-  %i.eq = mul nuw nsw i64 %indvars.iv143.i.i, 80  ; 2 uses
+  %i.eq = mul nuw nsw i64 %indvars.iv143.i.i, 80
   %i.er = getelementptr i8, ptr %i.a, i64 %i.eq
   %scevgep93 = getelementptr i8, ptr %i.er, i64 80
   %indvars.iv.next144.i.i = add nuw nsw i64 %indvars.iv143.i.i, 1 ; 2 uses
@@ -245,7 +245,7 @@ bb.b:                                             ; preds = %.loopexit.i.i, %bb.
   %spec.select.i.i.lcssa.unr = phi i32 [ poison, %.lr.ph.preheader.i.i ], [ %spec.select.i.i.prol, %.lr.ph.i.i.prol ]
   %indvars.iv124.i.i.unr = phi i64 [ %indvars.iv.i.i, %.lr.ph.preheader.i.i ], [ %indvars.iv.next125.i.i.prol, %.lr.ph.i.i.prol ]
   %.0100112.i.i.unr = phi i32 [ %i.et, %.lr.ph.preheader.i.i ], [ %spec.select.i.i.prol, %.lr.ph.i.i.prol ]
-  %i.fe = icmp ugt i64 %indvars.iv143.i.i, 4
+  %i.fe = icmp samesign ugt i64 %indvars.iv143.i.i, 4
   br i1 %i.fe, label %._crit_edge.i.i, label %.lr.ph.i.i
 
 ._crit_edge.i.i:                                  ; preds = %.lr.ph.i.i.prol.loopexit, %.lr.ph.i.i, %bb.b
@@ -499,8 +499,7 @@ middle.block119:                                  ; preds = %vector.body114
   %i.iq = sub nuw nsw i64 8, %indvars.iv143.i.i   ; 2 uses
   %min.iters.check = icmp samesign ugt i64 %indvars.iv143.i.i, 4
   %bound0 = icmp ult ptr %scevgep93, %scevgep
-  %bound1 = icmp ult i64 %i.eq, 640
-  %found.conflict = and i1 %bound0, %bound1
+  %or.cond = select i1 %min.iters.check, i1 true, i1 %bound0
   %n.vec = and i64 %i.iq, 12                      ; 3 uses
   %i.ir = add nuw i64 %indvars.iv.i.i, %n.vec
   %cmp.n = icmp eq i64 %i.iq, %n.vec
@@ -511,8 +510,7 @@ middle.block119:                                  ; preds = %vector.body114
   %i.is = mul nuw nsw i64 %indvars.iv139.i.i, 9   ; 2 uses
   %gep162.i.i = getelementptr inbounds nuw [8 x i8], ptr %i.fi, i64 %i.is ; 6 uses
   %invariant.gep159.i.i = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %i.is ; 6 uses
-  %brmerge = select i1 %min.iters.check, i1 true, i1 %found.conflict
-  br i1 %brmerge, label %scalar.ph.preheader, label %vector.body
+  br i1 %or.cond, label %scalar.ph.preheader, label %vector.body
 
 vector.body:                                      ; preds = %.preheader.i.i, %vector.body
   %index = phi i64 [ %index.next, %vector.body ], [ 0, %.preheader.i.i ] ; 2 uses
@@ -535,7 +533,7 @@ middle.block:                                     ; preds = %vector.body
   br i1 %cmp.n, label %._crit_edge121.i.i, label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.preheader.i.i, %middle.block
-  %indvars.iv135.i.i.ph = phi i64 [ %i.ir, %middle.block ], [ %indvars.iv.i.i, %.preheader.i.i ] ; 4 uses
+  %indvars.iv135.i.i.ph = phi i64 [ %indvars.iv.i.i, %.preheader.i.i ], [ %i.ir, %middle.block ] ; 4 uses
   %i.ja = sub i64 1, %indvars.iv135.i.i.ph
   %xtraiter140 = and i64 %i.ja, 3                 ; 2 uses
   %lcmp.mod141.not = icmp eq i64 %xtraiter140, 0

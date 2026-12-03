@@ -202,11 +202,10 @@ bb.g:                                             ; preds = %_RNvXse_NtCsfaw33hL
 define hidden void @_RNvXs1_NtNtNtCsfaw33hLWA9J_12futures_util6stream6stream3mapINtB5_3MapINtNtNtB9_10try_stream11into_stream10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB1a_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3G_11combinators7map_err6MapErrINtNtB4C_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6O_6marker4SendNtB7l_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB6a_EEEINvMNtNtB6f_2io5errorNtNtNtB6O_2io5error5Error5otherNtB7W_5ErrorEEEEINtNtBb_3fns8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamB5A_B8Z_B1Q_INtNtB93_6cursor6CursorQINtNtB6f_3vec3VechEEE00EENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1X_(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([40 x i8]) align 8 captures(none) dereferenceable(40) %0, ptr noalias nofree noundef align 8 dereferenceable(64) %1, ptr noalias nofree noundef align 8 dereferenceable(32) %2) unnamed_addr #2 personality ptr @rust_eh_personality {
 bb.a:
   %i.a = alloca [32 x i8], align 8                ; 7 uses
-  %i.b = alloca [40 x i8], align 8                ; 10 uses
-  %.sroa.7 = alloca [16 x i8], align 8            ; 2 uses
-  %.sroa.67 = alloca [16 x i8], align 8           ; 6 uses
-  %.sroa.2.sroa.3 = alloca [16 x i8], align 8     ; 4 uses
-  %.sroa.6.sroa.7 = alloca [16 x i8], align 8     ; 8 uses
+  %i.b = alloca [40 x i8], align 8                ; 12 uses
+  %.sroa.67 = alloca [16 x i8], align 8           ; 2 uses
+  %.sroa.2.sroa.3 = alloca [16 x i8], align 8     ; 2 uses
+  %.sroa.6.sroa.7 = alloca [16 x i8], align 8     ; 9 uses
   %i.c = getelementptr inbounds nuw i8, ptr %1, i64 64
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6.sroa.7)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !2560)
@@ -215,33 +214,32 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !2563
   %i.d = load ptr, ptr %1, align 8, !alias.scope !2564, !nonnull !9, !noundef !9
   call void @_RNvXsv_NtNtCsfaw33hLWA9J_12futures_util6stream10try_streamINtB5_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB1c_11combinators7map_err6MapErrINtNtB28_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB4k_6marker4SendNtB4R_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB3G_EEEINvMNtNtB3L_2io5errorNtNtNtB4k_2io5error5Error5otherNtB5s_5ErrorEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextCsiAynQAjgDuT_10xet_client(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(address) dereferenceable(40) %i.b, ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.d, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2), !noalias !2565
-  %i.e = load i64, ptr %i.b, align 8, !range !24, !noalias !2563, !noundef !9 ; 3 uses
-  %3 = and i64 %i.e, 1
-  %or.cond.not.i.i.i = icmp eq i64 %3, 0
-  %.sroa.6.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
-  %.sroa.6.sroa.0.0.copyload.pre = load ptr, ptr %.sroa.6.0..sroa_idx.phi.trans.insert, align 8, !noalias !2566 ; 3 uses
-  br i1 %or.cond.not.i.i.i, label %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit, label %bb.b
+  %i.e = load i64, ptr %i.b, align 8, !range !24, !noalias !2563, !noundef !9 ; 2 uses
+  %3 = trunc i64 %i.e to i1
+  br i1 %3, label %bb.b, label %bb.i
 
 bb.b:                                             ; preds = %bb.a
-  %i.f = icmp eq ptr %.sroa.6.sroa.0.0.copyload.pre, null
+  %4 = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
+  %5 = load ptr, ptr %4, align 8, !noalias !2563, !noundef !9 ; 3 uses
+  %i.f = icmp eq ptr %5, null
   br i1 %i.f, label %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit, label %bb.d
 
 bb.c:                                             ; preds = %bb.g, %bb.f
   %i.g = landingpad { ptr, i32 }
           cleanup
+  call void @llvm.experimental.noalias.scope.decl(metadata !2566)
   call void @llvm.experimental.noalias.scope.decl(metadata !2567)
-  call void @llvm.experimental.noalias.scope.decl(metadata !2568)
-  %i.h = load ptr, ptr %i.a, align 8, !alias.scope !2569, !noalias !2563, !nonnull !9, !align !17, !noundef !9
+  %i.h = load ptr, ptr %i.a, align 8, !alias.scope !2568, !noalias !2563, !nonnull !9, !align !17, !noundef !9
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 32
-  %i.j = load ptr, ptr %i.i, align 8, !noalias !2570, !nonnull !9, !noundef !9
+  %i.j = load ptr, ptr %i.i, align 8, !noalias !2569, !nonnull !9, !noundef !9
   %i.k = getelementptr inbounds nuw i8, ptr %i.a, i64 24
-  %i.l = load ptr, ptr %i.m, align 8, !alias.scope !2569, !noalias !2563, !noundef !9
+  %i.l = load ptr, ptr %i.m, align 8, !alias.scope !2568, !noalias !2563, !noundef !9
   invoke void %i.j(ptr noalias nofree noundef nonnull align 8 dereferenceable(8) %i.k, ptr noundef %i.l, i64 noundef %.val13.i.i.i)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslc8SwK8fohf_5bytes5bytes5BytesECsiAynQAjgDuT_10xet_client.exit.i.i.i unwind label %bb.h, !noalias !2565, !inline_history !3
 
 bb.d:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2563
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.6.0..sroa_idx.phi.trans.insert, i64 32, i1 false), !noalias !2563
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.a, ptr noundef nonnull align 8 dereferenceable(32) %4, i64 32, i1 false), !noalias !2563
   %i.m = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   %i.n = getelementptr inbounds nuw i8, ptr %i.a, i64 16
   %.val13.i.i.i = load i64, ptr %i.n, align 8, !noalias !2563, !noundef !9 ; 2 uses
@@ -250,69 +248,56 @@ bb.d:                                             ; preds = %bb.b
   %i.q = add i64 %i.p, %.val13.i.i.i              ; 7 uses
   store i64 %i.q, ptr %i.o, align 8, !alias.scope !2564
   %i.r = getelementptr inbounds nuw i8, ptr %1, i64 8
-  call void @llvm.experimental.noalias.scope.decl(metadata !2571)
-  %i.s = load ptr, ptr %i.r, align 8, !alias.scope !2572, !nonnull !9, !noundef !9
+  call void @llvm.experimental.noalias.scope.decl(metadata !2570)
+  %i.s = load ptr, ptr %i.r, align 8, !alias.scope !2571, !nonnull !9, !noundef !9
   %i.t = getelementptr inbounds nuw i8, ptr %i.s, i64 16
-  %i.u = atomicrmw umax ptr %i.t, i64 %i.q monotonic, align 8, !noalias !2573 ; 2 uses
+  %i.u = atomicrmw umax ptr %i.t, i64 %i.q monotonic, align 8, !noalias !2572 ; 2 uses
   %.not.i.i.i.i = icmp ult i64 %i.u, %i.q
-  br i1 %.not.i.i.i.i, label %bb.e, label %.thread23
+  br i1 %.not.i.i.i.i, label %bb.e, label %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a
 
 bb.e:                                             ; preds = %bb.d
   %i.v = sub nuw i64 %i.q, %i.u                   ; 2 uses
   %i.w = getelementptr inbounds nuw i8, ptr %1, i64 16
-  %i.x = load i64, ptr %i.w, align 8, !alias.scope !2572, !noundef !9
+  %i.x = load i64, ptr %i.w, align 8, !alias.scope !2571, !noundef !9
   %..i.i.i.i.i = call noundef i64 @llvm.umax.i64(i64 %i.q, i64 %i.x) ; 2 uses
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 24
-  %i.z = load ptr, ptr %i.y, align 8, !alias.scope !2572, !noundef !9 ; 2 uses
+  %i.z = load ptr, ptr %i.y, align 8, !alias.scope !2571, !noundef !9 ; 2 uses
   %.not7.i.i.i.i = icmp eq ptr %i.z, null
   br i1 %.not7.i.i.i.i, label %.noexc.i.i.i, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 32
-  %i.ab = load ptr, ptr %i.aa, align 8, !alias.scope !2572, !nonnull !9, !align !17, !noundef !9 ; 2 uses
+  %i.ab = load ptr, ptr %i.aa, align 8, !alias.scope !2571, !nonnull !9, !align !17, !noundef !9 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %i.ab, i64 16
-  %i.ad = load i64, ptr %i.ac, align 8, !range !13, !invariant.load !9, !noalias !2573
+  %i.ad = load i64, ptr %i.ac, align 8, !range !13, !invariant.load !9, !noalias !2572
   %i.ae = add nsw i64 %i.ad, -1
   %i.af = and i64 %i.ae, -16
   %i.ag = getelementptr inbounds nuw i8, ptr %i.z, i64 %i.af
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ab, i64 40
-  %i.aj = load ptr, ptr %i.ai, align 8, !invariant.load !9, !noalias !2573, !nonnull !9
+  %i.aj = load ptr, ptr %i.ai, align 8, !invariant.load !9, !noalias !2572, !nonnull !9
   invoke void %i.aj(ptr noundef nonnull %i.ah, i64 noundef %i.v, i64 noundef %i.q, i64 noundef %..i.i.i.i.i) #32
-          to label %.noexc.i.i.i unwind label %bb.c, !noalias !2573, !inline_history !36
+          to label %.noexc.i.i.i unwind label %bb.c, !noalias !2572, !inline_history !36
 
 .noexc.i.i.i:                                     ; preds = %bb.f, %bb.e
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 40
-  %i.al = load ptr, ptr %i.ak, align 8, !alias.scope !2572, !noundef !9 ; 2 uses
+  %i.al = load ptr, ptr %i.ak, align 8, !alias.scope !2571, !noundef !9 ; 2 uses
   %.not8.i.i.i.i = icmp eq ptr %i.al, null
-  br i1 %.not8.i.i.i.i, label %.thread23, label %bb.g
+  br i1 %.not8.i.i.i.i, label %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a, label %bb.g
 
 bb.g:                                             ; preds = %.noexc.i.i.i
   %i.am = getelementptr inbounds nuw i8, ptr %1, i64 48
-  %i.an = load ptr, ptr %i.am, align 8, !alias.scope !2572, !nonnull !9, !align !17, !noundef !9 ; 2 uses
+  %i.an = load ptr, ptr %i.am, align 8, !alias.scope !2571, !nonnull !9, !align !17, !noundef !9 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %i.an, i64 16
-  %i.ap = load i64, ptr %i.ao, align 8, !range !13, !invariant.load !9, !noalias !2573
+  %i.ap = load i64, ptr %i.ao, align 8, !range !13, !invariant.load !9, !noalias !2572
   %i.aq = add nsw i64 %i.ap, -1
   %i.ar = and i64 %i.aq, -16
   %i.as = getelementptr inbounds nuw i8, ptr %i.al, i64 %i.ar
   %i.at = getelementptr inbounds nuw i8, ptr %i.as, i64 16
   %i.au = getelementptr inbounds nuw i8, ptr %i.an, i64 40
-  %i.av = load ptr, ptr %i.au, align 8, !invariant.load !9, !noalias !2573, !nonnull !9
+  %i.av = load ptr, ptr %i.au, align 8, !invariant.load !9, !noalias !2572, !nonnull !9
   invoke void %i.av(ptr noundef nonnull %i.at, i64 noundef %i.v, i64 noundef %i.q, i64 noundef %..i.i.i.i.i) #32
-          to label %.thread23 unwind label %bb.c, !noalias !2573, !inline_history !36
-
-.thread23:                                        ; preds = %bb.d, %.noexc.i.i.i, %bb.g
-  %.sroa.6.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %.sroa.6.sroa.6.0.copyload9 = load ptr, ptr %.sroa.6.sroa.6.0..sroa_idx, align 8, !noalias !2566
-  %.sroa.6.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7.0..sroa_idx, i64 16, i1 false), !noalias !2566
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2563
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2563
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.2.sroa.3, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7, i64 16, i1 false)
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.7)
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.67)
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.67, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.2.sroa.3, i64 16, i1 false)
-  br label %bb.k
+          to label %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a unwind label %bb.c, !noalias !2572, !inline_history !36
 
 bb.h:                                             ; preds = %bb.c
   %i.aw = landingpad { ptr, i32 }
@@ -323,64 +308,58 @@ bb.h:                                             ; preds = %bb.c
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCslc8SwK8fohf_5bytes5bytes5BytesECsiAynQAjgDuT_10xet_client.exit.i.i.i: ; preds = %bb.c
   resume { ptr, i32 } %i.g
 
-_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit: ; preds = %bb.a, %bb.b
-  %.sroa.6.sroa.0.0.copyload = phi ptr [ null, %bb.b ], [ %.sroa.6.sroa.0.0.copyload.pre, %bb.a ] ; 2 uses
+_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit: ; preds = %bb.b
   %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
-  %.sroa.6.sroa.6.0.copyload = load ptr, ptr %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx.sroa_idx, align 8, !noalias !2566 ; 3 uses
+  %.sroa.6.sroa.6.0.copyload = load ptr, ptr %.sroa.6.sroa.6.0..sroa.6.0..sroa_idx.sroa_idx, align 8, !noalias !2573, !nonnull !9, !noundef !9
   %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx.sroa_idx, i64 16, i1 false), !noalias !2566
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx.sroa_idx, i64 16, i1 false), !noalias !2573
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2563
-  %4 = icmp eq i64 %i.e, 2
-  br i1 %4, label %5, label %6
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.7)
+  %6 = call noundef nonnull ptr @_RNvXs_NtCsfaw33hLWA9J_12futures_util3fnsNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB6_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6j_11combinators7map_err6MapErrINtNtB7f_8box_body7BoxBodyB2T_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3z_5error5ErrorNtNtB3z_6marker4SendNtB9d_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8h_EEEINvMNtNtB8m_2io5errorB3t_5otherNtB9O_5ErrorEEEINtNtB3x_6cursor6CursorQINtNtB8m_3vec3VechEEE00INtB4_6FnMut1B3t_E8call_mutB4e_(ptr noalias nofree noundef nonnull %i.c, ptr noundef nonnull %.sroa.6.sroa.6.0.copyload), !noalias !2574
+  br label %bb.l
 
-5:                                                ; preds = %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit
+bb.i:                                             ; preds = %bb.a
+  %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx.sroa_idx36 = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7.0..sroa.6.0..sroa_idx.sroa_idx36, i64 16, i1 false), !noalias !2573
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2563
+  %i.ax = icmp eq i64 %i.e, 2
+  br i1 %i.ax, label %bb.k, label %bb.j
+
+bb.j:                                             ; preds = %bb.i
+  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.7)
+  br label %bb.l
+
+bb.k:                                             ; preds = %bb.i
   store i64 2, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.7)
   br label %bb.m
 
-6:                                                ; preds = %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit
+_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a: ; preds = %bb.g, %.noexc.i.i.i, %bb.d
+  %.sroa.6.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 16
+  %.sroa.6.sroa.6.0.copyload9 = load ptr, ptr %.sroa.6.sroa.6.0..sroa_idx, align 8, !noalias !2573
+  %.sroa.6.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.b, i64 24
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7.0..sroa_idx, i64 16, i1 false), !noalias !2573
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !2563
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !2563
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.2.sroa.3, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.6.sroa.7, i64 16, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6.sroa.7)
-  %7 = trunc nuw i64 %i.e to i1
-  br i1 %7, label %bb.i, label %bb.l
-
-bb.i:                                             ; preds = %6
-  call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.67)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.67, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.2.sroa.3, i64 16, i1 false)
-  %i.ax = icmp eq ptr %.sroa.6.sroa.0.0.copyload, null
-  br i1 %i.ax, label %bb.j, label %bb.k
-
-bb.j:                                             ; preds = %bb.i
-  call void @llvm.assume(i1 true) [ "nonnull"(ptr %.sroa.6.sroa.6.0.copyload) ]
-  %8 = call noundef nonnull ptr @_RNvXs_NtCsfaw33hLWA9J_12futures_util3fnsNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB6_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6j_11combinators7map_err6MapErrINtNtB7f_8box_body7BoxBodyB2T_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3z_5error5ErrorNtNtB3z_6marker4SendNtB9d_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8h_EEEINvMNtNtB8m_2io5errorB3t_5otherNtB9O_5ErrorEEEINtNtB3x_6cursor6CursorQINtNtB8m_3vec3VechEEE00INtB4_6FnMut1B3t_E8call_mutB4e_(ptr noalias nofree noundef nonnull %i.c, ptr noundef nonnull %.sroa.6.sroa.6.0.copyload), !noalias !2574
-  br label %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a
-
-bb.k:                                             ; preds = %.thread23, %bb.i
-  %.sroa.6.sroa.0.0162127 = phi ptr [ %.sroa.6.sroa.0.0.copyload.pre, %.thread23 ], [ %.sroa.6.sroa.0.0.copyload, %bb.i ]
-  %.sroa.6.sroa.6.0152226 = phi ptr [ %.sroa.6.sroa.6.0.copyload9, %.thread23 ], [ %.sroa.6.sroa.6.0.copyload, %bb.i ]
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.67, i64 16, i1 false)
-  br label %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a
-
-_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a: ; preds = %bb.j, %bb.k
-  %.sroa.511.0 = phi ptr [ %8, %bb.j ], [ %.sroa.6.sroa.6.0152226, %bb.k ]
-  %.sroa.010.0 = phi ptr [ null, %bb.j ], [ %.sroa.6.sroa.0.0162127, %bb.k ]
-  call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.67)
   br label %bb.l
 
-bb.l:                                             ; preds = %6, %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a
-  %.sroa.53.sroa.0.0 = phi ptr [ %.sroa.010.0, %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a ], [ undef, %6 ]
-  %.sroa.53.sroa.4.0 = phi ptr [ %.sroa.511.0, %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a ], [ undef, %6 ]
-  %.sroa.02.0 = phi i64 [ 1, %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a ], [ 0, %6 ]
+bb.l:                                             ; preds = %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a, %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit, %bb.j
+  %.sroa.53.sroa.0.0 = phi ptr [ undef, %bb.j ], [ %5, %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit ], [ %5, %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a ]
+  %.sroa.53.sroa.4.0 = phi ptr [ undef, %bb.j ], [ %6, %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit ], [ %.sroa.6.sroa.6.0.copyload9, %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a ]
+  %.sroa.02.0 = phi i64 [ 0, %bb.j ], [ 1, %_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtB7_6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB3g_11combinators7map_err6MapErrINtNtB4c_8box_body7BoxBodyNtNtCslc8SwK8fohf_5bytes5bytes5BytesINtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtCskKLDkoKarTP_4core5error5ErrorNtNtB6o_6marker4SendNtB6V_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB5K_EEEINvMNtNtB5P_2io5errorNtNtNtB6o_2io5error5Error5otherNtB7w_5ErrorEEEENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1y_.exit ], [ 1, %_RNvXse_NtCsfaw33hLWA9J_12futures_util3fnsINtB5_8MapErrFnNCNCINvNtNtNtCs31YAwBA1AlL_19xet_core_structures11xorb_object17xorb_chunk_format17deserialize_async40deserialize_chunks_to_writer_from_streamNtNtCslc8SwK8fohf_5bytes5bytes5BytesNtNtNtCskKLDkoKarTP_4core2io5error5ErrorINtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams22DownloadProgressStreamINtNtNtB7_6stream10try_stream6MapErrINtNtCs5jFM9WxmFav_14http_body_util6stream14BodyDataStreamINtNtNtB6z_11combinators7map_err6MapErrINtNtB7v_8box_body7BoxBodyB39_INtNtCsexYYUdYSQU6_5alloc5boxed3BoxDNtNtB3P_5error5ErrorNtNtB3P_6marker4SendNtB9t_4SyncEL_EEINvNtCsfaKIfeYzQZw_7reqwest5error6decodeB8x_EEEINvMNtNtB8C_2io5errorB3J_5otherNtBa4_5ErrorEEEINtNtB3N_6cursor6CursorQINtNtB8C_3vec3VechEEE00EINtB5_6FnMut1INtNtB3P_6result6ResultB39_B3J_EE8call_mutB4u_.exit.a ]
   store i64 %.sroa.02.0, ptr %0, align 8
   %.sroa.53.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sroa.53.sroa.0.0, ptr %.sroa.53.0..sroa_idx, align 8
   %.sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   store ptr %.sroa.53.sroa.4.0, ptr %.sroa.53.sroa.4.0..sroa.53.0..sroa_idx.sroa_idx, align 8
   %.sroa.53.sroa.5.0..sroa.53.0..sroa_idx.sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 24
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.53.sroa.5.0..sroa.53.0..sroa_idx.sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.7, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.53.sroa.5.0..sroa.53.0..sroa_idx.sroa_idx, ptr noundef nonnull align 8 dereferenceable(16) %.sroa.67, i64 16, i1 false)
   br label %bb.m
 
-bb.m:                                             ; preds = %bb.l, %5
+bb.m:                                             ; preds = %bb.l, %bb.k
   ret void
 }
 
@@ -783,14 +762,14 @@ begin_hunk_1_@llvm.umax.i64
 !2563 = !{!2550, !2544, !2549, !2548, !2542, !2547, !2546, !2540, !2545}
 !2564 = !{!2544, !2542, !2540}
 !2565 = !{!2550, !2544, !2548, !2542, !2546, !2540}
-!2566 = !{!2544, !2549, !2542, !2547, !2540, !2545}
-!2567 = !{!2552}
-!2568 = !{!2554}
-!2569 = !{!2554, !2552}
-!2570 = !{!2554, !2552, !2550, !2544, !2548, !2542, !2546, !2540}
-!2571 = !{!2556}
-!2572 = !{!2556, !2544, !2542, !2540}
-!2573 = !{!2556, !2550, !2544, !2548, !2542, !2546, !2540}
+!2566 = !{!2552}
+!2567 = !{!2554}
+!2568 = !{!2554, !2552}
+!2569 = !{!2554, !2552, !2550, !2544, !2548, !2542, !2546, !2540}
+!2570 = !{!2556}
+!2571 = !{!2556, !2544, !2542, !2540}
+!2572 = !{!2556, !2550, !2544, !2548, !2542, !2546, !2540}
+!2573 = !{!2544, !2549, !2542, !2547, !2540, !2545}
 !2574 = !{!2559, !2558}
 !2575 = distinct !{!2575, i1 true, !"_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamNtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams20UploadProgressStreamENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1x_"}
 !2576 = distinct !{!2576, !2575, !"_RNvXs0_NtNtNtCsfaw33hLWA9J_12futures_util6stream10try_stream11into_streamINtB5_10IntoStreamNtNtNtCsiAynQAjgDuT_10xet_client10cas_client24progress_tracked_streams20UploadProgressStreamENtNtCsljouJN4AMMC_12futures_core6stream6Stream9poll_nextB1x_: argument 1"}

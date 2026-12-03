@@ -205,9 +205,8 @@ bb.bd:                                            ; preds = %bb.bc
   br label %common.resume
 
 bb.be:                                            ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hc443753cd3fa24edE.exit"
-  %3 = and i8 %i.fc, 1
-  %or.cond.not = icmp eq i8 %3, 0
-  br i1 %or.cond.not, label %bb.bf, label %bb.bg
+  %3 = trunc i8 %i.fc to i1
+  br i1 %3, label %bb.bg, label %bb.bf
 
 bb.bf:                                            ; preds = %bb.be
   store i64 %i.es, ptr %i.j, align 8
@@ -610,9 +609,8 @@ bb.bf:                                            ; preds = %.noexc23
   br label %.body
 
 bb.bg:                                            ; preds = %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$8push_mut17hc443753cd3fa24edE.exit.i"
-  %1 = and i8 %i.da, 1
-  %or.cond.not.i = icmp eq i8 %1, 0
-  br i1 %or.cond.not.i, label %bb.bh, label %bb.bi
+  %1 = trunc i8 %i.da to i1
+  br i1 %1, label %bb.bi, label %bb.bh
 
 bb.bh:                                            ; preds = %bb.bg
   store i64 %i.cq, ptr %i.k, align 8, !alias.scope !513923

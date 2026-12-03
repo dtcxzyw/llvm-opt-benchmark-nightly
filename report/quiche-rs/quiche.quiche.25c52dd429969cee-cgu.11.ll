@@ -204,7 +204,7 @@ bb.f:                                             ; preds = %bb.e
   %i.cb = load i32, ptr %i.br, align 8, !dbg !10484, !range !10054, !alias.scope !10055, !noalias !10046, !noundef !1030
     #dbg_value(ptr %i.e, !3263, !DIExpression(), !9228)
     #dbg_value(ptr %i.e, !3267, !DIExpression(), !9230)
-  %or.cond.i.i.i = icmp ult i32 %i.cb, 1000000000, !dbg !10484
+  %or.cond.i.i.i = icmp ult i32 %i.cb, 1000000000
   br i1 %or.cond.i.i.i, label %bb.g, label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtNtNtCs3f36owOmepS_6quiche8recovery11gcongestion8recovery10SentPacketEEB15_.exit.i.i, !dbg !10484
 
 bb.g:                                             ; preds = %bb.f
