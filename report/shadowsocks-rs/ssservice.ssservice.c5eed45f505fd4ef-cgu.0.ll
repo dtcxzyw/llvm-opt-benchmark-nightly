@@ -205,7 +205,7 @@ _RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6
   br label %bb.f
 
 bb.e:                                             ; preds = %_RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit.1, %.lr.ph87.new
-  %.sroa.7.086 = phi i64 [ 0, %.lr.ph87.new ], [ %i.ak, %_RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit.1 ] ; 4 uses
+  %.sroa.7.086 = phi i64 [ 0, %.lr.ph87.new ], [ %i.ak, %_RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit.1 ] ; 5 uses
   %niter = phi i64 [ 0, %.lr.ph87.new ], [ %niter.next.1, %_RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit.1 ]
   %i.y = icmp samesign ult i64 %.sroa.7.086, 11
   tail call void @llvm.assume(i1 %i.y)
@@ -219,27 +219,27 @@ bb.e:                                             ; preds = %_RNvMsu_NtNtNtCsgCe
 
 _RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit: ; preds = %bb.e
   %i.ab = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %.sroa.7.086
-  %3 = or disjoint i64 %.sroa.7.086, 1            ; 2 uses
   %i.ac = zext nneg i16 %i.z to i64
   %i.ad = add nuw nsw i16 %i.z, 1
   store i16 %i.ad, ptr %i.f, align 2, !noalias !40615
   %i.ae = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %i.ac
   %i.af = load <2 x i16>, ptr %i.ab, align 2
   store <2 x i16> %i.af, ptr %i.ae, align 4, !noalias !40615
-  %i.ag = icmp samesign ult i64 %3, 11
+  %i.ag = icmp samesign ult i64 %.sroa.7.086, 10
   tail call void @llvm.assume(i1 %i.ag)
   %i.ah = load i16, ptr %i.f, align 2, !noalias !40615, !noundef !177 ; 3 uses
   %i.ai = icmp ult i16 %i.ah, 11
   br i1 %i.ai, label %_RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit.1, label %.loopexit, !prof !191
 
 _RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit.1: ; preds = %_RNvMsu_NtNtNtCsgCecv3eZDcN_5alloc11collections5btree4nodeINtB5_7NodeRefNtNtB5_6marker3MutNtNtNtCs2Z77Vc7pSLS_13hickory_proto2rr11record_type10RecordTypeNtNtB7_7set_val9SetValZSTNtB19_4LeafE16push_with_handleCsgZAIVb0XKpv_9ssservice.exit
-  %i.aj = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %3
+  %i.aj = getelementptr inbounds nuw [4 x i8], ptr %i.j, i64 %.sroa.7.086
+  %3 = getelementptr inbounds nuw i8, ptr %i.aj, i64 4
   %i.ak = add nuw nsw i64 %.sroa.7.086, 2         ; 2 uses
   %i.al = zext nneg i16 %i.ah to i64
   %i.am = add nuw nsw i16 %i.ah, 1
   store i16 %i.am, ptr %i.f, align 2, !noalias !40615
   %i.an = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %i.al
-  %i.ao = load <2 x i16>, ptr %i.aj, align 2
+  %i.ao = load <2 x i16>, ptr %3, align 2
   store <2 x i16> %i.ao, ptr %i.an, align 4, !noalias !40615
   %niter.next.1 = add nuw nsw i64 %niter, 2       ; 2 uses
   %niter.ncmp.1 = icmp eq i64 %niter.next.1, %unroll_iter

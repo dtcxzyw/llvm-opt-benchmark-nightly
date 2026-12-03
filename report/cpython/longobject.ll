@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.f, %_PyObject_In
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @_PyLong_FromDigits(i32 noundef %0, i64 noundef %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #0 !guid !308 {
+define dso_local noundef ptr @_PyLong_FromDigits(i32 noundef %0, i64 noundef %1, ptr nofree noundef readonly captures(none) %2) local_unnamed_addr #0 !guid !308 {
 bb.a:
   %i.a = icmp eq i64 %1, 0
   br i1 %i.a, label %bb.d, label %bb.b
@@ -287,7 +287,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d, %.thre
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromLong(i64 noundef %0) local_unnamed_addr #0 !guid !311 {
+define dso_local noundef ptr @PyLong_FromLong(i64 noundef %0) local_unnamed_addr #0 !guid !311 {
 bb.a:
   %i.a = add i64 %0, 5
   %or.cond = icmp ult i64 %i.a, 1030
@@ -390,7 +390,7 @@ _PyLong_FromMedium.exit:                          ; preds = %.lr.ph, %_PyObject_
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromUnsignedLong(i64 noundef %0) local_unnamed_addr #0 !guid !313 {
+define dso_local noundef ptr @PyLong_FromUnsignedLong(i64 noundef %0) local_unnamed_addr #0 !guid !313 {
 bb.a:
   %i.a = icmp ult i64 %0, 1025
   br i1 %i.a, label %bb.b, label %bb.c
@@ -480,7 +480,7 @@ _PyLong_FromMedium.exit:                          ; preds = %bb.j, %_PyObject_In
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromUnsignedLongLong(i64 noundef %0) local_unnamed_addr #0 !guid !315 {
+define dso_local noundef ptr @PyLong_FromUnsignedLongLong(i64 noundef %0) local_unnamed_addr #0 !guid !315 {
 bb.a:
   %i.a = icmp ult i64 %0, 1025
   br i1 %i.a, label %bb.b, label %bb.c
@@ -570,7 +570,7 @@ _PyLong_FromMedium.exit:                          ; preds = %bb.j, %_PyObject_In
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromSize_t(i64 noundef %0) local_unnamed_addr #0 !guid !317 {
+define dso_local noundef ptr @PyLong_FromSize_t(i64 noundef %0) local_unnamed_addr #0 !guid !317 {
 bb.a:
   %i.a = icmp ult i64 %0, 1025
   br i1 %i.a, label %bb.b, label %bb.c
@@ -660,7 +660,7 @@ _PyLong_FromMedium.exit:                          ; preds = %bb.j, %_PyObject_In
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromDouble(double noundef %0) local_unnamed_addr #0 !guid !319 {
+define dso_local noundef ptr @PyLong_FromDouble(double noundef %0) local_unnamed_addr #0 !guid !319 {
 bb.a:
   %i.a = alloca i32, align 4                      ; 4 uses
   %i.b = tail call double @llvm.fabs.f64(double %0) ; 2 uses
@@ -1063,7 +1063,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromVoidPtr(ptr noundef %0) local_unnamed_addr #0 !guid !355 {
+define dso_local noundef ptr @PyLong_FromVoidPtr(ptr noundef %0) local_unnamed_addr #0 !guid !355 {
 bb.a:
   %i.a = ptrtoint ptr %0 to i64
   %i.b = tail call ptr @PyLong_FromUnsignedLong(i64 noundef %i.a)
@@ -1131,7 +1131,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
 declare ptr @PyErr_Occurred() local_unnamed_addr #3
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromLongLong(i64 noundef %0) local_unnamed_addr #0 !guid !358 {
+define dso_local noundef ptr @PyLong_FromLongLong(i64 noundef %0) local_unnamed_addr #0 !guid !358 {
 bb.a:
   %i.a = add i64 %0, 5
   %or.cond = icmp ult i64 %i.a, 1030
@@ -1234,7 +1234,7 @@ _PyLong_FromMedium.exit:                          ; preds = %.lr.ph, %_PyObject_
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromSsize_t(i64 noundef %0) local_unnamed_addr #0 !guid !360 {
+define dso_local noundef ptr @PyLong_FromSsize_t(i64 noundef %0) local_unnamed_addr #0 !guid !360 {
 bb.a:
   %i.a = add i64 %0, 5
   %or.cond = icmp ult i64 %i.a, 1030
@@ -1637,7 +1637,7 @@ fast_mod.exit:                                    ; preds = %bb.c, %bb.d
   %i.r = sub nsw i32 1, %i.q
   %i.s = mul i32 %.0.i, %i.r
   %i.t = sext i32 %i.s to i64
-  %i.u = tail call ptr @PyLong_FromLong(i64 noundef %i.t), !inline_history !9 ; 2 uses
+  %i.u = tail call noundef ptr @PyLong_FromLong(i64 noundef %i.t), !inline_history !9 ; 2 uses
   store ptr %i.u, ptr %2, align 8, !tbaa !296
   %i.v = icmp eq ptr %i.u, null
   %.neg = sext i1 %i.v to i32
@@ -1743,7 +1743,7 @@ bb.p:                                             ; preds = %bb.p, %.lr.ph.i.i.i
   br i1 %i.bn, label %bb.p, label %rem1.exit.i, !llvm.loop !481
 
 rem1.exit.i:                                      ; preds = %bb.p
-  %i.bo = tail call ptr @PyLong_FromLong(i64 noundef %i.bm), !inline_history !482 ; 2 uses
+  %i.bo = tail call noundef ptr @PyLong_FromLong(i64 noundef %i.bm), !inline_history !482 ; 2 uses
   %i.bp = icmp eq ptr %i.bo, null
   br i1 %i.bp, label %long_rem.exit.thread, label %bb.u
 
@@ -2146,7 +2146,7 @@ _PyLong_FromMedium.exit:                          ; preds = %bb.m, %long_alloc.e
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromInt64(i64 noundef %0) local_unnamed_addr #0 !guid !518 {
+define dso_local noundef ptr @PyLong_FromInt64(i64 noundef %0) local_unnamed_addr #0 !guid !518 {
 bb.a:
   %i.a = add i64 %0, 5
   %or.cond = icmp ult i64 %i.a, 1030
@@ -2249,7 +2249,7 @@ _PyLong_FromMedium.exit:                          ; preds = %.lr.ph, %_PyObject_
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local ptr @PyLong_FromUInt64(i64 noundef %0) local_unnamed_addr #0 !guid !520 {
+define dso_local noundef ptr @PyLong_FromUInt64(i64 noundef %0) local_unnamed_addr #0 !guid !520 {
 bb.a:
   %i.a = icmp ult i64 %0, 1025
   br i1 %i.a, label %bb.b, label %bb.c
@@ -2652,7 +2652,7 @@ bb.s:                                             ; preds = %bb.r, %bb.q, %bb.p
 }
 
 ; Function Attrs: inlinehint nounwind uwtable
-define internal fastcc ptr @_PyLong_FromSTwoDigits(i64 noundef %0) unnamed_addr #9 !guid !553 {
+define internal fastcc noundef ptr @_PyLong_FromSTwoDigits(i64 noundef %0) unnamed_addr #9 !guid !553 {
 bb.a:
   %i.a = add i64 %0, 5
   %or.cond = icmp ult i64 %i.a, 1030
@@ -3055,7 +3055,7 @@ bb.d:                                             ; preds = %bb.a, %bb.b, %bb.c
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @long_mul_method(ptr nofree noundef readonly captures(address) %0, ptr noundef %1) #0 !guid !568 {
+define internal noundef ptr @long_mul_method(ptr nofree noundef readonly captures(address) %0, ptr noundef %1) #0 !guid !568 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 8
   %.val6 = load ptr, ptr %i.a, align 8, !tbaa !181
@@ -3458,7 +3458,7 @@ Py_DECREF.exit331:                                ; preds = %bb.fy, %bb.fx, %bb.
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @long_neg_method(ptr nofree noundef readonly captures(none) %0) #0 !guid !586 {
+define internal noundef ptr @long_neg_method(ptr nofree noundef readonly captures(none) %0) #0 !guid !586 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %.val.i = load i64, ptr %i.a, align 8, !tbaa !185 ; 6 uses
@@ -3861,7 +3861,7 @@ bb.g:                                             ; preds = %bb.e
 fast_floor_div.exit:                              ; preds = %bb.f, %bb.g
   %.0.i = phi i32 [ %i.p, %bb.f ], [ %i.s, %bb.g ]
   %i.t = sext i32 %.0.i to i64
-  %i.u = tail call ptr @PyLong_FromLong(i64 noundef %i.t), !inline_history !13
+  %i.u = tail call noundef ptr @PyLong_FromLong(i64 noundef %i.t), !inline_history !13
   br label %._crit_edge
 
 bb.h:                                             ; preds = %bb.d, %bb.c
@@ -4264,7 +4264,7 @@ bb.am:                                            ; preds = %Py_DECREF.exit186, 
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @long_mul(ptr nofree noundef readonly captures(address) %0, ptr noundef %1) unnamed_addr #0 !guid !603 {
+define internal fastcc noundef ptr @long_mul(ptr nofree noundef readonly captures(address) %0, ptr noundef %1) unnamed_addr #0 !guid !603 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16         ; 2 uses
   %.val15 = load i64, ptr %i.a, align 8, !tbaa !185 ; 2 uses
@@ -4299,7 +4299,7 @@ bb.c:                                             ; preds = %bb.a
   %i.s = and i64 %i.r, 3
   %i.t = icmp ne i64 %i.s, 0
   %i.u = icmp ne ptr %i.q, null
-  %or.cond = select i1 %i.t, i1 %i.u, i1 false
+  %or.cond = and i1 %i.u, %i.t
   br i1 %or.cond, label %bb.d, label %_PyLong_Negate.exit
 
 bb.d:                                             ; preds = %bb.c
@@ -4346,7 +4346,7 @@ _PyLong_Negate.exit:                              ; preds = %bb.c, %bb.e, %bb.f,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal fastcc ptr @k_mul(ptr nofree noundef readonly captures(address) %0, ptr noundef %1) unnamed_addr #0 !guid !614 {
+define internal fastcc noundef ptr @k_mul(ptr nofree noundef readonly captures(address) %0, ptr noundef %1) unnamed_addr #0 !guid !614 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 8 uses
   %i.b = alloca ptr, align 8                      ; 8 uses
@@ -4749,7 +4749,7 @@ bb.d:                                             ; preds = %bb.b
 fast_floor_div.exit:                              ; preds = %bb.c, %bb.d
   %.0.i = phi i32 [ %i.l, %bb.c ], [ %i.o, %bb.d ]
   %i.p = sext i32 %.0.i to i64
-  %i.q = tail call ptr @PyLong_FromLong(i64 noundef %i.p), !inline_history !13 ; 5 uses
+  %i.q = tail call noundef ptr @PyLong_FromLong(i64 noundef %i.p), !inline_history !13 ; 5 uses
   %i.r = icmp eq ptr %i.q, null
   br i1 %i.r, label %.critedge, label %bb.e
 
@@ -4785,7 +4785,7 @@ fast_mod.exit:                                    ; preds = %bb.g, %bb.h
   %i.ab = sub nsw i32 1, %i.aa
   %i.ac = mul i32 %.0.i80, %i.ab
   %i.ad = sext i32 %i.ac to i64
-  %i.ae = tail call ptr @PyLong_FromLong(i64 noundef %i.ad), !inline_history !9 ; 2 uses
+  %i.ae = tail call noundef ptr @PyLong_FromLong(i64 noundef %i.ad), !inline_history !9 ; 2 uses
   %i.af = icmp eq ptr %i.ae, null
   br i1 %i.af, label %bb.i, label %bb.l
 
@@ -5188,7 +5188,7 @@ long_long.exit:                                   ; preds = %bb.b, %bb.c, %bb.f,
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @int_bit_length(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !635 {
+define internal noundef ptr @int_bit_length(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !635 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %.val.i.i = load i64, ptr %i.a, align 8, !tbaa !185
@@ -5210,12 +5210,12 @@ bb.b:                                             ; preds = %bb.a
 
 int_bit_length_impl.exit:                         ; preds = %bb.a, %bb.b
   %.0.i.i = phi i64 [ %i.k, %bb.b ], [ 0, %bb.a ]
-  %i.l = tail call ptr @PyLong_FromInt64(i64 noundef %.0.i.i), !inline_history !634
+  %i.l = tail call noundef ptr @PyLong_FromInt64(i64 noundef %.0.i.i), !inline_history !634
   ret ptr %i.l
 }
 
 ; Function Attrs: nounwind uwtable
-define internal ptr @int_bit_count(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !639 {
+define internal noundef ptr @int_bit_count(ptr nofree noundef readonly captures(none) %0, ptr nofree readnone captures(none) %1) #0 !guid !639 {
 bb.a:
   %i.a = getelementptr i8, ptr %0, i64 16
   %.val.i = load i64, ptr %i.a, align 8, !tbaa !185 ; 2 uses
@@ -5275,7 +5275,7 @@ scalar.ph:                                        ; preds = %scalar.ph.preheader
 
 int_bit_count_impl.exit:                          ; preds = %scalar.ph, %middle.block, %bb.a
   %.08.lcssa.i = phi i64 [ 0, %bb.a ], [ %i.m, %middle.block ], [ %i.r, %scalar.ph ]
-  %i.t = tail call ptr @PyLong_FromInt64(i64 noundef %.08.lcssa.i), !inline_history !638
+  %i.t = tail call noundef ptr @PyLong_FromInt64(i64 noundef %.08.lcssa.i), !inline_history !638
   ret ptr %i.t
 }
 

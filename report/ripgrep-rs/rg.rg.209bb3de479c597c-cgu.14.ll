@@ -204,7 +204,7 @@ _RNvMs_NtCs2NzvFoTxuAy_2rg8haystackNtB4_8Haystack11is_explicit.exit.thread6.i: ;
   %.val33.i = load i32, ptr %i.bq, align 8, !dbg !14665, !noalias !14571
   %i.br = and i32 %.val33.i, 61440, !dbg !14669   ; 3 uses
   %i.bs = icmp eq i32 %i.br, 32768, !dbg !14669
-  %.sroa.02.0.i.i.i = select i1 %.val32.i, i1 %i.bs, i1 false, !dbg !14669
+  %.sroa.02.0.i.i.i = select i1 %.val32.i, i1 %i.bs, i1 false, !dbg !14666
   br i1 %.sroa.02.0.i.i.i, label %bb.al, label %bb.ah, !dbg !14670
 
 bb.ah:                                            ; preds = %_RNvMs_NtCs2NzvFoTxuAy_2rg8haystackNtB4_8Haystack11is_explicit.exit.thread6.i

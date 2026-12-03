@@ -75,7 +75,7 @@ target triple = "x86_64-pc-linux-gnu"
 @switch.table.ossl_HPKE_AEAD_INFO_find_id = private unnamed_addr constant [5 x ptr] [ptr getelementptr inbounds nuw (i8, ptr @hpke_aead_tab, i64 120), ptr poison, ptr @hpke_aead_tab, ptr getelementptr inbounds nuw (i8, ptr @hpke_aead_tab, i64 40), ptr getelementptr inbounds nuw (i8, ptr @hpke_aead_tab, i64 80)], align 8
 
 ; Function Attrs: nounwind uwtable
-define ptr @ossl_HPKE_KEM_INFO_find_curve(ptr noundef %0) local_unnamed_addr #0 {
+define noundef ptr @ossl_HPKE_KEM_INFO_find_curve(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = tail call i32 @OPENSSL_strcasecmp(ptr noundef %0, ptr noundef nonnull @.str.4) #4
   %.not = icmp eq i32 %i.a, 0
@@ -127,7 +127,7 @@ declare void @ERR_set_debug(ptr noundef, i32 noundef, ptr noundef) local_unnamed
 declare void @ERR_set_error(i32 noundef, i32 noundef, ptr noundef, ...) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define ptr @ossl_HPKE_KEM_INFO_find_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
+define noundef ptr @ossl_HPKE_KEM_INFO_find_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
 bb.a:
   switch i16 %0, label %bb.c [
     i16 0, label %bb.b
@@ -186,7 +186,7 @@ bb.a:
 declare i32 @ossl_rand_uniform_uint32(ptr noundef, i32 noundef, ptr noundef) local_unnamed_addr #2
 
 ; Function Attrs: nounwind uwtable
-define ptr @ossl_HPKE_KDF_INFO_find_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
+define noundef ptr @ossl_HPKE_KDF_INFO_find_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
 bb.a:
   %switch.tableidx = add i16 %0, -1               ; 2 uses
   %i.a = icmp ult i16 %switch.tableidx, 3
@@ -226,7 +226,7 @@ bb.a:
 }
 
 ; Function Attrs: nounwind uwtable
-define ptr @ossl_HPKE_AEAD_INFO_find_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
+define noundef ptr @ossl_HPKE_AEAD_INFO_find_id(i16 noundef zeroext %0) local_unnamed_addr #0 {
 bb.a:
   %switch.tableidx = add i16 %0, 1                ; 3 uses
   %i.a = icmp ult i16 %switch.tableidx, 5

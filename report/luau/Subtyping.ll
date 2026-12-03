@@ -205,9 +205,9 @@ bb.fa:                                            ; preds = %bb.ez, %_ZN4Luau3ge
   br i1 %i.mt, label %bb.fb, label %bb.fo
 
 bb.fb:                                            ; preds = %bb.fa
-  %.not11.i482.a = icmp ne ptr %i.mr, null
-  %.not.i487816 = icmp ne ptr %i.mm, null
-  %.not.i487 = select i1 %.not11.i482.a, i1 %.not.i487816, i1 false
+  %.not11.i482.a = icmp ne ptr %i.mm, null
+  %.not.i487816 = icmp ne ptr %i.mr, null
+  %.not.i487 = select i1 %.not.i487816, i1 %.not11.i482.a, i1 false
   br i1 %.not.i487, label %bb.fc, label %bb.fo
 
 bb.fc:                                            ; preds = %bb.fb

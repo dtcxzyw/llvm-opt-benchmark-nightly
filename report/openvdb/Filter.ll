@@ -205,7 +205,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
 _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit.us: ; preds = %.preheader543, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit.us
   %i.y = phi i32 [ %i.z, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit.us ], [ 0, %.preheader543 ] ; 2 uses
   %i.z = add nuw nsw i32 %i.y, 128                ; 2 uses
-  %i.aa = icmp ult i32 %i.y, 3968
+  %i.aa = icmp samesign ult i32 %i.y, 3968
   br i1 %i.aa, label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit.us, label %.split.us.loopexit, !llvm.loop !3497
 
 .preheader543.split:                              ; preds = %.preheader543, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit
@@ -608,7 +608,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
   br label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us.us
 
 _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us.us: ; preds = %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us.us, %.preheader.us
-  %i.xm = phi i32 [ 0, %.preheader.us ], [ %i.xy, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us.us ] ; 4 uses
+  %i.xm = phi i32 [ 0, %.preheader.us ], [ %i.xy, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us.us ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   %i.xn = load i32, ptr %i.d, align 4, !tbaa !187
   %i.xo = add nsw i32 %i.xn, %i.xl
@@ -628,7 +628,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
   %i.xu = add nsw i32 %i.xt, %i.xl
   store i32 %i.xu, ptr %.sroa.2.0..sroa_idx782, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #19
-  %i.xv = or disjoint i32 %i.xm, 24               ; 2 uses
+  %i.xv = or disjoint i32 %i.xm, 24
   store i32 %i.xv, ptr %i.f, align 4, !tbaa !187
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   %i.xw = load i32, ptr %i.d, align 4, !tbaa !187
@@ -637,7 +637,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #19
   %i.xy = add nuw nsw i32 %i.xm, 32               ; 2 uses
   store i32 %i.xy, ptr %i.f, align 4, !tbaa !187
-  %i.xz = icmp samesign ult i32 %i.xv, 4088
+  %i.xz = icmp samesign ult i32 %i.xm, 4064
   br i1 %i.xz, label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us.us, label %.split635.us.us, !llvm.loop !3506
 
 .split635.us.us:                                  ; preds = %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us.us
@@ -658,7 +658,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
 _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us: ; preds = %.preheader, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us
   %i.yh = phi i32 [ %i.yi, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us ], [ 0, %.preheader ] ; 2 uses
   %i.yi = add nuw nsw i32 %i.yh, 128              ; 2 uses
-  %i.yj = icmp ult i32 %i.yh, 3968
+  %i.yj = icmp samesign ult i32 %i.yh, 3968
   br i1 %i.yj, label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39.us, label %.split635.us.loopexit, !llvm.loop !3506
 
 .preheader.split:                                 ; preds = %.preheader, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIfLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKf.exit39
@@ -1061,7 +1061,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
 _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit.us: ; preds = %.preheader543, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit.us
   %i.y = phi i32 [ %i.z, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit.us ], [ 0, %.preheader543 ] ; 2 uses
   %i.z = add nuw nsw i32 %i.y, 128                ; 2 uses
-  %i.aa = icmp ult i32 %i.y, 3968
+  %i.aa = icmp samesign ult i32 %i.y, 3968
   br i1 %i.aa, label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit.us, label %.split.us.loopexit, !llvm.loop !4062
 
 .preheader543.split:                              ; preds = %.preheader543, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit
@@ -1464,7 +1464,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
   br label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us.us
 
 _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us.us: ; preds = %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us.us, %.preheader.us
-  %i.xm = phi i32 [ 0, %.preheader.us ], [ %i.xy, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us.us ] ; 4 uses
+  %i.xm = phi i32 [ 0, %.preheader.us ], [ %i.xy, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us.us ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   %i.xn = load i32, ptr %i.d, align 4, !tbaa !187
   %i.xo = add nsw i32 %i.xn, %i.xl
@@ -1484,7 +1484,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
   %i.xu = add nsw i32 %i.xt, %i.xl
   store i32 %i.xu, ptr %.sroa.2.0..sroa_idx782, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #19
-  %i.xv = or disjoint i32 %i.xm, 24               ; 2 uses
+  %i.xv = or disjoint i32 %i.xm, 24
   store i32 %i.xv, ptr %i.f, align 4, !tbaa !187
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #19
   %i.xw = load i32, ptr %i.d, align 4, !tbaa !187
@@ -1493,7 +1493,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #19
   %i.xy = add nuw nsw i32 %i.xm, 32               ; 2 uses
   store i32 %i.xy, ptr %i.f, align 4, !tbaa !187
-  %i.xz = icmp samesign ult i32 %i.xv, 4088
+  %i.xz = icmp samesign ult i32 %i.xm, 4064
   br i1 %i.xz, label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us.us, label %.split635.us.us, !llvm.loop !4071
 
 .split635.us.us:                                  ; preds = %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us.us
@@ -1514,7 +1514,7 @@ _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNode
 _ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us: ; preds = %.preheader, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us
   %i.yh = phi i32 [ %i.yi, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us ], [ 0, %.preheader ] ; 2 uses
   %i.yi = add nuw nsw i32 %i.yh, 128              ; 2 uses
-  %i.yj = icmp ult i32 %i.yh, 3968
+  %i.yj = icmp samesign ult i32 %i.yh, 3968
   br i1 %i.yj, label %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39.us, label %.split635.us.loopexit, !llvm.loop !4071
 
 .preheader.split:                                 ; preds = %.preheader, %_ZNK7openvdb5v13_05tools15filter_internal9VoxelizerINS0_4tree4TreeINS4_8RootNodeINS4_12InternalNodeINS7_INS4_8LeafNodeIdLj3EEELj4EEELj5EEEEEEEE15CreateVoxelMask6Tester4testERKNS0_4math5CoordERKd.exit39

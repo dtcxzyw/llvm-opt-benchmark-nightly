@@ -131,12 +131,11 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g, %bb.h
   %i.an = sext i32 %i.r to i64                    ; 2 uses
-  %i.ao = shl nsw i64 %i.an, 6                    ; 2 uses
-  %2 = or disjoint i64 %i.ao, 16                  ; 2 uses
+  %i.ao = shl nsw i64 %i.an, 6                    ; 3 uses
   %i.ap = ptrtoint ptr %.0176 to i64              ; 4 uses
   %i.aq = and i64 %i.ap, 7
   %i.ar = icmp eq i64 %i.aq, 0
-  %i.as = icmp ult i64 %2, 1025
+  %i.as = icmp ult i64 %i.ao, 1009
   %or.cond194 = select i1 %i.ar, i1 %i.as, i1 false
   br i1 %or.cond194, label %.lr.ph.preheader, label %bb.j
 
@@ -153,6 +152,7 @@ bb.i:                                             ; preds = %bb.g, %bb.h
   br label %.loopexit
 
 bb.j:                                             ; preds = %bb.i
+  %2 = or disjoint i64 %i.ao, 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.0176, i8 0, i64 %2, i1 false)
   br label %.loopexit
 
@@ -555,12 +555,11 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d, %bb.e
   %i.aj = sext i32 %i.h to i64                    ; 2 uses
-  %i.ak = shl nsw i64 %i.aj, 6                    ; 2 uses
-  %3 = or disjoint i64 %i.ak, 16                  ; 2 uses
+  %i.ak = shl nsw i64 %i.aj, 6                    ; 3 uses
   %i.al = ptrtoint ptr %.0126 to i64              ; 4 uses
   %i.am = and i64 %i.al, 7
   %i.an = icmp eq i64 %i.am, 0
-  %i.ao = icmp ult i64 %3, 1025
+  %i.ao = icmp ult i64 %i.ak, 1009
   %or.cond = select i1 %i.an, i1 %i.ao, i1 false
   br i1 %or.cond, label %.lr.ph.preheader, label %bb.g
 
@@ -577,6 +576,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
   br label %.loopexit
 
 bb.g:                                             ; preds = %bb.f
+  %3 = or disjoint i64 %i.ak, 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.0126, i8 0, i64 %3, i1 false)
   br label %.loopexit
 
@@ -928,12 +928,11 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.f, %bb.g
   %i.al = sext i32 %i.p to i64                    ; 2 uses
-  %i.am = shl nsw i64 %i.al, 6                    ; 2 uses
-  %2 = or disjoint i64 %i.am, 16                  ; 2 uses
+  %i.am = shl nsw i64 %i.al, 6                    ; 3 uses
   %i.an = ptrtoint ptr %.0139 to i64              ; 4 uses
   %i.ao = and i64 %i.an, 7
   %i.ap = icmp eq i64 %i.ao, 0
-  %i.aq = icmp ult i64 %2, 1025
+  %i.aq = icmp ult i64 %i.am, 1009
   %or.cond153 = select i1 %i.ap, i1 %i.aq, i1 false
   br i1 %or.cond153, label %.lr.ph.preheader, label %bb.i
 
@@ -950,6 +949,7 @@ bb.h:                                             ; preds = %bb.f, %bb.g
   br label %.loopexit
 
 bb.i:                                             ; preds = %bb.h
+  %2 = or disjoint i64 %i.am, 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.0139, i8 0, i64 %2, i1 false)
   br label %.loopexit
 
@@ -1333,12 +1333,11 @@ bb.e:                                             ; preds = %bb.d
 
 bb.f:                                             ; preds = %bb.d, %bb.e
   %i.aj = sext i32 %i.h to i64                    ; 2 uses
-  %i.ak = shl nsw i64 %i.aj, 6                    ; 2 uses
-  %3 = or disjoint i64 %i.ak, 16                  ; 2 uses
+  %i.ak = shl nsw i64 %i.aj, 6                    ; 3 uses
   %i.al = ptrtoint ptr %.093 to i64               ; 4 uses
   %i.am = and i64 %i.al, 7
   %i.an = icmp eq i64 %i.am, 0
-  %i.ao = icmp ult i64 %3, 1025
+  %i.ao = icmp ult i64 %i.ak, 1009
   %or.cond = select i1 %i.an, i1 %i.ao, i1 false
   br i1 %or.cond, label %.lr.ph.preheader, label %bb.g
 
@@ -1355,6 +1354,7 @@ bb.f:                                             ; preds = %bb.d, %bb.e
   br label %.loopexit
 
 bb.g:                                             ; preds = %bb.f
+  %3 = or disjoint i64 %i.ak, 16
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(1) %.093, i8 0, i64 %3, i1 false)
   br label %.loopexit
 

@@ -205,9 +205,9 @@ bb.a:
 bb.b:                                             ; preds = %bb.a
   %i.a = call fastcc i64 @_get_next_page(ptr noundef %0, ptr noundef nonnull %5, i64 noundef 8500) ; 2 uses
   %i.b = icmp eq i64 %i.a, -128
-  %7 = icmp slt i64 %i.a, 0
+  %7 = icmp sgt i64 %i.a, -1
   %.039 = select i1 %i.b, i32 -128, i32 -132
-  br i1 %7, label %.loopexit66, label %bb.c
+  br i1 %7, label %bb.c, label %.loopexit66
 
 bb.c:                                             ; preds = %bb.b, %bb.a
   %.138 = phi ptr [ %4, %bb.a ], [ %5, %bb.b ]    ; 3 uses

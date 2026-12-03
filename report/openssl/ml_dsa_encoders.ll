@@ -203,11 +203,10 @@ poly_encode_4_bits.exit.thread:                   ; preds = %call.1.us
   br label %._crit_edge
 
 .preheader.i:                                     ; preds = %call.1.us, %.preheader.i
-  %.09.idx.i = phi i64 [ %.09.add.i.1, %.preheader.i ], [ 0, %call.1.us ] ; 3 uses
+  %.09.idx.i = phi i64 [ %.09.add.i.1, %.preheader.i ], [ 0, %call.1.us ] ; 4 uses
   %.09.ptr.i = getelementptr inbounds nuw i8, ptr %i.g, i64 %.09.idx.i ; 2 uses
   %i.i = getelementptr inbounds nuw i8, ptr %.09.ptr.i, i64 4
   %i.j = load i32, ptr %.09.ptr.i, align 4, !tbaa !23
-  %.09.add.i = or disjoint i64 %.09.idx.i, 8      ; 2 uses
   %i.k = load i32, ptr %i.i, align 4, !tbaa !23
   %i.l = shl i32 %i.k, 4
   %i.m = or i32 %i.l, %i.j
@@ -216,8 +215,9 @@ poly_encode_4_bits.exit.thread:                   ; preds = %call.1.us
   %i.p = getelementptr inbounds nuw i8, ptr %i.o, i64 1
   store ptr %i.p, ptr %i.b, align 8, !tbaa !24
   store i8 %i.n, ptr %i.o, align 1, !tbaa !25
-  %.09.ptr.i.1 = getelementptr inbounds nuw i8, ptr %i.g, i64 %.09.add.i ; 2 uses
-  %i.q = getelementptr inbounds nuw i8, ptr %.09.ptr.i.1, i64 4
+  %5 = getelementptr inbounds nuw i8, ptr %i.g, i64 %.09.idx.i ; 2 uses
+  %.09.ptr.i.1 = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.q = getelementptr inbounds nuw i8, ptr %5, i64 12
   %i.r = load i32, ptr %.09.ptr.i.1, align 4, !tbaa !23
   %.09.add.i.1 = add nuw nsw i64 %.09.idx.i, 16
   %i.s = load i32, ptr %i.q, align 4, !tbaa !23
@@ -228,7 +228,7 @@ poly_encode_4_bits.exit.thread:                   ; preds = %call.1.us
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 1
   store ptr %i.x, ptr %i.b, align 8, !tbaa !24
   store i8 %i.v, ptr %i.w, align 1, !tbaa !25
-  %i.y = icmp samesign ult i64 %.09.add.i, 1016
+  %i.y = icmp samesign ult i64 %.09.idx.i, 1008
   br i1 %i.y, label %.preheader.i, label %bb.c, !llvm.loop !85
 
 bb.c:                                             ; preds = %.preheader.i

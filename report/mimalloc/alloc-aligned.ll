@@ -202,7 +202,7 @@ bb.k:                                             ; preds = %bb.j
   %i.ac = icmp eq i64 %i.ab, 0
   br i1 %i.ac, label %mi_theap_malloc_zero_aligned_at.exit, label %bb.l
 
-bb.l:                                             ; preds = %bb.i, %bb.j, %bb.k
+bb.l:                                             ; preds = %bb.k, %bb.j, %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #12
   %i.ad = icmp ult i64 %2, 1025
   %i.ae = icmp ule i64 %3, %2

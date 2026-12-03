@@ -205,7 +205,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %.lr.ph.split.us.i.i
   %i.an = srem i64 %.04978.us.i.i, %i.ab
   %i.ao = sub nsw i64 %i.ab, %i.an                ; 2 uses
-  %i.ap = sub i64 9223372036854775807, %i.ao
+  %i.ap = sub nsw i64 9223372036854775807, %i.ao
   %i.aq = icmp sgt i64 %.04978.us.i.i, %i.ap
   %i.ar = add i64 %i.ao, %.04978.us.i.i
   br i1 %i.aq, label %.loopexit73.i.i, label %bb.l
@@ -608,7 +608,7 @@ bb.am:                                            ; preds = %bb.ae
   %.not.i.i.i = icmp sgt i64 %.0.i.i, %.val.i.i
   %i.cc = add nuw nsw i64 %.val.i.i, 1
   %.051.i.i.i = select i1 %.not.i.i.i, i64 %i.cc, i64 %.0.i.i ; 8 uses
-  %i.cd = sub i64 9223372036854775807, %.val.i.i
+  %i.cd = sub nsw i64 9223372036854775807, %.val.i.i
   %i.ce = sdiv i64 %i.cd, %.051.i.i.i
   %i.cf = icmp sgt i64 %.val30, %i.ce
   br i1 %i.cf, label %bb.an, label %bb.ao
@@ -1011,7 +1011,7 @@ bb.dz:                                            ; preds = %bb.dy
 .lr.ph.i.i92.i.i._crit_edge:                      ; preds = %.lr.ph.i.i92.i.i, %._crit_edge, %.lr.ph.preheader.i.i91.i.i
   %.1.i.ph.i96.i.i = phi i64 [ %.0.i.i, %.lr.ph.preheader.i.i91.i.i ], [ %i.mo, %._crit_edge ], [ %.0.i.i, %.lr.ph.i.i92.i.i ] ; 3 uses
   %i.nh = add i64 %.val30, -1                     ; 2 uses
-  %i.ni = sub i64 9223372036854775807, %.val.i.i
+  %i.ni = sub nsw i64 9223372036854775807, %.val.i.i
   %i.nj = sdiv i64 %i.ni, %.1.i.ph.i96.i.i
   %i.nk = icmp sgt i64 %i.nh, %i.nj
   br i1 %i.nk, label %bb.ea, label %bb.eb

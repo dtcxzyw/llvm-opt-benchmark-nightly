@@ -204,8 +204,8 @@ bb.e:                                             ; preds = %bb.d, %bb.a
 rb_scan_args_set.exit:                            ; preds = %bb.d
   %i.m = icmp eq i32 %0, 0
   %i.n = icmp samesign ult i32 %0, 2
+  %spec.select = select i1 %i.n, i64 4, i64 %i.k  ; 2 uses
   %6 = load i64, ptr @rb_cIO, align 8
-  %7 = select i1 %i.n, i64 4, i64 %i.k            ; 2 uses
   %i.o = select i1 %i.m, i64 %6, i64 %i.e         ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 2 uses
   %i.q = getelementptr inbounds nuw i8, ptr %3, i64 16
@@ -381,14 +381,14 @@ bb.aa:                                            ; preds = %bb.y
 
 rbimpl_intern_const.exit:                         ; preds = %.lr.ph.i, %bb.aa
   %.lcssa.i = phi i64 [ %.pr.i, %bb.aa ], [ %i.br, %.lr.ph.i ]
-  %i.bs = icmp eq i64 %7, 4
+  %i.bs = icmp eq i64 %spec.select, 4
   %i.bt = select i1 %i.bs, i32 1, i32 2
   %i.bu = sext i32 %.0.copyload39 to i64
   %i.bv = shl nsw i64 %i.bu, 1
   %i.bw = or disjoint i64 %i.bv, 1
   store i64 %i.bw, ptr %i.b, align 16, !tbaa !40
   %i.bx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  store i64 %7, ptr %i.bx, align 8, !tbaa !40
+  store i64 %spec.select, ptr %i.bx, align 8, !tbaa !40
   %i.by = call i64 @rb_funcallv(i64 noundef %i.o, i64 noundef %.lcssa.i, i32 noundef %i.bt, ptr noundef nonnull %i.b) #6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #6
   br label %bb.ab

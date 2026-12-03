@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %bb.g
   call void @llvm.va_start.p0(ptr nonnull %5)
-  %i.x = load i32, ptr %5, align 16               ; 10 uses
+  %i.x = load i32, ptr %5, align 16               ; 11 uses
   %i.y = icmp ult i32 %i.x, 41
   br i1 %i.y, label %bb.j, label %.thread
 
@@ -266,10 +266,10 @@ bb.m:                                             ; preds = %bb.l
   %i.bb = load ptr, ptr %i.ba, align 16
   %i.bc = zext nneg i32 %i.at to i64
   %i.bd = getelementptr i8, ptr %i.bb, i64 %i.bc
-  %i.be = or disjoint i32 %i.x, 32                ; 2 uses
+  %i.be = or disjoint i32 %i.x, 32
   store i32 %i.be, ptr %5, align 16
   %i.bf = load ptr, ptr %i.bd, align 8, !tbaa !59 ; 3 uses
-  %i.bg = icmp samesign ult i32 %i.be, 41
+  %i.bg = icmp ult i32 %i.x, 9
   br i1 %i.bg, label %bb.n, label %.thread77
 
 .thread77:                                        ; preds = %bb.m, %.thread75

@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %bb.c, %.thread, %bb
 }
 
 ; Function Attrs: nofree norecurse nosync nounwind memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define internal fastcc ptr @initconfig_prepare(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2) unnamed_addr #15 !guid !931 {
+define internal fastcc noundef ptr @initconfig_prepare(ptr noundef %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef nonnull writeonly captures(none) %2) unnamed_addr #15 !guid !931 {
 bb.a:
   br label %.lr.ph.i
 

@@ -202,7 +202,7 @@ bb.d:                                             ; preds = %.lr.ph292, %bb.f
   %.2256.neg291 = phi i32 [ %.2256.neg289, %.lr.ph292 ], [ %i.hk, %bb.f ]
   %indvars.iv.next322 = add nsw i64 %indvars.iv321, -1 ; 3 uses
   %i.fp = load i32, ptr %0, align 4, !tbaa !23
-  %i.fq = add i32 %.2256.neg291, 1                ; 6 uses
+  %i.fq = add nsw i32 %.2256.neg291, 1            ; 6 uses
   %i.fr = add i32 %i.fq, %i.fp
   store i32 %i.fr, ptr %i.a, align 4, !tbaa !23
   call void @dlarnv_(ptr noundef nonnull @c__3, ptr noundef %5, ptr noundef nonnull %i.a, ptr noundef %6) #7

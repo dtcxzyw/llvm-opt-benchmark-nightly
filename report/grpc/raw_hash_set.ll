@@ -202,8 +202,8 @@ declare void @_ZN4absl12lts_2025051218container_internal15ForcedTrySampleEmmmt(i
 define internal fastcc noundef i64 @_ZN4absl12lts_2025051218container_internal12_GLOBAL__N_134GrowToNextCapacityAndPrepareInsertERNS1_12CommonFieldsERKNS1_15PolicyFunctionsEm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noalias nofree noundef nonnull readonly align 8 captures(none) dereferenceable(72) %1, i64 noundef %2) unnamed_addr #3 {
 .critedge:
   %i.a = load i64, ptr %0, align 8, !tbaa !24     ; 6 uses
-  %i.b = shl i64 %i.a, 1                          ; 4 uses
-  %i.c = or disjoint i64 %i.b, 1                  ; 5 uses
+  %i.b = shl i64 %i.a, 1                          ; 5 uses
+  %i.c = or disjoint i64 %i.b, 1                  ; 4 uses
   %i.d = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
   %i.e = load ptr, ptr %i.d, align 8, !tbaa !13   ; 3 uses
   %i.f = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 2 uses
@@ -270,7 +270,7 @@ _ZN4absl12lts_2025051218container_internal12CommonFields17generate_new_seedEv.ex
   br label %bb.g
 
 bb.c:                                             ; preds = %.critedge
-  %i.as = icmp ult i64 %i.c, 17
+  %i.as = icmp ult i64 %i.b, 16
   br i1 %i.as, label %bb.d, label %bb.e, !prof !12
 
 bb.d:                                             ; preds = %bb.c
