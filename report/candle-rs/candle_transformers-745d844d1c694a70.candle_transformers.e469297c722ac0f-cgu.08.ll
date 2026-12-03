@@ -205,7 +205,7 @@ bb.a:
   %i.f = alloca [40 x i8], align 8                ; 4 uses
   %i.g = alloca [80 x i8], align 8                ; 8 uses
   %i.h = alloca [16 x i8], align 8                ; 5 uses
-  %i.i = alloca [16 x i8], align 8                ; 11 uses
+  %i.i = alloca [16 x i8], align 8                ; 10 uses
   %i.j = alloca [16 x i8], align 8                ; 11 uses
   %i.k = alloca [40 x i8], align 8                ; 4 uses
   %i.l = alloca [80 x i8], align 8                ; 8 uses
@@ -514,12 +514,14 @@ bb.af:                                            ; preds = %bb.ad
   %i.cm = getelementptr inbounds nuw i8, ptr %i.j, i64 8 ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.i)
   store ptr null, ptr %i.i, align 8
-  %i.cn = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 3 uses
+  %i.cn = getelementptr inbounds nuw i8, ptr %i.i, i64 8 ; 2 uses
   br i1 %i.ce, label %bb.ah, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.at, %bb.ba, %bb.ah, %bb.af
-  %i.co = phi ptr [ null, %bb.ah ], [ %i.ed, %bb.ba ], [ %.pre212.a, %bb.at ], [ null, %bb.af ]
-  %i.cp = phi ptr [ null, %bb.ah ], [ %.pre211.a, %bb.ba ], [ %i.do, %bb.at ], [ null, %bb.af ]
+  %3 = phi ptr [ undef, %bb.ah ], [ %i.ef, %bb.ba ], [ %.pre214, %bb.at ], [ undef, %bb.af ]
+  %4 = phi ptr [ null, %bb.ah ], [ %i.ed, %bb.ba ], [ %.pre212.a, %bb.at ], [ null, %bb.af ]
+  %i.co = phi ptr [ undef, %bb.ah ], [ %.pre211.a, %bb.ba ], [ %5, %bb.at ], [ undef, %bb.af ]
+  %i.cp = phi ptr [ null, %bb.ah ], [ %.pre211, %bb.ba ], [ %i.do, %bb.at ], [ null, %bb.af ]
   %.sroa.3.0 = phi double [ %i.dd, %bb.ah ], [ %i.dd, %bb.ba ], [ %i.dd, %bb.at ], [ undef, %bb.af ]
   %.sroa.059.0 = phi i64 [ 1, %bb.ah ], [ 1, %bb.ba ], [ 1, %bb.at ], [ 0, %bb.af ]
   %.sroa.058.0 = phi i64 [ %.sroa.058.1, %bb.ah ], [ %.sroa.058.1, %bb.ba ], [ %.sroa.058.1, %bb.at ], [ 0, %bb.af ]
@@ -530,8 +532,6 @@ bb.ag:                                            ; preds = %bb.at, %bb.ba, %bb.
   %i.ct = getelementptr inbounds nuw i8, ptr %i.cs, i64 25
   %i.cu = load i8, ptr %i.ct, align 1, !range !9, !noundef !4
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(416) %0, ptr noundef nonnull align 8 dereferenceable(416) %i.w, i64 416, i1 false)
-  %3 = load ptr, ptr %i.cm, align 8
-  %4 = load ptr, ptr %i.cn, align 8
   %.sroa.491.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 416
   store i64 %.sroa.059.0, ptr %.sroa.491.0..sroa_idx, align 8
   %.sroa.592.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 424
@@ -562,11 +562,11 @@ bb.ag:                                            ; preds = %bb.at, %bb.ba, %bb.
   %.sroa.19.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 536
   store ptr %i.cp, ptr %.sroa.19.0..sroa_idx, align 8
   %.sroa.20.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 544
-  store ptr %3, ptr %.sroa.20.0..sroa_idx, align 8
+  store ptr %i.co, ptr %.sroa.20.0..sroa_idx, align 8
   %.sroa.21.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 552
-  store ptr %i.co, ptr %.sroa.21.0..sroa_idx, align 8
+  store ptr %4, ptr %.sroa.21.0..sroa_idx, align 8
   %.sroa.22.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 560
-  store ptr %4, ptr %.sroa.22.0..sroa_idx, align 8
+  store ptr %3, ptr %.sroa.22.0..sroa_idx, align 8
   %.sroa.23.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 568
   store i8 %i.cd, ptr %.sroa.23.0..sroa_idx, align 8
   %.sroa.24.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 569
@@ -625,6 +625,7 @@ bb.al:                                            ; preds = %bb.ai
           to label %bb.an unwind label %bb.ak
 
 bb.am:                                            ; preds = %bb.ai, %bb.as
+  %5 = phi ptr [ %i.dy, %bb.as ], [ undef, %bb.ai ]
   %i.do = phi ptr [ %i.dw, %bb.as ], [ null, %bb.ai ]
   %i.dp = phi i64 [ %.pre210, %bb.as ], [ %i.di, %bb.ai ]
   %i.dq = phi ptr [ %.pre, %bb.as ], [ %i.dg, %bb.ai ] ; 2 uses
@@ -648,7 +649,7 @@ bb.ao:                                            ; preds = %bb.an
   %i.dv = getelementptr inbounds nuw i8, ptr %i.g, i64 8
   %i.dw = load ptr, ptr %i.dv, align 8            ; 4 uses
   %i.dx = getelementptr inbounds nuw i8, ptr %i.g, i64 16
-  %i.dy = load ptr, ptr %i.dx, align 8            ; 3 uses
+  %i.dy = load ptr, ptr %i.dx, align 8            ; 4 uses
   br i1 %.not174, label %bb.aq, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao
@@ -679,6 +680,7 @@ bb.as:                                            ; preds = %bb.aq
 
 bb.at:                                            ; preds = %bb.am
   %.pre212.a = load ptr, ptr %i.i, align 8
+  %.pre214 = load ptr, ptr %i.cn, align 8
   br label %bb.ag
 
 bb.au:                                            ; preds = %bb.am
@@ -697,7 +699,7 @@ bb.aw:                                            ; preds = %bb.av
   %i.eb = load i64, ptr %i.d, align 8, !range !12, !noundef !4 ; 2 uses
   %.not175 = icmp eq i64 %i.eb, -1
   %i.ec = getelementptr inbounds nuw i8, ptr %i.d, i64 8
-  %i.ed = load ptr, ptr %i.ec, align 8            ; 4 uses
+  %i.ed = load ptr, ptr %i.ec, align 8            ; 3 uses
   %i.ee = getelementptr inbounds nuw i8, ptr %i.d, i64 16
   %i.ef = load ptr, ptr %i.ee, align 8            ; 3 uses
   br i1 %.not175, label %bb.ay, label %bb.ax
@@ -722,9 +724,8 @@ bb.az:                                            ; preds = %bb.ay
   br label %bb.aj
 
 bb.ba:                                            ; preds = %bb.ay
-  store ptr %i.ed, ptr %i.i, align 8
-  store ptr %i.ef, ptr %i.cn, align 8
-  %.pre211.a = load ptr, ptr %i.j, align 8
+  %.pre211 = load ptr, ptr %i.j, align 8
+  %.pre211.a = load ptr, ptr %i.cm, align 8
   br label %bb.ag
 
 bb.bb:                                            ; preds = %bb.ax, %bb.ap

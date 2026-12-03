@@ -202,7 +202,10 @@ _RNvMNtNtCsjSDXC2TkEdJ_4http6header5valueNtB2_11HeaderValue6to_str.exit.thread.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !850
   %.sroa.55.0.copyload7.i = load ptr, ptr %i.ok, align 8, !noalias !848
   %.sroa.6.0..sroa_idx8.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
-  %.sroa.6.0.copyload9.i.a = load i64, ptr %.sroa.6.0..sroa_idx8.i, align 8, !noalias !848
+  %.sroa.6.0.copyload9.i = load i64, ptr %.sroa.6.0..sroa_idx8.i, align 8, !noalias !848
+  %.sroa.6.0.copyload9.i.a = load i64, ptr %i.oa, align 8
+  %.sroa.14591.sroa.6.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 32
+  %.sroa.14591.sroa.6.0.copyload.pre = load ptr, ptr %.sroa.14591.sroa.6.0..sroa_idx.phi.trans.insert, align 8
   br label %_RNvMNtCsj6eKBz9Db1c_4core6optionINtB2_6OptionINtNtB4_6result6ResultReNtNtCs5MfxasYgTEl_11hickory_net5error8NetErrorEE9unwrap_orB19_.exit
 
 bb.fb:                                            ; preds = %_RNvMNtNtCsjSDXC2TkEdJ_4http6header5valueNtB2_11HeaderValue6to_str.exit.thread.i.i, %bb.ex
@@ -222,14 +225,13 @@ bb.fb:                                            ; preds = %_RNvMNtNtCsjSDXC2Tk
   br label %_RNvXs7_NtNtCsj6eKBz9Db1c_4core3cmp5implsReNtB7_9PartialEq2neCs5MfxasYgTEl_11hickory_net.exit
 
 _RNvMNtCsj6eKBz9Db1c_4core6optionINtB2_6OptionINtNtB4_6result6ResultReNtNtCs5MfxasYgTEl_11hickory_net5error8NetErrorEE9unwrap_orB19_.exit: ; preds = %bb.fa, %bb.ez, %.noexc330
-  %.sroa.6.0.i = phi i64 [ %.sroa.6.0.copyload9.i.a, %.noexc330 ], [ 0, %bb.ez ], [ %.val2.i323, %bb.fa ] ; 3 uses
+  %.sroa.14591.sroa.6.0.copyload = phi ptr [ %.sroa.14591.sroa.6.0.copyload.pre, %.noexc330 ], [ undef, %bb.ez ], [ undef, %bb.fa ]
+  %.sroa.14591.sroa.0.0.copyload = phi i64 [ %.sroa.6.0.copyload9.i.a, %.noexc330 ], [ undef, %bb.ez ], [ undef, %bb.fa ]
+  %.sroa.6.0.i = phi i64 [ %.sroa.6.0.copyload9.i, %.noexc330 ], [ 0, %bb.ez ], [ %.val2.i323, %bb.fa ] ; 3 uses
   %.sroa.55.0.i = phi ptr [ %.sroa.55.0.copyload7.i, %.noexc330 ], [ %.val.i322, %bb.ez ], [ %.val.i322, %bb.fa ] ; 4 uses
   %.not.i333 = phi i1 [ false, %.noexc330 ], [ true, %bb.ez ], [ true, %bb.fa ]
   %.sroa.0.0.i328 = phi i8 [ 5, %.noexc330 ], [ -1, %bb.ez ], [ -1, %bb.fa ]
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(7) %.sroa.8576, ptr noundef nonnull align 1 dereferenceable(7) %i.nz, i64 7, i1 false)
-  %.sroa.14591.sroa.0.0.copyload = load i64, ptr %i.oa, align 8
-  %.sroa.14591.sroa.6.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 32
-  %.sroa.14591.sroa.6.0.copyload = load ptr, ptr %.sroa.14591.sroa.6.0..sroa_idx, align 8
   %.sroa.14591.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 40
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %.sroa.13584.sroa.8, ptr noundef nonnull align 8 dereferenceable(32) %.sroa.14591.sroa.7.0..sroa_idx, i64 32, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)

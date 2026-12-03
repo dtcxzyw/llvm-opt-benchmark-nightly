@@ -204,8 +204,8 @@ _ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exi
   call void @llvm.lifetime.start.p0(ptr nonnull %108) #21
   call void @llvm.experimental.noalias.scope.decl(metadata !571)
   %i.dcc = load ptr, ptr %i.e, align 8, !tbaa !24, !noalias !571, !nonnull !22, !align !23
-  %i.dcd = getelementptr inbounds nuw i8, ptr %i.dcc, i64 1012 ; 2 uses
-  %i.dce = load i32, ptr %i.dcd, align 4, !tbaa !441, !noalias !571
+  %i.dcd = getelementptr inbounds nuw i8, ptr %i.dcc, i64 1012
+  %i.dce = load i32, ptr %i.dcd, align 4, !tbaa !441, !noalias !571 ; 2 uses
   %i.dcf = icmp sgt i32 %i.dce, -1                ; 2 uses
   store ptr %i.pf, ptr %108, align 8, !tbaa !12, !alias.scope !571
   br i1 %i.dcf, label %bb.lz, label %bb.ma
@@ -220,9 +220,7 @@ bb.ma:                                            ; preds = %bb.lz, %_ZStneIcSt1
   store i64 %i.dcg, ptr %i.pg, align 8, !tbaa !136, !alias.scope !571
   store i8 0, ptr %.sroa.sel2194, align 1, !tbaa !13, !alias.scope !571
   call void @llvm.lifetime.start.p0(ptr nonnull %109) #21
-  call void @llvm.experimental.noalias.scope.decl(metadata !572)
-  %143 = load i32, ptr %i.dcd, align 4, !tbaa !444, !noalias !572
-  %.sroa.speculated.i1617 = call i32 @llvm.smax.i32(i32 %143, i32 0)
+  %.sroa.speculated.i1617 = call i32 @llvm.smax.i32(i32 %i.dce, i32 0)
   %i.dch = mul nuw nsw i32 %.sroa.speculated.i1617, 7
   %i.dci = zext nneg i32 %i.dch to i64
   store ptr %i.ph, ptr %109, align 8, !tbaa !12, !alias.scope !572

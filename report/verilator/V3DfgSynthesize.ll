@@ -205,7 +205,7 @@ bb.a:
   %12 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %13 = alloca %"class.std::__cxx11::basic_string", align 8 ; 7 uses
   %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
-  %i.c = alloca ptr, align 8                      ; 7 uses
+  %i.c = alloca ptr, align 8                      ; 8 uses
   %15 = alloca %class.anon.217, align 8           ; 6 uses
   %16 = alloca %"class.std::__cxx11::basic_ostringstream", align 8 ; 12 uses
   %17 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
@@ -608,7 +608,7 @@ bb.bl:                                            ; preds = %._crit_edge734, %_Z
 bb.bm:                                            ; preds = %.lr.ph739, %.thread.a
   %.sroa.0579.0737 = phi ptr [ %.sroa.0579.0735, %.lr.ph739 ], [ %.sroa.0579.0, %.thread.a ] ; 7 uses
   %i.ih = getelementptr inbounds nuw i8, ptr %.sroa.0579.0737, i64 8 ; 2 uses
-  %i.ii = load ptr, ptr %i.ih, align 8, !tbaa !106 ; 2 uses
+  %i.ii = load ptr, ptr %i.ih, align 8, !tbaa !106 ; 3 uses
   %.not.i = icmp eq ptr %i.ii, null
   %i.ij = select i1 %.not.i, ptr %.sroa.0579.0737, ptr %i.ii
   call void @llvm.prefetch.p0(ptr nonnull %i.ij, i32 1, i32 3, i32 1)
@@ -618,7 +618,11 @@ bb.bm:                                            ; preds = %.lr.ph739, %.thread
   %.not764 = icmp eq i16 %.sroa.0.0.copyload.i.i.i.i351, 62 ; 2 uses
   %..i352 = select i1 %.not764, ptr %.sroa.0579.0737, ptr null
   store ptr %..i352, ptr %i.c, align 8, !tbaa !318
-  br i1 %.not764, label %bb.bn, label %.thread.a
+  br i1 %.not764, label %bb.bn, label %.thread
+
+.thread:                                          ; preds = %bb.bm
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #28
+  br label %.thread.a
 
 bb.bn:                                            ; preds = %bb.bm
   %i.il = getelementptr inbounds nuw i8, ptr %.sroa.0579.0737, i64 144
@@ -753,6 +757,8 @@ bb.bz:                                            ; preds = %_ZN10DfgUserMapIP9D
 
 .thread610:                                       ; preds = %_ZN18AstToDfgSynthesize10synthesizeER8DfgLogic.exit, %_ZN10DfgUserMapIP9DfgVertexLb1EEixERKS0_.exit.i, %bb.bz
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #28
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #28
+  %.sroa.0579.0.pre = load ptr, ptr %i.ih, align 8, !tbaa !138
   br label %.thread.a
 
 bb.ca:                                            ; preds = %_ZN13V3DebugBisect4stopIRKZN18AstToDfgSynthesize4mainEvEUlvE_EEbOT_.exit
@@ -760,9 +766,8 @@ bb.ca:                                            ; preds = %_ZN13V3DebugBisect4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #28
   br label %.loopexit653
 
-.thread.a:                                        ; preds = %bb.bm, %.thread610
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #28
-  %.sroa.0579.0 = load ptr, ptr %i.ih, align 8, !tbaa !138 ; 2 uses
+.thread.a:                                        ; preds = %.thread610, %.thread
+  %.sroa.0579.0 = phi ptr [ %.sroa.0579.0.pre, %.thread610 ], [ %i.ii, %.thread ] ; 2 uses
   %.not625 = icmp eq ptr %.sroa.0579.0, null
   br i1 %.not625, label %.loopexit653, label %bb.bm
 
@@ -1165,10 +1170,8 @@ _ZNK7AstNode5widthEv.exit25:                      ; preds = %_ZNK7AstNode5widthE
   store i32 0, ptr %i.aq, align 8, !tbaa !373
   %i.ar = getelementptr inbounds nuw i8, ptr %2, i64 36 ; 2 uses
   store i8 0, ptr %i.ar, align 4, !tbaa !378
-  %i.as = getelementptr inbounds nuw i8, ptr %2, i64 37 ; 2 uses
-  %3 = load i8, ptr %i.as, align 1
-  %4 = and i8 %3, -128
-  store i8 %4, ptr %i.as, align 1
+  %i.as = getelementptr inbounds nuw i8, ptr %2, i64 37
+  store i8 0, ptr %i.as, align 1
   %i.at = getelementptr inbounds nuw i8, ptr %2, i64 40
   %i.au = icmp sgt i32 %i.ap, 0
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.at, i8 0, i64 16, i1 false)

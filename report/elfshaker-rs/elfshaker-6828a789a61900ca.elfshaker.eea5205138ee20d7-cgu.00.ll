@@ -202,7 +202,7 @@ bb.a:
   %i.j = alloca [1 x i8], align 1                 ; 6 uses
   %i.k = alloca [4 x i8], align 4                 ; 6 uses
   %i.l = alloca [16 x i8], align 8                ; 8 uses
-  %i.m = alloca [32 x i8], align 8                ; 13 uses
+  %i.m = alloca [32 x i8], align 8                ; 12 uses
   %i.n = alloca [2 x i8], align 2                 ; 6 uses
   %i.o = alloca [1 x i8], align 1                 ; 6 uses
   %i.p = alloca [4 x i8], align 4                 ; 6 uses
@@ -605,7 +605,7 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   call void @_RINvYNtNtNtCs6LlcditsbhK_5serde2de11ignored_any10IgnoredAnyNtB7_7Visitor8visit_i8NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.m, i8 noundef %i.db), !noalias !1523
   %.pr.pre.i.i.peel.i.i.i = load i8, ptr %i.m, align 8, !noalias !1521 ; 2 uses
   %.not.i.i.peel.i.i.i = icmp eq i8 %.pr.pre.i.i.peel.i.i.i, -1
-  br i1 %.not.i.i.peel.i.i.i, label %bb.bc, label %.loopexit.i.i.i
+  br i1 %.not.i.i.peel.i.i.i, label %bb.bc, label %.loopexit.loopexit.i.i.i
 
 bb.bc:                                            ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !1521
@@ -638,8 +638,6 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   %.sroa.466.0.i.i.i.i.i.i.i.i.i = phi i8 [ %i.db, %bb.bd ], [ undef, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
   %.sroa.5.0.i.i.i.i.i.i.i.i.i = phi i8 [ %.sroa.531.sroa.0.0.copyload.i.i.i.i.i.i.pre.i.i.i, %bb.bd ], [ undef, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
   %.sroa.668.0.i.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.bd ], [ %.sroa.531.sroa.5.0.copyload.i.i.i.i.i.i.pre.i.i.i, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
-  %.sroa.466.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 1
-  store i8 %.sroa.466.0.i.i.i.i.i.i.i.i.i, ptr %.sroa.466.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 1, !alias.scope !1532, !noalias !1524
   %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 2
   store i8 %.sroa.5.0.i.i.i.i.i.i.i.i.i, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 2, !alias.scope !1532, !noalias !1524
   %.sroa.668.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8
@@ -652,17 +650,21 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   store i64 %i.dg, ptr %.sroa.557.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 8, !alias.scope !1532, !noalias !1524
   br label %.loopexit.i.i.i
 
-.loopexit.i.i.i:                                  ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
-  %i.dh = phi i8 [ 1, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %i.da, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i ], [ %.pr.pre.i.i.peel.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i ]
-  %.sroa.47.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 1
-  %.sroa.7.1.copyload.i.i.i = load i8, ptr %.sroa.47.0..sroa_idx.i.i.i.i.i, align 1, !noalias !1533
+.loopexit.loopexit.i.i.i:                         ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
+  %.sroa.47.0..sroa_idx.i.i.phi.trans.insert.phi.trans.insert.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 1
+  %.sroa.7.1.copyload.pre.pre.i.i.i = load i8, ptr %.sroa.47.0..sroa_idx.i.i.phi.trans.insert.phi.trans.insert.i.i.i, align 1, !noalias !1533
+  br label %.loopexit.i.i.i
+
+.loopexit.i.i.i:                                  ; preds = %.loopexit.loopexit.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i
+  %i.dh = phi i8 [ undef, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %.sroa.466.0.i.i.i.i.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i ], [ %.sroa.7.1.copyload.pre.pre.i.i.i, %.loopexit.loopexit.i.i.i ]
+  %2 = phi i8 [ 1, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %i.da, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i ], [ %.pr.pre.i.i.peel.i.i.i, %.loopexit.loopexit.i.i.i ]
   %.sroa.11.1..sroa.47.0..sroa_idx.i.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 2
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(30) %.sroa.5.0..sroa_idx.i.i.i, ptr noundef nonnull align 2 dereferenceable(30) %.sroa.11.1..sroa.47.0..sroa_idx.i.i.sroa_idx.i.i.i, i64 30, i1 false), !noalias !1534
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !1524
-  store i8 %i.dh, ptr %0, align 8, !alias.scope !1535
+  store i8 %2, ptr %0, align 8, !alias.scope !1535
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.sroa.7.1.copyload.i.i.i, ptr %.sroa.4.0..sroa_idx.i.i.i, align 1, !alias.scope !1535
+  store i8 %i.dh, ptr %.sroa.4.0..sroa_idx.i.i.i, align 1, !alias.scope !1535
   br label %_RINvXNtNtCs6LlcditsbhK_5serde2de11ignored_anyNtB3_10IgnoredAnyNtB5_7Visitor20visit_newtype_structINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB1A_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderNtNtCsaL1QbXo9JQH_3std2fs4FileEENtNtB1C_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit
 
 ._crit_edge.i.i.i:                                ; preds = %bb.bc
@@ -1065,7 +1067,7 @@ bb.a:
   %i.j = alloca [1 x i8], align 1                 ; 6 uses
   %i.k = alloca [4 x i8], align 4                 ; 6 uses
   %i.l = alloca [16 x i8], align 8                ; 8 uses
-  %i.m = alloca [32 x i8], align 8                ; 13 uses
+  %i.m = alloca [32 x i8], align 8                ; 12 uses
   %i.n = alloca [2 x i8], align 2                 ; 6 uses
   %i.o = alloca [1 x i8], align 1                 ; 6 uses
   %i.p = alloca [4 x i8], align 4                 ; 6 uses
@@ -1468,7 +1470,7 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   call void @_RINvYNtNtNtCs6LlcditsbhK_5serde2de11ignored_any10IgnoredAnyNtB7_7Visitor8visit_i8NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.m, i8 noundef %i.db), !noalias !4889
   %.pr.pre.i.i.peel.i.i.i = load i8, ptr %i.m, align 8, !noalias !4887 ; 2 uses
   %.not.i.i.peel.i.i.i = icmp eq i8 %.pr.pre.i.i.peel.i.i.i, -1
-  br i1 %.not.i.i.peel.i.i.i, label %bb.bc, label %.loopexit.i.i.i
+  br i1 %.not.i.i.peel.i.i.i, label %bb.bc, label %.loopexit.loopexit.i.i.i
 
 bb.bc:                                            ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !4887
@@ -1501,8 +1503,6 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   %.sroa.466.0.i.i.i.i.i.i.i.i.i = phi i8 [ %i.db, %bb.bd ], [ undef, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
   %.sroa.5.0.i.i.i.i.i.i.i.i.i = phi i8 [ %.sroa.531.sroa.0.0.copyload.i.i.i.i.i.i.pre.i.i.i, %bb.bd ], [ undef, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
   %.sroa.668.0.i.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.bd ], [ %.sroa.531.sroa.5.0.copyload.i.i.i.i.i.i.pre.i.i.i, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
-  %.sroa.466.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 1
-  store i8 %.sroa.466.0.i.i.i.i.i.i.i.i.i, ptr %.sroa.466.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 1, !alias.scope !4898, !noalias !4890
   %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 2
   store i8 %.sroa.5.0.i.i.i.i.i.i.i.i.i, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 2, !alias.scope !4898, !noalias !4890
   %.sroa.668.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 8
@@ -1515,17 +1515,21 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   store i64 %i.dg, ptr %.sroa.557.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 8, !alias.scope !4898, !noalias !4890
   br label %.loopexit.i.i.i
 
-.loopexit.i.i.i:                                  ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
-  %i.dh = phi i8 [ 1, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %i.da, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i ], [ %.pr.pre.i.i.peel.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i ]
-  %.sroa.47.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 1
-  %.sroa.7.1.copyload.i.i.i = load i8, ptr %.sroa.47.0..sroa_idx.i.i.i.i.i, align 1, !noalias !4899
+.loopexit.loopexit.i.i.i:                         ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
+  %.sroa.47.0..sroa_idx.i.i.phi.trans.insert.phi.trans.insert.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 1
+  %.sroa.7.1.copyload.pre.pre.i.i.i = load i8, ptr %.sroa.47.0..sroa_idx.i.i.phi.trans.insert.phi.trans.insert.i.i.i, align 1, !noalias !4899
+  br label %.loopexit.i.i.i
+
+.loopexit.i.i.i:                                  ; preds = %.loopexit.loopexit.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i
+  %i.dh = phi i8 [ undef, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %.sroa.466.0.i.i.i.i.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i ], [ %.sroa.7.1.copyload.pre.pre.i.i.i, %.loopexit.loopexit.i.i.i ]
+  %2 = phi i8 [ 1, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %i.da, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread16.i.i.i.i.i ], [ %.pr.pre.i.i.peel.i.i.i, %.loopexit.loopexit.i.i.i ]
   %.sroa.11.1..sroa.47.0..sroa_idx.i.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.m, i64 2
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(30) %.sroa.5.0..sroa_idx.i.i.i, ptr noundef nonnull align 2 dereferenceable(30) %.sroa.11.1..sroa.47.0..sroa_idx.i.i.sroa_idx.i.i.i, i64 30, i1 false), !noalias !4900
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m), !noalias !4890
-  store i8 %i.dh, ptr %0, align 8, !alias.scope !4901
+  store i8 %2, ptr %0, align 8, !alias.scope !4901
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.sroa.7.1.copyload.i.i.i, ptr %.sroa.4.0..sroa_idx.i.i.i, align 1, !alias.scope !4901
+  store i8 %i.dh, ptr %.sroa.4.0..sroa_idx.i.i.i, align 1, !alias.scope !4901
   br label %_RINvXNtNtCs6LlcditsbhK_5serde2de11ignored_anyNtB3_10IgnoredAnyNtB5_7Visitor20visit_newtype_structINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB1A_10ReadReaderINtNtNtNtCs1xwejQucwHj_5alloc2io8buffered9bufreader9BufReaderRShEENtNtB1C_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit
 
 ._crit_edge.i.i.i:                                ; preds = %bb.bc
@@ -1928,7 +1932,7 @@ bb.a:
   %i.i = alloca [2 x i8], align 2                 ; 6 uses
   %i.j = alloca [4 x i8], align 4                 ; 6 uses
   %i.k = alloca [16 x i8], align 8                ; 8 uses
-  %i.l = alloca [32 x i8], align 8                ; 13 uses
+  %i.l = alloca [32 x i8], align 8                ; 12 uses
   %i.m = alloca [2 x i8], align 2                 ; 6 uses
   %i.n = alloca [4 x i8], align 4                 ; 6 uses
   %i.o = alloca [8 x i8], align 8                 ; 5 uses
@@ -2331,7 +2335,7 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   call void @_RINvYNtNtNtCs6LlcditsbhK_5serde2de11ignored_any10IgnoredAnyNtB7_7Visitor8visit_i8NtNtCs974quTetXso_9rmp_serde6decode5ErrorECskuiImRAV2ip_9elfshaker(ptr noalias nofree noundef nonnull sret([32 x i8]) align 8 captures(address) dereferenceable(32) %i.l, i8 noundef %i.fy), !noalias !7565
   %.pr.pre.i.i.peel.i.i.i = load i8, ptr %i.l, align 8, !noalias !7563 ; 2 uses
   %.not.i.i.peel.i.i.i = icmp eq i8 %.pr.pre.i.i.peel.i.i.i, -1
-  br i1 %.not.i.i.peel.i.i.i, label %bb.bb, label %.loopexit.i.i.i
+  br i1 %.not.i.i.peel.i.i.i, label %bb.bb, label %.loopexit.loopexit.i.i.i
 
 bb.bb:                                            ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !7563
@@ -2382,8 +2386,6 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   %.sroa.465.0.i.i.i.i.i.i.i.i.i = phi i8 [ %i.fy, %bb.be ], [ undef, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
   %.sroa.5.0.i.i.i.i.i.i.i.i.i = phi i8 [ %.sroa.531.sroa.0.0.copyload.i.i.i.i.i.i.pre.i.i.i, %bb.be ], [ undef, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
   %.sroa.667.0.i.i.i.i.i.i.i.i.i = phi ptr [ undef, %bb.be ], [ %.sroa.531.sroa.5.0.copyload.i.i.i.i.i.i.pre.i.i.i, %_RNvXs3_NtCs974quTetXso_9rmp_serde6decodeNtB5_5ErrorINtNtCs3oUPovFnLWP_4core7convert4FromNtNtCsdxnJubla0R8_3rmp6decode14ValueReadErrorE4from.exit.sink.split.i.i.i.i.i.i.i.i.i ]
-  %.sroa.465.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 1
-  store i8 %.sroa.465.0.i.i.i.i.i.i.i.i.i, ptr %.sroa.465.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 1, !alias.scope !7579, !noalias !7566
   %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 2
   store i8 %.sroa.5.0.i.i.i.i.i.i.i.i.i, ptr %.sroa.5.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 2, !alias.scope !7579, !noalias !7566
   %.sroa.667.0..sroa_idx.i.i.i.i.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 8
@@ -2398,17 +2400,21 @@ _RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNt
   store i64 ptrtoint (ptr @32 to i64), ptr %.sroa.557.0..sroa_idx.i.i.i.i.i.i.i.i.i, align 8, !alias.scope !7579, !noalias !7566
   br label %.loopexit.i.i.i
 
-.loopexit.i.i.i:                                  ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread17.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
-  %i.gk = phi i8 [ 1, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %i.fx, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread17.i.i.i.i.i ], [ %.pr.pre.i.i.peel.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i ]
-  %.sroa.47.0..sroa_idx.i.i.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 1
-  %.sroa.7.1.copyload.i.i.i = load i8, ptr %.sroa.47.0..sroa_idx.i.i.i.i.i, align 1, !noalias !7580
+.loopexit.loopexit.i.i.i:                         ; preds = %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.i.i.peel.i.i.i
+  %.sroa.47.0..sroa_idx.i.i.phi.trans.insert.phi.trans.insert.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 1
+  %.sroa.7.1.copyload.pre.pre.i.i.i = load i8, ptr %.sroa.47.0..sroa_idx.i.i.phi.trans.insert.phi.trans.insert.i.i.i, align 1, !noalias !7580
+  br label %.loopexit.i.i.i
+
+.loopexit.i.i.i:                                  ; preds = %.loopexit.loopexit.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread17.i.i.i.i.i
+  %i.gk = phi i8 [ undef, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %.sroa.465.0.i.i.i.i.i.i.i.i.i, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread17.i.i.i.i.i ], [ %.sroa.7.1.copyload.pre.pre.i.i.i, %.loopexit.loopexit.i.i.i ]
+  %2 = phi i8 [ 1, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread11.i.i.i.i.i ], [ %i.fx, %_RINvXs3_NtCs6LlcditsbhK_5serde2deINtNtCs3oUPovFnLWP_4core6marker11PhantomDataNtNtB6_11ignored_any10IgnoredAnyENtB6_15DeserializeSeed11deserializeQINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB2n_10ReadReaderRShENtNtB2p_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit.thread17.i.i.i.i.i ], [ %.pr.pre.i.i.peel.i.i.i, %.loopexit.loopexit.i.i.i ]
   %.sroa.11.1..sroa.47.0..sroa_idx.i.i.sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %i.l, i64 2
   %.sroa.5.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 2
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(30) %.sroa.5.0..sroa_idx.i.i.i, ptr noundef nonnull align 2 dereferenceable(30) %.sroa.11.1..sroa.47.0..sroa_idx.i.i.sroa_idx.i.i.i, i64 30, i1 false), !noalias !7581
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l), !noalias !7566
-  store i8 %i.gk, ptr %0, align 8, !alias.scope !7582
+  store i8 %2, ptr %0, align 8, !alias.scope !7582
   %.sroa.4.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %0, i64 1
-  store i8 %.sroa.7.1.copyload.i.i.i, ptr %.sroa.4.0..sroa_idx.i.i.i, align 1, !alias.scope !7582
+  store i8 %i.gk, ptr %.sroa.4.0..sroa_idx.i.i.i, align 1, !alias.scope !7582
   br label %_RINvXNtNtCs6LlcditsbhK_5serde2de11ignored_anyNtB3_10IgnoredAnyNtB5_7Visitor20visit_newtype_structINtNtCs974quTetXso_9rmp_serde6decode15ExtDeserializerINtB1A_10ReadReaderRShENtNtB1C_6config13DefaultConfigEECskuiImRAV2ip_9elfshaker.exit
 
 ._crit_edge.i.i.i:                                ; preds = %bb.bc, %bb.bd

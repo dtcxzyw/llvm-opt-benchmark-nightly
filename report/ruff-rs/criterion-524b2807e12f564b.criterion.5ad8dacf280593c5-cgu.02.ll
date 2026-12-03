@@ -204,6 +204,9 @@ bb.r:                                             ; preds = %_RNvMNtCs4NRVxsYgnA
   %.sroa.716.04043.i = phi i64 [ 0, %_RNvMNtCs4NRVxsYgnAr_4core5sliceSh8split_atCs7NzLGBMhIGf_9criterion.exit.i.i.i24.thread.i ], [ %.sroa.716.0.i, %_RNvMNtCs4NRVxsYgnAr_4core5sliceSh8split_atCs7NzLGBMhIGf_9criterion.exit.i.i.i24.i ] ; 3 uses
   call void @_RINvNtCs4NRVxsYgnAr_4core5slice20copy_from_slice_implhECs7NzLGBMhIGf_9criterion(ptr noalias noundef nonnull %.sroa.015.03945.i, i64 noundef range(i64 0, 17) %.sroa.716.04043.i, ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.l, i64 noundef range(i64 0, 17) %.sroa.716.04043.i, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @193), !noalias !899
   %.sroa.8.1.copyload.pre = load i8, ptr %i.a, align 1, !noalias !885
+  %.sroa.12.1..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 7
+  %.sroa.12.1.copyload.pre = load i16, ptr %.sroa.12.1..sroa_idx.phi.trans.insert, align 1, !noalias !885
+  %2 = zext i16 %.sroa.12.1.copyload.pre to i64
   br label %bb.u
 
 bb.s:                                             ; preds = %.thread.i
@@ -221,6 +224,7 @@ bb.t:                                             ; preds = %.thread.i, %bb.q
   br label %bb.m
 
 bb.u:                                             ; preds = %bb.s, %bb.r
+  %.sroa.12.1.copyload = phi i64 [ 0, %bb.s ], [ %2, %bb.r ]
   %.sroa.8.1.copyload = phi i8 [ 1, %bb.s ], [ %.sroa.8.1.copyload.pre, %bb.r ]
   %i.ai = phi i64 [ %i.af, %bb.s ], [ %i.ab, %bb.r ]
   %i.aj = phi ptr [ %i.ae, %bb.s ], [ %i.ac, %bb.r ]
@@ -231,12 +235,9 @@ bb.u:                                             ; preds = %bb.s, %bb.r
   store i64 %i.ak, ptr %i.d, align 8, !alias.scope !903
   %.sroa.11.1..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 1
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 2 dereferenceable(6) %.sroa.11, ptr noundef nonnull align 1 dereferenceable(6) %.sroa.11.1..sroa_idx, i64 6, i1 false)
-  %.sroa.12.1..sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 7
-  %.sroa.12.1.copyload = load i16, ptr %.sroa.12.1..sroa_idx, align 1, !noalias !885
-  %.sroa.12.1.insert.ext = zext i16 %.sroa.12.1.copyload to i64
   %.sroa.12.10.insert.ext = zext nneg i8 %i.p to i64
   %.sroa.12.10.insert.shift = shl nuw nsw i64 %.sroa.12.10.insert.ext, 16
-  %.sroa.12.10.insert.insert = or disjoint i64 %.sroa.12.10.insert.shift, %.sroa.12.1.insert.ext
+  %.sroa.12.10.insert.insert = or disjoint i64 %.sroa.12.10.insert.shift, %.sroa.12.1.copyload
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !890
   br label %_RNvMs1_NtCs4PBppUgsNbv_11ciborium_ll3decINtB5_7DecoderRShE10pull_titleCs7NzLGBMhIGf_9criterion.exit
 

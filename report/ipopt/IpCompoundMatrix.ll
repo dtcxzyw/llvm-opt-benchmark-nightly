@@ -140,8 +140,8 @@ $_ZTVN5Ipopt7SubjectE = comdat any
 ; Function Attrs: mustprogress uwtable
 define void @_ZN5Ipopt14CompoundMatrixC2EPKNS_19CompoundMatrixSpaceE(ptr noundef nonnull align 8 dereferenceable(129) initializes((0, 12), (16, 48)) %0, ptr noundef %1) unnamed_addr #0 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %2 = alloca %"class.std::vector.25", align 8    ; 14 uses
-  %3 = alloca %"class.std::vector.30", align 8    ; 13 uses
+  %2 = alloca %"class.std::vector.25", align 8    ; 15 uses
+  %3 = alloca %"class.std::vector.30", align 8    ; 15 uses
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 0, ptr %i.a, align 8, !tbaa !29
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16 ; 4 uses
@@ -209,35 +209,31 @@ _ZNSt6vectorIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EE17_S_check_init_lenEmRKS4_.e
   br i1 %.not.i.i.i.i, label %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i, label %.lr.ph.preheader.i.i.i.i.i
 
 _ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i: ; preds = %_ZNSt6vectorIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EE17_S_check_init_lenEmRKS4_.exit.i
-  store i64 0, ptr %2, align 8
-  br label %bb.f
+  %4 = getelementptr inbounds nuw i8, ptr %2, i64 8
+  %5 = getelementptr inbounds nuw i8, ptr %2, i64 16
+  call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
+  br label %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i
 
 .lr.ph.preheader.i.i.i.i.i:                       ; preds = %_ZNSt6vectorIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EE17_S_check_init_lenEmRKS4_.exit.i
   %i.r = shl nuw nsw i64 %i.p, 3                  ; 3 uses
   %i.s = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.r) #21
-          to label %.noexc11 unwind label %bb.n   ; 4 uses
+          to label %bb.f unwind label %bb.n       ; 4 uses
 
-.noexc11:                                         ; preds = %.lr.ph.preheader.i.i.i.i.i
+bb.f:                                             ; preds = %.lr.ph.preheader.i.i.i.i.i
   store ptr %i.s, ptr %2, align 8, !tbaa !80
-  %4 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.p
+  %6 = getelementptr inbounds nuw [8 x i8], ptr %i.s, i64 %i.p
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.s, i8 0, i64 %i.r, i1 false), !tbaa !83
-  %scevgep.i.i.i.i.i = getelementptr i8, ptr %i.s, i64 %i.r
-  %.pre = load ptr, ptr %i.l, align 8, !tbaa !58
-  br label %bb.f
-
-bb.f:                                             ; preds = %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i, %.noexc11
-  %5 = phi ptr [ %1, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i ], [ %.pre, %.noexc11 ] ; 2 uses
-  %.sink.i = phi ptr [ null, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i ], [ %4, %.noexc11 ]
-  %.0.lcssa.i.i.i.i.i = phi ptr [ null, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i ], [ %scevgep.i.i.i.i.i, %.noexc11 ]
-  %i.t = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 4 uses
-  %i.u = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 2 uses
-  store ptr %.sink.i, ptr %i.u, align 8, !tbaa !84
-  store ptr %.0.lcssa.i.i.i.i.i, ptr %i.t, align 8, !tbaa !85
+  %i.t = getelementptr i8, ptr %i.s, i64 %i.r
+  %.pre = load ptr, ptr %i.l, align 8, !tbaa !58  ; 2 uses
+  %i.u = getelementptr inbounds nuw i8, ptr %.pre, i64 24
+  %.pre49 = load i32, ptr %i.u, align 8, !tbaa !77 ; 3 uses
+  %7 = getelementptr inbounds nuw i8, ptr %2, i64 8 ; 3 uses
+  %8 = getelementptr inbounds nuw i8, ptr %2, i64 16 ; 3 uses
+  store ptr %6, ptr %8, align 8, !tbaa !84
+  store ptr %i.t, ptr %7, align 8, !tbaa !85
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #19
-  %6 = getelementptr inbounds nuw i8, ptr %5, i64 24
-  %7 = load i32, ptr %6, align 8, !tbaa !77       ; 3 uses
-  %8 = sext i32 %7 to i64                         ; 2 uses
-  %i.v = icmp slt i32 %7, 0
+  %9 = zext nneg i32 %.pre49 to i64               ; 2 uses
+  %i.v = icmp slt i32 %.pre49, 0
   br i1 %i.v, label %bb.g, label %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i
 
 bb.g:                                             ; preds = %bb.f
@@ -249,27 +245,36 @@ bb.g:                                             ; preds = %bb.f
 
 _ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i: ; preds = %bb.f
   store i64 0, ptr %3, align 8
-  %.not.i.i.i.i12 = icmp eq i32 %7, 0
-  br i1 %.not.i.i.i.i12, label %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i.a, label %.lr.ph.preheader.i.i.i.i.i13
+  %.not.i.i.i.i12 = icmp eq i32 %.pre49, 0
+  br i1 %.not.i.i.i.i12, label %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i, label %.lr.ph.preheader.i.i.i.i.i13
+
+_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i: ; preds = %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i
+  %10 = phi ptr [ %1, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i ], [ %.pre, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i ]
+  %11 = phi ptr [ %4, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i ], [ %7, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i ]
+  %12 = phi ptr [ %5, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2EmRKS4_.exit.thread.i ], [ %8, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i ]
+  store i64 0, ptr %3, align 8
+  br label %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i.a
 
 .lr.ph.preheader.i.i.i.i.i13:                     ; preds = %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i
-  %i.w = shl nuw nsw i64 %8, 3                    ; 3 uses
+  %i.w = shl nuw nsw i64 %9, 3                    ; 3 uses
   %i.x = invoke noalias noundef nonnull ptr @_Znwm(i64 noundef %i.w) #21
           to label %.noexc18 unwind label %bb.o   ; 5 uses
 
 .noexc18:                                         ; preds = %.lr.ph.preheader.i.i.i.i.i13
   store ptr %i.x, ptr %3, align 8, !tbaa !88
-  %i.y = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %8
+  %i.y = getelementptr inbounds nuw [8 x i8], ptr %i.x, i64 %9
   tail call void @llvm.memset.p0.i64(ptr nonnull align 8 %i.x, i8 0, i64 %i.w, i1 false), !tbaa !90
   %scevgep.i.i.i.i.i14 = getelementptr i8, ptr %i.x, i64 %i.w
   %.pre49.a = load ptr, ptr %i.l, align 8, !tbaa !58
   br label %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i.a
 
-_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i.a: ; preds = %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i, %.noexc18
-  %i.z = phi ptr [ %i.x, %.noexc18 ], [ null, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i ]
-  %i.aa = phi ptr [ %.pre49.a, %.noexc18 ], [ %5, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i ]
-  %.sink.i15 = phi ptr [ %i.y, %.noexc18 ], [ null, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i ]
-  %.0.lcssa.i.i.i.i.i16 = phi ptr [ %scevgep.i.i.i.i.i14, %.noexc18 ], [ null, %_ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EE17_S_check_init_lenEmRKS5_.exit.i ] ; 2 uses
+_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i.a: ; preds = %.noexc18, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i
+  %13 = phi ptr [ %11, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i ], [ %7, %.noexc18 ] ; 3 uses
+  %14 = phi ptr [ %12, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i ], [ %8, %.noexc18 ]
+  %i.z = phi ptr [ null, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i ], [ %i.x, %.noexc18 ]
+  %i.aa = phi ptr [ %10, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i ], [ %.pre49.a, %.noexc18 ]
+  %.sink.i15 = phi ptr [ null, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i ], [ %i.y, %.noexc18 ]
+  %.0.lcssa.i.i.i.i.i16 = phi ptr [ null, %_ZNSt12_Vector_baseIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EEC2EmRKS5_.exit.thread.i ], [ %scevgep.i.i.i.i.i14, %.noexc18 ] ; 2 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 4 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 2 uses
   store ptr %.sink.i15, ptr %i.ac, align 8, !tbaa !91
@@ -343,7 +348,7 @@ bb.j:                                             ; preds = %_ZSt8_DestroyIPN5Ip
 _ZNSt6vectorIN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EED2Ev.exit: ; preds = %_ZSt8_DestroyIPN5Ipopt8SmartPtrIKNS0_6MatrixEEES4_EvT_S6_RSaIT0_E.exit.i, %bb.j
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
   %i.ba = load ptr, ptr %2, align 8, !tbaa !80    ; 3 uses
-  %i.bb = load ptr, ptr %i.t, align 8, !tbaa !85  ; 2 uses
+  %i.bb = load ptr, ptr %13, align 8, !tbaa !85   ; 2 uses
   %.not4.i.i.i20 = icmp eq ptr %i.ba, %i.bb
   br i1 %.not4.i.i.i20, label %_ZSt8_DestroyIPN5Ipopt8SmartPtrINS0_6MatrixEEES3_EvT_S5_RSaIT0_E.exit.i, label %.lr.ph.i.i.i21
 
@@ -383,7 +388,7 @@ _ZSt8_DestroyIPN5Ipopt8SmartPtrINS0_6MatrixEEES3_EvT_S5_RSaIT0_E.exit.i: ; preds
   br i1 %.not.i.i1.i26, label %_ZNSt6vectorIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EED2Ev.exit, label %bb.m
 
 bb.m:                                             ; preds = %_ZSt8_DestroyIPN5Ipopt8SmartPtrINS0_6MatrixEEES3_EvT_S5_RSaIT0_E.exit.i
-  %i.bm = load ptr, ptr %i.u, align 8, !tbaa !84
+  %i.bm = load ptr, ptr %14, align 8, !tbaa !84
   %i.bn = ptrtoint ptr %i.bm to i64
   %i.bo = ptrtoint ptr %i.bl to i64
   %i.bp = sub i64 %i.bn, %i.bo
@@ -489,7 +494,7 @@ _ZNSt6vectorIS_IN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EESaIS6_EE9push_backERKS6_
   br i1 %.not.i31, label %bb.z, label %bb.v
 
 bb.v:                                             ; preds = %_ZNSt6vectorIS_IN5Ipopt8SmartPtrIKNS0_6MatrixEEESaIS4_EESaIS6_EE9push_backERKS6_.exit
-  %i.cr = load ptr, ptr %i.t, align 8, !tbaa !85  ; 2 uses
+  %i.cr = load ptr, ptr %13, align 8, !tbaa !85   ; 2 uses
   %i.cs = load ptr, ptr %2, align 8, !tbaa !80    ; 2 uses
   %i.ct = ptrtoint ptr %i.cr to i64
   %i.cu = ptrtoint ptr %i.cs to i64
@@ -522,7 +527,7 @@ _ZNSt15__new_allocatorIN5Ipopt8SmartPtrINS0_6MatrixEEEE8allocateEmPKv.exit.i.i.i
   %i.db = getelementptr inbounds nuw i8, ptr %i.cp, i64 16
   store ptr %i.da, ptr %i.db, align 8, !tbaa !84
   %i.dc = load ptr, ptr %2, align 8, !tbaa !101   ; 2 uses
-  %i.dd = load ptr, ptr %i.t, align 8, !tbaa !101 ; 2 uses
+  %i.dd = load ptr, ptr %13, align 8, !tbaa !101  ; 2 uses
   %.not11.i.i.i.i.i.i33 = icmp eq ptr %i.dc, %i.dd
   br i1 %.not11.i.i.i.i.i.i33, label %_ZNSt6vectorIN5Ipopt8SmartPtrINS0_6MatrixEEESaIS3_EEC2ERKS5_.exit.i, label %.lr.ph.i.i.i.i.i.i34
 

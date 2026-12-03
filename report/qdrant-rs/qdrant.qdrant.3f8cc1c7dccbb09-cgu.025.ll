@@ -204,7 +204,7 @@ bb.af:                                            ; preds = %bb.aa
   %i.if = load i64, ptr %i.df, align 8, !range !48, !alias.scope !7237, !noundef !25 ; 3 uses
   %i.ig = icmp eq i64 %i.if, 2
   %i.ih = getelementptr inbounds nuw i8, ptr %i.df, i64 8
-  %.sroa.8.sroa.0.0.copyload256 = load ptr, ptr %i.ih, align 8, !alias.scope !7238 ; 3 uses
+  %.sroa.8.sroa.0.0.copyload256 = load ptr, ptr %i.ih, align 8, !alias.scope !7238 ; 4 uses
   %.sroa.8.sroa.8.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.df, i64 16
   %.sroa.8.sroa.8.0.copyload258 = load ptr, ptr %.sroa.8.sroa.8.0..sroa_idx, align 8, !alias.scope !7238 ; 4 uses
   %.sroa.8.sroa.9.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.df, i64 24
@@ -226,6 +226,7 @@ bb.ag:                                            ; preds = %bb.af
   store i8 %.sroa.8.sroa.9.0.copyload260, ptr %i.hn, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.8.sroa.10)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dh)
+  %3 = ptrtoint ptr %.sroa.8.sroa.0.0.copyload256 to i64
   %i.ii = ptrtoint ptr %.sroa.8.sroa.8.0.copyload258 to i64
   br label %bb.bk
 
@@ -523,11 +524,13 @@ bb.bi:                                            ; preds = %bb.bg
 bb.bj:                                            ; preds = %bb.bi
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dc)
   %.sroa.0202.0.copyload.pre = load i64, ptr %i.di, align 8
+  %.sroa.5203.0.copyload.pre = load i64, ptr %i.gw, align 8
   %.sroa.6204.0.copyload.pre = load i64, ptr %i.hm, align 8
   br label %bb.bk
 
 bb.bk:                                            ; preds = %bb.ag, %bb.bj, %bb.bg
   %.sroa.6204.0.copyload = phi i64 [ %i.ii, %bb.ag ], [ %.sroa.6204.0.copyload.pre, %bb.bj ], [ 1, %bb.bg ]
+  %.sroa.5203.0.copyload = phi i64 [ %3, %bb.ag ], [ %.sroa.5203.0.copyload.pre, %bb.bj ], [ undef, %bb.bg ]
   %.sroa.0202.0.copyload = phi i64 [ %i.if, %bb.ag ], [ %.sroa.0202.0.copyload.pre, %bb.bj ], [ 0, %bb.bg ]
   store i8 0, ptr %i.eo, align 8
   %i.ks = getelementptr inbounds nuw i8, ptr %1, i64 2288
@@ -542,7 +545,6 @@ bb.bk:                                            ; preds = %bb.ag, %bb.bj, %bb.
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cx)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cw)
   store i8 0, ptr %i.eh, align 1
-  %.sroa.5203.0.copyload = load i64, ptr %i.gw, align 8
   %.sroa.9207.0.copyload = load i64, ptr %i.hp, align 8
   %.sroa.22216.0.copyload = load i64, ptr %i.hk, align 8
   %.sroa.23.0.copyload = load i32, ptr %i.hl, align 8

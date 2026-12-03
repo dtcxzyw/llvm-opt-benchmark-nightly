@@ -204,13 +204,13 @@ _ZNSolsEf.exit198:                                ; preds = %_ZStlsISt11char_tra
 
 .loopexit342:                                     ; preds = %_ZNSolsEf.exit198, %_ZNSolsEf.exit.preheader, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit183
   %i.hg = load ptr, ptr %1, align 8, !tbaa !80    ; 3 uses
-  %i.hh = getelementptr inbounds nuw i8, ptr %i.hg, i64 352 ; 2 uses
-  %i.hi = getelementptr inbounds nuw i8, ptr %i.hg, i64 360 ; 2 uses
+  %i.hh = getelementptr inbounds nuw i8, ptr %i.hg, i64 352
+  %i.hi = getelementptr inbounds nuw i8, ptr %i.hg, i64 360
   %i.hj = load ptr, ptr %i.hi, align 8, !tbaa !82
-  %i.hk = load ptr, ptr %i.hh, align 8, !tbaa !81
+  %i.hk = load ptr, ptr %i.hh, align 8, !tbaa !81 ; 2 uses
   %i.hl = ptrtoint ptr %i.hj to i64
   %i.hm = ptrtoint ptr %i.hk to i64
-  %i.hn = sub i64 %i.hl, %i.hm
+  %i.hn = sub i64 %i.hl, %i.hm                    ; 2 uses
   %i.ho = and i64 %i.hn, 137438953440
   %.not94 = icmp eq i64 %i.ho, 0
   br i1 %.not94, label %bb.aq, label %bb.z
@@ -218,12 +218,7 @@ _ZNSolsEf.exit198:                                ; preds = %_ZStlsISt11char_tra
 bb.z:                                             ; preds = %.loopexit342
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #30
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %4, i8 0, i64 24, i1 false)
-  %10 = load ptr, ptr %i.hi, align 8, !tbaa !82
-  %11 = load ptr, ptr %i.hh, align 8, !tbaa !81   ; 2 uses
-  %12 = ptrtoint ptr %10 to i64
-  %13 = ptrtoint ptr %11 to i64
-  %14 = sub i64 %12, %13
-  %i.hp = lshr exact i64 %14, 5
+  %i.hp = lshr exact i64 %i.hn, 5
   %i.hq = trunc i64 %i.hp to i32
   %i.hr = icmp sgt i32 %i.hq, 0
   br i1 %i.hr, label %.lr.ph362, label %._crit_edge363
@@ -246,7 +241,7 @@ bb.aa:                                            ; preds = %._crit_edge363
 
 bb.ab:                                            ; preds = %.lr.ph362, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
   %indvars.iv376 = phi i64 [ 0, %.lr.ph362 ], [ %indvars.iv.next377, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ] ; 2 uses
-  %i.hy = phi ptr [ %11, %.lr.ph362 ], [ %i.je, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ]
+  %i.hy = phi ptr [ %i.hk, %.lr.ph362 ], [ %i.je, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #30
   %i.hz = getelementptr inbounds nuw [32 x i8], ptr %i.hy, i64 %indvars.iv376
   %i.ia = load ptr, ptr %i.hz, align 8, !tbaa !20 ; 4 uses

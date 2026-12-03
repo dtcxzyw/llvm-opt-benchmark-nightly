@@ -205,18 +205,22 @@ bb.ba:                                            ; preds = %bb.aw
   %i.eo = icmp eq i64 %i.en, -2
   %.phi.trans.insert374 = getelementptr inbounds nuw i8, ptr %i.ab, i64 8
   %.sroa.0215.0.copyload.pre = load i64, ptr %.phi.trans.insert374, align 8, !noalias !71997 ; 2 uses
-  br i1 %i.eo, label %._crit_edge373, label %bb.bb
+  br i1 %i.eo, label %._crit_edge374, label %bb.bb
 
-._crit_edge373:                                   ; preds = %bb.ba, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit
-  %.sroa.0215.0.copyload = phi i64 [ 4, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit ], [ %.sroa.0215.0.copyload.pre, %bb.ba ]
+._crit_edge374:                                   ; preds = %bb.ba
+  %.sroa.7219.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ab, i64 40
+  %.sroa.7219.0.copyload.pre = load i64, ptr %.sroa.7219.0..sroa_idx.phi.trans.insert, align 8, !noalias !71997
+  br label %._crit_edge373
+
+._crit_edge373:                                   ; preds = %._crit_edge374, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit
+  %.sroa.7219.0.copyload = phi i64 [ %.sroa.7219.0.copyload.pre, %._crit_edge374 ], [ undef, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit ]
+  %.sroa.0215.0.copyload = phi i64 [ %.sroa.0215.0.copyload.pre, %._crit_edge374 ], [ 4, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit ]
   %.sroa.4216.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ab, i64 16
   %.sroa.4216.0.copyload = load ptr, ptr %.sroa.4216.0..sroa_idx, align 16, !noalias !71997
   %.sroa.5217.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ab, i64 24
   %.sroa.5217.0.copyload = load ptr, ptr %.sroa.5217.0..sroa_idx, align 8, !noalias !71997
   %.sroa.6218.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ab, i64 32
-  %.sroa.6218.0.copyload = load i64, ptr %.sroa.6218.0..sroa_idx, align 16, !noalias !71997
-  %.sroa.7219.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.ab, i64 40
-  %.sroa.7219.0.copyload.a = load i64, ptr %.sroa.7219.0..sroa_idx, align 8, !noalias !71997
+  %.sroa.7219.0.copyload.a = load i64, ptr %.sroa.6218.0..sroa_idx, align 16, !noalias !71997
   call void @llvm.lifetime.end.p0(ptr nonnull %i.ab), !noalias !71997
   br label %bb.ci
 
@@ -278,19 +282,23 @@ bb.bh:                                            ; preds = %bb.bc
   %i.ew = icmp eq i64 %i.ev, -2
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.u, i64 8
   %.sroa.0249.0.copyload.pre = load i64, ptr %.phi.trans.insert, align 8, !noalias !71997 ; 2 uses
-  br i1 %i.ew, label %._crit_edge.a, label %bb.bi
+  br i1 %i.ew, label %._crit_edge, label %bb.bi
 
-._crit_edge.a:                                    ; preds = %bb.bh, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit13
-  %.sroa.0249.0.copyload = phi i64 [ 4, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit13 ], [ %.sroa.0249.0.copyload.pre, %bb.bh ]
-  %.sroa.087.4.i = phi i8 [ 1, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit13 ], [ 0, %bb.bh ] ; 2 uses
+._crit_edge:                                      ; preds = %bb.bh
+  %.sroa.7253.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.u, i64 40
+  %.sroa.7253.0.copyload.pre = load i64, ptr %.sroa.7253.0..sroa_idx.phi.trans.insert, align 8, !noalias !71997
+  br label %._crit_edge.a
+
+._crit_edge.a:                                    ; preds = %._crit_edge, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit13
+  %.sroa.7253.0.copyload = phi i64 [ %.sroa.7253.0.copyload.pre, %._crit_edge ], [ undef, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit13 ]
+  %.sroa.0249.0.copyload = phi i64 [ %.sroa.0249.0.copyload.pre, %._crit_edge ], [ 4, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit13 ]
+  %.sroa.087.4.i = phi i8 [ 0, %._crit_edge ], [ 1, %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringECsc85D0lJ81Z_16lance_datafusion.exit13 ] ; 2 uses
   %.sroa.4250.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 16
   %.sroa.4250.0.copyload = load ptr, ptr %.sroa.4250.0..sroa_idx, align 16, !noalias !71997
   %.sroa.5251.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 24
   %.sroa.5251.0.copyload = load ptr, ptr %.sroa.5251.0..sroa_idx, align 8, !noalias !71997
   %.sroa.6252.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 32
-  %.sroa.6252.0.copyload = load i64, ptr %.sroa.6252.0..sroa_idx, align 16, !noalias !71997
-  %.sroa.7253.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 40
-  %.sroa.7253.0.copyload.a = load i64, ptr %.sroa.7253.0..sroa_idx, align 8, !noalias !71997
+  %.sroa.7253.0.copyload.a = load i64, ptr %.sroa.6252.0..sroa_idx, align 16, !noalias !71997
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !noalias !71997
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !noalias !71997
   invoke void @_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs1Jc0oVeks7E_15datafusion_expr4expr4ExprECsc85D0lJ81Z_16lance_datafusion(ptr noalias noundef nonnull align 16 dereferenceable(112) %i.ac)
@@ -582,8 +590,8 @@ _RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueNtNtCs40k4W9msRzi_5alloc6string6StringEC
   br label %._crit_edge.a
 
 bb.ci:                                            ; preds = %._crit_edge.a, %._crit_edge373
-  %.sroa.28.sroa.9.2 = phi i64 [ %.sroa.7219.0.copyload.a, %._crit_edge373 ], [ %.sroa.7253.0.copyload.a, %._crit_edge.a ] ; 2 uses
-  %.sroa.28.sroa.0.3 = phi i64 [ %.sroa.6218.0.copyload, %._crit_edge373 ], [ %.sroa.6252.0.copyload, %._crit_edge.a ] ; 2 uses
+  %.sroa.28.sroa.9.2 = phi i64 [ %.sroa.7219.0.copyload, %._crit_edge373 ], [ %.sroa.7253.0.copyload, %._crit_edge.a ] ; 2 uses
+  %.sroa.28.sroa.0.3 = phi i64 [ %.sroa.7219.0.copyload.a, %._crit_edge373 ], [ %.sroa.7253.0.copyload.a, %._crit_edge.a ] ; 2 uses
   %.sroa.27.3 = phi ptr [ %.sroa.5217.0.copyload, %._crit_edge373 ], [ %.sroa.5251.0.copyload, %._crit_edge.a ] ; 2 uses
   %.sroa.24.3 = phi ptr [ %.sroa.4216.0.copyload, %._crit_edge373 ], [ %.sroa.4250.0.copyload, %._crit_edge.a ] ; 2 uses
   %.sroa.13.3 = phi i64 [ %.sroa.0215.0.copyload, %._crit_edge373 ], [ %.sroa.0249.0.copyload, %._crit_edge.a ] ; 2 uses
@@ -986,17 +994,19 @@ bb.cf:                                            ; preds = %bb.bz
 
 .noexc34:                                         ; preds = %bb.cf
   %.sroa.0.0.copyload.i29 = load i64, ptr %i.av, align 8, !noalias !104795
+  %.sroa.7152.sroa.0.0.copyload550.pre = load ptr, ptr %i.hy, align 8, !noalias !104794
+  %.sroa.7152.sroa.5.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.av, i64 16
+  %.sroa.7152.sroa.5.0.copyload551.pre = load i64, ptr %.sroa.7152.sroa.5.0..sroa_idx.phi.trans.insert, align 8, !noalias !104794
   br label %bb.cg
 
 bb.cg:                                            ; preds = %.noexc34, %bb.bz
-  %.sroa.0.0.i30.a = phi i64 [ %.sroa.0.0.copyload.i29, %.noexc34 ], [ -1, %bb.bz ]
-  %2 = getelementptr inbounds nuw i8, ptr %1, i64 33
-  %3 = load i8, ptr %2, align 1, !range !338, !alias.scope !104794, !noundef !326
-  %i.it = getelementptr inbounds nuw i8, ptr %1, i64 34
-  %i.iu = load i8, ptr %i.it, align 2, !range !338, !alias.scope !104794, !noundef !326
-  %.sroa.7152.sroa.0.0.copyload550 = load ptr, ptr %i.hy, align 8, !noalias !104794
-  %.sroa.7152.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.av, i64 16
-  %.sroa.7152.sroa.5.0.copyload551 = load i64, ptr %.sroa.7152.sroa.5.0..sroa_idx, align 8, !noalias !104794
+  %.sroa.0.0.i30.a = phi i64 [ %.sroa.7152.sroa.5.0.copyload551.pre, %.noexc34 ], [ undef, %bb.bz ]
+  %.sroa.7152.sroa.0.0.copyload550 = phi ptr [ %.sroa.7152.sroa.0.0.copyload550.pre, %.noexc34 ], [ undef, %bb.bz ]
+  %.sroa.0.0.i30 = phi i64 [ %.sroa.0.0.copyload.i29, %.noexc34 ], [ -1, %bb.bz ]
+  %i.it = getelementptr inbounds nuw i8, ptr %1, i64 33
+  %i.iu = load i8, ptr %i.it, align 1, !range !338, !alias.scope !104794, !noundef !326
+  %.sroa.7152.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %1, i64 34
+  %2 = load i8, ptr %.sroa.7152.sroa.5.0..sroa_idx, align 2, !range !338, !alias.scope !104794, !noundef !326
   br label %bb.cn
 
 bb.ch:                                            ; preds = %_RNvXsfK_NtNtCs40MM8ukkVQd_9sqlparser3ast5queryNtB6_6ForXmlNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit.i
@@ -1070,18 +1080,18 @@ bb.cm:                                            ; preds = %bb.cf, %bb.ce, %bb.
   br label %.body35
 
 bb.cn:                                            ; preds = %bb.ci, %bb.cg, %bb.bx
-  %.sroa.7152.sroa.5.0 = phi i64 [ undef, %bb.bx ], [ %.sroa.7152.sroa.5.0.copyload551, %bb.cg ], [ %.sroa.7152.sroa.5.0.copyload, %bb.ci ]
+  %.sroa.7152.sroa.5.0 = phi i64 [ undef, %bb.bx ], [ %.sroa.0.0.i30.a, %bb.cg ], [ %.sroa.7152.sroa.5.0.copyload, %bb.ci ]
   %.sroa.7152.sroa.0.0 = phi ptr [ undef, %bb.bx ], [ %.sroa.7152.sroa.0.0.copyload550, %bb.cg ], [ %.sroa.7152.sroa.0.0.copyload, %bb.ci ]
   %.sroa.12.sroa.4.0 = phi i64 [ undef, %bb.bx ], [ undef, %bb.cg ], [ %.sroa.55.i.sroa.4.0, %bb.ci ]
   %.sroa.12.sroa.0.0 = phi ptr [ undef, %bb.bx ], [ undef, %bb.cg ], [ %.sroa.55.i.sroa.0.0, %bb.ci ]
   %.sroa.8.sroa.7.sroa.0.0 = phi i64 [ %i.ib, %bb.bx ], [ 0, %bb.cg ], [ %.sroa.8.sroa.7.0.extract.shift, %bb.ci ]
-  %.sroa.8.sroa.6.0 = phi i8 [ undef, %bb.bx ], [ %i.iu, %bb.cg ], [ %.sroa.8.sroa.6.0.extract.trunc, %bb.ci ]
-  %.sroa.8.sroa.5.0 = phi i8 [ undef, %bb.bx ], [ %3, %bb.cg ], [ %.sroa.8.sroa.5.0.extract.trunc, %bb.ci ]
+  %.sroa.8.sroa.6.0 = phi i8 [ undef, %bb.bx ], [ %2, %bb.cg ], [ %.sroa.8.sroa.6.0.extract.trunc, %bb.ci ]
+  %.sroa.8.sroa.5.0 = phi i8 [ undef, %bb.bx ], [ %i.iu, %bb.cg ], [ %.sroa.8.sroa.5.0.extract.trunc, %bb.ci ]
   %.sroa.8.sroa.0.0 = phi i8 [ undef, %bb.bx ], [ %i.id, %bb.cg ], [ %.sroa.8.sroa.0.0.extract.trunc, %bb.ci ]
   %.sroa.15.0 = phi i8 [ undef, %bb.bx ], [ undef, %bb.cg ], [ %i.iw, %bb.ci ]
   %.sroa.14.0 = phi i8 [ undef, %bb.bx ], [ undef, %bb.cg ], [ %i.iq, %bb.ci ]
   %.sroa.13.0 = phi i8 [ undef, %bb.bx ], [ undef, %bb.cg ], [ %i.io, %bb.ci ]
-  %.sroa.6149.0 = phi i64 [ undef, %bb.bx ], [ %.sroa.0.0.i30.a, %bb.cg ], [ %.sroa.0.0.i.sink.i161, %bb.ci ]
+  %.sroa.6149.0 = phi i64 [ undef, %bb.bx ], [ %.sroa.0.0.i30, %bb.cg ], [ %.sroa.0.0.i.sink.i161, %bb.ci ]
   %.sroa.0147.0 = phi i64 [ 4, %bb.bx ], [ 5, %bb.cg ], [ %i.hx, %bb.ci ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.av)
   %.sroa.8.sroa.6.0.insert.ext = zext i8 %.sroa.8.sroa.6.0 to i64
@@ -1484,12 +1494,16 @@ bb.sa:                                            ; preds = %bb.rz
 
 ._RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit_crit_edge: ; preds = %bb.sa
   %.sroa.0641.0.copyload.pre = load i64, ptr %i.u, align 8
+  %.sroa.6643.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.u, i64 8
+  %.sroa.6643.0.copyload.pre = load ptr, ptr %.sroa.6643.0..sroa_idx.phi.trans.insert, align 8
+  %.sroa.7646.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.u, i64 16
+  %.sroa.7646.0.copyload.pre = load i64, ptr %.sroa.7646.0..sroa_idx.phi.trans.insert, align 8
   br label %_RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit
 
 bb.sb:                                            ; preds = %bb.ry, %_RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit
-  %.sroa.7646.0 = phi i64 [ %.sroa.7646.0.copyload, %_RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit ], [ undef, %bb.ry ]
+  %.sroa.7646.0 = phi i64 [ %.sroa.0641.0.copyload.a, %_RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit ], [ undef, %bb.ry ]
   %.sroa.6643.0 = phi ptr [ %.sroa.6643.0.copyload, %_RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit ], [ undef, %bb.ry ] ; 3 uses
-  %.sroa.0641.0 = phi i64 [ %.sroa.0641.0.copyload.a, %_RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit ], [ -2, %bb.ry ] ; 3 uses
+  %.sroa.0641.0 = phi i64 [ %.sroa.0641.0.copyload, %_RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit ], [ -2, %bb.ry ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.cq)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !119426)
   %i.bfl = getelementptr inbounds nuw i8, ptr %1, i64 88
@@ -1519,11 +1533,9 @@ bb.sd:                                            ; preds = %bb.sa
   br label %_RINvNtCscI6d9CVNmLh_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs40MM8ukkVQd_9sqlparser3ast11IamRoleKindEECsc85D0lJ81Z_16lance_datafusion.exit
 
 _RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit: ; preds = %bb.rz, %._RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit_crit_edge
-  %.sroa.0641.0.copyload.a = phi i64 [ %.sroa.0641.0.copyload.pre, %._RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit_crit_edge ], [ -1, %bb.rz ]
-  %.sroa.6643.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 8
-  %.sroa.6643.0.copyload = load ptr, ptr %.sroa.6643.0..sroa_idx, align 8
-  %.sroa.7646.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.u, i64 16
-  %.sroa.7646.0.copyload = load i64, ptr %.sroa.7646.0..sroa_idx, align 8
+  %.sroa.0641.0.copyload.a = phi i64 [ %.sroa.7646.0.copyload.pre, %._RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit_crit_edge ], [ undef, %bb.rz ]
+  %.sroa.6643.0.copyload = phi ptr [ %.sroa.6643.0.copyload.pre, %._RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit_crit_edge ], [ undef, %bb.rz ]
+  %.sroa.0641.0.copyload = phi i64 [ %.sroa.0641.0.copyload.pre, %._RNvXssX_NtCs40MM8ukkVQd_9sqlparser3astNtB6_11IamRoleKindNtNtCscI6d9CVNmLh_4core5clone5Clone5clone.exit_crit_edge ], [ -1, %bb.rz ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u)
   br label %bb.sb
 

@@ -205,7 +205,7 @@ _ZL17parse_values_boolRKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS
   br label %bb.vd
 
 bb.hi:                                            ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i22.i
-  %i.yq = load i32, ptr %i.fz, align 8, !tbaa !34 ; 7 uses
+  %i.yq = load i32, ptr %i.fz, align 8, !tbaa !34 ; 8 uses
   %i.yr = and i32 %i.yq, 8
   %.not128 = icmp eq i32 %i.yr, 0
   br i1 %.not128, label %bb.li, label %bb.hj
@@ -608,11 +608,12 @@ bb.sf:                                            ; preds = %bb.se
 
 bb.sg:                                            ; preds = %.noexc344, %bb.se
   %i.bbd = phi i32 [ %i.yq, %bb.se ], [ %.pre.i340, %.noexc344 ]
-  %i.bbe = and i32 %i.bbd, -37
+  %i.bbe = and i32 %i.bbd, -37                    ; 2 uses
   store i32 %i.bbe, ptr %i.fz, align 8, !tbaa !34
   br label %bb.sh
 
 bb.sh:                                            ; preds = %bb.sg, %bb.rf
+  %136 = phi i32 [ %i.bbe, %bb.sg ], [ %i.yq, %bb.rf ]
   %.sroa.0214.0331.i = load ptr, ptr %i.awk, align 8, !tbaa !135 ; 2 uses
   %.not287332.i = icmp eq ptr %.sroa.0214.0331.i, %i.awk
   %i.bbf = getelementptr inbounds nuw i8, ptr %.084, i64 12 ; 5 uses
@@ -1015,17 +1016,21 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit194.i: ; preds = %
   br label %.body
 
 bb.un:                                            ; preds = %.critedge.i
-  br i1 %.2130.i, label %bb.uo, label %.thread385.i
+  br i1 %.2130.i, label %bb.uo, label %..thread385.i_crit_edge
 
-.thread385.i:                                     ; preds = %bb.un, %.critedge.thread.i
-  %i.bge = phi i32 [ %i.bfr, %bb.un ], [ %i.bft, %.critedge.thread.i ]
-  %136 = load i32, ptr %i.fz, align 8, !tbaa !34
-  %i.bgf = and i32 %136, -5
+..thread385.i_crit_edge:                          ; preds = %bb.un
+  %.pre664 = load i32, ptr %i.fz, align 8, !tbaa !34
+  br label %.thread385.i
+
+.thread385.i:                                     ; preds = %..thread385.i_crit_edge, %.critedge.thread.i
+  %i.bge = phi i32 [ %.pre664, %..thread385.i_crit_edge ], [ %136, %.critedge.thread.i ]
+  %137 = phi i32 [ %i.bfr, %..thread385.i_crit_edge ], [ %i.bft, %.critedge.thread.i ]
+  %i.bgf = and i32 %i.bge, -5
   store i32 %i.bgf, ptr %i.fz, align 8, !tbaa !34
   br label %bb.uo
 
 bb.uo:                                            ; preds = %.thread385.i, %bb.un
-  %i.bgg = phi i32 [ %i.bge, %.thread385.i ], [ %i.bfr, %bb.un ]
+  %i.bgg = phi i32 [ %137, %.thread385.i ], [ %i.bfr, %bb.un ]
   %i.bgh = getelementptr inbounds nuw i8, ptr %.084, i64 32 ; 2 uses
   %i.bgi = load ptr, ptr %i.bgh, align 8, !tbaa !136 ; 2 uses
   %.not138.i = icmp eq ptr %i.bgi, null

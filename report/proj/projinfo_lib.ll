@@ -205,13 +205,13 @@ bb.db:                                            ; preds = %_ZNSt7__cxx1112basi
 bb.dc:                                            ; preds = %.lr.ph681
   %i.tz = getelementptr inbounds nuw i8, ptr %.sroa.0550.0680, i64 80 ; 2 uses
   %i.ua = getelementptr inbounds nuw i8, ptr %.sroa.0550.0680, i64 88 ; 2 uses
-  %i.ub = load i64, ptr %i.ua, align 8, !tbaa !67
+  %i.ub = load i64, ptr %i.ua, align 8, !tbaa !67 ; 2 uses
   %i.uc = load i64, ptr %i.sx, align 8, !tbaa !67 ; 2 uses
   %i.ud = icmp ult i64 %i.ub, %i.uc
   br i1 %i.ud, label %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_.exit442.thread, label %_ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_.exit442
 
 _ZN5osgeo4proj8internal11starts_withERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES9_.exit442: ; preds = %bb.dc
-  %i.ue = load ptr, ptr %i.tz, align 8, !tbaa !63
+  %i.ue = load ptr, ptr %i.tz, align 8, !tbaa !63 ; 2 uses
   %i.uf = load ptr, ptr %14, align 8, !tbaa !63
   %bcmp.i440 = call i32 @bcmp(ptr %i.ue, ptr %i.uf, i64 %i.uc)
   %i.ug = icmp eq i32 %bcmp.i440, 0
@@ -223,16 +223,18 @@ bb.dd:                                            ; preds = %_ZN5osgeo4proj8inte
 
 bb.de:                                            ; preds = %bb.dd
   %putchar262 = call i32 @putchar(i32 32)         ; 0 uses
+  %.pre730 = load ptr, ptr %i.tz, align 8, !tbaa !63
+  %.pre731 = load i64, ptr %i.ua, align 8, !tbaa !67
   br label %bb.df
 
 bb.df:                                            ; preds = %bb.de, %bb.dd
+  %54 = phi i64 [ %.pre731, %bb.de ], [ %i.ub, %bb.dd ] ; 4 uses
+  %55 = phi ptr [ %.pre730, %bb.de ], [ %i.ue, %bb.dd ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %33) #31
   store ptr %i.sy, ptr %33, align 8, !tbaa !66
-  %54 = load ptr, ptr %i.tz, align 8, !tbaa !63   ; 2 uses
-  %55 = load i64, ptr %i.ua, align 8, !tbaa !67   ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #31
-  store i64 %55, ptr %i.a, align 8, !tbaa !76
-  %i.ui = icmp ugt i64 %55, 15
+  store i64 %54, ptr %i.a, align 8, !tbaa !76
+  %i.ui = icmp ugt i64 %54, 15
   br i1 %i.ui, label %.noexc.i444, label %._crit_edge.i.i443
 
 .noexc.i444:                                      ; preds = %bb.df
@@ -247,18 +249,18 @@ bb.df:                                            ; preds = %bb.de, %bb.dd
 
 ._crit_edge.i.i443:                               ; preds = %.noexc445, %bb.df
   %i.ul = phi ptr [ %i.uj, %.noexc445 ], [ %i.sy, %bb.df ] ; 2 uses
-  switch i64 %55, label %bb.dh [
+  switch i64 %54, label %bb.dh [
     i64 1, label %bb.dg
     i64 0, label %bb.di
   ]
 
 bb.dg:                                            ; preds = %._crit_edge.i.i443
-  %i.um = load i8, ptr %54, align 1, !tbaa !64
+  %i.um = load i8, ptr %55, align 1, !tbaa !64
   store i8 %i.um, ptr %i.ul, align 1, !tbaa !64
   br label %bb.di
 
 bb.dh:                                            ; preds = %._crit_edge.i.i443
-  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ul, ptr align 1 %54, i64 %55, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ul, ptr align 1 %55, i64 %54, i1 false)
   br label %bb.di
 
 bb.di:                                            ; preds = %bb.dh, %bb.dg, %._crit_edge.i.i443

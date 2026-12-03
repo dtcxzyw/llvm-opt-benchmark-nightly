@@ -205,7 +205,7 @@ bb.a:
   %i.e = alloca [64 x i8], align 16               ; 5 uses
   %i.f = alloca [2 x float], align 4              ; 5 uses
   %i.g = alloca [64 x i8], align 16               ; 5 uses
-  %i.h = alloca [2 x float], align 8              ; 5 uses
+  %i.h = alloca [2 x float], align 4              ; 5 uses
   %i.i = alloca [64 x i8], align 16               ; 5 uses
   %i.j = alloca [6 x float], align 16             ; 5 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -218,7 +218,7 @@ bb.a:
 
 .lr.ph.lr.ph:                                     ; preds = %bb.a
   %i.n = getelementptr inbounds nuw i8, ptr %i.d, i64 4 ; 3 uses
-  %i.o = getelementptr inbounds nuw i8, ptr %i.f, i64 4 ; 2 uses
+  %i.o = getelementptr inbounds nuw i8, ptr %i.f, i64 4
   %i.p = getelementptr inbounds nuw i8, ptr %i.h, i64 4
   %.sroa.27.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.j, i64 16
   br label %.lr.ph
@@ -442,16 +442,19 @@ nsvg__parseTransformArgs.exit.i28:                ; preds = %bb.s, %._crit_edge.
   %.028.i.i30 = phi i32 [ %i.bv, %._crit_edge.i.i26 ], [ 0, %bb.s ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g) #30
   %i.bw = icmp eq i32 %.3.i29, 1
-  br i1 %i.bw, label %bb.w, label %nsvg__parseTranslate.exit
+  br i1 %i.bw, label %nsvg__parseTranslate.exit, label %bb.w
 
 bb.w:                                             ; preds = %nsvg__parseTransformArgs.exit.i28
-  store float 0.000000e+00, ptr %i.p, align 4, !tbaa !30
+  %.pre.i = load float, ptr %i.p, align 4, !tbaa !30
   br label %nsvg__parseTranslate.exit
 
 nsvg__parseTranslate.exit:                        ; preds = %nsvg__parseTransformArgs.exit.thread.i37, %nsvg__parseTransformArgs.exit.i28, %bb.w
+  %2 = phi float [ undef, %nsvg__parseTransformArgs.exit.thread.i37 ], [ %.pre.i, %bb.w ], [ 0.000000e+00, %nsvg__parseTransformArgs.exit.i28 ]
   %.028.i5.i = phi i32 [ 1, %nsvg__parseTransformArgs.exit.thread.i37 ], [ %.028.i.i30, %bb.w ], [ %.028.i.i30, %nsvg__parseTransformArgs.exit.i28 ]
-  %2 = load <2 x float>, ptr %i.h, align 8, !tbaa !30
+  %3 = load float, ptr %i.h, align 4, !tbaa !30
   call void @llvm.lifetime.end.p0(ptr nonnull %i.h) #30
+  %4 = insertelement <2 x float> poison, float %3, i64 0
+  %5 = insertelement <2 x float> %4, float %2, i64 1
   br label %bb.br
 
 bb.x:                                             ; preds = %bb.m
@@ -552,19 +555,19 @@ nsvg__parseTransformArgs.exit.i46:                ; preds = %bb.ad, %._crit_edge
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #30
   %i.cv = icmp eq i32 %.3.i47, 1
   %.pre.i.a = load float, ptr %i.f, align 4, !tbaa !30 ; 3 uses
-  br i1 %i.cv, label %bb.ah, label %nsvg__parseScale.exit
+  br i1 %i.cv, label %nsvg__parseScale.exit, label %bb.ah
 
 bb.ah:                                            ; preds = %nsvg__parseTransformArgs.exit.i46
-  store float %.pre.i.a, ptr %i.o, align 4, !tbaa !30
+  %.pre14.i = load float, ptr %i.o, align 4, !tbaa !30
   br label %nsvg__parseScale.exit
 
 nsvg__parseScale.exit:                            ; preds = %nsvg__parseTransformArgs.exit.thread.i61, %nsvg__parseTransformArgs.exit.i46, %bb.ah
+  %6 = phi float [ undef, %nsvg__parseTransformArgs.exit.thread.i61 ], [ %.pre14.i, %bb.ah ], [ %.pre.i.a, %nsvg__parseTransformArgs.exit.i46 ]
   %i.cw = phi float [ undef, %nsvg__parseTransformArgs.exit.thread.i61 ], [ %.pre.i.a, %bb.ah ], [ %.pre.i.a, %nsvg__parseTransformArgs.exit.i46 ]
   %.028.i5.i49 = phi i32 [ 1, %nsvg__parseTransformArgs.exit.thread.i61 ], [ %.028.i.i48, %bb.ah ], [ %.028.i.i48, %nsvg__parseTransformArgs.exit.i46 ]
-  %3 = load float, ptr %i.o, align 4, !tbaa !30
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f) #30
   %i.cx = insertelement <2 x float> <float poison, float 0.000000e+00>, float %i.cw, i64 0
-  %i.cy = insertelement <2 x float> <float 0.000000e+00, float poison>, float %3, i64 1
+  %i.cy = insertelement <2 x float> <float 0.000000e+00, float poison>, float %6, i64 1
   br label %bb.br
 
 bb.ai:                                            ; preds = %bb.x
@@ -928,7 +931,7 @@ bb.bq:                                            ; preds = %bb.bg
 
 bb.br:                                            ; preds = %nsvg__parseTranslate.exit, %nsvg__parseRotate.exit, %nsvg__parseSkewY.exit, %nsvg__parseSkewX.exit, %nsvg__parseScale.exit, %nsvg__parseMatrix.exit
   %.0 = phi i32 [ %.028.i8.i, %nsvg__parseMatrix.exit ], [ %.028.i5.i, %nsvg__parseTranslate.exit ], [ %.028.i5.i49, %nsvg__parseScale.exit ], [ %.028.i4649.i, %nsvg__parseRotate.exit ], [ %.028.i.i88, %nsvg__parseSkewX.exit ], [ %.028.i.i110, %nsvg__parseSkewY.exit ] ; 2 uses
-  %i.hp = phi <2 x float> [ %i.av, %nsvg__parseMatrix.exit ], [ %2, %nsvg__parseTranslate.exit ], [ zeroinitializer, %nsvg__parseScale.exit ], [ %i.fk, %nsvg__parseRotate.exit ], [ zeroinitializer, %nsvg__parseSkewX.exit ], [ zeroinitializer, %nsvg__parseSkewY.exit ] ; 3 uses
+  %i.hp = phi <2 x float> [ %i.av, %nsvg__parseMatrix.exit ], [ %5, %nsvg__parseTranslate.exit ], [ zeroinitializer, %nsvg__parseScale.exit ], [ %i.fk, %nsvg__parseRotate.exit ], [ zeroinitializer, %nsvg__parseSkewX.exit ], [ zeroinitializer, %nsvg__parseSkewY.exit ] ; 3 uses
   %i.hq = phi <2 x float> [ %i.aw, %nsvg__parseMatrix.exit ], [ <float 1.000000e+00, float 0.000000e+00>, %nsvg__parseTranslate.exit ], [ %i.cx, %nsvg__parseScale.exit ], [ %i.fl, %nsvg__parseRotate.exit ], [ %i.gm, %nsvg__parseSkewX.exit ], [ <float 1.000000e+00, float 0.000000e+00>, %nsvg__parseSkewY.exit ] ; 2 uses
   %i.hr = phi <2 x float> [ %i.ax, %nsvg__parseMatrix.exit ], [ <float 0.000000e+00, float 1.000000e+00>, %nsvg__parseTranslate.exit ], [ %i.cy, %nsvg__parseScale.exit ], [ %i.fm, %nsvg__parseRotate.exit ], [ <float 0.000000e+00, float 1.000000e+00>, %nsvg__parseSkewX.exit ], [ %i.hm, %nsvg__parseSkewY.exit ] ; 2 uses
   %.not20 = icmp eq i32 %.0, 0

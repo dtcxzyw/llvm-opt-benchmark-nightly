@@ -204,7 +204,7 @@ ftc_basic_family_compare.exit.thread:             ; preds = %bb.e, %bb.f, %bb.g,
 bb.i:                                             ; preds = %.thread, %.loopexit
   %i.bf = phi ptr [ %.081, %.thread ], [ %i.bd, %.loopexit ] ; 8 uses
   %i.bg = getelementptr inbounds nuw i8, ptr %i.bf, i64 16 ; 4 uses
-  %i.bh = load i32, ptr %i.bg, align 8, !tbaa !86
+  %i.bh = load i32, ptr %i.bg, align 8, !tbaa !86 ; 3 uses
   %i.bi = add i32 %i.bh, 1
   store i32 %i.bi, ptr %i.bg, align 8, !tbaa !86
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
@@ -297,14 +297,15 @@ FTC_MruNode_Up.exit118:                           ; preds = %bb.n
   store ptr null, ptr %i.b, align 8, !tbaa !58
   %i.cw = call fastcc i32 @FTC_Cache_NewNode(ptr noundef nonnull %0, i64 noundef %i.ad, ptr noundef %5, ptr noundef %i.b)
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !58
+  %.pre142 = load i32, ptr %i.bg, align 8, !tbaa !86
+  %6 = add i32 %.pre142, -1
   br label %bb.o
 
 bb.o:                                             ; preds = %bb.n, %FTC_MruNode_Up.exit118, %._crit_edge
+  %7 = phi i32 [ %6, %._crit_edge ], [ %i.bh, %FTC_MruNode_Up.exit118 ], [ %i.bh, %bb.n ] ; 2 uses
   %i.cx = phi ptr [ %.pre, %._crit_edge ], [ %i.by, %FTC_MruNode_Up.exit118 ], [ %i.by, %bb.n ] ; 3 uses
   %.184 = phi i32 [ %i.cw, %._crit_edge ], [ 0, %FTC_MruNode_Up.exit118 ], [ 0, %bb.n ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #13
-  %6 = load i32, ptr %i.bg, align 8, !tbaa !86
-  %7 = add i32 %6, -1                             ; 2 uses
   store i32 %7, ptr %i.bg, align 8, !tbaa !86
   %i.cy = icmp eq i32 %7, 0
   br i1 %i.cy, label %bb.p, label %bb.s
@@ -707,7 +708,7 @@ ftc_basic_family_compare.exit.thread:             ; preds = %bb.g, %bb.h, %bb.i,
 bb.o:                                             ; preds = %.thread, %.loopexit
   %i.by = phi ptr [ %.082, %.thread ], [ %i.bw, %.loopexit ] ; 8 uses
   %i.bz = getelementptr inbounds nuw i8, ptr %i.by, i64 16 ; 4 uses
-  %i.ca = load i32, ptr %i.bz, align 8, !tbaa !86
+  %i.ca = load i32, ptr %i.bz, align 8, !tbaa !86 ; 3 uses
   %i.cb = add i32 %i.ca, 1
   store i32 %i.cb, ptr %i.bz, align 8, !tbaa !86
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #13
@@ -800,14 +801,15 @@ FTC_MruNode_Up.exit119:                           ; preds = %bb.t
   store ptr null, ptr %i.b, align 8, !tbaa !58
   %i.dp = call fastcc i32 @FTC_Cache_NewNode(ptr noundef nonnull %0, i64 noundef %i.ak, ptr noundef %6, ptr noundef %i.b)
   %.pre = load ptr, ptr %i.b, align 8, !tbaa !58
+  %.pre142 = load i32, ptr %i.bz, align 8, !tbaa !86
+  %7 = add i32 %.pre142, -1
   br label %bb.u
 
 bb.u:                                             ; preds = %bb.t, %FTC_MruNode_Up.exit119, %._crit_edge
+  %8 = phi i32 [ %7, %._crit_edge ], [ %i.ca, %FTC_MruNode_Up.exit119 ], [ %i.ca, %bb.t ] ; 2 uses
   %i.dq = phi ptr [ %.pre, %._crit_edge ], [ %i.cr, %FTC_MruNode_Up.exit119 ], [ %i.cr, %bb.t ] ; 3 uses
   %.185 = phi i32 [ %i.dp, %._crit_edge ], [ 0, %FTC_MruNode_Up.exit119 ], [ 0, %bb.t ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #13
-  %7 = load i32, ptr %i.bz, align 8, !tbaa !86
-  %8 = add i32 %7, -1                             ; 2 uses
   store i32 %8, ptr %i.bz, align 8, !tbaa !86
   %i.dr = icmp eq i32 %8, 0
   br i1 %i.dr, label %bb.v, label %bb.y

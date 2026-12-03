@@ -202,7 +202,7 @@ declare signext i8 @max_parallel_hazard(ptr noundef) local_unnamed_addr #2
 ; Function Attrs: nounwind uwtable
 define dso_local noundef ptr @subquery_planner(ptr noundef %0, ptr noundef %1, ptr noundef %2, ptr noundef %3, ptr nofree noundef readonly captures(address_is_null) %4, i1 noundef zeroext %5, double noundef %6, ptr noundef %7) local_unnamed_addr #0 {
 bb.a:
-  %8 = alloca %struct.having_grouping_ctx, align 8 ; 5 uses
+  %8 = alloca %struct.having_grouping_ctx, align 8 ; 6 uses
   %i.a = zext i1 %5 to i8
   %i.b = tail call noundef ptr @palloc0(i64 noundef 744) #10 ; 114 uses
   store i32 283, ptr %i.b, align 4
@@ -605,7 +605,7 @@ bb.et:                                            ; preds = %.critedge429
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #10
   %i.xh = load ptr, ptr %i.ij, align 8            ; 3 uses
   %i.xi = icmp eq ptr %i.xh, null
-  br i1 %i.xi, label %.loopexit, label %.lr.ph.i518
+  br i1 %i.xi, label %.thread676, label %.lr.ph.i518
 
 .lr.ph.i518:                                      ; preds = %bb.et
   store ptr %i.bm, ptr %8, align 8
@@ -615,7 +615,7 @@ bb.et:                                            ; preds = %.critedge429
   %i.xl = getelementptr inbounds nuw i8, ptr %i.xh, i64 16
   %i.xm = load i32, ptr %i.xk, align 4
   %i.xn = icmp sgt i32 %i.xm, 0
-  br i1 %i.xn, label %.lr.ph33.i, label %.loopexit
+  br i1 %i.xn, label %.lr.ph33.i, label %.thread676
 
 .lr.ph33.i:                                       ; preds = %.lr.ph.i518, %bb.ev
   %indvars.iv.i519 = phi i64 [ %indvars.iv.next.i520, %bb.ev ], [ 0, %.lr.ph.i518 ] ; 3 uses
@@ -632,21 +632,25 @@ bb.eu:                                            ; preds = %.lr.ph33.i
   br label %bb.ev
 
 bb.ev:                                            ; preds = %bb.eu, %.lr.ph33.i
-  %.2.i = phi ptr [ %i.xs, %bb.eu ], [ %.1162032.i, %.lr.ph33.i ] ; 2 uses
+  %.2.i = phi ptr [ %i.xs, %bb.eu ], [ %.1162032.i, %.lr.ph33.i ] ; 3 uses
   %indvars.iv.next.i520 = add nuw nsw i64 %indvars.iv.i519, 1 ; 2 uses
   %i.xt = load i32, ptr %i.xk, align 4
   %i.xu = sext i32 %i.xt to i64
   %i.xv = icmp slt i64 %indvars.iv.next.i520, %i.xu
   br i1 %i.xv, label %.lr.ph33.i, label %.loopexit
 
-.loopexit:                                        ; preds = %bb.ev, %.lr.ph.i518, %bb.et
-  %.017.i = phi ptr [ null, %bb.et ], [ null, %.lr.ph.i518 ], [ %.2.i, %bb.ev ] ; 2 uses
+.thread676:                                       ; preds = %bb.et, %.lr.ph.i518
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #10
+  br label %bb.ew
+
+.loopexit:                                        ; preds = %bb.ev
   %.pre625 = load i8, ptr %i.xd, align 1, !range !5
   %i.xw = trunc nuw i8 %.pre625 to i1
+  call void @llvm.lifetime.end.p0(ptr nonnull %8) #10
   br i1 %i.xw, label %bb.ew, label %.thread672
 
-bb.ew:                                            ; preds = %.loopexit
+bb.ew:                                            ; preds = %.thread676, %.loopexit
+  %.017.i679 = phi ptr [ null, %.thread676 ], [ %.2.i, %.loopexit ]
   %i.xx = load ptr, ptr %i.c, align 8
   %i.xy = load ptr, ptr %i.io, align 8
   %i.xz = call ptr @flatten_group_exprs(ptr noundef %i.b, ptr noundef %i.xx, ptr noundef %i.xy) #10
@@ -658,7 +662,7 @@ bb.ew:                                            ; preds = %.loopexit
   br label %.thread672
 
 .thread672:                                       ; preds = %.critedge429, %bb.ew, %.loopexit
-  %.0350674 = phi ptr [ %.017.i, %.loopexit ], [ %.017.i, %bb.ew ], [ null, %.critedge429 ]
+  %.0350674 = phi ptr [ %.2.i, %.loopexit ], [ %.017.i679, %bb.ew ], [ null, %.critedge429 ]
   %i.yd = getelementptr inbounds nuw i8, ptr %i.bm, i64 58 ; 2 uses
   %i.ye = load i8, ptr %i.yd, align 2, !range !5, !noundef !6
   %i.yf = trunc nuw i8 %i.ye to i1

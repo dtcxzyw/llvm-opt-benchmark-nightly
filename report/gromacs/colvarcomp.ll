@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %bb.g
   %i.ip = getelementptr inbounds nuw i8, ptr %i.hj, i64 368 ; 3 uses
   %i.iq = load ptr, ptr %i.ip, align 8, !tbaa !93
   %i.ir = getelementptr inbounds nuw i8, ptr %i.iq, i64 193
-  %i.is = load i8, ptr %i.ir, align 1, !tbaa !95, !range !96, !noundef !97
+  %i.is = load i8, ptr %i.ir, align 1, !tbaa !95, !range !96, !noundef !97 ; 2 uses
   %i.it = trunc nuw i8 %i.is to i1
   %i.iu = icmp eq ptr %., %i.hj
   %i.iv = select i1 %i.it, i1 %i.iu, i1 false
@@ -213,7 +213,7 @@ bb.h:                                             ; preds = %bb.g
   %i.iw = getelementptr inbounds nuw i8, ptr %i.hj, i64 1144 ; 2 uses
   %i.ix = load i64, ptr %i.iw, align 8, !tbaa !147 ; 2 uses
   %.not3157 = icmp eq i64 %i.ix, 0
-  br i1 %.not3157, label %._crit_edge.a, label %.lr.ph
+  br i1 %.not3157, label %._crit_edge, label %.lr.ph
 
 .lr.ph:                                           ; preds = %bb.h
   %i.iy = shufflevector <2 x double> %i.hv, <2 x double> %i.hy, <2 x i32> <i32 1, i32 3>
@@ -243,12 +243,16 @@ bb.h:                                             ; preds = %bb.g
   %i.jw = extractelement <2 x double> %i.je, i64 1
   br label %bb.j
 
-._crit_edge.a:                                    ; preds = %_ZNSt6vectorIN12colvarmodule7rvectorESaIS1_EE9push_backERKS1_.exit, %bb.h
+._crit_edge.a:                                    ; preds = %_ZNSt6vectorIN12colvarmodule7rvectorESaIS1_EE9push_backERKS1_.exit
   %i.jx = load ptr, ptr %i.ip, align 8, !tbaa !93
   %i.jy = getelementptr inbounds nuw i8, ptr %i.jx, i64 193
-  %i.jz = load i8, ptr %i.jy, align 1, !tbaa !95, !range !96, !noundef !97
-  %71 = trunc nuw i8 %i.jz to i1
-  br i1 %71, label %bb.r, label %.loopexit1458
+  %i.jz = load i8, ptr %i.jy, align 1, !tbaa !95, !range !96
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.a, %bb.h
+  %71 = phi i8 [ %i.jz, %._crit_edge.a ], [ %i.is, %bb.h ]
+  %72 = trunc nuw i8 %71 to i1
+  br i1 %72, label %bb.r, label %.loopexit1458
 
 bb.i:                                             ; preds = %bb.g
   %i.ka = landingpad { ptr, i32 }
@@ -398,7 +402,7 @@ _ZNSt6vectorIN12colvarmodule7rvectorESaIS1_EE9push_backERKS1_.exit: ; preds = %_
   %i.ms = icmp ult i64 %i.mr, %i.mn
   br i1 %i.ms, label %bb.j, label %._crit_edge.a, !llvm.loop !274
 
-bb.r:                                             ; preds = %._crit_edge.a
+bb.r:                                             ; preds = %._crit_edge
   %i.mt = load ptr, ptr %i.in, align 8, !tbaa !133 ; 4 uses
   %.not256 = icmp eq ptr %i.mt, null
   br i1 %.not256, label %.loopexit1458, label %.preheader1457
@@ -523,7 +527,7 @@ _ZNSt6vectorIN12colvarmodule7rvectorESaIS1_EE9push_backERKS1_.exit298: ; preds =
   %i.ok = icmp ult i64 %i.oj, %i.og
   br i1 %i.ok, label %bb.s, label %.loopexit1458, !llvm.loop !278
 
-.loopexit1458:                                    ; preds = %_ZNSt6vectorIN12colvarmodule7rvectorESaIS1_EE9push_backERKS1_.exit298, %.preheader1457, %bb.r, %._crit_edge.a
+.loopexit1458:                                    ; preds = %_ZNSt6vectorIN12colvarmodule7rvectorESaIS1_EE9push_backERKS1_.exit298, %.preheader1457, %bb.r, %._crit_edge
   %i.ol = ptrtoint ptr %i.hj to i64               ; 2 uses
   %i.om = load i64, ptr %i.al, align 8, !tbaa !141 ; 2 uses
   %i.on = urem i64 %i.ol, %i.om                   ; 3 uses

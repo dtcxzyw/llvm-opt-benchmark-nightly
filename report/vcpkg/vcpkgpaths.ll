@@ -205,7 +205,7 @@ bb.a:
   %46 = alloca %"struct.vcpkg::Optional.16", align 8 ; 11 uses
   %47 = alloca %"struct.vcpkg::LineInfo", align 8 ; 6 uses
   %48 = alloca %"struct.vcpkg::Path", align 8     ; 10 uses
-  %49 = alloca %"struct.vcpkg::Optional", align 8 ; 15 uses
+  %49 = alloca %"struct.vcpkg::Optional", align 8 ; 13 uses
   %50 = alloca %"struct.vcpkg::Path", align 8     ; 7 uses
   %51 = alloca %"struct.vcpkg::LineInfo", align 8 ; 7 uses
   %52 = alloca %"struct.vcpkg::Path", align 8     ; 9 uses
@@ -608,7 +608,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   br label %_ZN5vcpkg4PathD2Ev.exit.i.i
 
 _ZN5vcpkg4PathD2Ev.exit.i.i:                      ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i, %bb.ac
-  %i.hb = phi i64 [ %i.gx, %bb.ac ], [ %.pre.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i ]
+  %i.hb = phi i64 [ %i.gx, %bb.ac ], [ %.pre.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i.i.i.i ] ; 2 uses
   %i.hc = getelementptr inbounds nuw i8, ptr %49, i64 16
   store i64 %i.hb, ptr %i.hc, align 8, !tbaa !40, !alias.scope !629
   call void @llvm.lifetime.end.p0(ptr nonnull %40) #27, !noalias !629
@@ -621,6 +621,7 @@ bb.ad:                                            ; preds = %_ZN5vcpkg4PathD2Ev.
   br label %_ZNKR5vcpkg8OptionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3mapIZN12_GLOBAL__N_120VcpkgPathsImplStage1C1ERKNS_10FilesystemERKNS_17VcpkgCmdArgumentsERKNS_14BundleSettingsERKNS_4PathESM_EUlRKS6_E_EENS0_IDTclclsr3stdE7declvalIRT_EEclL_ZSt7declvalISO_EDTcl9__declvalISQ_ELi0EEEvEEEEEESQ_.exit.i
 
 _ZNKR5vcpkg8OptionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3mapIZN12_GLOBAL__N_120VcpkgPathsImplStage1C1ERKNS_10FilesystemERKNS_17VcpkgCmdArgumentsERKNS_14BundleSettingsERKNS_4PathESM_EUlRKS6_E_EENS0_IDTclclsr3stdE7declvalIRT_EEclL_ZSt7declvalISO_EDTcl9__declvalISQ_ELi0EEEvEEEEEESQ_.exit.i: ; preds = %bb.ad, %_ZN5vcpkg4PathD2Ev.exit.i.i
+  %.sroa.gep105.val.i = phi i64 [ undef, %bb.ad ], [ %i.hb, %_ZN5vcpkg4PathD2Ev.exit.i.i ] ; 2 uses
   %i.he = phi i8 [ 0, %bb.ad ], [ 1, %_ZN5vcpkg4PathD2Ev.exit.i.i ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %50) #27
   %i.hf = getelementptr inbounds nuw i8, ptr %50, i64 16 ; 5 uses
@@ -641,8 +642,6 @@ _ZNKR5vcpkg8OptionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3mapIZ
   br i1 %i.hm, label %bb.ae, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i49.i
 
 bb.ae:                                            ; preds = %_ZNKR5vcpkg8OptionalINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE3mapIZN12_GLOBAL__N_120VcpkgPathsImplStage1C1ERKNS_10FilesystemERKNS_17VcpkgCmdArgumentsERKNS_14BundleSettingsERKNS_4PathESM_EUlRKS6_E_EENS0_IDTclclsr3stdE7declvalIRT_EEclL_ZSt7declvalISO_EDTcl9__declvalISQ_ELi0EEEvEEEEEESQ_.exit.i
-  %.sroa.gep105.i = getelementptr inbounds nuw i8, ptr %49, i64 16
-  %.sroa.gep105.val.i = load i64, ptr %.sroa.gep105.i, align 8
   %i.hn = select i1 %i.hh, i64 %.sroa.gep105.val.i, i64 0 ; 3 uses
   %i.ho = icmp ult i64 %i.hn, 16
   call void @llvm.assume(i1 %i.ho)
@@ -654,9 +653,7 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   store ptr %i.hl, ptr %i.fz, align 8, !tbaa !38, !alias.scope !631
   %i.hq = load i64, ptr %.sroa.sel.i, align 8, !tbaa !39, !noalias !631
   store i64 %i.hq, ptr %i.hk, align 8, !tbaa !39, !alias.scope !631
-  %.sroa.gep99.i = getelementptr inbounds nuw i8, ptr %49, i64 16
-  %.sroa.gep99.val.i = load i64, ptr %.sroa.gep99.i, align 8
-  %.pre.i51.i = select i1 %i.hh, i64 %.sroa.gep99.val.i, i64 0
+  %.pre.i51.i = select i1 %i.hh, i64 %.sroa.gep105.val.i, i64 0
   br label %_ZNO5vcpkg8OptionalINS_4PathEE8value_orEOS1_.exit.i
 
 _ZNO5vcpkg8OptionalINS_4PathEE8value_orEOS1_.exit.i: ; preds = %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i49.i, %bb.ae

@@ -204,7 +204,7 @@ declare ptr @av_frame_alloc() local_unnamed_addr #2
 define internal fastcc range(i32 -2147483648, 1) i32 @vc1_decode_sprites(ptr nofree noundef captures(none) %0, ptr nofree noundef captures(none) %1) unnamed_addr #4 {
 bb.a:
   %i.a = alloca [2 x [2 x i32]], align 16         ; 4 uses
-  %i.b = alloca [2 x [2 x ptr]], align 16         ; 7 uses
+  %i.b = alloca [2 x [2 x ptr]], align 16         ; 6 uses
   %i.c = alloca [2 x i32], align 4                ; 8 uses
   %i.d = alloca [2 x i32], align 4                ; 8 uses
   %i.e = alloca [2 x i32], align 4                ; 8 uses
@@ -607,16 +607,16 @@ bb.ad:                                            ; preds = %bb.ac, %scalar.ph
   %i.ou = getelementptr inbounds nuw i8, ptr %0, i64 5920 ; 2 uses
   %i.ov = getelementptr inbounds nuw i8, ptr %i.b, i64 24 ; 2 uses
   %i.ow = xor i32 %.0.i192193.i, 65535
-  %3 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.ox = getelementptr inbounds nuw i8, ptr %0, i64 5928
   %i.oy = getelementptr inbounds nuw i8, ptr %0, i64 5904
   %i.oz = icmp ne i32 %i.oe, 65536
   %i.pa = getelementptr inbounds nuw i8, ptr %0, i64 10080 ; 4 uses
-  %.promoted257.i = load ptr, ptr %3, align 8
   br label %bb.ae
 
 bb.ae:                                            ; preds = %.loopexit.i29, %._crit_edge.i28
-  %.lcssa256259.i = phi ptr [ %.promoted257.i, %._crit_edge.i28 ], [ %.lcssa256258.i, %.loopexit.i29 ] ; 2 uses
+  %3 = phi ptr [ undef, %._crit_edge.i28 ], [ %15, %.loopexit.i29 ] ; 2 uses
+  %4 = phi ptr [ undef, %._crit_edge.i28 ], [ %16, %.loopexit.i29 ] ; 2 uses
+  %.lcssa256259.i = phi ptr [ undef, %._crit_edge.i28 ], [ %.lcssa256258.i, %.loopexit.i29 ] ; 2 uses
   %i.pb = phi ptr [ undef, %._crit_edge.i28 ], [ %i.wb, %.loopexit.i29 ] ; 2 uses
   %i.pc = phi ptr [ undef, %._crit_edge.i28 ], [ %i.wc, %.loopexit.i29 ] ; 2 uses
   %i.pd = phi ptr [ undef, %._crit_edge.i28 ], [ %i.wd, %.loopexit.i29 ] ; 2 uses
@@ -651,8 +651,10 @@ bb.ae:                                            ; preds = %.loopexit.i29, %._c
   br label %bb.af
 
 bb.af:                                            ; preds = %bb.bn, %.lr.ph204.i
-  %i.qa = phi ptr [ %.lcssa256259.i, %.lr.ph204.i ], [ %5, %bb.bn ] ; 2 uses
-  %i.qb = phi ptr [ %i.pb, %.lr.ph204.i ], [ %i.vs, %bb.bn ]
+  %5 = phi ptr [ %3, %.lr.ph204.i ], [ %12, %bb.bn ] ; 2 uses
+  %6 = phi ptr [ %4, %.lr.ph204.i ], [ %13, %bb.bn ] ; 2 uses
+  %i.qa = phi ptr [ %.lcssa256259.i, %.lr.ph204.i ], [ %14, %bb.bn ]
+  %i.qb = phi ptr [ %i.pb, %.lr.ph204.i ], [ %i.vs, %bb.bn ] ; 2 uses
   %i.qc = phi ptr [ %i.pc, %.lr.ph204.i ], [ %i.vt, %bb.bn ]
   %i.qd = phi ptr [ %i.pd, %.lr.ph204.i ], [ %i.vu, %bb.bn ]
   %i.qe = phi ptr [ %i.pe, %.lr.ph204.i ], [ %i.vv, %bb.bn ]
@@ -736,7 +738,7 @@ bb.ao:                                            ; preds = %bb.an, %bb.am, %bb.
   %i.rr = phi i32 [ %i.qz, %bb.an ], [ %i.qz, %bb.am ], [ %i.rl, %bb.al ]
   %i.rs = phi i32 [ %i.qz, %bb.an ], [ %i.qz, %bb.am ], [ %i.rm, %bb.al ]
   %i.rt = load ptr, ptr %i.oq, align 8, !tbaa !64
-  %i.ru = load ptr, ptr %i.pa, align 16, !tbaa !64
+  %i.ru = load ptr, ptr %i.pa, align 16, !tbaa !64 ; 3 uses
   %.pre226.i = load i32, ptr %i.j, align 4, !tbaa !85
   br label %bb.ar
 
@@ -750,11 +752,13 @@ bb.ap:                                            ; preds = %bb.ag
 
 bb.aq:                                            ; preds = %bb.ap
   %i.rz = sext i32 %i.rd to i64
-  %i.sa = getelementptr inbounds i8, ptr %i.rv, i64 %i.rz
+  %i.sa = getelementptr inbounds i8, ptr %i.rv, i64 %i.rz ; 3 uses
   br label %bb.ar
 
 bb.ar:                                            ; preds = %bb.aq, %bb.ap, %bb.ao
-  %i.sb = phi ptr [ %i.sa, %bb.aq ], [ %i.qa, %bb.ap ], [ %i.ru, %bb.ao ] ; 4 uses
+  %7 = phi ptr [ %i.sa, %bb.aq ], [ %5, %bb.ap ], [ %i.ru, %bb.ao ] ; 6 uses
+  %8 = phi ptr [ %i.sa, %bb.aq ], [ %6, %bb.ap ], [ %i.ru, %bb.ao ] ; 2 uses
+  %i.sb = phi ptr [ %i.sa, %bb.aq ], [ %i.qb, %bb.ap ], [ %i.ru, %bb.ao ] ; 2 uses
   %i.sc = phi ptr [ %i.ry, %bb.aq ], [ %i.ry, %bb.ap ], [ %i.rt, %bb.ao ] ; 14 uses
   %i.sd = phi i32 [ %i.qs, %bb.aq ], [ %i.qs, %bb.ap ], [ %.pre226.i, %bb.ao ] ; 3 uses
   %i.se = phi i32 [ %i.qg, %bb.aq ], [ %i.qg, %bb.ap ], [ %i.rr, %bb.ao ] ; 3 uses
@@ -902,7 +906,7 @@ bb.be:                                            ; preds = %._crit_edge201.i
 
 bb.bf:                                            ; preds = %bb.be
   %i.uu = load ptr, ptr %i.oy, align 16, !tbaa !233
-  tail call void %i.uu(ptr noundef %i.qr, ptr noundef %i.sc, ptr noundef %i.sb, i32 noundef %i.qy, i32 noundef %i.pn) #13, !inline_history !218
+  tail call void %i.uu(ptr noundef %i.qr, ptr noundef %i.sc, ptr noundef %7, i32 noundef %i.qy, i32 noundef %i.pn) #13, !inline_history !218
   br label %bb.bn
 
 bb.bg:                                            ; preds = %bb.be
@@ -910,7 +914,6 @@ bb.bg:                                            ; preds = %bb.be
   br label %bb.bn
 
 ._crit_edge201.thread.i:                          ; preds = %._crit_edge201.i, %bb.af
-  %4 = phi ptr [ %i.sb, %._crit_edge201.i ], [ %i.qa, %bb.af ] ; 6 uses
   %i.uv = phi i32 [ %i.sg, %._crit_edge201.i ], [ %i.qi, %bb.af ] ; 4 uses
   %i.uw = phi i32 [ %i.sf, %._crit_edge201.i ], [ %i.qh, %bb.af ] ; 4 uses
   %i.ux = phi i32 [ %i.se, %._crit_edge201.i ], [ %i.qg, %bb.af ] ; 4 uses
@@ -918,7 +921,10 @@ bb.bg:                                            ; preds = %bb.be
   %i.uz = phi ptr [ %i.sc, %._crit_edge201.i ], [ %i.qe, %bb.af ] ; 2 uses
   %i.va = phi ptr [ %i.sc, %._crit_edge201.i ], [ %i.qd, %bb.af ] ; 4 uses
   %i.vb = phi ptr [ %i.sc, %._crit_edge201.i ], [ %i.qc, %bb.af ] ; 6 uses
-  %i.vc = phi ptr [ %i.sc, %._crit_edge201.i ], [ %i.qb, %bb.af ] ; 8 uses
+  %9 = phi ptr [ %i.sb, %._crit_edge201.i ], [ %i.qb, %bb.af ] ; 4 uses
+  %10 = phi ptr [ %i.sc, %._crit_edge201.i ], [ %i.qa, %bb.af ] ; 8 uses
+  %11 = phi ptr [ %8, %._crit_edge201.i ], [ %6, %bb.af ] ; 6 uses
+  %i.vc = phi ptr [ %7, %._crit_edge201.i ], [ %5, %bb.af ] ; 4 uses
   %i.vd = icmp ne i32 %i.uy, 0                    ; 2 uses
   %i.ve = load i32, ptr %i.or, align 4            ; 3 uses
   %i.vf = icmp ne i32 %i.ve, 0                    ; 2 uses
@@ -929,7 +935,7 @@ bb.bh:                                            ; preds = %._crit_edge201.thre
   %i.vg = load ptr, ptr %i.ox, align 8, !tbaa !234
   %i.vh = load ptr, ptr %i.ot, align 16, !tbaa !64
   %i.vi = load ptr, ptr %i.ov, align 8, !tbaa !64
-  tail call void %i.vg(ptr noundef %i.qr, ptr noundef %i.vc, ptr noundef %4, i32 noundef %i.uy, ptr noundef %i.vh, ptr noundef %i.vi, i32 noundef %i.ve, i32 noundef %.0.i192193.i, i32 noundef %i.pn) #13, !inline_history !218
+  tail call void %i.vg(ptr noundef %i.qr, ptr noundef %10, ptr noundef %11, i32 noundef %i.uy, ptr noundef %i.vh, ptr noundef %i.vi, i32 noundef %i.ve, i32 noundef %.0.i192193.i, i32 noundef %i.pn) #13, !inline_history !218
   br label %bb.bn
 
 bb.bi:                                            ; preds = %._crit_edge201.thread.i
@@ -938,7 +944,7 @@ bb.bi:                                            ; preds = %._crit_edge201.thre
 bb.bj:                                            ; preds = %bb.bi
   %i.vj = load ptr, ptr %i.ou, align 16, !tbaa !235
   %i.vk = load ptr, ptr %i.ot, align 16, !tbaa !64
-  tail call void %i.vj(ptr noundef %i.qr, ptr noundef %i.vb, ptr noundef %4, i32 noundef %i.uy, ptr noundef %i.vk, i32 noundef %.0.i192193.i, i32 noundef %i.pn) #13, !inline_history !218
+  tail call void %i.vj(ptr noundef %i.qr, ptr noundef %i.vb, ptr noundef %9, i32 noundef %i.uy, ptr noundef %i.vk, i32 noundef %.0.i192193.i, i32 noundef %i.pn) #13, !inline_history !218
   br label %bb.bn
 
 bb.bk:                                            ; preds = %bb.bi
@@ -957,14 +963,16 @@ bb.bm:                                            ; preds = %bb.bk
   br label %bb.bn
 
 bb.bn:                                            ; preds = %bb.bm, %bb.bl, %bb.bj, %bb.bh, %bb.bg, %bb.bf
-  %5 = phi ptr [ %4, %bb.bh ], [ %4, %bb.bl ], [ %4, %bb.bm ], [ %4, %bb.bj ], [ %i.sb, %bb.bf ], [ %i.sb, %bb.bg ] ; 2 uses
   %i.vp = phi i32 [ %i.uv, %bb.bh ], [ %i.uv, %bb.bl ], [ %i.uv, %bb.bm ], [ %i.uv, %bb.bj ], [ %i.sg, %bb.bf ], [ %i.sg, %bb.bg ] ; 2 uses
   %i.vq = phi i32 [ %i.uw, %bb.bh ], [ %i.uw, %bb.bl ], [ %i.uw, %bb.bm ], [ %i.uw, %bb.bj ], [ %i.sf, %bb.bf ], [ %i.sf, %bb.bg ] ; 2 uses
   %i.vr = phi i32 [ %i.ux, %bb.bh ], [ %i.ux, %bb.bl ], [ %i.ux, %bb.bm ], [ %i.ux, %bb.bj ], [ %i.se, %bb.bf ], [ %i.se, %bb.bg ] ; 2 uses
-  %i.vs = phi ptr [ %i.vc, %bb.bh ], [ %i.vc, %bb.bl ], [ %i.vc, %bb.bm ], [ %i.vc, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
-  %i.vt = phi ptr [ %i.vc, %bb.bh ], [ %i.vb, %bb.bl ], [ %i.vb, %bb.bm ], [ %i.vb, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
-  %i.vu = phi ptr [ %i.vc, %bb.bh ], [ %i.va, %bb.bl ], [ %i.va, %bb.bm ], [ %i.vb, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
-  %i.vv = phi ptr [ %i.vc, %bb.bh ], [ %i.va, %bb.bl ], [ %i.uz, %bb.bm ], [ %i.vb, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
+  %12 = phi ptr [ %i.vc, %bb.bh ], [ %i.vc, %bb.bl ], [ %i.vc, %bb.bm ], [ %i.vc, %bb.bj ], [ %7, %bb.bf ], [ %7, %bb.bg ] ; 2 uses
+  %13 = phi ptr [ %11, %bb.bh ], [ %11, %bb.bl ], [ %11, %bb.bm ], [ %11, %bb.bj ], [ %7, %bb.bf ], [ %8, %bb.bg ] ; 2 uses
+  %14 = phi ptr [ %10, %bb.bh ], [ %10, %bb.bl ], [ %10, %bb.bm ], [ %10, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
+  %i.vs = phi ptr [ %11, %bb.bh ], [ %9, %bb.bl ], [ %9, %bb.bm ], [ %9, %bb.bj ], [ %7, %bb.bf ], [ %i.sb, %bb.bg ] ; 2 uses
+  %i.vt = phi ptr [ %10, %bb.bh ], [ %i.vb, %bb.bl ], [ %i.vb, %bb.bm ], [ %i.vb, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
+  %i.vu = phi ptr [ %10, %bb.bh ], [ %i.va, %bb.bl ], [ %i.va, %bb.bm ], [ %i.vb, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
+  %i.vv = phi ptr [ %10, %bb.bh ], [ %i.va, %bb.bl ], [ %i.uz, %bb.bm ], [ %i.vb, %bb.bj ], [ %i.sc, %bb.bf ], [ %i.sc, %bb.bg ] ; 2 uses
   %i.vw = phi i32 [ %i.uy, %bb.bh ], [ 0, %bb.bl ], [ 0, %bb.bm ], [ %i.uy, %bb.bj ], [ %i.qy, %bb.bf ], [ 0, %bb.bg ] ; 2 uses
   %i.vx = add nuw nsw i32 %.0162202.i, 1          ; 2 uses
   %i.vy = load i32, ptr %i.ok, align 4, !tbaa !83 ; 2 uses
@@ -973,7 +981,9 @@ bb.bn:                                            ; preds = %bb.bm, %bb.bl, %bb.
   br i1 %i.wa, label %bb.af, label %._crit_edge205.i, !llvm.loop !220
 
 ._crit_edge205.i:                                 ; preds = %bb.bn, %bb.ae
-  %.lcssa256258.i = phi ptr [ %.lcssa256259.i, %bb.ae ], [ %5, %bb.bn ]
+  %15 = phi ptr [ %3, %bb.ae ], [ %12, %bb.bn ]
+  %16 = phi ptr [ %4, %bb.ae ], [ %13, %bb.bn ]
+  %.lcssa256258.i = phi ptr [ %.lcssa256259.i, %bb.ae ], [ %14, %bb.bn ]
   %i.wb = phi ptr [ %i.pb, %bb.ae ], [ %i.vs, %bb.bn ]
   %i.wc = phi ptr [ %i.pc, %bb.ae ], [ %i.vt, %bb.bn ]
   %i.wd = phi ptr [ %i.pd, %bb.ae ], [ %i.vu, %bb.bn ]

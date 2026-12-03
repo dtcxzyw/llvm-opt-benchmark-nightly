@@ -204,7 +204,7 @@ bb.cm:                                            ; preds = %bb.ck
   br i1 %i.nx, label %bb.cw, label %.preheader567
 
 .preheader567:                                    ; preds = %bb.cm
-  %i.ny = load i32, ptr %i.my, align 8            ; 3 uses
+  %i.ny = load i32, ptr %i.my, align 8            ; 4 uses
   %i.nz = icmp sgt i32 %i.ny, 0
   br i1 %i.nz, label %.lr.ph608, label %.critedge566
 
@@ -212,6 +212,7 @@ bb.cm:                                            ; preds = %bb.ck
   br i1 %i.bj, label %.lr.ph608.split.us, label %.lr.ph608.split.split
 
 .lr.ph608.split.us:                               ; preds = %.lr.ph608, %bb.cv
+  %.pre691693 = phi i32 [ %.pre691694, %bb.cv ], [ %i.ny, %.lr.ph608 ] ; 2 uses
   %i.oa = phi i32 [ %i.oz, %bb.cv ], [ %i.ny, %.lr.ph608 ]
   %indvars.iv673 = phi i64 [ %indvars.iv.next674, %bb.cv ], [ 0, %.lr.ph608 ] ; 6 uses
   %i.ob = load ptr, ptr %i.mx, align 8
@@ -237,7 +238,11 @@ bb.co:                                            ; preds = %bb.cn
   %i.om = getelementptr inbounds nuw [4 x i8], ptr %i.lu, i64 %indvars.iv673
   %i.on = load i32, ptr %i.om, align 4
   %i.oo = call zeroext i1 @get_opclass_opfamily_and_input_type(i32 noundef %i.on, ptr noundef nonnull %i.j, ptr noundef nonnull %i.k) #9
-  br i1 %i.oo, label %bb.cp, label %.thread553.us
+  br i1 %i.oo, label %bb.cp, label %..thread553.us_crit_edge
+
+..thread553.us_crit_edge:                         ; preds = %bb.co
+  %.pre691.pre = load i32, ptr %i.my, align 8
+  br label %.thread553.us
 
 bb.cp:                                            ; preds = %bb.co
   %i.op = load i8, ptr %i.jc, align 8, !range !4, !noundef !5
@@ -270,13 +275,14 @@ bb.cu:                                            ; preds = %bb.ct
   %.not529.us.not = icmp eq i32 %i.nl, %.0443.us
   br i1 %.not529.us.not, label %.split616.us, label %.split.us
 
-.thread553.us:                                    ; preds = %bb.co, %bb.cn
+.thread553.us:                                    ; preds = %..thread553.us_crit_edge, %bb.cn
+  %.pre691 = phi i32 [ %.pre691.pre, %..thread553.us_crit_edge ], [ %.pre691693, %bb.cn ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.k) #9
   call void @llvm.lifetime.end.p0(ptr nonnull %i.j) #9
-  %.pre691 = load i32, ptr %i.my, align 8
   br label %bb.cv
 
 bb.cv:                                            ; preds = %.thread553.us, %.lr.ph608.split.us
+  %.pre691694 = phi i32 [ %.pre691, %.thread553.us ], [ %.pre691693, %.lr.ph608.split.us ]
   %i.oz = phi i32 [ %.pre691, %.thread553.us ], [ %i.oa, %.lr.ph608.split.us ] ; 2 uses
   %indvars.iv.next674 = add nuw nsw i64 %indvars.iv673, 1 ; 2 uses
   %i.pa = sext i32 %i.oz to i64

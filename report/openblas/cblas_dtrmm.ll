@@ -15,7 +15,7 @@ target triple = "x86_64-pc-linux-gnu"
 define void @cblas_dtrmm(i32 noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, double noundef %7, ptr noundef %8, i32 noundef %9, ptr noundef %10, i32 noundef %11) local_unnamed_addr #0 {
 bb.a:
   %i.a = alloca double, align 8                   ; 2 uses
-  %12 = alloca %struct.blas_arg_t, align 8        ; 18 uses
+  %12 = alloca %struct.blas_arg_t, align 8        ; 16 uses
   %i.b = alloca i32, align 4                      ; 7 uses
   store double %7, ptr %i.a, align 8, !tbaa !9
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #4
@@ -38,10 +38,10 @@ bb.a:
   ]
 
 condstore.split:                                  ; preds = %bb.a
-  %i.i = sext i32 %5 to i64                       ; 2 uses
+  %i.i = sext i32 %5 to i64                       ; 3 uses
   %i.j = getelementptr inbounds nuw i8, ptr %12, i64 48
   store i64 %i.i, ptr %i.j, align 8, !tbaa !19
-  %i.k = sext i32 %6 to i64
+  %i.k = sext i32 %6 to i64                       ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %12, i64 56
   store i64 %i.k, ptr %i.l, align 8, !tbaa !20
   %i.m = icmp ne i32 %1, 141
@@ -95,10 +95,10 @@ condstore.split:                                  ; preds = %bb.a
   br label %.thread.thread139.sink.split
 
 condstore.split108:                               ; preds = %bb.a
-  %i.al = sext i32 %6 to i64                      ; 2 uses
+  %i.al = sext i32 %6 to i64                      ; 3 uses
   %i.am = getelementptr inbounds nuw i8, ptr %12, i64 48
   store i64 %i.al, ptr %i.am, align 8, !tbaa !19
-  %i.an = sext i32 %5 to i64
+  %i.an = sext i32 %5 to i64                      ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %12, i64 56
   store i64 %i.an, ptr %i.ao, align 8, !tbaa !20
   %i.ap = icmp eq i32 %1, 141
@@ -149,6 +149,8 @@ condstore.split108:                               ; preds = %bb.a
   br label %.thread.thread139.sink.split
 
 .thread:                                          ; preds = %condstore.split, %condstore.split108
+  %13 = phi i64 [ %i.k, %condstore.split ], [ %i.an, %condstore.split108 ] ; 2 uses
+  %14 = phi i64 [ %i.i, %condstore.split ], [ %i.al, %condstore.split108 ] ; 2 uses
   %.pr.pr = phi i32 [ %spec.select133, %condstore.split ], [ %spec.select134, %condstore.split108 ]
   %.595.ph.ph = phi i32 [ %spec.select103, %condstore.split ], [ %spec.select110, %condstore.split108 ] ; 4 uses
   %.589.ph.ph = phi i32 [ %.185, %condstore.split ], [ %.488, %condstore.split108 ] ; 3 uses
@@ -175,13 +177,9 @@ condstore.split108:                               ; preds = %bb.a
   br label %bb.k
 
 bb.b:                                             ; preds = %.thread
-  %13 = getelementptr inbounds nuw i8, ptr %12, i64 48
-  %14 = load i64, ptr %13, align 8, !tbaa !19     ; 2 uses
   %i.bp = icmp eq i64 %14, 0
-  %15 = getelementptr inbounds nuw i8, ptr %12, i64 56
-  %16 = load i64, ptr %15, align 8                ; 2 uses
-  %i.bq = icmp eq i64 %16, 0
-  %or.cond = select i1 %i.bp, i1 true, i1 %i.bq
+  %i.bq = icmp eq i64 %13, 0
+  %or.cond = or i1 %i.bp, %i.bq
   br i1 %or.cond, label %bb.k, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
@@ -193,7 +191,7 @@ bb.c:                                             ; preds = %bb.b
   %i.bw = shl nsw i32 %.595.ph.ph, 10
   %i.bx = or i32 %i.bw, %i.bv
   %i.by = or disjoint i32 %i.bx, 3                ; 2 uses
-  %i.bz = mul nsw i64 %16, %14
+  %i.bz = mul nsw i64 %13, %14
   %i.ca = icmp slt i64 %i.bz, 1024
   br i1 %i.ca, label %.sink.split, label %bb.d
 

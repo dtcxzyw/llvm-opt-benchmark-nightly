@@ -205,8 +205,8 @@ _ZN3pro2v45proxyIN27proxy_lifetime_tests_detail10TestFacadeEED2EvQooeqsrT_15dest
 ; Function Attrs: mustprogress uwtable
 define dso_local void @_ZN40ProxyLifetimeTests_TestSwap_Trivial_Test8TestBodyEv(ptr nofree nonnull readnone align 8 captures(none) %0) unnamed_addr #2 align 2 personality ptr @__gxx_personality_v0 {
 bb.a:
-  %1 = alloca %"class.pro::v4::proxy.33", align 8 ; 7 uses
-  %2 = alloca %"class.pro::v4::proxy.33", align 8 ; 9 uses
+  %1 = alloca %"class.pro::v4::proxy.33", align 8 ; 5 uses
+  %2 = alloca %"class.pro::v4::proxy.33", align 8 ; 7 uses
   %3 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
   %4 = alloca %"class.std::__cxx11::basic_string", align 8 ; 11 uses
   %5 = alloca %"class.testing::Message", align 8  ; 7 uses
@@ -223,22 +223,10 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
   store i32 456, ptr %i.a, align 8, !tbaa !880, !alias.scope !881
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #23
-  %15 = getelementptr inbounds nuw i8, ptr %2, i64 8
-  store i32 123, ptr %15, align 8, !tbaa !880, !alias.scope !882
+  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 8
+  store i32 123, ptr %i.b, align 8, !tbaa !880, !alias.scope !882
   store i64 ptrtoint (ptr @_ZZN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorIN27proxy_lifetime_tests_detail17TestTrivialFacadeEEEN5utils4spec12FreeToStringEFNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvEEC1INS1_11inplace_ptrIiEEEESt15in_place_type_tIT_EENUlRS6_E_8__invokeB5cxx11ESO_ to i64), ptr %1, align 8
   store ptr @_ZZN3pro2v46detail9conv_metaINS0_23proxy_indirect_accessorIN27proxy_lifetime_tests_detail17TestTrivialFacadeEEEN5utils4spec12FreeToStringEFNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEvEEC1INS1_11inplace_ptrIiEEEESt15in_place_type_tIT_EENUlRS6_E_8__invokeB5cxx11ESO_, ptr %2, align 8
-  %16 = getelementptr inbounds nuw i8, ptr %1, i64 12 ; 2 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %2, i64 12 ; 2 uses
-  %17 = load <8 x i8>, ptr %i.b, align 4, !tbaa !53
-  %18 = load <8 x i8>, ptr %16, align 4, !tbaa !53
-  store <8 x i8> %17, ptr %16, align 4, !tbaa !53
-  store <8 x i8> %18, ptr %i.b, align 4, !tbaa !53
-  %19 = getelementptr inbounds nuw i8, ptr %1, i64 20 ; 2 uses
-  %20 = getelementptr inbounds nuw i8, ptr %2, i64 20 ; 2 uses
-  %21 = load <4 x i8>, ptr %20, align 4, !tbaa !53
-  %22 = load <4 x i8>, ptr %19, align 4, !tbaa !53
-  store <4 x i8> %21, ptr %19, align 4, !tbaa !53
-  store <4 x i8> %22, ptr %20, align 4, !tbaa !53
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #23
   call void @_ZN5utils4spec12FreeToStringclIRiJEEEDcOT_DpOT0_QrqXcl9to_stringclgssr3stdE7forwardIS4_Efp_Espclgssr3stdE7forwardIS6_Efp0_EEE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %4, ptr noundef nonnull align 4 dereferenceable(4) %i.a) #23

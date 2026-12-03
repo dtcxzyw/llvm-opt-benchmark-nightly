@@ -205,10 +205,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !105)
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.t = load i64, ptr %i.s, align 8, !alias.scope !105, !noundef !9 ; 4 uses
+  %2 = load i64, ptr %i.s, align 8, !alias.scope !105, !noundef !9 ; 4 uses
+  %3 = icmp sgt i64 %2, -1
+  tail call void @llvm.assume(i1 %3)
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.t = load i64, ptr %4, align 8, !alias.scope !105, !noundef !9 ; 2 uses
   %i.u = icmp sgt i64 %i.t, -1
   tail call void @llvm.assume(i1 %i.u)
-  %i.v = icmp eq i64 %i.t, 0
+  %i.v = icmp eq i64 %2, 0
   br i1 %i.v, label %bb.d, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -224,7 +228,7 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph.i.i.i.i.preheader.i:                       ; preds = %bb.b
   %i.ab = getelementptr i8, ptr %i.x, i64 8
   %.val6.i.i.i.i45.i = load i64, ptr %i.ab, align 8, !alias.scope !106, !noalias !107, !noundef !9 ; 2 uses
-  %.not.i.i.i.i.i.i46.not.i = icmp ult i64 %i.t, %.val6.i.i.i.i45.i
+  %.not.i.i.i.i.i.i46.not.i = icmp ult i64 %2, %.val6.i.i.i.i45.i
   br i1 %.not.i.i.i.i.i.i46.not.i, label %_RINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB6_16NormalizedString15convert_offsetsNtNtNtCs4NRVxsYgnAr_4core3ops5range9RangeFullEBa_.exit, label %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.preheader.i
 
 _RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.preheader.i: ; preds = %.lr.ph.i.i.i.i.preheader.i
@@ -250,7 +254,7 @@ _RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepEN
   %.pre.i.i.i.i = add nuw nsw i64 %i.ah, 1        ; 3 uses
   %i.aj = getelementptr i8, ptr %i.ai, i64 24
   %.val6.i.i.i.i.i = load i64, ptr %i.aj, align 8, !alias.scope !106, !noalias !107, !noundef !9 ; 2 uses
-  %.not.i.i.i.i.i.i.i = icmp ult i64 %i.t, %.val6.i.i.i.i.i
+  %.not.i.i.i.i.i.i.i = icmp ult i64 %2, %.val6.i.i.i.i.i
   br i1 %.not.i.i.i.i.i.i.i, label %_RINvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters10take_whileINtB6_9TakeWhileINtNtB8_9enumerate9EnumerateINtNtNtBc_5slice4iter4IterTjjEEENCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB2i_16NormalizedString15convert_offsetsNtNtNtBc_3ops5range9RangeFullE0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB4j_8for_each4callTjRB23_ENCB2b_s_0E0EB2m_.exit.i.loopexit, label %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.i
 
 _RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i
@@ -331,19 +335,20 @@ bb.f:                                             ; preds = %bb.e
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   %.val33.pr = load i64, ptr %i.an, align 8, !alias.scope !14
   %.val32.pre = load i64, ptr %i.p, align 8, !alias.scope !15
-  %.pre = load ptr, ptr %i.r, align 8
+  %.pre = load ptr, ptr %i.r, align 8             ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 40
+  %.pre90 = load i64, ptr %.phi.trans.insert, align 8
   br label %bb.g
 
 bb.g:                                             ; preds = %bb.f, %bb.d
-  %i.aw = phi ptr [ %.pre, %bb.f ], [ %0, %bb.d ] ; 2 uses
+  %5 = phi i64 [ %.pre90, %bb.f ], [ %i.t, %bb.d ] ; 5 uses
+  %i.aw = phi ptr [ %.pre, %bb.f ], [ %0, %bb.d ]
   %.val32 = phi i64 [ %.val32.pre, %bb.f ], [ %.sroa.5.0.ph, %bb.d ] ; 7 uses
   %.val33 = phi i64 [ %.val33.pr, %bb.f ], [ %.sroa.9.0.ph, %bb.d ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   %i.ax = getelementptr inbounds nuw i8, ptr %i.aw, i64 32
   %i.ay = load ptr, ptr %i.ax, align 8, !nonnull !9, !noundef !9 ; 5 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.aw, i64 40
-  %3 = load i64, ptr %2, align 8, !noundef !9     ; 5 uses
   %.not.i34 = icmp ugt i64 %.val32, %.val33
   br i1 %.not.i34, label %bb.o, label %bb.h
 
@@ -352,7 +357,7 @@ bb.h:                                             ; preds = %bb.g
   br i1 %i.az, label %bb.j, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
-  %.not5.i = icmp ult i64 %.val32, %3
+  %.not5.i = icmp ult i64 %.val32, %5
   br i1 %.not5.i, label %bb.k, label %.split.i
 
 bb.j:                                             ; preds = %bb.k, %.split.i, %bb.h
@@ -360,7 +365,7 @@ bb.j:                                             ; preds = %bb.k, %.split.i, %b
   br i1 %i.ba, label %bb.n, label %bb.l
 
 .split.i:                                         ; preds = %bb.i
-  %i.bb = icmp eq i64 %.val32, %3
+  %i.bb = icmp eq i64 %.val32, %5
   br i1 %i.bb, label %bb.j, label %bb.o
 
 bb.k:                                             ; preds = %bb.i
@@ -370,11 +375,11 @@ bb.k:                                             ; preds = %bb.i
   br i1 %i.be, label %bb.j, label %bb.o
 
 bb.l:                                             ; preds = %bb.j
-  %.not6.i = icmp ult i64 %.val33, %3
+  %.not6.i = icmp ult i64 %.val33, %5
   br i1 %.not6.i, label %bb.m, label %.split7.i
 
 .split7.i:                                        ; preds = %bb.l
-  %i.bf = icmp eq i64 %.val33, %3
+  %i.bf = icmp eq i64 %.val33, %5
   br i1 %i.bf, label %bb.n, label %bb.o
 
 bb.m:                                             ; preds = %bb.l
@@ -390,7 +395,7 @@ bb.n:                                             ; preds = %bb.m, %.split7.i, %
           to label %bb.q unwind label %.thread
 
 bb.o:                                             ; preds = %bb.m, %bb.k, %bb.g, %.split.i, %.split7.i
-  invoke void @_RNvNtCs4NRVxsYgnAr_4core3str16slice_error_fail(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ay, i64 noundef %3, i64 noundef %.val32, i64 noundef %.val33, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #29
+  invoke void @_RNvNtCs4NRVxsYgnAr_4core3str16slice_error_fail(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.ay, i64 noundef %5, i64 noundef %.val32, i64 noundef %.val33, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #29
           to label %bb.p unwind label %.thread
 
 bb.p:                                             ; preds = %bb.ao, %bb.v, %bb.o
@@ -734,10 +739,14 @@ bb.a:
   call void @llvm.lifetime.start.p0(ptr nonnull %i.p)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !151)
   %i.s = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.t = load i64, ptr %i.s, align 8, !alias.scope !151, !noundef !9 ; 4 uses
+  %2 = load i64, ptr %i.s, align 8, !alias.scope !151, !noundef !9 ; 4 uses
+  %3 = icmp sgt i64 %2, -1
+  tail call void @llvm.assume(i1 %3)
+  %4 = getelementptr inbounds nuw i8, ptr %0, i64 40
+  %i.t = load i64, ptr %4, align 8, !alias.scope !151, !noundef !9 ; 2 uses
   %i.u = icmp sgt i64 %i.t, -1
   tail call void @llvm.assume(i1 %i.u)
-  %i.v = icmp eq i64 %i.t, 0
+  %i.v = icmp eq i64 %2, 0
   br i1 %i.v, label %bb.f, label %bb.b
 
 bb.b:                                             ; preds = %bb.a
@@ -753,7 +762,7 @@ bb.b:                                             ; preds = %bb.a
 .lr.ph.i.i.i.i.preheader.i:                       ; preds = %bb.b
   %i.ab = getelementptr i8, ptr %i.x, i64 8
   %.val6.i.i.i.i45.i = load i64, ptr %i.ab, align 8, !alias.scope !152, !noalias !153, !noundef !9 ; 2 uses
-  %.not.i.i.i.i.i.i46.not.i = icmp ult i64 %i.t, %.val6.i.i.i.i45.i
+  %.not.i.i.i.i.i.i46.not.i = icmp ult i64 %2, %.val6.i.i.i.i45.i
   br i1 %.not.i.i.i.i.i.i46.not.i, label %_RINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB6_16NormalizedString15convert_offsetsNtNtNtCs4NRVxsYgnAr_4core3ops5range9RangeFullEBa_.exit, label %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.preheader.i
 
 _RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.preheader.i: ; preds = %.lr.ph.i.i.i.i.preheader.i
@@ -779,7 +788,7 @@ _RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepEN
   %.pre.i.i.i.i = add nuw nsw i64 %i.ah, 1        ; 3 uses
   %i.aj = getelementptr i8, ptr %i.ai, i64 24
   %.val6.i.i.i.i.i = load i64, ptr %i.aj, align 8, !alias.scope !152, !noalias !153, !noundef !9 ; 2 uses
-  %.not.i.i.i.i.i.i.i = icmp ult i64 %i.t, %.val6.i.i.i.i.i
+  %.not.i.i.i.i.i.i.i = icmp ult i64 %2, %.val6.i.i.i.i.i
   br i1 %.not.i.i.i.i.i.i.i, label %_RINvXs0_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters10take_whileINtB6_9TakeWhileINtNtB8_9enumerate9EnumerateINtNtNtBc_5slice4iter4IterTjjEEENCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB2i_16NormalizedString15convert_offsetsNtNtNtBc_3ops5range9RangeFullE0ENtNtNtBa_6traits8iterator8Iterator4folduNCINvNvB4j_8for_each4callTjRB23_ENCB2b_s_0E0EB2m_.exit.i.loopexit, label %_RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.i
 
 _RNCINvNvXs_NtNtNtCs4NRVxsYgnAr_4core4iter8adapters9enumerateINtB9_9EnumeratepENtNtNtBd_6traits8iterator8Iterator8try_fold9enumerateRTjjEuINtNtNtBf_3ops12control_flow11ControlFlowINtNtB2g_9try_trait17NeverShortCircuituEENCINvNvXs0_NtBb_10take_whileINtB3G_9TakeWhileppEB1e_8try_fold5checkTjB25_EuB2Q_NCINvMs0_NtNtCs2JiOgHzbbc7_10tokenizers9tokenizer10normalizerNtB4V_16NormalizedString15convert_offsetsNtNtB2g_5range9RangeFullE0NCINvMB2T_B2Q_10wrap_mut_2uB4A_NCINvNvB1e_8for_each4callB4A_NCB4O_s_0E0E0E0E0B4Z_.exit.i.i.i.i.i: ; preds = %.lr.ph.i.i.i.i.i
@@ -882,19 +891,20 @@ bb.h:                                             ; preds = %bb.g
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   %.val33.pr = load i64, ptr %i.ar, align 8, !alias.scope !14
   %.val32.pre = load i64, ptr %i.p, align 8, !alias.scope !15
-  %.pre = load ptr, ptr %i.r, align 8
+  %.pre = load ptr, ptr %i.r, align 8             ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 40
+  %.pre89 = load i64, ptr %.phi.trans.insert, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %bb.h, %bb.f
-  %i.ba = phi ptr [ %.pre, %bb.h ], [ %0, %bb.f ] ; 2 uses
+  %5 = phi i64 [ %.pre89, %bb.h ], [ %i.t, %bb.f ] ; 5 uses
+  %i.ba = phi ptr [ %.pre, %bb.h ], [ %0, %bb.f ]
   %.val32 = phi i64 [ %.val32.pre, %bb.h ], [ %.sroa.5.0.ph, %bb.f ] ; 7 uses
   %.val33 = phi i64 [ %.val33.pr, %bb.h ], [ %.sroa.9.0.ph, %bb.f ] ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 32
   %i.bc = load ptr, ptr %i.bb, align 8, !nonnull !9, !noundef !9 ; 5 uses
-  %2 = getelementptr inbounds nuw i8, ptr %i.ba, i64 40
-  %3 = load i64, ptr %2, align 8, !noundef !9     ; 5 uses
   %.not.i34 = icmp ugt i64 %.val32, %.val33
   br i1 %.not.i34, label %bb.q, label %bb.j
 
@@ -903,7 +913,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.bd, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
-  %.not5.i = icmp ult i64 %.val32, %3
+  %.not5.i = icmp ult i64 %.val32, %5
   br i1 %.not5.i, label %bb.m, label %.split.i
 
 bb.l:                                             ; preds = %bb.m, %.split.i, %bb.j
@@ -911,7 +921,7 @@ bb.l:                                             ; preds = %bb.m, %.split.i, %b
   br i1 %i.be, label %bb.p, label %bb.n
 
 .split.i:                                         ; preds = %bb.k
-  %i.bf = icmp eq i64 %.val32, %3
+  %i.bf = icmp eq i64 %.val32, %5
   br i1 %i.bf, label %bb.l, label %bb.q
 
 bb.m:                                             ; preds = %bb.k
@@ -921,11 +931,11 @@ bb.m:                                             ; preds = %bb.k
   br i1 %i.bi, label %bb.l, label %bb.q
 
 bb.n:                                             ; preds = %bb.l
-  %.not6.i = icmp ult i64 %.val33, %3
+  %.not6.i = icmp ult i64 %.val33, %5
   br i1 %.not6.i, label %bb.o, label %.split7.i
 
 .split7.i:                                        ; preds = %bb.n
-  %i.bj = icmp eq i64 %.val33, %3
+  %i.bj = icmp eq i64 %.val33, %5
   br i1 %i.bj, label %bb.p, label %bb.q
 
 bb.o:                                             ; preds = %bb.n
@@ -941,7 +951,7 @@ bb.p:                                             ; preds = %bb.o, %.split7.i, %
           to label %bb.s unwind label %.thread
 
 bb.q:                                             ; preds = %bb.o, %bb.m, %bb.i, %.split.i, %.split7.i
-  invoke void @_RNvNtCs4NRVxsYgnAr_4core3str16slice_error_fail(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.bc, i64 noundef %3, i64 noundef %.val32, i64 noundef %.val33, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #29
+  invoke void @_RNvNtCs4NRVxsYgnAr_4core3str16slice_error_fail(ptr noalias noundef nonnull readonly captures(address, read_provenance) %i.bc, i64 noundef %5, i64 noundef %.val32, i64 noundef %.val33, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @4) #29
           to label %bb.r unwind label %.thread
 
 bb.r:                                             ; preds = %bb.aq, %bb.x, %bb.q
@@ -1344,8 +1354,8 @@ _RNvMs4_NtCsjtLiwbyrj3U_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is
   br label %bb.k
 
 _RNvMs4_NtCsjtLiwbyrj3U_20unicode_segmentation8graphemeNtB5_14GraphemeCursor11is_boundary.exit.thread59.i.i.i: ; preds = %bb.g, %bb.ah, %.loopexit.i.i.i, %bb.ai, %bb.ac
-  %.sroa.14.0.ph.i.i = phi i64 [ undef, %bb.ah ], [ undef, %bb.ac ], [ %i.gq, %bb.ai ], [ 0, %.loopexit.i.i.i ], [ undef, %bb.g ]
-  %.sroa.8.0.ph.i.i = phi i64 [ 3, %bb.ah ], [ 2, %bb.ac ], [ 0, %bb.ai ], [ 0, %.loopexit.i.i.i ], [ 2, %bb.g ]
+  %.sroa.14.0.ph.i.i = phi i64 [ 0, %.loopexit.i.i.i ], [ undef, %bb.ac ], [ %i.gq, %bb.ai ], [ undef, %bb.ah ], [ undef, %bb.g ]
+  %.sroa.8.0.ph.i.i = phi i64 [ 0, %.loopexit.i.i.i ], [ 2, %bb.ac ], [ 0, %bb.ai ], [ 3, %bb.ah ], [ 2, %bb.g ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !1549
   store i64 %.sroa.8.0.ph.i.i, ptr %i.a, align 8, !noalias !1549
   %i.tg = getelementptr inbounds nuw i8, ptr %i.a, i64 8

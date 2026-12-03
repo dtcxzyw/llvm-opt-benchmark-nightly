@@ -204,6 +204,10 @@ bb.cs:                                            ; preds = %bb.n
   call fastcc void @_RNCNvMs_NtNtCsileJQcQObtj_7hir_def10expr_store6prettyNtB6_7Printer13print_expr_ins3_0Ba_(ptr noalias nofree noundef align 8 captures(address) dereferenceable(24) %i.am, ptr nonnull %i.qx, ptr nonnull %i.qw, i32 noundef %i.qz) #42
   %.pr = load i64, ptr %i.am, align 8
   %i.ra = icmp eq i64 %.pr, -1
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.am, i64 8
+  %.pre1143 = load ptr, ptr %.phi.trans.insert, align 8
+  %.phi.trans.insert1144 = getelementptr inbounds nuw i8, ptr %i.am, i64 16
+  %.pre1145 = load i64, ptr %.phi.trans.insert1144, align 8
   br label %bb.cu
 
 bb.ct:                                            ; preds = %bb.n
@@ -211,11 +215,9 @@ bb.ct:                                            ; preds = %bb.n
   br label %bb.cu
 
 bb.cu:                                            ; preds = %bb.ct, %bb.cs
+  %3 = phi i64 [ undef, %bb.ct ], [ %.pre1145, %bb.cs ]
+  %4 = phi ptr [ undef, %bb.ct ], [ %.pre1143, %bb.cs ]
   %.not993 = phi i1 [ true, %bb.ct ], [ %i.ra, %bb.cs ]
-  %3 = getelementptr inbounds nuw i8, ptr %i.am, i64 8
-  %4 = load ptr, ptr %3, align 8, !nonnull !9
-  %5 = getelementptr inbounds nuw i8, ptr %i.am, i64 16
-  %6 = load i64, ptr %5, align 8
   %i.rb = getelementptr inbounds nuw i8, ptr %i.br, i64 24
   %i.rc = load ptr, ptr %i.rb, align 8, !nonnull !9, !noundef !9
   %i.rd = getelementptr inbounds nuw i8, ptr %i.br, i64 32
@@ -325,7 +327,7 @@ bb.db:                                            ; preds = %.noexc
   call void @llvm.lifetime.start.p0(ptr nonnull %i.f), !noalias !2061
   store ptr %4, ptr %i.f, align 8, !noalias !2061, !captures !32
   %i.sy = getelementptr inbounds nuw i8, ptr %i.f, i64 8
-  store i64 %6, ptr %i.sy, align 8, !noalias !2061
+  store i64 %3, ptr %i.sy, align 8, !noalias !2061
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e), !noalias !2061
   store ptr %i.f, ptr %i.e, align 8, !noalias !2061
   %.sroa.48.0..sroa_idx.i1005 = getelementptr inbounds nuw i8, ptr %i.e, i64 8

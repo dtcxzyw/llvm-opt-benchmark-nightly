@@ -204,7 +204,7 @@ bb.a:
 ; Function Attrs: nonlazybind uwtable
 define void @_ZN14regex_automata3nfa8thompson8compiler8Compiler5c_cap17hf644a255ba82e980E(ptr dead_on_unwind noalias noundef writable sret([128 x i8]) align 8 captures(address) dereferenceable(128) %0, ptr noundef nonnull align 8 %1, i32 noundef %2, ptr noalias noundef readonly align 1 captures(address, read_provenance) %3, i64 %4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(48) %5) unnamed_addr #1 personality ptr @rust_eh_personality !guid !988 {
 bb.a:
-  %i.a = alloca [16 x i8], align 8                ; 6 uses
+  %i.a = alloca [16 x i8], align 8                ; 5 uses
   %i.b = alloca [128 x i8], align 8               ; 6 uses
   %i.c = alloca [128 x i8], align 8               ; 6 uses
   %i.d = alloca [128 x i8], align 8               ; 7 uses
@@ -228,13 +228,14 @@ bb.b:                                             ; preds = %bb.a, %bb.a, %bb.k
 bb.c:                                             ; preds = %bb.b
   %i.i = tail call { ptr, i64 } @"_ZN5alloc4sync22Arc$LT$$u5b$T$u5d$$GT$15copy_from_slice17h8e85c60c0688754cE"(ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %3, i64 noundef %4), !noalias !990 ; 2 uses
   %i.j = extractvalue { ptr, i64 } %i.i, 0        ; 2 uses
-  %i.k = extractvalue { ptr, i64 } %i.i, 1
+  %i.k = extractvalue { ptr, i64 } %i.i, 1        ; 2 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %i.j) ]
   %i.l = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 %i.k, ptr %i.l, align 8, !noalias !989
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
+  %6 = phi i64 [ %i.k, %bb.c ], [ undef, %bb.b ]
   %i.m = phi ptr [ %i.j, %bb.c ], [ null, %bb.b ] ; 4 uses
   store ptr %i.m, ptr %i.a, align 8, !noalias !989
   %i.n = getelementptr inbounds nuw i8, ptr %1, i64 40 ; 16 uses
@@ -268,9 +269,7 @@ bb.h:                                             ; preds = %bb.g
 bb.i:                                             ; preds = %bb.d
   store i64 -1, ptr %i.n, align 8, !noalias !991
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 48 ; 4 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %7 = load i64, ptr %6, align 8, !noalias !989
-  invoke void @_ZN14regex_automata3nfa8thompson7builder7Builder17add_capture_start17hdd1769dca4208a15E(ptr noalias noundef nonnull sret([128 x i8]) align 8 captures(address) dereferenceable(128) %i.f, ptr noalias noundef nonnull align 8 dereferenceable(112) %i.u, i32 noundef 0, i32 noundef %2, ptr noundef %i.m, i64 %7)
+  invoke void @_ZN14regex_automata3nfa8thompson7builder7Builder17add_capture_start17hdd1769dca4208a15E(ptr noalias noundef nonnull sret([128 x i8]) align 8 captures(address) dereferenceable(128) %i.f, ptr noalias noundef nonnull align 8 dereferenceable(112) %i.u, i32 noundef 0, i32 noundef %2, ptr noundef %i.m, i64 %6)
           to label %_ZN14regex_automata3nfa8thompson8compiler8Compiler17add_capture_start17h20c4cd9112ac4171E.exit unwind label %common.resume.sink.split
 
 common.resume.sink.split:                         ; preds = %"_ZN4core4cell16RefCell$LT$T$GT$10borrow_mut17ha95f14b7ad16dcbdE.exit.i65", %"_ZN4core4cell16RefCell$LT$T$GT$10borrow_mut17ha95f14b7ad16dcbdE.exit.i", %"_ZN4core4cell16RefCell$LT$T$GT$10borrow_mut17ha95f14b7ad16dcbdE.exit.i64", %bb.i

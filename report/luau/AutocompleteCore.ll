@@ -205,7 +205,7 @@ _ZNSt10shared_ptrIN4Luau5ScopeEEaSERKS2_.exit:    ; preds = %._crit_edge, %_ZNSt
   %i.jx = getelementptr inbounds nuw i8, ptr %.sroa.0436.0469, i64 8 ; 3 uses
   %i.jy = getelementptr inbounds nuw i8, ptr %.sroa.0436.0469, i64 24 ; 3 uses
   %.sroa.016.0.copyload = load i64, ptr %16, align 8, !tbaa !26 ; 3 uses
-  %.val144 = load ptr, ptr %i.jx, align 8, !tbaa !136
+  %.val144 = load ptr, ptr %i.jx, align 8, !tbaa !136 ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7)
   store i64 %.sroa.016.0.copyload, ptr %7, align 8
   %.not.i162 = icmp eq ptr %.val144, null
@@ -248,7 +248,7 @@ _ZNK4Luau8LocationeqERKS0_.exit.i:                ; preds = %bb.bi
 
 .thread:                                          ; preds = %_ZNK4Luau8LocationeqERKS0_.exit.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
-  br label %bb.bk
+  br label %.loopexit455
 
 _ZNK4Luau8LocationeqERKS0_.exit.thread.i:         ; preds = %_ZNK4Luau8LocationeqERKS0_.exit.i, %bb.bi
   %i.kx = invoke noundef zeroext i1 @_ZNK4Luau8Location14containsClosedERKNS_8PositionE(ptr noundef nonnull align 4 dereferenceable(16) %i.kj, ptr noundef nonnull align 4 dereferenceable(8) %7)
@@ -256,14 +256,18 @@ _ZNK4Luau8LocationeqERKS0_.exit.thread.i:         ; preds = %_ZNK4Luau8Locatione
 
 bb.bj:                                            ; preds = %_ZNK4Luau8LocationeqERKS0_.exit.thread.i
   call void @llvm.lifetime.end.p0(ptr nonnull %7)
-  br i1 %i.kx, label %_ZN4LuauL14isBeingDefinedERKSt6vectorIPNS_7AstNodeESaIS2_EERKNS_6SymbolE.exit, label %bb.bk
+  br i1 %i.kx, label %_ZN4LuauL14isBeingDefinedERKSt6vectorIPNS_7AstNodeESaIS2_EERKNS_6SymbolE.exit, label %._crit_edge507
 
-bb.bk:                                            ; preds = %.split, %.thread, %bb.bj
-  %.val145 = load ptr, ptr %3, align 8            ; 2 uses
-  %.val146.a = load ptr, ptr %i.b, align 8        ; 2 uses
-  %.val147.a = load ptr, ptr %i.jx, align 8, !tbaa !136 ; 2 uses
-  %.not.i163 = icmp eq ptr %.val147.a, null
-  %.not1217.i = icmp eq ptr %.val146.a, %.val145
+._crit_edge507:                                   ; preds = %bb.bj
+  %.val147.pre = load ptr, ptr %i.jx, align 8, !tbaa !136
+  br label %bb.bk
+
+bb.bk:                                            ; preds = %._crit_edge507, %.split
+  %.val147 = phi ptr [ %.val147.pre, %._crit_edge507 ], [ %.val144, %.split ] ; 2 uses
+  %.val146.a = load ptr, ptr %3, align 8          ; 2 uses
+  %.val147.a = load ptr, ptr %i.b, align 8        ; 2 uses
+  %.not.i163 = icmp eq ptr %.val147, null
+  %.not1217.i = icmp eq ptr %.val147.a, %.val146.a
   %or.cond.i = select i1 %.not.i163, i1 true, i1 %.not1217.i
   br i1 %or.cond.i, label %.loopexit455, label %.lr.ph19.i
 
@@ -272,7 +276,7 @@ bb.bk:                                            ; preds = %.split, %.thread, %
   br label %bb.bl
 
 bb.bl:                                            ; preds = %.thread.i, %.lr.ph19.i
-  %.sroa.04.018.i = phi ptr [ %.val146.a, %.lr.ph19.i ], [ %i.kz, %.thread.i ]
+  %.sroa.04.018.i = phi ptr [ %.val147.a, %.lr.ph19.i ], [ %i.kz, %.thread.i ]
   %i.kz = getelementptr inbounds i8, ptr %.sroa.04.018.i, i64 -8 ; 3 uses
   %i.la = load ptr, ptr %i.kz, align 8, !tbaa !144 ; 4 uses
   %i.lb = getelementptr inbounds nuw i8, ptr %i.la, i64 8
@@ -300,14 +304,14 @@ bb.bn:                                            ; preds = %.lr.ph.i
 .lr.ph.i:                                         ; preds = %bb.bm, %bb.bn
   %.016.i = phi ptr [ %i.lj, %bb.bn ], [ %i.lf, %bb.bm ] ; 2 uses
   %i.lk = load ptr, ptr %.016.i, align 8, !tbaa !160
-  %.not27.i = icmp eq ptr %.val147.a, %i.lk
+  %.not27.i = icmp eq ptr %.val147, %i.lk
   br i1 %.not27.i, label %_ZN4LuauL14isBeingDefinedERKSt6vectorIPNS_7AstNodeESaIS2_EERKNS_6SymbolE.exit, label %bb.bn
 
 .thread.i:                                        ; preds = %bb.bn, %bb.bm, %bb.bl
-  %.not12.i = icmp eq ptr %i.kz, %.val145
+  %.not12.i = icmp eq ptr %i.kz, %.val146.a
   br i1 %.not12.i, label %.loopexit455, label %bb.bl, !llvm.loop !594
 
-.loopexit455:                                     ; preds = %.thread.i, %bb.bk
+.loopexit455:                                     ; preds = %.thread.i, %.thread, %bb.bk
   call void @llvm.lifetime.start.p0(ptr nonnull %23) #26
   invoke void @_ZN4Luau8toStringB5cxx11ERKNS_6SymbolE(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %23, ptr noundef nonnull align 8 dereferenceable(16) %i.jx)
           to label %bb.bo unwind label %bb.cd

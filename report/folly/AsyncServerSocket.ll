@@ -205,7 +205,7 @@ bb.aj:                                            ; preds = %bb.ae, %.lr.ph131
 .preheader:                                       ; preds = %bb.ah, %bb.as
   %.sroa.076.0137 = phi ptr [ %i.cm, %bb.as ], [ %i.bk, %bb.ah ] ; 2 uses
   %i.bx = getelementptr inbounds nuw i8, ptr %.sroa.076.0137, i64 176 ; 3 uses
-  %i.by = load i32, ptr %i.bx, align 4, !tbaa !11738
+  %i.by = load i32, ptr %i.bx, align 4, !tbaa !11738 ; 2 uses
   %i.bz = icmp eq i32 %i.by, -1
   br i1 %i.bz, label %bb.as, label %bb.ak
 
@@ -236,14 +236,17 @@ bb.an:                                            ; preds = %bb.am
 
 _ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE23_M_add_ref_lock_nothrowEv.exit.i.i.i.i: ; preds = %bb.am
   store ptr null, ptr %i.q, align 8, !tbaa !11740, !alias.scope !12001
+  %.sroa.0.0.copyload.pre.pre = load i32, ptr %i.bx, align 8, !tbaa !11643
   br label %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit.thread
 
 _ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i: ; preds = %bb.an
   %i.ch = load atomic i32, ptr %i.cb monotonic, align 8, !noalias !12001
   %.not.i.i.i = icmp eq i32 %i.ch, 0
+  %.sroa.0.0.copyload.pre.pre149 = load i32, ptr %i.bx, align 8, !tbaa !11643 ; 3 uses
   br i1 %.not.i.i.i, label %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit.thread, label %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit
 
 _ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit.thread: ; preds = %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE23_M_add_ref_lock_nothrowEv.exit.i.i.i.i, %bb.ak
+  %.sroa.0.0.copyload.pre = phi i32 [ %.sroa.0.0.copyload.pre.pre149, %_ZNKSt14__shared_countILN9__gnu_cxx12_Lock_policyE2EE16_M_get_use_countEv.exit.i.i.i ], [ %.sroa.0.0.copyload.pre.pre, %_ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE23_M_add_ref_lock_nothrowEv.exit.i.i.i.i ], [ %i.by, %bb.ak ]
   store ptr null, ptr %8, align 8, !tbaa !11742, !alias.scope !12001
   br label %bb.aq
 
@@ -254,8 +257,7 @@ _ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit: ; preds = %_ZNKSt14__s
   br i1 %.not88, label %bb.aq, label %bb.ao
 
 bb.ao:                                            ; preds = %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit
-  %.sroa.05.0.copyload = load i32, ptr %i.bx, align 8, !tbaa !11643
-  %i.cj = invoke noundef i32 @_ZN5folly17ShutdownSocketSet5closeENS_13NetworkSocketE(ptr noundef nonnull align 8 dereferenceable(24) %i.ci, i32 %.sroa.05.0.copyload)
+  %i.cj = invoke noundef i32 @_ZN5folly17ShutdownSocketSet5closeENS_13NetworkSocketE(ptr noundef nonnull align 8 dereferenceable(24) %i.ci, i32 %.sroa.0.0.copyload.pre.pre149)
           to label %bb.ar unwind label %bb.ap     ; 0 uses
 
 bb.ap:                                            ; preds = %bb.aq, %bb.ao
@@ -266,7 +268,7 @@ bb.ap:                                            ; preds = %bb.aq, %bb.ao
   br label %bb.bh
 
 bb.aq:                                            ; preds = %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit.thread, %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit
-  %.sroa.0.0.copyload = load i32, ptr %i.bx, align 8, !tbaa !11643
+  %.sroa.0.0.copyload = phi i32 [ %.sroa.0.0.copyload.pre, %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit.thread ], [ %.sroa.0.0.copyload.pre.pre149, %_ZNKSt8weak_ptrIN5folly17ShutdownSocketSetEE4lockEv.exit ]
   %i.cl = invoke noundef i32 @_ZN5folly10closeNoIntENS_13NetworkSocketE(i32 %.sroa.0.0.copyload)
           to label %bb.ar unwind label %bb.ap     ; 0 uses
 

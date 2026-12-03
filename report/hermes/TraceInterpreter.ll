@@ -205,7 +205,7 @@ bb.gk:                                            ; preds = %bb.r
   %i.abu = getelementptr inbounds nuw i8, ptr %i.fv, i64 24
   %.sroa.0159.0.copyload = load i32, ptr %i.abu, align 8, !tbaa !320 ; 2 uses
   %.sroa.2161.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.fv, i64 32
-  %.sroa.2161.0.copyload = load i64, ptr %.sroa.2161.0..sroa_idx, align 8, !tbaa !164 ; 6 uses
+  %.sroa.2161.0.copyload = load i64, ptr %.sroa.2161.0..sroa_idx, align 8, !tbaa !164 ; 7 uses
   call void @llvm.experimental.noalias.scope.decl(metadata !997)
   switch i32 %.sroa.0159.0.copyload, label %bb.gp [
     i32 0, label %bb.gl
@@ -225,47 +225,49 @@ bb.gm:                                            ; preds = %bb.gk
 bb.gn:                                            ; preds = %bb.gk
   store i32 3, ptr %49, align 8, !tbaa !162, !alias.scope !997
   store i64 %.sroa.2161.0.copyload, ptr %i.br, align 8, !tbaa !164, !alias.scope !997
+  %153 = inttoptr i64 %.sroa.2161.0.copyload to ptr
   br label %_ZN8facebook6hermes7tracing16TraceInterpreter20traceValueToJSIValueENS1_10SynthTrace10TraceValueE.exit937.thread
 
 bb.go:                                            ; preds = %bb.gk
   %.sroa.6.8.extract.trunc.i925 = trunc i64 %.sroa.2161.0.copyload to i8
   store i32 2, ptr %49, align 8, !tbaa !162, !alias.scope !997
   store i8 %.sroa.6.8.extract.trunc.i925, ptr %i.br, align 8, !tbaa !164, !alias.scope !997
+  %.pre3038.pre = load ptr, ptr %i.br, align 8, !tbaa !164, !noalias !1000
   br label %_ZN8facebook6hermes7tracing16TraceInterpreter20traceValueToJSIValueENS1_10SynthTrace10TraceValueE.exit937.thread
 
 bb.gp:                                            ; preds = %bb.gk
   %.off.i.i926 = add i32 %.sroa.0159.0.copyload, -4
   %switch.i.i927 = icmp ult i32 %.off.i.i926, 5
   call void @llvm.assume(i1 %switch.i.i927)
-  %i.abv = load i64, ptr %i.v, align 8, !tbaa !313, !noalias !1000
+  %i.abv = load i64, ptr %i.v, align 8, !tbaa !313, !noalias !1001
   %.not.not.i.i.i.i928 = icmp eq i64 %i.abv, 0
   br i1 %.not.not.i.i.i.i928, label %.preheader2545, label %bb.gq
 
 .preheader2545:                                   ; preds = %bb.gp, %.preheader2545
   %.sroa.06.0.in.i.i.i.i934 = phi ptr [ %.sroa.06.0.i.i.i.i935, %.preheader2545 ], [ %i.x, %bb.gp ]
-  %.sroa.06.0.i.i.i.i935 = load ptr, ptr %.sroa.06.0.in.i.i.i.i934, align 8, !tbaa !195, !noalias !1000, !nonnull !159, !noundef !159 ; 3 uses
+  %.sroa.06.0.i.i.i.i935 = load ptr, ptr %.sroa.06.0.in.i.i.i.i934, align 8, !tbaa !195, !noalias !1001, !nonnull !159, !noundef !159 ; 3 uses
   %i.abw = getelementptr inbounds nuw i8, ptr %.sroa.06.0.i.i.i.i935, i64 8
-  %i.abx = load i64, ptr %i.abw, align 8, !tbaa !190, !noalias !1000
+  %i.abx = load i64, ptr %i.abw, align 8, !tbaa !190, !noalias !1001
   %i.aby = icmp eq i64 %.sroa.2161.0.copyload, %i.abx
   br i1 %i.aby, label %_ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm.exit.i932, label %.preheader2545, !llvm.loop !17
 
 bb.gq:                                            ; preds = %bb.gp
-  %i.abz = load i64, ptr %i.w, align 8, !tbaa !175, !noalias !1000 ; 2 uses
+  %i.abz = load i64, ptr %i.w, align 8, !tbaa !175, !noalias !1001 ; 2 uses
   %i.aca = urem i64 %.sroa.2161.0.copyload, %i.abz ; 2 uses
-  %i.acb = load ptr, ptr %i.t, align 8, !tbaa !174, !noalias !1000
+  %i.acb = load ptr, ptr %i.t, align 8, !tbaa !174, !noalias !1001
   %i.acc = getelementptr inbounds nuw [8 x i8], ptr %i.acb, i64 %i.aca
-  %i.acd = load ptr, ptr %i.acc, align 8, !tbaa !196, !noalias !1000, !nonnull !159, !noundef !159
-  %i.ace = load ptr, ptr %i.acd, align 8, !tbaa !195, !noalias !1000 ; 3 uses
+  %i.acd = load ptr, ptr %i.acc, align 8, !tbaa !196, !noalias !1001, !nonnull !159, !noundef !159
+  %i.ace = load ptr, ptr %i.acd, align 8, !tbaa !195, !noalias !1001 ; 3 uses
   %i.acf = getelementptr inbounds nuw i8, ptr %i.ace, i64 8
-  %i.acg = load i64, ptr %i.acf, align 8, !tbaa !190, !noalias !1000
+  %i.acg = load i64, ptr %i.acf, align 8, !tbaa !190, !noalias !1001
   %i.ach = icmp eq i64 %.sroa.2161.0.copyload, %i.acg
   br i1 %i.ach, label %_ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm.exit.i932, label %.lr.ph.i.i.i.i.i.i929
 
 .lr.ph.i.i.i.i.i.i929:                            ; preds = %bb.gq, %.lr.ph.i.i.i.i.i.i929
   %.020.i.i.i.i.i.i930 = phi ptr [ %i.aci, %.lr.ph.i.i.i.i.i.i929 ], [ %i.ace, %bb.gq ]
-  %i.aci = load ptr, ptr %.020.i.i.i.i.i.i930, align 8, !tbaa !195, !noalias !1000, !nonnull !159, !noundef !159 ; 3 uses
+  %i.aci = load ptr, ptr %.020.i.i.i.i.i.i930, align 8, !tbaa !195, !noalias !1001, !nonnull !159, !noundef !159 ; 3 uses
   %i.acj = getelementptr inbounds nuw i8, ptr %i.aci, i64 8
-  %i.ack = load i64, ptr %i.acj, align 8, !tbaa !190, !noalias !1000 ; 2 uses
+  %i.ack = load i64, ptr %i.acj, align 8, !tbaa !190, !noalias !1001 ; 2 uses
   %i.acl = urem i64 %i.ack, %i.abz
   %.not19.i.i.i.i.i.i931 = icmp eq i64 %i.acl, %i.aca
   call void @llvm.assume(i1 %.not19.i.i.i.i.i.i931)
@@ -274,14 +276,14 @@ bb.gq:                                            ; preds = %bb.gp
 
 _ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm.exit.i932: ; preds = %.lr.ph.i.i.i.i.i.i929, %.preheader2545, %bb.gq
   %.sroa.06.1.i.i.i.i933 = phi ptr [ %.sroa.06.0.i.i.i.i935, %.preheader2545 ], [ %i.ace, %bb.gq ], [ %i.aci, %.lr.ph.i.i.i.i.i.i929 ]
-  %i.acn = load ptr, ptr %0, align 8, !tbaa !301, !noalias !1000, !nonnull !159, !align !302
+  %i.acn = load ptr, ptr %0, align 8, !tbaa !301, !noalias !1001, !nonnull !159, !align !302
   %i.aco = getelementptr inbounds nuw i8, ptr %.sroa.06.1.i.i.i.i933, i64 16
   invoke void @_ZN8facebook3jsi5ValueC1ERNS0_7RuntimeERKS1_(ptr noundef nonnull align 8 dereferenceable(16) %49, ptr noundef nonnull align 8 dereferenceable(8) %i.acn, ptr noundef nonnull align 8 dereferenceable(16) %i.aco)
           to label %_ZN8facebook6hermes7tracing16TraceInterpreter20traceValueToJSIValueENS1_10SynthTrace10TraceValueE.exit937 unwind label %bb.gz
 
 _ZN8facebook6hermes7tracing16TraceInterpreter20traceValueToJSIValueENS1_10SynthTrace10TraceValueE.exit937.thread: ; preds = %bb.go, %bb.gn, %bb.gm, %bb.gl
+  %.pre3038 = phi ptr [ %.pre3038.pre, %bb.go ], [ %153, %bb.gn ], [ undef, %bb.gm ], [ undef, %bb.gl ]
   call void @llvm.lifetime.start.p0(ptr nonnull %50) #35
-  %.pre3038 = load ptr, ptr %i.br, align 8, !tbaa !164, !noalias !1001
   br label %bb.gt
 
 _ZN8facebook6hermes7tracing16TraceInterpreter20traceValueToJSIValueENS1_10SynthTrace10TraceValueE.exit937: ; preds = %_ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm.exit.i932
@@ -313,15 +315,15 @@ bb.gt:                                            ; preds = %_ZN8facebook6hermes
   %i.acy = phi ptr [ %.pre3038, %_ZN8facebook6hermes7tracing16TraceInterpreter20traceValueToJSIValueENS1_10SynthTrace10TraceValueE.exit937.thread ], [ %.pre3039, %_ZN8facebook6hermes7tracing16TraceInterpreter20traceValueToJSIValueENS1_10SynthTrace10TraceValueE.exit937 ]
   %i.acz = load ptr, ptr %0, align 8, !tbaa !301, !nonnull !159, !align !302 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %52) #35
-  call void @llvm.experimental.noalias.scope.decl(metadata !1001)
-  %i.ada = load ptr, ptr %i.acz, align 8, !tbaa !182, !noalias !1001
+  call void @llvm.experimental.noalias.scope.decl(metadata !1000)
+  %i.ada = load ptr, ptr %i.acz, align 8, !tbaa !182, !noalias !1000
   %i.adb = getelementptr inbounds nuw i8, ptr %i.ada, i64 128
-  %i.adc = load ptr, ptr %i.adb, align 8, !noalias !1001
+  %i.adc = load ptr, ptr %i.adb, align 8, !noalias !1000
   %i.add = invoke noundef ptr %i.adc(ptr noundef nonnull align 8 dereferenceable(8) %i.acz, ptr noundef %i.acy)
-          to label %bb.gu unwind label %bb.hb, !noalias !1001, !inline_history !727
+          to label %bb.gu unwind label %bb.hb, !noalias !1000, !inline_history !727
 
 bb.gu:                                            ; preds = %bb.gt
-  store ptr %i.add, ptr %52, align 8, !tbaa !185, !alias.scope !1001
+  store ptr %i.add, ptr %52, align 8, !tbaa !185, !alias.scope !1000
   %i.ade = load ptr, ptr %i.acz, align 8, !tbaa !182, !noalias !1004
   %i.adf = getelementptr inbounds nuw i8, ptr %i.ade, i64 176
   %i.adg = load ptr, ptr %i.adf, align 8, !noalias !1004
@@ -724,10 +726,10 @@ begin_hunk_1_@bcmp
 !714 = distinct !{!714, !713, !"_ZN8facebook3jsi5Value9undefinedEv: argument 0"}
 !715 = distinct !{!715, i1 true, !"_ZN8facebook3jsi5Value4nullEv"}
 !716 = distinct !{!716, !715, !"_ZN8facebook3jsi5Value4nullEv: argument 0"}
-!717 = distinct !{!717, i1 true, !"_ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm"}
-!718 = distinct !{!718, !717, !"_ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm: argument 0"}
-!719 = distinct !{!719, i1 true, !"_ZNKR8facebook3jsi5Value9getStringERNS0_7RuntimeE"}
-!720 = distinct !{!720, !719, !"_ZNKR8facebook3jsi5Value9getStringERNS0_7RuntimeE: argument 0"}
+!717 = distinct !{!717, i1 true, !"_ZNKR8facebook3jsi5Value9getStringERNS0_7RuntimeE"}
+!718 = distinct !{!718, !717, !"_ZNKR8facebook3jsi5Value9getStringERNS0_7RuntimeE: argument 0"}
+!719 = distinct !{!719, i1 true, !"_ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm"}
+!720 = distinct !{!720, !719, !"_ZN8facebook6hermes7tracing16TraceInterpreter17getJSIValueForUseEm: argument 0"}
 !721 = distinct !{!721, i1 true, !"_ZNKR8facebook3jsi5Value9getSymbolERNS0_7RuntimeE"}
 !722 = distinct !{!722, !721, !"_ZNKR8facebook3jsi5Value9getSymbolERNS0_7RuntimeE: argument 0"}
 !723 = distinct !{null}
@@ -1007,8 +1009,8 @@ begin_hunk_1_@bcmp
 !997 = !{!712}
 !998 = !{!714, !712}
 !999 = !{!716, !712}
-!1000 = !{!718, !712}
-!1001 = !{!720}
+!1000 = !{!718}
+!1001 = !{!720, !712}
 !1002 = !{!722}
 !1003 = !{!725}
 !1004 = !{!729}

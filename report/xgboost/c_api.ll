@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %_ZStlsISt11char_tra
 
 bb.j:                                             ; preds = %bb.i
   %i.y = getelementptr inbounds nuw i8, ptr %i.w, i64 64
-  %i.z = load ptr, ptr %i.y, align 8, !tbaa !61
+  %i.z = load ptr, ptr %i.y, align 8, !tbaa !61   ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %i.z, i64 16
   %i.ab = load i64, ptr %i.aa, align 8, !tbaa !70
   %i.ac = icmp eq i64 %i.ab, 6
@@ -225,6 +225,8 @@ _ZN4dmlc15LogMessageFatal6streamB5cxx11Ev.exit37: ; preds = %.critedge2
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit38: ; preds = %_ZN4dmlc15LogMessageFatal6streamB5cxx11Ev.exit37
   call void @_ZN4dmlc15LogMessageFatalD2Ev(ptr noundef nonnull align 1 dereferenceable(1) %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #19
+  %.phi.trans.insert80 = getelementptr inbounds nuw i8, ptr %i.w, i64 64
+  %.pre81 = load ptr, ptr %.phi.trans.insert80, align 8, !tbaa !61
   br label %bb.m
 
 bb.k:                                             ; preds = %_ZN4dmlc15LogMessageFatal6streamB5cxx11Ev.exit37, %.critedge2
@@ -238,10 +240,9 @@ bb.l:                                             ; preds = %bb.k
   br label %bb.ai
 
 bb.m:                                             ; preds = %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit38, %bb.j
+  %8 = phi ptr [ %.pre81, %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit38 ], [ %i.z, %bb.j ]
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
-  %8 = getelementptr inbounds nuw i8, ptr %i.w, i64 64
-  %9 = load ptr, ptr %8, align 8, !tbaa !61
-  %i.ah = call noundef ptr @_ZN7xgboost4CastIKNS_10JsonStringEKNS_5ValueEEEPT_PT0_(ptr noundef nonnull %9) ; 2 uses
+  %i.ah = call noundef ptr @_ZN7xgboost4CastIKNS_10JsonStringEKNS_5ValueEEEPT_PT0_(ptr noundef nonnull %8) ; 2 uses
   %i.ai = getelementptr inbounds nuw i8, ptr %i.ah, i64 24
   %i.aj = getelementptr inbounds nuw i8, ptr %4, i64 16 ; 7 uses
   store ptr %i.aj, ptr %4, align 8, !tbaa !54

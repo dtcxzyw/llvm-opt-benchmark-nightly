@@ -205,20 +205,22 @@ bb.g:                                             ; preds = %bb.d
   br i1 %i.av, label %.lr.ph, label %._crit_edge.loopexit, !llvm.loop !74
 
 ._crit_edge.loopexit:                             ; preds = %.lr.ph
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %.pre82 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !42
+  %.phi.trans.insert83 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %.pre84 = load i32, ptr %.phi.trans.insert83, align 4, !tbaa !42
   %.pre82.a = load i32, ptr %i.a, align 4, !tbaa !42
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.g
   %i.aw = phi i32 [ %.pre82.a, %._crit_edge.loopexit ], [ undef, %bb.g ] ; 2 uses
-  %4 = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %5 = load i32, ptr %4, align 4, !tbaa !42       ; 2 uses
-  %6 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  %7 = load i32, ptr %6, align 4, !tbaa !42       ; 2 uses
+  %4 = phi i32 [ %.pre84, %._crit_edge.loopexit ], [ undef, %bb.g ] ; 2 uses
+  %5 = phi i32 [ %.pre82, %._crit_edge.loopexit ], [ undef, %bb.g ] ; 2 uses
   %i.ax = and i32 %i.aw, 1
   %.not.i = icmp eq i32 %i.ax, 0                  ; 2 uses
-  %.071.i = select i1 %.not.i, i32 %7, i32 %5     ; 2 uses
+  %.071.i = select i1 %.not.i, i32 %4, i32 %5     ; 2 uses
   %.069.i = and i32 %i.aw, -2
-  %.168.i = select i1 %.not.i, i32 %5, i32 %7
+  %.168.i = select i1 %.not.i, i32 %5, i32 %4
   %i.ay = and i32 %.071.i, 1                      ; 2 uses
   %.172.i = and i32 %.071.i, -2
   %.2.i = xor i32 %i.ay, %.168.i

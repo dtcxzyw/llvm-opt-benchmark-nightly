@@ -204,7 +204,7 @@ bb.n:                                             ; preds = %bb.j, %bb.m
 .lr.ph:                                           ; preds = %bb.i, %bb.ae
   %.sroa.047.057 = phi ptr [ %.sroa.047.0, %bb.ae ], [ %.sroa.047.055, %bb.i ] ; 2 uses
   %i.v = getelementptr inbounds nuw i8, ptr %.sroa.047.057, i64 16 ; 3 uses
-  %i.w = load ptr, ptr %i.v, align 8, !tbaa !129
+  %i.w = load ptr, ptr %i.v, align 8, !tbaa !129  ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %i.w, i64 18
   %i.y = load i8, ptr %i.x, align 2, !tbaa !141, !range !49, !noundef !50
   %i.z = trunc nuw i8 %i.y to i1
@@ -264,10 +264,11 @@ bb.v:                                             ; preds = %bb.t
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #27
   call void @_ZN4absl12lts_2025051212log_internal10LogMessageD1Ev(ptr noundef nonnull align 8 dead_on_return(16) dereferenceable(16) %2) #29
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #27
+  %.pre = load ptr, ptr %i.v, align 8, !tbaa !129
   br label %.critedge42
 
 .critedge42:                                      ; preds = %bb.u, %bb.v
-  %3 = load ptr, ptr %i.v, align 8, !tbaa !129
+  %3 = phi ptr [ %i.w, %bb.u ], [ %.pre, %bb.v ]
   %i.al = getelementptr inbounds nuw i8, ptr %3, i64 8
   %i.am = load ptr, ptr %i.al, align 8, !tbaa !131 ; 2 uses
   %i.an = load ptr, ptr %i.am, align 8, !tbaa !66

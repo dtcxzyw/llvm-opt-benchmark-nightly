@@ -204,44 +204,47 @@ bb.a:
   %i.q = getelementptr inbounds nuw i8, ptr %i.p, i64 192 ; 2 uses
   %i.r = load ptr, ptr %i.q, align 8, !tbaa !96   ; 4 uses
   %i.s = getelementptr inbounds nuw i8, ptr %i.p, i64 200
-  %i.t = load ptr, ptr %i.s, align 8, !tbaa !97
+  %i.t = load ptr, ptr %i.s, align 8, !tbaa !97   ; 2 uses
   %i.u = icmp ult ptr %i.r, %i.t
   br i1 %i.u, label %bb.b, label %bb.c, !prof !83
 
 bb.b:                                             ; preds = %bb.a
-  %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 8
+  %i.v = getelementptr inbounds nuw i8, ptr %i.r, i64 8 ; 2 uses
   store ptr %i.v, ptr %i.q, align 8, !tbaa !96
   store i64 %i.n, ptr %i.r, align 8, !tbaa !81
   br label %_ZN6hermes2vm6HandleINS0_11HiddenClassEEC2ERNS0_15HandleRootOwnerEPS2_.exit
 
 bb.c:                                             ; preds = %bb.a
   %i.w = tail call noundef ptr @_ZN6hermes2vm7GCScope15_newChunkAndPHVENS0_11HermesValueE(ptr noundef nonnull align 8 dereferenceable(212) %i.p, i64 %i.n) #17
-  %.pre = load ptr, ptr %i.o, align 8, !tbaa !86
+  %.pre = load ptr, ptr %i.o, align 8, !tbaa !86  ; 3 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 192
+  %.pre114 = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !96
+  %.phi.trans.insert115 = getelementptr inbounds nuw i8, ptr %.pre, i64 200
+  %.pre116 = load ptr, ptr %.phi.trans.insert115, align 8, !tbaa !97
   br label %_ZN6hermes2vm6HandleINS0_11HiddenClassEEC2ERNS0_15HandleRootOwnerEPS2_.exit
 
 _ZN6hermes2vm6HandleINS0_11HiddenClassEEC2ERNS0_15HandleRootOwnerEPS2_.exit: ; preds = %bb.b, %bb.c
-  %i.x = phi ptr [ %i.p, %bb.b ], [ %.pre, %bb.c ] ; 3 uses
-  %.0.i.i.i.i.i.a = phi ptr [ %i.r, %bb.b ], [ %i.w, %bb.c ] ; 4 uses
+  %i.x = phi ptr [ %i.t, %bb.b ], [ %.pre116, %bb.c ]
+  %.0.i.i.i.i.i.a = phi ptr [ %i.v, %bb.b ], [ %.pre114, %bb.c ] ; 4 uses
+  %8 = phi ptr [ %i.p, %bb.b ], [ %.pre, %bb.c ]  ; 2 uses
+  %.0.i.i.i.i.i = phi ptr [ %i.r, %bb.b ], [ %i.w, %bb.c ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #17
-  %8 = getelementptr inbounds nuw i8, ptr %i.x, i64 192 ; 2 uses
-  %9 = load ptr, ptr %8, align 8, !tbaa !96       ; 4 uses
-  %10 = getelementptr inbounds nuw i8, ptr %i.x, i64 200
-  %11 = load ptr, ptr %10, align 8, !tbaa !97
-  %i.y = icmp ult ptr %9, %11
+  %i.y = icmp ult ptr %.0.i.i.i.i.i.a, %i.x
   br i1 %i.y, label %bb.d, label %bb.e, !prof !83
 
 bb.d:                                             ; preds = %_ZN6hermes2vm6HandleINS0_11HiddenClassEEC2ERNS0_15HandleRootOwnerEPS2_.exit
-  %i.z = getelementptr inbounds nuw i8, ptr %9, i64 8
-  store ptr %i.z, ptr %8, align 8, !tbaa !96
-  store i64 -281474976710656, ptr %9, align 8, !tbaa !81
+  %9 = getelementptr inbounds nuw i8, ptr %8, i64 192
+  %i.z = getelementptr inbounds nuw i8, ptr %.0.i.i.i.i.i.a, i64 8
+  store ptr %i.z, ptr %9, align 8, !tbaa !96
+  store i64 -281474976710656, ptr %.0.i.i.i.i.i.a, align 8, !tbaa !81
   br label %_ZN6hermes2vm13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEC2ERNS0_15HandleRootOwnerEPS4_.exit
 
 bb.e:                                             ; preds = %_ZN6hermes2vm6HandleINS0_11HiddenClassEEC2ERNS0_15HandleRootOwnerEPS2_.exit
-  %i.aa = tail call noundef ptr @_ZN6hermes2vm7GCScope15_newChunkAndPHVENS0_11HermesValueE(ptr noundef nonnull align 8 dereferenceable(212) %i.x, i64 -281474976710656) #17
+  %i.aa = tail call noundef ptr @_ZN6hermes2vm7GCScope15_newChunkAndPHVENS0_11HermesValueE(ptr noundef nonnull align 8 dereferenceable(212) %8, i64 -281474976710656) #17
   br label %_ZN6hermes2vm13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEC2ERNS0_15HandleRootOwnerEPS4_.exit
 
 _ZN6hermes2vm13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEC2ERNS0_15HandleRootOwnerEPS4_.exit: ; preds = %bb.d, %bb.e
-  %.0.i.i.i.i.i.i = phi ptr [ %9, %bb.d ], [ %i.aa, %bb.e ] ; 2 uses
+  %.0.i.i.i.i.i.i = phi ptr [ %.0.i.i.i.i.i.a, %bb.d ], [ %i.aa, %bb.e ] ; 2 uses
   store ptr %.0.i.i.i.i.i.i, ptr %7, align 8, !tbaa !355
   %.sroa.0.0.copyload.i.i34 = load i64, ptr %1, align 8, !tbaa !81 ; 3 uses
   %i.ab = and i64 %.sroa.0.0.copyload.i.i34, 281474976710655
@@ -264,7 +267,7 @@ bb.f:                                             ; preds = %_ZN6hermes2vm13Muta
   br i1 %or.cond99, label %bb.g, label %_ZNK6hermes2vm8JSObject16shouldCacheForInERNS0_7RuntimeE.exit.thread
 
 bb.g:                                             ; preds = %bb.f
-  %.sroa.0.0.copyload.i.i36 = load i64, ptr %.0.i.i.i.i.i.a, align 8, !tbaa !81
+  %.sroa.0.0.copyload.i.i36 = load i64, ptr %.0.i.i.i.i.i, align 8, !tbaa !81
   %i.an = and i64 %.sroa.0.0.copyload.i.i36, 281474976710655
   %i.ao = inttoptr i64 %i.an to ptr
   %i.ap = getelementptr inbounds nuw i8, ptr %i.ao, i64 44
@@ -459,7 +462,7 @@ _ZNK6hermes2vm18SegmentedArrayBaseINS0_11HermesValueEE4sizeERNS0_11PointerBaseE.
   br label %bb.cn
 
 bb.q:                                             ; preds = %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit.thread, %_ZN6hermes2vm12_GLOBAL__N_119matchesProtoClassesERNS0_7RuntimeENS0_6HandleINS0_8JSObjectEEENS4_INS0_18SegmentedArrayBaseINS0_11HermesValueEEEEE.exit
-  %.sroa.0.0.copyload.i.i40 = load i64, ptr %.0.i.i.i.i.i.a, align 8, !tbaa !81
+  %.sroa.0.0.copyload.i.i40 = load i64, ptr %.0.i.i.i.i.i, align 8, !tbaa !81
   %i.ec = and i64 %.sroa.0.0.copyload.i.i40, 281474976710655
   %i.ed = inttoptr i64 %i.ec to ptr
   %i.ee = getelementptr inbounds nuw i8, ptr %i.ed, i64 44 ; 3 uses
@@ -494,7 +497,7 @@ _ZN6hermes2vm11HiddenClass15clearForInCacheERNS0_7RuntimeE.exit: ; preds = %bb.q
 
 _ZNK6hermes2vm8JSObject16shouldCacheForInERNS0_7RuntimeE.exit.thread: ; preds = %_ZN6hermes2vm13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEC2ERNS0_15HandleRootOwnerEPS4_.exit, %bb.f, %bb.g, %_ZN6hermes2vm11HiddenClass15clearForInCacheERNS0_7RuntimeE.exit
   %.sroa.0.0.copyload.i.i42 = phi i64 [ %.sroa.0.0.copyload.i.i34, %_ZN6hermes2vm13MutableHandleINS0_18SegmentedArrayBaseINS0_11HermesValueEEEEC2ERNS0_15HandleRootOwnerEPS4_.exit ], [ %.sroa.0.0.copyload.i.i34, %bb.f ], [ %.sroa.0.0.copyload.i.i42.pre114, %bb.g ], [ %.sroa.0.0.copyload.i.i42.pre, %_ZN6hermes2vm11HiddenClass15clearForInCacheERNS0_7RuntimeE.exit ]
-  %.sroa.0.0.copyload.i.i41 = load i64, ptr %.0.i.i.i.i.i.a, align 8, !tbaa !81
+  %.sroa.0.0.copyload.i.i41 = load i64, ptr %.0.i.i.i.i.i, align 8, !tbaa !81
   %i.er = and i64 %.sroa.0.0.copyload.i.i41, 281474976710655
   %i.es = inttoptr i64 %i.er to ptr
   %i.et = getelementptr inbounds nuw i8, ptr %i.es, i64 12
@@ -897,7 +900,7 @@ bb.ck:                                            ; preds = %_ZN6hermes2vm12_GLO
   br i1 %or.cond, label %bb.cn, label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck
-  %.sroa.0.0.copyload.i.i76 = load i64, ptr %.0.i.i.i.i.i.a, align 8, !tbaa !81
+  %.sroa.0.0.copyload.i.i76 = load i64, ptr %.0.i.i.i.i.i, align 8, !tbaa !81
   %i.um = and i64 %.sroa.0.0.copyload.i.i76, 281474976710655
   %i.un = inttoptr i64 %i.um to ptr
   %.sroa.0.0.copyload.i.i.i77 = load i64, ptr %.sroa.0.0.copyload.pre116, align 8, !tbaa !81 ; 2 uses

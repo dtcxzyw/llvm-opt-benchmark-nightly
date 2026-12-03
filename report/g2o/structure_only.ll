@@ -205,13 +205,15 @@ bb.ak:                                            ; preds = %.loopexit234.thread
   br i1 %i.el, label %bb.am, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  %i.gj = load <2 x double>, ptr %i.bc, align 1, !tbaa !19 ; 2 uses
+  %i.gj = load <2 x double>, ptr %i.bc, align 1, !tbaa !19 ; 3 uses
   store <2 x double> %i.gj, ptr %8, align 16, !tbaa !19
-  %i.gk = extractelement <2 x double> %i.gj, i64 0
+  %10 = extractelement <2 x double> %i.gj, i64 0
+  %i.gk = extractelement <2 x double> %i.gj, i64 1
   br label %bb.am
 
 bb.am:                                            ; preds = %bb.al, %bb.ak
-  %i.gl = phi double [ %i.gk, %bb.al ], [ undef, %bb.ak ] ; 2 uses
+  %i.gl = phi double [ %i.gk, %bb.al ], [ undef, %bb.ak ]
+  %11 = phi double [ %10, %bb.al ], [ undef, %bb.ak ] ; 2 uses
   %i.gm = load i32, ptr %i.i, align 8, !tbaa !29  ; 3 uses
   %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %i.gm, 0 ; 2 uses
   br i1 %.not.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %bb.ao, label %bb.an
@@ -221,14 +223,15 @@ bb.an:                                            ; preds = %bb.am
   %i.go = getelementptr inbounds [8 x i8], ptr %8, i64 %i.gn ; 2 uses
   %i.gp = load double, ptr %i.go, align 8, !tbaa !101 ; 2 uses
   store double %i.gp, ptr %8, align 16, !tbaa !101
-  store double %i.gl, ptr %i.go, align 8, !tbaa !101
+  store double %11, ptr %i.go, align 8, !tbaa !101
+  %.pre340.pre = load double, ptr %i.o, align 8, !tbaa !101
   br label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an, %bb.am
-  %i.gq = phi double [ %i.gp, %bb.an ], [ %i.gl, %bb.am ]
+  %.pre340 = phi double [ %.pre340.pre, %bb.an ], [ %i.gl, %bb.am ] ; 2 uses
+  %i.gq = phi double [ %i.gp, %bb.an ], [ %11, %bb.am ]
   %i.gr = load i32, ptr %i.n, align 4, !tbaa !29  ; 3 uses
   %.not.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i = icmp eq i32 %i.gr, 1 ; 2 uses
-  %.pre340 = load double, ptr %i.o, align 8, !tbaa !101 ; 2 uses
   br i1 %.not.1.i.i.i.i.i.i.i.i.i.i.i.i.i.i.i, label %_ZN5Eigen6MatrixIdLi2ELi1ELi0ELi2ELi1EEaSINS_7ProductINS_14TranspositionsILi2ELi2EiEENS_3MapIS1_Li0ENS_6StrideILi0ELi0EEEEELi2EEEEERS1_RKNS_9DenseBaseIT_EE.exit.i.i.i.i.i.i.i, label %bb.ap
 
 bb.ap:                                            ; preds = %bb.ao

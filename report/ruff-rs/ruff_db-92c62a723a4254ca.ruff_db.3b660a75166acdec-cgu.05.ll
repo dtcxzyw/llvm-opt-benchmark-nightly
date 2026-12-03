@@ -205,14 +205,15 @@ bb.a:
 
 ._crit_edge.loopexit:                             ; preds = %_RNvMsF_NtCscdodAO9FK5_5alloc3vecINtB5_3VecRNtNtNtCs56aZGHL6Dc6_7ruff_db10diagnostic6render18ResolvedAnnotationE8push_mutBL_.exit
   %.pre = load ptr, ptr %i.as, align 8
+  %.pre681 = load i64, ptr %i.at, align 8
   %.pre681.a = load i64, ptr %i.au, align 8
   br label %._crit_edge
 
 ._crit_edge:                                      ; preds = %._crit_edge.loopexit, %bb.a
   %i.bg = phi i64 [ %.pre681.a, %._crit_edge.loopexit ], [ 0, %bb.a ] ; 3 uses
+  %3 = phi i64 [ %.pre681, %._crit_edge.loopexit ], [ undef, %bb.a ] ; 2 uses
   %i.bh = phi ptr [ %.pre, %._crit_edge.loopexit ], [ null, %bb.a ] ; 4 uses
   %.not = icmp ne ptr %i.bh, null                 ; 3 uses
-  %3 = load i64, ptr %i.at, align 8               ; 2 uses
   %.sroa.040.sroa.7.sroa.6.0 = select i1 %.not, i64 %3, i64 undef ; 2 uses
   %.sroa.040.sroa.0.0 = zext i1 %.not to i64      ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.aq)
@@ -615,11 +616,11 @@ _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtB4_6result6ResultNtNtCscdodAO9FK5_5
   %.pr.i = load i64, ptr %i.ah, align 8, !noalias !1731
   %.pr.fr.i = freeze i64 %.pr.i
   %i.vw = icmp eq i64 %.pr.fr.i, -1               ; 2 uses
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !1731
   %i.vx = getelementptr inbounds nuw i8, ptr %i.ah, i64 8
-  %i.vy = load ptr, ptr %i.vx, align 8, !noalias !1731, !nonnull !5
+  %i.vy = load ptr, ptr %i.vx, align 8, !noalias !1731
   %i.vz = getelementptr inbounds nuw i8, ptr %i.ah, i64 16
   %i.wa = load i64, ptr %i.vz, align 8, !noalias !1731
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.ag), !noalias !1731
   %spec.select.i44 = select i1 %i.vw, ptr null, ptr %i.vy
   br label %bb.kb
 

@@ -11,7 +11,7 @@ target triple = "x86_64-pc-linux-gnu"
 define range(i32 -1, 1) i32 @ossl_crypto_xts128gb_encrypt(ptr nofree noundef readonly captures(none) %0, ptr nofree noundef readonly captures(none) %1, ptr nofree noundef readonly captures(none) %2, ptr nofree noundef writeonly captures(none) %3, i64 noundef %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
   %6 = alloca %union.anon, align 16               ; 17 uses
-  %7 = alloca %union.anon, align 16               ; 41 uses
+  %7 = alloca %union.anon, align 16               ; 42 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #3
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #3
   %i.a = icmp ult i64 %4, 16
@@ -59,7 +59,7 @@ bb.c:                                             ; preds = %.lr.ph, %select.unf
   store i64 %i.u, ptr %.093108, align 1, !tbaa !27
   %i.v = load i64, ptr %i.i, align 8, !tbaa !25   ; 2 uses
   %i.w = load i64, ptr %i.j, align 8, !tbaa !25
-  %i.x = xor i64 %i.w, %i.v                       ; 2 uses
+  %i.x = xor i64 %i.w, %i.v                       ; 3 uses
   store i64 %i.x, ptr %i.j, align 8, !tbaa !25
   %i.y = getelementptr inbounds nuw i8, ptr %.093108, i64 8
   store i64 %i.x, ptr %i.y, align 1, !tbaa !27
@@ -99,6 +99,7 @@ select.unfold:                                    ; preds = %bb.e, %bb.d
   br i1 %i.ao, label %bb.c, label %select.unfold._crit_edge, !llvm.loop !8
 
 select.unfold._crit_edge:                         ; preds = %select.unfold, %bb.b
+  %8 = phi i64 [ undef, %bb.b ], [ %i.x, %select.unfold ]
   %i.ar = phi i64 [ undef, %bb.b ], [ %i.u, %select.unfold ]
   %.1.lcssa = phi i64 [ %spec.select, %bb.b ], [ %i.ab, %select.unfold ] ; 19 uses
   %.093.lcssa = phi ptr [ %3, %bb.b ], [ %i.aa, %select.unfold ] ; 15 uses
@@ -196,19 +197,21 @@ vec.epilog.middle.block230:                       ; preds = %vec.epilog.vector.b
   br i1 %exitcond128.not.1, label %._crit_edge116.loopexit, label %.lr.ph115, !llvm.loop !14
 
 ._crit_edge116.loopexit:                          ; preds = %.lr.ph115.prol.loopexit, %.lr.ph115, %vec.epilog.middle.block230
-  %.pre133.a = load i64, ptr %7, align 16, !tbaa !25
+  %.pre133 = load i64, ptr %7, align 16, !tbaa !25
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %.pre133.a = load i64, ptr %.phi.trans.insert, align 8, !tbaa !25
   br label %._crit_edge116
 
 ._crit_edge116:                                   ; preds = %._crit_edge116.loopexit, %.preheader
-  %i.bp = phi i64 [ %.pre133.a, %._crit_edge116.loopexit ], [ %i.ar, %.preheader ]
+  %9 = phi i64 [ %.pre133.a, %._crit_edge116.loopexit ], [ %8, %.preheader ]
+  %i.bp = phi i64 [ %.pre133, %._crit_edge116.loopexit ], [ %i.ar, %.preheader ]
   %i.bq = load i64, ptr %6, align 16, !tbaa !25
   %i.br = xor i64 %i.bp, %i.bq
   store i64 %i.br, ptr %7, align 16, !tbaa !25
   %i.bs = getelementptr inbounds nuw i8, ptr %6, i64 8
   %i.bt = load i64, ptr %i.bs, align 8, !tbaa !25
-  %i.bu = getelementptr inbounds nuw i8, ptr %7, i64 8 ; 2 uses
-  %8 = load i64, ptr %i.bu, align 8, !tbaa !25
-  %i.bv = xor i64 %8, %i.bt
+  %i.bu = getelementptr inbounds nuw i8, ptr %7, i64 8
+  %i.bv = xor i64 %9, %i.bt
   store i64 %i.bv, ptr %i.bu, align 8, !tbaa !25
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.bx = load ptr, ptr %i.bw, align 8, !tbaa !28

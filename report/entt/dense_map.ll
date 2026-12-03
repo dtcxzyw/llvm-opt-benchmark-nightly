@@ -205,7 +205,7 @@ bb.a:
   %45 = alloca %"class.testing::Message", align 8 ; 7 uses
   %46 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %47 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
-  %i.c = alloca i32, align 4                      ; 5 uses
+  %i.c = alloca i32, align 4                      ; 7 uses
   %48 = alloca %"class.testing::Message", align 8 ; 7 uses
   %49 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %50 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
@@ -223,7 +223,7 @@ bb.a:
   %61 = alloca %"class.testing::Message", align 8 ; 7 uses
   %62 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %63 = alloca %"class.testing::AssertionResult", align 8 ; 11 uses
-  %i.e = alloca i32, align 4                      ; 5 uses
+  %i.e = alloca i32, align 4                      ; 7 uses
   %64 = alloca %"class.testing::Message", align 8 ; 7 uses
   %65 = alloca %"class.testing::internal::AssertHelper", align 8 ; 7 uses
   %66 = alloca %"class.testing::AssertionResult", align 8 ; 10 uses
@@ -626,37 +626,39 @@ bb.gc:                                            ; preds = %bb.gd, %bb.gb
   %.07.in.i.i.i628 = phi ptr [ %i.rz, %bb.gb ], [ %i.sb, %bb.gd ]
   %.07.i.i.i629 = load i64, ptr %.07.in.i.i.i628, align 8, !tbaa !110 ; 2 uses
   %.not.i.i.i630 = icmp eq i64 %.07.i.i.i629, -1
-  br i1 %.not.i.i.i630, label %bb.ge, label %bb.gd
+  br i1 %.not.i.i.i630, label %_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631, label %bb.gd
 
 bb.gd:                                            ; preds = %bb.gc
-  %i.sb = getelementptr inbounds nuw [16 x i8], ptr %i.sa, i64 %.07.i.i.i629 ; 3 uses
+  %i.sb = getelementptr inbounds nuw [16 x i8], ptr %i.sa, i64 %.07.i.i.i629 ; 2 uses
   %i.sc = getelementptr inbounds nuw i8, ptr %i.sb, i64 8
   %i.sd = load i32, ptr %i.sc, align 4, !tbaa !111
   %i.se = icmp eq i32 %i.sd, 4
-  br i1 %i.se, label %_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631, label %bb.gc, !llvm.loop !3
+  br i1 %i.se, label %bb.ge, label %bb.gc, !llvm.loop !3
 
-bb.ge:                                            ; preds = %bb.gc
+bb.ge:                                            ; preds = %bb.gd
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #27
+  store i32 4, ptr %i.c, align 4, !tbaa !111
+  br label %bb.gf
+
+_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631: ; preds = %bb.gc
   %106 = load ptr, ptr %i.bd, align 8, !tbaa !106
   %107 = ptrtoint ptr %106 to i64
   %108 = ptrtoint ptr %i.sa to i64
   %109 = sub i64 %107, %108
-  %110 = getelementptr inbounds nuw i8, ptr %i.sa, i64 %109
-  br label %_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631
-
-_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631: ; preds = %bb.gd, %bb.ge
-  %.sroa.0.1.i.i.i634 = phi ptr [ %110, %bb.ge ], [ %i.sb, %bb.gd ]
-  %111 = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i.i634, i64 8 ; 2 uses
+  %110 = getelementptr inbounds nuw i8, ptr %i.sa, i64 %109 ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %110, i64 8
+  %i.sf = load i32, ptr %.phi.trans.insert, align 4, !tbaa !111, !noalias !790
+  %i.sg = icmp eq i32 %i.sf, 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #27
   store i32 4, ptr %i.c, align 4, !tbaa !111
-  %i.sf = load i32, ptr %111, align 4, !tbaa !111, !noalias !790
-  %i.sg = icmp eq i32 %i.sf, 4
   br i1 %i.sg, label %bb.gf, label %bb.gg
 
-bb.gf:                                            ; preds = %_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631
+bb.gf:                                            ; preds = %bb.ge, %_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631
   invoke void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %47)
           to label %_ZN7testing8internal8EqHelper7CompareIiiTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit unwind label %bb.gi
 
 bb.gg:                                            ; preds = %_ZN4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i631
+  %111 = getelementptr inbounds nuw i8, ptr %110, i64 8
   invoke void @_ZN7testing8internal18CmpHelperEQFailureIiiEENS_15AssertionResultEPKcS4_RKT_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %47, ptr noundef nonnull @.str.272, ptr noundef nonnull @.str.106, ptr noundef nonnull align 4 dereferenceable(4) %111, ptr noundef nonnull align 4 dereferenceable(4) %i.c)
           to label %_ZN7testing8internal8EqHelper7CompareIiiTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit unwind label %bb.gi
 
@@ -1059,37 +1061,39 @@ bb.ja:                                            ; preds = %bb.jb, %bb.iz
   %.07.in.i.i.i742 = phi ptr [ %i.zr, %bb.iz ], [ %i.zt, %bb.jb ]
   %.07.i.i.i743 = load i64, ptr %.07.in.i.i.i742, align 8, !tbaa !110 ; 2 uses
   %.not.i.i.i744 = icmp eq i64 %.07.i.i.i743, -1
-  br i1 %.not.i.i.i744, label %bb.jc, label %bb.jb
+  br i1 %.not.i.i.i744, label %_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745, label %bb.jb
 
 bb.jb:                                            ; preds = %bb.ja
-  %i.zt = getelementptr inbounds nuw [16 x i8], ptr %i.zs, i64 %.07.i.i.i743 ; 3 uses
+  %i.zt = getelementptr inbounds nuw [16 x i8], ptr %i.zs, i64 %.07.i.i.i743 ; 2 uses
   %i.zu = getelementptr inbounds nuw i8, ptr %i.zt, i64 8
   %i.zv = load i32, ptr %i.zu, align 4, !tbaa !111
   %i.zw = icmp eq i32 %i.zv, 4
-  br i1 %i.zw, label %_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745, label %bb.ja, !llvm.loop !1
+  br i1 %i.zw, label %bb.jc, label %bb.ja, !llvm.loop !1
 
-bb.jc:                                            ; preds = %bb.ja
+bb.jc:                                            ; preds = %bb.jb
+  call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #27
+  store i32 4, ptr %i.e, align 4, !tbaa !111
+  br label %bb.jd
+
+_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745: ; preds = %bb.ja
   %112 = load ptr, ptr %i.bd, align 8, !tbaa !106
   %113 = ptrtoint ptr %112 to i64
   %114 = ptrtoint ptr %i.zs to i64
   %115 = sub i64 %113, %114
-  %116 = getelementptr inbounds nuw i8, ptr %i.zs, i64 %115
-  br label %_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745
-
-_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745: ; preds = %bb.jb, %bb.jc
-  %.sroa.0.1.i.i.i748 = phi ptr [ %116, %bb.jc ], [ %i.zt, %bb.jb ]
-  %117 = getelementptr inbounds nuw i8, ptr %.sroa.0.1.i.i.i748, i64 8 ; 2 uses
+  %116 = getelementptr inbounds nuw i8, ptr %i.zs, i64 %115 ; 2 uses
+  %.phi.trans.insert927 = getelementptr inbounds nuw i8, ptr %116, i64 8
+  %i.zx = load i32, ptr %.phi.trans.insert927, align 4, !tbaa !111, !noalias !792
+  %i.zy = icmp eq i32 %i.zx, 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.e) #27
   store i32 4, ptr %i.e, align 4, !tbaa !111
-  %i.zx = load i32, ptr %117, align 4, !tbaa !111, !noalias !792
-  %i.zy = icmp eq i32 %i.zx, 4
   br i1 %i.zy, label %bb.jd, label %bb.je
 
-bb.jd:                                            ; preds = %_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745
+bb.jd:                                            ; preds = %bb.jc, %_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745
   invoke void @_ZN7testing16AssertionSuccessEv(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %63)
           to label %_ZN7testing8internal8EqHelper7CompareIiiTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit756 unwind label %bb.jg
 
 bb.je:                                            ; preds = %_ZNK4entt9dense_mapIiiSt8identityN4test20transparent_equal_toESaISt4pairIKiiEEE4findERS5_.exit.loopexit.i745
+  %117 = getelementptr inbounds nuw i8, ptr %116, i64 8
   invoke void @_ZN7testing8internal18CmpHelperEQFailureIiiEENS_15AssertionResultEPKcS4_RKT_RKT0_(ptr dead_on_unwind nonnull writable sret(%"class.testing::AssertionResult") align 8 %63, ptr noundef nonnull @.str.276, ptr noundef nonnull @.str.106, ptr noundef nonnull align 4 dereferenceable(4) %117, ptr noundef nonnull align 4 dereferenceable(4) %i.e)
           to label %_ZN7testing8internal8EqHelper7CompareIiiTnPNSt9enable_ifIXoontsr3std11is_integralIT_EE5valuentsr3std10is_pointerIT0_EE5valueEvE4typeELPv0EEENS_15AssertionResultEPKcSC_RKS4_RKS5_.exit756 unwind label %bb.jg
 

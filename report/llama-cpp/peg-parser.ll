@@ -205,7 +205,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit51: ; preds = %_ZN
 bb.h:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit45, %bb.b, %bb.a
   %i.at = load ptr, ptr %i.a, align 8, !tbaa !250, !nonnull !142, !align !143 ; 2 uses
   %i.au = getelementptr inbounds nuw i8, ptr %i.at, i64 64 ; 2 uses
-  %i.av = load i32, ptr %i.au, align 8, !tbaa !263
+  %i.av = load i32, ptr %i.au, align 8, !tbaa !263 ; 2 uses
   %i.aw = add nsw i32 %i.av, 1
   store i32 %i.aw, ptr %i.au, align 8, !tbaa !263
   %i.ax = getelementptr inbounds nuw i8, ptr %1, i64 16 ; 5 uses
@@ -608,17 +608,19 @@ _ZN23common_peg_parse_resultD2Ev.exit81:          ; preds = %.loopexit, %.loopex
 ._crit_edge:                                      ; preds = %bb.i
   store i64 %i.hg, ptr %i.bs, align 8
   store i64 %i.hf, ptr %i.bt, align 8
-  %.pre241 = load ptr, ptr %i.a, align 8, !tbaa !250
+  %.pre241 = load ptr, ptr %i.a, align 8, !tbaa !250 ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre241, i64 64
+  %.pre242 = load i32, ptr %.phi.trans.insert, align 8, !tbaa !263
+  %15 = add nsw i32 %.pre242, -1
   br label %bb.am
 
 bb.am:                                            ; preds = %._crit_edge, %bb.h
+  %16 = phi i32 [ %15, %._crit_edge ], [ %i.av, %bb.h ] ; 2 uses
   %i.hs = phi ptr [ %.pre241, %._crit_edge ], [ %i.at, %bb.h ] ; 2 uses
   %.lcssa = phi i32 [ %i.hh, %._crit_edge ], [ %.promoted, %bb.h ]
   %.027.lcssa = phi i64 [ %.128, %._crit_edge ], [ %i.ay, %bb.h ] ; 2 uses
   store i32 %.lcssa, ptr %0, align 8
-  %i.ht = getelementptr inbounds nuw i8, ptr %i.hs, i64 64 ; 2 uses
-  %15 = load i32, ptr %i.ht, align 8, !tbaa !263
-  %16 = add nsw i32 %15, -1                       ; 2 uses
+  %i.ht = getelementptr inbounds nuw i8, ptr %i.hs, i64 64
   store i32 %16, ptr %i.ht, align 8, !tbaa !263
   %i.hu = getelementptr inbounds nuw i8, ptr %i.hs, i64 32
   %i.hv = load i32, ptr %i.hu, align 8, !tbaa !257

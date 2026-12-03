@@ -205,14 +205,15 @@ _ZSt4copyIPKPN4llvm11InstructionEPS2_ET0_T_S7_S6_.exit30.i.thread.i.i.i: ; preds
 
 .sink.split.i.i.i.i:                              ; preds = %_ZSt4copyIPKPN4llvm11InstructionEPS2_ET0_T_S7_S6_.exit30.i.thread.i.i.i, %_ZSt4copyIPKPN4llvm11InstructionEPS2_ET0_T_S7_S6_.exit30.i.i.i.i
   store i32 %i.hn, ptr %i.bt, align 8, !tbaa !62
+  %.pre143 = load i8, ptr %i.by, align 8
+  %9 = and i8 %.pre143, -4
   br label %_ZN4llvm7GVNPass19DependencyBlockInfoC2ERKNS_12PHITransAddrEPNS_12MemoryAccessE.exit
 
 _ZN4llvm7GVNPass19DependencyBlockInfoC2ERKNS_12PHITransAddrEPNS_12MemoryAccessE.exit: ; preds = %bb.aq, %.sink.split.i.i.i.i
+  %10 = phi i8 [ 0, %bb.aq ], [ %9, %.sink.split.i.i.i.i ]
   store ptr %i.hm, ptr %i.bv, align 8, !tbaa !558
   store ptr %i.hm, ptr %i.bw, align 8, !tbaa !559
   store i8 0, ptr %i.bx, align 8, !tbaa !544
-  %9 = load i8, ptr %i.by, align 8
-  %10 = and i8 %9, -4
   store i8 %10, ptr %i.by, align 8
   %i.hu = load i32, ptr %i.bf, align 8, !tbaa !62 ; 2 uses
   %i.hv = load i32, ptr %i.bg, align 4, !tbaa !63

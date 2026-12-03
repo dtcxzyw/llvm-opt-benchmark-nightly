@@ -204,10 +204,8 @@ bb.az:                                            ; preds = %bb.ay
 bb.ba:                                            ; preds = %bb.az
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #20
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(74) %18, ptr noundef align 8 dereferenceable(72) @constinit, i64 72, i1 false)
-  %i.cx = getelementptr inbounds nuw i8, ptr %18, i64 72 ; 2 uses
-  %28 = load i16, ptr %i.cx, align 8
-  %29 = and i16 %28, -1024
-  store i16 %29, ptr %i.cx, align 8
+  %i.cx = getelementptr inbounds nuw i8, ptr %18, i64 72
+  store i16 0, ptr %i.cx, align 8
   invoke void @_ZNK12QPainterPath13toFillPolygonERK10QTransform(ptr dead_on_unwind nonnull writable sret(%class.QPolygonF) align 8 %16, ptr noundef nonnull align 8 dereferenceable_or_null(8) %17, ptr noundef nonnull align 8 dereferenceable(74) %18)
           to label %bb.bb unwind label %bb.bg
 
@@ -610,10 +608,8 @@ bb.a:
   %6 = alloca %class.QLineF, align 8              ; 19 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #20
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(74) %1, ptr noundef align 8 dereferenceable(72) @constinit, i64 72, i1 false)
-  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 72 ; 2 uses
-  %7 = load i16, ptr %i.a, align 8
-  %8 = and i16 %7, -1024
-  store i16 %8, ptr %i.a, align 8
+  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 72
+  store i16 0, ptr %i.a, align 8
   %i.b = getelementptr i8, ptr %0, i64 56         ; 6 uses
   %i.c = load ptr, ptr %i.b, align 8              ; 3 uses
   %i.d = getelementptr i8, ptr %i.c, i64 72

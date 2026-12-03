@@ -204,38 +204,37 @@ bb.aj:                                            ; preds = %._crit_edge.i, %bb.
   br label %.loopexit.split-lp.i
 
 bb.ak:                                            ; preds = %.thread82.i, %.lr.ph.i33
-  %i.ii = phi i8 [ %i.hv, %.lr.ph.i33 ], [ %i.pq, %.thread82.i ] ; 2 uses
+  %i.ii = phi i8 [ %i.hv, %.lr.ph.i33 ], [ %i.pq, %.thread82.i ] ; 3 uses
   %i.ij = phi ptr [ %i.hr, %.lr.ph.i33 ], [ %i.ps, %.thread82.i ] ; 3 uses
-  %i.ik = phi i8 [ %i.ht, %.lr.ph.i33 ], [ %i.pr, %.thread82.i ] ; 2 uses
+  %i.ik = phi i8 [ %i.ht, %.lr.ph.i33 ], [ %i.pr, %.thread82.i ] ; 3 uses
   %i.il = getelementptr inbounds nuw i8, ptr %i.ij, i64 932
   %i.im = load i32, ptr %i.il, align 4, !tbaa !142
   %i.in = icmp ugt i8 %i.ii, %i.ik
   br i1 %i.in, label %.split.i.i, label %.thread.i
 
 .split.i.i:                                       ; preds = %bb.ak, %.thread30.i.i
-  %i.io = phi ptr [ %.pre.i.i, %.thread30.i.i ], [ %i.ij, %bb.ak ] ; 4 uses
+  %.promoted.i.i.i = phi i8 [ %.promoted.i.pre.i.i, %.thread30.i.i ], [ %i.ik, %bb.ak ] ; 2 uses
+  %12 = phi i8 [ %.pre54.i.i, %.thread30.i.i ], [ %i.ii, %bb.ak ] ; 2 uses
+  %i.io = phi ptr [ %.pre.i.i, %.thread30.i.i ], [ %i.ij, %bb.ak ] ; 3 uses
   %.sroa.4.0.i.i = phi i64 [ %i.pb, %.thread30.i.i ], [ %i.hn, %bb.ak ] ; 7 uses
   %.sroa.0.0.i.i = phi ptr [ %i.pc, %.thread30.i.i ], [ %.sroa.067.2.i, %bb.ak ] ; 4 uses
   %.08.i.i = phi i64 [ %i.oz, %.thread30.i.i ], [ 0, %bb.ak ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #16
   store i64 0, ptr %i.a, align 8, !tbaa !135
-  %12 = getelementptr inbounds nuw i8, ptr %i.io, i64 928 ; 2 uses
-  %i.ip = getelementptr inbounds nuw i8, ptr %i.io, i64 304
-  %i.iq = getelementptr inbounds nuw i8, ptr %i.io, i64 640
-  %13 = load i8, ptr %i.iq, align 8, !tbaa !139   ; 2 uses
-  %.promoted.i.i.i = load i8, ptr %12, align 8, !tbaa !141 ; 2 uses
-  %i.ir = icmp ugt i8 %13, %.promoted.i.i.i
+  %i.ip = getelementptr inbounds nuw i8, ptr %i.io, i64 928
+  %i.iq = getelementptr inbounds nuw i8, ptr %i.io, i64 304
+  %i.ir = icmp ugt i8 %12, %.promoted.i.i.i
   br i1 %i.ir, label %_ZN4bssl13InplaceVectorINS_19DTLSOutgoingMessageELm7EEixEm.exit.lr.ph.i.i.i, label %_ZN4bsslL16seal_next_recordEP6ssl_stNS_4SpanIhEEPm.exit.thread.i.i
 
 _ZN4bssl13InplaceVectorINS_19DTLSOutgoingMessageELm7EEixEm.exit.lr.ph.i.i.i: ; preds = %.split.i.i
   %i.is = getelementptr inbounds nuw i8, ptr %i.io, i64 932
   %i.it = zext i8 %.promoted.i.i.i to i64
-  %wide.trip.count.i.i.i = zext i8 %13 to i64
+  %wide.trip.count.i.i.i = zext i8 %12 to i64
   br label %_ZN4bssl13InplaceVectorINS_19DTLSOutgoingMessageELm7EEixEm.exit.i.i.i
 
 _ZN4bssl13InplaceVectorINS_19DTLSOutgoingMessageELm7EEixEm.exit.i.i.i: ; preds = %bb.al, %_ZN4bssl13InplaceVectorINS_19DTLSOutgoingMessageELm7EEixEm.exit.lr.ph.i.i.i
   %indvars.iv.i.i.i = phi i64 [ %i.it, %_ZN4bssl13InplaceVectorINS_19DTLSOutgoingMessageELm7EEixEm.exit.lr.ph.i.i.i ], [ %indvars.iv.next.i.i.i, %bb.al ] ; 2 uses
-  %i.iu = getelementptr inbounds nuw [48 x i8], ptr %i.ip, i64 %indvars.iv.i.i.i ; 4 uses
+  %i.iu = getelementptr inbounds nuw [48 x i8], ptr %i.iq, i64 %indvars.iv.i.i.i ; 4 uses
   %i.iv = getelementptr inbounds nuw i8, ptr %i.iu, i64 18
   %i.iw = load i8, ptr %i.iv, align 2, !tbaa !149, !range !150, !noundef !151
   %i.ix = trunc nuw i8 %i.iw to i1
@@ -249,7 +248,7 @@ bb.al:                                            ; preds = %_ZN4bssl13InplaceVe
   store i32 0, ptr %i.is, align 4, !tbaa !142
   %indvars.iv.next.i.i.i = add nuw nsw i64 %indvars.iv.i.i.i, 1 ; 3 uses
   %i.jb = trunc nuw i64 %indvars.iv.next.i.i.i to i8
-  store i8 %i.jb, ptr %12, align 8, !tbaa !141
+  store i8 %i.jb, ptr %i.ip, align 8, !tbaa !141
   %exitcond.not.i.i.i = icmp eq i64 %indvars.iv.next.i.i.i, %wide.trip.count.i.i.i
   br i1 %exitcond.not.i.i.i, label %_ZN4bsslL16seal_next_recordEP6ssl_stNS_4SpanIhEEPm.exit.thread.i.i, label %_ZN4bssl13InplaceVectorINS_19DTLSOutgoingMessageELm7EEixEm.exit.i.i.i, !llvm.loop !195
 
@@ -652,7 +651,11 @@ bb.bv:                                            ; preds = %_ZN4bsslL16seal_nex
   %i.pb = sub nuw nsw i64 %.sroa.4.0.i.i, %i.ox
   %i.pc = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 %i.ox
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #16
-  %.pre.i.i = load ptr, ptr %i.f, align 8, !tbaa !76
+  %.pre.i.i = load ptr, ptr %i.f, align 8, !tbaa !76 ; 3 uses
+  %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %.pre.i.i, i64 640
+  %.pre54.i.i = load i8, ptr %.phi.trans.insert.i.i, align 8, !tbaa !139
+  %.phi.trans.insert55.i.i = getelementptr inbounds nuw i8, ptr %.pre.i.i, i64 928
+  %.promoted.i.pre.i.i = load i8, ptr %.phi.trans.insert55.i.i, align 8, !tbaa !141
   br label %.split.i.i, !llvm.loop !198
 
 _ZN4bsslL16seal_next_packetEP6ssl_stNS_4SpanIhEEPm.exit.i: ; preds = %_ZN4bsslL16seal_next_recordEP6ssl_stNS_4SpanIhEEPm.exit.i.i

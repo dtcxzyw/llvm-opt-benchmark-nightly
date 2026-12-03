@@ -82,7 +82,7 @@ _ZNSt6vectorIN2v88internal8compiler4EdgeESaIS3_EE9push_backERKS3_.exit.preheader
   br i1 %i.q, label %bb.b, label %bb.k
 
 bb.b:                                             ; preds = %.lr.ph
-  %i.r = load i32, ptr %i.g, align 8              ; 2 uses
+  %i.r = load i32, ptr %i.g, align 8              ; 4 uses
   %i.s = lshr i32 %i.r, 1
   %i.t = zext nneg i32 %i.s to i64
   %i.u = getelementptr inbounds nuw [24 x i8], ptr %i.j, i64 %i.t ; 3 uses
@@ -113,10 +113,14 @@ _ZNK2v88internal8compiler4Edge4fromEv.exit24:     ; preds = %_ZNK2v88internal8co
   %i.af = phi ptr [ %i.ae, %bb.c ], [ %i.u, %_ZNK2v88internal8compiler4Edge4fromEv.exit ]
   store ptr %i.af, ptr %2, align 8
   %i.ag = call noundef zeroext i1 @_ZNK2v88internal8compiler4Node8UseEdges5emptyEv(ptr noundef nonnull align 8 dereferenceable(8) %2) #9
-  br i1 %i.ag, label %.critedge, label %bb.d
+  br i1 %i.ag, label %.critedge, label %_ZNK2v88internal8compiler4Edge4fromEv.exit24._crit_edge
 
-bb.d:                                             ; preds = %_ZNK2v88internal8compiler4Edge4fromEv.exit.thread, %_ZNK2v88internal8compiler4Edge4fromEv.exit24, %_ZNK2v88internal8compiler4Edge4fromEv.exit
-  %3 = load i32, ptr %i.g, align 8                ; 2 uses
+_ZNK2v88internal8compiler4Edge4fromEv.exit24._crit_edge: ; preds = %_ZNK2v88internal8compiler4Edge4fromEv.exit24
+  %.pre = load i32, ptr %i.g, align 8
+  br label %bb.d
+
+bb.d:                                             ; preds = %_ZNK2v88internal8compiler4Edge4fromEv.exit24._crit_edge, %_ZNK2v88internal8compiler4Edge4fromEv.exit.thread, %_ZNK2v88internal8compiler4Edge4fromEv.exit
+  %3 = phi i32 [ %.pre, %_ZNK2v88internal8compiler4Edge4fromEv.exit24._crit_edge ], [ %i.r, %_ZNK2v88internal8compiler4Edge4fromEv.exit.thread ], [ %i.r, %_ZNK2v88internal8compiler4Edge4fromEv.exit ] ; 2 uses
   %i.ah = icmp ult i32 %3, 2
   br i1 %i.ah, label %bb.e, label %.critedge3
 

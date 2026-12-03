@@ -205,9 +205,9 @@ bb.b:                                             ; preds = %.lr.ph631, %"_ZN4co
   call void @llvm.lifetime.start.p0(ptr nonnull %i.l)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.m)
   store ptr %.sroa.0214.0628, ptr %i.m, align 8, !noalias !1163
-  %i.aw = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 64 ; 2 uses
-  %i.ax = load i64, ptr %i.aw, align 8, !alias.scope !1162, !noundef !14
-  %i.ay = icmp eq i64 %i.ax, 0
+  %i.aw = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 64
+  %i.ax = load i64, ptr %i.aw, align 8, !alias.scope !1162, !noundef !14 ; 2 uses
+  %i.ay = icmp eq i64 %i.ax, 0                    ; 2 uses
   br i1 %i.ay, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
@@ -227,7 +227,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.b
   %i.az = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 16
-  %i.ba = load i64, ptr %i.az, align 8, !alias.scope !1162, !noundef !14
+  %i.ba = load i64, ptr %i.az, align 8, !alias.scope !1162, !noundef !14 ; 2 uses
   %i.bb = icmp eq i64 %i.ba, 0
   br i1 %i.bb, label %bb.e, label %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit.thread
 
@@ -261,7 +261,12 @@ _ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit: ; preds =
   call void @llvm.lifetime.end.p0(ptr nonnull %i.l)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m)
   %.not219 = icmp eq i64 %.sroa.0.0.copyload335, -9223372036854775804
-  br i1 %.not219, label %bb.h, label %bb.g
+  br i1 %.not219, label %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit._crit_edge, label %bb.g
+
+_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit._crit_edge: ; preds = %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 16
+  %.pre = load i64, ptr %.phi.trans.insert, align 8
+  br label %bb.h
 
 ._crit_edge632:                                   ; preds = %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h7c42ccfc1fff1c35E.exit299", %bb.a
   store i64 -9223372036854775804, ptr %0, align 8
@@ -277,12 +282,11 @@ bb.g:                                             ; preds = %_ZN10prometheus7enc
   store i64 %.sroa.0.0.copyload335, ptr %0, align 8
   br label %bb.f
 
-bb.h:                                             ; preds = %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit, %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit.thread
+bb.h:                                             ; preds = %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit._crit_edge, %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit.thread
+  %6 = phi i64 [ %.pre, %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit._crit_edge ], [ %i.ba, %_ZN10prometheus7encoder19check_metric_family17h388340774493b169E.exit.thread ] ; 11 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6)
   %i.bc = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 8
   %i.bd = load ptr, ptr %i.bc, align 8, !nonnull !14, !noundef !14 ; 11 uses
-  %6 = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 16
-  %7 = load i64, ptr %6, align 8, !noundef !14    ; 11 uses
   %i.be = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 32
   %i.bf = load ptr, ptr %i.be, align 8, !nonnull !14, !noundef !14
   %i.bg = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 40
@@ -328,7 +332,7 @@ bb.k:                                             ; preds = %bb.i
   br label %bb.f
 
 bb.l:                                             ; preds = %bb.i
-  %i.bm = call noundef ptr %i.an(ptr noundef nonnull align 1 %4, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7) ; 2 uses
+  %i.bm = call noundef ptr %i.an(ptr noundef nonnull align 1 %4, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6) ; 2 uses
   %.not223 = icmp eq ptr %i.bm, null
   br i1 %.not223, label %bb.n, label %bb.m
 
@@ -458,7 +462,7 @@ bb.ae:                                            ; preds = %bb.ad
   br label %"_ZN4core3ptr42drop_in_place$LT$alloc..string..String$GT$17h7c42ccfc1fff1c35E.exit328"
 
 bb.af:                                            ; preds = %bb.ad
-  %i.bz = invoke noundef ptr %i.an(ptr noundef nonnull align 1 %4, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7)
+  %i.bz = invoke noundef ptr %i.an(ptr noundef nonnull align 1 %4, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6)
           to label %bb.ag unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.ag:                                            ; preds = %bb.af
@@ -518,11 +522,9 @@ bb.aq:                                            ; preds = %bb.ap
 bb.ar:                                            ; preds = %bb.ap
   %i.cf = getelementptr inbounds nuw i8, ptr %.sroa.0214.0628, i64 56
   %i.cg = load ptr, ptr %i.cf, align 8, !nonnull !14, !noundef !14 ; 3 uses
-  %8 = load i64, ptr %i.aw, align 8, !noundef !14 ; 2 uses
-  %.idx633 = mul nuw nsw i64 %8, 136
+  %.idx633 = mul nuw nsw i64 %i.ax, 136
   %i.ch = getelementptr inbounds nuw i8, ptr %i.cg, i64 %.idx633
-  %9 = icmp eq i64 %8, 0
-  br i1 %9, label %._crit_edge625, label %.lr.ph624.preheader
+  br i1 %i.ay, label %._crit_edge625, label %.lr.ph624.preheader
 
 .lr.ph624.preheader:                              ; preds = %bb.ar
   %.sroa.0215.1620 = getelementptr inbounds nuw i8, ptr %i.cg, i64 136
@@ -567,7 +569,7 @@ bb.at:                                            ; preds = %.lr.ph624
   store ptr null, ptr %i.ad, align 8
   %i.cl = getelementptr inbounds nuw i8, ptr %.sroa.0215.0621, i64 112
   %i.cm = load double, ptr %i.cl, align 8, !noundef !14
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.ae, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef readonly align 1 captures(address, read_provenance) null, i64 undef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.ad, double noundef %i.cm)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.ae, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef readonly align 1 captures(address, read_provenance) null, i64 undef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.ad, double noundef %i.cm)
           to label %bb.ay unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.au:                                            ; preds = %.lr.ph624
@@ -576,7 +578,7 @@ bb.au:                                            ; preds = %.lr.ph624
   store ptr null, ptr %i.ab, align 8
   %i.cn = getelementptr inbounds nuw i8, ptr %.sroa.0215.0621, i64 104
   %i.co = load double, ptr %i.cn, align 8, !noundef !14
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.ac, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef readonly align 1 captures(address, read_provenance) null, i64 undef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.ab, double noundef %i.co)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.ac, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef readonly align 1 captures(address, read_provenance) null, i64 undef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.ab, double noundef %i.co)
           to label %bb.bc unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.av:                                            ; preds = %.lr.ph624
@@ -702,7 +704,7 @@ bb.bh:                                            ; preds = %bb.bg
   store ptr null, ptr %i.o, align 8
   %i.dh = getelementptr inbounds nuw i8, ptr %.sroa.0215.0621, i64 56
   %i.di = load double, ptr %i.dh, align 8, !noundef !14
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.q, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @79, i64 4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.o, double noundef %i.di)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.q, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @79, i64 4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.o, double noundef %i.di)
           to label %bb.bi unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.bi:                                            ; preds = %._crit_edge618
@@ -724,7 +726,7 @@ bb.bk:                                            ; preds = %bb.bi
   %i.dk = getelementptr inbounds nuw i8, ptr %.sroa.0215.0621, i64 48
   %i.dl = load i64, ptr %i.dk, align 8, !noundef !14
   %i.dm = uitofp i64 %i.dl to double
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.p, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @80, i64 6, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.o, double noundef %i.dm)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.p, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @80, i64 6, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.o, double noundef %i.dm)
           to label %bb.bl unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.bl:                                            ; preds = %bb.bk
@@ -756,7 +758,7 @@ bb.bo:                                            ; preds = %bb.bg
   store i64 %.sroa.11350.0.copyload, ptr %.sroa.6101.0..sroa_idx, align 8
   %i.do = getelementptr inbounds nuw i8, ptr %.sroa.0217.0614, i64 8
   %i.dp = load double, ptr %i.do, align 8, !noundef !14
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.t, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef readonly align 1 captures(address, read_provenance) null, i64 undef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.s, double noundef %i.dp)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.t, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef readonly align 1 captures(address, read_provenance) null, i64 undef, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.s, double noundef %i.dp)
           to label %bb.br unwind label %bb.bp
 
 bb.bp:                                            ; preds = %bb.bo
@@ -869,7 +871,7 @@ bb.bz:                                            ; preds = %bb.by
   %i.ea = getelementptr inbounds nuw i8, ptr %.sroa.0215.0621, i64 88
   %i.eb = load i64, ptr %i.ea, align 8, !noundef !14
   %i.ec = uitofp i64 %i.eb to double
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.x, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @85, i64 7, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.w, double noundef %i.ec)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.x, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @85, i64 7, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.w, double noundef %i.ec)
           to label %bb.cb unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ca:                                            ; preds = %bb.cd, %._crit_edge
@@ -877,7 +879,7 @@ bb.ca:                                            ; preds = %bb.cd, %._crit_edge
   store ptr null, ptr %i.n, align 8
   %i.ed = getelementptr inbounds nuw i8, ptr %.sroa.0215.0621, i64 96
   %i.ee = load double, ptr %i.ed, align 8, !noundef !14
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.v, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @79, i64 4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.n, double noundef %i.ee)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.v, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @79, i64 4, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.n, double noundef %i.ee)
           to label %bb.ce unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.cb:                                            ; preds = %.critedge
@@ -917,7 +919,7 @@ bb.cg:                                            ; preds = %bb.ce
   %i.eh = getelementptr inbounds nuw i8, ptr %.sroa.0215.0621, i64 88
   %i.ei = load i64, ptr %i.eh, align 8, !noundef !14
   %i.ej = uitofp i64 %i.ei to double
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.u, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @80, i64 6, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.n, double noundef %i.ej)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.u, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @80, i64 6, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.n, double noundef %i.ej)
           to label %bb.ch unwind label %.loopexit.split-lp397.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.ch:                                            ; preds = %bb.cg
@@ -949,7 +951,7 @@ bb.ck:                                            ; preds = %bb.by
   store i64 %.sroa.11.0.copyload, ptr %.sroa.6.0..sroa_idx, align 8
   %i.el = load i64, ptr %.sroa.0216.0609, align 8, !noundef !14
   %i.em = uitofp i64 %i.el to double
-  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.z, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %7, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @85, i64 7, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.y, double noundef %i.em)
+  invoke fastcc void @_ZN10prometheus7encoder4text12write_sample17h92da5e7bfc8529bcE(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.z, ptr noundef nonnull align 1 %4, ptr %i.an, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) %i.bd, i64 noundef %6, ptr noalias noundef nonnull readonly align 1 captures(address, read_provenance) @85, i64 7, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(136) %.sroa.0215.0621, ptr noalias noundef align 8 captures(address) dereferenceable(32) %i.y, double noundef %i.em)
           to label %bb.cn unwind label %bb.cl
 
 bb.cl:                                            ; preds = %bb.ck

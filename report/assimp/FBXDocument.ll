@@ -202,8 +202,8 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit: ; preds = %_ZNKS
   br i1 %i.ae, label %.noexc.i31, label %bb.c
 
 bb.c:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit
-  %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 32 ; 2 uses
-  %i.ag = load ptr, ptr %i.af, align 8
+  %i.af = getelementptr inbounds nuw i8, ptr %i.ad, i64 32
+  %i.ag = load ptr, ptr %i.af, align 8            ; 2 uses
   %.not = icmp eq ptr %i.ag, null
   br i1 %.not, label %.noexc.i31, label %bb.q
 
@@ -376,8 +376,7 @@ bb.q:                                             ; preds = %bb.c
   %i.cj = getelementptr inbounds nuw i8, ptr %4, i64 8
   store i64 0, ptr %i.cj, align 8
   store i8 0, ptr %i.ci, align 8
-  %7 = load ptr, ptr %i.af, align 8
-  invoke void @_ZN6Assimp3FBX4Util16GetPropertyTableERKNS0_8DocumentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS0_7ElementERKNS0_5ScopeEb(ptr dead_on_unwind nonnull writable sret(%"class.std::shared_ptr") align 8 %3, ptr noundef nonnull align 8 dereferenceable(368) %0, ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(40) %i.ad, ptr noundef nonnull align 8 dereferenceable(48) %7, i1 noundef zeroext true)
+  invoke void @_ZN6Assimp3FBX4Util16GetPropertyTableERKNS0_8DocumentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEERKNS0_7ElementERKNS0_5ScopeEb(ptr dead_on_unwind nonnull writable sret(%"class.std::shared_ptr") align 8 %3, ptr noundef nonnull align 8 dereferenceable(368) %0, ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(40) %i.ad, ptr noundef nonnull align 8 dereferenceable(48) %i.ag, i1 noundef zeroext true)
           to label %bb.r unwind label %bb.v
 
 bb.r:                                             ; preds = %bb.q

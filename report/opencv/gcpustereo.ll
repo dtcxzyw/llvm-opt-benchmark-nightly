@@ -202,8 +202,13 @@ bb.d:                                             ; preds = %_ZN2cv4util8any_cas
 bb.e:                                             ; preds = %_ZN2cv4util8any_castINS_4gapi7calib3d3cpu15StereoInitParamEEEPKT_PKNS0_3anyE.exit.i.i.i
   %i.w = getelementptr inbounds nuw i8, ptr %i.t, i64 8
   store i64 1, ptr %6, align 8, !tbaa !189, !alias.scope !185
-  %i.x = getelementptr inbounds nuw i8, ptr %6, i64 8
+  %i.x = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.x, ptr noundef nonnull align 8 dereferenceable(24) %i.w, i64 24, i1 false), !tbaa.struct !191
+  %.sroa.010.0.copyload.sroa.speculate.load.true.pre = load i32, ptr %i.x, align 8
+  %.sroa.gep.phi.trans.insert = getelementptr inbounds nuw i8, ptr %6, i64 12
+  %.sroa.5.0.copyload.sroa.speculate.load.true.pre = load i32, ptr %.sroa.gep.phi.trans.insert, align 4
+  %.sroa.gep15.phi.trans.insert = getelementptr inbounds nuw i8, ptr %6, i64 16
+  %8 = load <2 x double>, ptr %.sroa.gep15.phi.trans.insert, align 8
   br label %bb.f
 
 ._crit_edge.i:                                    ; preds = %.critedge.i, %bb.a
@@ -211,20 +216,18 @@ bb.e:                                             ; preds = %_ZN2cv4util8any_cas
   br label %bb.f
 
 bb.f:                                             ; preds = %._crit_edge.i, %bb.e
-  %8 = phi i1 [ false, %._crit_edge.i ], [ true, %bb.e ] ; 3 uses
+  %.sroa.5.0.copyload.sroa.speculate.load.true = phi i32 [ undef, %._crit_edge.i ], [ %.sroa.5.0.copyload.sroa.speculate.load.true.pre, %bb.e ]
+  %.sroa.010.0.copyload.sroa.speculate.load.true = phi i32 [ undef, %._crit_edge.i ], [ %.sroa.010.0.copyload.sroa.speculate.load.true.pre, %bb.e ]
+  %9 = phi i1 [ false, %._crit_edge.i ], [ true, %bb.e ] ; 3 uses
   %.sroa.phi = phi ptr [ %.sroa.0, %._crit_edge.i ], [ %.sroa.4, %bb.e ]
-  %9 = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 2 uses
-  %.sroa.010.0.copyload.sroa.speculate.load.true = load i32, ptr %9, align 8
-  %.sroa.gep = getelementptr inbounds nuw i8, ptr %6, i64 12
-  %.sroa.5.0.copyload.sroa.speculate.load.true = load i32, ptr %.sroa.gep, align 4
-  %.sroa.gep15 = getelementptr inbounds nuw i8, ptr %6, i64 16
-  %10 = load <2 x double>, ptr %.sroa.gep15, align 8
+  %10 = phi <2 x double> [ undef, %._crit_edge.i ], [ %8, %bb.e ]
+  %.sroa.gep15 = getelementptr inbounds nuw i8, ptr %6, i64 8
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.0)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.4)
   store ptr @_ZN2cv4util7variantIJNS0_8optionalINS_4gapi7calib3d3cpu15StereoInitParamEE7nothingES6_EE6dtor_hIS8_E4helpEPNSt15aligned_storageILm24ELm8EE4typeE, ptr %.sroa.0, align 8
   store ptr @_ZN2cv4util7variantIJNS0_8optionalINS_4gapi7calib3d3cpu15StereoInitParamEE7nothingES6_EE6dtor_hIS6_E4helpEPNSt15aligned_storageILm24ELm8EE4typeE, ptr %.sroa.4, align 8
   %i.y = load ptr, ptr %.sroa.phi, align 8, !tbaa !63
-  invoke void %i.y(ptr noundef nonnull %9)
+  invoke void %i.y(ptr noundef nonnull %.sroa.gep15)
           to label %_ZN2cv4util8optionalINS_4gapi7calib3d3cpu15StereoInitParamEED2Ev.exit unwind label %bb.g
 
 bb.g:                                             ; preds = %bb.f
@@ -235,11 +238,11 @@ bb.g:                                             ; preds = %bb.f
   unreachable
 
 _ZN2cv4util8optionalINS_4gapi7calib3d3cpu15StereoInitParamEED2Ev.exit: ; preds = %bb.f
-  %i.ab = insertelement <2 x i1> poison, i1 %8, i64 0
+  %i.ab = insertelement <2 x i1> poison, i1 %9, i64 0
   %i.ac = shufflevector <2 x i1> %i.ab, <2 x i1> poison, <2 x i32> zeroinitializer
   %i.ad = select <2 x i1> %i.ac, <2 x double> %10, <2 x double> <double 6.350000e+01, double 3.600000e+00>
-  %.sroa.5.0.copyload.sroa.speculated = select i1 %8, i32 %.sroa.5.0.copyload.sroa.speculate.load.true, i32 21
-  %.sroa.010.0.copyload.sroa.speculated = select i1 %8, i32 %.sroa.010.0.copyload.sroa.speculate.load.true, i32 0
+  %.sroa.5.0.copyload.sroa.speculated = select i1 %9, i32 %.sroa.5.0.copyload.sroa.speculate.load.true, i32 21
+  %.sroa.010.0.copyload.sroa.speculated = select i1 %9, i32 %.sroa.010.0.copyload.sroa.speculate.load.true, i32 0
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.0)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.4)
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #22

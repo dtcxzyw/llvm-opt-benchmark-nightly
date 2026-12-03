@@ -204,7 +204,7 @@ bb.ak:                                            ; preds = %bb.ai, %bb.ag, %.lr
   br i1 %i.fk, label %bb.hm, label %bb.al
 
 bb.al:                                            ; preds = %bb.ak
-  %i.fl = load ptr, ptr %i.ey, align 8, !tbaa !40
+  %i.fl = load ptr, ptr %i.ey, align 8, !tbaa !40 ; 2 uses
   %i.fm = getelementptr inbounds nuw i8, ptr %i.fl, i64 8
   %i.fn = load i64, ptr %i.fm, align 8
   %i.fo = and i64 %i.fn, 1023
@@ -217,8 +217,8 @@ bb.am:                                            ; preds = %bb.al
   br label %bb.an
 
 bb.an:                                            ; preds = %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit224, %bb.am
+  %89 = phi ptr [ %.pre, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit224 ], [ %i.fl, %bb.am ]
   %indvars.iv = phi i64 [ %indvars.iv.next, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit224 ], [ 0, %bb.am ] ; 3 uses
-  %89 = load ptr, ptr %i.ey, align 8, !tbaa !40
   %i.fq = getelementptr inbounds nuw i8, ptr %89, i64 8 ; 2 uses
   %i.fr = load i64, ptr %i.fq, align 8
   %i.fs = trunc i64 %i.fr to i32
@@ -377,6 +377,7 @@ bb.bc:                                            ; preds = %bb.bb
 _ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit224: ; preds = %_ZNSt6vectorIN4cvc58internal12NodeTemplateILb1EEESaIS3_EE9push_backEOS3_.exit, %bb.ba, %bb.bb
   call void @llvm.lifetime.end.p0(ptr nonnull %45) #20
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
+  %.pre = load ptr, ptr %i.ey, align 8, !tbaa !40
   br label %bb.an, !llvm.loop !113
 
 bb.bd:                                            ; preds = %bb.au, %bb.ar

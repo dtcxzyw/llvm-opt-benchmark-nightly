@@ -204,7 +204,7 @@ define hidden void @_RNvYNtNtCsadSKrpJ73hd_12iox2_service3cli3CliNtNtCs5WK5l2q0a
 bb.a:
   %i.a = alloca [40 x i8], align 8                ; 4 uses
   %i.b = alloca [184 x i8], align 8               ; 7 uses
-  %i.c = alloca [184 x i8], align 8               ; 23 uses
+  %i.c = alloca [184 x i8], align 8               ; 22 uses
   %i.d = alloca [32 x i8], align 8                ; 4 uses
   %i.e = alloca [8 x i8], align 8                 ; 3 uses
   %i.f = alloca [712 x i8], align 8               ; 4 uses
@@ -363,10 +363,11 @@ _RNvXsZ_NtCsadSKrpJ73hd_12iox2_service3cliNtB5_6ActionNtNtCs5WK5l2q0aFk_12clap_b
   %i.cv = load i64, ptr %i.b, align 8, !range !2633, !noalias !2631, !noundef !5 ; 3 uses
   %i.cw = icmp eq i64 %i.cv, -1
   %i.cx = getelementptr inbounds nuw i8, ptr %i.b, i64 8
-  %i.cy = load ptr, ptr %i.cx, align 8, !noalias !2631 ; 2 uses
+  %i.cy = load ptr, ptr %i.cx, align 8, !noalias !2631 ; 3 uses
   br i1 %i.cw, label %bb.k, label %bb.l
 
 bb.j:                                             ; preds = %bb.l, %_RNvXsZ_NtCsadSKrpJ73hd_12iox2_service3cliNtB5_6ActionNtNtCs5WK5l2q0aFk_12clap_builder6derive10Subcommand14has_subcommand.exit.thread25.i
+  %.sroa.6.0.copyload3 = phi ptr [ %i.cy, %bb.l ], [ undef, %_RNvXsZ_NtCsadSKrpJ73hd_12iox2_service3cliNtB5_6ActionNtNtCs5WK5l2q0aFk_12clap_builder6derive10Subcommand14has_subcommand.exit.thread25.i ]
   %.sroa.0.0.copyload1 = phi i64 [ %i.cv, %bb.l ], [ -1, %_RNvXsZ_NtCsadSKrpJ73hd_12iox2_service3cliNtB5_6ActionNtNtCs5WK5l2q0aFk_12clap_builder6derive10Subcommand14has_subcommand.exit.thread25.i ] ; 5 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !2631
   call void @_RINvMs0_NtNtNtCs5WK5l2q0aFk_12clap_builder6parser7matches11arg_matchesNtB6_10ArgMatches14try_remove_oneNtNtCshX8c74mBP8L_12iceoryx2_cli6format6FormatECsadSKrpJ73hd_12iox2_service(ptr noalias nofree noundef nonnull sret([40 x i8]) align 8 captures(none) dereferenceable(40) %i.a, ptr noalias nofree noundef nonnull align 8 dereferenceable(56) %i.g, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @178, i64 noundef 6) #25, !noalias !2632
@@ -483,8 +484,6 @@ bb.w:                                             ; preds = %.sink.split.i.i.i, 
   unreachable
 
 bb.x:                                             ; preds = %bb.j
-  %.sroa.6.0..sroa_idx2 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.6.0.copyload3 = load ptr, ptr %.sroa.6.0..sroa_idx2, align 8, !noalias !2630
   %.sroa.11.0..sroa_idx5 = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.sroa.11.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(168) %.sroa.11.0..sroa_idx, ptr noundef nonnull align 8 dereferenceable(168) %.sroa.11.0..sroa_idx5, i64 168, i1 false)

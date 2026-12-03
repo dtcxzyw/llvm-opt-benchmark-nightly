@@ -205,7 +205,7 @@ bb.w:                                             ; preds = %bb.h
 
 bb.x:                                             ; preds = %bb.w
   %i.bm = getelementptr inbounds nuw i8, ptr %i.bl, i64 4 ; 2 uses
-  %i.bn = load i32, ptr %i.bm, align 4
+  %i.bn = load i32, ptr %i.bm, align 4            ; 3 uses
   %i.bo = and i32 %i.bn, 65535
   %i.bp = icmp eq i32 %i.bo, 0
   br i1 %i.bp, label %bb.y, label %.loopexit173
@@ -410,7 +410,7 @@ _ZN6vectorIP4exprLb0EjED2Ev.exit79:               ; preds = %bb.af, %.noexc
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #22
   %i.dz = getelementptr inbounds nuw i8, ptr %.036188, i64 8 ; 2 uses
   %.not59 = icmp eq ptr %i.dz, %i.bu
-  br i1 %.not59, label %.loopexit173, label %.lr.ph
+  br i1 %.not59, label %.loopexit173.loopexit, label %.lr.ph
 
 bb.aq:                                            ; preds = %bb.ao, %bb.ag
   %i.ea = landingpad { ptr, i32 }
@@ -423,9 +423,13 @@ bb.aq:                                            ; preds = %bb.ao, %bb.ag
   call void @llvm.lifetime.end.p0(ptr nonnull %15) #22
   br label %bb.ba
 
-.loopexit173:                                     ; preds = %_ZN6vectorIP4exprLb0EjED2Ev.exit79, %bb.y, %bb.x
+.loopexit173.loopexit:                            ; preds = %_ZN6vectorIP4exprLb0EjED2Ev.exit79
+  %.pre225 = load i32, ptr %i.bm, align 4
+  br label %.loopexit173
+
+.loopexit173:                                     ; preds = %.loopexit173.loopexit, %bb.y, %bb.x
+  %17 = phi i32 [ %.pre225, %.loopexit173.loopexit ], [ %i.bn, %bb.y ], [ %i.bn, %bb.x ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #22
-  %17 = load i32, ptr %i.bm, align 4
   %trunc.i80 = trunc i32 %17 to i16
   switch i16 %trunc.i80, label %_Z9get_depthPK4expr.exit82 [
     i16 0, label %bb.ar

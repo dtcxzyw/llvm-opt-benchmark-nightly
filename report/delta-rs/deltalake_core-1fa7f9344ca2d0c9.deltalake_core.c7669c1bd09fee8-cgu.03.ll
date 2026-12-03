@@ -205,8 +205,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringuEECs14kWLkQVSKO_14deltalake_core.exit11.i, %bb.a
+  %.pre.i = phi i64 [ %.pre.pre.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringuEECs14kWLkQVSKO_14deltalake_core.exit11.i ], [ undef, %bb.a ] ; 2 uses
   %.pre.i.i = phi ptr [ %.pre.i.pre.i, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringuEECs14kWLkQVSKO_14deltalake_core.exit11.i ], [ null, %bb.a ] ; 3 uses
-  %.pre.i = load i64, ptr %i.d, align 8, !noalias !32825 ; 2 uses
   %.not.i.i31 = icmp eq ptr %.pre.i.i, null       ; 2 uses
   %i.e = icmp eq i64 %.pre.i, 0
   %or.cond.i32 = select i1 %.not.i.i31, i1 true, i1 %i.e
@@ -569,6 +569,7 @@ bb.v:                                             ; preds = %bb.u
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringuEECs14kWLkQVSKO_14deltalake_core.exit11.i: ; preds = %bb.v, %bb.u
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !32825
   %.pre.i.pre.i = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !alias.scope !32828, !noalias !32825
+  %.pre.pre.i = load i64, ptr %i.d, align 8, !noalias !32825
   br label %bb.b
 
 bb.w:                                             ; preds = %bb.t, %bb.p
@@ -971,8 +972,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_3vec3VecbEEECs14kWLkQVSKO_14deltalake_core.exit11, %bb.a
+  %.pre = phi i64 [ %.pre.pre, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_3vec3VecbEEECs14kWLkQVSKO_14deltalake_core.exit11 ], [ undef, %bb.a ] ; 2 uses
   %.pre.i = phi ptr [ %.pre.i.pre, %_RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_3vec3VecbEEECs14kWLkQVSKO_14deltalake_core.exit11 ], [ null, %bb.a ] ; 3 uses
-  %.pre = load i64, ptr %i.d, align 8             ; 2 uses
   %.not.i165 = icmp eq ptr %.pre.i, null          ; 2 uses
   %i.e = icmp eq i64 %.pre, 0
   %or.cond166 = select i1 %.not.i165, i1 true, i1 %i.e
@@ -1324,6 +1325,7 @@ bb.x:                                             ; preds = %bb.w
 _RINvNtCsbvkFyIu7lgC_4core3ptr13drop_in_placeINtNtNtCs3JXekYNd0JR_7dashmap6mapref8multiple8RefMultiNtNtCs6Po7BT7Nknu_5alloc6string6StringINtNtB1C_3vec3VecbEEECs14kWLkQVSKO_14deltalake_core.exit11: ; preds = %bb.w, %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %.pre.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !34732
+  %.pre.pre = load i64, ptr %i.d, align 8
   br label %bb.b
 
 bb.y:                                             ; preds = %bb.v, %bb.q

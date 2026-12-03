@@ -205,14 +205,13 @@ bb.m:                                             ; preds = %bb.l, %.lr.ph227
   %i.cn = load i32, ptr %i.cm, align 8
   %gep = getelementptr inbounds nuw [16 x i8], ptr %invariant.gep, i64 %indvars.iv247 ; 3 uses
   store i32 %i.cn, ptr %gep, align 8
-  %i.co = getelementptr inbounds nuw i8, ptr %.0148, i64 12 ; 3 uses
-  %i.cp = load i32, ptr %i.co, align 4
+  %i.co = getelementptr inbounds nuw i8, ptr %.0148, i64 12 ; 2 uses
+  %i.cp = load i32, ptr %i.co, align 4            ; 2 uses
   %i.cq = getelementptr inbounds nuw i8, ptr %gep, i64 4
   store i32 %i.cp, ptr %i.cq, align 4
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #10
-  %4 = load i32, ptr %i.cm, align 8
-  %i.cr = load i32, ptr %i.co, align 4
-  %i.cs = call ptr @Wayland_AllocBufferFromPool(ptr noundef nonnull %i.bb, i32 noundef %4, i32 noundef %i.cr, ptr noundef nonnull %i.a) #10
+  %i.cr = load i32, ptr %i.cm, align 8
+  %i.cs = call ptr @Wayland_AllocBufferFromPool(ptr noundef nonnull %i.bb, i32 noundef %i.cr, i32 noundef %i.cp, ptr noundef nonnull %i.a) #10
   %i.ct = getelementptr inbounds nuw i8, ptr %gep, i64 8
   store ptr %i.cs, ptr %i.ct, align 8
   %i.cu = load i32, ptr %i.cm, align 8            ; 2 uses

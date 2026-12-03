@@ -205,7 +205,7 @@ bb.fd:                                            ; preds = %bb.fb
   store i64 %i.wh, ptr %.sroa.536.0..sroa_idx.i.i.i, align 8, !noalias !732
   %i.wi = load ptr, ptr %i.fm, align 8, !alias.scope !731, !nonnull !4, !align !14, !noundef !4 ; 5 uses
   %i.wj = getelementptr inbounds nuw i8, ptr %i.wi, i64 208 ; 2 uses
-  %i.wk = load ptr, ptr %i.wj, align 8, !noalias !738, !noundef !4 ; 3 uses
+  %i.wk = load ptr, ptr %i.wj, align 8, !noalias !738, !noundef !4 ; 4 uses
   %.not121.i.i.i = icmp eq ptr %i.wk, null
   br i1 %.not121.i.i.i, label %bb.ff, label %bb.fe
 
@@ -507,7 +507,7 @@ bb.fx:                                            ; preds = %_RINvNtCsf3Ta7LF998
 .backedge.us.i.i.i:                               ; preds = %bb.fx, %bb.fk, %bb.fi
   call void @llvm.lifetime.end.p0(ptr nonnull %i.z), !noalias !732
   %i.yw = icmp eq i64 %i.xb, 0
-  br i1 %i.yw, label %._crit_edge191.i.i.i, label %.lr.ph190.split.us.i.i.i
+  br i1 %i.yw, label %._crit_edge191.loopexit.i.i.i, label %.lr.ph190.split.us.i.i.i
 
 .lr.ph.us.i.i.i:                                  ; preds = %bb.fk
   %i.yx = getelementptr inbounds nuw i8, ptr %i.xw, i64 8
@@ -544,10 +544,14 @@ bb.fx:                                            ; preds = %_RINvNtCsf3Ta7LF998
   invoke void @_RNvXs1_NtCsgCecv3eZDcN_5alloc7raw_vecINtB5_6RawVecNtNtNtCscScJTt9VrQp_6fea_rs7compile7lookups8LookupIdENtNtNtCsf3Ta7LF998c_4core3ops4drop4Drop4dropBS_(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.r)
           to label %.body134.i.i.i unwind label %bb.gt, !noalias !738
 
-._crit_edge191.i.i.i:                             ; preds = %.backedge.us.i.i.i, %bb.ff
+._crit_edge191.loopexit.i.i.i:                    ; preds = %.backedge.us.i.i.i
+  %.pre.i.i.i = load ptr, ptr %i.wj, align 8, !noalias !738
+  br label %._crit_edge191.i.i.i
+
+._crit_edge191.i.i.i:                             ; preds = %._crit_edge191.loopexit.i.i.i, %bb.ff
+  %4 = phi ptr [ %.pre.i.i.i, %._crit_edge191.loopexit.i.i.i ], [ %i.wk, %bb.ff ] ; 3 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.aa), !noalias !732
   call void @llvm.lifetime.start.p0(ptr nonnull %i.o), !noalias !732
-  %4 = load ptr, ptr %i.wj, align 8, !noalias !738, !noundef !4 ; 3 uses
   %.not124.i.i.i = icmp eq ptr %4, null
   br i1 %.not124.i.i.i, label %bb.fz, label %bb.fy
 

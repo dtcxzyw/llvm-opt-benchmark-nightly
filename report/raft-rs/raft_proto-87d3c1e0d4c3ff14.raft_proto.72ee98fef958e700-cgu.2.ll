@@ -204,7 +204,7 @@ define hidden void @_RINvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB3_16Co
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
-  %i.c = alloca [24 x i8], align 8                ; 9 uses
+  %i.c = alloca [24 x i8], align 8                ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !48)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !49)
@@ -367,16 +367,21 @@ _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_
 
 _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge: ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit
   %i.ch = load <2 x i32>, ptr %i.c, align 8
+  %.sroa.633.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %.sroa.633.0.copyload.pre = load i64, ptr %.sroa.633.0..sroa_idx.phi.trans.insert, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53
+  %.sroa.633.0.copyload = phi i64 [ undef, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %.sroa.633.0.copyload.pre, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %i.ci = phi <2 x i32> [ <i32 1, i32 4>, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %i.ch, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %.sroa.532.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load <2 x i64>, ptr %.sroa.532.0..sroa_idx, align 8
+  %.sroa.532.0.copyload = load i64, ptr %.sroa.532.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   store <2 x i32> %i.ci, ptr %0, align 8
-  store <2 x i64> %3, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 %.sroa.532.0.copyload, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.637.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 %.sroa.633.0.copyload, ptr %.sroa.637.0..sroa_idx, align 8
   br label %bb.o
 
 bb.j:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge58, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread
@@ -431,7 +436,7 @@ define hidden void @_RINvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB3_16Co
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
-  %i.c = alloca [24 x i8], align 8                ; 9 uses
+  %i.c = alloca [24 x i8], align 8                ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !54)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !55)
@@ -594,16 +599,21 @@ _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_
 
 _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge: ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit
   %i.ch = load <2 x i32>, ptr %i.c, align 8
+  %.sroa.633.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %.sroa.633.0.copyload.pre = load i64, ptr %.sroa.633.0..sroa_idx.phi.trans.insert, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53
+  %.sroa.633.0.copyload = phi i64 [ undef, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %.sroa.633.0.copyload.pre, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %i.ci = phi <2 x i32> [ <i32 1, i32 4>, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %i.ch, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %.sroa.532.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load <2 x i64>, ptr %.sroa.532.0..sroa_idx, align 8
+  %.sroa.532.0.copyload = load i64, ptr %.sroa.532.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   store <2 x i32> %i.ci, ptr %0, align 8
-  store <2 x i64> %3, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 %.sroa.532.0.copyload, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.637.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 %.sroa.633.0.copyload, ptr %.sroa.637.0..sroa_idx, align 8
   br label %bb.o
 
 bb.j:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge58, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread
@@ -658,7 +668,7 @@ define hidden void @_RINvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB3_16Co
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
-  %i.c = alloca [24 x i8], align 8                ; 9 uses
+  %i.c = alloca [24 x i8], align 8                ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !60)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !61)
@@ -821,16 +831,21 @@ _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_
 
 _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge: ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit
   %i.ch = load <2 x i32>, ptr %i.c, align 8
+  %.sroa.633.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %.sroa.633.0.copyload.pre = load i64, ptr %.sroa.633.0..sroa_idx.phi.trans.insert, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53
+  %.sroa.633.0.copyload = phi i64 [ undef, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %.sroa.633.0.copyload.pre, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %i.ci = phi <2 x i32> [ <i32 1, i32 4>, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %i.ch, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %.sroa.532.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load <2 x i64>, ptr %.sroa.532.0..sroa_idx, align 8
+  %.sroa.532.0.copyload = load i64, ptr %.sroa.532.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   store <2 x i32> %i.ci, ptr %0, align 8
-  store <2 x i64> %3, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 %.sroa.532.0.copyload, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.637.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 %.sroa.633.0.copyload, ptr %.sroa.637.0..sroa_idx, align 8
   br label %bb.o
 
 bb.j:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge58, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread
@@ -885,7 +900,7 @@ define hidden void @_RINvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB3_16Co
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
-  %i.c = alloca [24 x i8], align 8                ; 9 uses
+  %i.c = alloca [24 x i8], align 8                ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !66)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !67)
@@ -1048,16 +1063,21 @@ _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_
 
 _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge: ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit
   %i.ch = load <2 x i32>, ptr %i.c, align 8
+  %.sroa.633.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %.sroa.633.0.copyload.pre = load i64, ptr %.sroa.633.0..sroa_idx.phi.trans.insert, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53
+  %.sroa.633.0.copyload = phi i64 [ undef, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %.sroa.633.0.copyload.pre, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %i.ci = phi <2 x i32> [ <i32 1, i32 4>, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %i.ch, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %.sroa.532.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load <2 x i64>, ptr %.sroa.532.0..sroa_idx, align 8
+  %.sroa.532.0.copyload = load i64, ptr %.sroa.532.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   store <2 x i32> %i.ci, ptr %0, align 8
-  store <2 x i64> %3, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 %.sroa.532.0.copyload, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.637.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 %.sroa.633.0.copyload, ptr %.sroa.637.0..sroa_idx, align 8
   br label %bb.o
 
 bb.j:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge58, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread
@@ -1112,7 +1132,7 @@ define hidden void @_RINvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB3_16Co
 bb.a:
   %i.a = alloca [24 x i8], align 8                ; 6 uses
   %i.b = alloca [24 x i8], align 8                ; 8 uses
-  %i.c = alloca [24 x i8], align 8                ; 9 uses
+  %i.c = alloca [24 x i8], align 8                ; 10 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !72)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !73)
@@ -1275,16 +1295,21 @@ _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_
 
 _RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge: ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit
   %i.ch = load <2 x i32>, ptr %i.c, align 8
+  %.sroa.633.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.c, i64 16
+  %.sroa.633.0.copyload.pre = load i64, ptr %.sroa.633.0..sroa_idx.phi.trans.insert, align 8
   br label %bb.i
 
 bb.i:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53
+  %.sroa.633.0.copyload = phi i64 [ undef, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %.sroa.633.0.copyload.pre, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %i.ci = phi <2 x i32> [ <i32 1, i32 4>, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread53 ], [ %i.ch, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge ]
   %.sroa.532.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
-  %3 = load <2 x i64>, ptr %.sroa.532.0..sroa_idx, align 8
+  %.sroa.532.0.copyload = load i64, ptr %.sroa.532.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c)
   store <2 x i32> %i.ci, ptr %0, align 8
-  store <2 x i64> %3, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.536.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 8
+  store i64 %.sroa.532.0.copyload, ptr %.sroa.536.0..sroa_idx, align 8
+  %.sroa.637.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16
+  store i64 %.sroa.633.0.copyload, ptr %.sroa.637.0..sroa_idx, align 8
   br label %bb.o
 
 bb.j:                                             ; preds = %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit._crit_edge58, %_RNvMNtCslpwiOMB70Kp_8protobuf18coded_input_streamNtB2_16CodedInputStream17read_raw_varint64.exit.thread

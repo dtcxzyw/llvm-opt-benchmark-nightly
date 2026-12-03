@@ -205,7 +205,7 @@ define dso_local void @_ZN9ClientMap16renderMapShadowsEPN5video12IVideoDriverESt
   %13 = alloca %"class.core::CMatrix4", align 4   ; 12 uses
   %14 = alloca %"class.std::__cxx11::basic_string", align 8 ; 12 uses
   %15 = alloca %"class.video::SMaterial", align 8 ; 12 uses
-  %16 = alloca %"class.video::SMaterial", align 8 ; 21 uses
+  %16 = alloca %"class.video::SMaterial", align 8 ; 18 uses
   %17 = alloca %"class.core::vector3d", align 8   ; 6 uses
   %18 = alloca %"class.core::vector3d", align 8   ; 6 uses
   %19 = alloca %"class.std::__cxx11::basic_string", align 8 ; 13 uses
@@ -608,36 +608,22 @@ bb.ek:                                            ; preds = %.noexc211, %.noexc2
   %.085.lcssa = phi float [ 0.000000e+00, %.loopexit381 ], [ %i.aog, %._crit_edge616.loopexit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #2
   store ptr null, ptr %16, align 8, !tbaa !563
-  %i.aoh = getelementptr inbounds nuw i8, ptr %16, i64 8 ; 2 uses
-  %23 = load i16, ptr %i.aoh, align 8
-  %24 = and i16 %23, -4096
-  store i16 %24, ptr %i.aoh, align 8
+  %i.aoh = getelementptr inbounds nuw i8, ptr %16, i64 8
+  store i16 0, ptr %i.aoh, align 8
   %i.aoi = getelementptr inbounds nuw i8, ptr %16, i64 10
   store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.aoi, align 2, !tbaa !68
   %i.aoj = getelementptr inbounds nuw i8, ptr %16, i64 16 ; 2 uses
-  %i.aok = getelementptr inbounds nuw i8, ptr %16, i64 32 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aoj, i8 0, i64 16, i1 false)
-  %25 = load i16, ptr %i.aok, align 8
-  %26 = and i16 %25, -4096
-  store i16 %26, ptr %i.aok, align 8
-  %27 = getelementptr inbounds nuw i8, ptr %16, i64 34
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %27, align 2, !tbaa !68
+  %i.aok = getelementptr inbounds nuw i8, ptr %16, i64 34
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(18) %i.aoj, i8 0, i64 18, i1 false)
+  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.aok, align 2, !tbaa !68
   %i.aol = getelementptr inbounds nuw i8, ptr %16, i64 40 ; 2 uses
-  %i.aom = getelementptr inbounds nuw i8, ptr %16, i64 56 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aol, i8 0, i64 16, i1 false)
-  %28 = load i16, ptr %i.aom, align 8
-  %29 = and i16 %28, -4096
-  store i16 %29, ptr %i.aom, align 8
-  %30 = getelementptr inbounds nuw i8, ptr %16, i64 58
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %30, align 2, !tbaa !68
+  %i.aom = getelementptr inbounds nuw i8, ptr %16, i64 58
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(18) %i.aol, i8 0, i64 18, i1 false)
+  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.aom, align 2, !tbaa !68
   %i.aon = getelementptr inbounds nuw i8, ptr %16, i64 64 ; 2 uses
-  %i.aoo = getelementptr inbounds nuw i8, ptr %16, i64 80 ; 2 uses
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.aon, i8 0, i64 16, i1 false)
-  %31 = load i16, ptr %i.aoo, align 8
-  %32 = and i16 %31, -4096
-  store i16 %32, ptr %i.aoo, align 8
-  %33 = getelementptr inbounds nuw i8, ptr %16, i64 82
-  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %33, align 2, !tbaa !68
+  %i.aoo = getelementptr inbounds nuw i8, ptr %16, i64 82
+  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(18) %i.aon, i8 0, i64 18, i1 false)
+  store <4 x i8> <i8 1, i8 1, i8 0, i8 0>, ptr %i.aoo, align 2, !tbaa !68
   %i.aop = getelementptr inbounds nuw i8, ptr %16, i64 88 ; 2 uses
   %i.aoq = getelementptr inbounds nuw i8, ptr %16, i64 108
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(20) %i.aop, i8 0, i64 20, i1 false)

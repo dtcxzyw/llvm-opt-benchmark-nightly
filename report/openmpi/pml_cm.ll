@@ -202,7 +202,7 @@ bb.b:                                             ; preds = %bb.a
   store i32 %3, ptr %i.n, align 8, !tbaa !121
   %i.o = getelementptr inbounds nuw i8, ptr %i.e, i64 480
   store ptr %0, ptr %i.o, align 8, !tbaa !122
-  %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 488 ; 5 uses
+  %i.p = getelementptr inbounds nuw i8, ptr %i.e, i64 488 ; 4 uses
   store i64 %1, ptr %i.p, align 8, !tbaa !123
   %i.q = getelementptr inbounds nuw i8, ptr %6, i64 8 ; 4 uses
   %i.r = load i8, ptr @opal_uses_threads, align 1, !tbaa !66, !range !67, !noundef !68
@@ -301,7 +301,7 @@ opal_datatype_is_contiguous_memory_layout.exit.thread: ; preds = %opal_thread_ad
   %i.bm = getelementptr inbounds nuw i8, ptr %i.e, i64 164
   store volatile i32 0, ptr %i.bm, align 4, !tbaa !131
   %i.bn = getelementptr inbounds nuw i8, ptr %i.e, i64 216
-  %i.bo = load i64, ptr %i.bn, align 8, !tbaa !132
+  %i.bo = load i64, ptr %i.bn, align 8, !tbaa !132 ; 2 uses
   store i64 %i.bo, ptr %i.p, align 8, !tbaa !133
   %i.bp = load i32, ptr %i.ba, align 4, !tbaa !81 ; 4 uses
   %i.bq = and i32 %i.bp, 524288
@@ -325,11 +325,12 @@ bb.g:                                             ; preds = %bb.f
 
 bb.h:                                             ; preds = %bb.g, %bb.f
   %i.bw = getelementptr inbounds nuw i8, ptr %i.e, i64 224
-  %i.bx = load i64, ptr %i.bw, align 8, !tbaa !134
+  %i.bx = load i64, ptr %i.bw, align 8, !tbaa !134 ; 2 uses
   store i64 %i.bx, ptr %i.p, align 8, !tbaa !133
   br label %opal_convertor_get_packed_size.exit
 
 opal_convertor_get_packed_size.exit:              ; preds = %opal_datatype_is_contiguous_memory_layout.exit.thread, %bb.h
+  %9 = phi i64 [ %i.bo, %opal_datatype_is_contiguous_memory_layout.exit.thread ], [ %i.bx, %bb.h ] ; 2 uses
   %i.by = getelementptr inbounds nuw i8, ptr %i.e, i64 512 ; 2 uses
   store i8 0, ptr %i.by, align 8, !tbaa !135
   %i.bz = getelementptr inbounds nuw i8, ptr %i.e, i64 160 ; 2 uses
@@ -347,7 +348,6 @@ bb.i:                                             ; preds = %opal_convertor_get_
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #11
-  %9 = load i64, ptr %i.p, align 8, !tbaa !123    ; 2 uses
   %.not73 = icmp eq i64 %9, 0
   br i1 %.not73, label %.critedge80, label %bb.j
 
@@ -369,6 +369,9 @@ bb.k:                                             ; preds = %bb.j
   %i.cj = load i64, ptr %i.c, align 8, !tbaa !133
   %i.ck = load ptr, ptr %i.ce, align 8, !tbaa !138
   %i.cl = call i32 @opal_convertor_prepare_for_send(ptr noundef nonnull %i.at, ptr noundef nonnull @ompi_mpi_packed, i64 noundef %i.cj, ptr noundef %i.ck) #11 ; 0 uses
+  %.pre.pre = load i32, ptr %i.bl, align 8, !tbaa !130
+  %.pre154.pre = load i8, ptr %i.by, align 8, !tbaa !135, !range !67
+  %10 = trunc nuw i8 %.pre154.pre to i1
   br label %.critedge80
 
 bb.l:                                             ; preds = %bb.j
@@ -378,16 +381,15 @@ bb.l:                                             ; preds = %bb.j
   br label %ompi_request_complete.exit
 
 .critedge80:                                      ; preds = %bb.k, %bb.i
+  %.pre154 = phi i1 [ %10, %bb.k ], [ false, %bb.i ]
+  %.pre = phi i32 [ %.pre.pre, %bb.k ], [ 2, %bb.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #11
-  %.pre = load i32, ptr %i.bl, align 8, !tbaa !130
-  %.pre154 = load i8, ptr %i.by, align 8, !tbaa !135, !range !67
-  %10 = trunc nuw i8 %.pre154 to i1
   br label %.critedge
 
 .critedge:                                        ; preds = %opal_convertor_get_packed_size.exit, %.critedge80
-  %i.cm = phi i1 [ false, %opal_convertor_get_packed_size.exit ], [ %10, %.critedge80 ]
+  %i.cm = phi i1 [ false, %opal_convertor_get_packed_size.exit ], [ %.pre154, %.critedge80 ]
   %i.cn = phi i32 [ %i.cb, %opal_convertor_get_packed_size.exit ], [ %.pre, %.critedge80 ]
   %i.co = load ptr, ptr @ompi_mtl, align 8, !tbaa !16 ; 2 uses
   %i.cp = getelementptr inbounds nuw i8, ptr %i.co, i64 56

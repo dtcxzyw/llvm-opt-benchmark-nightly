@@ -205,33 +205,36 @@ _ZN20btAlignedObjectArrayIiE10deallocateEv.exit.i.i149: ; preds = %_ZNK20btAlign
 
 ._crit_edge241.loopexit:                          ; preds = %_ZN20btAlignedObjectArrayIiE10deallocateEv.exit.i.i149
   %i.jt = trunc nsw i64 %indvars.iv.next272 to i32
+  %9 = load <2 x float>, ptr %i.gc, align 4, !tbaa !52
+  %10 = load <2 x float>, ptr %i.gd, align 4, !tbaa !52
+  %.pre284 = load float, ptr %i.gb, align 16, !tbaa !52
   %.pre = load float, ptr %7, align 16, !tbaa !52
   br label %._crit_edge241
 
 ._crit_edge241:                                   ; preds = %._crit_edge241.loopexit, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i
   %i.ju = phi float [ undef, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %.pre, %._crit_edge241.loopexit ] ; 2 uses
+  %11 = phi float [ undef, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %.pre284, %._crit_edge241.loopexit ] ; 2 uses
   %i.jv = phi ptr [ %i.hg, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.jj, %._crit_edge241.loopexit ] ; 10 uses
   %.lcssa221 = phi i32 [ 1, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.jk, %._crit_edge241.loopexit ]
   %i.jw = phi i32 [ 1, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %i.jt, %._crit_edge241.loopexit ] ; 8 uses
-  %9 = ptrtoaddr ptr %i.jv to i64
+  %12 = phi <2 x float> [ undef, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %9, %._crit_edge241.loopexit ] ; 3 uses
+  %13 = phi <2 x float> [ undef, %_ZNK20btAlignedObjectArrayIiE4copyEiiPi.exit.i.i ], [ %10, %._crit_edge241.loopexit ] ; 3 uses
+  %14 = ptrtoaddr ptr %i.jv to i64
   store i32 %i.jw, ptr %i.fz, align 4
   store i32 %.lcssa221, ptr %i.ga, align 8
   store ptr %i.jv, ptr %i.fy, align 8
   store i8 1, ptr %i.fx, align 8
-  %10 = load float, ptr %i.gb, align 16, !tbaa !52 ; 2 uses
-  %11 = load <2 x float>, ptr %i.gc, align 4, !tbaa !52 ; 3 uses
-  %12 = load <2 x float>, ptr %i.gd, align 4, !tbaa !52 ; 3 uses
-  %i.jx = fneg <2 x float> %12
-  %i.jy = shufflevector <2 x float> %11, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %i.jx = fneg <2 x float> %13
+  %i.jy = shufflevector <2 x float> %12, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %i.jz = insertelement <2 x float> %i.jy, float %i.ju, i64 1
   %i.ka = fmul <2 x float> %i.jz, %i.jx
-  %i.kb = shufflevector <2 x float> %12, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %i.kc = insertelement <2 x float> %i.kb, float %10, i64 1
-  %i.kd = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %11, <2 x float> %i.kc, <2 x float> %i.ka) ; 4 uses
-  %i.ke = fneg float %10
-  %i.kf = extractelement <2 x float> %11, i64 0
+  %i.kb = shufflevector <2 x float> %13, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %i.kc = insertelement <2 x float> %i.kb, float %11, i64 1
+  %i.kd = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %12, <2 x float> %i.kc, <2 x float> %i.ka) ; 4 uses
+  %i.ke = fneg float %11
+  %i.kf = extractelement <2 x float> %12, i64 0
   %i.kg = fmul float %i.kf, %i.ke
-  %i.kh = extractelement <2 x float> %12, i64 0
+  %i.kh = extractelement <2 x float> %13, i64 0
   %i.ki = call float @llvm.fmuladd.f32(float %i.ju, float %i.kh, float %i.kg) ; 3 uses
   %foldExtExtBinop358 = fmul <2 x float> %i.kd, %i.kd
   %i.kj = extractelement <2 x float> %foldExtExtBinop358, i64 1
@@ -410,7 +413,7 @@ bb.ax:                                            ; preds = %_ZNK20btAlignedObje
   call void @llvm.memset.p0.i64(ptr align 4 %i.lr, i8 0, i64 %i.lq, i1 false), !tbaa !48
   store i32 %i.jw, ptr %i.ln, align 4, !tbaa !42
   %min.iters.check = icmp ult i32 %i.jw, 8
-  %i.mv = sub i64 %9, %i.ls
+  %i.mv = sub i64 %14, %i.ls
   %diff.check = icmp ugt i64 %i.mv, -32
   %or.cond356 = or i1 %min.iters.check, %diff.check
   br i1 %or.cond356, label %scalar.ph.preheader, label %vector.ph

@@ -205,13 +205,14 @@ _RINvMNtNtNtCs7gfv9tzbXmh_6yara_x2re4fast6fastvmNtB3_6FastVM9try_matchNtB7_10Fwd
   %.sroa.01.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.sroa.01.sroa.7.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 32
   %.sroa.01.sroa.8.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 40
-  %.promoted1795 = load i64, ptr %i.ad, align 8
-  %.promoted1818 = load i64, ptr %i.aa, align 1
+  %.promoted1795 = load i64, ptr %i.aa, align 1
+  %.promoted1818 = load i64, ptr %i.ad, align 1
   br label %bb.i
 
 bb.i:                                             ; preds = %.loopexit.i, %.lr.ph625.i
-  %.us-phi3621820 = phi i64 [ %.promoted1818, %.lr.ph625.i ], [ %.us-phi3621819, %.loopexit.i ] ; 29 uses
-  %.us-phi3611797 = phi i64 [ %.promoted1795, %.lr.ph625.i ], [ %.us-phi3611796, %.loopexit.i ] ; 30 uses
+  %.us-phi3611822 = phi i64 [ %.promoted1818, %.lr.ph625.i ], [ %.us-phi3611821, %.loopexit.i ] ; 29 uses
+  %.us-phi3621820 = phi i64 [ %.promoted1795, %.lr.ph625.i ], [ %.us-phi3621819, %.loopexit.i ] ; 29 uses
+  %.us-phi3611797 = phi i64 [ undef, %.lr.ph625.i ], [ %.us-phi3611796, %.loopexit.i ] ; 9 uses
   %.promoted = phi i64 [ 0, %.lr.ph625.i ], [ %.promoted627, %.loopexit.i ] ; 9 uses
   %.val256624.i = phi i64 [ %.val256622.i, %.lr.ph625.i ], [ %.val256.i, %.loopexit.i ] ; 8 uses
   %.sroa.0.0623.i = phi i64 [ %i.ba, %.lr.ph625.i ], [ %i.ed, %.loopexit.i ] ; 12 uses
@@ -228,8 +229,8 @@ bb.j:                                             ; preds = %bb.i
   br i1 %.not.i222.i, label %bb.k, label %bb.l, !prof !14
 
 bb.k:                                             ; preds = %bb.j
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtCskKLDkoKarTP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @6, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @347) #39, !noalias !3495
   unreachable
 
@@ -247,8 +248,8 @@ bb.l:                                             ; preds = %bb.j
   ], !prof !49
 
 bb.m:                                             ; preds = %bb.l
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !noalias !3497
   store i8 %i.cb, ptr %i.s, align 1, !noalias !3497
   call void @llvm.lifetime.start.p0(ptr nonnull %i.r), !noalias !3497
@@ -267,8 +268,8 @@ bb.n:                                             ; preds = %bb.l
   br i1 %.not60.i251.i, label %bb.o, label %.lr.ph620.i, !prof !14
 
 bb.o:                                             ; preds = %bb.n
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef %i.ce, i64 noundef range(i64 0, -9223372036854775808) %i.bz, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @348) #39, !noalias !3495
   unreachable
 
@@ -281,8 +282,8 @@ bb.p:                                             ; preds = %bb.l
   br i1 %.not58.i244.i, label %bb.q, label %bb.r, !prof !14
 
 bb.q:                                             ; preds = %bb.p
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef %i.ch, i64 noundef range(i64 0, -9223372036854775808) %i.bz, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @350) #39, !noalias !3495
   unreachable
 
@@ -293,8 +294,8 @@ bb.r:                                             ; preds = %bb.p
   br i1 %.not59.i245.i, label %bb.s, label %.lr.ph617.i, !prof !14
 
 bb.s:                                             ; preds = %bb.r
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef %i.ch, i64 noundef %i.cj, i64 noundef range(i64 0, -9223372036854775808) %i.bz, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @349) #39, !noalias !3495
   unreachable
 
@@ -307,8 +308,8 @@ bb.t:                                             ; preds = %bb.l
   br i1 %.not57.i240.i, label %bb.u, label %.split612.i, !prof !14
 
 bb.u:                                             ; preds = %bb.t
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef %i.cm, i64 noundef range(i64 0, -9223372036854775808) %i.bz, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @351) #39, !noalias !3495
   unreachable
 
@@ -317,8 +318,8 @@ bb.v:                                             ; preds = %bb.l
   br i1 %i.cn, label %bb.w, label %bb.br, !prof !14
 
 bb.w:                                             ; preds = %bb.v
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef range(i64 0, -9223372036854775808) %i.bz, i64 noundef range(i64 0, -9223372036854775808) %i.bz, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @352) #39, !noalias !3495
   unreachable
 
@@ -327,14 +328,14 @@ bb.x:                                             ; preds = %bb.l
   br i1 %i.co, label %bb.y, label %bb.br, !prof !14
 
 bb.y:                                             ; preds = %bb.x
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef range(i64 0, -9223372036854775808) %i.bz, i64 noundef range(i64 0, -9223372036854775808) %i.bz, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @353) #39, !noalias !3495
   unreachable
 
 bb.z:                                             ; preds = %bb.i
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef %.sroa.0.0623.i, i64 noundef %i.bw, i64 noundef %i.bw, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @9) #39, !noalias !3496
   unreachable
 
@@ -368,7 +369,7 @@ bb.aa:                                            ; preds = %.lr.ph.i.us
   br i1 %.not.i285.i, label %.split.us.loopexit, label %.backedge469.i.us
 
 .backedge469.i.us:                                ; preds = %bb.aa, %.lr.ph.i.us
-  %i.cx = phi i64 [ %i.cr, %.lr.ph.i.us ], [ %i.cw, %bb.aa ] ; 2 uses
+  %i.cx = phi i64 [ %i.cr, %.lr.ph.i.us ], [ %i.cw, %bb.aa ] ; 3 uses
   %i.cy = phi i64 [ %i.cs, %.lr.ph.i.us ], [ 1, %bb.aa ] ; 3 uses
   %i.cz = icmp eq ptr %i.ct, %i.cq
   br i1 %i.cz, label %.loopexit.i, label %.lr.ph.i.us
@@ -379,7 +380,7 @@ bb.aa:                                            ; preds = %.lr.ph.i.us
 .lr.ph.i.preheader:                               ; preds = %.lr.ph.preheader.i.split
   %scevgep = getelementptr i8, ptr %.val273.i, i64 -8
   %scevgep625 = getelementptr i8, ptr %scevgep, i64 %.idx.i
-  %i.da = load i64, ptr %scevgep625, align 8, !noalias !3496, !noundef !10
+  %i.da = load i64, ptr %scevgep625, align 8, !noalias !3496, !noundef !10 ; 2 uses
   br label %.loopexit.i
 
 .lr.ph620.i:                                      ; preds = %bb.n
@@ -436,14 +437,14 @@ bb.aa:                                            ; preds = %.lr.ph.i.us
   br label %bb.bn
 
 .split:                                           ; preds = %.lr.ph.preheader.i.split
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   %i.dx = load i64, ptr %.val273.i, align 8, !noalias !3496, !noundef !10
   br label %.split.us
 
 .split.us.loopexit:                               ; preds = %bb.aa
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   br label %.split.us
 
 .split.us:                                        ; preds = %.split.us.loopexit, %.split
@@ -471,8 +472,9 @@ bb.aa:                                            ; preds = %.lr.ph.i.us
   br label %.loopexit.i
 
 .loopexit.i:                                      ; preds = %.backedge466.i, %.backedge464.i, %.backedge462.i, %.lr.ph.i.preheader, %.backedge469.i.us, %.loopexit.i.loopexit391, %.loopexit.i.loopexit387, %.loopexit.i.loopexit386, %.loopexit.i.loopexit, %._crit_edge614.i
+  %.us-phi3611821 = phi i64 [ %.us-phi3611822, %.loopexit.i.loopexit391 ], [ %.us-phi3611822, %.loopexit.i.loopexit ], [ %.us-phi3611822, %.backedge462.i ], [ %i.cx, %.backedge469.i.us ], [ %.us-phi3611822, %.loopexit.i.loopexit386 ], [ %.us-phi3611822, %._crit_edge614.i ], [ %.us-phi3611822, %.backedge464.i ], [ %.us-phi3611822, %.loopexit.i.loopexit387 ], [ %i.da, %.lr.ph.i.preheader ], [ %.us-phi3611822, %.backedge466.i ] ; 2 uses
   %.us-phi3621819 = phi i64 [ %.us-phi3621820, %.loopexit.i.loopexit391 ], [ %.us-phi3621820, %.loopexit.i.loopexit ], [ %.us-phi3621820, %.backedge462.i ], [ %i.cy, %.backedge469.i.us ], [ %.us-phi3621820, %.loopexit.i.loopexit386 ], [ %.us-phi3621820, %._crit_edge614.i ], [ %.us-phi3621820, %.backedge464.i ], [ %.us-phi3621820, %.loopexit.i.loopexit387 ], [ 1, %.lr.ph.i.preheader ], [ %.us-phi3621820, %.backedge466.i ] ; 2 uses
-  %.us-phi3611796 = phi i64 [ %.us-phi3611797, %.loopexit.i.loopexit391 ], [ %.us-phi3611797, %.loopexit.i.loopexit ], [ %.us-phi3611797, %.backedge462.i ], [ %i.cx, %.backedge469.i.us ], [ %.us-phi3611797, %.loopexit.i.loopexit386 ], [ %.us-phi3611797, %._crit_edge614.i ], [ %.us-phi3611797, %.backedge464.i ], [ %.us-phi3611797, %.loopexit.i.loopexit387 ], [ %i.da, %.lr.ph.i.preheader ], [ %.us-phi3611797, %.backedge466.i ] ; 2 uses
+  %.us-phi3611796 = phi i64 [ %.us-phi3611797, %.loopexit.i.loopexit391 ], [ %.us-phi3611797, %.loopexit.i.loopexit ], [ %.us-phi3611797, %.backedge462.i ], [ %i.cx, %.backedge469.i.us ], [ %.us-phi3611797, %.loopexit.i.loopexit386 ], [ %.us-phi3611797, %._crit_edge614.i ], [ %.us-phi3611797, %.backedge464.i ], [ %.us-phi3611797, %.loopexit.i.loopexit387 ], [ %i.da, %.lr.ph.i.preheader ], [ %.us-phi3611797, %.backedge466.i ]
   %.promoted627 = phi i64 [ %.promoted, %.loopexit.i.loopexit391 ], [ %.promoted, %.loopexit.i.loopexit ], [ %.promoted, %.backedge462.i ], [ %i.cy, %.backedge469.i.us ], [ %.promoted, %.loopexit.i.loopexit386 ], [ %.promoted, %._crit_edge614.i ], [ %.promoted, %.backedge464.i ], [ %.promoted, %.loopexit.i.loopexit387 ], [ 1, %.lr.ph.i.preheader ], [ %.promoted, %.backedge466.i ] ; 2 uses
   %i.ed = phi i64 [ %i.ec, %.loopexit.i.loopexit391 ], [ %i.dy, %.loopexit.i.loopexit ], [ %i.kp, %.backedge462.i ], [ %i.cp, %.lr.ph.i.preheader ], [ %i.ea, %.loopexit.i.loopexit386 ], [ %i.dn, %._crit_edge614.i ], [ %i.kp, %.backedge464.i ], [ %i.eb, %.loopexit.i.loopexit387 ], [ %i.cp, %.backedge469.i.us ], [ %i.kp, %.backedge466.i ]
   %i.ee = load <2 x i64>, ptr %i.bj, align 8, !alias.scope !3492
@@ -875,8 +877,8 @@ _RNvMs_NtNtNtCs7gfv9tzbXmh_6yara_x2re4fast6fastvmNtB4_6FastVM28try_match_masked_
   br i1 %.not218.i, label %._crit_edge614.i, label %.split.i
 
 bb.bl:                                            ; preds = %.lr.ph606.split.i
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtCskKLDkoKarTP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @6, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @7) #39, !noalias !3496
   unreachable
 
@@ -947,8 +949,8 @@ bb.bs:                                            ; preds = %bb.br
   br i1 %.not.i.i, label %bb.bt, label %bb.bu, !prof !14
 
 bb.bt:                                            ; preds = %bb.bs
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtCskKLDkoKarTP_4core9panicking5panic(ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) @6, i64 noundef 40, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @347) #39, !noalias !3533
   unreachable
 
@@ -966,8 +968,8 @@ bb.bu:                                            ; preds = %bb.bs
   ], !prof !49
 
 bb.bv:                                            ; preds = %bb.bu
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !noalias !3534
   store i8 %i.kt, ptr %i.u, align 1, !noalias !3534
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t), !noalias !3534
@@ -986,8 +988,8 @@ bb.bw:                                            ; preds = %bb.bu
   br i1 %.not60.i.i, label %bb.bx, label %.lr.ph602.i, !prof !14
 
 bb.bx:                                            ; preds = %bb.bw
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef %i.kw, i64 noundef range(i64 0, -9223372036854775808) %i.kr, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @348) #39, !noalias !3533
   unreachable
 
@@ -1000,8 +1002,8 @@ bb.by:                                            ; preds = %bb.bu
   br i1 %.not58.i.i, label %bb.bz, label %bb.ca, !prof !14
 
 bb.bz:                                            ; preds = %bb.by
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef %i.kz, i64 noundef range(i64 0, -9223372036854775808) %i.kr, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @350) #39, !noalias !3533
   unreachable
 
@@ -1012,8 +1014,8 @@ bb.ca:                                            ; preds = %bb.by
   br i1 %.not59.i.i, label %bb.cb, label %bb.cn, !prof !14
 
 bb.cb:                                            ; preds = %bb.ca
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef %i.kz, i64 noundef %i.lb, i64 noundef range(i64 0, -9223372036854775808) %i.kr, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @349) #39, !noalias !3533
   unreachable
 
@@ -1026,8 +1028,8 @@ bb.cc:                                            ; preds = %bb.bu
   br i1 %.not57.i.i, label %bb.cd, label %.lr.ph600.i, !prof !14
 
 bb.cd:                                            ; preds = %bb.cc
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef %i.le, i64 noundef range(i64 0, -9223372036854775808) %i.kr, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @351) #39, !noalias !3533
   unreachable
 
@@ -1036,8 +1038,8 @@ bb.ce:                                            ; preds = %bb.bu
   br i1 %i.lf, label %bb.cf, label %.lr.ph600.i, !prof !14
 
 bb.cf:                                            ; preds = %bb.ce
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef range(i64 0, -9223372036854775808) %i.kr, i64 noundef range(i64 0, -9223372036854775808) %i.kr, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @352) #39, !noalias !3533
   unreachable
 
@@ -1046,14 +1048,14 @@ bb.cg:                                            ; preds = %bb.bu
   br i1 %i.lg, label %bb.ch, label %.lr.ph600.i, !prof !14
 
 bb.ch:                                            ; preds = %bb.cg
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef 3, i64 noundef range(i64 0, -9223372036854775808) %i.kr, i64 noundef range(i64 0, -9223372036854775808) %i.kr, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @353) #39, !noalias !3533
   unreachable
 
 bb.ci:                                            ; preds = %bb.br
-  store i64 %.us-phi3611797, ptr %i.ad, align 8
   store i64 %.us-phi3621820, ptr %i.aa, align 1
+  store i64 %.us-phi3611822, ptr %i.ad, align 1
   call void @_RNvNtNtCskKLDkoKarTP_4core5slice5index16slice_index_fail(i64 noundef %i.kp, i64 noundef %i.bw, i64 noundef %i.bw, ptr noalias nofree noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @8) #39, !noalias !3496
   unreachable
 
@@ -1218,8 +1220,8 @@ _RINvMNtNtNtCs7gfv9tzbXmh_6yara_x2re4fast6fastvmNtB3_6FastVM9try_matchNtB7_10Fwd
   br label %bb.cw
 
 _RINvMNtNtNtCs7gfv9tzbXmh_6yara_x2re4fast6fastvmNtB3_6FastVM9try_matchNtB7_10FwdCodeLocNCINvNtNtB9_7scanner7context13verify_regexpNCNvMs0_B1r_NtB1r_11ScanContext17handle_atom_match0E0EB9_.exit.loopexit: ; preds = %.loopexit.i
-  store i64 %.us-phi3611796, ptr %i.ad, align 8
   store i64 %.us-phi3621819, ptr %i.aa, align 1
+  store i64 %.us-phi3611821, ptr %i.ad, align 1
   br label %_RINvMNtNtNtCs7gfv9tzbXmh_6yara_x2re4fast6fastvmNtB3_6FastVM9try_matchNtB7_10FwdCodeLocNCINvNtNtB9_7scanner7context13verify_regexpNCNvMs0_B1r_NtB1r_11ScanContext17handle_atom_match0E0EB9_.exit
 
 _RINvMNtNtNtCs7gfv9tzbXmh_6yara_x2re4fast6fastvmNtB3_6FastVM9try_matchNtB7_10FwdCodeLocNCINvNtNtB9_7scanner7context13verify_regexpNCNvMs0_B1r_NtB1r_11ScanContext17handle_atom_match0E0EB9_.exit: ; preds = %_RINvMNtNtNtCs7gfv9tzbXmh_6yara_x2re4fast6fastvmNtB3_6FastVM9try_matchNtB7_10FwdCodeLocNCINvNtNtB9_7scanner7context13verify_regexpNCNvMs0_B1r_NtB1r_11ScanContext17handle_atom_match0E0EB9_.exit.loopexit, %bb.g
@@ -1622,7 +1624,7 @@ define internal fastcc void @_RNvNtNtCs7gfv9tzbXmh_6yara_x7scanner7context13veri
 _RNvNtCscstn3lKcJpi_6base646encode11encoded_len.exit:
   %i.a = alloca [24 x i8], align 8                ; 8 uses
   %i.b = alloca [264 x i8], align 8               ; 14 uses
-  %i.c = alloca [264 x i8], align 8               ; 15 uses
+  %i.c = alloca [264 x i8], align 8               ; 14 uses
   %i.d = urem i64 %2, 3                           ; 2 uses
   %i.e = udiv i64 %2, 3
   %i.f = shl nuw i64 %i.e, 2
@@ -1797,7 +1799,7 @@ bb.w:                                             ; preds = %bb.q
 
 .lr.ph:                                           ; preds = %bb.w
   %i.ar = getelementptr inbounds nuw i8, ptr %3, i64 %i.o
-  %i.as = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 3 uses
+  %i.as = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 4 uses
   br label %bb.x
 
 bb.x:                                             ; preds = %.lr.ph, %bb.an
@@ -1813,16 +1815,16 @@ bb.x:                                             ; preds = %.lr.ph, %bb.an
 .thread.loopexit:                                 ; preds = %bb.an
   %.pre = load i64, ptr %i.aa, align 8, !alias.scope !5980
   %.pre86 = load ptr, ptr %i.c, align 8, !alias.scope !5980
+  %.pre87 = load i64, ptr %i.as, align 8, !alias.scope !5980
   br label %.thread
 
 .thread:                                          ; preds = %.thread.loopexit, %bb.w
+  %9 = phi i64 [ %.pre87, %.thread.loopexit ], [ undef, %bb.w ]
   %i.ay = phi ptr [ %.pre86, %.thread.loopexit ], [ undef, %bb.w ]
   %i.az = phi i64 [ %.pre, %.thread.loopexit ], [ 0, %bb.w ] ; 2 uses
   %i.ba = icmp ugt i64 %i.az, 256                 ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
-  %10 = load i64, ptr %9, align 8, !alias.scope !5980
   %.sink11.i = select i1 %i.ba, ptr %i.ay, ptr %i.c
-  %.sink10.i = select i1 %i.ba, i64 %10, i64 %i.az
+  %.sink10.i = select i1 %i.ba, i64 %9, i64 %i.az
   br label %bb.v
 
 bb.y:                                             ; preds = %bb.z, %bb.ab
@@ -2225,7 +2227,7 @@ bb.a:
   %i.c = alloca [24 x i8], align 8                ; 3 uses
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 8
   %.sroa.510 = alloca [16 x i8], align 8          ; 4 uses
-  %i.e = alloca [16 x i8], align 8                ; 6 uses
+  %i.e = alloca [16 x i8], align 8                ; 5 uses
   %i.f = getelementptr inbounds nuw i8, ptr %i.b, i64 8
   %i.g = load i8, ptr %1, align 8, !range !28, !noundef !10
   switch i8 %i.g, label %default.unreachable22 [
@@ -2434,12 +2436,13 @@ bb.z:                                             ; preds = %bb.x
   unreachable
 
 .sink.split:                                      ; preds = %bb.x, %bb.y
-  %.sink23 = phi ptr [ %i.bn, %bb.y ], [ %i.bi, %bb.x ]
+  %.sink23 = phi ptr [ %i.bn, %bb.y ], [ %i.bi, %bb.x ] ; 2 uses
   %i.bs = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   store ptr %.sink23, ptr %i.bs, align 8
   br label %bb.aa
 
 bb.aa:                                            ; preds = %.sink.split, %bb.f
+  %2 = phi ptr [ undef, %bb.f ], [ %.sink23, %.sink.split ]
   store i64 %i.r, ptr %i.e, align 8
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.510)
   %i.bt = getelementptr inbounds nuw i8, ptr %1, i64 8 ; 2 uses
@@ -2458,12 +2461,10 @@ bb.ac:                                            ; preds = %bb.aa
 
 bb.ad:                                            ; preds = %bb.aa, %bb.af
   %.sroa.08.0 = phi i64 [ %.sroa.08.0.copyload9, %bb.af ], [ -1, %bb.aa ]
-  %2 = getelementptr inbounds nuw i8, ptr %i.e, i64 8
-  %3 = load ptr, ptr %2, align 8
   %i.bv = getelementptr inbounds nuw i8, ptr %0, i64 32
   store i64 %i.r, ptr %i.bv, align 8
   %i.bw = getelementptr inbounds nuw i8, ptr %0, i64 40
-  store ptr %3, ptr %i.bw, align 8
+  store ptr %2, ptr %i.bw, align 8
   %i.bx = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %.sroa.08.0, ptr %i.bx, align 8
   %.sroa.510.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 16

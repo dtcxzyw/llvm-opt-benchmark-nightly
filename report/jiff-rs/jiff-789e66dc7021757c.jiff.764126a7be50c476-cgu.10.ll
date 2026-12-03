@@ -204,7 +204,7 @@ bb.u:                                             ; preds = %bb.t, %bb.t
   %i.az = add i64 %.sroa.6.0.i.i.in, -2
   %i.ba = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i84.pn, i64 2
   tail call void @llvm.experimental.noalias.scope.decl(metadata !434)
-  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  %.sroa.5.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.sroa.431.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   br label %bb.v
@@ -283,23 +283,25 @@ _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit: ; preds = %b
   call void @_RNvNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction3imp(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.c, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.bu, i64 noundef %i.bt) #19, !noalias !440
   %.pr = load i32, ptr %i.c, align 8, !noalias !438 ; 2 uses
   %i.bv = icmp eq i32 %.pr, 2
-  %.sroa.532.0.copyload.i.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !438 ; 2 uses
   br i1 %i.bv, label %bb.ae, label %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge
 
 _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge: ; preds = %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit
+  %.sroa.431.0.copyload.i.i.pre = load i32, ptr %.sroa.431.0..sroa_idx.i.i, align 4, !noalias !438
+  %.sroa.532.0.copyload.i.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !438
   %.sroa.633.0.copyload.i.i.pre = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !438
   %i.bw = trunc i32 %.pr to i1
   br label %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit.thread
 
 bb.ae:                                            ; preds = %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit
+  %4 = load ptr, ptr %.sroa.5.0..sroa_idx.i, align 8, !noalias !438, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !438
   br label %_RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_date_designator.exit
 
 _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit.thread: ; preds = %bb.ad, %bb.ac, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge
   %.sroa.633.0.copyload.i.i = phi i64 [ %.sroa.633.0.copyload.i.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ %i.bp, %bb.ac ], [ %i.bp, %bb.ad ] ; 2 uses
   %.sroa.532.0.copyload.i.i = phi ptr [ %.sroa.532.0.copyload.i.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ %i.bq, %bb.ac ], [ %i.bq, %bb.ad ] ; 2 uses
-  %4 = phi i1 [ %i.bw, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ false, %bb.ac ], [ false, %bb.ad ]
-  %.sroa.431.0.copyload.i.i = load i32, ptr %.sroa.431.0..sroa_idx.i.i, align 4, !noalias !438
+  %.sroa.431.0.copyload.i.i = phi i32 [ %.sroa.431.0.copyload.i.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ undef, %bb.ac ], [ undef, %bb.ad ]
+  %5 = phi i1 [ %i.bw, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ false, %bb.ac ], [ false, %bb.ad ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !438
   tail call void @llvm.experimental.noalias.scope.decl(metadata !441)
   %.not.i12 = icmp eq i64 %.sroa.633.0.copyload.i.i, 0
@@ -365,7 +367,7 @@ bb.al:                                            ; preds = %bb.aj, %bb.ai
   %i.ck = zext i1 %i.cj to i8
   %.sroa.02.0.i.i42.i = or i8 %i.bb, %i.ck        ; 2 uses
   store i8 %.sroa.02.0.i.i42.i, ptr %i.k, align 8, !alias.scope !444
-  br i1 %4, label %bb.am, label %bb.v
+  br i1 %5, label %bb.am, label %bb.v
 
 bb.am:                                            ; preds = %bb.al
   %i.cl = call { i64, ptr } @_RNvMNtNtCsa9sSWSfjDbm_4jiff3fmt4utilNtB2_13DurationUnits12set_fraction(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.f, i32 noundef %.sroa.431.0.copyload.i.i), !noalias !446 ; 2 uses
@@ -389,7 +391,7 @@ bb.ao:                                            ; preds = %_RNvMs6_NtNtNtCsa9s
   br label %_RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_date_designator.exit
 
 _RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_date_designator.exit: ; preds = %bb.an, %bb.ak, %bb.ae, %bb.ab, %bb.ah, %bb.af, %bb.r, %bb.k, %bb.o, %bb.m, %bb.c, %.thread, %bb.ao
-  %.sroa.9.0.ph.in = phi ptr [ %i.cr, %bb.ao ], [ %i.ao, %bb.o ], [ %i.r, %.thread ], [ %i.u, %bb.c ], [ %i.ax, %bb.r ], [ %i.ai, %bb.k ], [ %i.ak, %bb.m ], [ %i.co, %bb.an ], [ %i.cg, %bb.ak ], [ %i.bo, %bb.ab ], [ %.sroa.532.0.copyload.i.i.pre, %bb.ae ], [ %i.bx, %bb.af ], [ %i.cc, %bb.ah ]
+  %.sroa.9.0.ph.in = phi ptr [ %i.cr, %bb.ao ], [ %i.ao, %bb.o ], [ %i.r, %.thread ], [ %i.u, %bb.c ], [ %i.ax, %bb.r ], [ %i.ai, %bb.k ], [ %i.ak, %bb.m ], [ %i.co, %bb.an ], [ %i.cg, %bb.ak ], [ %i.bo, %bb.ab ], [ %4, %bb.ae ], [ %i.bx, %bb.af ], [ %i.cc, %bb.ah ]
   store ptr %.sroa.9.0.ph.in, ptr %0, align 8
   %i.cs = getelementptr inbounds nuw i8, ptr %0, i64 60
   store i8 -2, ptr %i.cs, align 4
@@ -686,7 +688,7 @@ bb.g:                                             ; preds = %bb.e, %bb.e
   %i.x = add i64 %.sroa.6.0.i60, -2
   %i.y = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i2361, i64 2
   tail call void @llvm.experimental.noalias.scope.decl(metadata !507)
-  %.sroa.5.0..sroa_idx.i27 = getelementptr inbounds nuw i8, ptr %i.b, i64 8
+  %.sroa.5.0..sroa_idx.i27 = getelementptr inbounds nuw i8, ptr %i.b, i64 8 ; 2 uses
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 16
   %.sroa.431.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.b, i64 4
   br label %bb.h
@@ -767,23 +769,25 @@ _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit: ; preds = %b
   call void @_RNvNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction3imp(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.b, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.au, i64 noundef %i.at) #19, !noalias !513
   %.pr = load i32, ptr %i.b, align 8, !noalias !511 ; 2 uses
   %i.av = icmp eq i32 %.pr, 2
-  %.sroa.532.0.copyload.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx.i27, align 8, !noalias !511 ; 2 uses
   br i1 %i.av, label %bb.q, label %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge
 
 _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge: ; preds = %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit
+  %.sroa.431.0.copyload.i.pre = load i32, ptr %.sroa.431.0..sroa_idx.i, align 4, !noalias !511
+  %.sroa.532.0.copyload.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx.i27, align 8, !noalias !511
   %.sroa.633.0.copyload.i.pre = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !511
   %i.aw = trunc i32 %.pr to i1
   br label %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit.thread
 
 bb.q:                                             ; preds = %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit
+  %4 = load ptr, ptr %.sroa.5.0..sroa_idx.i27, align 8, !noalias !511, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !511
   br label %_RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_time_designator.exit
 
 _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit.thread: ; preds = %bb.p, %bb.o, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge
   %.sroa.633.0.copyload.i = phi i64 [ %.sroa.633.0.copyload.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ %i.ap, %bb.o ], [ %i.ap, %bb.p ] ; 2 uses
   %.sroa.532.0.copyload.i = phi ptr [ %.sroa.532.0.copyload.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ %i.aq, %bb.o ], [ %i.aq, %bb.p ] ; 2 uses
-  %4 = phi i1 [ %i.aw, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ false, %bb.o ], [ false, %bb.p ]
-  %.sroa.431.0.copyload.i = load i32, ptr %.sroa.431.0..sroa_idx.i, align 4, !noalias !511
+  %.sroa.431.0.copyload.i = phi i32 [ %.sroa.431.0.copyload.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ undef, %bb.o ], [ undef, %bb.p ]
+  %5 = phi i1 [ %i.aw, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ false, %bb.o ], [ false, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b), !noalias !511
   tail call void @llvm.experimental.noalias.scope.decl(metadata !514)
   %.not.i26 = icmp eq i64 %.sroa.633.0.copyload.i, 0
@@ -848,7 +852,7 @@ bb.x:                                             ; preds = %bb.v, %bb.u
   %i.bj = zext i1 %i.bi to i8
   %.sroa.02.0.i.i = or i8 %i.z, %i.bj             ; 2 uses
   store i8 %.sroa.02.0.i.i, ptr %i.j, align 8, !alias.scope !518, !noalias !517
-  br i1 %4, label %bb.y, label %bb.h
+  br i1 %5, label %bb.y, label %bb.h
 
 bb.y:                                             ; preds = %bb.x
   %i.bk = call { i64, ptr } @_RNvMNtNtCsa9sSWSfjDbm_4jiff3fmt4utilNtB2_13DurationUnits12set_fraction(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.f, i32 noundef %.sroa.431.0.copyload.i), !noalias !520 ; 2 uses
@@ -992,7 +996,7 @@ bb.af:                                            ; preds = %bb.ad
   br label %_RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_time_designator.exit
 
 _RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_time_designator.exit: ; preds = %bb.af, %bb.ae, %bb.ac, %bb.z, %bb.w, %bb.q, %bb.n, %bb.t, %bb.r, %bb.c, %.thread, %bb.f, %bb.aa
-  %.sink241.sink = phi ptr [ %i.bc, %bb.t ], [ %i.cu, %bb.ac ], [ %i.bq, %bb.aa ], [ %i.q, %.thread ], [ %i.w, %bb.f ], [ %i.t, %bb.c ], [ %i.bn, %bb.z ], [ %i.be, %bb.w ], [ %i.ao, %bb.n ], [ %.sroa.532.0.copyload.i.pre, %bb.q ], [ %i.ax, %bb.r ], [ %i.dc, %bb.af ], [ %i.db, %bb.ae ]
+  %.sink241.sink = phi ptr [ %i.bc, %bb.t ], [ %i.cu, %bb.ac ], [ %i.bq, %bb.aa ], [ %i.q, %.thread ], [ %i.w, %bb.f ], [ %i.t, %bb.c ], [ %i.bn, %bb.z ], [ %i.be, %bb.w ], [ %i.ao, %bb.n ], [ %4, %bb.q ], [ %i.ax, %bb.r ], [ %i.dc, %bb.af ], [ %i.db, %bb.ae ]
   %.sink = phi i64 [ 1, %bb.t ], [ 1, %bb.ac ], [ 1, %bb.aa ], [ 1, %.thread ], [ 1, %bb.f ], [ 1, %bb.c ], [ 1, %bb.z ], [ 1, %bb.w ], [ 1, %bb.n ], [ 1, %bb.q ], [ 1, %bb.r ], [ 0, %bb.af ], [ 1, %bb.ae ]
   %i.de = getelementptr inbounds nuw i8, ptr %0, i64 8
   store ptr %.sink241.sink, ptr %i.de, align 8
@@ -1090,7 +1094,7 @@ bb.g:                                             ; preds = %bb.e, %bb.e
   %i.z = add i64 %.sroa.6.0.i72, -2
   %i.aa = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i73, i64 2
   tail call void @llvm.experimental.noalias.scope.decl(metadata !568)
-  %.sroa.5.0..sroa_idx.i36 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  %.sroa.5.0..sroa_idx.i36 = getelementptr inbounds nuw i8, ptr %i.c, i64 8 ; 2 uses
   %.sroa.6.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 16
   %.sroa.431.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.c, i64 4
   br label %bb.h
@@ -1171,23 +1175,25 @@ _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit: ; preds = %b
   call void @_RNvNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction3imp(ptr noalias nofree noundef nonnull sret([24 x i8]) align 8 captures(none) dereferenceable(24) %i.c, ptr noalias nofree noundef nonnull readonly captures(address, read_provenance) %i.aw, i64 noundef %i.av) #19, !noalias !574
   %.pr = load i32, ptr %i.c, align 8, !noalias !572 ; 2 uses
   %i.ax = icmp eq i32 %.pr, 2
-  %.sroa.532.0.copyload.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx.i36, align 8, !noalias !572 ; 2 uses
   br i1 %i.ax, label %bb.q, label %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge
 
 _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge: ; preds = %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit
+  %.sroa.431.0.copyload.i.pre = load i32, ptr %.sroa.431.0..sroa_idx.i, align 4, !noalias !572
+  %.sroa.532.0.copyload.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx.i36, align 8, !noalias !572
   %.sroa.633.0.copyload.i.pre = load i64, ptr %.sroa.6.0..sroa_idx.i, align 8, !noalias !572
   %i.ay = trunc i32 %.pr to i1
   br label %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit.thread
 
 bb.q:                                             ; preds = %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit
+  %4 = load ptr, ptr %.sroa.5.0..sroa_idx.i36, align 8, !noalias !572, !noundef !5
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !572
   br label %_RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_time_designator.exit
 
 _RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit.thread: ; preds = %bb.p, %bb.o, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge
   %.sroa.633.0.copyload.i = phi i64 [ %.sroa.633.0.copyload.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ %i.ar, %bb.o ], [ %i.ar, %bb.p ] ; 2 uses
   %.sroa.532.0.copyload.i = phi ptr [ %.sroa.532.0.copyload.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ %i.as, %bb.o ], [ %i.as, %bb.p ] ; 2 uses
-  %4 = phi i1 [ %i.ay, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ false, %bb.o ], [ false, %bb.p ]
-  %.sroa.431.0.copyload.i = load i32, ptr %.sroa.431.0..sroa_idx.i, align 4, !noalias !572
+  %.sroa.431.0.copyload.i = phi i32 [ %.sroa.431.0.copyload.i.pre, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ undef, %bb.o ], [ undef, %bb.p ]
+  %5 = phi i1 [ %i.ay, %_RNvNtNtCsa9sSWSfjDbm_4jiff3fmt4util23parse_temporal_fraction.exit._crit_edge ], [ false, %bb.o ], [ false, %bb.p ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c), !noalias !572
   tail call void @llvm.experimental.noalias.scope.decl(metadata !575)
   %.not.i35 = icmp eq i64 %.sroa.633.0.copyload.i, 0
@@ -1252,7 +1258,7 @@ bb.x:                                             ; preds = %bb.v, %bb.u
   %i.bl = zext i1 %i.bk to i8
   %.sroa.02.0.i.i = or i8 %i.ab, %i.bl            ; 2 uses
   store i8 %.sroa.02.0.i.i, ptr %i.l, align 8, !alias.scope !579, !noalias !578
-  br i1 %4, label %bb.y, label %bb.h
+  br i1 %5, label %bb.y, label %bb.h
 
 bb.y:                                             ; preds = %bb.x
   %i.bm = call { i64, ptr } @_RNvMNtNtCsa9sSWSfjDbm_4jiff3fmt4utilNtB2_13DurationUnits12set_fraction(ptr noalias nofree noundef nonnull align 8 dereferenceable(96) %i.h, i32 noundef %.sroa.431.0.copyload.i), !noalias !581 ; 2 uses
@@ -1404,7 +1410,7 @@ bb.ag:                                            ; preds = %_RNvMs6_NtNtNtCsa9s
   ret void
 
 _RNvMs6_NtNtNtCsa9sSWSfjDbm_4jiff3fmt8temporal6parserNtB5_10SpanParser26parse_unit_time_designator.exit: ; preds = %bb.aa, %bb.f, %.thread, %bb.c, %bb.r, %bb.t, %bb.n, %bb.q, %bb.w, %bb.z, %bb.ac
-  %.sink = phi ptr [ %i.cp, %bb.ac ], [ %i.bs, %bb.aa ], [ %i.s, %.thread ], [ %i.y, %bb.f ], [ %i.v, %bb.c ], [ %i.bp, %bb.z ], [ %i.bg, %bb.w ], [ %i.aq, %bb.n ], [ %.sroa.532.0.copyload.i.pre, %bb.q ], [ %i.az, %bb.r ], [ %i.be, %bb.t ]
+  %.sink = phi ptr [ %i.cp, %bb.ac ], [ %i.bs, %bb.aa ], [ %i.s, %.thread ], [ %i.y, %bb.f ], [ %i.v, %bb.c ], [ %i.bp, %bb.z ], [ %i.bg, %bb.w ], [ %i.aq, %bb.n ], [ %4, %bb.q ], [ %i.az, %bb.r ], [ %i.be, %bb.t ]
   store ptr %.sink, ptr %0, align 8
   %i.cy = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 -1, ptr %i.cy, align 8

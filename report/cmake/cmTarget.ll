@@ -205,7 +205,7 @@ bb.ax:                                            ; preds = %bb.aw
 _ZN12_GLOBAL__N_124UsageRequirementProperty15CopyFromEntriesE7cmRangeIN9__gnu_cxx17__normal_iteratorIPK2BTINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt6vectorISB_SaISB_EEEEE.exit: ; preds = %bb.ax
   %i.iq = load ptr, ptr %0, align 8, !tbaa !56    ; 4 uses
   %i.ir = getelementptr inbounds nuw i8, ptr %i.iq, i64 8
-  %i.is = load ptr, ptr %i.ir, align 8, !tbaa !150 ; 2 uses
+  %i.is = load ptr, ptr %i.ir, align 8, !tbaa !150 ; 3 uses
   %i.it = getelementptr inbounds nuw i8, ptr %i.iq, i64 472 ; 2 uses
   %i.iu = getelementptr inbounds nuw i8, ptr %i.is, i64 416
   %i.iv = load ptr, ptr %i.iu, align 8, !tbaa !183 ; 2 uses
@@ -231,22 +231,23 @@ bb.ay:                                            ; preds = %.noexc259, %.lr.ph.
   br i1 %.not.i.i, label %.loopexit949.loopexit, label %bb.ay, !llvm.loop !6
 
 .loopexit949.loopexit:                            ; preds = %.noexc259
-  %.pre1051 = load ptr, ptr %0, align 8, !tbaa !56
+  %.pre1051 = load ptr, ptr %0, align 8, !tbaa !56 ; 2 uses
+  %.phi.trans.insert1052 = getelementptr inbounds nuw i8, ptr %.pre1051, i64 8
+  %.pre1053 = load ptr, ptr %.phi.trans.insert1052, align 8, !tbaa !150
   br label %.loopexit949
 
 .loopexit949:                                     ; preds = %.loopexit949.loopexit, %_ZN12_GLOBAL__N_124UsageRequirementProperty15CopyFromEntriesE7cmRangeIN9__gnu_cxx17__normal_iteratorIPK2BTINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt6vectorISB_SaISB_EEEEE.exit
-  %i.jb = phi ptr [ %.pre1051, %.loopexit949.loopexit ], [ %i.iq, %_ZN12_GLOBAL__N_124UsageRequirementProperty15CopyFromEntriesE7cmRangeIN9__gnu_cxx17__normal_iteratorIPK2BTINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt6vectorISB_SaISB_EEEEE.exit ] ; 3 uses
+  %i.jb = phi ptr [ %.pre1053, %.loopexit949.loopexit ], [ %i.is, %_ZN12_GLOBAL__N_124UsageRequirementProperty15CopyFromEntriesE7cmRangeIN9__gnu_cxx17__normal_iteratorIPK2BTINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt6vectorISB_SaISB_EEEEE.exit ]
+  %40 = phi ptr [ %.pre1051, %.loopexit949.loopexit ], [ %i.iq, %_ZN12_GLOBAL__N_124UsageRequirementProperty15CopyFromEntriesE7cmRangeIN9__gnu_cxx17__normal_iteratorIPK2BTINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEESt6vectorISB_SaISB_EEEEE.exit ] ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #30
-  %40 = getelementptr inbounds nuw i8, ptr %i.jb, i64 8
-  %41 = load ptr, ptr %40, align 8, !tbaa !150
-  %i.jc = invoke { ptr, ptr } @_ZNK10cmMakefile24GetCompileOptionsEntriesB5cxx11Ev(ptr noundef nonnull align 8 dereferenceable(2952) %41)
+  %i.jc = invoke { ptr, ptr } @_ZNK10cmMakefile24GetCompileOptionsEntriesB5cxx11Ev(ptr noundef nonnull align 8 dereferenceable(2952) %i.jb)
           to label %bb.az unwind label %.loopexit.split-lp945.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp ; 2 uses
 
 bb.az:                                            ; preds = %.loopexit949
   %i.jd = extractvalue { ptr, ptr } %i.jc, 0
   %i.je = extractvalue { ptr, ptr } %i.jc, 1
-  %i.jf = getelementptr inbounds nuw i8, ptr %i.jb, i64 816 ; 2 uses
-  %i.jg = getelementptr inbounds nuw i8, ptr %i.jb, i64 824
+  %i.jf = getelementptr inbounds nuw i8, ptr %40, i64 816 ; 2 uses
+  %i.jg = getelementptr inbounds nuw i8, ptr %40, i64 824
   %i.jh = load ptr, ptr %i.jg, align 8, !tbaa !157
   %i.ji = load ptr, ptr %i.jf, align 8, !tbaa !157 ; 2 uses
   %i.jj = ptrtoint ptr %i.jh to i64

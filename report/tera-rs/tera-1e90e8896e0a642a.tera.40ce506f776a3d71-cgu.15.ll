@@ -204,7 +204,7 @@ bb.a:
   %.sroa.7.i94 = alloca [6 x i8], align 2         ; 2 uses
   %.sroa.7.i78 = alloca [6 x i8], align 2         ; 2 uses
   %.sroa.7.i62 = alloca [6 x i8], align 2         ; 4 uses
-  %i.a = alloca [24 x i8], align 8                ; 8 uses
+  %i.a = alloca [24 x i8], align 8                ; 5 uses
     #dbg_declare(ptr %.sroa.7.i62, !16592, !DIExpression(DW_OP_LLVM_fragment, 16, 48), !15797)
     #dbg_value(ptr poison, !16606, !DIExpression(), !15803)
     #dbg_value(ptr poison, !16615, !DIExpression(), !15804)
@@ -607,18 +607,12 @@ bb.cr:                                            ; preds = %bb.br
     #dbg_value(i64 poison, !16592, !DIExpression(DW_OP_LLVM_fragment, 128, 64), !16978)
     #dbg_value(i8 -1, !16592, !DIExpression(DW_OP_LLVM_fragment, 0, 8), !16393)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !dbg !17216, !noalias !16979
-  %.sroa.451.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.a, i64 1, !dbg !17217
-  %.sroa.510.i.sroa.0.0.copyload140 = load i8, ptr %.sroa.451.0..sroa_idx.i, align 1, !dbg !17220, !noalias !16979
-  %.sroa.510.i.sroa.6.0..sroa.451.0..sroa_idx.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 8, !dbg !17220
-  %.sroa.510.i.sroa.6.0.copyload141 = load i64, ptr %.sroa.510.i.sroa.6.0..sroa.451.0..sroa_idx.i.sroa_idx, align 8, !dbg !17220, !noalias !16979
-  %.sroa.510.i.sroa.7.0..sroa.451.0..sroa_idx.i.sroa_idx = getelementptr inbounds nuw i8, ptr %i.a, i64 16, !dbg !17220
-  %.sroa.510.i.sroa.7.0.copyload142 = load i64, ptr %.sroa.510.i.sroa.7.0..sroa.451.0..sroa_idx.i.sroa_idx, align 8, !dbg !17220, !noalias !16979
   br label %bb.cs, !dbg !17220
 
 bb.cs:                                            ; preds = %bb.cr, %bb.cq
-  %.sroa.510.i.sroa.7.0 = phi i64 [ %.sroa.510.i.sroa.7.0.copyload142, %bb.cr ], [ %.sroa.30156.0, %bb.cq ], !dbg !16978
-  %.sroa.510.i.sroa.6.0 = phi i64 [ %.sroa.510.i.sroa.6.0.copyload141, %bb.cr ], [ %.sroa.20155.0, %bb.cq ], !dbg !16978
-  %.sroa.510.i.sroa.0.0 = phi i8 [ %.sroa.510.i.sroa.0.0.copyload140, %bb.cr ], [ %.sroa.15153.0, %bb.cq ], !dbg !16978
+  %.sroa.510.i.sroa.7.0 = phi i64 [ undef, %bb.cr ], [ %.sroa.30156.0, %bb.cq ], !dbg !16978
+  %.sroa.510.i.sroa.6.0 = phi i64 [ undef, %bb.cr ], [ %.sroa.20155.0, %bb.cq ], !dbg !16978
+  %.sroa.510.i.sroa.0.0 = phi i8 [ undef, %bb.cr ], [ %.sroa.15153.0, %bb.cq ], !dbg !16978
   %.sroa.08.0.i = phi i8 [ 3, %bb.cr ], [ %.sroa.0152.0, %bb.cq ], !dbg !16978
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !dbg !17221, !noalias !16979
   br label %_RNvXsW_NtCs5yXxDE1DkoT_4tera5valueNtB5_10ValueInnerNtNtCsf3Ta7LF998c_4core5clone5Clone5clone.exit, !dbg !17222

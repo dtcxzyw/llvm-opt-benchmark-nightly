@@ -204,16 +204,13 @@ bb.k:                                             ; preds = %bb.i, %bb.j
   %i.v = phi ptr [ %i.u, %bb.j ], [ @nmin_cmp, %bb.i ]
   %i.w = getelementptr inbounds nuw i8, ptr %5, i64 40 ; 3 uses
   store ptr %i.v, ptr %i.w, align 8, !tbaa !129
-  %i.x = getelementptr inbounds nuw i8, ptr %5, i64 48 ; 2 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %5, i64 48
   %i.y = trunc i32 %3 to i8
-  %6 = load i8, ptr %i.x, align 8
-  %7 = and i8 %i.y, 1
-  %i.z = and i8 %6, -4
+  %i.z = and i8 %i.y, 1
   %i.aa = trunc i32 %2 to i8
   %i.ab = shl i8 %i.aa, 1
   %i.ac = and i8 %i.ab, 2
-  %8 = or disjoint i8 %i.ac, %7
-  %i.ad = or disjoint i8 %8, %i.z
+  %i.ad = or disjoint i8 %i.ac, %i.z
   store i8 %i.ad, ptr %i.x, align 8
   %.not42 = icmp eq i32 %4, 0
   br i1 %.not42, label %bb.n, label %.preheader

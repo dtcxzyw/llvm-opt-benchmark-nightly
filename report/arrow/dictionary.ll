@@ -204,7 +204,7 @@ bb.c:                                             ; preds = %bb.a
   %.sroa.0.0.copyload.i.i = load ptr, ptr %i.c, align 8 ; 2 uses
   %i.d = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i.i, i64 16 ; 4 uses
   %i.e = getelementptr inbounds nuw i8, ptr %.sroa.0.0.copyload.i.i, i64 24 ; 3 uses
-  %i.f = load ptr, ptr %i.e, align 8, !tbaa !149  ; 3 uses
+  %i.f = load ptr, ptr %i.e, align 8, !tbaa !149  ; 4 uses
   %i.g = load ptr, ptr %i.d, align 8, !tbaa !150
   %i.h = ptrtoint ptr %i.f to i64                 ; 2 uses
   %i.i = ptrtoint ptr %i.g to i64
@@ -277,12 +277,13 @@ _ZNSt12_Vector_baseISt10shared_ptrIN5arrow5ArrayEESaIS3_EE13_M_deallocateEPS3_m.
   %i.ac = getelementptr inbounds nuw i8, ptr %i.r, i64 %i.n
   store ptr %i.ac, ptr %i.p, align 8, !tbaa !158
   %.pre = load ptr, ptr %i.d, align 8, !tbaa !159
+  %.pre109 = load ptr, ptr %i.e, align 8, !tbaa !159
   br label %_ZNSt6vectorISt10shared_ptrIN5arrow5ArrayEESaIS3_EE7reserveEm.exit
 
 _ZNSt6vectorISt10shared_ptrIN5arrow5ArrayEESaIS3_EE7reserveEm.exit: ; preds = %_ZNSt12_Vector_baseISt10shared_ptrIN5arrow5ArrayEESaIS3_EE13_M_deallocateEPS3_m.exit.i, %bb.f
-  %i.ad = phi ptr [ %.pre, %_ZNSt12_Vector_baseISt10shared_ptrIN5arrow5ArrayEESaIS3_EE13_M_deallocateEPS3_m.exit.i ], [ %i.l, %bb.f ] ; 2 uses
-  %13 = load ptr, ptr %i.e, align 8, !tbaa !159   ; 2 uses
-  %i.ae = icmp eq ptr %i.ad, %13
+  %i.ad = phi ptr [ %.pre109, %_ZNSt12_Vector_baseISt10shared_ptrIN5arrow5ArrayEESaIS3_EE13_M_deallocateEPS3_m.exit.i ], [ %i.f, %bb.f ] ; 2 uses
+  %13 = phi ptr [ %.pre, %_ZNSt12_Vector_baseISt10shared_ptrIN5arrow5ArrayEESaIS3_EE13_M_deallocateEPS3_m.exit.i ], [ %i.l, %bb.f ] ; 2 uses
+  %i.ae = icmp eq ptr %13, %i.ad
   br i1 %i.ae, label %.critedge55, label %.lr.ph
 
 .lr.ph:                                           ; preds = %_ZNSt6vectorISt10shared_ptrIN5arrow5ArrayEESaIS3_EE7reserveEm.exit
@@ -291,7 +292,7 @@ _ZNSt6vectorISt10shared_ptrIN5arrow5ArrayEESaIS3_EE7reserveEm.exit: ; preds = %_
   br label %bb.h
 
 bb.h:                                             ; preds = %.lr.ph, %_ZNSt12__shared_ptrIN5arrow5ArrayELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit
-  %.sroa.0104.0108 = phi ptr [ %i.ad, %.lr.ph ], [ %i.br, %_ZNSt12__shared_ptrIN5arrow5ArrayELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit ] ; 4 uses
+  %.sroa.0104.0108 = phi ptr [ %13, %.lr.ph ], [ %i.br, %_ZNSt12__shared_ptrIN5arrow5ArrayELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit ] ; 4 uses
   %i.ah = load ptr, ptr %.sroa.0104.0108, align 8, !tbaa !162
   %i.ai = call fastcc noundef zeroext i1 @_ZN5arrow3ipc12_GLOBAL__N_123HasUnresolvedNestedDictERKNS_9ArrayDataE(ptr noundef nonnull align 8 dereferenceable(120) %i.ah)
   br i1 %i.ai, label %bb.i, label %bb.m
@@ -447,7 +448,7 @@ bb.z:                                             ; preds = %_ZN9__gnu_cxx27__ex
 _ZNSt12__shared_ptrIN5arrow5ArrayELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit: ; preds = %_ZNSt6vectorISt10shared_ptrIN5arrow5ArrayEESaIS3_EE9push_backEOS3_.exit, %bb.v, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i, %bb.z
   call void @llvm.lifetime.end.p0(ptr nonnull %9) #25
   %i.br = getelementptr inbounds nuw i8, ptr %.sroa.0104.0108, i64 16 ; 2 uses
-  %i.bs = icmp eq ptr %i.br, %13
+  %i.bs = icmp eq ptr %i.br, %i.ad
   br i1 %i.bs, label %.critedge55, label %bb.h
 
 bb.aa:                                            ; preds = %_ZN5arrow6StatusD2Ev.exit67

@@ -202,8 +202,8 @@ bb.i:                                             ; preds = %bb.h
   call void @llvm.lifetime.start.p0(ptr nonnull %i.w), !dbg !9529
   call void @llvm.lifetime.start.p0(ptr nonnull %i.v), !dbg !9530
   call void @llvm.lifetime.start.p0(ptr nonnull %i.u), !dbg !9531
-  %i.bt = getelementptr inbounds nuw i8, ptr %i.bg, i64 48, !dbg !9531 ; 2 uses
-  %i.bu = load ptr, ptr %i.bt, align 8, !dbg !9531, !invariant.load !306, !nonnull !306
+  %i.bt = getelementptr inbounds nuw i8, ptr %i.bg, i64 48, !dbg !9531
+  %i.bu = load ptr, ptr %i.bt, align 8, !dbg !9531, !invariant.load !306, !nonnull !306 ; 2 uses
   %i.bv = invoke { ptr, i64 } %i.bu(ptr noundef nonnull %i.be)
           to label %bb.k unwind label %bb.j, !dbg !9532 ; 2 uses
 
@@ -233,14 +233,13 @@ _RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCsexYYUdYSQU6
   call void @llvm.lifetime.end.p0(ptr nonnull %i.u), !dbg !9530
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(24) %i.w, ptr noundef nonnull align 8 dereferenceable(24) %i.v, i64 24, i1 false), !dbg !9536
   call void @llvm.lifetime.end.p0(ptr nonnull %i.v), !dbg !9530
-  %1 = load ptr, ptr %i.bt, align 8, !dbg !9537, !invariant.load !306, !nonnull !306
-  %i.bz = invoke { ptr, i64 } %1(ptr noundef nonnull %i.be)
-          to label %bb.m unwind label %bb.l, !dbg !9538 ; 2 uses
+  %i.bz = invoke { ptr, i64 } %i.bu(ptr noundef nonnull %i.be)
+          to label %bb.m unwind label %bb.l, !dbg !9537 ; 2 uses
 
 .body74:                                          ; preds = %bb.cf, %bb.bi, %bb.ac, %bb.l, %.body140, %.body107, %.body68
   %.pn51.pn = phi { ptr, i32 } [ %.pn51, %.body107 ], [ %.pn36, %.body68 ], [ %.pn49, %.body140 ], [ %i.gc, %bb.bi ], [ %i.dk, %bb.ac ], [ %i.ca, %bb.l ], [ %i.hr, %bb.cf ]
   invoke void @_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.w) #22
-          to label %.body152 unwind label %bb.bl, !dbg !9539
+          to label %.body152 unwind label %bb.bl, !dbg !9538
 
 bb.l:                                             ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs2NzvFoTxuAy_2rg.exit.i145, %bb.bo, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs2NzvFoTxuAy_2rg.exit.i112, %bb.af, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs2NzvFoTxuAy_2rg.exit.i73, %bb.o, %bb.n, %bb.bk, %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs2NzvFoTxuAy_2rg.exit77, %bb.p, %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCsexYYUdYSQU6_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECs2NzvFoTxuAy_2rg.exit
   %i.ca = landingpad { ptr, i32 }
@@ -248,8 +247,8 @@ bb.l:                                             ; preds = %_RINvNtCskKLDkoKarT
   br label %.body74
 
 bb.m:                                             ; preds = %_RINvMNtCskKLDkoKarTP_4core6optionINtB3_6OptionReE11map_or_elseNtNtCsexYYUdYSQU6_5alloc6string6StringNCNvNtB12_3fmt6format0NvYeNtNtB12_6borrow7ToOwned8to_ownedECs2NzvFoTxuAy_2rg.exit
-  %i.cb = extractvalue { ptr, i64 } %i.bz, 0, !dbg !9537
-  %i.cc = extractvalue { ptr, i64 } %i.bz, 1, !dbg !9537
+  %i.cb = extractvalue { ptr, i64 } %i.bz, 0, !dbg !9539
+  %i.cc = extractvalue { ptr, i64 } %i.bz, 1, !dbg !9539
   %.not34 = icmp eq i64 %.sroa.7.0177, 0, !dbg !9540
   br i1 %.not34, label %bb.n, label %bb.o, !dbg !9540
 
@@ -652,7 +651,7 @@ _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs2N
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs2NzvFoTxuAy_2rg.exit155 unwind label %bb.j, !dbg !9751
 
 _RINvNtCskKLDkoKarTP_4core3ptr9drop_glueNtNtCsexYYUdYSQU6_5alloc6string6StringECs2NzvFoTxuAy_2rg.exit155: ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs2NzvFoTxuAy_2rg.exit.i151
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !dbg !9539
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.w), !dbg !9538
   invoke void @_RNvXsp_NtCsexYYUdYSQU6_5alloc3vecINtB5_3VechENtNtNtCskKLDkoKarTP_4core3ops4drop4Drop4dropCs2NzvFoTxuAy_2rg(ptr noalias nofree noundef nonnull align 8 dereferenceable(24) %i.x)
           to label %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtCsexYYUdYSQU6_5alloc3vec3VechEECs2NzvFoTxuAy_2rg.exit.i157 unwind label %bb.ck, !dbg !9752
 
@@ -1055,9 +1054,9 @@ begin_hunk_2_@llvm.umax.i64
 !9534 = !DILocation(line: 48, column: 25, scope: !9232)
 !9535 = !DILocation(line: 659, column: 34, scope: !49, inlinedAt: !9023)
 !9536 = !DILocation(line: 614, column: 5, scope: !9024, inlinedAt: !9236)
-!9537 = !DILocation(line: 49, column: 20, scope: !9025)
-!9538 = !DILocation(line: 49, column: 25, scope: !9025)
-!9539 = !DILocation(line: 83, column: 5, scope: !9019)
+!9537 = !DILocation(line: 49, column: 25, scope: !9025)
+!9538 = !DILocation(line: 83, column: 5, scope: !9019)
+!9539 = !DILocation(line: 49, column: 20, scope: !9025)
 !9540 = !DILocation(line: 50, column: 12, scope: !9026)
 !9541 = !DILocation(line: 2959, column: 14, scope: !8, inlinedAt: !9031)
 !9542 = !DILocation(line: 3100, column: 19, scope: !259, inlinedAt: !9036)

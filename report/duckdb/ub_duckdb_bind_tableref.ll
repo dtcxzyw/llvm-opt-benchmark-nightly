@@ -204,7 +204,7 @@ bb.cp:                                            ; preds = %bb.co, %bb.bj
 bb.cq:                                            ; preds = %._crit_edge1353, %bb.ba
   %i.ly = getelementptr inbounds nuw i8, ptr %.sroa.0788.01365, i64 48 ; 2 uses
   %i.lz = getelementptr inbounds nuw i8, ptr %.sroa.0788.01365, i64 56 ; 2 uses
-  %i.ma = load ptr, ptr %i.lz, align 8, !tbaa !1734
+  %i.ma = load ptr, ptr %i.lz, align 8, !tbaa !1734 ; 2 uses
   %i.mb = load ptr, ptr %i.ly, align 8, !tbaa !1736
   %i.mc = ptrtoint ptr %i.ma to i64
   %i.md = ptrtoint ptr %i.mb to i64
@@ -217,7 +217,12 @@ bb.cq:                                            ; preds = %._crit_edge1353, %b
   %.not8921354 = icmp eq ptr %i.mh, %i.mj
   br i1 %.not8921354, label %._crit_edge1358, label %.lr.ph1357
 
-._crit_edge1358:                                  ; preds = %bb.dh, %bb.cq
+._crit_edge1358.loopexit:                         ; preds = %bb.dh
+  %.pre1725 = load ptr, ptr %i.lz, align 8, !tbaa !808
+  br label %._crit_edge1358
+
+._crit_edge1358:                                  ; preds = %._crit_edge1358.loopexit, %bb.cq
+  %145 = phi ptr [ %.pre1725, %._crit_edge1358.loopexit ], [ %i.ma, %bb.cq ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %121) #24
   store ptr %i.er, ptr %121, align 8, !tbaa !817
   store i64 1, ptr %i.es, align 8, !tbaa !818
@@ -225,7 +230,6 @@ bb.cq:                                            ; preds = %._crit_edge1353, %b
   store float 1.000000e+00, ptr %i.eu, align 8, !tbaa !400
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.ev, i8 0, i64 16, i1 false)
   %i.mk = load ptr, ptr %i.ly, align 8, !tbaa !808 ; 2 uses
-  %145 = load ptr, ptr %i.lz, align 8, !tbaa !808 ; 2 uses
   %.not8931359 = icmp eq ptr %i.mk, %145
   br i1 %.not8931359, label %_ZNSt10_HashtableIN6duckdb5ValueES1_SaIS1_ENSt8__detail9_IdentityENS0_13ValueEqualityENS0_17ValueHashFunctionENS3_18_Mod_range_hashingENS3_20_Default_ranged_hashENS3_20_Prime_rehash_policyENS3_17_Hashtable_traitsILb1ELb1ELb1EEEE5clearEv.exit.i.i, label %.lr.ph1362
 
@@ -385,7 +389,7 @@ bb.dh:                                            ; preds = %bb.dd, %bb.dc
   call void @llvm.lifetime.end.p0(ptr nonnull %92)
   %i.nn = getelementptr inbounds nuw i8, ptr %.sroa.0780.01355, i64 8 ; 2 uses
   %.not892 = icmp eq ptr %i.nn, %i.mj
-  br i1 %.not892, label %._crit_edge1358, label %.lr.ph1357
+  br i1 %.not892, label %._crit_edge1358.loopexit, label %.lr.ph1357
 
 ._crit_edge1363:                                  ; preds = %bb.es
   %.pre1725.a = load ptr, ptr %i.et, align 8, !tbaa !825 ; 2 uses

@@ -205,10 +205,10 @@ bb.j:                                             ; preds = %_ZN6ImPlot11BeginIt
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZN6ImPlot9PlotBarsGEPKcPF11ImPlotPointiPvES3_idi(ptr noundef %0, ptr noundef %1, ptr noundef %2, i32 noundef %3, double noundef %4, i32 noundef %5) local_unnamed_addr #0 {
 bb.a:
-  %6 = alloca %"struct.ImPlot::GetterFuncPtr", align 8 ; 8 uses
-  %7 = alloca %"struct.ImPlot::GetterOverrideX", align 8 ; 8 uses
-  %8 = alloca %"struct.ImPlot::GetterFuncPtr", align 8 ; 8 uses
-  %9 = alloca %"struct.ImPlot::GetterOverrideY", align 8 ; 6 uses
+  %6 = alloca %"struct.ImPlot::GetterFuncPtr", align 8 ; 7 uses
+  %7 = alloca %"struct.ImPlot::GetterOverrideX", align 8 ; 7 uses
+  %8 = alloca %"struct.ImPlot::GetterFuncPtr", align 8 ; 7 uses
+  %9 = alloca %"struct.ImPlot::GetterOverrideY", align 8 ; 5 uses
   %i.a = and i32 %5, 1024
   %.not = icmp eq i32 %i.a, 0
   br i1 %.not, label %bb.c, label %bb.b
@@ -222,12 +222,8 @@ bb.b:                                             ; preds = %bb.a
   store i32 %3, ptr %i.c, align 8, !tbaa !1504
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #16
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %7, ptr noundef nonnull align 8 dereferenceable(16) %6, i64 16, i1 false)
-  %.sroa.3.0..sroa_idx = getelementptr inbounds nuw i8, ptr %6, i64 20
-  %.sroa.3.0.copyload = load i32, ptr %.sroa.3.0..sroa_idx, align 4
-  %.sroa.413.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
-  store i32 %3, ptr %.sroa.413.0..sroa_idx, align 8, !tbaa !67
-  %.sroa.516.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 20
-  store i32 %.sroa.3.0.copyload, ptr %.sroa.516.0..sroa_idx, align 4
+  %.sroa.516.0..sroa_idx = getelementptr inbounds nuw i8, ptr %7, i64 16
+  store i32 %3, ptr %.sroa.516.0..sroa_idx, align 8, !tbaa !67
   %i.d = getelementptr inbounds nuw i8, ptr %7, i64 24
   store double 0.000000e+00, ptr %i.d, align 8, !tbaa !1516
   %i.e = getelementptr inbounds nuw i8, ptr %7, i64 32
@@ -245,12 +241,8 @@ bb.c:                                             ; preds = %bb.a
   %i.g = getelementptr inbounds nuw i8, ptr %8, i64 16
   store i32 %3, ptr %i.g, align 8, !tbaa !1504
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %9, ptr noundef nonnull align 8 dereferenceable(16) %8, i64 16, i1 false)
-  %.sroa.326.0..sroa_idx = getelementptr inbounds nuw i8, ptr %8, i64 20
-  %.sroa.326.0.copyload = load i32, ptr %.sroa.326.0..sroa_idx, align 4
-  %.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 16
-  store i32 %3, ptr %.sroa.0.sroa.4.0..sroa_idx, align 8, !tbaa !67
-  %.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 20
-  store i32 %.sroa.326.0.copyload, ptr %.sroa.0.sroa.5.0..sroa_idx, align 4
+  %.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 16
+  store i32 %3, ptr %.sroa.0.sroa.5.0..sroa_idx, align 8, !tbaa !67
   %.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 24
   store double 0.000000e+00, ptr %.sroa.4.0..sroa_idx, align 8, !tbaa !63
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %9, i64 32

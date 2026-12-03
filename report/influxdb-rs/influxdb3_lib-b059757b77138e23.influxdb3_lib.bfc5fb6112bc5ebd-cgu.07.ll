@@ -204,15 +204,19 @@ _RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9rea
   %.sroa.430.0.copyload = load i32, ptr %.sroa.430.0..sroa_idx, align 8 ; 4 uses
   %.sroa.531.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 20
   %.sroa.531.0.copyload = load i32, ptr %.sroa.531.0..sroa_idx, align 4 ; 2 uses
-  br i1 %.not, label %bb.b, label %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge.a
+  br i1 %.not, label %bb.b, label %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge
 
-_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge.a: ; preds = %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread
-  %.sroa.639.0.copyload = phi i32 [ %i.o, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.sroa.531.0.copyload, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit ]
-  %.sroa.538.0.copyload = phi i32 [ %i.m, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.sroa.430.0.copyload, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit ]
-  %.sroa.437.0.copyload = phi i64 [ 16, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.sroa.029.0.copyload, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit ]
-  %i.s = phi i64 [ -9223372036854775805, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.pr, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit ]
-  %.sroa.740.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.g, i64 24
-  %.sroa.740.0.copyload = load i64, ptr %.sroa.740.0..sroa_idx, align 8
+_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge: ; preds = %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit
+  %.sroa.740.0..sroa_idx.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.g, i64 24
+  %.sroa.740.0.copyload.pre = load i64, ptr %.sroa.740.0..sroa_idx.phi.trans.insert, align 8
+  br label %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge.a
+
+_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge.a: ; preds = %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread
+  %.sroa.740.0.copyload = phi i64 [ undef, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.sroa.740.0.copyload.pre, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge ]
+  %.sroa.639.0.copyload = phi i32 [ %i.o, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.sroa.531.0.copyload, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge ]
+  %.sroa.538.0.copyload = phi i32 [ %i.m, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.sroa.430.0.copyload, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge ]
+  %.sroa.437.0.copyload = phi i64 [ 16, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.sroa.029.0.copyload, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge ]
+  %i.s = phi i64 [ -9223372036854775805, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit.thread ], [ %.pr, %_RINvMNtNtCs844E4pPEVZX_17influxdb3_catalog6format6recordNtB3_12RecordHeader9read_fromRShECsgsNUVCRJO2f_13influxdb3_lib.exit._crit_edge ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.g)
   %i.t = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 %i.s, ptr %i.t, align 8

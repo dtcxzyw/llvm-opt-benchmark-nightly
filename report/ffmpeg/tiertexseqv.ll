@@ -204,9 +204,23 @@ bb.s:                                             ; preds = %bb.r, %bb.p
 seq_unpack_rle_block.exit.loopexit.i.i:           ; preds = %bb.s, %bb.q, %bb.o
   %.047.i.ph.i.i = phi ptr [ %.149.i.i.i, %bb.s ], [ null, %bb.o ], [ null, %bb.q ]
   %.pre.i.i = load i64, ptr %i.c, align 16
+  %.pre109.i.i = load i64, ptr %i.dh, align 8
+  %.pre111.i.i = load i64, ptr %i.di, align 16
+  %.pre113.i.i = load i64, ptr %i.dj, align 8
+  %.pre115.i.i = load i64, ptr %i.dk, align 16
+  %.pre117.i.i = load i64, ptr %i.dl, align 8
+  %.pre119.i.i = load i64, ptr %i.dm, align 16
+  %.pre121.i.i = load i64, ptr %i.dn, align 8
   br label %seq_unpack_rle_block.exit.i.i
 
 seq_unpack_rle_block.exit.i.i:                    ; preds = %bb.k, %seq_unpack_rle_block.exit.loopexit.i.i
+  %4 = phi i64 [ %.pre121.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
+  %5 = phi i64 [ %.pre119.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
+  %6 = phi i64 [ %.pre117.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
+  %7 = phi i64 [ %.pre115.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
+  %8 = phi i64 [ %.pre113.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
+  %9 = phi i64 [ %.pre111.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
+  %10 = phi i64 [ %.pre109.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
   %i.gj = phi i64 [ %.pre.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ undef, %bb.k ]
   %.047.i.i.i = phi ptr [ %.047.i.ph.i.i, %seq_unpack_rle_block.exit.loopexit.i.i ], [ null, %bb.k ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.b) #7
@@ -216,50 +230,43 @@ seq_unpack_rle_block.exit.i.i:                    ; preds = %bb.k, %seq_unpack_r
   %i.gm = load i32, ptr %i.gl, align 8, !tbaa !53
   %i.gn = sext i32 %i.gm to i64
   %i.go = getelementptr inbounds i8, ptr %i.dv, i64 %i.gn ; 2 uses
-  %4 = load i64, ptr %i.dh, align 8
-  store i64 %4, ptr %i.go, align 1
+  store i64 %10, ptr %i.go, align 1
   %i.gp = load ptr, ptr %i.j, align 8, !tbaa !32
   %i.gq = getelementptr inbounds nuw i8, ptr %i.gp, i64 64
   %i.gr = load i32, ptr %i.gq, align 8, !tbaa !53
   %i.gs = sext i32 %i.gr to i64
   %i.gt = getelementptr inbounds i8, ptr %i.go, i64 %i.gs ; 2 uses
-  %5 = load i64, ptr %i.di, align 16
-  store i64 %5, ptr %i.gt, align 1
+  store i64 %9, ptr %i.gt, align 1
   %i.gu = load ptr, ptr %i.j, align 8, !tbaa !32
   %i.gv = getelementptr inbounds nuw i8, ptr %i.gu, i64 64
   %i.gw = load i32, ptr %i.gv, align 8, !tbaa !53
   %i.gx = sext i32 %i.gw to i64
   %i.gy = getelementptr inbounds i8, ptr %i.gt, i64 %i.gx ; 2 uses
-  %6 = load i64, ptr %i.dj, align 8
-  store i64 %6, ptr %i.gy, align 1
+  store i64 %8, ptr %i.gy, align 1
   %i.gz = load ptr, ptr %i.j, align 8, !tbaa !32
   %i.ha = getelementptr inbounds nuw i8, ptr %i.gz, i64 64
   %i.hb = load i32, ptr %i.ha, align 8, !tbaa !53
   %i.hc = sext i32 %i.hb to i64
   %i.hd = getelementptr inbounds i8, ptr %i.gy, i64 %i.hc ; 2 uses
-  %7 = load i64, ptr %i.dk, align 16
   store i64 %7, ptr %i.hd, align 1
   %i.he = load ptr, ptr %i.j, align 8, !tbaa !32
   %i.hf = getelementptr inbounds nuw i8, ptr %i.he, i64 64
   %i.hg = load i32, ptr %i.hf, align 8, !tbaa !53
   %i.hh = sext i32 %i.hg to i64
   %i.hi = getelementptr inbounds i8, ptr %i.hd, i64 %i.hh ; 2 uses
-  %8 = load i64, ptr %i.dl, align 8
-  store i64 %8, ptr %i.hi, align 1
+  store i64 %6, ptr %i.hi, align 1
   %i.hj = load ptr, ptr %i.j, align 8, !tbaa !32
   %i.hk = getelementptr inbounds nuw i8, ptr %i.hj, i64 64
   %i.hl = load i32, ptr %i.hk, align 8, !tbaa !53
   %i.hm = sext i32 %i.hl to i64
   %i.hn = getelementptr inbounds i8, ptr %i.hi, i64 %i.hm ; 2 uses
-  %9 = load i64, ptr %i.dm, align 16
-  store i64 %9, ptr %i.hn, align 1
+  store i64 %5, ptr %i.hn, align 1
   %i.ho = load ptr, ptr %i.j, align 8, !tbaa !32
   %i.hp = getelementptr inbounds nuw i8, ptr %i.ho, i64 64
   %i.hq = load i32, ptr %i.hp, align 8, !tbaa !53
   %i.hr = sext i32 %i.hq to i64
   %i.hs = getelementptr inbounds i8, ptr %i.hn, i64 %i.hr
-  %10 = load i64, ptr %i.dn, align 8
-  store i64 %10, ptr %i.hs, align 1
+  store i64 %4, ptr %i.hs, align 1
   br label %seq_decode_op2.exit.i
 
 bb.t:                                             ; preds = %bb.i

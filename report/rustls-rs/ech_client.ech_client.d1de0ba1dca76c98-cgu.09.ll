@@ -203,7 +203,13 @@ bb.gj:                                            ; preds = %thread-pre-split, %
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.542.i)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.12.i)
   %i.ro = icmp eq i8 %i.rn, -2
-  br i1 %i.ro, label %bb.gk, label %bb.gl
+  br i1 %i.ro, label %bb.gk, label %._crit_edge
+
+._crit_edge:                                      ; preds = %bb.gj
+  %.sroa.4.0.copyload.pre = load i8, ptr %.sroa.459.0..sroa_idx.i, align 1
+  %.sroa.6.0.copyload.pre = load i32, ptr %.sroa.4145.0..sroa_idx.i, align 4
+  %.sroa.7360.0.copyload.pre = load i32, ptr %.sroa.4145.sroa.4.0..sroa.4145.0..sroa_idx.sroa_idx.i, align 8
+  br label %bb.gl
 
 bb.gk:                                            ; preds = %.thread207, %bb.gj
   %i.rp = invoke { i64, ptr } @_RINvMNtNtNtCs4okMlIQ9Z13_2h25proto7streams7streamsINtB3_7StreamsNtNtCsl0TPHHzpGH6_5bytes5bytes5BytesNtNtB9_6client4PeerE13poll_completeINtNtCs6HdZZ4a9Zp9_12tokio_rustls6client9TlsStreamINtNtNtCs5MfxasYgTEl_11hickory_net7runtime8iocompat17AsyncIoStdAsTokioINtB30_17AsyncIoTokioAsStdNtNtNtNtCskruEhpekJ3V_5tokio3net3tcp6stream9TcpStreamEEEECsi17nFaBu4HY_10ech_client(ptr noalias nofree noundef nonnull align 8 dereferenceable(16) %i.ep, ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %2, ptr noalias nofree noundef nonnull align 8 dereferenceable(2024) %1)
@@ -214,11 +220,11 @@ bb.gk:                                            ; preds = %.thread207, %bb.gj
           cleanup
   br label %.body
 
-bb.gl:                                            ; preds = %bb.gj, %.thread208
-  %.sroa.0356.0.copyload = phi i8 [ %i.rn, %bb.gj ], [ -1, %.thread208 ]
-  %.sroa.4.0.copyload = load i8, ptr %.sroa.459.0..sroa_idx.i, align 1 ; 8 uses
-  %.sroa.6.0.copyload = load i32, ptr %.sroa.4145.0..sroa_idx.i, align 4 ; 6 uses
-  %.sroa.7360.0.copyload = load i32, ptr %.sroa.4145.sroa.4.0..sroa.4145.0..sroa_idx.sroa_idx.i, align 8 ; 8 uses
+bb.gl:                                            ; preds = %._crit_edge, %.thread208
+  %.sroa.7360.0.copyload = phi i32 [ %.sroa.7360.0.copyload.pre, %._crit_edge ], [ undef, %.thread208 ] ; 8 uses
+  %.sroa.6.0.copyload = phi i32 [ %.sroa.6.0.copyload.pre, %._crit_edge ], [ undef, %.thread208 ] ; 6 uses
+  %.sroa.4.0.copyload = phi i8 [ %.sroa.4.0.copyload.pre, %._crit_edge ], [ undef, %.thread208 ] ; 8 uses
+  %.sroa.0356.0.copyload = phi i8 [ %i.rn, %._crit_edge ], [ -1, %.thread208 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.13)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(28) %.sroa.13, ptr noundef nonnull align 4 dereferenceable(28) %.sroa.8361.0..sroa_idx, i64 28, i1 false)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.dg)

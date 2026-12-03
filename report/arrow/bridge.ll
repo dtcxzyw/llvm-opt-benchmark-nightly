@@ -205,7 +205,7 @@ bb.a:
   %16 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %17 = alloca %"class.std::shared_ptr", align 16 ; 7 uses
   %18 = alloca %"class.std::shared_ptr", align 8  ; 6 uses
-  %19 = alloca %"class.std::shared_ptr", align 16 ; 6 uses
+  %19 = alloca %"class.std::shared_ptr", align 8  ; 6 uses
   %20 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %21 = alloca %"class.std::__cxx11::basic_string", align 8 ; 9 uses
   %22 = alloca %"class.std::__cxx11::basic_string", align 8 ; 8 uses
@@ -608,7 +608,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit58.i: ; preds = %.
 
 bb.pl:                                            ; preds = %bb.pe, %bb.pe, %bb.pe
   %i.avg = getelementptr inbounds nuw i8, ptr %i.atx, i64 56
-  %i.avh = load ptr, ptr %i.avg, align 8, !tbaa !418
+  %i.avh = load ptr, ptr %i.avg, align 8, !tbaa !418 ; 3 uses
   %i.avi = getelementptr inbounds nuw i8, ptr %i.avh, i64 40
   %i.avj = load i32, ptr %i.avi, align 8, !tbaa !471
   %i.avk = icmp eq i32 %i.avj, 38
@@ -642,17 +642,19 @@ bb.pp:                                            ; preds = %bb.po
 
 bb.pq:                                            ; preds = %bb.po
   %i.avs = atomicrmw volatile add ptr %i.avo, i32 1 acq_rel, align 4 ; 0 uses
-  %.pre.i283.a = load ptr, ptr %15, align 8, !tbaa !590, !noalias !2999
+  %.pre.i283 = load ptr, ptr %15, align 8, !tbaa !590, !noalias !2999 ; 2 uses
+  %.phi.trans.insert.i284 = getelementptr inbounds nuw i8, ptr %.pre.i283, i64 56
+  %.pre.i283.a = load ptr, ptr %.phi.trans.insert.i284, align 8, !tbaa !418
   br label %_ZNSt10shared_ptrIN5arrow8DataTypeEEC2ERKS2_.exit.i
 
 _ZNSt10shared_ptrIN5arrow8DataTypeEEC2ERKS2_.exit.i: ; preds = %bb.pq, %bb.pp, %bb.pn
-  %i.avt = phi ptr [ %i.atx, %bb.pn ], [ %i.atx, %bb.pp ], [ %.pre.i283.a, %bb.pq ] ; 2 uses
-  %100 = getelementptr inbounds nuw i8, ptr %i.avt, i64 56
-  %101 = getelementptr inbounds nuw i8, ptr %19, i64 8
-  %i.avu = getelementptr inbounds nuw i8, ptr %i.avt, i64 64
-  %102 = load ptr, ptr %i.avu, align 8, !tbaa !420 ; 2 uses
-  %103 = load <2 x ptr>, ptr %100, align 8, !tbaa !511
-  store <2 x ptr> %103, ptr %19, align 16, !tbaa !511, !noalias !2999
+  %i.avt = phi ptr [ %i.avh, %bb.pn ], [ %i.avh, %bb.pp ], [ %.pre.i283.a, %bb.pq ]
+  %100 = phi ptr [ %i.atx, %bb.pn ], [ %i.atx, %bb.pp ], [ %.pre.i283, %bb.pq ]
+  store ptr %i.avt, ptr %19, align 8, !tbaa !418, !noalias !2999
+  %i.avu = getelementptr inbounds nuw i8, ptr %19, i64 8 ; 2 uses
+  %101 = getelementptr inbounds nuw i8, ptr %100, i64 64
+  %102 = load ptr, ptr %101, align 8, !tbaa !420  ; 3 uses
+  store ptr %102, ptr %i.avu, align 8, !tbaa !420, !noalias !2999
   %.not.i.i.i60.i273 = icmp eq ptr %102, null
   br i1 %.not.i.i.i60.i273, label %_ZNSt10shared_ptrIN5arrow8DataTypeEEC2ERKS2_.exit62.i, label %bb.pr
 
@@ -781,7 +783,7 @@ bb.qg:                                            ; preds = %_ZN9__gnu_cxx27__ex
   br label %_ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i280
 
 _ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit.i280: ; preds = %bb.qg, %_ZN9__gnu_cxx27__exchange_and_add_dispatchEPii.exit.i.i.i.i278, %bb.qc, %_ZNSt10shared_ptrIN5arrow8DataTypeEEaSEOS2_.exit.i277
-  %i.axk = load ptr, ptr %101, align 8, !tbaa !420, !noalias !2999 ; 8 uses
+  %i.axk = load ptr, ptr %i.avu, align 8, !tbaa !420, !noalias !2999 ; 8 uses
   %.not.i.i66.i = icmp eq ptr %i.axk, null
   br i1 %.not.i.i66.i, label %_ZNSt12__shared_ptrIN5arrow8DataTypeELN9__gnu_cxx12_Lock_policyE2EED2Ev.exit70.i, label %bb.qh
 

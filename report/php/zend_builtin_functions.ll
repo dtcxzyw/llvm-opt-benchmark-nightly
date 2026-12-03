@@ -204,11 +204,15 @@ bb.af:                                            ; preds = %bb.ae
   br label %bb.ao
 
 bb.ag:                                            ; preds = %bb.ae
-  br i1 %.0, label %bb.aj, label %bb.ah
+  %.phi.trans.insert200 = getelementptr inbounds nuw i8, ptr %.1126, i64 24 ; 2 uses
+  br i1 %.0, label %._crit_edge199, label %bb.ah
+
+._crit_edge199:                                   ; preds = %bb.ag
+  %.pre201 = load i8, ptr %.phi.trans.insert200, align 1, !tbaa !33
+  br label %bb.aj
 
 bb.ah:                                            ; preds = %bb.ag
-  %4 = getelementptr inbounds nuw i8, ptr %.1126, i64 24
-  %i.dn = load i8, ptr %4, align 8, !tbaa !33
+  %i.dn = load i8, ptr %.phi.trans.insert200, align 8, !tbaa !33 ; 2 uses
   %i.do = icmp eq i8 %i.dn, 0
   br i1 %i.do, label %bb.ai, label %bb.aj
 
@@ -226,22 +230,22 @@ bb.ai:                                            ; preds = %bb.ah
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #13
   br label %bb.ao
 
-bb.aj:                                            ; preds = %bb.ah, %bb.ag
+bb.aj:                                            ; preds = %._crit_edge199, %bb.ah
+  %4 = phi i8 [ %.pre201, %._crit_edge199 ], [ %i.dn, %bb.ah ] ; 3 uses
   %i.du = load ptr, ptr %1, align 8, !tbaa !33    ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #13
-  %i.dv = getelementptr inbounds nuw i8, ptr %.1126, i64 24 ; 2 uses
+  %i.dv = getelementptr inbounds nuw i8, ptr %.1126, i64 24
   %i.dw = getelementptr inbounds nuw i8, ptr %.1126, i64 16
   %i.dx = load i64, ptr %i.dw, align 8, !tbaa !76
-  %5 = load i8, ptr %i.dv, align 8, !tbaa !33     ; 3 uses
-  %i.dy = icmp sgt i8 %5, 57
+  %i.dy = icmp sgt i8 %4, 57
   br i1 %i.dy, label %_zend_handle_numeric_str.exit.thread, label %bb.ak, !prof !64
 
 bb.ak:                                            ; preds = %bb.aj
-  %i.dz = icmp slt i8 %5, 48
+  %i.dz = icmp slt i8 %4, 48
   br i1 %i.dz, label %bb.al, label %_zend_handle_numeric_str.exit
 
 bb.al:                                            ; preds = %bb.ak
-  %.not.i154 = icmp eq i8 %5, 45
+  %.not.i154 = icmp eq i8 %4, 45
   br i1 %.not.i154, label %bb.am, label %_zend_handle_numeric_str.exit.thread
 
 bb.am:                                            ; preds = %bb.al

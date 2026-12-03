@@ -205,7 +205,7 @@ bb.a:
   %i.k = alloca [32 x i8], align 8                ; 7 uses
   %i.l = alloca [80 x i8], align 8                ; 6 uses
   %i.m = alloca [4 x i8], align 4                 ; 6 uses
-  %i.n = alloca [48 x i8], align 8                ; 7 uses
+  %i.n = alloca [48 x i8], align 8                ; 6 uses
   %i.o = alloca [32 x i8], align 8                ; 6 uses
   %.sroa.67 = alloca [32 x i8], align 8           ; 5 uses
   %.sroa.6 = alloca [32 x i8], align 8            ; 5 uses
@@ -242,8 +242,6 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.v, label %bb.d, label %bb.e
 
 bb.c:                                             ; preds = %bb.a
-  %.sroa.545.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.n, i64 40
-  %.sroa.545.0.copyload = load i64, ptr %.sroa.545.0..sroa_idx, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %i.n)
   call void @llvm.lifetime.end.p0(ptr nonnull %i.o)
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.67)
@@ -251,8 +249,6 @@ bb.c:                                             ; preds = %bb.a
   tail call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %.sroa.453.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(16) %3, i64 16, i1 false)
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i64 -9223372036854775787, ptr %i.w, align 8
-  %.sroa.554.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 48
-  store i64 %.sroa.545.0.copyload, ptr %.sroa.554.0..sroa_idx, align 8
   store i64 -1, ptr %0, align 8
   call void @llvm.lifetime.end.p0(ptr nonnull %.sroa.6)
   br label %bb.p

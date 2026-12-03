@@ -204,7 +204,12 @@ bb.ca:                                            ; preds = %bb.bz
 
 .preheader:                                       ; preds = %bb.ca
   %i.ef = icmp sgt i32 %i.dy, 0
-  br i1 %i.ef, label %.lr.ph, label %._crit_edge
+  br i1 %i.ef, label %.lr.ph.preheader, label %._crit_edge
+
+.lr.ph.preheader:                                 ; preds = %.preheader
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.dw, i64 120
+  %.pre = load i32, ptr %.phi.trans.insert, align 8, !tbaa !87
+  br label %.lr.ph
 
 bb.cb:                                            ; preds = %bb.ca
   invoke void @_Z13iex_debugTrapv()
@@ -306,13 +311,11 @@ bb.co:                                            ; preds = %bb.cn, %bb.ck
   call void @llvm.lifetime.end.p0(ptr nonnull %7) #23
   br label %bb.ct
 
-.lr.ph:                                           ; preds = %.preheader, %bb.cr
-  %8 = phi ptr [ %i.fs, %bb.cr ], [ %i.dw, %.preheader ]
+.lr.ph:                                           ; preds = %.lr.ph.preheader, %bb.cr
+  %8 = phi i32 [ %i.gc, %bb.cr ], [ %.pre, %.lr.ph.preheader ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #23
-  %9 = getelementptr inbounds nuw i8, ptr %8, i64 120
-  %10 = load i32, ptr %9, align 8, !tbaa !87
-  invoke void @_ZN7Imf_3_49InputFile12rawPixelDataEiRPKcRi(ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef %10, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 4 dereferenceable(4) %i.b)
+  invoke void @_ZN7Imf_3_49InputFile12rawPixelDataEiRPKcRi(ptr noundef nonnull align 8 dereferenceable(32) %1, i32 noundef %8, ptr noundef nonnull align 8 dereferenceable(8) %i.a, ptr noundef nonnull align 4 dereferenceable(4) %i.b)
           to label %bb.cp unwind label %bb.cs
 
 bb.cp:                                            ; preds = %.lr.ph
@@ -335,7 +338,7 @@ bb.cq:                                            ; preds = %bb.cp
           to label %bb.cr unwind label %bb.cs
 
 bb.cr:                                            ; preds = %bb.cq
-  %i.fs = load ptr, ptr %i.c, align 8, !tbaa !75  ; 5 uses
+  %i.fs = load ptr, ptr %i.c, align 8, !tbaa !75  ; 4 uses
   %i.ft = getelementptr inbounds nuw i8, ptr %i.fs, i64 128
   %i.fu = load i32, ptr %i.ft, align 8, !tbaa !93
   %i.fv = icmp eq i32 %i.fu, 0
@@ -345,7 +348,7 @@ bb.cr:                                            ; preds = %bb.cq
   %i.fz = select i1 %i.fv, i32 %i.fx, i32 %i.fy
   %i.ga = getelementptr inbounds nuw i8, ptr %i.fs, i64 120 ; 2 uses
   %i.gb = load i32, ptr %i.ga, align 8, !tbaa !87
-  %i.gc = add nsw i32 %i.gb, %i.fz
+  %i.gc = add nsw i32 %i.gb, %i.fz                ; 2 uses
   store i32 %i.gc, ptr %i.ga, align 8, !tbaa !87
   %i.gd = getelementptr inbounds nuw i8, ptr %i.fs, i64 124 ; 2 uses
   %i.ge = load i32, ptr %i.gd, align 4, !tbaa !92

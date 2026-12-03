@@ -205,11 +205,7 @@ bb.ay:                                            ; preds = %bb.ax
   %i.jv = load i8, ptr %i.e, align 4, !tbaa !16
   %i.jw = and i8 %i.jv, 48
   %.not115.i = icmp eq i8 %i.jw, 0
-  br i1 %.not115.i, label %bb.az, label %10
-
-10:                                               ; preds = %bb.ay
-  %11 = call fastcc noundef ptr @_ZL7decNaNsP9decNumberPKS_S2_P10decContextPj(ptr noundef nonnull %7, ptr noundef nonnull readonly %1, ptr noundef nonnull readonly %6, ptr noundef nonnull readonly %8, ptr noundef nonnull %i.c) ; 0 uses
-  br label %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
+  br i1 %.not115.i, label %bb.az, label %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
 
 bb.az:                                            ; preds = %bb.ay
   %i.jx = call fastcc noundef i32 @_ZL10decComparePK9decNumberS1_h(ptr noundef nonnull readonly %1, ptr noundef nonnull readonly %6, i8 noundef zeroext 0) ; 3 uses
@@ -220,7 +216,7 @@ bb.ba:                                            ; preds = %bb.az
   %i.jz = load i32, ptr %i.c, align 4, !tbaa !21
   %i.ka = or i32 %i.jz, 16
   store i32 %i.ka, ptr %i.c, align 4, !tbaa !21
-  br label %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
+  br label %bb.bd
 
 .thread139.i:                                     ; preds = %bb.az
   %i.kb = icmp eq i32 %i.jx, 0
@@ -231,28 +227,29 @@ bb.ba:                                            ; preds = %bb.az
   store i32 1, ptr %7, align 4, !tbaa !18
   %i.ke = getelementptr inbounds nuw i8, ptr %7, i64 9 ; 2 uses
   store i8 0, ptr %i.ke, align 1, !tbaa !19
-  br i1 %i.kb, label %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit, label %bb.bb
+  br i1 %i.kb, label %bb.bd, label %bb.bb
 
 bb.bb:                                            ; preds = %.thread139.i
   store i8 1, ptr %i.ke, align 1, !tbaa !19
   %i.kf = icmp slt i32 %i.jx, 0
-  br i1 %i.kf, label %bb.bc, label %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
+  br i1 %i.kf, label %bb.bc, label %bb.be
 
 bb.bc:                                            ; preds = %bb.bb
   store i8 -128, ptr %i.kc, align 4, !tbaa !16
-  br label %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
+  br label %bb.be
 
-_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit: ; preds = %10, %bb.ba, %.thread139.i, %bb.bb, %bb.bc
+_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit: ; preds = %bb.ay
+  %10 = call fastcc noundef ptr @_ZL7decNaNsP9decNumberPKS_S2_P10decContextPj(ptr noundef nonnull %7, ptr noundef nonnull readonly %1, ptr noundef nonnull readonly %6, ptr noundef nonnull readonly %8, ptr noundef nonnull %i.c) ; 0 uses
   %i.kg = getelementptr inbounds nuw i8, ptr %7, i64 9
   %i.kh = load i8, ptr %i.kg, align 1, !tbaa !19
   %i.ki = icmp eq i8 %i.kh, 0
   br i1 %i.ki, label %bb.bd, label %bb.be
 
-bb.bd:                                            ; preds = %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
+bb.bd:                                            ; preds = %.thread139.i, %bb.ba, %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
   store i32 0, ptr %i.di, align 4, !tbaa !17
   br label %.loopexit
 
-bb.be:                                            ; preds = %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
+bb.be:                                            ; preds = %bb.bc, %bb.bb, %_ZL12decCompareOpP9decNumberPKS_S2_P10decContexthPj.exit
   %i.kj = load i32, ptr %3, align 4, !tbaa !21
   %i.kk = or i32 %i.kj, 2080
   store i32 %i.kk, ptr %3, align 4, !tbaa !21

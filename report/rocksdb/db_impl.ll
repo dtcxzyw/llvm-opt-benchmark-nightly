@@ -205,7 +205,7 @@ _ZNSt6vectorIN7rocksdb11WalAdditionESaIS1_EE17_M_realloc_insertIJRmNS0_11WalMeta
 
 _ZN7rocksdb11VersionEdit6AddWalEmNS_11WalMetadataE.exit: ; preds = %_ZNSt6vectorIN7rocksdb11WalAdditionESaIS1_EE17_M_realloc_insertIJRmNS0_11WalMetadataEEEEvN9__gnu_cxx17__normal_iteratorIPS1_S3_EEDpOT_.exit.i.i, %bb.k, %bb.i, %bb.h
   %i.bq = getelementptr inbounds nuw i8, ptr %.sroa.018.028, i64 8 ; 3 uses
-  %i.br = load ptr, ptr %i.bq, align 8, !tbaa !1168
+  %i.br = load ptr, ptr %i.bq, align 8, !tbaa !1168 ; 2 uses
   %i.bs = load ptr, ptr %i.br, align 8, !tbaa !1192 ; 2 uses
   %i.bt = icmp eq ptr %i.bs, null
   br i1 %i.bt, label %bb.q, label %bb.o
@@ -221,11 +221,15 @@ bb.p:                                             ; preds = %bb.o
   %i.by = getelementptr inbounds nuw i8, ptr %i.bs, i64 152
   %i.bz = load atomic i64, ptr %i.by acquire, align 8
   %i.ca = icmp eq i64 %i.bx, %i.bz
-  br i1 %i.ca, label %bb.q, label %bb.r
+  br i1 %i.ca, label %._crit_edge, label %bb.r
 
-bb.q:                                             ; preds = %bb.p, %_ZN7rocksdb11VersionEdit6AddWalEmNS_11WalMetadataE.exit
+._crit_edge:                                      ; preds = %bb.p
+  %.pre = load ptr, ptr %i.bq, align 8, !tbaa !1168
+  br label %bb.q
+
+bb.q:                                             ; preds = %._crit_edge, %_ZN7rocksdb11VersionEdit6AddWalEmNS_11WalMetadataE.exit
+  %6 = phi ptr [ %.pre, %._crit_edge ], [ %i.br, %_ZN7rocksdb11VersionEdit6AddWalEmNS_11WalMetadataE.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #43
-  %6 = load ptr, ptr %i.bq, align 8, !tbaa !1168
   store ptr null, ptr %i.bq, align 8, !tbaa !1168
   store ptr %6, ptr %i.a, align 8, !tbaa !773
   call void @_ZN7rocksdb10autovectorIPNS_3log6WriterELm8EE9push_backEOS3_(ptr noundef nonnull align 8 dereferenceable(104) %i.x, ptr noundef nonnull align 8 dereferenceable(8) %i.a)

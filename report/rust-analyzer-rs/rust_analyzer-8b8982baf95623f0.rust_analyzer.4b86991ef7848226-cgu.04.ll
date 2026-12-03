@@ -205,7 +205,7 @@ begin_hunk_0_@_RNvMs6_NtCs6u1mgJOKDyY_13rust_analyzer8flycheckNtB5_13FlycheckAct
   %i.km = getelementptr inbounds nuw i8, ptr %i.bk, i64 8
   %i.kn = getelementptr inbounds nuw i8, ptr %i.bk, i64 16
   %i.ko = getelementptr inbounds nuw i8, ptr %i.bk, i64 24
-  %.sroa.49.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ga, i64 200 ; 4 uses
+  %.sroa.49.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %i.ga, i64 200 ; 3 uses
   %i.kp = getelementptr inbounds nuw i8, ptr %0, i64 328 ; 2 uses
   %i.kq = getelementptr inbounds nuw i8, ptr %0, i64 504
   %i.kr = getelementptr inbounds nuw i8, ptr %0, i64 512
@@ -608,6 +608,7 @@ bb.dn:                                            ; preds = %bb.dm
   br i1 %or.cond.i, label %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs6u1mgJOKDyY_13rust_analyzer8flycheck6TargetEEB11_.exit.sink.split.i, label %_RNvMs6_NtCs6u1mgJOKDyY_13rust_analyzer8flycheckNtB5_13FlycheckActor13check_command.exit
 
 _RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs6u1mgJOKDyY_13rust_analyzer8flycheck6TargetEEB11_.exit.sink.split.i: ; preds = %bb.ef, %bb.dq, %bb.dn
+  %3 = phi i8 [ 1, %bb.ef ], [ 2, %bb.dq ], [ 0, %bb.dn ]
   invoke fastcc void @_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueNtNtCs6u1mgJOKDyY_13rust_analyzer8flycheck6TargetEBF_(ptr noalias nofree noundef nonnull align 8 dereferenceable(32) %i.fz)
           to label %_RNvMs6_NtCs6u1mgJOKDyY_13rust_analyzer8flycheckNtB5_13FlycheckActor13check_command.exit unwind label %.body471, !noalias !10666
 
@@ -758,6 +759,7 @@ bb.eh:                                            ; preds = %bb.bd
   br label %bb.be
 
 _RNvMs6_NtCs6u1mgJOKDyY_13rust_analyzer8flycheckNtB5_13FlycheckActor13check_command.exit: ; preds = %bb.ef, %bb.dq, %bb.dn, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs6u1mgJOKDyY_13rust_analyzer8flycheck6TargetEEB11_.exit.sink.split.i
+  %4 = phi i8 [ 1, %bb.ef ], [ 2, %bb.dq ], [ 0, %bb.dn ], [ %3, %_RINvNtCshzWfHUSfYae_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCs6u1mgJOKDyY_13rust_analyzer8flycheck6TargetEEB11_.exit.sink.split.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.fz)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.6662)
   call void @llvm.lifetime.start.p0(ptr nonnull %.sroa.7)
@@ -875,8 +877,7 @@ bb.eu:                                            ; preds = %bb.et
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fv)
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(200) %i.fv, ptr noundef nonnull align 8 dereferenceable(200) %i.ga, i64 200, i1 false)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fu)
-  %3 = load i8, ptr %.sroa.49.0..sroa_idx.i, align 8, !range !86, !noundef !81
-  store i8 %3, ptr %i.fu, align 1
+  store i8 %4, ptr %i.fu, align 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ft)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fs)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.fr)

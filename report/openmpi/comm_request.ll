@@ -202,7 +202,7 @@ opal_list_remove_first.exit:                      ; preds = %.lr.ph65
   br label %bb.c
 
 bb.c:                                             ; preds = %.lr.ph, %bb.h
-  %i.x = phi i32 [ %i.u, %.lr.ph ], [ %i.am, %bb.h ]
+  %i.x = phi i32 [ %i.u, %.lr.ph ], [ %i.am, %bb.h ] ; 2 uses
   %.13558 = phi i32 [ %.03463, %.lr.ph ], [ %i.an, %bb.h ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #7
   %i.y = sext i32 %i.x to i64
@@ -235,10 +235,11 @@ bb.g:                                             ; preds = %bb.f
   %i.aj = getelementptr inbounds nuw i8, ptr %i.ab, i64 120
   %i.ak = load ptr, ptr %i.aj, align 8, !tbaa !64
   %i.al = call i32 %i.ak(ptr noundef nonnull %i.a) #7, !inline_history !60 ; 0 uses
+  %.pre = load i32, ptr %i.t, align 4, !tbaa !39
   br label %bb.h
 
 bb.h:                                             ; preds = %bb.f, %bb.g
-  %0 = load i32, ptr %i.t, align 4, !tbaa !39
+  %0 = phi i32 [ %i.x, %bb.f ], [ %.pre, %bb.g ]
   %i.am = add nsw i32 %0, -1                      ; 3 uses
   store i32 %i.am, ptr %i.t, align 4, !tbaa !39
   %i.an = add nsw i32 %.13558, 1                  ; 2 uses

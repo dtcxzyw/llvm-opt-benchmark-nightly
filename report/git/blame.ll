@@ -205,7 +205,7 @@ bb.g:                                             ; preds = %.thread
   br label %.thread40.i
 
 .lr.ph.i:                                         ; preds = %bb.g
-  %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 64 ; 5 uses
+  %i.y = getelementptr inbounds nuw i8, ptr %i.v, i64 64 ; 4 uses
   %i.z = getelementptr inbounds nuw i8, ptr %i.v, i64 72 ; 3 uses
   %.pre.i = load ptr, ptr %i.y, align 8, !tbaa !196
   br label %bb.h
@@ -261,7 +261,7 @@ bb.n:                                             ; preds = %bb.l
 
 bb.o:                                             ; preds = %bb.n, %bb.h
   %i.as = phi i32 [ %i.aa, %bb.h ], [ %.pre67.i, %bb.n ] ; 3 uses
-  %i.at = phi ptr [ %i.ab, %bb.h ], [ %i.ao, %bb.n ]
+  %i.at = phi ptr [ %i.ab, %bb.h ], [ %i.ao, %bb.n ] ; 2 uses
   %.133.i = phi ptr [ %.03254.i, %bb.h ], [ %i.ar, %bb.n ] ; 3 uses
   %.1.i = phi ptr [ %.056.i, %bb.h ], [ %i.ah, %bb.n ] ; 2 uses
   %indvars.iv.next.i = add nuw nsw i64 %indvars.iv.i, 1 ; 2 uses
@@ -279,8 +279,7 @@ bb.p:                                             ; preds = %._crit_edge.i
   br i1 %i.aw, label %bb.q, label %.thread40.i
 
 bb.q:                                             ; preds = %bb.p
-  %11 = load ptr, ptr %i.y, align 8, !tbaa !196
-  %i.ax = load ptr, ptr %11, align 8, !tbaa !199
+  %i.ax = load ptr, ptr %i.at, align 8, !tbaa !199
   %i.ay = load ptr, ptr %i.z, align 8, !tbaa !200
   %i.az = tail call ptr @deref_tag(ptr noundef %i.ay, ptr noundef %i.ax, ptr noundef null, i32 noundef 0) #20 ; 5 uses
   %.not19.i.i = icmp eq ptr %i.az, null

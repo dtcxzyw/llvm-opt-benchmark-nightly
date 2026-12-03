@@ -205,8 +205,8 @@ bb.a:
   br label %bb.b
 
 bb.b:                                             ; preds = %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCshxQpDNzqVNo_7dashmap6mapref8multiple8RefMultiNtNtB4_3any6TypeIdINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB1v_3AnyNtNtB4_6marker4SendNtB2w_4SyncEL_EEECs43kcu4yvms7_24influxdb3_query_executor.exit11, %bb.a
+  %.pre = phi i64 [ %.pre.pre, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCshxQpDNzqVNo_7dashmap6mapref8multiple8RefMultiNtNtB4_3any6TypeIdINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB1v_3AnyNtNtB4_6marker4SendNtB2w_4SyncEL_EEECs43kcu4yvms7_24influxdb3_query_executor.exit11 ], [ undef, %bb.a ] ; 2 uses
   %.pre.i = phi ptr [ %.pre.i.pre, %_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCshxQpDNzqVNo_7dashmap6mapref8multiple8RefMultiNtNtB4_3any6TypeIdINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB1v_3AnyNtNtB4_6marker4SendNtB2w_4SyncEL_EEECs43kcu4yvms7_24influxdb3_query_executor.exit11 ], [ null, %bb.a ] ; 3 uses
-  %.pre = load i64, ptr %i.d, align 8             ; 2 uses
   %.not.i165 = icmp eq ptr %.pre.i, null          ; 2 uses
   %i.e = icmp eq i64 %.pre, 0
   %or.cond166 = select i1 %.not.i165, i1 true, i1 %i.e
@@ -560,6 +560,7 @@ bb.x:                                             ; preds = %bb.w
 _RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueINtNtNtCshxQpDNzqVNo_7dashmap6mapref8multiple8RefMultiNtNtB4_3any6TypeIdINtNtCscdodAO9FK5_5alloc5boxed3BoxDNtB1v_3AnyNtNtB4_6marker4SendNtB2w_4SyncEL_EEECs43kcu4yvms7_24influxdb3_query_executor.exit11: ; preds = %bb.w, %bb.x
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %.pre.i.pre = load ptr, ptr %.sroa.5.0..sroa_idx, align 8, !alias.scope !8593
+  %.pre.pre = load i64, ptr %i.d, align 8
   br label %bb.b
 
 bb.y:                                             ; preds = %bb.v, %bb.q

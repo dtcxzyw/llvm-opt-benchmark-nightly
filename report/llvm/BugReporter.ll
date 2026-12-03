@@ -205,7 +205,7 @@ declare void @llvm.memset.p0.i64(ptr writeonly captures(none), i8, i64, i1 immar
 ; Function Attrs: mustprogress nounwind uwtable
 define dso_local void @_ZN5clang4ento27StackHintGeneratorForSymbol16getMessageForArgB5cxx11EPKNS_4ExprEj(ptr dead_on_unwind noalias writable sret(%"class.std::__cxx11::basic_string") align 8 %0, ptr noundef nonnull align 8 dereferenceable(48) %1, ptr nofree readnone captures(none) %2, i32 noundef %3) unnamed_addr #3 align 2 {
 _ZN4llvmplERKNS_5TwineES2_.exit:
-  %4 = alloca %"class.llvm::Twine", align 8       ; 7 uses
+  %4 = alloca %"class.llvm::Twine", align 8       ; 8 uses
   %5 = alloca %"class.llvm::Twine", align 8       ; 8 uses
   %6 = alloca %"class.llvm::Twine", align 8       ; 7 uses
   %7 = alloca %"class.llvm::Twine", align 8       ; 7 uses
@@ -359,6 +359,8 @@ _ZN4llvmplERKNS_5TwineES2_.exit47:                ; preds = %bb.i, %switch.looku
   %i.bf = getelementptr inbounds nuw i8, ptr %5, i64 33
   store i8 5, ptr %i.bf, align 1, !tbaa !82, !alias.scope !1205
   store ptr %5, ptr %4, align 8, !tbaa !51, !alias.scope !1206
+  %.sroa.23.0..sroa_idx.i.i.i45 = getelementptr inbounds nuw i8, ptr %4, i64 8
+  store i64 2, ptr %.sroa.23.0..sroa_idx.i.i.i45, align 8, !tbaa !51, !alias.scope !1206
   %i.bg = getelementptr inbounds nuw i8, ptr %4, i64 16
   store ptr @.str.19, ptr %i.bg, align 8, !tbaa !51, !alias.scope !1206
   %i.bh = getelementptr inbounds nuw i8, ptr %4, i64 32

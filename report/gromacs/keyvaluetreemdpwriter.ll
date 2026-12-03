@@ -97,12 +97,17 @@ _ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread: ; preds = %bb.d, %bb.b, %_ZN
   %i.y = getelementptr inbounds nuw i8, ptr %i.x, i64 40
   %i.z = load i64, ptr %i.y, align 8, !tbaa !32   ; 3 uses
   %i.aa = icmp eq i64 %i.z, 0
-  br i1 %i.aa, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i
+  br i1 %i.aa, label %_ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread_crit_edge, label %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i
+
+_ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread_crit_edge: ; preds = %_ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.x, i64 32
+  %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !33
+  br label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread
 
 _ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i:     ; preds = %_ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread
   %spec.select.i.i = call noundef i64 @llvm.umin.i64(i64 %i.z, i64 7)
   %i.ab = getelementptr inbounds nuw i8, ptr %i.x, i64 32
-  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !33
+  %i.ac = load ptr, ptr %i.ab, align 8, !tbaa !33 ; 2 uses
   %bcmp = call i32 @bcmp(ptr %i.ac, ptr nonnull @.str, i64 %spec.select.i.i)
   %.not.i = icmp eq i32 %bcmp, 0
   %i.ad = icmp ugt i64 %i.z, 6
@@ -248,11 +253,10 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit32: ; preds = %bb.
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #8
   br label %bb.aj
 
-_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread: ; preds = %_ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i
+_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread: ; preds = %_ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread_crit_edge, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i
+  %6 = phi ptr [ %.pre, %_ZNK3gmx17KeyValueTreeValue8isObjectEv.exit.thread._ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7compareEmmPKc.exit.thread_crit_edge ], [ %i.ac, %_ZNSt11char_traitsIcE7compareEPKcS2_m.exit.i ]
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #8
-  %6 = getelementptr inbounds nuw i8, ptr %i.x, i64 32
-  %7 = load ptr, ptr %6, align 8, !tbaa !33
-  call void (ptr, ptr, ...) @_ZN3gmx12formatStringB5cxx11EPKcz(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %3, ptr noundef nonnull @.str.1, ptr noundef %7)
+  call void (ptr, ptr, ...) @_ZN3gmx12formatStringB5cxx11EPKcz(ptr dead_on_unwind nonnull writable sret(%"class.std::__cxx11::basic_string") align 8 %3, ptr noundef nonnull @.str.1, ptr noundef %6)
   invoke void @_ZN3gmx10TextWriter11writeStringERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE(ptr noundef nonnull align 8 dereferenceable(8) %0, ptr noundef nonnull align 8 dereferenceable(32) %3)
           to label %bb.o unwind label %bb.z
 

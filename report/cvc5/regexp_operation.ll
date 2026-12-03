@@ -205,7 +205,9 @@ bb.jg:                                            ; preds = %.body288, %bb.jb
 
 bb.jh:                                            ; preds = %bb.gk, %bb.gj, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit262
   call void @llvm.lifetime.end.p0(ptr nonnull %55) #23
-  %.pre = load ptr, ptr %35, align 8, !tbaa !32, !noalias !786
+  %.pre = load ptr, ptr %35, align 8, !tbaa !32, !noalias !786 ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 8
+  %.pre467 = load i64, ptr %.phi.trans.insert, align 8, !noalias !786
   br label %bb.jk
 
 bb.ji:                                            ; preds = %bb.is, %bb.ir, %_ZN4cvc58internal12NodeTemplateILb1EED2Ev.exit302
@@ -222,7 +224,7 @@ bb.ji:                                            ; preds = %bb.is, %bb.ir, %_ZN
 
 bb.jj:                                            ; preds = %bb.ji
   %i.abq = icmp eq i32 %i.abp, 2
-  %i.abr = load i64, ptr %i.abj, align 8
+  %i.abr = load i64, ptr %i.abj, align 8          ; 2 uses
   %i.abs = lshr i64 %i.abr, 32
   %i.abt = and i64 %i.abs, 67108863
   %i.abu = sext i1 %i.abq to i64
@@ -233,6 +235,7 @@ bb.jj:                                            ; preds = %bb.ji
 
 bb.jk:                                            ; preds = %bb.jh, %bb.jj
   %i.aby = phi ptr [ %i.zv, %bb.jj ], [ %i.tu, %bb.jh ] ; 2 uses
+  %77 = phi i64 [ %i.abr, %bb.jj ], [ %.pre467, %bb.jh ]
   %i.abz = phi ptr [ %i.abi, %bb.jj ], [ %.pre, %bb.jh ] ; 2 uses
   %i.aca = phi ptr [ %i.xd, %bb.jj ], [ %i.qw, %bb.jh ] ; 2 uses
   %i.acb = phi i64 [ %i.abx, %bb.jj ], [ 0, %bb.jh ] ; 2 uses
@@ -240,8 +243,7 @@ bb.jk:                                            ; preds = %bb.jh, %bb.jj
   call void @llvm.lifetime.start.p0(ptr nonnull %65) #23
   call void @llvm.lifetime.start.p0(ptr nonnull %66) #23
   call void @llvm.experimental.noalias.scope.decl(metadata !786)
-  %i.acc = getelementptr inbounds nuw i8, ptr %i.abz, i64 8 ; 4 uses
-  %77 = load i64, ptr %i.acc, align 8, !noalias !786
+  %i.acc = getelementptr inbounds nuw i8, ptr %i.abz, i64 8 ; 3 uses
   %i.acd = trunc i64 %77 to i32
   %i.ace = and i32 %i.acd, 1023                   ; 2 uses
   %i.acf = icmp eq i32 %i.ace, 1023

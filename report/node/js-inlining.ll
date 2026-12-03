@@ -202,7 +202,7 @@ _ZN2v88internal12StdoutStreamD1Ev.exit:           ; preds = %_ZNK2v88internal8co
 bb.g:                                             ; preds = %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit
   %i.ag = load ptr, ptr %1, align 8               ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %i.ag, i64 16
-  %i.ai = load i16, ptr %i.ah, align 8
+  %i.ai = load i16, ptr %i.ah, align 8            ; 2 uses
   %i.aj = icmp eq i16 %i.ai, 1139
   call void @llvm.lifetime.start.p0(ptr nonnull %16) #16
   br i1 %i.aj, label %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138, label %.critedge
@@ -215,7 +215,9 @@ _ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138
   br i1 %i.al, label %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138._crit_edge, label %bb.h
 
 _ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138._crit_edge: ; preds = %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138
-  %.pre = load ptr, ptr %1, align 8
+  %.pre = load ptr, ptr %1, align 8               ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 16
+  %.pre285 = load i16, ptr %.phi.trans.insert, align 8
   br label %bb.j
 
 bb.h:                                             ; preds = %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138
@@ -276,10 +278,9 @@ _ZN2v88internal12StdoutStreamD1Ev.exit144:        ; preds = %_ZNK2v88internal8co
   br label %bb.j
 
 bb.j:                                             ; preds = %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138._crit_edge, %.critedge
-  %44 = phi ptr [ %.pre, %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138._crit_edge ], [ %i.ag, %.critedge ] ; 2 uses
-  %45 = getelementptr inbounds nuw i8, ptr %44, i64 16
-  %46 = load i16, ptr %45, align 8
-  %i.bf = icmp eq i16 %46, 1132
+  %44 = phi i16 [ %.pre285, %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138._crit_edge ], [ %i.ai, %.critedge ]
+  %45 = phi ptr [ %.pre, %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit138._crit_edge ], [ %i.ag, %.critedge ]
+  %i.bf = icmp eq i16 %44, 1132
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #16
   br i1 %i.bf, label %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit146, label %.critedge2
 
@@ -353,7 +354,7 @@ _ZN2v88internal12StdoutStreamD1Ev.exit152:        ; preds = %_ZNK2v88internal8co
   br label %bb.m
 
 bb.m:                                             ; preds = %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit146._crit_edge, %.critedge2
-  %i.cc = phi ptr [ %.pre285.a, %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit146._crit_edge ], [ %44, %.critedge2 ]
+  %i.cc = phi ptr [ %.pre285.a, %_ZNK2v88internal8compiler11OptionalRefINS1_21SharedFunctionInfoRefEEptEv.exit146._crit_edge ], [ %45, %.critedge2 ]
   %i.cd = call noundef zeroext i1 @_ZN2v88internal8compiler18OperatorProperties18HasFrameStateInputEPKNS1_8OperatorE(ptr noundef %i.cc) #16
   br i1 %i.cd, label %bb.o, label %bb.n, !prof !67
 

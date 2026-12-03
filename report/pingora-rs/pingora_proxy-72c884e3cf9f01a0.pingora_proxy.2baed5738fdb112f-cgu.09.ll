@@ -72,11 +72,9 @@ bb.d:                                             ; preds = %bb.a
   %i.i = getelementptr inbounds nuw i8, ptr %0, i64 241
   store i8 0, ptr %i.i, align 1
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 208
-  store ptr null, ptr %i.j, align 8
-  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 216
-  store ptr null, ptr %i.k, align 8
-  %4 = getelementptr inbounds nuw i8, ptr %0, i64 72
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %4, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false)
+  %i.k = getelementptr inbounds nuw i8, ptr %0, i64 72
+  tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %i.j, i8 0, i64 16, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(32) %i.k, ptr noundef nonnull align 8 dereferenceable(32) %i.a, i64 32, i1 false)
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 232
   store i64 0, ptr %i.l, align 8
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 176

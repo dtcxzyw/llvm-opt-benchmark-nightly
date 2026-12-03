@@ -202,7 +202,7 @@ bb.h:                                             ; preds = %bb.g
   store i64 %i.av, ptr %i.at, align 8, !dbg !4831, !alias.scope !4776
   br label %_RINvMs3_NtCs7tGzs63DEEy_9hashbrown3mapINtB6_7HashMapNtNtCs80wj1cxFixi_12polars_dtype11categorical13CategoricalIdINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtBQ_10CategoriesENtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateE12remove_entryBO_EBS_.exit, !dbg !4832
 
-bb.i:                                             ; preds = %bb.p, %bb.n, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultINtNtNtNtCsh8eZTKRCwoO_3std4sync6poison5mutex10MutexGuardINtNtCs7tGzs63DEEy_9hashbrown3map7HashMapNtNtCs80wj1cxFixi_12polars_dtype11categorical13CategoricalIdINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtB2j_10CategoriesENtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEEINtBM_11PoisonErrorBH_EE6unwrapB2l_.exit
+bb.i:                                             ; preds = %2, %bb.n, %_RNvMNtCscgRAwXFJnXP_4core6resultINtB2_6ResultINtNtNtNtCsh8eZTKRCwoO_3std4sync6poison5mutex10MutexGuardINtNtCs7tGzs63DEEy_9hashbrown3map7HashMapNtNtCs80wj1cxFixi_12polars_dtype11categorical13CategoricalIdINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtB2j_10CategoriesENtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateEEINtBM_11PoisonErrorBH_EE6unwrapB2l_.exit
   %i.aw = landingpad { ptr, i32 }
           cleanup
   br label %.body, !dbg !4833
@@ -225,13 +225,13 @@ _RINvMs3_NtCs7tGzs63DEEy_9hashbrown3mapINtB6_7HashMapNtNtCs80wj1cxFixi_12polars_
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(64) %i.d, ptr noundef nonnull align 8 dereferenceable(64) %i.bb, i64 64, i1 false), !dbg !4840
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.d, i64 48
   %.pre = load i8, ptr %.phi.trans.insert, align 8, !dbg !4806, !range !4781
+  %.phi.trans.insert8 = getelementptr inbounds nuw i8, ptr %i.d, i64 56
+  %.pre9 = load ptr, ptr %.phi.trans.insert8, align 8, !dbg !4841 ; 2 uses
   %i.bc = icmp eq i8 %.pre, 3, !dbg !4806
   br i1 %i.bc, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit.critedge, label %bb.j, !dbg !4841
 
 bb.j:                                             ; preds = %_RINvMs3_NtCs7tGzs63DEEy_9hashbrown3mapINtB6_7HashMapNtNtCs80wj1cxFixi_12polars_dtype11categorical13CategoricalIdINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtBQ_10CategoriesENtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateE12remove_entryBO_EBS_.exit
-  %1 = getelementptr inbounds nuw i8, ptr %i.d, i64 56, !dbg !4841
-  %2 = load ptr, ptr %1, align 8, !dbg !4841, !nonnull !344
-  store ptr %2, ptr %i.f, align 8, !dbg !4842
+  store ptr %.pre9, ptr %i.f, align 8, !dbg !4842
   %i.bd = getelementptr inbounds nuw i8, ptr %i.d, i64 23, !dbg !4843
   %i.be = load i8, ptr %i.bd, align 1, !dbg !4843, !range !351, !alias.scope !4782, !noundef !344
   %i.bf = icmp eq i8 %i.be, -40, !dbg !4844
@@ -271,17 +271,21 @@ bb.o:                                             ; preds = %bb.m
   call void @_RNvNtCscgRAwXFJnXP_4core9panicking16panic_in_cleanup() #22, !dbg !4848
   unreachable, !dbg !4848
 
-bb.p:                                             ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrECs80wj1cxFixi_12polars_dtype.exit.i, %bb.n
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !dbg !4853
+bb.p:                                             ; preds = %bb.n, %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs2mZqlW55729_12polars_utils6pl_str10PlSmallStrECs80wj1cxFixi_12polars_dtype.exit.i
+  %1 = icmp eq ptr %.pre9, null, !dbg !4853
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !dbg !4854
+  br i1 %1, label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit, label %2, !dbg !4853
+
+2:                                                ; preds = %bb.p
   invoke void @_RNvXsN_NtCsgZ49sUHp3tW_5alloc4syncINtB5_4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesENtNtNtCscgRAwXFJnXP_4core3ops4drop4Drop4dropBL_(ptr noalias noundef nonnull align 8 dereferenceable(8) %i.f)
-          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit unwind label %bb.i, !dbg !4854
+          to label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit unwind label %bb.i, !dbg !4855
 
 _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit.critedge: ; preds = %.noexc, %_RINvMs3_NtCs7tGzs63DEEy_9hashbrown3mapINtB6_7HashMapNtNtCs80wj1cxFixi_12polars_dtype11categorical13CategoricalIdINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtBQ_10CategoriesENtNtCsk79RHlfmHDk_8foldhash7quality11RandomStateE12remove_entryBO_EBS_.exit
   store ptr null, ptr %i.f, align 8, !dbg !4842
-  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !dbg !4853
-  br label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit, !dbg !4855
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.d), !dbg !4854
+  br label %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit, !dbg !4853
 
-_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit: ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit.critedge, %bb.p
+_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit: ; preds = %_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtB4_6option6OptionINtNtCsgZ49sUHp3tW_5alloc4sync4WeakNtNtCs80wj1cxFixi_12polars_dtype11categorical10CategoriesEEEB1F_.exit.critedge, %bb.p, %2
   %i.bq = getelementptr inbounds nuw i8, ptr %i.s, i64 4, !dbg !4856
   br i1 %i.v, label %_RNvMNtNtCsh8eZTKRCwoO_3std4sync6poisonNtB2_4Flag4done.exit.i.i, label %bb.q, !dbg !4857
 
@@ -684,9 +688,9 @@ begin_hunk_1_@llvm.umin.i8
 !4850 = !DILocation(line: 612, column: 33, scope: !95, inlinedAt: !4737)
 !4851 = !DILocation(line: 779, column: 12, scope: !97, inlinedAt: !4735)
 !4852 = !DILocation(line: 780, column: 13, scope: !97, inlinedAt: !4735)
-!4853 = !DILocation(line: 1964, column: 9, scope: !4625, inlinedAt: !4770)
-!4854 = !DILocation(line: 810, column: 1, scope: !234, inlinedAt: !4747)
-!4855 = !DILocation(line: 810, column: 1, scope: !233, inlinedAt: !4746)
+!4853 = !DILocation(line: 810, column: 1, scope: !233, inlinedAt: !4746)
+!4854 = !DILocation(line: 1964, column: 9, scope: !4625, inlinedAt: !4770)
+!4855 = !DILocation(line: 810, column: 1, scope: !234, inlinedAt: !4747)
 !4856 = !DILocation(line: 745, column: 13, scope: !121, inlinedAt: !4749)
 !4857 = !DILocation(line: 129, column: 13, scope: !123, inlinedAt: !4750)
 !4858 = !DILocation(line: 3904, column: 24, scope: !124, inlinedAt: !4755)

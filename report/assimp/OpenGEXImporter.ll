@@ -204,38 +204,50 @@ bb.j:                                             ; preds = %bb.f
   %i.s = load ptr, ptr %i.r, align 8              ; 2 uses
   %i.t = add nuw nsw i64 %.0222.i, 1
   %.not.i = icmp eq ptr %i.s, null
-  br i1 %.not.i, label %_ZN6Assimp7OpenGEXL9setMatrixEP6aiNodePN10ODDLParser13DataArrayListE.exit, label %.lr.ph.i, !llvm.loop !152
+  br i1 %.not.i, label %._crit_edge.loopexit.i, label %.lr.ph.i, !llvm.loop !152
 
-_ZN6Assimp7OpenGEXL9setMatrixEP6aiNodePN10ODDLParser13DataArrayListE.exit: ; preds = %.lr.ph.i, %bb.j
-  %3 = getelementptr inbounds nuw i8, ptr %i.k, i64 1028
-  store float %i.o, ptr %3, align 4
-  %4 = getelementptr inbounds nuw i8, ptr %i.k, i64 1032
-  %5 = getelementptr inbounds nuw i8, ptr %i.a, i64 4
-  %6 = load <12 x float>, ptr %5, align 4
-  %7 = shufflevector <12 x float> %6, <12 x float> poison, <4 x i32> <i32 3, i32 7, i32 11, i32 0>
-  store <4 x float> %7, ptr %4, align 4
-  %8 = getelementptr inbounds nuw i8, ptr %i.k, i64 1048
-  %i.u = getelementptr inbounds nuw i8, ptr %i.a, i64 8
-  %9 = load <12 x float>, ptr %i.u, align 8
-  %10 = shufflevector <12 x float> %9, <12 x float> poison, <4 x i32> <i32 3, i32 7, i32 11, i32 0>
-  store <4 x float> %10, ptr %8, align 4
-  %11 = getelementptr inbounds nuw i8, ptr %i.k, i64 1064
-  %i.v = getelementptr inbounds nuw i8, ptr %i.a, i64 12
-  %12 = load <12 x float>, ptr %i.v, align 4
-  %13 = shufflevector <12 x float> %12, <12 x float> poison, <4 x i32> <i32 3, i32 7, i32 11, i32 0>
-  store <4 x float> %13, ptr %11, align 4
-  %i.w = getelementptr inbounds nuw i8, ptr %i.a, i64 28
-  %14 = load float, ptr %i.w, align 4
-  %i.x = getelementptr inbounds nuw i8, ptr %i.k, i64 1080
-  store float %14, ptr %i.x, align 4
-  %i.y = getelementptr inbounds nuw i8, ptr %i.a, i64 44
-  %15 = load float, ptr %i.y, align 4
+._crit_edge.loopexit.i:                           ; preds = %.lr.ph.i
+  %.phi.trans.insert8.i = getelementptr inbounds nuw i8, ptr %i.a, i64 4
+  %3 = load <12 x float>, ptr %.phi.trans.insert8.i, align 4
+  %4 = shufflevector <12 x float> %3, <12 x float> poison, <4 x i32> <i32 0, i32 3, i32 7, i32 11>
+  %.phi.trans.insert16.i = getelementptr inbounds nuw i8, ptr %i.a, i64 8
+  %5 = load <12 x float>, ptr %.phi.trans.insert16.i, align 8
+  %6 = shufflevector <12 x float> %5, <12 x float> poison, <4 x i32> <i32 0, i32 3, i32 7, i32 11>
+  %.phi.trans.insert24.i = getelementptr inbounds nuw i8, ptr %i.a, i64 12
+  %7 = load <12 x float>, ptr %.phi.trans.insert24.i, align 4
+  %8 = shufflevector <12 x float> %7, <12 x float> poison, <4 x i32> <i32 0, i32 3, i32 7, i32 11>
+  %.phi.trans.insert26.i = getelementptr inbounds nuw i8, ptr %i.a, i64 28
+  %.pre27.i = load float, ptr %.phi.trans.insert26.i, align 4
+  %.phi.trans.insert28.i = getelementptr inbounds nuw i8, ptr %i.a, i64 44
+  %.pre29.i = load float, ptr %.phi.trans.insert28.i, align 4
+  %.phi.trans.insert30.i = getelementptr inbounds nuw i8, ptr %i.a, i64 60
+  %.pre31.i = load float, ptr %.phi.trans.insert30.i, align 4
+  %9 = shufflevector <4 x float> %4, <4 x float> poison, <4 x i32> <i32 1, i32 2, i32 3, i32 0>
+  %10 = shufflevector <4 x float> %6, <4 x float> poison, <4 x i32> <i32 1, i32 2, i32 3, i32 0>
+  %11 = shufflevector <4 x float> %8, <4 x float> poison, <4 x i32> <i32 1, i32 2, i32 3, i32 0>
+  br label %_ZN6Assimp7OpenGEXL9setMatrixEP6aiNodePN10ODDLParser13DataArrayListE.exit
+
+_ZN6Assimp7OpenGEXL9setMatrixEP6aiNodePN10ODDLParser13DataArrayListE.exit: ; preds = %bb.j, %._crit_edge.loopexit.i
+  %12 = phi float [ %.pre31.i, %._crit_edge.loopexit.i ], [ undef, %bb.j ]
+  %13 = phi float [ %.pre29.i, %._crit_edge.loopexit.i ], [ undef, %bb.j ]
+  %14 = phi float [ %.pre27.i, %._crit_edge.loopexit.i ], [ undef, %bb.j ]
+  %15 = phi <4 x float> [ %9, %._crit_edge.loopexit.i ], [ undef, %bb.j ]
+  %16 = phi <4 x float> [ %10, %._crit_edge.loopexit.i ], [ undef, %bb.j ]
+  %17 = phi <4 x float> [ %11, %._crit_edge.loopexit.i ], [ undef, %bb.j ]
+  %i.u = getelementptr inbounds nuw i8, ptr %i.k, i64 1028
+  store float %i.o, ptr %i.u, align 4
+  %i.v = getelementptr inbounds nuw i8, ptr %i.k, i64 1032
+  store <4 x float> %15, ptr %i.v, align 4
+  %i.w = getelementptr inbounds nuw i8, ptr %i.k, i64 1048
+  store <4 x float> %16, ptr %i.w, align 4
+  %i.x = getelementptr inbounds nuw i8, ptr %i.k, i64 1064
+  store <4 x float> %17, ptr %i.x, align 4
+  %i.y = getelementptr inbounds nuw i8, ptr %i.k, i64 1080
+  store float %14, ptr %i.y, align 4
   %i.z = getelementptr inbounds nuw i8, ptr %i.k, i64 1084
-  store float %15, ptr %i.z, align 4
-  %16 = getelementptr inbounds nuw i8, ptr %i.a, i64 60
-  %17 = load float, ptr %16, align 4
+  store float %13, ptr %i.z, align 4
   %i.aa = getelementptr inbounds nuw i8, ptr %i.k, i64 1088
-  store float %17, ptr %i.aa, align 4
+  store float %12, ptr %i.aa, align 4
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #32
   br label %bb.k
 

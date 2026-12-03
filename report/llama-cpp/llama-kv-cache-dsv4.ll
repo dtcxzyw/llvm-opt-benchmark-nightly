@@ -205,7 +205,7 @@ bb.r:                                             ; preds = %.sink.split.i, %_ZL
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %.preheader799.i
   %i.eu = phi i32 [ %.pre1362.i, %._crit_edge.loopexit.i ], [ %i.eo, %.preheader799.i ] ; 3 uses
-  %i.ev = phi ptr [ %i.gt, %._crit_edge.loopexit.i ], [ %i.ep, %.preheader799.i ]
+  %i.ev = phi ptr [ %i.gt, %._crit_edge.loopexit.i ], [ %i.ep, %.preheader799.i ] ; 2 uses
   %indvars.iv.next1320.i = add nuw nsw i64 %indvars.iv1319.i, 1 ; 2 uses
   %i.ew = zext i32 %i.eu to i64
   %i.ex = icmp samesign ult i64 %indvars.iv.next1320.i, %i.ew
@@ -367,6 +367,7 @@ bb.ac:                                            ; preds = %.critedge.i.i
   br i1 %i.ha, label %bb.en, label %thread-pre-split.i
 
 .lr.ph1074.i:                                     ; preds = %._crit_edge1045.i, %.loopexit787.i
+  %18 = phi ptr [ %20, %.loopexit787.i ], [ %i.ev, %._crit_edge1045.i ] ; 2 uses
   %indvars.iv1325.i = phi i64 [ %indvars.iv.next1326.i, %.loopexit787.i ], [ 0, %._crit_edge1045.i ] ; 7 uses
   %.sroa.0712.01070.i = phi ptr [ %.sroa.0712.5.i, %.loopexit787.i ], [ null, %._crit_edge1045.i ] ; 5 uses
   %.sroa.11.01069.i = phi ptr [ %.sroa.11.3.i, %.loopexit787.i ], [ null, %._crit_edge1045.i ] ; 3 uses
@@ -443,9 +444,11 @@ _ZNSt6vectorIiSaIiEE17_M_realloc_insertIJiEEEvN9__gnu_cxx17__normal_iteratorIPiS
   store ptr %i.hy, ptr %i.bk, align 8, !tbaa !222, !alias.scope !562
   %i.hz = getelementptr inbounds nuw [4 x i8], ptr %i.hv, i64 %i.ht
   store ptr %i.hz, ptr %i.bl, align 8, !tbaa !220, !alias.scope !562
+  %.pre = load ptr, ptr %i.el, align 8, !tbaa !230, !noalias !562
   br label %_ZNSt6vectorIiSaIiEE9push_backEOi.exit.i
 
 _ZNSt6vectorIiSaIiEE9push_backEOi.exit.i:         ; preds = %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i.i.i, %bb.ae
+  %19 = phi ptr [ %.pre, %_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.exit.i.i.i ], [ %18, %bb.ae ] ; 2 uses
   %i.ia = add nuw nsw i32 %i.hd, 1                ; 3 uses
   %i.ib = load i32, ptr %i.a, align 4, !tbaa !76, !noalias !562
   %i.ic = udiv i32 %i.ia, %i.ib                   ; 2 uses
@@ -456,8 +459,7 @@ _ZNSt6vectorIiSaIiEE9push_backEOi.exit.i:         ; preds = %_ZNSt6vectorIiSaIiE
   %i.ig = load i64, ptr %i.as, align 8, !tbaa !83, !alias.scope !562
   %.sroa.speculated707.i = call i64 @llvm.smax.i64(i64 %i.ig, i64 %i.id)
   store i64 %.sroa.speculated707.i, ptr %i.as, align 8, !tbaa !287, !alias.scope !562
-  %18 = load ptr, ptr %i.el, align 8, !tbaa !230, !noalias !562
-  %i.ih = getelementptr inbounds nuw [4 x i8], ptr %18, i64 %indvars.iv1325.i
+  %i.ih = getelementptr inbounds nuw [4 x i8], ptr %19, i64 %indvars.iv1325.i
   %i.ii = load i32, ptr %i.ih, align 4, !tbaa !76
   %i.ij = icmp sgt i32 %i.ii, 0
   br i1 %i.ij, label %.lr.ph1065.preheader.i, label %.loopexit787.i
@@ -860,7 +862,7 @@ _ZNSt6vectorIiSaIiEE9push_backEOi.exit487.i:      ; preds = %_ZNSt6vectorIiSaIiE
 
 .loopexit773.i:                                   ; preds = %_ZNSt6vectorIiSaIiEE9push_backEOi.exit487.i, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit437.i, %.preheader772.i, %bb.co, %.preheader782.i, %_ZNSt6vectorIZL20dsv4_build_comp_planRK12llama_ubatchjbjjjjRKS_IjSaIjEEE11persist_rowSaIS7_EE9push_backEOS7_.exit.i
   %indvars.iv.next1323.i = add nuw nsw i64 %indvars.iv1322.i, 1 ; 2 uses
-  %i.zf = load ptr, ptr %i.el, align 8, !tbaa !230, !noalias !562
+  %i.zf = load ptr, ptr %i.el, align 8, !tbaa !230, !noalias !562 ; 2 uses
   %i.zg = getelementptr inbounds nuw [4 x i8], ptr %i.zf, i64 %indvars.iv1325.i
   %i.zh = load i32, ptr %i.zg, align 4, !tbaa !76
   %i.zi = sext i32 %i.zh to i64
@@ -868,6 +870,7 @@ _ZNSt6vectorIiSaIiEE9push_backEOi.exit487.i:      ; preds = %_ZNSt6vectorIiSaIiE
   br i1 %i.zj, label %.lr.ph1065.i, label %.loopexit787.i, !llvm.loop !542
 
 .loopexit787.i:                                   ; preds = %.loopexit773.i, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit.i, %.lr.ph1074.i
+  %20 = phi ptr [ %18, %.lr.ph1074.i ], [ %19, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit.i ], [ %i.zf, %.loopexit773.i ]
   %.sroa.19.5.i = phi ptr [ %.sroa.19.01068.i, %.lr.ph1074.i ], [ %.sroa.19.01068.i, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit.i ], [ %.sroa.19.2.i, %.loopexit773.i ] ; 2 uses
   %.sroa.11.3.i = phi ptr [ %.sroa.11.01069.i, %.lr.ph1074.i ], [ %.sroa.11.01069.i, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit.i ], [ %.sroa.11.2.i, %.loopexit773.i ] ; 2 uses
   %.sroa.0712.5.i = phi ptr [ %.sroa.0712.01070.i, %.lr.ph1074.i ], [ %.sroa.0712.01070.i, %_ZNSt6vectorIiSaIiEE9push_backEOi.exit.i ], [ %.sroa.0712.2.i, %.loopexit773.i ] ; 2 uses

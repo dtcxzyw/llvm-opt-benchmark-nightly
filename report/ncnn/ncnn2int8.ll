@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %.lr.ph512, %_ZStneI
   %i.aw = phi ptr [ %i.b, %.lr.ph512 ], [ %i.tw, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ] ; 2 uses
   %.0101510 = phi i64 [ 0, %.lr.ph512 ], [ %i.tx, %_ZStneIcSt11char_traitsIcESaIcEEbRKNSt7__cxx1112basic_stringIT_T0_T1_EEPKS5_.exit.thread ] ; 2 uses
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %i.av, i64 %.0101510
-  %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !55 ; 56 uses
+  %i.ay = load ptr, ptr %i.ax, align 8, !tbaa !55 ; 57 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.ay, i64 56
   %i.ba = load i64, ptr %i.az, align 8, !tbaa !60
   %i.bb = icmp eq i64 %i.ba, 4
@@ -528,13 +528,18 @@ bb.aa:                                            ; preds = %_ZN4ncnn3MatD2Ev.ex
   call void @_ZN4ncnn3Mat6createEimPNS_9AllocatorE(ptr noundef nonnull align 8 dereferenceable(72) %i.fc, i32 noundef %i.fe, i64 noundef 4, ptr noundef null)
   %i.ff = load i32, ptr %i.fd, align 4, !tbaa !149 ; 3 uses
   %i.fg = icmp sgt i32 %i.ff, 0
-  br i1 %i.fg, label %.lr.ph493, label %._crit_edge494
+  br i1 %i.fg, label %.lr.ph493, label %.._crit_edge494_crit_edge
+
+.._crit_edge494_crit_edge:                        ; preds = %bb.aa
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.ay, i64 244
+  %.pre545 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !151
+  br label %._crit_edge494
 
 .lr.ph493:                                        ; preds = %bb.aa
   %i.fh = getelementptr inbounds nuw i8, ptr %i.ay, i64 288
   %i.fi = load ptr, ptr %i.fh, align 8, !tbaa !81
   %i.fj = getelementptr inbounds nuw i8, ptr %i.ay, i64 244
-  %i.fk = load i32, ptr %i.fj, align 4, !tbaa !151 ; 4 uses
+  %i.fk = load i32, ptr %i.fj, align 4, !tbaa !151 ; 5 uses
   %i.fl = icmp sgt i32 %i.fk, 0
   %i.fm = load ptr, ptr %i.fc, align 8, !tbaa !81
   %i.fn = zext nneg i32 %i.fk to i64
@@ -545,11 +550,11 @@ bb.aa:                                            ; preds = %_ZN4ncnn3MatD2Ev.ex
   %cmp.n665 = icmp ne i64 %n.vec655, %wide.trip.count523
   br label %bb.ab
 
-._crit_edge494:                                   ; preds = %._crit_edge490, %bb.aa
+._crit_edge494:                                   ; preds = %._crit_edge490, %.._crit_edge494_crit_edge
+  %10 = phi i32 [ %.pre545, %.._crit_edge494_crit_edge ], [ %i.fk, %._crit_edge490 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #26
   %i.fo = getelementptr inbounds nuw i8, ptr %i.ay, i64 288 ; 4 uses
-  %i.fp = getelementptr inbounds nuw i8, ptr %i.ay, i64 244 ; 2 uses
-  %10 = load i32, ptr %i.fp, align 4, !tbaa !151
+  %i.fp = getelementptr inbounds nuw i8, ptr %i.ay, i64 244
   call void @_ZNK4ncnn3Mat7reshapeEiiPNS_9AllocatorE(ptr dead_on_unwind nonnull writable sret(%"class.ncnn::Mat") align 8 %2, ptr noundef nonnull align 8 dereferenceable(72) %i.fo, i32 noundef %10, i32 noundef %i.ff, ptr noundef null)
   call void @llvm.lifetime.start.p0(ptr nonnull %3) #26
   store i64 0, ptr %i.p, align 8, !tbaa !78
@@ -952,7 +957,7 @@ bb.ab:                                            ; preds = %_ZNSt7__cxx1112basi
   %i.iy = getelementptr inbounds nuw i8, ptr %i.it, i64 216
   %i.iz = load i32, ptr %i.iy, align 8, !tbaa !171
   %i.ja = getelementptr inbounds nuw i8, ptr %i.it, i64 208 ; 7 uses
-  %i.jb = load i32, ptr %i.ja, align 8, !tbaa !170
+  %i.jb = load i32, ptr %i.ja, align 8, !tbaa !170 ; 2 uses
   %i.jc = sdiv i32 %i.iz, %i.jb                   ; 2 uses
   %i.jd = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 64 ; 2 uses
   %i.je = getelementptr inbounds nuw i8, ptr %i.it, i64 824 ; 5 uses
@@ -1032,12 +1037,13 @@ _ZN4ncnn3Mat7releaseEv.exit:                      ; preds = %bb.aj, %bb.ai, %bb.
   %i.kk = getelementptr inbounds nuw i8, ptr %.sroa.0.0.i.i, i64 128
   %i.kl = load i64, ptr %i.kk, align 8, !tbaa !78
   store i64 %i.kl, ptr %i.jx, align 8, !tbaa !78
+  %.pre1056 = load i32, ptr %i.ja, align 8, !tbaa !170
   br label %_ZN4ncnn3MataSERKS0_.exit152
 
 _ZN4ncnn3MataSERKS0_.exit152:                     ; preds = %bb.ab, %_ZN4ncnn3Mat7releaseEv.exit
+  %20 = phi i32 [ %i.jb, %bb.ab ], [ %.pre1056, %_ZN4ncnn3Mat7releaseEv.exit ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
   %i.km = getelementptr inbounds nuw i8, ptr %i.it, i64 248 ; 4 uses
-  %20 = load i32, ptr %i.ja, align 8, !tbaa !170
   call void @_ZNK4ncnn3Mat7reshapeEiiPNS_9AllocatorE(ptr dead_on_unwind nonnull writable sret(%"class.ncnn::Mat") align 8 %5, ptr noundef nonnull align 8 dereferenceable(72) %i.km, i32 noundef %i.jc, i32 noundef %20, ptr noundef null)
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #26
   store i64 0, ptr %i.aa, align 8, !tbaa !78

@@ -204,7 +204,7 @@ bb.a:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 24 ; 7 uses
   %i.b = load ptr, ptr %i.a, align 8, !tbaa !12   ; 6 uses
   %i.c = getelementptr inbounds nuw i8, ptr %i.b, i64 36
-  %i.d = load i32, ptr %i.c, align 4, !tbaa !46   ; 2 uses
+  %i.d = load i32, ptr %i.c, align 4, !tbaa !46   ; 3 uses
   %i.e = icmp slt i32 %i.d, 2
   br i1 %i.e, label %bb.t, label %bb.b
 
@@ -248,15 +248,16 @@ bb.d:                                             ; preds = %bb.c
 bb.e:                                             ; preds = %bb.d, %bb.c
   %i.s = call noundef nonnull align 8 dereferenceable(8) ptr @_ZN3gmx20AbstractAnalysisData13moduleManagerEv(ptr noundef nonnull align 8 dereferenceable(16) %0)
   call void @_ZN3gmx25AnalysisDataModuleManager15notifyDataStartEPNS_20AbstractAnalysisDataE(ptr noundef nonnull align 8 dereferenceable(8) %i.s, ptr noundef nonnull %0)
-  %.pre = load ptr, ptr %i.a, align 8, !tbaa !12
+  %.pre = load ptr, ptr %i.a, align 8, !tbaa !12  ; 2 uses
+  %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %.pre, i64 36
+  %.pre54 = load i32, ptr %.phi.trans.insert, align 4, !tbaa !46
   br label %bb.f
 
 bb.f:                                             ; preds = %bb.e, %bb.b
-  %i.t = phi ptr [ %.pre, %bb.e ], [ %i.b, %bb.b ] ; 2 uses
+  %7 = phi i32 [ %.pre54, %bb.e ], [ %i.d, %bb.b ]
+  %i.t = phi ptr [ %.pre, %bb.e ], [ %i.b, %bb.b ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #27
-  %7 = getelementptr inbounds nuw i8, ptr %i.t, i64 36
-  %8 = load i32, ptr %7, align 4, !tbaa !46
-  %i.u = add nsw i32 %8, -2
+  %i.u = add nsw i32 %7, -2
   %i.v = getelementptr inbounds nuw i8, ptr %i.t, i64 24
   %i.w = load float, ptr %i.v, align 8, !tbaa !43
   call void @_ZN3gmx23AnalysisDataFrameHeaderC1Eiff(ptr noundef nonnull align 4 dereferenceable(12) %5, i32 noundef %i.u, float noundef %i.w, float noundef 0.000000e+00)
