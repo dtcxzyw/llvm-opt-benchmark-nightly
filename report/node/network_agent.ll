@@ -204,8 +204,9 @@ bb.a:
   %i.c = add i64 %i.b, 560
   %i.d = inttoptr i64 %i.c to ptr                 ; 5 uses
   store ptr %i.a, ptr %5, align 8
-  %i.e = load ptr, ptr %i.d, align 8
-  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 8
+  %i.e = load ptr, ptr %i.d, align 8              ; 2 uses
+  %i.f = getelementptr inbounds nuw i8, ptr %5, i64 8 ; 2 uses
+  store ptr %i.e, ptr %i.f, align 8
   %i.g = getelementptr inbounds nuw i8, ptr %i.d, i64 8 ; 3 uses
   %i.h = load ptr, ptr %i.g, align 8              ; 3 uses
   %i.i = getelementptr inbounds nuw i8, ptr %5, i64 16

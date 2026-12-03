@@ -205,7 +205,7 @@ bb.fm:                                            ; preds = %bb.fl, %nvme_check_
   %.080.val.us.i.i.i = load i8, ptr %i.ri, align 1
   %.080.val.fr.us.i.i.i = freeze i8 %.080.val.us.i.i.i
   %i.rj = lshr i8 %.080.val.fr.us.i.i.i, 4        ; 7 uses
-  switch i32 %i.qg, label %.split.us.i.i.i [
+  switch i32 %i.qg, label %default.unreachable [
     i32 0, label %nvme_zone_matches_filter.exit.thread.us.i.i.i
     i32 1, label %.split130.us.i.i.i
     i32 2, label %.split128.us.i.i.i
@@ -213,7 +213,11 @@ bb.fm:                                            ; preds = %bb.fl, %nvme_check_
     i32 4, label %.split124.us.i.i.i
     i32 5, label %.split122.us.i.i.i
     i32 6, label %nvme_zone_matches_filter.exit.us.i.i.i
+    i32 7, label %.split.us.i.i.i
   ]
+
+default.unreachable:                              ; preds = %bb.fo, %.lr.ph.split.us.split.i.i.i
+  unreachable
 
 .split.us.i.i.i:                                  ; preds = %.lr.ph.split.us.split.i.i.i
   %i.rk = icmp eq i8 %i.rj, 15
@@ -300,9 +304,6 @@ bb.fo:                                            ; preds = %.lr.ph.split.i.i.i
 .split.i.i.i:                                     ; preds = %bb.fo
   %i.sc = icmp eq i8 %i.rw, 15
   br i1 %i.sc, label %nvme_zone_matches_filter.exit.thread.i.i.i, label %bb.fp
-
-default.unreachable:                              ; preds = %bb.fo
-  unreachable
 
 nvme_zone_matches_filter.exit.i.i.i:              ; preds = %bb.fo
   %i.sd = icmp eq i8 %i.rw, 13

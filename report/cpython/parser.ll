@@ -204,7 +204,7 @@ declare ptr @_PyPegen_join_names_with_dot(ptr noundef, ptr noundef, ptr noundef)
 ; Function Attrs: nounwind uwtable
 define internal fastcc ptr @dotted_as_names_rule(ptr noundef %0) unnamed_addr #0 !guid !651 {
 bb.a:
-  %i.a = getelementptr i8, ptr %0, i64 144        ; 17 uses
+  %i.a = getelementptr i8, ptr %0, i64 144        ; 19 uses
   %i.b = load i32, ptr %i.a, align 8, !tbaa !219  ; 2 uses
   %i.c = add i32 %i.b, 1
   store i32 %i.c, ptr %i.a, align 8, !tbaa !219
@@ -319,7 +319,8 @@ bb.q:                                             ; preds = %bb.o
 
 bb.r:                                             ; preds = %bb.q
   %i.ah = load i32, ptr %i.a, align 8, !tbaa !219
-  %i.ai = add i32 %i.ah, -1
+  %i.ai = add i32 %i.ah, -1                       ; 2 uses
+  store i32 %i.ai, ptr %i.a, align 8, !tbaa !219
   br label %_gather_23_rule.exit.thread38
 
 .lr.ph:                                           ; preds = %bb.t
@@ -394,7 +395,8 @@ _loop0_22_rule.exit.thread28:                     ; preds = %.critedge.i
   store i32 1, ptr %i.g, align 8, !tbaa !220
   %i.bc = tail call ptr @PyErr_NoMemory() #6, !inline_history !647 ; 0 uses
   %storemerge.in.i30 = load i32, ptr %i.a, align 8, !tbaa !219
-  %storemerge.i31 = add i32 %storemerge.in.i30, -1
+  %storemerge.i31 = add i32 %storemerge.in.i30, -1 ; 2 uses
+  store i32 %storemerge.i31, ptr %i.a, align 8, !tbaa !219
   br label %_gather_23_rule.exit.thread38
 
 bb.u:                                             ; preds = %bb.u, %.lr.ph59.new
@@ -797,7 +799,7 @@ declare ptr @_PyAST_MatchAs(ptr noundef, ptr noundef, i32 noundef, i32 noundef, 
 ; Function Attrs: nounwind uwtable
 define internal fastcc ptr @or_pattern_rule(ptr noundef %0) unnamed_addr #0 !guid !839 {
 bb.a:
-  %i.a = getelementptr i8, ptr %0, i64 144        ; 24 uses
+  %i.a = getelementptr i8, ptr %0, i64 144        ; 26 uses
   %i.b = load i32, ptr %i.a, align 8, !tbaa !219  ; 2 uses
   %i.c = add i32 %i.b, 1
   store i32 %i.c, ptr %i.a, align 8, !tbaa !219
@@ -958,7 +960,8 @@ bb.w:                                             ; preds = %bb.u
 
 bb.x:                                             ; preds = %bb.w
   %i.bb = load i32, ptr %i.a, align 8, !tbaa !219
-  %i.bc = add i32 %i.bb, -1
+  %i.bc = add i32 %i.bb, -1                       ; 2 uses
+  store i32 %i.bc, ptr %i.a, align 8, !tbaa !219
   br label %_gather_40_rule.exit.thread66
 
 .lr.ph:                                           ; preds = %bb.z
@@ -1033,7 +1036,8 @@ _loop0_39_rule.exit.thread56:                     ; preds = %.critedge.i
   store i32 1, ptr %i.g, align 8, !tbaa !220
   %i.bw = tail call ptr @PyErr_NoMemory() #6, !inline_history !835 ; 0 uses
   %storemerge.in.i58 = load i32, ptr %i.a, align 8, !tbaa !219
-  %storemerge.i59 = add i32 %storemerge.in.i58, -1
+  %storemerge.i59 = add i32 %storemerge.in.i58, -1 ; 2 uses
+  store i32 %storemerge.i59, ptr %i.a, align 8, !tbaa !219
   br label %_gather_40_rule.exit.thread66
 
 bb.aa:                                            ; preds = %bb.aa, %.lr.ph91.new
@@ -1436,7 +1440,7 @@ bb.g:                                             ; preds = %bb.f, %bb.e, %bb.d
 ; Function Attrs: nounwind uwtable
 define internal fastcc ptr @keyword_patterns_rule(ptr noundef %0) unnamed_addr #0 !guid !878 {
 bb.a:
-  %i.a = getelementptr i8, ptr %0, i64 144        ; 17 uses
+  %i.a = getelementptr i8, ptr %0, i64 144        ; 19 uses
   %i.b = load i32, ptr %i.a, align 8, !tbaa !219  ; 2 uses
   %i.c = add i32 %i.b, 1
   store i32 %i.c, ptr %i.a, align 8, !tbaa !219
@@ -1551,7 +1555,8 @@ bb.q:                                             ; preds = %bb.o
 
 bb.r:                                             ; preds = %bb.q
   %i.ah = load i32, ptr %i.a, align 8, !tbaa !219
-  %i.ai = add i32 %i.ah, -1
+  %i.ai = add i32 %i.ah, -1                       ; 2 uses
+  store i32 %i.ai, ptr %i.a, align 8, !tbaa !219
   br label %_gather_52_rule.exit.thread35
 
 .lr.ph:                                           ; preds = %bb.t
@@ -1626,7 +1631,8 @@ _loop0_51_rule.exit.thread25:                     ; preds = %.critedge.i
   store i32 1, ptr %i.g, align 8, !tbaa !220
   %i.bc = tail call ptr @PyErr_NoMemory() #6, !inline_history !874 ; 0 uses
   %storemerge.in.i27 = load i32, ptr %i.a, align 8, !tbaa !219
-  %storemerge.i28 = add i32 %storemerge.in.i27, -1
+  %storemerge.i28 = add i32 %storemerge.in.i27, -1 ; 2 uses
+  store i32 %storemerge.i28, ptr %i.a, align 8, !tbaa !219
   br label %_gather_52_rule.exit.thread35
 
 bb.u:                                             ; preds = %bb.u, %.lr.ph56.new
