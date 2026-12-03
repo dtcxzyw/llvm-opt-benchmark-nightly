@@ -205,7 +205,7 @@ gen8_alloc_top_pd.exit:                           ; preds = %bb.x, %bb.y
 gen8_alloc_top_pd.exit.thread:                    ; preds = %gen8_init_scratch.exit.thread, %gen8_alloc_top_pd.exit
   %.0.i6273 = phi ptr [ %.0.i62, %gen8_alloc_top_pd.exit ], [ inttoptr (i64 -12 to ptr), %gen8_init_scratch.exit.thread ]
   %i.dx = ptrtoint ptr %.0.i6273 to i64
-  %i.dy = trunc nsw i64 %i.dx to i32
+  %i.dy = trunc i64 %i.dx to i32
   br label %gen8_init_scratch.exit.thread69
 
 bb.z:                                             ; preds = %gen8_alloc_top_pd.exit
@@ -220,13 +220,7 @@ bb.aa:                                            ; preds = %bb.z
   %i.ec = getelementptr i8, ptr %i.b, i64 464     ; 4 uses
   %i.ed = tail call ptr @alloc_pd(ptr noundef nonnull %i.b) #6 ; 7 uses
   %i.ee = icmp ugt ptr %i.ed, inttoptr (i64 -4096 to ptr)
-  br i1 %i.ee, label %2, label %bb.ab
-
-2:                                                ; preds = %bb.ah, %bb.af, %bb.ad, %bb.aa
-  %.lcssa.i = phi ptr [ %i.ed, %bb.aa ], [ %i.em, %bb.ad ], [ %i.ev, %bb.af ], [ %i.fe, %bb.ah ]
-  %3 = ptrtoint ptr %.lcssa.i to i64
-  %4 = trunc nsw i64 %3 to i32
-  br label %gen8_init_scratch.exit.thread69
+  br i1 %i.ee, label %gen8_preallocate_top_level_pdp.exit, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
   %i.ef = load ptr, ptr %i.ed, align 8
@@ -234,7 +228,7 @@ bb.ab:                                            ; preds = %bb.aa
   %.not.i63 = icmp eq i32 %i.eg, 0
   br i1 %.not.i63, label %bb.ad, label %bb.ac
 
-bb.ac:                                            ; preds = %bb.ai, %bb.ag, %bb.ae, %bb.ab
+bb.ac:                                            ; preds = %bb.ab, %bb.ae, %bb.ag, %bb.ai
   %.lcssa38.i = phi i32 [ %i.eg, %bb.ab ], [ %i.ep, %bb.ae ], [ %i.ey, %bb.ag ], [ %i.fh, %bb.ai ]
   %.lcssa36.i = phi ptr [ %i.ed, %bb.ab ], [ %i.em, %bb.ae ], [ %i.ev, %bb.ag ], [ %i.fe, %bb.ai ]
   tail call void @free_px(ptr noundef nonnull %i.b, ptr noundef %.lcssa36.i, i32 noundef 1) #6
@@ -251,7 +245,7 @@ bb.ad:                                            ; preds = %bb.ab
   tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.el, ptr elementtype(i32) %i.el) #7, !srcloc !17
   %i.em = tail call ptr @alloc_pd(ptr noundef nonnull %i.b) #6 ; 7 uses
   %i.en = icmp ugt ptr %i.em, inttoptr (i64 -4096 to ptr)
-  br i1 %i.en, label %2, label %bb.ae
+  br i1 %i.en, label %gen8_preallocate_top_level_pdp.exit, label %bb.ae
 
 bb.ae:                                            ; preds = %bb.ad
   %i.eo = load ptr, ptr %i.em, align 8
@@ -270,7 +264,7 @@ bb.af:                                            ; preds = %bb.ae
   tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.eu, ptr elementtype(i32) %i.eu) #7, !srcloc !17
   %i.ev = tail call ptr @alloc_pd(ptr noundef nonnull %i.b) #6 ; 7 uses
   %i.ew = icmp ugt ptr %i.ev, inttoptr (i64 -4096 to ptr)
-  br i1 %i.ew, label %2, label %bb.ag
+  br i1 %i.ew, label %gen8_preallocate_top_level_pdp.exit, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
   %i.ex = load ptr, ptr %i.ev, align 8
@@ -289,7 +283,7 @@ bb.ah:                                            ; preds = %bb.ag
   tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock incl $0", "=*m,*m,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i32) %i.fd, ptr elementtype(i32) %i.fd) #7, !srcloc !17
   %i.fe = tail call ptr @alloc_pd(ptr noundef nonnull %i.b) #6 ; 7 uses
   %i.ff = icmp ugt ptr %i.fe, inttoptr (i64 -4096 to ptr)
-  br i1 %i.ff, label %2, label %bb.ai
+  br i1 %i.ff, label %gen8_preallocate_top_level_pdp.exit, label %bb.ai
 
 bb.ai:                                            ; preds = %bb.ah
   %i.fg = load ptr, ptr %i.fe, align 8
@@ -309,7 +303,14 @@ gen8_preallocate_top_level_pdp.exit.a:            ; preds = %bb.ai
   tail call void asm sideeffect "sfence", "~{memory},~{dirflag},~{fpsr},~{flags}"() #7, !srcloc !26
   br label %bb.aj
 
-bb.aj:                                            ; preds = %gen8_preallocate_top_level_pdp.exit.a, %bb.z
+gen8_preallocate_top_level_pdp.exit:              ; preds = %bb.aa, %bb.ad, %bb.af, %bb.ah
+  %.lcssa.i = phi ptr [ %i.ed, %bb.aa ], [ %i.em, %bb.ad ], [ %i.ev, %bb.af ], [ %i.fe, %bb.ah ]
+  %2 = ptrtoint ptr %.lcssa.i to i64
+  %3 = trunc i64 %2 to i32                        ; 2 uses
+  %.not58 = icmp eq i32 %3, 0
+  br i1 %.not58, label %bb.aj, label %gen8_init_scratch.exit.thread69
+
+bb.aj:                                            ; preds = %gen8_preallocate_top_level_pdp.exit.a, %gen8_preallocate_top_level_pdp.exit, %bb.z
   %i.fn = load ptr, ptr %0, align 8
   %i.fo = tail call zeroext i1 @intel_vgpu_active(ptr noundef %i.fn) #6
   br i1 %i.fo, label %bb.ak, label %bb.al
@@ -397,8 +398,8 @@ gen8_init_rsvd.exit:                              ; preds = %bb.ap, %bb.av, %bb.
   %.not59 = icmp eq i32 %.022.i, 0
   br i1 %.not59, label %gen8_init_rsvd.exit.thread, label %gen8_init_scratch.exit.thread69
 
-gen8_init_scratch.exit.thread69:                  ; preds = %2, %bb.ac, %bb.h, %gen8_init_rsvd.exit, %gen8_init_scratch.exit, %gen8_alloc_top_pd.exit.thread
-  %.050 = phi i32 [ %.056.i, %gen8_init_scratch.exit ], [ %i.dy, %gen8_alloc_top_pd.exit.thread ], [ %.022.i, %gen8_init_rsvd.exit ], [ %i.bh, %bb.h ], [ %4, %2 ], [ %.lcssa38.i, %bb.ac ]
+gen8_init_scratch.exit.thread69:                  ; preds = %bb.h, %bb.ac, %gen8_init_rsvd.exit, %gen8_preallocate_top_level_pdp.exit, %gen8_init_scratch.exit, %gen8_alloc_top_pd.exit.thread
+  %.050 = phi i32 [ %.056.i, %gen8_init_scratch.exit ], [ %i.dy, %gen8_alloc_top_pd.exit.thread ], [ %.022.i, %gen8_init_rsvd.exit ], [ %3, %gen8_preallocate_top_level_pdp.exit ], [ %.lcssa38.i, %bb.ac ], [ %i.bh, %bb.h ]
   %i.gp = tail call i32 asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock xaddl $0, $1", "=r,=*m,0,*m,~{memory},~{cc},~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype(i32) %i.b, i32 -1, ptr nonnull elementtype(i32) %i.b) #7, !srcloc !11 ; 2 uses
   %i.gq = icmp eq i32 %i.gp, 1
   br i1 %i.gq, label %bb.ba, label %bb.ay

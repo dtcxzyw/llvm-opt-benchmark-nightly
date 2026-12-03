@@ -205,7 +205,7 @@ skl_ddb_add_affected_planes.exit.thread234.i:     ; preds = %bb.km, %bb.kl
 bb.kn:                                            ; preds = %skl_ddb_entry_equal.exit.i211.i
   %i.asd = call ptr @drm_atomic_get_plane_state(ptr noundef %0, ptr noundef %.03961.i.i) #16 ; 2 uses
   %i.ase = icmp ugt ptr %i.asd, inttoptr (i64 -4096 to ptr)
-  br i1 %i.ase, label %skl_compute_ddb.exit, label %bb.ko
+  br i1 %i.ase, label %skl_ddb_add_affected_planes.exit.i, label %bb.ko
 
 bb.ko:                                            ; preds = %bb.kn
   %i.asf = shl nuw i64 1, %i.aqz
@@ -225,16 +225,22 @@ skl_ddb_entry_equal.exit46.thread.i.i:            ; preds = %bb.ko, %bb.kk, %bb.
   %.not51.i.i = icmp eq ptr %.pn.i.i, %i.asj
   br i1 %.not51.i.i, label %skl_ddb_add_affected_planes.exit.thread.i, label %bb.kg, !llvm.loop !132
 
-skl_ddb_add_affected_planes.exit.thread.i:        ; preds = %skl_ddb_entry_equal.exit46.thread.i.i, %bb.kf, %bb.fv
+skl_ddb_add_affected_planes.exit.i:               ; preds = %bb.kn
+  %6 = ptrtoint ptr %i.asd to i64
+  %7 = trunc i64 %6 to i32                        ; 2 uses
+  %.not188.i = icmp eq i32 %7, 0
+  br i1 %.not188.i, label %skl_ddb_add_affected_planes.exit.thread.i, label %skl_print_wm_changes.exit
+
+skl_ddb_add_affected_planes.exit.thread.i:        ; preds = %skl_ddb_entry_equal.exit46.thread.i.i, %skl_ddb_add_affected_planes.exit.i, %bb.kf, %bb.fv
   br label %bb.fs, !llvm.loop !133
 
-skl_compute_ddb.exit:                             ; preds = %bb.kn, %intel_atomic_get_dbuf_state.exit.i
-  %.5.i.in.in = phi ptr [ %i.lw, %intel_atomic_get_dbuf_state.exit.i ], [ %i.asd, %bb.kn ]
-  %.5.i.in = ptrtoint ptr %.5.i.in.in to i64
-  %.5.i = trunc nsw i64 %.5.i.in to i32
-  br label %skl_print_wm_changes.exit
+skl_compute_ddb.exit:                             ; preds = %intel_atomic_get_dbuf_state.exit.i
+  %8 = ptrtoint ptr %i.lw to i64
+  %9 = trunc i64 %8 to i32                        ; 2 uses
+  %.not62 = icmp eq i32 %9, 0
+  br i1 %.not62, label %skl_compute_ddb.exit.thread139, label %skl_print_wm_changes.exit
 
-skl_compute_ddb.exit.thread139:                   ; preds = %bb.cs, %.thread.split.us.i, %bb.fu, %bb.cx
+skl_compute_ddb.exit.thread139:                   ; preds = %bb.cs, %.thread.split.us.i, %bb.fu, %bb.cx, %skl_compute_ddb.exit
   %i.ask = load ptr, ptr %i.c, align 8            ; 2 uses
   %.not63 = icmp eq ptr %i.ask, null
   br i1 %.not63, label %bb.kq, label %bb.kp
@@ -637,7 +643,7 @@ skl_wm_add_affected_planes.exit.thread145:        ; preds = %bb.mb, %bb.mc
 bb.md:                                            ; preds = %skl_plane_selected_wm_equals.exit.thread.i
   %i.bau = call ptr @drm_atomic_get_plane_state(ptr noundef %0, ptr noundef %.03554.i) #16 ; 2 uses
   %i.bav = icmp ugt ptr %i.bau, inttoptr (i64 -4096 to ptr)
-  br i1 %i.bav, label %skl_print_wm_changes.exit.loopexit153, label %bb.me
+  br i1 %i.bav, label %skl_wm_add_affected_planes.exit, label %bb.me
 
 bb.me:                                            ; preds = %bb.md
   %i.baw = zext nneg i32 %i.auh to i64
@@ -657,7 +663,13 @@ bb.mf:                                            ; preds = %bb.me, %skl_plane_s
   %.not46.i = icmp eq ptr %.pn.i98, %i.bbc
   br i1 %.not46.i, label %skl_wm_add_affected_planes.exit.thread, label %bb.lc, !llvm.loop !135
 
-skl_wm_add_affected_planes.exit.thread:           ; preds = %bb.mf, %bb.lb, %bb.ku
+skl_wm_add_affected_planes.exit:                  ; preds = %bb.md
+  %10 = ptrtoint ptr %i.bau to i64
+  %11 = trunc i64 %10 to i32                      ; 2 uses
+  %.not71 = icmp eq i32 %11, 0
+  br i1 %.not71, label %skl_wm_add_affected_planes.exit.thread, label %skl_print_wm_changes.exit
+
+skl_wm_add_affected_planes.exit.thread:           ; preds = %bb.mf, %bb.lb, %bb.ku, %skl_wm_add_affected_planes.exit
   br label %bb.kr, !llvm.loop !136
 
 bb.mg:                                            ; preds = %bb.kt
@@ -692,8 +704,8 @@ bb.ml:                                            ; preds = %bb.mk, %bb.mj
   %i.bbn = getelementptr i8, ptr %i.bbf, i64 5536
   br label %bb.mm
 
-bb.mm:                                            ; preds = %.loopexit.i115, %bb.ml
-  %.pn.in.i111 = phi ptr [ %i.bbl, %bb.ml ], [ %.pn.i112, %.loopexit.i115 ]
+bb.mm:                                            ; preds = %skl_print_wm_changes.exit.loopexit153, %bb.ml
+  %.pn.in.i111 = phi ptr [ %i.bbl, %bb.ml ], [ %.pn.i112, %skl_print_wm_changes.exit.loopexit153 ]
   %.pn.i112 = load ptr, ptr %.pn.in.i111, align 8 ; 5 uses
   %i.bbo = load ptr, ptr %i.c, align 8            ; 2 uses
   %.not74.i = icmp eq ptr %i.bbo, null
@@ -720,7 +732,7 @@ bb.mp:                                            ; preds = %bb.mo
   %i.bbx = getelementptr i8, ptr %i.bbu, i64 24
   %i.bby = load ptr, ptr %i.bbx, align 8          ; 4 uses
   %.not76.i = icmp eq ptr %i.bby, null
-  br i1 %.not76.i, label %.loopexit.i115, label %bb.mq
+  br i1 %.not76.i, label %skl_print_wm_changes.exit.loopexit153, label %bb.mq
 
 bb.mq:                                            ; preds = %bb.mp
   %i.bbz = getelementptr i8, ptr %i.bbw, i64 2542
@@ -748,7 +760,7 @@ bb.mq:                                            ; preds = %bb.mp
   %.pn79102.i = phi ptr [ %.pn7797.i, %bb.mq ], [ %.pn79102.pre.i, %.preheader.loopexit.i ] ; 2 uses
   %i.bcj = getelementptr i8, ptr %i.bci, i64 648
   %.not95104.i = icmp eq ptr %.pn79102.i, %i.bcj
-  br i1 %.not95104.i, label %.loopexit.i115, label %.lr.ph107.i
+  br i1 %.not95104.i, label %skl_print_wm_changes.exit.loopexit153, label %.lr.ph107.i
 
 .lr.ph107.i:                                      ; preds = %.preheader.i114
   %i.bck = getelementptr i8, ptr %.pn.i112, i64 16
@@ -1098,22 +1110,17 @@ bb.nt:                                            ; preds = %skl_plane_wm_equals
   %.pn79.i = load ptr, ptr %.pn79105.i, align 8   ; 2 uses
   %i.bjy = getelementptr i8, ptr %i.bjx, i64 648
   %.not95.i = icmp eq ptr %.pn79.i, %i.bjy
-  br i1 %.not95.i, label %.loopexit.i115, label %bb.nc, !llvm.loop !139
+  br i1 %.not95.i, label %skl_print_wm_changes.exit.loopexit153, label %bb.nc, !llvm.loop !139
 
-.loopexit.i115:                                   ; preds = %bb.nt, %.preheader.i114, %bb.mp
+skl_print_wm_changes.exit.loopexit153:            ; preds = %bb.nt, %.preheader.i114, %bb.mp
   br label %bb.mm, !llvm.loop !140
-
-skl_print_wm_changes.exit.loopexit153:            ; preds = %bb.md
-  %6 = ptrtoint ptr %i.bau to i64
-  %7 = trunc i64 %6 to i32
-  br label %skl_print_wm_changes.exit
 
 skl_print_wm_changes.exit.loopexit213:            ; preds = %skl_max_wm_level_for_vblank.exit.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #20
   br label %skl_print_wm_changes.exit
 
-skl_print_wm_changes.exit:                        ; preds = %bb.ag, %bb.ae, %bb.ai, %bb.ad, %bb.dh, %bb.ed, %skl_ddb_entry_equal.exit.i.i, %skl_crtc_allocate_ddb.exit.i, %bb.mo, %skl_compute_ddb.exit, %skl_print_wm_changes.exit.loopexit213, %skl_print_wm_changes.exit.loopexit153, %skl_crtc_allocate_plane_ddb.exit.i, %bb.ds, %bb.de, %skl_ddb_add_affected_planes.exit.thread234.i, %bb.cz, %icl_build_plane_wm.exit.i, %bb.mi, %skl_wm_add_affected_planes.exit.thread145, %skl_build_pipe_wm.exit.thread133
-  %.3 = phi i32 [ -22, %skl_wm_add_affected_planes.exit.thread145 ], [ %i.nn, %bb.dh ], [ %i.if, %skl_print_wm_changes.exit.loopexit213 ], [ %.5.i, %skl_compute_ddb.exit ], [ %i.mi, %bb.cz ], [ -22, %skl_build_pipe_wm.exit.thread133 ], [ %i.el, %icl_build_plane_wm.exit.i ], [ 0, %bb.mi ], [ %i.ou, %bb.ds ], [ %7, %skl_print_wm_changes.exit.loopexit153 ], [ %i.mx, %bb.de ], [ %i.qr, %bb.ed ], [ -22, %skl_ddb_add_affected_planes.exit.thread234.i ], [ %i.vt, %skl_ddb_entry_equal.exit.i.i ], [ 0, %bb.mo ], [ -22, %skl_crtc_allocate_plane_ddb.exit.i ], [ %.073.i.i, %skl_crtc_allocate_ddb.exit.i ], [ %i.cx, %bb.ad ], [ %i.di, %bb.ai ], [ %i.da, %bb.ag ], [ %i.cy, %bb.ae ]
+skl_print_wm_changes.exit:                        ; preds = %bb.ag, %bb.ae, %bb.ai, %bb.ad, %bb.dh, %bb.ed, %skl_crtc_allocate_ddb.exit.i, %skl_ddb_entry_equal.exit.i.i, %skl_ddb_add_affected_planes.exit.i, %skl_wm_add_affected_planes.exit, %bb.mo, %skl_print_wm_changes.exit.loopexit213, %skl_crtc_allocate_plane_ddb.exit.i, %bb.ds, %bb.de, %skl_ddb_add_affected_planes.exit.thread234.i, %bb.cz, %icl_build_plane_wm.exit.i, %bb.mi, %skl_wm_add_affected_planes.exit.thread145, %skl_build_pipe_wm.exit.thread133, %skl_compute_ddb.exit
+  %.3 = phi i32 [ -22, %skl_wm_add_affected_planes.exit.thread145 ], [ %.073.i.i, %skl_crtc_allocate_ddb.exit.i ], [ %11, %skl_wm_add_affected_planes.exit ], [ %9, %skl_compute_ddb.exit ], [ %i.mi, %bb.cz ], [ -22, %skl_build_pipe_wm.exit.thread133 ], [ %i.el, %icl_build_plane_wm.exit.i ], [ 0, %bb.mi ], [ %i.ou, %bb.ds ], [ 0, %bb.mo ], [ %i.mx, %bb.de ], [ %i.nn, %bb.dh ], [ -22, %skl_ddb_add_affected_planes.exit.thread234.i ], [ %7, %skl_ddb_add_affected_planes.exit.i ], [ %i.qr, %bb.ed ], [ -22, %skl_crtc_allocate_plane_ddb.exit.i ], [ %i.if, %skl_print_wm_changes.exit.loopexit213 ], [ %i.vt, %skl_ddb_entry_equal.exit.i.i ], [ %i.cx, %bb.ad ], [ %i.di, %bb.ai ], [ %i.cy, %bb.ae ], [ %i.da, %bb.ag ]
   ret i32 %.3
 }
 

@@ -204,18 +204,22 @@ bb.r:                                             ; preds = %bb.q, %bb.o, %.lr.p
 
 .thread.thread.i:                                 ; preds = %bb.r, %bb.m
   call void @drm_connector_list_iter_end(ptr noundef nonnull %2) #11
-  %4 = call i32 @drm_atomic_commit(ptr noundef nonnull %i.x) #11
-  br label %bb.s
+  br label %5
 
 .thread.i:                                        ; preds = %bb.p, %bb.n
   %.lcssa55.sink.i = phi ptr [ %i.af, %bb.n ], [ %i.aj, %bb.p ]
   %i.ap = ptrtoint ptr %.lcssa55.sink.i to i64
-  %i.aq = trunc nsw i64 %i.ap to i32
+  %i.aq = trunc i64 %i.ap to i32                  ; 2 uses
   call void @drm_connector_list_iter_end(ptr noundef nonnull %2) #11
+  %4 = icmp eq i32 %i.aq, 0
+  br i1 %4, label %5, label %bb.s
+
+5:                                                ; preds = %.thread.i, %.thread.thread.i
+  %6 = call i32 @drm_atomic_commit(ptr noundef nonnull %i.x) #11
   br label %bb.s
 
-bb.s:                                             ; preds = %.thread.thread.i, %.thread.i
-  %.4.i = phi i32 [ %4, %.thread.thread.i ], [ %i.aq, %.thread.i ] ; 2 uses
+bb.s:                                             ; preds = %5, %.thread.i
+  %.4.i = phi i32 [ %6, %5 ], [ %i.aq, %.thread.i ] ; 2 uses
   %i.ar = icmp eq i32 %.4.i, -35
   br i1 %i.ar, label %bb.t, label %bb.u
 

@@ -202,7 +202,7 @@ ethnl_tsinfo_prepare_dump.exit.i:                 ; preds = %bb.e
 ethnl_tsinfo_prepare_dump.exit.thread.i:          ; preds = %ethnl_tsinfo_prepare_dump.exit.i, %bb.e
   %.0.i41.i = phi ptr [ %i.x, %ethnl_tsinfo_prepare_dump.exit.i ], [ inttoptr (i64 -90 to ptr), %bb.e ]
   %i.ac = ptrtoint ptr %.0.i41.i to i64
-  %i.ad = trunc nsw i64 %i.ac to i32
+  %i.ad = trunc i64 %i.ac to i32
   br label %ethnl_tsinfo_dump_one_netdev.exit
 
 bb.f:                                             ; preds = %ethnl_tsinfo_prepare_dump.exit.i
@@ -285,12 +285,14 @@ bb.n:                                             ; preds = %bb.m, %bb.l
   br label %ethnl_tsinfo_dump_one_netdev.exit
 
 ethnl_tsinfo_dump_one_netdev.exit:                ; preds = %ethnl_tsinfo_prepare_dump.exit.thread.i, %ethnl_tsinfo_end_dump.exit.thread.i, %bb.n
-  %.033.i = phi i32 [ %i.ad, %ethnl_tsinfo_prepare_dump.exit.thread.i ], [ %.2.i, %bb.n ], [ %.2.i, %ethnl_tsinfo_end_dump.exit.thread.i ] ; 2 uses
-  %.not53 = icmp eq i32 %.033.i, -95
-  br i1 %.not53, label %ethnl_tsinfo_dump_one_netdev.exit.thread, label %.loopexit
+  %.033.i = phi i32 [ %i.ad, %ethnl_tsinfo_prepare_dump.exit.thread.i ], [ %.2.i, %bb.n ], [ %.2.i, %ethnl_tsinfo_end_dump.exit.thread.i ] ; 4 uses
+  %3 = icmp slt i32 %.033.i, 0
+  %4 = icmp ne i32 %.033.i, -95
+  %or.cond = and i1 %3, %4
+  br i1 %or.cond, label %.loopexit, label %ethnl_tsinfo_dump_one_netdev.exit.thread
 
 ethnl_tsinfo_dump_one_netdev.exit.thread:         ; preds = %bb.k, %bb.b, %bb.c, %ethnl_tsinfo_dump_one_netdev.exit
-  %.033.i52 = phi i32 [ -95, %ethnl_tsinfo_dump_one_netdev.exit ], [ -95, %bb.b ], [ 0, %bb.c ], [ 0, %bb.k ]
+  %.033.i52 = phi i32 [ %.033.i, %ethnl_tsinfo_dump_one_netdev.exit ], [ -95, %bb.b ], [ 0, %bb.c ], [ 0, %bb.k ]
   store i8 1, ptr %i.a, align 8
   br label %bb.o
 
@@ -693,7 +695,7 @@ ethnl_tsinfo_prepare_dump.exit:                   ; preds = %bb.c
 ethnl_tsinfo_prepare_dump.exit.thread:            ; preds = %bb.c, %ethnl_tsinfo_prepare_dump.exit
   %.0.i34 = phi ptr [ %i.i, %ethnl_tsinfo_prepare_dump.exit ], [ inttoptr (i64 -90 to ptr), %bb.c ]
   %i.n = ptrtoint ptr %.0.i34 to i64
-  %i.o = trunc nsw i64 %i.n to i32
+  %i.o = trunc i64 %i.n to i32
   br label %genlmsg_cancel.exit
 
 bb.d:                                             ; preds = %ethnl_tsinfo_prepare_dump.exit

@@ -202,7 +202,7 @@ _kzalloc_noprof.exit.i:                           ; preds = %._crit_edge.i
   %i.bh = load ptr, ptr %3, align 8               ; 6 uses
   %i.bi = load i32, ptr %i.be, align 8            ; 2 uses
   %i.bj = icmp ugt i32 %i.bi, 10
-  br i1 %i.bj, label %hwmon_genattrs.exit.thread.loopexit.i, label %bb.j
+  br i1 %i.bj, label %hwmon_genattrs.exit.thread.i, label %bb.j
 
 bb.j:                                             ; preds = %.lr.ph55.i
   %i.bk = zext nneg i32 %i.bi to i64              ; 2 uses
@@ -306,12 +306,12 @@ bb.r:                                             ; preds = %hwmon_is_visible.ex
 bb.s:                                             ; preds = %bb.r
   %i.cy = load ptr, ptr %i.bu, align 8
   %.not52.i.i.i = icmp eq ptr %i.cy, null
-  br i1 %.not52.i.i.i, label %hwmon_genattrs.exit.thread.i, label %bb.t
+  br i1 %.not52.i.i.i, label %hwmon_genattr.exit.thread.thread.i.i, label %bb.t
 
 .critedge.i.i.i:                                  ; preds = %bb.r
   %i.cz = load ptr, ptr %i.bt, align 8
   %.not53.i.i.i = icmp eq ptr %i.cz, null
-  br i1 %.not53.i.i.i, label %hwmon_genattrs.exit.thread.i, label %bb.t
+  br i1 %.not53.i.i.i, label %hwmon_genattr.exit.thread.thread.i.i, label %bb.t
 
 bb.t:                                             ; preds = %.critedge.i.i.i, %bb.s, %hwmon_is_visible.exit.thread.i.i.i
   %i.da = and i32 %i.cw, 146
@@ -321,13 +321,13 @@ bb.t:                                             ; preds = %.critedge.i.i.i, %b
 bb.u:                                             ; preds = %bb.t
   %i.db = load ptr, ptr %i.bv, align 8
   %.not55.i.i.i = icmp eq ptr %i.db, null
-  br i1 %.not55.i.i.i, label %hwmon_genattrs.exit.thread.i, label %_kzalloc_noprof.exit.i.i.i
+  br i1 %.not55.i.i.i, label %hwmon_genattr.exit.thread.thread.i.i, label %_kzalloc_noprof.exit.i.i.i
 
 _kzalloc_noprof.exit.i.i.i:                       ; preds = %bb.u, %bb.t
   %i.dc = load ptr, ptr getelementptr inbounds nuw (i8, ptr @kmalloc_caches, i64 8), align 8
   %i.dd = tail call noalias align 8 dereferenceable_or_null(88) ptr @__kmalloc_cache_noprof(ptr noundef %i.dc, i32 noundef 3520, i64 noundef range(i64 -1889785610240, 1889785609361) 88) #22 ; 13 uses
   %.not56.i.i.i = icmp eq ptr %i.dd, null
-  br i1 %.not56.i.i.i, label %hwmon_genattrs.exit.thread.i, label %bb.v
+  br i1 %.not56.i.i.i, label %hwmon_genattr.exit.thread.thread.i.i, label %bb.v
 
 bb.v:                                             ; preds = %_kzalloc_noprof.exit.i.i.i
   %i.de = icmp eq i32 %i.ch, 0
@@ -361,7 +361,7 @@ hwmon_genattr.exit.i.i:                           ; preds = %bb.w, %bb.v
   %i.dq = getelementptr i8, ptr %i.dd, i64 8
   store i16 %.0.i5761.i.i.i, ptr %i.dq, align 8
   %i.dr = icmp ugt ptr %i.dd, inttoptr (i64 -4096 to ptr)
-  br i1 %i.dr, label %hwmon_genattrs.exit.thread.i, label %bb.x
+  br i1 %i.dr, label %hwmon_genattr.exit.thread.thread.i.i, label %bb.x
 
 bb.x:                                             ; preds = %hwmon_genattr.exit.i.i
   %i.ds = add i32 %.13664.i.i, 1
@@ -371,9 +371,15 @@ bb.x:                                             ; preds = %hwmon_genattr.exit.
   br label %hwmon_genattr.exit.thread.thread81.i.i
 
 hwmon_genattr.exit.thread.thread81.i.i:           ; preds = %bb.x, %hwmon_is_visible.exit.i.i.i, %bb.l, %bb.k
-  %.2.i.i = phi i32 [ %i.ds, %bb.x ], [ %.13664.i.i, %hwmon_is_visible.exit.i.i.i ], [ %.13664.i.i, %bb.k ], [ %.13664.i.i, %bb.l ] ; 5 uses
+  %.2.i.i = phi i32 [ %i.ds, %bb.x ], [ %.13664.i.i, %hwmon_is_visible.exit.i.i.i ], [ %.13664.i.i, %bb.k ], [ %.13664.i.i, %bb.l ] ; 3 uses
   %.not46.i.i = icmp eq i32 %i.ce, 0
   br i1 %.not46.i.i, label %bb.y, label %bb.k
+
+hwmon_genattr.exit.thread.thread.i.i:             ; preds = %hwmon_genattr.exit.i.i, %_kzalloc_noprof.exit.i.i.i, %bb.u, %.critedge.i.i.i, %bb.s
+  %.0.i5180.i.i = phi ptr [ inttoptr (i64 -12 to ptr), %_kzalloc_noprof.exit.i.i.i ], [ inttoptr (i64 -22 to ptr), %bb.u ], [ inttoptr (i64 -22 to ptr), %bb.s ], [ inttoptr (i64 -22 to ptr), %.critedge.i.i.i ], [ %i.dd, %hwmon_genattr.exit.i.i ]
+  %5 = ptrtoint ptr %.0.i5180.i.i to i64
+  %6 = trunc i64 %5 to i32
+  br label %hwmon_genattrs.exit.i
 
 bb.y:                                             ; preds = %hwmon_genattr.exit.thread.thread81.i.i
   %i.dv = add i32 %.03767.i.i, 1                  ; 2 uses
@@ -384,22 +390,17 @@ bb.y:                                             ; preds = %hwmon_genattr.exit.
   %.not.i40.i = icmp eq i32 %i.dz, 0
   br i1 %.not.i40.i, label %hwmon_genattrs.exit.i, label %.preheader.i.i, !llvm.loop !40
 
-hwmon_genattrs.exit.i:                            ; preds = %bb.y
-  %i.ea = icmp slt i32 %.2.i.i, 0
-  br i1 %i.ea, label %hwmon_genattrs.exit.thread.loopexit.i, label %hwmon_genattrs.exit.hwmon_genattrs.exit.thread45_crit_edge.i
+hwmon_genattrs.exit.i:                            ; preds = %bb.y, %hwmon_genattr.exit.thread.thread.i.i
+  %.4.i.i = phi i32 [ %6, %hwmon_genattr.exit.thread.thread.i.i ], [ %.2.i.i, %bb.y ] ; 3 uses
+  %i.ea = icmp slt i32 %.4.i.i, 0
+  br i1 %i.ea, label %hwmon_genattrs.exit.thread.i, label %hwmon_genattrs.exit.hwmon_genattrs.exit.thread45_crit_edge.i
 
 hwmon_genattrs.exit.hwmon_genattrs.exit.thread45_crit_edge.i: ; preds = %hwmon_genattrs.exit.i
   %.pre57.i = load ptr, ptr %i.x, align 8
   br label %hwmon_genattrs.exit.thread45.i
 
-hwmon_genattrs.exit.thread.loopexit.i:            ; preds = %hwmon_genattrs.exit.i, %.lr.ph55.i
-  %.4.i44.ph.i = phi i32 [ %.2.i.i, %hwmon_genattrs.exit.i ], [ -22, %.lr.ph55.i ]
-  %5 = sext i32 %.4.i44.ph.i to i64
-  %6 = inttoptr i64 %5 to ptr
-  br label %hwmon_genattrs.exit.thread.i
-
-hwmon_genattrs.exit.thread.i:                     ; preds = %hwmon_genattr.exit.i.i, %_kzalloc_noprof.exit.i.i.i, %bb.u, %.critedge.i.i.i, %bb.s, %hwmon_genattrs.exit.thread.loopexit.i
-  %.4.i44.i = phi ptr [ %6, %hwmon_genattrs.exit.thread.loopexit.i ], [ inttoptr (i64 -12 to ptr), %_kzalloc_noprof.exit.i.i.i ], [ inttoptr (i64 -22 to ptr), %bb.u ], [ inttoptr (i64 -22 to ptr), %bb.s ], [ inttoptr (i64 -22 to ptr), %.critedge.i.i.i ], [ %i.dd, %hwmon_genattr.exit.i.i ]
+hwmon_genattrs.exit.thread.i:                     ; preds = %hwmon_genattrs.exit.i, %.lr.ph55.i
+  %.4.i44.i = phi i32 [ %.4.i.i, %hwmon_genattrs.exit.i ], [ -22, %.lr.ph55.i ]
   %i.eb = load ptr, ptr %i.ba, align 8            ; 2 uses
   %.not12.i.i = icmp eq ptr %i.eb, null
   br i1 %.not12.i.i, label %hwmon_free_attrs.exit.i, label %.lr.ph.i41.i
@@ -417,11 +418,13 @@ hwmon_genattrs.exit.thread.i:                     ; preds = %hwmon_genattr.exit.
 
 hwmon_free_attrs.exit.i:                          ; preds = %.lr.ph.i41.i, %hwmon_genattrs.exit.thread.i
   tail call void @kfree(ptr noundef nonnull %i.ba) #17
+  %7 = sext i32 %.4.i44.i to i64
+  %8 = inttoptr i64 %7 to ptr
   br label %__hwmon_create_attrs.exit
 
 hwmon_genattrs.exit.thread45.i:                   ; preds = %hwmon_genattrs.exit.hwmon_genattrs.exit.thread45_crit_edge.i, %bb.j
   %i.eh = phi ptr [ %.pre57.i, %hwmon_genattrs.exit.hwmon_genattrs.exit.thread45_crit_edge.i ], [ %i.bd, %bb.j ] ; 2 uses
-  %.4.i47.i = phi i32 [ %.2.i.i, %hwmon_genattrs.exit.hwmon_genattrs.exit.thread45_crit_edge.i ], [ 0, %bb.j ]
+  %.4.i47.i = phi i32 [ %.4.i.i, %hwmon_genattrs.exit.hwmon_genattrs.exit.thread45_crit_edge.i ], [ 0, %bb.j ]
   %i.ei = add i32 %.4.i47.i, %.03253.i
   %i.ej = add i32 %.154.i, 1                      ; 2 uses
   %i.ek = sext i32 %i.ej to i64
@@ -431,14 +434,14 @@ hwmon_genattrs.exit.thread45.i:                   ; preds = %hwmon_genattrs.exit
   br i1 %.not39.i, label %__hwmon_create_attrs.exit, label %.lr.ph55.i, !llvm.loop !41
 
 __hwmon_create_attrs.exit:                        ; preds = %hwmon_genattrs.exit.thread45.i, %.preheader.i, %hwmon_free_attrs.exit.i
-  %.0.i151 = phi ptr [ %i.ba, %.preheader.i ], [ %.4.i44.i, %hwmon_free_attrs.exit.i ], [ %i.ba, %hwmon_genattrs.exit.thread45.i ] ; 3 uses
+  %.0.i151 = phi ptr [ %i.ba, %.preheader.i ], [ %8, %hwmon_free_attrs.exit.i ], [ %i.ba, %hwmon_genattrs.exit.thread45.i ] ; 3 uses
   %i.en = icmp ugt ptr %.0.i151, inttoptr (i64 -4096 to ptr)
   br i1 %i.en, label %__hwmon_create_attrs.exit.thread, label %bb.z
 
 __hwmon_create_attrs.exit.thread:                 ; preds = %bb.i, %._crit_edge.i, %_kzalloc_noprof.exit.i, %__hwmon_create_attrs.exit
   %.0.i151159 = phi ptr [ %.0.i151, %__hwmon_create_attrs.exit ], [ inttoptr (i64 -22 to ptr), %bb.i ], [ inttoptr (i64 -22 to ptr), %._crit_edge.i ], [ inttoptr (i64 -12 to ptr), %_kzalloc_noprof.exit.i ]
   %i.eo = ptrtoint ptr %.0.i151159 to i64
-  %i.ep = trunc nsw i64 %i.eo to i32
+  %i.ep = trunc i64 %i.eo to i32
   br label %.thread
 
 bb.z:                                             ; preds = %__hwmon_create_attrs.exit

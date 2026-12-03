@@ -204,9 +204,6 @@ bb.af:                                            ; preds = %bb.ae
   %i.cl = trunc nuw i8 %i.ck to i1
   br i1 %i.cl, label %bb.ag, label %.thread.backedge
 
-.thread.backedge:                                 ; preds = %bb.af, %bb.ag, %bb.y, %bb.x, %pipe_required_fdi_lanes.exit71.i.i, %bb.v, %bb.u, %bb.t, %bb.aj, %bb.q, %pipe_required_fdi_lanes.exit.i.i, %bb.h, %bb.i, %bb.g, %bb.f
-  br label %.thread, !llvm.loop !36
-
 bb.ag:                                            ; preds = %bb.af
   %i.cm = getelementptr i8, ptr %i.ch, i64 876
   %i.cn = load i8, ptr %i.cm, align 4, !range !17, !noundef !18
@@ -242,14 +239,19 @@ bb.aj:                                            ; preds = %bb.u
   br label %.thread.backedge
 
 ilk_check_fdi_lanes.exit.i:                       ; preds = %bb.ae, %bb.w
-  %.0.i.in.in.i = phi ptr [ %i.ch, %bb.ae ], [ %i.bk, %bb.w ] ; 2 uses
+  %.0.i.in.in.i = phi ptr [ %i.bk, %bb.w ], [ %i.ch, %bb.ae ]
   %.0.i.in.i = ptrtoint ptr %.0.i.in.in.i to i64
-  %.0.i.i = trunc nsw i64 %.0.i.in.i to i32
-  %.not12.i = icmp eq ptr %.0.i.in.in.i, inttoptr (i64 -22 to ptr)
-  br i1 %.not12.i, label %ilk_check_fdi_lanes.exit.thread19.i, label %intel_fdi_atomic_check_bw.exit
+  %.0.i.i = trunc i64 %.0.i.in.i to i32           ; 2 uses
+  switch i32 %.0.i.i, label %intel_fdi_atomic_check_bw.exit [
+    i32 -22, label %ilk_check_fdi_lanes.exit.thread19.i
+    i32 0, label %.thread.backedge
+  ]
+
+.thread.backedge:                                 ; preds = %ilk_check_fdi_lanes.exit.i, %bb.af, %bb.ag, %bb.y, %bb.x, %pipe_required_fdi_lanes.exit71.i.i, %bb.v, %bb.u, %bb.t, %bb.aj, %bb.q, %pipe_required_fdi_lanes.exit.i.i, %bb.h, %bb.i, %bb.g, %bb.f
+  br label %.thread, !llvm.loop !36
 
 ilk_check_fdi_lanes.exit.thread19.i:              ; preds = %ilk_check_fdi_lanes.exit.i, %__drm_to_dev.exit73.i.i, %__drm_to_dev.exit69.i.i, %__drm_to_dev.exit67.i.i, %__drm_to_dev.exit65.i.i, %__drm_to_dev.exit63.i.i
-  %.01423.i = phi i32 [ %i.ab, %ilk_check_fdi_lanes.exit.i ], [ 1, %__drm_to_dev.exit67.i.i ], [ 2, %__drm_to_dev.exit69.i.i ], [ %i.ab, %__drm_to_dev.exit65.i.i ], [ 1, %__drm_to_dev.exit73.i.i ], [ %i.ab, %__drm_to_dev.exit63.i.i ]
+  %.01423.i = phi i32 [ %i.ab, %__drm_to_dev.exit63.i.i ], [ 1, %__drm_to_dev.exit67.i.i ], [ 2, %__drm_to_dev.exit69.i.i ], [ %i.ab, %__drm_to_dev.exit65.i.i ], [ 1, %__drm_to_dev.exit73.i.i ], [ %i.ab, %ilk_check_fdi_lanes.exit.i ]
   %i.cy = zext nneg i32 %.01423.i to i64
   %i.cz = shl nuw i64 1, %i.cy
   %i.da = trunc i64 %i.cz to i8
@@ -258,8 +260,8 @@ ilk_check_fdi_lanes.exit.thread19.i:              ; preds = %ilk_check_fdi_lanes
   %spec.select = select i1 %.not13.i, i32 -11, i32 %i.db
   br label %intel_fdi_atomic_check_bw.exit
 
-intel_fdi_atomic_check_bw.exit:                   ; preds = %bb.e, %ilk_check_fdi_lanes.exit.i, %ilk_check_fdi_lanes.exit.thread19.i
-  %.3 = phi i32 [ %.0.i.i, %ilk_check_fdi_lanes.exit.i ], [ %spec.select, %ilk_check_fdi_lanes.exit.thread19.i ], [ 0, %bb.e ]
+intel_fdi_atomic_check_bw.exit:                   ; preds = %ilk_check_fdi_lanes.exit.i, %bb.e, %ilk_check_fdi_lanes.exit.thread19.i
+  %.3 = phi i32 [ %spec.select, %ilk_check_fdi_lanes.exit.thread19.i ], [ %.0.i.i, %ilk_check_fdi_lanes.exit.i ], [ 0, %bb.e ]
   ret i32 %.3
 }
 

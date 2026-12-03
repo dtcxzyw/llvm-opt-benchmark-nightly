@@ -204,7 +204,7 @@ bb.h:                                             ; preds = %reorder_pipe.exit
 
 bb.i:                                             ; preds = %bb.h
   tail call void @kfree(ptr noundef nonnull %i.ai) #11
-  br label %.loopexit
+  br label %__intel_crtc_init.exit.thread56.loopexit
 
 intel_crtc_alloc.exit.i:                          ; preds = %bb.h
   tail call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(4808) %i.ak, i8 0, i64 4808, i1 false)
@@ -232,11 +232,11 @@ intel_crtc_alloc.exit.i:                          ; preds = %bb.h
   %i.av = icmp ugt ptr %i.ai, inttoptr (i64 -4096 to ptr)
   br i1 %i.av, label %__intel_crtc_init.exit.thread56.loopexit, label %bb.j
 
-__intel_crtc_init.exit.thread56.loopexit:         ; preds = %intel_crtc_alloc.exit.i, %reorder_pipe.exit
-  %.0.i89.i.ph = phi ptr [ %i.ai, %intel_crtc_alloc.exit.i ], [ inttoptr (i64 -12 to ptr), %reorder_pipe.exit ]
-  %i.aw = ptrtoint ptr %.0.i89.i.ph to i64
-  %i.ax = trunc nsw i64 %i.aw to i32
-  br label %.loopexit
+__intel_crtc_init.exit.thread56.loopexit:         ; preds = %intel_crtc_alloc.exit.i, %bb.i, %reorder_pipe.exit
+  %.0.i89.i = phi ptr [ %i.ai, %intel_crtc_alloc.exit.i ], [ inttoptr (i64 -12 to ptr), %bb.i ], [ inttoptr (i64 -12 to ptr), %reorder_pipe.exit ]
+  %i.aw = ptrtoint ptr %.0.i89.i to i64
+  %i.ax = trunc i64 %i.aw to i32
+  br label %__intel_crtc_init.exit
 
 bb.j:                                             ; preds = %intel_crtc_alloc.exit.i
   %i.ay = getelementptr i8, ptr %i.ai, i64 1664   ; 2 uses
@@ -451,12 +451,16 @@ bb.am:                                            ; preds = %bb.aj
   store ptr %i.at, ptr %i.y, align 8
   br label %__intel_crtc_init.exit.thread.sink.split
 
-__intel_crtc_init.exit.a:                         ; preds = %bb.n, %bb.s, %bb.u, %bb.ab
-  %.2.i = phi i32 [ %i.bk, %bb.n ], [ %i.cc, %bb.s ], [ %i.cr, %bb.u ], [ %i.dn, %bb.ab ] ; 2 uses
+__intel_crtc_init.exit.a:                         ; preds = %bb.ab, %bb.u, %bb.s, %bb.n
+  %.2.i = phi i32 [ %i.bk, %bb.n ], [ %i.cc, %bb.s ], [ %i.cr, %bb.u ], [ %i.dn, %bb.ab ]
   %i.eg = load ptr, ptr %i.ar, align 8
   tail call void @intel_crtc_destroy_state(ptr noundef nonnull %i.ai, ptr noundef %i.eg) #11
   tail call void @kfree(ptr noundef nonnull %i.ai) #11
-  %.not50 = icmp eq i32 %.2.i, 0
+  br label %__intel_crtc_init.exit
+
+__intel_crtc_init.exit:                           ; preds = %__intel_crtc_init.exit.thread56.loopexit, %__intel_crtc_init.exit.a
+  %.076.i = phi i32 [ %i.ax, %__intel_crtc_init.exit.thread56.loopexit ], [ %.2.i, %__intel_crtc_init.exit.a ] ; 2 uses
+  %.not50 = icmp eq i32 %.076.i, 0
   br i1 %.not50, label %__intel_crtc_init.exit.thread, label %.loopexit
 
 __intel_crtc_init.exit.thread.sink.split:         ; preds = %bb.al, %bb.am
@@ -467,13 +471,13 @@ __intel_crtc_init.exit.thread.sink.split:         ; preds = %bb.al, %bb.am
   store volatile ptr %i.at, ptr %.sink79, align 8
   br label %__intel_crtc_init.exit.thread
 
-__intel_crtc_init.exit.thread:                    ; preds = %__intel_crtc_init.exit.thread.sink.split, %bb.c, %__intel_crtc_init.exit.a
+__intel_crtc_init.exit.thread:                    ; preds = %__intel_crtc_init.exit.thread.sink.split, %bb.c, %__intel_crtc_init.exit
   %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1 ; 2 uses
   %exitcond.not = icmp eq i64 %indvars.iv.next, 4
   br i1 %exitcond.not, label %.loopexit, label %bb.c, !llvm.loop !34
 
-.loopexit:                                        ; preds = %__intel_crtc_init.exit.thread, %__intel_crtc_init.exit.a, %bb.i, %__intel_crtc_init.exit.thread56.loopexit
-  %.030 = phi i32 [ %i.ax, %__intel_crtc_init.exit.thread56.loopexit ], [ -12, %bb.i ], [ 0, %__intel_crtc_init.exit.thread ], [ %.2.i, %__intel_crtc_init.exit.a ]
+.loopexit:                                        ; preds = %__intel_crtc_init.exit.thread, %__intel_crtc_init.exit
+  %.030 = phi i32 [ %.076.i, %__intel_crtc_init.exit ], [ 0, %__intel_crtc_init.exit.thread ]
   ret i32 %.030
 }
 

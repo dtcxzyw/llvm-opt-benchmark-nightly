@@ -204,7 +204,7 @@ find_cg_rpool_locked.exit.thread.i:               ; preds = %bb.e, %find_cg_rpoo
   %i.al = load ptr, ptr getelementptr inbounds nuw (i8, ptr @kmalloc_caches, i64 16), align 16
   %i.am = tail call noalias align 8 dereferenceable_or_null(144) ptr @__kmalloc_cache_noprof(ptr noundef %i.al, i32 noundef 3520, i64 noundef range(i64 4, 785) 144) #14 ; 10 uses
   %.not23.i = icmp eq ptr %i.am, null
-  br i1 %.not23.i, label %rdmacg_event_locked.exit, label %bb.g
+  br i1 %.not23.i, label %get_cg_rpool_locked.exit.thread, label %bb.g
 
 bb.g:                                             ; preds = %find_cg_rpool_locked.exit.thread.i
   store ptr %1, ptr %i.am, align 8
@@ -257,7 +257,7 @@ set_all_resource_max_limit.exit.i:                ; preds = %.sink.split.i.1.i.i
   br label %get_cg_rpool_locked.exit
 
 get_cg_rpool_locked.exit:                         ; preds = %find_cg_rpool_locked.exit.i, %set_all_resource_max_limit.exit.i
-  %.0.i = phi ptr [ %.012.i.i.le, %find_cg_rpool_locked.exit.i ], [ %i.am, %set_all_resource_max_limit.exit.i ] ; 5 uses
+  %.0.i = phi ptr [ %.012.i.i.le, %find_cg_rpool_locked.exit.i ], [ %i.am, %set_all_resource_max_limit.exit.i ] ; 4 uses
   %i.bd = icmp ugt ptr %.0.i, inttoptr (i64 -4096 to ptr)
   br i1 %i.bd, label %get_cg_rpool_locked.exit.thread, label %bb.h
 
@@ -329,10 +329,11 @@ find_cg_rpool_locked.exit.thread:                 ; preds = %bb.j, %find_cg_rpoo
   store ptr %i.ae, ptr %0, align 8
   br label %bb.aa
 
-get_cg_rpool_locked.exit.thread:                  ; preds = %get_cg_rpool_locked.exit
-  %i.bz = ptrtoint ptr %.0.i to i64
-  %i.ca = trunc nsw i64 %i.bz to i32
-  %i.cb = icmp eq ptr %.0.i, inttoptr (i64 -11 to ptr)
+get_cg_rpool_locked.exit.thread:                  ; preds = %find_cg_rpool_locked.exit.thread.i, %get_cg_rpool_locked.exit
+  %.0.i65 = phi ptr [ %.0.i, %get_cg_rpool_locked.exit ], [ inttoptr (i64 -12 to ptr), %find_cg_rpool_locked.exit.thread.i ]
+  %i.bz = ptrtoint ptr %.0.i65 to i64
+  %i.ca = trunc i64 %i.bz to i32                  ; 2 uses
+  %i.cb = icmp eq i32 %i.ca, -11
   br i1 %i.cb, label %.thread, label %rdmacg_event_locked.exit
 
 .thread:                                          ; preds = %bb.h, %get_cg_rpool_locked.exit.thread
@@ -610,8 +611,8 @@ get_cg_rpool_locked.exit62.thread.i:              ; preds = %bb.z, %get_cg_rpool
   %.not33.i = icmp eq ptr %.1.val34.i, null
   br i1 %.not33.i, label %rdmacg_event_locked.exit, label %.lr.ph77.i, !llvm.loop !26
 
-rdmacg_event_locked.exit:                         ; preds = %find_cg_rpool_locked.exit.thread.i, %get_cg_rpool_locked.exit62.thread.i, %.preheader.i, %get_cg_rpool_locked.exit.thread
-  %.069 = phi i32 [ %i.ca, %get_cg_rpool_locked.exit.thread ], [ -11, %.preheader.i ], [ -11, %get_cg_rpool_locked.exit62.thread.i ], [ -12, %find_cg_rpool_locked.exit.thread.i ]
+rdmacg_event_locked.exit:                         ; preds = %get_cg_rpool_locked.exit62.thread.i, %.preheader.i, %get_cg_rpool_locked.exit.thread
+  %.069 = phi i32 [ %i.ca, %get_cg_rpool_locked.exit.thread ], [ -11, %.preheader.i ], [ -11, %get_cg_rpool_locked.exit62.thread.i ]
   tail call void @mutex_unlock(ptr noundef @rdmacg_mutex) #10
   tail call fastcc void @rdmacg_uncharge_hierarchy(ptr noundef nonnull %i.ae, ptr noundef %1, ptr noundef nonnull %.04387, i32 noundef %2) #9, !srcloc !33
   br label %bb.aa
@@ -1014,7 +1015,7 @@ get_cg_rpool_locked.exit.thread:                  ; preds = %find_cg_rpool_locke
   %.0.i6074 = phi ptr [ %.0.i60, %get_cg_rpool_locked.exit ], [ inttoptr (i64 -12 to ptr), %find_cg_rpool_locked.exit.thread.i ]
   %.0.i6074.fr = freeze ptr %.0.i6074
   %i.bc = ptrtoint ptr %.0.i6074.fr to i64
-  %i.bd = trunc nsw i64 %i.bc to i32
+  %i.bd = trunc i64 %i.bc to i32
   br label %rdmacg_get_device_locked.exit.thread
 
 bb.r:                                             ; preds = %.preheader, %set_resource_limit.exit

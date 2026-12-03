@@ -204,7 +204,7 @@ declare dso_local ptr @try_lookup_noperm(ptr noundef, ptr noundef) local_unnamed
 declare dso_local i64 @strlen(ptr noundef captures(none)) local_unnamed_addr #5
 
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
-define dso_local i32 @rpc_pipefs_init_net(ptr nofree noundef captures(address) %0) local_unnamed_addr #0 align 16 prefalign(16) {
+define dso_local noundef i32 @rpc_pipefs_init_net(ptr nofree noundef captures(address) %0) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
   %i.a = load i32, ptr @sunrpc_net_id, align 4
   tail call void @__rcu_read_lock() #14
@@ -268,7 +268,7 @@ rpc_mkpipe_data.exit:                             ; preds = %bb.a
 bb.b:                                             ; preds = %rpc_mkpipe_data.exit.thread, %rpc_mkpipe_data.exit
   %.0.i7 = phi ptr [ inttoptr (i64 -12 to ptr), %rpc_mkpipe_data.exit.thread ], [ %i.h, %rpc_mkpipe_data.exit ]
   %i.ac = ptrtoint ptr %.0.i7 to i64
-  %i.ad = trunc nsw i64 %i.ac to i32
+  %i.ad = trunc i64 %i.ac to i32
   br label %bb.d
 
 bb.c:                                             ; preds = %rpc_mkpipe_data.exit
@@ -671,50 +671,54 @@ rpc_get_inode.exit:                               ; preds = %bb.a, %bb.b
   br i1 %.not, label %rpc_gssd_dummy_populate.exit.thread, label %.preheader.preheader
 
 .preheader.preheader:                             ; preds = %rpc_get_inode.exit
-  %i.x = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.24, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.x = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.24, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.y = icmp ugt ptr %i.x, inttoptr (i64 -4096 to ptr)
   br i1 %i.y, label %rpc_populate.exit, label %.preheader.1
 
 .preheader.1:                                     ; preds = %.preheader.preheader
-  %i.z = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.25, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.z = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.25, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.aa = icmp ugt ptr %i.z, inttoptr (i64 -4096 to ptr)
   br i1 %i.aa, label %rpc_populate.exit, label %.preheader.2
 
 .preheader.2:                                     ; preds = %.preheader.1
-  %i.ab = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.26, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.ab = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.26, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.ac = icmp ugt ptr %i.ab, inttoptr (i64 -4096 to ptr)
   br i1 %i.ac, label %rpc_populate.exit, label %.preheader.3
 
 .preheader.3:                                     ; preds = %.preheader.2
-  %i.ad = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.27, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.ad = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.27, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.ae = icmp ugt ptr %i.ad, inttoptr (i64 -4096 to ptr)
   br i1 %i.ae, label %rpc_populate.exit, label %.preheader.4
 
 .preheader.4:                                     ; preds = %.preheader.3
-  %i.af = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.28, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.af = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.28, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.ag = icmp ugt ptr %i.af, inttoptr (i64 -4096 to ptr)
   br i1 %i.ag, label %rpc_populate.exit, label %.preheader.5
 
 .preheader.5:                                     ; preds = %.preheader.4
-  %i.ah = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.29, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.ah = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.29, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.ai = icmp ugt ptr %i.ah, inttoptr (i64 -4096 to ptr)
   br i1 %i.ai, label %rpc_populate.exit, label %.preheader.6
 
 .preheader.6:                                     ; preds = %.preheader.5
-  %i.aj = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.30, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.aj = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.30, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.ak = icmp ugt ptr %i.aj, inttoptr (i64 -4096 to ptr)
   br i1 %i.ak, label %rpc_populate.exit, label %.preheader.7
 
 .preheader.7:                                     ; preds = %.preheader.6
-  %i.al = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.31, i16 noundef zeroext 16749) #19, !srcloc !42
+  %i.al = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.31, i16 noundef zeroext 16749) #19, !srcloc !42 ; 2 uses
   %i.am = icmp ugt ptr %i.al, inttoptr (i64 -4096 to ptr)
   br i1 %i.am, label %rpc_populate.exit, label %rpc_populate.exit.thread
 
 rpc_populate.exit:                                ; preds = %.preheader.7, %.preheader.6, %.preheader.5, %.preheader.4, %.preheader.3, %.preheader.2, %.preheader.1, %.preheader.preheader
+  %.lcssa = phi ptr [ %i.x, %.preheader.preheader ], [ %i.z, %.preheader.1 ], [ %i.ab, %.preheader.2 ], [ %i.ad, %.preheader.3 ], [ %i.af, %.preheader.4 ], [ %i.ah, %.preheader.5 ], [ %i.aj, %.preheader.6 ], [ %i.al, %.preheader.7 ]
+  %2 = ptrtoint ptr %.lcssa to i64
   %i.an = tail call i32 (ptr, ...) @_printk(ptr noundef @.str.16, ptr noundef @.str.5, ptr noundef @__func__.rpc_populate, ptr noundef nonnull %i.v) #18 ; 0 uses
-  br label %rpc_gssd_dummy_populate.exit.thread
+  %3 = and i64 %2, 4294967295
+  %.not25 = icmp eq i64 %3, 0
+  br i1 %.not25, label %rpc_populate.exit.thread, label %rpc_gssd_dummy_populate.exit.thread
 
-rpc_populate.exit.thread:                         ; preds = %.preheader.7
+rpc_populate.exit.thread:                         ; preds = %.preheader.7, %rpc_populate.exit
   %i.ao = getelementptr i8, ptr %i.h, i64 48
   %i.ap = load ptr, ptr %i.ao, align 8
   %i.aq = tail call fastcc ptr @rpc_new_dir(ptr noundef nonnull %i.v, ptr noundef @.str.33, i16 noundef zeroext 365) #19, !srcloc !43 ; 2 uses
@@ -745,7 +749,7 @@ bb.e:                                             ; preds = %rpc_gssd_dummy_popu
   tail call void @mutex_unlock(ptr noundef %i.aw) #14
   br label %rpc_gssd_dummy_populate.exit.thread
 
-rpc_gssd_dummy_populate.exit.thread:              ; preds = %rpc_populate.exit, %bb.d, %rpc_populate.exit.thread, %bb.c, %rpc_gssd_dummy_populate.exit, %rpc_get_inode.exit, %bb.e
+rpc_gssd_dummy_populate.exit.thread:              ; preds = %bb.d, %rpc_populate.exit.thread, %bb.c, %rpc_gssd_dummy_populate.exit, %rpc_populate.exit, %rpc_get_inode.exit, %bb.e
   %.0 = phi i32 [ -12, %rpc_get_inode.exit ], [ -12, %rpc_populate.exit ], [ %i.ay, %bb.e ], [ %i.av, %rpc_gssd_dummy_populate.exit ], [ -2, %bb.c ], [ %i.au, %bb.d ], [ -2, %rpc_populate.exit.thread ]
   ret i32 %.0
 }

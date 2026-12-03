@@ -204,7 +204,7 @@ bb.b:                                             ; preds = %bb.a
   %i.m = load ptr, ptr %i.l, align 8
   %i.n = shl i64 %i.k, 20
   %i.o = ashr i64 %i.n, 32
-  %i.p = tail call ptr @__filemap_get_folio_mpol(ptr noundef %i.m, i64 noundef range(i64 -2147483648, 2147483648) %i.o, i32 noundef 7, i32 noundef range(i32 3136, 35905) %2, ptr noundef null) #15 ; 21 uses
+  %i.p = tail call ptr @__filemap_get_folio_mpol(ptr noundef %i.m, i64 noundef range(i64 -2147483648, 2147483648) %i.o, i32 noundef 7, i32 noundef range(i32 3136, 35905) %2, ptr noundef null) #15 ; 15 uses
   %i.q = icmp ugt ptr %i.p, inttoptr (i64 -4096 to ptr)
   br i1 %i.q, label %ext4_mb_get_buddy_folio_lock.exit, label %bb.c
 
@@ -273,7 +273,7 @@ folio_size.exit48.i:                              ; preds = %bb.i, %bb.h
   %i.aq = shl i64 4096, %.0.i.i47.i
   %i.ar = add i64 %i.aq, -2
   %i.as = and i64 %i.ar, %i.al
-  %i.at = getelementptr i8, ptr %i.ai, i64 %i.as
+  %i.at = getelementptr i8, ptr %i.ai, i64 %i.as  ; 4 uses
   %i.au = or disjoint i32 %i.f, 1
   %i.av = sext i32 %i.au to i64
   %i.aw = shl i64 %i.av, %i.ak
@@ -343,26 +343,30 @@ bb.p:                                             ; preds = %folio_size.exit55.i
   br label %ext4_mb_get_buddy_folio_lock.exit.thread
 
 ext4_mb_get_buddy_folio_lock.exit:                ; preds = %bb.k, %bb.b
-  %.sroa.737.0 = phi ptr [ null, %bb.b ], [ %i.p, %bb.k ]
+  %.sroa.737.0 = phi ptr [ null, %bb.b ], [ %i.p, %bb.k ] ; 2 uses
+  %.sroa.11.0 = phi ptr [ null, %bb.b ], [ %i.at, %bb.k ]
   %.0.i.in.in = phi ptr [ %i.p, %bb.b ], [ %i.bj, %bb.k ]
   %.0.i.in = ptrtoint ptr %.0.i.in.in to i64
-  %.0.i = trunc nsw i64 %.0.i.in to i32
-  br label %folio_test_uptodate.exit
+  %.0.i = trunc i64 %.0.i.in to i32               ; 2 uses
+  %.not31 = icmp eq i32 %.0.i, 0
+  br i1 %.not31, label %ext4_mb_get_buddy_folio_lock.exit.thread, label %folio_test_uptodate.exit
 
-ext4_mb_get_buddy_folio_lock.exit.thread:         ; preds = %folio_contains.exit.i, %bb.p, %folio_size.exit55.i
-  %.sroa.0.043 = phi ptr [ %i.bj, %folio_size.exit55.i ], [ null, %folio_contains.exit.i ], [ %i.bj, %bb.p ] ; 9 uses
+ext4_mb_get_buddy_folio_lock.exit.thread:         ; preds = %ext4_mb_get_buddy_folio_lock.exit, %folio_contains.exit.i, %bb.p, %folio_size.exit55.i
+  %.sroa.11.047 = phi ptr [ %.sroa.11.0, %ext4_mb_get_buddy_folio_lock.exit ], [ %i.at, %folio_contains.exit.i ], [ %i.at, %bb.p ], [ %i.at, %folio_size.exit55.i ]
+  %.sroa.737.045 = phi ptr [ %.sroa.737.0, %ext4_mb_get_buddy_folio_lock.exit ], [ %i.p, %folio_contains.exit.i ], [ %i.p, %bb.p ], [ %i.p, %folio_size.exit55.i ] ; 9 uses
+  %.sroa.0.043 = phi ptr [ null, %ext4_mb_get_buddy_folio_lock.exit ], [ null, %folio_contains.exit.i ], [ %i.bj, %bb.p ], [ %i.bj, %folio_size.exit55.i ] ; 9 uses
   %i.bv = load volatile i64, ptr %i.b, align 8
   %i.bw = and i64 %i.bv, 1
   %.not48 = icmp eq i64 %i.bw, 0
   br i1 %.not48, label %folio_test_uptodate.exit, label %bb.q
 
 bb.q:                                             ; preds = %ext4_mb_get_buddy_folio_lock.exit.thread
-  %i.bx = tail call fastcc i32 @ext4_mb_init_cache(ptr noundef %i.p, ptr noundef null, i32 noundef %2) #16, !srcloc !91 ; 2 uses
+  %i.bx = tail call fastcc i32 @ext4_mb_init_cache(ptr noundef %.sroa.737.045, ptr noundef null, i32 noundef %2) #16, !srcloc !91 ; 2 uses
   %.not32 = icmp eq i32 %i.bx, 0
   br i1 %.not32, label %bb.r, label %folio_test_uptodate.exit
 
 bb.r:                                             ; preds = %bb.q
-  %i.by = load volatile i64, ptr %i.p, align 16
+  %i.by = load volatile i64, ptr %.sroa.737.045, align 8
   %i.bz = and i64 %i.by, 8
   %.not50 = icmp eq i64 %i.bz, 0
   br i1 %.not50, label %folio_test_uptodate.exit, label %bb.s
@@ -373,7 +377,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.ca, label %folio_test_uptodate.exit, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.cb = tail call fastcc i32 @ext4_mb_init_cache(ptr noundef nonnull %.sroa.0.043, ptr noundef %i.at, i32 noundef %2) #16, !srcloc !92 ; 2 uses
+  %i.cb = tail call fastcc i32 @ext4_mb_init_cache(ptr noundef nonnull %.sroa.0.043, ptr noundef %.sroa.11.047, i32 noundef %2) #16, !srcloc !92 ; 2 uses
   %.not33 = icmp eq i32 %i.cb, 0
   br i1 %.not33, label %bb.u, label %folio_test_uptodate.exit
 
@@ -387,8 +391,8 @@ bb.v:                                             ; preds = %bb.u
   tail call void asm sideeffect "", "~{memory},~{dirflag},~{fpsr},~{flags}"() #14, !srcloc !22
   br label %folio_test_uptodate.exit
 
-folio_test_uptodate.exit:                         ; preds = %ext4_mb_get_buddy_folio_lock.exit, %bb.v, %bb.u, %bb.r, %bb.s, %bb.t, %bb.q, %ext4_mb_get_buddy_folio_lock.exit.thread
-  %.sroa.737.046 = phi ptr [ %.sroa.737.0, %ext4_mb_get_buddy_folio_lock.exit ], [ %i.p, %bb.q ], [ %i.p, %bb.v ], [ %i.p, %bb.t ], [ %i.p, %bb.r ], [ %i.p, %bb.s ], [ %i.p, %ext4_mb_get_buddy_folio_lock.exit.thread ], [ %i.p, %bb.u ] ; 4 uses
+folio_test_uptodate.exit:                         ; preds = %bb.v, %bb.u, %bb.r, %bb.s, %bb.t, %bb.q, %ext4_mb_get_buddy_folio_lock.exit, %ext4_mb_get_buddy_folio_lock.exit.thread
+  %.sroa.737.046 = phi ptr [ %.sroa.737.0, %ext4_mb_get_buddy_folio_lock.exit ], [ %.sroa.737.045, %bb.q ], [ %.sroa.737.045, %bb.v ], [ %.sroa.737.045, %bb.t ], [ %.sroa.737.045, %bb.r ], [ %.sroa.737.045, %bb.s ], [ %.sroa.737.045, %ext4_mb_get_buddy_folio_lock.exit.thread ], [ %.sroa.737.045, %bb.u ] ; 4 uses
   %.sroa.0.044 = phi ptr [ null, %ext4_mb_get_buddy_folio_lock.exit ], [ %.sroa.0.043, %bb.q ], [ %.sroa.0.043, %bb.v ], [ %.sroa.0.043, %bb.t ], [ %.sroa.0.043, %bb.r ], [ null, %bb.s ], [ %.sroa.0.043, %ext4_mb_get_buddy_folio_lock.exit.thread ], [ %.sroa.0.043, %bb.u ] ; 4 uses
   %.024 = phi i32 [ %.0.i, %ext4_mb_get_buddy_folio_lock.exit ], [ %i.bx, %bb.q ], [ 0, %bb.v ], [ %i.cb, %bb.t ], [ -5, %bb.r ], [ 0, %bb.s ], [ 0, %ext4_mb_get_buddy_folio_lock.exit.thread ], [ -5, %bb.u ] ; 3 uses
   %.not.i36 = icmp eq ptr %.sroa.737.046, null
