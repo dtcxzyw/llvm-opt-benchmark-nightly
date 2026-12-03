@@ -131,10 +131,11 @@ esp6_output_encap.exit.thread:                    ; preds = %esp6_output_udp_enc
 esp6_output_encap.exit:                           ; preds = %bb.b, %bb.c, %esp6_output_udp_encap.exit.i
   %.022.i = phi ptr [ %i.ai, %esp6_output_udp_encap.exit.i ], [ inttoptr (i64 -95 to ptr), %bb.b ], [ inttoptr (i64 -90 to ptr), %bb.c ]
   %i.ak = ptrtoint ptr %.022.i to i64
-  %i.al = trunc nsw i64 %i.ak to i32
-  br label %.thread
+  %i.al = trunc i64 %i.ak to i32                  ; 2 uses
+  %3 = icmp sgt i32 %i.al, -1
+  br i1 %3, label %bb.d, label %.thread
 
-bb.d:                                             ; preds = %esp6_output_encap.exit.thread, %bb.a
+bb.d:                                             ; preds = %esp6_output_encap.exit.thread, %esp6_output_encap.exit, %bb.a
   %i.am = getelementptr i8, ptr %1, i64 116       ; 3 uses
   %i.an = load i32, ptr %i.am, align 4            ; 2 uses
   %i.ao = add i32 %i.c, 63                        ; 2 uses
@@ -537,7 +538,7 @@ esp_output_fill_trailer.exit113:                  ; preds = %esp_output_fill_tra
   %i.hx = call ptr @pskb_put(ptr noundef %1, ptr noundef %i.hw, i32 noundef %i.c) #13 ; 0 uses
   br label %.thread
 
-.thread:                                          ; preds = %esp6_output_encap.exit, %__skb_fill_netmem_desc.exit, %bb.p, %bb.q, %esp_output_fill_trailer.exit113, %bb.s
+.thread:                                          ; preds = %__skb_fill_netmem_desc.exit, %bb.p, %bb.q, %esp_output_fill_trailer.exit113, %bb.s, %esp6_output_encap.exit
   %.276 = phi i32 [ %i.al, %esp6_output_encap.exit ], [ %i.fw, %bb.s ], [ %.172, %esp_output_fill_trailer.exit113 ], [ %i.fe, %bb.q ], [ %i.fe, %bb.p ], [ %i.fe, %__skb_fill_netmem_desc.exit ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #12
   ret i32 %.276

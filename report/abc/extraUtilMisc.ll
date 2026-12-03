@@ -205,7 +205,7 @@ bb.f:                                             ; preds = %.lr.ph.i126.3
 
 Extra_TruthPolarize.exit.preheader:               ; preds = %bb.f, %.lr.ph.i126.3
   %.1.i.3 = phi i32 [ %i.cm, %bb.f ], [ %.1.i.2, %.lr.ph.i126.3 ]
-  %i.cn = trunc nuw nsw i32 %.0107174 to i8       ; 3 uses
+  %i.cn = trunc nuw i32 %.0107174 to i8           ; 3 uses
   %i.co = or disjoint i8 %i.cn, 16                ; 2 uses
   %i.cp = insertelement <16 x i32> poison, i32 %.1.i.3, i64 0
   %i.cq = shufflevector <16 x i32> %i.cp, <16 x i32> poison, <16 x i32> zeroinitializer
@@ -608,7 +608,7 @@ Extra_TruthPolarize.exit.us:                      ; preds = %bb.i, %.lr.ph.i.us.
 
 bb.j:                                             ; preds = %Extra_TruthPolarize.exit.us
   store i16 %i.ah, ptr %i.br, align 2, !tbaa !32
-  %i.bu = trunc nuw nsw i32 %.069.us to i8
+  %i.bu = trunc nuw i32 %.069.us to i8
   %i.bv = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.bq
   %i.bw = load ptr, ptr %i.bv, align 8, !tbaa !27
   store i8 %i.bu, ptr %i.bw, align 1, !tbaa !22
@@ -624,7 +624,7 @@ bb.k:                                             ; preds = %Extra_TruthPolarize
   br i1 %i.cb, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %i.cc = trunc nuw nsw i32 %.069.us to i8
+  %i.cc = trunc nuw i32 %.069.us to i8
   %i.cd = getelementptr inbounds nuw [8 x i8], ptr %i.d, i64 %i.bq
   %i.ce = load ptr, ptr %i.cd, align 8, !tbaa !27
   %i.cf = add i8 %i.bz, 1
@@ -1027,24 +1027,24 @@ scalar.ph:                                        ; preds = %.preheader24, %scal
   %indvars.iv31 = phi i64 [ %indvars.iv.next32.1, %scalar.ph ], [ 0, %.preheader24 ] ; 3 uses
   %indvars.iv = phi i64 [ %indvars.iv.next.1, %scalar.ph ], [ 0, %.preheader24 ] ; 4 uses
   %i.ap = add nsw i64 %i.s, %indvars.iv
-  %i.aq = mul nsw i64 %i.ap, %i.g
+  %i.aq = mul nuw nsw i64 %i.ap, %i.g
   %gep = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.aq ; 2 uses
   %i.ar = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv31
   store ptr %gep, ptr %i.ar, align 16, !tbaa !45
   %i.as = add nsw i64 %i.q, %indvars.iv
-  %i.at = mul nsw i64 %i.as, %i.f
+  %i.at = mul nuw nsw i64 %i.as, %i.f
   %gep48 = getelementptr [8 x i8], ptr %invariant.gep47, i64 %i.at
   %i.au = load i64, ptr %gep48, align 8, !tbaa !40
   store i64 %i.au, ptr %gep, align 8, !tbaa !40
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
   %i.av = add nsw i64 %i.s, %indvars.iv.next
-  %i.aw = mul nsw i64 %i.av, %i.g
+  %i.aw = mul nuw nsw i64 %i.av, %i.g
   %gep.1 = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.aw ; 2 uses
   %i.ax = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv31
   %i.ay = getelementptr inbounds nuw i8, ptr %i.ax, i64 8
   store ptr %gep.1, ptr %i.ay, align 8, !tbaa !45
   %i.az = add nsw i64 %i.q, %indvars.iv.next
-  %i.ba = mul nsw i64 %i.az, %i.f
+  %i.ba = mul nuw nsw i64 %i.az, %i.f
   %gep48.1 = getelementptr [8 x i8], ptr %invariant.gep47, i64 %i.ba
   %i.bb = load i64, ptr %gep48.1, align 8, !tbaa !40
   store i64 %i.bb, ptr %gep.1, align 8, !tbaa !40
@@ -1245,7 +1245,7 @@ bb.b:                                             ; preds = %bb.b, %.preheader22
   %indvars.iv29 = phi i64 [ 0, %.preheader22 ], [ %indvars.iv.next30.1, %bb.b ] ; 3 uses
   %indvars.iv = phi i64 [ 0, %.preheader22 ], [ %indvars.iv.next.1, %bb.b ] ; 4 uses
   %i.k = add nsw i64 %i.j, %indvars.iv
-  %i.l = mul nsw i64 %i.k, %i.f
+  %i.l = mul nuw nsw i64 %i.k, %i.f
   %gep = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.l ; 2 uses
   %i.m = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv29
   store ptr %gep, ptr %i.m, align 16, !tbaa !45
@@ -1256,7 +1256,7 @@ bb.b:                                             ; preds = %bb.b, %.preheader22
   store i64 %i.q, ptr %gep, align 8, !tbaa !40
   %indvars.iv.next = add nsw i64 %indvars.iv, -1  ; 2 uses
   %i.r = add nsw i64 %i.j, %indvars.iv.next
-  %i.s = mul nsw i64 %i.r, %i.f
+  %i.s = mul nuw nsw i64 %i.r, %i.f
   %gep.1 = getelementptr [8 x i8], ptr %invariant.gep, i64 %i.s ; 2 uses
   %i.t = getelementptr inbounds nuw [8 x i8], ptr %i.a, i64 %indvars.iv29
   %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 8

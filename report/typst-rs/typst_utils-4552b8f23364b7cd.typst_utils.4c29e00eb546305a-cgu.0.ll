@@ -206,7 +206,7 @@ bb.b:                                             ; preds = %bb.a
   %i.g = phi i64 [ %i.q, %_RNvMs3_CsieRLDaoupkO_8thin_vecINtB5_7ThinVecjE4pushCs6xpQEr8gLsQ_11typst_utils.exit.i ], [ %.pre11.i, %.lr.ph.preheader.i ] ; 2 uses
   %i.h = phi ptr [ %i.m, %_RNvMs3_CsieRLDaoupkO_8thin_vecINtB5_7ThinVecjE4pushCs6xpQEr8gLsQ_11typst_utils.exit.i ], [ %.pre.i, %.lr.ph.preheader.i ] ; 2 uses
   %.sroa.01.010.i = phi i64 [ %i.i, %_RNvMs3_CsieRLDaoupkO_8thin_vecINtB5_7ThinVecjE4pushCs6xpQEr8gLsQ_11typst_utils.exit.i ], [ 1, %.lr.ph.preheader.i ]
-  %i.i = add nuw nsw i64 %.sroa.01.010.i, 1       ; 2 uses
+  %i.i = add nuw i64 %.sroa.01.010.i, 1           ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !347)
   %i.j = getelementptr inbounds nuw i8, ptr %i.h, i64 8
   %i.k = load i64, ptr %i.j, align 8, !noalias !346, !noundef !5

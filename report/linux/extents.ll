@@ -204,7 +204,7 @@ bb.ci:                                            ; preds = %ext4_ext_handle_unw
   %.0.i236278 = phi ptr [ inttoptr (i64 -117 to ptr), %ext4_ext_handle_unwritten_extents.exit.thread ], [ %.0.i236, %ext4_ext_handle_unwritten_extents.exit ] ; 2 uses
   %.12277 = phi i32 [ 0, %ext4_ext_handle_unwritten_extents.exit.thread ], [ %.12, %ext4_ext_handle_unwritten_extents.exit ]
   %i.oq = ptrtoint ptr %.0.i236278 to i64
-  %i.or = trunc nsw i64 %i.oq to i32
+  %i.or = trunc i64 %i.oq to i32
   store i32 %i.or, ptr %i.a, align 4
   br label %.thread
 
@@ -607,7 +607,7 @@ bb.ef:                                            ; preds = %bb.ec
 bb.eg:                                            ; preds = %.thread284, %bb.ef
   %i.xp = phi ptr [ %i.xn, %.thread284 ], [ %i.xh, %bb.ef ] ; 4 uses
   %i.xq = ptrtoint ptr %i.xp to i64
-  %i.xr = trunc nsw i64 %i.xq to i32              ; 2 uses
+  %i.xr = trunc i64 %i.xq to i32                  ; 2 uses
   store i32 %i.xr, ptr %i.a, align 4
   %.not213 = icmp eq i32 %.0192, 0
   br i1 %.not213, label %.thread, label %bb.eh
@@ -1010,17 +1010,17 @@ bb.m:                                             ; preds = %bb.l, %bb.d, %bb.c
   %.1107.i = phi i32 [ %i.l, %bb.c ], [ %i.l, %bb.d ], [ %.0106.i, %bb.l ] ; 6 uses
   %.1104.i = phi i32 [ %i.q, %bb.c ], [ %i.q, %bb.d ], [ %.0103.i, %bb.l ]
   %.1102.i = phi i32 [ %i.ah, %bb.c ], [ %i.ah, %bb.d ], [ %.0101.i, %bb.l ]
-  %.1.i = phi ptr [ %i.ak, %bb.c ], [ %i.an, %bb.d ], [ %i.bl, %bb.l ] ; 7 uses
-  %i.bn = ptrtoint ptr %.1.i to i64
-  %i.bo = trunc nsw i64 %i.bn to i32
-  switch i32 %i.bo, label %ext4_split_extent.exit [
+  %.1.i = phi ptr [ %i.ak, %bb.c ], [ %i.an, %bb.d ], [ %i.bl, %bb.l ]
+  %i.bn = ptrtoint ptr %.1.i to i64               ; 2 uses
+  %i.bo = trunc i64 %i.bn to i32
+  switch i32 %i.bo, label %ext4_free_ext_path.exit141.i [
     i32 -12, label %bb.n
     i32 -28, label %bb.n
     i32 -122, label %bb.n
   ]
 
 bb.n:                                             ; preds = %bb.m, %bb.m, %bb.m
-  br i1 %.not.not, label %ext4_split_extent.exit, label %bb.o
+  br i1 %.not.not, label %ext4_free_ext_path.exit141.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.bp = and i32 %4, 256
@@ -1040,13 +1040,13 @@ bb.p:                                             ; preds = %bb.o
   %i.by = lshr i32 %i.bt, %i.bx
   %i.bz = load i32, ptr %i.d, align 4
   %i.ca = icmp ugt i32 %i.bz, %i.by
-  br i1 %i.ca, label %ext4_split_extent.exit, label %bb.q
+  br i1 %i.ca, label %ext4_free_ext_path.exit141.i, label %bb.q
 
 bb.q:                                             ; preds = %bb.p, %bb.o
   %i.cb = load i32, ptr %i.b, align 8
   %i.cc = tail call ptr @ext4_find_extent(ptr noundef %1, i32 noundef %i.cb, ptr noundef null, i32 noundef %i.ai) #16 ; 7 uses
   %i.cd = icmp ugt ptr %i.cc, inttoptr (i64 -4096 to ptr)
-  br i1 %i.cd, label %ext4_split_extent.exit, label %bb.r
+  br i1 %i.cd, label %ext4_free_ext_path.exit141.i, label %bb.r
 
 bb.r:                                             ; preds = %bb.q
   %.val123.i = load i16, ptr %i.g, align 2
@@ -1194,7 +1194,7 @@ ext4_split_extent_zeroout.exit.i:                 ; preds = %bb.ae, %bb.ac
 
 ext4_split_extent_zeroout.exit.thread.i:          ; preds = %ext4_split_extent_zeroout.exit.i, %bb.ad, %bb.ab, %bb.aa, %bb.z, %bb.x, %bb.v, %bb.t, %bb.s
   %.not.i.i133.i = icmp eq ptr %i.cc, null
-  br i1 %.not.i.i133.i, label %ext4_split_extent.exit, label %bb.af
+  br i1 %.not.i.i133.i, label %ext4_free_ext_path.exit141.i, label %bb.af
 
 bb.af:                                            ; preds = %ext4_split_extent_zeroout.exit.thread.i
   %i.eu = getelementptr i8, ptr %i.cc, i64 8
@@ -1223,11 +1223,17 @@ ext4_ext_path_brelse.exit.i.i138.i:               ; preds = %bb.ah, %bb.ag
 
 ext4_ext_drop_refs.exit.i140.i:                   ; preds = %ext4_ext_path_brelse.exit.i.i138.i
   tail call void @kfree(ptr noundef nonnull %i.cc) #14
+  br label %ext4_free_ext_path.exit141.i
+
+ext4_free_ext_path.exit141.i:                     ; preds = %ext4_ext_drop_refs.exit.i140.i, %ext4_split_extent_zeroout.exit.thread.i, %bb.q, %bb.p, %bb.n, %bb.m
+  %sext.i = shl i64 %i.bn, 32
+  %5 = ashr exact i64 %sext.i, 32
+  %6 = inttoptr i64 %5 to ptr
   br label %ext4_split_extent.exit
 
-ext4_split_extent.exit:                           ; preds = %ext4_split_extent_zeroout.exit.i, %bb.k, %bb.l, %bb.m, %bb.n, %bb.p, %bb.q, %ext4_split_extent_zeroout.exit.thread.i, %ext4_ext_drop_refs.exit.i140.i
-  %.01 = phi i1 [ false, %bb.m ], [ false, %bb.n ], [ false, %bb.q ], [ false, %ext4_split_extent_zeroout.exit.thread.i ], [ false, %ext4_ext_drop_refs.exit.i140.i ], [ false, %bb.l ], [ false, %bb.p ], [ false, %bb.k ], [ true, %ext4_split_extent_zeroout.exit.i ]
-  %.0.i = phi ptr [ %.1.i, %bb.m ], [ %.1.i, %bb.n ], [ %.1.i, %bb.q ], [ %.1.i, %ext4_split_extent_zeroout.exit.thread.i ], [ %.1.i, %ext4_ext_drop_refs.exit.i140.i ], [ %i.bl, %bb.l ], [ %.1.i, %bb.p ], [ %.099.i, %bb.k ], [ %i.cc, %ext4_split_extent_zeroout.exit.i ] ; 3 uses
+ext4_split_extent.exit:                           ; preds = %ext4_split_extent_zeroout.exit.i, %bb.k, %bb.l, %ext4_free_ext_path.exit141.i
+  %.01 = phi i1 [ false, %ext4_free_ext_path.exit141.i ], [ false, %bb.l ], [ false, %bb.k ], [ true, %ext4_split_extent_zeroout.exit.i ]
+  %.0.i = phi ptr [ %6, %ext4_free_ext_path.exit141.i ], [ %i.bl, %bb.l ], [ %.099.i, %bb.k ], [ %i.cc, %ext4_split_extent_zeroout.exit.i ] ; 3 uses
   %i.fb = icmp ugt ptr %.0.i, inttoptr (i64 -4096 to ptr)
   br i1 %i.fb, label %ext4_split_extent.exit.thread, label %ext4_split_extent.exit._crit_edge
 
@@ -1383,8 +1389,8 @@ ext4_free_ext_path.exit:                          ; preds = %ext4_ext_get_access
   %i.gy = inttoptr i64 %i.gx to ptr
   br label %ext4_split_extent.exit.thread
 
-ext4_split_extent.exit.thread:                    ; preds = %bb.aw, %bb.av, %bb.f, %ext4_ext_drop_refs.exit.i.i, %bb.ai, %ext4_split_extent.exit, %ext4_free_ext_path.exit
-  %.0 = phi ptr [ %.0.i, %ext4_split_extent.exit ], [ %i.gy, %ext4_free_ext_path.exit ], [ %i.fd, %bb.ai ], [ inttoptr (i64 -117 to ptr), %bb.f ], [ inttoptr (i64 -117 to ptr), %ext4_ext_drop_refs.exit.i.i ], [ %i.fd, %bb.av ], [ %i.fd, %bb.aw ]
+ext4_split_extent.exit.thread:                    ; preds = %bb.aw, %bb.av, %ext4_ext_drop_refs.exit.i.i, %bb.f, %bb.ai, %ext4_split_extent.exit, %ext4_free_ext_path.exit
+  %.0 = phi ptr [ %.0.i, %ext4_split_extent.exit ], [ %i.gy, %ext4_free_ext_path.exit ], [ %i.fd, %bb.ai ], [ inttoptr (i64 -117 to ptr), %ext4_ext_drop_refs.exit.i.i ], [ inttoptr (i64 -117 to ptr), %bb.f ], [ %i.fd, %bb.av ], [ %i.fd, %bb.aw ]
   ret ptr %.0
 }
 
@@ -1787,7 +1793,7 @@ bb.r:                                             ; preds = %.split
 .split166.us:                                     ; preds = %.lr.ph, %.lr.ph.us.us
   %.us-phi = phi ptr [ %i.as, %.lr.ph.us.us ], [ %i.cv, %.lr.ph ]
   %i.cx = ptrtoint ptr %.us-phi to i64
-  %i.cy = trunc nsw i64 %i.cx to i32
+  %i.cy = trunc i64 %i.cx to i32
   br label %ext4_free_ext_path.exit
 
 bb.s:                                             ; preds = %.lr.ph

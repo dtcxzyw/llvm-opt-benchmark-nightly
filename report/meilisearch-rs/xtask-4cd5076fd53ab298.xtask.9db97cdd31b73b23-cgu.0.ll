@@ -205,16 +205,12 @@ bb.q:                                             ; preds = %bb.o
 
 bb.r:                                             ; preds = %._crit_edge
   tail call void @llvm.experimental.noalias.scope.decl(metadata !22023)
-  %i.ce = add nsw i64 %i.ca, %i.bx                ; 4 uses
+  %i.ce = add nsw i64 %i.ca, %i.bx                ; 3 uses
   %i.cf = icmp ult i64 %i.ce, %i.bx
-  br i1 %i.cf, label %bb.u, label %2, !prof !138
+  br i1 %i.cf, label %bb.u, label %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32, !prof !138
 
-2:                                                ; preds = %bb.r
-  %3 = mul nuw nsw i64 %i.ce, 104
-  %or.cond.i.i.i.i31 = icmp ugt i64 %i.ce, 88686269585142075
-  br i1 %or.cond.i.i.i.i31, label %bb.u, label %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32, !prof !155
-
-_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32: ; preds = %2
+_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32: ; preds = %bb.r
+  %2 = mul nuw nsw i64 %i.ce, 104
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b), !noalias !22024
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a), !noalias !22024
   %i.cg = getelementptr inbounds nuw i8, ptr %0, i64 32 ; 2 uses
@@ -233,7 +229,7 @@ bb.s:                                             ; preds = %_ZN4core5alloc6layo
   %.sink.i.i.i.i = phi i64 [ 8, %bb.s ], [ 0, %_ZN4core5alloc6layout6Layout6repeat17h29edbb865869b355E.exit.i.i.i32 ]
   %i.cj = getelementptr inbounds nuw i8, ptr %i.a, i64 8
   store i64 %.sink.i.i.i.i, ptr %i.cj, align 8, !alias.scope !22026, !noalias !22024
-  call fastcc void @_ZN5alloc7raw_vec11finish_grow17hb47fa376a7e98c06E(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.b, i64 noundef 8, i64 noundef %3, ptr noalias noundef readonly align 8 captures(address) dereferenceable(24) %i.a), !noalias !22024
+  call fastcc void @_ZN5alloc7raw_vec11finish_grow17hb47fa376a7e98c06E(ptr noalias noundef align 8 captures(address) dereferenceable(24) %i.b, i64 noundef 8, i64 noundef %2, ptr noalias noundef readonly align 8 captures(address) dereferenceable(24) %i.a), !noalias !22024
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a), !noalias !22024
   %i.ck = load i64, ptr %i.b, align 8, !range !148, !noalias !22024, !noundef !136
   %i.cl = trunc nuw i64 %i.ck to i1
@@ -254,9 +250,9 @@ bb.t:                                             ; preds = %"_ZN5alloc7raw_vec2
   store i64 %i.ce, ptr %i.bv, align 8, !alias.scope !22025
   br label %"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$13reserve_exact17h7176723a454e2c5dE.exit"
 
-bb.u:                                             ; preds = %bb.t, %2, %bb.r
-  %.sroa.3.0.i.ph.i = phi i64 [ undef, %bb.r ], [ undef, %2 ], [ %i.cp, %bb.t ]
-  %.sroa.0.0.i.ph.i = phi i64 [ 0, %bb.r ], [ 0, %2 ], [ %i.cn, %bb.t ]
+bb.u:                                             ; preds = %bb.t, %bb.r
+  %.sroa.3.0.i.ph.i = phi i64 [ undef, %bb.r ], [ %i.cp, %bb.t ]
+  %.sroa.0.0.i.ph.i = phi i64 [ 0, %bb.r ], [ %i.cn, %bb.t ]
   invoke void @_ZN5alloc7raw_vec12handle_error17h5794e6eba25188a7E(i64 noundef %.sroa.0.0.i.ph.i, i64 %.sroa.3.0.i.ph.i, ptr noalias noundef nonnull readonly align 8 captures(address, read_provenance) dereferenceable(24) @576) #54
           to label %.noexc unwind label %bb.v, !noalias !22020
 
@@ -659,7 +655,7 @@ bb.ak:                                            ; preds = %"_ZN76_$LT$serde_js
 switch.lookup:                                    ; preds = %"_ZN76_$LT$serde_json..read..IoRead$LT$R$GT$$u20$as$u20$serde_json..read..Read$GT$7discard17h2dc3e6baaabfce0cE.exit100"
   %.sroa.2.0.copyload = load i64, ptr %i.bx, align 8
   %.sroa.41.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  %switch.cast = trunc nuw i64 %i.bv to i24
+  %switch.cast = trunc nuw nsw i64 %i.bv to i24
   %switch.shiftamt = shl nuw nsw i24 %switch.cast, 3
   %switch.downshift = lshr i24 525322, %switch.shiftamt
   %switch.masked = trunc i24 %switch.downshift to i8
@@ -1062,7 +1058,7 @@ bb.dc:                                            ; preds = %bb.db
 switch.lookup285:                                 ; preds = %bb.db
   %.sroa.2142.0.copyload = load i64, ptr %i.hz, align 8
   %.sroa.41.0..sroa_idx.i.i122 = getelementptr inbounds nuw i8, ptr %i.t, i64 8
-  %switch.cast286 = trunc nuw i64 %i.hx to i24
+  %switch.cast286 = trunc nuw nsw i64 %i.hx to i24
   %switch.shiftamt287 = shl nuw nsw i24 %switch.cast286, 3
   %switch.downshift288 = lshr i24 525322, %switch.shiftamt287
   %switch.masked289 = trunc i24 %switch.downshift288 to i8
@@ -1448,7 +1444,7 @@ bb.an:                                            ; preds = %bb.ab
 
 switch.lookup:                                    ; preds = %bb.ab
   %.sroa.2.0.copyload = load i64, ptr %i.cd, align 8
-  %switch.cast = trunc nuw i64 %i.cb to i24
+  %switch.cast = trunc nuw nsw i64 %i.cb to i24
   %switch.shiftamt = shl nuw nsw i24 %switch.cast, 3
   %switch.downshift = lshr i24 525322, %switch.shiftamt
   %switch.masked = trunc i24 %switch.downshift to i8
@@ -1851,7 +1847,7 @@ bb.da:                                            ; preds = %bb.cz
 
 switch.lookup520:                                 ; preds = %bb.cz
   %.sroa.2115.0.copyload = load i64, ptr %i.hs, align 8
-  %switch.cast521 = trunc nuw i64 %i.hq to i24
+  %switch.cast521 = trunc nuw nsw i64 %i.hq to i24
   %switch.shiftamt522 = shl nuw nsw i24 %switch.cast521, 3
   %switch.downshift523 = lshr i24 525322, %switch.shiftamt522
   %switch.masked524 = trunc i24 %switch.downshift523 to i8

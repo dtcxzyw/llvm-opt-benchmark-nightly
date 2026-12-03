@@ -87,7 +87,7 @@ target triple = "x86_64-pc-linux-gnu"
 @switch.table.rb_signo2signm = private unnamed_addr constant [32 x ptr] [ptr @siglist, ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 12), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 24), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 36), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 48), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 60), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 72), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 120), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 96), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 108), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 360), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 132), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 372), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 156), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 168), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 180), ptr poison, ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 240), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 228), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 204), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 216), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 264), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 276), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 192), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 300), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 312), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 324), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 336), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 348), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 288), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 384), ptr getelementptr inbounds nuw (i8, ptr @siglist, i64 144)], align 8
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(none) uwtable
-define dso_local ptr @ruby_signal_name(i32 noundef %0) local_unnamed_addr #0 !guid !155 {
+define dso_local noundef ptr @ruby_signal_name(i32 noundef %0) local_unnamed_addr #0 !guid !155 {
 bb.a:
   %i.a = icmp ult i32 %0, 32
   br i1 %i.a, label %switch.lookup, label %signo2signm.exit
@@ -104,7 +104,7 @@ signo2signm.exit:                                 ; preds = %bb.a, %switch.looku
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind sspstrong willreturn memory(none) uwtable
-define internal fastcc ptr @signo2signm(i32 noundef %0) unnamed_addr #0 !guid !156 {
+define internal fastcc noundef ptr @signo2signm(i32 noundef %0) unnamed_addr #0 !guid !156 {
 bb.a:
   %i.a = icmp ult i32 %0, 32
   br i1 %i.a, label %switch.lookup, label %bb.b

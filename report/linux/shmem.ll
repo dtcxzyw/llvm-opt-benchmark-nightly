@@ -202,7 +202,7 @@ bb.a:
 ; Function Attrs: fn_ret_thunk_extern noredzone nounwind null_pointer_is_valid sspstrong
 define internal fastcc i32 @shmem_get_folio_gfp(ptr noundef %0, i64 noundef %1, ptr nofree noundef writeonly captures(none) %2, i32 noundef %3, i32 noundef %4, ptr noundef %5, ptr nofree noundef captures(address_is_null) %6) unnamed_addr #0 align 16 {
 bb.a:
-  %i.a = alloca ptr, align 8                      ; 6 uses
+  %i.a = alloca ptr, align 8                      ; 7 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #21
   %i.b = getelementptr i8, ptr %0, i64 48         ; 4 uses
   %i.c = load ptr, ptr %i.b, align 8
@@ -385,7 +385,11 @@ bb.q:                                             ; preds = %mpol_needs_cond_ref
 
 shmem_alloc_folio.exit.i:                         ; preds = %bb.q, %mpol_needs_cond_ref.exit.i.i.i, %shmem_get_pgoff_policy.exit.i.i
   %.not.i108 = icmp eq ptr %i.bc, null
-  br i1 %.not.i108, label %.thread137, label %bb.r
+  br i1 %.not.i108, label %shmem_alloc_and_add_folio.exit.thread, label %bb.r
+
+shmem_alloc_and_add_folio.exit.thread:            ; preds = %shmem_alloc_folio.exit.i
+  store ptr inttoptr (i64 -12 to ptr), ptr %i.a, align 8
+  br label %bb.ab
 
 bb.r:                                             ; preds = %shmem_alloc_folio.exit.i
   tail call void asm sideeffect " btsq  $1,$0", "*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr nonnull elementtype(i64) %i.bc, i64 0) #21, !srcloc !38
@@ -484,19 +488,19 @@ folio_put.exit.i:                                 ; preds = %bb.aa, %bb.z
   br label %shmem_alloc_and_add_folio.exit
 
 shmem_alloc_and_add_folio.exit:                   ; preds = %.thread.i, %folio_put.exit.i
-  %.0.i = phi ptr [ %i.ck, %folio_put.exit.i ], [ %i.bc, %.thread.i ] ; 13 uses
+  %.0.i = phi ptr [ %i.ck, %folio_put.exit.i ], [ %i.bc, %.thread.i ] ; 12 uses
   store ptr %.0.i, ptr %i.a, align 8
   %i.cl = icmp ugt ptr %.0.i, inttoptr (i64 -4096 to ptr)
   br i1 %i.cl, label %bb.ab, label %bb.ac
 
-bb.ab:                                            ; preds = %shmem_alloc_and_add_folio.exit
-  %i.cm = icmp eq ptr %.0.i, inttoptr (i64 -17 to ptr)
+bb.ab:                                            ; preds = %shmem_alloc_and_add_folio.exit.thread, %shmem_alloc_and_add_folio.exit
+  %.0.i120 = phi ptr [ inttoptr (i64 -12 to ptr), %shmem_alloc_and_add_folio.exit.thread ], [ %.0.i, %shmem_alloc_and_add_folio.exit ]
+  %7 = ptrtoint ptr %.0.i120 to i64
+  %8 = trunc i64 %7 to i32                        ; 2 uses
+  %i.cm = icmp eq i32 %8, -17
   br i1 %i.cm, label %.backedge.backedge, label %.thread137
 
-.thread137:                                       ; preds = %bb.ab, %shmem_alloc_folio.exit.i
-  %.0.i120183 = phi ptr [ inttoptr (i64 -12 to ptr), %shmem_alloc_folio.exit.i ], [ %.0.i, %bb.ab ]
-  %7 = ptrtoint ptr %.0.i120183 to i64
-  %8 = trunc nsw i64 %7 to i32
+.thread137:                                       ; preds = %bb.ab
   %i.cn = tail call zeroext i1 @shmem_recalc_inode(ptr noundef %0, i64 noundef 0, i64 noundef 0) #20 ; 0 uses
   br label %folio_put.exit116
 

@@ -204,8 +204,8 @@ bb.b:                                             ; preds = %bb.a
   br i1 %.not6, label %bb.c, label %_ZN4llvm13isPowerOf2_64Em.exit
 
 bb.c:                                             ; preds = %bb.b
-  %3 = lshr i64 %1, 3
-  %i.d = tail call range(i64 1, 6) i64 @llvm.ctpop.i64(i64 %3)
+  %3 = and i64 %1, 248
+  %i.d = tail call range(i64 0, 6) i64 @llvm.ctpop.i64(i64 %3)
   %i.e = icmp samesign ult i64 %i.d, 2
   br label %_ZN4llvm13isPowerOf2_64Em.exit
 

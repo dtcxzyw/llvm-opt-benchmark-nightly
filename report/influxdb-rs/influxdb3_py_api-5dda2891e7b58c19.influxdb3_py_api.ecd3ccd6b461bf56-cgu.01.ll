@@ -202,9 +202,8 @@ bb.a:
   %i.r = alloca [24 x i8], align 8                ; 6 uses
   %i.s = alloca [24 x i8], align 8                ; 6 uses
   %.sroa.13.sroa.6.i = alloca [24 x i8], align 4  ; 5 uses
-  %7 = and i8 %6, 1
-  %or.cond.not = icmp eq i8 %7, 0
-  %.sroa.03.0.idx = select i1 %or.cond.not, i64 32, i64 0
+  %7 = trunc i8 %6 to i1
+  %.sroa.03.0.idx = select i1 %7, i64 0, i64 32
   %.sroa.03.0 = getelementptr inbounds nuw i8, ptr %1, i64 %.sroa.03.0.idx ; 6 uses
   %i.t = getelementptr inbounds nuw i8, ptr %1, i64 64
   %i.u = load ptr, ptr %i.t, align 8, !nonnull !7, !noundef !7 ; 7 uses
@@ -607,9 +606,8 @@ bb.v:                                             ; preds = %bb.o
 
 bb.w:                                             ; preds = %bb.v
   store i32 %i.ax, ptr %i.c, align 4, !noalias !706
-  %5 = and i8 %i.aw, 1
-  %or.cond.not.i.i.i = icmp eq i8 %5, 0
-  %i.ay = select i1 %or.cond.not.i.i.i, i64 48, i64 16
+  %5 = trunc i8 %i.aw to i1
+  %i.ay = select i1 %5, i64 16, i64 48
   %.sroa.0.0.i.i.i = getelementptr inbounds nuw i8, ptr %i.p, i64 %i.ay ; 2 uses
   %i.az = getelementptr inbounds nuw i8, ptr %i.p, i64 80
   %i.ba = load ptr, ptr %i.az, align 8, !alias.scope !704, !noalias !707, !nonnull !7, !noundef !7 ; 4 uses
@@ -1012,9 +1010,8 @@ bb.o:                                             ; preds = %bb.k
   %i.ah = load i8, ptr %i.ag, align 1, !range !17, !noundef !7
   call void @llvm.experimental.noalias.scope.decl(metadata !771)
   call void @llvm.experimental.noalias.scope.decl(metadata !772)
-  %5 = and i8 %i.ah, 1
-  %or.cond.not.i = icmp eq i8 %5, 0
-  %i.ai = select i1 %or.cond.not.i, i64 48, i64 16
+  %5 = trunc i8 %i.ah to i1
+  %i.ai = select i1 %5, i64 16, i64 48
   %.sroa.03.0.i = getelementptr inbounds nuw i8, ptr %i.m, i64 %i.ai ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %i.m, i64 80
   %i.ak = load ptr, ptr %i.aj, align 8, !alias.scope !771, !nonnull !7, !noundef !7 ; 4 uses

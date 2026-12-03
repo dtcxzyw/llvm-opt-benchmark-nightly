@@ -204,7 +204,7 @@ middle.block:                                     ; preds = %vector.body
 
 ._crit_edge.loopexit.i:                           ; preds = %.lr.ph.i
   %.neg94.i = xor i32 %.06185.i, -1
-  %i.by = shl i32 %.neg94.i, 1
+  %i.by = shl nsw i32 %.neg94.i, 1
   br label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %._crit_edge.loopexit.i, %._crit_edge

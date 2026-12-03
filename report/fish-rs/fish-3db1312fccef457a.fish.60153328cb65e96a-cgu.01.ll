@@ -205,7 +205,7 @@ bb.we:                                            ; preds = %bb.wd
 
 _RNvMNtCs3oUPovFnLWP_4core6resultINtB2_6ResultlNtNtNtB4_3num5error15TryFromIntErrorE6unwrapCs8frGy5WneL6_4fish.exit: ; preds = %bb.wd
   %.sroa.6.0.extract.shift.i = lshr i64 %.sroa.0252.0.insert.insert, 32
-  %.sroa.6.0.extract.trunc.i = trunc nuw i64 %.sroa.6.0.extract.shift.i to i32
+  %.sroa.6.0.extract.trunc.i = trunc nuw nsw i64 %.sroa.6.0.extract.shift.i to i32
   %.not.i1526 = icmp sgt i32 %storemerge, -1
   %i.bfu = icmp sle i32 %storemerge, %.sroa.6.0.extract.trunc.i
   %or.cond1889 = select i1 %.not.i1526, i1 %i.bfu, i1 false
@@ -608,9 +608,8 @@ bb.p:                                             ; preds = %_RINvNtCs3oUPovFnLW
 
 bb.q:                                             ; preds = %bb.p
   %i.al = load i64, ptr %i.f, align 8, !range !18, !noundef !14
-  %3 = and i64 %i.al, 1
-  %or.cond.not = icmp eq i64 %3, 0
-  br i1 %or.cond.not, label %bb.r, label %bb.s
+  %3 = trunc i64 %i.al to i1
+  br i1 %3, label %bb.s, label %bb.r
 
 bb.r:                                             ; preds = %bb.t, %bb.q
   call void @llvm.lifetime.end.p0(ptr nonnull %i.f)

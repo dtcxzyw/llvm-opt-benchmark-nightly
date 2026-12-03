@@ -205,7 +205,7 @@ define hidden { ptr, i64 } @_RINvMNtNtCs5XgW7KoffLW_12opendal_core5types7compact
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = load i64, ptr %i.m, align 8
   %.sroa.08.1.i = select i1 %i.l, i64 %i.n, i64 0 ; 3 uses
-  %i.o = trunc nuw i64 %i.k to i16                ; 2 uses
+  %i.o = trunc nuw nsw i64 %i.k to i16            ; 2 uses
   %.sroa.0.01929.i.ptr.1 = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.p = load i64, ptr %.sroa.0.01929.i.ptr.1, align 8, !range !7, !alias.scope !209, !noundef !6
   %i.q = trunc nuw i64 %i.p to i1
@@ -608,7 +608,7 @@ define hidden { ptr, i64 } @_RINvMNtNtCs5XgW7KoffLW_12opendal_core5types7compact
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.o = load i64, ptr %i.n, align 8
   %.sroa.08.1.i = select i1 %i.m, i64 %i.o, i64 0 ; 3 uses
-  %i.p = trunc nuw i64 %i.l to i16                ; 2 uses
+  %i.p = trunc nuw nsw i64 %i.l to i16            ; 2 uses
   %.sroa.0.01929.i.ptr.1 = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.q = load i64, ptr %.sroa.0.01929.i.ptr.1, align 8, !range !7, !alias.scope !278, !noundef !6
   %i.r = trunc nuw i64 %i.q to i1
@@ -1011,7 +1011,7 @@ define hidden { ptr, i64 } @_RINvMNtNtCs5XgW7KoffLW_12opendal_core5types7compact
   %i.n = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.o = load i64, ptr %i.n, align 8
   %.sroa.08.1.i = select i1 %i.m, i64 %i.o, i64 0 ; 3 uses
-  %i.p = trunc nuw i64 %i.l to i16                ; 2 uses
+  %i.p = trunc nuw nsw i64 %i.l to i16            ; 2 uses
   %.sroa.0.01929.i.ptr.1 = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.q = load i64, ptr %.sroa.0.01929.i.ptr.1, align 8, !range !7, !alias.scope !351, !noundef !6
   %i.r = trunc nuw i64 %i.q to i1
@@ -1414,7 +1414,7 @@ define hidden { ptr, i64 } @_RINvMNtNtCs5XgW7KoffLW_12opendal_core5types7compact
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = load i64, ptr %i.m, align 8
   %.sroa.08.1.i = select i1 %i.l, i64 %i.n, i64 0 ; 3 uses
-  %i.o = trunc nuw i64 %i.k to i16                ; 2 uses
+  %i.o = trunc nuw nsw i64 %i.k to i16            ; 2 uses
   %.sroa.0.01929.i.ptr.1 = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.p = load i64, ptr %.sroa.0.01929.i.ptr.1, align 8, !range !7, !alias.scope !423, !noundef !6
   %i.q = trunc nuw i64 %i.p to i1
@@ -1817,7 +1817,7 @@ define hidden { ptr, i64 } @_RINvMNtNtCs5XgW7KoffLW_12opendal_core5types7compact
   %i.m = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.n = load i64, ptr %i.m, align 8
   %.sroa.08.1.i = select i1 %i.l, i64 %i.n, i64 0 ; 3 uses
-  %i.o = trunc nuw i64 %i.k to i16                ; 2 uses
+  %i.o = trunc nuw nsw i64 %i.k to i16            ; 2 uses
   %.sroa.0.01929.i.ptr.1 = getelementptr inbounds nuw i8, ptr %0, i64 16
   %i.p = load i64, ptr %.sroa.0.01929.i.ptr.1, align 8, !range !7, !alias.scope !491, !noundef !6
   %i.q = trunc nuw i64 %i.p to i1

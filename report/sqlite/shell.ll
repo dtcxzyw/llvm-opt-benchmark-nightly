@@ -206,7 +206,7 @@ bb.w:                                             ; preds = %bb.b
   br i1 %i.ee, label %rePeek.exit.thread, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.ef = add i32 %.0139.neg439, 1
+  %i.ef = add nsw i32 %.0139.neg439, 1
   %i.eg = add i32 %i.ef, %i.m
   %i.eh = load i32, ptr %i.g, align 4, !tbaa !151 ; 2 uses
   %.not.i = icmp ugt i32 %i.eh, %i.m
@@ -555,7 +555,7 @@ bb.aw:                                            ; preds = %bb.b
   br i1 %i.jn, label %rePeek.exit.thread, label %bb.ax
 
 bb.ax:                                            ; preds = %bb.aw
-  %i.jo = add i32 %.0139.neg439, 1
+  %i.jo = add nsw i32 %.0139.neg439, 1
   %i.jp = add i32 %i.jo, %i.m
   %i.jq = load i32, ptr %i.g, align 4, !tbaa !151 ; 2 uses
   %.not.i203 = icmp ugt i32 %i.jq, %i.m

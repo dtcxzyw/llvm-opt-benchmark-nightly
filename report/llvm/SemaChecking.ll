@@ -205,8 +205,7 @@ _ZNK5clang11DeclRefExpr15getQualifierLocEv.exit:  ; preds = %._crit_edge, %bb.at
 bb.au:                                            ; preds = %_ZNK5clang11DeclRefExpr15getQualifierLocEv.exit
   %i.kl = getelementptr inbounds nuw i8, ptr %i.kk, i64 32
   %i.km = load i32, ptr %i.kl, align 16
-  %36 = lshr i32 %i.km, 1
-  %i.kn = and i32 %36, 16777215
+  %i.kn = and i32 %i.km, 33554430
   %i.ko = call range(i32 0, 25) i32 @llvm.ctpop.i32(i32 %i.kn)
   %or.cond223 = icmp eq i32 %i.ko, 1
   br i1 %or.cond223, label %bb.av, label %_ZN4llvm13isPowerOf2_64Em.exit.thread

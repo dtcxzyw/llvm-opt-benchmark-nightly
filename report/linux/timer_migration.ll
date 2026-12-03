@@ -204,7 +204,7 @@ __tmigr_get_hierarchy.exit.thread.i.i:            ; preds = %bb.c, %__tmigr_get_
   %i.aa = add nuw nsw i64 %i.z, 40
   %i.ab = tail call noalias align 8 ptr @__kmalloc_noprof(i64 noundef range(i64 0, -8589934550) %i.aa, i32 noundef 3520) #20 ; 8 uses
   %.not32.i.i = icmp eq ptr %i.ab, null
-  br i1 %.not32.i.i, label %tmigr_get_hierarchy.exit.thread.i, label %bb.e
+  br i1 %.not32.i.i, label %tmigr_add_cpu.exit, label %bb.e
 
 bb.e:                                             ; preds = %__tmigr_get_hierarchy.exit.thread.i.i
   %i.ac = load ptr, ptr getelementptr inbounds nuw (i8, ptr @kmalloc_caches, i64 24), align 8
@@ -231,7 +231,7 @@ bb.e:                                             ; preds = %__tmigr_get_hierarc
 
 bb.f:                                             ; preds = %bb.e
   tail call void @kfree(ptr noundef nonnull %i.ab) #15
-  br label %tmigr_get_hierarchy.exit.thread.i
+  br label %tmigr_add_cpu.exit
 
 ._crit_edge.i.i.loopexit.unr-lcssa:               ; preds = %bb.h
   %lcmp.mod.not = icmp eq i32 %xtraiter, 0
@@ -302,13 +302,7 @@ bb.h:                                             ; preds = %bb.h, %.lr.ph.i.i.n
 tmigr_get_hierarchy.exit.i:                       ; preds = %._crit_edge.i.i, %__tmigr_get_hierarchy.exit.i.i
   %.028.i.i = phi ptr [ %.010.le.i.i.i, %__tmigr_get_hierarchy.exit.i.i ], [ %i.ab, %._crit_edge.i.i ] ; 9 uses
   %i.bg = icmp ugt ptr %.028.i.i, inttoptr (i64 -4096 to ptr)
-  br i1 %i.bg, label %tmigr_get_hierarchy.exit.thread.i, label %bb.i
-
-tmigr_get_hierarchy.exit.thread.i:                ; preds = %tmigr_get_hierarchy.exit.i, %bb.f, %__tmigr_get_hierarchy.exit.thread.i.i
-  %.028.i47.i = phi ptr [ %.028.i.i, %tmigr_get_hierarchy.exit.i ], [ inttoptr (i64 -12 to ptr), %bb.f ], [ inttoptr (i64 -12 to ptr), %__tmigr_get_hierarchy.exit.thread.i.i ]
-  %1 = ptrtoint ptr %.028.i47.i to i64
-  %2 = trunc nsw i64 %1 to i32
-  br label %tmigr_add_cpu.exit.thread
+  br i1 %i.bg, label %tmigr_add_cpu.exit, label %bb.i
 
 bb.i:                                             ; preds = %tmigr_get_hierarchy.exit.i
   %i.bh = getelementptr i8, ptr %.028.i.i, i64 8  ; 2 uses
@@ -498,19 +492,31 @@ __migrate_enable.exit.thread.i:                   ; preds = %bb.j, %bb.k, %__mig
   %i.dv = load ptr, ptr %.028.i.i, align 8
   tail call void asm sideeffect ".pushsection .smp_locks,\22a\22\0A.balign 4\0A.long 671f - .\0A.popsection\0A671:\0A\09lock  btsq  $1,$0", "*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}"(ptr elementtype(i64) %i.dv, i64 range(i64 0, 4294967296) %i.a) #16, !srcloc !42
   tail call void @mutex_unlock(ptr noundef @tmigr_mutex) #15
-  %3 = getelementptr i8, ptr %i.e, i64 16
-  %4 = load i8, ptr %3, align 8
-  %5 = icmp eq i8 %4, 0
-  %. = select i1 %5, i32 -22, i32 %.249.i
-  br label %bb.ad
+  br label %4
 
-tmigr_add_cpu.exit.thread:                        ; preds = %tmigr_get_hierarchy.exit.thread.i, %bb.i, %__migrate_enable.exit.i
-  %.0.i.ph = phi i32 [ %.1.i, %__migrate_enable.exit.i ], [ %i.bj, %bb.i ], [ %2, %tmigr_get_hierarchy.exit.thread.i ]
+tmigr_add_cpu.exit.thread:                        ; preds = %bb.i, %__migrate_enable.exit.i
+  %.0.i.ph = phi i32 [ %.1.i, %__migrate_enable.exit.i ], [ %i.bj, %bb.i ]
   tail call void @mutex_unlock(ptr noundef @tmigr_mutex) #15
   br label %bb.ad
 
-bb.ad:                                            ; preds = %tmigr_add_cpu.exit.thread, %__migrate_enable.exit.thread.i, %bb.a
-  %.0 = phi i32 [ %.0.i.ph, %tmigr_add_cpu.exit.thread ], [ 0, %bb.a ], [ %., %__migrate_enable.exit.thread.i ]
+tmigr_add_cpu.exit:                               ; preds = %__tmigr_get_hierarchy.exit.thread.i.i, %bb.f, %tmigr_get_hierarchy.exit.i
+  %.028.i47.i = phi ptr [ %.028.i.i, %tmigr_get_hierarchy.exit.i ], [ inttoptr (i64 -12 to ptr), %bb.f ], [ inttoptr (i64 -12 to ptr), %__tmigr_get_hierarchy.exit.thread.i.i ]
+  %1 = ptrtoint ptr %.028.i47.i to i64
+  %2 = trunc i64 %1 to i32                        ; 3 uses
+  tail call void @mutex_unlock(ptr noundef @tmigr_mutex) #15
+  %3 = icmp slt i32 %2, 0
+  br i1 %3, label %bb.ad, label %4
+
+4:                                                ; preds = %__migrate_enable.exit.thread.i, %tmigr_add_cpu.exit
+  %.0.i22 = phi i32 [ %.249.i, %__migrate_enable.exit.thread.i ], [ %2, %tmigr_add_cpu.exit ]
+  %5 = getelementptr i8, ptr %i.e, i64 16
+  %6 = load i8, ptr %5, align 8
+  %7 = icmp eq i8 %6, 0
+  %. = select i1 %7, i32 -22, i32 %.0.i22
+  br label %bb.ad
+
+bb.ad:                                            ; preds = %tmigr_add_cpu.exit.thread, %4, %tmigr_add_cpu.exit, %bb.a
+  %.0 = phi i32 [ %2, %tmigr_add_cpu.exit ], [ 0, %bb.a ], [ %., %4 ], [ %.0.i.ph, %tmigr_add_cpu.exit.thread ]
   ret i32 %.0
 }
 
@@ -722,7 +728,7 @@ tmigr_get_group.exit:                             ; preds = %.split.us.i, %bb.j,
 tmigr_get_group.exit.thread:                      ; preds = %.thread.i, %tmigr_get_group.exit
   %.0.i155 = phi ptr [ %.0.i, %tmigr_get_group.exit ], [ inttoptr (i64 -12 to ptr), %.thread.i ]
   %i.bi = ptrtoint ptr %.0.i155 to i64
-  %i.bj = trunc nsw i64 %i.bi to i32
+  %i.bj = trunc i64 %i.bi to i32
   %i.bk = add i32 %.0109170, -1
   br label %.loopexit
 

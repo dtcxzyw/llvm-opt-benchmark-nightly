@@ -202,12 +202,12 @@ bb.b:                                             ; preds = %bb.a
 
 bb.c:                                             ; preds = %bb.b
   %i.h = getelementptr inbounds nuw i8, ptr %0, i64 24
-  %i.i = load i32, ptr %i.h, align 4, !range !10, !alias.scope !153, !noundef !4
+  %i.i = load i32, ptr %i.h, align 4, !range !10, !alias.scope !153, !noundef !4 ; 2 uses
   %i.j = trunc nuw nsw i32 %i.i to i8
-  %i.k = load i32, ptr %0, align 4, !range !10, !alias.scope !154, !noundef !4
+  %i.k = load i32, ptr %0, align 4, !range !10, !alias.scope !154, !noundef !4 ; 2 uses
   %i.l = trunc nuw nsw i32 %i.k to i8
-  %i.m = sub nsw i8 %i.j, %i.l                    ; 2 uses
-  %i.n = icmp eq i8 %i.m, 0
+  %i.m = sub nsw i8 %i.j, %i.l
+  %i.n = icmp eq i32 %i.i, %i.k
   br i1 %i.n, label %.sink.split.i.i.i, label %bb.d
 
 .sink.split.i.i.i:                                ; preds = %bb.c
@@ -219,7 +219,7 @@ bb.c:                                             ; preds = %bb.b
   br label %bb.d
 
 bb.d:                                             ; preds = %.sink.split.i.i.i, %bb.c
-  %.sroa.0.0.i.i.i = phi i8 [ %i.m, %bb.c ], [ %i.s, %.sink.split.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i.i = phi i8 [ %i.s, %.sink.split.i.i.i ], [ %i.m, %bb.c ] ; 2 uses
   %i.t = icmp eq i8 %.sroa.0.0.i.i.i, 0
   br i1 %i.t, label %bb.e, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit
 
@@ -273,12 +273,12 @@ _RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def2
   br i1 %i.ao, label %bb.g, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit7
 
 bb.g:                                             ; preds = %.lr.ph
-  %i.ap = load i32, ptr %i.ah, align 4, !range !10, !alias.scope !161, !noundef !4
+  %i.ap = load i32, ptr %i.ah, align 4, !range !10, !alias.scope !161, !noundef !4 ; 2 uses
   %i.aq = trunc nuw nsw i32 %i.ap to i8
-  %i.ar = load i32, ptr %i.ak, align 4, !range !10, !alias.scope !162, !noundef !4
+  %i.ar = load i32, ptr %i.ak, align 4, !range !10, !alias.scope !162, !noundef !4 ; 2 uses
   %i.as = trunc nuw nsw i32 %i.ar to i8
-  %i.at = sub nsw i8 %i.aq, %i.as                 ; 2 uses
-  %i.au = icmp eq i8 %i.at, 0
+  %i.at = sub nsw i8 %i.aq, %i.as
+  %i.au = icmp eq i32 %i.ap, %i.ar
   br i1 %i.au, label %.sink.split.i.i.i5, label %bb.h
 
 .sink.split.i.i.i5:                               ; preds = %bb.g
@@ -290,7 +290,7 @@ bb.g:                                             ; preds = %.lr.ph
   br label %bb.h
 
 bb.h:                                             ; preds = %.sink.split.i.i.i5, %bb.g
-  %.sroa.0.0.i.i.i4 = phi i8 [ %i.at, %bb.g ], [ %i.az, %.sink.split.i.i.i5 ] ; 2 uses
+  %.sroa.0.0.i.i.i4 = phi i8 [ %i.az, %.sink.split.i.i.i5 ], [ %i.at, %bb.g ] ; 2 uses
   %i.ba = icmp eq i8 %.sroa.0.0.i.i.i4, 0
   br i1 %i.ba, label %bb.i, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit7
 
@@ -342,12 +342,12 @@ bb.k:                                             ; preds = %_RNCINvMNtCs4NRVxsY
   br i1 %i.bw, label %bb.l, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit12
 
 bb.l:                                             ; preds = %.lr.ph22
-  %i.bx = load i32, ptr %i.bp, align 4, !range !10, !alias.scope !169, !noundef !4
+  %i.bx = load i32, ptr %i.bp, align 4, !range !10, !alias.scope !169, !noundef !4 ; 2 uses
   %i.by = trunc nuw nsw i32 %i.bx to i8
-  %i.bz = load i32, ptr %i.bs, align 4, !range !10, !alias.scope !170, !noundef !4
+  %i.bz = load i32, ptr %i.bs, align 4, !range !10, !alias.scope !170, !noundef !4 ; 2 uses
   %i.ca = trunc nuw nsw i32 %i.bz to i8
-  %i.cb = sub nsw i8 %i.by, %i.ca                 ; 2 uses
-  %i.cc = icmp eq i8 %i.cb, 0
+  %i.cb = sub nsw i8 %i.by, %i.ca
+  %i.cc = icmp eq i32 %i.bx, %i.bz
   br i1 %i.cc, label %.sink.split.i.i.i10, label %bb.m
 
 .sink.split.i.i.i10:                              ; preds = %bb.l
@@ -359,7 +359,7 @@ bb.l:                                             ; preds = %.lr.ph22
   br label %bb.m
 
 bb.m:                                             ; preds = %.sink.split.i.i.i10, %bb.l
-  %.sroa.0.0.i.i.i9 = phi i8 [ %i.cb, %bb.l ], [ %i.ch, %.sink.split.i.i.i10 ] ; 2 uses
+  %.sroa.0.0.i.i.i9 = phi i8 [ %i.ch, %.sink.split.i.i.i10 ], [ %i.cb, %bb.l ] ; 2 uses
   %i.ci = icmp eq i8 %.sroa.0.0.i.i.i9, 0
   br i1 %i.ci, label %bb.n, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit12
 
@@ -762,12 +762,12 @@ bb.c:                                             ; preds = %bb.a, %bb.b
   br i1 %i.s, label %bb.d, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit
 
 bb.d:                                             ; preds = %bb.c
-  %i.t = load i32, ptr %.sroa.0.0, align 4, !range !10, !alias.scope !401, !noundef !4
+  %i.t = load i32, ptr %.sroa.0.0, align 4, !range !10, !alias.scope !401, !noundef !4 ; 2 uses
   %i.u = trunc nuw nsw i32 %i.t to i8
-  %i.v = load i32, ptr %.sroa.04.0, align 4, !range !10, !alias.scope !402, !noundef !4
+  %i.v = load i32, ptr %.sroa.04.0, align 4, !range !10, !alias.scope !402, !noundef !4 ; 2 uses
   %i.w = trunc nuw nsw i32 %i.v to i8
-  %i.x = sub nsw i8 %i.u, %i.w                    ; 2 uses
-  %i.y = icmp eq i8 %i.x, 0
+  %i.x = sub nsw i8 %i.u, %i.w
+  %i.y = icmp eq i32 %i.t, %i.v
   br i1 %i.y, label %.sink.split.i.i.i, label %bb.e
 
 .sink.split.i.i.i:                                ; preds = %bb.d
@@ -779,7 +779,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.sink.split.i.i.i, %bb.d
-  %.sroa.0.0.i.i.i = phi i8 [ %i.x, %bb.d ], [ %i.ad, %.sink.split.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i.i = phi i8 [ %i.ad, %.sink.split.i.i.i ], [ %i.x, %bb.d ] ; 2 uses
   %i.ae = icmp eq i8 %.sroa.0.0.i.i.i, 0
   br i1 %i.ae, label %bb.f, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit
 
@@ -816,12 +816,12 @@ _RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def2
   br i1 %i.au, label %bb.h, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit16
 
 bb.h:                                             ; preds = %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit
-  %i.av = load i32, ptr %.sroa.0.0, align 4, !range !10, !alias.scope !410, !noundef !4
+  %i.av = load i32, ptr %.sroa.0.0, align 4, !range !10, !alias.scope !410, !noundef !4 ; 2 uses
   %i.aw = trunc nuw nsw i32 %i.av to i8
-  %i.ax = load i32, ptr %.sroa.08.0, align 4, !range !10, !alias.scope !409, !noundef !4
+  %i.ax = load i32, ptr %.sroa.08.0, align 4, !range !10, !alias.scope !409, !noundef !4 ; 2 uses
   %i.ay = trunc nuw nsw i32 %i.ax to i8
-  %i.az = sub nsw i8 %i.aw, %i.ay                 ; 2 uses
-  %i.ba = icmp eq i8 %i.az, 0
+  %i.az = sub nsw i8 %i.aw, %i.ay
+  %i.ba = icmp eq i32 %i.av, %i.ax
   br i1 %i.ba, label %.sink.split.i.i.i14, label %bb.i
 
 .sink.split.i.i.i14:                              ; preds = %bb.h
@@ -833,7 +833,7 @@ bb.h:                                             ; preds = %_RNCINvMNtCs4NRVxsY
   br label %bb.i
 
 bb.i:                                             ; preds = %.sink.split.i.i.i14, %bb.h
-  %.sroa.0.0.i.i.i13 = phi i8 [ %i.az, %bb.h ], [ %i.bf, %.sink.split.i.i.i14 ] ; 2 uses
+  %.sroa.0.0.i.i.i13 = phi i8 [ %i.bf, %.sink.split.i.i.i14 ], [ %i.az, %bb.h ] ; 2 uses
   %i.bg = icmp eq i8 %.sroa.0.0.i.i.i13, 0
   br i1 %i.bg, label %bb.j, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit16
 
@@ -872,12 +872,12 @@ bb.l:                                             ; preds = %_RNCINvMNtCs4NRVxsY
   br i1 %i.bv, label %bb.m, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit21
 
 bb.m:                                             ; preds = %bb.l
-  %i.bw = load i32, ptr %.sroa.04.0, align 4, !range !10, !alias.scope !417, !noundef !4
+  %i.bw = load i32, ptr %.sroa.04.0, align 4, !range !10, !alias.scope !417, !noundef !4 ; 2 uses
   %i.bx = trunc nuw nsw i32 %i.bw to i8
-  %i.by = load i32, ptr %.sroa.08.0, align 4, !range !10, !alias.scope !418, !noundef !4
+  %i.by = load i32, ptr %.sroa.08.0, align 4, !range !10, !alias.scope !418, !noundef !4 ; 2 uses
   %i.bz = trunc nuw nsw i32 %i.by to i8
-  %i.ca = sub nsw i8 %i.bx, %i.bz                 ; 2 uses
-  %i.cb = icmp eq i8 %i.ca, 0
+  %i.ca = sub nsw i8 %i.bx, %i.bz
+  %i.cb = icmp eq i32 %i.bw, %i.by
   br i1 %i.cb, label %.sink.split.i.i.i19, label %bb.n
 
 .sink.split.i.i.i19:                              ; preds = %bb.m
@@ -889,7 +889,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %.sink.split.i.i.i19, %bb.m
-  %.sroa.0.0.i.i.i18 = phi i8 [ %i.ca, %bb.m ], [ %i.cg, %.sink.split.i.i.i19 ] ; 2 uses
+  %.sroa.0.0.i.i.i18 = phi i8 [ %i.cg, %.sink.split.i.i.i19 ], [ %i.ca, %bb.m ] ; 2 uses
   %i.ch = icmp eq i8 %.sroa.0.0.i.i.i18, 0
   br i1 %i.ch, label %bb.o, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit21
 
@@ -1292,12 +1292,12 @@ bb.c:                                             ; preds = %.lr.ph157
   br i1 %i.q, label %bb.d, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit.i
 
 bb.d:                                             ; preds = %bb.c
-  %i.r = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1151, !noundef !4
+  %i.r = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1151, !noundef !4 ; 2 uses
   %i.s = trunc nuw nsw i32 %i.r to i8
-  %i.t = load i32, ptr %i.h, align 4, !range !10, !alias.scope !1152, !noundef !4
+  %i.t = load i32, ptr %i.h, align 4, !range !10, !alias.scope !1152, !noundef !4 ; 2 uses
   %i.u = trunc nuw nsw i32 %i.t to i8
-  %i.v = sub nsw i8 %i.s, %i.u                    ; 2 uses
-  %i.w = icmp eq i8 %i.v, 0
+  %i.v = sub nsw i8 %i.s, %i.u
+  %i.w = icmp eq i32 %i.r, %i.t
   br i1 %i.w, label %.sink.split.i.i.i.i, label %bb.e
 
 .sink.split.i.i.i.i:                              ; preds = %bb.d
@@ -1309,7 +1309,7 @@ bb.d:                                             ; preds = %bb.c
   br label %bb.e
 
 bb.e:                                             ; preds = %.sink.split.i.i.i.i, %bb.d
-  %.sroa.0.0.i.i.i.i = phi i8 [ %i.v, %bb.d ], [ %i.ab, %.sink.split.i.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i.i.i = phi i8 [ %i.ab, %.sink.split.i.i.i.i ], [ %i.v, %bb.d ] ; 2 uses
   %i.ac = icmp eq i8 %.sroa.0.0.i.i.i.i, 0
   br i1 %i.ac, label %bb.f, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit.i
 
@@ -1346,12 +1346,12 @@ _RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def2
   br i1 %i.as, label %bb.h, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit7.i
 
 bb.h:                                             ; preds = %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit.i
-  %i.at = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1160, !noundef !4
+  %i.at = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1160, !noundef !4 ; 2 uses
   %i.au = trunc nuw nsw i32 %i.at to i8
-  %i.av = load i32, ptr %i.i, align 4, !range !10, !alias.scope !1159, !noundef !4
+  %i.av = load i32, ptr %i.i, align 4, !range !10, !alias.scope !1159, !noundef !4 ; 2 uses
   %i.aw = trunc nuw nsw i32 %i.av to i8
-  %i.ax = sub nsw i8 %i.au, %i.aw                 ; 2 uses
-  %i.ay = icmp eq i8 %i.ax, 0
+  %i.ax = sub nsw i8 %i.au, %i.aw
+  %i.ay = icmp eq i32 %i.at, %i.av
   br i1 %i.ay, label %.sink.split.i.i.i5.i, label %bb.i
 
 .sink.split.i.i.i5.i:                             ; preds = %bb.h
@@ -1363,7 +1363,7 @@ bb.h:                                             ; preds = %_RNCINvMNtCs4NRVxsY
   br label %bb.i
 
 bb.i:                                             ; preds = %.sink.split.i.i.i5.i, %bb.h
-  %.sroa.0.0.i.i.i4.i = phi i8 [ %i.ax, %bb.h ], [ %i.bd, %.sink.split.i.i.i5.i ] ; 2 uses
+  %.sroa.0.0.i.i.i4.i = phi i8 [ %i.bd, %.sink.split.i.i.i5.i ], [ %i.ax, %bb.h ] ; 2 uses
   %i.be = icmp eq i8 %.sroa.0.0.i.i.i4.i, 0
   br i1 %i.be, label %bb.j, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit7.i
 
@@ -1402,12 +1402,12 @@ bb.l:                                             ; preds = %_RNCINvMNtCs4NRVxsY
   br i1 %i.bt, label %bb.m, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit12.i
 
 bb.m:                                             ; preds = %bb.l
-  %i.bu = load i32, ptr %i.h, align 4, !range !10, !alias.scope !1167, !noundef !4
+  %i.bu = load i32, ptr %i.h, align 4, !range !10, !alias.scope !1167, !noundef !4 ; 2 uses
   %i.bv = trunc nuw nsw i32 %i.bu to i8
-  %i.bw = load i32, ptr %i.i, align 4, !range !10, !alias.scope !1168, !noundef !4
+  %i.bw = load i32, ptr %i.i, align 4, !range !10, !alias.scope !1168, !noundef !4 ; 2 uses
   %i.bx = trunc nuw nsw i32 %i.bw to i8
-  %i.by = sub nsw i8 %i.bv, %i.bx                 ; 2 uses
-  %i.bz = icmp eq i8 %i.by, 0
+  %i.by = sub nsw i8 %i.bv, %i.bx
+  %i.bz = icmp eq i32 %i.bu, %i.bw
   br i1 %i.bz, label %.sink.split.i.i.i10.i, label %bb.n
 
 .sink.split.i.i.i10.i:                            ; preds = %bb.m
@@ -1419,7 +1419,7 @@ bb.m:                                             ; preds = %bb.l
   br label %bb.n
 
 bb.n:                                             ; preds = %.sink.split.i.i.i10.i, %bb.m
-  %.sroa.0.0.i.i.i9.i = phi i8 [ %i.by, %bb.m ], [ %i.ce, %.sink.split.i.i.i10.i ] ; 2 uses
+  %.sroa.0.0.i.i.i9.i = phi i8 [ %i.ce, %.sink.split.i.i.i10.i ], [ %i.by, %bb.m ] ; 2 uses
   %i.cf = icmp eq i8 %.sroa.0.0.i.i.i9.i, 0
   br i1 %i.cf, label %bb.o, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit12.i
 
@@ -1474,7 +1474,7 @@ bb.q:                                             ; preds = %.lr.ph._crit_edge, 
   %.sroa.11.037.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 48
   %.phi.trans.insert.i.i = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 8
   %.pre.i.i = load i32, ptr %.phi.trans.insert.i.i, align 4, !range !6, !alias.scope !1173, !noalias !4 ; 4 uses
-  %.pre51.i.i = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1173
+  %.pre51.i.i = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1173 ; 3 uses
   %i.da = trunc nuw nsw i32 %.pre51.i.i to i8     ; 2 uses
   %i.db = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 4
   %i.dc = load i32, ptr %i.db, align 4, !range !6, !alias.scope !1173 ; 2 uses
@@ -1498,10 +1498,10 @@ bb.q:                                             ; preds = %.lr.ph._crit_edge, 
   br i1 %i.dk, label %bb.r, label %bb.v
 
 bb.r:                                             ; preds = %.preheader.i.i
-  %i.dl = load i32, ptr %.sroa.01.0.i.i, align 4, !range !10, !alias.scope !1174, !noalias !1175, !noundef !4
+  %i.dl = load i32, ptr %.sroa.01.0.i.i, align 4, !range !10, !alias.scope !1174, !noalias !1175, !noundef !4 ; 2 uses
   %i.dm = trunc nuw nsw i32 %i.dl to i8
-  %i.dn = sub nsw i8 %i.dm, %i.da                 ; 2 uses
-  %i.do = icmp eq i8 %i.dn, 0
+  %i.dn = sub nsw i8 %i.dm, %i.da
+  %i.do = icmp eq i32 %i.dl, %.pre51.i.i
   br i1 %i.do, label %.sink.split.i.i.i.i.i.i, label %bb.s
 
 .sink.split.i.i.i.i.i.i:                          ; preds = %bb.r
@@ -1512,7 +1512,7 @@ bb.r:                                             ; preds = %.preheader.i.i
   br label %bb.s
 
 bb.s:                                             ; preds = %.sink.split.i.i.i.i.i.i, %bb.r
-  %.sroa.0.0.i.i.i.i.i.i = phi i8 [ %i.dn, %bb.r ], [ %i.dq, %.sink.split.i.i.i.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i.i.i.i.i = phi i8 [ %i.dq, %.sink.split.i.i.i.i.i.i ], [ %i.dn, %bb.r ] ; 2 uses
   %i.dr = icmp eq i8 %.sroa.0.0.i.i.i.i.i.i, 0
   br i1 %i.dr, label %bb.t, label %bb.v
 
@@ -1553,10 +1553,10 @@ bb.w:                                             ; preds = %_RNCINvNtNtNtNtCs4N
   br i1 %i.ee, label %bb.x, label %_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB3O_9FrozenMapB1A_B2C_E12from_entries0E0E0B1E_.exit13.i.i
 
 bb.x:                                             ; preds = %bb.w
-  %i.ef = load i32, ptr %.sroa.11.040.i.i, align 4, !range !10, !alias.scope !1178, !noalias !1179, !noundef !4
+  %i.ef = load i32, ptr %.sroa.11.040.i.i, align 4, !range !10, !alias.scope !1178, !noalias !1179, !noundef !4 ; 2 uses
   %i.eg = trunc nuw nsw i32 %i.ef to i8
-  %i.eh = sub nsw i8 %i.eg, %i.da                 ; 2 uses
-  %i.ei = icmp eq i8 %i.eh, 0
+  %i.eh = sub nsw i8 %i.eg, %i.da
+  %i.ei = icmp eq i32 %i.ef, %.pre51.i.i
   br i1 %i.ei, label %.sink.split.i.i.i.i11.i.i, label %bb.y
 
 .sink.split.i.i.i.i11.i.i:                        ; preds = %bb.x
@@ -1566,7 +1566,7 @@ bb.x:                                             ; preds = %bb.w
   br label %bb.y
 
 bb.y:                                             ; preds = %.sink.split.i.i.i.i11.i.i, %bb.x
-  %.sroa.0.0.i.i.i.i10.i.i = phi i8 [ %i.eh, %bb.x ], [ %i.el, %.sink.split.i.i.i.i11.i.i ] ; 2 uses
+  %.sroa.0.0.i.i.i.i10.i.i = phi i8 [ %i.el, %.sink.split.i.i.i.i11.i.i ], [ %i.eh, %bb.x ] ; 2 uses
   %i.em = icmp eq i8 %.sroa.0.0.i.i.i.i10.i.i, 0
   br i1 %i.em, label %bb.z, label %_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB3O_9FrozenMapB1A_B2C_E12from_entries0E0E0B1E_.exit13.i.i
 
@@ -1630,12 +1630,12 @@ bb.ac:                                            ; preds = %_RINvNtNtNtNtCs4NRV
   br i1 %i.fj, label %bb.ad, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit
 
 bb.ad:                                            ; preds = %bb.ac
-  %i.fk = load i32, ptr %.sroa.023.093154, align 4, !range !10, !alias.scope !1186, !noundef !4
+  %i.fk = load i32, ptr %.sroa.023.093154, align 4, !range !10, !alias.scope !1186, !noundef !4 ; 2 uses
   %i.fl = trunc nuw nsw i32 %i.fk to i8
-  %i.fm = load i32, ptr %i.fd, align 4, !range !10, !alias.scope !1187, !noundef !4
+  %i.fm = load i32, ptr %i.fd, align 4, !range !10, !alias.scope !1187, !noundef !4 ; 2 uses
   %i.fn = trunc nuw nsw i32 %i.fm to i8
-  %i.fo = sub nsw i8 %i.fl, %i.fn                 ; 2 uses
-  %i.fp = icmp eq i8 %i.fo, 0
+  %i.fo = sub nsw i8 %i.fl, %i.fn
+  %i.fp = icmp eq i32 %i.fk, %i.fm
   br i1 %i.fp, label %.sink.split.i.i.i, label %bb.ae
 
 .sink.split.i.i.i:                                ; preds = %bb.ad
@@ -1647,7 +1647,7 @@ bb.ad:                                            ; preds = %bb.ac
   br label %bb.ae
 
 bb.ae:                                            ; preds = %.sink.split.i.i.i, %bb.ad
-  %.sroa.0.0.i.i.i = phi i8 [ %i.fo, %bb.ad ], [ %i.fu, %.sink.split.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i.i = phi i8 [ %i.fu, %.sink.split.i.i.i ], [ %i.fo, %bb.ad ] ; 2 uses
   %i.fv = icmp eq i8 %.sroa.0.0.i.i.i, 0
   br i1 %i.fv, label %bb.af, label %_RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtBA_25ScopedEnclosingSnapshotIdE16sort_unstable_byNCNvMs2_NtBC_6frozenINtB2x_9FrozenMapBy_B1A_E12from_entries0E0BC_.exit
 
@@ -1686,10 +1686,10 @@ _RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def2
   %.sroa.11.037.i.i42 = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 48
   %.phi.trans.insert.i.i43 = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 8
   %.pre.i.i44 = load i32, ptr %.phi.trans.insert.i.i43, align 4, !range !6, !alias.scope !1192, !noalias !4 ; 4 uses
-  %.pre51.i.i45 = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1192
+  %.pre51.i.i45 = load i32, ptr %.sroa.0.096152, align 4, !range !10, !alias.scope !1192 ; 3 uses
   %i.gl = trunc nuw nsw i32 %.pre51.i.i45 to i8   ; 2 uses
   %i.gm = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 4
-  %i.gn = load i32, ptr %i.gm, align 4, !range !6, !alias.scope !1192 ; 4 uses
+  %i.gn = load i32, ptr %i.gm, align 4, !range !6, !alias.scope !1192 ; 2 uses
   %i.go = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 12
   %i.gp = load i32, ptr %i.go, align 4, !range !6, !alias.scope !1192 ; 4 uses
   %i.gq = getelementptr inbounds nuw i8, ptr %.sroa.0.096152, i64 16
@@ -1710,21 +1710,25 @@ _RNCINvMNtCs4NRVxsYgnAr_4core5sliceSTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def2
   br i1 %i.gv, label %bb.ah, label %.thread.i.i
 
 bb.ah:                                            ; preds = %.preheader.i.i50
-  %i.gw = load i32, ptr %.sroa.01.0.i.i54, align 4, !range !10, !alias.scope !1193, !noalias !1194, !noundef !4
+  %i.gw = load i32, ptr %.sroa.01.0.i.i54, align 4, !range !10, !alias.scope !1193, !noalias !1194, !noundef !4 ; 2 uses
   %i.gx = trunc nuw nsw i32 %i.gw to i8
-  %i.gy = sub nsw i8 %i.gl, %i.gx                 ; 2 uses
-  %i.gz = icmp eq i8 %i.gy, 0
-  br i1 %i.gz, label %bb.ai, label %.thread.i.i
+  %i.gy = sub nsw i8 %i.gl, %i.gx
+  %i.gz = icmp eq i32 %.pre51.i.i45, %i.gw
+  br i1 %i.gz, label %bb.ai, label %5
 
 bb.ai:                                            ; preds = %bb.ah
   %.sroa.01.0.sroa.sel32.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i59.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %i.gs, ptr %i.a, ptr %.sroa.11.1.i.i52
   %.sroa.01.0.sroa.sel32.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i59.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %.sroa.01.0.sroa.sel32.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i59.sroa.sel.v.sroa.sel.v.sroa.sel.v, i64 4
-  %i.ha = load i32, ptr %.sroa.01.0.sroa.sel32.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i59.sroa.sel.v.sroa.sel.v.sroa.sel, align 4, !range !6, !alias.scope !1193, !noalias !1194, !noundef !4 ; 2 uses
+  %i.ha = load i32, ptr %.sroa.01.0.sroa.sel32.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i59.sroa.sel.v.sroa.sel.v.sroa.sel, align 4, !range !6, !alias.scope !1193, !noalias !1194, !noundef !4
   %i.hb = tail call i8 @llvm.ucmp.i8.i32(i32 %i.gn, i32 %i.ha)
-  %5 = icmp eq i32 %i.gn, %i.ha
-  br i1 %5, label %bb.aj, label %.thread.i.i
+  br label %5
 
-bb.aj:                                            ; preds = %bb.ai
+5:                                                ; preds = %bb.ai, %bb.ah
+  %.sroa.0.0.i.i.i.i.i.i.i = phi i8 [ %i.hb, %bb.ai ], [ %i.gy, %bb.ah ] ; 2 uses
+  %6 = icmp eq i8 %.sroa.0.0.i.i.i.i.i.i.i, 0
+  br i1 %6, label %bb.aj, label %.thread.i.i
+
+bb.aj:                                            ; preds = %5
   %.sroa.01.0.sroa.sel26.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i61.sroa.sel.v.sroa.sel.v.sroa.sel.v = select i1 %i.gs, ptr %i.a, ptr %.sroa.11.1.i.i52
   %.sroa.01.0.sroa.sel26.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i61.sroa.sel.v.sroa.sel.v.sroa.sel = getelementptr inbounds nuw i8, ptr %.sroa.01.0.sroa.sel26.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i61.sroa.sel.v.sroa.sel.v.sroa.sel.v, i64 12
   %i.hc = load i32, ptr %.sroa.01.0.sroa.sel26.v.sroa.sel.v.i.sroa.sel.v.sroa.sel.v.i61.sroa.sel.v.sroa.sel.v.sroa.sel, align 4, !range !6, !alias.scope !1193, !noalias !1194, !noundef !4 ; 2 uses
@@ -1739,8 +1743,8 @@ bb.ak:                                            ; preds = %bb.aj
   %i.hg = sub nsw i8 %i.gr, %i.hf
   br label %.thread.i.i
 
-.thread.i.i:                                      ; preds = %bb.ak, %bb.aj, %bb.ai, %bb.ah, %.preheader.i.i50
-  %.sroa.0.1.i.i.i.i.i.i.i = phi i8 [ %i.hg, %bb.ak ], [ %i.hd, %bb.aj ], [ %i.hb, %bb.ai ], [ %i.gu, %.preheader.i.i50 ], [ %i.gy, %bb.ah ]
+.thread.i.i:                                      ; preds = %bb.ak, %bb.aj, %5, %.preheader.i.i50
+  %.sroa.0.1.i.i.i.i.i.i.i = phi i8 [ %i.hg, %bb.ak ], [ %i.hd, %bb.aj ], [ %.sroa.0.0.i.i.i.i.i.i.i, %5 ], [ %i.gu, %.preheader.i.i50 ]
   %i.hh = icmp ne i8 %.sroa.0.1.i.i.i.i.i.i.i, -1
   %i.hi = getelementptr inbounds nuw [24 x i8], ptr %i.gi, i64 %.sroa.19.1.i.i51 ; 2 uses
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(24) %.sroa.014.1.i.i53, ptr noundef nonnull align 4 dereferenceable(24) %i.hi, i64 24, i1 false), !alias.scope !1195, !noalias !1196
@@ -1761,20 +1765,24 @@ bb.al:                                            ; preds = %_RNCINvNtNtNtNtCs4N
   br i1 %i.ho, label %bb.am, label %_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvB4_9quicksortB1z_NCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB4a_9FrozenMapB1A_B2C_E12from_entries0E0E0E0B1E_.exit13.i.i
 
 bb.am:                                            ; preds = %bb.al
-  %i.hp = load i32, ptr %.sroa.11.040.i.i46, align 4, !range !10, !alias.scope !1197, !noalias !1198, !noundef !4
+  %i.hp = load i32, ptr %.sroa.11.040.i.i46, align 4, !range !10, !alias.scope !1197, !noalias !1198, !noundef !4 ; 2 uses
   %i.hq = trunc nuw nsw i32 %i.hp to i8
-  %i.hr = sub nsw i8 %i.gl, %i.hq                 ; 2 uses
-  %i.hs = icmp eq i8 %i.hr, 0
-  br i1 %i.hs, label %bb.an, label %_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvB4_9quicksortB1z_NCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB4a_9FrozenMapB1A_B2C_E12from_entries0E0E0E0B1E_.exit13.i.i
+  %i.hr = sub nsw i8 %i.gl, %i.hq
+  %i.hs = icmp eq i32 %.pre51.i.i45, %i.hp
+  br i1 %i.hs, label %bb.an, label %7
 
 bb.an:                                            ; preds = %bb.am
   %i.ht = getelementptr inbounds nuw i8, ptr %.sroa.014.039.i.i47, i64 28
-  %i.hu = load i32, ptr %i.ht, align 4, !range !6, !alias.scope !1197, !noalias !1198, !noundef !4 ; 2 uses
+  %i.hu = load i32, ptr %i.ht, align 4, !range !6, !alias.scope !1197, !noalias !1198, !noundef !4
   %i.hv = tail call i8 @llvm.ucmp.i8.i32(i32 %i.gn, i32 %i.hu)
-  %6 = icmp eq i32 %i.gn, %i.hu
-  br i1 %6, label %bb.ao, label %_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvB4_9quicksortB1z_NCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB4a_9FrozenMapB1A_B2C_E12from_entries0E0E0E0B1E_.exit13.i.i
+  br label %7
 
-bb.ao:                                            ; preds = %bb.an
+7:                                                ; preds = %bb.an, %bb.am
+  %.sroa.0.0.i.i.i.i.i10.i.i = phi i8 [ %i.hv, %bb.an ], [ %i.hr, %bb.am ] ; 2 uses
+  %8 = icmp eq i8 %.sroa.0.0.i.i.i.i.i10.i.i, 0
+  br i1 %8, label %bb.ao, label %_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvB4_9quicksortB1z_NCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB4a_9FrozenMapB1A_B2C_E12from_entries0E0E0E0B1E_.exit13.i.i
+
+bb.ao:                                            ; preds = %7
   %i.hw = getelementptr inbounds nuw i8, ptr %.sroa.014.039.i.i47, i64 36
   %i.hx = load i32, ptr %i.hw, align 4, !range !6, !alias.scope !1197, !noalias !1198, !noundef !4 ; 2 uses
   %i.hy = tail call i8 @llvm.ucmp.i8.i32(i32 %i.gp, i32 %i.hx)
@@ -1787,8 +1795,8 @@ bb.ap:                                            ; preds = %bb.ao
   %i.ic = sub nsw i8 %i.gr, %i.ib
   br label %_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvB4_9quicksortB1z_NCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB4a_9FrozenMapB1A_B2C_E12from_entries0E0E0E0B1E_.exit13.i.i
 
-_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvB4_9quicksortB1z_NCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB4a_9FrozenMapB1A_B2C_E12from_entries0E0E0E0B1E_.exit13.i.i: ; preds = %bb.ap, %bb.ao, %bb.an, %bb.am, %bb.al
-  %.sroa.0.1.i.i.i.i.i9.i.i = phi i8 [ %i.ic, %bb.ap ], [ %i.hy, %bb.ao ], [ %i.hv, %bb.an ], [ %i.hn, %bb.al ], [ %i.hr, %bb.am ]
+_RNCINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort34partition_lomuto_branchless_cyclicTNtNtCs2O29vuvTAEJ_14ty_python_core7use_def20EnclosingSnapshotKeyNtB1C_25ScopedEnclosingSnapshotIdENCINvB4_9quicksortB1z_NCINvMBa_SB1z_16sort_unstable_byNCNvMs2_NtB1E_6frozenINtB4a_9FrozenMapB1A_B2C_E12from_entries0E0E0E0B1E_.exit13.i.i: ; preds = %bb.ap, %bb.ao, %7, %bb.al
+  %.sroa.0.1.i.i.i.i.i9.i.i = phi i8 [ %i.ic, %bb.ap ], [ %i.hy, %bb.ao ], [ %.sroa.0.0.i.i.i.i.i10.i.i, %7 ], [ %i.hn, %bb.al ]
   %i.id = icmp ne i8 %.sroa.0.1.i.i.i.i.i9.i.i, -1
   %i.ie = getelementptr inbounds nuw [24 x i8], ptr %i.gi, i64 %.sroa.19.038.i.i48 ; 2 uses
   tail call void @llvm.memmove.p0.p0.i64(ptr noundef nonnull align 4 dereferenceable(24) %.sroa.014.039.i.i47, ptr noundef nonnull align 4 dereferenceable(24) %i.ie, i64 24, i1 false), !alias.scope !1195, !noalias !1198
@@ -2191,7 +2199,7 @@ bb.a:
 .lr.ph.i:                                         ; preds = %bb.a
   %i.d = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.e = load i32, ptr %i.d, align 4, !range !6, !alias.scope !2048, !noalias !2049, !noundef !4 ; 3 uses
-  %i.f = load i32, ptr %1, align 4, !range !10, !alias.scope !2045
+  %i.f = load i32, ptr %1, align 4, !range !10, !alias.scope !2045 ; 2 uses
   %i.g = trunc nuw nsw i32 %i.f to i8
   %i.h = getelementptr inbounds nuw i8, ptr %1, i64 4
   %i.i = load i32, ptr %i.h, align 4, !range !6, !alias.scope !2045
@@ -2215,12 +2223,12 @@ bb.a:
   br i1 %i.s, label %bb.b, label %_RNCNvMs2_NtCs2O29vuvTAEJ_14ty_python_core6frozenINtB7_9FrozenMapNtNtB9_7use_def20EnclosingSnapshotKeyNtB12_25ScopedEnclosingSnapshotIdE3get0B9_.exit.i
 
 bb.b:                                             ; preds = %._crit_edge.i
-  %i.t = load i32, ptr %i.o, align 4, !range !10, !alias.scope !2052, !noundef !4
+  %i.t = load i32, ptr %i.o, align 4, !range !10, !alias.scope !2052, !noundef !4 ; 2 uses
   %i.u = trunc nuw nsw i32 %i.t to i8
-  %i.v = load i32, ptr %1, align 4, !range !10, !alias.scope !2046, !noalias !2047, !noundef !4
+  %i.v = load i32, ptr %1, align 4, !range !10, !alias.scope !2046, !noalias !2047, !noundef !4 ; 2 uses
   %i.w = trunc nuw nsw i32 %i.v to i8
-  %i.x = sub nsw i8 %i.u, %i.w                    ; 2 uses
-  %i.y = icmp eq i8 %i.x, 0
+  %i.x = sub nsw i8 %i.u, %i.w
+  %i.y = icmp eq i32 %i.t, %i.v
   br i1 %i.y, label %.sink.split.i.i.i, label %bb.c
 
 .sink.split.i.i.i:                                ; preds = %bb.b
@@ -2232,7 +2240,7 @@ bb.b:                                             ; preds = %._crit_edge.i
   br label %bb.c
 
 bb.c:                                             ; preds = %.sink.split.i.i.i, %bb.b
-  %.sroa.0.0.i.i.i = phi i8 [ %i.x, %bb.b ], [ %i.ad, %.sink.split.i.i.i ] ; 2 uses
+  %.sroa.0.0.i.i.i = phi i8 [ %i.ad, %.sink.split.i.i.i ], [ %i.x, %bb.b ] ; 2 uses
   %i.ae = icmp eq i8 %.sroa.0.0.i.i.i, 0
   br i1 %i.ae, label %bb.d, label %_RNCNvMs2_NtCs2O29vuvTAEJ_14ty_python_core6frozenINtB7_9FrozenMapNtNtB9_7use_def20EnclosingSnapshotKeyNtB12_25ScopedEnclosingSnapshotIdE3get0B9_.exit.i
 
@@ -2276,10 +2284,10 @@ bb.f:                                             ; preds = %_RNCNvMs2_NtCs2O29v
   br i1 %i.ay, label %bb.g, label %_RNCNvMs2_NtCs2O29vuvTAEJ_14ty_python_core6frozenINtB7_9FrozenMapNtNtB9_7use_def20EnclosingSnapshotKeyNtB12_25ScopedEnclosingSnapshotIdE3get0B9_.exit19.i
 
 bb.g:                                             ; preds = %bb.f
-  %i.az = load i32, ptr %i.au, align 4, !range !10, !alias.scope !2055, !noundef !4
+  %i.az = load i32, ptr %i.au, align 4, !range !10, !alias.scope !2055, !noundef !4 ; 2 uses
   %i.ba = trunc nuw nsw i32 %i.az to i8
-  %i.bb = sub nsw i8 %i.ba, %i.g                  ; 2 uses
-  %i.bc = icmp eq i8 %i.bb, 0
+  %i.bb = sub nsw i8 %i.ba, %i.g
+  %i.bc = icmp eq i32 %i.az, %i.f
   br i1 %i.bc, label %.sink.split.i.i17.i, label %bb.h
 
 .sink.split.i.i17.i:                              ; preds = %bb.g
@@ -2289,7 +2297,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.h
 
 bb.h:                                             ; preds = %.sink.split.i.i17.i, %bb.g
-  %.sroa.0.0.i.i16.i = phi i8 [ %i.bb, %bb.g ], [ %i.bf, %.sink.split.i.i17.i ] ; 2 uses
+  %.sroa.0.0.i.i16.i = phi i8 [ %i.bf, %.sink.split.i.i17.i ], [ %i.bb, %bb.g ] ; 2 uses
   %i.bg = icmp eq i8 %.sroa.0.0.i.i16.i, 0
   br i1 %i.bg, label %bb.i, label %_RNCNvMs2_NtCs2O29vuvTAEJ_14ty_python_core6frozenINtB7_9FrozenMapNtNtB9_7use_def20EnclosingSnapshotKeyNtB12_25ScopedEnclosingSnapshotIdE3get0B9_.exit19.i
 

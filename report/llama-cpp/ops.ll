@@ -205,15 +205,12 @@ bb.br:                                            ; preds = %.critedge.i.i, %.lr
   %indvar = phi i64 [ %indvar.next, %.critedge.i.i ], [ 0, %.lr.ph830.i.i ] ; 2 uses
   %indvars.iv894.i.i = phi i64 [ %indvars.iv.next895.i.i, %.critedge.i.i ], [ %i.po, %.lr.ph830.i.i ] ; 5 uses
   %.0440826.i.i = phi i64 [ %i.bgj, %.critedge.i.i ], [ 0, %.lr.ph830.i.i ] ; 5 uses
-  %smin579 = tail call i64 @llvm.smin.i64(i64 %indvars.iv894.i.i, i64 64)
-  %2 = and i64 %smin579, 4294967295
-  %3 = add nsw i64 %2, -1
   %i.yo = mul i64 %i.ty, %indvar                  ; 2 uses
-  %smin372 = tail call i64 @llvm.smin.i64(i64 %indvars.iv894.i.i, i64 64)
-  %4 = and i64 %smin372, 4294967295               ; 2 uses
-  %i.yp = add nsw i64 %4, -1
+  %smin372 = tail call i64 @llvm.smax.i64(i64 %indvars.iv894.i.i, i64 1)
+  %smax372 = tail call i64 @llvm.smin.i64(i64 %smin372, i64 64) ; 2 uses
+  %i.yp = add nsw i64 %smax372, -1
   %i.yq = mul i64 %i.pq, %i.yp
-  %i.yr = shl nuw nsw i64 %4, 2
+  %i.yr = shl nuw nsw i64 %smax372, 2
   %scevgep376 = getelementptr i8, ptr %scevgep375, i64 %i.yr
   %smin = tail call i64 @llvm.smin.i64(i64 %indvars.iv894.i.i, i64 64)
   %i.ys = trunc i64 %smin to i32                  ; 2 uses
@@ -221,8 +218,9 @@ bb.br:                                            ; preds = %.critedge.i.i, %.lr
   %i.yt = sub i32 %smax343, %i.ys                 ; 5 uses
   %i.yu = zext i32 %i.yt to i64
   %i.yv = add nuw nsw i64 %i.yu, 1                ; 10 uses
-  %smin930.i.i = tail call i64 @llvm.smin.i64(i64 %indvars.iv894.i.i, i64 64) ; 3 uses
-  %i.yw = and i64 %smin930.i.i, 4294967295        ; 12 uses
+  %smin379.i = tail call i64 @llvm.smin.i64(i64 %indvars.iv894.i.i, i64 64) ; 2 uses
+  %smin930.i.i = tail call i64 @llvm.smax.i64(i64 %smin379.i, i64 1) ; 4 uses
+  %i.yw = and i64 %smin379.i, 4294967295          ; 10 uses
   %i.yx = sub nuw nsw i64 %i.po, %.0440826.i.i    ; 2 uses
   br i1 %.not511.i.i, label %.lr.ph812.i.i, label %.lr.ph796.i.i
 
@@ -242,8 +240,8 @@ bb.br:                                            ; preds = %.critedge.i.i, %.lr
   %invariant.gep801.i.i = getelementptr [2 x i8], ptr %invariant.gep799.i.i, i64 %.0440826.i.i
   %i.zi = icmp samesign ult i64 %i.yx, 64
   %xtraiter580 = and i64 %smin930.i.i, 3          ; 3 uses
-  %5 = icmp ult i64 %3, 3
-  %unroll_iter585 = and i64 %smin930.i.i, 4294967292
+  %2 = icmp slt i64 %indvars.iv894.i.i, 4
+  %unroll_iter585 = and i64 %smin930.i.i, 124
   %lcmp.mod582.not = icmp eq i64 %xtraiter580, 0
   %lcmp.mod584 = icmp ne i64 %xtraiter580, 0
   %min.iters.check413 = icmp ult i32 %i.yt, 7
@@ -269,7 +267,7 @@ bb.br:                                            ; preds = %.critedge.i.i, %.lr
   %gep.i.i = getelementptr i8, ptr %invariant.gep801.i.i, i64 %i.zn ; 5 uses
   %.idx979.i.i = shl nuw nsw i64 %indvars.iv902.i.i, 8
   %invariant.gep1029.i.i = getelementptr inbounds nuw i8, ptr %i.vs, i64 %.idx979.i.i ; 8 uses
-  br i1 %5, label %.epil.preheader578, label %.lr.ph790.i.i.new
+  br i1 %2, label %.epil.preheader578, label %.lr.ph790.i.i.new
 
 .preheader733.i.i.unr-lcssa:                      ; preds = %.lr.ph790.i.i.new
   br i1 %lcmp.mod582.not, label %.preheader733.i.i, label %.epil.preheader578
@@ -672,7 +670,7 @@ vec.epilog.middle.block410:                       ; preds = %vec.epilog.vector.b
 
 .loopexit.i.i:                                    ; preds = %.lr.ph805.i.i.prol.loopexit, %.lr.ph805.i.i, %.loopexit.i.i.loopexit.unr-lcssa, %.lr.ph809.i.i.epil, %middle.block392, %vec.epilog.middle.block410, %.preheader730.i.i, %.preheader731.i.i
   %indvars.iv.next910.i.i = add nuw nsw i64 %indvars.iv909.i.i, 1 ; 2 uses
-  %exitcond914.not.i.i = icmp eq i64 %indvars.iv.next910.i.i, %i.yw
+  %exitcond914.not.i.i = icmp eq i64 %indvars.iv.next910.i.i, %smin930.i.i
   br i1 %exitcond914.not.i.i, label %._crit_edge813.i.loopexit.i, label %bb.bt, !llvm.loop !1425
 
 iter.check354:                                    ; preds = %iter.check354.preheader, %._crit_edge820.i.i
@@ -1075,7 +1073,7 @@ bb.ca:                                            ; preds = %.lr.ph824.i.i
 
 bb.cb:                                            ; preds = %bb.ca, %bb.bz
   %indvars.iv.next928.i.i = add nuw nsw i64 %indvars.iv927.i.i, 1 ; 2 uses
-  %exitcond932.not.i.i = icmp eq i64 %indvars.iv.next928.i.i, %i.yw
+  %exitcond932.not.i.i = icmp eq i64 %indvars.iv.next928.i.i, %smin930.i.i
   br i1 %exitcond932.not.i.i, label %.preheader734.i.loopexit.i, label %.lr.ph824.i.i, !llvm.loop !1438
 
 bb.cc:                                            ; preds = %bb.cp

@@ -202,9 +202,8 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.v = load i64, ptr %i.u, align 8, !dbg !8354, !range !3090, !alias.scope !8321, !noundef !1068 ; 3 uses
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 56, !dbg !8355 ; 3 uses
   %.val48.i = load i64, ptr %i.w, align 8, !dbg !8355, !alias.scope !8321
-  %2 = and i64 %i.v, 1, !dbg !8355
-  %3 = icmp eq i64 %2, 0, !dbg !8355
-  %.sroa.56.0.i = select i1 %3, i64 undef, i64 %.val48.i, !dbg !8355 ; 2 uses
+  %2 = trunc i64 %i.v to i1, !dbg !8355
+  %.sroa.56.0.i = select i1 %2, i64 %.val48.i, i64 undef, !dbg !8355 ; 2 uses
     #dbg_value(ptr %0, !3517, !DIExpression(), !8263)
   %i.x = load i64, ptr %0, align 8, !dbg !8356, !range !1468, !alias.scope !8321, !noundef !1068 ; 3 uses
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !8357 ; 3 uses
@@ -217,17 +216,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.ac = load i64, ptr %i.ab, align 8, !dbg !8359, !range !3090, !alias.scope !8321, !noundef !1068 ; 3 uses
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 72, !dbg !8360 ; 3 uses
   %.val46.i = load i64, ptr %i.ad, align 8, !dbg !8360, !alias.scope !8321
-  %4 = and i64 %i.ac, 1, !dbg !8360
-  %5 = icmp eq i64 %4, 0, !dbg !8360
-  %.sroa.512.0.i = select i1 %5, i64 undef, i64 %.val46.i, !dbg !8360 ; 2 uses
+  %3 = trunc i64 %i.ac to i1, !dbg !8360
+  %.sroa.512.0.i = select i1 %3, i64 %.val46.i, i64 undef, !dbg !8360 ; 2 uses
     #dbg_value(ptr %0, !3507, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !8271)
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 80, !dbg !8361 ; 3 uses
   %i.af = load i64, ptr %i.ae, align 8, !dbg !8361, !range !3090, !alias.scope !8321, !noundef !1068 ; 3 uses
   %i.ag = getelementptr inbounds nuw i8, ptr %0, i64 88, !dbg !8362 ; 3 uses
   %.val44.i = load i64, ptr %i.ag, align 8, !dbg !8362, !alias.scope !8321
-  %6 = and i64 %i.af, 1, !dbg !8362
-  %7 = icmp eq i64 %6, 0, !dbg !8362
-  %.sroa.514.0.i = select i1 %7, i64 undef, i64 %.val44.i, !dbg !8362 ; 2 uses
+  %4 = trunc i64 %i.af to i1, !dbg !8362
+  %.sroa.514.0.i = select i1 %4, i64 %.val44.i, i64 undef, !dbg !8362 ; 2 uses
   %i.ah = trunc nuw i64 %i.x to i1, !dbg !8357
   %.sroa.58.0.i = select i1 %i.ah, i64 %i.z, i64 undef, !dbg !8357 ; 2 uses
     #dbg_value(ptr %0, !3447, !DIExpression(DW_OP_plus_uconst, 135, DW_OP_stack_value), !8273)
@@ -430,17 +427,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.t = load i64, ptr %i.s, align 8, !dbg !8517, !range !3090, !alias.scope !8486, !noundef !1068 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 40, !dbg !8518 ; 3 uses
   %.val50.i = load i64, ptr %i.u, align 8, !dbg !8518, !alias.scope !8486
-  %2 = and i64 %i.t, 1, !dbg !8518
-  %3 = icmp eq i64 %2, 0, !dbg !8518
-  %.sroa.5.0.i = select i1 %3, i64 undef, i64 %.val50.i, !dbg !8518 ; 2 uses
+  %2 = trunc i64 %i.t to i1, !dbg !8518
+  %.sroa.5.0.i = select i1 %2, i64 %.val50.i, i64 undef, !dbg !8518 ; 2 uses
     #dbg_value(ptr %0, !3507, !DIExpression(DW_OP_plus_uconst, 48, DW_OP_stack_value), !8426)
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 48, !dbg !8519 ; 3 uses
   %i.w = load i64, ptr %i.v, align 8, !dbg !8519, !range !3090, !alias.scope !8486, !noundef !1068 ; 3 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 56, !dbg !8520 ; 3 uses
   %.val48.i = load i64, ptr %i.x, align 8, !dbg !8520, !alias.scope !8486
-  %4 = and i64 %i.w, 1, !dbg !8520
-  %5 = icmp eq i64 %4, 0, !dbg !8520
-  %.sroa.56.0.i = select i1 %5, i64 undef, i64 %.val48.i, !dbg !8520 ; 2 uses
+  %3 = trunc i64 %i.w to i1, !dbg !8520
+  %.sroa.56.0.i = select i1 %3, i64 %.val48.i, i64 undef, !dbg !8520 ; 2 uses
     #dbg_value(ptr %0, !3517, !DIExpression(), !8428)
   %i.y = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !8521 ; 2 uses
     #dbg_value(ptr %0, !3447, !DIExpression(DW_OP_plus_uconst, 133, DW_OP_stack_value), !8430)
@@ -451,17 +446,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.ab = load i64, ptr %i.aa, align 8, !dbg !8523, !range !3090, !alias.scope !8486, !noundef !1068 ; 3 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %0, i64 72, !dbg !8524 ; 3 uses
   %.val46.i = load i64, ptr %i.ac, align 8, !dbg !8524, !alias.scope !8486
-  %6 = and i64 %i.ab, 1, !dbg !8524
-  %7 = icmp eq i64 %6, 0, !dbg !8524
-  %.sroa.512.0.i = select i1 %7, i64 undef, i64 %.val46.i, !dbg !8524 ; 2 uses
+  %4 = trunc i64 %i.ab to i1, !dbg !8524
+  %.sroa.512.0.i = select i1 %4, i64 %.val46.i, i64 undef, !dbg !8524 ; 2 uses
     #dbg_value(ptr %0, !3507, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !8436)
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 80, !dbg !8525 ; 3 uses
   %i.ae = load i64, ptr %i.ad, align 8, !dbg !8525, !range !3090, !alias.scope !8486, !noundef !1068 ; 3 uses
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 88, !dbg !8526 ; 3 uses
   %.val44.i = load i64, ptr %i.af, align 8, !dbg !8526, !alias.scope !8486
-  %8 = and i64 %i.ae, 1, !dbg !8526
-  %9 = icmp eq i64 %8, 0, !dbg !8526
-  %.sroa.514.0.i = select i1 %9, i64 undef, i64 %.val44.i, !dbg !8526 ; 2 uses
+  %5 = trunc i64 %i.ae to i1, !dbg !8526
+  %.sroa.514.0.i = select i1 %5, i64 %.val44.i, i64 undef, !dbg !8526 ; 2 uses
     #dbg_value(ptr %0, !3447, !DIExpression(DW_OP_plus_uconst, 135, DW_OP_stack_value), !8438)
     #dbg_value(ptr %0, !3447, !DIExpression(DW_OP_plus_uconst, 136, DW_OP_stack_value), !8440)
   %i.ag = load <4 x i8>, ptr %i.z, align 1, !dbg !8522, !alias.scope !8486 ; 5 uses
@@ -700,17 +693,15 @@ bb.g:                                             ; preds = %_RNvXs1_NtNtCs9GYDd
   %i.ad = load i64, ptr %i.ac, align 8, !dbg !8978, !range !3090, !alias.scope !8873, !noundef !1068 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 40, !dbg !8979
   %.val50.i = load i64, ptr %i.ae, align 8, !dbg !8979, !alias.scope !8873
-  %2 = and i64 %i.ad, 1, !dbg !8979
-  %3 = icmp eq i64 %2, 0, !dbg !8979
-  %.sroa.5.0.i = select i1 %3, i64 undef, i64 %.val50.i, !dbg !8979
+  %2 = trunc i64 %i.ad to i1, !dbg !8979
+  %.sroa.5.0.i = select i1 %2, i64 %.val50.i, i64 undef, !dbg !8979
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 48, DW_OP_stack_value), !8613)
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 48, !dbg !8980
   %i.ag = load i64, ptr %i.af, align 8, !dbg !8980, !range !3090, !alias.scope !8873, !noundef !1068 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !8981
   %.val48.i = load i64, ptr %i.ah, align 8, !dbg !8981, !alias.scope !8873
-  %4 = and i64 %i.ag, 1, !dbg !8981
-  %5 = icmp eq i64 %4, 0, !dbg !8981
-  %.sroa.56.0.i = select i1 %5, i64 undef, i64 %.val48.i, !dbg !8981
+  %3 = trunc i64 %i.ag to i1, !dbg !8981
+  %.sroa.56.0.i = select i1 %3, i64 %.val48.i, i64 undef, !dbg !8981
     #dbg_value(ptr %1, !3517, !DIExpression(), !8615)
   %i.ai = load i64, ptr %1, align 8, !dbg !8982, !range !1468, !alias.scope !8873, !noundef !1068 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 8, !dbg !8983
@@ -723,17 +714,15 @@ bb.g:                                             ; preds = %_RNvXs1_NtNtCs9GYDd
   %i.an = load i64, ptr %i.am, align 8, !dbg !8985, !range !3090, !alias.scope !8873, !noundef !1068 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !8986
   %.val46.i = load i64, ptr %i.ao, align 8, !dbg !8986, !alias.scope !8873
-  %6 = and i64 %i.an, 1, !dbg !8986
-  %7 = icmp eq i64 %6, 0, !dbg !8986
-  %.sroa.512.0.i = select i1 %7, i64 undef, i64 %.val46.i, !dbg !8986
+  %4 = trunc i64 %i.an to i1, !dbg !8986
+  %.sroa.512.0.i = select i1 %4, i64 %.val46.i, i64 undef, !dbg !8986
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !8623)
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !8987
   %i.aq = load i64, ptr %i.ap, align 8, !dbg !8987, !range !3090, !alias.scope !8873, !noundef !1068 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 88, !dbg !8988
   %.val44.i = load i64, ptr %i.ar, align 8, !dbg !8988, !alias.scope !8873
-  %8 = and i64 %i.aq, 1, !dbg !8988
-  %9 = icmp eq i64 %8, 0, !dbg !8988
-  %.sroa.514.0.i = select i1 %9, i64 undef, i64 %.val44.i, !dbg !8988
+  %5 = trunc i64 %i.aq to i1, !dbg !8988
+  %.sroa.514.0.i = select i1 %5, i64 %.val44.i, i64 undef, !dbg !8988
   %i.as = trunc nuw i64 %i.ai to i1, !dbg !8983
   %.sroa.58.0.i = select i1 %i.as, i64 %i.ak, i64 undef, !dbg !8983
     #dbg_value(ptr %1, !3447, !DIExpression(DW_OP_plus_uconst, 135, DW_OP_stack_value), !8625)
@@ -1136,17 +1125,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.t = load i64, ptr %i.s, align 8, !dbg !9194, !range !3090, !alias.scope !9163, !noundef !1068 ; 3 uses
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 40, !dbg !9195 ; 3 uses
   %.val50.i = load i64, ptr %i.u, align 8, !dbg !9195, !alias.scope !9163
-  %2 = and i64 %i.t, 1, !dbg !9195
-  %3 = icmp eq i64 %2, 0, !dbg !9195
-  %.sroa.5.0.i = select i1 %3, i64 undef, i64 %.val50.i, !dbg !9195 ; 2 uses
+  %2 = trunc i64 %i.t to i1, !dbg !9195
+  %.sroa.5.0.i = select i1 %2, i64 %.val50.i, i64 undef, !dbg !9195 ; 2 uses
     #dbg_value(ptr %0, !3507, !DIExpression(DW_OP_plus_uconst, 48, DW_OP_stack_value), !9101)
   %i.v = getelementptr inbounds nuw i8, ptr %0, i64 48, !dbg !9196 ; 3 uses
   %i.w = load i64, ptr %i.v, align 8, !dbg !9196, !range !3090, !alias.scope !9163, !noundef !1068 ; 3 uses
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 56, !dbg !9197 ; 3 uses
   %.val48.i = load i64, ptr %i.x, align 8, !dbg !9197, !alias.scope !9163
-  %4 = and i64 %i.w, 1, !dbg !9197
-  %5 = icmp eq i64 %4, 0, !dbg !9197
-  %.sroa.56.0.i = select i1 %5, i64 undef, i64 %.val48.i, !dbg !9197 ; 2 uses
+  %3 = trunc i64 %i.w to i1, !dbg !9197
+  %.sroa.56.0.i = select i1 %3, i64 %.val48.i, i64 undef, !dbg !9197 ; 2 uses
     #dbg_value(ptr %0, !3517, !DIExpression(), !9103)
   %i.y = load i64, ptr %0, align 8, !dbg !9198, !range !1468, !alias.scope !9163, !noundef !1068 ; 3 uses
   %i.z = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !9199 ; 3 uses
@@ -1159,17 +1146,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.ad = load i64, ptr %i.ac, align 8, !dbg !9201, !range !3090, !alias.scope !9163, !noundef !1068 ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 72, !dbg !9202 ; 3 uses
   %.val46.i = load i64, ptr %i.ae, align 8, !dbg !9202, !alias.scope !9163
-  %6 = and i64 %i.ad, 1, !dbg !9202
-  %7 = icmp eq i64 %6, 0, !dbg !9202
-  %.sroa.512.0.i = select i1 %7, i64 undef, i64 %.val46.i, !dbg !9202 ; 2 uses
+  %4 = trunc i64 %i.ad to i1, !dbg !9202
+  %.sroa.512.0.i = select i1 %4, i64 %.val46.i, i64 undef, !dbg !9202 ; 2 uses
     #dbg_value(ptr %0, !3507, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !9111)
   %i.af = getelementptr inbounds nuw i8, ptr %0, i64 80, !dbg !9203 ; 3 uses
   %i.ag = load i64, ptr %i.af, align 8, !dbg !9203, !range !3090, !alias.scope !9163, !noundef !1068 ; 3 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %0, i64 88, !dbg !9204 ; 3 uses
   %.val44.i = load i64, ptr %i.ah, align 8, !dbg !9204, !alias.scope !9163
-  %8 = and i64 %i.ag, 1, !dbg !9204
-  %9 = icmp eq i64 %8, 0, !dbg !9204
-  %.sroa.514.0.i = select i1 %9, i64 undef, i64 %.val44.i, !dbg !9204 ; 2 uses
+  %5 = trunc i64 %i.ag to i1, !dbg !9204
+  %.sroa.514.0.i = select i1 %5, i64 %.val44.i, i64 undef, !dbg !9204 ; 2 uses
   %i.ai = trunc nuw i64 %i.y to i1, !dbg !9199
   %.sroa.58.0.i = select i1 %i.ai, i64 %i.aa, i64 undef, !dbg !9199 ; 2 uses
     #dbg_value(ptr %0, !3447, !DIExpression(DW_OP_plus_uconst, 135, DW_OP_stack_value), !9113)
@@ -1383,17 +1368,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.w = load i64, ptr %i.v, align 8, !dbg !9566, !range !3090, !alias.scope !9476, !noundef !1068 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 40, !dbg !9567
   %.val50.i = load i64, ptr %i.x, align 8, !dbg !9567, !alias.scope !9476
-  %2 = and i64 %i.w, 1, !dbg !9567
-  %3 = icmp eq i64 %2, 0, !dbg !9567
-  %.sroa.5.0.i = select i1 %3, i64 undef, i64 %.val50.i, !dbg !9567
+  %2 = trunc i64 %i.w to i1, !dbg !9567
+  %.sroa.5.0.i = select i1 %2, i64 %.val50.i, i64 undef, !dbg !9567
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 48, DW_OP_stack_value), !9287)
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 48, !dbg !9568
   %i.z = load i64, ptr %i.y, align 8, !dbg !9568, !range !3090, !alias.scope !9476, !noundef !1068 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !9569
   %.val48.i = load i64, ptr %i.aa, align 8, !dbg !9569, !alias.scope !9476
-  %4 = and i64 %i.z, 1, !dbg !9569
-  %5 = icmp eq i64 %4, 0, !dbg !9569
-  %.sroa.56.0.i = select i1 %5, i64 undef, i64 %.val48.i, !dbg !9569
+  %3 = trunc i64 %i.z to i1, !dbg !9569
+  %.sroa.56.0.i = select i1 %3, i64 %.val48.i, i64 undef, !dbg !9569
     #dbg_value(ptr %1, !3517, !DIExpression(), !9289)
   %i.ab = load i64, ptr %1, align 8, !dbg !9570, !range !1468, !alias.scope !9476, !noundef !1068 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 8, !dbg !9571
@@ -1406,17 +1389,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.ag = load i64, ptr %i.af, align 8, !dbg !9573, !range !3090, !alias.scope !9476, !noundef !1068 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !9574
   %.val46.i = load i64, ptr %i.ah, align 8, !dbg !9574, !alias.scope !9476
-  %6 = and i64 %i.ag, 1, !dbg !9574
-  %7 = icmp eq i64 %6, 0, !dbg !9574
-  %.sroa.512.0.i = select i1 %7, i64 undef, i64 %.val46.i, !dbg !9574
+  %4 = trunc i64 %i.ag to i1, !dbg !9574
+  %.sroa.512.0.i = select i1 %4, i64 %.val46.i, i64 undef, !dbg !9574
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !9297)
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !9575
   %i.aj = load i64, ptr %i.ai, align 8, !dbg !9575, !range !3090, !alias.scope !9476, !noundef !1068 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 88, !dbg !9576
   %.val44.i = load i64, ptr %i.ak, align 8, !dbg !9576, !alias.scope !9476
-  %8 = and i64 %i.aj, 1, !dbg !9576
-  %9 = icmp eq i64 %8, 0, !dbg !9576
-  %.sroa.514.0.i = select i1 %9, i64 undef, i64 %.val44.i, !dbg !9576
+  %5 = trunc i64 %i.aj to i1, !dbg !9576
+  %.sroa.514.0.i = select i1 %5, i64 %.val44.i, i64 undef, !dbg !9576
   %i.al = trunc nuw i64 %i.ab to i1, !dbg !9571
   %.sroa.58.0.i = select i1 %i.al, i64 %i.ad, i64 undef, !dbg !9571
     #dbg_value(ptr %1, !3447, !DIExpression(DW_OP_plus_uconst, 135, DW_OP_stack_value), !9299)
@@ -1819,17 +1800,15 @@ bb.g:                                             ; preds = %_RNvXs1_NtNtCs9GYDd
   %i.ad = load i64, ptr %i.ac, align 8, !dbg !10064, !range !3090, !alias.scope !9959, !noundef !1068 ; 2 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %1, i64 40, !dbg !10065
   %.val50.i = load i64, ptr %i.ae, align 8, !dbg !10065, !alias.scope !9959
-  %2 = and i64 %i.ad, 1, !dbg !10065
-  %3 = icmp eq i64 %2, 0, !dbg !10065
-  %.sroa.5.0.i = select i1 %3, i64 undef, i64 %.val50.i, !dbg !10065
+  %2 = trunc i64 %i.ad to i1, !dbg !10065
+  %.sroa.5.0.i = select i1 %2, i64 %.val50.i, i64 undef, !dbg !10065
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 48, DW_OP_stack_value), !9698)
   %i.af = getelementptr inbounds nuw i8, ptr %1, i64 48, !dbg !10066
   %i.ag = load i64, ptr %i.af, align 8, !dbg !10066, !range !3090, !alias.scope !9959, !noundef !1068 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !10067
   %.val48.i = load i64, ptr %i.ah, align 8, !dbg !10067, !alias.scope !9959
-  %4 = and i64 %i.ag, 1, !dbg !10067
-  %5 = icmp eq i64 %4, 0, !dbg !10067
-  %.sroa.56.0.i = select i1 %5, i64 undef, i64 %.val48.i, !dbg !10067
+  %3 = trunc i64 %i.ag to i1, !dbg !10067
+  %.sroa.56.0.i = select i1 %3, i64 %.val48.i, i64 undef, !dbg !10067
     #dbg_value(ptr %1, !3517, !DIExpression(), !9700)
   %i.ai = load i64, ptr %1, align 8, !dbg !10068, !range !1468, !alias.scope !9959, !noundef !1068 ; 2 uses
   %i.aj = getelementptr inbounds nuw i8, ptr %1, i64 8, !dbg !10069
@@ -1842,17 +1821,15 @@ bb.g:                                             ; preds = %_RNvXs1_NtNtCs9GYDd
   %i.an = load i64, ptr %i.am, align 8, !dbg !10071, !range !3090, !alias.scope !9959, !noundef !1068 ; 2 uses
   %i.ao = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !10072
   %.val46.i = load i64, ptr %i.ao, align 8, !dbg !10072, !alias.scope !9959
-  %6 = and i64 %i.an, 1, !dbg !10072
-  %7 = icmp eq i64 %6, 0, !dbg !10072
-  %.sroa.512.0.i = select i1 %7, i64 undef, i64 %.val46.i, !dbg !10072
+  %4 = trunc i64 %i.an to i1, !dbg !10072
+  %.sroa.512.0.i = select i1 %4, i64 %.val46.i, i64 undef, !dbg !10072
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !9708)
   %i.ap = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !10073
   %i.aq = load i64, ptr %i.ap, align 8, !dbg !10073, !range !3090, !alias.scope !9959, !noundef !1068 ; 2 uses
   %i.ar = getelementptr inbounds nuw i8, ptr %1, i64 88, !dbg !10074
   %.val44.i = load i64, ptr %i.ar, align 8, !dbg !10074, !alias.scope !9959
-  %8 = and i64 %i.aq, 1, !dbg !10074
-  %9 = icmp eq i64 %8, 0, !dbg !10074
-  %.sroa.514.0.i = select i1 %9, i64 undef, i64 %.val44.i, !dbg !10074
+  %5 = trunc i64 %i.aq to i1, !dbg !10074
+  %.sroa.514.0.i = select i1 %5, i64 %.val44.i, i64 undef, !dbg !10074
   %i.as = trunc nuw i64 %i.ai to i1, !dbg !10069
   %.sroa.58.0.i = select i1 %i.as, i64 %i.ak, i64 undef, !dbg !10069
     #dbg_value(ptr %1, !3447, !DIExpression(DW_OP_plus_uconst, 135, DW_OP_stack_value), !9710)
@@ -2255,17 +2232,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.w = load i64, ptr %i.v, align 8, !dbg !10483, !range !3090, !alias.scope !10393, !noundef !1068 ; 2 uses
   %i.x = getelementptr inbounds nuw i8, ptr %1, i64 40, !dbg !10484
   %.val50.i = load i64, ptr %i.x, align 8, !dbg !10484, !alias.scope !10393
-  %2 = and i64 %i.w, 1, !dbg !10484
-  %3 = icmp eq i64 %2, 0, !dbg !10484
-  %.sroa.5.0.i = select i1 %3, i64 undef, i64 %.val50.i, !dbg !10484
+  %2 = trunc i64 %i.w to i1, !dbg !10484
+  %.sroa.5.0.i = select i1 %2, i64 %.val50.i, i64 undef, !dbg !10484
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 48, DW_OP_stack_value), !10204)
   %i.y = getelementptr inbounds nuw i8, ptr %1, i64 48, !dbg !10485
   %i.z = load i64, ptr %i.y, align 8, !dbg !10485, !range !3090, !alias.scope !10393, !noundef !1068 ; 2 uses
   %i.aa = getelementptr inbounds nuw i8, ptr %1, i64 56, !dbg !10486
   %.val48.i = load i64, ptr %i.aa, align 8, !dbg !10486, !alias.scope !10393
-  %4 = and i64 %i.z, 1, !dbg !10486
-  %5 = icmp eq i64 %4, 0, !dbg !10486
-  %.sroa.56.0.i = select i1 %5, i64 undef, i64 %.val48.i, !dbg !10486
+  %3 = trunc i64 %i.z to i1, !dbg !10486
+  %.sroa.56.0.i = select i1 %3, i64 %.val48.i, i64 undef, !dbg !10486
     #dbg_value(ptr %1, !3517, !DIExpression(), !10206)
   %i.ab = load i64, ptr %1, align 8, !dbg !10487, !range !1468, !alias.scope !10393, !noundef !1068 ; 2 uses
   %i.ac = getelementptr inbounds nuw i8, ptr %1, i64 8, !dbg !10488
@@ -2278,17 +2253,15 @@ _RNvXsw_NtNtCs9GYDdpCSJ4S_14regex_automata4meta5regexNtB5_6ConfigNtNtCsj6eKBz9Db
   %i.ag = load i64, ptr %i.af, align 8, !dbg !10490, !range !3090, !alias.scope !10393, !noundef !1068 ; 2 uses
   %i.ah = getelementptr inbounds nuw i8, ptr %1, i64 72, !dbg !10491
   %.val46.i = load i64, ptr %i.ah, align 8, !dbg !10491, !alias.scope !10393
-  %6 = and i64 %i.ag, 1, !dbg !10491
-  %7 = icmp eq i64 %6, 0, !dbg !10491
-  %.sroa.512.0.i = select i1 %7, i64 undef, i64 %.val46.i, !dbg !10491
+  %4 = trunc i64 %i.ag to i1, !dbg !10491
+  %.sroa.512.0.i = select i1 %4, i64 %.val46.i, i64 undef, !dbg !10491
     #dbg_value(ptr %1, !3507, !DIExpression(DW_OP_plus_uconst, 80, DW_OP_stack_value), !10214)
   %i.ai = getelementptr inbounds nuw i8, ptr %1, i64 80, !dbg !10492
   %i.aj = load i64, ptr %i.ai, align 8, !dbg !10492, !range !3090, !alias.scope !10393, !noundef !1068 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %1, i64 88, !dbg !10493
   %.val44.i = load i64, ptr %i.ak, align 8, !dbg !10493, !alias.scope !10393
-  %8 = and i64 %i.aj, 1, !dbg !10493
-  %9 = icmp eq i64 %8, 0, !dbg !10493
-  %.sroa.514.0.i = select i1 %9, i64 undef, i64 %.val44.i, !dbg !10493
+  %5 = trunc i64 %i.aj to i1, !dbg !10493
+  %.sroa.514.0.i = select i1 %5, i64 %.val44.i, i64 undef, !dbg !10493
   %i.al = trunc nuw i64 %i.ab to i1, !dbg !10488
   %.sroa.58.0.i = select i1 %i.al, i64 %i.ad, i64 undef, !dbg !10488
     #dbg_value(ptr %1, !3447, !DIExpression(DW_OP_plus_uconst, 135, DW_OP_stack_value), !10216)

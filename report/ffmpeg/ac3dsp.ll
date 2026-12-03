@@ -205,18 +205,19 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph
   %i.d = tail call i32 @llvm.abs.i32(i32 %i.c, i1 true) ; 3 uses
-  %i.e = icmp samesign ugt i32 %i.d, 65535        ; 2 uses
+  %i.e = icmp samesign ugt i32 %i.d, 65535        ; 3 uses
   %i.f = lshr i32 %i.d, 16
   %spec.select.i = select i1 %i.e, i32 %i.f, i32 %i.d ; 3 uses
   %spec.select11.i.neg = select i1 %i.e, i8 -16, i8 0
   %.not.i = icmp samesign ult i32 %spec.select.i, 256 ; 2 uses
   %i.g = lshr i32 %spec.select.i, 8
+  %.neg12 = select i1 %i.e, i8 -24, i8 -8
   %.110.i = select i1 %.not.i, i32 %spec.select.i, i32 %i.g
+  %.1.i.neg13 = select i1 %.not.i, i8 %spec.select11.i.neg, i8 %.neg12
   %i.h = zext nneg i32 %.110.i to i64
   %i.i = getelementptr inbounds nuw i8, ptr @ff_log2_tab, i64 %i.h
   %i.j = load i8, ptr %i.i, align 1, !tbaa !28
-  %3 = select i1 %.not.i, i8 23, i8 15
-  %.neg9 = add nsw i8 %3, %spec.select11.i.neg
+  %.neg9 = add nsw i8 %.1.i.neg13, 23
   %i.k = sub i8 %.neg9, %i.j
   br label %bb.c
 

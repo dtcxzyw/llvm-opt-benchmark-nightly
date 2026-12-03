@@ -204,7 +204,7 @@ tcf_add_notify_msg.exit.i.i:                      ; preds = %bb.v
 tcf_add_notify_msg.exit.thread.i.i:               ; preds = %tcf_add_notify_msg.exit.i.i, %bb.y, %rtnl_notify_needed.exit.thread.i.i
   %.0.i18.i.i = phi ptr [ %i.as, %tcf_add_notify_msg.exit.i.i ], [ inttoptr (i64 -105 to ptr), %rtnl_notify_needed.exit.thread.i.i ], [ inttoptr (i64 -22 to ptr), %bb.y ]
   %i.az = ptrtoint ptr %.0.i18.i.i to i64
-  %i.ba = trunc nsw i64 %i.az to i32
+  %i.ba = trunc i64 %i.az to i32
   br label %tcf_add_notify.exit.i
 
 bb.z:                                             ; preds = %tcf_add_notify_msg.exit.i.i
@@ -607,8 +607,8 @@ tcf_del_notify_msg.exit.i:                        ; preds = %bb.bk
 tcf_del_notify_msg.exit.thread.i:                 ; preds = %tcf_del_notify_msg.exit.i, %bb.bn, %rtnl_notify_needed.exit.thread.i
   %.0.i29.i = phi ptr [ %i.fq, %tcf_del_notify_msg.exit.i ], [ inttoptr (i64 -105 to ptr), %rtnl_notify_needed.exit.thread.i ], [ inttoptr (i64 -22 to ptr), %bb.bn ]
   %i.fw = ptrtoint ptr %.0.i29.i to i64
-  %i.fx = trunc nsw i64 %i.fw to i32
-  br label %tcf_get_notify.exit
+  %i.fx = trunc i64 %i.fw to i32
+  br label %tcf_del_notify.exit
 
 bb.bo:                                            ; preds = %tcf_del_notify_msg.exit.i, %rtnl_notify_needed.exit.i
   %.0.i73 = phi ptr [ %i.fq, %tcf_del_notify_msg.exit.i ], [ null, %rtnl_notify_needed.exit.i ] ; 3 uses
@@ -715,7 +715,7 @@ bb.ca:                                            ; preds = %bb.bz
   store ptr @tcf_del_notify.__msg, ptr %5, align 8
   br label %bb.cb
 
-bb.cb:                                            ; preds = %bb.ca, %bb.bz
+bb.cb:                                            ; preds = %bb.bz, %bb.ca
   call void @sk_skb_reason_drop(ptr noundef null, ptr noundef %.0.i73, i32 noundef 2) #16
   br label %tcf_get_notify.exit
 
@@ -727,12 +727,16 @@ tcf_del_notify.exit.a:                            ; preds = %bb.cc
   %i.hd = load i16, ptr %i.fj, align 2
   %i.he = and i16 %i.hd, 8
   %i.hf = zext nneg i16 %i.he to i32
-  %i.hg = call i32 @rtnetlink_send(ptr noundef nonnull %.0.i73, ptr noundef %0, i32 noundef %3, i32 noundef 4, i32 noundef range(i32 0, 9) %i.hf) #16 ; 2 uses
-  %.not51 = icmp eq i32 %i.hg, 0
+  %i.hg = call i32 @rtnetlink_send(ptr noundef nonnull %.0.i73, ptr noundef %0, i32 noundef %3, i32 noundef 4, i32 noundef range(i32 0, 9) %i.hf) #16
+  br label %tcf_del_notify.exit
+
+tcf_del_notify.exit:                              ; preds = %tcf_del_notify_msg.exit.thread.i, %tcf_del_notify.exit.a
+  %.022.i = phi i32 [ %i.fx, %tcf_del_notify_msg.exit.thread.i ], [ %i.hg, %tcf_del_notify.exit.a ] ; 2 uses
+  %.not51 = icmp eq i32 %.022.i, 0
   br i1 %.not51, label %tcf_action_put_many.exit, label %tcf_get_notify.exit
 
-tcf_get_notify.exit:                              ; preds = %bb.cb, %tcf_del_notify_msg.exit.thread.i, %bb.bi, %bb.bh, %bb.bd, %tcf_del_notify.exit.a, %bb.az
-  %.041 = phi i32 [ %i.ek, %bb.az ], [ %i.hg, %tcf_del_notify.exit.a ], [ -22, %bb.bh ], [ %i.fi, %bb.bi ], [ -105, %bb.bd ], [ %.4.ph.i.i, %bb.cb ], [ %i.fx, %tcf_del_notify_msg.exit.thread.i ] ; 2 uses
+tcf_get_notify.exit:                              ; preds = %bb.cb, %bb.bi, %bb.bh, %bb.bd, %tcf_del_notify.exit, %bb.az
+  %.041 = phi i32 [ %i.ek, %bb.az ], [ %.022.i, %tcf_del_notify.exit ], [ -22, %bb.bh ], [ %i.fi, %bb.bi ], [ -105, %bb.bd ], [ %.4.ph.i.i, %bb.cb ] ; 2 uses
   br label %bb.cd
 
 bb.cd:                                            ; preds = %tcf_action_put.exit.thread.i, %tcf_get_notify.exit
@@ -768,8 +772,8 @@ tcf_action_put.exit.thread.i:                     ; preds = %bb.cf, %bb.ce
   %exitcond.not.i = icmp eq i64 %indvars.iv.next.i, 32
   br i1 %exitcond.not.i, label %tcf_action_put_many.exit, label %bb.cd, !llvm.loop !98
 
-tcf_action_put_many.exit:                         ; preds = %tcf_action_put.exit.thread.i, %bb.cd, %bb.cc, %tcf_del_notify.exit.a, %bb.ab, %bb.ac, %bb.a, %tca_action_flush.exit
-  %.043 = phi i32 [ -22, %bb.ab ], [ %.053.i, %tca_action_flush.exit ], [ %i.i, %bb.a ], [ 0, %bb.cc ], [ -22, %bb.ac ], [ 0, %tcf_del_notify.exit.a ], [ %.041, %bb.cd ], [ %.041, %tcf_action_put.exit.thread.i ]
+tcf_action_put_many.exit:                         ; preds = %tcf_action_put.exit.thread.i, %bb.cd, %bb.cc, %tcf_del_notify.exit, %bb.ab, %bb.ac, %bb.a, %tca_action_flush.exit
+  %.043 = phi i32 [ -22, %bb.ab ], [ %.053.i, %tca_action_flush.exit ], [ %i.i, %bb.a ], [ 0, %bb.cc ], [ -22, %bb.ac ], [ 0, %tcf_del_notify.exit ], [ %.041, %bb.cd ], [ %.041, %tcf_action_put.exit.thread.i ]
   call void @llvm.lifetime.end.p0(ptr nonnull %i.e) #15
   call void @llvm.lifetime.end.p0(ptr nonnull %i.d) #15
   ret i32 %.043

@@ -202,9 +202,9 @@ io_sqe_files_unregister.exit:                     ; preds = %io_sqe_files_unregi
 define dso_local i32 @io_sqe_buffers_register(ptr noundef %0, ptr noundef %1, i32 noundef %2, ptr noundef %3) local_unnamed_addr #0 align 16 prefalign(16) {
 bb.a:
   %4 = alloca %struct.iovec, align 8              ; 8 uses
-  %i.a = alloca i64, align 8                      ; 10 uses
+  %i.a = alloca i64, align 8                      ; 11 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #15
-  %i.b = getelementptr i8, ptr %0, i64 176        ; 5 uses
+  %i.b = getelementptr i8, ptr %0, i64 176        ; 6 uses
   %i.c = load i32, ptr %i.b, align 16
   %.not = icmp eq i32 %i.c, 0
   br i1 %.not, label %bb.b, label %io_rsrc_data_alloc.exit
@@ -217,7 +217,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.e = shl nuw nsw i32 %2, 3
   %i.f = zext nneg i32 %i.e to i64
-  %i.g = tail call noalias ptr @__kvmalloc_node_noprof(i64 noundef %i.f, i64 noundef 1, i32 noundef 4197824, i32 noundef -1) #18 ; 6 uses
+  %i.g = tail call noalias ptr @__kvmalloc_node_noprof(i64 noundef %i.f, i64 noundef 1, i32 noundef 4197824, i32 noundef -1) #18 ; 7 uses
   %.not.i = icmp eq ptr %i.g, null
   br i1 %.not.i, label %io_rsrc_data_alloc.exit, label %bb.d
 
@@ -251,7 +251,7 @@ bb.f:                                             ; preds = %.lr.ph.split.us
   %i.j = icmp ne i32 %i.i, 0
   %i.k = call ptr @iovec_from_user(ptr noundef nonnull %.04491.us, i64 noundef 1, i64 noundef 1, ptr noundef nonnull %4, i1 noundef zeroext %i.j) #16 ; 4 uses
   %i.l = icmp ugt ptr %i.k, inttoptr (i64 -4096 to ptr)
-  br i1 %i.l, label %.split.us.a, label %bb.g
+  br i1 %i.l, label %.thread83, label %bb.g
 
 bb.g:                                             ; preds = %bb.f
   %.val.us = load i32, ptr %i.h, align 4
@@ -272,7 +272,7 @@ bb.j:                                             ; preds = %bb.i, %bb.h, %.lr.p
   %.141.us = phi ptr [ %i.k, %bb.h ], [ %i.k, %bb.i ], [ %.04092.us, %.lr.ph.split.us ] ; 2 uses
   %i.p = call fastcc ptr @io_sqe_buffer_register(ptr noundef %0, ptr noundef %.141.us) #17, !srcloc !51 ; 5 uses
   %i.q = icmp ugt ptr %i.p, inttoptr (i64 -4096 to ptr)
-  br i1 %i.q, label %.split.us.a, label %bb.k
+  br i1 %i.q, label %.thread83, label %bb.k
 
 bb.k:                                             ; preds = %bb.j
   %i.r = load i64, ptr %i.a, align 8              ; 2 uses
@@ -281,7 +281,7 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.k
   %.not59.us = icmp eq ptr %i.p, null
-  br i1 %.not59.us, label %.thread83, label %bb.m
+  br i1 %.not59.us, label %.split.us.a, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.s = getelementptr i8, ptr %i.p, i64 8
@@ -319,7 +319,7 @@ bb.o:                                             ; preds = %.lr.ph.split
   %i.v = icmp ne i32 %i.u, 0
   %i.w = call ptr @iovec_from_user(ptr noundef nonnull %.04491, i64 noundef 1, i64 noundef 1, ptr noundef nonnull %4, i1 noundef zeroext %i.v) #16 ; 4 uses
   %i.x = icmp ugt ptr %i.w, inttoptr (i64 -4096 to ptr)
-  br i1 %i.x, label %.split.us.a, label %bb.p
+  br i1 %i.x, label %.thread83, label %bb.p
 
 bb.p:                                             ; preds = %bb.o
   %.val = load i32, ptr %i.h, align 4
@@ -341,12 +341,12 @@ copy_from_user.exit:                              ; preds = %bb.q, %bb.r, %.lr.p
   %i.ab = getelementptr [8 x i8], ptr %3, i64 %indvars.iv
   %i.ac = call i64 @_copy_from_user(ptr noundef nonnull %i.a, ptr noundef %i.ab, i64 noundef 8) #16
   %.not57 = icmp eq i64 %i.ac, 0
-  br i1 %.not57, label %bb.s, label %.thread83
+  br i1 %.not57, label %bb.s, label %.split.us.a
 
 bb.s:                                             ; preds = %copy_from_user.exit
   %i.ad = call fastcc ptr @io_sqe_buffer_register(ptr noundef %0, ptr noundef %.141) #17, !srcloc !51 ; 5 uses
   %i.ae = icmp ugt ptr %i.ad, inttoptr (i64 -4096 to ptr)
-  br i1 %i.ae, label %.split.us.a, label %bb.t
+  br i1 %i.ae, label %.thread83, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
   %i.af = load i64, ptr %i.a, align 8             ; 2 uses
@@ -355,7 +355,7 @@ bb.t:                                             ; preds = %bb.s
 
 bb.u:                                             ; preds = %bb.t
   %.not59 = icmp eq ptr %i.ad, null
-  br i1 %.not59, label %.thread83, label %bb.v
+  br i1 %.not59, label %.split.us.a, label %bb.v
 
 bb.v:                                             ; preds = %bb.u
   %i.ag = getelementptr i8, ptr %i.ad, i64 8
@@ -370,27 +370,39 @@ bb.w:                                             ; preds = %bb.v, %bb.t
   %exitcond.not = icmp eq i64 %indvars.iv.next, %wide.trip.count104
   br i1 %exitcond.not, label %.thread77, label %.lr.ph.split, !llvm.loop !50
 
-.split.us.a:                                      ; preds = %bb.o, %bb.s, %bb.f, %bb.j
+.split.us.a:                                      ; preds = %copy_from_user.exit, %bb.u, %bb.l
+  %.us-phi94 = phi i32 [ -22, %bb.l ], [ -14, %copy_from_user.exit ], [ -22, %bb.u ]
+  call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
+  store i32 %2, ptr %i.b, align 16
+  %.sroa.5.0..sroa_idx85 = getelementptr i8, ptr %0, i64 180
+  store i32 0, ptr %.sroa.5.0..sroa_idx85, align 4
+  %.sroa.566.0..sroa_idx86 = getelementptr i8, ptr %0, i64 184 ; 2 uses
+  store ptr %i.g, ptr %.sroa.566.0..sroa_idx86, align 8
+  br label %5
+
+.thread83:                                        ; preds = %bb.o, %bb.s, %bb.f, %bb.j
   %.us-phi = phi ptr [ %i.p, %bb.j ], [ %i.k, %bb.f ], [ %i.w, %bb.o ], [ %i.ad, %bb.s ]
   %.1.ph.in = ptrtoint ptr %.us-phi to i64
-  %.1.ph = trunc nsw i64 %.1.ph.in to i32
-  br label %.thread83
-
-.thread83:                                        ; preds = %bb.u, %copy_from_user.exit, %bb.l, %.split.us.a
-  %.1.ph88 = phi i32 [ %.1.ph, %.split.us.a ], [ -22, %bb.l ], [ -14, %copy_from_user.exit ], [ -22, %bb.u ] ; 2 uses
+  %.1.ph = trunc i64 %.1.ph.in to i32             ; 2 uses
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a) #15
   store i32 %2, ptr %i.b, align 16
   %.sroa.5.0..sroa_idx = getelementptr i8, ptr %0, i64 180
   store i32 0, ptr %.sroa.5.0..sroa_idx, align 4
   %.sroa.566.0..sroa_idx = getelementptr i8, ptr %0, i64 184 ; 2 uses
   store ptr %i.g, ptr %.sroa.566.0..sroa_idx, align 8
+  %.not60 = icmp eq i32 %.1.ph, 0
+  br i1 %.not60, label %io_rsrc_data_alloc.exit, label %5
+
+5:                                                ; preds = %.split.us.a, %.thread83
+  %.sroa.566.0..sroa_idx89 = phi ptr [ %.sroa.566.0..sroa_idx86, %.split.us.a ], [ %.sroa.566.0..sroa_idx, %.thread83 ]
+  %.1.ph88 = phi i32 [ %.us-phi94, %.split.us.a ], [ %.1.ph, %.thread83 ] ; 2 uses
   br label %.lr.ph.i
 
-.lr.ph.i:                                         ; preds = %.thread83, %bb.y
-  %i.ai = phi i32 [ %i.ap, %bb.y ], [ %2, %.thread83 ]
-  %i.aj = phi i32 [ %i.aq, %bb.y ], [ %2, %.thread83 ]
-  %i.ak = phi ptr [ %i.ar, %bb.y ], [ %i.g, %.thread83 ] ; 2 uses
-  %.07.i = phi i32 [ %i.as, %bb.y ], [ 0, %.thread83 ] ; 2 uses
+.lr.ph.i:                                         ; preds = %5, %bb.y
+  %i.ai = phi i32 [ %i.ap, %bb.y ], [ %2, %5 ]
+  %i.aj = phi i32 [ %i.aq, %bb.y ], [ %2, %5 ]
+  %i.ak = phi ptr [ %i.ar, %bb.y ], [ %i.g, %5 ]  ; 2 uses
+  %.07.i = phi i32 [ %i.as, %bb.y ], [ 0, %5 ]    ; 2 uses
   %i.al = sext i32 %.07.i to i64
   %i.am = getelementptr [8 x i8], ptr %i.ak, i64 %i.al
   %i.an = load ptr, ptr %i.am, align 8            ; 2 uses
@@ -400,7 +412,7 @@ bb.w:                                             ; preds = %bb.v, %bb.t
 bb.x:                                             ; preds = %.lr.ph.i
   %i.ao = getelementptr i8, ptr %i.an, i64 8
   store i64 0, ptr %i.ao, align 8
-  %.pre.i = load ptr, ptr %.sroa.566.0..sroa_idx, align 8
+  %.pre.i = load ptr, ptr %.sroa.566.0..sroa_idx89, align 8
   %.pre10.i = load i32, ptr %i.b, align 16        ; 2 uses
   br label %bb.y
 
@@ -420,8 +432,8 @@ bb.z:                                             ; preds = %io_clear_table_tags
   call void @io_rsrc_data_free(ptr noundef %0, ptr noundef %i.b) #19
   br label %io_rsrc_data_alloc.exit
 
-io_rsrc_data_alloc.exit:                          ; preds = %bb.z, %io_clear_table_tags.exit, %.thread77, %bb.c, %bb.b, %bb.a
-  %.043 = phi i32 [ %.1.ph88, %bb.z ], [ -16, %bb.a ], [ -22, %bb.b ], [ 0, %.thread77 ], [ -12, %bb.c ], [ %.1.ph88, %io_clear_table_tags.exit ]
+io_rsrc_data_alloc.exit:                          ; preds = %bb.z, %io_clear_table_tags.exit, %.thread77, %bb.c, %.thread83, %bb.b, %bb.a
+  %.043 = phi i32 [ 0, %.thread83 ], [ -16, %bb.a ], [ -22, %bb.b ], [ 0, %.thread77 ], [ -12, %bb.c ], [ %.1.ph88, %io_clear_table_tags.exit ], [ %.1.ph88, %bb.z ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #15
   ret i32 %.043
 }

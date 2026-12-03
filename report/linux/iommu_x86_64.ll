@@ -202,6 +202,7 @@ _pt_iter_first.exit:                              ; preds = %bb.b, %bb.c, %.thre
   br label %bb.e
 
 bb.e:                                             ; preds = %bb.x, %_pt_iter_first.exit
+  %.sroa.20.0 = phi ptr [ null, %_pt_iter_first.exit ], [ %.sroa.20.1, %bb.x ]
   %.sroa.37.0 = phi i16 [ %.0.i.i75, %_pt_iter_first.exit ], [ %i.dn, %bb.x ] ; 2 uses
   %i.ax = zext i16 %.sroa.37.0 to i64             ; 3 uses
   %i.ay = getelementptr [8 x i8], ptr %3, i64 %i.ax ; 7 uses
@@ -226,7 +227,7 @@ x86_64_pt_load_entry_raw.exit:                    ; preds = %bb.e
   %i.be = load i32, ptr %i.bd, align 8
   %i.bf = tail call ptr @iommu_alloc_pages_node_sz(i32 noundef %i.be, i32 noundef %.val28, i64 noundef 4096) #15 ; 5 uses
   %.not.i.i.i = icmp eq ptr %i.bf, null
-  br i1 %.not.i.i.i, label %table_alloc.exit.thread.i, label %bb.h
+  br i1 %.not.i.i.i, label %pt_iommu_new_table.exit, label %bb.h
 
 bb.h:                                             ; preds = %x86_64_pt_load_entry_raw.exit
   %i.bg = getelementptr i8, ptr %i.bc, i64 12
@@ -250,13 +251,7 @@ bb.j:                                             ; preds = %bb.i
 table_alloc.exit.i:                               ; preds = %bb.j, %bb.i, %bb.h
   %.1.i.i.i = phi ptr [ %i.bf, %bb.i ], [ %i.bn, %bb.j ], [ %i.bf, %bb.h ] ; 8 uses
   %i.bo = icmp ugt ptr %.1.i.i.i, inttoptr (i64 -4096 to ptr)
-  br i1 %i.bo, label %table_alloc.exit.thread.i, label %bb.k
-
-table_alloc.exit.thread.i:                        ; preds = %table_alloc.exit.i, %x86_64_pt_load_entry_raw.exit
-  %.1.i.i2.i = phi ptr [ %.1.i.i.i, %table_alloc.exit.i ], [ inttoptr (i64 -12 to ptr), %x86_64_pt_load_entry_raw.exit ]
-  %4 = ptrtoint ptr %.1.i.i2.i to i64
-  %5 = trunc nsw i64 %4 to i32
-  br label %pt_iommu_new_table.exit.a
+  br i1 %i.bo, label %pt_iommu_new_table.exit, label %bb.k
 
 bb.k:                                             ; preds = %table_alloc.exit.i
   %i.bp = ptrtoint ptr %.1.i.i.i to i64
@@ -311,6 +306,13 @@ flush_writes_item.exit.i:                         ; preds = %bb.l
   %i.cu = trunc nuw i8 %i.cs to i1
   br i1 %i.cu, label %flush_writes_item.exit, label %.lr.ph.i.i, !prof !96, !llvm.loop !92
 
+pt_iommu_new_table.exit:                          ; preds = %x86_64_pt_load_entry_raw.exit, %table_alloc.exit.i
+  %.1.i.i2.i = phi ptr [ %.1.i.i.i, %table_alloc.exit.i ], [ inttoptr (i64 -12 to ptr), %x86_64_pt_load_entry_raw.exit ]
+  %4 = ptrtoint ptr %.1.i.i2.i to i64
+  %5 = trunc i64 %4 to i32                        ; 2 uses
+  %.not22 = icmp eq i32 %5, 0
+  br i1 %.not22, label %flush_writes_item.exit, label %pt_iommu_new_table.exit.a
+
 bb.m:                                             ; preds = %bb.g
   %.val.val = load ptr, ptr %0, align 8
   %i.cv = getelementptr i8, ptr %.val.val, i64 12
@@ -343,8 +345,8 @@ bb.p:                                             ; preds = %bb.o
   tail call void @clflush_cache_range(ptr noundef %i.di, i32 noundef 8) #15
   br label %flush_writes_item.exit
 
-flush_writes_item.exit:                           ; preds = %.lr.ph.i.i, %bb.l, %flush_writes_item.exit.i, %bb.p, %bb.o, %bb.m, %bb.n
-  %.sroa.20.1 = phi ptr [ %i.cz, %bb.n ], [ %i.cz, %bb.p ], [ %i.cz, %bb.m ], [ %i.cz, %bb.o ], [ %.1.i.i.i, %flush_writes_item.exit.i ], [ %.1.i.i.i, %bb.l ], [ %.1.i.i.i, %.lr.ph.i.i ] ; 2 uses
+flush_writes_item.exit:                           ; preds = %.lr.ph.i.i, %bb.l, %flush_writes_item.exit.i, %bb.p, %bb.o, %bb.m, %bb.n, %pt_iommu_new_table.exit
+  %.sroa.20.1 = phi ptr [ %i.cz, %bb.n ], [ %i.cz, %bb.p ], [ %i.cz, %bb.m ], [ %.sroa.20.0, %pt_iommu_new_table.exit ], [ %i.cz, %bb.o ], [ %.1.i.i.i, %flush_writes_item.exit.i ], [ %.1.i.i.i, %bb.l ], [ %.1.i.i.i, %.lr.ph.i.i ] ; 3 uses
   br label %bb.q
 
 bb.q:                                             ; preds = %bb.t, %flush_writes_item.exit
@@ -404,8 +406,8 @@ bb.x:                                             ; preds = %pt_index_to_va.exit
   %i.ee = icmp eq i32 %i.ed, %2
   br i1 %i.ee, label %pt_iommu_new_table.exit.a, label %bb.e
 
-pt_iommu_new_table.exit.a:                        ; preds = %bb.g, %bb.f, %pt_index_to_va.exit, %bb.x, %bb.t, %x86_64_pt_install_table.exit.i, %table_alloc.exit.thread.i
-  %.018 = phi i32 [ %.0, %bb.t ], [ %5, %table_alloc.exit.thread.i ], [ -11, %x86_64_pt_install_table.exit.i ], [ -98, %bb.f ], [ -11, %bb.x ], [ 0, %pt_index_to_va.exit ], [ -98, %bb.g ]
+pt_iommu_new_table.exit.a:                        ; preds = %bb.g, %bb.f, %pt_index_to_va.exit, %bb.x, %pt_iommu_new_table.exit, %bb.t, %x86_64_pt_install_table.exit.i
+  %.018 = phi i32 [ %.0, %bb.t ], [ -11, %x86_64_pt_install_table.exit.i ], [ -98, %bb.f ], [ 0, %pt_index_to_va.exit ], [ -11, %bb.x ], [ %5, %pt_iommu_new_table.exit ], [ -98, %bb.g ]
   ret i32 %.018
 }
 

@@ -204,7 +204,7 @@ _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceEr
   %.sroa.020.0 = phi i64 [ 1, %bb.e ], [ 3, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit35 ], [ 5, %bb.g ] ; 2 uses
   %.sroa.09.0 = phi i32 [ %i.e, %bb.e ], [ %i.g, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit35 ], [ %spec.select, %bb.g ]
   %i.i = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.020.0
-  %.sroa.3.0.i38 = sub nuw i64 %.val37, %.sroa.020.0
+  %.sroa.3.0.i38 = sub nuw nsw i64 %.val37, %.sroa.020.0
   store ptr %i.i, ptr %1, align 8, !alias.scope !20, !captures !7
   store i64 %.sroa.3.0.i38, ptr %i.a, align 8, !alias.scope !20
   %i.j = getelementptr inbounds nuw i8, ptr %0, i64 4
@@ -279,7 +279,7 @@ _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceEr
   %.sroa.027.0 = phi i64 [ 1, %bb.e ], [ 3, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit44 ], [ 5, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit45 ], [ 9, %bb.g ] ; 2 uses
   %.sroa.016.0 = phi i64 [ %i.e, %bb.e ], [ %i.g, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit44 ], [ %i.i, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit45 ], [ %spec.select, %bb.g ]
   %i.k = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.027.0
-  %.sroa.3.0.i53 = sub nuw i64 %.val48, %.sroa.027.0
+  %.sroa.3.0.i53 = sub nuw nsw i64 %.val48, %.sroa.027.0
   store ptr %i.k, ptr %1, align 8, !alias.scope !23, !captures !7
   store i64 %.sroa.3.0.i53, ptr %i.a, align 8, !alias.scope !23
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -354,7 +354,7 @@ _RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj8_NtNtB4_5array17TryFromSliceEr
   %.sroa.028.0 = phi i64 [ 1, %bb.e ], [ 3, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit45 ], [ 5, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit46 ], [ 9, %bb.g ] ; 2 uses
   %.sroa.019.0 = phi i64 [ %i.e, %bb.e ], [ %i.g, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj2_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit45 ], [ %i.i, %_RNvMNtCskKLDkoKarTP_4core6resultINtB2_6ResultAhj4_NtNtB4_5array17TryFromSliceErrorE6unwrapCseRvVZ55ETAB_11yara_x_capi.exit46 ], [ %spec.select, %bb.g ]
   %i.k = getelementptr inbounds nuw i8, ptr %.val, i64 %.sroa.028.0
-  %.sroa.3.0.i54 = sub nuw i64 %.val49, %.sroa.028.0
+  %.sroa.3.0.i54 = sub nuw nsw i64 %.val49, %.sroa.028.0
   store ptr %i.k, ptr %1, align 8, !alias.scope !26, !captures !7
   store i64 %.sroa.3.0.i54, ptr %i.a, align 8, !alias.scope !26
   %i.l = getelementptr inbounds nuw i8, ptr %0, i64 8

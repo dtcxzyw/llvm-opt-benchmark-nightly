@@ -204,13 +204,12 @@ _RNvMs9_NtNtCs98D8VPWzHuM_14regex_automata4util8alphabetNtB5_7ByteSet14contains_
   call fastcc void @_RNvMs6_NtNtCs98D8VPWzHuM_14regex_automata6hybrid3dfaNtB5_6Config21byte_classes_from_nfa(ptr noalias noundef align 1 captures(address) dereferenceable(256) %i.c, i8 %.val19, ptr nonnull %.val, ptr noalias noundef readonly align 16 captures(address, read_provenance) dereferenceable(32) %i.d)
   %i.at = getelementptr inbounds nuw i8, ptr %1, i64 129
   %i.au = load i8, ptr %i.at, align 1, !range !11, !noundef !7
-  %3 = and i8 %i.au, 1
-  %.sroa.06.0.not = icmp eq i8 %3, 0
+  %3 = trunc i8 %i.au to i1
   %i.av = getelementptr inbounds nuw i8, ptr %i.c, i64 255
   %.val22 = load i8, ptr %i.av, align 1, !noundef !7
   %i.aw = getelementptr inbounds nuw i8, ptr %.val, i64 336
   %i.ax = load i64, ptr %i.aw, align 16, !noundef !7 ; 2 uses
-  br i1 %.sroa.06.0.not, label %bb.f, label %bb.h
+  br i1 %3, label %bb.h, label %bb.f
 
 bb.f:                                             ; preds = %bb.h, %.loopexit
   %.sroa.0.0.i = phi i64 [ %i.bi, %bb.h ], [ 24, %.loopexit ]
@@ -609,14 +608,13 @@ bb.g:                                             ; preds = %bb.f
 bb.h:                                             ; preds = %.loopexit
   %i.ba = getelementptr inbounds nuw i8, ptr %1, i64 129 ; 2 uses
   %i.bb = load i8, ptr %i.ba, align 1, !range !11, !noundef !7
-  %3 = and i8 %i.bb, 1
-  %.sroa.06.0.not = icmp eq i8 %3, 0
+  %3 = trunc i8 %i.bb to i1
   %.val50 = load ptr, ptr %i.f, align 8, !nonnull !7, !noundef !7 ; 3 uses
   %i.bc = getelementptr inbounds nuw i8, ptr %i.d, i64 255
   %.val51 = load i8, ptr %i.bc, align 1, !noundef !7
   %i.bd = getelementptr inbounds nuw i8, ptr %.val50, i64 336
   %i.be = load i64, ptr %i.bd, align 16, !noundef !7 ; 2 uses
-  br i1 %.sroa.06.0.not, label %bb.i, label %bb.k
+  br i1 %3, label %bb.k, label %bb.i
 
 bb.i:                                             ; preds = %bb.k, %bb.h
   %.sroa.0.0.i = phi i64 [ %i.bp, %bb.k ], [ 24, %bb.h ]
@@ -796,9 +794,8 @@ bb.y:                                             ; preds = %_RNvXs1_NtNtCs98D8V
   %i.dx = load i64, ptr %i.dw, align 16, !range !12, !alias.scope !1340, !noundef !7 ; 2 uses
   %i.dy = getelementptr inbounds nuw i8, ptr %1, i64 88
   %.val6.i = load i64, ptr %i.dy, align 8, !alias.scope !1340
-  %4 = and i64 %i.dx, 1
-  %5 = icmp eq i64 %4, 0
-  %.sroa.52.0.i = select i1 %5, i64 undef, i64 %.val6.i
+  %4 = trunc i64 %i.dx to i1
+  %.sroa.52.0.i = select i1 %4, i64 %.val6.i, i64 undef
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(48) %0, ptr noundef nonnull align 16 dereferenceable(48) %1, i64 48, i1 false)
   %.sroa.010.sroa.22.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 144
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 16 dereferenceable(256) %.sroa.010.sroa.22.0..sroa_idx, ptr noundef nonnull align 1 dereferenceable(256) %i.a, i64 256, i1 false)
@@ -811,9 +808,8 @@ bb.y:                                             ; preds = %_RNvXs1_NtNtCs98D8V
   %.sroa.010.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 56
   %i.dz = load i64, ptr %i.du, align 16, !range !12, !alias.scope !1340, !noundef !7
   %i.ea = load <2 x i64>, ptr %i.dr, align 8, !alias.scope !1340
-  %6 = and i64 %i.dz, 1
-  %7 = icmp eq i64 %6, 0
-  %.sroa.5.0.i = select i1 %7, i64 undef, i64 %.val8.i
+  %5 = trunc i64 %i.dz to i1
+  %.sroa.5.0.i = select i1 %5, i64 %.val8.i, i64 undef
   store <2 x i64> %i.ea, ptr %.sroa.010.sroa.5.0..sroa_idx, align 8
   %.sroa.010.sroa.7.0..sroa_idx = getelementptr inbounds nuw i8, ptr %0, i64 72
   store i64 %.sroa.5.0.i, ptr %.sroa.010.sroa.7.0..sroa_idx, align 8

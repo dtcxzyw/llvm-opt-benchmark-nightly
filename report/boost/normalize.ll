@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %"_ZZN5boost4urls6de
   %.0.i = phi ptr [ getelementptr inbounds nuw (i8, ptr @.str.4, i64 3), %bb.b ], [ %.1.i, %"_ZZN5boost4urls6detail14path_ends_withENS_4core17basic_string_viewIcEES4_ENK3$_0clERPKcS8_Rc.exit11.i" ] ; 5 uses
   %i.w = icmp ult ptr %.sroa.016.0.copyload, %.026.i
   %i.x = icmp ugt ptr %.0.i, @.str.4
-  %14 = select i1 %i.w, i1 %i.x, i1 false
+  %14 = and i1 %i.w, %i.x
   br i1 %14, label %bb.d, label %bb.j
 
 bb.d:                                             ; preds = %bb.c
@@ -359,7 +359,7 @@ bb.q:                                             ; preds = %"_ZZN5boost4urls6de
   %.0.i89 = phi ptr [ getelementptr inbounds nuw (i8, ptr @.str.5, i64 2), %bb.p ], [ %.1.i96, %"_ZZN5boost4urls6detail14path_ends_withENS_4core17basic_string_viewIcEES4_ENK3$_0clERPKcS8_Rc.exit11.i95" ] ; 5 uses
   %i.bl = icmp ult ptr %.sroa.012.0.copyload, %.026.i88
   %i.bm = icmp ugt ptr %.0.i89, @.str.5
-  %15 = select i1 %i.bl, i1 %i.bm, i1 false
+  %15 = and i1 %i.bl, %i.bm
   br i1 %15, label %bb.r, label %bb.x
 
 bb.r:                                             ; preds = %bb.q
@@ -502,7 +502,7 @@ bb.ae:                                            ; preds = %"_ZZN5boost4urls6de
   %.0.i109 = phi ptr [ getelementptr inbounds nuw (i8, ptr @.str.6, i64 4), %bb.ad ], [ %.1.i116, %"_ZZN5boost4urls6detail14path_ends_withENS_4core17basic_string_viewIcEES4_ENK3$_0clERPKcS8_Rc.exit11.i115" ] ; 5 uses
   %i.cy = icmp ult ptr %.sroa.08.0.copyload, %.026.i108
   %i.cz = icmp ugt ptr %.0.i109, @.str.6
-  %16 = select i1 %i.cy, i1 %i.cz, i1 false
+  %16 = and i1 %i.cy, %i.cz
   br i1 %16, label %bb.af, label %bb.al
 
 bb.af:                                            ; preds = %bb.ae
@@ -647,7 +647,7 @@ bb.as:                                            ; preds = %"_ZZN5boost4urls6de
   %.0.i130 = phi ptr [ getelementptr inbounds nuw (i8, ptr @.str.7, i64 3), %bb.ar ], [ %.1.i137, %"_ZZN5boost4urls6detail14path_ends_withENS_4core17basic_string_viewIcEES4_ENK3$_0clERPKcS8_Rc.exit11.i136" ] ; 5 uses
   %i.en = icmp ult ptr %.sroa.05.0.copyload, %.026.i129
   %i.eo = icmp ugt ptr %.0.i130, @.str.7
-  %17 = select i1 %i.en, i1 %i.eo, i1 false
+  %17 = and i1 %i.en, %i.eo
   br i1 %17, label %bb.at, label %bb.az
 
 bb.at:                                            ; preds = %bb.as

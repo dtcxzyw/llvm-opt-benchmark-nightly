@@ -204,13 +204,13 @@ fib6_add_gc_list.exit:                            ; preds = %hlist_add_head.exit
   %i.hx = getelementptr i8, ptr %i.hv, i64 2360
   %i.hy = load volatile ptr, ptr %i.hx, align 8
   %.not.i.i.not.i = icmp eq ptr %i.hy, null
-  br i1 %.not.i.i.not.i, label %bb.bn, label %.thread110
+  br i1 %.not.i.i.not.i, label %bb.bn, label %fib6_start_gc.exit.thread
 
 bb.bn:                                            ; preds = %fib6_add_gc_list.exit
   %i.hz = load i32, ptr %i.hl, align 4
   %i.ia = and i32 %i.hz, 4194304
   %.not4.i = icmp eq i32 %i.ia, 0
-  br i1 %.not4.i, label %.thread110, label %bb.bo
+  br i1 %.not4.i, label %fib6_start_gc.exit.thread, label %bb.bo
 
 bb.bo:                                            ; preds = %bb.bn
   %i.ib = load volatile i64, ptr @jiffies, align 64
@@ -219,12 +219,16 @@ bb.bo:                                            ; preds = %bb.bn
   %i.ie = sext i32 %i.id to i64
   %i.if = add i64 %i.ib, %i.ie
   %i.ig = call i32 @mod_timer(ptr noundef %i.hw, i64 noundef %i.if) #15 ; 0 uses
-  br label %.thread110
+  br label %fib6_start_gc.exit.thread
 
 fib6_start_gc.exit:                               ; preds = %node_alloc.exit175.i, %bb.an, %bb.n, %.split.i, %bb.af, %bb.ad, %bb.as, %fib6_add_1.exit
   %.2.i98 = phi ptr [ %.2.i, %fib6_add_1.exit ], [ inttoptr (i64 -12 to ptr), %node_alloc.exit175.i ], [ inttoptr (i64 -12 to ptr), %bb.an ], [ inttoptr (i64 -2 to ptr), %bb.n ], [ inttoptr (i64 -12 to ptr), %.split.i ], [ inttoptr (i64 -12 to ptr), %bb.af ], [ inttoptr (i64 -2 to ptr), %bb.ad ], [ inttoptr (i64 -12 to ptr), %bb.as ]
   %i.ih = ptrtoint ptr %.2.i98 to i64
-  %i.ii = trunc nsw i64 %i.ih to i32
+  %i.ii = trunc i64 %i.ih to i32                  ; 2 uses
+  %.not77 = icmp eq i32 %i.ii, 0
+  br i1 %.not77, label %fib6_start_gc.exit.thread, label %.thread110
+
+fib6_start_gc.exit.thread:                        ; preds = %bb.bo, %bb.bn, %fib6_add_gc_list.exit, %fib6_start_gc.exit
   br label %.thread110
 
 bb.bp:                                            ; preds = %bb.bd
@@ -255,8 +259,8 @@ bb.bt:                                            ; preds = %bb.bs, %bb.bq
   %i.ir = call fastcc ptr @fib6_repair_tree(ptr noundef %i.iq, ptr noundef %.2.i) #19 ; 0 uses
   br label %.thread110
 
-.thread110:                                       ; preds = %fib6_add_gc_list.exit, %bb.bn, %bb.bo, %fib6_start_gc.exit, %bb.bp, %bb.br, %bb.bs, %bb.bt
-  %.1102 = phi i32 [ %.064, %bb.bp ], [ %.064, %bb.br ], [ %.064, %bb.bs ], [ %.064, %bb.bt ], [ %i.ii, %fib6_start_gc.exit ], [ 0, %bb.bo ], [ 0, %bb.bn ], [ 0, %fib6_add_gc_list.exit ]
+.thread110:                                       ; preds = %fib6_start_gc.exit.thread, %fib6_start_gc.exit, %bb.bp, %bb.br, %bb.bs, %bb.bt
+  %.1102 = phi i32 [ %.064, %bb.bp ], [ %.064, %bb.br ], [ %.064, %bb.bs ], [ %.064, %bb.bt ], [ %i.ii, %fib6_start_gc.exit ], [ 0, %fib6_start_gc.exit.thread ]
   call void @llvm.lifetime.end.p0(ptr nonnull %4) #13
   ret i32 %.1102
 }

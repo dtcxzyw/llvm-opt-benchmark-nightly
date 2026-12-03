@@ -204,7 +204,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %2) #12
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %2, i8 0, i64 16, i1 false), !annotation !18
   %i.e = tail call zeroext i1 @intel_connector_needs_modeset(ptr noundef %1, ptr noundef %0) #11
-  br i1 %i.e, label %bb.e, label %mst_connector_atomic_topology_check.exit.thread
+  br i1 %i.e, label %bb.e, label %.sink.split
 
 bb.e:                                             ; preds = %bb.d
   %i.f = load ptr, ptr %i.d, align 8
@@ -267,18 +267,22 @@ bb.l:                                             ; preds = %bb.k, %bb.h, %bb.f
 
 mst_connector_atomic_topology_check.exit.thread30: ; preds = %bb.l, %bb.e
   call void @drm_connector_list_iter_end(ptr noundef nonnull %2) #11
-  br label %mst_connector_atomic_topology_check.exit.thread
+  br label %.sink.split
 
 mst_connector_atomic_topology_check.exit:         ; preds = %bb.i, %bb.g
   %.2.i.in.in = phi ptr [ %i.n, %bb.g ], [ %i.r, %bb.i ]
   %.2.i.in = ptrtoint ptr %.2.i.in.in to i64
-  %.2.i = trunc nsw i64 %.2.i.in to i32
+  %.2.i = trunc i64 %.2.i.in to i32               ; 2 uses
   call void @drm_connector_list_iter_end(ptr noundef nonnull %2) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #12
-  br label %bb.m
+  %.not27 = icmp eq i32 %.2.i, 0
+  br i1 %.not27, label %mst_connector_atomic_topology_check.exit.thread, label %bb.m
 
-mst_connector_atomic_topology_check.exit.thread:  ; preds = %bb.d, %mst_connector_atomic_topology_check.exit.thread30
+.sink.split:                                      ; preds = %bb.d, %mst_connector_atomic_topology_check.exit.thread30
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #12
+  br label %mst_connector_atomic_topology_check.exit.thread
+
+mst_connector_atomic_topology_check.exit.thread:  ; preds = %.sink.split, %mst_connector_atomic_topology_check.exit
   %i.y = call zeroext i1 @intel_connector_needs_modeset(ptr noundef %1, ptr noundef %0) #11 ; 0 uses
   %i.z = getelementptr i8, ptr %0, i64 2792
   %i.aa = getelementptr i8, ptr %0, i64 2800
@@ -288,7 +292,7 @@ mst_connector_atomic_topology_check.exit.thread:  ; preds = %bb.d, %mst_connecto
   %i.ae = call i32 @drm_dp_atomic_release_time_slots(ptr noundef %1, ptr noundef %i.ac, ptr noundef %i.ad) #11
   br label %bb.m
 
-bb.m:                                             ; preds = %mst_connector_atomic_topology_check.exit, %mst_connector_atomic_topology_check.exit.thread33, %bb.a, %mst_connector_atomic_topology_check.exit.thread
+bb.m:                                             ; preds = %mst_connector_atomic_topology_check.exit.thread33, %mst_connector_atomic_topology_check.exit, %bb.a, %mst_connector_atomic_topology_check.exit.thread
   %.0 = phi i32 [ %i.ae, %mst_connector_atomic_topology_check.exit.thread ], [ %i.a, %bb.a ], [ %.2.i, %mst_connector_atomic_topology_check.exit ], [ %i.t, %mst_connector_atomic_topology_check.exit.thread33 ]
   ret i32 %.0
 }

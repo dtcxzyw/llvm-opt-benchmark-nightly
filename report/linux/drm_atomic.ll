@@ -204,8 +204,8 @@ __drm_to_dev.exit:                                ; preds = %bb.c, %bb.d
   %i.u = getelementptr i8, ptr %0, i64 32
   br label %bb.e
 
-bb.e:                                             ; preds = %.lr.ph, %drm_atomic_add_affected_colorops.exit.thread.a
-  %.pn54 = phi ptr [ %.pn51.a, %.lr.ph ], [ %.pn, %drm_atomic_add_affected_colorops.exit.thread.a ] ; 5 uses
+bb.e:                                             ; preds = %.lr.ph, %.thread.loopexit.split.loop.exit48
+  %.pn54 = phi ptr [ %.pn51.a, %.lr.ph ], [ %.pn, %.thread.loopexit.split.loop.exit48 ] ; 5 uses
   %.03255 = getelementptr i8, ptr %.pn54, i64 -8  ; 5 uses
   %i.v = load i32, ptr %i.t, align 4
   %i.w = getelementptr i8, ptr %.pn54, i64 1212   ; 2 uses
@@ -213,7 +213,7 @@ bb.e:                                             ; preds = %.lr.ph, %drm_atomic
   %i.x = shl nuw i32 1, %.032.val
   %i.y = and i32 %i.x, %i.v
   %.not35 = icmp eq i32 %i.y, 0
-  br i1 %.not35, label %drm_atomic_add_affected_colorops.exit.thread.a, label %bb.f
+  br i1 %.not35, label %.thread.loopexit.split.loop.exit48, label %bb.f
 
 bb.f:                                             ; preds = %bb.e
   %i.z = tail call ptr @drm_atomic_get_plane_state(ptr noundef %0, ptr noundef %.03255) #16 ; 3 uses
@@ -229,7 +229,7 @@ bb.h:                                             ; preds = %bb.f
   %i.ad = getelementptr i8, ptr %i.z, i64 152
   %i.ae = load ptr, ptr %i.ad, align 8
   %.not36 = icmp eq ptr %i.ae, null
-  br i1 %.not36, label %drm_atomic_add_affected_colorops.exit.thread.a, label %bb.i
+  br i1 %.not36, label %.thread.loopexit.split.loop.exit48, label %bb.i
 
 bb.i:                                             ; preds = %bb.h
   %.val.i = load ptr, ptr %i.u, align 8
@@ -268,7 +268,7 @@ __drm_to_dev.exit.i:                              ; preds = %bb.l, %bb.k
   %i.as = getelementptr i8, ptr %i.ar, i64 672    ; 2 uses
   %.pn28.i = load ptr, ptr %i.as, align 8         ; 2 uses
   %.not2730.i = icmp eq ptr %.pn28.i, %i.as
-  br i1 %.not2730.i, label %drm_atomic_add_affected_colorops.exit.thread.a, label %.lr.ph.i
+  br i1 %.not2730.i, label %.thread.loopexit.split.loop.exit48, label %.lr.ph.i
 
 .lr.ph.i:                                         ; preds = %__drm_to_dev.exit.i, %bb.n
   %i.at = phi ptr [ %i.ay, %bb.n ], [ %i.ar, %__drm_to_dev.exit.i ]
@@ -282,7 +282,7 @@ bb.m:                                             ; preds = %.lr.ph.i
   %.02332.i = getelementptr i8, ptr %.pn31.i, i64 -8
   %i.aw = tail call ptr @drm_atomic_get_colorop_state(ptr noundef %0, ptr noundef %.02332.i) #16 ; 2 uses
   %i.ax = icmp ugt ptr %i.aw, inttoptr (i64 -4096 to ptr)
-  br i1 %i.ax, label %.thread.loopexit.split.loop.exit48, label %._crit_edge.i
+  br i1 %i.ax, label %drm_atomic_add_affected_colorops.exit.thread.a, label %._crit_edge.i
 
 ._crit_edge.i:                                    ; preds = %bb.m
   %.pre.i = load ptr, ptr %.03255, align 8
@@ -293,22 +293,23 @@ bb.n:                                             ; preds = %._crit_edge.i, %.lr
   %.pn.i = load ptr, ptr %.pn31.i, align 8        ; 2 uses
   %i.az = getelementptr i8, ptr %i.ay, i64 672
   %.not27.i = icmp eq ptr %.pn.i, %i.az
-  br i1 %.not27.i, label %drm_atomic_add_affected_colorops.exit.thread.a, label %.lr.ph.i, !llvm.loop !4
+  br i1 %.not27.i, label %.thread.loopexit.split.loop.exit48, label %.lr.ph.i, !llvm.loop !4
 
-drm_atomic_add_affected_colorops.exit.thread.a:   ; preds = %bb.n, %__drm_to_dev.exit.i, %bb.h, %bb.e
+drm_atomic_add_affected_colorops.exit.thread.a:   ; preds = %bb.m
+  %2 = ptrtoint ptr %i.aw to i64
+  %3 = trunc i64 %2 to i32                        ; 2 uses
+  %.not46.a = icmp eq i32 %3, 0
+  br i1 %.not46.a, label %.thread.loopexit.split.loop.exit48, label %.thread
+
+.thread.loopexit.split.loop.exit48:               ; preds = %bb.n, %__drm_to_dev.exit.i, %drm_atomic_add_affected_colorops.exit.thread.a, %bb.h, %bb.e
   %.pn = load ptr, ptr %.pn54, align 8            ; 2 uses
-  %2 = load ptr, ptr %i.q, align 8
-  %3 = getelementptr i8, ptr %2, i64 648
-  %.not46.a = icmp eq ptr %.pn, %3
-  br i1 %.not46.a, label %.thread, label %bb.e, !llvm.loop !71
+  %4 = load ptr, ptr %i.q, align 8
+  %5 = getelementptr i8, ptr %4, i64 648
+  %.not46 = icmp eq ptr %.pn, %5
+  br i1 %.not46, label %.thread, label %bb.e, !llvm.loop !71
 
-.thread.loopexit.split.loop.exit48:               ; preds = %bb.m
-  %4 = ptrtoint ptr %i.aw to i64
-  %5 = trunc i64 %4 to i32
-  br label %.thread
-
-.thread:                                          ; preds = %drm_atomic_add_affected_colorops.exit.thread.a, %.thread.loopexit.split.loop.exit48, %__drm_to_dev.exit, %bb.g
-  %.3 = phi i32 [ %i.ac, %bb.g ], [ %5, %.thread.loopexit.split.loop.exit48 ], [ 0, %__drm_to_dev.exit ], [ 0, %drm_atomic_add_affected_colorops.exit.thread.a ]
+.thread:                                          ; preds = %.thread.loopexit.split.loop.exit48, %drm_atomic_add_affected_colorops.exit.thread.a, %__drm_to_dev.exit, %bb.g
+  %.3 = phi i32 [ %i.ac, %bb.g ], [ 0, %__drm_to_dev.exit ], [ 0, %.thread.loopexit.split.loop.exit48 ], [ %3, %drm_atomic_add_affected_colorops.exit.thread.a ]
   ret i32 %.3
 }
 

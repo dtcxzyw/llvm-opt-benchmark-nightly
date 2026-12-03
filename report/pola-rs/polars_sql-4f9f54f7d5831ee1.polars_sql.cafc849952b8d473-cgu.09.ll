@@ -204,9 +204,9 @@ bb.a:
   %i.e = extractvalue { i8, i8 } %i.d, 0, !dbg !17960 ; 2 uses
   %.not.not = icmp eq i8 %i.e, 2, !dbg !17961
   %i.f = extractvalue { i8, i8 } %i.d, 1, !dbg !17962
+  %1 = trunc i8 %i.e to i1, !dbg !17962
   %.sroa.3.0 = select i1 %.not.not, i8 undef, i8 %i.f, !dbg !17962
-  %.sroa.0.0 = trunc i8 %i.e to i1, !dbg !17962
-  %i.g = insertvalue { i1, i8 } poison, i1 %.sroa.0.0, 0, !dbg !17963
+  %i.g = insertvalue { i1, i8 } poison, i1 %1, 0, !dbg !17963
   %i.h = insertvalue { i1, i8 } %i.g, i8 %.sroa.3.0, 1, !dbg !17963
   ret { i1, i8 } %i.h, !dbg !17963
 }

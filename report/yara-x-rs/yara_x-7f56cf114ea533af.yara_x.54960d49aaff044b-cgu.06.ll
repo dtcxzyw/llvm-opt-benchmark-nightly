@@ -205,7 +205,7 @@ _RNvMs0_NtCscjxkGEBy879_6bitvec5sliceNtB5_8BitSlice7replaceCs7gfv9tzbXmh_6yara_x
 switch.lookup3628:                                ; preds = %bb.kt, %_RNvMs0_NtCscjxkGEBy879_6bitvec5sliceNtB5_8BitSlice7replaceCs7gfv9tzbXmh_6yara_x.exit
   %i.are = load i64, ptr %.sroa.048.01998, align 8, !range !34, !noundef !10
   %i.arf = call i64 @llvm.usub.sat.i64(i64 %i.are, i64 1)
-  %switch.cast = trunc nuw i64 %i.arf to i24
+  %switch.cast = trunc nuw nsw i64 %i.arf to i24
   %switch.shiftamt = shl nuw nsw i24 %switch.cast, 3
   %switch.downshift = lshr i24 66048, %switch.shiftamt
   %switch.masked = trunc i24 %switch.downshift to i8
@@ -608,11 +608,10 @@ bb.uz:                                            ; preds = %bb.uy
   %i.bte = and i16 %i.btb, 64                     ; 3 uses
   %.not200.i.i = icmp eq i16 %i.bte, 0
   %i.btf = lshr i16 %i.btb, 1
-  %spec.select.i.i = and i16 %i.btf, 2
-  %2 = shl nuw nsw i8 %.sroa.0.sroa.7.0.i, 5
-  %3 = and i8 %2, 32
-  %4 = zext nneg i8 %3 to i16
-  %.sroa.0119.1.i.i = or disjoint i16 %spec.select.i.i, %4 ; 3 uses
+  %spec.select.i.i = and i16 %i.btf, 2            ; 2 uses
+  %2 = trunc i8 %.sroa.0.sroa.7.0.i to i1
+  %3 = or disjoint i16 %spec.select.i.i, 32
+  %.sroa.0119.1.i.i = select i1 %2, i16 %3, i16 %spec.select.i.i ; 3 uses
   %i.btg = icmp ne i64 %.sroa.0.sroa.0.0.i, 4
   call void @llvm.assume(i1 %i.btg)
   %i.bth = icmp eq i64 %.sroa.0.sroa.0.0.i, 3
@@ -854,7 +853,7 @@ bb.vq:                                            ; preds = %bb.vy, %.lr.ph.i.i5
   %i.bvh = add nuw nsw i64 %.sroa.8.0206.i.i, 1
   %i.bvi = icmp eq i64 %.sroa.8.0206.i.i, %i.bug
   %spec.select203.i.i = select i1 %i.bvi, i16 %spec.select203.v.i.i, i16 0
-  %.sroa.0137.0.i.i = or disjoint i16 %spec.select203.i.i, %.sroa.0119.1.i.i ; 4 uses
+  %.sroa.0137.0.i.i = or disjoint i16 %spec.select203.i.i, %.sroa.0119.1.i.i ; 5 uses
   %i.bvj = load i64, ptr %.sroa.0135.0207.i.i, align 8, !range !35, !alias.scope !4795, !noalias !4756, !noundef !10 ; 2 uses
   %i.bvk = icmp ne i64 %i.bvj, 4
   call void @llvm.assume(i1 %i.bvk)
@@ -1011,9 +1010,9 @@ bb.vz:                                            ; preds = %.noexc51.i
   br label %.loopexit278.i
 
 bb.wa:                                            ; preds = %.noexc51.i
-  %5 = shl nuw nsw i8 %.val61.i.i, 5
-  %6 = and i8 %5, 32
-  %7 = zext nneg i8 %6 to i16
+  %4 = trunc i8 %.val61.i.i to i1
+  %5 = or i16 %.sroa.0137.0.i.i, 32
+  %spec.select204.i.i = select i1 %4, i16 %5, i16 %.sroa.0137.0.i.i
   %.sroa.441.0.copyload.i.i = load i64, ptr %.sroa.441.0..sroa_idx.i.i, align 8, !noalias !4796 ; 2 uses
   %.sroa.542.0.copyload.i.i = load ptr, ptr %.sroa.542.0..sroa_idx.i.i, align 8, !noalias !4796 ; 2 uses
   %.sroa.643.0.copyload.i.i = load i8, ptr %.sroa.643.0..sroa_idx.i.i, align 8, !noalias !4796
@@ -1024,8 +1023,7 @@ bb.wa:                                            ; preds = %.noexc51.i
   store ptr %.sroa.542.0.copyload.i.i, ptr %.sroa.350.0..sroa_idx.i.i, align 8, !noalias !4796
   %i.bww = zext i8 %.sroa.643.0.copyload.i.i to i16
   %i.bwx = shl nuw nsw i16 %i.bww, 6
-  %8 = or disjoint i16 %i.bwx, %7
-  %spec.select205.i.i = or i16 %8, %.sroa.0137.0.i.i ; 2 uses
+  %spec.select205.i.i = or disjoint i16 %i.bwx, %spec.select204.i.i ; 2 uses
   %i.bwy = inttoptr i64 %.sroa.441.0.copyload.i.i to ptr ; 2 uses
   %i.bwz = ptrtoint ptr %.sroa.542.0.copyload.i.i to i64
   br i1 %.not198.i.i, label %bb.wb, label %bb.wc
@@ -1061,7 +1059,7 @@ bb.wf:                                            ; preds = %bb.we, %bb.wd
   %.sroa.0170.sroa.5.0.i.i = phi i64 [ %.sroa.0170.sroa.5.0.extract.shift.i.i, %bb.wd ], [ %i.bxh, %bb.we ]
   %.sroa.0170.sroa.0.0.i.i = phi i32 [ %.sroa.0170.sroa.0.0.extract.trunc.i.i, %bb.wd ], [ %i.bxe, %bb.we ]
   %.sroa.6171.0.i.i = phi i32 [ %.sroa.6171.0.copyload.i.i, %bb.wd ], [ %.sroa.6171.8.insert.ext.i.i, %bb.we ]
-  %i.bxi = or disjoint i16 %spec.select205.i.i, 1
+  %i.bxi = or i16 %spec.select205.i.i, 1
   %.sroa.0170.sroa.5.0.insert.shift.i.i = shl nuw i64 %.sroa.0170.sroa.5.0.i.i, 32
   %.sroa.0170.sroa.0.0.insert.ext.i.i = zext i32 %.sroa.0170.sroa.0.0.i.i to i64
   %.sroa.0170.sroa.0.0.insert.insert.i.i = or disjoint i64 %.sroa.0170.sroa.5.0.insert.shift.i.i, %.sroa.0170.sroa.0.0.insert.ext.i.i
@@ -1464,11 +1462,10 @@ _RNvMs2_NtNtCs7gfv9tzbXmh_6yara_x2re3hirNtB5_3Hir22is_alternation_literal.exit.t
   %i.cco = and i16 %.val29.i, 64
   %.not247.i = icmp eq i16 %i.cco, 0
   %i.ccp = or disjoint i16 %spec.select.i527, 24
-  %.sroa.0.1214.i = select i1 %.not247.i, i16 %spec.select.i527, i16 %i.ccp
-  %9 = shl i8 %.sroa.0.sroa.7.0.i, 5
-  %10 = and i8 %9, 32
-  %11 = zext nneg i8 %10 to i16
-  %.sroa.0.2.i = or disjoint i16 %.sroa.0.1214.i, %11 ; 2 uses
+  %.sroa.0.1214.i = select i1 %.not247.i, i16 %spec.select.i527, i16 %i.ccp ; 2 uses
+  %6 = trunc i8 %.sroa.0.sroa.7.0.i to i1
+  %7 = or disjoint i16 %.sroa.0.1214.i, 32
+  %.sroa.0.2.i = select i1 %6, i16 %7, i16 %.sroa.0.1214.i ; 2 uses
   %i.ccq = and i16 %.val29.i, 7
   %or.cond.not248.i = icmp eq i16 %i.ccq, 0
   br i1 %or.cond.not248.i, label %bb.yf, label %bb.abf
@@ -1871,7 +1868,7 @@ bb.abi:                                           ; preds = %bb.abg
 bb.abj:                                           ; preds = %bb.abi
   %i.cjf = ptrtoint ptr %i.cjb to i64
   %i.cjg = inttoptr i64 %i.cja to ptr             ; 2 uses
-  %i.cjh = or disjoint i16 %spec.select252.i, 1
+  %i.cjh = or i16 %spec.select252.i, 1
   %i.cji = getelementptr inbounds nuw [40 x i8], ptr %i.cjg, i64 %i.cjf
   call void @llvm.experimental.noalias.scope.decl(metadata !4875)
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c), !noalias !4757

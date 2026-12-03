@@ -202,38 +202,38 @@ bb.a:
 }
 
 ; Function Attrs: nonlazybind uwtable
-define hidden { i64, i64 } @_RNvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1i_6vectorINtB2d_6VectorxE6to_vecxE0EINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB1k_6errors5ErrorEENtNtNtB4_6traits8iterator8Iterator4nextCsabmDd0H9iBj_19polars_arrow_format(ptr noalias noundef align 8 dereferenceable(40) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !848 !guid !857 {
+define hidden { i64, i64 } @_RNvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1i_6vectorINtB2d_6VectorxE6to_vecxE0EINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB1k_6errors5ErrorEENtNtNtB4_6traits8iterator8Iterator4nextCsabmDd0H9iBj_19polars_arrow_format(ptr noalias noundef align 8 dereferenceable(40) %0) unnamed_addr #0 personality ptr @rust_eh_personality !dbg !848 !guid !855 {
 bb.a:
   %i.a = alloca [0 x i8], align 1
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !861
-  %i.c = load ptr, ptr %i.b, align 8, !dbg !861, !alias.scope !859, !nonnull !11, !align !34, !noundef !11
-  %i.d = call { i64, i64 } @_RINvXs0_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3mapINtB6_3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB12_6vectorINtB1X_6VectorxE6to_vecxE0ENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvXB8_INtB8_12GenericShuntBN_INtNtBc_6result6ResultNtNtBc_7convert10InfallibleNtNtB14_6errors5ErrorEEB2B_8try_folduNCINvNvB2B_12try_for_each4callxINtNtNtBc_3ops12control_flow11ControlFlowxENcNtB5I_5Break0E0B5I_E0IB5J_B5I_EECsabmDd0H9iBj_19polars_arrow_format(ptr noalias noundef nonnull align 8 dereferenceable(40) %0, ptr noalias noundef nonnull %i.a, ptr noalias noundef nonnull align 16 dereferenceable(80) %i.c), !dbg !862 ; 2 uses
-  %i.e = extractvalue { i64, i64 } %i.d, 0, !dbg !863 ; 2 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 32, !dbg !859
+  %i.c = load ptr, ptr %i.b, align 8, !dbg !859, !alias.scope !857, !nonnull !11, !align !34, !noundef !11
+  %i.d = call { i64, i64 } @_RINvXs0_NtNtNtCscgRAwXFJnXP_4core4iter8adapters3mapINtB6_3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB12_6vectorINtB1X_6VectorxE6to_vecxE0ENtNtNtBa_6traits8iterator8Iterator8try_folduNCINvXB8_INtB8_12GenericShuntBN_INtNtBc_6result6ResultNtNtBc_7convert10InfallibleNtNtB14_6errors5ErrorEEB2B_8try_folduNCINvNvB2B_12try_for_each4callxINtNtNtBc_3ops12control_flow11ControlFlowxENcNtB5I_5Break0E0B5I_E0IB5J_B5I_EECsabmDd0H9iBj_19polars_arrow_format(ptr noalias noundef nonnull align 8 dereferenceable(40) %0, ptr noalias noundef nonnull %i.a, ptr noalias noundef nonnull align 16 dereferenceable(80) %i.c), !dbg !860 ; 2 uses
+  %i.e = extractvalue { i64, i64 } %i.d, 0, !dbg !861 ; 2 uses
   %i.f = extractvalue { i64, i64 } %i.d, 1
-  %.not = trunc i64 %i.e to i1, !dbg !864
-  %.sroa.3.0 = select i1 %.not, i64 %i.f, i64 undef, !dbg !865
-  %.sroa.0.0 = and i64 %i.e, 1, !dbg !865
-  %i.g = insertvalue { i64, i64 } poison, i64 %.sroa.0.0, 0, !dbg !866
-  %i.h = insertvalue { i64, i64 } %i.g, i64 %.sroa.3.0, 1, !dbg !866
-  ret { i64, i64 } %i.h, !dbg !866
+  %.not = trunc i64 %i.e to i1, !dbg !862
+  %.sroa.3.0 = select i1 %.not, i64 %i.f, i64 undef, !dbg !862
+  %.sroa.0.0 = and i64 %i.e, 1, !dbg !862
+  %i.g = insertvalue { i64, i64 } poison, i64 %.sroa.0.0, 0, !dbg !863
+  %i.h = insertvalue { i64, i64 } %i.g, i64 %.sroa.3.0, 1, !dbg !863
+  ret { i64, i64 } %i.h, !dbg !863
 }
 
 ; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(read, argmem: readwrite, inaccessiblemem: none, target_mem: none) uwtable
-define hidden void @_RNvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1i_6vectorINtB2d_6VectorxE6to_vecxE0EINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB1k_6errors5ErrorEENtNtNtB4_6traits8iterator8Iterator9size_hintCsabmDd0H9iBj_19polars_arrow_format(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) initializes((0, 24)) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(40) %1) unnamed_addr #1 !dbg !867 !guid !870 {
+define hidden void @_RNvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1i_6vectorINtB2d_6VectorxE6to_vecxE0EINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB1k_6errors5ErrorEENtNtNtB4_6traits8iterator8Iterator9size_hintCsabmDd0H9iBj_19polars_arrow_format(ptr dead_on_unwind noalias nofree noundef writable writeonly sret([24 x i8]) align 8 captures(none) dereferenceable(24) initializes((0, 24)) %0, ptr noalias noundef readonly align 8 captures(none) dereferenceable(40) %1) unnamed_addr #1 !dbg !864 !guid !867 {
 bb.a:
-  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 32, !dbg !873
-  %i.b = load ptr, ptr %i.a, align 8, !dbg !873, !nonnull !11, !align !34, !noundef !11
-  %i.c = load i8, ptr %i.b, align 16, !dbg !874, !range !29, !noundef !11
-  %.not = icmp eq i8 %i.c, 9, !dbg !874
-  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24, !dbg !873
-  %.val = load i64, ptr %i.d, align 8, !dbg !873
-  %.sink = select i1 %.not, i64 %.val, i64 0, !dbg !873
-  store i64 0, ptr %0, align 8, !dbg !875
-  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !875
-  store i64 1, ptr %i.e, align 8, !dbg !875
-  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !875
-  store i64 %.sink, ptr %i.f, align 8, !dbg !875
-  ret void, !dbg !876
+  %i.a = getelementptr inbounds nuw i8, ptr %1, i64 32, !dbg !870
+  %i.b = load ptr, ptr %i.a, align 8, !dbg !870, !nonnull !11, !align !34, !noundef !11
+  %i.c = load i8, ptr %i.b, align 16, !dbg !871, !range !29, !noundef !11
+  %.not = icmp eq i8 %i.c, 9, !dbg !871
+  %i.d = getelementptr inbounds nuw i8, ptr %1, i64 24, !dbg !870
+  %.val = load i64, ptr %i.d, align 8, !dbg !870
+  %.sink = select i1 %.not, i64 %.val, i64 0, !dbg !870
+  store i64 0, ptr %0, align 8, !dbg !872
+  %i.e = getelementptr inbounds nuw i8, ptr %0, i64 8, !dbg !872
+  store i64 1, ptr %i.e, align 8, !dbg !872
+  %i.f = getelementptr inbounds nuw i8, ptr %0, i64 16, !dbg !872
+  store i64 %.sink, ptr %i.f, align 8, !dbg !872
+  ret void, !dbg !873
 }
 
 ; Function Attrs: nounwind nonlazybind uwtable
@@ -636,30 +636,27 @@ begin_hunk_1_@llvm.experimental.noalias.scope.decl
 !848 = distinct !DISubprogram(name: "next<core::iter::adapters::map::Map<planus::vectors::iterators::Iter<i64>, planus::vectors::vector::{impl#4}::to_vec::{closure_env#0}<i64, i64>>, core::result::Result<core::convert::Infallible, planus::errors::Error>>", linkageName: "_RNvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1i_6vectorINtB2d_6VectorxE6to_vecxE0EINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB1k_6errors5ErrorEENtNtNtB4_6traits8iterator8Iterator4nextCsabmDd0H9iBj_19polars_arrow_format", scope: !33, file: !7, line: 176, type: !12, scopeLine: 176, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
 !849 = distinct !DISubprogram(name: "try_fold<core::iter::adapters::map::Map<planus::vectors::iterators::Iter<i64>, planus::vectors::vector::{impl#4}::to_vec::{closure_env#0}<i64, i64>>, core::result::Result<core::convert::Infallible, planus::errors::Error>, (), core::iter::traits::iterator::Iterator::try_for_each::call::{closure_env#0}<i64, core::ops::control_flow::ControlFlow<i64, ()>, fn(i64) -> core::ops::control_flow::ControlFlow<i64, ()>>, core::ops::control_flow::ControlFlow<i64, ()>>", linkageName: "_RINvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB3_12GenericShuntINtNtB3_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1j_6vectorINtB2e_6VectorxE6to_vecxE0EINtNtB7_6result6ResultNtNtB7_7convert10InfallibleNtNtB1l_6errors5ErrorEENtNtNtB5_6traits8iterator8Iterator8try_folduNCINvNvB42_12try_for_each4callxINtNtNtB7_3ops12control_flow11ControlFlowxENcNtB5f_5Break0E0B5f_ECsabmDd0H9iBj_19polars_arrow_format", scope: !33, file: !7, line: 189, type: !12, scopeLine: 189, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
 !850 = distinct !DISubprogram(name: "try_for_each<core::iter::adapters::GenericShunt<core::iter::adapters::map::Map<planus::vectors::iterators::Iter<i64>, planus::vectors::vector::{impl#4}::to_vec::{closure_env#0}<i64, i64>>, core::result::Result<core::convert::Infallible, planus::errors::Error>>, fn(i64) -> core::ops::control_flow::ControlFlow<i64, ()>, core::ops::control_flow::ControlFlow<i64, ()>>", linkageName: "_RINvYINtNtNtCscgRAwXFJnXP_4core4iter8adapters12GenericShuntINtNtB6_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1g_6vectorINtB2b_6VectorxE6to_vecxE0EINtNtBa_6result6ResultNtNtBa_7convert10InfallibleNtNtB1i_6errors5ErrorEENtNtNtB8_6traits8iterator8Iterator12try_for_eachNcNtINtNtNtBa_3ops12control_flow11ControlFlowxE5Break0B4P_ECsabmDd0H9iBj_19polars_arrow_format", scope: !20, file: !17, line: 2560, type: !12, scopeLine: 2560, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
-!851 = distinct !DILocation(line: 2571, column: 14, scope: !850, inlinedAt: !858)
+!851 = distinct !DILocation(line: 2571, column: 14, scope: !850, inlinedAt: !856)
 !852 = distinct !{!852, i1 true, !"_RINvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB3_12GenericShuntINtNtB3_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1j_6vectorINtB2e_6VectorxE6to_vecxE0EINtNtB7_6result6ResultNtNtB7_7convert10InfallibleNtNtB1l_6errors5ErrorEENtNtNtB5_6traits8iterator8Iterator8try_folduNCINvNvB42_12try_for_each4callxINtNtNtB7_3ops12control_flow11ControlFlowxENcNtB5f_5Break0E0B5f_ECsabmDd0H9iBj_19polars_arrow_format"}
 !853 = distinct !{!853, !852, !"_RINvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB3_12GenericShuntINtNtB3_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1j_6vectorINtB2e_6VectorxE6to_vecxE0EINtNtB7_6result6ResultNtNtB7_7convert10InfallibleNtNtB1l_6errors5ErrorEENtNtNtB5_6traits8iterator8Iterator8try_folduNCINvNvB42_12try_for_each4callxINtNtNtB7_3ops12control_flow11ControlFlowxENcNtB5f_5Break0E0B5f_ECsabmDd0H9iBj_19polars_arrow_format: argument 0"}
-!854 = distinct !DISubprogram(name: "into_try<core::ops::control_flow::ControlFlow<i64, ()>>", linkageName: "_RNvMs3_NtNtCscgRAwXFJnXP_4core3ops12control_flowINtB5_11ControlFlowIBL_xEE8into_tryCsabmDd0H9iBj_19polars_arrow_format", scope: !39, file: !36, line: 438, type: !12, scopeLine: 438, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
-!855 = distinct !DILocation(line: 202, column: 14, scope: !849, inlinedAt: !851)
-!856 = distinct !DISubprogram(name: "break_value<i64, ()>", linkageName: "_RNvMs1_NtNtCscgRAwXFJnXP_4core3ops12control_flowINtB5_11ControlFlowxE11break_valueCsabmDd0H9iBj_19polars_arrow_format", scope: !39, file: !36, line: 190, type: !12, scopeLine: 190, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
-!857 = !{i64 -7712415440966343696}
-!858 = !DILocation(line: 177, column: 14, scope: !848)
-!859 = !{!853}
-!860 = !DILocation(line: 177, column: 47, scope: !848)
-!861 = !DILocation(line: 195, column: 29, scope: !849, inlinedAt: !851)
-!862 = !DILocation(line: 195, column: 14, scope: !849, inlinedAt: !851)
-!863 = !DILocation(line: 194, column: 9, scope: !849, inlinedAt: !851)
-!864 = !DILocation(line: 439, column: 9, scope: !854, inlinedAt: !855)
-!865 = !DILocation(line: 194, column: 9, scope: !856, inlinedAt: !860)
-!866 = !DILocation(line: 178, column: 6, scope: !848)
-!867 = distinct !DISubprogram(name: "size_hint<core::iter::adapters::map::Map<planus::vectors::iterators::Iter<i64>, planus::vectors::vector::{impl#4}::to_vec::{closure_env#0}<i64, i64>>, core::result::Result<core::convert::Infallible, planus::errors::Error>>", linkageName: "_RNvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1i_6vectorINtB2d_6VectorxE6to_vecxE0EINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB1k_6errors5ErrorEENtNtNtB4_6traits8iterator8Iterator9size_hintCsabmDd0H9iBj_19polars_arrow_format", scope: !33, file: !7, line: 180, type: !12, scopeLine: 180, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
-!868 = distinct !DISubprogram(name: "is_some<core::result::Result<core::convert::Infallible, planus::errors::Error>>", linkageName: "_RNvMNtCscgRAwXFJnXP_4core6optionINtB2_6OptionINtNtB4_6result6ResultNtNtB4_7convert10InfallibleNtNtCsfyRUffk9zcp_6planus6errors5ErrorEE7is_someCsabmDd0H9iBj_19polars_arrow_format", scope: !43, file: !40, line: 635, type: !12, scopeLine: 635, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
-!869 = distinct !DILexicalBlock(scope: !868, file: !41, line: 429, column: 9)
-!870 = !{i64 -1008737892700935708}
-!871 = !DILexicalBlockFile(scope: !869, file: !40, discriminator: 0)
-!872 = !DILocation(line: 181, column: 26, scope: !867)
-!873 = !DILocation(line: 181, column: 12, scope: !867)
-!874 = !DILocation(line: 636, column: 18, scope: !871, inlinedAt: !872)
-!875 = !DILocation(line: 0, scope: !867)
-!876 = !DILocation(line: 187, column: 6, scope: !867)
+!854 = distinct !DISubprogram(name: "break_value<i64, ()>", linkageName: "_RNvMs1_NtNtCscgRAwXFJnXP_4core3ops12control_flowINtB5_11ControlFlowxE11break_valueCsabmDd0H9iBj_19polars_arrow_format", scope: !39, file: !36, line: 190, type: !12, scopeLine: 190, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
+!855 = !{i64 -7712415440966343696}
+!856 = !DILocation(line: 177, column: 14, scope: !848)
+!857 = !{!853}
+!858 = !DILocation(line: 177, column: 47, scope: !848)
+!859 = !DILocation(line: 195, column: 29, scope: !849, inlinedAt: !851)
+!860 = !DILocation(line: 195, column: 14, scope: !849, inlinedAt: !851)
+!861 = !DILocation(line: 194, column: 9, scope: !849, inlinedAt: !851)
+!862 = !DILocation(line: 194, column: 9, scope: !854, inlinedAt: !858)
+!863 = !DILocation(line: 178, column: 6, scope: !848)
+!864 = distinct !DISubprogram(name: "size_hint<core::iter::adapters::map::Map<planus::vectors::iterators::Iter<i64>, planus::vectors::vector::{impl#4}::to_vec::{closure_env#0}<i64, i64>>, core::result::Result<core::convert::Infallible, planus::errors::Error>>", linkageName: "_RNvXNtNtCscgRAwXFJnXP_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtCsfyRUffk9zcp_6planus7vectors9iterators4IterxENCINvMs2_NtB1i_6vectorINtB2d_6VectorxE6to_vecxE0EINtNtB6_6result6ResultNtNtB6_7convert10InfallibleNtNtB1k_6errors5ErrorEENtNtNtB4_6traits8iterator8Iterator9size_hintCsabmDd0H9iBj_19polars_arrow_format", scope: !33, file: !7, line: 180, type: !12, scopeLine: 180, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
+!865 = distinct !DISubprogram(name: "is_some<core::result::Result<core::convert::Infallible, planus::errors::Error>>", linkageName: "_RNvMNtCscgRAwXFJnXP_4core6optionINtB2_6OptionINtNtB4_6result6ResultNtNtB4_7convert10InfallibleNtNtCsfyRUffk9zcp_6planus6errors5ErrorEE7is_someCsabmDd0H9iBj_19polars_arrow_format", scope: !43, file: !40, line: 635, type: !12, scopeLine: 635, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition | DISPFlagOptimized, unit: !0, templateParams: !11)
+!866 = distinct !DILexicalBlock(scope: !865, file: !41, line: 429, column: 9)
+!867 = !{i64 -1008737892700935708}
+!868 = !DILexicalBlockFile(scope: !866, file: !40, discriminator: 0)
+!869 = !DILocation(line: 181, column: 26, scope: !864)
+!870 = !DILocation(line: 181, column: 12, scope: !864)
+!871 = !DILocation(line: 636, column: 18, scope: !868, inlinedAt: !869)
+!872 = !DILocation(line: 0, scope: !864)
+!873 = !DILocation(line: 187, column: 6, scope: !864)
 end_hunk_1

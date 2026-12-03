@@ -44,12 +44,6 @@ bb.b:                                             ; preds = %bb.a
   %i.t = icmp ugt ptr %i.s, inttoptr (i64 -4096 to ptr)
   br i1 %i.t, label %gen6_emit_post_sync_nonzero_flush.exit, label %bb.c
 
-gen6_emit_post_sync_nonzero_flush.exit:           ; preds = %bb.b, %bb.a
-  %.0.i.in.in = phi ptr [ %i.j, %bb.a ], [ %i.s, %bb.b ]
-  %.0.i.in = ptrtoint ptr %.0.i.in.in to i64
-  %.0.i = trunc nsw i64 %.0.i.in to i32
-  br label %bb.f
-
 bb.c:                                             ; preds = %bb.b
   %i.u = getelementptr i8, ptr %i.s, i64 4
   store i32 2046820355, ptr %i.s, align 4
@@ -62,16 +56,26 @@ bb.c:                                             ; preds = %bb.b
   %i.y = getelementptr i8, ptr %i.s, i64 20
   store i32 0, ptr %i.x, align 4
   store i32 0, ptr %i.y, align 4
-  %2 = tail call ptr @intel_ring_begin(ptr noundef %0, i32 noundef 4) #3 ; 6 uses
-  %3 = icmp ugt ptr %2, inttoptr (i64 -4096 to ptr)
-  br i1 %3, label %bb.d, label %bb.e
+  br label %2
 
-bb.d:                                             ; preds = %bb.c
-  %i.z = ptrtoint ptr %2 to i64
+gen6_emit_post_sync_nonzero_flush.exit:           ; preds = %bb.b, %bb.a
+  %.0.i.in.in = phi ptr [ %i.j, %bb.a ], [ %i.s, %bb.b ]
+  %.0.i.in = ptrtoint ptr %.0.i.in.in to i64
+  %.0.i = trunc i64 %.0.i.in to i32               ; 2 uses
+  %.not = icmp eq i32 %.0.i, 0
+  br i1 %.not, label %2, label %bb.f
+
+2:                                                ; preds = %bb.c, %gen6_emit_post_sync_nonzero_flush.exit
+  %3 = tail call ptr @intel_ring_begin(ptr noundef %0, i32 noundef 4) #3 ; 6 uses
+  %4 = icmp ugt ptr %3, inttoptr (i64 -4096 to ptr)
+  br i1 %4, label %bb.d, label %bb.e
+
+bb.d:                                             ; preds = %2
+  %i.z = ptrtoint ptr %3 to i64
   %i.aa = trunc i64 %i.z to i32
   br label %bb.f
 
-bb.e:                                             ; preds = %bb.c
+bb.e:                                             ; preds = %2
   %i.ab = zext i32 %1 to i64                      ; 2 uses
   %i.ac = and i64 %i.ab, 1
   %.not30 = icmp eq i64 %i.ac, 0
@@ -80,13 +84,13 @@ bb.e:                                             ; preds = %bb.c
   %spec.select = select i1 %.not29, i32 0, i32 1052673 ; 2 uses
   %i.ae = or i32 %spec.select, 1330204
   %.1 = select i1 %.not30, i32 %spec.select, i32 %i.ae
-  %i.af = getelementptr i8, ptr %2, i64 4
-  store i32 2046820354, ptr %2, align 4
-  %i.ag = getelementptr i8, ptr %2, i64 8
+  %i.af = getelementptr i8, ptr %3, i64 4
+  store i32 2046820354, ptr %3, align 4
+  %i.ag = getelementptr i8, ptr %3, i64 8
   store i32 %.1, ptr %i.af, align 4
   %i.ah = or i32 %i.i, 4
   %i.ai = add i32 %i.ah, 128
-  %i.aj = getelementptr i8, ptr %2, i64 12
+  %i.aj = getelementptr i8, ptr %3, i64 12
   store i32 %i.ai, ptr %i.ag, align 4
   store i32 0, ptr %i.aj, align 4
   br label %bb.f
