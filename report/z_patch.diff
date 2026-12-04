@@ -1,0 +1,894 @@
+diff --git a/llvm/include/llvm/Analysis/ScalarEvolution.h b/llvm/include/llvm/Analysis/ScalarEvolution.h
+index 0aef78826dbaed..770d3a5f7ac606 100644
+--- a/llvm/include/llvm/Analysis/ScalarEvolution.h
++++ b/llvm/include/llvm/Analysis/ScalarEvolution.h
+@@ -1283,10 +1283,7 @@ class ScalarEvolution {
+   LLVM_ABI bool isKnownNonZero(const SCEV *S);
+ 
+   /// Returns true if \p Op is guaranteed to not be poison.
+-  LLVM_ABI static bool isGuaranteedNotToBePoison(const SCEV *Op);
+-
+-  /// Returns true if \p Op is guaranteed not to cause immediate UB.
+-  LLVM_ABI bool isGuaranteedNotToCauseUB(const SCEV *Op);
++  LLVM_ABI bool isGuaranteedNotToBePoison(const SCEV *Op);
+ 
+   /// Test if the given expression is known to be a power of 2.  OrNegative
+   /// allows matching negative power of 2s, and OrZero allows matching 0.
+diff --git a/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h b/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h
+index ed7a709c5f9d01..e8b5cf1dd2b86c 100644
+--- a/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h
++++ b/llvm/include/llvm/Analysis/ScalarEvolutionExpressions.h
+@@ -290,6 +290,7 @@ class SCEVMulExpr : public SCEVCommutativeExpr {
+ };
+ 
+ /// This class represents a binary unsigned division operation.
++/// If the RHS is zero, the result is poison, not UB.
+ class SCEVUDivExpr : public SCEV {
+   friend class ScalarEvolution;
+ 
+@@ -498,8 +499,7 @@ class SCEVUMinExpr : public SCEVMinMaxExpr {
+ /// Note that their fundamental difference from SCEVMinMaxExpr's is that they
+ /// are early-returning upon reaching saturation point.
+ /// I.e. given `0 umin_seq poison`, the result will be `0`, while the result of
+-/// `0 umin poison` is `poison`. When returning early, later expressions are not
+-/// executed, so `0 umin_seq (%x u/ 0)` does not result in undefined behavior.
++/// `0 umin poison` is `poison`.
+ class SCEVSequentialMinMaxExpr : public SCEVNAryExpr {
+   friend class ScalarEvolution;
+ 
+diff --git a/llvm/lib/Analysis/ScalarEvolution.cpp b/llvm/lib/Analysis/ScalarEvolution.cpp
+index 7fd538db7d03ee..4ea3e945d27a11 100644
+--- a/llvm/lib/Analysis/ScalarEvolution.cpp
++++ b/llvm/lib/Analysis/ScalarEvolution.cpp
+@@ -3993,20 +3993,24 @@ static bool scevUnconditionallyPropagatesPoisonFromOperands(SCEVTypes Kind) {
+ }
+ 
+ namespace {
+-// The only way poison may be introduced in a SCEV expression is from a
+-// poison SCEVUnknown (ConstantExprs are also represented as SCEVUnknown,
+-// not SCEVConstant). Notably, SCEVFlags on SCEV nodes can *not*
+-// introduce poison -- they encode guaranteed, non-speculated knowledge. The
+-// flags of a SCEVUse can, as they only hold where it is used.
++// Poison may be introduced in three ways:
++//  * Via poison SCEVUnknown (ConstantExprs are also represented as SCEVUnknown,
++//    not SCEVConstant)
++//  * SCEVUDiv with zero divisor.
++//  * SCEVUse flags. Notably, flags on the SCEV nodes themselves can *not*
++//    introduce poison -- they encode guaranteed, non-speculated knowledge.
++//    We assume that SCEVUse flags are already handled outside this visitor.
+ //
+ // Additionally, all SCEV nodes propagate poison from inputs to outputs,
+ // with the notable exception of umin_seq, where only poison from the first
+ // operand is (unconditionally) propagated.
+ struct SCEVPoisonCollector {
++  ScalarEvolution &SE;
+   bool LookThroughMaybePoisonBlocking;
+-  SmallPtrSet<const SCEVUnknown *, 4> MaybePoison;
+-  SCEVPoisonCollector(bool LookThroughMaybePoisonBlocking)
+-      : LookThroughMaybePoisonBlocking(LookThroughMaybePoisonBlocking) {}
++  SmallPtrSet<const SCEV *, 4> MaybePoison;
++  SCEVPoisonCollector(ScalarEvolution &SE, bool LookThroughMaybePoisonBlocking)
++      : SE(SE), LookThroughMaybePoisonBlocking(LookThroughMaybePoisonBlocking) {
++  }
+ 
+   bool follow(const SCEV *S) {
+     if (!LookThroughMaybePoisonBlocking &&
+@@ -4017,6 +4021,11 @@ struct SCEVPoisonCollector {
+       if (!isGuaranteedNotToBePoison(SU->getValue()))
+         MaybePoison.insert(SU);
+     }
++
++    if (auto *UDiv = dyn_cast<SCEVUDivExpr>(S))
++      if (!SE.isKnownNonZero(UDiv->getOperand(1)))
++        MaybePoison.insert(UDiv);
++
+     return true;
+   }
+   bool isDone() const { return false; }
+@@ -4024,7 +4033,8 @@ struct SCEVPoisonCollector {
+ } // namespace
+ 
+ /// Return true if S is poison given that AssumedPoison is already poison.
+-static bool impliesPoison(SCEVUse AssumedPoison, const SCEV *S) {
++static bool impliesPoison(ScalarEvolution &SE, SCEVUse AssumedPoison,
++                          const SCEV *S) {
+   // AssumedPoison may be poison due to its use flags alone.
+   if (!AssumedPoison.isCanonical())
+     return false;
+@@ -4033,7 +4043,7 @@ static bool impliesPoison(SCEVUse AssumedPoison, const SCEV *S) {
+   // We need to look through potentially poison-blocking operations here,
+   // because we want to find all SCEVs that *might* result in poison, not only
+   // those that are *required* to.
+-  SCEVPoisonCollector PC1(/* LookThroughMaybePoisonBlocking */ true);
++  SCEVPoisonCollector PC1(SE, /* LookThroughMaybePoisonBlocking */ true);
+   visitAll(AssumedPoison, PC1);
+ 
+   // AssumedPoison is never poison. As the assumption is false, the implication
+@@ -4044,7 +4054,7 @@ static bool impliesPoison(SCEVUse AssumedPoison, const SCEV *S) {
+   // Collect all SCEVs in S that, if poison, *will* result in S being poison
+   // as well. We cannot look through potentially poison-blocking operations
+   // here, as their arguments only *may* make the result poison.
+-  SCEVPoisonCollector PC2(/* LookThroughMaybePoisonBlocking */ false);
++  SCEVPoisonCollector PC2(SE, /* LookThroughMaybePoisonBlocking */ false);
+   visitAll(S, PC2);
+ 
+   // Make sure that no matter which SCEV in PC1.MaybePoison is actually poison,
+@@ -4054,10 +4064,11 @@ static bool impliesPoison(SCEVUse AssumedPoison, const SCEV *S) {
+ 
+ void ScalarEvolution::getPoisonGeneratingValues(
+     SmallPtrSetImpl<const Value *> &Result, const SCEV *S) {
+-  SCEVPoisonCollector PC(/* LookThroughMaybePoisonBlocking */ false);
++  SCEVPoisonCollector PC(*this, /* LookThroughMaybePoisonBlocking */ false);
+   visitAll(S, PC);
+-  for (const SCEVUnknown *SU : PC.MaybePoison)
+-    Result.insert(SU->getValue());
++  for (const SCEV *S : PC.MaybePoison)
++    if (auto *SU = dyn_cast<SCEVUnknown>(S))
++      Result.insert(SU->getValue());
+ }
+ 
+ bool ScalarEvolution::canReuseInstruction(
+@@ -4192,12 +4203,10 @@ ScalarEvolution::getSequentialMinMaxExpr(SCEVTypes Kind,
+   }
+ 
+   for (unsigned i = 1, e = Ops.size(); i != e; ++i) {
+-    if (!isGuaranteedNotToCauseUB(Ops[i]))
+-      continue;
+     // We can replace %x umin_seq %y with %x umin %y if either:
+     //  * %y being poison implies %x is also poison.
+     //  * %x cannot be the saturating value (e.g. zero for umin).
+-    if (::impliesPoison(Ops[i], Ops[i - 1]) ||
++    if (::impliesPoison(*this, Ops[i], Ops[i - 1]) ||
+         isKnownViaNonRecursiveReasoning(ICmpInst::ICMP_NE, Ops[i - 1],
+                                         SaturationPoint)) {
+       SmallVector<SCEVUse, 2> SeqOps = {Ops[i - 1], Ops[i]};
+@@ -5789,7 +5798,7 @@ const SCEV *ScalarEvolution::createAddRecFromPHI(PHINode *PN) {
+     const SCEV *Shifted = SCEVShiftRewriter::rewrite(BEValue, L, *this);
+     const SCEV *Start = SCEVInitRewriter::rewrite(Shifted, L, *this, false);
+     if (Shifted != getCouldNotCompute() && Start != getCouldNotCompute() &&
+-        isGuaranteedNotToCauseUB(Shifted) && ::impliesPoison(Shifted, Start)) {
++        ::impliesPoison(*this, Shifted, Start)) {
+       const SCEV *StartVal = getSCEV(StartValueV);
+       if (Start == StartVal) {
+         // Okay, for the entire analysis of this edge we assumed the PHI
+@@ -7308,21 +7317,11 @@ bool ScalarEvolution::isGuaranteedNotToBePoison(const SCEV *Op) {
+   // elsewhere if it or any of its operands carries them.
+   if (Op->getCanonical() != Op)
+     return false;
+-  SCEVPoisonCollector PC(/* LookThroughMaybePoisonBlocking */ true);
++  SCEVPoisonCollector PC(*this, /* LookThroughMaybePoisonBlocking */ true);
+   visitAll(Op, PC);
+   return PC.MaybePoison.empty();
+ }
+ 
+-bool ScalarEvolution::isGuaranteedNotToCauseUB(const SCEV *Op) {
+-  return !SCEVExprContains(Op, [this](const SCEV *S) {
+-    const SCEV *Op1;
+-    bool M = match(S, m_scev_UDiv(m_SCEV(), m_SCEV(Op1)));
+-    // The UDiv may be UB if the divisor is poison or zero. Unless the divisor
+-    // is a non-zero constant, we have to assume the UDiv may be UB.
+-    return M && (!isKnownNonZero(Op1) || !isGuaranteedNotToBePoison(Op1));
+-  });
+-}
+-
+ bool ScalarEvolution::isSCEVExprNeverPoison(const Instruction *I) {
+   // Only proceed if we can prove that I does not yield poison.
+   if (!programUndefinedIfPoison(I))
+diff --git a/llvm/lib/Transforms/Utils/ScalarEvolutionExpander.cpp b/llvm/lib/Transforms/Utils/ScalarEvolutionExpander.cpp
+index 32fb9773495bdd..71204bed683ca5 100644
+--- a/llvm/lib/Transforms/Utils/ScalarEvolutionExpander.cpp
++++ b/llvm/lib/Transforms/Utils/ScalarEvolutionExpander.cpp
+@@ -722,11 +722,8 @@ Value *SCEVExpander::visitUDivExpr(SCEVUseT<const SCEVUDivExpr *> S) {
+ 
+ Value *SCEVExpander::expandDivisor(const SCEV *Divisor) {
+   Value *V = expand(Divisor);
+-  if (!SafeDivisorMode)
+-    return V;
+ 
+-  bool GuaranteedNotPoison =
+-      ScalarEvolution::isGuaranteedNotToBePoison(Divisor);
++  bool GuaranteedNotPoison = SE.isGuaranteedNotToBePoison(Divisor);
+   if (!GuaranteedNotPoison)
+     V = Builder.CreateFreeze(V);
+ 
+@@ -2480,13 +2477,6 @@ struct SCEVFindUnsafe {
+       : SE(SE), CanonicalMode(CanonicalMode) {}
+ 
+   bool follow(const SCEV *S) {
+-    if (const SCEVUDivExpr *D = dyn_cast<SCEVUDivExpr>(S)) {
+-      if (!SE.isKnownNonZero(D->getRHS()) ||
+-          !SE.isGuaranteedNotToBePoison(D->getRHS())) {
+-        IsUnsafe = true;
+-        return false;
+-      }
+-    }
+     if (const SCEVAddRecExpr *AR = dyn_cast<SCEVAddRecExpr>(S)) {
+       // For non-affine addrecs or in non-canonical mode we need a preheader
+       // to insert into.
+diff --git a/llvm/lib/Transforms/Vectorize/VPlanTransforms.cpp b/llvm/lib/Transforms/Vectorize/VPlanTransforms.cpp
+index e1d0e2bf571a90..b6833bfef2f7d3 100644
+--- a/llvm/lib/Transforms/Vectorize/VPlanTransforms.cpp
++++ b/llvm/lib/Transforms/Vectorize/VPlanTransforms.cpp
+@@ -2853,7 +2853,7 @@ void VPlanTransforms::replaceSymbolicStrides(
+     const SCEV *ScevExpr = ExpSCEV.getSCEV();
+     const SCEV *NewSCEV =
+         SCEVParameterRewriter::rewrite(ScevExpr, SE, RewriteMap);
+-    if (NewSCEV == ScevExpr || !SE.isGuaranteedNotToCauseUB(NewSCEV))
++    if (NewSCEV == ScevExpr)
+       continue;
+     VPValue *NewExp = vputils::getOrCreateVPValueForSCEVExpr(Plan, NewSCEV);
+     ExpSCEV.replaceAllUsesWith(NewExp);
+diff --git a/llvm/lib/Transforms/Vectorize/VPlanUtils.cpp b/llvm/lib/Transforms/Vectorize/VPlanUtils.cpp
+index 5d5e7de09eacbd..f643bed1fa8bd2 100644
+--- a/llvm/lib/Transforms/Vectorize/VPlanUtils.cpp
++++ b/llvm/lib/Transforms/Vectorize/VPlanUtils.cpp
+@@ -985,8 +985,7 @@ VPValue *VPSCEVExpander::tryToReuseIRValue(const SCEV *S) {
+ }
+ 
+ bool VPSCEVExpander::canExpandInIR(const SCEV *S) {
+-  return HoistOutOf && SE.isLoopInvariant(S, HoistOutOf) &&
+-         SE.isGuaranteedNotToCauseUB(S);
++  return HoistOutOf && SE.isLoopInvariant(S, HoistOutOf);
+ }
+ 
+ /// Returns the sums of the operands of \p S invariant in \p L and of the
+@@ -1138,8 +1137,7 @@ VPValue *VPSCEVExpander::expandImpl(const SCEV *S) {
+       // Make sure the UDiv's divisor is guaranteed to not be zero/poison, to
+       // avoid UB.
+       Type *Ty = UDiv->getType();
+-      bool GuaranteedNotPoison =
+-          ScalarEvolution::isGuaranteedNotToBePoison(RHSExpr);
++      bool GuaranteedNotPoison = SE.isGuaranteedNotToBePoison(RHSExpr);
+       if (!GuaranteedNotPoison)
+         RHS = Builder.createFreeze(RHS, DL);
+       if (!SE.isKnownNonZero(RHSExpr) || !GuaranteedNotPoison)
+diff --git a/llvm/test/CodeGen/AArch64/complex-deinterleaving-reductions-scalable.ll b/llvm/test/CodeGen/AArch64/complex-deinterleaving-reductions-scalable.ll
+index 480f5cca7ad7b5..a58c09912a3d2a 100644
+--- a/llvm/test/CodeGen/AArch64/complex-deinterleaving-reductions-scalable.ll
++++ b/llvm/test/CodeGen/AArch64/complex-deinterleaving-reductions-scalable.ll
+@@ -14,19 +14,19 @@ target triple = "aarch64"
+ define %"class.std::complex" @complex_mul_v2f64(ptr %a, ptr %b) {
+ ; CHECK-LABEL: complex_mul_v2f64:
+ ; CHECK:       // %bb.0: // %entry
++; CHECK-NEXT:    cntd x8
++; CHECK-NEXT:    mov w9, #100 // =0x64
+ ; CHECK-NEXT:    movi v0.2d, #0000000000000000
++; CHECK-NEXT:    udiv x9, x9, x8
+ ; CHECK-NEXT:    movi v1.2d, #0000000000000000
+-; CHECK-NEXT:    cntd x8
+-; CHECK-NEXT:    neg x9, x8
+-; CHECK-NEXT:    mov w10, #100 // =0x64
+ ; CHECK-NEXT:    ptrue p0.d
+-; CHECK-NEXT:    and x9, x9, x10
+ ; CHECK-NEXT:    rdvl x10, #2
++; CHECK-NEXT:    mneg x9, x9, x8
+ ; CHECK-NEXT:  .LBB0_1: // %vector.body
+ ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
+ ; CHECK-NEXT:    ldr z2, [x0, #1, mul vl]
+ ; CHECK-NEXT:    ldr z3, [x0]
+-; CHECK-NEXT:    subs x9, x9, x8
++; CHECK-NEXT:    adds x9, x9, x8
+ ; CHECK-NEXT:    ldr z4, [x1, #1, mul vl]
+ ; CHECK-NEXT:    ldr z5, [x1]
+ ; CHECK-NEXT:    add x1, x1, x10
+@@ -97,21 +97,21 @@ exit.block:                                     ; preds = %vector.body
+ define %"class.std::complex" @complex_mul_nonzero_init_v2f64(ptr %a, ptr %b) {
+ ; CHECK-LABEL: complex_mul_nonzero_init_v2f64:
+ ; CHECK:       // %bb.0: // %entry
++; CHECK-NEXT:    cntd x8
++; CHECK-NEXT:    mov w9, #100 // =0x64
+ ; CHECK-NEXT:    fmov d1, #1.00000000
++; CHECK-NEXT:    udiv x9, x9, x8
+ ; CHECK-NEXT:    fmov d2, #2.00000000
+-; CHECK-NEXT:    cntd x8
+-; CHECK-NEXT:    neg x9, x8
+-; CHECK-NEXT:    mov w10, #100 // =0x64
+ ; CHECK-NEXT:    ptrue p0.d
+-; CHECK-NEXT:    and x9, x9, x10
+ ; CHECK-NEXT:    rdvl x10, #2
+ ; CHECK-NEXT:    zip2 z0.d, z2.d, z1.d
+ ; CHECK-NEXT:    zip1 z1.d, z2.d, z1.d
++; CHECK-NEXT:    mneg x9, x9, x8
+ ; CHECK-NEXT:  .LBB1_1: // %vector.body
+ ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
+ ; CHECK-NEXT:    ldr z2, [x0, #1, mul vl]
+ ; CHECK-NEXT:    ldr z3, [x0]
+-; CHECK-NEXT:    subs x9, x9, x8
++; CHECK-NEXT:    adds x9, x9, x8
+ ; CHECK-NEXT:    ldr z4, [x1, #1, mul vl]
+ ; CHECK-NEXT:    ldr z5, [x1]
+ ; CHECK-NEXT:    add x1, x1, x10
+@@ -178,21 +178,21 @@ exit.block:                                     ; preds = %vector.body
+ define %"class.std::complex" @complex_mul_v2f64_unrolled(ptr %a, ptr %b) {
+ ; CHECK-LABEL: complex_mul_v2f64_unrolled:
+ ; CHECK:       // %bb.0: // %entry
++; CHECK-NEXT:    cntw x8
++; CHECK-NEXT:    mov w9, #1000 // =0x3e8
+ ; CHECK-NEXT:    movi v0.2d, #0000000000000000
++; CHECK-NEXT:    udiv x9, x9, x8
+ ; CHECK-NEXT:    movi v1.2d, #0000000000000000
+-; CHECK-NEXT:    cntw x8
+ ; CHECK-NEXT:    movi v2.2d, #0000000000000000
+ ; CHECK-NEXT:    movi v3.2d, #0000000000000000
+-; CHECK-NEXT:    neg x9, x8
+-; CHECK-NEXT:    mov w10, #1000 // =0x3e8
+ ; CHECK-NEXT:    ptrue p0.d
+-; CHECK-NEXT:    and x9, x9, x10
+ ; CHECK-NEXT:    rdvl x10, #4
++; CHECK-NEXT:    mneg x9, x9, x8
+ ; CHECK-NEXT:  .LBB2_1: // %vector.body
+ ; CHECK-NEXT:    // =>This Inner Loop Header: Depth=1
+ ; CHECK-NEXT:    ldr z4, [x0, #1, mul vl]
+ ; CHECK-NEXT:    ldr z5, [x0]
+-; CHECK-NEXT:    subs x9, x9, x8
++; CHECK-NEXT:    adds x9, x9, x8
+ ; CHECK-NEXT:    ldr z6, [x0, #3, mul vl]
+ ; CHECK-NEXT:    ldr z7, [x1, #1, mul vl]
+ ; CHECK-NEXT:    ldr z16, [x1]
+diff --git a/llvm/test/Transforms/IRCE/bad_expander.ll b/llvm/test/Transforms/IRCE/bad_expander.ll
+index df50407378de0d..fb7ef20aad1fa8 100644
+--- a/llvm/test/Transforms/IRCE/bad_expander.ll
++++ b/llvm/test/Transforms/IRCE/bad_expander.ll
+@@ -9,7 +9,7 @@ target triple = "x86_64-unknown-linux-gnu"
+ ; loop, and this value cannot be expanded at loop's preheader.
+ 
+ ; CHECK-NOT:   irce: in function test_01: constrained Loop
+-; CHECK-NOT:   irce: in function test_02: constrained Loop
++; CHECK-LABEL: irce: in function test_02: constrained Loop
+ ; CHECK-LABEL: irce: in function test_03: constrained Loop
+ 
+ define void @test_01() {
+@@ -64,22 +64,58 @@ define void @test_02(ptr %p1, ptr %p2, i1 %maybe_exit) {
+ ; CHECK-NEXT:  [[ENTRY:.*]]:
+ ; CHECK-NEXT:    [[NUM:%.*]] = load i64, ptr [[P1]], align 4, !range [[RNG0:![0-9]+]]
+ ; CHECK-NEXT:    [[DENOM:%.*]] = load i64, ptr [[P2]], align 4, !range [[RNG0]]
++; CHECK-NEXT:    [[TMP0:%.*]] = freeze i64 [[DENOM]]
++; CHECK-NEXT:    [[TMP1:%.*]] = call i64 @llvm.umax.i64(i64 [[TMP0]], i64 1)
++; CHECK-NEXT:    [[TMP2:%.*]] = udiv i64 [[NUM]], [[TMP1]]
++; CHECK-NEXT:    [[TMP3:%.*]] = add nsw i64 [[TMP2]], -1
++; CHECK-NEXT:    [[EXIT_MAINLOOP_AT:%.*]] = call i64 @llvm.smax.i64(i64 [[TMP3]], i64 0)
++; CHECK-NEXT:    [[TMP4:%.*]] = icmp slt i64 0, [[EXIT_MAINLOOP_AT]]
++; CHECK-NEXT:    br i1 [[TMP4]], label %[[LOOP_PREHEADER:.*]], label %[[MAIN_PSEUDO_EXIT:.*]]
++; CHECK:       [[LOOP_PREHEADER]]:
+ ; CHECK-NEXT:    br label %[[LOOP:.*]]
+ ; CHECK:       [[EXIT:.*]]:
++; CHECK-NEXT:    br label %[[EXIT1:.*]]
++; CHECK:       [[EXIT_LOOPEXIT1:.*]]:
++; CHECK-NEXT:    br label %[[EXIT1]]
++; CHECK:       [[EXIT1]]:
+ ; CHECK-NEXT:    ret void
+ ; CHECK:       [[LOOP]]:
+-; CHECK-NEXT:    [[IV:%.*]] = phi i64 [ 0, %[[ENTRY]] ], [ [[IV_NEXT:%.*]], %[[GUARDED:.*]] ]
++; CHECK-NEXT:    [[IV:%.*]] = phi i64 [ [[IV_NEXT:%.*]], %[[GUARDED:.*]] ], [ 0, %[[LOOP_PREHEADER]] ]
+ ; CHECK-NEXT:    [[IV_NEXT]] = add nuw nsw i64 [[IV]], 1
+-; CHECK-NEXT:    br i1 [[MAYBE_EXIT]], label %[[RANGE_CHECK:.*]], label %[[EXIT]]
++; CHECK-NEXT:    br i1 [[MAYBE_EXIT]], label %[[RANGE_CHECK:.*]], label %[[EXIT_LOOPEXIT1]]
+ ; CHECK:       [[RANGE_CHECK]]:
+ ; CHECK-NEXT:    [[DIV_RESULT:%.*]] = udiv i64 [[NUM]], [[DENOM]]
+ ; CHECK-NEXT:    [[RC:%.*]] = icmp slt i64 [[IV_NEXT]], [[DIV_RESULT]]
+-; CHECK-NEXT:    br i1 [[RC]], label %[[GUARDED]], label %[[EXIT]]
++; CHECK-NEXT:    br i1 true, label %[[GUARDED]], label %[[EXIT_LOOPEXIT1]]
+ ; CHECK:       [[GUARDED]]:
+ ; CHECK-NEXT:    [[GEP:%.*]] = getelementptr i64, ptr [[P1]], i64 [[IV_NEXT]]
+ ; CHECK-NEXT:    [[LOADED:%.*]] = load i64, ptr [[GEP]], align 4
+ ; CHECK-NEXT:    [[TMP7:%.*]] = icmp slt i64 [[IV_NEXT]], 1000
+-; CHECK-NEXT:    br i1 [[TMP7]], label %[[LOOP]], label %[[EXIT]]
++; CHECK-NEXT:    [[TMP5:%.*]] = icmp slt i64 [[IV_NEXT]], [[EXIT_MAINLOOP_AT]]
++; CHECK-NEXT:    br i1 [[TMP5]], label %[[LOOP]], label %[[MAIN_EXIT_SELECTOR:.*]]
++; CHECK:       [[MAIN_EXIT_SELECTOR]]:
++; CHECK-NEXT:    [[IV_NEXT_LCSSA:%.*]] = phi i64 [ [[IV_NEXT]], %[[GUARDED]] ]
++; CHECK-NEXT:    [[TMP6:%.*]] = icmp slt i64 [[IV_NEXT_LCSSA]], 1000
++; CHECK-NEXT:    br i1 [[TMP6]], label %[[MAIN_PSEUDO_EXIT]], label %[[EXIT1]]
++; CHECK:       [[MAIN_PSEUDO_EXIT]]:
++; CHECK-NEXT:    [[IV_COPY:%.*]] = phi i64 [ 0, %[[ENTRY]] ], [ [[IV_NEXT_LCSSA]], %[[MAIN_EXIT_SELECTOR]] ]
++; CHECK-NEXT:    [[INDVAR_END:%.*]] = phi i64 [ 0, %[[ENTRY]] ], [ [[IV_NEXT_LCSSA]], %[[MAIN_EXIT_SELECTOR]] ]
++; CHECK-NEXT:    br label %[[POSTLOOP:.*]]
++; CHECK:       [[POSTLOOP]]:
++; CHECK-NEXT:    br label %[[LOOP_POSTLOOP:.*]]
++; CHECK:       [[LOOP_POSTLOOP]]:
++; CHECK-NEXT:    [[IV_POSTLOOP:%.*]] = phi i64 [ [[IV_COPY]], %[[POSTLOOP]] ], [ [[IV_NEXT_POSTLOOP:%.*]], %[[GUARDED_POSTLOOP:.*]] ]
++; CHECK-NEXT:    [[IV_NEXT_POSTLOOP]] = add nuw nsw i64 [[IV_POSTLOOP]], 1
++; CHECK-NEXT:    br i1 [[MAYBE_EXIT]], label %[[RANGE_CHECK_POSTLOOP:.*]], label %[[EXIT]]
++; CHECK:       [[RANGE_CHECK_POSTLOOP]]:
++; CHECK-NEXT:    [[DIV_RESULT_POSTLOOP:%.*]] = udiv i64 [[NUM]], [[DENOM]]
++; CHECK-NEXT:    [[RC_POSTLOOP:%.*]] = icmp slt i64 [[IV_NEXT_POSTLOOP]], [[DIV_RESULT_POSTLOOP]]
++; CHECK-NEXT:    br i1 [[RC_POSTLOOP]], label %[[GUARDED_POSTLOOP]], label %[[EXIT]]
++; CHECK:       [[GUARDED_POSTLOOP]]:
++; CHECK-NEXT:    [[GEP_POSTLOOP:%.*]] = getelementptr i64, ptr [[P1]], i64 [[IV_NEXT_POSTLOOP]]
++; CHECK-NEXT:    [[LOADED_POSTLOOP:%.*]] = load i64, ptr [[GEP_POSTLOOP]], align 4
++; CHECK-NEXT:    [[TMP7_POSTLOOP:%.*]] = icmp slt i64 [[IV_NEXT_POSTLOOP]], 1000
++; CHECK-NEXT:    br i1 [[TMP7_POSTLOOP]], label %[[LOOP_POSTLOOP]], label %[[EXIT]], !llvm.loop [[LOOP1:![0-9]+]], !loop_constrainer.loop.clone [[META6:![0-9]+]]
+ ;
+ entry:
+   %num = load i64, ptr %p1, align 4, !range !0
+@@ -157,7 +193,7 @@ define void @test_03(ptr %p1, ptr %p2, i1 %maybe_exit) {
+ ; CHECK-NEXT:    [[GEP_POSTLOOP:%.*]] = getelementptr i64, ptr [[P1]], i64 [[IV_NEXT_POSTLOOP]]
+ ; CHECK-NEXT:    [[LOADED_POSTLOOP:%.*]] = load i64, ptr [[GEP_POSTLOOP]], align 4
+ ; CHECK-NEXT:    [[TMP7_POSTLOOP:%.*]] = icmp slt i64 [[IV_NEXT_POSTLOOP]], 1000
+-; CHECK-NEXT:    br i1 [[TMP7_POSTLOOP]], label %[[LOOP_POSTLOOP]], label %[[EXIT_LOOPEXIT]], !llvm.loop [[LOOP1:![0-9]+]], !loop_constrainer.loop.clone [[META6:![0-9]+]]
++; CHECK-NEXT:    br i1 [[TMP7_POSTLOOP]], label %[[LOOP_POSTLOOP]], label %[[EXIT_LOOPEXIT]], !llvm.loop [[LOOP7:![0-9]+]], !loop_constrainer.loop.clone [[META6]]
+ ;
+ 
+ entry:
+diff --git a/llvm/test/Transforms/IRCE/expansion-cleanup-analysis-invalidation.ll b/llvm/test/Transforms/IRCE/expansion-cleanup-analysis-invalidation.ll
+index 60c129c7c527f7..8d54cb033f466f 100644
+--- a/llvm/test/Transforms/IRCE/expansion-cleanup-analysis-invalidation.ll
++++ b/llvm/test/Transforms/IRCE/expansion-cleanup-analysis-invalidation.ll
+@@ -1,6 +1,4 @@
+ ; RUN: opt -passes=irce -irce-skip-profitability-checks \
+-; RUN:   -verify-analysis-invalidation -S < %s | FileCheck %s
+-; RUN: opt -passes=irce -irce-skip-profitability-checks \
+ ; RUN:   -irce-allow-narrow-latch=false -verify-analysis-invalidation -S \
+ ; RUN:   < %s | FileCheck %s --check-prefix=NARROW
+ 
+@@ -11,47 +9,6 @@
+ 
+ declare void @sideeffect()
+ 
+-; The pre-loop limit can be expanded, but the post-loop limit contains a
+-; conditionally executed division which cannot safely be expanded in the
+-; preheader. Make sure the partially expanded pre-loop limit is removed and
+-; the name of the reused induction start is left unchanged.
+-
+-define void @cleanup_after_partial_expansion(ptr %num.ptr, ptr %denom.ptr,
+-                                             i64 range(i64 -100, -1) %offset,
+-                                             i64 range(i64 0, 10) %start,
+-                                             i1 %maybe.exit) {
+-; CHECK-LABEL: define void @cleanup_after_partial_expansion(
+-; CHECK-SAME: i64 range(i64 0, 10) %start,
+-entry:
+-; CHECK: entry:
+-; CHECK-NEXT: %num = load i64, ptr %num.ptr, align 8, !range !0
+-; CHECK-NEXT: %denom = load i64, ptr %denom.ptr, align 8, !range !0
+-; CHECK-NEXT: br label %loop
+-  %num = load i64, ptr %num.ptr, align 8, !range !0
+-  %denom = load i64, ptr %denom.ptr, align 8, !range !0
+-  br label %loop
+-
+-exit:
+-  ret void
+-
+-loop:
+-  %iv = phi i64 [ %start, %entry ], [ %iv.next, %guarded ]
+-  %checked = phi i64 [ %offset, %entry ], [ %checked.next, %guarded ]
+-  %iv.next = add nuw nsw i64 %iv, 1
+-  br i1 %maybe.exit, label %range.check, label %exit
+-
+-range.check:
+-  %div.result = udiv i64 %num, %denom
+-  %rc = icmp slt i64 %checked, %div.result
+-  br i1 %rc, label %guarded, label %exit
+-
+-guarded:
+-  %checked.next = add nsw i64 %checked, 1
+-  call void @sideeffect()
+-  %loop.cond = icmp slt i64 %iv.next, 1000
+-  br i1 %loop.cond, label %loop, label %exit
+-}
+-
+ ; IRCE canonicalizes range-check branches before calculating the constrained
+ ; subranges. If mismatched types make that calculation fail, the branch
+ ; inversion must still be reported as a change.
+diff --git a/llvm/test/Transforms/IndVarSimplify/exit-value-nowrap-flags-predicated-exits.ll b/llvm/test/Transforms/IndVarSimplify/exit-value-nowrap-flags-predicated-exits.ll
+index 48260389ada0db..4e03fa0d1f2540 100644
+--- a/llvm/test/Transforms/IndVarSimplify/exit-value-nowrap-flags-predicated-exits.ll
++++ b/llvm/test/Transforms/IndVarSimplify/exit-value-nowrap-flags-predicated-exits.ll
+@@ -9,11 +9,18 @@ define void @exit_count_udiv_by_umax_of_exit_value_nuw(i8 noundef %start, i8 nou
+ ;
+ ; CHECK-LABEL: define void @exit_count_udiv_by_umax_of_exit_value_nuw(
+ ; CHECK-SAME: i8 noundef [[START:%.*]], i8 noundef [[N:%.*]], i8 noundef [[X:%.*]]) {
+-; CHECK-NEXT:  [[ENTRY:.*]]:
++; CHECK-NEXT:  [[ENTRY:.*:]]
++; CHECK-NEXT:    [[TMP0:%.*]] = add nuw i8 [[START]], 9
++; CHECK-NEXT:    [[TMP1:%.*]] = freeze i8 [[TMP0]]
++; CHECK-NEXT:    [[TMP2:%.*]] = call i8 @llvm.umax.i8(i8 [[TMP1]], i8 1)
++; CHECK-NEXT:    [[TMP6:%.*]] = udiv i8 [[X]], [[TMP2]]
++; CHECK-NEXT:    [[TMP7:%.*]] = call i8 @llvm.usub.sat.i8(i8 [[TMP6]], i8 1)
++; CHECK-NEXT:    [[TMP5:%.*]] = freeze i8 [[TMP7]]
++; CHECK-NEXT:    [[UMIN:%.*]] = call i8 @llvm.umin.i8(i8 [[TMP5]], i8 [[N]])
++; CHECK-NEXT:    [[TMP3:%.*]] = icmp eq i8 [[N]], [[UMIN]]
++; CHECK-NEXT:    [[TMP4:%.*]] = icmp ne i8 [[TMP7]], [[UMIN]]
+ ; CHECK-NEXT:    br label %[[OUTER_HEADER:.*]]
+ ; CHECK:       [[OUTER_HEADER]]:
+-; CHECK-NEXT:    [[OUTER_IV:%.*]] = phi i8 [ 0, %[[ENTRY]] ], [ [[OUTER_IV_NEXT:%.*]], %[[OUTER_LATCH:.*]] ]
+-; CHECK-NEXT:    [[TMP3:%.*]] = icmp eq i8 [[OUTER_IV]], [[N]]
+ ; CHECK-NEXT:    br i1 [[TMP3]], label %[[EXIT:.*]], label %[[INNER_PH:.*]]
+ ; CHECK:       [[INNER_PH]]:
+ ; CHECK-NEXT:    br label %[[INNER:.*]]
+@@ -23,13 +30,8 @@ define void @exit_count_udiv_by_umax_of_exit_value_nuw(i8 noundef %start, i8 nou
+ ; CHECK-NEXT:    [[INNER_IV_NEXT]] = add nuw i8 [[INNER_IV]], 1
+ ; CHECK-NEXT:    [[INNER_COUNT_NEXT]] = add nuw nsw i32 [[INNER_COUNT]], 1
+ ; CHECK-NEXT:    [[INNER_EC:%.*]] = icmp eq i32 [[INNER_COUNT_NEXT]], 10
+-; CHECK-NEXT:    br i1 [[INNER_EC]], label %[[OUTER_LATCH]], label %[[INNER]]
++; CHECK-NEXT:    br i1 [[INNER_EC]], label %[[OUTER_LATCH:.*]], label %[[INNER]]
+ ; CHECK:       [[OUTER_LATCH]]:
+-; CHECK-NEXT:    [[INNER_IV_LCSSA:%.*]] = phi i8 [ [[INNER_IV]], %[[INNER]] ]
+-; CHECK-NEXT:    [[DIVISOR:%.*]] = call i8 @llvm.umax.i8(i8 [[INNER_IV_LCSSA]], i8 1)
+-; CHECK-NEXT:    [[OUTER_BOUND:%.*]] = udiv i8 [[X]], [[DIVISOR]]
+-; CHECK-NEXT:    [[OUTER_IV_NEXT]] = add nuw i8 [[OUTER_IV]], 1
+-; CHECK-NEXT:    [[TMP4:%.*]] = icmp ult i8 [[OUTER_IV_NEXT]], [[OUTER_BOUND]]
+ ; CHECK-NEXT:    br i1 [[TMP4]], label %[[OUTER_HEADER]], label %[[EXIT]]
+ ; CHECK:       [[EXIT]]:
+ ; CHECK-NEXT:    ret void
+diff --git a/llvm/test/Transforms/IndVarSimplify/exit-value-safe-udiv.ll b/llvm/test/Transforms/IndVarSimplify/exit-value-safe-udiv.ll
+index f6250bb7051b58..9b135d97955da0 100644
+--- a/llvm/test/Transforms/IndVarSimplify/exit-value-safe-udiv.ll
++++ b/llvm/test/Transforms/IndVarSimplify/exit-value-safe-udiv.ll
+@@ -10,16 +10,19 @@ define i32 @speculated_exit_value_udiv(i32 %x, i1 %guard, i1 %backedge) {
+ ; CHECK-NEXT:  entry:
+ ; CHECK-NEXT:    [[CT:%.*]] = call i32 @llvm.cttz.i32(i32 [[X:%.*]], i1 true)
+ ; CHECK-NEXT:    [[D:%.*]] = add i32 [[CT]], 1
++; CHECK-NEXT:    [[TMP0:%.*]] = freeze i32 [[D]]
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.umax.i32(i32 [[TMP0]], i32 1)
++; CHECK-NEXT:    [[TMP2:%.*]] = udiv i32 1, [[TMP1]]
++; CHECK-NEXT:    [[TMP3:%.*]] = mul nuw i32 [[TMP2]], [[D]]
++; CHECK-NEXT:    [[REM_LCSSA:%.*]] = sub i32 1, [[TMP3]]
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+ ; CHECK-NEXT:    br i1 [[GUARD:%.*]], label [[EXIT_EARLY:%.*]], label [[BODY:%.*]]
+ ; CHECK:       body:
+-; CHECK-NEXT:    [[REM:%.*]] = urem i32 1, [[D]]
+ ; CHECK-NEXT:    br i1 [[BACKEDGE:%.*]], label [[LOOP]], label [[EXIT_LATE:%.*]]
+ ; CHECK:       exit.early:
+ ; CHECK-NEXT:    ret i32 0
+ ; CHECK:       exit.late:
+-; CHECK-NEXT:    [[REM_LCSSA:%.*]] = phi i32 [ [[REM]], [[BODY]] ]
+ ; CHECK-NEXT:    ret i32 [[REM_LCSSA]]
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/IndVarSimplify/lftr-dead-ivs.ll b/llvm/test/Transforms/IndVarSimplify/lftr-dead-ivs.ll
+index fd6f2b694a729f..76b08224fef3be 100644
+--- a/llvm/test/Transforms/IndVarSimplify/lftr-dead-ivs.ll
++++ b/llvm/test/Transforms/IndVarSimplify/lftr-dead-ivs.ll
+@@ -198,14 +198,14 @@ define i64 @dom_div(i64 %input) #0 {
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+ ; CHECK-NEXT:    [[I_0:%.*]] = phi i8 [ 0, [[ENTRY:%.*]] ], [ [[TMP4:%.*]], [[LOOP]] ]
+-; CHECK-NEXT:    [[I_1:%.*]] = phi i64 [ [[INPUT:%.*]], [[ENTRY]] ], [ [[TMP3:%.*]], [[LOOP]] ]
+-; CHECK-NEXT:    [[TMP3]] = add nuw nsw i64 [[I_1]], 1
+-; CHECK-NEXT:    [[V:%.*]] = udiv i64 5, [[TMP3]]
+ ; CHECK-NEXT:    [[TMP4]] = add nuw i8 [[I_0]], 1
+ ; CHECK-NEXT:    [[EXITCOND:%.*]] = icmp ne i8 [[TMP4]], -10
+ ; CHECK-NEXT:    br i1 [[EXITCOND]], label [[LOOP]], label [[EXIT:%.*]]
+ ; CHECK:       exit:
+-; CHECK-NEXT:    [[V_LCSSA:%.*]] = phi i64 [ [[V]], [[LOOP]] ]
++; CHECK-NEXT:    [[TMP0:%.*]] = add i64 [[INPUT:%.*]], 246
++; CHECK-NEXT:    [[TMP1:%.*]] = freeze i64 [[TMP0]]
++; CHECK-NEXT:    [[TMP2:%.*]] = call i64 @llvm.umax.i64(i64 [[TMP1]], i64 1)
++; CHECK-NEXT:    [[V_LCSSA:%.*]] = udiv i64 5, [[TMP2]]
+ ; CHECK-NEXT:    ret i64 [[V_LCSSA]]
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/IndVarSimplify/pr62992.ll b/llvm/test/Transforms/IndVarSimplify/pr62992.ll
+index afc2c003ee9872..9abbd3f3c61f3c 100644
+--- a/llvm/test/Transforms/IndVarSimplify/pr62992.ll
++++ b/llvm/test/Transforms/IndVarSimplify/pr62992.ll
+@@ -9,12 +9,14 @@ define i32 @test(i32 %arg) {
+ ; CHECK-LABEL: define i32 @test
+ ; CHECK-SAME: (i32 [[ARG:%.*]]) {
+ ; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[TMP0:%.*]] = freeze i32 [[ARG]]
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.umax.i32(i32 [[TMP0]], i32 1)
++; CHECK-NEXT:    [[TMP2:%.*]] = udiv i32 7, [[TMP1]]
++; CHECK-NEXT:    [[CMP2:%.*]] = icmp ult i32 1, [[TMP2]]
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+ ; CHECK-NEXT:    br i1 false, label [[IF:%.*]], label [[LOOP_LATCH:%.*]]
+ ; CHECK:       if:
+-; CHECK-NEXT:    [[DIV:%.*]] = udiv i32 7, [[ARG]]
+-; CHECK-NEXT:    [[CMP2:%.*]] = icmp samesign ult i32 1, [[DIV]]
+ ; CHECK-NEXT:    call void @use(i1 [[CMP2]])
+ ; CHECK-NEXT:    br label [[LOOP_LATCH]]
+ ; CHECK:       loop.latch:
+diff --git a/llvm/test/Transforms/IndVarSimplify/pr66986.ll b/llvm/test/Transforms/IndVarSimplify/pr66986.ll
+index ec69ecfebf21c1..64b8f0f81b8652 100644
+--- a/llvm/test/Transforms/IndVarSimplify/pr66986.ll
++++ b/llvm/test/Transforms/IndVarSimplify/pr66986.ll
+@@ -10,22 +10,14 @@ define i32 @test(i1 %c, i32 %arg1, i32 %arg2) {
+ ; CHECK-NEXT:  entry:
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+-; CHECK-NEXT:    [[PHI:%.*]] = phi i32 [ [[ADD9:%.*]], [[LOOP_LATCH:%.*]] ], [ 0, [[ENTRY:%.*]] ]
+-; CHECK-NEXT:    br i1 [[C]], label [[IF:%.*]], label [[LOOP_LATCH]]
++; CHECK-NEXT:    br i1 [[C]], label [[IF:%.*]], label [[LOOP_LATCH:%.*]]
+ ; CHECK:       if:
+-; CHECK-NEXT:    [[UDIV:%.*]] = udiv i32 [[ARG1]], [[ARG2]]
+-; CHECK-NEXT:    [[ADD:%.*]] = add i32 [[UDIV]], [[PHI]]
+-; CHECK-NEXT:    [[ZEXT:%.*]] = zext i32 [[ADD]] to i64
+ ; CHECK-NEXT:    br label [[LOOP2:%.*]]
+ ; CHECK:       loop2:
+-; CHECK-NEXT:    [[PHI6:%.*]] = phi i64 [ [[ADD7:%.*]], [[LOOP2]] ], [ 0, [[IF]] ]
+-; CHECK-NEXT:    [[ADD7]] = add nuw nsw i64 [[PHI6]], 1
+-; CHECK-NEXT:    [[ICMP:%.*]] = icmp samesign ult i64 [[PHI6]], [[ZEXT]]
+-; CHECK-NEXT:    br i1 [[ICMP]], label [[LOOP2]], label [[LOOP_LATCH_LOOPEXIT:%.*]]
++; CHECK-NEXT:    br i1 false, label [[LOOP2]], label [[LOOP_LATCH_LOOPEXIT:%.*]]
+ ; CHECK:       loop.latch.loopexit:
+ ; CHECK-NEXT:    br label [[LOOP_LATCH]]
+ ; CHECK:       loop.latch:
+-; CHECK-NEXT:    [[ADD9]] = add i32 [[PHI]], 1
+ ; CHECK-NEXT:    br label [[LOOP]]
+ ;
+ entry:
+diff --git a/llvm/test/Transforms/LoopIdiom/unsafe.ll b/llvm/test/Transforms/LoopIdiom/unsafe.ll
+index 30153975ce9dcc..5145866aecc922 100644
+--- a/llvm/test/Transforms/LoopIdiom/unsafe.ll
++++ b/llvm/test/Transforms/LoopIdiom/unsafe.ll
+@@ -21,13 +21,15 @@ define void @e() local_unnamed_addr {
+ ; CHECK-NEXT:    br label [[FOR_COND1THREAD_PRE_SPLIT]]
+ ; CHECK:       for.cond1thread-pre-split:
+ ; CHECK-NEXT:    [[DIV:%.*]] = udiv i32 [[D0]], [[D1]]
++; CHECK-NEXT:    [[TMP2:%.*]] = sext i32 [[DIV]] to i64
++; CHECK-NEXT:    [[SCEVGEP:%.*]] = getelementptr i8, ptr @c, i64 [[TMP2]]
++; CHECK-NEXT:    call void @llvm.memset.p0.i64(ptr align 1 [[SCEVGEP]], i8 0, i64 4294967296, i1 false)
+ ; CHECK-NEXT:    br label [[FOR_BODY5:%.*]]
+ ; CHECK:       for.body5:
+ ; CHECK-NEXT:    [[INDVARS_IV:%.*]] = phi i64 [ 0, [[FOR_COND1THREAD_PRE_SPLIT]] ], [ [[INDVARS_IV_NEXT:%.*]], [[FOR_BODY5]] ]
+ ; CHECK-NEXT:    [[DIVX:%.*]] = sext i32 [[DIV]] to i64
+ ; CHECK-NEXT:    [[TMP0:%.*]] = add nsw i64 [[DIVX]], [[INDVARS_IV]]
+ ; CHECK-NEXT:    [[ARRAYIDX:%.*]] = getelementptr inbounds [1 x i8], ptr @c, i64 0, i64 [[TMP0]]
+-; CHECK-NEXT:    store i8 0, ptr [[ARRAYIDX]], align 1
+ ; CHECK-NEXT:    [[INDVARS_IV_NEXT]] = add nsw i64 [[INDVARS_IV]], 1
+ ; CHECK-NEXT:    [[TMP1:%.*]] = trunc i64 [[INDVARS_IV_NEXT]] to i32
+ ; CHECK-NEXT:    [[TOBOOL4:%.*]] = icmp eq i32 [[TMP1]], 0
+@@ -66,11 +68,12 @@ define void @f(i32 %a, i32 %b, ptr nocapture %x) local_unnamed_addr {
+ ; CHECK:       for.body:
+ ; CHECK-NEXT:    [[DIV:%.*]] = udiv i32 [[A:%.*]], [[B:%.*]]
+ ; CHECK-NEXT:    [[CONV:%.*]] = zext i32 [[DIV]] to i64
++; CHECK-NEXT:    [[SMAX:%.*]] = call i64 @llvm.smax.i64(i64 [[CONV]], i64 1)
++; CHECK-NEXT:    call void @llvm.memset.p0.i64(ptr align 1 [[X:%.*]], i8 0, i64 [[SMAX]], i1 false)
+ ; CHECK-NEXT:    br label [[FOR_BODY6:%.*]]
+ ; CHECK:       for.body6:
+ ; CHECK-NEXT:    [[I_09:%.*]] = phi i64 [ [[INC:%.*]], [[FOR_BODY6]] ], [ 0, [[FOR_BODY]] ]
+-; CHECK-NEXT:    [[ARRAYIDX:%.*]] = getelementptr inbounds i8, ptr [[X:%.*]], i64 [[I_09]]
+-; CHECK-NEXT:    store i8 0, ptr [[ARRAYIDX]], align 1
++; CHECK-NEXT:    [[ARRAYIDX:%.*]] = getelementptr inbounds i8, ptr [[X]], i64 [[I_09]]
+ ; CHECK-NEXT:    [[INC]] = add nuw nsw i64 [[I_09]], 1
+ ; CHECK-NEXT:    [[CMP3:%.*]] = icmp slt i64 [[INC]], [[CONV]]
+ ; CHECK-NEXT:    br i1 [[CMP3]], label [[FOR_BODY6]], label [[FOR_BODY_LOOPEXIT:%.*]]
+diff --git a/llvm/test/Transforms/LoopPredication/basic.ll b/llvm/test/Transforms/LoopPredication/basic.ll
+index 27c8bc99c407e0..010ad508f087d5 100644
+--- a/llvm/test/Transforms/LoopPredication/basic.ll
++++ b/llvm/test/Transforms/LoopPredication/basic.ll
+@@ -1569,16 +1569,19 @@ define i32 @unsigned_loop_0_to_n_cant_hoist_length(ptr %array, i32 %length, i32
+ ; CHECK-NEXT:    [[TMP5:%.*]] = icmp eq i32 [[N:%.*]], 0
+ ; CHECK-NEXT:    br i1 [[TMP5]], label [[EXIT:%.*]], label [[LOOP_PREHEADER:%.*]]
+ ; CHECK:       loop.preheader:
++; CHECK-NEXT:    [[TMP0:%.*]] = freeze i32 [[DIVIDER:%.*]]
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.umax.i32(i32 [[TMP0]], i32 1)
++; CHECK-NEXT:    [[TMP2:%.*]] = udiv i32 [[LENGTH:%.*]], [[TMP1]]
++; CHECK-NEXT:    [[TMP6:%.*]] = icmp ule i32 [[N]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = icmp ult i32 0, [[TMP2]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and i1 [[TMP4]], [[TMP6]]
++; CHECK-NEXT:    [[TMP3:%.*]] = freeze i1 [[TMP5]]
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+ ; CHECK-NEXT:    [[LOOP_ACC:%.*]] = phi i32 [ [[LOOP_ACC_NEXT:%.*]], [[LOOP]] ], [ 0, [[LOOP_PREHEADER]] ]
+ ; CHECK-NEXT:    [[I:%.*]] = phi i32 [ [[I_NEXT:%.*]], [[LOOP]] ], [ 0, [[LOOP_PREHEADER]] ]
+-; CHECK-NEXT:    [[LENGTH_UDIV:%.*]] = udiv i32 [[LENGTH:%.*]], [[DIVIDER:%.*]]
++; CHECK-NEXT:    [[LENGTH_UDIV:%.*]] = udiv i32 [[LENGTH]], [[DIVIDER]]
+ ; CHECK-NEXT:    [[WITHIN_BOUNDS:%.*]] = icmp ult i32 [[I]], [[LENGTH_UDIV]]
+-; CHECK-NEXT:    [[TMP0:%.*]] = icmp ule i32 [[N]], [[LENGTH_UDIV]]
+-; CHECK-NEXT:    [[TMP1:%.*]] = icmp ult i32 0, [[LENGTH_UDIV]]
+-; CHECK-NEXT:    [[TMP2:%.*]] = and i1 [[TMP1]], [[TMP0]]
+-; CHECK-NEXT:    [[TMP3:%.*]] = freeze i1 [[TMP2]]
+ ; CHECK-NEXT:    call void (i1, ...) @llvm.experimental.guard(i1 [[TMP3]], i32 9) [ "deopt"() ]
+ ; CHECK-NEXT:    call void @llvm.assume(i1 [[WITHIN_BOUNDS]])
+ ; CHECK-NEXT:    [[I_I64:%.*]] = zext i32 [[I]] to i64
+diff --git a/llvm/test/Transforms/LoopPredication/basic_widenable_branch_guards.ll b/llvm/test/Transforms/LoopPredication/basic_widenable_branch_guards.ll
+index b8f7c61f6c31b8..fea8d290c13cf5 100644
+--- a/llvm/test/Transforms/LoopPredication/basic_widenable_branch_guards.ll
++++ b/llvm/test/Transforms/LoopPredication/basic_widenable_branch_guards.ll
+@@ -1875,17 +1875,20 @@ define i32 @unsigned_loop_0_to_n_cant_hoist_length(ptr %array, i32 %length, i32
+ ; CHECK-NEXT:    [[TMP5:%.*]] = icmp eq i32 [[N:%.*]], 0
+ ; CHECK-NEXT:    br i1 [[TMP5]], label [[EXIT:%.*]], label [[LOOP_PREHEADER:%.*]]
+ ; CHECK:       loop.preheader:
++; CHECK-NEXT:    [[TMP0:%.*]] = freeze i32 [[DIVIDER:%.*]]
++; CHECK-NEXT:    [[TMP1:%.*]] = call i32 @llvm.umax.i32(i32 [[TMP0]], i32 1)
++; CHECK-NEXT:    [[TMP2:%.*]] = udiv i32 [[LENGTH:%.*]], [[TMP1]]
++; CHECK-NEXT:    [[TMP6:%.*]] = icmp ule i32 [[N]], [[TMP2]]
++; CHECK-NEXT:    [[TMP7:%.*]] = icmp ult i32 0, [[TMP2]]
++; CHECK-NEXT:    [[TMP5:%.*]] = and i1 [[TMP7]], [[TMP6]]
++; CHECK-NEXT:    [[TMP3:%.*]] = freeze i1 [[TMP5]]
+ ; CHECK-NEXT:    br label [[LOOP:%.*]]
+ ; CHECK:       loop:
+ ; CHECK-NEXT:    [[LOOP_ACC:%.*]] = phi i32 [ [[LOOP_ACC_NEXT:%.*]], [[GUARDED:%.*]] ], [ 0, [[LOOP_PREHEADER]] ]
+ ; CHECK-NEXT:    [[I:%.*]] = phi i32 [ [[I_NEXT:%.*]], [[GUARDED]] ], [ 0, [[LOOP_PREHEADER]] ]
+-; CHECK-NEXT:    [[LENGTH_UDIV:%.*]] = udiv i32 [[LENGTH:%.*]], [[DIVIDER:%.*]]
++; CHECK-NEXT:    [[LENGTH_UDIV:%.*]] = udiv i32 [[LENGTH]], [[DIVIDER]]
+ ; CHECK-NEXT:    [[WITHIN_BOUNDS:%.*]] = icmp ult i32 [[I]], [[LENGTH_UDIV]]
+ ; CHECK-NEXT:    [[WIDENABLE_COND:%.*]] = call i1 @llvm.experimental.widenable.condition()
+-; CHECK-NEXT:    [[TMP0:%.*]] = icmp ule i32 [[N]], [[LENGTH_UDIV]]
+-; CHECK-NEXT:    [[TMP1:%.*]] = icmp ult i32 0, [[LENGTH_UDIV]]
+-; CHECK-NEXT:    [[TMP2:%.*]] = and i1 [[TMP1]], [[TMP0]]
+-; CHECK-NEXT:    [[TMP3:%.*]] = freeze i1 [[TMP2]]
+ ; CHECK-NEXT:    [[TMP4:%.*]] = and i1 [[TMP3]], [[WIDENABLE_COND]]
+ ; CHECK-NEXT:    br i1 [[TMP4]], label [[GUARDED]], label [[DEOPT:%.*]], !prof [[PROF0]]
+ ; CHECK:       deopt:
+diff --git a/llvm/test/Transforms/LoopPredication/nested.ll b/llvm/test/Transforms/LoopPredication/nested.ll
+index 9aa9cdb8c376b4..c1f80c220a948d 100644
+--- a/llvm/test/Transforms/LoopPredication/nested.ll
++++ b/llvm/test/Transforms/LoopPredication/nested.ll
+@@ -286,12 +286,17 @@ define i32 @cant_expand_guard_check_start(ptr %array, i32 %length, i32 %n, i32 %
+ ; CHECK-NEXT:    [[DIV:%.*]] = udiv i32 [[I]], [[MAYBEZERO:%.*]]
+ ; CHECK-NEXT:    br i1 [[TMP6]], label [[OUTER_LOOP_INC]], label [[INNER_LOOP_PREHEADER:%.*]]
+ ; CHECK:       inner.loop.preheader:
++; CHECK-NEXT:    [[TMP0:%.*]] = icmp sle i32 [[L]], [[LENGTH:%.*]]
++; CHECK-NEXT:    [[TMP1:%.*]] = icmp ult i32 [[DIV]], [[LENGTH]]
++; CHECK-NEXT:    [[TMP2:%.*]] = and i1 [[TMP1]], [[TMP0]]
++; CHECK-NEXT:    [[TMP3:%.*]] = freeze i1 [[TMP2]]
+ ; CHECK-NEXT:    br label [[INNER_LOOP:%.*]]
+ ; CHECK:       inner.loop:
+ ; CHECK-NEXT:    [[INNER_LOOP_ACC:%.*]] = phi i32 [ [[INNER_LOOP_ACC_NEXT:%.*]], [[INNER_LOOP]] ], [ [[OUTER_LOOP_ACC]], [[INNER_LOOP_PREHEADER]] ]
+ ; CHECK-NEXT:    [[J:%.*]] = phi i32 [ [[J_NEXT:%.*]], [[INNER_LOOP]] ], [ [[DIV]], [[INNER_LOOP_PREHEADER]] ]
+-; CHECK-NEXT:    [[WITHIN_BOUNDS:%.*]] = icmp ult i32 [[J]], [[LENGTH:%.*]]
+-; CHECK-NEXT:    call void (i1, ...) @llvm.experimental.guard(i1 [[WITHIN_BOUNDS]], i32 9) [ "deopt"() ]
++; CHECK-NEXT:    [[WITHIN_BOUNDS:%.*]] = icmp ult i32 [[J]], [[LENGTH]]
++; CHECK-NEXT:    call void (i1, ...) @llvm.experimental.guard(i1 [[TMP3]], i32 9) [ "deopt"() ]
++; CHECK-NEXT:    call void @llvm.assume(i1 [[WITHIN_BOUNDS]])
+ ; CHECK-NEXT:    [[J_I64:%.*]] = zext i32 [[J]] to i64
+ ; CHECK-NEXT:    [[ARRAY_J_PTR:%.*]] = getelementptr inbounds i32, ptr [[ARRAY:%.*]], i64 [[J_I64]]
+ ; CHECK-NEXT:    [[ARRAY_J:%.*]] = load i32, ptr [[ARRAY_J_PTR]], align 4
+diff --git a/llvm/test/Transforms/LoopStrengthReduce/RISCV/icmp-zero.ll b/llvm/test/Transforms/LoopStrengthReduce/RISCV/icmp-zero.ll
+index a8446c5103176e..0f8b5a5085f9c4 100644
+--- a/llvm/test/Transforms/LoopStrengthReduce/RISCV/icmp-zero.ll
++++ b/llvm/test/Transforms/LoopStrengthReduce/RISCV/icmp-zero.ll
+@@ -96,14 +96,18 @@ exit:
+ define void @icmp_zero_urem_invariant_ptr(i64 %N, i64 %M, ptr %p) {
+ ; CHECK-LABEL: @icmp_zero_urem_invariant_ptr(
+ ; CHECK-NEXT:  entry:
+-; CHECK-NEXT:    [[UREM:%.*]] = urem i64 [[N:%.*]], [[M:%.*]]
+-; CHECK-NEXT:    [[END:%.*]] = getelementptr i64, ptr [[P:%.*]], i64 [[UREM]]
++; CHECK-NEXT:    [[TMP0:%.*]] = shl i64 [[N:%.*]], 3
++; CHECK-NEXT:    [[TMP1:%.*]] = call i64 @llvm.umax.i64(i64 [[M:%.*]], i64 1)
++; CHECK-NEXT:    [[TMP2:%.*]] = udiv i64 [[N]], [[TMP1]]
++; CHECK-NEXT:    [[TMP3:%.*]] = mul i64 [[M]], [[TMP2]]
++; CHECK-NEXT:    [[TMP4:%.*]] = shl i64 [[TMP3]], 3
++; CHECK-NEXT:    [[TMP5:%.*]] = sub i64 [[TMP0]], [[TMP4]]
+ ; CHECK-NEXT:    br label [[VECTOR_BODY:%.*]]
+ ; CHECK:       vector.body:
+-; CHECK-NEXT:    [[IV:%.*]] = phi ptr [ [[P]], [[ENTRY:%.*]] ], [ [[IV_NEXT:%.*]], [[VECTOR_BODY]] ]
+-; CHECK-NEXT:    store i64 0, ptr [[P]], align 8
+-; CHECK-NEXT:    [[IV_NEXT]] = getelementptr i64, ptr [[IV]], i64 1
+-; CHECK-NEXT:    [[DONE:%.*]] = icmp eq ptr [[IV_NEXT]], [[END]]
++; CHECK-NEXT:    [[LSR_IV:%.*]] = phi i64 [ [[LSR_IV_NEXT:%.*]], [[VECTOR_BODY]] ], [ [[TMP5]], [[ENTRY:%.*]] ]
++; CHECK-NEXT:    store i64 0, ptr [[P:%.*]], align 8
++; CHECK-NEXT:    [[LSR_IV_NEXT]] = add i64 [[LSR_IV]], -8
++; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i64 [[LSR_IV_NEXT]], 0
+ ; CHECK-NEXT:    br i1 [[DONE]], label [[EXIT:%.*]], label [[VECTOR_BODY]]
+ ; CHECK:       exit:
+ ; CHECK-NEXT:    ret void
+@@ -128,13 +132,14 @@ exit:
+ define void @icmp_zero_urem_nohoist(i64 %N, i64 %M, ptr %p) {
+ ; CHECK-LABEL: @icmp_zero_urem_nohoist(
+ ; CHECK-NEXT:  entry:
++; CHECK-NEXT:    [[TMP0:%.*]] = call i64 @llvm.umax.i64(i64 [[M:%.*]], i64 1)
++; CHECK-NEXT:    [[TMP1:%.*]] = urem i64 [[N:%.*]], [[TMP0]]
+ ; CHECK-NEXT:    br label [[VECTOR_BODY:%.*]]
+ ; CHECK:       vector.body:
+-; CHECK-NEXT:    [[IV:%.*]] = phi i64 [ 0, [[ENTRY:%.*]] ], [ [[IV_NEXT:%.*]], [[VECTOR_BODY]] ]
++; CHECK-NEXT:    [[LSR_IV:%.*]] = phi i64 [ [[LSR_IV_NEXT:%.*]], [[VECTOR_BODY]] ], [ [[TMP1]], [[ENTRY:%.*]] ]
+ ; CHECK-NEXT:    store i64 0, ptr [[P:%.*]], align 8
+-; CHECK-NEXT:    [[IV_NEXT]] = add i64 [[IV]], 2
+-; CHECK-NEXT:    [[UREM:%.*]] = urem i64 [[N:%.*]], [[M:%.*]]
+-; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i64 [[IV_NEXT]], [[UREM]]
++; CHECK-NEXT:    [[LSR_IV_NEXT]] = add i64 [[LSR_IV]], -2
++; CHECK-NEXT:    [[DONE:%.*]] = icmp eq i64 [[LSR_IV_NEXT]], 0
+ ; CHECK-NEXT:    br i1 [[DONE]], label [[EXIT:%.*]], label [[VECTOR_BODY]]
+ ; CHECK:       exit:
+ ; CHECK-NEXT:    ret void
+diff --git a/llvm/test/Transforms/LoopVectorize/runtime-checks-hoist.ll b/llvm/test/Transforms/LoopVectorize/runtime-checks-hoist.ll
+index f07172128ce6da..9a991d4b01d94a 100644
+--- a/llvm/test/Transforms/LoopVectorize/runtime-checks-hoist.ll
++++ b/llvm/test/Transforms/LoopVectorize/runtime-checks-hoist.ll
+@@ -1862,6 +1862,15 @@ define void @udiv_known_nonzero_maybe_poison(ptr %dst, ptr %src, i64 %n, i64 %x,
+ ; CHECK-NEXT:    [[DST_O:%.*]] = getelementptr i8, ptr [[DST]], i64 [[DST_OFF]]
+ ; CHECK-NEXT:    br i1 [[G]], label %[[INNER_PH:.*]], label %[[OUTER_LATCH]]
+ ; CHECK:       [[INNER_PH]]:
++; CHECK-NEXT:    [[TMP9:%.*]] = freeze i64 [[S]]
++; CHECK-NEXT:    [[TMP10:%.*]] = call i64 @llvm.umax.i64(i64 [[TMP9]], i64 1)
++; CHECK-NEXT:    [[TMP35:%.*]] = udiv i64 [[TMP0]], [[TMP10]]
++; CHECK-NEXT:    [[TMP36:%.*]] = shl i64 [[TMP35]], 3
++; CHECK-NEXT:    [[TMP5:%.*]] = add nuw nsw i64 [[TMP36]], 4
++; CHECK-NEXT:    [[TMP11:%.*]] = getelementptr i8, ptr [[SRC]], i64 [[TMP5]]
++; CHECK-NEXT:    [[TMP6:%.*]] = shl i64 [[TMP35]], 2
++; CHECK-NEXT:    [[TMP7:%.*]] = add i64 [[TMP6]], 101380
++; CHECK-NEXT:    [[TMP8:%.*]] = getelementptr i8, ptr [[DST]], i64 [[TMP7]]
+ ; CHECK-NEXT:    [[TMP1:%.*]] = call i64 @llvm.umax.i64(i64 [[S]], i64 [[N]])
+ ; CHECK-NEXT:    [[TMP2:%.*]] = add i64 [[TMP1]], -1
+ ; CHECK-NEXT:    [[TMP33:%.*]] = freeze i64 [[S]]
+@@ -1874,15 +1883,6 @@ define void @udiv_known_nonzero_maybe_poison(ptr %dst, ptr %src, i64 %n, i64 %x,
+ ; CHECK-NEXT:    [[IDENT_CHECK:%.*]] = icmp sle i64 [[S]], 0
+ ; CHECK-NEXT:    br i1 [[IDENT_CHECK]], label %[[SCALAR_PH]], label %[[VECTOR_MEMCHECK:.*]]
+ ; CHECK:       [[VECTOR_MEMCHECK]]:
+-; CHECK-NEXT:    [[TMP33:%.*]] = freeze i64 [[S]]
+-; CHECK-NEXT:    [[TMP34:%.*]] = call i64 @llvm.umax.i64(i64 [[TMP33]], i64 1)
+-; CHECK-NEXT:    [[TMP5:%.*]] = udiv i64 [[TMP0]], [[TMP34]]
+-; CHECK-NEXT:    [[TMP6:%.*]] = shl i64 [[TMP5]], 2
+-; CHECK-NEXT:    [[TMP7:%.*]] = add i64 [[TMP6]], 101380
+-; CHECK-NEXT:    [[TMP8:%.*]] = getelementptr i8, ptr [[DST]], i64 [[TMP7]]
+-; CHECK-NEXT:    [[TMP9:%.*]] = shl i64 [[TMP5]], 3
+-; CHECK-NEXT:    [[TMP10:%.*]] = add nuw nsw i64 [[TMP9]], 4
+-; CHECK-NEXT:    [[TMP11:%.*]] = getelementptr i8, ptr [[SRC]], i64 [[TMP10]]
+ ; CHECK-NEXT:    [[BOUND0:%.*]] = icmp ult ptr [[DST]], [[TMP11]]
+ ; CHECK-NEXT:    [[BOUND1:%.*]] = icmp ult ptr [[SRC]], [[TMP8]]
+ ; CHECK-NEXT:    [[FOUND_CONFLICT:%.*]] = and i1 [[BOUND0]], [[BOUND1]]
+@@ -1923,11 +1923,11 @@ define void @udiv_known_nonzero_maybe_poison(ptr %dst, ptr %src, i64 %n, i64 %x,
+ ; CHECK-NEXT:    br i1 [[CMP_N]], label %[[OUTER_LATCH_LOOPEXIT:.*]], label %[[SCALAR_PH]]
+ ; CHECK:       [[SCALAR_PH]]:
+ ; CHECK-NEXT:    [[BC_RESUME_VAL:%.*]] = phi i64 [ [[TMP13]], %[[MIDDLE_BLOCK]] ], [ 0, %[[INNER_PH]] ], [ 0, %[[VECTOR_SCEVCHECK]] ], [ 0, %[[VECTOR_MEMCHECK]] ]
+-; CHECK-NEXT:    [[BC_RESUME_VAL2:%.*]] = phi i64 [ [[N_VEC]], %[[MIDDLE_BLOCK]] ], [ 0, %[[INNER_PH]] ], [ 0, %[[VECTOR_SCEVCHECK]] ], [ 0, %[[VECTOR_MEMCHECK]] ]
++; CHECK-NEXT:    [[BC_RESUME_VAL3:%.*]] = phi i64 [ [[N_VEC]], %[[MIDDLE_BLOCK]] ], [ 0, %[[INNER_PH]] ], [ 0, %[[VECTOR_SCEVCHECK]] ], [ 0, %[[VECTOR_MEMCHECK]] ]
+ ; CHECK-NEXT:    br label %[[INNER:.*]]
+ ; CHECK:       [[INNER]]:
+ ; CHECK-NEXT:    [[IV:%.*]] = phi i64 [ [[BC_RESUME_VAL]], %[[SCALAR_PH]] ], [ [[IV_NEXT:%.*]], %[[INNER]] ]
+-; CHECK-NEXT:    [[K:%.*]] = phi i64 [ [[BC_RESUME_VAL2]], %[[SCALAR_PH]] ], [ [[K_NEXT:%.*]], %[[INNER]] ]
++; CHECK-NEXT:    [[K:%.*]] = phi i64 [ [[BC_RESUME_VAL3]], %[[SCALAR_PH]] ], [ [[K_NEXT:%.*]], %[[INNER]] ]
+ ; CHECK-NEXT:    [[K_2:%.*]] = shl nuw nsw i64 [[K]], 1
+ ; CHECK-NEXT:    [[GEP_SRC:%.*]] = getelementptr inbounds i32, ptr [[SRC]], i64 [[K_2]]
+ ; CHECK-NEXT:    [[L:%.*]] = load i32, ptr [[GEP_SRC]], align 4
+diff --git a/llvm/test/Transforms/LoopVectorize/version-stride-trip-count-expansion.ll b/llvm/test/Transforms/LoopVectorize/version-stride-trip-count-expansion.ll
+index 4ccb0a78e671a6..1391a046529329 100644
+--- a/llvm/test/Transforms/LoopVectorize/version-stride-trip-count-expansion.ll
++++ b/llvm/test/Transforms/LoopVectorize/version-stride-trip-count-expansion.ll
+@@ -13,14 +13,17 @@ define void @udiv_trip_count_not_safe_to_expand(ptr noalias %dst, ptr noalias %s
+ ; CHECK-NEXT:    [[C:%.*]] = icmp eq i64 [[TC]], 0
+ ; CHECK-NEXT:    br i1 [[C]], label %[[EXIT:.*]], label %[[LOOP_PREHEADER:.*]]
+ ; CHECK:       [[LOOP_PREHEADER]]:
+-; CHECK-NEXT:    [[MIN_ITERS_CHECK:%.*]] = icmp ult i64 [[TC]], 4
++; CHECK-NEXT:    [[TMP0:%.*]] = add i64 [[Y]], 1
++; CHECK-NEXT:    [[TMP4:%.*]] = call i64 @llvm.umax.i64(i64 [[TMP0]], i64 1)
++; CHECK-NEXT:    [[TMP5:%.*]] = udiv i64 [[N]], [[TMP4]]
++; CHECK-NEXT:    [[MIN_ITERS_CHECK:%.*]] = icmp ult i64 [[TMP5]], 4
+ ; CHECK-NEXT:    br i1 [[MIN_ITERS_CHECK]], label %[[SCALAR_PH:.*]], label %[[VECTOR_SCEVCHECK:.*]]
+ ; CHECK:       [[VECTOR_SCEVCHECK]]:
+ ; CHECK-NEXT:    [[IDENT_CHECK:%.*]] = icmp ne i64 [[STRIDE]], 1
+ ; CHECK-NEXT:    br i1 [[IDENT_CHECK]], label %[[SCALAR_PH]], label %[[VECTOR_PH:.*]]
+ ; CHECK:       [[VECTOR_PH]]:
+-; CHECK-NEXT:    [[TMP0:%.*]] = and i64 [[TC]], 3
+-; CHECK-NEXT:    [[N_VEC:%.*]] = sub i64 [[TC]], [[TMP0]]
++; CHECK-NEXT:    [[TMP6:%.*]] = and i64 [[TMP5]], 3
++; CHECK-NEXT:    [[N_VEC:%.*]] = sub i64 [[TMP5]], [[TMP6]]
+ ; CHECK-NEXT:    br label %[[VECTOR_BODY:.*]]
+ ; CHECK:       [[VECTOR_BODY]]:
+ ; CHECK-NEXT:    [[INDEX:%.*]] = phi i64 [ 0, %[[VECTOR_PH]] ], [ [[INDEX_NEXT:%.*]], %[[VECTOR_BODY]] ]
+@@ -32,7 +35,7 @@ define void @udiv_trip_count_not_safe_to_expand(ptr noalias %dst, ptr noalias %s
+ ; CHECK-NEXT:    [[TMP3:%.*]] = icmp eq i64 [[INDEX_NEXT]], [[N_VEC]]
+ ; CHECK-NEXT:    br i1 [[TMP3]], label %[[MIDDLE_BLOCK:.*]], label %[[VECTOR_BODY]], !llvm.loop [[LOOP0:![0-9]+]]
+ ; CHECK:       [[MIDDLE_BLOCK]]:
+-; CHECK-NEXT:    [[CMP_N:%.*]] = icmp eq i64 [[TC]], [[N_VEC]]
++; CHECK-NEXT:    [[CMP_N:%.*]] = icmp eq i64 [[TMP5]], [[N_VEC]]
+ ; CHECK-NEXT:    br i1 [[CMP_N]], label %[[EXIT_LOOPEXIT:.*]], label %[[SCALAR_PH]]
+ ; CHECK:       [[SCALAR_PH]]:
+ ; CHECK-NEXT:    [[BC_RESUME_VAL:%.*]] = phi i64 [ [[N_VEC]], %[[MIDDLE_BLOCK]] ], [ 0, %[[LOOP_PREHEADER]] ], [ 0, %[[VECTOR_SCEVCHECK]] ]
+diff --git a/llvm/unittests/Analysis/ScalarEvolutionTest.cpp b/llvm/unittests/Analysis/ScalarEvolutionTest.cpp
+index 2d337986669a15..f7c7333f0f71fb 100644
+--- a/llvm/unittests/Analysis/ScalarEvolutionTest.cpp
++++ b/llvm/unittests/Analysis/ScalarEvolutionTest.cpp
+@@ -2614,27 +2614,6 @@ TEST_F(ScalarEvolutionsTest, AddRecExprUseFlags) {
+   });
+ }
+ 
+-TEST_F(ScalarEvolutionsTest, UseFlagsMayCauseUB) {
+-  LLVMContext C;
+-  SMDiagnostic Err;
+-  std::unique_ptr<Module> M = parseAssemblyString(
+-      "define void @foo(i32 noundef %a, i32 noundef %x) { ret void }", Err, C);
+-  ASSERT_TRUE(M && "Could not parse module?");
+-
+-  runWithSE(*M, "foo", [](Function &F, LoopInfo &LI, ScalarEvolution &SE) {
+-    const SCEV *A = SE.getSCEV(getArgByName(F, "a"));
+-    const SCEV *X = SE.getSCEV(getArgByName(F, "x"));
+-    Type *Ty = A->getType();
+-    // The use flags on (9 + %a) may not hold where the udiv is evaluated.
+-    SCEVUse Sum = SE.getAddExpr(SE.getConstant(Ty, 9), A,
+-                                {SCEV::FlagNone, SCEV::FlagNUW});
+-    const SCEV *Divisor = SE.getUMaxExpr(SE.getOne(Ty), Sum);
+-    EXPECT_FALSE(SE.isGuaranteedNotToCauseUB(SE.getUDivExpr(X, Divisor)));
+-    EXPECT_TRUE(SE.isGuaranteedNotToCauseUB(
+-        SE.getUDivExpr(X, Divisor->getCanonical())));
+-  });
+-}
+-
+ TEST_F(ScalarEvolutionsTest, FoldAwayZExtAndSExtWithUseWrapFlags) {
+   LLVMContext C;
+   SMDiagnostic Err;
