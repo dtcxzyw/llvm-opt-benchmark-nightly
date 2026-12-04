@@ -204,8 +204,6 @@ bb.b:                                             ; preds = %_RINvMNtNtNtCsG258M
 bb.c:                                             ; preds = %_RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit32.i, %bb.b
   %.sroa.0.038.i = phi i32 [ 0, %bb.b ], [ %.sroa.0.1.i, %_RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit32.i ] ; 12 uses
   %.sroa.02.0.i = phi i64 [ %i.x, %bb.b ], [ %i.bb, %_RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit32.i ] ; 7 uses
-  %umin = call i32 @llvm.umin.i32(i32 %.sroa.0.038.i, i32 6) ; 2 uses
-  %4 = mul nuw nsw i32 %umin, %umin               ; 2 uses
   %i.y = load i64, ptr %i.p, align 16, !noalias !824, !noundef !6
   %i.z = add i64 %i.y, -1
   %i.aa = and i64 %i.z, %.sroa.02.0.i             ; 3 uses
@@ -279,18 +277,18 @@ bb.h:                                             ; preds = %bb.d
   br i1 %i.ax, label %bb.i, label %_RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i12.i
 
 _RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i12.i: ; preds = %bb.h
-  %..i.i.i = call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.038.i, i32 6) ; 2 uses
-  %5 = mul nuw nsw i32 %..i.i.i, %..i.i.i         ; 2 uses
   %.not.i13.i = icmp eq i32 %.sroa.0.038.i, 0
   br i1 %.not.i13.i, label %_RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit32.i, label %.lr.ph.i16.i.preheader
 
 .lr.ph.i16.i.preheader:                           ; preds = %_RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i12.i
-  %xtraiter103 = and i32 %5, 5                    ; 3 uses
+  %..i.i.i = call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.038.i, i32 6) ; 2 uses
+  %4 = mul nuw nsw i32 %..i.i.i, %..i.i.i         ; 2 uses
+  %xtraiter103 = and i32 %4, 5                    ; 3 uses
   %i.ay = icmp ult i32 %.sroa.0.038.i, 3
   br i1 %i.ay, label %.lr.ph.i16.i.epil.preheader, label %.lr.ph.i16.i.preheader.new
 
 .lr.ph.i16.i.preheader.new:                       ; preds = %.lr.ph.i16.i.preheader
-  %unroll_iter107 = and i32 %5, 56
+  %unroll_iter107 = and i32 %4, 56
   br label %.lr.ph.i16.i
 
 .lr.ph.i16.i:                                     ; preds = %.lr.ph.i16.i, %.lr.ph.i16.i.preheader.new
@@ -381,12 +379,14 @@ _RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i22.i: ; preds = %bb.k
   br i1 %.not.i23.i, label %_RNvMs1_NtNtNtCsG258MDvU3F_3std4sync4mpmc5utilsNtB5_7Backoff10spin_light.exit32.i, label %.lr.ph.i26.i.preheader
 
 .lr.ph.i26.i.preheader:                           ; preds = %_RNvMs6_NtCskKLDkoKarTP_4core3numm15overflowing_pow.exit.i22.i
-  %xtraiter109 = and i32 %4, 7                    ; 3 uses
+  %..i.i20.i = call noundef range(i32 0, 7) i32 @llvm.umin.i32(i32 %.sroa.0.038.i, i32 6) ; 2 uses
+  %5 = mul nuw nsw i32 %..i.i20.i, %..i.i20.i     ; 2 uses
+  %xtraiter109 = and i32 %5, 5                    ; 3 uses
   %i.bf = icmp ult i32 %.sroa.0.038.i, 3
   br i1 %i.bf, label %.lr.ph.i26.i.epil.preheader, label %.lr.ph.i26.i.preheader.new
 
 .lr.ph.i26.i.preheader.new:                       ; preds = %.lr.ph.i26.i.preheader
-  %unroll_iter113 = and i32 %4, 56
+  %unroll_iter113 = and i32 %5, 56
   br label %.lr.ph.i26.i
 
 .lr.ph.i26.i:                                     ; preds = %.lr.ph.i26.i, %.lr.ph.i26.i.preheader.new

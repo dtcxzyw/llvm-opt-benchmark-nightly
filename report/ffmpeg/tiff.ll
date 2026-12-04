@@ -205,7 +205,7 @@ bb.qv:                                            ; preds = %bb.qu
   br label %bb.qw
 
 bb.qw:                                            ; preds = %bb.qv, %bb.qu
-  %.1723 = phi i32 [ %spec.select830, %bb.qv ], [ %i.cxz, %bb.qu ] ; 8 uses
+  %.1723 = phi i32 [ %spec.select830, %bb.qv ], [ %i.cxz, %bb.qu ] ; 12 uses
   %i.cyd = load i32, ptr %i.dp, align 8, !tbaa !65
   %i.cye = mul i32 %i.cyd, %.1723                 ; 6 uses
   %i.cyf = load ptr, ptr %i.bo, align 8, !tbaa !43
@@ -236,33 +236,35 @@ bb.qw:                                            ; preds = %bb.qv, %bb.qu
   br i1 %i.cyj, label %.preheader938.preheader, label %thread-pre-split
 
 .preheader938.preheader:                          ; preds = %.preheader938.lr.ph
-  %9 = zext i32 %.1723 to i64                     ; 8 uses
-  %i.cyl = zext nneg i32 %.1723 to i64            ; 5 uses
-  %wide.trip.count = zext i32 %i.cye to i64       ; 5 uses
+  %i.cyl = zext i32 %.1723 to i64                 ; 9 uses
+  %wide.trip.count = zext i32 %i.cye to i64       ; 6 uses
   %i.cym = add nsw i32 %..12, -1
   %i.cyn = zext i32 %i.cym to i64
   %i.cyo = mul nsw i64 %i.cyk, %i.cyn
   %i.cyp = add i64 %i.cyo, %wide.trip.count       ; 2 uses
-  %i.cyq = sub i64 %i.cyp, %9
+  %i.cyq = sub i64 %i.cyp, %i.cyl
   %scevgep = getelementptr i8, ptr %i.cxx, i64 %i.cyq
   %scevgep3231 = getelementptr i8, ptr %i.cxx, i64 %i.cyp
-  %scevgep3232 = getelementptr i8, ptr %i.cxx, i64 %9
-  %i.cyr = sub nsw i64 %wide.trip.count, %9       ; 7 uses
-  %min.iters.check3234 = icmp ult i64 %i.cyr, 8
+  %scevgep3232 = getelementptr i8, ptr %i.cxx, i64 %i.cyl
+  %9 = sub nsw i64 %wide.trip.count, %i.cyl       ; 7 uses
+  %min.iters.check3235 = icmp ult i64 %9, 8
+  %i.cyr = sub nsw i64 %i.cyl, %wide.trip.count
+  %min.iters.check3234 = icmp ult i64 %i.cyr, -4294967296
+  %or.cond = select i1 %min.iters.check3235, i1 true, i1 %min.iters.check3234
   %bound0 = icmp ult ptr %scevgep3232, %scevgep
   %bound1 = icmp ult ptr %i.cxx, %scevgep3231
   %found.conflict = and i1 %bound0, %bound1
   %stride.check = icmp slt i32 %.1726, 0
   %i.cys = or i1 %found.conflict, %stride.check
-  %min.iters.check3237 = icmp ult i64 %i.cyr, 32
-  %i.cyt = and i64 %i.cyr, 24
-  %n.vec3239 = and i64 %i.cyr, -32                ; 4 uses
-  %i.cyu = add nsw i64 %n.vec3239, %9
-  %cmp.n3248 = icmp eq i64 %i.cyr, %n.vec3239
+  %min.iters.check3237 = icmp ult i64 %9, 32
+  %i.cyt = and i64 %9, 24
+  %n.vec3239 = and i64 %9, -32                    ; 4 uses
+  %i.cyu = add nsw i64 %n.vec3239, %i.cyl
+  %cmp.n3248 = icmp eq i64 %9, %n.vec3239
   %min.epilog.iters.check3252 = icmp eq i64 %i.cyt, 0
-  %n.vec3255 = and i64 %i.cyr, -8                 ; 3 uses
-  %i.cyv = add nsw i64 %n.vec3255, %9
-  %cmp.n3262 = icmp eq i64 %i.cyr, %n.vec3255
+  %n.vec3255 = and i64 %9, -8                     ; 3 uses
+  %i.cyv = add nsw i64 %n.vec3255, %i.cyl
+  %cmp.n3262 = icmp eq i64 %9, %n.vec3255
   %i.cyw = add nsw i64 %wide.trip.count, -1
   br label %iter.check3249
 
@@ -482,7 +484,7 @@ scalar.ph3329:                                    ; preds = %scalar.ph3329.prehe
 iter.check3249:                                   ; preds = %.preheader938.preheader, %._crit_edge1622
   %.151624 = phi i32 [ %i.ddf, %._crit_edge1622 ], [ 0, %.preheader938.preheader ]
   %.57051623 = phi ptr [ %i.dde, %._crit_edge1622 ], [ %i.cxx, %.preheader938.preheader ] ; 11 uses
-  %brmerge4038 = select i1 %min.iters.check3234, i1 true, i1 %i.cys
+  %brmerge4038 = select i1 %or.cond, i1 true, i1 %i.cys
   br i1 %brmerge4038, label %vec.epilog.scalar.ph3251.preheader, label %vector.main.loop.iter.check3236
 
 vector.main.loop.iter.check3236:                  ; preds = %iter.check3249
@@ -490,9 +492,11 @@ vector.main.loop.iter.check3236:                  ; preds = %iter.check3249
 
 vector.body3240:                                  ; preds = %vector.main.loop.iter.check3236, %vector.body3240
   %index3241 = phi i64 [ %index.next3246, %vector.body3240 ], [ 0, %vector.main.loop.iter.check3236 ] ; 2 uses
-  %i.dca = add nuw i64 %index3241, %9             ; 2 uses
-  %10 = sub nuw nsw i64 %i.dca, %i.cyl
-  %i.dcb = getelementptr inbounds nuw i8, ptr %.57051623, i64 %10 ; 2 uses
+  %i.dca = add nuw i64 %index3241, %i.cyl         ; 2 uses
+  %10 = trunc i64 %i.dca to i32
+  %11 = sub i32 %10, %.1723
+  %12 = zext i32 %11 to i64
+  %i.dcb = getelementptr inbounds nuw i8, ptr %.57051623, i64 %12 ; 2 uses
   %i.dcc = getelementptr inbounds nuw i8, ptr %i.dcb, i64 16
   %wide.load3242 = load <16 x i8>, ptr %i.dcb, align 1, !tbaa !67, !alias.scope !270
   %wide.load3243 = load <16 x i8>, ptr %i.dcc, align 1, !tbaa !67, !alias.scope !270
@@ -520,9 +524,11 @@ vec.epilog.ph3253:                                ; preds = %vector.main.loop.it
 
 vec.epilog.vector.body3256:                       ; preds = %vec.epilog.vector.body3256, %vec.epilog.ph3253
   %index3257 = phi i64 [ %vec.epilog.resume.val3254, %vec.epilog.ph3253 ], [ %index.next3260, %vec.epilog.vector.body3256 ] ; 2 uses
-  %i.dci = add nuw i64 %index3257, %9             ; 2 uses
-  %11 = sub nuw nsw i64 %i.dci, %i.cyl
-  %i.dcj = getelementptr inbounds nuw i8, ptr %.57051623, i64 %11
+  %i.dci = add nuw i64 %index3257, %i.cyl         ; 2 uses
+  %13 = trunc i64 %i.dci to i32
+  %14 = sub i32 %13, %.1723
+  %15 = zext i32 %14 to i64
+  %i.dcj = getelementptr inbounds nuw i8, ptr %.57051623, i64 %15
   %wide.load3258 = load <8 x i8>, ptr %i.dcj, align 1, !tbaa !67, !alias.scope !270
   %i.dck = getelementptr inbounds nuw i8, ptr %.57051623, i64 %i.dci ; 2 uses
   %wide.load3259 = load <8 x i8>, ptr %i.dck, align 1, !tbaa !67, !alias.scope !271, !noalias !270
@@ -536,15 +542,17 @@ vec.epilog.middle.block3261:                      ; preds = %vec.epilog.vector.b
   br i1 %cmp.n3262, label %._crit_edge1622, label %vec.epilog.scalar.ph3251.preheader
 
 vec.epilog.scalar.ph3251.preheader:               ; preds = %iter.check3249, %vec.epilog.iter.check3250, %vec.epilog.middle.block3261
-  %indvars.iv1973.ph = phi i64 [ %9, %iter.check3249 ], [ %i.cyv, %vec.epilog.middle.block3261 ], [ %i.cyu, %vec.epilog.iter.check3250 ] ; 6 uses
+  %indvars.iv1973.ph = phi i64 [ %i.cyl, %iter.check3249 ], [ %i.cyv, %vec.epilog.middle.block3261 ], [ %i.cyu, %vec.epilog.iter.check3250 ] ; 6 uses
   %i.dcn = sub nsw i64 %wide.trip.count, %indvars.iv1973.ph
   %xtraiter3800 = and i64 %i.dcn, 1
   %lcmp.mod3801.not = icmp eq i64 %xtraiter3800, 0
   br i1 %lcmp.mod3801.not, label %vec.epilog.scalar.ph3251.prol.loopexit, label %vec.epilog.scalar.ph3251.prol
 
 vec.epilog.scalar.ph3251.prol:                    ; preds = %vec.epilog.scalar.ph3251.preheader
-  %12 = sub nuw nsw i64 %indvars.iv1973.ph, %i.cyl
-  %i.dco = getelementptr inbounds nuw i8, ptr %.57051623, i64 %12
+  %16 = trunc i64 %indvars.iv1973.ph to i32
+  %17 = sub i32 %16, %.1723
+  %18 = zext i32 %17 to i64
+  %i.dco = getelementptr inbounds nuw i8, ptr %.57051623, i64 %18
   %i.dcp = load i8, ptr %i.dco, align 1, !tbaa !67
   %i.dcq = getelementptr inbounds nuw i8, ptr %.57051623, i64 %indvars.iv1973.ph ; 2 uses
   %i.dcr = load i8, ptr %i.dcq, align 1, !tbaa !67
@@ -560,16 +568,20 @@ vec.epilog.scalar.ph3251.prol.loopexit:           ; preds = %vec.epilog.scalar.p
 
 vec.epilog.scalar.ph3251:                         ; preds = %vec.epilog.scalar.ph3251.prol.loopexit, %vec.epilog.scalar.ph3251
   %indvars.iv1973 = phi i64 [ %indvars.iv.next1974.1, %vec.epilog.scalar.ph3251 ], [ %indvars.iv1973.unr, %vec.epilog.scalar.ph3251.prol.loopexit ] ; 4 uses
-  %13 = sub nuw nsw i64 %indvars.iv1973, %i.cyl
-  %i.dcu = getelementptr inbounds nuw i8, ptr %.57051623, i64 %13
+  %19 = trunc i64 %indvars.iv1973 to i32
+  %20 = sub i32 %19, %.1723
+  %21 = zext i32 %20 to i64
+  %i.dcu = getelementptr inbounds nuw i8, ptr %.57051623, i64 %21
   %i.dcv = load i8, ptr %i.dcu, align 1, !tbaa !67
   %i.dcw = getelementptr inbounds nuw i8, ptr %.57051623, i64 %indvars.iv1973 ; 2 uses
   %i.dcx = load i8, ptr %i.dcw, align 1, !tbaa !67
   %i.dcy = add i8 %i.dcx, %i.dcv
   store i8 %i.dcy, ptr %i.dcw, align 1, !tbaa !67
   %indvars.iv.next1974 = add nuw nsw i64 %indvars.iv1973, 1 ; 2 uses
-  %14 = sub nuw nsw i64 %indvars.iv.next1974, %i.cyl
-  %i.dcz = getelementptr inbounds nuw i8, ptr %.57051623, i64 %14
+  %22 = trunc i64 %indvars.iv.next1974 to i32
+  %23 = sub i32 %22, %.1723
+  %24 = zext i32 %23 to i64
+  %i.dcz = getelementptr inbounds nuw i8, ptr %.57051623, i64 %24
   %i.dda = load i8, ptr %i.dcz, align 1, !tbaa !67
   %i.ddb = getelementptr inbounds nuw i8, ptr %.57051623, i64 %indvars.iv.next1974 ; 2 uses
   %i.ddc = load i8, ptr %i.ddb, align 1, !tbaa !67
@@ -782,7 +794,7 @@ iter.check3109:                                   ; preds = %.preheader933
   br i1 %min.iters.check3094, label %.lr.ph1639.preheader, label %vector.memcheck
 
 vector.memcheck:                                  ; preds = %iter.check3109
-  %i.dfj = mul i64 %indvar, %i.dek
+  %i.dfj = mul nsw i64 %indvar, %i.dek
   %.reass4036 = add i64 %i.dfj, %invariant.op4035
   %diff.check = icmp ult i64 %.reass4036, 31
   %conflict.rdx = or i1 %diff.check, %diff.check3095
@@ -1081,7 +1093,7 @@ iter.check3182:                                   ; preds = %.preheader936
   br i1 %min.iters.check3164, label %.lr.ph1628.preheader, label %vector.memcheck3165
 
 vector.memcheck3165:                              ; preds = %iter.check3182
-  %i.diu = mul i64 %indvar3161, %i.dhv
+  %i.diu = mul nsw i64 %indvar3161, %i.dhv
   %.reass4032 = add i64 %i.diu, %invariant.op4031
   %diff.check3166 = icmp ult i64 %.reass4032, 31
   %conflict.rdx3168 = or i1 %diff.check3166, %diff.check3167

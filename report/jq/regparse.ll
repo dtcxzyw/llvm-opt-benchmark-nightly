@@ -205,7 +205,7 @@ bb.m:                                             ; preds = %.lr.ph39.i
 
 .lr.ph39.i:                                       ; preds = %bb.m, %.lr.ph39.preheader.i
   %indvars.iv69.i = phi i64 [ %i.as, %.lr.ph39.preheader.i ], [ %indvars.iv.next70.i, %bb.m ] ; 2 uses
-  %.idx85.i = shl i64 %indvars.iv69.i, 3
+  %.idx85.i = shl nsw i64 %indvars.iv69.i, 3
   %i.at = getelementptr i8, ptr %i.p, i64 %.idx85.i ; 2 uses
   %i.au = getelementptr i8, ptr %i.at, i64 4
   %i.av = load i32, ptr %i.au, align 4, !tbaa !26
@@ -453,7 +453,7 @@ bb.x:                                             ; preds = %bb.z
 
 bb.y:                                             ; preds = %bb.x, %.lr.ph51.i
   %indvars.iv92.i = phi i64 [ %i.ef, %.lr.ph51.i ], [ %indvars.iv.next93.i, %bb.x ] ; 2 uses
-  %.idx110.i = shl i64 %indvars.iv92.i, 3
+  %.idx110.i = shl nsw i64 %indvars.iv92.i, 3
   %i.eg = getelementptr i8, ptr %i.p, i64 %.idx110.i ; 2 uses
   %i.eh = getelementptr i8, ptr %i.eg, i64 4
   %i.ei = load i32, ptr %i.eh, align 4, !tbaa !26 ; 2 uses

@@ -205,7 +205,7 @@ bb.ap:                                            ; preds = %bb.ao, %_ZN2v84base
 
 bb.aq:                                            ; preds = %bb.ar, %.lr.ph.i
   %indvars.iv.i = phi i64 [ %i.di, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.ar ] ; 3 uses
-  %.idx.i = shl i64 %indvars.iv.i, 4              ; 2 uses
+  %.idx.i = shl nsw i64 %indvars.iv.i, 4          ; 2 uses
   %i.dj = getelementptr i8, ptr %i.i, i64 %.idx.i
   %i.dk = load atomic volatile i64, ptr %i.dj monotonic, align 8
   %i.dl = add i64 %i.dk, -1
@@ -608,7 +608,7 @@ bb.ap:                                            ; preds = %bb.ao, %_ZN2v84base
 
 bb.aq:                                            ; preds = %bb.ar, %.lr.ph.i
   %indvars.iv.i = phi i64 [ %i.di, %.lr.ph.i ], [ %indvars.iv.next.i, %bb.ar ] ; 3 uses
-  %.idx.i = shl i64 %indvars.iv.i, 4              ; 2 uses
+  %.idx.i = shl nsw i64 %indvars.iv.i, 4          ; 2 uses
   %i.dj = getelementptr i8, ptr %i.i, i64 %.idx.i
   %i.dk = load atomic volatile i64, ptr %i.dj monotonic, align 8
   %i.dl = add i64 %i.dk, -1
@@ -1011,7 +1011,7 @@ bb.b:                                             ; preds = %bb.f, %bb.a
 
 bb.c:                                             ; preds = %_ZZN2v88internal12_GLOBAL__N_120MatchInfoBackedMatch15GetNamedCaptureENS0_12DirectHandleINS0_6StringEEEPNS4_5Match12CaptureStateEENKUlNS0_6TaggedIS4_EEE_clESA_.exit.thread23.i, %.lr.ph.i
   %indvars.iv.i = phi i64 [ %i.n, %.lr.ph.i ], [ %indvars.iv.next.i, %_ZZN2v88internal12_GLOBAL__N_120MatchInfoBackedMatch15GetNamedCaptureENS0_12DirectHandleINS0_6StringEEEPNS4_5Match12CaptureStateEENKUlNS0_6TaggedIS4_EEE_clESA_.exit.thread23.i ] ; 3 uses
-  %.idx.i = shl i64 %indvars.iv.i, 4              ; 2 uses
+  %.idx.i = shl nsw i64 %indvars.iv.i, 4          ; 2 uses
   %i.o = getelementptr i8, ptr %i.m, i64 %.idx.i
   %i.p = load atomic volatile i64, ptr %i.o monotonic, align 8
   %.val.val.i = load i64, ptr %1, align 8         ; 3 uses

@@ -200,17 +200,17 @@ call_destructor.exit290:                          ; preds = %call_destructor.exi
   %b735 = tail call i32 @llvm.smax.i32(i32 %a6, i32 %b8) ; 6 uses
   %i.as = add nsw i32 %a114, -62                  ; 2 uses
   %a7 = ashr i32 %i.as, 5                         ; 5 uses
-  %i.at = shl i32 %b748, 1                        ; 6 uses
+  %i.at = shl nsw i32 %b748, 1                    ; 6 uses
   %b9 = add nsw i32 %i.at, -1
   %b733 = tail call i32 @llvm.smin.i32(i32 %b9, i32 %a7) ; 10 uses
   %i.au = add nsw i32 %i.ac, 61                   ; 2 uses
   %a8 = ashr i32 %i.au, 5                         ; 4 uses
-  %i.av = shl i32 %b753, 1
+  %i.av = shl nsw i32 %b753, 1
   %b10 = add nsw i32 %i.av, 2
   %b739 = tail call i32 @llvm.smax.i32(i32 %a8, i32 %b10) ; 9 uses
   %i.aw = add nsw i32 %a286, -62                  ; 2 uses
   %a9 = ashr i32 %i.aw, 5                         ; 7 uses
-  %i.ax = shl i32 %b751, 1                        ; 13 uses
+  %i.ax = shl nsw i32 %b751, 1                    ; 13 uses
   %b11 = add nsw i32 %i.ax, -1
   %b737 = tail call i32 @llvm.smin.i32(i32 %b11, i32 %a9) ; 15 uses
   %b14 = ashr i32 %i.as, 6                        ; 2 uses
@@ -228,7 +228,7 @@ call_destructor.exit290:                          ; preds = %call_destructor.exi
   %b695 = tail call i32 @llvm.smax.i32(i32 %a16, i32 %b18) ; 9 uses
   %i.bc = add nsw i32 %a114, -30
   %a17 = ashr i32 %i.bc, 4                        ; 2 uses
-  %i.bd = shl i32 %b733, 1                        ; 6 uses
+  %i.bd = shl nsw i32 %b733, 1                    ; 6 uses
   %b19 = add nsw i32 %i.bd, -1                    ; 2 uses
   %a691 = tail call i32 @llvm.smin.i32(i32 %b19, i32 %a17) ; 5 uses
   %i.be = add nsw i32 %i.ac, 29
@@ -238,7 +238,7 @@ call_destructor.exit290:                          ; preds = %call_destructor.exi
   %b709 = tail call i32 @llvm.smax.i32(i32 %a18, i32 %b20) ; 8 uses
   %i.bg = add nsw i32 %a286, -30
   %a19 = ashr i32 %i.bg, 4                        ; 2 uses
-  %i.bh = shl i32 %b737, 1                        ; 13 uses
+  %i.bh = shl nsw i32 %b737, 1                    ; 13 uses
   %b21 = add nsw i32 %i.bh, -1                    ; 2 uses
   %a705 = tail call i32 @llvm.smin.i32(i32 %b21, i32 %a19) ; 5 uses
   %i.bi = shl nsw i32 %b720, 1
@@ -641,10 +641,10 @@ begin_hunk_1_@__local_laplacian:entry
 
 "for f76.s0.v4.preheader1022":                    ; preds = %"for f76.s0.v4.preheader"
   %i.ajc = xor i32 %f75.v4.min_realized, -1
-  %i.ajd = add i32 %i.bd, %i.ajc
+  %i.ajd = add nsw i32 %i.bd, %i.ajc
   %i.aje = mul i32 %i.afe, %i.ajd                 ; 2 uses
   %i.ajf = sub i32 %i.aje, %f75.v3.min_realized
-  %i.ajg = sub i32 %i.bd, %f75.v4.min_realized
+  %i.ajg = sub nsw i32 %i.bd, %f75.v4.min_realized
   %i.ajh = mul i32 %i.afe, %i.ajg                 ; 2 uses
   %i.aji = sub i32 %i.ajh, %f75.v3.min_realized
   %i.ajj = or disjoint i32 %i.bd, 1
@@ -652,7 +652,7 @@ begin_hunk_1_@__local_laplacian:entry
   %i.ajl = mul i32 %i.afe, %i.ajk
   %i.ajm = sub i32 %i.ajl, %f75.v3.min_realized
   %i.ajn = add nsw i32 %i.bd, 2
-  %i.ajo = sub i32 %i.ajn, %f75.v4.min_realized
+  %i.ajo = sub nsw i32 %i.ajn, %f75.v4.min_realized
   %i.ajp = mul i32 %i.afe, %i.ajo                 ; 2 uses
   %i.ajq = sub i32 %i.ajp, %f75.v3.min_realized
   %i.ajr = add i32 %i.ajp, %i.bh
@@ -1014,17 +1014,17 @@ middle.block1380:                                 ; preds = %vector.body1355
   %reass.sub1008 = sub nsw i64 %i.ari, %i.arj
   %i.ark = shl nsw i64 %reass.sub1008, 2
   %i.arl = add nsw i32 %b739, 1
-  %i.arm = sub i32 %i.arl, %b737                  ; 5 uses
+  %i.arm = sub nsw i32 %i.arl, %b737              ; 5 uses
   %i.arn = shl nsw i32 %i.arm, 1                  ; 4 uses
   %.not1084 = icmp sgt i32 %b751, %b753
   br i1 %.not1084, label %"consume f77", label %"for f77.s0.v4.preheader1021", !prof !41
 
 "for f77.s0.v4.preheader1021":                    ; preds = %"for f77.s0.v4.preheader"
   %i.aro = xor i32 %b733, -1
-  %i.arp = add i32 %i.at, %i.aro
+  %i.arp = add nsw i32 %i.at, %i.aro
   %i.arq = mul i32 %i.arm, %i.arp                 ; 2 uses
   %i.arr = sub i32 %i.arq, %b737
-  %i.ars = sub i32 %i.at, %b733
+  %i.ars = sub nsw i32 %i.at, %b733
   %i.art = mul i32 %i.arm, %i.ars                 ; 2 uses
   %i.aru = sub i32 %i.art, %b737
   %i.arv = or disjoint i32 %i.at, 1
@@ -1032,7 +1032,7 @@ middle.block1380:                                 ; preds = %vector.body1355
   %i.arx = mul i32 %i.arm, %i.arw
   %i.ary = sub i32 %i.arx, %b737
   %i.arz = add nsw i32 %i.at, 2
-  %i.asa = sub i32 %i.arz, %b733
+  %i.asa = sub nsw i32 %i.arz, %b733
   %i.asb = mul i32 %i.arm, %i.asa                 ; 2 uses
   %i.asc = sub i32 %i.asb, %b737
   %i.asd = add i32 %i.asb, %i.ax
@@ -1300,7 +1300,7 @@ middle.block1426:                                 ; preds = %vector.body1398
   %i.axr = sext i32 %i.apa to i64                 ; 2 uses
   %i.axs = sext i32 %i.aa to i64                  ; 4 uses
   %i.axt = add nsw i32 %b753, 1
-  %i.axu = sub i32 %i.axt, %b751                  ; 5 uses
+  %i.axu = sub nsw i32 %i.axt, %b751              ; 5 uses
   %i.axv = shl nsw i32 %i.axu, 1                  ; 4 uses
   %.not585 = icmp sgt i32 %i.aj, %i.af            ; 2 uses
   %i.axw = sext i32 %i.aj to i64                  ; 7 uses
@@ -1308,10 +1308,10 @@ middle.block1426:                                 ; preds = %vector.body1398
 
 "for f78.s0.v4.preheader1020":                    ; preds = %"for f78.s0.v4.preheader"
   %i.axx = xor i32 %b748, -1
-  %i.axy = add i32 %i.ab, %i.axx
+  %i.axy = add nsw i32 %i.ab, %i.axx
   %i.axz = mul i32 %i.axu, %i.axy                 ; 2 uses
   %i.aya = sub i32 %i.axz, %b751
-  %i.ayb = sub i32 %i.ab, %b748
+  %i.ayb = sub nsw i32 %i.ab, %b748
   %i.ayc = mul i32 %i.axu, %i.ayb                 ; 2 uses
   %i.ayd = sub i32 %i.ayc, %b751
   %i.aye = or disjoint i32 %i.ab, 1
@@ -1319,7 +1319,7 @@ middle.block1426:                                 ; preds = %vector.body1398
   %i.ayg = mul i32 %i.axu, %i.ayf
   %i.ayh = sub i32 %i.ayg, %b751
   %i.ayi = add nsw i32 %i.ab, 2
-  %i.ayj = sub i32 %i.ayi, %b748
+  %i.ayj = sub nsw i32 %i.ayi, %b748
   %i.ayk = mul i32 %i.axu, %i.ayj                 ; 2 uses
   %i.ayl = sub i32 %i.ayk, %b751
   %i.aym = add i32 %i.ayk, %i.ak
@@ -1354,8 +1354,8 @@ middle.block1426:                                 ; preds = %vector.body1398
   %lsr.iv410 = phi i32 [ %i.ayl, %"for f78.s0.v4.preheader1020" ], [ %lsr.iv.next411, %"end for f78.s0.v3.loopexit" ] ; 5 uses
   %lsr.iv406 = phi i64 [ %i.axs, %"for f78.s0.v4.preheader1020" ], [ %lsr.iv.next407, %"end for f78.s0.v3.loopexit" ] ; 2 uses
   %i.aze = sub nsw i64 %lsr.iv406, %i.axs
-  %i.azf = mul i64 %i.aze, %i.axr
-  %i.azg = sub i64 %i.azf, %i.axw
+  %i.azf = mul nsw i64 %i.aze, %i.axr
+  %i.azg = sub nsw i64 %i.azf, %i.axw
   %invariant.gep = getelementptr [4 x i8], ptr %i.axo, i64 %i.azg ; 2 uses
   br i1 %min.iters.check1441, label %"for f78.s0.v3.preheader", label %vector.scevcheck1434
 
@@ -1585,8 +1585,8 @@ middle.block1471:                                 ; preds = %vector.body1444
   %i.bdz = mul i32 %i.bdy, %i.bdw
   %i.bea = sub i32 %i.bdz, %i.aj
   %i.beb = sub nsw i64 %lsr.iv395, %i.axs
-  %i.bec = mul i64 %i.beb, %i.axr
-  %i.bed = sub i64 %i.bec, %i.axw
+  %i.bec = mul nsw i64 %i.beb, %i.axr
+  %i.bed = sub nsw i64 %i.bec, %i.axw
   %invariant.gep977 = getelementptr [4 x i8], ptr %i.bdt, i64 %i.bed
   br label %"for f132.s0.v3"
 
@@ -1705,8 +1705,8 @@ if.then.i298:                                     ; preds = %"end for f132.s0.v3
   %lsr.iv374 = phi i64 [ %lsr.iv.next375, %"end for f131.s0.v3.loopexit" ], [ %i.bfu, %"for f131.s0.v4.preheader1018" ] ; 3 uses
   %lsr392 = trunc i64 %lsr.iv374 to i32           ; 2 uses
   %i.bgl = add i32 %lsr.iv378, %a3
-  %i.bgm = add i64 %lsr.iv385, %i.bga
-  %i.bgn = shl i64 %i.bgm, 2
+  %i.bgm = add nsw i64 %lsr.iv385, %i.bga
+  %i.bgn = shl nsw i64 %i.bgm, 2
   %scevgep387 = getelementptr i8, ptr %i.are, i64 %i.bgn
   %i.bgo = shl i32 %lsr392, 1
   %i.bgp = and i32 %i.bgo, 2
@@ -1719,8 +1719,8 @@ if.then.i298:                                     ; preds = %"end for f132.s0.v3
   %i.bgu = sext i32 %t2200 to i64                 ; 2 uses
   %i.bgv = sext i32 %t2196 to i64                 ; 2 uses
   %i.bgw = sub nsw i64 %lsr.iv374, %i.bfu
-  %i.bgx = mul i64 %i.bgw, %i.bft
-  %i.bgy = sub i64 %i.bgx, %i.bga
+  %i.bgx = mul nsw i64 %i.bgw, %i.bft
+  %i.bgy = sub nsw i64 %i.bgx, %i.bga
   %invariant.gep979 = getelementptr [4 x i8], ptr %i.bfq, i64 %i.bgy
   br label %"for f131.s0.v3"
 
@@ -1868,7 +1868,7 @@ if.then.i307:                                     ; preds = %"end for f131.s0.v3
   %lsr.iv.next375 = add nsw i64 %lsr.iv374, 1     ; 2 uses
   %lsr391 = trunc i64 %lsr.iv.next375 to i32
   %lsr.iv.next379 = add i32 %lsr.iv378, %i.bfw
-  %lsr.iv.next386 = add i64 %lsr.iv385, %i.bfz
+  %lsr.iv.next386 = add nsw i64 %lsr.iv385, %i.bfz
   %.not602 = icmp eq i32 %i.bfs, %lsr391
   br i1 %.not602, label %if.then.i307, label %"for f131.s0.v4"
 
@@ -1931,8 +1931,8 @@ if.then.i307:                                     ; preds = %"end for f131.s0.v3
   %lsr.iv348 = phi i64 [ %lsr.iv.next349, %"end for f130.s0.v3.loopexit" ], [ %i.bma, %"for f130.s0.v4.preheader1017" ] ; 3 uses
   %lsr371 = trunc i64 %lsr.iv348 to i32           ; 2 uses
   %i.bmi = add i32 %lsr.iv358, %a9
-  %i.bmj = add i64 %lsr.iv363, %i.blt
-  %i.bmk = shl i64 %i.bmj, 2
+  %i.bmj = add nsw i64 %lsr.iv363, %i.blt
+  %i.bmk = shl nsw i64 %i.bmj, 2
   %scevgep365 = getelementptr i8, ptr %i.aiu, i64 %i.bmk
   %i.bml = shl i32 %lsr371, 1
   %i.bmm = and i32 %i.bml, 2
@@ -1952,7 +1952,7 @@ if.then.i307:                                     ; preds = %"end for f131.s0.v3
   %invariant.gep985 = getelementptr [4 x i8], ptr %i.ahj, i64 %i.bmt ; 2 uses
   %i.bmu = sext i32 %t2218 to i64                 ; 2 uses
   %i.bmv = sext i32 %t2216 to i64                 ; 2 uses
-  %i.bmw = sub i64 %lsr.iv348, %i.blz
+  %i.bmw = sub nsw i64 %lsr.iv348, %i.blz
   %i.bmx = mul i64 %i.bmw, %i.blp
   %scevgep350 = getelementptr i8, ptr %scevgep, i64 %i.bmx
   br label %"for f130.s0.v3"
@@ -2281,7 +2281,7 @@ if.then.i316:                                     ; preds = %"end for f130.s0.v3
   %lsr.iv.next349 = add nsw i64 %lsr.iv348, 1     ; 2 uses
   %lsr = trunc i64 %lsr.iv.next349 to i32
   %lsr.iv.next359 = add i32 %lsr.iv358, %i.adk
-  %lsr.iv.next364 = add i64 %lsr.iv363, %i.bls
+  %lsr.iv.next364 = add nsw i64 %lsr.iv363, %i.bls
   %.not612 = icmp eq i32 %i.blj, %lsr
   br i1 %.not612, label %if.then.i316, label %"for f130.s0.v4"
 
@@ -2684,7 +2684,7 @@ entry:
   %lsr.iv1 = phi i64 [ %i.t, %"for f10.s0.v4.preheader4" ], [ %lsr.iv.next2, %"end for f10.s0.v3.loopexit" ] ; 2 uses
   %i.bw = sub nsw i64 %lsr.iv1, %i.t
   %i.bx = mul nuw nsw i64 %i.bw, %i.s
-  %i.by = sub i64 %i.bx, %i.ad
+  %i.by = sub nsw i64 %i.bx, %i.ad
   %invariant.gep = getelementptr [4 x i8], ptr %f10.host, i64 %i.by ; 2 uses
   br i1 %min.iters.check, label %"for f10.s0.v3.preheader", label %vector.scevcheck
 
@@ -3087,11 +3087,12 @@ begin_hunk_3_@par_for___local_laplacian_local_laplacian.s0.v4.v264:entry
   br label %"for f129.s0.v4"
 
 "for f129.s0.v4":                                 ; preds = %"for f129.s0.v4.preheader", %"end for f129.s0.v3.v3.loopexit"
-  %indvars.iv496 = phi i64 [ %i.ip, %"for f129.s0.v4.preheader" ], [ %indvars.iv.next497, %"end for f129.s0.v3.v3.loopexit" ] ; 5 uses
-  %i.iu = trunc nsw i64 %indvars.iv496 to i32     ; 2 uses
-  %i.iv = shl i32 %i.iu, 1
+  %indvars.iv496 = phi i64 [ %i.ip, %"for f129.s0.v4.preheader" ], [ %indvars.iv.next497, %"end for f129.s0.v3.v3.loopexit" ] ; 6 uses
+  %i.iu = trunc nsw i64 %indvars.iv496 to i32
+  %i.iv = shl nsw i32 %i.iu, 1
   %i.iw = and i32 %i.iv, 2
-  %i.ix = ashr i32 %i.iu, 1                       ; 3 uses
+  %0 = trunc nsw i64 %indvars.iv496 to i32
+  %i.ix = ashr i32 %0, 1                          ; 3 uses
   %t2241 = add nsw i32 %i.iw, %i.ix               ; 2 uses
   %i.iy = trunc i64 %indvars.iv496 to i32
   %i.iz = sub i32 %i.iy, %f75.v4.min_realized
@@ -3494,11 +3495,12 @@ begin_hunk_4_@par_for___local_laplacian_local_laplacian.s0.v4.v264:entry
   br label %"for f128.s0.v4"
 
 "for f128.s0.v4":                                 ; preds = %"for f128.s0.v4.preheader", %"end for f128.s0.v3.v3.loopexit"
-  %indvars.iv500 = phi i64 [ %i.agt, %"for f128.s0.v4.preheader" ], [ %indvars.iv.next501, %"end for f128.s0.v3.v3.loopexit" ] ; 5 uses
-  %i.agy = trunc nsw i64 %indvars.iv500 to i32    ; 2 uses
-  %i.agz = shl i32 %i.agy, 1
+  %indvars.iv500 = phi i64 [ %i.agt, %"for f128.s0.v4.preheader" ], [ %indvars.iv.next501, %"end for f128.s0.v3.v3.loopexit" ] ; 6 uses
+  %i.agy = trunc nsw i64 %indvars.iv500 to i32
+  %i.agz = shl nsw i32 %i.agy, 1
   %i.aha = and i32 %i.agz, 2
-  %i.ahb = ashr i32 %i.agy, 1                     ; 3 uses
+  %1 = trunc nsw i64 %indvars.iv500 to i32
+  %i.ahb = ashr i32 %1, 1                         ; 3 uses
   %t2279 = add nsw i32 %i.aha, %i.ahb             ; 2 uses
   %i.ahc = trunc i64 %indvars.iv500 to i32
   %i.ahd = sub i32 %i.ahc, %f74.v4.min_realized
@@ -3901,11 +3903,12 @@ begin_hunk_5_@par_for___local_laplacian_local_laplacian.s0.v4.v264:entry
   br label %"for f127.s0.v4"
 
 "for f127.s0.v4":                                 ; preds = %"for f127.s0.v4.preheader", %"end for f127.s0.v3.v3.loopexit"
-  %indvars.iv504 = phi i64 [ %i.bes, %"for f127.s0.v4.preheader" ], [ %indvars.iv.next505, %"end for f127.s0.v3.v3.loopexit" ] ; 6 uses
-  %i.bet = trunc nsw i64 %indvars.iv504 to i32    ; 2 uses
-  %i.beu = shl i32 %i.bet, 1
+  %indvars.iv504 = phi i64 [ %i.bes, %"for f127.s0.v4.preheader" ], [ %indvars.iv.next505, %"end for f127.s0.v3.v3.loopexit" ] ; 7 uses
+  %i.bet = trunc nsw i64 %indvars.iv504 to i32
+  %i.beu = shl nsw i32 %i.bet, 1
   %i.bev = and i32 %i.beu, 2
-  %i.bew = ashr i32 %i.bet, 1                     ; 3 uses
+  %2 = trunc nsw i64 %indvars.iv504 to i32
+  %i.bew = ashr i32 %2, 1                         ; 3 uses
   %t2317 = add nsw i32 %i.bev, %i.bew             ; 2 uses
   %i.bex = trunc i64 %indvars.iv504 to i32
   %i.bey = sub i32 %i.bex, %f73.v4.min_realized
@@ -4308,11 +4311,12 @@ true_bb21:                                        ; preds = %"produce f12919"
   %t2456 = mul nsw <4 x i32> %t2452, %i.ij        ; 4 uses
   %i.eml = add nsw <4 x i32> %t2452, splat (i32 1) ; 2 uses
   %t2462 = mul nsw <4 x i32> %i.eml, %i.ij        ; 4 uses
-  %0 = trunc i64 %i.elz to i32
-  %1 = add i32 %0, 1                              ; 2 uses
-  %i.emm = shl i32 %1, 1
+  %3 = add nsw i64 %i.elz, 1                      ; 2 uses
+  %.tr = trunc nsw i64 %3 to i32
+  %i.emm = shl nsw i32 %.tr, 1
   %i.emn = and i32 %i.emm, 2
-  %i.emo = ashr i32 %1, 1                         ; 3 uses
+  %4 = trunc nsw i64 %3 to i32
+  %i.emo = ashr i32 %4, 1                         ; 3 uses
   %t2463 = add nsw i32 %i.emn, %i.emo             ; 2 uses
   %i.emp = shufflevector <8 x float> %i.emg, <8 x float> poison, <4 x i32> <i32 1, i32 3, i32 5, i32 7>
   %t2464 = fmul <4 x float> %i.hw, %i.emp         ; 2 uses
@@ -4715,11 +4719,12 @@ true_bb34:                                        ; preds = %"produce f12832"
   %t2538 = add nsw i32 %i.ggf, %i.gfn
   %i.ggg = add nsw <4 x i32> %t2529, splat (i32 1) ; 2 uses
   %t2539 = mul nsw <4 x i32> %i.ggg, %i.im        ; 4 uses
-  %2 = trunc i64 %i.gfs to i32
-  %3 = add i32 %2, 1                              ; 2 uses
-  %i.ggh = shl i32 %3, 1
+  %5 = add nsw i64 %i.gfs, 1                      ; 2 uses
+  %.tr603 = trunc nsw i64 %5 to i32
+  %i.ggh = shl nsw i32 %.tr603, 1
   %i.ggi = and i32 %i.ggh, 2
-  %i.ggj = ashr i32 %3, 1                         ; 3 uses
+  %6 = trunc nsw i64 %5 to i32
+  %i.ggj = ashr i32 %6, 1                         ; 3 uses
   %t2540 = add nsw i32 %i.ggi, %i.ggj             ; 2 uses
   %i.ggk = shufflevector <8 x float> %i.gfz, <8 x float> poison, <4 x i32> <i32 1, i32 3, i32 5, i32 7>
   %t2541 = fmul <4 x float> %i.hw, %i.ggk         ; 2 uses

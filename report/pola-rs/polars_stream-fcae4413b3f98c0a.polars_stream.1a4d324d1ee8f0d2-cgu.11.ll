@@ -205,14 +205,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !5748
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !5749
+  %i.cn = lshr i64 %i.l, 4, !dbg !5749            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !5750
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !5751
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !5751
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !5751 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !5751 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !5751 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !5748
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !5748
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !5748
+  %i.cq = icmp eq i64 %4, 1, !dbg !5748
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !5748
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -615,14 +616,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !6236
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.co = lshr i64 %i.l, 4, !dbg !6237
+  %i.co = lshr i64 %i.l, 4, !dbg !6237            ; 2 uses
   %i.cp = and i64 %i.l, 15, !dbg !6238
   %.not10.i.i.i = icmp ne i64 %i.cp, 0, !dbg !6239
-  %i.cq = zext i1 %.not10.i.i.i to i64, !dbg !6239
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.co, %i.cq, !dbg !6239 ; 4 uses
+  %i.cq = zext i1 %.not10.i.i.i to i64, !dbg !6239 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.co, %i.cq, !dbg !6239 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.co, %i.cq, !dbg !6236
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !6236
-  %i.cr = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !6236
+  %i.cr = icmp eq i64 %4, 1, !dbg !6236
   br i1 %i.cr, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !6236
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -1025,14 +1027,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !6729
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !6730
+  %i.cn = lshr i64 %i.l, 4, !dbg !6730            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !6731
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !6732
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !6732
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !6732 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !6732 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !6732 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !6729
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !6729
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !6729
+  %i.cq = icmp eq i64 %4, 1, !dbg !6729
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !6729
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -1435,14 +1438,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !7233
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !7234
+  %i.cn = lshr i64 %i.l, 4, !dbg !7234            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !7235
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !7236
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !7236
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !7236 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !7236 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !7236 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !7233
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !7233
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !7233
+  %i.cq = icmp eq i64 %4, 1, !dbg !7233
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !7233
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -1845,14 +1849,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !7737
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !7738
+  %i.cn = lshr i64 %i.l, 4, !dbg !7738            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !7739
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !7740
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !7740
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !7740 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !7740 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !7740 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !7737
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !7737
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !7737
+  %i.cq = icmp eq i64 %4, 1, !dbg !7737
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !7737
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -2255,14 +2260,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !8241
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !8242
+  %i.cn = lshr i64 %i.l, 4, !dbg !8242            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !8243
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !8244
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !8244
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !8244 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !8244 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !8244 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !8241
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !8241
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !8241
+  %i.cq = icmp eq i64 %4, 1, !dbg !8241
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !8241
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -2665,14 +2671,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !8795
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !8796
+  %i.cn = lshr i64 %i.l, 4, !dbg !8796            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !8797
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !8798
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !8798
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !8798 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !8798 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !8798 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !8795
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !8795
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !8795
+  %i.cq = icmp eq i64 %4, 1, !dbg !8795
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !8795
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -3075,14 +3082,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !9349
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !9350
+  %i.cn = lshr i64 %i.l, 4, !dbg !9350            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !9351
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !9352
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !9352
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !9352 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !9352 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !9352 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !9349
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !9349
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !9349
+  %i.cq = icmp eq i64 %4, 1, !dbg !9349
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !9349
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -3485,14 +3493,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !9878
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.cn = lshr i64 %i.l, 4, !dbg !9879
+  %i.cn = lshr i64 %i.l, 4, !dbg !9879            ; 2 uses
   %i.co = and i64 %i.l, 15, !dbg !9880
   %.not10.i.i.i = icmp ne i64 %i.co, 0, !dbg !9881
-  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !9881
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !9881 ; 4 uses
+  %i.cp = zext i1 %.not10.i.i.i to i64, !dbg !9881 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cn, %i.cp, !dbg !9881 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.cn, %i.cp, !dbg !9878
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !9878
-  %i.cq = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !9878
+  %i.cq = icmp eq i64 %4, 1, !dbg !9878
   br i1 %i.cq, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !9878
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -3895,14 +3904,15 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !10366
 
 .lr.ph.i16:                                       ; preds = %bb.j
-  %i.co = lshr i64 %i.l, 4, !dbg !10367
+  %i.co = lshr i64 %i.l, 4, !dbg !10367           ; 2 uses
   %i.cp = and i64 %i.l, 15, !dbg !10368
   %.not10.i.i.i = icmp ne i64 %i.cp, 0, !dbg !10369
-  %i.cq = zext i1 %.not10.i.i.i to i64, !dbg !10369
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.co, %i.cq, !dbg !10369 ; 4 uses
+  %i.cq = zext i1 %.not10.i.i.i to i64, !dbg !10369 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.co, %i.cq, !dbg !10369 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %4 = add nuw nsw i64 %i.co, %i.cq, !dbg !10366
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !10366
-  %i.cr = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !10366
+  %i.cr = icmp eq i64 %4, 1, !dbg !10366
   br i1 %i.cr, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !10366
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -4305,14 +4315,15 @@ bb.l:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !10860
 
 .lr.ph.i16:                                       ; preds = %bb.l
-  %i.cr = lshr i64 %i.l, 4, !dbg !10861
+  %i.cr = lshr i64 %i.l, 4, !dbg !10861           ; 2 uses
   %i.cs = and i64 %i.l, 15, !dbg !10862
   %.not10.i.i.i = icmp ne i64 %i.cs, 0, !dbg !10863
-  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !10863
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !10863 ; 4 uses
+  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !10863 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !10863 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %5 = add nuw nsw i64 %i.cr, %i.ct, !dbg !10860
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !10860
-  %i.cu = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !10860
+  %i.cu = icmp eq i64 %5, 1, !dbg !10860
   br i1 %i.cu, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !10860
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -4715,14 +4726,15 @@ bb.l:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !11354
 
 .lr.ph.i16:                                       ; preds = %bb.l
-  %i.cr = lshr i64 %i.l, 4, !dbg !11355
+  %i.cr = lshr i64 %i.l, 4, !dbg !11355           ; 2 uses
   %i.cs = and i64 %i.l, 15, !dbg !11356
   %.not10.i.i.i = icmp ne i64 %i.cs, 0, !dbg !11357
-  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !11357
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !11357 ; 4 uses
+  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !11357 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !11357 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %5 = add nuw nsw i64 %i.cr, %i.ct, !dbg !11354
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !11354
-  %i.cu = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !11354
+  %i.cu = icmp eq i64 %5, 1, !dbg !11354
   br i1 %i.cu, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !11354
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -5125,14 +5137,15 @@ bb.l:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !11848
 
 .lr.ph.i16:                                       ; preds = %bb.l
-  %i.cr = lshr i64 %i.l, 4, !dbg !11849
+  %i.cr = lshr i64 %i.l, 4, !dbg !11849           ; 2 uses
   %i.cs = and i64 %i.l, 15, !dbg !11850
   %.not10.i.i.i = icmp ne i64 %i.cs, 0, !dbg !11851
-  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !11851
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !11851 ; 4 uses
+  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !11851 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !11851 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %5 = add nuw nsw i64 %i.cr, %i.ct, !dbg !11848
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !11848
-  %i.cu = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !11848
+  %i.cu = icmp eq i64 %5, 1, !dbg !11848
   br i1 %i.cu, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !11848
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -5535,14 +5548,15 @@ bb.l:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !12342
 
 .lr.ph.i16:                                       ; preds = %bb.l
-  %i.cq = lshr i64 %i.l, 4, !dbg !12343
+  %i.cq = lshr i64 %i.l, 4, !dbg !12343           ; 2 uses
   %i.cr = and i64 %i.l, 15, !dbg !12344
   %.not10.i.i.i = icmp ne i64 %i.cr, 0, !dbg !12345
-  %i.cs = zext i1 %.not10.i.i.i to i64, !dbg !12345
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cq, %i.cs, !dbg !12345 ; 4 uses
+  %i.cs = zext i1 %.not10.i.i.i to i64, !dbg !12345 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cq, %i.cs, !dbg !12345 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %5 = add nuw nsw i64 %i.cq, %i.cs, !dbg !12342
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !12342
-  %i.ct = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !12342
+  %i.ct = icmp eq i64 %5, 1, !dbg !12342
   br i1 %i.ct, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !12342
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -5945,14 +5959,15 @@ bb.l:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !12836
 
 .lr.ph.i16:                                       ; preds = %bb.l
-  %i.cr = lshr i64 %i.l, 4, !dbg !12837
+  %i.cr = lshr i64 %i.l, 4, !dbg !12837           ; 2 uses
   %i.cs = and i64 %i.l, 15, !dbg !12838
   %.not10.i.i.i = icmp ne i64 %i.cs, 0, !dbg !12839
-  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !12839
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !12839 ; 4 uses
+  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !12839 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !12839 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %5 = add nuw nsw i64 %i.cr, %i.ct, !dbg !12836
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !12836
-  %i.cu = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !12836
+  %i.cu = icmp eq i64 %5, 1, !dbg !12836
   br i1 %i.cu, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !12836
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -6355,14 +6370,15 @@ bb.l:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !13330
 
 .lr.ph.i16:                                       ; preds = %bb.l
-  %i.cr = lshr i64 %i.l, 4, !dbg !13331
+  %i.cr = lshr i64 %i.l, 4, !dbg !13331           ; 2 uses
   %i.cs = and i64 %i.l, 15, !dbg !13332
   %.not10.i.i.i = icmp ne i64 %i.cs, 0, !dbg !13333
-  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !13333
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !13333 ; 4 uses
+  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !13333 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !13333 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %5 = add nuw nsw i64 %i.cr, %i.ct, !dbg !13330
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !13330
-  %i.cu = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !13330
+  %i.cu = icmp eq i64 %5, 1, !dbg !13330
   br i1 %i.cu, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !13330
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -6765,14 +6781,15 @@ bb.l:                                             ; preds = %bb.b
   br i1 %.not6.i, label %._crit_edge.thread.i, label %.lr.ph.i16, !dbg !13824
 
 .lr.ph.i16:                                       ; preds = %bb.l
-  %i.cr = lshr i64 %i.l, 4, !dbg !13825
+  %i.cr = lshr i64 %i.l, 4, !dbg !13825           ; 2 uses
   %i.cs = and i64 %i.l, 15, !dbg !13826
   %.not10.i.i.i = icmp ne i64 %i.cs, 0, !dbg !13827
-  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !13827
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !13827 ; 4 uses
+  %i.ct = zext i1 %.not10.i.i.i to i64, !dbg !13827 ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.cr, %i.ct, !dbg !13827 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val11) ]
+  %5 = add nuw nsw i64 %i.cr, %i.ct, !dbg !13824
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1, !dbg !13824
-  %i.cu = icmp eq i64 %.sroa.05.0.i.i.i, 1, !dbg !13824
+  %i.cu = icmp eq i64 %5, 1, !dbg !13824
   br i1 %i.cu, label %.epil.preheader, label %.lr.ph.i16.new, !dbg !13824
 
 .lr.ph.i16.new:                                   ; preds = %.lr.ph.i16
@@ -7175,14 +7192,15 @@ _RNvMsa_NtCseTQckN36Kfc_9hashbrown3rawNtB5_13RawTableInner15rehash_in_place.exit
   br label %bb.x, !dbg !14560
 
 .lr.ph.i.i:                                       ; preds = %bb.n
-  %i.dm = lshr i64 %i.k, 4, !dbg !14561
+  %i.dm = lshr i64 %i.k, 4, !dbg !14561           ; 2 uses
   %i.dn = and i64 %i.k, 15, !dbg !14562
   %.not10.i.i.i.i = icmp ne i64 %i.dn, 0, !dbg !14563
-  %i.do = zext i1 %.not10.i.i.i.i to i64, !dbg !14563
-  %.sroa.05.0.i.i.i.i = add nuw nsw i64 %i.dm, %i.do, !dbg !14563 ; 4 uses
+  %i.do = zext i1 %.not10.i.i.i.i to i64, !dbg !14563 ; 2 uses
+  %.sroa.05.0.i.i.i.i = add nuw nsw i64 %i.dm, %i.do, !dbg !14563 ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val14.i) ]
+  %4 = add nuw nsw i64 %i.dm, %i.do, !dbg !14558
   %xtraiter = and i64 %.sroa.05.0.i.i.i.i, 1, !dbg !14558
-  %i.dp = icmp eq i64 %.sroa.05.0.i.i.i.i, 1, !dbg !14558
+  %i.dp = icmp eq i64 %4, 1, !dbg !14558
   br i1 %i.dp, label %.epil.preheader, label %.lr.ph.i.i.new, !dbg !14558
 
 .lr.ph.i.i.new:                                   ; preds = %.lr.ph.i.i

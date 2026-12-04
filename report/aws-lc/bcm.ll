@@ -205,7 +205,7 @@ vec.epilog.scalar.ph.prol:                        ; preds = %vec.epilog.scalar.p
   store i8 %i.bg, ptr %i.bh, align 1, !tbaa !78
   store i8 %i.bb, ptr %i.be, align 1, !tbaa !78
   %i.bi = or disjoint i64 %.173113.ph, 1
-  %indvars.iv.next.prol = add i64 %indvars.iv.ph, 1
+  %indvars.iv.next.prol = add nuw nsw i64 %indvars.iv.ph, 1
   br label %vec.epilog.scalar.ph.prol.loopexit
 
 vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.ph.prol, %vec.epilog.scalar.ph.preheader
@@ -215,7 +215,7 @@ vec.epilog.scalar.ph.prol.loopexit:               ; preds = %vec.epilog.scalar.p
   br i1 %i.bj, label %iter.check209, label %vec.epilog.scalar.ph
 
 iter.check209.loopexit.unr-lcssa:                 ; preds = %vec.epilog.scalar.ph
-  %indvars.iv.next = add i64 %indvars.iv, 1
+  %indvars.iv.next = add nuw nsw i64 %indvars.iv, 1
   br label %iter.check209
 
 iter.check209:                                    ; preds = %iter.check209.loopexit.unr-lcssa, %vec.epilog.scalar.ph.prol.loopexit, %vec.epilog.middle.block, %middle.block
@@ -332,7 +332,7 @@ vec.epilog.scalar.ph:                             ; preds = %vec.epilog.scalar.p
   store i8 %i.cq, ptr %i.ct, align 1, !tbaa !78
   %i.cx = add nuw nsw i64 %.173113, 2             ; 2 uses
   %exitcond.not.1 = icmp eq i64 %i.cx, %.282132
-  %indvars.iv.next.1 = add i64 %indvars.iv, 2
+  %indvars.iv.next.1 = add nuw nsw i64 %indvars.iv, 2
   br i1 %exitcond.not.1, label %iter.check209.loopexit.unr-lcssa, label %vec.epilog.scalar.ph, !llvm.loop !690
 
 .lr.ph115:                                        ; preds = %.lr.ph115.prol.loopexit, %.lr.ph115
@@ -735,7 +735,7 @@ bb.a:
   %i.w = add i32 %.0115, %i.v
   %i.x = zext i32 %i.w to i64
   %i.y = and i32 %indvars.iv, -4
-  %i.z = add i32 %.0115, %i.y
+  %i.z = add nuw nsw i32 %.0115, %i.y
   %i.aa = zext i32 %i.z to i64
   %.not = icmp eq i32 %.0115, 3
   br i1 %.not, label %._crit_edge, label %.lr.ph.split.preheader

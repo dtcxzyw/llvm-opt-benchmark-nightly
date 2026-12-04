@@ -205,7 +205,7 @@ bb.q:                                             ; preds = %bb.s, %.lr.ph51.i
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
   %indvars.iv.i = phi i64 [ %i.jk, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %.lr.ph.i ] ; 3 uses
-  %.idx.i = shl i64 %indvars.iv.i, 6
+  %.idx.i = shl nsw i64 %indvars.iv.i, 6
   %i.jn = getelementptr i8, ptr %i.ir, i64 %.idx.i ; 4 uses
   %.val36.i = load <4 x float>, ptr %i.jn, align 16, !tbaa !27
   %i.jo = getelementptr i8, ptr %i.jn, i64 32
@@ -608,7 +608,7 @@ bb.ap:                                            ; preds = %bb.ao
 
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i
   %indvars.iv.i = phi i64 [ %i.hm, %.lr.ph.preheader.i ], [ %indvars.iv.next.i, %.lr.ph.i ] ; 3 uses
-  %.idx.i = shl i64 %indvars.iv.i, 6
+  %.idx.i = shl nsw i64 %indvars.iv.i, 6
   %i.hp = getelementptr i8, ptr %i.gu, i64 %.idx.i ; 4 uses
   %.val36.i = load <4 x float>, ptr %i.hp, align 16, !tbaa !27
   %i.hq = getelementptr i8, ptr %i.hp, i64 32
@@ -911,7 +911,7 @@ bb.j:                                             ; preds = %.critedge
 
 ._crit_edge:                                      ; preds = %bb.k, %.preheader
   %i.ei = add nuw nsw i32 %.06596, 1              ; 2 uses
-  %indvars.iv.next118 = add i64 %indvars.iv117, %i.dl
+  %indvars.iv.next118 = add nsw i64 %indvars.iv117, %i.dl
   %exitcond.not = icmp eq i32 %i.ei, %i.cw
   br i1 %exitcond.not, label %.loopexit, label %.lr.ph98, !llvm.loop !296
 

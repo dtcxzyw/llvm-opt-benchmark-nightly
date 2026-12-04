@@ -205,7 +205,7 @@ bb.au:                                            ; preds = %_ZN4ncnn3MatD2Ev.ex
   %i.adf = load ptr, ptr %i.aj, align 8, !tbaa !19 ; 2 uses
   %i.adg = load i32, ptr %i.acg, align 4, !tbaa !48
   %i.adh = sext i32 %i.adg to i64
-  %i.adi = mul i64 %i.ade, %i.adh
+  %i.adi = mul nsw i64 %i.ade, %i.adh
   %i.adj = load i64, ptr %i.ach, align 8, !tbaa !49
   %i.adk = mul i64 %i.adi, %i.adj                 ; 2 uses
   %i.adl = getelementptr inbounds nuw i8, ptr %i.adf, i64 %i.adk
@@ -608,7 +608,6 @@ bb.a:
   br i1 %i.v, label %.preheader.lr.ph.us.preheader, label %._crit_edge56
 
 .preheader.lr.ph.us.preheader:                    ; preds = %.lr.ph
-  %3 = zext nneg i32 %i.q to i64
   %wide.trip.count64 = zext nneg i32 %i.e to i64
   br label %.preheader.lr.ph.us
 
@@ -737,10 +736,10 @@ bb.c:                                             ; preds = %bb.b, %.preheader.u
 
 ._crit_edge.us:                                   ; preds = %bb.c
   %indvars.iv.next67 = add nuw nsw i64 %indvars.iv66, %i.p ; 2 uses
-  %4 = add nuw nsw i64 %indvars.iv.next67, %3
-  %5 = load i32, ptr %i.c, align 8, !tbaa !46
-  %6 = sext i32 %5 to i64
-  %i.dr = icmp slt i64 %4, %6
+  %3 = load i32, ptr %i.c, align 8, !tbaa !46
+  %4 = trunc i64 %indvars.iv.next67 to i32
+  %5 = add i32 %i.q, %4
+  %i.dr = icmp slt i32 %5, %3
   br i1 %i.dr, label %.preheader.lr.ph.us, label %._crit_edge56, !llvm.loop !171
 
 ._crit_edge56:                                    ; preds = %._crit_edge.us, %.lr.ph, %.preheader50

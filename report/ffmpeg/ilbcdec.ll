@@ -205,8 +205,8 @@ bb.d:                                             ; preds = %bb.c
   %i.ac = getelementptr inbounds nuw [2 x i8], ptr %1, i64 %i.ab ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #11
   %i.ad = tail call i32 @llvm.smin.i32(i32 %i.aa, i32 4) ; 4 uses
-  %i.ae = sub i32 %i.aa, %i.ad
-  %i.af = zext i32 %i.ae to i64
+  %i.ae = sub nsw i32 %i.aa, %i.ad
+  %i.af = zext nneg i32 %i.ae to i64
   %i.ag = sext i16 %i.z to i64                    ; 2 uses
   %i.ah = sub nsw i64 0, %i.ag
   %i.ai = getelementptr inbounds [2 x i8], ptr %i.ac, i64 %i.ah ; 3 uses

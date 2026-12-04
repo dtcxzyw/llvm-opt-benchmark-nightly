@@ -83,6 +83,7 @@ gpt_top_level.exit.i:                             ; preds = %bb.f, %bb.e, %bb.d
   %i.v = and i32 %3, 4
   %.not30.i.i = icmp eq i32 %i.v, 0
   %or.cond36.i.i = or i1 %.not30.i.i, %.not35.i.i ; 2 uses
+  %5 = zext nneg i32 %i.o to i64
   br label %bb.g
 
 bb.g:                                             ; preds = %test_pt_entry.exit.thread50.i, %gpt_top_level.exit.i
@@ -102,12 +103,10 @@ bb.h:                                             ; preds = %bb.g
 
 get_pt_entry.exit.i:                              ; preds = %bb.h, %bb.g
   %.0.i41.i = phi i64 [ %spec.select, %bb.h ], [ %i.y, %bb.g ]
-  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 3 uses
-  %5 = trunc nsw i64 %indvars.iv.next.i to i32    ; 2 uses
-  %6 = mul i32 %i.o, %5
-  %7 = add nsw i32 %6, 12
-  %8 = zext nneg i32 %7 to i64
-  %i.ab = lshr i64 %1, %8
+  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1 ; 4 uses
+  %6 = mul nsw i64 %indvars.iv.next.i, %5
+  %7 = add nsw i64 %6, 12
+  %i.ab = lshr i64 %1, %7
   %i.ac = trunc i64 %i.ab to i32
   %i.ad = and i32 %i.ac, %i.s
   %i.ae = shl nuw nsw i32 %i.ad, %i.n
@@ -134,7 +133,8 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j, %bb.i
   %i.an = and i64 %i.ai, 128
   %.not24.i.i = icmp eq i64 %i.an, 0
-  %spec.select.i = select i1 %.not24.i.i, i32 0, i32 %5 ; 4 uses
+  %8 = trunc nsw i64 %indvars.iv.next.i to i32
+  %spec.select.i = select i1 %.not24.i.i, i32 0, i32 %8 ; 4 uses
   %i.ao = call i64 @x86_read_cr(ptr noundef %0, i32 noundef 0) #6
   %i.ap = and i64 %i.ao, 65536
   %.not25.i.i = icmp ne i64 %i.ap, 0

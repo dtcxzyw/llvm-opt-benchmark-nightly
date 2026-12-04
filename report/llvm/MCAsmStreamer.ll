@@ -205,9 +205,9 @@ bb.g:                                             ; preds = %._crit_edge175
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit
 
 _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.f, %bb.g
-  %i.bl = load i64, ptr %i.f, align 8, !tbaa !27
-  %10 = trunc i64 %i.bl to i32                    ; 2 uses
-  %.not91178 = icmp eq i32 %10, 0
+  %i.bl = load i64, ptr %i.f, align 8, !tbaa !27  ; 2 uses
+  %10 = and i64 %i.bl, 4294967295
+  %.not91178 = icmp eq i64 %10, 0
   br i1 %.not91178, label %._crit_edge182, label %.lr.ph181
 
 .lr.ph181:                                        ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
@@ -216,6 +216,7 @@ _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.f, %bb.g
   %i.bo = getelementptr inbounds nuw i8, ptr %i.y, i64 16 ; 8 uses
   %i.bp = getelementptr inbounds nuw i8, ptr %9, i64 8
   %i.bq = ptrtoint ptr %3 to i64
+  %11 = and i64 %i.bl, 4294967295
   br label %bb.k
 
 .lr.ph174:                                        ; preds = %.lr.ph174.preheader, %._crit_edge170
@@ -329,8 +330,8 @@ _ZN4llvm11raw_ostreamlsEPKc.exit102:              ; preds = %bb.i, %bb.j
   br label %.lr.ph185
 
 bb.k:                                             ; preds = %.lr.ph181, %_ZN4llvm11raw_ostreamlsEc.exit111
-  %.083179 = phi i32 [ 0, %.lr.ph181 ], [ %28, %_ZN4llvm11raw_ostreamlsEc.exit111 ] ; 6 uses
-  %.not93 = icmp eq i32 %.083179, 0
+  %indvars.iv194 = phi i64 [ 0, %.lr.ph181 ], [ %indvars.iv.next195, %_ZN4llvm11raw_ostreamlsEc.exit111 ] ; 13 uses
+  %.not93 = icmp eq i64 %indvars.iv194, 0
   br i1 %.not93, label %_ZN4llvm11raw_ostreamlsEc.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
@@ -350,62 +351,56 @@ bb.n:                                             ; preds = %bb.l
   br label %_ZN4llvm11raw_ostreamlsEc.exit
 
 _ZN4llvm11raw_ostreamlsEc.exit:                   ; preds = %bb.n, %bb.m, %bb.k
-  %i.dy = shl i32 %.083179, 3                     ; 18 uses
-  %i.dz = zext i32 %i.dy to i64
+  %12 = trunc nuw i64 %indvars.iv194 to i32
+  %i.dy = shl i32 %12, 3                          ; 11 uses
+  %i.dz = zext i32 %i.dy to i64                   ; 8 uses
   %i.ea = load ptr, ptr %7, align 8, !tbaa !26    ; 8 uses
   %i.eb = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
   %i.ec = load i8, ptr %i.eb, align 1, !tbaa !241 ; 10 uses
-  %11 = or disjoint i32 %i.dy, 1
-  %12 = zext i32 %11 to i64
-  %i.ed = getelementptr inbounds nuw i8, ptr %i.ea, i64 %12
+  %13 = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
+  %i.ed = getelementptr inbounds nuw i8, ptr %13, i64 1
   %i.ee = load i8, ptr %i.ed, align 1, !tbaa !241
   %i.ef = icmp eq i8 %i.ee, %i.ec
   br i1 %i.ef, label %bb.o, label %.thread
 
 bb.o:                                             ; preds = %_ZN4llvm11raw_ostreamlsEc.exit
-  %13 = or disjoint i32 %i.dy, 2
-  %14 = zext i32 %13 to i64
-  %i.eg = getelementptr inbounds nuw i8, ptr %i.ea, i64 %14
+  %14 = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
+  %i.eg = getelementptr inbounds nuw i8, ptr %14, i64 2
   %i.eh = load i8, ptr %i.eg, align 1, !tbaa !241
   %i.ei = icmp eq i8 %i.eh, %i.ec
   br i1 %i.ei, label %bb.p, label %.thread
 
 bb.p:                                             ; preds = %bb.o
-  %15 = or disjoint i32 %i.dy, 3
-  %16 = zext i32 %15 to i64
-  %i.ej = getelementptr inbounds nuw i8, ptr %i.ea, i64 %16
+  %15 = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
+  %i.ej = getelementptr inbounds nuw i8, ptr %15, i64 3
   %i.ek = load i8, ptr %i.ej, align 1, !tbaa !241
   %i.el = icmp eq i8 %i.ek, %i.ec
   br i1 %i.el, label %bb.q, label %.thread
 
 bb.q:                                             ; preds = %bb.p
-  %17 = or disjoint i32 %i.dy, 4
-  %18 = zext i32 %17 to i64
-  %i.em = getelementptr inbounds nuw i8, ptr %i.ea, i64 %18
+  %16 = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
+  %i.em = getelementptr inbounds nuw i8, ptr %16, i64 4
   %i.en = load i8, ptr %i.em, align 1, !tbaa !241
   %i.eo = icmp eq i8 %i.en, %i.ec
   br i1 %i.eo, label %bb.r, label %.thread
 
 bb.r:                                             ; preds = %bb.q
-  %19 = or disjoint i32 %i.dy, 5
-  %20 = zext i32 %19 to i64
-  %i.ep = getelementptr inbounds nuw i8, ptr %i.ea, i64 %20
+  %17 = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
+  %i.ep = getelementptr inbounds nuw i8, ptr %17, i64 5
   %i.eq = load i8, ptr %i.ep, align 1, !tbaa !241
   %i.er = icmp eq i8 %i.eq, %i.ec
   br i1 %i.er, label %bb.s, label %.thread
 
 bb.s:                                             ; preds = %bb.r
-  %21 = or disjoint i32 %i.dy, 6
-  %22 = zext i32 %21 to i64
-  %i.es = getelementptr inbounds nuw i8, ptr %i.ea, i64 %22
+  %18 = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
+  %i.es = getelementptr inbounds nuw i8, ptr %18, i64 6
   %i.et = load i8, ptr %i.es, align 1, !tbaa !241
   %i.eu = icmp eq i8 %i.et, %i.ec
   br i1 %i.eu, label %bb.t, label %.thread
 
 bb.t:                                             ; preds = %bb.s
-  %23 = or disjoint i32 %i.dy, 7
-  %24 = zext i32 %23 to i64
-  %i.ev = getelementptr inbounds nuw i8, ptr %i.ea, i64 %24
+  %19 = getelementptr inbounds nuw i8, ptr %i.ea, i64 %i.dz
+  %i.ev = getelementptr inbounds nuw i8, ptr %19, i64 7
   %i.ew = load i8, ptr %i.ev, align 1, !tbaa !241
   %i.ex = icmp eq i8 %i.ew, %i.ec
   br i1 %i.ex, label %bb.u, label %.thread
@@ -417,9 +412,8 @@ bb.u:                                             ; preds = %bb.t
   ]
 
 bb.v:                                             ; preds = %bb.u
-  %25 = zext i32 %.083179 to i64
   %i.ey = load ptr, ptr %5, align 8, !tbaa !26
-  %i.ez = getelementptr inbounds nuw i8, ptr %i.ey, i64 %25
+  %i.ez = getelementptr inbounds nuw i8, ptr %i.ey, i64 %indvars.iv194
   %i.fa = load i8, ptr %i.ez, align 1, !tbaa !241
   store ptr @.str.1, ptr %8, align 8, !tbaa !249, !alias.scope !432
   store i8 %i.fa, ptr %i.bm, align 8, !tbaa !250, !alias.scope !432
@@ -430,9 +424,8 @@ bb.v:                                             ; preds = %bb.u
   br label %_ZN4llvm11raw_ostreamlsEc.exit111
 
 bb.w:                                             ; preds = %bb.u
-  %26 = zext i32 %.083179 to i64
   %i.fc = load ptr, ptr %5, align 8, !tbaa !26
-  %i.fd = getelementptr inbounds nuw i8, ptr %i.fc, i64 %26
+  %i.fd = getelementptr inbounds nuw i8, ptr %i.fc, i64 %indvars.iv194
   %i.fe = load i8, ptr %i.fd, align 1, !tbaa !241 ; 2 uses
   %.not98 = icmp eq i8 %i.fe, 0
   br i1 %.not98, label %bb.ae, label %bb.x
@@ -536,7 +529,6 @@ bb.ai:                                            ; preds = %.thread
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit117
 
 _ZN4llvm11raw_ostreamlsEPKc.exit117:              ; preds = %bb.ah, %bb.ai
-  %27 = zext i32 %.083179 to i64                  ; 8 uses
   %i.gl = load i8, ptr %i.bo, align 8, !tbaa !273, !range !274, !noundef !83
   %i.gm = trunc nuw i8 %i.gl to i1
   %or.cond = or i1 %i.w, %i.gm
@@ -568,7 +560,7 @@ bb.al:                                            ; preds = %bb.aj
 
 bb.am:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit117
   %i.gx = load ptr, ptr %5, align 8, !tbaa !26
-  %i.gy = getelementptr inbounds nuw i8, ptr %i.gx, i64 %27
+  %i.gy = getelementptr inbounds nuw i8, ptr %i.gx, i64 %indvars.iv194
   %i.gz = load i8, ptr %i.gy, align 1, !tbaa !241
   %i.ha = lshr i8 %i.gz, 7
   %i.hb = zext nneg i8 %i.ha to i64
@@ -607,7 +599,7 @@ bb.ap:                                            ; preds = %bb.an
 
 bb.aq:                                            ; preds = %_ZN4llvm11raw_ostreamlsEc.exit120
   %i.ho = load ptr, ptr %5, align 8, !tbaa !26
-  %i.hp = getelementptr inbounds nuw i8, ptr %i.ho, i64 %27
+  %i.hp = getelementptr inbounds nuw i8, ptr %i.ho, i64 %indvars.iv194
   %i.hq = load i8, ptr %i.hp, align 1, !tbaa !241
   %i.hr = lshr i8 %i.hq, 6
   %i.hs = and i8 %i.hr, 1
@@ -647,7 +639,7 @@ bb.at:                                            ; preds = %bb.ar
 
 bb.au:                                            ; preds = %_ZN4llvm11raw_ostreamlsEc.exit120.1
   %i.ig = load ptr, ptr %5, align 8, !tbaa !26
-  %i.ih = getelementptr inbounds nuw i8, ptr %i.ig, i64 %27
+  %i.ih = getelementptr inbounds nuw i8, ptr %i.ig, i64 %indvars.iv194
   %i.ii = load i8, ptr %i.ih, align 1, !tbaa !241
   %i.ij = lshr i8 %i.ii, 5
   %i.ik = and i8 %i.ij, 1
@@ -687,7 +679,7 @@ bb.ax:                                            ; preds = %bb.av
 
 bb.ay:                                            ; preds = %_ZN4llvm11raw_ostreamlsEc.exit120.2
   %i.iy = load ptr, ptr %5, align 8, !tbaa !26
-  %i.iz = getelementptr inbounds nuw i8, ptr %i.iy, i64 %27
+  %i.iz = getelementptr inbounds nuw i8, ptr %i.iy, i64 %indvars.iv194
   %i.ja = load i8, ptr %i.iz, align 1, !tbaa !241
   %i.jb = lshr i8 %i.ja, 4
   %i.jc = and i8 %i.jb, 1
@@ -727,7 +719,7 @@ bb.bb:                                            ; preds = %bb.az
 
 bb.bc:                                            ; preds = %_ZN4llvm11raw_ostreamlsEc.exit120.3
   %i.jq = load ptr, ptr %5, align 8, !tbaa !26
-  %i.jr = getelementptr inbounds nuw i8, ptr %i.jq, i64 %27
+  %i.jr = getelementptr inbounds nuw i8, ptr %i.jq, i64 %indvars.iv194
   %i.js = load i8, ptr %i.jr, align 1, !tbaa !241
   %i.jt = lshr i8 %i.js, 3
   %i.ju = and i8 %i.jt, 1
@@ -767,7 +759,7 @@ bb.bf:                                            ; preds = %bb.bd
 
 bb.bg:                                            ; preds = %_ZN4llvm11raw_ostreamlsEc.exit120.4
   %i.ki = load ptr, ptr %5, align 8, !tbaa !26
-  %i.kj = getelementptr inbounds nuw i8, ptr %i.ki, i64 %27
+  %i.kj = getelementptr inbounds nuw i8, ptr %i.ki, i64 %indvars.iv194
   %i.kk = load i8, ptr %i.kj, align 1, !tbaa !241
   %i.kl = lshr i8 %i.kk, 2
   %i.km = and i8 %i.kl, 1
@@ -807,7 +799,7 @@ bb.bj:                                            ; preds = %bb.bh
 
 bb.bk:                                            ; preds = %_ZN4llvm11raw_ostreamlsEc.exit120.5
   %i.la = load ptr, ptr %5, align 8, !tbaa !26
-  %i.lb = getelementptr inbounds nuw i8, ptr %i.la, i64 %27
+  %i.lb = getelementptr inbounds nuw i8, ptr %i.la, i64 %indvars.iv194
   %i.lc = load i8, ptr %i.lb, align 1, !tbaa !241
   %i.ld = lshr i8 %i.lc, 1
   %i.le = and i8 %i.ld, 1
@@ -847,7 +839,7 @@ bb.bn:                                            ; preds = %bb.bl
 
 bb.bo:                                            ; preds = %_ZN4llvm11raw_ostreamlsEc.exit120.6
   %i.lt = load ptr, ptr %5, align 8, !tbaa !26
-  %i.lu = getelementptr inbounds nuw i8, ptr %i.lt, i64 %27
+  %i.lu = getelementptr inbounds nuw i8, ptr %i.lt, i64 %indvars.iv194
   %i.lv = load i8, ptr %i.lu, align 1, !tbaa !241
   %i.lw = and i8 %i.lv, 1
   %i.lx = zext nneg i8 %i.lw to i64
@@ -855,8 +847,8 @@ bb.bo:                                            ; preds = %_ZN4llvm11raw_ostre
   br label %_ZN4llvm11raw_ostreamlsEc.exit111
 
 _ZN4llvm11raw_ostreamlsEc.exit111:                ; preds = %bb.bm, %bb.bn, %bb.bo, %bb.ag, %bb.af, %bb.ad, %bb.ac, %bb.v
-  %28 = add nuw i32 %.083179, 1                   ; 2 uses
-  %.not91 = icmp eq i32 %28, %10
+  %indvars.iv.next195 = add nuw nsw i64 %indvars.iv194, 1 ; 2 uses
+  %.not91 = icmp eq i64 %indvars.iv.next195, %11
   br i1 %.not91, label %._crit_edge182, label %bb.k, !llvm.loop !426
 
 ._crit_edge186:                                   ; preds = %_ZN4llvm11raw_ostreamlsEc.exit153, %_ZN4llvm11raw_ostreamlsEPKc.exit102

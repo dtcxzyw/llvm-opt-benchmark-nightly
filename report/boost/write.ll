@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.c, %bb.a
   %i.b = lshr i64 %store_forwarded, 30
   %i.c = xor i64 %i.b, %store_forwarded
   %i.d = mul nuw nsw i64 %i.c, 1812433253
-  %i.e = add nuw i64 %i.d, %.011.i.i              ; 2 uses
+  %i.e = add nuw nsw i64 %i.d, %.011.i.i          ; 2 uses
   %i.f = and i64 %i.e, 4294967295                 ; 2 uses
   store i64 %i.f, ptr %i.a, align 8, !tbaa !1340
   %i.g = add nuw nsw i64 %.011.i.i, 1             ; 3 uses

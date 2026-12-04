@@ -204,7 +204,7 @@ bb.cn:                                            ; preds = %bb.cm
 
 _ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit60.i.i: ; preds = %bb.cn, %bb.cm, %bb.cl, %bb.ck, %bb.cj, %bb.ci, %bb.ch, %bb.cg, %bb.cf, %bb.ce, %bb.cd, %bb.cc, %bb.cb, %bb.ca, %bb.bz, %bb.by, %bb.bx, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i
   %.0.lcssa.i58.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit55.i.i ], [ 17, %bb.cn ], [ 1, %bb.bx ], [ 16, %bb.cm ], [ 2, %bb.by ], [ 9, %bb.cf ], [ 3, %bb.bz ], [ 15, %bb.cl ], [ 4, %bb.ca ], [ 12, %bb.ci ], [ 5, %bb.cb ], [ 14, %bb.ck ], [ 6, %bb.cc ], [ 10, %bb.cg ], [ 7, %bb.cd ], [ 13, %bb.cj ], [ 8, %bb.ce ], [ 11, %bb.ch ]
-  %i.gi = add i64 %.0.lcssa.i58.i.i, %.add204.i.i ; 4 uses
+  %i.gi = add nuw nsw i64 %.0.lcssa.i58.i.i, %.add204.i.i ; 4 uses
   %.ptr213.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.gi ; 3 uses
   %i.gj = call i32 @getpid() #20
   %i.gk = call i64 @llvm.usub.sat.i64(i64 256, i64 %i.gi) ; 3 uses
@@ -256,7 +256,7 @@ split.i63.i.i:                                    ; preds = %bb.co, %bb.cp, %_ZN
   br i1 %i.gx, label %.lr.ph.i.i.i68.i.i, label %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i, !llvm.loop !0
 
 _ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i: ; preds = %.lr.ph.i.i.i68.i.i, %split.i63.i.i
-  %.add210.i.i = add i64 %.pre-phi.i64.i.i, %i.gi ; 4 uses
+  %.add210.i.i = add nuw nsw i64 %.pre-phi.i64.i.i, %i.gi ; 4 uses
   %.ptr214.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %.add210.i.i ; 6 uses
   %i.gy = call i64 @llvm.usub.sat.i64(i64 256, i64 %.add210.i.i) ; 5 uses
   %exitcond290.not.i.i = icmp ugt i64 %.add210.i.i, 255
@@ -298,7 +298,7 @@ bb.cv:                                            ; preds = %bb.cu
 
 bb.cw:                                            ; preds = %bb.cv, %bb.cu, %bb.ct, %bb.cs, %bb.cr, %bb.cq, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i
   %.0.lcssa.i80.i.i = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendUint64Emj.exit77.i.i ], [ 6, %bb.cv ], [ 1, %bb.cq ], [ 5, %bb.cu ], [ 2, %bb.cr ], [ 4, %bb.ct ], [ 3, %bb.cs ]
-  %.add211.i.i = add i64 %.0.lcssa.i80.i.i, %.add210.i.i ; 4 uses
+  %.add211.i.i = add nuw nsw i64 %.0.lcssa.i80.i.i, %.add210.i.i ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #20
   call void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %4)
   %i.he = load ptr, ptr %4, align 8, !tbaa !11
@@ -408,7 +408,7 @@ _ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i: ; 
 
 _ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i: ; preds = %.lr.ph.i86.i.i, %.lr.ph.i86.preheader.i.i, %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i.loopexit_crit_edge, %_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i
   %.0.lcssa.i88.i.i = phi i64 [ 0, %_ZNKSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEE3strEv.exit.i.i ], [ %i.is, %._ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit90.i.i.loopexit_crit_edge ], [ %i.iq, %.lr.ph.i86.preheader.i.i ], [ %i.iq, %.lr.ph.i86.i.i ]
-  %i.iv = add i64 %.0.lcssa.i88.i.i, %.add211.i.i ; 4 uses
+  %i.iv = add nuw nsw i64 %.0.lcssa.i88.i.i, %.add211.i.i ; 4 uses
   %.ptr220.i.i = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.iv ; 5 uses
   %i.iw = icmp eq ptr %i.io, %i.hv
   br i1 %i.iw, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i.i, label %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i.i
@@ -811,7 +811,7 @@ bb.k:                                             ; preds = %_ZN5nglog12_GLOBAL_
 
 _ZN5nglog12_GLOBAL__N_116MinimalFormatter12AppendStringEPKc.exit15: ; preds = %bb.k, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit
   %.0.lcssa.i13 = phi i64 [ 0, %_ZN5nglog12_GLOBAL__N_116MinimalFormatter20AppendHexWithPaddingEmi.exit ], [ 1, %bb.k ]
-  %i.aw = add i64 %.0.lcssa.i13, %.sroa.4.0.idx   ; 4 uses
+  %i.aw = add nuw nsw i64 %.0.lcssa.i13, %.sroa.4.0.idx ; 4 uses
   %i.ax = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.aw ; 2 uses
   %i.ay = load i8, ptr %spec.select, align 1, !tbaa !33 ; 2 uses
   %.not9.i16 = icmp eq i8 %i.ay, 0

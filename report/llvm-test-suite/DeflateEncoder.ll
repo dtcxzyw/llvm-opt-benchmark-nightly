@@ -205,8 +205,8 @@ _ZN9NCompress8NDeflate8NEncoder10GetPosSlotEj.exit: ; preds = %bb.l, %bb.m
   br i1 %exitcond.not, label %.preheader155, label %bb.k, !llvm.loop !156
 
 bb.n:                                             ; preds = %.lr.ph167, %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit138
-  %indvars.iv186 = phi i64 [ 0, %.lr.ph167 ], [ %indvars.iv.next187, %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit138 ] ; 2 uses
-  %indvars.iv184 = phi i64 [ 1, %.lr.ph167 ], [ %indvars.iv.next185, %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit138 ] ; 7 uses
+  %indvars.iv186 = phi i64 [ 0, %.lr.ph167 ], [ %indvars.iv.next187, %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit138 ] ; 3 uses
+  %indvars.iv184 = phi i64 [ 1, %.lr.ph167 ], [ %indvars.iv.next185, %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit138 ] ; 9 uses
   %.0103166 = phi i32 [ %i.ae, %.lr.ph167 ], [ %.3106, %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit138 ] ; 4 uses
   %indvars188 = trunc i64 %indvars.iv184 to i32   ; 5 uses
   %i.da = load i32, ptr %i.bs, align 8, !tbaa !95
@@ -346,7 +346,7 @@ bb.w:                                             ; preds = %bb.v, %bb.u
   br label %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit
 
 bb.x:                                             ; preds = %bb.q, %bb.p
-  %.0102 = phi i32 [ %i.ed, %bb.q ], [ 0, %bb.p ]
+  %.0102 = phi i32 [ %i.ed, %bb.q ], [ 0, %bb.p ] ; 2 uses
   %i.fp = getelementptr inbounds nuw [8 x i8], ptr %i.bj, i64 %indvars.iv184
   %i.fq = load i32, ptr %i.fp, align 8, !tbaa !162 ; 2 uses
   %i.fr = load ptr, ptr %0, align 8, !tbaa !102
@@ -377,15 +377,19 @@ bb.z:                                             ; preds = %bb.y, %bb.x
   br i1 %.not130, label %_ZN9NCompress8NDeflate8NEncoder6CCoder7MovePosEj.exit138, label %.preheader, !llvm.loop !157
 
 .preheader:                                       ; preds = %bb.z
-  %i.gi = add i32 %.0102, %indvars188             ; 4 uses
+  %i.gi = add nuw nsw i32 %.0102, %indvars188
   %i.gj = icmp ult i32 %.0103166, %i.gi
   br i1 %i.gj, label %.lr.ph164.preheader, label %._crit_edge
 
 .lr.ph164.preheader:                              ; preds = %.preheader
   %i.gk = zext i32 %.0103166 to i64               ; 4 uses
-  %wide.trip.count182 = zext i32 %i.gi to i64     ; 3 uses
-  %i.gl = sub nsw i64 %wide.trip.count182, %i.gk
-  %xtraiter = and i64 %i.gl, 7                    ; 2 uses
+  %wide.trip.count182 = zext nneg i32 %.0102 to i64 ; 3 uses
+  %2 = add nuw nsw i64 %indvars.iv184, %wide.trip.count182 ; 2 uses
+  %3 = add nuw i64 %indvars.iv184, %wide.trip.count182
+  %4 = sub i64 %3, %i.gk
+  %5 = add nuw i64 %indvars.iv186, %wide.trip.count182
+  %i.gl = sub i64 %5, %i.gk
+  %xtraiter = and i64 %4, 7                       ; 2 uses
   %lcmp.mod.not = icmp eq i64 %xtraiter, 0
   br i1 %lcmp.mod.not, label %.lr.ph164.prol.loopexit, label %.lr.ph164.prol
 
@@ -401,9 +405,8 @@ bb.z:                                             ; preds = %bb.y, %bb.x
 
 .lr.ph164.prol.loopexit:                          ; preds = %.lr.ph164.prol, %.lr.ph164.preheader
   %indvars.iv179.unr = phi i64 [ %i.gk, %.lr.ph164.preheader ], [ %indvars.iv.next180.prol, %.lr.ph164.prol ]
-  %2 = sub nsw i64 %i.gk, %wide.trip.count182
-  %3 = icmp ugt i64 %2, -8
-  br i1 %3, label %._crit_edge, label %.lr.ph164
+  %6 = icmp ult i64 %i.gl, 7
+  br i1 %6, label %._crit_edge.loopexit, label %.lr.ph164
 
 .lr.ph164:                                        ; preds = %.lr.ph164.prol.loopexit, %.lr.ph164
   %indvars.iv179 = phi i64 [ %indvars.iv.next180.7, %.lr.ph164 ], [ %indvars.iv179.unr, %.lr.ph164.prol.loopexit ] ; 8 uses
@@ -431,11 +434,15 @@ bb.z:                                             ; preds = %bb.y, %bb.x
   %indvars.iv.next180.7 = add nuw nsw i64 %indvars.iv179, 8 ; 3 uses
   %i.hb = getelementptr inbounds nuw [8 x i8], ptr %i.bj, i64 %indvars.iv.next180.7
   store i32 268435455, ptr %i.hb, align 8, !tbaa !162
-  %exitcond183.not.7 = icmp eq i64 %indvars.iv.next180.7, %wide.trip.count182
-  br i1 %exitcond183.not.7, label %._crit_edge, label %.lr.ph164, !llvm.loop !159
+  %exitcond183.not.7 = icmp eq i64 %indvars.iv.next180.7, %2
+  br i1 %exitcond183.not.7, label %._crit_edge.loopexit, label %.lr.ph164, !llvm.loop !159
 
-._crit_edge:                                      ; preds = %.lr.ph164.prol.loopexit, %.lr.ph164, %.preheader
-  %.1104.lcssa = phi i32 [ %.0103166, %.preheader ], [ %i.gi, %.lr.ph164 ], [ %i.gi, %.lr.ph164.prol.loopexit ]
+._crit_edge.loopexit:                             ; preds = %.lr.ph164, %.lr.ph164.prol.loopexit
+  %7 = trunc nuw i64 %2 to i32
+  br label %._crit_edge
+
+._crit_edge:                                      ; preds = %._crit_edge.loopexit, %.preheader
+  %.1104.lcssa = phi i32 [ %.0103166, %.preheader ], [ %7, %._crit_edge.loopexit ]
   %i.hc = getelementptr inbounds nuw i8, ptr %i.dv, i64 4
   %i.hd = load i16, ptr %i.hc, align 2, !tbaa !97 ; 3 uses
   %i.he = zext i16 %i.hd to i32                   ; 2 uses
