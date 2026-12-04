@@ -200,7 +200,7 @@ bb.a:
   %i.ap = fsub double %i.g, %i.y                  ; 5 uses
   %i.aq = insertelement <2 x double> poison, double %i.am, i64 0
   %i.ar = insertelement <2 x double> %i.aq, double %i.ap, i64 1 ; 2 uses
-  %i.as = fmul <2 x double> %i.ar, %i.ar          ; 5 uses
+  %i.as = fmul <2 x double> %i.ar, %i.ar          ; 6 uses
   %i.at = extractelement <2 x double> %i.as, i64 1 ; 3 uses
   %i.au = tail call double @llvm.fmuladd.f64(double %i.at, double %i.z, double %i.x)
   %i.av = tail call double @llvm.fmuladd.f64(double %i.at, double %i.au, double 1.000000e+00)
@@ -210,7 +210,7 @@ bb.a:
   %i.az = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ay, <2 x double> %i.ab, <2 x double> %i.ac)
   %i.ba = shufflevector <2 x double> %i.as, <2 x double> <double poison, double -0.000000e+00>, <2 x i32> <i32 1, i32 3>
   %i.bb = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ba, <2 x double> %i.ae, <2 x double> %i.az)
-  %i.bc = shufflevector <2 x double> %i.as, <2 x double> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.bc = shufflevector <2 x double> %i.as, <2 x double> poison, <2 x i32> zeroinitializer
   %i.bd = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bc, <2 x double> %i.ak, <2 x double> %i.bb)
   %i.be = tail call double @llvm.fmuladd.f64(double %i.ax, double %i.al, double %i.ai)
   %i.bf = insertelement <2 x double> poison, double %i.be, i64 0
@@ -225,10 +225,11 @@ bb.a:
   %i.bo = tail call double @llvm.fmuladd.f64(double %i.ap, double %i.ag, double %i.ah)
   %i.bp = tail call double @llvm.fmuladd.f64(double %i.bn, double %i.bo, double %i.bm)
   %i.bq = fmul double %i.ap, %i.bp
-  %i.br = insertelement <2 x double> %i.bc, double %i.ax, i64 0
+  %i.br = insertelement <2 x double> poison, double %i.ax, i64 0
+  %3 = shufflevector <2 x double> %i.br, <2 x double> %i.as, <2 x i32> <i32 0, i32 2>
   %i.bs = insertelement <2 x double> poison, double %i.av, i64 0
   %i.bt = insertelement <2 x double> %i.bs, double %i.bq, i64 1
-  %i.bu = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.br, <2 x double> %i.bd, <2 x double> %i.bt)
+  %i.bu = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %3, <2 x double> %i.bd, <2 x double> %i.bt)
   %i.bv = insertelement <2 x double> poison, double %i.an, i64 0
   %i.bw = insertelement <2 x double> %i.bv, double %i.p, i64 1
   %i.bx = fmul <2 x double> %i.bw, %i.bu          ; 2 uses

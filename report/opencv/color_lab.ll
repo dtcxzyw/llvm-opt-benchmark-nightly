@@ -204,7 +204,7 @@ bb.s:                                             ; preds = %bb.r, %bb.n, %bb.m
 
 bb.t:                                             ; preds = %.lr.ph, %bb.aq
   %.1155 = phi ptr [ %1, %.lr.ph ], [ %i.ma, %bb.aq ] ; 4 uses
-  %.0103154 = phi ptr [ %2, %.lr.ph ], [ %i.mb, %bb.aq ] ; 3 uses
+  %.0103154 = phi ptr [ %2, %.lr.ph ], [ %i.mb, %bb.aq ] ; 4 uses
   %.0107153 = phi i32 [ 0, %.lr.ph ], [ %i.lz, %bb.aq ]
   %i.ij = load float, ptr %.1155, align 4, !tbaa !41 ; 3 uses
   %i.ik = fcmp olt float %i.ij, 0.000000e+00
@@ -376,13 +376,14 @@ bb.aq:                                            ; preds = %bb.ao, %bb.ap
   %i.lu = fmul float %i.la, f0x4461D333
   %i.lv = select i1 %i.lj, float %i.lt, float %i.lu
   %i.lw = fsub float %i.li, %i.ln
+  %8 = fmul float %i.lw, 5.000000e+02
   %i.lx = fsub float %i.ln, %i.ls
+  %9 = fmul float %i.lx, 2.000000e+02
   store float %i.lv, ptr %.0103154, align 4, !tbaa !41
   %i.ly = getelementptr inbounds nuw i8, ptr %.0103154, i64 4
-  %8 = insertelement <2 x float> poison, float %i.lw, i64 0
-  %9 = insertelement <2 x float> %8, float %i.lx, i64 1
-  %10 = fmul <2 x float> %9, <float 5.000000e+02, float 2.000000e+02>
-  store <2 x float> %10, ptr %i.ly, align 4, !tbaa !41
+  store float %8, ptr %i.ly, align 4, !tbaa !41
+  %10 = getelementptr inbounds nuw i8, ptr %.0103154, i64 8
+  store float %9, ptr %10, align 4, !tbaa !41
   %i.lz = add nuw nsw i32 %.0107153, 1            ; 2 uses
   %i.ma = getelementptr inbounds [4 x i8], ptr %.1155, i64 %i.ii
   %i.mb = getelementptr inbounds nuw i8, ptr %.0103154, i64 12

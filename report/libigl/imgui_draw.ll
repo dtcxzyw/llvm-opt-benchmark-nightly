@@ -205,13 +205,14 @@ bb.b:                                             ; preds = %bb.a
   %i.c = fcmp olt <2 x float> %1, %i.b
   %i.d = select <2 x i1> %i.c, <2 x float> %i.b, <2 x float> %1 ; 2 uses
   %i.e = fcmp ogt float %.sroa.05.0.vec.extract, %.sroa.7.0.copyload
-  %.sroa.12.0 = select i1 %i.e, float %.sroa.7.0.copyload, float %.sroa.05.0.vec.extract
+  %.sroa.12.0 = select i1 %i.e, float %.sroa.7.0.copyload, float %.sroa.05.0.vec.extract ; 2 uses
   %i.f = fcmp ogt float %.sroa.05.4.vec.extract, %.sroa.9.0.copyload
-  %i.g = insertelement <2 x float> %2, float %.sroa.12.0, i64 0 ; 2 uses
+  %i.g = insertelement <2 x float> %2, float %.sroa.12.0, i64 0
   br i1 %i.f, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %bb.b
-  %i.h = insertelement <2 x float> %i.g, float %.sroa.9.0.copyload, i64 1
+  %4 = insertelement <2 x float> poison, float %.sroa.12.0, i64 0
+  %i.h = insertelement <2 x float> %4, float %.sroa.9.0.copyload, i64 1
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.b, %bb.c, %bb.a

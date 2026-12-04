@@ -205,6 +205,8 @@ bb.i:                                             ; preds = %bb.i, %.preheader38
   %i.os = fmul float %i.or, -8.750000e-01
   %i.ot = fmul float %i.or, -1.125000e+00
   %i.ou = trunc nuw nsw i64 %indvars.iv447.i.us to i32 ; 2 uses
+  %5 = insertelement <2 x float> poison, float %i.op, i64 0
+  %6 = insertelement <2 x float> %5, float %i.ot, i64 1
   br label %bb.j
 
 bb.j:                                             ; preds = %bb.p, %.preheader373.i.us
@@ -216,32 +218,32 @@ bb.j:                                             ; preds = %bb.p, %.preheader37
   %.1344389.i.us = phi float [ %.0343395.i.us, %.preheader373.i.us ], [ %.3346.i.us, %bb.p ] ; 3 uses
   %i.ov = getelementptr inbounds nuw [4 x i8], ptr %i.d, i64 %indvars.iv449.i.us
   %i.ow = load float, ptr %i.ov, align 4, !tbaa !35, !noalias !671 ; 2 uses
-  %5 = fsub float %i.ow, %i.op                    ; 2 uses
-  %6 = fmul float %5, 1.250000e-01
-  %7 = call float @llvm.fmuladd.f32(float %i.op, float -8.750000e-01, float %6)
-  %8 = fsub float %i.om, %i.ow                    ; 2 uses
-  %i.ox = call float @llvm.fmuladd.f32(float %8, float 1.125000e+00, float %7) ; 4 uses
-  %9 = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %indvars.iv449.i.us
-  %10 = load float, ptr %9, align 4, !tbaa !35, !noalias !671 ; 2 uses
-  %i.oy = fsub float %10, %i.or                   ; 2 uses
+  %7 = getelementptr inbounds nuw [4 x i8], ptr %i.e, i64 %indvars.iv449.i.us
+  %8 = load float, ptr %7, align 4, !tbaa !35, !noalias !671 ; 2 uses
+  %9 = fsub float %i.ow, %i.op                    ; 2 uses
+  %10 = fmul float %9, 1.250000e-01
+  %i.ox = call float @llvm.fmuladd.f32(float %i.op, float -8.750000e-01, float %10)
+  %11 = fsub float %i.om, %i.ow                   ; 2 uses
+  %12 = call float @llvm.fmuladd.f32(float %11, float 1.125000e+00, float %i.ox) ; 4 uses
+  %i.oy = fsub float %8, %i.or                    ; 2 uses
   %i.oz = fmul float %i.oy, 1.250000e-01
   %i.pa = fmul float %i.oz, 1.250000e-01
   %i.pb = call float @llvm.fmuladd.f32(float %i.os, float -8.750000e-01, float %i.pa)
-  %i.pc = fsub float %i.on, %10                   ; 2 uses
+  %i.pc = fsub float %i.on, %8                    ; 2 uses
   %i.pd = fmul float %i.pc, 1.125000e+00
   %i.pe = call float @llvm.fmuladd.f32(float %i.pd, float 1.125000e+00, float %i.pb) ; 3 uses
   %i.pf = fcmp ogt float %i.pe, 0.000000e+00
   br i1 %i.pf, label %bb.k, label %bb.m
 
 bb.k:                                             ; preds = %bb.j
-  %i.pg = fmul float %i.ox, %i.ox
+  %i.pg = fmul float %12, %12
   %i.ph = fmul float %.1344389.i.us, %i.pe
   %i.pi = fcmp ogt float %i.pg, %i.ph
   br i1 %i.pi, label %bb.l, label %bb.m
 
 bb.l:                                             ; preds = %bb.k
-  %i.pj = fdiv float %i.ox, %i.pe                 ; 2 uses
-  %i.pk = fmul float %i.ox, %i.pj
+  %i.pj = fdiv float %12, %i.pe                   ; 2 uses
+  %i.pk = fmul float %12, %i.pj
   %i.pl = trunc nuw nsw i64 %indvars.iv449.i.us to i32
   br label %bb.m
 
@@ -251,26 +253,31 @@ bb.m:                                             ; preds = %bb.l, %bb.k, %bb.j
   %.2336.i.us = phi i32 [ %i.ou, %bb.l ], [ %.1335391.i.us, %bb.k ], [ %.1335391.i.us, %bb.j ] ; 2 uses
   %.2332.i.us = phi i32 [ %i.pl, %bb.l ], [ %.1331392.i.us, %bb.k ], [ %.1331392.i.us, %bb.j ] ; 2 uses
   %.2.i.us = phi i32 [ 1, %bb.l ], [ %.1329393.i.us, %bb.k ], [ %.1329393.i.us, %bb.j ] ; 2 uses
-  %i.pm = fmul float %5, -1.250000e-01
-  %11 = call float @llvm.fmuladd.f32(float %i.op, float -1.125000e+00, float %i.pm)
-  %12 = call float @llvm.fmuladd.f32(float %8, float 8.750000e-01, float %11) ; 4 uses
-  %13 = fmul float %i.oy, -1.250000e-01
-  %14 = fmul float %13, -1.250000e-01
-  %15 = call float @llvm.fmuladd.f32(float %i.ot, float -1.125000e+00, float %14)
-  %16 = fmul float %i.pc, 8.750000e-01
-  %17 = call float @llvm.fmuladd.f32(float %16, float 8.750000e-01, float %15) ; 3 uses
-  %i.pn = fcmp ogt float %17, 0.000000e+00
+  %i.pm = fmul float %i.pc, 8.750000e-01
+  %13 = insertelement <2 x float> poison, float %9, i64 0
+  %14 = insertelement <2 x float> %13, float %i.oy, i64 1
+  %15 = fmul <2 x float> %14, <float 1.000000e+00, float -1.250000e-01>
+  %16 = fmul <2 x float> %15, splat (float -1.250000e-01)
+  %17 = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %6, <2 x float> splat (float -1.125000e+00), <2 x float> %16)
+  %18 = insertelement <2 x float> poison, float %11, i64 0
+  %19 = insertelement <2 x float> %18, float %i.pm, i64 1
+  %20 = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %19, <2 x float> splat (float 8.750000e-01), <2 x float> %17) ; 4 uses
+  %21 = extractelement <2 x float> %20, i64 1     ; 2 uses
+  %i.pn = fcmp ogt float %21, 0.000000e+00
   br i1 %i.pn, label %bb.n, label %bb.p
 
 bb.n:                                             ; preds = %bb.m
-  %18 = fmul float %12, %12
-  %19 = fmul float %17, %.2345.i.us
-  %i.po = fcmp ogt float %18, %19
+  %22 = insertelement <2 x float> %20, float %.2345.i.us, i64 1
+  %23 = fmul <2 x float> %20, %22                 ; 2 uses
+  %24 = extractelement <2 x float> %23, i64 0
+  %25 = extractelement <2 x float> %23, i64 1
+  %i.po = fcmp ogt float %24, %25
   br i1 %i.po, label %bb.o, label %bb.p
 
 bb.o:                                             ; preds = %bb.n
-  %i.pp = fdiv float %12, %17                     ; 2 uses
-  %i.pq = fmul float %12, %i.pp
+  %26 = extractelement <2 x float> %20, i64 0     ; 2 uses
+  %i.pp = fdiv float %26, %21                     ; 2 uses
+  %i.pq = fmul float %26, %i.pp
   %i.pr = trunc nuw nsw i64 %indvars.iv449.i.us to i32
   br label %bb.p
 
@@ -673,33 +680,33 @@ bb.v:                                             ; preds = %.preheader.3.i.us
   %i.yz = insertelement <8 x float> %i.yy, float %i.yp, i64 7
   %i.za = fmul <8 x float> %i.yr, %i.yz           ; 8 uses
   %i.zb = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> zeroinitializer
-  %20 = insertelement <2 x float> poison, float %i.xn, i64 0
-  %21 = shufflevector <2 x float> %20, <2 x float> %i.yq, <2 x i32> <i32 0, i32 2>
-  %i.zc = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zb, <2 x float> %21, <2 x float> %i.ws)
+  %27 = shufflevector <2 x float> %i.yq, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %28 = insertelement <2 x float> %27, float %i.xn, i64 0
+  %i.zc = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zb, <2 x float> %28, <2 x float> %i.ws)
   %i.zd = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.ze = insertelement <2 x float> %i.yq, float %i.xr, i64 0
   %i.zf = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zd, <2 x float> %i.ze, <2 x float> %i.zc)
   %i.zg = load <2 x float>, ptr %i.xb, align 4, !tbaa !35, !alias.scope !668 ; 2 uses
   %i.zh = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> <i32 2, i32 2>
-  %22 = insertelement <2 x float> poison, float %i.xv, i64 0
-  %23 = shufflevector <2 x float> %22, <2 x float> %i.zg, <2 x i32> <i32 0, i32 2>
-  %i.zi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zh, <2 x float> %23, <2 x float> %i.zf)
+  %29 = shufflevector <2 x float> %i.zg, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %30 = insertelement <2 x float> %29, float %i.xv, i64 0
+  %i.zi = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zh, <2 x float> %30, <2 x float> %i.zf)
   %i.zj = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> <i32 3, i32 3>
   %i.zk = insertelement <2 x float> %i.zg, float %i.xz, i64 0
   %i.zl = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zj, <2 x float> %i.zk, <2 x float> %i.zi)
   %i.zm = load <2 x float>, ptr %i.xd, align 4, !tbaa !35, !alias.scope !668 ; 2 uses
   %i.zn = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> <i32 4, i32 4>
-  %24 = insertelement <2 x float> poison, float %i.yd, i64 0
-  %25 = shufflevector <2 x float> %24, <2 x float> %i.zm, <2 x i32> <i32 0, i32 2>
-  %i.zo = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zn, <2 x float> %25, <2 x float> %i.zl)
+  %31 = shufflevector <2 x float> %i.zm, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %32 = insertelement <2 x float> %31, float %i.yd, i64 0
+  %i.zo = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zn, <2 x float> %32, <2 x float> %i.zl)
   %i.zp = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> <i32 5, i32 5>
   %i.zq = insertelement <2 x float> %i.zm, float %i.yh, i64 0
   %i.zr = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zp, <2 x float> %i.zq, <2 x float> %i.zo)
   %i.zs = load <2 x float>, ptr %i.xf, align 4, !tbaa !35, !alias.scope !668 ; 2 uses
   %i.zt = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> <i32 6, i32 6>
-  %26 = insertelement <2 x float> poison, float %i.yl, i64 0
-  %27 = shufflevector <2 x float> %26, <2 x float> %i.zs, <2 x i32> <i32 0, i32 2>
-  %i.zu = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zt, <2 x float> %27, <2 x float> %i.zr)
+  %33 = shufflevector <2 x float> %i.zs, <2 x float> poison, <2 x i32> <i32 poison, i32 0>
+  %34 = insertelement <2 x float> %33, float %i.yl, i64 0
+  %i.zu = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zt, <2 x float> %34, <2 x float> %i.zr)
   %i.zv = shufflevector <8 x float> %i.za, <8 x float> poison, <2 x i32> <i32 7, i32 7>
   %i.zw = insertelement <2 x float> %i.zs, float %i.yp, i64 0
   %i.zx = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.zv, <2 x float> %i.zw, <2 x float> %i.zu) ; 4 uses

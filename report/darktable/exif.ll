@@ -204,7 +204,7 @@ bb.a:
   %93 = alloca %"class.std::__cxx11::basic_string", align 8 ; 10 uses
   %i.ct = alloca [3 x [9 x float]], align 16      ; 35 uses
   %.sroa.12 = alloca [72 x i8], align 16          ; 27 uses
-  %i.cu = alloca [3 x [9 x float]], align 16      ; 35 uses
+  %i.cu = alloca [3 x [9 x float]], align 16      ; 36 uses
   %i.cv = alloca [3 x i32], align 4               ; 14 uses
   %i.cw = alloca [3 x i32], align 4               ; 14 uses
   %94 = alloca %"class.Exiv2::ExifKey", align 8   ; 7 uses
@@ -607,7 +607,7 @@ bb.ys:                                            ; preds = %bb.yr
   %i.dip = getelementptr inbounds nuw i8, ptr %i.dio, i64 160
   %i.diq = load ptr, ptr %i.dip, align 8
   %i.dir = invoke noundef float %i.diq(ptr noundef nonnull align 8 dereferenceable(24) %i.dgv, i64 noundef 8)
-          to label %bb.yt unwind label %.loopexit.split-lp2955.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !call_target !1723 ; 2 uses
+          to label %bb.yt unwind label %.loopexit.split-lp2955.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp, !call_target !1723
 
 bb.yt:                                            ; preds = %bb.ys
   store float %i.dir, ptr %i.cjk, align 8, !tbaa !1752
@@ -615,7 +615,6 @@ bb.yt:                                            ; preds = %bb.ys
 
 .noexc.i2463:                                     ; preds = %bb.yg, %bb.yt, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2458
   %.sroa.10.0 = phi i32 [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2458 ], [ 1, %bb.yt ], [ 0, %bb.yg ] ; 3 uses
-  %135 = phi float [ 1.000000e+00, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2458 ], [ %i.dir, %bb.yt ], [ 1.000000e+00, %bb.yg ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %115) #35
   call void @llvm.lifetime.start.p0(ptr nonnull %116) #35
   %i.dis = getelementptr inbounds nuw i8, ptr %116, i64 16 ; 6 uses
@@ -800,7 +799,6 @@ bb.zl:                                            ; preds = %bb.zk
   %.not1443.1 = phi i1 [ true, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2448 ], [ false, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2468 ], [ false, %bb.zl ], [ false, %bb.yy ], [ true, %bb.xp ] ; 3 uses
   %.sroa.10.1 = phi i32 [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2448 ], [ %.sroa.10.0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2468 ], [ %.sroa.10.0, %bb.zl ], [ %.sroa.10.0, %bb.yy ], [ 0, %bb.xp ] ; 2 uses
   %i.dlc = phi float [ 1.000000e+00, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2448 ], [ %i.dgj, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2468 ], [ %i.dgj, %bb.zl ], [ %i.dgj, %bb.yy ], [ 1.000000e+00, %bb.xp ]
-  %136 = phi float [ 1.000000e+00, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2448 ], [ %135, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit2468 ], [ %135, %bb.zl ], [ %135, %bb.yy ], [ 1.000000e+00, %bb.xp ]
   %i.dld = load i32, ptr getelementptr inbounds nuw (i8, ptr @darktable, i64 8), align 8, !tbaa !170
   %i.dle = and i32 %i.dld, 262144
   %.not1378 = icmp eq i32 %i.dle, 0
@@ -1203,6 +1201,8 @@ bb.abm:                                           ; preds = %bb.abl
   %i.dqq = getelementptr inbounds nuw i8, ptr %i.cu, i64 72
   %i.dqr = load <8 x float>, ptr %i.dqq, align 8, !tbaa !1752
   %i.dqs = fpext reassoc nsz arcp contract afn <8 x float> %i.dqr to <8 x double> ; 8 uses
+  %135 = getelementptr inbounds nuw i8, ptr %i.cu, i64 104
+  %136 = load float, ptr %135, align 8, !tbaa !1752
   %i.dqt = fpext reassoc nsz arcp contract afn float %136 to double
   %i.dqu = extractelement <8 x double> %i.dqs, i64 0
   %i.dqv = extractelement <8 x double> %i.dqs, i64 1
@@ -1410,7 +1410,7 @@ bb.acb:                                           ; preds = %bb.aca
           to label %._crit_edge3110 unwind label %.loopexit.split-lp2955.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 ._crit_edge3110:                                  ; preds = %bb.aca, %bb.acb
-  %i.dtz = getelementptr inbounds nuw [36 x i8], ptr %i.cu, i64 %i.dsy ; 4 uses
+  %i.dtz = getelementptr inbounds nuw [36 x i8], ptr %i.cu, i64 %i.dsy ; 5 uses
   %i.dua = getelementptr inbounds nuw i8, ptr %i.dtz, i64 12
   %i.dub = getelementptr inbounds nuw i8, ptr %i.dtz, i64 24 ; 2 uses
   %i.duc = getelementptr inbounds nuw i8, ptr %i.dtz, i64 32
@@ -1428,22 +1428,23 @@ bb.acb:                                           ; preds = %bb.aca
   %i.dum = getelementptr inbounds nuw i8, ptr %i.duj, i64 64
   %i.dun = getelementptr inbounds nuw i8, ptr %i.duj, i64 72
   %i.duo = load float, ptr %i.dun, align 4, !tbaa !1752, !alias.scope !2844 ; 2 uses
+  %137 = call <5 x float> @llvm.masked.load.v5f32.p0(ptr nonnull align 4 %i.dtz, <5 x i1> <i1 true, i1 true, i1 false, i1 true, i1 true>, <5 x float> poison), !tbaa !1752, !alias.scope !2845 ; 2 uses
   %i.dup = load float, ptr %i.duc, align 4, !tbaa !1752, !alias.scope !2845
   %i.duq = load <3 x float>, ptr %i.dub, align 4, !tbaa !1752, !alias.scope !2845
   %i.dur = load <2 x float>, ptr %i.dub, align 4, !tbaa !1752, !alias.scope !2845
   %i.dus = fmul reassoc nsz arcp contract afn <2 x float> %i.dur, zeroinitializer
   %i.dut = shufflevector <2 x float> %i.dus, <2 x float> poison, <5 x i32> <i32 0, i32 0, i32 0, i32 1, i32 1>
-  %i.duu = load <3 x float>, ptr %i.dtz, align 4, !tbaa !1752, !alias.scope !2845 ; 5 uses
-  %i.duv = load <3 x float>, ptr %i.dua, align 4, !tbaa !1752, !alias.scope !2845 ; 5 uses
+  %i.duu = load <3 x float>, ptr %i.dtz, align 4, !tbaa !1752, !alias.scope !2845 ; 3 uses
+  %i.duv = load <3 x float>, ptr %i.dua, align 4, !tbaa !1752, !alias.scope !2845 ; 3 uses
   %i.duw = fmul reassoc nsz arcp contract afn float %i.dup, 0.000000e+00
-  %137 = shufflevector <3 x float> %i.duu, <3 x float> %i.duv, <5 x i32> <i32 0, i32 3, i32 0, i32 4, i32 1>
-  %138 = fmul reassoc nsz arcp contract afn <5 x float> %137, zeroinitializer
-  %139 = shufflevector <3 x float> %i.duv, <3 x float> %i.duu, <5 x i32> <i32 0, i32 3, i32 0, i32 4, i32 1>
+  %138 = fmul reassoc nsz arcp contract afn <5 x float> %137, <float 0.000000e+00, float 0.000000e+00, float poison, float 0.000000e+00, float 0.000000e+00>
+  %139 = shufflevector <5 x float> %138, <5 x float> poison, <5 x i32> <i32 0, i32 3, i32 0, i32 4, i32 1>
+  %140 = shufflevector <5 x float> %137, <5 x float> poison, <5 x i32> <i32 3, i32 0, i32 3, i32 1, i32 4>
   %i.dux = insertelement <5 x float> poison, float %.sroa.0.0, i64 0
   %i.duy = insertelement <5 x float> %i.dux, float %.sroa.21.0, i64 1 ; 2 uses
   %i.duz = shufflevector <5 x float> %i.duy, <5 x float> poison, <5 x i32> <i32 1, i32 0, i32 1, i32 0, i32 1>
-  %i.dva = fmul reassoc nsz arcp contract afn <5 x float> %139, %i.duz
-  %i.dvb = fadd reassoc nsz arcp contract afn <5 x float> %i.dva, %138
+  %i.dva = fmul reassoc nsz arcp contract afn <5 x float> %140, %i.duz
+  %i.dvb = fadd reassoc nsz arcp contract afn <5 x float> %i.dva, %139
   %i.dvc = fadd reassoc nsz arcp contract afn <5 x float> %i.dvb, %i.dut ; 4 uses
   %i.dvd = shufflevector <3 x float> %i.duu, <3 x float> %i.duv, <2 x i32> <i32 2, i32 5>
   %i.dve = shufflevector <3 x float> %i.duu, <3 x float> %i.duv, <2 x i32> <i32 5, i32 2>
@@ -1477,10 +1478,10 @@ bb.acb:                                           ; preds = %bb.aca
   %i.dwg = fmul reassoc nsz arcp contract afn float %i.dwc, %i.dwf
   %i.dwh = fadd reassoc nsz arcp contract afn float %i.dwb, %i.dwg ; 2 uses
   %i.dwi = fmul reassoc nsz arcp contract afn <5 x float> %i.dvu, %i.dvc
-  %140 = shufflevector <3 x float> %i.dvy, <3 x float> poison, <5 x i32> <i32 poison, i32 poison, i32 2, i32 poison, i32 poison>
-  %141 = shufflevector <5 x float> %i.dvu, <5 x float> %140, <5 x i32> <i32 3, i32 4, i32 7, i32 0, i32 1>
+  %141 = shufflevector <3 x float> %i.dvy, <3 x float> poison, <5 x i32> <i32 0, i32 1, i32 2, i32 poison, i32 poison>
+  %142 = shufflevector <5 x float> %141, <5 x float> %i.dvu, <5 x i32> <i32 0, i32 1, i32 2, i32 5, i32 6>
   %i.dwj = shufflevector <5 x float> %i.dvc, <5 x float> poison, <5 x i32> <i32 4, i32 3, i32 4, i32 1, i32 0>
-  %i.dwk = fmul reassoc nsz arcp contract afn <5 x float> %141, %i.dwj
+  %i.dwk = fmul reassoc nsz arcp contract afn <5 x float> %142, %i.dwj
   %i.dwl = fadd reassoc nsz arcp contract afn <5 x float> %i.dwi, %i.dwk
   %i.dwm = fmul reassoc nsz arcp contract afn <5 x float> %i.dwe, %i.dvm
   %i.dwn = fadd reassoc nsz arcp contract afn <5 x float> %i.dwl, %i.dwm ; 3 uses

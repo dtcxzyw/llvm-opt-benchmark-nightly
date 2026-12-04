@@ -205,8 +205,8 @@ bb.d:                                             ; preds = %.lr.ph1354, %.loope
   %.06451304 = phi i64 [ %i.ld, %._crit_edge1303 ], [ 0, %.lr.ph1302.preheader ] ; 4 uses
   %i.jg = mul i64 %i.dz, %indvar1761              ; 3 uses
   %scevgep1763 = getelementptr i8, ptr %i.gk, i64 %i.jg ; 2 uses
-  %scevgep1764 = getelementptr i8, ptr %i.gn, i64 %i.jg
-  %scevgep1765 = getelementptr i8, ptr %i.go, i64 %i.jg
+  %scevgep1764 = getelementptr i8, ptr %i.gn, i64 %i.jg ; 2 uses
+  %scevgep1765 = getelementptr i8, ptr %i.go, i64 %i.jg ; 2 uses
   %i.jh = mul i64 %i.eq, %indvar1761              ; 4 uses
   %scevgep1783 = getelementptr i8, ptr %i.ij, i64 %i.jh ; 4 uses
   %scevgep1784 = getelementptr i8, ptr %i.il, i64 %i.jh ; 4 uses
@@ -227,16 +227,16 @@ bb.d:                                             ; preds = %.lr.ph1354, %.loope
   %i.ju = shufflevector <4 x ptr> %i.jt, <4 x ptr> poison, <4 x i32> zeroinitializer
   %i.jv = insertelement <4 x ptr> poison, ptr %scevgep1786, i64 0
   %i.jw = shufflevector <4 x ptr> %i.jv, <4 x ptr> poison, <4 x i32> zeroinitializer
-  %i.jx = insertelement <4 x ptr> %i.ja, ptr %scevgep1764, i64 3 ; 2 uses
+  %i.jx = insertelement <4 x ptr> %i.ja, ptr %scevgep1764, i64 3
   %i.jy = insertelement <2 x ptr> poison, ptr %scevgep1786, i64 0
   %i.jz = insertelement <2 x ptr> %i.jy, ptr %scevgep1784, i64 1
-  %9 = shufflevector <4 x ptr> %i.jx, <4 x ptr> poison, <2 x i32> <i32 poison, i32 3>
-  %i.ka = insertelement <2 x ptr> %9, ptr %scevgep1763, i64 0
-  %i.kb = insertelement <4 x ptr> %i.jd, ptr %scevgep1765, i64 3 ; 2 uses
+  %9 = insertelement <2 x ptr> poison, ptr %scevgep1763, i64 0
+  %i.ka = insertelement <2 x ptr> %9, ptr %scevgep1764, i64 1
+  %i.kb = insertelement <4 x ptr> %i.jd, ptr %scevgep1765, i64 3
   %i.kc = insertelement <4 x ptr> poison, ptr %scevgep1785, i64 0
   %i.kd = shufflevector <4 x ptr> %i.kc, <4 x ptr> poison, <4 x i32> zeroinitializer
-  %10 = shufflevector <4 x ptr> %i.kb, <4 x ptr> poison, <2 x i32> <i32 poison, i32 3>
-  %i.ke = insertelement <2 x ptr> %10, ptr %i.jj, i64 0
+  %10 = insertelement <2 x ptr> poison, ptr %i.jj, i64 0
+  %i.ke = insertelement <2 x ptr> %10, ptr %scevgep1765, i64 1
   %i.kf = insertelement <2 x ptr> poison, ptr %scevgep1785, i64 0
   %i.kg = insertelement <2 x ptr> %i.kf, ptr %scevgep1783, i64 1
   %bound01790 = icmp ult ptr %scevgep1786, %scevgep1783
@@ -639,7 +639,7 @@ bb.g:                                             ; preds = %bb.c, %_ZN5Eigen6nu
 bb.h:                                             ; preds = %.lr.ph, %_ZN5Eigen10MatrixBaseINS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit
   %.0112 = phi i64 [ %2, %.lr.ph ], [ %i.bq, %_ZN5Eigen10MatrixBaseINS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit ] ; 6 uses
   %.0107111 = phi double [ %i.ah, %.lr.ph ], [ %.1108, %_ZN5Eigen10MatrixBaseINS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit ] ; 7 uses
-  %.0109110 = phi double [ %i.an, %.lr.ph ], [ %13, %_ZN5Eigen10MatrixBaseINS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit ] ; 5 uses
+  %.0109110 = phi double [ %i.an, %.lr.ph ], [ %18, %_ZN5Eigen10MatrixBaseINS_3MapINS_6MatrixIdLin1ELin1ELi0ELin1ELin1EEELi0ENS_6StrideILi0ELi0EEEEEE15applyOnTheRightIdEEvllRKNS_14JacobiRotationIT_EE.exit ] ; 5 uses
   %i.aq = fcmp oeq double %.0109110, 0.000000e+00
   br i1 %i.aq, label %bb.i, label %bb.j
 
@@ -682,41 +682,47 @@ bb.l:                                             ; preds = %bb.j
 
 _ZN5Eigen14JacobiRotationIdE10makeGivensERKdS3_Pd.exit: ; preds = %bb.i, %bb.k, %bb.l
   %.sroa.8.0 = phi double [ %i.bj, %bb.l ], [ %i.as, %bb.i ], [ %i.bd, %bb.k ] ; 10 uses
-  %.sroa.0.0 = phi double [ %i.bl, %bb.l ], [ 0.000000e+00, %bb.i ], [ %i.bb, %bb.k ] ; 11 uses
+  %.sroa.0.0 = phi double [ %i.bl, %bb.l ], [ 0.000000e+00, %bb.i ], [ %i.bb, %bb.k ] ; 9 uses
   %i.bm = getelementptr inbounds [8 x i8], ptr %0, i64 %.0112 ; 2 uses
   %i.bn = getelementptr inbounds [8 x i8], ptr %1, i64 %.0112 ; 3 uses
   %i.bo = load double, ptr %i.bn, align 8, !tbaa !56 ; 4 uses
   %i.bp = fmul double %.sroa.0.0, %i.bo
   %i.bq = add nsw i64 %.0112, 1                   ; 5 uses
-  %i.br = getelementptr inbounds [8 x i8], ptr %0, i64 %i.bq
+  %i.br = getelementptr inbounds [8 x i8], ptr %0, i64 %i.bq ; 2 uses
   %i.bs = load <2 x double>, ptr %i.bm, align 8, !tbaa !56 ; 3 uses
   %i.bt = load double, ptr %i.br, align 8, !tbaa !56
   %i.bu = extractelement <2 x double> %i.bs, i64 0
+  %6 = tail call double @llvm.fmuladd.f64(double %.sroa.8.0, double %i.bu, double %i.bp)
   %i.bv = fmul double %.sroa.0.0, %i.bt
+  %7 = tail call double @llvm.fmuladd.f64(double %.sroa.8.0, double %i.bo, double %i.bv) ; 2 uses
   %i.bw = insertelement <2 x double> %i.bs, double %i.bo, i64 0
   %i.bx = fneg <2 x double> %i.bw
-  %i.by = insertelement <2 x double> poison, double %.sroa.8.0, i64 0 ; 2 uses
+  %i.by = insertelement <2 x double> poison, double %.sroa.8.0, i64 0
   %i.bz = shufflevector <2 x double> %i.by, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ca = fmul <2 x double> %i.bz, %i.bx
-  %i.cb = insertelement <2 x double> poison, double %.sroa.0.0, i64 0
+  %i.cb = insertelement <2 x double> poison, double %.sroa.0.0, i64 0 ; 2 uses
   %i.cc = shufflevector <2 x double> %i.cb, <2 x double> poison, <2 x i32> zeroinitializer
   %i.cd = insertelement <2 x double> %i.bs, double %i.bo, i64 1
   %i.ce = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.cc, <2 x double> %i.cd, <2 x double> %i.ca) ; 2 uses
-  %i.cf = tail call double @llvm.fmuladd.f64(double %.sroa.8.0, double %i.bu, double %i.bp) ; 2 uses
-  %6 = tail call double @llvm.fmuladd.f64(double %.sroa.8.0, double %i.bo, double %i.bv) ; 2 uses
-  %7 = insertelement <2 x double> %i.by, double %.sroa.0.0, i64 1 ; 2 uses
-  %8 = fneg <2 x double> %i.ce
-  %9 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %i.cg = insertelement <2 x double> %9, double %6, i64 1
-  %i.ch = fmul <2 x double> %7, %i.cg
-  %i.ci = shufflevector <2 x double> %7, <2 x double> poison, <2 x i32> <i32 1, i32 0>
-  %i.cj = insertelement <2 x double> %i.ce, double %i.cf, i64 1
-  %10 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.ci, <2 x double> %i.cj, <2 x double> %i.ch)
-  store <2 x double> %10, ptr %i.bm, align 8, !tbaa !56
-  %11 = fneg double %6
-  %12 = fmul double %.sroa.8.0, %11
-  %13 = tail call double @llvm.fmuladd.f64(double %.sroa.0.0, double %i.cf, double %12) ; 2 uses
-  store double %13, ptr %i.bn, align 8, !tbaa !56
+  %8 = extractelement <2 x double> %i.ce, i64 1
+  %9 = fneg double %8
+  %10 = fmul double %.sroa.8.0, %9
+  %11 = extractelement <2 x double> %i.ce, i64 0
+  %i.cf = tail call double @llvm.fmuladd.f64(double %.sroa.0.0, double %11, double %10)
+  store double %i.cf, ptr %i.bm, align 8, !tbaa !56
+  %12 = fneg double %7
+  %13 = insertelement <2 x double> %i.cb, double %.sroa.8.0, i64 1 ; 3 uses
+  %14 = insertelement <2 x double> poison, double %7, i64 0
+  %i.cg = insertelement <2 x double> %14, double %12, i64 1
+  %i.ch = fmul <2 x double> %13, %i.cg
+  %i.ci = shufflevector <2 x double> %i.ch, <2 x double> poison, <2 x i32> <i32 1, i32 0>
+  %i.cj = insertelement <2 x double> poison, double %6, i64 0
+  %15 = shufflevector <2 x double> %i.cj, <2 x double> poison, <2 x i32> zeroinitializer
+  %16 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %13, <2 x double> %15, <2 x double> %i.ci) ; 2 uses
+  %17 = extractelement <2 x double> %16, i64 1
+  store double %17, ptr %i.br, align 8, !tbaa !56
+  %18 = extractelement <2 x double> %16, i64 0    ; 2 uses
+  store double %18, ptr %i.bn, align 8, !tbaa !56
   %i.ck = icmp sgt i64 %.0112, %2
   br i1 %i.ck, label %bb.m, label %bb.n
 
@@ -797,9 +803,7 @@ middle.block:                                     ; preds = %vector.body
   %.01420.i.i.i.ph = phi ptr [ %i.da, %.lr.ph.i.i.preheader.i ], [ %i.de, %middle.block ]
   %.01519.i.i.i.ph = phi i64 [ 0, %.lr.ph.i.i.preheader.i ], [ %n.vec, %middle.block ]
   %i.dl = insertelement <2 x double> poison, double %i.cw, i64 0
-  %14 = insertelement <2 x double> %i.dl, double %.sroa.0.0, i64 1
-  %15 = insertelement <2 x double> poison, double %.sroa.0.0, i64 0
-  %i.dm = insertelement <2 x double> %15, double %.sroa.8.0, i64 1
+  %i.dm = insertelement <2 x double> %i.dl, double %.sroa.0.0, i64 1
   br label %.lr.ph.i.i.i
 
 .lr.ph.i.i.i:                                     ; preds = %.lr.ph.i.i.i.preheader, %.lr.ph.i.i.i
@@ -810,10 +814,10 @@ middle.block:                                     ; preds = %vector.body
   %i.do = load double, ptr %.01420.i.i.i, align 8, !tbaa !56
   %i.dp = insertelement <2 x double> poison, double %i.do, i64 0
   %i.dq = shufflevector <2 x double> %i.dp, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.dr = fmul <2 x double> %i.dq, %14
+  %i.dr = fmul <2 x double> %i.dq, %i.dm
   %i.ds = insertelement <2 x double> poison, double %i.dn, i64 0
   %i.dt = shufflevector <2 x double> %i.ds, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.du = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.dm, <2 x double> %i.dt, <2 x double> %i.dr) ; 2 uses
+  %i.du = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %13, <2 x double> %i.dt, <2 x double> %i.dr) ; 2 uses
   %i.dv = extractelement <2 x double> %i.du, i64 0
   store double %i.dv, ptr %.021.i.i.i, align 8, !tbaa !56
   %i.dw = extractelement <2 x double> %i.du, i64 1

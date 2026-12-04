@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %.lr.ph, %bb.q
   %i.ba = fmul float %i.az, 5.000000e-01          ; 2 uses
   %i.bb = fsub float %i.ao, %i.aw                 ; 3 uses
   %i.bc = extractelement <2 x float> %i.au, i64 0
-  %i.bd = fsub float %i.bc, %i.ay                 ; 3 uses
+  %i.bd = fsub float %i.bc, %i.ay                 ; 2 uses
   %i.be = extractelement <2 x float> %i.au, i64 1
   %i.bf = fsub float %i.be, %i.ba                 ; 3 uses
   %i.bg = load float, ptr %2, align 4, !tbaa !16
@@ -245,16 +245,24 @@ bb.f:                                             ; preds = %bb.e, %bb.d
   br i1 %or.cond.i, label %._crit_edge.i, label %_ZNK6btAABB11collide_rayERK9btVector3S2_.exit.thread
 
 ._crit_edge.i:                                    ; preds = %bb.f
-  %4 = load float, ptr %i.i, align 4, !tbaa !16   ; 3 uses
-  %5 = fneg float %i.bo
-  %6 = fmul float %i.by, %5
-  %7 = tail call float @llvm.fmuladd.f32(float %4, float %i.bv, float %6)
-  %i.cb = tail call noundef float @llvm.fabs.f32(float %7)
-  %8 = tail call noundef float @llvm.fabs.f32(float %i.by) ; 2 uses
-  %9 = tail call noundef float @llvm.fabs.f32(float %4) ; 2 uses
-  %10 = fmul float %i.bf, %9
-  %11 = tail call float @llvm.fmuladd.f32(float %i.bd, float %8, float %10)
-  %i.cc = fcmp ogt float %i.cb, %11
+  %4 = fneg float %i.bo
+  %5 = tail call noundef float @llvm.fabs.f32(float %i.by) ; 2 uses
+  %6 = load <2 x float>, ptr %i.i, align 4, !tbaa !16 ; 2 uses
+  %7 = extractelement <2 x float> %6, i64 0
+  %i.cb = tail call noundef float @llvm.fabs.f32(float %7) ; 2 uses
+  %8 = insertelement <2 x float> poison, float %i.by, i64 0
+  %9 = insertelement <2 x float> %8, float %i.bf, i64 1
+  %10 = insertelement <2 x float> poison, float %4, i64 0
+  %11 = insertelement <2 x float> %10, float %i.cb, i64 1
+  %12 = fmul <2 x float> %9, %11
+  %13 = insertelement <2 x float> %6, float %i.bd, i64 1 ; 2 uses
+  %14 = insertelement <2 x float> poison, float %i.bv, i64 0
+  %15 = insertelement <2 x float> %14, float %5, i64 1
+  %16 = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %13, <2 x float> %15, <2 x float> %12) ; 2 uses
+  %17 = extractelement <2 x float> %16, i64 0
+  %18 = tail call noundef float @llvm.fabs.f32(float %17)
+  %19 = extractelement <2 x float> %16, i64 1
+  %i.cc = fcmp ogt float %18, %19
   br i1 %i.cc, label %_ZNK6btAABB11collide_rayERK9btVector3S2_.exit.thread, label %bb.g
 
 bb.g:                                             ; preds = %._crit_edge.i
@@ -265,7 +273,7 @@ bb.g:                                             ; preds = %._crit_edge.i
   %i.ch = tail call noundef float @llvm.fabs.f32(float %i.cg)
   %i.ci = tail call noundef float @llvm.fabs.f32(float %i.cd) ; 2 uses
   %i.cj = fmul float %i.bf, %i.ci
-  %i.ck = tail call float @llvm.fmuladd.f32(float %i.bb, float %8, float %i.cj)
+  %i.ck = tail call float @llvm.fmuladd.f32(float %i.bb, float %5, float %i.cj)
   %i.cl = fcmp ogt float %i.ch, %i.ck
   br i1 %i.cl, label %_ZNK6btAABB11collide_rayERK9btVector3S2_.exit.thread, label %_ZNK6btAABB11collide_rayERK9btVector3S2_.exit
 
@@ -277,15 +285,13 @@ _ZNK6btAABB11collide_rayERK9btVector3S2_.exit.thread: ; preds = %bb.c, %bb.e, %b
 
 _ZNK6btAABB11collide_rayERK9btVector3S2_.exit:    ; preds = %bb.g
   %i.cp = fneg float %i.bh
-  %12 = insertelement <2 x float> poison, float %4, i64 0
-  %13 = insertelement <2 x float> %12, float %i.bd, i64 1
   %i.cq = insertelement <2 x float> poison, float %i.cp, i64 0
   %i.cr = insertelement <2 x float> %i.cq, float %i.ci, i64 1
   %i.cs = fmul <2 x float> %13, %i.cr
   %i.ct = insertelement <2 x float> poison, float %i.cd, i64 0
   %i.cu = insertelement <2 x float> %i.ct, float %i.bb, i64 1
   %i.cv = insertelement <2 x float> poison, float %i.bo, i64 0
-  %i.cw = insertelement <2 x float> %i.cv, float %9, i64 1
+  %i.cw = insertelement <2 x float> %i.cv, float %i.cb, i64 1
   %i.cx = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.cu, <2 x float> %i.cw, <2 x float> %i.cs) ; 2 uses
   %i.cy = extractelement <2 x float> %i.cx, i64 0
   %i.cz = tail call noundef float @llvm.fabs.f32(float %i.cy)

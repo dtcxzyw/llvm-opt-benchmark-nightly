@@ -205,7 +205,7 @@ _ZN10aiVector3tIfEdVEf.exit.i:                    ; preds = %bb.aa
   br label %_ZN10aiVector3tIfE9NormalizeEv.exit
 
 _ZN10aiVector3tIfE9NormalizeEv.exit:              ; preds = %bb.aa, %_ZN10aiVector3tIfEdVEf.exit.i
-  %.sroa.0128.2 = phi <2 x float> [ %.sroa.0128.0.lcssa, %bb.aa ], [ %i.ea, %_ZN10aiVector3tIfEdVEf.exit.i ] ; 2 uses
+  %.sroa.0128.2 = phi <2 x float> [ %.sroa.0128.0.lcssa, %bb.aa ], [ %i.ea, %_ZN10aiVector3tIfEdVEf.exit.i ] ; 4 uses
   %.sroa.22159.2 = phi float [ %.sroa.22159.0.lcssa, %bb.aa ], [ %i.eb, %_ZN10aiVector3tIfEdVEf.exit.i ] ; 4 uses
   %i.ec = fcmp oeq float %i.dr, 0.000000e+00
   br i1 %i.ec, label %_ZN10aiVector3tIfE9NormalizeEv.exit74, label %_ZN10aiVector3tIfEdVEf.exit.i72
@@ -222,8 +222,8 @@ _ZN10aiVector3tIfE9NormalizeEv.exit74:            ; preds = %_ZN10aiVector3tIfE9
   %.sroa.092.0.vec.extract101.pre-phi = phi float [ %.sroa.092.0.vec.extract95, %_ZN10aiVector3tIfE9NormalizeEv.exit ], [ %i.ee, %_ZN10aiVector3tIfEdVEf.exit.i72 ] ; 4 uses
   %.sroa.092.4.vec.extract116.pre-phi = phi float [ %.sroa.092.4.vec.extract110, %_ZN10aiVector3tIfE9NormalizeEv.exit ], [ %i.ef, %_ZN10aiVector3tIfEdVEf.exit.i72 ] ; 4 uses
   %.sroa.22.2 = phi float [ %.sroa.22.0.lcssa, %_ZN10aiVector3tIfE9NormalizeEv.exit ], [ %i.eg, %_ZN10aiVector3tIfEdVEf.exit.i72 ] ; 4 uses
-  %.sroa.0128.4.vec.extract152 = extractelement <2 x float> %.sroa.0128.2, i64 1 ; 4 uses
-  %.sroa.0128.0.vec.extract137 = extractelement <2 x float> %.sroa.0128.2, i64 0 ; 4 uses
+  %.sroa.0128.4.vec.extract152 = extractelement <2 x float> %.sroa.0128.2, i64 1 ; 3 uses
+  %.sroa.0128.0.vec.extract137 = extractelement <2 x float> %.sroa.0128.2, i64 0 ; 3 uses
   %i.eh = fmul float %.sroa.0128.4.vec.extract152, %.sroa.092.4.vec.extract116.pre-phi
   %i.ei = call float @llvm.fmuladd.f32(float %.sroa.092.0.vec.extract101.pre-phi, float %.sroa.0128.0.vec.extract137, float %i.eh)
   %i.ej = call noundef float @llvm.fmuladd.f32(float %.sroa.22.2, float %.sroa.22159.2, float %i.ei)
@@ -248,14 +248,19 @@ bb.ad:                                            ; preds = %_ZN10aiVector3tIfE9
   %i.ep = fneg float %.sroa.092.0.vec.extract101.pre-phi
   %i.eq = fmul float %.sroa.0128.4.vec.extract152, %i.ep
   %i.er = call float @llvm.fmuladd.f32(float %.sroa.0128.0.vec.extract137, float %.sroa.092.4.vec.extract116.pre-phi, float %i.eq)
-  %9 = fneg float %.sroa.22.2
-  %10 = fmul float %.sroa.0128.0.vec.extract137, %9
-  %11 = call float @llvm.fmuladd.f32(float %.sroa.22159.2, float %.sroa.092.0.vec.extract101.pre-phi, float %10)
-  %12 = fneg float %.sroa.092.4.vec.extract116.pre-phi
-  %13 = fmul float %.sroa.22159.2, %12
-  %14 = call float @llvm.fmuladd.f32(float %.sroa.0128.4.vec.extract152, float %.sroa.22.2, float %13)
-  %i.es = fmul float %.0.lcssa, %14
-  %i.et = fmul float %.0.lcssa, %11
+  %9 = insertelement <2 x float> poison, float %.sroa.22.2, i64 0
+  %10 = insertelement <2 x float> %9, float %.sroa.092.4.vec.extract116.pre-phi, i64 1
+  %11 = fneg <2 x float> %10
+  %12 = insertelement <2 x float> %.sroa.0128.2, float %.sroa.22159.2, i64 1
+  %13 = fmul <2 x float> %12, %11
+  %14 = insertelement <2 x float> %.sroa.0128.2, float %.sroa.22159.2, i64 0
+  %15 = insertelement <2 x float> poison, float %.sroa.092.0.vec.extract101.pre-phi, i64 0
+  %16 = insertelement <2 x float> %15, float %.sroa.22.2, i64 1
+  %17 = call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %14, <2 x float> %16, <2 x float> %13) ; 2 uses
+  %18 = extractelement <2 x float> %17, i64 1
+  %i.es = fmul float %.0.lcssa, %18
+  %19 = extractelement <2 x float> %17, i64 0
+  %i.et = fmul float %.0.lcssa, %19
   %i.eu = fmul float %.0.lcssa, %i.er
   %i.ev = fmul float %.0.lcssa, %.sroa.092.0.vec.extract101.pre-phi
   %i.ew = fmul float %.0.lcssa, %.sroa.092.4.vec.extract116.pre-phi
@@ -657,6 +662,9 @@ declare float @llvm.sqrt.f32(float) #18
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare i32 @llvm.umin.i32(i32, i32) #18
+
+; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare <2 x float> @llvm.fmuladd.v2f32(<2 x float>, <2 x float>, <2 x float>) #18
 
 attributes #0 = { mustprogress nofree norecurse nosync nounwind willreturn memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }

@@ -40,7 +40,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %bb.b
   %.0587 = phi ptr [ %0, %.lr.ph ], [ %i.qs, %bb.b ] ; 17 uses
   %.0579586 = phi ptr [ %1, %.lr.ph ], [ %i.qt, %bb.b ] ; 17 uses
-  %.0580585 = phi ptr [ %i.c, %.lr.ph ], [ %i.qu, %bb.b ] ; 16 uses
+  %.0580585 = phi ptr [ %i.c, %.lr.ph ], [ %i.qu, %bb.b ] ; 15 uses
   %.0581584 = phi ptr [ %3, %.lr.ph ], [ %i.qv, %bb.b ] ; 15 uses
   %.0582583 = phi i64 [ %4, %.lr.ph ], [ %i.qr, %bb.b ]
   %i.f = load double, ptr %.0587, align 8, !tbaa !13 ; 2 uses
@@ -443,22 +443,24 @@ begin_hunk_1_@hb_15:bb.a
   store double %i.qd, ptr %i.bh, align 8, !tbaa !13
   %i.qe = extractelement <2 x double> %i.qc, i64 1
   store double %i.qe, ptr %i.bf, align 8, !tbaa !13
-  %foldExtExtBinop600 = fadd <2 x double> %i.jm, %i.pl
-  %7 = extractelement <2 x double> %foldExtExtBinop600, i64 0 ; 2 uses
+  %7 = getelementptr inbounds nuw i8, ptr %.0580585, i64 112
+  %foldExtExtBinop600 = fadd <2 x double> %i.jm, %i.pl ; 2 uses
   %shift = shufflevector <2 x double> %i.pl, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop602 = fsub <2 x double> %shift, %i.kz
-  %i.qf = extractelement <2 x double> %foldExtExtBinop602, i64 0 ; 2 uses
-  %8 = getelementptr inbounds nuw i8, ptr %.0580585, i64 112
-  %9 = load double, ptr %8, align 8, !tbaa !13    ; 2 uses
-  %10 = getelementptr inbounds nuw i8, ptr %.0580585, i64 120
-  %11 = load double, ptr %10, align 8, !tbaa !13  ; 2 uses
-  %12 = fneg double %i.qf
-  %13 = fmul double %11, %12
-  %14 = tail call double @llvm.fmuladd.f64(double %9, double %7, double %13)
-  store double %14, ptr %i.cy, align 8, !tbaa !13
-  %15 = fmul double %7, %11
-  %16 = tail call double @llvm.fmuladd.f64(double %9, double %i.qf, double %15)
-  store double %16, ptr %i.ck, align 8, !tbaa !13
+  %foldExtExtBinop602 = fsub <2 x double> %shift, %i.kz ; 2 uses
+  %i.qf = extractelement <2 x double> %foldExtExtBinop602, i64 0
+  %8 = load <2 x double>, ptr %7, align 8, !tbaa !13 ; 2 uses
+  %9 = fneg double %i.qf
+  %10 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %11 = insertelement <2 x double> poison, double %9, i64 0
+  %12 = shufflevector <2 x double> %11, <2 x double> %foldExtExtBinop600, <2 x i32> <i32 0, i32 2>
+  %13 = fmul <2 x double> %10, %12
+  %14 = shufflevector <2 x double> %8, <2 x double> poison, <2 x i32> zeroinitializer
+  %15 = shufflevector <2 x double> %foldExtExtBinop600, <2 x double> %foldExtExtBinop602, <2 x i32> <i32 0, i32 2>
+  %16 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %14, <2 x double> %15, <2 x double> %13) ; 2 uses
+  %17 = extractelement <2 x double> %16, i64 0
+  store double %17, ptr %i.cy, align 8, !tbaa !13
+  %18 = extractelement <2 x double> %16, i64 1
+  store double %18, ptr %i.ck, align 8, !tbaa !13
   %i.qg = getelementptr inbounds nuw i8, ptr %.0580585, i64 160
   %i.qh = shufflevector <2 x double> %i.pf, <2 x double> %i.pe, <2 x i32> <i32 0, i32 3> ; 2 uses
   %i.qi = load <2 x double>, ptr %i.qg, align 8, !tbaa !13 ; 2 uses

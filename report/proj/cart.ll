@@ -166,18 +166,20 @@ bb.a:
   %i.al = shufflevector <2 x double> %i.ag, <2 x double> %i.ak, <2 x i32> <i32 0, i32 3>
   %i.am = fmul <2 x double> %i.al, %i.aj
   %i.an = insertelement <2 x double> %i.ac, double %sqrt71, i64 1
-  %i.ao = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.am, <2 x double> %i.ag, <2 x double> %i.an) ; 2 uses
-  %i.ap = extractelement <2 x double> %i.ao, i64 1 ; 5 uses
+  %i.ao = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.am, <2 x double> %i.ag, <2 x double> %i.an) ; 3 uses
+  %i.ap = extractelement <2 x double> %i.ao, i64 1 ; 4 uses
   %i.aq = fmul double %i.ap, %i.ap
-  %i.ar = extractelement <2 x double> %i.ao, i64 0 ; 4 uses
+  %i.ar = extractelement <2 x double> %i.ao, i64 0 ; 3 uses
   %i.as = tail call double @llvm.fmuladd.f64(double %i.ar, double %i.ar, double %i.aq) ; 2 uses
   %sqrt = tail call double @llvm.sqrt.f64(double %i.as)
-  %i.at = fcmp une double %i.as, 0.000000e+00     ; 2 uses
-  %i.au = fdiv double 1.000000e+00, %sqrt         ; 2 uses
-  %3 = fmul double %i.ap, %i.au
-  %4 = fmul double %i.ar, %i.au
-  %.059 = select i1 %i.at, double %3, double 1.000000e+00 ; 3 uses
-  %.0 = select i1 %i.at, double %4, double 0.000000e+00 ; 3 uses
+  %i.at = fcmp une double %i.as, 0.000000e+00
+  %i.au = fdiv double 1.000000e+00, %sqrt
+  %3 = insertelement <2 x double> poison, double %i.au, i64 0
+  %4 = shufflevector <2 x double> %3, <2 x double> poison, <2 x i32> zeroinitializer
+  %5 = fmul <2 x double> %i.ao, %4
+  %6 = insertelement <2 x i1> poison, i1 %i.at, i64 0
+  %7 = shufflevector <2 x i1> %6, <2 x i1> poison, <2 x i32> zeroinitializer
+  %8 = select <2 x i1> %7, <2 x double> %5, <2 x double> <double 0.000000e+00, double 1.000000e+00> ; 3 uses
   %i.av = fcmp ugt double %i.ap, 0.000000e+00
   %i.aw = getelementptr inbounds nuw i8, ptr %0, i64 8 ; 2 uses
   br i1 %i.av, label %bb.b, label %.thread
@@ -189,6 +191,7 @@ bb.a:
   %i.az = select i1 %i.ax, double 1.000000e+00, double -1.000000e+00
   %i.ba = tail call double @atan2(double noundef %i.g, double noundef %i.d) #8
   store double %i.ba, ptr %0, align 8, !tbaa !48
+  %9 = insertelement <2 x double> <double poison, double 0.000000e+00>, double %i.az, i64 0
   br label %bb.c
 
 bb.b:                                             ; preds = %bb.a
@@ -197,20 +200,22 @@ bb.b:                                             ; preds = %bb.a
   store double %i.bc, ptr %i.aw, align 8, !tbaa !44
   %i.bd = tail call double @atan2(double noundef %i.g, double noundef %i.d) #8
   store double %i.bd, ptr %0, align 8, !tbaa !48
-  %i.be = fcmp olt double %.059, f0x3EB0C6F7A0B5ED8D
+  %10 = extractelement <2 x double> %8, i64 1     ; 2 uses
+  %i.be = fcmp olt double %10, f0x3EB0C6F7A0B5ED8D
   br i1 %i.be, label %bb.c, label %bb.d
 
 bb.c:                                             ; preds = %.thread, %bb.b
-  %.169 = phi double [ %i.az, %.thread ], [ %.0, %bb.b ] ; 2 uses
-  %.16068 = phi double [ 0.000000e+00, %.thread ], [ %.059, %bb.b ] ; 2 uses
+  %11 = phi <2 x double> [ %9, %.thread ], [ %8, %bb.b ] ; 4 uses
   %i.bf = getelementptr inbounds nuw i8, ptr %2, i64 168
   %i.bg = load double, ptr %i.bf, align 8, !tbaa !45
-  %5 = fmul double %.16068, %.16068               ; 2 uses
-  %6 = fmul double %.169, %.169
+  %foldExtExtBinop = fmul <2 x double> %11, %11
+  %12 = extractelement <2 x double> %foldExtExtBinop, i64 1 ; 2 uses
+  %foldExtExtBinop76 = fmul <2 x double> %11, %11
+  %13 = extractelement <2 x double> %foldExtExtBinop76, i64 0
   %i.bh = fmul double %i.n, %i.n                  ; 2 uses
-  %i.bi = fmul double %i.bh, %6                   ; 2 uses
-  %i.bj = tail call double @llvm.fmuladd.f64(double %i.bh, double %i.bi, double %5)
-  %i.bk = fadd double %5, %i.bi
+  %i.bi = fmul double %i.bh, %13                  ; 2 uses
+  %i.bj = tail call double @llvm.fmuladd.f64(double %i.bh, double %i.bi, double %12)
+  %i.bk = fadd double %12, %i.bi
   %i.bl = fdiv double %i.bj, %i.bk
   %sqrt.i = tail call double @llvm.sqrt.f64(double %i.bl)
   %i.bm = fmul double %i.bg, %sqrt.i
@@ -225,9 +230,10 @@ bb.d:                                             ; preds = %bb.b
   br i1 %i.br, label %_ZL26normal_radius_of_curvatureddd.exit, label %bb.e
 
 bb.e:                                             ; preds = %bb.d
-  %i.bs = fneg double %.0
+  %14 = extractelement <2 x double> %8, i64 0     ; 2 uses
+  %i.bs = fneg double %14
   %i.bt = fmul double %i.s, %i.bs
-  %i.bu = tail call double @llvm.fmuladd.f64(double %i.bt, double %.0, double 1.000000e+00)
+  %i.bu = tail call double @llvm.fmuladd.f64(double %i.bt, double %14, double 1.000000e+00)
   %i.bv = tail call double @sqrt(double noundef %i.bu) #8
   %i.bw = fdiv double %i.bq, %i.bv
   br label %_ZL26normal_radius_of_curvatureddd.exit
@@ -235,7 +241,7 @@ bb.e:                                             ; preds = %bb.d
 _ZL26normal_radius_of_curvatureddd.exit:          ; preds = %bb.d, %bb.e
   %.0.i = phi double [ %i.bw, %bb.e ], [ %i.bq, %bb.d ]
   %i.bx = fmul double %sqrt71, %i.bq
-  %i.by = fdiv double %i.bx, %.059
+  %i.by = fdiv double %i.bx, %10
   %i.bz = fsub double %i.by, %.0.i
   br label %bb.f
 

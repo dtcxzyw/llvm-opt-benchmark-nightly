@@ -204,7 +204,6 @@ bb.a:
   %i.y = tail call double @sin(double noundef %i.h) #11 ; 5 uses
   %i.z = tail call double @cos(double noundef %i.h) #11 ; 4 uses
   %i.aa = fneg double %i.z
-  %3 = tail call double @llvm.fmuladd.f64(double %i.z, double f0x3C91A62633145C07, double %i.y)
   %i.ab = fmul double %i.i, 2.000000e+00
   %i.ac = fsub double %i.x, %i.t
   %i.ad = fmul double %i.z, 5.000000e-01
@@ -217,7 +216,11 @@ bb.a:
   %i.ah = load double, ptr %i.p, align 8, !tbaa !12
   %i.ai = load double, ptr %i.q, align 8, !tbaa !28
   %i.aj = load double, ptr %i.r, align 8, !tbaa !14 ; 2 uses
-  %4 = tail call double @llvm.fmuladd.f64(double %i.y, double f0x3C91A62633145C07, double %i.aa) ; 2 uses
+  %3 = insertelement <2 x double> poison, double %i.z, i64 0
+  %4 = insertelement <2 x double> %3, double %i.y, i64 1
+  %5 = insertelement <2 x double> poison, double %i.y, i64 0
+  %6 = insertelement <2 x double> %5, double %i.aa, i64 1
+  %7 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %4, <2 x double> splat (double f0x3C91A62633145C07), <2 x double> %6) ; 2 uses
   %i.ak = tail call double @llvm.fmuladd.f64(double %i.af, double f0x3C91A62633145C07, double %i.z)
   %i.al = fneg double %i.ak                       ; 2 uses
   %i.am = fmul double %i.i, %i.al
@@ -225,7 +228,8 @@ bb.a:
   %i.ao = tail call double @llvm.fmuladd.f64(double %i.af, double %i.af, double 1.000000e+00)
   %i.ap = fmul double %i.ao, 2.500000e-01
   %i.aq = fadd double %i.ap, %i.an
-  %i.ar = fmul double %i.af, %3
+  %8 = extractelement <2 x double> %7, i64 0
+  %i.ar = fmul double %i.af, %8
   %i.as = fmul double %i.ar, 5.000000e-01
   %i.at = fadd double %i.as, %i.aq
   %i.au = tail call double @sqrt(double noundef %i.at) #11 ; 3 uses
@@ -234,7 +238,8 @@ bb.a:
   %i.ax = fmul double %i.af, %i.t
   %i.ay = tail call double @llvm.fmuladd.f64(double %i.y, double %i.x, double %i.ax)
   %i.az = tail call double @llvm.fmuladd.f64(double %i.i, double %i.ay, double %i.aw)
-  %i.ba = fmul double %i.af, %4                   ; 2 uses
+  %9 = extractelement <2 x double> %7, i64 1      ; 2 uses
+  %i.ba = fmul double %i.af, %9                   ; 2 uses
   %i.bb = fmul double %i.ac, %i.ba
   %i.bc = fmul double %i.bb, 5.000000e-01
   %i.bd = fsub double %i.az, %i.bc
@@ -246,7 +251,7 @@ bb.a:
   %i.bj = fdiv double %i.bi, %i.au                ; 2 uses
   %i.bk = fneg double %i.bj                       ; 2 uses
   %i.bl = fmul double %i.af, %i.bk
-  %i.bm = fmul double %4, 5.000000e-01
+  %i.bm = fmul double %9, 5.000000e-01
   %i.bn = fadd double %i.i, %i.bm
   %i.bo = fmul double %i.bn, %i.bl
   %i.bp = fmul double %i.bo, 5.000000e-01

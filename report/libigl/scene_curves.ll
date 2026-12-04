@@ -205,7 +205,7 @@ bb.a:
 
 .lr.ph:                                           ; preds = %bb.a
   %i.s = getelementptr inbounds nuw i8, ptr %1, i64 12
-  %i.t = load float, ptr %i.s, align 4            ; 5 uses
+  %i.t = load float, ptr %i.s, align 4            ; 6 uses
   %i.u = getelementptr inbounds nuw i8, ptr %1, i64 8
   %i.v = load i32, ptr %i.u, align 8
   %i.w = getelementptr inbounds nuw i8, ptr %0, i64 88
@@ -214,10 +214,10 @@ bb.a:
   %i.z = insertelement <4 x i32> poison, i32 %i.l, i64 0
   %i.aa = shufflevector <4 x i32> %i.z, <4 x i32> poison, <4 x i32> zeroinitializer
   %.not = icmp eq ptr %i.f, null
-  %i.ab = fsub float 1.000000e+00, %i.t           ; 7 uses
-  %i.ac = insertelement <2 x float> poison, float %i.t, i64 0
-  %i.ad = shufflevector <2 x float> %i.ac, <2 x float> poison, <2 x i32> zeroinitializer ; 3 uses
-  %i.ae = insertelement <2 x float> %i.ad, float %i.ab, i64 1 ; 2 uses
+  %i.ab = fsub float 1.000000e+00, %i.t           ; 8 uses
+  %i.ac = insertelement <2 x float> poison, float %i.t, i64 0 ; 2 uses
+  %i.ad = shufflevector <2 x float> %i.ac, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.ae = insertelement <2 x float> %i.ac, float %i.ab, i64 1 ; 2 uses
   %i.af = fmul <2 x float> %i.ad, %i.ae           ; 4 uses
   %i.ag = shufflevector <2 x float> %i.ae, <2 x float> poison, <2 x i32> <i32 1, i32 1>
   %i.ah = insertelement <2 x float> %i.af, float %i.ab, i64 0
@@ -258,11 +258,12 @@ bb.a:
   %i.bo = insertelement <4 x float> %i.bn, float %i.ab, i64 1 ; 2 uses
   %i.bp = shufflevector <4 x float> %i.bo, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 1, i32 3>
   %i.bq = insertelement <4 x float> %i.bo, float -2.000000e+00, i64 2
-  %i.br = insertelement <4 x float> %i.bq, float %i.t, i64 0 ; 2 uses
+  %i.br = insertelement <4 x float> %i.bq, float %i.t, i64 0
   %i.bs = shufflevector <4 x float> %i.br, <4 x float> poison, <4 x i32> <i32 0, i32 1, i32 2, i32 0>
-  %2 = shufflevector <4 x float> %i.br, <4 x float> poison, <4 x i32> <i32 poison, i32 poison, i32 0, i32 1>
-  %i.bt = insertelement <4 x float> %2, float %i.bf, i64 0
-  %i.bu = insertelement <4 x float> %i.bt, float %i.be, i64 1
+  %2 = insertelement <4 x float> poison, float %i.bf, i64 0
+  %3 = insertelement <4 x float> %2, float %i.be, i64 1
+  %i.bt = insertelement <4 x float> %3, float %i.t, i64 2
+  %i.bu = insertelement <4 x float> %i.bt, float %i.ab, i64 3
   %i.bv = tail call <4 x float> @llvm.fmuladd.v4f32(<4 x float> %i.bp, <4 x float> %i.bs, <4 x float> %i.bu) ; 4 uses
   %i.bw = extractelement <4 x float> %i.bv, i64 0
   %i.bx = fmul float %i.bw, 5.000000e-01

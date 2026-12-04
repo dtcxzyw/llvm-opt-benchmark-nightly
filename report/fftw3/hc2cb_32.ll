@@ -200,7 +200,8 @@ begin_hunk_0_@hc2cb_32:bb.a
   %i.lp = fsub double %i.ln, %i.jp
   %i.lq = insertelement <2 x double> poison, double %i.lp, i64 0
   %i.lr = shufflevector <2 x double> %i.lq, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.ls = fadd double %i.lo, %i.jn
+  %i.ls = fadd double %i.lo, %i.jn                ; 2 uses
+  %9 = insertelement <2 x double> poison, double %i.ls, i64 0
   %i.lt = fadd double %i.ln, %i.jp
   %i.lu = insertelement <2 x double> %i.jl, double %i.jr, i64 0
   %i.lv = fmul <2 x double> %i.lu, splat (double f0x3FE6A09E667F3BCD) ; 3 uses
@@ -315,17 +316,18 @@ begin_hunk_0_@hc2cb_32:bb.a
   %i.pq = shufflevector <2 x double> %i.po, <2 x double> poison, <2 x i32> zeroinitializer
   %i.pr = insertelement <2 x double> poison, double %i.lt, i64 0
   %i.ps = shufflevector <2 x double> %i.pr, <2 x double> poison, <2 x i32> zeroinitializer
-  %i.pt = fsub double %i.lo, %i.jn
+  %i.pt = fsub double %i.lo, %i.jn                ; 2 uses
+  %10 = insertelement <2 x double> poison, double %i.pt, i64 0
   %i.pu = insertelement <2 x double> %i.mj, double %i.mh, i64 0
   %i.pv = insertelement <2 x double> %i.nk, double %i.mu, i64 0
   %i.pw = fsub <2 x double> %i.pu, %i.pv          ; 3 uses
   %i.px = insertelement <2 x double> %i.pw, double %i.nf, i64 1
   %i.py = fadd <2 x double> %i.px, %i.lv          ; 3 uses
   %i.pz = fneg <2 x double> %i.py                 ; 2 uses
-  %i.qa = insertelement <2 x double> %i.pz, double %i.ls, i64 1 ; 2 uses
+  %i.qa = insertelement <2 x double> %i.pz, double %i.ls, i64 1
   %i.qb = fmul <2 x double> %i.pp, %i.qa
-  %9 = shufflevector <2 x double> %i.qa, <2 x double> %i.py, <2 x i32> <i32 1, i32 2>
-  %i.qc = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.pq, <2 x double> %9, <2 x double> %i.qb) ; 2 uses
+  %11 = shufflevector <2 x double> %9, <2 x double> %i.py, <2 x i32> <i32 0, i32 2>
+  %i.qc = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.pq, <2 x double> %11, <2 x double> %i.qb) ; 2 uses
   %i.qd = extractelement <2 x double> %i.qc, i64 0
   store double %i.qd, ptr %i.cj, align 8, !tbaa !13
   %i.qe = extractelement <2 x double> %i.qc, i64 1
@@ -344,11 +346,11 @@ begin_hunk_0_@hc2cb_32:bb.a
   %i.qo = shufflevector <2 x double> %i.lv, <2 x double> %foldExtExtBinop1345, <2 x i32> <i32 0, i32 2>
   %i.qp = fsub <2 x double> %i.pw, %i.qo          ; 3 uses
   %i.qq = fneg <2 x double> %i.qp                 ; 2 uses
-  %i.qr = insertelement <2 x double> %i.qq, double %i.pt, i64 1 ; 2 uses
+  %i.qr = insertelement <2 x double> %i.qq, double %i.pt, i64 1
   %i.qs = fmul <2 x double> %i.qn, %i.qr
   %i.qt = shufflevector <2 x double> %i.qm, <2 x double> poison, <2 x i32> zeroinitializer
-  %10 = shufflevector <2 x double> %i.qr, <2 x double> %i.qp, <2 x i32> <i32 1, i32 2>
-  %i.qu = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.qt, <2 x double> %10, <2 x double> %i.qs) ; 2 uses
+  %12 = shufflevector <2 x double> %10, <2 x double> %i.qp, <2 x i32> <i32 0, i32 2>
+  %i.qu = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.qt, <2 x double> %12, <2 x double> %i.qs) ; 2 uses
   %i.qv = extractelement <2 x double> %i.qu, i64 0
   store double %i.qv, ptr %i.cb, align 8, !tbaa !13
   %i.qw = extractelement <2 x double> %i.qu, i64 1

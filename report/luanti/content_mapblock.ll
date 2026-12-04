@@ -205,7 +205,7 @@ bb.a:
   %14 = alloca %"class.core::vector3d", align 2   ; 6 uses
   %15 = alloca [4 x %"class.core::vector3d.0"], align 16 ; 10 uses
   %16 = alloca %"class.core::vector3d", align 2   ; 6 uses
-  %17 = alloca [4 x %"class.core::vector3d.0"], align 16 ; 14 uses
+  %17 = alloca [4 x %"class.core::vector3d.0"], align 16 ; 15 uses
   %18 = alloca %"class.core::vector3d", align 2   ; 6 uses
   %19 = alloca [4 x %"class.core::vector3d.0"], align 16 ; 11 uses
   %20 = alloca %"class.core::vector3d", align 2   ; 6 uses
@@ -447,17 +447,16 @@ bb.g:                                             ; preds = %bb.b
   %i.ej = load ptr, ptr %i.ei, align 8, !tbaa !58
   %i.ek = getelementptr inbounds nuw i8, ptr %i.ej, i64 136
   %i.el = load float, ptr %i.ek, align 8, !tbaa !118
+  %23 = fmul nsz float %i.el, 5.000000e+00        ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %17) #26
-  %23 = getelementptr inbounds nuw i8, ptr %17, i64 4
-  %24 = getelementptr inbounds nuw i8, ptr %17, i64 8
-  %25 = getelementptr inbounds nuw i8, ptr %17, i64 24
-  %i.em = getelementptr inbounds nuw i8, ptr %17, i64 36
-  %i.en = getelementptr inbounds nuw i8, ptr %17, i64 20
-  %i.eo = getelementptr inbounds nuw i8, ptr %17, i64 16
-  %26 = fmul nsz float %i.el, 5.000000e+00        ; 4 uses
-  %27 = fneg nsz float %26                        ; 2 uses
-  %28 = call nsz float @llvm.fmuladd.f32(float %26, float 2.000000e+00, float -5.000000e+00)
-  %i.ep = fpext nsz float %28 to double           ; 2 uses
+  %24 = fneg nsz float %23                        ; 2 uses
+  %25 = call nsz float @llvm.fmuladd.f32(float %23, float 2.000000e+00, float -5.000000e+00)
+  %i.em = getelementptr inbounds nuw i8, ptr %17, i64 4
+  %i.en = getelementptr inbounds nuw i8, ptr %17, i64 8
+  %i.eo = getelementptr inbounds nuw i8, ptr %17, i64 12
+  %26 = getelementptr inbounds nuw i8, ptr %17, i64 24
+  %27 = getelementptr inbounds nuw i8, ptr %17, i64 36
+  %i.ep = fpext nsz float %25 to double           ; 2 uses
   %i.eq = fmul nsz double %i.ep, f0x3FD5E3A8748A0BF7
   %i.er = fptrunc nsz double %i.eq to float
   %i.es = fmul nsz double %i.ep, f0x3FEE11F642522D1B
@@ -466,40 +465,43 @@ bb.g:                                             ; preds = %bb.b
   %i.ev = fpext nsz float %i.eu to double         ; 2 uses
   %i.ew = fmul nsz double %i.ev, -0.000000e+00    ; 2 uses
   %i.ex = fadd nsz float %i.er, 4.840000e+00      ; 2 uses
-  store float %i.ex, ptr %23, align 4, !tbaa !117
-  store float %i.ex, ptr %i.eo, align 16, !tbaa !117
+  store float %i.ex, ptr %i.em, align 4, !tbaa !117
+  %28 = getelementptr inbounds nuw i8, ptr %17, i64 20
+  %29 = getelementptr inbounds nuw i8, ptr %17, i64 16
+  store float %i.ex, ptr %29, align 16, !tbaa !117
   %i.ey = getelementptr inbounds nuw i8, ptr %17, i64 32
   %i.ez = getelementptr inbounds nuw i8, ptr %17, i64 28
-  store float %26, ptr %25, align 8, !tbaa !120
+  store float %23, ptr %26, align 8, !tbaa !120
   store float f0x40485046, ptr %i.ez, align 4, !tbaa !117
   %i.fa = getelementptr inbounds nuw i8, ptr %17, i64 44
   %i.fb = getelementptr inbounds nuw i8, ptr %17, i64 40
-  %i.fc = insertelement <2 x float> poison, float %27, i64 0
-  %i.fd = insertelement <2 x float> %i.fc, float %26, i64 1
+  %i.fc = insertelement <2 x float> poison, float %24, i64 0
+  %i.fd = insertelement <2 x float> %i.fc, float %23, i64 1
   %i.fe = fpext nsz <2 x float> %i.fd to <2 x double> ; 3 uses
   %i.ff = shufflevector <2 x double> %i.fe, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1>
   %i.fg = extractelement <2 x double> %i.fe, i64 0
   %i.fh = fadd nsz double %i.ew, %i.fg
   %i.fi = fptrunc nsz double %i.fh to float
+  %30 = insertelement <4 x double> <double poison, double poison, double f0x3F592E0000000000, double f0x3F592E0000000000>, double %i.ev, i64 0
+  %31 = shufflevector <4 x double> %30, <4 x double> poison, <4 x i32> <i32 0, i32 0, i32 2, i32 3>
+  %32 = call nsz <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.ff, <4 x double> zeroinitializer, <4 x double> %31) ; 3 uses
+  %33 = extractelement <4 x double> %32, i64 0
+  %34 = fptrunc nsz double %33 to float
   store float %i.fi, ptr %17, align 16, !tbaa !120
-  %29 = extractelement <2 x double> %i.fe, i64 1
-  %30 = fadd nsz double %i.ew, %29
-  %31 = insertelement <4 x double> <double poison, double poison, double f0x3F592E0000000000, double f0x3F592E0000000000>, double %i.ev, i64 0
-  %32 = shufflevector <4 x double> %31, <4 x double> poison, <4 x i32> <i32 0, i32 0, i32 2, i32 3>
-  %33 = call nsz <4 x double> @llvm.fmuladd.v4f64(<4 x double> %i.ff, <4 x double> zeroinitializer, <4 x double> %32) ; 3 uses
-  %34 = shufflevector <4 x double> %33, <4 x double> poison, <2 x i32> <i32 0, i32 poison>
-  %35 = insertelement <2 x double> %34, double %30, i64 1
-  %36 = fptrunc nsz <2 x double> %35 to <2 x float>
-  store <2 x float> %36, ptr %24, align 8, !tbaa !44
-  %i.fj = shufflevector <4 x double> %33, <4 x double> poison, <2 x i32> <i32 1, i32 3>
+  store float %34, ptr %i.en, align 8, !tbaa !45
+  %35 = extractelement <2 x double> %i.fe, i64 1
+  %36 = fadd nsz double %i.ew, %35
+  %37 = fptrunc nsz double %36 to float
+  store float %37, ptr %i.eo, align 4, !tbaa !120
+  %i.fj = shufflevector <4 x double> %32, <4 x double> poison, <2 x i32> <i32 1, i32 3>
   %i.fk = fptrunc nsz <2 x double> %i.fj to <2 x float> ; 2 uses
   %i.fl = extractelement <2 x float> %i.fk, i64 0
-  store float %i.fl, ptr %i.en, align 4, !tbaa !45
+  store float %i.fl, ptr %28, align 4, !tbaa !45
   %i.fm = extractelement <2 x float> %i.fk, i64 1
   store float %i.fm, ptr %i.ey, align 16, !tbaa !45
-  %i.fn = extractelement <4 x double> %33, i64 2
+  %i.fn = extractelement <4 x double> %32, i64 2
   %i.fo = fptrunc nsz double %i.fn to float
-  store float %27, ptr %i.em, align 4, !tbaa !120
+  store float %24, ptr %27, align 4, !tbaa !120
   store float %i.fo, ptr %i.fa, align 4, !tbaa !45
   store float f0x40485046, ptr %i.fb, align 8, !tbaa !117
   call void @llvm.lifetime.start.p0(ptr nonnull %18) #26

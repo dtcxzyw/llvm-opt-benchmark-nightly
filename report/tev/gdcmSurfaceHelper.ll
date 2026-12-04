@@ -182,7 +182,7 @@ define dso_local void @_ZN4gdcm13SurfaceHelper11XYZToCIELabERKNSt3__16vectorIfNS
 _ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit:
   %i.a = getelementptr inbounds nuw i8, ptr %0, i64 8
   %i.b = getelementptr inbounds nuw i8, ptr %0, i64 16
-  %i.c = tail call noalias noundef nonnull dereferenceable(12) ptr @_Znwm(i64 noundef 12) #5 ; 5 uses
+  %i.c = tail call noalias noundef nonnull dereferenceable(12) ptr @_Znwm(i64 noundef 12) #5 ; 6 uses
   store ptr %i.c, ptr %0, align 8, !tbaa !14
   %i.d = getelementptr inbounds nuw i8, ptr %i.c, i64 12 ; 2 uses
   store ptr %i.d, ptr %i.b, align 8, !tbaa !15
@@ -242,12 +242,13 @@ bb.i:                                             ; preds = %bb.h, %bb.g
   %i.z = tail call float @llvm.fmuladd.f32(float %.sroa.9.0, float 1.160000e+02, float -1.600000e+01)
   store float %i.z, ptr %i.c, align 4, !tbaa !17
   %i.aa = fsub float %.sroa.0.0, %.sroa.9.0
+  %2 = fmul float %i.aa, 5.000000e+02
   %i.ab = getelementptr inbounds nuw i8, ptr %i.c, i64 4
-  %2 = fsub float %.sroa.9.0, %.sroa.18.0
-  %3 = insertelement <2 x float> poison, float %i.aa, i64 0
-  %4 = insertelement <2 x float> %3, float %2, i64 1
-  %5 = fmul <2 x float> %4, <float 5.000000e+02, float 2.000000e+02>
-  store <2 x float> %5, ptr %i.ab, align 4, !tbaa !17
+  store float %2, ptr %i.ab, align 4, !tbaa !17
+  %3 = fsub float %.sroa.9.0, %.sroa.18.0
+  %4 = fmul float %3, 2.000000e+02
+  %5 = getelementptr inbounds nuw i8, ptr %i.c, i64 8
+  store float %4, ptr %5, align 4, !tbaa !17
   ret void
 }
 
@@ -270,13 +271,13 @@ _ZNSt3__16vectorIfNS_9allocatorIfEEEC2Em.exit:
   %i.j = getelementptr inbounds nuw i8, ptr %i.e, i64 8
   %i.k = load float, ptr %i.j, align 4, !tbaa !17
   %i.l = fneg float %i.k
-  %i.m = fdiv float %i.g, 1.160000e+02            ; 2 uses
+  %i.m = fdiv float %i.g, 1.160000e+02            ; 3 uses
   %i.n = insertelement <2 x float> <float poison, float -0.000000e+00>, float %i.i, i64 0
   %i.o = insertelement <2 x float> poison, float %i.m, i64 0
-  %i.p = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.p = shufflevector <2 x float> %i.o, <2 x float> poison, <2 x i32> zeroinitializer
   %i.q = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.n, <2 x float> <float 2.000000e-03, float 0.000000e+00>, <2 x float> %i.p) ; 2 uses
   %i.r = tail call float @llvm.fmuladd.f32(float %i.l, float 5.000000e-03, float %i.m) ; 4 uses
-  %2 = shufflevector <2 x float> %i.q, <2 x float> %i.p, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %2 = insertelement <2 x float> %i.q, float %i.m, i64 1 ; 3 uses
   %i.s = fmul <2 x float> %2, %2
   %i.t = fmul <2 x float> %i.q, %i.s              ; 2 uses
   %i.u = fmul float %i.r, %i.r

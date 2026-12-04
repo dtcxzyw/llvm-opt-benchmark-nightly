@@ -40,7 +40,7 @@ bb.a:
 bb.b:                                             ; preds = %.lr.ph, %bb.b
   %.0109 = phi ptr [ %0, %.lr.ph ], [ %i.az, %bb.b ] ; 6 uses
   %.0101108 = phi ptr [ %1, %.lr.ph ], [ %i.ba, %bb.b ] ; 6 uses
-  %.0102107 = phi ptr [ %i.c, %.lr.ph ], [ %i.bb, %bb.b ] ; 6 uses
+  %.0102107 = phi ptr [ %i.c, %.lr.ph ], [ %i.bb, %bb.b ] ; 4 uses
   %.0103106 = phi ptr [ %3, %.lr.ph ], [ %i.bc, %bb.b ] ; 4 uses
   %.0104105 = phi i64 [ %4, %.lr.ph ], [ %i.ay, %bb.b ]
   %i.f = load double, ptr %.0109, align 8, !tbaa !13 ; 2 uses
@@ -49,12 +49,10 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.i = getelementptr inbounds [8 x i8], ptr %.0101108, i64 %i.h ; 2 uses
   %i.j = load double, ptr %i.i, align 8, !tbaa !13 ; 2 uses
   %i.k = fadd double %i.f, %i.j                   ; 2 uses
-  %7 = fsub double %i.f, %i.j                     ; 2 uses
   %i.l = getelementptr inbounds [8 x i8], ptr %.0109, i64 %i.h ; 2 uses
   %i.m = load double, ptr %i.l, align 8, !tbaa !13 ; 2 uses
   %i.n = load double, ptr %.0101108, align 8, !tbaa !13 ; 2 uses
   %i.o = fadd double %i.m, %i.n                   ; 2 uses
-  %8 = fsub double %i.m, %i.n                     ; 2 uses
   %i.p = getelementptr inbounds nuw i8, ptr %.0103106, i64 24
   %i.q = load i64, ptr %i.p, align 8, !tbaa !11   ; 2 uses
   %i.r = getelementptr inbounds [8 x i8], ptr %.0101108, i64 %i.q ; 2 uses
@@ -64,13 +62,11 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.v = getelementptr inbounds [8 x i8], ptr %.0109, i64 %i.u ; 2 uses
   %i.w = load double, ptr %i.v, align 8, !tbaa !13 ; 2 uses
   %i.x = fsub double %i.s, %i.w                   ; 2 uses
-  %9 = fadd double %i.s, %i.w                     ; 2 uses
   %i.y = getelementptr inbounds [8 x i8], ptr %.0101108, i64 %i.u ; 2 uses
   %i.z = load double, ptr %i.y, align 8, !tbaa !13 ; 2 uses
   %i.aa = getelementptr inbounds [8 x i8], ptr %.0109, i64 %i.q ; 2 uses
   %i.ab = load double, ptr %i.aa, align 8, !tbaa !13 ; 2 uses
   %i.ac = fsub double %i.z, %i.ab                 ; 2 uses
-  %10 = fadd double %i.z, %i.ab                   ; 2 uses
   %i.ad = fadd double %i.k, %i.o
   store double %i.ad, ptr %.0109, align 8, !tbaa !13
   %i.ae = fadd double %i.x, %i.ac
@@ -91,31 +87,43 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   store double %i.ar, ptr %i.v, align 8, !tbaa !13
   %i.as = extractelement <2 x double> %i.aq, i64 1
   store double %i.as, ptr %i.y, align 8, !tbaa !13
-  %i.at = fsub double %7, %10                     ; 2 uses
-  %i.au = fadd double %8, %9                      ; 2 uses
-  %11 = load double, ptr %.0102107, align 8, !tbaa !13 ; 2 uses
-  %12 = getelementptr inbounds nuw i8, ptr %.0102107, i64 8
-  %13 = load double, ptr %12, align 8, !tbaa !13  ; 2 uses
-  %i.av = fneg double %i.au
-  %14 = fmul double %13, %i.av
-  %15 = tail call double @llvm.fmuladd.f64(double %11, double %i.at, double %14)
-  store double %15, ptr %i.l, align 8, !tbaa !13
-  %16 = fmul double %i.at, %13
-  %17 = tail call double @llvm.fmuladd.f64(double %11, double %i.au, double %16)
-  store double %17, ptr %i.i, align 8, !tbaa !13
-  %i.aw = fadd double %7, %10                     ; 2 uses
-  %i.ax = fsub double %9, %8                      ; 2 uses
-  %18 = getelementptr inbounds nuw i8, ptr %.0102107, i64 32
-  %19 = load double, ptr %18, align 8, !tbaa !13  ; 2 uses
-  %20 = getelementptr inbounds nuw i8, ptr %.0102107, i64 40
-  %21 = load double, ptr %20, align 8, !tbaa !13  ; 2 uses
-  %22 = fneg double %i.ax
-  %23 = fmul double %21, %22
-  %24 = tail call double @llvm.fmuladd.f64(double %19, double %i.aw, double %23)
-  store double %24, ptr %i.aa, align 8, !tbaa !13
-  %25 = fmul double %i.aw, %21
-  %26 = tail call double @llvm.fmuladd.f64(double %19, double %i.ax, double %25)
-  store double %26, ptr %i.r, align 8, !tbaa !13
+  %7 = load <2 x double>, ptr %.0102107, align 8, !tbaa !13 ; 2 uses
+  %8 = shufflevector <2 x double> %7, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %9 = shufflevector <2 x double> %7, <2 x double> poison, <2 x i32> zeroinitializer
+  %10 = getelementptr inbounds nuw i8, ptr %.0102107, i64 32
+  %11 = fsub double %i.f, %i.j                    ; 2 uses
+  %i.at = fsub double %i.m, %i.n                  ; 2 uses
+  %i.au = fadd double %i.s, %i.w                  ; 2 uses
+  %12 = fadd double %i.z, %i.ab                   ; 2 uses
+  %13 = fsub double %11, %12                      ; 2 uses
+  %14 = fadd double %i.at, %i.au                  ; 2 uses
+  %i.av = fneg double %14
+  %15 = insertelement <2 x double> poison, double %i.av, i64 0
+  %16 = insertelement <2 x double> %15, double %13, i64 1
+  %17 = fmul <2 x double> %8, %16
+  %18 = insertelement <2 x double> poison, double %13, i64 0
+  %19 = insertelement <2 x double> %18, double %14, i64 1
+  %20 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %9, <2 x double> %19, <2 x double> %17) ; 2 uses
+  %21 = extractelement <2 x double> %20, i64 0
+  store double %21, ptr %i.l, align 8, !tbaa !13
+  %22 = extractelement <2 x double> %20, i64 1
+  store double %22, ptr %i.i, align 8, !tbaa !13
+  %i.aw = fadd double %11, %12                    ; 2 uses
+  %i.ax = fsub double %i.au, %i.at                ; 2 uses
+  %23 = load <2 x double>, ptr %10, align 8, !tbaa !13 ; 2 uses
+  %24 = fneg double %i.ax
+  %25 = shufflevector <2 x double> %23, <2 x double> poison, <2 x i32> <i32 1, i32 1>
+  %26 = insertelement <2 x double> poison, double %24, i64 0
+  %27 = insertelement <2 x double> %26, double %i.aw, i64 1
+  %28 = fmul <2 x double> %25, %27
+  %29 = shufflevector <2 x double> %23, <2 x double> poison, <2 x i32> zeroinitializer
+  %30 = insertelement <2 x double> poison, double %i.aw, i64 0
+  %31 = insertelement <2 x double> %30, double %i.ax, i64 1
+  %32 = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %29, <2 x double> %31, <2 x double> %28) ; 2 uses
+  %33 = extractelement <2 x double> %32, i64 0
+  store double %33, ptr %i.aa, align 8, !tbaa !13
+  %34 = extractelement <2 x double> %32, i64 1
+  store double %34, ptr %i.r, align 8, !tbaa !13
   %i.ay = add nsw i64 %.0104105, 1                ; 2 uses
   %i.az = getelementptr inbounds [8 x i8], ptr %.0109, i64 %6
   %i.ba = getelementptr inbounds [8 x i8], ptr %.0101108, i64 %i.d
@@ -127,9 +135,6 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
 ._crit_edge:                                      ; preds = %bb.b, %bb.a
   ret void
 }
-
-; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
-declare double @llvm.fmuladd.f64(double, double, double) #3
 
 ; Function Attrs: nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
 declare <2 x double> @llvm.fmuladd.v2f64(<2 x double>, <2 x double>, <2 x double>) #3

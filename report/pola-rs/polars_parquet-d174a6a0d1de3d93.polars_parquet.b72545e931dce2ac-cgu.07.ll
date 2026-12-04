@@ -204,13 +204,13 @@ thread-pre-split439:                              ; preds = %bb.a
   br label %bb.l, !dbg !1183
 
 bb.l:                                             ; preds = %thread-pre-split439, %bb.c
-  %i.bd = phi i32 [ %.pr440, %thread-pre-split439 ], [ %i.ab, %bb.c ], !dbg !1182 ; 3 uses
+  %i.bd = phi i32 [ %.pr440, %thread-pre-split439 ], [ %i.ab, %bb.c ], !dbg !1182 ; 4 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1020), !dbg !1183
   tail call void @llvm.experimental.noalias.scope.decl(metadata !1021), !dbg !1183
   %i.be = load i32, ptr %i.e, align 4, !dbg !1184, !alias.scope !1020, !noundef !108 ; 2 uses
   %i.bf = zext i32 %i.be to i64, !dbg !1185       ; 4 uses
-  %i.bg = zext i32 %i.bd to i64, !dbg !1186       ; 4 uses
-  %i.bh = add nuw nsw i64 %i.bg, 1, !dbg !1186    ; 6 uses
+  %i.bg = zext i32 %i.bd to i64, !dbg !1186       ; 3 uses
+  %i.bh = add nuw nsw i64 %i.bg, 1, !dbg !1186    ; 5 uses
   %i.bi = icmp samesign uge i64 %i.bh, %i.bf, !dbg !1187
   %i.bj = icmp ult i32 %i.bd, 720
   %or.cond.i = and i1 %i.bj, %i.bi, !dbg !1187
@@ -421,6 +421,8 @@ _RNvNtCsjPfRcqrlXv6_19brotli_decompressor10bit_reader18BrotliSafeReadBits.exit.i
 .lr.ph52.preheader.i:                             ; preds = %._crit_edge43.i
   %i.eo = getelementptr i8, ptr %6, i64 %.idx.i, !dbg !1221
   %scevgep.i = getelementptr i8, ptr %i.eo, i64 258, !dbg !1221
+  %9 = add nuw nsw i32 %i.bd, 1, !dbg !1221
+  %10 = zext nneg i32 %9 to i64, !dbg !1221       ; 2 uses
   br label %.lr.ph52.i, !dbg !1221
 
 .lr.ph52.i:                                       ; preds = %._crit_edge48.i, %.lr.ph52.preheader.i
@@ -428,7 +430,7 @@ _RNvNtCsjPfRcqrlXv6_19brotli_decompressor10bit_reader18BrotliSafeReadBits.exit.i
   %.sroa.011.049.i = phi ptr [ %i.m, %.lr.ph52.preheader.i ], [ %i.ep, %._crit_edge48.i ] ; 2 uses
   %i.ep = getelementptr inbounds nuw i8, ptr %.sroa.011.049.i, i64 2, !dbg !1222 ; 2 uses
   %i.eq = add nuw nsw i64 %indvars.iv.i, 1, !dbg !1223 ; 2 uses
-  %exitcond.i = icmp eq i64 %indvars.iv.i, %i.bh, !dbg !1221
+  %exitcond.i = icmp eq i64 %indvars.iv.i, %10, !dbg !1221
   br i1 %exitcond.i, label %bb.ae, label %bb.ad, !dbg !1221, !prof !133
 
 bb.ad:                                            ; preds = %.lr.ph52.i
@@ -441,7 +443,7 @@ bb.ad:                                            ; preds = %.lr.ph52.i
   br label %bb.ag, !dbg !1225
 
 bb.ae:                                            ; preds = %.lr.ph52.i
-  %i.eu = add nuw nsw i64 %i.bg, 2, !dbg !1221
+  %i.eu = add nuw nsw i64 %10, 1, !dbg !1221
   tail call void @_RNvNtNtCscgRAwXFJnXP_4core5slice5index16slice_index_fail(i64 noundef %i.eu, i64 noundef %i.bh, i64 noundef 720, ptr noalias noundef readonly align 8 captures(address, read_provenance) dereferenceable(24) @75) #20, !dbg !1227, !noalias !1023
   unreachable, !dbg !1227
 

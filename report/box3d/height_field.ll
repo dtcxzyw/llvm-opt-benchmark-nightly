@@ -204,8 +204,8 @@ bb.s:                                             ; preds = %bb.r, %bb.q
   %i.lc = extractelement <2 x float> %i.ks, i64 0 ; 2 uses
   %i.ld = fcmp olt float %.sroa.06.0.vec.extract.i830, %i.lc
   %i.le = select i1 %i.ld, float %.sroa.06.0.vec.extract.i830, float %i.lc ; 2 uses
-  %.sroa.06.4.vec.extract.i833 = extractelement <2 x float> %.sroa.01011.0, i64 1 ; 3 uses
-  %i.lf = extractelement <2 x float> %i.ks, i64 1 ; 2 uses
+  %.sroa.06.4.vec.extract.i833 = extractelement <2 x float> %.sroa.01011.0, i64 1 ; 4 uses
+  %i.lf = extractelement <2 x float> %i.ks, i64 1 ; 3 uses
   %i.lg = fcmp olt float %.sroa.06.4.vec.extract.i833, %i.lf
   %i.lh = select i1 %i.lg, float %.sroa.06.4.vec.extract.i833, float %i.lf ; 2 uses
   %i.li = fcmp olt float %.sroa.16.0, %i.kp
@@ -344,50 +344,51 @@ bb.y:                                             ; preds = %b3Normalize.exit686
   br i1 %i.ot, label %bb.z, label %b3AABB_Overlaps.exit.thread
 
 bb.z:                                             ; preds = %bb.y
-  %i.ou = fsub <2 x float> %i.ks, %.sroa.01011.0  ; 3 uses
+  %i.ou = fsub <2 x float> %i.ks, %.sroa.01011.0  ; 2 uses
+  %9 = extractelement <2 x float> %i.ou, i64 0
+  %10 = fsub float %i.lf, %.sroa.06.4.vec.extract.i833 ; 2 uses
   %i.ov = fsub float %i.kp, %.sroa.16.0           ; 2 uses
   %i.ow = fsub <2 x float> %.sroa.01029.0, %.sroa.01011.0 ; 3 uses
-  %9 = shufflevector <2 x float> %i.ow, <2 x float> poison, <2 x i32> <i32 1, i32 0>
   %i.ox = fsub float %.sroa.15.01078, %.sroa.16.0 ; 2 uses
-  %i.oy = extractelement <2 x float> %i.ou, i64 1
-  %i.oz = fmul float %i.ox, %i.oy
-  %10 = extractelement <2 x float> %i.ow, i64 1
-  %11 = fmul float %i.ov, %10
+  %i.oy = extractelement <2 x float> %i.ow, i64 0
+  %i.oz = fmul float %i.ov, %i.oy
+  %11 = fmul float %i.ox, %9
   %12 = fsub float %i.oz, %11                     ; 3 uses
-  %13 = extractelement <2 x float> %i.ow, i64 0
-  %14 = fmul float %i.ov, %13
-  %15 = extractelement <2 x float> %i.ou, i64 0
-  %i.pa = fmul float %i.ox, %15
-  %16 = fsub float %14, %i.pa                     ; 3 uses
-  %17 = fmul <2 x float> %i.ou, %9                ; 2 uses
-  %shift1127 = shufflevector <2 x float> %17, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
-  %foldExtExtBinop1128 = fsub <2 x float> %17, %shift1127 ; 3 uses
-  %i.pb = insertelement <2 x float> poison, float %i.os, i64 0
-  %18 = shufflevector <2 x float> %i.pb, <2 x float> poison, <2 x i32> zeroinitializer
-  %19 = fmul <2 x float> %.sroa.01064.0.copyload, %18
-  %20 = fadd <2 x float> %i.ac, %19
-  %21 = fmul float %.sroa.81069.0.copyload, %i.os
-  %22 = fadd float %i.ad, %21
-  store <2 x float> %20, ptr %i.hi, align 4, !tbaa !21
-  store float %22, ptr %.sroa.255.0..sroa_idx, align 4, !tbaa !21
-  %23 = fmul float %12, %12
-  %24 = fmul float %16, %16
-  %i.pc = fadd float %23, %24
-  %foldExtExtBinop1130 = fmul <2 x float> %foldExtExtBinop1128, %foldExtExtBinop1128
-  %i.pd = extractelement <2 x float> %foldExtExtBinop1130, i64 0
+  %13 = insertelement <2 x float> poison, float %i.os, i64 0
+  %14 = shufflevector <2 x float> %13, <2 x float> poison, <2 x i32> zeroinitializer
+  %15 = fmul <2 x float> %.sroa.01064.0.copyload, %14
+  %16 = fadd <2 x float> %i.ac, %15
+  %i.pa = fmul float %.sroa.81069.0.copyload, %i.os
+  %17 = fadd float %i.ad, %i.pa
+  store <2 x float> %16, ptr %i.hi, align 4, !tbaa !21
+  store float %17, ptr %.sroa.255.0..sroa_idx, align 4, !tbaa !21
+  %18 = fmul float %12, %12
+  %i.pb = insertelement <2 x float> %i.ou, float %i.ox, i64 1
+  %19 = shufflevector <2 x float> %i.ow, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %20 = insertelement <2 x float> %19, float %10, i64 1
+  %21 = fmul <2 x float> %i.pb, %20
+  %22 = insertelement <2 x float> poison, float %10, i64 0
+  %23 = insertelement <2 x float> %22, float %i.ov, i64 1
+  %24 = fmul <2 x float> %23, %i.ow
+  %25 = fsub <2 x float> %21, %24                 ; 4 uses
+  %26 = fmul <2 x float> %25, %25                 ; 2 uses
+  %27 = extractelement <2 x float> %26, i64 1
+  %i.pc = fadd float %27, %18
+  %i.pd = extractelement <2 x float> %26, i64 0
   %i.pe = fadd float %i.pd, %i.pc                 ; 2 uses
   %i.pf = fcmp ogt float %i.pe, f0x057A0000
   br i1 %i.pf, label %bb.aa, label %b3Normalize.exit
 
 bb.aa:                                            ; preds = %bb.z
-  %25 = extractelement <2 x float> %foldExtExtBinop1128, i64 0
   %sqrt1101 = call float @llvm.sqrt.f32(float %i.pe)
   %i.pg = fdiv float 1.000000e+00, %sqrt1101      ; 3 uses
-  %i.ph = fmul float %12, %i.pg
+  %28 = extractelement <2 x float> %25, i64 1
+  %i.ph = fmul float %28, %i.pg
   %.sroa.018.0.vec.insert.i = insertelement <2 x float> poison, float %i.ph, i64 0
-  %i.pi = fmul float %16, %i.pg
+  %i.pi = fmul float %12, %i.pg
   %.sroa.018.4.vec.insert.i = insertelement <2 x float> %.sroa.018.0.vec.insert.i, float %i.pi, i64 1
-  %i.pj = fmul float %25, %i.pg
+  %29 = extractelement <2 x float> %25, i64 0
+  %i.pj = fmul float %29, %i.pg
   br label %b3Normalize.exit
 
 b3Normalize.exit:                                 ; preds = %bb.z, %bb.aa
@@ -790,19 +791,21 @@ bb.f:                                             ; preds = %bb.e
   %i.dl = uitofp nneg i32 %.0180297 to float
   %i.dm = add nuw nsw i32 %.0180297, 1
   %i.dn = uitofp nneg i32 %i.dm to float
-  %.sroa.047.0.copyload.i = load <2 x float>, ptr %i.ai, align 8, !tbaa !21 ; 3 uses
+  %.sroa.047.0.copyload.i = load <2 x float>, ptr %i.ai, align 8, !tbaa !21 ; 2 uses
   %.sroa.7.0.copyload.i = load float, ptr %.sroa.590.0..sroa_idx, align 8, !tbaa !21 ; 2 uses
-  %.sroa.06.0.vec.extract.i.i = extractelement <2 x float> %.sroa.047.0.copyload.i, i64 0
-  %.sroa.06.4.vec.extract.i.i = extractelement <2 x float> %.sroa.047.0.copyload.i, i64 1 ; 3 uses
-  %10 = insertelement <4 x float> poison, float %i.dl, i64 0
-  %11 = shufflevector <4 x float> %10, <4 x float> %i.dk, <2 x i32> <i32 0, i32 4>
-  %12 = fmul <2 x float> %.sroa.047.0.copyload.i, %11 ; 7 uses
+  %.sroa.06.0.vec.extract.i.i = extractelement <2 x float> %.sroa.047.0.copyload.i, i64 0 ; 2 uses
+  %.sroa.06.4.vec.extract.i.i = extractelement <2 x float> %.sroa.047.0.copyload.i, i64 1 ; 4 uses
+  %10 = fmul float %.sroa.06.0.vec.extract.i.i, %i.dl ; 2 uses
+  %.sroa.08.0.vec.insert.i.i = insertelement <2 x float> poison, float %10, i64 0 ; 2 uses
+  %11 = extractelement <4 x float> %i.dk, i64 0
+  %12 = fmul float %11, %.sroa.06.4.vec.extract.i.i ; 2 uses
+  %.sroa.08.4.vec.insert.i.i = insertelement <2 x float> %.sroa.08.0.vec.insert.i.i, float %12, i64 1 ; 4 uses
   %i.do = fmul float %.sroa.7.0.copyload.i, %i.bx ; 7 uses
   %i.dp = extractelement <4 x float> %i.dk, i64 1
   %i.dq = fmul float %i.dp, %.sroa.06.4.vec.extract.i.i
   %i.dr = extractelement <4 x float> %i.dk, i64 2
   %i.ds = fmul float %.sroa.06.4.vec.extract.i.i, %i.dr
-  %.sroa.08.4.vec.insert.i107.i = insertelement <2 x float> %12, float %i.ds, i64 1 ; 2 uses
+  %.sroa.08.4.vec.insert.i107.i = insertelement <2 x float> %.sroa.08.0.vec.insert.i.i, float %i.ds, i64 1 ; 2 uses
   %i.dt = fmul float %.sroa.06.0.vec.extract.i.i, %i.dn ; 3 uses
   %.sroa.08.0.vec.insert.i99.i = insertelement <2 x float> poison, float %i.dt, i64 0 ; 2 uses
   %.sroa.08.4.vec.insert.i101.i = insertelement <2 x float> %.sroa.08.0.vec.insert.i99.i, float %i.dq, i64 1 ; 2 uses
@@ -820,7 +823,7 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   %.sroa.0240.0 = phi <2 x float> [ %.sroa.08.4.vec.insert.i101.i, %bb.f ], [ %.sroa.08.4.vec.insert.i107.i, %bb.g ] ; 5 uses
   %.sroa.10.0 = phi float [ %i.du, %bb.f ], [ %i.do, %bb.g ] ; 5 uses
   %.sroa.0223.0 = phi <2 x float> [ %.sroa.08.4.vec.insert.i107.i, %bb.f ], [ %.sroa.08.4.vec.insert.i101.i, %bb.g ] ; 5 uses
-  %i.dx = bitcast <2 x float> %12 to double
+  %i.dx = bitcast <2 x float> %.sroa.08.4.vec.insert.i.i to double
   %i.dy = insertelement <2 x double> poison, double %i.dx, i64 0
   %i.dz = bitcast <2 x double> %i.dy to <4 x float>
   %i.ea = insertelement <4 x float> <float poison, float 0.000000e+00, float poison, float poison>, float %i.do, i64 0
@@ -844,28 +847,27 @@ bb.h:                                             ; preds = %bb.g, %bb.f
   br i1 %i.er, label %bb.i, label %.thread
 
 bb.i:                                             ; preds = %bb.h
-  %13 = extractelement <2 x float> %12, i64 1
-  %14 = fsub float %i.h, %13
+  %13 = fsub float %i.h, %12
+  %14 = fsub <2 x float> %.sroa.0223.0, %.sroa.08.4.vec.insert.i.i ; 3 uses
   %i.es = fsub float %.sroa.10.0, %i.do           ; 2 uses
-  %i.et = fsub <2 x float> %.sroa.0240.0, %12     ; 3 uses
+  %i.et = fsub <2 x float> %.sroa.0240.0, %.sroa.08.4.vec.insert.i.i ; 3 uses
   %i.eu = fsub float %.sroa.10246.0, %i.do        ; 2 uses
   %i.ev = extractelement <2 x float> %i.et, i64 0
   %i.ew = fmul float %i.es, %i.ev
-  %15 = fsub <2 x float> %.sroa.0223.0, %12       ; 3 uses
-  %i.ex = extractelement <2 x float> %15, i64 0
+  %i.ex = extractelement <2 x float> %14, i64 0
   %i.ey = fmul float %i.eu, %i.ex
   %i.ez = fsub float %i.ew, %i.ey
   %i.fa = shufflevector <2 x float> %i.et, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %i.fb = insertelement <2 x float> %i.fa, float %i.eu, i64 1
-  %i.fc = fmul <2 x float> %i.fb, %15
-  %i.fd = shufflevector <2 x float> %15, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
+  %i.fc = fmul <2 x float> %i.fb, %14
+  %i.fd = shufflevector <2 x float> %14, <2 x float> poison, <2 x i32> <i32 1, i32 poison>
   %i.fe = insertelement <2 x float> %i.fd, float %i.es, i64 1
   %i.ff = fmul <2 x float> %i.fe, %i.et
   %i.fg = fsub <2 x float> %i.fc, %i.ff
   %i.fh = insertelement <2 x float> poison, float %i.do, i64 0
-  %16 = shufflevector <2 x float> %i.fh, <2 x float> %12, <2 x i32> <i32 0, i32 2>
-  %i.fi = fsub <2 x float> %i.o, %16
-  %i.fj = fmul float %14, %i.ez
+  %15 = insertelement <2 x float> %i.fh, float %10, i64 1
+  %i.fi = fsub <2 x float> %i.o, %15
+  %i.fj = fmul float %13, %i.ez
   %i.fk = fmul <2 x float> %i.fi, %i.fg           ; 2 uses
   %i.fl = extractelement <2 x float> %i.fk, i64 1
   %i.fm = fadd float %i.fl, %i.fj
@@ -876,7 +878,7 @@ bb.i:                                             ; preds = %bb.h
 
 bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #14
-  store <2 x float> %12, ptr %6, align 16, !tbaa !21
+  store <2 x float> %.sroa.08.4.vec.insert.i.i, ptr %6, align 16, !tbaa !21
   store float %i.do, ptr %.sroa.6254.0..sroa_idx255, align 8, !tbaa !21
   store <2 x float> %.sroa.0223.0, ptr %i.bk, align 4, !tbaa !21
   store float %.sroa.10.0, ptr %.sroa.10.0..sroa_idx234, align 4, !tbaa !21

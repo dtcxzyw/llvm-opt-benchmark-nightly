@@ -205,8 +205,8 @@ _ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread842.i: ; preds = %._crit_edge104
   %i.wf = fcmp fast ogt <2 x float> %i.wc, %i.we  ; 2 uses
   %i.wg = extractelement <2 x i1> %i.wf, i64 0
   %i.wh = extractelement <2 x float> %i.wc, i64 0
-  %.1817844.i = select i1 %i.wg, float %i.vz, float %i.wh
-  %i.wi = insertelement <2 x float> %i.wc, float %.1817844.i, i64 0 ; 2 uses
+  %.1817844.i = select i1 %i.wg, float %i.vz, float %i.wh ; 2 uses
+  %i.wi = insertelement <2 x float> %i.wc, float %.1817844.i, i64 0
   %i.wj = extractelement <2 x i1> %i.wf, i64 1
   br i1 %i.wj, label %bb.bs, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i
 
@@ -251,14 +251,15 @@ bb.br:                                            ; preds = %bb.bq
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i
 
 bb.bs:                                            ; preds = %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread842.i
-  %i.xj = insertelement <2 x float> %i.wi, float %i.vz, i64 1
+  %8 = insertelement <2 x float> poison, float %.1817844.i, i64 0
+  %i.xj = insertelement <2 x float> %8, float %i.vz, i64 1
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i: ; preds = %bb.br, %bb.bq, %bb.bp
-  %.1817838.i = phi float [ %i.xi, %bb.br ], [ 0.000000e+00, %bb.bp ], [ %i.xb, %bb.bq ] ; 2 uses
+  %.1817838.i = phi float [ %i.xi, %bb.br ], [ 0.000000e+00, %bb.bp ], [ %i.xb, %bb.bq ] ; 3 uses
   %i.xk = extractelement <2 x float> %i.vn, i64 1 ; 4 uses
   %i.xl = fcmp fast olt float %i.xk, %i.xa
-  %i.xm = insertelement <2 x float> <float poison, float 0.000000e+00>, float %.1817838.i, i64 0 ; 2 uses
+  %i.xm = insertelement <2 x float> <float poison, float 0.000000e+00>, float %.1817838.i, i64 0
   br i1 %i.xl, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i, label %bb.bt
 
 bb.bt:                                            ; preds = %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i
@@ -272,7 +273,8 @@ bb.bu:                                            ; preds = %bb.bt
   %i.xr = fmul fast float %i.ww, %i.xk
   %i.xs = fadd fast float %i.xr, %i.wy
   %i.xt = fmul fast float %i.xs, %i.xk
-  %i.xu = insertelement <2 x float> %i.xm, float %i.xt, i64 1
+  %9 = insertelement <2 x float> poison, float %.1817838.i, i64 0
+  %i.xu = insertelement <2 x float> %9, float %i.xt, i64 1
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit542.i:      ; preds = %bb.bu, %bb.bt, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i, %bb.bs, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread854.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread851.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread842.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread848.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread845.i, %._crit_edge1040.i
@@ -675,8 +677,8 @@ _ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread850.i: ; preds = %._crit_edge104
   %i.ts = fcmp fast ogt <2 x float> %i.tp, %i.tr  ; 2 uses
   %i.tt = extractelement <2 x i1> %i.ts, i64 0
   %i.tu = extractelement <2 x float> %i.tp, i64 0
-  %.1825852.i = select i1 %i.tt, float %i.tm, float %i.tu
-  %i.tv = insertelement <2 x float> %i.tp, float %.1825852.i, i64 0 ; 2 uses
+  %.1825852.i = select i1 %i.tt, float %i.tm, float %i.tu ; 2 uses
+  %i.tv = insertelement <2 x float> %i.tp, float %.1825852.i, i64 0
   %i.tw = extractelement <2 x i1> %i.ts, i64 1
   br i1 %i.tw, label %bb.ap, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i
 
@@ -721,14 +723,15 @@ bb.ao:                                            ; preds = %bb.an
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i
 
 bb.ap:                                            ; preds = %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread850.i
-  %i.uw = insertelement <2 x float> %i.tv, float %i.tm, i64 1
+  %5 = insertelement <2 x float> poison, float %.1825852.i, i64 0
+  %i.uw = insertelement <2 x float> %5, float %i.tm, i64 1
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i: ; preds = %bb.ao, %bb.an, %bb.am
-  %.1825846.i = phi float [ %i.uv, %bb.ao ], [ 0.000000e+00, %bb.am ], [ %i.uo, %bb.an ] ; 2 uses
+  %.1825846.i = phi float [ %i.uv, %bb.ao ], [ 0.000000e+00, %bb.am ], [ %i.uo, %bb.an ] ; 3 uses
   %i.ux = extractelement <2 x float> %i.ta, i64 1 ; 4 uses
   %i.uy = fcmp fast olt float %i.ux, %i.un
-  %i.uz = insertelement <2 x float> <float poison, float 0.000000e+00>, float %.1825846.i, i64 0 ; 2 uses
+  %i.uz = insertelement <2 x float> <float poison, float 0.000000e+00>, float %.1825846.i, i64 0
   br i1 %i.uy, label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i, label %bb.aq
 
 bb.aq:                                            ; preds = %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i
@@ -742,7 +745,8 @@ bb.ar:                                            ; preds = %bb.aq
   %i.ve = fmul fast float %i.uj, %i.ux
   %i.vf = fadd fast float %i.ve, %i.ul
   %i.vg = fmul fast float %i.vf, %i.ux
-  %i.vh = insertelement <2 x float> %i.uz, float %i.vg, i64 1
+  %6 = insertelement <2 x float> poison, float %.1825846.i, i64 0
+  %i.vh = insertelement <2 x float> %6, float %i.vg, i64 1
   br label %_ZL13activation_ssfiRKN4ncnn3MatE.exit542.i
 
 _ZL13activation_ssfiRKN4ncnn3MatE.exit542.i:      ; preds = %bb.ar, %bb.aq, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread.i, %bb.ap, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread862.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread859.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread850.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread856.i, %_ZL13activation_ssfiRKN4ncnn3MatE.exit543.thread853.i, %._crit_edge1048.i

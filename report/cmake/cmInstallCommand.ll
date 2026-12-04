@@ -204,9 +204,11 @@ bb.sl:                                            ; preds = %_ZNSt7__cxx1112basi
   br label %bb.sm
 
 bb.sm:                                            ; preds = %bb.rs, %bb.ru, %bb.sl, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1090
-  %.sroa.01616.1 = phi ptr [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1090 ], [ %.sroa.01616.0, %bb.sl ], [ %.sroa.01616.0, %bb.ru ], [ %.sroa.01616.0, %bb.rs ] ; 4 uses
-  %.sroa.01610.1 = phi ptr [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1090 ], [ %.sroa.01610.0, %bb.sl ], [ null, %bb.ru ], [ null, %bb.rs ] ; 4 uses
+  %.sroa.01616.1 = phi ptr [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1090 ], [ %.sroa.01616.0, %bb.sl ], [ %.sroa.01616.0, %bb.ru ], [ %.sroa.01616.0, %bb.rs ] ; 5 uses
+  %.sroa.01610.1 = phi ptr [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1090 ], [ %.sroa.01610.0, %bb.sl ], [ null, %bb.ru ], [ null, %bb.rs ] ; 5 uses
   %.4410 = phi i8 [ 0, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1090 ], [ %spec.select664, %bb.sl ], [ %spec.select663, %bb.ru ], [ %spec.select663, %bb.rs ] ; 3 uses
+  %193 = insertelement <2 x ptr> poison, ptr %.sroa.01616.1, i64 0
+  %194 = insertelement <2 x ptr> %193, ptr %.sroa.01610.1, i64 1 ; 3 uses
   br i1 %.not503, label %bb.wj, label %bb.sn
 
 bb.sn:                                            ; preds = %bb.sm
@@ -609,9 +611,10 @@ bb.wi:                                            ; preds = %bb.wh, %bb.wg
   br label %_ZNSt10unique_ptrI18cmInstallGeneratorSt14default_deleteIS0_EED2Ev.exit1400
 
 bb.wj:                                            ; preds = %bb.pa, %bb.vz, %bb.wb, %bb.wd, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1260, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1219, %bb.uc, %bb.ts, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1192, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1162, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1181, %bb.qi, %bb.qh, %bb.qg, %bb.so, %bb.sn, %bb.sm
-  %.sroa.01616.2 = phi ptr [ null, %bb.pa ], [ null, %bb.qg ], [ null, %bb.qi ], [ null, %bb.qh ], [ %.sroa.01616.1, %bb.sm ], [ %.sroa.01616.1, %bb.so ], [ %.sroa.01616.1, %bb.sn ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1162 ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1181 ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1192 ], [ null, %bb.ts ], [ null, %bb.uc ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1219 ], [ null, %bb.wb ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1260 ], [ null, %bb.wd ], [ null, %bb.vz ] ; 22 uses
-  %.sroa.01610.2 = phi ptr [ null, %bb.pa ], [ null, %bb.qg ], [ null, %bb.qi ], [ null, %bb.qh ], [ %.sroa.01610.1, %bb.sm ], [ %.sroa.01610.1, %bb.so ], [ %.sroa.01610.1, %bb.sn ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1162 ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1181 ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1192 ], [ null, %bb.ts ], [ null, %bb.uc ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1219 ], [ null, %bb.wb ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1260 ], [ null, %bb.wd ], [ null, %bb.vz ] ; 24 uses
+  %.sroa.01616.2 = phi ptr [ null, %bb.pa ], [ null, %bb.qg ], [ null, %bb.qi ], [ null, %bb.qh ], [ %.sroa.01616.1, %bb.sm ], [ %.sroa.01616.1, %bb.so ], [ %.sroa.01616.1, %bb.sn ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1162 ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1181 ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1192 ], [ null, %bb.ts ], [ null, %bb.uc ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1219 ], [ null, %bb.wb ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1260 ], [ null, %bb.wd ], [ null, %bb.vz ] ; 21 uses
+  %.sroa.01610.2 = phi ptr [ null, %bb.pa ], [ null, %bb.qg ], [ null, %bb.qi ], [ null, %bb.qh ], [ %.sroa.01610.1, %bb.sm ], [ %.sroa.01610.1, %bb.so ], [ %.sroa.01610.1, %bb.sn ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1162 ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1181 ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1192 ], [ null, %bb.ts ], [ null, %bb.uc ], [ null, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1219 ], [ null, %bb.wb ], [ null, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1260 ], [ null, %bb.wd ], [ null, %bb.vz ] ; 23 uses
   %.8414 = phi i8 [ 0, %bb.pa ], [ %.1407, %bb.qg ], [ %.1407, %bb.qi ], [ %.1407, %bb.qh ], [ %.4410, %bb.sm ], [ %.4410, %bb.so ], [ %.4410, %bb.sn ], [ 0, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1162 ], [ %spec.select666, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1181 ], [ 0, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1192 ], [ 0, %bb.ts ], [ 0, %bb.uc ], [ 0, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1219 ], [ %.7413, %bb.wb ], [ 1, %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1260 ], [ %.7413, %bb.wd ], [ %.7413, %bb.vz ] ; 2 uses
+  %195 = phi <2 x ptr> [ splat (ptr null), %bb.pa ], [ splat (ptr null), %bb.qg ], [ splat (ptr null), %bb.qi ], [ splat (ptr null), %bb.qh ], [ %194, %bb.sm ], [ %194, %bb.so ], [ %194, %bb.sn ], [ splat (ptr null), %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1162 ], [ splat (ptr null), %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1181 ], [ splat (ptr null), %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1192 ], [ splat (ptr null), %bb.ts ], [ splat (ptr null), %bb.uc ], [ splat (ptr null), %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit1219 ], [ splat (ptr null), %bb.wb ], [ splat (ptr null), %_ZNSt10unique_ptrI24cmInstallTargetGeneratorSt14default_deleteIS0_EED2Ev.exit1260 ], [ splat (ptr null), %bb.wd ], [ splat (ptr null), %bb.vz ]
   %i.bee = invoke noundef zeroext i1 @_ZNK8cmTarget18IsFrameworkOnAppleEv(ptr noundef nonnull align 8 dereferenceable(8) %i.aqb)
           to label %bb.wk unwind label %bb.wl
 
@@ -1014,9 +1017,8 @@ bb.aau:                                           ; preds = %bb.aat
   %i.bof = load ptr, ptr %101, align 8
   %i.bog = load ptr, ptr %102, align 8
   %i.boh = load ptr, ptr %104, align 8
-  %193 = insertelement <8 x ptr> poison, ptr %.sroa.01616.2, i64 0
-  %194 = insertelement <8 x ptr> %193, ptr %.sroa.01610.2, i64 1
-  %i.boi = insertelement <8 x ptr> %194, ptr %i.bnz, i64 2
+  %196 = shufflevector <2 x ptr> %195, <2 x ptr> poison, <8 x i32> <i32 0, i32 1, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison, i32 poison>
+  %i.boi = insertelement <8 x ptr> %196, ptr %i.bnz, i64 2
   %i.boj = insertelement <8 x ptr> %i.boi, ptr %i.bof, i64 3
   %i.bok = insertelement <8 x ptr> %i.boj, ptr %.sroa.01605.5, i64 4
   %i.bol = insertelement <8 x ptr> %i.bok, ptr %i.bog, i64 5

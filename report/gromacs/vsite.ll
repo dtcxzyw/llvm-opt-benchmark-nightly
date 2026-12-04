@@ -205,7 +205,7 @@ bb.af:                                            ; preds = %bb.b
   %.not.i130.i = icmp eq ptr %6, null             ; 15 uses
   %i.ane = getelementptr inbounds nuw i8, ptr %.0.val, i64 264 ; 18 uses
   %i.anf = getelementptr inbounds nuw i8, ptr %.0.val, i64 268 ; 2 uses
-  %i.ang = getelementptr inbounds nuw i8, ptr %.0.val, i64 272 ; 16 uses
+  %i.ang = getelementptr inbounds nuw i8, ptr %.0.val, i64 272 ; 18 uses
   %.phi.trans.insert.i124.i = getelementptr inbounds nuw i8, ptr %i.z, i64 4
   %.phi.trans.insert191.i.i = getelementptr inbounds nuw i8, ptr %i.z, i64 8 ; 2 uses
   %.phi.trans.insert194.i.i = getelementptr inbounds nuw i8, ptr %i.aa, i64 4
@@ -608,74 +608,74 @@ _ZN3gmxL12pbc_rvec_subEPK5t_pbcPKfS4_Pf.exit52.i.i: ; preds = %bb.bi, %bb.bh
   %i.blg = sext i32 %i.bjt to i64                 ; 2 uses
   %i.blh = getelementptr inbounds [12 x i8], ptr %1, i64 %i.blg ; 2 uses
   %i.bli = getelementptr inbounds nuw i8, ptr %i.blh, i64 8
+  %10 = load float, ptr %i.bli, align 4, !tbaa !92 ; 5 uses
+  %11 = fmul float %i.bjr, %10                    ; 4 uses
   %i.blj = fneg float %i.bld
   %i.blk = extractelement <2 x float> %i.blf, i64 0 ; 2 uses
   %i.bll = fneg float %i.blk
   %i.blm = fneg float %i.blb
   %i.bln = fneg float %i.blc
-  %10 = getelementptr inbounds [12 x i8], ptr %1, i64 %i.bkc ; 3 uses
-  %11 = load float, ptr %10, align 4, !tbaa !92
-  %12 = getelementptr inbounds nuw i8, ptr %10, i64 4 ; 2 uses
-  %13 = load float, ptr %i.bli, align 4, !tbaa !92 ; 5 uses
-  %i.blo = fmul float %i.bjr, %13                 ; 4 uses
-  %14 = load <2 x float>, ptr %i.blh, align 4, !tbaa !92 ; 3 uses
-  %15 = extractelement <2 x float> %14, i64 0     ; 4 uses
-  %16 = fmul float %i.bjr, %15                    ; 4 uses
-  %17 = extractelement <2 x float> %14, i64 1     ; 4 uses
-  %18 = fmul float %i.bjr, %17                    ; 3 uses
+  %12 = load <2 x float>, ptr %i.blh, align 4, !tbaa !92 ; 3 uses
+  %13 = extractelement <2 x float> %12, i64 0     ; 4 uses
+  %14 = fmul float %i.bjr, %13                    ; 4 uses
+  %15 = extractelement <2 x float> %12, i64 1     ; 4 uses
+  %i.blo = fmul float %i.bjr, %15                 ; 3 uses
+  %16 = fneg float %i.blo                         ; 2 uses
+  %17 = getelementptr inbounds [12 x i8], ptr %1, i64 %i.bkc ; 3 uses
+  %18 = load float, ptr %17, align 4, !tbaa !92
+  %19 = getelementptr inbounds nuw i8, ptr %17, i64 4 ; 2 uses
   %i.blp = getelementptr inbounds [12 x i8], ptr %1, i64 %i.bka ; 3 uses
   %i.blq = getelementptr inbounds nuw i8, ptr %i.blp, i64 8 ; 2 uses
   %i.blr = getelementptr inbounds [12 x i8], ptr %1, i64 %i.ble ; 3 uses
   %i.bls = getelementptr inbounds nuw i8, ptr %i.blr, i64 8 ; 2 uses
-  %i.blt = fmul float %i.blc, %18
-  %i.blu = call float @llvm.fmuladd.f32(float %i.bjp, float %15, float %i.blt)
-  %i.blv = call float @llvm.fmuladd.f32(float %i.blm, float %i.blo, float %i.blu) ; 2 uses
-  %19 = fneg float %18                            ; 2 uses
-  %i.blw = fmul float %i.bld, %18
-  %i.blx = call float @llvm.fmuladd.f32(float %i.bll, float %16, float %i.blw)
-  %i.bly = call float @llvm.fmuladd.f32(float %i.aoc, float %13, float %i.blx) ; 3 uses
-  %i.blz = fmul float %i.bla, %19
-  %i.bma = call float @llvm.fmuladd.f32(float %i.blb, float %16, float %i.blz)
-  %i.bmb = call float @llvm.fmuladd.f32(float %i.bjp, float %13, float %i.bma) ; 3 uses
-  %i.bmc = fsub float %13, %i.bly
-  %i.bmd = fsub float %i.bmc, %i.bmb
-  %i.bme = load <2 x float>, ptr %12, align 4, !tbaa !92
-  %i.bmf = fmul float %i.bjp, %17
-  %i.bmg = call float @llvm.fmuladd.f32(float %i.bln, float %16, float %i.bmf)
-  %i.bmh = call float @llvm.fmuladd.f32(float %i.bla, float %i.blo, float %i.bmg) ; 2 uses
-  %i.bmi = fmul float %i.aoc, %17
-  %20 = extractelement <2 x float> %i.blf, i64 1  ; 2 uses
-  %i.bmj = call float @llvm.fmuladd.f32(float %20, float %16, float %i.bmi)
-  %i.bmk = call float @llvm.fmuladd.f32(float %i.blj, float %i.blo, float %i.bmj) ; 2 uses
-  %i.bml = fsub float %17, %i.bmk
-  %i.bmm = fsub float %i.bml, %i.bmh
+  %20 = fmul float %i.blc, %i.blo
+  %21 = call float @llvm.fmuladd.f32(float %i.bjp, float %13, float %20)
+  %22 = call float @llvm.fmuladd.f32(float %i.blm, float %11, float %21) ; 2 uses
+  %23 = extractelement <2 x float> %i.blf, i64 1  ; 2 uses
+  %i.blt = fmul float %23, %16
+  %i.blu = call float @llvm.fmuladd.f32(float %i.aoc, float %13, float %i.blt)
+  %i.blv = call float @llvm.fmuladd.f32(float %i.blk, float %11, float %i.blu) ; 2 uses
+  %24 = fsub float %13, %i.blv
+  %25 = fsub float %24, %22                       ; 2 uses
+  %26 = fadd float %18, %25
+  store float %26, ptr %17, align 4, !tbaa !92
+  %i.blw = fmul float %i.bld, %i.blo
+  %i.blx = call float @llvm.fmuladd.f32(float %i.bll, float %14, float %i.blw)
+  %i.bly = call float @llvm.fmuladd.f32(float %i.aoc, float %10, float %i.blx) ; 3 uses
+  %i.blz = fmul float %i.bla, %16
+  %i.bma = call float @llvm.fmuladd.f32(float %i.blb, float %14, float %i.blz)
+  %i.bmb = call float @llvm.fmuladd.f32(float %i.bjp, float %10, float %i.bma) ; 3 uses
+  %i.bmc = fsub float %10, %i.bly
+  %i.bmd = fsub float %i.bmc, %i.bmb              ; 2 uses
+  %i.bme = load <2 x float>, ptr %19, align 4, !tbaa !92
+  %i.bmf = fmul float %i.bjp, %15
+  %i.bmg = call float @llvm.fmuladd.f32(float %i.bln, float %14, float %i.bmf)
+  %i.bmh = call float @llvm.fmuladd.f32(float %i.bla, float %11, float %i.bmg) ; 2 uses
+  %i.bmi = fmul float %i.aoc, %15
+  %i.bmj = call float @llvm.fmuladd.f32(float %23, float %14, float %i.bmi)
+  %i.bmk = call float @llvm.fmuladd.f32(float %i.blj, float %11, float %i.bmj) ; 2 uses
+  %i.bml = fsub float %15, %i.bmk
+  %i.bmm = fsub float %i.bml, %i.bmh              ; 2 uses
   %i.bmn = insertelement <2 x float> poison, float %i.bmm, i64 0
-  %i.bmo = insertelement <2 x float> %i.bmn, float %i.bmd, i64 1 ; 2 uses
+  %i.bmo = insertelement <2 x float> %i.bmn, float %i.bmd, i64 1
   %i.bmp = fadd <2 x float> %i.bme, %i.bmo
-  store <2 x float> %i.bmp, ptr %12, align 4, !tbaa !92
+  store <2 x float> %i.bmp, ptr %19, align 4, !tbaa !92
   %i.bmq = load float, ptr %i.blq, align 4, !tbaa !92
   %i.bmr = fadd float %i.bly, %i.bmq
   store float %i.bmr, ptr %i.blq, align 4, !tbaa !92
   %i.bms = load float, ptr %i.bls, align 4, !tbaa !92
-  %21 = fadd float %i.bmb, %i.bms
-  %22 = fmul float %20, %19
-  %23 = call float @llvm.fmuladd.f32(float %i.aoc, float %15, float %22)
-  %24 = call float @llvm.fmuladd.f32(float %i.blk, float %i.blo, float %23) ; 2 uses
-  %25 = fsub float %15, %24
-  %26 = fsub float %25, %i.blv                    ; 2 uses
-  %i.bmt = fadd float %11, %26
-  store float %i.bmt, ptr %10, align 4, !tbaa !92
+  %i.bmt = fadd float %i.bmb, %i.bms
   %i.bmu = load <2 x float>, ptr %i.blp, align 4, !tbaa !92
-  %i.bmv = insertelement <2 x float> poison, float %24, i64 0
+  %i.bmv = insertelement <2 x float> poison, float %i.blv, i64 0
   %i.bmw = insertelement <2 x float> %i.bmv, float %i.bmk, i64 1 ; 2 uses
   %i.bmx = fadd <2 x float> %i.bmw, %i.bmu
   store <2 x float> %i.bmx, ptr %i.blp, align 4, !tbaa !92
   %i.bmy = load <2 x float>, ptr %i.blr, align 4, !tbaa !92
-  %i.bmz = insertelement <2 x float> poison, float %i.blv, i64 0
+  %i.bmz = insertelement <2 x float> poison, float %22, i64 0
   %i.bna = insertelement <2 x float> %i.bmz, float %i.bmh, i64 1 ; 2 uses
   %i.bnb = fadd <2 x float> %i.bna, %i.bmy
   store <2 x float> %i.bnb, ptr %i.blr, align 4, !tbaa !92
-  store float %21, ptr %i.bls, align 4, !tbaa !92
+  store float %i.bmt, ptr %i.bls, align 4, !tbaa !92
   br i1 %.not.i130.i, label %bb.bj, label %_ZN3gmxL12pbc_rvec_subEPK5t_pbcPKfS4_Pf.exit55.i.i
 
 _ZN3gmxL12pbc_rvec_subEPK5t_pbcPKfS4_Pf.exit55.i.i: ; preds = %_ZN3gmxL12pbc_rvec_subEPK5t_pbcPKfS4_Pf.exit52.i.i
@@ -697,17 +697,20 @@ bb.bk:                                            ; preds = %bb.bj
   %i.bni = getelementptr inbounds [12 x i8], ptr %.0.val, i64 %i.bnh ; 3 uses
   %i.bnj = getelementptr inbounds nuw i8, ptr %i.bni, i64 8 ; 2 uses
   %i.bnk = load float, ptr %i.bnj, align 4, !tbaa !92
-  %i.bnl = fsub float %i.bnk, %13
+  %i.bnl = fsub float %i.bnk, %10
   %i.bnm = load <2 x float>, ptr %i.bni, align 4, !tbaa !92
-  %i.bnn = fsub <2 x float> %i.bnm, %14
+  %i.bnn = fsub <2 x float> %i.bnm, %12
   store <2 x float> %i.bnn, ptr %i.bni, align 4, !tbaa !92
   store float %i.bnl, ptr %i.bnj, align 4, !tbaa !92
   %i.bno = load float, ptr %i.ane, align 4, !tbaa !92
-  %i.bnp = fadd float %26, %i.bno
-  store float %i.bnp, ptr %i.ane, align 4, !tbaa !92
-  %27 = load <2 x float>, ptr %i.anf, align 4, !tbaa !92
-  %28 = fadd <2 x float> %i.bmo, %27
-  store <2 x float> %28, ptr %i.anf, align 4, !tbaa !92
+  %27 = fadd float %25, %i.bno
+  store float %27, ptr %i.ane, align 4, !tbaa !92
+  %28 = load float, ptr %i.anf, align 4, !tbaa !92
+  %i.bnp = fadd float %i.bmm, %28
+  store float %i.bnp, ptr %i.anf, align 4, !tbaa !92
+  %29 = load float, ptr %i.ang, align 4, !tbaa !92
+  %30 = fadd float %i.bmd, %29
+  store float %30, ptr %i.ang, align 4, !tbaa !92
   %i.bnq = sext i32 %.0.i53.i.i to i64
   %i.bnr = getelementptr inbounds [12 x i8], ptr %.0.val, i64 %i.bnq ; 3 uses
   %i.bns = getelementptr inbounds nuw i8, ptr %i.bnr, i64 8 ; 2 uses

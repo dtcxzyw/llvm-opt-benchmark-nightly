@@ -205,7 +205,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %Classifier_destroy.exit.i, %.lr.ph.i
   %.03783.i = phi i64 [ 0, %.lr.ph.i ], [ %i.bx, %Classifier_destroy.exit.i ]
   %.06082.i = phi ptr [ %i.an, %.lr.ph.i ], [ %i.bo, %Classifier_destroy.exit.i ] ; 4 uses
-  %.06181.i = phi i64 [ %i.ap, %.lr.ph.i ], [ %i.bp, %Classifier_destroy.exit.i ] ; 2 uses
+  %.06181.i = phi i64 [ %i.ap, %.lr.ph.i ], [ %i.bp, %Classifier_destroy.exit.i ] ; 3 uses
   %i.as = load ptr, ptr %i.aq, align 8, !tbaa !31
   %i.at = icmp ult i64 %.06181.i, 4
   br i1 %i.at, label %DwaCompressor_readChannelRules.exit.thread, label %bb.k
@@ -213,13 +213,13 @@ bb.j:                                             ; preds = %Classifier_destroy.
 bb.k:                                             ; preds = %bb.j
   call void @llvm.lifetime.start.p0(ptr nonnull %i.b) #21
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(129) %i.b, i8 0, i64 129, i1 false)
-  %i.au = add i64 %.06181.i, -3                   ; 4 uses
+  %i.au = add i64 %.06181.i, -2                   ; 3 uses
   br label %bb.l
 
 bb.l:                                             ; preds = %bb.r, %bb.k
-  %.04560.i.i = phi i64 [ 0, %bb.k ], [ %i.bj, %bb.r ] ; 8 uses
-  %7 = icmp ugt i64 %.04560.i.i, %i.au
-  br i1 %7, label %.thread53.i.i, label %bb.m
+  %.04560.i.i = phi i64 [ 0, %bb.k ], [ %i.bj, %bb.r ] ; 7 uses
+  %exitcond.i.i = icmp eq i64 %.04560.i.i, %i.au
+  br i1 %exitcond.i.i, label %.thread53.i.i, label %bb.m
 
 bb.m:                                             ; preds = %bb.l
   %i.av = getelementptr inbounds nuw i8, ptr %.06082.i, i64 %.04560.i.i
@@ -230,9 +230,9 @@ bb.m:                                             ; preds = %bb.l
 bb.n:                                             ; preds = %bb.m
   %i.ay = getelementptr inbounds nuw i8, ptr %i.b, i64 %.04560.i.i
   store i8 %i.aw, ptr %i.ay, align 1, !tbaa !60
-  %i.az = add nuw nsw i64 %.04560.i.i, 1          ; 3 uses
-  %.not = icmp ult i64 %.04560.i.i, %i.au
-  br i1 %.not, label %bb.o, label %.thread53.i.i
+  %i.az = add nuw nsw i64 %.04560.i.i, 1          ; 4 uses
+  %exitcond.i.i.1 = icmp eq i64 %i.az, %i.au
+  br i1 %exitcond.i.i.1, label %.thread53.i.i, label %bb.o
 
 bb.o:                                             ; preds = %bb.n
   %i.ba = getelementptr inbounds nuw i8, ptr %.06082.i, i64 %i.az
@@ -244,8 +244,8 @@ bb.p:                                             ; preds = %bb.o
   %i.bd = getelementptr inbounds nuw i8, ptr %i.b, i64 %i.az
   store i8 %i.bb, ptr %i.bd, align 1, !tbaa !60
   %i.be = add nuw nsw i64 %.04560.i.i, 2          ; 4 uses
-  %8 = icmp ugt i64 %i.be, %i.au
-  br i1 %8, label %.thread53.i.i, label %bb.q
+  %exitcond.i.i.2 = icmp eq i64 %i.be, %i.au
+  br i1 %exitcond.i.i.2, label %.thread53.i.i, label %bb.q
 
 bb.q:                                             ; preds = %bb.p
   %i.bf = getelementptr inbounds nuw i8, ptr %.06082.i, i64 %i.be
@@ -278,7 +278,8 @@ bb.s:                                             ; preds = %.thread.i.i
   %i.bm = getelementptr inbounds nuw i8, ptr %.06082.i, i64 %i.bk ; 3 uses
   %i.bn = load i8, ptr %i.bm, align 1, !tbaa !60  ; 2 uses
   %i.bo = getelementptr inbounds nuw i8, ptr %i.bm, i64 2
-  %i.bp = sub i64 %i.au, %.04560.i.i.lcssa781     ; 2 uses
+  %.neg = add i64 %.06181.i, -3
+  %i.bp = sub i64 %.neg, %.04560.i.i.lcssa781     ; 2 uses
   %i.bq = icmp ugt i8 %i.bn, 63
   br i1 %i.bq, label %Classifier_destroy.exit.i, label %bb.t
 
@@ -325,7 +326,7 @@ bb.u:                                             ; preds = %._crit_edge.thread.
 
 .lr.ph91.i:                                       ; preds = %bb.u, %Classifier_read.exit51.i
   %.089.i = phi i64 [ %i.dz, %Classifier_read.exit51.i ], [ 0, %bb.u ] ; 2 uses
-  %.16287.i = phi i64 [ %.3.i, %Classifier_read.exit51.i ], [ %i.ap, %bb.u ] ; 4 uses
+  %.16287.i = phi i64 [ %.3.i, %Classifier_read.exit51.i ], [ %i.ap, %bb.u ] ; 5 uses
   %.06486.i = phi ptr [ %.165.i, %Classifier_read.exit51.i ], [ %i.an, %bb.u ] ; 6 uses
   %i.ch = load ptr, ptr %i.cc, align 8, !tbaa !31
   %i.ci = load ptr, ptr %i.cg, align 8, !tbaa !51
@@ -336,13 +337,13 @@ bb.u:                                             ; preds = %._crit_edge.thread.
 bb.v:                                             ; preds = %.lr.ph91.i
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a) #21
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 16 dereferenceable(129) %i.a, i8 0, i64 129, i1 false)
-  %i.cl = add i64 %.16287.i, -3                   ; 4 uses
+  %i.cl = add i64 %.16287.i, -2                   ; 3 uses
   br label %bb.w
 
 bb.w:                                             ; preds = %bb.ac, %bb.v
-  %.04560.i44.i = phi i64 [ 0, %bb.v ], [ %i.da, %bb.ac ] ; 8 uses
-  %9 = icmp ugt i64 %.04560.i44.i, %i.cl
-  br i1 %9, label %.thread53.i46.i, label %bb.x
+  %.04560.i44.i = phi i64 [ 0, %bb.v ], [ %i.da, %bb.ac ] ; 7 uses
+  %exitcond.i45.i = icmp eq i64 %.04560.i44.i, %i.cl
+  br i1 %exitcond.i45.i, label %.thread53.i46.i, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
   %i.cm = getelementptr inbounds nuw i8, ptr %.06486.i, i64 %.04560.i44.i
@@ -353,9 +354,9 @@ bb.x:                                             ; preds = %bb.w
 bb.y:                                             ; preds = %bb.x
   %i.cp = getelementptr inbounds nuw i8, ptr %i.a, i64 %.04560.i44.i
   store i8 %i.cn, ptr %i.cp, align 1, !tbaa !60
-  %i.cq = add nuw nsw i64 %.04560.i44.i, 1        ; 3 uses
-  %.not793 = icmp ult i64 %.04560.i44.i, %i.cl
-  br i1 %.not793, label %bb.z, label %.thread53.i46.i
+  %i.cq = add nuw nsw i64 %.04560.i44.i, 1        ; 4 uses
+  %exitcond.i45.i.1 = icmp eq i64 %i.cq, %i.cl
+  br i1 %exitcond.i45.i.1, label %.thread53.i46.i, label %bb.z
 
 bb.z:                                             ; preds = %bb.y
   %i.cr = getelementptr inbounds nuw i8, ptr %.06486.i, i64 %i.cq
@@ -367,8 +368,8 @@ bb.aa:                                            ; preds = %bb.z
   %i.cu = getelementptr inbounds nuw i8, ptr %i.a, i64 %i.cq
   store i8 %i.cs, ptr %i.cu, align 1, !tbaa !60
   %i.cv = add nuw nsw i64 %.04560.i44.i, 2        ; 4 uses
-  %10 = icmp ugt i64 %i.cv, %i.cl
-  br i1 %10, label %.thread53.i46.i, label %bb.ab
+  %exitcond.i45.i.2 = icmp eq i64 %i.cv, %i.cl
+  br i1 %exitcond.i45.i.2, label %.thread53.i46.i, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
   %i.cw = getelementptr inbounds nuw i8, ptr %.06486.i, i64 %i.cv
@@ -405,7 +406,8 @@ bb.ad:                                            ; preds = %.thread.i49.i
   %i.dg = getelementptr inbounds nuw i8, ptr %i.de, i64 1
   %i.dh = load i8, ptr %i.dg, align 1, !tbaa !60  ; 2 uses
   %i.di = getelementptr inbounds nuw i8, ptr %i.de, i64 2 ; 4 uses
-  %i.dj = sub i64 %i.cl, %.04560.i44.i.lcssa778   ; 4 uses
+  %.neg561 = add i64 %.16287.i, -3
+  %i.dj = sub i64 %.neg561, %.04560.i44.i.lcssa778 ; 4 uses
   %i.dk = zext i8 %i.df to i32                    ; 2 uses
   %i.dl = lshr i32 %i.dk, 4
   %i.dm = add nsw i32 %i.dl, -1

@@ -205,28 +205,33 @@ vec.epilog.scalar.ph872:                          ; preds = %vec.epilog.scalar.p
   br label %._crit_edge220
 
 ._crit_edge220:                                   ; preds = %._crit_edge220.loopexit, %.preheader194
-  %.0126.lcssa = phi double [ 0.000000e+00, %.preheader194 ], [ %i.bsu, %._crit_edge220.loopexit ] ; 3 uses
+  %.0126.lcssa = phi double [ 0.000000e+00, %.preheader194 ], [ %i.bsu, %._crit_edge220.loopexit ] ; 2 uses
   %i.bsv = sitofp i32 %i.h to double
-  %7 = fdiv double %i.bsv, %.0126.lcssa
-  %8 = fptrunc double %7 to float                 ; 2 uses
-  %9 = getelementptr inbounds nuw i8, ptr %4, i64 80 ; 2 uses
-  %10 = load float, ptr %9, align 8, !tbaa !50    ; 2 uses
-  %11 = fpext float %10 to double
-  %12 = fadd nnan double %.0126.lcssa, -1.000010e+00
-  %13 = fdiv double %.0126.lcssa, %12
-  %i.bsw = fpext float %8 to double
-  %i.bsx = fmul double %13, %i.bsw
-  %i.bsy = fcmp ult double %i.bsx, %11
+  %7 = getelementptr inbounds nuw i8, ptr %4, i64 80 ; 2 uses
+  %8 = load float, ptr %7, align 8, !tbaa !50     ; 2 uses
+  %9 = fpext float %8 to double
+  %10 = insertelement <2 x double> poison, double %.0126.lcssa, i64 0
+  %11 = shufflevector <2 x double> %10, <2 x double> poison, <2 x i32> zeroinitializer
+  %12 = fadd <2 x double> %11, <double -0.000000e+00, double -1.000010e+00>
+  %13 = insertelement <2 x double> poison, double %i.bsv, i64 0
+  %14 = insertelement <2 x double> %13, double %.0126.lcssa, i64 1
+  %15 = fdiv <2 x double> %14, %12                ; 2 uses
+  %16 = extractelement <2 x double> %15, i64 0
+  %17 = fptrunc double %16 to float               ; 2 uses
+  %i.bsw = fpext float %17 to double
+  %18 = extractelement <2 x double> %15, i64 1
+  %i.bsx = fmul double %18, %i.bsw
+  %i.bsy = fcmp ult double %i.bsx, %9
   br i1 %i.bsy, label %.critedge, label %bb.dc
 
 bb.dc:                                            ; preds = %._crit_edge220
   %i.bsz = getelementptr inbounds nuw i8, ptr %i.b, i64 84
   %i.bta = load float, ptr %i.bsz, align 4, !tbaa !34
-  %i.btb = fcmp olt float %10, %i.bta
+  %i.btb = fcmp olt float %8, %i.bta
   br i1 %i.btb, label %bb.dd, label %.critedge
 
 bb.dd:                                            ; preds = %bb.dc
-  store float %8, ptr %9, align 8, !tbaa !50
+  store float %17, ptr %7, align 8, !tbaa !50
   br label %bb.dg
 
 .critedge:                                        ; preds = %bb.db, %._crit_edge220, %bb.dc

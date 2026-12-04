@@ -202,11 +202,12 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.threa
   %i.qd = call i32 @llvm.umax.i32(i32 %i.qb, i32 %i.qc)
   store i32 %i.qd, ptr %i.dy, align 8, !tbaa !45
   %i.qe = load <4 x i32>, ptr %i.fu, align 4
-  %24 = load <4 x i32>, ptr %i.fv, align 4        ; 2 uses
+  %24 = load <2 x i32>, ptr %i.fv, align 4, !tbaa !19
   %i.qf = load <4 x i32>, ptr %i.dz, align 4, !tbaa !19
-  %25 = shufflevector <4 x i32> %24, <4 x i32> <i32 0, i32 0, i32 poison, i32 0>, <4 x i32> <i32 4, i32 5, i32 0, i32 7>
-  %i.qg = call <4 x i32> @llvm.umax.v4i32(<4 x i32> %i.qf, <4 x i32> %25)
-  %i.qh = shufflevector <4 x i32> %24, <4 x i32> <i32 poison, i32 poison, i32 0, i32 poison>, <4 x i32> <i32 poison, i32 poison, i32 6, i32 1>
+  %25 = shufflevector <2 x i32> %24, <2 x i32> poison, <4 x i32> <i32 0, i32 1, i32 0, i32 1> ; 2 uses
+  %26 = shufflevector <4 x i32> %25, <4 x i32> <i32 0, i32 0, i32 poison, i32 0>, <4 x i32> <i32 4, i32 5, i32 2, i32 7>
+  %i.qg = call <4 x i32> @llvm.umax.v4i32(<4 x i32> %i.qf, <4 x i32> %26)
+  %i.qh = shufflevector <4 x i32> %25, <4 x i32> <i32 poison, i32 poison, i32 0, i32 poison>, <4 x i32> <i32 poison, i32 poison, i32 6, i32 1>
   %i.qi = shufflevector <4 x i32> %i.qe, <4 x i32> %i.qh, <4 x i32> <i32 0, i32 1, i32 6, i32 7>
   %i.qj = add <4 x i32> %i.qg, %i.qi
   store <4 x i32> %i.qj, ptr %i.dz, align 4, !tbaa !19
