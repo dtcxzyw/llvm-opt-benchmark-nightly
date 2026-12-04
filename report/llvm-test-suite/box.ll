@@ -11,7 +11,7 @@ target triple = "x86_64-pc-linux-gnu"
 define dso_local range(i32 0, -7) i32 @create_box(ptr nofree noundef captures(none) initializes((8, 64)) %0, i32 noundef %1, i32 noundef %2, i32 noundef %3, i32 noundef %4, i32 noundef %5, i32 noundef %6, i32 noundef %7, i32 noundef %8) local_unnamed_addr #0 !guid !25 {
 bb.a:
   %i.a = alloca ptr, align 8                      ; 4 uses
-  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 60 ; 3 uses
+  %i.b = getelementptr inbounds nuw i8, ptr %0, i64 60 ; 4 uses
   store i32 %1, ptr %i.b, align 4, !tbaa !26
   %i.c = getelementptr inbounds nuw i8, ptr %0, i64 8
   store i32 %2, ptr %i.c, align 8, !tbaa !27
@@ -47,7 +47,7 @@ bb.a:
   %i.v = and i32 %i.u, -8                         ; 2 uses
   store i32 %i.v, ptr %i.s, align 4, !tbaa !38
   %i.w = mul nsw i32 %i.v, %i.n                   ; 3 uses
-  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 4 uses
+  %i.x = getelementptr inbounds nuw i8, ptr %0, i64 56 ; 5 uses
   store i32 %i.w, ptr %i.x, align 8, !tbaa !39
   %i.y = icmp slt i32 %5, 32
   %i.z = and i32 %i.w, -2147483144
@@ -76,10 +76,15 @@ bb.a:
   %i.ai = load i32, ptr %i.x, align 8, !tbaa !39
   %i.aj = mul nsw i32 %i.ai, %i.ah
   %i.ak = sext i32 %i.aj to i64
-  %i.al = shl nsw i64 %i.ak, 3                    ; 2 uses
+  %i.al = shl nsw i64 %i.ak, 3
   %i.am = call i32 @posix_memalign(ptr noundef nonnull %i.a, i64 noundef 64, i64 noundef %i.al) #8 ; 0 uses
   %i.an = load ptr, ptr %i.a, align 8, !tbaa !18  ; 6 uses
-  tail call void @llvm.memset.p0.i64(ptr align 8 %i.an, i8 0, i64 %i.al, i1 false)
+  %9 = load i32, ptr %i.x, align 8, !tbaa !39
+  %10 = load i32, ptr %i.b, align 4, !tbaa !26
+  %11 = mul nsw i32 %10, %9
+  %12 = sext i32 %11 to i64
+  %13 = shl nsw i64 %12, 3
+  tail call void @llvm.memset.p0.i64(ptr align 8 %i.an, i8 0, i64 %13, i1 false)
   %i.ao = load i32, ptr %i.x, align 8, !tbaa !39  ; 2 uses
   %i.ap = load i32, ptr %i.b, align 4, !tbaa !26  ; 4 uses
   %i.aq = icmp sgt i32 %i.ap, 0
@@ -245,7 +250,7 @@ bb.d:                                             ; preds = %.preheader, %bb.d
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.start.p0(ptr captures(none)) #1
 
-; Function Attrs: mustprogress nofree nounwind willreturn memory(argmem: readwrite, inaccessiblemem: readwrite)
+; Function Attrs: mustprogress nofree nounwind willreturn memory(argmem: readwrite, inaccessiblemem: readwrite, errnomem: write)
 declare noundef i32 @posix_memalign(ptr noundef writeonly captures(none), i64 noundef, i64 noundef) local_unnamed_addr #2
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: write)
@@ -277,7 +282,7 @@ declare void @llvm.assume(i1 noundef) #7
 
 attributes #0 = { nofree nounwind memory(write, argmem: readwrite, inaccessiblemem: readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #2 = { mustprogress nofree nounwind willreturn memory(argmem: readwrite, inaccessiblemem: readwrite) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { mustprogress nofree nounwind willreturn memory(argmem: readwrite, inaccessiblemem: readwrite, errnomem: write) "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { nocallback nofree nosync nounwind willreturn memory(argmem: write) }
 attributes #4 = { mustprogress nounwind willreturn memory(readwrite, target_mem: none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #5 = { mustprogress nounwind willreturn allockind("free") memory(argmem: readwrite, inaccessiblemem: readwrite) "alloc-family"="malloc" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
