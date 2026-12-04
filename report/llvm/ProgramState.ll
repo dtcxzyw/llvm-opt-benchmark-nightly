@@ -202,9 +202,10 @@ bb.a:
   %i.a = tail call i16 @_ZNK5clang4ento12ProgramState6isNullENS0_4SValE(ptr noundef nonnull align 8 dereferenceable(48) %0, ptr %1, i8 %2) ; 3 uses
   %i.b = and i16 %i.a, 256
   %.not = icmp eq i16 %i.b, 0
+  %3 = and i16 %i.a, 255
   %i.c = and i16 %i.a, 257
   %i.d = xor i16 %i.c, 1
-  %.sroa.3.0 = select i1 %.not, i16 %i.a, i16 %i.d
+  %.sroa.3.0 = select i1 %.not, i16 %3, i16 %i.d
   ret i16 %.sroa.3.0
 }
 

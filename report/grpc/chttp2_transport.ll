@@ -205,12 +205,12 @@ bb.an:                                            ; preds = %bb.ak
   %i.fo = getelementptr inbounds nuw i8, ptr %i.cw, i64 1864 ; 2 uses
   %i.fp = load i16, ptr %i.fi, align 2, !tbaa !667
   %i.fq = and i16 %i.fp, 4
-  %.not.i.i.not.i.i = icmp eq i16 %i.fq, 0
   %i.fr = getelementptr inbounds nuw i8, ptr %i.fi, i64 72
   %i.fs = load i64, ptr %i.fr, align 8
+  %.not101.i = icmp eq i16 %i.fq, 0
   %.sroa.0.0.copyload.i.i = load i64, ptr %i.fo, align 8, !tbaa !129 ; 2 uses
   %i.ft = call i64 @llvm.smin.i64(i64 %i.fs, i64 %.sroa.0.0.copyload.i.i)
-  %.sroa.speculated.i = select i1 %.not.i.i.not.i.i, i64 %.sroa.0.0.copyload.i.i, i64 %i.ft
+  %.sroa.speculated.i = select i1 %.not101.i, i64 %.sroa.0.0.copyload.i.i, i64 %i.ft
   store i64 %.sroa.speculated.i, ptr %i.fo, align 8, !tbaa !129
   br label %bb.ao
 

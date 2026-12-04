@@ -205,7 +205,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.adf, label %mld_attempt_signature_generation44.exit, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.adg = trunc i64 %indvars.iv.i160.i to i8
+  %i.adg = trunc nuw i64 %indvars.iv.i160.i to i8
   %i.adh = zext i32 %.134.i.i to i64
   %i.adi = getelementptr inbounds nuw i8, ptr %i.dg, i64 %i.adh
   store i8 %i.adg, ptr %i.adi, align 1, !tbaa !78
@@ -243,7 +243,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.ads, label %mld_attempt_signature_generation44.exit, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.adt = trunc i64 %indvars.iv.1.i.i to i8
+  %i.adt = trunc nuw i64 %indvars.iv.1.i.i to i8
   %i.adu = zext i32 %.134.1.i.i to i64
   %i.adv = getelementptr inbounds nuw i8, ptr %i.dg, i64 %i.adu
   store i8 %i.adt, ptr %i.adv, align 1, !tbaa !78
@@ -281,7 +281,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %i.aef, label %mld_attempt_signature_generation44.exit, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.aeg = trunc i64 %indvars.iv.2.i.i to i8
+  %i.aeg = trunc nuw i64 %indvars.iv.2.i.i to i8
   %i.aeh = zext i32 %.134.2.i.i to i64
   %i.aei = getelementptr inbounds nuw i8, ptr %i.dg, i64 %i.aeh
   store i8 %i.aeg, ptr %i.aei, align 1, !tbaa !78
@@ -319,7 +319,7 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.aes, label %mld_attempt_signature_generation44.exit, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
-  %i.aet = trunc i64 %indvars.iv.3.i.i to i8
+  %i.aet = trunc nuw i64 %indvars.iv.3.i.i to i8
   %i.aeu = zext i32 %.134.3.i.i to i64
   %i.aev = getelementptr inbounds nuw i8, ptr %i.dg, i64 %i.aeu
   store i8 %i.aet, ptr %i.aev, align 1, !tbaa !78
@@ -722,7 +722,7 @@ bb.s:                                             ; preds = %bb.r
   br i1 %i.ank, label %mld_attempt_signature_generation65.exit, label %bb.t
 
 bb.t:                                             ; preds = %bb.s
-  %i.anl = trunc i64 %indvars.iv.i174.i to i8
+  %i.anl = trunc nuw i64 %indvars.iv.i174.i to i8
   %i.anm = zext i32 %.134.i.i to i64
   %i.ann = getelementptr inbounds nuw i8, ptr %i.dy, i64 %i.anm
   store i8 %i.anl, ptr %i.ann, align 1, !tbaa !78
@@ -760,7 +760,7 @@ bb.w:                                             ; preds = %bb.v
   br i1 %i.anx, label %mld_attempt_signature_generation65.exit, label %bb.x
 
 bb.x:                                             ; preds = %bb.w
-  %i.any = trunc i64 %indvars.iv.1.i.i to i8
+  %i.any = trunc nuw i64 %indvars.iv.1.i.i to i8
   %i.anz = zext i32 %.134.1.i.i to i64
   %i.aoa = getelementptr inbounds nuw i8, ptr %i.dy, i64 %i.anz
   store i8 %i.any, ptr %i.aoa, align 1, !tbaa !78
@@ -798,7 +798,7 @@ bb.aa:                                            ; preds = %bb.z
   br i1 %i.aok, label %mld_attempt_signature_generation65.exit, label %bb.ab
 
 bb.ab:                                            ; preds = %bb.aa
-  %i.aol = trunc i64 %indvars.iv.2.i.i to i8
+  %i.aol = trunc nuw i64 %indvars.iv.2.i.i to i8
   %i.aom = zext i32 %.134.2.i.i to i64
   %i.aon = getelementptr inbounds nuw i8, ptr %i.dy, i64 %i.aom
   store i8 %i.aol, ptr %i.aon, align 1, !tbaa !78
@@ -836,7 +836,7 @@ bb.ae:                                            ; preds = %bb.ad
   br i1 %i.aox, label %mld_attempt_signature_generation65.exit, label %bb.af
 
 bb.af:                                            ; preds = %bb.ae
-  %i.aoy = trunc i64 %indvars.iv.3.i.i to i8
+  %i.aoy = trunc nuw i64 %indvars.iv.3.i.i to i8
   %i.aoz = zext i32 %.134.3.i.i to i64
   %i.apa = getelementptr inbounds nuw i8, ptr %i.dy, i64 %i.aoz
   store i8 %i.aoy, ptr %i.apa, align 1, !tbaa !78
@@ -874,7 +874,7 @@ bb.ai:                                            ; preds = %bb.ah
   br i1 %i.apk, label %mld_attempt_signature_generation65.exit, label %bb.aj
 
 bb.aj:                                            ; preds = %bb.ai
-  %i.apl = trunc i64 %indvars.iv.4.i.i to i8
+  %i.apl = trunc nuw i64 %indvars.iv.4.i.i to i8
   %i.apm = zext i32 %.134.4.i.i to i64
   %i.apn = getelementptr inbounds nuw i8, ptr %i.dy, i64 %i.apm
   store i8 %i.apl, ptr %i.apn, align 1, !tbaa !78
@@ -912,7 +912,7 @@ bb.am:                                            ; preds = %bb.al
   br i1 %i.apx, label %mld_attempt_signature_generation65.exit, label %bb.an
 
 bb.an:                                            ; preds = %bb.am
-  %i.apy = trunc i64 %indvars.iv.5.i.i to i8
+  %i.apy = trunc nuw i64 %indvars.iv.5.i.i to i8
   %i.apz = zext i32 %.134.5.i.i to i64
   %i.aqa = getelementptr inbounds nuw i8, ptr %i.dy, i64 %i.apz
   store i8 %i.apy, ptr %i.aqa, align 1, !tbaa !78
@@ -1315,7 +1315,7 @@ bb.t:                                             ; preds = %bb.s
   br i1 %i.yp, label %mld_attempt_signature_generation87.exit, label %bb.u
 
 bb.u:                                             ; preds = %bb.t
-  %i.yq = trunc i64 %indvars.iv.i166.i to i8
+  %i.yq = trunc nuw i64 %indvars.iv.i166.i to i8
   %i.yr = zext i32 %.134.i.i to i64
   %i.ys = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.yr
   store i8 %i.yq, ptr %i.ys, align 1, !tbaa !78
@@ -1353,7 +1353,7 @@ bb.x:                                             ; preds = %bb.w
   br i1 %i.zc, label %mld_attempt_signature_generation87.exit, label %bb.y
 
 bb.y:                                             ; preds = %bb.x
-  %i.zd = trunc i64 %indvars.iv.1.i.i to i8
+  %i.zd = trunc nuw i64 %indvars.iv.1.i.i to i8
   %i.ze = zext i32 %.134.1.i.i to i64
   %i.zf = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.ze
   store i8 %i.zd, ptr %i.zf, align 1, !tbaa !78
@@ -1391,7 +1391,7 @@ bb.ab:                                            ; preds = %bb.aa
   br i1 %i.zp, label %mld_attempt_signature_generation87.exit, label %bb.ac
 
 bb.ac:                                            ; preds = %bb.ab
-  %i.zq = trunc i64 %indvars.iv.2.i.i to i8
+  %i.zq = trunc nuw i64 %indvars.iv.2.i.i to i8
   %i.zr = zext i32 %.134.2.i.i to i64
   %i.zs = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.zr
   store i8 %i.zq, ptr %i.zs, align 1, !tbaa !78
@@ -1429,7 +1429,7 @@ bb.af:                                            ; preds = %bb.ae
   br i1 %i.aac, label %mld_attempt_signature_generation87.exit, label %bb.ag
 
 bb.ag:                                            ; preds = %bb.af
-  %i.aad = trunc i64 %indvars.iv.3.i.i to i8
+  %i.aad = trunc nuw i64 %indvars.iv.3.i.i to i8
   %i.aae = zext i32 %.134.3.i.i to i64
   %i.aaf = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.aae
   store i8 %i.aad, ptr %i.aaf, align 1, !tbaa !78
@@ -1467,7 +1467,7 @@ bb.aj:                                            ; preds = %bb.ai
   br i1 %i.aap, label %mld_attempt_signature_generation87.exit, label %bb.ak
 
 bb.ak:                                            ; preds = %bb.aj
-  %i.aaq = trunc i64 %indvars.iv.4.i.i to i8
+  %i.aaq = trunc nuw i64 %indvars.iv.4.i.i to i8
   %i.aar = zext i32 %.134.4.i.i to i64
   %i.aas = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.aar
   store i8 %i.aaq, ptr %i.aas, align 1, !tbaa !78
@@ -1505,7 +1505,7 @@ bb.an:                                            ; preds = %bb.am
   br i1 %i.abc, label %mld_attempt_signature_generation87.exit, label %bb.ao
 
 bb.ao:                                            ; preds = %bb.an
-  %i.abd = trunc i64 %indvars.iv.5.i.i to i8
+  %i.abd = trunc nuw i64 %indvars.iv.5.i.i to i8
   %i.abe = zext i32 %.134.5.i.i to i64
   %i.abf = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.abe
   store i8 %i.abd, ptr %i.abf, align 1, !tbaa !78
@@ -1543,7 +1543,7 @@ bb.ar:                                            ; preds = %bb.aq
   br i1 %i.abp, label %mld_attempt_signature_generation87.exit, label %bb.as
 
 bb.as:                                            ; preds = %bb.ar
-  %i.abq = trunc i64 %indvars.iv.6.i.i to i8
+  %i.abq = trunc nuw i64 %indvars.iv.6.i.i to i8
   %i.abr = zext i32 %.134.6.i.i to i64
   %i.abs = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.abr
   store i8 %i.abq, ptr %i.abs, align 1, !tbaa !78
@@ -1581,7 +1581,7 @@ bb.av:                                            ; preds = %bb.au
   br i1 %i.acc, label %mld_attempt_signature_generation87.exit, label %bb.aw
 
 bb.aw:                                            ; preds = %bb.av
-  %i.acd = trunc i64 %indvars.iv.7.i.i to i8
+  %i.acd = trunc nuw i64 %indvars.iv.7.i.i to i8
   %i.ace = zext i32 %.134.7.i.i to i64
   %i.acf = getelementptr inbounds nuw i8, ptr %i.db, i64 %i.ace
   store i8 %i.acd, ptr %i.acf, align 1, !tbaa !78

@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a, %_ZNSt7__cxx1
           to label %bb.c unwind label %bb.n
 
 bb.c:                                             ; preds = %bb.b
-  %i.h = trunc i64 %indvars.iv to i8              ; 3 uses
+  %i.h = trunc nuw nsw i64 %indvars.iv to i8      ; 3 uses
   %i.i = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN2cv3dnn20unicode_byte_to_utf8B5cxx11EhE3mapB5cxx11, i64 8), align 8, !tbaa !102 ; 2 uses
   %i.j = urem i64 %indvars.iv, %i.i               ; 3 uses
   %i.k = load ptr, ptr @_ZZN2cv3dnn20unicode_byte_to_utf8B5cxx11EhE3mapB5cxx11, align 8, !tbaa !103
@@ -407,7 +407,7 @@ bb.p:                                             ; preds = %.preheader19, %_ZNS
           to label %bb.q unwind label %bb.ab
 
 bb.q:                                             ; preds = %bb.p
-  %i.bk = trunc i64 %indvars.iv45 to i8           ; 3 uses
+  %i.bk = trunc nuw i64 %indvars.iv45 to i8       ; 3 uses
   %i.bl = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN2cv3dnn20unicode_byte_to_utf8B5cxx11EhE3mapB5cxx11, i64 8), align 8, !tbaa !102 ; 2 uses
   %i.bm = urem i64 %indvars.iv45, %i.bl           ; 3 uses
   %i.bn = load ptr, ptr @_ZZN2cv3dnn20unicode_byte_to_utf8B5cxx11EhE3mapB5cxx11, align 8, !tbaa !103
@@ -609,7 +609,7 @@ bb.ad:                                            ; preds = %.preheader17, %_ZNS
           to label %bb.ae unwind label %bb.ap
 
 bb.ae:                                            ; preds = %bb.ad
-  %i.dn = trunc i64 %indvars.iv49 to i8           ; 3 uses
+  %i.dn = trunc nuw i64 %indvars.iv49 to i8       ; 3 uses
   %i.do = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN2cv3dnn20unicode_byte_to_utf8B5cxx11EhE3mapB5cxx11, i64 8), align 8, !tbaa !102 ; 2 uses
   %i.dp = urem i64 %indvars.iv49, %i.do           ; 3 uses
   %i.dq = load ptr, ptr @_ZZN2cv3dnn20unicode_byte_to_utf8B5cxx11EhE3mapB5cxx11, align 8, !tbaa !103
@@ -800,7 +800,7 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit101: ; preds = %.b
 bb.ar:                                            ; preds = %.preheader15, %_ZNSt13unordered_mapIhNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIhESt8equal_toIhESaISt4pairIKhS5_EEE4findERSB_.exit
   %indvars.iv53 = phi i64 [ 0, %.preheader15 ], [ %indvars.iv.next54, %_ZNSt13unordered_mapIhNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIhESt8equal_toIhESaISt4pairIKhS5_EEE4findERSB_.exit ] ; 5 uses
   %.02032 = phi i32 [ 0, %.preheader15 ], [ %.1, %_ZNSt13unordered_mapIhNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESt4hashIhESt8equal_toIhESaISt4pairIKhS5_EEE4findERSB_.exit ] ; 5 uses
-  %i.fm = trunc i64 %indvars.iv53 to i8           ; 6 uses
+  %i.fm = trunc nuw i64 %indvars.iv53 to i8       ; 6 uses
   %i.fn = load i64, ptr getelementptr inbounds nuw (i8, ptr @_ZZN2cv3dnn20unicode_byte_to_utf8B5cxx11EhE3mapB5cxx11, i64 24), align 8, !tbaa !101
   %.not.not.i.i = icmp eq i64 %i.fn, 0
   br i1 %.not.not.i.i, label %.preheader, label %bb.at
@@ -1203,7 +1203,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bg = trunc i64 %indvars.iv.i to i8
+  %i.bg = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   store ptr %0, ptr %1, align 8, !tbaa !414
   store i8 %i.bg, ptr %i.be, align 8, !tbaa !415
@@ -1606,7 +1606,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bg = trunc i64 %indvars.iv.i to i8
+  %i.bg = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   store ptr %0, ptr %1, align 8, !tbaa !423
   store i8 %i.bg, ptr %i.be, align 8, !tbaa !424
@@ -2009,7 +2009,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bg = trunc i64 %indvars.iv.i to i8
+  %i.bg = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   store ptr %0, ptr %1, align 8, !tbaa !429
   store i8 %i.bg, ptr %i.be, align 8, !tbaa !430
@@ -2412,7 +2412,7 @@ _ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit: ; pr
 
 bb.i:                                             ; preds = %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit
   %indvars.iv.i = phi i64 [ 0, %_ZNSt6vectorIcSaIcEE5eraseEN9__gnu_cxx17__normal_iteratorIPKcS1_EES6_.exit ], [ %indvars.iv.next.i, %_ZNSt6bitsetILm256EE9referenceaSEb.exit.i ] ; 4 uses
-  %i.bg = trunc i64 %indvars.iv.i to i8
+  %i.bg = trunc nuw i64 %indvars.iv.i to i8
   call void @llvm.lifetime.start.p0(ptr nonnull %1) #28
   store ptr %0, ptr %1, align 8, !tbaa !433
   store i8 %i.bg, ptr %i.be, align 8, !tbaa !434

@@ -204,8 +204,8 @@ bb.mr:                                            ; preds = %bb.mq
   br i1 %i.bfb, label %bb.ms, label %.sink.split2034
 
 bb.ms:                                            ; preds = %bb.mr
-  %i.bfc = load i64, ptr %48, align 8             ; 4 uses
-  %i.bfd = trunc i64 %i.bfc to i1                 ; 2 uses
+  %i.bfc = load i64, ptr %48, align 8             ; 5 uses
+  %i.bfd = trunc i64 %i.bfc to i1
   br i1 %i.bfd, label %bb.mu, label %bb.mt
 
 bb.mt:                                            ; preds = %bb.ms
@@ -235,6 +235,8 @@ bb.mv:                                            ; preds = %bb.mu
 .thread1685:                                      ; preds = %..thread1685_crit_edge, %bb.mt, %bb.mv
   %.pre-phi1814 = phi i1 [ %.pre1813, %..thread1685_crit_edge ], [ false, %bb.mt ], [ %i.bfk, %bb.mv ]
   %i.bfl = phi i64 [ %.pre1795, %..thread1685_crit_edge ], [ %i.bfe, %bb.mt ], [ %.pre1795, %bb.mv ] ; 2 uses
+  %79 = and i64 %i.bfc, 1
+  %.not1733 = icmp eq i64 %79, 0
   %i.bfm = trunc i64 %i.bfl to i32
   %i.bfn = lshr i32 %i.bfm, 4
   %.sroa.01448.0.extract.trunc = and i32 %i.bfn, 65535
@@ -242,8 +244,7 @@ bb.mv:                                            ; preds = %bb.mu
   %i.bfp = lshr i32 %i.bfo, 4
   %.sroa.01446.0.extract.trunc = and i32 %i.bfp, 65535
   %i.bfq = icmp samesign ugt i32 %.sroa.01448.0.extract.trunc, %.sroa.01446.0.extract.trunc
-  %.not7.i1193 = xor i1 %i.bfd, true
-  %not.or.cond.i1194 = or i1 %.pre-phi1814, %.not7.i1193
+  %not.or.cond.i1194 = or i1 %.not1733, %.pre-phi1814
   %.0.i1195 = select i1 %not.or.cond.i1194, i1 %i.bfq, i1 false
   br i1 %.0.i1195, label %.sink.split2034, label %.critedge27
 
@@ -382,12 +383,14 @@ bb.nk:                                            ; preds = %bb.nj
   %i.bhq = load i64, ptr %52, align 8             ; 3 uses
   %i.bhr = trunc i64 %i.bhq to i1                 ; 2 uses
   %.not1712 = xor i1 %i.bhr, true                 ; 2 uses
-  %i.bhs = load i64, ptr %53, align 8             ; 3 uses
-  %i.bht = trunc i64 %i.bhs to i1                 ; 3 uses
+  %i.bhs = load i64, ptr %53, align 8             ; 4 uses
+  %i.bht = trunc i64 %i.bhs to i1                 ; 2 uses
   %or.cond1714 = select i1 %.not1712, i1 true, i1 %i.bht
   br i1 %or.cond1714, label %bb.nl, label %.sink.split2035
 
 bb.nl:                                            ; preds = %bb.nk
+  %80 = and i64 %i.bhs, 1
+  %.not1728 = icmp eq i64 %80, 0
   %i.bhu = trunc i64 %i.bhq to i32
   %i.bhv = lshr i32 %i.bhu, 4
   %.sroa.01440.0.extract.trunc = and i32 %i.bhv, 65535 ; 2 uses
@@ -395,8 +398,7 @@ bb.nl:                                            ; preds = %bb.nk
   %i.bhx = lshr i32 %i.bhw, 4
   %.sroa.01438.0.extract.trunc = and i32 %i.bhx, 65535 ; 2 uses
   %i.bhy = icmp samesign ugt i32 %.sroa.01440.0.extract.trunc, %.sroa.01438.0.extract.trunc
-  %.not7.i1214 = xor i1 %i.bht, true
-  %not.or.cond.i1215 = select i1 %i.bhr, i1 true, i1 %.not7.i1214
+  %not.or.cond.i1215 = select i1 %i.bhr, i1 true, i1 %.not1728
   %.0.i1216 = select i1 %not.or.cond.i1215, i1 %i.bhy, i1 false
   br i1 %.0.i1216, label %.sink.split2035, label %bb.nm
 

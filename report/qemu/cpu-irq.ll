@@ -202,23 +202,23 @@ bb.aq:                                            ; preds = %bb.ap
   unreachable
 
 bb.ar:                                            ; preds = %bb.ao
+  %2 = and i64 %i.ad, 8                           ; 2 uses
   %i.dk = getelementptr inbounds nuw i8, ptr %0, i64 17560
   %i.dl = load i64, ptr %i.dk, align 8            ; 2 uses
   %i.dm = and i64 %i.dl, 4
   %.not86.i = icmp eq i64 %i.dm, 0
-  %.pre222 = and i64 %i.ad, 8                     ; 2 uses
   br i1 %.not86.i, label %.split206, label %bb.as
 
 bb.as:                                            ; preds = %bb.ar
-  %.not85.i = icmp ne i64 %.pre222, 0
+  %.not85.i = icmp ne i64 %2, 0
   %i.dn = and i64 %i.dl, 16
   %i.do = icmp eq i64 %i.dn, 0
   %.not88.i = or i1 %.not85.i, %i.do
   br label %.split206
 
-.split206:                                        ; preds = %bb.ar, %bb.as
-  %.0.i137 = phi i1 [ %.not88.i, %bb.as ], [ false, %bb.ar ]
-  %i.dp = icmp ne i64 %.pre222, 0
+.split206:                                        ; preds = %bb.as, %bb.ar
+  %.0.i137 = phi i1 [ false, %bb.ar ], [ %.not88.i, %bb.as ]
+  %i.dp = icmp ne i64 %2, 0
   %or.cond3.i = select i1 %.0.i137, i1 true, i1 %i.dp
   %.not100.i = xor i1 %i.ac, true
   %.063.i = and i1 %or.cond3.i, %.not100.i

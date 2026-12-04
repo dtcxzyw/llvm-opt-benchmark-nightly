@@ -205,7 +205,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !118797 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !118798
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !118798
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !118798
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !118799, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !118800
@@ -524,7 +524,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !119072 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !119073
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !119073
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !119073
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !119074, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !119075
@@ -843,7 +843,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !119347 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !119348
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !119348
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !119348
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !119349, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !119350
@@ -1162,7 +1162,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !119622 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !119623
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !119623
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !119623
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !119624, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !119625
@@ -1481,7 +1481,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !119897 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !119898
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !119898
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !119898
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !119899, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !119900
@@ -1884,7 +1884,7 @@ bb.t:                                             ; preds = %bb.i, %bb.r
   invoke fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs8774dFTUdNv_12polars_arrow9datatypes13ArrowDataTypeECskY9G75ZWc4U_11polars_expr(ptr noalias noundef align 8 dereferenceable(32) %i.f) #45
           to label %.body.thread unwind label %bb.s, !dbg !122435
 
-bb.u:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i, %bb.g
+bb.u:                                             ; preds = %bb.g, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i
   %i.bx = getelementptr i8, ptr %i.au, i64 40, !dbg !122439
   %.val.i.i.i = load ptr, ptr %i.bx, align 8, !dbg !122439, !noalias !122347, !noundef !3148
   %i.by = getelementptr i8, ptr %i.au, i64 48, !dbg !122439
@@ -1895,9 +1895,9 @@ bb.u:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.cb = load i128, ptr %i.ca, align 16, !dbg !122443, !noalias !122347, !noundef !3148
   br label %bb.v, !dbg !122444
 
-bb.v:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i, %bb.f, %bb.u
-  %i.cc = phi i64 [ 1, %bb.u ], [ 0, %bb.f ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ]
-  %.sroa.04.0 = phi i128 [ %i.cb, %bb.u ], [ 0, %bb.f ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ], !dbg !122445
+bb.v:                                             ; preds = %bb.f, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i, %bb.u
+  %i.cc = phi i64 [ 1, %bb.u ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ], [ 0, %bb.f ]
+  %.sroa.04.0 = phi i128 [ %i.cb, %bb.u ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ], [ 0, %bb.f ], !dbg !122445
   %i.cd = icmp samesign ult i64 %i.al, 576460752303423488, !dbg !122446
   tail call void @llvm.assume(i1 %i.cd), !dbg !122447
   %i.ce = getelementptr inbounds nuw [16 x i8], ptr %i.s, i64 %i.al, !dbg !122448
@@ -2300,7 +2300,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !124822 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !124823
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !124823
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !124823
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !124824, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !124825
@@ -2619,7 +2619,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !125097 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !125098
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !125098
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !125098
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !125099, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !125100
@@ -2938,7 +2938,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !125372 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !125373
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !125373
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !125373
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !125374, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !125375
@@ -3257,7 +3257,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !125647 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !125648
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !125648
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !125648
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !125649, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !125650
@@ -3576,7 +3576,7 @@ bb.x:                                             ; preds = %bb.i
 
 bb.y:                                             ; preds = %._crit_edge, %bb.i, %bb.z
   %i.be = phi i64 [ %.pre, %._crit_edge ], [ %i.aq, %bb.i ], [ %i.bx, %bb.z ], !dbg !125922 ; 2 uses
-  %i.bf = trunc i128 %.sroa.0.0.copyload2.i to i1, !dbg !125923
+  %i.bf = trunc nuw i128 %.sroa.0.0.copyload2.i to i1, !dbg !125923
   %spec.select = select i1 %i.bf, i128 %.sroa.6.sroa.0.0.copyload.i, i128 0, !dbg !125923
   %i.bg = load ptr, ptr %i.z, align 8, !dbg !125924, !nonnull !3148, !noundef !3148
   %i.bh = icmp ult i64 %i.be, 576460752303423488, !dbg !125925
@@ -3979,7 +3979,7 @@ bb.t:                                             ; preds = %bb.i, %bb.r
   invoke fastcc void @_RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeNtNtCs8774dFTUdNv_12polars_arrow9datatypes13ArrowDataTypeECskY9G75ZWc4U_11polars_expr(ptr noalias noundef align 8 dereferenceable(32) %i.f) #45
           to label %.body.thread unwind label %bb.s, !dbg !128403
 
-bb.u:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i, %bb.g
+bb.u:                                             ; preds = %bb.g, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i
   %i.bx = getelementptr i8, ptr %i.au, i64 40, !dbg !128407
   %.val.i.i.i = load ptr, ptr %i.bx, align 8, !dbg !128407, !noalias !128315, !noundef !3148
   %i.by = getelementptr i8, ptr %i.au, i64 48, !dbg !128407
@@ -3990,9 +3990,9 @@ bb.u:                                             ; preds = %_RNvYINtNtNtCs8774d
   %i.cb = load i128, ptr %i.ca, align 16, !dbg !128411, !noalias !128315, !noundef !3148
   br label %bb.v, !dbg !128412
 
-bb.v:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i, %bb.f, %bb.u
-  %i.cc = phi i64 [ 1, %bb.u ], [ 0, %bb.f ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ]
-  %.sroa.04.0 = phi i128 [ %i.cb, %bb.u ], [ 0, %bb.f ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ], !dbg !128413
+bb.v:                                             ; preds = %bb.f, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i, %bb.u
+  %i.cc = phi i64 [ 1, %bb.u ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ], [ 0, %bb.f ]
+  %.sroa.04.0 = phi i128 [ %i.cb, %bb.u ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCskY9G75ZWc4U_11polars_expr.exit.i.i.i ], [ 0, %bb.f ], !dbg !128413
   %i.cd = icmp samesign ult i64 %i.al, 576460752303423488, !dbg !128414
   tail call void @llvm.assume(i1 %i.cd), !dbg !128415
   %i.ce = getelementptr inbounds nuw [16 x i8], ptr %i.s, i64 %i.al, !dbg !128416

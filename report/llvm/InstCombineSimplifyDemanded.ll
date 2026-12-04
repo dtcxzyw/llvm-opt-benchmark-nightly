@@ -205,8 +205,7 @@ bb.lm:                                            ; preds = %bb.ll
 
 bb.ln:                                            ; preds = %.critedge1043
   %i.bbx = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %83 = and i64 %.sroa.5.0.insert.shift.i, 1099511627776
-  %.not1932 = icmp eq i64 %83, 0
+  %.not1932 = icmp eq i64 %.sroa.5.0.insert.shift.i, 0
   br i1 %.not1932, label %bb.lo, label %_ZN4llvm12KnownFPClass8knownNotENS_11FPClassTestE.exit1299
 
 bb.lo:                                            ; preds = %bb.ln
@@ -284,8 +283,7 @@ bb.ls:                                            ; preds = %bb.lr
 
 bb.lt:                                            ; preds = %.critedge1045
   %i.bcy = getelementptr inbounds nuw i8, ptr %3, i64 4
-  %84 = and i64 %.sroa.5.0.insert.shift.i1305, 1099511627776
-  %.not1931 = icmp eq i64 %84, 0
+  %.not1931 = icmp eq i64 %.sroa.5.0.insert.shift.i1305, 0
   br i1 %.not1931, label %bb.lu, label %_ZN4llvm12KnownFPClass8knownNotENS_11FPClassTestE.exit1311
 
 bb.lu:                                            ; preds = %bb.lt

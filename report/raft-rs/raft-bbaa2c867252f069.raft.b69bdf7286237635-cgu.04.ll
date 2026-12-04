@@ -202,10 +202,10 @@ bb.k:                                             ; preds = %bb.j
   br label %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error4kind.exit
 
 bb.l:                                             ; preds = %bb.j
-  %i.ab = lshr i64 %i.t, 32
+  %i.ab = lshr i64 %i.t, 32                       ; 2 uses
   %i.ac = icmp ult ptr %.val3, inttoptr (i64 188978561024 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.ab to i8  ; 2 uses
-  %i.ad = icmp ne i8 %switch.idx.cast.i.i.i, -1
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.ab to i8
+  %i.ad = icmp ne i64 %i.ab, 255
   tail call void @llvm.assume(i1 %i.ac)
   tail call void @llvm.assume(i1 %i.ad)
   br label %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error4kind.exit
@@ -242,10 +242,10 @@ bb.o:                                             ; preds = %_RNvMs1_NtNtCskKLDk
   br label %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error4kind.exit7
 
 bb.p:                                             ; preds = %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error4kind.exit
-  %i.aq = lshr i64 %i.ai, 32
+  %i.aq = lshr i64 %i.ai, 32                      ; 2 uses
   %i.ar = icmp ult ptr %.val, inttoptr (i64 188978561024 to ptr)
-  %switch.idx.cast.i.i.i5 = trunc i64 %i.aq to i8 ; 2 uses
-  %i.as = icmp ne i8 %switch.idx.cast.i.i.i5, -1
+  %switch.idx.cast.i.i.i5 = trunc nuw i64 %i.aq to i8
+  %i.as = icmp ne i64 %i.aq, 255
   tail call void @llvm.assume(i1 %i.ar)
   tail call void @llvm.assume(i1 %i.as)
   br label %_RNvMs1_NtNtCskKLDkoKarTP_4core2io5errorNtB5_5Error4kind.exit7

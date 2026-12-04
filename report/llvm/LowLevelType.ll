@@ -202,8 +202,9 @@ bb.d:                                             ; preds = %bb.b
 
 _ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.c, %bb.d
   %i.l = load i64, ptr %0, align 8                ; 2 uses
-  %3 = trunc i64 %i.l to i1
-  br i1 %3, label %bb.e, label %_ZN4llvmlsINS_12ElementCountEjEERNS_11raw_ostreamES3_RKNS_7details23FixedOrScalableQuantityIT_T0_EE.exit
+  %3 = and i64 %i.l, 1
+  %.not = icmp eq i64 %3, 0
+  br i1 %.not, label %_ZN4llvmlsINS_12ElementCountEjEERNS_11raw_ostreamES3_RKNS_7details23FixedOrScalableQuantityIT_T0_EE.exit, label %bb.e
 
 bb.e:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit
   %i.m = load ptr, ptr %i.d, align 8, !tbaa !17

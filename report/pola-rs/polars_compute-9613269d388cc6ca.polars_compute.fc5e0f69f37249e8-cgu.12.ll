@@ -205,8 +205,8 @@ _RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5
   br label %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i, !dbg !11114
 
 _RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i: ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i
+  %cond = phi i128 [ %i.cf, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i ], !dbg !11115
   %2 = phi i64 [ 1, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i ], !dbg !11115
-  %storemerge.i.i.i.off0 = phi i128 [ %i.cf, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i ]
   %i.cg = add i64 %i.an, 1, !dbg !11116           ; 2 uses
   store i64 %i.cg, ptr %.sroa.0.sroa.6.0.copyload, align 8, !dbg !11116, !noalias !11028
   %i.ch = load i64, ptr %.sroa.0.sroa.8.0.copyload, align 8, !dbg !11117, !noalias !11028, !noundef !1408
@@ -247,11 +247,11 @@ bb.i:                                             ; preds = %bb.h
   store i64 %i.cz, ptr %.sroa.0.sroa.8.0.copyload, align 8, !dbg !11138, !noalias !11028
   br label %bb.j, !dbg !11139
 
-bb.j:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i, %._crit_edge.i.i
+bb.j:                                             ; preds = %._crit_edge.i.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArraynENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i
   %i.da = icmp samesign ult i64 %i.ai, 576460752303423488, !dbg !11140
   tail call void @llvm.assume(i1 %i.da), !dbg !11141
   %i.db = getelementptr inbounds nuw [16 x i8], ptr %i.q, i64 %i.ai, !dbg !11142
-  store i128 %storemerge.i.i.i.off0, ptr %i.db, align 16, !dbg !11143
+  store i128 %cond, ptr %i.db, align 16, !dbg !11143
   %i.dc = add nuw nsw i64 %i.ai, 1, !dbg !11144   ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !11027), !dbg !11145
   %i.dd = and i64 %i.ah, 63, !dbg !11146
@@ -608,8 +608,8 @@ _RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5
   br label %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i, !dbg !11459
 
 _RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i: ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i
+  %cond = phi i128 [ %i.cf, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i ], !dbg !11460
   %2 = phi i64 [ 1, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i ], !dbg !11460
-  %storemerge.i.i.i.off0 = phi i128 [ %i.cf, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.thread.i.i.i ], [ 0, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtB7_5Array17is_null_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i.i ]
   %i.cg = add i64 %i.an, 1, !dbg !11461           ; 2 uses
   store i64 %i.cg, ptr %.sroa.0.sroa.6.0.copyload, align 8, !dbg !11461, !noalias !11373
   %i.ch = load i64, ptr %.sroa.0.sroa.8.0.copyload, align 8, !dbg !11462, !noalias !11373, !noundef !1408
@@ -650,11 +650,11 @@ bb.i:                                             ; preds = %bb.h
   store i64 %i.cz, ptr %.sroa.0.sroa.8.0.copyload, align 8, !dbg !11483, !noalias !11373
   br label %bb.j, !dbg !11484
 
-bb.j:                                             ; preds = %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i, %._crit_edge.i.i
+bb.j:                                             ; preds = %._crit_edge.i.i, %_RNvYINtNtNtCs8774dFTUdNv_12polars_arrow5array9primitive14PrimitiveArrayoENtNtB7_12static_array11StaticArray13get_uncheckedCslFlrwjHoTci_14polars_compute.exit.i.i
   %i.da = icmp samesign ult i64 %i.ai, 576460752303423488, !dbg !11485
   tail call void @llvm.assume(i1 %i.da), !dbg !11486
   %i.db = getelementptr inbounds nuw [16 x i8], ptr %i.q, i64 %i.ai, !dbg !11487
-  store i128 %storemerge.i.i.i.off0, ptr %i.db, align 16, !dbg !11488
+  store i128 %cond, ptr %i.db, align 16, !dbg !11488
   %i.dc = add nuw nsw i64 %i.ai, 1, !dbg !11489   ; 2 uses
   tail call void @llvm.experimental.noalias.scope.decl(metadata !11372), !dbg !11490
   %i.dd = and i64 %i.ah, 63, !dbg !11491

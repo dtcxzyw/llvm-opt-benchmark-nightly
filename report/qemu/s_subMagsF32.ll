@@ -85,13 +85,13 @@ bb.g:                                             ; preds = %bb.e
   br label %bb.t
 
 bb.h:                                             ; preds = %bb.a
+  %2 = and i64 %0, 2147483648                     ; 3 uses
   %i.ao = shl nuw nsw i64 %i.c, 7                 ; 3 uses
   %i.ap = shl nuw nsw i64 %i.f, 7                 ; 3 uses
   %i.aq = icmp slt i64 %i.g, 0
   br i1 %i.aq, label %bb.i, label %bb.m
 
 bb.i:                                             ; preds = %bb.h
-  %2 = and i64 %0, 2147483648                     ; 2 uses
   %i.ar = icmp eq i64 %i.e, 255
   br i1 %i.ar, label %bb.j, label %bb.l
 
@@ -123,8 +123,7 @@ bb.o:                                             ; preds = %bb.m
   %.not79 = icmp eq i64 %i.e, 0
   %i.ax = select i1 %.not79, i64 %i.ap, i64 1073741824
   %i.ay = add nuw nsw i64 %i.ax, %i.ap
-  %3 = and i64 %0, 2147483648
-  %i.az = icmp ne i64 %3, 0
+  %i.az = icmp ne i64 %2, 0
   br label %bb.p
 
 bb.p:                                             ; preds = %bb.o, %bb.l

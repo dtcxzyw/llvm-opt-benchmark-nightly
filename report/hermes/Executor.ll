@@ -204,8 +204,7 @@ _ZN6hermes5regex17matchesLeftAnchorINS0_16UTF16RegexTraitsEEEbRNS0_7ContextIT_EE
   br i1 %i.ba, label %bb.f, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.f:                                             ; preds = %_ZN6hermes5regex17matchesLeftAnchorINS0_16UTF16RegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit
-  %5 = and i16 %i.az, 256
-  %.not957 = icmp eq i16 %5, 0
+  %.not957 = icmp eq i16 %i.az, 0
   br i1 %.not957, label %.critedge409.thread892, label %.backedge
 
 bb.g:                                             ; preds = %bb.c, %bb.e, %bb.e, %bb.e, %bb.e
@@ -247,8 +246,7 @@ _ZN6hermes5regex18matchesRightAnchorINS0_16UTF16RegexTraitsEEEbRNS0_7ContextIT_E
   br i1 %i.bl, label %bb.j, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.j:                                             ; preds = %_ZN6hermes5regex18matchesRightAnchorINS0_16UTF16RegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit.thread
-  %6 = and i16 %i.bk, 256
-  %.not956 = icmp eq i16 %6, 0
+  %.not956 = icmp eq i16 %i.bk, 0
   br i1 %.not956, label %.critedge409.thread892, label %.backedge
 
 _ZN6hermes5regex18matchesRightAnchorINS0_16UTF16RegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit.thread749: ; preds = %bb.i, %bb.i, %bb.i, %bb.i, %_ZN6hermes5regex18matchesRightAnchorINS0_16UTF16RegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit
@@ -269,8 +267,7 @@ bb.l:                                             ; preds = %bb.k
   br i1 %i.br, label %bb.m, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.m:                                             ; preds = %bb.l
-  %7 = and i16 %i.bq, 256
-  %.not955 = icmp eq i16 %7, 0
+  %.not955 = icmp eq i16 %i.bq, 0
   br i1 %.not955, label %.critedge409.thread892, label %.backedge
 
 bb.n:                                             ; preds = %bb.k
@@ -296,8 +293,7 @@ bb.p:                                             ; preds = %bb.o
   br i1 %i.cb, label %bb.q, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.q:                                             ; preds = %bb.p
-  %8 = and i16 %i.ca, 256
-  %.not954 = icmp eq i16 %8, 0
+  %.not954 = icmp eq i16 %i.ca, 0
   br i1 %.not954, label %.critedge409.thread892, label %.backedge
 
 bb.r:                                             ; preds = %bb.o
@@ -372,8 +368,7 @@ _ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1Opc
   br i1 %i.de, label %bb.w, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.w:                                             ; preds = %_ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE5EEEbPKNS0_4InsnEDs.exit
-  %9 = and i16 %i.dd, 256
-  %.not953 = icmp eq i16 %9, 0
+  %.not953 = icmp eq i16 %i.dd, 0
   br i1 %.not953, label %.critedge409.thread892, label %.backedge
 
 bb.x:                                             ; preds = %bb.v
@@ -454,8 +449,7 @@ _ZN6hermes5regex16isLineTerminatorIjEEbT_.exit.thread: ; preds = %_ZN6hermes5reg
   br i1 %i.el, label %bb.ad, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ad:                                            ; preds = %_ZN6hermes5regex16isLineTerminatorIjEEbT_.exit.thread
-  %10 = and i16 %i.ek, 256
-  %.not952 = icmp eq i16 %10, 0
+  %.not952 = icmp eq i16 %i.ek, 0
   br i1 %.not952, label %.critedge409.thread892, label %.backedge
 
 _ZN6hermes5regex16isLineTerminatorIjEEbT_.exit:   ; preds = %_ZN6hermes5regex6CursorINS0_16UTF16RegexTraitsEE12consumeUTF16Ev.exit436
@@ -493,8 +487,7 @@ bb.ag:                                            ; preds = %bb.ae, %bb.af
   br i1 %i.fe, label %bb.ah, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ah:                                            ; preds = %bb.ag
-  %11 = and i16 %i.fd, 256
-  %.not951 = icmp eq i16 %11, 0
+  %.not951 = icmp eq i16 %i.fd, 0
   br i1 %.not951, label %.critedge409.thread892, label %.backedge
 
 bb.ai:                                            ; preds = %bb.af
@@ -530,8 +523,7 @@ bb.al:                                            ; preds = %bb.aj, %bb.ak
   br i1 %i.fv, label %bb.am, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.am:                                            ; preds = %bb.al
-  %12 = and i16 %i.fu, 256
-  %.not950 = icmp eq i16 %12, 0
+  %.not950 = icmp eq i16 %i.fu, 0
   br i1 %.not950, label %.critedge409.thread892, label %.backedge
 
 bb.an:                                            ; preds = %bb.ak
@@ -610,8 +602,7 @@ bb.at:                                            ; preds = %bb.ao, %_ZN6hermes5
   br i1 %i.he, label %bb.au, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.au:                                            ; preds = %bb.at
-  %13 = and i16 %i.hd, 256
-  %.not949 = icmp eq i16 %13, 0
+  %.not949 = icmp eq i16 %i.hd, 0
   br i1 %.not949, label %.critedge409.thread892, label %.backedge
 
 bb.av:                                            ; preds = %_ZN6hermes5regex6CursorINS0_16UTF16RegexTraitsEE12consumeUTF16Ev.exit446
@@ -681,8 +672,7 @@ bb.bb:                                            ; preds = %bb.aw, %_ZNK6hermes
   br i1 %i.ih, label %bb.bc, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.bc:                                            ; preds = %bb.bb
-  %14 = and i16 %i.ig, 256
-  %.not948 = icmp eq i16 %14, 0
+  %.not948 = icmp eq i16 %i.ig, 0
   br i1 %.not948, label %.critedge409.thread892, label %.backedge
 
 _ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE12EEEbPKNS0_4InsnEDs.exit.thread: ; preds = %_ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE12EEEbPKNS0_4InsnEDs.exit._ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE12EEEbPKNS0_4InsnEDs.exit.thread_crit_edge, %bb.ax
@@ -752,8 +742,7 @@ bb.bi:                                            ; preds = %bb.bd, %_ZNK6hermes
   br i1 %i.jm, label %bb.bj, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.bj:                                            ; preds = %bb.bi
-  %15 = and i16 %i.jl, 256
-  %.not947 = icmp eq i16 %15, 0
+  %.not947 = icmp eq i16 %i.jl, 0
   br i1 %.not947, label %.critedge409.thread892, label %.backedge
 
 _ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE13EEEbPKNS0_4InsnEDs.exit.thread: ; preds = %_ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE13EEEbPKNS0_4InsnEDs.exit._ZNK6hermes5regex7ContextINS0_16UTF16RegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE13EEEbPKNS0_4InsnEDs.exit.thread_crit_edge, %bb.be
@@ -860,8 +849,7 @@ _ZN6hermes5regex16UTF16RegexTraits12canonicalizeEjb.exit._crit_edge: ; preds = %
   br i1 %i.le, label %bb.bs, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.bs:                                            ; preds = %.critedge402
-  %16 = and i16 %i.ld, 256
-  %.not946 = icmp eq i16 %16, 0
+  %.not946 = icmp eq i16 %i.ld, 0
   br i1 %.not946, label %.critedge409.thread892, label %.backedge
 
 bb.bt:                                            ; preds = %_ZN6hermes5regex16UTF16RegexTraits12canonicalizeEjb.exit._crit_edge, %_ZN6hermes5regex6CursorINS0_16UTF16RegexTraitsEE12consumeUTF16Ev.exit461
@@ -927,8 +915,7 @@ _ZN6hermes5regex13matchesNChar8INS0_16UTF16RegexTraitsEEEbPKNS0_15MatchNChar8Ins
   br i1 %i.mi, label %bb.by, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.by:                                            ; preds = %_ZN6hermes5regex13matchesNChar8INS0_16UTF16RegexTraitsEEEbPKNS0_15MatchNChar8InsnERNS0_5StateIT_EE.exit
-  %17 = and i16 %i.mh, 256
-  %.not945 = icmp eq i16 %17, 0
+  %.not945 = icmp eq i16 %i.mh, 0
   br i1 %.not945, label %.critedge409.thread892, label %.backedge
 
 .loopexit:                                        ; preds = %bb.bw, %bb.bv
@@ -1021,8 +1008,7 @@ _ZN6hermes5regex7ContextINS0_16UTF16RegexTraitsEE18matchesNCharICase8EPKNS0_20Ma
   br i1 %i.nx, label %bb.cf, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.cf:                                            ; preds = %_ZN6hermes5regex7ContextINS0_16UTF16RegexTraitsEE18matchesNCharICase8EPKNS0_20MatchNCharICase8InsnERNS0_5StateIS2_EE.exit
-  %18 = and i16 %i.nw, 256
-  %.not944 = icmp eq i16 %18, 0
+  %.not944 = icmp eq i16 %i.nw, 0
   br i1 %.not944, label %.critedge409.thread892, label %.backedge
 
 .loopexit958.loopexit:                            ; preds = %.critedge.i
@@ -1152,8 +1138,7 @@ bb.cr:                                            ; preds = %.thread777
   br i1 %i.pn, label %bb.cs, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.cs:                                            ; preds = %bb.cr
-  %19 = and i16 %i.pm, 256
-  %.not943 = icmp eq i16 %19, 0
+  %.not943 = icmp eq i16 %i.pm, 0
   br i1 %.not943, label %.critedge409.thread892, label %.backedge
 
 bb.ct:                                            ; preds = %bb.gq
@@ -1190,8 +1175,7 @@ bb.cw:                                            ; preds = %bb.cu, %bb.cv
   br i1 %i.qf, label %bb.cx, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.cx:                                            ; preds = %bb.cw
-  %20 = and i16 %i.qe, 256
-  %.not942 = icmp eq i16 %20, 0
+  %.not942 = icmp eq i16 %i.qe, 0
   br i1 %.not942, label %.critedge409.thread892, label %.backedge
 
 bb.cy:                                            ; preds = %bb.cv
@@ -1274,8 +1258,7 @@ bb.de:                                            ; preds = %bb.cz, %_ZN6hermes5
   br i1 %i.rt, label %bb.df, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.df:                                            ; preds = %bb.de
-  %21 = and i16 %i.rs, 256
-  %.not941 = icmp eq i16 %21, 0
+  %.not941 = icmp eq i16 %i.rs, 0
   br i1 %.not941, label %.critedge409.thread892, label %.backedge
 
 bb.dg:                                            ; preds = %_ZN6hermes5regex6CursorINS0_16UTF16RegexTraitsEE12consumeUTF16Ev.exit495
@@ -1343,8 +1326,7 @@ bb.dm:                                            ; preds = %bb.dl
   br i1 %i.sz, label %bb.dn, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.dn:                                            ; preds = %bb.dm
-  %22 = and i16 %i.sy, 256
-  %.not940 = icmp eq i16 %22, 0
+  %.not940 = icmp eq i16 %i.sy, 0
   br i1 %.not940, label %.critedge409.thread892, label %.backedge
 
 bb.do:                                            ; preds = %bb.dl
@@ -1747,7 +1729,7 @@ bb.fc:                                            ; preds = %bb.fb
   %i.aay = load ptr, ptr %i.z, align 8, !tbaa !50
   %i.aaz = getelementptr inbounds nuw [8 x i8], ptr %i.aay, i64 %indvars.iv
   %.sroa.066.0.copyload = load i64, ptr %i.aaz, align 4, !tbaa !6
-  %i.aba = trunc i64 %indvars.iv to i16
+  %i.aba = trunc nuw i64 %indvars.iv to i16
   %i.abb = load i32, ptr %i.c, align 4, !tbaa !51
   %.not.i.i556 = icmp ult i32 %i.aax, %i.abb
   br i1 %.not.i.i556, label %_ZN4llvh23SmallVectorTemplateBaseIN6hermes5regex7ContextINS2_16UTF16RegexTraitsEE13BacktrackInsnELb1EE9push_backERKS6_.exit.i558, label %bb.fd, !prof !73
@@ -1832,8 +1814,7 @@ bb.fi:                                            ; preds = %_ZNK6hermes5regex6C
   br i1 %i.abw, label %bb.fj, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.fj:                                            ; preds = %bb.fi
-  %23 = and i16 %i.abv, 256
-  %.not937 = icmp eq i16 %23, 0
+  %.not937 = icmp eq i16 %i.abv, 0
   br i1 %.not937, label %.critedge409.thread892, label %.backedge
 
 bb.fk:                                            ; preds = %_ZNK6hermes5regex6CursorINS0_16UTF16RegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit549.thread
@@ -1884,8 +1865,7 @@ bb.fp:                                            ; preds = %bb.fo
   br i1 %i.acq, label %bb.fq, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.fq:                                            ; preds = %bb.fp
-  %24 = and i16 %i.acp, 256
-  %.not935 = icmp eq i16 %24, 0
+  %.not935 = icmp eq i16 %i.acp, 0
   br i1 %.not935, label %.critedge409.thread892, label %.backedge
 
 _ZNK6hermes5regex6CursorINS0_16UTF16RegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit567: ; preds = %bb.fo
@@ -1938,8 +1918,7 @@ bb.fs:                                            ; preds = %bb.fr
   br i1 %i.adp, label %bb.ft, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ft:                                            ; preds = %bb.fs
-  %25 = and i16 %i.ado, 256
-  %.not936 = icmp eq i16 %25, 0
+  %.not936 = icmp eq i16 %i.ado, 0
   br i1 %.not936, label %.critedge409.thread892, label %.backedge
 
 bb.fu:                                            ; preds = %_ZNK6hermes5regex6CursorINS0_16UTF16RegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit567.thread831.thread, %bb.fr, %_ZNK6hermes5regex6CursorINS0_16UTF16RegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit567.thread831
@@ -2166,8 +2145,7 @@ bb.gm:                                            ; preds = %bb.gq
   br i1 %i.agw, label %bb.gn, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.gn:                                            ; preds = %bb.gm
-  %26 = and i16 %i.agv, 256
-  %.not = icmp eq i16 %26, 0
+  %.not = icmp eq i16 %i.agv, 0
   br i1 %.not, label %bb.go, label %.backedge
 
 bb.go:                                            ; preds = %bb.gn
@@ -2177,8 +2155,7 @@ bb.go:                                            ; preds = %bb.gn
   br i1 %i.agy, label %bb.gp, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16UTF16RegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.gp:                                            ; preds = %bb.go
-  %27 = and i16 %i.agx, 256
-  %.not934 = icmp eq i16 %27, 0
+  %.not934 = icmp eq i16 %i.agx, 0
   br i1 %.not934, label %.critedge409.thread892, label %.backedge
 
 .415.si.unfold.true.jt11:                         ; preds = %.critedge414
@@ -2581,8 +2558,7 @@ _ZN6hermes5regex17matchesLeftAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_EE
   br i1 %i.az, label %bb.e, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.e:                                             ; preds = %_ZN6hermes5regex17matchesLeftAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit.thread664
-  %5 = and i16 %i.ay, 256
-  %.not872 = icmp eq i16 %5, 0
+  %.not872 = icmp eq i16 %i.ay, 0
   br i1 %.not872, label %.critedge404.thread808, label %.backedge
 
 _ZN6hermes5regex17matchesLeftAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit.thread: ; preds = %_ZN6hermes5regex17matchesLeftAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit, %_ZN6hermes5regex17matchesLeftAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit, %bb.c
@@ -2622,8 +2598,7 @@ _ZN6hermes5regex18matchesRightAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_E
   br i1 %i.bk, label %bb.g, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.g:                                             ; preds = %_ZN6hermes5regex18matchesRightAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit.thread
-  %6 = and i16 %i.bj, 256
-  %.not871 = icmp eq i16 %6, 0
+  %.not871 = icmp eq i16 %i.bj, 0
   br i1 %.not871, label %.critedge404.thread808, label %.backedge
 
 bb.h:                                             ; preds = %.split, %.split, %_ZN6hermes5regex18matchesRightAnchorINS0_16ASCIIRegexTraitsEEEbRNS0_7ContextIT_EERNS0_5StateIS4_EE.exit
@@ -2644,8 +2619,7 @@ bb.j:                                             ; preds = %bb.i
   br i1 %i.bq, label %bb.k, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.k:                                             ; preds = %bb.j
-  %7 = and i16 %i.bp, 256
-  %.not870 = icmp eq i16 %7, 0
+  %.not870 = icmp eq i16 %i.bp, 0
   br i1 %.not870, label %.critedge404.thread808, label %.backedge
 
 bb.l:                                             ; preds = %bb.i
@@ -2671,8 +2645,7 @@ bb.n:                                             ; preds = %bb.m
   br i1 %i.ca, label %bb.o, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.o:                                             ; preds = %bb.n
-  %8 = and i16 %i.bz, 256
-  %.not869 = icmp eq i16 %8, 0
+  %.not869 = icmp eq i16 %i.bz, 0
   br i1 %.not869, label %.critedge404.thread808, label %.backedge
 
 bb.p:                                             ; preds = %bb.m
@@ -2713,8 +2686,7 @@ bb.s:                                             ; preds = %bb.r, %bb.r, %bb.q
   br i1 %i.cs, label %bb.t, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.t:                                             ; preds = %bb.s
-  %9 = and i16 %i.cr, 256
-  %.not868 = icmp eq i16 %9, 0
+  %.not868 = icmp eq i16 %i.cr, 0
   br i1 %.not868, label %.critedge404.thread808, label %.backedge
 
 bb.u:                                             ; preds = %bb.r
@@ -2750,8 +2722,7 @@ bb.x:                                             ; preds = %bb.w, %bb.w, %bb.v
   br i1 %i.dg, label %bb.y, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.y:                                             ; preds = %bb.x
-  %10 = and i16 %i.df, 256
-  %.not867 = icmp eq i16 %10, 0
+  %.not867 = icmp eq i16 %i.df, 0
   br i1 %.not867, label %.critedge404.thread808, label %.backedge
 
 bb.z:                                             ; preds = %bb.w
@@ -2787,8 +2758,7 @@ bb.ac:                                            ; preds = %bb.aa, %bb.ab
   br i1 %i.dx, label %bb.ad, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ad:                                            ; preds = %bb.ac
-  %11 = and i16 %i.dw, 256
-  %.not866 = icmp eq i16 %11, 0
+  %.not866 = icmp eq i16 %i.dw, 0
   br i1 %.not866, label %.critedge404.thread808, label %.backedge
 
 bb.ae:                                            ; preds = %bb.ab
@@ -2826,8 +2796,7 @@ bb.ah:                                            ; preds = %bb.af, %bb.ag
   br i1 %i.eq, label %bb.ai, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ai:                                            ; preds = %bb.ah
-  %12 = and i16 %i.ep, 256
-  %.not865 = icmp eq i16 %12, 0
+  %.not865 = icmp eq i16 %i.ep, 0
   br i1 %.not865, label %.critedge404.thread808, label %.backedge
 
 bb.aj:                                            ; preds = %bb.ag
@@ -2864,8 +2833,7 @@ bb.am:                                            ; preds = %bb.ak, %bb.al
   br i1 %i.fh, label %bb.an, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.an:                                            ; preds = %bb.am
-  %13 = and i16 %i.fg, 256
-  %.not864 = icmp eq i16 %13, 0
+  %.not864 = icmp eq i16 %i.fg, 0
   br i1 %.not864, label %.critedge404.thread808, label %.backedge
 
 bb.ao:                                            ; preds = %bb.al
@@ -2915,8 +2883,7 @@ bb.ar:                                            ; preds = %bb.ap, %_ZNK6hermes
   br i1 %i.gh, label %bb.as, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.as:                                            ; preds = %bb.ar
-  %14 = and i16 %i.gg, 256
-  %.not863 = icmp eq i16 %14, 0
+  %.not863 = icmp eq i16 %i.gg, 0
   br i1 %.not863, label %.critedge404.thread808, label %.backedge
 
 _ZNK6hermes5regex7ContextINS0_16ASCIIRegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE12EEEbPKNS0_4InsnEc.exit.thread: ; preds = %bb.aq, %_ZNK6hermes5regex7ContextINS0_16ASCIIRegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE12EEEbPKNS0_4InsnEc.exit
@@ -2967,8 +2934,7 @@ bb.av:                                            ; preds = %bb.at, %_ZNK6hermes
   br i1 %i.hi, label %bb.aw, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.aw:                                            ; preds = %bb.av
-  %15 = and i16 %i.hh, 256
-  %.not862 = icmp eq i16 %15, 0
+  %.not862 = icmp eq i16 %i.hh, 0
   br i1 %.not862, label %.critedge404.thread808, label %.backedge
 
 _ZNK6hermes5regex7ContextINS0_16ASCIIRegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE13EEEbPKNS0_4InsnEc.exit.thread: ; preds = %bb.au, %_ZNK6hermes5regex7ContextINS0_16ASCIIRegexTraitsEE11matchWidth1ILNS0_12Width1OpcodeE13EEEbPKNS0_4InsnEc.exit
@@ -3014,8 +2980,7 @@ bb.az:                                            ; preds = %bb.ay
   br i1 %i.ie, label %bb.ba, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ba:                                            ; preds = %.critedge397
-  %16 = and i16 %i.id, 256
-  %.not861 = icmp eq i16 %16, 0
+  %.not861 = icmp eq i16 %i.id, 0
   br i1 %.not861, label %.critedge404.thread808, label %.backedge
 
 bb.bb:                                            ; preds = %bb.az, %bb.ay
@@ -3077,8 +3042,7 @@ _ZN6hermes5regex13matchesNChar8INS0_16ASCIIRegexTraitsEEEbPKNS0_15MatchNChar8Ins
   br i1 %i.je, label %bb.bg, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.bg:                                            ; preds = %_ZN6hermes5regex13matchesNChar8INS0_16ASCIIRegexTraitsEEEbPKNS0_15MatchNChar8InsnERNS0_5StateIT_EE.exit
-  %17 = and i16 %i.jd, 256
-  %.not860 = icmp eq i16 %17, 0
+  %.not860 = icmp eq i16 %i.jd, 0
   br i1 %.not860, label %.critedge404.thread808, label %.backedge
 
 .loopexit:                                        ; preds = %bb.be, %bb.bd
@@ -3155,8 +3119,7 @@ _ZN6hermes5regex7ContextINS0_16ASCIIRegexTraitsEE18matchesNCharICase8EPKNS0_20Ma
   br i1 %i.kn, label %bb.bl, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.bl:                                            ; preds = %_ZN6hermes5regex7ContextINS0_16ASCIIRegexTraitsEE18matchesNCharICase8EPKNS0_20MatchNCharICase8InsnERNS0_5StateIS2_EE.exit
-  %18 = and i16 %i.km, 256
-  %.not859 = icmp eq i16 %18, 0
+  %.not859 = icmp eq i16 %i.km, 0
   br i1 %.not859, label %.critedge404.thread808, label %.backedge
 
 .loopexit873:                                     ; preds = %.critedge.i, %bb.bi
@@ -3278,8 +3241,7 @@ bb.bx:                                            ; preds = %.thread693
   br i1 %i.ma, label %bb.by, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.by:                                            ; preds = %bb.bx
-  %19 = and i16 %i.lz, 256
-  %.not858 = icmp eq i16 %19, 0
+  %.not858 = icmp eq i16 %i.lz, 0
   br i1 %.not858, label %.critedge404.thread808, label %.backedge
 
 bb.bz:                                            ; preds = %bb.fd
@@ -3315,8 +3277,7 @@ bb.cc:                                            ; preds = %bb.ca, %bb.cb
   br i1 %i.mr, label %bb.cd, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.cd:                                            ; preds = %bb.cc
-  %20 = and i16 %i.mq, 256
-  %.not857 = icmp eq i16 %20, 0
+  %.not857 = icmp eq i16 %i.mq, 0
   br i1 %.not857, label %.critedge404.thread808, label %.backedge
 
 bb.ce:                                            ; preds = %bb.cb
@@ -3356,8 +3317,7 @@ bb.ch:                                            ; preds = %bb.cf, %bb.cg
   br i1 %i.nm, label %bb.ci, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ci:                                            ; preds = %bb.ch
-  %21 = and i16 %i.nl, 256
-  %.not856 = icmp eq i16 %21, 0
+  %.not856 = icmp eq i16 %i.nl, 0
   br i1 %.not856, label %.critedge404.thread808, label %.backedge
 
 bb.cj:                                            ; preds = %bb.cg
@@ -3425,8 +3385,7 @@ bb.cp:                                            ; preds = %bb.co
   br i1 %i.os, label %bb.cq, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.cq:                                            ; preds = %bb.cp
-  %22 = and i16 %i.or, 256
-  %.not855 = icmp eq i16 %22, 0
+  %.not855 = icmp eq i16 %i.or, 0
   br i1 %.not855, label %.critedge404.thread808, label %.backedge
 
 bb.cr:                                            ; preds = %bb.co
@@ -3829,7 +3788,7 @@ bb.dp:                                            ; preds = %bb.do
   %i.va = load ptr, ptr %i.y, align 8, !tbaa !50
   %i.vb = getelementptr inbounds nuw [8 x i8], ptr %i.va, i64 %indvars.iv
   %.sroa.066.0.copyload = load i64, ptr %i.vb, align 4, !tbaa !6
-  %i.vc = trunc i64 %indvars.iv to i16
+  %i.vc = trunc nuw i64 %indvars.iv to i16
   %i.vd = load i32, ptr %i.c, align 4, !tbaa !51
   %.not.i.i477 = icmp ult i32 %i.uz, %i.vd
   br i1 %.not.i.i477, label %_ZN4llvh23SmallVectorTemplateBaseIN6hermes5regex7ContextINS2_16ASCIIRegexTraitsEE13BacktrackInsnELb1EE9push_backERKS6_.exit.i479, label %bb.dq, !prof !73
@@ -3914,8 +3873,7 @@ bb.dv:                                            ; preds = %_ZNK6hermes5regex6C
   br i1 %i.vy, label %bb.dw, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.dw:                                            ; preds = %bb.dv
-  %23 = and i16 %i.vx, 256
-  %.not853 = icmp eq i16 %23, 0
+  %.not853 = icmp eq i16 %i.vx, 0
   br i1 %.not853, label %.critedge404.thread808, label %.backedge
 
 bb.dx:                                            ; preds = %_ZNK6hermes5regex6CursorINS0_16ASCIIRegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit472.thread
@@ -3966,8 +3924,7 @@ bb.ec:                                            ; preds = %bb.eb
   br i1 %i.ws, label %bb.ed, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.ed:                                            ; preds = %bb.ec
-  %24 = and i16 %i.wr, 256
-  %.not851 = icmp eq i16 %24, 0
+  %.not851 = icmp eq i16 %i.wr, 0
   br i1 %.not851, label %.critedge404.thread808, label %.backedge
 
 _ZNK6hermes5regex6CursorINS0_16ASCIIRegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit488: ; preds = %bb.eb
@@ -4019,8 +3976,7 @@ bb.ef:                                            ; preds = %bb.ee
   br i1 %i.xq, label %bb.eg, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.eg:                                            ; preds = %bb.ef
-  %25 = and i16 %i.xp, 256
-  %.not852 = icmp eq i16 %25, 0
+  %.not852 = icmp eq i16 %i.xp, 0
   br i1 %.not852, label %.critedge404.thread808, label %.backedge
 
 bb.eh:                                            ; preds = %_ZNK6hermes5regex6CursorINS0_16ASCIIRegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit488.thread747.thread, %bb.ee, %_ZNK6hermes5regex6CursorINS0_16ASCIIRegexTraitsEE20satisfiesConstraintsENS0_9constants13MatchFlagTypeEh.exit488.thread747
@@ -4246,8 +4202,7 @@ bb.ez:                                            ; preds = %bb.fd
   br i1 %i.aaw, label %bb.fa, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.fa:                                            ; preds = %bb.ez
-  %26 = and i16 %i.aav, 256
-  %.not = icmp eq i16 %26, 0
+  %.not = icmp eq i16 %i.aav, 0
   br i1 %.not, label %bb.fb, label %.backedge
 
 bb.fb:                                            ; preds = %bb.fa
@@ -4257,8 +4212,7 @@ bb.fb:                                            ; preds = %bb.fa
   br i1 %i.aay, label %bb.fc, label %_ZN4llvh6detail10scope_exitIZN6hermes5regex7ContextINS3_16ASCIIRegexTraitsEE5matchEPNS3_5StateIS5_EEbEUlvE_ED2Ev.exit, !prof !73
 
 bb.fc:                                            ; preds = %bb.fb
-  %27 = and i16 %i.aax, 256
-  %.not850 = icmp eq i16 %27, 0
+  %.not850 = icmp eq i16 %i.aax, 0
   br i1 %.not850, label %.critedge404.thread808, label %.backedge
 
 .410.si.unfold.true.jt11:                         ; preds = %.critedge409

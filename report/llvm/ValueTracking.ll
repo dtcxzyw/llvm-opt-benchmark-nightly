@@ -205,8 +205,7 @@ _ZNK4llvm12KnownFPClass9unionWithERKS0_.exit:     ; preds = %bb.b, %bb.c, %bb.d,
   %i.q = trunc nuw i64 %.sroa.08.0.insert.insert.i to i48
   store i48 %i.q, ptr %6, align 8
   %i.r = icmp ne i32 %i.p, 1023
-  %7 = and i16 %.sroa.5.0.i, 256
-  %i.s = icmp ne i16 %7, 0
+  %i.s = icmp ne i16 %.sroa.5.0.i, 0
   %.not11 = select i1 %i.r, i1 true, i1 %i.s
   br i1 %.not11, label %bb.f, label %bb.h
 
@@ -609,8 +608,7 @@ _ZNK4llvm12KnownFPClass9unionWithERKS0_.exit.i:   ; preds = %bb.g, %bb.f, %bb.e,
   %i.ar = trunc nuw i64 %.sroa.08.0.insert.insert.i.i to i48
   store i48 %i.ar, ptr %3, align 8
   %i.as = icmp ne i32 %i.aq, 1023
-  %5 = and i16 %.sroa.5.0.i.i, 256
-  %i.at = icmp ne i16 %5, 0
+  %i.at = icmp ne i16 %.sroa.5.0.i.i, 0
   %.not11.i = select i1 %i.as, i1 true, i1 %i.at
   br i1 %.not11.i, label %bb.h, label %_ZN4llvm30adjustKnownFPClassForSelectArmERNS_12KnownFPClassEPNS_5ValueES3_bRKNS_13SimplifyQueryEj.exit
 
@@ -713,7 +711,7 @@ bb.e:                                             ; preds = %bb.c, %bb.d
   %i.y = phi i32 [ %.pre, %bb.d ], [ %i.r, %bb.c ]
   %i.z = and i32 %i.y, 63
   %i.aa = icmp ne i32 %i.z, 0
-  %i.ab = trunc i16 %i.u to i1
+  %i.ab = trunc nuw i16 %i.u to i1
   %.not8 = xor i1 %i.ab, true
   %i.ac = trunc i16 %i.q to i1
   %or.cond9 = select i1 %.not8, i1 true, i1 %i.ac

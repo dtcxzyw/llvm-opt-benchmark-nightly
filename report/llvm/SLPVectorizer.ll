@@ -205,9 +205,10 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.f = trunc i32 %.fr232 to i1
   %i.g = and i32 %.fr232, 65792
-  %i.h = icmp eq i32 %i.g, 65792
-  %i.i = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i.a = or i1 %i.h, %i.i              ; 4 uses
+  %i.h = icmp eq i32 %i.g, 65792                  ; 2 uses
+  %i.i = trunc i32 %.sroa.22.0.extract.shift to i1 ; 2 uses
+  %or.cond6.i.i = or i1 %i.h, %i.i                ; 3 uses
+  %or.cond6.i.i.a = or i1 %i.h, %i.i
   %i.j = and i64 %i.c, -32
   %scevgep300 = getelementptr i8, ptr %0, i64 %i.j ; 2 uses
   br i1 %i.f, label %.lr.ph.split.us, label %.lr.ph.split.split.split.split
@@ -219,7 +220,7 @@ bb.a:
   %i.l = load i8, ptr %i.k, align 8, !tbaa !391   ; 2 uses
   %i.m = icmp eq i8 %i.l, 1
   %spec.select.i.i.i.i.i.i.i.i.i.i.us = icmp eq i8 %i.l, 0
-  %spec.select.i.i.us = and i1 %or.cond6.i.i.a, %spec.select.i.i.i.i.i.i.i.i.i.i.us
+  %spec.select.i.i.us = and i1 %or.cond6.i.i, %spec.select.i.i.i.i.i.i.i.i.i.i.us
   %or.cond = or i1 %i.m, %spec.select.i.i.us
   br i1 %or.cond, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit.thread84.us, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit.thread
 
@@ -229,7 +230,7 @@ _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVe
   %i.p = load i8, ptr %i.o, align 8, !tbaa !391   ; 2 uses
   %i.q = icmp eq i8 %i.p, 1
   %spec.select.i.i.i.i.i.i.i.i.i.i32.us = icmp eq i8 %i.p, 0
-  %spec.select.i.i33.us = and i1 %or.cond6.i.i.a, %spec.select.i.i.i.i.i.i.i.i.i.i32.us
+  %spec.select.i.i33.us = and i1 %or.cond6.i.i, %spec.select.i.i.i.i.i.i.i.i.i.i32.us
   %or.cond320 = or i1 %i.q, %spec.select.i.i33.us
   br i1 %or.cond320, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit34.thread85.us, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit.thread.loopexit.split.loop.exit92
 
@@ -239,7 +240,7 @@ _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVe
   %i.t = load i8, ptr %i.s, align 8, !tbaa !391   ; 2 uses
   %i.u = icmp eq i8 %i.t, 1
   %spec.select.i.i.i.i.i.i.i.i.i.i37.us = icmp eq i8 %i.t, 0
-  %spec.select.i.i38.us = and i1 %or.cond6.i.i.a, %spec.select.i.i.i.i.i.i.i.i.i.i37.us
+  %spec.select.i.i38.us = and i1 %or.cond6.i.i, %spec.select.i.i.i.i.i.i.i.i.i.i37.us
   %or.cond321 = or i1 %i.u, %spec.select.i.i38.us
   br i1 %or.cond321, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit39.thread86.us, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit.thread.loopexit.split.loop.exit94
 
@@ -318,8 +319,8 @@ bb.c:                                             ; preds = %bb.b
 _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit49: ; preds = %bb.c
   %i.bb = and i32 %.fr232, 65792
   %i.bc = icmp eq i32 %i.bb, 65792
-  %i.bd = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i46 = or i1 %i.bc, %i.bd
+  %i.bd = trunc nuw i32 %.sroa.22.0.extract.shift to i1
+  %or.cond6.i.i46 = select i1 %i.bc, i1 true, i1 %i.bd
   %spec.select.i.i.i.i.i.i.i.i.i.i47 = icmp eq i8 %i.ay, 0
   %spec.select.i.i48 = and i1 %or.cond6.i.i46, %spec.select.i.i.i.i.i.i.i.i.i.i47
   br i1 %spec.select.i.i48, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit49.thread88, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit.thread
@@ -342,8 +343,8 @@ bb.e:                                             ; preds = %bb.d
 _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit54: ; preds = %bb.e
   %i.bj = and i32 %.fr232, 65792
   %i.bk = icmp eq i32 %i.bj, 65792
-  %i.bl = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i51 = or i1 %i.bk, %i.bl
+  %i.bl = trunc nuw i32 %.sroa.22.0.extract.shift to i1
+  %or.cond6.i.i51 = select i1 %i.bk, i1 true, i1 %i.bl
   %spec.select.i.i.i.i.i.i.i.i.i.i52 = icmp eq i8 %i.bg, 0
   %spec.select.i.i53 = and i1 %or.cond6.i.i51, %spec.select.i.i.i.i.i.i.i.i.i.i52
   br i1 %spec.select.i.i53, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit54.thread89, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit.thread
@@ -366,8 +367,8 @@ bb.g:                                             ; preds = %bb.f
 _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit59: ; preds = %bb.g
   %i.br = and i32 %.fr232, 65792
   %i.bs = icmp eq i32 %i.br, 65792
-  %i.bt = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i56 = or i1 %i.bs, %i.bt
+  %i.bt = trunc nuw i32 %.sroa.22.0.extract.shift to i1
+  %or.cond6.i.i56 = select i1 %i.bs, i1 true, i1 %i.bt
   %spec.select.i.i.i.i.i.i.i.i.i.i57 = icmp eq i8 %i.bo, 0
   %spec.select.i.i58 = and i1 %or.cond6.i.i56, %spec.select.i.i.i.i.i.i.i.i.i.i57
   br i1 %spec.select.i.i58, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit59.thread90, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_20ShuffleCostEstimatorENS2_15InstructionCostEJNS2_19TargetTransformInfoENS2_8ArrayRefIPNS2_5ValueEEES4_NS2_15SmallPtrSetImplISB_EEEEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlSB_E5_EclIPSB_EEbT_.exit.thread
@@ -770,9 +771,10 @@ bb.a:
 .lr.ph:                                           ; preds = %bb.a
   %i.f = trunc i32 %.fr232 to i1
   %i.g = and i32 %.fr232, 65792
-  %i.h = icmp eq i32 %i.g, 65792
-  %i.i = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i.a = or i1 %i.h, %i.i              ; 4 uses
+  %i.h = icmp eq i32 %i.g, 65792                  ; 2 uses
+  %i.i = trunc i32 %.sroa.22.0.extract.shift to i1 ; 2 uses
+  %or.cond6.i.i = or i1 %i.h, %i.i                ; 3 uses
+  %or.cond6.i.i.a = or i1 %i.h, %i.i
   %i.j = and i64 %i.c, -32
   %scevgep300 = getelementptr i8, ptr %0, i64 %i.j ; 2 uses
   br i1 %i.f, label %.lr.ph.split.us, label %.lr.ph.split.split.split.split
@@ -784,7 +786,7 @@ bb.a:
   %i.l = load i8, ptr %i.k, align 8, !tbaa !391   ; 2 uses
   %i.m = icmp eq i8 %i.l, 1
   %spec.select.i.i.i.i.i.i.i.i.i.i.us = icmp eq i8 %i.l, 0
-  %spec.select.i.i.us = and i1 %or.cond6.i.i.a, %spec.select.i.i.i.i.i.i.i.i.i.i.us
+  %spec.select.i.i.us = and i1 %or.cond6.i.i, %spec.select.i.i.i.i.i.i.i.i.i.i.us
   %or.cond = or i1 %i.m, %spec.select.i.i.us
   br i1 %or.cond, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit.thread84.us, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit.thread
 
@@ -794,7 +796,7 @@ _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVe
   %i.p = load i8, ptr %i.o, align 8, !tbaa !391   ; 2 uses
   %i.q = icmp eq i8 %i.p, 1
   %spec.select.i.i.i.i.i.i.i.i.i.i32.us = icmp eq i8 %i.p, 0
-  %spec.select.i.i33.us = and i1 %or.cond6.i.i.a, %spec.select.i.i.i.i.i.i.i.i.i.i32.us
+  %spec.select.i.i33.us = and i1 %or.cond6.i.i, %spec.select.i.i.i.i.i.i.i.i.i.i32.us
   %or.cond320 = or i1 %i.q, %spec.select.i.i33.us
   br i1 %or.cond320, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit34.thread85.us, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit.thread.loopexit.split.loop.exit92
 
@@ -804,7 +806,7 @@ _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVe
   %i.t = load i8, ptr %i.s, align 8, !tbaa !391   ; 2 uses
   %i.u = icmp eq i8 %i.t, 1
   %spec.select.i.i.i.i.i.i.i.i.i.i37.us = icmp eq i8 %i.t, 0
-  %spec.select.i.i38.us = and i1 %or.cond6.i.i.a, %spec.select.i.i.i.i.i.i.i.i.i.i37.us
+  %spec.select.i.i38.us = and i1 %or.cond6.i.i, %spec.select.i.i.i.i.i.i.i.i.i.i37.us
   %or.cond321 = or i1 %i.u, %spec.select.i.i38.us
   br i1 %or.cond321, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit39.thread86.us, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit.thread.loopexit.split.loop.exit94
 
@@ -883,8 +885,8 @@ bb.c:                                             ; preds = %bb.b
 _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit49: ; preds = %bb.c
   %i.bb = and i32 %.fr232, 65792
   %i.bc = icmp eq i32 %i.bb, 65792
-  %i.bd = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i46 = or i1 %i.bc, %i.bd
+  %i.bd = trunc nuw i32 %.sroa.22.0.extract.shift to i1
+  %or.cond6.i.i46 = select i1 %i.bc, i1 true, i1 %i.bd
   %spec.select.i.i.i.i.i.i.i.i.i.i47 = icmp eq i8 %i.ay, 0
   %spec.select.i.i48 = and i1 %or.cond6.i.i46, %spec.select.i.i.i.i.i.i.i.i.i.i47
   br i1 %spec.select.i.i48, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit49.thread88, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit.thread
@@ -907,8 +909,8 @@ bb.e:                                             ; preds = %bb.d
 _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit54: ; preds = %bb.e
   %i.bj = and i32 %.fr232, 65792
   %i.bk = icmp eq i32 %i.bj, 65792
-  %i.bl = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i51 = or i1 %i.bk, %i.bl
+  %i.bl = trunc nuw i32 %.sroa.22.0.extract.shift to i1
+  %or.cond6.i.i51 = select i1 %i.bk, i1 true, i1 %i.bl
   %spec.select.i.i.i.i.i.i.i.i.i.i52 = icmp eq i8 %i.bg, 0
   %spec.select.i.i53 = and i1 %or.cond6.i.i51, %spec.select.i.i.i.i.i.i.i.i.i.i52
   br i1 %spec.select.i.i53, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit54.thread89, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit.thread
@@ -931,8 +933,8 @@ bb.g:                                             ; preds = %bb.f
 _ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit59: ; preds = %bb.g
   %i.br = and i32 %.fr232, 65792
   %i.bs = icmp eq i32 %i.br, 65792
-  %i.bt = trunc i32 %.sroa.22.0.extract.shift to i1
-  %or.cond6.i.i56 = or i1 %i.bs, %i.bt
+  %i.bt = trunc nuw i32 %.sroa.22.0.extract.shift to i1
+  %or.cond6.i.i56 = select i1 %i.bs, i1 true, i1 %i.bt
   %spec.select.i.i.i.i.i.i.i.i.i.i57 = icmp eq i8 %i.bo, 0
   %spec.select.i.i58 = and i1 %or.cond6.i.i56, %spec.select.i.i.i.i.i.i.i.i.i.i57
   br i1 %spec.select.i.i58, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit59.thread90, label %_ZN9__gnu_cxx5__ops12_Iter_negateIZN4llvm13slpvectorizer7BoUpSLP18processBuildVectorINS4_25ShuffleInstructionBuilderEPNS2_5ValueEJNS2_9IRBuilderINS2_12TargetFolderENS2_24IRBuilderDefaultInserterEEES4_EEET0_PKNS4_9TreeEntryEPNS2_4TypeEDpRT1_EUlS8_E5_EclIPS8_EEbT_.exit.thread

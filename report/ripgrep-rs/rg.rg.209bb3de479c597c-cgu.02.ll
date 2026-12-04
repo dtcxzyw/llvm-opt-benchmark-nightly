@@ -205,7 +205,7 @@ default.unreachable:                              ; preds = %bb.cp, %bb.du
 
 bb.ce:                                            ; preds = %bb.cd
   %i.hx = icmp ult ptr %i.hu, inttoptr (i64 188978561024 to ptr), !dbg !2155
-  %i.hy = and i64 %i.hv, 1095216660480, !dbg !2156
+  %i.hy = and i64 %i.hv, -4294967296, !dbg !2156
   %i.hz = icmp ne i64 %i.hy, 1095216660480, !dbg !2156
   call void @llvm.assume(i1 %i.hx), !dbg !2157
   call void @llvm.assume(i1 %i.hz), !dbg !2157
@@ -304,7 +304,7 @@ bb.cp:                                            ; preds = %.noexc130
 
 bb.cq:                                            ; preds = %bb.cp
   %i.in = icmp ult ptr %i.ik, inttoptr (i64 188978561024 to ptr), !dbg !2185
-  %i.io = and i64 %i.il, 1095216660480, !dbg !2186
+  %i.io = and i64 %i.il, -4294967296, !dbg !2186
   %i.ip = icmp ne i64 %i.io, 1095216660480, !dbg !2186
   call void @llvm.assume(i1 %i.in), !dbg !2187
   call void @llvm.assume(i1 %i.ip), !dbg !2187
@@ -579,7 +579,7 @@ bb.du:                                            ; preds = %bb.t, %bb.v
 
 bb.dv:                                            ; preds = %bb.du
   %i.kl = icmp ult ptr %.val.i.i159, inttoptr (i64 188978561024 to ptr), !dbg !2272
-  %i.km = and i64 %i.kj, 1095216660480, !dbg !2273
+  %i.km = and i64 %i.kj, -4294967296, !dbg !2273
   %i.kn = icmp ne i64 %i.km, 1095216660480, !dbg !2273
   call void @llvm.assume(i1 %i.kl), !dbg !2274
   call void @llvm.assume(i1 %i.kn), !dbg !2274
@@ -982,7 +982,7 @@ default.unreachable:                              ; preds = %bb.d
 
 bb.e:                                             ; preds = %bb.d
   %i.n = icmp ult ptr %.val.i.i.i.i.i, inttoptr (i64 188978561024 to ptr), !dbg !2802
-  %i.o = and i64 %i.l, 1095216660480, !dbg !2803
+  %i.o = and i64 %i.l, -4294967296, !dbg !2803
   %i.p = icmp ne i64 %i.o, 1095216660480, !dbg !2803
   tail call void @llvm.assume(i1 %i.n), !dbg !2804
   tail call void @llvm.assume(i1 %i.p), !dbg !2804
@@ -1196,7 +1196,7 @@ default.unreachable:                              ; preds = %_RINvNtCskKLDkoKarT
 
 bb.d:                                             ; preds = %_RINvNtCskKLDkoKarTP_4core3ptr9drop_glueINtNtB4_6option6OptionNtNtCsG258MDvU3F_3std9backtrace9BacktraceEECs2NzvFoTxuAy_2rg.exit.i.i
   %i.k = icmp ult ptr %.val.i.i.i, inttoptr (i64 188978561024 to ptr), !dbg !2958
-  %i.l = and i64 %i.i, 1095216660480, !dbg !2959
+  %i.l = and i64 %i.i, -4294967296, !dbg !2959
   %i.m = icmp ne i64 %i.l, 1095216660480, !dbg !2959
   tail call void @llvm.assume(i1 %i.k), !dbg !2960
   tail call void @llvm.assume(i1 %i.m), !dbg !2960
@@ -1599,7 +1599,7 @@ default.unreachable:                              ; preds = %bb.p
 
 bb.q:                                             ; preds = %bb.p
   %i.u = icmp ult ptr %.val.i10, inttoptr (i64 188978561024 to ptr), !dbg !4973
-  %i.v = and i64 %i.s, 1095216660480, !dbg !4974
+  %i.v = and i64 %i.s, -4294967296, !dbg !4974
   %i.w = icmp ne i64 %i.v, 1095216660480, !dbg !4974
   tail call void @llvm.assume(i1 %i.u), !dbg !4975
   tail call void @llvm.assume(i1 %i.w), !dbg !4975
@@ -2002,7 +2002,7 @@ default.unreachable:                              ; preds = %bb.b
 
 bb.c:                                             ; preds = %bb.b
   %i.g = icmp ult ptr %.val.i.i, inttoptr (i64 188978561024 to ptr), !dbg !5718
-  %i.h = and i64 %i.e, 1095216660480, !dbg !5719
+  %i.h = and i64 %i.e, -4294967296, !dbg !5719
   %i.i = icmp ne i64 %i.h, 1095216660480, !dbg !5719
   tail call void @llvm.assume(i1 %i.g), !dbg !5720
   tail call void @llvm.assume(i1 %i.i), !dbg !5720
@@ -2312,7 +2312,7 @@ default.unreachable:                              ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp ult ptr %.val, inttoptr (i64 188978561024 to ptr), !dbg !5817
-  %i.e = and i64 %i.b, 1095216660480, !dbg !5818
+  %i.e = and i64 %i.b, -4294967296, !dbg !5818
   %i.f = icmp ne i64 %i.e, 1095216660480, !dbg !5818
   tail call void @llvm.assume(i1 %i.d), !dbg !5819
   tail call void @llvm.assume(i1 %i.f), !dbg !5819

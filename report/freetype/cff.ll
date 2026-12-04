@@ -205,7 +205,7 @@ bb.h:                                             ; preds = %bb.g
 
 bb.i:                                             ; preds = %.lr.ph168
   %i.ad = load i8, ptr %.0116166, align 1, !tbaa !130
-  %i.ae = trunc i64 %indvars.iv192 to i16
+  %i.ae = trunc nuw nsw i64 %indvars.iv192 to i16
   %i.af = zext i8 %i.ad to i64                    ; 2 uses
   %i.ag = getelementptr inbounds nuw [2 x i8], ptr %i.g, i64 %i.af
   store i16 %i.ae, ptr %i.ag, align 2, !tbaa !66
@@ -224,7 +224,7 @@ bb.i:                                             ; preds = %.lr.ph168
 
 bb.j:                                             ; preds = %.lr.ph168.1
   %i.an = load i8, ptr %i.ab, align 1, !tbaa !130
-  %i.ao = trunc i64 %indvars.iv.next193 to i16
+  %i.ao = trunc nuw nsw i64 %indvars.iv.next193 to i16
   %i.ap = zext i8 %i.an to i64                    ; 2 uses
   %i.aq = getelementptr inbounds nuw [2 x i8], ptr %i.g, i64 %i.ap
   store i16 %i.ao, ptr %i.aq, align 2, !tbaa !66
@@ -255,7 +255,7 @@ bb.k:                                             ; preds = %bb.j, %.lr.ph168.1
 
 bb.l:                                             ; preds = %.lr.ph168.epil.preheader
   %i.aw = load i8, ptr %.0116166.epil.init, align 1, !tbaa !130
-  %i.ax = trunc i64 %indvars.iv192.epil.init to i16
+  %i.ax = trunc nuw nsw i64 %indvars.iv192.epil.init to i16
   %i.ay = zext i8 %i.aw to i64                    ; 2 uses
   %i.az = getelementptr inbounds nuw [2 x i8], ptr %i.g, i64 %i.ay
   store i16 %i.ax, ptr %i.az, align 2, !tbaa !66

@@ -1,0 +1,127 @@
+diff --git a/llvm/lib/Analysis/InstructionSimplify.cpp b/llvm/lib/Analysis/InstructionSimplify.cpp
+index 74a266660b2341..0f71c91b501791 100644
+--- a/llvm/lib/Analysis/InstructionSimplify.cpp
++++ b/llvm/lib/Analysis/InstructionSimplify.cpp
+@@ -5706,14 +5706,18 @@ static Value *simplifyCastInst(unsigned CastOpc, Value *Op, Type *Ty,
+       X->getType() == Ty && Ty == Q.DL.getIndexType(Ptr->getType()))
+     return X;
+ 
+-  // Fold a value-preserving zext/sext of a trunc back to the original value.
++  // Fold a value-preserving zext/sext of one or more truncs back to the
++  // original value. Every trunc in the chain must carry the corresponding
++  // no-wrap flag.
+   if (CastOpc == Instruction::ZExt || CastOpc == Instruction::SExt) {
+-    if (auto *Trunc = dyn_cast<TruncInst>(Op)) {
+-      Value *Src = Trunc->getOperand(0);
+-      bool NoWrap = CastOpc == Instruction::ZExt ? Trunc->hasNoUnsignedWrap()
+-                                                 : Trunc->hasNoSignedWrap();
+-      if (Src->getType() == Ty && NoWrap)
+-        return Src;
++    bool NoWrap = true;
++    Value *Src = Op;
++    while (auto *Trunc = dyn_cast<TruncInst>(Src)) {
++      NoWrap &= CastOpc == Instruction::ZExt ? Trunc->hasNoUnsignedWrap()
++                                             : Trunc->hasNoSignedWrap();
++      Src = Trunc->getOperand(0);
++      if (Src->getType() == Ty)
++        return NoWrap ? Src : nullptr;
+     }
+   }
+ 
+diff --git a/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp b/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp
+index 76113f4a6bdad4..1d7470fb5c5105 100644
+--- a/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp
++++ b/llvm/lib/Transforms/InstCombine/InstCombineCasts.cpp
+@@ -237,6 +237,16 @@ Instruction *InstCombinerImpl::commonCastTransforms(CastInst &CI) {
+       // The first cast (CSrc) is eliminable so we need to fix up or replace
+       // the second cast (CI). CSrc will then have a good chance of being dead.
+       auto *Res = CastInst::Create(NewOpc, CSrc->getOperand(0), Ty);
++      // Preserve no-wrap flags when combining two truncations. The combined
++      // truncation is no-wrap only when both original truncations are.
++      if (auto *NewTrunc = dyn_cast<TruncInst>(Res))
++        if (auto *FirstTrunc = dyn_cast<TruncInst>(CSrc))
++          if (auto *SecondTrunc = dyn_cast<TruncInst>(&CI)) {
++            NewTrunc->setHasNoSignedWrap(FirstTrunc->hasNoSignedWrap() &&
++                                         SecondTrunc->hasNoSignedWrap());
++            NewTrunc->setHasNoUnsignedWrap(FirstTrunc->hasNoUnsignedWrap() &&
++                                           SecondTrunc->hasNoUnsignedWrap());
++          }
+       // Point debug users of the dying cast to the new one.
+       if (CSrc->hasOneUse())
+         replaceAllDbgUsesWith(*CSrc, *Res, CI, DT);
+diff --git a/llvm/test/Transforms/InstCombine/trunc.ll b/llvm/test/Transforms/InstCombine/trunc.ll
+index ea6c22d29f67fb..621170293e800f 100644
+--- a/llvm/test/Transforms/InstCombine/trunc.ll
++++ b/llvm/test/Transforms/InstCombine/trunc.ll
+@@ -1447,7 +1447,7 @@ define i8 @neg_trunc_i8_trunc_nuw_i16(i32 %x) {
+ 
+ define i8 @neg_trunc_nuw_i8_trunc_nuw_i16(i32 %x) {
+ ; CHECK-LABEL: @neg_trunc_nuw_i8_trunc_nuw_i16(
+-; CHECK-NEXT:    [[E:%.*]] = trunc i32 [[X:%.*]] to i8
++; CHECK-NEXT:    [[E:%.*]] = trunc nuw i32 [[X:%.*]] to i8
+ ; CHECK-NEXT:    ret i8 [[E]]
+ ;
+   %c = trunc nuw i32 %x to i16
+diff --git a/llvm/test/Transforms/InstCombine/zext.ll b/llvm/test/Transforms/InstCombine/zext.ll
+index 3fb1e77ae23355..2f993e84c24cba 100644
+--- a/llvm/test/Transforms/InstCombine/zext.ll
++++ b/llvm/test/Transforms/InstCombine/zext.ll
+@@ -18,6 +18,16 @@ define i64 @test_sext_zext(i16 %A) {
+   ret i64 %c2
+ }
+ 
++define i64 @zext_of_chained_trunc_nuw(i64 %x) {
++; CHECK-LABEL: @zext_of_chained_trunc_nuw(
++; CHECK-NEXT:    ret i64 [[X:%.*]]
++;
++  %t48 = trunc nuw i64 %x to i48
++  %t = trunc nuw i48 %t48 to i32
++  %z = zext i32 %t to i64
++  ret i64 %z
++}
++
+ define <2 x i64> @test2(<2 x i1> %A) {
+ ; CHECK-LABEL: @test2(
+ ; CHECK-NEXT:    [[XOR:%.*]] = xor <2 x i1> [[A:%.*]], splat (i1 true)
+diff --git a/llvm/test/Transforms/InstSimplify/cast.ll b/llvm/test/Transforms/InstSimplify/cast.ll
+index 8de8d0e0e013f1..094bbf62286ccb 100644
+--- a/llvm/test/Transforms/InstSimplify/cast.ll
++++ b/llvm/test/Transforms/InstSimplify/cast.ll
+@@ -67,6 +67,18 @@ define i64 @zext_of_trunc_nuw(i64 %x) {
+   ret i64 %z
+ }
+ 
++; A value-preserving zext of chained no-unsigned-wrap truncs folds back
++; to the source.
++define i64 @zext_of_chained_trunc_nuw(i64 %x) {
++; CHECK-LABEL: @zext_of_chained_trunc_nuw(
++; CHECK-NEXT:    ret i64 [[X:%.*]]
++;
++  %t48 = trunc nuw i64 %x to i48
++  %t = trunc nuw i48 %t48 to i32
++  %z = zext i32 %t to i64
++  ret i64 %z
++}
++
+ ; A value-preserving sext of a no-signed-wrap trunc folds back to the source.
+ define i64 @sext_of_trunc_nsw(i64 %x) {
+ ; CHECK-LABEL: @sext_of_trunc_nsw(
+@@ -77,6 +89,18 @@ define i64 @sext_of_trunc_nsw(i64 %x) {
+   ret i64 %s
+ }
+ 
++; A value-preserving sext of chained no-signed-wrap truncs folds back
++; to the source.
++define i64 @sext_of_chained_trunc_nsw(i64 %x) {
++; CHECK-LABEL: @sext_of_chained_trunc_nsw(
++; CHECK-NEXT:    ret i64 [[X:%.*]]
++;
++  %t48 = trunc nsw i64 %x to i48
++  %t = trunc nsw i48 %t48 to i32
++  %s = sext i32 %t to i64
++  ret i64 %s
++}
++
+ ; Same folds work on vectors.
+ define <2 x i64> @zext_of_trunc_nuw_vec(<2 x i64> %x) {
+ ; CHECK-LABEL: @zext_of_trunc_nuw_vec(

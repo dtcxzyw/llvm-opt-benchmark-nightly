@@ -206,10 +206,10 @@ bb.g:                                             ; preds = %bb.f
           to label %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error4kind.exit unwind label %bb.m, !inline_history !0
 
 bb.h:                                             ; preds = %bb.f
-  %i.z = lshr i64 %i.r, 32
+  %i.z = lshr i64 %i.r, 32                        ; 2 uses
   %i.aa = icmp ult ptr %i.q, inttoptr (i64 188978561024 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.z to i8   ; 2 uses
-  %i.ab = icmp ne i8 %switch.idx.cast.i.i.i, -1
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.z to i8
+  %i.ab = icmp ne i64 %i.z, 255
   call void @llvm.assume(i1 %i.aa)
   call void @llvm.assume(i1 %i.ab)
   br label %_RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error4kind.exit
@@ -258,7 +258,7 @@ bb.n:                                             ; preds = %_RNvMs1_NtNtCs3oUPo
 
 bb.o:                                             ; preds = %bb.n
   %i.ai = icmp ult ptr %i.q, inttoptr (i64 188978561024 to ptr)
-  %i.aj = and i64 %i.r, 1095216660480
+  %i.aj = and i64 %i.r, -4294967296
   %i.ak = icmp ne i64 %i.aj, 1095216660480
   call void @llvm.assume(i1 %i.ai)
   call void @llvm.assume(i1 %i.ak)
@@ -661,7 +661,7 @@ default.unreachable:                              ; preds = %bb.g
 
 bb.h:                                             ; preds = %bb.g
   %i.m = icmp ult ptr %.val, inttoptr (i64 188978561024 to ptr)
-  %i.n = and i64 %i.k, 1095216660480
+  %i.n = and i64 %i.k, -4294967296
   %i.o = icmp ne i64 %i.n, 1095216660480
   tail call void @llvm.assume(i1 %i.m)
   tail call void @llvm.assume(i1 %i.o)
@@ -711,7 +711,7 @@ default.unreachable:                              ; preds = %bb.c
 
 bb.d:                                             ; preds = %bb.c
   %i.d = icmp ult ptr %.8.val, inttoptr (i64 188978561024 to ptr)
-  %i.e = and i64 %i.b, 1095216660480
+  %i.e = and i64 %i.b, -4294967296
   %i.f = icmp ne i64 %i.e, 1095216660480
   tail call void @llvm.assume(i1 %i.d)
   tail call void @llvm.assume(i1 %i.f)
@@ -806,7 +806,7 @@ default.unreachable:                              ; preds = %bb.c
 
 bb.d:                                             ; preds = %bb.c
   %i.e = icmp ult ptr %.0.val, inttoptr (i64 188978561024 to ptr)
-  %i.f = and i64 %i.c, 1095216660480
+  %i.f = and i64 %i.c, -4294967296
   %i.g = icmp ne i64 %i.f, 1095216660480
   tail call void @llvm.assume(i1 %i.e)
   tail call void @llvm.assume(i1 %i.g)
@@ -1209,7 +1209,7 @@ default.unreachable:                              ; preds = %bb.b
 
 bb.c:                                             ; preds = %bb.b
   %i.e = icmp ult ptr %.8.val, inttoptr (i64 188978561024 to ptr)
-  %i.f = and i64 %i.c, 1095216660480
+  %i.f = and i64 %i.c, -4294967296
   %i.g = icmp ne i64 %i.f, 1095216660480
   tail call void @llvm.assume(i1 %i.e)
   tail call void @llvm.assume(i1 %i.g)
@@ -1612,7 +1612,7 @@ default.unreachable:                              ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.d = icmp ult ptr %.0.val, inttoptr (i64 188978561024 to ptr)
-  %i.e = and i64 %i.b, 1095216660480
+  %i.e = and i64 %i.b, -4294967296
   %i.f = icmp ne i64 %i.e, 1095216660480
   tail call void @llvm.assume(i1 %i.d)
   tail call void @llvm.assume(i1 %i.f)
@@ -2015,7 +2015,7 @@ bb.d:                                             ; preds = %bb.c
 .split28:                                         ; preds = %bb.c
   %i.p = lshr i64 %i.g, 32
   %i.q = icmp ult ptr %i.f, inttoptr (i64 188978561024 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.p to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.p to i8
   %spec.select.i.i.i = select i1 %i.q, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.r = icmp ne i8 %spec.select.i.i.i, -1
   call void @llvm.assume(i1 %i.r)
@@ -2065,7 +2065,7 @@ _RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit: ; pred
 bb.i:                                             ; preds = %.split28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.ad = icmp ult ptr %i.f, inttoptr (i64 188978561024 to ptr)
-  %i.ae = and i64 %i.g, 1095216660480
+  %i.ae = and i64 %i.g, -4294967296
   %i.af = icmp ne i64 %i.ae, 1095216660480
   call void @llvm.assume(i1 %i.ad)
   call void @llvm.assume(i1 %i.af)
@@ -2266,7 +2266,7 @@ bb.m:                                             ; preds = %.lr.ph121
 .split80:                                         ; preds = %.lr.ph121
   %i.bd = lshr i64 %i.av, 32
   %i.be = icmp ult ptr %i.au, inttoptr (i64 188978561024 to ptr) ; 2 uses
-  %switch.idx.cast.i.i.i = trunc i64 %i.bd to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.bd to i8
   %spec.select.i.i.i = select i1 %i.be, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.bf = icmp ne i8 %spec.select.i.i.i, -1
   call void @llvm.assume(i1 %i.bf)
@@ -2315,7 +2315,7 @@ _RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit: ; pred
 
 bb.n:                                             ; preds = %.split80
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %i.bu = and i64 %i.av, 1095216660480
+  %i.bu = and i64 %i.av, -4294967296
   %i.bv = icmp ne i64 %i.bu, 1095216660480
   call void @llvm.assume(i1 %i.be)
   call void @llvm.assume(i1 %i.bv)
@@ -2479,7 +2479,7 @@ bb.b:                                             ; preds = %.lr.ph
 .split28:                                         ; preds = %.lr.ph
   %i.q = lshr i64 %i.i, 32
   %i.r = icmp ult ptr %.val, inttoptr (i64 188978561024 to ptr) ; 2 uses
-  %switch.idx.cast.i.i.i = trunc i64 %i.q to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.q to i8
   %spec.select.i.i.i = select i1 %i.r, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.s = icmp ne i8 %spec.select.i.i.i, -1
   call void @llvm.assume(i1 %i.s)
@@ -2591,7 +2591,7 @@ bb.i:                                             ; preds = %.split29, %.split28
 
 bb.j:                                             ; preds = %.split28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %i.ay = and i64 %i.i, 1095216660480
+  %i.ay = and i64 %i.i, -4294967296
   %i.az = icmp ne i64 %i.ay, 1095216660480
   call void @llvm.assume(i1 %i.r)
   call void @llvm.assume(i1 %i.az)
@@ -2673,7 +2673,7 @@ bb.b:                                             ; preds = %.lr.ph
 .split28:                                         ; preds = %.lr.ph
   %i.q = lshr i64 %i.i, 32
   %i.r = icmp ult ptr %.val, inttoptr (i64 188978561024 to ptr) ; 2 uses
-  %switch.idx.cast.i.i.i = trunc i64 %i.q to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.q to i8
   %spec.select.i.i.i = select i1 %i.r, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.s = icmp ne i8 %spec.select.i.i.i, -1
   call void @llvm.assume(i1 %i.s)
@@ -2785,7 +2785,7 @@ bb.i:                                             ; preds = %.split29, %.split28
 
 bb.j:                                             ; preds = %.split28
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %i.ay = and i64 %i.i, 1095216660480
+  %i.ay = and i64 %i.i, -4294967296
   %i.az = icmp ne i64 %i.ay, 1095216660480
   call void @llvm.assume(i1 %i.r)
   call void @llvm.assume(i1 %i.az)
@@ -3188,7 +3188,7 @@ bb.c:                                             ; preds = %bb.b
 .split13:                                         ; preds = %bb.b
   %i.r = lshr i64 %i.i, 32
   %i.s = icmp ult ptr %i.j, inttoptr (i64 188978561024 to ptr) ; 2 uses
-  %switch.idx.cast.i.i.i = trunc i64 %i.r to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.r to i8
   %spec.select.i.i.i = select i1 %i.s, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.t = icmp ne i8 %spec.select.i.i.i, -1
   call void @llvm.assume(i1 %i.t)
@@ -3257,7 +3257,7 @@ _RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit: ; pred
 
 bb.g:                                             ; preds = %.split13
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
-  %i.an = and i64 %i.i, 1095216660480
+  %i.an = and i64 %i.i, -4294967296
   %i.ao = icmp ne i64 %i.an, 1095216660480
   call void @llvm.assume(i1 %i.s)
   call void @llvm.assume(i1 %i.ao)
@@ -3660,7 +3660,7 @@ default.unreachable:                              ; preds = %bb.dq, %bb.bh
 
 bb.bi:                                            ; preds = %bb.bh
   %i.gs = icmp ult ptr %i.gp, inttoptr (i64 188978561024 to ptr)
-  %i.gt = and i64 %i.gq, 1095216660480
+  %i.gt = and i64 %i.gq, -4294967296
   %i.gu = icmp ne i64 %i.gt, 1095216660480
   call void @llvm.assume(i1 %i.gs)
   call void @llvm.assume(i1 %i.gu)
@@ -4063,7 +4063,7 @@ bb.dq:                                            ; preds = %bb.dp
 
 bb.dr:                                            ; preds = %bb.dq
   %i.mu = icmp ult ptr %i.mr, inttoptr (i64 188978561024 to ptr)
-  %i.mv = and i64 %i.ms, 1095216660480
+  %i.mv = and i64 %i.ms, -4294967296
   %i.mw = icmp ne i64 %i.mv, 1095216660480
   call void @llvm.assume(i1 %i.mu)
   call void @llvm.assume(i1 %i.mw)
@@ -4466,7 +4466,7 @@ default.unreachable:                              ; preds = %bb.ba, %bb.at, %bb.
 
 bb.f:                                             ; preds = %bb.e
   %i.bf = icmp ult ptr %i.ba, inttoptr (i64 188978561024 to ptr)
-  %i.bg = and i64 %i.bd, 1095216660480
+  %i.bg = and i64 %i.bd, -4294967296
   %i.bh = icmp ne i64 %i.bg, 1095216660480
   call void @llvm.assume(i1 %i.bf)
   call void @llvm.assume(i1 %i.bh)
@@ -4694,7 +4694,7 @@ bb.x:                                             ; preds = %bb.w
 
 bb.y:                                             ; preds = %bb.x
   %i.dw = icmp ult ptr %i.dr, inttoptr (i64 188978561024 to ptr)
-  %i.dx = and i64 %i.du, 1095216660480
+  %i.dx = and i64 %i.du, -4294967296
   %i.dy = icmp ne i64 %i.dx, 1095216660480
   call void @llvm.assume(i1 %i.dw)
   call void @llvm.assume(i1 %i.dy)
@@ -4902,7 +4902,7 @@ bb.at:                                            ; preds = %bb.as
 
 bb.au:                                            ; preds = %bb.at
   %i.fd = icmp ult ptr %i.ey, inttoptr (i64 188978561024 to ptr)
-  %i.fe = and i64 %i.fb, 1095216660480
+  %i.fe = and i64 %i.fb, -4294967296
   %i.ff = icmp ne i64 %i.fe, 1095216660480
   call void @llvm.assume(i1 %i.fd)
   call void @llvm.assume(i1 %i.ff)
@@ -4962,7 +4962,7 @@ bb.ba:                                            ; preds = %bb.az
 
 bb.bb:                                            ; preds = %bb.ba
   %i.fn = icmp ult ptr %i.fj, inttoptr (i64 188978561024 to ptr)
-  %i.fo = and i64 %i.fl, 1095216660480
+  %i.fo = and i64 %i.fl, -4294967296
   %i.fp = icmp ne i64 %i.fo, 1095216660480
   call void @llvm.assume(i1 %i.fn)
   call void @llvm.assume(i1 %i.fp)
@@ -5138,7 +5138,7 @@ bb.bq:                                            ; preds = %_RINvNtCs3oUPovFnLW
 
 bb.br:                                            ; preds = %bb.bq
   %i.gp = icmp ult ptr %i.gl, inttoptr (i64 188978561024 to ptr)
-  %i.gq = and i64 %i.gn, 1095216660480
+  %i.gq = and i64 %i.gn, -4294967296
   %i.gr = icmp ne i64 %i.gq, 1095216660480
   call void @llvm.assume(i1 %i.gp)
   call void @llvm.assume(i1 %i.gr)
@@ -5541,7 +5541,7 @@ default.unreachable:                              ; preds = %bb.dd, %bb.bp, %bb.
 
 bb.ao:                                            ; preds = %bb.an
   %i.dp = icmp ult ptr %.val61.i, inttoptr (i64 188978561024 to ptr)
-  %i.dq = and i64 %i.dn, 1095216660480
+  %i.dq = and i64 %i.dn, -4294967296
   %i.dr = icmp ne i64 %i.dq, 1095216660480
   call void @llvm.assume(i1 %i.dp)
   call void @llvm.assume(i1 %i.dr)
@@ -5732,7 +5732,7 @@ bb.bp:                                            ; preds = %_RINvNtCs3oUPovFnLW
 
 bb.bq:                                            ; preds = %bb.bp
   %i.ex = icmp ult ptr %.val59.i, inttoptr (i64 188978561024 to ptr)
-  %i.ey = and i64 %i.ev, 1095216660480
+  %i.ey = and i64 %i.ev, -4294967296
   %i.ez = icmp ne i64 %i.ey, 1095216660480
   call void @llvm.assume(i1 %i.ex)
   call void @llvm.assume(i1 %i.ez)
@@ -6135,7 +6135,7 @@ bb.dd:                                            ; preds = %bb.dc
 
 bb.de:                                            ; preds = %bb.dd
   %i.il = icmp ult ptr %i.ii, inttoptr (i64 188978561024 to ptr)
-  %i.im = and i64 %i.ij, 1095216660480
+  %i.im = and i64 %i.ij, -4294967296
   %i.in = icmp ne i64 %i.im, 1095216660480
   call void @llvm.assume(i1 %i.il)
   call void @llvm.assume(i1 %i.in)
@@ -6538,7 +6538,7 @@ default.unreachable:                              ; preds = %bb.e
 
 bb.f:                                             ; preds = %bb.e
   %i.cf = icmp ult ptr %i.cc, inttoptr (i64 188978561024 to ptr)
-  %i.cg = and i64 %i.cd, 1095216660480
+  %i.cg = and i64 %i.cd, -4294967296
   %i.ch = icmp ne i64 %i.cg, 1095216660480
   call void @llvm.assume(i1 %i.cf)
   call void @llvm.assume(i1 %i.ch)
@@ -6941,7 +6941,7 @@ default.unreachable:                              ; preds = %bb.c
 
 bb.d:                                             ; preds = %bb.c
   %i.as = icmp ult ptr %i.ap, inttoptr (i64 188978561024 to ptr)
-  %i.at = and i64 %i.aq, 1095216660480
+  %i.at = and i64 %i.aq, -4294967296
   %i.au = icmp ne i64 %i.at, 1095216660480
   call void @llvm.assume(i1 %i.as)
   call void @llvm.assume(i1 %i.au)
@@ -7344,7 +7344,7 @@ bb.g:                                             ; preds = %bb.f
 .split11:                                         ; preds = %bb.f
   %i.z = lshr i64 %i.q, 32
   %i.aa = icmp ult ptr %i.p, inttoptr (i64 188978561024 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.z to i8
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.z to i8
   %spec.select.i.i.i = select i1 %i.aa, i8 %switch.idx.cast.i.i.i, i8 -1 ; 2 uses
   %i.ab = icmp ne i8 %spec.select.i.i.i, -1
   call void @llvm.assume(i1 %i.ab)
@@ -7389,7 +7389,7 @@ _RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error14is_interrupted.exit: ; pred
 bb.j:                                             ; preds = %.split11
   call void @llvm.lifetime.start.p0(ptr nonnull %i.a)
   %i.am = icmp ult ptr %i.p, inttoptr (i64 188978561024 to ptr)
-  %i.an = and i64 %i.q, 1095216660480
+  %i.an = and i64 %i.q, -4294967296
   %i.ao = icmp ne i64 %i.an, 1095216660480
   call void @llvm.assume(i1 %i.am)
   call void @llvm.assume(i1 %i.ao)
@@ -7527,7 +7527,7 @@ default.unreachable:                              ; preds = %bb.l
 
 bb.m:                                             ; preds = %bb.l
   %i.v = icmp ult ptr %i.r, inttoptr (i64 188978561024 to ptr)
-  %i.w = and i64 %i.t, 1095216660480
+  %i.w = and i64 %i.t, -4294967296
   %i.x = icmp ne i64 %i.w, 1095216660480
   tail call void @llvm.assume(i1 %i.v)
   tail call void @llvm.assume(i1 %i.x)
@@ -7930,7 +7930,7 @@ default.unreachable:                              ; preds = %bb.q
 
 bb.r:                                             ; preds = %bb.q
   %i.ax = icmp ult ptr %i.at, inttoptr (i64 188978561024 to ptr)
-  %i.ay = and i64 %i.av, 1095216660480
+  %i.ay = and i64 %i.av, -4294967296
   %i.az = icmp ne i64 %i.ay, 1095216660480
   tail call void @llvm.assume(i1 %i.ax)
   tail call void @llvm.assume(i1 %i.az)
@@ -8333,15 +8333,14 @@ _RNvMs1_NtNtCs3oUPovFnLWP_4core2io5errorNtB5_5Error4kind.exit.thread: ; preds = 
   br label %bb.cs
 
 bb.cq:                                            ; preds = %bb.cd
-  %i.nu = lshr i64 %i.na, 32
-  %switch.idx.cast.i.i.i = trunc i64 %i.nu to i8  ; 2 uses
-  %i.nv = icmp ne i8 %switch.idx.cast.i.i.i, -1
+  %i.nu = lshr i64 %i.na, 32                      ; 2 uses
+  %i.nv = icmp ne i64 %i.nu, 255
   call void @llvm.assume(i1 %i.nv)
-  %i.nw = icmp eq i8 %switch.idx.cast.i.i.i, 35
+  %i.nw = icmp eq i64 %i.nu, 35
   %.223554 = select i1 %i.nw, i32 130, i32 1
   call void @llvm.lifetime.start.p0(ptr nonnull %i.ck)
   %i.nx = icmp ult ptr %i.mw, inttoptr (i64 188978561024 to ptr)
-  %i.ny = and i64 %i.na, 1095216660480
+  %i.ny = and i64 %i.na, -4294967296
   %i.nz = icmp ne i64 %i.ny, 1095216660480
   call void @llvm.assume(i1 %i.nx)
   call void @llvm.assume(i1 %i.nz)
@@ -8638,7 +8637,7 @@ bb.du:                                            ; preds = %bb.dt
 
 bb.dv:                                            ; preds = %bb.du
   %i.pz = icmp ult ptr %i.pw, inttoptr (i64 188978561024 to ptr)
-  %i.qa = and i64 %i.px, 1095216660480
+  %i.qa = and i64 %i.px, -4294967296
   %i.qb = icmp ne i64 %i.qa, 1095216660480
   call void @llvm.assume(i1 %i.pz)
   call void @llvm.assume(i1 %i.qb)
@@ -9041,7 +9040,7 @@ bb.wi:                                            ; preds = %bb.wh
 
 bb.wj:                                            ; preds = %bb.wi
   %i.bim = icmp ult ptr %i.bih, inttoptr (i64 188978561024 to ptr)
-  %i.bin = and i64 %i.bik, 1095216660480
+  %i.bin = and i64 %i.bik, -4294967296
   %i.bio = icmp ne i64 %i.bin, 1095216660480
   call void @llvm.assume(i1 %i.bim)
   call void @llvm.assume(i1 %i.bio)
@@ -9444,7 +9443,7 @@ bb.aad:                                           ; preds = %bb.aac
 
 bb.aae:                                           ; preds = %bb.aad
   %i.bmx = icmp ult ptr %i.pn, inttoptr (i64 188978561024 to ptr)
-  %i.bmy = and i64 %i.bmv, 1095216660480
+  %i.bmy = and i64 %i.bmv, -4294967296
   %i.bmz = icmp ne i64 %i.bmy, 1095216660480
   call void @llvm.assume(i1 %i.bmx)
   call void @llvm.assume(i1 %i.bmz)
@@ -9847,7 +9846,7 @@ default.unreachable:                              ; preds = %bb.c
 
 bb.d:                                             ; preds = %bb.c
   %i.i = icmp ult ptr %i.e, inttoptr (i64 188978561024 to ptr)
-  %i.j = and i64 %i.g, 1095216660480
+  %i.j = and i64 %i.g, -4294967296
   %i.k = icmp ne i64 %i.j, 1095216660480
   tail call void @llvm.assume(i1 %i.i)
   tail call void @llvm.assume(i1 %i.k)

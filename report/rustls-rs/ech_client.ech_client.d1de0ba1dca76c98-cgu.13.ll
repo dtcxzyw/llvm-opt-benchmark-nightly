@@ -204,10 +204,10 @@ bb.bb:                                            ; preds = %bb.ba
           to label %_RNvMs1_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_5Error4kind.exit unwind label %.loopexit176, !inline_history !1254
 
 bb.bc:                                            ; preds = %bb.ba
-  %i.gl = lshr i64 %i.gd, 32
+  %i.gl = lshr i64 %i.gd, 32                      ; 2 uses
   %i.gm = icmp ult ptr %.val148, inttoptr (i64 188978561024 to ptr)
-  %switch.idx.cast.i.i.i = trunc i64 %i.gl to i8  ; 2 uses
-  %i.gn = icmp ne i8 %switch.idx.cast.i.i.i, -1
+  %switch.idx.cast.i.i.i = trunc nuw i64 %i.gl to i8
+  %i.gn = icmp ne i64 %i.gl, 255
   call void @llvm.assume(i1 %i.gm)
   call void @llvm.assume(i1 %i.gn)
   br label %_RNvMs1_NtNtCsj6eKBz9Db1c_4core2io5errorNtB5_5Error4kind.exit

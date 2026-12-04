@@ -202,7 +202,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !84439, !alias.scope !84349, !noundef !1619
   br label %bb.g, !dbg !84440
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !84352
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !84441
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !84442
@@ -605,7 +605,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !84808, !alias.scope !84718, !noundef !1619
   br label %bb.g, !dbg !84809
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !84721
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !84810
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !84811
@@ -1008,7 +1008,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !85177, !alias.scope !85087, !noundef !1619
   br label %bb.g, !dbg !85178
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !85090
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !85179
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !85180
@@ -1411,7 +1411,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !85546, !alias.scope !85456, !noundef !1619
   br label %bb.g, !dbg !85547
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !85459
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !85548
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !85549
@@ -1814,7 +1814,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !94639, !alias.scope !94549, !noundef !1619
   br label %bb.g, !dbg !94640
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !94552
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !94641
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !94642
@@ -2217,7 +2217,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !95008, !alias.scope !94918, !noundef !1619
   br label %bb.g, !dbg !95009
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !94921
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !95010
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !95011
@@ -2620,7 +2620,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !95377, !alias.scope !95287, !noundef !1619
   br label %bb.g, !dbg !95378
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !95290
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !95379
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !95380
@@ -3023,7 +3023,7 @@ bb.f:                                             ; preds = %bb.b
   %i.aj = load i128, ptr %i.ai, align 16, !dbg !95746, !alias.scope !95656, !noundef !1619
   br label %bb.g, !dbg !95747
 
-bb.g:                                             ; preds = %bb.b, %bb.f
+bb.g:                                             ; preds = %bb.f, %bb.b
   %.sroa.522.0 = phi i128 [ undef, %bb.b ], [ %i.aj, %bb.f ], !dbg !95659
   %.sroa.021.0 = phi i128 [ 0, %bb.b ], [ 1, %bb.f ], !dbg !95748
   call void @llvm.lifetime.start.p0(ptr nonnull %i.s), !dbg !95749

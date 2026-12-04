@@ -202,7 +202,7 @@ declare void @errfinish(ptr noundef, i32 noundef, ptr noundef) local_unnamed_add
 declare void @llvm.lifetime.end.p0(ptr captures(none)) #2
 
 ; Function Attrs: nounwind uwtable
-define dso_local zeroext range(i16 0, -1) i16 @replorigin_create(ptr noundef %0) local_unnamed_addr #0 {
+define dso_local zeroext range(i16 1, -1) i16 @replorigin_create(ptr noundef %0) local_unnamed_addr #0 {
 bb.a:
   %1 = alloca %struct.SnapshotData, align 8       ; 4 uses
   %2 = alloca %struct.ScanKeyData, align 8        ; 4 uses
@@ -285,7 +285,7 @@ bb.i:                                             ; preds = %.thread24, %bb.h
 
 bb.j:                                             ; preds = %bb.h
   call void @heap_freetuple(ptr noundef nonnull %i.r) #11
-  %i.w = trunc i64 %indvars.iv to i16
+  %i.w = trunc nuw i64 %indvars.iv to i16
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #11
   call void @llvm.lifetime.end.p0(ptr nonnull %1) #11
   ret i16 %i.w
@@ -688,7 +688,7 @@ bb.c:                                             ; preds = %bb.b, %bb.a
 }
 
 ; Function Attrs: nounwind uwtable
-define dso_local range(i64 0, 65535) i64 @pg_replication_origin_create(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
+define dso_local range(i64 1, 65535) i64 @pg_replication_origin_create(ptr nofree noundef readonly captures(none) %0) local_unnamed_addr #0 {
 bb.a:
   %i.a = tail call zeroext i1 @RecoveryInProgress() #11
   br i1 %i.a, label %bb.b, label %replorigin_check_prerequisites.exit

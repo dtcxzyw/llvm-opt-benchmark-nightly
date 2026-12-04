@@ -202,8 +202,7 @@ bb.i:                                             ; preds = %bb.h
 bb.j:                                             ; preds = %bb.i, %bb.h
   %.020.i.i = phi ptr [ %i.bg, %bb.h ], [ %i.bn, %bb.i ] ; 2 uses
   %i.bo = call noundef ptr @_ZNK4llvm11VPIntrinsic20getVectorLengthParamEv(ptr noundef nonnull align 8 dereferenceable(92) %0) #18 ; 4 uses
-  %i.bp = call i64 @_ZNK4llvm11VPIntrinsic21getStaticVectorLengthEv(ptr noundef nonnull align 8 dereferenceable(92) %0) #18 ; 3 uses
-  %.sroa.03.0.insert.ext.i.i = and i64 %i.bp, 1099511627775 ; 2 uses
+  %i.bp = call i64 @_ZNK4llvm11VPIntrinsic21getStaticVectorLengthEv(ptr noundef nonnull align 8 dereferenceable(92) %0) #18 ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %17)
   call void @llvm.lifetime.start.p0(ptr nonnull %18)
   %i.bq = and i64 %i.bp, 4294967296
@@ -213,7 +212,8 @@ bb.j:                                             ; preds = %bb.i, %bb.h
 bb.k:                                             ; preds = %bb.j
   %i.br = load ptr, ptr %i.ap, align 8, !tbaa !73, !nonnull !21, !align !45
   %i.bs = call noundef ptr @_ZN4llvm4Type9getInt1TyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %i.br) #18
-  %i.bt = call noundef ptr @_ZN4llvm10VectorType3getEPNS_4TypeENS_12ElementCountE(ptr noundef %i.bs, i64 range(i64 0, 1099511627776) %.sroa.03.0.insert.ext.i.i) #18
+  %.sroa.05.0.insert.insert8.i.i.i = and i64 %i.bp, 8589934591
+  %i.bt = call noundef ptr @_ZN4llvm10VectorType3getEPNS_4TypeENS_12ElementCountE(ptr noundef %i.bs, i64 %.sroa.05.0.insert.insert8.i.i.i) #18
   %i.bu = load ptr, ptr %i.ap, align 8, !tbaa !73, !nonnull !21, !align !45
   %i.bv = call noundef ptr @_ZN4llvm4Type10getInt32TyERNS_11LLVMContextE(ptr noundef nonnull align 8 dereferenceable(8) %i.bu) #18
   %i.bw = call noundef ptr @_ZN4llvm11ConstantInt3getEPNS_11IntegerTypeEmbb(ptr noundef %i.bv, i64 noundef 0, i1 noundef zeroext false, i1 noundef zeroext false) #18
@@ -252,7 +252,8 @@ bb.l:                                             ; preds = %bb.j
   store i16 257, ptr %i.ch, align 8
   %i.ci = call noundef ptr @_ZN4llvm13IRBuilderBase17CreateVectorSplatEjPNS_5ValueERKNS_5TwineE(ptr noundef nonnull align 8 dereferenceable(104) %23, i32 noundef %.sroa.05.0.extract.trunc.i.i.i, ptr noundef nonnull %i.bo, ptr noundef nonnull align 8 dereferenceable(34) %20) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %20) #18
-  %i.cj = call noundef ptr @_ZN4llvm10VectorType3getEPNS_4TypeENS_12ElementCountE(ptr noundef %i.cg, i64 range(i64 0, 1099511627776) %.sroa.03.0.insert.ext.i.i) #18
+  %.sroa.05.0.insert.ext.i.i.i = and i64 %i.bp, 4294967295
+  %i.cj = call noundef ptr @_ZN4llvm10VectorType3getEPNS_4TypeENS_12ElementCountE(ptr noundef %i.cg, i64 %.sroa.05.0.insert.ext.i.i.i) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %21) #18
   %i.ck = getelementptr inbounds nuw i8, ptr %21, i64 32
   store i16 257, ptr %i.ck, align 8
@@ -655,7 +656,7 @@ bb.f:                                             ; preds = %bb.e
   call void @_ZNK4llvm13IRBuilderBase20SetInstDebugLocationEPNS_11InstructionE(ptr noundef nonnull align 8 dereferenceable(88) %0, ptr noundef nonnull %i.u) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %4)
-  %i.ac = trunc i16 %.sroa.9.0.extract.shift to i1
+  %i.ac = trunc nuw i16 %.sroa.9.0.extract.shift to i1
   br i1 %i.ac, label %bb.g, label %bb.o
 
 bb.g:                                             ; preds = %bb.f
@@ -669,7 +670,7 @@ bb.g:                                             ; preds = %bb.f
   br label %bb.o
 
 bb.h:                                             ; preds = %bb.e
-  %i.ai = trunc i16 %.sroa.9.0.extract.shift to i1
+  %i.ai = trunc nuw i16 %.sroa.9.0.extract.shift to i1
   %.sroa.0.0.i.i = select i1 %i.ai, i8 %.sroa.02.0.extract.trunc, i8 0
   %i.aj = tail call noundef ptr @_ZN4llvm13IRBuilderBase17CreateMaskedStoreEPNS_5ValueES2_NS_5AlignES2_(ptr noundef nonnull align 8 dereferenceable(88) %0, ptr noundef %i.d, ptr noundef %i.c, i8 %.sroa.0.0.i.i, ptr noundef %i.b) #18
   br label %bb.o
@@ -710,7 +711,7 @@ bb.j:                                             ; preds = %bb.i
   call void @llvm.lifetime.end.p0(ptr nonnull %2) #18
   call void @llvm.lifetime.end.p0(ptr nonnull %3)
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #18
-  %i.ba = trunc i16 %.sroa.9.0.extract.shift to i1
+  %i.ba = trunc nuw i16 %.sroa.9.0.extract.shift to i1
   br i1 %i.ba, label %bb.k, label %bb.o
 
 bb.k:                                             ; preds = %bb.j
@@ -724,7 +725,7 @@ bb.k:                                             ; preds = %bb.j
   br label %bb.o
 
 bb.l:                                             ; preds = %bb.i
-  %i.bg = trunc i16 %.sroa.9.0.extract.shift to i1
+  %i.bg = trunc nuw i16 %.sroa.9.0.extract.shift to i1
   %.sroa.0.0.i.i49 = select i1 %i.bg, i8 %.sroa.02.0.extract.trunc, i8 0
   call void @llvm.lifetime.start.p0(ptr nonnull %7) #18
   %i.bh = getelementptr inbounds nuw i8, ptr %7, i64 32
@@ -739,7 +740,7 @@ bb.m:                                             ; preds = %_ZL13isAllTrueMaskP
   %i.bl = getelementptr inbounds nuw i8, ptr %i.bk, i64 24
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !120
   %i.bn = tail call i8 @_ZNK4llvm10DataLayout16getPrefTypeAlignEPNS_4TypeE(ptr noundef nonnull align 8 dereferenceable(912) %i.a, ptr noundef %i.bm) #18
-  %i.bo = trunc i16 %.sroa.9.0.extract.shift to i1
+  %i.bo = trunc nuw i16 %.sroa.9.0.extract.shift to i1
   %.sroa.0.0.i = select i1 %i.bo, i8 %.sroa.02.0.extract.trunc, i8 %i.bn
   %i.bp = tail call noundef ptr @_ZN4llvm13IRBuilderBase19CreateMaskedScatterEPNS_5ValueES2_NS_5AlignES2_(ptr noundef nonnull align 8 dereferenceable(88) %0, ptr noundef nonnull %i.d, ptr noundef %i.c, i8 %.sroa.0.0.i, ptr noundef %i.b) #18
   br label %bb.o
@@ -750,7 +751,7 @@ bb.n:                                             ; preds = %_ZL13isAllTrueMaskP
   %i.bs = getelementptr inbounds nuw i8, ptr %i.br, i64 24
   %i.bt = load ptr, ptr %i.bs, align 8, !tbaa !120
   %i.bu = tail call i8 @_ZNK4llvm10DataLayout16getPrefTypeAlignEPNS_4TypeE(ptr noundef nonnull align 8 dereferenceable(912) %i.a, ptr noundef %i.bt) #18
-  %i.bv = trunc i16 %.sroa.9.0.extract.shift to i1
+  %i.bv = trunc nuw i16 %.sroa.9.0.extract.shift to i1
   %.sroa.0.0.i52 = select i1 %i.bv, i8 %.sroa.02.0.extract.trunc, i8 %i.bu
   call void @llvm.lifetime.start.p0(ptr nonnull %8) #18
   %i.bw = getelementptr inbounds nuw i8, ptr %8, i64 32

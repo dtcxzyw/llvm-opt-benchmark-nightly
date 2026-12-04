@@ -205,7 +205,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   %.0271 = phi i64 [ %i.kc, %_ZN7testing15AssertionResultD2Ev.exit156 ], [ 0, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb1ELb1EEEJEE6rehashEm.exit ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #43
   %i.dw = trunc nuw nsw i64 %.0271 to i32
-  %i.dx = trunc i64 %.0271 to i8                  ; 3 uses
+  %i.dx = trunc nuw nsw i64 %.0271 to i8          ; 3 uses
   %.val.i = load i64, ptr %14, align 8            ; 7 uses
   %i.dy = and i64 %.val.i, 254
   %i.dz = icmp eq i64 %i.dy, 0
@@ -237,8 +237,8 @@ bb.v:                                             ; preds = %.lr.ph272
   %notmask.i.i.i.i.i.i = shl nsw i64 -1, %i.ed
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i, i32 0, i32 1, i32 1)
   %i.ee = lshr i64 %.val.i, 8
-  %23 = xor i64 %i.ee, %.0271
-  %24 = and i64 %23, 255
+  %23 = and i64 %i.ee, 255
+  %24 = xor i64 %23, %.0271
   %i.ef = zext nneg i64 %24 to i128
   %i.eg = mul nuw nsw i128 %i.ef, 8779197792823184629 ; 2 uses
   %i.eh = lshr i128 %i.eg, 64
@@ -458,8 +458,8 @@ bb.ak:                                            ; preds = %.lr.ph.i.i
   %notmask.i.i.i.i.i.i118 = shl nsw i64 -1, %i.gw
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i117, i32 0, i32 1, i32 1)
   %i.gx = lshr i64 %.val.i, 8
-  %25 = xor i64 %i.gx, %.0271
-  %26 = and i64 %25, 255
+  %25 = and i64 %i.gx, 255
+  %26 = xor i64 %25, %.0271
   %i.gy = zext nneg i64 %26 to i128
   %i.gz = mul nuw nsw i128 %i.gy, 8779197792823184629 ; 2 uses
   %i.ha = lshr i128 %i.gz, 64
@@ -862,7 +862,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   %.0271 = phi i64 [ %i.kc, %_ZN7testing15AssertionResultD2Ev.exit156 ], [ 0, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIaLb0ELb1EEEJEE6rehashEm.exit ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #43
   %i.dw = trunc nuw nsw i64 %.0271 to i32
-  %i.dx = trunc i64 %.0271 to i8                  ; 3 uses
+  %i.dx = trunc nuw nsw i64 %.0271 to i8          ; 3 uses
   %.val.i = load i64, ptr %14, align 8            ; 7 uses
   %i.dy = and i64 %.val.i, 254
   %i.dz = icmp eq i64 %i.dy, 0
@@ -894,8 +894,8 @@ bb.v:                                             ; preds = %.lr.ph272
   %notmask.i.i.i.i.i.i = shl nsw i64 -1, %i.ed
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i, i32 0, i32 1, i32 1)
   %i.ee = lshr i64 %.val.i, 8
-  %23 = xor i64 %i.ee, %.0271
-  %24 = and i64 %23, 255
+  %23 = and i64 %i.ee, 255
+  %24 = xor i64 %23, %.0271
   %i.ef = zext nneg i64 %24 to i128
   %i.eg = mul nuw nsw i128 %i.ef, 8779197792823184629 ; 2 uses
   %i.eh = lshr i128 %i.eg, 64
@@ -1115,8 +1115,8 @@ bb.ak:                                            ; preds = %.lr.ph.i.i
   %notmask.i.i.i.i.i.i118 = shl nsw i64 -1, %i.gw
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i117, i32 0, i32 1, i32 1)
   %i.gx = lshr i64 %.val.i, 8
-  %25 = xor i64 %i.gx, %.0271
-  %26 = and i64 %25, 255
+  %25 = and i64 %i.gx, 255
+  %26 = xor i64 %25, %.0271
   %i.gy = zext nneg i64 %26 to i128
   %i.gz = mul nuw nsw i128 %i.gy, 8779197792823184629 ; 2 uses
   %i.ha = lshr i128 %i.gz, 64
@@ -1519,7 +1519,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   %.0271 = phi i64 [ %i.kg, %_ZN7testing15AssertionResultD2Ev.exit156 ], [ 0, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb1ELb1EEEJEE6rehashEm.exit ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #43
   %i.dw = trunc nuw nsw i64 %.0271 to i32
-  %i.dx = trunc i64 %.0271 to i16                 ; 3 uses
+  %i.dx = trunc nuw nsw i64 %.0271 to i16         ; 3 uses
   %.val.i = load i64, ptr %14, align 8            ; 7 uses
   %i.dy = and i64 %.val.i, 254
   %i.dz = icmp eq i64 %i.dy, 0
@@ -1922,7 +1922,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   %.0271 = phi i64 [ %i.kg, %_ZN7testing15AssertionResultD2Ev.exit156 ], [ 0, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIsLb0ELb1EEEJEE6rehashEm.exit ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #43
   %i.dw = trunc nuw nsw i64 %.0271 to i32
-  %i.dx = trunc i64 %.0271 to i16                 ; 3 uses
+  %i.dx = trunc nuw nsw i64 %.0271 to i16         ; 3 uses
   %.val.i = load i64, ptr %14, align 8            ; 7 uses
   %i.dy = and i64 %.val.i, 254
   %i.dz = icmp eq i64 %i.dy, 0
@@ -2325,7 +2325,7 @@ _ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111Val
   %.0286 = phi i64 [ %i.ka, %_ZN7testing15AssertionResultD2Ev.exit157 ], [ 0, %_ZN4absl12lts_2026052618container_internal12raw_hash_setINS1_12_GLOBAL__N_111ValuePolicyIhLb0ELb0EEEJNS0_13hash_internal4HashIhEESt8equal_toIhENS1_21MinimumAlignmentAllocIhEEEE6rehashEm.exit ] ; 6 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %15) #43
   %i.du = trunc nuw nsw i64 %.0286 to i32
-  %i.dv = trunc i64 %.0286 to i8                  ; 3 uses
+  %i.dv = trunc nuw nsw i64 %.0286 to i8          ; 3 uses
   %.val.i = load i64, ptr %14, align 8            ; 7 uses
   %i.dw = and i64 %.val.i, 254
   %i.dx = icmp eq i64 %i.dw, 0
@@ -2358,8 +2358,8 @@ bb.w:                                             ; preds = %.lr.ph287
   %notmask.i.i.i.i.i.i = shl nsw i64 -1, %i.eb
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i, i32 0, i32 1, i32 1)
   %i.ec = lshr i64 %.val.i, 8
-  %23 = xor i64 %i.ec, %.0286
-  %24 = and i64 %23, 255
+  %23 = and i64 %i.ec, 255
+  %24 = xor i64 %23, %.0286
   %i.ed = zext nneg i64 %24 to i128
   %i.ee = mul nuw nsw i128 %i.ed, 8779197792823184629 ; 2 uses
   %i.ef = lshr i128 %i.ee, 64
@@ -2579,8 +2579,8 @@ bb.al:                                            ; preds = %.lr.ph.i.i
   %notmask.i.i.i.i.i.i118 = shl nsw i64 -1, %i.gu
   call void @llvm.prefetch.p0(ptr %.sroa.0.0.copyload.i.i.i.i.i117, i32 0, i32 1, i32 1)
   %i.gv = lshr i64 %.val.i, 8
-  %25 = xor i64 %i.gv, %.0286
-  %26 = and i64 %25, 255
+  %25 = and i64 %i.gv, 255
+  %26 = xor i64 %25, %.0286
   %i.gw = zext nneg i64 %26 to i128
   %i.gx = mul nuw nsw i128 %i.gw, 8779197792823184629 ; 2 uses
   %i.gy = lshr i128 %i.gx, 64

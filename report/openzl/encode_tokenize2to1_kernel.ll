@@ -152,7 +152,7 @@ bb.b:                                             ; preds = %bb.f, %bb.a
 bb.c:                                             ; preds = %bb.b
   %i.c = trunc i64 %.01112.i to i8
   store i8 %i.c, ptr %i.a, align 1, !tbaa !17
-  %i.d = trunc i64 %indvars.iv.i to i16
+  %i.d = trunc nuw i64 %indvars.iv.i to i16
   %i.e = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %.01112.i
   store i16 %i.d, ptr %i.e, align 2, !tbaa !16
   %i.f = add i64 %.01112.i, 1
@@ -169,7 +169,7 @@ bb.d:                                             ; preds = %bb.c, %bb.b
 bb.e:                                             ; preds = %bb.d
   %i.i = trunc i64 %.1.i to i8
   store i8 %i.i, ptr %i.g, align 1, !tbaa !17
-  %i.j = trunc i64 %indvars.iv.next.i to i16
+  %i.j = trunc nuw i64 %indvars.iv.next.i to i16
   %i.k = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %.1.i
   store i16 %i.j, ptr %i.k, align 2, !tbaa !16
   %i.l = add i64 %.1.i, 1
@@ -346,7 +346,7 @@ detectPresents.exit:                              ; preds = %bb.d, %detectPresen
 bb.b:                                             ; preds = %detectPresents.exit
   %i.ac = trunc i64 %.01112.i to i8
   store i8 %i.ac, ptr %i.aa, align 1, !tbaa !17
-  %i.ad = trunc i64 %indvars.iv.i to i16
+  %i.ad = trunc nuw i64 %indvars.iv.i to i16
   %i.ae = getelementptr inbounds nuw [2 x i8], ptr %3, i64 %.01112.i
   store i16 %i.ad, ptr %i.ae, align 2, !tbaa !16
   %i.af = add i64 %.01112.i, 1
@@ -363,7 +363,7 @@ detectPresents.exit.1:                            ; preds = %bb.b, %detectPresen
 bb.c:                                             ; preds = %detectPresents.exit.1
   %i.ai = trunc i64 %.1.i to i8
   store i8 %i.ai, ptr %i.ag, align 1, !tbaa !17
-  %i.aj = trunc i64 %indvars.iv.next.i to i16
+  %i.aj = trunc nuw i64 %indvars.iv.next.i to i16
   %i.ak = getelementptr inbounds nuw [2 x i8], ptr %3, i64 %.1.i
   store i16 %i.aj, ptr %i.ak, align 2, !tbaa !16
   %i.al = add i64 %.1.i, 1
@@ -541,7 +541,7 @@ detectPresents.exit.i:                            ; preds = %bb.d, %detectPresen
 bb.b:                                             ; preds = %detectPresents.exit.i
   %i.ad = trunc i64 %.01112.i.i to i8
   store i8 %i.ad, ptr %i.ab, align 2, !tbaa !17
-  %i.ae = trunc i64 %indvars.iv.i.i to i16
+  %i.ae = trunc nuw i64 %indvars.iv.i.i to i16
   %i.af = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %.01112.i.i
   store i16 %i.ae, ptr %i.af, align 2, !tbaa !16
   %i.ag = add i64 %.01112.i.i, 1
@@ -558,7 +558,7 @@ detectPresents.exit.i.1:                          ; preds = %bb.b, %detectPresen
 bb.c:                                             ; preds = %detectPresents.exit.i.1
   %i.aj = trunc i64 %.1.i.i to i8
   store i8 %i.aj, ptr %i.ah, align 1, !tbaa !17
-  %i.ak = trunc i64 %indvars.iv.next.i.i to i16
+  %i.ak = trunc nuw i64 %indvars.iv.next.i.i to i16
   %i.al = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %.1.i.i
   store i16 %i.ak, ptr %i.al, align 2, !tbaa !16
   %i.am = add i64 %.1.i.i, 1
@@ -925,7 +925,7 @@ bb.a:
 bb.b:                                             ; preds = %.preheader
   %i.g = trunc i64 %.01112.i.i to i8
   store i8 %i.g, ptr %i.e, align 1, !tbaa !17
-  %i.h = trunc i64 %indvars.iv.i.i to i16
+  %i.h = trunc nuw i64 %indvars.iv.i.i to i16
   %i.i = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %.01112.i.i
   store i16 %i.h, ptr %i.i, align 2, !tbaa !16
   %i.j = add i64 %.01112.i.i, 1
@@ -942,7 +942,7 @@ bb.b:                                             ; preds = %.preheader
 bb.c:                                             ; preds = %.preheader.1
   %i.m = trunc i64 %.1.i.i to i8
   store i8 %i.m, ptr %i.k, align 1, !tbaa !17
-  %i.n = trunc i64 %indvars.iv.next.i.i to i16
+  %i.n = trunc nuw i64 %indvars.iv.next.i.i to i16
   %i.o = getelementptr inbounds nuw [2 x i8], ptr %2, i64 %.1.i.i
   store i16 %i.n, ptr %i.o, align 2, !tbaa !16
   %i.p = add i64 %.1.i.i, 1
@@ -1019,7 +1019,7 @@ bb.e:                                             ; preds = %.preheader20
   store i8 %i.av, ptr %i.at, align 1, !tbaa !17
   %i.aw = shl i64 %.01112.i, 1
   %i.ax = getelementptr inbounds nuw i8, ptr %2, i64 %i.aw
-  %i.ay = trunc i64 %indvars.iv.i to i16
+  %i.ay = trunc nuw i64 %indvars.iv.i to i16
   store i16 %i.ay, ptr %i.ax, align 1
   %i.az = add i64 %.01112.i, 1
   br label %.preheader20.1
@@ -1037,7 +1037,7 @@ bb.f:                                             ; preds = %.preheader20.1
   store i8 %i.bc, ptr %i.ba, align 1, !tbaa !17
   %i.bd = shl i64 %.1.i, 1
   %i.be = getelementptr inbounds nuw i8, ptr %2, i64 %i.bd
-  %i.bf = trunc i64 %indvars.iv.next.i to i16
+  %i.bf = trunc nuw i64 %indvars.iv.next.i to i16
   store i16 %i.bf, ptr %i.be, align 1
   %i.bg = add i64 %.1.i, 1
   br label %bb.g

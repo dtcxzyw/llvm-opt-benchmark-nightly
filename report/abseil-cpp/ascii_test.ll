@@ -205,7 +205,7 @@ bb.a:
 bb.b:                                             ; preds = %bb.a, %bb.am
   %indvars.iv = phi i64 [ 0, %bb.a ], [ %indvars.iv.next, %bb.am ] ; 4 uses
   %i.aj = trunc nuw nsw i64 %indvars.iv to i32
-  %i.ak = trunc i64 %indvars.iv to i8             ; 4 uses
+  %i.ak = trunc nuw i64 %indvars.iv to i8         ; 4 uses
   %i.al = and i32 %i.aj, 223
   %i.am = add nsw i32 %i.al, -65
   %or.cond408 = icmp ult i32 %i.am, 26
@@ -589,7 +589,7 @@ bb.am:                                            ; preds = %_ZN7testing8interna
 
 bb.an:                                            ; preds = %.preheader1254, %bb.by
   %indvars.iv1299 = phi i64 [ 0, %.preheader1254 ], [ %indvars.iv.next1300, %bb.by ] ; 3 uses
-  %i.ej = trunc i64 %indvars.iv1299 to i8         ; 5 uses
+  %i.ej = trunc nuw i64 %indvars.iv1299 to i8     ; 5 uses
   %i.ek = getelementptr inbounds nuw i8, ptr @_ZN4absl12lts_2026052614ascii_internal13kPropertyBitsE, i64 %indvars.iv1299
   %i.el = load i8, ptr %i.ek, align 1, !tbaa !25  ; 2 uses
   %i.em = trunc i8 %i.el to i1
@@ -972,7 +972,7 @@ bb.by:                                            ; preds = %_ZN7testing8interna
 
 bb.bz:                                            ; preds = %.preheader1252, %bb.dl
   %indvars.iv1303 = phi i64 [ 0, %.preheader1252 ], [ %indvars.iv.next1304, %bb.dl ] ; 7 uses
-  %i.if = trunc i64 %indvars.iv1303 to i8         ; 4 uses
+  %i.if = trunc nuw i64 %indvars.iv1303 to i8     ; 4 uses
   %.not = icmp eq i64 %indvars.iv1303, 0
   br i1 %.not, label %bb.ct, label %bb.ca
 
@@ -1365,7 +1365,7 @@ bb.dl:                                            ; preds = %_ZN7testing8interna
 
 bb.dm:                                            ; preds = %.preheader1251, %bb.ew
   %indvars.iv1307 = phi i64 [ 0, %.preheader1251 ], [ %indvars.iv.next1308, %bb.ew ] ; 3 uses
-  %i.md = trunc i64 %indvars.iv1307 to i8         ; 5 uses
+  %i.md = trunc nuw i64 %indvars.iv1307 to i8     ; 5 uses
   %i.me = add i8 %i.md, -32
   %i.mf = icmp ult i8 %i.me, 95
   %i.mg = getelementptr inbounds nuw i8, ptr @_ZN4absl12lts_2026052614ascii_internal13kPropertyBitsE, i64 %indvars.iv1307
@@ -1749,7 +1749,7 @@ bb.ew:                                            ; preds = %_ZN7testing8interna
 
 bb.ex:                                            ; preds = %.preheader1249, %bb.gi
   %indvars.iv1311 = phi i64 [ 0, %.preheader1249 ], [ %indvars.iv.next1312, %bb.gi ] ; 3 uses
-  %i.pz = trunc i64 %indvars.iv1311 to i8         ; 5 uses
+  %i.pz = trunc nuw i64 %indvars.iv1311 to i8     ; 5 uses
   %i.qa = getelementptr inbounds nuw i8, ptr @_ZN4absl12lts_2026052614ascii_internal13kPropertyBitsE, i64 %indvars.iv1311 ; 2 uses
   switch i8 %i.pz, label %bb.fq [
     i8 32, label %bb.ey
@@ -2135,7 +2135,7 @@ bb.gi:                                            ; preds = %_ZN7testing8interna
 
 bb.gj:                                            ; preds = %.preheader1248, %bb.hu
   %indvars.iv1315 = phi i64 [ 0, %.preheader1248 ], [ %indvars.iv.next1316, %bb.hu ] ; 5 uses
-  %i.tu = trunc i64 %indvars.iv1315 to i8         ; 4 uses
+  %i.tu = trunc nuw i64 %indvars.iv1315 to i8     ; 4 uses
   %i.tv = icmp samesign ult i64 %indvars.iv1315, 32
   %i.tw = icmp eq i64 %indvars.iv1315, 127
   %or.cond14 = or i1 %i.tv, %i.tw
@@ -2516,7 +2516,7 @@ bb.hu:                                            ; preds = %_ZN7testing8interna
 
 bb.hv:                                            ; preds = %.preheader1247, %bb.jg
   %indvars.iv1319 = phi i64 [ 0, %.preheader1247 ], [ %indvars.iv.next1320, %bb.jg ] ; 4 uses
-  %i.xm = trunc i64 %indvars.iv1319 to i8         ; 6 uses
+  %i.xm = trunc nuw i64 %indvars.iv1319 to i8     ; 6 uses
   %i.xn = add i8 %i.xm, -48
   %i.xo = icmp ult i8 %i.xn, 10
   br i1 %i.xo, label %bb.hw, label %switch.early.test
@@ -2919,7 +2919,7 @@ bb.m:                                             ; preds = %bb.a
 bb.n:                                             ; preds = %bb.m, %_ZN7testing15AssertionResultD2Ev.exit360
   %indvars.iv = phi i64 [ 0, %bb.m ], [ %indvars.iv.next, %_ZN7testing15AssertionResultD2Ev.exit360 ] ; 4 uses
   %i.ch = trunc nuw nsw i64 %indvars.iv to i32    ; 11 uses
-  %i.ci = trunc i64 %indvars.iv to i8             ; 30 uses
+  %i.ci = trunc nuw i64 %indvars.iv to i8         ; 30 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %6) #18
   call void @llvm.lifetime.start.p0(ptr nonnull %i.n) #18
   %i.cj = call i32 @isalpha(i32 noundef %i.ch) #21
@@ -3322,7 +3322,7 @@ bb.m:                                             ; preds = %bb.a
 bb.n:                                             ; preds = %bb.m, %_ZN7testing15AssertionResultD2Ev.exit190
   %indvars.iv = phi i64 [ 0, %bb.m ], [ %indvars.iv.next, %_ZN7testing15AssertionResultD2Ev.exit190 ] ; 8 uses
   %i.bj = trunc nuw nsw i64 %indvars.iv to i32    ; 2 uses
-  %i.bk = trunc i64 %indvars.iv to i8             ; 18 uses
+  %i.bk = trunc nuw i64 %indvars.iv to i8         ; 18 uses
   %i.bl = add i8 %i.bk, -97
   %i.bm = icmp ult i8 %i.bl, 26
   %i.bn = getelementptr inbounds nuw i8, ptr @_ZN4absl12lts_2026052614ascii_internal8kToUpperE, i64 %indvars.iv ; 2 uses

@@ -206,7 +206,7 @@ default.unreachable:                              ; preds = %bb.a
 
 bb.b:                                             ; preds = %bb.a
   %i.c = icmp ult ptr %.val, inttoptr (i64 180388626432 to ptr)
-  %i.d = and i64 %i.a, 1095216660480
+  %i.d = and i64 %i.a, -4294967296
   %i.e = icmp ne i64 %i.d, 1095216660480
   tail call void @llvm.assume(i1 %i.c)
   tail call void @llvm.assume(i1 %i.e)
@@ -609,7 +609,7 @@ bb.k:                                             ; preds = %tailrecurse
   %i.by = getelementptr inbounds nuw i8, ptr %i.bx, i64 128
   %i.bz = load ptr, ptr %i.by, align 8, !invariant.load !422, !noalias !99576, !nonnull !422
   tail call void %i.bz(ptr noundef nonnull %i.bv, i64 noundef %i.e), !noalias !99576, !inline_history !706
-  %i.ca = trunc i128 %i.c to i1
+  %i.ca = trunc nuw i128 %i.c to i1
   br i1 %i.ca, label %bb.bg, label %bb.bh
 
 bb.l:                                             ; preds = %tailrecurse
@@ -1012,10 +1012,10 @@ bb.b:                                             ; preds = %bb.a
   br i1 %i.e, label %switch.lookup, label %_RNvNtNtNtNtCsgczF5crJ4sT_3std3sys2io5error4unix17decode_error_kind.exit
 
 bb.c:                                             ; preds = %bb.a
-  %i.f = lshr i64 %i.a, 32
+  %i.f = lshr i64 %i.a, 32                        ; 2 uses
   %i.g = icmp ult ptr %.0.val, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i = trunc i64 %i.f to i8     ; 2 uses
-  %i.h = icmp ne i8 %switch.idx.cast.i.i, -1
+  %switch.idx.cast.i.i = trunc nuw i64 %i.f to i8
+  %i.h = icmp ne i64 %i.f, 255
   tail call void @llvm.assume(i1 %i.g)
   tail call void @llvm.assume(i1 %i.h)
   br label %_RNvNtNtNtNtCsgczF5crJ4sT_3std3sys2io5error4unix17decode_error_kind.exit
@@ -1418,7 +1418,7 @@ bb.i:                                             ; preds = %bb.g
 bb.j:                                             ; preds = %bb.f
   %i.ad = lshr i64 %i.r, 32
   %i.ae = icmp ult ptr %i.p, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i = trunc i64 %i.ad to i8
+  %switch.idx.cast.i.i = trunc nuw i64 %i.ad to i8
   %spec.select.i.i = select i1 %i.ae, i8 %switch.idx.cast.i.i, i8 -1 ; 2 uses
   %i.af = icmp ne i8 %spec.select.i.i, -1
   call void @llvm.assume(i1 %i.af)
@@ -1821,7 +1821,7 @@ bb.h:                                             ; preds = %bb.e
 bb.i:                                             ; preds = %bb.c
   %i.u = lshr i64 %i.h, 32
   %i.v = icmp ult ptr %i.f, inttoptr (i64 180388626432 to ptr)
-  %switch.idx.cast.i.i = trunc i64 %i.u to i8
+  %switch.idx.cast.i.i = trunc nuw i64 %i.u to i8
   %spec.select.i.i = select i1 %i.v, i8 %switch.idx.cast.i.i, i8 -1 ; 2 uses
   %i.w = icmp ne i8 %spec.select.i.i, -1
   tail call void @llvm.assume(i1 %i.w)
