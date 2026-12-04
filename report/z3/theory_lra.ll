@@ -205,13 +205,13 @@ _Z5floorRK8rational.exit:                         ; preds = %.noexc.i.invoke
   store ptr %i.iy, ptr %i.ix, align 8, !tbaa !700
   %i.ja = load i8, ptr %i.d, align 4              ; 2 uses
   %i.jb = getelementptr inbounds nuw i8, ptr %6, i64 20
-  %i.jc = and i8 %i.ig, 2
-  %i.jd = and i8 %i.ja, -4
-  %7 = or disjoint i8 %i.jc, %i.jd
-  %8 = and i8 %i.ig, -4
-  store i8 %7, ptr %i.d, align 4
+  %i.jc = and i8 %i.ja, -4
+  %i.jd = and i8 %i.ig, -4
+  %7 = and i8 %i.ig, 2
+  %8 = or disjoint i8 %7, %i.jc
+  store i8 %8, ptr %i.d, align 4
   %i.je = and i8 %i.ja, 3
-  %i.jf = or disjoint i8 %8, %i.je
+  %i.jf = or disjoint i8 %i.jd, %i.je
   store i8 %i.jf, ptr %i.jb, align 4
   %i.jg = load ptr, ptr @_ZN8rational13g_mpq_managerE, align 8, !tbaa !699 ; 2 uses
   invoke void @_ZN11mpz_managerILb1EE3delEPS0_R3mpz(ptr noundef %i.jg, ptr noundef nonnull align 8 dereferenceable(32) %6)
