@@ -202,17 +202,18 @@ bb.ax:                                            ; preds = %ReorderBufferChange
   %i.ha = insertelement <2 x i64> <i64 1, i64 poison>, i64 %i.c, i64 1
   %i.hb = add <2 x i64> %i.gz, %i.ha
   store <2 x i64> %i.hb, ptr %i.gy, align 8
-  %i.hc = load i32, ptr %1, align 8               ; 2 uses
-  %2 = and i32 %i.hc, 4
-  %.not60 = icmp eq i32 %2, 0
-  %i.hd = lshr i32 %i.hc, 3
+  %i.hc = load i32, ptr %1, align 8
+  %.fr66 = freeze i32 %i.hc                       ; 2 uses
+  %2 = and i32 %.fr66, 4
+  %i.hd = lshr i32 %.fr66, 3
   %.lobit = and i32 %i.hd, 1
   %i.he = xor i32 %.lobit, 1
-  %narrow = select i1 %.not60, i32 %i.he, i32 0
-  %not..a = zext nneg i32 %narrow to i64
+  %3 = zext nneg i32 %i.he to i64
+  %not..a = zext nneg i32 %2 to i64
+  %not. = lshr i64 %3, %not..a
   %i.hf = getelementptr inbounds nuw i8, ptr %0, i64 312 ; 2 uses
   %i.hg = load i64, ptr %i.hf, align 8
-  %i.hh = add i64 %i.hg, %not..a
+  %i.hh = add i64 %not., %i.hg
   store i64 %i.hh, ptr %i.hf, align 8
   %i.hi = getelementptr inbounds nuw i8, ptr %0, i64 224
   %i.hj = load ptr, ptr %i.hi, align 8

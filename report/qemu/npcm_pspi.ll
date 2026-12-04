@@ -201,8 +201,9 @@ bb.j:                                             ; preds = %bb.i
 
 trace_npcm_pspi_ctrl_read.exit:                   ; preds = %bb.g, %bb.h, %bb.i, %bb.j
   %i.u = getelementptr inbounds nuw i8, ptr %0, i64 1098
-  %i.v = load i16, ptr %i.u, align 2              ; 3 uses
-  %i.w = and i16 %i.v, 1
+  %i.v = load i16, ptr %i.u, align 2
+  %.fr11.i = freeze i16 %i.v                      ; 3 uses
+  %i.w = and i16 %.fr11.i, 1
   %.not.i13 = icmp eq i16 %i.w, 0
   br i1 %.not.i13, label %npcm_pspi_update_irq.exit, label %bb.k
 
@@ -210,23 +211,23 @@ bb.k:                                             ; preds = %trace_npcm_pspi_ctr
   %i.x = getelementptr inbounds nuw i8, ptr %0, i64 1100
   %i.y = load i16, ptr %i.x, align 4              ; 2 uses
   %i.z = and i16 %i.y, 1
-  %.not6.i = icmp eq i16 %i.z, 0
-  %i.aa = lshr i16 %i.v, 6
+  %i.aa = lshr i16 %.fr11.i, 6
   %.lobit.i = and i16 %i.aa, 1
-  %narrow.i = select i1 %.not6.i, i16 %.lobit.i, i16 0
-  %.0.i.a = zext nneg i16 %narrow.i to i32        ; 2 uses
+  %3 = zext nneg i16 %.lobit.i to i32
+  %.0.i.a = zext nneg i16 %i.z to i32
+  %.0.i = lshr i32 %3, %.0.i.a                    ; 2 uses
   %i.ab = and i16 %i.y, 2
   %.not8.i = icmp eq i16 %i.ab, 0
   br i1 %.not8.i, label %npcm_pspi_update_irq.exit, label %bb.l
 
 bb.l:                                             ; preds = %bb.k
-  %i.ac = and i16 %i.v, 32
+  %i.ac = and i16 %.fr11.i, 32
   %.not9.i = icmp eq i16 %i.ac, 0
-  %spec.select10.i = select i1 %.not9.i, i32 %.0.i.a, i32 1
+  %spec.select10.i = select i1 %.not9.i, i32 %.0.i, i32 1
   br label %npcm_pspi_update_irq.exit
 
 npcm_pspi_update_irq.exit:                        ; preds = %trace_npcm_pspi_ctrl_read.exit, %bb.k, %bb.l
-  %.1.i = phi i32 [ 0, %trace_npcm_pspi_ctrl_read.exit ], [ %spec.select10.i, %bb.l ], [ %.0.i.a, %bb.k ]
+  %.1.i = phi i32 [ 0, %trace_npcm_pspi_ctrl_read.exit ], [ %spec.select10.i, %bb.l ], [ %.0.i, %bb.k ]
   %i.ad = getelementptr inbounds nuw i8, ptr %0, i64 1104
   %i.ae = load ptr, ptr %i.ad, align 16
   tail call void @qemu_set_irq(ptr noundef %i.ae, i32 noundef %.1.i) #3
@@ -338,8 +339,9 @@ bb.k:                                             ; preds = %bb.j
 
 bb.l:                                             ; preds = %bb.h, %bb.i, %bb.g, %npcm_pspi_write_data.exit
   %i.ao = getelementptr inbounds nuw i8, ptr %0, i64 1098
-  %i.ap = load i16, ptr %i.ao, align 2            ; 3 uses
-  %i.aq = and i16 %i.ap, 1
+  %i.ap = load i16, ptr %i.ao, align 2
+  %.fr11.i = freeze i16 %i.ap                     ; 3 uses
+  %i.aq = and i16 %.fr11.i, 1
   %.not.i15 = icmp eq i16 %i.aq, 0
   br i1 %.not.i15, label %npcm_pspi_update_irq.exit, label %bb.m
 
@@ -347,23 +349,23 @@ bb.m:                                             ; preds = %bb.l
   %i.ar = getelementptr inbounds nuw i8, ptr %0, i64 1100
   %i.as = load i16, ptr %i.ar, align 4            ; 2 uses
   %i.at = and i16 %i.as, 1
-  %.not6.i = icmp eq i16 %i.at, 0
-  %i.au = lshr i16 %i.ap, 6
+  %i.au = lshr i16 %.fr11.i, 6
   %.lobit.i = and i16 %i.au, 1
-  %narrow.i = select i1 %.not6.i, i16 %.lobit.i, i16 0
-  %.0.i16.a = zext nneg i16 %narrow.i to i32      ; 2 uses
+  %4 = zext nneg i16 %.lobit.i to i32
+  %.0.i16.a = zext nneg i16 %i.at to i32
+  %.0.i16 = lshr i32 %4, %.0.i16.a                ; 2 uses
   %i.av = and i16 %i.as, 2
   %.not8.i = icmp eq i16 %i.av, 0
   br i1 %.not8.i, label %npcm_pspi_update_irq.exit, label %bb.n
 
 bb.n:                                             ; preds = %bb.m
-  %i.aw = and i16 %i.ap, 32
+  %i.aw = and i16 %.fr11.i, 32
   %.not9.i = icmp eq i16 %i.aw, 0
-  %spec.select10.i = select i1 %.not9.i, i32 %.0.i16.a, i32 1
+  %spec.select10.i = select i1 %.not9.i, i32 %.0.i16, i32 1
   br label %npcm_pspi_update_irq.exit
 
 npcm_pspi_update_irq.exit:                        ; preds = %bb.l, %bb.m, %bb.n
-  %.1.i = phi i32 [ 0, %bb.l ], [ %spec.select10.i, %bb.n ], [ %.0.i16.a, %bb.m ]
+  %.1.i = phi i32 [ 0, %bb.l ], [ %spec.select10.i, %bb.n ], [ %.0.i16, %bb.m ]
   %i.ax = getelementptr inbounds nuw i8, ptr %0, i64 1104
   %i.ay = load ptr, ptr %i.ax, align 16
   tail call void @qemu_set_irq(ptr noundef %i.ay, i32 noundef %.1.i) #3

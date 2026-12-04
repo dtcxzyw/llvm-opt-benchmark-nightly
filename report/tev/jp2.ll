@@ -205,7 +205,8 @@ bb.a:
   %i.aa = load i32, ptr %i.z, align 8, !tbaa !94
   %i.ab = icmp ne i32 %i.aa, 0
   %i.ac = and i1 %i.y, %i.ab
-  %i.ad = zext i1 %i.ac to i32                    ; 3 uses
+  %.fr34 = freeze i1 %i.ac
+  %i.ad = zext i1 %.fr34 to i32                   ; 3 uses
   %i.ae = getelementptr inbounds nuw i8, ptr %0, i64 32
   %i.af = load i32, ptr %i.ae, align 8, !tbaa !65 ; 3 uses
   %.not = icmp eq i32 %i.af, 0
@@ -275,8 +276,8 @@ middle.block:                                     ; preds = %vector.body
   %bin.rdx = or <4 x i1> %i.bw, %i.bv
   %bin.rdx.fr = freeze <4 x i1> %bin.rdx
   %i.by = bitcast <4 x i1> %bin.rdx.fr to i4
-  %.not33 = icmp eq i4 %i.by, 0
-  %rdx.select = select i1 %.not33, i32 %i.ad, i32 0
+  %3 = zext i4 %i.by to i32
+  %rdx.select = lshr i32 %i.ad, %3
   br label %scalar.ph.preheader
 
 scalar.ph.preheader:                              ; preds = %.lr.ph, %middle.block

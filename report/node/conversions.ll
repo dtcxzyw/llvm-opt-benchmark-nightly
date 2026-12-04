@@ -204,11 +204,12 @@ bb.j:                                             ; preds = %bb.i
   %i.dq = shl i64 %i.dl, %i.cc
   %i.dr = lshr i64 %i.dk, %i.dn
   %i.ds = or i64 %i.dr, %i.dq
-  %2 = icmp eq i64 %i.ds, 0
-  %.not185.not = icmp eq i8 %i.bm, 0
-  %narrow = select i1 %.not185.not, i1 %2, i1 false
-  %i.dt = zext i1 %narrow to i32
-  %i.du = or i32 %.sroa.04.0.insert.ext.i, %i.dt
+  %.fr = freeze i64 %i.ds
+  %.not185.not = icmp eq i64 %.fr, 0
+  %2 = zext i1 %.not185.not to i32
+  %i.dt = zext nneg i8 %i.bm to i32
+  %3 = lshr i32 %2, %i.dt
+  %i.du = or i32 %3, %.sroa.04.0.insert.ext.i
   %.not95 = icmp eq i32 %i.du, 0
   br i1 %.not95, label %bb.k, label %_ZN3jkj9dragonbox28remove_trailing_zeros_traitsINS0_6policy13trailing_zero8remove_tENS0_16ieee754_binary64EmiE21remove_trailing_zerosERmRi.exit108
 

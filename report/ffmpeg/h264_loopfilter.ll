@@ -202,7 +202,8 @@ bb.d:                                             ; preds = %bb.b
   %i.hv = load ptr, ptr %i.hu, align 8, !tbaa !82
   %i.hw = sext i32 %i.hf to i64                   ; 2 uses
   %i.hx = getelementptr inbounds [4 x i8], ptr %i.hv, i64 %i.hw
-  %i.hy = load i32, ptr %i.hx, align 4, !tbaa !78 ; 13 uses
+  %i.hy = load i32, ptr %i.hx, align 4, !tbaa !78
+  %.fr.i = freeze i32 %i.hy                       ; 13 uses
   %i.hz = getelementptr inbounds nuw i8, ptr %0, i64 28560
   %i.ia = load ptr, ptr %i.hz, align 8, !tbaa !83 ; 2 uses
   %i.ib = getelementptr inbounds i8, ptr %i.ia, i64 %i.hw ; 2 uses
@@ -240,7 +241,7 @@ bb.d:                                             ; preds = %bb.b
   %i.jh = lshr i32 %i.jg, 1                       ; 16 uses
   %i.ji = add nuw nsw i32 %i.jf, %i.iz
   %i.jj = lshr i32 %i.ji, 1                       ; 28 uses
-  %i.jk = and i32 %i.hy, 7
+  %i.jk = and i32 %.fr.i, 7
   %.not927.i = icmp eq i32 %i.jk, 0               ; 2 uses
   br i1 %.not30, label %bb.gm, label %bb.e
 
@@ -278,7 +279,7 @@ bb.h:                                             ; preds = %bb.g
   br label %filter_mb_edgev.exit127
 
 filter_mb_edgev.exit127:                          ; preds = %bb.h, %bb.g, %bb.f
-  %i.kc = and i32 %i.hy, 16777216
+  %i.kc = and i32 %.fr.i, 16777216
   %.not953.i35 = icmp eq i32 %i.kc, 0             ; 2 uses
   %i.kd = add i32 %i.hp, %i.id                    ; 2 uses
   %i.ke = zext i32 %i.kd to i64                   ; 5 uses
@@ -681,7 +682,7 @@ bb.bg:                                            ; preds = %filter_mb_edgech.ex
 
 bb.bh:                                            ; preds = %bb.e
   call void @llvm.lifetime.start.p0(ptr nonnull %i.go) #5
-  %i.abt = and i32 %i.hy, 16777216
+  %i.abt = and i32 %.fr.i, 16777216
   %.not928.i42 = icmp eq i32 %i.abt, 0            ; 2 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %1, i64 21092
   %.pre = load i32, ptr %.phi.trans.insert, align 4, !tbaa !95 ; 2 uses
@@ -704,11 +705,11 @@ bb.bj:                                            ; preds = %bb.bi
   br label %bb.bk
 
 ._crit_edge:                                      ; preds = %bb.bh, %bb.bi
-  %i.abz = mul nsw i32 %i.hy, 5
+  %i.abz = mul nsw i32 %.fr.i, 5
   %i.aca = and i32 %i.abz, 32
   %.not929.i65 = icmp eq i32 %i.aca, 0
   %i.acb = select i1 %.not929.i65, i32 0, i32 3
-  %i.acc = ashr i32 %i.hy, 4
+  %i.acc = ashr i32 %.fr.i, 4
   %i.acd = or i32 %i.acb, %i.acc                  ; 2 uses
   %i.ace = lshr i32 %i.acd, 1
   %i.acf = mul nsw i32 %i.hh, 5
@@ -716,14 +717,14 @@ bb.bj:                                            ; preds = %bb.bi
   %i.ach = and i32 %i.ace, %i.acg
   %i.aci = trunc i32 %i.ach to i1
   %i.acj = select i1 %i.aci, i32 3, i32 0
-  %i.ack = ashr i32 %i.hy, 24
+  %i.ack = ashr i32 %.fr.i, 24
   %i.acl = add nsw i32 %i.ack, 1
-  %9 = and i32 %.pre, 15
-  %.not930.i66 = icmp eq i32 %9, 0
-  %i.acm = and i32 %i.hy, 8
-  %.not931.i67 = icmp ne i32 %i.acm, 0
-  %10 = select i1 %.not930.i66, i1 %.not931.i67, i1 false ; 2 uses
-  %11 = select i1 %10, i32 1, i32 4
+  %9 = lshr exact i32 %.fr.i, 3
+  %10 = and i32 %.pre, 15
+  %i.acm = and i32 %9, 1
+  %11 = lshr i32 %i.acm, %10
+  %.neg.i67 = mul nuw nsw i32 %11, -3
+  %12 = add nsw i32 %.neg.i67, 4                  ; 2 uses
   %i.acn = getelementptr inbounds nuw i8, ptr %1, i64 28616
   %i.aco = getelementptr inbounds nuw i8, ptr %1, i64 29056
   %i.acp = getelementptr inbounds nuw i8, ptr %1, i64 28736
@@ -735,11 +736,12 @@ bb.bj:                                            ; preds = %bb.bi
   %i.acv = load i32, ptr %i.acu, align 4, !tbaa !86
   %i.acw = icmp ne i32 %i.acv, 3
   %i.acx = zext i1 %i.acw to i32
-  call void %i.gr(ptr noundef nonnull %i.go, ptr noundef nonnull %i.acn, ptr noundef nonnull %i.aco, ptr noundef nonnull %i.acp, i32 noundef %i.act, i32 noundef %11, i32 noundef %i.acl, i32 noundef %i.acj, i32 noundef %i.acd, i32 noundef %i.acx) #5, !inline_history !98
+  call void %i.gr(ptr noundef nonnull %i.go, ptr noundef nonnull %i.acn, ptr noundef nonnull %i.aco, ptr noundef nonnull %i.acp, i32 noundef %i.act, i32 noundef %12, i32 noundef %i.acl, i32 noundef %i.acj, i32 noundef %i.acd, i32 noundef %i.acx) #5, !inline_history !98
+  %13 = icmp eq i32 %12, 1
   br label %bb.bk
 
 bb.bk:                                            ; preds = %._crit_edge, %bb.bj
-  %.0.i44 = phi i1 [ %10, %._crit_edge ], [ false, %bb.bj ]
+  %.0.i44 = phi i1 [ %13, %._crit_edge ], [ false, %bb.bj ]
   %i.acy = and i32 %i.hh, 7
   %.not932.i45 = icmp eq i32 %i.acy, 0
   br i1 %.not932.i45, label %bb.bm, label %bb.bl
@@ -1142,7 +1144,7 @@ bb.gp:                                            ; preds = %bb.go
   br label %filter_mb_edgev.exit187
 
 filter_mb_edgev.exit187:                          ; preds = %bb.gp, %bb.go, %bb.gn
-  %i.ctq = and i32 %i.hy, 16777216
+  %i.ctq = and i32 %.fr.i, 16777216
   %.not953.i = icmp eq i32 %i.ctq, 0              ; 2 uses
   %i.ctr = add i32 %i.hp, %i.id                   ; 2 uses
   %i.cts = zext i32 %i.ctr to i64                 ; 5 uses
@@ -1545,7 +1547,7 @@ bb.io:                                            ; preds = %filter_mb_edgech.ex
 
 bb.ip:                                            ; preds = %bb.gm
   call void @llvm.lifetime.start.p0(ptr nonnull %i.gp) #5
-  %i.dlh = and i32 %i.hy, 16777216
+  %i.dlh = and i32 %.fr.i, 16777216
   %.not928.i = icmp eq i32 %i.dlh, 0              ; 2 uses
   %.phi.trans.insert489 = getelementptr inbounds nuw i8, ptr %1, i64 21092
   %.pre490 = load i32, ptr %.phi.trans.insert489, align 4, !tbaa !95 ; 2 uses
@@ -1568,11 +1570,11 @@ bb.ir:                                            ; preds = %bb.iq
   br label %bb.is
 
 ._crit_edge488:                                   ; preds = %bb.ip, %bb.iq
-  %i.dln = mul nsw i32 %i.hy, 5
+  %i.dln = mul nsw i32 %.fr.i, 5
   %i.dlo = and i32 %i.dln, 32
   %.not929.i = icmp eq i32 %i.dlo, 0
   %i.dlp = select i1 %.not929.i, i32 0, i32 3
-  %i.dlq = ashr i32 %i.hy, 4
+  %i.dlq = ashr i32 %.fr.i, 4
   %i.dlr = or i32 %i.dlp, %i.dlq                  ; 2 uses
   %i.dls = lshr i32 %i.dlr, 1
   %i.dlt = mul nsw i32 %i.hh, 5
@@ -1580,14 +1582,14 @@ bb.ir:                                            ; preds = %bb.iq
   %i.dlv = and i32 %i.dls, %i.dlu
   %i.dlw = trunc i32 %i.dlv to i1
   %i.dlx = select i1 %i.dlw, i32 3, i32 0
-  %i.dly = ashr i32 %i.hy, 24
+  %i.dly = ashr i32 %.fr.i, 24
   %i.dlz = add nsw i32 %i.dly, 1
-  %12 = and i32 %.pre490, 15
-  %.not930.i = icmp eq i32 %12, 0
-  %i.dma = and i32 %i.hy, 8
-  %.not931.i = icmp ne i32 %i.dma, 0
-  %13 = select i1 %.not930.i, i1 %.not931.i, i1 false ; 2 uses
-  %14 = select i1 %13, i32 1, i32 4
+  %14 = lshr exact i32 %.fr.i, 3
+  %15 = and i32 %.pre490, 15
+  %i.dma = and i32 %14, 1
+  %16 = lshr i32 %i.dma, %15
+  %.neg.i = mul nuw nsw i32 %16, -3
+  %17 = add nsw i32 %.neg.i, 4                    ; 2 uses
   %i.dmb = getelementptr inbounds nuw i8, ptr %1, i64 28616
   %i.dmc = getelementptr inbounds nuw i8, ptr %1, i64 29056
   %i.dmd = getelementptr inbounds nuw i8, ptr %1, i64 28736
@@ -1599,11 +1601,12 @@ bb.ir:                                            ; preds = %bb.iq
   %i.dmj = load i32, ptr %i.dmi, align 4, !tbaa !86
   %i.dmk = icmp ne i32 %i.dmj, 3
   %i.dml = zext i1 %i.dmk to i32
-  call void %i.gr(ptr noundef nonnull %i.gp, ptr noundef nonnull %i.dmb, ptr noundef nonnull %i.dmc, ptr noundef nonnull %i.dmd, i32 noundef %i.dmh, i32 noundef %14, i32 noundef %i.dlz, i32 noundef %i.dlx, i32 noundef %i.dlr, i32 noundef %i.dml) #5, !inline_history !98
+  call void %i.gr(ptr noundef nonnull %i.gp, ptr noundef nonnull %i.dmb, ptr noundef nonnull %i.dmc, ptr noundef nonnull %i.dmd, i32 noundef %i.dmh, i32 noundef %17, i32 noundef %i.dlz, i32 noundef %i.dlx, i32 noundef %i.dlr, i32 noundef %i.dml) #5, !inline_history !98
+  %18 = icmp eq i32 %17, 1
   br label %bb.is
 
 bb.is:                                            ; preds = %._crit_edge488, %bb.ir
-  %.0.i = phi i1 [ %13, %._crit_edge488 ], [ false, %bb.ir ]
+  %.0.i = phi i1 [ %18, %._crit_edge488 ], [ false, %bb.ir ]
   %i.dmm = and i32 %i.hh, 7
   %.not932.i = icmp eq i32 %i.dmm, 0
   br i1 %.not932.i, label %bb.iu, label %bb.it

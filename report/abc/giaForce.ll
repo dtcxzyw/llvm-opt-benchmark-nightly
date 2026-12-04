@@ -204,11 +204,12 @@ bb.a:
 
 bb.b:                                             ; preds = %.lr.ph
   %.not43 = icmp eq i32 %.03460, 0
-  %.val50.pre.pre = load i32, ptr %i.f, align 4   ; 5 uses
+  %.val50.pre.pre = load i32, ptr %i.f, align 4
+  %.0.val.fr.i = freeze i32 %.val50.pre.pre       ; 5 uses
   br i1 %.not43, label %bb.g, label %bb.c
 
 bb.c:                                             ; preds = %bb.b
-  %i.g = and i32 %.val50.pre.pre, 1
+  %i.g = and i32 %.0.val.fr.i, 1
   %.not44 = icmp eq i32 %i.g, 0
   br i1 %.not44, label %Frc_ObjFanoutsAreCos.exit.thread, label %bb.d
 
@@ -220,7 +221,7 @@ bb.d:                                             ; preds = %bb.c
 
 .lr.ph.i:                                         ; preds = %bb.d
   %i.k = getelementptr inbounds nuw i8, ptr %i.f, i64 24
-  %i.l = lshr i32 %.val50.pre.pre, 4
+  %i.l = lshr i32 %.0.val.fr.i, 4
   %i.m = zext nneg i32 %i.l to i64
   %wide.trip.count.i = zext nneg i32 %i.i to i64
   %invariant.gep.i = getelementptr inbounds nuw [4 x i8], ptr %i.k, i64 %i.m
@@ -243,11 +244,12 @@ bb.f:                                             ; preds = %bb.e, %.lr.ph.i
   br i1 %.not8.i, label %Frc_ObjFanoutsAreCos.exit, label %bb.e
 
 Frc_ObjFanoutsAreCos.exit.thread:                 ; preds = %bb.e, %bb.d, %bb.c
-  %i.r = and i32 %.val50.pre.pre, 3
-  %.not1.i = icmp ne i32 %i.r, 0
-  %1 = icmp ult i32 %.val50.pre.pre, 16
-  %narrow.i.not = or i1 %1, %.not1.i
-  br i1 %narrow.i.not, label %bb.g, label %Frc_ObjFanoutsAreCos.exit
+  %i.r = and i32 %.0.val.fr.i, 3
+  %1 = icmp ugt i32 %.0.val.fr.i, 15
+  %2 = zext i1 %1 to i32
+  %3 = lshr i32 %2, %i.r
+  %.not46 = icmp eq i32 %3, 0
+  br i1 %.not46, label %bb.g, label %Frc_ObjFanoutsAreCos.exit
 
 Frc_ObjFanoutsAreCos.exit:                        ; preds = %bb.f, %Frc_ObjFanoutsAreCos.exit.thread
   %i.s = add nsw i32 %.061, 1
@@ -260,7 +262,7 @@ bb.g:                                             ; preds = %bb.b, %Frc_ObjFanou
   store i32 %.061.sink, ptr %i.t, align 4, !tbaa !17
   %i.u = getelementptr i8, ptr %i.f, i64 4
   %.val51 = load i32, ptr %i.u, align 4, !tbaa !59
-  %i.v = lshr i32 %.val50.pre.pre, 4
+  %i.v = lshr i32 %.0.val.fr.i, 4
   %narrow.i54.a = add i32 %.03460, 6
   %i.w = add i32 %narrow.i54.a, %i.v
   %i.x = add i32 %i.w, %.val51                    ; 2 uses

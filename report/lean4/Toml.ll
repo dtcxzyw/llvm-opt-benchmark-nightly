@@ -204,8 +204,9 @@ lean_nat_lt.exit:                                 ; preds = %bb.ag, %bb.af, %bb.
   %i.as = getelementptr i8, ptr %i.h, i64 8
   %.val89 = load i64, ptr %i.as, align 8, !tbaa !15
   %.mask138 = and i64 %.val89, 9223372036854775807 ; 2 uses
-  %.not139 = icmp eq i64 %.mask138, 0
-  br i1 %.not139, label %bb.ah, label %bb.ao
+  %2 = icmp ne i64 %.mask138, 0                   ; 2 uses
+  %3 = zext i1 %2 to i8
+  br i1 %2, label %bb.ao, label %bb.ah
 
 bb.ah:                                            ; preds = %lean_nat_lt.exit
   %i.at = load i32, ptr %i.h, align 8, !tbaa !12  ; 3 uses
@@ -263,7 +264,7 @@ bb.ar:                                            ; preds = %bb.aq
   br label %lean_dec_ref.exit77
 
 lean_dec_ref.exit77:                              ; preds = %bb.ap, %bb.aq, %bb.ar
-  %.65 = xor i8 %i.az, 1
+  %.65 = lshr i8 %3, %i.az
   br label %lean_dec_ref.exit79
 
 bb.as:                                            ; preds = %lean_obj_tag.exit
@@ -666,8 +667,9 @@ lean_nat_lt.exit:                                 ; preds = %bb.ag, %bb.af, %bb.
   %i.as = getelementptr i8, ptr %i.h, i64 8
   %.val82 = load i64, ptr %i.as, align 8, !tbaa !15
   %.mask131 = and i64 %.val82, 9223372036854775807 ; 2 uses
-  %.not132 = icmp eq i64 %.mask131, 0
-  br i1 %.not132, label %bb.ah, label %bb.ao
+  %2 = icmp ne i64 %.mask131, 0                   ; 2 uses
+  %3 = zext i1 %2 to i8
+  br i1 %2, label %bb.ao, label %bb.ah
 
 bb.ah:                                            ; preds = %lean_nat_lt.exit
   %i.at = load i32, ptr %i.h, align 8, !tbaa !12  ; 3 uses
@@ -725,7 +727,7 @@ bb.ar:                                            ; preds = %bb.aq
   br label %lean_dec_ref.exit70
 
 lean_dec_ref.exit70:                              ; preds = %bb.ap, %bb.aq, %bb.ar
-  %.63 = xor i8 %i.az, 1
+  %.63 = lshr i8 %3, %i.az
   br label %lean_dec_ref.exit72
 
 bb.as:                                            ; preds = %lean_obj_tag.exit

@@ -205,7 +205,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.sroa.01.1.i = phi i8 [ %.sroa.01.0.i.i, %bb.c ], [ %i.h, %bb.b ], !dbg !95444 ; 2 uses
-  %i.n = and i8 %.sroa.01.1.i, 1, !dbg !95445
+  %i.n = and i8 %.sroa.01.1.i, 1, !dbg !95445     ; 2 uses
   %.not.i.i = icmp eq i8 %i.n, 0, !dbg !95445
   br i1 %.not.i.i, label %bb.f, label %bb.e, !dbg !95445
 
@@ -268,9 +268,11 @@ _RINvNtCscgRAwXFJnXP_4core3ptr13drop_in_placeINtNtCsgZ49sUHp3tW_5alloc4sync3ArcI
   resume { ptr, i32 } %i.v, !dbg !95467
 
 _RNvMs_NtNtCsidoPH4Qgqxm_12polars_async10primitives9connectorINtB4_9ConnectorINtNtCsgZ49sUHp3tW_5alloc4sync3ArcINtNtCshe0pyuXM1S4_13polars_schema6schema6SchemaNtNtNtCs1LHh8CLbVkQ_11polars_core9datatypes5dtype8DataTypeuEEuE9poll_recvCs2g09Ig8GZd6_13polars_stream.exit: ; preds = %bb.f, %bb.l
-  %.sroa.0.0.i.a = phi i64 [ %i.u, %bb.f ], [ 0, %bb.l ], !dbg !95468
   %.sroa.4.0.i = phi ptr [ null, %bb.f ], [ %i.aa, %bb.l ], !dbg !95468
-  %i.ac = insertvalue { i64, ptr } poison, i64 %.sroa.0.0.i.a, 0, !dbg !95469
+  %.sroa.0.0.i.a = phi i64 [ %i.u, %bb.f ], [ 0, %bb.l ], !dbg !95468
+  %2 = zext nneg i8 %i.n to i64, !dbg !95452
+  %.sroa.0.0.i = lshr i64 %.sroa.0.0.i.a, %2, !dbg !95452
+  %i.ac = insertvalue { i64, ptr } poison, i64 %.sroa.0.0.i, 0, !dbg !95469
   %i.ad = insertvalue { i64, ptr } %i.ac, ptr %.sroa.4.0.i, 1, !dbg !95469
   ret { i64, ptr } %i.ad, !dbg !95470
 
@@ -307,7 +309,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %bb.c, %bb.b
   %.sroa.01.1.i = phi i8 [ %.sroa.01.0.i.i, %bb.c ], [ %i.h, %bb.b ], !dbg !95520 ; 2 uses
-  %i.n = and i8 %.sroa.01.1.i, 1, !dbg !95521
+  %i.n = and i8 %.sroa.01.1.i, 1, !dbg !95521     ; 2 uses
   %.not.i.i = icmp eq i8 %i.n, 0, !dbg !95521
   br i1 %.not.i.i, label %bb.f, label %bb.e, !dbg !95521
 
@@ -361,9 +363,11 @@ bb.m:                                             ; preds = %bb.h
   resume { ptr, i32 } %i.v, !dbg !95537
 
 _RNvMs_NtNtCsidoPH4Qgqxm_12polars_async10primitives9connectorINtB4_9ConnectorNtNtCs2g09Ig8GZd6_13polars_stream4pipe12PortReceiveruE9poll_recvB1g_.exit: ; preds = %bb.f, %bb.k
-  %.sroa.0.0.i.a = phi i64 [ %i.u, %bb.f ], [ 0, %bb.k ], !dbg !95538
   %.sroa.4.0.i = phi ptr [ null, %bb.f ], [ %i.x, %bb.k ], !dbg !95538
-  %i.z = insertvalue { i64, ptr } poison, i64 %.sroa.0.0.i.a, 0, !dbg !95539
+  %.sroa.0.0.i.a = phi i64 [ %i.u, %bb.f ], [ 0, %bb.k ], !dbg !95538
+  %2 = zext nneg i8 %i.n to i64, !dbg !95528
+  %.sroa.0.0.i = lshr i64 %.sroa.0.0.i.a, %2, !dbg !95528
+  %i.z = insertvalue { i64, ptr } poison, i64 %.sroa.0.0.i, 0, !dbg !95539
   %i.aa = insertvalue { i64, ptr } %i.z, ptr %.sroa.4.0.i, 1, !dbg !95539
   ret { i64, ptr } %i.aa, !dbg !95540
 
