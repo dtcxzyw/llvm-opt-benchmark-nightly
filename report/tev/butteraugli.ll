@@ -96,7 +96,7 @@ define hidden void @_ZN3jxl13ComputeKernelEf(ptr dead_on_unwind noalias nofree w
   %i.f = fmul float %i.e, 2.250000e+00
   %i.g = fptosi float %i.f to i32
   %.sroa.speculated = tail call i32 @llvm.umax.i32(i32 %i.g, i32 1) ; 4 uses
-  %i.h = shl nuw nsw i32 %.sroa.speculated, 1
+  %i.h = shl nuw i32 %.sroa.speculated, 1         ; 2 uses
   %i.i = or disjoint i32 %i.h, 1
   %i.j = zext nneg i32 %i.i to i64                ; 2 uses
   %i.k = getelementptr inbounds nuw i8, ptr %0, i64 8
@@ -112,7 +112,8 @@ define hidden void @_ZN3jxl13ComputeKernelEf(ptr dead_on_unwind noalias nofree w
   %i.q = sub nsw i32 0, %.sroa.speculated
   %i.r = sext i32 %i.q to i64
   %i.s = zext nneg i32 %.sroa.speculated to i64
-  %2 = add nuw i32 %.sroa.speculated, 1
+  %2 = or disjoint i32 %i.h, 1
+  %3 = sub i32 %2, %.sroa.speculated
   %invariant.gep = getelementptr [4 x i8], ptr %i.n, i64 %i.s
   br label %.lr.ph
 
@@ -128,7 +129,7 @@ define hidden void @_ZN3jxl13ComputeKernelEf(ptr dead_on_unwind noalias nofree w
   store float %i.y, ptr %gep, align 4, !tbaa !58
   %indvars.iv.next = add nsw i64 %indvars.iv, 1   ; 2 uses
   %lftr.wideiv = trunc i64 %indvars.iv.next to i32
-  %exitcond.not = icmp eq i32 %2, %lftr.wideiv
+  %exitcond.not = icmp eq i32 %3, %lftr.wideiv
   br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !0
 
 ._crit_edge:                                      ; preds = %.lr.ph
@@ -531,7 +532,7 @@ bb.f:                                             ; preds = %.lr.ph316, %_ZN3jxl
   %indvars.iv.i.prol = phi i64 [ %indvars.iv.next.i.prol, %.lr.ph.i.prol ], [ %i.abk, %.lr.ph.preheader.i ] ; 2 uses
   %.04047.i.prol = phi float [ %i.abo, %.lr.ph.i.prol ], [ 0.000000e+00, %.lr.ph.preheader.i ]
   %prol.iter704 = phi i64 [ %prol.iter704.next, %.lr.ph.i.prol ], [ 0, %.lr.ph.preheader.i ]
-  %i.abm = sub i64 %indvars.iv.i.prol, %.0212314
+  %i.abm = sub nsw i64 %indvars.iv.i.prol, %.0212314
   %gep.i.prol = getelementptr [4 x i8], ptr %invariant.gep.i, i64 %i.abm
   %i.abn = load float, ptr %gep.i.prol, align 4, !tbaa !58, !noalias !171
   %i.abo = fadd float %.04047.i.prol, %i.abn      ; 3 uses
@@ -608,7 +609,7 @@ scalar.ph659:                                     ; preds = %scalar.ph659.prehea
 .lr.ph.i:                                         ; preds = %.lr.ph.i, %.lr.ph.preheader.i.new
   %indvars.iv.i = phi i64 [ %indvars.iv.i.unr, %.lr.ph.preheader.i.new ], [ %indvars.iv.next.i.3, %.lr.ph.i ] ; 5 uses
   %.04047.i = phi float [ %.04047.i.unr, %.lr.ph.preheader.i.new ], [ %i.acl, %.lr.ph.i ]
-  %i.acc = sub i64 %indvars.iv.i, %.0212314
+  %i.acc = sub nsw i64 %indvars.iv.i, %.0212314
   %gep.i = getelementptr [4 x i8], ptr %invariant.gep.i, i64 %i.acc
   %i.acd = load float, ptr %gep.i, align 4, !tbaa !58, !noalias !171
   %i.ace = fadd float %.04047.i, %i.acd
@@ -621,7 +622,7 @@ scalar.ph659:                                     ; preds = %scalar.ph659.prehea
   %i.ach = load float, ptr %gep.i.2, align 4, !tbaa !58, !noalias !171
   %i.aci = fadd float %i.acg, %i.ach
   %indvars.iv.next.i.2 = add nsw i64 %indvars.iv.i, 3 ; 2 uses
-  %i.acj = sub i64 %indvars.iv.next.i.2, %.0212314
+  %i.acj = sub nsw i64 %indvars.iv.next.i.2, %.0212314
   %gep.i.3 = getelementptr [4 x i8], ptr %invariant.gep.i, i64 %i.acj
   %i.ack = load float, ptr %gep.i.3, align 4, !tbaa !58, !noalias !171
   %i.acl = fadd float %i.aci, %i.ack              ; 2 uses
@@ -649,7 +650,7 @@ bb.g:                                             ; preds = %bb.g, %.lr.ph55.i
   %.03752.i = phi float [ 0.000000e+00, %.lr.ph55.i ], [ %i.acv, %bb.g ]
   %i.acr = getelementptr inbounds [4 x i8], ptr %i.acn, i64 %indvars.iv65.i
   %i.acs = load float, ptr %i.acr, align 4, !tbaa !58, !noalias !171
-  %i.act = sub i64 %indvars.iv65.i, %.0212314
+  %i.act = sub nsw i64 %indvars.iv65.i, %.0212314
   %gep50.i = getelementptr [4 x i8], ptr %invariant.gep.i, i64 %i.act
   %i.acu = load float, ptr %gep50.i, align 4, !tbaa !58, !noalias !171
   %i.acv = tail call float @llvm.fmuladd.f32(float %i.acs, float %i.acu, float %.03752.i) ; 2 uses
@@ -701,7 +702,7 @@ bb.h:                                             ; preds = %.lr.ph318, %_ZN3jxl
   %indvars.iv.i235.prol = phi i64 [ %indvars.iv.next.i238.prol, %.lr.ph.i234.prol ], [ %i.adn, %.lr.ph.preheader.i232 ] ; 2 uses
   %.04047.i236.prol = phi float [ %i.adr, %.lr.ph.i234.prol ], [ 0.000000e+00, %.lr.ph.preheader.i232 ]
   %prol.iter709 = phi i64 [ %prol.iter709.next, %.lr.ph.i234.prol ], [ 0, %.lr.ph.preheader.i232 ]
-  %i.adp = sub i64 %indvars.iv.i235.prol, %.0317
+  %i.adp = sub nsw i64 %indvars.iv.i235.prol, %.0317
   %gep.i237.prol = getelementptr [4 x i8], ptr %invariant.gep.i230, i64 %i.adp
   %i.adq = load float, ptr %gep.i237.prol, align 4, !tbaa !58, !noalias !172
   %i.adr = fadd float %.04047.i236.prol, %i.adq   ; 3 uses
@@ -778,7 +779,7 @@ scalar.ph669:                                     ; preds = %scalar.ph669.prehea
 .lr.ph.i234:                                      ; preds = %.lr.ph.i234, %.lr.ph.preheader.i232.new
   %indvars.iv.i235 = phi i64 [ %indvars.iv.i235.unr, %.lr.ph.preheader.i232.new ], [ %indvars.iv.next.i238.3, %.lr.ph.i234 ] ; 5 uses
   %.04047.i236 = phi float [ %.04047.i236.unr, %.lr.ph.preheader.i232.new ], [ %i.aeo, %.lr.ph.i234 ]
-  %i.aef = sub i64 %indvars.iv.i235, %.0317
+  %i.aef = sub nsw i64 %indvars.iv.i235, %.0317
   %gep.i237 = getelementptr [4 x i8], ptr %invariant.gep.i230, i64 %i.aef
   %i.aeg = load float, ptr %gep.i237, align 4, !tbaa !58, !noalias !172
   %i.aeh = fadd float %.04047.i236, %i.aeg
@@ -791,7 +792,7 @@ scalar.ph669:                                     ; preds = %scalar.ph669.prehea
   %i.aek = load float, ptr %gep.i237.2, align 4, !tbaa !58, !noalias !172
   %i.ael = fadd float %i.aej, %i.aek
   %indvars.iv.next.i238.2 = add nsw i64 %indvars.iv.i235, 3 ; 2 uses
-  %i.aem = sub i64 %indvars.iv.next.i238.2, %.0317
+  %i.aem = sub nsw i64 %indvars.iv.next.i238.2, %.0317
   %gep.i237.3 = getelementptr [4 x i8], ptr %invariant.gep.i230, i64 %i.aem
   %i.aen = load float, ptr %gep.i237.3, align 4, !tbaa !58, !noalias !172
   %i.aeo = fadd float %i.ael, %i.aen              ; 2 uses
@@ -819,7 +820,7 @@ bb.i:                                             ; preds = %bb.i, %.lr.ph55.i24
   %.03752.i247 = phi float [ 0.000000e+00, %.lr.ph55.i244 ], [ %i.aey, %bb.i ]
   %i.aeu = getelementptr inbounds [4 x i8], ptr %i.aeq, i64 %indvars.iv65.i246
   %i.aev = load float, ptr %i.aeu, align 4, !tbaa !58, !noalias !172
-  %i.aew = sub i64 %indvars.iv65.i246, %.0317
+  %i.aew = sub nsw i64 %indvars.iv65.i246, %.0317
   %gep50.i248 = getelementptr [4 x i8], ptr %invariant.gep.i230, i64 %i.aew
   %i.aex = load float, ptr %gep50.i248, align 4, !tbaa !58, !noalias !172
   %i.aey = tail call float @llvm.fmuladd.f32(float %i.aev, float %i.aex, float %.03752.i247) ; 2 uses
@@ -861,8 +862,8 @@ bb.a:
   %i.g = fmul float %i.f, 2.250000e+00
   %i.h = fptosi float %i.g to i32                 ; 2 uses
   %.sroa.speculated.i = tail call i32 @llvm.umax.i32(i32 %i.h, i32 1) ; 4 uses
-  %i.i = shl nuw nsw i32 %.sroa.speculated.i, 1
-  %i.j = or disjoint i32 %i.i, 1
+  %i.i = shl nuw i32 %.sroa.speculated.i, 1
+  %i.j = or disjoint i32 %i.i, 1                  ; 2 uses
   %i.k = zext nneg i32 %i.j to i64                ; 2 uses
   %i.l = getelementptr inbounds nuw i8, ptr %5, i64 8
   %i.m = getelementptr inbounds nuw i8, ptr %5, i64 16
@@ -877,7 +878,7 @@ bb.a:
   %i.r = sub nsw i32 0, %.sroa.speculated.i
   %i.s = sext i32 %i.r to i64
   %i.t = zext nneg i32 %.sroa.speculated.i to i64
-  %8 = add nuw i32 %.sroa.speculated.i, 1
+  %8 = sub nuw i32 %i.j, %.sroa.speculated.i
   %invariant.gep.i = getelementptr [4 x i8], ptr %i.o, i64 %i.t
   br label %.lr.ph.i
 

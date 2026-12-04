@@ -206,14 +206,15 @@ _RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner23prepare_rehash_in_pl
   br label %._crit_edge
 
 .lr.ph.i:                                         ; preds = %bb.a
-  %i.e = lshr i64 %i.c, 4
+  %i.e = lshr i64 %i.c, 4                         ; 2 uses
   %i.f = and i64 %i.c, 15
   %.not10.i.i.i = icmp ne i64 %i.f, 0
-  %i.g = zext i1 %.not10.i.i.i to i64
-  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 4 uses
+  %i.g = zext i1 %.not10.i.i.i to i64             ; 2 uses
+  %.sroa.05.0.i.i.i = add nuw nsw i64 %i.e, %i.g  ; 3 uses
   call void @llvm.assume(i1 true) [ "nonnull"(ptr %.val15) ]
+  %4 = add nuw nsw i64 %i.e, %i.g
   %xtraiter = and i64 %.sroa.05.0.i.i.i, 1
-  %i.h = icmp eq i64 %.sroa.05.0.i.i.i, 1
+  %i.h = icmp eq i64 %4, 1
   br i1 %i.h, label %.epil.preheader, label %.lr.ph.i.new
 
 .lr.ph.i.new:                                     ; preds = %.lr.ph.i
@@ -616,7 +617,7 @@ bb.i:                                             ; preds = %bb.h, %bb.g, %bb.f
 
 bb.j:                                             ; preds = %bb.i, %bb.h, %bb.g
   %.sroa.024.0.i.peel.i.i.i = phi i64 [ 1, %bb.h ], [ 0, %bb.i ], [ 1, %bb.g ]
-  %i.cc = add i64 %.sroa.024.0.i.peel.i.i.i, %i.bt
+  %i.cc = add nuw i64 %.sroa.024.0.i.peel.i.i.i, %i.bt
   br label %._crit_edge.loopexit.peel.begin.i.peel.next.i.i.i
 
 ._crit_edge.loopexit.peel.begin.i.peel.next.i.i.i: ; preds = %bb.j, %._crit_edge.loopexit.peel.begin.i.peel.begin.._crit_edge.loopexit.peel.begin.i.peel.next_crit_edge.i.i.i
@@ -796,7 +797,7 @@ bb.ab:                                            ; preds = %bb.ae, %bb.ad, %bb.
 
 bb.ac:                                            ; preds = %bb.ae, %bb.ab, %bb.aa
   %.sroa.024.0.i.i.i.i = phi i64 [ 1, %bb.aa ], [ 0, %bb.ab ], [ 1, %bb.ae ]
-  %i.fa = add i64 %.sroa.024.0.i.i.i.i, %i.dc
+  %i.fa = add nuw i64 %.sroa.024.0.i.i.i.i, %i.dc
   br label %bb.w
 
 bb.ad:                                            ; preds = %bb.y

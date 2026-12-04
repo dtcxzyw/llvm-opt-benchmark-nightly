@@ -205,7 +205,7 @@ bb.d:                                             ; preds = %.lr.ph67, %._crit_e
   %indvars.iv101 = phi i64 [ %i.ar, %.lr.ph67 ], [ %indvars.iv.next102, %._crit_edge ] ; 3 uses
   %indvars.iv92.in = phi i32 [ %.lcssa109, %.lr.ph67 ], [ %indvars.iv92, %._crit_edge ]
   %.266 = phi i64 [ %.0.lcssa, %.lr.ph67 ], [ %i.db, %._crit_edge ] ; 3 uses
-  %indvars.iv92 = add i32 %indvars.iv92.in, 1     ; 2 uses
+  %indvars.iv92 = add i32 %indvars.iv92.in, 1     ; 3 uses
   %indvars103 = trunc i64 %indvars.iv101 to i32
   %i.bp = load i16, ptr %0, align 4               ; 3 uses
   %i.bq = sext i16 %i.bp to i32                   ; 3 uses
@@ -215,18 +215,23 @@ bb.d:                                             ; preds = %.lr.ph67, %._crit_e
   br i1 %i.bt, label %.lr.ph63.preheader, label %._crit_edge
 
 .lr.ph63.preheader:                               ; preds = %bb.d
-  %i.bu = sub i32 %indvars.iv92, %i.bq
-  %i.bv = sext i32 %i.bu to i64                   ; 4 uses
-  %i.bw = sext i16 %i.bp to i64                   ; 2 uses
+  %i.bu = sub nsw i32 %indvars.iv92, %i.bq
+  %i.bv = sext i32 %i.bu to i64                   ; 3 uses
+  %i.bw = sext i16 %i.bp to i64                   ; 4 uses
   %i.bx = sext i16 %i.bp to i64                   ; 3 uses
-  %i.by = sub nsw i64 %i.bw, %i.bv                ; 3 uses
+  %1 = sext i32 %indvars.iv92 to i64              ; 2 uses
+  %2 = add nsw i64 %1, 1
+  %3 = sub nsw i64 %2, %i.bw
+  %4 = tail call i64 @llvm.smax.i64(i64 %3, i64 %i.bw)
+  %5 = add i64 %4, %i.bw
+  %i.by = sub i64 %5, %1                          ; 3 uses
   %min.iters.check142 = icmp ult i64 %i.by, 4
   br i1 %min.iters.check142, label %.lr.ph63.preheader162, label %vector.ph143
 
 vector.ph143:                                     ; preds = %.lr.ph63.preheader
   %n.vec144 = and i64 %i.by, -4                   ; 4 uses
-  %i.bz = sub nsw i64 %i.bx, %n.vec144
-  %i.ca = add nsw i64 %n.vec144, %i.bv
+  %i.bz = sub i64 %i.bx, %n.vec144
+  %i.ca = add i64 %n.vec144, %i.bv
   %i.cb = insertelement <2 x i64> <i64 poison, i64 0>, i64 %.266, i64 0
   %invariant.gep176 = getelementptr [4 x i8], ptr %invariant.gep119, i64 %i.bv
   br label %vector.body145

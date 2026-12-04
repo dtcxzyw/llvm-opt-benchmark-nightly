@@ -205,17 +205,18 @@ bb.j:                                             ; preds = %bb.b
   br i1 %.not11.i.i, label %_RNvMsa_NtCskt5MLIAl8nl_9hashbrown3rawNtB5_13RawTableInner23prepare_rehash_in_placeCshWvooqPLMQS_27fish_gettext_mo_file_parser.exit.i, label %.lr.ph.preheader.i.i
 
 .lr.ph.preheader.i.i:                             ; preds = %bb.j
-  %i.cn = lshr i64 %i.i, 4
+  %i.cn = lshr i64 %i.i, 4                        ; 2 uses
   %i.co = and i64 %i.i, 15
   %.not.i.i.i.i = icmp ne i64 %i.co, 0
-  %i.cp = zext i1 %.not.i.i.i.i to i64
-  %.sroa.05.0.i.i.i.i.a = add nuw nsw i64 %i.cn, %i.cp ; 4 uses
-  %xtraiter = and i64 %.sroa.05.0.i.i.i.i.a, 1
+  %i.cp = zext i1 %.not.i.i.i.i to i64            ; 2 uses
+  %.sroa.05.0.i.i.i.i = add nuw nsw i64 %i.cn, %i.cp ; 3 uses
+  %.sroa.05.0.i.i.i.i.a = add nuw nsw i64 %i.cn, %i.cp
+  %xtraiter = and i64 %.sroa.05.0.i.i.i.i, 1
   %i.cq = icmp eq i64 %.sroa.05.0.i.i.i.i.a, 1
   br i1 %i.cq, label %.lr.ph.i.i.epil.preheader, label %.lr.ph.preheader.i.i.new
 
 .lr.ph.preheader.i.i.new:                         ; preds = %.lr.ph.preheader.i.i
-  %unroll_iter = and i64 %.sroa.05.0.i.i.i.i.a, 2305843009213693950
+  %unroll_iter = and i64 %.sroa.05.0.i.i.i.i, 2305843009213693950
   br label %.lr.ph.i.i
 
 ._crit_edge.i.i.unr-lcssa:                        ; preds = %.lr.ph.i.i
@@ -224,7 +225,7 @@ bb.j:                                             ; preds = %bb.b
 
 .lr.ph.i.i.epil.preheader:                        ; preds = %._crit_edge.i.i.unr-lcssa, %.lr.ph.preheader.i.i
   %.sroa.0.013.i.i.epil.init = phi i64 [ 0, %.lr.ph.preheader.i.i ], [ %i.cz, %._crit_edge.i.i.unr-lcssa ]
-  %lcmp.mod133 = trunc i64 %.sroa.05.0.i.i.i.i.a to i1
+  %lcmp.mod133 = trunc i64 %.sroa.05.0.i.i.i.i to i1
   tail call void @llvm.assume(i1 %lcmp.mod133)
   %i.cr = load ptr, ptr %0, align 8
   %i.cs = getelementptr inbounds nuw i8, ptr %i.cr, i64 %.sroa.0.013.i.i.epil.init ; 2 uses
