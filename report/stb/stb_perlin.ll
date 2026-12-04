@@ -80,7 +80,7 @@ bb.a:
   %i.ac = add nsw i32 %i.aa, 1
   %i.ad = and i32 %i.ac, %i.f                     ; 4 uses
   %i.ae = sitofp i32 %i.o to float
-  %i.af = fsub float %0, %i.ae                    ; 6 uses
+  %i.af = fsub float %0, %i.ae                    ; 7 uses
   %i.ag = tail call float @llvm.fmuladd.f32(float %i.af, float 6.000000e+00, float -1.500000e+01)
   %i.ah = tail call float @llvm.fmuladd.f32(float %i.ag, float %i.af, float 1.000000e+01)
   %i.ai = fmul float %i.af, %i.ah
@@ -165,7 +165,7 @@ bb.a:
   %i.dj = getelementptr inbounds nuw i8, ptr @stb__perlin_randtab_grad_idx, i64 %i.di
   %i.dk = load i8, ptr %i.dj, align 1, !tbaa !10
   %i.dl = insertelement <2 x float> poison, float %i.af, i64 0
-  %i.dm = shufflevector <2 x float> %i.dl, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.dm = shufflevector <2 x float> %i.dl, <2 x float> poison, <2 x i32> zeroinitializer
   %i.dn = fadd <2 x float> %i.dm, <float -1.000000e+00, float -0.000000e+00> ; 2 uses
   %i.do = zext i8 %i.dk to i64
   %i.dp = getelementptr inbounds nuw [16 x i8], ptr @__const.stb__perlin_grad.basis, i64 %i.do ; 2 uses
@@ -174,7 +174,7 @@ bb.a:
   %i.ds = shufflevector <2 x float> %i.dq, <2 x float> %i.cc, <2 x i32> <i32 1, i32 3>
   %i.dt = fmul <2 x float> %i.dr, %i.ds
   %i.du = shufflevector <2 x float> %i.dq, <2 x float> %i.cc, <2 x i32> <i32 0, i32 2>
-  %7 = shufflevector <2 x float> %i.dn, <2 x float> %i.dm, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %7 = insertelement <2 x float> %i.dn, float %i.af, i64 1 ; 3 uses
   %i.dv = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.du, <2 x float> %7, <2 x float> %i.dt)
   %i.dw = getelementptr inbounds nuw i8, ptr %i.dp, i64 8
   %i.dx = load float, ptr %i.dw, align 8, !tbaa !9
@@ -398,7 +398,7 @@ bb.a:
   %i.ab = add nsw <2 x i32> %i.aa, splat (i32 1)
   %i.ac = srem <2 x i32> %i.ab, %i.w              ; 2 uses
   %i.ad = sitofp i32 %i.m to float
-  %i.ae = fsub float %0, %i.ad                    ; 6 uses
+  %i.ae = fsub float %0, %i.ad                    ; 7 uses
   %i.af = tail call float @llvm.fmuladd.f32(float %i.ae, float 6.000000e+00, float -1.500000e+01)
   %i.ag = tail call float @llvm.fmuladd.f32(float %i.af, float %i.ae, float 1.000000e+01)
   %i.ah = fmul float %i.ae, %i.ag
@@ -495,7 +495,7 @@ bb.a:
   %i.du = getelementptr inbounds i8, ptr @stb__perlin_randtab_grad_idx, i64 %i.dt
   %i.dv = load i8, ptr %i.du, align 1, !tbaa !10
   %i.dw = insertelement <2 x float> poison, float %i.ae, i64 0
-  %i.dx = shufflevector <2 x float> %i.dw, <2 x float> poison, <2 x i32> zeroinitializer ; 2 uses
+  %i.dx = shufflevector <2 x float> %i.dw, <2 x float> poison, <2 x i32> zeroinitializer
   %i.dy = fadd <2 x float> %i.dx, <float -1.000000e+00, float -0.000000e+00> ; 2 uses
   %i.dz = zext i8 %i.dv to i64
   %i.ea = getelementptr inbounds nuw [16 x i8], ptr @__const.stb__perlin_grad.basis, i64 %i.dz ; 2 uses
@@ -504,7 +504,7 @@ bb.a:
   %i.ed = shufflevector <2 x float> %i.eb, <2 x float> %i.cm, <2 x i32> <i32 1, i32 3>
   %i.ee = fmul <2 x float> %i.ec, %i.ed
   %i.ef = shufflevector <2 x float> %i.eb, <2 x float> %i.cm, <2 x i32> <i32 0, i32 2>
-  %7 = shufflevector <2 x float> %i.dy, <2 x float> %i.dx, <2 x i32> <i32 0, i32 3> ; 3 uses
+  %7 = insertelement <2 x float> %i.dy, float %i.ae, i64 1 ; 3 uses
   %i.eg = tail call <2 x float> @llvm.fmuladd.v2f32(<2 x float> %i.ef, <2 x float> %7, <2 x float> %i.ee)
   %i.eh = getelementptr inbounds nuw i8, ptr %i.ea, i64 8
   %i.ei = load float, ptr %i.eh, align 8, !tbaa !9

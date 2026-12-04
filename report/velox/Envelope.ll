@@ -202,9 +202,9 @@ bb.b:                                             ; preds = %bb.a
   %i.h = insertelement <2 x double> %i.g, double %2, i64 1 ; 2 uses
   %i.i = shufflevector <2 x double> %i.f, <2 x double> poison, <2 x i32> <i32 poison, i32 0>
   %i.j = insertelement <2 x double> %i.i, double %i.d, i64 0
-  %i.k = fadd <2 x double> %i.h, %i.j             ; 2 uses
+  %i.k = fadd <2 x double> %i.h, %i.j
   %i.l = insertelement <2 x double> %i.f, double %i.b, i64 0
-  %i.m = fadd <2 x double> %i.h, %i.l             ; 2 uses
+  %i.m = fadd <2 x double> %i.h, %i.l
   %i.n = insertelement <4 x double> poison, double %1, i64 0
   %i.o = insertelement <4 x double> %i.n, double %2, i64 1
   %i.p = shufflevector <4 x double> %i.o, <4 x double> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
@@ -212,10 +212,10 @@ bb.b:                                             ; preds = %bb.a
   %i.r = insertelement <4 x double> %i.q, double %i.b, i64 1
   %i.s = shufflevector <2 x double> %i.f, <2 x double> poison, <4 x i32> <i32 0, i32 1, i32 poison, i32 poison>
   %i.t = shufflevector <4 x double> %i.r, <4 x double> %i.s, <4 x i32> <i32 0, i32 1, i32 4, i32 5>
-  %i.u = fadd <4 x double> %i.p, %i.t
+  %i.u = fadd <4 x double> %i.p, %i.t             ; 2 uses
   %i.v = fcmp olt <2 x double> %i.k, %i.m
   %i.w = shufflevector <2 x i1> %i.v, <2 x i1> poison, <4 x i32> <i32 0, i32 0, i32 1, i32 1>
-  %3 = shufflevector <2 x double> %i.m, <2 x double> %i.k, <4 x i32> <i32 0, i32 2, i32 1, i32 3>
+  %3 = shufflevector <4 x double> %i.u, <4 x double> poison, <4 x i32> <i32 1, i32 0, i32 3, i32 2>
   %i.x = select <4 x i1> %i.w, <4 x double> %i.u, <4 x double> %3
   store <4 x double> %i.x, ptr %0, align 8, !tbaa !38
   br label %bb.c

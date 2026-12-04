@@ -205,14 +205,14 @@ bb.a:
   %i.ae = fmul <2 x double> %i.ad, %i.ad
   %i.af = fadd <2 x double> %i.ae, %i.k
   %i.ag = tail call <2 x double> @llvm.sqrt.v2f64(<2 x double> %i.af) ; 6 uses
-  %i.ah = load double, ptr %i.n, align 8, !tbaa !11, !noalias !209 ; 4 uses
+  %i.ah = load double, ptr %i.n, align 8, !tbaa !11, !noalias !209 ; 3 uses
   %i.ai = shufflevector <2 x double> %i.m, <2 x double> %i.b, <2 x i32> <i32 0, i32 2>
   %i.aj = fneg <2 x double> %i.ai
   %i.ak = shufflevector <2 x double> %i.p, <2 x double> %i.f, <2 x i32> <i32 1, i32 3>
   %i.al = fmul <2 x double> %i.ak, %i.aj
   %i.am = shufflevector <2 x double> %i.p, <2 x double> %i.f, <2 x i32> <i32 0, i32 2>
   %i.an = shufflevector <2 x double> %i.m, <2 x double> %i.b, <2 x i32> <i32 1, i32 3>
-  %i.ao = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.am, <2 x double> %i.an, <2 x double> %i.al) ; 4 uses
+  %i.ao = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.am, <2 x double> %i.an, <2 x double> %i.al) ; 5 uses
   %i.ap = fmul <2 x double> %i.ao, %i.ao
   %i.aq = insertelement <2 x double> %i.w, double %i.ah, i64 1 ; 2 uses
   %i.ar = fmul <2 x double> %i.aq, %i.aq
@@ -222,7 +222,7 @@ bb.a:
   %i.av = fdiv <2 x double> splat (double 1.000000e+00), %i.au ; 3 uses
   %i.aw = shufflevector <2 x double> %i.av, <2 x double> poison, <2 x i32> zeroinitializer
   %i.ax = fmul <2 x double> %i.b, %i.aw           ; 3 uses
-  %5 = shufflevector <2 x double> %i.ao, <2 x double> poison, <2 x i32> <i32 1, i32 0> ; 2 uses
+  %5 = shufflevector <2 x double> %i.ao, <2 x double> poison, <2 x i32> <i32 1, i32 poison>
   %i.ay = insertelement <2 x double> %5, double %i.ab, i64 1
   %i.az = shufflevector <2 x double> %i.av, <2 x double> poison, <2 x i32> <i32 1, i32 1>
   %i.ba = fmul <2 x double> %i.p, %i.az           ; 3 uses
@@ -233,7 +233,7 @@ bb.a:
   %i.bf = insertelement <2 x double> %i.be, double %i.r, i64 0
   %i.bg = fmul <2 x double> %i.bf, %i.bd
   %i.bh = shufflevector <2 x double> %i.p, <2 x double> %i.m, <2 x i32> <i32 1, i32 2>
-  %i.bi = insertelement <2 x double> poison, double %i.ah, i64 0
+  %i.bi = insertelement <2 x double> poison, double %i.ah, i64 0 ; 2 uses
   %i.bj = insertelement <2 x double> %i.bi, double %i.r, i64 1
   %i.bk = tail call <2 x double> @llvm.fmuladd.v2f64(<2 x double> %i.bh, <2 x double> %i.bj, <2 x double> %i.bg) ; 3 uses
   %i.bl = fmul <2 x double> %i.bk, %i.bk          ; 2 uses
@@ -268,7 +268,7 @@ bb.a:
   %i.co = fmul <2 x double> %i.m, %i.cn           ; 3 uses
   %i.cp = insertelement <2 x double> %i.br, double %i.r, i64 1
   %i.cq = fmul <2 x double> %i.cp, %i.av          ; 3 uses
-  %6 = insertelement <2 x double> %5, double %i.ah, i64 0
+  %6 = shufflevector <2 x double> %i.bi, <2 x double> %i.ao, <2 x i32> <i32 0, i32 2>
   %i.cr = fmul <2 x double> %6, %i.ck             ; 3 uses
   %i.cs = fmul <2 x double> %i.ao, %i.cd
   %i.ct = fmul <2 x double> %i.ch, %i.ba          ; 2 uses
