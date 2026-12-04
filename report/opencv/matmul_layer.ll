@@ -204,10 +204,10 @@ _ZN2cv3dnn14dnn5_v20260605L5totalERKNS_8MatShapeEii.exit121: ; preds = %_ZN2cv3d
   %i.mp = shl nsw i64 %i.kr, 2
   %scevgep = getelementptr i8, ptr %i.jz, i64 %i.mp
   %scevgep194 = getelementptr inbounds nuw i8, ptr %0, i64 168
-  %min.iters.check = icmp ult i32 %i.kq, 8
   %i.mq = mul i64 %i.mn, %i.kr
   %i.mr = shl i64 %i.mq, 2
   %i.ms = getelementptr i8, ptr %i.jx, i64 %i.mr  ; 2 uses
+  %min.iters.check = icmp ult i32 %i.kq, 8
   %bound0 = icmp ult ptr %i.jx, %scevgep194
   %bound1 = icmp ult ptr %i.mo, %i.ms
   %found.conflict = and i1 %bound0, %bound1
@@ -286,8 +286,8 @@ scalar.ph.prol.loopexit:                          ; preds = %scalar.ph.prol, %sc
 
 .loopexit:                                        ; preds = %scalar.ph.prol.loopexit, %scalar.ph, %middle.block
   %i.nn = add nuw i64 %.031144, 1                 ; 2 uses
-  %16 = icmp ult i64 %i.nn, %i.mn
-  br i1 %16, label %bb.aw, label %.loopexit139, !llvm.loop !175
+  %exitcond153.not = icmp eq i64 %i.nn, %i.mn
+  br i1 %exitcond153.not, label %.loopexit139, label %bb.aw, !llvm.loop !175
 
 scalar.ph:                                        ; preds = %scalar.ph.prol.loopexit, %scalar.ph
   %.0143 = phi i64 [ %i.ol, %scalar.ph ], [ %.0143.unr, %scalar.ph.prol.loopexit ] ; 6 uses

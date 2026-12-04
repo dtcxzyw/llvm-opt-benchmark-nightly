@@ -204,7 +204,7 @@ total.exit.i:                                     ; preds = %bb.b, %bb.a
   %i.bm = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
   %i.bn = load i32, ptr getelementptr inbounds nuw (i8, ptr @usesHist, i64 1024), align 16, !tbaa !24
   %i.bo = add i32 %i.bn, %i.bm
-  %i.bp = tail call range(i32 1, 0) i32 @llvm.umax.i32(i32 %i.bo, i32 1)
+  %i.bp = tail call i32 @llvm.umax.i32(i32 %i.bo, i32 1)
   %i.bq = zext i32 %i.bp to i64                   ; 2 uses
   br label %bb.c
 
@@ -240,8 +240,8 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.cc = load ptr, ptr @stderr, align 8, !tbaa !26
   %i.cd = tail call i32 @putc(i32 noundef 42, ptr noundef %i.cc) ; 0 uses
   %i.ce = add nuw nsw i64 %.011.i, 1              ; 2 uses
-  %0 = icmp samesign ult i64 %i.ce, %i.by
-  br i1 %0, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !1
+  %exitcond.not.i = icmp eq i64 %i.ce, %i.by
+  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !1
 
 stars.exit:                                       ; preds = %._crit_edge.i
   ret void
@@ -391,7 +391,7 @@ total.exit.i:                                     ; preds = %bb.b, %bb.a
   %i.bm = tail call i32 @llvm.vector.reduce.add.v4i32(<4 x i32> %bin.rdx)
   %i.bn = load i32, ptr getelementptr inbounds nuw (i8, ptr @indexHist, i64 1024), align 16, !tbaa !24
   %i.bo = add i32 %i.bn, %i.bm
-  %i.bp = tail call range(i32 1, 0) i32 @llvm.umax.i32(i32 %i.bo, i32 1)
+  %i.bp = tail call i32 @llvm.umax.i32(i32 %i.bo, i32 1)
   %i.bq = zext i32 %i.bp to i64                   ; 2 uses
   br label %bb.c
 
@@ -427,8 +427,8 @@ bb.e:                                             ; preds = %bb.d, %bb.c
   %i.cc = load ptr, ptr @stderr, align 8, !tbaa !26
   %i.cd = tail call i32 @putc(i32 noundef 42, ptr noundef %i.cc) ; 0 uses
   %i.ce = add nuw nsw i64 %.011.i, 1              ; 2 uses
-  %0 = icmp samesign ult i64 %i.ce, %i.by
-  br i1 %0, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !1
+  %exitcond.not.i = icmp eq i64 %i.ce, %i.by
+  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !1
 
 stars.exit:                                       ; preds = %._crit_edge.i
   ret void

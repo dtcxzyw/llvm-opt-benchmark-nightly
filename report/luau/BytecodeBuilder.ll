@@ -204,8 +204,8 @@ _ZNK4Luau15BytecodeBuilder13calcLinesSpanEv.exit: ; preds = %.critedge, %.crited
   %i.az = ashr exact i64 %i.ay, 2
   %i.ba = add nsw i64 %i.az, -1
   %i.bb = sext i32 %.279 to i64                   ; 11 uses
-  %i.bc = udiv i64 %i.ba, %i.bb                   ; 2 uses
-  %i.bd = add i64 %i.bc, 1                        ; 6 uses
+  %i.bc = udiv i64 %i.ba, %i.bb                   ; 3 uses
+  %i.bd = add i64 %i.bc, 1                        ; 5 uses
   %i.be = icmp ugt i64 %i.bd, 1
   br i1 %i.be, label %bb.o, label %bb.p
 
@@ -479,7 +479,7 @@ _ZNSt6vectorIiSaIiEED2Ev.exit:                    ; preds = %._crit_edge, %bb.t
   ret void
 
 .lr.ph167:                                        ; preds = %.preheader, %bb.u
-  %.0166 = phi i64 [ %i.et, %bb.u ], [ 0, %.preheader ] ; 2 uses
+  %.0166 = phi i64 [ %i.et, %bb.u ], [ 0, %.preheader ] ; 3 uses
   %.065165 = phi i32 [ %i.es, %bb.u ], [ 0, %.preheader ]
   %i.el = getelementptr inbounds nuw [4 x i8], ptr %.074, i64 %.0166 ; 2 uses
   %i.em = load i32, ptr %i.el, align 4, !tbaa !41
@@ -505,9 +505,9 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i104: ; p
 bb.u:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i104
   call void @llvm.lifetime.end.p0(ptr nonnull %i.a)
   %i.es = load i32, ptr %i.el, align 4, !tbaa !41
-  %i.et = add nuw i64 %.0166, 1                   ; 2 uses
-  %2 = icmp ult i64 %i.et, %i.bd
-  br i1 %2, label %.lr.ph167, label %._crit_edge, !llvm.loop !338
+  %i.et = add nuw i64 %.0166, 1
+  %exitcond178.not = icmp eq i64 %.0166, %i.bc
+  br i1 %exitcond178.not, label %._crit_edge, label %.lr.ph167, !llvm.loop !338
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i104, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i100, %.invoke, %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKcm.exit.i
   %lpad.loopexit.split-lp232 = landingpad { ptr, i32 }

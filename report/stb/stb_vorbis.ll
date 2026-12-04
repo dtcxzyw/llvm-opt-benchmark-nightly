@@ -205,6 +205,7 @@ bb.l:                                             ; preds = %.epil.preheader1054
   br i1 %i.cv, label %.preheader659.preheader, label %.thread633
 
 .preheader659.preheader:                          ; preds = %.preheader660
+  %6 = add nsw i32 %i.r, -1
   %i.dq = sext i32 %i.r to i64                    ; 2 uses
   %wide.trip.count785 = zext nneg i32 %2 to i64
   %wide.trip.count790 = zext nneg i32 %2 to i64
@@ -607,7 +608,7 @@ bb.aw:                                            ; preds = %bb.au
 
 bb.ax:                                            ; preds = %.preheader659, %._crit_edge706
   %indvars.iv803 = phi i64 [ 0, %.preheader659 ], [ %indvars.iv.next804, %._crit_edge706 ] ; 4 uses
-  %.0279721 = phi i32 [ 0, %.preheader659 ], [ %.1280.lcssa, %._crit_edge706 ] ; 5 uses
+  %.0279721 = phi i32 [ 0, %.preheader659 ], [ %.1280.lcssa, %._crit_edge706 ] ; 6 uses
   br i1 %brmerge758, label %.loopexit657, label %.lr.ph695
 
 .lr.ph695:                                        ; preds = %bb.ax, %bb.by
@@ -850,7 +851,16 @@ bb.by:                                            ; preds = %bb.bx, %.lr.ph695
   br i1 %i.ny, label %.preheader654.lr.ph, label %._crit_edge706
 
 .preheader654.lr.ph:                              ; preds = %.loopexit657
-  br i1 %i.ce, label %.preheader654.lr.ph.split.us, label %.preheader654
+  br i1 %i.ce, label %.preheader654.lr.ph.split.us, label %.preheader654.preheader
+
+.preheader654.preheader:                          ; preds = %.preheader654.lr.ph
+  %7 = add nsw i32 %.0279721, 1
+  %8 = xor i32 %.0279721, -1
+  %9 = add i32 %i.ac, %8
+  %10 = freeze i32 %9
+  %umin = call i32 @llvm.umin.i32(i32 %10, i32 %6)
+  %11 = add i32 %7, %umin
+  br label %._crit_edge706
 
 .preheader654.lr.ph.split.us:                     ; preds = %.preheader654.lr.ph
   br i1 %i.dp, label %.preheader654.us.us, label %.preheader654.us
@@ -1253,16 +1263,6 @@ scalar.ph1006:                                    ; preds = %scalar.ph1006.prol.
   %i.aky = select i1 %i.akw, i1 %i.akx, i1 false
   br i1 %i.aky, label %.preheader654.us, label %._crit_edge706, !llvm.loop !226
 
-.preheader654:                                    ; preds = %.preheader654.lr.ph, %.preheader654
-  %.1280704 = phi i32 [ %7, %.preheader654 ], [ %.0279721, %.preheader654.lr.ph ]
-  %.3308703 = phi i32 [ %6, %.preheader654 ], [ 0, %.preheader654.lr.ph ]
-  %6 = add nuw nsw i32 %.3308703, 1               ; 2 uses
-  %7 = add nsw i32 %.1280704, 1                   ; 3 uses
-  %8 = icmp slt i32 %6, %i.r
-  %9 = icmp slt i32 %7, %i.ac
-  %10 = select i1 %8, i1 %9, i1 false
-  br i1 %10, label %.preheader654, label %._crit_edge706, !llvm.loop !226
-
 ._crit_edge77.i405:                               ; preds = %.thread66.i404.us.us.us, %bb.en
   store i32 21, ptr %i.dl, align 4, !tbaa !39
   br label %codebook_decode_scalar_raw.exit434.thread596
@@ -1307,8 +1307,8 @@ bb.il:                                            ; preds = %.thread.i
   store i32 21, ptr %i.dl, align 4, !tbaa !39
   br label %.thread633
 
-._crit_edge706:                                   ; preds = %.preheader654, %._crit_edge700.split.us711, %._crit_edge700.split.us.us.us, %.loopexit657
-  %.1280.lcssa = phi i32 [ %.0279721, %.loopexit657 ], [ %i.akv, %._crit_edge700.split.us711 ], [ %i.yt, %._crit_edge700.split.us.us.us ], [ %7, %.preheader654 ] ; 2 uses
+._crit_edge706:                                   ; preds = %._crit_edge700.split.us711, %._crit_edge700.split.us.us.us, %.preheader654.preheader, %.loopexit657
+  %.1280.lcssa = phi i32 [ %.0279721, %.loopexit657 ], [ %11, %.preheader654.preheader ], [ %i.yt, %._crit_edge700.split.us.us.us ], [ %i.akv, %._crit_edge700.split.us711 ] ; 2 uses
   %indvars.iv.next804 = add nuw nsw i64 %indvars.iv803, 1
   %i.ald = icmp slt i32 %.1280.lcssa, %i.ac
   br i1 %i.ald, label %bb.ax, label %._crit_edge725, !llvm.loop !232

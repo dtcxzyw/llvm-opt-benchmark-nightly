@@ -205,8 +205,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc22, %.noexc21
   %i.bu = phi ptr [ %i.bj, %.noexc22 ], [ %i.at, %.noexc21 ] ; 2 uses
   %i.bv = add nuw i64 %.035, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.bv, %i.o
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1346
+  %exitcond.not = icmp eq i64 %i.bv, %i.o
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1346
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp62 = landingpad { ptr, i32 }
@@ -609,8 +609,8 @@ bb.c:                                             ; preds = %bb.b
 _ZZN7xgboost4tree16HistogramBuilder20BuildLocalHistogramsILb0EEEvRKNS_6common14BlockedSpace2dERKNS_16GHistIndexMatrixERKSt6vectorIiSaIiEERKNS3_16RowSetCollectionENS3_4SpanIKNS_6detail20GradientPairInternalIfEELm18446744073709551615EEEbENKUlmNS3_7Range1dEE_clEmSO_.exit: ; preds = %bb.b, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %1)
   %i.bb = add nuw i64 %.011, 1                    ; 2 uses
-  %2 = icmp ult i64 %i.bb, %.sroa.speculated
-  br i1 %2, label %bb.b, label %._crit_edge, !llvm.loop !1383
+  %exitcond.not = icmp eq i64 %i.bb, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1383
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -1013,8 +1013,8 @@ bb.c:                                             ; preds = %bb.b
 _ZZN7xgboost4tree16HistogramBuilder20BuildLocalHistogramsILb1EEEvRKNS_6common14BlockedSpace2dERKNS_16GHistIndexMatrixERKSt6vectorIiSaIiEERKNS3_16RowSetCollectionENS3_4SpanIKNS_6detail20GradientPairInternalIfEELm18446744073709551615EEEbENKUlmNS3_7Range1dEE_clEmSO_.exit: ; preds = %bb.b, %bb.c
   call void @llvm.lifetime.end.p0(ptr nonnull %1)
   %i.bb = add nuw i64 %.011, 1                    ; 2 uses
-  %2 = icmp ult i64 %i.bb, %.sroa.speculated
-  br i1 %2, label %bb.b, label %._crit_edge, !llvm.loop !1411
+  %exitcond.not = icmp eq i64 %i.bb, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1411
 }
 
 declare void @_ZN7xgboost6common9BuildHistILb1EEEvNS0_4SpanIKNS_6detail20GradientPairInternalIfEELm18446744073709551615EEENS2_IKmLm18446744073709551615EEERKNS_16GHistIndexMatrixENS2_INS4_IdEELm18446744073709551615EEEb(i64, ptr, i64, ptr, ptr noundef nonnull align 8 dereferenceable(225), ptr noundef byval(%"class.xgboost::common::Span.461") align 8, i1 noundef zeroext) local_unnamed_addr #1
@@ -1235,8 +1235,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc22, %.noexc21
   %i.bt = phi ptr [ %i.bi, %.noexc22 ], [ %i.as, %.noexc21 ] ; 2 uses
   %i.bu = add nuw i64 %.035, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.bu, %i.n
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1426
+  %exitcond.not = icmp eq i64 %i.bu, %i.n
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1426
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp62 = landingpad { ptr, i32 }
@@ -1639,8 +1639,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc22, %.noexc21
   %i.bt = phi ptr [ %i.bi, %.noexc22 ], [ %i.as, %.noexc21 ] ; 2 uses
   %i.bu = add nuw i64 %.035, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.bu, %i.n
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1437
+  %exitcond.not = icmp eq i64 %i.bu, %i.n
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1437
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp62 = landingpad { ptr, i32 }
@@ -1924,8 +1924,8 @@ bb.b:                                             ; preds = %.noexc8, %.lr.ph.i
 
 .noexc8:                                          ; preds = %.noexc7
   %i.v = add nuw i64 %.011.i, 1                   ; 2 uses
-  %6 = icmp ult i64 %i.v, %.sroa.speculated.i
-  br i1 %6, label %bb.b, label %_ZZN7xgboost6common13ParallelFor2dIZNS_4tree16HistogramBuilder13SyncHistogramINS2_14ScalarTreeViewEEEvPKNS_7ContextERKT_RKSt6vectorIiSaIiEESG_EUlmNS0_7Range1dEE_EEvRKNS0_14BlockedSpace2dEiOS9_ENKUlvE_clEv.exit, !llvm.loop !1444
+  %exitcond.not.i = icmp eq i64 %i.v, %.sroa.speculated.i
+  br i1 %exitcond.not.i, label %_ZZN7xgboost6common13ParallelFor2dIZNS_4tree16HistogramBuilder13SyncHistogramINS2_14ScalarTreeViewEEEvPKNS_7ContextERKT_RKSt6vectorIiSaIiEESG_EUlmNS0_7Range1dEE_EEvRKNS0_14BlockedSpace2dEiOS9_ENKUlvE_clEv.exit, label %bb.b, !llvm.loop !1444
 
 bb.c:                                             ; preds = %.noexc7, %.noexc, %bb.b
   %i.w = landingpad { ptr, i32 }
@@ -2328,8 +2328,8 @@ bb.b:                                             ; preds = %.lr.ph, %bb.b
   %i.aw = extractvalue { i64, ptr } %i.au, 1
   tail call void @_ZN7xgboost6common15SubtractionHistENS0_4SpanINS_6detail20GradientPairInternalIdEELm18446744073709551615EEES5_S5_mm(i64 %i.av, ptr %i.aw, i64 %i.as, ptr %i.at, i64 %i.ap, ptr %i.aq, i64 noundef %i.s, i64 noundef %i.t)
   %i.ax = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.ax, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1455
+  %exitcond.not = icmp eq i64 %i.ax, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1455
 }
 
 declare void @_ZN7xgboost6common15SubtractionHistENS0_4SpanINS_6detail20GradientPairInternalIdEELm18446744073709551615EEES5_S5_mm(i64, ptr, i64, ptr, i64, ptr, i64 noundef, i64 noundef) local_unnamed_addr #1
@@ -2732,8 +2732,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1540
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1540
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -3136,8 +3136,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb1ELb1ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionItLb1ELb1ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1572
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1572
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -3540,8 +3540,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb1ELb1ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1602
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1602
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -3944,8 +3944,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1640
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1640
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -4348,8 +4348,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb1ELb1ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIjLb1ELb1ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1650
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1650
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -4752,8 +4752,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb1ELb1ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1671
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1671
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -5156,8 +5156,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1690
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1690
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -5560,8 +5560,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb0ELb1ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIhLb0ELb1ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1700
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1700
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -5964,8 +5964,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb0ELb1ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1725
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1725
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -6368,8 +6368,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1739
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1739
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -6772,8 +6772,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb0ELb1ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionItLb0ELb1ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1749
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1749
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -7176,8 +7176,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb0ELb1ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1774
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1774
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -7580,8 +7580,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1788
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1788
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -7984,8 +7984,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb0ELb1ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIjLb0ELb1ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1798
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1798
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -8388,8 +8388,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb0ELb1ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1823
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1823
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -8792,8 +8792,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1842
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1842
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -9196,8 +9196,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb1ELb0ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIhLb1ELb0ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1852
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1852
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -9600,8 +9600,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb1ELb0ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1873
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1873
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -10004,8 +10004,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1887
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1887
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -10408,8 +10408,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb1ELb0ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionItLb1ELb0ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1897
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1897
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -10812,8 +10812,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb1ELb0ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1918
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1918
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -11216,8 +11216,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1932
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1932
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -11620,8 +11620,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb1ELb0ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIjLb1ELb0ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1942
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1942
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -12024,8 +12024,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb1ELb0ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1963
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1963
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -12428,8 +12428,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !1982
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !1982
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -12832,8 +12832,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb0ELb0ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIhLb0ELb0ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !1992
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !1992
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -13236,8 +13236,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb0ELb0ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !2013
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !2013
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -13640,8 +13640,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !2027
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !2027
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -14044,8 +14044,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb0ELb0ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionItLb0ELb0ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !2037
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !2037
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -14448,8 +14448,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionItLb0ELb0ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !2058
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !2058
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -14852,8 +14852,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !2072
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !2072
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -15256,8 +15256,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb0ELb0ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIjLb0ELb0ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !2082
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !2082
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -15660,8 +15660,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIjLb0ELb0ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !2103
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !2103
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -15894,8 +15894,8 @@ bb.m:                                             ; preds = %bb.k
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.ch = phi ptr [ %i.bw, %.noexc25 ], [ %i.bg, %.noexc24 ] ; 2 uses
   %i.ci = add nuw i64 %.038, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.ci, %i.ab
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !2114
+  %exitcond.not = icmp eq i64 %i.ci, %i.ab
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !2114
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %.invoke
   %lpad.loopexit.split-lp65 = landingpad { ptr, i32 }
@@ -16298,8 +16298,8 @@ _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb1ELb1ENS0_14CPUExpand
   %i.bk = load ptr, ptr %i.bj, align 8, !tbaa !492
   tail call void @_ZN7xgboost6common16PartitionBuilderILm2048EE9PartitionIhLb1ELb1ENS_4tree14CPUExpandEntryENS4_14ScalarTreeViewEEEvmRKSt6vectorIT2_SaIS8_EENS0_7Range1dEiRKNS_16GHistIndexMatrixERKNS0_12ColumnMatrixERKT3_PKm(ptr noundef nonnull align 8 dereferenceable(80) %i.ba, i64 noundef %i.p, ptr noundef nonnull align 8 dereferenceable(24) %i.bb, i64 %i.s, i64 %i.t, i32 noundef %i.az, ptr noundef nonnull align 8 dereferenceable(225) %i.bd, ptr noundef nonnull align 8 dereferenceable(218) %i.ar, ptr noundef nonnull align 8 dereferenceable(68) %i.bf, ptr noundef %i.bk)
   %i.bl = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.bl, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !2124
+  %exitcond.not = icmp eq i64 %i.bl, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !2124
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -16702,8 +16702,8 @@ bb.f:                                             ; preds = %_ZSt6copy_nIPKmmPmE
 
 _ZZN7xgboost4tree20CommonRowPartitioner14UpdatePositionIhLb1ELb1ENS0_14CPUExpandEntryENS0_14ScalarTreeViewEEEvPKNS_7ContextERKNS_16GHistIndexMatrixERKNS_6common12ColumnMatrixERKSt6vectorIT2_SaISG_EERKT3_ENKUlmNSB_7Range1dEE0_clEmSO_.exit: ; preds = %_ZSt6copy_nIPKmmPmET1_T_T0_S3_.exit.i.i, %bb.e, %bb.f
   %i.be = add nuw i64 %.011, 1                    ; 2 uses
-  %1 = icmp ult i64 %i.be, %.sroa.speculated
-  br i1 %1, label %bb.b, label %._crit_edge, !llvm.loop !2145
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.speculated
+  br i1 %exitcond.not, label %._crit_edge, label %bb.b, !llvm.loop !2145
 }
 
 ; Function Attrs: mustprogress uwtable
@@ -17106,8 +17106,8 @@ bb.m:                                             ; preds = %bb.k
 
 _ZN7xgboost6common14BlockedSpace2d8AddBlockEmmm.exit: ; preds = %.noexc25, %.noexc24
   %i.bs = add nuw i64 %.041, 1                    ; 2 uses
-  %4 = icmp ult i64 %i.bs, %i.o
-  br i1 %4, label %.lr.ph, label %._crit_edge, !llvm.loop !2176
+  %exitcond.not = icmp eq i64 %i.bs, %i.o
+  br i1 %exitcond.not, label %._crit_edge, label %.lr.ph, !llvm.loop !2176
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %_ZNKSt6vectorIN7xgboost6common7Range1dESaIS2_EE12_M_check_lenEmPKc.exit.i, %bb.g, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i.i, %bb.b, %.invoke
   %lpad.loopexit.split-lp72 = landingpad { ptr, i32 }
@@ -17510,8 +17510,8 @@ bb.b:                                             ; preds = %.noexc8, %.lr.ph.i
 
 .noexc8:                                          ; preds = %.noexc7
   %i.t = add nuw i64 %.011.i, 1                   ; 2 uses
-  %6 = icmp ult i64 %i.t, %.sroa.speculated.i
-  br i1 %6, label %bb.b, label %_ZZN7xgboost6common13ParallelFor2dIZNS_4tree13HistEvaluator14EvaluateSplitsERKNS2_21BoundedHistCollectionERKNS0_13HistogramCutsENS0_4SpanIKNS_11FeatureTypeELm18446744073709551615EEEPSt6vectorINS2_14CPUExpandEntryESaISF_EEEUlmNS0_7Range1dEE_EEvRKNS0_14BlockedSpace2dEiOT_ENKUlvE_clEv.exit, !llvm.loop !2189
+  %exitcond.not.i = icmp eq i64 %i.t, %.sroa.speculated.i
+  br i1 %exitcond.not.i, label %_ZZN7xgboost6common13ParallelFor2dIZNS_4tree13HistEvaluator14EvaluateSplitsERKNS2_21BoundedHistCollectionERKNS0_13HistogramCutsENS0_4SpanIKNS_11FeatureTypeELm18446744073709551615EEEPSt6vectorINS2_14CPUExpandEntryESaISF_EEEUlmNS0_7Range1dEE_EEvRKNS0_14BlockedSpace2dEiOT_ENKUlvE_clEv.exit, label %bb.b, !llvm.loop !2189
 
 bb.c:                                             ; preds = %.noexc7, %.noexc, %bb.b
   %i.u = landingpad { ptr, i32 }

@@ -205,14 +205,14 @@ bb.n:                                             ; preds = %bb.m
 
 bb.o:                                             ; preds = %bb.n, %bb.m
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #46
-  %8 = icmp samesign ugt i64 %i.l, 1
-  br i1 %8, label %.peel.next, label %.loopexit
+  %exitcond.peel.not = icmp eq i64 %i.l, 1
+  br i1 %exitcond.peel.not, label %.loopexit, label %.peel.next
 
 .peel.next:                                       ; preds = %bb.o, %bb.z
   %.090 = phi i64 [ %i.au, %bb.z ], [ 1, %bb.o ]
   %.03789 = phi i64 [ %i.cf, %bb.z ], [ %spec.select88.peel, %bb.o ] ; 4 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %i.c) #46
-  %i.au = add nuw nsw i64 %.090, 1                ; 3 uses
+  %i.au = add nuw i64 %.090, 1                    ; 3 uses
   %i.av = trunc nuw i64 %i.au to i8
   store i8 %i.av, ptr %i.c, align 1, !tbaa !78
   %i.aw = call i32 @HMAC_Init_ex(ptr noundef nonnull %7, ptr noundef null, i64 noundef 0, ptr noundef null, ptr poison)
@@ -329,8 +329,8 @@ bb.y:                                             ; preds = %bb.x
 bb.z:                                             ; preds = %bb.y, %bb.x
   %i.cf = add i64 %spec.select88, %.03789
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #46
-  %9 = icmp ult i64 %i.au, %i.l
-  br i1 %9, label %.peel.next, label %.loopexit, !llvm.loop !2080
+  %exitcond.not = icmp eq i64 %i.au, %i.l
+  br i1 %exitcond.not, label %.loopexit, label %.peel.next, !llvm.loop !2080
 
 HMAC_Update.exit.thread:                          ; preds = %bb.s, %bb.r, %bb.q, %bb.p, %.peel.next, %HMAC_Update.exit, %bb.w, %HMAC_Update.exit63, %HMAC_Update.exit59, %bb.f, %HMAC_Update.exit59.peel, %bb.g, %HMAC_Update.exit63.peel, %bb.h, %bb.l, %HMAC_Final.exit.thread79
   call void @llvm.lifetime.end.p0(ptr nonnull %i.c) #46
@@ -733,8 +733,8 @@ bb.g:                                             ; preds = %bb.f
 
 OPENSSL_memcpy.exit:                              ; preds = %bb.f, %bb.g
   %i.z = add i64 %spec.select, %.06793
-  %.not91 = icmp ugt i32 %i.q, %i.s
-  br i1 %.not91, label %bb.e, label %._crit_edge, !llvm.loop !2083
+  %exitcond.not = icmp eq i32 %i.s, %i.q
+  br i1 %exitcond.not, label %._crit_edge, label %bb.e, !llvm.loop !2083
 
 ._crit_edge:                                      ; preds = %OPENSSL_memcpy.exit, %bb.e, %bb.d
   %.not91.lcssa = phi i1 [ false, %bb.d ], [ %.not88, %bb.e ], [ %.not88, %OPENSSL_memcpy.exit ] ; 2 uses

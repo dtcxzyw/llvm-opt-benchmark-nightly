@@ -203,7 +203,7 @@ bb.ah:                                            ; preds = %bitstring_skip.exit
   br i1 %i.gg, label %.preheader.i, label %do_uncompress.exit
 
 .preheader.i:                                     ; preds = %bb.ah
-  %i.gh = udiv i32 %i.gd, %i.fq
+  %i.gh = udiv i32 %i.gd, %i.fq                   ; 2 uses
   %.not109.i = icmp ugt i32 %i.fq, %i.gd
   br i1 %.not109.i, label %.lr.ph108.i.preheader, label %.lr.ph.i
 
@@ -213,12 +213,12 @@ bb.ah:                                            ; preds = %bitstring_skip.exit
   %i.gj = sub i32 %i.gi, %i.fq
   %i.gk = call ptr @wmem_array_index(ptr noundef %i.g, i32 noundef %i.gj)
   %i.gl = call zeroext i1 @wmem_array_append(ptr noundef %i.g, ptr noundef %i.gk, i32 noundef %i.fq) ; 0 uses
-  %i.gm = add nuw nsw i32 %.0105.i, 1             ; 3 uses
-  %7 = icmp samesign ult i32 %i.gm, %i.gh
-  br i1 %7, label %.lr.ph.i, label %._crit_edge.i, !llvm.loop !12
+  %i.gm = add nuw i32 %.0105.i, 1                 ; 2 uses
+  %exitcond.not.i = icmp eq i32 %i.gm, %i.gh
+  br i1 %exitcond.not.i, label %._crit_edge.i, label %.lr.ph.i, !llvm.loop !12
 
 ._crit_edge.i:                                    ; preds = %.lr.ph.i
-  %i.gn = mul i32 %i.gm, %i.fq                    ; 2 uses
+  %i.gn = mul i32 %i.gh, %i.fq                    ; 2 uses
   %i.go = icmp ult i32 %i.gn, %i.gd
   br i1 %i.go, label %.lr.ph108.i.preheader, label %.loopexit.i.backedge
 

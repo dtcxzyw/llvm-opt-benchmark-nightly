@@ -204,7 +204,7 @@ bb.a:
   %i.j = load i32, ptr %3, align 4, !tbaa !33
   %i.k = sext i32 %i.j to i64                     ; 2 uses
   %i.l = udiv i64 %i.i, %i.k                      ; 3 uses
-  %i.m = add nsw i32 %i.f, 1
+  %i.m = add i32 %i.f, 1
   %i.n = sext i32 %i.m to i64
   %i.o = mul i64 %i.h, %i.n
   %i.p = udiv i64 %i.o, %i.k                      ; 2 uses
@@ -472,8 +472,8 @@ _ZN5faiss16heap_replace_topINS_4CMinIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit: ; pred
 bb.i:                                             ; preds = %_ZN5faiss16heap_replace_topINS_4CMinIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit, %bb.d
   %.1 = phi float [ %i.dr, %_ZN5faiss16heap_replace_topINS_4CMinIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit ], [ %.05576, %bb.d ]
   %i.ds = add nuw i64 %.077, 1                    ; 2 uses
-  %12 = icmp ult i64 %i.ds, %i.ba
-  br i1 %12, label %bb.d, label %._crit_edge80, !llvm.loop !242
+  %exitcond.not = icmp eq i64 %i.ds, %i.ba
+  br i1 %exitcond.not, label %._crit_edge80, label %bb.d, !llvm.loop !242
 
 bb.j:                                             ; preds = %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EED2Ev.exit, %._crit_edge
   ret void
@@ -876,7 +876,7 @@ bb.a:
   %i.j = load i32, ptr %3, align 4, !tbaa !33
   %i.k = sext i32 %i.j to i64                     ; 2 uses
   %i.l = udiv i64 %i.i, %i.k                      ; 5 uses
-  %i.m = add nsw i32 %i.f, 1
+  %i.m = add i32 %i.f, 1
   %i.n = sext i32 %i.m to i64
   %i.o = mul i64 %i.h, %i.n
   %i.p = udiv i64 %i.o, %i.k                      ; 2 uses
@@ -1172,8 +1172,8 @@ _ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit: ; pred
 bb.k:                                             ; preds = %_ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit, %bb.f
   %.1 = phi float [ %i.ei, %_ZN5faiss16heap_replace_topINS_4CMaxIflEEEEvmPNT_1TEPNS3_2TIES4_S6_.exit ], [ %.06489, %bb.f ]
   %i.ej = add nuw i64 %.090, 1                    ; 2 uses
-  %15 = icmp ult i64 %i.ej, %i.bi
-  br i1 %15, label %bb.f, label %._crit_edge93, !llvm.loop !402
+  %exitcond.not = icmp eq i64 %i.ej, %i.bi
+  br i1 %exitcond.not, label %._crit_edge93, label %bb.f, !llvm.loop !402
 
 bb.l:                                             ; preds = %_ZNSt10unique_ptrIA_fSt14default_deleteIS0_EED2Ev.exit, %._crit_edge
   ret void

@@ -205,8 +205,8 @@ bb.d:                                             ; preds = %bb.d, %.preheader13
 
 ._crit_edge.split.us.split.us.us.us.us:           ; preds = %bb.d
   %i.bj = add nuw nsw i32 %.0107138.us.us.us, 1   ; 2 uses
-  %3 = icmp samesign ult i32 %i.bj, %i.s
-  br i1 %3, label %.preheader135.us.us.us, label %._crit_edge141, !llvm.loop !127
+  %exitcond193.not = icmp eq i32 %i.bj, %i.s
+  br i1 %exitcond193.not, label %._crit_edge141, label %.preheader135.us.us.us, !llvm.loop !127
 
 .preheader135.us.us:                              ; preds = %.preheader135.lr.ph.split.us.split.us, %._crit_edge.split.us.split.us149.us
   %.0107138.us.us = phi i32 [ %i.bs, %._crit_edge.split.us.split.us149.us ], [ 0, %.preheader135.lr.ph.split.us.split.us ] ; 2 uses
@@ -227,8 +227,8 @@ bb.e:                                             ; preds = %bb.e, %.preheader13
 
 ._crit_edge.split.us.split.us149.us:              ; preds = %bb.e
   %i.bs = add nuw nsw i32 %.0107138.us.us, 1      ; 2 uses
-  %4 = icmp samesign ult i32 %i.bs, %i.s
-  br i1 %4, label %.preheader135.us.us, label %._crit_edge141, !llvm.loop !127
+  %exitcond192.not = icmp eq i32 %i.bs, %i.s
+  br i1 %exitcond192.not, label %._crit_edge141, label %.preheader135.us.us, !llvm.loop !127
 
 .preheader135.lr.ph.split.us.split:               ; preds = %.preheader135.lr.ph.split.us
   br i1 %.not118, label %.preheader135.us.us150, label %.preheader135.us
@@ -263,8 +263,8 @@ bb.f:                                             ; preds = %bb.f, %.preheader13
 
 ._crit_edge.split.split.us.us.us:                 ; preds = %bb.f
   %i.cm = add nuw nsw i32 %.0107138.us.us151, 1   ; 2 uses
-  %5 = icmp samesign ult i32 %i.cm, %i.s
-  br i1 %5, label %.preheader135.us.us150, label %._crit_edge141, !llvm.loop !127
+  %exitcond191.not = icmp eq i32 %i.cm, %i.s
+  br i1 %exitcond191.not, label %._crit_edge141, label %.preheader135.us.us150, !llvm.loop !127
 
 .preheader135.us:                                 ; preds = %.preheader135.lr.ph.split.us.split, %._crit_edge.split.split.us145
   %.0107138.us = phi i32 [ %i.df, %._crit_edge.split.split.us145 ], [ 0, %.preheader135.lr.ph.split.us.split ] ; 3 uses
@@ -295,8 +295,8 @@ bb.g:                                             ; preds = %bb.g, %.preheader13
 
 ._crit_edge.split.split.us145:                    ; preds = %bb.g
   %i.df = add nuw nsw i32 %.0107138.us, 1         ; 2 uses
-  %6 = icmp samesign ult i32 %i.df, %i.s
-  br i1 %6, label %.preheader135.us, label %._crit_edge141, !llvm.loop !127
+  %exitcond.not = icmp eq i32 %i.df, %i.s
+  br i1 %exitcond.not, label %._crit_edge141, label %.preheader135.us, !llvm.loop !127
 
 ._crit_edge141:                                   ; preds = %._crit_edge.split.split.us145, %._crit_edge.split.split.us.us.us, %._crit_edge.split.us.split.us149.us, %._crit_edge.split.us.split.us.us.us.us, %bb.c
   %i.dg = icmp eq i32 %.0110174, 0
@@ -540,9 +540,9 @@ middle.block:                                     ; preds = %vector.body
 
 .critedge13:                                      ; preds = %._crit_edge156, %.lr.ph161, %._crit_edge
   %i.hw = add nuw nsw i32 %.1108163, 1            ; 2 uses
-  %7 = icmp samesign ult i32 %i.hw, %i.s
+  %exitcond198.not = icmp eq i32 %i.hw, %i.s
   %indvar.next = add i32 %indvar, 1
-  br i1 %7, label %.preheader132, label %.preheader133, !llvm.loop !133
+  br i1 %exitcond198.not, label %.preheader133, label %.preheader132, !llvm.loop !133
 
 .preheader:                                       ; preds = %.preheader133, %._crit_edge166
   %.2109167 = phi i32 [ %i.kp, %._crit_edge166 ], [ 0, %.preheader133 ] ; 11 uses
@@ -652,8 +652,8 @@ bb.l:                                             ; preds = %bb.l, %.epil.prehea
 
 ._crit_edge166:                                   ; preds = %bb.l, %._crit_edge166.unr-lcssa
   %i.kp = add nuw nsw i32 %.2109167, 1            ; 2 uses
-  %8 = icmp samesign ult i32 %i.kp, %i.s
-  br i1 %8, label %.preheader, label %._crit_edge168.split, !llvm.loop !136
+  %exitcond202.not = icmp eq i32 %i.kp, %i.s
+  br i1 %exitcond202.not, label %._crit_edge168.split, label %.preheader, !llvm.loop !136
 
 ._crit_edge168.split:                             ; preds = %._crit_edge166, %.preheader133
   %i.kq = add nuw nsw i32 %.0105170, 1            ; 3 uses
@@ -666,8 +666,8 @@ bb.l:                                             ; preds = %bb.l, %.epil.prehea
 
 .critedge:                                        ; preds = %._crit_edge168.split, %.lr.ph172, %bb.h, %._crit_edge141
   %i.kv = add nuw nsw i32 %.0110174, 1            ; 2 uses
-  %9 = icmp samesign ult i32 %i.kv, %i.v
-  br i1 %9, label %bb.c, label %._crit_edge177, !llvm.loop !138
+  %exitcond203.not = icmp eq i32 %i.kv, %i.v
+  br i1 %exitcond203.not, label %._crit_edge177, label %bb.c, !llvm.loop !138
 
 ._crit_edge177:                                   ; preds = %.critedge, %bb.b
   call void @_ZN6LibRaw4freeEPv(ptr noundef nonnull align 8 dereferenceable(768512) %0, ptr noundef %i.y)

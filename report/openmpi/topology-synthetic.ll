@@ -204,8 +204,8 @@ bb.t:                                             ; preds = %.lr.ph142.i
   %exitcond.not = icmp eq i64 %indvars.iv.next192.i, %i.df
   br i1 %exitcond.not, label %._crit_edge143.i, label %.lr.ph142.i, !llvm.loop !106
 
-._crit_edge143.i:                                 ; preds = %.lr.ph142.i, %bb.t, %.preheader131.i
-  %.078.lcssa.i = phi i32 [ 2, %.preheader131.i ], [ %indvars193.i, %.lr.ph142.i ], [ %i.dd, %bb.t ] ; 2 uses
+._crit_edge143.i:                                 ; preds = %bb.t, %.lr.ph142.i, %.preheader131.i
+  %.078.lcssa.i = phi i32 [ 2, %.preheader131.i ], [ %i.dd, %bb.t ], [ %indvars193.i, %.lr.ph142.i ] ; 2 uses
   %i.dn = add i32 %.084149.i, 1                   ; 5 uses
   %i.do = zext i32 %i.dn to i64                   ; 4 uses
   %i.dp = mul nuw nsw i64 %i.do, 12

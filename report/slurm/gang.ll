@@ -202,24 +202,24 @@ bb.o:                                             ; preds = %.lr.ph74.i
   br label %.preheader.i
 
 .preheader.i:                                     ; preds = %.critedge.i, %bb.o
+  %.14872.pn.i = phi i32 [ %.14872.i, %bb.o ], [ %i.bc, %.critedge.i ] ; 3 uses
   %.070.i = phi i16 [ 0, %bb.o ], [ %i.bk, %.critedge.i ]
-  %.269.i = phi i32 [ %.14872.i, %bb.o ], [ %i.bc, %.critedge.i ] ; 3 uses
-  %i.bc = add i32 %.269.i, %i.bb                  ; 5 uses
-  %i.bd = icmp ult i32 %.269.i, %i.bc
+  %i.bc = add i32 %.14872.pn.i, %i.bb             ; 5 uses
+  %i.bd = icmp ult i32 %.14872.pn.i, %i.bc
   br i1 %i.bd, label %.lr.ph67.preheader.i, label %.critedge.i
 
 .lr.ph67.preheader.i:                             ; preds = %.preheader.i
-  %2 = zext i32 %.269.i to i64                    ; 2 uses
-  %i.be = zext i32 %i.bc to i64
+  %i.be = zext i32 %.14872.pn.i to i64            ; 2 uses
   br label %.lr.ph67.i
 
 bb.p:                                             ; preds = %.lr.ph67.i
   %indvars.iv.next78.i = add nuw nsw i64 %indvars.iv77.i, 1 ; 2 uses
-  %3 = icmp samesign ult i64 %indvars.iv.next78.i, %i.be
-  br i1 %3, label %.lr.ph67.i, label %.critedge.i, !llvm.loop !35
+  %lftr.wideiv.i = trunc i64 %indvars.iv.next78.i to i32
+  %exitcond82.not.i = icmp eq i32 %i.bc, %lftr.wideiv.i
+  br i1 %exitcond82.not.i, label %.critedge.i, label %.lr.ph67.i, !llvm.loop !35
 
 .lr.ph67.i:                                       ; preds = %bb.p, %.lr.ph67.preheader.i
-  %indvars.iv77.i = phi i64 [ %2, %.lr.ph67.preheader.i ], [ %indvars.iv.next78.i, %bb.p ] ; 2 uses
+  %indvars.iv77.i = phi i64 [ %i.be, %.lr.ph67.preheader.i ], [ %indvars.iv.next78.i, %bb.p ] ; 2 uses
   %i.bf = load ptr, ptr %i.s, align 8
   %i.bg = tail call i32 @slurm_bit_test(ptr noundef %i.bf, i64 noundef %indvars.iv77.i) #7
   %.not56.i = icmp eq i32 %i.bg, 0
@@ -229,7 +229,7 @@ bb.q:                                             ; preds = %.lr.ph67.i
   %i.bh = load ptr, ptr %i.s, align 8
   %i.bi = add i32 %i.bc, -1
   %i.bj = zext i32 %i.bi to i64
-  tail call void @bit_nset(ptr noundef %i.bh, i64 noundef %2, i64 noundef %i.bj) #7
+  tail call void @bit_nset(ptr noundef %i.bh, i64 noundef %i.be, i64 noundef %i.bj) #7
   br label %.critedge.i
 
 .critedge.i:                                      ; preds = %bb.p, %bb.q, %.preheader.i

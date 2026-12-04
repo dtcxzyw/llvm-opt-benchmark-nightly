@@ -203,7 +203,7 @@ bb.o:                                             ; preds = %bb.m
 
 .lr.ph149.preheader:                              ; preds = %.preheader145
   %xtraiter197 = and i64 %i.ac, 1
-  %12 = icmp ult i64 %i.ac, 2
+  %12 = icmp eq i64 %i.ac, 1
   br i1 %12, label %.lr.ph149.epil.preheader, label %.lr.ph149.preheader.new
 
 .lr.ph149.preheader.new:                          ; preds = %.lr.ph149.preheader

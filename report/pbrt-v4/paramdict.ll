@@ -205,9 +205,9 @@ _ZNSt6vectorIfSaIfEED2Ev.exit40.thread.i.i:       ; preds = %_ZNSt6vectorIfSaIfE
 bb.at:                                            ; preds = %bb.aq, %_ZNSt6vectorIfSaIfEED2Ev.exit.i.i
   %i.jb = getelementptr inbounds nuw [8 x i8], ptr %i.gl, i64 %.057.i
   store i64 %i.ip, ptr %i.jb, align 8, !tbaa !92, !noalias !233
-  %i.jc = add nuw nsw i64 %.057.i, 1              ; 2 uses
-  %13 = icmp ult i64 %i.jc, %i.gf
-  br i1 %13, label %bb.aj, label %bb.au, !llvm.loop !197
+  %i.jc = add nuw i64 %.057.i, 1                  ; 2 uses
+  %exitcond.not.i46 = icmp eq i64 %i.jc, %i.gf
+  br i1 %exitcond.not.i46, label %bb.au, label %bb.aj, !llvm.loop !197
 
 .loopexit.split-lp.loopexit.split-lp.i45.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc25.i.i, %.noexc.i.i
   %lpad.loopexit.split-lp261 = landingpad { ptr, i32 }
@@ -610,8 +610,8 @@ _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit.i: ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEaSEOS4_.exit.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #28, !noalias !669
   %i.cy = add nuw nsw i64 %.023.i, 1              ; 2 uses
-  %9 = icmp ult i64 %i.cy, %i.ah
-  br i1 %9, label %bb.i, label %bb.q, !llvm.loop !668
+  %exitcond.not.i = icmp eq i64 %i.cy, %i.ah
+  br i1 %exitcond.not.i, label %bb.q, label %bb.i, !llvm.loop !668
 
 bb.p:                                             ; preds = %bb.i
   %i.cz = landingpad { ptr, i32 }

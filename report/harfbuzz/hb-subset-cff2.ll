@@ -205,7 +205,6 @@ bb.q:                                             ; preds = %.lr.ph163, %bb.ae
 
 .lr.ph158.preheader:                              ; preds = %.preheader150
   %i.dn = zext i32 %.090162 to i64
-  %8 = zext i32 %i.dl to i64
   br label %.lr.ph158
 
 .thread:                                          ; preds = %bb.q
@@ -350,8 +349,9 @@ _ZNK3CFF22cff2_instancing_plan_t11fold_deltasEj10hb_array_tIKNS_8number_tEE.exit
   call void @_ZN3CFF13str_encoder_t13encode_num_csERKNS_8number_tE(ptr noundef nonnull align 8 dereferenceable(8) %4, ptr noundef nonnull align 8 dereferenceable(8) %6)
   call void @llvm.lifetime.end.p0(ptr nonnull %6) #16
   %indvars.iv.next173 = add nuw nsw i64 %indvars.iv172, 1 ; 2 uses
-  %9 = icmp samesign ult i64 %indvars.iv.next173, %8
-  br i1 %9, label %.lr.ph158, label %.lr.ph161.preheader, !llvm.loop !1391
+  %lftr.wideiv = trunc i64 %indvars.iv.next173 to i32
+  %exitcond175.not = icmp eq i32 %i.dl, %lftr.wideiv
+  br i1 %exitcond175.not, label %.lr.ph161.preheader, label %.lr.ph158, !llvm.loop !1391
 
 ._crit_edge:                                      ; preds = %bb.aa, %.preheader150
   call void @_ZN3CFF13str_encoder_t10encode_intEi(ptr noundef nonnull align 8 dereferenceable(8) %4, i32 noundef %.sroa.speculated)
@@ -404,8 +404,8 @@ _ZN3CFF11cff_stack_tINS_11blend_arg_tELi513EEixEj.exit131: ; preds = %bb.y, %bb.
 
 bb.aa:                                            ; preds = %_ZNK3CFF22cff2_instancing_plan_t19vardata_transform_t15transform_deltaEj10hb_array_tIKNS_8number_tEE.exit
   %indvars.iv.next181 = add nuw nsw i64 %indvars.iv180, 1 ; 2 uses
-  %10 = icmp samesign ult i64 %indvars.iv.next181, %i.dt
-  br i1 %10, label %.lr.ph161, label %._crit_edge, !llvm.loop !1392
+  %exitcond185.not = icmp eq i64 %indvars.iv.next181, %i.dt
+  br i1 %exitcond185.not, label %._crit_edge, label %.lr.ph161, !llvm.loop !1392
 
 bb.ab:                                            ; preds = %_ZN3CFF11cff_stack_tINS_11blend_arg_tELi513EEixEj.exit131, %_ZNK3CFF22cff2_instancing_plan_t19vardata_transform_t15transform_deltaEj10hb_array_tIKNS_8number_tEE.exit
   %indvars.iv175 = phi i64 [ 0, %_ZN3CFF11cff_stack_tINS_11blend_arg_tELi513EEixEj.exit131 ], [ %indvars.iv.next176, %_ZNK3CFF22cff2_instancing_plan_t19vardata_transform_t15transform_deltaEj10hb_array_tIKNS_8number_tEE.exit ] ; 2 uses
@@ -808,7 +808,6 @@ bb.m:                                             ; preds = %.lr.ph157, %bb.x
 
 .lr.ph150.preheader:                              ; preds = %.preheader142
   %i.do = zext i32 %.092156 to i64
-  %10 = zext i32 %i.dm to i64
   %i.dp = mul i32 %4, %.092156
   %i.dq = add i32 %i.aq, %i.dp
   br label %.lr.ph150
@@ -952,9 +951,10 @@ _ZN31cff2_private_dict_blend_opset_t4foldER34cff2_private_blend_encoder_param_t1
   call void @_ZN3CFF13str_encoder_t13encode_num_tpERKNS_8number_tE(ptr noundef nonnull align 8 dereferenceable(8) %6, ptr noundef nonnull align 8 dereferenceable(8) %8)
   call void @llvm.lifetime.end.p0(ptr nonnull %8) #16
   %indvars.iv.next167 = add nuw nsw i64 %indvars.iv166, 1 ; 2 uses
-  %11 = icmp samesign ult i64 %indvars.iv.next167, %10
+  %lftr.wideiv = trunc i64 %indvars.iv.next167 to i32
+  %exitcond169.not = icmp eq i32 %i.dm, %lftr.wideiv
   %indvar.next = add i32 %indvar, 1
-  br i1 %11, label %.lr.ph150, label %.lr.ph153.preheader, !llvm.loop !1574
+  br i1 %exitcond169.not, label %.lr.ph153.preheader, label %.lr.ph150, !llvm.loop !1574
 
 ._crit_edge154:                                   ; preds = %bb.t, %.preheader142
   call void @_ZN3CFF13str_encoder_t10encode_intEi(ptr noundef nonnull align 8 dereferenceable(8) %6, i32 noundef %.sroa.speculated)
@@ -994,8 +994,8 @@ bb.s:                                             ; preds = %._crit_edge154
 
 bb.t:                                             ; preds = %_ZNK3CFF22cff2_instancing_plan_t19vardata_transform_t15transform_deltaEj10hb_array_tIKNS_8number_tEE.exit
   %indvars.iv.next175 = add nuw nsw i64 %indvars.iv174, 1 ; 2 uses
-  %12 = icmp samesign ult i64 %indvars.iv.next175, %i.dv
-  br i1 %12, label %.lr.ph153, label %._crit_edge154, !llvm.loop !1575
+  %exitcond179.not = icmp eq i64 %indvars.iv.next175, %i.dv
+  br i1 %exitcond179.not, label %._crit_edge154, label %.lr.ph153, !llvm.loop !1575
 
 bb.u:                                             ; preds = %.lr.ph153, %_ZNK3CFF22cff2_instancing_plan_t19vardata_transform_t15transform_deltaEj10hb_array_tIKNS_8number_tEE.exit
   %indvars.iv169 = phi i64 [ 0, %.lr.ph153 ], [ %indvars.iv.next170, %_ZNK3CFF22cff2_instancing_plan_t19vardata_transform_t15transform_deltaEj10hb_array_tIKNS_8number_tEE.exit ] ; 2 uses

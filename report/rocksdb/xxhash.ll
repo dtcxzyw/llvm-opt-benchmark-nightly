@@ -205,8 +205,8 @@ bb.p:                                             ; preds = %bb.n
   %i.jp = mul <8 x i64> %i.jl, splat (i64 -7046029290881679360)
   %i.jq = add <8 x i64> %i.jo, %i.jp              ; 2 uses
   %i.jr = add nuw nsw i64 %.0.i558.us, 1          ; 2 uses
-  %4 = icmp samesign ult i64 %i.jr, %i.hg
-  br i1 %4, label %.lr.ph.us, label %._crit_edge, !llvm.loop !4
+  %exitcond70.not = icmp eq i64 %i.jr, %i.hg
+  br i1 %exitcond70.not, label %._crit_edge, label %.lr.ph.us, !llvm.loop !4
 
 ._crit_edge:                                      ; preds = %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i_crit_edge.us, %bb.p
   %.sroa.0.0.lcssa = phi <8 x i64> [ <i64 3266489917, i64 -7046029288634856825, i64 -4417276706812531889, i64 1609587929392839161, i64 -8796714831421723037, i64 2246822519, i64 2870177450012600261, i64 2654435761>, %bb.p ], [ %i.jq, %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i_crit_edge.us ] ; 3 uses
@@ -609,8 +609,8 @@ bb.p:                                             ; preds = %bb.a
   %i.jf = mul <8 x i64> %i.jb, splat (i64 -7046029290881679360)
   %i.jg = add <8 x i64> %i.je, %i.jf              ; 2 uses
   %i.jh = add nuw nsw i64 %.0.i1264.us, 1         ; 2 uses
-  %5 = icmp samesign ult i64 %i.jh, %i.gv
-  br i1 %5, label %.lr.ph.us, label %._crit_edge, !llvm.loop !4
+  %exitcond76.not = icmp eq i64 %i.jh, %i.gv
+  br i1 %exitcond76.not, label %._crit_edge, label %.lr.ph.us, !llvm.loop !4
 
 ._crit_edge:                                      ; preds = %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i_crit_edge.us, %bb.p
   %.sroa.0.0.lcssa = phi <8 x i64> [ <i64 3266489917, i64 -7046029288634856825, i64 -4417276706812531889, i64 1609587929392839161, i64 -8796714831421723037, i64 2246822519, i64 2870177450012600261, i64 2654435761>, %bb.p ], [ %i.jg, %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i_crit_edge.us ] ; 3 uses
@@ -1013,8 +1013,8 @@ bb.r:                                             ; preds = %bb.p
   %i.ly = mul <8 x i64> %i.lu, splat (i64 -7046029290881679360)
   %i.lz = add <8 x i64> %i.lx, %i.ly              ; 2 uses
   %i.ma = add nuw nsw i64 %.0.i.i121.us, 1        ; 2 uses
-  %4 = icmp samesign ult i64 %i.ma, %i.jp
-  br i1 %4, label %.lr.ph.us, label %._crit_edge, !llvm.loop !4
+  %exitcond133.not = icmp eq i64 %i.ma, %i.jp
+  br i1 %exitcond133.not, label %._crit_edge, label %.lr.ph.us, !llvm.loop !4
 
 ._crit_edge:                                      ; preds = %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i.i_crit_edge.us, %bb.r
   %.sroa.0.0.lcssa = phi <8 x i64> [ <i64 3266489917, i64 -7046029288634856825, i64 -4417276706812531889, i64 1609587929392839161, i64 -8796714831421723037, i64 2246822519, i64 2870177450012600261, i64 2654435761>, %bb.r ], [ %i.lz, %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i.i_crit_edge.us ] ; 3 uses
@@ -1417,8 +1417,8 @@ bb.r:                                             ; preds = %bb.a
   %i.lz = mul <8 x i64> %i.lv, splat (i64 -7046029290881679360)
   %i.ma = add <8 x i64> %i.ly, %i.lz              ; 2 uses
   %i.mb = add nuw nsw i64 %.0.i.i126.us, 1        ; 2 uses
-  %5 = icmp samesign ult i64 %i.mb, %i.jp
-  br i1 %5, label %.lr.ph.us, label %._crit_edge, !llvm.loop !4
+  %exitcond138.not = icmp eq i64 %i.mb, %i.jp
+  br i1 %exitcond138.not, label %._crit_edge, label %.lr.ph.us, !llvm.loop !4
 
 ._crit_edge:                                      ; preds = %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i.i_crit_edge.us, %bb.r
   %.sroa.0.0.lcssa = phi <8 x i64> [ <i64 3266489917, i64 -7046029288634856825, i64 -4417276706812531889, i64 1609587929392839161, i64 -8796714831421723037, i64 2246822519, i64 2870177450012600261, i64 2654435761>, %bb.r ], [ %i.ma, %._ZL22XXH3_accumulate_avx512PmPKhS1_m.exit39.i.i_crit_edge.us ] ; 3 uses

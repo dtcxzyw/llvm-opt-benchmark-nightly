@@ -205,8 +205,8 @@ _RNvMsF_NtCs40k4W9msRzi_5alloc3vecINtB5_3VecjE8push_mutCsaSXGKSfiU2E_10lance_fil
   store i64 %.sroa.7.082, ptr %i.bu, align 8
   %i.bv = add i64 %i.bq, 1
   store i64 %i.bv, ptr %i.i, align 8, !alias.scope !54136
-  %3 = icmp ult i64 %i.be, %.sroa.05.0
-  br i1 %3, label %bb.n, label %.backedge
+  %exitcond.not = icmp eq i64 %i.be, %.sroa.05.0
+  br i1 %exitcond.not, label %.backedge, label %bb.n
 
 .body:                                            ; preds = %bb.r, %.loopexit.split-lp
   br i1 %.not73, label %bb.u, label %bb.s

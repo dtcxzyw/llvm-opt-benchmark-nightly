@@ -205,9 +205,9 @@ bb.d:                                             ; preds = %._crit_edge.i.i.i.i
   br i1 %prol.iter91.cmp.not, label %.lr.ph.i.i.i.i.i.i.prol.loopexit, label %.lr.ph.i.i.i.i.i.i.prol, !llvm.loop !17212
 
 .lr.ph.i.i.i.i.i.i.prol.loopexit:                 ; preds = %.lr.ph.i.i.i.i.i.i.prol, %.lr.ph.preheader.i.i.i.i.i.i
+  %.lcssa.unr = phi double [ poison, %.lr.ph.preheader.i.i.i.i.i.i ], [ %i.am, %.lr.ph.i.i.i.i.i.i.prol ]
   %indvars.iv27.i.i.i.i.i.i.unr = phi i64 [ %i.af, %.lr.ph.preheader.i.i.i.i.i.i ], [ %indvars.iv.next28.i.i.i.i.i.i.prol, %.lr.ph.i.i.i.i.i.i.prol ]
   %.01921.i.i.i.i.i.i.unr = phi double [ 0.000000e+00, %.lr.ph.preheader.i.i.i.i.i.i ], [ %i.am, %.lr.ph.i.i.i.i.i.i.prol ]
-  %.lcssa.unr = phi double [ poison, %.lr.ph.preheader.i.i.i.i.i.i ], [ %i.am, %.lr.ph.i.i.i.i.i.i.prol ]
   %i.an = sub nsw i64 %i.af, %i.ag
   %i.ao = icmp ugt i64 %i.an, -4
   br i1 %i.ao, label %._crit_edge.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i
@@ -248,8 +248,8 @@ bb.d:                                             ; preds = %._crit_edge.i.i.i.i
   %i.bi = load double, ptr %i.bh, align 8, !tbaa !885
   %i.bj = tail call double @llvm.fmuladd.f64(double %i.bg, double %i.bi, double %i.be) ; 2 uses
   %indvars.iv.next28.i.i.i.i.i.i.3 = add nuw nsw i64 %indvars.iv27.i.i.i.i.i.i, 4 ; 2 uses
-  %6 = icmp samesign ult i64 %indvars.iv.next28.i.i.i.i.i.i.3, %i.ag
-  br i1 %6, label %.lr.ph.i.i.i.i.i.i, label %._crit_edge.i.i.i.i.i.i, !llvm.loop !17214
+  %exitcond.not.i.i.i.i.i.3 = icmp eq i64 %indvars.iv.next28.i.i.i.i.i.i.3, %i.ag
+  br i1 %exitcond.not.i.i.i.i.i.3, label %._crit_edge.i.i.i.i.i.i, label %.lr.ph.i.i.i.i.i.i, !llvm.loop !17214
 
 bb.e:                                             ; preds = %bb.b
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #26
@@ -652,15 +652,15 @@ bb.y:                                             ; preds = %._crit_edge.i.i.i.i
   br i1 %prol.iter.cmp.not, label %.lr.ph.i.i.i.i.i.i26.prol.loopexit, label %.lr.ph.i.i.i.i.i.i26.prol, !llvm.loop !17217
 
 .lr.ph.i.i.i.i.i.i26.prol.loopexit:               ; preds = %.lr.ph.i.i.i.i.i.i26.prol, %.lr.ph.preheader.i.i.i.i.i.i25
+  %.lcssa89.unr = phi double [ poison, %.lr.ph.preheader.i.i.i.i.i.i25 ], [ %i.nw, %.lr.ph.i.i.i.i.i.i26.prol ]
   %indvars.iv27.i.i.i.i.i.i27.unr = phi i64 [ %i.np, %.lr.ph.preheader.i.i.i.i.i.i25 ], [ %indvars.iv.next28.i.i.i.i.i.i29.prol, %.lr.ph.i.i.i.i.i.i26.prol ]
   %.01921.i.i.i.i.i.i28.unr = phi double [ 0.000000e+00, %.lr.ph.preheader.i.i.i.i.i.i25 ], [ %i.nw, %.lr.ph.i.i.i.i.i.i26.prol ]
-  %.lcssa88.unr = phi double [ poison, %.lr.ph.preheader.i.i.i.i.i.i25 ], [ %i.nw, %.lr.ph.i.i.i.i.i.i26.prol ]
   %i.nx = sub nsw i64 %i.np, %i.nq
   %i.ny = icmp ugt i64 %i.nx, -4
   br i1 %i.ny, label %._crit_edge.i.i.i.i.i.i20, label %.lr.ph.i.i.i.i.i.i26
 
 ._crit_edge.i.i.i.i.i.i20:                        ; preds = %.lr.ph.i.i.i.i.i.i26.prol.loopexit, %.lr.ph.i.i.i.i.i.i26, %bb.y
-  %.019.lcssa.i.i.i.i.i.i21 = phi double [ 0.000000e+00, %bb.y ], [ %.lcssa88.unr, %.lr.ph.i.i.i.i.i.i26.prol.loopexit ], [ %i.ot, %.lr.ph.i.i.i.i.i.i26 ]
+  %.019.lcssa.i.i.i.i.i.i21 = phi double [ 0.000000e+00, %bb.y ], [ %.lcssa89.unr, %.lr.ph.i.i.i.i.i.i26.prol.loopexit ], [ %i.ot, %.lr.ph.i.i.i.i.i.i26 ]
   %i.nz = getelementptr inbounds nuw [8 x i8], ptr %i.ng, i64 %indvars.iv30.i.i.i.i.i.i17
   store double %.019.lcssa.i.i.i.i.i.i21, ptr %i.nz, align 8, !tbaa !885
   %indvars.iv.next31.i.i.i.i.i.i22 = add nuw nsw i64 %indvars.iv30.i.i.i.i.i.i17, 1 ; 2 uses
@@ -695,8 +695,8 @@ bb.y:                                             ; preds = %._crit_edge.i.i.i.i
   %i.os = load double, ptr %i.or, align 8, !tbaa !885
   %i.ot = call double @llvm.fmuladd.f64(double %i.oq, double %i.os, double %i.oo) ; 2 uses
   %indvars.iv.next28.i.i.i.i.i.i29.3 = add nuw nsw i64 %indvars.iv27.i.i.i.i.i.i27, 4 ; 2 uses
-  %7 = icmp samesign ult i64 %indvars.iv.next28.i.i.i.i.i.i29.3, %i.nq
-  br i1 %7, label %.lr.ph.i.i.i.i.i.i26, label %._crit_edge.i.i.i.i.i.i20, !llvm.loop !17214
+  %exitcond.not.i.i.i.i.i30.3 = icmp eq i64 %indvars.iv.next28.i.i.i.i.i.i29.3, %i.nq
+  br i1 %exitcond.not.i.i.i.i.i30.3, label %._crit_edge.i.i.i.i.i.i20, label %.lr.ph.i.i.i.i.i.i26, !llvm.loop !17214
 
 _ZN3tbb6detail2d19start_forINS1_13blocked_rangeIjEEN7openvdb5v13_04math3pcg6VectorIdE25DeterministicDotProductOpEKNS1_16auto_partitionerEE8run_bodyERS4_.exit30: ; preds = %._crit_edge.i.i.i.i.i.i20, %_ZN3tbb6detail2d112range_vectorINS1_13blocked_rangeIjEELh8EE12is_divisibleEh.exit.thread
   %i.ou = add i8 %i.mu, -1

@@ -205,9 +205,9 @@ bb.br:                                            ; preds = %.lr.ph346.split
           to label %bb.bs unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.bs:                                            ; preds = %.lr.ph336
-  %i.js = add nuw nsw i64 %.0334, 1               ; 2 uses
-  %9 = icmp ult i64 %i.js, %i.ie
-  br i1 %9, label %.lr.ph336, label %_ZN6Assimp13ColladaParser17ReadPrimTriStripsEmmRNS_7Collada4MeshERSt6vectorINS1_12InputChannelESaIS5_EEmRKS4_ImSaImEE.exit, !llvm.loop !441
+  %i.js = add nuw i64 %.0334, 1                   ; 2 uses
+  %exitcond382.not = icmp eq i64 %i.js, %i.ie
+  br i1 %exitcond382.not, label %_ZN6Assimp13ColladaParser17ReadPrimTriStripsEmmRNS_7Collada4MeshERSt6vectorINS1_12InputChannelESaIS5_EEmRKS4_ImSaImEE.exit, label %.lr.ph336, !llvm.loop !441
 
 .loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp: ; preds = %.noexc206.invoke, %bb.bo, %.noexc205, %_ZNKSt6vectorImSaImEE12_M_check_lenEmPKc.exit.i.i, %.preheader285.preheader, %.preheader285.1, %.preheader.1.invoke, %.preheader.preheader, %.preheader280.preheader, %.lr.ph336, %.lr.ph339, %bb.az, %bb.bb, %bb.an, %bb.ap
   %lpad.loopexit.split-lp471 = landingpad { ptr, i32 }

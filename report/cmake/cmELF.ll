@@ -204,8 +204,8 @@ _ZNSt6vectorI9Elf32_DynSaIS0_EE6resizeEm.exit:    ; preds = %bb.h, %bb.i
 
 bb.j:                                             ; preds = %_ZN17cmELFInternalImplI12cmELFTypes32E4ReadER9Elf32_Dyn.exit
   %i.am = add nuw nsw i64 %.026, 1                ; 2 uses
-  %.not.not = icmp samesign ult i64 %i.am, %i.aa
-  br i1 %.not.not, label %bb.k, label %.loopexit, !llvm.loop !203
+  %exitcond.not = icmp eq i64 %i.am, %i.aa
+  br i1 %exitcond.not, label %.loopexit, label %bb.k, !llvm.loop !203
 
 bb.k:                                             ; preds = %.lr.ph, %bb.j
   %i.an = phi ptr [ %.pre, %.lr.ph ], [ %i.bk, %bb.j ]
@@ -608,9 +608,9 @@ _ZNSt6vectorI9Elf64_DynSaIS0_EE6resizeEm.exit:    ; preds = %bb.h, %bb.i
   br label %bb.k
 
 bb.j:                                             ; preds = %_ZN17cmELFInternalImplI12cmELFTypes64E4ReadER9Elf64_Dyn.exit
-  %i.al = add nuw nsw i64 %.027, 1                ; 2 uses
-  %.not.not = icmp ult i64 %i.al, %i.z
-  br i1 %.not.not, label %bb.k, label %.loopexit, !llvm.loop !241
+  %i.al = add nuw i64 %.027, 1                    ; 2 uses
+  %exitcond.not = icmp eq i64 %i.al, %i.z
+  br i1 %exitcond.not, label %.loopexit, label %bb.k, !llvm.loop !241
 
 bb.k:                                             ; preds = %.lr.ph, %bb.j
   %i.am = phi ptr [ %.pre, %.lr.ph ], [ %i.bh, %bb.j ]
