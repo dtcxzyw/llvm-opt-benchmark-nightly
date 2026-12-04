@@ -204,7 +204,7 @@ bb.g:                                             ; preds = %_ZN4llvm11raw_ostre
   store ptr %4, ptr %i.as, align 8, !tbaa !46
   call void @_ZN4llvm11raw_ostream16SetBufferAndModeEPcmNS0_10BufferKindE(ptr noundef nonnull align 8 dereferenceable(56) %5, ptr noundef null, i64 noundef 0, i32 noundef 0) #21
   call void @_ZN4llvm7msgpack8Document6toYAMLERNS_11raw_ostreamE(ptr noundef nonnull align 8 dereferenceable(273) %3, ptr noundef nonnull align 8 dereferenceable(48) %5) #21
-  %i.at = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4errsEv() #21 ; 4 uses
+  %i.at = call noundef nonnull align 8 dereferenceable(96) ptr @_ZN4llvm4errsEv() #21 ; 5 uses
   %i.au = load ptr, ptr %i.as, align 8, !tbaa !48, !nonnull !15, !align !49 ; 2 uses
   %i.av = load ptr, ptr %i.au, align 8, !tbaa !50
   %i.aw = getelementptr inbounds nuw i8, ptr %i.au, i64 8
@@ -226,37 +226,41 @@ _ZN4llvmeqENS_9StringRefES0_.exit.thread:         ; preds = %bb.h, %_ZN4llvmeqEN
   br label %_ZN4llvmeqENS_9StringRefES0_.exit.thread38
 
 _ZN4llvmeqENS_9StringRefES0_.exit.thread38:       ; preds = %bb.g, %_ZN4llvmeqENS_9StringRefES0_.exit, %_ZN4llvmeqENS_9StringRefES0_.exit.thread
-  %i.ba = phi ptr [ @.str.8, %_ZN4llvmeqENS_9StringRefES0_.exit.thread ], [ @.str.9, %_ZN4llvmeqENS_9StringRefES0_.exit ], [ @.str.9, %bb.g ] ; 2 uses
+  %i.ba = phi ptr [ @.str.8, %_ZN4llvmeqENS_9StringRefES0_.exit.thread ], [ @.str.9, %_ZN4llvmeqENS_9StringRefES0_.exit ], [ @.str.9, %bb.g ] ; 3 uses
+  %6 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ba) #21 ; 5 uses
   %i.bb = getelementptr inbounds nuw i8, ptr %i.at, i64 24
   %i.bc = load ptr, ptr %i.bb, align 8, !tbaa !22
   %i.bd = getelementptr inbounds nuw i8, ptr %i.at, i64 32 ; 3 uses
-  %i.be = load ptr, ptr %i.bd, align 8, !tbaa !23 ; 2 uses
+  %i.be = load ptr, ptr %i.bd, align 8, !tbaa !23 ; 3 uses
   %i.bf = ptrtoint ptr %i.bc to i64
   %i.bg = ptrtoint ptr %i.be to i64
   %i.bh = sub i64 %i.bf, %i.bg
-  %6 = icmp ult i64 %i.bh, 4
-  br i1 %6, label %bb.i, label %bb.j
+  %7 = icmp ugt i64 %6, %i.bh
+  br i1 %7, label %bb.i, label %8
 
 bb.i:                                             ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread38
-  %i.bi = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.at, ptr noundef nonnull %i.ba, i64 noundef 4) #21 ; 2 uses
+  %i.bi = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.at, ptr noundef nonnull %i.ba, i64 noundef %6) #21 ; 2 uses
   %.phi.trans.insert = getelementptr inbounds nuw i8, ptr %i.bi, i64 32
   %.pre = load ptr, ptr %.phi.trans.insert, align 8, !tbaa !23
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit16
 
-bb.j:                                             ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread38
-  %7 = load i32, ptr %i.ba, align 1
-  store i32 %7, ptr %i.be, align 1
+8:                                                ; preds = %_ZN4llvmeqENS_9StringRefES0_.exit.thread38
+  %.not.i2.i14 = icmp eq i64 %6, 0
+  br i1 %.not.i2.i14, label %_ZN4llvm11raw_ostreamlsEPKc.exit16, label %bb.j
+
+bb.j:                                             ; preds = %8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.be, ptr nonnull align 1 %i.ba, i64 %6, i1 false)
   %i.bj = load ptr, ptr %i.bd, align 8, !tbaa !23
-  %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 4 ; 2 uses
+  %i.bk = getelementptr inbounds nuw i8, ptr %i.bj, i64 %6 ; 2 uses
   store ptr %i.bk, ptr %i.bd, align 8, !tbaa !23
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit16
 
-_ZN4llvm11raw_ostreamlsEPKc.exit16:               ; preds = %bb.i, %bb.j
-  %8 = phi ptr [ %.pre, %bb.i ], [ %i.bk, %bb.j ] ; 3 uses
-  %.0.i.i15 = phi ptr [ %i.bi, %bb.i ], [ %i.at, %bb.j ] ; 3 uses
+_ZN4llvm11raw_ostreamlsEPKc.exit16:               ; preds = %bb.i, %8, %bb.j
+  %9 = phi ptr [ %.pre, %bb.i ], [ %i.bk, %bb.j ], [ %i.be, %8 ] ; 3 uses
+  %.0.i.i15 = phi ptr [ %i.bi, %bb.i ], [ %i.at, %bb.j ], [ %i.at, %8 ] ; 3 uses
   %i.bl = getelementptr inbounds nuw i8, ptr %.0.i.i15, i64 24
   %i.bm = load ptr, ptr %i.bl, align 8, !tbaa !22
-  %.not.i17 = icmp ult ptr %8, %i.bm
+  %.not.i17 = icmp ult ptr %9, %i.bm
   br i1 %.not.i17, label %bb.l, label %bb.k
 
 bb.k:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit16
@@ -265,9 +269,9 @@ bb.k:                                             ; preds = %_ZN4llvm11raw_ostre
 
 bb.l:                                             ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit16
   %i.bo = getelementptr inbounds nuw i8, ptr %.0.i.i15, i64 32
-  %i.bp = getelementptr inbounds nuw i8, ptr %8, i64 1
+  %i.bp = getelementptr inbounds nuw i8, ptr %9, i64 1
   store ptr %i.bp, ptr %i.bo, align 8, !tbaa !23
-  store i8 10, ptr %8, align 1, !tbaa !24
+  store i8 10, ptr %9, align 1, !tbaa !24
   br label %_ZN4llvm11raw_ostreamlsEc.exit
 
 _ZN4llvm11raw_ostreamlsEc.exit:                   ; preds = %bb.k, %bb.l

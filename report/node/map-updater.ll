@@ -204,8 +204,9 @@ bb.g:                                             ; preds = %bb.f
 switch.lookup:                                    ; preds = %bb.f
   %i.ad = zext nneg i8 %8 to i64
   %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN2v88internal12_GLOBAL__N_119PrintGeneralizationEPNS0_7IsolateENS0_12DirectHandleINS0_3MapEEEP8_IO_FILEPKcNS0_13InternalIndexEiibNS0_14RepresentationESC_NS0_17PropertyConstnessESD_NS0_17MaybeDirectHandleINS0_9FieldTypeEEENSE_INS0_6ObjectEEESG_SI_.27, i64 %i.ad
-  %switch.load = load ptr, ptr %switch.gep, align 8
-  %i.ae = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %16, ptr noundef nonnull %switch.load, i64 noundef 1) #18 ; 0 uses
+  %switch.load = load ptr, ptr %switch.gep, align 8 ; 2 uses
+  %19 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load) #18
+  %i.ae = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %16, ptr noundef nonnull %switch.load, i64 noundef %19) #18 ; 0 uses
   %i.af = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %16, ptr noundef nonnull @.str.33, i64 noundef 1) #18 ; 0 uses
   %i.ag = icmp eq i64 %12, 0
   br i1 %i.ag, label %bb.h, label %_ZNK2v88internal11MaybeHandleINS0_9FieldTypeEE5CheckEv.exit22
@@ -249,8 +250,9 @@ bb.l:                                             ; preds = %bb.k
 switch.lookup76:                                  ; preds = %bb.k
   %i.aq = zext nneg i8 %9 to i64
   %switch.gep77 = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZN2v88internal12_GLOBAL__N_119PrintGeneralizationEPNS0_7IsolateENS0_12DirectHandleINS0_3MapEEEP8_IO_FILEPKcNS0_13InternalIndexEiibNS0_14RepresentationESC_NS0_17PropertyConstnessESD_NS0_17MaybeDirectHandleINS0_9FieldTypeEEENSE_INS0_6ObjectEEESG_SI_.27, i64 %i.aq
-  %switch.load78 = load ptr, ptr %switch.gep77, align 8
-  %i.ar = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %16, ptr noundef nonnull %switch.load78, i64 noundef 1) #18 ; 0 uses
+  %switch.load78 = load ptr, ptr %switch.gep77, align 8 ; 2 uses
+  %20 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %switch.load78) #18
+  %i.ar = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %16, ptr noundef nonnull %switch.load78, i64 noundef %20) #18 ; 0 uses
   %i.as = call noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %16, ptr noundef nonnull @.str.33, i64 noundef 1) #18 ; 0 uses
   %i.at = icmp eq i64 %14, 0
   br i1 %i.at, label %bb.m, label %_ZNK2v88internal11MaybeHandleINS0_9FieldTypeEE5CheckEv.exit

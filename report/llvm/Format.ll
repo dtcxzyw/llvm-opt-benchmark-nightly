@@ -205,12 +205,13 @@ _ZNK4llvm9StringRef11starts_withES0_.exit54:      ; preds = %bb.g
   br i1 %i.w, label %.thread, label %_ZNK5clang6format11FormatToken15isStringLiteralEv.exit
 
 .thread:                                          ; preds = %_ZNK4llvm9StringRef11starts_withES0_.exit, %_ZNK4llvm9StringRef11starts_withES0_.exit54, %bb.f
-  %.str.753..str.85 = phi ptr [ @.str.753, %_ZNK4llvm9StringRef11starts_withES0_.exit ], [ @.str.85, %_ZNK4llvm9StringRef11starts_withES0_.exit54 ], [ @.str.85, %bb.f ] ; 2 uses
+  %.str.753..str.85 = phi ptr [ @.str.753, %_ZNK4llvm9StringRef11starts_withES0_.exit ], [ @.str.85, %_ZNK4llvm9StringRef11starts_withES0_.exit54 ], [ @.str.85, %bb.f ] ; 3 uses
   %i.x = load i32, ptr %.04190, align 8, !tbaa !503 ; 5 uses
+  %3 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.str.753..str.85) #28 ; 2 uses
   %.val51.val = load ptr, ptr %i.g, align 8, !tbaa !589
   %i.y = getelementptr i8, ptr %.val51.val, i64 8
   %.val51.val.val = load ptr, ptr %i.y, align 8, !tbaa !495
-  tail call fastcc void @_ZZN5clang6format12_GLOBAL__N_118JavaScriptRequoter22requoteJSStringLiteralERN4llvm15SmallVectorImplIPNS0_13AnnotatedLineEEERNS_7tooling12ReplacementsEENKUlNS_14SourceLocationEjNS3_9StringRefEE_clESC_jSD_(ptr nonnull %2, ptr %.val51.val.val, i32 %i.x, i32 noundef 1, ptr nonnull %.str.753..str.85, i64 1)
+  tail call fastcc void @_ZZN5clang6format12_GLOBAL__N_118JavaScriptRequoter22requoteJSStringLiteralERN4llvm15SmallVectorImplIPNS0_13AnnotatedLineEEERNS_7tooling12ReplacementsEENKUlNS_14SourceLocationEjNS3_9StringRefEE_clESC_jSD_(ptr nonnull %2, ptr %.val51.val.val, i32 %i.x, i32 noundef 1, ptr nonnull %.str.753..str.85, i64 %3)
   %i.z = load i16, ptr %i.q, align 8, !tbaa !590
   %i.aa = tail call noundef zeroext i1 @_ZN5clang3tok12isAnnotationENS0_9TokenKindE(i16 noundef zeroext %i.z) #28
   br i1 %i.aa, label %bb.h, label %bb.i
@@ -236,7 +237,7 @@ _ZNK5clang5Token9getEndLocEv.exit:                ; preds = %bb.h, %bb.i
   %.val49.val = load ptr, ptr %i.g, align 8, !tbaa !589
   %i.ak = getelementptr i8, ptr %.val49.val, i64 8
   %.val49.val.val = load ptr, ptr %i.ak, align 8, !tbaa !495
-  tail call fastcc void @_ZZN5clang6format12_GLOBAL__N_118JavaScriptRequoter22requoteJSStringLiteralERN4llvm15SmallVectorImplIPNS0_13AnnotatedLineEEERNS_7tooling12ReplacementsEENKUlNS_14SourceLocationEjNS3_9StringRefEE_clESC_jSD_(ptr nonnull %2, ptr %.val49.val.val, i32 %i.aj, i32 noundef 1, ptr nonnull %.str.753..str.85, i64 1)
+  tail call fastcc void @_ZZN5clang6format12_GLOBAL__N_118JavaScriptRequoter22requoteJSStringLiteralERN4llvm15SmallVectorImplIPNS0_13AnnotatedLineEEERNS_7tooling12ReplacementsEENKUlNS_14SourceLocationEjNS3_9StringRefEE_clESC_jSD_(ptr nonnull %2, ptr %.val49.val.val, i32 %i.aj, i32 noundef 1, ptr nonnull %.str.753..str.85, i64 %3)
   %i.al = add i64 %.sroa.9.0.copyload, -1         ; 3 uses
   %i.am = icmp ugt i64 %i.al, 1
   br i1 %i.am, label %.lr.ph, label %_ZNK5clang6format11FormatToken15isStringLiteralEv.exit

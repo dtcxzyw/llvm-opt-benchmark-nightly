@@ -205,8 +205,8 @@ _ZN8rationalaSERKS_.exit.i30:                     ; preds = %bb.m, %bb.l
 
 _ZNK2lp10lar_solver15has_upper_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit: ; preds = %bb.a, %_ZN8rationalaSERKS_.exit.i30, %bb.h, %_ZNK6vectorIN2lp6columnELb0EjE4sizeEv.exit.i25, %_ZNK2lp10lar_solver15has_lower_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit
   %.1.i120 = phi i1 [ true, %_ZNK2lp10lar_solver15has_lower_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit ], [ %.1.i119, %bb.h ], [ %.1.i119, %_ZN8rationalaSERKS_.exit.i30 ], [ %.1.i119, %_ZNK6vectorIN2lp6columnELb0EjE4sizeEv.exit.i25 ], [ false, %bb.a ] ; 2 uses
-  %.090118 = phi ptr [ %i.ao, %_ZNK2lp10lar_solver15has_lower_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit ], [ %.090117, %bb.h ], [ %.090117, %_ZN8rationalaSERKS_.exit.i30 ], [ %.090117, %_ZNK6vectorIN2lp6columnELb0EjE4sizeEv.exit.i25 ], [ @.str.28, %bb.a ] ; 2 uses
-  %.0 = phi ptr [ @.str.31, %_ZNK2lp10lar_solver15has_lower_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit ], [ @.str.31, %bb.h ], [ %i.bu, %_ZN8rationalaSERKS_.exit.i30 ], [ @.str.31, %_ZNK6vectorIN2lp6columnELb0EjE4sizeEv.exit.i25 ], [ @.str.31, %bb.a ] ; 2 uses
+  %.090118 = phi ptr [ %i.ao, %_ZNK2lp10lar_solver15has_lower_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit ], [ %.090117, %bb.h ], [ %.090117, %_ZN8rationalaSERKS_.exit.i30 ], [ %.090117, %_ZNK6vectorIN2lp6columnELb0EjE4sizeEv.exit.i25 ], [ @.str.28, %bb.a ] ; 4 uses
+  %.0 = phi ptr [ @.str.31, %_ZNK2lp10lar_solver15has_lower_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit ], [ @.str.31, %bb.h ], [ %i.bu, %_ZN8rationalaSERKS_.exit.i30 ], [ @.str.31, %_ZNK6vectorIN2lp6columnELb0EjE4sizeEv.exit.i25 ], [ @.str.31, %bb.a ] ; 4 uses
   %.1.i27 = phi i1 [ false, %_ZNK2lp10lar_solver15has_lower_boundEjRPN18dependency_managerIN25scoped_dependency_managerIjE6configEE10dependencyER8rationalRb.exit ], [ false, %bb.h ], [ true, %_ZN8rationalaSERKS_.exit.i30 ], [ false, %_ZNK6vectorIN2lp6columnELb0EjE4sizeEv.exit.i25 ], [ false, %bb.a ] ; 3 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %9) #28
   invoke void @_ZNSt7__cxx1119basic_ostringstreamIcSt11char_traitsIcESaIcEEC1Ev(ptr noundef nonnull align 8 dereferenceable(112) %9)
@@ -242,7 +242,8 @@ bb.r:                                             ; preds = %bb.n
   br i1 %or.cond3, label %bb.u, label %bb.s
 
 bb.s:                                             ; preds = %bb.r
-  %i.by = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %9, ptr noundef nonnull %.090118, i64 noundef 1)
+  %10 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.090118) #28
+  %i.by = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %9, ptr noundef nonnull %.090118, i64 noundef %10)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit36 unwind label %bb.q ; 0 uses
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit36: ; preds = %bb.s
@@ -345,10 +346,12 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit5.i43: ; preds = %
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i47: ; preds = %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit.i45, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i46
   call void @llvm.lifetime.end.p0(ptr nonnull %5) #28
+  %11 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0) #28
   br label %.invoke
 
 bb.x:                                             ; preds = %bb.u
-  %i.dg = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %9, ptr noundef nonnull %.090118, i64 noundef 1)
+  %12 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.090118) #28
+  %i.dg = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %9, ptr noundef nonnull %.090118, i64 noundef %12)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit57 unwind label %bb.q ; 0 uses
 
 _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit57: ; preds = %bb.x
@@ -444,12 +447,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEED2Ev.exit5.i71: ; preds = %
 
 _ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i75: ; preds = %_ZStlsIcSt11char_traitsIcESaIcEERSt13basic_ostreamIT_T0_ES7_RKNSt7__cxx1112basic_stringIS4_S5_T1_EE.exit.i73, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.i.i.i74
   call void @llvm.lifetime.end.p0(ptr nonnull %3) #28
+  %13 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0) #28
   br label %.invoke
 
 .invoke:                                          ; preds = %bb.n, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i47, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i75
   %i.eo = phi ptr [ %i.ec, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i75 ], [ %i.cu, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i47 ], [ %i.cd, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i ], [ %9, %bb.n ]
   %i.ep = phi ptr [ %.0, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i75 ], [ %.0, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i47 ], [ @.str.29, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i ], [ @.str.27, %bb.n ]
-  %i.eq = phi i64 [ 1, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i75 ], [ 1, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i47 ], [ 5, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i ], [ 9, %bb.n ]
+  %i.eq = phi i64 [ %13, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i75 ], [ %11, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i47 ], [ 5, %_ZNKSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE11_M_is_localEv.exit.thread.i.i.i ], [ 9, %bb.n ]
   %i.er = invoke noundef nonnull align 8 dereferenceable(8) ptr @_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l(ptr noundef nonnull align 8 dereferenceable(8) %i.eo, ptr noundef nonnull %i.ep, i64 noundef %i.eq)
           to label %_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc.exit unwind label %bb.q ; 0 uses
 

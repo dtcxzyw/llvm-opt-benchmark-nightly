@@ -204,28 +204,35 @@ bb.bh:                                            ; preds = %bb.bg
   br i1 %.not143, label %_ZN4llvm11raw_ostreamlsEPKc.exit61, label %_ZN4llvm9StringRefC2EPKc.exit.i
 
 _ZN4llvm9StringRefC2EPKc.exit.i:                  ; preds = %bb.be, %bb.bb, %bb.bh, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit.thread, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit57, %bb.bg
-  %.3 = phi ptr [ @.str.2, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit57 ], [ @.str.2, %bb.bg ], [ @.str.2, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit ], [ @.str.2, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit.thread ], [ @.str.3, %bb.bh ], [ @.str.2, %bb.bb ], [ @.str.2, %bb.be ] ; 2 uses
+  %.3 = phi ptr [ @.str.2, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit57 ], [ @.str.2, %bb.bg ], [ @.str.2, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit ], [ @.str.2, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit.thread ], [ @.str.3, %bb.bh ], [ @.str.2, %bb.bb ], [ @.str.2, %bb.be ] ; 3 uses
   %i.lj = load ptr, ptr %0, align 8, !tbaa !43, !nonnull !46, !align !47 ; 3 uses
+  %5 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.3) #17 ; 5 uses
   %i.lk = getelementptr inbounds nuw i8, ptr %i.lj, i64 24
   %i.ll = load ptr, ptr %i.lk, align 8, !tbaa !52
   %i.lm = getelementptr inbounds nuw i8, ptr %i.lj, i64 32 ; 3 uses
   %i.ln = load ptr, ptr %i.lm, align 8, !tbaa !53 ; 2 uses
-  %5 = icmp eq ptr %i.ll, %i.ln
-  br i1 %5, label %bb.bi, label %bb.bj
+  %6 = ptrtoint ptr %i.ll to i64
+  %7 = ptrtoint ptr %i.ln to i64
+  %8 = sub i64 %6, %7
+  %9 = icmp ugt i64 %5, %8
+  br i1 %9, label %bb.bi, label %10
 
 bb.bi:                                            ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i
-  %i.lo = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.lj, ptr noundef nonnull %.3, i64 noundef 1) #17 ; 0 uses
+  %i.lo = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.lj, ptr noundef nonnull %.3, i64 noundef %5) #17 ; 0 uses
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit61
 
-bb.bj:                                            ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i
-  %6 = load i8, ptr %.3, align 1
-  store i8 %6, ptr %i.ln, align 1
+10:                                               ; preds = %_ZN4llvm9StringRefC2EPKc.exit.i
+  %.not.i2.i59 = icmp eq i64 %5, 0
+  br i1 %.not.i2.i59, label %_ZN4llvm11raw_ostreamlsEPKc.exit61, label %bb.bj
+
+bb.bj:                                            ; preds = %10
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ln, ptr nonnull align 1 %.3, i64 %5, i1 false)
   %i.lp = load ptr, ptr %i.lm, align 8, !tbaa !53
-  %i.lq = getelementptr inbounds nuw i8, ptr %i.lp, i64 1
+  %i.lq = getelementptr inbounds nuw i8, ptr %i.lp, i64 %5
   store ptr %i.lq, ptr %i.lm, align 8, !tbaa !53
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit61
 
-_ZN4llvm11raw_ostreamlsEPKc.exit61:               ; preds = %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit57, %bb.be, %bb.bh, %bb.bf, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit.thread, %bb.aw, %bb.ay, %bb.bj, %bb.bi
+_ZN4llvm11raw_ostreamlsEPKc.exit61:               ; preds = %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZN12_GLOBAL__N_111DeclPrinter6IndentEv.exit52, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit57, %bb.be, %bb.bh, %bb.bf, %_ZNK5clang12FunctionDecl28doesThisDeclarationHaveABodyEv.exit.thread, %bb.aw, %bb.ay, %bb.bj, %10, %bb.bi
   %i.lr = load i64, ptr %i.a, align 8
   %i.ls = and i64 %i.lr, 2147483648
   %.not34 = icmp eq i64 %i.ls, 0

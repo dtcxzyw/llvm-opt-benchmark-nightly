@@ -204,10 +204,11 @@ bb.c:                                             ; preds = %bb.b
   br i1 %i.f, label %bb.g, label %bb.d
 
 bb.d:                                             ; preds = %bb.c, %bb.b
-  %.str.5..str.6 = phi ptr [ @.str.6, %bb.c ], [ @.str.5, %bb.b ]
+  %.str.5..str.6 = phi ptr [ @.str.6, %bb.c ], [ @.str.5, %bb.b ] ; 2 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #22
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #22, !noalias !85
-  store i64 12, ptr %4, align 8, !tbaa !49, !alias.scope !86, !noalias !85
+  %6 = tail call noundef i64 @strlen(ptr noundef nonnull align 1 dereferenceable(13) %.str.5..str.6) #22, !noalias !85
+  store i64 %6, ptr %4, align 8, !tbaa !49, !alias.scope !86, !noalias !85
   %.sroa.4.0..sroa_idx.i.i = getelementptr inbounds nuw i8, ptr %4, i64 8
   store ptr %.str.5..str.6, ptr %.sroa.4.0..sroa_idx.i.i, align 8, !tbaa !55, !alias.scope !86, !noalias !85
   %i.g = getelementptr inbounds nuw i8, ptr %4, i64 16

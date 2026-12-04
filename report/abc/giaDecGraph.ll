@@ -205,17 +205,19 @@ _ZN8DecGraph10TruthTableixEi.exit:                ; preds = %.lr.ph
   br label %_ZN8DecGraph10TruthTableixEi.exit.thread
 
 _ZN8DecGraph10TruthTableixEi.exit.thread:         ; preds = %_ZN8DecGraph10TruthTableixEi.exit, %.lr.ph
-  %i.u = phi ptr [ @.str.8, %.lr.ph ], [ %spec.select, %_ZN8DecGraph10TruthTableixEi.exit ]
+  %i.u = phi ptr [ @.str.8, %.lr.ph ], [ %spec.select, %_ZN8DecGraph10TruthTableixEi.exit ] ; 2 uses
+  %3 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.u) #36 ; 2 uses
   %i.v = load i64, ptr %i.c, align 8, !tbaa !60
-  %3 = icmp eq i64 %i.v, 4611686018427387903
-  br i1 %3, label %bb.b, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit
+  %4 = sub i64 4611686018427387903, %i.v
+  %5 = icmp ult i64 %4, %3
+  br i1 %5, label %bb.b, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit
 
 bb.b:                                             ; preds = %_ZN8DecGraph10TruthTableixEi.exit.thread
   tail call void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.50) #40
   unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit: ; preds = %_ZN8DecGraph10TruthTableixEi.exit.thread
-  %i.w = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.u, i64 noundef 1) #36 ; 0 uses
+  %i.w = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.u, i64 noundef %3) #36 ; 0 uses
   %i.x = add nuw i64 %.sroa.038.054, 1            ; 2 uses
   %.not47 = icmp eq i64 %i.x, %i.e
   br i1 %.not47, label %.loopexit, label %.lr.ph
@@ -433,17 +435,19 @@ _ZN8DecGraph10TruthTableixEi.exit:                ; preds = %.lr.ph
   br label %_ZN8DecGraph10TruthTableixEi.exit.thread
 
 _ZN8DecGraph10TruthTableixEi.exit.thread:         ; preds = %_ZN8DecGraph10TruthTableixEi.exit, %.lr.ph
-  %i.x = phi ptr [ @.str.8, %.lr.ph ], [ %spec.select, %_ZN8DecGraph10TruthTableixEi.exit ]
+  %i.x = phi ptr [ @.str.8, %.lr.ph ], [ %spec.select, %_ZN8DecGraph10TruthTableixEi.exit ] ; 2 uses
+  %3 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.x) #36 ; 2 uses
   %i.y = load i64, ptr %i.c, align 8, !tbaa !60
-  %3 = icmp eq i64 %i.y, 4611686018427387903
-  br i1 %3, label %bb.c, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit
+  %4 = sub i64 4611686018427387903, %i.y
+  %5 = icmp ult i64 %4, %3
+  br i1 %5, label %bb.c, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit
 
 bb.c:                                             ; preds = %_ZN8DecGraph10TruthTableixEi.exit.thread
   tail call void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.50) #40
   unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit: ; preds = %_ZN8DecGraph10TruthTableixEi.exit.thread
-  %i.z = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.x, i64 noundef 1) #36 ; 0 uses
+  %i.z = tail call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %0, ptr noundef nonnull %i.x, i64 noundef %3) #36 ; 0 uses
   %indvars.iv.next64 = add nuw nsw i64 %indvars.iv63, 1 ; 2 uses
   %.not52 = icmp eq i64 %indvars.iv.next64, %i.g
   br i1 %.not52, label %.loopexit, label %.lr.ph

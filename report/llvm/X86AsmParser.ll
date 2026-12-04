@@ -204,26 +204,34 @@ bb.ag:                                            ; preds = %bb.af
   br label %bb.ah
 
 bb.ah:                                            ; preds = %bb.ag, %bb.af, %_ZN4llvm11SmallStringILj16EEpLENS_9StringRefE.exit.i
-  %i.jo = phi ptr [ @.str.538, %_ZN4llvm11SmallStringILj16EEpLENS_9StringRefE.exit.i ], [ %.str.539..str.540.i, %bb.ag ], [ @.str.271, %bb.af ]
+  %i.jo = phi ptr [ @.str.538, %_ZN4llvm11SmallStringILj16EEpLENS_9StringRefE.exit.i ], [ %.str.539..str.540.i, %bb.ag ], [ @.str.271, %bb.af ] ; 2 uses
+  %44 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.jo) #22 ; 4 uses
   %i.jp = load i64, ptr %i.iv, align 8, !tbaa !147 ; 2 uses
-  %i.jq = add i64 %i.jp, 1                        ; 2 uses
+  %i.jq = add i64 %i.jp, %44                      ; 2 uses
   %i.jr = load i64, ptr %i.iw, align 8, !tbaa !148
   %i.js = icmp ult i64 %i.jr, %i.jq
-  br i1 %i.js, label %bb.ai, label %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i.a
+  br i1 %i.js, label %45, label %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i
 
-bb.ai:                                            ; preds = %bb.ah
+45:                                               ; preds = %bb.ah
   call void @_ZN4llvm15SmallVectorBaseImE8grow_podEPvmm(ptr noundef nonnull align 8 dereferenceable(40) %31, ptr noundef nonnull %i.iu, i64 noundef %i.jq, i64 noundef 1) #22
+  %.pre8.pre.i.i208.i = load i64, ptr %i.iv, align 8, !tbaa !147
+  br label %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i
+
+_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i: ; preds = %45, %bb.ah
+  %.pre8.i.i205.i = phi i64 [ %i.jp, %bb.ah ], [ %.pre8.pre.i.i208.i, %45 ] ; 2 uses
+  %.not.i.i.i206.i = icmp samesign eq i64 %44, 0
+  br i1 %.not.i.i.i206.i, label %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i.a, label %bb.ai
+
+bb.ai:                                            ; preds = %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i
+  %46 = load ptr, ptr %31, align 8, !tbaa !105
+  %47 = getelementptr inbounds nuw i8, ptr %46, i64 %.pre8.i.i205.i
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %47, ptr nonnull align 1 %i.jo, i64 %44, i1 false)
   %.pre8.pre.i.i208.i.a = load i64, ptr %i.iv, align 8, !tbaa !147
   br label %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i.a
 
-_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i.a: ; preds = %bb.ai, %bb.ah
-  %.pre8.i.i205.i.a = phi i64 [ %i.jp, %bb.ah ], [ %.pre8.pre.i.i208.i.a, %bb.ai ]
-  %44 = load ptr, ptr %31, align 8, !tbaa !105
-  %45 = getelementptr inbounds nuw i8, ptr %44, i64 %.pre8.i.i205.i.a
-  %46 = load i8, ptr %i.jo, align 1
-  store i8 %46, ptr %45, align 1
-  %.pre.i.i207.i = load i64, ptr %i.iv, align 8, !tbaa !147
-  %i.jt = add i64 %.pre.i.i207.i, 1               ; 2 uses
+_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i.a: ; preds = %bb.ai, %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i
+  %.pre8.i.i205.i.a = phi i64 [ %.pre8.i.i205.i, %_ZN4llvm15SmallVectorImplIcE7reserveEm.exit.i.i204.i ], [ %.pre8.pre.i.i208.i.a, %bb.ai ]
+  %i.jt = add i64 %.pre8.i.i205.i.a, %44          ; 2 uses
   store i64 %i.jt, ptr %i.iv, align 8, !tbaa !147
   %i.ju = load ptr, ptr %31, align 8, !tbaa !105
   store ptr %i.ju, ptr %i.hf, align 8, !tbaa !35

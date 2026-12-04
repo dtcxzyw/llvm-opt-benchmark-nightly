@@ -205,7 +205,7 @@ bb.b:                                             ; preds = %bb.a
 bb.c:                                             ; preds = %bb.a, %bb.b
   %_ZN4llvm11APFloatBase13semIEEEdoubleE.sink = phi ptr [ @_ZN4llvm11APFloatBase13semIEEEdoubleE, %bb.b ], [ @_ZN4llvm11APFloatBase13semIEEEsingleE, %bb.a ]
   %.05 = phi i32 [ 16, %bb.b ], [ 8, %bb.a ]
-  %.0 = phi ptr [ @.str.144, %bb.b ], [ @.str.143, %bb.a ] ; 2 uses
+  %.0 = phi ptr [ @.str.144, %bb.b ], [ @.str.143, %bb.a ] ; 3 uses
   %i.j = call noundef i32 @_ZN4llvm7APFloat7convertERKNS_12fltSemanticsENS_12RoundingModeEPb(ptr noundef nonnull align 8 dereferenceable(24) %3, ptr noundef nonnull align 4 dereferenceable(29) %_ZN4llvm11APFloatBase13semIEEEdoubleE.sink, i8 noundef signext 1, ptr noundef nonnull %i.a) #19 ; 0 uses
   call void @llvm.lifetime.start.p0(ptr nonnull %4) #19
   %i.k = load ptr, ptr %3, align 8, !tbaa !47, !noalias !1158
@@ -221,6 +221,7 @@ bb.e:                                             ; preds = %bb.c
   br label %_ZNK4llvm7APFloat14bitcastToAPIntEv.exit
 
 _ZNK4llvm7APFloat14bitcastToAPIntEv.exit:         ; preds = %bb.d, %bb.e
+  %6 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0) #19 ; 5 uses
   %i.l = getelementptr inbounds nuw i8, ptr %2, i64 24
   %i.m = load ptr, ptr %i.l, align 8, !tbaa !229
   %i.n = getelementptr inbounds nuw i8, ptr %2, i64 32 ; 3 uses
@@ -228,23 +229,26 @@ _ZNK4llvm7APFloat14bitcastToAPIntEv.exit:         ; preds = %bb.d, %bb.e
   %i.p = ptrtoint ptr %i.m to i64
   %i.q = ptrtoint ptr %i.o to i64
   %i.r = sub i64 %i.p, %i.q
-  %6 = icmp ult i64 %i.r, 2
-  br i1 %6, label %bb.f, label %bb.g
+  %7 = icmp ugt i64 %6, %i.r
+  br i1 %7, label %bb.f, label %8
 
 bb.f:                                             ; preds = %_ZNK4llvm7APFloat14bitcastToAPIntEv.exit
-  %i.s = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull %.0, i64 noundef 2) #19
+  %i.s = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %2, ptr noundef nonnull %.0, i64 noundef %6) #19
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit
 
-bb.g:                                             ; preds = %_ZNK4llvm7APFloat14bitcastToAPIntEv.exit
-  %7 = load i16, ptr %.0, align 1
-  store i16 %7, ptr %i.o, align 1
+8:                                                ; preds = %_ZNK4llvm7APFloat14bitcastToAPIntEv.exit
+  %.not.i2.i = icmp eq i64 %6, 0
+  br i1 %.not.i2.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit, label %bb.g
+
+bb.g:                                             ; preds = %8
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.o, ptr nonnull align 1 %.0, i64 %6, i1 false)
   %i.t = load ptr, ptr %i.n, align 8, !tbaa !230
-  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 2
+  %i.u = getelementptr inbounds nuw i8, ptr %i.t, i64 %6
   store ptr %i.u, ptr %i.n, align 8, !tbaa !230
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit
 
-_ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.f, %bb.g
-  %.0.i.i = phi ptr [ %i.s, %bb.f ], [ %2, %bb.g ]
+_ZN4llvm11raw_ostreamlsEPKc.exit:                 ; preds = %bb.f, %8, %bb.g
+  %.0.i.i = phi ptr [ %i.s, %bb.f ], [ %2, %bb.g ], [ %2, %8 ]
   call void @llvm.lifetime.start.p0(ptr nonnull %5) #19
   %i.v = getelementptr inbounds nuw i8, ptr %4, i64 8 ; 2 uses
   %i.w = load i32, ptr %i.v, align 8, !tbaa !374

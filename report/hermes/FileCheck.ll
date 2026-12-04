@@ -202,7 +202,7 @@ bb.c:                                             ; preds = %bb.b
 
 bb.d:                                             ; preds = %._crit_edge, %bb.c
   %i.f = phi i32 [ %i.d, %bb.c ], [ %.pre, %._crit_edge ]
-  %.str.73..str.74 = phi ptr [ @.str.73, %bb.c ], [ @.str.74, %._crit_edge ]
+  %.str.73..str.74 = phi ptr [ @.str.73, %bb.c ], [ @.str.74, %._crit_edge ] ; 2 uses
   %i.g = phi i32 [ 2, %bb.c ], [ 0, %._crit_edge ]
   %i.h = getelementptr inbounds nuw i8, ptr %.0.val, i64 %7 ; 4 uses
   %i.i = getelementptr inbounds nuw i8, ptr %i.h, i64 %8 ; 2 uses
@@ -258,16 +258,17 @@ _ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_.ex
   store i64 0, ptr %i.y, align 8, !tbaa !130
   store i8 0, ptr %i.q, align 8, !tbaa !123
   call void @llvm.experimental.noalias.scope.decl(metadata !435)
-  %19 = and i64 %i.x, -8
-  %20 = icmp eq i64 %19, 4611686018427387896
-  br i1 %20, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i25
+  %19 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.str.73..str.74) #18, !noalias !435 ; 2 uses
+  %20 = sub i64 4611686018427387903, %i.x
+  %21 = icmp ult i64 %20, %19
+  br i1 %21, label %bb.g, label %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i25
 
 bb.g:                                             ; preds = %_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_.exit
   call void @_ZSt20__throw_length_errorPKc(ptr noundef nonnull @.str.78) #19, !noalias !435
   unreachable
 
 _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE6appendEPKc.exit.i25: ; preds = %_ZStplIcSt11char_traitsIcESaIcEENSt7__cxx1112basic_stringIT_T0_T1_EEOS8_PKS5_.exit
-  %i.aa = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %12, ptr noundef nonnull %.str.73..str.74, i64 noundef 8) #18, !noalias !435 ; 6 uses
+  %i.aa = call noundef nonnull align 8 dereferenceable(32) ptr @_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_appendEPKcm(ptr noundef nonnull align 8 dereferenceable(32) %12, ptr noundef nonnull %.str.73..str.74, i64 noundef %19) #18, !noalias !435 ; 6 uses
   %i.ab = getelementptr inbounds nuw i8, ptr %11, i64 16 ; 5 uses
   store ptr %i.ab, ptr %11, align 8, !tbaa !139, !alias.scope !435
   %i.ac = load ptr, ptr %i.aa, align 8, !tbaa !132 ; 2 uses

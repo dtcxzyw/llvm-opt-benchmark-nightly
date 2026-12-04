@@ -205,25 +205,32 @@ bb.gm:                                            ; preds = %.lr.ph701.preheader
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit372.peel.i
 
 _ZN4llvm11raw_ostreamlsEPKc.exit372.peel.i:       ; preds = %bb.gm, %.lr.ph701.preheader.i
-  %.0.i368.peel.i = phi ptr [ %i.ahw, %bb.gm ], [ @.str.373, %.lr.ph701.preheader.i ] ; 2 uses
+  %.0.i368.peel.i = phi ptr [ %i.ahw, %bb.gm ], [ @.str.373, %.lr.ph701.preheader.i ] ; 3 uses
   %i.ahx = load ptr, ptr %i.mb, align 8, !tbaa !288
   %i.ahy = load ptr, ptr %i.mc, align 8, !tbaa !289 ; 2 uses
-  %78 = icmp eq ptr %i.ahx, %i.ahy
-  br i1 %78, label %bb.go, label %bb.gn
+  %78 = ptrtoint ptr %i.ahx to i64
+  %79 = ptrtoint ptr %i.ahy to i64
+  %80 = sub i64 %78, %79
+  %81 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i368.peel.i) #35 ; 5 uses
+  %82 = icmp ugt i64 %81, %80
+  br i1 %82, label %bb.go, label %83
 
-bb.gn:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit372.peel.i
-  %79 = load i8, ptr %.0.i368.peel.i, align 1
-  store i8 %79, ptr %i.ahy, align 1
+83:                                               ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit372.peel.i
+  %.not.i2.i374.peel.i = icmp eq i64 %81, 0
+  br i1 %.not.i2.i374.peel.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit376.peel.i, label %bb.gn
+
+bb.gn:                                            ; preds = %83
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ahy, ptr nonnull align 1 %.0.i368.peel.i, i64 %81, i1 false)
   %i.ahz = load ptr, ptr %i.mc, align 8, !tbaa !289
-  %i.aia = getelementptr inbounds nuw i8, ptr %i.ahz, i64 1
+  %i.aia = getelementptr inbounds nuw i8, ptr %i.ahz, i64 %81
   store ptr %i.aia, ptr %i.mc, align 8, !tbaa !289
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit376.peel.i
 
 bb.go:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit372.peel.i
-  %i.aib = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(96) %77, ptr noundef nonnull %.0.i368.peel.i, i64 noundef 1) #35 ; 0 uses
+  %i.aib = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(96) %77, ptr noundef nonnull %.0.i368.peel.i, i64 noundef %81) #35 ; 0 uses
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit376.peel.i
 
-_ZN4llvm11raw_ostreamlsEPKc.exit376.peel.i:       ; preds = %bb.go, %bb.gn
+_ZN4llvm11raw_ostreamlsEPKc.exit376.peel.i:       ; preds = %bb.go, %bb.gn, %83
   %exitcond762.peel.not.i = icmp eq i64 %i.mn, %i.aho
   br i1 %exitcond762.peel.not.i, label %._crit_edge702.i, label %.lr.ph701.i
 
@@ -274,7 +281,7 @@ bb.gs:                                            ; preds = %bb.gr
   br label %_ZNK4llvm15InstrProfRecord14isBlockUniformEj.exit.i
 
 _ZNK4llvm15InstrProfRecord14isBlockUniformEj.exit.i: ; preds = %bb.gs, %bb.gr, %.lr.ph701.i
-  %.0.i368.i = phi ptr [ %i.aiz, %bb.gs ], [ @.str.373, %.lr.ph701.i ], [ @.str.373, %bb.gr ] ; 2 uses
+  %.0.i368.i = phi ptr [ %i.aiz, %bb.gs ], [ @.str.373, %.lr.ph701.i ], [ @.str.373, %bb.gr ] ; 3 uses
   %i.aja = load ptr, ptr %i.mb, align 8, !tbaa !288
   %i.ajb = load ptr, ptr %i.mc, align 8, !tbaa !289 ; 2 uses
   %i.ajc = ptrtoint ptr %i.aja to i64
@@ -299,25 +306,32 @@ bb.gu:                                            ; preds = %_ZNK4llvm15InstrPro
 _ZN4llvm11raw_ostreamlsEPKc.exit372.i:            ; preds = %bb.gu, %bb.gt
   %i.ajj = phi ptr [ %.pre, %bb.gt ], [ %i.aji, %bb.gu ] ; 2 uses
   %.0.i.i371.i = phi ptr [ %i.ajg, %bb.gt ], [ %77, %bb.gu ] ; 3 uses
+  %84 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0.i368.i) #35 ; 5 uses
   %i.ajk = getelementptr inbounds nuw i8, ptr %.0.i.i371.i, i64 24
   %i.ajl = load ptr, ptr %i.ajk, align 8, !tbaa !288
-  %80 = icmp eq ptr %i.ajl, %i.ajj
-  br i1 %80, label %bb.gv, label %bb.gw
+  %85 = getelementptr inbounds nuw i8, ptr %.0.i.i371.i, i64 32 ; 2 uses
+  %86 = ptrtoint ptr %i.ajl to i64
+  %87 = ptrtoint ptr %i.ajj to i64
+  %88 = sub i64 %86, %87
+  %89 = icmp ugt i64 %84, %88
+  br i1 %89, label %bb.gv, label %90
 
 bb.gv:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit372.i
-  %i.ajm = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %.0.i.i371.i, ptr noundef nonnull %.0.i368.i, i64 noundef 1) #35 ; 0 uses
+  %i.ajm = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %.0.i.i371.i, ptr noundef nonnull %.0.i368.i, i64 noundef %84) #35 ; 0 uses
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit376.i
 
-bb.gw:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit372.i
-  %81 = getelementptr inbounds nuw i8, ptr %.0.i.i371.i, i64 32 ; 2 uses
-  %82 = load i8, ptr %.0.i368.i, align 1
-  store i8 %82, ptr %i.ajj, align 1
-  %i.ajn = load ptr, ptr %81, align 8, !tbaa !289
-  %i.ajo = getelementptr inbounds nuw i8, ptr %i.ajn, i64 1
-  store ptr %i.ajo, ptr %81, align 8, !tbaa !289
+90:                                               ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit372.i
+  %.not.i2.i374.i = icmp eq i64 %84, 0
+  br i1 %.not.i2.i374.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit376.i, label %bb.gw
+
+bb.gw:                                            ; preds = %90
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.ajj, ptr nonnull align 1 %.0.i368.i, i64 %84, i1 false)
+  %i.ajn = load ptr, ptr %85, align 8, !tbaa !289
+  %i.ajo = getelementptr inbounds nuw i8, ptr %i.ajn, i64 %84
+  store ptr %i.ajo, ptr %85, align 8, !tbaa !289
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit376.i
 
-_ZN4llvm11raw_ostreamlsEPKc.exit376.i:            ; preds = %bb.gw, %bb.gv
+_ZN4llvm11raw_ostreamlsEPKc.exit376.i:            ; preds = %bb.gw, %90, %bb.gv
   %i.ajp = add i64 %.0196700.i, 1                 ; 2 uses
   %exitcond762.not.i = icmp eq i64 %i.ajp, %i.aho
   br i1 %exitcond762.not.i, label %._crit_edge702.i, label %.lr.ph701.i, !llvm.loop !1338

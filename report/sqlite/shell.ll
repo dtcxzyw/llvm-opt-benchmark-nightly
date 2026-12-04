@@ -206,11 +206,13 @@ quoteChar.exit45:                                 ; preds = %.lr.ph.i34, %shell_
   br label %bb.i
 
 bb.i:                                             ; preds = %.lr.ph, %quoteChar.exit70
-  %.02284 = phi ptr [ @.str.802, %.lr.ph ], [ @.str.163, %quoteChar.exit70 ]
+  %.02284 = phi ptr [ @.str.802, %.lr.ph ], [ @.str.163, %quoteChar.exit70 ] ; 2 uses
   %i.bi = load ptr, ptr %i.a, align 8, !tbaa !109
   %i.bj = call ptr @sqlite3_column_text(ptr noundef %i.bi, i32 noundef 1) #45 ; 2 uses
-  %i.bk = load i64, ptr %i.bg, align 8, !tbaa !437 ; 4 uses
-  %i.bl = add nsw i64 %i.bk, 1                    ; 2 uses
+  %4 = call i64 @strlen(ptr noundef nonnull readonly dereferenceable(1) %.02284) #46
+  %5 = call i64 @llvm.umin.i64(i64 %4, i64 1073741823) ; 2 uses
+  %i.bk = load i64, ptr %i.bg, align 8, !tbaa !437 ; 3 uses
+  %i.bl = add nsw i64 %i.bk, %5                   ; 4 uses
   %i.bm = load ptr, ptr %3, align 8, !tbaa !438   ; 3 uses
   %i.bn = icmp eq ptr %i.bm, null
   br i1 %i.bn, label %.loopexit._crit_edge.i49, label %bb.j
@@ -220,8 +222,8 @@ bb.i:                                             ; preds = %.lr.ph, %quoteChar.
   br label %bb.k
 
 bb.j:                                             ; preds = %bb.i
-  %reass.add82 = shl i64 %i.bk, 1
-  %i.bo = add i64 %reass.add82, 2
+  %6 = add i64 %i.bk, 1
+  %i.bo = add i64 %6, %i.bl
   %i.bp = load i64, ptr %i.bh, align 8, !tbaa !669 ; 2 uses
   %.not58.i46 = icmp slt i64 %i.bo, %i.bp
   br i1 %.not58.i46, label %appendText.exit52, label %bb.k
@@ -229,7 +231,7 @@ bb.j:                                             ; preds = %bb.i
 bb.k:                                             ; preds = %bb.j, %.loopexit._crit_edge.i49
   %i.bq = phi i64 [ %.pre.i51, %.loopexit._crit_edge.i49 ], [ %i.bp, %bb.j ]
   %i.br = shl nsw i64 %i.bq, 1
-  %i.bs = add i64 %i.bk, 22
+  %i.bs = add i64 %i.bl, 21
   %i.bt = add i64 %i.bs, %i.br                    ; 2 uses
   store i64 %i.bt, ptr %i.bh, align 8, !tbaa !669
   %i.bu = call ptr @sqlite3_realloc64(ptr noundef %i.bm, i64 noundef %i.bt) #45 ; 3 uses
@@ -244,8 +246,7 @@ bb.l:                                             ; preds = %bb.k
 appendText.exit52:                                ; preds = %bb.j, %bb.k
   %i.bw = phi ptr [ %i.bu, %bb.k ], [ %i.bm, %bb.j ] ; 2 uses
   %i.bx = getelementptr inbounds i8, ptr %i.bw, i64 %i.bk
-  %4 = load i8, ptr %.02284, align 1
-  store i8 %4, ptr %i.bx, align 1
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %i.bx, ptr nonnull readonly align 1 %.02284, i64 %5, i1 false)
   store i64 %i.bl, ptr %i.bg, align 8, !tbaa !437
   %i.by = getelementptr inbounds i8, ptr %i.bw, i64 %i.bl
   store i8 0, ptr %i.by, align 1, !tbaa !52

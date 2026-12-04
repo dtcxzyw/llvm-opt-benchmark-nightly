@@ -202,40 +202,44 @@ _ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.i91: ; preds = %bb.ae
   br label %bb.af
 
 bb.af:                                            ; preds = %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.i91, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.thread.i83
-  %i.fs = phi ptr [ %i.fg, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.thread.i83 ], [ %i.fr, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.i91 ] ; 4 uses
+  %i.fs = phi ptr [ %i.fg, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.thread.i83 ], [ %i.fr, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.i91 ] ; 5 uses
   %.0.i.i22.i = phi i1 [ false, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.thread.i83 ], [ %i.fq, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.i91 ]
-  %i.ft = phi ptr [ @.str.60, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.thread.i83 ], [ %spec.select.i94, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.i91 ] ; 2 uses
+  %i.ft = phi ptr [ @.str.60, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.thread.i83 ], [ %spec.select.i94, %_ZNK4llvm17TargetLibraryInfo3hasENS_7LibFuncE.exit.i91 ] ; 3 uses
+  %19 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.ft) #23 ; 5 uses
   %i.fu = getelementptr inbounds nuw i8, ptr %i.fs, i64 24
   %i.fv = load ptr, ptr %i.fu, align 8, !tbaa !44
   %i.fw = getelementptr inbounds nuw i8, ptr %i.fs, i64 32 ; 3 uses
-  %i.fx = load ptr, ptr %i.fw, align 8, !tbaa !45 ; 2 uses
+  %i.fx = load ptr, ptr %i.fw, align 8, !tbaa !45 ; 3 uses
   %i.fy = ptrtoint ptr %i.fv to i64
   %i.fz = ptrtoint ptr %i.fx to i64
   %i.ga = sub i64 %i.fy, %i.fz
-  %19 = icmp ult i64 %i.ga, 4
-  br i1 %19, label %bb.ag, label %bb.ah
+  %20 = icmp ugt i64 %19, %i.ga
+  br i1 %20, label %bb.ag, label %21
 
 bb.ag:                                            ; preds = %bb.af
-  %i.gb = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.fs, ptr noundef nonnull %i.ft, i64 noundef 4) #23 ; 2 uses
+  %i.gb = call noundef nonnull align 8 dereferenceable(48) ptr @_ZN4llvm11raw_ostream5writeEPKcm(ptr noundef nonnull align 8 dereferenceable(48) %i.fs, ptr noundef nonnull %i.ft, i64 noundef %19) #23 ; 2 uses
   %.phi.trans.insert.i89 = getelementptr inbounds nuw i8, ptr %i.gb, i64 32
   %.pre.i90 = load ptr, ptr %.phi.trans.insert.i89, align 8, !tbaa !45
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit.i84
 
-bb.ah:                                            ; preds = %bb.af
-  %20 = load i32, ptr %i.ft, align 1
-  store i32 %20, ptr %i.fx, align 1
+21:                                               ; preds = %bb.af
+  %.not.i2.i.i = icmp eq i64 %19, 0
+  br i1 %.not.i2.i.i, label %_ZN4llvm11raw_ostreamlsEPKc.exit.i84, label %bb.ah
+
+bb.ah:                                            ; preds = %21
+  call void @llvm.memcpy.p0.p0.i64(ptr align 1 %i.fx, ptr nonnull align 1 %i.ft, i64 %19, i1 false)
   %i.gc = load ptr, ptr %i.fw, align 8, !tbaa !45
-  %i.gd = getelementptr inbounds nuw i8, ptr %i.gc, i64 4 ; 2 uses
+  %i.gd = getelementptr inbounds nuw i8, ptr %i.gc, i64 %19 ; 2 uses
   store ptr %i.gd, ptr %i.fw, align 8, !tbaa !45
   br label %_ZN4llvm11raw_ostreamlsEPKc.exit.i84
 
-_ZN4llvm11raw_ostreamlsEPKc.exit.i84:             ; preds = %bb.ah, %bb.ag
-  %21 = phi ptr [ %.pre.i90, %bb.ag ], [ %i.gd, %bb.ah ] ; 2 uses
-  %.0.i.i12.i85 = phi ptr [ %i.gb, %bb.ag ], [ %i.fs, %bb.ah ] ; 3 uses
+_ZN4llvm11raw_ostreamlsEPKc.exit.i84:             ; preds = %bb.ah, %21, %bb.ag
+  %22 = phi ptr [ %.pre.i90, %bb.ag ], [ %i.gd, %bb.ah ], [ %i.fx, %21 ] ; 2 uses
+  %.0.i.i12.i85 = phi ptr [ %i.gb, %bb.ag ], [ %i.fs, %bb.ah ], [ %i.fs, %21 ] ; 3 uses
   %i.ge = getelementptr inbounds nuw i8, ptr %.0.i.i12.i85, i64 24
   %i.gf = load ptr, ptr %i.ge, align 8, !tbaa !44
   %i.gg = ptrtoint ptr %i.gf to i64
-  %i.gh = ptrtoint ptr %21 to i64
+  %i.gh = ptrtoint ptr %22 to i64
   %i.gi = sub i64 %i.gg, %i.gh
   %i.gj = icmp ult i64 %i.gi, 11
   br i1 %i.gj, label %bb.ai, label %bb.aj
@@ -246,7 +250,7 @@ bb.ai:                                            ; preds = %_ZN4llvm11raw_ostre
 
 bb.aj:                                            ; preds = %_ZN4llvm11raw_ostreamlsEPKc.exit.i84
   %i.gl = getelementptr inbounds nuw i8, ptr %.0.i.i12.i85, i64 32 ; 2 uses
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(11) %21, ptr noundef nonnull align 1 dereferenceable(11) @.str.61, i64 11, i1 false)
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(11) %22, ptr noundef nonnull align 1 dereferenceable(11) @.str.61, i64 11, i1 false)
   %i.gm = load ptr, ptr %i.gl, align 8, !tbaa !45
   %i.gn = getelementptr inbounds nuw i8, ptr %i.gm, i64 11
   store ptr %i.gn, ptr %i.gl, align 8, !tbaa !45

@@ -147,8 +147,8 @@ bb.c:                                             ; preds = %bb.b, %bb.a
   %i.j = getelementptr inbounds nuw i8, ptr %1, i64 44
   %i.k = load i32, ptr %i.j, align 4, !tbaa !24   ; 2 uses
   %i.l = icmp eq i32 %i.k, 12
-  %i.m = icmp eq i32 %i.k, 3                      ; 3 uses
-  %i.n = or i1 %i.m, %i.l                         ; 2 uses
+  %i.m = icmp eq i32 %i.k, 3                      ; 2 uses
+  %i.n = or i1 %i.m, %i.l
   %.3 = select i1 %i.n, ptr @.str.4, ptr %spec.select55 ; 3 uses
   %.2 = select i1 %i.m, ptr @.str.5, ptr %spec.select56 ; 2 uses
   %i.o = tail call noundef ptr @_ZNK4llvm3opt7ArgList10getLastArgIJN5clang7options2IDES5_EEEPNS0_3ArgEDpT_(ptr noundef nonnull align 8 dereferenceable(176) %0, i32 noundef 2440, i32 noundef 2501) ; 2 uses
@@ -240,10 +240,9 @@ bb.j:                                             ; preds = %bb.i
   %i.an = getelementptr inbounds nuw i8, ptr %1, i64 32
   %i.ao = load i32, ptr %i.an, align 8, !tbaa !140
   %i.ap = and i32 %i.ao, -2
-  %switch = icmp eq i32 %i.ap, 16                 ; 2 uses
-  %. = select i1 %switch, i1 %i.m, i1 %i.n
-  %.2..3 = select i1 %switch, ptr %.2, ptr %.3
-  %4 = select i1 %., i64 5, i64 8                 ; 2 uses
+  %switch = icmp eq i32 %i.ap, 16
+  %.2..3 = select i1 %switch, ptr %.2, ptr %.3    ; 2 uses
+  %4 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.2..3) #17 ; 2 uses
   store ptr %.2..3, ptr %2, align 8, !tbaa !27
   store i64 %4, ptr %i.ah, align 8, !tbaa !28
   br label %bb.k

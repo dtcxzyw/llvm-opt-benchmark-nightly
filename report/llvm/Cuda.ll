@@ -204,12 +204,12 @@ bb.v:                                             ; preds = %bb.u
   %i.cb = load ptr, ptr %i.ca, align 8, !tbaa !112
   %i.cc = load ptr, ptr %i.cb, align 8, !tbaa !144 ; 3 uses
   %.not.i70 = icmp eq ptr %i.cc, null
-  br i1 %.not.i70, label %_ZN4llvmplERKNS_5TwineES2_.exit, label %_ZN4llvm9StringRefC2EPKc.exit
+  br i1 %.not.i70, label %_ZN4llvm9StringRefC2EPKc.exit106, label %_ZN4llvm9StringRefC2EPKc.exit
 
 _ZN4llvm9StringRefC2EPKc.exit:                    ; preds = %bb.v
   %i.cd = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %i.cc) #19
   %.not.i.i.i.i = icmp eq i64 %i.cd, 1
-  br i1 %.not.i.i.i.i, label %bb.w, label %_ZN4llvmplERKNS_5TwineES2_.exit
+  br i1 %.not.i.i.i.i, label %bb.w, label %_ZN4llvm9StringRefC2EPKc.exit106
 
 bb.w:                                             ; preds = %_ZN4llvm9StringRefC2EPKc.exit
   %lhsc = load i8, ptr %i.cc, align 1             ; 2 uses
@@ -217,16 +217,22 @@ bb.w:                                             ; preds = %_ZN4llvm9StringRefC
   %switch.select = select i1 %switch.selectcmp, ptr @.str.47, ptr @.str.50
   %switch.selectcmp306 = icmp eq i8 %lhsc, 49
   %switch.select307 = select i1 %switch.selectcmp306, ptr @.str.49, ptr %switch.select
+  br label %_ZN4llvm9StringRefC2EPKc.exit106
+
+_ZN4llvm9StringRefC2EPKc.exit106:                 ; preds = %bb.w, %bb.v, %_ZN4llvm9StringRefC2EPKc.exit
+  %.sroa.20.4 = phi ptr [ @.str.50, %bb.v ], [ @.str.50, %_ZN4llvm9StringRefC2EPKc.exit ], [ %switch.select307, %bb.w ] ; 2 uses
+  %22 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.sroa.20.4) #19
   br label %_ZN4llvmplERKNS_5TwineES2_.exit
 
-_ZN4llvmplERKNS_5TwineES2_.exit:                  ; preds = %bb.w, %_ZN4llvm9StringRefC2EPKc.exit, %bb.v, %bb.u, %bb.s, %bb.r, %bb.t
-  %.sroa.0180.0 = phi ptr [ @.str.47, %bb.u ], [ @.str.47, %bb.r ], [ @.str.48, %bb.t ], [ @.str.47, %bb.s ], [ @.str.50, %bb.v ], [ @.str.50, %_ZN4llvm9StringRefC2EPKc.exit ], [ %switch.select307, %bb.w ]
+_ZN4llvmplERKNS_5TwineES2_.exit:                  ; preds = %bb.u, %_ZN4llvm9StringRefC2EPKc.exit106, %bb.s, %bb.r, %bb.t
+  %.sroa.0180.0 = phi ptr [ @.str.47, %bb.u ], [ @.str.47, %bb.r ], [ %.sroa.20.4, %_ZN4llvm9StringRefC2EPKc.exit106 ], [ @.str.47, %bb.s ], [ @.str.48, %bb.t ]
+  %.sroa.7.0 = phi i64 [ 1, %bb.u ], [ 1, %bb.r ], [ %22, %_ZN4llvm9StringRefC2EPKc.exit106 ], [ 1, %bb.s ], [ 1, %bb.t ]
   call void @llvm.lifetime.start.p0(ptr nonnull %12) #19
   store ptr @.str.53, ptr %12, align 8, !tbaa !37, !alias.scope !506
   %i.ce = getelementptr inbounds nuw i8, ptr %12, i64 16
   store ptr %.sroa.0180.0, ptr %i.ce, align 8, !tbaa !37, !alias.scope !506
   %.sroa.2.0..sroa_idx.i.i.i = getelementptr inbounds nuw i8, ptr %12, i64 24
-  store i64 1, ptr %.sroa.2.0..sroa_idx.i.i.i, align 8, !tbaa !37, !alias.scope !506
+  store i64 %.sroa.7.0, ptr %.sroa.2.0..sroa_idx.i.i.i, align 8, !tbaa !37, !alias.scope !506
   %i.cf = getelementptr inbounds nuw i8, ptr %12, i64 32
   store i8 3, ptr %i.cf, align 8, !tbaa !129, !alias.scope !506
   %i.cg = getelementptr inbounds nuw i8, ptr %12, i64 33
@@ -629,7 +635,8 @@ bb.ai:                                            ; preds = %bb.h
   br label %bb.aj
 
 bb.aj:                                            ; preds = %bb.h, %bb.h, %bb.i, %bb.j, %bb.k, %bb.l, %bb.m, %bb.n, %bb.o, %bb.p, %bb.q, %bb.r, %bb.s, %bb.t, %bb.u, %bb.v, %bb.w, %bb.x, %bb.y, %bb.z, %bb.aa, %bb.ab, %bb.ac, %bb.ad, %bb.ae, %bb.af, %bb.ag, %bb.ah, %bb.ai
-  %.0 = phi ptr [ @.str.111, %bb.ah ], [ @.str.110, %bb.ag ], [ @.str.86, %bb.i ], [ @.str.87, %bb.j ], [ @.str.88, %bb.k ], [ @.str.89, %bb.l ], [ @.str.90, %bb.m ], [ @.str.85, %bb.h ], [ @.str.91, %bb.n ], [ @.str.92, %bb.o ], [ @.str.93, %bb.p ], [ @.str.94, %bb.q ], [ @.str.95, %bb.r ], [ @.str.96, %bb.s ], [ @.str.97, %bb.t ], [ @.str.98, %bb.u ], [ @.str.99, %bb.v ], [ @.str.100, %bb.w ], [ @.str.101, %bb.x ], [ @.str.102, %bb.y ], [ @.str.103, %bb.z ], [ @.str.104, %bb.aa ], [ @.str.105, %bb.ab ], [ @.str.106, %bb.ac ], [ @.str.107, %bb.ad ], [ @.str.108, %bb.ae ], [ @.str.112, %bb.ai ], [ @.str.109, %bb.af ], [ @.str.85, %bb.h ] ; 2 uses
+  %.0 = phi ptr [ @.str.111, %bb.ah ], [ @.str.110, %bb.ag ], [ @.str.86, %bb.i ], [ @.str.87, %bb.j ], [ @.str.88, %bb.k ], [ @.str.89, %bb.l ], [ @.str.90, %bb.m ], [ @.str.85, %bb.h ], [ @.str.91, %bb.n ], [ @.str.92, %bb.o ], [ @.str.93, %bb.p ], [ @.str.94, %bb.q ], [ @.str.95, %bb.r ], [ @.str.96, %bb.s ], [ @.str.97, %bb.t ], [ @.str.98, %bb.u ], [ @.str.99, %bb.v ], [ @.str.100, %bb.w ], [ @.str.101, %bb.x ], [ @.str.102, %bb.y ], [ @.str.103, %bb.z ], [ @.str.104, %bb.aa ], [ @.str.105, %bb.ab ], [ @.str.106, %bb.ac ], [ @.str.107, %bb.ad ], [ @.str.108, %bb.ae ], [ @.str.112, %bb.ai ], [ @.str.109, %bb.af ], [ @.str.85, %bb.h ] ; 3 uses
+  %6 = call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %.0) #19 ; 2 uses
   %i.ak = getelementptr inbounds nuw i8, ptr %3, i64 8 ; 3 uses
   %i.al = load ptr, ptr %i.ak, align 8, !tbaa !578 ; 7 uses
   %i.am = getelementptr inbounds nuw i8, ptr %3, i64 16 ; 3 uses
@@ -640,7 +647,7 @@ bb.aj:                                            ; preds = %bb.h, %bb.h, %bb.i,
 bb.ak:                                            ; preds = %bb.aj
   store ptr %.0, ptr %i.al, align 8, !tbaa !144
   %.sroa.5.0..sroa_idx = getelementptr inbounds nuw i8, ptr %i.al, i64 8
-  store i64 6, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !35
+  store i64 %6, ptr %.sroa.5.0..sroa_idx, align 8, !tbaa !35
   %i.ao = getelementptr inbounds nuw i8, ptr %i.al, i64 16
   store ptr %i.ao, ptr %i.ak, align 8, !tbaa !578
   br label %.critedge
@@ -671,7 +678,7 @@ _ZNKSt6vectorIN4llvm9StringRefESaIS1_EE12_M_check_lenEmPKc.exit.i.i.i14: ; preds
   %i.bb = getelementptr inbounds nuw i8, ptr %i.ba, i64 %i.as ; 2 uses
   store ptr %.0, ptr %i.bb, align 8, !tbaa !144
   %.sroa.5.0..sroa_idx28 = getelementptr inbounds nuw i8, ptr %i.bb, i64 8
-  store i64 6, ptr %.sroa.5.0..sroa_idx28, align 8, !tbaa !35
+  store i64 %6, ptr %.sroa.5.0..sroa_idx28, align 8, !tbaa !35
   %.not10.i.i.i.i.i.i17 = icmp eq ptr %i.ap, %i.al
   br i1 %.not10.i.i.i.i.i.i17, label %_ZNSt6vectorIN4llvm9StringRefESaIS1_EE11_S_relocateEPS1_S4_S4_RS2_.exit22.i.i.i22, label %.lr.ph.i.i.i.i.i.i18
 

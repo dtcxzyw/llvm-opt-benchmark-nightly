@@ -202,7 +202,7 @@ bb.pm:                                            ; preds = %bb.pl
   store i8 %.0853, ptr %i.apu, align 1, !tbaa !67
   br label %bb.pn
 
-bb.pn:                                            ; preds = %bb.pm, %bb.pl
+bb.pn:                                            ; preds = %bb.pl, %bb.pm
   %.2 = phi i32 [ %i.apx, %bb.pm ], [ %.1, %bb.pl ]
   %i.apy = zext nneg i32 %.2 to i64
   %i.apz = sub i64 %i.apv, %i.apy
@@ -219,7 +219,7 @@ bb.pp:                                            ; preds = %bb.po
   store i8 %.0853, ptr %i.aqc, align 1, !tbaa !67
   br label %bb.pq
 
-bb.pq:                                            ; preds = %bb.pp, %bb.po
+bb.pq:                                            ; preds = %bb.po, %bb.pp
   %i.aqd = getelementptr i8, ptr %i.apt, i64 %i.apv
   %i.aqe = getelementptr i8, ptr %i.aqd, i64 -3
   call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 1 dereferenceable(3) %i.aqe, ptr noundef nonnull readonly align 1 dereferenceable(3) %.str.30..str.29, i64 noundef range(i64 1, 0) 3, i1 noundef false) #20
@@ -422,16 +422,16 @@ bb.qm:                                            ; preds = %bb.os, %bb.or
   call void @llvm.lifetime.end.p0(ptr nonnull %i.m) #20
   br label %.thread1446
 
-.thread1446:                                      ; preds = %RSTRING_PTR.exit1256, %RSTRING_PTR.exit1258, %bb.fr, %bb.fx, %RSTRING_PTR.exit1250, %bb.qm, %RSTRING_PTR.exit1378, %bb.pq, %bb.pn, %bb.nc, %ruby_nonempty_memcpy.exit1284, %bb.hf
-  %.81030.ph = phi i32 [ %.11023, %bb.pq ], [ %.11023, %bb.pn ], [ %.11023, %bb.nc ], [ %.11023, %RSTRING_PTR.exit1378 ], [ %.11023, %RSTRING_PTR.exit1250 ], [ %.61028, %ruby_nonempty_memcpy.exit1284 ], [ %.61028, %bb.hf ], [ %.11023, %bb.qm ], [ %.21024, %bb.fx ], [ %.21024, %bb.fr ], [ %.21024, %RSTRING_PTR.exit1258 ], [ %.21024, %RSTRING_PTR.exit1256 ] ; 3 uses
-  %.12999.ph = phi i32 [ %.10997, %bb.pq ], [ %.10997, %bb.pn ], [ %.7994, %bb.nc ], [ %.10997, %RSTRING_PTR.exit1378 ], [ %.1988, %RSTRING_PTR.exit1250 ], [ %.6993, %ruby_nonempty_memcpy.exit1284 ], [ %.6993, %bb.hf ], [ %.8995, %bb.qm ], [ %.4991, %bb.fx ], [ %.4991, %bb.fr ], [ %.4991, %RSTRING_PTR.exit1258 ], [ %.4991, %RSTRING_PTR.exit1256 ] ; 3 uses
-  %.13985.ph = phi i32 [ %.11983, %bb.pq ], [ %.11983, %bb.pn ], [ %.8980, %bb.nc ], [ %.11983, %RSTRING_PTR.exit1378 ], [ %.1973, %RSTRING_PTR.exit1250 ], [ %.7979, %ruby_nonempty_memcpy.exit1284 ], [ %.7979, %bb.hf ], [ %.9981, %bb.qm ], [ %.4976, %bb.fx ], [ %.4976, %bb.fr ], [ %.4976, %RSTRING_PTR.exit1258 ], [ %.4976, %RSTRING_PTR.exit1256 ] ; 3 uses
-  %.4961.ph = phi i64 [ %.1958, %bb.pq ], [ %.1958, %bb.pn ], [ %.1958, %bb.nc ], [ %.1958, %RSTRING_PTR.exit1378 ], [ %.1958, %RSTRING_PTR.exit1250 ], [ %.2959, %ruby_nonempty_memcpy.exit1284 ], [ %.2959, %bb.hf ], [ %.1958, %bb.qm ], [ %.1958, %bb.fx ], [ %.1958, %bb.fr ], [ %.1958, %RSTRING_PTR.exit1258 ], [ %.1958, %RSTRING_PTR.exit1256 ] ; 3 uses
-  %.32.ph = phi i64 [ %.28, %bb.pq ], [ %.28, %bb.pn ], [ %.24944, %bb.nc ], [ %i.ase, %RSTRING_PTR.exit1378 ], [ %.2922, %RSTRING_PTR.exit1250 ], [ %.10930, %ruby_nonempty_memcpy.exit1284 ], [ %.9929, %bb.hf ], [ %.25945, %bb.qm ], [ %.5925, %bb.fx ], [ %.4924, %bb.fr ], [ %.4924, %RSTRING_PTR.exit1258 ], [ %.3923, %RSTRING_PTR.exit1256 ]
-  %.26.ph = phi i64 [ %i.apv, %bb.pq ], [ %i.apv, %bb.pn ], [ %.13, %bb.nc ], [ %i.asi, %RSTRING_PTR.exit1378 ], [ %i.ma, %RSTRING_PTR.exit1250 ], [ %i.us, %ruby_nonempty_memcpy.exit1284 ], [ %.6915, %bb.hf ], [ %.20, %bb.qm ], [ %i.ps, %bb.fx ], [ %i.ow, %bb.fr ], [ %i.ot, %RSTRING_PTR.exit1258 ], [ %i.nt, %RSTRING_PTR.exit1256 ] ; 5 uses
-  %.10.ph = phi ptr [ %i.apt, %bb.pq ], [ %i.apt, %bb.pn ], [ %.4903, %bb.nc ], [ %i.ash, %RSTRING_PTR.exit1378 ], [ %i.ly, %RSTRING_PTR.exit1250 ], [ %i.uj, %ruby_nonempty_memcpy.exit1284 ], [ %i.td, %bb.hf ], [ %i.amk, %bb.qm ], [ %i.pj, %bb.fx ], [ %i.on, %bb.fr ], [ %i.on, %RSTRING_PTR.exit1258 ], [ %i.no, %RSTRING_PTR.exit1256 ] ; 2 uses
-  %.9.ph = phi ptr [ %.1869, %bb.pq ], [ %.1869, %bb.pn ], [ %.1869, %bb.nc ], [ %.1869, %RSTRING_PTR.exit1378 ], [ %.1869, %RSTRING_PTR.exit1250 ], [ %.7, %ruby_nonempty_memcpy.exit1284 ], [ %.7, %bb.hf ], [ %.1869, %bb.qm ], [ %.1869, %bb.fx ], [ %.1869, %bb.fr ], [ %.1869, %RSTRING_PTR.exit1258 ], [ %.1869, %RSTRING_PTR.exit1256 ]
-  %.5.ph = phi ptr [ %.08563075, %bb.pq ], [ %.08563075, %bb.pn ], [ %.08563075, %bb.nc ], [ %.08563075, %RSTRING_PTR.exit1378 ], [ %.08563075, %RSTRING_PTR.exit1250 ], [ %i.qw, %ruby_nonempty_memcpy.exit1284 ], [ %i.qw, %bb.hf ], [ %.08563075, %bb.qm ], [ %.1857, %bb.fx ], [ %.1857, %bb.fr ], [ %.1857, %RSTRING_PTR.exit1258 ], [ %.1857, %RSTRING_PTR.exit1256 ] ; 2 uses
+.thread1446:                                      ; preds = %RSTRING_PTR.exit1256, %RSTRING_PTR.exit1258, %bb.fr, %bb.fx, %RSTRING_PTR.exit1250, %bb.qm, %RSTRING_PTR.exit1378, %bb.pn, %bb.hf, %bb.nc, %ruby_nonempty_memcpy.exit1284, %bb.pq
+  %.81030.ph = phi i32 [ %.11023, %bb.pq ], [ %.21024, %RSTRING_PTR.exit1258 ], [ %.21024, %RSTRING_PTR.exit1256 ], [ %.11023, %bb.pn ], [ %.11023, %bb.nc ], [ %.11023, %RSTRING_PTR.exit1378 ], [ %.11023, %RSTRING_PTR.exit1250 ], [ %.61028, %ruby_nonempty_memcpy.exit1284 ], [ %.61028, %bb.hf ], [ %.11023, %bb.qm ], [ %.21024, %bb.fx ], [ %.21024, %bb.fr ] ; 3 uses
+  %.12999.ph = phi i32 [ %.10997, %bb.pq ], [ %.4991, %RSTRING_PTR.exit1258 ], [ %.4991, %RSTRING_PTR.exit1256 ], [ %.10997, %bb.pn ], [ %.7994, %bb.nc ], [ %.10997, %RSTRING_PTR.exit1378 ], [ %.1988, %RSTRING_PTR.exit1250 ], [ %.6993, %ruby_nonempty_memcpy.exit1284 ], [ %.6993, %bb.hf ], [ %.8995, %bb.qm ], [ %.4991, %bb.fx ], [ %.4991, %bb.fr ] ; 3 uses
+  %.13985.ph = phi i32 [ %.11983, %bb.pq ], [ %.4976, %RSTRING_PTR.exit1258 ], [ %.4976, %RSTRING_PTR.exit1256 ], [ %.11983, %bb.pn ], [ %.8980, %bb.nc ], [ %.11983, %RSTRING_PTR.exit1378 ], [ %.1973, %RSTRING_PTR.exit1250 ], [ %.7979, %ruby_nonempty_memcpy.exit1284 ], [ %.7979, %bb.hf ], [ %.9981, %bb.qm ], [ %.4976, %bb.fx ], [ %.4976, %bb.fr ] ; 3 uses
+  %.4961.ph = phi i64 [ %.1958, %bb.pq ], [ %.1958, %RSTRING_PTR.exit1258 ], [ %.1958, %RSTRING_PTR.exit1256 ], [ %.1958, %bb.pn ], [ %.1958, %bb.nc ], [ %.1958, %RSTRING_PTR.exit1378 ], [ %.1958, %RSTRING_PTR.exit1250 ], [ %.2959, %ruby_nonempty_memcpy.exit1284 ], [ %.2959, %bb.hf ], [ %.1958, %bb.qm ], [ %.1958, %bb.fx ], [ %.1958, %bb.fr ] ; 3 uses
+  %.32.ph = phi i64 [ %.28, %bb.pq ], [ %.4924, %RSTRING_PTR.exit1258 ], [ %.3923, %RSTRING_PTR.exit1256 ], [ %.28, %bb.pn ], [ %.24944, %bb.nc ], [ %i.ase, %RSTRING_PTR.exit1378 ], [ %.2922, %RSTRING_PTR.exit1250 ], [ %.10930, %ruby_nonempty_memcpy.exit1284 ], [ %.9929, %bb.hf ], [ %.25945, %bb.qm ], [ %.5925, %bb.fx ], [ %.4924, %bb.fr ]
+  %.26.ph = phi i64 [ %i.apv, %bb.pq ], [ %i.ot, %RSTRING_PTR.exit1258 ], [ %i.nt, %RSTRING_PTR.exit1256 ], [ %i.apv, %bb.pn ], [ %.13, %bb.nc ], [ %i.asi, %RSTRING_PTR.exit1378 ], [ %i.ma, %RSTRING_PTR.exit1250 ], [ %i.us, %ruby_nonempty_memcpy.exit1284 ], [ %.6915, %bb.hf ], [ %.20, %bb.qm ], [ %i.ps, %bb.fx ], [ %i.ow, %bb.fr ] ; 5 uses
+  %.10.ph = phi ptr [ %i.apt, %bb.pq ], [ %i.on, %RSTRING_PTR.exit1258 ], [ %i.no, %RSTRING_PTR.exit1256 ], [ %i.apt, %bb.pn ], [ %.4903, %bb.nc ], [ %i.ash, %RSTRING_PTR.exit1378 ], [ %i.ly, %RSTRING_PTR.exit1250 ], [ %i.uj, %ruby_nonempty_memcpy.exit1284 ], [ %i.td, %bb.hf ], [ %i.amk, %bb.qm ], [ %i.pj, %bb.fx ], [ %i.on, %bb.fr ] ; 2 uses
+  %.9.ph = phi ptr [ %.1869, %bb.pq ], [ %.1869, %RSTRING_PTR.exit1258 ], [ %.1869, %RSTRING_PTR.exit1256 ], [ %.1869, %bb.pn ], [ %.1869, %bb.nc ], [ %.1869, %RSTRING_PTR.exit1378 ], [ %.1869, %RSTRING_PTR.exit1250 ], [ %.7, %ruby_nonempty_memcpy.exit1284 ], [ %.7, %bb.hf ], [ %.1869, %bb.qm ], [ %.1869, %bb.fx ], [ %.1869, %bb.fr ]
+  %.5.ph = phi ptr [ %.08563075, %bb.pq ], [ %.1857, %RSTRING_PTR.exit1258 ], [ %.1857, %RSTRING_PTR.exit1256 ], [ %.08563075, %bb.pn ], [ %.08563075, %bb.nc ], [ %.08563075, %RSTRING_PTR.exit1378 ], [ %.08563075, %RSTRING_PTR.exit1250 ], [ %i.qw, %ruby_nonempty_memcpy.exit1284 ], [ %i.qw, %bb.hf ], [ %.08563075, %bb.qm ], [ %.1857, %bb.fx ], [ %.1857, %bb.fr ] ; 2 uses
   %i.asl = getelementptr i8, ptr %.9.ph, i64 1    ; 2 uses
   %i.asm = icmp ult ptr %i.asl, %i.ag
   br i1 %i.asm, label %.preheader1589, label %._crit_edge3078, !llvm.loop !126

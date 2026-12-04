@@ -204,10 +204,8 @@ bb.ah:                                            ; preds = %bb.ag
 bb.ai:                                            ; preds = %bb.v
   call void @llvm.lifetime.start.p0(ptr nonnull %i.t) #13
   store ptr null, ptr %i.t, align 8, !tbaa !141
-  %3 = load i32, ptr %.1153, align 1
-  %4 = icmp ne i32 7564404, %3
-  %5 = zext i1 %4 to i32
-  %i.fb = icmp eq i32 %5, 0
+  %3 = call i32 @strcmp(ptr noundef nonnull dereferenceable(4) @.str.145, ptr noundef nonnull dereferenceable(1) %.1153) #12
+  %i.fb = icmp eq i32 %3, 0
   br i1 %i.fb, label %bb.aj, label %bb.al
 
 bb.aj:                                            ; preds = %bb.ai
