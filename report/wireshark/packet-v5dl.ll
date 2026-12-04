@@ -148,8 +148,9 @@ bb.a:
   tail call void @col_set_str(ptr noundef %i.b, i32 noundef 35, ptr noundef @.str.41)
   %i.c = load ptr, ptr %i.a, align 8
   tail call void @col_clear(ptr noundef %i.c, i32 noundef 25)
-  %i.d = tail call zeroext i16 @tvb_get_ntohs(ptr noundef %0, i32 noundef 0) ; 5 uses
+  %i.d = tail call zeroext i16 @tvb_get_ntohs(ptr noundef %0, i32 noundef 0) ; 4 uses
   %i.e = zext i16 %i.d to i32                     ; 5 uses
+  %4 = and i16 %i.d, 512                          ; 2 uses
   %i.f = lshr i16 %i.d, 1
   %i.g = and i16 %i.f, 127
   %i.h = lshr i16 %i.d, 3
@@ -163,13 +164,11 @@ bb.a:
   ]
 
 bb.b:                                             ; preds = %bb.a
-  %4 = and i16 %i.d, 512
   %.not = icmp eq i16 %4, 0
   br label %bb.d
 
 bb.c:                                             ; preds = %bb.a
-  %5 = and i16 %i.d, 512
-  %i.m = icmp ne i16 %5, 0
+  %i.m = icmp ne i16 %4, 0
   br label %bb.d
 
 bb.d:                                             ; preds = %bb.a, %bb.c, %bb.b

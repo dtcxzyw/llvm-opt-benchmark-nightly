@@ -97,7 +97,7 @@ bb.d:                                             ; preds = %_ZNKSt7__cxx1112bas
           to label %bb.r unwind label %.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp.loopexit.split-lp
 
 bb.e:                                             ; preds = %bb.a, %bb.q
-  %indvars.iv = phi i64 [ 1, %bb.a ], [ %indvars.iv.next, %bb.q ] ; 4 uses
+  %indvars.iv = phi i64 [ 1, %bb.a ], [ %indvars.iv.next, %bb.q ] ; 5 uses
   %i.m = load i64, ptr %1, align 8, !tbaa !39
   %i.n = shl nuw nsw i64 1, %indvars.iv
   %i.o = and i64 %i.m, %i.n
@@ -158,14 +158,13 @@ _ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit27: ; preds = %b
   br label %bb.k
 
 bb.k:                                             ; preds = %_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEpLEPKc.exit27, %bb.g
-  %2 = trunc i64 %indvars.iv to i8
-  %switch.tableidx = add i8 %2, -1                ; 2 uses
-  %i.ac = icmp ult i8 %switch.tableidx, 16
+  %i.ac = icmp samesign ult i64 %indvars.iv, 17
   br i1 %i.ac, label %switch.lookup, label %_ZN5arrow26DeviceAllocationTypeToCStrENS_20DeviceAllocationTypeE.exit
 
 switch.lookup:                                    ; preds = %bb.k
-  %3 = zext nneg i8 %switch.tableidx to i64
-  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev, i64 %3
+  %switch.tableidx = add nuw nsw i64 %indvars.iv, 255
+  %2 = and i64 %switch.tableidx, 255
+  %switch.gep = getelementptr inbounds nuw [8 x i8], ptr @switch.table._ZNK5arrow23DeviceAllocationTypeSet8ToStringB5cxx11Ev, i64 %2
   %switch.load = load ptr, ptr %switch.gep, align 8
   br label %_ZN5arrow26DeviceAllocationTypeToCStrENS_20DeviceAllocationTypeE.exit
 
